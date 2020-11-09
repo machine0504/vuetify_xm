@@ -587,7 +587,7 @@ export default {
         //发送请求进入签字版页面
         goSignPage() {
             if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/device2/sign')).then(respData => {
+                this.http.get(this.getServerUrl('/device2/sign2')).then(respData => {
                     this.$message.info(respData)
                     this.pageInfo = 'sign'
                 }).catch(err => {

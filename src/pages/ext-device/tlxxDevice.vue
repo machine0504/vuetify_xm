@@ -1,7 +1,7 @@
 <template>
     <v-container>
-        <v-btn style="position:fixed;z-index:999;top:100px;right:20px;" color="primary"
-            @click="openList">一体机
+        <v-btn fab dark style="position:fixed;z-index:999;top:100px;right:20px;" color="#fa9d32" @click="openList">
+            <v-icon dark>mdi-laptop-mac</v-icon>
         </v-btn>
         <v-dialog v-model="dialogDevice" max-width="80%">
             <v-card class="pa-4">
@@ -15,20 +15,138 @@
                         <v-btn color="primary"
                             @click="testServer">连接设备
                         </v-btn>
-                    </v-col>
-                </v-row>
-
-                <v-row>
-                    <v-col cols="12">
                         <v-btn color="primary"
+                            class="ml-2"
                             @click="goIndexPage">返回主页
                         </v-btn>
                     </v-col>
                 </v-row>
 
+
                 <!-- <v-btn style="" color="primary"
                     @click="test">test
                 </v-btn> -->
+
+                <!--    高拍仪   -->
+                <v-card style="margin-top:20px;" class="pa-2">
+                    <v-row align="center" justify="center">
+                        <v-col cols="12" style="color:#fa9d32;">
+                            高拍仪
+                            <v-btn color="#fa9d32"
+                                style="float:right;color:#fff;"
+                                @click="goCameraPage">调用高拍仪
+                            </v-btn>
+                        </v-col>
+                        <v-col cols="6">
+                            <bit-select v-model="zjWjxh" label="证件列表" :items="zjlistData" itemValue="wjxh" itemText="wjmc"/>
+                        </v-col>
+                        <v-col cols="6">
+                            <v-btn color="primary"
+                                style="float:right;"
+                                @click="readCameraFirstImg">拍照
+                            </v-btn>
+                            <v-btn color="primary"
+                                style="float:right;margin-right:10px;"
+                                @click="getCameraDeviceList">获取摄像头列表
+                            </v-btn>
+                        </v-col>
+                    </v-row>
+                    <v-row class="mx-6" v-if="pageInfo === 'camera'">
+                        <v-btn 
+                            style="margin-right:10px;"
+                            v-for="(item,index) in cameraDeviceList"
+                            :key="index"
+                            color="primary"
+                            x-small
+                            @click="useOneCameraDevice(item)"><span>摄像头{{index+1}}</span>
+                        </v-btn>
+                        <v-col cols="12">
+                            <v-col style="display:inline-block;" cols="3" lg="2" xl="1" v-for="(item1, index1) in zjItem.uploadList" :key="index1">
+                                <v-img
+                                :src="item1.zjlj"
+                                @click="previewImg(zjItem.uploadList,index1)"
+                                v-if="item1.zjlj"
+                                width="120"
+                                height="120"
+                                class=""
+                                >
+                                </v-img>
+                                <v-row justify="center">
+                                <v-col>
+                                    <v-img
+                                    style="cursor: pointer;"
+                                    src="./deleteerr.png"
+                                    width="25"
+                                    height="25"
+                                    @click="deleteImg($event, item1)"
+                                    ></v-img>
+                                </v-col>
+                                </v-row>
+                            </v-col>
+                        </v-col>
+                    </v-row>
+                </v-card>
+
+
+                <!--    合同预览    -->
+                <v-card style="margin-top:20px;" class="pa-2">
+                    <v-row>
+                        <v-col cols="12" style="color:#fa9d32;">
+                            合同预览
+                            <!-- <v-btn color="#fa9d32"
+                                style="float:right;color:#fff;"
+                                @click="goAlivePage">调用活体识别
+                            </v-btn> -->
+                        </v-col>
+                        <v-col cols="12">
+                            <v-btn color="primary"
+                                class="ml-2"
+                                v-for="(ht,index2) in htwh"
+                                :key="index2"
+                                @click="lookHt(ht)">{{ht.mc}}
+                            </v-btn>
+                        </v-col>
+                    </v-row>
+                </v-card>
+
+                <!--    读取签名图片   -->
+                <v-card style="margin-top:20px;" class="pa-2">
+                    <v-row>
+                        <v-col cols="12" style="color:#fa9d32;">
+                            签名
+                            <v-btn color="#fa9d32"
+                                style="float:right;color:#fff;"
+                                @click="goSignPage">调用签字版
+                            </v-btn>
+                        </v-col>
+                        <v-col cols="6">
+                            <bit-select v-model="signZjhm" label="人员列表" :items="userData" itemValue="zjhm" itemText="grqch"/>
+                        </v-col>
+                        <v-col cols="6">
+                            <v-btn color="primary"
+                                class="ml-2"
+                                style="float:right;"
+                                @click="signOk">确定
+                            </v-btn>
+                            <v-btn color="primary"
+                                class="ml-2"
+                                style="float:right;"
+                                @click="clearSignImg">清空
+                            </v-btn>
+                            <v-btn color="primary"
+                                class="ml-2"
+                                style="float:right;"
+                                @click="readSignImg">获取签字图片
+                            </v-btn>
+                        </v-col>
+                    </v-row>
+                    <v-row class="mx-6"
+                        v-if="pageInfo === 'sign'">
+                        <v-col cols="6">
+                            <v-img :src="signImg" height="240"></v-img>
+                        </v-col>
+                    </v-row>
+                </v-card>
 
                 <!--    读取身份证信息   -->
                 <v-card style="margin-top:20px;" class="pa-2">
@@ -79,112 +197,6 @@
                     </v-row>
                 </v-card>
 
-
-
-                <!--    读取签名图片   -->
-                <v-card style="margin-top:20px;" class="pa-2">
-                    <v-row>
-                        <v-col cols="12" style="color:#fa9d32;">
-                            签名
-                            <v-btn color="#fa9d32"
-                                style="float:right;color:#fff;"
-                                @click="goSignPage">调用签字版
-                            </v-btn>
-                        </v-col>
-                        <v-col cols="12">
-                            <v-btn color="primary"
-                                class="ml-2"
-                                @click="readSignImg">获取签字图片
-                            </v-btn>
-                            <v-btn color="primary"
-                                class="ml-2"
-                                @click="clearSignImg">清空
-                            </v-btn>
-                        </v-col>
-                    </v-row>
-                    <v-row class="mx-6"
-                        v-if="pageInfo === 'sign'">
-                        <v-col cols="6">
-                            <v-img :src="signImg"></v-img>
-                        </v-col>
-                    </v-row>
-                </v-card>
-
-
-
-                <!--    高拍仪   -->
-                <v-card style="margin-top:20px;" class="pa-2">
-                    <v-row align="center" justify="center">
-                        <v-col cols="12" style="color:#fa9d32;">
-                            高拍仪
-                            <v-btn color="#fa9d32"
-                                style="float:right;color:#fff;"
-                                @click="goCameraPage">调用高拍仪
-                            </v-btn>
-                        </v-col>
-                        <v-col cols="6">
-                            <bit-select v-model="zjWjxh" label="证件列表" :items="zjlistData" itemValue="wjxh" itemText="wjmc"/>
-                        </v-col>
-                        <v-col cols="6">
-                            <v-btn color="primary"
-                                style="float:right;"
-                                @click="readCameraFirstImg">拍照
-                            </v-btn>
-                            <v-btn color="primary"
-                                style="float:right;margin-right:10px;"
-                                @click="getCameraDeviceList">获取摄像头列表
-                            </v-btn>
-                        </v-col>
-                    </v-row>
-                    <v-row class="mx-6" v-if="pageInfo === 'camera'">
-                        <v-btn 
-                            style="margin-right:10px;"
-                            v-for="(item,index) in cameraDeviceList"
-                            :key="index"
-                            color="primary"
-                            x-small
-                            @click="useOneCameraDevice(item)"><span>摄像头{{index+1}}</span>
-                        </v-btn>
-                        <!-- <v-list >
-                            分辨率列表：
-                            <v-list-item v-for="(item,index) in cameraPreviewSizeList"
-                                        :key="index">
-                                {{ item }}
-                                <v-btn color="primary"
-                                    x-small
-                                    @click="useOneCameraPreviewSize(item)">使用
-                                </v-btn>
-                            </v-list-item>
-                        </v-list> -->
-                        <!-- <v-col cols="6">
-                            <v-img :src="cameraImg"></v-img>
-                        </v-col> -->
-                        <v-col cols="12">
-                            <v-col style="display:inline-block;" cols="3" lg="2" xl="1" v-for="(item1, index1) in zjItem.uploadList" :key="index1">
-                                <v-img
-                                :src="item1.zjlj"
-                                @click="previewImg(zjItem.uploadList,index1)"
-                                v-if="item1.zjlj"
-                                width="120"
-                                height="120"
-                                class=""
-                                >
-                                </v-img>
-                                <v-row justify="center">
-                                <v-col>
-                                    <v-img
-                                    style="cursor: pointer;"
-                                    src="./deleteerr.png"
-                                    width="25"
-                                    height="25"
-                                    @click="deleteImg($event, item1)"
-                                    ></v-img>
-                                </v-col>
-                                </v-row>
-                            </v-col>
-                        </v-col>
-                    </v-row>
-                </v-card>
 
                 <!--    活体识别    -->
                 <v-card style="margin-top:20px;" class="pa-2">
@@ -303,10 +315,34 @@ export default {
             zjlistData:[],
             zjWjxh:null,
             zjItem:{},
+            userData:[],
+            signZjhm:'',
+            singBase64:'',
             cameraOk:false,//高拍仪调用是否成功
         }
     },
     props:{
+        htwh:{
+            type:Array,
+        },
+		config: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
+        jdGrData:{
+            type:Array,
+			default: () => {
+				return [];
+			}
+        },
+        ydGrData:{
+            type:Array,
+			default: () => {
+				return [];
+			}
+        },
         zjlbDataYtj:{
             type:Array
         },
@@ -319,6 +355,45 @@ export default {
         zjlbDataYtj:{
             handler(val){
                 this.zjlistData = this.zjlbDataYtj;
+                for(let i = 0;this.zjlistData.length>i;i++){
+                    if(this.zjlistData[i].wjxh == this.zjWjxh){
+                        this.zjItem = JSON.parse(JSON.stringify(this.zjlistData[i]));
+                    }
+                }
+            },
+            //递归监听zjlbDataYtj的变化
+            deep:true
+        },
+        jdGrData:{
+            handler(val){
+                this.userData = [];
+                for(let i = 0;this.jdGrData.length > i; i++){
+                    if(this.jdGrData[i].qllb == this.config.qllb){
+                        this.userData.push(this.jdGrData[i]);
+                    }
+                }
+                for(let i = 0;this.ydGrData.length > i; i++){
+                    if(this.ydGrData[i].qllb == this.config.qllb){
+                        this.userData.push(this.ydGrData[i]);
+                    }
+                }
+            },
+            //递归监听zjlbDataYtj的变化
+            deep:true
+        },
+        ydGrData:{
+            handler(val){
+                this.userData = [];
+                for(let i = 0;this.jdGrData.length > i; i++){
+                    if(this.jdGrData[i].qllb == this.config.qllb){
+                        this.userData.push(this.jdGrData[i]);
+                    }
+                }
+                for(let i = 0;this.ydGrData.length > i; i++){
+                    if(this.ydGrData[i].qllb == this.config.qllb){
+                        this.userData.push(this.ydGrData[i]);
+                    }
+                }
             },
             //递归监听zjlbDataYtj的变化
             deep:true
@@ -326,9 +401,13 @@ export default {
         zjWjxh(val){
             for(let i = 0;this.zjlistData.length>i;i++){
                 if(this.zjlistData[i].wjxh == val){
-                    this.zjItem = this.zjlistData[i];
+                    this.zjItem = JSON.parse(JSON.stringify(this.zjlistData[i]));
                 }
             }
+        },
+        signZjhm(val){
+            this.signImg = '';
+            this.singBase64 = '';
         },
         machineCode(val) {
             if(val){
@@ -341,10 +420,30 @@ export default {
     },
     methods: {
         test(){
-            console.log("zjlistData===");
-            console.log(this.zjlistData);
-            console.log("zjWjxh===");
-            console.log(this.zjWjxh);
+            console.log("jdGrData===");
+            console.log(this.jdGrData);
+            console.log("ydGrData===");
+            console.log(this.ydGrData);
+            console.log("userData===");
+            console.log(this.userData);
+        },
+        //查看合同
+        lookHt(ht){
+            let hrefA = window.location.href.split("#")[0] + "#/";
+						let htlx = ht.lj.split('wdlb=')[1];
+						if(htlx.indexOf('&')!=-1){
+							htlx=htlx.split('&')[0];
+						}
+						
+            let hrefB = encodeURIComponent(hrefA+"previewImg?tlxx_previewImg="+htlx+"_"+this.ywbh);
+            this.http.get(this.getServerUrl('/device2/index')).then(respData => {
+                this.http.get(this.getServerUrl('/device2/sign?ht='+hrefB)).then(respData => {
+                    this.$message.success("调用成功！")
+                    this.pageInfo = 'sign'
+                })
+            }).catch(err => {
+                this.$message.error('连接失败，请重新连接！')
+            })
         },
         openList(){
             this.dialogDevice = true;
@@ -712,9 +811,17 @@ export default {
 
         //发送请求进入签字版页面
         goSignPage() {
+            if(!this.ywbh){
+                this.$message.error("请先点击'下一步'再进行签名！")
+                return;
+            }
+            if(!this.signZjhm){
+                this.$message.error('所选之人证件号码不能为空！')
+                return;
+            }
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/device2/index')).then(respData => {
-                    this.http.get(this.getServerUrl('/device2/sign')).then(respData => {
+                    this.http.get(this.getServerUrl('/device2/sign2')).then(respData => {
                         this.$message.success("调用成功！")
                         this.pageInfo = 'sign'
                     })
@@ -730,6 +837,7 @@ export default {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/signImg')).then(respData => {
                     console.log('signImage', respData)
+                    this.singBase64 = respData.img;
                     this.signImg = this.base64ToUrl(respData.img)
                     this.pageInfo = 'sign'
                 }).catch(err => {
@@ -739,7 +847,38 @@ export default {
                 this.$message.error('请输入正确的连接码！')
             }
         },
-
+		signOk(){
+            if(!this.singBase64){
+                this.$message.error('请先获取签字！')
+                return;
+            }
+            let grInfo = {};
+            for(let i = 0;this.userData.length > i; i++){
+                if(this.userData[i].zjhm == this.signZjhm){
+                    grInfo = this.userData[i];
+                }
+            }
+			//将签名图片传给后台
+			this.$http.post(
+					'/file/upload',
+					{
+						zjxh: 15,
+						ywbh: this.ywbh,
+						zjmc: '电子签名',
+						ywmcxh: -1,
+						czzt: grInfo.grqch,
+						czztdm: grInfo.zjhm,
+						imgdata: this.singBase64,
+						suffix: 'png'
+					},
+					{
+						bitload: false
+					}
+				)
+				.then(res => {
+					this.$message.success("签名成功！")
+				});
+		},
         //清空签字版
         clearSignImg() {
             if (this.ip && this.machineCode) {
@@ -814,9 +953,9 @@ export default {
         testServer() {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/deviceInfo')).then(respData => {
-                    this.$message.info(respData)
+                    this.$message.success("连接成功！")
                 }).catch(err => {
-                    this.$message.error(err)
+                    this.$message.error('连接失败，请重新连接！')
                 })
             } else {
                 this.$message.error('请输入正确的连接码！')
@@ -844,6 +983,19 @@ export default {
 
     },
     created() {
+        this.userData = [];
+        for(let i = 0;this.jdGrData.length > i; i++){
+            if(this.jdGrData[i].qllb == this.config.qllb){
+                this.userData.push(this.jdGrData[i]);
+            }
+        }
+        for(let i = 0;this.ydGrData.length > i; i++){
+            if(this.ydGrData[i].qllb == this.config.qllb){
+                this.userData.push(this.ydGrData[i]);
+            }
+        }
+        
+
         this.http = axios.create()
         this.http.interceptors.request.use( config => {
            config.headers['Content-Type'] = 'text/plain'

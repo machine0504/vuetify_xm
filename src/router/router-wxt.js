@@ -1,4 +1,4 @@
-//路由 applclfyzy
+//路由 applclfyzy 
 export default [
 	{
 		path: '/wxt-test',
@@ -44,6 +44,12 @@ export default [
 		keepAlive: true,
 		auth: true
 	}
+},{
+	path: '/previewImg',
+	name: 'previewImg',
+	// component: () => import('@/pages/apply/applyzy_gov'),
+	//铜陵线下
+	component: () => import('@/pages/ext-device/previewImg'),
 }, {
 	path: '/applytys',
 	name: 'applytys',

@@ -113,7 +113,7 @@
 						<span>开始时间：{{rz.cjsj}}<br>{{rz.wcsj?'完成时间：'+rz.wcsj:"进行中"}}</span>
 						<br>
 						<span v-if="rz.wcsj">
-							{{rz.cjrmc+"："+rz.yjnr}}
+							{{rz.wcrmc+"："+rz.yjnr}}
 						</span>
 					</v-timeline-item>
 					<v-timeline-item right small v-if="ywrz.length==0">

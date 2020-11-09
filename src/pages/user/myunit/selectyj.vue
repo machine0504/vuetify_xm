@@ -4,7 +4,7 @@
       <v-icon slot="icon" color="warning" size="36">
         mdi-wifi-strength-alert-outline
       </v-icon>
-      {{ edit ? "请等待管理员审核!" : "请重新修改并提交!" }}
+      {{ edit ? "请等待法定代表人审核!" : "请重新修改并提交!" }}
     </v-banner>
     <v-form ref="form" lazy-validation v-model="valid">
       <v-row v-for="(value, key, i) in regisData" :key="i">

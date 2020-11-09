@@ -168,7 +168,7 @@
 				
 			</template>
 			
-			<tlxxDevice :ywbh="ywbh" :zjlbDataYtj="zjlbData"></tlxxDevice>
+			<tlxxDevice :config="{qllb:'所有权',...ywdy.hddy}" :jdGrData="modulesData.jd_gr" :ydGrData="modulesData.yd_gr" :htwh="htwh" :ywbh="ywbh" :zjlbDataYtj="zjlbData"></tlxxDevice>
 
 		</v-form>
 		<v-dialog
@@ -420,10 +420,10 @@ export default {
     },
 	methods: {
 		test(){
-			console.log("zjlbData---");
-			console.log(this.zjlbData);
-			console.log("zjlbLoadSt---");
-			console.log(this.zjlbLoadSt);
+			console.log("jd---");
+			console.log(this.modulesData.jd_gr);
+			console.log("yd---");
+			console.log(this.modulesData.yd_gr);
 		},
         //清空签字版
         clearSignImg() {
@@ -485,7 +485,7 @@ export default {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/device2/index')).then(respData => {//先进入主界面
                     this.pageInfo = 'index'
-					this.http.get(this.getServerUrl('/device2/sign')).then(respData => {
+					this.http.get(this.getServerUrl('/device2/sign2')).then(respData => {
 						this.pageInfo = 'sign'
 						this.$message.info("调用成功请签名")
 						this.dialogSign0 = false;
