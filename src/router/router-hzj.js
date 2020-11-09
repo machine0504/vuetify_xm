@@ -65,6 +65,15 @@ export default [
 		}
 	},
 	{
+		path: '/applyXianShou',
+		name: 'applyXianShou',
+		component: () => import('@/pages/apply/applyXianShou'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
 		path: '/detailYuShou',
 		name: 'detailYuShou',
 		component: () => import('@/pages/detail/detailYuShou'),
