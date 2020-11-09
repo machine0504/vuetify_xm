@@ -1270,7 +1270,7 @@ export default {
 		//人脸识别
 		async bitKycFn(callback){
 			//根据业务定义的sfsmrz 来判断是否要人脸识别 1需要
-			if (this.ywdy.hddy.sfsmrz == 0) {
+			if (this.ywdy.hddy.sfsmrz == 1) {
 				if(this.$bit.deviceType == 'Mobile'){
 					window.bitPlugins.bitKyc({ grqch: this.grInfo.grqch, zjhm: this.grInfo.zjhm }).then(async res1 => {
 						if (res1.msg == '活体核验成功') {
