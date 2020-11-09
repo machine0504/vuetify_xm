@@ -227,6 +227,18 @@
 				</div>
 			</template>	
 
+			<!-- 合同预览 -->
+			<template v-if="htyl && htyl.length > 0">
+				<div class="modules-div">
+					<div class="bit-title"><bit-title title="预售方案"></bit-title></div>
+					<div class="modules-content pa-2">
+						<v-btn class="px-0 pr-3" v-for="(ht, index) in htyl" :key="index" depressed text color="primary" @click="goContractFn(ht)">
+							<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
+						</v-btn>
+					</div>
+				</div>
+			</template>
+			
 			<!-- 从填写合同后返回 -->
 			<template v-if="this.ywbh != ''">
 				<!-- 维护合同 -->
@@ -311,6 +323,7 @@ export default {
 			bcysmj:0,
 			bcysts:0,
 			nsdj:null,//拟售单价
+			htyl: null,
 			ifShow:false,
 			selectYwxl:null,
 			qllxData: [],
@@ -518,6 +531,7 @@ export default {
 				}).catch(async err => {
 					await this.$loading.hide();
 				});
+			this.queryhtpageFn();
 		},
 		//保存业务
 		async saveFn(callback) {
@@ -661,11 +675,23 @@ export default {
 				});
 			});
 		},
+		//预览合同
+		async goContractFn(ht) {
+			if (ht.lj.indexOf('editContract') != -1) {
+				await this.$bit.router.push(`${ht.lj}${this.$bit.transformObjToUrl(this.modulesData.jd_ql.dyq).replace('?', '&')}`);
+			} else {
+				await this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + ht.lj) });
+			}
+		},
 		//根据ywbh获取合同
 		async queryhtpageFn(callback){
 			await this.$api.queryhtpage({ ywbh: `${this.ywbh}` }).then(async res=>{
 				if(res.htwh){
 					this.htwh = res.htwh[0]?res.htwh[0]:null;
+				}
+				if(res.htyl){
+					console.log('ht',res.htyl)
+					this.htyl = res.htyl ? res.htyl : null;
 				}
 				callback();
 			}).catch(async err=>{

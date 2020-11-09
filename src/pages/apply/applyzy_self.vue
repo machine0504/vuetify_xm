@@ -969,20 +969,23 @@ export default {
 										str: `分享二维码给${this.jdStr}`,
 										color: '#FF9652',
 										fn: async () => {
-											await this.signature(async () => {
-												await this.saveFn(async () => {
-													await this.ywConfirm(
-														async () => {
-															await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
-														},
-														{
-															sfyd,
-															qllb,
-															grlb
-														}
-													);
+											await this.bitKycFn(async()=>{
+												await this.signature(async () => {
+													await this.saveFn(async () => {
+														await this.ywConfirm(
+															async () => {
+																await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
+															},
+															{
+																sfyd,
+																qllb,
+																grlb
+															}
+														);
+													});
 												});
-											});
+											})
+											
 										}
 									}
 								]
@@ -996,20 +999,22 @@ export default {
 										str: `分享二维码给其他${this.ydStr}同意`,
 										color: '#FF9652',
 										fn: async () => {
-											await this.signature(async () => {
-												await this.saveFn(async () => {
-													await this.ywConfirm(
-														async () => {
-															await this.shareFn(this.ydStr, '/validatecode', 'autofill=' + ydQl);
-														},
-														{
-															sfyd,
-															qllb,
-															grlb
-														}
-													);
+											await this.bitKycFn(async ()=>{
+												await this.signature(async () => {
+													await this.saveFn(async () => {
+														await this.ywConfirm(
+															async () => {
+																await this.shareFn(this.ydStr, '/validatecode', 'autofill=' + ydQl);
+															},
+															{
+																sfyd,
+																qllb,
+																grlb
+															}
+														);
+													});
 												});
-											});
+											})
 										}
 									}
 								]
@@ -1260,6 +1265,31 @@ export default {
 					share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
 					shareType: sessionId
 				});
+			}
+		},
+		//人脸识别
+		async bitKycFn(callback){
+			//根据业务定义的sfsmrz 来判断是否要人脸识别 1需要
+			if (this.ywdy.hddy.sfsmrz == 1) {
+				if(this.$bit.deviceType == 'Mobile'){
+					window.bitPlugins.bitKyc({ grqch: this.grInfo.grqch, zjhm: this.grInfo.zjhm }).then(async res1 => {
+						if (res1.msg == '活体核验成功') {
+							if (callback) {
+								callback();
+							}
+						} else {
+							await this.$loading.hide();
+							this.$message.error(res1.msg);
+						}
+					});
+				}else{
+					await this.$loading.hide();
+					this.$bit.router.replace('/index');
+				}	
+			} else {
+				if (callback) {
+					callback();
+				}
 			}
 		}
 	}
