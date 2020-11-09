@@ -359,7 +359,12 @@ export default {
         //查看合同
         lookHt(ht){
             let hrefA = window.location.href.split("#")[0] + "#/";
-            let hrefB = encodeURIComponent(hrefA + ht.lj);
+						let htlx = ht.lj.split('wdlb=')[1];
+						if(htlx.indexOf('&')!=-1){
+							htlx=htlx.split('&')[0];
+						}
+						
+            let hrefB = encodeURIComponent(hrefA+"previewImg?tlxx_previewImg="+htlx+"_"+this.ywbh);
             this.http.get(this.getServerUrl('/device2/index')).then(respData => {
                 this.http.get(this.getServerUrl('/device2/sign?ht='+hrefB)).then(respData => {
                     this.$message.success("调用成功！")
@@ -737,7 +742,7 @@ export default {
         goSignPage() {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/device2/index')).then(respData => {
-                    this.http.get(this.getServerUrl('/device2/sign')).then(respData => {
+                    this.http.get(this.getServerUrl('/device2/sign2')).then(respData => {
                         this.$message.success("调用成功！")
                         this.pageInfo = 'sign'
                     })
