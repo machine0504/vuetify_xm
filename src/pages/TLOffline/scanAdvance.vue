@@ -86,7 +86,7 @@
     </v-card>
 		<!-- 按钮 -->
 		<div v-if="canUpload" class="mt-10 mb-4" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-			<v-btn  class="px-5 mx-2" x-large width="200" height="60" color="primary">
+			<v-btn  class="px-5 mx-2" x-large width="200" height="60" color="primary" @click="refreshFn">
 				<span style="font-size: 20px; letter-spacing: 20px;padding-left: 20px;">提交</span>
 			</v-btn>
 		</div>
@@ -312,6 +312,10 @@ import Vue from 'vue';
         // });
         
     },
+		//刷新
+		refreshFn(){
+			window.location.reload()
+		}
   },
   }
 </script>
