@@ -782,14 +782,14 @@ export default {
 							val.lxdh = res.lxdh?res.lxdh:(val.lxdh?val.lxdh:'');
 							val.wxno = res.wxno?res.wxno:(val.wxno?val.wxno:'');
 							yd_gr_count++;
-							if(yd_gr_length==yd_gr_count){
+							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
 								if(callback){
 									callback()
 								}
 							}
 						}).catch(err=>{
 							yd_gr_count++;
-							if(yd_gr_length==yd_gr_count){
+							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
 								if(callback){
 									callback()
 								}
@@ -811,14 +811,14 @@ export default {
 							val.lxdh = res.lxdh?res.lxdh:(val.lxdh?val.lxdh:'');
 							val.wxno = res.wxno?res.wxno:(val.wxno?val.wxno:'');
 							jd_gr_count++;
-							if(jd_gr_length==jd_gr_count){
+							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
 								if(callback){
 									callback()
 								}
 							}
 						}).catch(err=>{
 							jd_gr_count++;
-							if(jd_gr_length==jd_gr_count){
+							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
 								if(callback){
 									callback()
 								}
