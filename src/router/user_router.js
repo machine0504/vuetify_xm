@@ -63,6 +63,11 @@ export default [{
   path: '/user/myunit/selectyj',
   name: 'selectyj',
   component: () => import('../pages/user/myunit/selectyj')
+},
+{
+  path: '/user/myunit/removeuser',
+  name: 'removeuser',
+  component: () => import('../pages/user/myunit/removeuser')
 },{
   path: '/user/myaddress',
   name: 'myaddress',
