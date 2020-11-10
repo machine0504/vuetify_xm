@@ -81,18 +81,14 @@
             v-for="(item, i) in memberData"
             :key="i"
             @click="
-              sureMember(i, item.grxh, item.isadmin, item.grlb, item.grqch)
+              sureMember(i, item.grxh, item.roleid, item.grdwj, item.grqch)
             "
           >
             <v-expansion-panel-header>
               {{ item.grqch }}
               <span
                 >({{
-                  item.isadmin === 1
-                    ? item.grlb === "法定代表人"
-                      ? item.grlb
-                      : "单位管理员"
-                    : item.grlb
+                  item.grdwj
                 }})</span
               >
             </v-expansion-panel-header>
@@ -102,7 +98,7 @@
                   <v-text-field
                     dense
                     disabled
-                    v-model="item.grlb"
+                    v-model="item.grdwj"
                     prepend-icon="mdi-podium"
                     label="个人类别"
                   ></v-text-field>
@@ -136,7 +132,7 @@
           color="primary"
           :disabled="disabled"
           :dark="!disabled"
-          v-if="memberShow"
+          v-if="memberShow&&!adminshow&&!usershow"
           @click="authorRity"
           >权限管理</v-btn
         >
@@ -145,7 +141,7 @@
           :disabled="disabled"
           @click="detach"
           :dark="!disabled"
-          v-if="memberShow"
+          v-if="memberShow&&!adminshow&&!usershow"
           >移除成员</v-btn
         >
       </v-card-actions>
@@ -155,7 +151,7 @@
           color="primary"
           :disabled="disabled"
           :dark="!disabled"
-          v-if="memberShow && adminshow"
+          v-if="!memberShow&&adminshow&&!usershow"
           @click="setadmin"
           >授予单位管理员</v-btn
         >
@@ -163,11 +159,11 @@
           color="red"
           :disabled="disabled"
           :dark="!disabled"
-          v-if="memberShow && adminshow"
+          v-if="!memberShow&&adminshow&&!usershow"
           @click="retadmin"
           >取消单位管理员</v-btn
         >
-        <v-btn color="blue darken-1" dark @click="unbind" v-if="!memberShow"
+        <v-btn color="blue darken-1" dark @click="unbind" v-if="!memberShow&&!adminshow&&usershow"
           >解除绑定</v-btn
         >
       </v-card-actions>
@@ -251,6 +247,7 @@ export default {
       //判断是不是单位管理员
       memberShow: true,
       adminshow: true,
+      usershow:true,
       //角色切换
       item: 0,
       items: [],
@@ -259,6 +256,8 @@ export default {
       //活动状态
       hdzt: "",
       grqch: "",
+      //法定代表人
+      fddbrzjhm:""
     };
   },
   async created() {
@@ -342,12 +341,35 @@ export default {
               : res.dwinfo.dwlb;
           this.sshy = res.dwinfo.sshy;
           this.dwxh = res.dwinfo.dwxh;
-          this.grlb = res.userinfo.grlb;
           this.$http
             .post("/organization/management/getAllPerson", {})
             .then((res) => {
               console.log(res);
               this.memberData = res.rows;
+              let zjhm=JSON.parse(localStorage.getItem('_userinfo')).zjhm
+              this.memberData.forEach(v=>{
+                if(v.zjhm===zjhm){
+                  this.grlb = v.grdwj;
+                  if(v.roleid==50){
+                    this.memberShow=true;
+                    this.adminshow = false;
+                    this.usershow=false
+                  }
+                  else if(v.roleid==51){
+                    this.adminshow=true
+                    this.memberShow=false;
+                    this.usershow=false
+                  }
+                  else{
+                    this.adminshow=false
+                    this.memberShow=false
+                    this.usershow=true
+                  }
+                }
+                if(v.roleid==51){
+                  this.fddbrzjhm=v.zjhm
+                }
+              })
             });
         } else {
           this.nousershow = false;
@@ -362,16 +384,6 @@ export default {
               text: "暂不需要",
             },
           ]);
-        }
-        if (this.isadmin === 1) {
-          this.memberShow = true;
-          if (res.userinfo.grlb === "法定代表人") {
-            this.adminshow = true;
-          } else {
-            this.adminshow = false;
-          }
-        } else {
-          this.memberShow = false;
         }
       });
       let dqjs = JSON.parse(localStorage.getItem("_userinfo")).dwinfo
@@ -494,10 +506,10 @@ export default {
       ]);
     },
     //选中成员
-    sureMember(i, grxh, isadmin, grlb, grqch) {
+    sureMember(i, grxh, roleid, grdwj, grqch) {
       this.grqch = grqch;
       if (this.grlb === "法定代表人") {
-        if (this.index !== i && grlb === "用户") {
+        if (this.index !== i && grdwj!=='法定代表人') {
           this.disabled = false;
           this.index = i;
           this.grxh = grxh;
@@ -505,8 +517,8 @@ export default {
           this.disabled = true;
           this.index = "";
         }
-      } else if (this.grlb === "用户" && this.isadmin === 1) {
-        if (this.index !== i && isadmin !== 1) {
+      } else if (this.grlb === "单位管理员") {
+        if (this.index !== i && roleid == null) {
           this.disabled = false;
           this.index = i;
           this.grxh = grxh;
@@ -581,7 +593,7 @@ export default {
         let sessionId = "shareConfig_" + this.$bit.uuid();
         this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
         this.$bit.router.replace("/share", {
-          share: `bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&dwxh=${this.dwxh}`,
+          share: `bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&fddbrzjhm=${this.fddbrzjhm}`,
           shareType: sessionId,
         });
       }
