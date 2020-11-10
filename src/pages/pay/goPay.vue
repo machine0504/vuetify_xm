@@ -427,6 +427,9 @@ watch: {
                     share: encodeURIComponent(res.payUrl),
                     shareType: ''
                 });
+            }else if(window.baseConfig.versionType.indexOf('盐城')!=-1){//铜陵生成二维码识别
+                //调用我的盐城APP  sdk
+                this.calliosnative(res.payUrl);
             }else{
                 this.$bit.router.push('/goThreePage',{payUrl: res.payUrl});
                 this.getPayList();
@@ -434,6 +437,19 @@ watch: {
 
             // this.$bit.router.back();
         });
+    },
+    calliosnative(payUrl){//调用我的盐城APP  sdk
+        let iFrame = null;
+        iFrame = document.createElement('iframe');
+        iFrame.setAttribute('src',payUrl);
+        iFrame.setAttribute('style','display:none;');
+        iFrame.setAttribute('height','0px');
+        iFrame.setAttribute('width','0px');
+        iFrame.setAttribute('frameborder','0');
+        document.body.appendChild(iFrame);
+        //发起请求后iFrame就没用了，需除掉
+        iFrame.parentNode.removeChild(iFrame);
+        iFrame = null;
     },
     async submit(){
         let data = {};
