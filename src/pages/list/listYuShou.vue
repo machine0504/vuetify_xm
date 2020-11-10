@@ -465,10 +465,18 @@ export default {
 
 			this.$http.post("/v2/business/validateCanDone", data).then(res => {//校验房屋是否有在办理
 				this.$store.commit("userInfo/set", choosedArr2);//将勾选的房屋存到storage里面
-				this.$router.push({
-					path: "/applyYuShou",
-					query:{ ywxh:this.ywxh,kfdwmc:this.kfdwmc}
-				});
+				if(this.ywxh=='15781'){
+					this.$router.push({
+						path: "/applyYuShou",
+						query:{ ywxh:this.ywxh,kfdwmc:this.kfdwmc}
+					});
+				}else{
+					this.$router.push({
+						path: "/applyXianShou",
+						query:{ ywxh:this.ywxh,kfdwmc:this.kfdwmc}
+					});
+				}
+				
 			});
 		},
 		//楼盘表部分-------

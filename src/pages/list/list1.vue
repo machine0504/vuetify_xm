@@ -768,8 +768,10 @@ export default {
 		},
 		//详情
 		async goDetailFn(item) {
-			if (item.llywmc.indexOf('许可') != -1) {
+			if (item.llywmc.indexOf('预售许可') != -1) {
 				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+			}else if(item.llywmc.indexOf('现售许可') != -1){
+				this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			} else if (window.baseConfig.versionType.indexOf('铜陵') != -1 && this.grInfo.dqdwlb.indexOf('资规') != -1) {
 				this.$bit.router.push('/detail_tlxx', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			} else {
@@ -780,8 +782,8 @@ export default {
 		//20200928 现在是发起人 可取消 判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
 		isFQR(item) {
 			let isFQR = false;
-			if (item.hdmc == '申请' && item.ywmcxh == '15781') {
-				//预售许可业务单独判断
+			if (item.hdmc == '申请' && (item.ywmcxh == '15781' || item.ywmcxh == '15931')) {
+				//预售\现售许可业务单独判断
 				let grqch = item.jd_grqch;
 				let zjhm = item.jd_zjhm;
 				if (this.grInfo.dqdwlb == '开发企业' && grqch && grqch != null && zjhm && zjhm != null) {
