@@ -580,7 +580,7 @@ export default {
 					hxh: this.hxh
 				}
 			};
-			await this.$http.post('/businesswqba/getwqba', data,{bitload:false}).then(res=>{
+			await this.$http.post('/businesswqba/getwqba', data,{bitload:false}).then(async res=>{
 				console.log('住建返回的数据:',res)
 				await this.getHouseDetail1()
 			})
