@@ -17,7 +17,7 @@
 							label="是否已网签"
 							v-model="keyword.type"
 							@change="sfywqChangeFn"
-							:items="[{ text: '是', value: 'hascontract' },{ text: '否', value: 'nocontract' }]"
+							:items="[{ text: '是', value: 'hascontract' }]"
 						></bit-select>
 					</template>
 				</div>
