@@ -21,7 +21,7 @@
                 消费者
               </v-chip>
               <v-row>
-                <v-col :cols="cols" v-for="(item, i) in xfzitems" :key="i">
+                <v-col cols="12" v-for="(item, i) in xfzitems" :key="i">
                   <v-radio
                     :label="
                       item.dickey.indexOf('有房家庭') !== -1

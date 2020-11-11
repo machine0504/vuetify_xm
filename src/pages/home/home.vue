@@ -246,7 +246,8 @@ import {
   showMenu1,
   showMenu2,
   showMenu3,
-  showMenu4
+  showMenu4,
+  setting
 } from "./func";
 export default {
   components: {
@@ -775,6 +776,8 @@ export default {
               let menuarr = [
                 "期房买卖抵(买卖)",
                 "期房买卖",
+                "现房买卖",
+                "现房买卖抵(买卖)",
                 "在建工程抵押",
                 "文档新建-填写",
                 "文档新建-审核"
@@ -791,6 +794,9 @@ export default {
               // ).expanArray;
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
+              //菜单名称修改
+              this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //
               //this.expanArray = spellRow(this.expanArray);
               arrdata=spellRow(arrdata)
               let homedata=indexdata().kfqy
@@ -1069,6 +1075,9 @@ export default {
             ).typeArray;
             //中文拼音排序
             this.typeArray = spellRow(this.typeArray);
+            //菜单名称修改
+            this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+            //
             this.expanArray = spellRow(this.expanArray);
             arrdata=spellRow(arrdata)
             let homedata=indexdata().xfz

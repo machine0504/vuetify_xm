@@ -13,11 +13,6 @@
 				<v-list-item v-for="(item, i) in items" :key="i" :to="item.to">
 					<v-list-item-icon><v-icon v-text="item.icon" color="info"></v-icon></v-list-item-icon>
 					<v-list-item-content v-if="item.text === '退出登录'" @click="logout"><v-list-item-title v-text="item.text"></v-list-item-title></v-list-item-content>
-
-					<!-- <v-list-item-content v-else-if="item.text === '我的信息'" @click="go_detail(1)"><v-list-item-title v-text="item.text"></v-list-item-title></v-list-item-content>
-
-					<v-list-item-content v-else-if="item.text === '我的注销'" @click="go_detail(2)"><v-list-item-title v-text="item.text"></v-list-item-title></v-list-item-content> -->
-
 					<v-list-item-content v-else><v-list-item-title v-text="item.text"></v-list-item-title></v-list-item-content>
 				</v-list-item>
 				<v-list-item v-if="cordova&&dqversion">
@@ -55,29 +50,16 @@ export default {
 			this.items = [
 				{ text: '返回首页', icon: 'mdi-home', to: '/index' },
 				{ text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
-				{
-					text: '修改手机',
-					icon: 'mdi-tablet-android',
-					to: '/user/resetmobile'
-				},
-				// { text: '我的信息', icon: 'mdi-account-edit', to: '' },
-				// { text: '我的注销', icon: 'mdi-account-cancel', to: '' },
+				{ text: '修改手机', icon: 'mdi-tablet-android', to: '/user/resetmobile'},
 				{ text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
-				// { text: '我的家庭', icon: 'mdi-home-analytics', to: '/user/myhome' },
 				{ text: '我的房屋', icon: 'mdi-folder-home-outline', to: '/user/myhouses' },
-				// { text: '平台维护', icon: 'mdi-brightness-7', to: '/maintain_btsw' },
-				// { text: '切换单位', icon: 'mdi-meditation', to: '/user/swtichroles' },
 				{ text: '退出登录', icon: 'mdi-handball', to: '' }
 			];
 		} else {
 			this.items = [
 				{ text: '返回首页', icon: 'mdi-home', to: '/index' },
 				{ text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
-				// { text: '我的家庭', icon: 'mdi-home-analytics', to: '/user/myhome' },
 				{ text: '我的房屋', icon: 'mdi-cup-water', to: '/user/myhouses' },
-				// { text: '平台维护', icon: 'mdi-brightness-7', to: '/maintain_btsw' },
-				// { text: '我的信息', icon: 'mdi-account-edit', to: '' },
-				// { text: '切换单位', icon: 'mdi-meditation', to: '/user/swtichroles' },
 				{ text: '退出登录', icon: 'mdi-handball', to: '' }
 			];
 		}
@@ -85,35 +67,22 @@ export default {
 			this.src = require('../../assets/userbg.jpg');
 		}
 		if (localStorage['isToken'] !== undefined) {
-			// await this.$http.get('/v1/user/getSession').then(res => {
-				// console.log(res)
-				let res=JSON.parse(localStorage.getItem('_userinfo'))
-				this.grqch = res.grqch
-				this.dqjs = res.dqdwlb.indexOf('消费者')!==-1
-				?'游客':res.dqdwlb.indexOf('有房家庭')!==-1
-				?'购房家庭和有房家庭':res.dqdwlb.indexOf('有房单位')!==-1
-				?'购房企业和有房企业':res.dqdwlb.indexOf('住建/房管')!==-1
-				?'住建/房管局':res.dqdwlb.indexOf('权籍调查企业')!==-1
-				?'权调企业':res.dqdwlb
-				//超级管理员
-				if (res.grxh === 1) {
-					this.items.push({
-						text: '管理设置',
-						icon: 'mdi-youtube-studio',
-						to: '/user/setting'
-					});
-				}
-			// });
-			//特殊用户切换角色 --amazon
-			// await this.$http.get('/restGridController/getAllGridData?_code=202007050001').then(res => {
-			// 	if (res.length > 0) {
-			// 		this.items.push({
-			// 			text: '切换账号',
-			// 			icon: 'mdi-account-search',
-			// 			to: '/user/swtichuser'
-			// 		});
-			// 	}
-			// });
+			let res=JSON.parse(localStorage.getItem('_userinfo'))
+			this.grqch = res.grqch
+			this.dqjs = res.dqdwlb.indexOf('消费者')!==-1
+			?'游客':res.dqdwlb.indexOf('有房家庭')!==-1
+			?'购房家庭和有房家庭':res.dqdwlb.indexOf('有房单位')!==-1
+			?'购房企业和有房企业':res.dqdwlb.indexOf('住建/房管')!==-1
+			?'住建/房管局':res.dqdwlb.indexOf('权籍调查企业')!==-1
+			?'权调企业':res.dqdwlb
+			//超级管理员
+			if (res.grxh === 1) {
+				this.items.push({
+					text: '管理设置',
+					icon: 'mdi-youtube-studio',
+					to: '/user/setting'
+				});
+			}
 		} else {
 			this.$router.push('/');
 		}
