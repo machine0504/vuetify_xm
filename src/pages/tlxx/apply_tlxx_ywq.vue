@@ -582,14 +582,13 @@ export default {
 			};
 			await this.$http.post('/businesswqba/getwqba', data,{bitload:false}).then(res=>{
 				console.log('住建返回的数据:',res)
-				//
+				await this.getHouseDetail1()
 			})
 		},
 		//获取房屋信息 不动产返回的数据
 		async getHouseDetail1() {
 			let data = { ...this.$route.query, ...{ ywxh: this.ywxh, hdjdydm: this.hdjdydm, hxh: this.hxh } };
-			await this.$api
-				.getHouseDetail(data)
+			await this.$api.getHouseDetail(data)
 				.then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
 
