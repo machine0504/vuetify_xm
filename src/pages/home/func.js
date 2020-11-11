@@ -2,7 +2,7 @@
 import Vue from 'vue'
 //添加菜单+路由 
 /*开发企业，银行，法院*/
-function menuRouter(res, dwlb, typeArray) {
+function menuRouter(res, dwlb, typeArray, shzt) {
     console.log(res)
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
@@ -11,10 +11,17 @@ function menuRouter(res, dwlb, typeArray) {
                     typeArray.push({
                         name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[0],
                         fn: () => {
-                            Vue.prototype.$bit.router.push(
-                                sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
-                                true
-                            );
+                            if(shzt==='已审核'){
+                                Vue.prototype.$bit.router.push(
+                                    sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
+                                    true
+                                );
+                            }
+                            else{
+                                Vue.prototype.$confirm('请等待法人代表审核通过', [
+                                    { text: '知道啦' }
+                                ])
+                            }
                         },
                         show: true,
                         src: (function () {
@@ -36,10 +43,17 @@ function menuRouter(res, dwlb, typeArray) {
                     typeArray.push({
                         name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
                         fn: () => {
-                            Vue.prototype.$bit.router.push(
-                                sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
-                                true
-                            );
+                            if (shzt === '已审核') {
+                                Vue.prototype.$bit.router.push(
+                                    sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
+                                    true
+                                );
+                            }
+                            else {
+                                Vue.prototype.$confirm('请等待法人代表审核通过', [
+                                    { text: '知道啦' }
+                                ])
+                            }
                         },
                         show: true,
                         src: (function () {
@@ -61,14 +75,21 @@ function menuRouter(res, dwlb, typeArray) {
     return typeArray
 }
 //体验师
-function menuRouter1(res, grlb, typeArray) {
+function menuRouter1(res, grlb, typeArray,shzt) {
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
             if (sunItem.xtmc === '一体化') {
                 typeArray.push({
                     name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[0],
                     fn: () => {
-                        Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                        if(shzt==='已审核'){
+                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                        }
+                        else{
+                            Vue.prototype.$confirm('请等待法人代表审核通过', [
+                                { text: '知道啦' }
+                            ])
+                        }
                     },
                     show: true,
                     src: (function () {
@@ -86,7 +107,14 @@ function menuRouter1(res, grlb, typeArray) {
                 typeArray.push({
                     name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
                     fn: () => {
-                        Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                        if(shzt==='已审核'){
+                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                        }
+                        else{
+                            Vue.prototype.$confirm('请等待法人代表审核通过', [
+                                { text: '知道啦' }
+                            ])
+                        }
                     },
                     show: true,
                     src: (function () {
@@ -105,7 +133,7 @@ function menuRouter1(res, grlb, typeArray) {
     return typeArray
 }
 //其它
-function menuRouter2(res, typeArray) {
+function menuRouter2(res, typeArray,shzt) {
     console.log(res)
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
@@ -113,9 +141,16 @@ function menuRouter2(res, typeArray) {
                 typeArray.push({
                     name: sunItem.sjywmc,
                     fn: () => {
-                        Vue.prototype.$bit.router.push(
-                            sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
-                        );
+                        if(shzt==='已审核'){
+                            Vue.prototype.$bit.router.push(
+                                sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                            );
+                        }
+                        else{
+                            Vue.prototype.$confirm('请等待法人代表审核通过', [
+                                { text: '知道啦' }
+                            ])
+                        }
                     },
                     show: true,
                     src: require('../../assets/icon.png')
@@ -124,9 +159,16 @@ function menuRouter2(res, typeArray) {
                 typeArray.push({
                     name: sunItem.sjywmc + '-' + sunItem.hdmc,//业务名称+步骤
                     fn: () => {
-                        Vue.prototype.$bit.router.push(
-                            sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
-                        );
+                        if(shzt==='已审核'){
+                            Vue.prototype.$bit.router.push(
+                                sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                            );
+                        }
+                        else{
+                            Vue.prototype.$confirm('请等待法人代表审核通过', [
+                                { text: '知道啦' }
+                            ])
+                        }
                     },
                     show: true,
                     src: require('../../assets/icon.png')
@@ -138,15 +180,22 @@ function menuRouter2(res, typeArray) {
 }
 //添加菜单+路由 
 /*住建-资规*/
-function menuRouter3(res, typeArray) {
+function menuRouter3(res, typeArray,shzt) {
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
             typeArray.push({
                 name: sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称+步骤
                 fn: () => {
-                    Vue.prototype.$bit.router.push(
-                        sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
-                    );
+                    if(shzt==='已审核'){
+                        Vue.prototype.$bit.router.push(
+                            sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                        );
+                    }
+                    else{
+                        Vue.prototype.$confirm('请等待法人代表审核通过', [
+                            { text: '知道啦' }
+                        ])
+                    }
                 },
                 show: true,
                 src: (function () {
@@ -167,7 +216,7 @@ function menuRouter3(res, typeArray) {
 }
 //添加菜单+路由 
 /*消费者*/
-function userRouter(res, grlb, typeArray) {
+function userRouter(res, grlb, typeArray,shzt) {
     console.log(res);
     res.forEach((item, i) => {
         //消费者
@@ -176,7 +225,14 @@ function userRouter(res, grlb, typeArray) {
                 typeArray.push({
                     name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[1],
                     fn: () => {
-                        Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                        if(shzt==='已审核'){
+                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                        }
+                        else{
+                            Vue.prototype.$confirm('请等待法人代表审核通过', [
+                                { text: '知道啦' }
+                            ])
+                        }
                     },
                     show: true,
                     src: (function () {
@@ -194,7 +250,14 @@ function userRouter(res, grlb, typeArray) {
                 typeArray.push({
                     name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[1] + '-' + sunItem.hdmc,
                     fn: () => {
-                        Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                        if(shzt==='已审核'){
+                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                        }
+                        else{
+                            Vue.prototype.$confirm('请等待法人代表审核通过', [
+                                { text: '知道啦' }
+                            ])
+                        }
                     },
                     show: true,
                     src: (function () {
@@ -255,7 +318,7 @@ function showMenu(menuarr, typeArray, expanArray) {
 function showMenu1(typeArray) {
     let liarr = [];
     typeArray.forEach((v) => {
-        if ((v.name.indexOf('期房买卖') !== -1&&v.name!=='期房买卖-申请'&&v.name!=='期房买卖抵(买卖)-申请') || (v.name.indexOf('在建工程抵押') !== -1&&v.name!=='在建工程抵押-申请') || (v.name.indexOf('存量房抵押') !== -1&&v.name!=='存量房抵押-申请'&&v.name.indexOf('存量房抵押注销')===-1) || (v.name.indexOf('存量房租赁') !== -1&&v.name!=='存量房租赁-申请') || (v.name.indexOf('存量房转移') !== -1&&v.name!=='存量房转移（买卖）-申请') || (v.name.indexOf('存量房买卖抵') !== -1&&v.name!=='存量房买卖抵(买卖)-申请')) {
+        if ((v.name.indexOf('期房买卖') !== -1 && v.name !== '期房买卖-申请' && v.name !== '期房买卖抵(买卖)-申请') || (v.name.indexOf('在建工程抵押') !== -1 && v.name !== '在建工程抵押-申请') || (v.name.indexOf('存量房抵押') !== -1 && v.name !== '存量房抵押-申请' && v.name.indexOf('存量房抵押注销') === -1) || (v.name.indexOf('存量房租赁') !== -1 && v.name !== '存量房租赁-申请') || (v.name.indexOf('存量房转移') !== -1 && v.name !== '存量房转移（买卖）-申请') || (v.name.indexOf('存量房买卖抵') !== -1 && v.name !== '存量房买卖抵(买卖)-申请')) {
             liarr.push(v);
         }
     });

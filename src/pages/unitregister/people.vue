@@ -185,6 +185,8 @@ export default {
       bz: false,
       //当前选择单位类别
       dqstate: true,
+      //keepalive
+      keepalive:true
     };
   },
   components: {
@@ -508,9 +510,9 @@ export default {
               }
             });
         }
-        //有房单位&有房家庭
+        //有房家庭
         else {
-          if (this.dwlb === "有房单位" || this.dwlb === "有房家庭") {
+          if (this.dwlb === "有房家庭") {
             await this.$http
               .post("/organization/register", {
                 dwlb: this.dwlb,
@@ -528,32 +530,6 @@ export default {
                 }
               });
           }
-          // if (this.dwlb === "研发人员" || this.dwlb === "体验用户") {
-          //   this.$http.post("/v1/user/account/bindOrg", {
-          //       dwxh: this.dwlb === "研发人员" ? 520 : 521,
-          //       grxh: JSON.parse(localStorage.getItem("_userinfo")).grxh,
-          //     }).then((res) => {
-          //       this.$confirm("注册成功,请重新登录", [
-          //         {
-          //           text: "知道了",
-          //           onPress: () => {
-          //             //清除后台token
-          //             let tempSelectList = this.$bit.storage.getItem(
-          //               "tempSelectList"
-          //             );
-          //             this.$http.get("/sys/login/logout").then((res) => {
-          //               this.$bit.storage.clear();
-          //               this.$bit.session.clear();
-          //               if (tempSelectList) {
-          //                 this.$bit.storage.setItem("tempSelectList",tempSelectList);
-          //               }
-          //               this.$router.push("/login");
-          //             });
-          //           },
-          //         },
-          //       ]);
-          //     });
-          // }
         }
       }
     },
@@ -565,6 +541,7 @@ export default {
       switch (e) {
         case "开发企业":
         case "政策性企业":
+        case "有房单位":
           this.company = true;
           this.money = false;
           this.government = false;
@@ -625,7 +602,7 @@ export default {
           break;
         default:
           this.government = true;
-          if (e === "有房单位" || e === "有房家庭") {
+          if (e === "有房家庭") {
             this.government = false;
             this.dqstate = true;
           }

@@ -43,10 +43,10 @@ export default [{
   path: '/user/myhouses',
   name: 'myhouses',
   component: () => import('../pages/user/tranfer/myhouses'),
-  meta:{
-    keepAlive: true,
-		auth: true
-  }
+  // meta:{
+  //   keepAlive: true,
+	// 	auth: true
+  // }
 }, {
   path: '/user/entry',
   name: 'addhouse',
