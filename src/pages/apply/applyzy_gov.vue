@@ -178,7 +178,7 @@ import ydGr from '@/components/modules/yd-gr.vue';
 import jdGr from '@/components/modules/jd-gr.vue';
 import ydF from '@/components/modules/yd-f.vue';
 import jdF from '@/components/modules/jd-f.vue';
-import ydQl from '@/components/modules/yd-ql-1.vue';
+import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import ydht from "@/components/modules/ydht.vue";
 import ems from "@/components/modules/ems.vue";
