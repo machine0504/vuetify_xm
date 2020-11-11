@@ -439,17 +439,7 @@ watch: {
         });
     },
     calliosnative(payUrl){//调用我的盐城APP  sdk
-        let iFrame = null;
-        iFrame = document.createElement('iframe');
-        iFrame.setAttribute('src',payUrl);
-        iFrame.setAttribute('style','display:none;');
-        iFrame.setAttribute('height','0px');
-        iFrame.setAttribute('width','0px');
-        iFrame.setAttribute('frameborder','0');
-        document.body.appendChild(iFrame);
-        //发起请求后iFrame就没用了，需除掉
-        iFrame.parentNode.removeChild(iFrame);
-        iFrame = null;
+        window.webkit.messageHandlers.calliosnative.postMessage({url:payUrl})
     },
     async submit(){
         let data = {};
