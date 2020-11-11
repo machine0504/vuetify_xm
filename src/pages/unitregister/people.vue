@@ -202,7 +202,7 @@ export default {
         v.dickey.indexOf("有房家庭") !== -1
       ) {
         if (v.dickey.indexOf("有房家庭") !== -1) {
-          this.xfzitems.unshift(v);
+          //this.xfzitems.unshift(v);
         } else {
           this.xfzitems.push(v);
         }
