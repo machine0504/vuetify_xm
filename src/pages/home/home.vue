@@ -795,7 +795,7 @@ export default {
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
-              this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
               //
               //this.expanArray = spellRow(this.expanArray);
               arrdata=spellRow(arrdata)
@@ -1062,10 +1062,8 @@ export default {
             let menuarr = [
               "存量房买卖抵(买卖)",
               "存量房转移（买卖）",
-              "存量房抵押",
-              "现房抵押",
               "现房买卖",
-              "现房买卖抵(抵押)",
+              // "现房买卖抵(抵押)",
               "现房买卖抵(买卖)"
             ];
             this.typeArray = showMenu(
@@ -1085,19 +1083,19 @@ export default {
             arrdata.forEach((v) => {
               if (
                 v.name === "现房抵押" ||
-                v.name === "现房买卖" ||
+                v.name === "新购商品房办证(全款)" ||
                 v.name === "现房买卖抵(抵押)" ||
-                v.name === "现房买卖抵(买卖)" ||
+                v.name === "新购商品房办证(贷款)" ||
                 v.name === "现房最高额抵押" 
               ) {
                 homedata[0].data.push(v);
               } else if (
                 v.name === "存量房抵押" ||
-                v.name === "存量房转移（买卖）" ||
+                v.name === "二手房买卖(买家全款)" ||
                 v.name === "存量房主更名" ||
                 v.name === "存量房主更物" ||
                 v.name === "存量房主更内容" ||
-                v.name === "存量房买卖抵(买卖)" ||
+                v.name === "二手房买卖(买家贷款)" ||
                 v.name === "存量房解抵买卖" ||
                 v.name === "存量房解抵买卖抵" ||
                 v.name === "存量房最高额抵押"

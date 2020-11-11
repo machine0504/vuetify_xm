@@ -667,7 +667,7 @@ function indexdata() {
     }
     return homedata
 }
-//有房家庭菜单名称修改
+//有房家庭-开发企业菜单名称修改
 function setting(dwlb,typeArray) {
     if (window.baseConfig.versionType.indexOf('连云港') !== -1) {
         if(dwlb.indexOf('有房家庭')!==-1){
@@ -677,6 +677,12 @@ function setting(dwlb,typeArray) {
                 }
                 else if (v.name.indexOf('存量房转移') !== -1) {
                     v.name = '二手房买卖(买家全款)'
+                }
+                else if(v.name==='现房买卖'){
+                    v.name = '新购商品房办证(全款)'
+                }
+                else if(v.name.indexOf('现房买卖抵')!== -1){
+                    v.name = '新购商品房办证(贷款)'
                 }
             })
         }
