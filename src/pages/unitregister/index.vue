@@ -15,9 +15,7 @@
 import people from "./people.vue";
 export default {
   data() {
-    return {
-
-    };
+    return {};
   },
   components: {
     "my-unit": people,
