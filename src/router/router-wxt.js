@@ -37,9 +37,23 @@ export default [
 },{
 	path: '/applyzy_gov',
 	name: 'applyzy_gov',
-	// component: () => import('@/pages/apply/applyzy_gov'),
-	//铜陵线下
+	component: () => import('@/pages/apply/applyzy_gov'),
+	meta: {
+		keepAlive: true,
+		auth: true
+	}
+},{
+	path: '/applyzy_tlxx',
+	name: 'applyzy_tlxx',
 	component: () => import('@/pages/tlxx/apply_tlxx'),
+	meta: {
+		keepAlive: true,
+		auth: true
+	}
+},{
+	path: '/applyzy_tlxx_ywq',
+	name: 'applyzy_tlxx_ywq',
+	component: () => import('@/pages/tlxx/apply_tlxx_ywq'),
 	meta: {
 		keepAlive: true,
 		auth: true
@@ -102,15 +116,6 @@ export default [
 	path: '/list',
 	name: 'list',
 	component: () => import('@/pages/list/list'),
-	meta: {
-		// //新加
-		// keepAlive:true,
-		auth: true
-	}
-}, {
-	path: '/list1',
-	name: 'list1',
-	component: () => import('@/pages/list/list1'),
 	meta: {
 		// //新加
 		// keepAlive:true,

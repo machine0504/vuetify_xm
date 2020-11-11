@@ -359,8 +359,10 @@ export default {
 						await this.getPageConfigFn(async () => {
 							await this.getZjlbFn(async () => {
 								await this.getDetailDataFn(async () => {
-									await this.queryhtpageFn(async () => {
-										await this.getRightHolderConfirmData();
+									await this.getLxxxFn(async ()=>{
+										await this.queryhtpageFn(async () => {
+											await this.getRightHolderConfirmData();
+										})
 									});
 								});
 							});
@@ -1447,8 +1449,79 @@ export default {
 					callback();
 				}
 			}
+		},
+		//查询 将登 已登的联系电话 微信
+		async getLxxxFn(callback){
+			let yd_gr_length = 0;
+			let yd_gr_count = 0;
+			let jd_gr_length = 0;
+			let jd_gr_count = 0;
+			if(this.modulesData.yd_gr.length>0){
+				this.modulesData.yd_gr.forEach(val=>{
+					if(val.qllb==this.ywdy.hddy.hdczqllb){
+						yd_gr_length++;
+						this.$api.getLxxx({
+							grqch:val.grqch,
+							zjlb:val.zjlb?val.zjlb:'',
+							zjhm:val.zjhm?val.zjhm:''
+						}).then(res=>{
+							val.lxdh = res.lxdh?res.lxdh:(val.lxdh?val.lxdh:'');
+							val.wxno = res.wxno?res.wxno:(val.wxno?val.wxno:'');
+							yd_gr_count++;
+							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
+								if(callback){
+									callback()
+								}
+							}
+						}).catch(err=>{
+							yd_gr_count++;
+							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
+								if(callback){
+									callback()
+								}
+							}
+						})
+					}
+				})
+			}
+			
+			if(this.modulesData.jd_gr.length>0){
+				this.modulesData.jd_gr.forEach(val=>{
+					if(val.qllb==this.ywdy.hddy.hdczqllb){
+						jd_gr_length++;
+						this.$api.getLxxx({
+							grqch:val.grqch,
+							zjlb:val.zjlb?val.zjlb:'',
+							zjhm:val.zjhm?val.zjhm:''
+						}).then(res=>{
+							val.lxdh = res.lxdh?res.lxdh:(val.lxdh?val.lxdh:'');
+							val.wxno = res.wxno?res.wxno:(val.wxno?val.wxno:'');
+							jd_gr_count++;
+							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
+								if(callback){
+									callback()
+								}
+							}
+						}).catch(err=>{
+							jd_gr_count++;
+							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
+								if(callback){
+									callback()
+								}
+							}
+						})
+					}
+				})
+			}
+			
+			if(this.modulesData.yd_gr.length==0&&this.modulesData.jd_gr.length==0){
+				if(callback){
+					callback()
+				}
+			}
+			
 		}
-	}
+	}	
 };
 </script>
 <style lang="scss" scoped>
