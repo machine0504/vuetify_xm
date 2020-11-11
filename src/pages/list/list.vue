@@ -17,7 +17,7 @@
 							label="是否已网签"
 							v-model="keyword.type"
 							@change="sfywqChangeFn"
-							:items="[{ text: '是', value: 'hascontract' },{ text: '否', value: 'nocontract' }]"
+							:items="[{ text: '是', value: 'hascontract' }]"
 						></bit-select>
 					</template>
 				</div>
@@ -526,6 +526,7 @@ export default {
 			if (!this.keyword.zjhm || this.keyword.zjhm == '') {
 				await this.$loading.hide();
 				this.isLoad = false;
+				console.log(this.keyword)
 				this.$confirm('证件号码不能为空!', [{ text: '知道了' }]);
 			} else {
 				this.$bit.session.setItem('_keyword', JSON.stringify(this.keyword));

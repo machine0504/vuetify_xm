@@ -1605,7 +1605,7 @@ export default {
 										await this.$bit.router.replace('/detail',{ywbh:this.xsywbhData.ywbh,ywxh:this.xsywbhData.ywxh});
 										this.refreshCurrentPageFn();
 									}else{
-										await this.$bit.router.replace('/list1');
+										await this.$bit.router.replace('/list');
 									}
 								})
 							}else{
@@ -1614,7 +1614,7 @@ export default {
 									{
 										text: '知道了',
 										onPress: async () => {
-											await this.$bit.router.replace('/list1');
+											await this.$bit.router.replace('/list');
 										}
 									}
 								]);
