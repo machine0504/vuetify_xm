@@ -275,7 +275,7 @@
 <script>
 import axios from 'axios';
 import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
-
+import {updateContractContent} from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import { formRules } from '@/common/validate-rules.js';
 export default {
 	name: 'yd-gr',
@@ -320,6 +320,7 @@ export default {
 	},
 	data() {
 		return {
+			updateContractContent,
 			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			formRules,
 			grData: [],
@@ -418,6 +419,7 @@ export default {
 				.then(res => {
 					this.$message.success("签名成功！")
 					this.dialogSign = false;
+					updateContractContent(this.ywbh);//更新合同
 				});
 		},
 		goSignPage0(gr){//输入链接码窗口

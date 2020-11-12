@@ -280,11 +280,12 @@
 <script>
 import axios from 'axios';
 import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
-
+import {updateContractContent} from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
     name: "ext-device-demo",
     data() {
         return {
+            updateContractContent,
             dialogDevice:false,
             machineCode: '',
             ip: '',
@@ -876,7 +877,8 @@ export default {
 					}
 				)
 				.then(res => {
-					this.$message.success("签名成功！")
+                    this.$message.success("签名成功！")
+                    updateContractContent(this.ywbh);//更新合同
 				});
 		},
         //清空签字版
