@@ -284,7 +284,6 @@ export default {
 	},
 	data() {
 		return {
-			updateContractContent,
 			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			formRules,
 			grData: [],

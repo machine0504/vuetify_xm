@@ -285,7 +285,6 @@ export default {
     name: "ext-device-demo",
     data() {
         return {
-            updateContractContent,
             dialogDevice:false,
             machineCode: '',
             ip: '',
