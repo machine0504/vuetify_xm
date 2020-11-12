@@ -2,8 +2,8 @@
 	<div class="page-apply pa-4" v-if="!isLoad">
 		<v-form ref="form" lazy-validation>
 			<!-- 模块 所有权抵押权 所有权 转移 注释将登-->
-			<template v-if="pageConfig && pageConfig.length > 0">
-				<div v-for="(sort, index) in pageConfig" :key="'index_sort' + index">
+			<template v-if="pageConfig.sort && pageConfig.sort.length > 0">
+				<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
 					<!-- 活动 -->
 					<template v-if="sort.module == 'hd'">
 						<div class="modules-div">
@@ -18,10 +18,7 @@
 											</v-col>
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input required uppercase auto-grow label="成交价格" v-model="modulesData.yd_ql.syq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+													<bit-input required uppercase auto-grow label="成交价格" v-model="modulesData.jd_ql.syq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 												</v-col>
 											</template>
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('用益权') != -1">
@@ -38,7 +35,7 @@
 
 					<!-- 将登人 -->
 					<template v-if="sort.module == 'jd_gr'">
-						<jd-gr :ywbh="ywbh" :title="sort.showName" :canEdit="canEdit" ref="jdgr" :data="modulesData.jd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"></jd-gr>
+						<jd-gr :ywbh="ywbh" :title="sort.showName" :canEdit="canEdit" ref="jdgr" :data="modulesData.jd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy,...$route.query }"></jd-gr>
 					</template>
 
 					<!-- 已登人 -->
@@ -538,7 +535,6 @@ export default {
 			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh).then(async res => {
 				if (res.sort.length > 0) {
 					this.pageConfig = res;
-					console.log(this.pageConfig);
 					if (callback) {
 						callback();
 					}
@@ -581,7 +577,8 @@ export default {
 				}
 			};
 			await this.$http.post('/businesswqba/getwqba', data,{bitload:false}).then(async res=>{
-				console.log('住建返回的数据:',res)
+				this.modulesData = await this.$bit.modulesData(res);
+				this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 				await this.getHouseDetail1({
 					...this.$route.query,
 					...{
@@ -599,8 +596,10 @@ export default {
 		async getHouseDetail1(queryData) {
 			await this.$api.getHouseDetail(queryData)
 				.then(async res => {
-					this.modulesData = await this.$bit.modulesData(res);
-
+					let newModulesData = await this.$bit.modulesData(res);
+					this.modulesData.yd_f = newModulesData.yd_f;
+					this.modulesData.yd_ql = newModulesData.yd_ql;
+					console.log('合并后的数据:',this.modulesData)
 					//判断房屋是否存在
 					if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
 						await this.$loading.hide();
