@@ -156,7 +156,9 @@
 										<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
 											<v-btn class="px-3" x-large color="primary" @click="submitFn">提交管理部门</v-btn>
-											<!-- <v-btn class="px-3" x-large color="primary" @click="goSignPage0">提交管理部门</v-btn> -->
+											<!-- <v-btn class="px-3" x-large color="primary" @click="goSignPage">提交管理部门</v-btn> -->
+
+											<!-- 在申请页面上签了名，提交前先让客户确认签字信息 -->
 											<!-- <v-btn class="px-3" x-large color="primary" @click="confirmDialog = true">提交管理部门</v-btn> -->
 										</div>
 									</v-col>
@@ -308,10 +310,12 @@ import ems from "./components/ems.vue";
 // import gh from "./components/gh.vue";
 import axios from 'axios';
 import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
+import {updateContractContent} from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ems,tlxxDevice},
 	data() {
 		return {
+			updateContractContent,
 			confirmDialog:false,
 			//签字版信息
 			singBase64:'',
@@ -473,12 +477,9 @@ export default {
 					}
 				)
 				.then(res => {
+					updateContractContent(this.ywbh);//更新合同
 					this.submitFn();
 				});
-		},
-		goSignPage0(){//输入链接码窗口
-			// this.dialogSign0 = true;
-			this.goSignPage();
 		},
 		//发送请求进入签字版页面
 		goSignPage(){
