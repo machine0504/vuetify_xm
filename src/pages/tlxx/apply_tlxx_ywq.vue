@@ -580,16 +580,24 @@ export default {
 					hxh: this.hxh
 				}
 			};
-			await this.$http.post('/businesswqba/getwqba', data,{bitload:false}).then(res=>{
+			await this.$http.post('/businesswqba/getwqba', data,{bitload:false}).then(async res=>{
 				console.log('住建返回的数据:',res)
-				//
+				await this.getHouseDetail1({
+					...this.$route.query,
+					...{
+						grqch:res.yd_gr[0].grqch,
+						zjhm:res.yd_gr[0].zjhm
+					},
+					...{
+						hdjdydm: this.hdjdydm,
+						hxh: this.hxh?this.hxh:''
+					}
+				})
 			})
 		},
 		//获取房屋信息 不动产返回的数据
-		async getHouseDetail1() {
-			let data = { ...this.$route.query, ...{ ywxh: this.ywxh, hdjdydm: this.hdjdydm, hxh: this.hxh } };
-			await this.$api
-				.getHouseDetail(data)
+		async getHouseDetail1(queryData) {
+			await this.$api.getHouseDetail(queryData)
 				.then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
 

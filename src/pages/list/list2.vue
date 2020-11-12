@@ -96,7 +96,7 @@ export default {
 		//新建业务
 		createFn(){
 			if(this.ywxh){
-				this.$bit.router.push('/list1',{ywxh:this.ywxh});
+				this.$bit.router.push('/list',{ywxh:this.ywxh});
 			}
 		},
 		//流程进度

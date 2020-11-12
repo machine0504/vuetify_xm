@@ -1634,7 +1634,7 @@ export default {
 								{
 									text: '知道了',
 									onPress: async () => {
-										await this.$bit.router.replace('/list1');
+										await this.$bit.router.replace('/list');
 									}
 								}
 							]);
