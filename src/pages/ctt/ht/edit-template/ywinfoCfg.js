@@ -66,6 +66,7 @@ let jdwItems = [
     {name: '单元', id: 'jdw#dy'},
     {name: '室号', id: 'jdw#fh'},
     {name: '楼号', id: 'jdw#lh'},
+    {name: '测绘机构', id: 'jdw#chdwmc'},
 ]
 
 let ydwItems = [
@@ -97,6 +98,7 @@ let ydwItems = [
     {name: '单元', id: 'ydw#dy'},
     {name: '室号', id: 'ydw#fh'},
     {name: '楼号', id: 'ydw#lh'},
+    {name: '测绘机构', id: 'ydw#chdwmc'},
 ]
 
 let jdqItems = [
@@ -160,6 +162,17 @@ let hdItems = [
 
     {name: '托管合同号', id: 'hd#tghth'},
     {name: '托管合同二维码', id: 'hd#tghtewm'},
+]
+
+let xsxxItems = [
+    {name: '预售/现售批准机构', id: 'xsxx#fzjg'},
+    {name: '许可证号', id: 'xsxx#xkzh'},
+    {name: '土地使用权起始日期', id: 'xsxx#zdsyqqsrq'},
+    {name: '土地使用权终止日期', id: 'xsxx#zdsyqzzrq'},
+    {name: '宗地权利性质', id: 'xsxx#zdqlxz'},
+    {name: '土地使用权证号', id: 'xsxx#tdsyqzh'},
+    {name: '建设工程规划许可证', id: 'xsxx#jsgcghxkz'},
+    {name: '建筑工程施工许可证', id: 'xsxx#jzgcsgxkz'},
 ]
 
 let zjtgItems = [
@@ -268,6 +281,11 @@ let syq = [
         name: '活动',
         id: 'hd',
         children: hdItems,
+    },
+    {
+        name: '预售/现售信息',
+        id: 'xsxx',
+        children: xsxxItems,
     },
     {
         name: '资金托管',

@@ -2,8 +2,8 @@
 	<div class="page-apply pa-4" v-if="!isLoad">
 		<v-form ref="form" lazy-validation >
 			<!-- 模块 所有权抵押权 所有权 转移 注释将登-->
-			<template v-if="pageConfig &&pageConfig.length>0">
-				<div v-for="(sort,index) in pageConfig" :key="'index_sort'+index">
+			<template v-if="pageConfig.sort &&pageConfig.sort.length>0">
+				<div v-for="(sort,index) in pageConfig.sort" :key="'index_sort'+index">
 						<!-- 活动 -->
 						<template v-if="sort.module=='hd'">
 							<div class="modules-div">
@@ -388,7 +388,7 @@ export default {
 
 	},
 	async beforeRouteLeave(to, from, next) {
-		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
+		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1||to.path.indexOf('/export')!=-1) {
 			await this.$bit.session.setItem('apply','NoRefresh');
 		}else{
 			await this.$bit.session.removeItem('apply');
@@ -574,34 +574,19 @@ export default {
 		},
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback){
-			console.log(this.ywdy.hddy.llywmc)
-			let res;
-			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-				modulesConfig.clfConfig.forEach(val=>{
-					if(this.ywxh==val.ywxh){
-						res = val.sort;
-					}
-				})
-			}
-			console.log(res)
-			if(res.length>0){
-				this.pageConfig = res;
-				if(callback){callback()}
-			}else{
-				await this.$loading.hide();
-				await this.$confirm('未获取到页面配置信息',[{text:'知道了'}])
-			}
-			// await this.$api.getPageConfig({ywxh:`${this.ywxh}`}).then(async res=>{
-			// 	if(res.length>0){
-			// 		this.pageConfig = JSON.parse(res[0].px);
-			// 		if(callback){callback()}
-			// 	}else{
-			// 		await this.$loading.hide();
-			// 		await this.$confirm('未获取到页面配置信息',[{text:'知道了'}])
-			// 	}
-			// }).catch(async err=>{
-			// 	await this.$loading.hide();
-			// })
+			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh).then(async res=>{
+				if (res.sort.length > 0) {
+					this.pageConfig = res;
+					if(callback){callback()}
+				}else{
+					await this.$loading.hide();
+					await this.$confirm('未获取到页面配置信息', [
+						{
+							text: '知道了'
+						}
+					]);
+				}
+			})
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback){

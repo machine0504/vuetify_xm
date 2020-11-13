@@ -21,7 +21,7 @@ function unitConfig(k) {
         return '企业资质证书号'
     }
     else if(k==='fzrqch'){
-        return '单位管理员'
+        return '管理员姓名'
     }
     else if(k==='fzrzjhm'){
         return '管理员证件号'
