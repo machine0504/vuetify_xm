@@ -217,7 +217,7 @@
                   : 'orange'
               "
             >
-              {{ item.hdwzh === "首活动" ? "未通过" : item.zt }}
+              {{ item.hdwzh === "首活动" ? "重新编辑并发送" : item.zt==='已审核'?item.zt:'发送二维码审核' }}
             </v-chip>
           </v-list-item>
         </v-list-item-group>

@@ -120,7 +120,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-account-check"
-        label="单位负责人姓名"
+        label="单位管理员姓名"
         color="#9575cd"
         v-model="wtdlrqc"
         :rules="rules"
@@ -131,7 +131,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-card-account-details-star-outline"
-        label="单位负责人居民身份证号"
+        label="单位管理员居民身份证号"
         color="#9575cd"
         v-model="wtdlrzjhm"
         :rules="rules"
@@ -142,7 +142,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-cellphone-iphone"
-        label="单位负责人联系电话"
+        label="单位管理员联系电话"
         color="#9575cd"
         v-model="wtdlrlxdh"
         :rules="Mobilerules"
