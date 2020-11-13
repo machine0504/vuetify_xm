@@ -323,7 +323,7 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to, from, next) {
-		if (to.path.indexOf('/ctt/ht') != -1 || to.path.indexOf('/pdf-view') != -1) {
+		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1||to.path.indexOf('/export')!=-1) {
 			await this.$bit.session.setItem('apply', 'NoRefresh');
 		} else {
 			await this.$bit.session.removeItem('apply');
