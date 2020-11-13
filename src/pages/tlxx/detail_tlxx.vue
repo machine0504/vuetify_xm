@@ -31,7 +31,7 @@
 														<bit-date :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required uppercase auto-grow label="成交价格" v-model="modulesData.yd_ql.syq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required uppercase auto-grow label="成交价格" v-model="modulesData.jd_ql.syq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<template v-if="!ignoreLb.includes(grInfo.dqdwlb)">
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -340,7 +340,7 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to,from,next){
-		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
+		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1||to.path.indexOf('/export')!=-1) {
 			await this.$bit.session.setItem('detail','NoRefresh');
 		}else{
 			await this.$bit.session.removeItem('detail');

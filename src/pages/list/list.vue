@@ -696,10 +696,10 @@ export default {
 						path = '/applyzy_gov'; //转移 政府
 					}		
 				} else {
-					if ((this.ywdy.hddy.llywmc.indexOf('存量房') == -1 && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) || this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1) {
+					if ((this.ywdy.hddy.llywmc.indexOf('期房') != -1||this.ywdy.hddy.llywmc.indexOf('现房') != -1)&& (this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) ) {
 						path = '/applyzy_ywq'; //转移 已网签
 					} else {
-						path = '/applyzy_self'; //转移 自行成交
+						path = '/applyzy_self'; //转移 
 					}
 				}
 			} else if (this.ywdy.hddy.hdbgdnr.indexOf('更名') != -1) {
@@ -709,7 +709,7 @@ export default {
 			} else if (this.ywdy.hddy.hdbgdnr.indexOf('更内容') != -1) {
 				path = '/applygnr'; //更内容
 			}
-			console.log(path);
+			console.log(path,this.keyword);
 			if (path) {
 				//判断能否出售
 				let yzData = {};
