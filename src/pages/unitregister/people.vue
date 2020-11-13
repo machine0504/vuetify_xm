@@ -672,7 +672,6 @@ export default {
       let sessionId = "shareConfig_" + this.$bit.uuid();
       this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
       this.$loading.hide();
-      console.log(JSON.stringify(unitdata));
       this.$bit.router.replace("/share", {
         share: `bitscan/unitfr?ywbh=${unitdata.ywbh}&hdxh=${unitdata.hdxh}&fddbrqc=${unitdata.fddbrqc}`,
         shareType: sessionId,

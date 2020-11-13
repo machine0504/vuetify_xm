@@ -1,20 +1,19 @@
 
 <template>
   <v-container id="wrap" fluid>
+    <v-container id="head">
+      <v-row class="applogo1" justify="center">
+        <v-img src="@/assets/applogo1.gif"></v-img>
+      </v-row>
+    </v-container>
     <v-container>
-      <v-container id="head">
-        <v-row class="applogo1" justify="center">
-          <v-img src="@/assets/applogo1.gif"></v-img>
-        </v-row>
-      </v-container>
-      <v-container>
-        <v-banner single-line>
-          <v-icon slot="icon" color="warning" size="36">
-            mdi-wifi-strength-alert-outline
-          </v-icon>
-          请核对单位信息和管理员信息!
-        </v-banner>
-        <v-row  v-for="(value, key, i) in regisData" :key="i">
+      <v-banner single-line>
+        <v-icon slot="icon" color="warning" size="36">
+          mdi-wifi-strength-alert-outline
+        </v-icon>
+        请核对单位信息和管理员信息!
+      </v-banner>
+      <!-- <v-row  v-for="(value, key, i) in regisData" :key="i">
             <v-col
         cols="12"
           v-if="
@@ -37,47 +36,103 @@
                 disabled
               ></bit-input>
             </v-col>
-        </v-row>
-        <v-row justify="space-around">
-          <v-btn color="red" style="color: #fff" @click="refuse">不同意</v-btn>
-          <v-btn color="green" style="color: #fff" @click="agree">同意</v-btn>
-        </v-row>
+        </v-row> -->
+      <v-row v-for="(item, i) in testData" :key="i">
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input label="单位类别" v-model="item.dwlb" disabled></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input label="单位全称" v-model="item.dwqch" disabled></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input label="所属行业" v-model="item.sshy" disabled></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input
+            label="统一社会信用代码"
+            v-model="item.zjhm"
+            disabled
+          ></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4" v-if="item.qyzzzsh !== null">
+          <bit-input
+            label="企业资质证书号"
+            v-model="item.qyzzzsh"
+            disabled
+          ></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4" v-if="item.khyh !== null">
+          <bit-input label="开户银行" v-model="item.khyh" disabled></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4" v-if="item.yhzh !== null">
+          <bit-input label="银行账号" v-model="item.yhzh" disabled></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input
+            label="法定代表人名称"
+            v-model="item.fddbrqc"
+            disabled
+          ></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input
+            label="管理员姓名"
+            v-model="item.fzrqch"
+            disabled
+          ></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input
+            label="管理员证件号"
+            v-model="item.fzrzjhm"
+            disabled
+          ></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input
+            label="管理员联系电话"
+            v-model="item.fzrlxdh"
+            disabled
+          ></bit-input>
+        </v-col>
+      </v-row>
+      <v-row justify="space-around">
+        <v-btn color="red" style="color: #fff" @click="refuse">不同意</v-btn>
+        <v-btn color="green" style="color: #fff" @click="agree">同意</v-btn>
+      </v-row>
 
-        <v-dialog v-model="dialog.flag" max-width="90%">
-          <v-card v-if="dialog.flag">
-            <v-card-title class="headline">
-              填写意见
-              <v-btn
-                icon
-                color="red"
-                absolute
-                :right="true"
-                @click="dialog.flag = !dialog.flag"
-              >
-                <v-icon>mdi-close</v-icon>
-              </v-btn>
-            </v-card-title>
-            <v-card-text>
-              <v-form ref="form" v-model="valid">
-                <text-area-auto-complete
-                  :rules="validateRules.NOEmpty"
-                  label="请输入意见内容"
-                  v-model="yijian"
-                />
-              </v-form>
-            </v-card-text>
-            <v-card-actions>
-              <v-spacer></v-spacer>
-              <v-btn color="red lighten-4" @click="dialog.flag = false" rounded
-                >取消</v-btn
-              >
-              <v-btn color="blue lighten-4" rounded @click="submit">
-                确认
-              </v-btn>
-            </v-card-actions>
-          </v-card>
-        </v-dialog>
-      </v-container>
+      <v-dialog v-model="dialog.flag" max-width="90%">
+        <v-card v-if="dialog.flag">
+          <v-card-title class="headline">
+            填写意见
+            <v-btn
+              icon
+              color="red"
+              absolute
+              :right="true"
+              @click="dialog.flag = !dialog.flag"
+            >
+              <v-icon>mdi-close</v-icon>
+            </v-btn>
+          </v-card-title>
+          <v-card-text>
+            <v-form ref="form" v-model="valid">
+              <text-area-auto-complete
+                :rules="validateRules.NOEmpty"
+                label="请输入意见内容"
+                v-model="yijian"
+              />
+            </v-form>
+          </v-card-text>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="red lighten-4" @click="dialog.flag = false" rounded
+              >取消</v-btn
+            >
+            <v-btn color="blue lighten-4" rounded @click="submit"> 确认 </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
     </v-container>
   </v-container>
 </template>
@@ -90,6 +145,7 @@ export default {
   data() {
     return {
       regisData: {},
+      testData: [],
       dialog: {
         flag: false,
       },
@@ -125,12 +181,14 @@ export default {
         .then((res) => {
           console.log(res);
           this.regisData = res;
+          this.testData.push(res);
         });
     }
   },
   methods: {
     loadData(k) {
       k = unitConfig(k);
+      console.log(k);
       return k;
     },
     //不同意
@@ -170,7 +228,7 @@ export default {
           this.dialog.flag = false;
           this.$http
             .post("/workflow/back", {
-             hdxh: this.$route.query.hdxh,
+              hdxh: this.$route.query.hdxh,
               ywbh: this.$route.query.ywbh,
               yijian: this.yijian,
               uuid: "",
