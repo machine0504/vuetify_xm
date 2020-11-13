@@ -427,6 +427,9 @@ watch: {
                     share: encodeURIComponent(res.payUrl),
                     shareType: ''
                 });
+            }else if(window.baseConfig.versionType.indexOf('盐城')!=-1){//铜陵生成二维码识别
+                //调用我的盐城APP  sdk
+                this.calliosnative(res.payUrl);
             }else{
                 this.$bit.router.push('/goThreePage',{payUrl: res.payUrl});
                 this.getPayList();
@@ -434,6 +437,9 @@ watch: {
 
             // this.$bit.router.back();
         });
+    },
+    calliosnative(payUrl){//调用我的盐城APP  sdk
+        window.webkit.messageHandlers.calliosnative.postMessage({url:payUrl})
     },
     async submit(){
         let data = {};

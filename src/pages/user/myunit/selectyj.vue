@@ -7,7 +7,7 @@
       {{ edit ? "请等待法定代表人审核!" : "请重新修改并提交!" }}
     </v-banner>
     <v-form ref="form" lazy-validation v-model="valid">
-      <v-row v-for="(value, key, i) in regisData" :key="i">
+      <!-- <v-row v-for="(value, key, i) in regisData" :key="i">
         <v-col
           cols="12"
           v-if="
@@ -30,6 +30,71 @@
             :value="value"
             :rules="validateRules.NOEmpty"
             v-model="inputData[key]"
+          ></bit-input>
+        </v-col>
+      </v-row> -->
+      <v-row v-for="(item, i) in testData" :key="i">
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input label="单位类别" v-model="item.dwlb" disabled :rules="validateRules.NOEmpty"></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input label="单位全称" v-model="item.dwqch" :disabled="edit" :rules="validateRules.NOEmpty"></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input label="所属行业" v-model="item.sshy" :disabled="edit" :rules="validateRules.NOEmpty"></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input
+            label="统一社会信用代码"
+            v-model="item.zjhm"
+            :disabled="edit"
+            :rules="validateRules.NOEmpty"
+          ></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4" v-if="item.qyzzzsh !== null">
+          <bit-input
+            label="企业资质证书号"
+            v-model="item.qyzzzsh"
+            :disabled="edit"
+            :rules="validateRules.NOEmpty"
+          ></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4" v-if="item.khyh !== null">
+          <bit-input label="开户银行" v-model="item.khyh" :disabled="edit" :rules="validateRules.NOEmpty"></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4" v-if="item.yhzh !== null">
+          <bit-input label="银行账号" v-model="item.yhzh" :disabled="edit" :rules="validateRules.NOEmpty"></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input
+            label="法定代表人名称"
+            v-model="item.fddbrqc"
+            disabled
+            :rules="validateRules.NOEmpty"
+          ></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input
+            label="管理员姓名"
+            v-model="item.fzrqch"
+            :disabled="edit"
+            :rules="validateRules.NOEmpty"
+          ></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input
+            label="管理员证件号"
+            v-model="item.fzrzjhm"
+            :disabled="edit"
+            :rules="validateRules.NOEmpty"
+          ></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input
+            label="管理员联系电话"
+            v-model="item.fzrlxdh"
+            :disabled="edit"
+            :rules="validateRules.NOEmpty"
           ></bit-input>
         </v-col>
       </v-row>
@@ -73,6 +138,7 @@ export default {
   data() {
     return {
       regisData: {},
+      testData:[],
       newdata: {},
       //校验规则
       validateRules: {
@@ -97,6 +163,7 @@ export default {
         .then((res) => {
           console.log(res);
           this.regisData = res;
+          this.testData.push(res)
           this.inputData = res;
         });
     }
@@ -119,7 +186,6 @@ export default {
     },
     submit() {
       if (this.$refs.form.validate()) {
-        console.log(this.inputData);
         if (this.inputData.dwlb === "开发企业" ||this.inputData.dwlb === "政策性企业"||this.inputData.dwlb==="经纪企业"){
             let json={
               dwlb: this.inputData.dwlb,

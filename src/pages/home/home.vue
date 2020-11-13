@@ -246,7 +246,8 @@ import {
   showMenu1,
   showMenu2,
   showMenu3,
-  showMenu4
+  showMenu4,
+  setting
 } from "./func";
 export default {
   components: {
@@ -270,10 +271,11 @@ export default {
       isfrdb: false, //是否法定代表人
       dwxh: null,
       wfqtest: "",
+      //当前单位审核状态
+      shzt:""
     };
   },
   async created() {
-    console.log("首页");
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -344,18 +346,18 @@ export default {
   },
   async mounted() {
     //弹出绑定单位 勾选菜单或推荐买卖
-    if (this.$route.params.firstlogin && +this.$route.params.firstlogin == 1) {
-      delete this.$route.params.firstlogin;
-      this.$confirm("是否需要注册成为单位管理员?", [
-        { text: "暂不需要" },
-        {
-          text: "好的,去注册",
-          onPress: () => {
-            this.$router.push("unitregister");
-          },
-        },
-      ]);
-    }
+    // if (this.$route.params.firstlogin && +this.$route.params.firstlogin == 1) {
+    //   delete this.$route.params.firstlogin;
+    //   this.$confirm("是否需要注册成为单位管理员?", [
+    //     { text: "暂不需要" },
+    //     {
+    //       text: "好的,去注册",
+    //       onPress: () => {
+    //         this.$router.push("unitregister");
+    //       },
+    //     },
+    //   ]);
+    // }
     // await this.getTempSelectList();
     //每次登录弹出提示，是否需要切换体验师
     // if (window.baseConfig.versionType.indexOf("test") !== -1&&localStorage.getItem('isToken')) {
@@ -463,6 +465,10 @@ export default {
 
     //角色菜单
     async rolesData(e) {
+      await this.$http.get("/v1/user/getDqdwlbByGrxh").then((res) => {
+        console.log(5558,res);
+        this.shzt=res[0].zt
+    });
       if (e.dwinfo !== undefined) {
         if (e.dwinfo.dwlb === "住建/房管") {
           await this.$http
@@ -471,7 +477,7 @@ export default {
             })
             .then((res) => {
               console.log(res);
-              this.typeArray = menuRouter3(res, this.typeArray);
+              this.typeArray = menuRouter3(res, this.typeArray,this.shzt);
               let arrdata=this.typeArray
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
@@ -628,7 +634,7 @@ export default {
             })
             .then((res) => {
               console.log(res);
-              this.typeArray = menuRouter3(res, this.typeArray);
+              this.typeArray = menuRouter3(res, this.typeArray,this.shzt);
               let arrdata=this.typeArray
               this.typeArray = showMenu2(this.typeArray)
               //去除重复名称
@@ -762,7 +768,7 @@ export default {
             })
             .then((res) => {
               //菜单+路由
-              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
@@ -770,6 +776,8 @@ export default {
               let menuarr = [
                 "期房买卖抵(买卖)",
                 "期房买卖",
+                "现房买卖",
+                "现房买卖抵(买卖)",
                 "在建工程抵押",
                 "文档新建-填写",
                 "文档新建-审核"
@@ -786,6 +794,9 @@ export default {
               // ).expanArray;
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
+              //菜单名称修改
+              //this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //
               //this.expanArray = spellRow(this.expanArray);
               arrdata=spellRow(arrdata)
               let homedata=indexdata().kfqy
@@ -855,7 +866,7 @@ export default {
               xtmc: this.$xtmc,
             })
             .then((res) => {
-              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
@@ -940,7 +951,7 @@ export default {
               xtmc: this.$xtmc,
             })
             .then((res) => {
-              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
               this.typeArray = showMenu3(this.typeArray)
               //中文拼音排序
@@ -966,7 +977,7 @@ export default {
               xtmc: this.$xtmc,
             })
             .then((res) => {
-              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
               this.typeArray = showMenu4(this.typeArray)
               //中文拼音排序
@@ -993,7 +1004,7 @@ export default {
               xtmc: this.$xtmc,
             })
             .then((res) => {
-              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
@@ -1045,16 +1056,14 @@ export default {
           }).then((res) => {
             //菜单+路由
             // this.typeArray = userRouter(res, e.grlb, this.typeArray);
-            this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+            this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
             let arrdata=this.typeArray
             //临时添加
             let menuarr = [
               "存量房买卖抵(买卖)",
               "存量房转移（买卖）",
-              "存量房抵押",
-              "现房抵押",
               "现房买卖",
-              "现房买卖抵(抵押)",
+              // "现房买卖抵(抵押)",
               "现房买卖抵(买卖)"
             ];
             this.typeArray = showMenu(
@@ -1064,6 +1073,9 @@ export default {
             ).typeArray;
             //中文拼音排序
             this.typeArray = spellRow(this.typeArray);
+            //菜单名称修改
+            this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+            //
             this.expanArray = spellRow(this.expanArray);
             arrdata=spellRow(arrdata)
             let homedata=indexdata().xfz
@@ -1071,19 +1083,19 @@ export default {
             arrdata.forEach((v) => {
               if (
                 v.name === "现房抵押" ||
-                v.name === "现房买卖" ||
+                v.name === "新购商品房办证(全款)" ||
                 v.name === "现房买卖抵(抵押)" ||
-                v.name === "现房买卖抵(买卖)" ||
+                v.name === "新购商品房办证(贷款)" ||
                 v.name === "现房最高额抵押" 
               ) {
                 homedata[0].data.push(v);
               } else if (
                 v.name === "存量房抵押" ||
-                v.name === "存量房转移（买卖）" ||
+                v.name === "二手房买卖(买家全款)" ||
                 v.name === "存量房主更名" ||
                 v.name === "存量房主更物" ||
                 v.name === "存量房主更内容" ||
-                v.name === "存量房买卖抵(买卖)" ||
+                v.name === "二手房买卖(买家贷款)" ||
                 v.name === "存量房解抵买卖" ||
                 v.name === "存量房解抵买卖抵" ||
                 v.name === "存量房最高额抵押"
@@ -1112,7 +1124,7 @@ export default {
             })
             .then((res) => {
               //菜单+路由
-              this.typeArray = userRouter(res, e.grlb, this.typeArray);
+              this.typeArray = userRouter(res, e.grlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
@@ -1166,7 +1178,7 @@ export default {
               xtmc: this.$xtmc,
             })
             .then((res) => {
-              this.typeArray = menuRouter1(res, e.dwinfo.dwlb, this.typeArray);
+              this.typeArray = menuRouter1(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
               // //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
@@ -1229,7 +1241,7 @@ export default {
             })
             .then((res) => {
               //菜单+路由
-              this.typeArray = menuRouter2(res, this.typeArray);
+              this.typeArray = menuRouter2(res, this.typeArray,this.shzt);
               let arrdata=this.typeArray
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
@@ -1261,7 +1273,7 @@ export default {
             });
         }
       }
-        //消费者
+        //游客
         else {
         await this.$http
           .post("/qx/tree/getGrantMenus", {
@@ -1365,7 +1377,7 @@ export default {
       ).initeTypeArray;
     },
     mylist() {
-      this.$router.push("list1");
+      this.$router.push("list");
     },
 
     //交易类业务查询

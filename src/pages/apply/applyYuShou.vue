@@ -1026,26 +1026,32 @@ export default {
 		},
 		quickCreate(){
 			
+			
 			this.$refs.form_piliang.validate()
 			if (this.valid_piliang) {
-				// console.log(this.choosedArr)
-				
+				let changeData = {
+					hxh:[],
+				}
 				for(let i = 0; this.choosedArr.length > i; i++){
 					for(let j = 0; this.choosedArr[i].hlist.length > j; j++){
-						this.choosedArr[i].hlist[j].nsdj = this.roundFun(this.nsdj,2);
+						this.choosedArr[i].hlist[j].nsdj = this.nsdj;
 						this.choosedArr[i].hlist[j].nszj = this.roundFun(this.nsdj * this.choosedArr[i].hlist[j].jzmj,2);
-						
+						changeData.hxh.push(this.choosedArr[i].hlist[j].hxh)
 					}
 					this.choosedArr[i].hlist=[];
 				}
+				changeData.nsdj = this.nsdj
+				console.log(changeData)
+				this.$http.post("/updateYsxkNsdj", 
+						changeData
+				    )
 				this.removeChoosed()
-				// console.log('mm',this.choosedArr)
+				console.log('mm',this.choosedArr)
 				this.dialog = !this.dialog;
+				
 			} else {
 				// this.$message.error(this.$CT.ERR_NOT_NULL);
 			}
-			
-			
 		}
 	}
 };

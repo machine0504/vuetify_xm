@@ -14,7 +14,7 @@
 			</div>
 		</div>
 
-		<div style="height:100%" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)">
+		<v-touch v-on:swipeleft="add" v-on:swiperight="reduce" :swipe-options="{direction: 'horizontal'}">
 			<div class="pa-2" v-show="Step == 0">
 				<v-form ref="form0" lazy-validation>
 					<!-- 模块  转移 注释将登-->
@@ -189,7 +189,7 @@
 					</template>
 				</v-form>
 			</div>
-		</div>
+		</v-touch>
 
 		<!-- 按钮 -->
 		<div class="classbts">
@@ -323,6 +323,13 @@ export default {
 		next();
 	},
 	methods: {
+		add(){
+			this.stepNext();
+		},
+		reduce(){
+			this.stepBack();
+		},
+
 		getAngle(angx, angy) {
 			return (Math.atan2(angy, angx) * 180) / Math.PI;
 		},

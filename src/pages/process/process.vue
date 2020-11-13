@@ -37,7 +37,10 @@
 			<div class="process-content">
 				<template v-if="ifLYG">
 					<div style="display: flex;justify-content: flex-end;flex-wrap: nowrap;">
-						<v-btn depressed dark color="indigo" @click="goTqjgzjFn">
+						<v-btn class="ml-2" depressed dark color="indigo" @click="godbsqFn">
+							<span style="line-height: 20px;">担保申请</span>
+						</v-btn>
+						<v-btn class="ml-2" depressed dark color="indigo" @click="goTqjgzjFn">
 							<span style="line-height: 20px;">申请提取监管资金</span>
 						</v-btn>
 					</div>
@@ -508,6 +511,11 @@ export default {
 		//申请提取监管资金 连云港
 		goTqjgzjFn(){
 			window.bitPlugins.bitWebView(`http://218.92.10.26:8090/unicloudinlet.html`);
+		},
+		//
+		godbsqFn(){
+			this.$confirm('此功能正在开发中!',[{text:'知道了'}])
+			//window.bitPlugins.bitWebView(`http://218.92.10.26:8090/unicloudinlet.html`);
 		}
 	}
 };

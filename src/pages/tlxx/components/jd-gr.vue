@@ -14,70 +14,116 @@
 		</template>
 		<template v-if="grData.length > 0">
 			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
-				<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
-					<v-btn title="读取身份证" class="search-btn mb-2 ml-2" large color="primary" @click="dqspz(index)"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-smart-card-reader-outline</v-icon>读取身份证</v-btn>
-					<v-btn v-if="ywbh" title="签名" class="search-btn mb-2 ml-2" large color="primary" @click="goSignPage0(gr)"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-fountain-pen-tip</v-icon>签名</v-btn>
-					<v-btn title="移除" class="del-btn" depressed text color="error" v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr" @click="delGrFn(gr)">
-						<v-icon size="36">mdi-minus-circle</v-icon>
-					</v-btn>
-					<v-card-text class="pa-2 pb-3">
-						<v-row class="pa-0 ma-0">
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble">
-									<bit-select required auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event, gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
-								</template>
-								<template v-else>
+				<!-- 现房已网签 权利人-->
+				<template v-if="(gr.grlb=='受让方'||gr.grlb=='抵押权人'||gr.grlb=='承租方'||gr.grlb=='限制方')&&ywq">
+					<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
+						<v-btn v-if="ywbh" title="签名" class="search-btn mb-2 ml-2" large color="primary" @click="goSignPage0(gr)"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-fountain-pen-tip</v-icon>签名</v-btn>
+						<v-card-text class="pa-2 pb-3">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled required auto-grow label="角色" v-model="gr.grlb"></bit-input>
-								</template>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble">
-									<bit-input required auto-grow label="全称" v-model="gr.grqch" :rules="formRules.NOEmpty"></bit-input>
-								</template>
-								<template v-else>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled required auto-grow label="全称" v-model="gr.grqch"></bit-input>
-								</template>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble">
-									<bit-select required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
-								</template>
-								<template v-else>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled required auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
-								</template>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble">
-									<bit-input required auto-grow label="证件号码" v-model="gr.zjhm" :rules="formRules.NOEmpty"></bit-input>
-								</template>
-								<template v-else>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
-								</template>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble">
-									<bit-input required auto-grow label="联系电话" v-model="gr.lxdh" :rules="formRules.NOEmpty"></bit-input>
-								</template>
-								<template v-else>
-									<bit-input disabled required auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
-								</template>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble">
-									<bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
-								</template>
-								<template v-else>
-									<bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
-								</template>
-							</v-col>
-
-							<!-- 家庭信息 -->
-							<my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :ydgr="grData" :editAble="config.hdwzh=='首活动'&&editAble"></my-home>
-							<!-- 承诺书 -->
-							<!-- <my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :editAble="config.hdwzh=='首活动'&&editAble"></my-cn> -->
-						</v-row>
-					</v-card-text>
-				</v-card>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-input required auto-grow label="联系电话" v-model="gr.lxdh" :rules="formRules.NOEmpty"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+									</template>
+								</v-col>
+					
+								<!-- 家庭信息 -->
+								<my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :ydgr="grData" :editAble="config.hdwzh=='首活动'&&editAble"></my-home>
+								<!-- 承诺书 -->
+								<!-- <my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :editAble="config.hdwzh=='首活动'&&editAble"></my-cn> -->
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</template>
+				<!-- 其他 将登人-->
+				<template v-else>
+					<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
+						<v-btn title="读取身份证" class="search-btn mb-2 ml-2" large color="primary" @click="dqspz(index)"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-smart-card-reader-outline</v-icon>读取身份证</v-btn>
+						<v-btn v-if="ywbh" title="签名" class="search-btn mb-2 ml-2" large color="primary" @click="goSignPage0(gr)"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-fountain-pen-tip</v-icon>签名</v-btn>
+						<v-btn title="移除" class="del-btn" depressed text color="error" v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr" @click="delGrFn(gr)">
+							<v-icon size="36">mdi-minus-circle</v-icon>
+						</v-btn>
+						<v-card-text class="pa-2 pb-3">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-select required auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event, gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="角色" v-model="gr.grlb"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-input required auto-grow label="全称" v-model="gr.grqch" :rules="formRules.NOEmpty"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="全称" v-model="gr.grqch"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-select required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-input required auto-grow label="证件号码" v-model="gr.zjhm" :rules="formRules.NOEmpty"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-input required auto-grow label="联系电话" v-model="gr.lxdh" :rules="formRules.NOEmpty"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+									</template>
+								</v-col>
+					
+								<!-- 家庭信息 -->
+								<my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :ydgr="grData" :editAble="config.hdwzh=='首活动'&&editAble"></my-home>
+								<!-- 承诺书 -->
+								<!-- <my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :editAble="config.hdwzh=='首活动'&&editAble"></my-cn> -->
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</template>
 			</div>
 		</template>
     <v-dialog
@@ -239,6 +285,7 @@
 <script>
 import axios from 'axios';
 import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
+import {updateContractContent} from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import { formRules } from '@/common/validate-rules.js';
 export default {
 	name: 'jd-gr',
@@ -303,37 +350,45 @@ export default {
 			http: null,
 			pageInfo: 'index',
 			index:0,
+			ywq:false
 		};
 	},
 	async created() {
+		//判断是否是现房
+		console.log(77755522,this.config)
+		if(this.config.llywmc.indexOf('商品现房转移')!=-1&&this.config.type=='hascontract'){
+			this.ywq = true;
+		}else{
+			this.ywq = false;
+		}
 		this.grData = this.data;
 		await this.getGrlbDicFn(this.config);
 		if(this.config.hdwzh!='首活动'){
 			this.editable = false;
 		}
-
-        this.http = axios.create()
-        this.http.interceptors.request.use( config => {
-           config.headers['Content-Type'] = 'text/plain'
-            if(config.method === 'post'){
-                config.data = JSON.stringify(config.data)
-            }
-            return config
-        },error => {
-            return Promise.reject(error)
-        })
-        this.http.interceptors.response.use(async response => {
-            console.log(response)
-            let res = response.data
-            if (res.type == 'success') {
-                console.log(res)
-                return Promise.resolve(res.data);
-            } else {
-                console.log(res.msg)
-                return Promise.reject(res.msg)
-            }
-        }, error => Promise.reject(error))
-        this.machineCode = window.localStorage.getItem('ext-device-code')
+		
+		this.http = axios.create()
+		this.http.interceptors.request.use( config => {
+			 config.headers['Content-Type'] = 'text/plain'
+				if(config.method === 'post'){
+						config.data = JSON.stringify(config.data)
+				}
+				return config
+		},error => {
+				return Promise.reject(error)
+		})
+		this.http.interceptors.response.use(async response => {
+				console.log(response)
+				let res = response.data
+				if (res.type == 'success') {
+						console.log(res)
+						return Promise.resolve(res.data);
+				} else {
+						console.log(res.msg)
+						return Promise.reject(res.msg)
+				}
+		}, error => Promise.reject(error))
+		this.machineCode = window.localStorage.getItem('ext-device-code')
 	},
 	watch: {
 		data(nVal, oVal) {
@@ -384,6 +439,7 @@ export default {
 				.then(res => {
 					this.$message.success("签名成功！")
 					this.dialogSign = false;
+					updateContractContent(this.ywbh);//更新合同
 				});
 		},
 		goSignPage0(gr){//输入链接码窗口
@@ -512,7 +568,16 @@ export default {
 		async getGrlbDicFn(data) {
 			data.sfyd = '将登';
 			await this.$api.getGrlbDic(data).then(res => {
-				this.grlbOpts = res;
+				if(this.ywq){
+					this.grlbOpts = res.filter(item => {
+						if (item.dicKey != '受让方' && item.dicKey != '抵押权人' && item.dicKey != '承租方' && item.dicKey != '限制方') {
+							return item;
+						}
+					});
+					console.log(this.grlbOpts)
+				}else{
+					this.grlbOpts = res;
+				}
 			});
 		},
 		//添加人

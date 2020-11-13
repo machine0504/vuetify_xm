@@ -57,6 +57,23 @@ router.beforeEach(async (to, from, next)=>{
 			console.log('字典获取')
 		})
 	}
+	//标准字段值
+	// if(!Vue.prototype.$bzzdzObj){
+	// 	await Vue.prototype.$http.get('/dictionary/bzzdzAll', { bitload: false ,errorHandle:false}).then(async res => {
+	// 		let bzzdzObj = {};
+	// 		res.forEach(val=>{
+	// 			if(bzzdzObj[val.zdlb]){
+	// 				bzzdzObj[val.zdlb].push(val);
+	// 			}else{
+	// 				bzzdzObj[val.zdlb] = [];
+	// 				bzzdzObj[val.zdlb].push(val);
+	// 			}
+	// 		})
+	// 		//将标准字段值挂载到VUE上
+	// 		Vue.prototype.$bzzdzObj = bzzdzObj;
+	// 		console.log('标准字段值')
+	// 	})
+	// }
 	
 	//删除自定义事件
 	window.removeEventListener('signatureBack',()=>{},false);

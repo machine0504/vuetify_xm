@@ -25,7 +25,7 @@
                 :value="zjhm"
               ></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6" v-if="memberShow">
+            <v-col cols="12" sm="6" v-if="memberShow||adminshow">
               <v-text-field
                 label="单位类别"
                 dense
@@ -34,7 +34,7 @@
                 disabled
               ></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6" v-if="memberShow">
+            <v-col cols="12" sm="6" v-if="memberShow||adminshow">
               <v-text-field
                 label="所属行业"
                 dense
@@ -43,7 +43,7 @@
                 disabled
               ></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6" v-if="memberShow">
+            <v-col cols="12" sm="6" v-if="memberShow||adminshow">
               <v-text-field
                 label="单位序号"
                 dense
@@ -217,7 +217,7 @@
                   : 'orange'
               "
             >
-              {{ item.hdwzh === "首活动" ? "未通过" : item.zt }}
+              {{ item.hdwzh === "首活动" ? "重新编辑并发送" : item.zt==='已审核'?item.zt:'发送二维码审核' }}
             </v-chip>
           </v-list-item>
         </v-list-item-group>
@@ -246,7 +246,9 @@ export default {
       isadmin: 0,
       //判断是不是单位管理员
       memberShow: true,
+      //判断是不是法定代表人
       adminshow: true,
+      //判断是不是普通成员
       usershow:true,
       //角色切换
       item: 0,
