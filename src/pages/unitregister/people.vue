@@ -204,7 +204,7 @@ export default {
         v.dickey.indexOf("有房家庭") !== -1
       ) {
         if (v.dickey.indexOf("有房家庭") !== -1) {
-          this.xfzitems.unshift(v);
+          //this.xfzitems.unshift(v);
         } else {
           this.xfzitems.push(v);
         }
@@ -672,7 +672,6 @@ export default {
       let sessionId = "shareConfig_" + this.$bit.uuid();
       this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
       this.$loading.hide();
-      console.log(JSON.stringify(unitdata));
       this.$bit.router.replace("/share", {
         share: `bitscan/unitfr?ywbh=${unitdata.ywbh}&hdxh=${unitdata.hdxh}&fddbrqc=${unitdata.fddbrqc}`,
         shareType: sessionId,

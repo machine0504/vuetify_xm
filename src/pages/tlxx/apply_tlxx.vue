@@ -2,8 +2,8 @@
 	<div class="page-apply pa-4" v-if="!isLoad">
 		<v-form ref="form" lazy-validation >
 			<!-- 模块 所有权抵押权 所有权 转移 注释将登-->
-			<template v-if="pageConfig &&pageConfig.length>0">
-				<div v-for="(sort,index) in pageConfig" :key="'index_sort'+index">
+			<template v-if="pageConfig.sort &&pageConfig.sort.length>0">
+				<div v-for="(sort,index) in pageConfig.sort" :key="'index_sort'+index">
 						<!-- 活动 -->
 						<template v-if="sort.module=='hd'">
 							<div class="modules-div">
@@ -156,7 +156,9 @@
 										<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
 											<v-btn class="px-3" x-large color="primary" @click="submitFn">提交管理部门</v-btn>
-											<!-- <v-btn class="px-3" x-large color="primary" @click="goSignPage0">提交管理部门</v-btn> -->
+											<!-- <v-btn class="px-3" x-large color="primary" @click="goSignPage">提交管理部门</v-btn> -->
+
+											<!-- 在申请页面上签了名，提交前先让客户确认签字信息 -->
 											<!-- <v-btn class="px-3" x-large color="primary" @click="confirmDialog = true">提交管理部门</v-btn> -->
 										</div>
 									</v-col>
@@ -308,10 +310,12 @@ import ems from "./components/ems.vue";
 // import gh from "./components/gh.vue";
 import axios from 'axios';
 import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
+import {updateContractContent} from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ems,tlxxDevice},
 	data() {
 		return {
+			updateContractContent,
 			confirmDialog:false,
 			//签字版信息
 			singBase64:'',
@@ -384,7 +388,7 @@ export default {
 
 	},
 	async beforeRouteLeave(to, from, next) {
-		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
+		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1||to.path.indexOf('/export')!=-1) {
 			await this.$bit.session.setItem('apply','NoRefresh');
 		}else{
 			await this.$bit.session.removeItem('apply');
@@ -473,12 +477,9 @@ export default {
 					}
 				)
 				.then(res => {
+					updateContractContent(this.ywbh);//更新合同
 					this.submitFn();
 				});
-		},
-		goSignPage0(){//输入链接码窗口
-			// this.dialogSign0 = true;
-			this.goSignPage();
 		},
 		//发送请求进入签字版页面
 		goSignPage(){
@@ -573,34 +574,19 @@ export default {
 		},
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback){
-			console.log(this.ywdy.hddy.llywmc)
-			let res;
-			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-				modulesConfig.clfConfig.forEach(val=>{
-					if(this.ywxh==val.ywxh){
-						res = val.sort;
-					}
-				})
-			}
-			console.log(res)
-			if(res.length>0){
-				this.pageConfig = res;
-				if(callback){callback()}
-			}else{
-				await this.$loading.hide();
-				await this.$confirm('未获取到页面配置信息',[{text:'知道了'}])
-			}
-			// await this.$api.getPageConfig({ywxh:`${this.ywxh}`}).then(async res=>{
-			// 	if(res.length>0){
-			// 		this.pageConfig = JSON.parse(res[0].px);
-			// 		if(callback){callback()}
-			// 	}else{
-			// 		await this.$loading.hide();
-			// 		await this.$confirm('未获取到页面配置信息',[{text:'知道了'}])
-			// 	}
-			// }).catch(async err=>{
-			// 	await this.$loading.hide();
-			// })
+			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh).then(async res=>{
+				if (res.sort.length > 0) {
+					this.pageConfig = res;
+					if(callback){callback()}
+				}else{
+					await this.$loading.hide();
+					await this.$confirm('未获取到页面配置信息', [
+						{
+							text: '知道了'
+						}
+					]);
+				}
+			})
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback){
