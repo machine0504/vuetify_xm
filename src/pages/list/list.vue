@@ -236,6 +236,14 @@ export default {
 		//判断铜陵线下：1.铜陵的2.PC端3.资规局的
 		if (window.baseConfig.versionType.indexOf('铜陵') != -1&&this.$bit.deviceType=='PC'&&this.grInfo.dqdwlb==='资规局') {
 			this.ifTLXX = true;
+			//回车事件
+			this.$nextTick(()=>{
+				document.onkeydown = (e)=> {
+					if(e.keyCode==13){
+						this.searchFn();
+					}
+				}
+			})
 		}
 		//判断是否是盐城
 		if(window.baseConfig.versionType.indexOf('盐城') != -1){
@@ -643,12 +651,6 @@ export default {
 			}
 		},
 
-		//键盘
-		keydownFn(e) {
-			if (e.keyCode == 13) {
-				this.searchFn();
-			}
-		},
 		//搜索
 		async searchFn() {
 			console.log(this.keyword,this.hdjdydm)
