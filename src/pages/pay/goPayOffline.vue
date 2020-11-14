@@ -313,14 +313,18 @@ watch: {
 
     },
     goTaxDeclaration(){
+        Vue.prototype.$loading.show();
         this.$http.post('/sfzj/taxDeclaration', { ywbh: this.shuiData[0].ywbh }).then(res => {
             console.log('Confirm');
             console.log(res);
+            Vue.prototype.$loading.hide();
             this.getPayList();
         });
     },
     async getPayList() {
+        Vue.prototype.$loading.show();
         this.$http.post('/sfzj/list', { ywbh: this.ywbh }).then(res => {
+            Vue.prototype.$loading.hide();
             console.log('获取税费列表');
             console.log(res);
             this.allList = res;
