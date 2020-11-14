@@ -288,14 +288,18 @@ watch: {
   },
   methods: {
     goTaxDeclaration(){
+        Vue.prototype.$loading.show();
         this.$http.post('/sfzj/taxDeclaration', { ywbh: this.shuiData[0].ywbh }).then(res => {
             console.log('Confirm');
             console.log(res);
+            Vue.prototype.$loading.hide();
             this.getPayList();
         });
     },
     async getPayList() {
+        Vue.prototype.$loading.show();
         this.$http.post('/sfzj/list', { ywbh: this.ywbh }).then(res => {
+            Vue.prototype.$loading.hide();
             console.log('获取税费列表');
             console.log(res);
             this.allList = res;
@@ -428,8 +432,18 @@ watch: {
                     shareType: ''
                 });
             }else if(window.baseConfig.versionType.indexOf('盐城')!=-1){//铜陵生成二维码识别
-                //调用我的盐城APP  sdk
-                this.calliosnative(res.payUrl);
+                //移动端------
+                let u = navigator.userAgent;
+                let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+                let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+                if(isAndroid){//这个是安卓操作系统
+                    //调用我的盐城APP  sdk
+                    this.callAndroidnative(res.payUrl);
+                }
+                if(isIOS){//这个是ios操作系统
+                    //调用我的盐城APP  sdk
+                    this.calliosnative(res.payUrl);
+                }
             }else{
                 this.$bit.router.push('/goThreePage',{payUrl: res.payUrl});
                 this.getPayList();
@@ -440,6 +454,9 @@ watch: {
     },
     calliosnative(payUrl){//调用我的盐城APP  sdk
         window.webkit.messageHandlers.calliosnative.postMessage({url:payUrl})
+    },
+    callAndroidnative(payUrl){//调用我的盐城APP  sdk
+        window.android.callAndroidnative(payUrl);
     },
     async submit(){
         let data = {};
