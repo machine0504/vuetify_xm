@@ -17,7 +17,7 @@
 				<!-- 现房已网签 权利人-->
 				<template v-if="(gr.grlb=='受让方'||gr.grlb=='抵押权人'||gr.grlb=='承租方'||gr.grlb=='限制方')&&ywq">
 					<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
-						<v-btn v-if="ywbh" title="签名" class="search-btn mb-2 ml-2" large color="primary" @click="goSignPage0(gr)"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-fountain-pen-tip</v-icon>签名</v-btn>
+						<v-btn v-if="ywbh&&config.hdwzh=='首活动'&&editAble&&canAddQlr" title="签名" class="search-btn mb-2 ml-2" large color="primary" @click="goSignPage0(gr)"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-fountain-pen-tip</v-icon>签名</v-btn>
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -48,7 +48,14 @@
 										<bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
 									</template>
 								</v-col>
-					
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywbh&&config.hdczqllb.indexOf('所有权')!=-1&&config.hdbgdnr.indexOf('转移')!=-1">
+									<template v-if="config.hdwzh == '首活动' && editAble">
+										<bit-input required auto-grow label="住房套次" v-model="gr.jtzfts" :rules="formRules.NOEmpty"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input required disabled auto-grow label="住房套次" v-model="gr.jtzfts" :rules="formRules.NOEmpty"></bit-input>
+									</template>
+								</v-col>
 								<!-- 家庭信息 -->
 								<my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :ydgr="grData" :editAble="config.hdwzh=='首活动'&&editAble"></my-home>
 								<!-- 承诺书 -->
@@ -60,9 +67,9 @@
 				<!-- 其他 将登人-->
 				<template v-else>
 					<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
-						<v-btn title="读取身份证" class="search-btn mb-2 ml-2" large color="primary" @click="dqspz(index)"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-smart-card-reader-outline</v-icon>读取身份证</v-btn>
-						<v-btn v-if="ywbh" title="签名" class="search-btn mb-2 ml-2" large color="primary" @click="goSignPage0(gr)"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-fountain-pen-tip</v-icon>签名</v-btn>
-						<v-btn title="移除" class="del-btn" depressed text color="error" v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr" @click="delGrFn(gr)">
+						<v-btn v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr" title="读取身份证" class="search-btn mb-2 ml-2" large color="primary" @click="dqspz(index)"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-smart-card-reader-outline</v-icon>读取身份证</v-btn>
+						<v-btn v-if="ywbh&&config.hdwzh=='首活动'&&editAble&&canAddQlr" title="签名" class="search-btn mb-2 ml-2" large color="primary" @click="goSignPage0(gr)"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-fountain-pen-tip</v-icon>签名</v-btn>
+						<v-btn v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr" title="移除" class="del-btn" depressed text color="error"  @click="delGrFn(gr)">
 							<v-icon size="36">mdi-minus-circle</v-icon>
 						</v-btn>
 						<v-card-text class="pa-2 pb-3">
@@ -115,7 +122,14 @@
 										<bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
 									</template>
 								</v-col>
-					
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywbh&&config.hdczqllb.indexOf('所有权')!=-1&&config.hdbgdnr.indexOf('转移')!=-1">
+									<template v-if="config.hdwzh == '首活动' && editAble">
+										<bit-input required auto-grow label="住房套次" v-model="gr.jtzfts" :rules="formRules.NOEmpty"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input required disabled auto-grow label="住房套次" v-model="gr.jtzfts" :rules="formRules.NOEmpty"></bit-input>
+									</template>
+								</v-col>
 								<!-- 家庭信息 -->
 								<my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :ydgr="grData" :editAble="config.hdwzh=='首活动'&&editAble"></my-home>
 								<!-- 承诺书 -->

@@ -133,7 +133,7 @@
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
 					<div class="modules-content pa-2">
-						<v-btn class="px-0 pr-3" v-for="(ht, index) in htwh" :key="index" depressed text color="primary" @click="goContractFn1(ht)">
+						<v-btn class="px-0 pr-3" v-for="(ht, index) in htwh" :key="index" depressed text color="primary" @click="goContractFn(ht)">
 							<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
 						</v-btn>
 					</div>
@@ -1308,17 +1308,13 @@ export default {
 					await this.$loading.hide();
 				});
 		},
-		//预览合同
+		//合同
 		async goContractFn(ht) {
 			if (ht.lj.indexOf('editContract') != -1) {
 				await this.$bit.router.push(`${ht.lj}${this.$bit.transformObjToUrl(this.modulesData.jd_ql.dyq).replace('?', '&')}`);
 			} else {
 				await this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + ht.lj) });
 			}
-		},
-		//维护合同
-		async goContractFn1(ht) {
-			await this.$bit.router.push(`${ht.lj}${this.$bit.transformObjToUrl(this.modulesData.jd_ql.dyq).replace('?', '&')}`);
 		},
 		//签名确认
 		async signature(callback) {
