@@ -104,12 +104,23 @@
 			<!-- 从维护合同返回后 -->
 			<template v-if="this.ywbh != ''">
 				<!-- 维护合同 -->
-				<div class="modules-div">
+				<div class="modules-div" v-if="htwh.length>0">
 					<div class="bit-title">
 						<bit-title title="合同维护"></bit-title>
 					</div>
 					<div class="modules-content pa-2">
 						<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text color="primary" @click="goContractFn(ht)">
+							<span style="line-height: 20px;font-size: 16px;">{{ht.mc}}</span>
+						</v-btn>
+					</div>
+				</div>
+				<!-- 预览合同 -->
+				<div class="modules-div" v-if="htwh.length>0">
+					<div class="bit-title">
+						<bit-title title="合同预览"></bit-title>
+					</div>
+					<div class="modules-content pa-2">
+						<v-btn class="px-0 pr-3" v-for="(ht,index) in htyl" :key="index"  depressed text color="primary" @click="goContractFn(ht)">
 							<span style="line-height: 20px;font-size: 16px;">{{ht.mc}}</span>
 						</v-btn>
 					</div>
@@ -336,8 +347,8 @@ export default {
 			modulesData:{},
 			zjlbData: [],
 			zjlbLoadSt: '',
-			htwh:null,
-			htyl:null,
+			htwh:[],
+			htyl:[],
 			ldgh:{shh:'',dhh:'',qhh:'',yxdshh:''},
 			confirmData:{},
 			btnType:{
@@ -533,8 +544,8 @@ export default {
 			this.modulesData = {};
 			this.zjlbData =  [];
 			this.zjlbLoadSt =  '';
-			this.htwh = null;
-			this.htyl = null;
+			this.htwh = [];
+			this.htyl = [];
 			this.ldgh = {shh:'',dhh:'',qhh:'',yxdshh:''};
 			this.confirmData = {};
 			this.btnType = {
@@ -790,9 +801,13 @@ export default {
 				await this.$loading.hide();
 			})
 		},
-		//维护合同
-		async goContractFn(ht){
-			await this.$bit.router.push(`${ht.lj}`);
+		//合同
+		async goContractFn(ht) {
+			if (ht.lj.indexOf('editContract') != -1) {
+				await this.$bit.router.push(`${ht.lj}${this.$bit.transformObjToUrl(this.modulesData.jd_ql.dyq).replace('?', '&')}`);
+			} else {
+				await this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + ht.lj) });
+			}
 		},
 		//获取资料上传列表
 		async getZjlbFn() {
