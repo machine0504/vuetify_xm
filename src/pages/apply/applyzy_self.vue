@@ -104,8 +104,14 @@
 					</template>
 				</v-form>
 			</div>
-
+			<!-- 合同 -->
 			<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="index">
+				<div class="modules-div">
+					<ht :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></ht>
+				</div>
+			</div>
+			<!-- 合同 -->
+			<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="index">
 				<div class="modules-div">
 					<ht :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></ht>
 				</div>
@@ -1170,9 +1176,13 @@ export default {
 					await this.$loading.hide();
 				});
 		},
-		//维护合同
+		//合同
 		async goContractFn(ht) {
-			await this.$bit.router.push(`${ht.lj}`);
+			if (ht.lj.indexOf('editContract') != -1) {
+				await this.$bit.router.push(`${ht.lj}${this.$bit.transformObjToUrl(this.modulesData.jd_ql.dyq).replace('?', '&')}`);
+			} else {
+				await this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + ht.lj) });
+			}
 		},
 		//获取资料上传列表
 		async getZjlbFn(callback) {
