@@ -422,33 +422,24 @@ const modulesData = async (data) => {
 }
 
 //返回modulesConfig 
-const returnModulesConfigFn = async (ywdy,ywxh)=>{
+const returnModulesConfigFn = async (ywdy,ywxh,ywxl)=>{
+	console.log(ywxl)
 	return new Promise((resolve,reject)=>{
 		if(ywdy.hddy.xtmc=='一体化'){
-			// if(ywxh){
-			// 	let returnConfig;
-			// 	for(var i = 0;i<modulesConfig.modulesConfig.length;i++){
-			// 		if(modulesConfig.modulesConfig[i].ywxh+''==ywxh+''){
-			// 			returnConfig = modulesConfig.modulesConfig[i];
-			// 			break;
-			// 		}
-			// 	}
-			// 	if(returnConfig){
-			// 		resolve(returnConfig)
-			// 	}else{
-			// 		Vue.prototype.$loading.hide();
-			// 		Vue.prototype.$confirm('_f:配置信息不存在!',[{text:'知道了'}]);
-			// 	}
-			// }else{
-			// 	Vue.prototype.$loading.hide();
-			// 	Vue.prototype.$confirm('_f:ywxh不存在!',[{text:'知道了'}]);sjywmc
-			// }
 			let returnConfig;
 			for(var i = 0;i<modulesConfig.modulesConfig.length;i++){
-				if(modulesConfig.modulesConfig[i].llywmc==ywdy.hddy.llywmc&&modulesConfig.modulesConfig[i].sjywmc==ywdy.hddy.sjywmc){
-					returnConfig = modulesConfig.modulesConfig[i];
-					break;
+				if(ywxl=='17789'||ywxl=='18208'){
+					if(modulesConfig.modulesConfig[i].llywmc==ywdy.hddy.llywmc&&modulesConfig.modulesConfig[i].sjywmc==ywdy.hddy.sjywmc){
+						returnConfig = modulesConfig.modulesConfig[i][`ywxl_${ywxl}`];
+						break;
+					}
+				}else{
+					if(modulesConfig.modulesConfig[i].llywmc==ywdy.hddy.llywmc&&modulesConfig.modulesConfig[i].sjywmc==ywdy.hddy.sjywmc){
+						returnConfig = modulesConfig.modulesConfig[i];
+						break;
+					}
 				}
+				
 			}
 			if(returnConfig){
 				resolve(returnConfig)

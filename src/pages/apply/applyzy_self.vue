@@ -104,16 +104,16 @@
 					</template>
 				</v-form>
 			</div>
-			<!-- 合同 -->
+			<!-- 合同维护 -->
 			<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="index">
 				<div class="modules-div">
-					<ht :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></ht>
+					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
 				</div>
 			</div>
-			<!-- 合同 -->
+			<!-- 合同预览 -->
 			<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="index">
 				<div class="modules-div">
-					<ht :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></ht>
+					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
 				</div>
 			</div>
 
@@ -196,7 +196,6 @@
 				</v-form>
 			</div>
 		</v-touch>
-
 		<!-- 按钮 -->
 		<div class="classbts">
 			<template v-if="btnType.btns.length > 0 && isFQR == '是'">
@@ -232,7 +231,8 @@ import jdF from '@/components/modules/jd-f.vue';
 import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import gh from '@/components/modules/gh.vue';
-import ht from '@/pages/ctt/ht/edit-contract';
+import htwh from '@/pages/ctt/ht/edit-contract';
+import htyl from '@/pages/pdfView/pdfView.vue';
 import ems from '@/components/modules/ems.vue';
 
 export default {
@@ -242,7 +242,8 @@ export default {
 		ydQl,
 		upLoad,
 		gh,
-		ht,
+		htwh,
+		htyl,
 		ems
 	},
 	data() {
@@ -560,8 +561,16 @@ export default {
 			});
 		},
 		//根据ywxh获取pageConfig
-		async getPageConfigFn(callback) {
-			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh).then(async res => {
+		async getPageConfigFn(callback,ywxlxh) {
+			let ywxl = '';
+			if(!ywxlxh){
+				ywxl = this.ywdy.ywxl[0].ywdyxh
+			}
+			let isLYG = false;
+			if(window.baseConfig.versionType.indexOf('连云港')!=-1){
+				isLYG = true;
+			}
+			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh,isLYG?ywxl+'':'').then(async res => {
 				if (res.sort.length > 0) {
 					this.pageConfig = res;
 					console.log('pageConfig');
@@ -1250,21 +1259,6 @@ export default {
 					await this.$loading.hide();
 				});
 		},
-		//下一步填写合同
-		// async goNextFn() {
-		// 	await this.$loading.show();
-		// 	await this.saveFn(async () => {
-		// 		await this.getRightHolderConfirmData(async () => {
-		// 			await this.queryhtpageFn(async () => {
-		// 				if (this.htwh) {
-		// 					await this.$bit.router.push(`${this.htwh[0].lj}`);
-		// 				} else {
-		// 					await this.getZjlbFn();
-		// 				}
-		// 			});
-		// 		});
-		// 	});
-		// },
 		//分享二维码
 		async shareFn(str, path, param) {
 			if (str && path) {
@@ -1308,7 +1302,20 @@ export default {
 					callback();
 				}
 			}
-		}
+		},
+		//业务细类change
+		// async ywxlChangeFn(e){
+		// 	if(!this.isLoad){
+		// 		console.log(11118888)
+		// 		this.isload = true;
+		// 		await this.$loading.show()
+		// 		await this.getPageConfigFn(async()=>{
+		// 			await this.getHouseDetail();
+		// 		},e)
+		// 	}
+		// }
+		
+		
 	}
 };
 </script>
