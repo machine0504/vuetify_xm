@@ -271,7 +271,7 @@
 				<ghd :title="ghinfo" v-if="ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :ldgh="modulesData.ldgh"></ghd>
 			</template> -->
 			<!-- 缴费项目名称 -->
-			<template v-if="ywbh && fyData.length > 0">
+			<!-- <template v-if="ywbh && fyData.length > 0">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="缴费项目名称"></bit-title></div>
 					<div class="modules-content">
@@ -295,7 +295,7 @@
 						</v-card>
 					</div>
 				</div>
-			</template>
+			</template> -->
 			<!-- 上传资料 -->
 			<template v-if="zjlbData && zjlbData.length > 0">
 				<up-load :uploadAble="ywdy.hddy.hdwzh == '首活动'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
@@ -2002,16 +2002,19 @@ export default {
 		},
 		//保存登记费和工本费
 		async saveBdcFeiYongFn(callback) {
-			await this.$http
-				.post('/sfzj/saveBdcFeiYong', { ywbh: this.ywbh, bdcfy: this.fyData }, { bitload: false })
-				.then(async res => {
-					if (callback) {
-						callback();
-					}
-				})
-				.catch(async err => {
-					await this.$loading.hide();
-				});
+			if (callback) {
+				callback();
+			}
+			// await this.$http
+			// 	.post('/sfzj/saveBdcFeiYong', { ywbh: this.ywbh, bdcfy: this.fyData }, { bitload: false })
+			// 	.then(async res => {
+			// 		if (callback) {
+			// 			callback();
+			// 		}
+			// 	})
+			// 	.catch(async err => {
+			// 		await this.$loading.hide();
+			// 	});
 		},
 		//gov提交审核
 		async submitFn1() {
