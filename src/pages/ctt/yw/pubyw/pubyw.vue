@@ -96,6 +96,10 @@
 				</v-card-text>
 				<v-card-actions>
 					<v-spacer></v-spacer>
+          <v-btn v-if="click_item.zt == 0 && click_item.hdwzh " color="red lighten-8" rounded
+                 @click="tuihuishenqing(click_item)">
+            退回申请
+          </v-btn>
 					<v-btn v-if="click_item.zt == 0 && click_item.hdwzh && click_item.hdwzh != '首活动'" color="red lighten-4" rounded
 					 @click="huitui(click_item)">
 						回退
@@ -222,6 +226,19 @@
 					this.$message.error(this.$CT.ERR_NULL_SPYJ);
 				}
 			},
+      //退回申请
+      tuihuishenqing(item) {
+        this.$refs.form.validate();
+        if (this.valid) {
+          this.$ctt_workflow_backtoshenqing(item.ywxh, item.ywbh, this.yjnr).then(resp => {
+            this.$message.success(this.$CT.OPER_SUCCESS);
+            this.dialog = false;
+            this.doFresh();
+          });
+        } else {
+          this.$message.error(this.$CT.ERR_NULL_SPYJ);
+        }
+      },
 			// 详情
 			detail(item) {
 				this.$ctt_dbdhl_forBack(this, "zt", "zt");
