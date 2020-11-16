@@ -126,7 +126,7 @@
 					</div>
 				</div>
 				<!-- 缴费项目名称 -->
-				<template v-if="ywbh&&fyData.length>0">
+				<!-- <template v-if="ywbh&&fyData.length>0">
 					<div class="modules-div">
 						<div class="bit-title"><bit-title title="缴费项目名称"></bit-title></div>
 						<div class="modules-content">
@@ -141,7 +141,7 @@
 							</v-card>
 						</div>
 					</div>
-				</template>
+				</template> -->
 				<!-- 上传资料-->
 				<div class="modules-div">
 					<template v-if="zjlbLoadSt != 'success'">
