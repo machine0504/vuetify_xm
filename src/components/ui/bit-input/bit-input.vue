@@ -158,18 +158,18 @@ export default {
 	},
 	data() {
 		return {
-			inputVal: this.date?(this.value?this.value+'':'').split(' ')[0]:this.value,
+			inputVal: '',
 			tip:'',
 		};
 	},
 	created() {
+		this.inputVal = this.date?(this.value?this.value+'':'').split(' ')[0]:this.value;
 		if(this.uppercase&&this.inputVal){
 			this.tip = this.$bit.digitUppercase(this.inputVal)
 		}
 		if(this.uppercasenum&&this.inputVal){
 			this.tip = this.$bit.numUppercase(this.inputVal)
 		}
-		
 	},
 	watch: {
 		value(nVal, oVal) {

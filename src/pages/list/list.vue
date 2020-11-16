@@ -866,19 +866,23 @@ export default {
 		},
 		//取消
 		async cancelFn(item) {
-			await this.$loading.show();
-			await this.$api.ywCancel({ ywbh: item.ywbh, ywmcxh: item.ywmcxh }).then(async res => {
-				await this.$loading.hide();
-				await this.init();
-			});
+			await this.$confirm(`业务编号:${item.ywbh},确认取消此业务?`,[{text:'暂不取消'},{text:'确认取消',onPress:async()=>{
+				await this.$loading.show();
+				await this.$api.ywCancel({ ywbh: item.ywbh, ywmcxh: item.ywmcxh }).then(async res => {
+					await this.$loading.hide();
+					await this.init();
+				});
+			}}]);
 		},
 		//撤回
 		async revokeFn(item) {
-			await this.$loading.show();
-			await this.$api.ywRevoke({ ywbh: item.ywbh, ywmcxh: item.ywmcxh }).then(async res => {
-				await this.$loading.hide();
-				await this.init();
-			});
+			await this.$confirm(`业务编号:${item.ywbh},确认撤回此业务?`,[{text:'暂不撤回'},{text:'确认撤回',onPress:async()=>{
+				await this.$loading.show();
+				await this.$api.ywRevoke({ ywbh: item.ywbh, ywmcxh: item.ywmcxh }).then(async res => {
+					await this.$loading.hide();
+					await this.init();
+				});
+			}}]);
 		}
 	}
 };

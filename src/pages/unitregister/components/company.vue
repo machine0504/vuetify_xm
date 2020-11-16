@@ -31,6 +31,7 @@
         item-color
         @change="sureData"
         :rules="rules"
+        @blur="blurSelect"
       ></v-autocomplete>
     </v-col>
     <v-col cols="12" sm="6">
@@ -154,8 +155,9 @@ export default {
       wtdlrqc: "",
       wtdlrzjhm: "",
       wtdlrlxdh: "",
-      timer:null,
-      state:true
+      timer: null,
+      state: true,
+      newname: "",
     };
   },
   components: {
@@ -163,12 +165,15 @@ export default {
   },
   watch: {
     search(val) {
-      if(this.timer){
-        clearTimeout(this.timer)
-      }
-      this.timer=setTimeout(()=>{
-        val && val !== this.name && this.selectUnit(val);
-      },3000)
+      this.newname = val;
+      // if (!this.blur) {
+      //   if (this.timer) {
+      //     clearTimeout(this.timer);
+      //   }
+      //   this.timer = setTimeout(() => {
+      //     val && val !== this.name && this.selectUnit(val);
+      //   }, 2000);
+      // }
     },
   },
   created() {
@@ -178,56 +183,59 @@ export default {
     this.wtdlrlxdh = _userinfo.lxdh;
   },
   methods: {
+    blurSelect() {
+      this.selectUnit(this.newname);
+    },
     async selectUnit(v) {
-      try{
-      await this.$http
-        .post(
-          "/commonQuery/company/query/ah_tls",
-          {
-            qc: v,
-          },
-          { errorHandle: false }
-        )
-        .then((res) => {
-         this.items = [];
-          if (res.resultData.length > 0) {
-            res.resultData.forEach((v, i) => {
-              if (i <= 9) {
-                this.items.push(v.QYQCH);
-              }
-            });
-            this.isLoading = false;
-          } else {
+      try {
+        await this.$http
+          .post(
+            "/commonQuery/company/query/ah_tls",
+            {
+              qc: v,
+            },
+            { errorHandle: false }
+          )
+          .then((res) => {
+            this.items = [];
+            if (res.resultData.length > 0) {
+              res.resultData.forEach((v, i) => {
+                if (i <= 9) {
+                  this.items.push(v.QYQCH);
+                }
+              });
+              this.isLoading = false;
+            } else {
+              this.$confirm("未搜索到信息!", [
+                {
+                  text: "手动录入",
+                  onPress: () => {
+                    this.state = false;
+                    this.name = v;
+                  },
+                },
+                {
+                  text: "重新搜索",
+                  onPress: () => {
+                    this.name = "";
+                  },
+                },
+              ]);
+            }
+          })
+          .catch((e) => {
             this.$confirm("未搜索到信息!", [
               {
                 text: "手动录入",
                 onPress: () => {
-                  this.state=false
-                  this.name=v
-                },
-              },
-              {
-                text: "重新搜索",
-                onPress: () => {
-                  this.name=''
+                  this.state = false;
+                  this.name = v;
                 },
               },
             ]);
-          }
-        }).catch(e=>{
-            this.$confirm("未搜索到信息!", [
-              {
-                text: "手动录入",
-                onPress: () => {
-                  this.state=false
-                  this.name=v
-                },
-              }
-            ]);
-        });
-      }
-      catch(e){
-        this.state=false
+          });
+      } catch (e) {
+        this.state = false;
       }
     },
     sureData() {

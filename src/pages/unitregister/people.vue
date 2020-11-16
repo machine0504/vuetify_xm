@@ -204,6 +204,7 @@ export default {
         v.dickey.indexOf("有房家庭") !== -1
       ) {
         if (v.dickey.indexOf("有房家庭") !== -1) {
+					//20201116 MR.张已确认单位注册是不显示“有房家庭和购房家庭”
           //this.xfzitems.unshift(v);
         } else {
           this.xfzitems.push(v);

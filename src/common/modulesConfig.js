@@ -1102,6 +1102,39 @@ const modulesConfig = [{
 				"qllb": "所有权"
 			}
 		],
+		"ywxl_18208":{
+			"sort": [{
+					"module": "hd",
+					"showName": "活动",
+					"qllb": "所有权"
+				},
+				{
+					"module": "jd_gr",
+					"showName": "买方",
+					"qllb": "所有权"
+				},
+				{
+					"module": "jd_ql",
+					"showName": "买方物权",
+					"qllb": "所有权"
+				},
+				{
+					"module": "yd_gr",
+					"showName": "卖方",
+					"qllb": "所有权"
+				},
+				{
+					"module": "yd_f",
+					"showName": "不动产",
+					"qllb": "所有权"
+				},
+				{
+					"module": "yd_ql",
+					"showName": "卖方物权",
+					"qllb": "所有权"
+				}
+			]
+		},
 		"needShare": "是"
 	},
 	{
@@ -1139,7 +1172,40 @@ const modulesConfig = [{
 				"qllb": "所有权"
 			}
 		],
-		"needShare": "是"
+		"needShare": "是",
+		"ywxl_17789":{
+			"sort": [{
+					"module": "hd",
+					"showName": "活动",
+					"qllb": "所有权"
+				},
+				{
+					"module": "jd_gr",
+					"showName": "买方",
+					"qllb": "所有权"
+				},
+				{
+					"module": "jd_ql",
+					"showName": "买方物权",
+					"qllb": "所有权"
+				},
+				{
+					"module": "yd_gr",
+					"showName": "卖方",
+					"qllb": "所有权"
+				},
+				{
+					"module": "yd_f",
+					"showName": "不动产",
+					"qllb": "所有权"
+				},
+				{
+					"module": "yd_ql",
+					"showName": "卖方物权",
+					"qllb": "所有权"
+				}
+			]
+		},
 	},
 	{
 		"ywxh": "16001",

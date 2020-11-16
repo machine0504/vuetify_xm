@@ -238,6 +238,11 @@ let all = [
         children: hdItems,
     },
     {
+        name: '预售/现售信息',
+        id: 'xsxx',
+        children: xsxxItems,
+    },
+    {
         name: '资金托管',
         id: 'zjtg',
         children: zjtgItems,
@@ -360,9 +365,14 @@ let yyq = [
         children: jdwItems,
     },
     {
-        name: '用益权',
+        name: '新用益权',
         id: 'jdq',
         children: jdqItems,
+    },
+    {
+        name: '老用益权',
+        id: 'ydq',
+        children: ydqItems,
     },
     {
         name: '活动',
@@ -496,6 +506,11 @@ let translateBaseData = (data) => {
     //经纪机构
     let jjjgResult = data.jjjg || []
     jjjgResult = jjjgResult[0] || {}
+
+    //预售/现售信息
+    let xsxxResult = data.xsxx || []
+    xsxxResult = xsxxResult[0] || {}
+
     return {
         jdr: jdrResult,
         ydr: ydrResult,
@@ -506,6 +521,7 @@ let translateBaseData = (data) => {
         hd: hdResult,
         zjtg: zjtgResult,
         jjjg: jjjgResult,
+        xsxx: xsxxResult,
     }
 }
 
