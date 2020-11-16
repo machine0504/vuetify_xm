@@ -63,7 +63,7 @@
 											</div>
 										</v-stepper-content>
 									</template>
-									<template v-if="(lc.zt+''=='0')">
+									<template v-if="(lc.zt+''=='0'||lc.zt+''=='-1')">
 										<!-- 进行中的业务 -->
 										<v-stepper-step complete complete-icon="" step="">
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
@@ -78,7 +78,7 @@
 												</div>
 											</div>
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
-											<div class="sj" v-if="!lc.tips">业务进行中</div>
+											<div class="sj" v-if="!lc.tips">{{lc.zt=='-1'?'退回申请':'业务进行中'}}</div>
 											<bit-tip v-if="lc.tips" :tip="'温馨提示: '+lc.tips"></bit-tip>
 										</v-stepper-content>
 									</template>
@@ -108,12 +108,12 @@
 				<v-timeline dense>
 					<v-timeline-item :color="rz.tjfx =='打回'?'red':'blue'" right small v-for="(rz,index) in ywrz" :key="index">
 						<div class="font-weight-black bz">
-							{{rz.hdmc}}{{rz.tjfx=='打回'?'(回退)':''}}
+							{{rz.hdmc}}{{rz.tjfx=='打回'?rz.zt=='-1'?'(退回申请)':'(回退)':''}}
 						</div>
-						<span>开始时间：{{rz.cjsj}}<br>{{rz.wcsj?'完成时间：'+rz.wcsj:"进行中"}}</span>
+						<span>开始时间：{{rz.cjsj}}<br>{{rz.wcsj?'完成时间：'+rz.wcsj:rz.zt=='-1'?'退回申请':"进行中"}}</span>
 						<br>
 						<span v-if="rz.wcsj">
-							{{rz.wcrmc+"："+rz.yjnr}}
+							{{(rz.wcrmc=='null'||rz.wcrmc==null?'':rz.wcrmc)+"："+rz.yjnr}}
 						</span>
 					</v-timeline-item>
 					<v-timeline-item right small v-if="ywrz.length==0">
