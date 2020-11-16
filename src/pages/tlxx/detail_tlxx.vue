@@ -2002,16 +2002,19 @@ export default {
 		},
 		//保存登记费和工本费
 		async saveBdcFeiYongFn(callback) {
-			await this.$http
-				.post('/sfzj/saveBdcFeiYong', { ywbh: this.ywbh, bdcfy: this.fyData }, { bitload: false })
-				.then(async res => {
-					if (callback) {
-						callback();
-					}
-				})
-				.catch(async err => {
-					await this.$loading.hide();
-				});
+			if (callback) {
+				callback();
+			}
+			// await this.$http
+			// 	.post('/sfzj/saveBdcFeiYong', { ywbh: this.ywbh, bdcfy: this.fyData }, { bitload: false })
+			// 	.then(async res => {
+			// 		if (callback) {
+			// 			callback();
+			// 		}
+			// 	})
+			// 	.catch(async err => {
+			// 		await this.$loading.hide();
+			// 	});
 		},
 		//gov提交审核
 		async submitFn1() {

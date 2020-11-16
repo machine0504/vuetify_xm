@@ -115,7 +115,7 @@
 					</div>
 				</div>
 				<!-- 预览合同 -->
-				<div class="modules-div" v-if="htwh.length>0">
+				<div class="modules-div" v-if="htyl.length>0">
 					<div class="bit-title">
 						<bit-title title="合同预览"></bit-title>
 					</div>
@@ -752,8 +752,12 @@ export default {
 					await this.dealBdcFeiYongFn(async ()=>{
 						//获取合同
 						await this.queryhtpageFn(async()=>{
-							if(this.htwh){
-								await this.$bit.router.push(`${this.htwh[0].lj}`);
+							if(this.htwh&&this.htwh.length>0){
+								await this.$loading.hide();
+								await this.goContractFn(this.htwh[0]);
+							}else if(this.htyl&&this.htyl.length>0){
+								await this.$loading.hide();
+								await this.goContractFn(this.htyl[0]);
 							}else{
 								await this.getZjlbFn();
 							}
@@ -764,20 +768,26 @@ export default {
 		},
 		//根据ywbh计算登记费和工本费
 		async dealBdcFeiYongFn(callback){
-			await this.$http.post('/sfzj/dealBdcFeiYong',{ywbh:this.ywbh},{bitload:false}).then(async res=>{
-				this.fyData = res;
-				if(callback){callback()}
-			}).catch(async err=>{
-				await this.$loading.hide();
-			})
+			if (callback) {
+				callback();
+			}
+			// await this.$http.post('/sfzj/dealBdcFeiYong',{ywbh:this.ywbh},{bitload:false}).then(async res=>{
+			// 	this.fyData = res;
+			// 	if(callback){callback()}
+			// }).catch(async err=>{
+			// 	await this.$loading.hide();
+			// })
 		},
 		//保存登记费和工本费
 		async saveBdcFeiYongFn(callback){
-			await this.$http.post('/sfzj/saveBdcFeiYong',{ywbh:this.ywbh,bdcfy:this.fyData},{bitload:false}).then(async res=>{
-				if(callback){callback()}
-			}).catch(async err=>{
-				await this.$loading.hide();
-			})
+			if (callback) {
+				callback();
+			}
+			// await this.$http.post('/sfzj/saveBdcFeiYong',{ywbh:this.ywbh,bdcfy:this.fyData},{bitload:false}).then(async res=>{
+			// 	if(callback){callback()}
+			// }).catch(async err=>{
+			// 	await this.$loading.hide();
+			// })
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(callback){
@@ -791,10 +801,10 @@ export default {
 			let sfkbj = 1;
 			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb,sfkbj }).then(async res=>{
 				if(res.htwh){
-					this.htwh = res.htwh?res.htwh:null;
+					this.htwh = res.htwh?res.htwh:[];
 				}
 				if(res.htyl){
-					this.htyl = res.htyl?res.htyl:null;
+					this.htyl = res.htyl?res.htyl:[];
 				}
 				if(callback){callback()}
 			}).catch(async err=>{
