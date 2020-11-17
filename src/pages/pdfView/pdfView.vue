@@ -1,6 +1,6 @@
 <template>
   <div id="pdfView2" v-if="allurl">
-    <v-btn @click="downloadPDf" class="btnDownload" color="#929191" fab x-small dark>
+    <v-btn @click="downloadPDf" class="btnDownload" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
       <v-icon>mdi-arrow-down-thick</v-icon>
     </v-btn>
 
@@ -52,6 +52,16 @@
 import Pdfh5 from 'pdfh5';
 import axios from 'axios';
 export default {
+	props:{
+		isComponent:{
+			type:Boolean,
+			default:false
+		},
+		urlStr:{
+			type:String,
+			default:''
+		}
+	},
   data() {
     return {
       pdfh5: null,
@@ -60,10 +70,22 @@ export default {
     };
   },
   mounted() {
-    if(this.$route.query.pdfUrl){
+		if(this.isComponent){
+			this.allurl = window.baseConfig.baseUrl+this.urlStr
+			console.log('合同预览',this.allurl)
+			// this.allurl = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
+			axios.get(this.allurl, {
+			    responseType: 'arraybuffer'
+			  })
+			  .then(res => {
+			    this.pdfh5 = new Pdfh5('#demo', {
+			      data: res.data
+			    });
+					console.log(this.pdfh5)
+			  });
+		}else if(this.$route.query.pdfUrl){
       this.allurl = decodeURIComponent(this.$route.query.pdfUrl);
-      console.log("this.allurl");
-      console.log(this.allurl);
+			console.log('合同预览123',this.allurl)
       // this.allurl = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
       axios.get(this.allurl, {
           responseType: 'arraybuffer'
@@ -72,6 +94,7 @@ export default {
           this.pdfh5 = new Pdfh5('#demo', {
             data: res.data
           });
+					console.log(this.pdfh5)
         });
     }else{
       this.$message.error('paf路径不存在');

@@ -190,7 +190,7 @@
 						<v-row justify="center">
 							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 								<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
-								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
+								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;min-width: 90px;">
 									<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" :color="btn.color ? btn.color : 'primary'" @click="btn.fn">
 										{{ btn.str }}
 									</v-btn>
@@ -661,6 +661,7 @@ export default {
 											} else {
 												this.hasDyqr = '否';
 											}
+											
 											console.log('是否有抵押权人2', this.hasDyqr);
 											//初始化EMS 默认值为空
 											let jd_kdxx_exist = false;
@@ -681,8 +682,16 @@ export default {
 													lb:'将登快递信息',
 												})
 											}
-											this.isLoad = false;
-											await this.$loading.hide();
+											//银行扫码后自动保存一次
+											if(this.hasDyqr=='是'){
+												await this.saveFn(async ()=>{
+													this.isLoad = false;
+													await this.$loading.hide();
+												},true)
+											}else{
+												this.isLoad = false;
+												await this.$loading.hide();
+											}	
 										});
 									});
 								} else {
@@ -970,6 +979,8 @@ export default {
 					]
 				};
 			} else if (this.autofill == 'jd_dyq' && this.ywdy.hddy.hdczqllb == '抵押权') {
+				console.log('银行扫码!!')
+				//20201116 需求：抵押  银行扫码时，自动保存 显示保存按钮
 				this.btnType = {
 					tip: '确认以上信息如实有效!',
 					btns: [
@@ -982,6 +993,17 @@ export default {
 										await this.shareFn(this.ydStr, '/validatecode', 'autofill=yd_dyq');
 									});
 								})
+							}
+						},
+						{
+							str: `保存`,
+							color: 'primary',
+							fn: async () => {
+								await this.$loading.show();
+								await this.saveFn(async ()=>{
+									await this.$loading.hide();
+									await this.$confirm('保存成功!',[{text:'知道了'}])
+								},true)
 							}
 						}
 					]
@@ -1349,6 +1371,7 @@ export default {
 		},
 		//保存业务
 		async saveFn(callback,validate) {
+			//validate false表示要验证 true不验证
 			await document.activeElement.blur();
 			if(validate== void 0){validate = false}
 			await this.$loading.show();

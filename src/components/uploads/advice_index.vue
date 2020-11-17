@@ -1,0 +1,666 @@
+<template>
+  <v-container>
+    <v-form>
+      <v-row align="center">
+        <v-col v-for="(item1, index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1">
+          <v-img
+            :src="$bit.returnImgUrl(item1)"
+            v-if="item1"
+            width="100"
+            height="100"
+            :lazy-src="imgload"
+            @click="previewImg(index1)"
+            class="content"
+            style="position:relative"
+            @error="imgError(item1)"
+          >
+            <v-row justify="center" v-if="uploadAble">
+              <v-col>
+                <v-img
+                  style="cursor: pointer;position:absolute;top:5px;right:5px"
+                  src="../../assets/delete1.png"
+                  width="25"
+                  height="25"
+                  @click="deleteImg($event, item1.wjxh)"
+                ></v-img>
+              </v-col>
+            </v-row>
+          </v-img>
+        </v-col>
+        <v-col cols="4" lg="2" xl="1" v-if="uploadAble">
+          <div class="upload" @click="takePhoto">
+            <img src="../../assets/add.png" alt />
+            <!-- <input type="file" @change="uploadFile1($event)" class="upload-file" ref="inputer" accept="image/*" :multiple="false"/> -->
+            <!-- <input
+              type="file"
+              @change="uploadFile1($event)"
+              title
+              class="upload-file"
+              ref="inputer"
+              accept="image/*"
+              mutiple="mutiple"
+              :capture="platform ? ios : android"
+            />-->
+          </div>
+        </v-col>
+        <v-dialog v-model="dialog" max-width="290">
+          <v-list>
+            <v-list-item-group color="primary">
+              <v-list-item style="relative">
+                <input
+                  type="file"
+                  @change="uploadFile1($event)"
+                  title
+                  class="upload-file"
+                  ref="inputer"
+                  accept="image/*"
+                  mutiple="mutiple"
+                  :capture="platform ? ios : android"
+                />
+                  <v-list-item-icon>
+                    <v-icon>mdi-folder-image</v-icon>
+                  </v-list-item-icon>
+                  <v-list-item-content>
+                    <v-list-item-title>
+                      <v-list-item-title>相册上传</v-list-item-title>
+                    </v-list-item-title>
+                  </v-list-item-content>
+              </v-list-item>
+              <v-list-item style="relative" v-if="ifTLXX">
+                  <!-- <v-list-item-icon>
+                    <v-icon>mdi-folder-image</v-icon>
+                  </v-list-item-icon> -->
+                  <v-list-item-content>
+                    <v-list-item-title>
+                      <v-list-item-title @click="goCameraPage">拍照</v-list-item-title>
+                    </v-list-item-title>
+                  </v-list-item-content>
+              </v-list-item>
+              <v-list-item @click="carmerFold" v-if="cordovash">
+                <!-- <v-list-item-icon>
+                  <v-icon>mdi-smoke-detector</v-icon>
+                </v-list-item-icon> -->
+                <v-list-item-content>
+                  <v-list-item-title>拍照上传</v-list-item-title>
+                </v-list-item-content>
+              </v-list-item>
+            </v-list-item-group>
+          </v-list>
+        </v-dialog>
+      </v-row>
+      <canvas id="myCanvas" v-show="show"></canvas>
+    </v-form>
+
+
+
+    <v-dialog
+      v-model="dialog1"
+      persistent
+      width="600"
+    >
+      <v-card>
+        <v-card-title class="headline">
+          请输入一体机上的联机编号
+        </v-card-title>
+        <v-card-text>
+			<v-row>
+				<v-col cols="12">
+					<v-text-field prefix="联机编号："
+								v-model="machineCode"></v-text-field>
+				</v-col>
+			</v-row>	
+		</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            color="green darken-1"
+            text
+            @click="goCameraPage"
+          >
+            确定
+          </v-btn>
+          <v-btn
+            color="green darken-1"
+            text
+            @click="dialog1 = false"
+          >
+            取消
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
+
+   <v-dialog
+      v-model="dialogIndex"
+      persistent
+      width="600"
+    >
+      <v-card>
+        <v-card-title class="headline">
+          点击进入高拍仪
+        </v-card-title>
+        <v-card-text>
+        <v-row class="mx-6">
+            <v-btn title="点击进入高拍仪" style="margin-right:10px;" class="search-btn mb-2 ml-2" large color="primary" @click="goGpy">进入高拍仪</v-btn>
+            <v-btn title="返回主页" class="search-btn mb-2 ml-2" large color="primary" @click="goIndex">返回主页</v-btn>
+        </v-row>
+		</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            color="green darken-1"
+            text
+            @click="dialogIndex = false"
+          >
+            取消
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
+   <v-dialog
+      v-model="dialogList0"
+      persistent
+      width="600"
+    >
+      <v-card>
+        <v-card-title class="headline">
+          点击获取摄像头列表
+        </v-card-title>
+        <v-card-text>
+        <v-row class="mx-6">
+            <v-btn title="点击进入高拍仪" style="margin-right:10px;" class="search-btn mb-2 ml-2" large color="primary" @click="goList">获取摄像头列表</v-btn>
+        </v-row>
+		</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            color="green darken-1"
+            text
+            @click="dialogList0 = false"
+          >
+            取消
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
+
+    <v-dialog
+      v-model="dialogList"
+      persistent
+      width="600"
+    >
+      <v-card>
+        <v-card-title class="headline">
+          请选择高拍仪
+        </v-card-title>
+        <v-card-text>
+        <v-row class="mx-6">
+            <v-list >
+                摄像头列表：
+                <v-list-item v-for="(item,index) in cameraDeviceList"
+                             :key="index">
+                    <span>摄像头{{index+1}}</span>
+                    <v-btn color="primary"
+                           x-small
+                           @click="useOneCameraDevice(item)">选择
+                    </v-btn>
+                </v-list-item>
+            </v-list>
+            <v-list >
+                <v-btn color="primary"
+                       class="ml-2"
+                       @click="readCameraFirstImg">拍照
+                </v-btn>
+            </v-list>
+            <v-col cols="6">
+                <v-img :src="cameraImg"></v-img>
+            </v-col>
+        </v-row>
+		</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            color="green darken-1"
+            text
+            @click="dialogList = false"
+          >
+            确定
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
+  </v-container>
+</template>
+<script>
+import axios from 'axios';
+import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
+/*eslint-disable*/
+// import axios from "axios";
+export default {
+  data() {
+    return {
+      grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+      valueUrl: "",
+      fileInfo: [],
+      loading: {
+        uploadIsLoading: false,
+      },
+      show: false,
+      imgshow: false,
+      imgload: require("../../assets/loading.gif"),
+      uoloadList: this.imgdata,
+      platform: true, //终端判断
+      android: "camera",
+      ios: false,
+      dialog: false,
+      cordovash: true,
+
+
+			dialogDuQu:false,
+      dialogList:false,
+      dialog1:false,
+      machineCode: '',
+      ip: '',
+			http: null,
+      pageInfo: 'index',
+      cameraDeviceList: [],
+      cameraPreviewSizeList: [],
+      cameraImg: '',
+      dialogIndex:false,
+      valueBase64:'',
+      dialogList0:false,
+      ifTLXX:false,//铜陵线下
+    };
+  },
+  props: {
+    ywbh: {
+      type: String | Number,
+      required: true,
+    },
+    imgdata: {
+      type: Array,
+      required: true,
+    },
+    uploadAble: {
+      type: Boolean,
+      default: true,
+    },
+    errimgsrc: {
+      type: String,
+      default: "../../assets/imgerr.jpg",
+    },
+    wjxh: {
+      type: String | Number,
+      required: true,
+    },
+    wjmc: {
+      type: String,
+      required: true,
+    },
+  },
+  watch: {
+      machineCode(val) {
+				if(val){
+					this.ip = MachineCodeUtil(val)
+					if (this.ip) {
+							window.localStorage.setItem('ext-device-code', val)
+					}
+				}  
+      }
+  },
+  created() {
+    this.cordovash = this.$app();
+    if (/iphone/i.test(navigator.userAgent)) {
+      this.platform = true;
+    } else if (/Android/i.test(navigator.userAgent)) {
+      this.platform = false;
+    }
+
+
+		//判断铜陵线下：1.铜陵的2.PC端3.资规局的
+		if (window.baseConfig.versionType.indexOf('铜陵') != -1&&this.$bit.deviceType=='PC'&&this.grInfo.dqdwlb==='资规局') {
+      this.ifTLXX = true;
+      console.log("11111");
+		}
+    this.http = axios.create()
+    this.http.interceptors.request.use( config => {
+        config.headers['Content-Type'] = 'text/plain'
+        if(config.method === 'post'){
+            config.data = JSON.stringify(config.data)
+        }
+        return config
+    },error => {
+        return Promise.reject(error)
+    })
+    this.http.interceptors.response.use(async response => {
+        console.log(response)
+        let res = response.data
+        if (res.type == 'success') {
+            console.log(res)
+            return Promise.resolve(res.data);
+        } else {
+            console.log(res.msg)
+            return Promise.reject(res.msg)
+        }
+    }, error => Promise.reject(error))
+    this.machineCode = window.localStorage.getItem('ext-device-code')
+  },
+  methods: {
+    async goCameraPage(){
+        if (this.ip && this.machineCode) {
+            this.http.get(this.getServerUrl('/device2/index')).then(respData => {
+                this.$message.success("成功!");
+                this.pageInfo = 'index';
+                this.dialog1 = false;
+                this.dialogIndex = true;
+            }).catch(err => {
+                this.$message.error('连接失败，请重新连接！')
+                this.dialog1 = true;
+            })
+        } else {
+            this.$message.error('请输入正确的连接码！')
+            this.dialog1 = true;
+        }
+    },
+    goIndex(){
+        this.http.get(this.getServerUrl('/device2/index')).then(respData => {
+            this.$message.success("成功!");
+        }).catch(err => {
+            this.$message.error(err)
+        })
+    },
+    goGpy(){
+        this.http.get(this.getServerUrl('/device2/UVCCamera')).then(data => {
+            this.$message.success("成功!");
+            this.pageInfo = 'camera'
+            this.dialogIndex = false;
+            this.dialogList0 = true;
+        }).catch(err => {
+            this.$message.error(err)
+        })
+    },
+    goList(){
+        this.http.get(this.getServerUrl('/cameraList')).then(async respData => {
+            this.cameraDeviceList = respData.list;
+            this.pageInfo = 'camera'
+            this.dialogList0 = false;
+            this.dialogList = true;
+        }).catch(err => {
+            this.$message.error(err)
+        })
+    },
+    //高拍仪 设置使用的摄像头
+    useOneCameraDevice(deviceName) {
+        if (this.ip && this.machineCode) {
+            //将deviceName中的 去除特殊字符
+            deviceName = deviceName.replace(/\//g,'')
+            this.http.get(this.getServerUrl('/useCamera/' + deviceName)).then(respData => {
+                this.$message.success("摄像头已切换")
+                this.pageInfo = 'camera'
+            }).catch(err => {
+                this.$message.error(err)
+            })
+        } else {
+            this.$message.error('请输入正确的连接码！')
+        }
+    },
+    //高拍仪 设置使用的摄像头分辨率
+    useOneCameraPreviewSize(previewSize) {
+        if (this.ip && this.machineCode) {
+            this.http.get(this.getServerUrl('/useCameraPreviewSize/' + previewSize)).then(respData => {
+                this.$message.success("摄像头分辨率已切换")
+                this.pageInfo = 'camera'
+            }).catch(err => {
+                this.$message.error(err)
+            })
+        } else {
+            this.$message.error('请输入正确的连接码！')
+        }
+    },
+    //拼接URL
+    getServerUrl(url) {
+        return `http://${this.ip}:8795${url}`
+		},
+    //读取高拍仪第一张图片，回显
+    readCameraFirstImg() {
+        if (this.ip && this.machineCode) {
+            const that = this;
+            this.http.get(this.getServerUrl('/camera/fistImg')).then(respData => {
+                this.cameraImg = this.base64ToUrl(respData.img);
+                this.valueBase64 = respData.img;
+                console.log("cameraImg===");
+                console.log(this.cameraImg);
+                this.pageInfo = 'camera'
+                that.$http
+                  .post("/file/upload", {
+                    zjxh: that.wjxh,
+                    ywbh: that.ywbh,
+                    zjmc: that.wjmc,
+                    imgdata: that.valueBase64,
+                  })
+                  .then((res) => {
+                    console.log(158, res);
+                    that.uoloadList.push(res);
+                    that.dialogList = false;
+                  });
+            }).catch(err => {
+                this.$message.error(err)
+            })
+        } else {
+            this.$message.error('请输入正确的连接码！')
+        }
+    },
+    //将base64字符串转换位url
+    base64ToUrl(base64, type = 'image/jpeg') {
+        let imgBytes = window.atob(base64)
+        let ab = new ArrayBuffer(imgBytes.length);
+        // 生成视图（直接针对内存）：8位无符号整数，长度1个字节
+        let ia = new Uint8Array(ab);
+
+        for (let i = 0; i < imgBytes.length; i++) {
+            ia[i] = imgBytes.charCodeAt(i);
+        }
+
+        return URL.createObjectURL(new Blob([ab], {
+            type,
+        }))
+    },
+
+
+
+
+    takePhoto() {
+      this.dialog = true;
+    },
+    //拍照上传
+    carmerFold() {
+      this.dialog = false;
+      let cordova = window.cordova;
+      const that = this;
+      if (cordova) {
+        navigator.camera.getPicture(takeSuccess, onFail, {
+          quality: 50, //像素质量[0,100]
+          destinationType: Camera.DestinationType.DATA_URL,
+        });
+        //成功回调
+        function takeSuccess(imageData) {
+          that.$http
+            .post("/file/upload", {
+              zjxh: that.wjxh,
+              ywbh: that.ywbh,
+              zjmc: that.wjmc,
+              imgdata: imageData,
+            })
+            .then((res) => {
+              that.uoloadList.push(res);
+            });
+        }
+        //失败回调
+        function onFail(message) {
+          that.$message.error("拍照失败");
+        }
+      } else {
+        that.$message.error("请在app中进行操作");
+      }
+    },
+    uploadFile1(e) {
+      this.dialog = false;
+      let file = e.target.files[0];
+      let type = file.type.split("/")[0];
+      if (type === "image") {
+        if (Math.floor(file.size / 1024) > 1024 * 10) {
+          this.$message.error("图片大于10m,无法上传");
+        } else {
+          if (Math.floor(file.size / 1024) > 1024 * 2) {
+            let reader = new FileReader();
+            reader.readAsDataURL(file);
+            const that = this;
+            reader.onload = function () {
+              
+              that.valueUrl = this.result;
+              console.log("that.valueUrl111");
+              console.log(that.valueUrl);
+              let img = new Image();
+              img.src = that.valueUrl;
+              img.onload = function () {
+                that.compressEvent(img, (dataurl) => {
+                  console.log(dataurl)
+                  that.uploadImg(dataurl, file);
+                });
+              };
+            };
+          } else {
+            let reader = new FileReader();
+            reader.readAsDataURL(file);
+            const that = this;
+            reader.onload = function () {
+              that.valueUrl = this.result;
+              console.log('that.valueUrl='+that.valueUrl)
+            //   that.$http
+            //     .post("/file/upload", {
+            //       zjxh: that.wjxh,
+            //       ywbh: that.ywbh,
+            //       zjmc: that.wjmc,
+            //       imgdata: that.valueUrl.split(",")[1],
+            //     })
+            //     .then((res) => {
+            //       that.uoloadList.push(res);
+            //       that.loading.uploadIsLoading = false;
+            //       that.$refs.inputer.value=''
+            //     });
+            };
+          }
+        }
+      } else {
+        this.$message.error("上传了非图片");
+      }
+    },
+    compressEvent(img, callback) {
+      let that = this;
+      let canvas = document.getElementById("myCanvas");
+      let ctx = canvas.getContext("2d");
+      let initSize = img.src.length;
+      let width = img.width;
+      let height = img.height;
+      canvas.width = width;
+      canvas.height = height;
+      ctx.drawImage(img, 0, 0, width, height);
+      let dataURL = canvas.toDataURL("image/jpeg",0.1);
+      console.log(dataURL)
+      callback ? callback(dataURL) : null; //调用回调函数
+    },
+    uploadImg(dataURL, file ) {
+      //转成二进制
+      // let blob = this.dataURItoBlob(dataURL);
+      // let formData = new FormData();
+      // formData.append("file", blob, file.name);
+      this.$http
+        .post("/file/upload", {
+          zjxh: this.wjxh,
+          ywbh: this.ywbh,
+          zjmc: this.wjmc,
+          imgdata: dataURL.split(",")[1],
+        })
+        .then((res) => {
+          this.uoloadList.push(res);
+          this.loading.uploadIsLoading = false;
+          this.$refs.inputer.value=''
+        });
+    },
+    dataURItoBlob(dataurl) {
+      //dataurl是base64格式
+      var arr = dataurl.split(","),
+        mime = arr[0].match(/:(.*?);/)[1],
+        bstr = atob(arr[1]),
+        n = bstr.length,
+        u8arr = new Uint8Array(n);
+      while (n--) {
+        u8arr[n] = bstr.charCodeAt(n);
+      }
+      return new Blob([u8arr], { type: mime });
+    },
+    deleteImg(e, item) {
+      //阻止冒泡
+      e.stopPropagation();
+      this.$http.get(`/file/delete?id=${item}`).then((res) => {
+        this.uoloadList.splice(
+          this.uoloadList.findIndex((val) => val.wjxh && val.wjxh === item),
+          1
+        );
+      });
+    },
+    //预览图片
+    previewImg(index) {
+      let newarray = [];
+      newarray = this.uoloadList.map((v) => {
+        return this.$bit.returnImgUrl(v);
+      });
+      this.$imagePreview({
+        images: newarray,
+        index: index,
+      });
+    },
+    //图片地址错误，默认显示代替
+    imgError(item1) {
+      // this.imgshow=true
+      // item1.zjlj = require("../../assets/imgerr.jpg");
+      item1.zjlj = this.$bit.returnImgUrl(item1);
+    },
+  },
+};
+</script>
+<style scoped>
+.upload-file {
+  width: 258px !important;
+  height: 56px !important;
+  opacity: 0;
+  padding-top: 0px !important;
+  margin-top: 0px !important;
+  z-index: 1;
+  cursor: pointer;
+  position: absolute;
+}
+.upload {
+  width: 90px;
+  height: 100px;
+  border: 1px dashed #8a8a8a;
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  cursor: pointer;
+}
+.upload img {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 20px;
+}
+</style>

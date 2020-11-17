@@ -57,9 +57,9 @@
                   mutiple="mutiple"
                   :capture="platform ? ios : android"
                 />
-                  <!-- <v-list-item-icon>
+                  <v-list-item-icon>
                     <v-icon>mdi-folder-image</v-icon>
-                  </v-list-item-icon> -->
+                  </v-list-item-icon>
                   <v-list-item-content>
                     <v-list-item-title>
                       <v-list-item-title>相册上传</v-list-item-title>
@@ -539,6 +539,7 @@ export default {
             const that = this;
             reader.onload = function () {
               that.valueUrl = this.result;
+              console.log('that.valueUrl='+that.valueUrl)
               that.$http
                 .post("/file/upload", {
                   zjxh: that.wjxh,
