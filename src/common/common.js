@@ -423,12 +423,12 @@ const modulesData = async (data) => {
 
 //返回modulesConfig 
 const returnModulesConfigFn = async (ywdy,ywxh,ywxl)=>{
-	console.log(ywxl)
+	console.log(555555,ywxl,window.baseConfig.versionType)
 	return new Promise((resolve,reject)=>{
 		if(ywdy.hddy.xtmc=='一体化'){
 			let returnConfig;
 			for(var i = 0;i<modulesConfig.modulesConfig.length;i++){
-				if(ywxl=='17789'||ywxl=='18208'){
+				if((ywxl=='17789'||ywxl=='18208')&&window.baseConfig.versionType.indexOf('连云港')!=-1){
 					if(modulesConfig.modulesConfig[i].llywmc==ywdy.hddy.llywmc&&modulesConfig.modulesConfig[i].sjywmc==ywdy.hddy.sjywmc){
 						returnConfig = modulesConfig.modulesConfig[i][`ywxl_${ywxl}`];
 						break;
