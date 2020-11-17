@@ -16,7 +16,7 @@
 													<bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select>
+													<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" @change="ywxlChangeFn" :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select>
 												</v-col>
 												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('所有权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -584,8 +584,11 @@ export default {
 			}
 		},
 		//根据ywxh获取pageConfig
-		async getPageConfigFn(callback){
-			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh).then(async res=>{
+		async getPageConfigFn(callback,ywxlxh){
+			if (!ywxlxh) {
+				ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+			}
+			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh,ywxlxh).then(async res=>{
 				if (res.sort.length > 0) {
 					this.pageConfig = res;
 					if(callback){callback()}
@@ -884,6 +887,13 @@ export default {
 			}else{
 				await this.$loading.hide();
 				await this.$confirm(`缺少权利人!`,[{text:'知道了'}]);
+			}
+		},
+		//业务细类change
+		async ywxlChangeFn(e){
+			if(!this.isLoad){
+				this.groupData = [];
+				await this.getPageConfigFn(async()=>{},e)
 			}
 		}
 		

@@ -33,9 +33,7 @@
 														:rules="formRules.moneyRules"
 													></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow :label="ydStr + '全称'" v-model="skfData.grqch"></bit-input>
-												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="ydStr + '全称'" v-model="skfData.grqch"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="ydStr + '开户行'" v-model="skfData.khyh"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled auto-grow :label="ydStr + '银行账号'" v-model="skfData.yhzh"></bit-input>
@@ -153,10 +151,10 @@
 			</template>
 
 			<!-- EMS -->
-			<template v-if="autofill.indexOf('yd')!=-1">
+			<template v-if="autofill.indexOf('yd') != -1">
 				<ems title="EMS" :data="modulesData.kdxx" :isYd="'是'" :editAble="false"></ems>
 			</template>
-			<template v-if="autofill.indexOf('jd')!=-1">
+			<template v-if="autofill.indexOf('jd') != -1">
 				<template v-if="ywdy.hddy.hdczqllb == '所有权'">
 					<ems title="EMS" :data="modulesData.kdxx" :isJd="'是'" :editAble="autofill == 'jd_syq' && hasDyqr != '是'"></ems>
 				</template>
@@ -164,7 +162,7 @@
 					<ems title="EMS" :data="modulesData.kdxx" :isJd="'是'" :editAble="autofill == 'jd_dyq'"></ems>
 				</template>
 			</template>
-			
+
 			<!-- 水电气有线电视过户-卖方 -->
 			<!-- <template>
 				<gh :title="ghinfo" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></gh>
@@ -190,7 +188,7 @@
 						<v-row justify="center">
 							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 								<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
-								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
+								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;min-width: 90px;">
 									<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" :color="btn.color ? btn.color : 'primary'" @click="btn.fn">
 										{{ btn.str }}
 									</v-btn>
@@ -237,7 +235,7 @@ import jdQl from '@/components/modules/jd-ql.vue';
 // import ghm from "@/components/modules/ghm.vue";
 import ghd from '@/components/modules/ghd.vue';
 
-import ems from "@/components/modules/ems.vue";
+import ems from '@/components/modules/ems.vue';
 export default {
 	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems },
 	data() {
@@ -356,13 +354,13 @@ export default {
 				this.autofill = this.$route.query.autofill;
 				await this.getBzjgList(async () => {
 					await this.getYwdyFn(async () => {
-						await this.getPageConfigFn(async () => {
+						await this.getDetailDataFn(async () => {
 							await this.getZjlbFn(async () => {
-								await this.getDetailDataFn(async () => {
-									await this.getLxxxFn(async ()=>{
+								await this.getPageConfigFn(async () => {
+									await this.getLxxxFn(async () => {
 										await this.queryhtpageFn(async () => {
 											await this.getRightHolderConfirmData();
-										})
+										});
 									});
 								});
 							});
@@ -383,9 +381,10 @@ export default {
 		},
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback) {
-			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh).then(async res => {
+			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh,this.modulesData.hd.ywxlxh).then(async res => {
 				if (res.sort.length > 0) {
 					this.pageConfig = res;
+					console.log('配置:',this.pageConfig)
 					this.pageConfig.sort.forEach(val => {
 						if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && val.qllb == '所有权' && val.module == 'jd_gr') {
 							this.jdStr = val.showName;
@@ -461,7 +460,7 @@ export default {
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
-					if(callback){
+					if (callback) {
 						callback();
 					}
 				})
@@ -526,7 +525,7 @@ export default {
 							this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.jd_ql.yyq[0] ? this.modulesData.jd_ql.yyq[0].htsxrq : '';
 						}
 					}
-					
+
 					//付款方选项
 					this.modulesData.yd_gr.forEach(val => {
 						if ((val.grlb == '出让方' || val.grlb == '抵押人' || val.grlb == '承租方' || val.grlb == '被限制方') && val.khyh && val.yhzh) {
@@ -603,11 +602,11 @@ export default {
 												str: '同意',
 												color: 'primary',
 												fn: async () => {
-													await this.bitKycFn(async()=>{
+													await this.bitKycFn(async () => {
 														await this.signature(async () => {
 															await this.ywConfirm();
 														});
-													})
+													});
 												}
 											}
 										]
@@ -625,22 +624,22 @@ export default {
 								console.log('是否有抵押权人1', this.hasDyqr);
 								//初始化EMS 默认值为空
 								let yd_kdxx_exist = false;
-								this.modulesData.kdxx.forEach(val=>{
-									if(val.lb=='已登快递信息'){
+								this.modulesData.kdxx.forEach(val => {
+									if (val.lb == '已登快递信息') {
 										yd_kdxx_exist = true;
 									}
 								});
-								if(!yd_kdxx_exist){
+								if (!yd_kdxx_exist) {
 									this.modulesData.kdxx.push({
-										grqch:'',
-										yzbm:'',
-										yddhhm:'',
-										lxs:'',
-										lxshi:'',
-										lxqx:'',
-										lxxxdz:'',
-										lb:'已登快递信息',
-									})
+										grqch: '',
+										yzbm: '',
+										yddhhm: '',
+										lxs: '',
+										lxshi: '',
+										lxqx: '',
+										lxxxdz: '',
+										lb: '已登快递信息'
+									});
 								}
 								this.isLoad = false;
 								await this.$loading.hide();
@@ -661,28 +660,37 @@ export default {
 											} else {
 												this.hasDyqr = '否';
 											}
+
 											console.log('是否有抵押权人2', this.hasDyqr);
 											//初始化EMS 默认值为空
 											let jd_kdxx_exist = false;
-											this.modulesData.kdxx.forEach(val=>{
-												if(val.lb=='将登快递信息'){
+											this.modulesData.kdxx.forEach(val => {
+												if (val.lb == '将登快递信息') {
 													jd_kdxx_exist = true;
 												}
 											});
-											if(!jd_kdxx_exist){
+											if (!jd_kdxx_exist) {
 												this.modulesData.kdxx.push({
-													grqch:'',
-													yzbm:'',
-													yddhhm:'',
-													lxs:'',
-													lxshi:'',
-													lxqx:'',
-													lxxxdz:'',
-													lb:'将登快递信息',
-												})
+													grqch: '',
+													yzbm: '',
+													yddhhm: '',
+													lxs: '',
+													lxshi: '',
+													lxqx: '',
+													lxxxdz: '',
+													lb: '将登快递信息'
+												});
 											}
-											this.isLoad = false;
-											await this.$loading.hide();
+											//银行扫码后自动保存一次
+											if (this.hasDyqr == '是') {
+												await this.saveFn(async () => {
+													this.isLoad = false;
+													await this.$loading.hide();
+												}, true);
+											} else {
+												this.isLoad = false;
+												await this.$loading.hide();
+											}
 										});
 									});
 								} else {
@@ -727,8 +735,8 @@ export default {
 		//已登扫码时,判断当前登录人是否是在已登权利人中
 		isYdQlrFn() {
 			let isYdQlr = false;
-			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
-				console.log(1)
+			if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
+				console.log(1);
 				this.modulesData.yd_gr.forEach(val => {
 					if (val.grqch == this.grInfo.dwinfo.dwqch) {
 						isYdQlr = true;
@@ -736,13 +744,13 @@ export default {
 				});
 			} else {
 				this.modulesData.yd_gr.forEach(val => {
-					console.log(2)
+					console.log(2);
 					if (val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
 						isYdQlr = true;
 					}
 				});
 			}
-			console.log('isYdQlr',isYdQlr)
+			console.log('isYdQlr', isYdQlr);
 			return isYdQlr;
 		},
 		//自动添加当前人
@@ -767,7 +775,7 @@ export default {
 				let isExist = false;
 				if (!isExist) {
 					//代表单位 且不是有房家庭
-					if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
+					if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
 						if (fillGR == 'jd') {
 							this.modulesData.jd_gr.forEach(val => {
 								if (val.grqch == this.grInfo.dwinfo.dwqch && val.qllb == fillQLStr) {
@@ -781,7 +789,7 @@ export default {
 								}
 							});
 						}
-					} else if(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1) {
+					} else if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
 						//有房家庭
 						if (fillGR == 'jd') {
 							this.modulesData.jd_gr.forEach(val => {
@@ -848,7 +856,7 @@ export default {
 					}
 					let grObj;
 					if (this.grInfo.dwinfo) {
-						if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1) {
+						if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
 							grObj = {
 								grlb: grObj_grlb,
 								qllb: grObj_qllb,
@@ -897,7 +905,7 @@ export default {
 					if (fillGR == 'jd') {
 						console.log('自动添加jd', grObj_grlb, grObj_qllb);
 						this.modulesData.jd_gr.unshift(grObj);
-						if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
+						if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
 							let grlbStr = '',
 								qllbStr = '';
 							if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
@@ -962,14 +970,16 @@ export default {
 							str: '同意',
 							color: 'primary',
 							fn: async () => {
-								await this.bitKycFn(async ()=>{
+								await this.bitKycFn(async () => {
 									await this.saveAndConfirm();
-								})
+								});
 							}
 						}
 					]
 				};
 			} else if (this.autofill == 'jd_dyq' && this.ywdy.hddy.hdczqllb == '抵押权') {
+				console.log('银行扫码!!');
+				//20201116 需求：抵押  银行扫码时，自动保存 显示保存按钮
 				this.btnType = {
 					tip: '确认以上信息如实有效!',
 					btns: [
@@ -977,11 +987,22 @@ export default {
 							str: `分享二维码给${this.ydStr}同意`,
 							color: 'primary',
 							fn: async () => {
-								await this.bitKycFn(async ()=>{
+								await this.bitKycFn(async () => {
 									await this.saveAndConfirm(async () => {
 										await this.shareFn(this.ydStr, '/validatecode', 'autofill=yd_dyq');
 									});
-								})
+								});
+							}
+						},
+						{
+							str: `保存`,
+							color: 'primary',
+							fn: async () => {
+								await this.$loading.show();
+								await this.saveFn(async () => {
+									await this.$loading.hide();
+									await this.$confirm('保存成功!', [{ text: '知道了' }]);
+								}, true);
 							}
 						}
 					]
@@ -1001,9 +1022,9 @@ export default {
 							str: '同意',
 							color: 'primary',
 							fn: async () => {
-								await this.bitKycFn(async ()=>{
+								await this.bitKycFn(async () => {
 									await this.saveAndConfirm();
-								})
+								});
 							}
 						}
 					]
@@ -1023,9 +1044,9 @@ export default {
 							str: '同意',
 							color: 'primary',
 							fn: async () => {
-								await this.bitKycFn(async ()=>{
+								await this.bitKycFn(async () => {
 									await this.saveAndConfirm();
-								})
+								});
 							}
 						}
 					]
@@ -1183,7 +1204,7 @@ export default {
 						.catch(async err => {
 							await this.$loading.hide();
 						});
-				},true);
+				}, true);
 			} else {
 				await this.$message.warning('请输入不同意的原因!');
 			}
@@ -1319,7 +1340,7 @@ export default {
 		//签名确认
 		async signature(callback) {
 			//签名前 表单验证要通过
-			if(this.$refs.form.validate()){
+			if (this.$refs.form.validate()) {
 				await this.$signature()
 					.then(async base64 => {
 						await this.$http
@@ -1342,30 +1363,32 @@ export default {
 					.catch(async err => {
 						await this.$loading.hide();
 					});
-			}else{
+			} else {
 				await this.$bit.scrollToErr();
 			}
-			
 		},
 		//保存业务
-		async saveFn(callback,validate) {
+		async saveFn(callback, validate) {
+			//validate false表示要验证 true不验证
 			await document.activeElement.blur();
-			if(validate== void 0){validate = false}
+			if (validate == void 0) {
+				validate = false;
+			}
 			await this.$loading.show();
-			if (validate||this.$refs.form.validate()) {
+			if (validate || this.$refs.form.validate()) {
 				//组装数据
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
 				//如果快递信息未填 全称 地址 电话
-				this.modulesData.kdxx.forEach(val=>{
-					if(!val.grqch&&!val.lxxxdz&&!val.yddhhm){
+				this.modulesData.kdxx.forEach(val => {
+					if (!val.grqch && !val.lxxxdz && !val.yddhhm) {
 						val.lxs = '';
 						val.lxshi = '';
 						val.lxqx = '';
 						val.lb = '';
 					}
 				});
-				
+
 				await this.$api
 					.saveData(this.modulesData)
 					.then(async res => {
@@ -1422,10 +1445,10 @@ export default {
 			}
 		},
 		//人脸识别
-		async bitKycFn(callback){
+		async bitKycFn(callback) {
 			//根据业务定义的sfsmrz 来判断是否要人脸识别 1需要
 			if (this.ywdy.hddy.sfsmrz == 1) {
-				if(this.$bit.deviceType == 'Mobile'){
+				if (this.$bit.deviceType == 'Mobile') {
 					window.bitPlugins.bitKyc({ grqch: this.grInfo.grqch, zjhm: this.grInfo.zjhm }).then(async res1 => {
 						if (res1.msg == '活体核验成功') {
 							if (callback) {
@@ -1436,10 +1459,10 @@ export default {
 							this.$message.error(res1.msg);
 						}
 					});
-				}else{
+				} else {
 					await this.$loading.hide();
 					this.$bit.router.replace('/index');
-				}	
+				}
 			} else {
 				if (callback) {
 					callback();
@@ -1447,77 +1470,82 @@ export default {
 			}
 		},
 		//查询 将登 已登的联系电话 微信
-		async getLxxxFn(callback){
+		async getLxxxFn(callback) {
 			let yd_gr_length = 0;
 			let yd_gr_count = 0;
 			let jd_gr_length = 0;
 			let jd_gr_count = 0;
-			if(this.modulesData.yd_gr.length>0){
-				this.modulesData.yd_gr.forEach(val=>{
-					if(val.qllb==this.ywdy.hddy.hdczqllb){
+			if (this.modulesData.yd_gr.length > 0) {
+				this.modulesData.yd_gr.forEach(val => {
+					if (val.qllb == this.ywdy.hddy.hdczqllb) {
 						yd_gr_length++;
-						this.$api.getLxxx({
-							grqch:val.grqch,
-							zjlb:val.zjlb?val.zjlb:'',
-							zjhm:val.zjhm?val.zjhm:''
-						}).then(res=>{
-							val.lxdh = res.lxdh?res.lxdh:(val.lxdh?val.lxdh:'');
-							val.wxno = res.wxno?res.wxno:(val.wxno?val.wxno:'');
-							yd_gr_count++;
-							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
-								if(callback){
-									callback()
+						this.$api
+							.getLxxx({
+								grqch: val.grqch,
+								zjlb: val.zjlb ? val.zjlb : '',
+								zjhm: val.zjhm ? val.zjhm : ''
+							})
+							.then(res => {
+								val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
+								val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
+								yd_gr_count++;
+								if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+									if (callback) {
+										callback();
+									}
 								}
-							}
-						}).catch(err=>{
-							yd_gr_count++;
-							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
-								if(callback){
-									callback()
+							})
+							.catch(err => {
+								yd_gr_count++;
+								if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+									if (callback) {
+										callback();
+									}
 								}
-							}
-						})
+							});
 					}
-				})
+				});
 			}
-			
-			if(this.modulesData.jd_gr.length>0){
-				this.modulesData.jd_gr.forEach(val=>{
-					if(val.qllb==this.ywdy.hddy.hdczqllb){
+
+			if (this.modulesData.jd_gr.length > 0) {
+				this.modulesData.jd_gr.forEach(val => {
+					if (val.qllb == this.ywdy.hddy.hdczqllb) {
 						jd_gr_length++;
-						this.$api.getLxxx({
-							grqch:val.grqch,
-							zjlb:val.zjlb?val.zjlb:'',
-							zjhm:val.zjhm?val.zjhm:''
-						}).then(res=>{
-							val.lxdh = res.lxdh?res.lxdh:(val.lxdh?val.lxdh:'');
-							val.wxno = res.wxno?res.wxno:(val.wxno?val.wxno:'');
-							jd_gr_count++;
-							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
-								if(callback){
-									callback()
+						this.$api
+							.getLxxx({
+								grqch: val.grqch,
+								zjlb: val.zjlb ? val.zjlb : '',
+								zjhm: val.zjhm ? val.zjhm : ''
+							})
+							.then(res => {
+								val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
+								val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
+								jd_gr_count++;
+								if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+									if (callback) {
+										callback();
+									}
 								}
-							}
-						}).catch(err=>{
-							jd_gr_count++;
-							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
-								if(callback){
-									callback()
+							})
+							.catch(err => {
+								jd_gr_count++;
+								if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+									if (callback) {
+										callback();
+									}
 								}
-							}
-						})
+							});
 					}
-				})
+				});
 			}
-			
-			if(this.modulesData.yd_gr.length==0&&this.modulesData.jd_gr.length==0){
-				if(callback){
-					callback()
+
+			if (this.modulesData.yd_gr.length == 0 && this.modulesData.jd_gr.length == 0) {
+				if (callback) {
+					callback();
 				}
 			}
-			
 		}
-	}	
+	}
 };
 </script>
 <style lang="scss" scoped>

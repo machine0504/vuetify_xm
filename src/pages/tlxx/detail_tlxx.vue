@@ -519,9 +519,9 @@ export default {
 				this.ywxh = this.$route.query.ywxh;
 				await this.getBzjgList(async () => {
 					await this.getYwdyFn(async () => {
-						await this.getPageConfigFn(async () => {
+						await this.getDetailDataFn(async () => {
 							await this.getZjlbFn(async () => {
-								await this.getDetailDataFn(async () => {
+								await this.getPageConfigFn(async () => {
 									await this.getBdcFeiYongFn(async () => {
 										await this.getRightHolderConfirmData(async () => {
 											await this.roleType(async () => {
@@ -542,45 +542,8 @@ export default {
 			}
 		},
 		//根据ywxh获取pageConfig
-		// async getPageConfigFn(callback){
-		// 	await this.$api.getPageConfig({ywxh:`${this.ywxh}`}).then(async res=>{
-		// 		if(res.length>0){
-		// 			this.pageConfig = JSON.parse(res[0].px);
-		// 			this.pageConfig.sort.forEach(val=>{
-		// 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='jd_gr'){
-		// 					this.jdStr=val.showName;
-		// 				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.qllb=='抵押权'&&val.module=='jd_gr'){
-		// 					this.jdStr=val.showName;
-		// 				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.qllb=='用益权'&&val.module=='jd_gr'){
-		// 					this.jdStr=val.showName;
-		// 				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.qllb=='限制权'&&val.module=='jd_gr'){
-		// 					this.jdStr=val.showName;
-		// 				}
-		// 				if(this.jdStr==''){this.jdStr='将登'}
-
-		// 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='yd_gr'){
-		// 					this.ydStr = val.showName;
-		// 				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.qllb=='抵押权'&&val.module=='yd_gr'){
-		// 					this.ydStr=val.showName;
-		// 				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.qllb=='用益权'&&val.module=='yd_gr'){
-		// 					this.ydStr=val.showName;
-		// 				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.qllb=='限制权'&&val.module=='yd_gr'){
-		// 					this.ydStr=val.showName;
-		// 				}
-		// 				if(this.jdStr==''){this.jdStr='已登'}
-		// 			})
-		// 			console.log(123123)
-		// 			if(callback){callback()}
-		// 		}else{
-		// 			await this.$loading.hide();
-		// 			await this.$confirm('未获取到页面配置信息',[{text:'知道了'}])
-		// 		}
-		// 	}).catch(async err=>{
-		// 		await this.$loading.hide();
-		// 	})
-		// },
 		async getPageConfigFn(callback) {
-			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh).then(async res => {
+			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh,this.modulesData.hd.ywxlxh).then(async res => {
 				if (res.sort.length > 0) {
 					this.pageConfig = res;
 					console.log(this.pageConfig);

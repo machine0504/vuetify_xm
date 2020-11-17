@@ -319,7 +319,7 @@
 						<v-row justify="center">
 							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 								<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
-								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
+								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;min-width: 90px;">
 									<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" :color="btn.color ? btn.color : 'primary'" @click="btn.fn">
 										{{ btn.str }}
 									</v-btn>
@@ -447,11 +447,9 @@ export default {
 		};
 	},
 	async activated() {
-		console.log('a')
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		let detail = await this.$bit.session.getItem('detail');
 		if (detail != 'NoRefresh' || grInfo.zjhm != this.grInfo.zjhm || this.ywbh + '' != this.$route.query.ywbh + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
-			console.log('b')
 			this.grInfo = grInfo;
 			await this.init();
 		}
@@ -534,9 +532,9 @@ export default {
 				this.ywxh = this.$route.query.ywxh;
 				await this.getBzjgList(async () => {
 					await this.getYwdyFn(async () => {
-						await this.getPageConfigFn(async () => {
+						await this.getDetailDataFn(async () => {
 							await this.getZjlbFn(async () => {
-								await this.getDetailDataFn(async () => {
+								await this.getPageConfigFn(async () => {
 									await this.getBdcFeiYongFn(async () => {
 										await this.getRightHolderConfirmData(async () => {
 											await this.roleType(async () => {
@@ -558,7 +556,7 @@ export default {
 		},
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback) {
-			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh).then(async res => {
+			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh,this.modulesData.hd.ywxlxh).then(async res => {
 				if (res.sort.length > 0) {
 					this.pageConfig = res;
 					this.pageConfig.sort.forEach(val => {
@@ -1038,8 +1036,6 @@ export default {
 					qllb = '限制权';
 				}
 				
-				//触发合同
-				//this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',0);
 				//发起人（非限制权取自已登修改人） 才有按钮
 				if(this.roleTypeData.isFQR=='是'){
 					if(this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意'){//将登 已登 都同意
@@ -1053,8 +1049,6 @@ export default {
 											str:`下一步`,
 											color: 'primary',
 											fn: async () => {	
-												//触发合同
-												//this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
 												await this.submitFn();
 											}
 										}
@@ -1069,8 +1063,6 @@ export default {
 											str:`提交管理部门受理`,
 											color: 'primary',
 											fn: async () => {
-												//触发合同
-												//this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
 												await this.submitFn();
 											}
 										}
@@ -1167,13 +1159,12 @@ export default {
 					sfyd = '将登';
 					qllb = '限制权';
 				}
-				//触发合同
-				//this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'将登',0);
 				//将登有按钮的前提是已登都同意 抵押权 除外
 				if (this.confirmData.yd_qlrsfty == '同意'){//已登同意
 					if(this.confirmData.jd_qlrsfty == '同意'){
 						if(this.ywdy.hddy.hdczqllb == '抵押权'&&this.roleTypeData.hasDyqr=='是'&&this.roleTypeData.roleJd=='抵押权人'){
 							//将登已登都同意 抵押权 抵押权人提交
+							//触发合同
               updateContractContent(this.ywbh)
 							this.btnType = {
 								tip: `确认以上信息如实有效!`,
@@ -1182,9 +1173,48 @@ export default {
 										str: `提交管理部门受理`,
 										color: 'primary',
 										fn: async () => {
-											//触发合同
-											//this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'将登',1);
 											await this.submitFn();
+										}
+									}
+								]
+							};
+						}
+					}else{
+						//抵押权 已登同意 将登未同意 因为银行新增了一个保存的按钮
+						if(this.ywdy.hddy.hdczqllb == '抵押权'&&this.roleTypeData.hasDyqr=='是'&&this.roleTypeData.roleJd=='抵押权人'){
+							this.btnType = {
+								tip: `确认以上信息如实有效!`,
+								btns: [
+									{
+										str: `分享二维码给${ydStr}`,
+										color: 'primary',
+										fn: async () => {
+											if(this.roleTypeData.jd_brsfty=='是'){
+												await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
+											}else{
+												await this.bitKycFn(async ()=>{
+													await this.signature(async () => {
+														await this.saveFn(async () => {
+															await this.ywConfirm(async () => {
+																	await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
+																},{ sfyd, qllb, grlb }
+															);
+														});
+													});
+												})
+											}
+											
+										}
+									},
+									{
+										str: `保存`,
+										color: 'primary',
+										fn: async () => {
+											await this.$loading.show();
+											await this.saveFn(async ()=>{
+												await this.$loading.hide();
+												await this.$confirm('保存成功!',[{text:'知道了'}])
+											},true)
 										}
 									}
 								]
@@ -1475,10 +1505,12 @@ export default {
 			}
 		},
 		//保存业务
-		async saveFn(callback) {
+		async saveFn(callback,validate) {
+			//validate false表示要验证 true不验证
 			await document.activeElement.blur();
 			await this.$loading.show();
-			if (this.$refs.form.validate()) {
+			if(validate== void 0){validate = false}
+			if (validate||this.$refs.form.validate()) {
 				//组装数据
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;

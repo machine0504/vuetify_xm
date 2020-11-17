@@ -30,6 +30,7 @@
         filled
         item-color
         @change="sureData"
+        @blur="blurSelect"
         :rules="rules"
       ></v-autocomplete>
     </v-col>
@@ -155,7 +156,8 @@ export default {
       wtdlrzjhm:"",
       wtdlrlxdh: "",
       timer:null,
-      state:true
+      state:true,
+      newname:""
     };
   },
   components: {
@@ -163,12 +165,13 @@ export default {
   },
   watch: {
     search(val) {
-      if(this.timer){
-        clearTimeout(this.timer)
-      }
-      this.timer=setTimeout(()=>{
-        val && val !== this.name && this.selectUnit(val);
-      },3000)
+      this.newname=val
+      // if(this.timer){
+      //   clearTimeout(this.timer)
+      // }
+      // this.timer=setTimeout(()=>{
+      //   val && val !== this.name && this.selectUnit(val);
+      // },3000)
     }
   },
   created() {
@@ -178,6 +181,9 @@ export default {
     this.wtdlrlxdh=_userinfo.lxdh
   },
   methods: {
+    blurSelect() {
+      this.selectUnit(this.newname);
+    },
     async selectUnit(v) {
       try{
       await this.$http

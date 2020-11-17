@@ -15,7 +15,7 @@
 		</template>
 		<template v-if="grData.length > 0">
 			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
-				<div class="pt-6" outlined v-if="gr.qllb == config.qllb">
+				<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
 					<v-btn title="移除" class="del-btn" depressed text color="error" v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr" @click="delGrFn(gr)">
 						<v-icon size="36">mdi-minus-circle</v-icon>
 					</v-btn>
@@ -64,7 +64,7 @@
 									<bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
 								</template>
 							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="config.hdczqllb.indexOf('所有权')!=-1">
 								<template v-if="config.hdwzh=='首活动'&&editAble">
 									<bit-select auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
 								</template>
@@ -74,7 +74,7 @@
 							</v-col>
 						</v-row>
 					</v-card-text>
-				</div>
+				</v-card>
 			</div>
 		</template>
 		</v-card>

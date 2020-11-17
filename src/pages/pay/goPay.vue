@@ -195,6 +195,8 @@
 </template>
 <script>
 import Vue from 'vue'
+// 忽略代码语法检查
+/*eslint-disable*/
 export default {
   components: {
 
@@ -422,6 +424,19 @@ watch: {
                 data.payItems.push(this.checkedData[i].sfzjxh);
             }
         }
+        if(window.baseConfig.versionType == "盐城测试"){//盐城测试环境可能走APP
+            if (sc.isYCSMT()) {
+                //我的盐城平台  走APP支付
+                data.source='yanChengApp';
+            }
+            else {
+                //其他平台 走H5支付
+                data.source='yanChengH5'
+            }
+        }
+        if(window.baseConfig.versionType == "盐城"){//盐城正式环境由于还未部署sdk，一定走H5
+            data.source='yanChengH5'
+        }
         await this.$http.post('/pay/createOrder', data).then(res => {
             // console.log('发起下单');
             // console.log(res);
@@ -431,24 +446,31 @@ watch: {
                     share: encodeURIComponent(res.payUrl),
                     shareType: ''
                 });
-            }else if(window.baseConfig.versionType.indexOf('盐城')!=-1){//铜陵生成二维码识别
-                //移动端------
-                let u = navigator.userAgent;
-                let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
-                let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-                if(isAndroid){//这个是安卓操作系统
-                    //调用我的盐城APP  sdk
-                    this.callAndroidnative(res.payUrl);
+            }else if(window.baseConfig.versionType == "盐城测试"){//盐城测试(盐城正式由于还未部署，所以都走H5)
+                if (sc.isYCSMT()) {
+                    //我的盐城平台  走APP支付 拉取sdk
+                    //移动端------
+                    let u = navigator.userAgent;
+                    let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+                    let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+                    if(isAndroid){//这个是安卓操作系统
+                        //调用我的盐城APP  sdk
+                        this.callAndroidnative(res.payUrl);
+                    }
+                    if(isIOS){//这个是ios操作系统
+                        //调用我的盐城APP  sdk
+                        this.calliosnative(res.payUrl);
+                    }
                 }
-                if(isIOS){//这个是ios操作系统
-                    //调用我的盐城APP  sdk
-                    this.calliosnative(res.payUrl);
+                else {
+                    //其他平台 走H5支付
+                    this.$bit.router.push('/goThreePage',{payUrl: res.payUrl});
                 }
+
             }else{
                 this.$bit.router.push('/goThreePage',{payUrl: res.payUrl});
-                this.getPayList();
             }
-
+            this.getPayList();
             // this.$bit.router.back();
         });
     },
