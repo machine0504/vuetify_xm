@@ -424,7 +424,7 @@ watch: {
                 data.payItems.push(this.checkedData[i].sfzjxh);
             }
         }
-        if(window.baseConfig.versionType.indexOf('盐城')!=-1){//盐城环境
+        if(window.baseConfig.versionType == "盐城测试"){//盐城测试环境可能走APP
             if (sc.isYCSMT()) {
                 //我的盐城平台  走APP支付
                 data.source='yanChengApp';
@@ -433,6 +433,9 @@ watch: {
                 //其他平台 走H5支付
                 data.source='yanChengH5'
             }
+        }
+        if(window.baseConfig.versionType == "盐城"){//盐城正式环境由于还未部署sdk，一定走H5
+            data.source='yanChengH5'
         }
         await this.$http.post('/pay/createOrder', data).then(res => {
             // console.log('发起下单');
@@ -443,7 +446,7 @@ watch: {
                     share: encodeURIComponent(res.payUrl),
                     shareType: ''
                 });
-            }else if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+            }else if(window.baseConfig.versionType == "盐城测试"){//盐城测试(盐城正式由于还未部署，所以都走H5)
                 if (sc.isYCSMT()) {
                     //我的盐城平台  走APP支付 拉取sdk
                     //移动端------
