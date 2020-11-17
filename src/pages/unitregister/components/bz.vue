@@ -220,11 +220,12 @@ export default {
   },
   methods: {
     blurSelect(){
+      console.log(this.newname,this.state)
       this.selectUnit(this.newname);
     },
     async selectUnit(v) {
       try{
-      await  this.post(
+      await  this.$http.post(
           "/commonQuery/company/query/ah_tls",
           {
             qc: v,

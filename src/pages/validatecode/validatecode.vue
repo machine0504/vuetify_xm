@@ -661,6 +661,7 @@ export default {
 											} else {
 												this.hasDyqr = '否';
 											}
+											
 											console.log('是否有抵押权人2', this.hasDyqr);
 											//初始化EMS 默认值为空
 											let jd_kdxx_exist = false;
@@ -681,8 +682,16 @@ export default {
 													lb:'将登快递信息',
 												})
 											}
-											this.isLoad = false;
-											await this.$loading.hide();
+											//银行扫码后自动保存一次
+											if(this.hasDyqr=='是'){
+												await this.saveFn(async ()=>{
+													this.isLoad = false;
+													await this.$loading.hide();
+												},true)
+											}else{
+												this.isLoad = false;
+												await this.$loading.hide();
+											}	
 										});
 									});
 								} else {
