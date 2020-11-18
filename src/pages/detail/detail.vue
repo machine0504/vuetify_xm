@@ -447,11 +447,9 @@ export default {
 		};
 	},
 	async activated() {
-		console.log('a')
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		let detail = await this.$bit.session.getItem('detail');
 		if (detail != 'NoRefresh' || grInfo.zjhm != this.grInfo.zjhm || this.ywbh + '' != this.$route.query.ywbh + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
-			console.log('b')
 			this.grInfo = grInfo;
 			await this.init();
 		}
@@ -534,9 +532,9 @@ export default {
 				this.ywxh = this.$route.query.ywxh;
 				await this.getBzjgList(async () => {
 					await this.getYwdyFn(async () => {
-						await this.getPageConfigFn(async () => {
+						await this.getDetailDataFn(async () => {
 							await this.getZjlbFn(async () => {
-								await this.getDetailDataFn(async () => {
+								await this.getPageConfigFn(async () => {
 									await this.getBdcFeiYongFn(async () => {
 										await this.getRightHolderConfirmData(async () => {
 											await this.roleType(async () => {
@@ -558,7 +556,7 @@ export default {
 		},
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback) {
-			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh).then(async res => {
+			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh,this.modulesData.hd.ywxlxh).then(async res => {
 				if (res.sort.length > 0) {
 					this.pageConfig = res;
 					this.pageConfig.sort.forEach(val => {

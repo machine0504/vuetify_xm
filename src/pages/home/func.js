@@ -697,6 +697,24 @@ function setting(dwlb,typeArray) {
             })
         }
     }
+    else if(window.baseConfig.versionType.indexOf('铜陵') !== -1){
+        if(dwlb.indexOf('有房家庭')!==-1){
+            typeArray.forEach(v => {
+                if (v.name.indexOf('存量房买卖抵') !== -1) {
+                    v.name = '二手房买卖(买方贷款)'
+                }
+                else if (v.name.indexOf('存量房转移') !== -1) {
+                    v.name = '二手房买卖(买方全款)'
+                }
+                else if(v.name==='现房买卖'){
+                    v.name = '新购商品房办证(买方全款)'
+                }
+                else if(v.name.indexOf('现房买卖抵')!== -1){
+                    v.name = '新购商品房办证(买方贷款)'
+                }
+            })
+        }
+    }
     return typeArray
 }
 export {

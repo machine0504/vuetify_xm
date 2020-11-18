@@ -15,7 +15,7 @@
 		</template>
 		<template v-if="grData.length > 0">
 			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
-				<div outlined v-if="gr.qllb == config.qllb">
+				<v-card outlined v-if="gr.qllb == config.qllb">
 					<v-btn  title="移除" class="del-btn" v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr && gr.grlb != '出让方' && gr.grlb != '抵押人' && gr.grlb != '出租方' && gr.grlb != '被限制方'" depressed text color="error" @click="delGrFn(gr)">
 						<v-icon size="36">mdi-minus-circle</v-icon>
 					</v-btn>
@@ -110,7 +110,7 @@
 							</template>
 						</v-row>
 					</v-card-text>
-				</div>
+				</v-card>
 			</div>
 		</template>
 		</v-card>

@@ -8,13 +8,13 @@
 			<span class="tool_none" title="下一步" v-else></span>
 		</div> -->
 
-		<div class="step px-3">
+		<div class="step px-3" v-if="groupData.length>0">
 			<div v-for="(item, index) in groupData" :key="index" style="display: inline-block!important;">
 				<div @click="Step = item.key" :class="item.key == Step ? 'tool_step_click' : 'tool_step'">{{ index + 1 }}.{{ item.name }}</div>
 			</div>
 		</div>
 
-		<v-touch v-on:swipeleft="add" v-on:swiperight="reduce" :swipe-options="{direction: 'horizontal'}">
+		<v-touch v-on:swipeleft="add" v-on:swiperight="reduce" :swipe-options="{ direction: 'horizontal' }">
 			<div class="pa-2" v-show="Step == 0">
 				<v-form ref="form0" lazy-validation>
 					<!-- 模块  转移 注释将登-->
@@ -32,7 +32,7 @@
 													<v-row class="pa-0 ma-0">
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+															<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" @change="ywxlChangeFn" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 														</v-col>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -330,10 +330,10 @@ export default {
 		next();
 	},
 	methods: {
-		add(){
+		add() {
 			this.stepNext();
 		},
-		reduce(){
+		reduce() {
 			this.stepBack();
 		},
 
@@ -407,8 +407,9 @@ export default {
 			// console.log(name);
 			let has = false;
 			for (let i = 0; this.groupData.length > i; i++) {
-				if (this.groupData[i].name == name) {
+				if (this.groupData[i].key == key) {
 					has = true;
+					this.groupData[i].name = name;
 					break;
 				}
 			}
@@ -561,16 +562,11 @@ export default {
 			});
 		},
 		//根据ywxh获取pageConfig
-		async getPageConfigFn(callback,ywxlxh) {
-			let ywxl = '';
-			if(!ywxlxh){
-				ywxl = this.ywdy.ywxl[0].ywdyxh
+		async getPageConfigFn(callback, ywxlxh) {
+			if (!ywxlxh) {
+				ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 			}
-			let isLYG = false;
-			if(window.baseConfig.versionType.indexOf('连云港')!=-1){
-				isLYG = true;
-			}
-			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh,isLYG?ywxl+'':'').then(async res => {
+			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh, ywxlxh).then(async res => {
 				if (res.sort.length > 0) {
 					this.pageConfig = res;
 					console.log('pageConfig');
@@ -674,11 +670,11 @@ export default {
 					this.modulesData.ywxh = this.ywxh;
 					this.modulesData.ywbh = this.ywbh;
 					this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-					
-					await this.getLxxxFn(async ()=>{
+
+					await this.getLxxxFn(async () => {
 						//添加代理人
 						await this.addAgentFn('yd');
-						
+
 						//获取房屋信息之后先保存一次即先生成业务编号
 						await this.$api
 							.saveData(this.modulesData)
@@ -758,10 +754,10 @@ export default {
 																lb: '已登快递信息'
 															});
 														}
-						
+
 														//非限制权 还没写
 														//。。。。
-						
+
 														this.isLoad = false;
 														await this.$loading.hide();
 														if (callback) {
@@ -779,83 +775,87 @@ export default {
 							.catch(async err => {
 								await this.$loading.hide();
 							});
-					})
-					
+					});
 				})
 				.catch(async err => {
 					await this.$loading.hide();
 				});
 		},
 		//查询 将登 已登的联系电话 微信
-		async getLxxxFn(callback){
+		async getLxxxFn(callback) {
 			let yd_gr_length = 0;
 			let yd_gr_count = 0;
 			let jd_gr_length = 0;
 			let jd_gr_count = 0;
-			if(this.modulesData.yd_gr.length>0){
-				this.modulesData.yd_gr.forEach(val=>{
-					if(val.qllb==this.ywdy.hddy.hdczqllb){
+			if (this.modulesData.yd_gr.length > 0) {
+				this.modulesData.yd_gr.forEach(val => {
+					if (val.qllb == this.ywdy.hddy.hdczqllb) {
 						yd_gr_length++;
-						this.$api.getLxxx({
-							grqch:val.grqch,
-							zjlb:val.zjlb?val.zjlb:'',
-							zjhm:val.zjhm?val.zjhm:''
-						}).then(res=>{
-							val.lxdh = res.lxdh?res.lxdh:(val.lxdh?val.lxdh:'');
-							val.wxno = res.wxno?res.wxno:(val.wxno?val.wxno:'');
-							yd_gr_count++;
-							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
-								if(callback){
-									callback()
+						this.$api
+							.getLxxx({
+								grqch: val.grqch,
+								zjlb: val.zjlb ? val.zjlb : '',
+								zjhm: val.zjhm ? val.zjhm : ''
+							})
+							.then(res => {
+								val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
+								val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
+								yd_gr_count++;
+								if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+									if (callback) {
+										callback();
+									}
 								}
-							}
-						}).catch(err=>{
-							yd_gr_count++;
-							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
-								if(callback){
-									callback()
+							})
+							.catch(err => {
+								yd_gr_count++;
+								if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+									if (callback) {
+										callback();
+									}
 								}
-							}
-						})
+							});
 					}
-				})
+				});
 			}
-			
-			if(this.modulesData.jd_gr.length>0){
-				this.modulesData.jd_gr.forEach(val=>{
-					if(val.qllb==this.ywdy.hddy.hdczqllb){
+
+			if (this.modulesData.jd_gr.length > 0) {
+				this.modulesData.jd_gr.forEach(val => {
+					if (val.qllb == this.ywdy.hddy.hdczqllb) {
 						jd_gr_length++;
-						this.$api.getLxxx({
-							grqch:val.grqch,
-							zjlb:val.zjlb?val.zjlb:'',
-							zjhm:val.zjhm?val.zjhm:''
-						}).then(res=>{
-							val.lxdh = res.lxdh?res.lxdh:(val.lxdh?val.lxdh:'');
-							val.wxno = res.wxno?res.wxno:(val.wxno?val.wxno:'');
-							jd_gr_count++;
-							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
-								if(callback){
-									callback()
+						this.$api
+							.getLxxx({
+								grqch: val.grqch,
+								zjlb: val.zjlb ? val.zjlb : '',
+								zjhm: val.zjhm ? val.zjhm : ''
+							})
+							.then(res => {
+								val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
+								val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
+								jd_gr_count++;
+								if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+									if (callback) {
+										callback();
+									}
 								}
-							}
-						}).catch(err=>{
-							jd_gr_count++;
-							if(jd_gr_length==jd_gr_count&&yd_gr_length==yd_gr_count){
-								if(callback){
-									callback()
+							})
+							.catch(err => {
+								jd_gr_count++;
+								if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+									if (callback) {
+										callback();
+									}
 								}
-							}
-						})
+							});
 					}
-				})
+				});
 			}
-			
-			if(this.modulesData.yd_gr.length==0&&this.modulesData.jd_gr.length==0){
-				if(callback){
-					callback()
+
+			if (this.modulesData.yd_gr.length == 0 && this.modulesData.jd_gr.length == 0) {
+				if (callback) {
+					callback();
 				}
 			}
-			
 		},
 		//如果是单位添加代理人 非限制权发起业务  该房屋为登录人所有或登录人代表的单位所有
 		//因此直接添加代理人
@@ -931,121 +931,13 @@ export default {
 		//根据业务编号获取是否同意
 		async getRightHolderConfirmData(callback) {
 			if (this.ywbh) {
-				await this.$api
-					.getRightHolderConfirmData({
-						ywbh: `${this.ywbh}`
-					})
-					.then(res => {
+				await this.$api.getRightHolderConfirmData({ywbh: `${this.ywbh}`}).then(res => {
 						this.confirmData = res;
-						//根据当前业务定义确定已登的长度
-						let yd_gr_arr = [];
-						this.modulesData.yd_gr.forEach(val => {
-							if (!yd_gr_arr.includes(`${val.grqch}_${val.zjhm}`) && val.qllb == this.ywdy.hddy.hdczqllb && val.grlb.indexOf('代理') == -1) {
-								yd_gr_arr.push(`${val.grqch}_${val.zjhm}`);
+						this.btnTypeFn(async ()=>{
+							if (callback) {
+								callback();
 							}
-						});
-						console.log('已登权利人长度:', yd_gr_arr.length);
-						let jdQl, ydQl, sfyd, qllb, grlb;
-						if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
-							jdQl = 'jd_syq';
-							sfyd = '将登';
-							qllb = '所有权';
-						} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
-							jdQl = 'jd_dyq';
-							sfyd = '将登';
-							qllb = '抵押权';
-						} else if (this.ywdy.hddy.hdczqllb == '用益权') {
-							jdQl = 'jd_yyq';
-							sfyd = '将登';
-							qllb = '用益权';
-						} else if (this.ywdy.hddy.hdczqllb == '限制权') {
-							jdQl = 'jd_xzq';
-							sfyd = '将登';
-							qllb = '限制权';
-						}
-						if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
-							ydQl = 'yd_syq';
-							sfyd = '已登';
-							qllb = '所有权';
-						} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
-							ydQl = 'yd_dyq';
-							sfyd = '已登';
-							qllb = '抵押权';
-						} else if (this.ywdy.hddy.hdczqllb == '用益权') {
-							ydQl = 'yd_yyq';
-							sfyd = '已登';
-							qllb = '用益权';
-						} else if (this.ywdy.hddy.hdczqllb == '限制权') {
-							ydQl = 'yd_xzq';
-							sfyd = '已登';
-							qllb = '限制权';
-						}
-						grlb = this.returnGRLBFn();
-						//已登只有一个人
-						if (yd_gr_arr.length == 1) {
-							this.btnType = {
-								// tip: '确认以上信息如实有效!',
-								tip: '',
-								btns: [
-									{
-										str: `分享二维码给${this.jdStr}`,
-										color: '#FF9652',
-										fn: async () => {
-											await this.bitKycFn(async()=>{
-												await this.signature(async () => {
-													await this.saveFn(async () => {
-														await this.ywConfirm(
-															async () => {
-																await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
-															},
-															{
-																sfyd,
-																qllb,
-																grlb
-															}
-														);
-													});
-												});
-											})
-											
-										}
-									}
-								]
-							};
-						} else if (yd_gr_arr.length > 1) {
-							this.btnType = {
-								// tip: '确认以上信息如实有效!',
-								tip: '',
-								btns: [
-									{
-										str: `分享二维码给其他${this.ydStr}同意`,
-										color: '#FF9652',
-										fn: async () => {
-											await this.bitKycFn(async ()=>{
-												await this.signature(async () => {
-													await this.saveFn(async () => {
-														await this.ywConfirm(
-															async () => {
-																await this.shareFn(this.ydStr, '/validatecode', 'autofill=' + ydQl);
-															},
-															{
-																sfyd,
-																qllb,
-																grlb
-															}
-														);
-													});
-												});
-											})
-										}
-									}
-								]
-							};
-						}
-						console.log('按钮,', JSON.stringify(this.btnType));
-						if (callback) {
-							callback();
-						}
+						})	
 					})
 					.catch(async err => {
 						await this.$loading.hide();
@@ -1056,6 +948,117 @@ export default {
 						text: '知道了'
 					}
 				]);
+			}
+		},
+		//按钮判断
+		async btnTypeFn(callback){
+			//根据当前业务定义确定已登的长度
+			let yd_gr_arr = [];
+			this.modulesData.yd_gr.forEach(val => {
+				if (!yd_gr_arr.includes(`${val.grqch}_${val.zjhm}`) && val.qllb == this.ywdy.hddy.hdczqllb && val.grlb.indexOf('代理') == -1) {
+					yd_gr_arr.push(`${val.grqch}_${val.zjhm}`);
+				}
+			});
+			console.log('已登权利人长度:', yd_gr_arr.length);
+			let jdQl, ydQl, sfyd, qllb, grlb;
+			if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
+				jdQl = 'jd_syq';
+				sfyd = '将登';
+				qllb = '所有权';
+			} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
+				jdQl = 'jd_dyq';
+				sfyd = '将登';
+				qllb = '抵押权';
+			} else if (this.ywdy.hddy.hdczqllb == '用益权') {
+				jdQl = 'jd_yyq';
+				sfyd = '将登';
+				qllb = '用益权';
+			} else if (this.ywdy.hddy.hdczqllb == '限制权') {
+				jdQl = 'jd_xzq';
+				sfyd = '将登';
+				qllb = '限制权';
+			}
+			if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
+				ydQl = 'yd_syq';
+				sfyd = '已登';
+				qllb = '所有权';
+			} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
+				ydQl = 'yd_dyq';
+				sfyd = '已登';
+				qllb = '抵押权';
+			} else if (this.ywdy.hddy.hdczqllb == '用益权') {
+				ydQl = 'yd_yyq';
+				sfyd = '已登';
+				qllb = '用益权';
+			} else if (this.ywdy.hddy.hdczqllb == '限制权') {
+				ydQl = 'yd_xzq';
+				sfyd = '已登';
+				qllb = '限制权';
+			}
+			grlb = this.returnGRLBFn();
+			//已登只有一个人
+			if (yd_gr_arr.length == 1) {
+				this.btnType = {
+					// tip: '确认以上信息如实有效!',
+					tip: '',
+					btns: [
+						{
+							str: `分享二维码给${this.jdStr}`,
+							color: '#FF9652',
+							fn: async () => {
+								await this.bitKycFn(async () => {
+									await this.signature(async () => {
+										await this.saveFn(async () => {
+											await this.ywConfirm(
+												async () => {
+													await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
+												},
+												{
+													sfyd,
+													qllb,
+													grlb
+												}
+											);
+										});
+									});
+								});
+							}
+						}
+					]
+				};
+			} else if (yd_gr_arr.length > 1) {
+				this.btnType = {
+					// tip: '确认以上信息如实有效!',
+					tip: '',
+					btns: [
+						{
+							str: `分享二维码给其他${this.ydStr}同意`,
+							color: '#FF9652',
+							fn: async () => {
+								await this.bitKycFn(async () => {
+									await this.signature(async () => {
+										await this.saveFn(async () => {
+											await this.ywConfirm(
+												async () => {
+													await this.shareFn(this.ydStr, '/validatecode', 'autofill=' + ydQl);
+												},
+												{
+													sfyd,
+													qllb,
+													grlb
+												}
+											);
+										});
+									});
+								});
+							}
+						}
+					]
+				};
+			}
+			console.log('按钮,', JSON.stringify(this.btnType));
+			if (callback) {
+				callback();
 			}
 		},
 		//根据hddy操作类别返回当前的个人类别
@@ -1279,10 +1282,10 @@ export default {
 			}
 		},
 		//人脸识别
-		async bitKycFn(callback){
+		async bitKycFn(callback) {
 			//根据业务定义的sfsmrz 来判断是否要人脸识别 1需要
 			if (this.ywdy.hddy.sfsmrz == 1) {
-				if(this.$bit.deviceType == 'Mobile'){
+				if (this.$bit.deviceType == 'Mobile') {
 					window.bitPlugins.bitKyc({ grqch: this.grInfo.grqch, zjhm: this.grInfo.zjhm }).then(async res1 => {
 						if (res1.msg == '活体核验成功') {
 							if (callback) {
@@ -1293,10 +1296,10 @@ export default {
 							this.$message.error(res1.msg);
 						}
 					});
-				}else{
+				} else {
 					await this.$loading.hide();
 					this.$bit.router.replace('/index');
-				}	
+				}
 			} else {
 				if (callback) {
 					callback();
@@ -1304,18 +1307,14 @@ export default {
 			}
 		},
 		//业务细类change
-		// async ywxlChangeFn(e){
-		// 	if(!this.isLoad){
-		// 		console.log(11118888)
-		// 		this.isload = true;
-		// 		await this.$loading.show()
-		// 		await this.getPageConfigFn(async()=>{
-		// 			await this.getHouseDetail();
-		// 		},e)
-		// 	}
-		// }
-		
-		
+		async ywxlChangeFn(e){
+			if(!this.isLoad){
+				this.groupData = [];
+				await this.getPageConfigFn(async()=>{
+					this.btnTypeFn()
+				},e)
+			}
+		}
 	}
 };
 </script>
