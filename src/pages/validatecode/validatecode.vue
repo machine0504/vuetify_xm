@@ -646,7 +646,7 @@ export default {
 							}
 
 							if (this.autofill.indexOf('jd') != -1) {
-								//将登扫码 已登未同意状态
+								//将登扫码 已登同意状态
 								if (this.confirmData.yd_qlrsfty == '同意') {
 									this.btnTypeFn(async () => {
 										//自动添加当前人
@@ -681,16 +681,19 @@ export default {
 													lb: '将登快递信息'
 												});
 											}
-											//银行扫码后自动保存一次
-											if (this.hasDyqr == '是') {
-												await this.saveFn(async () => {
-													this.isLoad = false;
-													await this.$loading.hide();
-												}, true);
-											} else {
-												this.isLoad = false;
+											//银行扫码后自动保存一次 权利赋值默认值
+											this.isLoad = false;
+											if(this.hasDyqr == '是'){
+												this.$nextTick(async ()=>{
+													await this.saveFn(async () => {
+														this.isLoad = false;
+														await this.$loading.hide();
+													}, true);
+												})
+											}else{
 												await this.$loading.hide();
 											}
+											
 										});
 									});
 								} else {
