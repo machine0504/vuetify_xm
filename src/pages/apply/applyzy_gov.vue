@@ -16,7 +16,7 @@
 													<bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select>
+													<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" @change="ywxlChangeFn" :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select>
 												</v-col>
 												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('所有权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -305,8 +305,11 @@ export default {
 			}
 		},
 		//根据ywxh获取pageConfig
-		async getPageConfigFn(callback){
-			await this.$bit.returnModulesConfigFn(this.ywdy,this.ywxh).then(async res=>{
+		async getPageConfigFn(callback,ywxlxh){
+			if (!ywxlxh) {
+				ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+			}
+			await this.$bit.returnModulesConfigFn(this.ywdy,this.ywxh,ywxlxh).then(async res=>{
 				if(res.sort.length>0){
 					this.pageConfig = res;
 					console.log("pageConfig");
@@ -396,24 +399,24 @@ export default {
 		},
 		//根据业务编号获取是否同意
 		async getRightHolderConfirmData(callback){
+			//不需要获取同意状态
 			if(this.ywbh){
-				await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(res=>{
-					this.confirmData = res;
-					let hasCoowner = false;
-					let brsfty = false;
-					this.btnType.type = 'share';
-					this.btnType.str = '转入方';
-					this.btnType.path = '/validatecode';
-					this.btnType.param = 'autofill=jd_syq';
-					console.log('confirmData',this.confirmData)
-					if(callback){callback()}
-				}).catch(async err=>{
-					await this.$loading.hide();
+				this.btnTypeFn(async ()=>{
+					if (callback) {
+						callback();
+					}
 				})
 			}else{
 				await this.$confirm('缺少业务编号',[{text:'知道了'}]);
 			}
 			
+		},
+		//判断按钮
+		async btnTypeFn(callback){
+			this.btnType.type = 'share';
+			if (callback) {
+				callback();
+			}
 		},
 		//保存业务
 		async saveFn(callback) {
@@ -589,6 +592,13 @@ export default {
 			}else{
 				await this.$loading.hide();
 				await this.$confirm(`缺少权利人!`,[{text:'知道了'}]);
+			}
+		},
+		//业务细类change
+		async ywxlChangeFn(e){
+			if(!this.isLoad){
+				this.groupData = [];
+				await this.getPageConfigFn(async()=>{},e)
 			}
 		}
 		
