@@ -267,7 +267,7 @@ export const bankRules = [
 
 //金额
 export const moneyRules = [
-		v => /^\d+(\.\d{0,2})?$/.test(v) || '金额格式不正确',
+		v => /^\d+(\.\d+)?$/.test(v) || '金额格式不正确',
 ]
 
 //最大长度
