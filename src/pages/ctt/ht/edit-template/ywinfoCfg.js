@@ -65,6 +65,7 @@ let jdwItems = [
     {name: '朝向', id: 'jdw#chx'},
     {name: '单元', id: 'jdw#dy'},
     {name: '室号', id: 'jdw#fh'},
+    {name: '小区院号', id: 'jdw#xqyh'},
     {name: '楼号', id: 'jdw#lh'},
     {name: '测绘机构', id: 'jdw#chdwmc'},
 ]
@@ -97,6 +98,7 @@ let ydwItems = [
     {name: '朝向', id: 'ydw#chx'},
     {name: '单元', id: 'ydw#dy'},
     {name: '室号', id: 'ydw#fh'},
+    {name: '小区院号', id: 'jdw#xqyh'},
     {name: '楼号', id: 'ydw#lh'},
     {name: '测绘机构', id: 'ydw#chdwmc'},
 ]
