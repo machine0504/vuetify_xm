@@ -1039,7 +1039,9 @@ export default {
 				//发起人（非限制权取自已登修改人） 才有按钮
 				if(this.roleTypeData.isFQR=='是'){
 					if(this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意'){//将登 已登 都同意
-						//不是抵押权 开发商/存量房住提交
+            //触发合同
+            updateContractContent(this.ywbh)
+					  //不是抵押权 开发商/存量房住提交
 						if(this.ywdy.hddy.hdczqllb != '抵押权'){
 							if(this.ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案'){		
 								this.btnType = {
@@ -1055,7 +1057,6 @@ export default {
 									]
 								};
 							}else{
-                updateContractContent(this.ywbh)
 								this.btnType = {
 									tip: `确认以上信息如实有效`,
 									btns: [
