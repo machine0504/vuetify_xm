@@ -17,7 +17,7 @@ const getPageConfig = async (data) => http.get('/restGridController/getAllGridDa
 const getGrlbDic = async (data) => http.post('/v2/business/getGrlbDic',data,{bitload:false});
 
 //获取房屋
-const getHouseDetail = async (data) => http.post('businesslpb/getHouseDetail',data,{bitload:false});
+const getHouseDetail = async (data) => http.post('/businesslpb/getHouseDetail',data,{bitload:false});
 
 //申请提交 保存
 const saveData = async (data) => http.post('/v2/business/saveData',data,{bitload:false});
