@@ -329,7 +329,18 @@
 					</div>
 				</div>
 			</template>
-			
+			<!-- 串案提示 -->
+			<template v-if="ywdy.hddy.xtmc == '一体化' &&ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案' && modulesData.hd.hdwzh != '首活动'">
+				<div class="modules-div" v-if="xsywbhData.ywbh&&xsywbhData.ywxh">
+					<div class="btn-div">
+						<v-row justify="center">
+							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+								<bit-tip :tip="'请'+jdStr+'继续完成抵押业务'" center nowrap></bit-tip>
+							</v-col>
+						</v-row>
+					</div>
+				</div>
+			</template>
 			<!-- 意见内容 -->
 			<template>
 				<v-dialog v-model="yjData.show">
@@ -1649,15 +1660,10 @@ export default {
 							if(this.ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案'){
 								await this.getXSYWBH(async ()=>{
 									await this.$loading.hide();
-									if(this.xsywbhData.ywbh&&this.xsywbhData.ywxh){
-										this.$bit.session.clear();
-										this.ywbh = this.xsywbhData.ywbh;
-										this.ywxh = this.xsywbhData.ywxh;
-										await this.$bit.router.replace('/detail',{ywbh:this.xsywbhData.ywbh,ywxh:this.xsywbhData.ywxh});
+									await this.$confirm(`提交成功！请${this.jdStr}继续完成抵押业务`,[{text:'知道了',onPress:async()=>{
+										await this.$bit.router.replace('/detail',{ywbh:this.ywbh,ywxh:this.ywxh});
 										this.refreshCurrentPageFn();
-									}else{
-										await this.$bit.router.replace('/list');
-									}
+									}}])
 								})
 							}else{
 								await this.$loading.hide();
