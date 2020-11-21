@@ -47,6 +47,26 @@
     <v-col cols="12" sm="6">
       <v-text-field
         dense
+        prepend-icon="mdi-badge-account-horizontal-outline"
+        label="营业执照"
+        color="#9575cd"
+        v-model="yyzz"
+        :rules="rules"
+      ></v-text-field>
+    </v-col>
+    <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-badge-account-horizontal-outline"
+        label="组织机构代码"
+        color="#9575cd"
+        v-model="zzjgdm"
+        :rules="rules"
+      ></v-text-field>
+    </v-col>
+    <v-col cols="12" sm="6">
+      <v-text-field
+        dense
         prepend-icon="mdi-book-open-page-variant"
         label="所属行业"
         color="#9575cd"
@@ -141,6 +161,8 @@ export default {
       name: "",
       zjlb: "统一社会信用代码",
       card: "",
+      yyzz:"",
+      zzjgdm:"",
       book: "",
       person: "",
       mobile: "",
