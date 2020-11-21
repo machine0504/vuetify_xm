@@ -1493,14 +1493,14 @@ export default {
 		//预览合同
 		async goContractFn(ht) {
 			if (ht.lj.indexOf('editContract') != -1) {
-				await this.$bit.router.push(`${ht.lj}${this.$bit.transformObjToUrl(this.modulesData.jd_ql.dyq).replace('?', '&')}`);
+				await this.$bit.router.push(`${ht.lj}`);
 			} else {
 				await this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + ht.lj) });
 			}
 		},
 		//维护合同
 		async goContractFn1(ht) {
-			await this.$bit.router.push(`${ht.lj}${this.$bit.transformObjToUrl(this.modulesData.jd_ql.dyq).replace('?', '&')}`);
+			await this.$bit.router.push(`${ht.lj}`);
 		},
 		//保存业务
 		async saveFn(callback) {
