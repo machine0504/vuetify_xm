@@ -74,13 +74,13 @@
 					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
 				</div>
 				<div class="modules-div" v-else>
-					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
+					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htyl>
 				</div>
 			</div>
 			<!-- 合同预览 -->
 			<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="index">
 				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
-					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
+					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
 				</div>
 				<div class="modules-div" v-else>
 					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
@@ -1025,34 +1025,30 @@ export default {
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(callback) {
-			//已网签先不调用合同
-			if (callback) {
-				callback();
-			}
-			// let dqwqlb = this.ywdy.hddy.hdczqllb;
-			// let ydjd = '已登';
-			// let sfkbj = 1;
-			// await this.$api
-			// 	.queryhtpage({
-			// 		ywbh: `${this.ywbh}`,
-			// 		dqwqlb,
-			// 		ydjd,
-			// 		sfkbj
-			// 	})
-			// 	.then(async res => {
-			// 		if (res.htwh) {
-			// 			this.htwh = res.htwh ? res.htwh : null;
-			// 		}
-			// 		if (res.htyl) {
-			// 			this.htyl = res.htyl ? res.htyl : null;
-			// 		}
-			// 		if (callback) {
-			// 			callback();
-			// 		}
-			// 	})
-			// 	.catch(async err => {
-			// 		await this.$loading.hide();
-			// 	});
+			let dqwqlb = this.ywdy.hddy.hdczqllb;
+			let ydjd = '将登';
+			let sfkbj = 0;
+			await this.$api
+				.queryhtpage({
+					ywbh: `${this.ywbh}`,
+					dqwqlb,
+					ydjd,
+					sfkbj
+				})
+				.then(async res => {
+					if (res.htwh) {
+						this.htwh = res.htwh ? res.htwh : null;
+					}
+					if (res.htyl) {
+						this.htyl = res.htyl ? res.htyl : null;
+					}
+					if (callback) {
+						callback();
+					}
+				})
+				.catch(async err => {
+					await this.$loading.hide();
+				});
 		},
 		//合同
 		async goContractFn(ht) {
