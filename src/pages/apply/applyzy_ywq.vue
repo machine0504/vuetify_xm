@@ -98,6 +98,17 @@
 					</div>
 				</v-form>
 			</div>
+			
+			<div class="pa-2" v-show="Step == 14">
+				<v-form ref="form14" lazy-validation>
+					<div class="modules-div">
+						<template>
+							<ems :data="modulesData.kdxx" :isYd="'是'"></ems>
+							<span :class="inputGroup('EMS', 14)"></span>
+						</template>
+					</div>
+				</v-form>
+			</div>
 
 			<div class="pa-2" v-show="Step == 6">
 				<v-form ref="form6" lazy-validation>
@@ -228,7 +239,8 @@ export default {
 		ydQl,
 		upLoad,
 		htwh,
-		htyl
+		htyl,
+		ems
 	},
 	data() {
 		return {
