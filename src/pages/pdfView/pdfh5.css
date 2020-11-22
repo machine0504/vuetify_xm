@@ -32,6 +32,7 @@
     box-shadow: darkgrey 0px 1px 3px 0px;
     background-color: white;
     box-sizing: border-box;
+		z-index: 0;
 }
 
 .pdfjs .pdfViewer .pageContainer img {

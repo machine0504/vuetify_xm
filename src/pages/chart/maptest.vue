@@ -1,17 +1,15 @@
 <template>
   <div id="app">
-    <olmap  :searchkey="searchkey"  :searthType='searthType'/>
+    <!-- <olmap  :searchkey="searchkey"  :searthType='searthType'/> -->
   </div>
 </template>
 
 <script>
-import olmap from  '../../components/map/olmap.vue'
+// import olmap from  '../../components/map/olmap.vue'
 
 export default {
   name: 'app',
-  components: {
-    olmap
-  },
+  components: {},
 	data() {
 		return{
 			searchkey:'',
