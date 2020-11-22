@@ -482,7 +482,7 @@ export default {
 			this.isFQR = null;
 			if (this.$route.query.ywxh) {
 				this.isLoad = true;
-				//this.hdjdydm = this.$route.query.hdjdydm ? this.$route.query.hdjdydm : '';
+				this.hdjdydm = this.$route.query.hdjdydm ? this.$route.query.hdjdydm : '';
 				this.ywxh = this.$route.query.ywxh;
 				this.hxh = this.$route.query.hxh ? this.$route.query.hxh : '';
 				await this.getBzjgList(async () => {
@@ -660,8 +660,21 @@ export default {
 						//添加代理人
 						await this.addAgentFn('yd');
 						this.isGetDataFromZJ = true;
-						this.isLoad = false;
-						await this.$loading.hide();
+						if(this.modulesData.yd_gr.length>0){
+							if (this.hdjdydm && this.hdjdydm.length == 28) {
+								this.getHouseDetail1();
+							}else{
+								this.isLoad = false;
+								await this.$loading.hide();
+							}
+						}else{
+							this.isLoad = false;
+							await this.$loading.hide();
+							await this.$loading.show('未返回已登信息!',[{text:'知道了',onPress:async()=>{
+								this.$bit.router.back();
+							}}])
+						}
+						
 					})
 				})
 				.catch(async err => {
