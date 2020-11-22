@@ -69,10 +69,10 @@
 								楼盘表
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
-							<v-btn class="ml-1 l0" color="primary" @click="goMapFn(item)">
+							<!-- <v-btn class="ml-1 l0" color="primary" @click="goMapFn(item)">
 								地图
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
+							</v-btn> -->
 						</template>
 						<!-- 业务办理 房 -->
 						<template v-if="listType == 'YWBLF'&&!showSelect">
@@ -808,10 +808,10 @@ export default {
 			window.bitPlugins.bitWebView(`http://www.lygsbdcdjzx.com/lygbdc/index.html`);
 		},
 		//地图
-		goMapFn(item) {
-			console.log(item);
-			this.$bit.router.push('/mymap', { searchkey: item.zhdjdydm ? item.zhdjdydm : item.hdjdydm ? item.hdjdydm : '' });
-		},
+		// goMapFn(item) {
+		// 	console.log(item);
+		// 	this.$bit.router.push('/mymap', { searchkey: item.zhdjdydm ? item.zhdjdydm : item.hdjdydm ? item.hdjdydm : '' });
+		// },
 		//流程进度
 		goProcessFn(item) {
 			if (item.xtmc == '一体化') {
