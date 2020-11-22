@@ -1,6 +1,6 @@
 <template>
 	<div style="height: 100%; width: 100%;">
-		<div id='building' ref="building" class="building">
+		<!-- <div id='building' ref="building" class="building">
 			<a href="javascript:void(0)" ref="closer" onclick=" building.style.display = 'none'" id="popup-closer" class="ol-popup-closer"></a>
 			<div id="context" ref="context" class="context">
 				<v-card class="mx-auto" outlined>
@@ -29,49 +29,49 @@
 		</div>
 		<div id="map" ref="mapcc" class="map">
 
-		</div>
+		</div> -->
 
 	</div>
 </template>
 
 <script>
-	import 'ol/ol.css';
-	import 'ol-layerswitcher/src/ol-layerswitcher.css';
-	import Map from 'ol/Map';
-	import View from 'ol/View';
-	import OSM from 'ol/source/OSM';
-	import TileWMS from 'ol/source/TileWMS';
-	import {
-		Image as ImageLayer,
-		Tile as TileLayer,
-		Vector as VectorLayer
-	} from 'ol/layer';
-	import ImageWMS from 'ol/source/ImageWMS';
-	import LayerGroup from 'ol/layer/Group';
-	import Projection from 'ol/proj/Projection';
-	import {
-		defaults as defaultControls,
-		Control,
-		FullScreen,
-		MousePosition
-	} from 'ol/control';
-	import LayerSwitcher from 'ol-layerswitcher';
-	import VectorSource from 'ol/source/Vector';
-	import {
-		GeoJSON,
-		WFS
-	} from 'ol/format';
-	import EqualTo from 'ol/format/filter/EqualTo';
-	import Overlay from 'ol/Overlay';
-	import transform from 'ol/proj';
-	import $ from 'jquery';
-	import {
-		toStringHDMS
-	} from 'ol/coordinate';
-	import {
-		Stroke,
-		Style
-	} from 'ol/style';
+	// import 'ol/ol.css';
+	// import 'ol-layerswitcher/src/ol-layerswitcher.css';
+	// import Map from 'ol/Map';
+	// import View from 'ol/View';
+	// import OSM from 'ol/source/OSM';
+	// import TileWMS from 'ol/source/TileWMS';
+	// import {
+	// 	Image as ImageLayer,
+	// 	Tile as TileLayer,
+	// 	Vector as VectorLayer
+	// } from 'ol/layer';
+	// import ImageWMS from 'ol/source/ImageWMS';
+	// import LayerGroup from 'ol/layer/Group';
+	// import Projection from 'ol/proj/Projection';
+	// import {
+	// 	defaults as defaultControls,
+	// 	Control,
+	// 	FullScreen,
+	// 	MousePosition
+	// } from 'ol/control';
+	// import LayerSwitcher from 'ol-layerswitcher';
+	// import VectorSource from 'ol/source/Vector';
+	// import {
+	// 	GeoJSON,
+	// 	WFS
+	// } from 'ol/format';
+	// import EqualTo from 'ol/format/filter/EqualTo';
+	// import Overlay from 'ol/Overlay';
+	// import transform from 'ol/proj';
+	// import $ from 'jquery';
+	// import {
+	// 	toStringHDMS
+	// } from 'ol/coordinate';
+	// import {
+	// 	Stroke,
+	// 	Style
+	// } from 'ol/style';
 	export default {
 		data() {
 			return {
