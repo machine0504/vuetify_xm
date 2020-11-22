@@ -124,17 +124,6 @@
 				</div>
 			</div>
 
-			<div class="pa-2" v-show="Step == 14">
-				<v-form ref="form14" lazy-validation>
-					<div class="modules-div">
-						<template>
-							<ems :data="modulesData.kdxx" :isYd="'是'"></ems>
-							<span :class="inputGroup('EMS', 14)"></span>
-						</template>
-					</div>
-				</v-form>
-			</div>
-
 			<div class="pa-2" v-show="Step == 5">
 				<v-form ref="form5" lazy-validation>
 					<!-- 上传资料-->
@@ -142,6 +131,17 @@
 						<template v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">
 							<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 							<span :class="inputGroup('附件资料', 5)"></span>
+						</template>
+					</div>
+				</v-form>
+			</div>
+			
+			<div class="pa-2" v-show="Step == 14">
+				<v-form ref="form14" lazy-validation>
+					<div class="modules-div">
+						<template>
+							<ems :data="modulesData.kdxx" :isYd="'是'"></ems>
+							<span :class="inputGroup('EMS', 14)"></span>
 						</template>
 					</div>
 				</v-form>
