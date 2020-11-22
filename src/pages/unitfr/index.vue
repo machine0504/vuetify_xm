@@ -61,6 +61,16 @@
             disabled
           ></bit-input>
         </v-col>
+        <v-col cols="12" sm="6" lg="4" v-if="item.yyzz !== null">
+          <bit-input label="营业执照" v-model="item.yyzz" disabled></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4" v-if="item.zzjgdm !== null">
+          <bit-input
+            label="组织机构代码"
+            v-model="item.zzjgdm"
+            disabled
+          ></bit-input>
+        </v-col>
         <v-col cols="12" sm="6" lg="4" v-if="item.khyh !== null">
           <bit-input label="开户银行" v-model="item.khyh" disabled></bit-input>
         </v-col>

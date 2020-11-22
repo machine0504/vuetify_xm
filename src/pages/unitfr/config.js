@@ -35,6 +35,12 @@ function unitConfig(k) {
     else if(k==='yhzh'){
         return '银行账号'
     }
+    else if(k==='yyzz'){
+        return '营业执照'
+    }
+    else if(k==='zzjgdm'){
+        return '组织机构代码'
+    }
     else {
         return k
     }

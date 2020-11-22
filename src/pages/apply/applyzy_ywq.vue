@@ -74,13 +74,13 @@
 					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
 				</div>
 				<div class="modules-div" v-else>
-					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
+					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htyl>
 				</div>
 			</div>
 			<!-- 合同预览 -->
 			<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="index">
 				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
-					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
+					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
 				</div>
 				<div class="modules-div" v-else>
 					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
@@ -94,6 +94,17 @@
 						<template v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">
 							<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 							<span :class="inputGroup('附件资料', 5)"></span>
+						</template>
+					</div>
+				</v-form>
+			</div>
+			
+			<div class="pa-2" v-show="Step == 14">
+				<v-form ref="form14" lazy-validation>
+					<div class="modules-div">
+						<template>
+							<ems :data="modulesData.kdxx" :isYd="'是'"></ems>
+							<span :class="inputGroup('EMS', 14)"></span>
 						</template>
 					</div>
 				</v-form>
@@ -228,7 +239,8 @@ export default {
 		ydQl,
 		upLoad,
 		htwh,
-		htyl
+		htyl,
+		ems
 	},
 	data() {
 		return {
@@ -482,7 +494,7 @@ export default {
 			this.isFQR = null;
 			if (this.$route.query.ywxh) {
 				this.isLoad = true;
-				//this.hdjdydm = this.$route.query.hdjdydm ? this.$route.query.hdjdydm : '';
+				this.hdjdydm = this.$route.query.hdjdydm ? this.$route.query.hdjdydm : '';
 				this.ywxh = this.$route.query.ywxh;
 				this.hxh = this.$route.query.hxh ? this.$route.query.hxh : '';
 				await this.getBzjgList(async () => {
@@ -660,8 +672,21 @@ export default {
 						//添加代理人
 						await this.addAgentFn('yd');
 						this.isGetDataFromZJ = true;
-						this.isLoad = false;
-						await this.$loading.hide();
+						if(this.modulesData.yd_gr.length>0){
+							if (this.hdjdydm && this.hdjdydm.length == 28) {
+								this.getHouseDetail1();
+							}else{
+								this.isLoad = false;
+								await this.$loading.hide();
+							}
+						}else{
+							this.isLoad = false;
+							await this.$loading.hide();
+							await this.$loading.show('未返回已登信息!',[{text:'知道了',onPress:async()=>{
+								this.$bit.router.back();
+							}}])
+						}
+						
 					})
 				})
 				.catch(async err => {
@@ -1025,34 +1050,30 @@ export default {
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(callback) {
-			//已网签先不调用合同
-			if (callback) {
-				callback();
-			}
-			// let dqwqlb = this.ywdy.hddy.hdczqllb;
-			// let ydjd = '已登';
-			// let sfkbj = 1;
-			// await this.$api
-			// 	.queryhtpage({
-			// 		ywbh: `${this.ywbh}`,
-			// 		dqwqlb,
-			// 		ydjd,
-			// 		sfkbj
-			// 	})
-			// 	.then(async res => {
-			// 		if (res.htwh) {
-			// 			this.htwh = res.htwh ? res.htwh : null;
-			// 		}
-			// 		if (res.htyl) {
-			// 			this.htyl = res.htyl ? res.htyl : null;
-			// 		}
-			// 		if (callback) {
-			// 			callback();
-			// 		}
-			// 	})
-			// 	.catch(async err => {
-			// 		await this.$loading.hide();
-			// 	});
+			let dqwqlb = this.ywdy.hddy.hdczqllb;
+			let ydjd = '将登';
+			let sfkbj = 0;
+			await this.$api
+				.queryhtpage({
+					ywbh: `${this.ywbh}`,
+					dqwqlb,
+					ydjd,
+					sfkbj
+				})
+				.then(async res => {
+					if (res.htwh) {
+						this.htwh = res.htwh ? res.htwh : null;
+					}
+					if (res.htyl) {
+						this.htyl = res.htyl ? res.htyl : null;
+					}
+					if (callback) {
+						callback();
+					}
+				})
+				.catch(async err => {
+					await this.$loading.hide();
+				});
 		},
 		//合同
 		async goContractFn(ht) {

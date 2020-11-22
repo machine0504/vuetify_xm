@@ -329,7 +329,18 @@
 					</div>
 				</div>
 			</template>
-			
+			<!-- 串案提示 -->
+			<template v-if="ywdy.hddy.xtmc == '一体化' &&ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案' && modulesData.hd.hdwzh != '首活动'">
+				<div class="modules-div" v-if="xsywbhData.ywbh&&xsywbhData.ywxh">
+					<div class="btn-div">
+						<v-row justify="center">
+							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+								<bit-tip :tip="'请'+jdStr+'继续完成抵押业务'" center nowrap></bit-tip>
+							</v-col>
+						</v-row>
+					</div>
+				</div>
+			</template>
 			<!-- 意见内容 -->
 			<template>
 				<v-dialog v-model="yjData.show">
@@ -1268,7 +1279,7 @@ export default {
 								fn: async () => {
 									await this.signature(async () => {
 										await this.saveFn(async () => {
-											await this.submitFn();
+											await this.submitFn(true);
 										});
 									});
 								}
@@ -1614,9 +1625,11 @@ export default {
 			}
 		},
 		//提交审核
-		async submitFn() {
+		async submitFn(validate) {
+			//validate true 不需要同意验证 validate 默认需要同意验证
+			if(!validate){validate = false}
 			await this.$loading.show();
-			//验证数据
+			//验证数据 必须要有权利人
 			let canSave1 = false;
 			this.modulesData.jd_gr.forEach(val => {
 				if (this.ywdy.hddy.hdczqllb == '所有权' && val.grlb == '受让方') {
@@ -1643,21 +1656,16 @@ export default {
 			});
 			//提交审核
 			if (canSave1 && canSave2) {
-				if (this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意') {
+				if ((this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意')||validate) {
 					await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res => {
 							//根据ywdy.hddy.hdjgx=='串案'来判断是否还有下一手
 							if(this.ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案'){
 								await this.getXSYWBH(async ()=>{
 									await this.$loading.hide();
-									if(this.xsywbhData.ywbh&&this.xsywbhData.ywxh){
-										this.$bit.session.clear();
-										this.ywbh = this.xsywbhData.ywbh;
-										this.ywxh = this.xsywbhData.ywxh;
-										await this.$bit.router.replace('/detail',{ywbh:this.xsywbhData.ywbh,ywxh:this.xsywbhData.ywxh});
+									await this.$confirm(`提交成功！请${this.jdStr}继续完成抵押业务`,[{text:'知道了',onPress:async()=>{
+										await this.$bit.router.replace('/detail',{ywbh:this.ywbh,ywxh:this.ywxh});
 										this.refreshCurrentPageFn();
-									}else{
-										await this.$bit.router.replace('/list');
-									}
+									}}])
 								})
 							}else{
 								await this.$loading.hide();
