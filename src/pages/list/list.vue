@@ -133,6 +133,22 @@
 						</template>
 					</template>
 					
+					<!-- 多选车位勾选抵押 -->
+					<template v-slot:item.sfcjdyyw="{ item }">
+						
+						<!-- 业务办理 房 -->
+						<template v-if="listType == 'YWBLF'">
+							<span v-if="item.ghyt.indexOf('住宅')!=-1">
+								{{sfcjdyywFn('是',item)}}
+							</span>
+							<span v-else>
+								<v-radio-group v-model="item.sfcjdyyw" row>
+								  <v-radio label="是" value="是"></v-radio>
+								  <v-radio color="#ff5252" label="否" value="否" selected></v-radio>
+								</v-radio-group>
+							</span>
+						</template>
+					</template>
 
 					<!-- 未获取到或匹配到数据 -->
 					<template v-slot:no-data>
@@ -390,13 +406,19 @@ export default {
 		async init() {
 			window.scrollTo(0, 0);
 			this.isLoad = true;
-			if(window.baseConfig.versionType.indexOf('连云港')!=-1){
-				this.showzxpp = true
-			}
 			this.listData = [];
 			if (this.listType == 'YWBL' || this.listType == 'YWBLZH' || this.listType == 'YWBLF') {
 				this.listTypeFn()
-				await this.getYwdyFn(async()=>{await this.listLoadFn()});				
+				await this.getYwdyFn(async()=>{
+					//在线匹配 存量房
+					// if(window.baseConfig.versionType.indexOf('连云港')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+					// 	this.showzxpp = true
+					// }
+					if(window.baseConfig.versionType.indexOf('连云港')!=-1){
+						this.showzxpp = true
+					}
+					await this.listLoadFn();
+				});				
 			} else if (this.listType == 'LSJL') {
 				this.listTypeFn()
 				await this.getGridData();
@@ -432,7 +454,8 @@ export default {
 						{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
 						{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
 						{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
-						{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' }
+						{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
+						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcjdyyw' },
 					];
 				}else{
 					this.headers = [
@@ -778,9 +801,9 @@ export default {
 						return 1
 					}
 				})
+				console.log(iszz,zzNo,hasQT)
 				
 			}
-			
 			//判断能否出售
 			if(this.selected.length>0){
 				let canNext = true;
@@ -789,6 +812,10 @@ export default {
 					if(!val.infoComplete || val.infoComplete != true){
 						canNext = false;
 						tipTxt = val.infoCompleteTips
+					}
+					if(!val.sfcjdyyw||(val.sfcjdyyw!='是'&&val.sfcjdyyw!='否')){
+						canNext = false;
+						tipTxt = '请勾选车位是否抵押!'
 					}
 				});
 				if(canNext){
@@ -801,6 +828,8 @@ export default {
 				}else{
 					await this.$confirm(`${tipTxt}`, [{ text: '知道了' }]);
 				}
+			}else{
+				await this.$confirm(`请选择不动产!`, [{ text: '知道了' }]);
 			}
 		},
 		//连云港  在线匹配
@@ -883,6 +912,11 @@ export default {
 					await this.init();
 				});
 			}}]);
+		},
+		//住宅+车位是否抵押
+		sfcjdyywFn(sfcj,item){
+			item.sfcjdyyw = sfcj;
+			return sfcj;
 		}
 	}
 };
