@@ -1279,7 +1279,7 @@ export default {
 								fn: async () => {
 									await this.signature(async () => {
 										await this.saveFn(async () => {
-											await this.submitFn();
+											await this.submitFn(true);
 										});
 									});
 								}
@@ -1625,9 +1625,11 @@ export default {
 			}
 		},
 		//提交审核
-		async submitFn() {
+		async submitFn(validate) {
+			//validate true 不需要同意验证 validate 默认需要同意验证
+			if(!validate){validate = false}
 			await this.$loading.show();
-			//验证数据
+			//验证数据 必须要有权利人
 			let canSave1 = false;
 			this.modulesData.jd_gr.forEach(val => {
 				if (this.ywdy.hddy.hdczqllb == '所有权' && val.grlb == '受让方') {
@@ -1654,7 +1656,7 @@ export default {
 			});
 			//提交审核
 			if (canSave1 && canSave2) {
-				if (this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意') {
+				if ((this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意')||validate) {
 					await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res => {
 							//根据ywdy.hddy.hdjgx=='串案'来判断是否还有下一手
 							if(this.ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案'){
