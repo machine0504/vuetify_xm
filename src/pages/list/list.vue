@@ -411,11 +411,10 @@ export default {
 				this.listTypeFn()
 				await this.getYwdyFn(async()=>{
 					//在线匹配 存量房
-					// if(window.baseConfig.versionType.indexOf('连云港')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-					// 	this.showzxpp = true
-					// }
-					if(window.baseConfig.versionType.indexOf('连云港')!=-1){
-						this.showzxpp = true
+					if(window.baseConfig.versionType.indexOf('连云港')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+						this.showzxpp = true;
+					}else{
+						this.showzxpp = false;
 					}
 					await this.listLoadFn();
 				});				
@@ -891,6 +890,7 @@ export default {
 			} else {
 				isFQR = false;
 			}
+			console.log('是否是发起人:',isFQR)
 			return isFQR;
 		},
 		//取消
