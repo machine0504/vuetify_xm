@@ -66,9 +66,6 @@
         </v-row>
 
 
-        <!-- <v-col style="margin-top:20px;" class="pa-10" cols="12" align="center" justify="center">
-            <v-btn v-if="keZhiFu" @click="submit1" width="250" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
-        </v-col> -->
     </v-card>
 
 
@@ -97,10 +94,9 @@
           @click="sheet = !sheet"
         >close</v-btn> -->
         <v-row cols="12" align="center" justify="center">
-            <v-col style="color:#c0c0c0;text-align: left;" cols="6">收款银行</v-col>
+            <v-col style="color:#c0c0c0;text-align: left;" cols="6">支付方式</v-col>
             <v-col cols="6" align="end">
-                <!-- <v-select :items="items" v-model="selectModel"></v-select> -->
-                <v-select :items="zfyhData" v-model="selectModel" item-text="dickey" item-value="dicvalue"></v-select>
+                <v-select :items="payTypeData" v-model="payType" item-text="name" item-value="value"></v-select>
             </v-col>
         </v-row>
 
@@ -115,7 +111,7 @@
         </v-row>
 
         <v-col style="margin-top:10px;" class="pa-10" cols="12" align="center" justify="center">
-            <v-btn @click="submit" width="250" dark color="#3198df">立即支付</v-btn>
+            <v-btn @click="pay1" width="250" dark color="#3198df">立即支付</v-btn>
         </v-col>
       </v-sheet>
     </v-bottom-sheet>
@@ -146,9 +142,18 @@ export default {
         chenShouZongJi: 0,
         chenShouData: [],
         ifNeedConfirm: false,
-        selectModel:'',
+        payType:'zhifubao',
         items: ['建设银行', '中国银行', '招商银行', '工商银行'],
-        zfyhData:[],
+        payTypeData:[
+            {
+                "value":"zhifubao",
+                "name":"支付宝"
+            },
+            {
+                "value":"yunshanfu",
+                "name":"云闪付"
+            }
+        ],
         realMoney:null,
         zje:0,
         zhiFuJinEr:0,
@@ -191,12 +196,6 @@ export default {
       }
   },
   created() {
-      if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
-          this.zfyhData = JSON.parse(window.localStorage.getItem('tempSelectList')).zfyh;
-      }
-      if(this.zfyhData.length > 0){
-          this.selectModel = this.zfyhData[0].dicvalue;
-      }
     this.ywxh = this.$route.query.ywxh;
     this.ywbh = this.$route.query.ywbh;
     this.getPayList();
@@ -316,25 +315,24 @@ export default {
             }
         });
     },
-    async submit1(){
-        if(!this.allList.fei&&!this.allList.fksfk&&!this.allList.ldgh&&!this.allList.shui&&!this.allList.wxzj){
-            this.sheet = !this.sheet;
-        }
-
-        if((this.checkbox1 == false)&&(this.checkbox1_2 == false)&&(this.checkbox2 == false)&&(this.checkbox3 == false)&&(this.checkbox4 == false)&&(this.checkbox5 == false)){
-            this.$message.error("请勾选需要支付的费用!");
-            return;
-        }
-
-        this.pay1();
-
-        
-    },
     async pay1(){
         let data = {};
         data.ywbh = this.ywbh;
         data.amount = this.zhiFuJinEr;
         data.payItems = this.payItems;
+        data.payType = this.payType;
+        data.phoneType = "android";//默认安卓端
+
+        //移动端------
+        let u = navigator.userAgent;
+        let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+        let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+        if(isAndroid){//这个是安卓操作系统
+            data.phoneType = "android";
+        }
+        if(isIOS){//这个是ios操作系统
+            data.phoneType = "ios";
+        }
 
         await this.$http.post('/pay/createOrder', data).then(res => {
             this.$bit.router.push('/goThreePage',{payUrl: res.payUrl});
@@ -342,63 +340,17 @@ export default {
         });
     },
     async submit(){
-        // this.payOrderNo = "";
-        // this.orderNo = "";
-        // for(let i = 0;8 > i; i++){
-        //     this.payOrderNo = this.payOrderNo + "" + Math.floor(Math.random() * 10 + 0);
-        // }
-        // for(let i = 0;8 > i; i++){
-        //     this.orderNo = this.orderNo + "" + Math.floor(Math.random() * 10 + 0);
-        // }
-
         let data = {};
         data.hdxh = this.ywxh;
         data.ywbh = this.ywbh;
         data.yijian = "同意";
 
-        // let data2 = {};
-        // data2.ids = this.ids;
-        // data2.ywbh = this.ywbh;
-        // data2.orderInfo = {};
-        // data2.orderInfo.payOrderNo = this.payOrderNo;
-        // data2.orderInfo.orderNo = this.orderNo;
-
-        // if((this.checkbox1 == false)&&(this.checkbox1_2 == false)&&(this.checkbox2 == false)&&(this.checkbox3 == false)&&(this.checkbox4 == false)&&(this.checkbox5 == false)){
-        //     this.$message.error("请勾选需要支付的费用!");
-        //     return;
-        // }
         this.$http.post('/workflow/submit', data).then(res => {
             console.log('立即支付');
             console.log(res);
             this.$message.success("支付成功!");
             this.$bit.router.back();
         });
-        // if(window.baseConfig.version == "test"){
-        //     //  this.$http2.post('/sfzj/paying', data2).then(res => {
-        //     // });
-
-        //     this.$message.success("支付成功!");
-        //     console.log("2222");
-        //     Vue.prototype.$loading.show();
-        //     await setTimeout(()=>{
-        //         console.log("3333");
-        //         Vue.prototype.$loading.hide();
-        //         this.$bit.router.push('/jiaoKuan');
-        //         console.log("1111");
-        //     },3000);
-
-        // }else{
-        //     this.$http.post('/workflow/submit', data).then(res => {
-        //         console.log('立即支付');
-        //         console.log(res);
-        //         this.$message.success("支付成功!");
-        //         this.$bit.router.push('/process', { ywbh: this.ywbh, ywxh: this.ywxh });
-        //     });
-        // }
-
-
-
-
     },
     toPay(type){
         let userinfo = JSON.parse(this.$bit.storage.getItem('_userinfo'))
@@ -422,7 +374,7 @@ export default {
                     this.payItems.push(this.allList.fei[i].sfzjxh);
                 }
             }
-            this.pay1();
+            this.sheet = !this.sheet;
         }
         if(type == "ldgh"){
             this.zhiFuJinEr = 0;
@@ -433,7 +385,7 @@ export default {
                     this.payItems.push(this.allList.ldgh[i].sfzjxh);
                 }
             }
-            this.pay1();
+            this.sheet = !this.sheet;
         }
     },
   }

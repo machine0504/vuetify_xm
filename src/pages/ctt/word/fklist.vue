@@ -56,6 +56,7 @@
 					ywbh: _item.ywbh,
 					ywdl: this.ywdl,
 					ywxh: this.ywxh,
+          isredonly: true,
 					wdbm: _item.wdbm
 				}, true)
 			},
