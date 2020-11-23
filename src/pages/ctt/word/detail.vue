@@ -83,6 +83,9 @@
 					})
 				}
 			}
+      if(this.paramObj.isredonly){
+        this.isAdd = false;
+      }
 		},
 		methods: {
 			setTitle(){
