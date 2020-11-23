@@ -105,21 +105,23 @@
 				</v-form>
 			</div>
 
+			<!-- 合同维护 -->
 			<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="index">
-				<div class="modules-div">
-					<ht :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></ht>
+				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
+					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
+				</div>
+				<div class="modules-div" v-else>
+					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htyl>
 				</div>
 			</div>
-
-			<div class="pa-2" v-show="Step == 14">
-				<v-form ref="form14" lazy-validation>
-					<div class="modules-div">
-						<template>
-							<ems :data="modulesData.kdxx" :isYd="'是'"></ems>
-							<span :class="inputGroup('EMS', 14)"></span>
-						</template>
-					</div>
-				</v-form>
+			<!-- 合同预览 -->
+			<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="index">
+				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
+					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
+				</div>
+				<div class="modules-div" v-else>
+					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
+				</div>
 			</div>
 
 			<div class="pa-2" v-show="Step == 5">
@@ -129,6 +131,17 @@
 						<template v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">
 							<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 							<span :class="inputGroup('附件资料', 5)"></span>
+						</template>
+					</div>
+				</v-form>
+			</div>
+			
+			<div class="pa-2" v-show="Step == 14">
+				<v-form ref="form14" lazy-validation>
+					<div class="modules-div">
+						<template>
+							<ems :data="modulesData.kdxx" :isYd="'是'"></ems>
+							<span :class="inputGroup('EMS', 14)"></span>
 						</template>
 					</div>
 				</v-form>
@@ -226,7 +239,8 @@ import jdF from '@/components/modules/jd-f.vue';
 import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import gh from '@/components/modules/gh.vue';
-import ht from '@/pages/ctt/ht/edit-contract';
+import htwh from '@/pages/ctt/ht/edit-contract';
+import htyl from '@/pages/pdfView/pdfView.vue';
 import ems from '@/components/modules/ems.vue';
 
 export default {
@@ -236,7 +250,8 @@ export default {
 		ydQl,
 		upLoad,
 		gh,
-		ht,
+		htwh,
+		htyl,
 		ems
 	},
 	data() {

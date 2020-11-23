@@ -254,26 +254,26 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<template v-if="config.hdwzh == '首活动' && editAble">
-												<bit-input required auto-grow uppercase label="债权数额" v-model="ql.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+												<bit-input required auto-grow uppercase label="被担保债权数额" v-model="ql.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 											</template>
 											<template v-else>
-												<bit-input disabled required auto-grow uppercase label="债权数额" v-model="ql.cjjg" suffix="元"></bit-input>
+												<bit-input disabled required auto-grow uppercase label="被担保债权数额" v-model="ql.cjjg" suffix="元"></bit-input>
 											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<template v-if="config.hdwzh == '首活动' && editAble">
-												<bit-input required uppercase auto-grow label="评估价格" v-model="ql.pgjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+												<bit-input required uppercase auto-grow label="抵押物价值" v-model="ql.pgjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 											</template>
 											<template v-else>
-												<bit-input disabled required auto-grow uppercase label="评估价格" v-model="ql.pgjg" suffix="元"></bit-input>
+												<bit-input disabled required auto-grow uppercase label="抵押物价值" v-model="ql.pgjg" suffix="元"></bit-input>
 											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<template v-if="config.hdwzh == '首活动' && editAble">
-												<bit-input required auto-grow label="物权情况" v-model="ql.wqqk" :rules="formRules.NOEmpty"></bit-input>
+												<bit-input auto-grow label="担保范围" v-model="ql.wqqk"></bit-input>
 											</template>
 											<template v-else>
-												<bit-input disabled required auto-grow label="物权情况" v-model="ql.wqqk"></bit-input>
+												<bit-input disabled auto-grow label="担保范围" v-model="ql.wqqk"></bit-input>
 											</template>
 										</v-col>
 									</v-row>

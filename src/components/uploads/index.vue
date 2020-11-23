@@ -520,7 +520,6 @@ export default {
             reader.readAsDataURL(file);
             const that = this;
             reader.onload = function () {
-              
               that.valueUrl = this.result;
               console.log("that.valueUrl111");
               console.log(that.valueUrl);
@@ -528,7 +527,6 @@ export default {
               img.src = that.valueUrl;
               img.onload = function () {
                 that.compressEvent(img, (dataurl) => {
-                  console.log(dataurl)
                   that.uploadImg(dataurl, file);
                 });
               };

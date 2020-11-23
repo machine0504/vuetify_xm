@@ -43,6 +43,7 @@ let jdwItems = [
     {name: '宗地面积', id: 'jdw#zdmj'},
     {name: '宗地用途', id: 'jdw#zdyt'},
     {name: '土地等级', id: 'jdw#tddj'},
+    {name: '土地使用证号', id: 'jdw#tdsyzh'},
     {name: '总层数', id: 'jdw#zcs'},
     {name: '地上层数', id: 'jdw#dscs'},
     {name: '地下层数', id: 'jdw#dxcs'},
@@ -62,9 +63,11 @@ let jdwItems = [
     {name: '建筑面积', id: 'jdw#jzmj'},
     {name: '套内建筑面积', id: 'jdw#tnjzmj'},
     {name: '分摊建筑面积', id: 'jdw#ftjzmj'},
+    {name: '土地分摊面积', id: 'jdw#fwfttdmj'},
     {name: '朝向', id: 'jdw#chx'},
     {name: '单元', id: 'jdw#dy'},
     {name: '室号', id: 'jdw#fh'},
+    {name: '小区院号', id: 'jdw#xqyh'},
     {name: '楼号', id: 'jdw#lh'},
     {name: '测绘机构', id: 'jdw#chdwmc'},
 ]
@@ -75,6 +78,7 @@ let ydwItems = [
     {name: '宗地面积', id: 'ydw#zdmj'},
     {name: '宗地用途', id: 'ydw#zdyt'},
     {name: '土地等级', id: 'ydw#tddj'},
+    {name: '土地使用证号', id: 'ydw#tdsyzh'},
     {name: '总层数', id: 'ydw#zcs'},
     {name: '地上层数', id: 'ydw#dscs'},
     {name: '地下层数', id: 'ydw#dxcs'},
@@ -94,14 +98,17 @@ let ydwItems = [
     {name: '建筑面积', id: 'ydw#jzmj'},
     {name: '套内建筑面积', id: 'ydw#tnjzmj'},
     {name: '分摊建筑面积', id: 'ydw#ftjzmj'},
+    {name: '土地分摊面积', id: 'ydw#fwfttdmj'},
     {name: '朝向', id: 'ydw#chx'},
     {name: '单元', id: 'ydw#dy'},
     {name: '室号', id: 'ydw#fh'},
+    {name: '小区院号', id: 'jdw#xqyh'},
     {name: '楼号', id: 'ydw#lh'},
     {name: '测绘机构', id: 'ydw#chdwmc'},
 ]
 
 let jdqItems = [
+    {name: '土地性质', id: 'jdq#tdxz'},
     {name: '权利性质', id: 'jdq#qlxz'},
     {name: '权利类型', id: 'jdq#qllx'},
     {name: '是否共有', id: 'jdq#sfgy'},
@@ -117,9 +124,12 @@ let jdqItems = [
     {name: '成交价格大写', id: 'jdq#cjjgdx'},
     {name: '物权情况', id: 'jdq#wqqk'},
     {name: '权证号', id: 'jdq#qzh'},
+    {name: '不动产权证号', id: 'jdq#bdcqzh'},
+    {name: '房屋所有权证号', id: 'jdq#fwsyqzh'},
 ]
 
 let ydqItems = [
+    {name: '土地性质', id: 'ydq#tdxz'},
     {name: '权利性质', id: 'ydq#qlxz'},
     {name: '权利类型', id: 'ydq#qllx'},
     {name: '是否共有', id: 'jdq#sfgy'},
@@ -135,6 +145,8 @@ let ydqItems = [
     {name: '分户价格', id: 'ydq#fhjg'},
     {name: '物权情况', id: 'ydq#wqqk'},
     {name: '权证号', id: 'ydq#qzh'},
+    {name: '不动产权证号', id: 'ydq#bdcqzh'},
+    {name: '房屋所有权证号', id: 'ydq#fwsyqzh'},
 ]
 
 let hdItems = [
