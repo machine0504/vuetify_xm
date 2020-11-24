@@ -604,7 +604,7 @@ export default {
 												fn: async () => {
 													await this.bitKycFn(async () => {
 														await this.signature(async () => {
-															await this.ywConfirm();
+															await this.saveAndConfirm();
 														});
 													});
 												}
