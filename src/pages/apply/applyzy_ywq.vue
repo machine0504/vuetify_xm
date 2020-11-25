@@ -682,7 +682,7 @@ export default {
 						}else{
 							this.isLoad = false;
 							await this.$loading.hide();
-							await this.$loading.show('未返回已登信息!',[{text:'知道了',onPress:async()=>{
+							await this.$confirm('未返回已登信息!',[{text:'知道了',onPress:async()=>{
 								this.$bit.router.back();
 							}}])
 						}
