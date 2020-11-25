@@ -21,7 +21,22 @@
 						></bit-select>
 					</template>
 				</div>
-				
+				<div class="r" v-if="listType != 'LSJL'&&versionType.indexOf('马鞍山')!=-1&&grInfo.dqdwlb.indexOf('有房家庭')!=-1">
+					<template v-if="ywdy && ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && (ywdy.hddy.llywmc.indexOf('期房') != -1 || ywdy.hddy.llywmc.indexOf('现房') != -1)">
+						<bit-select
+							class="search-input type"
+							label="是否已网签"
+							v-model="keyword.type"
+							@change="sfywqChangeFn"
+							:items="[{ text: '是', value: 'hascontract' }]"
+						></bit-select>
+						<bit-input required v-if="listType != 'LSJL'&&bdcdyhShow" class="search-input bdcdyh" label="网签合同编号" placeholder="请输入网签合同编号" v-model="jyywzmzsh"></bit-input>
+						<v-btn class="search-btn mb-2 ml-2" large color="primary" @click="searchFn">
+							<v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>
+							搜索
+						</v-btn>
+					</template>
+				</div>
 				<div class="r" v-if="ignoreLb.includes(grInfo.dqdwlb)">
 					<bit-input v-if="listType == 'LSJL'" class="search-input ywbh" label="业务编号" v-model="keyword.ywbh"></bit-input>
 					<bit-input required v-if="listType != 'LSJL'&&bdcdyhShow" class="search-input bdcdyh" label="不动产单元号" placeholder="请输入28位不动产单元号" v-model="hdjdydm"></bit-input>
@@ -133,6 +148,22 @@
 						</template>
 					</template>
 					
+					<!-- 多选车位勾选抵押 -->
+					<template v-slot:item.sfcjdyyw="{ item }">
+						
+						<!-- 业务办理 房 -->
+						<template v-if="listType == 'YWBLF'">
+							<span v-if="item.ghyt.indexOf('住宅')!=-1">
+								{{sfcjdyywFn('是',item)}}
+							</span>
+							<span v-else>
+								<v-radio-group v-model="item.sfcjdyyw" row>
+								  <v-radio label="是" value="是"></v-radio>
+								  <v-radio color="#ff5252" label="否" value="否" selected></v-radio>
+								</v-radio-group>
+							</span>
+						</template>
+					</template>
 
 					<!-- 未获取到或匹配到数据 -->
 					<template v-slot:no-data>
@@ -205,12 +236,14 @@ export default {
 	data() {
 		return {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			versionType:window.baseConfig.versionType,
 			ywdy: null,
 			ywxh: '',
 			isLoad: true,
 			keyword: {},
 			bdcdyhShow:false,
 			hdjdydm:'',
+			jyywzmzsh:'',
 			currPageNo: 1, //当前页
 			pageSize: 10000, //每页显示多少
 			pageTotal: 0, //总页数
@@ -302,7 +335,6 @@ export default {
 		if (this.ignoreLb.includes(this.grInfo.dqdwlb) && this.listType != 'LSJL') {
 			this.keyword.grqch = '';
 			this.keyword.zjhm = '';
-			this.keyword.djywzmzsh = '';
 			this.keyword.zl = '';
 		} else {
 			//判断单位是否是 有房家庭 是传入个人，不是有单位传单位，没有单位传个人 2020.10.17
@@ -318,7 +350,6 @@ export default {
 				this.keyword.grqch = this.grInfo.grqch;
 				this.keyword.zjhm = this.grInfo.zjhm;
 			}
-			this.keyword.djywzmzsh = keyword.djywzmzsh ? keyword.djywzmzsh : '';
 			this.keyword.zl = keyword.zl ? keyword.zl : '';
 		}
 		this.$bit.session.removeItem('_keyword');
@@ -390,13 +421,18 @@ export default {
 		async init() {
 			window.scrollTo(0, 0);
 			this.isLoad = true;
-			if(window.baseConfig.versionType.indexOf('连云港')!=-1){
-				this.showzxpp = true
-			}
 			this.listData = [];
 			if (this.listType == 'YWBL' || this.listType == 'YWBLZH' || this.listType == 'YWBLF') {
 				this.listTypeFn()
-				await this.getYwdyFn(async()=>{await this.listLoadFn()});				
+				await this.getYwdyFn(async()=>{
+					//在线匹配 存量房
+					if(window.baseConfig.versionType.indexOf('连云港')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+						this.showzxpp = true;
+					}else{
+						this.showzxpp = false;
+					}
+					await this.listLoadFn();
+				});				
 			} else if (this.listType == 'LSJL') {
 				this.listTypeFn()
 				await this.getGridData();
@@ -432,7 +468,8 @@ export default {
 						{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
 						{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
 						{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
-						{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' }
+						{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
+						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcjdyyw' },
 					];
 				}else{
 					this.headers = [
@@ -455,6 +492,8 @@ export default {
 					this.bdcdyhShow = true;
 				}else{
 					this.bdcdyhShow = false;
+					this.hdjdydm = '';
+					this.jyywzmzsh = '';
 				}
 			}
 		},
@@ -653,19 +692,24 @@ export default {
 
 		//搜索
 		async searchFn() {
-			console.log(this.keyword,this.hdjdydm)
+			console.log(this.keyword,this.hdjdydm,this.jyywzmzsh)
 			await document.activeElement.blur();
 			if (this.keyword.zjhm == '' || !this.keyword.zjhm) {
 				await this.$message.warning('请输入证件号码!');
 				return false;
 			}
-			if (this.keyword.type == 'hascontract') {
+			if (this.keyword.type == 'hascontract'&&this.versionType.indexOf('马鞍山')==-1) {
 				if (!this.hdjdydm && this.hdjdydm.length!=28) {
 					await this.$message.warning('请输入28位不动产单元号!');
 					return false;
 				}
 			}
-			
+			if (this.keyword.type == 'hascontract'&&this.versionType.indexOf('马鞍山')!=-1) {
+				if (!this.jyywzmzsh) {
+					await this.$message.warning('请输入网签合同编号!');
+					return false;
+				}
+			}
 			this.currPageNo = 1;
 			this.init();
 		},
@@ -730,7 +774,7 @@ export default {
 				if (item.infoComplete && item.infoComplete == true) {
 					await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
 						if((this.ywdy.hddy.llywmc.indexOf('期房') != -1||this.ywdy.hddy.llywmc.indexOf('现房') != -1)&&this.keyword.type=='hascontract'){
-							this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:this.hdjdydm,hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
+							this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:this.hdjdydm,jyywzmzsh:this.jyywzmzsh,hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
 						}else{
 							this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
 						}
@@ -778,9 +822,9 @@ export default {
 						return 1
 					}
 				})
+				console.log(iszz,zzNo,hasQT)
 				
 			}
-			
 			//判断能否出售
 			if(this.selected.length>0){
 				let canNext = true;
@@ -789,6 +833,10 @@ export default {
 					if(!val.infoComplete || val.infoComplete != true){
 						canNext = false;
 						tipTxt = val.infoCompleteTips
+					}
+					if(!val.sfcjdyyw||(val.sfcjdyyw!='是'&&val.sfcjdyyw!='否')){
+						canNext = false;
+						tipTxt = '请勾选车位是否抵押!'
 					}
 				});
 				if(canNext){
@@ -801,6 +849,8 @@ export default {
 				}else{
 					await this.$confirm(`${tipTxt}`, [{ text: '知道了' }]);
 				}
+			}else{
+				await this.$confirm(`请选择不动产!`, [{ text: '知道了' }]);
 			}
 		},
 		//连云港  在线匹配
@@ -862,6 +912,7 @@ export default {
 			} else {
 				isFQR = false;
 			}
+			console.log('是否是发起人:',isFQR)
 			return isFQR;
 		},
 		//取消
@@ -883,6 +934,11 @@ export default {
 					await this.init();
 				});
 			}}]);
+		},
+		//住宅+车位是否抵押
+		sfcjdyywFn(sfcj,item){
+			item.sfcjdyyw = sfcj;
+			return sfcj;
 		}
 	}
 };

@@ -126,12 +126,12 @@
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="权利起始日期" v-model="ql.qlqsrq"></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="权利结束日期" v-model="ql.qljsrq"></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled uppercase auto-grow label="债权数额" v-model="ql.cjjg" suffix="元"></bit-input>
+														<bit-input disabled uppercase auto-grow label="被担保债权数额" v-model="ql.cjjg" suffix="元"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled uppercase auto-grow label="评估价格" v-model="ql.pgjg" suffix="元"></bit-input>
+														<bit-input disabled uppercase auto-grow label="抵押物价值" v-model="ql.pgjg" suffix="元"></bit-input>
 													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="物权情况" v-model="ql.wqqk"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="担保范围" v-model="ql.wqqk"></bit-input></v-col>
 												</v-row>
 											</v-card-text>
 										</div>

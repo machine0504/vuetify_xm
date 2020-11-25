@@ -331,7 +331,7 @@
 			</template>
 			<!-- 串案提示 -->
 			<template v-if="ywdy.hddy.xtmc == '一体化' &&ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案' && modulesData.hd.hdwzh != '首活动'">
-				<div class="modules-div" v-if="xsywbhData.ywbh&&xsywbhData.ywxh">
+				<div class="modules-div" v-if="xsywbhData.ywbh">
 					<div class="btn-div">
 						<v-row justify="center">
 							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
@@ -1661,11 +1661,23 @@ export default {
 							//根据ywdy.hddy.hdjgx=='串案'来判断是否还有下一手
 							if(this.ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案'){
 								await this.getXSYWBH(async ()=>{
-									await this.$loading.hide();
-									await this.$confirm(`提交成功！请${this.jdStr}继续完成抵押业务`,[{text:'知道了',onPress:async()=>{
-										await this.$bit.router.replace('/detail',{ywbh:this.ywbh,ywxh:this.ywxh});
-										this.refreshCurrentPageFn();
-									}}])
+									if(this.xsywbhData){
+										await this.$loading.hide();
+										await this.$confirm(`提交成功！请${this.jdStr}继续完成抵押业务`,[{text:'知道了',onPress:async()=>{
+											await this.$bit.router.replace('/detail',{ywbh:this.ywbh,ywxh:this.ywxh});
+											this.refreshCurrentPageFn();
+										}}])
+									}else{
+										await this.$loading.hide();
+										await this.$confirm('提交成功!', [
+											{
+												text: '知道了',
+												onPress: async () => {
+													await this.$bit.router.replace('/list');
+												}
+											}
+										]);
+									}
 								})
 							}else{
 								await this.$loading.hide();
