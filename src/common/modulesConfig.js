@@ -1823,32 +1823,32 @@ const modulesConfig = [{
 		"sort": [{
 				"module": "hd",
 				"showName": "活动",
-				"qllb": "抵押权"
+				"qllb": "用益权"
 			},
 			{
 				"module": "jd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
+				"showName": "承租方",
+				"qllb": "用益权"
 			},
 			{
 				"module": "jd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
+				"showName": "新用益权",
+				"qllb": "用益权"
 			},
 			{
 				"module": "yd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
+				"showName": "出租方",
+				"qllb": "用益权"
 			},
 			{
 				"module": "yd_f",
 				"showName": "不动产",
-				"qllb": "抵押权"
+				"qllb": "用益权"
 			},
 			{
 				"module": "yd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
+				"showName": "老用益权",
+				"qllb": "用益权"
 			}
 		],
 		"needShare": "是"
