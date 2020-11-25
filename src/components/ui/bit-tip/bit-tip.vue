@@ -37,7 +37,6 @@ export default {
     .bit-tip-com{
 		padding: 0 6px;
 		padding-top: 2px;
-		margin-bottom: 6px;
 		line-height: 18px;
 		&>span{
 			font-size: 14px;

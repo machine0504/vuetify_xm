@@ -21,7 +21,22 @@
 						></bit-select>
 					</template>
 				</div>
-				
+				<div class="r" v-if="listType != 'LSJL'&&versionType.indexOf('马鞍山')!=-1&&grInfo.dqdwlb.indexOf('有房家庭')!=-1">
+					<template v-if="ywdy && ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && (ywdy.hddy.llywmc.indexOf('期房') != -1 || ywdy.hddy.llywmc.indexOf('现房') != -1)">
+						<bit-select
+							class="search-input type"
+							label="是否已网签"
+							v-model="keyword.type"
+							@change="sfywqChangeFn"
+							:items="[{ text: '是', value: 'hascontract' }]"
+						></bit-select>
+						<bit-input required v-if="listType != 'LSJL'&&bdcdyhShow" class="search-input bdcdyh" label="网签合同编号" placeholder="请输入网签合同编号" v-model="jyywzmzsh"></bit-input>
+						<v-btn class="search-btn mb-2 ml-2" large color="primary" @click="searchFn">
+							<v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>
+							搜索
+						</v-btn>
+					</template>
+				</div>
 				<div class="r" v-if="ignoreLb.includes(grInfo.dqdwlb)">
 					<bit-input v-if="listType == 'LSJL'" class="search-input ywbh" label="业务编号" v-model="keyword.ywbh"></bit-input>
 					<bit-input required v-if="listType != 'LSJL'&&bdcdyhShow" class="search-input bdcdyh" label="不动产单元号" placeholder="请输入28位不动产单元号" v-model="hdjdydm"></bit-input>
@@ -221,12 +236,14 @@ export default {
 	data() {
 		return {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			versionType:window.baseConfig.versionType,
 			ywdy: null,
 			ywxh: '',
 			isLoad: true,
 			keyword: {},
 			bdcdyhShow:false,
 			hdjdydm:'',
+			jyywzmzsh:'',
 			currPageNo: 1, //当前页
 			pageSize: 10000, //每页显示多少
 			pageTotal: 0, //总页数
@@ -318,7 +335,6 @@ export default {
 		if (this.ignoreLb.includes(this.grInfo.dqdwlb) && this.listType != 'LSJL') {
 			this.keyword.grqch = '';
 			this.keyword.zjhm = '';
-			this.keyword.djywzmzsh = '';
 			this.keyword.zl = '';
 		} else {
 			//判断单位是否是 有房家庭 是传入个人，不是有单位传单位，没有单位传个人 2020.10.17
@@ -334,7 +350,6 @@ export default {
 				this.keyword.grqch = this.grInfo.grqch;
 				this.keyword.zjhm = this.grInfo.zjhm;
 			}
-			this.keyword.djywzmzsh = keyword.djywzmzsh ? keyword.djywzmzsh : '';
 			this.keyword.zl = keyword.zl ? keyword.zl : '';
 		}
 		this.$bit.session.removeItem('_keyword');
@@ -477,6 +492,8 @@ export default {
 					this.bdcdyhShow = true;
 				}else{
 					this.bdcdyhShow = false;
+					this.hdjdydm = '';
+					this.jyywzmzsh = '';
 				}
 			}
 		},
@@ -675,19 +692,24 @@ export default {
 
 		//搜索
 		async searchFn() {
-			console.log(this.keyword,this.hdjdydm)
+			console.log(this.keyword,this.hdjdydm,this.jyywzmzsh)
 			await document.activeElement.blur();
 			if (this.keyword.zjhm == '' || !this.keyword.zjhm) {
 				await this.$message.warning('请输入证件号码!');
 				return false;
 			}
-			if (this.keyword.type == 'hascontract') {
+			if (this.keyword.type == 'hascontract'&&this.versionType.indexOf('马鞍山')==-1) {
 				if (!this.hdjdydm && this.hdjdydm.length!=28) {
 					await this.$message.warning('请输入28位不动产单元号!');
 					return false;
 				}
 			}
-			
+			if (this.keyword.type == 'hascontract'&&this.versionType.indexOf('马鞍山')!=-1) {
+				if (!this.jyywzmzsh) {
+					await this.$message.warning('请输入网签合同编号!');
+					return false;
+				}
+			}
 			this.currPageNo = 1;
 			this.init();
 		},
@@ -752,7 +774,7 @@ export default {
 				if (item.infoComplete && item.infoComplete == true) {
 					await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
 						if((this.ywdy.hddy.llywmc.indexOf('期房') != -1||this.ywdy.hddy.llywmc.indexOf('现房') != -1)&&this.keyword.type=='hascontract'){
-							this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:this.hdjdydm,hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
+							this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:this.hdjdydm,jyywzmzsh:this.jyywzmzsh,hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
 						}else{
 							this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
 						}
