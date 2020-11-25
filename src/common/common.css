@@ -423,6 +423,14 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	box-shadow: none;
 }
 
+/* bit-button */
+.bit-button.v-btn{
+	height: 50px;
+	letter-spacing: 0.5;
+	margin-top: 2px;
+	margin-bottom: 2px;
+}
+
 /* APP升级 */
 .bit-app-update-progress-linear .v-progress-linear__determinate{
 	position: relative;
