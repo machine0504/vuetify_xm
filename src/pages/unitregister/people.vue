@@ -320,6 +320,7 @@ export default {
               fddbrqc: this.$refs.money.person,
               fddbrzjlb: this.$refs.money.frdbzjmc,
               fddbrzjhm: this.$refs.money.frdbzjhm,
+              dwfzrmc:this.$refs.money.fzperson,
               txdz: this.$refs.money.txdz,
               fzrqch: this.$refs.money.wtdlrqc,
               fzrzjhm: this.$refs.money.wtdlrzjhm,
@@ -332,13 +333,14 @@ export default {
                   ywbh: res.ywbh,
                   hdxh: res.hdxh,
                   fddbrqc: this.$refs.money.person,
+                  dwfzr:this.$refs.money.fzperson,
                 };
                 let rgsdata={
                   fzrqch: this.$refs.money.wtdlrqc,
                   dwlb: this.dwlb,
                   dwqch: this.$refs.money.name,
                 }
-                this.share(unitdata,rgsdata);
+                this.share1(unitdata,rgsdata);
               } else {
                 this.$confirm("注册失败！", [
                   {
@@ -685,6 +687,22 @@ export default {
       this.$loading.hide();
       this.$bit.router.replace("/share", {
         share: `bitscan/unitfr?ywbh=${unitdata.ywbh}&hdxh=${unitdata.hdxh}&fddbrqc=${unitdata.fddbrqc}`,
+        shareType: sessionId,
+      });
+    },
+    //银行
+    share1(unitdata,rgsdata) {
+      let shareConfig = {
+        config4: `${rgsdata.fzrqch}(${"单位管理员"}),申请注册${rgsdata.dwlb}
+                  -
+                  ${rgsdata.dwqch}`,
+        config3: `请分享此二维码给法人代表或单位负责人审核`,
+      };
+      let sessionId = "shareConfig_" + this.$bit.uuid();
+      this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+      this.$loading.hide();
+      this.$bit.router.replace("/share", {
+        share: `bitscan/unitfr?ywbh=${unitdata.ywbh}&hdxh=${unitdata.hdxh}&fddbrqc=${unitdata.fddbrqc}&dwfzr=${unitdata.dwfzr}`,
         shareType: sessionId,
       });
     },

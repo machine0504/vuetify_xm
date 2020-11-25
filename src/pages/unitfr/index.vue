@@ -84,6 +84,13 @@
             disabled
           ></bit-input>
         </v-col>
+        <v-col cols="12" sm="6" lg="4" v-if="item.dwdbrmc !== null">
+          <bit-input
+            label="单位负责人名称"
+            v-model="item.dwdbrmc"
+            disabled
+          ></bit-input>
+        </v-col>
         <v-col cols="12" sm="6" lg="4">
           <bit-input
             label="管理员姓名"
@@ -174,15 +181,31 @@ export default {
   async created() {
     if (this.$route.query.ywbh) {
       let grinfo = JSON.parse(localStorage.getItem("_userinfo"));
-      if (grinfo.grqch !== this.$route.query.fddbrqc) {
-        this.$confirm("请法定代表人审核", [
-          {
-            text: "知道了",
-            onPress: () => {
-              this.$router.replace("/index");
+      if (this.$route.query.dwfzr) {
+        if (
+          grinfo.grqch !== this.$route.query.fddbrqc &&
+          grinfo.grqch !== this.$route.query.dwfzr
+        ) {
+          this.$confirm("请法定代表人或单位负责人审核", [
+            {
+              text: "知道了",
+              onPress: () => {
+                this.$router.replace("/index");
+              },
             },
-          },
-        ]);
+          ]);
+        }
+      } else {
+        if (grinfo.grqch !== this.$route.query.fddbrqc) {
+          this.$confirm("请法定代表人审核", [
+            {
+              text: "知道了",
+              onPress: () => {
+                this.$router.replace("/index");
+              },
+            },
+          ]);
+        }
       }
       await this.$http
         .post("/organization/queryByYwbh", {
