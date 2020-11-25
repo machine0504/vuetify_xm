@@ -35,6 +35,7 @@
 				paramObj: null,
 				yw_obj: {},
 				wordObj: {},
+        savewordObj: {},
 			}
 		},
 		created() {
@@ -102,6 +103,15 @@
 			save() {
 				this.$refs.form.validate()
 				if (this.valid) {
+          this.savewordObj=this.wordObj
+          //console.log('savewordObj.keyvalue:', this.savewordObj.keyvalue)
+          for(let index in this.savewordObj.keyvalue){
+            if(this.savewordObj.keyvalue[index].value){
+              this.savewordObj.keyvalue[index].value=this.savewordObj.keyvalue[index].value.replace(/</g,"%##").replace(/>/g,"%%#").replace(/"/g,"###")
+            }
+            //console.log(index+":"+this.savewordObj.keyvalue[index].value)
+          }
+
 					if('bg_tx' == this.ywdy){
 						this.$http.post('/wd/changeWd', {
 							ywbh: this.ywbh ? this.ywbh : '',
@@ -110,7 +120,7 @@
 							"wdlb": this.wdlb,
 							"wdmc": this.wdmc,
 							"wdbm": this.wdbm,
-							...this.wordObj,
+							...this.savewordObj,
 						}).then(res => {
 							this.yw_obj = res;
 							this.wordObj = res;
@@ -129,7 +139,7 @@
 						this.$http.post('/wd/addWd', {
 							ywbh: this.ywbh ? this.ywbh : '',
 							ywxh: this.ywxh,
-							...this.wordObj,
+							...this.savewordObj,
 						}).then(res => {
 							this.yw_obj = res;
 							this.wordObj = res;

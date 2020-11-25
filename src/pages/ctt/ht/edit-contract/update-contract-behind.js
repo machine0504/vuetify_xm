@@ -30,7 +30,7 @@ function ywPdfPushTrigger(ywbh, wdbm) {
 let saveContractOnInit = async (wdbm, ywInfo, ywbh) => {
     // console.log(editDom.innerHTML)
     let tmpYwInfo = {
-        htnr: editDom.innerHTML,
+        htnr: editDom.innerHTML.replace(/</g,"%##").replace(/>/g,"%%#").replace(/"/g,"###"),
         inputCfg: ywInfo.inputCfg,
         checkboxCfgInfo: ywInfo.checkboxCfgInfo,
         switchCfgInfo: ywInfo.switchCfgInfo,
