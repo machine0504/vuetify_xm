@@ -603,9 +603,7 @@ export default {
 												color: 'primary',
 												fn: async () => {
 													await this.bitKycFn(async () => {
-														await this.signature(async () => {
-															await this.saveAndConfirm();
-														});
+														await this.saveAndConfirm();
 													});
 												}
 											}
@@ -987,7 +985,7 @@ export default {
 					tip: '确认以上信息如实有效!',
 					btns: [
 						{
-							str: `分享二维码给${this.ydStr}同意`,
+							str: `分享二维码给${this.ydStr}`,
 							color: 'primary',
 							fn: async () => {
 								await this.bitKycFn(async () => {

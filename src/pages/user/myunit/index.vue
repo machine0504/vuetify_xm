@@ -357,7 +357,7 @@ export default {
                     this.adminshow = false;
                     this.usershow=false
                   }
-                  else if(v.roleid==51){
+                  else if(v.roleid==51||v.roleid==52){
                     this.adminshow=true
                     this.memberShow=false;
                     this.usershow=false
@@ -510,8 +510,8 @@ export default {
     //选中成员
     sureMember(i, grxh, roleid, grdwj, grqch) {
       this.grqch = grqch;
-      if (this.grlb === "法定代表人") {
-        if (this.index !== i && grdwj!=='法定代表人') {
+      if (this.grlb === "法定代表人"||this.grlb === "单位负责人") {
+        if (this.index !== i && grdwj!=='法定代表人'&&grdwj!=='单位负责人') {
           this.disabled = false;
           this.index = i;
           this.grxh = grxh;
@@ -560,7 +560,6 @@ export default {
     async detach() {
       if (
         this.dqdwlb.indexOf("有房家庭") !== -1 ||
-        this.dqdwlb.indexOf("有房单位") !== -1 ||
         this.dqdwlb.indexOf("研发人员") !== -1 ||
         this.dqdwlb.indexOf("体验用户") !== -1
       ) {
