@@ -603,9 +603,7 @@ export default {
 												color: 'primary',
 												fn: async () => {
 													await this.bitKycFn(async () => {
-														await this.signature(async () => {
-															await this.saveAndConfirm();
-														});
+														await this.saveAndConfirm();
 													});
 												}
 											}
