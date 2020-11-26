@@ -118,7 +118,16 @@
 							:qlDefaultData="qlDefaultData.jd"
 						></jd-ql>
 					</template>
-
+					<template v-if="sort.module == 'jd_ql' && (sort.qllb == '用益权'||sort.qllb == '限制权')">
+						<jd-ql
+							:title="sort.showName"
+							:editAble="autofill == 'jd_yyq'"
+							:data="modulesData.jd_ql"
+							:grData="modulesData.jd_gr"
+							:config="{ qllb: sort.qllb, ...ywdy.hddy }"
+							:qlDefaultData="qlDefaultData.jd"
+						></jd-ql>
+					</template>
 					<!-- 已登权 -->
 					<template v-if="sort.module == 'yd_ql'">
 						<yd-ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"></yd-ql>
