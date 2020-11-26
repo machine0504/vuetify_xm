@@ -106,7 +106,7 @@
 								取消
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
-							<v-btn v-if="isFQR(item) && item.hdmc == '受理'&&(ywdy.hddy.hdjgx!='串案'||(ywdy.hddy.hdjgx=='串案'&&ywdy.hddy.hdczqllb!='所有权'))" class="ml-1 l0" color="error" @click="revokeFn(item)">
+							<v-btn v-if="isFQR(item) && item.hdmc == '受理'&&item.sjywmc.indexOf('抵(买卖)')==-1" class="ml-1 l0" color="error" @click="revokeFn(item)">
 								撤回
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
