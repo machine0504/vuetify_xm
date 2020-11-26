@@ -526,7 +526,13 @@ export default {
 				}
 			}
 			//期房和现房
-			if(this.ywdy.hddy.llywmc.indexOf('期房') != -1||this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
+			//现房 开发商 直接查以首次登记的 返回房列表
+			if(this.ywdy.hddy.llywmc.indexOf('现房') != -1&&this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
+				//查房
+				this.listType = 'YWBLF';
+				console.log('列表类型期房/现房-开发商:', this.listType);
+				await this.getYscdjFDataFn();
+			}else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1||this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
 				if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1) {
 					//查房
 					this.listType = 'YWBLF';
@@ -689,7 +695,33 @@ export default {
 					});
 			}
 		},
-
+		//开发商获取以首次登记的房列表
+		async getYscdjFDataFn(){
+			if (!this.keyword.zjhm || this.keyword.zjhm == '') {
+				await this.$loading.hide();
+				this.isLoad = false;
+				this.$confirm('证件号码不能为空!', [{ text: '知道了' }]);
+			} else {
+				this.$bit.session.setItem('_keyword', JSON.stringify(this.keyword));
+				await this.$http
+					.post('/businessgrfc/getkfqyxf', { ...this.keyword, ywxh: this.ywxh})
+					.then(async res => {
+						if (res.length > 0) {
+							this.searchedKeyword = JSON.parse(JSON.stringify(this.keyword));
+							this.listData = res;
+							this.listTypeFn(false);
+							this.isLoad = false;
+							await this.$loading.hide();
+						} else {
+							await this.$loading.hide();
+							this.isLoad = false;
+						}
+					})
+					.catch(err => {
+						this.isLoad = false;
+					});
+			}
+		},
 		//搜索
 		async searchFn() {
 			console.log(this.keyword,this.hdjdydm,this.jyywzmzsh)
