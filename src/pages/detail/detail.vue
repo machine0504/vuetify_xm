@@ -1126,7 +1126,7 @@ export default {
 									tip: `确认以上信息如实有效`,
 									btns: [
 										{
-											str: `分享二维码给${ydStr}共有人`,
+											str: `分享二维码给共有人`,
 											color: 'primary',
 											fn: async () => {
 												if(this.roleTypeData.yd_brsfty=='同意'){
@@ -1198,6 +1198,17 @@ export default {
 								tip: `确认以上信息如实有效!`,
 								btns: [
 									{
+										str: `保存`,
+										color: 'primary',
+										fn: async () => {
+											await this.$loading.show();
+											await this.saveFn(async ()=>{
+												await this.$loading.hide();
+												await this.$confirm('保存成功!',[{text:'知道了'}])
+											},true)
+										}
+									},
+									{
 										str: `分享二维码给${ydStr}`,
 										color: 'primary',
 										fn: async () => {
@@ -1216,17 +1227,6 @@ export default {
 												})
 											}
 											
-										}
-									},
-									{
-										str: `保存`,
-										color: 'primary',
-										fn: async () => {
-											await this.$loading.show();
-											await this.saveFn(async ()=>{
-												await this.$loading.hide();
-												await this.$confirm('保存成功!',[{text:'知道了'}])
-											},true)
 										}
 									}
 								]

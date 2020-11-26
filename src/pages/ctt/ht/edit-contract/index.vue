@@ -732,7 +732,7 @@ export default {
             //使用原始html更新dom，防止用户自行修改html
             // this.updateHtmlBeforeSave()
             let tmpYwInfo = {}
-            tmpYwInfo.htnr = this.getEditDom().innerHTML
+            tmpYwInfo.htnr = this.getEditDom().innerHTML.replace(/</g,"%##").replace(/>/g,"%%#").replace(/"/g,"###")
             tmpYwInfo.inputCfg = this.inputCfgInfo
             tmpYwInfo.checkboxCfgInfo = this.checkboxCfgInfo
             tmpYwInfo.switchCfgInfo = this.switchCfgInfo
@@ -797,7 +797,7 @@ export default {
         },
         async saveContractOnInit() {
             let tmpYwInfo = {}
-            tmpYwInfo.htnr = this.getEditDom().innerHTML
+            tmpYwInfo.htnr = this.getEditDom().innerHTML.replace(/</g,"%##").replace(/>/g,"%%#").replace(/"/g,"###")
             tmpYwInfo.inputCfg = this.inputCfgInfo
             tmpYwInfo.wdlb = this.wdlb
             tmpYwInfo.ywbh = this.ywbh

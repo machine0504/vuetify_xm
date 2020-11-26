@@ -1128,7 +1128,7 @@ export default {
                 //过滤多余标签对
                 innerHtml = this.cleanUpHtml(innerHtml)
                 // console.log('update', innerHtml)
-
+                innerHtml=innerHtml.replace(/</g,"%##").replace(/>/g,"%%#").replace(/"/g,"###")
                 let keyValueList = []
                 //添加html
                 keyValueList.push({...this.contentKeyValueObj, value: innerHtml})
