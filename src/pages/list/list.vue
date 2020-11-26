@@ -671,7 +671,7 @@ export default {
 			} else {
 				this.$bit.session.setItem('_keyword', JSON.stringify(this.keyword));
 				await this.$http
-					.post('/businesswqba/getwqbalist', { ...this.keyword, ywxh: this.ywxh })
+					.post('/businesswqba/getwqbalist', { ...this.keyword, ywxh: this.ywxh ,jyywzmzsh:this.jyywzmzsh})
 					.then(async res => {
 						if (res.length > 0) {
 							this.searchedKeyword = JSON.parse(JSON.stringify(this.keyword));
@@ -776,7 +776,7 @@ export default {
 						if((this.ywdy.hddy.llywmc.indexOf('期房') != -1||this.ywdy.hddy.llywmc.indexOf('现房') != -1)&&this.keyword.type=='hascontract'){
 							this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:this.hdjdydm,jyywzmzsh:this.jyywzmzsh,hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
 						}else{
-							this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
+							this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',jyywzmzsh:this.jyywzmzsh,hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
 						}
 					});
 				} else {
@@ -931,7 +931,9 @@ export default {
 				await this.$loading.show();
 				await this.$api.ywRevoke({ ywbh: item.ywbh, ywmcxh: item.ywmcxh }).then(async res => {
 					await this.$loading.hide();
-					await this.init();
+					await this.$confirm('撤回成功!',[{text:'知道了',onPress:async()=>{
+						await this.init();
+					}}])
 				});
 			}}]);
 		},
