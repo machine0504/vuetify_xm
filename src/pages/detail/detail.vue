@@ -1267,25 +1267,27 @@ export default {
 				
 			}
 			
-			//已网签现房
+			//已网签现房 //创建人
 			if(this.ywdy.hddy.llywmc.indexOf('期房') != -1||this.ywdy.hddy.llywmc.indexOf('现房') != -1){
 				if(this.roleTypeData.isJd == '是'&&this.roleTypeData.hasJd=='是'&&this.roleTypeData.hasYd=='是'){
-					this.btnType = {
-						tip: `确认以上信息如实有效!`,
-						btns: [
-							{
-								str: `提交管理部门受理`,
-								color: 'primary',
-								fn: async () => {
-									await this.signature(async () => {
-										await this.saveFn(async () => {
-											await this.submitFn(true);
+					if(this.modulesData.hd.cjrdwxh==this.grInfo.dwinfo.dwxh&&this.modulesData.hd.cjrxh==this.grInfo.grxh){
+						this.btnType = {
+							tip: `确认以上信息如实有效!`,
+							btns: [
+								{
+									str: `提交管理部门受理`,
+									color: 'primary',
+									fn: async () => {
+										await this.signature(async () => {
+											await this.saveFn(async () => {
+												await this.submitFn(true);
+											});
 										});
-									});
+									}
 								}
-							}
-						]
-					};
+							]
+						};
+					}
 				}
 			}
 			
