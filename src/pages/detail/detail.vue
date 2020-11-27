@@ -1267,9 +1267,10 @@ export default {
 				
 			}
 			
-			//已网签现房 //创建人
+			//现房 //创建人
 			if(this.ywdy.hddy.llywmc.indexOf('期房') != -1||this.ywdy.hddy.llywmc.indexOf('现房') != -1){
 				if(this.roleTypeData.isJd == '是'&&this.roleTypeData.hasJd=='是'&&this.roleTypeData.hasYd=='是'){
+					//已网签 是买方发起  未网签 开发商发起
 					if(this.modulesData.hd.cjrdwxh==this.grInfo.dwinfo.dwxh&&this.modulesData.hd.cjrxh==this.grInfo.grxh){
 						this.btnType = {
 							tip: `确认以上信息如实有效!`,
