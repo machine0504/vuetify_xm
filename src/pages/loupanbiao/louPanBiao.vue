@@ -7,21 +7,21 @@
       </v-row>
       <v-row align="center" justify="center" cols="4">
           <div class="pa-1" style="display:inline-block;padding:0;">有抵押</div>
-          <v-card style="display:inline-block;background-color: #FFD700;width:54px;height:26px;"></v-card>
+          <v-card style="display:inline-block;background-color: #FFE67B;width:54px;height:26px;"></v-card>
       </v-row>
       <v-row align="center" justify="center" cols="4">
           <div class="pa-1" style="display:inline-block;padding:0;">有限制</div>
-          <v-card style="display:inline-block;background-color: #e17f50;width:54px;height:26px;"></v-card>
+          <v-card style="display:inline-block;background-color: #FE9680;width:54px;height:26px;"></v-card>
       </v-row>
     </v-row>
     <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
       <v-row align="center" justify="center" cols="4">
           <div class="pa-1" style="display:inline-block;padding:0;">所有权</div>
-          <v-card style="display:inline-block;background-color: #66CDAA;width:54px;height:26px;"></v-card>
+          <v-card style="display:inline-block;background-color: #ABF1CA;width:54px;height:26px;"></v-card>
       </v-row>
       <v-row align="center" justify="center" cols="4">
           <div class="pa-1" style="display:inline-block;padding:0;">无权利</div>
-          <v-card style="display:inline-block;border: dashed 1px #66CDAA;width:54px;height:26px;"></v-card>
+          <v-card style="display:inline-block;border: dashed 1px #ABF1CA;width:54px;height:26px;"></v-card>
       </v-row>
       <v-row align="center" justify="center" cols="4">
           <div class="pa-1" style="display:inline-block;padding:0;width:50px;"></div>
@@ -98,7 +98,7 @@
                       <v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="chooseWu()">
                         <span class="spanZi">{{items2.fh}}</span>
                       </v-card>
-                      <v-card color="#66CDAA" class="classCard" v-if="items2.choose && ((items2.syq == 'true'))" justify="center"  align="center" @click="chooseFangHao2(items2,index1,index2)">
+                      <v-card color="#ABF1CA" class="classCard" v-if="items2.choose && ((items2.syq == 'true'))" justify="center"  align="center" @click="chooseFangHao2(items2,index1,index2)">
                         <span class="spanZi">{{items2.fh}}</span>
                         <span v-if="items2.syq != 'true'" class="spanZuoShang"></span>
                         <span v-if="items2.xzq != 'true'" class="spanZuoXia"></span>
@@ -550,7 +550,8 @@ export default {
 .classCardWu{
   width: 100px;
   height: 26px;
-  border: dashed 1px #66CDAA;
+  background-color: #EAE9E8!important;
+  border: dashed 1px #ABF1CA;
 }
 .classCardWu2{
   width: 100px;
@@ -572,7 +573,7 @@ export default {
   bottom: 50%;
   left: 0;
   right: 50%;
-  background-color: #66CDAA!important;
+  background-color: #ABF1CA!important;
   z-index: 1;
   /* opacity:0.8; */
 }
@@ -582,7 +583,7 @@ export default {
   bottom: 0;
   left: 0;
   right: 50%;
-  background-color: #e17f50!important;
+  background-color: #FE9680!important;
   z-index: 1;
   /* opacity:0.8; */
 }
@@ -592,7 +593,7 @@ export default {
   bottom: 50%;
   left: 50%;
   right: 0;
-  background-color: #FFD700!important;
+  background-color: #FFE67B!important;
   z-index: 1;
   /* opacity:0.8; */
 }
@@ -602,7 +603,7 @@ export default {
   bottom: 0%;
   left: 50%;
   right: 0;
-  background-color: #4169E1!important;
+  background-color: #7BB3F7!important;
   z-index: 1;
   /* opacity:0.8; */
 }
