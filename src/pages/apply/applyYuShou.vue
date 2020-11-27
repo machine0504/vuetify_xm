@@ -191,14 +191,14 @@
 														<div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
 															<v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
 															</v-card>
-															<v-card color="#66CDAA" class="classCard" v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center" @click="chooseWu()">
+															<v-card color="#ABF1CA" class="classCard" v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center" @click="chooseWu()">
 																<span class="spanZi">{{items2.fh}}</span>
 															</v-card>
 															<v-card class="classCardWu" style="position: relative;" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="chooseFangHao2(i,items2.hdjdydm,index1,index2)">
 																<span v-if="items2.nsdj == null" class="spanZi">{{items2.fh}}</span>
 																<span v-if="items2.nsdj != null"  class="spanZi" style="position: absolute;top: 3%;font-size: 14px;line-height: 14px;">{{items2.fh}}</span>
 																<span v-if="items2.nsdj != null" class="spanZi_jg" style="position: absolute;bottom: 2%;color: #FE9501;font-size: 10px;line-height: 14px;">{{items2.nsdj}}元/㎡</span>
-																<span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark color="#66CDAA">mdi-checkbox-marked-circle</v-icon></span>
+																<span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark color="#ABF1CA">mdi-checkbox-marked-circle</v-icon></span>
 															</v-card>
 														</div>
 													</v-col>
@@ -1226,7 +1226,8 @@ export default {
 		.classCardWu{
 		  width: 100px;
 		  height: 26px;
-		  border: dashed 1px #66CDAA;
+		  background-color: #EAE9E8!important;
+		  border: dashed 1px #ABF1CA;
 		}
 		.classCardWu2{
 		  width: 100px;
