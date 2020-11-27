@@ -79,6 +79,9 @@ const getXSYWBH = async (data) => http.post('/v2/business/getXSYWBH',data,{bitlo
 //获取联系信息
 const getLxxx = async (data) => http.post('/v2/business/getLxxx',data,{bitload:false,errorHandle:false});
 
+//获取家庭成员信息
+const getAllFamilyMenbers = async (data) => http.post('/organization/management/getAllFamilyMenbers',data,{bitload:false});
+
 export default {
 	getGrInfo,
 	getLpbZh1,
@@ -105,5 +108,6 @@ export default {
 	getZjjgjgList,
 	getSSYWBH,
 	getXSYWBH,
-	getLxxx
+	getLxxx,
+	getAllFamilyMenbers
 }

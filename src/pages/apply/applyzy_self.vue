@@ -207,10 +207,10 @@
 			<template v-if="btnType.btns.length > 0 && isFQR == '是'">
 				<div class="btn-div">
 					<v-row justify="center">
-						<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+						<v-col class="px-0 pt-1" cols="10" sm="7" md="6" lg="4">
 							<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
-							<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;min-width: 90px;">
-								<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" dark :color="btn.color ? btn.color : '#FF9652'" @click="btn.fn">
+							<div class="mt-1" style="display: flex;justify-content: center;align-items: center;width: 100%;min-width: 100px;">
+								<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="bit-button px-2 mx-1" x-large min-width="100" dark :color="btn.color ? btn.color : '#FF9652'" @click="btn.fn">
 									{{ btn.str }}
 								</v-btn>
 							</div>
@@ -219,6 +219,8 @@
 				</div>
 			</template>
 		</div>
+		<!-- 家庭成员 弹框 -->
+		<family-members :dialogFamilyMembers="dialogFamilyMembers" @cancel="dialogFamilyMembersCancelFn" @ok="dialogFamilyMembersOkFn"></family-members>
 	</div>
 </template>
 
@@ -240,6 +242,7 @@ import gh from '@/components/modules/gh.vue';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import ems from '@/components/modules/ems.vue';
+import familyMembers from '@/components/familyMembers/familyMembers.vue';
 
 export default {
 	components: {
@@ -250,7 +253,8 @@ export default {
 		gh,
 		htwh,
 		htyl,
-		ems
+		ems,
+		familyMembers
 	},
 	data() {
 		return {
@@ -307,7 +311,8 @@ export default {
 			skfOpts: [],
 			skfData: {},
 			isFQR: null, //案列的发起人
-			groupData: []
+			groupData: [],
+			dialogFamilyMembers:false
 		};
 	},
 	async activated() {
@@ -513,7 +518,11 @@ export default {
 				await this.getBzjgList(async () => {
 					await this.getYwdyFn(async () => {
 						await this.getPageConfigFn(async () => {
-							await this.getHouseDetail();
+							if(this.ywdy.hddy.llywmc.indexOf('现房') != -1&&this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
+								await this.getHouseDetail2();
+							}else{
+								await this.getHouseDetail();
+							}
 						});
 					});
 				});
@@ -669,9 +678,7 @@ export default {
 					hxh: this.hxh
 				}
 			};
-			await this.$api
-				.getHouseDetail(data)
-				.then(async res => {
+			await this.$api.getHouseDetail(data).then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
 					this.modulesData.ywxh = this.ywxh;
 					this.modulesData.ywbh = this.ywbh;
@@ -763,7 +770,131 @@ export default {
 
 														//非限制权 还没写
 														//。。。。
-
+														this.isLoad = false;
+														await this.$loading.hide();
+														if (callback) {
+															callback();
+														}
+													}
+												});
+											});
+										})
+										.catch(async err => {
+											await this.$loading.hide();
+										});
+								});
+							})
+							.catch(async err => {
+								await this.$loading.hide();
+							});
+					});
+				})
+				.catch(async err => {
+					await this.$loading.hide();
+				});
+		},
+		//获取房屋信息  开发商 以首次登记
+		async getHouseDetail2(callback){
+			let data = {
+				...this.$route.query,
+				...{
+					ywxh: this.ywxh,
+					hdjdydm: this.hdjdydm,
+					hxh: this.hxh
+				}
+			};
+			await this.$http.post('/businessgrfc/kfqyxfDetail', data, { bitload: false }).then(async res => {
+					this.modulesData = await this.$bit.modulesData(res);
+					this.modulesData.ywxh = this.ywxh;
+					this.modulesData.ywbh = this.ywbh;
+					this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+			
+					await this.getLxxxFn(async () => {
+						//添加代理人
+						await this.addAgentFn('yd');
+			
+						//获取房屋信息之后先保存一次即先生成业务编号
+						await this.$api
+							.saveData(this.modulesData)
+							.then(async res1 => {
+								this.ywbh = res1;
+								await this.getRightHolderConfirmData(async () => {
+									//20200928 新需求：要新增发起人的判断
+									//根据业务编号获取业务详情并判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
+									await this.$api
+										.queryDetailData({ ywbh: this.ywbh })
+										.then(async detailData => {
+											if (this.ywdy.hddy.hdczqllb == '限制权') {
+												//限制权发起业务的权限是法院、住建/房管、资规
+												if (this.grInfo.dwinfo && (this.grInfo.dwlb == '法院' || this.grInfo.dwlb == '住建/房管' || this.grInfo.dwlb == '资规')) {
+													this.isFQR = '是';
+												}
+											} else {
+												if (detailData.xgr && detailData.xgr.yd_xgr) {
+													if (detailData.xgr.yd_xgr.grqch == this.grInfo.grqch && detailData.xgr.yd_xgr.zjhm == this.grInfo.zjhm) {
+														this.isFQR = '是';
+													}
+												}
+											}
+											//获取合同
+											await this.queryhtpageFn(async () => {
+												await this.getZjlbFn(async () => {
+													//判断房屋是否存在
+													if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
+														await this.$loading.hide();
+														await this.$confirm('无房屋信息!', [
+															{
+																text: '知道了',
+																onPress: () => {
+																	this.$bit.router.back();
+																}
+															}
+														]);
+														return false;
+													}
+													// //测试多房 ZDDJDYDM20201015181F00010003 1015路1015小区1幢1层1单元103室
+													// this.modulesData.yd_f.zhlist[1] = JSON.parse(JSON.stringify(this.modulesData.yd_f.zhlist[0]));
+													// this.modulesData.yd_f.zhlist[1].hlist[0].hdjdydm = 'ZDDJDYDM20201015181F00010004';
+													// this.modulesData.yd_f.zhlist[1].hlist[0].zl = '1015路1015小区1幢1层1单元104室';
+													//收款方选项
+													this.modulesData.yd_gr.forEach(val => {
+														if (val.grlb == '出让方' || val.grlb == '抵押人' || val.grlb == '出租方' || val.grlb == '被限制方') {
+															this.skfOpts.push(val);
+														}
+													});
+													//非限制权 已登修改人 作为发起人  限制权 发起人法院、住建/房管、资规
+													if (this.ywdy.hddy.hdczqllb == '限制权') {
+														//限制权
+														alert('此功能还在开发中...');
+														//如果是单位添加代理人
+														// await this.addAgentFn('jd');
+														// this.isLoad = false;
+														// await this.$loading.hide();
+														// if(callback){callback()}
+													} else {
+														//初始化EMS 默认值为空
+														let yd_kdxx_exist = false;
+														let jd_kdxx_exist = false;
+														this.modulesData.kdxx.forEach(val => {
+															if (val.kdxx.lb == '已登快递信息') {
+																yd_kdxx_exist = true;
+															}
+														});
+														if (!yd_kdxx_exist) {
+															this.modulesData.kdxx.push({
+																grqch: '',
+																yzbm: '',
+																yddhhm: '',
+																lxs: '',
+																lxshi: '',
+																lxqx: '',
+																lxxxdz: '',
+																lb: '已登快递信息'
+															});
+														}
+			
+														//非限制权 还没写
+														//。。。。
 														this.isLoad = false;
 														await this.$loading.hide();
 														if (callback) {
@@ -1004,63 +1135,124 @@ export default {
 			grlb = this.returnGRLBFn();
 			//已登只有一个人
 			if (yd_gr_arr.length == 1) {
-				this.btnType = {
-					// tip: '确认以上信息如实有效!',
-					tip: '',
-					btns: [
-						{
-							str: `分享二维码给${this.jdStr}`,
-							color: '#FF9652',
-							fn: async () => {
-								await this.bitKycFn(async () => {
-									await this.signature(async () => {
-										await this.saveFn(async () => {
-											await this.ywConfirm(
-												async () => {
-													await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
-												},
-												{
-													sfyd,
-													qllb,
-													grlb
-												}
-											);
+				if(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+					this.btnType = {
+						tip: ``,
+						btns: [
+							{
+								str: `分享二维码给${this.jdStr}`,
+								color: '#FF9652',
+								fn: async () => {
+									await this.bitKycFn(async () => {
+										await this.signature(async () => {
+											await this.saveFn(async () => {
+												await this.ywConfirm(
+													async () => {
+														await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
+													},
+													{
+														sfyd,
+														qllb,
+														grlb
+													}
+												);
+											});
 										});
 									});
-								});
+								}
 							}
-						}
-					]
-				};
+						]
+					};
+				}else{
+					this.btnType = {
+						tip: ``,
+						btns: [
+							{
+								str: `分享二维码给${this.jdStr}`,
+								color: '#FF9652',
+								fn: async () => {
+									await this.bitKycFn(async () => {
+										await this.signature(async () => {
+											await this.saveFn(async () => {
+												await this.ywConfirm(
+													async () => {
+														await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
+													},
+													{
+														sfyd,
+														qllb,
+														grlb
+													}
+												);
+											});
+										});
+									});
+								}
+							}
+						]
+					};
+				}
+				
 			} else if (yd_gr_arr.length > 1) {
-				this.btnType = {
-					// tip: '确认以上信息如实有效!',
-					tip: '',
-					btns: [
-						{
-							str: `分享二维码给其他${this.ydStr}同意`,
-							color: '#FF9652',
-							fn: async () => {
-								await this.bitKycFn(async () => {
-									await this.signature(async () => {
-										await this.saveFn(async () => {
-											await this.ywConfirm(
-												async () => {
-													await this.shareFn(this.ydStr, '/validatecode', 'autofill=' + ydQl);
-												},
-												{
-													sfyd,
-													qllb,
-													grlb
-												}
-											);
+				if(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+					this.btnType = {
+						tip: ``,
+						btns: [
+							
+							{
+								str: `分享二维码给共有人`,
+								color: '#FF9652',
+								fn: async () => {
+									await this.bitKycFn(async () => {
+										await this.signature(async () => {
+											await this.saveFn(async () => {
+												await this.ywConfirm(
+													async () => {
+														await this.shareFn(this.ydStr+'共有人', '/validatecode', 'autofill=' + ydQl);
+													},
+													{
+														sfyd,
+														qllb,
+														grlb
+													}
+												);
+											});
 										});
 									});
-								});
+								}
 							}
-						}
-					]
-				};
+						]
+					};
+				}else{
+					this.btnType = {
+						tip: ``,
+						btns: [
+							{
+								str: `分享二维码给转入方`,
+								color: '#FF9652',
+								fn: async () => {
+									await this.bitKycFn(async () => {
+										await this.signature(async () => {
+											await this.saveFn(async () => {
+												await this.ywConfirm(
+													async () => {
+														await this.shareFn(this.ydStr, '/validatecode', 'autofill=' + ydQl);
+													},
+													{
+														sfyd,
+														qllb,
+														grlb
+													}
+												);
+											});
+										});
+									});
+								}
+							}
+						]
+					};
+				}
+				
 			}
 			console.log('按钮,', JSON.stringify(this.btnType));
 			if (callback) {
@@ -1320,6 +1512,26 @@ export default {
 					this.btnTypeFn()
 				},e)
 			}
+		},
+		//添加家庭成员取消
+		dialogFamilyMembersCancelFn(){
+			this.dialogFamilyMembers = false;
+		},
+		//添加家庭成员保存
+		dialogFamilyMembersOkFn(){
+			this.dialogFamilyMembers = false;
+		},
+		//获取家庭成员列表
+		async getAllFamilyMenbersFn(callback){
+			await this.$api.getAllFamilyMenbers({
+				persons:[{
+				grqch:'罗兴龙',
+				zjlb:'居民身份证',
+				zjhm:'340711198402100058'
+			}]
+			}).then(res=>{
+				console.log('获取的家庭成员信息:',res)
+			})
 		}
 	}
 };
@@ -1329,15 +1541,15 @@ export default {
 .page-apply-self {
 	margin-top: 50px;
 	font-size: 14px;
+	padding-bottom: 100px;
 	.classbts {
 		position: fixed;
 		margin-left: auto;
 		margin-right: auto;
 		width: 100%;
 		bottom: 0px;
-	}
-	.modules-div {
-		padding-bottom: 50px;
+		background-color: #fff;
+		border-top: 1px solid #f6f6f6;
 	}
 	.modules-content {
 		margin: 8px auto;
