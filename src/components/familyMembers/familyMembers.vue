@@ -1,36 +1,16 @@
 <template>
-	<v-row justify="center">
-	<v-dialog v-model="dialogFamilyMembers" persistent max-width="90%">
-		<v-card>
-			<v-card-title class="grey lighten-2 px-5 py-4"><span style="font-size: 1.2rem;line-height: 1.25rem;">添加家庭成员</span></v-card-title>
-			<v-card-text  style="height: 300px;">
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
-				<div>1</div>
+	<v-dialog content-class="bit-jtcy-dialog" v-model="dialogFamilyMembers" persistent max-width="90%" min-height="70%">
+		<v-card style="height: 100%;">
+			<v-card-title class="grey lighten-2 px-5 py-3"><span style="font-size: 1.2rem;line-height: 1.25rem;">添加家庭成员</span></v-card-title>
+			<v-card-text>
+				<div class="members-div">
+					<div class="member-title">
+						<span>罗永兴的家庭</span>
+					</div>
+					<!-- 家庭成员 配偶 -->
+					
+					<!-- 家庭成员 未成年子女 -->
+				</div>
 			</v-card-text>
 			<v-divider></v-divider>
 			<v-card-actions class="pa-1">
@@ -41,7 +21,6 @@
 			</v-card-actions>
 		</v-card>
 	</v-dialog>
-	</v-row>
 </template>
 <script>
 export default {
