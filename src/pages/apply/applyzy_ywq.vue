@@ -103,7 +103,7 @@
 				<v-form ref="form14" lazy-validation>
 					<div class="modules-div">
 						<template>
-							<ems :data="modulesData.kdxx" :isYd="'是'"></ems>
+							<ems :data="modulesData.kdxx" :isJd="'是'"></ems>
 							<span :class="inputGroup('EMS', 14)"></span>
 						</template>
 					</div>
@@ -668,7 +668,26 @@ export default {
 					this.modulesData.ywxh = this.ywxh;
 					this.modulesData.ywbh = this.ywbh;
 					this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-
+					//初始化EMS 默认值为空
+					let yd_kdxx_exist = false;
+					let jd_kdxx_exist = false;
+					this.modulesData.kdxx.forEach(val => {
+						if (val.kdxx.lb == '将登快递信息') {
+							yd_kdxx_exist = true;
+						}
+					});
+					if (!yd_kdxx_exist) {
+						this.modulesData.kdxx.push({
+							grqch: '',
+							yzbm: '',
+							yddhhm: '',
+							lxs: '',
+							lxshi: '',
+							lxqx: '',
+							lxxxdz: '',
+							lb: '将登快递信息'
+						});
+					}
 					await this.getLxxxFn(async () => {
 						//添加代理人
 						await this.addAgentFn('yd');
