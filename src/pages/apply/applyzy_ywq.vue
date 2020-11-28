@@ -1263,10 +1263,28 @@ export default {
 		//业务细类change
 		async ywxlChangeFn(e) {
 			if (!this.isLoad) {
-				this.groupData = [];
-				await this.getPageConfigFn(async () => {
-					this.btnTypeFn();
-				}, e);
+				if(this.ywbh){
+					//切换业务细类后重新保存并获取证件列表
+					await this.$api.saveData(this.modulesData).then(async res1=>{
+						this.ywbh = res1;
+						//获取合同
+						await this.getZjlbFn(async()=>{
+							await this.getPageConfigFn(async () => {
+								this.btnTypeFn(async ()=>{
+									this.isLoad = false;
+									this.$loading.hide();
+								});	
+							}, e);
+						})
+					}).catch(async err => {
+						await this.$loading.hide();
+					});
+				}else{
+					await this.getPageConfigFn(async () => {
+						this.btnTypeFn();
+					}, e);
+				}
+				
 			}
 		}
 	}
