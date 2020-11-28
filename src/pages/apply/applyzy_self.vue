@@ -1137,7 +1137,8 @@ export default {
 			if (yd_gr_arr.length == 1) {
 				if(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 					this.btnType = {
-						tip: ``,
+						// tip: `请先添加家庭成员，再分享给${this.jdStr}`,
+						tip:'',
 						btns: [
 							{
 								str: `分享二维码给${this.jdStr}`,
@@ -1196,9 +1197,18 @@ export default {
 			} else if (yd_gr_arr.length > 1) {
 				if(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 					this.btnType = {
-						tip: ``,
+						//tip: `请先添加家庭成员，再分享给共有人`,
+						tip:'',
 						btns: [
-							
+							// {
+							// 	str: `添加家庭成员`,
+							// 	color: '#FF9652',
+							// 	fn: async () => {
+							// 		await this.getAllFamilyMenbersFn();
+							// 		this.dialogFamilyMembers = true;
+							// 		console.log(this.dialogFamilyMembers)
+							// 	}
+							// },
 							{
 								str: `分享二维码给共有人`,
 								color: '#FF9652',

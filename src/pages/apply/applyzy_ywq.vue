@@ -45,7 +45,7 @@
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-input uppercase auto-grow label="成交价格" v-model="modulesData.jd_ql.syq[0].cjjg" suffix="元"></bit-input>
 															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('马鞍山')==-1">
 																<bit-input
 																	auto-grow
 																	label="不动产单元号"
@@ -244,6 +244,7 @@ export default {
 	},
 	data() {
 		return {
+			versionType:window.baseConfig.versionType,
 			ifChangeDanyuan: true,
 			startPos: {
 				x: null,
@@ -673,7 +674,29 @@ export default {
 						await this.addAgentFn('yd');
 						this.isGetDataFromZJ = true;
 						if(this.modulesData.yd_gr.length>0){
-							if (this.hdjdydm && this.hdjdydm.length == 28) {
+							if(this.versionType.indexOf('马鞍山')!=-1){
+								this.isGetDataFromBDC = true;
+								//获取房屋信息之后先保存一次即先生成业务编号
+								await this.$api.saveData(this.modulesData).then(async res1=>{
+									this.ywbh = res1;
+									//获取合同
+									await this.queryhtpageFn(async()=>{
+										await this.getZjlbFn(async()=>{
+											await this.btnTypeFn(async () => {
+												//重新生成tab
+												this.groupData = [];
+												this.isLoad = true;
+												setTimeout(async ()=>{
+													this.isLoad = false;
+													await this.$loading.hide();
+												},0)
+											});
+										})
+									})
+								}).catch(async err => {
+									await this.$loading.hide();
+								});
+							}else if (this.hdjdydm && this.hdjdydm.length == 28) {
 								this.getHouseDetail1();
 							}else{
 								this.isLoad = false;
