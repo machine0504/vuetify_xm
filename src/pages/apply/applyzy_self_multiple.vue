@@ -28,11 +28,12 @@
 										<!-- <div class="bit-title"><bit-title :title="sort.showName"></bit-title></div> -->
 										<div class="modules-content">
 											<div outlined>
-												<v-card-text class="pa-2 pb-3">
+												<v-card-text class="pa-2 pb-3 pt-1">
 													<v-row class="pa-0 ma-0">
-														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类名称" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" @change="ywxlChangeFn" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+															<bit-select label="业务细类名称" v-model="modulesData.hd.ywxlxh" @change="ywxlChangeFn" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 														</v-col>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -92,6 +93,9 @@
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
 															</v-col>
+														</template>
+														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="申请日期" v-model="modulesData.hd.cjsj"></bit-input></v-col>
 														</template>
 													</v-row>
 												</v-card-text>
@@ -675,6 +679,9 @@ export default {
 											await this.$api
 												.queryDetailData({ ywbh: this.ywbh })
 												.then(async detailData => {
+													indexModulesData.ywxh = this.ywxh;
+													indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+													indexModulesData.sfcjdyyw = val.sfcjdyyw;
 													if (this.ywdy.hddy.hdczqllb == '限制权') {
 														//限制权发起业务的权限是法院、住建/房管、资规
 														if (this.grInfo.dwinfo && (this.grInfo.dwlb == '法院' || this.grInfo.dwlb == '住建/房管' || this.grInfo.dwlb == '资规')) {

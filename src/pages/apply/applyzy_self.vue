@@ -8,7 +8,7 @@
 			<span class="tool_none" title="下一步" v-else></span>
 		</div> -->
 
-		<div class="step px-3" v-if="groupData.length>0">
+		<div class="step px-3" v-if="groupData.length > 0">
 			<div v-for="(item, index) in groupData" :key="index" style="display: inline-block!important;">
 				<div @click="Step = item.key" :class="item.key == Step ? 'tool_step_click' : 'tool_step'">{{ index + 1 }}.{{ item.name }}</div>
 			</div>
@@ -28,11 +28,21 @@
 										<!-- <div class="bit-title"><bit-title :title="sort.showName"></bit-title></div> -->
 										<div class="modules-content">
 											<div outlined>
-												<v-card-text class="pa-2 pb-3">
+												<v-card-text class="pa-2 pb-3 pt-1">
 													<v-row class="pa-0 ma-0">
-														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" @change="ywxlChangeFn" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+															<bit-input disabled auto-grow label="业务大类名称" v-model="ywdy.ywdy.hdmc"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-select
+																label="业务细类名称"
+																v-model="modulesData.hd.ywxlxh"
+																@change="ywxlChangeFn"
+																:items="ywdy.ywxl"
+																itemText="hdmc"
+																itemValue="ywdyxh"
+															></bit-select>
 														</v-col>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -93,6 +103,11 @@
 																<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
 															</v-col>
 														</template>
+														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																<bit-input disabled auto-grow date label="申请日期" v-model="modulesData.hd.cjsj"></bit-input>
+															</v-col>
+														</template>
 													</v-row>
 												</v-card-text>
 											</div>
@@ -105,7 +120,7 @@
 				</v-form>
 			</div>
 			<!-- 合同维护 -->
-			<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="index">
+			<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="'index_8' + index">
 				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
 					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
 				</div>
@@ -114,7 +129,7 @@
 				</div>
 			</div>
 			<!-- 合同预览 -->
-			<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="index">
+			<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="'index_15' + index">
 				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
 					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
 				</div>
@@ -134,7 +149,7 @@
 					</div>
 				</v-form>
 			</div>
-			
+
 			<div class="pa-2" v-show="Step == 14">
 				<v-form ref="form14" lazy-validation>
 					<div class="modules-div">
@@ -188,19 +203,40 @@
 				</v-form>
 			</div>
 
-			<div class="pa-2" v-show="Step == 3">
-				<v-form ref="form3" lazy-validation>
-					<!-- 模块 转移 注释将登-->
-					<template v-if="pageConfig && pageConfig.sort.length > 0">
-						<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
-							<!-- 已登权 -->
-							<template v-if="sort.module == 'yd_ql'">
-								<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"><span :class="inputGroup(yd_ql_name, 3)"></span></yd-ql>
+			<template v-if="ywdy.hddy.hdczqllb == '抵押权'">
+				<template v-if="modulesData.yd_ql.dyq.length > 0 && $bit.isSCDYFn(modulesData) == '否'">
+					<div class="pa-2" v-show="Step == 3">
+						<v-form ref="form3" lazy-validation>
+							<!-- 模块 转移 注释将登-->
+							<template v-if="pageConfig && pageConfig.sort.length > 0">
+								<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
+									<!-- 已登权 -->
+									<template v-if="sort.module == 'yd_ql'">
+										<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }">
+											<span :class="inputGroup(yd_ql_name, 3)"></span>
+										</yd-ql>
+									</template>
+								</div>
 							</template>
-						</div>
-					</template>
-				</v-form>
-			</div>
+						</v-form>
+					</div>
+				</template>
+			</template>
+			<template v-else>
+				<div class="pa-2" v-show="Step == 3">
+					<v-form ref="form3" lazy-validation>
+						<!-- 模块 转移 注释将登-->
+						<template v-if="pageConfig && pageConfig.sort.length > 0">
+							<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
+								<!-- 已登权 -->
+								<template v-if="sort.module == 'yd_ql'">
+									<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"><span :class="inputGroup(yd_ql_name, 3)"></span></yd-ql>
+								</template>
+							</div>
+						</template>
+					</v-form>
+				</div>
+			</template>
 		</v-touch>
 		<!-- 按钮 -->
 		<div class="classbts">
@@ -210,7 +246,16 @@
 						<v-col class="px-0 pt-1" cols="10" sm="7" md="6" lg="4">
 							<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
 							<div class="mt-1" style="display: flex;justify-content: center;align-items: center;width: 100%;min-width: 100px;">
-								<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="bit-button px-2 mx-1" x-large min-width="100" dark :color="btn.color ? btn.color : '#FF9652'" @click="btn.fn">
+								<v-btn
+									v-for="(btn, index) in btnType.btns"
+									:key="'index_btn' + index"
+									class="bit-button px-2 mx-1"
+									x-large
+									min-width="100"
+									dark
+									:color="btn.color ? btn.color : '#FF9652'"
+									@click="btn.fn"
+								>
 									{{ btn.str }}
 								</v-btn>
 							</div>
@@ -312,7 +357,7 @@ export default {
 			skfData: {},
 			isFQR: null, //案列的发起人
 			groupData: [],
-			dialogFamilyMembers:false
+			dialogFamilyMembers: false
 		};
 	},
 	async activated() {
@@ -518,9 +563,9 @@ export default {
 				await this.getBzjgList(async () => {
 					await this.getYwdyFn(async () => {
 						await this.getPageConfigFn(async () => {
-							if(this.ywdy.hddy.llywmc.indexOf('现房') != -1&&this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
+							if (this.ywdy.hddy.llywmc.indexOf('现房') != -1 && this.grInfo.dwinfo.dwlb.indexOf('开发企业') != -1) {
 								await this.getHouseDetail2();
-							}else{
+							} else {
 								await this.getHouseDetail();
 							}
 						});
@@ -678,7 +723,9 @@ export default {
 					hxh: this.hxh
 				}
 			};
-			await this.$api.getHouseDetail(data).then(async res => {
+			await this.$api
+				.getHouseDetail(data)
+				.then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
 					this.modulesData.ywxh = this.ywxh;
 					this.modulesData.ywbh = this.ywbh;
@@ -699,6 +746,10 @@ export default {
 									await this.$api
 										.queryDetailData({ ywbh: this.ywbh })
 										.then(async detailData => {
+											this.modulesData = await this.$bit.modulesData(detailData);
+											this.modulesData.ywxh = this.ywxh;
+											this.modulesData.ywbh = this.ywbh;
+											this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 											if (this.ywdy.hddy.hdczqllb == '限制权') {
 												//限制权发起业务的权限是法院、住建/房管、资规
 												if (this.grInfo.dwinfo && (this.grInfo.dwlb == '法院' || this.grInfo.dwlb == '住建/房管' || this.grInfo.dwlb == '资规')) {
@@ -794,7 +845,7 @@ export default {
 				});
 		},
 		//获取房屋信息  开发商 以首次登记
-		async getHouseDetail2(callback){
+		async getHouseDetail2(callback) {
 			let data = {
 				...this.$route.query,
 				...{
@@ -803,16 +854,18 @@ export default {
 					hxh: this.hxh
 				}
 			};
-			await this.$http.post('/businessgrfc/kfqyxfDetail', data, { bitload: false }).then(async res => {
+			await this.$http
+				.post('/businessgrfc/kfqyxfDetail', data, { bitload: false })
+				.then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
 					this.modulesData.ywxh = this.ywxh;
 					this.modulesData.ywbh = this.ywbh;
 					this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-			
+
 					await this.getLxxxFn(async () => {
 						//添加代理人
 						await this.addAgentFn('yd');
-			
+
 						//获取房屋信息之后先保存一次即先生成业务编号
 						await this.$api
 							.saveData(this.modulesData)
@@ -824,6 +877,10 @@ export default {
 									await this.$api
 										.queryDetailData({ ywbh: this.ywbh })
 										.then(async detailData => {
+											this.modulesData = await this.$bit.modulesData(detailData);
+											this.modulesData.ywxh = this.ywxh;
+											this.modulesData.ywbh = this.ywbh;
+											this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 											if (this.ywdy.hddy.hdczqllb == '限制权') {
 												//限制权发起业务的权限是法院、住建/房管、资规
 												if (this.grInfo.dwinfo && (this.grInfo.dwlb == '法院' || this.grInfo.dwlb == '住建/房管' || this.grInfo.dwlb == '资规')) {
@@ -892,7 +949,7 @@ export default {
 																lb: '已登快递信息'
 															});
 														}
-			
+
 														//非限制权 还没写
 														//。。。。
 														this.isLoad = false;
@@ -1068,13 +1125,15 @@ export default {
 		//根据业务编号获取是否同意
 		async getRightHolderConfirmData(callback) {
 			if (this.ywbh) {
-				await this.$api.getRightHolderConfirmData({ywbh: `${this.ywbh}`}).then(res => {
+				await this.$api
+					.getRightHolderConfirmData({ ywbh: `${this.ywbh}` })
+					.then(res => {
 						this.confirmData = res;
-						this.btnTypeFn(async ()=>{
+						this.btnTypeFn(async () => {
 							if (callback) {
 								callback();
 							}
-						})	
+						});
 					})
 					.catch(async err => {
 						await this.$loading.hide();
@@ -1088,7 +1147,7 @@ export default {
 			}
 		},
 		//按钮判断
-		async btnTypeFn(callback){
+		async btnTypeFn(callback) {
 			//根据当前业务定义确定已登的长度
 			let yd_gr_arr = [];
 			this.modulesData.yd_gr.forEach(val => {
@@ -1135,10 +1194,10 @@ export default {
 			grlb = this.returnGRLBFn();
 			//已登只有一个人
 			if (yd_gr_arr.length == 1) {
-				if(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+				if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
 					this.btnType = {
 						// tip: `请先添加家庭成员，再分享给${this.jdStr}`,
-						tip:'',
+						tip: '',
 						btns: [
 							{
 								str: `分享二维码给${this.jdStr}`,
@@ -1164,7 +1223,7 @@ export default {
 							}
 						]
 					};
-				}else{
+				} else {
 					this.btnType = {
 						tip: ``,
 						btns: [
@@ -1193,12 +1252,11 @@ export default {
 						]
 					};
 				}
-				
 			} else if (yd_gr_arr.length > 1) {
-				if(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+				if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
 					this.btnType = {
 						//tip: `请先添加家庭成员，再分享给共有人`,
-						tip:'',
+						tip: '',
 						btns: [
 							// {
 							// 	str: `添加家庭成员`,
@@ -1218,7 +1276,7 @@ export default {
 											await this.saveFn(async () => {
 												await this.ywConfirm(
 													async () => {
-														await this.shareFn(this.ydStr+'共有人', '/validatecode', 'autofill=' + ydQl);
+														await this.shareFn(this.ydStr + '共有人', '/validatecode', 'autofill=' + ydQl);
 													},
 													{
 														sfyd,
@@ -1233,7 +1291,7 @@ export default {
 							}
 						]
 					};
-				}else{
+				} else {
 					this.btnType = {
 						tip: ``,
 						btns: [
@@ -1262,7 +1320,6 @@ export default {
 						]
 					};
 				}
-				
 			}
 			console.log('按钮,', JSON.stringify(this.btnType));
 			if (callback) {
@@ -1515,52 +1572,59 @@ export default {
 			}
 		},
 		//业务细类change
-		async ywxlChangeFn(e){
+		async ywxlChangeFn(e) {
 			if (!this.isLoad) {
-				if(this.ywbh){
+				console.log(885522, this.modulesData.hd.ywxlxh, e);
+				if (this.ywbh && this.modulesData.hd.ywxlxh) {
 					//切换业务细类后重新保存并获取证件列表
 					this.modulesData.ywbh = this.ywbh;
-					await this.$api.saveData(this.modulesData).then(async res1=>{
-						this.ywbh = res1;
-						//获取合同
-						await this.getZjlbFn(async()=>{
-							await this.getPageConfigFn(async () => {
-								this.btnTypeFn(async ()=>{
-									this.isLoad = false;
-									this.$loading.hide();
-								});	
-							}, e);
+					await this.$api
+						.saveData(this.modulesData)
+						.then(async res1 => {
+							this.ywbh = res1;
+							//获取合同
+							await this.getZjlbFn(async () => {
+								await this.getPageConfigFn(async () => {
+									this.btnTypeFn(async () => {
+										this.isLoad = false;
+										this.$loading.hide();
+									});
+								}, e);
+							});
 						})
-					}).catch(async err => {
-						await this.$loading.hide();
-					});
-				}else{
+						.catch(async err => {
+							await this.$loading.hide();
+						});
+				} else {
 					await this.getPageConfigFn(async () => {
 						this.btnTypeFn();
 					}, e);
 				}
-				
 			}
 		},
 		//添加家庭成员取消
-		dialogFamilyMembersCancelFn(){
+		dialogFamilyMembersCancelFn() {
 			this.dialogFamilyMembers = false;
 		},
 		//添加家庭成员保存
-		dialogFamilyMembersOkFn(){
+		dialogFamilyMembersOkFn() {
 			this.dialogFamilyMembers = false;
 		},
 		//获取家庭成员列表
-		async getAllFamilyMenbersFn(callback){
-			await this.$api.getAllFamilyMenbers({
-				persons:[{
-				grqch:'罗兴龙',
-				zjlb:'居民身份证',
-				zjhm:'340711198402100058'
-			}]
-			}).then(res=>{
-				console.log('获取的家庭成员信息:',res)
-			})
+		async getAllFamilyMenbersFn(callback) {
+			await this.$api
+				.getAllFamilyMenbers({
+					persons: [
+						{
+							grqch: '罗兴龙',
+							zjlb: '居民身份证',
+							zjhm: '340711198402100058'
+						}
+					]
+				})
+				.then(res => {
+					console.log('获取的家庭成员信息:', res);
+				});
 		}
 	}
 };

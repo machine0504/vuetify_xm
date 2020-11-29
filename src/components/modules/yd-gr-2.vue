@@ -11,7 +11,7 @@
 			<template v-if="qlData.length > 0">
 				<div class="modules-content" v-for="(ql, index) in qlData" :key="'index1_' + index">
 					<v-card outlined>
-						<v-card-text class="pa-2 pb-3">
+						<v-card-text class="pa-2 pb-3 pt-1">
 							<!-- 个人 -->
 							<template v-if="ql.zjlb!='统一社会信用代码'">
 								<v-row class="pa-0 ma-0">

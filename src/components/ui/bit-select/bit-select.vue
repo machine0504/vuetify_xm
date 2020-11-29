@@ -118,7 +118,7 @@ export default {
 			this.selectVal = this.selectVal+'';
 		}
 		this.$emit('input',this.selectVal);
-		this.$emit('change',this.selectVal);
+		//this.$emit('change',this.selectVal);
 	},
 	watch:{
 		value(nVal,oVal){
