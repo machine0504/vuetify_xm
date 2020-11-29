@@ -95,7 +95,7 @@
 															</v-col>
 														</template>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="申请日期2" v-model="modulesData.hd.cjsj"></bit-input></v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="申请日期" v-model="modulesData.hd.cjsj"></bit-input></v-col>
 														</template>
 													</v-row>
 												</v-card-text>
