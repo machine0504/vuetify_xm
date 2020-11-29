@@ -15,63 +15,99 @@
 		</template>
 		<template v-if="grData.length > 0">
 			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
-				<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
+				<v-card outlined v-if="gr.qllb == config.qllb">
 					<v-btn title="移除" class="del-btn" depressed text color="error" v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr" @click="delGrFn(gr)">
 						<v-icon size="36">mdi-minus-circle</v-icon>
 					</v-btn>
-					<v-card-text class="pa-2 pb-3">
+					<v-card-text class="pa-2 pb-3 pt-1" :style="{paddingTop:(config.hdwzh=='首活动'&&editAble&&canDelQlr && gr.grlb != '出让方' && gr.grlb != '抵押人' && gr.grlb != '出租方' && gr.grlb != '被限制方')?'40px !important':'8px'}">
 						<v-row class="pa-0 ma-0">
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
-									<bit-select required auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event, gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
-								</template>
-								<template v-else>
-									<bit-input disabled required auto-grow label="角色" v-model="gr.grlb"></bit-input>
-								</template>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
-									<bit-input required auto-grow label="全称" v-model="gr.grqch" :rules="formRules.NOEmpty"></bit-input>
-								</template>
-								<template v-else>
-									<bit-input disabled required auto-grow label="全称" v-model="gr.grqch"></bit-input>
-								</template>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
-									<bit-select required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dicvalue" itemText="dickey" :rules="formRules.NOEmpty"></bit-select>
-								</template>
-								<template v-else>
-									<bit-input disabled required auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
-								</template>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
-									<bit-input required auto-grow label="证件号码" v-model="gr.zjhm" :rules="formRules.NOEmpty"></bit-input>
-								</template>
-								<template v-else>
-									<bit-input disabled required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
-								</template>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled required auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble">
-									<bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
-								</template>
-								<template v-else>
-									<bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
-								</template>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="config.hdczqllb.indexOf('所有权')!=-1">
-								<template v-if="config.hdwzh=='首活动'&&editAble">
-									<bit-select auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
-								</template>
-								<template v-else>
-									<bit-input disabled auto-grow label="是否持证" v-model="gr.sfcz"></bit-input>
-								</template>
-							</v-col>
+							<!-- 权利人 -->
+							<template  v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="config.hdczqllb.indexOf('抵押权')==-1">
+									<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
+										<bit-select required auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event, gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="角色" v-model="gr.grlb"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
+										<bit-input required auto-grow label="全称" v-model="gr.grqch" :rules="formRules.NOEmpty"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="全称" v-model="gr.grqch"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
+										<bit-select required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dicvalue" itemText="dickey" :rules="formRules.NOEmpty"></bit-select>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
+										<bit-input required auto-grow label="证件号码" v-model="gr.zjhm" :rules="formRules.NOEmpty"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled required auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-input auto-grow label="联系地址" v-model="gr.dz"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled auto-grow label="联系地址" v-model="gr.dz"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="config.hdczqllb.indexOf('所有权')!=-1">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-select auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
+									</template>
+									<template v-else>
+										<bit-input disabled auto-grow label="是否持证" v-model="gr.sfcz"></bit-input>
+									</template>
+								</v-col>
+							</template>
+							<!-- 代理人 -->
+							<template v-if="gr.grlb.indexOf('代理')!=-1">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="config.hdczqllb.indexOf('抵押权')==-1">
+									<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
+										<bit-select required auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event, gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="角色" v-model="gr.grlb"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled required auto-grow label="代理人全称" v-model="gr.grqch"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled required auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+									</template>
+								</v-col>
+							</template>
 						</v-row>
 					</v-card-text>
 				</v-card>

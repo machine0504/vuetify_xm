@@ -5,7 +5,7 @@
 			<div class="modules-content" v-if="qlData.syq.length == 0 && qlData.dyq.length == 0 && qlData.yyq.length == 0 && qlData.xzq.length == 0"></div>
 			<div class="modules-content" v-else>
 				<v-card outlined>
-					<v-card-text class="pa-2 pb-3">
+					<v-card-text class="pa-2 pb-3 pt-1">
 						<div class="modules-div">
 							<!-- 所有权 -->
 							<template v-if="qlData.syq.length > 0 && config.hdczqllb.indexOf('所有权') != -1">
@@ -72,64 +72,23 @@
 								</v-card>
 							</template>
 							<!-- 抵押权 -->
-							<template v-if="qlData.dyq.length > 0 && config.hdczqllb == '抵押权'">
+							<!-- 首次抵押时，不显示此分组；二次抵押时，显示分组名称为：老抵押权。存量房抵押登记申请表v20201128-1 -->
+							<template v-if="config.hdczqllb == '抵押权'">
 								<v-card flat>
-									<!-- <div class="bit-title"><bit-title type="b" title="抵押权"></bit-title></div> -->
 									<div class="modules-content" v-for="(ql, index) in qlData.dyq" :key="'index2_' + index">
 										<div outlined>
 											<v-card-text class="pa-0">
 												<v-row class="pa-0 ma-0">
-													<!-- hdczqllb：所有权 -->
-													<template v-if="config.hdczqllb.indexOf('所有权') != -1">
-														<!-- 更人 -->
-														<template v-if="config.hdbgdnr.indexOf('转移') != -1">
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<template v-if="config.llywmc.indexOf('存量房') != -1">
-																	<bit-input disabled auto-grow label="已登抵押权号" v-model="ql.djywzmzshm"></bit-input>
-																</template>
-																<template v-if="config.llywmc.indexOf('现房') != -1 || config.llywmc.indexOf('期房') != -1">
-																	<bit-input disabled auto-grow label="已登抵押权号" v-model="ql.jyywzmzshm"></bit-input>
-																</template>
-															</v-col>
-														</template>
-														<!-- 其他 -->
-														<template v-else>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<template v-if="config.llywmc.indexOf('存量房') != -1">
-																	<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzshm"></bit-input>
-																</template>
-																<template v-if="config.llywmc.indexOf('现房') != -1 || config.llywmc.indexOf('期房') != -1">
-																	<bit-input disabled auto-grow label="原权证号" v-model="ql.jyywzmzshm"></bit-input>
-																</template>
-															</v-col>
-														</template>
-													</template>
-													<!-- hdczqllb：抵押权 -->
-													<template v-else>
-														<!-- 其他 -->
-														<template>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<template v-if="config.llywmc.indexOf('存量房') != -1">
-																	<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzshm"></bit-input>
-																</template>
-																<template v-if="config.llywmc.indexOf('现房') != -1 || config.llywmc.indexOf('期房') != -1">
-																	<bit-input disabled auto-grow label="原权证号" v-model="ql.jyywzmzshm"></bit-input>
-																</template>
-															</v-col>
-														</template>
-													</template>
-
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="权利类型" v-model="ql.qllx"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="权利性质" v-model="ql.qlxz"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="全称" v-model="ql.grqch"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="合同生效日期" v-model="ql.htsxrq"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="权利起始日期" v-model="ql.qlqsrq"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="权利结束日期" v-model="ql.qljsrq"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled uppercase auto-grow label="被担保债权数额" v-model="ql.cjjg" suffix="元"></bit-input>
-													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="债务履行起始日期" v-model="ql.qlqsrq"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="债务履行终止日期" v-model="ql.qljsrq"></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input disabled uppercase auto-grow label="抵押物价值" v-model="ql.pgjg" suffix="元"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input disabled uppercase auto-grow label="被担保债权数额" v-model="ql.cjjg" suffix="元"></bit-input>
+													</v-col>	
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input disabled auto-grow label="合同号" v-model="ql.ssywbh"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="担保范围" v-model="ql.wqqk"></bit-input></v-col>
 												</v-row>

@@ -28,11 +28,12 @@
 										<!-- <div class="bit-title"><bit-title :title="sort.showName"></bit-title></div> -->
 										<div class="modules-content">
 											<div outlined>
-												<v-card-text class="pa-2 pb-3">
+												<v-card-text class="pa-2 pb-3 pt-1">
 													<v-row class="pa-0 ma-0">
-														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类名称" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" @change="ywxlChangeFn" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+															<bit-select label="业务细类名称" v-model="modulesData.hd.ywxlxh" @change="ywxlChangeFn" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 														</v-col>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -93,6 +94,9 @@
 																<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
 															</v-col>
 														</template>
+														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="申请日期" v-model="modulesData.hd.cjsj"></bit-input></v-col>
+														</template>
 													</v-row>
 												</v-card-text>
 											</div>
@@ -105,7 +109,7 @@
 				</v-form>
 			</div>
 			<!-- 合同维护 -->
-			<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="index">
+			<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="'index_8'+index">
 				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
 					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
 				</div>
@@ -114,7 +118,7 @@
 				</div>
 			</div>
 			<!-- 合同预览 -->
-			<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="index">
+			<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="'index_15'+index">
 				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
 					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
 				</div>
@@ -187,20 +191,40 @@
 					</template>
 				</v-form>
 			</div>
-
-			<div class="pa-2" v-show="Step == 3">
-				<v-form ref="form3" lazy-validation>
-					<!-- 模块 转移 注释将登-->
-					<template v-if="pageConfig && pageConfig.sort.length > 0">
-						<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
-							<!-- 已登权 -->
-							<template v-if="sort.module == 'yd_ql'">
-								<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"><span :class="inputGroup(yd_ql_name, 3)"></span></yd-ql>
+			
+			<template v-if="ywdy.hddy.hdczqllb=='抵押权'">
+				<template v-if="modulesData.yd_ql.dyq.length>0&&$bit.isSCDYFn(modulesData)=='否'">
+					<div class="pa-2" v-show="Step == 3">
+						<v-form ref="form3" lazy-validation>
+							<!-- 模块 转移 注释将登-->
+							<template v-if="pageConfig && pageConfig.sort.length > 0">
+								<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
+									<!-- 已登权 -->
+									<template v-if="sort.module == 'yd_ql'">
+										<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"><span :class="inputGroup(yd_ql_name, 3)"></span></yd-ql>
+									</template>
+								</div>
 							</template>
-						</div>
-					</template>
-				</v-form>
-			</div>
+						</v-form>
+					</div>
+				</template>
+			</template>
+			<template v-else>
+				<div class="pa-2" v-show="Step == 3">
+					<v-form ref="form3" lazy-validation>
+						<!-- 模块 转移 注释将登-->
+						<template v-if="pageConfig && pageConfig.sort.length > 0">
+							<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
+								<!-- 已登权 -->
+								<template v-if="sort.module == 'yd_ql'">
+									<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"><span :class="inputGroup(yd_ql_name, 3)"></span></yd-ql>
+								</template>
+							</div>
+						</template>
+					</v-form>
+				</div>
+			</template>
+			
 		</v-touch>
 		<!-- 按钮 -->
 		<div class="classbts">
@@ -210,7 +234,7 @@
 						<v-col class="px-0 pt-1" cols="10" sm="7" md="6" lg="4">
 							<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
 							<div class="mt-1" style="display: flex;justify-content: center;align-items: center;width: 100%;min-width: 100px;">
-								<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="bit-button px-2 mx-1" x-large min-width="100" dark :color="btn.color ? btn.color : '#FF9652'" @click="btn.fn">
+								<v-btn v-for="(btn, index) in btnType.btns" :key="'index_btn'+index" class="bit-button px-2 mx-1" x-large min-width="100" dark :color="btn.color ? btn.color : '#FF9652'" @click="btn.fn">
 									{{ btn.str }}
 								</v-btn>
 							</div>
@@ -699,6 +723,10 @@ export default {
 									await this.$api
 										.queryDetailData({ ywbh: this.ywbh })
 										.then(async detailData => {
+											this.modulesData = await this.$bit.modulesData(detailData);
+											this.modulesData.ywxh = this.ywxh;
+											this.modulesData.ywbh = this.ywbh;
+											this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 											if (this.ywdy.hddy.hdczqllb == '限制权') {
 												//限制权发起业务的权限是法院、住建/房管、资规
 												if (this.grInfo.dwinfo && (this.grInfo.dwlb == '法院' || this.grInfo.dwlb == '住建/房管' || this.grInfo.dwlb == '资规')) {
@@ -824,6 +852,10 @@ export default {
 									await this.$api
 										.queryDetailData({ ywbh: this.ywbh })
 										.then(async detailData => {
+											this.modulesData = await this.$bit.modulesData(detailData);
+											this.modulesData.ywxh = this.ywxh;
+											this.modulesData.ywbh = this.ywbh;
+											this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 											if (this.ywdy.hddy.hdczqllb == '限制权') {
 												//限制权发起业务的权限是法院、住建/房管、资规
 												if (this.grInfo.dwinfo && (this.grInfo.dwlb == '法院' || this.grInfo.dwlb == '住建/房管' || this.grInfo.dwlb == '资规')) {
@@ -1517,7 +1549,8 @@ export default {
 		//业务细类change
 		async ywxlChangeFn(e){
 			if (!this.isLoad) {
-				if(this.ywbh){
+				console.log(885522,this.modulesData.hd.ywxlxh,e)
+				if(this.ywbh&&this.modulesData.hd.ywxlxh){
 					//切换业务细类后重新保存并获取证件列表
 					this.modulesData.ywbh = this.ywbh;
 					await this.$api.saveData(this.modulesData).then(async res1=>{

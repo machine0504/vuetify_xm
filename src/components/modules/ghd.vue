@@ -7,7 +7,7 @@
       <div class="modules-content">
         <v-card class="pt-6" outlined>
           <span style="margin-left:20px;color:#ccc">线上过户时需填写,如果不需要线上过户请勿填写</span>
-          <v-card-text class="pa-2 pb-3">
+          <v-card-text class="pa-2 pb-3 pt-1">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input auto-grow label="自来水用户号" v-model="water.account" disabled></bit-input>
