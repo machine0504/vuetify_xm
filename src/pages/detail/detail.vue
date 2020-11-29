@@ -239,7 +239,7 @@
 						<template>
 							<jd-ql
 								:ywbh="ywbh"
-								:title="$bit.isSCDYFn(modulesData)=='是'?'抵押权':sort.showName"
+								:title="$bit.isSCDYFn(modulesData) == '是' ? '抵押权' : sort.showName"
 								:editAble="roleTypeData.roleJd == '抵押权人' && roleTypeData.jd_brsfty != '同意'"
 								:data="modulesData.jd_ql"
 								:grData="modulesData.jd_gr"
@@ -252,7 +252,7 @@
 					<!-- 已登权 -->
 					<template v-if="sort.module == 'yd_ql'">
 						<template v-if="sort.qllb == '抵押权'">
-							<template v-if="modulesData.yd_ql.dyq.length>0&&$bit.isSCDYFn(modulesData)=='否'">
+							<template v-if="modulesData.yd_ql.dyq.length > 0 && $bit.isSCDYFn(modulesData) == '否'">
 								<yd-ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"></yd-ql>
 							</template>
 						</template>
