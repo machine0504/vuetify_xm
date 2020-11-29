@@ -1464,6 +1464,8 @@ export default {
 		//获取资料上传列表
 		async getZjlbFn(callback) {
 			await this.$loading.show();
+			this.zjlbData = [];
+			this.zjlbLoadSt = '';
 			await this.$api
 				.getZjList({
 					ywbh: `${this.ywbh}`
@@ -1582,7 +1584,7 @@ export default {
 						.saveData(this.modulesData)
 						.then(async res1 => {
 							this.ywbh = res1;
-							//获取合同
+							//获取上列表
 							await this.getZjlbFn(async () => {
 								await this.getPageConfigFn(async () => {
 									this.btnTypeFn(async () => {

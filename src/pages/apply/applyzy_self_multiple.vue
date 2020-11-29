@@ -1181,6 +1181,8 @@ export default {
 		//获取资料上传列表
 		async getZjlbFn(callback) {
 			await this.$loading.show();
+			this.zjlbData = [];
+			this.zjlbLoadSt = '';
 			await this.$api
 				.getZjList({
 					ywbh: `${this.ywbh}`
