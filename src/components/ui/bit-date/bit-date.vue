@@ -112,7 +112,7 @@ export default {
 	},
 	data() {
 		return {
-			inputVal: this.value,
+			inputVal: '',
 			menu:false
 		};
 	},
@@ -141,7 +141,7 @@ export default {
 			this.inputVal = `${dateobj.year}-${dateobj.month>9?dateobj.month:('0'+dateobj.month)}-${dateobj.day>9?dateobj.day:('0'+dateobj.day)}`;
 			this.$emit('input', this.inputVal);
 		}else{
-			this.inputVal = this.value?this.value.split(' ')[0]:'';
+			this.inputVal = this.value?this.value.split(' ')[0]+'':'';
 			this.$emit('input', this.inputVal);
 		}
 	},

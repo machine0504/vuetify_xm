@@ -1546,7 +1546,7 @@ const modulesConfig = [{
 			},
 			{
 				"module": "jd_ql",
-				"showName": "抵押权",
+				"showName": "新抵押权",
 				"qllb": "抵押权"
 			},
 			{
@@ -1561,7 +1561,7 @@ const modulesConfig = [{
 			},
 			{
 				"module": "yd_ql",
-				"showName": "抵押权",
+				"showName": "老抵押权",
 				"qllb": "抵押权"
 			}
 		],
@@ -1583,7 +1583,7 @@ const modulesConfig = [{
 			},
 			{
 				"module": "jd_ql",
-				"showName": "抵押权",
+				"showName": "新抵押权",
 				"qllb": "抵押权"
 			},
 			{
@@ -1598,7 +1598,7 @@ const modulesConfig = [{
 			},
 			{
 				"module": "yd_ql",
-				"showName": "抵押权",
+				"showName": "老抵押权",
 				"qllb": "抵押权"
 			}
 		],
@@ -1620,7 +1620,7 @@ const modulesConfig = [{
 			},
 			{
 				"module": "jd_ql",
-				"showName": "抵押权",
+				"showName": "新抵押权",
 				"qllb": "抵押权"
 			},
 			{
@@ -1635,7 +1635,7 @@ const modulesConfig = [{
 			},
 			{
 				"module": "yd_ql",
-				"showName": "抵押权",
+				"showName": "老抵押权",
 				"qllb": "抵押权"
 			}
 		],

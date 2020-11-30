@@ -8,7 +8,7 @@
 					<!-- 所有权 -->
 					<div class="modules-content" v-if="gr.qllb=='所有权'&&config.qllb=='所有权'&&(gr.grlb=='出让方'||gr.grlb=='受让方')">
 						<v-card outlined>
-							<v-card-text class="pa-2 pb-3">
+							<v-card-text class="pa-2 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled auto-grow label="权利类别" value="所有权"></bit-input>
@@ -55,7 +55,7 @@
 					<!-- 抵押权 -->
 					<div class="modules-content" v-if="gr.qllb=='抵押权'&&config.qllb=='抵押权'&&(gr.grlb=='抵押人'||gr.grlb=='抵押权人')">
 						<v-card outlined>
-							<v-card-text class="pa-2 pb-3">
+							<v-card-text class="pa-2 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled auto-grow label="权利类别" value="抵押权"></bit-input>
@@ -97,7 +97,7 @@
 					<!-- 用益权 -->
 					<div class="modules-content" v-if="gr.qllb=='用益权'&&config.qllb=='用益权'&&(gr.grlb=='出租方'||gr.grlb=='承租方')">
 						<v-card outlined>
-							<v-card-text class="pa-2 pb-3">
+							<v-card-text class="pa-2 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled auto-grow label="权利类别" value="用益权"></bit-input>
@@ -139,7 +139,7 @@
 					<!-- 限制权 -->
 					<div class="modules-content" v-if="gr.qllb=='限制权'&&config.qllb=='限制权'&&(gr.grlb=='限制方'||gr.grlb=='被限制方')">
 						<v-card outlined>
-							<v-card-text class="pa-2 pb-3">
+							<v-card-text class="pa-2 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled auto-grow label="权利类别" value="限制权"></bit-input>

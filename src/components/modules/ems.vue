@@ -7,7 +7,7 @@
 		<template>
 			<div class="modules-content" v-for="(kdxx, index) in kdxxData" :key="'index2_' + index">
 				<v-card class="pt-6" outlined v-if="(isYd=='是'&&kdxx.lb=='已登快递信息')||(isJd=='是'&&kdxx.lb=='将登快递信息')">
-					<v-card-text class="pa-2 pb-3">
+					<v-card-text class="pa-2 pb-3 pt-1">
 						<v-row class="pa-0 ma-0">
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 								<bit-input :required="kdxx.needeRequired ? true:false" :rules="kdxx.needeRequired ? formRules.NOEmpty:formRules.ok" auto-grow label="收件人姓名" :disabled="!editAble" v-model="kdxx.grqch"></bit-input>

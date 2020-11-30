@@ -19,7 +19,7 @@
           <v-btn class="del-btn" v-if="gr.grlb!='出让方'&&gr.grlb!='抵押人'&&gr.grlb!='出租方'&&gr.grlb!='被限制方'" depressed text color="error" @click="delGrFn(gr)">
             <v-icon size="36">mdi-minus-circle</v-icon>
           </v-btn>
-          <v-card-text class="pa-2 pb-3">
+          <v-card-text class="pa-2 pb-3 pt-1">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 								<bit-input disabled v-if="gr.grlb=='出让方'||gr.grlb=='抵押人'||gr.grlb=='出租方'||gr.grlb=='被限制方'" auto-grow label="角色" v-model="gr.grlb"></bit-input>

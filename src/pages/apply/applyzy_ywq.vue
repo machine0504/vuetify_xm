@@ -28,12 +28,13 @@
 										<!-- <div class="bit-title"><bit-title :title="sort.showName"></bit-title></div> -->
 										<div class="modules-content">
 											<div outlined>
-												<v-card-text class="pa-2 pb-3">
+												<v-card-text class="pa-2 pb-3 pt-1">
 													<v-row class="pa-0 ma-0">
-														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类名称" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<bit-select
-																label="业务细类"
+																label="业务细类名称"
 																v-model="modulesData.hd.ywxlxh"
 																@change="ywxlChangeFn"
 																:items="ywdy.ywxl"
@@ -55,6 +56,9 @@
 																	v-model="hdjdydm"
 																></bit-input>
 															</v-col>
+														</template>
+														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="申请日期" v-model="modulesData.hd.cjsj"></bit-input></v-col>
 														</template>
 													</v-row>
 												</v-card-text>
@@ -1128,6 +1132,8 @@ export default {
 		//获取资料上传列表
 		async getZjlbFn(callback) {
 			await this.$loading.show();
+			this.zjlbData = [];
+			this.zjlbLoadSt = '';
 			await this.$api
 				.getZjList({
 					ywbh: `${this.ywbh}`
@@ -1263,10 +1269,29 @@ export default {
 		//业务细类change
 		async ywxlChangeFn(e) {
 			if (!this.isLoad) {
-				this.groupData = [];
-				await this.getPageConfigFn(async () => {
-					this.btnTypeFn();
-				}, e);
+				if(this.ywbh){
+					//切换业务细类后重新保存并获取证件列表
+					this.modulesData.ywbh = this.ywbh;
+					await this.$api.saveData(this.modulesData).then(async res1=>{
+						this.ywbh = res1;
+						//获取合同
+						await this.getZjlbFn(async()=>{
+							await this.getPageConfigFn(async () => {
+								this.btnTypeFn(async ()=>{
+									this.isLoad = false;
+									this.$loading.hide();
+								});	
+							}, e);
+						})
+					}).catch(async err => {
+						await this.$loading.hide();
+					});
+				}else{
+					await this.getPageConfigFn(async () => {
+						this.btnTypeFn();
+					}, e);
+				}
+				
 			}
 		}
 	}

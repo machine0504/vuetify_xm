@@ -10,7 +10,7 @@
 								<div class="bit-title"><bit-title :title="sort.showName"></bit-title></div>
 								<div class="modules-content">
 									<v-card outlined>
-										<v-card-text class="pa-2 pb-3">
+										<v-card-text class="pa-2 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input>
@@ -120,7 +120,7 @@
 						<div class="bit-title"><bit-title title="缴费项目名称"></bit-title></div>
 						<div class="modules-content">
 							<v-card outlined>
-								<v-card-text class="pa-2 pb-3">
+								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-for="(fy,index) in fyData" :key="index">
 											<bit-input required uppercase auto-grow :label="fy.sfzjlb" v-model="fy.xzhbqfs" suffix="元" :rules="formRules.moneyRules"></bit-input>
