@@ -19,7 +19,6 @@
 			:items="items"
 			:item-text="itemText"
 			:item-value="itemValue"
-			@input="inputFn"
 			@change="changeFn"
 			@click="clickFn"
 		></v-select>
@@ -94,75 +93,66 @@ export default {
 	},
 	data() {
 		return {
-			selectVal:this.value
+			selectVal:''
 		};
 	},
 	created() {
-		//items key转换成string
-		this.items.forEach(val=>{
-			if(typeof val[this.itemValue] == 'number'){
-				val[this.itemValue] = val[this.itemValue]+'';
+		if(this.items.length>0){
+			//items key转换成string
+			this.items.forEach(val=>{
+				if(typeof val[this.itemValue] == 'number'){
+					val[this.itemValue] = val[this.itemValue]+'';
+				}
+			})
+			
+			//默认选中第一
+			if(this.value!=''&&this.value){
+				this.selectVal = this.value+'';
+				this.$emit('input',this.selectVal);
+				this.$emit('change',this.selectVal);
+			}else if(this.items.length>0){
+				this.selectVal = this.items[0][this.itemValue]+'';
+				this.$emit('input',this.selectVal);
+				this.$emit('change',this.selectVal);
+			}else{
+				this.selectVal = '';
 			}
-		})
-		
-		//默认选中第一
-		if(this.value!=''&&this.value){
-			this.selectVal = this.value;
-		}else if(this.items.length>0){
-			this.selectVal = this.items[0][this.itemValue];
 		}else{
 			this.selectVal = '';
 		}
 		
-		if(typeof this.selectVal == 'number'){
-			this.selectVal = this.selectVal+'';
-		}
-		this.$emit('input',this.selectVal);
-		this.$emit('change',this.selectVal);
 	},
 	watch:{
 		value(nVal,oVal){
-			//默认选中第一
-			if(this.value!=''&&this.value){
-				this.selectVal = this.value;
-			}else if(this.items.length>0){
-				this.selectVal = this.items[0][this.itemValue];
-			}else{
-				this.selectVal = '';
+			if(nVal!=''&&nVal){
+				this.selectVal = nVal+'';
 			}
-			
-			if(typeof this.selectVal == 'number'){
-				this.selectVal = this.selectVal+'';
-			}
-			this.$emit('input',this.selectVal);
-			this.$emit('change',this.selectVal);
 		},
 		items(nVal,oVal){
-			this.items = nVal;
-			//默认选中第一
-			if(this.value!=''&&this.value){
-				this.selectVal = this.value;
-			}else if(this.items.length>0){
-				this.selectVal = this.items[0][this.itemValue];
+			if(nVal){
+				this.items = nVal;
+				//默认选中第一
+				if(this.value!=''&&this.value){
+					this.selectVal = this.value+'';
+					this.$emit('input',this.selectVal);
+					this.$emit('change',this.selectVal);
+				}else if(this.items.length>0){
+					this.selectVal = this.items[0][this.itemValue]+'';
+					this.$emit('input',this.selectVal);
+					this.$emit('change',this.selectVal);
+				}else{
+					this.selectVal = '';
+				}
 			}else{
 				this.selectVal = '';
 			}
-			
-			if(typeof this.selectVal == 'number'){
-				this.selectVal = this.selectVal+'';
-			}
-			this.$emit('input',this.selectVal);
-			this.$emit('change',this.selectVal);
 		}
 	},
 	methods: {
-		//inputFn
-		inputFn(e){
-			this.$emit('input',e);
-		},
 		//changeFn
 		changeFn(e){
-			this.$emit('change',e);
+			this.$emit('input',this.selectVal);
+			this.$emit('change',this.selectVal);
 		},
 		async clickFn(){
 			await document.activeElement.blur();

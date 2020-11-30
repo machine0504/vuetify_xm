@@ -13,10 +13,15 @@
 							<div class="bit-title"><bit-title :title="sort.showName"></bit-title></div>
 							<div class="modules-content">
 								<v-card outlined>
-									<v-card-text class="pa-2 pb-3">
+									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="modulesData.hd.ywbh"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="modulesData.hd.sjywmc"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="业务大类名称" v-model="modulesData.hd.sjywmc"></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select disabled label="业务细类名称" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+											</v-col>
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-date disabled required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
@@ -45,14 +50,28 @@
 													<bit-input disabled uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
 												</v-col>
 											</template>
-											<!-- <template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled required uppercase auto-grow label="出租价格" v-model="modulesData.yd_ql.yyq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-date disabled required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
-													</v-col>
-												</template> -->
+											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('用益权') != -1">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input
+														disabled
+														required
+														uppercase
+														auto-grow
+														label="出租价格"
+														v-model="modulesData.yd_ql.yyq[0].cjjg"
+														suffix="元"
+														:rules="formRules.moneyRules"
+													></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-date disabled required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
+												</v-col>
+											</template>
+											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled auto-grow date label="申请日期" v-model="modulesData.hd.cjsj"></bit-input>
+												</v-col>
+											</template>
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -100,6 +119,7 @@
 					<!-- 将登权 -->
 					<template v-if="sort.module == 'jd_ql' && sort.qllb == '所有权'">
 						<jd-ql
+							:ywbh="ywbh"
 							:title="sort.showName"
 							:editAble="autofill == 'jd_syq' && hasDyqr != '是'"
 							:data="modulesData.jd_ql"
@@ -110,7 +130,8 @@
 					</template>
 					<template v-if="sort.module == 'jd_ql' && sort.qllb == '抵押权' && hasDyqr == '是'">
 						<jd-ql
-							:title="sort.showName"
+							:ywbh="ywbh"
+							:title="$bit.isSCDYFn(modulesData) == '是' ? '抵押权' : sort.showName"
 							:editAble="autofill == 'jd_dyq'"
 							:data="modulesData.jd_ql"
 							:grData="modulesData.jd_gr"
@@ -118,10 +139,27 @@
 							:qlDefaultData="qlDefaultData.jd"
 						></jd-ql>
 					</template>
-
+					<template v-if="sort.module == 'jd_ql' && (sort.qllb == '用益权' || sort.qllb == '限制权')">
+						<jd-ql
+							:ywbh="ywbh"
+							:title="sort.showName"
+							:editAble="autofill == 'jd_yyq'"
+							:data="modulesData.jd_ql"
+							:grData="modulesData.jd_gr"
+							:config="{ qllb: sort.qllb, ...ywdy.hddy }"
+							:qlDefaultData="qlDefaultData.jd"
+						></jd-ql>
+					</template>
 					<!-- 已登权 -->
 					<template v-if="sort.module == 'yd_ql'">
-						<yd-ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"></yd-ql>
+						<template v-if="sort.qllb == '抵押权'">
+							<template v-if="modulesData.yd_ql.dyq.length > 0 && $bit.isSCDYFn(modulesData) == '否'">
+								<yd-ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"></yd-ql>
+							</template>
+						</template>
+						<template v-else>
+							<yd-ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"></yd-ql>
+						</template>
 					</template>
 				</div>
 			</template>
@@ -381,10 +419,10 @@ export default {
 		},
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback) {
-			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh,this.modulesData.hd.ywxlxh).then(async res => {
+			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh, this.modulesData.hd.ywxlxh).then(async res => {
 				if (res.sort.length > 0) {
 					this.pageConfig = res;
-					console.log('配置:',this.pageConfig)
+					console.log('配置:', this.pageConfig);
 					this.pageConfig.sort.forEach(val => {
 						if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && val.qllb == '所有权' && val.module == 'jd_gr') {
 							this.jdStr = val.showName;
@@ -660,6 +698,7 @@ export default {
 											}
 
 											console.log('是否有抵押权人2', this.hasDyqr);
+											//银行扫码后自动保存一次 权利赋值默认值
 											//初始化EMS 默认值为空
 											let jd_kdxx_exist = false;
 											this.modulesData.kdxx.forEach(val => {
@@ -668,6 +707,7 @@ export default {
 												}
 											});
 											if (!jd_kdxx_exist) {
+												console.log('将登快递信息', jd_kdxx_exist);
 												this.modulesData.kdxx.push({
 													grqch: '',
 													yzbm: '',
@@ -679,19 +719,37 @@ export default {
 													lb: '将登快递信息'
 												});
 											}
-											//银行扫码后自动保存一次 权利赋值默认值
 											this.isLoad = false;
-											if(this.hasDyqr == '是'){
-												this.$nextTick(async ()=>{
+											if (this.hasDyqr == '是') {
+												this.$nextTick(async () => {
 													await this.saveFn(async () => {
+														//初始化EMS 默认值为空
+														let jd_kdxx_exist = false;
+														this.modulesData.kdxx.forEach(val => {
+															if (val.lb == '将登快递信息') {
+																jd_kdxx_exist = true;
+															}
+														});
+														if (!jd_kdxx_exist) {
+															console.log('将登快递信息', jd_kdxx_exist);
+															this.modulesData.kdxx.push({
+																grqch: '',
+																yzbm: '',
+																yddhhm: '',
+																lxs: '',
+																lxshi: '',
+																lxqx: '',
+																lxxxdz: '',
+																lb: '将登快递信息'
+															});
+														}
 														this.isLoad = false;
 														await this.$loading.hide();
 													}, true);
-												})
-											}else{
+												});
+											} else {
 												await this.$loading.hide();
 											}
-											
 										});
 									});
 								} else {
@@ -927,7 +985,7 @@ export default {
 								grlbStr = '限制方';
 								qllbStr = '限制权';
 							}
-							this.modulesData.jd_gr.unshift({
+							this.modulesData.jd_gr.push({
 								grlb: grlbStr + '受托代理',
 								qllb: qllbStr,
 								grqch: this.grInfo.grqch,
@@ -985,17 +1043,6 @@ export default {
 					tip: '确认以上信息如实有效!',
 					btns: [
 						{
-							str: `分享二维码给${this.ydStr}同意`,
-							color: 'primary',
-							fn: async () => {
-								await this.bitKycFn(async () => {
-									await this.saveAndConfirm(async () => {
-										await this.shareFn(this.ydStr, '/validatecode', 'autofill=yd_dyq');
-									});
-								});
-							}
-						},
-						{
 							str: `保存`,
 							color: 'primary',
 							fn: async () => {
@@ -1004,6 +1051,17 @@ export default {
 									await this.$loading.hide();
 									await this.$confirm('保存成功!', [{ text: '知道了' }]);
 								}, true);
+							}
+						},
+						{
+							str: `分享二维码给${this.ydStr}`,
+							color: 'primary',
+							fn: async () => {
+								await this.bitKycFn(async () => {
+									await this.saveAndConfirm(async () => {
+										await this.shareFn(this.ydStr, '/validatecode', 'autofill=yd_dyq');
+									});
+								});
 							}
 						}
 					]
@@ -1317,6 +1375,8 @@ export default {
 		//获取资料上传列表
 		async getZjlbFn(callback) {
 			await this.$loading.show();
+			this.zjlbData = [];
+			this.zjlbLoadSt = '';
 			await this.$api
 				.getZjList({ ywbh: `${this.ywbh}` })
 				.then(async res => {

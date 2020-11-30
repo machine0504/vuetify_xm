@@ -749,7 +749,75 @@ export default {
         console.log(this.modulesData);
 
 			await this.$loading.show();
-			//保存
+			//验证数据
+			let canSave1 = false;
+			this.modulesData.jd_gr.forEach(val=>{
+				if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='受让方'){
+					canSave1 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押权人'){
+					canSave1 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='承租方'){
+					canSave1 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='限制方'){
+					canSave1 = true;
+				}
+			});
+			let canSave3 = false;
+			this.modulesData.yd_gr.forEach(val=>{
+				if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='出让方'){
+					canSave3 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押人'){
+					canSave3 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='出租方'){
+					canSave3 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='被限制方'){
+					canSave3 = true;
+				}
+			});
+			let canSave4 = true;
+			this.modulesData.yd_f.zhlist.forEach(val=>{
+				val.hlist.forEach(val1=>{
+					if(!val1.qsc&&val1.qsc!=0){
+						canSave4 = false;
+					}
+				})
+			});
+			let canSave5 = false;
+			if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+				if(this.ywdy.hddy.hdczqllb=='所有权'&&this.modulesData.jd_ql.syq.length>0){
+					canSave5 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.modulesData.jd_ql.dyq.length>0){
+					canSave5 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&this.modulesData.jd_ql.yyq.length>0){
+					canSave5 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&this.modulesData.jd_ql.xzq.length>0){
+					canSave5 = true;
+				}
+			}else{
+				canSave5 = true;
+			}
+			
+			if(!canSave1){
+				await this.$loading.hide();
+				await this.$confirm(`请添加权利人信息`,[{text:'知道了'}]);
+				return false;
+			}
+			if(!canSave3){
+				await this.$loading.hide();
+				await this.$confirm(`请添加义务人信息`,[{text:'知道了'}]);
+				return false;
+			}
+			if(!canSave4){
+				await this.$loading.hide();
+				await this.$confirm(`房屋所在层不能为空`,[{text:'知道了'}]);
+				return false;
+			}
+			if(!canSave5){
+				await this.$loading.hide();
+				await this.$confirm(`请添加权利信息!`,[{text:'知道了'}]);
+				return false;
+			}
+			//保存数据
 			await this.saveFn(async()=>{
 				await this.getRightHolderConfirmData(async ()=>{
 					await this.dealBdcFeiYongFn(async ()=>{
@@ -838,14 +906,8 @@ export default {
 			await this.$loading.show();
 			//验证数据
 			let canSave1 = false;
-			let canSave2 = false;
 			this.modulesData.jd_gr.forEach(val=>{
-				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='抵押权人'){
-					canSave2 = true;
-				}
-				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='受让方'){
-					canSave1 = true;
-				}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='受让方'){
+				if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='受让方'){
 					canSave1 = true;
 				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押权人'){
 					canSave1 = true;
@@ -857,9 +919,7 @@ export default {
 			});
 			let canSave3 = false;
 			this.modulesData.yd_gr.forEach(val=>{
-				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='出让方'){
-					canSave3 = true;
-				}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='出让方'){
+				if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='出让方'){
 					canSave3 = true;
 				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押人'){
 					canSave3 = true;
@@ -869,25 +929,62 @@ export default {
 					canSave3 = true;
 				}
 			});
-			//保存数据
-			if((this.ywdy.hddy.hdczqllb=='所有权抵押权'&&canSave1&&canSave2&&canSave3)||(this.ywdy.hddy.hdczqllb!='所有权抵押权'&&canSave1&&canSave3)){
-				await this.saveFn(async ()=>{
-					await this.saveBdcFeiYongFn(async ()=>{
-						await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
-							await this.$loading.hide();
-							await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
-								await this.$bit.session.removeItem('_keyword');
-								await this.$bit.router.back();
-							}}])
-						}).catch(async err=>{
-							await this.$loading.hide();
-						});
-					})
+			let canSave4 = true;
+			this.modulesData.yd_f.zhlist.forEach(val=>{
+				val.hlist.forEach(val1=>{
+					if(!val1.qsc&&val1.qsc!=0){
+						canSave4 = false;
+					}
 				})
+			});
+			let canSave5 = false;
+			if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+				if(this.ywdy.hddy.hdczqllb=='所有权'&&this.modulesData.jd_ql.syq.length>0){
+					canSave5 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.modulesData.jd_ql.dyq.length>0){
+					canSave5 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&this.modulesData.jd_ql.yyq.length>0){
+					canSave5 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&this.modulesData.jd_ql.xzq.length>0){
+					canSave5 = true;
+				}
 			}else{
-				await this.$loading.hide();
-				await this.$confirm(`缺少权利人!`,[{text:'知道了'}]);
+				canSave5 = true;
 			}
+			
+			if(!canSave1){
+				await this.$loading.hide();
+				await this.$confirm(`请添加权利人信息`,[{text:'知道了'}]);
+				return false;
+			}
+			if(!canSave3){
+				await this.$loading.hide();
+				await this.$confirm(`请添加义务人信息`,[{text:'知道了'}]);
+				return false;
+			}
+			if(!canSave4){
+				await this.$loading.hide();
+				await this.$confirm(`房屋所在层不能为空`,[{text:'知道了'}]);
+				return false;
+			}
+			if(!canSave5){
+				await this.$loading.hide();
+				await this.$confirm(`请添加权利信息!`,[{text:'知道了'}]);
+				return false;
+			}
+			await this.saveFn(async ()=>{
+				await this.saveBdcFeiYongFn(async ()=>{
+					await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
+						await this.$loading.hide();
+						await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+							await this.$bit.session.removeItem('_keyword');
+							await this.$bit.router.back();
+						}}])
+					}).catch(async err=>{
+						await this.$loading.hide();
+					});
+				})
+			})
 		},
 		//业务细类change
 		async ywxlChangeFn(e){

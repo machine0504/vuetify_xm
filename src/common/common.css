@@ -425,12 +425,35 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 
 /* bit-button */
 .bit-button.v-btn{
-	height: 50px;
-	letter-spacing: 0.5;
-	margin-top: 2px;
-	margin-bottom: 2px;
+	height: 48px !important;
+	letter-spacing: 0.5px !important;
+	margin-top: 2px !important;
+	margin-bottom: 2px !important;
 }
-
+/* bit-jtcy-dialog */
+.bit-jtcy-dialog.v-dialog{
+	height: 90% !important;
+}
+.bit-jtcy-dialog.v-dialog .v-card{
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: center;
+}
+.bit-jtcy-dialog.v-dialog .v-card .v-card__title{
+	height: 44px;
+	width: 100%;
+}
+.bit-jtcy-dialog.v-dialog .v-card .v-card__text{
+	flex: 1;
+	overflow: hidden;
+	overflow-y: scroll;
+}
+.bit-jtcy-dialog.v-dialog .v-card .v-card__actions{
+	width: 100%;
+	height: 60px;
+}
 /* APP升级 */
 .bit-app-update-progress-linear .v-progress-linear__determinate{
 	position: relative;

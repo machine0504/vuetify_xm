@@ -1124,11 +1124,13 @@ export default {
          */
         async saveBtnClick() {
             if (this.templateId) {
+                let Base64 = require('js-base64').Base64
                 let innerHtml = this.getEditDom().innerHTML
                 //过滤多余标签对
                 innerHtml = this.cleanUpHtml(innerHtml)
                 // console.log('update', innerHtml)
-                innerHtml=innerHtml.replace(/</g,"%##").replace(/>/g,"%%#").replace(/"/g,"###")
+                innerHtml=Base64.encode(innerHtml)
+               // console.log('update', innerHtml)
                 let keyValueList = []
                 //添加html
                 keyValueList.push({...this.contentKeyValueObj, value: innerHtml})

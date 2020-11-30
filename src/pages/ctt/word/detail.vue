@@ -106,11 +106,12 @@ export default {
     save() {
       this.$refs.form.validate()
       if (this.valid) {
+        let Base64 = require('js-base64').Base64
         this.savewordObj=this.wordObj
         //console.log('savewordObj.keyvalue:', this.savewordObj.keyvalue)
         for(let index in this.savewordObj.keyvalue){
-          if(this.savewordObj.keyvalue[index].value){
-            this.savewordObj.keyvalue[index].value=this.savewordObj.keyvalue[index].value.replace(/</g,"%##").replace(/>/g,"%%#").replace(/"/g,"###")
+          if(this.savewordObj.keyvalue[index].value&&this.savewordObj.keyvalue[index].keybm=="ht-content"){
+            this.savewordObj.keyvalue[index].value=Base64.encode(this.savewordObj.keyvalue[index].value)
           }
           //console.log(index+":"+this.savewordObj.keyvalue[index].value)
         }

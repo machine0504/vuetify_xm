@@ -41,7 +41,7 @@
 														uppercase
 														auto-grow
 														label="成交价格"
-														v-model="modulesData.jd_ql.syq[0].cjjg"
+														v-model="modulesData.yd_ql.syq[0].cjjg"
 														suffix="元"
 														:rules="formRules.moneyRules"
 													></bit-input>
@@ -687,7 +687,7 @@ export default {
 							this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.jd_ql.yyq ? this.modulesData.jd_ql.yyq[0].htsxrq : '';
 						}
 					}
-
+					console.log('处理的数据:',this.modulesData)
 					//ems-----------
 					if (!this.modulesData.kdxx || this.modulesData.kdxx.length == 0) {
 						this.modulesData.kdxx = [];
