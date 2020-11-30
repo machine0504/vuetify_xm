@@ -13,6 +13,12 @@ export default [{
     name: 'qianming',
     component: () => import('../components/qianming/index'), 
 },
+//签章
+{
+    path: '/qzsign',
+    name: 'qzsign',
+    component: () => import('../pages/qzsign/index'), 
+},
 //资源管理
 {
     path: '/resource/identify',

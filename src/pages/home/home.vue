@@ -72,6 +72,22 @@
               align="center"
               justify="center"
               md="2"
+              v-if="false"
+              @click=" () => { $router.push('/qzsign'); } "
+            >
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/sign1.svg"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
+              <span class="icon-text">签章制作</span>
+            </v-col>
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
               v-if="listshow&&wfqtest==='511022198203255536'"
               @click=" () => { $router.push('/apitest'); } "
             >
@@ -272,7 +288,9 @@ export default {
       dwxh: null,
       wfqtest: "",
       //当前单位审核状态
-      shzt:""
+      shzt:"",
+      //是否显示签章
+      signshow:false
     };
   },
   async created() {
@@ -339,6 +357,12 @@ export default {
       ?'权调企业-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb+'-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:'游客'
       let dqgr=JSON.parse(localStorage.getItem('_userinfo')).grqch
       this.$emit('dqdata',dqjs,dqgr)
+      if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='开发企业'||JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='银行'||JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='担保企业')){
+        this.signshow=true
+      }
+      else{
+        this.signshow=false
+      }
     }
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
