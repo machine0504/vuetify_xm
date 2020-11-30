@@ -31,7 +31,7 @@
 							<!-- <div class="bit-title"><bit-title title="活动"></bit-title></div> -->
 							<div class="modules-content">
 								<div outlined>
-									<v-card-text class="pa-2 pb-3">
+									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" hint="保存后自动回显" v-model="ywbh"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
@@ -66,7 +66,7 @@
 							<div class="modules-content" v-for="(gr, index) in jdrData" :key="'index2_' + index">
 								<div outlined>
 									<v-btn v-if="jdrData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-									<v-card-text class="pa-2 pb-3">
+									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" disabled itemText="dicValue"></bit-select>
@@ -103,7 +103,7 @@
 								<v-row class="pa-0 ma-0">
 									<v-expansion-panels popout>
 										<v-expansion-panel v-for="(item,i) in zhlist" :key="i" style="max-width: calc(100% - 5px);">
-											<v-card-text class="pa-2 pb-3">
+											<v-card-text class="pa-2 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" dense disabled v-model="item.lh"></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="总层数" dense disabled v-model="item.zcs"></bit-input></v-col>
@@ -191,14 +191,14 @@
 														<div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
 															<v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
 															</v-card>
-															<v-card color="#66CDAA" class="classCard" v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center" @click="chooseWu()">
+															<v-card color="#ABF1CA" class="classCard" v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center" @click="chooseWu()">
 																<span class="spanZi">{{items2.fh}}</span>
 															</v-card>
 															<v-card class="classCardWu" style="position: relative;" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="chooseFangHao2(i,items2.hdjdydm,index1,index2)">
 																<span v-if="items2.nsdj == null" class="spanZi">{{items2.fh}}</span>
 																<span v-if="items2.nsdj != null"  class="spanZi" style="position: absolute;top: 3%;font-size: 14px;line-height: 14px;">{{items2.fh}}</span>
 																<span v-if="items2.nsdj != null" class="spanZi_jg" style="position: absolute;bottom: 2%;color: #FE9501;font-size: 10px;line-height: 14px;">{{items2.nsdj}}元/㎡</span>
-																<span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark color="#66CDAA">mdi-checkbox-marked-circle</v-icon></span>
+																<span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark color="#ABF1CA">mdi-checkbox-marked-circle</v-icon></span>
 															</v-card>
 														</div>
 													</v-col>
@@ -251,7 +251,7 @@
 							<div class="modules-content" v-for="(jdr, index) in jdrData" :key="'index3_' + index">
 								<!-- 该个人是受让方才添加权利 -->
 								<div outlined v-if="jdr.grlb == '受让方'">
-									<v-card-text class="pa-2 pb-3">
+									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="全称" disabled v-model="jdr.grqch"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" disabled v-model="jdr.zjhm"></bit-input></v-col>
@@ -1226,7 +1226,8 @@ export default {
 		.classCardWu{
 		  width: 100px;
 		  height: 26px;
-		  border: dashed 1px #66CDAA;
+		  background-color: #EAE9E8!important;
+		  border: dashed 1px #ABF1CA;
 		}
 		.classCardWu2{
 		  width: 100px;

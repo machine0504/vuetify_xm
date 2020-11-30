@@ -2,13 +2,13 @@
   <v-container class="gopay">
     <v-card class="pa-3" v-if="allList.fei||allList.fksfk||allList.ldgh||allList.shui||allList.wxzj">
         <v-alert text color="info" v-if="chenShouData.length > 0">
-            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>买方</h4>
+            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-account-arrow-left</v-icon>买方</h4>
             <template v-if="chenShouData.length > 0">
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in chenShouData" :key="index">
-                    <v-col cols="5" class="text-left">
+                    <v-col cols="7" class="text-left">
                     {{ item.sfzjlb }}：
                     </v-col>
-                    <v-col cols="7" class="text-right">
+                    <v-col cols="5" class="text-right">
                     {{ item.xzhbqfs }}元
                     </v-col>
                 </v-row>
@@ -29,21 +29,21 @@
         </v-alert>
 
         <v-alert text color="green" v-if="zhuanRangData.length > 0">
-            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="green">mdi-skype</v-icon>卖方</h4>
+            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="green">mdi-account-arrow-right</v-icon>卖方</h4>
             <template v-if="zhuanRangData.length > 0">
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in zhuanRangData" :key="index">
-                    <v-col cols="5" class="text-left">
+                    <v-col cols="7" class="text-left">
                     {{ item.sfzjlb }}：
                     </v-col>
-                    <v-col cols="7" class="text-right">
+                    <v-col cols="5" class="text-right">
                     {{ item.xzhbqfs }}元
                     </v-col>
                 </v-row>
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                    <v-col cols="5" class="text-left" style="color:#c0c0c0;">
+                    <v-col cols="7" class="text-left" style="color:#c0c0c0;">
                     合计：
                     </v-col>
-                    <v-col cols="7" class="text-right" style="color:#c0c0c0;">
+                    <v-col cols="5" class="text-right" style="color:#c0c0c0;">
                     {{ zhuanRangZongJi }}元
                     </v-col>
                 </v-row>

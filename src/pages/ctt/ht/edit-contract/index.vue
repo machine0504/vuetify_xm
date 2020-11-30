@@ -733,7 +733,7 @@ export default {
             // this.updateHtmlBeforeSave()
             let Base64 = require('js-base64').Base64
             let tmpYwInfo = {}
-            tmpYwInfo.htnr =Base64.encode( this.getEditDom().innerHTML.replace(/</g,"%##").replace(/>/g,"%%#").replace(/"/g,"###") )
+            tmpYwInfo.htnr =Base64.encode( this.getEditDom().innerHTML )
             tmpYwInfo.inputCfg = this.inputCfgInfo
             tmpYwInfo.checkboxCfgInfo = this.checkboxCfgInfo
             tmpYwInfo.switchCfgInfo = this.switchCfgInfo
@@ -799,7 +799,7 @@ export default {
         async saveContractOnInit() {
             let Base64 = require('js-base64').Base64
             let tmpYwInfo = {}
-            tmpYwInfo.htnr =Base64.encode( this.getEditDom().innerHTML.replace(/</g,"%##").replace(/>/g,"%%#").replace(/"/g,"###") )
+            tmpYwInfo.htnr =Base64.encode( this.getEditDom().innerHTML)
             tmpYwInfo.inputCfg = this.inputCfgInfo
             tmpYwInfo.wdlb = this.wdlb
             tmpYwInfo.ywbh = this.ywbh

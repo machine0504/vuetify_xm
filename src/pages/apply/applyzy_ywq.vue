@@ -28,12 +28,13 @@
 										<!-- <div class="bit-title"><bit-title :title="sort.showName"></bit-title></div> -->
 										<div class="modules-content">
 											<div outlined>
-												<v-card-text class="pa-2 pb-3">
+												<v-card-text class="pa-2 pb-3 pt-1">
 													<v-row class="pa-0 ma-0">
-														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类名称" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<bit-select
-																label="业务细类"
+																label="业务细类名称"
 																v-model="modulesData.hd.ywxlxh"
 																@change="ywxlChangeFn"
 																:items="ywdy.ywxl"
@@ -45,7 +46,7 @@
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-input uppercase auto-grow label="成交价格" v-model="modulesData.jd_ql.syq[0].cjjg" suffix="元"></bit-input>
 															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('马鞍山')==-1">
 																<bit-input
 																	auto-grow
 																	label="不动产单元号"
@@ -55,6 +56,9 @@
 																	v-model="hdjdydm"
 																></bit-input>
 															</v-col>
+														</template>
+														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="申请日期" v-model="modulesData.hd.cjsj"></bit-input></v-col>
 														</template>
 													</v-row>
 												</v-card-text>
@@ -103,7 +107,7 @@
 				<v-form ref="form14" lazy-validation>
 					<div class="modules-div">
 						<template>
-							<ems :data="modulesData.kdxx" :isYd="'是'"></ems>
+							<ems :data="modulesData.kdxx" :isJd="'是'"></ems>
 							<span :class="inputGroup('EMS', 14)"></span>
 						</template>
 					</div>
@@ -244,6 +248,7 @@ export default {
 	},
 	data() {
 		return {
+			versionType:window.baseConfig.versionType,
 			ifChangeDanyuan: true,
 			startPos: {
 				x: null,
@@ -667,13 +672,54 @@ export default {
 					this.modulesData.ywxh = this.ywxh;
 					this.modulesData.ywbh = this.ywbh;
 					this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-
+					//初始化EMS 默认值为空
+					let yd_kdxx_exist = false;
+					let jd_kdxx_exist = false;
+					this.modulesData.kdxx.forEach(val => {
+						if (val.kdxx.lb == '将登快递信息') {
+							yd_kdxx_exist = true;
+						}
+					});
+					if (!yd_kdxx_exist) {
+						this.modulesData.kdxx.push({
+							grqch: '',
+							yzbm: '',
+							yddhhm: '',
+							lxs: '',
+							lxshi: '',
+							lxqx: '',
+							lxxxdz: '',
+							lb: '将登快递信息'
+						});
+					}
 					await this.getLxxxFn(async () => {
 						//添加代理人
 						await this.addAgentFn('yd');
 						this.isGetDataFromZJ = true;
 						if(this.modulesData.yd_gr.length>0){
-							if (this.hdjdydm && this.hdjdydm.length == 28) {
+							if(this.versionType.indexOf('马鞍山')!=-1){
+								this.isGetDataFromBDC = true;
+								//获取房屋信息之后先保存一次即先生成业务编号
+								await this.$api.saveData(this.modulesData).then(async res1=>{
+									this.ywbh = res1;
+									//获取合同
+									await this.queryhtpageFn(async()=>{
+										await this.getZjlbFn(async()=>{
+											await this.btnTypeFn(async () => {
+												//重新生成tab
+												this.groupData = [];
+												this.isLoad = true;
+												setTimeout(async ()=>{
+													this.isLoad = false;
+													await this.$loading.hide();
+												},0)
+											});
+										})
+									})
+								}).catch(async err => {
+									await this.$loading.hide();
+								});
+							}else if (this.hdjdydm && this.hdjdydm.length == 28) {
 								this.getHouseDetail1();
 							}else{
 								this.isLoad = false;
@@ -1086,6 +1132,8 @@ export default {
 		//获取资料上传列表
 		async getZjlbFn(callback) {
 			await this.$loading.show();
+			this.zjlbData = [];
+			this.zjlbLoadSt = '';
 			await this.$api
 				.getZjList({
 					ywbh: `${this.ywbh}`
@@ -1221,10 +1269,29 @@ export default {
 		//业务细类change
 		async ywxlChangeFn(e) {
 			if (!this.isLoad) {
-				this.groupData = [];
-				await this.getPageConfigFn(async () => {
-					this.btnTypeFn();
-				}, e);
+				if(this.ywbh){
+					//切换业务细类后重新保存并获取证件列表
+					this.modulesData.ywbh = this.ywbh;
+					await this.$api.saveData(this.modulesData).then(async res1=>{
+						this.ywbh = res1;
+						//获取合同
+						await this.getZjlbFn(async()=>{
+							await this.getPageConfigFn(async () => {
+								this.btnTypeFn(async ()=>{
+									this.isLoad = false;
+									this.$loading.hide();
+								});	
+							}, e);
+						})
+					}).catch(async err => {
+						await this.$loading.hide();
+					});
+				}else{
+					await this.getPageConfigFn(async () => {
+						this.btnTypeFn();
+					}, e);
+				}
+				
 			}
 		}
 	}

@@ -259,7 +259,9 @@ export default {
       hdzt: "",
       grqch: "",
       //法定代表人
-      fddbrzjhm:""
+      fddbrzjhm:"",
+      //银行单位负责人
+      yhdwfzr:""
     };
   },
   async created() {
@@ -370,6 +372,9 @@ export default {
                 }
                 if(v.roleid==51){
                   this.fddbrzjhm=v.zjhm
+                }
+                if(v.roleid==52){
+                  this.yhdwfzr=v.zjhm
                 }
               })
             });
@@ -589,12 +594,12 @@ export default {
       } else {
         let dqgrqch = JSON.parse(localStorage.getItem("_userinfo")).grqch;
         let shareConfig = {
-          config3: `请分享此二维码给法人代表审核`,
+          config3: this.yhdwfzr!==""?`请分享此二维码给单位负责人审核`:`请分享此二维码给法人代表审核`,
         };
         let sessionId = "shareConfig_" + this.$bit.uuid();
         this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
         this.$bit.router.replace("/share", {
-          share: `bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&fddbrzjhm=${this.fddbrzjhm}`,
+          share: this.yhdwfzr!==""?`bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&yhdwfzr=${this.yhdwfzr}`:`bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&fddbrzjhm=${this.fddbrzjhm}`,
           shareType: sessionId,
         });
       }
