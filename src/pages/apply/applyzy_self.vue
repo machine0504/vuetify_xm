@@ -1580,9 +1580,7 @@ export default {
 				if (this.ywbh && this.modulesData.hd.ywxlxh) {
 					//切换业务细类后重新保存并获取证件列表
 					this.modulesData.ywbh = this.ywbh;
-					await this.$api
-						.saveData(this.modulesData)
-						.then(async res1 => {
+					await this.$api.saveData(this.modulesData).then(async res1 => {
 							this.ywbh = res1;
 							//获取上列表
 							await this.getZjlbFn(async () => {
