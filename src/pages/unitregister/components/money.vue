@@ -75,14 +75,16 @@
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
-      <v-text-field
+      <v-textarea
         dense
         prepend-icon="mdi-map-marker"
         label="通讯地址"
         color="#9575cd"
         v-model="txdz"
         :rules="rules"
-      ></v-text-field>
+        auto-grow
+        rows="1"
+      ></v-textarea>
     </v-col>
     <v-col cols="12" sm="6">
       <v-text-field
@@ -206,66 +208,148 @@ export default {
       this.selectUnit(this.newname);
     },
     async selectUnit(v) {
-      try{
-      await this.$http
-        .post("/commonQuery/company/query/ah_tls", {
-          qc: v
-        },{ errorHandle: false })
-        .then(res => {
-          this.items = [];
-          if (res.resultData.length > 0) {
-            res.resultData.forEach((v, i) => {
-              if (i <= 9) {
-                this.items.push(v.QYQCH);
+      if (window.baseConfig.versionType.indexOf("连云港") !== -1) {
+        try {
+          await this.$http
+            .post(
+              "/commonQuery/company/query/js_lyg",
+              {
+                qc: v,
+              },
+              { errorHandle: false }
+            )
+            .then((res) => {
+              this.items = [];
+              if (res.datas.length > 0) {
+                res.datas.forEach((v, i) => {
+                  if (i <= 9) {
+                    this.items.push(v.entname);
+                  }
+                });
+                this.isLoading = false;
+              } else {
+                this.$confirm("未搜索到信息!", [
+                  {
+                    text: "手动录入",
+                    onPress: () => {
+                      this.state = false;
+                      this.name = v;
+                    },
+                  },
+                  {
+                    text: "重新搜索",
+                    onPress: () => {
+                      this.name = "";
+                    },
+                  },
+                ]);
               }
+            })
+            .catch((e) => {
+              this.$confirm("未搜索到信息!", [
+                {
+                  text: "手动录入",
+                  onPress: () => {
+                    this.state = false;
+                    this.name = v;
+                  },
+                },
+              ]);
             });
-            this.isLoading = false;
-          } else {
-            this.$confirm("未搜索到信息!", [
+        } catch (e) {
+          this.state = false;
+        }
+      } else {
+        try {
+          await this.$http
+            .post(
+              "/commonQuery/company/query/ah_tls",
               {
-                text: "手动录入",
-                onPress: () => {
-                  this.state=false
-                  this.name=v
-                },
+                qc: v,
               },
-              {
-                text: "重新搜索",
-                onPress: () => {
-                  this.name=''
-                },
-              },
-            ]);
-          }
-        }).catch(e=>{
-            this.$confirm("未搜索到信息!", [
-              {
-                text: "手动录入",
-                onPress: () => {
-                  this.state=false
-                  this.name=v
-                },
+              { errorHandle: false }
+            )
+            .then((res) => {
+              this.items = [];
+              if (res.resultData.length > 0) {
+                res.resultData.forEach((v, i) => {
+                  if (i <= 9) {
+                    this.items.push(v.QYQCH);
+                  }
+                });
+                this.isLoading = false;
+              } else {
+                this.$confirm("未搜索到信息!", [
+                  {
+                    text: "手动录入",
+                    onPress: () => {
+                      this.state = false;
+                      this.name = v;
+                    },
+                  },
+                  {
+                    text: "重新搜索",
+                    onPress: () => {
+                      this.name = "";
+                    },
+                  },
+                ]);
               }
-            ]);
-        });
-      }
-      catch(e){
-        this.state=false
+            })
+            .catch((e) => {
+              this.$confirm("未搜索到信息!", [
+                {
+                  text: "手动录入",
+                  onPress: () => {
+                    this.state = false;
+                    this.name = v;
+                  },
+                },
+              ]);
+            });
+        } catch (e) {
+          this.state = false;
+        }
       }
     },
     sureData() {
-      this.$http
-        .post("/commonQuery/company/query/ah_tls", {
-          qc: this.name
-        },{ errorHandle: false })
-        .then(res => {
-          this.person = res.resultData[0].FRDBMC;
-          this.card = res.resultData[0].ZJHM;
-          // this.frdbzjmc = res.resultData[0].FRDBZJMC;
-          // this.frdbzjhm = res.resultData[0].FRDBZJHM;
-          this.sshy = res.resultData[0].SSHY;
-        });
-    }
+      if (window.baseConfig.versionType.indexOf("连云港") !== -1) {
+        this.$http
+          .post(
+            "/commonQuery/company/query/js_lyg",
+            {
+              qc: this.name,
+            },
+            { errorHandle: false }
+          )
+          .then((res) => {
+            console.log(res);
+            this.person = res.datas[0].name;
+            this.card = res.datas[0].uniscid;
+            this.txdz=res.datas[0].dom;
+            // this.frdbzjmc = res.resultData[0].FRDBZJMC;
+            // this.frdbzjhm = res.resultData[0].FRDBZJHM;
+            //this.sshy = res.resultData[0].SSHY;
+          });
+      } else {
+        this.$http
+          .post(
+            "/commonQuery/company/query/ah_tls",
+            {
+              qc: this.name,
+            },
+            { errorHandle: false }
+          )
+          .then((res) => {
+            console.log(res);
+            this.person = res.resultData[0].FRDBMC;
+            this.card = res.resultData[0].ZJHM;
+            // this.frdbzjmc = res.resultData[0].FRDBZJMC;
+            // this.frdbzjhm = res.resultData[0].FRDBZJHM;
+            this.sshy = res.resultData[0].SSHY;
+          });
+      }
+    },
   }
 };
 </script>
