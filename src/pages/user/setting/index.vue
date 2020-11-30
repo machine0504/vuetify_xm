@@ -50,7 +50,7 @@ export default {
   data() {
     return {
       dwlb: [],
-      xtmc: ["全部", "一体化", "交易", "公共"],
+      xtmc: ["全部", "一体化", "交易", "公共","树懒"],
       val1: "",
       val2: "开发企业",
       items: [],
