@@ -2,11 +2,23 @@
   <v-container>
     <v-card class="pa-3">
         <v-alert text color="info">
-            <h4 style="margin-bottom:20px;" class="headline"><v-icon large color="info">mdi-animation</v-icon>业务类别</h4>
+            <h4 @click="test" style="margin-bottom:20px;" class="headline"><v-icon large color="info">mdi-animation</v-icon>业务类别</h4>
             <template>
                 <v-row class="pa-0 ma-0">
                   <v-radio-group v-model="ywxh" row>
                     <v-radio label="存量房转移(不含抵押)" value="15991"></v-radio>
+                    <!-- <v-radio label="存量房转移(含抵押)" value="16181"></v-radio> -->
+                  </v-radio-group>
+                </v-row>
+            </template>
+        </v-alert>
+
+        <v-alert text color="info">
+            <h4 @click="test" style="margin-bottom:20px;" class="headline"><v-icon large color="info">mdi-animation</v-icon>业务细类</h4>
+            <template>
+                <v-row class="pa-0 ma-0">
+                  <v-radio-group v-model="ywxlxh" row>
+                    <v-radio v-for="(item,index) in ywxls" :key="index" :label="item.hdmc" :value="item.ywdyxh"></v-radio>
                     <!-- <v-radio label="存量房转移(含抵押)" value="16181"></v-radio> -->
                   </v-radio-group>
                 </v-row>
@@ -31,7 +43,7 @@
                   <span style="font-size: 16px;"><v-icon size="18" style="width: 10px;margin-top: 0px;margin-right: 4px;">mdi-file-video-outline</v-icon>扫描</span>
               </v-btn>
               <div v-if="captureDeviceTlShow">
-			          <capture-device-tl :ywxh="ywxh" :ywbh="ywbh" :zjhm="zjhm" :grqch="grqch" :data="zjlistData" @upload="captureUploadFn" @hide="hideFn"></capture-device-tl>
+			          <capture-device-tl :ywxh="ywxh" :ywxlxh="ywxlxh" :ywbh="ywbh" :zjhm="zjhm" :grqch="grqch" :data="zjlistData" @upload="captureUploadFn" @hide="hideFn"></capture-device-tl>
               </div>
               <div class="modules-content pt-3" v-for="(up, index) in zjlistData" :key="index">
                 <div class="modules-div">
@@ -108,12 +120,20 @@ import Vue from 'vue';
           canUpload:false,
           captureDeviceTlShow:false,
           imgBase64:'',
+          ywxls:[],
+          ywxlxh:null,
       }
     },
-  created() {
-      this.$http.get('/preHandleMaterial/getUploadList?ywxh='+this.ywxh).then(res => {
-        this.zjlistData = res;
+  async created() {
+			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
+        this.ywxls = res.ywxl;
+        console.log("ywxls==");
+        console.log(this.ywxls);
+        if(this.ywxls.length > 0){
+          this.ywxlxh = this.ywxls[0].ywdyxh;
+        }
       });
+      await this.getUploadListByYwxh2();
   },
 	components: {
       // upLoad: () => import("./index"),
@@ -139,6 +159,9 @@ import Vue from 'vue';
         }
       }
     },
+    ywxlxh(nVal, oVal){
+      this.getUploadListByYwxh2();
+    },
     ywxh(nVal, oVal) {
       if(this.zjhm.length == 18){
         if(this.grqch){
@@ -149,6 +172,17 @@ import Vue from 'vue';
     },
   },
   methods: {
+    test(){
+      console.log("ywxlxh");
+      console.log(this.ywxlxh);
+      console.log("ywxls");
+      console.log(this.ywxls);
+    },
+    async getUploadListByYwxh2(){
+      await this.$http.get('/preHandleMaterial/getUploadList?ywxh='+this.ywxlxh).then(async res => {
+        this.zjlistData = res;
+      });
+    },
     //预览图片
     previewImg(uploadList,index) {
       let newarray = [];
@@ -172,7 +206,7 @@ import Vue from 'vue';
       });
     },
     async getUploadListByYwxh(){
-      await this.$http.get('/preHandleMaterial/getUploadList?ywxh='+this.ywxh).then(async res => {
+      await this.$http.get('/preHandleMaterial/getUploadList?ywxh='+this.ywxlxh).then(async res => {
         console.log("getUploadListByYwxh");
         console.log(res);
         this.zjlistData = res;
@@ -181,6 +215,7 @@ import Vue from 'vue';
             grqch: this.grqch,
             zjhm: this.zjhm,
             ywxh: this.ywxh,
+            ywxlxh: this.ywxlxh,
             zjxh: this.zjlistData[i].wjxh
           }).then((res2) => {
             console.log("material/list");
@@ -279,6 +314,7 @@ import Vue from 'vue';
                 let imgBase64 = reader.result.split(",")[1];
                 this.$http.post("/file/upload", {
                   ywxh: this.ywxh,
+                  ywxlxh: this.ywxlxh,
                   zjxh: this.zjlistData[this.index].wjxh,
                   ywbh: this.ywbh,
                   zjmc: this.zjlistData[this.index].wjmc,
