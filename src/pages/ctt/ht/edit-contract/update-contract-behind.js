@@ -247,7 +247,7 @@ let contractInitOnMounted = async (wdbm, ywbh,mustqm) => {
         ywInfo = {...ywInfo, ...applyInfo}
 
         //保存后依然带入申请数据
-        await initHtContentInputText(ywInfo.htnr, ywInfo, wdbm, ywbh, mustqm)
+        await initHtContentInputText(ywInfo.htnr, ywInfo, wdbm, ywbh, true)
     } else {
         console.log('首次初始化')
         let resp = await queryWdkeyandvalueByWdbm_noLoadingAndErrorMsg(wdbm)
@@ -258,7 +258,7 @@ let contractInitOnMounted = async (wdbm, ywbh,mustqm) => {
         }
         resp.keyvalue = resp.keyvalue || []
 
-        let applyInfo = await queryContractBaseData_noLoadingAndErrorMsg(wdbm, ywbh,true)
+        let applyInfo = await queryContractBaseData_noLoadingAndErrorMsg(wdbm, ywbh,mustqm)
         console.log('baseData', applyInfo)
         applyInfo = ywInfoTranslate(resp.wdlb, applyInfo)
         console.log(applyInfo)
@@ -286,7 +286,7 @@ let contractInitOnMounted = async (wdbm, ywbh,mustqm) => {
         ywInfo.switchCfgInfo = editSwitchCfg
         editDom.innerHTML = editContentHtml
 
-        await initHtContentInputText(editContentHtml, ywInfo, wdbm, ywbh)
+        await initHtContentInputText(editContentHtml, ywInfo, wdbm, ywbh,false)
     }
 
     if (editDom) {
@@ -321,3 +321,30 @@ let timer = (ywbh) => {
 }
 
 export const updateContractContent = timer
+
+let timer_tb = async (ywbh) => {
+
+    let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYw', {
+        ywbh
+    })
+    wdbmList = wdbmList || {}
+    wdbmList = wdbmList.wdbm
+    wdbmList = wdbmList || []
+
+    console.log(wdbmList)
+    let mustqm = false
+    for (let wdbm of wdbmList) {
+        console.log(wdbm)
+        if (wdbm) {
+            try {
+                await contractInitOnMounted(wdbm, ywbh, mustqm)
+                mustqm = false
+            } catch (err) {
+                console.log(err)
+            }
+        }
+    }
+
+}
+
+export const updateContractContentTb = timer_tb
