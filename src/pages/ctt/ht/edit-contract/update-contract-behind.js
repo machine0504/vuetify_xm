@@ -247,7 +247,7 @@ let contractInitOnMounted = async (wdbm, ywbh,mustqm) => {
         ywInfo = {...ywInfo, ...applyInfo}
 
         //保存后依然带入申请数据
-        await initHtContentInputText(ywInfo.htnr, ywInfo, wdbm, ywbh, mustqm)
+        await initHtContentInputText(ywInfo.htnr, ywInfo, wdbm, ywbh, true)
     } else {
         console.log('首次初始化')
         let resp = await queryWdkeyandvalueByWdbm_noLoadingAndErrorMsg(wdbm)
@@ -258,7 +258,7 @@ let contractInitOnMounted = async (wdbm, ywbh,mustqm) => {
         }
         resp.keyvalue = resp.keyvalue || []
 
-        let applyInfo = await queryContractBaseData_noLoadingAndErrorMsg(wdbm, ywbh,true)
+        let applyInfo = await queryContractBaseData_noLoadingAndErrorMsg(wdbm, ywbh,mustqm)
         console.log('baseData', applyInfo)
         applyInfo = ywInfoTranslate(resp.wdlb, applyInfo)
         console.log(applyInfo)
@@ -286,7 +286,7 @@ let contractInitOnMounted = async (wdbm, ywbh,mustqm) => {
         ywInfo.switchCfgInfo = editSwitchCfg
         editDom.innerHTML = editContentHtml
 
-        await initHtContentInputText(editContentHtml, ywInfo, wdbm, ywbh)
+        await initHtContentInputText(editContentHtml, ywInfo, wdbm, ywbh,false)
     }
 
     if (editDom) {
