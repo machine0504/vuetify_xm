@@ -1,7 +1,7 @@
 <template>
-    <div class="bit-tip-com" :style="{textAlign:center?'center':'left'}">
-		<span :style="{whiteSpace:nowrap?'nowrap':'initial',textIndent:center?'0':'10px'}">{{tip}}</span>
-	</div>
+    <div v-if="tip" class="bit-tip-com" :style="{textAlign:center?'center':'left'}">
+			<span :style="{whiteSpace:nowrap?'nowrap':'initial',textIndent:center?'0':'10px'}">{{tip}}</span>
+		</div>
 </template>
 <script>
 export default {
