@@ -321,3 +321,30 @@ let timer = (ywbh) => {
 }
 
 export const updateContractContent = timer
+
+let timer_tb = async (ywbh) => {
+
+    let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYw', {
+        ywbh
+    })
+    wdbmList = wdbmList || {}
+    wdbmList = wdbmList.wdbm
+    wdbmList = wdbmList || []
+
+    console.log(wdbmList)
+    let mustqm = false
+    for (let wdbm of wdbmList) {
+        console.log(wdbm)
+        if (wdbm) {
+            try {
+                await contractInitOnMounted(wdbm, ywbh, mustqm)
+                mustqm = false
+            } catch (err) {
+                console.log(err)
+            }
+        }
+    }
+
+}
+
+export const updateContractContentTb = timer_tb
