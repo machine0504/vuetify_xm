@@ -32,10 +32,28 @@ export default {
       dqgrqch: "",
       grqch: "",
       fddbrzjhm: "",
+      yhdwfzr:""
     };
   },
   created() {
-    if (this.$route.query.grxh) {
+    if (this.$route.query.yhdwfzr) {
+      this.grxh = this.$route.query.grxh;
+      this.dqgrqch = this.$route.query.dqgrqch;
+      this.grqch = this.$route.query.grqch;
+      this.yhdwfzr = this.$route.query.yhdwfzr;
+      let zjhm = JSON.parse(localStorage.getItem("_userinfo")).zjhm;
+      if (zjhm != this.yhdwfzr) {
+        this.$confirm("请单位负责人审核", [
+          {
+            text: "知道了",
+            onPress: () => {
+              this.$router.replace("/index");
+            },
+          },
+        ]);
+      }
+    }
+    else{
       this.grxh = this.$route.query.grxh;
       this.dqgrqch = this.$route.query.dqgrqch;
       this.grqch = this.$route.query.grqch;
