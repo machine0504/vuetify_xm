@@ -131,6 +131,7 @@ export default {
 			ywdy:{},
 			searchData:{
 				grqch:'',
+				dqdwlb:'',
 				zjhm:'',
 				jyywzmzsh:'',
 				hdjdydm:''
@@ -165,9 +166,11 @@ export default {
 				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 					this.searchData.grqch = this.grInfo.grqch;
 					this.searchData.zjhm = this.grInfo.zjhm;
+					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 				}else{
 					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
 					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 				}
 				await this.$loading.show();
 				this.pageData.currPageNo = 1;
