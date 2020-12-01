@@ -31,14 +31,16 @@
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
-      <v-text-field
+      <v-textarea
         dense
         prepend-icon="mdi-map-marker"
         label="通讯地址"
         color="#9575cd"
         v-model="txdz"
         :rules="rules"
-      ></v-text-field>
+        auto-grow
+        rows="1"
+      ></v-textarea>
     </v-col>
     <v-col cols="12" sm="6">
       <v-text-field
