@@ -265,7 +265,7 @@
 			</template>
 		</div>
 		<!-- 家庭成员 弹框 -->
-		<family-members :dialogFamilyMembers="dialogFamilyMembers" @cancel="dialogFamilyMembersCancelFn" @ok="dialogFamilyMembersOkFn"></family-members>
+		<family-members :init="familyInitData" :dialogFamilyMembers="dialogFamilyMembers" @cancel="dialogFamilyMembersCancelFn" @ok="dialogFamilyMembersOkFn"></family-members>
 	</div>
 </template>
 
@@ -357,7 +357,8 @@ export default {
 			skfData: {},
 			isFQR: null, //案列的发起人
 			groupData: [],
-			dialogFamilyMembers: false
+			dialogFamilyMembers: false,
+			familyInitData:{}
 		};
 	},
 	async activated() {
@@ -1199,6 +1200,20 @@ export default {
 						// tip: `请先添加家庭成员，再分享给${this.jdStr}`,
 						tip: '',
 						btns: [
+							// {
+							// 	str: `添加家庭成员`,
+							// 	color: '#FF9652',
+							// 	fn: async () => {
+							// 		this.familyInitData = {
+							// 			getData:[{
+							// 				grqch: this.grInfo.grqch,
+							// 				zjlb: this.grInfo.zjlb,
+							// 				zjhm: this.grInfo.zjhm
+							// 			}]
+							// 		}
+							// 		this.dialogFamilyMembers = true;
+							// 	}
+							// },
 							{
 								str: `分享二维码给${this.jdStr}`,
 								color: '#FF9652',
@@ -1609,22 +1624,6 @@ export default {
 		//添加家庭成员保存
 		dialogFamilyMembersOkFn() {
 			this.dialogFamilyMembers = false;
-		},
-		//获取家庭成员列表
-		async getAllFamilyMenbersFn(callback) {
-			await this.$api
-				.getAllFamilyMenbers({
-					persons: [
-						{
-							grqch: '罗兴龙',
-							zjlb: '居民身份证',
-							zjhm: '340711198402100058'
-						}
-					]
-				})
-				.then(res => {
-					console.log('获取的家庭成员信息:', res);
-				});
 		}
 	}
 };

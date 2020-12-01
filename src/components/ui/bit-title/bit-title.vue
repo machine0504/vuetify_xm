@@ -80,7 +80,7 @@ export default {
 		flex-wrap: wrap;
 		justify-content: flex-end;
 		align-items: center;
-		padding-right: 7px;
+		padding-right: 5px;
 	}
 }
 </style>
