@@ -703,7 +703,9 @@ export default {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
 					//获取上下手业务编号
+					console.log(2)
 					await this.getSSYWBH(async () => {
+						console.log(1)
 						await this.getXSYWBH(async () => {
 							if (callback) {
 								callback();
@@ -964,8 +966,10 @@ export default {
 		//获取上手业务编号
 		async getSSYWBH(callback) {
 			await this.$api.getSSYWBH({ ywbh: this.ywbh }).then(res => {
-				this.ssywbhData = res;
-				this.ssywbhData.ywbh = res.ssywbh;
+				if(res){
+					this.ssywbhData = res;
+					this.ssywbhData.ywbh = res.ssywbh;
+				}
 				if (callback) {
 					callback();
 				}
@@ -1273,7 +1277,7 @@ export default {
 										str: `分享二维码给${ydStr}`,
 										color: 'primary',
 										fn: async () => {
-											if (this.roleTypeData.jd_brsfty == '是') {
+											if (this.roleTypeData.jd_brsfty == '同意') {
 												await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
 											} else {
 												await this.bitKycFn(async () => {
@@ -1306,7 +1310,7 @@ export default {
 									str: `分享二维码给${ydStr}`,
 									color: 'primary',
 									fn: async () => {
-										if (this.roleTypeData.jd_brsfty == '是') {
+										if (this.roleTypeData.jd_brsfty == '同意') {
 											await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
 										} else {
 											await this.bitKycFn(async () => {

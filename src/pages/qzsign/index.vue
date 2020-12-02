@@ -18,7 +18,7 @@
             label="13位防伪码"
             color="#9575cd"
             v-model="fwm"
-            :rules="rules"
+            :rules="rules1"
             maxlength="13"
             :counter="13"
           ></v-text-field>
@@ -64,7 +64,7 @@
     </div>
     <v-row justify="center">
       <v-dialog v-model="dialog" persistent max-width="600px">
-        <v-card>
+        <v-card v-if="isSign">
           <v-card-title>
             <span class="headline">需要上传的数字证书</span>
           </v-card-title>
@@ -99,6 +99,54 @@
               large
               style="font-size: 18px"
             >
+              上传
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+        <v-card v-if="!isSign">
+          <v-card-title>
+            <span class="headline">请输入证书密码</span>
+          </v-card-title>
+          <v-card-text>
+            <v-container>
+              <v-form ref="form" lazy-validation v-model="valid">
+                <v-row>
+                  <v-col cols="12">
+                    <v-text-field
+                      dense
+                      prepend-icon="mdi-lock"
+                      label="证书密码"
+                      :maxlength="18"
+                      color="#9575cd"
+                      :rules="rules"
+                      :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'"
+                      :type="pasShow ? 'text' : 'password'"
+                      @click:append="pasShow = !pasShow"
+                      v-model="password"
+                    ></v-text-field>
+                  </v-col>
+                </v-row>
+              </v-form>
+            </v-container>
+          </v-card-text>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn
+              color="red darken-1"
+              text
+              @click="dialog = false"
+              large
+              style="font-size: 18px"
+            >
+              取消
+            </v-btn>
+            <v-btn
+              color="green darken-1"
+              text
+              @click="SignTest"
+              large
+              style="font-size: 18px"
+            >
               确认
             </v-btn>
           </v-card-actions>
@@ -116,16 +164,22 @@ export default {
       fwm: "",
       valid: true,
       rules: [(v) => !!v || "不能为空"],
+      rules1: [
+        (v) => !!v || "不能为空",
+        (v) => v.length === 13 || "长度不正确",
+      ],
       submitShow: false,
       dialog: false,
       filename: "",
       files: {},
       dwid: "",
+      isSign: true,
+      pasShow: false,
+      password: "",
     };
   },
   created() {
     this.dwid = JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwid;
-    console.log(this.dwid)
   },
   methods: {
     submit() {
@@ -133,7 +187,6 @@ export default {
         this.$http
           .get(`/download?cont=${this.dwmc}&num=${this.fwm}&dwid=${this.dwid}`)
           .then((res) => {
-            //console.log(res);
             this.submitShow = true;
             this.src = "data:image/jpeg;base64," + res;
           });
@@ -144,10 +197,24 @@ export default {
     },
     diaShow() {
       this.dialog = true;
+      this.isSign = true;
     },
     beforeUpload(file) {
-      this.files = file;
-      this.filename = file.name;
+      if (file) {
+        console.log(file);
+        this.files = file;
+        this.filename = file.name;
+      }
+    },
+    SignTest() {
+      if (this.$refs.form.validate()) {
+        this.$bit.router.push("/pdf-view", {
+          pdfUrl: encodeURIComponent(
+            window.baseConfig.baseUrl +
+              `/result?dwid=${this.dwid}&password=${this.password}`
+          ),
+        });
+      }
     },
     uploadFile() {
       if (this.filename === "") {
@@ -157,24 +224,36 @@ export default {
           },
         ]);
       } else {
-        let fileFormData = new FormData();
-        fileFormData.append("file", this.files);
-        fileFormData.append("dwid", this.dwid);
-        this.$http.post("/upload", fileFormData).then((res) => {
-          this.$confirm("上传成功！", [
+        if (
+          this.filename.split(".")[1] === "p12" ||
+          this.filename.split(".")[1] === "cer"
+        ) {
+          let fileFormData = new FormData();
+          fileFormData.append("file", this.files);
+          fileFormData.append("dwid", this.dwid);
+          this.$http.post("/upload", fileFormData).then((res) => {
+            this.$confirm("上传成功！是否试签?", [
+              {
+                text: "否",
+                onPress: () => {
+                  this.$router.replace("/index");
+                },
+              },
+              {
+                text: "是",
+                onPress: () => {
+                  this.isSign = false;
+                },
+              },
+            ]);
+          });
+        } else {
+          this.$confirm("文件格式只支持p12/cer", [
             {
               text: "知道了",
-              onPress: () => {
-                this.$router.replace("/index");
-              },
             },
           ]);
-        });
-        // let requestConfig = {
-        //   headers: {
-        //     "Content-Type": "multipart/form-data",
-        //   },
-        // };
+        }
       }
     },
   },
