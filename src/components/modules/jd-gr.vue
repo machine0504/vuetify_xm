@@ -82,6 +82,14 @@
 										<bit-input disabled auto-grow label="是否持证" v-model="gr.sfcz"></bit-input>
 									</template>
 								</v-col>
+								<v-col v-if="isLYG.indexOf('连云港')!=-1&&config.hdczqllb.indexOf('所有权')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-input required auto-grow label="家庭住房套次" v-model="gr.jtzfts" :rules="formRules.NOEmpty"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input required disabled auto-grow label="家庭住房套次" v-model="gr.jtzfts"></bit-input>
+									</template>
+								</v-col>
 							</template>
 							<!-- 代理人 -->
 							<template v-if="gr.grlb.indexOf('代理')!=-1">
@@ -168,10 +176,12 @@ export default {
 			grData: [],
 			grlbOpts: [],
 			isshow: true,
-			editable:true
+			editable:true,
+			isLYG:null,
 		};
 	},
 	async created() {
+		this.isLYG=window.baseConfig.versionType;
 		this.grData = this.data;
 		await this.getGrlbDicFn(this.config);
 		if(this.config.hdwzh!='首活动'){
