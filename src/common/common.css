@@ -432,7 +432,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 }
 /* bit-jtcy-dialog */
 .bit-jtcy-dialog.v-dialog{
-	height: 90% !important;
+	height: 80% !important;
 }
 .bit-jtcy-dialog.v-dialog .v-card{
 	height: 100%;

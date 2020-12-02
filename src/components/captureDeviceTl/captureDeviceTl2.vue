@@ -74,6 +74,10 @@ export default {
 			type:String,
 			default:''
 		},
+		ywxlxh:{
+			type:String,
+			default:''
+		},
 		ywbh:{
 			type:String,
 			default:''
@@ -159,6 +163,7 @@ export default {
 			if(base64){
 				this.$http.post("/file/upload", {
 					ywxh: this.ywxh,
+					ywxlxh: this.ywxlxh,
 					zjxh: this.indexData.wjxh,
 					ywbh: this.ywbh,
 					zjmc: this.indexData.wjmc,

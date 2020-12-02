@@ -103,11 +103,12 @@ service.interceptors.response.use(async response => {
 			if (response.config['bitload']) {
 				await Vue.prototype.$loading.hide();
 			}
-			if (res.data) {
+			if(res.data){
 				return Promise.resolve(res.data);
-			} else {
+			}else{
 				return Promise.resolve(res);
 			}
+			
 		} else if (res.type == 'nologin' || res.type == 'expire') {
 			//console.log(2)
 			await Vue.prototype.$loading.hide();
