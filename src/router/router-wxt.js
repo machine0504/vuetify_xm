@@ -20,6 +20,14 @@ export default [ {
 			auth: true
 		}
 	}, {
+		path: '/applyzy_xf',
+		name: 'applyzy_xf',
+		component: ( ) => import( '@/pages/apply/applyzy_xf' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
 		path: '/applyzy_self_multiple',
 		name: 'applyzy_self_multiple',
 		component: ( ) => import( '@/pages/apply/applyzy_self_multiple' ),
