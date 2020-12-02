@@ -190,6 +190,10 @@ function menuRouter3(res, typeArray, shzt) {
                 name: sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称+步骤
                 fn: () => {
                     if (shzt === '已审核') {
+                        //铜陵线下
+                        if(window.baseConfig.versionType.indexOf('铜陵') != -1&&Vue.prototype.$bit.deviceType=='PC'&&JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
+                            sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_tlxx');
+                        }
                         Vue.prototype.$bit.router.push(
                             sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
                         );

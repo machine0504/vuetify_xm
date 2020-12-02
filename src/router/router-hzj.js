@@ -122,5 +122,12 @@ export default [
 		meta: {
 			auth: true
 		}
+	}, {
+		path: '/list_tlxx',
+		name: 'list_tlxx',
+		component: ( ) => import( '@/pages/tlxx/list_tlxx' ),
+		meta: {
+			auth: true
+		}
 	}, 
 ] 
