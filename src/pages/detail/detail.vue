@@ -1235,10 +1235,10 @@ export default {
 				if (this.confirmData.yd_qlrsfty == '同意') {
 					//已登同意
 					if (this.confirmData.jd_qlrsfty == '同意') {
+            //触发合同
+            updateContractContent(this.ywbh);
 						if (this.ywdy.hddy.hdczqllb == '抵押权' && this.roleTypeData.hasDyqr == '是' && this.roleTypeData.roleJd == '抵押权人') {
 							//将登已登都同意 抵押权 抵押权人提交
-							//触发合同
-							updateContractContent(this.ywbh);
 							this.btnType = {
 								tip: `确认以上信息如实有效!`,
 								btns: [
