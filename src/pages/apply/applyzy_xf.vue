@@ -648,7 +648,7 @@ export default {
 					ywxh: this.ywxh
 				};
 				console.log(1);
-				await this.$api.getHouseDetail(data).then(async res => {
+				await this.$api.getHouseDetailXF(data).then(async res => {
 						console.log(2);
 						let indexModulesData = await this.$bit.modulesData(res);
 						indexModulesData.ywxh = this.ywxh;
@@ -663,7 +663,12 @@ export default {
 						await this.getLxxxFn(indexModulesData).then(async () => {
 							console.log(3,indexModulesData);
 							//添加代理人
-							await this.addAgentFn(indexModulesData, 'yd');
+							if(this.$bit.isJDFn(indexModulesData,this.ywdy.hddy)=='是'){
+								await this.addAgentFn(indexModulesData, 'jd');
+							}
+							if(this.$bit.isYDFn(indexModulesData,this.ywdy.hddy)=='是'){
+								await this.addAgentFn(indexModulesData, 'yd');
+							}
 							//获取房屋信息之后先保存一次,即先生成业务编号
 							await this.$api.saveData(indexModulesData).then(async res1 => {
 									console.log(4);
@@ -1291,7 +1296,8 @@ export default {
 				}
 				
 			}
-		}
+		},
+		
 	}
 	
 };
