@@ -15,6 +15,7 @@ import thirdLogin from './third-login.js';
 import extDevice from './ext-device-demo'
 import stats from './router-stats'
 import advice from './advice'
+import halfdayNews from './halfdayNews'
 
 Vue.use(Router)
 let router = new Router({
@@ -33,7 +34,8 @@ let router = new Router({
 		...thirdLogin,
         ...extDevice,
 		...stats,
-		...advice
+		...advice,
+		...halfdayNews
 	]
 });
 
