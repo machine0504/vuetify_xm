@@ -4,11 +4,14 @@
 		<template>
 			<div class="search-div">
 				<div class="r">
-					<template>
+					<template v-if="versionType.indexOf('马鞍山')!=-1">
+						<bit-input class="search-input" v-model="searchData.jyywzmzsh" auto-grow label="网签合同编号" placeholder="请输入网签合同编号"></bit-input>
+					</template>
+					<template v-else>
 						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					
-					<v-btn class="search-btn mb-2 ml-2" large color="primary" @click="searchFn">
+					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
 					</v-btn>
@@ -17,7 +20,7 @@
 		</template>
 		<!-- 查询结果 -->
 		<template>
-			<div class="result-div mt-4 mt-md-8 mt-lg-10">
+			<div class="result-div mt-3 mt-md-8 mt-lg-10">
 				<v-data-table
 					class="bit-table"
 					:headers="headers"
@@ -33,8 +36,8 @@
 					v-model="selected"
 				>
 					<!-- 多选 -->
-					<template v-slot:top v-if="listData.length > 0">
-						<div style="width: 100%;line-height: 40px;padding: 0 14px;display: flex;justify-content: flex-end;align-items: center;">
+					<template v-slot:top v-if="listData.length>1">
+						<div style="width: 100%;height: 40px;line-height: 40px;display: flex;justify-content: flex-end;align-items: center;margin-right: -4px;">
 							<v-switch v-model="showSelect" label="住宅+车库(车位)"></v-switch>
 						</div>
 					</template>
@@ -97,10 +100,10 @@
 				
 					<!-- 未获取到或匹配到数据 -->
 					<template v-slot:no-data>
-						<bit-empty tip=""></bit-empty>
+						<bit-empty tip="1"></bit-empty>
 					</template>
 					<template v-slot:no-results>
-						<bit-empty tip=""></bit-empty>
+						<bit-empty tip="2"></bit-empty>
 					</template>
 				</v-data-table>
 			</div>
@@ -172,6 +175,7 @@ export default {
 					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
 					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 				}
+				console.log('初始化...')
 				await this.$loading.show();
 				this.pageData.currPageNo = 1;
 				this.listData = [];
@@ -210,7 +214,12 @@ export default {
 		//获取数据
 		async getListDataFn(callback){
 			await this.$http.post('/businesswqba/getwqbalist', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
-				this.listData = res;
+				if(res){
+					this.listData = res;
+				}else{
+					this.listData = [];
+				}
+				console.log(this.listData)
 				await this.$loading.hide();
 				if (callback) {
 					callback();
