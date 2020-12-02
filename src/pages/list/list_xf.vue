@@ -185,7 +185,8 @@ export default {
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
-					await this.getListDataFn()
+					await this.$loading.hide()
+					//await this.getListDataFn()
 				});
 			}else{
 				this.$confirm('业务序号不能为空!', [{ text: '知道了' }]);
@@ -234,7 +235,7 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(callback){
-			await this.$http.post('/businessgrfc/getkfqyxf', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
+			await this.$http.post('/spxf/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
 				this.listData = res;
 				await this.$loading.hide();
 				if (callback) {
@@ -253,7 +254,10 @@ export default {
 		},
 		//搜索
 		async searchFn(){
-			this.init();
+			//this.init();
+			await this.getListDataFn(async ()=>{
+				await this.$loading.hide()
+			})
 		},
 		//申请业务
 		async goApplyFn(item){

@@ -82,6 +82,10 @@ const getLxxx = async (data) => http.post('/v2/business/getLxxx',data,{bitload:f
 //获取家庭成员信息
 const getAllFamilyMenbers = async (data) => http.post('/organization/management/getAllFamilyMenbers',data,{bitload:false});
 
+//获取房屋现房
+const getHouseDetailXF = async (data) => http.post('/spxf/business/house/info',data,{bitload:false});
+
+
 export default {
 	getGrInfo,
 	getLpbZh1,
@@ -109,5 +113,6 @@ export default {
 	getSSYWBH,
 	getXSYWBH,
 	getLxxx,
-	getAllFamilyMenbers
+	getAllFamilyMenbers,
+	getHouseDetailXF
 }
