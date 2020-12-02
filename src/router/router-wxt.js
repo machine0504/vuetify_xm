@@ -1,192 +1,192 @@
 //路由 applclfyzy 
-export default [
-	{
+export default [ {
 		path: '/wxt-test',
 		name: 'wxt-test',
-		component: () => import('@/pages/test/wxtTest')
-	},{
-	path: '/applyzy_self',
-	name: 'applyzy_self',
-	component: () => import('@/pages/apply/applyzy_test'),
-	meta: {
-		keepAlive: true,
-		auth: true
+		component: ( ) => import( '@/pages/test/wxtTest' )
+	}, {
+		path: '/applyzy_self',
+		name: 'applyzy_self',
+		component: ( ) => import( '@/pages/apply/applyzy_self' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/applyzy_ywq',
+		name: 'applyzy_ywq',
+		component: ( ) => import( '@/pages/apply/applyzy_ywq' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/applyzy_self_multiple',
+		name: 'applyzy_self_multiple',
+		component: ( ) => import( '@/pages/apply/applyzy_self_multiple' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/applyzy_gov',
+		name: 'applyzy_gov',
+		component: ( ) => import( '@/pages/apply/applyzy_gov' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/applyzy_tlxx',
+		name: 'applyzy_tlxx',
+		component: ( ) => import( '@/pages/tlxx/apply_tlxx' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/applyzy_tlxx_ywq',
+		name: 'applyzy_tlxx_ywq',
+		component: ( ) => import( '@/pages/tlxx/apply_tlxx_ywq' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/previewImg',
+		name: 'previewImg',
+		// component: () => import('@/pages/apply/applyzy_gov'),
+		//铜陵线下
+		component: ( ) => import( '@/pages/ext-device/previewImg' ),
+	}, {
+		path: '/applytys',
+		name: 'applytys',
+		component: ( ) => import( '@/pages/apply/applytys' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/applygrm',
+		name: 'applygrm',
+		component: ( ) => import( '@/pages/apply/applygrm' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/applygw',
+		name: 'applygw',
+		component: ( ) => import( '@/pages/apply/applygw' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/applygnr',
+		name: 'applygnr',
+		component: ( ) => import( '@/pages/apply/applygnr' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/validatecode',
+		name: 'validatecode',
+		component: ( ) => import( '@/pages/validatecode/validatecode' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/share',
+		name: 'share',
+		component: ( ) => import( '@/pages/share/share' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/list',
+		name: 'list',
+		component: ( ) => import( '@/pages/list/list' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/list_xf',
+		name: 'list_xf',
+		component: ( ) => import( '@/pages/list/list_xf' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/list_clf',
+		name: 'list_clf',
+		component: ( ) => import( '@/pages/list/list_clf' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/listYuShou',
+		name: 'listYuShou',
+		component: ( ) => import( '@/pages/list/listYuShou' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/detail',
+		name: 'detail',
+		component: ( ) => import( '@/pages/detail/detail' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/detail_tlxx',
+		name: 'detail_tlxx',
+		component: ( ) => import( '@/pages/tlxx/detail_tlxx' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/process',
+		name: 'process',
+		component: ( ) => import( '@/pages/process/process' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/previewImgBDC',
+		name: 'previewImgBDC',
+		component: ( ) => import( '@/pages/process/previewimg' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/pdf-view',
+		name: 'pdf-view',
+		component: ( ) => import( '@/pages/pdfView/pdfView' )
+	}, {
+		path: '/examine',
+		name: 'examine',
+		component: ( ) => import( '@/pages/examine/examine' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/development',
+		name: 'development',
+		component: ( ) => import( '@/pages/development/development' )
+	}, {
+		path: '/scan',
+		name: 'scan',
+		component: ( ) => import( '@/pages/scan/scan' )
+	}, {
+		path: '/search',
+		name: 'search',
+		component: ( ) => import( '@/pages/search/search' )
 	}
-},{path: '/applyzy_ywq',
-	name: 'applyzy_ywq',
-	component: () => import('@/pages/apply/applyzy_ywq'),
-	meta: {
-		keepAlive: true,
-		auth: true
-	}
-},{path: '/applyzy_self_multiple',
-	name: 'applyzy_self_multiple',
-	component: () => import('@/pages/apply/applyzy_self_multiple'),
-	meta: {
-		keepAlive: true,
-		auth: true
-	}
-},{
-	path: '/applyzy_gov',
-	name: 'applyzy_gov',
-	component: () => import('@/pages/apply/applyzy_gov'),
-	meta: {
-		keepAlive: true,
-		auth: true
-	}
-},{
-	path: '/applyzy_tlxx',
-	name: 'applyzy_tlxx',
-	component: () => import('@/pages/tlxx/apply_tlxx'),
-	meta: {
-		keepAlive: true,
-		auth: true
-	}
-},{
-	path: '/applyzy_tlxx_ywq',
-	name: 'applyzy_tlxx_ywq',
-	component: () => import('@/pages/tlxx/apply_tlxx_ywq'),
-	meta: {
-		keepAlive: true,
-		auth: true
-	}
-},{
-	path: '/previewImg',
-	name: 'previewImg',
-	// component: () => import('@/pages/apply/applyzy_gov'),
-	//铜陵线下
-	component: () => import('@/pages/ext-device/previewImg'),
-}, {
-	path: '/applytys',
-	name: 'applytys',
-	component: () => import('@/pages/apply/applytys'),
-	meta: {
-		keepAlive: true,
-		auth: true
-	}
-},
-{
-	path: '/applygrm',
-	name: 'applygrm',
-	component: () => import('@/pages/apply/applygrm'),
-	meta: {
-		keepAlive: true,
-		auth: true
-	}
-}, {
-	path: '/applygw',
-	name: 'applygw',
-	component: () => import('@/pages/apply/applygw'),
-	meta: {
-		keepAlive: true,
-		auth: true
-	}
-}, {
-	path: '/applygnr',
-	name: 'applygnr',
-	component: () => import('@/pages/apply/applygnr'),
-	meta: {
-		keepAlive: true,
-		auth: true
-	}
-}, {
-	path: '/validatecode',
-	name: 'validatecode',
-	component: () => import('@/pages/validatecode/validatecode'),
-	meta: {
-		keepAlive: true,
-		auth: true
-	}
-}, {
-	path: '/share',
-	name: 'share',
-	component: () => import('@/pages/share/share'),
-	meta: {
-		auth: true
-	}
-}, {
-	path: '/list',
-	name: 'list',
-	component: () => import('@/pages/list/list'),
-	meta: {
-		// //新加
-		// keepAlive:true,
-		auth: true
-	}
-}, {
-	path: '/list_clf',
-	name: 'list_clf',
-	component: () => import('@/pages/list/list_clf'),
-	meta: {
-		// //新加
-		// keepAlive:true,
-		auth: true
-	}
-}, {
-	path: '/listYuShou',
-	name: 'listYuShou',
-	component: () => import('@/pages/list/listYuShou'),
-	meta: {
-		// //新加
-		// keepAlive:true,
-		auth: true
-	}
-}, {
-	path: '/detail',
-	name: 'detail',
-	component: () => import('@/pages/detail/detail'),
-	meta: {
-		keepAlive: true,
-		auth: true
-	}
-}, {
-	path: '/detail_tlxx',
-	name: 'detail_tlxx',
-	// component: () => import('@/pages/apply/applyzy_gov'),
-	//铜陵线下
-	component: () => import('@/pages/tlxx/detail_tlxx'),
-	meta: {
-		keepAlive: true,
-		auth: true
-	}
-}, 
-{
-	path: '/process',
-	name: 'process',
-	component: () => import('@/pages/process/process'),
-	meta: {
-		auth: true
-	}
-}, {
-	path: '/previewImgBDC',
-	name: 'previewImgBDC',
-	component: () => import('@/pages/process/previewimg'),
-	meta: {
-		auth: true
-	}
-},{
-	path: '/pdf-view',
-	name: 'pdf-view',
-	component: () => import('@/pages/pdfView/pdfView')
-}, {
-	path: '/examine',
-	name: 'examine',
-	component: () => import('@/pages/examine/examine'),
-	meta: {
-		keepAlive: true,
-		auth: true
-	}
-}, {
-	path: '/development',
-	name: 'development',
-	component: () => import('@/pages/development/development')
-}, {
-	path: '/scan',
-	name: 'scan',
-	component: () => import('@/pages/scan/scan')
-}, {
-	path: '/search',
-	name: 'search',
-	component: () => import('@/pages/search/search')
-}
 ]
