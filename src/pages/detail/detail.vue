@@ -379,8 +379,8 @@
 						<v-row justify="center">
 							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 								<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
-								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;min-width: 90px;">
-									<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" :color="btn.color ? btn.color : 'primary'" @click="btn.fn">
+								<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;min-width: 90px;">
+									<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" dark :color="btn.color ? btn.color : '#FF9652'" @click="btn.fn">
 										{{ btn.str }}
 									</v-btn>
 								</div>
@@ -1352,21 +1352,39 @@ export default {
 					//已网签 是买方发起  未网签 开发商发起
 					if (this.modulesData.hd.cjrdwxh == this.grInfo.dwinfo.dwxh && this.modulesData.hd.cjrxh == this.grInfo.grxh) {
 						this.btnType = {
-							tip: `确认以上信息如实有效!`,
-							btns: [
+							tip: `请确认所有买方录入后，再提交管理部门`,
+							btns:[
 								{
-									str: `提交管理部门受理`,
-									color: 'primary',
+									str: `分享二维码给${this.jdStr}`,
+									color: '#FF9652',
 									fn: async () => {
-										await this.signature(async () => {
-											await this.saveFn(async () => {
-												await this.submitFn(true);
+										await this.bitKycFn(async () => {
+											await this.signature(async () => {
+												await this.saveFn(async () => {
+													await this.ywConfirm(
+														async () => {
+															await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
+														});
+												});
+											});
+										});
+									}
+								},
+								{
+									str: `提交管理部门审核`,
+									color: '#FF9652',
+									fn: async () => {
+										await this.bitKycFn(async () => {
+											await this.signature(async () => {
+												await this.saveFn(async () => {
+													await this.submitFn(true);
+												});
 											});
 										});
 									}
 								}
 							]
-						};
+						}
 					}
 				}
 			}
@@ -1411,6 +1429,7 @@ export default {
 		},
 		//确认 20200922 修改
 		async ywConfirm(callback, opt) {
+			if(opt == void 0){opt={}}
 			await this.$loading.show();
 			await this.$api
 				.ywConfirm({ ywbh: this.ywbh, sfty: '同意', ...opt })
