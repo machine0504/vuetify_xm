@@ -489,6 +489,28 @@ const returnModulesConfigFn = async ( ywdy, ywxh, ywxl ) => {
 	} )
 }
 
+//根据hddy返回grlb 转移
+const retrunGRLBFn = (hddy)=>{
+	let obj = {
+		jd:'',
+		yd:''
+	}
+	if(hddy.hdczqllb=='所有权'){
+		obj.jd = '受让方';
+		obj.yd = '出让方';
+	}else if(hddy.hdczqllb=='抵押权'){
+		obj.jd = '抵押权人';
+		obj.yd = '抵押人';
+	}else if(hddy.hdczqllb=='用益权'){
+		obj.jd = '承租人';
+		obj.yd = '出租人';
+	}else if(hddy.hdczqllb=='限制权'){
+		obj.jd = '被限制方';
+		obj.yd = '限制方';
+	}
+	return obj;
+}
+
 //调用原生方法
 const pluginsInit = ( ) => {
 	if ( window.cordova ) {
@@ -620,9 +642,226 @@ const isKFQYFn = ()=>{
 	return isKFQYStr;
 }
 
+//自动添加登录人为将登人和将登权利 非家庭单位为代理人
+const addJDGRFn = (modulesData,hddy)=>{
+	let grInfo = JSON.parse(storage.getItem('_userinfo'));
+	//判断登录人是否是将登
+	let isJD = isJDFn(modulesData);
+	if(isJD=='否'){
+		if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+			//个人
+			modulesData.jd_gr.unshift({
+				qllb: hddy.hdczqllb,
+				grlb: retrunGRLBFn(hddy).jd,
+				grqch: grInfo.grqch,
+				zjlb: grInfo.zjlb,
+				zjhm: grInfo.zjhm,
+				lxdh: grInfo.lxdh?grInfo.lxdh:'',
+				hj: grInfo.hj?grInfo.hj:'',
+				wxno: grInfo.wxno?grInfo.wxno:'',
+				dz: grInfo.dz?grInfo.dz:'',
+				mz: grInfo.mz?grInfo.mz:'',
+				gj: grInfo.gj?grInfo.gj:'',
+				sshy: grInfo.sshy?grInfo.sshy:'',
+				fzjg:grInfo.fzjg?grInfo.fzjg:'',
+				sfyx: '1'
+			});
+			//个人权利
+			
+		}else{
+			//单位 代理人
+			modulesData.jd_gr.unshift({
+				qllb: hddy.hdczqllb,
+				grlb: retrunGRLBFn(hddy).jd,
+				grqch: grInfo.dwinfo.dwqch,
+				zjlb: grInfo.dwinfo.zjlb,
+				zjhm: grInfo.dwinfo.zjhm,
+				lxdh: grInfo.dwinfo.lxdh?grInfo.dwinfo.lxdh:'',
+				wxno: grInfo.dwinfo.wxno?grInfo.dwinfo.wxno:'',
+				dz: grInfo.dwinfo.dz?grInfo.dwinfo.dz:'',
+				sshy: grInfo.dwinfo.sshy?grInfo.dwinfo.sshy:'',
+				fzjg:grInfo.fzjg?grInfo.fzjg:'',
+				sfyx: '1'
+			});
+			//单位 代理人
+			modulesData.jd_gr.unshift({
+				qllb: hddy.hdczqllb,
+				grlb: retrunGRLBFn(hddy).jd+'受托代理',
+				grqch: grInfo.grqch,
+				zjlb: grInfo.zjlb,
+				zjhm: grInfo.zjhm,
+				lxdh: grInfo.lxdh?grInfo.lxdh:'',
+				hj: grInfo.hj?grInfo.hj:'',
+				wxno: grInfo.wxno?grInfo.wxno:'',
+				dz: grInfo.dz?grInfo.dz:'',
+				mz: grInfo.mz?grInfo.mz:'',
+				gj: grInfo.gj?grInfo.gj:'',
+				sshy: grInfo.sshy?grInfo.sshy:'',
+				fzjg:grInfo.fzjg?grInfo.fzjg:'',
+				sfyx: '1'
+			})
+		}
+	}
+	return modulesData;
+}
 
+//添加权利 将登 
+const addJDQLFn = (modulesData,hddy,grData,data)=>{
+	if(data == void 0){data = {}}
+	let defaultQLObj;
+	let defaultGRObj;
+	if(grData&&grData.dwinfo){
+		if(grData.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+			defaultGRObj = {
+				grqch:grData.grqch,
+				zjlb:grData.zjlb?grData.zjlb:'',
+				zjhm:grData.zjhm,
+			}
+		}else{
+			defaultGRObj = {
+				grqch:grData.dwinfo.grqch,
+				zjlb:grData.dwinfo.zjlb?grData.dwinfo.zjlb:'',
+				zjhm:grData.dwinfo.zjhm,
+			}
+		}
+	}else{
+		defaultGRObj = {}
+	}
+	if(hddy.hdczqllb=='所有权'){
+		defaultQLObj= {
+			fwdm: modulesData.yd_ql.syq[0].fwdm?modulesData.yd_ql.syq[0].fwdm:'',
+			djdydm: modulesData.yd_ql.syq[0].djdydm?modulesData.yd_ql.syq[0].djdydm:'',
+			hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm?modulesData.yd_ql.dyq[0].hdjdydm:'',
+			cjjg: modulesData.yd_ql.syq[0].cjjg?modulesData.yd_ql.syq[0].cjjg:'',
+			htsxrq: modulesData.yd_ql.syq[0].htsxrq?modulesData.yd_ql.syq[0].htsxrq:'',
+			htzzrq: modulesData.yd_ql.syq[0].htzzrq?modulesData.yd_ql.syq[0].htzzrq:'',
+			qlqsrq: modulesData.yd_ql.syq[0].qlqsrq?modulesData.yd_ql.syq[0].qlqsrq:'',
+			qljsrq: modulesData.yd_ql.syq[0].qljsrq?modulesData.yd_ql.syq[0].qljsrq:'',
+			// djywzmzshm: modulesData.yd_ql.syq[0].djywzmzshm?modulesData.yd_ql.syq[0].djywzmzshm:'',
+			// jyywzmzshm: modulesData.yd_ql.dyq[0].jyywzmzshm?modulesData.yd_ql.dyq[0].jyywzmzshm:'',
+			qllx: modulesData.yd_ql.syq[0].qllx?modulesData.yd_ql.syq[0].qllx:'',
+			pgjg: modulesData.yd_ql.syq[0].pgjg?modulesData.yd_ql.syq[0].pgjg:'',
+			qlxz: modulesData.yd_ql.syq[0].qlxz?modulesData.yd_ql.syq[0].qlxz:''
+		}
+		modulesData.jd_ql.syq.unshift({...defaultQLObj,...defaultGRObj,...data});
+	}else if(hddy.hdczqllb=='抵押权'){
+		defaultQLObj= {
+			fwdm: modulesData.yd_ql.dyq[0].fwdm?modulesData.yd_ql.dyq[0].fwdm:'',
+			djdydm: modulesData.yd_ql.dyq[0].djdydm?modulesData.yd_ql.dyq[0].djdydm:'',
+			hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm?modulesData.yd_ql.dyq[0].hdjdydm:'',
+			cjjg: modulesData.yd_ql.dyq[0].cjjg?modulesData.yd_ql.dyq[0].cjjg:'',
+			htsxrq: modulesData.yd_ql.dyq[0].htsxrq?modulesData.yd_ql.dyq[0].htsxrq:'',
+			htzzrq: modulesData.yd_ql.dyq[0].htzzrq?modulesData.yd_ql.dyq[0].htzzrq:'',
+			qlqsrq: modulesData.yd_ql.dyq[0].qlqsrq?modulesData.yd_ql.dyq[0].qlqsrq:'',
+			qljsrq: modulesData.yd_ql.dyq[0].qljsrq?modulesData.yd_ql.dyq[0].qljsrq:'',
+			// djywzmzshm: modulesData.yd_ql.dyq[0].djywzmzshm?modulesData.yd_ql.dyq[0].djywzmzshm:'',
+			// jyywzmzshm: modulesData.yd_ql.dyq[0].jyywzmzshm?modulesData.yd_ql.dyq[0].jyywzmzshm:'',
+			qllx: modulesData.yd_ql.dyq[0].qllx?modulesData.yd_ql.dyq[0].qllx:'',
+			pgjg: modulesData.yd_ql.dyq[0].pgjg?modulesData.yd_ql.dyq[0].pgjg:'',
+			qlxz: modulesData.yd_ql.dyq[0].qlxz?modulesData.yd_ql.dyq[0].qlxz:''
+		}
+		modulesData.jd_ql.dyq.unshift({...defaultQLObj,...defaultGRObj,...data});
+	}else if(hddy.hdczqllb=='用益权'){
+		defaultQLObj= {
+			fwdm: modulesData.yd_ql.yyq[0].fwdm?modulesData.yd_ql.yyq[0].fwdm:'',
+			djdydm: modulesData.yd_ql.yyq[0].djdydm?modulesData.yd_ql.yyq[0].djdydm:'',
+			hdjdydm: modulesData.yd_ql.yyq[0].hdjdydm?modulesData.yd_ql.yyq[0].hdjdydm:'',
+			cjjg: modulesData.yd_ql.yyq[0].cjjg?modulesData.yd_ql.yyq[0].cjjg:'',
+			htsxrq: modulesData.yd_ql.yyq[0].htsxrq?modulesData.yd_ql.yyq[0].htsxrq:'',
+			htzzrq: modulesData.yd_ql.yyq[0].htzzrq?modulesData.yd_ql.yyq[0].htzzrq:'',
+			qlqsrq: modulesData.yd_ql.yyq[0].qlqsrq?modulesData.yd_ql.yyq[0].qlqsrq:'',
+			qljsrq: modulesData.yd_ql.yyq[0].qljsrq?modulesData.yd_ql.yyq[0].qljsrq:'',
+			// djywzmzshm: modulesData.yd_ql.yyq[0].djywzmzshm?modulesData.yd_ql.yyq[0].djywzmzshm:'',
+			// jyywzmzshm: modulesData.yd_ql.yyq[0].jyywzmzshm?modulesData.yd_ql.yyq[0].jyywzmzshm:'',
+			qllx: modulesData.yd_ql.yyq[0].qllx?modulesData.yd_ql.yyq[0].qllx:'',
+			pgjg: modulesData.yd_ql.yyq[0].pgjg?modulesData.yd_ql.yyq[0].pgjg:'',
+			qlxz: modulesData.yd_ql.yyq[0].qlxz?modulesData.yd_ql.yyq[0].qlxz:''
+		}
+		modulesData.jd_ql.yyq.unshift({...defaultQLObj,...defaultGRObj,...data});
+	}else if(hddy.hdczqllb=='限制权'){
+		defaultQLObj= {
+			fwdm: modulesData.yd_ql.xzq[0].fwdm?modulesData.yd_ql.xzq[0].fwdm:'',
+			djdydm: modulesData.yd_ql.xzq[0].djdydm?modulesData.yd_ql.xzq[0].djdydm:'',
+			hdjdydm: modulesData.yd_ql.xzq[0].hdjdydm?modulesData.yd_ql.xzq[0].hdjdydm:'',
+			cjjg: modulesData.yd_ql.xzq[0].cjjg?modulesData.yd_ql.xzq[0].cjjg:'',
+			htsxrq: modulesData.yd_ql.xzq[0].htsxrq?modulesData.yd_ql.xzq[0].htsxrq:'',
+			htzzrq: modulesData.yd_ql.xzq[0].htzzrq?modulesData.yd_ql.xzq[0].htzzrq:'',
+			qlqsrq: modulesData.yd_ql.xzq[0].qlqsrq?modulesData.yd_ql.xzq[0].qlqsrq:'',
+			qljsrq: modulesData.yd_ql.xzq[0].qljsrq?modulesData.yd_ql.xzq[0].qljsrq:'',
+			// djywzmzshm: modulesData.yd_ql.xzq[0].djywzmzshm?modulesData.yd_ql.xzq[0].djywzmzshm:'',
+			// jyywzmzshm: modulesData.yd_ql.xzq[0].jyywzmzshm?modulesData.yd_ql.xzq[0].jyywzmzshm:'',
+			qllx: modulesData.yd_ql.xzq[0].qllx?modulesData.yd_ql.xzq[0].qllx:'',
+			pgjg: modulesData.yd_ql.xzq[0].pgjg?modulesData.yd_ql.xzq[0].pgjg:'',
+			qlxz: modulesData.yd_ql.xzq[0].qlxz?modulesData.yd_ql.xzq[0].qlxz:''
+		}
+		modulesData.jd_ql.xzq.unshift({...defaultQLObj,...defaultGRObj,...data});
+	}
+	return modulesData;
+}
 
-
+//自动添加登录人为代理人
+const addDLRFn = (modulesData,hddy,type)=>{
+	let grInfo = JSON.parse(storage.getItem('_userinfo'));
+	if(type=='yd'||type=='YD'||type=='yD'||type=='Yd'||type=='已登'){
+		if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+			//判断当前登录人是否已经是已登代理人
+			let isYdDlr = false;
+			modulesData.yd_gr.forEach(val => {
+				if (val.grlb.indexOf('代理') != -1 && val.grqch == grInfo.grqch && val.zjhm == grInfo.zjhm) {
+					isYdDlr = true;
+				}
+			});
+			if(!isYdDlr&&isYDFn(modulesData,hddy)=='否'){
+				modulesData.yd_gr.unshift({
+					qllb: hddy.hdczqllb,
+					grlb: retrunGRLBFn(hddy).yd+'受托代理',
+					grqch: grInfo.grqch,
+					zjlb: grInfo.zjlb,
+					zjhm: grInfo.zjhm,
+					lxdh: grInfo.lxdh?grInfo.lxdh:'',
+					hj: grInfo.hj?grInfo.hj:'',
+					wxno: grInfo.wxno?grInfo.wxno:'',
+					dz: grInfo.dz?grInfo.dz:'',
+					mz: grInfo.mz?grInfo.mz:'',
+					gj: grInfo.gj?grInfo.gj:'',
+					sshy: grInfo.sshy?grInfo.sshy:'',
+					fzjg:grInfo.fzjg?grInfo.fzjg:'',
+					sfyx: '1'
+				});
+			}
+		}
+	}
+	if(type=='jd'||type=='JD'||type=='jD'||type=='Jd'||type=='将登'){
+		if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+			//判断当前登录人是否已经是已登代理人
+			let isJdDlr = false;
+			modulesData.yd_gr.forEach(val => {
+				if (val.grlb.indexOf('代理') != -1 && val.grqch == grInfo.grqch && val.zjhm == grInfo.zjhm) {
+					isJdDlr = true;
+				}
+			});
+			if(!isJdDlr&&isJDFn(modulesData,hddy)=='否'){
+				modulesData.jd_gr.unshift({
+					qllb: hddy.hdczqllb,
+					grlb: retrunGRLBFn(hddy).jd+'受托代理',
+					grqch: grInfo.grqch,
+					zjlb: grInfo.zjlb,
+					zjhm: grInfo.zjhm,
+					lxdh: grInfo.lxdh?grInfo.lxdh:'',
+					hj: grInfo.hj?grInfo.hj:'',
+					wxno: grInfo.wxno?grInfo.wxno:'',
+					dz: grInfo.dz?grInfo.dz:'',
+					mz: grInfo.mz?grInfo.mz:'',
+					gj: grInfo.gj?grInfo.gj:'',
+					sshy: grInfo.sshy?grInfo.sshy:'',
+					fzjg:grInfo.fzjg?grInfo.fzjg:'',
+					sfyx: '1'
+				});
+			}
+		}
+	}
+	return modulesData;
+}
 
 
 export default {
@@ -642,9 +881,13 @@ export default {
 	housesGroupFn,
 	modulesData,
 	returnModulesConfigFn,
+	retrunGRLBFn,
 	pluginsInit,
 	isSCDYFn,
 	isJDFn,
 	isYDFn,
-	isKFQYFn
+	isKFQYFn,
+	addJDGRFn,
+	addJDQLFn,
+	addDLRFn
 }
