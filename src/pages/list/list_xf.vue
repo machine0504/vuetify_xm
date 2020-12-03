@@ -8,7 +8,7 @@
 						<bit-input class="search-input" v-model="searchData.jyywzmzsh" auto-grow label="网签合同编号" placeholder="请输入网签合同编号"></bit-input>
 					</template>
 					<template v-else>
-						<bit-input class="search-input" v-model="searchData.dwqch" auto-grow label="开发企业全称" placeholder="请输入开发企业全称"></bit-input>
+						<bit-input v-if="$bit.isKFQYFn()=='否'" class="search-input" v-model="searchData.dwqch" auto-grow label="开发企业全称" placeholder="请输入开发企业全称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					
@@ -37,7 +37,7 @@
 					v-model="selected"
 				>
 					<!-- 多选 -->
-					<template v-slot:top v-if="listData.length>1">
+					<template v-slot:top v-if="listData.length>1&&versionType.indexOf('盐城')!=-1">
 						<div style="width: 100%;height: 40px;line-height: 40px;display: flex;justify-content: flex-end;align-items: center;margin-right: -4px;">
 							<v-switch v-model="showSelect" label="住宅+车库(车位)"></v-switch>
 						</div>
@@ -245,10 +245,9 @@ export default {
 		},
 		//搜索
 		async searchFn(){
-			//this.init();
-			await this.getListDataFn(async ()=>{
-				await this.$loading.hide()
-			})
+			await this.$loading.show()
+			this.pageData.currPageNo = 1;
+			await this.getListDataFn()
 		},
 		//申请业务
 		async goApplyFn(item){
