@@ -143,17 +143,6 @@
 				</v-form>
 			</div>
 
-			<div class="pa-2" v-show="Step == 4">
-				<v-form ref="form4" lazy-validation>
-					<!-- 水电气有线电视过户 -->
-					<template>
-						<gh title="'水、电、气、有线电视联动过户" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh">
-							<span :class="inputGroup('水电气', 4)"></span>
-						</gh>
-					</template>
-				</v-form>
-			</div>
-
 			<div class="pa-2" v-show="Step == 1">
 				<v-form ref="form1" lazy-validation>
 					<!-- 模块 转移 注释将登-->
@@ -234,7 +223,6 @@ import ydF from '@/components/modules/yd-f.vue';
 import jdF from '@/components/modules/jd-f.vue';
 import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
-import gh from '@/components/modules/gh.vue';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import ems from '@/components/modules/ems.vue';
@@ -245,7 +233,6 @@ export default {
 		ydF,
 		ydQl,
 		upLoad,
-		gh,
 		htwh,
 		htyl,
 		ems
@@ -648,7 +635,7 @@ export default {
 					ywxh: this.ywxh
 				};
 				console.log(1);
-				await this.$api.getHouseDetailXF(data).then(async res => {
+				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
 						console.log(2);
 						let indexModulesData = await this.$bit.modulesData(res);
 						indexModulesData.ywxh = this.ywxh;
@@ -990,63 +977,47 @@ export default {
 				qllb = '限制权';
 			}
 			grlb = this.returnGRLBFn();
-			//已登只有一个人
-			if (yd_gr_arr.length == 1) {
+			//现房 开发企业发起  开发企业提交
+			//买方发起 只有未预告 未备案  买方提交 否则卡发企业提交
+			
+			if(this.$bit.isKFQYFn()=='否'){
 				this.btnType = {
-					// tip: '确认以上信息如实有效!',
-					tip: '',
-					btns: [
+					tip: `请确认所有买方录入后，再提交管理部门`,
+					btns:[
 						{
 							str: `分享二维码给${this.jdStr}`,
 							color: '#FF9652',
 							fn: async () => {
-								await this.signature(async () => {
-									await this.saveFn(async () => {
-										await this.ywConfirm(
-											async () => {
-												await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
-											},
-											{
-												sfyd,
-												qllb,
-												grlb
-											}
-										);
+								await this.bitKycFn(async () => {
+									await this.signature(async () => {
+										await this.saveFn(async () => {
+											await this.ywConfirm(
+												async () => {
+													await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
+												},{sfyd,qllb,grlb});
+										});
 									});
 								});
 							}
-						}
-					]
-				};
-			} else if (yd_gr_arr.length > 1) {
-				this.btnType = {
-					// tip: '确认以上信息如实有效!',
-					tip: '',
-					btns: [
+						},
 						{
-							str: `分享二维码给其他${this.ydStr}同意`,
+							str: `提交管理部门审核`,
 							color: '#FF9652',
 							fn: async () => {
-								await this.signature(async () => {
-									await this.saveFn(async () => {
-										await this.ywConfirm(
-											async () => {
-												await this.shareFn(this.ydStr, '/validatecode', 'autofill=' + ydQl);
-											},
-											{
-												sfyd,
-												qllb,
-												grlb
-											}
-										);
+								await this.bitKycFn(async () => {
+									await this.signature(async () => {
+										await this.saveFn(async () => {
+											await this.submitFn(true);
+										});
 									});
 								});
 							}
 						}
 					]
-				};
+				}
 			}
-			console.log('按钮,', JSON.stringify(this.btnType));
+		
+			
 			if (callback) {
 				callback();
 			}
@@ -1295,6 +1266,92 @@ export default {
 					}, e);
 				}
 				
+			}
+		},
+		//提交审核
+		async submitFn(validate) {
+			//validate true 不需要同意验证 validate 默认需要同意验证
+			if (!validate) {
+				validate = false;
+			}
+			await this.$loading.show();
+			//验证数据 必须要有权利人
+			let canSave1 = false;
+			this.modulesData.jd_gr.forEach(val => {
+				if (this.ywdy.hddy.hdczqllb == '所有权' && val.grlb == '受让方') {
+					canSave1 = true;
+				} else if (this.ywdy.hddy.hdczqllb == '抵押权' && val.grlb == '抵押权人') {
+					canSave1 = true;
+				} else if (this.ywdy.hddy.hdczqllb == '用益权' && val.grlb == '承租方') {
+					canSave1 = true;
+				} else if (this.ywdy.hddy.hdczqllb == '限制权' && val.grlb == '限制方') {
+					canSave1 = true;
+				}
+			});
+			let canSave2 = false;
+			this.modulesData.yd_gr.forEach(val => {
+				if (this.ywdy.hddy.hdczqllb == '所有权' && val.grlb == '出让方') {
+					canSave2 = true;
+				} else if (this.ywdy.hddy.hdczqllb == '抵押权' && val.grlb == '抵押人') {
+					canSave2 = true;
+				} else if (this.ywdy.hddy.hdczqllb == '用益权' && val.grlb == '出租方') {
+					canSave2 = true;
+				} else if (this.ywdy.hddy.hdczqllb == '限制权' && val.grlb == '被限制方') {
+					canSave2 = true;
+				}
+			});
+			//提交审核
+			if (canSave1 && canSave2) {
+				if ((this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意') || validate) {
+					await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res => {
+							//根据ywdy.hddy.hdjgx=='串案'来判断是否还有下一手
+							if (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案') {
+								await this.getXSYWBH(async () => {
+									if (this.xsywbhData) {
+										await this.$loading.hide();
+										await this.$confirm(`提交成功！请${this.jdStr}继续完成抵押业务`, [
+											{
+												text: '知道了',
+												onPress: async () => {
+													await this.$bit.router.replace('/detail', { ywbh: this.ywbh, ywxh: this.ywxh });
+													this.refreshCurrentPageFn();
+												}
+											}
+										]);
+									} else {
+										await this.$loading.hide();
+										await this.$confirm('提交成功!', [
+											{
+												text: '知道了',
+												onPress: async () => {
+													await this.$bit.router.replace('/list');
+												}
+											}
+										]);
+									}
+								});
+							} else {
+								await this.$loading.hide();
+								await this.$confirm('提交成功!', [
+									{
+										text: '知道了',
+										onPress: async () => {
+											await this.$bit.router.replace('/list');
+										}
+									}
+								]);
+							}
+						})
+						.catch(async err => {
+							await this.$loading.hide();
+						});
+				} else {
+					await this.$loading.hide();
+					await this.$confirm(`权利人未全部确认!`, [{ text: '知道了' }]);
+				}
+			} else {
+				await this.$loading.hide();
+				await this.$confirm(`缺少权利人!`, [{ text: '知道了' }]);
 			}
 		},
 		

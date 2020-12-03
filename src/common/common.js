@@ -578,6 +578,7 @@ const	isJDFn = (modulesData,hddy)=>{
 	}else{
 		isJDStr = '否'
 	}
+	console.log('是否已登:',isJDStr);
 	return isJDStr;
 }
 
@@ -602,6 +603,7 @@ const isYDFn = (modulesData,hddy)=>{
 	}else{
 		isYDStr = '否'
 	}
+	console.log('是否已登:',isYDStr);
 	return isYDStr;
 }
 
@@ -614,8 +616,11 @@ const isKFQYFn = ()=>{
 	}else{
 		isKFQYStr = '否';
 	}
-	console.log('是否开发企业:',isKFQYStr)
+	console.log('是否开发企业:',isKFQYStr);
+	return isKFQYStr;
 }
+
+
 
 
 

@@ -591,9 +591,7 @@ export default {
 		},
 		//根据业务编号获取是否同意
 		async getRightHolderConfirmData(callback) {
-			await this.$api
-				.getRightHolderConfirmData({ ywbh: `${this.ywbh}` })
-				.then(async res => {
+			await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(async res => {
 					this.confirmData = res;
 					console.log('确认的状态：', this.confirmData);
 
