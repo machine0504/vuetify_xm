@@ -42,6 +42,17 @@
 																	:rules="formRules.moneyRules"
 																></bit-input>
 															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="+modulesData.hd.ywxlxh==18297">
+																<bit-input
+																	required
+																	uppercase
+																	auto-grow
+																	label="实付购房款"
+																	v-model="modulesData.yd_ql.syq[0].pgjg"
+																	suffix="元"
+																	:rules="formRules.moneyRules"
+																></bit-input>
+															</v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-select
 																	auto-grow
@@ -142,7 +153,52 @@
 					</div>
 				</v-form>
 			</div>
-
+			<div class="pa-2" v-show="Step == 16">
+				<v-form ref="form1" lazy-validation>
+					<!-- 模块 转移 注释将登-->
+					<template v-if="pageConfig && pageConfig.sort.length > 0">
+						<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
+							<!-- 将登人 -->
+							<template v-if="sort.module == 'jd_gr'">
+								<!-- :title="sort.showName" -->
+								<jd-gr notitle :data="modulesData.jd_gr" :canAddQlr="false" :canDelQlr="false" :config="{ qllb: sort.qllb, ...ywdy.hddy }">
+									<span :class="inputGroup(jd_gr_name, 16)"></span>
+								</jd-gr>
+							</template>
+						</div>
+					</template>
+				</v-form>
+			</div>
+			<div class="pa-2" v-show="Step == 17">
+				<v-form ref="form3" lazy-validation>
+					<!-- 模块 转移 注释将登-->
+					<template v-if="pageConfig && pageConfig.sort.length > 0">
+						<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
+							<!-- 将登权 -->
+							<template v-if="sort.module == 'jd_ql'">
+								<jd-ql notitle :data="modulesData.jd_ql" :editAble="true" :canDel="false" :grData="modulesData.jd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }">
+									<span :class="inputGroup(jd_ql_name, 17)"></span>
+								</jd-ql>
+							</template>
+						</div>
+					</template>
+				</v-form>
+			</div>
+			
+			<div class="pa-2" v-show="Step == 2">
+				<v-form ref="form2" lazy-validation>
+					<!-- 模块 转移 注释将登-->
+					<template v-if="pageConfig && pageConfig.sort.length > 0">
+						<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
+							<!-- 已登房 -->
+							<template v-if="sort.module == 'yd_f'">
+								<yd-f :data="modulesData.yd_f" :config="{ qllb: sort.qllb, ...ywdy.hddy }"><span :class="inputGroup(yd_f_name, 2)"></span></yd-f>
+							</template>
+						</div>
+					</template>
+				</v-form>
+			</div>
+			
 			<div class="pa-2" v-show="Step == 1">
 				<v-form ref="form1" lazy-validation>
 					<!-- 模块 转移 注释将登-->
@@ -154,20 +210,6 @@
 								<yd-gr :data="modulesData.yd_gr" :canAddQlr="false" :canDelQlr="false" :config="{ qllb: sort.qllb, ...ywdy.hddy }">
 									<span :class="inputGroup(yd_gr_name, 1)"></span>
 								</yd-gr>
-							</template>
-						</div>
-					</template>
-				</v-form>
-			</div>
-
-			<div class="pa-2" v-show="Step == 2">
-				<v-form ref="form2" lazy-validation>
-					<!-- 模块 转移 注释将登-->
-					<template v-if="pageConfig && pageConfig.sort.length > 0">
-						<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
-							<!-- 已登房 -->
-							<template v-if="sort.module == 'yd_f'">
-								<yd-f :data="modulesData.yd_f" :config="{ qllb: sort.qllb, ...ywdy.hddy }"><span :class="inputGroup(yd_f_name, 2)"></span></yd-f>
 							</template>
 						</div>
 					</template>
@@ -230,8 +272,10 @@ import ems from '@/components/modules/ems.vue';
 export default {
 	components: {
 		ydGr,
+		jdGr,
 		ydF,
 		ydQl,
+		jdQl,
 		upLoad,
 		htwh,
 		htyl,
@@ -251,9 +295,11 @@ export default {
 				timeStemp: null
 			},
 			yd_gr_name: '',
+			jd_gr_name: '',
 			hd_name: '',
 			yd_f_name: '',
 			yd_ql_name: '',
+			jd_ql_name:'',
 			Step: 0,
 			formRules,
 			paramId: null,
@@ -544,6 +590,9 @@ export default {
 					console.log('pageConfig');
 					console.log(this.pageConfig);
 					for (let i = 0; this.pageConfig.sort.length > i; i++) {
+						if (this.pageConfig.sort[i].module == 'jd_gr') {
+							this.jd_gr_name = this.pageConfig.sort[i].showName;
+						}
 						if (this.pageConfig.sort[i].module == 'yd_gr') {
 							this.yd_gr_name = this.pageConfig.sort[i].showName;
 						}
@@ -555,6 +604,9 @@ export default {
 						}
 						if (this.pageConfig.sort[i].module == 'yd_ql') {
 							this.yd_ql_name = this.pageConfig.sort[i].showName;
+						}
+						if (this.pageConfig.sort[i].module == 'jd_ql') {
+							this.jd_ql_name = this.pageConfig.sort[i].showName;
 						}
 					}
 					this.pageConfig.sort.forEach(val => {
@@ -648,7 +700,9 @@ export default {
 						}
 						//获取联系信息
 						await this.getLxxxFn(indexModulesData).then(async () => {
-							console.log(3,indexModulesData);
+							console.log(3);
+							//拆迁安置 添加当前人为将登
+							this.autoFillFn(indexModulesData,'jd_syq');
 							//添加代理人
 							if(this.$bit.isJDFn(indexModulesData,this.ywdy.hddy)=='是'){
 								await this.addAgentFn(indexModulesData, 'jd');
@@ -656,6 +710,7 @@ export default {
 							if(this.$bit.isYDFn(indexModulesData,this.ywdy.hddy)=='是'){
 								await this.addAgentFn(indexModulesData, 'yd');
 							}
+							
 							//获取房屋信息之后先保存一次,即先生成业务编号
 							await this.$api.saveData(indexModulesData).then(async res1 => {
 									console.log(4);
@@ -1022,6 +1077,174 @@ export default {
 				callback();
 			}
 		},
+		//自动添加当前为将登人和权利
+		async autoFillFn(modulesData,autofill) {
+			if (autofill && autofill.indexOf('_') != -1) {
+				let fillGR = autofill.split('_')[0];
+				let fillQL = autofill.split('_')[1];
+				let fillQLStr;
+				if (fillQL == 'syq') {
+					fillQLStr = '所有权';
+				}
+				if (fillQL == 'dyq') {
+					fillQLStr = '抵押权';
+				}
+				if (fillQL == 'yyq') {
+					fillQLStr = '用益权';
+				}
+				if (fillQL == 'xzq') {
+					fillQLStr = '限制权';
+				}
+				let isExist = false;
+				if (!isExist) {
+					//代表单位 且不是有房家庭
+					if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
+						if (fillGR == 'jd') {
+							this.modulesData.jd_gr.forEach(val => {
+								if (val.grqch == this.grInfo.dwinfo.dwqch && val.qllb == fillQLStr) {
+									isExist = true;
+								}
+							});
+						} else if (fillGR == 'yd') {
+							this.modulesData.yd_gr.forEach(val => {
+								if (val.grqch == this.grInfo.dwinfo.dwqch && val.qllb == fillQLStr) {
+									isExist = true;
+								}
+							});
+						}
+					} else if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
+						//有房家庭
+						if (fillGR == 'jd') {
+							this.modulesData.jd_gr.forEach(val => {
+								if (val.zjhm == this.grInfo.zjhm && val.grqch == this.grInfo.grqch && val.qllb == fillQLStr) {
+									isExist = true;
+								}
+							});
+						} else if (fillGR == 'yd') {
+							this.modulesData.yd_gr.forEach(val => {
+								if (val.zjhm == this.grInfo.zjhm && val.grqch == this.grInfo.grqch && val.qllb == fillQLStr) {
+									isExist = true;
+								}
+							});
+						}
+					}
+				}
+				if (!isExist) {
+					let grObj_grlb;
+					let grObj_qllb;
+					if (fillGR == 'jd') {
+						if (fillQL == 'syq' && this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
+							grObj_grlb = '受让方';
+							grObj_qllb = '所有权';
+						} else if (fillQL == 'dyq' && this.ywdy.hddy.hdczqllb.indexOf('抵押权') != -1) {
+							grObj_grlb = '抵押权人';
+							grObj_qllb = '抵押权';
+						}
+						if (fillQL == 'yyq' && this.ywdy.hddy.hdczqllb.indexOf('用益权') != -1) {
+							grObj_grlb = '承租方';
+							grObj_qllb = '用益权';
+						}
+						if (fillQL == 'xzq' && this.ywdy.hddy.hdczqllb.indexOf('限制权') != -1) {
+							grObj_grlb = '限制方';
+							grObj_qllb = '限制权';
+						}
+					} else if (fillGR == 'yd') {
+						if (fillQL == 'syq' && this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
+							grObj_grlb = '出让方委托代理';
+							grObj_qllb = '所有权';
+						} else if (fillQL == 'dyq' && this.ywdy.hddy.hdczqllb.indexOf('抵押权') != -1) {
+							grObj_grlb = '抵押人委托代理';
+							grObj_qllb = '抵押权';
+						}
+						if (fillQL == 'yyq' && this.ywdy.hddy.hdczqllb.indexOf('用益权') != -1) {
+							grObj_grlb = '出租方委托代理';
+							grObj_qllb = '用益权';
+						}
+						if (fillQL == 'xzq' && this.ywdy.hddy.hdczqllb.indexOf('限制') != -1) {
+							grObj_grlb = '被限制方委托代理';
+							grObj_qllb = '限制权';
+						}
+					}
+					let grObj;
+					if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
+						grObj = {
+							grlb: grObj_grlb,
+							qllb: grObj_qllb,
+							grqch: this.grInfo.grqch,
+							zjlb: this.grInfo.zjlb,
+							zjhm: this.grInfo.zjhm,
+							lxdh: this.grInfo.lxdh,
+							hj: this.grInfo.hj,
+							wxno: this.grInfo.wxno,
+							dz: this.grInfo.dz,
+							mz: this.grInfo.mz,
+							gj: this.grInfo.gj,
+							sshy: this.grInfo.sshy,
+							fzjg: this.grInfo.fzjg,
+							xgrxh: this.grInfo.grxh
+						};
+					} else {
+						grObj = {
+							grlb: grObj_grlb,
+							qllb: grObj_qllb,
+							grqch: this.grInfo.dwinfo.dwqch,
+							zjlb: this.grInfo.dwinfo.zjlb,
+							zjhm: this.grInfo.dwinfo.zjhm,
+							lxdh: this.grInfo.dwinfo.lxdh,
+							hj: this.grInfo.dwinfo.hj,
+							wxno: this.grInfo.dwinfo.wxno,
+							dz: this.grInfo.dwinfo.dz,
+							mz: this.grInfo.dwinfo.mz,
+							gj: this.grInfo.dwinfo.gj,
+							sshy: this.grInfo.dwinfo.sshy,
+							fzjg: this.grInfo.dwinfo.fzjg,
+							xgrxh: this.grInfo.grxh
+						};
+					}
+					console.log('自动添加jd', grObj_grlb, grObj_qllb);
+					modulesData.jd_gr.unshift(grObj);
+					modulesData.jd_ql.syq.unshift(grObj);
+					if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
+						let grlbStr = '',
+							qllbStr = '';
+						if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
+							if (this.autofill == 'jd_syq') {
+								grlbStr = '受让方';
+								qllbStr = '所有权';
+							} else if (this.autofill == 'jd_dyq') {
+								grlbStr = '抵押权人';
+								qllbStr = '抵押权';
+							}
+						} else if (this.ywdy.hddy.hdczqllb == '抵押权' && this.autofill == 'jd_dyq') {
+							grlbStr = '抵押权人';
+							qllbStr = '抵押权';
+						} else if (this.ywdy.hddy.hdczqllb == '用益权' && this.autofill == 'jd_yyq') {
+							grlbStr = '承租方';
+							qllbStr = '用益权';
+						} else if (this.ywdy.hddy.hdczqllb == '限制权' && this.autofill == 'jd_xzq') {
+							grlbStr = '限制方';
+							qllbStr = '限制权';
+						}
+						modulesData.jd_gr.push({
+							grlb: grlbStr + '受托代理',
+							qllb: qllbStr,
+							grqch: this.grInfo.grqch,
+							zjlb: this.grInfo.zjlb,
+							zjhm: this.grInfo.zjhm,
+							lxdh: this.grInfo.lxdh,
+							hj: this.grInfo.hj,
+							wxno: this.grInfo.wxno,
+							dz: this.grInfo.dz,
+							mz: this.grInfo.mz,
+							gj: this.grInfo.gj,
+							sshy: this.grInfo.sshy,
+							fzjg: this.grInfo.fzjg,
+							xgrxh: this.grInfo.grxh
+						});
+					}
+				}
+			}
+		},
 		//根据hddy操作类别返回当前的个人类别
 		returnGRLBFn() {
 			this.modulesData.yd_gr.forEach(val => {
@@ -1266,6 +1489,31 @@ export default {
 					}, e);
 				}
 				
+			}
+		},
+		//人脸识别
+		async bitKycFn(callback) {
+			//根据业务定义的sfsmrz 来判断是否要人脸识别 1需要
+			if (this.ywdy.hddy.sfsmrz == 1) {
+				if (this.$bit.deviceType == 'Mobile') {
+					window.bitPlugins.bitKyc({ grqch: this.grInfo.grqch, zjhm: this.grInfo.zjhm }).then(async res1 => {
+						if (res1.msg == '活体核验成功') {
+							if (callback) {
+								callback();
+							}
+						} else {
+							await this.$loading.hide();
+							this.$message.error(res1.msg);
+						}
+					});
+				} else {
+					await this.$loading.hide();
+					this.$bit.router.replace('/index');
+				}
+			} else {
+				if (callback) {
+					callback();
+				}
 			}
 		},
 		//提交审核

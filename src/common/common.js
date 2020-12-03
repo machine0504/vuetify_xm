@@ -559,7 +559,7 @@ const isSCDYFn = ( modulesData ) => {
 
 //当前登录人是否将登
 const	isJDFn = (modulesData,hddy)=>{
-	let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let isJDStr = '';
 	if(modulesData.jd_gr&&modulesData.jd_gr.length>0){
 		modulesData.jd_gr.forEach(val=>{
@@ -584,7 +584,7 @@ const	isJDFn = (modulesData,hddy)=>{
 
 //当前登录人是否将登
 const isYDFn = (modulesData,hddy)=>{
-	let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let isYDStr = '';
 	if(modulesData.yd_gr&&modulesData.yd_gr.length>0){
 		modulesData.yd_gr.forEach(val=>{
