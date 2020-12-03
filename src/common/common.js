@@ -502,78 +502,149 @@ pluginsInit( );
 //是否是首次抵押
 //所有权人与抵押完全匹配 为首次 否则为二次抵押
 const isSCDYFn = ( modulesData ) => {
-		let returnBoolean = '是';
-		let indexModulesData = modulesData;
-		let qlDataArr = [ ];
-		indexModulesData.yd_ql.dyq.forEach( val => {
-			let isExist = false;
-			if ( qlDataArr.length > 0 ) {
-				qlDataArr.forEach( val1 => {
-					if ( val1.grqch == val.grqch && val1.zjhm == val.zjhm ) {
-						isExist = true;
-					}
-				} );
-				if ( !isExist ) {
-					qlDataArr.push( val );
-				}
-			} else {
-				qlDataArr.push( val )
-			}
-		} );
-		let grDataArr = [ ];
-		indexModulesData.yd_gr.forEach( val => {
-			if ( val.qllb == '抵押权' && val.grlb == '抵押人' ) {
-				let isExist1 = false;
-				if ( grDataArr.length > 0 ) {
-					grDataArr.forEach( val1 => {
-						if ( val1.grqch == val.grqch && val1.zjhm == val.zjhm ) {
-							isExist1 = true;
-						}
-					} );
-					if ( !isExist1 ) {
-						grDataArr.push( val );
-					}
-				} else {
-					grDataArr.push( val )
-				}
-			}
-
-		} );
-		if ( qlDataArr.length != grDataArr.length ) {
-			returnBoolean = '否';
-		} else {
-			qlDataArr.forEach( val => {
-				let isExist2 = false;
-				grDataArr.forEach( val1 => {
-					if ( val1.grqch == val.grqch && val1.zjhm == val.zjhm ) {
-						isExist2 = true;
-					}
-				} );
-				if ( !isExist2 ) {
-					returnBoolean = '否';
+	let returnBoolean = '是';
+	let indexModulesData = modulesData;
+	let qlDataArr = [ ];
+	indexModulesData.yd_ql.dyq.forEach( val => {
+		let isExist = false;
+		if ( qlDataArr.length > 0 ) {
+			qlDataArr.forEach( val1 => {
+				if ( val1.grqch == val.grqch && val1.zjhm == val.zjhm ) {
+					isExist = true;
 				}
 			} );
+			if ( !isExist ) {
+				qlDataArr.push( val );
+			}
+		} else {
+			qlDataArr.push( val )
 		}
-		return returnBoolean;
-	}
+	} );
+	let grDataArr = [ ];
+	indexModulesData.yd_gr.forEach( val => {
+		if ( val.qllb == '抵押权' && val.grlb == '抵押人' ) {
+			let isExist1 = false;
+			if ( grDataArr.length > 0 ) {
+				grDataArr.forEach( val1 => {
+					if ( val1.grqch == val.grqch && val1.zjhm == val.zjhm ) {
+						isExist1 = true;
+					}
+				} );
+				if ( !isExist1 ) {
+					grDataArr.push( val );
+				}
+			} else {
+				grDataArr.push( val )
+			}
+		}
 
-	export default {
-		session,
-		storage,
-		deviceType,
-		geolocation,
-		returnImgUrl,
-		uuid,
-		router,
-		subStr,
-		scrollToErr,
-		transformObjToUrl,
-		transformUrlToObj,
-		digitUppercase,
-		numUppercase,
-		housesGroupFn,
-		modulesData,
-		returnModulesConfigFn,
-		pluginsInit,
-		isSCDYFn
+	} );
+	if ( qlDataArr.length != grDataArr.length ) {
+		returnBoolean = '否';
+	} else {
+		qlDataArr.forEach( val => {
+			let isExist2 = false;
+			grDataArr.forEach( val1 => {
+				if ( val1.grqch == val.grqch && val1.zjhm == val.zjhm ) {
+					isExist2 = true;
+				}
+			} );
+			if ( !isExist2 ) {
+				returnBoolean = '否';
+			}
+		} );
 	}
+	return returnBoolean;
+}
+
+//当前登录人是否将登
+const	isJDFn = (modulesData,hddy)=>{
+	let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+	let isJDStr = '';
+	if(modulesData.jd_gr&&modulesData.jd_gr.length>0){
+		modulesData.jd_gr.forEach(val=>{
+			if(hddy.hdczqllb==val.qllb&&(val.grlb=='受让方'||val.grlb=='承租方'||val.grlb=='抵押权人'||val.grlb=='限制方')){
+				if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+					if(grInfo.grqch==val.grqch&&grInfo.zjhm==val.zjhm){
+						isJDStr = '是'
+					}
+				}else{
+					if(grInfo.dwinfo.dwqch==val.grqch){
+						isJDStr = '是'
+					}
+				}
+			}
+		})
+	}else{
+		isJDStr = '否'
+	}
+	console.log('是否已登:',isJDStr);
+	return isJDStr;
+}
+
+//当前登录人是否将登
+const isYDFn = (modulesData,hddy)=>{
+	let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+	let isYDStr = '';
+	if(modulesData.yd_gr&&modulesData.yd_gr.length>0){
+		modulesData.yd_gr.forEach(val=>{
+			if(hddy.hdczqllb==val.qllb&&(val.grlb=='出让方'||val.grlb=='出租方'||val.grlb=='抵押人'||val.grlb=='被限制方')){
+				if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+					if(grInfo.grqch==val.grqch&&grInfo.zjhm==val.zjhm){
+						isYDStr = '是'
+					}
+				}else{
+					if(grInfo.dwinfo.dwqch==val.grqch){
+						isYDStr = '是'
+					}
+				}
+			}
+		})
+	}else{
+		isYDStr = '否'
+	}
+	console.log('是否已登:',isYDStr);
+	return isYDStr;
+}
+
+//是否是开发企业
+const isKFQYFn = ()=>{
+	let grInfo = JSON.parse(storage.getItem('_userinfo'));
+	let isKFQYStr = '';
+	if(grInfo.dwinfo.dwlb=='开发企业'){
+		isKFQYStr = '是';
+	}else{
+		isKFQYStr = '否';
+	}
+	console.log('是否开发企业:',isKFQYStr);
+	return isKFQYStr;
+}
+
+
+
+
+
+
+export default {
+	session,
+	storage,
+	deviceType,
+	geolocation,
+	returnImgUrl,
+	uuid,
+	router,
+	subStr,
+	scrollToErr,
+	transformObjToUrl,
+	transformUrlToObj,
+	digitUppercase,
+	numUppercase,
+	housesGroupFn,
+	modulesData,
+	returnModulesConfigFn,
+	pluginsInit,
+	isSCDYFn,
+	isJDFn,
+	isYDFn,
+	isKFQYFn
+}
