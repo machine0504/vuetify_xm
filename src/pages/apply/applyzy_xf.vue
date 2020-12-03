@@ -1008,23 +1008,6 @@ export default {
 				sfyd = '将登';
 				qllb = '限制权';
 			}
-			if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
-				ydQl = 'yd_syq';
-				sfyd = '已登';
-				qllb = '所有权';
-			} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
-				ydQl = 'yd_dyq';
-				sfyd = '已登';
-				qllb = '抵押权';
-			} else if (this.ywdy.hddy.hdczqllb == '用益权') {
-				ydQl = 'yd_yyq';
-				sfyd = '已登';
-				qllb = '用益权';
-			} else if (this.ywdy.hddy.hdczqllb == '限制权') {
-				ydQl = 'yd_xzq';
-				sfyd = '已登';
-				qllb = '限制权';
-			}
 			grlb = this.returnGRLBFn();
 			//现房 开发企业发起  开发企业提交
 			//买方发起 只有未预告 未备案  买方提交 否则卡发企业提交
