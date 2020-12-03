@@ -1401,7 +1401,12 @@ export default {
       ).initeTypeArray;
     },
     mylist() {
-      this.$router.push("list");
+      if(window.baseConfig.versionType.indexOf('铜陵') != -1&&this.$bit.deviceType=='PC'&&JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
+        this.$router.push("list_tlxx");
+      }else{
+        this.$router.push("list");
+      }
+      
     },
 
     //交易类业务查询

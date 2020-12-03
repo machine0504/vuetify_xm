@@ -703,7 +703,9 @@ export default {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
 					//获取上下手业务编号
+					console.log(2)
 					await this.getSSYWBH(async () => {
+						console.log(1)
 						await this.getXSYWBH(async () => {
 							if (callback) {
 								callback();
@@ -964,8 +966,10 @@ export default {
 		//获取上手业务编号
 		async getSSYWBH(callback) {
 			await this.$api.getSSYWBH({ ywbh: this.ywbh }).then(res => {
-				this.ssywbhData = res;
-				this.ssywbhData.ywbh = res.ssywbh;
+				if(res){
+					this.ssywbhData = res;
+					this.ssywbhData.ywbh = res.ssywbh;
+				}
 				if (callback) {
 					callback();
 				}
@@ -1235,10 +1239,10 @@ export default {
 				if (this.confirmData.yd_qlrsfty == '同意') {
 					//已登同意
 					if (this.confirmData.jd_qlrsfty == '同意') {
+            //触发合同
+            updateContractContent(this.ywbh);
 						if (this.ywdy.hddy.hdczqllb == '抵押权' && this.roleTypeData.hasDyqr == '是' && this.roleTypeData.roleJd == '抵押权人') {
 							//将登已登都同意 抵押权 抵押权人提交
-							//触发合同
-							updateContractContent(this.ywbh);
 							this.btnType = {
 								tip: `确认以上信息如实有效!`,
 								btns: [

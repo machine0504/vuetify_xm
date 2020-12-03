@@ -22,87 +22,138 @@
                 @close="close"
                 @save="save"
                 @getHalfDayNewsList="getHalfDayNewsList"
+                @updataBtn="updataBtn"
                 :editedItem="editedItem"
                 :isfont="isfont"
               />
+              <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn v-if="isfont!='修改'" :color="'primary'"  @click="cancelBtn()"> 取消 </v-btn>
+              </v-card-actions>
             </v-card>
           </v-dialog>
         </v-toolbar>
       </template>
       <template
         v-if="hdxh == 18309 || hdxh == 18312"
-        v-slot:item.yijian="{ item }"
+        v-slot:item.yijian="{ item}"
       >
         <v-text-field
           single-line
           hide-details
-          v-model="yijian"
+          clearable
+          :v-model="item"
           :rules="rules"
-          @click="addsuggest(item)"
+          @blur="addsuggest($event)"
         ></v-text-field>
       </template>
       <template v-slot:item.actions="{ item }">
-        <v-btn
-          v-if="hdxh != 18309 && hdxh != 18312"
-          :color="item.hdxh == 18309 || item.hdxh == 18312 ? 'gray' : 'primary'"
-          dark
-          class="mr-2"
-          @click="
-            item.hdxh == 18309 || item.hdxh == 18312 ? '' : updataBtn(item)
-          "
-        >
-          修改
-        </v-btn>
-        <!-- 提交 -->
-        <v-btn
-          v-if="hdxh != 18309 && hdxh != 18312"
-          :color="item.hdxh == 18309 || item.hdxh == 18312 ? 'gray' : 'primary'"
-          dark
-          class="mr-2"
-          @click="
-            item.hdxh == 18309 || item.hdxh == 18312 ? '' : upDateNews(item)
-          "
-        >
-          {{ item.hdxh == 18309 || item.hdxh == 18312 ? "已提交" : "提交" }}
-        </v-btn>
-        <!-- 部门经理同意 -->
-        <v-btn
-          v-if="hdxh == 18309"
-          :color="hdxh == 18309 ? 'primary' : 'gray'"
-          dark
-          class="mr-2"
-          @click="hdxh == 18309 ? auditDateNews(item) : ''"
-        >
-          同意
-        </v-btn>
-        <v-btn
-          v-if="hdxh == 18309"
-          :color="hdxh == 18309 ? 'primary' : 'gray'"
-          dark
-          class="mr-2"
-          @click="hdxh == 18309 ? disauditDateNews(item) : ''"
-        >
-          不同意
-        </v-btn>
-        <!-- 总经理同意 -->
-        <v-btn
-          v-if="hdxh == 18312"
-          :color="item.zt == 1 ? 'gray' : 'primary'"
-          dark
-          class="mr-2"
-          @click="item.zt != 1 ? agreeDateNews(item) : ''"
-        >
-          {{ item.zt == 1 ? "已同意" : "同意" }}
-        </v-btn>
-        <v-btn
-          v-if="hdxh == 18312"
-          :color="item.zt == 1 ? 'gray' : 'primary'"
-          dark
-          class="mr-2"
-          @click="item.zt != 1 ? disagreeDateNews(item) : ''"
-        >
-          不同意
-        </v-btn>
+        <div class="v-btn">
+           <v-btn
+            :color="'primary'"
+            dark
+            small
+            class="mr-2"
+            @click="goProcessFn(item)"
+          >
+            进度
+          </v-btn>
+          <v-btn
+            v-if="hdxh != 18309 && hdxh != 18312"
+            :color="
+              item.hdxh == 18309 || item.hdxh == 18312 ? 'gray' : 'primary'
+            "
+            dark
+            small
+            class="mr-2"
+            @click="
+              item.hdxh == 18309 || item.hdxh == 18312 ? '' : updataBtn(item)
+            "
+          >
+            修改
+          </v-btn>
+          <!-- 提交 -->
+          <v-btn
+            v-if="hdxh != 18309 && hdxh != 18312"
+            small
+            :color="
+              item.hdxh == 18309 || item.hdxh == 18312 ? 'gray' : 'primary'
+            "
+            dark
+            class="mr-2"
+            @click="
+              item.hdxh == 18309 || item.hdxh == 18312 ? '' : upDateNews(item)
+            "
+          >
+            {{ item.hdxh == 18309 || item.hdxh == 18312 ? "已提交" : "提交" }}
+          </v-btn>
+          <v-btn
+            v-if="hdxh != 18309 && hdxh != 18312"
+            :color="
+              item.hdxh == 18309 || item.hdxh == 18312 ? 'gray' : 'primary'
+            "
+            dark
+            small
+            class="mr-2"
+            @click="
+              item.hdxh == 18309 || item.hdxh == 18312 ? '' : deleteData(item)
+            "
+          >
+            删除
+          </v-btn>
+          <v-btn
+            v-if="hdxh != 18309 && hdxh != 18312"
+            :color="'primary'"
+            dark
+            small
+            class="mr-2"
+            @click="detailBtn(item)"
+          >
+            详情
+          </v-btn>
+          <!-- 部门经理同意 -->
+          <v-btn
+            v-if="hdxh == 18309"
+            :color="hdxh == 18309 ? 'primary' : 'gray'"
+            dark
+            small
+            class="mr-2"
+            @click="hdxh == 18309 ? auditDateNews(item) : ''"
+          >
+            同意
+          </v-btn>
+          <v-btn
+            v-if="hdxh == 18309"
+            :color="hdxh == 18309 ? 'primary' : 'gray'"
+            dark
+            small
+            class="mr-2"
+            @click="hdxh == 18309 ? disauditDateNews(item) : ''"
+          >
+            不同意
+          </v-btn>
+          <!-- 总经理同意 -->
+          <v-btn
+            v-if="hdxh == 18312"
+            :color="item.zt == 1 ? 'gray' : 'primary'"
+            dark
+            small
+            class="mr-2"
+            @click="item.zt != 1 ? agreeDateNews(item) : ''"
+          >
+            {{ item.zt == 1 ? "已同意" : "同意" }}
+          </v-btn>
+          <v-btn
+            v-if="hdxh == 18312"
+            :color="item.zt == 1 ? 'gray' : 'primary'"
+            dark
+            small
+            class="mr-2"
+            @click="item.zt != 1 ? disagreeDateNews(item) : ''"
+          >
+            不同意
+          </v-btn>
+        </div>
       </template>
     </v-data-table>
   </div>
@@ -115,6 +166,7 @@ import {
   getywxhListApi,
   submitDateApi,
   gobackApi,
+  deleteBTBApi,
 } from "../../apis/halfDayNews.js";
 import Axios from "axios";
 export default {
@@ -172,6 +224,7 @@ export default {
       },
     ],
     desserts: [], //保存后端数据
+    updatamsg: {},
     editedIndex: -1,
     editedItem: {
       xh: 0,
@@ -210,8 +263,12 @@ export default {
       this.getywxhList();
     }
   },
-
   methods: {
+    //流程进度
+    goProcessFn(item) {
+      console.log(item.ywbh,item.ywmcxh)
+      this.$bit.router.push('ctt/yw/pubyw/process', { ywbh: item.ywbh,ywxh: item.ywmcxh });
+    },
     //获取部门经理/总经理审核数据
     async getywxhList() {
       getywxhListApi(this.hdxh).then((res) => {
@@ -232,17 +289,29 @@ export default {
           this.desserts.unshift(obj);
         });
       });
-      console.log(this.desserts);
+      // console.log(this.desserts);
     },
-    //修改数据
-    editItem(item) {
-      this.editedIndex = this.desserts.indexOf(item);
+    //跳至详情
+    detailBtn(item) {
+      // this.editedIndex = this.desserts.indexOf(item);
       this.editedItem = Object.assign({}, item);
       this.dialog = true;
+      this.isfont = "详情";
     },
+    //跳至修改数据
     updataBtn(item) {
-      this.editItem(item);
+      console.log(item);
+      // this.editedIndex = this.desserts.indexOf(item);
+      this.editedItem = Object.assign({}, item);
+      this.dialog = true;
       this.isfont = "修改";
+    },
+    //删除数据
+    async deleteData(item) {
+      console.log(item);
+      await deleteBTBApi(item.ywbh);
+      await this.$loading.show();
+      location.reload();
     },
     //提交数据
     async upDateNews(item) {
@@ -264,6 +333,7 @@ export default {
           yijian: this.yijian, // * 意见内容。
         }).then(() => {
           this.hdxh = 18312;
+           this.$loading.show();
           location.reload();
         });
         this.yijian = null;
@@ -280,6 +350,7 @@ export default {
           yijian: this.yijian, // * 意见内容。
         }).then(() => {
           item.hdxh = 18312;
+           this.$loading.show();
           location.reload();
         });
         this.yijian = null;
@@ -287,8 +358,8 @@ export default {
         this.$message.error("必填信息不能为空");
       }
     },
-    addsuggest(item) {
-      console.log(item);
+    addsuggest(e) {
+      this.yijian=e.path[0].value;
     },
     //总经理同意审核数据
     async agreeDateNews(item) {
@@ -300,6 +371,7 @@ export default {
           yijian: this.yijian, // * 意见内容。
         }).then(() => {
           item.hdxh = 18312;
+           this.$loading.show();
           location.reload();
         });
         this.yijian = null;
@@ -317,13 +389,19 @@ export default {
           yijian: this.yijian, // * 意见内容。
         }).then(() => {
           item.hdxh = 18309;
-          this.getywxhList();
+         this.$loading.show();
+          location.reload();
         });
         this.yijian = null;
       } else {
         this.$message.error("必填信息不能为空");
       }
       console.log("总经理审核数据");
+    },
+    cancelBtn(){
+      this.close();
+      this.$loading.show();
+      location.reload();
     },
     close() {
       console.log(this.desserts);
@@ -348,3 +426,8 @@ export default {
   },
 };
 </script>
+<style scoped>
+  .cancel{
+    margin-bottom: 100px;
+  }
+</style>
