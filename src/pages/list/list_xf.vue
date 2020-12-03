@@ -8,6 +8,7 @@
 						<bit-input class="search-input" v-model="searchData.jyywzmzsh" auto-grow label="网签合同编号" placeholder="请输入网签合同编号"></bit-input>
 					</template>
 					<template v-else>
+						<bit-input class="search-input" v-model="searchData.dwqch" auto-grow label="开发企业全称" placeholder="请输入开发企业全称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					
@@ -132,7 +133,6 @@ export default {
 			listData:[],
 			showSelect: false,
 			selected: [],
-			isKFQY:null,
 			ywxh:'',
 			ywdy:{},
 			searchData:{
@@ -168,9 +168,8 @@ export default {
 		async init(){
 			if (this.$route.query.ywxh) {
 				this.ywxh = this.$route.query.ywxh;
-				this.isKFQYFn();
 				this.headerFn();
-				//赋值登录人 目前没有中介
+				//搜索条件赋值登录人 目前没有中介
 				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 					this.searchData.grqch = this.grInfo.grqch;
 					this.searchData.zjhm = this.grInfo.zjhm;
@@ -243,14 +242,6 @@ export default {
 				}
 			})
 			
-		},
-		//是否是开发企业
-		isKFQYFn(){
-			if(this.grInfo.dwinfo.dwlb=='开发企业'){
-				this.isKFQY = '是';
-			}else{
-				this.isKFQY = '否';
-			}
 		},
 		//搜索
 		async searchFn(){
