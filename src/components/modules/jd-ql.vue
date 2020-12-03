@@ -70,6 +70,9 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input disabled uppercase auto-grow label="成交价格" v-model="ql.cjjg" suffix="元"></bit-input>
 										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="config.llywmc.indexOf('商品现房')!=-1">
+											<bit-input disabled uppercase auto-grow label="实付金额" v-model="ql.pgjg" suffix="元"></bit-input>
+										</v-col>
 									</v-row>
 								</v-card-text>
 							</v-card>

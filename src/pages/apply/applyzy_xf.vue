@@ -176,7 +176,7 @@
 						<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
 							<!-- 将登权 -->
 							<template v-if="sort.module == 'jd_ql'">
-								<jd-ql notitle :data="modulesData.jd_ql" :editAble="true" :canDel="false" :grData="modulesData.jd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }">
+								<jd-ql ref="jdql" notitle :data="modulesData.jd_ql" :editAble="true" :canDel="false" :grData="modulesData.jd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }">
 									<span :class="inputGroup(jd_ql_name, 17)"></span>
 								</jd-ql>
 							</template>
@@ -651,16 +651,14 @@ export default {
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
-			await this.$api
-				.getYwdy({ ywmcxh: this.ywxh })
-				.then(async res => {
+			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 					this.ywdy = res;
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
 					//判断当前业务是否适用本页面
 					if (this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1) {
-						console.log('当前业务:转移 self');
+						console.log('当前业务:现房转移 self');
 						if (callback) {
 							callback();
 						}
@@ -693,25 +691,23 @@ export default {
 						indexModulesData.ywxh = this.ywxh;
 						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 						indexModulesData.sfcjdyyw = val.sfcjdyyw;
-						if (index == 0) {
-							this.modulesData = indexModulesData;
-						} else {
-							indexModulesData.glywbh = this.ywbh;
-						}
 						//获取联系信息
 						await this.getLxxxFn(indexModulesData).then(async () => {
 							console.log(3);
 							//拆迁安置 添加当前人为将登
-							this.autoFillFn(indexModulesData,'jd_syq');
-							//添加代理人
-							if(this.$bit.isJDFn(indexModulesData,this.ywdy.hddy)=='是'){
-								await this.addAgentFn(indexModulesData, 'jd');
+							if(this.$bit.isKFQYFn()=='否'){
+								indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
+								indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
+							}else{
+								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'jd');
 							}
-							if(this.$bit.isYDFn(indexModulesData,this.ywdy.hddy)=='是'){
-								await this.addAgentFn(indexModulesData, 'yd');
-							}
-							
 							//获取房屋信息之后先保存一次,即先生成业务编号
+							console.log('初次保存的数据:',indexModulesData)
+							if (index == 0) {
+								this.modulesData = indexModulesData;
+							} else {
+								indexModulesData.glywbh = this.ywbh;
+							}
 							await this.$api.saveData(indexModulesData).then(async res1 => {
 									console.log(4);
 									if (index == 0) {
@@ -722,9 +718,7 @@ export default {
 										await this.getRightHolderConfirmData(async () => {
 											//20200928 新需求：要新增发起人的判断
 											//根据业务编号获取业务详情并判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
-											await this.$api
-												.queryDetailData({ ywbh: this.ywbh })
-												.then(async detailData => {
+											await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async detailData => {
 													indexModulesData.ywxh = this.ywxh;
 													indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 													indexModulesData.sfcjdyyw = val.sfcjdyyw;
@@ -1100,13 +1094,13 @@ export default {
 					//代表单位 且不是有房家庭
 					if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
 						if (fillGR == 'jd') {
-							this.modulesData.jd_gr.forEach(val => {
+							modulesData.jd_gr.forEach(val => {
 								if (val.grqch == this.grInfo.dwinfo.dwqch && val.qllb == fillQLStr) {
 									isExist = true;
 								}
 							});
 						} else if (fillGR == 'yd') {
-							this.modulesData.yd_gr.forEach(val => {
+							modulesData.yd_gr.forEach(val => {
 								if (val.grqch == this.grInfo.dwinfo.dwqch && val.qllb == fillQLStr) {
 									isExist = true;
 								}
@@ -1115,13 +1109,13 @@ export default {
 					} else if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
 						//有房家庭
 						if (fillGR == 'jd') {
-							this.modulesData.jd_gr.forEach(val => {
+							modulesData.jd_gr.forEach(val => {
 								if (val.zjhm == this.grInfo.zjhm && val.grqch == this.grInfo.grqch && val.qllb == fillQLStr) {
 									isExist = true;
 								}
 							});
 						} else if (fillGR == 'yd') {
-							this.modulesData.yd_gr.forEach(val => {
+							modulesData.yd_gr.forEach(val => {
 								if (val.zjhm == this.grInfo.zjhm && val.grqch == this.grInfo.grqch && val.qllb == fillQLStr) {
 									isExist = true;
 								}
@@ -1285,6 +1279,13 @@ export default {
 			//组装数据
 			this.modulesData.ywxh = this.ywxh;
 			this.modulesData.ywbh = this.ywbh;
+			if(this.modulesData.jd_ql.syq.length>0){
+				this.modulesData.jd_ql.syq.forEach(val=>{
+					val.cjjg = this.modulesData.yd_ql.syq[0].cjjg;
+					val.pgjg = this.modulesData.yd_ql.syq[0].pgjg;
+					val.htsxrq = this.modulesData.yd_ql.syq[0].htsxrq;
+				})
+			}
 			if (this.ywdy.hddy.hdbgdnr.indexOf('所有权') != -1 && this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
 				this.modulesData.ldgh = this.ldgh;
 			}

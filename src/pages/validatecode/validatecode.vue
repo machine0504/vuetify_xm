@@ -38,6 +38,9 @@
 														:rules="formRules.moneyRules"
 													></bit-input>
 												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.llywmc.indexOf('商品现房')!=-1">
+													<bit-input disabled required uppercase auto-grow label="实付金额" v-model="modulesData.yd_ql.syq[0].pgjg" suffix="元"></bit-input>
+												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="ydStr + '全称'" v-model="skfData.grqch"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="ydStr + '开户行'" v-model="skfData.khyh"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
