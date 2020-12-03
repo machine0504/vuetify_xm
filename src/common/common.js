@@ -607,13 +607,14 @@ const isYDFn = (modulesData,hddy)=>{
 
 //是否是开发企业
 const isKFQYFn = ()=>{
-	let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let isKFQYStr = '';
 	if(grInfo.dwinfo.dwlb=='开发企业'){
 		isKFQYStr = '是';
 	}else{
 		isKFQYStr = '否';
 	}
+	console.log('是否开发企业:',isKFQYStr)
 }
 
 
