@@ -530,11 +530,9 @@ export default {
 			this.isFQR = null;
 			if (this.ywxh) {
 				this.isLoad = true;
-				await this.getBzjgList(async () => {
-					await this.getYwdyFn(async () => {
-						await this.getPageConfigFn(async () => {
-							await this.getHouseDetail();
-						});
+				await this.getYwdyFn(async () => {
+					await this.getPageConfigFn(async () => {
+						await this.getHouseDetail();
 					});
 				});
 			} else {
@@ -545,47 +543,6 @@ export default {
 					}
 				]);
 			}
-		},
-		//获取保证企业
-		async getBzjgList(callback) {
-			await this.$api.getZjjgjgList().then(async res => {
-				this.bzjgList = res;
-				if (callback) {
-					callback();
-				}
-			});
-		},
-		//保证企业change
-		async bzjgChangeFn(e) {
-			this.bzjgList.forEach(val => {
-				if (val.dwqch == e) {
-					this.bzjgListChild = val.list;
-				}
-			});
-		},
-		//保证企业listchange
-		async bzjgListChangeFn(e) {
-			this.bzjgListChild.forEach(val => {
-				if (val.khyh == e) {
-					this.bzjgData.xh = val.dwxh;
-					this.bzjgData.qc = val.dwqch;
-					this.bzjgData.zjlb = val.zjlb;
-					this.bzjgData.zjhm = val.zjhm;
-					this.bzjgData.khyh = val.khyh;
-					this.bzjgData.yhzh = val.yhzh;
-					this.bzjgData.zjrlb = val.zhlb;
-				}
-			});
-			this.$forceUpdate();
-			console.log(77555, this.bzjgData);
-		},
-		//skf change
-		async skfChangeFn(e) {
-			this.skfOpts.forEach(val => {
-				if (val.zjhm == e) {
-					this.skfData.grqch = val.grqch;
-				}
-			});
 		},
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback, ywxlxh) {
@@ -687,27 +644,21 @@ export default {
 		async getHouseDetail(callback) {
 			for (var index = 0; index < this.paramData.houseArr.length; index++) {
 				let val = this.paramData.houseArr[index];
-				let data = {
-					...val,
-					...this.paramData,
-					ywxh: this.ywxh
-				};
-				console.log(1);
+				let data = {...val,...this.paramData,ywxh: this.ywxh};
 				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
-						console.log(2);
 						let indexModulesData = await this.$bit.modulesData(res);
 						indexModulesData.ywxh = this.ywxh;
 						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 						indexModulesData.sfcjdyyw = val.sfcjdyyw;
 						//获取联系信息
-						await this.getLxxxFn(indexModulesData).then(async () => {
-							console.log(3);
-							//拆迁安置 添加当前人为将登
+						await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
+							indexModulesData = resModulesData;
+							//添加当前人为将登
 							if(this.$bit.isKFQYFn()=='否'){
 								indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
 								indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
 							}else{
-								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'jd');
+								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
 							}
 							//获取房屋信息之后先保存一次,即先生成业务编号
 							console.log('初次保存的数据:',indexModulesData)
@@ -717,12 +668,8 @@ export default {
 								indexModulesData.glywbh = this.ywbh;
 							}
 							await this.$api.saveData(indexModulesData).then(async res1 => {
-									console.log(4);
-									if (index == 0) {
-										this.ywbh = res1;
-									}
+									if (index == 0) {this.ywbh = res1;}
 									if (index == this.paramData.houseArr.length - 1) {
-										console.log(5);
 										await this.getRightHolderConfirmData(async () => {
 											//20200928 新需求：要新增发起人的判断
 											//根据业务编号获取业务详情并判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
@@ -772,11 +719,6 @@ export default {
 															if (this.ywdy.hddy.hdczqllb == '限制权') {
 																//限制权
 																alert('此功能还在开发中...');
-																//如果是单位添加代理人
-																// await this.addAgentFn('jd');
-																// this.isLoad = false;
-																// await this.$loading.hide();
-																// if(callback){callback()}
 															} else {
 																//初始化EMS 默认值为空
 																let yd_kdxx_exist = false;
@@ -825,145 +767,6 @@ export default {
 					.catch(async err => {
 						await this.$loading.hide();
 					});
-			}
-		},
-		//查询 将登 已登的联系电话 微信
-		async getLxxxFn(modulesData) {
-			return new Promise((resolve, reject) => {
-				let yd_gr_length = 0;
-				let yd_gr_count = 0;
-				let jd_gr_length = 0;
-				let jd_gr_count = 0;
-				if (modulesData.yd_gr.length > 0) {
-					modulesData.yd_gr.forEach(val => {
-						if (val.qllb == this.ywdy.hddy.hdczqllb) {
-							yd_gr_length++;
-							this.$api
-								.getLxxx({
-									grqch: val.grqch,
-									zjlb: val.zjlb ? val.zjlb : '',
-									zjhm: val.zjhm ? val.zjhm : ''
-								})
-								.then(res => {
-									val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
-									val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
-									yd_gr_count++;
-									if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
-										resolve();
-									}
-								})
-								.catch(err => {
-									yd_gr_count++;
-									if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
-										resolve();
-									}
-								});
-						}
-					});
-				}
-
-				if (modulesData.jd_gr.length > 0) {
-					modulesData.jd_gr.forEach(val => {
-						if (val.qllb == this.ywdy.hddy.hdczqllb) {
-							jd_gr_length++;
-							this.$api
-								.getLxxx({
-									grqch: val.grqch,
-									zjlb: val.zjlb ? val.zjlb : '',
-									zjhm: val.zjhm ? val.zjhm : ''
-								})
-								.then(res => {
-									val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
-									val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
-									jd_gr_count++;
-									if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
-										resolve();
-									}
-								})
-								.catch(err => {
-									jd_gr_count++;
-									if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
-										resolve();
-									}
-								});
-						}
-					});
-				}
-
-				if (modulesData.yd_gr.length == 0 && modulesData.jd_gr.length == 0) {
-					resolve();
-				}
-			});
-		},
-		//如果是单位添加代理人 非限制权发起业务  该房屋为登录人所有或登录人代表的单位所有
-		//因此直接添加代理人
-		async addAgentFn(modulesData, type) {
-			if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
-				//判断登录人是否已经是代理人了
-				let isYdDlr = false;
-				let isJdDlr = false;
-
-				modulesData.yd_gr.forEach(val => {
-					if (val.grlb.indexOf('代理') != -1 && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
-						isYdDlr = true;
-					}
-				});
-				modulesData.jd_gr.forEach(val => {
-					if (val.grlb.indexOf('代理') != -1 && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
-						isJdDlr = true;
-					}
-				});
-
-				let grlbStr = '',
-					qllbStr = '';
-				if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
-					grlbStr = '出让方';
-					qllbStr = '所有权';
-				} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
-					grlbStr = '抵押人';
-					qllbStr = '抵押权';
-				} else if (this.ywdy.hddy.hdczqllb == '用益权') {
-					grlbStr = '出租方';
-					qllbStr = '用益权';
-				} else if (this.ywdy.hddy.hdczqllb == '限制权') {
-					grlbStr = '被限制方';
-					qllbStr = '限制权';
-				}
-				if (type == 'jd' && !isJdDlr) {
-					console.log('添加将登代理人');
-					modulesData.jd_gr.unshift({
-						grlb: '限制方受托代理',
-						qllb: qllbStr,
-						grqch: this.grInfo.grqch,
-						zjlb: this.grInfo.zjlb,
-						zjhm: this.grInfo.zjhm,
-						lxdh: this.grInfo.lxdh,
-						hj: this.grInfo.hj,
-						wxno: this.grInfo.wxno,
-						dz: this.grInfo.dz,
-						mz: this.grInfo.mz,
-						gj: this.grInfo.gj,
-						sshy: this.grInfo.sshy,
-						fzjg: this.grInfo.fzjg
-					});
-				} else if (type == 'yd' && !isYdDlr) {
-					console.log('添加已登代理人');
-					modulesData.yd_gr.unshift({
-						grlb: grlbStr + '受托代理',
-						qllb: qllbStr,
-						grqch: this.grInfo.grqch,
-						zjlb: this.grInfo.zjlb,
-						zjhm: this.grInfo.zjhm,
-						lxdh: this.grInfo.lxdh,
-						hj: this.grInfo.hj,
-						wxno: this.grInfo.wxno,
-						dz: this.grInfo.dz,
-						mz: this.grInfo.mz,
-						gj: this.grInfo.gj,
-						sshy: this.grInfo.sshy,
-						fzjg: this.grInfo.fzjg
-					});
-				}
 			}
 		},
 		//根据业务编号获取是否同意
@@ -1062,174 +865,7 @@ export default {
 				callback();
 			}
 		},
-		//自动添加当前为将登人和权利
-		async autoFillFn(modulesData,autofill) {
-			if (autofill && autofill.indexOf('_') != -1) {
-				let fillGR = autofill.split('_')[0];
-				let fillQL = autofill.split('_')[1];
-				let fillQLStr;
-				if (fillQL == 'syq') {
-					fillQLStr = '所有权';
-				}
-				if (fillQL == 'dyq') {
-					fillQLStr = '抵押权';
-				}
-				if (fillQL == 'yyq') {
-					fillQLStr = '用益权';
-				}
-				if (fillQL == 'xzq') {
-					fillQLStr = '限制权';
-				}
-				let isExist = false;
-				if (!isExist) {
-					//代表单位 且不是有房家庭
-					if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
-						if (fillGR == 'jd') {
-							modulesData.jd_gr.forEach(val => {
-								if (val.grqch == this.grInfo.dwinfo.dwqch && val.qllb == fillQLStr) {
-									isExist = true;
-								}
-							});
-						} else if (fillGR == 'yd') {
-							modulesData.yd_gr.forEach(val => {
-								if (val.grqch == this.grInfo.dwinfo.dwqch && val.qllb == fillQLStr) {
-									isExist = true;
-								}
-							});
-						}
-					} else if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
-						//有房家庭
-						if (fillGR == 'jd') {
-							modulesData.jd_gr.forEach(val => {
-								if (val.zjhm == this.grInfo.zjhm && val.grqch == this.grInfo.grqch && val.qllb == fillQLStr) {
-									isExist = true;
-								}
-							});
-						} else if (fillGR == 'yd') {
-							modulesData.yd_gr.forEach(val => {
-								if (val.zjhm == this.grInfo.zjhm && val.grqch == this.grInfo.grqch && val.qllb == fillQLStr) {
-									isExist = true;
-								}
-							});
-						}
-					}
-				}
-				if (!isExist) {
-					let grObj_grlb;
-					let grObj_qllb;
-					if (fillGR == 'jd') {
-						if (fillQL == 'syq' && this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
-							grObj_grlb = '受让方';
-							grObj_qllb = '所有权';
-						} else if (fillQL == 'dyq' && this.ywdy.hddy.hdczqllb.indexOf('抵押权') != -1) {
-							grObj_grlb = '抵押权人';
-							grObj_qllb = '抵押权';
-						}
-						if (fillQL == 'yyq' && this.ywdy.hddy.hdczqllb.indexOf('用益权') != -1) {
-							grObj_grlb = '承租方';
-							grObj_qllb = '用益权';
-						}
-						if (fillQL == 'xzq' && this.ywdy.hddy.hdczqllb.indexOf('限制权') != -1) {
-							grObj_grlb = '限制方';
-							grObj_qllb = '限制权';
-						}
-					} else if (fillGR == 'yd') {
-						if (fillQL == 'syq' && this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
-							grObj_grlb = '出让方委托代理';
-							grObj_qllb = '所有权';
-						} else if (fillQL == 'dyq' && this.ywdy.hddy.hdczqllb.indexOf('抵押权') != -1) {
-							grObj_grlb = '抵押人委托代理';
-							grObj_qllb = '抵押权';
-						}
-						if (fillQL == 'yyq' && this.ywdy.hddy.hdczqllb.indexOf('用益权') != -1) {
-							grObj_grlb = '出租方委托代理';
-							grObj_qllb = '用益权';
-						}
-						if (fillQL == 'xzq' && this.ywdy.hddy.hdczqllb.indexOf('限制') != -1) {
-							grObj_grlb = '被限制方委托代理';
-							grObj_qllb = '限制权';
-						}
-					}
-					let grObj;
-					if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
-						grObj = {
-							grlb: grObj_grlb,
-							qllb: grObj_qllb,
-							grqch: this.grInfo.grqch,
-							zjlb: this.grInfo.zjlb,
-							zjhm: this.grInfo.zjhm,
-							lxdh: this.grInfo.lxdh,
-							hj: this.grInfo.hj,
-							wxno: this.grInfo.wxno,
-							dz: this.grInfo.dz,
-							mz: this.grInfo.mz,
-							gj: this.grInfo.gj,
-							sshy: this.grInfo.sshy,
-							fzjg: this.grInfo.fzjg,
-							xgrxh: this.grInfo.grxh
-						};
-					} else {
-						grObj = {
-							grlb: grObj_grlb,
-							qllb: grObj_qllb,
-							grqch: this.grInfo.dwinfo.dwqch,
-							zjlb: this.grInfo.dwinfo.zjlb,
-							zjhm: this.grInfo.dwinfo.zjhm,
-							lxdh: this.grInfo.dwinfo.lxdh,
-							hj: this.grInfo.dwinfo.hj,
-							wxno: this.grInfo.dwinfo.wxno,
-							dz: this.grInfo.dwinfo.dz,
-							mz: this.grInfo.dwinfo.mz,
-							gj: this.grInfo.dwinfo.gj,
-							sshy: this.grInfo.dwinfo.sshy,
-							fzjg: this.grInfo.dwinfo.fzjg,
-							xgrxh: this.grInfo.grxh
-						};
-					}
-					console.log('自动添加jd', grObj_grlb, grObj_qllb);
-					modulesData.jd_gr.unshift(grObj);
-					modulesData.jd_ql.syq.unshift(grObj);
-					if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
-						let grlbStr = '',
-							qllbStr = '';
-						if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
-							if (this.autofill == 'jd_syq') {
-								grlbStr = '受让方';
-								qllbStr = '所有权';
-							} else if (this.autofill == 'jd_dyq') {
-								grlbStr = '抵押权人';
-								qllbStr = '抵押权';
-							}
-						} else if (this.ywdy.hddy.hdczqllb == '抵押权' && this.autofill == 'jd_dyq') {
-							grlbStr = '抵押权人';
-							qllbStr = '抵押权';
-						} else if (this.ywdy.hddy.hdczqllb == '用益权' && this.autofill == 'jd_yyq') {
-							grlbStr = '承租方';
-							qllbStr = '用益权';
-						} else if (this.ywdy.hddy.hdczqllb == '限制权' && this.autofill == 'jd_xzq') {
-							grlbStr = '限制方';
-							qllbStr = '限制权';
-						}
-						modulesData.jd_gr.push({
-							grlb: grlbStr + '受托代理',
-							qllb: qllbStr,
-							grqch: this.grInfo.grqch,
-							zjlb: this.grInfo.zjlb,
-							zjhm: this.grInfo.zjhm,
-							lxdh: this.grInfo.lxdh,
-							hj: this.grInfo.hj,
-							wxno: this.grInfo.wxno,
-							dz: this.grInfo.dz,
-							mz: this.grInfo.mz,
-							gj: this.grInfo.gj,
-							sshy: this.grInfo.sshy,
-							fzjg: this.grInfo.fzjg,
-							xgrxh: this.grInfo.grxh
-						});
-					}
-				}
-			}
-		},
+		
 		//根据hddy操作类别返回当前的个人类别
 		returnGRLBFn() {
 			this.modulesData.yd_gr.forEach(val => {
