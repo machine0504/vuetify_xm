@@ -83,4 +83,10 @@ export default [
         component: () => import('@/pages/ctt/ht/edit-contract'),
         meta:{ title: '文档填写',cttBar: true}
     },
+    {
+        path: 'ht/editContractCol',
+        name: 'ctt-ht-contractcol',
+        component: () => import('@/pages/ctt/ht/edit-contractcol'),
+        meta:{ title: '存量房买卖合同字段',cttBar: true}
+    },
 ]

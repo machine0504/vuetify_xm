@@ -121,7 +121,10 @@
 			</div>
 			<!-- 合同维护 -->
 			<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="'index_8' + index">
-				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
+        <div class="modules-div" v-if="ht.lj.indexOf('editContractCol') != -1">
+          <htcol :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htcol>
+        </div>
+        <div class="modules-div" v-else-if="ht.lj.indexOf('editContract') != -1">
 					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
 				</div>
 				<div class="modules-div" v-else>
@@ -284,6 +287,7 @@ import jdF from '@/components/modules/jd-f.vue';
 import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import gh from '@/components/modules/gh.vue';
+import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import ems from '@/components/modules/ems.vue';
@@ -296,6 +300,7 @@ export default {
 		ydQl,
 		upLoad,
 		gh,
+    htcol,
 		htwh,
 		htyl,
 		ems,
