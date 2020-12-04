@@ -177,30 +177,33 @@
 					</template>
 				</div>
 			</template>
-
-			<!-- 合同维护 银行可维护-->
-			<template v-if="htwh && htwh.length > 0 && ywdy.hddy.hdwzh == '首活动' && modulesData.hd.hdwzh == '首活动' && ywdy.hddy.xtmc == '一体化' && autofill">
-				<div class="modules-div">
-					<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
-					<div class="modules-content pa-2">
-						<v-btn class="px-0 pr-3" v-for="(ht, index) in htwh" :key="index" depressed text color="primary" @click="goContractFn(ht)">
-							<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
-						</v-btn>
+			
+			<template v-if="+modulesData.hd.ywxlxh!=18297">
+				<!-- 合同维护 银行可维护-->
+				<template v-if="htwh && htwh.length > 0 && ywdy.hddy.hdwzh == '首活动' && modulesData.hd.hdwzh == '首活动' && ywdy.hddy.xtmc == '一体化' && autofill">
+					<div class="modules-div">
+						<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
+						<div class="modules-content pa-2">
+							<v-btn class="px-0 pr-3" v-for="(ht, index) in htwh" :key="index" depressed text color="primary" @click="goContractFn(ht)">
+								<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
+							</v-btn>
+						</div>
 					</div>
-				</div>
-			</template>
-
-			<!-- 合同预览 -->
-			<template v-if="htyl && htyl.length > 0">
-				<div class="modules-div">
-					<div class="bit-title"><bit-title title="合同预览"></bit-title></div>
-					<div class="modules-content pa-2">
-						<v-btn class="px-0 pr-3" v-for="(ht, index) in htyl" :key="index" depressed text color="primary" @click="goContractFn(ht)">
-							<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
-						</v-btn>
+				</template>
+				
+				<!-- 合同预览 -->
+				<template v-if="htyl && htyl.length > 0">
+					<div class="modules-div">
+						<div class="bit-title"><bit-title title="合同预览"></bit-title></div>
+						<div class="modules-content pa-2">
+							<v-btn class="px-0 pr-3" v-for="(ht, index) in htyl" :key="index" depressed text color="primary" @click="goContractFn(ht)">
+								<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
+							</v-btn>
+						</div>
 					</div>
-				</div>
+				</template>
 			</template>
+			
 
 			<!-- EMS -->
 			<template v-if="autofill.indexOf('yd') != -1">
