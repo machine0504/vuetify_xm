@@ -697,18 +697,33 @@ export default {
 			//2.开发企业发起  开发企业->买方确认->开发企业提交
 			//流程图请参考 《现房买卖流程图v20201201-1.pdf》
 			
+			let shareConfig1={
+				config1: '坐落:',
+				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+				config11: '业务编号:',
+				config22: this.ywbh,
+				config3: `请共有人使用APP应用扫描此二维码`
+			}
+			let shareConfig2={
+				config1: '坐落:',
+				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+				config11: '业务编号:',
+				config22: this.ywbh,
+				config3: `请${this.configName.jdStr}使用APP应用扫描此二维码`
+			}
+			let shareConfig3={
+				config1: '坐落:',
+				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+				config11: '业务编号:',
+				config22: this.ywbh,
+				config3: `请${this.configName.ydStr}使用APP应用扫描此二维码`
+			}
+			
 			if(this.ywdy.hddy.llywmc.indexOf('商品现房')!=-1){
 				//所有权转移
 				if(this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
-					if(this.$bit.isKFQYFn()=='否'){
-						//非开发企业发起 现在无法区分是否已预告和已网签。。。
-						let shareConfig={
-								config1: '坐落:',
-								config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-								config11: '业务编号:',
-								config22: this.ywbh,
-								config3: `请共有人使用APP应用扫描此二维码`
-						}
+					if(this.$bit.isKFQYFn()=='否'&&this.$bit.isJDFn(this.modulesData,this.ywdy.hddy)=='是'){
+						//非开发企业发起 作为将登 现在无法区分是否已预告和已网签。。。
 						this.btnType = {
 							tip: `请所有买方录入完成后，再提交管理部门`,
 							btns:[
@@ -720,7 +735,7 @@ export default {
 											await this.signature(async () => {
 												await this.saveFn(async () => {
 													await this.ywConfirm(async () => {
-														this.$bit.shareCodeFn(shareConfig, '/validatecode', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+														this.$bit.shareCodeFn(shareConfig1, '/validatecode', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
 													},{sfyd:'将登',qllb:'所有权',grlb:'受让方'});
 												});
 											});
@@ -744,22 +759,8 @@ export default {
 								}
 							]
 						}
-					}else{
-						//开发企业发起
-						let shareConfig1={
-								config1: '坐落:',
-								config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-								config11: '业务编号:',
-								config22: this.ywbh,
-								config3: `请共有人使用APP应用扫描此二维码`
-						}
-						let shareConfig2={
-								config1: '坐落:',
-								config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-								config11: '业务编号:',
-								config22: this.ywbh,
-								config3: `请${this.configName.jdStr}使用APP应用扫描此二维码`
-						}
+					}else if(this.$bit.isKFQYFn()=='是'&&this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
+						//开发企业发起 作为已登
 						if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).ydLen==1){
 							this.btnType = {
 								tip: `请确认以上信息如实无误!`,
@@ -806,12 +807,107 @@ export default {
 						
 					}
 				}
-				//抵押权转移 目前抵押人发起
+				//抵押权转移 已登发起
 				if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
-					
+					if(this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
+						//已登发起
+						if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).ydLen==1){
+							this.btnType = {
+								tip: `请确认以上信息如实无误!`,
+								btns:[
+									{
+										str: `分享二维码给${this.configName.jdStr}`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.bitKycFn(async () => {
+												await this.signature(async () => {
+													await this.saveFn(async () => {
+														await this.ywConfirm(async () => {
+															this.$bit.shareCodeFn(shareConfig2, '/validatecode', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
+														},{sfyd:'已登',qllb:'抵押权',grlb:'抵押人'});
+													});
+												});
+											});
+										}
+									}
+								]
+							}
+						}else if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).ydLen>1){
+							this.btnType = {
+								tip: `请所有共有人确认后，再分享给${this.configName.ydStr}`,
+								btns:[
+									{
+										str: `分享二维码给共有人`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.bitKycFn(async () => {
+												await this.signature(async () => {
+													await this.saveFn(async () => {
+														await this.ywConfirm(async () => {
+															this.$bit.shareCodeFn(shareConfig1, '/validatecode', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+														},{sfyd:'已登',qllb:'抵押权',grlb:'抵押人'});
+													});
+												});
+											});
+										}
+									}
+								]
+							}
+						}
+					}
 				}
+				//用益权转移 已登发起
+				if(this.ywdy.hddy.hdczqllb=='用益权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+					if(this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
+						//已登发起
+						if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).ydLen==1){
+							this.btnType = {
+								tip: `请确认以上信息如实无误!`,
+								btns:[
+									{
+										str: `分享二维码给${this.configName.jdStr}`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.bitKycFn(async () => {
+												await this.signature(async () => {
+													await this.saveFn(async () => {
+														await this.ywConfirm(async () => {
+															this.$bit.shareCodeFn(shareConfig2, '/validatecode', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_yyq`);
+														},{sfyd:'已登',qllb:'用益权',grlb:'出租方'});
+													});
+												});
+											});
+										}
+									}
+								]
+							}
+						}else if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).ydLen>1){
+							this.btnType = {
+								tip: `请所有共有人确认后，再分享给${this.configName.ydStr}`,
+								btns:[
+									{
+										str: `分享二维码给共有人`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.bitKycFn(async () => {
+												await this.signature(async () => {
+													await this.saveFn(async () => {
+														await this.ywConfirm(async () => {
+															this.$bit.shareCodeFn(shareConfig1, '/validatecode', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_yyq`);
+														},{sfyd:'已登',qllb:'用益权',grlb:'出租方'});
+													});
+												});
+											});
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+				//限制权。。。
+				
 			}
-
 			if (callback) {
 				callback();
 			}
@@ -1127,7 +1223,7 @@ export default {
 											{
 												text: '知道了',
 												onPress: async () => {
-													await this.$bit.router.replace('/list');
+													await this.$bit.router.replace('/list_lsjl');
 												}
 											}
 										]);
@@ -1139,7 +1235,7 @@ export default {
 									{
 										text: '知道了',
 										onPress: async () => {
-											await this.$bit.router.replace('/list');
+											await this.$bit.router.replace('/list_lsjl');
 										}
 									}
 								]);

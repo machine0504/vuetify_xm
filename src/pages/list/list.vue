@@ -588,9 +588,7 @@ export default {
 						...this.keyword
 					}
 				});
-				await this.$api
-					.getHandleBussDataList(gridData)
-					.then(async res => {
+				await this.$api.getHandleBussDataList(gridData).then(async res => {
 						if (res.rows.length > 0) {
 							this.searchedKeyword = JSON.parse(JSON.stringify(this.keyword));
 							this.listData = res.rows;
@@ -604,8 +602,7 @@ export default {
 							this.isLoad = false;
 							await this.$loading.hide();
 						}
-					})
-					.catch(err => {
+					}).catch(err => {
 						this.isLoad = false;
 					});
 			}

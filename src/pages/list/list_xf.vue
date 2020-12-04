@@ -157,10 +157,6 @@ export default {
 		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
-		if (from.path == '/index') {
-			let session = sessionStorage || window.sessionStorage;
-			session.removeItem('_keyword');
-		}
 		next();
 	},
 	methods: {

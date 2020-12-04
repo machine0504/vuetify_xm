@@ -1797,7 +1797,7 @@ export default {
 											{
 												text: '知道了',
 												onPress: async () => {
-													await this.$bit.router.replace('/list');
+													await this.$bit.router.replace('/list_lsjl');
 												}
 											}
 										]);
@@ -1809,7 +1809,7 @@ export default {
 									{
 										text: '知道了',
 										onPress: async () => {
-											await this.$bit.router.replace('/list');
+											await this.$bit.router.replace('/list_lsjl');
 										}
 									}
 								]);
