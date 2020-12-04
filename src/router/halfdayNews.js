@@ -11,4 +11,14 @@ export default [
         name: 'btblist',
         component: () => import('@/pages/halfdayNews/btbList'),
     },
+    {
+        path: '/btbdetail',
+        name: 'btbdetail',
+        component: () => import('@/pages/halfdayNews/btbdetail'),
+    },
+    {
+        path: '/empty',
+        name: 'empty',
+        component: () => import('@/pages/halfdayNews/empty'),
+    },
 ]
