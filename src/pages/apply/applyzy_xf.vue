@@ -314,6 +314,7 @@ export default {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isLoad: true,
 			pageConfig: null,
+			configName:{},
 			ywbh: '',
 			ywxh: '',
 			ywdy: null,
@@ -505,6 +506,7 @@ export default {
 			this.groupData = [];
 			this.groupDataInite = [];
 			this.pageConfig = null;
+			this.configName = {};
 			this.ywbh = '';
 			this.ywdy = null;
 			this.modulesData = {};
@@ -547,74 +549,6 @@ export default {
 				]);
 			}
 		},
-		//根据ywxh获取pageConfig
-		async getPageConfigFn(callback, ywxlxh) {
-			if (!ywxlxh) {
-				ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-			}
-			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh, ywxlxh).then(async res => {
-				if (res.sort.length > 0) {
-					this.pageConfig = res;
-					for (let i = 0; this.pageConfig.sort.length > i; i++) {
-						if (this.pageConfig.sort[i].module == 'jd_gr') {
-							this.jd_gr_name = this.pageConfig.sort[i].showName;
-						}
-						if (this.pageConfig.sort[i].module == 'yd_gr') {
-							this.yd_gr_name = this.pageConfig.sort[i].showName;
-						}
-						if (this.pageConfig.sort[i].module == 'hd') {
-							this.hd_name = this.pageConfig.sort[i].showName;
-						}
-						if (this.pageConfig.sort[i].module == 'yd_f') {
-							this.yd_f_name = this.pageConfig.sort[i].showName;
-						}
-						if (this.pageConfig.sort[i].module == 'yd_ql') {
-							this.yd_ql_name = this.pageConfig.sort[i].showName;
-						}
-						if (this.pageConfig.sort[i].module == 'jd_ql') {
-							this.jd_ql_name = this.pageConfig.sort[i].showName;
-						}
-					}
-					this.pageConfig.sort.forEach(val => {
-						if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && val.qllb == '所有权' && val.module == 'jd_gr') {
-							this.jdStr = val.showName;
-						} else if (this.ywdy.hddy.hdczqllb == '抵押权' && val.qllb == '抵押权' && val.module == 'jd_gr') {
-							this.jdStr = val.showName;
-						} else if (this.ywdy.hddy.hdczqllb == '用益权' && val.qllb == '用益权' && val.module == 'jd_gr') {
-							this.jdStr = val.showName;
-						} else if (this.ywdy.hddy.hdczqllb == '限制权' && val.qllb == '限制权' && val.module == 'jd_gr') {
-							this.jdStr = val.showName;
-						}
-						if (this.jdStr == '') {
-							this.jdStr = '将登';
-						}
-
-						if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && val.qllb == '所有权' && val.module == 'yd_gr') {
-							this.ydStr = val.showName;
-						} else if (this.ywdy.hddy.hdczqllb == '抵押权' && val.qllb == '抵押权' && val.module == 'yd_gr') {
-							this.ydStr = val.showName;
-						} else if (this.ywdy.hddy.hdczqllb == '用益权' && val.qllb == '用益权' && val.module == 'yd_gr') {
-							this.ydStr = val.showName;
-						} else if (this.ywdy.hddy.hdczqllb == '限制权' && val.qllb == '限制权' && val.module == 'yd_gr') {
-							this.ydStr = val.showName;
-						}
-						if (this.jdStr == '') {
-							this.jdStr = '已登';
-						}
-					});
-					if (callback) {
-						callback();
-					}
-				} else {
-					await this.$loading.hide();
-					await this.$confirm('未获取到页面配置信息', [
-						{
-							text: '知道了'
-						}
-					]);
-				}
-			});
-		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
@@ -640,6 +574,49 @@ export default {
 				.catch(async err => {
 					await this.$loading.hide();
 				});
+		},
+		//根据ywxh获取pageConfig
+		async getPageConfigFn(callback, ywxlxh) {
+			if (!ywxlxh) {
+				ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+			}
+			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh, ywxlxh).then(async res => {
+				if (res.sort.length > 0) {
+					this.pageConfig = res;
+					this.configName = this.$bit.returnConfigNameFn(this.pageConfig,this.ywdy.hddy);
+					console.log(7775533,this.configName)
+					for (let i = 0; this.pageConfig.sort.length > i; i++) {
+						if (this.pageConfig.sort[i].module == 'jd_gr') {
+							this.jd_gr_name = this.pageConfig.sort[i].showName;
+						}
+						if (this.pageConfig.sort[i].module == 'yd_gr') {
+							this.yd_gr_name = this.pageConfig.sort[i].showName;
+						}
+						if (this.pageConfig.sort[i].module == 'hd') {
+							this.hd_name = this.pageConfig.sort[i].showName;
+						}
+						if (this.pageConfig.sort[i].module == 'yd_f') {
+							this.yd_f_name = this.pageConfig.sort[i].showName;
+						}
+						if (this.pageConfig.sort[i].module == 'yd_ql') {
+							this.yd_ql_name = this.pageConfig.sort[i].showName;
+						}
+						if (this.pageConfig.sort[i].module == 'jd_ql') {
+							this.jd_ql_name = this.pageConfig.sort[i].showName;
+						}
+					}
+					if (callback) {
+						callback();
+					}
+				} else {
+					await this.$loading.hide();
+					await this.$confirm('未获取到页面配置信息', [
+						{
+							text: '知道了'
+						}
+					]);
+				}
+			});
 		},
 		//获取房屋信息
 		async getHouseDetail(callback) {
