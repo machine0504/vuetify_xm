@@ -600,11 +600,10 @@ const	isJDFn = (modulesData,hddy)=>{
 	}else{
 		isJDStr = '否'
 	}
-	console.log('是否已登:',isJDStr);
 	return isJDStr;
 }
 
-//当前登录人是否将登
+//当前登录人是否已登
 const isYDFn = (modulesData,hddy)=>{
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let isYDStr = '';
@@ -625,7 +624,6 @@ const isYDFn = (modulesData,hddy)=>{
 	}else{
 		isYDStr = '否'
 	}
-	console.log('是否已登:',isYDStr);
 	return isYDStr;
 }
 
@@ -638,7 +636,6 @@ const isKFQYFn = ()=>{
 	}else{
 		isKFQYStr = '否';
 	}
-	console.log('是否开发企业:',isKFQYStr);
 	return isKFQYStr;
 }
 
@@ -965,8 +962,8 @@ const shareCodeFn = (config, path, param)=>{
 //根据pageconfig,ywdy返回配置的将登已登别名
 const returnConfigNameFn = (pageConfig,hddy)=>{
 	let returnObj={
-		jdStr:'将登',
-		ydStr:'已登',
+		jdStr:'',
+		ydStr:'',
 		jdQl:'',
 		ydQl:'',
 		group_hd_name:'',
@@ -1029,6 +1026,44 @@ const returnConfigNameFn = (pageConfig,hddy)=>{
 	return returnObj;
 }
 
+//初始化快递信息
+const initKDXXFn = (modulesData)=>{
+	let yd_kdxx_exist = false;
+	let jd_kdxx_exist = false;
+	modulesData.kdxx.forEach(val => {
+		if (val.kdxx.lb == '已登快递信息') {
+			yd_kdxx_exist = true;
+		}
+		if (val.kdxx.lb == '将登快递信息') {
+			jd_kdxx_exist = true;
+		}
+	});
+	if (!yd_kdxx_exist) {
+		modulesData.kdxx.push({
+			grqch: '',
+			yzbm: '',
+			yddhhm: '',
+			lxs: '',
+			lxshi: '',
+			lxqx: '',
+			lxxxdz: '',
+			lb: '已登快递信息'
+		});
+	}
+	if (!jd_kdxx_exist) {
+		modulesData.kdxx.push({
+			grqch: '',
+			yzbm: '',
+			yddhhm: '',
+			lxs: '',
+			lxshi: '',
+			lxqx: '',
+			lxxxdz: '',
+			lb: '将登快递信息'
+		});
+	}
+	return modulesData;
+}
 
 export default {
 	session,
@@ -1059,5 +1094,6 @@ export default {
 	getLxxxFn,
 	isFQRFn,
 	shareCodeFn,
-	returnConfigNameFn
+	returnConfigNameFn,
+	initKDXXFn
 }
