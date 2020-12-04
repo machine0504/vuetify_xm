@@ -114,25 +114,28 @@
 					</template>
 				</v-form>
 			</div>
-
-			<!-- 合同维护 -->
-			<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="index">
-				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
-					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
+			
+			<template>
+				<!-- 合同维护 -->
+				<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="index">
+					<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
+					</div>
+					<div class="modules-div" v-else>
+						<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htyl>
+					</div>
 				</div>
-				<div class="modules-div" v-else>
-					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htyl>
+				<!-- 合同预览 -->
+				<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="index">
+					<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
+					</div>
+					<div class="modules-div" v-else>
+						<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
+					</div>
 				</div>
-			</div>
-			<!-- 合同预览 -->
-			<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="index">
-				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
-					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
-				</div>
-				<div class="modules-div" v-else>
-					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
-				</div>
-			</div>
+			</template>
+			
 
 			<div class="pa-2" v-show="Step == 5">
 				<v-form ref="form5" lazy-validation>
@@ -242,7 +245,7 @@
 						<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 							<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
 							<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;min-width: 90px;">
-								<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" dark :color="btn.color ? btn.color : '#FF9652'" @click="btn.fn">
+								<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="bit-button px-2 mx-1" x-large min-width="100" dark :color="btn.color ? btn.color : '#FF9652'" @click="btn.fn">
 									{{ btn.str }}
 								</v-btn>
 							</div>
@@ -1452,6 +1455,7 @@ export default {
 		},
 		//业务细类change
 		async ywxlChangeFn(e){
+			console.log(this.groupData)
 			if (!this.isLoad) {
 				if(this.ywbh){
 					//切换业务细类后重新保存并获取证件列表
