@@ -1282,13 +1282,28 @@ export default {
 						}
 					}
 					if(cqaz){//当业务细类名称为 拆迁安置时 删除(隐藏)买卖合同的分组
-						for(let i = 0; this.groupData.length > i; i++){
-							if(this.groupData[i].name == '买卖合同'){
-								this.groupDataInite = JSON.parse(JSON.stringify(this.groupData));//保存删除买卖合同前的原数组
-								this.groupData.splice(i,1);
-								break;
+						if(!this.groupDataInite){
+							this.groupDataInite = JSON.parse(JSON.stringify(this.groupData));//保存删除买卖合同前的原数组
+						}
+						if(this.htwh){
+							for(let i = 0; this.groupData.length > i; i++){
+								for(let j = 0; this.htwh.length > j; j++){
+									if(this.groupData[i].name == this.htwh[j].mc){
+										this.groupData.splice(i,1);
+									}
+								}
 							}
 						}
+						if(this.htyl){
+							for(let i = 0; this.groupData.length > i; i++){
+								for(let j = 0; this.htyl.length > j; j++){
+									if(this.groupData[i].name == this.htyl[j].mc){
+										this.groupData.splice(i,1);
+									}
+								}
+							}
+						}
+
 					}
 					if((!cqaz)&&this.groupDataInite){//当业务细类名称不是拆迁安置时且groupDataInite有值说明之前分组有删除，需要还原到删除前的
 						this.groupData = JSON.parse(JSON.stringify(this.groupDataInite));//还原到删除前的数组
