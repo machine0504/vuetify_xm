@@ -1,7 +1,7 @@
 <template>
 	<div class="page-apply-self" v-if="!isLoad">
 		<div class="step px-3">
-			<div v-for="(item, index) in groupData" :key="index" style="display: inline-block!important;">
+			<div v-for="(item, index) in groupData" :key="'index_groupData'+index" style="display: inline-block!important;">
 				<div @click="Step = item.key" :class="item.key == Step ? 'tool_step_click' : 'tool_step'">{{ index + 1 }}.{{ item.name }}</div>
 			</div>
 		</div>
@@ -11,10 +11,10 @@
 				<v-form ref="form0" lazy-validation>
 					<!-- 模块  转移 注释将登-->
 					<template v-if="pageConfig && pageConfig.sort.length > 0">
-						<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
+						<div v-for="(sort, index) in pageConfig.sort" :key="'index_hd' + index">
 							<!-- 活动 -->
 							<template v-if="sort.module == 'hd'">
-								<span :class="inputGroup('业务', 0)"></span>
+								<span :class="inputGroup(configName.group_hd_name, 0)"></span>
 								<div class="modules-div">
 									<v-card flat>
 										<!-- <div class="bit-title"><bit-title :title="sort.showName"></bit-title></div> -->
@@ -59,7 +59,6 @@
 																	auto-grow
 																	:label="ydStr + '全称'"
 																	v-model="skfData.zjhm"
-																	@change="skfChangeFn"
 																	:items="skfOpts"
 																	itemValue="zjhm"
 																	itemText="grqch"
@@ -117,7 +116,7 @@
 			
 			<template>
 				<!-- 合同维护 -->
-				<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="index">
+				<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="'index_htwh'+index">
 					<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
 						<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
 					</div>
@@ -126,7 +125,7 @@
 					</div>
 				</div>
 				<!-- 合同预览 -->
-				<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="index">
+				<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="'index_htyl'+index">
 					<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
 						<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
 					</div>
@@ -153,7 +152,7 @@
 				<v-form ref="form14" lazy-validation>
 					<div class="modules-div">
 						<template>
-							<ems :data="modulesData.kdxx" :isYd="'是'"></ems>
+							<ems :data="modulesData.kdxx" :isYd="$bit.isYDFn(modulesData,ywdy.hddy)=='是'?'是':''" :isJd="$bit.isJDFn(modulesData,ywdy.hddy)=='是'?'是':''"></ems>
 							<span :class="inputGroup('EMS', 14)"></span>
 						</template>
 					</div>
@@ -163,12 +162,12 @@
 				<v-form ref="form1" lazy-validation>
 					<!-- 模块 转移 注释将登-->
 					<template v-if="pageConfig && pageConfig.sort.length > 0">
-						<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
+						<div v-for="(sort, index) in pageConfig.sort" :key="'index_jdgr' + index">
 							<!-- 将登人 -->
 							<template v-if="sort.module == 'jd_gr'">
 								<!-- :title="sort.showName" -->
 								<jd-gr notitle :data="modulesData.jd_gr" :canAddQlr="false" :canDelQlr="false" :config="{ qllb: sort.qllb, ...ywdy.hddy }">
-									<span :class="inputGroup(jd_gr_name, 16)"></span>
+									<span :class="inputGroup(configName.group_jd_gr_name, 16)"></span>
 								</jd-gr>
 							</template>
 						</div>
@@ -179,11 +178,11 @@
 				<v-form ref="form3" lazy-validation>
 					<!-- 模块 转移 注释将登-->
 					<template v-if="pageConfig && pageConfig.sort.length > 0">
-						<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
+						<div v-for="(sort, index) in pageConfig.sort" :key="'index_jdql' + index">
 							<!-- 将登权 -->
 							<template v-if="sort.module == 'jd_ql'">
 								<jd-ql ref="jdql" notitle :data="modulesData.jd_ql" :editAble="true" :canDel="false" :grData="modulesData.jd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }">
-									<span :class="inputGroup(jd_ql_name, 17)"></span>
+									<span :class="inputGroup(configName.group_jd_ql_name, 17)"></span>
 								</jd-ql>
 							</template>
 						</div>
@@ -195,10 +194,12 @@
 				<v-form ref="form2" lazy-validation>
 					<!-- 模块 转移 注释将登-->
 					<template v-if="pageConfig && pageConfig.sort.length > 0">
-						<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
+						<div v-for="(sort, index) in pageConfig.sort" :key="'index_ydf' + index">
 							<!-- 已登房 -->
 							<template v-if="sort.module == 'yd_f'">
-								<yd-f :data="modulesData.yd_f" :config="{ qllb: sort.qllb, ...ywdy.hddy }"><span :class="inputGroup(yd_f_name, 2)"></span></yd-f>
+								<yd-f :data="modulesData.yd_f" :config="{ qllb: sort.qllb, ...ywdy.hddy }">
+									<span :class="inputGroup(configName.group_yd_f_name, 2)"></span>
+								</yd-f>
 							</template>
 						</div>
 					</template>
@@ -209,12 +210,12 @@
 				<v-form ref="form1" lazy-validation>
 					<!-- 模块 转移 注释将登-->
 					<template v-if="pageConfig && pageConfig.sort.length > 0">
-						<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
+						<div v-for="(sort, index) in pageConfig.sort" :key="'index_ydgr' + index">
 							<!-- 已登人 -->
 							<template v-if="sort.module == 'yd_gr'">
 								<!-- :title="sort.showName" -->
 								<yd-gr :data="modulesData.yd_gr" :canAddQlr="false" :canDelQlr="false" :config="{ qllb: sort.qllb, ...ywdy.hddy }">
-									<span :class="inputGroup(yd_gr_name, 1)"></span>
+									<span :class="inputGroup(configName.group_yd_gr_name, 1)"></span>
 								</yd-gr>
 							</template>
 						</div>
@@ -226,10 +227,12 @@
 				<v-form ref="form3" lazy-validation>
 					<!-- 模块 转移 注释将登-->
 					<template v-if="pageConfig && pageConfig.sort.length > 0">
-						<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
+						<div v-for="(sort, index) in pageConfig.sort" :key="'index_ydql' + index">
 							<!-- 已登权 -->
 							<template v-if="sort.module == 'yd_ql'">
-								<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"><span :class="inputGroup(yd_ql_name, 3)"></span></yd-ql>
+								<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }">
+									<span :class="inputGroup(configName.group_yd_ql_name, 3)"></span>
+								</yd-ql>
 							</template>
 						</div>
 					</template>
@@ -245,7 +248,7 @@
 						<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 							<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
 							<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;min-width: 90px;">
-								<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="bit-button px-2 mx-1" x-large min-width="100" dark :color="btn.color ? btn.color : '#FF9652'" @click="btn.fn">
+								<v-btn v-for="(btn, index) in btnType.btns" :key="'index_btn'+index" class="bit-button px-2 mx-2" x-large min-width="90" dark :color="btn.color ? btn.color : '#FF9652'" @click="btn.fn">
 									{{ btn.str }}
 								</v-btn>
 							</div>
@@ -300,12 +303,6 @@ export default {
 				y: null,
 				timeStemp: null
 			},
-			yd_gr_name: '',
-			jd_gr_name: '',
-			hd_name: '',
-			yd_f_name: '',
-			yd_ql_name: '',
-			jd_ql_name:'',
 			Step: 0,
 			formRules,
 			paramId: null,
@@ -585,26 +582,6 @@ export default {
 					this.pageConfig = res;
 					this.configName = this.$bit.returnConfigNameFn(this.pageConfig,this.ywdy.hddy);
 					console.log(7775533,this.configName)
-					for (let i = 0; this.pageConfig.sort.length > i; i++) {
-						if (this.pageConfig.sort[i].module == 'jd_gr') {
-							this.jd_gr_name = this.pageConfig.sort[i].showName;
-						}
-						if (this.pageConfig.sort[i].module == 'yd_gr') {
-							this.yd_gr_name = this.pageConfig.sort[i].showName;
-						}
-						if (this.pageConfig.sort[i].module == 'hd') {
-							this.hd_name = this.pageConfig.sort[i].showName;
-						}
-						if (this.pageConfig.sort[i].module == 'yd_f') {
-							this.yd_f_name = this.pageConfig.sort[i].showName;
-						}
-						if (this.pageConfig.sort[i].module == 'yd_ql') {
-							this.yd_ql_name = this.pageConfig.sort[i].showName;
-						}
-						if (this.pageConfig.sort[i].module == 'jd_ql') {
-							this.jd_ql_name = this.pageConfig.sort[i].showName;
-						}
-					}
 					if (callback) {
 						callback();
 					}
@@ -650,9 +627,6 @@ export default {
 									if (index == this.paramData.houseArr.length - 1) {
 										await this.getRightHolderConfirmData(async () => {
 											await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async detailData => {
-													indexModulesData.ywxh = this.ywxh;
-													indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-													indexModulesData.sfcjdyyw = val.sfcjdyyw;
 													this.isFQR = this.$bit.isFQRFn(detailData,this.ywdy.hddy);
 													//获取合同
 													await this.queryhtpageFn(async () => {
@@ -670,6 +644,7 @@ export default {
 																	]);
 																	return false;
 																}
+																this.modulesData = this.$bit.initKDXXFn(this.modulesData);
 																this.isLoad = false;
 																await this.$loading.hide();
 																if (callback) {
@@ -715,42 +690,23 @@ export default {
 		},
 		//按钮判断
 		async btnTypeFn(callback){
-			//根据当前业务定义确定已登的长度
-			let yd_gr_arr = [];
-			this.modulesData.yd_gr.forEach(val => {
-				if (!yd_gr_arr.includes(`${val.grqch}_${val.zjhm}`) && val.qllb == this.ywdy.hddy.hdczqllb && val.grlb.indexOf('代理') == -1) {
-					yd_gr_arr.push(`${val.grqch}_${val.zjhm}`);
-				}
-			});
-			console.log('已登权利人长度:', yd_gr_arr.length);
-			let jdQl, ydQl, sfyd, qllb, grlb;
-			if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
-				jdQl = 'jd_syq';
-				sfyd = '将登';
-				qllb = '所有权';
-			} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
-				jdQl = 'jd_dyq';
-				sfyd = '将登';
-				qllb = '抵押权';
-			} else if (this.ywdy.hddy.hdczqllb == '用益权') {
-				jdQl = 'jd_yyq';
-				sfyd = '将登';
-				qllb = '用益权';
-			} else if (this.ywdy.hddy.hdczqllb == '限制权') {
-				jdQl = 'jd_xzq';
-				sfyd = '将登';
-				qllb = '限制权';
-			}
-			grlb = this.returnGRLBFn();
-			//现房 开发企业发起  开发企业提交
-			//买方发起 只有未预告 未备案  买方提交 否则卡发企业提交
+			//1.非开发企业发起
+			//1.1 未预告 未备案 分享给共有人 提交政府
+			//1.2
 			
 			if(this.$bit.isKFQYFn()=='否'){
+				let shareConfig={
+						config1: '坐落:',
+						config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+						config11: '业务编号:',
+						config22: this.ywbh,
+						config3: `请共有人使用APP应用扫描此二维码`
+				}
 				this.btnType = {
-					tip: `请确认所有买方录入后，再提交管理部门`,
+					tip: `请确认所有买方录入完成后，再提交管理部门`,
 					btns:[
 						{
-							str: `分享二维码给${this.jdStr}`,
+							str: `分享二维码给共有人`,
 							color: '#FF9652',
 							fn: async () => {
 								await this.bitKycFn(async () => {
@@ -759,7 +715,7 @@ export default {
 											await this.ywConfirm(
 												async () => {
 													await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
-												},{sfyd,qllb,grlb});
+												});
 										});
 									});
 								});
@@ -780,29 +736,13 @@ export default {
 						}
 					]
 				}
+			}else{
+				
 			}
-		
-			
+
 			if (callback) {
 				callback();
 			}
-		},
-		
-		//根据hddy操作类别返回当前的个人类别
-		returnGRLBFn() {
-			this.modulesData.yd_gr.forEach(val => {
-				if (this.grInfo.dwinfo) {
-					if (this.grInfo.dwinfo.dwqch == val.grqch && this.ywdy.hddy.hdczqllb == val.qllb) {
-						console.log(8888, val.grlb);
-						return val.grlb;
-					}
-				} else {
-					if (this.grInfo.zjhm == val.zjhm && this.grInfo.grqch == val.grqch && this.ywdy.hddy.hdczqllb == val.qllb) {
-						console.log(8888, val.grlb);
-						return val.grlb;
-					}
-				}
-			});
 		},
 		//保存业务
 		async saveFn(callback) {
@@ -877,28 +817,28 @@ export default {
 				});
 			//console.log(this.modulesData)
 		},
-		//确认
+		//确认 sfyd, qllb, grlb
 		async ywConfirm(callback, opt) {
-			await this.$api
-				.ywConfirm({
-					ywbh: this.ywbh,
-					sfty: '同意',
-					...opt
-				})
-				.then(async res => {
+			if(opt == void 0){opt = {}}
+			await this.$api.ywConfirm({ywbh: this.ywbh,sfty: '同意',...opt}).then(async res => {
 					await this.$loading.hide();
 					if (callback) {
 						callback();
 					}
-				})
-				.catch(async err => {
+				}).catch(async err => {
 					await this.$loading.hide();
 				});
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(callback) {
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
-			let ydjd = '已登';
+			let ydjd = '';
+			if(this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
+				ydjd += '已登';
+			}
+			if(this.$bit.isJDFn(this.modulesData,this.ywdy.hddy)=='是'){
+				ydjd += '将登';
+			}
 			let sfkbj = 1;
 			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
 					if (res.htwh) {
@@ -913,10 +853,6 @@ export default {
 				}).catch(async err => {
 					await this.$loading.hide();
 				});
-		},
-		//维护合同
-		async goContractFn(ht) {
-			await this.$bit.router.push(`${ht.lj}`);
 		},
 		//获取资料上传列表
 		async getZjlbFn(callback) {
@@ -971,19 +907,10 @@ export default {
 					await this.$loading.hide();
 				});
 		},
-		//分享二维码
-		// let shareConfig = {
-		// 	config1: '坐落:',
-		// 	config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-		// 	config11: '业务编号:',
-		// 	config22: this.ywbh,
-		// 	config3: `请${str}使用APP应用扫描此二维码`
-		// };
 		//业务细类change
 		async ywxlChangeFn(e){
 			if (!this.isLoad) {
 				if(this.ywbh){
-
 					let cqaz = false;
 					for(let i = 0; this.ywdy.ywxl.length > i; i++){
 						if((this.ywdy.ywxl[i].ywdyxh == this.modulesData.hd.ywxlxh)&&(this.ywdy.ywxl[i].hdmc == '拆迁安置')){
@@ -1064,7 +991,7 @@ export default {
 					});
 				} else {
 					await this.$loading.hide();
-					this.$bit.router.replace('/index');
+					this.$confirm('请在手机上完成人脸识别!')
 				}
 			} else {
 				if (callback) {
