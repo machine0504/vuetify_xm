@@ -120,7 +120,10 @@
 			</div>
 			<!-- 合同维护 -->
 			<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="'index_8' + index">
-				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
+        <div class="modules-div" v-if="ht.lj.indexOf('editContractCol') != -1">
+          <htcol :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htcol>
+        </div>
+        <div class="modules-div" v-else-if="ht.lj.indexOf('editContract') != -1">
 					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
 				</div>
 				<div class="modules-div" v-else>
@@ -283,6 +286,7 @@ import jdF from '@/components/modules/jd-f.vue';
 import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import gh from '@/components/modules/gh.vue';
+import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import ems from '@/components/modules/ems.vue';
@@ -295,6 +299,7 @@ export default {
 		ydQl,
 		upLoad,
 		gh,
+    htcol,
 		htwh,
 		htyl,
 		ems,
@@ -1596,7 +1601,15 @@ export default {
 				console.log(885522, this.modulesData.hd.ywxlxh, e);
 				if (this.ywbh && this.modulesData.hd.ywxlxh) {
 
-					if(this.modulesData.hd.ywxlxh == "8469"){//当业务细类名称为 拆迁安置时 删除(隐藏)买卖合同的分组
+					let cqaz = false;
+					for(let i = 0; this.ywdy.ywxl.length > i; i++){
+						if((this.ywdy.ywxl[i].ywdyxh == this.modulesData.hd.ywxlxh)&&(this.ywdy.ywxl[i].hdmc == '拆迁安置')){
+							//当前业务细类选择的是拆迁安置
+							cqaz = true;
+							break;
+						}
+					}
+					if(cqaz){//当业务细类名称为 拆迁安置时 删除(隐藏)买卖合同的分组
 						for(let i = 0; this.groupData.length > i; i++){
 							if(this.groupData[i].name == '买卖合同'){
 								this.groupDataInite = JSON.parse(JSON.stringify(this.groupData));//保存删除买卖合同前的原数组
@@ -1605,7 +1618,7 @@ export default {
 							}
 						}
 					}
-					if((this.modulesData.hd.ywxlxh != "8469")&&this.groupDataInite){//当业务细类名称不是拆迁安置时且groupDataInite有值说明之前分组有删除，需要还原到删除前的
+					if((!cqaz)&&this.groupDataInite){//当业务细类名称不是拆迁安置时且groupDataInite有值说明之前分组有删除，需要还原到删除前的
 						this.groupData = JSON.parse(JSON.stringify(this.groupDataInite));//还原到删除前的数组
 					}
 

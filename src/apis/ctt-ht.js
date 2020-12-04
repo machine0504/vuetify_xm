@@ -298,3 +298,20 @@ export const newSaveContractHistoryData = (data) => http.post('/newSaveContractH
     mbcfsl: 2,
     mbsjc: 30
 })
+
+
+
+// 合同字段获取
+export const queryContractColByYwbh = (data) => {
+    return new Promise((resolve,reject) => {
+        http.post('/queryContractColByYwbh', data).then((result) => {
+            console.log('result', result)
+            resolve(result)
+        }).catch(error => {
+            reject(error)
+        })
+    })
+}
+// 合同字段保存
+export const saveContractColData = (data) => http.post('/saveContractColData', data)
+
