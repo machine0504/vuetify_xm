@@ -31,7 +31,7 @@
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
 															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"  v-if="+modulesData.hd.ywxlxh!=18297">
 																<bit-input
 																	required
 																	uppercase
@@ -47,12 +47,13 @@
 																	required
 																	uppercase
 																	auto-grow
-																	label="实付购房款"
-																	v-model="modulesData.yd_ql.syq[0].pgjg"
+																	label="实付金额"
+																	v-model="modulesData.yd_ql.syq[0].cjjg"
 																	suffix="元"
 																	:rules="formRules.moneyRules"
 																></bit-input>
 															</v-col>
+															<template v-if="+modulesData.hd.ywxlxh!=18297">
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-select
 																	auto-grow
@@ -64,22 +65,24 @@
 																	itemText="grqch"
 																></bit-select>
 															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow :label="ydStr + '开户行'" v-model="skfData.khyh"></bit-input></v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow :label="ydStr + '银行账号'" v-model="skfData.yhzh"></bit-input></v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
-																<!-- <bit-autocomplete auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete> -->
-																<!-- <bit-select auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-select> -->
-															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
-																<!-- <bit-autocomplete auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete> -->
-																<!-- <bit-select auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-select> -->
-															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh"></bit-input></v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
-															</v-col>
+															
+																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow :label="ydStr + '开户行'" v-model="skfData.khyh"></bit-input></v-col>
+																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow :label="ydStr + '银行账号'" v-model="skfData.yhzh"></bit-input></v-col>
+																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																	<bit-input auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
+																	<!-- <bit-autocomplete auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete> -->
+																	<!-- <bit-select auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-select> -->
+																</v-col>
+																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																	<bit-input auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
+																	<!-- <bit-autocomplete auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete> -->
+																	<!-- <bit-select auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-select> -->
+																</v-col>
+																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh"></bit-input></v-col>
+																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																	<bit-input uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
+																</v-col>
+															</template>
 														</template>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('用益权') != -1">
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -111,25 +114,28 @@
 					</template>
 				</v-form>
 			</div>
-
-			<!-- 合同维护 -->
-			<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="index">
-				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
-					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
+			
+			<template>
+				<!-- 合同维护 -->
+				<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="index">
+					<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
+					</div>
+					<div class="modules-div" v-else>
+						<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htyl>
+					</div>
 				</div>
-				<div class="modules-div" v-else>
-					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htyl>
+				<!-- 合同预览 -->
+				<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="index">
+					<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
+					</div>
+					<div class="modules-div" v-else>
+						<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
+					</div>
 				</div>
-			</div>
-			<!-- 合同预览 -->
-			<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="index">
-				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
-					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
-				</div>
-				<div class="modules-div" v-else>
-					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
-				</div>
-			</div>
+			</template>
+			
 
 			<div class="pa-2" v-show="Step == 5">
 				<v-form ref="form5" lazy-validation>
@@ -176,7 +182,7 @@
 						<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
 							<!-- 将登权 -->
 							<template v-if="sort.module == 'jd_ql'">
-								<jd-ql notitle :data="modulesData.jd_ql" :editAble="true" :canDel="false" :grData="modulesData.jd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }">
+								<jd-ql ref="jdql" notitle :data="modulesData.jd_ql" :editAble="true" :canDel="false" :grData="modulesData.jd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }">
 									<span :class="inputGroup(jd_ql_name, 17)"></span>
 								</jd-ql>
 							</template>
@@ -239,7 +245,7 @@
 						<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 							<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
 							<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;min-width: 90px;">
-								<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" dark :color="btn.color ? btn.color : '#FF9652'" @click="btn.fn">
+								<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="bit-button px-2 mx-1" x-large min-width="100" dark :color="btn.color ? btn.color : '#FF9652'" @click="btn.fn">
 									{{ btn.str }}
 								</v-btn>
 							</div>
@@ -651,16 +657,14 @@ export default {
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
-			await this.$api
-				.getYwdy({ ywmcxh: this.ywxh })
-				.then(async res => {
+			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 					this.ywdy = res;
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
 					//判断当前业务是否适用本页面
 					if (this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1) {
-						console.log('当前业务:转移 self');
+						console.log('当前业务:现房转移 self');
 						if (callback) {
 							callback();
 						}
@@ -693,25 +697,23 @@ export default {
 						indexModulesData.ywxh = this.ywxh;
 						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 						indexModulesData.sfcjdyyw = val.sfcjdyyw;
-						if (index == 0) {
-							this.modulesData = indexModulesData;
-						} else {
-							indexModulesData.glywbh = this.ywbh;
-						}
 						//获取联系信息
 						await this.getLxxxFn(indexModulesData).then(async () => {
 							console.log(3);
 							//拆迁安置 添加当前人为将登
-							this.autoFillFn(indexModulesData,'jd_syq');
-							//添加代理人
-							if(this.$bit.isJDFn(indexModulesData,this.ywdy.hddy)=='是'){
-								await this.addAgentFn(indexModulesData, 'jd');
+							if(this.$bit.isKFQYFn()=='否'){
+								indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
+								indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
+							}else{
+								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'jd');
 							}
-							if(this.$bit.isYDFn(indexModulesData,this.ywdy.hddy)=='是'){
-								await this.addAgentFn(indexModulesData, 'yd');
-							}
-							
 							//获取房屋信息之后先保存一次,即先生成业务编号
+							console.log('初次保存的数据:',indexModulesData)
+							if (index == 0) {
+								this.modulesData = indexModulesData;
+							} else {
+								indexModulesData.glywbh = this.ywbh;
+							}
 							await this.$api.saveData(indexModulesData).then(async res1 => {
 									console.log(4);
 									if (index == 0) {
@@ -722,9 +724,7 @@ export default {
 										await this.getRightHolderConfirmData(async () => {
 											//20200928 新需求：要新增发起人的判断
 											//根据业务编号获取业务详情并判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
-											await this.$api
-												.queryDetailData({ ywbh: this.ywbh })
-												.then(async detailData => {
+											await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async detailData => {
 													indexModulesData.ywxh = this.ywxh;
 													indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 													indexModulesData.sfcjdyyw = val.sfcjdyyw;
@@ -1014,23 +1014,6 @@ export default {
 				sfyd = '将登';
 				qllb = '限制权';
 			}
-			if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
-				ydQl = 'yd_syq';
-				sfyd = '已登';
-				qllb = '所有权';
-			} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
-				ydQl = 'yd_dyq';
-				sfyd = '已登';
-				qllb = '抵押权';
-			} else if (this.ywdy.hddy.hdczqllb == '用益权') {
-				ydQl = 'yd_yyq';
-				sfyd = '已登';
-				qllb = '用益权';
-			} else if (this.ywdy.hddy.hdczqllb == '限制权') {
-				ydQl = 'yd_xzq';
-				sfyd = '已登';
-				qllb = '限制权';
-			}
 			grlb = this.returnGRLBFn();
 			//现房 开发企业发起  开发企业提交
 			//买方发起 只有未预告 未备案  买方提交 否则卡发企业提交
@@ -1100,13 +1083,13 @@ export default {
 					//代表单位 且不是有房家庭
 					if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
 						if (fillGR == 'jd') {
-							this.modulesData.jd_gr.forEach(val => {
+							modulesData.jd_gr.forEach(val => {
 								if (val.grqch == this.grInfo.dwinfo.dwqch && val.qllb == fillQLStr) {
 									isExist = true;
 								}
 							});
 						} else if (fillGR == 'yd') {
-							this.modulesData.yd_gr.forEach(val => {
+							modulesData.yd_gr.forEach(val => {
 								if (val.grqch == this.grInfo.dwinfo.dwqch && val.qllb == fillQLStr) {
 									isExist = true;
 								}
@@ -1115,13 +1098,13 @@ export default {
 					} else if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
 						//有房家庭
 						if (fillGR == 'jd') {
-							this.modulesData.jd_gr.forEach(val => {
+							modulesData.jd_gr.forEach(val => {
 								if (val.zjhm == this.grInfo.zjhm && val.grqch == this.grInfo.grqch && val.qllb == fillQLStr) {
 									isExist = true;
 								}
 							});
 						} else if (fillGR == 'yd') {
-							this.modulesData.yd_gr.forEach(val => {
+							modulesData.yd_gr.forEach(val => {
 								if (val.zjhm == this.grInfo.zjhm && val.grqch == this.grInfo.grqch && val.qllb == fillQLStr) {
 									isExist = true;
 								}
@@ -1285,6 +1268,13 @@ export default {
 			//组装数据
 			this.modulesData.ywxh = this.ywxh;
 			this.modulesData.ywbh = this.ywbh;
+			if(this.modulesData.jd_ql.syq.length>0){
+				this.modulesData.jd_ql.syq.forEach(val=>{
+					val.cjjg = this.modulesData.yd_ql.syq[0].cjjg;
+					val.pgjg = this.modulesData.yd_ql.syq[0].pgjg;
+					val.htsxrq = this.modulesData.yd_ql.syq[0].htsxrq;
+				})
+			}
 			if (this.ywdy.hddy.hdbgdnr.indexOf('所有权') != -1 && this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
 				this.modulesData.ldgh = this.ldgh;
 			}
@@ -1465,6 +1455,7 @@ export default {
 		},
 		//业务细类change
 		async ywxlChangeFn(e){
+			console.log(this.groupData)
 			if (!this.isLoad) {
 				if(this.ywbh){
 					//切换业务细类后重新保存并获取证件列表

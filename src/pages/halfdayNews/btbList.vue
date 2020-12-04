@@ -26,30 +26,14 @@
                 :editedItem="editedItem"
                 :isfont="isfont"
               />
-              <v-card-actions>
-                <v-spacer></v-spacer>
-                <v-btn v-if="isfont!='修改'" :color="'primary'"  @click="cancelBtn()"> 取消 </v-btn>
-              </v-card-actions>
             </v-card>
           </v-dialog>
         </v-toolbar>
       </template>
-      <template
-        v-if="hdxh == 18309 || hdxh == 18312"
-        v-slot:item.yijian="{ item}"
-      >
-        <v-text-field
-          single-line
-          hide-details
-          clearable
-          :v-model="item"
-          :rules="rules"
-          @blur="addsuggest($event)"
-        ></v-text-field>
-      </template>
+      
       <template v-slot:item.actions="{ item }">
         <div class="v-btn">
-           <v-btn
+          <v-btn
             :color="'primary'"
             dark
             small
@@ -59,7 +43,7 @@
             进度
           </v-btn>
           <v-btn
-            v-if="hdxh != 18309 && hdxh != 18312"
+            v-if="item.dqzt.indexOf('填写')!=-1"
             :color="
               item.hdxh == 18309 || item.hdxh == 18312 ? 'gray' : 'primary'
             "
@@ -74,7 +58,7 @@
           </v-btn>
           <!-- 提交 -->
           <v-btn
-            v-if="hdxh != 18309 && hdxh != 18312"
+            v-if="item.dqzt.indexOf('填写')!=-1"
             small
             :color="
               item.hdxh == 18309 || item.hdxh == 18312 ? 'gray' : 'primary'
@@ -88,7 +72,7 @@
             {{ item.hdxh == 18309 || item.hdxh == 18312 ? "已提交" : "提交" }}
           </v-btn>
           <v-btn
-            v-if="hdxh != 18309 && hdxh != 18312"
+            v-if="item.dqzt.indexOf('填写')!=-1"
             :color="
               item.hdxh == 18309 || item.hdxh == 18312 ? 'gray' : 'primary'
             "
@@ -101,57 +85,31 @@
           >
             删除
           </v-btn>
+          <v-dialog max-width="500" v-model="show" hide-overlay  overlay-opacity style="  box-shadow: 0 0 0 0;">
+          <v-card>
+              <!--对话框的标题-->
+              <v-toolbar dense dark color="primary">
+                  <v-toolbar-title>新增品牌</v-toolbar-title>
+              </v-toolbar>
+              <!--对话框的内容，表单-->
+              <v-card-text class="px-5">
+                  您确定要删除该条业务吗？
+              </v-card-text>
+              <div class="toke_v-btn">
+                  <v-btn color="primary" class="mr-2" @click="agreedeleteData()">确定</v-btn>
+                  <v-btn color="primary" class="mr-2" @click="disagreedeleteData()">取消</v-btn>
+              </div>
+              
+          </v-card>
+        </v-dialog>
           <v-btn
-            v-if="hdxh != 18309 && hdxh != 18312"
             :color="'primary'"
             dark
             small
             class="mr-2"
             @click="detailBtn(item)"
           >
-            详情
-          </v-btn>
-          <!-- 部门经理同意 -->
-          <v-btn
-            v-if="hdxh == 18309"
-            :color="hdxh == 18309 ? 'primary' : 'gray'"
-            dark
-            small
-            class="mr-2"
-            @click="hdxh == 18309 ? auditDateNews(item) : ''"
-          >
-            同意
-          </v-btn>
-          <v-btn
-            v-if="hdxh == 18309"
-            :color="hdxh == 18309 ? 'primary' : 'gray'"
-            dark
-            small
-            class="mr-2"
-            @click="hdxh == 18309 ? disauditDateNews(item) : ''"
-          >
-            不同意
-          </v-btn>
-          <!-- 总经理同意 -->
-          <v-btn
-            v-if="hdxh == 18312"
-            :color="item.zt == 1 ? 'gray' : 'primary'"
-            dark
-            small
-            class="mr-2"
-            @click="item.zt != 1 ? agreeDateNews(item) : ''"
-          >
-            {{ item.zt == 1 ? "已同意" : "同意" }}
-          </v-btn>
-          <v-btn
-            v-if="hdxh == 18312"
-            :color="item.zt == 1 ? 'gray' : 'primary'"
-            dark
-            small
-            class="mr-2"
-            @click="item.zt != 1 ? disagreeDateNews(item) : ''"
-          >
-            不同意
+            {{hdxh == 18309 || hdxh == 18312?'审批':'详情'}}
           </v-btn>
         </div>
       </template>
@@ -167,24 +125,28 @@ import {
   submitDateApi,
   gobackApi,
   deleteBTBApi,
+  toaddDatePageApi,
 } from "../../apis/halfDayNews.js";
 import Axios from "axios";
 export default {
   components: { AddHalfDayNews },
   data: () => ({
+    show:false,//是否开启删除确认对话框
     dialog: false,
     dialogs: false,
     closePage: 1, //关闭前端组件自带分页
     isfont: "",
     xh: null,
     hdxh: null,
-    yijian: null,
-    rules: [
-      (value) => !!value || "Required.",
-      (value) => (value && value.length >= 2) || "Min 2 characters",
-    ],
+    // rules: [
+    //   (value) => (value && value.length >= 2) || "Min 2 characters",
+    // ],
     headers: [
-      { text: "智果类型", align: "start", sortable: false, value: "zg" },
+      { text: "业务编号", align: "start", sortable: false, value: "ywbh" },
+      { text: "智果类型", align: "start", sortable: false, value: "zglx" },
+      { text: "当前状态", align: "start", sortable: false, value: "dqzt" },
+      { text: "创建人", align: "start", sortable: false, value: "cjrdwmc" },
+      { text: "创建时间", align: "start", sortable: false, value: "cjsj" },
       {
         text: "所在省份",
         align: "center",
@@ -203,17 +165,12 @@ export default {
         class: "bit-table-header",
         value: "szqx",
       },
+      { text: "工作内容", align: "start", sortable: false, value: "zg" },
       {
         text: "说明",
         align: "center",
         class: "bit-table-header",
         value: "shm",
-      },
-      {
-        text: "意见填写",
-        align: "center",
-        class: "bit-table-header",
-        value: "yijian",
       },
       {
         text: "操作",
@@ -225,8 +182,13 @@ export default {
     ],
     desserts: [], //保存后端数据
     updatamsg: {},
+    deleteObj:{},
     editedIndex: -1,
+    // dqzt:null,
     editedItem: {
+      cjrdwmc:null,
+      cjsj:null,
+      zglx: null,
       xh: 0,
       ywbh: null,
       ywmcxh: null,
@@ -254,6 +216,9 @@ export default {
     dialogs(val) {
       val || this.close();
     },
+    desserts(newval, oldval) {
+      console.log(newval);
+    },
   },
   created() {
     this.hdxh = this.$route.query.hdxh;
@@ -264,19 +229,27 @@ export default {
     }
   },
   methods: {
+
     //流程进度
     goProcessFn(item) {
-      console.log(item.ywbh,item.ywmcxh)
-      this.$bit.router.push('ctt/yw/pubyw/process', { ywbh: item.ywbh,ywxh: item.ywmcxh });
+      console.log(item.ywbh, item.ywmcxh);
+      this.$bit.router.push("ctt/yw/pubyw/process", {
+        ywbh: item.ywbh,
+        ywxh: item.ywmcxh,
+      });
     },
     //获取部门经理/总经理审核数据
     async getywxhList() {
       getywxhListApi(this.hdxh).then((res) => {
         res.map((item) => {
+          console.log(item)
           item.btb.hdxh = item.ywmcxh;
           item.btb.zt = item.zt;
-          const obj = { ...item.btb };
-          this.desserts.unshift(obj);
+          item.btb.cjrdwmc=item.cjrdwmc;//业务创建人
+          item.btb.cjsj=item.cjsj;//业务创建时间
+          item.btb.zglx=item.zglx;
+          item.btb.dqzt=item.hdmc;
+          this.desserts.unshift(item.btb);
         });
       });
     },
@@ -284,34 +257,51 @@ export default {
     async getHalfDayNewsList() {
       getHalfDaysListApi().then((res) => {
         res.map((item) => {
+          console.log(item)
           item.btb.hdxh = item.ywmcxh;
+          item.btb.cjrdwmc=item.cjrdwmc;//业务创建人
+          item.btb.cjsj=item.cjsj;//业务创建时间
+          item.btb.zglx=item.zglx;
+          item.btb.dqzt=item.hdmc;
           const obj = { ...item.btb };
           this.desserts.unshift(obj);
         });
       });
       // console.log(this.desserts);
     },
-    //跳至详情
+    //跳至详情或审批
     detailBtn(item) {
-      // this.editedIndex = this.desserts.indexOf(item);
-      this.editedItem = Object.assign({}, item);
-      this.dialog = true;
-      this.isfont = "详情";
+      if(this.hdxh == 18309 || this.hdxh == 18312){
+        item.isfont="审批";
+        this.$router.push({ name: "btbdetail", params: { ...item } });
+      }else{
+        item.isfont="详情"
+        this.$router.push({ name: "btbdetail", params: { ...item } });
+      }
     },
     //跳至修改数据
     updataBtn(item) {
-      console.log(item);
       // this.editedIndex = this.desserts.indexOf(item);
       this.editedItem = Object.assign({}, item);
+      console.log(this.editedItem);
       this.dialog = true;
       this.isfont = "修改";
     },
     //删除数据
-    async deleteData(item) {
-      console.log(item);
-      await deleteBTBApi(item.ywbh);
-      await this.$loading.show();
-      location.reload();
+    deleteData(item) {
+      this.show=true;
+      this.deleteObj={...item}
+      // console.log(item);
+    },
+    //删除对话框同意删除操作
+   async agreedeleteData(){
+      console.log(this.deleteObj)
+      await deleteBTBApi(this.deleteObj.ywbh).then(()=>{
+       this.$router.replace('empty');
+        });
+    },
+    disagreedeleteData(){
+      this.$router.replace('empty');
     },
     //提交数据
     async upDateNews(item) {
@@ -320,88 +310,12 @@ export default {
         ywbh: item.ywbh, // * 业务编号
         yijian: "同意", // * 意见内容。
       }).then(() => {
-        item.hdxh = 18309;
+        this.$router.replace('empty');
       });
     },
-    //部门同意经理审核数据
-    async auditDateNews(item) {
-      console.log(this.desserts);
-      if (this.yijian != null) {
-        await submitDateApi({
-          hdxh: item.hdxh, // * 业务序号（对应流程步骤的序号）
-          ywbh: item.ywbh, // * 业务编号
-          yijian: this.yijian, // * 意见内容。
-        }).then(() => {
-          this.hdxh = 18312;
-           this.$loading.show();
-          location.reload();
-        });
-        this.yijian = null;
-      } else {
-        this.$message.error("必填信息不能为空");
-      }
-    },
-    //部门经理不同意审核数据
-    async disauditDateNews(item) {
-      if (this.yijian != null) {
-        await gobackApi({
-          hdxh: item.hdxh, // * 业务序号（对应流程步骤的序号）
-          ywbh: item.ywbh, // * 业务编号
-          yijian: this.yijian, // * 意见内容。
-        }).then(() => {
-          item.hdxh = 18312;
-           this.$loading.show();
-          location.reload();
-        });
-        this.yijian = null;
-      } else {
-        this.$message.error("必填信息不能为空");
-      }
-    },
-    addsuggest(e) {
-      this.yijian=e.path[0].value;
-    },
-    //总经理同意审核数据
-    async agreeDateNews(item) {
-      console.log(item);
-      if (this.yijian != null) {
-        await submitDateApi({
-          hdxh: item.hdxh, // * 业务序号（对应流程步骤的序号）
-          ywbh: item.ywbh, // * 业务编号
-          yijian: this.yijian, // * 意见内容。
-        }).then(() => {
-          item.hdxh = 18312;
-           this.$loading.show();
-          location.reload();
-        });
-        this.yijian = null;
-      } else {
-        this.$message.error("必填信息不能为空");
-      }
-      console.log("总经理审核数据");
-    },
-    //总经理不同意审核数据
-    async disagreeDateNews(item) {
-      if (this.yijian != null) {
-        await gobackApi({
-          hdxh: item.hdxh, // * 业务序号（对应流程步骤的序号）
-          ywbh: item.ywbh, // * 业务编号
-          yijian: this.yijian, // * 意见内容。
-        }).then(() => {
-          item.hdxh = 18309;
-         this.$loading.show();
-          location.reload();
-        });
-        this.yijian = null;
-      } else {
-        this.$message.error("必填信息不能为空");
-      }
-      console.log("总经理审核数据");
-    },
-    cancelBtn(){
+    cancelBtn() {
       this.close();
       this.$loading.show();
-      location.reload();
     },
     close() {
       console.log(this.desserts);
@@ -427,7 +341,11 @@ export default {
 };
 </script>
 <style scoped>
-  .cancel{
-    margin-bottom: 100px;
-  }
+.cancel {
+  margin-bottom: 100px;
+}
+.toke_v-btn{
+  display: flex;
+  justify-content: space-around;
+}
 </style>
