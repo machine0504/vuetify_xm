@@ -863,6 +863,68 @@ const addDLRFn = (modulesData,hddy,type)=>{
 	return modulesData;
 }
 
+//查询 将登 已登的联系电话 微信
+const	getLxxxFn = async(modulesData,hddy)=>{
+	return new Promise((resolve, reject) => {
+		let yd_gr_length = 0;
+		let yd_gr_count = 0;
+		let jd_gr_length = 0;
+		let jd_gr_count = 0;
+		if (modulesData.yd_gr.length > 0) {
+			modulesData.yd_gr.forEach(val => {
+				if (val.qllb == hddy.hdczqllb) {
+					yd_gr_length++;
+					Vue.prototype.$api.getLxxx({
+							grqch: val.grqch,
+							zjlb: val.zjlb ? val.zjlb : '',
+							zjhm: val.zjhm ? val.zjhm : ''
+						}).then(res => {
+							val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
+							val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
+							yd_gr_count++;
+							if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+								resolve(modulesData);
+							}
+						}).catch(err => {
+							yd_gr_count++;
+							if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+								resolve(modulesData);
+							}
+						});
+				}
+			});
+		}
+
+		if (modulesData.jd_gr.length > 0) {
+			modulesData.jd_gr.forEach(val => {
+				if (val.qllb == hddy.hdczqllb) {
+					jd_gr_length++;
+					Vue.prototype.$api.getLxxx({
+							grqch: val.grqch,
+							zjlb: val.zjlb ? val.zjlb : '',
+							zjhm: val.zjhm ? val.zjhm : ''
+						}).then(res => {
+							val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
+							val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
+							jd_gr_count++;
+							if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+								resolve(modulesData);
+							}
+						}).catch(err => {
+							jd_gr_count++;
+							if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+								resolve(modulesData);
+							}
+						});
+				}
+			});
+		}
+
+		if (modulesData.yd_gr.length == 0 && modulesData.jd_gr.length == 0) {
+			resolve(modulesData);
+		}
+	});
+}
 
 export default {
 	session,
@@ -889,5 +951,6 @@ export default {
 	isKFQYFn,
 	addJDGRFn,
 	addJDQLFn,
-	addDLRFn
+	addDLRFn,
+	getLxxxFn
 }
