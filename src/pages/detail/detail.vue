@@ -39,7 +39,7 @@
 														:rules="formRules.NOEmpty"
 													></bit-date>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="+modulesData.hd.ywxlxh!=18297">
 													<bit-input
 														:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
 														required
@@ -51,19 +51,19 @@
 														:rules="formRules.moneyRules"
 													></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.llywmc.indexOf('商品现房')!=-1">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="+modulesData.hd.ywxlxh==18297">
 													<bit-input
 														:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
 														required
 														uppercase
 														auto-grow
 														label="实付金额"
-														v-model="modulesData.yd_ql.syq[0].pgjg"
+														v-model="modulesData.yd_ql.syq[0].cjjg"
 														suffix="元"
 														:rules="formRules.moneyRules"
 													></bit-input>
 												</v-col>
-												<template>
+												<template v-if="+modulesData.hd.ywxlxh!=18297">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<template v-if="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'">
 															<bit-input disabled auto-grow :label="ydStr + '开户名称'" v-model="skfData.grqch"></bit-input>
