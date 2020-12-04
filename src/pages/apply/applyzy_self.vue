@@ -527,6 +527,7 @@ export default {
 			await this.$loading.show();
 			this.Step = 0;
 			this.groupData = [];
+			this.groupDataInite = [];
 			this.hdjdydm = null;
 			this.pageConfig = null;
 			this.ywbh = '';
@@ -1594,6 +1595,7 @@ export default {
 			if (!this.isLoad) {
 				console.log(885522, this.modulesData.hd.ywxlxh, e);
 				if (this.ywbh && this.modulesData.hd.ywxlxh) {
+
 					if(this.modulesData.hd.ywxlxh == "8469"){//当业务细类名称为 拆迁安置时 删除(隐藏)买卖合同的分组
 						for(let i = 0; this.groupData.length > i; i++){
 							if(this.groupData[i].name == '买卖合同'){
@@ -1606,6 +1608,7 @@ export default {
 					if((this.modulesData.hd.ywxlxh != "8469")&&this.groupDataInite){//当业务细类名称不是拆迁安置时且groupDataInite有值说明之前分组有删除，需要还原到删除前的
 						this.groupData = JSON.parse(JSON.stringify(this.groupDataInite));//还原到删除前的数组
 					}
+
 					//切换业务细类后重新保存并获取证件列表
 					this.modulesData.ywbh = this.ywbh;
 					await this.$api.saveData(this.modulesData).then(async res1 => {

@@ -7,7 +7,7 @@
 			<v-btn v-if="(shui_sfzzt=='-1') || (shui_sfzzt=='0')" color="info" style="position:absolute;top:20px;right:10px;" small outlined @click="toPay('shui')">支付</v-btn>
 
             <div v-else style="position:absolute;top:20px;right:10px;">
-                <v-chip dark small color="info">{{chenShou_sfzzt | getSfzztName}}</v-chip>
+                <v-chip dark small color="info">{{shui_sfzzt | getSfzztName}}</v-chip>
             </div>
             <template v-if="allList.shui.length > 0">
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in allList.shui" :key="index">
