@@ -305,6 +305,7 @@ export default {
 			skfData: {},
 			isFQR: null, //案列的发起人
 			groupData: [],
+			groupDataInite:[],//删除前的
 			isGetDataFromZJ:false,
 			isGetDataFromBDC:false
 		};
@@ -467,6 +468,7 @@ export default {
 			await this.$loading.show();
 			this.Step = 0;
 			this.groupData = [];
+			this.groupDataInite = [];
 			this.hdjdydm = '';
 			this.pageConfig = null;
 			this.ywbh = '';
@@ -1270,6 +1272,28 @@ export default {
 		async ywxlChangeFn(e) {
 			if (!this.isLoad) {
 				if(this.ywbh){
+
+					let cqaz = false;
+					for(let i = 0; this.ywdy.ywxl.length > i; i++){
+						if((this.ywdy.ywxl[i].ywdyxh == this.modulesData.hd.ywxlxh)&&(this.ywdy.ywxl[i].hdmc == '拆迁安置')){
+							//当前业务细类选择的是拆迁安置
+							cqaz = true;
+							break;
+						}
+					}
+					if(cqaz){//当业务细类名称为 拆迁安置时 删除(隐藏)买卖合同的分组
+						for(let i = 0; this.groupData.length > i; i++){
+							if(this.groupData[i].name == '买卖合同'){
+								this.groupDataInite = JSON.parse(JSON.stringify(this.groupData));//保存删除买卖合同前的原数组
+								this.groupData.splice(i,1);
+								break;
+							}
+						}
+					}
+					if((!cqaz)&&this.groupDataInite){//当业务细类名称不是拆迁安置时且groupDataInite有值说明之前分组有删除，需要还原到删除前的
+						this.groupData = JSON.parse(JSON.stringify(this.groupDataInite));//还原到删除前的数组
+					}
+
 					//切换业务细类后重新保存并获取证件列表
 					this.modulesData.ywbh = this.ywbh;
 					await this.$api.saveData(this.modulesData).then(async res1=>{

@@ -1,20 +1,46 @@
 <template>
   <div>
-    <v-form ref="form" v-model="valid">
+    <v-form ref="form" >
+      <div class="modules-div">
+        <div class="bit-title"><bit-title :title="'活动'"></bit-title></div>
+        <div class="modules-content">
+          <v-card outlined>
+            <v-card-text class="pa-2 pb-3 pt-1">
+              <v-row class="pa-0 ma-0">
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <bit-input disabled auto-grow label="业务编号" v-model="backywbh">{{backywbh}}</bit-input>
+                </v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <!-- <bit-input disabled auto-grow label="智果类型" ></bit-input> -->
+                  <v-select
+                    :disabled="getisfont == '详情'"
+                    :items="items"
+                    label="智果类型"
+                    :rules="validateRules.NOEmpty"
+                    v-model="zg"
+                    cols="6"
+                  ></v-select>
+                </v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <bit-input disabled auto-grow label="业务创建人" v-model="backcjrdwmc">{{backcjrdwmc}}</bit-input>
+                </v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <bit-input disabled auto-grow label="创建时间" v-model="backcjsj">{{backcjsj}}</bit-input>
+                </v-col>
+              </v-row>
+            </v-card-text>
+          </v-card>
+        </div>
+      </div>
       <v-container class="pa-0 mb-12 pb-4">
         <v-card class="lighten-0 pa-3">
           <v-row>
-            <v-col cols="12" sm="6">
-              <v-select
-                :items="items"
-                label="请选择智果类型"
-                :rules="validateRules.NOEmpty"
-                outlined
-                v-model="zg"
-              ></v-select>
-            </v-col>
+            <div class="bit-title">
+              <bit-title :title="'半天报'"></bit-title>
+            </div>
             <v-col cols="12" sm="6">
               <v-autocomplete
+                :disabled="getisfont == '详情'"
                 label="省名称"
                 v-model="obj.sh1mc"
                 :items="$ctt_computed_s(this.ssq)"
@@ -32,6 +58,7 @@
             </v-col>
             <v-col cols="12" sm="6">
               <v-autocomplete
+                :disabled="getisfont == '详情'"
                 label="市名称"
                 v-model="obj.sh2mc"
                 :items="$ctt_computed_sh(this.ssq)"
@@ -49,6 +76,7 @@
             </v-col>
             <v-col cols="12" sm="6">
               <v-autocomplete
+                :disabled="getisfont == '详情'"
                 label="区县名称"
                 v-model="obj.qxmc"
                 :items="$ctt_computed_qx(this.ssq)"
@@ -66,7 +94,21 @@
             </v-col>
             <v-col class="py-0" cols="12" sm="6">
               <v-textarea
+                :disabled="getisfont == '详情'"
+                label="工作内容"
+                clearable
+                v-model="obj.gznr"
+                :rules="validateRules.NOEmpty"
+                auto-grow
+                outlined
+                dense
+              ></v-textarea>
+            </v-col>
+            <v-col class="py-0" cols="12" sm="6">
+              <v-textarea
+                :disabled="getisfont == '详情'"
                 label="说明"
+                clearable
                 v-model="obj.shm"
                 :rules="validateRules.NOEmpty"
                 auto-grow
@@ -80,26 +122,34 @@
     </v-form>
     <v-container class="pa-0 mb-12 pb-4">
       <!-- <v-card class="lighten-0 pa-3"> -->
-        <v-row>
-          <v-col class="py-0 d-flex justify-space-around" cols="12">
-            <v-btn
+      <v-row>
+        <v-col class="py-0 d-flex justify-space-around" cols="12">
+          <v-btn
             v-if="getisfont == '修改'"
-              width="40%"
-              color="blue darken-1"
-              dark
-              @click="$emit('close')"
-              >取消</v-btn
-            >
-            <v-btn
-              width="40%"
-              color="blue darken-1"
-              dark
-              v-show="!is_success"
-              @click="getisfont != '修改' ? mergeAdd() : updatatoFather()"
-              >{{ getisfont != "修改" ? "确认添加" : "确认修改" }}</v-btn
-            >
-          </v-col>
-        </v-row>
+            width="25%"
+            color="blue darken-1"
+            dark
+            @click="updatatoFather()"
+            >确认修改</v-btn
+          >
+
+          <v-btn
+            v-if="$route.name == 'btb'"
+            width="25%"
+            color="blue darken-1"
+            dark
+            @click="upMergeAdd()"
+            >提交</v-btn
+          >
+          <v-btn
+            width="25%"
+            color="blue darken-1"
+            dark
+            @click="getisfont != '修改' ? mergeAdd() : cancelBtn()"
+            >{{ getisfont != "修改" ? "保存" : "取消" }}</v-btn
+          >
+        </v-col>
+      </v-row>
       <!-- </v-card> -->
     </v-container>
   </div>
@@ -125,7 +175,7 @@ import {
   updataBTBApi,
 } from "../../apis/halfDayNews.js";
 import { parse, stringify } from "querystring";
-import { constants } from 'crypto';
+import { constants } from "crypto";
 export default {
   props: ["isfont", "editedItem"],
   data() {
@@ -150,11 +200,53 @@ export default {
       obj: {},
       ssq: {},
       oldItems: [],
-      ywmcxh:null,
+      ywmcxh: null,
       valid: true, //form表单校验结果
+      backywbh: null,//业务编号
+      backxh: null,
+      backcjrdwmc:null,//业务创建人
+      backcjsj:null,//业务创建时间
+      backzglx:null
     };
   },
   created() {
+    console.log(this.$route.name);
+
+    //点击修改数据回显
+    if (this.getisfont == "修改" || this.getisfont == "详情") {
+      this.backywbh = this.editedItem.ywbh;
+      this.backcjrdwmc = this.editedItem.cjrdwmc;
+      this.backcjsj = this.editedItem.cjsj;
+      this.obj.gznr = this.editedItem.zg;
+      this.obj.sh1mc = this.editedItem.szsheng;
+      this.obj.sh2mc = this.editedItem.szshi;
+      this.obj.qxmc = this.editedItem.szqx;
+      this.obj.shm = this.editedItem.shm;
+      switch (this.editedItem.ywmcxh) {
+        case 18321:
+          this.zg = "学习";
+          break;
+        case 18324:
+          this.zg = "开发";
+          break;
+        case 18327:
+          this.zg = "建模";
+          break;
+        case 18330:
+          this.zg = "设计";
+          break;
+        case 18333:
+          this.zg = "销售";
+          break;
+        case 18336:
+          this.zg = "营销";
+          break;
+        case 18339:
+          this.zg = "运营";
+          break;
+      }
+    }
+
     this.zgSelectData();
     this.s();
   },
@@ -163,7 +255,15 @@ export default {
       return this.oldItems.filter((item) => item.hdmc);
     },
   },
-  watch: {},
+  watch: {
+    getisfont(val, oldVal) {
+      console.log(val);
+    },
+    ssq(val,oldval){
+      this.ssq=val
+      console.log(val)
+    }
+  },
   methods: {
     //获取省、市、县
     getDicvalue(dickey) {
@@ -190,6 +290,7 @@ export default {
     async zgSelectData() {
       const _that = this;
       await toaddDatePageApi().then((res) => {
+        console.log(res);
         const { ywxl } = res;
         ywxl.forEach((item) => {
           const obj = {
@@ -211,57 +312,114 @@ export default {
       this.ssq.sh = this.getDicvalue(this.obj.sh2mc);
       this.ssq.qx = this.getDicvalue(this.obj.qxmc);
     },
+    cancelBtn() {
+      this.$router.replace('empty');
+    },
+    upMergeAdd(){
+      this.mergeAdd().then(()=>{
+        this.$router.replace('btblist');
+      });
+      
+    },
     /**
      * 添加数据
      */
     async mergeAdd() {
+      // console.log(this.oldItems[0].sjywmc);
       //校验
       this.$refs.form.validate();
-      if (this.valid) {
-        this.obj.zg = this.zg;
-        this.$emit("save", {zg: this.zg,shm: this.obj.shm,szsheng: this.obj.sh1mc,szshi: this.obj.sh2mc,szqx: this.obj.qxmc,});
-        switch (this.zg) {
-          case "学习":this.ywmcxh=18321;break
-          case "开发":this.ywmcxh=18324;break
-          case "建模":this.ywmcxh=18327;break
-          case "设计":this.ywmcxh=18330;break
-          case "销售":this.ywmcxh=18333;break
-          case "营销":this.ywmcxh=18336;break
-          case "运营":this.ywmcxh=18339;break
-        }
-        await addDateApi({
-          ywmcxh: this.ywmcxh,
-          sjywmc: "半天报",
-          llywmc: "半天报",
-          zg: this.zg,
+      // if (this.valid) {
+        // const that=this;
+        this.obj.zg = this.obj.gznr;
+        this.$emit("save", {
+          cjrdwmc:this.backcjrdwmc,//业务创建人
+          cjsj:this.backcjsj,//业务创建时间
+          zglx:this.backzglx,
+          zg: this.obj.gznr,
           shm: this.obj.shm,
           szsheng: this.obj.sh1mc,
           szshi: this.obj.sh2mc,
           szqx: this.obj.qxmc,
         });
-        this.$message.error("添加成功");
-        // this.obj = {};
-      } else {
-        this.$message.error("必填信息不能为空");
-      }
+        switch (this.zg) {
+          case "学习":
+            this.ywmcxh = 18321;
+            break;
+          case "开发":
+            this.ywmcxh = 18324;
+            break;
+          case "建模":
+            this.ywmcxh = 18327;
+            break;
+          case "设计":
+            this.ywmcxh = 18330;
+            break;
+          case "销售":
+            this.ywmcxh = 18333;
+            break;
+          case "营销":
+            this.ywmcxh = 18336;
+            break;
+          case "运营":
+            this.ywmcxh = 18339;
+            break;
+        }
+        console.log(this.backywbh, this.backxh);
+        await addDateApi({
+          cjrdwmc:this.backcjrdwmc,//业务创建人
+          cjsj:this.backcjsj,//业务创建时间
+          zglx:this.backzglx,
+          xh: this.backxh,
+          ywbh: this.backywbh,
+          ywmcxh: this.ywmcxh,
+          sjywmc: this.oldItems[0].sjywmc,
+          llywmc: this.oldItems[0].llywmc,
+          zg: this.obj.gznr,
+          shm: this.obj.shm,
+          szsheng: this.obj.sh1mc,
+          szshi: this.obj.sh2mc,
+          szqx: this.obj.qxmc,
+        }).then((res) => {
+          console.log(res);
+          this.backywbh = res.ywbh;
+          this.backxh = res.xh;
+          this.backcjrdwmc=res.cjrdwmc;
+          this.backzglx=res.zglx;
+          this.backcjsj=res.cjsj
+        });
+        this.$message.error("保存成功");
     },
     //传修改数据到父级
     async updatatoFather() {
       //校验
       this.$refs.form.validate();
-      if (this.valid) {
+      // if (this.valid) {
         const item = { ...this.editedItem };
-        this.obj.zg = this.zg;
+        this.obj.zg = this.obj.gznr;
         switch (this.zg) {
-          case "学习":this.ywmcxh=18321;break
-          case "开发":this.ywmcxh=18324;break
-          case "建模":this.ywmcxh=18327;break
-          case "设计":this.ywmcxh=18330;break
-          case "销售":this.ywmcxh=18333;break
-          case "营销":this.ywmcxh=18336;break
-          case "运营":this.ywmcxh=18339;break
+          case "学习":
+            this.ywmcxh = 18321;
+            break;
+          case "开发":
+            this.ywmcxh = 18324;
+            break;
+          case "建模":
+            this.ywmcxh = 18327;
+            break;
+          case "设计":
+            this.ywmcxh = 18330;
+            break;
+          case "销售":
+            this.ywmcxh = 18333;
+            break;
+          case "营销":
+            this.ywmcxh = 18336;
+            break;
+          case "运营":
+            this.ywmcxh = 18339;
+            break;
         }
-        
+
         await updataBTBApi({
           xh: item.xh,
           ywbh: item.ywbh,
@@ -272,16 +430,21 @@ export default {
           szsheng: this.obj.sh1mc,
           szshi: this.obj.sh2mc,
           szqx: this.obj.qxmc,
-          zg: this.obj.zg,
+          zg: this.obj.gznr,
           grxh: item.grxh,
+        }).then(() => {
+          this.$router.replace('empty');
         });
-        this.$emit("save", {zg: this.zg,shm: this.obj.shm,szsheng: this.obj.sh1mc,szshi: this.obj.sh2mc,szqx: this.obj.qxmc,});
+        this.$emit("save", {
+          zg: this.obj.gznr,
+          shm: this.obj.shm,
+          szsheng: this.obj.sh1mc,
+          szshi: this.obj.sh2mc,
+          szqx: this.obj.qxmc,
+        });
         //隐藏弹窗
         this.$emit("close");
         this.obj = {};
-      } else {
-        this.$message.error("必填信息不能为空");
-      }
     },
   },
 };

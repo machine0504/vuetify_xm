@@ -266,6 +266,7 @@
 		</div>
 		<!-- 家庭成员 弹框 -->
 		<family-members :init="familyInitData" :dialogFamilyMembers="dialogFamilyMembers" @cancel="dialogFamilyMembersCancelFn" @ok="dialogFamilyMembersOkFn"></family-members>
+        <addmyhome :dialog="isAddwcn" @cancel="resetDialog" @shareType="shareDetail"></addmyhome>
 	</div>
 </template>
 
@@ -288,7 +289,7 @@ import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import ems from '@/components/modules/ems.vue';
 import familyMembers from '@/components/familyMembers/familyMembers.vue';
-
+import addmyhome from '@/components/addmyhome/index.vue';
 export default {
 	components: {
 		ydGr,
@@ -299,7 +300,8 @@ export default {
 		htwh,
 		htyl,
 		ems,
-		familyMembers
+        familyMembers,
+        addmyhome
 	},
 	data() {
 		return {
@@ -357,8 +359,11 @@ export default {
 			skfData: {},
 			isFQR: null, //案列的发起人
 			groupData: [],
+			groupDataInite:[],//删除前的
 			dialogFamilyMembers: false,
-			familyInitData:{}
+            familyInitData:{},
+            //是否录入未成年子女信息
+            isAddwcn:false
 		};
 	},
 	async activated() {
@@ -526,6 +531,7 @@ export default {
 			await this.$loading.show();
 			this.Step = 0;
 			this.groupData = [];
+			this.groupDataInite = [];
 			this.hdjdydm = null;
 			this.pageConfig = null;
 			this.ywbh = '';
@@ -1146,7 +1152,74 @@ export default {
 					}
 				]);
 			}
-		},
+        },
+        //重置dialog
+        resetDialog(data){
+            this.isAddwcn=data;
+        },
+        //分享判断
+        async shareDetail(data){
+        //根据当前业务定义确定已登的长度
+			let yd_gr_arr = [];
+			this.modulesData.yd_gr.forEach(val => {
+				if (!yd_gr_arr.includes(`${val.grqch}_${val.zjhm}`) && val.qllb == this.ywdy.hddy.hdczqllb && val.grlb.indexOf('代理') == -1) {
+					yd_gr_arr.push(`${val.grqch}_${val.zjhm}`);
+				}
+			});
+			console.log('已登权利人长度:', yd_gr_arr.length);
+			let jdQl, ydQl, sfyd, qllb, grlb;
+			if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
+				jdQl = 'jd_syq';
+				sfyd = '将登';
+				qllb = '所有权';
+			} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
+				jdQl = 'jd_dyq';
+				sfyd = '将登';
+				qllb = '抵押权';
+			} else if (this.ywdy.hddy.hdczqllb == '用益权') {
+				jdQl = 'jd_yyq';
+				sfyd = '将登';
+				qllb = '用益权';
+			} else if (this.ywdy.hddy.hdczqllb == '限制权') {
+				jdQl = 'jd_xzq';
+				sfyd = '将登';
+				qllb = '限制权';
+			}
+			if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
+				ydQl = 'yd_syq';
+				sfyd = '已登';
+				qllb = '所有权';
+			} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
+				ydQl = 'yd_dyq';
+				sfyd = '已登';
+				qllb = '抵押权';
+			} else if (this.ywdy.hddy.hdczqllb == '用益权') {
+				ydQl = 'yd_yyq';
+				sfyd = '已登';
+				qllb = '用益权';
+			} else if (this.ywdy.hddy.hdczqllb == '限制权') {
+				ydQl = 'yd_xzq';
+				sfyd = '已登';
+				qllb = '限制权';
+			}
+			grlb = this.returnGRLBFn();
+                await this.bitKycFn(async () => {
+                    await this.signature(async () => {
+                        await this.saveFn(async () => {
+                            await this.ywConfirm(
+                                async () => {
+                                    await this.shareFn(this.ydStr + '共有人', '/validatecode', `autofill=${ydQl}`);
+                                },
+                                {
+                                    sfyd,
+                                    qllb,
+                                    grlb
+                                }
+                            );
+                        });
+                    });
+                });
+        },
 		//按钮判断
 		async btnTypeFn(callback) {
 			//根据当前业务定义确定已登的长度
@@ -1269,8 +1342,9 @@ export default {
 				}
 			} else if (yd_gr_arr.length > 1) {
 				if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
+
 					this.btnType = {
-						//tip: `请先添加家庭成员，再分享给共有人`,
+						// tip: `请先添加家庭成员，再分享给共有人`,
 						tip: '',
 						btns: [
 							// {
@@ -1286,27 +1360,29 @@ export default {
 								str: `分享二维码给共有人`,
 								color: '#FF9652',
 								fn: async () => {
-									await this.bitKycFn(async () => {
-										await this.signature(async () => {
-											await this.saveFn(async () => {
-												await this.ywConfirm(
-													async () => {
-														await this.shareFn(this.ydStr + '共有人', '/validatecode', 'autofill=' + ydQl);
-													},
-													{
-														sfyd,
-														qllb,
-														grlb
-													}
-												);
-											});
-										});
-									});
+									// await this.bitKycFn(async () => {
+									// 	await this.signature(async () => {
+									// 		await this.saveFn(async () => {
+									// 			await this.ywConfirm(
+									// 				async () => {
+									// 					await this.shareFn(this.ydStr + '共有人', '/validatecode', 'autofill=' + ydQl);
+									// 				},
+									// 				{
+									// 					sfyd,
+									// 					qllb,
+									// 					grlb
+									// 				}
+									// 			);
+									// 		});
+									// 	});
+                                    // });
+                                    this.isAddwcn=true
 								}
 							}
 						]
 					};
-				} else {
+                } 
+                else {
 					this.btnType = {
 						tip: ``,
 						btns: [
@@ -1593,6 +1669,28 @@ export default {
 			if (!this.isLoad) {
 				console.log(885522, this.modulesData.hd.ywxlxh, e);
 				if (this.ywbh && this.modulesData.hd.ywxlxh) {
+
+					let cqaz = false;
+					for(let i = 0; this.ywdy.ywxl.length > i; i++){
+						if((this.ywdy.ywxl[i].ywdyxh == this.modulesData.hd.ywxlxh)&&(this.ywdy.ywxl[i].hdmc == '拆迁安置')){
+							//当前业务细类选择的是拆迁安置
+							cqaz = true;
+							break;
+						}
+					}
+					if(cqaz){//当业务细类名称为 拆迁安置时 删除(隐藏)买卖合同的分组
+						for(let i = 0; this.groupData.length > i; i++){
+							if(this.groupData[i].name == '买卖合同'){
+								this.groupDataInite = JSON.parse(JSON.stringify(this.groupData));//保存删除买卖合同前的原数组
+								this.groupData.splice(i,1);
+								break;
+							}
+						}
+					}
+					if((!cqaz)&&this.groupDataInite){//当业务细类名称不是拆迁安置时且groupDataInite有值说明之前分组有删除，需要还原到删除前的
+						this.groupData = JSON.parse(JSON.stringify(this.groupDataInite));//还原到删除前的数组
+					}
+
 					//切换业务细类后重新保存并获取证件列表
 					this.modulesData.ywbh = this.ywbh;
 					await this.$api.saveData(this.modulesData).then(async res1 => {

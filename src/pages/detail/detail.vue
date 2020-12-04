@@ -39,7 +39,7 @@
 														:rules="formRules.NOEmpty"
 													></bit-date>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="+modulesData.hd.ywxlxh!=18297">
 													<bit-input
 														:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
 														required
@@ -51,7 +51,19 @@
 														:rules="formRules.moneyRules"
 													></bit-input>
 												</v-col>
-												<template>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="+modulesData.hd.ywxlxh==18297">
+													<bit-input
+														:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
+														required
+														uppercase
+														auto-grow
+														label="实付金额"
+														v-model="modulesData.yd_ql.syq[0].cjjg"
+														suffix="元"
+														:rules="formRules.moneyRules"
+													></bit-input>
+												</v-col>
+												<template v-if="+modulesData.hd.ywxlxh!=18297">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<template v-if="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'">
 															<bit-input disabled auto-grow :label="ydStr + '开户名称'" v-model="skfData.grqch"></bit-input>
@@ -262,31 +274,34 @@
 					</template>
 				</div>
 			</template>
-
-			<!-- 合同维护 -->
-			<template v-if="htwh && htwh.length > 0 && ywdy.hddy.hdwzh == '首活动' && modulesData.hd.hdwzh == '首活动' && ywdy.hddy.xtmc == '一体化'">
-				<div class="modules-div">
-					<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
-					<div class="modules-content pa-2">
-						<v-btn class="px-0 pr-3" v-for="(ht, index) in htwh" :key="index" depressed text color="primary" @click="goContractFn(ht)">
-							<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
-						</v-btn>
+			
+			<template v-if="+modulesData.hd.ywxlxh!=18297">
+				<!-- 合同维护 -->
+				<template v-if="htwh && htwh.length > 0 && ywdy.hddy.hdwzh == '首活动' && modulesData.hd.hdwzh == '首活动' && ywdy.hddy.xtmc == '一体化'">
+					<div class="modules-div">
+						<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
+						<div class="modules-content pa-2">
+							<v-btn class="px-0 pr-3" v-for="(ht, index) in htwh" :key="index" depressed text color="primary" @click="goContractFn(ht)">
+								<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
+							</v-btn>
+						</div>
 					</div>
-				</div>
-			</template>
-
-			<!-- 合同预览 -->
-			<template v-if="htyl && htyl.length > 0">
-				<div class="modules-div">
-					<div class="bit-title"><bit-title title="合同预览"></bit-title></div>
-					<div class="modules-content pa-2">
-						<v-btn class="px-0 pr-3" v-for="(ht, index) in htyl" :key="index" depressed text color="primary" @click="goContractFn(ht)">
-							<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
-						</v-btn>
+				</template>
+				
+				<!-- 合同预览 -->
+				<template v-if="htyl && htyl.length > 0">
+					<div class="modules-div">
+						<div class="bit-title"><bit-title title="合同预览"></bit-title></div>
+						<div class="modules-content pa-2">
+							<v-btn class="px-0 pr-3" v-for="(ht, index) in htyl" :key="index" depressed text color="primary" @click="goContractFn(ht)">
+								<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
+							</v-btn>
+						</div>
 					</div>
-				</div>
+				</template>
+				
 			</template>
-
+			
 			<!-- EMS -->
 			<template v-if="modulesData.kdxx.length > 0">
 				<ems
@@ -367,8 +382,8 @@
 						<v-row justify="center">
 							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 								<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
-								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;min-width: 90px;">
-									<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" :color="btn.color ? btn.color : 'primary'" @click="btn.fn">
+								<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;min-width: 90px;">
+									<v-btn v-for="(btn, index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" dark :color="btn.color ? btn.color : '#FF9652'" @click="btn.fn">
 										{{ btn.str }}
 									</v-btn>
 								</div>
@@ -1340,21 +1355,39 @@ export default {
 					//已网签 是买方发起  未网签 开发商发起
 					if (this.modulesData.hd.cjrdwxh == this.grInfo.dwinfo.dwxh && this.modulesData.hd.cjrxh == this.grInfo.grxh) {
 						this.btnType = {
-							tip: `确认以上信息如实有效!`,
-							btns: [
+							tip: `请确认所有买方录入后，再提交管理部门`,
+							btns:[
 								{
-									str: `提交管理部门受理`,
-									color: 'primary',
+									str: `分享二维码给${this.jdStr}`,
+									color: '#FF9652',
 									fn: async () => {
-										await this.signature(async () => {
-											await this.saveFn(async () => {
-												await this.submitFn(true);
+										await this.bitKycFn(async () => {
+											await this.signature(async () => {
+												await this.saveFn(async () => {
+													await this.ywConfirm(
+														async () => {
+															await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
+														});
+												});
+											});
+										});
+									}
+								},
+								{
+									str: `提交管理部门审核`,
+									color: '#FF9652',
+									fn: async () => {
+										await this.bitKycFn(async () => {
+											await this.signature(async () => {
+												await this.saveFn(async () => {
+													await this.submitFn(true);
+												});
 											});
 										});
 									}
 								}
 							]
-						};
+						}
 					}
 				}
 			}
@@ -1399,6 +1432,7 @@ export default {
 		},
 		//确认 20200922 修改
 		async ywConfirm(callback, opt) {
+			if(opt == void 0){opt={}}
 			await this.$loading.show();
 			await this.$api
 				.ywConfirm({ ywbh: this.ywbh, sfty: '同意', ...opt })

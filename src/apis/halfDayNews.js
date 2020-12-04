@@ -6,6 +6,8 @@ export const getHalfDaysListApi =async () => http.get('/sloth/btbList?grxh=1');
 export const addDateApi=async (data)=>http.post('/sloth',data);
 //修改数据
 export const updataBTBApi=async (data)=>http.put('/sloth/updateBTB',data);
+//删除数据
+export const deleteBTBApi=async (data)=>http.delete(`/sloth/deleteBTB?ywbh=${data}`,data);
 //跳转到添加页面
 export const toaddDatePageApi=async ()=>http.get('/sloth/toAdd');
 //提交数据

@@ -7,7 +7,6 @@
 			<span class="tool" title="下一步" v-if="ifNext(Step, groupData)" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
 			<span class="tool_none" title="下一步" v-else></span>
 		</div> -->
-
 		<div class="step px-3" v-if="groupData.length > 0">
 			<div v-for="(item, index) in groupData" :key="index" style="display: inline-block!important;">
 				<div @click="Step = item.key" :class="item.key == Step ? 'tool_step_click' : 'tool_step'">{{ index + 1 }}.{{ item.name }}</div>
@@ -308,6 +307,7 @@ export default {
 	},
 	data() {
 		return {
+			show111:true,
 			ifChangeDanyuan: true,
 			startPos: {
 				x: null,
@@ -362,6 +362,7 @@ export default {
 			skfData: {},
 			isFQR: null, //案列的发起人
 			groupData: [],
+			groupDataInite:[],//删除前的
 			dialogFamilyMembers: false,
 			familyInitData:{}
 		};
@@ -531,6 +532,7 @@ export default {
 			await this.$loading.show();
 			this.Step = 0;
 			this.groupData = [];
+			this.groupDataInite = [];
 			this.hdjdydm = null;
 			this.pageConfig = null;
 			this.ywbh = '';
@@ -1598,6 +1600,28 @@ export default {
 			if (!this.isLoad) {
 				console.log(885522, this.modulesData.hd.ywxlxh, e);
 				if (this.ywbh && this.modulesData.hd.ywxlxh) {
+
+					let cqaz = false;
+					for(let i = 0; this.ywdy.ywxl.length > i; i++){
+						if((this.ywdy.ywxl[i].ywdyxh == this.modulesData.hd.ywxlxh)&&(this.ywdy.ywxl[i].hdmc == '拆迁安置')){
+							//当前业务细类选择的是拆迁安置
+							cqaz = true;
+							break;
+						}
+					}
+					if(cqaz){//当业务细类名称为 拆迁安置时 删除(隐藏)买卖合同的分组
+						for(let i = 0; this.groupData.length > i; i++){
+							if(this.groupData[i].name == '买卖合同'){
+								this.groupDataInite = JSON.parse(JSON.stringify(this.groupData));//保存删除买卖合同前的原数组
+								this.groupData.splice(i,1);
+								break;
+							}
+						}
+					}
+					if((!cqaz)&&this.groupDataInite){//当业务细类名称不是拆迁安置时且groupDataInite有值说明之前分组有删除，需要还原到删除前的
+						this.groupData = JSON.parse(JSON.stringify(this.groupDataInite));//还原到删除前的数组
+					}
+
 					//切换业务细类后重新保存并获取证件列表
 					this.modulesData.ywbh = this.ywbh;
 					await this.$api.saveData(this.modulesData).then(async res1 => {

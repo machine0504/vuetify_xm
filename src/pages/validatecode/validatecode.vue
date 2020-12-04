@@ -26,7 +26,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-date disabled required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="+modulesData.hd.ywxlxh!=18297">
 													<bit-input
 														disabled
 														required
@@ -38,17 +38,31 @@
 														:rules="formRules.moneyRules"
 													></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="ydStr + '全称'" v-model="skfData.grqch"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="ydStr + '开户行'" v-model="skfData.khyh"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow :label="ydStr + '银行账号'" v-model="skfData.yhzh"></bit-input>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="+modulesData.hd.ywxlxh==18297">
+													<bit-input
+														disabled
+														required
+														uppercase
+														auto-grow
+														label="实付金额"
+														v-model="modulesData.yd_ql.syq[0].cjjg"
+														suffix="元"
+														:rules="formRules.moneyRules"
+													></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
-												</v-col>
+												<template v-if="+modulesData.hd.ywxlxh!=18297">
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="ydStr + '全称'" v-model="skfData.grqch"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="ydStr + '开户行'" v-model="skfData.khyh"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input disabled auto-grow :label="ydStr + '银行账号'" v-model="skfData.yhzh"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input disabled uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
+													</v-col>
+												</template>
 											</template>
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('用益权') != -1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -163,30 +177,33 @@
 					</template>
 				</div>
 			</template>
-
-			<!-- 合同维护 银行可维护-->
-			<template v-if="htwh && htwh.length > 0 && ywdy.hddy.hdwzh == '首活动' && modulesData.hd.hdwzh == '首活动' && ywdy.hddy.xtmc == '一体化' && autofill">
-				<div class="modules-div">
-					<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
-					<div class="modules-content pa-2">
-						<v-btn class="px-0 pr-3" v-for="(ht, index) in htwh" :key="index" depressed text color="primary" @click="goContractFn(ht)">
-							<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
-						</v-btn>
+			
+			<template v-if="+modulesData.hd.ywxlxh!=18297">
+				<!-- 合同维护 银行可维护-->
+				<template v-if="htwh && htwh.length > 0 && ywdy.hddy.hdwzh == '首活动' && modulesData.hd.hdwzh == '首活动' && ywdy.hddy.xtmc == '一体化' && autofill">
+					<div class="modules-div">
+						<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
+						<div class="modules-content pa-2">
+							<v-btn class="px-0 pr-3" v-for="(ht, index) in htwh" :key="index" depressed text color="primary" @click="goContractFn(ht)">
+								<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
+							</v-btn>
+						</div>
 					</div>
-				</div>
-			</template>
-
-			<!-- 合同预览 -->
-			<template v-if="htyl && htyl.length > 0">
-				<div class="modules-div">
-					<div class="bit-title"><bit-title title="合同预览"></bit-title></div>
-					<div class="modules-content pa-2">
-						<v-btn class="px-0 pr-3" v-for="(ht, index) in htyl" :key="index" depressed text color="primary" @click="goContractFn(ht)">
-							<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
-						</v-btn>
+				</template>
+				
+				<!-- 合同预览 -->
+				<template v-if="htyl && htyl.length > 0">
+					<div class="modules-div">
+						<div class="bit-title"><bit-title title="合同预览"></bit-title></div>
+						<div class="modules-content pa-2">
+							<v-btn class="px-0 pr-3" v-for="(ht, index) in htyl" :key="index" depressed text color="primary" @click="goContractFn(ht)">
+								<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
+							</v-btn>
+						</div>
 					</div>
-				</div>
+				</template>
 			</template>
+			
 
 			<!-- EMS -->
 			<template v-if="autofill.indexOf('yd') != -1">
@@ -591,9 +608,7 @@ export default {
 		},
 		//根据业务编号获取是否同意
 		async getRightHolderConfirmData(callback) {
-			await this.$api
-				.getRightHolderConfirmData({ ywbh: `${this.ywbh}` })
-				.then(async res => {
+			await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(async res => {
 					this.confirmData = res;
 					console.log('确认的状态：', this.confirmData);
 
@@ -683,7 +698,7 @@ export default {
 
 							if (this.autofill.indexOf('jd') != -1) {
 								//将登扫码 已登同意状态
-								if (this.confirmData.yd_qlrsfty == '同意') {
+								if (this.confirmData.yd_qlrsfty == '同意'||this.modulesData.hd.ywxlxh==18297) {
 									this.btnTypeFn(async () => {
 										//自动添加当前人
 										this.autoFillFn(async () => {

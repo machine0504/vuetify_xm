@@ -1,5 +1,5 @@
 <template>
-  <v-container>
+  <v-container fluid>
     <v-form ref="form" lazy-validation v-model="valid">
       <v-card class="mx-auto" elevation="12" max-width="1200">
         <div v-for="(item, i) in children" :key="i">
