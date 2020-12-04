@@ -688,56 +688,128 @@ export default {
 				]);
 			}
 		},
-		//按钮判断
+		//按钮判断 sfyd, qllb, grlb;
 		async btnTypeFn(callback){
+			//现房买卖
 			//1.非开发企业发起
-			//1.1 未预告 未备案 分享给共有人 提交政府
-			//1.2
+			//1.1 未预告 未备案 买方提交政府 无需开发企业确认
+			//1.2 其余情况 买方->开发企业确认并提交
+			//2.开发企业发起  开发企业->买方确认->开发企业提交
+			//流程图请参考 《现房买卖流程图v20201201-1.pdf》
 			
-			if(this.$bit.isKFQYFn()=='否'){
-				let shareConfig={
-						config1: '坐落:',
-						config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-						config11: '业务编号:',
-						config22: this.ywbh,
-						config3: `请共有人使用APP应用扫描此二维码`
-				}
-				this.btnType = {
-					tip: `请确认所有买方录入完成后，再提交管理部门`,
-					btns:[
-						{
-							str: `分享二维码给共有人`,
-							color: '#FF9652',
-							fn: async () => {
-								await this.bitKycFn(async () => {
-									await this.signature(async () => {
-										await this.saveFn(async () => {
-											await this.ywConfirm(
-												async () => {
-													await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
+			if(this.ywdy.hddy.llywmc.indexOf('商品现房')!=-1){
+				//所有权转移
+				if(this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+					if(this.$bit.isKFQYFn()=='否'){
+						//非开发企业发起 现在无法区分是否已预告和已网签。。。
+						let shareConfig={
+								config1: '坐落:',
+								config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+								config11: '业务编号:',
+								config22: this.ywbh,
+								config3: `请共有人使用APP应用扫描此二维码`
+						}
+						this.btnType = {
+							tip: `请所有买方录入完成后，再提交管理部门`,
+							btns:[
+								{
+									str: `分享二维码给共有人`,
+									color: '#FF9652',
+									fn: async () => {
+										await this.bitKycFn(async () => {
+											await this.signature(async () => {
+												await this.saveFn(async () => {
+													await this.ywConfirm(async () => {
+														this.$bit.shareCodeFn(shareConfig, '/validatecode', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+													},{sfyd:'将登',qllb:'所有权',grlb:'受让方'});
 												});
+											});
 										});
-									});
-								});
+									}
+								},
+								{
+									str: `提交管理部门审核`,
+									color: '#FF9652',
+									fn: async () => {
+										await this.bitKycFn(async () => {
+											await this.signature(async () => {
+												await this.saveFn(async () => {
+													await this.ywConfirm(async () => {
+														await this.submitFn(true);
+													},{sfyd:'将登',qllb:'所有权',grlb:'受让方'});
+												});
+											});
+										});
+									}
+								}
+							]
+						}
+					}else{
+						//开发企业发起
+						let shareConfig1={
+								config1: '坐落:',
+								config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+								config11: '业务编号:',
+								config22: this.ywbh,
+								config3: `请共有人使用APP应用扫描此二维码`
+						}
+						let shareConfig2={
+								config1: '坐落:',
+								config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+								config11: '业务编号:',
+								config22: this.ywbh,
+								config3: `请${this.configName.jdStr}使用APP应用扫描此二维码`
+						}
+						if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).ydLen==1){
+							this.btnType = {
+								tip: `请确认以上信息如实无误!`,
+								btns:[
+									{
+										str: `分享二维码给${this.configName.jdStr}`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.bitKycFn(async () => {
+												await this.signature(async () => {
+													await this.saveFn(async () => {
+														await this.ywConfirm(async () => {
+															this.$bit.shareCodeFn(shareConfig2, '/validatecode', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+														},{sfyd:'已登',qllb:'所有权',grlb:'出让方'});
+													});
+												});
+											});
+										}
+									}
+								]
 							}
-						},
-						{
-							str: `提交管理部门审核`,
-							color: '#FF9652',
-							fn: async () => {
-								await this.bitKycFn(async () => {
-									await this.signature(async () => {
-										await this.saveFn(async () => {
-											await this.submitFn(true);
-										});
-									});
-								});
+						}else if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).ydLen>1){
+							this.btnType = {
+								tip: `请所有共有人确认后，再分享给${this.configName.ydStr}`,
+								btns:[
+									{
+										str: `分享二维码给共有人`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.bitKycFn(async () => {
+												await this.signature(async () => {
+													await this.saveFn(async () => {
+														await this.ywConfirm(async () => {
+															this.$bit.shareCodeFn(shareConfig1, '/validatecode', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+														},{sfyd:'已登',qllb:'所有权',grlb:'出让方'});
+													});
+												});
+											});
+										}
+									}
+								]
 							}
 						}
-					]
+						
+					}
 				}
-			}else{
-				
+				//抵押权转移 目前抵押人发起
+				if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+					
+				}
 			}
 
 			if (callback) {

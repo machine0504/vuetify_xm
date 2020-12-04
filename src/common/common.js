@@ -639,6 +639,26 @@ const isKFQYFn = ()=>{
 	return isKFQYStr;
 }
 
+//返回对应权利人的长度
+const returnQLRLenFn = (modulesData,hddy)=>{
+	let returnQLRLenObj={
+		jdLen:0,
+		ydLen:0
+	}
+	let indexQL = '';
+	modulesData.yd_gr.forEach(val=>{
+		if(val.qllb==hddy.hdczqllb&&(val.grlb=='出让方'||val.grlb=='抵押人'||val.grlb=='出租方'||val.grlb=='被限制方')){
+			returnQLRLenObj.ydLen++;
+		}
+	})
+	modulesData.jd_gr.forEach(val=>{
+		if(val.qllb==hddy.hdczqllb&&(val.grlb=='受让方'||val.grlb=='抵押权人'||val.grlb=='承租方'||val.grlb=='限制方')){
+			returnQLRLenObj.jdLen++;
+		}
+	})
+	return returnQLRLenObj;
+}
+
 //自动添加登录人为将登人和将登权利 非家庭单位为代理人
 const addJDGRFn = (modulesData,hddy)=>{
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
@@ -1088,6 +1108,7 @@ export default {
 	isJDFn,
 	isYDFn,
 	isKFQYFn,
+	returnQLRLenFn,
 	addJDGRFn,
 	addJDQLFn,
 	addDLRFn,
