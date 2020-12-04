@@ -963,8 +963,70 @@ const shareCodeFn = (config, path, param)=>{
 }
 
 //根据pageconfig,ywdy返回配置的将登已登别名
-const returnConfigNameFn = ()=>{
-	
+const returnConfigNameFn = (pageConfig,hddy)=>{
+	let returnObj={
+		jdStr:'将登',
+		ydStr:'已登',
+		jdQl:'',
+		ydQl:'',
+		group_hd_name:'',
+		group_jd_gr_name:'',
+		group_jd_ql_name:'',
+		group_jd_f_name:'',
+		group_yd_f_name:'',
+		group_yd_gr_name:'',
+		group_yd_ql_name:''
+	}
+	pageConfig.sort.forEach(val=>{
+		if(val.module == 'hd'){
+			returnObj.group_hd_name = val.showName;	
+		}
+		if(val.module == 'jd_gr'){
+			returnObj.group_jd_gr_name = val.showName;	
+		}
+		if(val.module == 'jd_ql'){
+			returnObj.group_jd_ql_name = val.showName;	
+		}
+		if(val.module == 'jd_f'){
+			returnObj.group_jd_f_name = val.showName;	
+		}
+		if(val.module == 'yd_f'){
+			returnObj.group_yd_f_name = val.showName;	
+		}
+		if(val.module == 'yd_gr'){
+			returnObj.group_yd_gr_name = val.showName;	
+		}
+		if(val.module == 'yd_ql'){
+			returnObj.group_yd_ql_name = val.showName;	
+		}
+		if (hddy.hdczqllb == '所有权' && val.qllb == '所有权' && val.module == 'jd_gr') {
+			returnObj.jdStr = val.showName;
+			returnObj.jdQl = 'jd_syq';
+		} else if (hddy.hdczqllb == '抵押权' && val.qllb == '抵押权' && val.module == 'jd_gr') {
+			returnObj.jdStr = val.showName;
+			returnObj.jdQl = 'jd_dyq';
+		} else if (hddy.hdczqllb == '用益权' && val.qllb == '用益权' && val.module == 'jd_gr') {
+			returnObj.jdStr = val.showName;
+			returnObj.jdQl = 'jd_yyq';
+		} else if (hddy.hdczqllb == '限制权' && val.qllb == '限制权' && val.module == 'jd_gr') {
+			returnObj.jdStr = val.showName;
+			returnObj.jdQl = 'jd_xzq';
+		}
+		if (hddy.hdczqllb == '所有权' && val.qllb == '所有权' && val.module == 'yd_gr') {
+			returnObj.ydStr = val.showName;
+			returnObj.ydQl = 'yd_syq';
+		} else if (hddy.hdczqllb == '抵押权' && val.qllb == '抵押权' && val.module == 'yd_gr') {
+			returnObj.ydStr = val.showName;
+			returnObj.ydQl = 'yd_dyq';
+		} else if (hddy.hdczqllb == '用益权' && val.qllb == '用益权' && val.module == 'yd_gr') {
+			returnObj.ydStr = val.showName;
+			returnObj.ydQl = 'yd_yyq';
+		} else if (hddy.hdczqllb == '限制权' && val.qllb == '限制权' && val.module == 'yd_gr') {
+			returnObj.ydStr = val.showName;
+			returnObj.ydQl = 'yd_xzq';
+		}
+	})
+	return returnObj;
 }
 
 
@@ -996,5 +1058,6 @@ export default {
 	addDLRFn,
 	getLxxxFn,
 	isFQRFn,
-	shareCodeFn
+	shareCodeFn,
+	returnConfigNameFn
 }
