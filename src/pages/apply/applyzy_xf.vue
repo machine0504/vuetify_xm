@@ -341,7 +341,8 @@ export default {
 			skfOpts: [],
 			skfData: {},
 			isFQR: null, //案列的发起人
-			groupData: []
+			groupData: [],
+			groupDataInite:[],//删除前的
 		};
 	},
 	async activated() {
@@ -494,11 +495,15 @@ export default {
 				}
 			}
 		},
+		
+		
+		
 		//初始化
 		async init() {
 			await this.$loading.show();
 			this.Step = 0;
 			this.groupData = [];
+			this.groupDataInite = [];
 			this.pageConfig = null;
 			this.ywbh = '';
 			this.ywdy = null;
@@ -550,8 +555,6 @@ export default {
 			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh, ywxlxh).then(async res => {
 				if (res.sort.length > 0) {
 					this.pageConfig = res;
-					console.log('pageConfig');
-					console.log(this.pageConfig);
 					for (let i = 0; this.pageConfig.sort.length > i; i++) {
 						if (this.pageConfig.sort[i].module == 'jd_gr') {
 							this.jd_gr_name = this.pageConfig.sort[i].showName;
@@ -669,95 +672,40 @@ export default {
 									if (index == 0) {this.ywbh = res1;}
 									if (index == this.paramData.houseArr.length - 1) {
 										await this.getRightHolderConfirmData(async () => {
-											//20200928 新需求：要新增发起人的判断
-											//根据业务编号获取业务详情并判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
 											await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async detailData => {
 													indexModulesData.ywxh = this.ywxh;
 													indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 													indexModulesData.sfcjdyyw = val.sfcjdyyw;
-													if (this.ywdy.hddy.hdczqllb == '限制权') {
-														//限制权发起业务的权限是法院、住建/房管、资规
-														if (this.grInfo.dwinfo && (this.grInfo.dwlb == '法院' || this.grInfo.dwlb == '住建/房管' || this.grInfo.dwlb == '资规')) {
-															this.isFQR = '是';
-														}
-													} else {
-														if (detailData.xgr && detailData.xgr.yd_xgr) {
-															if (detailData.xgr.yd_xgr.grqch == this.grInfo.grqch && detailData.xgr.yd_xgr.zjhm == this.grInfo.zjhm) {
-																this.isFQR = '是';
-															}
-														}
-													}
+													this.isFQR = this.$bit.isFQRFn(detailData,this.ywdy.hddy);
 													//获取合同
 													await this.queryhtpageFn(async () => {
 														await this.getZjlbFn(async () => {
-															//判断房屋是否存在
-															if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
-																await this.$loading.hide();
-																await this.$confirm('无房屋信息!', [
-																	{
-																		text: '知道了',
-																		onPress: () => {
-																			this.$bit.router.back();
+																//判断房屋是否存在
+																if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
+																	await this.$loading.hide();
+																	await this.$confirm('无房屋信息!', [
+																		{
+																			text: '知道了',
+																			onPress: () => {
+																				this.$bit.router.back();
+																			}
 																		}
-																	}
-																]);
-																return false;
-															}
-															// //测试多房 ZDDJDYDM20201015181F00010003 1015路1015小区1幢1层1单元103室
-															// this.modulesData.yd_f.zhlist[1] = JSON.parse(JSON.stringify(this.modulesData.yd_f.zhlist[0]));
-															// this.modulesData.yd_f.zhlist[1].hlist[0].hdjdydm = 'ZDDJDYDM20201015181F00010004';
-															// this.modulesData.yd_f.zhlist[1].hlist[0].zl = '1015路1015小区1幢1层1单元104室';
-															//收款方选项
-															this.modulesData.yd_gr.forEach(val => {
-																if (val.grlb == '出让方' || val.grlb == '抵押人' || val.grlb == '出租方' || val.grlb == '被限制方') {
-																	this.skfOpts.push(val);
+																	]);
+																	return false;
 																}
-															});
-															//非限制权 已登修改人 作为发起人  限制权 发起人法院、住建/房管、资规
-															if (this.ywdy.hddy.hdczqllb == '限制权') {
-																//限制权
-																alert('此功能还在开发中...');
-															} else {
-																//初始化EMS 默认值为空
-																let yd_kdxx_exist = false;
-																let jd_kdxx_exist = false;
-																this.modulesData.kdxx.forEach(val => {
-																	if (val.kdxx.lb == '已登快递信息') {
-																		yd_kdxx_exist = true;
-																	}
-																});
-																if (!yd_kdxx_exist) {
-																	this.modulesData.kdxx.push({
-																		grqch: '',
-																		yzbm: '',
-																		yddhhm: '',
-																		lxs: '',
-																		lxshi: '',
-																		lxqx: '',
-																		lxxxdz: '',
-																		lb: '已登快递信息'
-																	});
-																}
-
-																//非限制权 还没写
-																//。。。。
-
 																this.isLoad = false;
 																await this.$loading.hide();
 																if (callback) {
 																	callback();
 																}
-															}
 														});
 													});
-												})
-												.catch(async err => {
+												}).catch(async err => {
 													await this.$loading.hide();
 												});
 										});
 									}
-								})
-								.catch(async err => {
+								}).catch(async err => {
 									await this.$loading.hide();
 								});
 						});
@@ -777,8 +725,7 @@ export default {
 								callback();
 							}
 						})
-					})
-					.catch(async err => {
+					}).catch(async err => {
 						await this.$loading.hide();
 					});
 			} else {
@@ -976,14 +923,7 @@ export default {
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
 			let ydjd = '已登';
 			let sfkbj = 1;
-			await this.$api
-				.queryhtpage({
-					ywbh: `${this.ywbh}`,
-					dqwqlb,
-					ydjd,
-					sfkbj
-				})
-				.then(async res => {
+			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
 					if (res.htwh) {
 						this.htwh = res.htwh ? res.htwh : null;
 					}
@@ -993,8 +933,7 @@ export default {
 					if (callback) {
 						callback();
 					}
-				})
-				.catch(async err => {
+				}).catch(async err => {
 					await this.$loading.hide();
 				});
 		},
@@ -1007,11 +946,7 @@ export default {
 			await this.$loading.show();
 			this.zjlbData = [];
 			this.zjlbLoadSt = '';
-			await this.$api
-				.getZjList({
-					ywbh: `${this.ywbh}`
-				})
-				.then(async res => {
+			await this.$api.getZjList({ywbh: `${this.ywbh}`}).then(async res => {
 					this.zjlbData = res.total;
 					this.zjlbLoadSt = 'success';
 					if (callback) {
@@ -1019,8 +954,7 @@ export default {
 					} else {
 						await this.$loading.hide();
 					}
-				})
-				.catch(async err => {
+				}).catch(async err => {
 					await this.$loading.hide();
 				});
 		},
@@ -1040,13 +974,9 @@ export default {
 					}
 				}
 			}
-			await this.$signature()
-				.then(async base64 => {
+			await this.$signature().then(async base64 => {
 					await this.$loading.show();
-					await this.$http
-						.post(
-							'/file/upload',
-							{
+					await this.$http.post('/file/upload',{
 								zjxh: 15,
 								ywbh: this.ywbh,
 								zjmc: '电子签名',
@@ -1055,58 +985,57 @@ export default {
 								czztdm: this.grInfo.zjhm,
 								imgdata: base64.split(',')[1],
 								suffix: 'png'
-							},
-							{
-								bitload: false
-							}
-						)
-						.then(async res => {
+							},{bitload: false}).then(async res => {
 							if (callback) {
 								callback();
 							}
 						});
-				})
-				.catch(async err => {
+				}).catch(async err => {
 					await this.$loading.hide();
 				});
 		},
 		//分享二维码
-		async shareFn(str, path, param) {
-			if (str && path) {
-				let shareConfig = {
-					config1: '坐落:',
-					config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-					config11: '业务编号:',
-					config22: this.ywbh,
-					config3: `请${str}使用APP应用扫描此二维码`
-				};
-				let sessionId = 'shareConfig_' + this.$bit.uuid();
-				await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-				await this.$loading.hide();
-				this.$bit.router.replace('/share', {
-					share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
-					shareType: sessionId
-				});
-			}
-		},
+		// let shareConfig = {
+		// 	config1: '坐落:',
+		// 	config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+		// 	config11: '业务编号:',
+		// 	config22: this.ywbh,
+		// 	config3: `请${str}使用APP应用扫描此二维码`
+		// };
 		//业务细类change
 		async ywxlChangeFn(e){
-			console.log(this.groupData)
 			if (!this.isLoad) {
 				if(this.ywbh){
+
+					if(this.modulesData.hd.ywxlxh == "8469"){//当业务细类名称为 拆迁安置时 删除(隐藏)买卖合同的分组
+						for(let i = 0; this.groupData.length > i; i++){
+							if(this.groupData[i].name == '买卖合同'){
+								this.groupDataInite = JSON.parse(JSON.stringify(this.groupData));//保存删除买卖合同前的原数组
+								this.groupData.splice(i,1);
+								break;
+							}
+						}
+					}
+					if((this.modulesData.hd.ywxlxh != "8469")&&this.groupDataInite){//当业务细类名称不是拆迁安置时且groupDataInite有值说明之前分组有删除，需要还原到删除前的
+						this.groupData = JSON.parse(JSON.stringify(this.groupDataInite));//还原到删除前的数组
+					}
+
 					//切换业务细类后重新保存并获取证件列表
 					this.modulesData.ywbh = this.ywbh;
 					await this.$api.saveData(this.modulesData).then(async res1=>{
 						this.ywbh = res1;
 						//获取合同
-						await this.getZjlbFn(async()=>{
-							await this.getPageConfigFn(async () => {
-								this.btnTypeFn(async ()=>{
-									this.isLoad = false;
-									this.$loading.hide();
-								});	
-							}, e);
+						await this.getPageConfigFn(async()=>{
+							await this.getZjlbFn(async()=>{
+								await this.queryhtpageFn(async () => {
+									this.btnTypeFn(async ()=>{
+										this.isLoad = false;
+										this.$loading.hide();
+									});	
+								}, e);
+							})
 						})
+						
 					}).catch(async err => {
 						await this.$loading.hide();
 					});

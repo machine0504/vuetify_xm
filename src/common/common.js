@@ -926,6 +926,48 @@ const	getLxxxFn = async(modulesData,hddy)=>{
 	});
 }
 
+//发起人判断 非限制权 已登修改人，限制权法院、住建/房管、资规
+const isFQRFn = (modulesData,hddy)=>{
+	let grInfo = JSON.parse(storage.getItem('_userinfo'));
+	let isFQR = '';
+	if (hddy.hdczqllb == '限制权') {
+		//限制权发起业务的权限是法院、住建/房管、资规
+		if (grInfo.dwinfo && (grInfo.dwlb == '法院' || grInfo.dwlb == '住建/房管' || grInfo.dwlb == '资规')) {
+			isFQR = '是';
+		}
+	} else {
+		if (modulesData.xgr && modulesData.xgr.yd_xgr) {
+			if (modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm) {
+				isFQR = '是';
+			}
+		}
+	}
+	return isFQR;
+}
+
+//分享二维码
+const shareCodeFn = (config, path, param)=>{
+	if (path) {
+		let shareConfig = config?config:{};
+		let sessionId = 'shareConfig_' + uuid();
+		session.setItem(sessionId, JSON.stringify(shareConfig));
+		Vue.prototype.$loading.hide();
+		router.replace('/share', {
+			share: encodeURIComponent(`bitscan${path}?${param}`),
+			shareType: sessionId
+		});
+	}else{
+		Vue.prototype.$loading.hide();
+		Vue.prototype.$confirm('二维码参数错误!',[{text:'知道了'}])
+	}
+}
+
+//根据pageconfig,ywdy返回配置的将登已登别名
+const returnConfigNameFn = ()=>{
+	
+}
+
+
 export default {
 	session,
 	storage,
@@ -952,5 +994,7 @@ export default {
 	addJDGRFn,
 	addJDQLFn,
 	addDLRFn,
-	getLxxxFn
+	getLxxxFn,
+	isFQRFn,
+	shareCodeFn
 }
