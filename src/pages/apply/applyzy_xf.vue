@@ -911,11 +911,6 @@ export default {
 		async ywxlChangeFn(e){
 			if (!this.isLoad) {
 				if(this.ywbh){
-<<<<<<< .mine
-
-=======
-
->>>>>>> .theirs
 					let cqaz = false;
 					for(let i = 0; this.ywdy.ywxl.length > i; i++){
 						if((this.ywdy.ywxl[i].ywdyxh == this.modulesData.hd.ywxlxh)&&(this.ywdy.ywxl[i].hdmc == '拆迁安置')){
