@@ -567,6 +567,27 @@ let translateBaseData = (data) => {
     //合同字段信息
     let htcolResult = data.htcol || []
     htcolResult = htcolResult[0] || {}
+    if(htcolResult.fklx=="一次性付款"){
+        htcolResult.fklx="1"
+    }else if(htcolResult.fklx=="分期付款"){
+        htcolResult.fklx="2"
+    }else if(htcolResult.fklx=="贷款方式付款"){
+        htcolResult.fklx="3"
+    }else if(htcolResult.fklx=="免资金托管一次性付款"){
+        htcolResult.fklx="4"
+    }else if(htcolResult.fklx=="其他方式"){
+        htcolResult.fklx="5"
+    }
+    if(htcolResult.sfcdfs=="双方分别缴纳"){
+        htcolResult.sfcdfs="1"
+    }else if(htcolResult.sfcdfs=="其他方式缴纳"){
+        htcolResult.sfcdfs="2"
+    }
+    if(htcolResult.zyjjfs=="连云港仲裁委员会仲裁"){
+        htcolResult.zyjjfs="1"
+    }else if(htcolResult.zyjjfs=="依法向人民法院起诉"){
+        htcolResult.zyjjfs="2"
+    }
 
     return {
         jdr: jdrResult,
