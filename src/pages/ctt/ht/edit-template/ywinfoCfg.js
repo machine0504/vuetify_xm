@@ -218,6 +218,36 @@ let jjjgItems = [
     {name: '代理人联系地址', id: 'jjjg#dlrlxdz'},
 ]
 
+
+let htcolItems_lygclf= [
+    {name:'定金',id:'htcol#dj'},
+    {name:'人才劵金额',id:'htcol#rcqje'},
+    {name:'付款类型',id:'htcol#fklx'},
+    {name:'一次性付款日期',id:'htcol#ycxfkrq'},
+    {name:'分期款支付时间1',id:'htcol#fqkzfsj1'},
+    {name:'分期款支付金额1',id:'htcol#fqkzfje1'},
+    {name:'分期款支付时间2',id:'htcol#fqkzfsj2'},
+    {name:'分期款支付金额2',id:'htcol#fqkzfje2'},
+    {name:'分期款支付时间3',id:'htcol#fqkzfsj3'},
+    {name:'分期款支付金额3',id:'htcol#fqkzfje3'},
+    {name:'分期款支付其他约定',id:'htcol#fqkzfqtyd'},
+    {name:'贷款首付金额',id:'htcol#dksfje'},
+    {name:'贷款总金额',id:'htcol#dkzje'},
+    {name:'银行贷款金额',id:'htcol#yhdkje'},
+    {name:'公积金贷款金额',id:'htcol#gjjdkje'},
+    {name:'免监管支付日期',id:'htcol#mjgzfrq'},
+    {name:'约定付款的其他方式',id:'htcol#ydfkqtfs'},
+    {name:'甲方交付日期',id:'htcol#jfjfrq'},
+    {name:'办理转移登记天数',id:'htcol#zydjts'},
+    {name:'逾期办理转移登记天数',id:'htcol#yqblzydjts'},
+    {name:'税费承担方式',id:'htcol#sfcdfs'},
+    {name:'税费承担方式的其他约定',id:'htcol#sfcdfsqtyd'},
+    {name:'双方违约的违约金金额',id:'htcol#wyjje'},
+    {name:'违约的其他约定',id:'htcol#wyqtyd'},
+    {name:'争议解决方式',id:'htcol#zyjjfs'},
+    {name:'双方约定其他事项',id:'htcol#ydqtsx'}
+]
+
 let all = [
     {
         name: '将登人',
@@ -403,9 +433,20 @@ let yyq = [
     },
 ]
 
+let htcol_lygclf = [
+    {
+        name: '合同字段',
+        id: 'htcol',
+        children: htcolItems_lygclf,
+    },
+]
+
 export const applyItems = (keyword) => {
     if (keyword) {
         if (keyword.indexOf('买卖') !== -1) {
+            if(keyword.indexOf('存量房') !== -1 && window.baseConfig.versionType.indexOf('连云港') !== -1){
+                syq.push(...htcol_lygclf,)
+            }
             return syq
         }
         if (keyword.indexOf('抵押') !== -1) {
@@ -523,6 +564,31 @@ let translateBaseData = (data) => {
     let xsxxResult = data.xsxx || []
     xsxxResult = xsxxResult[0] || {}
 
+    //合同字段信息
+    let htcolResult = data.htcol || []
+    htcolResult = htcolResult[0] || {}
+    if(htcolResult.fklx=="一次性付款"){
+        htcolResult.fklx="1"
+    }else if(htcolResult.fklx=="分期付款"){
+        htcolResult.fklx="2"
+    }else if(htcolResult.fklx=="贷款方式付款"){
+        htcolResult.fklx="3"
+    }else if(htcolResult.fklx=="免资金托管一次性付款"){
+        htcolResult.fklx="4"
+    }else if(htcolResult.fklx=="其他方式"){
+        htcolResult.fklx="5"
+    }
+    if(htcolResult.sfcdfs=="双方分别缴纳"){
+        htcolResult.sfcdfs="1"
+    }else if(htcolResult.sfcdfs=="其他方式缴纳"){
+        htcolResult.sfcdfs="2"
+    }
+    if(htcolResult.zyjjfs=="连云港仲裁委员会仲裁"){
+        htcolResult.zyjjfs="1"
+    }else if(htcolResult.zyjjfs=="依法向人民法院起诉"){
+        htcolResult.zyjjfs="2"
+    }
+
     return {
         jdr: jdrResult,
         ydr: ydrResult,
@@ -534,6 +600,7 @@ let translateBaseData = (data) => {
         zjtg: zjtgResult,
         jjjg: jjjgResult,
         xsxx: xsxxResult,
+        htcol:htcolResult,
     }
 }
 

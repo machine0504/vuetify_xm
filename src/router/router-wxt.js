@@ -121,6 +121,20 @@ export default [ {
 			auth: true
 		}
 	}, {
+		path: '/list_lsjl',
+		name: 'list_lsjl',
+		component: ( ) => import( '@/pages/list/list_lsjl' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/list_qf',
+		name: 'list_qf',
+		component: ( ) => import( '@/pages/list/list_qf' ),
+		meta: {
+			auth: true
+		}
+	}, {
 		path: '/list_xf',
 		name: 'list_xf',
 		component: ( ) => import( '@/pages/list/list_xf' ),

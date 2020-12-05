@@ -22,8 +22,8 @@
                 </v-row>
 
                 <v-col class="pa-8" cols="12" align="center" justify="center">
-                    <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" width="160" outlined color="#3198df">税款申报</v-btn>
-                    <v-btn v-else-if="keZhiFu" @click="submit1('chengShouFang')" width="250" outlined color="#3198df">支付{{zhiFuJinErCSF}}元</v-btn>
+                    <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" style="width:100%" outlined color="#3198df">税款申报</v-btn>
+                    <v-btn v-else-if="keZhiFu" @click="submit1('chengShouFang')"  style="width:100%" outlined color="#3198df">支付{{zhiFuJinErCSF}}元</v-btn>
                 </v-col>
             </template>
         </v-alert>
@@ -48,9 +48,9 @@
                     </v-col>
                 </v-row>
 
-                <v-col class="pa-8" cols="12" align="center" justify="center">
-                    <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" width="160" outlined color="#3198df">税款申报</v-btn>
-                    <v-btn v-else-if="keZhiFu" @click="submit1('zhuanRangFang')" width="250" outlined color="#3198df">支付{{zhiFuJinErZRF}}元</v-btn>
+                <v-col style="width:100%" cols="12" align="center" justify="center">
+                    <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" style="width:100%" outlined color="#3198df">税款申报</v-btn>
+                    <v-btn style="width:100%" v-else-if="keZhiFu" @click="submit1('zhuanRangFang')" outlined color="#3198df">支付{{zhiFuJinErZRF}}元</v-btn>
                 </v-col>
             </template>
         </v-alert>
@@ -415,7 +415,7 @@ watch: {
             data.bankType = this.selectModel;
         }
 
-        if(window.baseConfig.versionType == "盐城测试"){//盐城测试环境可能走APP
+        if(window.baseConfig.versionType.indexOf('盐城')!=-1){//盐城环境可能走APP拉取sdk
             if (sc.isYCSMT()) {
                 //我的盐城平台  走APP支付
                 data.source='yanChengApp';
@@ -424,9 +424,6 @@ watch: {
                 //其他平台 走H5支付
                 data.source='yanChengH5'
             }
-        }
-        if(window.baseConfig.versionType == "盐城"){//盐城正式环境由于还未部署sdk，一定走H5
-            data.source='yanChengH5'
         }
         await this.$http.post('/pay/createOrder', data).then(res => {
             // console.log('发起下单');
@@ -437,7 +434,7 @@ watch: {
                     share: encodeURIComponent(res.payUrl),
                     shareType: ''
                 });
-            }else if(window.baseConfig.versionType == "盐城测试"){//盐城测试(盐城正式由于还未部署，所以都走H5)
+            }else if(window.baseConfig.versionType.indexOf('盐城')!=-1){//盐城环境可能走sdk)
                 if (sc.isYCSMT()) {
                     //我的盐城平台  走APP支付 拉取sdk
                     //移动端------
@@ -493,6 +490,9 @@ watch: {
     font-weight: bolder;
 }
 .gopay{
+    .v-alert__content{
+        width: 100%!important;
+    }
     .v-icon.v-icon{
         display: inline!important;
     }

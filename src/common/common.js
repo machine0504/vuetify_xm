@@ -600,11 +600,10 @@ const	isJDFn = (modulesData,hddy)=>{
 	}else{
 		isJDStr = '否'
 	}
-	console.log('是否已登:',isJDStr);
 	return isJDStr;
 }
 
-//当前登录人是否将登
+//当前登录人是否已登
 const isYDFn = (modulesData,hddy)=>{
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let isYDStr = '';
@@ -625,7 +624,6 @@ const isYDFn = (modulesData,hddy)=>{
 	}else{
 		isYDStr = '否'
 	}
-	console.log('是否已登:',isYDStr);
 	return isYDStr;
 }
 
@@ -638,8 +636,27 @@ const isKFQYFn = ()=>{
 	}else{
 		isKFQYStr = '否';
 	}
-	console.log('是否开发企业:',isKFQYStr);
 	return isKFQYStr;
+}
+
+//返回对应权利人的长度
+const returnQLRLenFn = (modulesData,hddy)=>{
+	let returnQLRLenObj={
+		jdLen:0,
+		ydLen:0
+	}
+	let indexQL = '';
+	modulesData.yd_gr.forEach(val=>{
+		if(val.qllb==hddy.hdczqllb&&(val.grlb=='出让方'||val.grlb=='抵押人'||val.grlb=='出租方'||val.grlb=='被限制方')){
+			returnQLRLenObj.ydLen++;
+		}
+	})
+	modulesData.jd_gr.forEach(val=>{
+		if(val.qllb==hddy.hdczqllb&&(val.grlb=='受让方'||val.grlb=='抵押权人'||val.grlb=='承租方'||val.grlb=='限制方')){
+			returnQLRLenObj.jdLen++;
+		}
+	})
+	return returnQLRLenObj;
 }
 
 //自动添加登录人为将登人和将登权利 非家庭单位为代理人
@@ -863,6 +880,210 @@ const addDLRFn = (modulesData,hddy,type)=>{
 	return modulesData;
 }
 
+//查询 将登 已登的联系电话 微信
+const	getLxxxFn = async(modulesData,hddy)=>{
+	return new Promise((resolve, reject) => {
+		let yd_gr_length = 0;
+		let yd_gr_count = 0;
+		let jd_gr_length = 0;
+		let jd_gr_count = 0;
+		if (modulesData.yd_gr.length > 0) {
+			modulesData.yd_gr.forEach(val => {
+				if (val.qllb == hddy.hdczqllb) {
+					yd_gr_length++;
+					Vue.prototype.$api.getLxxx({
+							grqch: val.grqch,
+							zjlb: val.zjlb ? val.zjlb : '',
+							zjhm: val.zjhm ? val.zjhm : ''
+						}).then(res => {
+							val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
+							val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
+							yd_gr_count++;
+							if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+								resolve(modulesData);
+							}
+						}).catch(err => {
+							yd_gr_count++;
+							if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+								resolve(modulesData);
+							}
+						});
+				}
+			});
+		}
+
+		if (modulesData.jd_gr.length > 0) {
+			modulesData.jd_gr.forEach(val => {
+				if (val.qllb == hddy.hdczqllb) {
+					jd_gr_length++;
+					Vue.prototype.$api.getLxxx({
+							grqch: val.grqch,
+							zjlb: val.zjlb ? val.zjlb : '',
+							zjhm: val.zjhm ? val.zjhm : ''
+						}).then(res => {
+							val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
+							val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
+							jd_gr_count++;
+							if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+								resolve(modulesData);
+							}
+						}).catch(err => {
+							jd_gr_count++;
+							if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+								resolve(modulesData);
+							}
+						});
+				}
+			});
+		}
+
+		if (modulesData.yd_gr.length == 0 && modulesData.jd_gr.length == 0) {
+			resolve(modulesData);
+		}
+	});
+}
+
+//发起人判断 非限制权 已登修改人，限制权法院、住建/房管、资规
+const isFQRFn = (modulesData,hddy)=>{
+	let grInfo = JSON.parse(storage.getItem('_userinfo'));
+	let isFQR = '';
+	if (hddy.hdczqllb == '限制权') {
+		//限制权发起业务的权限是法院、住建/房管、资规
+		if (grInfo.dwinfo && (grInfo.dwlb == '法院' || grInfo.dwlb == '住建/房管' || grInfo.dwlb == '资规')) {
+			isFQR = '是';
+		}
+	} else {
+		if (modulesData.xgr && modulesData.xgr.yd_xgr) {
+			if (modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm) {
+				isFQR = '是';
+			}
+		}
+	}
+	return isFQR;
+}
+
+//分享二维码
+const shareCodeFn = (config, path, param)=>{
+	if (path) {
+		let shareConfig = config?config:{};
+		let sessionId = 'shareConfig_' + uuid();
+		session.setItem(sessionId, JSON.stringify(shareConfig));
+		Vue.prototype.$loading.hide();
+		router.replace('/share', {
+			share: encodeURIComponent(`bitscan${path}?${param}`),
+			shareType: sessionId
+		});
+	}else{
+		Vue.prototype.$loading.hide();
+		Vue.prototype.$confirm('二维码参数错误!',[{text:'知道了'}])
+	}
+}
+
+//根据pageconfig,ywdy返回配置的将登已登别名
+const returnConfigNameFn = (pageConfig,hddy)=>{
+	let returnObj={
+		jdStr:'',
+		ydStr:'',
+		jdQl:'',
+		ydQl:'',
+		group_hd_name:'',
+		group_jd_gr_name:'',
+		group_jd_ql_name:'',
+		group_jd_f_name:'',
+		group_yd_f_name:'',
+		group_yd_gr_name:'',
+		group_yd_ql_name:''
+	}
+	pageConfig.sort.forEach(val=>{
+		if(val.module == 'hd'){
+			returnObj.group_hd_name = val.showName;	
+		}
+		if(val.module == 'jd_gr'){
+			returnObj.group_jd_gr_name = val.showName;	
+		}
+		if(val.module == 'jd_ql'){
+			returnObj.group_jd_ql_name = val.showName;	
+		}
+		if(val.module == 'jd_f'){
+			returnObj.group_jd_f_name = val.showName;	
+		}
+		if(val.module == 'yd_f'){
+			returnObj.group_yd_f_name = val.showName;	
+		}
+		if(val.module == 'yd_gr'){
+			returnObj.group_yd_gr_name = val.showName;	
+		}
+		if(val.module == 'yd_ql'){
+			returnObj.group_yd_ql_name = val.showName;	
+		}
+		if (hddy.hdczqllb == '所有权' && val.qllb == '所有权' && val.module == 'jd_gr') {
+			returnObj.jdStr = val.showName;
+			returnObj.jdQl = 'jd_syq';
+		} else if (hddy.hdczqllb == '抵押权' && val.qllb == '抵押权' && val.module == 'jd_gr') {
+			returnObj.jdStr = val.showName;
+			returnObj.jdQl = 'jd_dyq';
+		} else if (hddy.hdczqllb == '用益权' && val.qllb == '用益权' && val.module == 'jd_gr') {
+			returnObj.jdStr = val.showName;
+			returnObj.jdQl = 'jd_yyq';
+		} else if (hddy.hdczqllb == '限制权' && val.qllb == '限制权' && val.module == 'jd_gr') {
+			returnObj.jdStr = val.showName;
+			returnObj.jdQl = 'jd_xzq';
+		}
+		if (hddy.hdczqllb == '所有权' && val.qllb == '所有权' && val.module == 'yd_gr') {
+			returnObj.ydStr = val.showName;
+			returnObj.ydQl = 'yd_syq';
+		} else if (hddy.hdczqllb == '抵押权' && val.qllb == '抵押权' && val.module == 'yd_gr') {
+			returnObj.ydStr = val.showName;
+			returnObj.ydQl = 'yd_dyq';
+		} else if (hddy.hdczqllb == '用益权' && val.qllb == '用益权' && val.module == 'yd_gr') {
+			returnObj.ydStr = val.showName;
+			returnObj.ydQl = 'yd_yyq';
+		} else if (hddy.hdczqllb == '限制权' && val.qllb == '限制权' && val.module == 'yd_gr') {
+			returnObj.ydStr = val.showName;
+			returnObj.ydQl = 'yd_xzq';
+		}
+	})
+	return returnObj;
+}
+
+//初始化快递信息
+const initKDXXFn = (modulesData)=>{
+	let yd_kdxx_exist = false;
+	let jd_kdxx_exist = false;
+	modulesData.kdxx.forEach(val => {
+		if (val.kdxx.lb == '已登快递信息') {
+			yd_kdxx_exist = true;
+		}
+		if (val.kdxx.lb == '将登快递信息') {
+			jd_kdxx_exist = true;
+		}
+	});
+	if (!yd_kdxx_exist) {
+		modulesData.kdxx.push({
+			grqch: '',
+			yzbm: '',
+			yddhhm: '',
+			lxs: '',
+			lxshi: '',
+			lxqx: '',
+			lxxxdz: '',
+			lb: '已登快递信息'
+		});
+	}
+	if (!jd_kdxx_exist) {
+		modulesData.kdxx.push({
+			grqch: '',
+			yzbm: '',
+			yddhhm: '',
+			lxs: '',
+			lxshi: '',
+			lxqx: '',
+			lxxxdz: '',
+			lb: '将登快递信息'
+		});
+	}
+	return modulesData;
+}
 
 export default {
 	session,
@@ -887,7 +1108,13 @@ export default {
 	isJDFn,
 	isYDFn,
 	isKFQYFn,
+	returnQLRLenFn,
 	addJDGRFn,
 	addJDQLFn,
-	addDLRFn
+	addDLRFn,
+	getLxxxFn,
+	isFQRFn,
+	shareCodeFn,
+	returnConfigNameFn,
+	initKDXXFn
 }
