@@ -31,11 +31,8 @@
             预览
         </v-btn>
 
-        <v-row  class="ht-step">
-          <v-col cols="12">
-            <HtContent_lygclf v-if="collb=='lygclf'" v-model="htnr"   />
-          </v-col>
-        </v-row>
+        <HtContent_lygclf v-if="collb=='lygclf'" v-model="htnr"   />
+
     </v-container>
 </template>
 
@@ -46,15 +43,8 @@
     import {
       queryContractColByYwbh,
       saveContractColData,
-      SAVE_SUCCESS_MSG, getWdListByWdlbforYw
+      SAVE_SUCCESS_MSG,
     } from '../../../../apis/ctt-ht'
-    import {http_no_response} from '@/common/http'
-    import {
-      CHECKBOX_CLICK_HANDLER_NAME,
-      INPUT_CLICK_HANDLER_NAME,
-      SWITCH_CLICK_HANDLER_NAME
-    } from "@/pages/ctt/ht/edit-template/cfg";
-
 
     export default {
         name: "editContractCol",

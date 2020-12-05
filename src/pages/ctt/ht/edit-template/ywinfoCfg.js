@@ -454,7 +454,8 @@ let htcol_lygclf = [
 export const applyItems = (keyword) => {
     if (keyword) {
         if (keyword.indexOf('买卖') !== -1) {
-            if(keyword.indexOf('存量房') !== -1 && window.baseConfig.versionType.indexOf('连云港') !== -1 && syq.indexOf(htcol_lygclf)<1){
+            if(keyword.indexOf('存量房') !== -1 && window.baseConfig.versionType.indexOf('连云港') !== -1
+                && syq[syq.length-1].name!="合同字段"){
                 syq.push(...htcol_lygclf,)
             }
             return syq
