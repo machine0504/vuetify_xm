@@ -121,21 +121,25 @@
 			</div>
 			<!-- 合同维护 -->
 			<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="'index_8' + index">
-				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
-					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
-				</div>
-				<div class="modules-div" v-else>
-					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htyl>
-				</div>
+				<template v-if="chaiQianAnZhi == false">
+					<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
+					</div>
+					<div class="modules-div" v-else>
+						<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htyl>
+					</div>
+				</template>
 			</div>
 			<!-- 合同预览 -->
 			<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="'index_15' + index">
-				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
-					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
-				</div>
-				<div class="modules-div" v-else>
-					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
-				</div>
+				<template v-if="chaiQianAnZhi == false">
+					<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
+					</div>
+					<div class="modules-div" v-else>
+						<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
+					</div>
+				</template>
 			</div>
 
 			<div class="pa-2" v-show="Step == 5">
@@ -305,6 +309,7 @@ export default {
 	},
 	data() {
 		return {
+			chaiQianAnZhi:false,
 			ifChangeDanyuan: true,
 			startPos: {
 				x: null,
@@ -1671,15 +1676,15 @@ export default {
 				if (this.ywbh && this.modulesData.hd.ywxlxh) {
 
 					//业务细类选择的是拆迁安置时筛选合同========
-					let cqaz = false;
+					this.chaiQianAnZhi = false;
 					for(let i = 0; this.ywdy.ywxl.length > i; i++){
 						if((this.ywdy.ywxl[i].ywdyxh == this.modulesData.hd.ywxlxh)&&(this.ywdy.ywxl[i].hdmc == '拆迁安置')){
 							//当前业务细类选择的是拆迁安置
-							cqaz = true;
+							this.chaiQianAnZhi = true;
 							break;
 						}
 					}
-					if(cqaz){//当业务细类名称为 拆迁安置时 删除(隐藏)合同的分组
+					if(this.chaiQianAnZhi){//当业务细类名称为 拆迁安置时 删除(隐藏)合同的分组
 						if(!this.groupDataInite){
 							this.groupDataInite = JSON.parse(JSON.stringify(this.groupData));//保存删除合同前的原数组
 						}
@@ -1723,7 +1728,7 @@ export default {
 						}
 						this.groupData = JSON.parse(JSON.stringify(groupData2));
 					}
-					if((!cqaz)&&this.groupDataInite){//当业务细类名称不是拆迁安置时且groupDataInite有值说明之前分组有删除，需要还原到删除前的
+					if((!this.chaiQianAnZhi)&&this.groupDataInite){//当业务细类名称不是拆迁安置时且groupDataInite有值说明之前分组有删除，需要还原到删除前的
 						this.groupData = JSON.parse(JSON.stringify(this.groupDataInite));//还原到删除前的数组
 					}
 					//业务细类选择的是拆迁安置时筛选合同========
