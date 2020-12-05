@@ -600,11 +600,10 @@ const	isJDFn = (modulesData,hddy)=>{
 	}else{
 		isJDStr = '否'
 	}
-	console.log('是否已登:',isJDStr);
 	return isJDStr;
 }
 
-//当前登录人是否将登
+//当前登录人是否已登
 const isYDFn = (modulesData,hddy)=>{
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let isYDStr = '';
@@ -625,7 +624,6 @@ const isYDFn = (modulesData,hddy)=>{
 	}else{
 		isYDStr = '否'
 	}
-	console.log('是否已登:',isYDStr);
 	return isYDStr;
 }
 
@@ -638,8 +636,27 @@ const isKFQYFn = ()=>{
 	}else{
 		isKFQYStr = '否';
 	}
-	console.log('是否开发企业:',isKFQYStr);
 	return isKFQYStr;
+}
+
+//返回对应权利人的长度
+const returnQLRLenFn = (modulesData,hddy)=>{
+	let returnQLRLenObj={
+		jdLen:0,
+		ydLen:0
+	}
+	let indexQL = '';
+	modulesData.yd_gr.forEach(val=>{
+		if(val.qllb==hddy.hdczqllb&&(val.grlb=='出让方'||val.grlb=='抵押人'||val.grlb=='出租方'||val.grlb=='被限制方')){
+			returnQLRLenObj.ydLen++;
+		}
+	})
+	modulesData.jd_gr.forEach(val=>{
+		if(val.qllb==hddy.hdczqllb&&(val.grlb=='受让方'||val.grlb=='抵押权人'||val.grlb=='承租方'||val.grlb=='限制方')){
+			returnQLRLenObj.jdLen++;
+		}
+	})
+	return returnQLRLenObj;
 }
 
 //自动添加登录人为将登人和将登权利 非家庭单位为代理人
@@ -965,8 +982,8 @@ const shareCodeFn = (config, path, param)=>{
 //根据pageconfig,ywdy返回配置的将登已登别名
 const returnConfigNameFn = (pageConfig,hddy)=>{
 	let returnObj={
-		jdStr:'将登',
-		ydStr:'已登',
+		jdStr:'',
+		ydStr:'',
 		jdQl:'',
 		ydQl:'',
 		group_hd_name:'',
@@ -1029,6 +1046,44 @@ const returnConfigNameFn = (pageConfig,hddy)=>{
 	return returnObj;
 }
 
+//初始化快递信息
+const initKDXXFn = (modulesData)=>{
+	let yd_kdxx_exist = false;
+	let jd_kdxx_exist = false;
+	modulesData.kdxx.forEach(val => {
+		if (val.kdxx.lb == '已登快递信息') {
+			yd_kdxx_exist = true;
+		}
+		if (val.kdxx.lb == '将登快递信息') {
+			jd_kdxx_exist = true;
+		}
+	});
+	if (!yd_kdxx_exist) {
+		modulesData.kdxx.push({
+			grqch: '',
+			yzbm: '',
+			yddhhm: '',
+			lxs: '',
+			lxshi: '',
+			lxqx: '',
+			lxxxdz: '',
+			lb: '已登快递信息'
+		});
+	}
+	if (!jd_kdxx_exist) {
+		modulesData.kdxx.push({
+			grqch: '',
+			yzbm: '',
+			yddhhm: '',
+			lxs: '',
+			lxshi: '',
+			lxqx: '',
+			lxxxdz: '',
+			lb: '将登快递信息'
+		});
+	}
+	return modulesData;
+}
 
 export default {
 	session,
@@ -1053,11 +1108,13 @@ export default {
 	isJDFn,
 	isYDFn,
 	isKFQYFn,
+	returnQLRLenFn,
 	addJDGRFn,
 	addJDQLFn,
 	addDLRFn,
 	getLxxxFn,
 	isFQRFn,
 	shareCodeFn,
-	returnConfigNameFn
+	returnConfigNameFn,
+	initKDXXFn
 }
