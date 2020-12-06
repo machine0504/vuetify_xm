@@ -159,6 +159,7 @@ export default {
         },
         //部门经理同意审核数据
         async auditDateNews() {
+			this.yijian='同意';
             await submitDateApi({
             hdxh: this.hdData.hdxh, // * 业务序号（对应流程步骤的序号）
             ywbh: this.hdData.ywbh, // * 业务编号
@@ -188,6 +189,7 @@ export default {
         },
         //总经理同意审核数据
      agreeDateNews() {
+		 this.yijian='同意';
          submitDateApi({
           hdxh: this.hdData.hdxh, // * 业务序号（对应流程步骤的序号）
           ywbh: this.hdData.ywbh, // * 业务编号
@@ -199,7 +201,6 @@ export default {
             this.$router.replace('btblist?hdxh=18312');
         });
         this.yijian = null;
-      console.log("总经理审核数据");
     },
     //总经理不同意审核数据
     async disagreeDateNews() {
