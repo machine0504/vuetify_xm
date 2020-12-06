@@ -11,7 +11,7 @@
 									<bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="业务大类名称" v-model="ywdy.ywdy.hdmc"></bit-input>
+									<bit-input disabled auto-grow label="业务大类名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-select :disabled="data.hd.hdwzh!='首活动'||disabled" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
@@ -55,6 +55,7 @@
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
+import { nameExit } from '@/pages/apply/name';
 export default {
 	name:'hd2',
   props:{
@@ -101,7 +102,8 @@ export default {
 	},
 	data(){
 		return{
-			formRules
+			formRules,
+			nameExit
 		}
 	},
 	created() {},
