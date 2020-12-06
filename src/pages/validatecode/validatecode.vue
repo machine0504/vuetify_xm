@@ -23,9 +23,9 @@
 												<bit-select disabled label="业务细类名称" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 											</v-col>
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-date disabled required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
-												</v-col>
+												</v-col> -->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="+modulesData.hd.ywxlxh!=18297">
 													<bit-input
 														disabled
@@ -77,9 +77,9 @@
 														:rules="formRules.moneyRules"
 													></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-date disabled required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
-												</v-col>
+												</v-col> -->
 											</template>
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -235,6 +235,15 @@
 			<template v-if="zjlbData && zjlbData.length > 0">
 				<up-load :uploadAble="ywdy.hddy.hdwzh == '首活动'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 			</template>
+			<!-- 家庭详情 -->
+            <template>
+                <homedeta ref="home"></homedeta>
+            </template>
+
+            <!-- 加入家庭 -->
+            <template>
+                <selecthome :dataYd="modulesData.yd_gr" @updatePage="refresh" :dataJd="modulesData.jd_gr" :autofill="$route.query.autofill"></selecthome>
+            </template>
 
 			<!-- 按钮 -->
 			<template v-if="ywdy.hddy.xtmc == '一体化' && ywdy.hddy.hdwzh == '首活动'">
@@ -289,10 +298,11 @@ import jdQl from '@/components/modules/jd-ql.vue';
 // import gh from "@/components/modules/gh.vue";
 // import ghm from "@/components/modules/ghm.vue";
 import ghd from '@/components/modules/ghd.vue';
-
+import homedeta from '@/components/modules/homedetail.vue';
+import selecthome from '@/components/modules/selecthome.vue';
 import ems from '@/components/modules/ems.vue';
 export default {
-	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems },
+	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems ,homedeta,selecthome },
 	data() {
 		return {
 			formRules,
@@ -363,6 +373,11 @@ export default {
 		next();
 	},
 	methods: {
+		//刷新当前页面
+        refresh(){
+            //调用子组件方法
+            this.$refs.home.getFamily()
+        },
 		//初始化
 		async init() {
 			await this.$loading.show();

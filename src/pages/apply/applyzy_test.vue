@@ -45,9 +45,9 @@
 															></bit-select>
 														</v-col>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
-															</v-col>
+															</v-col> -->
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-input
 																	required
@@ -95,9 +95,9 @@
 																	:rules="formRules.moneyRules"
 																></bit-input>
 															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
-															</v-col>
+															</v-col> -->
 														</template>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -266,7 +266,7 @@
 		</div>
 		<!-- 家庭成员 弹框 -->
 		<family-members :init="familyInitData" :dialogFamilyMembers="dialogFamilyMembers" @cancel="dialogFamilyMembersCancelFn" @ok="dialogFamilyMembersOkFn"></family-members>
-        <addmyhome :dialog="isAddwcn" @cancel="resetDialog" @shareType="shareDetail"></addmyhome>
+        <addmyhome :dialog="isAddwcn" @cancel="resetDialog" @shareType="shareDetail" :yd_gr="modulesData.yd_gr"></addmyhome>
 	</div>
 </template>
 
@@ -1154,11 +1154,11 @@ export default {
 				]);
 			}
         },
-        //重置dialog
+        //重置dialog-新增
         resetDialog(data){
             this.isAddwcn=data;
         },
-        //分享判断
+        //分享判断-新增
         async shareDetail(data){
         //根据当前业务定义确定已登的长度
 			let yd_gr_arr = [];
@@ -1209,7 +1209,18 @@ export default {
                         await this.saveFn(async () => {
                             await this.ywConfirm(
                                 async () => {
-                                    await this.shareFn(this.ydStr + '共有人', '/validatecode', `autofill=${ydQl}`);
+                                    if(this.modulesData.yd_gr.length===4){
+                                       //卖方一个人不添加配偶
+                                        if(!data){
+                                            await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
+                                        }
+                                        else{
+                                            await this.shareFn(this.ydStr + '共有人', '/validatecode', `autofill=${ydQl}`);
+                                        }
+                                    }
+                                    else{
+                                        await this.shareFn(this.ydStr + '共有人', '/validatecode', `autofill=${ydQl}`);
+                                    }
                                 },
                                 {
                                     sfyd,
@@ -1292,22 +1303,23 @@ export default {
 								str: `分享二维码给${this.jdStr}`,
 								color: '#FF9652',
 								fn: async () => {
-									await this.bitKycFn(async () => {
-										await this.signature(async () => {
-											await this.saveFn(async () => {
-												await this.ywConfirm(
-													async () => {
-														await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
-													},
-													{
-														sfyd,
-														qllb,
-														grlb
-													}
-												);
-											});
-										});
-									});
+									// await this.bitKycFn(async () => {
+									// 	await this.signature(async () => {
+									// 		await this.saveFn(async () => {
+									// 			await this.ywConfirm(
+									// 				async () => {
+                                    // 					await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
+									// 				},
+									// 				{
+									// 					sfyd,
+									// 					qllb,
+									// 					grlb
+									// 				}
+									// 			);
+									// 		});
+									// 	});
+                                    // });
+                                    this.isAddwcn=true
 								}
 							}
 						]
