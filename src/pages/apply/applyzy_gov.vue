@@ -77,7 +77,7 @@
 			</template>
 
 			<!-- EMS -->
-			<template>
+			<template v-if="window.baseConfig.versionType.indexOf('连云港')==-1">
 				<ems title="EMS" :data="modulesData.kdxx"></ems>
 			</template>
 
@@ -187,6 +187,7 @@ export default {
 	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ydht,gh,ems },
 	data() {
 		return {
+			window:window,
 			formRules,
 			hdjdydm:null,
 			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),

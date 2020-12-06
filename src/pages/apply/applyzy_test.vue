@@ -153,7 +153,7 @@
 			<div class="pa-2" v-show="Step == 14">
 				<v-form ref="form14" lazy-validation>
 					<div class="modules-div">
-						<template>
+						<template v-if="window.baseConfig.versionType.indexOf('连云港')==-1">
 							<ems :data="modulesData.kdxx" :isYd="'是'"></ems>
 							<span :class="inputGroup('EMS', 14)"></span>
 						</template>
@@ -266,7 +266,7 @@
 		</div>
 		<!-- 家庭成员 弹框 -->
 		<family-members :init="familyInitData" :dialogFamilyMembers="dialogFamilyMembers" @cancel="dialogFamilyMembersCancelFn" @ok="dialogFamilyMembersOkFn"></family-members>
-        <addmyhome :dialog="isAddwcn" @cancel="resetDialog" @shareType="shareDetail"></addmyhome>
+        <addmyhome :dialog="isAddwcn" @cancel="resetDialog" @shareType="shareDetail" :yd_gr="modulesData.yd_gr"></addmyhome>
 	</div>
 </template>
 
@@ -305,6 +305,7 @@ export default {
 	},
 	data() {
 		return {
+			window:window,
 			chaiQianAnZhi:false,
 			ifChangeDanyuan: true,
 			startPos: {
@@ -1154,11 +1155,11 @@ export default {
 				]);
 			}
         },
-        //重置dialog
+        //重置dialog-新增
         resetDialog(data){
             this.isAddwcn=data;
         },
-        //分享判断
+        //分享判断-新增
         async shareDetail(data){
         //根据当前业务定义确定已登的长度
 			let yd_gr_arr = [];
@@ -1209,7 +1210,18 @@ export default {
                         await this.saveFn(async () => {
                             await this.ywConfirm(
                                 async () => {
-                                    await this.shareFn(this.ydStr + '共有人', '/validatecode', `autofill=${ydQl}`);
+                                    if(this.modulesData.yd_gr.length===4){
+                                       //卖方一个人不添加配偶
+                                        if(!data){
+                                            await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
+                                        }
+                                        else{
+                                            await this.shareFn(this.ydStr + '共有人', '/validatecode', `autofill=${ydQl}`);
+                                        }
+                                    }
+                                    else{
+                                        await this.shareFn(this.ydStr + '共有人', '/validatecode', `autofill=${ydQl}`);
+                                    }
                                 },
                                 {
                                     sfyd,
@@ -1292,22 +1304,23 @@ export default {
 								str: `分享二维码给${this.jdStr}`,
 								color: '#FF9652',
 								fn: async () => {
-									await this.bitKycFn(async () => {
-										await this.signature(async () => {
-											await this.saveFn(async () => {
-												await this.ywConfirm(
-													async () => {
-														await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
-													},
-													{
-														sfyd,
-														qllb,
-														grlb
-													}
-												);
-											});
-										});
-									});
+									// await this.bitKycFn(async () => {
+									// 	await this.signature(async () => {
+									// 		await this.saveFn(async () => {
+									// 			await this.ywConfirm(
+									// 				async () => {
+                                    // 					await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
+									// 				},
+									// 				{
+									// 					sfyd,
+									// 					qllb,
+									// 					grlb
+									// 				}
+									// 			);
+									// 		});
+									// 	});
+                                    // });
+                                    this.isAddwcn=true
 								}
 							}
 						]
