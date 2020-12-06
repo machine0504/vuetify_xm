@@ -206,7 +206,7 @@
 			
 
 			<!-- EMS -->
-			<template v-if="autofill.indexOf('yd') != -1">
+			<template v-if="(autofill.indexOf('yd') != -1)&&(window.baseConfig.versionType.indexOf('连云港')==-1)">
 				<ems title="EMS" :data="modulesData.kdxx" :isYd="'是'" :editAble="false"></ems>
 			</template>
 			<template v-if="autofill.indexOf('jd') != -1">
@@ -305,6 +305,7 @@ export default {
 	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems ,homedeta,selecthome },
 	data() {
 		return {
+			window:window,
 			formRules,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isLoad: true,

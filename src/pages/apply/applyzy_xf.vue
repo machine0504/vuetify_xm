@@ -59,7 +59,7 @@
 			<div class="pa-2" v-show="Step == 14">
 				<v-form ref="form14" lazy-validation>
 					<div class="modules-div">
-						<template>
+						<template v-if="window.baseConfig.versionType.indexOf('连云港')==-1">
 							<ems :data="modulesData.kdxx" :isYd="$bit.isYDFn(modulesData,ywdy.hddy)=='是'?'是':''" :isJd="$bit.isJDFn(modulesData,ywdy.hddy)=='是'?'是':''"></ems>
 							<span :class="inputGroup('EMS', 14)"></span>
 						</template>
@@ -202,6 +202,7 @@ export default {
 	},
 	data() {
 		return {
+			window:window,
 			chaiQianAnZhi:false,
 			ifChangeDanyuan: true,
 			startPos: {
