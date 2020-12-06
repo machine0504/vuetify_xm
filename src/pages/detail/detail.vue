@@ -145,17 +145,6 @@
 														:rules="formRules.moneyRules"
 													></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date
-														:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
-														required
-														auto-grow
-														date
-														label="合同生效日期"
-														v-model="modulesData.yd_ql.yyq[0].htsxrq"
-														:rules="formRules.NOEmpty"
-													></bit-date>
-												</v-col>
 											</template>
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

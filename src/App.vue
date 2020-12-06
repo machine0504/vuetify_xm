@@ -1,5 +1,5 @@
 <template>
-	<v-app>
+	<v-app style="width: 100%;height: 100%;">
 		<template v-if="appShow">
 			<!-- appbar -->
 			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show" height="60px">
@@ -97,7 +97,7 @@
 				</v-dialog>
 			</v-app-bar>
 			<!-- 路由 -->
-			<v-content v-if="routerShow">
+			<v-content v-if="routerShow" style="width: 100%;height: 100%;">
 				<keep-alive><router-view v-if="$route.meta.keepAlive"></router-view></keep-alive>
 				<router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect"></router-view>
 			</v-content>
