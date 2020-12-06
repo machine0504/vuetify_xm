@@ -274,6 +274,7 @@ export default {
       valueBase64:'',
       dialogList0:false,
       ifTLXX:false,//铜陵线下
+      compressNum:0,//压缩比列
     };
   },
   props: {
@@ -515,14 +516,27 @@ export default {
         if (Math.floor(file.size / 1024) > 1024 * 10) {
           this.$message.error("图片大于10m,无法上传");
         } else {
-          if (Math.floor(file.size / 1024) > 1024 * 2) {
+          if (Math.floor(file.size / 512) > 512) {
+            if(Math.floor(file.size / 512) > 512&&Math.floor(file.size / 512) < 1024){
+              this.compressNum=0.9
+            }
+            else if(Math.floor(file.size / 512) > 1024&&Math.floor(file.size / 512) < 1024*2){
+              this.compressNum=0.7
+            }
+            else if(Math.floor(file.size / 512) > 1024*2&&Math.floor(file.size / 512) < 1024*3){
+              this.compressNum=0.5
+            }
+            else if(Math.floor(file.size / 512) > 1024*3&&Math.floor(file.size / 512) < 1024*4){
+              this.compressNum=0.3
+            }
+            else{
+              this.compressNum=0.1
+            }
             let reader = new FileReader();
             reader.readAsDataURL(file);
             const that = this;
             reader.onload = function () {
               that.valueUrl = this.result;
-              console.log("that.valueUrl111");
-              console.log(that.valueUrl);
               let img = new Image();
               img.src = that.valueUrl;
               img.onload = function () {
@@ -537,7 +551,6 @@ export default {
             const that = this;
             reader.onload = function () {
               that.valueUrl = this.result;
-              console.log('that.valueUrl='+that.valueUrl)
               that.$http
                 .post("/file/upload", {
                   zjxh: that.wjxh,
@@ -567,8 +580,9 @@ export default {
       canvas.width = width;
       canvas.height = height;
       ctx.drawImage(img, 0, 0, width, height);
-      let dataURL = canvas.toDataURL("image/jpeg",0.1);
+      let dataURL = canvas.toDataURL("image/jpeg",that.compressNum);
       console.log(dataURL)
+      console.log(that.compressNum)
       callback ? callback(dataURL) : null; //调用回调函数
     },
     uploadImg(dataURL, file ) {
