@@ -353,11 +353,15 @@
 					</div>
 				</div>
 			</template>
+
 			<!-- 上传资料 -->
 			<template v-if="zjlbData && zjlbData.length > 0">
 				<up-load :uploadAble="ywdy.hddy.hdwzh == '首活动'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 			</template>
-
+			<!-- 家庭详情 -->
+            <template>
+                <homedeta :addmember="ywdy.hddy.hdwzh == '首活动'"></homedeta>
+            </template>
 			<!-- 上一手业务、下一手业务 -->
 			<template v-if="(ssywbhData.ywbh && ssywbhData.ywxh) || (xsywbhData.ywbh && xsywbhData.ywxh)">
 				<div class="modules-div">
@@ -443,10 +447,11 @@ import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import ghd from '@/components/modules/ghd.vue';
 import ems from '@/components/modules/ems.vue';
+import homedeta from '@/components/modules/homedetail.vue';
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	inject: ['refreshCurrentPageFn'],
-	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems },
+	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems ,homedeta},
 	data() {
 		return {
 			formRules,
