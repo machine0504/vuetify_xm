@@ -145,17 +145,6 @@
 														:rules="formRules.moneyRules"
 													></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date
-														:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
-														required
-														auto-grow
-														date
-														label="合同生效日期"
-														v-model="modulesData.yd_ql.yyq[0].htsxrq"
-														:rules="formRules.NOEmpty"
-													></bit-date>
-												</v-col>
 											</template>
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -301,7 +290,7 @@
 			</template>
 			
 			<!-- EMS -->
-			<template v-if="modulesData.kdxx.length > 0">
+			<template v-if="(modulesData.kdxx.length > 0)&&(window.baseConfig.versionType.indexOf('连云港')==-1)">
 				<ems
 					title="EMS"
 					:editAble="
@@ -455,6 +444,7 @@ export default {
 	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems ,homedeta},
 	data() {
 		return {
+			window:window,
 			formRules,
 			updateContractContent,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),

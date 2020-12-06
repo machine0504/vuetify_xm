@@ -64,7 +64,6 @@
 												<bit-input disabled required auto-grow label="共有份额" v-model="ql.gyfe" suffix="%"></bit-input>
 											</template>
 										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="合同生效日期" v-model="ql.htsxrq"></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="土地使用起始日期" v-model="ql.qlqsrq"></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="土地使用结束日期" v-model="ql.qljsrq"></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

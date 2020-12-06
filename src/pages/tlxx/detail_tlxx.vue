@@ -258,7 +258,7 @@
 			</template>
 
 			<!-- EMS -->
-			<template>
+			<template v-if="window.baseConfig.versionType.indexOf('连云港')==-1">
 				<ems
 					:editAble="ywdy.hddy.hdwzh == '首活动' && roleTypeData.isJdXgr == '是' && +roleTypeData.jd_brsfty != 1"
 					:title="express"
@@ -372,6 +372,7 @@ export default {
 	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ems },
 	data() {
 		return {
+			window:window,
 			formRules,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isLoad: true,

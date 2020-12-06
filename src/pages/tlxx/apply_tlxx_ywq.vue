@@ -81,7 +81,7 @@
 			</template> -->
 
 			<!-- EMS -->
-			<template>
+			<template v-if="window.baseConfig.versionType.indexOf('连云港')==-1">
 				<ems title="EMS" :data="modulesData.kdxx"></ems>
 			</template>
 
@@ -265,6 +265,7 @@ export default {
 	components: { ydGr, jdGr, ydF, jdF, ydQl, jdQl, upLoad, ems, tlxxDevice },
 	data() {
 		return {
+			window:window,
 			confirmDialog: false,
 			//签字版信息
 			singBase64: '',

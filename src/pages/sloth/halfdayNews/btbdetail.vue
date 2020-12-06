@@ -10,10 +10,10 @@
     						<bit-input disabled auto-grow label="业务编号" v-model="hdData.ywbh"></bit-input>
     					</v-col>
     					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-    						<bit-input disabled auto-grow label="智果类型" v-model="hdData.ywmcxh"></bit-input>
+    						<bit-input disabled auto-grow label="智果类型" v-model="hdData.zglx"></bit-input>
     					</v-col>
     					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-    						<bit-input disabled auto-grow label="业务创建人" v-model="hdData.cjrdwmc"></bit-input>
+    						<bit-input disabled auto-grow label="业务创建人" v-model="hdData.cjrmc"></bit-input>
     					</v-col>
     					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
     						<bit-input disabled auto-grow label="创建时间" v-model="hdData.cjsj"></bit-input>
@@ -58,7 +58,7 @@
     				</v-row>
     				<v-row class="v-btnclass pa-0 ma-0">
     					<v-col>
-    						<v-btn color="primary" dark  class="mr-2" @click="agree()">同意</v-btn>
+    						<v-btn color="primary"   class="mr-2" @click="agree()">同意</v-btn>
     					</v-col>
     					<v-col>
     						<v-btn color="primary" dark  class="mr-2" @click="disagree()">不同意</v-btn>
@@ -87,7 +87,7 @@ import {
   getywxhListApi,
   submitDateApi,
   gobackApi,
-} from "../../apis/halfDayNews.js";
+} from "../../../apis/halfDayNews";
 export default {
 	name:'hd',
   props:{
@@ -164,7 +164,7 @@ export default {
             ywbh: this.hdData.ywbh, // * 业务编号
             yijian: this.yijian, // * 意见内容。
                 }).then(() => {
-            this.$loading.show();
+			// this.$loading.show();
             this.$router.replace('btblist?hdxh=18309');
             });
             this.yijian = null;
@@ -178,17 +178,17 @@ export default {
             yijian: this.yijian, // * 意见内容。
             })
             .then(() => {
-            this.$loading.show();
+            // this.$loading.show();
             this.$router.replace('btblist?hdxh=18309');
             });
             this.yijian = null;
         } else {
-            this.$message.error("必填信息不能为空");
+            this.$message.error("意见填写不能为空");
             }
         },
         //总经理同意审核数据
-    async agreeDateNews() {
-        await submitDateApi({
+     agreeDateNews() {
+         submitDateApi({
           hdxh: this.hdData.hdxh, // * 业务序号（对应流程步骤的序号）
           ywbh: this.hdData.ywbh, // * 业务编号
           yijian: this.yijian, // * 意见内容。
@@ -211,14 +211,13 @@ export default {
         })
         .then(() => {
             this.hdData.hdxh==18312
-          this.$loading.show();
+        //   this.$loading.show();
             this.$router.replace('btblist?hdxh=18312');
         });
         this.yijian = null;
       } else {
-        this.$message.error("必填信息不能为空");
+        this.$message.error("意见填写不能为空");
       }
-      console.log("总经理审核数据");
     },
     }
 }
@@ -255,7 +254,6 @@ export default {
 			width: 80%;
         }
     }
-
     .add-btn{
     	min-width: initial !important;
     	padding: 0 !important;
