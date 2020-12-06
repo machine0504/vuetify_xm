@@ -411,27 +411,22 @@ export default {
         szqx: this.obj.qxmc,
       });
       console.log(this.obj);
-       this.oldItems.forEach((item) => {
-      if (this.selectzg == item.hdmc) {
-        this.ywmcxh = item.ywdyxh;
-         updataBTBApi({
-          xh: this.itemData.xh,
-          ywbh: this.itemData.ywbh,
-          ywmcxh: this.ywmcxh,
-          llywmc: this.itemData.llywmc,
-          sjywmc: this.itemData.sjywmc,
-          shm: this.obj.shm,
-          szsheng: this.obj.sh1mc,
-          szshi: this.obj.sh2mc,
-          szqx: this.obj.qxmc,
-          zg: this.obj.gznr,
-          grxh: this.itemData.grxh,
-        }).then(() => {
-          this.$router.replace("empty");
-        });
-      }
-       });
-    }
+      await updataBTBApi({
+        xh: this.itemData.xh,
+        ywbh: this.itemData.ywbh,
+        ywmcxh: this.itemData.ywmcxh,
+        llywmc: this.itemData.llywmc,
+        sjywmc: this.itemData.sjywmc,
+        shm: this.obj.shm,
+        szsheng: this.obj.sh1mc,
+        szshi: this.obj.sh2mc,
+        szqx: this.obj.qxmc,
+        zg: this.obj.gznr,
+        grxh: this.itemData.grxh,
+      }).then(() => {
+        this.$router.replace("empty");
+      });
+    },
   },
 };
 </script>
