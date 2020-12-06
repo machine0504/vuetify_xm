@@ -98,29 +98,25 @@
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<template v-if="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'">
-															<bit-input disabled auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
+															<bit-input disabled auto-grow label="监管银行" v-model="bzjgData.qc"></bit-input>
 														</template>
 														<template v-else>
-															<bit-input auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
-															<!-- <bit-autocomplete auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete> -->
-															<!-- <bit-select auto-grow label="保证企业全称" v-model="bzjgData.qc" :items="bzjgList" itemValue="dwqch" itemText="dwqch"></bit-select> -->
+															<bit-input auto-grow label="监管银行" v-model="bzjgData.qc"></bit-input>
 														</template>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<template v-if="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'">
-															<bit-input disabled auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
+															<bit-input disabled auto-grow label="监管银行开户行" v-model="bzjgData.khyh"></bit-input>
 														</template>
 														<template v-else>
-															<bit-input auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
-															<!-- <bit-autocomplete auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete> -->
-															<!-- <bit-select auto-grow label="保证企业开户行" v-model="bzjgData.khyh" :items="bzjgListChild" itemValue="khyh" itemText="khyh"></bit-select> -->
+															<bit-input auto-grow label="监管银行开户行" v-model="bzjgData.khyh"></bit-input>
 														</template>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input
 															:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
 															auto-grow
-															label="保证企业银行账号"
+															label="监管银行账号"
 															v-model="bzjgData.yhzh"
 														></bit-input>
 													</v-col>
@@ -129,7 +125,7 @@
 															:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
 															uppercase
 															auto-grow
-															label="托管金额"
+															label="监管金额"
 															v-model="bzjgData.cjjg"
 															suffix="元"
 														></bit-input>
@@ -172,6 +168,8 @@
 							</div>
 						</div>
 					</template>
+					
+
 
 					<!-- 将登人 -->
 					<template v-if="ywdy.hddy.hdczqllb == '所有权抵押权'">

@@ -43,11 +43,11 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled auto-grow :label="ydStr + '银行账号'" v-model="skfData.yhzh"></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="监管银行全称" v-model="bzjgData.qc"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="监管银行开户行" v-model="bzjgData.khyh"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="监管银行账号" v-model="bzjgData.yhzh"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
+													<bit-input disabled uppercase auto-grow label="监管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
 												</v-col>
 											</template>
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('用益权') != -1">
