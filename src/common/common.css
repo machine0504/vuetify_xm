@@ -472,6 +472,11 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 .bit-tabs.v-tabs .v-slide-group__prev,.bit-tabs.v-tabs .v-slide-group__next{
 	display: none !important;
 }
+.bit-tabs.v-tabs .v-slide-group__wrapper{
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0 10px;
+}
 .bit-tabs.v-tabs .v-tab{
 	box-sizing: border-box;
 	font-size: 15px;
@@ -504,7 +509,9 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	overflow: hidden;
 	overflow-y: scroll;
 }
-
+.bit-tabs.v-tabs .v-tabs-items .v-window__container .v-window-item{
+	padding: 4px 9px;
+}
 /* APP升级 */
 .bit-app-update-progress-linear .v-progress-linear__determinate{
 	position: relative;
