@@ -16,3 +16,5 @@ export const submitDateApi=async (data) => http.post('/workflow/submit',data,{bi
 export const gobackApi=async (data) => http.post('/workflow/back',data,{bitload:false});
 //按业务序号搜索 部门经理审核列表
 export const getywxhListApi =async (data) => http.get(`/sloth/btbListByYwxh?grxh=1&ywxh=${data}`,data);
+//业务定义
+export const getYwdy = async (data) =>http.get( '/lywdy/getYwdy)', {params:data,bitload:false});
