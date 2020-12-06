@@ -7,7 +7,6 @@
 			<span class="tool" title="下一步" v-if="ifNext(Step, groupData)" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
 			<span class="tool_none" title="下一步" v-else></span>
 		</div> -->
-
 		<div class="step px-3" v-if="groupData.length > 0">
 			<div v-for="(item, index) in groupData" :key="index" style="display: inline-block!important;">
 				<div @click="Step = item.key" :class="item.key == Step ? 'tool_step_click' : 'tool_step'">{{ index + 1 }}.{{ item.name }}</div>
@@ -45,9 +44,9 @@
 															></bit-select>
 														</v-col>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
-															</v-col>
+															</v-col> -->
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-input
 																	required
@@ -73,18 +72,14 @@
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow :label="ydStr + '开户行'" v-model="skfData.khyh"></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow :label="ydStr + '银行账号'" v-model="skfData.yhzh"></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
-																<!-- <bit-autocomplete auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete> -->
-																<!-- <bit-select auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-select> -->
+																<bit-input auto-grow label="监管银行全称" v-model="bzjgData.qc"></bit-input>
 															</v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
-																<!-- <bit-autocomplete auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete> -->
-																<!-- <bit-select auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-select> -->
+																<bit-input auto-grow label="监管银行开户行" v-model="bzjgData.khyh"></bit-input>
 															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh"></bit-input></v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管银行账号" v-model="bzjgData.yhzh"></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
+																<bit-input uppercase auto-grow label="监管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
 															</v-col>
 														</template>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('用益权') != -1">
@@ -99,9 +94,9 @@
 																	:rules="formRules.moneyRules"
 																></bit-input>
 															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
-															</v-col>
+															</v-col> -->
 														</template>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -121,21 +116,28 @@
 			</div>
 			<!-- 合同维护 -->
 			<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="'index_8' + index">
-				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
-					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
-				</div>
-				<div class="modules-div" v-else>
-					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htyl>
-				</div>
+				<template v-if="chaiQianAnZhi == false">
+					<div class="modules-div" v-if="ht.lj.indexOf('editContractCol') != -1">
+						<htcol :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htcol>
+					</div>
+					<div class="modules-div" v-else-if="ht.lj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
+					</div>
+					<div class="modules-div" v-else>
+						<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htyl>
+					</div>
+				</template>
 			</div>
 			<!-- 合同预览 -->
 			<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="'index_15' + index">
-				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
-					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
-				</div>
-				<div class="modules-div" v-else>
-					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
-				</div>
+				<template v-if="chaiQianAnZhi == false">
+					<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
+					</div>
+					<div class="modules-div" v-else>
+						<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
+					</div>
+				</template>
 			</div>
 
 			<div class="pa-2" v-show="Step == 5">
@@ -284,6 +286,7 @@ import jdF from '@/components/modules/jd-f.vue';
 import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import gh from '@/components/modules/gh.vue';
+import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import ems from '@/components/modules/ems.vue';
@@ -296,6 +299,7 @@ export default {
 		ydQl,
 		upLoad,
 		gh,
+    htcol,
 		htwh,
 		htyl,
 		ems,
@@ -303,6 +307,8 @@ export default {
 	},
 	data() {
 		return {
+			chaiQianAnZhi:false,
+			show111:true,
 			ifChangeDanyuan: true,
 			startPos: {
 				x: null,
@@ -357,6 +363,7 @@ export default {
 			skfData: {},
 			isFQR: null, //案列的发起人
 			groupData: [],
+			groupDataInite:[],//删除前的
 			dialogFamilyMembers: false,
 			familyInitData:{}
 		};
@@ -526,6 +533,7 @@ export default {
 			await this.$loading.show();
 			this.Step = 0;
 			this.groupData = [];
+			this.groupDataInite = [];
 			this.hdjdydm = null;
 			this.pageConfig = null;
 			this.ywbh = '';
@@ -1593,6 +1601,65 @@ export default {
 			if (!this.isLoad) {
 				console.log(885522, this.modulesData.hd.ywxlxh, e);
 				if (this.ywbh && this.modulesData.hd.ywxlxh) {
+
+					//业务细类选择的是拆迁安置时筛选合同========
+					this.chaiQianAnZhi = false;
+					for(let i = 0; this.ywdy.ywxl.length > i; i++){
+						if((this.ywdy.ywxl[i].ywdyxh == this.modulesData.hd.ywxlxh)&&(this.ywdy.ywxl[i].hdmc == '拆迁安置')){
+							//当前业务细类选择的是拆迁安置
+							this.chaiQianAnZhi = true;
+							break;
+						}
+					}
+					if(this.chaiQianAnZhi){//当业务细类名称为 拆迁安置时 删除(隐藏)合同的分组
+						if(!this.groupDataInite){
+							this.groupDataInite = JSON.parse(JSON.stringify(this.groupData));//保存删除合同前的原数组
+						}
+						let groupData1 = [];//筛选合同维护后的分组
+						let groupData2 = [];//筛选合同维护后再合同预览后的分组
+						if(this.htwh){
+							groupData1 = this.groupData.filter(item=>{
+									let hasHtwh = false;
+									this.htwh.forEach(itemHtwh=>{
+										if(itemHtwh.mc.indexOf(item.name)!=-1){//包含
+											hasHtwh = true;//该项是属于合同的
+										}
+									})
+									if(hasHtwh){
+										//该项是属于合同的，不返回
+										return false;
+									}else{
+										return true;
+									}
+							});
+						}else{
+							groupData1 = JSON.parse(JSON.stringify(this.groupData));
+						}
+						if(this.htyl){
+							groupData2 = groupData1.filter(item=>{
+									let hashtyl = false;
+									this.htyl.forEach(itemHtyl=>{
+										if(itemHtyl.mc.indexOf(item.name)!=-1){//包含
+											hashtyl = true;//该项是属于合同的
+										}
+									})
+									if(hashtyl){
+										//该项是属于合同的，不返回
+										return false;
+									}else{
+										return true;
+									}
+							});
+						}else{
+							groupData2 = JSON.parse(JSON.stringify(groupData1));
+						}
+						this.groupData = JSON.parse(JSON.stringify(groupData2));
+					}
+					if((!this.chaiQianAnZhi)&&this.groupDataInite){//当业务细类名称不是拆迁安置时且groupDataInite有值说明之前分组有删除，需要还原到删除前的
+						this.groupData = JSON.parse(JSON.stringify(this.groupDataInite));//还原到删除前的数组
+					}
+					//业务细类选择的是拆迁安置时筛选合同========
+
 					//切换业务细类后重新保存并获取证件列表
 					this.modulesData.ywbh = this.ywbh;
 					await this.$api.saveData(this.modulesData).then(async res1 => {

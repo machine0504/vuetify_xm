@@ -74,21 +74,25 @@
 
 			<!-- 合同维护 -->
 			<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="index">
-				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
-					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
-				</div>
-				<div class="modules-div" v-else>
-					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htyl>
-				</div>
+				<template v-if="chaiQianAnZhi == false">
+					<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
+					</div>
+					<div class="modules-div" v-else>
+						<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htyl>
+					</div>
+				</template>
 			</div>
 			<!-- 合同预览 -->
 			<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="index">
-				<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
-					<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
-				</div>
-				<div class="modules-div" v-else>
-					<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
-				</div>
+				<template v-if="chaiQianAnZhi == false">
+					<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
+					</div>
+					<div class="modules-div" v-else>
+						<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
+					</div>
+				</template>
 			</div>
 
 			<div class="pa-2" v-show="Step == 5">
@@ -248,6 +252,7 @@ export default {
 	},
 	data() {
 		return {
+			chaiQianAnZhi:false,
 			versionType:window.baseConfig.versionType,
 			ifChangeDanyuan: true,
 			startPos: {
@@ -305,6 +310,7 @@ export default {
 			skfData: {},
 			isFQR: null, //案列的发起人
 			groupData: [],
+			groupDataInite:[],//删除前的
 			isGetDataFromZJ:false,
 			isGetDataFromBDC:false
 		};
@@ -467,6 +473,7 @@ export default {
 			await this.$loading.show();
 			this.Step = 0;
 			this.groupData = [];
+			this.groupDataInite = [];
 			this.hdjdydm = '';
 			this.pageConfig = null;
 			this.ywbh = '';
@@ -1234,7 +1241,7 @@ export default {
 							{
 								text: '知道了',
 								onPress: async () => {
-									await this.$bit.router.replace('/list');
+									await this.$bit.router.replace('/list_lsjl');
 								}
 							}
 						]);
@@ -1270,6 +1277,65 @@ export default {
 		async ywxlChangeFn(e) {
 			if (!this.isLoad) {
 				if(this.ywbh){
+
+					//业务细类选择的是拆迁安置时筛选合同========
+					this.chaiQianAnZhi = false;
+					for(let i = 0; this.ywdy.ywxl.length > i; i++){
+						if((this.ywdy.ywxl[i].ywdyxh == this.modulesData.hd.ywxlxh)&&(this.ywdy.ywxl[i].hdmc == '拆迁安置')){
+							//当前业务细类选择的是拆迁安置
+							this.chaiQianAnZhi = true;
+							break;
+						}
+					}
+					if(this.chaiQianAnZhi){//当业务细类名称为 拆迁安置时 删除(隐藏)合同的分组
+						if(!this.groupDataInite){
+							this.groupDataInite = JSON.parse(JSON.stringify(this.groupData));//保存删除合同前的原数组
+						}
+						let groupData1 = [];//筛选合同维护后的分组
+						let groupData2 = [];//筛选合同维护后再合同预览后的分组
+						if(this.htwh){
+							groupData1 = this.groupData.filter(item=>{
+									let hasHtwh = false;
+									this.htwh.forEach(itemHtwh=>{
+										if(itemHtwh.mc.indexOf(item.name)!=-1){//包含
+											hasHtwh = true;//该项是属于合同的
+										}
+									})
+									if(hasHtwh){
+										//该项是属于合同的，不返回
+										return false;
+									}else{
+										return true;
+									}
+							});
+						}else{
+							groupData1 = JSON.parse(JSON.stringify(this.groupData));
+						}
+						if(this.htyl){
+							groupData2 = groupData1.filter(item=>{
+									let hashtyl = false;
+									this.htyl.forEach(itemHtyl=>{
+										if(itemHtyl.mc.indexOf(item.name)!=-1){//包含
+											hashtyl = true;//该项是属于合同的
+										}
+									})
+									if(hashtyl){
+										//该项是属于合同的，不返回
+										return false;
+									}else{
+										return true;
+									}
+							});
+						}else{
+							groupData2 = JSON.parse(JSON.stringify(groupData1));
+						}
+						this.groupData = JSON.parse(JSON.stringify(groupData2));
+					}
+					if((!this.chaiQianAnZhi)&&this.groupDataInite){//当业务细类名称不是拆迁安置时且groupDataInite有值说明之前分组有删除，需要还原到删除前的
+						this.groupData = JSON.parse(JSON.stringify(this.groupDataInite));//还原到删除前的数组
+					}
+					//业务细类选择的是拆迁安置时筛选合同========
+
 					//切换业务细类后重新保存并获取证件列表
 					this.modulesData.ywbh = this.ywbh;
 					await this.$api.saveData(this.modulesData).then(async res1=>{

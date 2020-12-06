@@ -121,6 +121,20 @@ export default [ {
 			auth: true
 		}
 	}, {
+		path: '/list_lsjl',
+		name: 'list_lsjl',
+		component: ( ) => import( '@/pages/list/list_lsjl' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/list_qf',
+		name: 'list_qf',
+		component: ( ) => import( '@/pages/list/list_qf' ),
+		meta: {
+			auth: true
+		}
+	}, {
 		path: '/list_xf',
 		name: 'list_xf',
 		component: ( ) => import( '@/pages/list/list_xf' ),
@@ -145,6 +159,14 @@ export default [ {
 		path: '/detail',
 		name: 'detail',
 		component: ( ) => import( '@/pages/detail/detail' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/detail_xf',
+		name: 'detail_xf',
+		component: ( ) => import( '@/pages/detail/detail_xf' ),
 		meta: {
 			keepAlive: true,
 			auth: true

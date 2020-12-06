@@ -8,6 +8,7 @@
 						<bit-input class="search-input" v-model="searchData.jyywzmzsh" auto-grow label="网签合同编号" placeholder="请输入网签合同编号"></bit-input>
 					</template>
 					<template v-else>
+						<bit-input v-if="$bit.isKFQYFn()=='否'" class="search-input" v-model="searchData.dwqch" auto-grow label="开发企业全称" placeholder="请输入开发企业全称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					
@@ -36,7 +37,7 @@
 					v-model="selected"
 				>
 					<!-- 多选 -->
-					<template v-slot:top v-if="listData.length>1">
+					<template v-slot:top v-if="listData.length>1&&versionType.indexOf('盐城')!=-1">
 						<div style="width: 100%;height: 40px;line-height: 40px;display: flex;justify-content: flex-end;align-items: center;margin-right: -4px;">
 							<v-switch v-model="showSelect" label="住宅+车库(车位)"></v-switch>
 						</div>
@@ -132,7 +133,6 @@ export default {
 			listData:[],
 			showSelect: false,
 			selected: [],
-			isKFQY:null,
 			ywxh:'',
 			ywdy:{},
 			searchData:{
@@ -157,10 +157,6 @@ export default {
 		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
-		if (from.path == '/index') {
-			let session = sessionStorage || window.sessionStorage;
-			session.removeItem('_keyword');
-		}
 		next();
 	},
 	methods: {
@@ -168,9 +164,8 @@ export default {
 		async init(){
 			if (this.$route.query.ywxh) {
 				this.ywxh = this.$route.query.ywxh;
-				this.isKFQYFn();
 				this.headerFn();
-				//赋值登录人 目前没有中介
+				//搜索条件赋值登录人 目前没有中介
 				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 					this.searchData.grqch = this.grInfo.grqch;
 					this.searchData.zjhm = this.grInfo.zjhm;
@@ -244,20 +239,11 @@ export default {
 			})
 			
 		},
-		//是否是开发企业
-		isKFQYFn(){
-			if(this.grInfo.dwinfo.dwlb=='开发企业'){
-				this.isKFQY = '是';
-			}else{
-				this.isKFQY = '否';
-			}
-		},
 		//搜索
 		async searchFn(){
-			//this.init();
-			await this.getListDataFn(async ()=>{
-				await this.$loading.hide()
-			})
+			await this.$loading.show()
+			this.pageData.currPageNo = 1;
+			await this.getListDataFn()
 		},
 		//申请业务
 		async goApplyFn(item){
