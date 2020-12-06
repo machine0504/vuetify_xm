@@ -164,7 +164,7 @@ export default {
             ywbh: this.hdData.ywbh, // * 业务编号
             yijian: this.yijian, // * 意见内容。
                 }).then(() => {
-			// this.$loading.show();
+			this.$message.success("操作成功");
             this.$router.replace('btblist?hdxh=18309');
             });
             this.yijian = null;
@@ -178,7 +178,7 @@ export default {
             yijian: this.yijian, // * 意见内容。
             })
             .then(() => {
-            // this.$loading.show();
+            this.$message.success("操作成功");
             this.$router.replace('btblist?hdxh=18309');
             });
             this.yijian = null;
@@ -195,7 +195,7 @@ export default {
         })
         .then(() => {
             this.hdData.hdxh==18312
-            this.$loading.show();
+            this.$message.success("操作成功");
             this.$router.replace('btblist?hdxh=18312');
         });
         this.yijian = null;
@@ -211,7 +211,7 @@ export default {
         })
         .then(() => {
             this.hdData.hdxh==18312
-        //   this.$loading.show();
+        	this.$message.success("操作成功");
             this.$router.replace('btblist?hdxh=18312');
         });
         this.yijian = null;

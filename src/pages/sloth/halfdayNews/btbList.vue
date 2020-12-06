@@ -18,14 +18,14 @@
               <v-card-title>
                 <span class="headline">{{ formTitle }}</span>
               </v-card-title>
-              <AddHalfDayNews
+              <!-- <AddHalfDayNews
                 @close="close"
                 @save="save"
                 @getHalfDayNewsList="getHalfDayNewsList"
                 @updataBtn="updataBtn"
                 :editedItem="editedItem"
                 :isfont="isfont"
-              />
+              /> -->
             </v-card>
           </v-dialog>
         </v-toolbar>
@@ -85,23 +85,6 @@
           >
             删除
           </v-btn>
-          <v-dialog max-width="500" v-model="show"    overlay-opacity style="box-shadow:none;">
-          <v-card>
-              <!--对话框的标题-->
-              <v-toolbar dense dark color="primary">
-                  <v-toolbar-title>业务删除</v-toolbar-title>
-              </v-toolbar>
-              <!--对话框的内容，表单-->
-              <v-card-text class="px-5">
-                  您确定要删除该条业务吗？
-              </v-card-text>
-              <div class="toke_v-btn">
-                  <v-btn color="primary" class="mr-2" @click="agreedeleteData()">确定</v-btn>
-                  <v-btn color="primary" class="mr-2" @click="disagreedeleteData()">取消</v-btn>
-              </div>
-              
-          </v-card>
-        </v-dialog>
           <v-btn
             :color="'primary'"
             dark
@@ -114,6 +97,22 @@
         </div>
       </template>
     </v-data-table>
+        <v-dialog max-width="500" v-model="show"    overlay-opacity style="box-shadow:none;">
+          <v-card>
+              <!--对话框的标题-->
+              <v-toolbar dense dark color="primary" style="box-shadow:none;">
+                  <v-toolbar-title>业务删除</v-toolbar-title>
+              </v-toolbar>
+              <!--对话框的内容，表单-->
+              <v-card-text class="px-5" style="box-shadow:none;">
+                  您确定要删除该条业务吗？
+              </v-card-text>
+              <div class="toke_v-btn" style="box-shadow:none;">
+                  <v-btn color="primary" class="mr-2" @click="agreedeleteData()">确定</v-btn>
+                  <v-btn color="primary" class="mr-2" @click="disagreedeleteData()">取消</v-btn>
+              </div>
+          </v-card>
+        </v-dialog>
   </div>
 </template>
 
@@ -129,7 +128,7 @@ import {
 } from "../../../apis/halfDayNews";
 import Axios from "axios";
 export default {
-  components: { AddHalfDayNews },
+  // components: { AddHalfDayNews },
   data: () => ({
     show:false,//是否开启删除确认对话框
     dialog: false,
