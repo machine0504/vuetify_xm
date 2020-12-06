@@ -437,6 +437,7 @@
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
+import {nameExit} from '@/pages/apply/name';
 import upLoad from '@/components/uploads/zjdata';
 import hd from '@/components/modules/hd.vue';
 import ydGr from '@/components/modules/yd-gr.vue';
@@ -741,6 +742,7 @@ export default {
 				.queryDetailData({ ywbh: this.ywbh })
 				.then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
+					this.modulesData.hd.sjywmc=nameExit(this.modulesData.hd.sjywmc)
 					//初始赋值
 
 					this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0] ? this.modulesData.jd_ql.syq[0] : {};
