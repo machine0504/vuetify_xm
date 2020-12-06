@@ -44,9 +44,9 @@
 															></bit-select>
 														</v-col>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
-															</v-col>
+															</v-col> -->
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-input
 																	required
@@ -72,18 +72,14 @@
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow :label="ydStr + '开户行'" v-model="skfData.khyh"></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow :label="ydStr + '银行账号'" v-model="skfData.yhzh"></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
-																<!-- <bit-autocomplete auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete> -->
-																<!-- <bit-select auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-select> -->
+																<bit-input auto-grow label="监管银行全称" v-model="bzjgData.qc"></bit-input>
 															</v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
-																<!-- <bit-autocomplete auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete> -->
-																<!-- <bit-select auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-select> -->
+																<bit-input auto-grow label="监管银行开户行" v-model="bzjgData.khyh"></bit-input>
 															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh"></bit-input></v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管银行账号" v-model="bzjgData.yhzh"></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
+																<bit-input uppercase auto-grow label="监管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
 															</v-col>
 														</template>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('用益权') != -1">
@@ -98,9 +94,9 @@
 																	:rules="formRules.moneyRules"
 																></bit-input>
 															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
-															</v-col>
+															</v-col> -->
 														</template>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -159,7 +155,8 @@
 			<div class="pa-2" v-show="Step == 14">
 				<v-form ref="form14" lazy-validation>
 					<div class="modules-div">
-						<template>
+						<!-- 连云港就不显示EMS -->
+						<template v-if="window.baseConfig.versionType.indexOf('连云港')==-1">
 							<ems :data="modulesData.kdxx" :isYd="'是'"></ems>
 							<span :class="inputGroup('EMS', 14)"></span>
 						</template>
@@ -272,6 +269,7 @@
 		</div>
 		<!-- 家庭成员 弹框 -->
 		<family-members :init="familyInitData" :dialogFamilyMembers="dialogFamilyMembers" @cancel="dialogFamilyMembersCancelFn" @ok="dialogFamilyMembersOkFn"></family-members>
+		<addmyhome :dialog="isAddwcn" @cancel="resetDialog" @shareType="shareDetail" :yd_gr="modulesData.yd_gr"></addmyhome>
 	</div>
 </template>
 
@@ -295,7 +293,7 @@ import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import ems from '@/components/modules/ems.vue';
 import familyMembers from '@/components/familyMembers/familyMembers.vue';
-
+import addmyhome from '@/components/addmyhome/index.vue';
 export default {
 	components: {
 		ydGr,
@@ -307,10 +305,12 @@ export default {
 		htwh,
 		htyl,
 		ems,
-		familyMembers
+		familyMembers,
+		addmyhome
 	},
 	data() {
 		return {
+			window:window,
 			chaiQianAnZhi:false,
 			show111:true,
 			ifChangeDanyuan: true,
@@ -369,7 +369,9 @@ export default {
 			groupData: [],
 			groupDataInite:[],//删除前的
 			dialogFamilyMembers: false,
-			familyInitData:{}
+			familyInitData:{},
+			//是否录入未成年子女信息
+            isAddwcn:false
 		};
 	},
 	async activated() {
@@ -1159,6 +1161,84 @@ export default {
 				]);
 			}
 		},
+		//重置dialog-新增
+        resetDialog(data){
+            this.isAddwcn=data;
+        },
+        //分享判断-新增
+        async shareDetail(data){
+        //根据当前业务定义确定已登的长度
+			let yd_gr_arr = [];
+			this.modulesData.yd_gr.forEach(val => {
+				if (!yd_gr_arr.includes(`${val.grqch}_${val.zjhm}`) && val.qllb == this.ywdy.hddy.hdczqllb && val.grlb.indexOf('代理') == -1) {
+					yd_gr_arr.push(`${val.grqch}_${val.zjhm}`);
+				}
+			});
+			console.log('已登权利人长度:', yd_gr_arr.length);
+			let jdQl, ydQl, sfyd, qllb, grlb;
+			if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
+				jdQl = 'jd_syq';
+				sfyd = '将登';
+				qllb = '所有权';
+			} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
+				jdQl = 'jd_dyq';
+				sfyd = '将登';
+				qllb = '抵押权';
+			} else if (this.ywdy.hddy.hdczqllb == '用益权') {
+				jdQl = 'jd_yyq';
+				sfyd = '将登';
+				qllb = '用益权';
+			} else if (this.ywdy.hddy.hdczqllb == '限制权') {
+				jdQl = 'jd_xzq';
+				sfyd = '将登';
+				qllb = '限制权';
+			}
+			if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
+				ydQl = 'yd_syq';
+				sfyd = '已登';
+				qllb = '所有权';
+			} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
+				ydQl = 'yd_dyq';
+				sfyd = '已登';
+				qllb = '抵押权';
+			} else if (this.ywdy.hddy.hdczqllb == '用益权') {
+				ydQl = 'yd_yyq';
+				sfyd = '已登';
+				qllb = '用益权';
+			} else if (this.ywdy.hddy.hdczqllb == '限制权') {
+				ydQl = 'yd_xzq';
+				sfyd = '已登';
+				qllb = '限制权';
+			}
+			grlb = this.returnGRLBFn();
+                await this.bitKycFn(async () => {
+                    await this.signature(async () => {
+                        await this.saveFn(async () => {
+                            await this.ywConfirm(
+                                async () => {
+                                    if(this.modulesData.yd_gr.length===4){
+                                       //卖方一个人不添加配偶
+                                        if(!data){
+                                            await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
+                                        }
+                                        else{
+                                            await this.shareFn(this.ydStr + '共有人', '/validatecode', `autofill=${ydQl}`);
+                                        }
+                                    }
+                                    else{
+                                        await this.shareFn(this.ydStr + '共有人', '/validatecode', `autofill=${ydQl}`);
+                                    }
+                                },
+                                {
+                                    sfyd,
+                                    qllb,
+                                    grlb
+                                }
+                            );
+                        });
+                    });
+                });
+        },
 		//按钮判断
 		async btnTypeFn(callback) {
 			//根据当前业务定义确定已登的长度
@@ -1230,22 +1310,23 @@ export default {
 								str: `分享二维码给${this.jdStr}`,
 								color: '#FF9652',
 								fn: async () => {
-									await this.bitKycFn(async () => {
-										await this.signature(async () => {
-											await this.saveFn(async () => {
-												await this.ywConfirm(
-													async () => {
-														await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
-													},
-													{
-														sfyd,
-														qllb,
-														grlb
-													}
-												);
-											});
-										});
-									});
+									// await this.bitKycFn(async () => {
+									// 	await this.signature(async () => {
+									// 		await this.saveFn(async () => {
+									// 			await this.ywConfirm(
+									// 				async () => {
+									// 					await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
+									// 				},
+									// 				{
+									// 					sfyd,
+									// 					qllb,
+									// 					grlb
+									// 				}
+									// 			);
+									// 		});
+									// 	});
+									// });
+									this.isAddwcn=true
 								}
 							}
 						]
@@ -1298,22 +1379,23 @@ export default {
 								str: `分享二维码给共有人`,
 								color: '#FF9652',
 								fn: async () => {
-									await this.bitKycFn(async () => {
-										await this.signature(async () => {
-											await this.saveFn(async () => {
-												await this.ywConfirm(
-													async () => {
-														await this.shareFn(this.ydStr + '共有人', '/validatecode', 'autofill=' + ydQl);
-													},
-													{
-														sfyd,
-														qllb,
-														grlb
-													}
-												);
-											});
-										});
-									});
+									// await this.bitKycFn(async () => {
+									// 	await this.signature(async () => {
+									// 		await this.saveFn(async () => {
+									// 			await this.ywConfirm(
+									// 				async () => {
+									// 					await this.shareFn(this.ydStr + '共有人', '/validatecode', 'autofill=' + ydQl);
+									// 				},
+									// 				{
+									// 					sfyd,
+									// 					qllb,
+									// 					grlb
+									// 				}
+									// 			);
+									// 		});
+									// 	});
+									// });
+									this.isAddwcn=true
 								}
 							}
 						]

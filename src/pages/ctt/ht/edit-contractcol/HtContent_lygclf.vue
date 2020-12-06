@@ -1,5 +1,5 @@
 <template>
-  <div class="page-detail">
+  <div class="page-detail ">
     <v-form ref="form" lazy-validation>
           <template>
             <div class="modules-div">
@@ -341,24 +341,28 @@ export default {
   },
   methods: {
     fklxChange() {
-      this.htnr.fqkzfsj1.ycsjz=""
-      this.htnr.ycxfkrq.ycsjz=""
-      this.htnr.fqkzfsj1.ycsjz=""
-      this.htnr.fqkzfje1.ycsjz=""
-      this.htnr.fqkzfsj2.ycsjz=""
-      this.htnr.fqkzfje2.ycsjz=""
-      this.htnr.fqkzfsj3.ycsjz=""
-      this.htnr.fqkzfje3.ycsjz=""
-      this.htnr.fqkzfqtyd.ycsjz=""
-      this.htnr.dksfje.ycsjz=""
-      this.htnr.dkzje.ycsjz=""
-      this.htnr.yhdkje.ycsjz=""
-      this.htnr.gjjdkje.ycsjz=""
-      this.htnr.mjgzfrq.ycsjz=""
-      this.htnr.ydfkqtfs.ycsjz=""
+      if(this.htnr.fklx.ycsjz!=""){
+        this.htnr.fqkzfsj1.ycsjz=""
+        this.htnr.ycxfkrq.ycsjz=""
+        this.htnr.fqkzfsj1.ycsjz=""
+        this.htnr.fqkzfje1.ycsjz=""
+        this.htnr.fqkzfsj2.ycsjz=""
+        this.htnr.fqkzfje2.ycsjz=""
+        this.htnr.fqkzfsj3.ycsjz=""
+        this.htnr.fqkzfje3.ycsjz=""
+        this.htnr.fqkzfqtyd.ycsjz=""
+        this.htnr.dksfje.ycsjz=""
+        this.htnr.dkzje.ycsjz=""
+        this.htnr.yhdkje.ycsjz=""
+        this.htnr.gjjdkje.ycsjz=""
+        this.htnr.mjgzfrq.ycsjz=""
+        this.htnr.ydfkqtfs.ycsjz=""
+      }
     },
     sffsChange() {
-      this.htnr.sfcdfsqtyd.ycsjz=""
+      if(this.htnr.sfcdfs.ycsjz!=""&&this.htnr.sfcdfs.ycsjz!="其他方式缴纳") {
+        this.htnr.sfcdfsqtyd.ycsjz = ""
+      }
     }
   }
 };
@@ -367,21 +371,5 @@ export default {
 .modules-content {
   margin: 8px auto;
   position: relative;
-}
-.zj-title {
-  padding: 0 10px;
-  color: #999;
-}
-.add-btn {
-  min-width: initial !important;
-  padding: 0 !important;
-}
-.del-btn {
-  position: absolute;
-  right: 0;
-  top: 0;
-  z-index: 1;
-  min-width: initial !important;
-  padding: 0 !important;
 }
 </style>

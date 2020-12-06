@@ -17,6 +17,12 @@
           </v-col>
           <wcndata v-if="addwcn" ref="children"></wcndata>
         </v-row>
+        <hr />
+        <v-row v-if="showpo">
+          <v-col cols="12" sm="6" md="4">
+            <v-checkbox v-model="addpo" dense label="邀请配偶"></v-checkbox>
+          </v-col>
+        </v-row>
       </v-container>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -46,13 +52,22 @@ export default {
   data() {
     return {
       addwcn: true,
+      addpo: false,
+      showpo:false,
       isdialog: false,
+      yd_data: [],
     };
   },
   props: {
     dialog: {
       type: Boolean,
       default: false,
+    },
+    yd_gr: {
+      type: Array,
+      default: () => {
+        return [];
+      },
     },
   },
   components: {
@@ -61,51 +76,45 @@ export default {
   watch: {
     dialog(nval, oval) {
       this.isdialog = nval;
-      console.log(456, this.isdialog);
+    },
+    yd_gr(nval, oval) {
+      this.yd_data = nval;
     },
   },
   created() {
     this.isdialog = this.dialog;
-    console.log(123, this.isdialog);
+    this.yd_data = this.yd_gr;
+    //只有一个卖方
+    if(this.yd_data.length===4){
+        this.showpo=true
+    }
+    else{
+        this.showpo=false
+    }
   },
   methods: {
     cancel() {
       this.isdialog = false;
       this.$emit("cancel", this.isdialog);
     },
-    submit() {
-      //this.isdialog = false;
+    async submit() {
       if (this.addwcn) {
         if (this.$refs.children.saveData()) {
-          console.log(this.$refs.children.children);
-          this.isdialog = false;
-          this.$emit('shareType',0)
+          await this.$http
+            .post("/family/saveUnderAgeChildren", {
+              children: this.$refs.children.children,
+            })
+            .then((res) => {
+              this.isdialog = false;
+              this.$emit("cancel", this.isdialog);
+              this.$emit("shareType", this.addpo);
+            });
         }
       } else {
-          this.isdialog = false;
-          this.$emit('shareType',0)
+        this.isdialog = false;
+        this.$emit("cancel", this.isdialog);
+        this.$emit("shareType", this.addpo);
       }
-      //this.$emit('shareType',0)
-      // if(this.addwcn===false&&this.addpo===false&&this.visitpo===false){
-      //     //直接分享给共有人
-      //     this.$emit('shareType',0)
-      // }
-      // else if(this.addwcn&&this.addpo===false&&this.visitpo===false){
-      //     //添加未成年子女信息,无配偶,然后分享给共有人
-      //     this.$emit('shareType',1)
-      // }
-      // else if(this.addwcn===false&&this.addpo&&this.visitpo===false){
-      //     //配偶为权利人,不录入未成年子女信息
-      //     this.$emit('shareType',2)
-      // }
-      // else if(this.addwcn===false&&this.addpo===false&&this.visitpo){
-      //     //配偶不为权利人,不录入未成年子女信息,邀请配偶
-      //     this.$emit('shareType',3)
-      // }
-      // else if(this.addwcn&&this.addpo===false&&this.visitpo){
-      //     //配偶不为权利人,录入未成年子女信息,邀请配偶
-      //     this.$emit('shareType',4)
-      // }
     },
   },
 };

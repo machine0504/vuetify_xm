@@ -221,20 +221,30 @@ let jjjgItems = [
 
 let htcolItems_lygclf= [
     {name:'定金',id:'htcol#dj'},
+    {name:'定金大写',id:'htcol#djdx'},
     {name:'人才劵金额',id:'htcol#rcqje'},
+    {name:'人才劵金额大写',id:'htcol#rcqjedx'},
     {name:'付款类型',id:'htcol#fklx'},
     {name:'一次性付款日期',id:'htcol#ycxfkrq'},
     {name:'分期款支付时间1',id:'htcol#fqkzfsj1'},
     {name:'分期款支付金额1',id:'htcol#fqkzfje1'},
+    {name:'分期款支付金额1大写',id:'htcol#fqkzfje1dx'},
     {name:'分期款支付时间2',id:'htcol#fqkzfsj2'},
     {name:'分期款支付金额2',id:'htcol#fqkzfje2'},
+    {name:'分期款支付金额2大写',id:'htcol#fqkzfje2dx'},
     {name:'分期款支付时间3',id:'htcol#fqkzfsj3'},
     {name:'分期款支付金额3',id:'htcol#fqkzfje3'},
+    {name:'分期款支付金额3大写',id:'htcol#fqkzfje3dx'},
     {name:'分期款支付其他约定',id:'htcol#fqkzfqtyd'},
     {name:'贷款首付金额',id:'htcol#dksfje'},
+    {name:'贷款首付金额大写',id:'htcol#dksfjedx'},
+    {name:'贷款定金',id:'htcol#dkdj'},
     {name:'贷款总金额',id:'htcol#dkzje'},
+    {name:'贷款总金额大写',id:'htcol#dkzjedx'},
     {name:'银行贷款金额',id:'htcol#yhdkje'},
-    {name:'公积金贷款金额',id:'htcol#gjjdkje'},
+    {name:'银行贷款金额大写',id:'htcol#yhdkjedx'},
+    {name:'公积金贷款金额',id:'htcol#c'},
+    {name:'公积金贷款金额大写',id:'htcol#gjjdkjedx'},
     {name:'免监管支付日期',id:'htcol#mjgzfrq'},
     {name:'约定付款的其他方式',id:'htcol#ydfkqtfs'},
     {name:'甲方交付日期',id:'htcol#jfjfrq'},
@@ -444,7 +454,8 @@ let htcol_lygclf = [
 export const applyItems = (keyword) => {
     if (keyword) {
         if (keyword.indexOf('买卖') !== -1) {
-            if(keyword.indexOf('存量房') !== -1 && window.baseConfig.versionType.indexOf('连云港') !== -1){
+            if(keyword.indexOf('存量房') !== -1 && window.baseConfig.versionType.indexOf('连云港') !== -1
+                && syq[syq.length-1].name!="合同字段"){
                 syq.push(...htcol_lygclf,)
             }
             return syq
@@ -573,6 +584,7 @@ let translateBaseData = (data) => {
         htcolResult.fklx="2"
     }else if(htcolResult.fklx=="贷款方式付款"){
         htcolResult.fklx="3"
+        htcolResult.dkdj=htcolResult.dj
     }else if(htcolResult.fklx=="免资金托管一次性付款"){
         htcolResult.fklx="4"
     }else if(htcolResult.fklx=="其他方式"){
@@ -588,6 +600,33 @@ let translateBaseData = (data) => {
     }else if(htcolResult.zyjjfs=="依法向人民法院起诉"){
         htcolResult.zyjjfs="2"
     }
+    if(htcolResult.dj!=""){
+        htcolResult.djdx=digitUppercase(htcolResult.dj)
+    }
+    if(htcolResult.rcqje!=""){
+        htcolResult.rcqjedx=digitUppercase(htcolResult.rcqje)
+    }
+    if(htcolResult.fqkzfje1!=""){
+        htcolResult.fqkzfje1dx=digitUppercase(htcolResult.fqkzfje1)
+    }
+    if(htcolResult.fqkzfje2!=""){
+        htcolResult.fqkzfje2dx=digitUppercase(htcolResult.fqkzfje2)
+    }
+    if(htcolResult.fqkzfje3!=""){
+        htcolResult.fqkzfje3dx=digitUppercase(htcolResult.fqkzfje3)
+    }
+    if(htcolResult.dksfje!=""){
+        htcolResult.dksfjedx=digitUppercase(htcolResult.dksfje)
+    }
+    if(htcolResult.dkzje!=""){
+        htcolResult.dkzjedx=digitUppercase(htcolResult.dkzje)
+    }
+    if(htcolResult.yhdkje!=""){
+        htcolResult.yhdkjedx=digitUppercase(htcolResult.yhdkje)
+    }
+    if(htcolResult.yhdkje!=""){
+        htcolResult.yhdkjedx=digitUppercase(htcolResult.yhdkje)
+    }
 
     return {
         jdr: jdrResult,
@@ -602,6 +641,41 @@ let translateBaseData = (data) => {
         xsxx: xsxxResult,
         htcol:htcolResult,
     }
+}
+
+let digitUppercase=(n)=> {
+    if(!n){
+        return ''
+    }
+    let fraction = ['角', '分'];
+    let digit = [
+        '零', '壹', '贰', '叁', '肆',
+        '伍', '陆', '柒', '捌', '玖'
+    ];
+    let unit = [
+        ['元', '万', '亿'],
+        ['', '拾', '佰', '仟']
+    ];
+    let head = n < 0 ? '欠' : '';
+    n = Math.abs(n);
+    let s = '';
+    let i = 0;
+    for (; i < fraction.length; i++) {
+        s += (digit[Math.floor(n * 10 * Math.pow(10, i)) % 10] + fraction[i]).replace(/零./, '');
+    }
+    s = s || '整';
+    n = Math.floor(n);
+    for (i = 0; i < unit[0].length && n > 0; i++) {
+        var p = '';
+        for (var j = 0; j < unit[1].length && n > 0; j++) {
+            p = digit[n % 10] + unit[1][j] + p;
+            n = Math.floor(n / 10);
+        }
+        s = p.replace(/(零.)*零$/, '').replace(/^$/, '零') + unit[0][i] + s;
+    }
+    return head + s.replace(/(零.)*零元/, '元')
+        .replace(/(零.)+/g, '零')
+        .replace(/^整$/, '零元整');
 }
 
 

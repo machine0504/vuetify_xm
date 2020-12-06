@@ -36,9 +36,9 @@
 															<bit-select label="业务细类名称" v-model="modulesData.hd.ywxlxh" @change="ywxlChangeFn" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 														</v-col>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
-															</v-col>
+															</v-col> -->
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-input
 																	required
@@ -64,18 +64,14 @@
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow :label="ydStr + '开户行'" v-model="skfData.khyh"></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow :label="ydStr + '银行账号'" v-model="skfData.yhzh"></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
-																<!-- <bit-autocomplete auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete> -->
-																<!-- <bit-select auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-select> -->
+																<bit-input auto-grow label="监管银行" v-model="bzjgData.qc"></bit-input>
 															</v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
-																<!-- <bit-autocomplete auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete> -->
-																<!-- <bit-select auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-select> -->
+																<bit-input auto-grow label="监管银行开户行" v-model="bzjgData.khyh"></bit-input>
 															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh"></bit-input></v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管银行账号" v-model="bzjgData.yhzh"></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
+																<bit-input uppercase auto-grow label="监管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
 															</v-col>
 														</template>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('用益权') != -1">
@@ -90,9 +86,9 @@
 																	:rules="formRules.moneyRules"
 																></bit-input>
 															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
-															</v-col>
+															</v-col> -->
 														</template>
 														<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow date label="申请日期" v-model="modulesData.hd.cjsj"></bit-input></v-col>
@@ -150,7 +146,7 @@
 			<div class="pa-2" v-show="Step == 14">
 				<v-form ref="form14" lazy-validation>
 					<div class="modules-div">
-						<template>
+						<template v-if="window.baseConfig.versionType.indexOf('连云港')==-1">
 							<ems :data="modulesData.kdxx" :isYd="'是'"></ems>
 							<span :class="inputGroup('EMS', 14)"></span>
 						</template>
@@ -269,6 +265,7 @@ export default {
 	},
 	data() {
 		return {
+			window:window,
 			chaiQianAnZhi:false,
 			ifChangeDanyuan: true,
 			startPos: {

@@ -41,18 +41,6 @@
           </v-card-actions>
         </div>
       </v-card>
-      <!-- <v-btn
-        @click="saveData"
-        color="primary"
-        style="
-          width: 60%;
-          height: 40px;
-          margin: 30px 20%;
-          color: #fff;
-          font-size: 18px;
-        "
-        >保存</v-btn
-      > -->
     </v-form>
   </v-container>
 </template>
