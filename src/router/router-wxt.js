@@ -164,6 +164,14 @@ export default [ {
 			auth: true
 		}
 	}, {
+		path: '/detail_xf',
+		name: 'detail_xf',
+		component: ( ) => import( '@/pages/detail/detail_xf' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
 		path: '/detail_tlxx',
 		name: 'detail_tlxx',
 		component: ( ) => import( '@/pages/tlxx/detail_tlxx' ),

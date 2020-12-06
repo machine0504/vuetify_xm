@@ -1,7 +1,7 @@
 <!-- 上传资料 -->
 <template>
   <div>
-    <div class="bit-title">
+    <div class="bit-title" v-if="!notitle">
       <bit-title title="附件资料">
 				<template slot="btn" v-if="uploadAble">
 					<v-btn class="add-btn" depressed text color="primary" @click="getList" v-if="isgetList&&$bit.deviceType=='Mobile'">
@@ -58,7 +58,11 @@ export default {
       uploadAble:{
           type:[Boolean,String],
 					default:true
-      }
+      },
+			notitle:{
+				type:Boolean,
+				default:false
+			}
   },
   created() {
     //是否拉取电子证件照

@@ -126,6 +126,8 @@ export default {
 		value(nVal,oVal){
 			if(nVal!=''&&nVal){
 				this.selectVal = nVal+'';
+				this.$emit('input',this.selectVal);
+				this.$emit('change',this.selectVal);
 			}
 		},
 		items(nVal,oVal){
