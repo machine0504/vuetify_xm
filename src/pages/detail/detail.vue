@@ -301,7 +301,7 @@
 			</template>
 			
 			<!-- EMS -->
-			<template v-if="modulesData.kdxx.length > 0">
+			<template v-if="(modulesData.kdxx.length > 0)&&(window.baseConfig.versionType.indexOf('连云港')==-1)">
 				<ems
 					title="EMS"
 					:editAble="
@@ -454,6 +454,7 @@ export default {
 	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems ,homedeta},
 	data() {
 		return {
+			window:window,
 			formRules,
 			updateContractContent,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
