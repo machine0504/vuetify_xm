@@ -28,7 +28,7 @@
 												<bit-select disabled label="业务细类名称" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 											</v-col>
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-date
 														:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
 														required
@@ -38,7 +38,7 @@
 														v-model="modulesData.yd_ql.syq[0].htsxrq"
 														:rules="formRules.NOEmpty"
 													></bit-date>
-												</v-col>
+												</v-col> -->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="+modulesData.hd.ywxlxh!=18297">
 													<bit-input
 														:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
