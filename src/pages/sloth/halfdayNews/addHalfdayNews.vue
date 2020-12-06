@@ -155,7 +155,7 @@
     <v-container class="pa-0 mb-12 pb-4">
       <!-- <v-card class="lighten-0 pa-3"> -->
       <v-row>
-        <v-col class="py-0 d-flex justify-space-around" cols="12">
+        <v-col class="py-0 d-flex justify-space-around" cols="12" style="margin-top: 20px;">
           <v-btn
             v-if="getisfont == '修改'"
             width="25%"
@@ -252,9 +252,6 @@ export default {
 
     //点击修改数据回显
     if (this.getisfont == "修改") {
-      // await this.$api.getYwdy({ ywmcxh: this.itemData.ywmcxh }).then((res) => {
-      //   console.log(res);
-      // });
       this.backywbh = this.itemData.ywbh;
       this.backcjrmc = this.itemData.cjrmc;
       this.backcjsj = this.itemData.cjsj;
@@ -346,6 +343,7 @@ export default {
             ywbh: this.backywbh, // * 业务编号
             yijian: "同意", // * 意见内容。
           }).then(() => {
+            this.$message.success("提交成功");
             this.$router.replace("empty");
           });
         }, 200);
@@ -394,7 +392,7 @@ export default {
             this.backzglx = res.zglx;
             this.backcjsj = res.cjsj;
           });
-          this.$message.error("保存成功");
+          this.$message.success("保存成功");
         }
       });
     },
@@ -411,10 +409,13 @@ export default {
         szqx: this.obj.qxmc,
       });
       console.log(this.obj);
-      await updataBTBApi({
+      this.oldItems.forEach((item) => {
+        if (this.selectzg == item.hdmc) {
+          this.ywmcxh = item.ywdyxh;
+       updataBTBApi({
         xh: this.itemData.xh,
         ywbh: this.itemData.ywbh,
-        ywmcxh: this.itemData.ywmcxh,
+        ywmcxh: this.ywmcxh,
         llywmc: this.itemData.llywmc,
         sjywmc: this.itemData.sjywmc,
         shm: this.obj.shm,
@@ -424,7 +425,10 @@ export default {
         zg: this.obj.gznr,
         grxh: this.itemData.grxh,
       }).then(() => {
+        this.$message.success("修改成功");
         this.$router.replace("empty");
+      });
+        }
       });
     },
   },
