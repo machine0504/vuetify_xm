@@ -995,7 +995,6 @@ export default {
 		async ywxlChangeFn(e){
 			if (!this.isLoad) {
 				if(this.ywbh){
-
 					//业务细类选择的是拆迁安置时筛选合同========
 					this.chaiQianAnZhi = false;
 					for(let i = 0; this.ywdy.ywxl.length > i; i++){
@@ -1098,7 +1097,7 @@ export default {
 					});
 				} else {
 					await this.$loading.hide();
-					this.$confirm('请在手机上完成人脸识别!')
+					this.$confirm('请在手机上完成人脸识别!',[{text:'知道了'}])
 				}
 			} else {
 				if (callback) {

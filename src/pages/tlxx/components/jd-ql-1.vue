@@ -497,7 +497,7 @@ export default {
 			this.yyq=false
 		}
 		if(JSON.stringify(this.config)=='{}'){
-			this.$confirm('config错误!');
+			this.$confirm('config错误!',[{text:'知道了'}]);
 			return false;
 		}
 		this.qlData = this.data;
