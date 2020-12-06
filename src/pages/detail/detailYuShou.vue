@@ -11,9 +11,19 @@
 								<v-row class="pa-0 ma-0">
 									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select v-model="selectYwxl" label="业务细类" disabled :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select></v-col> -->
-
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" :placeholder="'保存业务后获取'" v-model="ywbh"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled auto-grow label="业务大类名称" v-model="ywdy.ywdy.sjywmc"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-select
+											label="业务细类名称"
+											v-model="modulesData.hd.ywxlxh"
+											:items="ywdy.ywxl"
+											itemText="hdmc"
+											itemValue="ywdyxh"
+										></bit-select>
+									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="预售资金监管银行" :disabled="!canEdit" v-model="businessinfo.yszjjgyh"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="预售资金监管账号" :disabled="!canEdit" v-model="businessinfo.yszjjgjgzh"></bit-input></v-col>
 								</v-row>
@@ -310,6 +320,7 @@
 import Vue from 'vue';
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
+import {nameExit} from '@/pages/apply/name';
 export default {
 	components: { upLoad },
 	data() {
@@ -465,6 +476,7 @@ export default {
 			await this.$loading.show();
 			await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
 					this.ywdy = res;
+					this.ywdy.ywdy.sjywmc=nameExit(this.ywdy.ywdy.sjywmc)
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.ywdy);
 					}
