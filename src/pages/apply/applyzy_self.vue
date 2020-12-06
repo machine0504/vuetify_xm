@@ -278,7 +278,7 @@ import Vue from 'vue';
 //VueTouch鼠標滑動
 import VueTouch from 'vue-touch';
 Vue.use(VueTouch, { name: 'v-touch' });
-
+import {nameExit} from './name';
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
 import ydGr from '@/components/modules/yd-gr.vue';
@@ -706,6 +706,7 @@ export default {
 				.getYwdy({ ywmcxh: this.ywxh })
 				.then(async res => {
 					this.ywdy = res;
+					this.ywdy.ywdy.hdmc=nameExit(this.ywdy.ywdy.hdmc)
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
@@ -1216,7 +1217,7 @@ export default {
                         await this.saveFn(async () => {
                             await this.ywConfirm(
                                 async () => {
-                                    if(this.modulesData.yd_gr.length===4){
+                                    if(yd_gr_arr.length == 1){
                                        //卖方一个人不添加配偶
                                         if(!data){
                                             await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
