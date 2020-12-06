@@ -301,6 +301,7 @@ import ghd from '@/components/modules/ghd.vue';
 import homedeta from '@/components/modules/homedetail.vue';
 import selecthome from '@/components/modules/selecthome.vue';
 import ems from '@/components/modules/ems.vue';
+import {nameExit} from '@/pages/apply/name';
 export default {
 	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems ,homedeta,selecthome },
 	data() {
@@ -545,6 +546,7 @@ export default {
 				.queryDetailData({ ywbh: this.ywbh })
 				.then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
+					this.modulesData.hd.sjywmc=nameExit(this.modulesData.hd.sjywmc)
 					//初始赋值
 					this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0] ? this.modulesData.jd_ql.syq[0] : {};
 					this.qlDefaultData.jd.dyq = this.modulesData.jd_ql.dyq[0] ? this.modulesData.jd_ql.dyq[0] : {};

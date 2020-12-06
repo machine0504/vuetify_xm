@@ -84,7 +84,7 @@
 								</v-col>
 								<v-col v-if="isLYG.indexOf('连云港')!=-1&&config.hdczqllb.indexOf('所有权')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<template v-if="config.hdwzh=='首活动'&&editAble">
-										<bit-input required auto-grow label="家庭住房套次" v-model="gr.jtzfts" :rules="formRules.NOEmpty"></bit-input>
+										<bit-select required auto-grow label="家庭住房套次" :rules="formRules.NOEmpty" v-model="gr.jtzfts" :items="[{dickey:1,dicvalue:'一套'},{dickey:2,dicvalue:'两套'},{dickey:3,dicvalue:'三套及其以上'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</template>
 									<template v-else>
 										<bit-input required disabled auto-grow label="家庭住房套次" v-model="gr.jtzfts"></bit-input>
