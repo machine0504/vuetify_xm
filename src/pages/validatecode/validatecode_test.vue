@@ -220,9 +220,13 @@
 			</template>
             <!-- 家庭详情 -->
             <template>
-                <homedeta></homedeta>
+                <homedeta ref="home"></homedeta>
             </template>
 
+            <!-- 加入家庭 -->
+            <template>
+                <selecthome :dataYd="modulesData.yd_gr" @updatePage="refresh" :dataJd="modulesData.jd_gr" :autofill="$route.query.autofill"></selecthome>
+            </template>
 			<!-- 按钮 -->
 			<template v-if="ywdy.hddy.xtmc == '一体化' && ywdy.hddy.hdwzh == '首活动'">
 				<div class="modules-div">
@@ -277,10 +281,10 @@ import jdQl from '@/components/modules/jd-ql.vue';
 // import ghm from "@/components/modules/ghm.vue";
 import ghd from '@/components/modules/ghd.vue';
 import homedeta from '@/components/modules/homedetail.vue';
-
+import selecthome from '@/components/modules/selecthome.vue';
 import ems from '@/components/modules/ems.vue';
 export default {
-	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems ,homedeta},
+	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems ,homedeta,selecthome},
 	data() {
 		return {
 			formRules,
@@ -328,7 +332,7 @@ export default {
 			jdStr: '',
 			ydStr: '',
 			bzjgData: {},
-			skfData: {}
+            skfData: {},
 		};
 	},
 	async activated() {
@@ -351,6 +355,11 @@ export default {
 		next();
 	},
 	methods: {
+        //刷新当前页面
+        refresh(){
+            //调用子组件方法
+            this.$refs.home.getFamily()
+        },
 		//初始化
 		async init() {
 			await this.$loading.show();
