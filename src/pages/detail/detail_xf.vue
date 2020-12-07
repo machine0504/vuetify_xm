@@ -147,7 +147,7 @@
 <script>
 import hd2 from '@/components/modules/hd2.vue';
 import jdGr2 from '@/components/modules/jd-gr2.vue';
-import jdQl2 from '@/components/modules/jd-ql.vue';
+import jdQl2 from '@/components/modules/jd-ql2.vue';
 import jdF2 from '@/components/modules/jd-f.vue';
 import ydF2 from '@/components/modules/yd-f.vue';
 import ydGr2 from '@/components/modules/yd-gr.vue';

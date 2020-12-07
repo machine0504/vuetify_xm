@@ -2,7 +2,7 @@
 	<!-- 将登人 -->
 	<div class="modules-div">
 		<v-form ref="form_jd_gr2" lazy-validation>
-			<div class="bit-title">
+			<div class="bit-title" v-if="!notitle">
 				<bit-title :title="title">
 					<template slot="btn">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
@@ -15,7 +15,7 @@
 			<template v-if="data.jd_gr.length > 0">
 				<div class="modules-content" v-for="(gr, index) in data.jd_gr" :key="'index_jd_gr' + index">
 					<v-card outlined v-if="gr.qllb == ywdy.hddy.hdczqllb">
-						<div class="del-btn-div">
+						<div class="del-btn-div"  v-if="!notitle">
 							<v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 						</div>
 						<v-card-text class="pa-1 pb-3 pt-1">
