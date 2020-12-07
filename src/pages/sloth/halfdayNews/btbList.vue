@@ -56,7 +56,7 @@
           >
             修改
           </v-btn>
-          <!-- 提交 -->
+          <!-- 提交
           <v-btn
             v-if="item.dqzt.indexOf('填写')!=-1"
             x-small
@@ -70,7 +70,7 @@
             "
           >
             {{ item.hdxh == 18309 || item.hdxh == 18312 ? "已提交" : "提交" }}
-          </v-btn>
+          </v-btn> -->
           <v-btn
             v-if="item.dqzt.indexOf('填写')!=-1"
             :color="
@@ -283,16 +283,16 @@ export default {
     disagreedeleteData(){
       this.$router.replace('empty');
     },
-    //提交数据
-    async upDateNews(item) {
-      await submitDateApi({
-        hdxh: item.hdxh, // * 业务序号（对应流程步骤的序号）
-        ywbh: item.ywbh, // * 业务编号
-        yijian: "同意", // * 意见内容。
-      }).then(() => {
-        this.$router.replace('empty');
-      });
-    },
+    // //提交数据
+    // async upDateNews(item) {
+    //   await submitDateApi({
+    //     hdxh: item.hdxh, // * 业务序号（对应流程步骤的序号）
+    //     ywbh: item.ywbh, // * 业务编号
+    //     yijian: "同意", // * 意见内容。
+    //   }).then(() => {
+    //     this.$router.replace('empty');
+    //   });
+    // },
     cancelBtn() {
       this.close();
       this.$loading.show();

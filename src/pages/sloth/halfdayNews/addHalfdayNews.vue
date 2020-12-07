@@ -161,8 +161,8 @@
             width="25%"
             color="blue darken-1"
             dark
-            @click="updatatoFather()"
-            >确认修改</v-btn
+            @click="upDateNews()"
+            >提交</v-btn
           >
 
           <v-btn
@@ -177,8 +177,8 @@
             width="25%"
             color="blue darken-1"
             dark
-            @click="getisfont != '修改' ? mergeAdd() : cancelBtn()"
-            >{{ getisfont != "修改" ? "保存" : "取消" }}</v-btn
+            @click="getisfont != '修改' ? mergeAdd() : updatatoFather()"
+            >保存</v-btn
           >
         </v-col>
       </v-row>
@@ -425,10 +425,20 @@ export default {
         zg: this.obj.gznr,
         grxh: this.itemData.grxh,
       }).then(() => {
-        this.$message.success("修改成功");
-        this.$router.replace("empty");
+        this.$message.success("保存成功");
+        // this.$router.replace("empty");
       });
         }
+      });
+    },
+    //提交数据
+    async upDateNews() {
+      await submitDateApi({
+        hdxh: this.itemData.hdxh, // * 业务序号（对应流程步骤的序号）
+        ywbh: this.itemData.ywbh, // * 业务编号
+        yijian: "同意", // * 意见内容。
+      }).then(() => {
+        this.$router.replace('empty');
       });
     },
   },

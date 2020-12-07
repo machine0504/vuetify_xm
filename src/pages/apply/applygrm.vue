@@ -14,7 +14,7 @@
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务大类名称" v-model="ywdy.ywdy.hdmc"></bit-input>
+												<bit-input disabled auto-grow label="业务大类名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select
@@ -137,6 +137,7 @@ export default {
 	components: {ydGr,jdGr,ydF,jdF,ydQl,upLoad },
 	data() {
 		return {
+			nameExit,
 			formRules,
 			hdjdydm:null,
 			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -216,7 +217,6 @@ export default {
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback){
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
-				this.ywdy = res;
 				this.ywdy = res;
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
