@@ -103,6 +103,9 @@ export default {
 				if(typeof val[this.itemValue] == 'number'){
 					val[this.itemValue] = val[this.itemValue]+'';
 				}
+				if(typeof val[this.itemKey] == 'number'){
+					val[this.itemKey] = val[this.itemKey]+'';
+				}
 			})
 			
 			//默认选中第一
@@ -125,10 +128,8 @@ export default {
 	},
 	watch:{
 		value(nVal,oVal){
-			if(nVal!=this.selectVal){
+			if(nVal!=''&&nVal){
 				this.selectVal = nVal+'';
-				this.$emit('input',this.selectVal);
-				this.$emit('change',this.selectVal);
 			}
 		},
 		items(nVal,oVal){
@@ -154,6 +155,8 @@ export default {
 	methods: {
 		//changeFn
 		changeFn(e){
+			console.log(8884456,e)
+			this.selectVal= e;
 			this.$emit('input',this.selectVal);
 			this.$emit('change',this.selectVal);
 		},
