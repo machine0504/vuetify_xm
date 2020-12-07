@@ -514,7 +514,7 @@ export default {
 		async getHouseDetail(callback) {
 			for (var index = 0; index < this.paramData.houseArr.length; index++) {
 				let val = this.paramData.houseArr[index];
-				let data = {...val,...this.paramData,ywxh: this.ywxh};
+				let data = {...this.paramData,ywxh: this.ywxh,hdjdydm:val.hdjdydm?val.hdjdydm:''};
 				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesData(res);
 						indexModulesData.ywxh = this.ywxh;
