@@ -521,6 +521,20 @@ const pluginsInit = ( ) => {
 };
 pluginsInit( );
 
+//返回今天
+const returnTodayFn = ()=>{
+	let nowDate = new Date();
+	let nowYear = nowDate.getFullYear();
+	let nowMonth = nowDate.getMonth() + 1;
+	let nowDay = nowDate.getDate();
+	return {
+		year:nowYear,
+		month:nowMonth,
+		day:nowDay,
+		dateStr:`${nowYear}-${nowMonth>9?nowMonth:('0'+nowMonth)}-${nowDay>9?nowDay:('0'+nowDay)}`
+	}
+}
+
 //是否是首次抵押
 //所有权人与抵押完全匹配 为首次 否则为二次抵押
 const isSCDYFn = ( modulesData ) => {
@@ -1104,6 +1118,7 @@ export default {
 	returnModulesConfigFn,
 	retrunGRLBFn,
 	pluginsInit,
+	returnTodayFn,
 	isSCDYFn,
 	isJDFn,
 	isYDFn,
