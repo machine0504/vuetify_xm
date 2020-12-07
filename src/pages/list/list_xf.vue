@@ -260,7 +260,7 @@ export default {
 			];
 			//判断能否做业务
 			if (item.infoComplete && item.infoComplete == true){
-				this.$bit.router.push('/applyzy_xf', { ywxh: this.ywxh, ...this.searchData,...item, houseArr: [item] }, true);
+				this.$bit.router.push('/applyzy_xf', { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
 			}else{
 				await this.$confirm(`${item.infoCompleteTips}`, [{ text: '知道了' }]);
 			}

@@ -285,8 +285,11 @@ export default {
 	},
 	created() {},
 	watch: {
-		'data.yd_ql.syq'(nVal,oVal){
-			console.log(1,nVal)
+		data:{
+			deep: true,
+			handler(nVal, oVal){
+				console.log(1,nVal)
+			}
 		}
 	},
 	mounted() {
