@@ -171,7 +171,7 @@ export default {
 					this.searchData.zjhm = this.grInfo.zjhm;
 					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 				}else{
-					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+					this.searchData.dwqch = this.grInfo.dwinfo.dwqch;
 					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
 					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 				}
