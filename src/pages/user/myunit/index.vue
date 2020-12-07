@@ -68,6 +68,7 @@
           color="blue darken-1"
           dark
           @click="visitMember"
+          v-if="memberShow && hdzt === '已审核'"
           >邀请成员</v-btn
         >
       </v-card-actions>
