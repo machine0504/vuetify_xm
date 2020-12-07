@@ -14,7 +14,7 @@
 
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="业务大类名称" v-model="ywdy.ywdy.sjywmc"></bit-input>
+										<bit-input disabled auto-grow label="业务大类名称" :value="nameExit(ywdy.ywdy.sjywmc)"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
@@ -263,6 +263,7 @@ export default {
 			// chooseH:{},
 			// dialogh: false,
 			// valid_h: true,
+			nameExit,
 			dialog: false,
 			valid_piliang: true,
 			zh1Ix:null,
@@ -411,7 +412,6 @@ export default {
 			await this.$loading.show();
 			await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
 					this.ywdy = res;
-					this.ywdy.ywdy.sjywmc=nameExit(this.ywdy.ywdy.sjywmc)
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.ywdy);
 					}
