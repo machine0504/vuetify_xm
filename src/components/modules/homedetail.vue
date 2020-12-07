@@ -1,7 +1,7 @@
 <template>
   <div class="modules-div">
     <div class="bit-title">
-      <bit-title title="家庭列表"></bit-title>
+      <bit-title title="家庭成员"></bit-title>
     </div>
     <template>
       <div class="modules-content">
@@ -85,7 +85,7 @@
             style="font-size: 20px"
             @click="submit"
           >
-            提交
+            确认
           </v-btn>
         </v-card-actions>
       </v-card>
