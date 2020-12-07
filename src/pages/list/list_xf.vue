@@ -260,7 +260,7 @@ export default {
 			];
 			//判断能否做业务
 			if (item.infoComplete && item.infoComplete == true){
-				this.$bit.router.push('/applyzy_xf', { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
+				this.$bit.router.push('/applyzy_xf', { ywxh: this.ywxh, ...this.searchData,...item, houseArr: [item] }, true);
 			}else{
 				await this.$confirm(`${item.infoCompleteTips}`, [{ text: '知道了' }]);
 			}
@@ -323,7 +323,7 @@ export default {
 					yzData.ywxh = this.ywxh;
 					yzData.fwxx = [...this.selected];
 					await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
-						this.$bit.router.push('/applyzy_xf', { ywxh: this.ywxh, ...this.searchData, houseArr: this.selected }, true);
+						this.$bit.router.push('/applyzy_xf', { ywxh: this.ywxh, ...this.searchData,...this.selected[0], houseArr: this.selected }, true);
 					});
 				} else {
 					await this.$confirm(`${tipTxt}`, [{ text: '知道了' }]);
