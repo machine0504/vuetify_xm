@@ -1239,12 +1239,12 @@ export default {
         //查询模版配置信息
         if (this.templateId) {
             let resp = null
-			if(this.$route.query.type === 'zx' ){
-				resp = await queryWdkeyandvalueByWdbmOnYwZx(this.templateId)
-				resp = resp instanceof Array ? resp[0] :resp
-			}else {
-				resp = await queryWdkeyandvalueByWdbm(this.templateId)
-			}
+            if(this.$route.query.type === 'zx' ){
+              resp = await queryWdkeyandvalueByWdbmOnYwZx(this.templateId)
+              resp = resp instanceof Array ? resp[0] :resp
+            }else {
+              resp = await queryWdkeyandvalueByWdbm(this.templateId)
+            }
 			
             console.log('resp', resp)
 
@@ -1296,6 +1296,9 @@ export default {
                 let idNumbers = htIds.map((id) => +(id.replace('ht-input-', '')))
                 this.inputId = Math.max(...idNumbers) + 1
             }
+            if(resp.xh>0&&this.inputId==0){
+              this.inputId=resp.xh
+            }
             this.inputCfgInfo = {}
             // 根据已有的合同id 删除多余配置信息
             for (let htId of htIds) {
@@ -1316,6 +1319,10 @@ export default {
                 let idNumbers = checkboxIds.map((id) => +(id.replace('ht-checkbox-', '')))
                 this.checkboxId = Math.max(...idNumbers) + 1
             }
+            if(resp.xh>0&&this.checkboxId==0){
+              this.checkboxId=resp.xh
+            }
+
             this.checkboxCfgInfo = {}
             // 根据已有的合同id 删除多余配置信息
             for (let checkboxId of checkboxIds) {
@@ -1334,6 +1341,9 @@ export default {
             if (switchIds && switchIds.length) {
                 let idNumbers = switchIds.map((id) => +(id.replace('ht-switch-', '')))
                 this.switchId = Math.max(...idNumbers) + 1
+            }
+            if(resp.xh>0&&this.switchId==0){
+              this.switchId=resp.xh
             }
             this.switchCfgInfo = {}
             // 根据已有的合同id 删除多余配置信息
