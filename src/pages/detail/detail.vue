@@ -22,7 +22,7 @@
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="modulesData.hd.ywbh"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务大类名称" v-model="modulesData.hd.sjywmc"></bit-input>
+												<bit-input disabled auto-grow label="业务大类名称" :value="nameExit(modulesData.hd.sjywmc)"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select disabled label="业务细类名称" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
@@ -444,6 +444,7 @@ export default {
 	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems ,homedeta},
 	data() {
 		return {
+			nameExit,
 			window:window,
 			formRules,
 			updateContractContent,
@@ -732,7 +733,6 @@ export default {
 				.queryDetailData({ ywbh: this.ywbh })
 				.then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
-					this.modulesData.hd.sjywmc=nameExit(this.modulesData.hd.sjywmc)
 					//初始赋值
 
 					this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0] ? this.modulesData.jd_ql.syq[0] : {};
@@ -1769,50 +1769,55 @@ export default {
 			//提交审核
 			if (canSave1 && canSave2) {
 				if ((this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意') || validate) {
-					await this.$api
-						.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' })
-						.then(async res => {
-							//根据ywdy.hddy.hdjgx=='串案'来判断是否还有下一手
-							if (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案') {
-								await this.getXSYWBH(async () => {
-									if (this.xsywbhData) {
-										await this.$loading.hide();
-										await this.$confirm(`提交成功！请${this.jdStr}继续完成抵押业务`, [
-											{
-												text: '知道了',
-												onPress: async () => {
-													await this.$bit.router.replace('/detail', { ywbh: this.ywbh, ywxh: this.ywxh });
-													this.refreshCurrentPageFn();
-												}
-											}
-										]);
-									} else {
-										await this.$loading.hide();
-										await this.$confirm('提交成功!', [
-											{
-												text: '知道了',
-												onPress: async () => {
-													await this.$bit.router.replace('/list_lsjl');
-												}
-											}
-										]);
-									}
-								});
-							} else {
-								await this.$loading.hide();
-								await this.$confirm('提交成功!', [
-									{
-										text: '知道了',
-										onPress: async () => {
-											await this.$bit.router.replace('/list_lsjl');
-										}
-									}
-								]);
-							}
+					if(this.modulesData.jd_ql.syq.length>0&&this.ywdy.hddy.hdczqllb=='所有权'){
+						this.modulesData.jd_ql.syq.forEach(val=>{
+							val.htsxrq = val.htsxrq?val.htsxrq:this.$bit.returnTodayFn().dateStr;
 						})
-						.catch(async err => {
-							await this.$loading.hide();
-						});
+					}
+					await this.saveFn(async()=>{
+						await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res => {
+								//根据ywdy.hddy.hdjgx=='串案'来判断是否还有下一手
+								if (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案') {
+									await this.getXSYWBH(async () => {
+										if (this.xsywbhData) {
+											await this.$loading.hide();
+											await this.$confirm(`提交成功！请${this.jdStr}继续完成抵押业务`, [
+												{
+													text: '知道了',
+													onPress: async () => {
+														await this.$bit.router.replace('/detail', { ywbh: this.ywbh, ywxh: this.ywxh });
+														this.refreshCurrentPageFn();
+													}
+												}
+											]);
+										} else {
+											await this.$loading.hide();
+											await this.$confirm('提交成功!', [
+												{
+													text: '知道了',
+													onPress: async () => {
+														await this.$bit.router.replace('/list_lsjl');
+													}
+												}
+											]);
+										}
+									});
+								} else {
+									await this.$loading.hide();
+									await this.$confirm('提交成功!', [
+										{
+											text: '知道了',
+											onPress: async () => {
+												await this.$bit.router.replace('/list_lsjl');
+											}
+										}
+									]);
+								}
+							})
+							.catch(async err => {
+								await this.$loading.hide();
+							});
+					})
 				} else {
 					await this.$loading.hide();
 					await this.$confirm(`权利人未全部确认!`, [{ text: '知道了' }]);

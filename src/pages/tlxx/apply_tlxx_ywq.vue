@@ -12,10 +12,20 @@
 								<v-card outlined>
 									<v-card-text class="pa-2 pb-3">
 										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" @change="ywxlChangeFn" :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select>
-											</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input disabled auto-grow label="业务大类名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-select
+															label="业务细类名称"
+															v-model="modulesData.hd.ywxlxh"
+															@change="ywxlChangeFn"
+															:items="ywdy.ywxl"
+															itemText="hdmc"
+															itemValue="ywdyxh"
+														></bit-select>
+													</v-col>
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input required uppercase auto-grow label="成交价格" v-model="modulesData.jd_ql.syq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
@@ -260,11 +270,13 @@ import ems from './components/ems.vue';
 // import gh from "./components/gh.vue";
 import axios from 'axios';
 import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil';
+import {nameExit} from '@/pages/apply/name';
 export default {
 	name: 'apply_tlxx_ywq',
 	components: { ydGr, jdGr, ydF, jdF, ydQl, jdQl, upLoad, ems, tlxxDevice },
 	data() {
 		return {
+			nameExit,
 			window:window,
 			confirmDialog: false,
 			//签字版信息

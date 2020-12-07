@@ -472,6 +472,11 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 .bit-tabs.v-tabs .v-slide-group__prev,.bit-tabs.v-tabs .v-slide-group__next{
 	display: none !important;
 }
+.bit-tabs.v-tabs .v-slide-group__wrapper{
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0 10px;
+}
 .bit-tabs.v-tabs .v-tab{
 	box-sizing: border-box;
 	font-size: 15px;
@@ -479,13 +484,18 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	color: #666 !important;
 	min-width: initial;
 	height: 38px;
+	padding: 0 12px;
 }
 .bit-tabs.v-tabs .v-tab.v-tab--active{
 	color: #f6844a !important;
+	background: #fee6d7;
 }
 .bit-tabs.v-tabs .v-tabs-bar .v-tabs-slider-wrapper{
 	height: 3px !important;
 	bottom: 5px;
+}
+.bit-tabs.v-tabs .v-tabs-bar .v-slide-group__content{
+	flex: initial;
 }
 .bit-tabs.v-tabs .v-tabs-bar .v-tabs-slider-wrapper .v-tabs-slider{
 	background: #f6844a !important;
@@ -504,7 +514,9 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	overflow: hidden;
 	overflow-y: scroll;
 }
-
+.bit-tabs.v-tabs .v-tabs-items .v-window__container .v-window-item{
+	padding: 4px 9px;
+}
 /* APP升级 */
 .bit-app-update-progress-linear .v-progress-linear__determinate{
 	position: relative;
