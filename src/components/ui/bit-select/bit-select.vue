@@ -125,7 +125,7 @@ export default {
 	},
 	watch:{
 		value(nVal,oVal){
-			if(nVal!=''&&nVal){
+			if(nVal!=this.selectVal){
 				this.selectVal = nVal+'';
 				this.$emit('input',this.selectVal);
 				this.$emit('change',this.selectVal);

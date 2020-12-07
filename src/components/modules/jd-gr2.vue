@@ -95,15 +95,14 @@
 									</v-col>
 								</template>
 								<!-- 经办人 -->
-								<!-- <template v-if="gr.grlb.indexOf('代理')!=-1"> -->
-								<template>
+								<template v-if="gr.grlb.indexOf('代理')!=-1">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
 										<bit-select 
 											required 
 											auto-grow 
 											label="角色" 
 											v-model="gr.grlb" 
-											:items="grlbOpts" 
+											:items="dllbOpts" 
 											itemValue="dicKey" 
 											itemText="dicValue"
 										></bit-select>
@@ -193,7 +192,8 @@ export default {
 		return {
 			formRules,
 			versionType:window.baseConfig.versionType,
-			grlbOpts:[]
+			grlbOpts:[],
+			dllbOpts:[]
 		};
 	},
 	async created() {
@@ -213,7 +213,8 @@ export default {
 			data.qllb=data.hdczqllb;
 			data.sfyd = '将登';
 			await this.$api.getGrlbDic(data).then(res => {
-				this.grlbOpts = res;
+				this.grlbOpts = res.filter((val)=>{return val.dicValue.indexOf('代理')==-1});
+				this.dllbOpts = res.filter((val)=>{return val.dicValue.indexOf('代理')!=-1});
 			});
 		},
 	}
