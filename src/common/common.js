@@ -820,7 +820,7 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 const addDLRFn = (modulesData,hddy,type)=>{
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	if(type=='yd'||type=='YD'||type=='yD'||type=='Yd'||type=='已登'){
-		if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+		if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||(grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1&&isYDFn(modulesData,hddy)=='是')){	
 			//判断当前登录人是否已经是已登代理人
 			let isYdDlr = false;
 			modulesData.yd_gr.forEach(val => {
@@ -828,7 +828,7 @@ const addDLRFn = (modulesData,hddy,type)=>{
 					isYdDlr = true;
 				}
 			});
-			if(!isYdDlr&&isYDFn(modulesData,hddy)=='否'){
+			if(!isYdDlr){
 				modulesData.yd_gr.unshift({
 					qllb: hddy.hdczqllb,
 					grlb: retrunGRLBFn(hddy).yd+'受托代理',
@@ -849,15 +849,15 @@ const addDLRFn = (modulesData,hddy,type)=>{
 		}
 	}
 	if(type=='jd'||type=='JD'||type=='jD'||type=='Jd'||type=='将登'){
-		if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+		if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||(grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1&&isJDFn(modulesData,hddy)=='是')){
 			//判断当前登录人是否已经是已登代理人
 			let isJdDlr = false;
-			modulesData.yd_gr.forEach(val => {
+			modulesData.jd_gr.forEach(val => {
 				if (val.grlb.indexOf('代理') != -1 && val.grqch == grInfo.grqch && val.zjhm == grInfo.zjhm) {
 					isJdDlr = true;
 				}
 			});
-			if(!isJdDlr&&isJDFn(modulesData,hddy)=='否'){
+			if(!isJdDlr){
 				modulesData.jd_gr.unshift({
 					qllb: hddy.hdczqllb,
 					grlb: retrunGRLBFn(hddy).jd+'受托代理',

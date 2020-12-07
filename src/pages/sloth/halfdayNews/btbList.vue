@@ -147,12 +147,6 @@ export default {
       { text: "创建人", class: "bit-table-header", align: "start", sortable: false, value: "cjrmc" },
       { text: "创建时间",class: "bit-table-header", align: "start", sortable: false, value: "cjsj" },
       {
-        text: "说明",
-        align: "center",
-        class: "bit-table-header",
-        value: "shm",
-      },
-      {
         text: "操作",
         align: "center",
         class: "bit-table-header",
