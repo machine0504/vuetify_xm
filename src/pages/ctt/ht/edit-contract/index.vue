@@ -150,6 +150,7 @@ import {
     defaultSwitchConfig
 } from '@/pages/ctt/ht/edit-template/cfg'
 import {
+    inputCfgInfoList,
     defaultInputConfig,
     pagePrint
 } from '@/pages/ctt/ht/edit-template/cfg'
@@ -249,6 +250,7 @@ export default {
          * @param event
          */
         inputClickEventHandler(event) {
+
             if (!this.isEditable) {
                 return
             }
@@ -257,6 +259,10 @@ export default {
                 inputId = event.target['id']
             }
             let inputConfig = this.inputCfgInfo[inputId]
+            if (!inputConfig) {
+              inputConfig = inputCfgInfoList[inputId]
+              this.inputCfgInfo[inputId] = inputConfig
+            }
             if (!inputConfig) {
                 inputConfig = this.getDefaultInputConfigObj(inputId)
                 this.inputCfgInfo[inputId] = inputConfig
@@ -888,6 +894,7 @@ export default {
                         editContentHtml = keyValueObj.value
                     } else if (keyValueObj.keylb === WD_KEY_LB_INPUT) {
                         editInputCfg[keyValueObj.keybm] = keyValue2InputConfig(keyValueObj)
+                        inputCfgInfoList[keyValueObj.keybm]=keyValue2InputConfig(keyValueObj)
                     } else if (keyValueObj.keylb === WD_KEY_LB_CHECKBOX) {
                         editCheckboxCfg[keyValueObj.keybm] = keyValue2CheckboxConfig(keyValueObj)
                     } else if (keyValueObj.keylb === WD_KEY_LB_SWITCH) {
@@ -900,6 +907,8 @@ export default {
                 this.checkboxCfgInfo = editCheckboxCfg
                 this.switchCfgInfo = editSwitchCfg
                 this.getEditDom().innerHTML = editContentHtml
+
+
 
                 await this.initHtContentInputText(editContentHtml, this.ywInfo,false,true)
                 //缓存一份原始的html,保存时使用
