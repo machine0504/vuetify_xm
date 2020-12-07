@@ -133,6 +133,7 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(callback){
+			this.listData = [];
 			let getData = {
 				rows: this.pageData.pageSize,
 				page: this.pageData.currPageNo,
@@ -207,7 +208,7 @@ export default {
 						await this.$loading.show();
 						await this.$api.ywCancel({ ywbh: item.ywbh, ywmcxh: item.ywmcxh }).then(async res => {
 							await this.$loading.hide();
-							await this.init();
+							await this.getListDataFn();
 						});
 					}
 				}
@@ -227,7 +228,7 @@ export default {
 								{
 									text: '知道了',
 									onPress: async () => {
-										await this.init();
+										await this.getListDataFn();
 									}
 								}
 							]);

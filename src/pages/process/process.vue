@@ -23,6 +23,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select
+													disabled
 													label="业务细类名称"
 													v-model="hdbh"
 													:items="ywdy.ywxl"
