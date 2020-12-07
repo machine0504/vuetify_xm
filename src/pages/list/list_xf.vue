@@ -167,7 +167,7 @@ export default {
 				this.headerFn();
 				//搜索条件赋值登录人 目前没有中介
 				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-					this.searchData.dwqch = this.grInfo.dwinfo.dwqch;
+					this.searchData.dwqch = '';
 					this.searchData.grqch = this.grInfo.grqch;
 					this.searchData.zjhm = this.grInfo.zjhm;
 					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
