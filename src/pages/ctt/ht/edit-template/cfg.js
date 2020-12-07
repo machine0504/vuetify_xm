@@ -408,3 +408,6 @@ export const fontSizeItems = [
     {text: '特号', value: '71.7px'},
     {text: '大特号', value: '83.7px'},
 ]
+
+
+export const inputCfgInfoList ={}
