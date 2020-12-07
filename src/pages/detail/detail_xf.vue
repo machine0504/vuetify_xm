@@ -58,16 +58,16 @@
 			</template>
 			
 			<!-- 上传资料 -->
-			<!-- <template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'jd_gr'">
-						<v-tab :href="`#tab_jd_gr_${index}`" :key="'index_jd_gr' + index"><span>上传资料</span></v-tab>
-						<v-tab-item :value="`tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
-							<jdGr2 notitle ref="jd_gr" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdGr2>
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="zjlbData.length>0">
+					<template>
+						<v-tab :href="`#tab_zjlb_0`"><span>上传资料</span></v-tab>
+						<v-tab-item :value="`tab_zjlb_0`">
+							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 						</v-tab-item>
 					</template>
 				</template>
-			</template> -->
+			</template>
 			
 			<!-- 将登人 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
@@ -146,7 +146,7 @@
 </template>
 <script>
 import hd2 from '@/components/modules/hd2.vue';
-import jdGr2 from '@/components/modules/jd-gr.vue';
+import jdGr2 from '@/components/modules/jd-gr2.vue';
 import jdQl2 from '@/components/modules/jd-ql.vue';
 import jdF2 from '@/components/modules/jd-f.vue';
 import ydF2 from '@/components/modules/yd-f.vue';
@@ -154,11 +154,12 @@ import ydGr2 from '@/components/modules/yd-gr.vue';
 import ydQl2 from '@/components/modules/yd-ql.vue';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
+import upLoad from '@/components/uploads/zjdata';
 
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	inject: ['refreshCurrentPageFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydGr2,ydQl2,htwh,htyl },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydGr2,ydQl2,htwh,htyl,upLoad },
 	data() {
 		return {
 			tab:'',
