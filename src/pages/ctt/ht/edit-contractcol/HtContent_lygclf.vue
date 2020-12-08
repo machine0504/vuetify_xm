@@ -225,7 +225,7 @@
                             label="转移登记天数"
                             suffix="日"
                             v-model="htnr.zydjts.ycsjz"
-                            :rules="formRules.intRules"
+                            :rules="formRules.intNullRules"
                             hint="几日内办理转移登记"
                         ></bit-input>
                       </v-col>
@@ -235,7 +235,7 @@
                             label="转移登记逾期天数"
                             suffix="日"
                             v-model="htnr.yqblzydjts.ycsjz"
-                            :rules="formRules.intRules"
+                            :rules="formRules.intNullRules"
                             placeholder=""
                             hint="逾期几日未办理转移登记，可申请注销本合同"
                         ></bit-input>

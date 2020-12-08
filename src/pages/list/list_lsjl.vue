@@ -29,6 +29,10 @@
 					hide-default-footer
 					fixed-header
 				>
+					<!-- 业务名称 -->
+					<template v-slot:item.sjywmc="{ item }">
+						<span>{{nameExit(item.sjywmc)}}</span>
+					</template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
 						<!-- 历史记录 -->
@@ -67,11 +71,13 @@
 </template>
 
 <script>
+import { nameExit } from '@/pages/apply/name';
 export default {
 	name: 'list_lsjl',
 	components: {},
 	data() {
 		return {
+			nameExit,
 			isLoad:true,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,

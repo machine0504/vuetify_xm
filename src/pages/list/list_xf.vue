@@ -163,27 +163,25 @@ export default {
 		//初始化
 		async init(){
 			if (this.$route.query.ywxh) {
+				await this.$loading.show();
 				this.ywxh = this.$route.query.ywxh;
 				this.headerFn();
 				//搜索条件赋值登录人 目前没有中介
 				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-					this.searchData.dwqch = '';
 					this.searchData.grqch = this.grInfo.grqch;
 					this.searchData.zjhm = this.grInfo.zjhm;
 					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 				}else{
-					this.searchData.dwqch = this.grInfo.dwinfo.dwqch;
-					this.searchData.grqch = this.grInfo.grqch;
+					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
 					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
 					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 				}
 				console.log('初始化...')
-				await this.$loading.show();
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
-					await this.$loading.hide()
-					//await this.getListDataFn()
+					//await this.$loading.hide()
+					await this.getListDataFn()
 				});
 			}else{
 				this.$confirm('业务序号不能为空!', [{ text: '知道了' }]);
@@ -260,7 +258,7 @@ export default {
 			];
 			//判断能否做业务
 			if (item.infoComplete && item.infoComplete == true){
-				this.$bit.router.push('/applyzy_xf', { ywxh: this.ywxh, ...this.searchData,...item, houseArr: [item] }, true);
+				this.$bit.router.push('/applyzy_xf', { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
 			}else{
 				await this.$confirm(`${item.infoCompleteTips}`, [{ text: '知道了' }]);
 			}

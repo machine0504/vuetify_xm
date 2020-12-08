@@ -23,37 +23,37 @@
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select
-												required
-												auto-grow
-												label="全称"
-												v-model="ql.zjhm"
-												:items="syqrOpts"
-												itemValue="zjhm"
-												itemText="grqch"
-											></bit-select>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select
-												required
-												auto-grow
-												label="共有情况"
-												v-model="ql.gyqk"
-												:items="tempSelectList.gyqk"
-												itemValue="dicvalue"
-												itemText="dickey"
-											></bit-select>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ql.gyqk == '按份共有'">
-											<bit-input
-												required
-												auto-grow 
-												label="共有份额" 
-												v-model="ql.gyfe"
-												suffix="%"
-											></bit-input>
-										</v-col>
+										<bit-select
+											required
+											auto-grow
+											label="全称"
+											v-model="ql.zjhm"
+											:items="syqrOpts"
+											itemValue="zjhm"
+											itemText="grqch"
+										></bit-select>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-select
+											required
+											auto-grow
+											label="共有情况"
+											v-model="ql.gyqk"
+											:items="tempSelectList.gyqk"
+											itemValue="dicvalue"
+											itemText="dickey"
+										></bit-select>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ql.gyqk == '按份共有'">
+										<bit-input
+											required
+											auto-grow 
+											label="共有份额" 
+											v-model="ql.gyfe"
+											suffix="%"
+										></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
 											<bit-input 
 												disabled 
@@ -285,8 +285,11 @@ export default {
 	},
 	created() {},
 	watch: {
-		'data.yd_ql.syq'(nVal,oVal){
-			console.log(1,nVal)
+		data:{
+			deep: true,
+			handler(nVal, oVal){
+				console.log(1,nVal)
+			}
 		}
 	},
 	mounted() {
