@@ -48,9 +48,14 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="联系地址" v-model="gr.dz"></bit-input>
 								</v-col>
-								<v-col v-if="isLYG.indexOf('连云港')!=-1&&config.hdczqllb.indexOf('所有权')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col v-if="isLYG.indexOf('连云港')!=-1&&config.hdczqllb.indexOf('所有权')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="3">
 									<template v-if="config.hdwzh=='首活动'&&editAble">
-										<bit-select required auto-grow label="家庭住房套次" :rules="formRules.NOEmpty" v-model="gr.jtzfts" :items="[{dickey:1,dicvalue:'一套'},{dickey:2,dicvalue:'两套'},{dickey:3,dicvalue:'三套及其以上'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
+										<span style="color:red;font-size:16px;">家庭住房套次：</span>
+												<v-radio-group v-model="gr.jtzfts" row  :rules="formRules.NOEmpty" required>
+													<v-radio label="一套" value="1"></v-radio>
+													<v-radio label="两套" value="2"></v-radio>
+													<v-radio label="三套及以上" value="3"></v-radio>
+												</v-radio-group>
 									</template>
 									<template v-else>
 										<bit-input required disabled auto-grow label="家庭住房套次" v-model="gr.jtzfts"></bit-input>

@@ -29,6 +29,10 @@
 					hide-default-footer
 					fixed-header
 				>
+					<!-- 业务名称 -->
+					<template v-slot:item.sjywmc="{ item }">
+						<span>{{nameExit(item.sjywmc)}}</span>
+					</template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
 						<!-- 历史记录 -->
@@ -67,11 +71,13 @@
 </template>
 
 <script>
+import { nameExit } from '@/pages/apply/name';
 export default {
 	name: 'list_lsjl',
 	components: {},
 	data() {
 		return {
+			nameExit,
 			isLoad:true,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
@@ -133,6 +139,7 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(callback){
+			this.listData = [];
 			let getData = {
 				rows: this.pageData.pageSize,
 				page: this.pageData.currPageNo,
@@ -207,7 +214,7 @@ export default {
 						await this.$loading.show();
 						await this.$api.ywCancel({ ywbh: item.ywbh, ywmcxh: item.ywmcxh }).then(async res => {
 							await this.$loading.hide();
-							await this.init();
+							await this.getListDataFn();
 						});
 					}
 				}
@@ -227,7 +234,7 @@ export default {
 								{
 									text: '知道了',
 									onPress: async () => {
-										await this.init();
+										await this.getListDataFn();
 									}
 								}
 							]);
