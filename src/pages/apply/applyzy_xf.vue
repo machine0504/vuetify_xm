@@ -21,28 +21,29 @@
 			</div>
 			
 			<!-- 合同维护 -->
-			<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="'index_htwh'+index">
-				<template v-if="chaiQianAnZhi == false">
-					<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
-						<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
-					</div>
-					<div class="modules-div" v-else>
-						<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htyl>
-					</div>
-				</template>
-			</div>
-			<!-- 合同预览 -->
-			<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="'index_htyl'+index">
-				<template v-if="chaiQianAnZhi == false">
-					<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
-						<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
-					</div>
-					<div class="modules-div" v-else>
-						<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
-					</div>
-				</template>
-			</div>
-			
+			<template v-if="modulesData.hd.ywxlxh!= 18297">
+				<div class="pa-2" v-show="Step == 8 + index" v-for="(ht, index) in htwh" :key="'index_htwh'+index">
+					<template v-if="chaiQianAnZhi == false">
+						<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
+							<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htwh>
+						</div>
+						<div class="modules-div" v-else>
+							<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 8 + index)"></span></htyl>
+						</div>
+					</template>
+				</div>
+				<!-- 合同预览 -->
+				<div class="pa-2" v-show="Step == 15 + index" v-for="(ht, index) in htyl" :key="'index_htyl'+index">
+					<template v-if="chaiQianAnZhi == false">
+						<div class="modules-div" v-if="ht.lj.indexOf('editContract') != -1">
+							<htwh :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htwh>
+						</div>
+						<div class="modules-div" v-else>
+							<htyl :isComponent="true" :urlStr="ht.lj"><span :class="inputGroup((ht.mc + '').split('(')[0], 15 + index)"></span></htyl>
+						</div>
+					</template>
+				</div>
+			</template>
 
 			<div class="pa-2" v-show="Step == 5">
 				<v-form ref="form5" lazy-validation>
@@ -69,7 +70,7 @@
 			<div class="pa-2" v-show="Step == 16">
 				<v-form ref="form1" lazy-validation>
 					<!-- 模块 转移 注释将登-->
-					<template v-if="pageConfig && pageConfig.sort.length > 0">
+					<template v-if="pageConfig && pageConfig.sort.length > 0 && modulesData.jd_gr.length>0">
 						<div v-for="(sort, index) in pageConfig.sort" :key="'index_jdgr' + index">
 							<!-- 将登人 -->
 							<template v-if="sort.module == 'jd_gr'">
@@ -85,7 +86,7 @@
 			<div class="pa-2" v-show="Step == 17">
 				<v-form ref="form3" lazy-validation>
 					<!-- 模块 转移 注释将登-->
-					<template v-if="pageConfig && pageConfig.sort.length > 0">
+					<template v-if="pageConfig && pageConfig.sort.length > 0 && modulesData.jd_ql.syq.length>0">
 						<div v-for="(sort, index) in pageConfig.sort" :key="'index_jdql' + index">
 							<!-- 将登权 -->
 							<template v-if="sort.module == 'jd_ql'">
@@ -279,6 +280,7 @@ export default {
 	},
 	watch:{
 		'modulesData.hd.ywxlxh'(nVal,oVal){
+			console.log(1)
 			this.ywxlChangeFn(nVal);
 		}
 	},
@@ -470,7 +472,7 @@ export default {
 					}
 					//判断当前业务是否适用本页面
 					if (this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1) {
-						console.log('当前业务:现房转移 self');
+						console.log('当前业务:现房转移');
 						if (callback) {
 							callback();
 						}
@@ -525,9 +527,13 @@ export default {
 							indexModulesData = resModulesData;
 							//添加当前人为将登
 							if(this.$bit.isKFQYFn()=='否'){
-								indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
-								indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
-							}else{
+								if(indexModulesData.hd.sfygdj=='否'&&indexModulesData.sfjyba=='否'){
+									indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
+									indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
+								}else{
+									indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'jd');
+								}
+							}else if(this.$bit.isKFQYFn()=='是'){
 								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
 							}
 							//获取房屋信息之后先保存一次,即先生成业务编号
@@ -634,50 +640,94 @@ export default {
 				config22: this.ywbh,
 				config3: `请${this.configName.ydStr}使用APP应用扫描此二维码`
 			}
-			
+			// 商品现房
 			if(this.ywdy.hddy.llywmc.indexOf('商品现房')!=-1){
 				//所有权转移
 				if(this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
-					if(this.$bit.isKFQYFn()=='否'&&this.$bit.isJDFn(this.modulesData,this.ywdy.hddy)=='是'){
-						//非开发企业发起 作为将登 现在无法区分是否已预告和已网签。。。
-						this.btnType = {
-							tip: `请所有买方录入完成后，再提交管理部门`,
-							btns:[
-								{
-									str: `分享二维码给共有人`,
-									color: '#FF9652',
-									fn: async () => {
-										await this.bitKycFn(async () => {
-											await this.signature(async () => {
-												await this.saveFn(async () => {
-													await this.ywConfirm(async () => {
-														this.$bit.shareCodeFn(shareConfig1, '/validatecode', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
-													},{sfyd:'将登',qllb:'所有权',grlb:'受让方'});
+					if(this.$bit.isKFQYFn()=='否'){
+						//非开发企业发起
+						if(this.modulesData.hd.sfygdj=='否'&&this.modulesData.hd.sfjyba=='否'){
+							//未预告，未备案
+							this.btnType = {
+								tip: `请所有买方录入确认后，再提交管理部门`,
+								btns:[
+									{
+										str: `分享二维码给共有人`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.bitKycFn(async () => {
+												await this.signature(async () => {
+													await this.saveFn(async () => {
+														await this.ywConfirm(async () => {
+															this.$bit.shareCodeFn(shareConfig1, '/validatecode', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+														},{sfyd:'将登',qllb:'所有权',grlb:'受让方'});
+													});
 												});
 											});
-										});
-									}
-								},
-								{
-									str: `提交管理部门审核`,
-									color: '#FF9652',
-									fn: async () => {
-										await this.bitKycFn(async () => {
-											await this.signature(async () => {
-												
-												await this.saveFn(async () => {
-													await this.ywConfirm(async () => {
-														await this.submitFn(true);
-													},{sfyd:'将登',qllb:'所有权',grlb:'受让方'});
+										}
+									},
+									{
+										str: `提交管理部门审核`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.bitKycFn(async () => {
+												await this.signature(async () => {
+													
+													await this.saveFn(async () => {
+														await this.ywConfirm(async () => {
+															await this.submitFn(true);
+														},{sfyd:'将登',qllb:'所有权',grlb:'受让方'});
+													});
 												});
 											});
-										});
+										}
 									}
-								}
-							]
+								]
+							}
+						}else{
+							//未预告 已备案 未赋码
+							//未预告 已备案 已赋码
+							//已预告
+							this.btnType = {
+								tip: `请所有买方确认后，再分享给${this.configName.ydStr}`,
+								btns:[
+									{
+										str: `分享二维码给共有人`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.bitKycFn(async () => {
+												await this.signature(async () => {
+													await this.saveFn(async () => {
+														await this.ywConfirm(async () => {
+															this.$bit.shareCodeFn(shareConfig1, '/validatecode', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+														},{sfyd:'将登',qllb:'所有权',grlb:'受让方'});
+													});
+												});
+											});
+										}
+									},
+									{
+										str: `分享二维码给${this.configName.ydStr}`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.bitKycFn(async () => {
+												await this.signature(async () => {
+													await this.saveFn(async () => {
+														await this.ywConfirm(async () => {
+															this.$bit.shareCodeFn(shareConfig3, '/validatecode', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+														},{sfyd:'将登',qllb:'所有权',grlb:'受让方'});
+													});
+												});
+											});
+										}
+									}
+								]
+							}
 						}
-					}else if(this.$bit.isKFQYFn()=='是'&&this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
-						//开发企业发起 作为已登
+						
+					}else if(this.$bit.isKFQYFn()=='是'){
+						//开发企业发起
+						//未预告，未备案 20201208就这一种情况
 						if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).ydLen==1){
 							this.btnType = {
 								tip: `请确认以上信息如实无误!`,
@@ -721,7 +771,6 @@ export default {
 								]
 							}
 						}
-						
 					}
 				}
 				//抵押权转移 已登发起
