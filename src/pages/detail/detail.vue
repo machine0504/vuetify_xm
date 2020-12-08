@@ -1172,7 +1172,7 @@ export default {
 									tip: `确认以上信息如实有效`,
 									btns: [
 										{
-											str: `分享二维码给${jdStr}1`,
+											str: `分享二维码给${jdStr}`,
 											color: 'primary',
 											fn: async () => {
 												await this.bitKycFn(async () => {
