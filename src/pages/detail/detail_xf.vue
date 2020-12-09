@@ -4,8 +4,9 @@
 			v-model="tab"
 			class="bit-tabs"
 			dark
-			:centered="true"
-			:grow="true"
+			center-active
+			:centered="false"
+			:grow="false"
 			:prev-icon="undefined"
 			:next-icon="undefined"
 			@change="changeFn"
@@ -24,7 +25,7 @@
 			</template>
 			
 			<!-- 合同维护 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
+			<template v-if="pageConfig && pageConfig.sort.length > 0 && +modulesData.hd.ywxlxh!=18297">
 				<template v-for="(ht, index) in htwh">
 					<template>
 						<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index"><span>{{(ht.mc + '').split('(')[0]}}</span></v-tab>
@@ -41,7 +42,7 @@
 			</template>
 			
 			<!-- 合同预览 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
+			<template v-if="pageConfig && pageConfig.sort.length > 0 && +modulesData.hd.ywxlxh!=18297">
 				<template v-for="(ht, index) in htyl">
 					<template>
 						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index"><span>{{(ht.mc + '').split('(')[0]}}</span></v-tab>
@@ -72,7 +73,7 @@
 			<!-- 将登人 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'jd_gr'">
+					<template v-if="sort.module == 'jd_gr'&&modulesData.jd_gr.length>0">
 						<v-tab :href="`#tab_jd_gr_${index}`" :key="'index_jd_gr' + index"><span>{{configName.group_jd_gr_name}}</span></v-tab>
 						<v-tab-item :value="`tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
 							<jdGr2 notitle ref="jd_gr" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdGr2>
@@ -84,7 +85,7 @@
 			<!-- 将登权利 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'jd_ql'">
+					<template v-if="sort.module == 'jd_ql'&&((ywdy.hddy.hdczqllb=='所有权'&&modulesData.jd_ql.syq.length>0)||(ywdy.hddy.hdczqllb=='抵押权'&&modulesData.jd_ql.dyq.length>0)||(ywdy.hddy.hdczqllb=='用益权'&&modulesData.jd_ql.yyq.length>0)||(ywdy.hddy.hdczqllb=='限制权'&&modulesData.jd_ql.xzq.length>0))">
 						<v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index"><span>{{configName.group_jd_ql_name}}</span></v-tab>
 						<v-tab-item :value="`tab_jd_ql_${index}`" :key="'index_jd_ql' + index">
 							<jdQl2 notitle ref="jd_ql" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdQl2>
@@ -148,10 +149,10 @@
 import hd2 from '@/components/modules/hd2.vue';
 import jdGr2 from '@/components/modules/jd-gr2.vue';
 import jdQl2 from '@/components/modules/jd-ql2.vue';
-import jdF2 from '@/components/modules/jd-f.vue';
-import ydF2 from '@/components/modules/yd-f.vue';
-import ydGr2 from '@/components/modules/yd-gr.vue';
-import ydQl2 from '@/components/modules/yd-ql.vue';
+import jdF2 from '@/components/modules/jd-f2.vue';
+import ydF2 from '@/components/modules/yd-f2.vue';
+import ydGr2 from '@/components/modules/yd-gr2.vue';
+import ydQl2 from '@/components/modules/yd-ql2.vue';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
@@ -159,7 +160,7 @@ import upLoad from '@/components/uploads/zjdata';
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	inject: ['refreshCurrentPageFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydGr2,ydQl2,htwh,htyl,upLoad },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,htwh,htyl,upLoad },
 	data() {
 		return {
 			tab:'',
