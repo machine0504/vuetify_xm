@@ -14,7 +14,7 @@
         </v-card-title>
         <v-container>
           <v-row v-if="isYdQlr">
-            <span style="margin-left: 16px">是否为其共有人配偶</span>
+            <span style="margin-left: 16px">是否与其它产权人为配偶关系</span>
             <v-col cols="12" sm="6" md="4">
               <v-radio-group v-model="radioPo" dense @change="selectType">
                 <v-radio label="是"></v-radio>
@@ -111,6 +111,8 @@ export default {
       dwxh: null,
       radioHome: null,
       joinState: false,
+      //是否已经加入家庭了
+      IsJoinHome: false,
       //卖方
       dialog: false,
       yd_data: [],
@@ -159,11 +161,8 @@ export default {
     this.yd_data = this.dataYd;
     this.jd_data = this.dataJd;
     this.isautofill = this.autofill;
-    console.log(1201, this.dialog);
-    console.log(1202, this.jddialog);
-    console.log(1203, this.dataJd);
     if (this.isautofill === "yd_syq") {
-        this.dialog=true
+      this.dialog = true;
       if (
         this.grInfo.dwinfo &&
         this.grInfo.dwinfo.dwlb.indexOf("有房家庭") == -1
@@ -186,7 +185,7 @@ export default {
           this.homelist.push(v);
         }
       });
-    } else if(this.isautofill==='jd_syq') {
+    } else if (this.isautofill === "jd_syq") {
       //买方
       //第一个扫进来
       this.jd_data.forEach((v) => {
@@ -203,8 +202,12 @@ export default {
   },
   methods: {
     async submit() {
-        if (this.isYdQlrpo || !this.isYdQlr) {
-          if (this.joinState) {
+      if (this.isYdQlrpo || !this.isYdQlr) {
+        if (this.joinState) {
+          //已经加入家庭了,不报提示
+          if (this.IsJoinHome) {
+            this.dialog = false;
+          } else {
             this.dialog = false;
             this.$http
               .post("/v1/user/account/bindOrg", {
@@ -221,16 +224,17 @@ export default {
                   },
                 ]);
               });
-          } else {
-            this.$confirm("请先选择配偶家庭!", [
-              {
-                text: "知道了",
-              },
-            ]);
           }
-        }else{
-            this.dialog=false
+        } else {
+          this.$confirm("请先选择配偶家庭!", [
+            {
+              text: "知道了",
+            },
+          ]);
         }
+      } else {
+        this.dialog = false;
+      }
     },
     selectType() {
       this.homelist = [];
@@ -266,6 +270,13 @@ export default {
           if (res[0].grs.length > 0) {
             this.dwxh = res[0].grs[0].dwxh;
           }
+          res[0].grs.some((v) => {
+            //说明家庭里面已经存在这个人了
+            if (v.zjhm === this.grInfo.zjhm) {
+              this.IsJoinHome = true;
+              return true;
+            }
+          });
         });
     },
     //买方
@@ -284,24 +295,28 @@ export default {
     },
     async jdsubmit() {
       if (this.isJdQlrpo) {
-          console.log(this.joinState)
+        console.log(this.joinState);
         if (this.joinState) {
-          this.jddialog = false;
-          this.$http
-            .post("/v1/user/account/bindOrg", {
-              dwxh: this.dwxh,
-              grxh: this.grInfo.grxh,
-            })
-            .then((res) => {
-              this.$confirm("加入成功!", [
-                {
-                  text: "知道了",
-                  onPress: () => {
-                    this.$emit("updatePage", 0);
+          if (this.IsJoinHome) {
+            this.jddialog = false;
+          } else {
+            this.jddialog = false;
+            this.$http
+              .post("/v1/user/account/bindOrg", {
+                dwxh: this.dwxh,
+                grxh: this.grInfo.grxh,
+              })
+              .then((res) => {
+                this.$confirm("加入成功!", [
+                  {
+                    text: "知道了",
+                    onPress: () => {
+                      this.$emit("updatePage", 0);
+                    },
                   },
-                },
-              ]);
-            });
+                ]);
+              });
+          }
         } else {
           this.$confirm("请先选择配偶家庭!", [
             {
