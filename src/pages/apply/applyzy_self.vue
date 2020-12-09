@@ -31,7 +31,7 @@
 													<v-row class="pa-0 ma-0">
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input disabled auto-grow label="业务大类名称" v-model="ywdy.ywdy.hdmc"></bit-input>
+															<bit-input disabled auto-grow label="业务大类名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<bit-select
@@ -278,7 +278,7 @@ import Vue from 'vue';
 //VueTouch鼠標滑動
 import VueTouch from 'vue-touch';
 Vue.use(VueTouch, { name: 'v-touch' });
-
+import {nameExit} from './name';
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
 import ydGr from '@/components/modules/yd-gr.vue';
@@ -310,6 +310,7 @@ export default {
 	},
 	data() {
 		return {
+			nameExit,
 			window:window,
 			chaiQianAnZhi:false,
 			show111:true,
@@ -1216,7 +1217,7 @@ export default {
                         await this.saveFn(async () => {
                             await this.ywConfirm(
                                 async () => {
-                                    if(this.modulesData.yd_gr.length===4){
+                                    if(yd_gr_arr.length == 1){
                                        //卖方一个人不添加配偶
                                         if(!data){
                                             await this.shareFn(this.jdStr, '/validatecode', 'autofill=' + jdQl);
@@ -1748,7 +1749,9 @@ export default {
 
 					//切换业务细类后重新保存并获取证件列表
 					this.modulesData.ywbh = this.ywbh;
+					console.log('保存1')
 					await this.$api.saveData(this.modulesData).then(async res1 => {
+							console.log('保存2')
 							this.ywbh = res1;
 							//获取上列表
 							await this.getZjlbFn(async () => {

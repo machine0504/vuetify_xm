@@ -31,7 +31,9 @@
 												<v-card-text class="pa-2 pb-3 pt-1">
 													<v-row class="pa-0 ma-0">
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
-														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类名称" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input disabled auto-grow label="业务大类名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
+														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<bit-select
 																label="业务细类名称"
@@ -224,7 +226,7 @@ import Vue from 'vue';
 //VueTouch鼠標滑動
 import VueTouch from 'vue-touch';
 Vue.use(VueTouch, { name: 'v-touch' });
-
+import {nameExit} from './name';
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
 import ydGr from '@/components/modules/yd-gr.vue';
@@ -252,6 +254,7 @@ export default {
 	},
 	data() {
 		return {
+			nameExit,
 			window:window,
 			chaiQianAnZhi:false,
 			versionType:window.baseConfig.versionType,
@@ -1234,22 +1237,28 @@ export default {
 			});
 			//提交审核
 			if (canSave1 && canSave2) {
-				await this.$api
-					.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' })
-					.then(async res => {
-						await this.$loading.hide();
-						await this.$confirm('提交成功!', [
-							{
-								text: '知道了',
-								onPress: async () => {
-									await this.$bit.router.replace('/list_lsjl');
-								}
-							}
-						]);
+				if(this.modulesData.jd_ql.syq.length>0&&this.ywdy.hddy.hdczqllb=='所有权'){
+					this.modulesData.jd_ql.syq.forEach(val=>{
+						val.htsxrq = val.htsxrq?val.htsxrq:this.$bit.returnTodayFn().dateStr;
 					})
-					.catch(async err => {
-						await this.$loading.hide();
-					});
+				}
+				await this.saveFn(async()=>{
+					await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res => {
+							await this.$loading.hide();
+							await this.$confirm('提交成功!', [
+								{
+									text: '知道了',
+									onPress: async () => {
+										await this.$bit.router.replace('/list_lsjl');
+									}
+								}
+							]);
+						})
+						.catch(async err => {
+							await this.$loading.hide();
+						});
+				})
+				
 			} else {
 				await this.$loading.hide();
 				await this.$confirm(`缺少权利人!`, [{ text: '知道了' }]);

@@ -25,7 +25,7 @@
                 :value="zjhm"
               ></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6" v-if="memberShow||adminshow">
+            <v-col cols="12" sm="6" v-if="memberShow || adminshow">
               <v-text-field
                 label="单位类别"
                 dense
@@ -34,7 +34,7 @@
                 disabled
               ></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6" v-if="memberShow||adminshow">
+            <v-col cols="12" sm="6" v-if="memberShow || adminshow">
               <v-text-field
                 label="所属行业"
                 dense
@@ -43,7 +43,7 @@
                 disabled
               ></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6" v-if="memberShow||adminshow">
+            <v-col cols="12" sm="6" v-if="memberShow || adminshow">
               <v-text-field
                 label="单位序号"
                 dense
@@ -68,7 +68,14 @@
           color="blue darken-1"
           dark
           @click="visitMember"
-          v-if="memberShow && hdzt === '已审核'"
+          v-if="memberShow && hdzt === '已审核'&&dqidArr.length===1"
+          >邀请成员</v-btn
+        >
+        <v-btn
+          color="blue darken-1"
+          dark
+          @click="visitMember"
+          v-if="dqidArr.length > 1 && hdzt === '已审核'"
           >邀请成员</v-btn
         >
       </v-card-actions>
@@ -84,13 +91,11 @@
               sureMember(i, item.grxh, item.roleid, item.grdwj, item.grqch)
             "
           >
-            <v-expansion-panel-header>
+            <v-expansion-panel-header
+              :style="grInfo.grxh === item.grxh ? 'color:#1E88E5' : ''"
+            >
               {{ item.grqch }}
-              <span
-                >({{
-                  item.grdwj
-                }})</span
-              >
+              <span>({{ item.grdwj }})</span>
             </v-expansion-panel-header>
             <v-expansion-panel-content>
               <v-row>
@@ -126,13 +131,16 @@
           </v-expansion-panel>
         </v-expansion-panels>
       </v-card-text>
-      <v-card-actions style="display: flex; flex-wrap: wrap">
+      <v-card-actions
+        style="display: flex; flex-wrap: wrap"
+        v-if="dqidArr.length === 1"
+      >
         <v-spacer></v-spacer>
         <v-btn
           color="primary"
           :disabled="disabled"
           :dark="!disabled"
-          v-if="memberShow&&!adminshow&&!usershow"
+          v-if="memberShow && !adminshow && !usershow"
           @click="authorRity"
           >权限管理</v-btn
         >
@@ -141,17 +149,40 @@
           :disabled="disabled"
           @click="detach"
           :dark="!disabled"
-          v-if="memberShow&&!adminshow&&!usershow"
+          v-if="memberShow && !adminshow && !usershow"
           >移除成员</v-btn
         >
       </v-card-actions>
-      <v-card-actions style="display: flex; flex-wrap: wrap">
+      <v-card-actions
+        style="display: flex; flex-wrap: wrap"
+        v-if="dqidArr.length > 1"
+      >
         <v-spacer></v-spacer>
         <v-btn
           color="primary"
           :disabled="disabled"
           :dark="!disabled"
-          v-if="!memberShow&&adminshow&&!usershow"
+          @click="authorRity"
+          >权限管理</v-btn
+        >
+        <v-btn
+          color="red"
+          :disabled="disabled"
+          @click="detach"
+          :dark="!disabled"
+          >移除成员</v-btn
+        >
+      </v-card-actions>
+      <v-card-actions
+        style="display: flex; flex-wrap: wrap"
+        v-if="dqidArr.length === 1"
+      >
+        <v-spacer></v-spacer>
+        <v-btn
+          color="primary"
+          :disabled="disabled"
+          :dark="!disabled"
+          v-if="!memberShow && adminshow && !usershow"
           @click="setadmin"
           >授予单位管理员</v-btn
         >
@@ -159,12 +190,36 @@
           color="red"
           :disabled="disabled"
           :dark="!disabled"
-          v-if="!memberShow&&adminshow&&!usershow"
+          v-if="!memberShow && adminshow && !usershow"
           @click="retadmin"
           >取消单位管理员</v-btn
         >
-        <v-btn color="blue darken-1" dark @click="unbind" v-if="!memberShow&&!adminshow&&usershow"
+        <v-btn
+          color="blue darken-1"
+          dark
+          @click="unbind"
+          v-if="!memberShow && !adminshow && usershow"
           >解除绑定</v-btn
+        >
+      </v-card-actions>
+      <v-card-actions
+        style="display: flex; flex-wrap: wrap"
+        v-if="dqidArr.length > 1"
+      >
+        <v-spacer></v-spacer>
+        <v-btn
+          color="primary"
+          :disabled="disabled"
+          :dark="!disabled"
+          @click="setadmin"
+          >授予单位管理员</v-btn
+        >
+        <v-btn
+          color="red"
+          :disabled="disabled"
+          :dark="!disabled"
+          @click="retadmin"
+          >取消单位管理员</v-btn
         >
       </v-card-actions>
     </v-card>
@@ -217,7 +272,13 @@
                   : 'orange'
               "
             >
-              {{ item.hdwzh === "首活动" ? "重新编辑并发送" : item.zt==='已审核'?item.zt:'发送二维码审核' }}
+              {{
+                item.hdwzh === "首活动"
+                  ? "重新编辑并发送"
+                  : item.zt === "已审核"
+                  ? item.zt
+                  : "发送二维码审核"
+              }}
             </v-chip>
           </v-list-item>
         </v-list-item-group>
@@ -229,6 +290,8 @@
 export default {
   data: () => {
     return {
+      //登录人个人序号
+      grInfo: JSON.parse(localStorage.getItem("_userinfo")),
       dwqch: "",
       zjhm: "",
       dwlb: "",
@@ -249,7 +312,7 @@ export default {
       //判断是不是法定代表人
       adminshow: true,
       //判断是不是普通成员
-      usershow:true,
+      usershow: true,
       //角色切换
       item: 0,
       items: [],
@@ -259,9 +322,11 @@ export default {
       hdzt: "",
       grqch: "",
       //法定代表人
-      fddbrzjhm:"",
+      fddbrzjhm: "",
       //银行单位负责人
-      yhdwfzr:""
+      yhdwfzr: "",
+      //拥有角色
+      dqidArr: [],
     };
   },
   async created() {
@@ -350,33 +415,36 @@ export default {
             .then((res) => {
               console.log(res);
               this.memberData = res.rows;
-              let zjhm=JSON.parse(localStorage.getItem('_userinfo')).zjhm
-              this.memberData.forEach(v=>{
-                if(v.zjhm===zjhm){
+              let zjhm = this.grInfo.zjhm;
+              this.memberData.forEach((v) => {
+                if (v.zjhm === zjhm) {
+                  this.dqidArr.push({
+                    roleid: v.roleid,
+                    grdwj: v.grdwj,
+                    grxh: v.grxh,
+                  });
                   this.grlb = v.grdwj;
-                  if(v.roleid==50){
-                    this.memberShow=true;
+                  if (v.roleid == 50) {
+                    this.memberShow = true;
                     this.adminshow = false;
-                    this.usershow=false
-                  }
-                  else if(v.roleid==51||v.roleid==52){
-                    this.adminshow=true
-                    this.memberShow=false;
-                    this.usershow=false
-                  }
-                  else{
-                    this.adminshow=false
-                    this.memberShow=false
-                    this.usershow=true
+                    this.usershow = false;
+                  } else if (v.roleid == 51 || v.roleid == 52) {
+                    this.adminshow = true;
+                    this.memberShow = false;
+                    this.usershow = false;
+                  } else {
+                    this.adminshow = false;
+                    this.memberShow = false;
+                    this.usershow = true;
                   }
                 }
-                if(v.roleid==51){
-                  this.fddbrzjhm=v.zjhm
+                if (v.roleid == 51) {
+                  this.fddbrzjhm = v.zjhm;
                 }
-                if(v.roleid==52){
-                  this.yhdwfzr=v.zjhm
+                if (v.roleid == 52) {
+                  this.yhdwfzr = v.zjhm;
                 }
-              })
+              });
             });
         } else {
           this.nousershow = false;
@@ -393,34 +461,30 @@ export default {
           ]);
         }
       });
-      let dqjs = JSON.parse(localStorage.getItem("_userinfo")).dwinfo
-        ? JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwlb.indexOf(
-            "有房家庭"
-          ) !== -1
+      let dqjs = this.grInfo.dwinfo
+        ? this.grInfo.dwinfo.dwlb.indexOf("有房家庭") !== -1
           ? "购房家庭和有房家庭"
-          : JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwlb.indexOf(
-              "有房单位"
-            ) !== -1
+          : this.grInfo.dwinfo.dwlb.indexOf("有房单位") !== -1
           ? "购房企业和有房企业"
-          : JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwlb.indexOf(
-              "住建/房管"
-            ) !== -1
-          ? "住建/房管局-" +
-            JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwqch
-          : JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwlb.indexOf(
-              "权籍调查企业"
-            ) !== -1
-          ? "权调企业-" +
-            JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwqch
-          : JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwlb +
-            "-" +
-            JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwqch
+          : this.grInfo.dwinfo.dwlb.indexOf("住建/房管") !== -1
+          ? "住建/房管局-" + this.grInfo.dwinfo.dwqch
+          : this.grInfo.dwinfo.dwlb.indexOf("权籍调查企业") !== -1
+          ? "权调企业-" + this.grInfo.dwinfo.dwqch
+          : this.grInfo.dwinfo.dwlb + "-" + this.grInfo.dwinfo.dwqch
         : "游客";
-      let dqgr = JSON.parse(localStorage.getItem("_userinfo")).grqch;
+      let dqgr = this.grInfo.grqch;
       this.$emit("dqdata", dqjs, dqgr);
     } else {
       this.$router.push("login");
     }
+    //单位列表去重
+    let hash = {};
+    this.items = this.items.reduce((preVal, curVal) => {
+      hash[curVal.dwxh]
+        ? ""
+        : (hash[curVal.dwxh] = true && preVal.push(curVal));
+      return preVal;
+    }, []);
     //角色切换
     this.items.map((v, i) => {
       if (v.dwxh === this.dwxh) {
@@ -514,26 +578,30 @@ export default {
     },
     //选中成员
     sureMember(i, grxh, roleid, grdwj, grqch) {
-      this.grqch = grqch;
-      if (this.grlb === "法定代表人"||this.grlb === "单位负责人") {
-        if (this.index !== i && grdwj!=='法定代表人'&&grdwj!=='单位负责人') {
-          this.disabled = false;
-          this.index = i;
-          this.grxh = grxh;
-        } else {
-          this.disabled = true;
-          this.index = "";
+        this.grqch = grqch;
+        if (this.grlb === "法定代表人" || this.grlb === "单位负责人") {
+          if (
+            this.index !== i &&
+            grdwj !== "法定代表人" &&
+            grdwj !== "单位负责人"
+          ) {
+            this.disabled = false;
+            this.index = i;
+            this.grxh = grxh;
+          } else {
+            this.disabled = true;
+            this.index = "";
+          }
+        } else if (this.grlb === "单位管理员") {
+          if (this.index !== i && roleid == null) {
+            this.disabled = false;
+            this.index = i;
+            this.grxh = grxh;
+          } else {
+            this.disabled = true;
+            this.index = "";
+          }
         }
-      } else if (this.grlb === "单位管理员") {
-        if (this.index !== i && roleid == null) {
-          this.disabled = false;
-          this.index = i;
-          this.grxh = grxh;
-        } else {
-          this.disabled = true;
-          this.index = "";
-        }
-      }
     },
     //权限管理
     authorRity() {
@@ -592,14 +660,20 @@ export default {
           },
         ]);
       } else {
-        let dqgrqch = JSON.parse(localStorage.getItem("_userinfo")).grqch;
+        let dqgrqch = this.grInfo.grqch;
         let shareConfig = {
-          config3: this.yhdwfzr!==""?`请分享此二维码给单位负责人审核`:`请分享此二维码给法人代表审核`,
+          config3:
+            this.yhdwfzr !== ""
+              ? `请分享此二维码给单位负责人审核`
+              : `请分享此二维码给法人代表审核`,
         };
         let sessionId = "shareConfig_" + this.$bit.uuid();
         this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
         this.$bit.router.replace("/share", {
-          share: this.yhdwfzr!==""?`bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&yhdwfzr=${this.yhdwfzr}`:`bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&fddbrzjhm=${this.fddbrzjhm}`,
+          share:
+            this.yhdwfzr !== ""
+              ? `bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&yhdwfzr=${this.yhdwfzr}`
+              : `bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&fddbrzjhm=${this.fddbrzjhm}`,
           shareType: sessionId,
         });
       }
@@ -659,3 +733,8 @@ export default {
   },
 };
 </script>
+<style scoped>
+.dqjs {
+  color: red;
+}
+</style>

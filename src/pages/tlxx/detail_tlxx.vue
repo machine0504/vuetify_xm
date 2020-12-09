@@ -21,7 +21,12 @@
 									<v-card-text class="pa-2 pb-3">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="modulesData.hd.ywbh"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="modulesData.hd.sjywmc"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="业务大类名称" :value="nameExit(modulesData.hd.sjywmc)"></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select disabled label="业务细类名称" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+											</v-col>
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-date
@@ -366,12 +371,14 @@ import ydF from './components/yd-f.vue';
 import jdF from './components/jd-f.vue';
 import ydQl from './components/yd-ql.vue';
 import jdQl from './components/jd-ql.vue';
+import {nameExit} from '@/pages/apply/name';
 // import ghd from "./components/ghd.vue";
 import ems from './components/ems.vue';
 export default {
 	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ems },
 	data() {
 		return {
+			nameExit,
 			window:window,
 			formRules,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),

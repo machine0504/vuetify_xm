@@ -150,6 +150,9 @@ import {
     defaultSwitchConfig
 } from '@/pages/ctt/ht/edit-template/cfg'
 import {
+    inputCfgInfoList,
+    checkboxCfgInfoList,
+    switchCfgInfoList,
     defaultInputConfig,
     pagePrint
 } from '@/pages/ctt/ht/edit-template/cfg'
@@ -249,6 +252,7 @@ export default {
          * @param event
          */
         inputClickEventHandler(event) {
+
             if (!this.isEditable) {
                 return
             }
@@ -257,6 +261,12 @@ export default {
                 inputId = event.target['id']
             }
             let inputConfig = this.inputCfgInfo[inputId]
+            if (!inputConfig) {
+                inputConfig = inputCfgInfoList[inputId]
+                if(inputConfig){
+                    this.inputCfgInfo[inputId] = inputConfig
+                }
+            }
             if (!inputConfig) {
                 inputConfig = this.getDefaultInputConfigObj(inputId)
                 this.inputCfgInfo[inputId] = inputConfig
@@ -385,6 +395,13 @@ export default {
             }
             let dom = document.getElementById(checkboxId)
             let checkboxConfig = this.checkboxCfgInfo[checkboxId]
+            if (!checkboxConfig) {
+                checkboxConfig = checkboxCfgInfoList[checkboxId]
+                if (checkboxConfig) {
+                    this.checkboxCfgInfo[checkboxId] = checkboxConfig
+                }
+            }
+
             if (checkboxConfig && checkboxConfig.value) {
                 dom.classList.remove('icon-checkbox-fill')
                 dom.classList.add('icon-checkbox')
@@ -411,6 +428,12 @@ export default {
             let dom = document.getElementById(switchId).getElementsByTagName('span')
             if (dom[0] && dom[1]) {
                 let switchConfig = this.switchCfgInfo[switchId]
+                if(!switchConfig){
+                    switchConfig = switchCfgInfoList[switchId]
+                    if (switchConfig) {
+                        this.switchCfgInfo[switchId] = switchConfig
+                    }
+                }
                 if (switchConfig && switchConfig.value) {
                     dom[0].classList.remove('icon-switch-on')
                     dom[0].classList.add('icon-switch-off')
@@ -888,10 +911,13 @@ export default {
                         editContentHtml = keyValueObj.value
                     } else if (keyValueObj.keylb === WD_KEY_LB_INPUT) {
                         editInputCfg[keyValueObj.keybm] = keyValue2InputConfig(keyValueObj)
+                        inputCfgInfoList[keyValueObj.keybm]=keyValue2InputConfig(keyValueObj)
                     } else if (keyValueObj.keylb === WD_KEY_LB_CHECKBOX) {
                         editCheckboxCfg[keyValueObj.keybm] = keyValue2CheckboxConfig(keyValueObj)
+                        checkboxCfgInfoList[keyValueObj.keybm] = keyValue2CheckboxConfig(keyValueObj)
                     } else if (keyValueObj.keylb === WD_KEY_LB_SWITCH) {
                         editSwitchCfg[keyValueObj.keybm] = keyValue2SwitchConfig(keyValueObj)
+                        switchCfgInfoList[keyValueObj.keybm] = keyValue2SwitchConfig(keyValueObj)
                     }
                 }
 
@@ -900,6 +926,8 @@ export default {
                 this.checkboxCfgInfo = editCheckboxCfg
                 this.switchCfgInfo = editSwitchCfg
                 this.getEditDom().innerHTML = editContentHtml
+
+
 
                 await this.initHtContentInputText(editContentHtml, this.ywInfo,false,true)
                 //缓存一份原始的html,保存时使用

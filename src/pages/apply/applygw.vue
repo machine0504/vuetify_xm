@@ -12,8 +12,19 @@
 									<v-card outlined>
 										<v-card-text class="pa-2 pb-3">
 										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" hint="保存后自动回显" v-model="ywbh"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="业务大类名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select
+													label="业务细类名称"
+													v-model="modulesData.hd.ywxlxh"
+													:items="ywdy.ywxl"
+													itemText="hdmc"
+													itemValue="ywdyxh"
+												></bit-select>
+											</v-col>
 										</v-row>
 										</v-card-text>
 									</v-card>
@@ -122,10 +133,12 @@ import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import ydht from "@/components/modules/ydht.vue";
 import gh from "@/components/modules/gh.vue";
+import {nameExit} from './name';
 export default {
 	components: { ydGr,jdGr,ydF,jdF,ydQl,upLoad },
 	data() {
 		return {
+			nameExit,
 			formRules,
 			hdjdydm:null,
 			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),

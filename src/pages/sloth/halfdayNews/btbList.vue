@@ -18,14 +18,14 @@
               <v-card-title>
                 <span class="headline">{{ formTitle }}</span>
               </v-card-title>
-              <AddHalfDayNews
+              <!-- <AddHalfDayNews
                 @close="close"
                 @save="save"
                 @getHalfDayNewsList="getHalfDayNewsList"
                 @updataBtn="updataBtn"
                 :editedItem="editedItem"
                 :isfont="isfont"
-              />
+              /> -->
             </v-card>
           </v-dialog>
         </v-toolbar>
@@ -36,7 +36,7 @@
           <v-btn
             :color="'primary'"
             dark
-            small
+            x-small
             class="mr-2"
             @click="goProcessFn(item)"
           >
@@ -48,7 +48,7 @@
               item.hdxh == 18309 || item.hdxh == 18312 ? 'gray' : 'primary'
             "
             dark
-            small
+            x-small
             class="mr-2"
             @click="
               item.hdxh == 18309 || item.hdxh == 18312 ? '' : updataBtn(item)
@@ -56,10 +56,10 @@
           >
             修改
           </v-btn>
-          <!-- 提交 -->
+          <!-- 提交
           <v-btn
             v-if="item.dqzt.indexOf('填写')!=-1"
-            small
+            x-small
             :color="
               item.hdxh == 18309 || item.hdxh == 18312 ? 'gray' : 'primary'
             "
@@ -70,14 +70,14 @@
             "
           >
             {{ item.hdxh == 18309 || item.hdxh == 18312 ? "已提交" : "提交" }}
-          </v-btn>
+          </v-btn> -->
           <v-btn
             v-if="item.dqzt.indexOf('填写')!=-1"
             :color="
               item.hdxh == 18309 || item.hdxh == 18312 ? 'gray' : 'primary'
             "
             dark
-            small
+            x-small
             class="mr-2"
             @click="
               item.hdxh == 18309 || item.hdxh == 18312 ? '' : deleteData(item)
@@ -85,27 +85,10 @@
           >
             删除
           </v-btn>
-          <v-dialog max-width="500" v-model="show" hide-overlay  overlay-opacity style="  box-shadow: 0 0 0 0;">
-          <v-card>
-              <!--对话框的标题-->
-              <v-toolbar dense dark color="primary">
-                  <v-toolbar-title>新增品牌</v-toolbar-title>
-              </v-toolbar>
-              <!--对话框的内容，表单-->
-              <v-card-text class="px-5">
-                  您确定要删除该条业务吗？
-              </v-card-text>
-              <div class="toke_v-btn">
-                  <v-btn color="primary" class="mr-2" @click="agreedeleteData()">确定</v-btn>
-                  <v-btn color="primary" class="mr-2" @click="disagreedeleteData()">取消</v-btn>
-              </div>
-              
-          </v-card>
-        </v-dialog>
           <v-btn
             :color="'primary'"
             dark
-            small
+            x-small
             class="mr-2"
             @click="detailBtn(item)"
           >
@@ -114,6 +97,22 @@
         </div>
       </template>
     </v-data-table>
+        <v-dialog max-width="500" v-model="show"    overlay-opacity style="box-shadow:none;">
+          <v-card>
+              <!--对话框的标题-->
+              <v-toolbar dense dark color="primary" style="box-shadow:none;">
+                  <v-toolbar-title>业务删除</v-toolbar-title>
+              </v-toolbar>
+              <!--对话框的内容，表单-->
+              <v-card-text class="px-5" style="box-shadow:none;">
+                  您确定要删除该条业务吗？
+              </v-card-text>
+              <div class="toke_v-btn" style="box-shadow:none;">
+                  <v-btn color="primary" class="mr-2" @click="agreedeleteData()">确定</v-btn>
+                  <v-btn color="primary" class="mr-2" @click="disagreedeleteData()">取消</v-btn>
+              </div>
+          </v-card>
+        </v-dialog>
   </div>
 </template>
 
@@ -126,10 +125,10 @@ import {
   gobackApi,
   deleteBTBApi,
   toaddDatePageApi,
-} from "../../apis/halfDayNews.js";
+} from "../../../apis/halfDayNews";
 import Axios from "axios";
 export default {
-  components: { AddHalfDayNews },
+  // components: { AddHalfDayNews },
   data: () => ({
     show:false,//是否开启删除确认对话框
     dialog: false,
@@ -142,36 +141,11 @@ export default {
     //   (value) => (value && value.length >= 2) || "Min 2 characters",
     // ],
     headers: [
-      { text: "业务编号", align: "start", sortable: false, value: "ywbh" },
-      { text: "智果类型", align: "start", sortable: false, value: "zglx" },
-      { text: "当前状态", align: "start", sortable: false, value: "dqzt" },
-      { text: "创建人", align: "start", sortable: false, value: "cjrdwmc" },
-      { text: "创建时间", align: "start", sortable: false, value: "cjsj" },
-      {
-        text: "所在省份",
-        align: "center",
-        class: "bit-table-header",
-        value: "szsheng",
-      },
-      {
-        text: "所在市",
-        align: "center",
-        class: "bit-table-header",
-        value: "szshi",
-      },
-      {
-        text: "所在县/区",
-        align: "center",
-        class: "bit-table-header",
-        value: "szqx",
-      },
-      { text: "工作内容", align: "start", sortable: false, value: "zg" },
-      {
-        text: "说明",
-        align: "center",
-        class: "bit-table-header",
-        value: "shm",
-      },
+      { text: "业务编号",class: "bit-table-header", align: "start", sortable: false, value: "ywbh" },
+      { text: "智果类型",class: "bit-table-header", align: "start", sortable: false, value: "zglx" },
+      { text: "当前状态",class: "bit-table-header", align: "start", sortable: false, value: "dqzt" },
+      { text: "创建人", class: "bit-table-header", align: "start", sortable: false, value: "cjrmc" },
+      { text: "创建时间",class: "bit-table-header", align: "start", sortable: false, value: "cjsj" },
       {
         text: "操作",
         align: "center",
@@ -186,7 +160,7 @@ export default {
     editedIndex: -1,
     // dqzt:null,
     editedItem: {
-      cjrdwmc:null,
+      cjrmc:null,
       cjsj:null,
       zglx: null,
       xh: 0,
@@ -245,7 +219,7 @@ export default {
           console.log(item)
           item.btb.hdxh = item.ywmcxh;
           item.btb.zt = item.zt;
-          item.btb.cjrdwmc=item.cjrdwmc;//业务创建人
+          item.btb.cjrmc=item.cjrmc;//业务创建人
           item.btb.cjsj=item.cjsj;//业务创建时间
           item.btb.zglx=item.zglx;
           item.btb.dqzt=item.hdmc;
@@ -257,9 +231,9 @@ export default {
     async getHalfDayNewsList() {
       getHalfDaysListApi().then((res) => {
         res.map((item) => {
-          console.log(item)
+          
           item.btb.hdxh = item.ywmcxh;
-          item.btb.cjrdwmc=item.cjrdwmc;//业务创建人
+          item.btb.cjrmc=item.cjrmc;//业务创建人
           item.btb.cjsj=item.cjsj;//业务创建时间
           item.btb.zglx=item.zglx;
           item.btb.dqzt=item.hdmc;
@@ -282,10 +256,10 @@ export default {
     //跳至修改数据
     updataBtn(item) {
       // this.editedIndex = this.desserts.indexOf(item);
-      this.editedItem = Object.assign({}, item);
-      console.log(this.editedItem);
-      this.dialog = true;
-      this.isfont = "修改";
+      // this.editedItem = Object.assign({}, item);
+      // console.log(this.editedItem);
+      item.isfont = "修改";
+      this.$router.push({ name: "addhalfdayNews", params: { ...item } });
     },
     //删除数据
     deleteData(item) {
@@ -303,16 +277,16 @@ export default {
     disagreedeleteData(){
       this.$router.replace('empty');
     },
-    //提交数据
-    async upDateNews(item) {
-      await submitDateApi({
-        hdxh: item.hdxh, // * 业务序号（对应流程步骤的序号）
-        ywbh: item.ywbh, // * 业务编号
-        yijian: "同意", // * 意见内容。
-      }).then(() => {
-        this.$router.replace('empty');
-      });
-    },
+    // //提交数据
+    // async upDateNews(item) {
+    //   await submitDateApi({
+    //     hdxh: item.hdxh, // * 业务序号（对应流程步骤的序号）
+    //     ywbh: item.ywbh, // * 业务编号
+    //     yijian: "同意", // * 意见内容。
+    //   }).then(() => {
+    //     this.$router.replace('empty');
+    //   });
+    // },
     cancelBtn() {
       this.close();
       this.$loading.show();
@@ -348,4 +322,7 @@ export default {
   display: flex;
   justify-content: space-around;
 }
+	.v-dialog{
+		box-shadow:none;
+	}
 </style>

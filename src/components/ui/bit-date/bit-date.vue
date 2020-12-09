@@ -137,8 +137,7 @@ export default {
 	async created() {
 		//默认返回今天
 		if(!this.value&&this.today){
-			let dateobj = await this.returnTodayFn();
-			this.inputVal = `${dateobj.year}-${dateobj.month>9?dateobj.month:('0'+dateobj.month)}-${dateobj.day>9?dateobj.day:('0'+dateobj.day)}`;
+			this.inputVal =this.$bit.returnTodayFn().dateStr;
 			this.$emit('input', this.inputVal);
 		}else{
 			this.inputVal = this.value?this.value.split(' ')[0]+'':'';
@@ -153,18 +152,6 @@ export default {
 		//changeFn
 		changeFn(e) {
 			this.$emit('change', this.inputVal);
-		},
-		//返回今天
-		async returnTodayFn(){
-			let nowDate = new Date();
-			let nowYear = nowDate.getFullYear();
-			let nowMonth = nowDate.getMonth() + 1;
-			let nowDay = nowDate.getDate();
-			return {
-				year:nowYear,
-				month:nowMonth,
-				day:nowDay
-			}
 		}
 	}
 };

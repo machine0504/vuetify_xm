@@ -17,7 +17,7 @@
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="modulesData.hd.ywbh"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务大类名称" v-model="modulesData.hd.sjywmc"></bit-input>
+												<bit-input disabled auto-grow label="业务大类名称" :value="nameExit(modulesData.hd.sjywmc)"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select disabled label="业务细类名称" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
@@ -301,10 +301,12 @@ import ghd from '@/components/modules/ghd.vue';
 import homedeta from '@/components/modules/homedetail.vue';
 import selecthome from '@/components/modules/selecthome.vue';
 import ems from '@/components/modules/ems.vue';
+import {nameExit} from '@/pages/apply/name';
 export default {
 	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems ,homedeta,selecthome },
 	data() {
 		return {
+			nameExit,
 			window:window,
 			formRules,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),

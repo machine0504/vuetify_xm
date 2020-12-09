@@ -476,7 +476,7 @@ export default {
 		this.xz_htsrrq = this.htsxrq;
 		this.xz_cjjg = this.cjjg;
 		if (JSON.stringify(this.config) == '{}') {
-			this.$confirm('config错误!');
+			this.$confirm('config错误!',[{text:'知道了'}]);
 			return false;
 		}
 		this.qlData = this.data;

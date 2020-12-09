@@ -45,7 +45,7 @@
             @click="submit"
             style="font-size: 20px"
           >
-            提交
+            确认
           </v-btn>
         </v-card-actions>
       </v-card>
@@ -95,7 +95,7 @@
             @click="jdsubmit"
             style="font-size: 20px"
           >
-            提交
+            确认
           </v-btn>
         </v-card-actions>
       </v-card>

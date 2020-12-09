@@ -163,6 +163,7 @@ export default {
 		//初始化
 		async init(){
 			if (this.$route.query.ywxh) {
+				await this.$loading.show();
 				this.ywxh = this.$route.query.ywxh;
 				this.headerFn();
 				//搜索条件赋值登录人 目前没有中介
@@ -176,12 +177,11 @@ export default {
 					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 				}
 				console.log('初始化...')
-				await this.$loading.show();
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
-					await this.$loading.hide()
-					//await this.getListDataFn()
+					//await this.$loading.hide()
+					await this.getListDataFn()
 				});
 			}else{
 				this.$confirm('业务序号不能为空!', [{ text: '知道了' }]);
@@ -321,7 +321,7 @@ export default {
 					yzData.ywxh = this.ywxh;
 					yzData.fwxx = [...this.selected];
 					await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
-						this.$bit.router.push('/applyzy_xf', { ywxh: this.ywxh, ...this.searchData, houseArr: this.selected }, true);
+						this.$bit.router.push('/applyzy_xf', { ywxh: this.ywxh, ...this.searchData,...this.selected[0], houseArr: this.selected }, true);
 					});
 				} else {
 					await this.$confirm(`${tipTxt}`, [{ text: '知道了' }]);
