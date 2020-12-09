@@ -349,7 +349,7 @@
 			</template>
 			<!-- 家庭详情 -->
             <template>
-                <homedeta :addmember="ywdy.hddy.hdwzh == '首活动'"></homedeta>
+                <homedeta :addmember="ywdy.hddy.hdwzh == '首活动'" v-if="grInfo.dqdwlb.indexOf('有房家庭')!==-1"></homedeta>
             </template>
 			<!-- 上一手业务、下一手业务 -->
 			<template v-if="(ssywbhData.ywbh && ssywbhData.ywxh) || (xsywbhData.ywbh && xsywbhData.ywxh)">
