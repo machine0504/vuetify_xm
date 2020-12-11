@@ -372,8 +372,17 @@ export default {
 				//获取联系信息
 				await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async(resModulesData)=>{
 					this.modulesData = this.autofillFn(resModulesData);
-					if (callback) {
-						callback();
+					//银行扫码后先自动保存一次
+					if(this.autofill=='jd_dyq'&&this.ywdy.hddy.hdczqllb=='抵押权'){
+						await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async ()=>{
+							if (callback) {
+								callback();
+							}
+						})
+					}else{
+						if (callback) {
+							callback();
+						}
 					}
 				})
 				
@@ -552,44 +561,41 @@ export default {
 							}
 							if(fillGR=='jd'){
 								if(fillQL=='dyq'){
-									//抵押 抵押权人进来自动保存一次
-									await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async ()=>{
-										this.btnType = {
-											tip: '请确认以上信息如实无误!',
-											btns: [
-												{
-													str: '保存',
-													color: 'error',
-													fn: async () => {
-														await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-															await this.$loading.hide();
-															await this.$confirm('保存成功!',[{text:'知道了',onPress:async ()=>{
-																await this.$bit.router.replace('/list_lsjl');
-															}}])
-														})
-													}
-												},
-												{
-													str: `分享二维码给${this.configName.ydStr}`,
-													color: 'primary',
-													fn: async () => {
-														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-															await this.$bit.signature(this.ywbh).then(async res2=>{
-																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																		await this.$loading.hide();
-																		await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
-																			await this.$bit.router.replace('/list_lsjl');
-																		}}])
-																	})
+									this.btnType = {
+										tip: '请确认以上信息如实无误!',
+										btns: [
+											{
+												str: '保存',
+												color: '#FF9652',
+												fn: async () => {
+													await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+														await this.$loading.hide();
+														await this.$confirm('保存成功!',[{text:'知道了',onPress:async ()=>{
+															await this.$bit.router.replace('/list_lsjl');
+														}}])
+													})
+												}
+											},
+											{
+												str: `分享二维码给${this.configName.ydStr}`,
+												color: '#FF9652',
+												fn: async () => {
+													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+														await this.$bit.signature(this.ywbh).then(async res2=>{
+															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																	await this.$loading.hide();
+																	await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+																		await this.$bit.router.replace('/list_lsjl');
+																	}}])
 																})
 															})
 														})
-													}
+													})
 												}
-											]
-										};
-									}) 
+											}
+										]
+									}; 
 								}else{
 									this.btnType = {
 										tip: '请确认以上信息如实无误!',
