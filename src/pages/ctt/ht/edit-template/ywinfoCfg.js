@@ -595,6 +595,27 @@ let translateBaseData = (data) => {
     //期房老合同字段
     let oldqfhtzdResult = data.oldqfhtzd || []
     oldqfhtzdResult = oldqfhtzdResult[0] || {}
+    if(oldqfhtzdResult.bargain25_1!=null){
+        oldqfhtzdResult.bargain25_1=oldqfhtzdResult.bargain25_1.replace(/\\r\\n/g,'<br>')
+    }
+    if(oldqfhtzdResult.bargain25_2!=null){
+        oldqfhtzdResult.bargain25_2=oldqfhtzdResult.bargain25_2.replace(/\\r\\n/g,'<br>')
+    }
+    if(oldqfhtzdResult.bargain25_3!=null){
+        oldqfhtzdResult.bargain25_3=oldqfhtzdResult.bargain25_3.replace(/\\r\\n/g,'<br>')
+    }
+    if(oldqfhtzdResult.bargain25_4!=null){
+        oldqfhtzdResult.bargain25_4=oldqfhtzdResult.bargain25_4.replace(/\\r\\n/g,'<br>')
+            .replace(/出卖人（签章）：/g,'').replace(/买受人（签章）：/g,'')
+            .replace(/【法定代表人】：/g,'').replace(/【委托代理人】：/g,'')
+            .replace(/法定代表人：/g,'').replace(/委托代理人：/g,'')
+            .replace(/【/g,'').replace(/】：/g,'').replace(/】/g,'').replace(/（签章）/g,'')
+            .replace(/法定代表人：/g,'').replace(/委托代理人：/g,'')
+            .replace(/出卖人：/g,'').replace(/买受人：/g,'')
+            .replace(/法定代表人/g,'').replace(/委托代理人/g,'')
+            .replace(/出卖人/g,'').replace(/买受人/g,'')
+            .replace(/年/g,'').replace(/月/g,'').replace(/日/g,'').replace(/签于/g,'')
+    }
 
     //合同字段信息
     let htcolResult = data.htcol || []
