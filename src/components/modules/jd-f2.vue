@@ -106,14 +106,6 @@
 											v-model="f.tnjzmj"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input 
-											disabled 
-											auto-grow 
-											label="所在层"
-											v-model="f.qsc"
-										></bit-input>
-									</v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>	
@@ -185,6 +177,9 @@ export default {
 		},
 		validate() {
 			return this.$refs.form_jd_f2.validate();
+		},
+		canEdit(){
+			return this.$bit.canEditJDFn(this.data,this.confirm);
 		}
 	}
 };

@@ -384,7 +384,7 @@
 				</div>
 			</template>
 			<!-- 串案提示 -->
-			<template v-if="ywdy.hddy.xtmc == '一体化' && ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && modulesData.hd.hdwzh != '首活动'">
+			<template v-if="ywdy.hddy.xtmc == '一体化' && ywdy.hddy.hdjgx && ywdy.hddy.hdjgx == '串案' && modulesData.hd.hdwzh != '首活动'">
 				<div class="modules-div" v-if="xsywbhData.ywbh">
 					<div class="btn-div">
 						<v-row justify="center">
@@ -732,7 +732,7 @@ export default {
 			await this.$api
 				.queryDetailData({ ywbh: this.ywbh })
 				.then(async res => {
-					this.modulesData = await this.$bit.modulesData(res);
+					this.modulesData = await this.$bit.modulesDataFn(res);
 					//初始赋值
 
 					this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0] ? this.modulesData.jd_ql.syq[0] : {};
@@ -1149,7 +1149,7 @@ export default {
 								};
 							}
 						}
-					} else if (this.confirmData.yd_qlrsfty == '同意' && this.roleTypeData.jdLen == 0) {
+					} else if (this.confirmData.yd_qlrsfty == '同意') {
 						//已登 都同意 没有将登
 						this.btnType = {
 							tip: `确认以上信息如实有效`,
@@ -1345,7 +1345,7 @@ export default {
 			}
 
 			//现房 //创建人
-			if (this.ywdy.hddy.llywmc.indexOf('期房') != -1 || this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
+			if (this.ywdy.hddy.llywmc.indexOf('现房') != -1&&+this.modulesData.hd.ywxlxh==18297) {
 				if (this.roleTypeData.isJd == '是' && this.roleTypeData.hasJd == '是' && this.roleTypeData.hasYd == '是') {
 					//已网签 是买方发起  未网签 开发商发起
 					if (this.modulesData.hd.cjrdwxh == this.grInfo.dwinfo.dwxh && this.modulesData.hd.cjrxh == this.grInfo.grxh) {

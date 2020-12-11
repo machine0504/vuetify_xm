@@ -98,7 +98,7 @@
 				</v-dialog>
 			</v-app-bar>
 			<!-- 路由 -->
-			<v-content v-if="routerShow" style="width: 100%;height: 100%;">
+			<v-content v-if="routerShow" style="width: 100%;height: 100%;" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
 				<keep-alive><router-view v-if="$route.meta.keepAlive"></router-view></keep-alive>
 				<router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect"></router-view>
 			</v-content>
@@ -153,6 +153,7 @@ export default {
 	name: 'App',
 	data() {
 		return {
+		hiddenLoad:false,
 			//导航抽屉
 	  drawer:false,
 	  dqjs:'',
@@ -190,7 +191,8 @@ export default {
 	    hideOverlayCity:this.hideOverlayCity,
 			fnScan:this.fnScan,
 			handleFiles:this.handleFiles,
-			refreshCurrentPageFn:this.refreshCurrentPageFn
+			refreshCurrentPageFn:this.refreshCurrentPageFn,
+			hiddenLoadFn:this.hiddenLoadFn
 	  }
 	},
 	computed: {
@@ -459,7 +461,11 @@ export default {
 				}
 			}
 		},
-
+		//隐藏加载
+		hiddenLoadFn(type){
+			this.hiddenLoad = type;
+		},
+		
 		handleFiles(f) {
 			f.stopPropagation();
 			f.preventDefault();
@@ -753,7 +759,7 @@ export default {
 .silde-tools{
 	position: fixed;
 	right:0;
-	bottom: 30px;
+	bottom: 100px;
 	z-index: 4;
 	display: flex;
 	flex-direction: column;
@@ -770,7 +776,7 @@ export default {
 	height: 50px;
 	border-radius: 2px;
 	overflow: hidden;
-	opacity: .8;
+	opacity: .65;
 	position: relative;
 	cursor: pointer;
 	margin-top: 1px;

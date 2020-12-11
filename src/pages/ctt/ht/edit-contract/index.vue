@@ -150,6 +150,7 @@ import {
     defaultSwitchConfig
 } from '@/pages/ctt/ht/edit-template/cfg'
 import {
+    htisEditableList,
     inputCfgInfoList,
     checkboxCfgInfoList,
     switchCfgInfoList,
@@ -252,14 +253,21 @@ export default {
          * @param event
          */
         inputClickEventHandler(event) {
-
-            if (!this.isEditable) {
-                return
-            }
             let inputId = event
             if (event instanceof Event) {
                 inputId = event.target['id']
             }
+
+            console.log(htisEditableList)
+            let editable=this.isEditable
+            if(htisEditableList&&htisEditableList[inputId]!=null){
+                editable=htisEditableList[inputId]
+            }
+            console.log(editable)
+            if (!editable) {
+                return
+            }
+
             let inputConfig = this.inputCfgInfo[inputId]
             if (!inputConfig) {
                 inputConfig = inputCfgInfoList[inputId]
@@ -386,13 +394,20 @@ export default {
          * @param event
          */
         checkboxClickEventHandler(event) {
-            if (!this.isEditable) {
-                return
-            }
             let checkboxId = event
             if (event instanceof Event) {
                 checkboxId = event.target['id']
             }
+            console.log(htisEditableList)
+            let editable=this.isEditable
+            if(htisEditableList&&htisEditableList[checkboxId]!=null){
+                editable=htisEditableList[checkboxId]
+            }
+            console.log(editable)
+            if (!editable) {
+                return
+            }
+
             let dom = document.getElementById(checkboxId)
             let checkboxConfig = this.checkboxCfgInfo[checkboxId]
             if (!checkboxConfig) {
@@ -418,13 +433,21 @@ export default {
          * @param event
          */
         switchClickEventHandler(event) {
-            if (!this.isEditable) {
-                return
-            }
+
             let switchId = event
             if (event instanceof Event) {
                 switchId = event.target['id']
             }
+            console.log(htisEditableList)
+            let editable=this.isEditable
+            if(htisEditableList&&htisEditableList[switchId]!=null){
+                editable=htisEditableList[switchId]
+            }
+            console.log(editable)
+            if (!editable) {
+                return
+            }
+
             let dom = document.getElementById(switchId).getElementsByTagName('span')
             if (dom[0] && dom[1]) {
                 let switchConfig = this.switchCfgInfo[switchId]
@@ -569,22 +592,51 @@ export default {
             if (!this.isEditable && !isFirstInit) {
                 onlyYwInfo = true
             }
+
+
+            let htCheckIds = []
+            if (htnrHtml) {
+                htCheckIds = htnrHtml.match(/ht-checkbox-\d+/g);
+                htCheckIds = new Set(htCheckIds)
+            }
+            console.log('htCheckIds',htCheckIds)
+            for (let checkbokId of htCheckIds) {
+                if(this.isComponent){
+                    htisEditableList[checkbokId]=this.isEditable
+                }
+            }
+
+            let htSwitchIds = []
+            if (htnrHtml) {
+                htSwitchIds = htnrHtml.match(/ht-switch-\d+/g);
+                htSwitchIds = new Set(htSwitchIds)
+            }
+            console.log('htSwitchIds',htSwitchIds)
+            for (let switchId of htSwitchIds) {
+                if(this.isComponent) {
+                    htisEditableList[switchId] = this.isEditable
+                }
+            }
+
             //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
             let htInputIds = []
             if (htnrHtml) {
                 htInputIds = htnrHtml.match(/ht-input-\d+/g);
                 htInputIds = new Set(htInputIds)
             }
-            console.log(htInputIds)
+            console.log('htInputIds',htInputIds)
 
             //循环所有输入框
             for (let inputId of htInputIds) {
+                if(this.isComponent){
+                    htisEditableList[inputId]=this.isEditable
+                }
+
                 let inputDomCfg = this.inputCfgInfo[inputId]
                 if (!inputDomCfg) {
                     inputDomCfg = this.getDefaultInputConfigObj(inputId)
                     this.inputCfgInfo[inputId] = inputDomCfg
                 }
-
 
                 let inputDom = document.getElementById(inputId)
                 if (inputDom) {
@@ -850,6 +902,7 @@ export default {
          * 合同展示页面初始化
          */
         async contractInitOnMounted() {
+
             //查业务以保存的信息
             let ywInfo = await queryContractDataByYwbh({
                 ywbh: this.ywbh,
@@ -926,8 +979,6 @@ export default {
                 this.checkboxCfgInfo = editCheckboxCfg
                 this.switchCfgInfo = editSwitchCfg
                 this.getEditDom().innerHTML = editContentHtml
-
-
 
                 await this.initHtContentInputText(editContentHtml, this.ywInfo,false,true)
                 //缓存一份原始的html,保存时使用

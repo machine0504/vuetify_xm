@@ -28,6 +28,14 @@ export default [ {
 			auth: true
 		}
 	}, {
+		path: '/applyzy_xf2',
+		name: 'applyzy_xf2',
+		component: ( ) => import( '@/pages/apply/applyzy_xf2' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
 		path: '/applyzy_self_multiple',
 		name: 'applyzy_self_multiple',
 		component: ( ) => import( '@/pages/apply/applyzy_self_multiple' ),
@@ -102,6 +110,14 @@ export default [ {
 		path: '/validatecode',
 		name: 'validatecode',
 		component: ( ) => import( '@/pages/validatecode/validatecode' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/validatecode_xf',
+		name: 'validatecode_xf',
+		component: ( ) => import( '@/pages/validatecode/validatecode_xf' ),
 		meta: {
 			keepAlive: true,
 			auth: true

@@ -209,12 +209,12 @@ export default {
 <style scoped>
 .bit-signature {
   position: fixed;
-  top: 48px;
+  top: 60px;
   left: 0;
   right: 0;
   bottom: 0;
   background: #fff;
-  z-index: 1;
+  z-index: 4;
   padding: 24px 12px;
 }
 .canvasWrap {

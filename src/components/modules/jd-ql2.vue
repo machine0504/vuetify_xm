@@ -2,32 +2,34 @@
 	<!-- 将登权利 -->
 	<div class="modules-div">
 		<v-form ref="form_jd_ql2" lazy-validation>
-			<div class="bit-title">
+			<div class="bit-title" v-if="!notitle">
 				<bit-title :title="title">
-					<template slot="btn">
+					<!-- <template slot="btn" v-if="canEdit()">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
-					</template>
+					</template> -->
 				</bit-title>
 			</div>
 			<!-- 所有权 -->
-			<template>
+			<template v-if="ywdy.hddy.hdczqllb=='所有权'">
 				<template v-if="data.jd_ql.syq.length == 0">
 					<div class="modules-content"></div>
 				</template>
 				<template v-if="data.jd_ql.syq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.syq" :key="'index_jd_ql_syq' + index">
 						<v-card outlined>
-							<div class="del-btn-div">
+							<!-- <div class="del-btn-div" v-if="canEdit()">
 								<v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-							</div>
+							</div> -->
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
+											:disabled="!canEdit()&&+ql.sfyx!=1"
 											required
 											auto-grow
 											label="全称"
 											v-model="ql.zjhm"
+											@change="qlrChange($event, 'syq', ql)"
 											:items="syqrOpts"
 											itemValue="zjhm"
 											itemText="grqch"
@@ -35,6 +37,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
+											:disabled="!canEdit()&&+ql.sfyx!=1"
 											required
 											auto-grow
 											label="共有情况"
@@ -46,6 +49,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ql.gyqk == '按份共有'">
 										<bit-input
+											:disabled="!canEdit()&&+ql.sfyx!=1"
 											required
 											auto-grow 
 											label="共有份额" 
@@ -136,25 +140,116 @@
 			</template>
 			
 			<!-- 抵押权 -->
-			<template>
+			<!-- 首次抵押时，显示分组名称为：抵押权；二次抵押时，显示分组名称为：新抵押权。 -->
+			<template v-if="ywdy.hddy.hdczqllb=='抵押权'">
 				<template v-if="data.jd_ql.dyq.length == 0">
 					<div class="modules-content"></div>
 				</template>
 				<template v-if="data.jd_ql.dyq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.dyq" :key="'index_jd_ql_dyq' + index">
 						<v-card outlined>
-							<div class="del-btn-div">
+							<!-- <div class="del-btn-div" v-if="canEdit()">
 								<v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-							</div>
+							</div> -->
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input 
-											disabled 
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
+										<bit-select
+											:disabled="!canEdit()&&+ql.sfyx!=1"
+											required
+											auto-grow
+											label="贷款类别"
+											v-model="ql.dklb"
+											:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
+										></bit-select>
+									</v-col>
+									<!-- 权利必须关联到人 不显示2020-11-29 -->
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" style="display: none;">
+										<bit-select 
+											:disabled="!canEdit()&&+ql.sfyx!=1"
 											required 
 											auto-grow 
-											label="权利类型" 
-											v-model="ql.qllx"
+											label="全称" 
+											v-model="ql.zjhm" 
+											@change="qlrChange($event, 'dyq', ql)"
+											:items="dyqrOpts" 
+											itemValue="zjhm" 
+											itemText="grqch" 
+										></bit-select>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-date 
+											:disabled="!canEdit()&&+ql.sfyx!=1"
+											required 
+											auto-grow 
+											date 
+											label="债务履行起始日期" 
+											placeholder="请选择日期" 
+											v-model="ql.qlqsrq" 
+											:max="ql.qljsrq" 
+											:rules="formRules.NOEmpty"
+										></bit-date>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-date 
+											:disabled="!canEdit()&&+ql.sfyx!=1"
+											required 
+											auto-grow 
+											date 
+											label="债务履行终止日期" 
+											placeholder="请选择日期" 
+											v-model="ql.qljsrq" 
+											:min="ql.qlqsrq"
+											:rules="formRules.NOEmpty"
+										></bit-date>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input 
+											:disabled="!canEdit()&&+ql.sfyx!=1"
+											required 
+											uppercase 
+											auto-grow 
+											label="抵押物价值" 
+											v-model="ql.pgjg" 
+											suffix="元" 
+											:rules="formRules.moneyRules"
+										></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input 
+											:disabled="!canEdit()&&+ql.sfyx!=1"
+											required 
+											uppercase 
+											auto-grow 
+											label="被担保债权数额" 
+											placeholder="请输入金额"
+											v-model="ql.cjjg" 
+											suffix="元" 
+											:rules="formRules.moneyRules"
+										></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input 
+											disabled
+											auto-grow 
+											label="抵押合同号" 
+											v-model="data.hd.ywbh" 
+										></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input 
+											disabled
+											auto-grow 
+											label="借款合同号" 
+											v-model="data.hd.ywbh" 
+										></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input 
+											:disabled="!canEdit()&&+ql.sfyx!=1"
+											auto-grow 
+											label="担保范围" 
+											v-model="ql.wqqk" 
 										></bit-input>
 									</v-col>
 								</v-row>
@@ -165,25 +260,97 @@
 			</template>
 			
 			<!-- 用益权 -->
-			<template>
+			<template v-if="ywdy.hddy.hdczqllb=='用益权'">
 				<template v-if="data.jd_ql.yyq.length == 0">
 					<div class="modules-content"></div>
 				</template>
 				<template v-if="data.jd_ql.yyq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.yyq" :key="'index_jd_ql_yyq' + index">
 						<v-card outlined>
-							<div class="del-btn-div">
+							<!-- <div class="del-btn-div" v-if="canEdit()">
 								<v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-							</div>
+							</div> -->
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input 
-											disabled 
+										<template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
+											<bit-input 
+												disabled 
+												auto-grow 
+												label="权证号" 
+												v-model="ql.djywzmzshm"
+											></bit-input>
+										</template>
+										<template v-else>
+											<bit-input 
+												disabled 
+												auto-grow 
+												label="权证号" 
+												v-model="ql.jyywzmzshm"
+											></bit-input>
+										</template>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-select 
+											:disabled="!canEdit()&&+ql.sfyx!=1"
 											required 
 											auto-grow 
-											label="权利类型" 
-											v-model="ql.qllx"
+											label="全称" 
+											v-model="ql.zjhm" 
+											@change="qlrChange($event, 'yyq', ql)"
+											:items="yyqrOpts" 
+											itemValue="zjhm" 
+											itemText="grqch" 
+										></bit-select>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-date 
+											:disabled="!canEdit()&&+ql.sfyx!=1"
+											required 
+											auto-grow 
+											date 
+											label="合同生效日期" 
+											placeholder="请选择日期" 
+											v-model="ql.htsxrq" 
+											:max="ql.htzzrq" 
+											:rules="formRules.NOEmpty"
+										></bit-date>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-date 
+											:disabled="!canEdit()&&+ql.sfyx!=1"
+											required 
+											auto-grow 
+											date 
+											label="权利起始日期" 
+											placeholder="请选择日期" 
+											v-model="ql.qlqsrq" 
+											:max="ql.qljsrq"
+											:rules="formRules.NOEmpty"
+										></bit-date>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-date 
+											:disabled="!canEdit()&&+ql.sfyx!=1"
+											required 
+											auto-grow 
+											date 
+											label="权利结束日期" 
+											placeholder="请选择日期" 
+											v-model="ql.qljsrq" 
+											:min="ql.qlqsrq"
+											:rules="formRules.NOEmpty"
+										></bit-date>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input 
+											disabled
+											uppercase 
+											auto-grow 
+											label="出租价格" 
+											v-model="ql.cjjg" 
+											suffix="元" 
+											:rules="formRules.moneyRules"
 										></bit-input>
 									</v-col>
 								</v-row>
@@ -194,25 +361,94 @@
 			</template>
 			
 			<!-- 限制权 -->
-			<template>
+			<template v-if="ywdy.hddy.hdczqllb=='限制权'">
 				<template v-if="data.jd_ql.xzq.length == 0">
 					<div class="modules-content"></div>
 				</template>
 				<template v-if="data.jd_ql.xzq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.xzq" :key="'index_jd_ql_xzq' + index">
 						<v-card outlined>
-							<div class="del-btn-div">
+							<!-- <div class="del-btn-div" v-if="canEdit()">
 								<v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-							</div>
+							</div> -->
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input 
-											disabled 
+										<template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
+											<bit-input 
+												disabled 
+												auto-grow 
+												label="权证号" 
+												v-model="ql.djywzmzshm"
+											></bit-input>
+										</template>
+										<template v-else>
+											<bit-input 
+												disabled 
+												auto-grow 
+												label="权证号" 
+												v-model="ql.jyywzmzshm"
+											></bit-input>
+										</template>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-select 
+											:disabled="!canEdit()&&+ql.sfyx!=1"
 											required 
 											auto-grow 
-											label="权利类型" 
-											v-model="ql.qllx"
+											label="全称" 
+											v-model="ql.zjhm" 
+											@change="qlrChange($event, 'yyq', ql)"
+											:items="yyqrOpts" 
+											itemValue="zjhm" 
+											itemText="grqch" 
+										></bit-select>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-date 
+											:disabled="!canEdit()&&+ql.sfyx!=1"
+											required 
+											auto-grow 
+											date 
+											label="合同生效日期" 
+											placeholder="请选择日期" 
+											v-model="ql.htsxrq" 
+											:max="ql.htzzrq" 
+											:rules="formRules.NOEmpty"
+										></bit-date>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-date 
+											:disabled="!canEdit()&&+ql.sfyx!=1"
+											required 
+											auto-grow 
+											date 
+											label="权利起始日期" 
+											placeholder="请选择日期" 
+											v-model="ql.qlqsrq" 
+											:max="ql.qljsrq"
+											:rules="formRules.NOEmpty"
+										></bit-date>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-date 
+											:disabled="!canEdit()&&+ql.sfyx!=1"
+											required 
+											auto-grow 
+											date 
+											label="权利结束日期" 
+											placeholder="请选择日期" 
+											v-model="ql.qljsrq" 
+											:min="ql.qlqsrq"
+											:rules="formRules.NOEmpty"
+										></bit-date>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input 
+											disabled
+											auto-grow 
+											label="物权情况" 
+											v-model="ql.wqqk" 
 										></bit-input>
 									</v-col>
 								</v-row>
@@ -288,7 +524,16 @@ export default {
 		data:{
 			deep: true,
 			handler(nVal, oVal){
-				console.log(1,nVal)
+				if(this.ywdy.hddy.hdczqllb=='所有权'){
+					nVal.jd_ql.syq.forEach(val=>{
+						val.cjjg = nVal.yd_ql.syq[0].cjjg;
+					})
+				}
+				if(this.ywdy.hddy.hdczqllb=='用益权'){
+					nVal.jd_ql.yyq.forEach(val=>{
+						val.cjjg = nVal.yd_ql.yyq[0].cjjg;
+					})
+				}
 			}
 		}
 	},
@@ -304,6 +549,9 @@ export default {
 		},
 		validate() {
 			return this.$refs.form_jd_ql2.validate();
+		},
+		forceUpdate(){
+			this.$forceUpdate();
 		},
 		//返回syqrOpts
 		syqrOptsFn(){
@@ -344,6 +592,43 @@ export default {
 					}
 				});
 			}
+		},
+		//权利人更改
+		qlrChange(e, type, ql) {
+			if (type == 'syq') {
+				this.syqrOpts.forEach(val => {
+					if (val.zjhm == e) {
+						ql.grqch = val.grqch;
+						ql.zjhm = val.zjhm;
+						ql.zjlb = val.zjlb;
+						ql.lxdh = val.lxdh;
+						ql.grxh = val.grxh ? val.grxh : '';
+					}
+				});
+			} else if (type == 'dyq') {
+				this.dyqrOpts.forEach(val => {
+					if (val.zjhm == e) {
+						ql.grqch = val.grqch;
+						ql.zjhm = val.zjhm;
+						ql.zjlb = val.zjlb;
+						ql.lxdh = val.lxdh;
+						ql.grxh = val.grxh ? val.grxh : '';
+					}
+				});
+			} else if (type == 'yyq') {
+				this.yyqrOpts.forEach(val => {
+					if (val.zjhm == e) {
+						ql.grqch = val.grqch;
+						ql.zjhm = val.zjhm;
+						ql.zjlb = val.zjlb;
+						ql.lxdh = val.lxdh;
+						ql.grxh = val.grxh ? val.grxh : '';
+					}
+				});
+			}
+		},
+		canEdit(){
+			return this.$bit.canEditJDFn(this.data,this.confirm);
 		}
 	}
 };
