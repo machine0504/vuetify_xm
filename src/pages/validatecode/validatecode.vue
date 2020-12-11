@@ -546,7 +546,7 @@ export default {
 			await this.$api
 				.queryDetailData({ ywbh: this.ywbh })
 				.then(async res => {
-					this.modulesData = await this.$bit.modulesData(res);
+					this.modulesData = await this.$bit.modulesDataFn(res);
 					//初始赋值
 					this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0] ? this.modulesData.jd_ql.syq[0] : {};
 					this.qlDefaultData.jd.dyq = this.modulesData.jd_ql.dyq[0] ? this.modulesData.jd_ql.dyq[0] : {};
@@ -1341,9 +1341,7 @@ export default {
 				} else if (this.autofill.indexOf('yd') != -1) {
 					grlb = this.returnGRLBFn('yd');
 				}
-				await this.$api
-					.ywDisagree({ ywbh: this.ywbh, sfty: '不同意', yjnr: this.yjData.yjnr, ...{ sfyd, qllb, grlb } })
-					.then(async res => {
+				await this.$api.ywDisagree({ ywbh: this.ywbh, sfty: '不同意', yjnr: this.yjData.yjnr, ...{ sfyd, qllb, grlb } }).then(async res => {
 						await this.$loading.hide();
 						await this.$confirm('提交成功', [
 							{

@@ -6,7 +6,11 @@ html,body{
 }
 
 /* primary: '#1976d2',secondary: '#424242',accent: '#82b1ff',error: '#ff5252',bitwait:'#4c9ed9' */
-
+.bit-hidden{
+	width: 0 !important;
+	height: 0 !important;
+	opacity: 0 !important;
+}
 .v-application .bitwait{
 	background-color: #f5f5f5 !important;
 	/* background-image: linear-gradient(to left, #FFB85B, #FF9B5B, #FF9652)!important; */
@@ -429,7 +433,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 
 /* bit-button */
 .bit-button.v-btn{
-	height: 48px !important;
+	height: 45px !important;
 	letter-spacing: 0.5px !important;
 	margin-top: 2px !important;
 	margin-bottom: 2px !important;
