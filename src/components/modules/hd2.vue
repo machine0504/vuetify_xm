@@ -27,7 +27,7 @@
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 								<bit-select
-									:disabled="data.hd.hdwzh != '首活动' || disabled"
+									:disabled="!canEdit()"
 									label="业务细类名称"
 									v-model="data.hd.ywxlxh"
 									:items="ywdy.ywxl"
@@ -39,7 +39,7 @@
 							<template v-if="+data.hd.ywxlxh == 18297">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input
-										:disabled="data.hd.hdwzh != '首活动' || disabled"
+										:disabled="!canEdit()"
 										required
 										uppercase
 										auto-grow
@@ -55,7 +55,7 @@
 								<template v-if="ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
-											:disabled="data.hd.hdwzh != '首活动' || disabled"
+											:disabled="!canEdit()"
 											required
 											uppercase
 											auto-grow
@@ -70,7 +70,7 @@
 								<template v-else-if="ywdy.hddy.hdczqllb.indexOf('抵押权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											:disabled="data.hd.hdwzh != '首活动' || disabled" 
+											disabled
 											auto-grow 
 											date 
 											label="申请日期" 
@@ -82,7 +82,7 @@
 								<template v-else-if="ywdy.hddy.hdczqllb.indexOf('用益权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
-											:disabled="data.hd.hdwzh != '首活动' || disabled"
+											:disabled="!canEdit()"
 											required
 											uppercase
 											auto-grow
@@ -168,6 +168,9 @@ export default {
 		},
 		validate() {
 			return this.$refs.form_hd2.validate();
+		},
+		canEdit(){
+			return this.$bit.canEditYDFn(this.data,this.confirm);
 		}
 	}
 };
