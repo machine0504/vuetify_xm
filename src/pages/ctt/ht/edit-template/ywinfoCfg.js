@@ -1,3 +1,7 @@
+import {
+    oldqfhtzdItems_tl
+} from '@/pages/ctt/ht/edit-template/ywinfoCfg-oldqfhtzd_tl'
+
 let jdrItems = [
     {name: '全称', id: 'jdr#jdrqch'},
     {name: '证件名称', id: 'jdr#zjlb'},
@@ -258,6 +262,7 @@ let htcolItems_lygclf= [
     {name:'双方约定其他事项',id:'htcol#ydqtsx'}
 ]
 
+
 let all = [
     {
         name: '将登人',
@@ -451,12 +456,24 @@ let htcol_lygclf = [
     },
 ]
 
+let oldqfhtzd_tl = [
+    {
+        name: '老期房合同字段',
+        id: 'htcol',
+        children: oldqfhtzdItems_tl,
+    },
+]
+
 export const applyItems = (keyword) => {
     if (keyword) {
         if (keyword.indexOf('买卖') !== -1) {
             if(keyword.indexOf('存量房') !== -1 && window.baseConfig.versionType.indexOf('连云港') !== -1
                 && syq[syq.length-1].name!="合同字段"){
                 syq.push(...htcol_lygclf,)
+            }
+            if(keyword.indexOf('商品现房买卖合同(已期房备案)') !== -1 && window.baseConfig.versionType.indexOf('铜陵') !== -1
+                && syq[syq.length-1].name!="老期房合同字段"){
+                syq.push(...oldqfhtzd_tl,)
             }
             return syq
         }
