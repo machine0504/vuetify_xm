@@ -384,7 +384,7 @@
 				</div>
 			</template>
 			<!-- 串案提示 -->
-			<template v-if="ywdy.hddy.xtmc == '一体化' && ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && modulesData.hd.hdwzh != '首活动'">
+			<template v-if="ywdy.hddy.xtmc == '一体化' && ywdy.hddy.hdjgx && ywdy.hddy.hdjgx == '串案' && modulesData.hd.hdwzh != '首活动'">
 				<div class="modules-div" v-if="xsywbhData.ywbh">
 					<div class="btn-div">
 						<v-row justify="center">

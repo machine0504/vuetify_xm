@@ -226,6 +226,7 @@ export default {
 			});
 		},
 		canEdit(){
+			console.log(this.$bit.canEditJDFn(this.data,this.confirm))
 			return this.$bit.canEditJDFn(this.data,this.confirm);
 		},
 		//扫码时可编辑
