@@ -32,7 +32,8 @@
 							/>
 							<v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon>
 						</v-btn>
-						<v-btn icon color="pink" style="margin: 0 1px;"><v-icon style="color: #fff;"></v-icon></v-btn>
+						<v-btn icon v-if="helpDoc" style="margin: 0 1px;" @click="()=>$router.replace('/help/list')"><v-icon style="color: #fff;">mdi-help</v-icon></v-btn>
+						<!-- <v-btn icon color="pink" style="margin: 0 1px;"><v-icon style="color: #fff;"></v-icon></v-btn> -->
 					</template>
 					<template v-if="+appBar.logoType > 1">
 						<v-img width="47" height="25" style="margin: 0 1px;margin-right:42px;margin-bottom:4px;" src="@/assets/applogo3.jpg"></v-img>
@@ -160,6 +161,8 @@ export default {
 			overlay_city:false,
 			routerShow: true,
 			dialog: true,
+			//盐城帮助文档
+			helpDoc:false,
 			appShow: true,
 			dqversion: '',
 			fwversion: '',
@@ -201,6 +204,16 @@ export default {
 	async created() {
 		await this.load();
 	},
+	watch:{
+		dqCity(nval){
+			if(nval.indexOf('盐城')!=-1){
+				this.helpDoc=true
+			}
+			else{
+				this.helpDoc=false
+			}
+		}
+	},
 	async mounted() {
 		await this.getConfigFn(async ()=>{
 			if (window.cordova) {
@@ -212,6 +225,12 @@ export default {
 			}
 		});
 		 window.addEventListener("scroll", this.scrollFn,false);
+		if(this.dqCity.indexOf('盐城')!=-1){
+			this.helpDoc=true
+		}
+		else{
+			this.helpDoc=false
+		}
 	},
 	methods: {
 		homeselect(data){
