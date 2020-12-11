@@ -410,7 +410,7 @@ const housesGroupFn = ( data ) => {
 }
 
 //7 大块
-const modulesData = async ( data ) => {
+const modulesDataFn = async ( data ) => {
 	let returnModulesData = Object.assign( {}, data );
 	returnModulesData.kdxx = data.kdxx ? data.kdxx : [ ];
 	returnModulesData.zjr = data.zjr ? data.zjr : [ ];
@@ -437,7 +437,6 @@ const modulesData = async ( data ) => {
 
 //返回modulesConfig 
 const returnModulesConfigFn = async ( ywdy, ywxh, ywxl ) => {
-	console.log( 555555, ywxl, window.baseConfig.versionType )
 	return new Promise( ( resolve, reject ) => {
 		if ( ywdy.hddy.xtmc == '一体化' ) {
 			let returnConfig;
@@ -535,6 +534,9 @@ const returnTodayFn = ()=>{
 	}
 }
 
+
+
+
 //是否是首次抵押
 //所有权人与抵押完全匹配 为首次 否则为二次抵押
 const isSCDYFn = ( modulesData ) => {
@@ -596,7 +598,7 @@ const isSCDYFn = ( modulesData ) => {
 //当前登录人是否将登
 const	isJDFn = (modulesData,hddy)=>{
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
-	let isJDStr = '';
+	let isJDStr = '否';
 	if(modulesData.jd_gr&&modulesData.jd_gr.length>0){
 		modulesData.jd_gr.forEach(val=>{
 			if(hddy.hdczqllb==val.qllb&&(val.grlb=='受让方'||val.grlb=='承租方'||val.grlb=='抵押权人'||val.grlb=='限制方')){
@@ -673,11 +675,12 @@ const returnQLRLenFn = (modulesData,hddy)=>{
 	return returnQLRLenObj;
 }
 
-//自动添加登录人为将登人和将登权利 非家庭单位为代理人
+//自动添加登录人为将登人 非家庭单位为代理人
 const addJDGRFn = (modulesData,hddy)=>{
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	//判断登录人是否是将登
-	let isJD = isJDFn(modulesData);
+	let isJD = isJDFn(modulesData,hddy);
+	console.log(isJD)
 	if(isJD=='否'){
 		if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 			//个人
@@ -697,10 +700,8 @@ const addJDGRFn = (modulesData,hddy)=>{
 				fzjg:grInfo.fzjg?grInfo.fzjg:'',
 				sfyx: '1'
 			});
-			//个人权利
-			
 		}else{
-			//单位 代理人
+			//单位
 			modulesData.jd_gr.unshift({
 				qllb: hddy.hdczqllb,
 				grlb: retrunGRLBFn(hddy).jd,
@@ -772,7 +773,8 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			// jyywzmzshm: modulesData.yd_ql.dyq[0].jyywzmzshm?modulesData.yd_ql.dyq[0].jyywzmzshm:'',
 			qllx: modulesData.yd_ql.syq[0].qllx?modulesData.yd_ql.syq[0].qllx:'',
 			pgjg: modulesData.yd_ql.syq[0].pgjg?modulesData.yd_ql.syq[0].pgjg:'',
-			qlxz: modulesData.yd_ql.syq[0].qlxz?modulesData.yd_ql.syq[0].qlxz:''
+			qlxz: modulesData.yd_ql.syq[0].qlxz?modulesData.yd_ql.syq[0].qlxz:'',
+			sfyx:'1'
 		}
 		modulesData.jd_ql.syq.unshift({...defaultQLObj,...defaultGRObj,...data});
 	}else if(hddy.hdczqllb=='抵押权'){
@@ -789,7 +791,8 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			// jyywzmzshm: modulesData.yd_ql.dyq[0].jyywzmzshm?modulesData.yd_ql.dyq[0].jyywzmzshm:'',
 			qllx: modulesData.yd_ql.dyq[0].qllx?modulesData.yd_ql.dyq[0].qllx:'',
 			pgjg: modulesData.yd_ql.dyq[0].pgjg?modulesData.yd_ql.dyq[0].pgjg:'',
-			qlxz: modulesData.yd_ql.dyq[0].qlxz?modulesData.yd_ql.dyq[0].qlxz:''
+			qlxz: modulesData.yd_ql.dyq[0].qlxz?modulesData.yd_ql.dyq[0].qlxz:'',
+			sfyx:'1'
 		}
 		modulesData.jd_ql.dyq.unshift({...defaultQLObj,...defaultGRObj,...data});
 	}else if(hddy.hdczqllb=='用益权'){
@@ -806,7 +809,8 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			// jyywzmzshm: modulesData.yd_ql.yyq[0].jyywzmzshm?modulesData.yd_ql.yyq[0].jyywzmzshm:'',
 			qllx: modulesData.yd_ql.yyq[0].qllx?modulesData.yd_ql.yyq[0].qllx:'',
 			pgjg: modulesData.yd_ql.yyq[0].pgjg?modulesData.yd_ql.yyq[0].pgjg:'',
-			qlxz: modulesData.yd_ql.yyq[0].qlxz?modulesData.yd_ql.yyq[0].qlxz:''
+			qlxz: modulesData.yd_ql.yyq[0].qlxz?modulesData.yd_ql.yyq[0].qlxz:'',
+			sfyx:'1'
 		}
 		modulesData.jd_ql.yyq.unshift({...defaultQLObj,...defaultGRObj,...data});
 	}else if(hddy.hdczqllb=='限制权'){
@@ -823,7 +827,8 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			// jyywzmzshm: modulesData.yd_ql.xzq[0].jyywzmzshm?modulesData.yd_ql.xzq[0].jyywzmzshm:'',
 			qllx: modulesData.yd_ql.xzq[0].qllx?modulesData.yd_ql.xzq[0].qllx:'',
 			pgjg: modulesData.yd_ql.xzq[0].pgjg?modulesData.yd_ql.xzq[0].pgjg:'',
-			qlxz: modulesData.yd_ql.xzq[0].qlxz?modulesData.yd_ql.xzq[0].qlxz:''
+			qlxz: modulesData.yd_ql.xzq[0].qlxz?modulesData.yd_ql.xzq[0].qlxz:'',
+			sfyx:'1'
 		}
 		modulesData.jd_ql.xzq.unshift({...defaultQLObj,...defaultGRObj,...data});
 	}
@@ -834,7 +839,7 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 const addDLRFn = (modulesData,hddy,type)=>{
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	if(type=='yd'||type=='YD'||type=='yD'||type=='Yd'||type=='已登'){
-		if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||(grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1&&isYDFn(modulesData,hddy)=='是')){	
+		if((grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1&&isYDFn(modulesData,hddy)=='否')||(grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1&&isYDFn(modulesData,hddy)=='是')){	
 			//判断当前登录人是否已经是已登代理人
 			let isYdDlr = false;
 			modulesData.yd_gr.forEach(val => {
@@ -863,7 +868,7 @@ const addDLRFn = (modulesData,hddy,type)=>{
 		}
 	}
 	if(type=='jd'||type=='JD'||type=='jD'||type=='Jd'||type=='将登'){
-		if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||(grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1&&isJDFn(modulesData,hddy)=='是')){
+		if((grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1&&isJDFn(modulesData,hddy)=='否')||(grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1&&isJDFn(modulesData,hddy)=='是')){
 			//判断当前登录人是否已经是已登代理人
 			let isJdDlr = false;
 			modulesData.jd_gr.forEach(val => {
@@ -958,15 +963,20 @@ const	getLxxxFn = async(modulesData,hddy)=>{
 }
 
 //发起人判断 非限制权 已登修改人，限制权法院、住建/房管、资规
+//====20201211====
+//期房 所有权：开发企业  抵押权：开发企业  用益权：租主 限制权： 法院
+//现房 所有权：开发企业  抵押权：开发企业  用益权：租主 限制权： 法院
+//存量房 所有权：存量房主  抵押权：新存量房主  用益权：租主 限制权： 法院
+//====20201211====
 const isFQRFn = (modulesData,hddy)=>{
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let isFQR = '';
-	if (hddy.hdczqllb == '限制权') {
+	if(hddy.hdczqllb == '限制权'){
 		//限制权发起业务的权限是法院、住建/房管、资规
 		if (grInfo.dwinfo && (grInfo.dwlb == '法院' || grInfo.dwlb == '住建/房管' || grInfo.dwlb == '资规')) {
 			isFQR = '是';
 		}
-	} else {
+	}else{
 		if (modulesData.xgr && modulesData.xgr.yd_xgr) {
 			if (modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm) {
 				isFQR = '是';
@@ -977,16 +987,24 @@ const isFQRFn = (modulesData,hddy)=>{
 }
 
 //分享二维码
-const shareCodeFn = (config, path, param)=>{
+const shareCodeFn = (config, path, param,isReplace)=>{
+	if(isReplace == void 0){isReplace = true}
 	if (path) {
 		let shareConfig = config?config:{};
 		let sessionId = 'shareConfig_' + uuid();
 		session.setItem(sessionId, JSON.stringify(shareConfig));
 		Vue.prototype.$loading.hide();
-		router.replace('/share', {
-			share: encodeURIComponent(`bitscan${path}?${param}`),
-			shareType: sessionId
-		});
+		if(isReplace){
+			router.replace('/share', {
+				share: encodeURIComponent(`bitscan${path}?${param}`),
+				shareType: sessionId
+			});
+		}else{
+			router.push('/share', {
+				share: encodeURIComponent(`bitscan${path}?${param}`),
+				shareType: sessionId
+			});
+		}	
 	}else{
 		Vue.prototype.$loading.hide();
 		Vue.prototype.$confirm('二维码参数错误!',[{text:'知道了'}])
@@ -1099,6 +1117,253 @@ const initKDXXFn = (modulesData)=>{
 	return modulesData;
 }
 
+//根据业务定义的sfsmrz 1需要
+const bitKycFn = async (hddy)=>{
+	await document.activeElement.blur();
+	return new Promise((resolve,reject)=>{
+		if (hddy.sfsmrz == 1) {
+			if (deviceType == 'Mobile') {
+				let grInfo = JSON.parse(storage.getItem('_userinfo'));
+				window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm }).then(async res1 => {
+					if (res1.msg == '活体核验成功') {
+						resolve(res1)
+					} else {
+						Vue.prototype.$loading.hide();
+						Vue.prototype.$message.error(res1.msg);
+						reject(res1);
+					}
+				});
+			} else {
+				Vue.prototype.$loading.hide();
+				Vue.prototype.$confirm('请在手机上完成人脸识别!',[{text:'知道了',onPress:()=>{
+					reject();
+				}}])
+			}
+		} else {
+			resolve()
+		}
+	})
+}
+
+//签名确认
+const signature = async (ywbh)=>{
+	await document.activeElement.blur();
+	return new Promise((resolve,reject)=>{
+		Vue.prototype.$signature().then(base64 => {
+			Vue.prototype.$loading.show();
+			let grInfo = JSON.parse(storage.getItem('_userinfo'));
+			Vue.prototype.$http.post('/file/upload',{
+						zjxh: 15,
+						ywbh: ywbh,
+						zjmc: '电子签名',
+						ywmcxh: -1,
+						czzt: grInfo.grqch,
+						czztdm:grInfo.zjhm,
+						imgdata: base64.split(',')[1],
+						suffix: 'png'
+					},{bitload: false}).then(res => {
+						resolve(res);
+					});
+			}).catch(err => {
+				Vue.prototype.$loading.hide();
+				reject(err);
+			});
+	})
+}
+
+//业务确认
+const ywConfirm = async (ywbh,opt)=>{
+	await document.activeElement.blur();
+	return new Promise((resolve,reject)=>{
+		if(opt == void 0){opt = {}}
+		Vue.prototype.$api.ywConfirm({ywbh:ywbh,sfty: '同意',...opt}).then(res => {
+				resolve(res);
+			}).catch(err => {
+				reject(err);
+			});
+	})
+}
+
+//业务保存
+const saveFn = async (modulesData,ywxh,ywbh)=>{
+	await document.activeElement.blur();
+	return new Promise((resolve,reject)=>{
+		//组装数据
+		modulesData.ywxh = ywxh;
+		modulesData.ywbh = ywbh;
+		if(modulesData.jd_ql.syq.length>0){
+			modulesData.jd_ql.syq.forEach(val=>{
+				val.cjjg = modulesData.yd_ql.syq[0].cjjg;
+				val.pgjg = modulesData.yd_ql.syq[0].pgjg;
+				val.htsxrq = modulesData.yd_ql.syq[0].htsxrq;
+			})
+		}
+		
+		//如果快递信息未填 全称 地址 电话
+		modulesData.kdxx.forEach(val => {
+			if (!val.grqch && !val.lxxxdz && !val.yddhhm) {
+				val.lxs = '';
+				val.lxshi = '';
+				val.lxqx = '';
+				val.lb = '';
+			}
+		});
+		
+		//保存
+		Vue.prototype.$api.saveData(modulesData).then(res => {
+				resolve(res);
+			}).catch(err => {
+				Vue.prototype.$loading.hide();
+				reject(err);
+			});
+	})
+}
+
+//业务提交流程
+const submitFn = async (modulesData,ywxh,ywbh,hddy)=>{
+	await document.activeElement.blur();
+	return new Promise((resolve,reject)=>{
+		if(modulesData.jd_ql.syq.length>0&&hddy.hdczqllb=='所有权'){
+			modulesData.jd_ql.syq.forEach(val=>{
+				val.htsxrq = val.htsxrq?val.htsxrq:returnTodayFn().dateStr;
+			})
+		}
+		saveFn(modulesData,ywxh,ywbh).then(res=>{
+			Vue.prototype.$api.submitData({ hdxh: ywxh, ywbh: ywbh, yijian: '同意' }).then(res1=>{
+				resolve(res1);
+			}).catch(err => {
+				Vue.prototype.$loading.hide();
+				reject(err);
+			});
+		})
+	})
+}
+
+//数据验证
+const dataValidateFn = (validate,modulesData,hddy,confirmData)=>{
+	if(validate == void 0){validate = false}
+	if(validate){
+		let returnValidate = false;
+		if(hddy.hdbgdnr.indexOf('转移')!=-1){
+			let validate1 = false;
+			let validate2 = false;
+			modulesData.jd_gr.forEach(val => {
+				if (hddy.hdczqllb == '所有权' && val.grlb == '受让方') {
+					validate1 = true;
+				} else if (hddy.hdczqllb == '抵押权' && val.grlb == '抵押权人') {
+					validate1 = true;
+				} else if (hddy.hdczqllb == '用益权' && val.grlb == '承租方') {
+					validate1 = true;
+				} else if (hddy.hdczqllb == '限制权' && val.grlb == '限制方') {
+					validate1 = true;
+				}
+			});
+			modulesData.yd_gr.forEach(val => {
+				if (hddy.hdczqllb == '所有权' && val.grlb == '出让方') {
+					validate2 = true;
+				} else if (hddy.hdczqllb == '抵押权' && val.grlb == '抵押人') {
+					validate2 = true;
+				} else if (hddy.hdczqllb == '用益权' && val.grlb == '出租方') {
+					validate2 = true;
+				} else if (hddy.hdczqllb == '限制权' && val.grlb == '被限制方') {
+					validate2 = true;
+				}
+			});
+			returnValidate = validate1&&validate2;
+		}else{
+			//其他情况暂未判断
+			returnValidate = true
+		}
+		return returnValidate;
+	}else{
+		return validate;
+	}
+}
+
+//确认状态
+const confirmDataFn = (confirmData,modulesData,hddy)=>{
+	let grInfo = JSON.parse(storage.getItem('_userinfo'));
+	let jdXgr,ydXgr;
+	if(modulesData.xgr){
+		jdXgr =  modulesData.xgr.jd_xgr?modulesData.xgr.jd_xgr:{};
+		ydXgr =  modulesData.xgr.yd_xgr?modulesData.xgr.yd_xgr:{};
+	}else{
+		jdXgr = {};
+		ydXgr = {};
+	}
+	let returnConfirmData = {
+		jd_qlrsfty:'',
+		yd_qlrsfty:'',
+		jd_brsfty:'',
+		yd_brsfty:'',
+		jd_xgrsfty:'',
+		yd_xgrsfty:'',
+		isJD:'',
+		isYD:'',
+		isJDXgr:'',
+		isYDXgr:'',
+		isFQR:isFQRFn(modulesData,hddy),
+		jdQlrLen:returnQLRLenFn(modulesData,hddy).jdLen,
+		ydQlrLen:returnQLRLenFn(modulesData,hddy).ydLen
+	}
+	returnConfirmData.jd_qlrsfty = confirmData.jd_qlrsfty;
+	returnConfirmData.yd_qlrsfty = confirmData.yd_qlrsfty;
+	returnConfirmData.isJD = isJDFn(modulesData,hddy);
+	returnConfirmData.isYD = isYDFn(modulesData,hddy);
+	
+	if(grInfo.grqch==jdXgr.grqch&&grInfo.zjhm==jdXgr.zjhm){
+		returnConfirmData.isJDXgr = '是';
+	}
+	if(grInfo.grqch==ydXgr.grqch&&grInfo.zjhm==ydXgr.zjhm){
+		returnConfirmData.isYDXgr = '是';
+	}
+	confirmData.items.forEach(val=>{
+		if(val.qllb==hddy.hdczqllb&&val.sfyd=='将登'&&val.grqch==grInfo.grqch&&val.zjhm==grInfo.zjhm){
+			returnConfirmData.jd_brsfty = val.qlrsfty?val.qlrsfty:'';
+		}
+		if(val.qllb==hddy.hdczqllb&&val.sfyd=='已登'&&val.grqch==grInfo.grqch&&val.zjhm==grInfo.zjhm){
+			returnConfirmData.jd_brsfty = val.qlrsfty?val.qlrsfty:'';
+		}
+		if(val.qllb==hddy.hdczqllb&&val.sfyd=='将登'&&val.grqch==jdXgr.grqch&&val.zjhm==jdXgr.zjhm){
+			returnConfirmData.jd_xgrsfty = val.qlrsfty?val.qlrsfty:'';
+		}
+		if(val.qllb==hddy.hdczqllb&&val.sfyd=='已登'&&val.grqch==ydXgr.grqch&&val.zjhm==ydXgr.zjhm){
+			returnConfirmData.yd_xgrsfty = val.qlrsfty?val.qlrsfty:'';
+		}
+	})	
+	return returnConfirmData
+}
+
+
+//是否可编辑
+const canEditJDFn = (data,confirm)=>{
+	let canEditBoolean = false;
+	if(data.hd.hdwzh=='首活动'){
+		if(confirm.isJDXgr=='是'&&confirm.jd_xgrsfty!='同意'&&confirm.jd_qlrsfty!='同意'){
+			canEditBoolean = true;
+		}else{
+			canEditBoolean = false;
+		}
+	}else{
+		canEditBoolean = false;
+	}
+	return canEditBoolean
+}
+const canEditYDFn = (data,confirm)=>{
+	let canEditBoolean = false;
+	if(data.hd.hdwzh=='首活动'){
+		if(confirm.isYDXgr=='是'&&confirm.yd_xgrsfty!='同意'&&confirm.yd_qlrsfty!='同意'){
+			canEditBoolean = true;
+		}else{
+			canEditBoolean = false;
+		}
+	}else{
+		canEditBoolean = false;
+	}
+	return canEditBoolean
+}
+
+
 export default {
 	session,
 	storage,
@@ -1114,7 +1379,7 @@ export default {
 	digitUppercase,
 	numUppercase,
 	housesGroupFn,
-	modulesData,
+	modulesDataFn,
 	returnModulesConfigFn,
 	retrunGRLBFn,
 	pluginsInit,
@@ -1131,5 +1396,14 @@ export default {
 	isFQRFn,
 	shareCodeFn,
 	returnConfigNameFn,
-	initKDXXFn
+	initKDXXFn,
+	bitKycFn,
+	signature,
+	ywConfirm,
+	saveFn,
+	submitFn,
+	dataValidateFn,
+	confirmDataFn,
+	canEditJDFn,
+	canEditYDFn
 }

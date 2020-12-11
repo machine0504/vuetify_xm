@@ -260,7 +260,11 @@ export default {
 			} else if (window.baseConfig.versionType.indexOf('铜陵') != -1 && this.grInfo.dqdwlb.indexOf('资规') != -1) {
 				this.$bit.router.push('/detail_tlxx', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			} else {
-				this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				if(item.llywmc.indexOf('现房')!=-1){
+					this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else{
+					this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}	
 			}
 		}
 	}

@@ -4,7 +4,7 @@
 		<v-form ref="form_jd_gr2" lazy-validation>
 			<div class="bit-title" v-if="!notitle">
 				<bit-title :title="title">
-					<template slot="btn">
+					<template slot="btn" v-if="canEdit()">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template>
 				</bit-title>
@@ -15,7 +15,7 @@
 			<template v-if="data.jd_gr.length > 0">
 				<div class="modules-content" v-for="(gr, index) in data.jd_gr" :key="'index_jd_gr' + index">
 					<v-card outlined v-if="gr.qllb == ywdy.hddy.hdczqllb">
-						<div class="del-btn-div"  v-if="!notitle">
+						<div class="del-btn-div"  v-if="!notitle&&canEdit()">
 							<v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 						</div>
 						<v-card-text class="pa-1 pb-3 pt-1">
@@ -24,6 +24,7 @@
 								<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
 										<bit-select 
+											disabled
 											required 
 											auto-grow 
 											label="角色" 
@@ -71,6 +72,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
+											:disabled="!canEdit()&&+gr.sfyx!=1"
 											auto-grow 
 											label="微信号" 
 											v-model="gr.wxno"
@@ -78,13 +80,15 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
+											:disabled="!canEdit()&&+gr.sfyx!=1"
 											auto-grow 
 											label="联系地址" 
 											v-model="gr.dz"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
-										<bit-select 
+										<bit-select
+											:disabled="!canEdit()&&+gr.sfyx!=1"
 											auto-grow 
 											label="是否持证" 
 											v-model="gr.sfcz" 
@@ -98,6 +102,7 @@
 								<template v-if="gr.grlb.indexOf('代理')!=-1">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
 										<bit-select 
+											:disabled="!canEdit()&&+gr.sfyx!=1"
 											required 
 											auto-grow 
 											label="角色" 
@@ -127,6 +132,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
+											:disabled="!canEdit()&&+gr.sfyx!=1"
 											auto-grow 
 											label="微信号" 
 											v-model="gr.wxno"
@@ -210,13 +216,22 @@ export default {
 		},
 		//获取getGrlbDic
 		async getGrlbDicFn(data) {
+			await this.$loading.show();
 			data.qllb=data.hdczqllb;
 			data.sfyd = '将登';
-			await this.$api.getGrlbDic(data).then(res => {
+			await this.$api.getGrlbDic(data).then(async res => {
 				this.grlbOpts = res.filter((val)=>{return val.dicValue.indexOf('代理')==-1});
 				this.dllbOpts = res.filter((val)=>{return val.dicValue.indexOf('代理')!=-1});
+				await this.$loading.hide();
 			});
 		},
+		canEdit(){
+			return this.$bit.canEditJDFn(this.data,this.confirm);
+		},
+		//扫码时可编辑
+		validatecodeCanEdit(){
+			
+		}
 	}
 };
 </script>

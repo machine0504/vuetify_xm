@@ -606,7 +606,7 @@ export default {
 				}
 			};
 			await this.$http.post('/businesswqba/getwqba', data,{bitload:false}).then(async res=>{
-				this.modulesData = await this.$bit.modulesData(res);
+				this.modulesData = await this.$bit.modulesDataFn(res);
 				this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 				await this.getHouseDetail1({
 					...this.$route.query,
@@ -625,7 +625,7 @@ export default {
 		async getHouseDetail1(queryData) {
 			await this.$api.getHouseDetail(queryData)
 				.then(async res => {
-					let newModulesData = await this.$bit.modulesData(res);
+					let newModulesData = await this.$bit.modulesDataFn(res);
 					this.modulesData.yd_f = newModulesData.yd_f;
 					this.modulesData.yd_ql = newModulesData.yd_ql;
 					console.log('合并后的数据:',this.modulesData)
