@@ -592,6 +592,10 @@ let translateBaseData = (data) => {
     let xsxxResult = data.xsxx || []
     xsxxResult = xsxxResult[0] || {}
 
+    //期房老合同字段
+    let oldqfhtzdResult = data.oldqfhtzd || []
+    oldqfhtzdResult = oldqfhtzdResult[0] || {}
+
     //合同字段信息
     let htcolResult = data.htcol || []
     htcolResult = htcolResult[0] || {}
@@ -656,6 +660,7 @@ let translateBaseData = (data) => {
         zjtg: zjtgResult,
         jjjg: jjjgResult,
         xsxx: xsxxResult,
+        oldqfhtzd: oldqfhtzdResult,
         htcol:htcolResult,
     }
 }
