@@ -6,7 +6,7 @@
 				<bit-title :title="title"></bit-title>
 			</div>
 			<!-- 宗地 -->
-			<template>
+			<!-- <template>
 				<div class="modules-content">
 					<v-card outlined>
 						<v-card-text class="pa-1 pb-3 pt-1">
@@ -32,7 +32,7 @@
 						</v-card-text>
 					</v-card>
 				</div>
-			</template>
+			</template> -->
 			<!-- 幢 -->
 			<template v-if="data.yd_f.zhlist&&data.yd_f.zhlist.length>0">
 				<div class="modules-content" v-for="(zh,index) in data.yd_f.zhlist" :key="'index_zh'+index">
@@ -106,14 +106,6 @@
 											v-model="f.tnjzmj"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input 
-											disabled 
-											auto-grow 
-											label="所在层"
-											v-model="f.qsc"
-										></bit-input>
-									</v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>	
@@ -185,6 +177,9 @@ export default {
 		},
 		validate() {
 			return this.$refs.form_yd_f2.validate();
+		},
+		canEdit(){
+			return this.$bit.canEditYDFn(this.data,this.confirm);
 		}
 	}
 };

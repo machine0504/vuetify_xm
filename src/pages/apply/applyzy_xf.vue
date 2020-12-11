@@ -280,7 +280,6 @@ export default {
 	},
 	watch:{
 		'modulesData.hd.ywxlxh'(nVal,oVal){
-			console.log(1)
 			this.ywxlChangeFn(nVal);
 		}
 	},
@@ -518,7 +517,7 @@ export default {
 				let val = this.paramData.houseArr[index];
 				let data = {...this.paramData,ywxh: this.ywxh,hdjdydm:val.hdjdydm?val.hdjdydm:''};
 				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
-						let indexModulesData = await this.$bit.modulesData(res);
+						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;
 						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 						indexModulesData.sfcjdyyw = val.sfcjdyyw;
@@ -527,7 +526,7 @@ export default {
 							indexModulesData = resModulesData;
 							//添加当前人为将登
 							if(this.$bit.isKFQYFn()=='否'){
-								if(indexModulesData.hd.sfygdj=='否'&&indexModulesData.sfjyba=='否'){
+								if(+indexModulesData.hd.ywxlxh==18297){
 									indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
 									indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
 								}else{

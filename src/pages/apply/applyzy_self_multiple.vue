@@ -674,7 +674,7 @@ export default {
 				console.log(1);
 				await this.$api.getHouseDetail(data).then(async res => {
 						console.log(2);
-						let indexModulesData = await this.$bit.modulesData(res);
+						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;
 						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 						indexModulesData.sfcjdyyw = val.sfcjdyyw;

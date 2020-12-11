@@ -630,7 +630,7 @@ export default {
 		async getHouseDetail() {
 			let data = {...this.$route.query,...{ywxh:this.ywxh,hdjdydm:this.hdjdydm,hxh:this.hxh}};
 			await this.$api.getHouseDetail(data).then(async res=>{
-				this.modulesData = await this.$bit.modulesData(res);
+				this.modulesData = await this.$bit.modulesDataFn(res);
 				
 				//判断房屋是否存在
 				if((JSON.stringify(this.modulesData.yd_f)=='{}')||(!this.modulesData.yd_f.zhlist)||(this.modulesData.yd_f.zhlist.length==0)){

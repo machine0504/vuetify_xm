@@ -679,7 +679,7 @@ export default {
 				}
 			};
 			await this.$http.post('/businesswqba/getwqba', data, { bitload: false }).then(async res => {
-					this.modulesData = await this.$bit.modulesData(res);
+					this.modulesData = await this.$bit.modulesDataFn(res);
 					this.modulesData.ywxh = this.ywxh;
 					this.modulesData.ywbh = this.ywbh;
 					this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
@@ -771,7 +771,7 @@ export default {
 				}
 			};
 			await this.$api.getHouseDetail(data).then(async res => {
-					let newModulesData = await this.$bit.modulesData(res);
+					let newModulesData = await this.$bit.modulesDataFn(res);
 					this.modulesData.yd_f = newModulesData.yd_f;
 					this.modulesData.yd_ql = newModulesData.yd_ql;
 					this.isGetDataFromBDC = true;

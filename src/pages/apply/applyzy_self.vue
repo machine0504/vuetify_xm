@@ -742,7 +742,7 @@ export default {
 			await this.$api
 				.getHouseDetail(data)
 				.then(async res => {
-					this.modulesData = await this.$bit.modulesData(res);
+					this.modulesData = await this.$bit.modulesDataFn(res);
 					this.modulesData.ywxh = this.ywxh;
 					this.modulesData.ywbh = this.ywbh;
 					this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
@@ -762,7 +762,7 @@ export default {
 									await this.$api
 										.queryDetailData({ ywbh: this.ywbh })
 										.then(async detailData => {
-											this.modulesData = await this.$bit.modulesData(detailData);
+											this.modulesData = await this.$bit.modulesDataFn(detailData);
 											this.modulesData.ywxh = this.ywxh;
 											this.modulesData.ywbh = this.ywbh;
 											this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
@@ -873,7 +873,7 @@ export default {
 			await this.$http
 				.post('/businessgrfc/kfqyxfDetail', data, { bitload: false })
 				.then(async res => {
-					this.modulesData = await this.$bit.modulesData(res);
+					this.modulesData = await this.$bit.modulesDataFn(res);
 					this.modulesData.ywxh = this.ywxh;
 					this.modulesData.ywbh = this.ywbh;
 					this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
@@ -893,7 +893,7 @@ export default {
 									await this.$api
 										.queryDetailData({ ywbh: this.ywbh })
 										.then(async detailData => {
-											this.modulesData = await this.$bit.modulesData(detailData);
+											this.modulesData = await this.$bit.modulesDataFn(detailData);
 											this.modulesData.ywxh = this.ywxh;
 											this.modulesData.ywbh = this.ywbh;
 											this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;

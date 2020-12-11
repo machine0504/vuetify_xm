@@ -67,6 +67,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
+											:disabled="!canEdit()&&+gr.sfyx!=1"
 											auto-grow 
 											label="微信号" 
 											v-model="gr.wxno"
@@ -74,6 +75,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
+											:disabled="!canEdit()&&+gr.sfyx!=1"
 											auto-grow 
 											label="联系地址" 
 											v-model="gr.dz"
@@ -84,6 +86,7 @@
 								<template v-if="gr.grlb.indexOf('代理')!=-1">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
 										<bit-select 
+											:disabled="!canEdit()&&+gr.sfyx!=1"
 											required 
 											auto-grow 
 											label="角色" 
@@ -113,6 +116,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
+											:disabled="!canEdit()&&+gr.sfyx!=1"
 											auto-grow 
 											label="微信号" 
 											v-model="gr.wxno"
@@ -196,13 +200,18 @@ export default {
 		},
 		//获取getGrlbDic
 		async getGrlbDicFn(data) {
+			await this.$loading.show();
 			data.qllb=data.hdczqllb;
 			data.sfyd = '已登';
-			await this.$api.getGrlbDic(data).then(res => {
+			await this.$api.getGrlbDic(data).then(async res => {
 				this.grlbOpts = res.filter((val)=>{return val.dicValue.indexOf('代理')==-1});
 				this.dllbOpts = res.filter((val)=>{return val.dicValue.indexOf('代理')!=-1});
+				await this.$loading.hide();
 			});
 		},
+		canEdit(){
+			return this.$bit.canEditYDFn(this.data,this.confirm);
+		}
 	}
 };
 </script>

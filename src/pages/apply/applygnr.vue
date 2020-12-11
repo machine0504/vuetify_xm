@@ -238,7 +238,7 @@ export default {
 		async getHouseDetail() {
 			let data = {...this.$route.query,...{ywxh:this.ywxh,hdjdydm:this.hdjdydm,hxh:this.hxh}};
 			await this.$api.getHouseDetail(data).then(async res=>{
-				this.modulesData = await this.$bit.modulesData(res);
+				this.modulesData = await this.$bit.modulesDataFn(res);
 
 				// this.modulesData.jd_gr = this.modulesData.yd_gr.slice();
 				this.modulesData.jd_ql = JSON.parse(JSON.stringify(this.modulesData.yd_ql));
