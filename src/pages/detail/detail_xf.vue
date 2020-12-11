@@ -453,7 +453,7 @@ export default {
 			// 商品现房
 			if(this.ywdy.hddy.llywmc.indexOf('商品现房')!=-1){
 				//所有权转移
-				if(this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+				if(this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					if(this.$bit.isKFQYFn()=='否'&&this.confirmData.isFQR=='是'){
 						//非开发企业 将登发起
 						if(this.modulesData.hd.sfygdj=='否'&&this.modulesData.hd.sfjyba=='否'){
@@ -721,7 +721,7 @@ export default {
 					}
 				}
 				//抵押权转移 目前已登发起
-				if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+				if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					if(this.confirmData.isFQR=='是'){
 						if(this.confirmData.ydQlrLen==1){
 							if(this.confirmData.yd_brsfty=='同意'){
@@ -936,7 +936,7 @@ export default {
 					}
 				}
 				//用益权转移 目前已登发起
-				if(this.ywdy.hddy.hdczqllb=='用益权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+				if(this.ywdy.hddy.hdczqllb=='用益权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					if(this.confirmData.isFQR=='是'){
 						if(this.confirmData.yd_qlrsfty=='同意'){
 							if(this.confirmData.jd_qlrsfty=='同意'){
@@ -1065,9 +1065,18 @@ export default {
 					}
 				}
 				//限制权。。。暂无
-				if(this.ywdy.hddy.hdczqllb=='限制权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+				if(this.ywdy.hddy.hdczqllb=='限制权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					
 				}
+				
+				//串案提示
+				if(this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.hd.hdwzh != '首活动'){
+					this.btnType = {
+						tip:'请继续完成抵押业务!',
+						btns:[]
+					}
+				}
+				
 			}
 			
 			

@@ -6,7 +6,7 @@ import "perfect-scrollbar/css/perfect-scrollbar.css";
 
 const updateScrollBar = (el) => {
     const railX = el.querySelector(".ps__rail-x");
-    const _tbody = el;
+    const _tbody = el||{};
     const waibu_row = document.getElementById('waibu_row');
     //如果table内部还有滚动条的话需要加上_tbody.scrollTop  _tbody.getBoundingClientRect().top -1082 -1101 1692 1711
     const _top = window.innerHeight - _tbody.getBoundingClientRect().top  - railX.clientHeight;
