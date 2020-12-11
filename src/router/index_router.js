@@ -9,6 +9,16 @@ export default [{
     component: () => import('../pages/home/filecard'), 
 },
 {
+    path: '/help/list',
+    name: 'helplist',
+    component: () => import('../pages/home/help'), 
+},
+{
+    path: '/help/img',
+    name: 'helpimg',
+    component: () => import('../pages/home/helpimg'), 
+},
+{
     path: '/qianming',
     name: 'qianming',
     component: () => import('../components/qianming/index'), 
