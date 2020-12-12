@@ -34,7 +34,8 @@ export default {
         { text: "存量房买卖+抵押操作指南", icon: "mdi-folder-account" },
       ];
       this.items = items;
-    } else if (window.baseConfig.versionType.indexOf("铜陵测试") !== -1) {
+    } 
+    else if (window.baseConfig.versionType.indexOf("铜陵") !== -1) {
       let items = [{ text: "拆迁安置房操作指南", icon: "mdi-folder-account" }];
       this.items = items;
     }
@@ -56,7 +57,7 @@ export default {
           );
         }
       }
-      else if(window.baseConfig.versionType.indexOf("铜陵测试") !== -1){
+      else if(window.baseConfig.versionType.indexOf("铜陵") !== -1){
           this.$router.replace(
             "/help/img?imgSrc=http://yth.tlsbdc.cn/download/1.jpg"
           );

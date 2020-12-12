@@ -145,7 +145,7 @@
 					<!-- 上传资料-->
 					<div class="modules-div">
 						<template v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">
-							<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+							<up-load :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh"></up-load>
 							<span :class="inputGroup('附件资料', 5)"></span>
 						</template>
 					</div>
