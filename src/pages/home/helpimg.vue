@@ -1,6 +1,6 @@
 <template>
     <v-container fluid>
-        <v-img :src="$route.query.imgSrc"></v-img>
+        <v-img :src="$route.query.imgSrc" lazy-src="../../assets/loading.gif"></v-img>
     </v-container>
 </template>
 <script>
@@ -10,5 +10,13 @@ export default {
 
         }
     },
+    // created(){
+    //     this.$loading.show()
+    // },
+    // methods:{
+    //     loadImg(){
+    //         this.$loading.show()
+    //     }
+    // }
 }
 </script>

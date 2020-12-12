@@ -283,7 +283,7 @@ export const updateWd = (obj) => http.post('/wd/addWd',obj)
 export const changeWd = (obj) => http.post('/wd/changeWd',obj)
 
 //根据文档类别查询文档列表
-export const getWdListByWdlbforYw = (wdlb,ywbh)=> http_noLoadingAndErrorMsg.post('/wd/getWdListByWdlbforYw',{wdlb,ywbh})
+export const getWdListByWdlbforYw = (wdlb,ywbh,jcqf)=> http_noLoadingAndErrorMsg.post('/wd/getWdListByWdlbforYw',{wdlb,ywbh,jcqf})
 
 //新的查询合同历史数据接口
 export const newQueryContractHistoryData = (wdbm) => http_noLoadingAndErrorMsg.post('/newQueryContractHistoryData', {mbbm:wdbm})
