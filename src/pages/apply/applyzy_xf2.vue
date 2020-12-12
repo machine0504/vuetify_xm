@@ -796,7 +796,7 @@ export default {
 				}
 				//抵押权转移 目前已登发起
 				if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
-					if(this.confirmData.isFQR=='是'){
+					if(this.confirmData.isFQR=='是'&&this.confirmData.isYD=='是'){
 						if(this.confirmData.ydQlrLen==1){
 							if(this.confirmData.yd_qlrsfty=='同意'){
 								console.log(9)
@@ -1011,7 +1011,7 @@ export default {
 				}
 				//用益权转移 目前已登发起
 				if(this.ywdy.hddy.hdczqllb=='用益权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
-					if(this.confirmData.isFQR=='是'){
+					if(this.confirmData.isFQR=='是'&&this.confirmData.isYD=='是'){
 						if(this.confirmData.yd_qlrsfty=='同意'){
 							if(this.confirmData.jd_qlrsfty=='同意'){
 								console.log(18)
