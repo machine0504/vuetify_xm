@@ -180,8 +180,8 @@ export default {
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
-					//await this.$loading.hide()
-					await this.getListDataFn()
+					//await this.$loading.hide();
+					await this.getListDataFn();
 				});
 			}else{
 				this.$confirm('业务序号不能为空!', [{ text: '知道了' }]);
@@ -241,6 +241,17 @@ export default {
 		},
 		//搜索
 		async searchFn(){
+			//个人搜索 
+			if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+				if(!this.searchData.dwqch){
+					await this.$message.warning('请输入开发企业名称');
+					return false;
+				}
+				if(!this.searchData.hdjdydm||this.searchData.hdjdydm.length!=28){
+					await this.$message.warning('请输入28位不动产单元号');
+					return false;
+				}
+			}
 			await this.$loading.show()
 			this.pageData.currPageNo = 1;
 			await this.getListDataFn()
