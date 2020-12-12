@@ -208,7 +208,7 @@ export default {
 	},
 	watch:{
 		dqCity(nval){
-			if(nval.indexOf('盐城')!=-1){
+			if(nval.indexOf('盐城')!=-1||nval.indexOf('铜陵测试')!=-1){
 				this.helpDoc=true
 			}
 			else{
@@ -227,7 +227,7 @@ export default {
 			}
 		});
 		 window.addEventListener("scroll", this.scrollFn,false);
-		if(this.dqCity.indexOf('盐城')!=-1){
+		if(this.dqCity.indexOf('盐城')!=-1||this.dqCity.indexOf('铜陵测试')!=-1){
 			this.helpDoc=true
 		}
 		else{
