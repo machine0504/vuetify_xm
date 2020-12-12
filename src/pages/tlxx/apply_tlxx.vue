@@ -161,7 +161,7 @@
 						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
 					</template>
 					<template v-if="zjlbLoadSt == 'success'&&zjlbData.length>0">
-						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+						<up-load :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh"></up-load>
 					</template>
 				</div>
 				
