@@ -117,7 +117,7 @@ export default {
     },
     zjlistData(nVal, oVal) {
       if (this.isgetList) {
-        if (this.ywxlxh == "18228") {
+        if (this.ywxlxh == "18297") {
           nVal.forEach((v) => {
             if (v.wjmc == "不动产权证") {
               v.wjmc = "不动产权证+申请表";
