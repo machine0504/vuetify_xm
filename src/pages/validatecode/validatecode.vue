@@ -233,7 +233,7 @@
 
 			<!-- 上传资料 -->
 			<template v-if="zjlbData && zjlbData.length > 0">
-				<up-load :uploadAble="ywdy.hddy.hdwzh == '首活动'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+				<up-load :uploadAble="ywdy.hddy.hdwzh == '首活动'" :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh"></up-load>
 			</template>
 			<!-- 家庭详情 -->
             <template>
