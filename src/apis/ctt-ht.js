@@ -22,7 +22,7 @@ export const htlx = {
 // 合同维护内容获取
 export const queryContractDataByYwbh = (data) => {
     return new Promise((resolve,reject) => {
-        http.post('/queryContractDataByYwbh', data).then((result) => {
+        http_noLoadingAndErrorMsg.post('/queryContractDataByYwbh', data).then((result) => {
 
             console.log('result', result)
             //处理结果防止null
@@ -158,7 +158,7 @@ export const queryContractDataByYwbh_noLoadingAndErrorMsg = (data) => {
 
 
 //合同保存
-export const saveContractData = (data) => http.post('/saveContractData', data)
+export const saveContractData = (data) => http_noLoadingAndErrorMsg.post('/saveContractData', data)
 export const saveContractData_noLoadingAndErrorMsg = (data) => http_noLoadingAndErrorMsg.post('/saveContractData', data)
 
 
@@ -236,7 +236,7 @@ export const contractWordToHtml = (fileName,base64file) => http.post('/contractW
 
 
 //查询合同的基本信息
-export const queryContractBaseData  = (htlx,ywbh) => http.post('/queryContractBaseData',{htlx,ywbh})
+export const queryContractBaseData  = (htlx,ywbh) => http_noLoadingAndErrorMsg.post('/queryContractBaseData',{htlx,ywbh})
 
 export const queryContractBaseData_noLoadingAndErrorMsg  = (htlx,ywbh,mustqm) => http_noLoadingAndErrorMsg.post('/queryContractBaseData',{htlx,ywbh,mustqm})
 
@@ -270,11 +270,11 @@ export const queryContractBaseData_noLoadingAndErrorMsg  = (htlx,ywbh,mustqm) =>
   }
 
  */
-export const queryWdkeyandvalueByWdbm = (wdbm) => http.post('/wd/queryWdkeyandvalueByWdbm',{wdbm})
+export const queryWdkeyandvalueByWdbm = (wdbm) => http_noLoadingAndErrorMsg.post('/wd/queryWdkeyandvalueByWdbm',{wdbm})
 export const queryWdkeyandvalueByWdbm_noLoadingAndErrorMsg = (wdbm) => http_noLoadingAndErrorMsg.post('/wd/queryWdkeyandvalueByWdbm',{wdbm})
 
 
-export const queryWdkeyandvalueByWdbmOnYwZx = (wdbm) => http.post('/wd/queryWdkeyandvalueByWdbmZx',{wdbm,isone : 'isone',query: {ywxh: 16255,zt:0}})
+export const queryWdkeyandvalueByWdbmOnYwZx = (wdbm) => http_noLoadingAndErrorMsg.post('/wd/queryWdkeyandvalueByWdbmZx',{wdbm,isone : 'isone',query: {ywxh: 16255,zt:0}})
 
 
 //保存文档key和value
@@ -283,10 +283,10 @@ export const updateWd = (obj) => http.post('/wd/addWd',obj)
 export const changeWd = (obj) => http.post('/wd/changeWd',obj)
 
 //根据文档类别查询文档列表
-export const getWdListByWdlbforYw = (wdlb,ywbh)=> http.post('/wd/getWdListByWdlbforYw',{wdlb,ywbh})
+export const getWdListByWdlbforYw = (wdlb,ywbh)=> http_noLoadingAndErrorMsg.post('/wd/getWdListByWdlbforYw',{wdlb,ywbh})
 
 //新的查询合同历史数据接口
-export const newQueryContractHistoryData = (wdbm) => http.post('/newQueryContractHistoryData', {mbbm:wdbm})
+export const newQueryContractHistoryData = (wdbm) => http_noLoadingAndErrorMsg.post('/newQueryContractHistoryData', {mbbm:wdbm})
 
 export const newQueryContractHistoryData_noloadingAndErrorMsg = (wdbm) => http_noLoadingAndErrorMsg.post('/newQueryContractHistoryData', {mbbm:wdbm})
 
