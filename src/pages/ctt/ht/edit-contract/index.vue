@@ -239,6 +239,7 @@ export default {
             htTemplateList: [],
             errorMsg: '',
             isshowload: true,
+            jcqf: '',
         }
     },
     methods: {
@@ -1015,7 +1016,7 @@ export default {
 					}
 					if(this.wdlb.indexOf("HTMB-MMHT-XFQF")!=-1){
                         this.isshowload=true
-                        outtime=12000
+                        this.jcqf = urlObj.jcqf;
                     }
 				}else{
 					//路由获取参数信息
@@ -1039,7 +1040,7 @@ export default {
         setTimeout(() => {
            if (!this.templateId && this.ywbh && this.wdlb) {
                 //查询合同模版列表
-                getWdListByWdlbforYw(this.wdlb, this.ywbh).then(data => {
+                getWdListByWdlbforYw(this.wdlb, this.ywbh,this.jcqf).then(data => {
                     console.log(data)
 
                     if (!(data instanceof Array) || data.length === 0) {
