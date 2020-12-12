@@ -1,6 +1,9 @@
 <template>
     <v-sheet>
         <v-sheet color="editor">
+            <div v-if="isshowload">
+                <span style="font-size: 20px;padding:5px;">  加载中...</span>
+            </div>
             <!--内容编辑区域-->
             <div ref="pageContent"
                  class="page-content">
@@ -235,6 +238,8 @@ export default {
             radioSelected: '',
             htTemplateList: [],
             errorMsg: '',
+            isshowload: true,
+            jcqf: '',
         }
     },
     methods: {
@@ -586,6 +591,9 @@ export default {
          *  初始化合同内容中的数据数据（合同第一次填写时使用）
          */
         async initHtContentInputText(htnrHtml, ywInfo, onlyYwInfo = false,isFirstInit = false) {
+
+            this.isshowload=false
+
             if (!this.isReplaceByApplyInfo) {
                 return
             }
@@ -987,13 +995,9 @@ export default {
         }
     },
     async mounted() {
-        //绑定click事件
-        window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
-        window[CHECKBOX_CLICK_HANDLER_NAME] = this.checkboxClickEventHandler
-        window[SWITCH_CLICK_HANDLER_NAME] = this.switchClickEventHandler
-
-				//以组件形式调用
-				if(this.isComponent){
+        let outtime=0;
+		//以组件形式调用
+		if(this.isComponent){
 					let urlObj = this.$bit.transformUrlToObj(this.urlStr)
 					this.htlx = urlObj.wdbm;
 					this.ywbh = urlObj.ywbh;
@@ -1010,6 +1014,10 @@ export default {
 					        this.isReplaceByApplyInfo = false
 					    }
 					}
+					if(this.wdlb.indexOf("HTMB-MMHT-XFQF")!=-1){
+                        this.isshowload=true
+                        this.jcqf = urlObj.jcqf;
+                    }
 				}else{
 					//路由获取参数信息
 					this.htlx = this.$route.query.wdbm
@@ -1027,38 +1035,53 @@ export default {
 					        this.isReplaceByApplyInfo = false
 					    }
 					}
-				}
+		}
 
-        if (!this.templateId && this.ywbh && this.wdlb) {
-            //查询合同模版列表
-            getWdListByWdlbforYw(this.wdlb, this.ywbh).then(data => {
-                console.log(data)
-                if (!(data instanceof Array) || data.length === 0) {
+        setTimeout(() => {
+           if (!this.templateId && this.ywbh && this.wdlb) {
+                //查询合同模版列表
+                getWdListByWdlbforYw(this.wdlb, this.ywbh,this.jcqf).then(data => {
+                    console.log(data)
+
+                    if (!(data instanceof Array) || data.length === 0) {
+                        this.errorMsg = '没有可用的合同模版'
+                        this.isShowTemplateSelectDialog = true
+                    } else {
+                        this.htTemplateList = data
+                        if (data.length > 0&&this.wdlb.indexOf("HTMB-MMHT-XFQF")!=-1){
+                            if(this.htTemplateList[0].wdbm.indexOf("XFFW")!=-1){
+                                this.wdlb=this.wdlb.replace('XFQF','XFFW');
+                            }
+                        }
+                        if (data.length === 1) {
+                            this.templateId = this.htTemplateList[0].wdbm
+                            this.htlx = this.templateId
+                            this.isShowTemplateSelectDialog = false
+
+                            //原有合同初始化
+                            this.contractInitOnMounted()
+                        } else {
+                            this.isShowTemplateSelectDialog = true
+                        }
+                    }
+                }).catch(() => {
                     this.errorMsg = '没有可用的合同模版'
                     this.isShowTemplateSelectDialog = true
-                } else {
-                    this.htTemplateList = data
-                    if (data.length === 1) {
-                        this.templateId = this.htTemplateList[0].wdbm
-                        this.htlx = this.templateId
-                        this.isShowTemplateSelectDialog = false
+                })
 
-                        //原有合同初始化
-                        this.contractInitOnMounted()
-                    } else {
-                        this.isShowTemplateSelectDialog = true
-                    }
-                }
-            }).catch(() => {
-                this.errorMsg = '没有可用的合同模版'
-                this.isShowTemplateSelectDialog = true
-            })
+            } else if (this.templateId && this.ywbh) {
+                 this.contractInitOnMounted()
+            } else {
+                this.$message.error('参数错误')
+            }
 
-        } else if (this.templateId && this.ywbh) {
-            await this.contractInitOnMounted()
-        } else {
-            this.$message.error('参数错误')
-        }
+        }, outtime);
+
+        //绑定click事件
+        window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
+        window[CHECKBOX_CLICK_HANDLER_NAME] = this.checkboxClickEventHandler
+        window[SWITCH_CLICK_HANDLER_NAME] = this.switchClickEventHandler
+
     },
 }
 </script>

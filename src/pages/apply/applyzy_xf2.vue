@@ -487,7 +487,7 @@ export default {
 			}
 		},
 		//按钮判断
-		btnTypeFn(){
+		btnTypeFn(){			
 			//现房买卖
 			//1.非开发企业发起
 			//1.1 未预告 未备案 买方提交政府 无需开发企业确认
@@ -633,9 +633,10 @@ export default {
 							if(this.confirmData.yd_qlrsfty=='同意'){
 								if(this.confirmData.jd_qlrsfty=='同意'){
 									if(this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'){
+										//目前串案 就只有买卖抵
 										console.log(3-1)
 										this.btnType = {
-											tip: `请所有${this.configName.jdStr}确认后,再点击下一步`,
+											tip: `请所有${this.configName.jdStr}确认后,再分享二维码给抵押权人`,
 											btns:[
 												{
 													str: `分享二维码给${this.configName.jdStr}`,
@@ -645,17 +646,22 @@ export default {
 													}
 												},
 												{
-													str: `下一步`,
+													str: `分享二维码给抵押权人`,
 													color: '#FF9652',
 													fn: async () => {
 														await this.$loading.show();
 														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-															await this.$loading.hide();
-															await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																		await this.$bit.router.replace('/list_lsjl');
-																	}
-																}
-															]);
+															await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
+																console.log('下手信息:',res);
+																await this.$loading.hide();
+																this.$bit.shareCodeFn({
+																	config1: '坐落:',
+																	config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+																	config11: '业务编号:',
+																	config22: res.ywbh,
+																	config3: `请抵押权人使用APP应用扫描此二维码`
+																}, '/validatecode_xf', `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`);
+															});
 														})
 													}
 												}
@@ -790,9 +796,9 @@ export default {
 				}
 				//抵押权转移 目前已登发起
 				if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
-					if(this.confirmData.isYD=='是'&&this.confirmData.isFQR=='是'){
+					if(this.confirmData.isFQR=='是'&&this.confirmData.isYD=='是'){
 						if(this.confirmData.ydQlrLen==1){
-							if(this.confirmData.yd_brsfty=='同意'){
+							if(this.confirmData.yd_qlrsfty=='同意'){
 								console.log(9)
 								this.btnType = {
 									tip: `请确认以上信息如实无误!`,
@@ -896,6 +902,7 @@ export default {
 											str: `提交管理部门审核`,
 											color: '#FF9652',
 											fn: async () => {
+												await this.$loading.show();
 												await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 													await this.$loading.hide();
 													await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
@@ -1004,7 +1011,7 @@ export default {
 				}
 				//用益权转移 目前已登发起
 				if(this.ywdy.hddy.hdczqllb=='用益权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
-					if(this.confirmData.isYD=='是'&&this.confirmData.isFQR=='是'){
+					if(this.confirmData.isFQR=='是'&&this.confirmData.isYD=='是'){
 						if(this.confirmData.yd_qlrsfty=='同意'){
 							if(this.confirmData.jd_qlrsfty=='同意'){
 								console.log(18)
@@ -1135,6 +1142,7 @@ export default {
 				if(this.ywdy.hddy.hdczqllb=='限制权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					
 				}
+				
 				//串案提示
 				if(this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.hd.hdwzh != '首活动'){
 					this.btnType = {
@@ -1142,6 +1150,7 @@ export default {
 						btns:[]
 					}
 				}
+				
 			}
 			
 			
