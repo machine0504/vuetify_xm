@@ -171,7 +171,7 @@ export default {
 		},
 		canEdit(){
 			
-			return this.$bit.canEditYDFn(this.data,this.confirm);
+			return this.$bit.canEditFn(this.data,this.confirm,this.ywdy);
 		}
 	}
 };

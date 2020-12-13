@@ -271,7 +271,11 @@ export default {
 			];
 			//判断能否做业务
 			if (item.infoComplete && item.infoComplete == true){
-				this.$bit.router.push('/applyzy_xf2', { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
+				if(this.$route.query.ywxlxh){
+					this.$bit.router.push(`/applyzy_xf?ywxlxh=${this.$route.query.ywxlxh}`, { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
+				}else{
+					this.$bit.router.push('/applyzy_xf', { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
+				}
 			}else{
 				await this.$confirm(`${item.infoCompleteTips}`, [{ text: '知道了' }]);
 			}
