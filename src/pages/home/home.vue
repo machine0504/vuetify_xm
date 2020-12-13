@@ -1088,7 +1088,8 @@ export default {
               "存量房转移（买卖）",
               "现房买卖",
               // "现房买卖抵(抵押)",
-              "现房买卖抵(买卖)"
+              "现房买卖抵(买卖)",
+              e.dwinfo.dwlb==='有房家庭'?"拆迁安置房办证":''
             ];
             this.typeArray = showMenu(
               menuarr,
