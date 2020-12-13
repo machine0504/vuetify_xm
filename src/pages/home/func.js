@@ -1,7 +1,7 @@
 
 import Vue from 'vue'
 //添加菜单+路由 
-/*开发企业，银行，法院*/
+/*开发企业，银行，法院，有房家庭*/
 function menuRouter(res, dwlb, typeArray, shzt) {
     console.log(res)
     res.forEach((item, i) => {
@@ -12,9 +12,9 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                         name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[0],
                         fn: () => {
                             if (shzt === '已审核') {
-															if(sunItem.llywmc.indexOf('商品现房')!=-1){
-																sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_xf');
-															}
+                                if(sunItem.llywmc.indexOf('商品现房')!=-1){
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_xf');
+                                }
                                 Vue.prototype.$bit.router.push(
                                     sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
                                     true
@@ -75,6 +75,17 @@ function menuRouter(res, dwlb, typeArray, shzt) {
             }
         }
     });
+    // 新增代码
+    if(dwlb.indexOf('有房家庭')!==-1){
+        typeArray.push({
+            name:'拆迁安置房办证',
+            fn:()=>{
+                Vue.prototype.$bit.router.push('/list_xf?ywxh=15951&ywxlxh=18297')
+            },
+            show:true,
+            src:require("../../assets/icon.png")
+        })
+    }
     return typeArray
 }
 //体验师
@@ -233,9 +244,9 @@ function userRouter(res, grlb, typeArray, shzt) {
                     name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[1],
                     fn: () => {
                         if (shzt === '已审核') {
-													if(sunItem.llywmc.indexOf('商品现房')!=-1){
-														sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_xf');
-													}
+                            if(sunItem.llywmc.indexOf('商品现房')!=-1){
+                                sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_xf');
+                            }
                             Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                         }
                         else {
