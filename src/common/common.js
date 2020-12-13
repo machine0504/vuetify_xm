@@ -963,11 +963,11 @@ const	getLxxxFn = async(modulesData,hddy)=>{
 }
 
 //发起人判断 非限制权 已登修改人，限制权法院、住建/房管、资规
-//====20201211====
+//====20201211 发起人====
 //期房 所有权：开发企业  抵押权：开发企业  用益权：租主 限制权： 法院
 //现房 所有权：开发企业  抵押权：开发企业  用益权：租主 限制权： 法院
 //存量房 所有权：存量房主  抵押权：新存量房主  用益权：租主 限制权： 法院
-//====20201211====
+//====20201211 发起人====
 const isFQRFn = (modulesData,hddy)=>{
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let isFQR = '';
@@ -1334,7 +1334,6 @@ const confirmDataFn = (confirmData,modulesData,hddy)=>{
 	return returnConfirmData
 }
 
-
 //是否可编辑
 const canEditJDFn = (data,confirm)=>{
 	let canEditBoolean = false;
@@ -1360,8 +1359,41 @@ const canEditYDFn = (data,confirm)=>{
 	}else{
 		canEditBoolean = false;
 	}
-	return canEditBoolean
+	return canEditBoolean;
 }
+
+//====20201211 修改人====
+//期房 所有权：开发企业  抵押权：银行  用益权：租主 限制权： 法院
+//现房 所有权：开发企业  抵押权：银行  用益权：租主 限制权： 法院
+//存量房 所有权：存量房主  抵押权：银行  用益权：租主 限制权： 法院
+//====20201211 修改人====
+const canEditFn = (data,confirm,ywdy)=>{
+	let canEditBoolean = false;
+	if(data.hd.hdwzh=='首活动'&&ywdy.hddy.hdwzh=='首活动'){
+		if(ywdy.hddy.hdczqllb=='所有权'){
+			if(confirm.isYDXgr=='是'&&confirm.yd_xgrsfty!='同意'&&confirm.yd_qlrsfty!='同意'){
+				canEditBoolean = true;
+			}
+		}
+		if(ywdy.hddy.hdczqllb=='抵押权'){
+			if(confirm.isJDXgr=='是'&&confirm.jd_xgrsfty!='同意'&&confirm.jd_qlrsfty!='同意'){
+				canEditBoolean = true;
+			}
+		}
+		if(ywdy.hddy.hdczqllb=='用益权'){
+			if(confirm.isYDXgr=='是'&&confirm.yd_xgrsfty!='同意'&&confirm.yd_qlrsfty!='同意'){
+				canEditBoolean = true;
+			}
+		}
+		if(ywdy.hddy.hdczqllb=='限制权'){
+			
+		}
+	}else{
+		canEditBoolean = false;
+	}
+	return canEditBoolean;
+}
+
 
 
 export default {
