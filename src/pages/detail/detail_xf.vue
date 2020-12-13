@@ -470,15 +470,17 @@ export default {
 												if(this.confirmData.jd_qlrsfty=='同意'){
 													this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
 												}else{
-													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-														await this.$bit.signature(this.ywbh).then(async res2=>{
-															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
-																	this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+													if(this.formValidateFn()){
+														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+															await this.$bit.signature(this.ywbh).then(async res2=>{
+																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
+																		this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+																	})
 																})
 															})
 														})
-													})
+													}
 												}
 												
 											}
@@ -487,20 +489,22 @@ export default {
 											str: `提交管理部门审核`,
 											color: '#FF9652',
 											fn: async () => {
-												await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-													await this.$bit.signature(this.ywbh).then(async res2=>{
-														await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res3=>{
-															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-																await this.$loading.hide();
-																await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																			await this.$bit.router.replace('/list_lsjl');
+												if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
+													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+														await this.$bit.signature(this.ywbh).then(async res2=>{
+															await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res3=>{
+																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																	await this.$loading.hide();
+																	await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																				await this.$bit.router.replace('/list_lsjl');
+																			}
 																		}
-																	}
-																]);
+																	]);
+																})
 															})
 														})
 													})
-												})
+												}	
 											}
 										}
 									]
@@ -523,15 +527,17 @@ export default {
 												if(this.confirmData.jd_qlrsfty=='同意'){
 													this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
 												}else{
-													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-														await this.$bit.signature(this.ywbh).then(async res2=>{
-															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
-																	this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+													if(this.formValidateFn()){
+														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+															await this.$bit.signature(this.ywbh).then(async res2=>{
+																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
+																		this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+																	})
 																})
 															})
 														})
-													})
+													}
 												}	
 											}
 										},
@@ -542,15 +548,17 @@ export default {
 												if(this.confirmData.jd_qlrsfty=='同意'){
 													this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`,false);
 												}else{
-													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-														await this.$bit.signature(this.ywbh).then(async res2=>{
-															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
-																	this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+													if(this.formValidateFn()){
+														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+															await this.$bit.signature(this.ywbh).then(async res2=>{
+																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
+																		this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+																	})
 																})
 															})
 														})
-													})
+													}	
 												}	
 											}
 										}
@@ -581,20 +589,22 @@ export default {
 													str: `分享二维码给抵押权人`,
 													color: '#FF9652',
 													fn: async () => {
-														await this.$loading.show();
-														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-															await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
-																console.log('下手信息:',res);
-																await this.$loading.hide();
-																this.$bit.shareCodeFn({
-																	config1: '坐落:',
-																	config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-																	config11: '业务编号:',
-																	config22: res.ywbh,
-																	config3: `请抵押权人使用APP应用扫描此二维码`
-																}, '/validatecode_xf', `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`);
-															});
-														})
+														if(this.formValidateFn()){
+															await this.$loading.show();
+															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
+																	console.log('下手信息:',res);
+																	await this.$loading.hide();
+																	this.$bit.shareCodeFn({
+																		config1: '坐落:',
+																		config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+																		config11: '业务编号:',
+																		config22: res.ywbh,
+																		config3: `请抵押权人使用APP应用扫描此二维码`
+																	}, '/validatecode_xf', `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`);
+																});
+															})
+														}	
 													}
 												}
 											]
@@ -615,15 +625,17 @@ export default {
 													str: `提交管理部门审核`,
 													color: '#FF9652',
 													fn: async () => {
-														await this.$loading.show();
-														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-															await this.$loading.hide();
-															await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																		await this.$bit.router.replace('/list_lsjl');
+														if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
+															await this.$loading.show();
+															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																await this.$loading.hide();
+																await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																			await this.$bit.router.replace('/list_lsjl');
+																		}
 																	}
-																}
-															]);
-														})
+																]);
+															})
+														}
 													}
 												}
 											]
@@ -669,15 +681,17 @@ export default {
 													str: `分享二维码给${this.configName.jdStr}`,
 													color: '#FF9652',
 													fn: async () => {
-														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-															await this.$bit.signature(this.ywbh).then(async res2=>{
-																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
-																		this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+														if(this.formValidateFn()){
+															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+																await this.$bit.signature(this.ywbh).then(async res2=>{
+																	await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																		await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
+																			this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+																		})
 																	})
 																})
 															})
-														})
+														}	
 													}
 												}
 											]
@@ -707,15 +721,17 @@ export default {
 													str: `分享二维码给共有人`,
 													color: '#FF9652',
 													fn: async () => {
-														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-															await this.$bit.signature(this.ywbh).then(async res2=>{
-																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
-																		this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+														if(this.formValidateFn()){
+															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+																await this.$bit.signature(this.ywbh).then(async res2=>{
+																	await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																		await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
+																			this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+																		})
 																	})
 																})
 															})
-														})
+														}	
 													}
 												}
 											]
@@ -753,15 +769,17 @@ export default {
 											str: `分享二维码给${this.configName.jdStr}`,
 											color: '#FF9652',
 											fn: async () => {
-												await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-													await this.$bit.signature(this.ywbh).then(async res2=>{
-														await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-															await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'抵押权', grlb:'抵押人'}).then(async res4=>{
-																this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
+												if(this.formValidateFn()){
+													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+														await this.$bit.signature(this.ywbh).then(async res2=>{
+															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'抵押权', grlb:'抵押人'}).then(async res4=>{
+																	this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
+																})
 															})
 														})
 													})
-												})
+												}	
 											}
 										}
 									]
@@ -807,15 +825,17 @@ export default {
 												str: `分享二维码给共有人`,
 												color: '#FF9652',
 												fn: async () => {
-													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-														await this.$bit.signature(this.ywbh).then(async res2=>{
-															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'抵押权', grlb:'抵押人'}).then(async res4=>{
-																	this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+													if(this.formValidateFn()){
+														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+															await this.$bit.signature(this.ywbh).then(async res2=>{
+																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'抵押权', grlb:'抵押人'}).then(async res4=>{
+																		this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+																	})
 																})
 															})
 														})
-													})
+													}	
 												}
 											}
 										]
@@ -834,15 +854,17 @@ export default {
 											str: `提交管理部门审核`,
 											color: '#FF9652',
 											fn: async () => {
-												await this.$loading.show();
-												await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-													await this.$loading.hide();
-													await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																await this.$bit.router.replace('/list_lsjl');
+												if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
+													await this.$loading.show();
+													await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+														await this.$loading.hide();
+														await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																	await this.$bit.router.replace('/list_lsjl');
+																}
 															}
-														}
-													]);
-												})
+														]);
+													})
+												}
 											}
 										}
 									]
@@ -871,15 +893,17 @@ export default {
 											str: `分享二维码给${this.configName.ydStr}`,
 											color: '#FF9652',
 											fn: async () => {
-												await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-													await this.$bit.signature(this.ywbh).then(async res2=>{
-														await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-															await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
-																this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+												if(this.formValidateFn()){
+													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+														await this.$bit.signature(this.ywbh).then(async res2=>{
+															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
+																	this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+																})
 															})
 														})
 													})
-												})
+												}	
 											}
 										}
 									]
@@ -924,15 +948,17 @@ export default {
 											str: `分享二维码给${this.configName.ydStr}`,
 											color: '#FF9652',
 											fn: async () => {
-												await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-													await this.$bit.signature(this.ywbh).then(async res2=>{
-														await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-															await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
-																this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+												if(this.formValidateFn()){
+													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+														await this.$bit.signature(this.ywbh).then(async res2=>{
+															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
+																	this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+																})
 															})
 														})
 													})
-												})
+												}
 											}
 										}
 									]
@@ -961,15 +987,17 @@ export default {
 											str: `提交管理部门审核`,
 											color: '#FF9652',
 											fn: async () => {
-												await this.$loading.show();
-												await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-													await this.$loading.hide();
-													await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																await this.$bit.router.replace('/list_lsjl');
+												if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
+													await this.$loading.show();
+													await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+														await this.$loading.hide();
+														await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																	await this.$bit.router.replace('/list_lsjl');
+																}
 															}
-														}
-													]);
-												})
+														]);
+													})
+												}
 											}
 										}
 									]
@@ -1014,15 +1042,17 @@ export default {
 												str: `分享二维码给${this.configName.jdStr}`,
 												color: '#FF9652',
 												fn: async () => {
-													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-														await this.$bit.signature(this.ywbh).then(async res2=>{
-															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'用益权', grlb:'出租方'}).then(async res4=>{
-																	this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_yyq`);
+													if(this.formValidateFn()){
+														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+															await this.$bit.signature(this.ywbh).then(async res2=>{
+																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'用益权', grlb:'出租方'}).then(async res4=>{
+																		this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_yyq`);
+																	})
 																})
 															})
 														})
-													})
+													}	
 												}
 											}
 										]
@@ -1052,15 +1082,17 @@ export default {
 												str: `分享二维码给共有人`,
 												color: '#FF9652',
 												fn: async () => {
-													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-														await this.$bit.signature(this.ywbh).then(async res2=>{
-															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
-																	this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_yyq`);
+													if(this.formValidateFn()){
+														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+															await this.$bit.signature(this.ywbh).then(async res2=>{
+																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
+																		this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_yyq`);
+																	})
 																})
 															})
 														})
-													})
+													}	
 												}
 											}
 										]

@@ -548,16 +548,18 @@ export default {
 											str: `同意`,
 											color: 'primary',
 											fn: async () => {
-												await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-													await this.$bit.signature(this.ywbh).then(async res2=>{
-														await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-															await this.$loading.hide();
-															await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
-																await this.$bit.router.replace('/list_lsjl');
-															}}])
+												if(this.formValidateFn()){
+													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+														await this.$bit.signature(this.ywbh).then(async res2=>{
+															await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																await this.$loading.hide();
+																await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+																	await this.$bit.router.replace('/list_lsjl');
+																}}])
+															})
 														})
 													})
-												})
+												}	
 											}
 										}
 									]
@@ -584,18 +586,20 @@ export default {
 												str: `分享二维码给${this.configName.ydStr}`,
 												color: '#FF9652',
 												fn: async () => {
-													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-														await this.$bit.signature(this.ywbh).then(async res2=>{
-															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																	await this.$loading.hide();
-																	await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
-																		await this.$bit.router.replace('/list_lsjl');
-																	}}])
+													if(this.formValidateFn()){
+														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+															await this.$bit.signature(this.ywbh).then(async res2=>{
+																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																		await this.$loading.hide();
+																		await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+																			await this.$bit.router.replace('/list_lsjl');
+																		}}])
+																	})
 																})
 															})
 														})
-													})
+													}	
 												}
 											}
 										]
@@ -616,17 +620,19 @@ export default {
 												color: 'primary',
 												fn: async () => {
 													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-														await this.$bit.signature(this.ywbh).then(async res2=>{
-															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																	await this.$loading.hide();
-																	await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
-																		await this.$bit.router.replace('/list_lsjl');
-																	}}])
+														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+															await this.$bit.signature(this.ywbh).then(async res2=>{
+																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																		await this.$loading.hide();
+																		await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+																			await this.$bit.router.replace('/list_lsjl');
+																		}}])
+																	})
 																})
 															})
 														})
-													})
+													})	
 												}
 											}
 										]
