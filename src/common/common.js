@@ -1242,7 +1242,7 @@ const submitFn = async (modulesData,ywxh,ywbh,hddy)=>{
 //数据验证
 const dataValidateFn = (modulesData,hddy,validate)=>{
 	if(validate == void 0){validate = false}
-	if(validate){
+	if(!validate){
 		let returnValidate = false;
 		if(hddy.hdbgdnr.indexOf('转移')!=-1){
 			let validate1 = false;
@@ -1274,8 +1274,10 @@ const dataValidateFn = (modulesData,hddy,validate)=>{
 			//其他情况暂未判断
 			returnValidate = true
 		}
+		console.log('数据验证:',returnValidate)
 		return returnValidate;
 	}else{
+		console.log('数据验证:',validate)
 		return validate;
 	}
 }
