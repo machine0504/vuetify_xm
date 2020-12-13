@@ -170,6 +170,7 @@ export default {
 			return this.$refs.form_hd2.validate();
 		},
 		canEdit(){
+			
 			return this.$bit.canEditYDFn(this.data,this.confirm);
 		}
 	}
