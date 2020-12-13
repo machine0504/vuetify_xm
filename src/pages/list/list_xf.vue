@@ -242,14 +242,16 @@ export default {
 		//搜索
 		async searchFn(){
 			//个人搜索 
-			if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-				if(!this.searchData.dwqch){
-					await this.$message.warning('请输入开发企业名称');
-					return false;
-				}
-				if(!this.searchData.hdjdydm||this.searchData.hdjdydm.length!=28){
-					await this.$message.warning('请输入28位不动产单元号');
-					return false;
+			if(this.versionType.indexOf('马鞍山')==-1){
+				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+					if(!this.searchData.dwqch){
+						await this.$message.warning('请输入开发企业名称');
+						return false;
+					}
+					if(!this.searchData.hdjdydm||this.searchData.hdjdydm.length!=28){
+						await this.$message.warning('请输入28位不动产单元号');
+						return false;
+					}
 				}
 			}
 			await this.$loading.show()
