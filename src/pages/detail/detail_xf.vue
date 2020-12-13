@@ -1151,6 +1151,7 @@ export default {
 				if(falseTab&&!returnValidate&&!validate){
 					this.tab = falseTab;
 				}
+				console.log('表单验证：',returnValidate)
 				return returnValidate;
 			}
 		},

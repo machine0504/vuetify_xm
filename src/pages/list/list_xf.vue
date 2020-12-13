@@ -241,16 +241,27 @@ export default {
 		},
 		//搜索
 		async searchFn(){
-			//个人搜索 
+			//个人  输入了开发企业全称就得输入不动产单元号 
+			// 个人 拆迁安置 必须输入 开发企业+不动产单元号
 			if(this.versionType.indexOf('马鞍山')==-1){
+				console.log(this.searchData)
 				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-					if(!this.searchData.dwqch){
-						await this.$message.warning('请输入开发企业名称');
-						return false;
-					}
-					if(!this.searchData.hdjdydm||this.searchData.hdjdydm.length!=28){
-						await this.$message.warning('请输入28位不动产单元号');
-						return false;
+					if(this.$route.query.ywxlxh&&+this.$route.query.ywxlxh==18297){
+						if(!this.searchData.dwqch){
+							await this.$message.warning('请输入开发企业名称');
+							return false;
+						}
+						if(!this.searchData.hdjdydm||this.searchData.hdjdydm.length!=28){
+							await this.$message.warning('请输入28位不动产单元号');
+							return false;
+						}
+					}else{
+						if(this.searchData.dwqch){
+							if(!this.searchData.hdjdydm||this.searchData.hdjdydm.length!=28){
+								await this.$message.warning('请输入28位不动产单元号');
+								return false;
+							}
+						}
 					}
 				}
 			}
