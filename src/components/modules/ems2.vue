@@ -1,0 +1,260 @@
+<template>
+	<!-- 将登人 -->
+	<div class="modules-div" v-if="!isLoad">
+		<v-form ref="form_ems2" lazy-validation>
+			<div class="bit-title" v-if="!notitle"><bit-title :title="title"></bit-title></div>
+			<template v-if="data.kdxx.length == 0">
+				<div class="modules-content"></div>
+			</template>
+			<template v-if="data.kdxx.length > 0">
+				<div class="modules-content" v-for="(kdxx, index) in data.kdxx" :key="'index_kdxx' + index">
+					<v-card outlined v-if="(isYD == '是' && kdxx.lb == '已登快递信息') || (isJD == '是' && kdxx.lb == '将登快递信息')||(isYD != '是'&&isJD != '是'&&kdxx.grqch)">
+						<v-card-text class="pa-1 pb-3 pt-1">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input
+										:required="kdxx.needeRequired ? true : false"
+										:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+										auto-grow
+										label="收件人姓名"
+										:disabled="!canEdit()"
+										v-model="kdxx.grqch"
+									></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input
+										:required="kdxx.needeRequired ? true : false"
+										:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+										auto-grow
+										label="收件人电话"
+										:disabled="!canEdit()"
+										v-model="kdxx.yddhhm"
+									></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-select
+										:disabled="!canEdit()"
+										:required="kdxx.needeRequired ? true : false"
+										:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+										label="所在省"
+										:items="provinceData"
+										v-model="kdxx.lxs"
+										item-text="name"
+										item-value="name"
+										@change="selectProvince(kdxx.lxs, index)"
+									></bit-select>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-select
+										:disabled="!canEdit()"
+										:required="kdxx.needeRequired ? true : false"
+										:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+										label="所在市"
+										:items="cityData"
+										v-model="kdxx.lxshi"
+										item-text="name"
+										item-value="name"
+										@change="selectCity(kdxx.lxshi, index)"
+									></bit-select>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-select v-if="areaData.length>0"
+										:disabled="!canEdit()"
+										:required="kdxx.needeRequired ? true : false"
+										:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+										label="所在区县"
+										:items="areaData"
+										item-text=""
+										item-value=""
+										v-model="kdxx.lxqx"
+									></bit-select>
+									<bit-input v-else
+										disabled
+										:required="kdxx.needeRequired ? true : false"
+										auto-grow
+										label="所在区县"
+										v-model="kdxx.lxqx"
+									></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input
+										:disabled="!canEdit()"
+										:required="kdxx.needeRequired ? true : false"
+										:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+										auto-grow
+										label="详细地址"
+										v-model="kdxx.lxxxdz"
+									></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input
+										:disabled="!canEdit()"
+										:required="kdxx.needeRequired ? true : false"
+										:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+										auto-grow
+										label="收件人邮编"
+										v-model="kdxx.yzbm"
+									></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</template>
+		</v-form>
+	</div>
+</template>
+<script>
+import { formRules } from '@/common/validate-rules.js';
+import provinceList from '@/common/address';
+export default {
+	name: 'ems2',
+	props: {
+		config: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
+		data: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
+		confirm: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
+		title: {
+			type: String,
+			default: ''
+		},
+		ywbh: {
+			type: [String, Number],
+			default: ''
+		},
+		ywdy: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
+		notitle: {
+			type: Boolean,
+			default: false
+		},
+		disabled: {
+			type: Boolean,
+			default: false
+		}
+	},
+	components: {},
+	data() {
+		return {
+			formRules,
+			versionType:window.baseConfig.versionType,
+			isLoad:true,
+			provinceData: [],
+			cityData: [],
+			areaData: [],
+			isJD:'',
+			isYD:''
+		};
+	},
+	created() {},
+	watch: {
+		'data.kdxx': {
+			handler: function(nVal, oVal) {
+				for (let i = 0; nVal.length > i; i++) {
+					if (nVal[i].grqch || nVal[i].lxxxdz || nVal[i].yddhhm) {
+						nVal[i].needeRequired = true; //如果有其中一个有值则都必填，否则是非必填
+					}
+					if (!nVal[i].grqch && !nVal[i].lxxxdz && !nVal[i].yddhhm) {
+						nVal[i].needeRequired = false;
+					}
+				}
+				this.data.kdxx = nVal;
+			},
+			deep: true
+		}
+	},
+	mounted() {
+		for (let i = 0; this.data.kdxx.length > i; i++) {
+			if (this.data.kdxx[i].grqch || this.data.kdxx[i].lxxxdz || this.data.kdxx[i].yddhhm) {
+				this.data.kdxx[i].needeRequired = true; //如果有其中一个有值则都必填，否则是非必填
+			}
+		}
+		this.provinceData = provinceList.provinceList;
+		if(this.data.kdxx.length>0){
+			this.data.kdxx.forEach((val,index)=>{
+				if(!val.lxshi){
+					this.selectProvince(this.provinceData[0].name,index)
+				}
+			})
+		}
+		this.isJD = this.$bit.isJDFn(this.data,this.ywdy.hddy);
+		this.isYD = this.$bit.isYDFn(this.data,this.ywdy.hddy);
+		console.log(99988,this.data,this.isJD,this.isYD)
+		this.isLoad = false;
+	},
+	methods: {
+		reset() {
+			this.$refs.form_ems2.reset();
+		},
+		validate() {
+			return this.$refs.form_ems2.validate();
+		},
+		selectProvince(provinceValue, index) {
+			this.cityData = [];
+			this.data.kdxx[index].lxshi = null;
+			this.areaData = [];
+			this.data.kdxx[index].lxqx = null;
+			for (let i = 0; this.provinceData.length > i; i++) {
+				if (this.provinceData[i].name == provinceValue) {
+					this.cityData = this.provinceData[i].cityList;
+				}
+			}
+			this.data.kdxx[index].lxshi = this.cityData[0].name;
+			this.selectCity(this.cityData[0].name,index)
+		
+		},
+		selectCity(cityVaule, index) {
+			this.areaData = [];
+			for (let i = 0; this.cityData.length > i; i++) {
+				if (this.cityData[i].name == cityVaule) {
+					this.areaData = this.cityData[i].areaList;
+				}
+			}
+			if (this.areaData.length>0) {
+				if(this.areaData[0]){
+					this.selectLxqx( this.areaData[0],index);
+				}else{
+					this.selectLxqx(cityVaule,index)
+				}
+			}
+		},
+		selectLxqx(lxqxVaule, index){
+			this.data.kdxx[index].lxqx = lxqxVaule;
+		},
+		canEdit(){
+			if(this.isYD=='是'&&this.isJD=='是'){
+				return this.$bit.canEditYDFn(this.data,this.confirm)||this.$bit.canEditYDFn(this.data,this.confirm);
+			}else if(this.isYD=='是'){
+				return this.$bit.canEditYDFn(this.data,this.confirm);
+			}else if(this.isJD=='是'){
+				return this.$bit.canEditJDFn(this.data,this.confirm);
+			}
+		}
+	}
+};
+</script>
+<style lang="scss" scoped>
+	.modules-content {
+		margin-top: 4px;
+		margin-bottom: 8px;
+		position: relative;
+	}
+</style>

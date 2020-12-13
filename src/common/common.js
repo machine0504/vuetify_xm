@@ -1082,14 +1082,16 @@ const returnConfigNameFn = (pageConfig,hddy)=>{
 const initKDXXFn = (modulesData)=>{
 	let yd_kdxx_exist = false;
 	let jd_kdxx_exist = false;
-	modulesData.kdxx.forEach(val => {
-		if (val.kdxx.lb == '已登快递信息') {
-			yd_kdxx_exist = true;
-		}
-		if (val.kdxx.lb == '将登快递信息') {
-			jd_kdxx_exist = true;
-		}
-	});
+	if(modulesData.kdxx&&modulesData.kdxx.length>0){
+		modulesData.kdxx.forEach(val => {
+			if (val.lb == '已登快递信息') {
+				yd_kdxx_exist = true;
+			}
+			if (val.lb == '将登快递信息') {
+				jd_kdxx_exist = true;
+			}
+		});
+	}
 	if (!yd_kdxx_exist) {
 		modulesData.kdxx.push({
 			grqch: '',
@@ -1340,7 +1342,7 @@ const confirmDataFn = (confirmData,modulesData,hddy)=>{
 const canEditJDFn = (data,confirm)=>{
 	let canEditBoolean = false;
 	if(data.hd.hdwzh=='首活动'){
-		if(confirm.isJDXgr=='是'&&confirm.jd_xgrsfty!='同意'&&confirm.jd_qlrsfty!='同意'){
+		if((confirm.isJDXgr=='是'&&confirm.jd_xgrsfty!='同意'&&confirm.jd_qlrsfty!='同意')||(confirm.isValidatecode==true&&confirm.isJD=='是'&&confirm.jdQlrLen==1&&confirm.jd_xgrsfty!='同意'&&confirm.jd_qlrsfty!='同意')){
 			canEditBoolean = true;
 		}else{
 			canEditBoolean = false;
@@ -1348,6 +1350,7 @@ const canEditJDFn = (data,confirm)=>{
 	}else{
 		canEditBoolean = false;
 	}
+	console.log('同意:',canEditBoolean)
 	return canEditBoolean
 }
 const canEditYDFn = (data,confirm)=>{

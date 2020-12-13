@@ -83,6 +83,21 @@
 				</template>
 			</template>
 			
+			<!-- ems -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="versionType.indexOf('连云港')==-1">
+					<template>
+						<v-tab :href="`#tab_ems_0`">
+							<span>EMS</span>
+							<span class="bit-hidden">{{initTabFn(`tab_ems_0`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_ems_0`">
+							<ems notitle :ref="`tab_ems_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ems>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+			
 			<!-- 将登人 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
@@ -192,18 +207,19 @@ import btn from '@/components/modules/btn';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
-
+import ems from '@/components/modules/ems2.vue';
 
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htwh,htyl,upLoad },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htwh,htyl,upLoad,ems },
 	data() {
 		return {
 			tabArr:[],
 			tab:'',
 			updateContractContent,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			versionType: window.baseConfig.versionType,
 			isLoad: true,
 			pageConfig: null,
 			configName:{},
@@ -340,6 +356,7 @@ export default {
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				this.modulesData = await this.$bit.modulesDataFn(res);
+				this.modulesData = this.$bit.initKDXXFn(this.modulesData);
 				this.isFQR = this.$bit.isFQRFn(res,this.ywdy.hddy);
 			})
 			if (callback) {
@@ -1131,7 +1148,6 @@ export default {
 		
 		//表单验证
 		formValidateFn(validate){
-			console.log(this.tabArr)
 			if(validate == void 0){validate = false}
 			if(validate){
 				return validate;
@@ -1140,7 +1156,13 @@ export default {
 				let falseTab = null;
 				if(this.tabArr.length>0){
 					this.tabArr.forEach(val=>{
-						if(this.$refs[val]){
+						if(this.$refs[val]&&this.$refs[val].validate){
+							if(!this.$refs[val].validate()){
+								falseTab = falseTab?falseTab:val;
+								returnValidate = false;
+							}
+						}
+						if(this.$refs[val]&&this.$refs[val][0]&&this.$refs[val][0].validate){
 							if(!this.$refs[val][0].validate()){
 								falseTab = falseTab?falseTab:val;
 								returnValidate = false;
