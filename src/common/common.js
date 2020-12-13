@@ -1240,7 +1240,7 @@ const submitFn = async (modulesData,ywxh,ywbh,hddy)=>{
 }
 
 //数据验证
-const dataValidateFn = (validate,modulesData,hddy,confirmData)=>{
+const dataValidateFn = (modulesData,hddy,validate)=>{
 	if(validate == void 0){validate = false}
 	if(validate){
 		let returnValidate = false;
@@ -1371,7 +1371,7 @@ const canEditFn = (data,confirm,ywdy)=>{
 	let canEditBoolean = false;
 	if(data.hd.hdwzh=='首活动'&&ywdy.hddy.hdwzh=='首活动'){
 		if(ywdy.hddy.hdczqllb=='所有权'){
-			if(confirm.isYDXgr=='是'&&confirm.yd_xgrsfty!='同意'&&confirm.yd_qlrsfty!='同意'){
+			if(confirm.isYDXgr=='是'&&confirm.yd_xgrsfty!='同意'&&confirm.yd_qlrsfty!='同意'&&confirm.jd_qlrsfty!='同意'){
 				canEditBoolean = true;
 			}
 		}
@@ -1393,7 +1393,6 @@ const canEditFn = (data,confirm,ywdy)=>{
 	}
 	return canEditBoolean;
 }
-
 
 
 export default {
@@ -1437,5 +1436,6 @@ export default {
 	dataValidateFn,
 	confirmDataFn,
 	canEditJDFn,
-	canEditYDFn
+	canEditYDFn,
+	canEditFn
 }
