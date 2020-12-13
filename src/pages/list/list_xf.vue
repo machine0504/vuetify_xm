@@ -180,8 +180,8 @@ export default {
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
-					//await this.$loading.hide();
-					await this.getListDataFn();
+					await this.$loading.hide();
+					//await this.getListDataFn();
 				});
 			}else{
 				this.$confirm('业务序号不能为空!', [{ text: '知道了' }]);
