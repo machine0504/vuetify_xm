@@ -324,6 +324,12 @@ export default {
 				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;
+						if(this.$route.query.ywxlxh){
+							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+							indexModulesData.hd.ywxlxhAbled = false;
+						}else{
+							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
+						}			
 						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 						indexModulesData.sfcjdyyw = val.sfcjdyyw;
 						//获取联系信息
