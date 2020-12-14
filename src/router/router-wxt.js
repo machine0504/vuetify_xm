@@ -28,6 +28,22 @@ export default [ {
 			auth: true
 		}
 	}, {
+		path: '/applyzy_qf',
+		name: 'applyzy_qf',
+		component: ( ) => import( '@/pages/apply/applyzy_qf' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/applyzy_clf',
+		name: 'applyzy_clf',
+		component: ( ) => import( '@/pages/apply/applyzy_clf' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
 		path: '/applyzy_self_multiple',
 		name: 'applyzy_self_multiple',
 		component: ( ) => import( '@/pages/apply/applyzy_self_multiple' ),
