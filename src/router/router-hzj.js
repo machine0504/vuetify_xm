@@ -41,6 +41,16 @@ export default [
 		component: () => import('@/pages/pay/goPayOffline')
 	},
 	{
+		path: '/bjsInite',
+		name: 'bjsInite',
+		component: () => import('@/pages/thirdLogin/bjsInite')
+	},
+	{
+		path: '/bjsLogin',
+		name: 'bjsLogin',
+		component: () => import('@/pages/login/bjsLogin')
+	},
+	{
 		path: '/scanAdvance',
 		name: 'scanAdvance',
 		component: () => import('@/pages/TLOffline/scanAdvance')

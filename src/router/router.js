@@ -100,7 +100,7 @@ router.beforeEach(async (to, from, next)=>{
 		await store.commit('barShow', true);
 	}
 	//这些路由 不显示 appBar  其他显示
-	if(to.query.tlxx_previewImg||to.path.indexOf('/third-login') !=-1  ||to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister'|| to.path == '/unitfr' || to.path == '/registerFace' || to.path == '/checking'){
+	if(to.query.tlxx_previewImg||to.path.indexOf('/third-login') !=-1  ||to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister'|| to.path == '/unitfr' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/bjsInite' || to.path == '/bjsLogin'){
 		await store.commit('barShow', false);
 	}else{
 		await store.commit('barShow', true);
@@ -122,7 +122,7 @@ router.beforeEach(async (to, from, next)=>{
 			next();
 		}else{
 			await store.commit('barShow', false);
-			if(to.path.indexOf('/third-login') !=-1||to.path=='/login'|| to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/goPayOffline' || to.path == '/goThreePage' || to.path == '/scanAdvance'|| to.path == '/ctt/fccx'){
+			if(to.path.indexOf('/third-login') !=-1||to.path=='/login'|| to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/goPayOffline' || to.path == '/goThreePage' || to.path == '/scanAdvance'|| to.path == '/ctt/fccx' || to.path == '/bjsInite' || to.path == '/bjsLogin'){
 				next();
 			}else{
 				if(storage.getItem('_fromLogin')){
