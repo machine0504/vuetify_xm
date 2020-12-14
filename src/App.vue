@@ -491,9 +491,10 @@ export default {
 			if (a.indexOf('http://') === 0 || a.indexOf('https://') === 0) {
 				html += a;
 			}
-			html = this.htmlEntities(a);
+			html = decodeURIComponent(this.htmlEntities(a));
+			console.log(decodeURIComponent(html))
 			//识别结果
-			if (html.indexOf('bitscan') == 0) {
+			if (html.indexOf('bitscan') != -1) {
 				if (this.$route.path == '/index') {
 					// 扫码人脸识别
 					this.$bit.router.replace(html.split('bitscan')[1]);	
