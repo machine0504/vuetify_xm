@@ -83,6 +83,21 @@
 				</template>
 			</template>
 			
+			<!-- ems -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="versionType.indexOf('连云港')==-1">
+					<template>
+						<v-tab :href="`#tab_ems_0`">
+							<span>EMS</span>
+							<span class="bit-hidden">{{initTabFn(`tab_ems_0`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_ems_0`">
+							<ems notitle :ref="`tab_ems_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ems>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+			
 			<!-- 将登人 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
@@ -211,18 +226,19 @@ import btn from '@/components/modules/btn';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
-
+import ems from '@/components/modules/ems2.vue';
 
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htwh,htyl,upLoad },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htwh,htyl,upLoad,ems },
 	data() {
 		return {
 			tabArr:[],
 			tab:'',
 			updateContractContent,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			versionType: window.baseConfig.versionType,
 			isLoad: true,
 			pageConfig: null,
 			configName:{},
@@ -372,6 +388,7 @@ export default {
 				//获取联系信息
 				await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async(resModulesData)=>{
 					this.modulesData = this.autofillFn(resModulesData);
+					this.modulesData = this.$bit.initKDXXFn(this.modulesData);
 					//银行扫码后先自动保存一次
 					if(this.autofill=='jd_dyq'&&this.ywdy.hddy.hdczqllb=='抵押权'){
 						await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res1=>{
@@ -533,7 +550,7 @@ export default {
 							}
 						}
 						if(canValidateCode){
-							if(fillGR=='yd'){
+							if(fillGR=='yd'&&this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
 								this.btnType = {
 									tip: '请确认以上信息如实无误!',
 									btns: [
@@ -678,7 +695,6 @@ export default {
 		
 		//表单验证
 		formValidateFn(validate){
-			console.log(this.tabArr)
 			if(validate == void 0){validate = false}
 			if(validate){
 				return validate;
@@ -687,7 +703,13 @@ export default {
 				let falseTab = null;
 				if(this.tabArr.length>0){
 					this.tabArr.forEach(val=>{
-						if(this.$refs[val]){
+						if(this.$refs[val]&&this.$refs[val].validate){
+							if(!this.$refs[val].validate()){
+								falseTab = falseTab?falseTab:val;
+								returnValidate = false;
+							}
+						}
+						if(this.$refs[val]&&this.$refs[val][0]&&this.$refs[val][0].validate){
 							if(!this.$refs[val][0].validate()){
 								falseTab = falseTab?falseTab:val;
 								returnValidate = false;
@@ -698,6 +720,7 @@ export default {
 				if(falseTab&&!returnValidate&&!validate){
 					this.tab = falseTab;
 				}
+				console.log('表单验证：',returnValidate)
 				return returnValidate;
 			}
 		},
