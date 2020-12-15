@@ -1,5 +1,5 @@
 <template>
-	<div class="page-detail" v-if="!isLoad">
+	<div class="page-applyzy" v-if="!isLoad">
 		<v-tabs
 			ref="bitTabs"
 			v-model="tab"
@@ -1275,7 +1275,7 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-.page-detail{
+.page-applyzy{
 	width: 100%;
 	height: 100%;
 	position: relative;
