@@ -1466,7 +1466,7 @@ export default {
 						await this.$loading.hide();
 						this.Step = this.groupData[i].key;
 						await this.$bit.scrollToErr();
-						await this.$message.warning('有必填项未填！');
+						//await this.$message.warning('有必填项未填！');
 						return;
 					}
 				}
@@ -1604,7 +1604,7 @@ export default {
 						await this.$loading.hide();
 						this.Step = this.groupData[i].key;
 						await this.$bit.scrollToErr();
-						await this.$message.warning('有必填项未填！');
+						//await this.$message.warning('有必填项未填！');
 						return;
 					}
 				}
