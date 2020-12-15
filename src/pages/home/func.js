@@ -16,8 +16,6 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_xf');
                                 }else if(sunItem.llywmc.indexOf('期房')!=-1){
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_qf');
-                                }else if(sunItem.llywmc.indexOf('存量房')!=-1){
-                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_clf');
                                 }
 																
                                 Vue.prototype.$bit.router.push(
@@ -249,12 +247,10 @@ function userRouter(res, grlb, typeArray, shzt) {
                     name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[1],
                     fn: () => {
                         if (shzt === '已审核') {
-                            if(sunItem.llywmc.indexOf('商品现房')!=-1){
+                            if(sunItem.llywmc.indexOf('现房')!=-1){
                                 sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_xf');
                             }else if(sunItem.llywmc.indexOf('期房')!=-1){
 																sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_qf');
-														}else if(sunItem.llywmc.indexOf('存量房')!=-1){
-																sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_clf');
 														}
 														
                             Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
