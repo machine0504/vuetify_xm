@@ -81,7 +81,7 @@
 						    src="../../assets/sendmoney.svg"
 						    lazy-src="../../assets/loading.gif"
 						  ></v-img>
-						  <span class="icon-text">存量房中介</span>
+						  <span class="icon-text">存量房买卖(中介)</span>
 						</v-col>
             <v-col
               :cols="cols"
@@ -1520,15 +1520,15 @@ export default {
     },
 		//存量房中介 15991
 		async clfzjrFn(){
-			// let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-			// let shareConfig={
-			// 	config3: `请分享二维码给卖方`
-			// }
-			// this.$bit.shareCodeFn(shareConfig, '/validatecode_zjr', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=15991`);
-			this.$bit.router.push('/validatecode_zjr',{
-				tokenInfo:'HYZunTN6ydpb6MZ5TxysiDa3sz5pyQytLTmyiete3hXO_t-cjNCag3qlhPyVCJvH',
-				ywxh:'15991'
-			})
+			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			let shareConfig={
+				config3: `请分享二维码给卖方`
+			}
+			this.$bit.shareCodeFn(shareConfig, '/validatecode_zjr', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=15991`);
+			// this.$bit.router.push('/validatecode_zjr',{
+			// 	tokenInfo:'HYZunTN6ydpb6MZ5TxysiDa3sz5pyQytLTmyiete3hXO_t-cjNCag3qlhPyVCJvH',
+			// 	ywxh:'15991'
+			// })
 		}
   },
 };
