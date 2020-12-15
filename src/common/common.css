@@ -2,7 +2,7 @@
 /*stylelint-disable*/
 html,body{
 	width: 100%;
-	height: 100%;
+	height: calc(100% - env(safe-area-inset-bottom));
 }
 
 /* primary: '#1976d2',secondary: '#424242',accent: '#82b1ff',error: '#ff5252',bitwait:'#4c9ed9' */
@@ -465,6 +465,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 
 /* bit-tabs */
 .bit-tabs.v-tabs{
+	box-sizing: border-box;
 	height: 100%;
 }
 .bit-tabs.v-tabs .v-tabs-bar{

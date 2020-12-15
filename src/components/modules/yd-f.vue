@@ -4,7 +4,7 @@
 		<v-card flat>
     	<div class="bit-title" v-if="title&&!notitle"><bit-title :title="title"></bit-title></div>
     	<!-- 地 -->
-			<div class="modules-content" v-if="config.hdczqllb.indexOf('抵押权')==-1">
+			<!-- <div class="modules-content" v-if="config.hdczqllb.indexOf('抵押权')==-1">
 				<v-card outlined>
 					<v-card-text class="pa-2 pb-3 pt-1">
 						<v-row class="pa-0 ma-0">
@@ -17,7 +17,7 @@
 						</v-row>
 					</v-card-text>
 				</v-card>
-			</div>
+			</div> -->
 			<!-- 幢 -->
 			<template v-for="(zh,index) in fData.zhlist">
 				<div :key="'index_zh'+index">
