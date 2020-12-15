@@ -475,16 +475,6 @@ export default {
 				return false;
 			}
 
-			// //获取将登人
-			// await this.$http.post("/v2/business/ysxk/cxkfs", {kfdwmc: this.$route.query.kfdwmc}).then(res => {
-			// 	console.log("=====");
-			// 	console.log(res);
-			// 	if(res.jd_gr && res.jd_gr.length > 0){
-			// 		this.jdrData = res.jd_gr;
-			// 	}
-			// }).catch(err=>{
-			// 	console.log(err);
-			// });
 
 			//获取将登人从getSession
 			if(this.jdrData.length == 0){
@@ -578,21 +568,6 @@ export default {
 					aaa.zjhm = this.jdrData[i].zjhm;//证件号码
 					aaa.lxdh = this.jdrData[i].lxdh;//联系电话
 					aaa.wxno = this.jdrData[i].wxno;
-					// if(this.grInfo.dwinfo){
-					// 	aaa.grlb = "受让方";//单位类别
-					// 	// aaa.grlb = this.grInfo.dwinfo.dwlb;//单位类别
-					// 	aaa.grqch = this.grInfo.dwinfo.dwqch;//单位全称
-					// 	aaa.zjlb = this.grInfo.dwinfo.zjlb;//证件类别
-					// 	aaa.zjhm = this.grInfo.dwinfo.zjhm;//证件号码
-					// 	aaa.lxdh = this.grInfo.dwinfo.lxdh;//联系电话
-					// }else{
-					// 	aaa.grlb = "受让方";
-					// 	// aaa.grlb = "个人";//个人
-					// 	aaa.grqch = this.grInfo.grqch;//单位全称
-					// 	aaa.zjlb = this.grInfo.zjlb;//证件类别
-					// 	aaa.zjhm = this.grInfo.zjhm;//证件号码
-					// 	aaa.lxdh = this.grInfo.lxdh;//联系电话
-					// }
 					data.jd_gr.push(aaa);
 				}
 
@@ -744,10 +719,6 @@ export default {
 				this.danyuanIndex[i]++;
 			}
 			
-			// console.log("zhlist==");
-			// console.log(this.zhlist);
-			// this.danYuanHao = this.zhlist[i][this.danyuanIndex[i]].dy;
-		
 		},
 		reduce(i){
 			if(this.zhlist[i].hlist.length < 2){//单元数量少于2时，不切换
