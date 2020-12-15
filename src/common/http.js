@@ -70,6 +70,7 @@ service.interceptors.request.use(async config => {
 	config = Object.assign({
 		bitload: true,
 		baseURL: window.baseConfig.baseUrl,
+		currentPath:Router.history.current.fullPath,
 		timeout: 1800000
 	}, config);
 	config.headers = { ...config.headers,
@@ -155,53 +156,55 @@ service.interceptors.response.use(async response => {
 		}
 	}
 }, async error => {
-	await Vue.prototype.$loading.hide();
-	if (error.config['errorHandle'] == false) {
-		return Promise.reject(error)
-	} else {
-		if (error.response && +error.response.status == 401) {
-			await Vue.prototype.$confirm('未登录或登录已过期!code_002', [{
-				text: '知道了',
-				onPress: () => {
-					let _fromLogin = storage.getItem('_fromLogin');
-					let tempSelectList = storage.getItem('tempSelectList');
-					storage.clear();
-					session.clear();
-					if(tempSelectList){
-						storage.setItem('tempSelectList',tempSelectList);
-					}
-					if (_fromLogin) {
-						Router.replace(`${_fromLogin}`)
-					}else{
-						Router.replace('/login')
-					}
-				}
-			}]);
-		} else if (error.response) {
-			//console.log(5)
-			if (error.response.data.msg) {
-				await Vue.prototype.$confirm(error.response.data.msg, [{
-					text: '知道了'
-				}]);
-				return Promise.reject(error.response.data.msg)
-			} else {
-				await Vue.prototype.$confirm(error.response.data, [{
-					text: '知道了'
-				}]);
-				return Promise.reject(error.response.data)
-			}
+	if(error.config['currentPath'] == Router.history.current.fullPath){
+		await Vue.prototype.$loading.hide();
+		if (error.config['errorHandle'] == false) {
+			return Promise.reject(error)
 		} else {
-			//console.log(6)
-			if (error.toString().indexOf('timeout') !== -1) {
-				await Vue.prototype.$confirm('请求超时!', [{
-					text: '知道了'
+			if (error.response && +error.response.status == 401) {
+				await Vue.prototype.$confirm('未登录或登录已过期!code_002', [{
+					text: '知道了',
+					onPress: () => {
+						let _fromLogin = storage.getItem('_fromLogin');
+						let tempSelectList = storage.getItem('tempSelectList');
+						storage.clear();
+						session.clear();
+						if(tempSelectList){
+							storage.setItem('tempSelectList',tempSelectList);
+						}
+						if (_fromLogin) {
+							Router.replace(`${_fromLogin}`)
+						}else{
+							Router.replace('/login')
+						}
+					}
 				}]);
-				return Promise.reject('请求超时!')
+			} else if (error.response) {
+				//console.log(5)
+				if (error.response.data.msg) {
+					await Vue.prototype.$confirm(error.response.data.msg, [{
+						text: '知道了'
+					}]);
+					return Promise.reject(error.response.data.msg)
+				} else {
+					await Vue.prototype.$confirm(error.response.data, [{
+						text: '知道了'
+					}]);
+					return Promise.reject(error.response.data)
+				}
 			} else {
-				await Vue.prototype.$confirm(error.toString(), [{
-					text: '知道了'
-				}]);
-				return Promise.reject(error.toString())
+				//console.log(6)
+				if (error.toString().indexOf('timeout') !== -1) {
+					await Vue.prototype.$confirm('请求超时!', [{
+						text: '知道了'
+					}]);
+					return Promise.reject('请求超时!')
+				} else {
+					await Vue.prototype.$confirm(error.toString(), [{
+						text: '知道了'
+					}]);
+					return Promise.reject(error.toString())
+				}
 			}
 		}
 	}
