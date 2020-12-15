@@ -21,12 +21,11 @@
 		<v-row no-gutters style="margin-top:10px;">
 			<v-img style="width:100%" src="@/assets/bjsBanner.png"></v-img>
 		</v-row>
-		<v-row>
+		<v-row cols="12">
             <v-col
               cols="3"
               align="center"
               justify="center"
-              md="2"
               @click="goLogin"
             >
               <v-img
@@ -42,7 +41,6 @@
               cols="3"
               align="center"
               justify="center"
-              md="2"
               @click="goLogin"
             >
               <v-img
@@ -58,7 +56,6 @@
               cols="3"
               align="center"
               justify="center"
-              md="2"
               @click="goLogin"
             >
               <v-img
@@ -74,7 +71,6 @@
               cols="3"
               align="center"
               justify="center"
-              md="2"
               @click="goLogin"
             >
               <v-img
