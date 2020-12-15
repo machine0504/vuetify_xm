@@ -522,6 +522,23 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 .bit-tabs.v-tabs .v-tabs-items .v-window__container .v-window-item{
 	padding: 4px 9px;
 }
+/* bit-table-checkbox */
+
+.bit-table-checkbox.v-input{
+	margin: 0;
+	padding: 0;
+}
+.bit-table-checkbox.v-input .v-input__slot{
+	margin: 0;
+}
+.bit-table-checkbox.v-input .v-input__slot .v-input--selection-controls__input{
+	margin: 0;
+}
+.bit-table-checkbox.v-input .v-messages{
+	display: none !important;
+}
+
+
 /* APP升级 */
 .bit-app-update-progress-linear .v-progress-linear__determinate{
 	position: relative;
