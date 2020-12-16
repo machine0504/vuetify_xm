@@ -110,7 +110,7 @@ export default {
 	},
 	methods:{	
 		canEditFn(f){
-			if(!f.hdjdydm){
+			if(!f.hdjdydm||f.hdjdydm.length!=28){
 				f.sfyx = '1'
 			}
 		}

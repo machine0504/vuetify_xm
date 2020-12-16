@@ -127,7 +127,13 @@ export default [ {
 		name: 'validatecode_xf',
 		component: ( ) => import( '@/pages/validatecode/validatecode_xf' ),
 		meta: {
-			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/validatecode_zjr',
+		name: 'validatecode_zjr',
+		component: ( ) => import( '@/pages/validatecode/validatecode_zjr' ),
+		meta: {
 			auth: true
 		}
 	}, {
