@@ -414,6 +414,7 @@ export default {
 		scrollToTopFn(){
 			let timer = setInterval(() => {
 			  let top = document.documentElement.scrollTop;
+			  console.log('top='+top)
 			  let speed = Math.ceil(top / 5);
 			  document.documentElement.scrollTop = top - speed;
 			  if (top == 0) {
