@@ -194,7 +194,7 @@ export default [ {
 		meta: {
 			keepAlive: true,
 			auth: true
-		}
+		},
 	}, {
 		path: '/detail_tlxx',
 		name: 'detail_tlxx',
