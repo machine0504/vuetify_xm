@@ -61,66 +61,6 @@
           </v-col>
         </v-row>
         <!-- <v-row>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select
-                    :disabled="getisfont == '详情'"
-                    label="省名称"
-                    v-model="obj.sh1mc"
-                    :items="$ctt_computed_s(this.ssq)"
-                    :readonly="is_success"
-                    :rules="validateRules.NOEmpty"
-                    @change="s()"
-                    item-text="dickey"
-                    item-value="dickey"
-                    hint="必填"
-                    persistent-hint
-                    outlined
-                    dense
-                    :clearable="!is_success"
-									></bit-select>
-								</v-col>
-				</v-row>
-        <v-row>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select
-                    :disabled="getisfont == '详情'"
-                    label="市名称"
-                    v-model="obj.sh2mc"
-                    :items="$ctt_computed_sh(this.ssq)"
-                    :readonly="is_success"
-                    :clearable="!is_success"
-                    @change="s()"
-                    :rules="validateRules.NOEmpty"
-                    item-text="dickey"
-                    item-value="dickey"
-                    hint="必填"
-                    persistent-hint
-                    outlined
-                    dense
-									></bit-select>
-								</v-col>
-				</v-row>
-        <v-row>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select
-                    :disabled="getisfont == '详情'"
-                    label="区县名称"
-                    v-model="obj.qxmc"
-                    :items="$ctt_computed_qx(this.ssq)"
-                    :readonly="is_success"
-                    :clearable="!is_success"
-                    @change="s()"
-                    :rules="validateRules.NOEmpty"
-                    item-text="dickey"
-                    item-value="dickey"
-                    hint="必填"
-                    persistent-hint
-                    outlined
-                    dense
-									></bit-select>
-								</v-col>
-				</v-row> -->
-        <!-- <v-row>
           <v-col cols="12" sm="12" md="6" lg="4">
             <v-autocomplete
               :disabled="getisfont == '详情'"
