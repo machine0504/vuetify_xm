@@ -218,7 +218,7 @@ export default [ {
 		meta: {
 			keepAlive: true,
 			auth: true
-		}
+		},
 	}, {
 		path: '/detail_qf',
 		name: 'detail_qf',
