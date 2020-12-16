@@ -1,7 +1,7 @@
 import http from '../common/http';
 
 //获取半日报列表数据
-export const getHalfDaysListApi =async () => http.get('/sloth/btbList?grxh=1');
+export const getHalfDaysListApi =async () => http.get('/sloth/btbList');
 //添加数据
 export const addDateApi=async (data)=>http.post('/sloth',data);
 //修改数据
@@ -15,6 +15,6 @@ export const submitDateApi=async (data) => http.post('/workflow/submit',data,{bi
 //驳回数据
 export const gobackApi=async (data) => http.post('/workflow/back',data,{bitload:false});
 //按业务序号搜索 部门经理审核列表
-export const getywxhListApi =async (data) => http.get(`/sloth/btbListByYwxh?grxh=1&ywxh=${data}`,data);
+export const getywxhListApi =async (data) => http.get(`/sloth/btbListByYwxh?ywxh=${data}`,data);
 //业务定义
 export const getYwdy = async (data) =>http.get( '/lywdy/getYwdy)', {params:data,bitload:false});
