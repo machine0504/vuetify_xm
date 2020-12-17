@@ -17,19 +17,26 @@
               :maxlength="11"
             ></v-text-field>
           </v-col>
-          <v-col cols="12" sm="6" style="display:flex">
+          <v-col cols="12" sm="6" style="display: flex">
             <v-text-field
               prepend-icon="mdi-whatsapp"
               placeholder="请输入验证码"
               color="#9575cd"
               v-model="noteCode"
-              style="width:60%"
+              style="width: 60%"
               :rules="Cardrules"
               :maxlength="6"
               dense
             ></v-text-field>
 
-            <v-btn depressed color="#64b5f6" @click="getNoteCode1" ripple dark>{{noteCodeText}}</v-btn>
+            <v-btn
+              depressed
+              color="#64b5f6"
+              @click="getNoteCode1"
+              ripple
+              dark
+              >{{ noteCodeText }}</v-btn
+            >
           </v-col>
 
           <v-col cols="12" sm="6">
@@ -48,12 +55,30 @@
         </v-row>
       </v-form>
       <v-row justify="center">
-        <v-btn text @click="()=>{$router.replace('/')}" color="primary">去登录</v-btn>
+        <v-btn
+          text
+          @click="
+            () => {
+              $router.replace('/');
+            }
+          "
+          color="primary"
+          >去登录</v-btn
+        >
       </v-row>
       <v-row justify="center">
-        <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">确定</v-btn>
+        <v-btn
+          class="ma-2"
+          color="#64b5f6"
+          dark
+          ripple
+          large
+          min-width="250"
+          @click="goPage"
+          >确定</v-btn
+        >
       </v-row>
-      <v-dialog v-model="dialog" :max-width="w">
+      <!-- <v-dialog v-model="dialog" :max-width="w">
         <slide-verify
           :l="42"
           :r="10"
@@ -64,7 +89,7 @@
           @refresh="onRefresh"
           :slider-text="text"
         ></slide-verify>
-      </v-dialog>
+      </v-dialog> -->
     </v-container>
   </v-container>
 </template>
@@ -88,10 +113,6 @@ export default {
       noteCodeText: "点击获取",
       mobilePhone: "",
       uuid: "",
-      checkbox: false,
-      isShowBar: true,
-      items: ["开发企业", "银行", "经纪公司", "事业单位"],
-      selectShow: false,
       Mobilerules: [
         (v) => !!v || "手机号不能为空",
         (v) => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确",
@@ -152,43 +173,60 @@ export default {
       this.msg = "";
     },
     getNoteCode1() {
-      getNoteCode({ phone: this.mobilePhone })
-        .then((resp) => {
-          this.$message.success("发送成功");
-          this.uuid = resp;
-          //倒计时
-          let num = 60;
-          let timer = setInterval(() => {
-            --num;
-            if (num > 0) {
-              let numStr = num > 9 ? num + "" : "0" + num;
-              this.noteCodeText = numStr + "秒";
-            } else {
-              clearInterval(timer);
-              this.noteCodeText = "重新获取";
-            }
-          }, 1000);
-        })
+      getNoteCode({ phone: this.mobilePhone }).then((resp) => {
+        this.$message.success("发送成功");
+        this.uuid = resp;
+        //倒计时
+        let num = 60;
+        let timer = setInterval(() => {
+          --num;
+          if (num > 0) {
+            let numStr = num > 9 ? num + "" : "0" + num;
+            this.noteCodeText = numStr + "秒";
+          } else {
+            clearInterval(timer);
+            this.noteCodeText = "重新获取";
+          }
+        }, 1000);
+      });
     },
-    selectTrue() {
-      this.selectShow = true;
-    },
-    returnPage() {
-      this.$router.replace("/");
-    },
-    goPage() {
+    async goPage() {
       if (this.$refs.form.validate()) {
-        this.dialog = true;
-        // checkNoteCode({
-        //   phone: this.mobilePhone,
-        //   uuid: this.uuid,
-        //   code: this.noteCode,
-        // }).then((resp) => {
-        //     changePassworldApi({ uuid: resp, password: this.passworld }).then((resp) => {
-        //         this.$message.success("修改成功");
-        //         this.$router.replace("/");
-        //       })
-        //   })
+        await checkNoteCode({
+          phone: this.mobilePhone,
+          uuid: this.uuid,
+          code: this.noteCode,
+        }).then(async (res) => {
+          await changePassworldApi({
+            uuid: res,
+            password: this.passworld,
+          }).then(async (res1) => {
+            this.$message.success("修改成功");
+            await loginApi({
+              account: this.mobilePhone,
+              password: this.passworld,
+            }).then(async (res2) => {
+              let tempSelectList = this.$bit.storage.getItem("tempSelectList");
+              await this.$bit.storage.clear();
+              await this.$bit.session.clear();
+              await this.$bit.storage.setItem("isLogin", true);
+              await this.$bit.storage.setItem("isToken", res2);
+              let isLogin = Boolean(localStorage["isLogin"]);
+              await this.$store.commit("isLogin", isLogin);
+              await this.$store.commit("isToken", res2);
+              if (tempSelectList) {
+                this.$bit.storage.setItem("tempSelectList", tempSelectList);
+              }
+              //获取用户信息
+              this.$api.getGrInfo().then(async (res3) => {
+                //存到vuex
+                res3.userinfo.dqdwlb = res3.dqdwlb[0].dwlb;
+                await this.$store.commit("userInfo/set", res3);
+                await this.$router.replace("/index");
+              });
+            });
+          });
+        });
       }
     },
   },

@@ -262,12 +262,12 @@ export default {
 
         let url = "";
         if(this.hddyData.hdbgdnr.indexOf("转移") != -1){
-					url = "/applyzy_self";
-					// if(this.hddyData.llywmc.indexOf('期房')!=-1){
-					// 	url = "/applyzy_qf";
-					// }else{
-					// 	url = "/applyzy_self";//转移 自行成交
-					// } 
+					//url = "/applyzy_self";
+					if(this.hddyData.llywmc.indexOf('期房')!=-1){
+						url = "/applyzy_qf";
+					}else{
+						url = "/applyzy_self";//转移 自行成交
+					} 
         }
         if(this.hddyData.hdbgdnr.indexOf("更名") != -1){
             url = "/applygrm";//更名
@@ -281,18 +281,18 @@ export default {
 
         let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
         this.$http.post("/v2/business/validateCanDone", data).then(res => {//先校验是否可点
-					 this.$router.push({
-						 path: url,
-						 query:{ fbm:Fbm,hxh:item.hxh,...this.queryData}
-					 });
-					// if(this.hddyData.llywmc.indexOf('期房')!=1){
-					// 	this.$bit.router.push(url, { ywxh: this.ywxh, ...item, houseArr: [item] },true);
-					// }else{
-					// 	this.$router.push({
-					// 		path: url,
-					// 		query:{ fbm:Fbm,hxh:item.hxh,...this.queryData}
-					// 	});
-					// } 
+					 // this.$router.push({
+						//  path: url,
+						//  query:{ fbm:Fbm,hxh:item.hxh,...this.queryData}
+					 // });
+					if(this.hddyData.llywmc.indexOf('期房')!=1){
+						this.$bit.router.push(url, { ywxh: this.ywxh,...this.paramData, ...item, houseArr: [item] },true);
+					}else{
+						this.$router.push({
+							path: url,
+							query:{ fbm:Fbm,hxh:item.hxh,...this.queryData}
+						});
+					} 
 						
         });
     },

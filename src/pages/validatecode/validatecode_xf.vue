@@ -512,7 +512,7 @@ export default {
 			console.log('同意状态:',this.confirmData)
 			
 			// 商品现房
-			if(this.ywdy.hddy.llywmc.indexOf('商品现房')!=-1){
+			if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
 				//判断当前业务是否可扫码
 				if(this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动'){
 					if (this.autofill && this.autofill.indexOf('_') != -1){
