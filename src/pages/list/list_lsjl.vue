@@ -264,6 +264,8 @@ export default {
 					this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if(item.llywmc.indexOf('期房')!=-1){
 					this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if(item.llywmc.indexOf('存量房')!=-1){
+					this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else{
 					this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}	

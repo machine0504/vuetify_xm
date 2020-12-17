@@ -341,12 +341,11 @@ export default {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;
 						if(this.$route.query.ywxlxh){
-							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+							indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
 							indexModulesData.hd.ywxlxhAbled = false;
 						}else{
 							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
 						}			
-						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 						indexModulesData.sfcjdyyw = val.sfcjdyyw;
 						//获取联系信息
 						console.log(111231323,indexModulesData)
@@ -538,6 +537,7 @@ export default {
 				config22: this.ywbh,
 				config3: `请${this.configName.ydStr}使用APP应用扫描此二维码`
 			}
+			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案')?true:false;
 			console.log('同意状态:',this.confirmData)
 			
 			// 商品现房
@@ -551,7 +551,7 @@ export default {
 							if(this.confirmData.isJD=='是'){
 								console.log('1')
 								this.btnType = {
-									tip: `请所有${this.configName.jdStr}录入确认后,再提交管理部门`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给共有人`,
@@ -608,7 +608,7 @@ export default {
 							if(this.confirmData.isJD=='是'){
 								console.log('2')
 								this.btnType = {
-									tip: `请所有${this.configName.jdStr}确认后,再分享给${this.configName.ydStr}`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给共有人`,
@@ -662,11 +662,11 @@ export default {
 							//开发企业发起
 							if(this.confirmData.yd_qlrsfty=='同意'){
 								if(this.confirmData.jd_qlrsfty=='同意'){
-									if(this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'){
+									if(isCA){
 										//目前串案 就只有买卖抵
 										console.log('3')
 										this.btnType = {
-											tip: `请所有${this.configName.jdStr}确认后,再分享二维码给抵押权人`,
+											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
 													str: `分享二维码给${this.configName.jdStr}`,
@@ -702,7 +702,7 @@ export default {
 									}else{
 										console.log('3-1')
 										this.btnType = {
-											tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
 													str: `分享二维码给${this.configName.jdStr}`,
@@ -734,7 +734,7 @@ export default {
 								}else{
 									console.log('4')
 									this.btnType = {
-										tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+										tip: `请确认以上信息,如实无误!`,
 										btns:[
 											{
 												str: `分享二维码给${this.configName.jdStr}`,
@@ -751,7 +751,7 @@ export default {
 									if(this.confirmData.yd_brsfty=='同意'){
 										console.log('5')
 										this.btnType = {
-											tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
 													str: `分享二维码给${this.configName.jdStr}`,
@@ -765,7 +765,7 @@ export default {
 									}else{
 										console.log('6')
 										this.btnType = {
-											tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
 													str: `分享二维码给${this.configName.jdStr}`,
@@ -791,7 +791,7 @@ export default {
 									if(this.confirmData.yd_brsfty=='同意'){
 										console.log('7')
 										this.btnType = {
-											tip: `请所有共有人确认后,再分享给${this.configName.jdStr}`,
+											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
 													str: `分享二维码给共有人`,
@@ -805,7 +805,7 @@ export default {
 									}else{
 										console.log('8')
 										this.btnType = {
-											tip: `请所有共有人确认后,再分享给${this.configName.jdStr}`,
+											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
 													str: `分享二维码给共有人`,
@@ -834,7 +834,7 @@ export default {
 							if(this.confirmData.yd_qlrsfty=='同意'&&this.confirmData.jd_qlrsfty=='同意'){
 								console.log('8--1')
 								this.btnType = {
-									tip: `请确认以上信息如实无误!`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `提交管理部门审核`,
@@ -866,7 +866,7 @@ export default {
 							if(this.confirmData.yd_qlrsfty=='同意'){
 								console.log('9')
 								this.btnType = {
-									tip: `请确认以上信息如实无误!`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给${this.configName.jdStr}`,
@@ -880,7 +880,7 @@ export default {
 							}else{
 								console.log('10')
 								this.btnType = {
-									tip: `请确认以上信息如实无误!`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给${this.configName.jdStr}`,
@@ -907,7 +907,7 @@ export default {
 							if(this.confirmData.yd_qlrsfty=='同意'){
 								console.log('11')
 								this.btnType = {
-									tip: `请分享给${this.configName.jdStr}`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给${this.configName.jdStr}`,
@@ -922,7 +922,7 @@ export default {
 								if(this.confirmData.yd_brsfty=='同意'){
 									console.log('12')
 									this.btnType = {
-										tip: `请所有共有人确认后,再分享给${this.configName.jdStr}`,
+										tip: `请确认以上信息,如实无误!`,
 										btns:[
 											{
 												str: `分享二维码给共有人`,
@@ -936,7 +936,7 @@ export default {
 								}else{
 									console.log('13')
 									this.btnType = {
-										tip: `请所有共有人确认后,再分享给${this.configName.jdStr}`,
+										tip: `请确认以上信息,如实无误!`,
 										btns:[
 											{
 												str: `分享二维码给共有人`,
@@ -965,7 +965,7 @@ export default {
 							if(this.confirmData.jd_qlrsfty=='同意'){
 								console.log('14')
 								this.btnType = {
-									tip: `请确认以上信息如实无误!`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `提交管理部门审核`,
@@ -990,7 +990,7 @@ export default {
 								//目前就一个抵押权人
 								console.log('15')
 								this.btnType = {
-									tip: `请确认以上信息如实无误后,分享给${this.configName.ydStr}`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `保存`,
@@ -1031,7 +1031,7 @@ export default {
 							if(this.confirmData.jd_qlrsfty=='同意'){
 								console.log('16')
 								this.btnType = {
-									tip: `请确认以上信息如实无误后,分享给${this.configName.ydStr}`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给${this.configName.ydStr}`,
@@ -1045,7 +1045,7 @@ export default {
 							}else{
 								console.log('17')
 								this.btnType = {
-									tip: `请确认以上信息如实无误后,分享给${this.configName.ydStr}`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `保存`,
@@ -1091,7 +1091,7 @@ export default {
 							if(this.confirmData.jd_qlrsfty=='同意'){
 								console.log('18')
 								this.btnType = {
-									tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给${this.configName.jdStr}`,
@@ -1122,7 +1122,7 @@ export default {
 							}else{
 								console.log('19')
 								this.btnType = {
-									tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给${this.configName.jdStr}`,
@@ -1139,7 +1139,7 @@ export default {
 								if(this.confirmData.yd_brsfty=='同意'){
 									console.log('20')
 									this.btnType = {
-										tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+										tip: `请确认以上信息,如实无误!`,
 										btns:[
 											{
 												str: `分享二维码给${this.configName.jdStr}`,
@@ -1153,7 +1153,7 @@ export default {
 								}else{
 									console.log('21')
 									this.btnType = {
-										tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+										tip: `请确认以上信息,如实无误!`,
 										btns:[
 											{
 												str: `分享二维码给${this.configName.jdStr}`,
@@ -1179,7 +1179,7 @@ export default {
 								if(this.confirmData.yd_brsfty=='同意'){
 									console.log('22')
 									this.btnType = {
-										tip: `请所有共有人确认后,再分享给${this.configName.jdStr}`,
+										tip: `请确认以上信息,如实无误!`,
 										btns:[
 											{
 												str: `分享二维码给共有人`,
@@ -1193,7 +1193,7 @@ export default {
 								}else{
 									console.log('23')
 									this.btnType = {
-										tip: `请所有共有人确认后,再分享给${this.configName.jdStr}`,
+										tip: `请确认以上信息,如实无误!`,
 										btns:[
 											{
 												str: `分享二维码给共有人`,
@@ -1225,7 +1225,7 @@ export default {
 				}
 				
 				//串案提示
-				if(this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.hd.hdwzh != '首活动'){
+				if(isCA && this.modulesData.hd.hdwzh != '首活动'){
 					this.btnType = {
 						tip:'请继续完成抵押业务!',
 						btns:[]
