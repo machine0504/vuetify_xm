@@ -85,7 +85,7 @@
 			
 			<!-- ems -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="versionType.indexOf('连云港')==-1">
+				<template v-if="versionType.indexOf('连云港')==-1&&modulesData.kdxx.length>0">
 					<template>
 						<v-tab :href="`#tab_ems_0`">
 							<span>EMS</span>
