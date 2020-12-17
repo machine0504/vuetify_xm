@@ -190,10 +190,20 @@ export default {
     Vue.prototype.$loading.show();
     console.log("query=====");
     console.log(this.$route.query);
-    this.zlName = decodeURIComponent(this.$route.query.zl);
-    this.ZXH = this.$route.query.zxh;
-    this.ywxh = this.$route.query.ywxh;
-    this.queryData = this.$route.query;
+		if(this.$route.query.paramId){
+			this.paramId = this.$route.query.paramId;
+			this.paramData = JSON.parse(this.$bit.session.getItem(`${this.paramId}`));
+			
+			this.zlName = this.paramData.zl;
+			this.ZXH = this.paramData.zxh;
+			this.ywxh = this.paramData.ywxh;
+			this.queryData = this.paramData;
+		}else{
+			this.zlName = decodeURIComponent(this.$route.query.zl);
+			this.ZXH = this.$route.query.zxh;
+			this.ywxh = this.$route.query.ywxh;
+			this.queryData = this.$route.query;
+		}
     let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
     console.log("dwInfo=====");
     console.log(dwInfo);
@@ -252,7 +262,12 @@ export default {
 
         let url = "";
         if(this.hddyData.hdbgdnr.indexOf("转移") != -1){
-            url = "/applyzy_self";//转移 自行成交
+					//url = "/applyzy_self";
+					if(this.hddyData.llywmc.indexOf('期房')!=-1){
+						url = "/applyzy_qf";
+					}else{
+						url = "/applyzy_self";//转移 自行成交
+					} 
         }
         if(this.hddyData.hdbgdnr.indexOf("更名") != -1){
             url = "/applygrm";//更名
@@ -266,10 +281,19 @@ export default {
 
         let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
         this.$http.post("/v2/business/validateCanDone", data).then(res => {//先校验是否可点
-            this.$router.push({
-              path: url,
-              query:{ fbm:Fbm,hxh:item.hxh,...this.queryData}
-            });
+					 // this.$router.push({
+						//  path: url,
+						//  query:{ fbm:Fbm,hxh:item.hxh,...this.queryData}
+					 // });
+					if(this.hddyData.llywmc.indexOf('期房')!=1){
+						this.$bit.router.push(url, { ywxh: this.ywxh,...this.paramData, ...item, houseArr: [item] },true);
+					}else{
+						this.$router.push({
+							path: url,
+							query:{ fbm:Fbm,hxh:item.hxh,...this.queryData}
+						});
+					} 
+						
         });
     },
     chooseFangBt(type,louCengIndex,fangIndex){

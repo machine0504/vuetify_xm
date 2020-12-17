@@ -6,7 +6,9 @@ import 'url-search-params-polyfill';//让IE兼容new URLSearchParams()
 import store from './store/index';
 import VueImageSwipe from 'vue-image-swipe';
 import 'vue-image-swipe/dist/vue-image-swipe.css';
-
+//注册全局组件
+import plugins from './components/index'
+Vue.use(plugins);
 //引入滑动验证组件
 import SlideVerify from 'vue-monoplasty-slide-verify';
 Vue.use(SlideVerify);
@@ -81,6 +83,10 @@ Vue.use(BitFileInput)
 //bit-select组件
 import BitSelect from '@/components/ui/bit-select/index.js'
 Vue.use(BitSelect)
+
+//bit-radio组件
+import BitRadio from '@/components/ui/bit-radio/index.js'
+Vue.use(BitRadio)
 
 //bit-select组件
 import BitAutocomplete from '@/components/ui/bit-autocomplete/index.js'

@@ -2,7 +2,7 @@
 /*stylelint-disable*/
 html,body{
 	width: 100%;
-	height: 100%;
+	height: calc(100% - env(safe-area-inset-bottom));
 }
 
 /* primary: '#1976d2',secondary: '#424242',accent: '#82b1ff',error: '#ff5252',bitwait:'#4c9ed9' */
@@ -142,6 +142,33 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 }
 .bit-select-com.v-select:not(.v-input--is-dirty):not(.v-input--is-focused) .v-text-field__prefix{
 	top: 1px;
+}
+
+/* bit-radio */
+.bit-radio.v-input--selection-controls{
+	width: 100%;
+	margin: 0;
+	padding: 0 2px;
+}
+.bit-radio .v-input__slot{
+	padding-top: 3px !important;
+	padding-bottom: 2px !important;
+}
+.bit-radio .v-messages{
+	display: none !important;
+}
+.bit-radio .v-input--selection-controls__input{
+	margin-right: 3px !important;
+}
+.bit-radio .v-radio{
+	margin-bottom: 3px !important;
+}
+.bit-radio .v-radio > .v-label{
+	top: 0 !important;
+}
+
+.bit-radio .v-icon.v-icon{
+	font-size: 27px !important;
 }
 
 /* bit-input */
@@ -465,6 +492,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 
 /* bit-tabs */
 .bit-tabs.v-tabs{
+	box-sizing: border-box;
 	height: 100%;
 }
 .bit-tabs.v-tabs .v-tabs-bar{
@@ -521,6 +549,23 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 .bit-tabs.v-tabs .v-tabs-items .v-window__container .v-window-item{
 	padding: 4px 9px;
 }
+/* bit-table-checkbox */
+
+.bit-table-checkbox.v-input{
+	margin: 0;
+	padding: 0;
+}
+.bit-table-checkbox.v-input .v-input__slot{
+	margin: 0;
+}
+.bit-table-checkbox.v-input .v-input__slot .v-input--selection-controls__input{
+	margin: 0;
+}
+.bit-table-checkbox.v-input .v-messages{
+	display: none !important;
+}
+
+
 /* APP升级 */
 .bit-app-update-progress-linear .v-progress-linear__determinate{
 	position: relative;

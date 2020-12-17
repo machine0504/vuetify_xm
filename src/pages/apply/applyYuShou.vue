@@ -65,15 +65,6 @@
 					<template v-if="jdrData.length > 0">
 						<div class="modules-div">
 							<v-card flat>
-							<!-- <div class="bit-title">
-								<bit-title title="开发企业">
-									<template slot="btn">
-										<v-btn class="add-btn" depressed text color="primary" @click="addGrFn">
-											<v-icon size="36">mdi-plus-circle</v-icon>
-										</v-btn>
-									</template>
-								</bit-title>
-							</div> -->
 							<div class="modules-content" v-for="(gr, index) in jdrData" :key="'index2_' + index">
 								<div outlined>
 									<v-btn v-if="jdrData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
@@ -127,10 +118,7 @@
 											    <v-row no-gutters>
 											        <v-col cols="4">楼盘表</v-col>
 													<v-col cols="8" v-if="open" dense float class="float-right">
-														<!-- <v-fade-transition leave-absolute>
-															<span v-if="open" key="0">Enter a name for the trip</span>
-														</v-fade-transition> -->
-														<!-- <v-row v-if="open" cols="12" dense float class="float-right"> -->
+					
 															<v-col  class="">
 																<v-btn  top float small right max-width="80" class="mr-2 blue lighten-1 float-right"
 																 rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
@@ -149,21 +137,7 @@
 											</template>
 										</v-expansion-panel-header>
 										<v-expansion-panel-content class="panel-content" style="margin-left: -20px;margin-right: -20px;">
-											<!-- <div v-for="(item2,j) in item.hlist" :key="j">{{item2.fh}}</div> -->
-											<!-- <v-row align="start" justify="center">
-												<v-chip class="ma-2" dark color="#f0ad4e" v-for="(item2,j) in item.hlist" :key="j">
-												<v-icon left>mdi-home</v-icon>
-												{{item2.fh}}
-												</v-chip>
-											</v-row> -->
-											<!-- <template>
-												<v-row cols="12" dense float class="float-right">
-													<v-col cols="12" class="">
-														<v-btn  top float small right max-width="80" class="mr-2 blue lighten-1 float-right"
-														 rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
-													</v-col>
-												</v-row>
-											</template> -->
+					
 											
 											<v-container fluid>
 											<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
@@ -503,8 +477,6 @@ export default {
 							// Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"choose",false);
 						}
 					}
-					// this.danyuanIndex[i]=0
-					// this.allChoose[i]=false
 				}
 			}
 		},
@@ -568,17 +540,6 @@ export default {
 				this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
 				return false;
 			}
-
-			// //获取将登人
-			// await this.$http.post("/v2/business/ysxk/cxkfs", {kfdwmc: this.$route.query.kfdwmc}).then(res => {
-			// 	console.log("=====");
-			// 	console.log(res);
-			// 	if(res.jd_gr && res.jd_gr.length > 0){
-			// 		this.jdrData = res.jd_gr;
-			// 	}
-			// }).catch(err=>{
-			// 	console.log(err);
-			// });
 
 			//获取将登人从getSession
 			if(this.jdrData.length == 0){
@@ -675,21 +636,6 @@ export default {
 					aaa.zjhm = this.jdrData[i].zjhm;//证件号码
 					aaa.lxdh = this.jdrData[i].lxdh;//联系电话
 					aaa.wxno = this.jdrData[i].wxno;
-					// if(this.grInfo.dwinfo){
-					// 	aaa.grlb = "受让方";//单位类别
-					// 	// aaa.grlb = this.grInfo.dwinfo.dwlb;//单位类别
-					// 	aaa.grqch = this.grInfo.dwinfo.dwqch;//单位全称
-					// 	aaa.zjlb = this.grInfo.dwinfo.zjlb;//证件类别
-					// 	aaa.zjhm = this.grInfo.dwinfo.zjhm;//证件号码
-					// 	aaa.lxdh = this.grInfo.dwinfo.lxdh;//联系电话
-					// }else{
-					// 	aaa.grlb = "受让方";
-					// 	// aaa.grlb = "个人";//个人
-					// 	aaa.grqch = this.grInfo.grqch;//单位全称
-					// 	aaa.zjlb = this.grInfo.zjlb;//证件类别
-					// 	aaa.zjhm = this.grInfo.zjhm;//证件号码
-					// 	aaa.lxdh = this.grInfo.lxdh;//联系电话
-					// }
 					data.jd_gr.push(aaa);
 				}
 
@@ -763,11 +709,7 @@ export default {
 			//保存数据后再跳转
 			await this.saveFn(async () => {
 				await this.queryhtpageFn(async ()=>{
-					/* if(this.htwh){
-						this.$bit.router.push(`${this.htwh[0].lj}`);
-					}else{
-						this.getZjlbFn();
-					} */
+
 					this.getZjlbFn();
 				});
 			});
@@ -1008,10 +950,6 @@ export default {
 				this.danyuanIndex[i]++;
 			}
 			
-			// console.log("zhlist==");
-			// console.log(this.zhlist);
-			// this.danYuanHao = this.zhlist[i][this.danyuanIndex[i]].dy;
-		
 		},
 		reduce(i){
 			if(this.zhlist[i].hlist.length < 2){//单元数量少于2时，不切换
@@ -1081,8 +1019,8 @@ export default {
 	}
 	.step-tools{
 		position: fixed;
-		right:16px;
-		bottom: 140px;
+		right:10px;
+		bottom: 150px;
 		z-index: 4;
 		display: flex;
 		flex-direction: column;

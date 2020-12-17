@@ -187,6 +187,14 @@
 					</template>
 				</template>
 			</template>
+
+			<!-- 家庭详情 -->
+            <template v-if="pageConfig && pageConfig.sort.length > 0&&grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
+                <v-tab>家庭成员</v-tab>
+                <v-tab-item>
+                    <homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" ref="home"></homedataxf>
+                </v-tab-item>
+            </template>
 			
 		</v-tabs>
 		
@@ -512,7 +520,7 @@ export default {
 			console.log('同意状态:',this.confirmData)
 			
 			// 商品现房
-			if(this.ywdy.hddy.llywmc.indexOf('商品现房')!=-1){
+			if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
 				//判断当前业务是否可扫码
 				if(this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动'){
 					if (this.autofill && this.autofill.indexOf('_') != -1){
@@ -552,7 +560,7 @@ export default {
 						if(canValidateCode){
 							if(fillGR=='yd'&&this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
 								this.btnType = {
-									tip: '请确认以上信息如实无误!',
+									tip: '请确认以上信息,如实无误!',
 									btns: [
 										{
 											str: '不同意',
@@ -568,11 +576,13 @@ export default {
 												if(this.formValidateFn()){
 													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
 														await this.$bit.signature(this.ywbh).then(async res2=>{
-															await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																await this.$loading.hide();
-																await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
-																	await this.$bit.router.replace('/list_lsjl');
-																}}])
+															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																	await this.$loading.hide();
+																	await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
+																		await this.$bit.router.replace('/list_lsjl');
+																	}}])
+																})
 															})
 														})
 													})
@@ -585,7 +595,7 @@ export default {
 							if(fillGR=='jd'){
 								if(fillQL=='dyq'){
 									this.btnType = {
-										tip: '请确认以上信息如实无误!',
+										tip: '请确认以上信息,如实无误!',
 										btns: [
 											{
 												str: '保存',
@@ -609,7 +619,7 @@ export default {
 																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
 																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
 																		await this.$loading.hide();
-																		await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+																		await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
 																			await this.$bit.router.replace('/list_lsjl');
 																		}}])
 																	})
@@ -623,7 +633,7 @@ export default {
 									}; 
 								}else{
 									this.btnType = {
-										tip: '请确认以上信息如实无误!',
+										tip: '请确认以上信息,如实无误!',
 										btns: [
 											{
 												str: '不同意',
@@ -642,7 +652,7 @@ export default {
 																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
 																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
 																		await this.$loading.hide();
-																		await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+																		await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
 																			await this.$bit.router.replace('/list_lsjl');
 																		}}])
 																	})
@@ -751,6 +761,7 @@ export default {
 		autofillFn(modulesData,hddy){
 			let returnData = modulesData;
 			if (this.autofill && this.autofill.indexOf('_') != -1){
+				console.log('添加将登')
 				let fillGR = this.autofill.split('_')[0];
 				let fillQL = this.autofill.split('_')[1];
 				if(fillGR == 'jd'){
@@ -760,6 +771,7 @@ export default {
 					}
 					returnData = this.$bit.addDLRFn(returnData,this.ywdy.hddy,'jd');
 				}else if(fillGR == 'yd'){
+					console.log('添加已登代理人')
 					returnData = this.$bit.addDLRFn(returnData,this.ywdy.hddy,'yd');
 				}
 			}

@@ -81,6 +81,18 @@
 											v-model="gr.dz"
 										></bit-input>
 									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('连云港')!=-1&&ywdy.hddy.hdczqllb=='所有权'">
+										<bit-radio
+											:disabled="!canEdit()&&+gr.sfyx!=1"
+											:required="canEdit()||gr.sfyx==1"
+											auto-grow 
+											label="住房套次" 
+											v-model="gr.jtzfts" 
+											:items="[{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套'},{dicKey:'3',dicValue:'三套及以上'}]" 
+											itemValue="dicKey" 
+											itemText="dicValue"
+										></bit-radio>
+									</v-col>
 								</template>
 								<!-- 经办人 -->
 								<template v-if="gr.grlb.indexOf('代理')!=-1">

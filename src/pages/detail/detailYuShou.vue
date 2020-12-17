@@ -22,6 +22,7 @@
 											:items="ywdy.ywxl"
 											itemText="hdmc"
 											itemValue="ywdyxh"
+											:disabled="!canEdit"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="预售资金监管银行" :disabled="!canEdit" v-model="businessinfo.yszjjgyh"></bit-input></v-col>

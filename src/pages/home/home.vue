@@ -67,6 +67,22 @@
               ></v-img>
               <span class="icon-text">交款</span>
             </v-col>
+						<v-col
+						  :cols="cols"
+						  align="center"
+						  justify="center"
+						  md="2"
+						  v-if="listshow&&grInfo.dwinfo&&grInfo.dwinfo.dwlb=='经纪企业'"
+						  @click="clfzjrFn"
+						>
+						  <v-img
+						    width="40"
+						    height="40"
+						    src="../../assets/sendmoney.svg"
+						    lazy-src="../../assets/loading.gif"
+						  ></v-img>
+						  <span class="icon-text">存量房买卖(中介)</span>
+						</v-col>
             <v-col
               :cols="cols"
               align="center"
@@ -271,6 +287,7 @@ export default {
   },
   data() {
     return {
+			grInfo: {},
       height: 150,
       listshow: true,
       showTransactionQuery: false, //交易类业务查询
@@ -320,6 +337,7 @@ export default {
           res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
           //存到vuex
           await this.$store.commit("userInfo/set", res);
+					this.grInfo = res;
           await this.topathFn();
           await this.useInitFn();
         })
@@ -1501,6 +1519,18 @@ export default {
           ]);
         });
     },
+		//存量房中介 15991
+		async clfzjrFn(){
+			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			let shareConfig={
+				config3: `请分享二维码给卖方`
+			}
+			this.$bit.shareCodeFn(shareConfig, '/validatecode_zjr', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=15991`);
+			// this.$bit.router.push('/validatecode_zjr',{
+			// 	tokenInfo:'HYZunTN6ydpb6MZ5TxysiDa3sz5pyQytLTmyiete3hXO_t-cjNCag3qlhPyVCJvH',
+			// 	ywxh:'15991'
+			// })
+		}
   },
 };
 </script>

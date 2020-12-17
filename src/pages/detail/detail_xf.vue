@@ -187,6 +187,14 @@
 					</template>
 				</template>
 			</template>
+
+			<!-- 家庭详情 -->
+            <template v-if="pageConfig && pageConfig.sort.length > 0&&grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
+                <v-tab>家庭成员</v-tab>
+                <v-tab-item>
+                    <homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'"></homedataxf>
+                </v-tab-item>
+            </template>
 			
 		</v-tabs>
 		
@@ -465,20 +473,21 @@ export default {
 				config22: this.ywbh,
 				config3: `请${this.configName.ydStr}使用APP应用扫描此二维码`
 			}
+			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案')?true:false;
 			console.log('同意状态:',this.confirmData)
 			
 			// 商品现房
 			if(this.ywdy.hddy.llywmc.indexOf('商品现房')!=-1){
 				//所有权转移
 				if(this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
-					if(this.$bit.isKFQYFn()=='否'&&this.confirmData.isFQR=='是'){
+					if(this.confirmData.isJD=='是'&&this.confirmData.isFQR=='是'){
 						//非开发企业 将登发起
 						if(this.modulesData.hd.sfygdj=='否'&&this.modulesData.hd.sfjyba=='否'){
 							//未预告,未备案 不需要开发企业同意 且为将登
 							if(this.confirmData.isJD=='是'){
-								console.log(1)
+								console.log('1')
 								this.btnType = {
-									tip: `请所有${this.configName.jdStr}录入确认后,再提交管理部门`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给共有人`,
@@ -533,9 +542,9 @@ export default {
 							//已预告
 							//以上情况，需要已登同意 并由开发企业提交
 							if(this.confirmData.isJD=='是'){
-								console.log(2)
+								console.log('2')
 								this.btnType = {
-									tip: `请所有${this.configName.jdStr}确认后,再分享给${this.configName.ydStr}`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给共有人`,
@@ -584,16 +593,16 @@ export default {
 							}
 						}
 						
-					}else if(this.$bit.isKFQYFn()=='是'&&this.confirmData.isFQR=='是'){
-						//开发企业发起 
-						if(this.confirmData.isYD=='是'){
+					}else if(this.confirmData.isYD=='是'){ 
+						if(this.confirmData.isFQR=='是'){
+							//开发企业发起
 							if(this.confirmData.yd_qlrsfty=='同意'){
 								if(this.confirmData.jd_qlrsfty=='同意'){
-									if(this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'){
+									if(isCA){
 										//目前串案 就只有买卖抵
-										console.log(3-1)
+										console.log('3')
 										this.btnType = {
-											tip: `请所有${this.configName.jdStr}确认后,再分享二维码给抵押权人`,
+											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
 													str: `分享二维码给${this.configName.jdStr}`,
@@ -627,9 +636,9 @@ export default {
 											]
 										}
 									}else{
-										console.log(3-2)
+										console.log('3-1')
 										this.btnType = {
-											tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
 													str: `分享二维码给${this.configName.jdStr}`,
@@ -659,9 +668,9 @@ export default {
 										}
 									}
 								}else{
-									console.log(4)
+									console.log('4')
 									this.btnType = {
-										tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+										tip: `请确认以上信息,如实无误!`,
 										btns:[
 											{
 												str: `分享二维码给${this.configName.jdStr}`,
@@ -676,9 +685,9 @@ export default {
 							}else{
 								if(this.confirmData.ydQlrLen==1){
 									if(this.confirmData.yd_brsfty=='同意'){
-										console.log(5)
+										console.log('5')
 										this.btnType = {
-											tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
 													str: `分享二维码给${this.configName.jdStr}`,
@@ -690,9 +699,9 @@ export default {
 											]
 										}
 									}else{
-										console.log(6)
+										console.log('6')
 										this.btnType = {
-											tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
 													str: `分享二维码给${this.configName.jdStr}`,
@@ -716,9 +725,9 @@ export default {
 									}										
 								}else if(this.confirmData.ydQlrLen>1){
 									if(this.confirmData.yd_brsfty=='同意'){
-										console.log(7)
+										console.log('7')
 										this.btnType = {
-											tip: `请所有共有人确认后,再分享给${this.configName.jdStr}`,
+											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
 													str: `分享二维码给共有人`,
@@ -730,9 +739,9 @@ export default {
 											]
 										}
 									}else{
-										console.log(8)
+										console.log('8')
 										this.btnType = {
-											tip: `请所有共有人确认后,再分享给${this.configName.jdStr}`,
+											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
 													str: `分享二维码给共有人`,
@@ -756,6 +765,33 @@ export default {
 									}
 								}
 							}
+						}else{
+							//将登 买方 发起
+							if(this.confirmData.yd_qlrsfty=='同意'&&this.confirmData.jd_qlrsfty=='同意'){
+								console.log('8--1')
+								this.btnType = {
+									tip: `请确认以上信息,如实无误!`,
+									btns:[
+										{
+											str: `提交管理部门审核`,
+											color: '#FF9652',
+											fn: async () => {
+												if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
+													await this.$loading.show();
+													await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+														await this.$loading.hide();
+														await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																	await this.$bit.router.replace('/list_lsjl');
+																}
+															}
+														]);
+													})
+												}
+											}
+										}
+									]
+								}
+							}
 						}
 					}
 				}
@@ -764,9 +800,9 @@ export default {
 					if(this.confirmData.isFQR=='是'&&this.confirmData.isYD=='是'){
 						if(this.confirmData.ydQlrLen==1){
 							if(this.confirmData.yd_qlrsfty=='同意'){
-								console.log(9)
+								console.log('9')
 								this.btnType = {
-									tip: `请确认以上信息如实无误!`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给${this.configName.jdStr}`,
@@ -778,9 +814,9 @@ export default {
 									]
 								}
 							}else{
-								console.log(10)
+								console.log('10')
 								this.btnType = {
-									tip: `请确认以上信息如实无误!`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给${this.configName.jdStr}`,
@@ -805,9 +841,9 @@ export default {
 							
 						}else if(this.confirmData.ydQlrLen>1){
 							if(this.confirmData.yd_qlrsfty=='同意'){
-								console.log(11)
+								console.log('11')
 								this.btnType = {
-									tip: `请分享给${this.configName.jdStr}`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给${this.configName.jdStr}`,
@@ -820,9 +856,9 @@ export default {
 								}
 							}else{
 								if(this.confirmData.yd_brsfty=='同意'){
-									console.log(12)
+									console.log('12')
 									this.btnType = {
-										tip: `请所有共有人确认后,再分享给${this.configName.jdStr}`,
+										tip: `请确认以上信息,如实无误!`,
 										btns:[
 											{
 												str: `分享二维码给共有人`,
@@ -834,9 +870,9 @@ export default {
 										]
 									}
 								}else{
-									console.log(13)
+									console.log('13')
 									this.btnType = {
-										tip: `请所有共有人确认后,再分享给${this.configName.jdStr}`,
+										tip: `请确认以上信息,如实无误!`,
 										btns:[
 											{
 												str: `分享二维码给共有人`,
@@ -863,9 +899,9 @@ export default {
 					}else if(this.confirmData.isJD=='是'){
 						if(this.confirmData.yd_qlrsfty=='同意'){
 							if(this.confirmData.jd_qlrsfty=='同意'){
-								console.log(14)
+								console.log('14')
 								this.btnType = {
-									tip: `请确认以上信息如实无误!`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `提交管理部门审核`,
@@ -888,9 +924,9 @@ export default {
 								}
 							}else{
 								//目前就一个抵押权人
-								console.log(15)
+								console.log('15')
 								this.btnType = {
-									tip: `请确认以上信息如实无误后,分享给${this.configName.ydStr}`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `保存`,
@@ -929,9 +965,9 @@ export default {
 						}else{
 							//目前就一个抵押权人
 							if(this.confirmData.jd_qlrsfty=='同意'){
-								console.log(16)
+								console.log('16')
 								this.btnType = {
-									tip: `请确认以上信息如实无误后,分享给${this.configName.ydStr}`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给${this.configName.ydStr}`,
@@ -943,9 +979,9 @@ export default {
 									]
 								}	
 							}else{
-								console.log(17)
+								console.log('17')
 								this.btnType = {
-									tip: `请确认以上信息如实无误后,分享给${this.configName.ydStr}`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `保存`,
@@ -989,9 +1025,9 @@ export default {
 					if(this.confirmData.isFQR=='是'&&this.confirmData.isYD=='是'){
 						if(this.confirmData.yd_qlrsfty=='同意'){
 							if(this.confirmData.jd_qlrsfty=='同意'){
-								console.log(18)
+								console.log('18')
 								this.btnType = {
-									tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给${this.configName.jdStr}`,
@@ -1020,9 +1056,9 @@ export default {
 									]
 								}
 							}else{
-								console.log(19)
+								console.log('19')
 								this.btnType = {
-									tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+									tip: `请确认以上信息,如实无误!`,
 									btns:[
 										{
 											str: `分享二维码给${this.configName.jdStr}`,
@@ -1037,9 +1073,9 @@ export default {
 						}else{
 							if(this.confirmData.ydQlrLen==1){
 								if(this.confirmData.yd_brsfty=='同意'){
-									console.log(20)
+									console.log('20')
 									this.btnType = {
-										tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+										tip: `请确认以上信息,如实无误!`,
 										btns:[
 											{
 												str: `分享二维码给${this.configName.jdStr}`,
@@ -1051,9 +1087,9 @@ export default {
 										]
 									}
 								}else{
-									console.log(21)
+									console.log('21')
 									this.btnType = {
-										tip: `请所有${this.configName.jdStr}确认后,再提交管理部门`,
+										tip: `请确认以上信息,如实无误!`,
 										btns:[
 											{
 												str: `分享二维码给${this.configName.jdStr}`,
@@ -1077,9 +1113,9 @@ export default {
 								}										
 							}else if(this.confirmData.ydQlrLen>1){
 								if(this.confirmData.yd_brsfty=='同意'){
-									console.log(22)
+									console.log('22')
 									this.btnType = {
-										tip: `请所有共有人确认后,再分享给${this.configName.jdStr}`,
+										tip: `请确认以上信息,如实无误!`,
 										btns:[
 											{
 												str: `分享二维码给共有人`,
@@ -1091,9 +1127,9 @@ export default {
 										]
 									}
 								}else{
-									console.log(23)
+									console.log('23')
 									this.btnType = {
-										tip: `请所有共有人确认后,再分享给${this.configName.jdStr}`,
+										tip: `请确认以上信息,如实无误!`,
 										btns:[
 											{
 												str: `分享二维码给共有人`,
@@ -1125,7 +1161,7 @@ export default {
 				}
 				
 				//串案提示
-				if(this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.hd.hdwzh != '首活动'){
+				if(isCA && this.modulesData.hd.hdwzh != '首活动'){
 					this.btnType = {
 						tip:'请继续完成抵押业务!',
 						btns:[]

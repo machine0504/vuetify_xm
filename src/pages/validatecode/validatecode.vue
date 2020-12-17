@@ -237,7 +237,7 @@
 			</template>
 			<!-- 家庭详情 -->
             <template>
-                <homedeta ref="home"></homedeta>
+                <homedata ref="home"></homedata>
             </template>
 
             <!-- 加入家庭 -->
@@ -298,12 +298,10 @@ import jdQl from '@/components/modules/jd-ql.vue';
 // import gh from "@/components/modules/gh.vue";
 // import ghm from "@/components/modules/ghm.vue";
 import ghd from '@/components/modules/ghd.vue';
-import homedeta from '@/components/modules/homedetail.vue';
-import selecthome from '@/components/modules/selecthome.vue';
 import ems from '@/components/modules/ems.vue';
 import {nameExit} from '@/pages/apply/name';
 export default {
-	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems ,homedeta,selecthome },
+	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems },
 	data() {
 		return {
 			nameExit,
