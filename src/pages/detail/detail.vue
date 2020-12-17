@@ -349,7 +349,7 @@
 			</template>
 			<!-- 家庭详情 -->
             <template>
-                <homedeta :addmember="ywdy.hddy.hdwzh == '首活动'" v-if="grInfo.dqdwlb.indexOf('有房家庭')!==-1"></homedeta>
+                <homedata :addmember="ywdy.hddy.hdwzh == '首活动'" v-if="grInfo.dqdwlb.indexOf('有房家庭')!==-1"></homedata>
             </template>
 			<!-- 上一手业务、下一手业务 -->
 			<template v-if="(ssywbhData.ywbh && ssywbhData.ywxh) || (xsywbhData.ywbh && xsywbhData.ywxh)">
@@ -437,11 +437,10 @@ import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import ghd from '@/components/modules/ghd.vue';
 import ems from '@/components/modules/ems.vue';
-import homedeta from '@/components/modules/homedetail.vue';
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	inject: ['refreshCurrentPageFn'],
-	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems ,homedeta},
+	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems},
 	data() {
 		return {
 			nameExit,

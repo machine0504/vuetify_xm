@@ -187,6 +187,14 @@
 					</template>
 				</template>
 			</template>
+
+			<!-- 家庭详情 -->
+            <template v-if="pageConfig && pageConfig.sort.length > 0&&grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
+                <v-tab>家庭成员</v-tab>
+                <v-tab-item>
+                    <homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" ref="home"></homedataxf>
+                </v-tab-item>
+            </template>
 			
 		</v-tabs>
 		
