@@ -84,6 +84,10 @@ Vue.use(BitFileInput)
 import BitSelect from '@/components/ui/bit-select/index.js'
 Vue.use(BitSelect)
 
+//bit-radio组件
+import BitRadio from '@/components/ui/bit-radio/index.js'
+Vue.use(BitRadio)
+
 //bit-select组件
 import BitAutocomplete from '@/components/ui/bit-autocomplete/index.js'
 Vue.use(BitAutocomplete)

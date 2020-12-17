@@ -144,6 +144,33 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	top: 1px;
 }
 
+/* bit-radio */
+.bit-radio.v-input--selection-controls{
+	width: 100%;
+	margin: 0;
+	padding: 0 2px;
+}
+.bit-radio .v-input__slot{
+	padding-top: 3px !important;
+	padding-bottom: 2px !important;
+}
+.bit-radio .v-messages{
+	display: none !important;
+}
+.bit-radio .v-input--selection-controls__input{
+	margin-right: 3px !important;
+}
+.bit-radio .v-radio{
+	margin-bottom: 3px !important;
+}
+.bit-radio .v-radio > .v-label{
+	top: 0 !important;
+}
+
+.bit-radio .v-icon.v-icon{
+	font-size: 27px !important;
+}
+
 /* bit-input */
 .bit-input-com .v-input__append-outer{
 	margin-top: 9px;
