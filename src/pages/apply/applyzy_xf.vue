@@ -198,7 +198,7 @@
 		<!-- 按钮 -->
 		<btn ref="btn" :btnType="btnType"></btn>
 		<!-- 家庭成员 弹框 -->
-		<addmyhomexf :dialog="isAddwcn" @cancel="resetDialog" @shareType="shareDetail" :yd_gr="modulesData.jd_gr"></addmyhomexf>
+		<addmyhomexf :dialog="isAddwcn" @cancel="resetDialog" @shareType="shareDetail"></addmyhomexf>
 	</div>
 </template>
 <script>
