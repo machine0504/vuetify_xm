@@ -189,12 +189,15 @@
 			</template>
 
 			<!-- 家庭详情 -->
-            <template v-if="pageConfig && pageConfig.sort.length > 0&&grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
-                <v-tab>家庭成员</v-tab>
-                <v-tab-item>
-                    <homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'"></homedataxf>
-                </v-tab-item>
-            </template>
+			<template v-if="pageConfig && pageConfig.sort.length > 0&&grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
+					<v-tab :href="`#tab_jtcy_0`">
+						<span>家庭成员</span>
+						<span class="bit-hidden">{{initTabFn(`tab_jtcy_0`)}}</span>
+					</v-tab>
+					<v-tab-item :value="`tab_jtcy_0`">
+							<homedataxf :ref="`tab_jtcy_0`" :addmember="ywdy.hddy.hdwzh == '首活动'"></homedataxf>
+					</v-tab-item>
+			</template>
 			
 		</v-tabs>
 		
@@ -346,6 +349,10 @@ export default {
 			if (this.ywbh) {
 				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
 						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+						if(this.$bit.canEditJDFn(this.modulesData,this.confirmData)||this.$bit.canEditYDFn(this.modulesData,this.confirmData)||this.$bit.canEditFn(this.modulesData,this.confirmData,this.ywdy)){
+							console.log(123123)
+							this.modulesData = this.$bit.initKDXXFn(this.modulesData);
+						}	
 						if(callback){
 							callback();
 						}
@@ -364,7 +371,6 @@ export default {
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				this.modulesData = await this.$bit.modulesDataFn(res);
-				this.modulesData = this.$bit.initKDXXFn(this.modulesData);
 				this.isFQR = this.$bit.isFQRFn(res,this.ywdy.hddy);
 			})
 			if (callback) {
