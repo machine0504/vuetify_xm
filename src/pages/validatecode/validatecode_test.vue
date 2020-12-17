@@ -199,9 +199,9 @@
 		</v-tabs>
 
             <!-- 加入家庭 -->
-            <template>
+            <!-- <template>
                 <selecthomexf :dataYd="modulesData.yd_gr" @updatePage="refresh" :dataJd="modulesData.jd_gr" :autofill="$route.query.autofill"></selecthomexf>
-            </template>
+            </template> -->
 		<!-- 按钮 -->
 		<btn ref="btn" :btnType="btnType"></btn>
 		

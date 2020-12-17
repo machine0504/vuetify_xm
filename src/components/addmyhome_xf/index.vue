@@ -5,6 +5,47 @@
         <span class="headline" style="color: orange">请根据实际情况,据实填写</span>
       </v-card-title>
       <v-container>
+            <span v-if="homelist.children">未成年子女信息</span>
+            <v-row v-if="homelist.children">
+              <v-expansion-panels popout focusable>
+                <v-expansion-panel v-for="(item, i) in homelist.children" :key="i">
+                  <v-expansion-panel-header>
+                    {{ item.grqch }}
+                  </v-expansion-panel-header>
+                  <v-expansion-panel-content>
+                    <v-row>
+                      <v-col cols="12" sm="12" md="6" lg="4">
+                        <v-text-field
+                          dense
+                          disabled
+                          v-model="item.zjlb"
+                          prepend-icon="mdi-podium"
+                          label="证件类别"
+                        ></v-text-field>
+                      </v-col>
+                      <v-col cols="12" sm="12" md="6" lg="4">
+                        <v-text-field
+                          dense
+                          disabled
+                          v-model="item.zjhm"
+                          prepend-icon="mdi-book-open-outline"
+                          label="证件号码"
+                        ></v-text-field>
+                      </v-col>
+                      <v-col cols="12" sm="12" md="6" lg="4">
+                        <v-text-field
+                          dense
+                          disabled
+                          v-model="item.lxdh"
+                          prepend-icon="mdi-tablet-android"
+                          label="联系电话"
+                        ></v-text-field>
+                      </v-col>
+                    </v-row>
+                  </v-expansion-panel-content>
+                </v-expansion-panel>
+              </v-expansion-panels>
+            </v-row>
         <v-row>
           <v-col cols="12" sm="6" md="4">
             <v-checkbox
@@ -18,7 +59,7 @@
         <hr />
         <v-row v-if="showpo">
           <v-col cols="12" sm="6" md="4">
-            <v-checkbox v-model="addpo" dense label="邀请配偶(配偶若为共有人,请勿选中)"></v-checkbox>
+            <v-checkbox v-model="addpo" dense label="邀请配偶"></v-checkbox>
           </v-col>
         </v-row>
       </v-container>
@@ -54,6 +95,7 @@ export default {
       showpo:false,
       isdialog: false,
       yd_data: [],
+      homelist:{},
       grInfo:JSON.parse(localStorage.getItem('_userinfo'))
     };
   },
@@ -85,12 +127,15 @@ export default {
       zjhm:this.grInfo.zjhm,
       grqch:this.grInfo.grqch
     }).then(res=>{
-      console.log(456,res)
+      this.homelist=res
       if(res.spouse){
         this.showpo=false
       }
       else{
         this.showpo=true
+      }
+      if(this.homelist.children){
+        this.addwcn=false
       }
     })
     this.isdialog = this.dialog;

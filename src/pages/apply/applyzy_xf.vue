@@ -197,7 +197,8 @@
 		
 		<!-- 按钮 -->
 		<btn ref="btn" :btnType="btnType"></btn>
-		
+		<!-- 家庭成员 弹框 -->
+		<addmyhomexf :dialog="isAddwcn" @cancel="resetDialog" @shareType="shareDetail" :yd_gr="modulesData.jd_gr"></addmyhomexf>
 	</div>
 </template>
 <script>
@@ -239,7 +240,8 @@ export default {
 			htwh:[],
 			htyl:[],
 			isFQR:'',
-			btnType:{}
+			btnType:{},
+			isAddwcn:false
 		};
 	},
 	async activated() {
@@ -508,6 +510,82 @@ export default {
 				});
 			}
 		},
+		//重置dialog-新增
+        resetDialog(data){
+            this.isAddwcn=data;
+        },
+        //分享判断-新增
+        async shareDetail(data){
+            let shareConfig1={
+				config1: '坐落:',
+				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+				config11: '业务编号:',
+				config22: this.ywbh,
+				config3: `请共有人使用APP应用扫描此二维码`
+			}
+			let shareConfig2={
+				config1: '坐落:',
+				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+				config11: '业务编号:',
+				config22: this.ywbh,
+				config3: `请${this.configName.jdStr}使用APP应用扫描此二维码`
+			}
+			let shareConfig3={
+				config1: '坐落:',
+				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+				config11: '业务编号:',
+				config22: this.ywbh,
+				config3: `请${this.configName.ydStr}使用APP应用扫描此二维码`
+            }
+            if(!data){
+                if(this.confirmData.jd_qlrsfty=='同意'){
+                    this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
+                }else{
+                    if(this.formValidateFn()){
+                        await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+                            await this.$bit.signature(this.ywbh).then(async res2=>{
+                                await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+                                    await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
+                                        this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+                                    })
+                                })
+                            })
+                        })
+                    }
+                }
+            }
+            //邀请配偶
+            else{
+                sessionStorage.setItem('YJshare','sure')
+                let grInfo = JSON.parse(this.$bit.storage.getItem("_userinfo"));
+                let shareConfig = {
+                    config4: `${grInfo.grqch},邀请你加入${
+                    grInfo.dwinfo.dwlb.indexOf("有房家庭") !== -1
+                        ? "购房家庭和有房家庭"
+                        : grInfo.dwinfo.dwlb
+                    }
+                    -
+                    ${
+                    grInfo.dwinfo.dwqch.indexOf("有房家庭") !== -1
+                        ? grInfo.dwinfo.dwqch.replace("有房家庭", "")
+                        : grInfo.dwinfo.dwqch
+                    }`,
+                    config3: `请使用APP应用扫描此二维码`,
+                };
+                let sessionId = "shareConfig_" + this.$bit.uuid();
+                await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+                await this.$loading.hide();
+                this.$router.push({
+                    path:"/share",
+                    query:{
+                        share: encodeURIComponent(
+                        `bitscan/user/joinunit?dwid=${grInfo.dwinfo.dwid}&dwqch=${grInfo.dwinfo.dwqch}`
+                        ),
+                        shareType: sessionId,
+                    }
+                });
+            }
+        },
 		//按钮判断
 		btnTypeFn(){
 			//现房买卖
@@ -557,22 +635,26 @@ export default {
 											str: `分享二维码给共有人`,
 											color: '#FF9652',
 											fn: async () => {
-												if(this.confirmData.jd_qlrsfty=='同意'){
-													this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
-												}else{
-													if(this.formValidateFn()){
-														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-															await this.$bit.signature(this.ywbh).then(async res2=>{
-																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
-																		this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+												if(this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1&&(!sessionStorage.getItem('YJshare'))){
+													this.isAddwcn=true
+												}
+												else{
+													if(this.confirmData.jd_qlrsfty=='同意'){
+														this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
+													}else{
+														if(this.formValidateFn()){
+															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+																await this.$bit.signature(this.ywbh).then(async res2=>{
+																	await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																		await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
+																			this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+																		})
 																	})
 																})
 															})
-														})
+														}
 													}
 												}
-												
 											}
 										},
 										{

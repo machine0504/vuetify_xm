@@ -80,11 +80,11 @@
           <v-row v-if="addwcn">
             <wcndata ref="children"></wcndata>
           </v-row>
-          <v-row>
+          <v-row v-if="showpo">
             <v-col cols="12" sm="6" md="4">
               <v-checkbox
                 dense
-                label="邀请配偶(配偶若为共有人,请勿选中)"
+                label="邀请配偶"
                 v-model="addpo"
               ></v-checkbox>
             </v-col>
@@ -124,6 +124,7 @@ export default {
       isadd: true,
       addwcn: false,
       addpo: false,
+      showpo:false
     };
   },
   props: {
@@ -135,7 +136,18 @@ export default {
   components: {
     wcndata,
   },
-  created() {
+  async created() {
+    await this.$http.post('/family/getSpouseAndChildren',{
+      zjhm:this.grInfo.zjhm,
+      grqch:this.grInfo.grqch
+    }).then(res=>{
+      if(res.spouse){
+        this.showpo=false
+      }
+      else{
+        this.showpo=true
+      }
+    })
     this.isadd = this.addmember;
     this.getFamily();
   },
