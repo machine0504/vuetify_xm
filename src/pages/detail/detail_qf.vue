@@ -47,7 +47,10 @@
 							<span class="bit-hidden">{{initTabFn(`tab_htwh_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
-							<template v-if="ht.lj.indexOf('editContract') != -1">
+							<template v-if="ht.lj.indexOf('editContractCol') != -1">
+								<htcol :isComponent="true" :urlStr="ht.lj"></htcol>
+							</template>
+							<template v-else-if="ht.lj.indexOf('editContract') != -1">
 								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
 							</template>
 							<template v-else>
@@ -68,7 +71,10 @@
 							<span class="bit-hidden">{{initTabFn(`tab_htyl_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
-							<template v-if="ht.lj.indexOf('editContract') != -1">
+							<template v-if="ht.lj.indexOf('editContractCol') != -1">
+								<htcol :isComponent="true" :urlStr="ht.lj"></htcol>
+							</template>
+							<template v-else-if="ht.lj.indexOf('editContract') != -1">
 								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
 							</template>
 							<template v-else>
@@ -215,6 +221,7 @@ import ydF2 from '@/components/modules/yd-f2.vue';
 import ydGr2 from '@/components/modules/yd-gr2.vue';
 import ydQl2 from '@/components/modules/yd-ql2.vue';
 import btn from '@/components/modules/btn';
+import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
@@ -223,7 +230,7 @@ import ems from '@/components/modules/ems2.vue';
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htwh,htyl,upLoad,ems },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems },
 	data() {
 		return {
 			tabArr:[],

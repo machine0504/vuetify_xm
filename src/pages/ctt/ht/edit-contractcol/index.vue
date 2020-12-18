@@ -1,13 +1,6 @@
 <template>
-    <v-container >
-        <v-btn
-            @click="saveHt"
-            fixed
-            fab
-            top
-            bottom
-            right
-            dark
+    <div>
+        <v-btn @click="saveHt" fixed fab top bottom right dark
             style="margin-top:100px;margin-right:-50px;"
             class="btn_fab_r_3"
             color="primary"
@@ -16,14 +9,7 @@
           保存
         </v-btn>
 
-        <v-btn
-            @click="printHt"
-            fixed
-            fab
-            top
-            bottom
-            right
-            dark
+        <v-btn @click="printHt" fixed fab top bottom right dark
             style="margin-top:100px;margin-right:-50px;"
             class="btn_fab_r_2"
             color="green"
@@ -31,9 +17,9 @@
             预览
         </v-btn>
 
-        <HtContent_lygclf v-if="collb=='lygclf'" v-model="htnr"   />
+        <HtContent_lygclf v-if="collb=='lygclf'" v-model="htnr"/>
 
-    </v-container>
+    </div>
 </template>
 
 <script>
