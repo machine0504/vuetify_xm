@@ -90,6 +90,10 @@ export default {
 			type: Boolean,
 			default: false
 		},
+		noDefault:{
+			type: Boolean,
+			default: false
+		}
 	},
 	data() {
 		return {
@@ -109,11 +113,11 @@ export default {
 			})
 			
 			//默认选中第一
-			if(this.value!=''&&this.value){
+			if(this.value!=''&&this.value&&!this.noDefault){
 				this.selectVal = this.value+'';
 				this.$emit('input',this.selectVal);
 				this.$emit('change',this.selectVal);
-			}else if(this.items.length>0){
+			}else if(this.items.length>0&&!this.noDefault){
 				this.selectVal = this.items[0][this.itemValue]+'';
 				this.$emit('input',this.selectVal);
 				this.$emit('change',this.selectVal);
@@ -136,11 +140,11 @@ export default {
 			if(nVal){
 				this.items = nVal;
 				//默认选中第一
-				if(this.value!=''&&this.value){
+				if(this.value!=''&&this.value&&!this.noDefault){
 					this.selectVal = this.value+'';
 					this.$emit('input',this.selectVal);
 					this.$emit('change',this.selectVal);
-				}else if(this.items.length>0){
+				}else if(this.items.length>0&&!this.noDefault){
 					this.selectVal = this.items[0][this.itemValue]+'';
 					this.$emit('input',this.selectVal);
 					this.$emit('change',this.selectVal);
