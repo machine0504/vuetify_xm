@@ -561,7 +561,7 @@ export default {
 			await this.$loading.show();
 			let rObj = {
 				qllb: this.config.qllb,
-				grlb: '',
+				grlb: this.grlbOpts[0].dicKey,
 				grqch: res.partyName,
 				zjlb: '居民身份证',
 				zjhm: res.certNumber,
@@ -599,7 +599,7 @@ export default {
 			await this.$loading.show();
 			let rObj = {
 				qllb: this.config.qllb,
-				grlb: '',
+				grlb: this.grlbOpts[0].dicKey,
 				grqch: '',
 				zjlb: '',
 				zjhm: '',
