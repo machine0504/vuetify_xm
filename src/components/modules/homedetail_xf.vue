@@ -17,7 +17,7 @@
               <v-icon dark> mdi-plus </v-icon>
             </v-btn>
           </v-card-actions>
-          <v-container  v-for="(item, i) in homelist" :key="i">
+          <v-container  v-for="(item, i) in homelist" :key="i" fluid>
             <v-row class="pa-0 ma-0">
                 <!-- 成员 -->
                 <template>
