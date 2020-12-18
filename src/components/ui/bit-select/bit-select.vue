@@ -113,7 +113,7 @@ export default {
 			})
 			
 			//默认选中第一
-			if(this.value!=''&&this.value&&!this.noDefault){
+			if(this.value!=''&&this.value){
 				this.selectVal = this.value+'';
 				this.$emit('input',this.selectVal);
 				this.$emit('change',this.selectVal);
@@ -140,7 +140,7 @@ export default {
 			if(nVal){
 				this.items = nVal;
 				//默认选中第一
-				if(this.value!=''&&this.value&&!this.noDefault){
+				if(this.value!=''&&this.value){
 					this.selectVal = this.value+'';
 					this.$emit('input',this.selectVal);
 					this.$emit('change',this.selectVal);
