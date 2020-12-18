@@ -61,7 +61,6 @@
 					class="bit-table"
 					:headers="headers"
 					:items="listData"
-					:item-key="uuid"
 					:page="+currPageNo"
 					:items-per-page="+pageSize"
 					mobile-breakpoint="960"

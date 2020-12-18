@@ -263,7 +263,7 @@ export default {
 	},
 	created() {
 		//判断铜陵线下：1.铜陵的2.PC端3.资规局的
-		if (window.baseConfig.versionType.indexOf('铜陵') != -1 && this.$bit.deviceType == 'PC' && this.grInfo.dqdwlb === '资规局') {
+		if (window.baseConfig.versionType.indexOf('铜陵') != -1 && this.grInfo.dqdwlb === '资规局') {
 			this.ifTLXX = true;
 			//回车事件
 			this.$nextTick(() => {
