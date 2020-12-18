@@ -130,6 +130,7 @@ let jdqItems = [
     {name: '权证号', id: 'jdq#qzh'},
     {name: '不动产权证号', id: 'jdq#bdcqzh'},
     {name: '房屋所有权证号', id: 'jdq#fwsyqzh'},
+    {name: '交易业务证明证书号', id: 'jdq#jyywzmzshm'},
 ]
 
 let ydqItems = [
@@ -151,6 +152,7 @@ let ydqItems = [
     {name: '权证号', id: 'ydq#qzh'},
     {name: '不动产权证号', id: 'ydq#bdcqzh'},
     {name: '房屋所有权证号', id: 'ydq#fwsyqzh'},
+    {name: '交易业务证明证书号', id: 'ydq#jyywzmzshm'},
 ]
 
 let hdItems = [

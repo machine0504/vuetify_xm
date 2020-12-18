@@ -19,7 +19,7 @@
                             :rules="formRules.moneyRules"
                         ></bit-input>
                       </v-col>
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <v-col v-if="false" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input
                             uppercase
                             auto-grow
