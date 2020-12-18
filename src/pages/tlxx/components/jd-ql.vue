@@ -624,7 +624,6 @@ export default {
 			deep: true,
 			handler(nVal, oVal) {
 				this.grData = nVal;
-				console.log(9999,this.grData)
 				if (this.config.qllb == '所有权') {
 					this.syqrOpts = this.grData.filter(item => {
 						if (item.qllb == '所有权' && item.grlb == '受让方' && item.zjhm) {
