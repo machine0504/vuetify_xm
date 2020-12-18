@@ -1420,7 +1420,7 @@ export default {
       ).initeTypeArray;
     },
     mylist() {
-      if(window.baseConfig.versionType.indexOf('铜陵') != -1&&this.$bit.deviceType=='PC'&&JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
+      if(window.baseConfig.versionType.indexOf('铜陵') != -1&&JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
         this.$router.push("list_tlxx");
       }else{
         this.$router.push("list_lsjl");
