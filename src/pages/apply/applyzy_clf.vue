@@ -28,15 +28,15 @@
 			</template>
 
 			<!-- 家庭详情 -->
-            <template v-if="pageConfig && pageConfig.sort.length > 0&&grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
-                <v-tab :href="`#tab_jtcy_0`">
+      <template v-if="pageConfig && pageConfig.sort.length > 0&&grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
+        <v-tab :href="`#tab_jtcy_0`">
 					<span>家庭成员</span>
 					<span class="bit-hidden">{{initTabFn(`tab_jtcy_0`)}}</span>
 				</v-tab>
-                <v-tab-item :value="`tab_jtcy_0`">
-                    <homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`"></homedataxf>
-                </v-tab-item>
-            </template>
+        <v-tab-item :value="`tab_jtcy_0`">
+          <homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`"></homedataxf>
+        </v-tab-item>
+      </template>
 			
 			<!-- 合同维护 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0 && +modulesData.hd.ywxlxh!=18297">
