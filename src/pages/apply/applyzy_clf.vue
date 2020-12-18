@@ -26,6 +26,17 @@
 					</template>
 				</template>
 			</template>
+
+			<!-- 家庭详情 -->
+            <template v-if="pageConfig && pageConfig.sort.length > 0&&grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
+                <v-tab :href="`#tab_jtcy_0`">
+					<span>家庭成员</span>
+					<span class="bit-hidden">{{initTabFn(`tab_jtcy_0`)}}</span>
+				</v-tab>
+                <v-tab-item :value="`tab_jtcy_0`">
+                    <homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`"></homedataxf>
+                </v-tab-item>
+            </template>
 			
 			<!-- 合同维护 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0 && +modulesData.hd.ywxlxh!=18297">
@@ -193,13 +204,12 @@
 				</template>
 			</template>
 
+
 		</v-tabs>
 		
 		<!-- 按钮 -->
 		<btn ref="btn" :btnType="btnType"></btn>
 
-		<!-- 家庭成员 弹框 -->
-		<addmyhomexf :dialog="isAddwcn" @cancel="resetDialog" @shareType="shareDetail"></addmyhomexf>
 	</div>
 </template>
 <script>
@@ -242,8 +252,6 @@ export default {
 			htyl:[],
 			isFQR:'',
 			btnType:{},
-			isAddwcn:false,
-			numAccount:null
 		};
 	},
 	async activated() {
@@ -504,12 +512,11 @@ export default {
 				});
 			}
 		},
-		//重置dialog-新增
-        resetDialog(data){
-            this.isAddwcn=data;
-        },
-        //分享判断-新增
-        async shareDetail(data){
+		//按钮判断
+		btnTypeFn(){
+			//存量房买卖
+			//存量房主发起 存量房主->买方确认->存量房主提交
+			this.btnType = {};
 			let shareConfig1={
 				config1: '坐落:',
 				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
@@ -531,201 +538,6 @@ export default {
 				config22: this.ywbh,
 				config3: `请${this.configName.ydStr}使用APP应用扫描此二维码`
 			}
-            if(!data){
-				if(this.numAccount==1){
-					this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
-				}
-				else if(this.numAccount==2){
-					this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
-				}
-				else if(this.numAccount==3){
-					this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
-				}
-				else if(this.numAccount==4){
-					this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
-				}
-				else if(this.numAccount==5){
-					if(this.formValidateFn()){
-						await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-							await this.$bit.signature(this.ywbh).then(async res2=>{
-								await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-									await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
-										this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
-									})
-								})
-							})
-						})
-					}	
-				}
-				else if(this.numAccount==6){
-					this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`,false);
-				}
-				else if(this.numAccount==7){
-					if(this.formValidateFn()){
-						await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-							await this.$bit.signature(this.ywbh).then(async res2=>{
-								await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-									await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
-										this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
-									})
-								})
-							})
-						})
-					}	
-				}
-				else if(this.numAccount==8){
-					this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`,false);
-				}
-				else if(this.numAccount==9){
-					if(this.formValidateFn()){
-						await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-							await this.$bit.signature(this.ywbh).then(async res2=>{
-								await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-									await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'抵押权', grlb:'抵押人'}).then(async res4=>{
-										this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
-									})
-								})
-							})
-						})
-					}	
-				}
-				else if(this.numAccount==10){
-					this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`,false);
-				}
-				else if(this.numAccount==11){
-					this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`,false);
-				}
-				else if(this.numAccount==12){
-					if(this.formValidateFn()){
-						await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-							await this.$bit.signature(this.ywbh).then(async res2=>{
-								await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-									await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'抵押权', grlb:'抵押人'}).then(async res4=>{
-										this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
-									})
-								})
-							})
-						})
-					}	
-				}
-				else if(this.numAccount==13){
-					if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-						await this.$loading.show();
-						await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-							await this.$loading.hide();
-							await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-										await this.$bit.router.replace('/list_lsjl');
-									}
-								}
-							]);
-						})
-					}
-				}
-				else if(this.numAccount==14){
-					if(this.formValidateFn()){
-						await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-							await this.$bit.signature(this.ywbh).then(async res2=>{
-								await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-									await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
-										this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
-									})
-								})
-							})
-						})
-					}	
-				}
-				else if(this.numAccount==15){
-					this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
-				}
-				else if(this.numAccount==16){
-					if(this.formValidateFn()){
-						await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-							await this.$bit.signature(this.ywbh).then(async res2=>{
-								await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-									await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
-										this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
-									})
-								})
-							})
-						})
-					}
-				}
-				else if(this.numAccount==17){
-					this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_yyq`,false);
-				}
-				else if(this.numAccount==18){
-					this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_yyq`,false);
-				}
-				else if(this.numAccount==19){
-					this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_yyq`,false);
-				}
-				else if(this.numAccount==20){
-					if(this.formValidateFn()){
-						await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-							await this.$bit.signature(this.ywbh).then(async res2=>{
-								await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-									await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'用益权', grlb:'出租方'}).then(async res4=>{
-										this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_yyq`);
-									})
-								})
-							})
-						})
-					}	
-				}
-				else if(this.numAccount==21){
-					this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_yyq`,false);
-				}
-				else if(this.numAccount==22){
-					if(this.formValidateFn()){
-						await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-							await this.$bit.signature(this.ywbh).then(async res2=>{
-								await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-									await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
-										this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_yyq`);
-									})
-								})
-							})
-						})
-					}	
-				}
-            }
-            //邀请配偶
-            else{
-                sessionStorage.setItem('YJshare','sure')
-                let grInfo = JSON.parse(this.$bit.storage.getItem("_userinfo"));
-                let shareConfig = {
-                    config4: `${grInfo.grqch},邀请你加入${
-                    grInfo.dwinfo.dwlb.indexOf("有房家庭") !== -1
-                        ? "购房家庭和有房家庭"
-                        : grInfo.dwinfo.dwlb
-                    }
-                    -
-                    ${
-                    grInfo.dwinfo.dwqch.indexOf("有房家庭") !== -1
-                        ? grInfo.dwinfo.dwqch.replace("有房家庭", "")
-                        : grInfo.dwinfo.dwqch
-                    }`,
-                    config3: `请使用APP应用扫描此二维码`,
-                };
-                let sessionId = "shareConfig_" + this.$bit.uuid();
-                await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-                await this.$loading.hide();
-                this.$router.push({
-                    path:"/share",
-                    query:{
-                        share: encodeURIComponent(
-                        `bitscan/user/joinunit?dwid=${grInfo.dwinfo.dwid}&dwqch=${grInfo.dwinfo.dwqch}`
-                        ),
-                        shareType: sessionId,
-                    }
-                });
-            }
-        },
-		//按钮判断
-		btnTypeFn(){
-			//存量房买卖
-			//存量房主发起 存量房主->买方确认->存量房主提交
-			this.btnType = {};
 			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案')?true:false;
 			console.log('同意状态:',this.confirmData)
 			
@@ -749,8 +561,7 @@ export default {
 													str: `分享二维码给${this.configName.jdStr}`,
 													color: '#FF9652',
 													fn: async () => {
-														this.isAddwcn=true
-														this.numAccount=1
+														this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
 													}
 												},
 												{
@@ -782,8 +593,7 @@ export default {
 													str: `分享二维码给${this.configName.jdStr}`,
 													color: '#FF9652',
 													fn: async () => {
-														this.isAddwcn=true
-														this.numAccount=2
+														this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
 													}
 												},
 												{
@@ -815,8 +625,7 @@ export default {
 												str: `分享二维码给${this.configName.jdStr}`,
 												color: '#FF9652',
 												fn: async () => {
-													this.isAddwcn=true
-													this.numAccount=3
+                                                   this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
 												}
 											}
 										]
@@ -833,8 +642,7 @@ export default {
 													str: `分享二维码给${this.configName.jdStr}`,
 													color: '#FF9652',
 													fn: async () => {
-														this.isAddwcn=true
-														this.numAccount=4
+														this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
 													}
 												}
 											]
@@ -848,8 +656,17 @@ export default {
 													str: `分享二维码给${this.configName.jdStr}`,
 													color: '#FF9652',
 													fn: async () => {
-														this.isAddwcn=true
-														this.numAccount=5
+														if(this.formValidateFn()){
+															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+																await this.$bit.signature(this.ywbh).then(async res2=>{
+																	await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																		await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
+																			this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+																		})
+																	})
+																})
+															})
+														}	
 													}
 												}
 											]
@@ -865,8 +682,7 @@ export default {
 													str: `分享二维码给共有人`,
 													color: '#FF9652',
 													fn: async () => {
-														this.isAddwcn=true
-														this.numAccount=6
+														this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`,false);
 													}
 												}
 											]
@@ -880,8 +696,17 @@ export default {
 													str: `分享二维码给共有人`,
 													color: '#FF9652',
 													fn: async () => {
-														this.isAddwcn=true
-														this.numAccount=7
+														if(this.formValidateFn()){
+															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+																await this.$bit.signature(this.ywbh).then(async res2=>{
+																	await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																		await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
+																			this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+																		})
+																	})
+																})
+															})
+														}	
 													}
 												}
 											]
@@ -905,8 +730,7 @@ export default {
 											str: `分享二维码给${this.configName.jdStr}`,
 											color: '#FF9652',
 											fn: async () => {
-												this.isAddwcn=true
-												this.numAccount=8
+												this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`,false);
 											}
 										}
 									]
@@ -920,8 +744,17 @@ export default {
 											str: `分享二维码给${this.configName.jdStr}`,
 											color: '#FF9652',
 											fn: async () => {
-												this.isAddwcn=true
-												this.numAccount=9
+												if(this.formValidateFn()){
+													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+														await this.$bit.signature(this.ywbh).then(async res2=>{
+															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'抵押权', grlb:'抵押人'}).then(async res4=>{
+																	this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
+																})
+															})
+														})
+													})
+												}	
 											}
 										}
 									]
@@ -938,8 +771,7 @@ export default {
 											str: `分享二维码给${this.configName.jdStr}`,
 											color: '#FF9652',
 											fn: async () => {
-												this.isAddwcn=true
-												this.numAccount=10
+												this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`,false);
 											}
 										}
 									]
@@ -954,8 +786,7 @@ export default {
 												str: `分享二维码给共有人`,
 												color: '#FF9652',
 												fn: async () => {
-													this.isAddwcn=true
-													this.numAccount=11
+													this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`,false);
 												}
 											}
 										]
@@ -969,8 +800,17 @@ export default {
 												str: `分享二维码给共有人`,
 												color: '#FF9652',
 												fn: async () => {
-													this.isAddwcn=true
-													this.numAccount=12
+													if(this.formValidateFn()){
+														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+															await this.$bit.signature(this.ywbh).then(async res2=>{
+																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'抵押权', grlb:'抵押人'}).then(async res4=>{
+																		this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+																	})
+																})
+															})
+														})
+													}
 												}
 											}
 										]
@@ -989,8 +829,17 @@ export default {
 											str: `提交管理部门审核`,
 											color: '#FF9652',
 											fn: async () => {
-												this.isAddwcn=true
-												this.numAccount=13
+												if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
+													await this.$loading.show();
+													await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+														await this.$loading.hide();
+														await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																	await this.$bit.router.replace('/list_lsjl');
+																}
+															}
+														]);
+													})
+												}
 											}
 										}
 									]
@@ -1019,8 +868,17 @@ export default {
 											str: `分享二维码给${this.configName.ydStr}`,
 											color: '#FF9652',
 											fn: async () => {
-												this.isAddwcn=true
-												this.numAccount=14
+												if(this.formValidateFn()){
+													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+														await this.$bit.signature(this.ywbh).then(async res2=>{
+															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
+																	this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+																})
+															})
+														})
+													})
+												}	
 											}
 										}
 									]
@@ -1037,8 +895,7 @@ export default {
 											str: `分享二维码给${this.configName.ydStr}`,
 											color: '#FF9652',
 											fn: async () => {
-												this.isAddwcn=true
-												this.numAccount=15
+												this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
 											}
 										}
 									]
@@ -1066,8 +923,17 @@ export default {
 											str: `分享二维码给${this.configName.ydStr}`,
 											color: '#FF9652',
 											fn: async () => {
-												this.isAddwcn=true
-												this.numAccount=16
+												if(this.formValidateFn()){
+													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+														await this.$bit.signature(this.ywbh).then(async res2=>{
+															await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
+																	this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+																})
+															})
+														})
+													})
+												}
 											}
 										}
 									]
@@ -1089,8 +955,7 @@ export default {
 											str: `分享二维码给${this.configName.jdStr}`,
 											color: '#FF9652',
 											fn: async () => {
-												this.isAddwcn=true
-												this.numAccount=17
+												this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_yyq`,false);
 											}
 										},
 										{
@@ -1121,8 +986,7 @@ export default {
 											str: `分享二维码给${this.configName.jdStr}`,
 											color: '#FF9652',
 											fn: async () => {
-												this.isAddwcn=true
-												this.numAccount=18
+												this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_yyq`,false);
 											}
 										}
 									]
@@ -1139,8 +1003,7 @@ export default {
 												str: `分享二维码给${this.configName.jdStr}`,
 												color: '#FF9652',
 												fn: async () => {
-													this.isAddwcn=true
-												    this.numAccount=19
+													this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_yyq`,false);
 												}
 											}
 										]
@@ -1154,8 +1017,17 @@ export default {
 												str: `分享二维码给${this.configName.jdStr}`,
 												color: '#FF9652',
 												fn: async () => {
-													this.isAddwcn=true
-												    this.numAccount=20
+													if(this.formValidateFn()){
+														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+															await this.$bit.signature(this.ywbh).then(async res2=>{
+																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'用益权', grlb:'出租方'}).then(async res4=>{
+																		this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_yyq`);
+																	})
+																})
+															})
+														})
+													}	
 												}
 											}
 										]
@@ -1171,8 +1043,7 @@ export default {
 												str: `分享二维码给共有人`,
 												color: '#FF9652',
 												fn: async () => {
-													this.isAddwcn=true
-												    this.numAccount=21
+													this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_yyq`,false);
 												}
 											}
 										]
@@ -1186,8 +1057,17 @@ export default {
 												str: `分享二维码给共有人`,
 												color: '#FF9652',
 												fn: async () => {
-													this.isAddwcn=true
-												    this.numAccount=22
+										            if(this.formValidateFn()){
+														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+															await this.$bit.signature(this.ywbh).then(async res2=>{
+																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
+																		this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_yyq`);
+																	})
+																})
+															})
+														})
+													}	
 												}
 											}
 										]
