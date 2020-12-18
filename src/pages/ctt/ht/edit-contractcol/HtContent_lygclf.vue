@@ -6,7 +6,7 @@
               <div class="bit-title"><bit-title title="付款情况"></bit-title></div>
               <div class="modules-content">
                 <v-card outlined>
-                  <v-card-text class="pa-2 pb-3 pt-1">
+                  <v-card-text class="pa-1 pb-3 pt-1">
                     <v-row class="pa-0 ma-0">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input
@@ -43,7 +43,7 @@
                               required
                               auto-grow
                               date
-                              :today=false
+                              :today="false"
                               label="付款时间"
                               v-model="htnr.ycxfkrq.ycsjz"
                               :disabled="htnr.fklx.ycsjz !== '一次性付款'"
@@ -54,7 +54,7 @@
                             required
                             auto-grow
                             date
-                            :today=false
+                            :today="false"
                             label="付款时间"
                             v-model="htnr.fqkzfsj1.ycsjz"
                             hint="第一次付款时间"
@@ -78,7 +78,7 @@
                         <bit-date
                             auto-grow
                             date
-                            :today=false
+                            :today="false"
                             label="付款时间"
                             v-model="htnr.fqkzfsj2.ycsjz"
                             hint="第二次付款时间"
@@ -101,7 +101,7 @@
                         <bit-date
                             auto-grow
                             date
-                            :today=false
+                            :today="false"
                             label="付款时间"
                             v-model="htnr.fqkzfsj3.ycsjz"
                             hint="第三次付款时间"
@@ -182,7 +182,7 @@
                             required
                             auto-grow
                             date
-                            :today=false
+                            :today="false"
                             label="付款时间"
                             v-model="htnr.mjgzfrq.ycsjz"
                             :disabled="htnr.fklx.ycsjz !== '免资金托管一次性付款'"
@@ -214,7 +214,7 @@
                             required
                             auto-grow
                             date
-                            :today=false
+                            :today="false"
                             label="交付日期"
                             v-model="htnr.jfjfrq.ycsjz"
                         ></bit-date>
