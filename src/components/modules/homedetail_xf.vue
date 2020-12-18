@@ -17,47 +17,44 @@
               <v-icon dark> mdi-plus </v-icon>
             </v-btn>
           </v-card-actions>
-          <v-container>
-            <v-row>
-              <v-expansion-panels popout focusable>
-                <v-expansion-panel v-for="(item, i) in homelist" :key="i">
-                  <v-expansion-panel-header>
-                    {{ item.grqch }}
-                  </v-expansion-panel-header>
-                  <v-expansion-panel-content>
-                    <v-row>
-                      <v-col cols="12" sm="12" md="6" lg="4">
-                        <v-text-field
-                          dense
-                          disabled
-                          v-model="item.zjlb"
-                          prepend-icon="mdi-podium"
-                          label="证件类别"
-                        ></v-text-field>
-                      </v-col>
-                      <v-col cols="12" sm="12" md="6" lg="4">
-                        <v-text-field
-                          dense
-                          disabled
-                          v-model="item.zjhm"
-                          prepend-icon="mdi-book-open-outline"
-                          label="证件号码"
-                        ></v-text-field>
-                      </v-col>
-                      <v-col cols="12" sm="12" md="6" lg="4">
-                        <v-text-field
-                          dense
-                          disabled
-                          v-model="item.lxdh"
-                          prepend-icon="mdi-tablet-android"
-                          label="联系电话"
-                        ></v-text-field>
-                      </v-col>
-                    </v-row>
-                  </v-expansion-panel-content>
-                </v-expansion-panel>
-              </v-expansion-panels>
-            </v-row>
+          <v-container  v-for="(item, i) in homelist" :key="i">
+            <v-row class="pa-0 ma-0">
+                <!-- 成员 -->
+                <template>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input 
+                            disabled 
+                            auto-grow 
+                            label="全称" 
+                            v-model="item.grqch"
+                        ></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input 
+                            disabled 
+                            auto-grow 
+                            label="证件名称" 
+                            v-model="item.zjlb"
+                        ></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input 
+                            disabled 
+                            auto-grow 
+                            label="证件号码" 
+                            v-model="item.zjhm"
+                        ></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input 
+                            disabled 
+                            auto-grow 
+                            label="电话号码" 
+                            v-model="item.lxdh"
+                        ></bit-input>
+                    </v-col>
+                </template>
+        </v-row>
           </v-container>
         </v-card>
       </div>

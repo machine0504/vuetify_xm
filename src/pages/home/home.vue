@@ -72,7 +72,7 @@
 						  align="center"
 						  justify="center"
 						  md="2"
-						  v-if="listshow&&grInfo.dwinfo.dwlb=='经纪企业'"
+						  v-if="listshow&&grInfo.dwinfo&&grInfo.dwinfo.dwlb=='经纪企业'"
 						  @click="clfzjrFn"
 						>
 						  <v-img
@@ -287,7 +287,7 @@ export default {
   },
   data() {
     return {
-			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			grInfo: {},
       height: 150,
       listshow: true,
       showTransactionQuery: false, //交易类业务查询
@@ -337,6 +337,7 @@ export default {
           res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
           //存到vuex
           await this.$store.commit("userInfo/set", res);
+					this.grInfo = res;
           await this.topathFn();
           await this.useInitFn();
         })

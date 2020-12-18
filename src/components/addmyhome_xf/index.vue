@@ -94,7 +94,6 @@ export default {
       addpo: false,
       showpo:false,
       isdialog: false,
-      yd_data: [],
       homelist:{},
       grInfo:JSON.parse(localStorage.getItem('_userinfo'))
     };
@@ -104,12 +103,6 @@ export default {
       type: Boolean,
       default: false,
     },
-    yd_gr: {
-      type: Array,
-      default: () => {
-        return [];
-      },
-    },
   },
   components: {
     wcndata,
@@ -117,9 +110,6 @@ export default {
   watch: {
     dialog(nval, oval) {
       this.isdialog = nval;
-    },
-    yd_gr(nval, oval) {
-      this.yd_data = nval;
     },
   },
   created() {
@@ -139,7 +129,6 @@ export default {
       }
     })
     this.isdialog = this.dialog;
-    this.yd_data = this.yd_gr;
   },
   methods: {
     cancel() {

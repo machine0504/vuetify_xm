@@ -560,7 +560,7 @@ export default {
 						if(canValidateCode){
 							if(fillGR=='yd'&&this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
 								this.btnType = {
-									tip: '请确认以上信息如实无误!',
+									tip: '请确认以上信息,如实无误!',
 									btns: [
 										{
 											str: '不同意',
@@ -595,7 +595,7 @@ export default {
 							if(fillGR=='jd'){
 								if(fillQL=='dyq'){
 									this.btnType = {
-										tip: '请确认以上信息如实无误!',
+										tip: '请确认以上信息,如实无误!',
 										btns: [
 											{
 												str: '保存',
@@ -633,7 +633,7 @@ export default {
 									}; 
 								}else{
 									this.btnType = {
-										tip: '请确认以上信息如实无误!',
+										tip: '请确认以上信息,如实无误!',
 										btns: [
 											{
 												str: '不同意',

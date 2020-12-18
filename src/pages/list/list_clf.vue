@@ -4,7 +4,7 @@
 		<!-- <template>
 			<div class="search-div">
 				<div class="r">
-					<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+					<bit-input class="search-input" v-model="searchData.zl" auto-grow label="坐落" placeholder="请输入坐落"></bit-input>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
@@ -19,23 +19,79 @@
 					class="bit-table"
 					:headers="headers"
 					:items="listData"
+					item-key="uuid"
 					:page="pageData.currPageNo"
 					:items-per-page="pageData.pageSize"
 					mobile-breakpoint="960"
 					hide-default-footer
 					fixed-header
+					:show-select="showSelect"
+					:single-select="false"
+					v-model="selected"
 				>
+					<!-- 多选 -->
+					<template v-slot:top v-if="listData.length>1&&ywdy.hddy.hdjgx=='串案'&&versionType.indexOf('盐城')!=-1">
+						<div style="width: 100%;height: 40px;line-height: 40px;display: flex;justify-content: flex-end;align-items: center;margin-right: -4px;">
+							<v-switch v-model="showSelect" label="住宅+车库(车位)"></v-switch>
+						</div>
+					</template>
 					<template v-slot:header.data-table-select></template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
-						<!-- 业务办理 幢 -->
+						<!-- 业务办理 房 -->
 						<template>
-							<v-btn class="ml-1 l0" color="primary" @click="goLpbFn(item)">
-								楼盘表
+							<v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)">
+								申请
+								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+							</v-btn>
+							<v-btn class="ml-1 l0" color="primary" v-if="versionType.indexOf('连云港')!=-1 && (!item.hdjdydm || item.hdjdydm.length != 28)" @click="gozxppFn(item)">
+								在线匹配
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
 						</template>
-					</template>				
+					</template>
+				
+					<!-- 是否已查封 -->
+					<template v-slot:item.sfcf="{ item }">
+						<!-- 业务办理 房 -->
+						<template>
+							<span v-if="item.sfcf == '是'" style="color: #ff5252;font-weight: 700;">{{ item.sfcf }}</span>
+							<span v-else style="font-weight: 700;">{{ item.sfcf }}</span>
+						</template>
+					</template>
+				
+					<!-- 是否已抵押 -->
+					<template v-slot:item.sfdy="{ item }">
+						<!-- 业务办理 房 -->
+						<template>
+							<span v-if="item.sfdy == '是'" style="color: #ff5252;font-weight: 700;">{{ item.sfdy }}</span>
+							<span v-else style="font-weight: 700;">{{ item.sfdy }}</span>
+						</template>
+					</template>
+				
+					<!-- 是否已落宗 -->
+					<template v-slot:item.hdjdydm="{ item }">
+						<!-- 业务办理 房 -->
+						<template>
+							<span v-if="item.hdjdydm && item.hdjdydm.length == 28" style="font-weight: 700;">是</span>
+							<span v-else style="color: #ff5252;font-weight: 700;">否</span>
+						</template>
+					</template>
+				
+					<!-- 多选车位勾选抵押 -->
+					<template v-slot:item.sfcjdyyw="{ item }">
+						<!-- 业务办理 房 -->
+						<template>
+							<span v-if="item.ghyt.indexOf('住宅') != -1">{{ sfcjdyywFn('是', item) }}</span>
+							<span v-else>
+								<v-radio-group v-model="item.sfcjdyyw" row>
+									<v-radio label="是" value="是"></v-radio>
+									<v-radio color="#ff5252" label="否" value="否" selected></v-radio>
+								</v-radio-group>
+							</span>
+						</template>
+					</template>
+				
 					<!-- 未获取到或匹配到数据 -->
 					<template v-slot:no-data>
 						<bit-empty tip=""></bit-empty>
@@ -46,19 +102,21 @@
 				</v-data-table>
 			</div>
 		</template>
+		<!-- 申请按钮 -->
+		<div class="create-btn-div" v-if="showSelect"><span class="create-btn" title="申请" @click.prevent="goApplyFn1">申请</span></div>
 		
 	</div>
 </template>
 
 <script>
 export default {
-	name: 'list_qf',
+	name: 'list_clf',
 	components: {},
 	data() {
 		return {
-			isLoad:true,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
+			isLoad:true,
 			pageData:{
 				currPageNo: 1, //当前页
 				pageSize: 10000, //每页显示多少
@@ -67,12 +125,15 @@ export default {
 			},
 			headers: [],
 			listData:[],
+			showSelect: false,
+			selected: [],
 			ywxh:'',
 			ywdy:{},
 			searchData:{
 				grqch:'',
 				dqdwlb:'',
-				zjhm:''
+				zjhm:'',
+				zl:''
 			},
 			
 		};
@@ -80,7 +141,11 @@ export default {
 	created() {
 		
 	},
-	watch: {},
+	watch: {
+		showSelect(val) {
+			this.headerFn(val);
+		}
+	},
 	async mounted() {
 		this.isLoad = true;
 		await this.init();
@@ -95,8 +160,12 @@ export default {
 				await this.$loading.show();
 				this.ywxh = this.$route.query.ywxh;
 				this.headerFn();
-				//期房 目前只能是开发企业发起
-				if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
+				//存量房 已登发起
+				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+					this.searchData.grqch = this.grInfo.grqch;
+					this.searchData.zjhm = this.grInfo.zjhm;
+					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+				}else{
 					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
 					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
 					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
@@ -105,6 +174,7 @@ export default {
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
+					//this.isLoad = false;
 					//await this.$loading.hide();
 					await this.getListDataFn();
 				});
@@ -115,11 +185,31 @@ export default {
 		},
 		//初始化header
 		headerFn(val){
-			this.headers = [
-				{ text: '小区/院号', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xqyh' },
-				{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'zl' },
-				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
-			];
+			this.selected = [];
+			if (val == void 0) {
+				val = false;
+			}
+			if(val){
+				this.headers = [
+					{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
+					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
+					{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
+					{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
+					{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
+					{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
+					{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcjdyyw' }
+				];
+			}else{
+				this.headers = [
+					{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
+					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
+					{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
+					{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
+					{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
+					{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
+					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
+				];
+			}
 		},
 		//根据ywxh获取业务定义
 		async getYwdyFn(callback) {
@@ -135,8 +225,8 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(callback){
-			await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
-				this.listData = res.zh1;
+			await this.$http.post('/v2/business/bdc/house/list', { ...this.searchData, ywxh: this.ywxh,houseType:'存量房'},{bitload:false}).then(async res=>{
+				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				this.isLoad = false;
 				await this.$loading.hide();
 				if (callback) {
@@ -147,43 +237,149 @@ export default {
 		},
 		//搜索
 		async searchFn(){
-			
+			await this.$loading.show()
+			this.pageData.currPageNo = 1;
+			await this.getListDataFn()
 		},
-		//跳转楼盘表
-		goLpbFn(item){
-			this.$bit.router.push('/louPanBiao',{ywxh: this.ywxh, ...this.searchData,...item},true)
-		}
+		//申请业务
+		async goApplyFn(item){
+			let yzData = {};
+			yzData.ywxh = this.ywxh;
+			yzData.fwxx = [
+				{
+					hxh: item.hxh ? item.hxh : '',
+					fbm: item.fbm?item.fbm:'',
+					bdcdyh: item.hdjdydm?item.hdjdydm:''
+				}
+			];
+			if (this.versionType.indexOf('连云港')!=-1) {
+				if (!item.hdjdydm || item.hdjdydm.length != 28) {
+					await this.$confirm(`该房产尚未落宗,请先点击在线匹配前去落宗!`, [{ text: '知道了' }]);
+					return false;
+				}
+			}
+			//判断能否做业务
+			if (item.infoComplete && item.infoComplete == true){
+				await this.$http.post('/v2/business/validateCanDone', yzData).then(async res=>{
+					if(this.$route.query.ywxlxh){
+						this.$bit.router.push(`/applyzy_clf?ywxlxh=${this.$route.query.ywxlxh}`, { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
+					}else{
+						this.$bit.router.push('/applyzy_clf', { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
+					}
+				})	
+			}else{
+				await this.$confirm(`${item.infoCompleteTips}`, [{ text: '知道了' }]);
+			}
+		},
+		//申请多套
+		async goApplyFn1() {
+			//判断：（选择长度大于1时）
+			//1. 有且只有一个是住宅 其他的为车库或则车位
+			//2.排序，将住宅放在第一个 以确保申请时，生成的业务编号第一个是住宅的，后续车库/车位的关联业务编号是住宅的，
+			//即车库挂在住宅上
+			if (this.selected.length > 1) {
+				let iszz = false;
+				let zzNo = 0;
+				let hasQT = false;
+				this.selected.forEach(val => {
+					if (val.ghyt.indexOf('住宅') != -1) {
+						iszz = true;
+						zzNo++;
+					} else if (val.ghyt.indexOf('车库') == -1 && val.ghyt.indexOf('车位') == -1) {
+						hasQT = true;
+					}
+				});
+		
+				if (!iszz) {
+					await this.$confirm(`请选择一套住宅!`, [{ text: '知道了' }]);
+					return false;
+				}
+				if (zzNo != 1) {
+					await this.$confirm(`只能有一套住宅!`, [{ text: '知道了' }]);
+					return false;
+				}
+				if (hasQT) {
+					await this.$confirm(`只能选择住宅和车库(或车位)!`, [{ text: '知道了' }]);
+					return false;
+				}
+				this.selected.sort(a => {
+					if (a.ghyt.indexOf('住宅') != -1) {
+						return -1;
+					} else {
+						return 1;
+					}
+				});
+			}
+			//判断能否出售
+			if (this.selected.length > 0) {
+				let canNext = true;
+				let tipTxt = '';
+				this.selected.forEach(val => {
+					if (!val.infoComplete || val.infoComplete != true) {
+						canNext = false;
+						tipTxt = val.infoCompleteTips;
+					}
+					if (!val.sfcjdyyw || (val.sfcjdyyw != '是' && val.sfcjdyyw != '否')) {
+						canNext = false;
+						tipTxt = '请勾选车位是否抵押!';
+					}
+				});
+				if (canNext) {
+					let yzData = {};
+					yzData.ywxh = this.ywxh;
+					yzData.fwxx = [...this.selected];
+					await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
+						this.$bit.router.push('/applyzy_clf', { ywxh: this.ywxh, ...this.searchData, houseArr: this.selected }, true);
+					});
+				} else {
+					await this.$confirm(`${tipTxt}`, [{ text: '知道了' }]);
+				}
+			} else {
+				await this.$confirm(`请选择不动产!`, [{ text: '知道了' }]);
+			}
+		},
+		//住宅+车位是否抵押
+		sfcjdyywFn(sfcj, item) {
+			item.sfcjdyyw = sfcj;
+			return sfcj;
+		},
+		//连云港  在线匹配
+		gozxppFn(item) {
+			if(this.versionType.indexOf('连云港')!=-1){
+				window.bitPlugins.bitWebView(`http://www.lygsbdcdjzx.com/lygbdc/index.html`);
+			}
+		},
 	}
 };
 </script>
 
 <style lang="scss" scoped>
-	.create-btn-div {
-		position: fixed;
-		right: 60px;
-		bottom: 30px;
-		z-index: 4;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-	}
-	.create-btn {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		background-color: #1976d2;
-		color: #fff;
-		width: 50px;
-		height: 50px;
-		border-radius: 2px;
-		overflow: hidden;
-		opacity: 1;
-		position: relative;
-		cursor: pointer;
-		margin-top: 1px;
-		font-size: 15px;
-	}
+.create-btn-div {
+	position: fixed;
+	right: 60px;
+	bottom: 100px;
+	z-index: 4;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+.create-btn {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: #1976d2;
+	color: #fff;
+	width: 50px;
+	height: 50px;
+	border-radius: 2px;
+	overflow: hidden;
+	opacity: 1;
+	position: relative;
+	cursor: pointer;
+	margin-top: 1px;
+	font-size: 15px;
+}
 @media screen and (min-width: 960px) {
 	.search-div {
 		width: 100%;

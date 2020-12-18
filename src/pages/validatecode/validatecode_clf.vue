@@ -26,6 +26,17 @@
 					</template>
 				</template>
 			</template>
+
+			<!-- 家庭详情 -->
+            <template v-if="pageConfig && pageConfig.sort.length > 0&&grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
+                <v-tab :href="`#tab_jtcy_0`">
+					<span>家庭成员</span>
+					<span class="bit-hidden">{{initTabFn(`tab_jtcy_0`)}}</span>
+				</v-tab>
+                <v-tab-item :value="`tab_jtcy_0`">
+                    <homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`"></homedataxf>
+                </v-tab-item>
+            </template>
 			
 			<!-- 合同维护 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0 && +modulesData.hd.ywxlxh!=18297">
@@ -511,8 +522,8 @@ export default {
 			}
 			console.log('同意状态:',this.confirmData)
 			
-			// 商品现房
-			if(this.ywdy.hddy.llywmc.indexOf('商品现房')!=-1){
+			// 存量房
+			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
 				//判断当前业务是否可扫码
 				if(this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动'){
 					if (this.autofill && this.autofill.indexOf('_') != -1){
@@ -552,7 +563,7 @@ export default {
 						if(canValidateCode){
 							if(fillGR=='yd'&&this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
 								this.btnType = {
-									tip: '请确认以上信息如实无误!',
+									tip: '请确认以上信息,如实无误!',
 									btns: [
 										{
 											str: '不同意',
@@ -587,7 +598,7 @@ export default {
 							if(fillGR=='jd'){
 								if(fillQL=='dyq'){
 									this.btnType = {
-										tip: '请确认以上信息如实无误!',
+										tip: '请确认以上信息,如实无误!',
 										btns: [
 											{
 												str: '保存',
@@ -625,7 +636,7 @@ export default {
 									}; 
 								}else{
 									this.btnType = {
-										tip: '请确认以上信息如实无误!',
+										tip: '请确认以上信息,如实无误!',
 										btns: [
 											{
 												str: '不同意',

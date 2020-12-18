@@ -751,7 +751,7 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			}
 		}else{
 			defaultGRObj = {
-				grqch:grData.dwinfo.grqch,
+				grqch:grData.dwinfo.dwqch,
 				zjlb:grData.dwinfo.zjlb?grData.dwinfo.zjlb:'',
 				zjhm:grData.dwinfo.zjhm,
 			}
