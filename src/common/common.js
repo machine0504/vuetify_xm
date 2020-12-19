@@ -765,8 +765,8 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			djdydm: modulesData.yd_ql.syq[0].djdydm?modulesData.yd_ql.syq[0].djdydm:'',
 			hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm?modulesData.yd_ql.dyq[0].hdjdydm:'',
 			cjjg: modulesData.yd_ql.syq[0].cjjg?modulesData.yd_ql.syq[0].cjjg:'',
-			htsxrq: modulesData.yd_ql.syq[0].htsxrq?modulesData.yd_ql.syq[0].htsxrq:'',
-			htzzrq: modulesData.yd_ql.syq[0].htzzrq?modulesData.yd_ql.syq[0].htzzrq:'',
+			// htsxrq: modulesData.yd_ql.syq[0].htsxrq?modulesData.yd_ql.syq[0].htsxrq:'',
+			// htzzrq: modulesData.yd_ql.syq[0].htzzrq?modulesData.yd_ql.syq[0].htzzrq:'',
 			qlqsrq: modulesData.yd_ql.syq[0].qlqsrq?modulesData.yd_ql.syq[0].qlqsrq:'',
 			qljsrq: modulesData.yd_ql.syq[0].qljsrq?modulesData.yd_ql.syq[0].qljsrq:'',
 			// djywzmzshm: modulesData.yd_ql.syq[0].djywzmzshm?modulesData.yd_ql.syq[0].djywzmzshm:'',
@@ -783,10 +783,10 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			djdydm: modulesData.yd_ql.dyq[0].djdydm?modulesData.yd_ql.dyq[0].djdydm:'',
 			hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm?modulesData.yd_ql.dyq[0].hdjdydm:'',
 			cjjg: modulesData.yd_ql.dyq[0].cjjg?modulesData.yd_ql.dyq[0].cjjg:'',
-			htsxrq: modulesData.yd_ql.dyq[0].htsxrq?modulesData.yd_ql.dyq[0].htsxrq:'',
-			htzzrq: modulesData.yd_ql.dyq[0].htzzrq?modulesData.yd_ql.dyq[0].htzzrq:'',
-			qlqsrq: modulesData.yd_ql.dyq[0].qlqsrq?modulesData.yd_ql.dyq[0].qlqsrq:'',
-			qljsrq: modulesData.yd_ql.dyq[0].qljsrq?modulesData.yd_ql.dyq[0].qljsrq:'',
+			// htsxrq: modulesData.yd_ql.dyq[0].htsxrq?modulesData.yd_ql.dyq[0].htsxrq:'',
+			// htzzrq: modulesData.yd_ql.dyq[0].htzzrq?modulesData.yd_ql.dyq[0].htzzrq:'',
+			// qlqsrq: modulesData.yd_ql.dyq[0].qlqsrq?modulesData.yd_ql.dyq[0].qlqsrq:'',
+			// qljsrq: modulesData.yd_ql.dyq[0].qljsrq?modulesData.yd_ql.dyq[0].qljsrq:'',
 			// djywzmzshm: modulesData.yd_ql.dyq[0].djywzmzshm?modulesData.yd_ql.dyq[0].djywzmzshm:'',
 			// jyywzmzshm: modulesData.yd_ql.dyq[0].jyywzmzshm?modulesData.yd_ql.dyq[0].jyywzmzshm:'',
 			qllx: modulesData.yd_ql.dyq[0].qllx?modulesData.yd_ql.dyq[0].qllx:'',
@@ -801,10 +801,10 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			djdydm: modulesData.yd_ql.yyq[0].djdydm?modulesData.yd_ql.yyq[0].djdydm:'',
 			hdjdydm: modulesData.yd_ql.yyq[0].hdjdydm?modulesData.yd_ql.yyq[0].hdjdydm:'',
 			cjjg: modulesData.yd_ql.yyq[0].cjjg?modulesData.yd_ql.yyq[0].cjjg:'',
-			htsxrq: modulesData.yd_ql.yyq[0].htsxrq?modulesData.yd_ql.yyq[0].htsxrq:'',
-			htzzrq: modulesData.yd_ql.yyq[0].htzzrq?modulesData.yd_ql.yyq[0].htzzrq:'',
-			qlqsrq: modulesData.yd_ql.yyq[0].qlqsrq?modulesData.yd_ql.yyq[0].qlqsrq:'',
-			qljsrq: modulesData.yd_ql.yyq[0].qljsrq?modulesData.yd_ql.yyq[0].qljsrq:'',
+			// htsxrq: modulesData.yd_ql.yyq[0].htsxrq?modulesData.yd_ql.yyq[0].htsxrq:'',
+			// htzzrq: modulesData.yd_ql.yyq[0].htzzrq?modulesData.yd_ql.yyq[0].htzzrq:'',
+			// qlqsrq: modulesData.yd_ql.yyq[0].qlqsrq?modulesData.yd_ql.yyq[0].qlqsrq:'',
+			// qljsrq: modulesData.yd_ql.yyq[0].qljsrq?modulesData.yd_ql.yyq[0].qljsrq:'',
 			// djywzmzshm: modulesData.yd_ql.yyq[0].djywzmzshm?modulesData.yd_ql.yyq[0].djywzmzshm:'',
 			// jyywzmzshm: modulesData.yd_ql.yyq[0].jyywzmzshm?modulesData.yd_ql.yyq[0].jyywzmzshm:'',
 			qllx: modulesData.yd_ql.yyq[0].qllx?modulesData.yd_ql.yyq[0].qllx:'',
@@ -819,10 +819,10 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			djdydm: modulesData.yd_ql.xzq[0].djdydm?modulesData.yd_ql.xzq[0].djdydm:'',
 			hdjdydm: modulesData.yd_ql.xzq[0].hdjdydm?modulesData.yd_ql.xzq[0].hdjdydm:'',
 			cjjg: modulesData.yd_ql.xzq[0].cjjg?modulesData.yd_ql.xzq[0].cjjg:'',
-			htsxrq: modulesData.yd_ql.xzq[0].htsxrq?modulesData.yd_ql.xzq[0].htsxrq:'',
-			htzzrq: modulesData.yd_ql.xzq[0].htzzrq?modulesData.yd_ql.xzq[0].htzzrq:'',
-			qlqsrq: modulesData.yd_ql.xzq[0].qlqsrq?modulesData.yd_ql.xzq[0].qlqsrq:'',
-			qljsrq: modulesData.yd_ql.xzq[0].qljsrq?modulesData.yd_ql.xzq[0].qljsrq:'',
+			// htsxrq: modulesData.yd_ql.xzq[0].htsxrq?modulesData.yd_ql.xzq[0].htsxrq:'',
+			// htzzrq: modulesData.yd_ql.xzq[0].htzzrq?modulesData.yd_ql.xzq[0].htzzrq:'',
+			// qlqsrq: modulesData.yd_ql.xzq[0].qlqsrq?modulesData.yd_ql.xzq[0].qlqsrq:'',
+			// qljsrq: modulesData.yd_ql.xzq[0].qljsrq?modulesData.yd_ql.xzq[0].qljsrq:'',
 			// djywzmzshm: modulesData.yd_ql.xzq[0].djywzmzshm?modulesData.yd_ql.xzq[0].djywzmzshm:'',
 			// jyywzmzshm: modulesData.yd_ql.xzq[0].jyywzmzshm?modulesData.yd_ql.xzq[0].jyywzmzshm:'',
 			qllx: modulesData.yd_ql.xzq[0].qllx?modulesData.yd_ql.xzq[0].qllx:'',
@@ -1210,6 +1210,13 @@ const saveFn = async (modulesData,ywxh,ywbh)=>{
 				val.lb = '';
 			}
 		});
+		
+		//联动过户
+		modulesData.ldgh.forEach(val=>{
+			if(+val.sfyx!=1){
+				modulesData.ldgh.splice(modulesData.ldgh.findIndex(val => val.sfyx && +val.sfyx != 1), 1);
+			}
+		})
 		
 		//保存
 		Vue.prototype.$api.saveData(modulesData).then(res => {

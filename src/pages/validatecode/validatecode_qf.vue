@@ -26,6 +26,17 @@
 					</template>
 				</template>
 			</template>
+
+			<!-- 家庭详情 -->
+            <template v-if="pageConfig && pageConfig.sort.length > 0&&grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
+                <v-tab :href="`#tab_jtcy_0`">
+					<span>家庭成员</span>
+					<span class="bit-hidden">{{initTabFn(`tab_jtcy_0`)}}</span>
+				</v-tab>
+                <v-tab-item :value="`tab_jtcy_0`">
+                    <homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`"></homedataxf>
+                </v-tab-item>
+            </template>
 			
 			<!-- 合同维护 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0 && +modulesData.hd.ywxlxh!=18297">
@@ -36,7 +47,10 @@
 							<span class="bit-hidden">{{initTabFn(`tab_htwh_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
-							<template v-if="ht.lj.indexOf('editContract') != -1">
+							<template v-if="ht.lj.indexOf('editContractCol') != -1">
+								<htcol :isComponent="true" :urlStr="ht.lj"></htcol>
+							</template>
+							<template v-else-if="ht.lj.indexOf('editContract') != -1">
 								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
 							</template>
 							<template v-else>
@@ -57,7 +71,10 @@
 							<span class="bit-hidden">{{initTabFn(`tab_htyl_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
-							<template v-if="ht.lj.indexOf('editContract') != -1">
+							<template v-if="ht.lj.indexOf('editContractCol') != -1">
+								<htcol :isComponent="true" :urlStr="ht.lj"></htcol>
+							</template>
+							<template v-else-if="ht.lj.indexOf('editContract') != -1">
 								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
 							</template>
 							<template v-else>
@@ -223,6 +240,7 @@ import ydF2 from '@/components/modules/yd-f2.vue';
 import ydGr2 from '@/components/modules/yd-gr2.vue';
 import ydQl2 from '@/components/modules/yd-ql2.vue';
 import btn from '@/components/modules/btn';
+import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
@@ -231,7 +249,7 @@ import ems from '@/components/modules/ems2.vue';
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htwh,htyl,upLoad,ems },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htwh,htcol,htyl,upLoad,ems },
 	data() {
 		return {
 			tabArr:[],
@@ -639,20 +657,22 @@ export default {
 												str: '同意',
 												color: 'primary',
 												fn: async () => {
-													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+													if(this.formValidateFn()){
 														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-															await this.$bit.signature(this.ywbh).then(async res2=>{
-																await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
-																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																		await this.$loading.hide();
-																		await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																			await this.$bit.router.replace('/list_lsjl');
-																		}}])
+															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+																await this.$bit.signature(this.ywbh).then(async res2=>{
+																	await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res3=>{
+																		await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																			await this.$loading.hide();
+																			await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
+																				await this.$bit.router.replace('/list_lsjl');
+																			}}])
+																		})
 																	})
 																})
 															})
 														})
-													})	
+													}		
 												}
 											}
 										]
