@@ -145,8 +145,8 @@
 							<jd-gr
 								:ywbh="ywbh"
 								:title="sort.showName"
-								:editAble="false"
-								:canAddQlr="false"
+								:editAble="roleTypeData.isYdXgr == '是' && +roleTypeData.yd_brsfty != 1"
+								:canAddQlr="roleTypeData.isYdXgr == '是' && +roleTypeData.yd_brsfty != 1"
 								:data="modulesData.jd_gr"
 								:config="{ qllb: sort.qllb, ...ywdy.hddy }"
 								:jtinfo="grInfo.dqdwlb === '资规局' || grInfo.dqdwlb === '住建房管' ? 1 : roleTypeData.isJd === '是' ? 1 : jtinfo"
@@ -156,8 +156,8 @@
 							<jd-gr
 								:ywbh="ywbh"
 								:title="sort.showName"
-								:editAble="false"
-								:canAddQlr="false"
+								:editAble="roleTypeData.isYdXgr == '是' && +roleTypeData.yd_brsfty != 1"
+								:canAddQlr="roleTypeData.isYdXgr == '是' && +roleTypeData.yd_brsfty != 1"
 								:data="modulesData.jd_gr"
 								:config="{ qllb: sort.qllb, ...ywdy.hddy }"
 								:jtinfo="grInfo.dqdwlb === '资规局' || grInfo.dqdwlb === '住建房管' ? 1 : roleTypeData.isJd === '是' ? 1 : jtinfo"
@@ -169,8 +169,8 @@
 							<jd-gr
 								:ywbh="ywbh"
 								:title="sort.showName"
-								:editAble="false"
-								:canAddQlr="false"
+								:editAble="roleTypeData.isYdXgr == '是' && +roleTypeData.yd_brsfty != 1"
+								:canAddQlr="roleTypeData.isYdXgr == '是' && +roleTypeData.yd_brsfty != 1"
 								:data="modulesData.jd_gr"
 								:config="{ qllb: sort.qllb, ...ywdy.hddy }"
 								:jtinfo="grInfo.dqdwlb === '资规局' || grInfo.dqdwlb === '住建房管' ? 1 : roleTypeData.isJd === '是' ? 1 : jtinfo"
