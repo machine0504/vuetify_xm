@@ -207,7 +207,7 @@ function menuRouter3(res, typeArray, shzt) {
                 fn: () => {
                     if (shzt === '已审核') {
                         //铜陵线下
-                        if(window.baseConfig.versionType.indexOf('铜陵') != -1&&JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
+                        if(JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
                             sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_tlxx');
                         }
                         Vue.prototype.$bit.router.push(
