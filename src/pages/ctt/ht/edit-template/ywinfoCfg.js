@@ -543,6 +543,7 @@ let translateBaseData = (data) => {
     jdrResult.dlrlxdz = joinArrayObjPropNoRepeat(sourceData, 'dlrlxdz')
     jdrResult.dlrzjlb = joinArrayObjPropNoRepeat(sourceData, 'dlrzjlb')
     jdrResult.dlrzjhm = joinArrayObjPropNoRepeat(sourceData, 'dlrzjhm')
+    jdrResult.qzdwid = arrayObjProp(sourceData, 'qzdwid')
 
     //已登人
     let ydrResult = {}
@@ -564,6 +565,7 @@ let translateBaseData = (data) => {
     ydrResult.dlrzjlb = joinArrayObjPropNoRepeat(sourceData, 'dlrzjlb')
     ydrResult.dlrzjhm = joinArrayObjPropNoRepeat(sourceData, 'dlrzjhm')
     ydrResult.zzzjhm = joinArrayObjProp(sourceData,'zzzjhm')
+    ydrResult.qzdwid = arrayObjProp(sourceData, 'qzdwid')
 
     //权利筛选
     let jdqResult = data.jdq || []

@@ -84,7 +84,7 @@
         </v-dialog>
 
         <!--打印预览-->
-        <v-btn @click="printBtnClick"
+        <v-btn v-if="false" @click="printBtnClick"
                fixed
                fab
                top
@@ -379,8 +379,9 @@ export default {
                 (inputConfig.valueKey.key === 'jdr#qm'
                     || inputConfig.valueKey.key === 'ydr#qm'
                     || inputConfig.valueKey.key === 'jdr#dlrqm'
-                    || inputConfig.valueKey.key === 'ydr#dlrqm');
-
+                    || inputConfig.valueKey.key === 'ydr#dlrqm'
+                    || inputConfig.valueKey.key.indexOf("#qm")!=-1
+                    || inputConfig.valueKey.key.indexOf("#dlrqm")!=-1);
         },
         /**
          * 判断是签名输入框
@@ -663,17 +664,36 @@ export default {
 
                     //自动带入业务数据信息
                     if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO) {
+                        let qzdwid=""
+                        let qzdwidKey=""
+                        if(inputDomCfg.valueKey.key.indexOf("#qm")!=-1){//签名
+                            qzdwidKey="qzdwid"
+                        }
                         let keys = inputDomCfg.valueKey.key.split("#")
                         let targetValue = ywInfo
                         let isFindValue = true
                         for (let oneKey of keys) {
                             targetValue = targetValue[oneKey]
+                            if(qzdwidKey&&qzdwidKey!=""){
+                                qzdwid=targetValue[qzdwidKey]
+                            }
                             if (!targetValue) {
                                 isFindValue = false
                                 break
                             }
                         }
                         if (this.isSignInput(inputDomCfg)) {
+                            console.log('inputDomCfg',inputDomCfg)
+                            var classVal = inputDom.getAttribute("class");
+                            classVal = classVal.concat(" text-link");
+                            inputDom.setAttribute("class",classVal );
+                            let qzdwidHtml='<span class="sign-qzdwid"></span>'
+                            if(qzdwidKey&&qzdwidKey!=""){
+                                console.log('qzdwid',qzdwid)
+                                qzdwid="签章-"+(qzdwid?qzdwid:'')
+                                qzdwidHtml='<span class="sign-qzdwid">'+qzdwid+'</span><br>'
+                            }
+                            qzdwidHtml=''
                             //签名字段特殊处理
                             inputDomCfg.value = targetValue || inputDomCfg.value
                             if (inputDomCfg.value) {
@@ -697,6 +717,7 @@ export default {
                                 //签名都从后台操作
                                 inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
                             }
+                            inputDom.innerHTML =qzdwidHtml+ inputDom.innerHTML
                         }else if(this.isQRCodeInput(inputDomCfg)){
                             inputDomCfg.value = targetValue || inputDomCfg.value
                             if(inputDomCfg.value && inputDomCfg.value.indexOf('#') === -1){
@@ -1202,6 +1223,15 @@ export default {
 
         .color-blue {
             color: blue;
+        }
+
+        .sign-qzdwid {
+            color: #ffffff;
+            font-size: 1px;
+        }
+
+        .text-link {
+            text-decoration: blink;
         }
 
         .underline {
