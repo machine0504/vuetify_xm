@@ -226,7 +226,7 @@
                             suffix="日"
                             v-model="htnr.zydjts.ycsjz"
                             :rules="formRules.intNullRules"
-                            hint="几日内办理转移登记"
+                            hint="几日内开始办理转移登记"
                         ></bit-input>
                       </v-col>
                       <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
