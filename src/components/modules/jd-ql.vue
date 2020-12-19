@@ -624,7 +624,8 @@ export default {
 						qljsrq: this.qlDefaultData.syq.qljsrq,
 						djywzmzshm: this.qlDefaultData.syq.djywzmzshm,
 						qllx: this.qlDefaultData.syq.qllx,
-						qlxz: this.qlDefaultData.syq.qlxz
+						qlxz: this.qlDefaultData.syq.qlxz,
+						gyqk:'单独所有'
 					});
 				} else {
 					if (isTip) {

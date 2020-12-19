@@ -117,10 +117,12 @@ export default {
 				this.selectVal = this.value+'';
 				this.$emit('input',this.selectVal);
 				this.$emit('change',this.selectVal);
+				console.log(1,this.selectVal)
 			}else if(this.items.length>0&&!this.noDefault){
 				this.selectVal = this.items[0][this.itemValue]+'';
 				this.$emit('input',this.selectVal);
 				this.$emit('change',this.selectVal);
+				console.log(2,this.selectVal)
 			}else{
 				this.selectVal = '';
 			}

@@ -235,7 +235,7 @@ export default {
 				qllb: this.config.qllb,
 				grlb: '',
 				grqch: '',
-				zjlb: '',
+				zjlb: '居民身份证',
 				zjhm: '',
 				lxdh: '',
 				hj: '',
