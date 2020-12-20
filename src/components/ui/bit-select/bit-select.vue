@@ -121,6 +121,7 @@ export default {
 				this.selectVal = this.items[0][this.itemValue]+'';
 				this.$emit('input',this.selectVal);
 				this.$emit('change',this.selectVal);
+				console.log(2,this.selectVal)
 			}else{
 				this.selectVal = '';
 			}
@@ -159,7 +160,6 @@ export default {
 	methods: {
 		//changeFn
 		changeFn(e){
-			console.log(8884456,e)
 			this.selectVal= e;
 			this.$emit('input',this.selectVal);
 			this.$emit('change',this.selectVal);
