@@ -384,29 +384,24 @@ export default {
     data: {
       handler(nVal, oVal) {
         this.grData = nVal;
-        console.log(555,this.grData)
-        console.log(666,this.ydgrData)
         //出让方修改手机
-        this.ydgrData.forEach((v) => {
-          if (v.jtcy !== null) {
-            v.jtcy.forEach((m) => {
-              if (m.grqch === this.grData.grqch) {
-                v.jtcy[0].lxdh = this.grData.lxdh;
+          this.ydgrData.forEach((v) => {
+            if (v.jtcy !== null) {
+              v.jtcy.forEach((m) => {
+                if (m.grqch === this.grData.grqch&& v.qllb === this.grData.qllb) {
+                  v.jtcy[0].lxdh = this.grData.lxdh;
+                }
+              });
+            }
+          });
+          //配偶信息修改手机
+          this.ydgrData.forEach((v) => {
+            this.grData.jtcy.forEach((m) => {
+              if (m.grqch === v.grqch && v.qllb === this.grData.qllb&&m.lxdh!=='') {
+                v.lxdh = m.lxdh;
               }
             });
-          }
-        });
-        //配偶信息修改手机
-        this.ydgrData.forEach((v) => {
-          this.grData.jtcy.forEach(m=>{
-            if(m.grqch===v.grqch&&v.qllb===this.grData.qllb){
-              v.lxdh=m.lxdh
-            }
-          })
-          // if(v.qllb===this.grData.qllb&&v.grqch===this.grData.grqch){
-          //   v.lxdh=this.grData.lxdh
-          // }
-        });
+          });
         if (this.grData.grlb === "受让方") {
           if (this.grData.jtcy.length > 0) {
             this.grData.jtcy.forEach((v) => {
@@ -571,7 +566,6 @@ export default {
     },
     //搜索未成年子女
     selectWcn(i, e) {
-      console.log(123, this.ydgrData);
       if (this.ydgrData.length > 1) {
         this.ydgrData.forEach((v) => {
           if (v.jtcy !== null) {
@@ -589,10 +583,9 @@ export default {
     },
     //搜索配偶
     selectPo(i, e) {
-      console.log(777,this.ydgrData)
       if (this.ydgrData.length > 1) {
         this.ydgrData.forEach((v) => {
-          if (v.grqch === e && v.lxdh !== ""&&v.qllb===this.grData.qllb) {
+          if (v.grqch === e && v.lxdh !== "" && v.qllb === this.grData.qllb) {
             this.grData.jtcy[i].lxdh = v.lxdh;
             this.grData.jtcy[i].zjhm = v.zjhm;
           } else if (v.grqch === e) {
