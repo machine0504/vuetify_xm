@@ -406,8 +406,11 @@ export default {
 		this.machineCode = window.localStorage.getItem('ext-device-code')
 	},
 	watch: {
-		data(nVal, oVal) {
+		data:{
+		    handler(nVal, oVal) {
 			this.grData = nVal;
+		    },
+		    deep:true
 		},
         machineCode(val) {
 			if(val){
