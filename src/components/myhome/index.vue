@@ -217,9 +217,15 @@ export default {
     data(nVal, oVal) {
       this.grData = nVal;
     },
-    ydgr(nVal, oVal) {
-      this.ydgrData = nVal;
-    },
+    // ydgr(nVal, oVal) {
+    //   this.ydgrData = nVal;
+    // },
+    ydgr:{
+      deep:true,
+      handler(nVal, oVal){
+        this.ydgrData = nVal;
+      }
+    }
   },
   methods: {
     //身份证读卡器 1
