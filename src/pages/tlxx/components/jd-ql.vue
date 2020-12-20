@@ -736,7 +736,7 @@ export default {
 						canAddSyq = true;
 					}
 				});
-				console.log(this.syqrOpts);
+				console.log(this.syqrOpts,canAddSyq);
 				if (canAddSyq) {
 					this.qlData.syq.unshift({
 						fwdm: this.qlDefaultData.syq.fwdm,
@@ -748,7 +748,12 @@ export default {
 						qljsrq: this.qlDefaultData.syq.qljsrq,
 						djywzmzsh: this.qlDefaultData.syq.djywzmzsh,
 						qllx: this.qlDefaultData.syq.qllx,
-						qlxz: this.qlDefaultData.syq.qlxz
+						qlxz: this.qlDefaultData.syq.qlxz,
+						grqch: '',
+						zjhm: '',
+						zjlb: '',
+						lxdh: '',
+						grxh: ''
 					});
 				} else {
 					if (isTip) {
