@@ -166,7 +166,6 @@ export default {
       mobile: "",
       items: [],
       isLoading: false,
-      search: null,
       frdbzjmc: "",
       frdbzjhm: "",
       sshy: "",
@@ -175,28 +174,9 @@ export default {
       wtdlrqc: "",
       wtdlrzjhm: "",
       wtdlrlxdh: "",
-      timer: null,
-      state: true,
-      newname: "",
       //新增
       listShow: false,
     };
-  },
-  components: {
-    upload: () => import("../../../components/uploads/test"),
-  },
-  watch: {
-    search(val) {
-      this.newname = val;
-      // if (!this.blur) {
-      //   if (this.timer) {
-      //     clearTimeout(this.timer);
-      //   }
-      //   this.timer = setTimeout(() => {
-      //     val && val !== this.name && this.selectUnit(val);
-      //   }, 2000);
-      // }
-    },
   },
   created() {
     let _userinfo = JSON.parse(localStorage.getItem("_userinfo"));
@@ -250,6 +230,7 @@ export default {
                 this.name = res.data.YWXX.QYMC;
                 this.card = res.data.YWXX.TYSHXYDM;
                 this.person = res.data.YWXX.FDDBR;
+                this.txdz=res.data.YWXX.ZS;
                 this.listShow = true;
               }
             })
@@ -266,152 +247,6 @@ export default {
         } catch (e) {
           this.listShow = true;
         }
-      }
-    },
-    blurSelect() {
-      this.selectUnit(this.newname);
-    },
-    async selectUnit(v) {
-      if (window.baseConfig.versionType.indexOf("连云港") !== -1) {
-        try {
-          await this.$http
-            .post(
-              "/commonQuery/company/query/js_lyg",
-              {
-                qc: v,
-              },
-              { errorHandle: false }
-            )
-            .then((res) => {
-              this.items = [];
-              if (res.datas.length > 0) {
-                res.datas.forEach((v, i) => {
-                  if (i <= 9) {
-                    this.items.push(v.entname);
-                  }
-                });
-                this.isLoading = false;
-              } else {
-                this.$confirm("未搜索到信息!", [
-                  {
-                    text: "手动录入",
-                    onPress: () => {
-                      this.state = false;
-                      this.name = v;
-                    },
-                  },
-                  {
-                    text: "重新搜索",
-                    onPress: () => {
-                      this.name = "";
-                    },
-                  },
-                ]);
-              }
-            })
-            .catch((e) => {
-              this.$confirm("未搜索到信息!", [
-                {
-                  text: "手动录入",
-                  onPress: () => {
-                    this.state = false;
-                    this.name = v;
-                  },
-                },
-              ]);
-            });
-        } catch (e) {
-          this.state = false;
-        }
-      } else {
-        try {
-          await this.$http
-            .post(
-              "/commonQuery/company/query/ah_tls",
-              {
-                qc: v,
-              },
-              { errorHandle: false }
-            )
-            .then((res) => {
-              this.items = [];
-              if (res.resultData.length > 0) {
-                res.resultData.forEach((v, i) => {
-                  if (i <= 9) {
-                    this.items.push(v.QYQCH);
-                  }
-                });
-                this.isLoading = false;
-              } else {
-                this.$confirm("未搜索到信息!", [
-                  {
-                    text: "手动录入",
-                    onPress: () => {
-                      this.state = false;
-                      this.name = v;
-                    },
-                  },
-                  {
-                    text: "重新搜索",
-                    onPress: () => {
-                      this.name = "";
-                    },
-                  },
-                ]);
-              }
-            })
-            .catch((e) => {
-              this.$confirm("未搜索到信息!", [
-                {
-                  text: "手动录入",
-                  onPress: () => {
-                    this.state = false;
-                    this.name = v;
-                  },
-                },
-              ]);
-            });
-        } catch (e) {
-          this.state = false;
-        }
-      }
-    },
-    sureData() {
-      if (window.baseConfig.versionType.indexOf("连云港") !== -1) {
-        this.$http
-          .post(
-            "/commonQuery/company/query/js_lyg",
-            {
-              qc: this.name,
-            },
-            { errorHandle: false }
-          )
-          .then((res) => {
-            console.log(res);
-            this.person = res.datas[0].name;
-            this.card = res.datas[0].uniscid;
-            this.txdz = res.datas[0].dom;
-            // this.frdbzjmc = res.resultData[0].FRDBZJMC;
-            // this.frdbzjhm = res.resultData[0].FRDBZJHM;
-            //this.sshy = res.resultData[0].SSHY;
-          });
-      } else {
-        this.$http
-          .post(
-            "/commonQuery/company/query/ah_tls",
-            {
-              qc: this.name,
-            },
-            { errorHandle: false }
-          )
-          .then((res) => {
-            console.log(res);
-            this.person = res.resultData[0].FRDBMC;
-            this.card = res.resultData[0].ZJHM;
-            // this.frdbzjmc = res.resultData[0].FRDBZJMC;
-            // this.frdbzjhm = res.resultData[0].FRDBZJHM;
-            this.sshy = res.resultData[0].SSHY;
-          });
       }
     },
   },

@@ -3,6 +3,7 @@
     <template>
       <div class="modules-content">
         <v-card outlined>
+          <span class="headline" style="color: orange;display:block;padding:12px 12px 0px 12px" v-if="versionType.indexOf('连云港')!==-1">据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息,请如实填写</span>
           <v-card-actions>
             <v-spacer></v-spacer>
             <v-btn
@@ -62,7 +63,7 @@
     <v-dialog v-model="dialog" max-width="90%" min-height="65%" persistent>
       <v-card>
         <v-card-title>
-          <span class="headline" style="color: orange">根据实际情况填写</span>
+          <span class="headline" style="color: orange" v-if="versionType.indexOf('连云港')===-1">据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息,请如实填写</span>
         </v-card-title>
         <v-container>
           <v-row>
@@ -121,7 +122,8 @@ export default {
       isadd: true,
       addwcn: false,
       addpo: false,
-      showpo:false
+      showpo:false,
+      versionType: window.baseConfig.versionType,
     };
   },
   props: {
@@ -134,10 +136,12 @@ export default {
     wcndata,
   },
   async created() {
+    await this.$loading.show()
     await this.$http.post('/family/getSpouseAndChildren',{
       zjhm:this.grInfo.zjhm,
       grqch:this.grInfo.grqch
-    }).then(res=>{
+    }).then(async res=>{
+      await this.$loading.hide()
       if(res.spouse){
         this.showpo=false
       }
