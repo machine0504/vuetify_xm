@@ -458,6 +458,7 @@ export default {
     },
     //搜索未成年子女
     selectWcn(i, e) {
+      console.log(this.ydgrData)
       if (this.ydgrData.length > 1) {
         this.ydgrData.forEach((v) => {
           if (v.jtcy.length > 0) {
