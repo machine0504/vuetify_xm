@@ -978,8 +978,14 @@ const isFQRFn = (modulesData,hddy)=>{
 		}
 	}else{
 		if (modulesData.xgr && modulesData.xgr.yd_xgr) {
-			if (modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm) {
-				isFQR = '是';
+			if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+				if (modulesData.xgr.yd_xgr.dwlb==grInfo.dwinfo.dwlb&&modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm) {
+					isFQR = '是';
+				}
+			}else{
+				if (modulesData.xgr.yd_xgr.dwlb==grInfo.dwinfo.dwlb&&modulesData.xgr.yd_xgr.dwqch==grInfo.dwinfo.dwqch&&modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm) {
+					isFQR = '是';
+				}
 			}
 		}
 	}
@@ -1322,11 +1328,20 @@ const confirmDataFn = (confirmData,modulesData,hddy)=>{
 	returnConfirmData.isJD = isJDFn(modulesData,hddy);
 	returnConfirmData.isYD = isYDFn(modulesData,hddy);
 	
-	if(grInfo.grqch==jdXgr.grqch&&grInfo.zjhm==jdXgr.zjhm){
-		returnConfirmData.isJDXgr = '是';
-	}
-	if(grInfo.grqch==ydXgr.grqch&&grInfo.zjhm==ydXgr.zjhm){
-		returnConfirmData.isYDXgr = '是';
+	if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+		if (ydXgr.dwlb==grInfo.dwinfo.dwlb&&ydXgr.grqch == grInfo.grqch && ydXgr.zjhm == grInfo.zjhm) {
+			returnConfirmData.isYDXgr = '是';
+		}
+		if (jdXgr.dwlb==grInfo.dwinfo.dwlb&&jdXgr.grqch == grInfo.grqch && jdXgr.zjhm == grInfo.zjhm) {
+			returnConfirmData.isJDXgr = '是';
+		}
+	}else{
+		if (ydXgr.dwlb==grInfo.dwinfo.dwlb&&ydXgr.dwqch==grInfo.dwinfo.dwqch&&ydXgr.grqch == grInfo.grqch && ydXgr.zjhm == grInfo.zjhm) {
+			returnConfirmData.isYDXgr = '是';
+		}
+		if (jdXgr.dwlb==grInfo.dwinfo.dwlb&&jdXgr.dwqch==grInfo.dwinfo.dwqch&&jdXgr.grqch == grInfo.grqch && jdXgr.zjhm == grInfo.zjhm) {
+			returnConfirmData.isJDXgr = '是';
+		}
 	}
 	confirmData.items.forEach(val=>{
 		if(val.qllb==hddy.hdczqllb&&val.sfyd=='将登'&&val.grqch==grInfo.grqch&&val.zjhm==grInfo.zjhm){
