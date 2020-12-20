@@ -48,7 +48,7 @@
 										<bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
 									</template>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="config.hdczqllb.indexOf('所有权')!=-1&&config.hdbgdnr.indexOf('转移')!=-1">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('铜陵')!=-1&&config.hdczqllb.indexOf('所有权')!=-1&&config.hdbgdnr.indexOf('转移')!=-1">
 									<template v-if="config.hdwzh == '首活动' && editAble">
 										<bit-input required auto-grow label="住房套次" v-model="gr.jtzfts" :rules="formRules.NOEmpty"></bit-input>
 									</template>
@@ -406,8 +406,11 @@ export default {
 		this.machineCode = window.localStorage.getItem('ext-device-code')
 	},
 	watch: {
-		data(nVal, oVal) {
+		data:{
+		    handler(nVal, oVal) {
 			this.grData = nVal;
+		    },
+		    deep:true
 		},
         machineCode(val) {
 			if(val){
