@@ -107,6 +107,9 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+    <div @touchmove.prevent class="bit-mask">
+		<v-overlay :value="active" class="bit-loading" style="z-index: 9999;" fixed><v-progress-circular indeterminate size="50"></v-progress-circular></v-overlay>
+	</div>
   </div>
 </template>
 <script>
@@ -122,6 +125,7 @@ export default {
       addpo: false,
       showpo:false,
       versionType: window.baseConfig.versionType,
+      active:true
     };
   },
   props: {
@@ -134,12 +138,11 @@ export default {
     wcndata,
   },
   async created() {
-    await this.$loading.show()
     await this.$http.post('/family/getSpouseAndChildren',{
       zjhm:this.grInfo.zjhm,
       grqch:this.grInfo.grqch
     }).then(async res=>{
-      await this.$loading.hide()
+      this.active=false
       if(res.spouse){
         this.showpo=false
       }
@@ -247,6 +250,9 @@ export default {
   margin: 8px auto;
   position: relative;
 }
+.bit-mask{
+		position: relative;
+	}
 </style>
 
 
