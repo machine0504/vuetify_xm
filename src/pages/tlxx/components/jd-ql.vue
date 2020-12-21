@@ -70,6 +70,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<template v-if="config.hdwzh == '首活动' && editAble">
 												<bit-select
+													noDefault
 													required
 													auto-grow
 													label="全称"
@@ -78,6 +79,7 @@
 													:items="syqrOpts"
 													itemValue="zjhm"
 													itemText="grqch"
+													:rules="formRules.NOEmpty"
 												></bit-select>
 											</template>
 											<template v-else>
@@ -86,7 +88,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<template v-if="config.hdwzh == '首活动' && editAble">
-												<bit-select required auto-grow label="共有情况" v-model="ql.gyqk" :items="tempSelectList.gyqk" itemValue="dickey" itemText="dicvalue"></bit-select>
+												<bit-select noDefault :rules="formRules.NOEmpty" required auto-grow label="共有情况" v-model="ql.gyqk" :items="tempSelectList.gyqk" itemValue="dickey" itemText="dicvalue"></bit-select>
 											</template>
 											<template v-else>
 												<bit-input disabled required auto-grow label="共有情况" v-model="ql.gyqk"></bit-input>
@@ -734,7 +736,7 @@ export default {
 						canAddSyq = true;
 					}
 				});
-				console.log(this.syqrOpts);
+				console.log(this.syqrOpts,canAddSyq);
 				if (canAddSyq) {
 					this.qlData.syq.unshift({
 						fwdm: this.qlDefaultData.syq.fwdm,
@@ -746,7 +748,12 @@ export default {
 						qljsrq: this.qlDefaultData.syq.qljsrq,
 						djywzmzsh: this.qlDefaultData.syq.djywzmzsh,
 						qllx: this.qlDefaultData.syq.qllx,
-						qlxz: this.qlDefaultData.syq.qlxz
+						qlxz: this.qlDefaultData.syq.qlxz,
+						grqch: '',
+						zjhm: '',
+						zjlb: '',
+						lxdh: '',
+						grxh: ''
 					});
 				} else {
 					if (isTip) {
@@ -813,6 +820,7 @@ export default {
 		//qlrChange
 		qlrChange(e, type, ql) {
 			if (type == 'syq') {
+				console.log(8888,e)
 				this.syqrOpts.forEach(val => {
 					if (val.zjhm == e) {
 						ql.grqch = val.grqch;
@@ -822,6 +830,7 @@ export default {
 						ql.grxh = val.grxh ? val.grxh : '';
 					}
 				});
+				console.log(777888,ql)
 			} else if (type == 'dyq') {
 				this.dyqrOpts.forEach(val => {
 					if (val.zjhm == e) {

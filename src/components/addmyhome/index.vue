@@ -2,9 +2,7 @@
   <v-dialog v-model="isdialog" max-width="90%" min-height="65%" persistent>
     <v-card>
       <v-card-title>
-        <span class="headline" style="color: orange"
-          >请根据实际情况,据实填写</span
-        >
+        <span class="headline" style="color: orange">请根据实际情况,据实填写</span>
       </v-card-title>
       <v-container>
         <v-row>

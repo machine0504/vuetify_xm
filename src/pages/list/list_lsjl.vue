@@ -41,7 +41,7 @@
 								取消
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
-							<v-btn v-if="item.hdmc == '受理'&&isFQR(item)" class="ml-1 l0" color="error" @click="revokeFn(item)">
+							<v-btn v-if="item.hdmc == '受理'&&isFQR(item)&&item.sjywmc.indexOf('抵(买卖)') == -1" class="ml-1 l0" color="error" @click="revokeFn(item)">
 								撤回
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
@@ -262,6 +262,10 @@ export default {
 			} else {
 				if(item.llywmc.indexOf('现房')!=-1){
 					this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if(item.llywmc.indexOf('期房')!=-1){
+					this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if(item.llywmc.indexOf('存量房')!=-1){
+					this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else{
 					this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}	

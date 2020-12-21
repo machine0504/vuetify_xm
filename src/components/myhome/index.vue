@@ -198,6 +198,7 @@ export default {
     this.grData = this.data;
     //console.log(456, this.grData);
     this.ydgrData = this.ydgr;
+    console.log(584,this.ydgrData)
     if (this.grData.jtcy === null || !this.grData.jtcy) {
       this.grData.jtcy = [];
     }
@@ -216,9 +217,15 @@ export default {
     data(nVal, oVal) {
       this.grData = nVal;
     },
-    ydgr(nVal, oVal) {
-      this.ydgrData = nVal;
-    },
+    // ydgr(nVal, oVal) {
+    //   this.ydgrData = nVal;
+    // },
+    ydgr:{
+      deep:true,
+      handler(nVal, oVal){
+        this.ydgrData = nVal;
+      }
+    }
   },
   methods: {
     //身份证读卡器 1
@@ -301,6 +308,7 @@ export default {
     },
     //搜索未成年子女
     selectWcn(i, e) {
+      console.log(this.ydgrData)
       if (this.ydgrData.length > 1) {
         this.ydgrData.forEach((v) => {
           if (v.jtcy.length > 0) {
@@ -316,7 +324,7 @@ export default {
     },
     //搜索配偶
     selectPo(i, e) {
-      console.log(12);
+      console.log(12,this.ydgrData);
       if (this.ydgrData.length > 1) {
         this.ydgrData.forEach((v) => {
           if (v.grqch === e) {

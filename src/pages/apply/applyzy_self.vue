@@ -268,7 +268,6 @@
 			</template>
 		</div>
 		<!-- 家庭成员 弹框 -->
-		<family-members :init="familyInitData" :dialogFamilyMembers="dialogFamilyMembers" @cancel="dialogFamilyMembersCancelFn" @ok="dialogFamilyMembersOkFn"></family-members>
 		<addmyhome :dialog="isAddwcn" @cancel="resetDialog" @shareType="shareDetail" :yd_gr="modulesData.yd_gr"></addmyhome>
 	</div>
 </template>
@@ -292,8 +291,6 @@ import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import ems from '@/components/modules/ems.vue';
-import familyMembers from '@/components/familyMembers/familyMembers.vue';
-import addmyhome from '@/components/addmyhome/index.vue';
 export default {
 	components: {
 		ydGr,
@@ -305,8 +302,6 @@ export default {
 		htwh,
 		htyl,
 		ems,
-		familyMembers,
-		addmyhome
 	},
 	data() {
 		return {
@@ -369,8 +364,6 @@ export default {
 			isFQR: null, //案列的发起人
 			groupData: [],
 			groupDataInite:[],//删除前的
-			dialogFamilyMembers: false,
-			familyInitData:{},
 			//是否录入未成年子女信息
             isAddwcn:false
 		};
@@ -1290,23 +1283,8 @@ export default {
 			if (yd_gr_arr.length == 1) {
 				if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
 					this.btnType = {
-						// tip: `请先添加家庭成员，再分享给${this.jdStr}`,
 						tip: '',
 						btns: [
-							// {
-							// 	str: `添加家庭成员`,
-							// 	color: '#FF9652',
-							// 	fn: async () => {
-							// 		this.familyInitData = {
-							// 			getData:[{
-							// 				grqch: this.grInfo.grqch,
-							// 				zjlb: this.grInfo.zjlb,
-							// 				zjhm: this.grInfo.zjhm
-							// 			}]
-							// 		}
-							// 		this.dialogFamilyMembers = true;
-							// 	}
-							// },
 							{
 								str: `分享二维码给${this.jdStr}`,
 								color: '#FF9652',
@@ -1364,18 +1342,8 @@ export default {
 			} else if (yd_gr_arr.length > 1) {
 				if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
 					this.btnType = {
-						//tip: `请先添加家庭成员，再分享给共有人`,
 						tip: '',
 						btns: [
-							// {
-							// 	str: `添加家庭成员`,
-							// 	color: '#FF9652',
-							// 	fn: async () => {
-							// 		await this.getAllFamilyMenbersFn();
-							// 		this.dialogFamilyMembers = true;
-							// 		console.log(this.dialogFamilyMembers)
-							// 	}
-							// },
 							{
 								str: `分享二维码给共有人`,
 								color: '#FF9652',
@@ -1466,7 +1434,7 @@ export default {
 						await this.$loading.hide();
 						this.Step = this.groupData[i].key;
 						await this.$bit.scrollToErr();
-						await this.$message.warning('有必填项未填！');
+						//await this.$message.warning('有必填项未填！');
 						return;
 					}
 				}
@@ -1604,7 +1572,7 @@ export default {
 						await this.$loading.hide();
 						this.Step = this.groupData[i].key;
 						await this.$bit.scrollToErr();
-						await this.$message.warning('有必填项未填！');
+						//await this.$message.warning('有必填项未填！');
 						return;
 					}
 				}
@@ -1773,14 +1741,6 @@ export default {
 				}
 			}
 		},
-		//添加家庭成员取消
-		dialogFamilyMembersCancelFn() {
-			this.dialogFamilyMembers = false;
-		},
-		//添加家庭成员保存
-		dialogFamilyMembersOkFn() {
-			this.dialogFamilyMembers = false;
-		}
 	}
 };
 </script>

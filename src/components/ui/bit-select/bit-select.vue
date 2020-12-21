@@ -90,6 +90,10 @@ export default {
 			type: Boolean,
 			default: false
 		},
+		noDefault:{
+			type: Boolean,
+			default: false
+		}
 	},
 	data() {
 		return {
@@ -113,7 +117,7 @@ export default {
 				this.selectVal = this.value+'';
 				this.$emit('input',this.selectVal);
 				this.$emit('change',this.selectVal);
-			}else if(this.items.length>0){
+			}else if(this.items.length>0&&!this.noDefault){
 				this.selectVal = this.items[0][this.itemValue]+'';
 				this.$emit('input',this.selectVal);
 				this.$emit('change',this.selectVal);
@@ -130,6 +134,11 @@ export default {
 		value(nVal,oVal){
 			if(nVal!=''&&nVal){
 				this.selectVal = nVal+'';
+				this.$emit('input',this.selectVal);
+				this.$emit('change',this.selectVal);
+			}else{
+				this.$emit('input',this.selectVal);
+				this.$emit('change',this.selectVal);
 			}
 		},
 		items(nVal,oVal){
@@ -140,7 +149,7 @@ export default {
 					this.selectVal = this.value+'';
 					this.$emit('input',this.selectVal);
 					this.$emit('change',this.selectVal);
-				}else if(this.items.length>0){
+				}else if(this.items.length>0&&!this.noDefault){
 					this.selectVal = this.items[0][this.itemValue]+'';
 					this.$emit('input',this.selectVal);
 					this.$emit('change',this.selectVal);
@@ -155,7 +164,6 @@ export default {
 	methods: {
 		//changeFn
 		changeFn(e){
-			console.log(8884456,e)
 			this.selectVal= e;
 			this.$emit('input',this.selectVal);
 			this.$emit('change',this.selectVal);

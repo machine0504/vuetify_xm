@@ -2,7 +2,7 @@
   <div>
     <v-form ref="form">
       <div class="modules-div">
-        <div class="bit-title"><bit-title :title="'活动'"></bit-title></div>
+        <div class="bit-title" style="padding-left: 12px;"><bit-title :title="'活动'"></bit-title></div>
         <div class="modules-content">
           <v-card outlined>
             <v-card-text class="pa-2 pb-3 pt-1">
@@ -51,16 +51,17 @@
         </div>
       </div>
       <!-- <v-container > -->
+        
       <v-card class="lighten-0 pa-3">
         <v-row>
-          <v-col cols="12" sm="6">
+          <v-col cols="12" sm="12" md="6" lg="4" style="padding:0 12px;">
             <div class="bit-title">
               <bit-title :title="'半天报'"></bit-title>
             </div>
           </v-col>
         </v-row>
-        <v-row>
-          <v-col cols="12" sm="6">
+        <!-- <v-row>
+          <v-col cols="12" sm="12" md="6" lg="4">
             <v-autocomplete
               :disabled="getisfont == '详情'"
               label="省名称"
@@ -78,7 +79,7 @@
               :clearable="!is_success"
             ></v-autocomplete>
           </v-col>
-          <v-col cols="12" sm="6">
+          <v-col cols="12" sm="12" md="6" lg="4">
             <v-autocomplete
               :disabled="getisfont == '详情'"
               label="市名称"
@@ -96,7 +97,7 @@
               dense
             ></v-autocomplete>
           </v-col>
-          <v-col cols="12" sm="6">
+          <v-col cols="12" sm="12" md="6" lg="4">
             <v-autocomplete
               :disabled="getisfont == '详情'"
               label="区县名称"
@@ -114,9 +115,60 @@
               dense
             ></v-autocomplete>
           </v-col>
-        </v-row>
-        <v-row>
-          <v-col class="py-0" cols="12" sm="6">
+        </v-row> -->
+          <v-row>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-select
+									:required="true"
+									:disabled="getisfont == '详情'"
+                  label="省名称"
+                  v-model="obj.sh1mc"
+                  :items="$ctt_computed_s(this.ssq)"
+                  :readonly="is_success"
+                  :rules="validateRules.NOEmpty"
+                  @change="s()"
+                  item-text="dickey"
+                  item-value="dickey"
+                  :clearable="!is_success"
+								></bit-select>
+							</v-col>
+          </v-row>
+					<v-row>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-select
+									:required="true"
+									:disabled="getisfont == '详情'"
+                  label="市名称"
+                  v-model="obj.sh2mc"
+                  :items="$ctt_computed_sh(this.ssq)"
+                  :readonly="is_success"
+                  :clearable="!is_success"
+                  @change="s()"
+                  :rules="validateRules.NOEmpty"
+                  item-text="dickey"
+                  item-value="dickey"
+								></bit-select>
+							</v-col>
+          </v-row>
+					<v-row>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-select
+									:disabled="getisfont == '详情'"
+                  :required="true"
+                  label="区县名称"
+                  v-model="obj.qxmc"
+                  :items="$ctt_computed_qx(this.ssq)"
+                  :readonly="is_success"
+                  :clearable="!is_success"
+                  @change="s()"
+                  :rules="validateRules.NOEmpty"
+                  item-text="dickey"
+                  item-value="dickey"
+								></bit-select>
+							</v-col>
+          </v-row>		
+        <v-row style="padding-top:12px;">
+          <v-col class="py-0" cols="12" sm="12" md="6" lg="4">
             <v-textarea
               :disabled="getisfont == '详情'"
               label="工作内容"
@@ -138,16 +190,6 @@
               auto-grow
             ></bit-input>
           </v-col>
-          <!-- <v-col class="py-0" cols="12" sm="6" style="height: 75px">
-            <v-textarea
-              :disabled="getisfont == '详情'"
-              label="说明"
-              clearable
-              v-model="obj.shm"
-              :rules="validateRules.NOEmpty"
-              auto-grow
-            ></v-textarea>
-          </v-col> -->
         </v-row>
       </v-card>
       <!-- </v-container> -->
@@ -262,7 +304,7 @@ export default {
       this.obj.shm = this.itemData.shm;
       this.selectzg = this.itemData.zglx;
     }
-
+  console.log(this.$ctt_computed_s(this.ssq))
     this.zgSelectData();
     this.s();
   },
@@ -433,6 +475,7 @@ export default {
     },
     //提交数据
     async upDateNews() {
+     await this.updatatoFather();
       await submitDateApi({
         hdxh: this.itemData.hdxh, // * 业务序号（对应流程步骤的序号）
         ywbh: this.itemData.ywbh, // * 业务编号

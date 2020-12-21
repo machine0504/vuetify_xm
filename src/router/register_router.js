@@ -10,9 +10,9 @@ export default [{
     path:'/unitregister',
     name:'unitregister',
     component:()=>import('../pages/unitregister/index'), 
-    meta: {
-        keepAlive: true
-    }
+    // meta: {
+    //     keepAlive: true
+    // }
 },
 {
     path:'/unitfr',

@@ -72,11 +72,11 @@
 					v-model="selected"
 				>
 					<!-- 多选 -->
-					<template v-slot:top v-if="ifYC && listType == 'YWBLF' && listData.length > 0">
+					<!-- <template v-slot:top v-if="ifYC && listType == 'YWBLF' && listData.length > 0">
 						<div style="width: 100%;line-height: 40px;padding: 0 14px;display: flex;justify-content: flex-end;align-items: center;">
 							<v-switch v-model="showSelect" label="住宅+车库(车位)"></v-switch>
 						</div>
-					</template>
+					</template> -->
 					<template v-slot:header.data-table-select></template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
@@ -262,8 +262,8 @@ export default {
 		};
 	},
 	created() {
-		//判断铜陵线下：1.铜陵的2.PC端3.资规局的
-		if (window.baseConfig.versionType.indexOf('铜陵') != -1 && this.$bit.deviceType == 'PC' && this.grInfo.dqdwlb === '资规局') {
+		//判断线下：1.铜陵的2.PC端3.资规局的
+		if (this.grInfo.dqdwlb === '资规局') {
 			this.ifTLXX = true;
 			//回车事件
 			this.$nextTick(() => {
@@ -920,7 +920,7 @@ export default {
 				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			} else if (item.llywmc.indexOf('现售许可') != -1) {
 				this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-			} else if (window.baseConfig.versionType.indexOf('铜陵') != -1 && this.grInfo.dqdwlb.indexOf('资规') != -1) {
+			} else if (this.grInfo.dqdwlb.indexOf('资规') != -1) {
 				this.$bit.router.push('/detail_tlxx', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			} else {
 				this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });

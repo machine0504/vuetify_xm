@@ -1,5 +1,5 @@
 <template>
-	<div class="page-list px-4 py-3">
+	<div class="page-list px-4 py-3" v-if="!isLoad">
 		<!-- 查询 -->
 		<template>
 			<div class="search-div">
@@ -26,7 +26,7 @@
 					class="bit-table"
 					:headers="headers"
 					:items="listData"
-					item-key="hdjdydm"
+					item-key="uuid"
 					:page="pageData.currPageNo"
 					:items-per-page="pageData.pageSize"
 					mobile-breakpoint="960"
@@ -123,6 +123,7 @@ export default {
 		return {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
+			isLoad:true,
 			pageData:{
 				currPageNo: 1, //当前页
 				pageSize: 10000, //每页显示多少
@@ -154,6 +155,7 @@ export default {
 		}
 	},
 	async mounted() {
+		this.isLoad = true;
 		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
@@ -180,6 +182,7 @@ export default {
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
+					this.isLoad = false;
 					await this.$loading.hide();
 					//await this.getListDataFn();
 				});
@@ -231,7 +234,8 @@ export default {
 		//获取数据
 		async getListDataFn(callback){
 			await this.$http.post('/spxf/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
-				this.listData = res;
+				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+				this.isLoad = false;
 				await this.$loading.hide();
 				if (callback) {
 					callback();
@@ -282,11 +286,13 @@ export default {
 			];
 			//判断能否做业务
 			if (item.infoComplete && item.infoComplete == true){
-				if(this.$route.query.ywxlxh){
-					this.$bit.router.push(`/applyzy_xf?ywxlxh=${this.$route.query.ywxlxh}`, { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
-				}else{
-					this.$bit.router.push('/applyzy_xf', { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
-				}
+				await this.$http.post('/v2/business/validateCanDone', yzData).then(async res=>{
+					if(this.$route.query.ywxlxh){
+						this.$bit.router.push(`/applyzy_xf?ywxlxh=${this.$route.query.ywxlxh}`, { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
+					}else{
+						this.$bit.router.push('/applyzy_xf', { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
+					}
+				})	
 			}else{
 				await this.$confirm(`${item.infoCompleteTips}`, [{ text: '知道了' }]);
 			}
@@ -368,32 +374,32 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-	.create-btn-div {
-		position: fixed;
-		right: 60px;
-		bottom: 30px;
-		z-index: 4;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-	}
-	.create-btn {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		background-color: #1976d2;
-		color: #fff;
-		width: 50px;
-		height: 50px;
-		border-radius: 2px;
-		overflow: hidden;
-		opacity: 1;
-		position: relative;
-		cursor: pointer;
-		margin-top: 1px;
-		font-size: 15px;
-	}
+.create-btn-div {
+	position: fixed;
+	right: 60px;
+	bottom: 100px;
+	z-index: 4;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+.create-btn {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: #1976d2;
+	color: #fff;
+	width: 50px;
+	height: 50px;
+	border-radius: 2px;
+	overflow: hidden;
+	opacity: 1;
+	position: relative;
+	cursor: pointer;
+	margin-top: 1px;
+	font-size: 15px;
+}
 @media screen and (min-width: 960px) {
 	.search-div {
 		width: 100%;

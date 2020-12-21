@@ -751,7 +751,7 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			}
 		}else{
 			defaultGRObj = {
-				grqch:grData.dwinfo.grqch,
+				grqch:grData.dwinfo.dwqch,
 				zjlb:grData.dwinfo.zjlb?grData.dwinfo.zjlb:'',
 				zjhm:grData.dwinfo.zjhm,
 			}
@@ -765,8 +765,8 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			djdydm: modulesData.yd_ql.syq[0].djdydm?modulesData.yd_ql.syq[0].djdydm:'',
 			hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm?modulesData.yd_ql.dyq[0].hdjdydm:'',
 			cjjg: modulesData.yd_ql.syq[0].cjjg?modulesData.yd_ql.syq[0].cjjg:'',
-			htsxrq: modulesData.yd_ql.syq[0].htsxrq?modulesData.yd_ql.syq[0].htsxrq:'',
-			htzzrq: modulesData.yd_ql.syq[0].htzzrq?modulesData.yd_ql.syq[0].htzzrq:'',
+			// htsxrq: modulesData.yd_ql.syq[0].htsxrq?modulesData.yd_ql.syq[0].htsxrq:'',
+			// htzzrq: modulesData.yd_ql.syq[0].htzzrq?modulesData.yd_ql.syq[0].htzzrq:'',
 			qlqsrq: modulesData.yd_ql.syq[0].qlqsrq?modulesData.yd_ql.syq[0].qlqsrq:'',
 			qljsrq: modulesData.yd_ql.syq[0].qljsrq?modulesData.yd_ql.syq[0].qljsrq:'',
 			// djywzmzshm: modulesData.yd_ql.syq[0].djywzmzshm?modulesData.yd_ql.syq[0].djywzmzshm:'',
@@ -783,10 +783,10 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			djdydm: modulesData.yd_ql.dyq[0].djdydm?modulesData.yd_ql.dyq[0].djdydm:'',
 			hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm?modulesData.yd_ql.dyq[0].hdjdydm:'',
 			cjjg: modulesData.yd_ql.dyq[0].cjjg?modulesData.yd_ql.dyq[0].cjjg:'',
-			htsxrq: modulesData.yd_ql.dyq[0].htsxrq?modulesData.yd_ql.dyq[0].htsxrq:'',
-			htzzrq: modulesData.yd_ql.dyq[0].htzzrq?modulesData.yd_ql.dyq[0].htzzrq:'',
-			qlqsrq: modulesData.yd_ql.dyq[0].qlqsrq?modulesData.yd_ql.dyq[0].qlqsrq:'',
-			qljsrq: modulesData.yd_ql.dyq[0].qljsrq?modulesData.yd_ql.dyq[0].qljsrq:'',
+			// htsxrq: modulesData.yd_ql.dyq[0].htsxrq?modulesData.yd_ql.dyq[0].htsxrq:'',
+			// htzzrq: modulesData.yd_ql.dyq[0].htzzrq?modulesData.yd_ql.dyq[0].htzzrq:'',
+			// qlqsrq: modulesData.yd_ql.dyq[0].qlqsrq?modulesData.yd_ql.dyq[0].qlqsrq:'',
+			// qljsrq: modulesData.yd_ql.dyq[0].qljsrq?modulesData.yd_ql.dyq[0].qljsrq:'',
 			// djywzmzshm: modulesData.yd_ql.dyq[0].djywzmzshm?modulesData.yd_ql.dyq[0].djywzmzshm:'',
 			// jyywzmzshm: modulesData.yd_ql.dyq[0].jyywzmzshm?modulesData.yd_ql.dyq[0].jyywzmzshm:'',
 			qllx: modulesData.yd_ql.dyq[0].qllx?modulesData.yd_ql.dyq[0].qllx:'',
@@ -801,10 +801,10 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			djdydm: modulesData.yd_ql.yyq[0].djdydm?modulesData.yd_ql.yyq[0].djdydm:'',
 			hdjdydm: modulesData.yd_ql.yyq[0].hdjdydm?modulesData.yd_ql.yyq[0].hdjdydm:'',
 			cjjg: modulesData.yd_ql.yyq[0].cjjg?modulesData.yd_ql.yyq[0].cjjg:'',
-			htsxrq: modulesData.yd_ql.yyq[0].htsxrq?modulesData.yd_ql.yyq[0].htsxrq:'',
-			htzzrq: modulesData.yd_ql.yyq[0].htzzrq?modulesData.yd_ql.yyq[0].htzzrq:'',
-			qlqsrq: modulesData.yd_ql.yyq[0].qlqsrq?modulesData.yd_ql.yyq[0].qlqsrq:'',
-			qljsrq: modulesData.yd_ql.yyq[0].qljsrq?modulesData.yd_ql.yyq[0].qljsrq:'',
+			// htsxrq: modulesData.yd_ql.yyq[0].htsxrq?modulesData.yd_ql.yyq[0].htsxrq:'',
+			// htzzrq: modulesData.yd_ql.yyq[0].htzzrq?modulesData.yd_ql.yyq[0].htzzrq:'',
+			// qlqsrq: modulesData.yd_ql.yyq[0].qlqsrq?modulesData.yd_ql.yyq[0].qlqsrq:'',
+			// qljsrq: modulesData.yd_ql.yyq[0].qljsrq?modulesData.yd_ql.yyq[0].qljsrq:'',
 			// djywzmzshm: modulesData.yd_ql.yyq[0].djywzmzshm?modulesData.yd_ql.yyq[0].djywzmzshm:'',
 			// jyywzmzshm: modulesData.yd_ql.yyq[0].jyywzmzshm?modulesData.yd_ql.yyq[0].jyywzmzshm:'',
 			qllx: modulesData.yd_ql.yyq[0].qllx?modulesData.yd_ql.yyq[0].qllx:'',
@@ -819,10 +819,10 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			djdydm: modulesData.yd_ql.xzq[0].djdydm?modulesData.yd_ql.xzq[0].djdydm:'',
 			hdjdydm: modulesData.yd_ql.xzq[0].hdjdydm?modulesData.yd_ql.xzq[0].hdjdydm:'',
 			cjjg: modulesData.yd_ql.xzq[0].cjjg?modulesData.yd_ql.xzq[0].cjjg:'',
-			htsxrq: modulesData.yd_ql.xzq[0].htsxrq?modulesData.yd_ql.xzq[0].htsxrq:'',
-			htzzrq: modulesData.yd_ql.xzq[0].htzzrq?modulesData.yd_ql.xzq[0].htzzrq:'',
-			qlqsrq: modulesData.yd_ql.xzq[0].qlqsrq?modulesData.yd_ql.xzq[0].qlqsrq:'',
-			qljsrq: modulesData.yd_ql.xzq[0].qljsrq?modulesData.yd_ql.xzq[0].qljsrq:'',
+			// htsxrq: modulesData.yd_ql.xzq[0].htsxrq?modulesData.yd_ql.xzq[0].htsxrq:'',
+			// htzzrq: modulesData.yd_ql.xzq[0].htzzrq?modulesData.yd_ql.xzq[0].htzzrq:'',
+			// qlqsrq: modulesData.yd_ql.xzq[0].qlqsrq?modulesData.yd_ql.xzq[0].qlqsrq:'',
+			// qljsrq: modulesData.yd_ql.xzq[0].qljsrq?modulesData.yd_ql.xzq[0].qljsrq:'',
 			// djywzmzshm: modulesData.yd_ql.xzq[0].djywzmzshm?modulesData.yd_ql.xzq[0].djywzmzshm:'',
 			// jyywzmzshm: modulesData.yd_ql.xzq[0].jyywzmzshm?modulesData.yd_ql.xzq[0].jyywzmzshm:'',
 			qllx: modulesData.yd_ql.xzq[0].qllx?modulesData.yd_ql.xzq[0].qllx:'',
@@ -978,8 +978,14 @@ const isFQRFn = (modulesData,hddy)=>{
 		}
 	}else{
 		if (modulesData.xgr && modulesData.xgr.yd_xgr) {
-			if (modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm) {
-				isFQR = '是';
+			if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+				if (modulesData.xgr.yd_xgr.dwlb==grInfo.dwinfo.dwlb&&modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm) {
+					isFQR = '是';
+				}
+			}else{
+				if (modulesData.xgr.yd_xgr.dwlb==grInfo.dwinfo.dwlb&&modulesData.xgr.yd_xgr.dwqch==grInfo.dwinfo.dwqch&&modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm) {
+					isFQR = '是';
+				}
 			}
 		}
 	}
@@ -1211,6 +1217,13 @@ const saveFn = async (modulesData,ywxh,ywbh)=>{
 			}
 		});
 		
+		//联动过户
+		modulesData.ldgh.forEach(val=>{
+			if(+val.sfyx!=1){
+				modulesData.ldgh.splice(modulesData.ldgh.findIndex(val => val.sfyx && +val.sfyx != 1), 1);
+			}
+		})
+		
 		//保存
 		Vue.prototype.$api.saveData(modulesData).then(res => {
 				resolve(res);
@@ -1315,11 +1328,20 @@ const confirmDataFn = (confirmData,modulesData,hddy)=>{
 	returnConfirmData.isJD = isJDFn(modulesData,hddy);
 	returnConfirmData.isYD = isYDFn(modulesData,hddy);
 	
-	if(grInfo.grqch==jdXgr.grqch&&grInfo.zjhm==jdXgr.zjhm){
-		returnConfirmData.isJDXgr = '是';
-	}
-	if(grInfo.grqch==ydXgr.grqch&&grInfo.zjhm==ydXgr.zjhm){
-		returnConfirmData.isYDXgr = '是';
+	if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+		if (ydXgr.dwlb==grInfo.dwinfo.dwlb&&ydXgr.grqch == grInfo.grqch && ydXgr.zjhm == grInfo.zjhm) {
+			returnConfirmData.isYDXgr = '是';
+		}
+		if (jdXgr.dwlb==grInfo.dwinfo.dwlb&&jdXgr.grqch == grInfo.grqch && jdXgr.zjhm == grInfo.zjhm) {
+			returnConfirmData.isJDXgr = '是';
+		}
+	}else{
+		if (ydXgr.dwlb==grInfo.dwinfo.dwlb&&ydXgr.dwqch==grInfo.dwinfo.dwqch&&ydXgr.grqch == grInfo.grqch && ydXgr.zjhm == grInfo.zjhm) {
+			returnConfirmData.isYDXgr = '是';
+		}
+		if (jdXgr.dwlb==grInfo.dwinfo.dwlb&&jdXgr.dwqch==grInfo.dwinfo.dwqch&&jdXgr.grqch == grInfo.grqch && jdXgr.zjhm == grInfo.zjhm) {
+			returnConfirmData.isJDXgr = '是';
+		}
 	}
 	confirmData.items.forEach(val=>{
 		if(val.qllb==hddy.hdczqllb&&val.sfyd=='将登'&&val.grqch==grInfo.grqch&&val.zjhm==grInfo.zjhm){

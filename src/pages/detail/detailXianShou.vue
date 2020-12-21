@@ -23,6 +23,7 @@
 											:items="ywdy.ywxl"
 											itemText="hdmc"
 											itemValue="ywdyxh"
+											:disabled="!canEdit"
 										></bit-select>
 									</v-col>
 								</v-row>
