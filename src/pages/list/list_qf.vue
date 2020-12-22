@@ -149,7 +149,7 @@ export default {
 		},
 		//搜索
 		async searchFn(){
-			
+			await document.activeElement.blur();
 		},
 		//跳转楼盘表
 		goLpbFn(item){

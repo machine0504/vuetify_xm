@@ -161,7 +161,8 @@ export default {
 			cityData: [],
 			areaData: [],
 			isJD:'',
-			isYD:''
+			isYD:'',
+			isStaff:''
 		};
 	},
 	created() {},
@@ -197,7 +198,7 @@ export default {
 		}
 		this.isJD = this.$bit.isJDFn(this.data,this.ywdy.hddy);
 		this.isYD = this.$bit.isYDFn(this.data,this.ywdy.hddy);
-		console.log(99988,this.data,this.isJD,this.isYD)
+		this.isStaff = this.$bit.isStaffFn(this.data,this.ywdy.hddy);
 		this.isLoad = false;
 	},
 	methods: {
@@ -240,7 +241,9 @@ export default {
 			this.data.kdxx[index].lxqx = lxqxVaule;
 		},
 		canEdit(){
-			if(this.isYD=='是'&&this.isJD=='是'){
+			if(this.isStaff=='是'&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQR(this.data,this.ywdy.hddy)=='是'){
+				return true;
+			}else if(this.isYD=='是'&&this.isJD=='是'){
 				return this.$bit.canEditYDFn(this.data,this.confirm)||this.$bit.canEditYDFn(this.data,this.confirm);
 			}else if(this.isYD=='是'){
 				return this.$bit.canEditYDFn(this.data,this.confirm);

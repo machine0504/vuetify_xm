@@ -643,6 +643,18 @@ const isYDFn = (modulesData,hddy)=>{
 	return isYDStr;
 }
 
+//当前登录人是否资规
+const isStaffFn = (modulesData,hddy)=>{
+	let grInfo = JSON.parse(storage.getItem('_userinfo'));
+	let isStaffStr = '';
+	if(grInfo.dwinfo.dwlb.indexOf('资规')!=-1){
+		isStaffStr = '是'
+	}else{
+		isStaffStr = '否'
+	}
+	return isStaffStr;
+}
+
 //是否是开发企业
 const isKFQYFn = ()=>{
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
@@ -1445,6 +1457,7 @@ export default {
 	isSCDYFn,
 	isJDFn,
 	isYDFn,
+	isStaffFn,
 	isKFQYFn,
 	returnQLRLenFn,
 	addJDGRFn,

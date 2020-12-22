@@ -44,6 +44,14 @@ export default [ {
 			auth: true
 		}
 	}, {
+		path: '/applyzy_staff',
+		name: 'applyzy_staff',
+		component: ( ) => import( '@/pages/staff/applyzy_staff' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
 		path: '/applyzy_self_multiple',
 		name: 'applyzy_self_multiple',
 		component: ( ) => import( '@/pages/apply/applyzy_self_multiple' ),
@@ -197,6 +205,13 @@ export default [ {
 			auth: true
 		}
 	}, {
+		path: '/list_staff',
+		name: 'list_staff',
+		component: ( ) => import( '@/pages/staff/list_staff' ),
+		meta: {
+			auth: true
+		}
+	}, {
 		path: '/listYuShou',
 		name: 'listYuShou',
 		component: ( ) => import( '@/pages/list/listYuShou' ),
@@ -231,6 +246,14 @@ export default [ {
 		path: '/detail_clf',
 		name: 'detail_clf',
 		component: ( ) => import( '@/pages/detail/detail_clf' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/detail_staff',
+		name: 'detail_staff',
+		component: ( ) => import( '@/pages/staff/detail_staff' ),
 		meta: {
 			keepAlive: true,
 			auth: true
