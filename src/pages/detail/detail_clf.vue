@@ -10,8 +10,8 @@
 			:grow="false"
 			:prev-icon="undefined"
 			:next-icon="undefined"
-		   >
-			 
+		  >
+			<!-- 2020-12-22 最新排序 -->
 			<!-- 业务 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
@@ -26,22 +26,119 @@
 					</template>
 				</template>
 			</template>
-
+			
+			<!-- 已登房 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-for="(sort, index) in pageConfig.sort">
+					<template v-if="sort.module == 'yd_f'">
+						<v-tab :href="`#tab_yd_f_${index}`" :key="'index_yd_f' + index">
+							<span>{{configName.group_yd_f_name}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_yd_f_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_yd_f_${index}`" :key="'index_yd_f' + index">
+							<ydF2 notitle :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+			
+			<!-- 将登房 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-for="(sort, index) in pageConfig.sort">
+					<template v-if="sort.module == 'jd_f'">
+						<v-tab :href="`#tab_jd_f_${index}`" :key="'index_jd_f' + index">
+							<span>{{configName.group_jd_f_name}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_jd_f_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_jd_f_${index}`" :key="'index_jd_f' + index">
+							<jdF2 notitle :ref="`tab_jd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdF2>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+			
+			<!-- 已登权利 -->
+			<!-- 首次抵押时，不显示此分组；二次抵押时，显示分组名称为：老抵押权。存量房抵押登记申请表v20201128-1 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-for="(sort, index) in pageConfig.sort">
+					<template v-if="sort.module == 'yd_ql'&&(ywdy.hddy.hdczqllb!='抵押权'||(ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '否'))">
+						<v-tab :href="`#tab_yd_ql_${index}`" :key="'index_yd_ql' + index">
+							<span v-if="ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '否'">老抵押权</span>
+							<span v-else>{{configName.group_yd_ql_name}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_yd_ql_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_yd_ql_${index}`" :key="'index_yd_ql' + index">
+							<ydQl2 notitle :ref="`tab_yd_ql_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydQl2>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+			
+			<!-- 已登人 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-for="(sort, index) in pageConfig.sort">
+					<template v-if="sort.module == 'yd_gr'">
+						<v-tab :href="`#tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
+							<span>{{configName.group_yd_gr_name}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_yd_gr_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
+							<ydGr2 notitle :ref="`tab_yd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydGr2>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+			
 			<!-- 家庭详情 -->
-      <template v-if="pageConfig && pageConfig.sort.length > 0&&grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
-        <v-tab :href="`#tab_jtcy_0`">
-					<span>家庭成员</span>
-					<span class="bit-hidden">{{initTabFn(`tab_jtcy_0`)}}</span>
-				</v-tab>
-				<v-tab-item :value="`tab_jtcy_0`">
-					<homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`"></homedataxf>
-        </v-tab-item>
-      </template>
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
+					<v-tab :href="`#tab_jtcy_0`">
+						<span>家庭成员</span>
+						<span class="bit-hidden">{{initTabFn(`tab_jtcy_0`)}}</span>
+					</v-tab>
+					<v-tab-item :value="`tab_jtcy_0`">
+						<homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`"></homedataxf>
+					</v-tab-item>
+				</template>
+			</template>
+			
+			<!-- 将登人 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-for="(sort, index) in pageConfig.sort">
+					<template v-if="sort.module == 'jd_gr'&&modulesData.jd_gr.length>0">
+						<v-tab :href="`#tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
+							<span>{{configName.group_jd_gr_name}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_jd_gr_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
+							<jdGr2 notitle :ref="`tab_jd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdGr2>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+			
+			<!-- 将登权利 -->
+			<!-- 首次抵押时，显示分组名称为：抵押权；二次抵押时，显示分组名称为：新抵押权。 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-for="(sort, index) in pageConfig.sort">
+					<template v-if="sort.module == 'jd_ql'&&((ywdy.hddy.hdczqllb=='所有权'&&modulesData.jd_ql.syq.length>0)||(ywdy.hddy.hdczqllb=='抵押权'&&modulesData.jd_ql.dyq.length>0)||(ywdy.hddy.hdczqllb=='用益权'&&modulesData.jd_ql.yyq.length>0)||(ywdy.hddy.hdczqllb=='限制权'&&modulesData.jd_ql.xzq.length>0))">
+						<v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index">
+							<span v-if="ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '是'">抵押权</span>
+							<span v-else-if="ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '否'">新抵押权</span>
+							<span v-else>{{configName.group_jd_ql_name}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_jd_ql_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_jd_ql_${index}`" :key="'index_jd_ql' + index">
+							<jdQl2 notitle :ref="`tab_jd_ql_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdQl2>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
 			
 			<!-- 合同维护 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0 && +modulesData.hd.ywxlxh!=18297">
-				<template v-for="(ht, index) in htwh">
-					<template>
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="+modulesData.hd.ywxlxh!=18297">
+					<template v-for="(ht, index) in htwh">
 						<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
 							<span>{{(ht.mc + '').split('(')[0]}}</span>
 							<span class="bit-hidden">{{initTabFn(`tab_htwh_${index}`)}}</span>
@@ -62,9 +159,9 @@
 			</template>
 			
 			<!-- 合同预览 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0 && +modulesData.hd.ywxlxh!=18297">
-				<template v-for="(ht, index) in htyl">
-					<template>
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="+modulesData.hd.ywxlxh!=18297">
+					<template v-for="(ht, index) in htyl">
 						{{initTabFn(`tab_htyl_${index}`)}}
 						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
 							<span>{{(ht.mc + '').split('(')[0]}}</span>
@@ -80,6 +177,21 @@
 							<template v-else>
 								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
 							</template>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+			
+			<!-- 水电气 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+					<template>
+						<v-tab :href="`#tab_gh_0`">
+							<span>水电气</span>
+							<span class="bit-hidden">{{initTabFn(`tab_gh_0`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_gh_0`">
+							<gh notitle :ref="`tab_gh_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
 						</v-tab-item>
 					</template>
 				</template>
@@ -110,112 +222,6 @@
 						</v-tab>
 						<v-tab-item :value="`tab_ems_0`">
 							<ems notitle :ref="`tab_ems_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ems>
-						</v-tab-item>
-					</template>
-				</template>
-			</template>
-			
-			
-			<!-- 将登人 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'jd_gr'&&modulesData.jd_gr.length>0">
-						<v-tab :href="`#tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
-							<span>{{configName.group_jd_gr_name}}</span>
-							<span class="bit-hidden">{{initTabFn(`tab_jd_gr_${index}`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
-							<jdGr2 notitle :ref="`tab_jd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdGr2>
-						</v-tab-item>
-					</template>
-				</template>
-			</template>
-			
-			<!-- 将登权利 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'jd_ql'&&((ywdy.hddy.hdczqllb=='所有权'&&modulesData.jd_ql.syq.length>0)||(ywdy.hddy.hdczqllb=='抵押权'&&modulesData.jd_ql.dyq.length>0)||(ywdy.hddy.hdczqllb=='用益权'&&modulesData.jd_ql.yyq.length>0)||(ywdy.hddy.hdczqllb=='限制权'&&modulesData.jd_ql.xzq.length>0))">
-						<v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index">
-							<span>{{configName.group_jd_ql_name}}</span>
-							<span class="bit-hidden">{{initTabFn(`tab_jd_ql_${index}`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_jd_ql_${index}`" :key="'index_jd_ql' + index">
-							<jdQl2 notitle :ref="`tab_jd_ql_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdQl2>
-						</v-tab-item>
-					</template>
-				</template>
-			</template>
-			
-			<!-- 将登房 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'jd_f'">
-						<v-tab :href="`#tab_jd_f_${index}`" :key="'index_jd_f' + index">
-							<span>{{configName.group_jd_f_name}}</span>
-							<span class="bit-hidden">{{initTabFn(`tab_jd_f_${index}`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_jd_f_${index}`" :key="'index_jd_f' + index">
-							<jdF2 notitle :ref="`tab_jd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdF2>
-						</v-tab-item>
-					</template>
-				</template>
-			</template>
-			
-			<!-- 已登房 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'yd_f'">
-						<v-tab :href="`#tab_yd_f_${index}`" :key="'index_yd_f' + index">
-							<span>{{configName.group_yd_f_name}}</span>
-							<span class="bit-hidden">{{initTabFn(`tab_yd_f_${index}`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_yd_f_${index}`" :key="'index_yd_f' + index">
-							<ydF2 notitle :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
-						</v-tab-item>
-					</template>
-				</template>
-			</template>
-			
-			<!-- 已登人 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'yd_gr'">
-						<v-tab :href="`#tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
-							<span>{{configName.group_yd_gr_name}}</span>
-							<span class="bit-hidden">{{initTabFn(`tab_yd_gr_${index}`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
-							<ydGr2 notitle :ref="`tab_yd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydGr2>
-						</v-tab-item>
-					</template>
-				</template>
-			</template>
-			
-			<!-- 已登权利 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'yd_ql'&&(ywdy.hddy.hdczqllb!='抵押权'||(ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '否'))">
-						<v-tab :href="`#tab_yd_ql_${index}`" :key="'index_yd_ql' + index">
-							<span>{{configName.group_yd_ql_name}}</span>
-							<span class="bit-hidden">{{initTabFn(`tab_yd_ql_${index}`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_yd_ql_${index}`" :key="'index_yd_ql' + index">
-							<ydQl2 notitle :ref="`tab_yd_ql_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydQl2>
-						</v-tab-item>
-					</template>
-				</template>
-			</template>
-			
-			<!-- 水电气 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
-					<template>
-						<v-tab :href="`#tab_gh_0`">
-							<span>水电气</span>
-							<span class="bit-hidden">{{initTabFn(`tab_gh_0`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_gh_0`">
-							<gh notitle :ref="`tab_gh_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
 						</v-tab-item>
 					</template>
 				</template>
@@ -276,7 +282,7 @@ export default {
 		if (this.$route.query.ywbh && this.$route.query.ywxh) {
 			this.ywxh = this.$route.query.ywxh;
 			this.ywbh = this.$route.query.ywbh;
-			await this.init();
+			this.init();
 		}else{
 			await this.$confirm('参数错误!', [
 				{

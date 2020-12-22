@@ -245,6 +245,7 @@ export default {
 		},
 		//搜索
 		async searchFn(){
+			await document.activeElement.blur();
 			//个人  输入了开发企业全称就得输入不动产单元号 
 			// 个人 拆迁安置 必须输入 开发企业+不动产单元号
 			if(this.versionType.indexOf('马鞍山')==-1){
