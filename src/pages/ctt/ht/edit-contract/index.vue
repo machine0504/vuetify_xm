@@ -139,6 +139,9 @@ import {
     INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
     INPUT_TYPE_USE_YW_INFO,
     INPUT_CLICK_HANDLER_NAME,
+    PICTURE_CLICK_HANDLER_NAME,
+    PICTURE_CHANGE_HANDLER_NAME,
+    PICTURE_DELETE_HANDLER_NAME,
     WD_KEY_MC_CONTENT,
     WD_KEY_LB_CONTENT,
     WD_KEY_LB_INPUT,
@@ -586,7 +589,99 @@ export default {
                 }
             }
         },
+        insertHtPictureIntoParagraph() {
+            if (!this.isEditable) {
+                return
+            }
+            if (!this.tmpSelection) {
+                this.$message.warning('请点击插入位置出现光标后，再点击此按钮')
+                return
+            }
 
+            ++this.inputId
+            let inputId = this.inputId
+            let inputIdPrefix = this.inputIdPrefix
+            let fileIdPrefix = inputIdPrefix + inputId+"_file"
+            let spanIdPrefix = inputIdPrefix + inputId+"_span"
+            let imagesIdPrefix = inputIdPrefix + inputId+"_images"
+            //根据默认输入框配置，获取输入框的 颜色 显示内容
+            let color = 'color-picsc'
+            let inputText = `<span class="picture_sc" id='${spanIdPrefix}' onclick="${PICTURE_CLICK_HANDLER_NAME}('${inputIdPrefix + inputId}')">上传图片</span><input type="file" id='${fileIdPrefix}' style="display: none;"  accept="image/*"  onchange="${PICTURE_CHANGE_HANDLER_NAME}('${inputIdPrefix + inputId}')" /> <div class="img-area" id='${imagesIdPrefix}'></div>`
+            let targetHtml = `<u class="page-input ${color}" id='${inputIdPrefix + inputId}'  contenteditable="false" >${inputText}</u>`
+            //let targetHtml = ` <div class="img-area"><input type="file" id="id-face" name="face"  accept="image/*" /> <div id="face-empty-result"> <img style="width:4rem" src="https://github.com/wangheng3751/my-resources/blob/master/images/camera.png?raw=true" alt=""> <p>身份证正面照</p> </div> <img style="width: 100%" id="face-result"/> </div>`
+
+            let range = this.tmpSelection.getRangeAt(0);
+            // 删除选中文本
+            range.deleteContents();
+            // document.execCommand('insertHtml',false,targetHtml)
+            let span = document.createElement('span')
+            span.innerHTML = targetHtml
+            range.insertNode(span.childNodes[0])
+            window.getSelection().empty()
+        },
+        /**
+         * 选中图片时的处理
+         * @param {*} fileObj input file元素
+         * @param {*} el //选中后用于显示图片的元素ID
+         * @param {*} btnel //未选中图片时显示的按钮区域ID
+         */
+        onFileChangeEventHandler(event){
+            console.log('onFileChangeEventHandler')
+            if (!this.isEditable) {
+                return
+            }
+            let inputId = event
+            if (event instanceof Event) {
+                inputId = event.target['id']
+            }
+            let windowURL = window.URL || window.webkitURL
+            let dataURL
+            let fileId=inputId+"_file"
+            let fileObj=document.getElementById(fileId)
+            if (fileObj && fileObj.files && fileObj.files[0]) {
+                console.log('fileObj',fileObj.files)
+                dataURL = windowURL.createObjectURL(fileObj.files[0])
+
+                // 生成一个文件读取的对象
+                const reader = new FileReader();
+                reader.onload = ( (ev) => {
+                    // base64码
+                    let imgbase64 =ev.target.result;//或e.target都是一样的
+
+                    let strLength = imgbase64.length;
+                    let fileLength = parseInt(strLength - (strLength / 8) * 2);
+                    // 由字节转换为KB
+                    let size  = (fileLength/ 1024/1024).toFixed(2);
+                    console.log('imgsize',size)
+                    if(size>2){
+                        this.$message.warning('图片不能超过2M')
+                        return
+                    }
+                    let idx = new Date().getTime();
+                    let imgIdPrefix = inputId+"_img_"+idx
+                    let imgDeleteIdPrefix = inputId+"_imgdelete_"+idx
+                    let imgHtml=`<div id='${imgDeleteIdPrefix}'><span  onclick="${PICTURE_DELETE_HANDLER_NAME}('${imgDeleteIdPrefix}')" class="fj-img-delete">删除</span><br>
+                               <img id='${imgIdPrefix}' class="fj-img" src="${imgbase64}"  /><br><br></div>`
+                    let imagesId=inputId+"_images"
+                    let imagesDom = document.getElementById(imagesId)
+                    imagesDom.innerHTML = imagesDom.innerHTML+imgHtml
+                })
+                //发起异步读取文件请求，读取结果为data:url的字符串形式，
+                reader.readAsDataURL(fileObj.files[0]);
+            }
+        },
+        fileDeleteEventHandler(event){
+            console.log('onFileChangeEventHandler')
+            if (!this.isEditable) {
+                return
+            }
+            let imgDeleteIdPrefix = event
+            if (event instanceof Event) {
+                imgDeleteIdPrefix = event.target['id']
+            }
+            let imgDelete=document.getElementById(imgDeleteIdPrefix)
+            imgDelete.remove()
+        },
 
         /**
          *  初始化合同内容中的数据数据（合同第一次填写时使用）
@@ -1102,7 +1197,9 @@ export default {
         window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
         window[CHECKBOX_CLICK_HANDLER_NAME] = this.checkboxClickEventHandler
         window[SWITCH_CLICK_HANDLER_NAME] = this.switchClickEventHandler
-
+        window[PICTURE_CLICK_HANDLER_NAME] = this.pictureClickEventHandler
+        window[PICTURE_CHANGE_HANDLER_NAME] = this.onFileChangeEventHandler
+        window[PICTURE_DELETE_HANDLER_NAME] = this.fileDeleteEventHandler
     },
 }
 </script>
@@ -1253,6 +1350,23 @@ export default {
         }
         u {
             word-break: break-word;
+        }
+        .fj-img{
+            display: inline;
+            width: 100%;
+            vertical-align: top;
+        }
+        .fj-img-delete{
+            margin: 0;
+            padding: 0;
+            padding-left: calc(100% - 40px);
+            font-size: 16px;
+            font-family: SimSun;
+            line-height: 1.5;
+            color: red;
+        }
+        .color-picsc{
+            color: #2ce6a2;
         }
     }
 }

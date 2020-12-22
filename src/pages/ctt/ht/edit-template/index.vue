@@ -1625,10 +1625,6 @@ export default {
             color: blue;
         }
 
-        .color-picsc{
-            color: #2ce6a2;
-        }
-
         .underline {
             text-decoration: underline;
         }
@@ -1658,10 +1654,14 @@ export default {
         .fj-img-delete{
             margin: 0;
             padding: 0;
+            padding-left: calc(100% - 40px);
             font-size: 16px;
             font-family: SimSun;
             line-height: 1.5;
             color: red;
+        }
+        .color-picsc{
+            color: #2ce6a2;
         }
     }
 }
