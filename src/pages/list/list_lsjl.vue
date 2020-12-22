@@ -168,6 +168,7 @@ export default {
 		},
 		//搜索
 		async searchFn(){
+			await document.activeElement.blur();
 			await this.$loading.show()
 			this.pageData.currPageNo = 1;
 			await this.getListDataFn()
@@ -244,7 +245,8 @@ export default {
 			]);
 		},
 		//流程进度
-		goProcessFn(item) {
+		async goProcessFn(item) {
+			await this.$loading.show();
 			if (item.xtmc == '一体化') {
 				this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			} else {
@@ -253,11 +255,12 @@ export default {
 		},
 		//详情
 		async goDetailFn(item) {
+			await this.$loading.show();
 			if (item.llywmc.indexOf('预售许可') != -1) {
 				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			} else if (item.llywmc.indexOf('现售许可') != -1) {
 				this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-			} else if (window.baseConfig.versionType.indexOf('铜陵') != -1 && this.grInfo.dqdwlb.indexOf('资规') != -1) {
+			} else if (this.versionType.indexOf('铜陵') != -1 && this.grInfo.dqdwlb.indexOf('资规') != -1) {
 				this.$bit.router.push('/detail_tlxx', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			} else {
 				if(item.llywmc.indexOf('现房')!=-1){

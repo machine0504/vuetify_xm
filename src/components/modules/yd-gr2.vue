@@ -5,7 +5,7 @@
 			<div class="bit-title" v-if="!notitle">
 				<bit-title :title="title">
 					<template slot="btn">
-						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template>
 				</bit-title>
 			</div>
@@ -15,8 +15,8 @@
 			<template v-if="data.yd_gr.length > 0">
 				<div class="modules-content" v-for="(gr, index) in data.yd_gr" :key="'index_yd_gr' + index">
 					<v-card outlined v-if="gr.qllb == ywdy.hddy.hdczqllb">
-						<div class="del-btn-div"  v-if="!notitle">
-							<v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+						<div class="del-btn-div"  v-if="!notitle&&gr.grlb.indexOf('代理')!=-1">
+							<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 						</div>
 						<v-card-text class="pa-1 pb-3 pt-1">
 							<span class="tip-span" v-if="versionType.indexOf('盐城')==-1&&ywdy.hddy.hdczqllb=='所有权'">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
@@ -107,24 +107,27 @@
 											:items="dllbOpts" 
 											itemValue="dicKey" 
 											itemText="dicValue"
+											:rules="formRules.NOEmpty"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											disabled 
+											:disabled="!canEdit()&&+gr.sfyx!=1"
 											required 
 											auto-grow 
 											label="代理人全称" 
 											v-model="gr.grqch"
+											:rules="formRules.NOEmpty"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											disabled 
+											:disabled="!canEdit()&&+gr.sfyx!=1"
 											required 
 											auto-grow 
 											label="电话号码" 
 											v-model="gr.lxdh"
+											:rules="formRules.NOEmpty"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -141,6 +144,7 @@
 					</v-card>
 				</div>
 			</template>
+			
 		</v-form>
 	</div>
 </template>
@@ -222,8 +226,38 @@ export default {
 				await this.$loading.hide();
 			});
 		},
+		//已登 只能添加代理人
+		addGrFn(){
+			this.data.yd_gr.push({
+				qllb: this.ywdy.hddy.hdczqllb,
+				grlb: this.dllbOpts[0].dicKey,
+				grqch: '',
+				zjlb: '',
+				zjhm: '',
+				lxdh: '',
+				hj: '',
+				wxno: '',
+				dz: '',
+				mz: '',
+				gj: '',
+				sshy: '',
+				fzjg: '',
+				sfyx: '1'
+			})
+		},
+		//已登 只能删除代理人
+		async delGrFn(gr){
+			await this.$loading.show();
+			gr.sfyx = '0';
+			this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+			await this.$loading.hide();
+		},
 		canEdit(){
-			return this.$bit.canEditYDFn(this.data,this.confirm);
+			if(this.isStaff=='是'&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQR(this.data,this.ywdy.hddy)=='是'){
+				return true;
+			}else{
+				return this.$bit.canEditYDFn(this.data,this.confirm);
+			}
 		}
 	}
 };
