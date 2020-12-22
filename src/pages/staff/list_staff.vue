@@ -174,7 +174,7 @@ export default {
 				this.ywxh = this.$route.query.ywxh;
 				this.headerFn();
 				//资规发起 不初始赋值
-				this.searchData.zjhm = '320902196408060028';
+				//this.searchData.zjhm = '320902196408060028';
 				console.log('初始化...')
 				this.pageData.currPageNo = 1;
 				this.listData = [];

@@ -1420,7 +1420,9 @@ export default {
       ).initeTypeArray;
     },
     mylist() {
-      if(JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
+			if(window.baseConfig.versionType.indexOf('盐城')!=-1&&JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
+				this.$router.push("list_lsjl");
+			}else if(JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
         this.$router.push("list_tlxx");
       }else{
         this.$router.push("list_lsjl");

@@ -688,20 +688,25 @@ const returnQLRLenFn = (modulesData,hddy)=>{
 }
 
 //自动添加登录人为将登人 非家庭单位为代理人
-const addJDGRFn = (modulesData,hddy)=>{
-	let grInfo = JSON.parse(storage.getItem('_userinfo'));
+const addJDGRFn = (modulesData,hddy,grData)=>{
+	let grInfo;
+	if(grData ==void 0){
+		grInfo = JSON.parse(storage.getItem('_userinfo'));
+	}else{
+		grInfo = grData;
+	}
 	//判断登录人是否是将登
 	let isJD = isJDFn(modulesData,hddy);
 	console.log(isJD)
-	if(isJD=='否'){
+	if(isJD=='否'&&JSON.stringify(grInfo)!='{}'){
 		if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 			//个人
-			modulesData.jd_gr.unshift({
+			modulesData.jd_gr.push({
 				qllb: hddy.hdczqllb,
 				grlb: retrunGRLBFn(hddy).jd,
-				grqch: grInfo.grqch,
-				zjlb: grInfo.zjlb,
-				zjhm: grInfo.zjhm,
+				grqch: grInfo.grqch?grInfo.grqch:'',
+				zjlb: grInfo.zjlb?grInfo.zjlb:'',
+				zjhm: grInfo.zjhm?grInfo.zjhm:'',
 				lxdh: grInfo.lxdh?grInfo.lxdh:'',
 				hj: grInfo.hj?grInfo.hj:'',
 				wxno: grInfo.wxno?grInfo.wxno:'',
@@ -714,12 +719,12 @@ const addJDGRFn = (modulesData,hddy)=>{
 			});
 		}else{
 			//单位
-			modulesData.jd_gr.unshift({
+			modulesData.jd_gr.push({
 				qllb: hddy.hdczqllb,
 				grlb: retrunGRLBFn(hddy).jd,
-				grqch: grInfo.dwinfo.dwqch,
-				zjlb: grInfo.dwinfo.zjlb,
-				zjhm: grInfo.dwinfo.zjhm,
+				grqch: grInfo.dwinfo.dwqch?grInfo.dwinfo.dwqch:'',
+				zjlb: grInfo.dwinfo.zjlb?grInfo.dwinfo.zjlb:'',
+				zjhm: grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:'',
 				lxdh: grInfo.dwinfo.lxdh?grInfo.dwinfo.lxdh:'',
 				wxno: grInfo.dwinfo.wxno?grInfo.dwinfo.wxno:'',
 				dz: grInfo.dwinfo.dz?grInfo.dwinfo.dz:'',
@@ -728,12 +733,12 @@ const addJDGRFn = (modulesData,hddy)=>{
 				sfyx: '1'
 			});
 			//单位 代理人
-			modulesData.jd_gr.unshift({
+			modulesData.jd_gr.push({
 				qllb: hddy.hdczqllb,
 				grlb: retrunGRLBFn(hddy).jd+'受托代理',
-				grqch: grInfo.grqch,
-				zjlb: grInfo.zjlb,
-				zjhm: grInfo.zjhm,
+				grqch: grInfo.grqch?grInfo.grqch:'',
+				zjlb: grInfo.zjlb?grInfo.zjlb:'',
+				zjhm: grInfo.zjhm?grInfo.zjhm:'',
 				lxdh: grInfo.lxdh?grInfo.lxdh:'',
 				hj: grInfo.hj?grInfo.hj:'',
 				wxno: grInfo.wxno?grInfo.wxno:'',
@@ -745,6 +750,23 @@ const addJDGRFn = (modulesData,hddy)=>{
 				sfyx: '1'
 			})
 		}
+	}else if(JSON.stringify(grInfo)=='{}'){
+		modulesData.jd_gr.push({
+			qllb: hddy.hdczqllb,
+			grlb: retrunGRLBFn(hddy).jd,
+			grqch: '',
+			zjlb: '',
+			zjhm: '',
+			lxdh: '',
+			hj: '',
+			wxno: '',
+			dz: '',
+			mz: '',
+			gj: '',
+			sshy: '',
+			fzjg:'',
+			sfyx: '1'
+		});
 	}
 	return modulesData;
 }
@@ -769,7 +791,11 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			}
 		}
 	}else{
-		defaultGRObj = {}
+		defaultGRObj = {
+			grqch:'',
+			zjlb:'',
+			zjhm:''
+		}
 	}
 	if(hddy.hdczqllb=='所有权'){
 		defaultQLObj= {
@@ -777,72 +803,50 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			djdydm: modulesData.yd_ql.syq[0].djdydm?modulesData.yd_ql.syq[0].djdydm:'',
 			hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm?modulesData.yd_ql.dyq[0].hdjdydm:'',
 			cjjg: modulesData.yd_ql.syq[0].cjjg?modulesData.yd_ql.syq[0].cjjg:'',
-			// htsxrq: modulesData.yd_ql.syq[0].htsxrq?modulesData.yd_ql.syq[0].htsxrq:'',
-			// htzzrq: modulesData.yd_ql.syq[0].htzzrq?modulesData.yd_ql.syq[0].htzzrq:'',
 			qlqsrq: modulesData.yd_ql.syq[0].qlqsrq?modulesData.yd_ql.syq[0].qlqsrq:'',
 			qljsrq: modulesData.yd_ql.syq[0].qljsrq?modulesData.yd_ql.syq[0].qljsrq:'',
-			// djywzmzshm: modulesData.yd_ql.syq[0].djywzmzshm?modulesData.yd_ql.syq[0].djywzmzshm:'',
-			// jyywzmzshm: modulesData.yd_ql.dyq[0].jyywzmzshm?modulesData.yd_ql.dyq[0].jyywzmzshm:'',
 			qllx: modulesData.yd_ql.syq[0].qllx?modulesData.yd_ql.syq[0].qllx:'',
 			pgjg: modulesData.yd_ql.syq[0].pgjg?modulesData.yd_ql.syq[0].pgjg:'',
 			qlxz: modulesData.yd_ql.syq[0].qlxz?modulesData.yd_ql.syq[0].qlxz:'',
 			sfyx:'1'
 		}
-		modulesData.jd_ql.syq.unshift({...defaultQLObj,...defaultGRObj,...data});
+		modulesData.jd_ql.syq.push({...defaultQLObj,...defaultGRObj,...data});
 	}else if(hddy.hdczqllb=='抵押权'){
 		defaultQLObj= {
 			fwdm: modulesData.yd_ql.dyq[0].fwdm?modulesData.yd_ql.dyq[0].fwdm:'',
 			djdydm: modulesData.yd_ql.dyq[0].djdydm?modulesData.yd_ql.dyq[0].djdydm:'',
 			hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm?modulesData.yd_ql.dyq[0].hdjdydm:'',
 			cjjg: modulesData.yd_ql.dyq[0].cjjg?modulesData.yd_ql.dyq[0].cjjg:'',
-			// htsxrq: modulesData.yd_ql.dyq[0].htsxrq?modulesData.yd_ql.dyq[0].htsxrq:'',
-			// htzzrq: modulesData.yd_ql.dyq[0].htzzrq?modulesData.yd_ql.dyq[0].htzzrq:'',
-			// qlqsrq: modulesData.yd_ql.dyq[0].qlqsrq?modulesData.yd_ql.dyq[0].qlqsrq:'',
-			// qljsrq: modulesData.yd_ql.dyq[0].qljsrq?modulesData.yd_ql.dyq[0].qljsrq:'',
-			// djywzmzshm: modulesData.yd_ql.dyq[0].djywzmzshm?modulesData.yd_ql.dyq[0].djywzmzshm:'',
-			// jyywzmzshm: modulesData.yd_ql.dyq[0].jyywzmzshm?modulesData.yd_ql.dyq[0].jyywzmzshm:'',
 			qllx: modulesData.yd_ql.dyq[0].qllx?modulesData.yd_ql.dyq[0].qllx:'',
 			pgjg: modulesData.yd_ql.dyq[0].pgjg?modulesData.yd_ql.dyq[0].pgjg:'',
 			qlxz: modulesData.yd_ql.dyq[0].qlxz?modulesData.yd_ql.dyq[0].qlxz:'',
 			sfyx:'1'
 		}
-		modulesData.jd_ql.dyq.unshift({...defaultQLObj,...defaultGRObj,...data});
+		modulesData.jd_ql.dyq.push({...defaultQLObj,...defaultGRObj,...data});
 	}else if(hddy.hdczqllb=='用益权'){
 		defaultQLObj= {
 			fwdm: modulesData.yd_ql.yyq[0].fwdm?modulesData.yd_ql.yyq[0].fwdm:'',
 			djdydm: modulesData.yd_ql.yyq[0].djdydm?modulesData.yd_ql.yyq[0].djdydm:'',
 			hdjdydm: modulesData.yd_ql.yyq[0].hdjdydm?modulesData.yd_ql.yyq[0].hdjdydm:'',
 			cjjg: modulesData.yd_ql.yyq[0].cjjg?modulesData.yd_ql.yyq[0].cjjg:'',
-			// htsxrq: modulesData.yd_ql.yyq[0].htsxrq?modulesData.yd_ql.yyq[0].htsxrq:'',
-			// htzzrq: modulesData.yd_ql.yyq[0].htzzrq?modulesData.yd_ql.yyq[0].htzzrq:'',
-			// qlqsrq: modulesData.yd_ql.yyq[0].qlqsrq?modulesData.yd_ql.yyq[0].qlqsrq:'',
-			// qljsrq: modulesData.yd_ql.yyq[0].qljsrq?modulesData.yd_ql.yyq[0].qljsrq:'',
-			// djywzmzshm: modulesData.yd_ql.yyq[0].djywzmzshm?modulesData.yd_ql.yyq[0].djywzmzshm:'',
-			// jyywzmzshm: modulesData.yd_ql.yyq[0].jyywzmzshm?modulesData.yd_ql.yyq[0].jyywzmzshm:'',
 			qllx: modulesData.yd_ql.yyq[0].qllx?modulesData.yd_ql.yyq[0].qllx:'',
 			pgjg: modulesData.yd_ql.yyq[0].pgjg?modulesData.yd_ql.yyq[0].pgjg:'',
 			qlxz: modulesData.yd_ql.yyq[0].qlxz?modulesData.yd_ql.yyq[0].qlxz:'',
 			sfyx:'1'
 		}
-		modulesData.jd_ql.yyq.unshift({...defaultQLObj,...defaultGRObj,...data});
+		modulesData.jd_ql.yyq.push({...defaultQLObj,...defaultGRObj,...data});
 	}else if(hddy.hdczqllb=='限制权'){
 		defaultQLObj= {
 			fwdm: modulesData.yd_ql.xzq[0].fwdm?modulesData.yd_ql.xzq[0].fwdm:'',
 			djdydm: modulesData.yd_ql.xzq[0].djdydm?modulesData.yd_ql.xzq[0].djdydm:'',
 			hdjdydm: modulesData.yd_ql.xzq[0].hdjdydm?modulesData.yd_ql.xzq[0].hdjdydm:'',
 			cjjg: modulesData.yd_ql.xzq[0].cjjg?modulesData.yd_ql.xzq[0].cjjg:'',
-			// htsxrq: modulesData.yd_ql.xzq[0].htsxrq?modulesData.yd_ql.xzq[0].htsxrq:'',
-			// htzzrq: modulesData.yd_ql.xzq[0].htzzrq?modulesData.yd_ql.xzq[0].htzzrq:'',
-			// qlqsrq: modulesData.yd_ql.xzq[0].qlqsrq?modulesData.yd_ql.xzq[0].qlqsrq:'',
-			// qljsrq: modulesData.yd_ql.xzq[0].qljsrq?modulesData.yd_ql.xzq[0].qljsrq:'',
-			// djywzmzshm: modulesData.yd_ql.xzq[0].djywzmzshm?modulesData.yd_ql.xzq[0].djywzmzshm:'',
-			// jyywzmzshm: modulesData.yd_ql.xzq[0].jyywzmzshm?modulesData.yd_ql.xzq[0].jyywzmzshm:'',
 			qllx: modulesData.yd_ql.xzq[0].qllx?modulesData.yd_ql.xzq[0].qllx:'',
 			pgjg: modulesData.yd_ql.xzq[0].pgjg?modulesData.yd_ql.xzq[0].pgjg:'',
 			qlxz: modulesData.yd_ql.xzq[0].qlxz?modulesData.yd_ql.xzq[0].qlxz:'',
 			sfyx:'1'
 		}
-		modulesData.jd_ql.xzq.unshift({...defaultQLObj,...defaultGRObj,...data});
+		modulesData.jd_ql.xzq.push({...defaultQLObj,...defaultGRObj,...data});
 	}
 	return modulesData;
 }
@@ -1166,12 +1170,17 @@ const bitKycFn = async (hddy)=>{
 }
 
 //签名确认
-const signature = async (ywbh)=>{
+const signature = async (ywbh,grData)=>{
 	await document.activeElement.blur();
 	return new Promise((resolve,reject)=>{
 		Vue.prototype.$signature().then(base64 => {
 			Vue.prototype.$loading.show();
-			let grInfo = JSON.parse(storage.getItem('_userinfo'));
+			let grInfo;
+			if(grData==void 0){
+				grInfo = JSON.parse(storage.getItem('_userinfo'));
+			}else{
+				grInfo = grData
+			} 
 			Vue.prototype.$http.post('/file/upload',{
 						zjxh: 15,
 						ywbh: ywbh,
