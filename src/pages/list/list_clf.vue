@@ -237,6 +237,7 @@ export default {
 		},
 		//搜索
 		async searchFn(){
+			await document.activeElement.blur();
 			await this.$loading.show()
 			this.pageData.currPageNo = 1;
 			await this.getListDataFn()

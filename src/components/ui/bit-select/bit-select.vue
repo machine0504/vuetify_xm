@@ -117,12 +117,11 @@ export default {
 				this.selectVal = this.value+'';
 				this.$emit('input',this.selectVal);
 				this.$emit('change',this.selectVal);
-				console.log(1,this.selectVal)
 			}else if(this.items.length>0&&!this.noDefault){
 				this.selectVal = this.items[0][this.itemValue]+'';
 				this.$emit('input',this.selectVal);
 				this.$emit('change',this.selectVal);
-				console.log(2,this.selectVal)
+				console.log(this.selectVal)
 			}else{
 				this.selectVal = '';
 			}
@@ -136,6 +135,11 @@ export default {
 		value(nVal,oVal){
 			if(nVal!=''&&nVal){
 				this.selectVal = nVal+'';
+				this.$emit('input',this.selectVal);
+				this.$emit('change',this.selectVal);
+			}else{
+				this.$emit('input',this.selectVal);
+				this.$emit('change',this.selectVal);
 			}
 		},
 		items(nVal,oVal){
@@ -161,7 +165,6 @@ export default {
 	methods: {
 		//changeFn
 		changeFn(e){
-			console.log(8884456,e)
 			this.selectVal= e;
 			this.$emit('input',this.selectVal);
 			this.$emit('change',this.selectVal);

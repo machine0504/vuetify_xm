@@ -19,6 +19,7 @@
 							<v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 						</div>
 						<v-card-text class="pa-1 pb-3 pt-1">
+							<span class="tip-span" v-if="versionType.indexOf('盐城')==-1&&ywdy.hddy.hdczqllb=='所有权'">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
 							<v-row class="pa-0 ma-0">
 								<!-- 权利人 -->
 								<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
@@ -97,12 +98,12 @@
 											itemText="dicValue"
 										></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('连云港')!=-1&&ywdy.hddy.hdczqllb=='所有权'">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('盐城')==-1&&ywdy.hddy.hdczqllb=='所有权'">
 										<bit-radio
 											:disabled="!canEdit()&&+gr.sfyx!=1"
 											:required="canEdit()||+gr.sfyx==1"
 											auto-grow 
-											label="住房套次" 
+											label="房屋套次" 
 											v-model="gr.jtzfts" 
 											:items="[{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套'},{dicKey:'3',dicValue:'三套及以上'}]" 
 											itemValue="dicKey" 
@@ -252,6 +253,14 @@ export default {
 		margin-top: 4px;
 		margin-bottom: 8px;
 		position: relative;
+	}
+	.tip-span{
+		padding: 0 8px;
+		font-size: 16px;
+		display: inline-block;
+		text-indent: 10px;
+		color: #F0AD4E;
+		line-height: 18px;
 	}
 	.add-btn {
 		min-width: initial !important;

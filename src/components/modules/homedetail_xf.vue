@@ -3,7 +3,8 @@
     <template>
       <div class="modules-content">
         <v-card outlined>
-          <v-card-actions>
+          <span class="headline" style="color: orange;display:block;padding:12px 12px 0px 12px;font-size:18px !important;text-indent:18px;line-height:26px">根据税务部门要求，需如实填写您的配偶及未满18周岁子女信息，否则将承担相应法律责任</span>
+          <v-card-actions style="padding-top:0px !important;padding-bottom:0px !important;">
             <v-spacer></v-spacer>
             <v-btn
               class="mx-2"
@@ -61,9 +62,7 @@
     </template>
     <v-dialog v-model="dialog" max-width="90%" min-height="65%" persistent>
       <v-card>
-        <v-card-title>
-          <span class="headline" style="color: orange">根据实际情况填写</span>
-        </v-card-title>
+        <v-card-title></v-card-title>
         <v-container>
           <v-row>
             <v-col cols="12" sm="6" md="4">
@@ -108,6 +107,9 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+    <div @touchmove.prevent class="bit-mask">
+		<v-overlay :value="active" class="bit-loading" style="z-index: 9999;" fixed><v-progress-circular indeterminate size="50"></v-progress-circular></v-overlay>
+	</div>
   </div>
 </template>
 <script>
@@ -121,7 +123,9 @@ export default {
       isadd: true,
       addwcn: false,
       addpo: false,
-      showpo:false
+      showpo:false,
+      versionType: window.baseConfig.versionType,
+      active:true
     };
   },
   props: {
@@ -137,7 +141,8 @@ export default {
     await this.$http.post('/family/getSpouseAndChildren',{
       zjhm:this.grInfo.zjhm,
       grqch:this.grInfo.grqch
-    }).then(res=>{
+    }).then(async res=>{
+      this.active=false
       if(res.spouse){
         this.showpo=false
       }
@@ -245,6 +250,9 @@ export default {
   margin: 8px auto;
   position: relative;
 }
+.bit-mask{
+		position: relative;
+	}
 </style>
 
 

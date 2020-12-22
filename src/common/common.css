@@ -490,7 +490,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	height: 60px;
 }
 
-/* bit-tabs */
+/* bit-tabs  vertical*/
 .bit-tabs.v-tabs{
 	box-sizing: border-box;
 	height: 100%;
@@ -502,6 +502,11 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	color: #666 !important;
 	padding: 2px 0;
 	border-bottom: 3px solid rgba(0, 0, 0, 0.12);
+}
+.bit-tabs.vertical.v-tabs .v-tabs-bar{
+	height: 100%;
+	border-bottom:none;
+	padding-top: 8px;
 }
 .bit-tabs.v-tabs .v-slide-group__prev,.bit-tabs.v-tabs .v-slide-group__next{
 	display: none !important;
@@ -529,6 +534,9 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	height: 3px !important;
 	bottom: 0;
 }
+.bit-tabs.vertical.v-tabs .v-tabs-bar .v-tabs-slider-wrapper{
+	height: 48px !important;
+}
 .bit-tabs.v-tabs .v-tabs-bar .v-tabs-slider-wrapper .v-tabs-slider{
 	background: #f6844a !important;
 	background-color: #f6844a !important;
@@ -539,6 +547,10 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	height: calc(100% - 44px);
 	position: relative;
 	overflow: hidden;
+}
+.bit-tabs.vertical.v-tabs .v-tabs-items{
+	height: 100%;
+	border-left: 2px solid rgba(0, 0, 0, 0.03)
 }
 .bit-tabs.v-tabs .v-tabs-items .v-window__container{
 	width: 100%;
