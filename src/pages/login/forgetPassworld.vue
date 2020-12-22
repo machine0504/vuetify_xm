@@ -2,7 +2,7 @@
   <v-container id="wrap" fluid>
     <v-container id="content">
       <v-row class="applogo1" justify="center">
-        <v-img src="@/assets/applogo1.gif"></v-img>
+        <v-img v-if="!isBaoJi" src="@/assets/applogo1.gif"></v-img>
       </v-row>
       <v-form ref="form" lazy-validation v-model="valid">
         <v-row>
@@ -103,6 +103,7 @@ import {
 export default {
   data() {
     return {
+      isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
       dialog: false,
       msg: "",
       text: "向右滑",
