@@ -160,7 +160,7 @@
                              @click="insertHtInputIntoParagraph"
                              :disabled="!isEditable">
                 </toolbar-btn>
-                <toolbar-btn icon="mdi-file-picture"
+                <toolbar-btn icon="mdi-image"
                              tip="图片"
                              @click="insertHtPictureIntoParagraph"
                              :disabled="!isEditable">
@@ -480,6 +480,7 @@ export default {
             checkboxPrefix: 'ht-checkbox-',
             switchId: 0,
             switchPrefix: 'ht-switch-',
+            pictureIdPrefix: 'ht-picture-',
             //存储个输入框的配置信息
             inputCfgInfo: {},
             checkboxCfgInfo: {},
@@ -909,15 +910,14 @@ export default {
 
             ++this.inputId
             let inputId = this.inputId
-            let inputIdPrefix = this.inputIdPrefix
+            let inputIdPrefix = this.pictureIdPrefix
             let fileIdPrefix = inputIdPrefix + inputId+"_file"
             let spanIdPrefix = inputIdPrefix + inputId+"_span"
             let imagesIdPrefix = inputIdPrefix + inputId+"_images"
             //根据默认输入框配置，获取输入框的 颜色 显示内容
             let color = 'color-picsc'
-            let inputText = `<span class="picture_sc" id='${spanIdPrefix}' onclick="${PICTURE_CLICK_HANDLER_NAME}('${inputIdPrefix + inputId}')">上传图片</span><input type="file" id='${fileIdPrefix}' style="display: none;"  accept="image/*"  onchange="${PICTURE_CHANGE_HANDLER_NAME}('${inputIdPrefix + inputId}')" /> <div class="img-area" id='${imagesIdPrefix}'></div>`
+            let inputText = `<span class="picture_sc" id='${spanIdPrefix}' onclick="${PICTURE_CLICK_HANDLER_NAME}('${inputIdPrefix + inputId}')">上传图片</span><input type="file" id='${fileIdPrefix}' style="display: none;"  accept="image/*"  onchange="${PICTURE_CHANGE_HANDLER_NAME}('${inputIdPrefix + inputId}')" /> <div  id='${imagesIdPrefix}'></div>`
             let targetHtml = `<u class="page-input ${color}" id='${inputIdPrefix + inputId}'  contenteditable="false" >${inputText}</u>`
-            //let targetHtml = ` <div class="img-area"><input type="file" id="id-face" name="face"  accept="image/*" /> <div id="face-empty-result"> <img style="width:4rem" src="https://github.com/wangheng3751/my-resources/blob/master/images/camera.png?raw=true" alt=""> <p>身份证正面照</p> </div> <img style="width: 100%" id="face-result"/> </div>`
 
             let range = this.tmpSelection.getRangeAt(0);
             // 删除选中文本
@@ -969,7 +969,7 @@ export default {
                     let idx = new Date().getTime();
                     let imgIdPrefix = inputId+"_img_"+idx
                     let imgDeleteIdPrefix = inputId+"_imgdelete_"+idx
-                    let imgHtml=`<div id='${imgDeleteIdPrefix}'><span  onclick="${PICTURE_DELETE_HANDLER_NAME}('${imgDeleteIdPrefix}')" class="fj-img-delete">删除</span><br>
+                    let imgHtml=`<div id='${imgDeleteIdPrefix}'><span  onclick="${PICTURE_DELETE_HANDLER_NAME}('${imgDeleteIdPrefix}')" class="fj-img-delete">删除</span>
                                <img id='${imgIdPrefix}' class="fj-img" src="${imgbase64}"  /><br><br></div>`
                     let imagesId=inputId+"_images"
                     let imagesDom = document.getElementById(imagesId)

@@ -589,35 +589,26 @@ export default {
                 }
             }
         },
-        insertHtPictureIntoParagraph() {
+        /**
+         * 单击输入框后显示 编辑变量 对话框 或者输入选择对话框
+         * @param event
+         */
+        pictureClickEventHandler(event) {
             if (!this.isEditable) {
                 return
             }
-            if (!this.tmpSelection) {
-                this.$message.warning('请点击插入位置出现光标后，再点击此按钮')
-                return
+            let inputId = event
+            if (event instanceof Event) {
+                inputId = event.target['id']
+            } else {
+                let dom = document.getElementById(inputId)
+                let classList = dom.classList
+                console.log('classList', classList)
             }
-
-            ++this.inputId
-            let inputId = this.inputId
-            let inputIdPrefix = this.inputIdPrefix
-            let fileIdPrefix = inputIdPrefix + inputId+"_file"
-            let spanIdPrefix = inputIdPrefix + inputId+"_span"
-            let imagesIdPrefix = inputIdPrefix + inputId+"_images"
-            //根据默认输入框配置，获取输入框的 颜色 显示内容
-            let color = 'color-picsc'
-            let inputText = `<span class="picture_sc" id='${spanIdPrefix}' onclick="${PICTURE_CLICK_HANDLER_NAME}('${inputIdPrefix + inputId}')">上传图片</span><input type="file" id='${fileIdPrefix}' style="display: none;"  accept="image/*"  onchange="${PICTURE_CHANGE_HANDLER_NAME}('${inputIdPrefix + inputId}')" /> <div class="img-area" id='${imagesIdPrefix}'></div>`
-            let targetHtml = `<u class="page-input ${color}" id='${inputIdPrefix + inputId}'  contenteditable="false" >${inputText}</u>`
-            //let targetHtml = ` <div class="img-area"><input type="file" id="id-face" name="face"  accept="image/*" /> <div id="face-empty-result"> <img style="width:4rem" src="https://github.com/wangheng3751/my-resources/blob/master/images/camera.png?raw=true" alt=""> <p>身份证正面照</p> </div> <img style="width: 100%" id="face-result"/> </div>`
-
-            let range = this.tmpSelection.getRangeAt(0);
-            // 删除选中文本
-            range.deleteContents();
-            // document.execCommand('insertHtml',false,targetHtml)
-            let span = document.createElement('span')
-            span.innerHTML = targetHtml
-            range.insertNode(span.childNodes[0])
-            window.getSelection().empty()
+            let filedom = document.getElementById(inputId+"_file")
+            filedom.click()
+            console.log('filedom', filedom)
+            console.log('filedomid', filedom.id)
         },
         /**
          * 选中图片时的处理
@@ -660,7 +651,7 @@ export default {
                     let idx = new Date().getTime();
                     let imgIdPrefix = inputId+"_img_"+idx
                     let imgDeleteIdPrefix = inputId+"_imgdelete_"+idx
-                    let imgHtml=`<div id='${imgDeleteIdPrefix}'><span  onclick="${PICTURE_DELETE_HANDLER_NAME}('${imgDeleteIdPrefix}')" class="fj-img-delete">删除</span><br>
+                    let imgHtml=`<div id='${imgDeleteIdPrefix}'><span  onclick="${PICTURE_DELETE_HANDLER_NAME}('${imgDeleteIdPrefix}')" class="fj-img-delete">删除</span>
                                <img id='${imgIdPrefix}' class="fj-img" src="${imgbase64}"  /><br><br></div>`
                     let imagesId=inputId+"_images"
                     let imagesDom = document.getElementById(imagesId)
@@ -856,9 +847,30 @@ export default {
                     }
                 }
             }
+
+            if(!this.isEditable){
+                let picDelDomList = document.getElementsByClassName('fj-img-delete')
+                for (let dom of picDelDomList) {
+                    dom.style.display ='none'
+                }
+                let picFileDomList = document.getElementsByClassName('picture_sc')
+                for (let dom of picFileDomList) {
+                    dom.style.display ='none'
+                }
+            }else{
+                let picDelDomList = document.getElementsByClassName('fj-img-delete')
+                for (let dom of picDelDomList) {
+                    dom.style.display ='block'
+                }
+                let picFileDomList = document.getElementsByClassName('picture_sc')
+                for (let dom of picFileDomList) {
+                    dom.style.display ='block'
+                }
+
+            }
+
             //保存合同信息
             await this.saveContractOnInit()
-
 
             //缓存一份原有的配置信息
             this.originInputCfgInfo = {...this.inputCfgInfo}
@@ -1108,6 +1120,7 @@ export default {
                 //缓存一份原始的html,保存时使用
                 this.originHtml = editContentHtml
             }
+
         }
     },
     async mounted() {
@@ -1337,8 +1350,7 @@ export default {
 
         .sign-img {
             display: inline;
-            width: 300px;
-            height: 100px;
+            width: calc(100%);
             vertical-align: top;
         }
         .qrcode-img {
