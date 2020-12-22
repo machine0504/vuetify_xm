@@ -3,7 +3,7 @@
     <v-container>
       <v-container id="head">
         <v-row class="applogo1" justify="center">
-          <v-img src="@/assets/applogo1.gif"></v-img>
+          <v-img v-if="!isBaoJi" src="@/assets/applogo1.gif"></v-img>
         </v-row>
       </v-container>
       <my-unit></my-unit>
@@ -15,7 +15,9 @@
 import people from "./people.vue";
 export default {
   data() {
-    return {};
+    return {
+      isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
+    };
   },
   components: {
     "my-unit": people,

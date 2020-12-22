@@ -36,7 +36,7 @@
 						<!-- <v-btn icon color="pink" style="margin: 0 1px;"><v-icon style="color: #fff;"></v-icon></v-btn> -->
 					</template>
 					<template v-if="+appBar.logoType > 1">
-						<v-img width="47" height="25" style="margin: 0 1px;margin-right:42px;margin-bottom:4px;" src="@/assets/applogo3.jpg"></v-img>
+						<v-img v-if="!isBaoJi" width="47" height="25" style="margin: 0 1px;margin-right:42px;margin-bottom:4px;" src="@/assets/applogo3.jpg"></v-img>
 					</template>
 				</v-toolbar-items>
 				<v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition">
@@ -153,6 +153,7 @@ export default {
 	name: 'App',
 	data() {
 		return {
+		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
 		hiddenLoad:false,
 			//导航抽屉
 	  drawer:false,

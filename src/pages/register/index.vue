@@ -2,7 +2,7 @@
   <v-container id="wrap" fluid v-if="cordovash">
     <v-container id="head">
       <v-row class="applogo1" justify="center">
-        <v-img src="@/assets/applogo1.gif"></v-img>
+        <v-img v-if="!isBaoJi" src="@/assets/applogo1.gif"></v-img>
       </v-row>
     </v-container>
     <my-unit></my-unit>
@@ -14,6 +14,7 @@ import Unit from "./components/unit";
 export default {
   data() {
     return {
+      isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
       cordovash: true,
       downUrl:''
     };
