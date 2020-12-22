@@ -143,6 +143,9 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 .bit-select-com.v-select:not(.v-input--is-dirty):not(.v-input--is-focused) .v-text-field__prefix{
 	top: 1px;
 }
+.bit-select-com.v-text-field .v-select__selections{
+	min-height: 32px;
+}
 
 /* bit-radio */
 .bit-radio.v-input--selection-controls{
@@ -525,6 +528,16 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	min-width: initial;
 	height: 38px;
 	padding: 0 12px;
+}
+.bit-tabs.vertical.v-tabs .v-tab{
+	width: 110px;
+	overflow: hidden;
+}
+.bit-tabs.vertical.v-tabs .v-tab span:not(.bit-hidden){
+	display: inline-block;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
 }
 .bit-tabs.v-tabs .v-tab.v-tab--active{
 	color: #f6844a !important;

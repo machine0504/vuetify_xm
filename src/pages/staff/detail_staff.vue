@@ -1,7 +1,6 @@
 <template>
-	<div class="page-detail" v-if="!isLoad">
+	<div class="page-detail" ref="pageDetail" v-if="!isLoad">
 		<v-tabs
-			ref="bitTabs"
 			v-model="tab"
 			class="bit-tabs"
 			:class="{'vertical':$bit.deviceType=='PC'}"
@@ -193,7 +192,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_gh_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_gh_0`">
-							<gh :ref="`tab_gh_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
+							<gh :ref="`tab_gh_0`" title="水电气" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
 						</v-tab-item>
 					</template>
 				</template>
@@ -219,11 +218,11 @@
 				<template v-if="versionType.indexOf('连云港')==-1&&modulesData.kdxx.length>0">
 					<template>
 						<v-tab :href="`#tab_ems_0`">
-							<span>EMS</span>
+							<span>EMS快递</span>
 							<span class="bit-hidden">{{initTabFn(`tab_ems_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_ems_0`">
-							<ems :ref="`tab_ems_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ems>
+							<ems :ref="`tab_ems_0`" title="EMS快递" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName"></ems>
 						</v-tab-item>
 					</template>
 				</template>
@@ -275,7 +274,8 @@ export default {
 			htwh:[],
 			htyl:[],
 			isFQR:'',
-			btnType:{}
+			btnType:{},
+			isStaff:''
 		};
 	},
 	async activated() {
@@ -381,8 +381,22 @@ export default {
 			if (this.ywbh) {
 				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
 						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
-						if(this.$bit.canEditJDFn(this.modulesData,this.confirmData)||this.$bit.canEditYDFn(this.modulesData,this.confirmData)||this.$bit.canEditFn(this.modulesData,this.confirmData,this.ywdy)){
+						//工作人员 
+						this.isStaff =  this.$bit.isStaffFn(this.data,this.ywdy.hddy);
+						if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
 							console.log(123123)
+							if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).jdLen==0){
+								this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,{});
+							}
+							if(this.ywdy.hddy.hdczqllb=='所有权'&&this.modulesData.jd_ql.syq.length==0){
+								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
+							}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.modulesData.jd_ql.dyq.length==0){
+								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
+							}else if(this.ywdy.hddy.hdczqllb=='用益权'&&this.modulesData.jd_ql.yyq.length==0){
+								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
+							}else if(this.ywdy.hddy.hdczqllb=='限制权'&&this.modulesData.jd_ql.xzq.length==0){
+								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
+							}
 							this.modulesData = this.$bit.initKDXXFn(this.modulesData);
 						}	
 						if(callback){
@@ -522,17 +536,17 @@ export default {
 								color: '#FF9652',
 								fn: async () => {
 									console.log('提交的数据:',this.modulesData,this.formValidateFn())
-									// if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-									// 	await this.$loading.show();
-									// 	await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-									// 		await this.$loading.hide();
-									// 		await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-									// 					await this.$bit.router.replace('/list_lsjl');
-									// 				}
-									// 			}
-									// 		]);
-									// 	})
-									// }
+									if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
+										await this.$loading.show();
+										await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+											await this.$loading.hide();
+											await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+														await this.$bit.router.replace('/list_lsjl');
+													}
+												}
+											]);
+										})
+									}
 								}
 							}
 						]
@@ -554,7 +568,7 @@ export default {
 			let timer = setTimeout(()=>{
 				clearTimeout(timer);
 				let btnHeight = this.$refs.btn.$el.offsetHeight?this.$refs.btn.$el.offsetHeight:0;
-				this.$refs.bitTabs.$el.style.height = `calc(100% - ${btnHeight}px)`;
+				this.$refs.pageDetail.style.height = `calc(100% - ${btnHeight+60}px)`;
 				this.loadOnceFn();
 			},0)
 			this.$loading.hide();
@@ -618,8 +632,12 @@ export default {
 </script>
 <style lang="scss" scoped>
 .page-detail{
+	box-sizing: border-box;
 	width: 100%;
-	height: 100%;
-	position: relative;
+	position: fixed;
+	z-index: 4;
+	top: 60px;
+	left: 0;
+	height: 0;
 }
 </style>

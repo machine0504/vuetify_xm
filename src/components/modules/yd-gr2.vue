@@ -1,5 +1,5 @@
 <template>
-	<!-- 将登人 -->
+	<!-- 已登人 -->
 	<div class="modules-div">
 		<v-form ref="form_yd_gr2" lazy-validation>
 			<div class="bit-title" v-if="!notitle">
@@ -15,11 +15,17 @@
 			<template v-if="data.yd_gr.length > 0">
 				<div class="modules-content" v-for="(gr, index) in data.yd_gr" :key="'index_yd_gr' + index">
 					<v-card outlined v-if="gr.qllb == ywdy.hddy.hdczqllb">
-						<div class="del-btn-div"  v-if="!notitle&&gr.grlb.indexOf('代理')!=-1">
-							<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+						<div class="tool-btn-div" v-if="canEdit()&&isStaff=='是'">
+							<template>
+								<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signatureFn(gr)">签名</v-btn>
+							</template>
+							<template>
+								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+							</template>	
 						</div>
 						<v-card-text class="pa-1 pb-3 pt-1">
-							<span class="tip-span" v-if="versionType.indexOf('盐城')==-1&&ywdy.hddy.hdczqllb=='所有权'">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
+							<!-- <span class="tip-span" v-if="versionType.indexOf('盐城')==-1&&ywdy.hddy.hdczqllb=='所有权'">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span> -->
+							<span class="tip-span" v-if="ywdy.hddy.hdczqllb=='所有权'">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
 							<v-row class="pa-0 ma-0">
 								<!-- 权利人 -->
 								<template v-if="gr.grlb == '出让方' || gr.grlb == '抵押人' || gr.grlb == '出租方' || gr.grlb == '被限制方'">
@@ -82,7 +88,7 @@
 											v-model="gr.dz"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('盐城')==-1&&ywdy.hddy.hdczqllb=='所有权'">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'">
 										<bit-radio
 											:disabled="!canEdit()&&+gr.sfyx!=1"
 											:required="canEdit()||gr.sfyx==1"
@@ -94,6 +100,10 @@
 											itemText="dicValue"
 										></bit-radio>
 									</v-col>
+									<!-- 家庭成员 -->
+									<template  v-if="isStaff=='是'">
+										<familyMembers :ref="`tab_jtcy_0`" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff"></familyMembers>
+									</template>
 								</template>
 								<!-- 经办人 -->
 								<template v-if="gr.grlb.indexOf('代理')!=-1">
@@ -144,12 +154,12 @@
 					</v-card>
 				</div>
 			</template>
-			
 		</v-form>
 	</div>
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
+import familyMembers from '@/components/modules/familyMembers.vue';
 export default {
 	name: 'yd_gr2',
 	props: {
@@ -194,13 +204,14 @@ export default {
 			default: false
 		}
 	},
-	components: {},
+	components: {familyMembers},
 	data() {
 		return {
 			formRules,
 			versionType:window.baseConfig.versionType,
 			grlbOpts:[],
-			dllbOpts:[]
+			dllbOpts:[],
+			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy)
 		};
 	},
 	async created() {
@@ -252,8 +263,16 @@ export default {
 			this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
 			await this.$loading.hide();
 		},
+		//签名
+		async signatureFn(gr){
+			if(gr.grqch&&gr.zjhm){
+				await this.$bit.signature(this.ywbh,gr);
+			}else{
+				await this.$message.warning('请先完善信息!');
+			}	
+		},
 		canEdit(){
-			if(this.isStaff=='是'&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQR(this.data,this.ywdy.hddy)=='是'){
+			if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 				return true;
 			}else{
 				return this.$bit.canEditYDFn(this.data,this.confirm);
@@ -272,28 +291,32 @@ export default {
 		padding: 0 8px;
 		font-size: 16px;
 		display: inline-block;
-		text-indent: 10px;
+		text-indent: 5px;
 		color: #F0AD4E;
-		line-height: 18px;
+		line-height: 20px;
 	}
 	.add-btn {
 		min-width: initial !important;
 		padding: 0 !important;
 		margin-right: 4px;
 	}
-	.del-btn-div{
+	.tool-btn-div{
 		width: 100%;
 		display: flex;
 		justify-content: flex-end;
 		align-items: center;
-		margin-bottom: -16px;
+		margin-bottom: -4px;
+		padding:2px 9px 0 ;
 	}
 	.del-btn {
 		position: relative;
-		right: 9px;
-		top: 2px;
-		z-index: 1;
 		min-width: initial !important;
 		padding: 0 !important;
+		margin-left: 5px;
+	}
+	.tool-btn{
+		min-width: 50px;
+		height: 34px !important;
+		margin-left: 5px;
 	}
 </style>

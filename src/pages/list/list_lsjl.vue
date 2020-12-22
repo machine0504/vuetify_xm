@@ -263,7 +263,9 @@ export default {
 			} else if (this.versionType.indexOf('铜陵') != -1 && this.grInfo.dqdwlb.indexOf('资规') != -1) {
 				this.$bit.router.push('/detail_tlxx', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			} else {
-				if(item.llywmc.indexOf('现房')!=-1){
+				if(window.baseConfig.versionType.indexOf('盐城')!=-1&&JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
+					this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if(item.llywmc.indexOf('现房')!=-1){
 					this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if(item.llywmc.indexOf('期房')!=-1){
 					this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
