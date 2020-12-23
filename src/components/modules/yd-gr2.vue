@@ -102,7 +102,7 @@
 									</v-col>
 									<!-- 家庭成员 -->
 									<template  v-if="isStaff=='是'">
-										<familyMembers :ref="`tab_yd_jtcy_${index}`" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff"></familyMembers>
+										<familyMembers :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff"></familyMembers>
 									</template>
 								</template>
 								<!-- 经办人 -->
