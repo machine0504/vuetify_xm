@@ -178,6 +178,10 @@ Vue.directive('fixed-scroll', ScrollBar)
 Vue.prototype.$xtmc=''
 
 
+//页面的配置
+import Bitconfig from '@/common/bitconfig.js'
+Vue.prototype.$bitconfig = Bitconfig;
+
 new Vue({
   vuetify,
   store,
