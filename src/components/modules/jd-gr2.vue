@@ -74,6 +74,16 @@
 											:rules="formRules.NOEmpty"
 										></bit-input>
 									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showHJ()">
+										<bit-input 
+											:disabled="!canEdit()||isStaff!='是'" 
+											required 
+											auto-grow 
+											label="户籍" 
+											v-model="gr.hj"
+											:rules="formRules.NOEmpty"
+										></bit-input>
+									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit()||isStaff!='是'" 
