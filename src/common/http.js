@@ -201,7 +201,7 @@ service.interceptors.response.use(async response => {
 					return Promise.reject('请求超时!')
 				} else {
 					console.log(error,JSON.stringify(error))
-					await Vue.prototype.$confirm(error.toString()+error.url, [{
+					await Vue.prototype.$confirm(error.toString()+'/'+error.config.url, [{
 						text: '知道了'
 					}]);
 					return Promise.reject(error.toString())
