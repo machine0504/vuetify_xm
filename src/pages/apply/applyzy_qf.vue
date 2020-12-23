@@ -1,5 +1,5 @@
 <template>
-	<div class="page-applyzy" v-if="!isLoad">
+	<div class="page-applyzy" ref="pageApplyzy" v-if="!isLoad">
 		<v-tabs
 			ref="bitTabs"
 			v-model="tab"
@@ -137,7 +137,7 @@
 			
 			<!-- 合同维护 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="+modulesData.hd.ywxlxh!=18297">
+				<template>
 					<template v-for="(ht, index) in htwh">
 						<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
 							<span>{{(ht.mc + '').split('(')[0]}}</span>
@@ -160,7 +160,7 @@
 			
 			<!-- 合同预览 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="+modulesData.hd.ywxlxh!=18297">
+				<template>
 					<template v-for="(ht, index) in htyl">
 						{{initTabFn(`tab_htyl_${index}`)}}
 						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
@@ -1139,7 +1139,7 @@ export default {
 			let timer = setTimeout(()=>{
 				clearTimeout(timer);
 				let btnHeight = this.$refs.btn.$el.offsetHeight?this.$refs.btn.$el.offsetHeight:0;
-				this.$refs.bitTabs.$el.style.height = `calc(100% - ${btnHeight}px)`;
+				this.$refs.pageApplyzy.style.height = `calc(100% - ${btnHeight+60}px)`;
 				this.loadOnceFn();
 			},0)
 			this.$loading.hide();
@@ -1203,8 +1203,11 @@ export default {
 </script>
 <style lang="scss" scoped>
 .page-applyzy{
+	box-sizing: border-box;
 	width: 100%;
-	height: 100%;
-	position: relative;
+	position: fixed;
+	z-index: 4;
+	top: 60px;
+	left: 0;
 }
 </style>

@@ -138,7 +138,7 @@
 			
 			<!-- 合同维护 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="+modulesData.hd.ywxlxh!=18297">
+				<template>
 					<template v-for="(ht, index) in htwh">
 						<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
 							<span>{{(ht.mc + '').split('(')[0]}}</span>
@@ -161,7 +161,7 @@
 			
 			<!-- 合同预览 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="+modulesData.hd.ywxlxh!=18297">
+				<template>
 					<template v-for="(ht, index) in htyl">
 						{{initTabFn(`tab_htyl_${index}`)}}
 						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
@@ -638,6 +638,5 @@ export default {
 	z-index: 4;
 	top: 60px;
 	left: 0;
-	height: 0;
 }
 </style>
