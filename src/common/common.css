@@ -161,17 +161,18 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	display: none !important;
 }
 .bit-radio .v-input--selection-controls__input{
-	margin-right: 3px !important;
+	margin-right: 2px !important;
 }
 .bit-radio .v-radio{
-	margin-bottom: 3px !important;
+	margin-bottom: 2px !important;
 }
 .bit-radio .v-radio > .v-label{
 	top: 0 !important;
+	font-size: 15px;
 }
 
 .bit-radio .v-icon.v-icon{
-	font-size: 27px !important;
+	font-size: 25px !important;
 }
 
 /* bit-input */

@@ -37,6 +37,7 @@
 											auto-grow 
 											label="姓名" 
 											v-model="spouse.grqch"
+											:rules="formRules.NOEmpty"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -57,6 +58,7 @@
 											auto-grow 
 											label="证件号码" 
 											v-model="spouse.zjhm"
+											:rules="formRules.NOEmpty"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -65,6 +67,7 @@
 											auto-grow 
 											label="联系电话" 
 											v-model="spouse.lxdh"
+											:rules="formRules.NOEmpty"
 										></bit-input>
 									</v-col>
 								</v-row>
@@ -104,6 +107,7 @@
 											auto-grow 
 											label="姓名" 
 											v-model="children.grqch"
+											:rules="formRules.NOEmpty"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -124,6 +128,7 @@
 											auto-grow 
 											label="证件号码" 
 											v-model="children.zjhm"
+											:rules="formRules.NOEmpty"
 										></bit-input>
 									</v-col>
 								</v-row>
