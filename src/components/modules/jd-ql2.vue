@@ -4,9 +4,9 @@
 		<v-form ref="form_jd_ql2" lazy-validation>
 			<div class="bit-title" v-if="!notitle">
 				<bit-title :title="title">
-					<!-- <template slot="btn" v-if="canEdit()">
-						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
-					</template> -->
+					<template slot="btn" v-if="canEdit()">
+						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addQlFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+					</template>
 				</bit-title>
 			</div>
 			<!-- 所有权 -->
@@ -17,14 +17,15 @@
 				<template v-if="data.jd_ql.syq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.syq" :key="'index_jd_ql_syq' + index">
 						<v-card outlined>
-							<!-- <div class="del-btn-div" v-if="canEdit()">
-								<v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-							</div> -->
+							<div class="del-btn-div" v-if="canEdit()">
+								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+							</div>
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
 											:disabled="!canEdit()&&+ql.sfyx!=1"
+											noDefault
 											required
 											auto-grow
 											label="全称"
@@ -33,6 +34,7 @@
 											:items="syqrOpts"
 											itemValue="zjhm"
 											itemText="grqch"
+											:rules="formRules.NOEmpty"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -150,9 +152,9 @@
 				<template v-if="data.jd_ql.dyq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.dyq" :key="'index_jd_ql_dyq' + index">
 						<v-card outlined>
-							<!-- <div class="del-btn-div" v-if="canEdit()">
-								<v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-							</div> -->
+							<div class="del-btn-div" v-if="canEdit()">
+								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+							</div>
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
@@ -163,6 +165,7 @@
 											label="贷款类别"
 											v-model="ql.dklb"
 											:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
+											:rules="formRules.NOEmpty"
 										></bit-select>
 									</v-col>
 									<!-- 权利必须关联到人 不显示2020-11-29 -->
@@ -177,6 +180,7 @@
 											:items="dyqrOpts" 
 											itemValue="zjhm" 
 											itemText="grqch" 
+											:rules="formRules.NOEmpty"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -269,9 +273,9 @@
 				<template v-if="data.jd_ql.yyq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.yyq" :key="'index_jd_ql_yyq' + index">
 						<v-card outlined>
-							<!-- <div class="del-btn-div" v-if="canEdit()">
-								<v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-							</div> -->
+							<div class="del-btn-div" v-if="canEdit()">
+								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+							</div>
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -302,7 +306,8 @@
 											@change="qlrChange($event, 'yyq', ql)"
 											:items="yyqrOpts" 
 											itemValue="zjhm" 
-											itemText="grqch" 
+											itemText="grqch"
+											:rules="formRules.NOEmpty"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -370,9 +375,9 @@
 				<template v-if="data.jd_ql.xzq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.xzq" :key="'index_jd_ql_xzq' + index">
 						<v-card outlined>
-							<!-- <div class="del-btn-div" v-if="canEdit()">
-								<v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-							</div> -->
+							<div class="del-btn-div" v-if="canEdit()">
+								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+							</div>
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -404,6 +409,7 @@
 											:items="yyqrOpts" 
 											itemValue="zjhm" 
 											itemText="grqch" 
+											:rules="formRules.NOEmpty"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -519,22 +525,91 @@ export default {
 			dyqrOpts:[],
 			yyqrOpts:[],
 			xzqrOpts:[],
+			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy)
 		};
 	},
 	created() {},
 	watch: {
-		data:{
+		'data.jd_gr':{
 			deep: true,
 			handler(nVal, oVal){
 				if(this.ywdy.hddy.hdczqllb=='所有权'){
-					nVal.jd_ql.syq.forEach(val=>{
-						val.cjjg = nVal.yd_ql.syq[0].cjjg;
+					this.data.jd_ql.syq.forEach(val=>{
+						val.cjjg = this.data.yd_ql.syq[0].cjjg;
 					})
+					this.syqrOptsFn();
+					this.data.jd_ql.syq.forEach(ql=>{
+						let yx = false;
+						this.data.jd_gr.forEach(gr=>{
+							if(gr.qllb=='所有权'&&gr.grlb=='受让方'&&gr.zjhm==ql.zjhm){
+								yx = true;
+							}
+						});
+						if(!yx){
+							ql.sfyx = '0';
+							if(this.data.jd_ql.syq.length==1){
+								this.addQlFn()
+							}
+							this.data.jd_ql.syq.splice(this.data.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+						}
+					});
+				}
+				if(this.ywdy.hddy.hdczqllb=='抵押权'){
+					this.dyqrOptsFn();
+					this.data.jd_ql.dyq.forEach(ql=>{
+						let yx = false;
+						this.data.jd_gr.forEach(gr=>{
+							if(gr.qllb=='抵押权'&&gr.grlb=='抵押权人'&&gr.zjhm==ql.zjhm){
+								yx = true;
+							}
+						});
+						if(!yx){
+							ql.sfyx = '0';
+							if(this.data.jd_ql.dyq.length==1){
+								this.addQlFn()
+							}
+							this.data.jd_ql.dyq.splice(this.data.jd_ql.dyq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+						}
+					});
 				}
 				if(this.ywdy.hddy.hdczqllb=='用益权'){
-					nVal.jd_ql.yyq.forEach(val=>{
-						val.cjjg = nVal.yd_ql.yyq[0].cjjg;
+					this.data.jd_ql.yyq.forEach(val=>{
+						val.cjjg = this.data.yd_ql.yyq[0].cjjg;
 					})
+					this.yyqrOptsFn();
+					this.data.jd_ql.yyq.forEach(ql=>{
+						let yx = false;
+						this.data.jd_gr.forEach(gr=>{
+							if(gr.qllb=='用益权'&&gr.grlb=='承租方'&&gr.zjhm==ql.zjhm){
+								yx = true;
+							}
+						});
+						if(!yx){
+							ql.sfyx = '0';
+							if(this.data.jd_ql.yyq.length==1){
+								this.addQlFn()
+							}
+							this.data.jd_ql.yyq.splice(this.data.jd_ql.yyq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+						}
+					});
+				}
+				if(this.ywdy.hddy.hdczqllb=='限制权'){
+					this.xzqrOptsFn();
+					this.data.jd_ql.xzq.forEach(ql=>{
+						let yx = false;
+						this.data.jd_gr.forEach(gr=>{
+							if(gr.qllb=='限制权'&&gr.grlb=='被限制方'&&gr.zjhm==ql.zjhm){
+								yx = true;
+							}
+						});
+						if(!yx){
+							ql.sfyx = '0';
+							if(this.data.jd_ql.xzq.length==1){
+								this.addQlFn()
+							}
+							this.data.jd_ql.xzq.splice(this.data.jd_ql.xzq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+						}
+					});
 				}
 			}
 		}
@@ -629,8 +704,59 @@ export default {
 				});
 			}
 		},
+		//添加权利
+		addQlFn(){
+			this.data = this.$bit.addJDQLFn(this.data,this.ywdy.hddy,{});
+		},
+		//删除权利
+		async delQlFn(ql){
+			await this.$loading.show();
+			let qlLen = 0;
+			if(this.ywdy.hddy.hdczqllb=='所有权'){
+				if(this.data.jd_ql.syq.length>1){
+					ql.sfyx = '0';
+					this.data.jd_ql.syq.splice(this.data.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+					await this.$loading.hide();
+				}else{
+					await this.$loading.hide();
+					await this.$message.warning('至少有一条权利!');
+				}
+			}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+				if(this.data.jd_ql.dyq.length>1){
+					ql.sfyx = '0';
+					this.data.jd_ql.dyq.splice(this.data.jd_ql.dyq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+					await this.$loading.hide();
+				}else{
+					await this.$loading.hide();
+					await this.$message.warning('至少有一条权利!');
+				}
+			}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+				if(this.data.jd_ql.yyq.length>1){
+					ql.sfyx = '0';
+					this.data.jd_ql.yyq.splice(this.data.jd_ql.yyq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+					await this.$loading.hide();
+				}else{
+					await this.$loading.hide();
+					await this.$message.warning('至少有一条权利!');
+				}
+			}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+				if(this.data.jd_ql.xzq.length>1){
+					ql.sfyx = '0';
+					this.data.jd_ql.xzq.splice(this.data.jd_ql.xzq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+					await this.$loading.hide();
+				}else{
+					await this.$loading.hide();
+					await this.$message.warning('至少有一条权利!');
+				}
+			}
+		},
 		canEdit(){
-			return this.$bit.canEditJDFn(this.data,this.confirm);
+			if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+				return true;
+			}else{
+				return this.$bit.canEditJDFn(this.data,this.confirm);
+			}
+			
 		}
 	}
 };

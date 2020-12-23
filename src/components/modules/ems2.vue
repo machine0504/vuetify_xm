@@ -2,105 +2,208 @@
 	<!-- 将登人 -->
 	<div class="modules-div" v-if="!isLoad">
 		<v-form ref="form_ems2" lazy-validation>
-			<div class="bit-title" v-if="!notitle"><bit-title :title="title"></bit-title></div>
-			<template v-if="data.kdxx.length == 0">
-				<div class="modules-content"></div>
-			</template>
-			<template v-if="data.kdxx.length > 0">
-				<div class="modules-content" v-for="(kdxx, index) in data.kdxx" :key="'index_kdxx' + index">
-					<v-card outlined v-if="(isYD == '是' && kdxx.lb == '已登快递信息') || (isJD == '是' && kdxx.lb == '将登快递信息')||(isYD != '是'&&isJD != '是'&&kdxx.grqch)">
-						<v-card-text class="pa-1 pb-3 pt-1">
-							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input
-										:required="kdxx.needeRequired ? true : false"
-										:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
-										auto-grow
-										label="收件人姓名"
-										:disabled="!canEdit()"
-										v-model="kdxx.grqch"
-									></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input
-										:required="kdxx.needeRequired ? true : false"
-										:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
-										auto-grow
-										label="收件人电话"
-										:disabled="!canEdit()"
-										v-model="kdxx.yddhhm"
-									></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select
-										:disabled="!canEdit()"
-										:required="kdxx.needeRequired ? true : false"
-										:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
-										label="所在省"
-										:items="provinceData"
-										v-model="kdxx.lxs"
-										item-text="name"
-										item-value="name"
-										@change="selectProvince(kdxx.lxs, index)"
-									></bit-select>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select
-										:disabled="!canEdit()"
-										:required="kdxx.needeRequired ? true : false"
-										:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
-										label="所在市"
-										:items="cityData"
-										v-model="kdxx.lxshi"
-										item-text="name"
-										item-value="name"
-										@change="selectCity(kdxx.lxshi, index)"
-									></bit-select>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select v-if="areaData.length>0"
-										:disabled="!canEdit()"
-										:required="kdxx.needeRequired ? true : false"
-										:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
-										label="所在区县"
-										:items="areaData"
-										item-text=""
-										item-value=""
-										v-model="kdxx.lxqx"
-									></bit-select>
-									<bit-input v-else
-										disabled
-										:required="kdxx.needeRequired ? true : false"
-										auto-grow
-										label="所在区县"
-										v-model="kdxx.lxqx"
-									></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input
-										:disabled="!canEdit()"
-										:required="kdxx.needeRequired ? true : false"
-										:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
-										auto-grow
-										label="详细地址"
-										v-model="kdxx.lxxxdz"
-									></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input
-										:disabled="!canEdit()"
-										:required="kdxx.needeRequired ? true : false"
-										:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
-										auto-grow
-										label="收件人邮编"
-										v-model="kdxx.yzbm"
-									></bit-input>
-								</v-col>
-							</v-row>
-						</v-card-text>
-					</v-card>
-				</div>
-			</template>
+			<!-- 已登快递信息 -->
+			<div v-for="(kdxx, index) in data.kdxx" :key="'index_kdxx_yd' + index">
+				<template  v-if="(isStaff=='是'&&kdxx.lb == '已登快递信息')||(isYD == '是' && kdxx.lb == '已登快递信息')">
+					<div class="bit-title" v-if="!notitle"><bit-title :title="`${configName.ydStr}${title}`"></bit-title></div>
+					<template>
+						<div class="modules-content">
+							<v-card outlined>
+								<v-card-text class="pa-1 pb-3 pt-1">
+									<v-row class="pa-0 ma-0">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												:required="kdxx.needeRequired ? true : false"
+												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												auto-grow
+												label="收件人姓名"
+												:disabled="!canEdit()"
+												v-model="kdxx.grqch"
+											></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												:required="kdxx.needeRequired ? true : false"
+												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												auto-grow
+												label="收件人电话"
+												:disabled="!canEdit()"
+												v-model="kdxx.yddhhm"
+											></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-select
+												:disabled="!canEdit()"
+												:required="kdxx.needeRequired ? true : false"
+												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												label="所在省"
+												:items="provinceData"
+												v-model="kdxx.lxs"
+												item-text="name"
+												item-value="name"
+												@change="selectProvince(kdxx.lxs, index)"
+											></bit-select>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-select
+												:disabled="!canEdit()"
+												:required="kdxx.needeRequired ? true : false"
+												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												label="所在市"
+												:items="cityData"
+												v-model="kdxx.lxshi"
+												item-text="name"
+												item-value="name"
+												@change="selectCity(kdxx.lxshi, index)"
+											></bit-select>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-select v-if="areaData.length>0"
+												:disabled="!canEdit()"
+												:required="kdxx.needeRequired ? true : false"
+												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												label="所在区县"
+												:items="areaData"
+												item-text=""
+												item-value=""
+												v-model="kdxx.lxqx"
+											></bit-select>
+											<bit-input v-else
+												disabled
+												:required="kdxx.needeRequired ? true : false"
+												auto-grow
+												label="所在区县"
+												v-model="kdxx.lxqx"
+											></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												:disabled="!canEdit()"
+												:required="kdxx.needeRequired ? true : false"
+												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												auto-grow
+												label="详细地址"
+												v-model="kdxx.lxxxdz"
+											></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												:disabled="!canEdit()"
+												:required="kdxx.needeRequired ? true : false"
+												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												auto-grow
+												label="收件人邮编"
+												v-model="kdxx.yzbm"
+											></bit-input>
+										</v-col>
+									</v-row>
+								</v-card-text>
+							</v-card>
+						</div>
+					</template>
+				</template>
+			</div>
+			<!-- 将登快递信息 -->
+			<div v-for="(kdxx, index) in data.kdxx" :key="'index_kdxx_jd' + index">
+				<template  v-if="(isStaff=='是'&&kdxx.lb == '将登快递信息')||(isJD == '是' && kdxx.lb == '将登快递信息')">
+					<div class="bit-title" v-if="!notitle"><bit-title :title="`${configName.jdStr}${title}`"></bit-title></div>
+					<template>
+						<div class="modules-content">
+							<v-card outlined>
+								<v-card-text class="pa-1 pb-3 pt-1">
+									<v-row class="pa-0 ma-0">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												:required="kdxx.needeRequired ? true : false"
+												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												auto-grow
+												label="收件人姓名"
+												:disabled="!canEdit()"
+												v-model="kdxx.grqch"
+											></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												:required="kdxx.needeRequired ? true : false"
+												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												auto-grow
+												label="收件人电话"
+												:disabled="!canEdit()"
+												v-model="kdxx.yddhhm"
+											></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-select
+												:disabled="!canEdit()"
+												:required="kdxx.needeRequired ? true : false"
+												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												label="所在省"
+												:items="provinceData"
+												v-model="kdxx.lxs"
+												item-text="name"
+												item-value="name"
+												@change="selectProvince(kdxx.lxs, index)"
+											></bit-select>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-select
+												:disabled="!canEdit()"
+												:required="kdxx.needeRequired ? true : false"
+												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												label="所在市"
+												:items="cityData"
+												v-model="kdxx.lxshi"
+												item-text="name"
+												item-value="name"
+												@change="selectCity(kdxx.lxshi, index)"
+											></bit-select>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-select v-if="areaData.length>0"
+												:disabled="!canEdit()"
+												:required="kdxx.needeRequired ? true : false"
+												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												label="所在区县"
+												:items="areaData"
+												item-text=""
+												item-value=""
+												v-model="kdxx.lxqx"
+											></bit-select>
+											<bit-input v-else
+												disabled
+												:required="kdxx.needeRequired ? true : false"
+												auto-grow
+												label="所在区县"
+												v-model="kdxx.lxqx"
+											></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												:disabled="!canEdit()"
+												:required="kdxx.needeRequired ? true : false"
+												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												auto-grow
+												label="详细地址"
+												v-model="kdxx.lxxxdz"
+											></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												:disabled="!canEdit()"
+												:required="kdxx.needeRequired ? true : false"
+												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												auto-grow
+												label="收件人邮编"
+												v-model="kdxx.yzbm"
+											></bit-input>
+										</v-col>
+									</v-row>
+								</v-card-text>
+							</v-card>
+						</div>
+					</template>
+				</template>
+			</div>
 		</v-form>
 	</div>
 </template>
@@ -111,6 +214,12 @@ export default {
 	name: 'ems2',
 	props: {
 		config: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
+		configName:{
 			type: Object,
 			default: () => {
 				return {};
@@ -241,7 +350,7 @@ export default {
 			this.data.kdxx[index].lxqx = lxqxVaule;
 		},
 		canEdit(){
-			if(this.isStaff=='是'&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQR(this.data,this.ywdy.hddy)=='是'){
+			if(this.isStaff=='是'&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 				return true;
 			}else if(this.isYD=='是'&&this.isJD=='是'){
 				return this.$bit.canEditYDFn(this.data,this.confirm)||this.$bit.canEditYDFn(this.data,this.confirm);

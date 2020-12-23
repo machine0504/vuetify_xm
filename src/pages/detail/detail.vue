@@ -262,7 +262,7 @@
 				</div>
 			</template>
 			
-			<template v-if="+modulesData.hd.ywxlxh!=18297">
+			<template>
 				<!-- 合同维护 -->
 				<template v-if="htwh && htwh.length > 0 && ywdy.hddy.hdwzh == '首活动' && modulesData.hd.hdwzh == '首活动' && ywdy.hddy.xtmc == '一体化'">
 					<div class="modules-div">
