@@ -536,17 +536,17 @@ export default {
 								color: '#FF9652',
 								fn: async () => {
 									console.log('提交的数据:',this.modulesData,this.formValidateFn())
-									if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-										await this.$loading.show();
-										await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-											await this.$loading.hide();
-											await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-														await this.$bit.router.replace('/list_lsjl');
-													}
-												}
-											]);
-										})
-									}
+									// if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
+									// 	await this.$loading.show();
+									// 	await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+									// 		await this.$loading.hide();
+									// 		await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+									// 					await this.$bit.router.replace('/list_lsjl');
+									// 				}
+									// 			}
+									// 		]);
+									// 	})
+									// }
 								}
 							}
 						]
