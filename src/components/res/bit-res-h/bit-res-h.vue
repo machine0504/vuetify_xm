@@ -46,6 +46,10 @@
 			<!-- <v-col v-if="hideCols.indexOf('qxfmc') == -1" class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input label="建筑物状态" v-model="h.qxfmc" disabled></bit-input>
 			</v-col> -->
+			<v-col v-if="hideCols.indexOf('cg') == -1" cols="12" sm="6" lg="4">
+				<bit-input required auto-grow label="层高" v-model="h.cg" :rules="validateRules.mjRules"
+				:disabled="!ifEdit" suffix="m" clearable></bit-input>
+			</v-col>
 			<v-col v-if="hideCols.indexOf('jzjg') == -1" class="py-0" cols="12" sm="6" lg="4">
 				<bit-select required label="建筑结构" v-model="h.jzjg"  :items="$selectList.jzjg" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
 				 :disabled="!ifEdit"></bit-select>

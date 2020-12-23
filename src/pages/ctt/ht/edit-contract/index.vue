@@ -1416,6 +1416,7 @@ export default {
         .sign-img {
             display: inline;
             width: calc(100%);
+            max-width:300px;
             vertical-align: top;
         }
         .qrcode-img {
