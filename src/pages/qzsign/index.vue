@@ -6,7 +6,7 @@
         <v-col cols="12" sm="6">
           <v-text-field
             prepend-icon="mdi-domain"
-            label="单位名称"
+            label="单位全称"
             color="#9575cd"
             v-model="dwmc"
             :rules="rules"
