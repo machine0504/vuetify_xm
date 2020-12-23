@@ -224,6 +224,9 @@ let jjjgItems = [
     {name: '代理人联系地址', id: 'jjjg#dlrlxdz'},
 ]
 
+let fjxxItems = [
+    {name: '分层分户图', id: 'fjxx#fj-fcfht'},
+]
 
 let htcolItems_lygclf= [
     {name:'定金',id:'htcol#dj'},
@@ -311,6 +314,11 @@ let all = [
         id: 'jjjg',
         children: jjjgItems,
     },
+    {
+        name: '合同附件',
+        id: 'fjxx',
+        children: fjxxItems,
+    },
 
 ]
 
@@ -360,6 +368,11 @@ let syq = [
         name: '经济机构',
         id: 'jjjg',
         children: jjjgItems,
+    },
+    {
+        name: '合同附件',
+        id: 'fjxx',
+        children: fjxxItems,
     },
 ]
 
@@ -543,7 +556,10 @@ let translateBaseData = (data) => {
     jdrResult.dlrlxdz = joinArrayObjPropNoRepeat(sourceData, 'dlrlxdz')
     jdrResult.dlrzjlb = joinArrayObjPropNoRepeat(sourceData, 'dlrzjlb')
     jdrResult.dlrzjhm = joinArrayObjPropNoRepeat(sourceData, 'dlrzjhm')
-    jdrResult.qzdwid = arrayObjProp(sourceData, 'qzdwid')
+    if(sourceData&&sourceData.length>0&&sourceData[0].qzdwid){
+        jdrResult.qzdwid = sourceData[0].qzdwid
+    }
+
 
     //已登人
     let ydrResult = {}
@@ -565,7 +581,9 @@ let translateBaseData = (data) => {
     ydrResult.dlrzjlb = joinArrayObjPropNoRepeat(sourceData, 'dlrzjlb')
     ydrResult.dlrzjhm = joinArrayObjPropNoRepeat(sourceData, 'dlrzjhm')
     ydrResult.zzzjhm = joinArrayObjProp(sourceData,'zzzjhm')
-    ydrResult.qzdwid = arrayObjProp(sourceData, 'qzdwid')
+    if(sourceData&&sourceData.length>0&&sourceData[0].qzdwid){
+        ydrResult.qzdwid = sourceData[0].qzdwid
+    }
 
     //权利筛选
     let jdqResult = data.jdq || []
@@ -595,6 +613,10 @@ let translateBaseData = (data) => {
     //预售/现售信息
     let xsxxResult = data.xsxx || []
     xsxxResult = xsxxResult[0] || {}
+
+    //附件信息
+    let fjxxResult = data.fjxx || []
+    fjxxResult = fjxxResult[0] || {}
 
     //期房老合同字段
     let oldqfhtzdResult = data.oldqfhtzd || []
@@ -686,6 +708,7 @@ let translateBaseData = (data) => {
         zjtg: zjtgResult,
         jjjg: jjjgResult,
         xsxx: xsxxResult,
+        fjxx: fjxxResult,
         oldqfhtzd: oldqfhtzdResult,
         htcol:htcolResult,
     }
