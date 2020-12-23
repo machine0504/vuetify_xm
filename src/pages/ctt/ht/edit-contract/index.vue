@@ -399,6 +399,13 @@ export default {
                     || inputConfig.valueKey.key === 'hd#tghtewm')
         },
         /**
+         * 判断是附件图片
+         */
+        isFjInput(inputConfig) {
+            return inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
+                inputConfig.valueKey.key.indexOf("fj-") !== -1;
+        },
+        /**
          * 单击复选框后处理事件
          * @param event
          */
@@ -642,9 +649,9 @@ export default {
                     let strLength = imgbase64.length;
                     let fileLength = parseInt(strLength - (strLength / 8) * 2);
                     // 由字节转换为KB
-                    let size  = (fileLength/ 1024/1024).toFixed(2);
+                    let size  = (fileLength/ 1024).toFixed(2);
                     console.log('imgsize',size)
-                    if(size>2){
+                    if(size>2048){
                         this.$message.warning('图片不能超过2M')
                         return
                     }
@@ -656,10 +663,50 @@ export default {
                     let imagesId=inputId+"_images"
                     let imagesDom = document.getElementById(imagesId)
                     imagesDom.innerHTML = imagesDom.innerHTML+imgHtml
+
                 })
                 //发起异步读取文件请求，读取结果为data:url的字符串形式，
                 reader.readAsDataURL(fileObj.files[0]);
             }
+        },
+        /**
+         * 图片压缩
+         */
+        compressImg(img, width, height) {
+            let strLength = img.src.length;
+            console.log('strLength',strLength)
+            let fileLength = parseInt(strLength - (strLength / 8) * 2);
+            // 由字节转换为KB
+            let size  = (fileLength/ 1024).toFixed(2);
+            console.log('imgsize',size)
+            if(img.src.length <204800) { //小于200K的压缩
+                return img.src;
+            }
+            //用于压缩图片的canvas
+            console.log(width + "," + height)
+            let canvas = document.createElement("canvas");
+            let ctx = canvas.getContext('2d');
+
+            let initSize = img.src.length;
+
+
+            canvas.width = width
+            console.log(width)
+            canvas.height = height ;
+            //铺底色
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.drawImage(img, 0, 0, width, height );
+
+            //进行最小压缩
+            let dataURL = canvas.toDataURL('image/jpeg', 1);
+
+            console.log('压缩前：' + initSize);
+            console.log('压缩后：' + dataURL.length);
+            console.log('压缩率：' + ~~(100 * (initSize - dataURL.length) / initSize) + "%");
+            console.log(dataURL)
+            return dataURL;
         },
         fileDeleteEventHandler(event){
             console.log('onFileChangeEventHandler')
@@ -760,7 +807,7 @@ export default {
                         let isFindValue = true
                         for (let oneKey of keys) {
                             targetValue = targetValue[oneKey]
-                            if(qzdwidKey&&qzdwidKey!=""){
+                            if(qzdwidKey&&qzdwidKey!=""&&qzdwid==""){
                                 qzdwid=targetValue[qzdwidKey]
                             }
                             if (!targetValue) {
@@ -779,7 +826,6 @@ export default {
                                 qzdwid="签章-"+(qzdwid?qzdwid:'')
                                 qzdwidHtml='<span class="sign-qzdwid">'+qzdwid+'</span><br>'
                             }
-                            qzdwidHtml=''
                             //签名字段特殊处理
                             inputDomCfg.value = targetValue || inputDomCfg.value
                             if (inputDomCfg.value) {
@@ -810,6 +856,25 @@ export default {
                                 inputDom.innerHTML =  `<img class="qrcode-img" src="${inputDomCfg.value}" />`
                             }else{
                                 inputDom.innerHTML = `<img class="qrcode-img print-display-none" src="${this.baseUrl + '/img/QRCode-holder.png'}"/>`
+                            }
+                        }else if(this.isFjInput(inputDomCfg)){
+                            //console.log('targetValue',targetValue)
+                            inputDomCfg.value = targetValue || inputDomCfg.value
+                            console.info(inputDomCfg.value);
+                            if (inputDomCfg.value instanceof Array) {
+                                if (inputDomCfg.value.length > 0) {
+                                    let html = ''
+                                    for (let base64 of inputDomCfg.value) {
+                                        html += `<img class="fj-img" src="${base64}"/>`
+                                    }
+                                    inputDom.innerHTML = html
+                                } else {
+                                    inputDom.innerHTML = `<img class="fj-img print-display-none" src=""/>`
+                                }
+                            } else if(inputDomCfg.value.indexOf('#') === -1){
+                                inputDom.innerHTML = `<img class="fj-img" src="${inputDomCfg.value}" />`
+                            } else {
+                                inputDom.innerHTML = `<img class="fj-img print-display-none" src=""/>`
                             }
                         } else {
                             if (isFindValue) {

@@ -1165,6 +1165,8 @@ export default {
                 text = `<img class="sign-img " src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
             } else if (this.isQRCodeInput(cfgObj)) {
                 text = `<img class="qrcode-img " src="${this.baseUrl + '/img/QRCode-holder.png'}"/>`
+            } else if (this.isFjInput(cfgObj)) {
+                text = `<img class="fj-img " src=""/>`
             } else {
                 switch (cfgObj.inputType) {
                     case INPUT_TYPE_FREE_INPUT :
@@ -1191,6 +1193,13 @@ export default {
                     || inputConfig.valueKey.key === 'jdr#dlrqm'
                     || inputConfig.valueKey.key === 'ydr#dlrqm');
 
+        },
+        /**
+         * 判断是附件图片
+         */
+        isFjInput(inputConfig) {
+            return inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
+                inputConfig.valueKey.key.indexOf("fj-") !== -1;
         },
         /**
          * 判断是签名输入框
