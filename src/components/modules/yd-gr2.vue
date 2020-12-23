@@ -88,14 +88,14 @@
 											v-model="gr.dz"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$config.showZFTC(ywdy.hddy)">
 										<bit-radio
 											:disabled="!canEdit()&&+gr.sfyx!=1"
 											:required="canEdit()||gr.sfyx==1"
 											auto-grow 
 											label="房屋套次" 
 											v-model="gr.jtzfts" 
-											:items="[{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套'},{dicKey:'3',dicValue:'三套及以上'}]" 
+											:items="[{dicKey:'0',dicValue:'一套'},{dicKey:'1',dicValue:'二套'},{dicKey:'2',dicValue:'三套及以上'}]" 
 											itemValue="dicKey" 
 											itemText="dicValue"
 										></bit-radio>

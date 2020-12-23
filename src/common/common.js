@@ -1,6 +1,6 @@
 //公共的方法 挂载VUE $bit
 import Router from '@/router/router.js';
-import Vue from 'vue'
+import Vue from 'vue';
 import pluginsFn from '@/common/bitPlugin.js';
 
 import modulesConfig from '@/common/modulesConfig.js';
