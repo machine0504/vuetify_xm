@@ -60,6 +60,7 @@ export default {
 			white-space: nowrap;
 			overflow: hidden;
 			text-overflow: ellipsis;
+			color: #000;
 			.tip-text {
 				font-size: 14px;
 				color: rgba(0, 0, 0, 0.6);

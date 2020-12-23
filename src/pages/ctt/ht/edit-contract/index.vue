@@ -139,6 +139,9 @@ import {
     INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
     INPUT_TYPE_USE_YW_INFO,
     INPUT_CLICK_HANDLER_NAME,
+    PICTURE_CLICK_HANDLER_NAME,
+    PICTURE_CHANGE_HANDLER_NAME,
+    PICTURE_DELETE_HANDLER_NAME,
     WD_KEY_MC_CONTENT,
     WD_KEY_LB_CONTENT,
     WD_KEY_LB_INPUT,
@@ -396,6 +399,13 @@ export default {
                     || inputConfig.valueKey.key === 'hd#tghtewm')
         },
         /**
+         * 判断是附件图片
+         */
+        isFjInput(inputConfig) {
+            return inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
+                inputConfig.valueKey.key.indexOf("fj-") !== -1;
+        },
+        /**
          * 单击复选框后处理事件
          * @param event
          */
@@ -586,7 +596,130 @@ export default {
                 }
             }
         },
+        /**
+         * 单击输入框后显示 编辑变量 对话框 或者输入选择对话框
+         * @param event
+         */
+        pictureClickEventHandler(event) {
+            if (!this.isEditable) {
+                return
+            }
+            let inputId = event
+            if (event instanceof Event) {
+                inputId = event.target['id']
+            } else {
+                let dom = document.getElementById(inputId)
+                let classList = dom.classList
+                console.log('classList', classList)
+            }
+            let filedom = document.getElementById(inputId+"_file")
+            filedom.click()
+            console.log('filedom', filedom)
+            console.log('filedomid', filedom.id)
+        },
+        /**
+         * 选中图片时的处理
+         * @param {*} fileObj input file元素
+         * @param {*} el //选中后用于显示图片的元素ID
+         * @param {*} btnel //未选中图片时显示的按钮区域ID
+         */
+        onFileChangeEventHandler(event){
+            console.log('onFileChangeEventHandler')
+            if (!this.isEditable) {
+                return
+            }
+            let inputId = event
+            if (event instanceof Event) {
+                inputId = event.target['id']
+            }
+            let windowURL = window.URL || window.webkitURL
+            let dataURL
+            let fileId=inputId+"_file"
+            let fileObj=document.getElementById(fileId)
+            if (fileObj && fileObj.files && fileObj.files[0]) {
+                console.log('fileObj',fileObj.files)
+                dataURL = windowURL.createObjectURL(fileObj.files[0])
 
+                // 生成一个文件读取的对象
+                const reader = new FileReader();
+                reader.onload = ( (ev) => {
+                    // base64码
+                    let imgbase64 =ev.target.result;//或e.target都是一样的
+
+                    let strLength = imgbase64.length;
+                    let fileLength = parseInt(strLength - (strLength / 8) * 2);
+                    // 由字节转换为KB
+                    let size  = (fileLength/ 1024).toFixed(2);
+                    console.log('imgsize',size)
+                    if(size>2048){
+                        this.$message.warning('图片不能超过2M')
+                        return
+                    }
+                    let idx = new Date().getTime();
+                    let imgIdPrefix = inputId+"_img_"+idx
+                    let imgDeleteIdPrefix = inputId+"_imgdelete_"+idx
+                    let imgHtml=`<div id='${imgDeleteIdPrefix}'><span  onclick="${PICTURE_DELETE_HANDLER_NAME}('${imgDeleteIdPrefix}')" class="fj-img-delete">删除</span>
+                               <img id='${imgIdPrefix}' class="fj-img" src="${imgbase64}"  /><br><br></div>`
+                    let imagesId=inputId+"_images"
+                    let imagesDom = document.getElementById(imagesId)
+                    imagesDom.innerHTML = imagesDom.innerHTML+imgHtml
+
+                })
+                //发起异步读取文件请求，读取结果为data:url的字符串形式，
+                reader.readAsDataURL(fileObj.files[0]);
+            }
+        },
+        /**
+         * 图片压缩
+         */
+        compressImg(img, width, height) {
+            let strLength = img.src.length;
+            console.log('strLength',strLength)
+            let fileLength = parseInt(strLength - (strLength / 8) * 2);
+            // 由字节转换为KB
+            let size  = (fileLength/ 1024).toFixed(2);
+            console.log('imgsize',size)
+            if(img.src.length <204800) { //小于200K的压缩
+                return img.src;
+            }
+            //用于压缩图片的canvas
+            console.log(width + "," + height)
+            let canvas = document.createElement("canvas");
+            let ctx = canvas.getContext('2d');
+
+            let initSize = img.src.length;
+
+
+            canvas.width = width
+            console.log(width)
+            canvas.height = height ;
+            //铺底色
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.drawImage(img, 0, 0, width, height );
+
+            //进行最小压缩
+            let dataURL = canvas.toDataURL('image/jpeg', 1);
+
+            console.log('压缩前：' + initSize);
+            console.log('压缩后：' + dataURL.length);
+            console.log('压缩率：' + ~~(100 * (initSize - dataURL.length) / initSize) + "%");
+            console.log(dataURL)
+            return dataURL;
+        },
+        fileDeleteEventHandler(event){
+            console.log('onFileChangeEventHandler')
+            if (!this.isEditable) {
+                return
+            }
+            let imgDeleteIdPrefix = event
+            if (event instanceof Event) {
+                imgDeleteIdPrefix = event.target['id']
+            }
+            let imgDelete=document.getElementById(imgDeleteIdPrefix)
+            imgDelete.remove()
+        },
 
         /**
          *  初始化合同内容中的数据数据（合同第一次填写时使用）
@@ -674,7 +807,7 @@ export default {
                         let isFindValue = true
                         for (let oneKey of keys) {
                             targetValue = targetValue[oneKey]
-                            if(qzdwidKey&&qzdwidKey!=""){
+                            if(qzdwidKey&&qzdwidKey!=""&&qzdwid==""){
                                 qzdwid=targetValue[qzdwidKey]
                             }
                             if (!targetValue) {
@@ -693,7 +826,6 @@ export default {
                                 qzdwid="签章-"+(qzdwid?qzdwid:'')
                                 qzdwidHtml='<span class="sign-qzdwid">'+qzdwid+'</span><br>'
                             }
-                            qzdwidHtml=''
                             //签名字段特殊处理
                             inputDomCfg.value = targetValue || inputDomCfg.value
                             if (inputDomCfg.value) {
@@ -724,6 +856,25 @@ export default {
                                 inputDom.innerHTML =  `<img class="qrcode-img" src="${inputDomCfg.value}" />`
                             }else{
                                 inputDom.innerHTML = `<img class="qrcode-img print-display-none" src="${this.baseUrl + '/img/QRCode-holder.png'}"/>`
+                            }
+                        }else if(this.isFjInput(inputDomCfg)){
+                            //console.log('targetValue',targetValue)
+                            inputDomCfg.value = targetValue || inputDomCfg.value
+                            console.info(inputDomCfg.value);
+                            if (inputDomCfg.value instanceof Array) {
+                                if (inputDomCfg.value.length > 0) {
+                                    let html = ''
+                                    for (let base64 of inputDomCfg.value) {
+                                        html += `<img class="fj-img" src="${base64}"/>`
+                                    }
+                                    inputDom.innerHTML = html
+                                } else {
+                                    inputDom.innerHTML = `<img class="fj-img print-display-none" src=""/>`
+                                }
+                            } else if(inputDomCfg.value.indexOf('#') === -1){
+                                inputDom.innerHTML = `<img class="fj-img" src="${inputDomCfg.value}" />`
+                            } else {
+                                inputDom.innerHTML = `<img class="fj-img print-display-none" src=""/>`
                             }
                         } else {
                             if (isFindValue) {
@@ -761,9 +912,30 @@ export default {
                     }
                 }
             }
+
+            if(!this.isEditable){
+                let picDelDomList = document.getElementsByClassName('fj-img-delete')
+                for (let dom of picDelDomList) {
+                    dom.style.display ='none'
+                }
+                let picFileDomList = document.getElementsByClassName('picture_sc')
+                for (let dom of picFileDomList) {
+                    dom.style.display ='none'
+                }
+            }else{
+                let picDelDomList = document.getElementsByClassName('fj-img-delete')
+                for (let dom of picDelDomList) {
+                    dom.style.display ='block'
+                }
+                let picFileDomList = document.getElementsByClassName('picture_sc')
+                for (let dom of picFileDomList) {
+                    dom.style.display ='block'
+                }
+
+            }
+
             //保存合同信息
             await this.saveContractOnInit()
-
 
             //缓存一份原有的配置信息
             this.originInputCfgInfo = {...this.inputCfgInfo}
@@ -1013,6 +1185,7 @@ export default {
                 //缓存一份原始的html,保存时使用
                 this.originHtml = editContentHtml
             }
+
         }
     },
     async mounted() {
@@ -1102,7 +1275,9 @@ export default {
         window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
         window[CHECKBOX_CLICK_HANDLER_NAME] = this.checkboxClickEventHandler
         window[SWITCH_CLICK_HANDLER_NAME] = this.switchClickEventHandler
-
+        window[PICTURE_CLICK_HANDLER_NAME] = this.pictureClickEventHandler
+        window[PICTURE_CHANGE_HANDLER_NAME] = this.onFileChangeEventHandler
+        window[PICTURE_DELETE_HANDLER_NAME] = this.fileDeleteEventHandler
     },
 }
 </script>
@@ -1240,8 +1415,7 @@ export default {
 
         .sign-img {
             display: inline;
-            width: 300px;
-            height: 100px;
+            width: calc(100%);
             vertical-align: top;
         }
         .qrcode-img {
@@ -1253,6 +1427,23 @@ export default {
         }
         u {
             word-break: break-word;
+        }
+        .fj-img{
+            display: inline;
+            width: 100%;
+            vertical-align: top;
+        }
+        .fj-img-delete{
+            margin: 0;
+            padding: 0;
+            padding-left: calc(100% - 40px);
+            font-size: 16px;
+            font-family: SimSun;
+            line-height: 1.5;
+            color: red;
+        }
+        .color-picsc{
+            color: #2ce6a2;
         }
     }
 }

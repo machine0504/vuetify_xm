@@ -28,7 +28,7 @@
 			</template>
 			
 			<!-- 合同维护 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0 && +modulesData.hd.ywxlxh!=18297">
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(ht, index) in htwh">
 					<template>
 						<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
@@ -48,7 +48,7 @@
 			</template>
 			
 			<!-- 合同预览 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0 && +modulesData.hd.ywxlxh!=18297">
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(ht, index) in htyl">
 					<template>
 						{{initTabFn(`tab_htyl_${index}`)}}
