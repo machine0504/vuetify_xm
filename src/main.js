@@ -180,7 +180,7 @@ Vue.prototype.$xtmc=''
 
 //页面的配置
 import Bitconfig from '@/common/bitconfig.js'
-Vue.prototype.$config = Bitconfig;
+Vue.prototype.$bitconfig = Bitconfig;
 
 new Vue({
   vuetify,

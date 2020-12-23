@@ -88,7 +88,7 @@
 											v-model="gr.dz"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$config.showZFTC(ywdy.hddy)">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)">
 										<bit-radio
 											:disabled="!canEdit()&&+gr.sfyx!=1"
 											:required="canEdit()||gr.sfyx==1"
@@ -102,7 +102,7 @@
 									</v-col>
 									<!-- 家庭成员 -->
 									<template  v-if="isStaff=='是'">
-										<familyMembers :ref="`tab_jtcy_0`" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff"></familyMembers>
+										<familyMembers :ref="`tab_yd_jtcy_${index}`" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff"></familyMembers>
 									</template>
 								</template>
 								<!-- 经办人 -->

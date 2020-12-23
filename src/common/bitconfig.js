@@ -9,7 +9,7 @@ import Vue from 'vue';
 //住房套次
 const ZFTC_LIST = ['铜陵','连云港','盐城'] ;
 //所在层
-const SZC_LIST = ['铜陵'];
+const SZC_LIST = ['铜陵','盐城'];
 
 
 //================//
