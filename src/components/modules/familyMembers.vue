@@ -10,7 +10,7 @@
 						<template v-if="spouseLen<1">
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 								<bit-title title="添加配偶">
-									<template slot="btn">
+									<template slot="btn" v-if="canEdit&&isStaff=='是'">
 										<v-btn title="添加" class="add-btn px-0" depressed text color="primary" @click="addSpouseFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 									</template>
 								</bit-title>
@@ -79,7 +79,7 @@
 						<template>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 								<bit-title title="添加未成年子女">
-									<template slot="btn">
+									<template slot="btn" v-if="canEdit&&isStaff=='是'">
 										<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addChildrenFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 									</template>
 								</bit-title>
