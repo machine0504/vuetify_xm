@@ -62,6 +62,16 @@
         <v-col cols="12" sm="6">
           <v-text-field
             dense
+            prepend-icon="mdi-wechat"
+            label="微信号"
+            color="#9575cd"
+            :rules="Wxnorules"
+            v-model="wxno"
+          ></v-text-field>
+        </v-col>
+        <v-col cols="12" sm="6">
+          <v-text-field
+            dense
             prepend-icon="mdi-lock"
             label="登录密码"
             :maxlength="18"
@@ -114,6 +124,7 @@ export default {
       content: "",
       Idcard: "",
       grqch: "",
+      wxno:"",
       lxdh: "",
       dlmm: "",
       uuid: "",
@@ -132,6 +143,7 @@ export default {
           "身份证格式不正确"
       ],
       Namerules: [v => !!v || "姓名不能为空"],
+      Wxnorules:[v => !!v || "微信号不能为空"],
       Mobilerules: [
         v => !!v || "手机号不能为空",
         v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
@@ -181,6 +193,7 @@ export default {
       this.$router.replace('/agreement?id=1')
     },
     async goPage2() {//不需要短信验证和实名认证
+    if (this.$refs.form.validate()) {
       await this.$http
         .post("/v1/user/register", {
           grqch: this.grqch,
@@ -189,6 +202,7 @@ export default {
           lxdh: this.lxdh,
           dlzh: this.lxdh,
           dlmm: this.dlmm,
+          wxno: this.wxno,
           smrz: 1,
           smrz_uuid: "smrz_uuid",
           smrz_auth: "smrz_auth"
@@ -219,6 +233,7 @@ export default {
           this.$message.error(err);
           console.log(err);
         });
+    }
     },
     goPage() {//需要短信验证和实名认证
       if (this.$refs.form.validate()) {
@@ -293,6 +308,7 @@ export default {
           zjlb: "居民身份证",
           zjhm: this.Idcard,
           lxdh: this.lxdh,
+          wxno: this.wxno,
           dlzh: this.lxdh,
           dlmm: this.dlmm,
           smrz: 1,

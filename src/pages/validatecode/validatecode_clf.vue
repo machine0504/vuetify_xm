@@ -432,15 +432,18 @@ export default {
 					this.modulesData = this.$bit.initKDXXFn(this.modulesData);
 					//银行扫码后先自动保存一次
 					if(this.autofill=='jd_dyq'&&this.ywdy.hddy.hdczqllb=='抵押权'){
-						await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res1=>{
-							this.ywbh = res1;
-							await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res2=>{
-								this.modulesData = await this.$bit.modulesDataFn(res2,this.ywdy.hddy);
-								if (callback) {
-									callback();
-								}
-							})
-						})
+						if (callback) {
+							callback();
+						}
+						// await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res1=>{
+						// 	this.ywbh = res1;
+						// 	await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res2=>{
+						// 		this.modulesData = await this.$bit.modulesDataFn(res2,this.ywdy.hddy);
+						// 		if (callback) {
+						// 			callback();
+						// 		}
+						// 	})
+						// })
 					}else{
 						if (callback) {
 							callback();
@@ -591,7 +594,8 @@ export default {
 							}
 						}
 						if(canValidateCode){
-							if(fillGR=='yd'&&this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
+							console.log(fillGR,this.confirmData.isYD)
+							if(fillGR=='yd'&&this.confirmData.isYD=='是'){
 								this.btnType = {
 									tip: '请确认以上信息,如实无误!',
 									btns: [
@@ -625,7 +629,7 @@ export default {
 									]
 								}; 
 							}
-							if(fillGR=='jd'){
+							if(fillGR=='jd'&&this.confirmData.isJD=='是'){
 								if(fillQL=='dyq'){
 									this.btnType = {
 										tip: '请确认以上信息,如实无误!',
@@ -653,7 +657,7 @@ export default {
 																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
 																		await this.$loading.hide();
 																		await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																			await this.$bit.router.replace('/list_lsjl');
+																			this.$bit.shareCodeFn(shareConfig3, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`,false);
 																		}}])
 																	})
 																})

@@ -84,6 +84,16 @@
       <v-col cols="12" sm="6">
         <v-text-field
           dense
+          prepend-icon="mdi-phone-in-talk-outline"
+          label="单位联系电话"
+          color="#9575cd"
+          v-model="dwlxdh"
+          :rules="rules"
+        ></v-text-field>
+      </v-col>
+      <v-col cols="12" sm="6">
+        <v-text-field
+          dense
           prepend-icon="mdi-clipboard-list-outline"
           label="企业资质证书号"
           color="#9575cd"
@@ -163,7 +173,7 @@ export default {
       zzjgdm: "",
       book: "",
       person: "",
-      mobile: "",
+      dwlxdh: "",
       items: [],
       isLoading: false,
       frdbzjmc: "",

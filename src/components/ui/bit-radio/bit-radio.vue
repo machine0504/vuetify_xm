@@ -102,6 +102,10 @@ export default {
 			type: Boolean,
 			default: false
 		},
+		noDefault:{
+			type: Boolean,
+			default: false
+		}
 	},
 	data() {
 		return {

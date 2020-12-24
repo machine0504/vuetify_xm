@@ -72,9 +72,9 @@
 											v-model="gr.lxdh"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="gr.zjlb=='居民身份证'">
 										<bit-input 
-											:disabled="!canEdit()&&+gr.sfyx!=1"
+											disabled
 											auto-grow 
 											label="微信号" 
 											v-model="gr.wxno"
@@ -82,7 +82,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											:disabled="!canEdit()&&+gr.sfyx!=1"
+											disabled
 											auto-grow 
 											label="联系地址" 
 											v-model="gr.dz"
@@ -102,7 +102,7 @@
 									</v-col>
 									<!-- 家庭成员 -->
 									<template  v-if="isStaff=='是'">
-										<familyMembers :ref="`tab_yd_jtcy_${index}`" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff"></familyMembers>
+										<familyMembers :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff"></familyMembers>
 									</template>
 								</template>
 								<!-- 经办人 -->
@@ -117,7 +117,6 @@
 											:items="dllbOpts" 
 											itemValue="dicKey" 
 											itemText="dicValue"
-											:rules="formRules.NOEmpty"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -127,7 +126,6 @@
 											auto-grow 
 											label="代理人全称" 
 											v-model="gr.grqch"
-											:rules="formRules.NOEmpty"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -137,7 +135,6 @@
 											auto-grow 
 											label="电话号码" 
 											v-model="gr.lxdh"
-											:rules="formRules.NOEmpty"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -215,6 +212,7 @@ export default {
 		};
 	},
 	async created() {
+		console.log(1254,this.data.yd_gr)
 		await this.getGrlbDicFn(this.ywdy.hddy);
 	},
 	watch: {},

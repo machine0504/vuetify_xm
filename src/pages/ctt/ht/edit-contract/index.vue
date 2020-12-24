@@ -637,7 +637,7 @@ export default {
             let fileId=inputId+"_file"
             let fileObj=document.getElementById(fileId)
             if (fileObj && fileObj.files && fileObj.files[0]) {
-                console.log('fileObj',fileObj.files)
+                //console.log('fileObj',fileObj.files)
                 dataURL = windowURL.createObjectURL(fileObj.files[0])
 
                 // 生成一个文件读取的对象
@@ -816,7 +816,7 @@ export default {
                             }
                         }
                         if (this.isSignInput(inputDomCfg)) {
-                            console.log('inputDomCfg',inputDomCfg)
+                            //console.log('inputDomCfg',inputDomCfg)
                             var classVal = inputDom.getAttribute("class");
                             classVal = classVal.concat(" text-link");
                             inputDom.setAttribute("class",classVal );
@@ -860,7 +860,7 @@ export default {
                         }else if(this.isFjInput(inputDomCfg)){
                             //console.log('targetValue',targetValue)
                             inputDomCfg.value = targetValue || inputDomCfg.value
-                            console.info(inputDomCfg.value);
+                            //console.info(inputDomCfg.value);
                             if (inputDomCfg.value instanceof Array) {
                                 if (inputDomCfg.value.length > 0) {
                                     let html = ''
@@ -1416,6 +1416,8 @@ export default {
         .sign-img {
             display: inline;
             width: calc(100%);
+            max-width:300px;
+            max-height: 100px;
             vertical-align: top;
         }
         .qrcode-img {

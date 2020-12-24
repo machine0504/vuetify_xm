@@ -43,6 +43,16 @@
       ></v-textarea>
     </v-col>
     <v-col cols="12" sm="6">
+        <v-text-field
+          dense
+          prepend-icon="mdi-phone-in-talk-outline"
+          label="单位联系电话"
+          color="#9575cd"
+          v-model="dwlxdh"
+          :rules="rules"
+        ></v-text-field>
+    </v-col>
+    <v-col cols="12" sm="6">
       <v-text-field
         dense
         prepend-icon="mdi-account"
@@ -110,7 +120,7 @@ export default {
       card: "",
       book: "",
       person: "",
-      mobile: "",
+      dwlxdh: "",
       items: [],
       isLoading: false,
       search: null,
