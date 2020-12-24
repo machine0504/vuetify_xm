@@ -1371,7 +1371,7 @@ const confirmDataFn = (confirmData,modulesData,hddy)=>{
 			returnConfirmData.jd_brsfty = val.qlrsfty?val.qlrsfty:'';
 		}
 		if(val.qllb==hddy.hdczqllb&&val.sfyd=='已登'&&val.grqch==grInfo.grqch&&val.zjhm==grInfo.zjhm){
-			returnConfirmData.jd_brsfty = val.qlrsfty?val.qlrsfty:'';
+			returnConfirmData.yd_brsfty = val.qlrsfty?val.qlrsfty:'';
 		}
 		if(val.qllb==hddy.hdczqllb&&val.sfyd=='将登'&&val.grqch==jdXgr.grqch&&val.zjhm==jdXgr.zjhm){
 			returnConfirmData.jd_xgrsfty = val.qlrsfty?val.qlrsfty:'';

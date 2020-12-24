@@ -74,7 +74,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="gr.zjlb=='居民身份证'">
 										<bit-input 
-											:disabled="!canEdit()&&+gr.sfyx!=1"
+											disabled
 											auto-grow 
 											label="微信号" 
 											v-model="gr.wxno"
@@ -82,7 +82,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											:disabled="!canEdit()&&+gr.sfyx!=1"
+											disabled
 											auto-grow 
 											label="联系地址" 
 											v-model="gr.dz"

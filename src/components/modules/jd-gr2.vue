@@ -43,30 +43,23 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											:disabled="!canEdit()||isStaff!='是'" 
-											required 
+											disabled
 											auto-grow 
 											label="全称" 
 											v-model="gr.grqch"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select
-											:disabled="!canEdit()" 
-											noDefault
-											required 
+										<bit-input
+											disabled
 											auto-grow 
 											label="证件名称" 
-											v-model="gr.zjlb" 
-											:items="tempSelectList.zjzl_ty" 
-											itemValue="dickey" 
-											itemText="dicvalue" 
-										></bit-select>
+											v-model="gr.zjlb"
+										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											:disabled="!canEdit()" 
-											required 
+											disabled
 											auto-grow 
 											label="证件号码" 
 											v-model="gr.zjhm"
@@ -75,7 +68,6 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showHJ()">
 										<bit-input 
 											:disabled="!canEdit()" 
-											required 
 											auto-grow 
 											label="户籍" 
 											v-model="gr.hj"
@@ -84,8 +76,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											:disabled="!canEdit()" 
-											required 
+											disabled 
 											auto-grow 
 											label="电话号码" 
 											v-model="gr.lxdh"
@@ -93,7 +84,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="gr.zjlb=='居民身份证'">
 										<bit-input 
-											:disabled="!canEdit()&&+gr.sfyx!=1"
+											disabled
 											auto-grow 
 											label="微信号" 
 											v-model="gr.wxno"
@@ -101,7 +92,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											:disabled="!canEdit()&&+gr.sfyx!=1"
+											disabled
 											auto-grow 
 											label="联系地址" 
 											v-model="gr.dz"
