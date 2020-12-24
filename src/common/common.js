@@ -935,6 +935,7 @@ const	getLxxxFn = async(modulesData,hddy)=>{
 						}).then(res => {
 							val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
 							val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
+							val.dz = res.dz ? res.dz : val.dz ? val.dz : '';
 							yd_gr_count++;
 							if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
 								resolve(modulesData);
@@ -960,6 +961,7 @@ const	getLxxxFn = async(modulesData,hddy)=>{
 						}).then(res => {
 							val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
 							val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
+							val.dz = res.dz ? res.dz : val.dz ? val.dz : '';
 							jd_gr_count++;
 							if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
 								resolve(modulesData);
