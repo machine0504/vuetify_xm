@@ -212,6 +212,7 @@ export default {
 		};
 	},
 	async created() {
+		console.log(1254,this.data.yd_gr)
 		await this.getGrlbDicFn(this.ywdy.hddy);
 	},
 	watch: {},

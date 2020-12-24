@@ -282,6 +282,7 @@ export default {
               fzrqch: this.$refs.company.wtdlrqc,
               fzrzjhm: this.$refs.company.wtdlrzjhm,
               fzrlxdh: this.$refs.company.wtdlrlxdh,
+              dwlxdh:this.$refs.company.dwlxdh
             })
             .then((res) => {
               if (res.newUserID) {
@@ -325,6 +326,7 @@ export default {
               fzrqch: this.$refs.money.wtdlrqc,
               fzrzjhm: this.$refs.money.wtdlrzjhm,
               fzrlxdh: this.$refs.money.wtdlrlxdh,
+              dwlxdh:this.$refs.money.dwlxdh
             })
             .then((res) => {
               if (res.newUserID) {
@@ -366,6 +368,7 @@ export default {
               fzrqch: this.$refs.government.wtdlrqc,
               fzrzjhm: this.$refs.government.wtdlrzjhm,
               fzrlxdh: this.$refs.government.wtdlrlxdh,
+              dwlxdh:this.$refs.government.dwlxdh
             })
             .then((res) => {
               if (res.newUserID) {
@@ -411,6 +414,7 @@ export default {
               fzrqch: this.$refs.resouce.wtdlrqc,
               fzrzjhm: this.$refs.resouce.wtdlrzjhm,
               fzrlxdh: this.$refs.resouce.wtdlrlxdh,
+              dwlxdh:this.$refs.resouce.dwlxdh
             })
             .then((res) => {
               if (res.newUserID) {
@@ -453,6 +457,7 @@ export default {
               fzrqch: this.$refs.other.wtdlrqc,
               fzrzjhm: this.$refs.other.wtdlrzjhm,
               fzrlxdh: this.$refs.other.wtdlrlxdh,
+              dwlxdh:this.$refs.other.dwlxdh
             })
             .then((res) => {
               if (res.newUserID) {
@@ -499,6 +504,7 @@ export default {
               fzrqch: this.$refs.bz.wtdlrqc,
               fzrzjhm: this.$refs.bz.wtdlrzjhm,
               fzrlxdh: this.$refs.bz.wtdlrlxdh,
+              dwlxdh:this.$refs.bz.dwlxdh
             })
             .then((res) => {
               if (res.newUserID) {

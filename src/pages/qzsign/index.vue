@@ -185,10 +185,11 @@ export default {
     submit() {
       if (this.$refs.form.validate()) {
         this.$http
-          .get(`/download?cont=${this.dwmc}&num=${this.fwm}&dwid=${this.dwid}`)
+          .get(`/seal/download?cont=${this.dwmc}&num=${this.fwm}&dwid=${this.dwid}`)
           .then((res) => {
+            console.log(res)
             this.submitShow = true;
-            this.src = "data:image/jpeg;base64," + res;
+            this.src = "data:image/jpeg;base64," + res.data;
           });
       }
     },
@@ -211,7 +212,7 @@ export default {
         this.$bit.router.push("/pdf-view", {
           pdfUrl: encodeURIComponent(
             window.baseConfig.baseUrl +
-              `/result?dwid=${this.dwid}&password=${this.password}`
+              `/seal/result?dwid=${this.dwid}&password=${this.password}`
           ),
         });
       }
@@ -231,7 +232,7 @@ export default {
           let fileFormData = new FormData();
           fileFormData.append("file", this.files);
           fileFormData.append("dwid", this.dwid);
-          this.$http.post("/upload", fileFormData).then((res) => {
+          this.$http.post("/seal/upload", fileFormData).then((res) => {
             this.$confirm("上传成功！是否试签?", [
               {
                 text: "否",
