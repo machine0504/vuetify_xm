@@ -48,12 +48,12 @@
 											auto-grow 
 											label="全称" 
 											v-model="gr.grqch"
-											:rules="formRules.NOEmpty"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
-											:disabled="!canEdit()||isStaff!='是'" 
+											:disabled="!canEdit()" 
+											noDefault
 											required 
 											auto-grow 
 											label="证件名称" 
@@ -61,22 +61,20 @@
 											:items="tempSelectList.zjzl_ty" 
 											itemValue="dickey" 
 											itemText="dicvalue" 
-											:rules="formRules.NOEmpty"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											:disabled="!canEdit()||isStaff!='是'" 
+											:disabled="!canEdit()" 
 											required 
 											auto-grow 
 											label="证件号码" 
 											v-model="gr.zjhm"
-											:rules="formRules.NOEmpty"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showHJ()">
 										<bit-input 
-											:disabled="!canEdit()||isStaff!='是'" 
+											:disabled="!canEdit()" 
 											required 
 											auto-grow 
 											label="户籍" 
@@ -86,15 +84,14 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											:disabled="!canEdit()||isStaff!='是'" 
+											:disabled="!canEdit()" 
 											required 
 											auto-grow 
 											label="电话号码" 
 											v-model="gr.lxdh"
-											:rules="formRules.NOEmpty"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="gr.zjlb=='居民身份证'">
 										<bit-input 
 											:disabled="!canEdit()&&+gr.sfyx!=1"
 											auto-grow 
@@ -110,7 +107,7 @@
 											v-model="gr.dz"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)&&gr.zjlb=='居民身份证'">
 										<bit-radio
 											:disabled="!canEdit()&&+gr.sfyx!=1"
 											:required="canEdit()||+gr.sfyx==1"
@@ -161,7 +158,6 @@
 											auto-grow 
 											label="代理人全称" 
 											v-model="gr.grqch"
-											:rules="formRules.NOEmpty"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -171,7 +167,6 @@
 											auto-grow 
 											label="电话号码" 
 											v-model="gr.lxdh"
-											:rules="formRules.NOEmpty"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

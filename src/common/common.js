@@ -702,6 +702,7 @@ const addJDGRFn = (modulesData,hddy,grData)=>{
 		if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 			//个人
 			modulesData.jd_gr.push({
+				dwlb:grInfo.dwinfo.dwlb,
 				qllb: hddy.hdczqllb,
 				grlb: retrunGRLBFn(hddy).jd,
 				grqch: grInfo.grqch?grInfo.grqch:'',
@@ -720,6 +721,7 @@ const addJDGRFn = (modulesData,hddy,grData)=>{
 		}else{
 			//单位
 			modulesData.jd_gr.push({
+				dwlb:grInfo.dwinfo.dwlb,
 				qllb: hddy.hdczqllb,
 				grlb: retrunGRLBFn(hddy).jd,
 				grqch: grInfo.dwinfo.dwqch?grInfo.dwinfo.dwqch:'',
@@ -1393,13 +1395,13 @@ const canEditJDFn = (data,confirm)=>{
 	}else{
 		canEditBoolean = false;
 	}
-	console.log('同意:',canEditBoolean)
+	console.log('同意1:',canEditBoolean)
 	return canEditBoolean
 }
 const canEditYDFn = (data,confirm)=>{
 	let canEditBoolean = false;
 	if(data.hd.hdwzh=='首活动'){
-		if(confirm.isYDXgr=='是'&&confirm.yd_xgrsfty!='同意'&&confirm.yd_qlrsfty!='同意'){
+		if(confirm.isYDXgr=='是'&&confirm.yd_xgrsfty!='同意'&&confirm.yd_qlrsfty!='同意'&&confirm.jd_qlrsfty!='同意'){
 			canEditBoolean = true;
 		}else{
 			canEditBoolean = false;
@@ -1407,6 +1409,7 @@ const canEditYDFn = (data,confirm)=>{
 	}else{
 		canEditBoolean = false;
 	}
+	console.log('同意2:',canEditBoolean)
 	return canEditBoolean;
 }
 
@@ -1439,6 +1442,7 @@ const canEditFn = (data,confirm,ywdy)=>{
 	}else{
 		canEditBoolean = false;
 	}
+	console.log('同意3:',canEditBoolean)
 	return canEditBoolean;
 }
 

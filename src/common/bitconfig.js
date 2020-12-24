@@ -7,11 +7,11 @@ import Vue from 'vue';
 //===== 常量配置 =====//
 //================//
 //住房套次
-const ZFTC_LIST = ['铜陵','连云港'] ;
+const ZFTC_LIST = ['体验区','全部'] ;
 //所在层
-const SZC_LIST = ['铜陵'];
+const SZC_LIST = ['体验区','铜陵'];
 //户籍
-const HJ_LIST = []
+const HJ_LIST = ['体验区']
 
 //================//
 //===== 方法 =====//
@@ -20,7 +20,7 @@ const HJ_LIST = []
 const containVersionTypeFn = (list)=>{
 	let versionType = window.baseConfig.versionType;
 	versionType = versionType.replace('测试','').replace('市','').replace('县','');
-	if(list.indexOf(versionType)!=-1){
+	if(list.indexOf(versionType)!=-1||list.indexOf('全部')!=-1){
 		return true;
 	}else{
 		return false;
@@ -34,7 +34,7 @@ const containVersionTypeFn = (list)=>{
 //================//
 //住房套次
 const showZFTC = (hddy)=>{
-	if(hddy.hdczqllb=='所有权'&&hddy.hdbgdnr.indexOf('转移')!=-1){	
+	if((hddy.hdczqllb=='所有权'||hddy.hdczqllb=='抵押权')&&hddy.hdbgdnr.indexOf('转移')!=-1){	
 		if(containVersionTypeFn(ZFTC_LIST)){
 			return true;
 		}else{
