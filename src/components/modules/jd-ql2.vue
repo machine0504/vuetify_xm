@@ -2,8 +2,8 @@
 	<!-- 将登权利 -->
 	<div class="modules-div">
 		<v-form ref="form_jd_ql2" lazy-validation>
-			<div class="bit-title" v-if="!notitle">
-				<bit-title :title="title">
+			<div class="bit-title" v-if="!notitle||ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
+				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?'抵押权':title">
 					<template slot="btn" v-if="canEdit()">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addQlFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template>
@@ -152,7 +152,7 @@
 				<template v-if="data.jd_ql.dyq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.dyq" :key="'index_jd_ql_dyq' + index">
 						<v-card outlined>
-							<div class="del-btn-div" v-if="canEdit()">
+							<div class="del-btn-div" v-if="canEdit()&&ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 							</div>
 							<v-card-text class="pa-1 pb-3 pt-1">

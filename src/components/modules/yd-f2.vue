@@ -110,7 +110,8 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showSZC()">
 										<bit-input 
-											required
+											:disabled="!canEdit()||isStaff!='是'"
+											:required="canEdit()&&isStaff=='是'"
 											auto-grow 
 											label="所在层"
 											v-model="f.qsc"
@@ -175,7 +176,8 @@ export default {
 	components: {},
 	data() {
 		return {
-			formRules
+			formRules,
+			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy)
 		};
 	},
 	created() {},
@@ -189,7 +191,12 @@ export default {
 			return this.$refs.form_yd_f2.validate();
 		},
 		canEdit(){
-			return this.$bit.canEditYDFn(this.data,this.confirm);
+			if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+				return true;
+			}else{
+				return this.$bit.canEditYDFn(this.data,this.confirm);
+			}
+			
 		}
 	}
 };
