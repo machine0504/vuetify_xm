@@ -11,7 +11,7 @@ const ZFTC_LIST = ['铜陵','连云港'] ;
 //所在层
 const SZC_LIST = ['铜陵'];
 //户籍
-const HJ_LIST = ['北海']
+const HJ_LIST = []
 
 //================//
 //===== 方法 =====//
