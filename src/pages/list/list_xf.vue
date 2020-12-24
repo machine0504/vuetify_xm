@@ -182,9 +182,14 @@ export default {
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
-					this.isLoad = false;
-					await this.$loading.hide();
-					//await this.getListDataFn();
+					//个人不初始加载
+					//单位初始加载
+					if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
+						await this.getListDataFn();
+					}else{
+						this.isLoad = false;
+						await this.$loading.hide();
+					}
 				});
 			}else{
 				this.$confirm('业务序号不能为空!', [{ text: '知道了' }]);
