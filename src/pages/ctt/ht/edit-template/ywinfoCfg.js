@@ -10,6 +10,7 @@ let jdrItems = [
     {name: '联系电话', id: 'jdr#lxdh'},
     {name: '微信号', id: 'jdr#wxh'},
     {name: '联系地址', id: 'jdr#lxdz'},
+    {name: '交易者性质', id: 'jdr#jyzxz'},
     {name: '签名', id: 'jdr#qm'},
     {name: '法人', id: 'jdr#fr'},
     {name: '法人联系电话', id: 'jdr#frlxdh'},
@@ -28,6 +29,7 @@ let ydrItems = [
     {name: '联系电话', id: 'ydr#lxdh'},
     {name: '微信号', id: 'ydr#wxh'},
     {name: '联系地址', id: 'ydr#lxdz'},
+    {name: '交易者性质', id: 'ydr#jyzxz'},
     {name: '企业资质证书号', id: 'ydr#zzzjhm'},
     {name: '签名', id: 'ydr#qm'},
     {name: '法人', id: 'ydr#fr'},
@@ -57,6 +59,7 @@ let jdwItems = [
     {name: '起始层', id: 'jdw#qsc'},
     {name: '终止层', id: 'jdw#zhzhc'},
     {name: '名义层', id: 'jdw#mylc'},
+    {name: '层高', id: 'jdw#cg'},
     {name: '户坐落', id: 'jdw#hzl'},
     {name: '建筑结构', id: 'jdw#jzjg'},
     {name: '规划用途', id: 'jdw#ghyt'},
@@ -92,6 +95,7 @@ let ydwItems = [
     {name: '起始层', id: 'ydw#qsc'},
     {name: '终止层', id: 'ydw#zhzhc'},
     {name: '名义层', id: 'ydw#mylc'},
+    {name: '层高', id: 'ydw#cg'},
     {name: '户坐落', id: 'ydw#hzl'},
     {name: '建筑结构', id: 'ydw#jzjg'},
     {name: '规划用途', id: 'ydw#ghyt'},
@@ -222,6 +226,7 @@ let jjjgItems = [
     {name: '代理人证件号码', id: 'jjjg#dlrzjhm'},
     {name: '代理人联系电话', id: 'jjjg#dlrlxdh'},
     {name: '代理人联系地址', id: 'jjjg#dlrlxdz'},
+    {name: '代理人签名', id: 'jjjg#dlrqm'},
 ]
 
 let fjxxItems = [
@@ -549,6 +554,7 @@ let translateBaseData = (data) => {
     jdrResult.lxdh = joinArrayObjProp(sourceData, 'lxdh')
     jdrResult.wxh = joinArrayObjProp(sourceData, 'wxh')
     jdrResult.lxdz = joinArrayObjProp(sourceData, 'lxdz')
+    jdrResult.jyzxz = joinArrayObjProp(sourceData, 'jyzxz')
     jdrResult.fr = joinArrayObjPropNoRepeat(sourceData, 'fr')
     jdrResult.frlxdh = joinArrayObjPropNoRepeat(sourceData, 'frlxdh')
     jdrResult.dlrmc = joinArrayObjPropNoRepeat(sourceData, 'dlrmc')
@@ -573,6 +579,7 @@ let translateBaseData = (data) => {
     ydrResult.lxdh = joinArrayObjProp(sourceData, 'lxdh')
     ydrResult.wxh = joinArrayObjProp(sourceData, 'wxh')
     ydrResult.lxdz = joinArrayObjProp(sourceData, 'lxdz')
+    ydrResult.jyzxz = joinArrayObjProp(sourceData, 'jyzxz')
     ydrResult.fr = joinArrayObjPropNoRepeat(sourceData, 'fr')
     ydrResult.frlxdh = joinArrayObjPropNoRepeat(sourceData, 'frlxdh')
     ydrResult.dlrmc = joinArrayObjPropNoRepeat(sourceData, 'dlrmc')
