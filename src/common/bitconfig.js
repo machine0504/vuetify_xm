@@ -7,10 +7,11 @@ import Vue from 'vue';
 //===== 常量配置 =====//
 //================//
 //住房套次
-const ZFTC_LIST = ['铜陵','连云港','盐城'] ;
+const ZFTC_LIST = ['铜陵','连云港'] ;
 //所在层
-const SZC_LIST = ['铜陵','盐城'];
-
+const SZC_LIST = ['铜陵'];
+//户籍
+const HJ_LIST = []
 
 //================//
 //===== 方法 =====//
@@ -51,6 +52,14 @@ const showSZC = ()=>{
 		return false;
 	}
 }
+//户籍
+const showHJ = ()=>{
+	if(containVersionTypeFn(HJ_LIST)){
+		return true;
+	}else{
+		return false;
+	}
+}
 
 
 
@@ -59,5 +68,6 @@ const showSZC = ()=>{
 
 export default{
 	showZFTC,
-	showSZC
+	showSZC,
+	showHJ
 }
