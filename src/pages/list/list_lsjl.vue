@@ -139,7 +139,6 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(callback){
-			this.listData = [];
 			let getData = {
 				rows: this.pageData.pageSize,
 				page: this.pageData.currPageNo,
@@ -150,6 +149,7 @@ export default {
 			}
 			await this.$loading.show();
 			await this.$api.getHandleBussDataList(getData).then(async res => {
+					this.listData = [];
 					if (res.rows.length > 0) {
 						this.listData = res.rows;
 						this.pageData.pageSize = +res.pageSize;
