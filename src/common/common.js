@@ -1285,7 +1285,7 @@ const xszcFn = async(data,hddy,callback)=>{
 				}
 			}else{
 				Vue.prototype.$loading.hide();
-				Vue.prototype.$confirm(res.msg,[text:'知道了']);
+				Vue.prototype.$confirm(res.msg,[{text:'知道了'}]);
 			}	
 		}).catch(err=>{
 			Vue.prototype.$loading.hide();
@@ -1307,7 +1307,7 @@ const xgzcFn = async(ywbh,hddy,callback)=>{
 				}
 			}else{
 				Vue.prototype.$loading.hide();
-				Vue.prototype.$confirm(res.msg,[text:'知道了']);
+				Vue.prototype.$confirm(res.msg,[{text:'知道了'}]);
 			}
 		}).catch(err=>{
 			Vue.prototype.$loading.hide();
