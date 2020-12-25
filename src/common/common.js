@@ -1279,9 +1279,14 @@ const xszcFn = async(data,hddy,callback)=>{
 			return val.grlb=='出让方'
 		})
 		Vue.prototype.$api.checkxszc({bdcdyh:data.yd_f.zhlist[0].hlist[0].hdjdydm,qlr:qlrArr}).then(res=>{
-			if(callback){
-				callback();
-			}
+			if(res.status==true){
+				if(callback){
+					callback();
+				}
+			}else{
+				Vue.prototype.$loading.hide();
+				Vue.prototype.$confirm(res.msg,[text:'知道了']);
+			}	
 		}).catch(err=>{
 			Vue.prototype.$loading.hide();
 		})
@@ -1296,8 +1301,13 @@ const xszcFn = async(data,hddy,callback)=>{
 const xgzcFn = async(ywbh,hddy,callback)=>{
 	if(hddy.hdczqllb=='所有权'){
 		Vue.prototype.$api.checkxgzc({ywbh: ywbh}).then(res=>{
-			if(callback){
-				callback();
+			if(res.status==true){
+				if(callback){
+					callback();
+				}
+			}else{
+				Vue.prototype.$loading.hide();
+				Vue.prototype.$confirm(res.msg,[text:'知道了']);
 			}
 		}).catch(err=>{
 			Vue.prototype.$loading.hide();
