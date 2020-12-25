@@ -500,56 +500,58 @@ export default {
 			
 			// 存量房
 			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-				if(isCA){
-					//目前串案 就只有买卖抵 买方分享二维码给银行
-					console.log('1')
-					this.btnType = {
-						tip: `请确认以上信息,如实无误!`,
-						btns:[
-							{
-								str: `下一步`,
-								color: '#FF9652',
-								fn: async () => {
-									if(this.formValidateFn()){
-										await this.$loading.show();
-										await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-											await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
-												console.log('下手信息:',res);
+				if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+					if(isCA){
+						//目前串案 就只有买卖抵 买方分享二维码给银行
+						console.log('1')
+						this.btnType = {
+							tip: `请确认以上信息,如实无误!`,
+							btns:[
+								{
+									str: `下一步`,
+									color: '#FF9652',
+									fn: async () => {
+										if(this.formValidateFn()){
+											await this.$loading.show();
+											await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+												await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
+													console.log('下手信息:',res);
+													await this.$loading.hide();
+													await this.$confirm('提交成功,请买方继续完成抵押业务!',[{text:'知道了',onPress:async()=>{
+														this.$bit.router.back();
+													}}])
+												});
+											})
+										}	
+									}
+								}
+							]
+						}
+					}else{
+						console.log('2')
+						this.btnType = {
+							tip: `请确认以上信息,如实无误!`,
+							btns:[
+								{
+									str: `提交管理部门审核`,
+									color: '#FF9652',
+									fn: async () => {
+										console.log('提交的数据:',this.modulesData,this.formValidateFn())
+										if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
+											await this.$loading.show();
+											await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 												await this.$loading.hide();
-												await this.$confirm('提交成功,请买方继续完成抵押业务!',[{text:'知道了',onPress:async()=>{
-													this.$bit.router.back();
-												}}])
-											});
-										})
-									}	
+												await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+															await this.$bit.router.replace('/list_lsjl');
+														}
+													}
+												]);
+											})
+										}
+									}
 								}
-							}
-						]
-					}
-				}else{
-					console.log('2')
-					this.btnType = {
-						tip: `请确认以上信息,如实无误!`,
-						btns:[
-							{
-								str: `提交管理部门审核`,
-								color: '#FF9652',
-								fn: async () => {
-									console.log('提交的数据:',this.modulesData,this.formValidateFn())
-									// if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-									// 	await this.$loading.show();
-									// 	await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-									// 		await this.$loading.hide();
-									// 		await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-									// 					await this.$bit.router.replace('/list_lsjl');
-									// 				}
-									// 			}
-									// 		]);
-									// 	})
-									// }
-								}
-							}
-						]
+							]
+						}
 					}
 				}
 				//串案提示

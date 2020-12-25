@@ -110,8 +110,17 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showSZC()">
 										<bit-input 
-											:disabled="!canEdit()||isStaff!='是'"
-											:required="canEdit()&&isStaff=='是'"
+											v-if="isStaff=='是'"
+											:disabled="!canEdit()"
+											:required="canEdit()"
+											auto-grow 
+											label="所在层"
+											v-model="f.qsc"
+											:rules="formRules.NOEmpty"
+										></bit-input>
+										<bit-input
+											v-else
+											disabled
 											auto-grow 
 											label="所在层"
 											v-model="f.qsc"

@@ -432,18 +432,15 @@ export default {
 					this.modulesData = this.$bit.initKDXXFn(this.modulesData);
 					//银行扫码后先自动保存一次
 					if(this.autofill=='jd_dyq'&&this.ywdy.hddy.hdczqllb=='抵押权'){
-						if (callback) {
-							callback();
-						}
-						// await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res1=>{
-						// 	this.ywbh = res1;
-						// 	await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res2=>{
-						// 		this.modulesData = await this.$bit.modulesDataFn(res2,this.ywdy.hddy);
-						// 		if (callback) {
-						// 			callback();
-						// 		}
-						// 	})
-						// })
+						await this.$bit.saveFn(this.modulesData,this.ywxh,this.ywbh).then(async res1=>{
+							this.ywbh = res1;
+							await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res2=>{
+								this.modulesData = await this.$bit.modulesDataFn(res2,this.ywdy.hddy);
+								if (callback) {
+									callback();
+								}
+							})
+						})
 					}else{
 						if (callback) {
 							callback();

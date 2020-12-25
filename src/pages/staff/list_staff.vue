@@ -38,11 +38,11 @@
 					v-model="selected"
 				>
 					<!-- 多选 -->
-					<!-- <template v-slot:top v-if="listData.length>1&&ywdy.hddy.hdjgx=='串案'&&versionType.indexOf('盐城')!=-1">
+					<template v-slot:top v-if="listData.length>1&&versionType.indexOf('盐城')!=-1">
 						<div style="width: 100%;height: 40px;line-height: 40px;display: flex;justify-content: flex-end;align-items: center;margin-right: -4px;">
 							<v-switch v-model="showSelect" label="住宅+车库(车位)"></v-switch>
 						</div>
-					</template> -->
+					</template>
 					<template v-slot:header.data-table-select></template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
@@ -85,7 +85,7 @@
 					<!-- 多选车位勾选抵押 -->
 					<template v-slot:item.sfcjdyyw="{ item }">
 						<!-- 业务办理 房 -->
-						<template>
+						<template v-if="ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
 							<span v-if="item.ghyt.indexOf('住宅') != -1">{{ sfcjdyywFn('是', item) }}</span>
 							<span v-else>
 								<v-radio-group v-model="item.sfcjdyyw" row>
@@ -195,15 +195,26 @@ export default {
 				val = false;
 			}
 			if(val){
-				this.headers = [
-					{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
-					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
-					{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
-					{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
-					{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
-					{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
-					{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcjdyyw' }
-				];
+				if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
+					this.headers = [
+						{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
+						{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
+						{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
+						{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
+						{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
+						{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
+						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcjdyyw' }
+					];
+				}else{
+					this.headers = [
+						{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
+						{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
+						{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
+						{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
+						{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
+						{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' }
+					];
+				}
 			}else{
 				this.headers = [
 					{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
@@ -262,12 +273,12 @@ export default {
 					bdcdyh: item.hdjdydm?item.hdjdydm:''
 				}
 			];
-			// if (this.versionType.indexOf('连云港')!=-1) {
-			// 	if (!item.hdjdydm || item.hdjdydm.length != 28) {
-			// 		await this.$confirm(`该房产尚未落宗,请先点击在线匹配前去落宗!`, [{ text: '知道了' }]);
-			// 		return false;
-			// 	}
-			// }
+			if (this.versionType.indexOf('连云港')!=-1) {
+				if (!item.hdjdydm || item.hdjdydm.length != 28) {
+					await this.$confirm(`该房产尚未落宗,请先点击在线匹配前去落宗!`, [{ text: '知道了' }]);
+					return false;
+				}
+			}
 			//判断能否做业务
 			if (item.infoComplete && item.infoComplete == true){
 				await this.$http.post('/v2/business/validateCanDone', yzData).then(async res=>{
@@ -281,7 +292,7 @@ export default {
 				await this.$confirm(`${item.infoCompleteTips}`, [{ text: '知道了' }]);
 			}
 		},
-		//申请多套 暂未做
+		//申请多套
 		async goApplyFn1() {
 			//判断：（选择长度大于1时）
 			//1. 有且只有一个是住宅 其他的为车库或则车位
@@ -329,17 +340,20 @@ export default {
 						canNext = false;
 						tipTxt = val.infoCompleteTips;
 					}
-					if (!val.sfcjdyyw || (val.sfcjdyyw != '是' && val.sfcjdyyw != '否')) {
-						canNext = false;
-						tipTxt = '请勾选车位是否抵押!';
+					if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
+						if (!val.sfcjdyyw || (val.sfcjdyyw != '是' && val.sfcjdyyw != '否')) {
+							canNext = false;
+							tipTxt = '请勾选车位是否抵押!';
+						}
 					}
+					
 				});
 				if (canNext) {
 					let yzData = {};
 					yzData.ywxh = this.ywxh;
 					yzData.fwxx = [...this.selected];
 					await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
-						this.$bit.router.push('/applyzy_clf', { ywxh: this.ywxh, ...this.searchData, houseArr: this.selected }, true);
+						this.$bit.router.push('/applyzy_staff', { ywxh: this.ywxh, ...this.searchData, houseArr: this.selected }, true);
 					});
 				} else {
 					await this.$confirm(`${tipTxt}`, [{ text: '知道了' }]);

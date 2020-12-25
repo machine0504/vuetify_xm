@@ -4,7 +4,7 @@
 		<v-form ref="form_jd_gr2" lazy-validation>
 			<div class="bit-title" v-if="!notitle">
 				<bit-title :title="title">
-					<template slot="btn">
+					<template slot="btn" v-if="canEdit()&&isStaff=='是'">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template>
 				</bit-title>
@@ -29,13 +29,25 @@
 								<!-- 权利人 -->
 								<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
-										<bit-select 
-											:disabled="!canEdit()||isStaff!='是'"
+										<bit-select
+											v-if="isStaff=='是'"
+											:disabled="!canEdit()" 
 											required 
 											auto-grow 
 											label="角色" 
 											v-model="gr.grlb" 
-											:items="isStaff=='是'?allOpts:grlbOpts" 
+											:items="allOpts" 
+											itemValue="dicKey" 
+											itemText="dicValue"
+											:rules="formRules.NOEmpty"
+										></bit-select>
+										<bit-select 
+											v-else
+											disabled
+											auto-grow 
+											label="角色" 
+											v-model="gr.grlb" 
+											:items="grlbOpts" 
 											itemValue="dicKey" 
 											itemText="dicValue"
 											:rules="formRules.NOEmpty"
@@ -43,6 +55,16 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
+											v-if="isStaff=='是'"
+											:disabled="!canEdit()" 
+											required
+											auto-grow 
+											label="全称" 
+											v-model="gr.grqch"
+											:rules="formRules.NOEmpty"
+										></bit-input>
+										<bit-input
+											v-else
 											disabled
 											auto-grow 
 											label="全称" 
@@ -50,7 +72,21 @@
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-select
+											v-if="isStaff=='是'"
+											:disabled="!canEdit()" 
+											noDefault
+											required 
+											auto-grow 
+											label="证件名称" 
+											v-model="gr.zjlb" 
+											:items="tempSelectList.zjzl_ty" 
+											itemValue="dickey" 
+											itemText="dicvalue" 
+											:rules="formRules.NOEmpty"
+										></bit-select>
 										<bit-input
+											v-else
 											disabled
 											auto-grow 
 											label="证件名称" 
@@ -58,7 +94,17 @@
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											v-if="isStaff=='是'"
+											:disabled="!canEdit()" 
+											required
+											auto-grow 
+											label="证件号码" 
+											v-model="gr.zjhm"
+											:rules="formRules.NOEmpty"
+										></bit-input>
 										<bit-input 
+											v-else
 											disabled
 											auto-grow 
 											label="证件号码" 
@@ -66,7 +112,17 @@
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showHJ()">
+										<bit-input
+											v-if="isStaff=='是'"
+											:disabled="!canEdit()" 
+											required
+											auto-grow 
+											label="户籍" 
+											v-model="gr.hj"
+											:rules="formRules.NOEmpty"
+										></bit-input>
 										<bit-input 
+											v-else
 											:disabled="!canEdit()" 
 											auto-grow 
 											label="户籍" 
@@ -75,7 +131,17 @@
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											v-if="isStaff=='是'"
+											:disabled="!canEdit()" 
+											required
+											auto-grow 
+											label="电话号码" 
+											v-model="gr.lxdh"
+											:rules="formRules.NOEmpty"
+										></bit-input>
 										<bit-input 
+											v-else
 											disabled 
 											auto-grow 
 											label="电话号码" 
@@ -83,7 +149,15 @@
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="gr.zjlb=='居民身份证'">
+										<bit-input
+											v-if="isStaff=='是'"
+											:disabled="!canEdit()" 
+											auto-grow 
+											label="微信号" 
+											v-model="gr.wxno"
+										></bit-input>
 										<bit-input 
+											v-else
 											disabled
 											auto-grow 
 											label="微信号" 
@@ -91,7 +165,15 @@
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											v-if="isStaff=='是'"
+											:disabled="!canEdit()" 
+											auto-grow 
+											label="联系地址" 
+											v-model="gr.dz"
+										></bit-input>
 										<bit-input 
+											v-else
 											disabled
 											auto-grow 
 											label="联系地址" 
@@ -279,10 +361,11 @@ export default {
 				sfyx: '1'
 			})
 		},
-		//已登 只能删除代理人
+		//将登 删除
 		async delGrFn(gr){
 			await this.$loading.show();
-			if(this.$bit.returnQLRLenFn(this.data,this.ywdy.hddy).jdLen>1){
+			console.log(gr)
+			if(this.$bit.returnQLRLenFn(this.data,this.ywdy.hddy).jdLen>1||gr.grlb.indexOf('代理')!=-1){
 				gr.sfyx = '0';
 				this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
 				await this.$loading.hide();
