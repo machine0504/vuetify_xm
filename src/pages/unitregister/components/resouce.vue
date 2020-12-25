@@ -225,6 +225,7 @@ export default {
                     text: "手动录入",
                     onPress: () => {
                       this.listShow = true;
+                      this.$emit('alldata',this.listShow)
                     },
                   },
                 ]);
@@ -234,6 +235,7 @@ export default {
                     text: "手动录入",
                     onPress: () => {
                       this.listShow = true;
+                      this.$emit('alldata',this.listShow)
                     },
                   },
                 ]);
@@ -243,6 +245,7 @@ export default {
                 this.person = res.data.YWXX.FDDBR;
                 this.txdz=res.data.YWXX.ZS;
                 this.listShow = true;
+                this.$emit('alldata',this.listShow)
               }
             })
             .catch((e) => {
@@ -251,12 +254,14 @@ export default {
                   text: "手动录入",
                   onPress: () => {
                     this.listShow = true;
+                    this.$emit('alldata',this.listShow)
                   },
                 },
               ]);
             });
         } catch (e) {
           this.listShow = true;
+          this.$emit('alldata',this.listShow)
         }
       }
     },
