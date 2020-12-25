@@ -92,12 +92,12 @@
           </v-radio-group>
         </v-col>
       </v-row>
-      <company v-if="company" ref="company"></company>
-      <money v-else-if="money" ref="money"></money>
+      <company v-if="company" ref="company" @alldata="clickBtn"></company>
+      <money v-else-if="money" ref="money"  @alldata="clickBtn"></money>
       <government v-else-if="government" ref="government"></government>
-      <resouce v-else-if="resouce" ref="resouce"></resouce>
-      <other v-else-if="other" ref="other"></other>
-      <bz v-else-if="bz" ref="bz"></bz>
+      <resouce v-else-if="resouce" ref="resouce" @alldata="clickBtn"></resouce>
+      <other v-else-if="other" ref="other" @alldata="clickBtn"></other>
+      <bz v-else-if="bz" ref="bz" @alldata="clickBtn"></bz>
       <v-row justify="center" align="center">
         <v-checkbox
           v-model="checkbox"
@@ -185,8 +185,7 @@ export default {
       bz: false,
       //当前选择单位类别
       dqstate: true,
-      //keepalive
-      keepalive:true
+      btnAble:false
     };
   },
   components: {
@@ -261,8 +260,15 @@ export default {
     this.selectType(this.firstVal);
   },
   methods: {
+    clickBtn(data){
+      this.btnAble=data
+    },
     async goPage() {
-      if (this.$refs.form.validate()) {
+      if(this.government){
+        this.btnAble=true
+      }
+      if(this.btnAble){
+        if (this.$refs.form.validate()) {
         //开发企业
         if (this.company) {
           await this.$http
@@ -550,6 +556,14 @@ export default {
               });
           }
         }
+        }
+      }
+      else{
+        this.$confirm('请先搜索,完善企业信息!',[
+          {
+            text:'知道了'
+          }
+        ])
       }
     },
     seeAgreement() {
