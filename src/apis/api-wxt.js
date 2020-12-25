@@ -82,6 +82,12 @@ const getLxxx = async (data) => http.post('/v2/business/getLxxx',data,{bitload:f
 //获取家庭成员信息
 const getAllFamilyMenbers = async (data) => http.post('/organization/management/getAllFamilyMenbers',data,{bitload:false});
 
+//限购政策
+const checkxgzc = async (data) => http.get(`/xgxs/checkxgzc?huanjing=${window.baseConfig.versionType}`,{params:data,bitload:false});
+
+//限售政策
+const checkxszc = async (data) => http.post('/xgxs/checkxszc',{huanjing:window.baseConfig.versionType,...data},{bitload:false});
+
 
 export default {
 	getGrInfo,
@@ -110,5 +116,7 @@ export default {
 	getSSYWBH,
 	getXSYWBH,
 	getLxxx,
-	getAllFamilyMenbers
+	getAllFamilyMenbers,
+	checkxgzc,
+	checkxszc
 }
