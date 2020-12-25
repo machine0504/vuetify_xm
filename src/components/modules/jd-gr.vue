@@ -67,12 +67,23 @@
 									</template>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<template v-if="config.hdwzh=='首活动'&&editAble">
+									<template v-if="">
 										<bit-input auto-grow label="联系地址" v-model="gr.dz"></bit-input>
 									</template>
 									<template v-else>
 										<bit-input disabled auto-grow label="联系地址" v-model="gr.dz"></bit-input>
 									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="gr.zjlb=='居民身份证'">
+									<bit-select
+										:disabled="!(config.hdwzh=='首活动'&&editAble)"
+										auto-grow 
+										label="交易者性质" 
+										v-model="gr.jyzxz" 
+										:items="tempSelectList.grxz" 
+										itemValue="dickey" 
+										itemText="dickey"
+									></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="config.hdczqllb.indexOf('所有权')!=-1">
 									<template v-if="config.hdwzh=='首活动'&&editAble">
