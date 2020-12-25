@@ -24,8 +24,7 @@
 							</template>	
 						</div>
 						<v-card-text class="pa-1 pb-3 pt-1">
-							<!-- <span class="tip-span" v-if="versionType.indexOf('盐城')==-1&&ywdy.hddy.hdczqllb=='所有权'">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span> -->
-							<span class="tip-span" v-if="ywdy.hddy.hdczqllb=='所有权'">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
+							<span class="tip-span" v-if="gr.grlb == '出让方'&&$bitconfig.showZFTC(ywdy.hddy)&&gr.zjlb=='居民身份证'">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
 							<v-row class="pa-0 ma-0">
 								<!-- 权利人 -->
 								<template v-if="gr.grlb == '出让方' || gr.grlb == '抵押人' || gr.grlb == '出租方' || gr.grlb == '被限制方'">
@@ -87,6 +86,17 @@
 											label="联系地址" 
 											v-model="gr.dz"
 										></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="gr.zjlb=='居民身份证'">
+										<bit-select
+											:disabled="!canEdit()&&+gr.sfyx!=1"
+											auto-grow 
+											label="交易者性质" 
+											v-model="gr.jyzxz" 
+											:items="tempSelectList.grxz" 
+											itemValue="dickey" 
+											itemText="dickey"
+										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)&&gr.zjlb=='居民身份证'">
 										<bit-radio
@@ -205,6 +215,7 @@ export default {
 	data() {
 		return {
 			formRules,
+			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			versionType:window.baseConfig.versionType,
 			grlbOpts:[],
 			dllbOpts:[],
