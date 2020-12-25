@@ -404,7 +404,7 @@ export default {
 							} else {
 								indexModulesData.glywbh = this.ywbh;
 							}
-							await this.$bit.saveFn(this.modulesData,this.ywxh,'').then(async res1=>{
+							await this.$bit.saveFn(indexModulesData,this.ywxh,'').then(async res1=>{
 								if (index == 0) {this.ywbh = res1;}
 								if (index == this.paramData.houseArr.length - 1) {
 									await this.getDetailDataFn(async () => {
