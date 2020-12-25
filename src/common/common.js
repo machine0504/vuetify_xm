@@ -1218,7 +1218,7 @@ const ywConfirm = async (ywbh,opt)=>{
 }
 
 //业务保存
-const saveFn = async (modulesData,ywxh,ywbh)=>{
+const saveFn = async (modulesData,hddy,ywxh,ywbh)=>{
 	await document.activeElement.blur();
 	return new Promise((resolve,reject)=>{
 		//组装数据
@@ -1248,33 +1248,85 @@ const saveFn = async (modulesData,ywxh,ywbh)=>{
 				modulesData.ldgh.splice(modulesData.ldgh.findIndex(val => val.sfyx && +val.sfyx != 1), 1);
 			}
 		})
+		//限售
+		if(!ywbh||ywbh==''||ywbh==undefined||ywbh==null){
+			xszcFn(modulesData,hddy,async()=>{
+				//保存
+				await Vue.prototype.$api.saveData(modulesData).then(res => {
+						resolve(res);
+					}).catch(err => {
+						Vue.prototype.$loading.hide();
+						reject(err);
+					});
+			})	
+		}else{
+			//保存
+			Vue.prototype.$api.saveData(modulesData).then(res => {
+					resolve(res);
+				}).catch(err => {
+					Vue.prototype.$loading.hide();
+					reject(err);
+				});
+		}
 		
-		//保存
-		Vue.prototype.$api.saveData(modulesData).then(res => {
-				resolve(res);
-			}).catch(err => {
-				Vue.prototype.$loading.hide();
-				reject(err);
-			});
 	})
+}
+
+//限售
+const xszcFn = async(data,hddy,callback)=>{
+	if(hddy.hdczqllb=='所有权'){
+		let qlrArr = data.yd_gr.filter((val)=>{
+			return val.grlb=='出让方'
+		})
+		Vue.prototype.$api.checkxszc({bdcdyh:data.yd_f.zhlist[0].hlist[0].hdjdydm,qlr:qlrArr}).then(res=>{
+			if(callback){
+				callback();
+			}
+		}).catch(err=>{
+			Vue.prototype.$loading.hide();
+		})
+	}else{
+		if(callback){
+			callback();
+		}
+	}
+}
+
+//限购
+const xgzcFn = async(ywbh,hddy,callback)=>{
+	if(hddy.hdczqllb=='所有权'){
+		Vue.prototype.$api.checkxgzc({ywbh: ywbh}).then(res=>{
+			if(callback){
+				callback();
+			}
+		}).catch(err=>{
+			Vue.prototype.$loading.hide();
+		})
+	}else{
+		if(callback){
+			callback();
+		}
+	}
 }
 
 //业务提交流程
 const submitFn = async (modulesData,ywxh,ywbh,hddy)=>{
 	await document.activeElement.blur();
 	return new Promise((resolve,reject)=>{
-		if(modulesData.jd_ql.syq.length>0&&hddy.hdczqllb=='所有权'){
-			modulesData.jd_ql.syq.forEach(val=>{
-				val.htsxrq = val.htsxrq?val.htsxrq:returnTodayFn().dateStr;
+		xgzcFn(ywbh,hddy,async ()=>{
+			if(modulesData.jd_ql.syq.length>0&&hddy.hdczqllb=='所有权'){
+				modulesData.jd_ql.syq.forEach(val=>{
+					val.htsxrq = val.htsxrq?val.htsxrq:returnTodayFn().dateStr;
+				})
+			}
+			await saveFn(modulesData,hddy,ywxh,ywbh).then(async res=>{
+				await Vue.prototype.$api.submitData({ hdxh: ywxh, ywbh: ywbh, yijian: '同意' }).then(res1=>{
+					resolve(res1);
+				}).catch(err => {
+					Vue.prototype.$loading.hide();
+					reject(err);
+				});
 			})
-		}
-		saveFn(modulesData,ywxh,ywbh).then(res=>{
-			Vue.prototype.$api.submitData({ hdxh: ywxh, ywbh: ywbh, yijian: '同意' }).then(res1=>{
-				resolve(res1);
-			}).catch(err => {
-				Vue.prototype.$loading.hide();
-				reject(err);
-			});
 		})
 	})
 }
