@@ -570,6 +570,7 @@ export default {
       this.$router.replace("/agreement?id=2");
     },
     selectType(e) {
+      this.btnAble=false;
       this.dwlb = e;
       switch (e) {
         case "开发企业":

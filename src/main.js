@@ -22,6 +22,10 @@ Vue.prototype.$loading.show();
 import goBack from './components/goback'
 Vue.use(goBack)
 
+//页面的配置
+import Bitconfig from '@/common/bitconfig.js'
+Vue.prototype.$bitconfig = Bitconfig;
+
 //公共方法的JS
 import Bit from '@/common/common.js'
 Vue.prototype.$bit = Bit;
@@ -177,10 +181,6 @@ Vue.directive('fixed-scroll', ScrollBar)
 //xtmc
 Vue.prototype.$xtmc=''
 
-
-//页面的配置
-import Bitconfig from '@/common/bitconfig.js'
-Vue.prototype.$bitconfig = Bitconfig;
 
 new Vue({
   vuetify,
