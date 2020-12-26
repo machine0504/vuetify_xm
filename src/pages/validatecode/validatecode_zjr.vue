@@ -234,7 +234,7 @@ export default {
 											} else {
 												indexModulesData.glywbh = this.ywbh;
 											}
-											await this.$bit.saveFn(this.modulesData,this.ywxh,'').then(async res1=>{
+											await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
 												if (index == 0) {this.ywbh = res1;}
 												if (index == this.selected.length - 1) {
 													await this.$loading.hide();
