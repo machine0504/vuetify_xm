@@ -257,7 +257,17 @@ export default {
 				window.dlshi = window.baseConfig.versionType?window.baseConfig.versionType:'';
 			}
 			await this.$loading.show();
-			await this.$http.post('/bms/tyzygx/listMainTyzybs',{},{bitload:false}).then(async res=>{
+			let tyzyData = {}
+			if(window.baseConfig.versionType=='体验区开发'){
+				tyzyData.tyzybslb = '';
+			}
+			if(window.baseConfig.versionType=='体验区测试'){
+				tyzyData.tyzybslb = 'II测试服务器';
+			}
+			if(window.baseConfig.versionType=='体验区'){
+				tyzyData.tyzybslb = 'II服务器';
+			}
+			await this.$http.post('/bms/tyzygx/listMainTyzybs',tyzyData,{bitload:false}).then(async res=>{
 				this.cityOpts = [];
 				let lastCity = this.$bit.storage.getItem('lastCity');
 				let isLastCityExist = false;
