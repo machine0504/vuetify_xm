@@ -3,60 +3,137 @@
     <template>
       <div class="modules-content">
         <v-card outlined>
-          <span class="headline" style="color: orange;display:block;padding:12px 12px 0px 12px;font-size:18px !important;text-indent:18px;line-height:26px">根据税务部门要求，需如实填写您的配偶及未满18周岁子女信息，否则将承担相应法律责任</span>
-          <v-card-actions style="padding-top:0px !important;padding-bottom:0px !important;">
+          <span
+            class="headline"
+            style="
+              color: orange;
+              display: block;
+              padding: 12px 12px 0px 12px;
+              font-size: 18px !important;
+              text-indent: 18px;
+              line-height: 26px;
+            "
+            >根据税务部门要求，需如实填写您的配偶及未满18周岁子女信息，否则将承担相应法律责任</span
+          >
+          <v-card-actions
+            style="padding-top: 0px !important; padding-bottom: 0px !important"
+            v-if="showpo"
+          >
             <v-spacer></v-spacer>
             <v-btn
-              class="mx-2"
-              fab
-              dark
-              small
+              class="ma-2 white--text"
+              color="primary"
+              @click="visitPo"
+              :disabled="!isadd"
+            >
+              <v-icon dark> mdi-plus </v-icon>
+              邀请配偶
+            </v-btn>
+          </v-card-actions>
+          <v-card-actions
+            style="padding-top: 0px !important; padding-bottom: 0px !important"
+          >
+            <v-spacer></v-spacer>
+            <v-btn
+              class="ma-2 white--text"
               color="primary"
               @click="openDialog"
               :disabled="!isadd"
             >
               <v-icon dark> mdi-plus </v-icon>
+              添加未成年子女
             </v-btn>
           </v-card-actions>
-          <v-container  v-for="(item, i) in homelist" :key="i" fluid>
-            <v-row class="pa-0 ma-0">
+          <template v-if="!showpo">
+            <v-chip class="ma-2" color="primary" dark label>
+              <v-icon left> mdi-account-circle-outline </v-icon>
+              配偶
+            </v-chip>
+            <v-container fluid>
+              <v-row class="pa-0 ma-0">
                 <!-- 成员 -->
                 <template>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input 
-                            disabled 
-                            auto-grow 
-                            label="全称" 
-                            v-model="item.grqch"
-                        ></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input 
-                            disabled 
-                            auto-grow 
-                            label="证件名称" 
-                            v-model="item.zjlb"
-                        ></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input 
-                            disabled 
-                            auto-grow 
-                            label="证件号码" 
-                            v-model="item.zjhm"
-                        ></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input 
-                            disabled 
-                            auto-grow 
-                            label="电话号码" 
-                            v-model="item.lxdh"
-                        ></bit-input>
-                    </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input
+                      disabled
+                      auto-grow
+                      label="全称"
+                      v-model="spouse.grqch"
+                    ></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input
+                      disabled
+                      auto-grow
+                      label="证件名称"
+                      v-model="spouse.zjlb"
+                    ></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input
+                      disabled
+                      auto-grow
+                      label="证件号码"
+                      v-model="spouse.zjhm"
+                    ></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input
+                      disabled
+                      auto-grow
+                      label="电话号码"
+                      v-model="spouse.lxdh"
+                    ></bit-input>
+                  </v-col>
                 </template>
-        </v-row>
-          </v-container>
+              </v-row>
+            </v-container>
+          </template>
+          <template v-if="homelist.length > 0">
+            <v-chip class="ma-2" color="primary" dark label>
+              <v-icon left> mdi-human-child </v-icon>
+              未成年子女
+            </v-chip>
+            <v-container v-for="(item, i) in homelist" :key="i" fluid>
+              <v-row class="pa-0 ma-0">
+                <!-- 成员 -->
+                <template>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input
+                      disabled
+                      auto-grow
+                      label="全称"
+                      v-model="item.grqch"
+                    ></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input
+                      disabled
+                      auto-grow
+                      label="证件名称"
+                      v-model="item.zjlb"
+                    ></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input
+                      disabled
+                      auto-grow
+                      label="证件号码"
+                      v-model="item.zjhm"
+                    ></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input
+                      disabled
+                      auto-grow
+                      label="电话号码"
+                      v-model="item.lxdh"
+                    ></bit-input>
+                  </v-col>
+                </template>
+              </v-row>
+            </v-container>
+          </template>
         </v-card>
       </div>
     </template>
@@ -65,25 +142,7 @@
         <v-card-title></v-card-title>
         <v-container>
           <v-row>
-            <v-col cols="12" sm="6" md="4">
-              <v-checkbox
-                dense
-                label="录入未成年子女"
-                v-model="addwcn"
-              ></v-checkbox>
-            </v-col>
-          </v-row>
-          <v-row v-if="addwcn">
             <wcndata ref="children"></wcndata>
-          </v-row>
-          <v-row v-if="showpo">
-            <v-col cols="12" sm="6" md="4">
-              <v-checkbox
-                dense
-                label="邀请配偶"
-                v-model="addpo"
-              ></v-checkbox>
-            </v-col>
           </v-row>
         </v-container>
         <v-card-actions>
@@ -108,8 +167,10 @@
       </v-card>
     </v-dialog>
     <div @touchmove.prevent class="bit-mask">
-		<v-overlay :value="active" class="bit-loading" style="z-index: 9999;" fixed><v-progress-circular indeterminate size="50"></v-progress-circular></v-overlay>
-	</div>
+      <v-overlay :value="active" class="bit-loading" style="z-index: 9999" fixed
+        ><v-progress-circular indeterminate size="50"></v-progress-circular
+      ></v-overlay>
+    </div>
   </div>
 </template>
 <script>
@@ -121,11 +182,10 @@ export default {
       homelist: [],
       dialog: false,
       isadd: true,
-      addwcn: false,
-      addpo: false,
-      showpo:false,
+      showpo: false,
       versionType: window.baseConfig.versionType,
-      active:true
+      active: true,
+      spouse: {},
     };
   },
   props: {
@@ -138,20 +198,24 @@ export default {
     wcndata,
   },
   async created() {
-    await this.$http.post('/family/getSpouseAndChildren',{
-      zjhm:this.grInfo.zjhm,
-      grqch:this.grInfo.grqch
-    }).then(async res=>{
-      this.active=false
-      if(res.spouse){
-        this.showpo=false
-      }
-      else{
-        this.showpo=true
-      }
-    })
     this.isadd = this.addmember;
-    this.getFamily();
+    await this.$http
+      .post("/family/getSpouseAndChildren", {
+        zjhm: this.grInfo.zjhm,
+        grqch: this.grInfo.grqch,
+      })
+      .then(async (res) => {
+        this.active = false;
+        if (res.spouse) {
+          this.showpo = false;
+          this.spouse = res.spouse;
+        } else {
+          this.showpo = true;
+        }
+        if (res.children) {
+          this.homelist = res.children;
+        }
+      });
   },
   watch: {
     addmember(nval) {
@@ -165,53 +229,37 @@ export default {
     cancel() {
       this.dialog = false;
     },
+    visitPo() {
+      this.share();
+    },
     async getFamily() {
       await this.$http
-        .post("/organization/management/getAllFamilyMenbers", {
-          persons: [
-            {
-              grqch: this.grInfo.grqch,
-              zjlb: this.grInfo.zjlb,
-              zjhm: this.grInfo.zjhm,
-            },
-          ],
+        .post("/family/getSpouseAndChildren", {
+          zjhm: this.grInfo.zjhm,
+          grqch: this.grInfo.grqch,
         })
-        .then((res) => {
-          this.homelist = res[0].grs;
+        .then(async (res) => {
+          if (res.spouse) {
+            this.showpo = false;
+            this.spouse = res.spouse;
+          } else {
+            this.showpo = true;
+          }
+          if (res.children) {
+            this.homelist = res.children;
+          }
         });
     },
     async submit() {
-      if (this.addwcn) {
-        if (this.addpo) {
-          if (this.$refs.children.saveData()) {
-            await this.$http
-              .post("/family/saveUnderAgeChildren", {
-                children: this.$refs.children.children,
-              })
-              .then((res) => {
-                this.dialog = false;
-                this.getFamily();
-                this.share();
-              });
-          }
-        } else {
-          if (this.$refs.children.saveData()) {
-            await this.$http
-              .post("/family/saveUnderAgeChildren", {
-                children: this.$refs.children.children,
-              })
-              .then((res) => {
-                this.dialog = false;
-                this.getFamily();
-              });
-          }
-        }
-      } else {
-        if (this.addpo) {
-          this.share();
-        } else {
-          this.dialog = false;
-        }
+      if (this.$refs.children.saveData()) {
+        await this.$http
+          .post("/family/saveUnderAgeChildren", {
+            children: this.$refs.children.children,
+          })
+          .then((res) => {
+            this.dialog = false;
+            this.getFamily();
+          });
       }
     },
     async share() {
@@ -233,13 +281,13 @@ export default {
       await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
       await this.$loading.hide();
       this.$router.push({
-        path:'/share',
-        query:{
-        share: encodeURIComponent(
-          `bitscan/user/joinunit?dwid=${this.grInfo.dwinfo.dwid}&dwqch=${this.grInfo.dwinfo.dwqch}`
-        ),
-        shareType: sessionId,
-      }
+        path: "/share",
+        query: {
+          share: encodeURIComponent(
+            `bitscan/user/joinunit?dwid=${this.grInfo.dwinfo.dwid}&dwqch=${this.grInfo.dwinfo.dwqch}`
+          ),
+          shareType: sessionId,
+        },
       });
     },
   },
@@ -250,9 +298,9 @@ export default {
   margin: 8px auto;
   position: relative;
 }
-.bit-mask{
-		position: relative;
-	}
+.bit-mask {
+  position: relative;
+}
 </style>
 
 
