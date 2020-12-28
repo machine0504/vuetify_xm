@@ -701,6 +701,7 @@ const addJDGRFn = (modulesData,hddy,grData)=>{
 	if(isJD=='否'&&JSON.stringify(grInfo)!='{}'){
 		if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 			//个人
+			console.log('添加将登个人')
 			modulesData.jd_gr.push({
 				dwlb:grInfo.dwinfo.dwlb,
 				qllb: hddy.hdczqllb,
@@ -720,6 +721,7 @@ const addJDGRFn = (modulesData,hddy,grData)=>{
 			});
 		}else{
 			//单位
+			console.log('添加将登单位')
 			modulesData.jd_gr.push({
 				dwlb:grInfo.dwinfo.dwlb,
 				qllb: hddy.hdczqllb,
@@ -753,6 +755,7 @@ const addJDGRFn = (modulesData,hddy,grData)=>{
 			})
 		}
 	}else if(JSON.stringify(grInfo)=='{}'){
+		console.log('不添加')
 		modulesData.jd_gr.push({
 			qllb: hddy.hdczqllb,
 			grlb: retrunGRLBFn(hddy).jd,
