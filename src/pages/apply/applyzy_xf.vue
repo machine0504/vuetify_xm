@@ -249,7 +249,7 @@ import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
 
-import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import { updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
 	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems },
@@ -257,7 +257,7 @@ export default {
 		return {
 			tabArr:[],
 			tab:'',
-			updateContractContent,
+			updateContractContentTb,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			paramId:null,
@@ -617,7 +617,8 @@ export default {
 													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
 														await this.$bit.signature(this.ywbh).then(async res2=>{
 															await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res3=>{
-																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+															    await updateContractContentTb(this.ywbh);//更新輸出
+                                                                await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 																	await this.$loading.hide();
 																	await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
 																				await this.$bit.router.replace('/list_lsjl');
