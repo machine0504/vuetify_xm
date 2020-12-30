@@ -4,8 +4,8 @@
 		<v-form ref="form_ems2" lazy-validation>
 			<!-- 已登快递信息 -->
 			<div v-for="(kdxx, index) in data.kdxx" :key="'index_kdxx_yd' + index">
-				<template  v-if="(isStaff=='是'&&kdxx.lb == '已登快递信息')||(isYD == '是' && kdxx.lb == '已登快递信息')">
-					<div class="bit-title" v-if="!notitle"><bit-title :title="`${configName.ydStr}${title}`"></bit-title></div>
+				<template  v-if="confirm.ydQlrLen>0&&((isStaff=='是'&&kdxx.lb == '已登快递信息')||(isYD == '是' && kdxx.lb == '已登快递信息')||(isMiddleman=='是' && kdxx.lb == '已登快递信息'))">
+					<div class="bit-title" v-if="!notitle||isStaff=='是'||isMiddleman=='是'"><bit-title :title="`${configName.ydStr}快递信息`"></bit-title></div>
 					<template>
 						<div class="modules-content">
 							<v-card outlined>
@@ -105,8 +105,8 @@
 			</div>
 			<!-- 将登快递信息 -->
 			<div v-for="(kdxx, index) in data.kdxx" :key="'index_kdxx_jd' + index">
-				<template  v-if="(isStaff=='是'&&kdxx.lb == '将登快递信息')||(isJD == '是' && kdxx.lb == '将登快递信息')">
-					<div class="bit-title" v-if="!notitle"><bit-title :title="`${configName.jdStr}${title}`"></bit-title></div>
+				<template  v-if="confirm.jdQlrLen>0&&((isStaff=='是'&&kdxx.lb == '将登快递信息')||(isJD == '是' && kdxx.lb == '将登快递信息')||(isMiddleman=='是' && kdxx.lb == '将登快递信息'))">
+					<div class="bit-title" v-if="!notitle||isStaff=='是'||isMiddleman=='是'"><bit-title :title="`${configName.jdStr}快递信息`"></bit-title></div>
 					<template>
 						<div class="modules-content">
 							<v-card outlined>
@@ -271,7 +271,8 @@ export default {
 			areaData: [],
 			isJD:'',
 			isYD:'',
-			isStaff:''
+			isStaff:'',
+			isMiddleman:''
 		};
 	},
 	created() {},
@@ -308,6 +309,7 @@ export default {
 		this.isJD = this.$bit.isJDFn(this.data,this.ywdy.hddy);
 		this.isYD = this.$bit.isYDFn(this.data,this.ywdy.hddy);
 		this.isStaff = this.$bit.isStaffFn(this.data,this.ywdy.hddy);
+		this.isMiddleman = this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy);
 		this.isLoad = false;
 	},
 	methods: {
@@ -350,7 +352,7 @@ export default {
 			this.data.kdxx[index].lxqx = lxqxVaule;
 		},
 		canEdit(){
-			if(this.isStaff=='是'&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+			if((this.isStaff=='是'||this.isMiddleman=='是')&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 				return true;
 			}else if(this.isYD=='是'&&this.isJD=='是'){
 				return this.$bit.canEditYDFn(this.data,this.confirm)||this.$bit.canEditYDFn(this.data,this.confirm);
