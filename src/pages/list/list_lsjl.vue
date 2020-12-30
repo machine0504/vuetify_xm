@@ -191,8 +191,10 @@ export default {
 				let grqch = lsArr[0];
 				let zjhm = lsArr[1];
 				let qllb = lsArr[2];
+				let dwlb = lsArr[3];
+				let dwqch = lsArr[4];
 				if (qllb != '限制权') {
-					if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm) {
+					if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm &&dwlb==this.grInfo.dwinfo.dwlb&&dwqch==this.grInfo.dwinfo.dwqch) {
 						isFQR = true;
 					}
 				} else {
@@ -263,8 +265,10 @@ export default {
 			} else if (this.versionType.indexOf('铜陵') != -1 && this.grInfo.dqdwlb.indexOf('资规') != -1) {
 				this.$bit.router.push('/detail_tlxx', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			} else {
-				if(window.baseConfig.versionType.indexOf('盐城')!=-1&&JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
+				if(window.baseConfig.versionType.indexOf('盐城')!=-1&&this.grInfo.dwinfo.dwlb=='资规局'){
 					this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if(item.xgrqllb.split(',')[3]=='经纪企业'){
+					this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if(item.llywmc.indexOf('现房')!=-1){
 					this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if(item.llywmc.indexOf('期房')!=-1){

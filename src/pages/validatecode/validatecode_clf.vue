@@ -736,7 +736,7 @@ export default {
 				this.$refs.pageValidatecode.style.height = `calc(100% - ${btnHeight+60}px)`;
 				this.loadOnceFn();
 			},0)
-			this.$loading.hide();
+			await this.$loading.hide();
 		},
 		
 		//表单验证

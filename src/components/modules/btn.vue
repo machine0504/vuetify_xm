@@ -5,7 +5,7 @@
     		<div class="btn-div"  ref="btn">
     			<v-row justify="center">
     				<v-col class="px-0 pt-0 pb-1" cols="10" sm="7" md="6" lg="4">
-    					<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
+    					<bit-tip :tip="btnType.tip" center></bit-tip>
     					<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;min-width: 90px;">
     						<v-btn v-for="(btn, index) in btnType.btns" :key="'index_btn'+index" class="bit-button px-2 mx-2" x-large min-width="90" dark :color="btn.color ? btn.color : '#FF9652'" @click="btnClick(index)">
     							{{ btn.str }}
