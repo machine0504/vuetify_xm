@@ -634,6 +634,7 @@ export default {
 												str: '保存',
 												color: '#FF9652',
 												fn: async () => {
+													await this.$loading.show();
 													await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 														await this.$loading.hide();
 														await this.$confirm('保存成功!',[{text:'知道了',onPress:async ()=>{
