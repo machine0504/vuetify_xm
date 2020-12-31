@@ -193,7 +193,8 @@
 															<v-card color="#ABF1CA" class="classCard" v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center" @click="chooseWu()">
 																<span class="spanZi">{{items2.fh}}</span>
 															</v-card>
-															<v-card class="classCardWu" style="position: relative;" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="chooseFangHao2(i,items2.hdjdydm,index1,index2)">
+															<v-card class="classCardWu" style="position: relative;" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="chooseFangHao2(i,items2.
+															jdydm,index1,index2)">
 																<span v-if="items2.nsdj == null" class="spanZi">{{items2.fh}}</span>
 																<span v-if="items2.nsdj != null"  class="spanZi" style="position: absolute;top: 3%;font-size: 14px;line-height: 14px;">{{items2.fh}}</span>
 																<span v-if="items2.nsdj != null" class="spanZi_jg" style="position: absolute;bottom: 2%;color: #FE9501;font-size: 10px;line-height: 14px;">{{items2.nsdj}}元/㎡</span>
@@ -578,7 +579,7 @@
 										
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢编号" v-model="yszj.zbh" clearable></bit-input></v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" v-model="yszj.zh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="许可证号" v-model="yszj.xkzh" auto-grow clearable></bit-input></v-col>
+										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="许可证号" v-model="yszj.xkzh" auto-grow clearable></bit-input></v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="银行" v-model="yszj.yh" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" v-model="yszj.jgyhzh" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度(万元)" v-model="yszj.jged" clearable></bit-input></v-col>
@@ -1236,6 +1237,7 @@ export default {
 					zlist[i].hlist = hlist
 				}
 				data.jd_f.zhlist = zlist;
+				data.zjr = [];
 				console.log("data---------")
 				console.log(data)
 				await this.$api.saveData(data).then(async res => {
@@ -1431,6 +1433,7 @@ export default {
 					zlist[i].hlist = hlist
 				}
 				data.jd_f.zhlist = zlist;
+				data.zjr = [];
 				console.log("data---------")
 				console.log(data)
 				await this.$api.saveData(data).then(async res => {
@@ -1623,6 +1626,7 @@ export default {
 					zlist[i].hlist = hlist
 				}
 				data.jd_f.zhlist = zlist;
+				data.zjr = [];
 				console.log("data---------")
 				console.log(data)
 				await this.$api.saveData(data).then(async res => {
