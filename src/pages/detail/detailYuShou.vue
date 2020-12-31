@@ -510,7 +510,6 @@
 					</div>
 			</v-form>
 		</div>
-		
 		<!-- 12.预售基本情况 -->
 		<div class="pa-2" v-if="Step == 11">
 			<v-form ref="form" lazy-validation>
@@ -568,7 +567,7 @@
 										
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢编号" :disabled="!canEdit" v-model="yszj.zbh" auto-grow clearable></bit-input></v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" :disabled="!canEdit" v-model="yszj.zh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="许可证号" :disabled="!canEdit" v-model="yszj.xkzh" auto-grow clearable></bit-input></v-col>
+										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="许可证号" :disabled="!canEdit" v-model="yszj.xkzh" auto-grow clearable></bit-input></v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="银行" :disabled="!canEdit" v-model="yszj.yh" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" :disabled="!canEdit" v-model="yszj.jgyhzh" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度(万元)" :disabled="!canEdit" v-model="yszj.jged" auto-grow clearable></bit-input></v-col>
@@ -1201,6 +1200,7 @@ export default {
 				this.listData.jd_f.zhlist = zlist;
 				
 				this.listData.jd_gr=[]
+				this.listData.zjr=[]
 				this.listData.jd_gr.push(a)
 				this.listData.businessinfo.yszjjgyh=this.businessinfo.yszjjgyh;
 				this.listData.businessinfo.yszjjgjgzh=this.businessinfo.yszjjgjgzh;
@@ -1309,6 +1309,7 @@ export default {
 				this.listData.jd_f.zhlist = zlist;
 				
 				this.listData.jd_gr=[]
+				this.listData.zjr=[]
 				this.listData.jd_gr.push(a)
 				this.listData.businessinfo.yszjjgyh=this.businessinfo.yszjjgyh;
 				this.listData.businessinfo.yszjjgjgzh=this.businessinfo.yszjjgjgzh;
