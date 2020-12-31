@@ -127,7 +127,6 @@ export default [ {
 		name: 'validatecode',
 		component: ( ) => import( '@/pages/validatecode/validatecode' ),
 		meta: {
-			keepAlive: true,
 			auth: true
 		}
 	}, {
@@ -143,7 +142,6 @@ export default [ {
 		name: 'validatecode_qf',
 		component: ( ) => import( '@/pages/validatecode/validatecode_qf' ),
 		meta: {
-			keepAlive: true,
 			auth: true
 		}
 	}, {
@@ -151,7 +149,6 @@ export default [ {
 		name: 'validatecode_clf',
 		component: ( ) => import( '@/pages/validatecode/validatecode_clf' ),
 		meta: {
-			keepAlive: true,
 			auth: true
 		}
 	}, {
@@ -159,7 +156,20 @@ export default [ {
 		name: 'validatecode_zjr',
 		component: ( ) => import( '@/pages/validatecode/validatecode_zjr' ),
 		meta: {
-			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/validatecode_zjr_yd',
+		name: 'validatecode_zjr_yd',
+		component: ( ) => import( '@/pages/validatecode/validatecode_zjr_yd' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/validatecode_zjr_jd',
+		name: 'validatecode_zjr_jd',
+		component: ( ) => import( '@/pages/validatecode/validatecode_zjr_jd' ),
+		meta: {
 			auth: true
 		}
 	}, {
@@ -254,6 +264,14 @@ export default [ {
 		path: '/detail_staff',
 		name: 'detail_staff',
 		component: ( ) => import( '@/pages/staff/detail_staff' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/detail_zjr',
+		name: 'detail_zjr',
+		component: ( ) => import( '@/pages/detail/detail_zjr' ),
 		meta: {
 			keepAlive: true,
 			auth: true

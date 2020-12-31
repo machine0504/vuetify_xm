@@ -72,7 +72,7 @@
 						  align="center"
 						  justify="center"
 						  md="2"
-						  v-if="listshow&&grInfo.dwinfo&&grInfo.dwinfo.dwlb=='经纪企业'"
+						  v-if="listshow&&grInfo.dwinfo.dwlb=='经纪企业'"
 						  @click="clfzjrFn"
 						>
 						  <v-img
@@ -1525,11 +1525,11 @@ export default {
 		async clfzjrFn(){
 			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			let shareConfig={
-				config3: `请分享二维码给卖方`
+				config3: `请分享二维码给卖方授权`
 			}
-			this.$bit.shareCodeFn(shareConfig, '/validatecode_zjr', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=15991`);
-			// this.$bit.router.push('/validatecode_zjr',{
-			// 	tokenInfo:'HYZunTN6ydpb6MZ5TxysiDa3sz5pyQytLTmyiete3hXO_t-cjNCag3qlhPyVCJvH',
+			this.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=15991`);
+			// this.$bit.router.push('/validatecode_zjr_yd',{
+			// 	tokenInfo:'TZUUJgbxwpzP71LlMxDi7w-9SelcEfwrmvzEO0MMytSQKxGMQG3xFPEAIsJRX5PD',
 			// 	ywxh:'15991'
 			// })
 		}

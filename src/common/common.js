@@ -655,6 +655,28 @@ const isStaffFn = (modulesData,hddy)=>{
 	return isStaffStr;
 }
 
+//当前登录人是否业务中的经纪人
+const isMiddlemanFn = (modulesData,hddy)=>{
+	let grInfo = JSON.parse(storage.getItem('_userinfo'));
+	let isMiddlemanStr = '';
+	if(grInfo.dwinfo.dwlb.indexOf('经纪企业')!=-1){
+		if(modulesData.zjr&&modulesData.zjr.length>0){
+			modulesData.zjr.forEach(val=>{
+				console.log('经纪企业数据1111:',modulesData.zjr,grInfo.dwinfo.dwqch,val.dwqch)
+				if(val.zjrlb=='经纪企业'&&grInfo.dwinfo.dwqch==val.dwqch&&grInfo.grqch==val.grqch&&grInfo.zjhm==val.zjhm){
+					isMiddlemanStr='是';
+				} 
+			})
+		}else{
+			isMiddlemanStr = '否';
+		}
+	}else{
+		isMiddlemanStr = '否';
+	}
+	console.log('经纪企业数据:',isMiddlemanStr)
+	return isMiddlemanStr;
+}
+
 //是否是开发企业
 const isKFQYFn = ()=>{
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
@@ -1409,9 +1431,12 @@ const confirmDataFn = (confirmData,modulesData,hddy)=>{
 		isYD:'',
 		isJDXgr:'',
 		isYDXgr:'',
+		isJJr:isMiddlemanFn(modulesData,hddy),
 		isFQR:isFQRFn(modulesData,hddy),
 		jdQlrLen:returnQLRLenFn(modulesData,hddy).jdLen,
-		ydQlrLen:returnQLRLenFn(modulesData,hddy).ydLen
+		ydQlrLen:returnQLRLenFn(modulesData,hddy).ydLen,
+		jd_hasty:'否',
+		yd_hasty:'否'
 	}
 	returnConfirmData.jd_qlrsfty = confirmData.jd_qlrsfty;
 	returnConfirmData.yd_qlrsfty = confirmData.yd_qlrsfty;
@@ -1446,6 +1471,12 @@ const confirmDataFn = (confirmData,modulesData,hddy)=>{
 		if(val.qllb==hddy.hdczqllb&&val.sfyd=='已登'&&val.grqch==ydXgr.grqch&&val.zjhm==ydXgr.zjhm){
 			returnConfirmData.yd_xgrsfty = val.qlrsfty?val.qlrsfty:'';
 		}
+		if(val.qllb==hddy.hdczqllb&&val.sfyd=='将登'&&val.qlrsfty=='同意'){
+			returnConfirmData.jd_hasty='是';
+		}
+		if(val.qllb==hddy.hdczqllb&&val.sfyd=='已登'&&val.qlrsfty=='同意'){
+			returnConfirmData.yd_hasty='是';
+		}
 	})	
 	return returnConfirmData
 }
@@ -1462,7 +1493,6 @@ const canEditJDFn = (data,confirm)=>{
 	}else{
 		canEditBoolean = false;
 	}
-	console.log('同意1:',canEditBoolean)
 	return canEditBoolean
 }
 const canEditYDFn = (data,confirm)=>{
@@ -1476,7 +1506,6 @@ const canEditYDFn = (data,confirm)=>{
 	}else{
 		canEditBoolean = false;
 	}
-	console.log('同意2:',canEditBoolean)
 	return canEditBoolean;
 }
 
@@ -1509,7 +1538,6 @@ const canEditFn = (data,confirm,ywdy)=>{
 	}else{
 		canEditBoolean = false;
 	}
-	console.log('同意3:',canEditBoolean)
 	return canEditBoolean;
 }
 
@@ -1538,6 +1566,7 @@ export default {
 	isJDFn,
 	isYDFn,
 	isStaffFn,
+	isMiddlemanFn,
 	isKFQYFn,
 	returnQLRLenFn,
 	addJDGRFn,
