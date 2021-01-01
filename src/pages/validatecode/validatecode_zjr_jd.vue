@@ -34,14 +34,11 @@ export default {
 			zjrData:{}
 		};
 	},
-	created() {
-		
-	},
-	watch: {},
-	async mounted() {
+	async created() {
 		this.isLoad = true;
 		await this.init();
 	},
+	watch: {},
 	async beforeRouteEnter(to, from, next) {
 		next();
 	},

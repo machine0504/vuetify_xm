@@ -299,7 +299,7 @@ export default {
 			},
 		};
 	},
-	async activated() {
+	async created() {
 		console.log(123);
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		this.grInfo = grInfo;
@@ -317,6 +317,7 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to, from, next) {
+		console.log(123)
 		this.hiddenLoadFn(false);
 		next();
 	},
