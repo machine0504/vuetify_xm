@@ -299,8 +299,7 @@ export default {
 			},
 		};
 	},
-	async activated() {
-		console.log(123);
+	async created() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		this.grInfo = grInfo;
 		if (this.$route.query.ywbh && this.$route.query.ywxh) {

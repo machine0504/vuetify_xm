@@ -104,15 +104,12 @@ export default {
 			selected:[]
 		};
 	},
-	created() {
-		
-	},
-	watch: {},
-	async mounted() {
+	async created() {
 		this.isLoad = true;
 		await this.init();
 	},
-	async beforeRouteEnter(to, from, next) {
+	watch: {},
+	async beforeRouteLeave(to, from, next) {
 		next();
 	},
 	methods: {

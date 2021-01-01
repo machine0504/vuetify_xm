@@ -354,7 +354,7 @@ export default {
 			skfData: {}
 		};
 	},
-	async activated() {
+	async created() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		let validatecode = await this.$bit.session.getItem('validatecode');
 		if (validatecode != 'NoRefresh' || grInfo.zjhm != this.grInfo.zjhm || this.ywbh + '' != this.$route.query.ywbh + '' || this.ywxh + '' != this.$route.query.ywxh + '') {

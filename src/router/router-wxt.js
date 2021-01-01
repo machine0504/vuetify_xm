@@ -134,7 +134,6 @@ export default [ {
 		name: 'validatecode_xf',
 		component: ( ) => import( '@/pages/validatecode/validatecode_xf' ),
 		meta: {
-			keepAlive: true,
 			auth: true
 		}
 	}, {
