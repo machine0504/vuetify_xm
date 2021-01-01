@@ -39,7 +39,7 @@ export default {
 		await this.init();
 	},
 	watch: {},
-	async beforeRouteEnter(to, from, next) {
+	async beforeRouteLeave(to, from, next) {
 		next();
 	},
 	methods: {
