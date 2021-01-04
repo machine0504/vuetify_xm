@@ -1837,7 +1837,6 @@ export default {
 				    },
 				  ]);
 				}
-				dfn.splice(i, 1);
 			}else{
 				if (dfn.length > 1) {
 				  //调用删除接口
