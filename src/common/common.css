@@ -226,7 +226,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	padding: 0 6px;
 	padding-top: 2px;
 	font-size: 14px;
-	text-align: right;
+	text-align: left;
 }
 .bit-input-com.v-text-field--outlined legend{
 	width: auto !important;
