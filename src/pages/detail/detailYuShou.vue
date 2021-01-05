@@ -589,11 +589,12 @@
 									<v-row class="pa-0 ma-0">
 										
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢编号" :disabled="!canEdit" v-model="yszj.zbh" auto-grow clearable></bit-input></v-col> -->
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢坐落" :disabled="!canEdit"  v-model="yszj.zbh" :items="zxhItems"  item-text="zl" item-value="zxh"></bit-select></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" :disabled="!canEdit" v-model="yszj.zh" auto-grow clearable></bit-input></v-col>
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="许可证号" :disabled="!canEdit" v-model="yszj.xkzh" auto-grow clearable></bit-input></v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="银行" :disabled="!canEdit" v-model="yszj.yh" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" :disabled="!canEdit" v-model="yszj.jgyhzh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度(万元)" :disabled="!canEdit" v-model="yszj.jged" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度(万元)" :disabled="!canEdit" v-model="yszj.jged" auto-grow clearable :rules="validateRules.mjRulesCanNull"></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="变更情况" :disabled="!canEdit" v-model="yszj.bgqk" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" disabled style="display:none" v-model="yszj.xh" auto-grow clearable></bit-input></v-col>
 									</v-row>
@@ -824,6 +825,9 @@ export default {
 			isappear:true,
 			Step:0,
 			grlbOpts:[],
+			zxhItems: [],
+			zl:null,
+			zxh:'',
 			ifShow:false,
 			selectYwxl:null,
 			qllxData: [],
@@ -1054,6 +1058,7 @@ export default {
 						a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
 						console.log('aaa',a)
 						this.zhlist[i].hlist = a
+						this.zxhItems=this.zhlist;
 						
 						for(let l = 0; this.zhlist[i].hlist.length > l; l++){
 							for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){

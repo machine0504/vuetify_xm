@@ -601,12 +601,12 @@
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
 										
-										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢编号" v-model="yszj.zbh" clearable></bit-input></v-col> -->
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢坐落"  v-model="yszj.zbh" :items="zxhItems"  item-text="zl" item-value="zxh"></bit-select></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" v-model="yszj.zh" auto-grow clearable></bit-input></v-col>
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="许可证号" v-model="yszj.xkzh" auto-grow clearable></bit-input></v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="银行" v-model="yszj.yh" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" v-model="yszj.jgyhzh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度(万元)" v-model="yszj.jged" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度(万元)" v-model="yszj.jged" clearable :rules="validateRules.mjRulesCanNull"></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="变更情况" v-model="yszj.bgqk" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" disabled v-model="yszj.xh"></bit-input></v-col>
 									</v-row>
@@ -844,6 +844,9 @@ export default {
 			ycgs:"",
 			sfwx:"",
 			bcsm:"",
+			zxhItems: [],
+			zl:null,
+			zxh:'',
 			nsdj:null,//拟售单价
 			htyl:null,
 			dialog: false,
@@ -1029,6 +1032,7 @@ export default {
 				
 				a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
 				this.zhlist[i].hlist = a
+				this.zxhItems=this.zhlist;
 				for(let l = 0; this.zhlist[i].hlist.length > l; l++){
 					for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
 						for(let k = 0; this.zhlist[i].hlist[l].c[j].h.length > k; k++){
