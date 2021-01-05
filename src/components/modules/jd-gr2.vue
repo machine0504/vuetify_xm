@@ -59,7 +59,7 @@
 											:disabled="!canEdit()" 
 											required
 											auto-grow 
-											label="全称" 
+											:label="zjlbType.indexOf(gr.zjlb)!==-1?'姓名':'全称'"  
 											v-model="gr.grqch"
 											:rules="formRules.NOEmpty"
 										></bit-input>
@@ -67,7 +67,7 @@
 											v-else
 											disabled
 											auto-grow 
-											label="全称" 
+											:label="zjlbType.indexOf(gr.zjlb)!==-1?'姓名':'全称'" 
 											v-model="gr.grqch"
 										></bit-input>
 									</v-col>
@@ -326,7 +326,8 @@ export default {
 			allOpts:[],
 			grlbOpts:[],
 			dllbOpts:[],
-			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy)
+			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
+			zjlbType:['居民身份证','户口簿','军官证','港澳台身份证','护照']
 		};
 	},
 	async created() {
