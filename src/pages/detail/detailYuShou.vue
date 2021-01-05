@@ -531,12 +531,11 @@
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
 										
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="建设用地使用权权利抵押状况" :disabled="!canEdit" v-model="tddy" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="已办理抵押登记的幢号" :disabled="!canEdit" v-model="dyzh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人" :disabled="!canEdit" v-model="dyqr" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期" :disabled="!canEdit" v-model="dyqrtyrq" :today="false"></bit-date></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="同意办理预售许可证的幢号" :disabled="!canEdit" v-model="dyqrtyzh" clearable></bit-input></v-col>
-										
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="建设用地使用权权利抵押状况" :disabled="!canEdit" v-model="tddy" :items="$selectList.boolean" @change="dyzkChangeFn($event,tddy)" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-input label="已办理抵押登记的幢号" :disabled="!canEdit" v-model="dyzh" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-input label="抵押权人" :disabled="!canEdit" v-model="dyqr" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-date label="同意办理预售许可证的日期" :disabled="!canEdit" v-model="dyqrtyrq" :today="false"></bit-date></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-input label="同意办理预售许可证的幢号" :disabled="!canEdit" v-model="dyqrtyzh" clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本期申报车位情况" :disabled="!canEdit" v-model="cwqk" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本期申报车位情况说明" :disabled="!canEdit" v-model="cwsm" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押幢号" :disabled="!canEdit" v-model="dyzhcn" clearable></bit-input></v-col>
@@ -822,6 +821,7 @@ export default {
 			htyl:null,
 			dialog: false,
 			valid_piliang: true,
+			isappear:true,
 			Step:0,
 			grlbOpts:[],
 			ifShow:false,
@@ -963,7 +963,19 @@ export default {
 			}
 			
 		},
-
+		//抵押状况改变
+		async dyzkChangeFn(e, param) {
+			console.log("抵押状况",param);
+			if(param==1){
+				this.isappear = true;
+			}else if(param==0){
+				this.isappear = false;
+				this.dyzh=null;
+				this.dyqr=null;
+				this.dyqrtyrq=null;
+				this.dyqrtyzh=null;
+			}
+		},
 		//初始化
 		async init() {
 			this.Step = 0;
