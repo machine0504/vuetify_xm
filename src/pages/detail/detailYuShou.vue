@@ -61,8 +61,6 @@
 													:disabled="!canEdit"
 												></bit-select>
 											</v-col>
-											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="预售资金监管银行" v-model="yszjjgyh"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="预售资金监管账号" v-model="yszjjgzh"></bit-input></v-col> -->
 										</v-row>
 									</v-card-text>
 								</div>
@@ -538,6 +536,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人" :disabled="!canEdit" v-model="dyqr" clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期" :disabled="!canEdit" v-model="dyqrtyrq" :today="false"></bit-date></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="同意办理预售许可证的幢号" :disabled="!canEdit" v-model="dyqrtyzh" clearable></bit-input></v-col>
+										
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本期申报车位情况" :disabled="!canEdit" v-model="cwqk" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本期申报车位情况说明" :disabled="!canEdit" v-model="cwsm" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押幢号" :disabled="!canEdit" v-model="dyzhcn" clearable></bit-input></v-col>
@@ -914,8 +913,6 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to, from, next) {
-		this.yszjjgyh = "";
-		this.yszjjgzh = "";
 		this.bcysmj = 0;
 		this.bcysts = 0;
 		this.nsdj = null;
@@ -1263,8 +1260,6 @@ export default {
 				this.listData.jd_gr=[]
 				this.listData.zjr=[]
 				this.listData.jd_gr.push(a)
-				this.listData.businessinfo.yszjjgyh=this.businessinfo.yszjjgyh;
-				this.listData.businessinfo.yszjjgjgzh=this.businessinfo.yszjjgjgzh;
 				
 				this.listData.businessinfo.ysfainfo = {};
 				
@@ -1482,8 +1477,6 @@ export default {
 				this.listData.jd_gr=[]
 				this.listData.zjr=[]
 				this.listData.jd_gr.push(a)
-				this.listData.businessinfo.yszjjgyh=this.businessinfo.yszjjgyh;
-				this.listData.businessinfo.yszjjgjgzh=this.businessinfo.yszjjgjgzh;
 				
 				this.listData.businessinfo.ysfainfo = {};
 				let ydghinfo;
@@ -1785,25 +1778,32 @@ export default {
 
 		//添加
 		async addNew(value){
-			let addfn={};
 			if(value==1){
-				addfn=this.ydghData;
+				this.ydghData.push({
+					yddw:this.ydghData[0].yddw,
+					// xmmc:this.ydghData[0].xmmc
+				})
 			}else if(value==2){
-				addfn=this.gytdData;
+				this.gytdData.push({
+					syqr:this.gytdData[0].syqr
+				})
 			}else if(value==3){
-				addfn=this.gcghData;
+				this.gcghData.push({
+					jsdw:this.gcghData[0].jsdw,
+					// xmmc:this.gcghData[0].xmmc
+				})
 			}else if(value==4){
-				addfn=this.sgxkData;
+				this.sgxkData.push({
+					jsdw:this.sgxkData[0].jsdw,
+					// gcmc:this.sgxkData[0].gcmc
+				})
 			}else if(value==5){
-				addfn=this.wyptData;
+				this.wyptData.push({xh:""});
 			}else if(value==6){
-				addfn=this.ysjbqkData;
+				this.ysjbqkData.push({xh:""});
 			}else if(value==7){
-				addfn=this.yszjData;
+				this.yszjData.push({xh:""});
 			}
-			addfn.push({
-			  xh:"",
-			});
 		},
 		//删除
 		async delFn(value,i,zjxh){
