@@ -1180,6 +1180,29 @@ export default {
 								}	
 							}
 						}
+					}else if(this.confirmData.isFQR=='是'&&this.$bit.isKFQYFn()=='是'){
+						//开发企业 
+						console.log('17-1')
+						if(this.confirmData.jd_qlrsfty!='同意'){
+							this.btnType = {
+								tip: `请确认以上信息,如实无误!`,
+								btns:[
+									{
+										str: `分享二维码给抵押权人`,
+										color: '#FF9652',
+										fn: async () => {
+											this.$bit.shareCodeFn({
+												config1: '坐落:',
+												config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+												config11: '业务编号:',
+												config22: this.ywbh,
+												config3: `请抵押权人使用APP应用扫描此二维码`
+											}, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`,false);
+										}
+									}
+								]
+							}
+						}
 					}
 				}
 				//用益权转移 目前已登发起
