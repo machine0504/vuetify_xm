@@ -544,11 +544,11 @@
 								<!-- <v-btn v-if="ysjbqkData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(ysjbqk)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="建设用地使用权权利抵押状况" v-model="tddy" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="已办理抵押登记的幢号" v-model="dyzh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人" v-model="dyqr" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期" v-model="dyqrtyrq" :today="false"></bit-date></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="同意办理预售许可证的幢号" v-model="dyqrtyzh" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="建设用地使用权权利抵押状况" v-model="tddy" :items="$selectList.boolean" @change="dyzkChangeFn($event,tddy)" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-input label="已办理抵押登记的幢号" v-model="dyzh" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-input label="抵押权人" v-model="dyqr" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-date label="同意办理预售许可证的日期" v-model="dyqrtyrq" :today="false"></bit-date></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-input label="同意办理预售许可证的幢号" v-model="dyqrtyzh" clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本期申报车位情况" v-model="cwqk" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本期申报车位情况说明" v-model="cwsm" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押幢号" v-model="dyzhcn" clearable></bit-input></v-col>
@@ -764,21 +764,20 @@
 			</v-form>
 		</div>			
 					
-		<template v-if="this.ywbh == '' || zjlbLoadSt != 'success'">
+		<!-- <template v-if="this.ywbh == '' || zjlbLoadSt != 'success'">
 			<div class="classbts">
 				<div class="btn-div">
 					<v-row justify="center">
 						<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 							<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
 							<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;">
-							<!-- <div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;"> -->
 							<v-btn class="px-3" x-large block dark color="#FF9652" @click="goNextFn">下一步</v-btn>
 							</div>
 						</v-col>
 					</v-row>
 				</div>
 			</div>
-		</template>
+		</template> -->
 		
 		<template v-if="this.ywbh != ''">
 			<!-- 按钮 -->
@@ -849,6 +848,7 @@ export default {
 			htyl:null,
 			dialog: false,
 			valid_piliang: true,
+			isappear:true,
 			Step:0,
 			grlbOpts:[],
 			ifShow:false,
@@ -979,6 +979,19 @@ export default {
 				this.Step ++;
 			} else {
 				await this.$bit.scrollToErr();
+			}
+		},
+		//抵押状况改变
+		async dyzkChangeFn(e, param) {
+			console.log("抵押状况",param);
+			if(param==1){
+				this.isappear = true;
+			}else if(param==0){
+				this.isappear = false;
+				this.dyzh=null;
+				this.dyqr=null;
+				this.dyqrtyrq=null;
+				this.dyqrtyzh=null;
 			}
 		},
 		//初始化
