@@ -327,7 +327,8 @@ export default {
 			grlbOpts:[],
 			dllbOpts:[],
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
-			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy)
+			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
+			zjlbType:['居民身份证','户口簿','军官证','港澳台身份证','护照']
 		};
 	},
 	async created() {
