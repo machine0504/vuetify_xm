@@ -468,7 +468,6 @@
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="条例规定的物业管理用房面积" v-model="gdwyyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划核定的物业管理用房面积" v-model="hdwyyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="备注" v-model="bz" clearable auto-grow></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="配建机动车停车库数量(个)" v-model="pjjdctcksl" :rules="validateRules.mjRulesCanNull" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="室内机动车停车位数量(个)" v-model="snjdctcwsl" :rules="validateRules.mjRulesCanNull" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其他说明" v-model="qtsm" clearable auto-grow></bit-input></v-col>
@@ -486,6 +485,7 @@
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="预售许可证号" v-model="wypt.ysxkzh" clearable auto-grow></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="坐落位置(幢号、室号)" v-model="wypt.zlwz" clearable></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业管理用房面积" v-model="wypt.wyyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="备注" v-model="wypt.bz" clearable auto-grow></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" disabled v-model="wypt.xh"></bit-input></v-col>
 														</v-row>
 													</v-card-text>
@@ -601,12 +601,12 @@
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
 										
-										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢编号" v-model="yszj.zbh" clearable></bit-input></v-col> -->
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢坐落"  v-model="yszj.zbh" :items="zxhItems"  item-text="zl" item-value="zxh"></bit-select></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" v-model="yszj.zh" auto-grow clearable></bit-input></v-col>
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="许可证号" v-model="yszj.xkzh" auto-grow clearable></bit-input></v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="银行" v-model="yszj.yh" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" v-model="yszj.jgyhzh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度(万元)" v-model="yszj.jged" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度(万元)" v-model="yszj.jged" clearable :rules="validateRules.mjRulesCanNull"></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="变更情况" v-model="yszj.bgqk" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" disabled v-model="yszj.xh"></bit-input></v-col>
 									</v-row>
@@ -827,7 +827,6 @@ export default {
 			//物业配套
 			gdwyyfmj:null,
 			hdwyyfmj:null,
-			bz:"",
 			pjjdctcksl:null,
 			snjdctcwsl:null,
 			qtsm:"",
@@ -844,6 +843,9 @@ export default {
 			ycgs:"",
 			sfwx:"",
 			bcsm:"",
+			zxhItems: [],
+			zl:null,
+			zxh:'',
 			nsdj:null,//拟售单价
 			htyl:null,
 			dialog: false,
@@ -1029,6 +1031,7 @@ export default {
 				
 				a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
 				this.zhlist[i].hlist = a
+				this.zxhItems=this.zhlist;
 				for(let l = 0; this.zhlist[i].hlist.length > l; l++){
 					for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
 						for(let k = 0; this.zhlist[i].hlist[l].c[j].h.length > k; k++){
@@ -1192,7 +1195,6 @@ export default {
 					for(let i = 0; this.wyptData.length > i; i++){
 						this.wyptData[i].gdwyyfmj = this.gdwyyfmj;
 						this.wyptData[i].hdwyyfmj = this.hdwyyfmj;
-						this.wyptData[i].bz = this.bz;
 						this.wyptData[i].pjjdctcksl = this.pjjdctcksl;
 						this.wyptData[i].snjdctcwsl = this.snjdctcwsl;
 						this.wyptData[i].qtsm = this.qtsm;
@@ -1411,7 +1413,6 @@ export default {
 					for(let i = 0; this.wyptData.length > i; i++){
 						this.wyptData[i].gdwyyfmj = this.gdwyyfmj;
 						this.wyptData[i].hdwyyfmj = this.hdwyyfmj;
-						this.wyptData[i].bz = this.bz;
 						this.wyptData[i].pjjdctcksl = this.pjjdctcksl;
 						this.wyptData[i].snjdctcwsl = this.snjdctcwsl;
 						this.wyptData[i].qtsm = this.qtsm;
@@ -1797,7 +1798,6 @@ export default {
 					this.wyptData=res1.businessinfo.ysfaInfo.yswypj;
 					this.gdwyyfmj=this.wyptData[0].gdwyyfmj;
 					this.hdwyyfmj=this.wyptData[0].hdwyyfmj;
-					this.bz=this.wyptData[0].bz;
 					this.pjjdctcksl=this.wyptData[0].pjjdctcksl;
 					this.snjdctcwsl=this.wyptData[0].snjdctcwsl;
 					this.qtsm=this.wyptData[0].qtsm;
