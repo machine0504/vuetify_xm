@@ -764,21 +764,20 @@
 			</v-form>
 		</div>			
 					
-		<template v-if="this.ywbh == '' || zjlbLoadSt != 'success'">
+		<!-- <template v-if="this.ywbh == '' || zjlbLoadSt != 'success'">
 			<div class="classbts">
 				<div class="btn-div">
 					<v-row justify="center">
 						<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 							<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
 							<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;">
-							<!-- <div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;"> -->
 							<v-btn class="px-3" x-large block dark color="#FF9652" @click="goNextFn">下一步</v-btn>
 							</div>
 						</v-col>
 					</v-row>
 				</div>
 			</div>
-		</template>
+		</template> -->
 		
 		<template v-if="this.ywbh != ''">
 			<!-- 按钮 -->
