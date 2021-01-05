@@ -825,11 +825,11 @@ export default {
 			bcysmj:0,
 			bcysts:0,
 			//物业配套
-			gdwyyfmj:0,
-			hdwyyfmj:0,
+			gdwyyfmj:null,
+			hdwyyfmj:null,
 			bz:"",
-			pjjdctcksl:0,
-			snjdctcwsl:0,
+			pjjdctcksl:null,
+			snjdctcwsl:null,
 			qtsm:"",
 			//预售基本情况
 			tddy:"",
