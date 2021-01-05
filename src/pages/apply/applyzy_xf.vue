@@ -140,7 +140,7 @@
 				<template>
 					<template v-for="(ht, index) in htwh">
 						<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
-							<span>{{(ht.mc + '').split('(')[0]}}</span>
+							<span>{{ht.mc}}</span>
 							<span class="bit-hidden">{{initTabFn(`tab_htwh_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
@@ -164,7 +164,7 @@
 					<template v-for="(ht, index) in htyl">
 						{{initTabFn(`tab_htyl_${index}`)}}
 						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
-							<span>{{(ht.mc + '').split('(')[0]}}</span>
+							<span>{{ht.mc}}</span>
 							<span class="bit-hidden">{{initTabFn(`tab_htyl_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
@@ -1178,6 +1178,29 @@ export default {
 										}
 									]
 								}	
+							}
+						}
+					}else if(this.confirmData.isFQR=='是'&&this.$bit.isKFQYFn()=='是'){
+						//开发企业 
+						console.log('17-1')
+						if(this.confirmData.jd_qlrsfty!='同意'){
+							this.btnType = {
+								tip: `请确认以上信息,如实无误!`,
+								btns:[
+									{
+										str: `分享二维码给抵押权人`,
+										color: '#FF9652',
+										fn: async () => {
+											this.$bit.shareCodeFn({
+												config1: '坐落:',
+												config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+												config11: '业务编号:',
+												config22: this.ywbh,
+												config3: `请抵押权人使用APP应用扫描此二维码`
+											}, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`,false);
+										}
+									}
+								]
 							}
 						}
 					}

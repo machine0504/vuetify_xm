@@ -111,8 +111,8 @@
 										></bit-radio>
 									</v-col>
 									<!-- 家庭成员 -->
-									<template  v-if="isStaff=='是'">
-										<familyMembers :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff"></familyMembers>
+									<template  v-if="isStaff=='是'||isMiddleman=='是'">
+										<familyMembers :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
 									</template>
 								</template>
 								<!-- 经办人 -->
@@ -219,7 +219,8 @@ export default {
 			versionType:window.baseConfig.versionType,
 			grlbOpts:[],
 			dllbOpts:[],
-			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy)
+			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
+			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy)
 		};
 	},
 	async created() {

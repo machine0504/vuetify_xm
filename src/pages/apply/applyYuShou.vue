@@ -60,8 +60,6 @@
 													itemValue="ywdyxh"
 												></bit-select>
 											</v-col>
-											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="预售资金监管银行" v-model="yszjjgyh"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="预售资金监管账号" v-model="yszjjgzh"></bit-input></v-col> -->
 										</v-row>
 									</v-card-text>
 								</div>
@@ -460,25 +458,39 @@
 			<!-- 10.物业配套 -->
 			<div class="pa-2" v-if="Step == 9">
 				<v-form ref="form" lazy-validation>
-					<!-- 物业配套 -->
+				
 						<div class="modules-div">
 							<v-card flat>
-							<div class="modules-content" v-for="(wypt, index) in wyptData" :key="'index9_' + index">
+							<div class="modules-content" >
 								<div outlined>
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="条例规定的物业管理用房面积" v-model="wypt.gdwyyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划核定的物业管理用房面积" v-model="wypt.hdwyyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="申报情况" v-model="wypt.sbqk" clearable auto-grow></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="预售许可证号" v-model="wypt.ysxkzh" clearable auto-grow></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="坐落位置(幢号、室号)" v-model="wypt.zlwz" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业管理用房面积" v-model="wypt.wyyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="备注" v-model="wypt.bz" clearable auto-grow></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="配建机动车停车库数量(个)" v-model="wypt.pjjdctcksl" :rules="validateRules.mjRulesCanNull" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="室内机动车停车位数量(个)" v-model="wypt.snjdctcwsl" :rules="validateRules.mjRulesCanNull" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其他说明" v-model="wypt.qtsm" clearable auto-grow></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" disabled v-model="wypt.xh"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="条例规定的物业管理用房面积" v-model="gdwyyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划核定的物业管理用房面积" v-model="hdwyyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="备注" v-model="bz" clearable auto-grow></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="配建机动车停车库数量(个)" v-model="pjjdctcksl" :rules="validateRules.mjRulesCanNull" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="室内机动车停车位数量(个)" v-model="snjdctcwsl" :rules="validateRules.mjRulesCanNull" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其他说明" v-model="qtsm" clearable auto-grow></bit-input></v-col>
+											
+											<div class="modules-content" v-for="(wypt, index) in wyptData" :key="'index9_' + index">
+												<div outlined>
+													<v-card-actions>
+														<v-spacer></v-spacer>
+														<v-btn dark color="green" fab x-small @click="addNew(5)"><v-icon size="28">mdi-plus</v-icon></v-btn>
+														<v-btn dark color="red" fab x-small @click="delFn(5,index,wypt.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
+													</v-card-actions>
+													<v-card-text class="pa-2 pb-3 pt-1">
+														<v-row class="pa-0 ma-0">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="申报情况" v-model="wypt.sbqk" clearable auto-grow></bit-input></v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="预售许可证号" v-model="wypt.ysxkzh" clearable auto-grow></bit-input></v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="坐落位置(幢号、室号)" v-model="wypt.zlwz" clearable></bit-input></v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业管理用房面积" v-model="wypt.wyyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" disabled v-model="wypt.xh"></bit-input></v-col>
+														</v-row>
+													</v-card-text>
+												</div>
+											</div>
 										</v-row>
 									</v-card-text>
 								</div>
@@ -487,8 +499,8 @@
 						</div>
 				</v-form>
 			</div>
-		</div>
 		
+			 
 		<!-- 11.预售物业管理 -->
 		<div class="pa-2" v-if="Step == 10">
 			<v-form ref="form" lazy-validation>
@@ -527,33 +539,45 @@
 			<v-form ref="form" lazy-validation>
 					<div class="modules-div">
 						<v-card flat>
-						<div class="modules-content" v-for="(ysjbqk, index) in ysjbqkData" :key="'ysjbqkIndex_' + index">
+						<div class="modules-content" >
 							<div outlined>
 								<!-- <v-btn v-if="ysjbqkData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(ysjbqk)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
-										
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="建设用地使用权权利抵押状况" v-model="ysjbqk.tddy" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="已办理抵押登记的幢号" v-model="ysjbqk.dyzh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人" v-model="ysjbqk.dyqr" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期" v-model="ysjbqk.dyqrtyrq" :today="false"></bit-date></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="同意办理预售许可证的幢号" v-model="ysjbqk.dyqrtyzh" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本期申报车位情况" v-model="ysjbqk.cwqk" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本期申报车位情况说明" v-model="ysjbqk.cwsm" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="期数" v-model="ysjbqk.qs" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" v-model="ysjbqk.zh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划用途" v-model="ysjbqk.ghyt" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="销售面积（㎡）" v-model="ysjbqk.xsmj" :rules="validateRules.mjRulesCanNull" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="套数（间、个）" v-model="ysjbqk.ts" :rules="validateRules.mjRulesCanNull" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="装修类型" v-model="ysjbqk.zxlx" :items="$selectList.zxsp" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="拟竣工时间" v-model="ysjbqk.njgsj" :today="false"></bit-date></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="拟售均价" v-model="ysjbqk.nsjj" :rules="validateRules.mjRulesCanNull"></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押幢号" v-model="ysjbqk.dyzhcn" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押层号" v-model="ysjbqk.dychcn" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="房屋预售面积测绘公司" v-model="ysjbqk.ycgs" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否允许向境外销售" v-model="ysjbqk.sfwx" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="补充说明" v-model="ysjbqk.bcsm" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" disabled v-model="ysjbqk.xh"></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="建设用地使用权权利抵押状况" v-model="tddy" :items="$selectList.boolean" @change="dyzkChangeFn($event,tddy)" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-input label="已办理抵押登记的幢号" v-model="dyzh" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-input label="抵押权人" v-model="dyqr" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-date label="同意办理预售许可证的日期" v-model="dyqrtyrq" :today="false"></bit-date></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-input label="同意办理预售许可证的幢号" v-model="dyqrtyzh" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本期申报车位情况" v-model="cwqk" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本期申报车位情况说明" v-model="cwsm" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押幢号" v-model="dyzhcn" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押层号" v-model="dychcn" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="房屋预售面积测绘公司" v-model="ycgs" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否允许向境外销售" v-model="sfwx" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="补充说明" v-model="bcsm" auto-grow clearable></bit-input></v-col>
+										<div class="modules-content" v-for="(ysjbqk, index) in ysjbqkData" :key="'ysjbqkIndex_' + index">
+											<div outlined>
+												<v-card-actions>
+													<v-spacer></v-spacer>
+													<v-btn dark color="green" fab x-small @click="addNew(6)"><v-icon size="28">mdi-plus</v-icon></v-btn>
+													<v-btn dark color="red" fab x-small @click="delFn(6,index,ysjbqk.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
+												</v-card-actions>
+												<v-card-text class="pa-2 pb-3 pt-1">
+													<v-row class="pa-0 ma-0">
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="期数" v-model="ysjbqk.qs" auto-grow clearable></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" v-model="ysjbqk.zh" auto-grow clearable></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划用途" v-model="ysjbqk.ghyt" clearable></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="销售面积（㎡）" v-model="ysjbqk.xsmj" :rules="validateRules.mjRulesCanNull" clearable></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="套数（间、个）" v-model="ysjbqk.ts" :rules="validateRules.mjRulesCanNull" clearable></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="装修类型" v-model="ysjbqk.zxlx" :items="$selectList.zxsp" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="拟竣工时间" v-model="ysjbqk.njgsj" :today="false"></bit-date></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="拟售均价" v-model="ysjbqk.nsjj" :rules="validateRules.mjRulesCanNull"></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" disabled v-model="ysjbqk.xh"></bit-input></v-col>
+													</v-row>
+												</v-card-text>
+											</div>
+										</div>
 									</v-row>
 								</v-card-text>
 							</div>
@@ -740,21 +764,20 @@
 			</v-form>
 		</div>			
 					
-		<template v-if="this.ywbh == '' || zjlbLoadSt != 'success'">
+		<!-- <template v-if="this.ywbh == '' || zjlbLoadSt != 'success'">
 			<div class="classbts">
 				<div class="btn-div">
 					<v-row justify="center">
 						<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 							<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
 							<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;">
-							<!-- <div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;"> -->
 							<v-btn class="px-3" x-large block dark color="#FF9652" @click="goNextFn">下一步</v-btn>
 							</div>
 						</v-col>
 					</v-row>
 				</div>
 			</div>
-		</template>
+		</template> -->
 		
 		<template v-if="this.ywbh != ''">
 			<!-- 按钮 -->
@@ -772,7 +795,7 @@
 				</div>
 			</div>
 		</template>
-		
+		</div>
 
 		<!-- 未获取到或匹配到数据 start -->
 		<!-- <template v-else>
@@ -799,14 +822,33 @@ export default {
 		return {
 			nameExit,
 			zh1Ix:null,
-			yszjjgyh:"",
-			yszjjgzh:"",
 			bcysmj:0,
 			bcysts:0,
+			//物业配套
+			gdwyyfmj:null,
+			hdwyyfmj:null,
+			bz:"",
+			pjjdctcksl:null,
+			snjdctcwsl:null,
+			qtsm:"",
+			//预售基本情况
+			tddy:"",
+			dyzh:"",
+			dyqr:"",
+			dyqrtyrq:null,
+			dyqrtyzh:"",
+			cwqk:"",
+			cwsm:"",
+			dyzhcn:"",
+			dychcn:"",
+			ycgs:"",
+			sfwx:"",
+			bcsm:"",
 			nsdj:null,//拟售单价
 			htyl:null,
 			dialog: false,
 			valid_piliang: true,
+			isappear:true,
 			Step:0,
 			grlbOpts:[],
 			ifShow:false,
@@ -823,7 +865,8 @@ export default {
 			gytdData:[{}],
 			sgxkData:[{}],
 			gjpjData:[{}],
-			wyptData:[{}],
+			wyptData:[{
+			}],
 			wyglData:[{}],
 			ysjbqkData:[{}],
 			yszjData:[{}],
@@ -897,8 +940,6 @@ export default {
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
 			await this.$bit.session.setItem('apply','NoRefresh');
 		}else{
-			this.yszjjgyh = "";
-			this.yszjjgzh = "";
 			this.bcysmj = 0;
 			this.bcysts = 0;
 			this.nsdj = null;
@@ -938,6 +979,19 @@ export default {
 				this.Step ++;
 			} else {
 				await this.$bit.scrollToErr();
+			}
+		},
+		//抵押状况改变
+		async dyzkChangeFn(e, param) {
+			console.log("抵押状况",param);
+			if(param==1){
+				this.isappear = true;
+			}else if(param==0){
+				this.isappear = false;
+				this.dyzh=null;
+				this.dyqr=null;
+				this.dyqrtyrq=null;
+				this.dyqrtyzh=null;
 			}
 		},
 		//初始化
@@ -1020,6 +1074,7 @@ export default {
 						aaa.wxno = res.userinfo.wxno;
 					}
 					this.jdrData.push(aaa);
+					this.baseInfo();
 				}).catch(err=>{
 					console.log(err);
 				});
@@ -1036,6 +1091,18 @@ export default {
 			}
 			await this.init();
 			await this.goNextFn();
+		},
+		async baseInfo() {
+			this.ydghData[0].yddw = this.jdrData[0].grqch;
+			// this.ydghData[0].xmmc = this.zhlist[0].xq;
+			this.gytdData[0].syqr = this.jdrData[0].grqch;
+			this.gcghData[0].jsdw = this.jdrData[0].grqch;
+			// this.gcghData[0].xmmc = this.zhlist[0].xq;
+			this.sgxkData[0].jsdw = this.jdrData[0].grqch;
+			// this.sgxkData[0].gcmc = this.zhlist[0].xq;
+			this.zldbData[0].kfqymc = this.jdrData[0].grqch;
+			this.ysjnData[0].jsdw = this.jdrData[0].grqch;
+			// this.ysjnData[0].xmdc = this.zhlist[0].xq;
 		},
 		//初始化
 		async init() {
@@ -1079,8 +1146,6 @@ export default {
 				data.hd = {};
 				data.hd.ywxlxh = this.selectYwxl;  //业务序号细类
 				data.businessinfo = {};
-				data.businessinfo.yszjjgyh = this.yszjjgyh;
-				data.businessinfo.yszjjgjgzh = this.yszjjgzh;
 
 				data.businessinfo.ysfainfo = {};
 				
@@ -1123,7 +1188,17 @@ export default {
 				if(JSON.stringify(this.wyptData[0]) == "{}"){
 					wyptinfo=[];
 				}else{
-					wyptinfo=this.wyptData;
+					wyptinfo=[];
+					for(let i = 0; this.wyptData.length > i; i++){
+						this.wyptData[i].gdwyyfmj = this.gdwyyfmj;
+						this.wyptData[i].hdwyyfmj = this.hdwyyfmj;
+						this.wyptData[i].bz = this.bz;
+						this.wyptData[i].pjjdctcksl = this.pjjdctcksl;
+						this.wyptData[i].snjdctcwsl = this.snjdctcwsl;
+						this.wyptData[i].qtsm = this.qtsm;
+					    wyptinfo.push(this.wyptData[i]);
+					}
+					
 				}
 				
 				let wyglinfo;
@@ -1137,7 +1212,22 @@ export default {
 				if(JSON.stringify(this.ysjbqkData[0]) == "{}"){
 					ysjbqkinfo=[];
 				}else{
-					ysjbqkinfo=this.ysjbqkData;
+					ysjbqkinfo=[];
+					for(let i = 0; this.ysjbqkData.length > i; i++){
+						this.ysjbqkData[i].tddy = this.tddy;
+						this.ysjbqkData[i].dyzh = this.dyzh;
+						this.ysjbqkData[i].dyqr = this.dyqr;
+						this.ysjbqkData[i].dyqrtyrq = this.dyqrtyrq;
+						this.ysjbqkData[i].dyqrtyzh = this.dyqrtyzh;
+						this.ysjbqkData[i].cwqk = this.cwqk;
+						this.ysjbqkData[i].cwsm = this.cwsm;
+						this.ysjbqkData[i].dyzhcn = this.dyzhcn;
+						this.ysjbqkData[i].dychcn = this.dychcn;
+						this.ysjbqkData[i].ycgs = this.ycgs;
+						this.ysjbqkData[i].sfwx = this.sfwx;
+						this.ysjbqkData[i].bcsm = this.bcsm;
+					    ysjbqkinfo.push(this.ysjbqkData[i]);
+					}
 				}
 				
 				let yszjinfo;
@@ -1275,8 +1365,6 @@ export default {
 				data.hd = {};
 				data.hd.ywxlxh = this.selectYwxl;  //业务序号细类
 				data.businessinfo = {};
-				data.businessinfo.yszjjgyh = this.yszjjgyh;
-				data.businessinfo.yszjjgjgzh = this.yszjjgzh;
 		
 				data.businessinfo.ysfainfo = {};
 				
@@ -1319,7 +1407,17 @@ export default {
 				if(JSON.stringify(this.wyptData[0]) == "{}"){
 					wyptinfo=[];
 				}else{
-					wyptinfo=this.wyptData;
+					wyptinfo=[];
+					for(let i = 0; this.wyptData.length > i; i++){
+						this.wyptData[i].gdwyyfmj = this.gdwyyfmj;
+						this.wyptData[i].hdwyyfmj = this.hdwyyfmj;
+						this.wyptData[i].bz = this.bz;
+						this.wyptData[i].pjjdctcksl = this.pjjdctcksl;
+						this.wyptData[i].snjdctcwsl = this.snjdctcwsl;
+						this.wyptData[i].qtsm = this.qtsm;
+					    wyptinfo.push(this.wyptData[i]);
+					}
+					
 				}
 				
 				let wyglinfo;
@@ -1333,7 +1431,22 @@ export default {
 				if(JSON.stringify(this.ysjbqkData[0]) == "{}"){
 					ysjbqkinfo=[];
 				}else{
-					ysjbqkinfo=this.ysjbqkData;
+					ysjbqkinfo=[];
+					for(let i = 0; this.ysjbqkData.length > i; i++){
+						this.ysjbqkData[i].tddy = this.tddy;
+						this.ysjbqkData[i].dyzh = this.dyzh;
+						this.ysjbqkData[i].dyqr = this.dyqr;
+						this.ysjbqkData[i].dyqrtyrq = this.dyqrtyrq;
+						this.ysjbqkData[i].dyqrtyzh = this.dyqrtyzh;
+						this.ysjbqkData[i].cwqk = this.cwqk;
+						this.ysjbqkData[i].cwsm = this.cwsm;
+						this.ysjbqkData[i].dyzhcn = this.dyzhcn;
+						this.ysjbqkData[i].dychcn = this.dychcn;
+						this.ysjbqkData[i].ycgs = this.ycgs;
+						this.ysjbqkData[i].sfwx = this.sfwx;
+						this.ysjbqkData[i].bcsm = this.bcsm;
+					    ysjbqkinfo.push(this.ysjbqkData[i]);
+					}
 				}
 				
 				let yszjinfo;
@@ -1468,8 +1581,6 @@ export default {
 				data.hd = {};
 				data.hd.ywxlxh = this.selectYwxl;  //业务序号细类
 				data.businessinfo = {};
-				data.businessinfo.yszjjgyh = this.yszjjgyh;
-				data.businessinfo.yszjjgjgzh = this.yszjjgzh;
 			
 				data.businessinfo.ysfainfo = {};
 				
@@ -1684,6 +1795,12 @@ export default {
 					this.wyptData=[{}];
 				}else{
 					this.wyptData=res1.businessinfo.ysfaInfo.yswypj;
+					this.gdwyyfmj=this.wyptData[0].gdwyyfmj;
+					this.hdwyyfmj=this.wyptData[0].hdwyyfmj;
+					this.bz=this.wyptData[0].bz;
+					this.pjjdctcksl=this.wyptData[0].pjjdctcksl;
+					this.snjdctcwsl=this.wyptData[0].snjdctcwsl;
+					this.qtsm=this.wyptData[0].qtsm;
 				}
 				if(res1.businessinfo.ysfaInfo.yswygl==undefined){
 					this.wyglData=[{}];
@@ -1694,6 +1811,18 @@ export default {
 					this.ysjbqkData=[{}];
 				}else{
 					this.ysjbqkData=res1.businessinfo.ysfaInfo.ysjbqk;
+					this.tddy=this.ysjbqkData[0].tddy;
+					this.dyzh=this.ysjbqkData[0].dyzh;
+					this.dyqrtyrq=this.ysjbqkData[0].dyqrtyrq;
+					this.dyqrtyzh=this.ysjbqkData[0].dyqrtyzh;
+					this.cwqk=this.ysjbqkData[0].cwqk;
+					this.cwsm=this.ysjbqkData[0].cwsm;
+					this.dyzhcn=this.ysjbqkData[0].dyzhcn;
+					this.dychcn=this.ysjbqkData[0].dychcn;
+					this.ycgs=this.ysjbqkData[0].ycgs;
+					this.sfwx=this.ysjbqkData[0].sfwx;
+					this.bcsm=this.ysjbqkData[0].bcsm;
+					this.cwsm=this.ysjbqkData[0].cwsm;
 				}
 				if(res1.businessinfo.ysfaInfo.ysyszj==undefined){
 					this.yszjData=[{}];
@@ -1790,21 +1919,32 @@ export default {
 
 		//添加人
 		async addNew(value){
-			let addfn={};
 			if(value==1){
-				addfn=this.ydghData;
+				this.ydghData.push({
+					yddw:this.ydghData[0].yddw,
+					// xmmc:this.ydghData[0].xmmc
+				})
 			}else if(value==2){
-				addfn=this.gytdData;
+				this.gytdData.push({
+					syqr:this.gytdData[0].syqr
+				})
 			}else if(value==3){
-				addfn=this.gcghData;
+				this.gcghData.push({
+					jsdw:this.gcghData[0].jsdw,
+					// xmmc:this.gcghData[0].xmmc
+				})
 			}else if(value==4){
-				addfn=this.sgxkData;
+				this.sgxkData.push({
+					jsdw:this.sgxkData[0].jsdw,
+					// gcmc:this.sgxkData[0].gcmc
+				})
+			}else if(value==5){
+				this.wyptData.push({xh:""});
+			}else if(value==6){
+				this.ysjbqkData.push({xh:""});
 			}else if(value==7){
-				addfn=this.yszjData;
+				this.yszjData.push({xh:""});
 			}
-			addfn.push({
-			  xh:"",
-			});
 		},
 		//删除
 		async delFn(value,i,zjxh){
@@ -1822,6 +1962,12 @@ export default {
 			}else if(value==4){
 				zjmc="yssgz";
 				dfn=this.sgxkData;
+			}else if(value==5){
+				zjmc="yswypj";
+				dfn=this.wyptData;
+			}else if(value==6){
+				zjmc="ysjbqk";
+				dfn=this.ysjbqkData;
 			}else if(value==7){
 				zjmc="ysyszj";
 				dfn=this.yszjData;
@@ -1837,7 +1983,6 @@ export default {
 				    },
 				  ]);
 				}
-				dfn.splice(i, 1);
 			}else{
 				if (dfn.length > 1) {
 				  //调用删除接口

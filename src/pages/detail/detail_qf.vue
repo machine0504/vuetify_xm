@@ -140,7 +140,7 @@
 				<template>
 					<template v-for="(ht, index) in htwh">
 						<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
-							<span>{{(ht.mc + '').split('(')[0]}}</span>
+							<span>{{ht.mc}}</span>
 							<span class="bit-hidden">{{initTabFn(`tab_htwh_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
@@ -164,7 +164,7 @@
 					<template v-for="(ht, index) in htyl">
 						{{initTabFn(`tab_htyl_${index}`)}}
 						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
-							<span>{{(ht.mc + '').split('(')[0]}}</span>
+							<span>{{ht.mc}}</span>
 							<span class="bit-hidden">{{initTabFn(`tab_htyl_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
