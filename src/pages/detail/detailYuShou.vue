@@ -798,11 +798,11 @@ export default {
 			bcysmj:0,
 			bcysts:0,
 			//物业配件
-			gdwyyfmj:0,
-			hdwyyfmj:0,
+			gdwyyfmj:null,
+			hdwyyfmj:null,
 			bz:"",
-			pjjdctcksl:0,
-			snjdctcwsl:0,
+			pjjdctcksl:null,
+			snjdctcwsl:null,
 			qtsm:"",
 			//预售基本情况
 			tddy:"",
@@ -989,7 +989,25 @@ export default {
 				"qlqsrq":null,
 				"qljsrq":null,
 			};
-
+			this.gdwyyfmj=null;
+			this.hdwyyfmj=null;
+			this.bz=null;
+			this.pjjdctcksl=null;
+			this.snjdctcwsl=null;
+			this.qtsm=null;
+			
+			this.tddy=null;
+			this.dyzh=null;
+			this.dyqr=null;
+			this.dyqrtyrq=null;
+			this.dyqrtyzh=null;
+			this.cwqk=null;
+			this.cwsm=null;
+			this.dyzhcn=null;
+			this.dychcn=null;
+			this.ycgs=null;
+			this.sfwx=null;
+			this.bcsm=null;
 			//必须得登录
 			if(!this.$bit.storage.getItem('isToken')){
 				this.$confirm('你还没有登录,请先登录!',[{text:'知道了'}])
@@ -1082,11 +1100,11 @@ export default {
 							this.ysjnData=[{}];
 							this.yshbData=[{}];
 							
-							this.gdwyyfmj=0;
-							this.hdwyyfmj=0;
+							this.gdwyyfmj=null;
+							this.hdwyyfmj=null;
 							this.bz=null;
-							this.pjjdctcksl=0;
-							this.snjdctcwsl=0;
+							this.pjjdctcksl=null;
+							this.snjdctcwsl=null;
 							this.qtsm=null;
 							
 							this.tddy=null;
