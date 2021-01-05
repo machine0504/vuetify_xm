@@ -60,8 +60,6 @@
 													itemValue="ywdyxh"
 												></bit-select>
 											</v-col>
-											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="预售资金监管银行" v-model="yszjjgyh"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="预售资金监管账号" v-model="yszjjgzh"></bit-input></v-col> -->
 										</v-row>
 									</v-card-text>
 								</div>
@@ -546,7 +544,6 @@
 								<!-- <v-btn v-if="ysjbqkData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(ysjbqk)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
-										
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="建设用地使用权权利抵押状况" v-model="tddy" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="已办理抵押登记的幢号" v-model="dyzh" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人" v-model="dyqr" clearable></bit-input></v-col>
@@ -826,8 +823,6 @@ export default {
 		return {
 			nameExit,
 			zh1Ix:null,
-			yszjjgyh:"",
-			yszjjgzh:"",
 			bcysmj:0,
 			bcysts:0,
 			//物业配套
@@ -945,8 +940,6 @@ export default {
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
 			await this.$bit.session.setItem('apply','NoRefresh');
 		}else{
-			this.yszjjgyh = "";
-			this.yszjjgzh = "";
 			this.bcysmj = 0;
 			this.bcysts = 0;
 			this.nsdj = null;
@@ -1068,6 +1061,7 @@ export default {
 						aaa.wxno = res.userinfo.wxno;
 					}
 					this.jdrData.push(aaa);
+					this.baseInfo();
 				}).catch(err=>{
 					console.log(err);
 				});
@@ -1084,6 +1078,18 @@ export default {
 			}
 			await this.init();
 			await this.goNextFn();
+		},
+		async baseInfo() {
+			this.ydghData[0].yddw = this.jdrData[0].grqch;
+			// this.ydghData[0].xmmc = this.zhlist[0].xq;
+			this.gytdData[0].syqr = this.jdrData[0].grqch;
+			this.gcghData[0].jsdw = this.jdrData[0].grqch;
+			// this.gcghData[0].xmmc = this.zhlist[0].xq;
+			this.sgxkData[0].jsdw = this.jdrData[0].grqch;
+			// this.sgxkData[0].gcmc = this.zhlist[0].xq;
+			this.zldbData[0].kfqymc = this.jdrData[0].grqch;
+			this.ysjnData[0].jsdw = this.jdrData[0].grqch;
+			// this.ysjnData[0].xmdc = this.zhlist[0].xq;
 		},
 		//初始化
 		async init() {
@@ -1127,8 +1133,6 @@ export default {
 				data.hd = {};
 				data.hd.ywxlxh = this.selectYwxl;  //业务序号细类
 				data.businessinfo = {};
-				data.businessinfo.yszjjgyh = this.yszjjgyh;
-				data.businessinfo.yszjjgjgzh = this.yszjjgzh;
 
 				data.businessinfo.ysfainfo = {};
 				
@@ -1348,8 +1352,6 @@ export default {
 				data.hd = {};
 				data.hd.ywxlxh = this.selectYwxl;  //业务序号细类
 				data.businessinfo = {};
-				data.businessinfo.yszjjgyh = this.yszjjgyh;
-				data.businessinfo.yszjjgjgzh = this.yszjjgzh;
 		
 				data.businessinfo.ysfainfo = {};
 				
@@ -1566,8 +1568,6 @@ export default {
 				data.hd = {};
 				data.hd.ywxlxh = this.selectYwxl;  //业务序号细类
 				data.businessinfo = {};
-				data.businessinfo.yszjjgyh = this.yszjjgyh;
-				data.businessinfo.yszjjgjgzh = this.yszjjgzh;
 			
 				data.businessinfo.ysfainfo = {};
 				
@@ -1906,25 +1906,32 @@ export default {
 
 		//添加人
 		async addNew(value){
-			let addfn={};
 			if(value==1){
-				addfn=this.ydghData;
+				this.ydghData.push({
+					yddw:this.ydghData[0].yddw,
+					// xmmc:this.ydghData[0].xmmc
+				})
 			}else if(value==2){
-				addfn=this.gytdData;
+				this.gytdData.push({
+					syqr:this.gytdData[0].syqr
+				})
 			}else if(value==3){
-				addfn=this.gcghData;
+				this.gcghData.push({
+					jsdw:this.gcghData[0].jsdw,
+					// xmmc:this.gcghData[0].xmmc
+				})
 			}else if(value==4){
-				addfn=this.sgxkData;
+				this.sgxkData.push({
+					jsdw:this.sgxkData[0].jsdw,
+					// gcmc:this.sgxkData[0].gcmc
+				})
 			}else if(value==5){
-				addfn=this.wyptData;
+				this.wyptData.push({xh:""});
 			}else if(value==6){
-				addfn=this.ysjbqkData;
+				this.ysjbqkData.push({xh:""});
 			}else if(value==7){
-				addfn=this.yszjData;
+				this.yszjData.push({xh:""});
 			}
-			addfn.push({
-			  xh:"",
-			});
 		},
 		//删除
 		async delFn(value,i,zjxh){
