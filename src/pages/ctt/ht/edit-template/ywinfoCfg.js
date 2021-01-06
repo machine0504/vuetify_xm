@@ -192,9 +192,15 @@ let xsxxItems = [
     {name: '土地使用权起始日期', id: 'xsxx#zdsyqqsrq'},
     {name: '土地使用权终止日期', id: 'xsxx#zdsyqzzrq'},
     {name: '宗地权利性质', id: 'xsxx#zdqlxz'},
+    {name: '土地坐落', id: 'xsxx#tdzl'},
+    {name: '土地使用权面积', id: 'xsxx#tdsyqmj'},
+    {name: '土地批准用途', id: 'xsxx#tdpzyt'},
     {name: '土地使用权证号', id: 'xsxx#tdsyqzh'},
     {name: '建设工程规划许可证', id: 'xsxx#jsgcghxkz'},
     {name: '建筑工程施工许可证', id: 'xsxx#jzgcsgxkz'},
+    {name: '项目核准名称', id: 'xsxx#xmhzmc'},
+    {name: '前期物业公司', id: 'xsxx#qqwygs'},
+    {name: '质量担保公司', id: 'xsxx#dbqymc'},
 ]
 
 let zjtgItems = [
