@@ -7,20 +7,23 @@ import Vue from 'vue';
 //===== 常量配置 =====//
 //================//
 //住房套次
-const ZFTC_LIST = ['体验区','全部'] ;
+const ZFTC_LIST = ['体验区','全部'];
+const ZFTC_LIST_NO = ['盐城'];
 //所在层
 const SZC_LIST = ['体验区','铜陵'];
+const SZC_LIST_NO = [];
 //户籍
-const HJ_LIST = ['体验区']
+const HJ_LIST = ['体验区'];
+const HJ_LIST_No = [];
 
 //================//
 //===== 方法 =====//
 //================//
 //当前versionType是否在配置List中
-const containVersionTypeFn = (list)=>{
+const containVersionTypeFn = (list,nolist)=>{
 	let versionType = window.baseConfig.versionType;
 	versionType = versionType.replace('测试','').replace('市','').replace('县','');
-	if(list.indexOf(versionType)!=-1||list.indexOf('全部')!=-1){
+	if(list.indexOf(versionType)!=-1||(list.indexOf('全部')!=-1&&nolist.indexOf(versionType)==-1)){
 		return true;
 	}else{
 		return false;
@@ -35,7 +38,7 @@ const containVersionTypeFn = (list)=>{
 //住房套次
 const showZFTC = (hddy)=>{
 	if((hddy.hdczqllb=='所有权'||hddy.hdczqllb=='抵押权')&&hddy.hdbgdnr.indexOf('转移')!=-1){	
-		if(containVersionTypeFn(ZFTC_LIST)){
+		if(containVersionTypeFn(ZFTC_LIST,ZFTC_LIST_NO)){
 			return true;
 		}else{
 			return false;
@@ -46,7 +49,7 @@ const showZFTC = (hddy)=>{
 }
 //所在层
 const showSZC = ()=>{
-	if(containVersionTypeFn(SZC_LIST)){
+	if(containVersionTypeFn(SZC_LIST,SZC_LIST_NO)){
 		return true;
 	}else{
 		return false;
@@ -54,7 +57,7 @@ const showSZC = ()=>{
 }
 //户籍
 const showHJ = ()=>{
-	if(containVersionTypeFn(HJ_LIST)){
+	if(containVersionTypeFn(HJ_LIST,HJ_LIST_No)){
 		return true;
 	}else{
 		return false;

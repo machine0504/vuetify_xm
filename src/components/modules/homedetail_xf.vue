@@ -57,7 +57,7 @@
                     <bit-input
                       disabled
                       auto-grow
-                      label="全称"
+                      label="姓名"
                       v-model="spouse.grqch"
                     ></bit-input>
                   </v-col>
@@ -102,7 +102,7 @@
                     <bit-input
                       disabled
                       auto-grow
-                      label="全称"
+                      label="姓名"
                       v-model="item.grqch"
                     ></bit-input>
                   </v-col>
