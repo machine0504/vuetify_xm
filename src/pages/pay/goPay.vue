@@ -2,7 +2,7 @@
   <v-container class="gopay">
     <v-card class="pa-3" v-if="allList.fei||allList.fksfk||allList.ldgh||allList.shui||allList.wxzj">
         <v-alert text color="info" v-if="chenShouData.length > 0">
-            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-account-arrow-left</v-icon>买方</h4>
+            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-account-arrow-left</v-icon>买方({{chenShouNames}})</h4>
             <template v-if="chenShouData.length > 0">
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in chenShouData" :key="index">
                     <v-col cols="7" class="text-left">
@@ -29,7 +29,7 @@
         </v-alert>
 
         <v-alert text color="green" v-if="zhuanRangData.length > 0">
-            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="green">mdi-account-arrow-right</v-icon>卖方</h4>
+            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="green">mdi-account-arrow-right</v-icon>卖方({{zhuanRangNames}})</h4>
             <template v-if="zhuanRangData.length > 0">
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in zhuanRangData" :key="index">
                     <v-col cols="7" class="text-left">
@@ -182,6 +182,9 @@ export default {
         payItemsId:[],
         keZhiFu:false,
         shengBaoYwbh:null,
+
+        chenShouNames:"",//买方姓名
+        zhuanRangNames:"",//卖方姓名
     };
   },
   filters:{
@@ -256,6 +259,10 @@ watch: {
             this.zhiFuJinErCSF = 0;
             this.ifNeedConfirm = false;
             this.keZhiFu = false;
+            this.chenShouNames = "";
+            this.zhuanRangNames = "";
+            let chenShouNamesA = [];//买方姓名
+            let zhuanRangNamesA = [];//卖方姓名
             //税---
             for (let i = 0; this.allList.shui.length > i; i++) {
                 if ((this.allList.shui[i].sfzzt == '-1') && (this.allList.shui[i].sm == '税务系统')) {//是否需要申报
@@ -284,6 +291,13 @@ watch: {
                 if(this.allList.shui[i].sfzzt == "-1" || this.allList.shui[i].sfzzt == "0"){
                     this.keZhiFu = true;
                 }
+
+                if(this.allList.shui[i].sfzjs == "承受方"){
+                    chenShouNamesA.push(this.allList.shui[i].grqc);
+                }
+                if(this.allList.shui[i].sfzjs == "转让方"){
+                    zhuanRangNamesA.push(this.allList.shui[i].grqc);
+                }
             }
             //房款/首付款---
             for (let i = 0; this.allList.fksfk.length > i; i++) {
@@ -308,6 +322,13 @@ watch: {
                 this.zje = (this.zje*100 + this.allList.fksfk[i].xzhbqfs*100)/100;
                 if(this.allList.fksfk[i].sfzzt == "-1" || this.allList.fksfk[i].sfzzt == "0"){
                     this.keZhiFu = true;
+                }
+
+                if(this.allList.fksfk[i].sfzjs == "承受方"){
+                    chenShouNamesA.push(this.allList.fksfk[i].grqc);
+                }
+                if(this.allList.fksfk[i].sfzjs == "转让方"){
+                    zhuanRangNamesA.push(this.allList.fksfk[i].grqc);
                 }
             }
             //水电气---
@@ -334,6 +355,13 @@ watch: {
                 if(this.allList.ldgh[i].sfzzt == "-1" || this.allList.ldgh[i].sfzzt == "0"){
                     this.keZhiFu = true;
                 }
+
+                if(this.allList.ldgh[i].sfzjs == "承受方"){
+                    chenShouNamesA.push(this.allList.ldgh[i].grqc);
+                }
+                if(this.allList.ldgh[i].sfzjs == "转让方"){
+                    zhuanRangNamesA.push(this.allList.ldgh[i].grqc);
+                }
             }
             //维修资金---
             for (let i = 0; this.allList.wxzj.length > i; i++) {
@@ -359,6 +387,34 @@ watch: {
                 if(this.allList.wxzj[i].sfzzt == "-1" || this.allList.wxzj[i].sfzzt == "0"){
                     this.keZhiFu = true;
                 }
+
+                if(this.allList.wxzj[i].sfzjs == "承受方"){
+                    chenShouNamesA.push(this.allList.wxzj[i].grqc);
+                }
+                if(this.allList.wxzj[i].sfzjs == "转让方"){
+                    zhuanRangNamesA.push(this.allList.wxzj[i].grqc);
+                }
+            }
+
+            let chenShouNamesB = Array.from(new Set(chenShouNamesA));//去重
+            let zhuanRangNamesB = Array.from(new Set(zhuanRangNamesA));//去重
+            for(let i = 0;chenShouNamesB.length > i; i++){
+                if(chenShouNamesB[i]&&chenShouNamesB[i]!="/"){
+                    if(!this.chenShouNames){
+                        this.chenShouNames = chenShouNamesB[i];
+                    }else{
+                        this.chenShouNames = this.chenShouNames + "," + chenShouNamesB[i];
+                    }
+                } 
+            }
+            for(let i = 0;zhuanRangNamesB.length > i; i++){
+                if(zhuanRangNamesB[i]&&zhuanRangNamesB[i]!="/"){
+                    if(!this.zhuanRangNames){
+                        this.zhuanRangNames = zhuanRangNamesB[i];
+                    }else{
+                        this.zhuanRangNames = this.zhuanRangNames + "," + zhuanRangNamesB[i];
+                    }
+                } 
             }
         });
     },
