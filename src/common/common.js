@@ -288,9 +288,11 @@ const digitUppercase = ( num ) => {
 		}
 		s = p.replace( /(零.)*零$/, '' ).replace( /^$/, '零' ) + unit[ 0 ][ i ] + s;
 	}
-	return head + s.replace( /(零.)*零元/, '元' )
-	.replace( /(零.)+/g, '零' )
-	.replace( /^整$/, '零元整' );
+	if(s.indexOf('undefined')==-1){
+		return head + s.replace( /(零.)*零元/, '元' )
+		.replace( /(零.)+/g, '零' )
+		.replace( /^整$/, '零元整' );
+	}	
 }
 
 //数字转大写（非金额的。还在开发中）
