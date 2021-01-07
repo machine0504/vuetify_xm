@@ -950,19 +950,23 @@ export default {
 		  // console.log(`scroll bar update`);
 		},
 		stepBack(){
-			window.scrollTo(0, 0);
+			// window.scrollTo(0, 0);
+			this.$getTop()
 			this.Step --;
 		},
 		async stepNext(){
 			if(this.canEdit == true){
 				if (this.$refs.form.validate()) {
-					window.scrollTo(0, 0);
+					// window.scrollTo(0, 0);
+					this.$getTop()
 					this.Step ++;
 				} else {
-					await this.$bit.scrollToErr();
+					// await this.$bit.scrollToErr();
+					await this.$scrollToError();
 				}
 			}else{
-				window.scrollTo(0, 0);
+				// window.scrollTo(0, 0);
+				this.$getTop()
 				this.Step ++;
 			}
 			
@@ -1013,13 +1017,13 @@ export default {
 			this.bcsm=null;
 			//必须得登录
 			if(!this.$bit.storage.getItem('isToken')){
-				this.$confirm('你还没有登录,请先登录!',[{text:'知道了'}])
+				this.$confirm('你还没有登录,请先登录。015HZJ',[{text:'知道了'}])
 				return false;
 			}else{
 				if(this.$route.query.ywbh&&this.$route.query.ywxh){
 					//下一步
 				}else{
-					this.$confirm('参数错误!',[{text:'知道了'}])
+					this.$confirm('参数错误。015HZJ',[{text:'知道了'}])
 					return false;
 				}
 			}
@@ -1432,7 +1436,8 @@ export default {
 						await this.$loading.hide();
 					});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		
@@ -1646,7 +1651,8 @@ export default {
 						await this.$loading.hide();
 					});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		
@@ -1801,7 +1807,8 @@ export default {
 					await this.$loading.hide();
 				});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 

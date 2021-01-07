@@ -1,5 +1,9 @@
 <template>
-	<div class="input-container">
+	<div class="input-container" ref="inputRef">
+		<span 
+			v-if="versionType.indexOf('连云港')!=-1&&uppercase&&tip" 
+			:style="{display:'flex',marginLeft:offsetWidth+'px',color:'#F0AD4E',fontSize:'14px',marginBottom:'-10px',marginTop:'10px',lineHeight:'15px'}"
+		>{{tip}}</span>
 		<v-textarea
 			v-if="autoGrow"
 			class="bit-input-com"
@@ -12,7 +16,7 @@
 			:readonly="readonly"
 			:disabled="disabled"
 			:error="error"
-			:hint="hint||tip"
+			:hint="hint||(versionType.indexOf('连云港')==-1&&tip)"
 			:error-messages="errorMessages"
 			:suffix="suffix"
 			:prefix="label+' '"
@@ -39,7 +43,7 @@
 			:readonly="readonly"
 			:disabled="disabled"
 			:error="error"
-			:hint="hint||tip"
+			:hint="hint||(versionType.indexOf('连云港')==-1&&tip)"
 			:error-messages="errorMessages"
 			:suffix="suffix"
 			:prefix="label+' '"
@@ -160,6 +164,8 @@ export default {
 		return {
 			inputVal: '',
 			tip:'',
+			offsetWidth:0,
+			versionType:window.baseConfig.versionType
 		};
 	},
 	created() {
@@ -182,6 +188,9 @@ export default {
 				this.tip = this.$bit.numUppercase(this.inputVal)
 			}
 		}
+	},
+	mounted() {
+		this.offsetWidth = this.$refs.inputRef.querySelector('.v-text-field__prefix').offsetWidth?+this.$refs.inputRef.querySelector('.v-text-field__prefix').offsetWidth:0;
 	},
 	methods: {
 		//inputFn

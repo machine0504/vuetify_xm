@@ -251,14 +251,15 @@ Vue.prototype.$setAppBar = setAppBar;
  * 回到页面顶部
  */
 export const getTop = () => {
-    let timer = setInterval(() => {
-        let top = document.documentElement.scrollTop;
-        let speed = Math.ceil(top / 1);
-        document.documentElement.scrollTop = top - speed;
-        if (top === 0) {
-          clearInterval(timer);
-        }
-    },);
+	document.body.scrollTo( 0, 0 );
+    // let timer = setInterval(() => {
+    //     let top = document.documentElement.scrollTop;
+    //     let speed = Math.ceil(top / 1);
+    //     document.documentElement.scrollTop = top - speed;
+    //     if (top === 0) {
+    //       clearInterval(timer);
+    //     }
+    // },);
 };
 Vue.prototype.$getTop = getTop;
 
@@ -275,3 +276,23 @@ export const ctt_fccxApi = (mc, zjhm) => {
 	return http.post('/v2/business/bdc/house/judgefc?type=true&mc='+mc+'&zjhm='+zjhm, '');
 };
 Vue.prototype.$ctt_fccxApi = ctt_fccxApi;
+
+//页面 定位 报错输入框
+export const scrollToError = ( selector ) => {
+	if ( selector == void 0 ) {
+		selector = '.bit-input-com.error--text'
+	}
+	document.activeElement.blur( );
+	let timer = setTimeout( ( ) => {
+		clearTimeout( timer );
+		let el = document.querySelector( selector );
+		if ( el ) {
+			let h = window.screen.availHeight;
+			let scrollTop1 = el.parentElement.parentElement.parentElement.parentElement.parentElement.offsetTop;
+			let scrollTop2 = el.parentElement.parentElement.offsetTop;
+			// window.scrollTo( 0, scrollTop1 + scrollTop2 - Math.ceil( h / 5 ) );
+			document.body.scrollTo( 0, scrollTop1 + scrollTop2 - Math.ceil( h / 5 ) );
+		}
+	}, 0 );
+}
+Vue.prototype.$scrollToError = scrollToError;

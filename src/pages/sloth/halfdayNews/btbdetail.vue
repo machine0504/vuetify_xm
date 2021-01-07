@@ -184,7 +184,7 @@ export default {
             });
             this.yijian = null;
         } else {
-            this.$message.error("意见填写不能为空");
+            this.$message.error("意见填写不能为空。015HZJ");
             }
         },
         //总经理同意审核数据
@@ -217,7 +217,7 @@ export default {
         });
         this.yijian = null;
       } else {
-        this.$message.error("意见填写不能为空");
+        this.$message.error("意见填写不能为空。015HZJ");
       }
     },
     }

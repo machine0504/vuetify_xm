@@ -972,15 +972,18 @@ export default {
 		  // console.log(`scroll bar update`);
 		},
 		stepBack(){
-			window.scrollTo(0, 0);
+			// window.scrollTo(0, 0);
+			this.$getTop()
 			this.Step --;
 		},
 		async stepNext(){
 			if (this.$refs.form.validate()) {
-				window.scrollTo(0, 0);
+				// window.scrollTo(0, 0);
+				this.$getTop()
 				this.Step ++;
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		//抵押状况改变
@@ -1031,7 +1034,6 @@ export default {
 				
 				a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
 				this.zhlist[i].hlist = a
-				this.zxhItems=this.zhlist;
 				for(let l = 0; this.zhlist[i].hlist.length > l; l++){
 					for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
 						for(let k = 0; this.zhlist[i].hlist[l].c[j].h.length > k; k++){
@@ -1051,7 +1053,7 @@ export default {
 			// console.log("this.zhlist",this.zhlist)
 			//必须得登录
 			if(!this.$bit.storage.getItem('isToken')){
-				this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
+				this.$confirm('你还没有登陆,请先登录。015HZJ',[{text:'知道了'}])
 				return false;
 			}
 
@@ -1347,7 +1349,8 @@ export default {
 						await this.$loading.hide();
 					});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		
@@ -1563,7 +1566,8 @@ export default {
 						await this.$loading.hide();
 					});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		//保存业务
@@ -1756,7 +1760,8 @@ export default {
 						await this.$loading.hide();
 					});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		
@@ -1764,7 +1769,11 @@ export default {
 			await this.$api.queryDetailData({ywbh:ywbh}).then(async res1=>{
 				console.log("queryDetailData");
 				console.log(res1);
-				
+				this.zxhItems=res1.jd_f.zhlist;
+				for (let i in this.zxhItems){
+					this.zxhItems[i].zxh+=''
+				}
+				console.log("幢下拉选择",this.zxhItems);
 				this.businessinfo=res1.businessinfo;
 				
 				if(res1.businessinfo.ysfaInfo.ysydghz==undefined){
@@ -1844,7 +1853,7 @@ export default {
 				}else{
 					this.yshbData=res1.businessinfo.ysfaInfo.yshb;
 				}
-
+				
 				this.$loading.hide();
 				}).catch(async err => {
 					console.log("err");
@@ -1913,7 +1922,8 @@ export default {
 					await this.$loading.hide();
 				});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 

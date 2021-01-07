@@ -64,7 +64,7 @@
 									<template v-if="lc.zt+''=='1'">
 										<!-- 已完成的业务 -->
 										<v-stepper-step complete step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi&&!(ifLYG&&lc.hdmc=='申请')">(用时{{lc.yongShi}})</span></span>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
 											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
@@ -83,7 +83,7 @@
 												</div>
 											</div>
 											<!-- <v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn> -->
-											<div class="sj">开始时间: {{lc.cjsj}}</div>
+											<div class="sj" v-if="!(ifLYG&&lc.hdmc=='申请')">开始时间: {{lc.cjsj}}</div>
 											<div class="sj">完成时间: {{lc.wcsj}}</div>
 											<!-- 审批意见 -->
 											<!-- <div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
@@ -96,7 +96,7 @@
 									<template v-if="(lc.zt+''=='0')">
 										<!-- 进行中的业务 -->
 										<v-stepper-step complete complete-icon="" step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi&&!(ifLYG&&lc.hdmc=='申请')">(用时{{lc.yongShi}})</span></span>
 											<!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
 											<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='交款'" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 										</v-stepper-step>
@@ -116,7 +116,7 @@
 													</v-btn>
 												</div>
 											</div>
-											<div class="sj">开始时间: {{lc.cjsj}}</div>
+											<div class="sj" v-if="!(ifLYG&&lc.hdmc=='申请')">开始时间: {{lc.cjsj}}</div>
 											<div class="sj" v-if="!lc.tips">业务进行中</div>
 											<bit-tip v-if="lc.tips" :tip="'温馨提示: '+lc.tips"></bit-tip>
 										</v-stepper-content>
@@ -124,7 +124,7 @@
 									<!-- 未进行的业务 -->
 									<template v-if="lc.zt+''=='null'">
 										<v-stepper-step step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi&&!(ifLYG&&lc.hdmc=='申请')">(用时{{lc.yongShi}})</span></span>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
 											<div class="zw"></div>

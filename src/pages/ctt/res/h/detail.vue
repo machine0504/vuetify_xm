@@ -398,7 +398,8 @@
 						// this.$message.error(err)
 					})
 				} else {
-					this.$message.error('输入校验不合格!')
+					this.$scrollToError();
+					this.$message.error('有必填项未填，请核对！');
 				}
 			},
 			//注销
