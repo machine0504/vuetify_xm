@@ -198,7 +198,7 @@ export default {
 				})
 			}else{
 				await this.$loading.hide();
-				await this.$confirm('参数错误',[{text:'知道了'}])
+				await this.$confirm('参数错误。015HZJ',[{text:'知道了'}])
 			}
 		},
 		//根据ywxh获取pageConfig
@@ -211,7 +211,7 @@ export default {
 					if(callback){callback()}
 				}else{
 					await this.$loading.hide();
-					await this.$confirm('未获取到页面配置信息',[{text:'知道了'}])
+					await this.$confirm('未获取到页面配置信息。015HZJ',[{text:'知道了'}])
 				}
 			})
 		},
@@ -227,7 +227,7 @@ export default {
 					if(callback){callback()}
 				}else{
 					await this.$loading.hide();
-					await this.$confirm('参数错误',[{text:'知道了'}])
+					await this.$confirm('参数错误。015HZJ',[{text:'知道了'}])
 				}
 				
 			}).catch(async err=>{
@@ -291,7 +291,7 @@ export default {
 					})
 				}else{
 					await this.$loading.hide();
-					await this.$confirm(`已登缺少角色!`,[{text:'知道了'}]);
+					await this.$confirm(`已登缺少角色。015HZJ`,[{text:'知道了'}]);
 				}
 				
 			}else{

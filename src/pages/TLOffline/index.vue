@@ -164,10 +164,10 @@ export default {
         }
         //失败回调
         function onFail(message) {
-          that.$message.error("拍照失败");
+          that.$message.error("拍照失败。015HZJ");
         }
       } else {
-        that.$message.error("请在app中进行操作");
+        that.$message.error("请在app中进行操作。015HZJ");
       }
     },
     uploadFile1(e) {
@@ -176,7 +176,7 @@ export default {
       let type = file.type.split("/")[0];
       if (type === "image") {
         if (Math.floor(file.size / 1024) > 1024 * 10) {
-          this.$message.error("图片大于10m,无法上传");
+          this.$message.error("图片大于10m,无法上传。015HZJ");
         } else {
           if (Math.floor(file.size / 1024) > 1024 * 2) {
             let reader = new FileReader();
@@ -214,7 +214,7 @@ export default {
           }
         }
       } else {
-        this.$message.error("上传了非图片");
+        this.$message.error("上传了非图片。015HZJ");
       }
     },
     compressEvent(img, callback) {

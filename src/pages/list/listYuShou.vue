@@ -224,7 +224,7 @@ export default {
 				}
 				this.$http.post("/businesslpb/getlpb", {zhdjdydm:item.zhdjdydm,zjhm: this.keyword.zjhm,grqch: this.keyword.grqch,"lh":item.lh,"ywxh": this.ywxh}).then(res => {
 					if(res.length == 0){
-						this.$message.error("该楼无房间,请重新选择");
+						this.$message.error("该楼无房间,请重新选择。015HZJ");
 						return;
 					}
 					let jjzmj = 0;
@@ -261,7 +261,7 @@ export default {
 			}
 		},
 		chooseWu(){
-			this.$message.error("该房屋不能选择！");
+			this.$message.error("该房屋不能选择。015HZJ");
 		},
 		chooseFangHao2(Hdjdydm,index1,index2){//單選
 			if(this.hasChoose){
@@ -443,7 +443,7 @@ export default {
 				}
 			}
 			if(choosedArr2.length == 0){
-				this.$message.error('请勾选房屋!');
+				this.$message.error('请勾选房屋。015HZJ');
 				return;
 			}
 
