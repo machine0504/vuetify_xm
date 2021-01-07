@@ -97,7 +97,7 @@ export default {
 					console.log(this.pdfh5)
         });
     }else{
-      this.$message.error('paf路径不存在');
+      this.$message.error('paf路径不存在。015HZJ');
       let timer = setTimeout(()=>{
         clearTimeout(timer);
         this.$bit.router.back();

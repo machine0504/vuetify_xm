@@ -18,7 +18,7 @@ export default {
 		}
 		else {
 			//其他平台
-			this.$confirm("请从'我的盐城APP'进入",[{text:'知道了',onPress:()=>{
+			this.$confirm("请从'我的盐城APP'进入。015HZJ",[{text:'知道了',onPress:()=>{
 			}}])
 		}
 
@@ -83,7 +83,7 @@ export default {
 				// alert(JSON.stringify(data));
 				return data;
 			}).catch(err => {
-				this.$confirm('登录出错了,请稍后重试!',[{text:'知道了',onPress:()=>{
+				this.$confirm('登录出错了,请稍后重试。015HZJ',[{text:'知道了',onPress:()=>{
 					sc.close();//退出当前 WebView
 				}}])
 			})
@@ -103,7 +103,7 @@ export default {
 				// alert(JSON.stringify(data));
 				return data.data.initCode;
 			}).catch(err => {
-				this.$confirm('出错了,请稍后重试!',[{text:'知道了',onPress:()=>{
+				this.$confirm('出错了,请稍后重试。015HZJ',[{text:'知道了',onPress:()=>{
 					sc.close();//退出当前 WebView
 				}}])
 			})
@@ -123,12 +123,12 @@ export default {
 				let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 				await this.$bit.router.replace(replaceUrl);
 			}else if(this.userInfo.data.realNameStatus == 0 || this.userInfo.data.data.realNameStatus == 0){//未实名
-				await this.$confirm('未实名,请先进行实名!',[{text:'知道了',onPress:()=>{
+				await this.$confirm('未实名,请先进行实名。015HZJ',[{text:'知道了',onPress:()=>{
 					sc.close();//退出当前 WebView
 					return;
 				}}])
 			}else{
-				await this.$confirm('登录失败,请重新进入!',[{text:'知道了',onPress:()=>{
+				await this.$confirm('登录失败,请重新进入。015HZJ',[{text:'知道了',onPress:()=>{
 					sc.close();//退出当前 WebView
 					return;
 				}}])

@@ -1053,7 +1053,7 @@ export default {
 			// console.log("this.zhlist",this.zhlist)
 			//必须得登录
 			if(!this.$bit.storage.getItem('isToken')){
-				this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
+				this.$confirm('你还没有登陆,请先登录。015HZJ',[{text:'知道了'}])
 				return false;
 			}
 

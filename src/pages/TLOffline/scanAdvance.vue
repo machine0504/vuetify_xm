@@ -277,7 +277,7 @@ import Vue from 'vue';
     },
     async showFn(){
       if(!this.canUpload){
-        this.$message.warning('请先输入18位身份证号或扫描身份证!');
+        this.$message.warning('请先输入18位身份证号或扫描身份证。015HZJ');
         return false;
       }
       this.captureDeviceTlShow = true;
@@ -292,7 +292,7 @@ import Vue from 'vue';
     },
     uploadA(index) {
       if(!this.canUpload){
-        this.$message.warning('请先输入18位身份证号或扫描身份证!');
+        this.$message.warning('请先输入18位身份证号或扫描身份证。015HZJ');
         return;
       }
       this.index = index;
