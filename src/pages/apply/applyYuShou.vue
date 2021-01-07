@@ -1031,7 +1031,6 @@ export default {
 				
 				a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
 				this.zhlist[i].hlist = a
-				this.zxhItems=this.zhlist;
 				for(let l = 0; this.zhlist[i].hlist.length > l; l++){
 					for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
 						for(let k = 0; this.zhlist[i].hlist[l].c[j].h.length > k; k++){
@@ -1764,7 +1763,11 @@ export default {
 			await this.$api.queryDetailData({ywbh:ywbh}).then(async res1=>{
 				console.log("queryDetailData");
 				console.log(res1);
-				
+				this.zxhItems=res1.jd_f.zhlist;
+				for (let i in this.zxhItems){
+					this.zxhItems[i].zxh+=''
+				}
+				console.log("幢下拉选择",this.zxhItems);
 				this.businessinfo=res1.businessinfo;
 				
 				if(res1.businessinfo.ysfaInfo.ysydghz==undefined){
@@ -1844,7 +1847,7 @@ export default {
 				}else{
 					this.yshbData=res1.businessinfo.ysfaInfo.yshb;
 				}
-
+				
 				this.$loading.hide();
 				}).catch(async err => {
 					console.log("err");
