@@ -54,6 +54,9 @@
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="幢编码" hint="保存后自动回显" v-model="zh1.zhbm" disabled auto-grow></bit-input>
 			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="坐落" hint="保存后自动回显" v-model="zh1.zl" maxlength="100" :counter="100" clearable auto-grow disabled></bit-input>
+			</v-col>
 			<!-- 序号等字段，暂时不对外显示 -->
 			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="幢序号" v-model="zh1.zxh" disabled></bit-input>
@@ -85,9 +88,6 @@
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="楼号" v-model="zh1.lh" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 				 auto-grow :disabled="!ifEdit"></bit-input>
-			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="坐落" hint="保存后自动回显" v-model="zh1.zl" maxlength="100" :counter="100" clearable auto-grow disabled></bit-input>
 			</v-col>
 			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-select required label="面积单位" v-model="zh1.mjdw" :items="$selectList.mjdw" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"

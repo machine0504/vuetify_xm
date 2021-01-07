@@ -950,19 +950,23 @@ export default {
 		  // console.log(`scroll bar update`);
 		},
 		stepBack(){
-			window.scrollTo(0, 0);
+			// window.scrollTo(0, 0);
+			this.$getTop()
 			this.Step --;
 		},
 		async stepNext(){
 			if(this.canEdit == true){
 				if (this.$refs.form.validate()) {
-					window.scrollTo(0, 0);
+					// window.scrollTo(0, 0);
+					this.$getTop()
 					this.Step ++;
 				} else {
-					await this.$bit.scrollToErr();
+					// await this.$bit.scrollToErr();
+					await this.$scrollToError();
 				}
 			}else{
-				window.scrollTo(0, 0);
+				// window.scrollTo(0, 0);
+				this.$getTop()
 				this.Step ++;
 			}
 			
@@ -1432,7 +1436,8 @@ export default {
 						await this.$loading.hide();
 					});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		
@@ -1646,7 +1651,8 @@ export default {
 						await this.$loading.hide();
 					});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		
@@ -1801,7 +1807,8 @@ export default {
 					await this.$loading.hide();
 				});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 

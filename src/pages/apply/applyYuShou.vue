@@ -972,15 +972,18 @@ export default {
 		  // console.log(`scroll bar update`);
 		},
 		stepBack(){
-			window.scrollTo(0, 0);
+			// window.scrollTo(0, 0);
+			this.$getTop()
 			this.Step --;
 		},
 		async stepNext(){
 			if (this.$refs.form.validate()) {
-				window.scrollTo(0, 0);
+				// window.scrollTo(0, 0);
+				this.$getTop()
 				this.Step ++;
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		//抵押状况改变
@@ -1346,7 +1349,8 @@ export default {
 						await this.$loading.hide();
 					});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		
@@ -1562,7 +1566,8 @@ export default {
 						await this.$loading.hide();
 					});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		//保存业务
@@ -1755,7 +1760,8 @@ export default {
 						await this.$loading.hide();
 					});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		
@@ -1916,7 +1922,8 @@ export default {
 					await this.$loading.hide();
 				});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 
