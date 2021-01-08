@@ -1370,9 +1370,6 @@ export default {
 							"kfqymc": data.jd_gr[0].grqch,
 							"kfqyzjlx": data.jd_gr[0].zjlb,
 							"kfqyzjhm": data.jd_gr[0].zjhm,
-							/* "kfqymc": "公司八六",
-							"kfqyzjlx": "统一社会信用代码",
-							"kfqyzjhm": "1", */
 							"jgyh": yszjinfo[i].yh,
 							"jgyhbm": "",
 							"jgzh": yszjinfo[i].jgyhzh,
