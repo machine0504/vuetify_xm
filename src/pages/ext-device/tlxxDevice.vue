@@ -442,7 +442,7 @@ export default {
                     this.pageInfo = 'sign'
                 })
             }).catch(err => {
-                this.$message.error('连接失败，请重新连接！')
+                this.$message.error('连接失败，请重新连接。015HZJ')
             })
         },
         openList(){
@@ -457,10 +457,10 @@ export default {
                         this.pageInfo = 'faceCompare'
                     })
                 }).catch(err => {
-                    this.$message.error('连接失败，请重新连接！')
+                    this.$message.error('连接失败，请重新连接。015HZJ')
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
 
@@ -474,7 +474,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
 
@@ -486,7 +486,7 @@ export default {
                     if(respData.result > 30){
                         this.$message.success('识别成功！')
                     }else{
-                        this.$message.info('对比失败！')
+                        this.$message.info('对比失败。015HZJ')
                     }
                 }).catch(err => {
                     this.$message.error(err)
@@ -539,7 +539,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
 
@@ -553,7 +553,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
 
@@ -567,12 +567,12 @@ export default {
                         this.pageInfo = 'alive'
                     })
                 }).catch(err => {
-                    this.$message.error('连接失败，请重新连接！')
+                    this.$message.error('连接失败，请重新连接。015HZJ')
                 })
 
 
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
 
@@ -587,13 +587,13 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
         //发送请求进入高拍仪页面
         async goCameraPage() {
             if(this.zjlistData.length == 0){
-                this.$message.info('请先获取证件列表！')
+                this.$message.info('请先获取证件列表。015HZJ')
                 return;
             }
             if (this.ip && this.machineCode) {
@@ -604,11 +604,11 @@ export default {
                         this.cameraOk = true;
                     })
                 }).catch(err => {
-                    this.$message.error('连接失败，请重新连接！')
+                    this.$message.error('连接失败，请重新连接。015HZJ')
                     this.cameraOk = false;
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
         deleteImg(e, item) {
@@ -673,7 +673,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
         //读取高拍仪第二张图片，回显
@@ -687,7 +687,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
         //读取高拍仪合并后图片，回显
@@ -701,7 +701,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
         //读取高拍仪寻边后图片，回显
@@ -715,7 +715,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
         //高拍仪旋转预览图像
@@ -728,7 +728,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
 
@@ -743,7 +743,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
 
@@ -759,7 +759,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
 
@@ -773,7 +773,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
 
@@ -790,7 +790,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
 
@@ -804,7 +804,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
 
@@ -812,11 +812,11 @@ export default {
         //发送请求进入签字版页面
         goSignPage() {
             if(!this.ywbh){
-                this.$message.error("请先点击'下一步'再进行签名！")
+                this.$message.error("请先点击'下一步'再进行签名。015HZJ")
                 return;
             }
             if(!this.signZjhm){
-                this.$message.error('所选之人证件号码不能为空！')
+                this.$message.error('所选之人证件号码不能为空。015HZJ')
                 return;
             }
             if (this.ip && this.machineCode) {
@@ -826,10 +826,10 @@ export default {
                         this.pageInfo = 'sign'
                     })
                 }).catch(err => {
-                    this.$message.error('连接失败，请重新连接！')
+                    this.$message.error('连接失败，请重新连接。015HZJ')
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
         //读取签名图片，回显
@@ -844,12 +844,12 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
 		signOk(){
             if(!this.singBase64){
-                this.$message.error('请先获取签字！')
+                this.$message.error('请先获取签字。015HZJ')
                 return;
             }
             let grInfo = {};
@@ -891,7 +891,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
 
@@ -905,10 +905,10 @@ export default {
                         this.pageInfo = 'IDCard'
                     })
                 }).catch(err => {
-                    this.$message.error('连接失败，请重新连接！')
+                    this.$message.error('连接失败，请重新连接。015HZJ')
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
         //读取身份信息，回显
@@ -932,7 +932,7 @@ export default {
 
 
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
 
@@ -946,7 +946,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
 
@@ -956,10 +956,10 @@ export default {
                 this.http.get(this.getServerUrl('/deviceInfo')).then(respData => {
                     this.$message.success("连接成功！")
                 }).catch(err => {
-                    this.$message.error('连接失败，请重新连接！')
+                    this.$message.error('连接失败，请重新连接。015HZJ')
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+                this.$message.error('请输入正确的连接码。015HZJ')
             }
         },
         //拼接URL

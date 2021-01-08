@@ -9,7 +9,8 @@
             width="100"
             height="100"
             :lazy-src="imgload"
-            @click="previewImg(index1)"
+            @mousedown="previewImg(index1)"
+            @touchstart="previewImg1(index1)"
             class="content"
             style="position:relative"
             @error="imgError(item1)"
@@ -502,10 +503,10 @@ export default {
         }
         //失败回调
         function onFail(message) {
-          that.$message.error("拍照失败");
+          that.$message.error("拍照失败.014MDX");
         }
       } else {
-        that.$message.error("请在app中进行操作");
+        that.$message.error("请在app中进行操作.014MDX");
       }
     },
     uploadFile1(e) {
@@ -514,7 +515,7 @@ export default {
       let type = file.type.split("/")[0];
       if (type === "image") {
         if (Math.floor(file.size / 1024) > 1024 * 10) {
-          this.$message.error("图片大于10m,无法上传");
+          this.$message.error("图片大于10m,无法上传.014MDX");
         } else {
           if (Math.floor(file.size / 512) > 512) {
             if(Math.floor(file.size / 512) > 512&&Math.floor(file.size / 512) < 1024){
@@ -567,7 +568,7 @@ export default {
           }
         }
       } else {
-        this.$message.error("上传了非图片");
+        this.$message.error("上传了非图片.014MDX");
       }
     },
     compressEvent(img, callback) {
@@ -581,8 +582,6 @@ export default {
       canvas.height = height;
       ctx.drawImage(img, 0, 0, width, height);
       let dataURL = canvas.toDataURL("image/jpeg",that.compressNum);
-      console.log(dataURL)
-      console.log(that.compressNum)
       callback ? callback(dataURL) : null; //调用回调函数
     },
     uploadImg(dataURL, file ) {
@@ -627,6 +626,7 @@ export default {
     },
     //预览图片
     previewImg(index) {
+      event.preventDefault();
       let newarray = [];
       newarray = this.uoloadList.map((v) => {
         return this.$bit.returnImgUrl(v);
@@ -634,6 +634,37 @@ export default {
       this.$imagePreview({
         images: newarray,
         index: index,
+        defaultOpt: {
+        fullscreenEl: true,
+        shareEl: false,
+        arrowEl: true,
+        preloaderEl: true,
+        loop: false,
+        bgOpacity: 0.85,
+        showHideOpacity: true,
+        errorMsg: '<div class="pswp__error-msg">图片加载失败</div>',
+        }
+      });
+    },
+    previewImg1(index) {
+      event.preventDefault();
+      let newarray = [];
+      newarray = this.uoloadList.map((v) => {
+        return this.$bit.returnImgUrl(v);
+      });
+      this.$imagePreview({
+        images: newarray,
+        index: index,
+        defaultOpt: {
+        fullscreenEl: true,
+        shareEl: false,
+        arrowEl: true,
+        preloaderEl: true,
+        loop: false,
+        bgOpacity: 0.85,
+        showHideOpacity: true,
+        errorMsg: '<div class="pswp__error-msg">图片加载失败</div>',
+        }
       });
     },
     //图片地址错误，默认显示代替

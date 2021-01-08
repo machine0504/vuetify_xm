@@ -246,11 +246,11 @@
 					// 	}
 					// }
 					if (_zrqsc > _zrzzc) {
-						this.$message.error('起始层-开始不能大于起始层-结束,请确认!')
+						this.$message.error('起始层-开始不能大于起始层-结束,请确认!010WDW')
 						return false
 					}
 					if (parseInt(this.plobj.hh_begin) > parseInt(this.plobj.hh_end)) {
-						this.$message.error('户号-开始不能大于户号-结束,请确认!')
+						this.$message.error('户号-开始不能大于户号-结束,请确认!010WDW')
 						return false
 					}
 					// if (_zrzzc > current_dscs) {
@@ -350,7 +350,7 @@
 					for (let i = 0; i < this.bussinfoItems.length; i++) {
 						let obj = this.bussinfoItems[i]
 						if (parseFloat(obj.jzmj).toFixed(2) != (parseFloat(parseFloat(obj.tnjzmj) + parseFloat(obj.ftjzmj)).toFixed(2))) {
-							this.$message.error('序号' + (i + 1) + '的户建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
+							this.$message.error('序号' + (i + 1) + '的户建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!010WDW')
 							return false
 						}
 						let _zrqsc = parseInt(obj.qsc)
@@ -366,7 +366,7 @@
 						// 	}
 						// }
 						if (_zrqsc > _zrzzc) {
-							this.$message.error('序号' + (i + 1) + '的户起始层(' + _zrqsc + ')不能大于终止层(' + _zrzzc + ')，请确认!')
+							this.$message.error('序号' + (i + 1) + '的户起始层(' + _zrqsc + ')不能大于终止层(' + _zrzzc + ')，请确认!010WDW')
 							return false
 						}
 						// else if (_zrzzc > current_dscs) {
@@ -398,7 +398,8 @@
 						// this.$message.error(err)
 					})
 				} else {
-					this.$message.error('输入校验不合格!')
+					this.$scrollToError();
+					this.$message.error('有必填项未填，请核对！010WDW');
 				}
 			},
 			//注销

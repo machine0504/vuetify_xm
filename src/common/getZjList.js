@@ -44,7 +44,7 @@ async function getZjList(userinfo, zjlbData, ywbh) {
                         return listData
                     },
                     fail: msg => {
-                        Vue.prototype.$message.error('请上传资料')
+                        Vue.prototype.$message.error('请手动上传资料.014MDX')
                         return listData
                     }
                 });

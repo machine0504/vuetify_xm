@@ -81,7 +81,7 @@ export default {
         .then((res) => {
           this.items = res.rows;
           if (this.items.length === 0) {
-            this.$confirm("搜索不到数据", [
+            this.$confirm("搜索不到数据.014MDX", [
               {
                 text: "好的,去添加",
                 onPress: () => {
@@ -100,7 +100,7 @@ export default {
         .then((res) => {
           this.items = res.rows;
           if (this.items.length === 0) {
-            this.$confirm("搜索不到数据", [
+            this.$confirm("搜索不到数据.014MDX", [
               {
                 text: "好的,去添加",
                 onPress: () => {
@@ -119,7 +119,7 @@ export default {
         .then((res) => {
           this.items = res.rows;
           if (this.items.length === 0) {
-            this.$confirm("搜索不到数据", [
+            this.$confirm("搜索不到数据.014MDX", [
               {
                 text: "好的,去添加",
                 onPress: () => {
@@ -162,7 +162,7 @@ export default {
           .then((res) => {
             this.items = res.rows;
             if (this.items.length === 0) {
-              this.$confirm("搜索不到数据", [
+              this.$confirm("搜索不到数据.014MDX", [
                 {
                   text: "好的,去添加",
                   onPress: () => {
@@ -180,7 +180,7 @@ export default {
           .then((res) => {
             this.items = res.rows;
             if (this.items.length === 0) {
-              this.$confirm("搜索不到数据", [
+              this.$confirm("搜索不到数据.014MDX", [
                 {
                   text: "好的,去添加",
                   onPress: () => {
@@ -198,7 +198,7 @@ export default {
           .then((res) => {
             this.items = res.rows;
             if (this.items.length === 0) {
-              this.$confirm("搜索不到数据", [
+              this.$confirm("搜索不到数据.014MDX", [
                 {
                   text: "好的,去添加",
                   onPress: () => {

@@ -375,7 +375,7 @@ export default {
           if (tempSelectList) {
             this.$bit.storage.setItem("tempSelectList", tempSelectList);
           }
-          await this.$confirm("角色切换失败,请重新登录!", [
+          await this.$confirm("角色切换失败,请重新登录.014MDX", [
             {
               text: "知道了",
               onPress: async () => {
@@ -448,7 +448,7 @@ export default {
             });
         } else {
           this.nousershow = false;
-          this.$confirm("游客角色下,可注册/绑定新单位!", [
+          this.$confirm("游客角色下,可注册/绑定新单位.014MDX", [
             {
               text: "前往注册",
               onPress: () => {
@@ -543,13 +543,13 @@ export default {
     },
     //解除绑定
     unbind() {
-      this.$confirm("确认解除单位绑定?", [
+      this.$confirm("确认解除单位绑定.014MDX", [
         { text: "取消" },
         {
           text: "确认",
           onPress: () => {
             this.$http.get("/v1/user/account/unbindOrg").then((res) => {
-              this.$confirm("解除单位绑定成功,请重新登录?", [
+              this.$confirm("解除单位绑定成功,请重新登录.014MDX", [
                 {
                   text: "重新登录",
                   onPress: () => {
@@ -637,7 +637,7 @@ export default {
         this.dqdwlb.indexOf("体验用户") !== -1
       ) {
         console.log(this.index);
-        this.$confirm("确认移除成员?", [
+        this.$confirm("确认移除成员.014MDX", [
           { text: "取消" },
           {
             text: "确认",
@@ -718,7 +718,7 @@ export default {
           if (tempSelectList) {
             this.$bit.storage.setItem("tempSelectList", tempSelectList);
           }
-          await this.$confirm("角色切换失败,请重新登录!", [
+          await this.$confirm("角色切换失败,请重新登录.014MDX", [
             {
               text: "知道了",
               onPress: async () => {
