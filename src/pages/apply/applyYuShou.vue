@@ -602,11 +602,11 @@
 									<v-row class="pa-0 ma-0">
 										
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢坐落"  v-model="yszj.zbh" :items="zxhItems"  item-text="zl" item-value="zxh"></bit-select></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" v-model="yszj.zh" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" v-model="yszj.zh" auto-grow clearable :required="true" :rules="formRules.NOEmpty"></bit-input></v-col>
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="许可证号" v-model="yszj.xkzh" auto-grow clearable></bit-input></v-col> -->
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="银行" v-model="yszj.yh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" v-model="yszj.jgyhzh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度(万元)" v-model="yszj.jged" clearable :rules="validateRules.mjRulesCanNull"></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="银行" v-model="yszj.yh" auto-grow clearable :required="true" :rules="formRules.NOEmpty"></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" v-model="yszj.jgyhzh" auto-grow clearable :required="true" :rules="formRules.NOEmpty"></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度(万元)" v-model="yszj.jged" clearable :rules="validateRules.mjRulesCanNull" :required="true"></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="变更情况" v-model="yszj.bgqk" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" disabled v-model="yszj.xh"></bit-input></v-col>
 									</v-row>
@@ -1140,6 +1140,40 @@ export default {
 			await document.activeElement.blur();
 			if (this.$refs.form.validate()) {
 				await this.$loading.show();
+				let yszjinfo;
+				if(JSON.stringify(this.yszjData[0]) == "{}"){
+					console.log("yushou资金111111",yszjinfo)
+					yszjinfo=[];
+				}else{
+					yszjinfo=this.yszjData;
+					console.log("yushou资金",yszjinfo)
+					for(let i = 0; yszjinfo.length > i; i++){
+						if(yszjinfo[i].zh !=null || yszjinfo[i].yh!=null || yszjinfo[i].jgyhzh!=null || yszjinfo[i].jged!=null){
+							console.log("yushou资金ssss",yszjinfo[i].zh)
+							if(yszjinfo[i].zh==null){
+								this.Step = 12;
+								await this.$message.error('请填写幢号。008ZYX');
+								await this.$loading.hide();
+								return false;
+							}else if(yszjinfo[i].yh==null){
+								this.Step = 12;
+								await this.$message.error('请填写银行。008ZYX');
+								await this.$loading.hide();
+								return false;
+							}else if(yszjinfo[i].jgyhzh==null){
+								this.Step = 12;
+								await this.$message.error('请填写监管银行账号。008ZYX');
+								await this.$loading.hide();
+								return false;
+							}else if(yszjinfo[i].jged==null){
+								this.Step = 12;
+								await this.$message.error('请填写监管额度。008ZYX');
+								await this.$loading.hide();
+								return false;
+							}
+						}
+					}
+				}
 				if (callback == void 0) {
 					callback = () => {};
 				}
@@ -1233,14 +1267,7 @@ export default {
 					    ysjbqkinfo.push(this.ysjbqkData[i]);
 					}
 				}
-				
-				let yszjinfo;
-				if(JSON.stringify(this.yszjData[0]) == "{}"){
-					yszjinfo=[];
-				}else{
-					yszjinfo=this.yszjData;
-				}
-				
+								
 				let zldbinfo;
 				if(JSON.stringify(this.zldbData[0]) == "{}"){
 					zldbinfo=[];
@@ -1333,6 +1360,36 @@ export default {
 				data.jd_f.zhlist = zlist;
 				data.zjr = [];
 				console.log("data---------")
+				console.log("yszjData",this.yszjData);
+				for(let i = 0; yszjinfo.length > i; i++){
+					if(yszjinfo[i].yh!=null &&yszjinfo[i].jgyhzh!=null &&yszjinfo[i].jged!=null){
+						let confirmData = {
+							"ywbh": this.ywbh,
+							"jgxyh": "",
+							"sm": "验证主账户信息",
+							"kfqymc": data.jd_gr[0].grqch,
+							"kfqyzjlx": data.jd_gr[0].zjlb,
+							"kfqyzjhm": data.jd_gr[0].zjhm,
+							/* "kfqymc": "公司八六",
+							"kfqyzjlx": "统一社会信用代码",
+							"kfqyzjhm": "1", */
+							"jgyh": yszjinfo[i].yh,
+							"jgyhbm": "",
+							"jgzh": yszjinfo[i].jgyhzh,
+							"jgje": yszjinfo[i].jged ,
+							"jglx": "首付款监管",
+							"hjVersion":window.baseConfig.versionType
+						};
+						console.log("验证监管账号参数：",confirmData)
+						await this.$http.post("spfzjjg/checkJgzh",confirmData).then(async res => {
+							await this.$loading.hide();
+							console.log("资金监管验证结果：",res);
+						}).catch(async error => {
+							 await this.$loading.hide();
+							 console.log("222222");
+						});
+					}
+				}
 				console.log(data)
 				await this.$api.saveData(data).then(async res => {
 						this.ywbh = res;
@@ -1359,6 +1416,39 @@ export default {
 			await document.activeElement.blur();
 			if (this.$refs.form.validate()) {
 				await this.$loading.show();
+				let yszjinfo;
+				if(JSON.stringify(this.yszjData[0]) == "{}"){
+					yszjinfo=[];
+				}else{
+					yszjinfo=this.yszjData;
+					console.log("yushou资金",yszjinfo)
+					for(let i = 0; yszjinfo.length > i; i++){
+						if(yszjinfo[i].zh !=null || yszjinfo[i].yh!=null || yszjinfo[i].jgyhzh!=null || yszjinfo[i].jged!=null){
+							console.log("yushou资金ssss",yszjinfo[i].zh)
+							if(yszjinfo[i].zh==null){
+								this.Step = 12;
+								await this.$message.error('请填写幢号。008ZYX');
+								await this.$loading.hide();
+								return false;
+							}else if(yszjinfo[i].yh==null){
+								this.Step = 12;
+								await this.$message.error('请填写银行。008ZYX');
+								await this.$loading.hide();
+								return false;
+							}else if(yszjinfo[i].jgyhzh==null){
+								this.Step = 12;
+								await this.$message.error('请填写监管银行账号。008ZYX');
+								await this.$loading.hide();
+								return false;
+							}else if(yszjinfo[i].jged==null){
+								this.Step = 12;
+								await this.$message.error('请填写监管额度。008ZYX');
+								await this.$loading.hide();
+								return false;
+							}
+						}
+					}
+				}
 				if (callback == void 0) {
 					callback = () => {};
 				}
@@ -1452,14 +1542,7 @@ export default {
 					    ysjbqkinfo.push(this.ysjbqkData[i]);
 					}
 				}
-				
-				let yszjinfo;
-				if(JSON.stringify(this.yszjData[0]) == "{}"){
-					yszjinfo=[];
-				}else{
-					yszjinfo=this.yszjData;
-				}
-				
+							
 				let zldbinfo;
 				if(JSON.stringify(this.zldbData[0]) == "{}"){
 					zldbinfo=[];
@@ -1913,11 +1996,61 @@ export default {
 				await this.$loading.show();
 				//保存
 				await this.savesubmitFn(async () => {
-					await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
-						await this.$loading.hide();
-						await this.$message.success('提交成功!');
-						this.$bit.router.replace('/index');
-					}).catch(err=>{this.$loading.hide();});
+					console.log("yszjData",this.yszjData);
+					if(JSON.stringify(this.yszjData[0]) == "{}" || this.yszjData==[]){
+							console.log("资金监管节点为空");
+							let confirmData = {
+								"ywbh": this.ywbh,
+								"jgxyh": "",
+								"sm": "验证主账户信息",
+								"kfqymc": this.jdrData[0].grqch,
+								"kfqyzjlx": this.jdrData[0].zjlb,
+								"kfqyzjhm": this.jdrData[0].zjhm,
+								"jgyh": "",
+								"jgyhbm": "",
+								"jgzh": "",
+								"jgje": "",
+								"jglx": "首付款监管",
+								"hjVersion":window.baseConfig.versionType
+							};
+							console.log("验证监管账号参数",confirmData)
+							await this.$http.post("spfzjjg/checkJgzh",confirmData).then(async res => {
+								await this.$loading.show();
+								console.log("资金监管账户信息验证结果：",res);
+								this.tiTiaoData();
+							}).catch(async error => {
+								 await this.$loading.hide();
+								 console.log("222222");
+							});
+					}else{
+						console.log("资金监管节点不为空");
+						for(let i = 0; this.yszjData.length > i; i++){
+							console.log("《《========》》进入资金监管节点不为空");
+							let confirmData = {
+								"ywbh": this.ywbh,
+								"jgxyh": "",
+								"sm": "验证主账户信息",
+								"kfqymc": this.jdrData[0].grqch,
+								"kfqyzjlx": this.jdrData[0].zjlb,
+								"kfqyzjhm": this.jdrData[0].zjhm,
+								"jgyh": this.yszjData[i].yh,
+								"jgyhbm": "",
+								"jgzh": this.yszjData[i].jgyhzh,
+								"jgje": this.yszjData[i].jged ,
+								"jglx": "首付款监管",
+								"hjVersion":window.baseConfig.versionType
+							};
+							console.log("验证监管账号参数",confirmData)
+							await this.$http.post("spfzjjg/checkJgzh",confirmData).then(async res => {
+								await this.$loading.show();
+								console.log("资金监管账户信息验证结果：",res);
+								this.tiTiaoData();
+							}).catch(async error => {
+								 await this.$loading.hide();
+								 console.log("222222");
+							});
+						}
+					}
 				}).catch(async err=>{
 					await this.$loading.hide();
 				});
@@ -1926,7 +2059,13 @@ export default {
 				await this.$scrollToError();
 			}
 		},
-
+		async tiTiaoData(){
+			await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
+				await this.$loading.hide();
+				await this.$message.success('提交成功!');
+				this.$bit.router.replace('/index');
+			}).catch(err=>{this.$loading.hide();});
+		},
 		//添加人
 		async addNew(value){
 			if(value==1){
