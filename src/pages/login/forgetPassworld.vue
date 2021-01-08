@@ -78,18 +78,6 @@
           >确定</v-btn
         >
       </v-row>
-      <!-- <v-dialog v-model="dialog" :max-width="w">
-        <slide-verify
-          :l="42"
-          :r="10"
-          :w="w"
-          :h="h"
-          @success="onSuccess"
-          @fail="onFail"
-          @refresh="onRefresh"
-          :slider-text="text"
-        ></slide-verify>
-      </v-dialog> -->
     </v-container>
   </v-container>
 </template>
@@ -129,50 +117,6 @@ export default {
   },
   created() {},
   methods: {
-    async onSuccess() {
-      this.$message.success("验证成功");
-      this.dialog = false;
-      await checkNoteCode({
-        phone: this.mobilePhone,
-        uuid: this.uuid,
-        code: this.noteCode,
-      }).then(async (res) => {
-        await changePassworldApi({ uuid: res, password: this.passworld }).then(
-          async (res1) => {
-            this.$message.success("修改成功");
-            await loginApi({
-              account: this.mobilePhone,
-              password: this.passworld,
-            }).then(async (res2) => {
-              let tempSelectList = this.$bit.storage.getItem("tempSelectList");
-              await this.$bit.storage.clear();
-              await this.$bit.session.clear();
-              await this.$bit.storage.setItem("isLogin", true);
-              await this.$bit.storage.setItem("isToken", res2);
-              let isLogin = Boolean(localStorage["isLogin"]);
-              await this.$store.commit("isLogin", isLogin);
-              await this.$store.commit("isToken", res2);
-              if (tempSelectList) {
-                this.$bit.storage.setItem("tempSelectList", tempSelectList);
-              }
-              //获取用户信息
-              this.$api.getGrInfo().then(async (res3) => {
-                //存到vuex
-                res3.userinfo.dqdwlb = res3.dqdwlb[0].dwlb;
-                await this.$store.commit("userInfo/set", res3);
-                await this.$router.replace("/index");
-              });
-            });
-          }
-        );
-      });
-    },
-    onFail() {
-      this.$message.error("验证失败");
-    },
-    onRefresh() {
-      this.msg = "";
-    },
     getNoteCode1() {
       getNoteCode({ phone: this.mobilePhone }).then((resp) => {
         this.$message.success("发送成功");

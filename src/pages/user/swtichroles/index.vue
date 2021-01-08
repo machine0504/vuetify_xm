@@ -75,7 +75,7 @@ export default {
           if (tempSelectList) {
             this.$bit.storage.setItem("tempSelectList", tempSelectList);
           }
-          await this.$confirm("角色切换失败,请重新登录!", [
+          await this.$confirm("角色切换失败,请重新登录.014MDX", [
             {
               text: "知道了",
               onPress: async () => {

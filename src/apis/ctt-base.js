@@ -6,14 +6,14 @@ import {fccxApi} from "@/apis/login-login";
 const $APPCONSTANT = {
 	OPER_SUCCESS: "操作成功",
 	OPER_ERROR: "操作失败",
-	ERR_NOT_NULL: "必填信息不能为空",
-	ERR_NULL_SPYJ: "意见内容不能为空",
+	ERR_NOT_NULL: "必填信息不能为空 010WDW",
+	ERR_NULL_SPYJ: "意见内容不能为空 010WDW",
 	ITEMSPERPAGE: 10,
-	MERGE_MESSAGE: "请勾选要合并的资源",
-	MERGE_LESS_MESSAGE: "待合并资源不能少于2个,请确认!",
-	MERGE_MORE_MESSAGE: "待合并资源最多为5个,请确认!",
-	MERGE_SAMEFATHER_MESSAGE: "待合并资源必须在同一父级资源下,请确认!",
-	MERGE_HAVEFATHER_MESSAGE: "待合并资源没有隶属父级资源,不能合并,请确认!",
+	MERGE_MESSAGE: "请勾选要合并的资源 010WDW",
+	MERGE_LESS_MESSAGE: "待合并资源不能少于2个,请确认! 010WDW",
+	MERGE_MORE_MESSAGE: "待合并资源最多为5个,请确认! 010WDW",
+	MERGE_SAMEFATHER_MESSAGE: "待合并资源必须在同一父级资源下,请确认! 010WDW",
+	MERGE_HAVEFATHER_MESSAGE: "待合并资源没有隶属父级资源,不能合并,请确认! 010WDW",
 	LIST_SIZE_0_MSG_YEWU: "没有查询到数据",
 	LIST_SIZE_0_MSG_RES: "没有查询到可操作的数据",
 	TITLE_YWCL: "业务处理",
@@ -251,14 +251,15 @@ Vue.prototype.$setAppBar = setAppBar;
  * 回到页面顶部
  */
 export const getTop = () => {
-    let timer = setInterval(() => {
-        let top = document.documentElement.scrollTop;
-        let speed = Math.ceil(top / 1);
-        document.documentElement.scrollTop = top - speed;
-        if (top === 0) {
-          clearInterval(timer);
-        }
-    },);
+	document.body.scrollTo( 0, 0 );
+    // let timer = setInterval(() => {
+    //     let top = document.documentElement.scrollTop;
+    //     let speed = Math.ceil(top / 1);
+    //     document.documentElement.scrollTop = top - speed;
+    //     if (top === 0) {
+    //       clearInterval(timer);
+    //     }
+    // },);
 };
 Vue.prototype.$getTop = getTop;
 
@@ -275,3 +276,23 @@ export const ctt_fccxApi = (mc, zjhm) => {
 	return http.post('/v2/business/bdc/house/judgefc?type=true&mc='+mc+'&zjhm='+zjhm, '');
 };
 Vue.prototype.$ctt_fccxApi = ctt_fccxApi;
+
+//页面 定位 报错输入框
+export const scrollToError = ( selector ) => {
+	if ( selector == void 0 ) {
+		selector = '.bit-input-com.error--text'
+	}
+	document.activeElement.blur( );
+	let timer = setTimeout( ( ) => {
+		clearTimeout( timer );
+		let el = document.querySelector( selector );
+		if ( el ) {
+			let h = window.screen.availHeight;
+			let scrollTop1 = el.parentElement.parentElement.parentElement.parentElement.parentElement.offsetTop;
+			let scrollTop2 = el.parentElement.parentElement.offsetTop;
+			// window.scrollTo( 0, scrollTop1 + scrollTop2 - Math.ceil( h / 5 ) );
+			document.body.scrollTo( 0, scrollTop1 + scrollTop2 - Math.ceil( h / 5 ) );
+		}
+	}, 0 );
+}
+Vue.prototype.$scrollToError = scrollToError;

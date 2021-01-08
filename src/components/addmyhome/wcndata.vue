@@ -94,9 +94,8 @@ export default {
     deletewcn(i) {
       if (this.children.length > 1) {
         this.children.splice(i, 1);
-        console.log(this.children);
       } else {
-        this.$confirm("不能再少了!", [
+        this.$confirm("不能再少了.014MDX", [
           {
             text: "知道了",
           },
@@ -106,21 +105,6 @@ export default {
     saveData() {
       if (this.$refs.form.validate()) {
           return true
-        // this.$http.post("/family/saveUnderAgeChildren", {
-        //     children: this.children,
-        //   })
-        //   .then((res) => {
-        //     if (res) {
-        //       this.$confirm("保存成功!", [
-        //         {
-        //           text: "知道了",
-        //           onPress:()=>{
-        //               this.$router.replace('/user/myunit')
-        //           }
-        //         },
-        //       ]);
-        //     }
-        //   });
       }else{
           return false
       }

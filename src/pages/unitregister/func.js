@@ -29,7 +29,7 @@ async function func(data) {
             if (tempSelectList) {
                 this.$bit.storage.setItem("tempSelectList", tempSelectList);
             }
-            await this.$confirm("注册失败,请重新登录!", [
+            await this.$confirm("注册失败,请重新登录.014MDX", [
                 {
                     text: "知道了",
                     onPress: async () => {

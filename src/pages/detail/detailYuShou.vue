@@ -456,7 +456,7 @@
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="条例规定的物业管理用房面积" :disabled="!canEdit" v-model="gdwyyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划核定的物业管理用房面积" :disabled="!canEdit" v-model="hdwyyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="备注" v-model="bz" :disabled="!canEdit" clearable auto-grow></bit-input></v-col>
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="备注" v-model="bz" :disabled="!canEdit" clearable auto-grow></bit-input></v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="配建机动车停车库数量(个)" :disabled="!canEdit" v-model="pjjdctcksl" :rules="validateRules.mjRulesCanNull" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="室内机动车停车位数量(个)" :disabled="!canEdit" v-model="snjdctcwsl" :rules="validateRules.mjRulesCanNull" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其他说明" v-model="qtsm" :disabled="!canEdit" clearable auto-grow></bit-input></v-col>
@@ -474,6 +474,7 @@
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="预售许可证号" :disabled="!canEdit" v-model="wypt.ysxkzh" clearable auto-grow></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="坐落位置(幢号、室号)" :disabled="!canEdit" v-model="wypt.zlwz" clearable></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业管理用房面积" :disabled="!canEdit" v-model="wypt.wyyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="备注" :disabled="!canEdit" v-model="wypt.bz" clearable auto-grow></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" disabled v-model="wypt.xh"></bit-input></v-col>
 														</v-row>
 													</v-card-text>
@@ -589,11 +590,12 @@
 									<v-row class="pa-0 ma-0">
 										
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢编号" :disabled="!canEdit" v-model="yszj.zbh" auto-grow clearable></bit-input></v-col> -->
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢坐落" :disabled="!canEdit"  v-model="yszj.zbh" :items="zxhItems"  item-text="zl" item-value="zxh"></bit-select></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" :disabled="!canEdit" v-model="yszj.zh" auto-grow clearable></bit-input></v-col>
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="许可证号" :disabled="!canEdit" v-model="yszj.xkzh" auto-grow clearable></bit-input></v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="银行" :disabled="!canEdit" v-model="yszj.yh" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" :disabled="!canEdit" v-model="yszj.jgyhzh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度(万元)" :disabled="!canEdit" v-model="yszj.jged" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度(万元)" :disabled="!canEdit" v-model="yszj.jged" auto-grow clearable :rules="validateRules.mjRulesCanNull"></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="变更情况" :disabled="!canEdit" v-model="yszj.bgqk" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" disabled style="display:none" v-model="yszj.xh" auto-grow clearable></bit-input></v-col>
 									</v-row>
@@ -800,7 +802,6 @@ export default {
 			//物业配件
 			gdwyyfmj:null,
 			hdwyyfmj:null,
-			bz:"",
 			pjjdctcksl:null,
 			snjdctcwsl:null,
 			qtsm:"",
@@ -824,6 +825,9 @@ export default {
 			isappear:true,
 			Step:0,
 			grlbOpts:[],
+			zxhItems: [],
+			zl:null,
+			zxh:'',
 			ifShow:false,
 			selectYwxl:null,
 			qllxData: [],
@@ -946,19 +950,23 @@ export default {
 		  // console.log(`scroll bar update`);
 		},
 		stepBack(){
-			window.scrollTo(0, 0);
+			// window.scrollTo(0, 0);
+			this.$getTop()
 			this.Step --;
 		},
 		async stepNext(){
 			if(this.canEdit == true){
 				if (this.$refs.form.validate()) {
-					window.scrollTo(0, 0);
+					// window.scrollTo(0, 0);
+					this.$getTop()
 					this.Step ++;
 				} else {
-					await this.$bit.scrollToErr();
+					// await this.$bit.scrollToErr();
+					await this.$scrollToError();
 				}
 			}else{
-				window.scrollTo(0, 0);
+				// window.scrollTo(0, 0);
+				this.$getTop()
 				this.Step ++;
 			}
 			
@@ -991,7 +999,6 @@ export default {
 			};
 			this.gdwyyfmj=null;
 			this.hdwyyfmj=null;
-			this.bz=null;
 			this.pjjdctcksl=null;
 			this.snjdctcwsl=null;
 			this.qtsm=null;
@@ -1010,13 +1017,13 @@ export default {
 			this.bcsm=null;
 			//必须得登录
 			if(!this.$bit.storage.getItem('isToken')){
-				this.$confirm('你还没有登录,请先登录!',[{text:'知道了'}])
+				this.$confirm('你还没有登录,请先登录。015HZJ',[{text:'知道了'}])
 				return false;
 			}else{
 				if(this.$route.query.ywbh&&this.$route.query.ywxh){
 					//下一步
 				}else{
-					this.$confirm('参数错误!',[{text:'知道了'}])
+					this.$confirm('参数错误。015HZJ',[{text:'知道了'}])
 					return false;
 				}
 			}
@@ -1054,6 +1061,7 @@ export default {
 						a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
 						console.log('aaa',a)
 						this.zhlist[i].hlist = a
+						this.zxhItems=this.zhlist;
 						
 						for(let l = 0; this.zhlist[i].hlist.length > l; l++){
 							for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
@@ -1102,7 +1110,6 @@ export default {
 							
 							this.gdwyyfmj=null;
 							this.hdwyyfmj=null;
-							this.bz=null;
 							this.pjjdctcksl=null;
 							this.snjdctcwsl=null;
 							this.qtsm=null;
@@ -1152,7 +1159,6 @@ export default {
 							this.wyptData=res1.businessinfo.ysfaInfo.yswypj;
 							this.gdwyyfmj=this.wyptData[0].gdwyyfmj;
 							this.hdwyyfmj=this.wyptData[0].hdwyyfmj;
-							this.bz=this.wyptData[0].bz;
 							this.pjjdctcksl=this.wyptData[0].pjjdctcksl;
 							this.snjdctcwsl=this.wyptData[0].snjdctcwsl;
 							this.qtsm=this.wyptData[0].qtsm;
@@ -1336,7 +1342,6 @@ export default {
 					for(let i = 0; this.wyptData.length > i; i++){
 						this.wyptData[i].gdwyyfmj = this.gdwyyfmj;
 						this.wyptData[i].hdwyyfmj = this.hdwyyfmj;
-						this.wyptData[i].bz = this.bz;
 						this.wyptData[i].pjjdctcksl = this.pjjdctcksl;
 						this.wyptData[i].snjdctcwsl = this.snjdctcwsl;
 						this.wyptData[i].qtsm = this.qtsm;
@@ -1431,7 +1436,8 @@ export default {
 						await this.$loading.hide();
 					});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		
@@ -1552,7 +1558,6 @@ export default {
 					for(let i = 0; this.wyptData.length > i; i++){
 						this.wyptData[i].gdwyyfmj = this.gdwyyfmj;
 						this.wyptData[i].hdwyyfmj = this.hdwyyfmj;
-						this.wyptData[i].bz = this.bz;
 						this.wyptData[i].pjjdctcksl = this.pjjdctcksl;
 						this.wyptData[i].snjdctcwsl = this.snjdctcwsl;
 						this.wyptData[i].qtsm = this.qtsm;
@@ -1646,7 +1651,8 @@ export default {
 						await this.$loading.hide();
 					});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		
@@ -1688,7 +1694,6 @@ export default {
 					this.wyptData=res1.businessinfo.ysfaInfo.yswypj;
 					this.gdwyyfmj=this.wyptData[0].gdwyyfmj;
 					this.hdwyyfmj=this.wyptData[0].hdwyyfmj;
-					this.bz=this.wyptData[0].bz;
 					this.pjjdctcksl=this.wyptData[0].pjjdctcksl;
 					this.snjdctcwsl=this.wyptData[0].snjdctcwsl;
 					this.qtsm=this.wyptData[0].qtsm;
@@ -1802,7 +1807,8 @@ export default {
 					await this.$loading.hide();
 				});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 

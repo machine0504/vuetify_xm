@@ -72,7 +72,7 @@
 						  align="center"
 						  justify="center"
 						  md="2"
-						  v-if="listshow&&grInfo.dwinfo"
+						  v-if="listshow&&grInfo.dwinfo&&grInfo.dwinfo.dwlb=='经纪企业'"
 						  @click="clfzjrFn"
 						>
 						  <v-img
@@ -1509,7 +1509,7 @@ export default {
           if (tempSelectList) {
             await this.$bit.storage.setItem("tempSelectList", tempSelectList);
           }
-          await this.$confirm("账号切换失败,请重新登录!", [
+          await this.$confirm("账号切换失败,请重新登录!.014MDX", [
             {
               text: "知道了",
               onPress: async () => {

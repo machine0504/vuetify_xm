@@ -1,199 +1,38 @@
 <template>
-  <div class="bit-signature">
-    <h3>请输入签名</h3>
-    <div class="canvasWrap">
-      <canvas
-        @touchstart="touchStart"
-        @touchmove="touchMove"
-        @touchend="touchEnd"
-        ref="canvasF"
-        @mousedown="mouseDown"
-        @mousemove="mouseMove"
-        @mouseup="mouseUp"
-      ></canvas>
-    </div>
-    <v-row>
-      <v-col>
+  <div style="height: 100vh; overflow: hidden" class="bit-signature">
+      <signature ref="signature"></signature>
+      <div id="btns">
+        <v-btn @click="returnPage" color="primary" style="margin-left: 30px;background-color: #82b1ff;color: #fff"
+          >返回</v-btn
+        >
         <v-btn
-          large
-          @click="closeFn"
-          style="margin-right: 20px;background-color: #82b1ff;color: #fff;"
-        >返回</v-btn>
-        <v-btn
-          large
-          @click="overwrite"
-          style="margin-right: 20px;background-color: #ff5252;color: #fff;"
-        >重签</v-btn>
-        <v-btn
-          large
-          @click="saveImg"
-          style="margin-right: 20px;background-color: #1976d2;color: #fff;"
-        >确认</v-btn>
-      </v-col>
-    </v-row>
-    <!--    <h3>签名预览</h3>
-    <img :src="src" alt width="100%" height="200" />-->
+          @click="reset"
+          color="red"
+          style="margin-left: 30px; margin-right: 30px; color: #fff;background-color: #ff5252;"
+          >重签</v-btn
+        >
+        <v-btn @click="getData" color="green" style="color: #fff;background-color: #1976d2;">确认</v-btn>
+        <h3>请在下方签名</h3>
+        <hr />
+      </div>
+
   </div>
 </template>
+
 <script>
+import signature from "vue-signature";
 export default {
-  name: "signature",
+  name: "sign-in",
   data() {
     return {
-      isShow: false,
-      points: [],
-      canvasTxt: null,
-      startX: 0,
-      startY: 0,
-      moveY: 0,
-      moveX: 0,
-      endY: 0,
-      endX: 0,
-      w: null,
-      h: null,
-      isDown: false,
-      color: "#000",
-      linewidth: 3,
-      isDraw: false, //签名标记,
-      src: "",
+      imgSrc: "",
     };
   },
-  async mounted() {
-    let canvas = this.$refs.canvasF;
-    canvas.height = 400;
-    canvas.width = document.body.clientWidth;
-    this.canvasTxt = canvas.getContext("2d");
-    this.canvasTxt.strokeStyle = this.color;
-    this.canvasTxt.lineWidth = this.linewidth;
-    /*禁止页面拖动*/
-    // document.body.addEventListener("touchmove",e=> {
-    //     e.preventDefault();
-    //   },
-    //   { passive: false }
-    // );
+  components: {
+    signature,
   },
   methods: {
-    //电脑设备事件
-    mouseDown(ev) {
-      ev = ev || event;
-      ev.preventDefault();
-      let obj = {
-        x: ev.offsetX,
-        y: ev.offsetY,
-      };
-      this.startX = obj.x;
-      this.startY = obj.y;
-      this.canvasTxt.beginPath(); //开始作画
-      this.points.push(obj); //记录点
-      this.isDown = true;
-    },
-    mouseMove(ev) {
-      ev = ev || event;
-      ev.preventDefault();
-      if (this.isDown) {
-        let obj = {
-          x: ev.offsetX,
-          y: ev.offsetY,
-        };
-        this.moveY = obj.y;
-        this.moveX = obj.x;
-        this.canvasTxt.moveTo(this.startX, this.startY); //移动画笔
-        this.canvasTxt.lineTo(obj.x, obj.y); //创建线条
-        this.canvasTxt.stroke(); //画线
-        this.startY = obj.y;
-        this.startX = obj.x;
-        this.points.push(obj); //记录点
-      }
-    },
-    mouseUp(ev) {
-      ev = ev || event;
-      ev.preventDefault();
-      if (1) {
-        let obj = {
-          x: ev.offsetX,
-          y: ev.offsetY,
-        };
-        this.canvasTxt.closePath(); //收笔
-        this.points.push(obj); //记录点
-        this.points.push({ x: -1, y: -1 });
-        this.isDown = false;
-      }
-    },
-    //移动设备事件
-    touchStart(ev) {
-      ev = ev || event;
-      let canvas = this.$refs.canvasF;
-      var l = canvas.offsetLeft;
-      var t = canvas.offsetTop;
-      ev.preventDefault();
-      if (ev.touches.length == 1) {
-        this.isDraw = true; //签名标记
-        let obj = {
-          x: ev.targetTouches[0].clientX - l,
-          y: ev.targetTouches[0].clientY - 2 * t,
-        };
-        this.startX = obj.x;
-        this.startY = obj.y;
-        this.canvasTxt.beginPath(); //开始作画
-        this.points.push(obj); //记录点
-      }
-    },
-    touchMove(ev) {
-      ev = ev || event;
-      let canvas = this.$refs.canvasF;
-      var l = canvas.offsetLeft;
-      var t = canvas.offsetTop;
-      ev.preventDefault();
-      if (ev.touches.length == 1) {
-        let obj = {
-          x: ev.targetTouches[0].clientX - l,
-          y: ev.targetTouches[0].clientY - 2 * t,
-        };
-        this.moveY = obj.y;
-        this.moveX = obj.x;
-        this.canvasTxt.moveTo(this.startX, this.startY); //移动画笔
-        this.canvasTxt.lineTo(obj.x, obj.y); //创建线条
-        this.canvasTxt.stroke(); //画线
-        this.startY = obj.y;
-        this.startX = obj.x;
-        this.points.push(obj); //记录点
-      }
-    },
-    touchEnd(ev) {
-      ev = ev || event;
-      let canvas = this.$refs.canvasF;
-      var l = canvas.offsetLeft;
-      var t = canvas.offsetTop;
-      ev.preventDefault();
-      if (ev.touches.length == 1) {
-        let obj = {
-          x: ev.targetTouches[0].clientX - l,
-          y: ev.targetTouches[0].clientY - 2 * t,
-        };
-        this.canvasTxt.closePath(); //收笔
-        this.points.push(obj); //记录点
-        this.points.push({ x: -1, y: -1 }); //记录点
-      }
-    },
-    //重写
-    overwrite() {
-      this.canvasTxt.clearRect(
-        0,
-        0,
-        this.$refs.canvasF.width,
-        this.$refs.canvasF.height
-      );
-      this.points = [];
-      this.isDraw = false; //签名标记
-      this.src = "";
-    },
-    //保存
-    saveImg() {
-      this.src = this.$refs.canvasF.toDataURL("image/png");
-      this.closeFn(null, this.src);
-    },
-    //返回
-    closeFn(e, res) {
+    returnPage(e, res) {
       // 创建自定义事件
       var event = document.createEvent("HTMLEvents");
       // 初始化testEvent事件
@@ -203,21 +42,61 @@ export default {
       // 触发自定义事件
       window.dispatchEvent(event);
     },
+    reset() {
+      this.$refs.signature.clear();
+    },
+    getData() {
+      this.imgSrc = this.$refs.signature.save();
+      //伪横屏处理
+      if (document.documentElement.clientWidth <document.documentElement.clientHeight) {
+          //图片旋转处理
+        let canvas = document.createElement("canvas");
+        let context = canvas.getContext("2d");
+        let scale = 0.1;
+        let img = new Image();
+        img.src = this.imgSrc;
+        const that = this;
+        img.onload = function () {
+          canvas.width = img.height;
+          canvas.height = img.width;
+          context.translate(canvas.width / 2, canvas.height / 2);
+          context.rotate((-90 * Math.PI) / 180);
+          context.translate(-canvas.width / 2, -canvas.height / 2);
+          context.drawImage(
+            img,
+            canvas.width / 2 - img.width / 2,
+            canvas.height / 2 - img.height / 2
+          );
+          context.translate(canvas.width / 2, canvas.height / 2);
+          context.rotate((90 * Math.PI) / 180);
+          context.translate(-canvas.width / 2, -canvas.height / 2);
+          context.restore();
+          let base64 = canvas.toDataURL("image/png");
+          that.imgSrc = base64;
+          that.returnPage(null, that.imgSrc);
+        };
+      }else{
+        this.returnPage(null, this.imgSrc);
+      }
+    },
   },
 };
 </script>
+
 <style scoped>
+#btns {
+  position: absolute;
+  top: 113px;
+  -webkit-transform: rotate(90deg);
+  transform: rotate(90deg);
+  right: -100px;
+}
 .bit-signature {
   position: fixed;
   top: 60px;
   left: 0;
   right: 0;
   bottom: 0;
-  background: #fff;
   z-index: 4;
-  padding: 24px 12px;
-}
-.canvasWrap {
-  border: 1px solid #000;
 }
 </style>

@@ -198,7 +198,7 @@ export default {
   methods: {
     async selectCont() {
       if (this.name === "" && this.card === "") {
-        this.$confirm("请输入单位全称", [
+        this.$confirm("请输入单位全称.014MDX", [
           {
             text: "知道了",
           },
@@ -213,7 +213,7 @@ export default {
             .then((res) => {
               console.log(res);
               if (res.type == "success" && JSON.stringify(res.data) == "{}") {
-                this.$confirm("未搜索到信息!", [
+                this.$confirm("未搜索到信息.014MDX", [
                   {
                     text: "重新搜索",
                     onPress: () => {
@@ -230,7 +230,7 @@ export default {
                   },
                 ]);
               } else if (res.type == "fail") {
-                this.$confirm("未搜索到信息!", [
+                this.$confirm("未搜索到信息.014MDX", [
                   {
                     text: "手动录入",
                     onPress: () => {
@@ -249,7 +249,7 @@ export default {
               }
             })
             .catch((e) => {
-              this.$confirm("未搜索到信息!", [
+              this.$confirm("未搜索到信息.014MDX", [
                 {
                   text: "手动录入",
                   onPress: () => {

@@ -305,7 +305,7 @@ export default {
                 }
                 this.share(unitdata,rgsdata);
               } else {
-                this.$confirm("注册失败！", [
+                this.$confirm("注册失败.014MDX", [
                   {
                     text: "知道了",
                   },
@@ -350,7 +350,7 @@ export default {
                 }
                 this.share1(unitdata,rgsdata);
               } else {
-                this.$confirm("注册失败！", [
+                this.$confirm("注册失败.014MDX", [
                   {
                     text: "知道了",
                   },
@@ -393,7 +393,7 @@ export default {
                 this.share(unitdata,rgsdata);
                 }
               } else {
-                this.$confirm("注册失败！", [
+                this.$confirm("注册失败.014MDX", [
                   {
                     text: "知道了",
                   },
@@ -437,7 +437,7 @@ export default {
                 }
                 this.share(unitdata,rgsdata);
               } else {
-                this.$confirm("注册失败！", [
+                this.$confirm("注册失败.014MDX", [
                   {
                     text: "知道了",
                   },
@@ -480,7 +480,7 @@ export default {
                 }
                 this.share(unitdata,rgsdata);
               } else {
-                this.$confirm("注册失败！", [
+                this.$confirm("注册失败.014MDX", [
                   {
                     text: "知道了",
                   },
@@ -527,7 +527,7 @@ export default {
                 }
                 this.share(unitdata,rgsdata);
               } else {
-                this.$confirm("注册失败！", [
+                this.$confirm("注册失败.014MDX", [
                   {
                     text: "知道了",
                   },
@@ -547,7 +547,7 @@ export default {
                 if (res.newUserID) {
                   this.func(res.newUserID);
                 } else {
-                  this.$confirm("注册失败！", [
+                  this.$confirm("注册失败.014MDX", [
                     {
                       text: "知道了",
                     },
@@ -559,7 +559,7 @@ export default {
         }
       }
       else{
-        this.$confirm('请先搜索,完善企业信息!',[
+        this.$confirm('请先搜索,完善企业信息.014MDX',[
           {
             text:'知道了'
           }
@@ -686,7 +686,7 @@ export default {
           if (tempSelectList) {
             this.$bit.storage.setItem("tempSelectList", tempSelectList);
           }
-          await this.$confirm("注册失败,请重新登录!", [
+          await this.$confirm("注册失败,请重新登录.014MDX", [
             {
               text: "知道了",
               onPress: async () => {
