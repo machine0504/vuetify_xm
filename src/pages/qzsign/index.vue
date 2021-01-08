@@ -219,7 +219,7 @@ export default {
     },
     uploadFile() {
       if (this.filename === "") {
-        this.$confirm("请选择要上传的文件！", [
+        this.$confirm("请选择要上传的文件.014MDX", [
           {
             text: "知道了",
           },
@@ -233,7 +233,7 @@ export default {
           fileFormData.append("file", this.files);
           fileFormData.append("dwid", this.dwid);
           this.$http.post("/seal/upload", fileFormData).then((res) => {
-            this.$confirm("上传成功！是否试签?", [
+            this.$confirm("上传成功！是否试签.014MDX", [
               {
                 text: "否",
                 onPress: () => {
@@ -249,7 +249,7 @@ export default {
             ]);
           });
         } else {
-          this.$confirm("文件格式只支持p12/cer", [
+          this.$confirm("文件格式只支持p12/cer.014MDX", [
             {
               text: "知道了",
             },

@@ -503,10 +503,10 @@ export default {
         }
         //失败回调
         function onFail(message) {
-          that.$message.error("拍照失败");
+          that.$message.error("拍照失败.014MDX");
         }
       } else {
-        that.$message.error("请在app中进行操作");
+        that.$message.error("请在app中进行操作.014MDX");
       }
     },
     uploadFile1(e) {
@@ -515,7 +515,7 @@ export default {
       let type = file.type.split("/")[0];
       if (type === "image") {
         if (Math.floor(file.size / 1024) > 1024 * 10) {
-          this.$message.error("图片大于10m,无法上传");
+          this.$message.error("图片大于10m,无法上传.014MDX");
         } else {
           if (Math.floor(file.size / 512) > 512) {
             if(Math.floor(file.size / 512) > 512&&Math.floor(file.size / 512) < 1024){
@@ -568,7 +568,7 @@ export default {
           }
         }
       } else {
-        this.$message.error("上传了非图片");
+        this.$message.error("上传了非图片.014MDX");
       }
     },
     compressEvent(img, callback) {

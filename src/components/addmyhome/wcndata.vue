@@ -95,7 +95,7 @@ export default {
       if (this.children.length > 1) {
         this.children.splice(i, 1);
       } else {
-        this.$confirm("不能再少了!", [
+        this.$confirm("不能再少了.014MDX", [
           {
             text: "知道了",
           },
