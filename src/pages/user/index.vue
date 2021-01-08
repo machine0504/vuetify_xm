@@ -90,7 +90,7 @@ export default {
 	methods: {
 		//退出登录
 		logout() {
-			this.$confirm('确定要退出登录?', [
+			this.$confirm('确定要退出登录.014MDX', [
 				{
 					text: '取消',
 					onPress: () => {}

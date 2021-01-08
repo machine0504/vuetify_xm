@@ -43,7 +43,7 @@ export default {
       this.yhdwfzr = this.$route.query.yhdwfzr;
       let zjhm = JSON.parse(localStorage.getItem("_userinfo")).zjhm;
       if (zjhm != this.yhdwfzr) {
-        this.$confirm("请单位负责人审核", [
+        this.$confirm("请单位负责人审核.014MDX", [
           {
             text: "知道了",
             onPress: () => {
@@ -60,7 +60,7 @@ export default {
       this.fddbrzjhm = this.$route.query.fddbrzjhm;
       let zjhm = JSON.parse(localStorage.getItem("_userinfo")).zjhm;
       if (zjhm != this.fddbrzjhm) {
-        this.$confirm("请法定代表人审核", [
+        this.$confirm("请法定代表人审核.014MDX", [
           {
             text: "知道了",
             onPress: () => {
