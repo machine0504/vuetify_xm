@@ -165,7 +165,7 @@ export default {
 					this.water.sfyx = '1';
 		      this.water.ye = res.fy.YSFZHYE;
 		    }).catch(err=>{
-		      this.$confirm('账号错误',[{
+		      this.$confirm('账号错误.014MDX',[{
 					  text: '知道了'
 				  }])
 		    });
@@ -192,7 +192,7 @@ export default {
 					this.electricity.sfyx = '1';
 		      this.electricity.ye = res.fy.YSFZHYE;
 		    }).catch(err=>{
-		      this.$confirm('账号错误',[{
+		      this.$confirm('账号错误.014MDX',[{
 					  text: '知道了'
 				  }])
 		    });
@@ -218,7 +218,7 @@ export default {
 					this.gas.sfyx = '1';
 		      this.gas.ye = res.fy.YSFZHYE;
 		    }).catch(err=>{
-		      this.$confirm('账号错误',[{
+		      this.$confirm('账号错误.014MDX',[{
 					  text: '知道了'
 				  }])
 		    });
@@ -244,7 +244,7 @@ export default {
 					this.tv.sfyx = '1';
 		      this.tv.ye = res.fy.YSFZHYE;
 		    }).catch(err=>{
-		      this.$confirm('账号错误',[{
+		      this.$confirm('账号错误.014MDX',[{
 					  text: '知道了'
 				  }])
 		    });
