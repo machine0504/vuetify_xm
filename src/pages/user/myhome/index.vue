@@ -348,7 +348,7 @@ export default {
     addchild() {
         console.log(this.iscan)
       if (this.iscan) {
-        this.$confirm("请先保存配偶信息!", [
+        this.$confirm("请先保存配偶信息.014MDX", [
           {
             text: "取消",
           },
