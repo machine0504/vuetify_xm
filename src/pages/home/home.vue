@@ -88,7 +88,7 @@
               align="center"
               justify="center"
               md="2"
-              v-if="signshow"
+              v-if="false"
               @click=" () => { $router.push('/qzsign'); } "
             >
               <v-img
