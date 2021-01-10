@@ -72,7 +72,7 @@
 						  align="center"
 						  justify="center"
 						  md="2"
-						  v-if="listshow&&grInfo.dwinfo"
+						  v-if="listshow&&grInfo.dwinfo&&grInfo.dwinfo.dwlb=='经纪企业'"
 						  @click="clfzjrFn"
 						>
 						  <v-img
@@ -1509,7 +1509,7 @@ export default {
           if (tempSelectList) {
             await this.$bit.storage.setItem("tempSelectList", tempSelectList);
           }
-          await this.$confirm("账号切换失败,请重新登录!", [
+          await this.$confirm("账号切换失败,请重新登录!.014MDX", [
             {
               text: "知道了",
               onPress: async () => {
@@ -1531,12 +1531,12 @@ export default {
 			this.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=15991`);
 			
 			// this.$bit.router.push('/validatecode_zjr_yd',{
-			// 	tokenInfo:'J7Lg095Jkppr2NT4KmuWSLQwCtDPGBY1Wf8r5V9HMHfpyMocFFzLV-V3X5FhGvJo',
+			// 	tokenInfo:'DqPFYpc_vuZEYBb0Jmcc3Zw7tQ6WMFIblM_td4ffvCJCG3gOkF-30mpeOfiPVh36',
 			// 	ywxh:'15991'
 			// })
 			
 			// this.$bit.router.push('/validatecode_zjr_jd',{
-			// 	tokenInfo:'J7Lg095Jkppr2NT4KmuWSLQwCtDPGBY1Wf8r5V9HMHfpyMocFFzLV-V3X5FhGvJo',
+			// 	tokenInfo:'DqPFYpc_vuZEYBb0Jmcc3Zw7tQ6WMFIblM_td4ffvCJCG3gOkF-30mpeOfiPVh36',
 			// 	ywxh:'15991',
 			// 	ywbh:'2021010400006'
 			// })

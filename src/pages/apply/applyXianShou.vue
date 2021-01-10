@@ -418,15 +418,18 @@ export default {
 		  // console.log(`scroll bar update`);
 		},
 		stepBack(){
-			window.scrollTo(0, 0);
+			// window.scrollTo(0, 0);
+			this.$getTop()
 			this.Step --;
 		},
 		async stepNext(){
 			if (this.$refs.form.validate()) {
-				window.scrollTo(0, 0);
+				// window.scrollTo(0, 0);
+				this.$getTop()
 				this.Step ++;
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		//初始化
@@ -630,7 +633,8 @@ export default {
 						await this.$loading.hide();
 					});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		//预览合同
@@ -698,7 +702,8 @@ export default {
 					await this.$loading.hide();
 				});
 			} else {
-				await this.$bit.scrollToErr();
+				// await this.$bit.scrollToErr();
+				await this.$scrollToError();
 			}
 		},
 		moveLeft(zh1Index){

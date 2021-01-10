@@ -221,7 +221,7 @@ export default {
   },
   methods: {
     chooseWu(){
-      this.$message.error("无效房或无权利房！");
+      this.$message.error("无效房或无权利房。015HZJ");
     },
     getYwdy(){
       this.$http.get("/ywdy/getYwdy?ywmcxh=" + this.queryData.ywxh).then(res => {

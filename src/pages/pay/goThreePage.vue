@@ -15,7 +15,7 @@ export default {
 		this.allurl= this.$route.query.payUrl;
 		console.log(this.allurl)
 	}else{
-		this.$message.error('支付跳转失败,请稍后重试');
+		this.$message.error('支付跳转失败,请稍后重试。015HZJ');
 		let timer = setTimeout(()=>{
 			clearTimeout(timer);
 			this.$bit.router.back();

@@ -107,7 +107,7 @@ export default {
         this.children.splice(i, 1);
         console.log(this.children);
       } else {
-        this.$confirm("不能再少了!", [
+        this.$confirm("不能再少了.014MDX", [
           {
             text: "知道了",
           },

@@ -3,7 +3,7 @@
   <v-container id="wrap" fluid>
     <v-container id="head">
       <v-row class="applogo1" justify="center">
-        <v-img v-if="!isBaoJi" src="@/assets/applogo1.gif"></v-img>
+        <!-- <v-img v-if="!isBaoJi" src="@/assets/applogo1.gif"></v-img> -->
       </v-row>
     </v-container>
     <v-container>
@@ -187,7 +187,7 @@ export default {
           grinfo.grqch !== this.$route.query.fddbrqc &&
           grinfo.grqch !== this.$route.query.dwfzr
         ) {
-          this.$confirm("请法定代表人或单位负责人审核", [
+          this.$confirm("请法定代表人或单位负责人审核.014MDX", [
             {
               text: "知道了",
               onPress: () => {
@@ -198,7 +198,7 @@ export default {
         }
       } else {
         if (grinfo.grqch !== this.$route.query.fddbrqc) {
-          this.$confirm("请法定代表人审核", [
+          this.$confirm("请法定代表人审核.014MDX", [
             {
               text: "知道了",
               onPress: () => {

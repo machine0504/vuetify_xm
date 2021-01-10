@@ -100,6 +100,7 @@ export default {
   },
   created() {
     //是否拉取电子证件照
+    console.log(123,this.notitle)
     this.zjlistData = this.zjlbData;
     if (window.baseConfig.versionType.indexOf("铜陵") != -1) {
       this.isgetList = true;
