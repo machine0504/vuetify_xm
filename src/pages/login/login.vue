@@ -3,7 +3,7 @@
     <v-container>
       <v-row class="applogo1" justify="center">
 				<!-- <img src="@/assets/applogo1.gif" style="width: 100%;"/> -->
-        <v-img v-if="!isBaoJi" src="@/assets/applogo1.gif"></v-img>
+        <!-- <v-img v-if="!isBaoJi" src="@/assets/applogo1.gif"></v-img> -->
       </v-row>
       <v-form ref="form" lazy-validation v-model="valid">
         <v-row>

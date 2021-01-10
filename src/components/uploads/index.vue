@@ -9,8 +9,7 @@
             width="100"
             height="100"
             :lazy-src="imgload"
-            @mousedown="previewImg(index1)"
-            @touchstart="previewImg1(index1)"
+            @click="previewImg(index1)"
             class="content"
             style="position:relative"
             @error="imgError(item1)"
@@ -626,28 +625,6 @@ export default {
     },
     //预览图片
     previewImg(index) {
-      event.preventDefault();
-      let newarray = [];
-      newarray = this.uoloadList.map((v) => {
-        return this.$bit.returnImgUrl(v);
-      });
-      this.$imagePreview({
-        images: newarray,
-        index: index,
-        defaultOpt: {
-        fullscreenEl: true,
-        shareEl: false,
-        arrowEl: true,
-        preloaderEl: true,
-        loop: false,
-        bgOpacity: 0.85,
-        showHideOpacity: true,
-        errorMsg: '<div class="pswp__error-msg">图片加载失败</div>',
-        }
-      });
-    },
-    previewImg1(index) {
-      event.preventDefault();
       let newarray = [];
       newarray = this.uoloadList.map((v) => {
         return this.$bit.returnImgUrl(v);

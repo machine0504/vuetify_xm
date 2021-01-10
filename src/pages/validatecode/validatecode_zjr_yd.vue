@@ -26,20 +26,17 @@
 					class="bit-table"
 					:headers="headers"
 					:items="listData"
+					item-key="uuid"
 					:page="pageData.currPageNo"
 					:items-per-page="pageData.pageSize"
 					mobile-breakpoint="960"
 					hide-default-footer
 					fixed-header
+					:show-select="true"
+					:single-select="false"
+					v-model="selected"
 				>
 					<template v-slot:header.data-table-select></template>
-					<!-- 按钮 -->
-					<template v-slot:item.btns="{ item }">
-						<!-- 业务办理 房 -->
-						<div style="display: flex;justify-content: center;align-items: center;">
-							<v-checkbox class="bit-table-checkbox" v-model="selected" :value="item"></v-checkbox>
-						</div>	
-					</template>	
 					<!-- 是否已抵押 -->
 					<template v-slot:item.sfdy="{ item }">
 						<template>
@@ -150,8 +147,7 @@ export default {
 				{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
 				{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
 				{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
-				{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
-				{ text: '选择', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
+				{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' }
 			];
 		},
 		//根据ywxh获取业务定义
@@ -169,7 +165,7 @@ export default {
 		//获取数据
 		async getListDataFn(){
 			await this.$http.post('/v2/business/bdc/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
-				this.listData = res;
+				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				this.btnTypeFn();
 				this.isLoad = false;
 				await this.$loading.hide();
@@ -212,6 +208,7 @@ export default {
 							await this.$loading.show();
 							for (var index = 0; index < this.selected.length; index++) {
 								let val = this.selected[index];
+								
 								let data = {ywxh: this.ywxh,...val,hdjdydm:val.hdjdydm?val.hdjdydm:''};
 								await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res => {
 										let indexModulesData = await this.$bit.modulesDataFn(res);
