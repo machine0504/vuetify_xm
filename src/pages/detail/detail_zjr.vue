@@ -408,7 +408,7 @@ export default {
 			if(this.$bit.isJDFn(this.modulesData,this.ywdy.hddy)=='是'){
 				ydjd += '将登';
 			}
-			let sfkbj = (this.confirmData.isFQR=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动')?1:0;
+			let sfkbj = (this.confirmData.isFQR=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&&this.confirmData.jd_hasty!='是'&&this.confirmData.yd_hasty!='是')?1:0;
 			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
 					if (res.htwh) {
 						this.htwh = res.htwh ? res.htwh : [];

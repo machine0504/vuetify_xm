@@ -208,6 +208,7 @@ export default {
 							await this.$loading.show();
 							for (var index = 0; index < this.selected.length; index++) {
 								let val = this.selected[index];
+								
 								let data = {ywxh: this.ywxh,...val,hdjdydm:val.hdjdydm?val.hdjdydm:''};
 								await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res => {
 										let indexModulesData = await this.$bit.modulesDataFn(res);

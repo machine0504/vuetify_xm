@@ -157,6 +157,9 @@ let ydqItems = [
     {name: '不动产权证号', id: 'ydq#bdcqzh'},
     {name: '房屋所有权证号', id: 'ydq#fwsyqzh'},
     {name: '交易业务证明证书号', id: 'ydq#jyywzmzshm'},
+    {name: '付款方式', id: 'ydq#fkfs'},
+    {name: '首付款金额', id: 'ydq#sfkje'},
+    {name: '首付款金额大写', id: 'ydq#sfkjedx'},
 ]
 
 let hdItems = [
@@ -604,6 +607,17 @@ let translateBaseData = (data) => {
 
     let ydqResult = data.ydq || []
     ydqResult = ydqResult[0] || {}
+
+    if(!ydqResult.fkfs){
+        ydqResult.fkfs=""
+    }
+    if(ydqResult.fkfs=="一次性付款"){
+        ydqResult.fkfs="1"
+    }else if(ydqResult.fkfs=="分期付款"){
+        ydqResult.fkfs="2"
+    }else if(ydqResult.fkfs.indexOf('贷款') !== -1){
+        ydqResult.dkfs="3"
+    }
 
     //不动产
     let ydwResult = data.ydw || []
