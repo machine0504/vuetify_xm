@@ -87,7 +87,7 @@ service.interceptors.request.use(async config => {
 }, async error => {
 	//console.log(1)
 	await Vue.prototype.$loading.hide();
-	await Vue.prototype.$confirm('请求失败!', [{
+	await Vue.prototype.$confirm('请求失败!004WXT', [{
 		text: '知道了'
 	}]);
 	return Promise.reject('请求失败!')
@@ -147,7 +147,7 @@ service.interceptors.response.use(async response => {
 					}]);
 					return Promise.reject(res.msg)
 				} else {
-					await Vue.prototype.$confirm('返回格式不正确!', [{
+					await Vue.prototype.$confirm('返回格式不正确!004WXT', [{
 						text: '知道了'
 					}]);
 					return Promise.reject('返回格式不正确!')
@@ -195,7 +195,7 @@ service.interceptors.response.use(async response => {
 			} else {
 				//console.log(6)
 				if (error.toString().indexOf('timeout') !== -1) {
-					await Vue.prototype.$confirm('请求超时!', [{
+					await Vue.prototype.$confirm('请求超时!004WXT', [{
 						text: '知道了'
 					}]);
 					return Promise.reject('请求超时!')
@@ -269,7 +269,7 @@ noLoadingAndErrorMsg_instance.interceptors.response.use(async response => {
                 } else if (res['msg']) {
                     return Promise.reject(res.msg)
                 } else {
-                    return Promise.reject('返回格式不正确!')
+                    return Promise.reject('返回格式不正确!004WXT')
                 }
             }
         }
