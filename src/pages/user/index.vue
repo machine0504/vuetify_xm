@@ -74,7 +74,7 @@ export default {
 		this.fwversion = this.$store.getters['appBar/get'].version.fwversion;
 		this.cordova = window.cordova;
 		//配置菜单
-		if (window.baseConfig.versionType=='体验区') {
+		if (window.baseConfig.versionType.indexOf('体验区')!==-1) {
 			this.items = [
 				{ text: '返回首页', icon: 'mdi-home', to: '/index' },
 				{ text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
