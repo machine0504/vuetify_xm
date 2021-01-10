@@ -30,6 +30,7 @@
 <script>
 /*eslint-disable*/
 import { zy_query } from '@/apis/ctt-yw/zy.js';
+import axios from 'axios'
 export default {
 	data: () => ({
 		src: require('../../assets/buyInBg.png'),
@@ -42,6 +43,33 @@ export default {
 		cordova:''
 	}),
 	async created() {
+		// if(window.fetch){
+		// 	fetch('http://120.195.30.105:8082/adi/bitapi/dsj-dzzz-zzxz?CertificateHolderCode=33052219740718634X&CertificateType=中华人民共和国结婚证').then(res=>{
+		// 		return res.json()
+		// 	}).then(res=>{
+		// 		console.log(res)
+		// 	})
+		// }
+		// axios.get('http://120.195.30.105:8082/adi/bitapi/dsj-dzzz-zzxz?CertificateHolderCode=33052219740718634X&CertificateType=中华人民共和国结婚证',{
+		// 	headers:{
+		// 		Authorization:'Basic YWRtaW46Yml0c2VydmljZQ=='
+		// 	}
+		// }).then(res=>{
+		// 	console.log(res)
+		// })
+		// this.$http.get('/adi/bitapi/dsj-dzzz-zzxz?CertificateHolderCode=33052219740718634X&CertificateType=中华人民共和国结婚证').then(res=>{
+		// 	console.log(res)
+		// })
+		// fetch('http://120.195.30.105:8082/adi/bitapi/dsj-dzzz-zzxz?CertificateHolderCode=33052219740718634X&CertificateType=中华人民共和国结婚证',{
+		// 	method:'GET',
+		// 	headers:{
+		// 		Authorization:'Basic YWRtaW46Yml0c2VydmljZQ=='
+		// 	}
+		// }).then(res=>{
+		// 	return res.json()
+		// }).then(res=>{
+		// 	console.log(res)
+		// })
 		this.dqversion = this.$store.getters['appBar/get'].version.dqversion;
 		this.fwversion = this.$store.getters['appBar/get'].version.fwversion;
 		this.cordova = window.cordova;
