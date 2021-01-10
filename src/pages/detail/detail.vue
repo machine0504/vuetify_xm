@@ -51,6 +51,27 @@
 														:rules="formRules.moneyRules"
 													></bit-input>
 												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
+													 <bit-select required label="付款方式"
+													  disabled 
+													  v-model="modulesData.yd_ql.syq[0].fkfs" 
+													  @change="fkfsChangeFn($event,modulesData.yd_ql.syq[0].fkfs)"
+													  :items="fkfsData" 
+													  itemValue="dickey" 
+													  itemText="dickey" >
+													  </bit-select>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear">
+													<bit-input
+														disabled
+														required
+														uppercase
+														auto-grow
+														:label="fkmc"
+														v-model="modulesData.yd_ql.syq[0].sfkje"
+														suffix="元"
+													></bit-input>
+												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="+modulesData.hd.ywxlxh==18297">
 													<bit-input
 														:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
@@ -446,6 +467,9 @@ export default {
 			nameExit,
 			window:window,
 			formRules,
+			isappear:false,
+			fkmc:null,
+			fkfsData:[],
 			updateContractContent,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isLoad: true,
@@ -591,7 +615,7 @@ export default {
 			this.skfData = {};
 			this.ssywbhData = {};
 			this.xsywbhData = {};
-
+			
 			if (this.$route.query.ywbh && this.$route.query.ywxh) {
 				this.isLoad = true;
 				this.ywbh = this.$route.query.ywbh;
@@ -620,8 +644,36 @@ export default {
 				await this.$confirm('参数错误,缺少ywbh或ywxh!', [{ text: '知道了' }]);
 			}
 		},
+		//付款方式改变
+		async fkfsChangeFn(e, fkfs) {
+			if(fkfs=="一次性付款"){
+				this.isappear=false;
+			}else if(fkfs=="分期付款"){
+				this.fkmc="首期款";
+				this.isappear=true;
+			}else if(fkfs=="按揭贷款"){
+				this.fkmc="首付款";
+				this.isappear=true;
+			}else{
+				this.isappear=false;
+			}
+		},
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback) {
+			//付款方式页面字段显示判断
+			if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
+				let sz=JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
+				console.log('ttttwww',sz);
+				console.log('wwwwww',this.ywdy.hddy.ywdyxh);
+				if(this.ywdy.hddy.ywdyxh==15791){//期房买卖
+					for(let i = 0; sz.length > i; i++){
+					    this.fkfsData.push(sz[0]);
+						this.fkfsData.push(sz[1]);
+					}
+				}else if(this.ywdy.hddy.ywdyxh==17554){//期房买卖抵
+					this.fkfsData.push(sz[2]);
+				}
+			}
 			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh, this.modulesData.hd.ywxlxh).then(async res => {
 				if (res.sort.length > 0) {
 					this.pageConfig = res;

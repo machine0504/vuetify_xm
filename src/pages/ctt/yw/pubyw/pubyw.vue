@@ -202,13 +202,29 @@
 			//提交
 			tijiao(item) {
 				this.$refs.form.validate();
-				// console.log("yjnr",!!this.yjnr);
+				console.log("tijiaoitem",item);
 				if (this.valid) {
-					this.$ctt_workflow_submit(item.ywxh, item.ywbh, this.yjnr).then(resp => {
-						this.$message.success(this.$CT.OPER_SUCCESS);
-						this.dialog = false;
-						this.doFresh();
-					});
+					if(item.llywmc.indexOf('期房')!=-1 && item.bzmc=="一审"){
+						//查询子账号到账信息
+						this.$http.post("v1/YwCheck/YwCheckAcceptableToSubmit",{"ywbh": item.ythywbh}).then(async res => {
+							await this.$loading.hide();
+							console.log("资金监管验证可备案结果：",res);
+							this.$ctt_workflow_submit(item.ywxh, item.ywbh, this.yjnr).then(resp => {
+								this.$message.success(this.$CT.OPER_SUCCESS);
+								this.dialog = false;
+								this.doFresh();
+							});
+						}).catch(async error => {
+							await this.$loading.hide();
+							console.log("资金监管验证不可备案结果：",error);
+						});
+					}else{
+						this.$ctt_workflow_submit(item.ywxh, item.ywbh, this.yjnr).then(resp => {
+							this.$message.success(this.$CT.OPER_SUCCESS);
+							this.dialog = false;
+							this.doFresh();
+						});
+					}
 				} else {
 					this.$message.error(this.$CT.ERR_NULL_SPYJ);
 				}
