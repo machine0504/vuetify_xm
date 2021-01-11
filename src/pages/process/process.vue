@@ -80,6 +80,9 @@
 													>
 														<span>{{htBt.mc}}</span>
 													</v-btn>
+													<v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请')" dark small color="indigo" @click="goQueryDKxx()">
+														<span>查询子账户到款信息</span>
+													</v-btn>
 												</div>
 											</div>
 											<!-- <v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn> -->
@@ -114,6 +117,9 @@
 													>
 														<span>{{htBt.mc}}</span>
 													</v-btn>
+													<v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请')" dark small color="indigo" @click="goQueryDKxx()">
+														<span>查询子账户到款信息</span>
+													</v-btn>
 												</div>
 											</div>
 											<div class="sj" v-if="!(ifLYG&&lc.hdmc=='申请')">开始时间: {{lc.cjsj}}</div>
@@ -139,7 +145,46 @@
 				</div>
 			</div>
 		</template>
-
+		<template>
+			<v-row justify="center">
+				<v-dialog v-model="dialog_zzhxx" max-width="600px">
+					<v-card>
+						<div class="modules-content" style="padding-top: 1px;" v-for="(zzhdk, index1) in zzhdkxxData" :key="index1">
+							<div class="zzhxxStyle">
+								<span class="head_line">{{'序号' + (index1+1)}}</span>
+							</div>
+							<v-card-text class="pb-0">
+								<v-row>
+									<v-col cols="12" class="py-0">
+										<bit-input auto-grow label="合同编号" v-model="zzhdk.htbh"  disabled></bit-input>
+										<bit-input auto-grow label="虚拟子账号" v-model="zzhdk.xnzzh" disabled></bit-input>
+										<bit-input auto-grow label="交易流水号" v-model="zzhdk.jylsh" disabled></bit-input>
+										<bit-input auto-grow label="交易金额" v-model="zzhdk.jyje" disabled></bit-input>
+										<bit-input auto-grow label="交易时间" v-model="zzhdk.jysj" disabled></bit-input> 
+										<bit-input auto-grow label="交易类型" v-model="zzhdk.sm" disabled></bit-input> 
+									</v-col>
+								</v-row>
+							</v-card-text>
+						</div>
+						<div class="modules-content">
+							<div  class="zzhxxStyle">
+								<span class="head_line">交易总金额</span>
+							</div>
+							<v-card-text class="pb-0">
+								<v-row>
+									<v-col cols="12" class="py-0">
+										<bit-input auto-grow label="交易总金额" v-model="jyzje"  disabled></bit-input>
+									</v-col>
+								</v-row>
+							</v-card-text>
+						</div>
+						<v-card-actions class="d-flex justify-space-around">
+							<v-btn color="primary" @click="dkxxClose()">关闭</v-btn>
+						</v-card-actions>
+					</v-card>
+				</v-dialog>
+			</v-row>
+		</template>
 		<v-dialog v-model="dialog" fullscreen hide-overlay transition="fab-transition">
 		<v-card>
 			<v-toolbar dark color="primary">
@@ -180,9 +225,11 @@ export default {
 			ywmc:'',
 			hdbh:'',
 			ywdy:null,
+			ywxh:'',
 			spyjData:[],
 			ifTL:false,
 			ifLYG:false,
+			dialog_zzhxx:false,
 			processData:[
 				{
 					"cjrmc": null,//名称
@@ -246,6 +293,8 @@ export default {
 				},
 			],
 			processHtData:[],
+			zzhdkxxData:[],
+			jyzje:null,
 			indexBz:0
 		};
 	},
@@ -265,8 +314,11 @@ export default {
 		await this.$loading.hide();
 	},
 	async created() {
+		//this.ywxh=this.$route.query.ywxh;
+		console.log('ywxh',this.ywxh)
 		//根据ywxh获取ywdy
 		await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
+			console.log("kkkkk",res);
 			this.ywdy = res;
 			if (this.ywdy.ywxl.length == 0) {
 				this.ywdy.ywxl.push(this.ywdy.hddy);
@@ -338,6 +390,29 @@ export default {
 		},
 		closeDialog() {
 			this.dialog = false;
+		},
+		//查询子账号到账信息
+		goQueryDKxx(){
+			console.log("this.ywbh",this.ywbh);
+			this.$http.get(`spfzjjg/getXnzzhDzxx?ywbh=${this.ywbh}`).then(async res => {
+				await this.$loading.hide();
+				console.log("获取子账户到账成功结果：",res);
+				this.zzhdkxxData=res.jyls;
+				this.jyzje=res.jyzje;
+				if(this.zzhdkxxData.length>0 && this.jyzje!=0){
+					this.dialog_zzhxx = true;
+				}else{
+					this.dialog_zzhxx = false;
+					await this.$message.error('未查询到子账户到账信息。008ZYX');
+				}
+			}).catch(async error => {
+				await this.$loading.hide();
+				console.log("获取子账户到账失败结果：");
+				this.dialog_zzhxx = false;
+			});
+		},
+		dkxxClose(){
+			this.dialog_zzhxx = false;
 		},
 		wqHeTong(id){
 			//http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
@@ -590,5 +665,15 @@ export default {
 		margin-top: 28px;
 		margin-right: 22px;
 		// z-index: 55!important;
+	}
+	.zzhxxStyle{
+		margin-top: 10px;
+		background-color: #66CDAA;
+	}
+	.head_line{
+		font-size: 17px;
+		margin-left: 10px;
+		height:30px;
+		line-height: 30px;
 	}
 </style>

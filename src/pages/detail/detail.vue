@@ -51,6 +51,26 @@
 														:rules="formRules.moneyRules"
 													></bit-input>
 												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
+													  <bit-input
+													  	disabled
+													  	required
+														label="付款方式"
+													  	auto-grow
+													  	v-model="modulesData.yd_ql.syq[0].fkfs"
+													  ></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear">
+													<bit-input
+														disabled
+														required
+														uppercase
+														auto-grow
+														:label="fkmc"
+														v-model="modulesData.yd_ql.syq[0].sfkje"
+														suffix="元"
+													></bit-input>
+												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="+modulesData.hd.ywxlxh==18297">
 													<bit-input
 														:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
@@ -446,6 +466,8 @@ export default {
 			nameExit,
 			window:window,
 			formRules,
+			isappear:false,
+			fkmc:null,
 			updateContractContent,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isLoad: true,
@@ -591,7 +613,7 @@ export default {
 			this.skfData = {};
 			this.ssywbhData = {};
 			this.xsywbhData = {};
-
+			
 			if (this.$route.query.ywbh && this.$route.query.ywxh) {
 				this.isLoad = true;
 				this.ywbh = this.$route.query.ywbh;
@@ -620,6 +642,7 @@ export default {
 				await this.$confirm('参数错误,缺少ywbh或ywxh!', [{ text: '知道了' }]);
 			}
 		},
+
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback) {
 			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh, this.modulesData.hd.ywxlxh).then(async res => {
@@ -702,6 +725,7 @@ export default {
 				}
 			});
 		},
+		
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
 			await this.$api
@@ -762,6 +786,8 @@ export default {
 						if (this.modulesData.jd_gr.length == 0) {
 							this.qlDefaultData.jd.syq.cjjg = this.modulesData.yd_ql.syq ? this.modulesData.yd_ql.syq[0].cjjg : '';
 							this.qlDefaultData.jd.syq.htsxrq = this.modulesData.yd_ql.syq ? this.modulesData.yd_ql.syq[0].htsxrq : '';
+							this.qlDefaultData.jd.syq.fkfs = this.modulesData.yd_ql.syq ? this.modulesData.yd_ql.syq[0].fkfs : '';
+							this.qlDefaultData.jd.syq.sfkje = this.modulesData.yd_ql.syq ? this.modulesData.yd_ql.syq[0].sfkje : '';
 						} else {
 							this.qlDefaultData.jd.syq.cjjg = this.modulesData.jd_ql.syq ? this.modulesData.jd_ql.syq[0].cjjg : '';
 							this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq ? this.modulesData.jd_ql.syq[0].htsxrq : '';
@@ -772,7 +798,7 @@ export default {
 						this.qlDefaultData.jd.syq.djywzmzshm = this.modulesData.yd_ql.syq[0] ? this.modulesData.yd_ql.syq[0].djywzmzshm : '';
 						this.qlDefaultData.jd.syq.jyywzmzshm = this.modulesData.yd_ql.syq[0] ? this.modulesData.yd_ql.syq[0].jyywzmzshm : '';
 					}
-
+					console.log("this.qlDefaultData",this.qlDefaultData);
 					//用益权
 					if (this.ywdy.hddy.hdczqllb.indexOf('用益权') != -1 && this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1) {
 						if (this.modulesData.jd_gr.length == 0) {
@@ -783,7 +809,23 @@ export default {
 							this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.jd_ql.yyq ? this.modulesData.jd_ql.yyq[0].htsxrq : '';
 						}
 					}
-
+					//付款方式页面字段显示判断
+					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){//期房买卖或者期房买卖抵业务
+						let fkfs=this.modulesData.yd_ql.syq[0].fkfs;
+						console.log("付款方式",fkfs);
+						if(fkfs=="一次性付款"){
+							this.isappear=false;
+						}else if(fkfs=="分期付款"){
+							this.fkmc="首期款";
+							this.isappear=true;
+						}else if(fkfs=="按揭贷款"){
+							this.fkmc="首付款";
+							this.isappear=true;
+						}else{
+							this.isappear=false;
+						}
+					}
+					
 					//付款方选项
 					this.modulesData.yd_gr.forEach(val => {
 						if (val.grlb == '出让方' || val.grlb == '抵押人' || val.grlb == '承租方' || val.grlb == '被限制方') {
