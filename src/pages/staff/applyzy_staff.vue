@@ -375,7 +375,15 @@ export default {
 			for (var index = 0; index < this.paramData.houseArr.length; index++) {
 				let val = this.paramData.houseArr[index];
 				let data = {...this.paramData,ywxh: this.ywxh,hdjdydm:val.hdjdydm?val.hdjdydm:'',fbm:val.fbm?val.fbm:'',hxh:val.hxh?val.hxh:''};
-				await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res => {
+				let url;
+				if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+					url = '/businesslpb/getHouseDetail';
+				}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
+					url = '/businesslpb/getHouseDetail';
+				}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+					url = '/spxf/business/house/info';
+				}
+				await this.$http.post(url,data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;
 						if(this.$route.query.ywxlxh){
