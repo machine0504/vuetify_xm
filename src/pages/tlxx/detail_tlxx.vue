@@ -374,12 +374,14 @@ import jdQl from './components/jd-ql.vue';
 import {nameExit} from '@/pages/apply/name';
 // import ghd from "./components/ghd.vue";
 import ems from './components/ems.vue';
+import {updateContractContent} from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ems },
 	data() {
 		return {
 			nameExit,
 			window:window,
+			updateContractContent,
 			formRules,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isLoad: true,
@@ -1642,6 +1644,7 @@ export default {
 							suffix: 'png'
 						})
 						.then(async res => {
+							updateContractContent(this.ywbh);//更新合同
 							if (callback) {
 								callback();
 							}
