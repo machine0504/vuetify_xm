@@ -114,6 +114,16 @@
     <v-col cols="12" sm="6">
       <v-text-field
         dense
+        prepend-icon="mdi-account-box"
+        label="单位负责人名称"
+        color="#9575cd"
+        v-model="fzperson"
+        :rules="rules"
+      ></v-text-field>
+    </v-col>
+    <v-col cols="12" sm="6">
+      <v-text-field
+        dense
         prepend-icon="mdi-account-check"
         label="单位管理员姓名"
         color="#9575cd"
@@ -173,6 +183,7 @@ export default {
       zzjgdm:"",
       book: "",
       person: "",
+      fzperson:"",
       dwlxdh: "",
       items: [],
       isLoading: false,

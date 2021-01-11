@@ -323,7 +323,7 @@ export default {
       grqch: "",
       //法定代表人
       fddbrzjhm: "",
-      //银行单位负责人
+      //单位负责人
       yhdwfzr: "",
       //拥有角色
       dqidArr: [],
