@@ -248,6 +248,7 @@ import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
+import axios from 'axios';
 
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
@@ -267,6 +268,7 @@ export default {
 			configName:{},
 			ywbh: '',
 			ywxh: '',
+			fkfs:'',
 			ywdy: null,
 			confirmData:{},
 			modulesData: {},
@@ -438,12 +440,48 @@ export default {
 									});
 								}
 							})
+							if(this.ywbh && this.ywxh){
+								this.getzjjgzzhData(this.ywbh,this.ywxh);
+							}
 						});
 					})
 					.catch(async err => {
 						await this.$loading.hide();
 					});
 			}
+		},
+		//根据业务编号获取资金监管子账户
+		async getzjjgzzhData(ywParam,xhParam) {
+			console.log("抓取子账户信息ywbh",ywParam)
+			let getZzhData = {
+				"ywbh": ywParam,
+				"hjVersion":window.baseConfig.versionType
+				//"hjVersion":"盐城"
+			};
+			 axios.post(window.baseConfig.baseUrl+'/spfzjjg/getXnzzh', getZzhData)
+				  .then((res) => {
+					  if(res.data.type==="success"){
+						 this.$loading.hide();
+						 console.log("抓取子账户成功结果：",res.data); 
+					  }else{
+						 this.$confirm(res.data.msg, [
+						  {
+						    text: "知道了",
+						    onPress: () => {
+						        this.$api.ywCancel({ ywbh: ywParam, ywmcxh: xhParam }).then(async res => {
+						      	   this.$loading.hide();
+								   console.log('删除业务成功');
+						      	   this.$router.go(-1);
+								});
+						    },
+						  },
+						 ]); 
+					  }
+					  
+				  })
+				  .catch((error) => {
+					  console.log(error);
+				  });
 		},
 		//根据业务编号获取是否同意
 		async getRightHolderConfirmData(callback) {
