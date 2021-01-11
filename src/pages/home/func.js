@@ -26,7 +26,7 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                                 );
                             }
                             else {
-                                Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                                Vue.prototype.$confirm('请等待法人代表或单位负责人审核通过.014MDX', [
                                     { text: '知道啦' }
                                 ])
                             }
@@ -58,7 +58,7 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                                 );
                             }
                             else {
-                                Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                                Vue.prototype.$confirm('请等待法人代表或单位负责人审核通过.014MDX', [
                                     { text: '知道啦' }
                                 ])
                             }
@@ -105,7 +105,7 @@ function menuRouter1(res, grlb, typeArray, shzt) {
                             Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                         }
                         else {
-                            Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                            Vue.prototype.$confirm('请等待法人代表或单位负责人审核通过.014MDX', [
                                 { text: '知道啦' }
                             ])
                         }
@@ -130,7 +130,7 @@ function menuRouter1(res, grlb, typeArray, shzt) {
                             Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                         }
                         else {
-                            Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                            Vue.prototype.$confirm('请等待法人代表或单位负责人审核通过.014MDX', [
                                 { text: '知道啦' }
                             ])
                         }
@@ -166,7 +166,7 @@ function menuRouter2(res, typeArray, shzt) {
                             );
                         }
                         else {
-                            Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                            Vue.prototype.$confirm('请等待法人代表或单位负责人审核通过.014MDX', [
                                 { text: '知道啦' }
                             ])
                         }
@@ -184,7 +184,7 @@ function menuRouter2(res, typeArray, shzt) {
                             );
                         }
                         else {
-                            Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                            Vue.prototype.$confirm('请等待法人代表或单位负责人审核通过.014MDX', [
                                 { text: '知道啦' }
                             ])
                         }
@@ -217,7 +217,7 @@ function menuRouter3(res, typeArray, shzt) {
                         );
                     }
                     else {
-                        Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                        Vue.prototype.$confirm('请等待法人代表或单位负责人审核通过.014MDX', [
                             { text: '知道啦' }
                         ])
                     }
@@ -262,7 +262,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                             Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                         }
                         else {
-                            Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                            Vue.prototype.$confirm('请等待法人代表或单位负责人审核通过.014MDX', [
                                 { text: '知道啦' }
                             ])
                         }
@@ -287,7 +287,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                             Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                         }
                         else {
-                            Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                            Vue.prototype.$confirm('请等待法人代表或单位负责人审核通过.014MDX', [
                                 { text: '知道啦' }
                             ])
                         }
