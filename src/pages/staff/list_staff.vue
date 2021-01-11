@@ -173,6 +173,7 @@ export default {
 	},
 	async mounted() {
 		this.isLoad = true;
+		this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
