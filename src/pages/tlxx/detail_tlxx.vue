@@ -1784,6 +1784,7 @@ export default {
 					}
 					this.isLoad = false;
 					await this.$loading.hide();
+					updateContractContent(this.ywbh);//更新合同
 				})
 				.catch(async err => {
 					await this.$loading.hide();
