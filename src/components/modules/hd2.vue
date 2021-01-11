@@ -116,6 +116,33 @@
 									
 								</template>
 							</template>
+							<template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									 <bit-select required label="付款方式"
+									  :disabled="!canEdit()" 
+									  v-model="data.yd_ql.syq[0].fkfs" 
+									  @change="fkfsChangeFn($event,data.yd_ql.syq[0].fkfs)"
+									  :items="fkfsData" 
+									  itemValue="dickey" 
+									  itemText="dickey" 
+									  :rules="formRules.NOEmpty">
+									  </bit-select>
+								</v-col>
+							</template>
+							<template v-if="isappear">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input
+										:disabled="!canEdit()"
+										required
+										uppercase
+										auto-grow
+										:label="fkmc"
+										v-model="data.yd_ql.syq[0].sfkje"
+										suffix="元"
+										:rules="formRules.moneyRules"
+									></bit-input>
+								</v-col>
+							</template>
 						</v-row>
 					</v-card-text>
 				</v-card>
@@ -173,11 +200,28 @@ export default {
 	components: {},
 	data() {
 		return {
+			isappear:false,
 			formRules,
+			fkfs:null,
+			fkmc:null,
+			fkfsData:[],
 			nameExit
 		};
 	},
-	created() {},
+	async created() {
+		if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
+			let sz=JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
+			console.log('wwwwww',this.ywdy.hddy.ywdyxh);
+			if(this.ywdy.hddy.ywdyxh==15791){//期房买卖
+				for(let i = 0; sz.length > i; i++){
+				    this.fkfsData.push(sz[0]);
+					this.fkfsData.push(sz[1]);
+				}
+			}else if(this.ywdy.hddy.ywdyxh==17554){//期房买卖抵
+				this.fkfsData.push(sz[2]);
+			}
+		}
+	},
 	watch: {},
 	mounted() {},
 	methods: {
@@ -186,6 +230,20 @@ export default {
 		},
 		validate() {
 			return this.$refs.form_hd2.validate();
+		},
+		//付款方式改变
+		async fkfsChangeFn(e, fkfs) {
+			if(fkfs=="一次性付款"){
+				this.isappear=false;
+			}else if(fkfs=="分期付款"){
+				this.fkmc="首期款";
+				this.isappear=true;
+			}else if(fkfs=="按揭贷款"){
+				this.fkmc="首付款";
+				this.isappear=true;
+			}else{
+				this.isappear=false;
+			}
 		},
 		canEdit(){
 			

@@ -158,8 +158,11 @@ let ydqItems = [
     {name: '房屋所有权证号', id: 'ydq#fwsyqzh'},
     {name: '交易业务证明证书号', id: 'ydq#jyywzmzshm'},
     {name: '付款方式', id: 'ydq#fkfs'},
-    {name: '首付款金额', id: 'ydq#sfkje'},
-    {name: '首付款金额大写', id: 'ydq#sfkjedx'},
+    {name: '分期付款首付款金额', id: 'ydq#sfkje_fqfk'},
+    {name: '分期付款首付款金额大写', id: 'ydq#sfkjedx_fqfk'},
+    {name: '贷款付款首付款金额', id: 'ydq#sfkje_dkfk'},
+    {name: '贷款付款首付款金额大写', id: 'ydq#sfkjedx_dkfk'},
+    {name: '贷款付款首付款占比', id: 'ydq#sfkjezb'},
 ]
 
 let hdItems = [
@@ -615,8 +618,15 @@ let translateBaseData = (data) => {
         ydqResult.fkfs="1"
     }else if(ydqResult.fkfs=="分期付款"){
         ydqResult.fkfs="2"
+        ydqResult.sfkje_fqfk=ydqResult.sfkje
+        ydqResult.sfkjedx_fqfk=ydqResult.sfkjedx
     }else if(ydqResult.fkfs.indexOf('贷款') !== -1){
         ydqResult.dkfs="3"
+        ydqResult.sfkje_dkfk=ydqResult.sfkje
+        ydqResult.sfkjedx_dkfk=ydqResult.sfkjedx
+        if(ydqResult.sfkje&&ydqResult.cjjg){
+            ydqResult.sfkjezb=((ydqResult.sfkje/ydqResult.cjjg).toFixed(4))*100
+        }
     }
 
     //不动产
