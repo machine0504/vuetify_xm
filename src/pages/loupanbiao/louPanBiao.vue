@@ -184,6 +184,9 @@ export default {
       allChoose:false,
       queryData:{},
       hddyData:{},
+			paramId:'',
+			paramData:{},
+			toRouter:''
     };
   },
   created() {
@@ -197,6 +200,7 @@ export default {
 			this.zlName = this.paramData.zl;
 			this.ZXH = this.paramData.zxh;
 			this.ywxh = this.paramData.ywxh;
+			this.toRouter = this.paramData.toRouter;
 			this.queryData = this.paramData;
 		}else{
 			this.zlName = decodeURIComponent(this.$route.query.zl);
@@ -278,7 +282,7 @@ export default {
         if(this.hddyData.hdbgdnr.indexOf("更内容") != -1){
             url = "/applygnr";//更内容
         }
-
+				url = this.toRouter||url;
         let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
         this.$http.post("/v2/business/validateCanDone", data).then(res => {//先校验是否可点
 					 // this.$router.push({

@@ -216,7 +216,7 @@
 										></bit-radio>
 									</v-col>
 									<!-- 家庭成员 -->
-									<template v-if="isStaff=='是'||isMiddleman=='是'">
+									<template v-if="(isStaff=='是'||isMiddleman=='是')&&gr.zjlb=='居民身份证'">
 										<familyMembers :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
 									</template>
 								</template>

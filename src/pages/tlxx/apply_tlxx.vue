@@ -843,6 +843,7 @@ export default {
 							}else{
 								await this.getZjlbFn();
 							}
+                            updateContractContent(this.ywbh);//更新合同
 						});
 					})
 				})
