@@ -760,7 +760,8 @@ export default {
 				if (this.ignoreLb.includes(this.grInfo.dqdwlb)) {
 					if (this.ifTLXX) {
 						if ((this.ywdy.hddy.llywmc.indexOf('期房') != -1 || this.ywdy.hddy.llywmc.indexOf('现房') != -1) && this.keyword.type == 'hascontract') {
-							path = '/applyzy_tlxx_ywq'; //转移 政府 线下 已网签
+							// path = '/applyzy_tlxx_ywq'; //转移 政府 线下 已网签
+							path = '/applyzy_tlxx'; //转移 政府 线下 已网签
 						} else {
 							path = '/applyzy_tlxx'; //转移 政府 线下
 						}

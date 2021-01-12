@@ -2,23 +2,28 @@
 	<div class="page-list px-4 py-3" v-if="!isLoad">
 		<!-- 提示信息 -->
 		<template>
-			<div class="tip-div">
+			<div class="tip-div" ref="tipDiv">
 				<span>{{zjrData.userinfo.grqch}}({{zjrData.dwinfo.dwqch}})邀请您授权!</span>
 				<span>{{nameExit(ywdy.hddy.sjywmc)}}</span>
 			</div>
 		</template>
-		
+		<!-- 扫码信息 -->
+		<div class="validatecode-info-div" ref="validatecodeInfoDiv">
+			<ydF2 title="不动产信息" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
+		</div>
 		<!-- 按钮 -->
 		<btn ref="btn" :btnType="btnType"></btn>
 	</div>
 </template>
 
 <script>
+import ydF2 from '@/components/modules/yd-f2.vue';
 import btn from '@/components/modules/btn';
 import { nameExit } from '@/pages/apply/name';
+
 export default {
 	name: 'list_qf',
-	components: {btn},
+	components: {ydF2,btn},
 	data() {
 		return {
 			nameExit,
@@ -142,6 +147,13 @@ export default {
 				]
 			}
 			this.isLoad = false;
+			//动态设置高度
+			let timer = setTimeout(()=>{
+				clearTimeout(timer);
+				let tipDivHeight = this.$refs.tipDiv.offsetHeight?this.$refs.tipDiv.offsetHeight:0;
+				let btnHeight = this.$refs.btn.$el.offsetHeight?this.$refs.btn.$el.offsetHeight:0;
+				this.$refs.validatecodeInfoDiv.style.height = `calc(100% - ${btnHeight+tipDivHeight}px)`;
+			},0)
 			this.$loading.hide();
 		},
 		//获取经纪人信息
@@ -160,12 +172,24 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.page-list{
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+}
 .tip-div{
 	padding:0 16px;
+	padding-bottom: 12px;
 	text-align: center;
 	span{
 		display: block;
 	}
+}
+.validatecode-info-div{
+	width: 100%;
+	overflow: hidden;
+	overflow-x: hidden;
+	overflow-y: scroll;
 }
 @media screen and (min-width: 960px) {
 	.search-div {

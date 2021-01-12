@@ -629,7 +629,15 @@ export default {
 		//根据hdjdydm hxh获取房屋信息
 		async getHouseDetail() {
 			let data = {...this.$route.query,...{ywxh:this.ywxh,hdjdydm:this.hdjdydm,hxh:this.hxh}};
-			await this.$api.getHouseDetail(data).then(async res=>{
+			let url;
+			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+				url = '/businesslpb/getHouseDetail';
+			}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
+				url = '/businesslpb/getHouseDetail';
+			}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+				url = '/spxf/business/house/info';
+			}
+			await this.$http.post(url,data,{bitload:false}).then(async res => {
 				this.modulesData = await this.$bit.modulesDataFn(res);
 				
 				//判断房屋是否存在
