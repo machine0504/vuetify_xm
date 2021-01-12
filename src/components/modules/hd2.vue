@@ -116,7 +116,7 @@
 									
 								</template>
 							</template>
-							<template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
+							<template v-if="ywdy.hddy.sjywmc=='期房买卖' || ywdy.hddy.sjywmc=='期房买卖抵(买卖)'">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									 <bit-select required label="付款方式"
 									  :disabled="!canEdit()" 
@@ -212,12 +212,12 @@ export default {
 		if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
 			let sz=JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
 			console.log('wwwwww',this.ywdy.hddy.ywdyxh);
-			if(this.ywdy.hddy.ywdyxh==15791){//期房买卖
+			if(this.ywdy.hddy.sjywmc=="期房买卖"){//期房买卖
 				for(let i = 0; sz.length > i; i++){
 				    this.fkfsData.push(sz[0]);
 					this.fkfsData.push(sz[1]);
 				}
-			}else if(this.ywdy.hddy.ywdyxh==17554){//期房买卖抵
+			}else if(this.ywdy.hddy.sjywmc=="期房买卖抵(买卖)"){//期房买卖抵
 				this.fkfsData.push(sz[2]);
 			}
 		}
