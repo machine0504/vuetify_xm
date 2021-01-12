@@ -210,18 +210,20 @@ let xsxxItems = [
 ]
 
 let zjtgItems = [
-    {name: '机构全称', id: 'zjtg#tgjgmc'},
-    {name: '托管开户行', id: 'zjtg#jgkhh'},
-    {name: '托管账户名', id: 'zjtg#jgzhm'},
-    {name: '托管账号', id: 'zjtg#jgzh'},
+    {name: '监管/托管机构全称', id: 'zjtg#tgjgmc'},
+    {name: '监管/托管开户行', id: 'zjtg#jgkhh'},
+    {name: '监管/托管账户名', id: 'zjtg#jgzhm'},
+    {name: '监管/托管账号', id: 'zjtg#jgzh'},
+    {name: '监管/托管子账户名', id: 'zjtg#jgzizhm'},
+    {name: '监管/托管子账号', id: 'zjtg#jgzizh'},
     {name: '收款方开户行', id: 'zjtg#skfkhh'},
     {name: '收款方账户名', id: 'zjtg#skfzhm'},
     {name: '收款方账号', id: 'zjtg#skfzh'},
     {name: '付款方开户行', id: 'zjtg#fkfkhh'},
     {name: '付款方账户名', id: 'zjtg#fkfzhm'},
     {name: '付款方账号', id: 'zjtg#fkfzh'},
-    {name: '托管金额', id: 'zjtg#jgje'},
-    {name: '托管金额大写', id: 'zjtg#jgjedx'},
+    {name: '监管/托管金额', id: 'zjtg#jgje'},
+    {name: '监管/托管金额大写', id: 'zjtg#jgjedx'},
 ]
 
 let jjjgItems = [
