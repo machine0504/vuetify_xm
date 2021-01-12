@@ -261,10 +261,10 @@ export default {
 			if(window.baseConfig.versionType=='体验区开发'){
 				tyzyData.tyzybslb = '';
 			}
-			if(window.baseConfig.versionType=='体验区测试'){
+			if(window.baseConfig.lb&&window.baseConfig.lb=='II测试服务器'){
 				tyzyData.tyzybslb = 'II测试服务器';
 			}
-			if(window.baseConfig.versionType=='体验区'){
+			if(window.baseConfig.lb&&window.baseConfig.lb=='II服务器'){
 				tyzyData.tyzybslb = 'II服务器';
 			}
 			await this.$http.post('/bms/tyzygx/listMainTyzybs',tyzyData,{bitload:false}).then(async res=>{
