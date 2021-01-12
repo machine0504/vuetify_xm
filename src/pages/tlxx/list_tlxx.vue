@@ -349,6 +349,7 @@ export default {
 			this.keyword.zl = keyword.zl ? keyword.zl : '';
 		}
 		this.$bit.session.removeItem('_keyword');
+		this.keyword.dqdwlb = this.grInfo.dwinfo.dwlb;
 		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {

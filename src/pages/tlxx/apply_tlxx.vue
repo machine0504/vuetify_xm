@@ -851,7 +851,10 @@ export default {
 							}else{
 								await this.getZjlbFn();
 							}
-                            updateContractContent(this.ywbh);//更新合同
+							//避免冲突3秒后更新合同
+							setTimeout(() => {
+                            	updateContractContent(this.ywbh);
+							},3000)
 						});
 					})
 				})
