@@ -170,9 +170,11 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	top: 0 !important;
 	font-size: 15px;
 }
-
 .bit-radio .v-icon.v-icon{
 	font-size: 25px !important;
+}
+.bit-radio.nowrap.v-input--radio-group--row .v-input--radio-group__input{
+	flex-wrap: nowrap;
 }
 
 /* bit-input */
