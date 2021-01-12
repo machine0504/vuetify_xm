@@ -39,8 +39,20 @@
       v-for="(up, index) in zjlistData"
       :key="index"
     >
-      <div class="zj-title">
+      <div class="zj-title" style="display:flex;align-items:center">
         <span>{{ up.wjmc }}:</span>
+        <v-btn
+          class="add-btn"
+          color="primary"
+          depressed
+          text
+          @click="getYCmarry(up.wjmc, up.wjxh, index)"
+          v-if="
+            versionType.indexOf('盐城') !== -1 &&
+            up.wjmc.indexOf('婚姻证明') !== -1
+          "
+          ><span style="font-size: 16px">获取电子证照</span></v-btn
+        >
       </div>
       <up-load
         :uploadAble="uploadAble"
@@ -76,6 +88,7 @@ export default {
       zjlistData: [],
       isDisplay: true,
       captureDeviceTlShow: false,
+      versionType: window.baseConfig.versionType,
     };
   },
   props: {
@@ -100,7 +113,6 @@ export default {
   },
   created() {
     //是否拉取电子证件照
-    console.log(123,this.notitle)
     this.zjlistData = this.zjlbData;
     if (window.baseConfig.versionType.indexOf("铜陵") != -1) {
       this.isgetList = true;
@@ -123,8 +135,8 @@ export default {
             if (v.wjmc == "不动产权证") {
               v.wjmc = "不动产权证+申请表";
             }
-		  });
-		   this.zjlistData = nVal;
+          });
+          this.zjlistData = nVal;
         }
       }
     },
@@ -152,6 +164,35 @@ export default {
     },
     showFn() {
       this.captureDeviceTlShow = true;
+    },
+    //盐城电子婚姻证明
+    getYCmarry(wjmc, wjxh, index) {
+      this.$http
+        .post("/adiAllPost/dsj-dzzz-zzxz", {
+          CertificateHolderCode: this.grInfo.zjhm,
+          CertificateType: "中华人民共和国结婚证",
+        })
+        .then((res) => {
+          if (res.data.dataList) {
+            this.$http
+              .post("/file/upload", {
+                zjxh: wjxh,
+                ywbh: this.ywbh,
+                zjmc: wjmc,
+                imgdata: res.data.dataList[0].imgBase64,
+              })
+              .then((res) => {
+                this.zjlistData[index].uploadList.push(res);
+              });
+          } else {
+            this.$confirm("未找到,请手动上传.014MDX", [
+              {
+                text: "知道啦",
+              },
+            ]);
+          }
+          console.log(res);
+        });
     },
   },
 };

@@ -271,6 +271,7 @@ import ems from './components/ems.vue';
 import axios from 'axios';
 import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil';
 import {nameExit} from '@/pages/apply/name';
+import {updateContractContent} from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	name: 'apply_tlxx_ywq',
 	components: { ydGr, jdGr, ydF, jdF, ydQl, jdQl, upLoad, ems, tlxxDevice },
@@ -278,6 +279,7 @@ export default {
 		return {
 			nameExit,
 			window:window,
+            updateContractContent,
 			confirmDialog: false,
 			//签字版信息
 			singBase64: '',
@@ -451,6 +453,7 @@ export default {
 					}
 				)
 				.then(res => {
+                    updateContractContent(this.ywbh);//更新合同
 					this.submitFn();
 				});
 		},
@@ -784,6 +787,7 @@ export default {
 							}else{
 								await this.getZjlbFn();
 							}
+                            updateContractContent(this.ywbh);//更新合同
 						});
 					});
 				});

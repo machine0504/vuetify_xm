@@ -1365,7 +1365,7 @@ export default {
 					if(yszjinfo[i].yh!=null &&yszjinfo[i].jgyhzh!=null &&yszjinfo[i].jged!=null){
 						let confirmData = {
 							"ywbh": this.ywbh,
-							"jgxyh": "",
+							"jgxyh": this.ywbh,
 							"sm": "验证主账户信息",
 							"kfqymc": data.jd_gr[0].grqch,
 							"kfqyzjlx": data.jd_gr[0].zjlb,
@@ -2025,7 +2025,7 @@ export default {
 							console.log("《《========》》进入资金监管节点不为空");
 							let confirmData = {
 								"ywbh": this.ywbh,
-								"jgxyh": "",
+								"jgxyh": this.ywbh,
 								"sm": "验证主账户信息",
 								"kfqymc": this.jdrData[0].grqch,
 								"kfqyzjlx": this.jdrData[0].zjlb,

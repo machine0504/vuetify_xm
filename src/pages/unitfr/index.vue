@@ -13,30 +13,6 @@
         </v-icon>
         请核对单位信息和管理员信息!
       </v-banner>
-      <!-- <v-row  v-for="(value, key, i) in regisData" :key="i">
-            <v-col
-        cols="12"
-          v-if="
-            key !== 'zjlb' &&
-            key !== 'fddbrzjlb' &&
-            key !== 'fddbrzjhm' &&
-            key !== 'ywbh' &&
-            key !== 'fzrzjlb' &&
-            key !== 'fzrgrlb' &&
-            key !== 'fzrgrxh' &&
-            key !== 'dwxh' &&
-            key !== 'ywmcxh' &&
-            key !== 'hdxh' &&
-            value !== null
-          "
-            >
-              <bit-input
-                :label="loadData(key)"
-                :value="value"
-                disabled
-              ></bit-input>
-            </v-col>
-        </v-row> -->
       <v-row v-for="(item, i) in testData" :key="i">
         <v-col cols="12" sm="6" lg="4">
           <bit-input label="单位类别" v-model="item.dwlb" disabled></bit-input>
@@ -196,24 +172,12 @@ export default {
             },
           ]);
         }
-      } else {
-        if (grinfo.grqch !== this.$route.query.fddbrqc) {
-          this.$confirm("请法定代表人审核.014MDX", [
-            {
-              text: "知道了",
-              onPress: () => {
-                this.$router.replace("/index");
-              },
-            },
-          ]);
-        }
       }
       await this.$http
         .post("/organization/queryByYwbh", {
           ywbh: this.$route.query.ywbh,
         })
         .then((res) => {
-          console.log(res);
           this.regisData = res;
           this.testData.push(res);
         });
