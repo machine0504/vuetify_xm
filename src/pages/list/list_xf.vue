@@ -37,11 +37,11 @@
 					v-model="selected"
 				>
 					<!-- 多选 目前盐城存量房才有-->
-					<!-- <template v-slot:top v-if="listData.length>1&&versionType.indexOf('盐城')!=-1">
+					<template v-slot:top v-if="listData.length>1">
 						<div style="width: 100%;height: 40px;line-height: 40px;display: flex;justify-content: flex-end;align-items: center;margin-right: -4px;">
 							<v-switch v-model="showSelect" label="住宅+车库(车位)"></v-switch>
 						</div>
-					</template> -->
+					</template>
 					<template v-slot:header.data-table-select></template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
@@ -89,9 +89,9 @@
 					<template v-slot:item.sfcjdyyw="{ item }">
 						<!-- 业务办理 房 -->
 						<template>
-							<span v-if="item.ghyt.indexOf('住宅') != -1">{{ sfcjdyywFn('是', item) }}</span>
-							<span v-else>
-								<v-radio-group v-model="item.sfcjdyyw" row>
+							<span style="display: flex;justify-content: center;align-items: center;" v-if="item.ghyt.indexOf('住宅') != -1">{{ sfcjdyywFn('是', item) }}</span>
+							<span style="display: flex;justify-content: center;align-items: center;" v-else>
+								<v-radio-group class="bit-radio nowrap" v-model="item.sfcjdyyw" row>
 									<v-radio label="是" value="是"></v-radio>
 									<v-radio color="#ff5252" label="否" value="否" selected></v-radio>
 								</v-radio-group>
