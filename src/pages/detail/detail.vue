@@ -52,14 +52,13 @@
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
-													 <bit-select required label="付款方式"
-													  disabled 
-													  v-model="modulesData.yd_ql.syq[0].fkfs" 
-													  @change="fkfsChangeFn($event,modulesData.yd_ql.syq[0].fkfs)"
-													  :items="fkfsData" 
-													  itemValue="dickey" 
-													  itemText="dickey" >
-													  </bit-select>
+													  <bit-input
+													  	disabled
+													  	required
+														label="付款方式"
+													  	auto-grow
+													  	v-model="modulesData.yd_ql.syq[0].fkfs"
+													  ></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear">
 													<bit-input
@@ -469,7 +468,6 @@ export default {
 			formRules,
 			isappear:false,
 			fkmc:null,
-			fkfsData:[],
 			updateContractContent,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isLoad: true,
@@ -644,36 +642,9 @@ export default {
 				await this.$confirm('参数错误,缺少ywbh或ywxh!', [{ text: '知道了' }]);
 			}
 		},
-		//付款方式改变
-		async fkfsChangeFn(e, fkfs) {
-			if(fkfs=="一次性付款"){
-				this.isappear=false;
-			}else if(fkfs=="分期付款"){
-				this.fkmc="首期款";
-				this.isappear=true;
-			}else if(fkfs=="按揭贷款"){
-				this.fkmc="首付款";
-				this.isappear=true;
-			}else{
-				this.isappear=false;
-			}
-		},
+
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback) {
-			//付款方式页面字段显示判断
-			if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
-				let sz=JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
-				console.log('ttttwww',sz);
-				console.log('wwwwww',this.ywdy.hddy.ywdyxh);
-				if(this.ywdy.hddy.ywdyxh==15791){//期房买卖
-					for(let i = 0; sz.length > i; i++){
-					    this.fkfsData.push(sz[0]);
-						this.fkfsData.push(sz[1]);
-					}
-				}else if(this.ywdy.hddy.ywdyxh==17554){//期房买卖抵
-					this.fkfsData.push(sz[2]);
-				}
-			}
 			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh, this.modulesData.hd.ywxlxh).then(async res => {
 				if (res.sort.length > 0) {
 					this.pageConfig = res;
@@ -754,6 +725,7 @@ export default {
 				}
 			});
 		},
+		
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
 			await this.$api
@@ -814,6 +786,8 @@ export default {
 						if (this.modulesData.jd_gr.length == 0) {
 							this.qlDefaultData.jd.syq.cjjg = this.modulesData.yd_ql.syq ? this.modulesData.yd_ql.syq[0].cjjg : '';
 							this.qlDefaultData.jd.syq.htsxrq = this.modulesData.yd_ql.syq ? this.modulesData.yd_ql.syq[0].htsxrq : '';
+							this.qlDefaultData.jd.syq.fkfs = this.modulesData.yd_ql.syq ? this.modulesData.yd_ql.syq[0].fkfs : '';
+							this.qlDefaultData.jd.syq.sfkje = this.modulesData.yd_ql.syq ? this.modulesData.yd_ql.syq[0].sfkje : '';
 						} else {
 							this.qlDefaultData.jd.syq.cjjg = this.modulesData.jd_ql.syq ? this.modulesData.jd_ql.syq[0].cjjg : '';
 							this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq ? this.modulesData.jd_ql.syq[0].htsxrq : '';
@@ -824,7 +798,7 @@ export default {
 						this.qlDefaultData.jd.syq.djywzmzshm = this.modulesData.yd_ql.syq[0] ? this.modulesData.yd_ql.syq[0].djywzmzshm : '';
 						this.qlDefaultData.jd.syq.jyywzmzshm = this.modulesData.yd_ql.syq[0] ? this.modulesData.yd_ql.syq[0].jyywzmzshm : '';
 					}
-
+					console.log("this.qlDefaultData",this.qlDefaultData);
 					//用益权
 					if (this.ywdy.hddy.hdczqllb.indexOf('用益权') != -1 && this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1) {
 						if (this.modulesData.jd_gr.length == 0) {
@@ -835,7 +809,23 @@ export default {
 							this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.jd_ql.yyq ? this.modulesData.jd_ql.yyq[0].htsxrq : '';
 						}
 					}
-
+					//付款方式页面字段显示判断
+					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){//期房买卖或者期房买卖抵业务
+						let fkfs=this.modulesData.yd_ql.syq[0].fkfs;
+						console.log("付款方式",fkfs);
+						if(fkfs=="一次性付款"){
+							this.isappear=false;
+						}else if(fkfs=="分期付款"){
+							this.fkmc="首期款";
+							this.isappear=true;
+						}else if(fkfs=="按揭贷款"){
+							this.fkmc="首付款";
+							this.isappear=true;
+						}else{
+							this.isappear=false;
+						}
+					}
+					
 					//付款方选项
 					this.modulesData.yd_gr.forEach(val => {
 						if (val.grlb == '出让方' || val.grlb == '抵押人' || val.grlb == '承租方' || val.grlb == '被限制方') {
