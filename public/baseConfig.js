@@ -1,7 +1,7 @@
 
 const storage = window.localStorage || localStorage;
 const baseObj = window.baseObj?window.baseObj:null;
-
+console.log(9998877,baseObj)
 if(baseObj){
 	const versionType = baseObj.versionType;
 	const baseUrl = baseObj.apiUrl;
