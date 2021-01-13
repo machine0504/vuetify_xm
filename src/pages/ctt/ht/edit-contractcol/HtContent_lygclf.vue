@@ -1,6 +1,6 @@
 <template>
   <div class="page-detail ">
-    <v-form ref="form" lazy-validation>
+    <v-form ref="form_lygclf" lazy-validation>
           <template>
             <div class="modules-div">
               <div class="bit-title"><bit-title title="付款情况"></bit-title></div>
@@ -69,9 +69,9 @@
                             label="付款金额"
                             v-model="htnr.fqkzfje1.ycsjz"
                             suffix="元"
-                            :rules="formRules.moneyRules"
                             hint="第一次付款金额"
                             :disabled="htnr.fklx.ycsjz !== '分期付款'"
+							:rules="htnr.fklx.ycsjz == '分期付款' ? formRules.moneyRules : formRules.ok"
                         ></bit-input>
                       </v-col>
                       <v-col v-show="htnr.fklx.ycsjz=='分期付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -92,9 +92,9 @@
                             label="付款金额"
                             v-model="htnr.fqkzfje2.ycsjz"
                             suffix="元"
-                            :rules="formRules.moneyRules"
                             hint="第二次付款金额"
                             :disabled="htnr.fklx.ycsjz !== '分期付款'"
+							:rules="htnr.fklx.ycsjz == '分期付款' ? formRules.moneyRules : formRules.ok"
                         ></bit-input>
                       </v-col>
                       <v-col v-show="htnr.fklx.ycsjz=='分期付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -115,9 +115,9 @@
                             label="付款金额"
                             v-model="htnr.fqkzfje3.ycsjz"
                             suffix="元"
-                            :rules="formRules.moneyRules"
                             hint="第三次付款金额"
                             :disabled="htnr.fklx.ycsjz !== '分期付款'"
+							:rules="htnr.fklx.ycsjz == '分期付款' ? formRules.moneyRules : formRules.ok"
                         ></bit-input>
                       </v-col>
                       <v-col v-show="htnr.fklx.ycsjz=='分期付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -137,8 +137,8 @@
                             label="首付款(不含定金)"
                             v-model="htnr.dksfje.ycsjz"
                             suffix="元"
-                            :rules="formRules.moneyRules"
                             :disabled="htnr.fklx.ycsjz !== '贷款方式付款'"
+							:rules="htnr.fklx.ycsjz == '贷款方式付款' ? formRules.moneyRules : formRules.ok"
                         ></bit-input>
                       </v-col>
                       <v-col v-show="htnr.fklx.ycsjz=='贷款方式付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -149,8 +149,8 @@
                             label="贷款总额"
                             v-model="htnr.dkzje.ycsjz"
                             suffix="元"
-                            :rules="formRules.moneyRules"
                             :disabled="htnr.fklx.ycsjz !== '贷款方式付款'"
+							:rules="htnr.fklx.ycsjz == '贷款方式付款' ? formRules.moneyRules : formRules.ok"
                         ></bit-input>
                       </v-col>
                       <v-col v-show="htnr.fklx.ycsjz=='贷款方式付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -161,8 +161,8 @@
                             label="商业贷款"
                             v-model="htnr.yhdkje.ycsjz"
                             suffix="元"
-                            :rules="formRules.moneyRules"
                             :disabled="htnr.fklx.ycsjz !== '贷款方式付款'"
+							:rules="htnr.fklx.ycsjz == '贷款方式付款' ? formRules.moneyRules : formRules.ok"
                         ></bit-input>
                       </v-col>
                       <v-col v-show="htnr.fklx.ycsjz=='贷款方式付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -173,8 +173,8 @@
                             label="公积金贷款"
                             v-model="htnr.gjjdkje.ycsjz"
                             suffix="元"
-                            :rules="formRules.moneyRules"
                             :disabled="htnr.fklx.ycsjz !== '贷款方式付款'"
+							:rules="htnr.fklx.ycsjz == '贷款方式付款' ? formRules.moneyRules : formRules.ok"
                         ></bit-input>
                       </v-col>
                       <v-col v-show="htnr.fklx.ycsjz=='免资金托管一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -340,6 +340,12 @@ export default {
     this.htnr = {...this.htnr}
   },
   methods: {
+	  reset() {
+	  	this.$refs.form_lygclf.reset();
+	  },
+	  validate() {
+	  	return this.$refs.form_lygclf.validate();
+	  },
     fklxChange() {
       if(this.htnr.fklx.ycsjz!=""){
         this.htnr.fqkzfsj1.ycsjz=""

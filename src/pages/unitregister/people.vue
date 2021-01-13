@@ -298,12 +298,12 @@ export default {
                   ywbh: res.ywbh,
                   hdxh: res.hdxh,
                   fddbrqc: this.$refs.company.person,
+                  dwfzr:this.$refs.company.fzperson,
                 };
                 let rgsdata={
                   fzrqch: this.$refs.company.wtdlrqc,
                   dwlb: this.dwlb,
                   dwqch: this.$refs.company.name,
-                  dwfzr:this.$refs.company.fzperson,
                 }
                 this.share(unitdata,rgsdata);
               } else {
@@ -350,7 +350,7 @@ export default {
                   dwlb: this.dwlb,
                   dwqch: this.$refs.money.name,
                 }
-                this.share1(unitdata,rgsdata);
+                this.share(unitdata,rgsdata);
               } else {
                 this.$confirm("注册失败.014MDX", [
                   {
@@ -478,12 +478,12 @@ export default {
                   ywbh: res.ywbh,
                   hdxh: res.hdxh,
                   fddbrqc: this.$refs.other.person,
+                  dwfzr:this.$refs.other.fzperson,
                 };
                 let rgsdata={
                   fzrqch: this.$refs.other.wtdlrqc,
                   dwlb: this.dwlb,
                   dwqch: this.$refs.other.name,
-                  dwfzr:this.$refs.other.fzperson,
                 }
                 this.share(unitdata,rgsdata);
               } else {
@@ -512,6 +512,7 @@ export default {
               fddbrqc: this.$refs.bz.person,
               fddbrzjlb: this.$refs.bz.frdbzjmc,
               fddbrzjhm: this.$refs.bz.frdbzjhm,
+              dwfzrmc:this.$refs.bz.fzperson,
               txdz: this.$refs.bz.txdz,
               qyzzzsh: this.$refs.bz.qyzzzsh,
               fzrqch: this.$refs.bz.wtdlrqc,
@@ -526,6 +527,7 @@ export default {
                   ywbh: res.ywbh,
                   hdxh: res.hdxh,
                   fddbrqc: this.$refs.bz.person,
+                  dwfzr:this.$refs.bz.fzperson,
                 };
                 let rgsdata={
                   fzrqch: this.$refs.bz.wtdlrqc,
@@ -704,22 +706,6 @@ export default {
         });
     },
     share(unitdata,rgsdata) {
-      let shareConfig = {
-        config4: `${rgsdata.fzrqch}(${"单位管理员"}),申请注册${rgsdata.dwlb}
-                  -
-                  ${rgsdata.dwqch}`,
-        config3: `请分享此二维码给法人代表审核`,
-      };
-      let sessionId = "shareConfig_" + this.$bit.uuid();
-      this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-      this.$loading.hide();
-      this.$bit.router.replace("/share", {
-        share: `bitscan/unitfr?ywbh=${unitdata.ywbh}&hdxh=${unitdata.hdxh}&fddbrqc=${unitdata.fddbrqc}`,
-        shareType: sessionId,
-      });
-    },
-    //银行
-    share1(unitdata,rgsdata) {
       let shareConfig = {
         config4: `${rgsdata.fzrqch}(${"单位管理员"}),申请注册${rgsdata.dwlb}
                   -
