@@ -537,7 +537,15 @@ const returnTodayFn = ()=>{
 }
 
 
-
+//根据证件类别 判断是否是个人
+const GR_ZJLB_LIST = ['居民身份证','港澳台身份证','护照','户口簿','军官证（士兵证）','军官证','来往大陆通行证','香港居民身份证','澳门居民身份证','军(警)身份证','台胞证']
+const isGRFn = (zjlb)=>{
+	if(zjlb&&GR_ZJLB_LIST.indexOf(zjlb)!=-1){
+		return true;
+	}else{
+		return false;
+	}
+}
 
 //是否是首次抵押
 //所有权人与抵押完全匹配 为首次 否则为二次抵押
@@ -1564,6 +1572,7 @@ export default {
 	retrunGRLBFn,
 	pluginsInit,
 	returnTodayFn,
+	isGRFn,
 	isSCDYFn,
 	isJDFn,
 	isYDFn,
