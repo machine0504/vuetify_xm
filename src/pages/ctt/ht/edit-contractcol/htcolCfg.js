@@ -46,7 +46,7 @@ let htnr_ycclf= {
 		zydjrq:{ycsjmc:'转移登记日期',ycsjz:''},
 		zsjfrq:{ycsjmc:'正式交付日期',ycsjz:''},
 		gmsxsx:{ycsjmc:'更名手续时限',ycsjz:''},
-		sfygdj:{ycsjmc:'是否预告登记',ycsjz:''},
+		sfygdj:{ycsjmc:'是否预告登记',ycsjz:'否'},
 		ygdjrq:{ycsjmc:'预告登记日期',ycsjz:''},
 		jfwysx:{ycsjmc:'甲方违约时限',ycsjz:''},
 		wyjbl:{ycsjmc:'违约金比例',ycsjz:''},
