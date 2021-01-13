@@ -1,17 +1,26 @@
 <template>
 	<div>
 		<v-btn @click="saveHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_3"
-		 color="primary" v-if="canedit=='true'">
+		 color="primary" v-if="canedit=='true'&&isyl=='false'">
 			保存
 		</v-btn>
 
-		<v-btn @click="printHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_2"
+		<v-btn v-if="isyl=='false'" @click="printHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_2"
 		 color="green">
 			预览
 		</v-btn>
 
-		<HtContent_lygclf ref="childRules" v-if="collb=='lygclf'" v-model="htnr" />
-		<HtContent_ycclf ref="childRules" v-if="collb=='ycclf'" v-model="htnr" :paramData="paramData" />
+		<v-btn v-if="isyl=='true'" @click="fanhuiHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_2"
+			   color="green">
+			返回
+		</v-btn>
+
+		<HtContent_lygclf ref="childRules" v-if="collb=='lygclf'&&isyl=='false'" v-model="htnr" />
+		<HtContent_ycclf ref="childRules" v-if="collb=='ycclf'&&isyl=='false'" v-model="htnr" :paramData="paramData" />
+
+		<template v-if="isyl=='true'">
+			<htwh  :isComponent="true" :urlStr="htyllj"></htwh>
+		</template>
 
 	</div>
 </template>
@@ -28,6 +37,7 @@
 		saveContractColData,
 		SAVE_SUCCESS_MSG,
 	} from '../../../../apis/ctt-ht'
+	import htwh from '@/pages/ctt/ht/edit-contract';
 
 	export default {
 		name: "editContractCol",
@@ -47,7 +57,8 @@
 		},
 		components: {
 			HtContent_lygclf,
-			HtContent_ycclf
+			HtContent_ycclf,
+			htwh
 		},
 		data() {
 			return {
@@ -58,6 +69,8 @@
 				collb: '',
 				canbasedata: 'false',
 				canedit: 'false',
+				isyl:'false',
+				htyllj:''
 			}
 		},
 		computed: {},
@@ -84,13 +97,15 @@
 					data.htnr = { ...this.htnr }
 					//发送请求
 					saveContractColData(data).then((res) => {
-						let pdfUrl = `/ctt/ht/editContract?wdlb=${this.wdlb}&ywbh=${this.ywbh}&canedit=false&canbasedata=${this.canbasedata}`;
-						this.$bit.router.push(pdfUrl);
+						this.isyl="true"
 					})
 				} else {
-					let pdfUrl = `/ctt/ht/editContract?wdlb=${this.wdlb}&ywbh=${this.ywbh}&canedit=false&canbasedata=${this.canbasedata}`;
-					this.$bit.router.push(pdfUrl);
+					this.isyl="true"
 				}
+
+			},
+			fanhuiHt() {
+				this.isyl="false"
 			}
 		},
 		watch: {
@@ -144,6 +159,9 @@
 								}
 							}
 						})
+
+						this.htyllj = `/ctt/ht/editContract?wdlb=${this.wdlb}&ywbh=${this.ywbh}&canedit=false&canbasedata=${this.canbasedata}&canyl=false`;
+
 					} else {
 						this.$message.error('未获取到 collb的值')
 					}
