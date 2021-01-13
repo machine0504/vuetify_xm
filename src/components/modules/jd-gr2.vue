@@ -24,7 +24,7 @@
 							</template>	
 						</div>
 						<v-card-text class="pa-1 pb-3 pt-1">
-							<span class="tip-span" v-if="gr.grlb == '受让方'&&$bitconfig.showZFTC(ywdy.hddy)&&gr.zjlb=='居民身份证'">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
+							<span class="tip-span" v-if="gr.grlb == '受让方'&&$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
 							<v-row class="pa-0 ma-0">
 								<!-- 权利人 -->
 								<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
@@ -59,7 +59,7 @@
 											:disabled="!canEdit()" 
 											required
 											auto-grow 
-											:label="zjlbType.indexOf(gr.zjlb)!==-1?'姓名':'全称'"  
+											:label="$bit.isGRFn(gr.zjlb)?'姓名':'全称'"  
 											v-model="gr.grqch"
 											:rules="formRules.NOEmpty"
 										></bit-input>
@@ -67,7 +67,7 @@
 											v-else
 											disabled
 											auto-grow 
-											:label="zjlbType.indexOf(gr.zjlb)!==-1?'姓名':'全称'" 
+											:label="$bit.isGRFn(gr.zjlb)?'姓名':'全称'" 
 											v-model="gr.grqch"
 										></bit-input>
 									</v-col>
@@ -148,7 +148,7 @@
 											v-model="gr.lxdh"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="gr.zjlb=='居民身份证'">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
 										<bit-input
 											v-if="isStaff=='是'"
 											:disabled="!canEdit()" 
@@ -180,7 +180,7 @@
 											v-model="gr.dz"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="gr.zjlb=='居民身份证'">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
 										<bit-select
 											:disabled="!canEdit()&&+gr.sfyx!=1"
 											auto-grow 
@@ -202,7 +202,7 @@
 											itemText="dicValue"
 										></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)&&gr.zjlb=='居民身份证'">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)">
 										<bit-radio
 											:disabled="!canEdit()&&+gr.sfyx!=1"
 											:required="canEdit()||+gr.sfyx==1"
@@ -216,7 +216,7 @@
 										></bit-radio>
 									</v-col>
 									<!-- 家庭成员 -->
-									<template v-if="(isStaff=='是'||isMiddleman=='是')&&gr.zjlb=='居民身份证'">
+									<template v-if="(isStaff=='是'||isMiddleman=='是')&&$bit.isGRFn(gr.zjlb)">
 										<familyMembers :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
 									</template>
 								</template>
@@ -327,8 +327,7 @@ export default {
 			grlbOpts:[],
 			dllbOpts:[],
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
-			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
-			zjlbType:['居民身份证','户口簿','军官证','港澳台身份证','护照']
+			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy)
 		};
 	},
 	async created() {

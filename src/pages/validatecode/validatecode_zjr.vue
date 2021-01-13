@@ -411,9 +411,12 @@ export default {
 		//获取业务详情
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
-				this.modulesData = await this.$bit.modulesDataFn(res);
-				console.log(88888,this.modulesData)
-				this.isFQR = this.$bit.isFQRFn(res,this.ywdy.hddy);
+				//获取联系信息
+				await this.$bit.getLxxxFn(res,this.ywdy.hddy).then(async resModulesData=>{
+					this.modulesData = await this.$bit.modulesDataFn(resModulesData);
+					console.log(88888,this.modulesData)
+					this.isFQR = this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy);
+				})
 			})
 			if (callback) {
 				callback();
