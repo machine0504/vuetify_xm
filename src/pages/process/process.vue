@@ -80,7 +80,7 @@
 													>
 														<span>{{htBt.mc}}</span>
 													</v-btn>
-													<v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请')" dark small color="indigo" @click="goQueryDKxx()">
+													<v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
 														<span>查询子账户到款信息</span>
 													</v-btn>
 												</div>
@@ -117,7 +117,7 @@
 													>
 														<span>{{htBt.mc}}</span>
 													</v-btn>
-													<v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请')" dark small color="indigo" @click="goQueryDKxx()">
+													<v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
 														<span>查询子账户到款信息</span>
 													</v-btn>
 												</div>

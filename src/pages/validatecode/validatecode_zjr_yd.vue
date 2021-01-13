@@ -14,55 +14,59 @@
 		</template> -->
 		<!-- 提示信息 -->
 		<template>
-			<div class="tip-div">
+			<div class="tip-div" ref="tipDiv">
 				<span>{{zjrData.userinfo.grqch}}({{zjrData.dwinfo.dwqch}})邀请您授权!</span>
 				<span>{{nameExit(ywdy.hddy.sjywmc)}}</span>
 			</div>
 		</template>
-		<!-- 查询结果 -->
-		<template>
-			<div class="result-div mt-1 mt-md-4 mt-lg-8">
-				<v-data-table
-					class="bit-table"
-					:headers="headers"
-					:items="listData"
-					item-key="uuid"
-					:page="pageData.currPageNo"
-					:items-per-page="pageData.pageSize"
-					mobile-breakpoint="960"
-					hide-default-footer
-					fixed-header
-					:show-select="true"
-					:single-select="false"
-					v-model="selected"
-				>
-					<template v-slot:header.data-table-select></template>
-					<!-- 是否已抵押 -->
-					<template v-slot:item.sfdy="{ item }">
-						<template>
-							<span v-if="item.sfdy == '是'" style="color: #ff5252;font-weight: 700;">{{ item.sfdy }}</span>
-							<span v-else style="font-weight: 700;">{{ item.sfdy }}</span>
+		<!-- 扫码信息 -->
+		<div class="validatecode-info-div" ref="validatecodeInfoDiv">
+			<!-- 查询结果 -->
+			<template>
+				<div class="result-div mt-1 mt-md-4 mt-lg-8">
+					<v-data-table
+						class="bit-table"
+						:headers="headers"
+						:items="listData"
+						item-key="uuid"
+						:page="pageData.currPageNo"
+						:items-per-page="pageData.pageSize"
+						mobile-breakpoint="960"
+						hide-default-footer
+						fixed-header
+						:show-select="true"
+						:single-select="false"
+						v-model="selected"
+					>
+						<template v-slot:header.data-table-select></template>
+						<!-- 是否已抵押 -->
+						<template v-slot:item.sfdy="{ item }">
+							<template>
+								<span v-if="item.sfdy == '是'" style="color: #ff5252;font-weight: 700;">{{ item.sfdy }}</span>
+								<span v-else style="font-weight: 700;">{{ item.sfdy }}</span>
+							</template>
 						</template>
-					</template>
-									
-					<!-- 是否已落宗 -->
-					<template v-slot:item.hdjdydm="{ item }">
-						<template>
-							<span v-if="item.hdjdydm && item.hdjdydm.length == 28" style="font-weight: 700;">是</span>
-							<span v-else style="color: #ff5252;font-weight: 700;">否</span>
+										
+						<!-- 是否已落宗 -->
+						<template v-slot:item.hdjdydm="{ item }">
+							<template>
+								<span v-if="item.hdjdydm && item.hdjdydm.length == 28" style="font-weight: 700;">是</span>
+								<span v-else style="color: #ff5252;font-weight: 700;">否</span>
+							</template>
 						</template>
-					</template>
-						
-					<!-- 未获取到或匹配到数据 -->
-					<template v-slot:no-data>
-						<bit-empty tip=""></bit-empty>
-					</template>
-					<template v-slot:no-results>
-						<bit-empty tip=""></bit-empty>
-					</template>
-				</v-data-table>
-			</div>
-		</template>
+							
+						<!-- 未获取到或匹配到数据 -->
+						<template v-slot:no-data>
+							<bit-empty tip=""></bit-empty>
+						</template>
+						<template v-slot:no-results>
+							<bit-empty tip=""></bit-empty>
+						</template>
+					</v-data-table>
+				</div>
+			</template>
+		</div>
+		
 		<!-- 按钮 -->
 		<btn ref="btn" :btnType="btnType"></btn>
 	</div>
@@ -258,6 +262,13 @@ export default {
 				]
 			}
 			this.isLoad = false;
+			//动态设置高度
+			let timer = setTimeout(()=>{
+				clearTimeout(timer);
+				let tipDivHeight = this.$refs.tipDiv.offsetHeight?this.$refs.tipDiv.offsetHeight:0;
+				let btnHeight = this.$refs.btn.$el.offsetHeight?this.$refs.btn.$el.offsetHeight:0;
+				this.$refs.validatecodeInfoDiv.style.height = `calc(100% - ${btnHeight+tipDivHeight}px)`;
+			},0)
 			this.$loading.hide();
 		},
 		//获取经纪人信息
@@ -274,12 +285,24 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.page-list{
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+}
 .tip-div{
 	padding:0 16px;
+	padding-bottom: 12px;
 	text-align: center;
 	span{
 		display: block;
 	}
+}
+.validatecode-info-div{
+	width: 100%;
+	overflow: hidden;
+	overflow-x: hidden;
+	overflow-y: scroll;
 }
 @media screen and (min-width: 960px) {
 	.search-div {

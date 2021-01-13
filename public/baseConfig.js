@@ -1,11 +1,12 @@
 
 const storage = window.localStorage || localStorage;
 const baseObj = window.baseObj?window.baseObj:null;
-
+console.log(9998877,baseObj)
 if(baseObj){
 	const versionType = baseObj.versionType;
 	const baseUrl = baseObj.apiUrl;
 	const versionUrl = baseObj.versionurl;
+	const lb = baseObj.lb;
 	delete window.baseObj;
 
 	
@@ -13,7 +14,8 @@ if(baseObj){
 	let baseConfig = {
 		versionType:versionType,
 		baseUrl:baseUrl,
-		versionUrl:versionUrl
+		versionUrl:versionUrl,
+		lb:lb
 	}
 	window.baseConfig = baseConfig;
 	window.bitPlugins = {};
