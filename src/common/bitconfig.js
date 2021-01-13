@@ -13,7 +13,7 @@ const ZFTC_LIST_NO = ['盐城'];
 const SZC_LIST = ['体验区','铜陵'];
 const SZC_LIST_NO = [];
 //户籍
-const HJ_LIST = ['体验区'];
+const HJ_LIST = [];
 const HJ_LIST_No = [];
 
 //================//

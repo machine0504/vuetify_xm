@@ -17,7 +17,7 @@
 				<template v-if="data.jd_ql.syq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.syq" :key="'index_jd_ql_syq' + index">
 						<v-card outlined>
-							<div class="del-btn-div" v-if="canEdit()">
+							<div class="del-btn-div" v-if="canEdit()&&(data.hd.sfjyba!='是'&&data.hd.sfygdj!='是')">
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 							</div>
 							<v-card-text class="pa-1 pb-3 pt-1">
