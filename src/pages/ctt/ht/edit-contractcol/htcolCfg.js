@@ -42,7 +42,7 @@ let htnr_ycclf= {
 		zxdysx:{ycsjmc:'注销抵押时限',ycsjz:''},
 		zxdyqtsx:{ycsjmc:'注销抵押其他时限',ycsjz:''},
 		qtsm:{ycsjmc:'其他说明',ycsjz:''},
-		ycxfkgfk:{ycsjmc:'一次性付款购房款',ycsjz:''},
+		ycxfkgfk:{ycsjmc:'一次性付款付款金额',ycsjz:''},
 		zydjrq:{ycsjmc:'转移登记日期',ycsjz:''},
 		zsjfrq:{ycsjmc:'正式交付日期',ycsjz:''},
 		gmsxsx:{ycsjmc:'更名手续时限',ycsjz:''},

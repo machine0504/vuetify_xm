@@ -14,14 +14,14 @@
 										<bit-input required uppercase auto-grow label="定金" v-model="htnr.dj.ycsjz" suffix="元" :rules="formRules.moneyRules"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select required label="付款方式" v-model="htnr.fklx.ycsjz" :items="fkfs" @change="fklxChange"></bit-select>
+										<bit-select required label="付款方式" v-model="htnr.fklx.ycsjz" :items="fkfs" @change="fklxChange" :rules="formRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col v-show="htnr.fklx.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date required auto-grow date :today="false" label="付款时间" v-model="htnr.ycxfkrq.ycsjz" :disabled="htnr.fklx.ycsjz !== '一次性付款'"
 										 :rules="htnr.fklx.ycsjz == '一次性付款' ? formRules.NOEmpty : formRules.ok"></bit-date>
 									</v-col>
 									<v-col v-show="htnr.fklx.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required uppercase auto-grow label="购房款" v-model="htnr.ycxfkgfk.ycsjz" suffix="元" :rules="htnr.fklx.ycsjz == '一次性付款' ? formRules.moneyRules : formRules.ok"></bit-input>
+										<bit-input required uppercase auto-grow label="付款金额" v-model="htnr.ycxfkgfk.ycsjz" suffix="元" :rules="htnr.fklx.ycsjz == '一次性付款' ? formRules.moneyRules : formRules.ok"></bit-input>
 									</v-col>
 									<v-col v-show="htnr.fklx.ycsjz=='分期付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date required auto-grow date :today="false" label="付款时间" v-model="htnr.fqkzfsj1.ycsjz" hint="第一期付款时间"
@@ -32,15 +32,15 @@
 										 :disabled="htnr.fklx.ycsjz !== '分期付款'" :rules="htnr.fklx.ycsjz == '分期付款' ? formRules.moneyRules : formRules.ok"></bit-input>
 									</v-col>
 									<v-col v-show="htnr.fklx.ycsjz=='分期付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow date :today="false" label="付款时间" v-model="htnr.fqkzfsj2.ycsjz" hint="第二期付款时间" :disabled="htnr.fklx.ycsjz !== '分期付款'"
+										<bit-date required auto-grow date :today="false" label="付款时间" v-model="htnr.fqkzfsj2.ycsjz" hint="第二期付款时间" :disabled="htnr.fklx.ycsjz !== '分期付款'"
 										 :rules="htnr.fklx.ycsjz == '分期付款' ? formRules.NOEmpty : formRules.ok"></bit-date>
 									</v-col>
 									<v-col v-show="htnr.fklx.ycsjz=='分期付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input uppercase auto-grow label="付款金额" v-model="htnr.fqkzfje2.ycsjz" suffix="元" hint="第二期付款金额" :disabled="htnr.fklx.ycsjz !== '分期付款'"
+										<bit-input required uppercase auto-grow label="付款金额" v-model="htnr.fqkzfje2.ycsjz" suffix="元" hint="第二期付款金额" :disabled="htnr.fklx.ycsjz !== '分期付款'"
 										 :rules="htnr.fklx.ycsjz == '分期付款' ? formRules.moneyRules : formRules.ok"></bit-input>
 									</v-col>
 									<v-col v-show="htnr.fklx.ycsjz=='其他方式'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="其他付款方式" v-model="htnr.ydfkqtfs.ycsjz" :disabled="htnr.fklx.ycsjz!== '其他方式'"
+										<bit-input required auto-grow label="其他付款方式" v-model="htnr.ydfkqtfs.ycsjz" :disabled="htnr.fklx.ycsjz!== '其他方式'"
 										 :rules="htnr.fklx.ycsjz == '其他方式' ? formRules.NOEmpty : formRules.ok"></bit-input>
 									</v-col>
 								</v-row>
@@ -71,10 +71,10 @@
 										<bit-input auto-grow label="其他说明" v-model="htnr.qtsm.ycsjz"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date required auto-grow date :today="false" label="交付日期" v-model="htnr.zsjfrq.ycsjz"></bit-date>
+										<bit-date required auto-grow date :today="false" label="交付日期" v-model="htnr.zsjfrq.ycsjz" :rules="formRules.NOEmpty"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date required auto-grow date :today="false" label="转移登记日期" v-model="htnr.zydjrq.ycsjz"></bit-date>
+										<bit-date required auto-grow date :today="false" label="转移登记日期" v-model="htnr.zydjrq.ycsjz" :rules="formRules.NOEmpty"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="更名手续时限" suffix="日" v-model="htnr.gmsxsx.ycsjz" :rules="formRules.intNullRules"
@@ -87,11 +87,11 @@
 										<bit-date required auto-grow date :today="false" label="办理预告登记日期" v-model="htnr.ygdjrq.ycsjz" :rules="htnr.sfygdj.ycsjz=='是' ? formRules.NOEmpty : formRules.ok"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="甲方违约时限" suffix="日" v-model="htnr.jfwysx.ycsjz" :rules="formRules.intNullRules"
+										<bit-input required auto-grow label="甲方违约时限" suffix="日" v-model="htnr.jfwysx.ycsjz" :rules="formRules.intNullRules"
 										 placeholder="" hint="违约之日起几日内双倍返还定金给乙方"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input uppercase auto-grow label="违约金比例" v-model="htnr.wyjbl.ycsjz" suffix="/千" :rules="formRules.intNullRules"
+										<bit-input required uppercase auto-grow label="违约金比例" v-model="htnr.wyjbl.ycsjz" suffix="/千" :rules="formRules.intNullRules"
 										 hint="由违约一方向对方给付房地产价款千分之几的违约金"></bit-input>
 									</v-col>
 								</v-row>
