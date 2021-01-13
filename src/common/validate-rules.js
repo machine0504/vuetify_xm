@@ -364,8 +364,8 @@ export const dateIsAfter = (compareDateStr, compareDateFormat = 'YYYY-MM-DD',vFo
 
 //只能输入正整数可为空
 export const intNullRules = [
-    v => /^[+]{0,1}(\d+)$/.test(v) || '只能输入正整数',
-    v => v <= 2147483647 || '必须小于 2 147 483 647'
+    v => !v || /^[+]{0,1}(\d+)$/.test(v) || '只能输入正整数',
+    v => v <= 2147483647 || '必须小于 2 147 483 647',
 ]
 
 
