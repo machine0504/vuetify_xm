@@ -26,8 +26,35 @@ let htnr_lygclf= {
         zyjjfs:{ycsjmc:'争议解决方式',ycsjz:'依法向人民法院起诉'},
         ydqtsx:{ycsjmc:'双方约定其他事项',ycsjz:''}
 }
+let htnr_ycclf= {
+        dj:{ycsjmc:'定金',ycsjz:''},
+        fklx:{ycsjmc:'付款类型',ycsjz:''},
+        ycxfkrq:{ycsjmc:'一次性付款日期',ycsjz:''},
+        fqkzfsj1:{ycsjmc:'分期款支付时间1',ycsjz:''},
+        fqkzfje1:{ycsjmc:'分期款支付金额1',ycsjz:''},
+        fqkzfsj2:{ycsjmc:'分期款支付时间2',ycsjz:''},
+        fqkzfje2:{ycsjmc:'分期款支付金额2',ycsjz:''},
+        ydfkqtfs:{ycsjmc:'约定付款的其他方式',ycsjz:''},
+        sfcdfs:{ycsjmc:'税费承担方式',ycsjz:'其他方式缴纳'},
+        sfcdfsqtyd:{ycsjmc:'税费承担方式的其他约定',ycsjz:'买方承担'},
+        zyjjfs:{ycsjmc:'争议解决方式',ycsjz:'依法向人民法院起诉'},
+        ydqtsx:{ycsjmc:'双方约定其他事项',ycsjz:''},
+		zxdysx:{ycsjmc:'注销抵押时限',ycsjz:''},
+		zxdyqtsx:{ycsjmc:'注销抵押其他时限',ycsjz:''},
+		qtsm:{ycsjmc:'其他说明',ycsjz:''},
+		ycxfkgfk:{ycsjmc:'一次性付款付款金额',ycsjz:''},
+		zydjrq:{ycsjmc:'转移登记日期',ycsjz:''},
+		zsjfrq:{ycsjmc:'正式交付日期',ycsjz:''},
+		gmsxsx:{ycsjmc:'更名手续时限',ycsjz:''},
+		sfygdj:{ycsjmc:'是否预告登记',ycsjz:'否'},
+		ygdjrq:{ycsjmc:'预告登记日期',ycsjz:''},
+		jfwysx:{ycsjmc:'甲方违约时限',ycsjz:''},
+		wyjbl:{ycsjmc:'违约金比例',ycsjz:''},
+		ywdy:{ycsjmc:'有无抵押',ycsjz:''},
+}
 
 
 export {
-        htnr_lygclf
+        htnr_lygclf,
+		htnr_ycclf
 }
