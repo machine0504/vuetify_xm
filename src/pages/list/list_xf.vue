@@ -157,6 +157,11 @@ export default {
 	},
 	async mounted() {
 		this.isLoad = true;
+		if(this.$bit.deviceType=='Mobile'){
+			this.pageData.pageSize = Math.ceil(window.innerHeight/300)?Math.ceil(window.innerHeight/300+1):5;
+		}else{
+			this.pageData.pageSize = Math.ceil(window.innerHeight/50)?Math.ceil(window.innerHeight/50):20;
+		}	
 		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
@@ -198,10 +203,15 @@ export default {
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
-					//初始不加载
-					this.listLoad = false;
-					this.isLoad = false;
-					this.setHeightFn();
+					if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
+						await this.getListDataFn();
+						this.setHeightFn();
+					}else{
+						this.listLoad = false;
+						this.isLoad = false;
+						this.setHeightFn();
+						await this.$loading.hide();
+					}
 					await this.$loading.hide();
 				});
 			}else{
@@ -253,7 +263,11 @@ export default {
 		async getListDataFn(callback){
 			await this.$http.post('/spxf/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-				this.listLoad = false;
+				if(res.length>=this.pageData.pageSize){
+					this.listLoad = false;
+				}else{
+					this.listLoad = true;
+				}
 				this.isLoad = false;
 				await this.$loading.hide();
 				if (callback) {
@@ -442,7 +456,7 @@ export default {
 	display: flex;
 	justify-content: flex-end;
 	align-items: center;
-	padding-right: 20px;
+	padding-right: 16px;
 }
 @media screen and (min-width: 960px) {
 	.search-div {
