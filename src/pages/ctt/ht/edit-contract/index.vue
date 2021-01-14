@@ -97,6 +97,7 @@
         </v-btn>
         <!--pdf预览-->
         <v-btn @click="pdfBtnClick"
+               v-show="isPdfable"
                fixed
                fab
                top
@@ -200,6 +201,7 @@ export default {
             INPUT_TYPE_USE_YW_INFO,
             //控制合同是否可编辑，是否是可签名，是否使用业务数据替换
             isEditable: true,
+            isPdfable:true,
             isReplaceByApplyInfo: true,
             //模版ID
             templateId: '',
@@ -1192,27 +1194,36 @@ export default {
         let outtime=0;
 		//以组件形式调用
 		if(this.isComponent){
-					let urlObj = this.$bit.transformUrlToObj(this.urlStr)
-					this.htlx = urlObj.wdbm;
-					this.ywbh = urlObj.ywbh;
-					this.templateId = urlObj.wdbm;
-					this.wdlb = urlObj.wdlb;
-					if (urlObj.canbasedata === 'false') {
-					    this.isReplaceByApplyInfo = false
-					    this.isEditable = false
-					} else if (urlObj.canedit === 'true') {
-					    this.isEditable = true
-					} else if (urlObj.canedit === 'false') {
-					    this.isEditable = false
-					    if (urlObj.canbasedata === 'false') {
-					        this.isReplaceByApplyInfo = false
-					    }
-					}
-					if(this.wdlb.indexOf("HTMB-MMHT-XFQF")!=-1){
-                        this.isshowload=true
-                        this.jcqf = urlObj.jcqf;
-                    }
-				}else{
+            let urlObj = this.$bit.transformUrlToObj(this.urlStr)
+            this.htlx = urlObj.wdbm;
+            this.ywbh = urlObj.ywbh;
+            this.templateId = urlObj.wdbm;
+            this.wdlb = urlObj.wdlb;
+            if (urlObj.canbasedata === 'false') {
+                this.isReplaceByApplyInfo = false
+                this.isEditable = false
+            } else if (urlObj.canedit === 'true') {
+                this.isEditable = true
+            } else if (urlObj.canedit === 'false') {
+                this.isEditable = false
+                if (urlObj.canbasedata === 'false') {
+                    this.isReplaceByApplyInfo = false
+                }
+            }
+            if(this.wdlb.indexOf("HTMB-MMHT-XFQF")!=-1){
+                this.isshowload=true
+                this.jcqf = urlObj.jcqf
+            }
+
+            if (urlObj.canyl === 'false') {
+                this.isPdfable=false
+            }
+
+            if(this.isEditable){
+                this.isPdfable=false
+            }
+
+        }else{
 					//路由获取参数信息
 					this.htlx = this.$route.query.wdbm
 					this.ywbh = this.$route.query.ywbh

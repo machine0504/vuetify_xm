@@ -4,6 +4,34 @@
 			<template>
 				<div class="modules-div">
 					<div class="bit-title">
+						<bit-title title="不动产情况"></bit-title>
+					</div>
+					<div class="modules-content">
+						<v-card outlined>
+							<v-card-text class="pa-1 pb-3 pt-1">
+								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input label="有无抵押" v-model="htnr.ywdy.ycsjz" disabled></bit-input>
+									</v-col>
+									<v-col v-show="htnr.ywdy.ycsjz=='有'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-select required label="注销抵押时限" v-model="htnr.zxdysx.ycsjz" :items="zxdysx" @change="zxdysxChange"></bit-select>
+									</v-col>
+									<v-col v-show="htnr.zxdysx.ycsjz=='其他'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="其他" v-model="htnr.zxdyqtsx.ycsjz" :disabled="htnr.zxdysx.ycsjz !== '其他'"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="其他说明" v-model="htnr.qtsm.ycsjz"></bit-input>
+									</v-col>
+								</v-row>
+							</v-card-text>
+						</v-card>
+					</div>
+				</div>
+				
+				
+				
+				<div class="modules-div">
+					<div class="bit-title">
 						<bit-title title="付款情况"></bit-title>
 					</div>
 					<div class="modules-content">
@@ -59,18 +87,6 @@
 							<v-card-text class="pa-2 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input label="有无抵押" v-model="htnr.ywdy.ycsjz" disabled></bit-input>
-									</v-col>
-									<v-col v-show="htnr.ywdy.ycsjz=='有'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select required label="注销抵押时限" v-model="htnr.zxdysx.ycsjz" :items="zxdysx" @change="zxdysxChange"></bit-select>
-									</v-col>
-									<v-col v-show="htnr.zxdysx.ycsjz=='其他'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="其他" v-model="htnr.zxdyqtsx.ycsjz" :disabled="htnr.zxdysx.ycsjz !== '其他'"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="其他说明" v-model="htnr.qtsm.ycsjz"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date required auto-grow date :today="false" label="交付日期" v-model="htnr.zsjfrq.ycsjz" :rules="formRules.NOEmpty"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -78,7 +94,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="更名手续时限" suffix="日" v-model="htnr.gmsxsx.ycsjz" :rules="formRules.intNullRules"
-										 hint="几日内开始办理"></bit-input>
+										 hint="交付之日起几日内开始办理"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select required label="是否办理预告登记" v-model="htnr.sfygdj.ycsjz" :items="sfygdj" @change="sfygdjChange"></bit-select>

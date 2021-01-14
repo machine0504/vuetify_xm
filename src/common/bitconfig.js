@@ -14,7 +14,7 @@ const SZC_LIST = ['体验区','铜陵'];
 const SZC_LIST_NO = [];
 //户籍
 const HJ_LIST = [];
-const HJ_LIST_No = [];
+const HJ_LIST_NO = [];
 
 //================//
 //===== 方法 =====//
@@ -57,7 +57,7 @@ const showSZC = ()=>{
 }
 //户籍
 const showHJ = ()=>{
-	if(containVersionTypeFn(HJ_LIST,HJ_LIST_No)){
+	if(containVersionTypeFn(HJ_LIST,HJ_LIST_NO)){
 		return true;
 	}else{
 		return false;

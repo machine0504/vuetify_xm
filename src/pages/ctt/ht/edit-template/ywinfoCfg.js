@@ -2,6 +2,11 @@ import {
     oldqfhtzdItems_tl
 } from '@/pages/ctt/ht/edit-template/ywinfoCfg-oldqfhtzd_tl'
 
+import {
+    htcolItems_ycclf
+} from '@/pages/ctt/ht/edit-template/ywinfoCfg-clfhtzd_yc'
+
+
 let jdrItems = [
     {name: '全称', id: 'jdr#jdrqch'},
     {name: '证件名称', id: 'jdr#zjlb'},
@@ -490,6 +495,14 @@ let htcol_lygclf = [
     },
 ]
 
+let htcol_ycclf = [
+    {
+        name: '合同字段',
+        id: 'htcol',
+        children: htcolItems_ycclf,
+    },
+]
+
 let oldqfhtzd_tl = [
     {
         name: '老期房合同字段',
@@ -504,6 +517,10 @@ export const applyItems = (keyword) => {
             if(keyword.indexOf('存量房') !== -1 && window.baseConfig.versionType.indexOf('连云港') !== -1
                 && syq[syq.length-1].name!="合同字段"){
                 syq.push(...htcol_lygclf,)
+            }
+            if(keyword.indexOf('存量房') !== -1 && window.baseConfig.versionType.indexOf('盐城') !== -1
+                && syq[syq.length-1].name!="合同字段"){
+                syq.push(...htcol_ycclf,)
             }
             if(keyword.indexOf('商品现房买卖合同(已期房备案)') !== -1 && window.baseConfig.versionType.indexOf('铜陵') !== -1
                 && syq[syq.length-1].name!="老期房合同字段"){
@@ -686,55 +703,104 @@ let translateBaseData = (data) => {
     //合同字段信息
     let htcolResult = data.htcol || []
     htcolResult = htcolResult[0] || {}
-    if(htcolResult.fklx=="一次性付款"){
-        htcolResult.fklx="1"
-    }else if(htcolResult.fklx=="分期付款"){
-        htcolResult.fklx="2"
-    }else if(htcolResult.fklx=="贷款方式付款"){
-        htcolResult.fklx="3"
-        htcolResult.dkdj=htcolResult.dj
-    }else if(htcolResult.fklx=="免资金托管一次性付款"){
-        htcolResult.fklx="4"
-    }else if(htcolResult.fklx=="其他方式"){
-        htcolResult.fklx="5"
+
+    if(window.baseConfig.versionType.indexOf('连云港') !== -1){
+        if(htcolResult.fklx=="一次性付款"){
+            htcolResult.fklx="1"
+        }else if(htcolResult.fklx=="分期付款"){
+            htcolResult.fklx="2"
+        }else if(htcolResult.fklx=="贷款方式付款"){
+            htcolResult.fklx="3"
+            htcolResult.dkdj=htcolResult.dj
+        }else if(htcolResult.fklx=="免资金托管一次性付款"){
+            htcolResult.fklx="4"
+        }else if(htcolResult.fklx=="其他方式"){
+            htcolResult.fklx="5"
+        }
+        if(htcolResult.sfcdfs=="双方分别缴纳"){
+            htcolResult.sfcdfs="1"
+        }else if(htcolResult.sfcdfs=="其他方式缴纳"){
+            htcolResult.sfcdfs="2"
+        }
+        if(htcolResult.zyjjfs=="连云港仲裁委员会仲裁"){
+            htcolResult.zyjjfs="1"
+        }else if(htcolResult.zyjjfs=="依法向人民法院起诉"){
+            htcolResult.zyjjfs="2"
+        }
+        if(htcolResult.dj!=""){
+            htcolResult.djdx=digitUppercase(htcolResult.dj)
+        }
+        if(htcolResult.rcqje!=""){
+            htcolResult.rcqjedx=digitUppercase(htcolResult.rcqje)
+        }
+        if(htcolResult.fqkzfje1!=""){
+            htcolResult.fqkzfje1dx=digitUppercase(htcolResult.fqkzfje1)
+        }
+        if(htcolResult.fqkzfje2!=""){
+            htcolResult.fqkzfje2dx=digitUppercase(htcolResult.fqkzfje2)
+        }
+        if(htcolResult.fqkzfje3!=""){
+            htcolResult.fqkzfje3dx=digitUppercase(htcolResult.fqkzfje3)
+        }
+        if(htcolResult.dksfje!=""){
+            htcolResult.dksfjedx=digitUppercase(htcolResult.dksfje)
+        }
+        if(htcolResult.dkzje!=""){
+            htcolResult.dkzjedx=digitUppercase(htcolResult.dkzje)
+        }
+        if(htcolResult.yhdkje!=""){
+            htcolResult.yhdkjedx=digitUppercase(htcolResult.yhdkje)
+        }
+        if(htcolResult.yhdkje!=""){
+            htcolResult.yhdkjedx=digitUppercase(htcolResult.yhdkje)
+        }
+    }else  if(window.baseConfig.versionType.indexOf('盐城') !== -1){
+        if(htcolResult.zxdysx!=="转移登记"){
+            htcolResult.zxdysx=htcolResult.zxdyqtsx
+        }
+        if(htcolResult.fklx=="一次性付款"){
+            htcolResult.fklx="1"
+        }else if(htcolResult.fklx=="分期付款"){
+            htcolResult.fklx="2"
+        }else if(htcolResult.fklx=="其他方式"){
+            htcolResult.fklx="3"
+        }
+        if(htcolResult.sfcdfs=="买方承担"){
+            htcolResult.sfcdfs="1"
+        }else if(htcolResult.sfcdfs=="卖方承担"){
+            htcolResult.sfcdfs="2"
+        }else if(htcolResult.sfcdfs=="其他方式"){
+            htcolResult.sfcdfs="3"
+        }
+        if(htcolResult.sfygdj=="否"){
+            htcolResult.sfygdj="1"
+        }else if(htcolResult.sfygdj=="是"){
+            htcolResult.sfygdj="2"
+        }
+        if(htcolResult.zyjjfs=="向仲裁委员会申请仲裁解决"){
+            htcolResult.zyjjfs="1"
+        }else if(htcolResult.zyjjfs=="向房屋所在地人民法院诉讼"){
+            htcolResult.zyjjfs="2"
+        }
+        if(htcolResult.dj!=""){
+            htcolResult.djdx=digitUppercase(htcolResult.dj)
+            if(ydqResult.cjjg!=""){
+                htcolResult.wk=ydqResult.cjjg-htcolResult.dj
+                htcolResult.wkdx=digitUppercase(htcolResult.wk)
+            }
+        }
+        if(htcolResult.ycxfkgfk!=""){
+            htcolResult.ycxfkgfkdx=digitUppercase(htcolResult.ycxfkgfk)
+        }
+        if(htcolResult.fqkzfje1!=""){
+            htcolResult.fqkzfje1dx=digitUppercase(htcolResult.fqkzfje1)
+        }
+        if(htcolResult.fqkzfje2!=""){
+            htcolResult.fqkzfje2dx=digitUppercase(htcolResult.fqkzfje2)
+        }
     }
-    if(htcolResult.sfcdfs=="双方分别缴纳"){
-        htcolResult.sfcdfs="1"
-    }else if(htcolResult.sfcdfs=="其他方式缴纳"){
-        htcolResult.sfcdfs="2"
-    }
-    if(htcolResult.zyjjfs=="连云港仲裁委员会仲裁"){
-        htcolResult.zyjjfs="1"
-    }else if(htcolResult.zyjjfs=="依法向人民法院起诉"){
-        htcolResult.zyjjfs="2"
-    }
-    if(htcolResult.dj!=""){
-        htcolResult.djdx=digitUppercase(htcolResult.dj)
-    }
-    if(htcolResult.rcqje!=""){
-        htcolResult.rcqjedx=digitUppercase(htcolResult.rcqje)
-    }
-    if(htcolResult.fqkzfje1!=""){
-        htcolResult.fqkzfje1dx=digitUppercase(htcolResult.fqkzfje1)
-    }
-    if(htcolResult.fqkzfje2!=""){
-        htcolResult.fqkzfje2dx=digitUppercase(htcolResult.fqkzfje2)
-    }
-    if(htcolResult.fqkzfje3!=""){
-        htcolResult.fqkzfje3dx=digitUppercase(htcolResult.fqkzfje3)
-    }
-    if(htcolResult.dksfje!=""){
-        htcolResult.dksfjedx=digitUppercase(htcolResult.dksfje)
-    }
-    if(htcolResult.dkzje!=""){
-        htcolResult.dkzjedx=digitUppercase(htcolResult.dkzje)
-    }
-    if(htcolResult.yhdkje!=""){
-        htcolResult.yhdkjedx=digitUppercase(htcolResult.yhdkje)
-    }
-    if(htcolResult.yhdkje!=""){
-        htcolResult.yhdkjedx=digitUppercase(htcolResult.yhdkje)
-    }
+    console.info('htcolResult',htcolResult)
+
 
     return {
         jdr: jdrResult,
