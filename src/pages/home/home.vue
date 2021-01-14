@@ -72,7 +72,7 @@
 						  align="center"
 						  justify="center"
 						  md="2"
-						  v-if="listshow&&grInfo.dwinfo&&grInfo.dwinfo.dwlb=='经纪企业'"
+						  v-if="listshow&&grInfo.dwinfo"
 						  @click="clfzjrFn"
 						>
 						  <v-img
@@ -1531,14 +1531,14 @@ export default {
 			this.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=15991`);
 			
 			// this.$bit.router.push('/validatecode_zjr_yd',{
-			// 	tokenInfo:'DqPFYpc_vuZEYBb0Jmcc3Zw7tQ6WMFIblM_td4ffvCJCG3gOkF-30mpeOfiPVh36',
+			// 	tokenInfo:'Y3SaITafDoY6CQ9HCn-PKtwZECtZmKMHW88CBzflq_OljrJWBwWofeVDaFIQKNAj',
 			// 	ywxh:'15991'
 			// })
 			
 			// this.$bit.router.push('/validatecode_zjr_jd',{
-			// 	tokenInfo:'DqPFYpc_vuZEYBb0Jmcc3Zw7tQ6WMFIblM_td4ffvCJCG3gOkF-30mpeOfiPVh36',
+			// 	tokenInfo:'Y3SaITafDoY6CQ9HCn-PKtwZECtZmKMHW88CBzflq_OljrJWBwWofeVDaFIQKNAj',
 			// 	ywxh:'15991',
-			// 	ywbh:'2021010400006'
+			// 	ywbh:'2021011200024'
 			// })
 			
 		}

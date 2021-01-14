@@ -177,6 +177,26 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	flex-wrap: nowrap;
 }
 
+/* bit-list-switch */
+.bit-list-switch.v-input{
+	height: 40px;
+	line-height: 40px;
+	margin-top: 0 !important;
+	padding-top: 0 !important;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+}
+.bit-list-switch .v-input__slot{
+	margin-bottom: 0;
+}
+.bit-list-switch .v-input__control{
+	margin-bottom: 0;
+}
+.bit-list-switch .v-messages{
+	display: none !important;
+}
+
 /* bit-input */
 .bit-input-com .v-input__append-outer{
 	margin-top: 9px;
