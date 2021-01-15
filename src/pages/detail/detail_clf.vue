@@ -518,6 +518,8 @@ export default {
 							// 已登发起
 							if(this.confirmData.yd_qlrsfty=='同意'){
 								if(this.confirmData.jd_qlrsfty=='同意'){
+									//更新合同
+									updateContractContent(this.ywbh);
 									if(isCA){
 										//目前串案 就只有买卖抵 买方分享二维码给银行
 										console.log('3')
@@ -789,6 +791,8 @@ export default {
 						if(this.confirmData.yd_qlrsfty=='同意'){
 							if(this.confirmData.jd_qlrsfty=='同意'){
 								console.log('14')
+								//更新合同
+								updateContractContent(this.ywbh);
 								this.btnType = {
 									tip: `请确认以上信息,如实无误!`,
 									btns:[
@@ -915,6 +919,8 @@ export default {
 						if(this.confirmData.yd_qlrsfty=='同意'){
 							if(this.confirmData.jd_qlrsfty=='同意'){
 								console.log('18')
+								//更新合同
+								updateContractContent(this.ywbh);
 								this.btnType = {
 									tip: `请确认以上信息,如实无误!`,
 									btns:[
