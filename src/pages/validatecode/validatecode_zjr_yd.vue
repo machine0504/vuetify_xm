@@ -213,7 +213,7 @@ export default {
 							for (var index = 0; index < this.selected.length; index++) {
 								let val = this.selected[index];
 								
-								let data = {ywxh: this.ywxh,...val,hdjdydm:val.hdjdydm?val.hdjdydm:'',grqch:this.grInfo.grqch,zjhm:this.grInfo.zjhm};
+								let data = {ywxh: this.ywxh,...val,hdjdydm:val.hdjdydm?val.hdjdydm:'',bdcqzh:'',grqch:this.grInfo.grqch,zjhm:this.grInfo.zjhm};
 								await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res => {
 										let indexModulesData = await this.$bit.modulesDataFn(res);
 										indexModulesData.ywxh = this.ywxh;

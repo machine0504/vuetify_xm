@@ -1,30 +1,39 @@
 <template>
 	<div class="page-list px-4 py-3" v-if="!isLoad">
 		<!-- 查询 -->
-		<!-- <template>
-			<div class="search-div">
-				<div class="r">
+		<template>
+			<div class="search-div" ref="searchDiv">
+				<!-- <div class="r">
 					<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
 					</v-btn>
-				</div>
+				</div> -->
 			</div>
-		</template> -->
+		</template>
+		<!-- 多选 -->
+		<template>
+			<div ref="selectDiv" class="select-div">
+				<!-- <v-switch class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)"></v-switch> -->
+			</div>
+		</template>
 		<!-- 查询结果 -->
 		<template>
-			<div class="result-div mt-1 mt-md-4 mt-lg-8">
+			<div ref="resultDiv" class="result-div mt-1 mt-md-4 mt-lg-8" v-pullLoading:[listLoad]="pullLoadingFn">
 				<v-data-table
 					class="bit-table"
 					:headers="headers"
 					:items="listData"
 					item-key="uuid"
 					:page="pageData.currPageNo"
-					:items-per-page="pageData.pageSize"
+					:items-per-page="this.listData.length"
 					mobile-breakpoint="960"
 					hide-default-footer
 					fixed-header
+					:show-select="showSelect"
+					:single-select="false"
+					v-model="selected"
 				>
 					<template v-slot:header.data-table-select></template>
 					<!-- 按钮 -->
@@ -60,9 +69,10 @@ export default {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad:true,
+			listLoad:true,
 			pageData:{
 				currPageNo: 1, //当前页
-				pageSize: 10000, //每页显示多少
+				pageSize: 20, //每页显示多少
 				pageTotal: 0, //总页数
 				total: 0 //总数
 			},
@@ -84,12 +94,32 @@ export default {
 	watch: {},
 	async mounted() {
 		this.isLoad = true;
+		if(this.$bit.deviceType=='Mobile'){
+			this.pageData.pageSize = Math.ceil(window.innerHeight/300)?Math.ceil(window.innerHeight/300+1):5;
+		}else{
+			this.pageData.pageSize = Math.ceil(window.innerHeight/50)?Math.ceil(window.innerHeight/50):20;
+		}	
 		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
 		next();
 	},
 	methods: {
+		//上拉加载
+		async pullLoadingFn(){
+			if(this.listLoad==false){
+				await this.$loading.show();
+				this.pageData.currPageNo++;
+				this.listLoad = true;
+				await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
+					this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+					await this.$loading.hide();
+					if(res.length>=this.pageData.pageSize){
+						this.listLoad = false;
+					}	
+				})
+			}
+		},
 		//初始化
 		async init(){
 			if (this.$route.query.ywxh) {
@@ -109,6 +139,7 @@ export default {
 					//this.isLoad = false;
 					//await this.$loading.hide();
 					await this.getListDataFn();
+					this.setHeightFn();
 				});
 			}else{
 				this.$confirm('业务序号不能为空!', [{ text: '知道了' }]);
@@ -139,6 +170,11 @@ export default {
 		async getListDataFn(callback){
 			await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
 				this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+				if(res.length>=this.pageData.pageSize){
+					this.listLoad = false;
+				}else{
+					this.listLoad = true;
+				}
 				this.isLoad = false;
 				await this.$loading.hide();
 				if (callback) {
@@ -154,12 +190,29 @@ export default {
 		//跳转楼盘表
 		goLpbFn(item){
 			this.$bit.router.push('/louPanBiao',{ywxh: this.ywxh, ...this.searchData,...item},true)
+		},
+		//设置高度
+		setHeightFn(){
+			let timer = setTimeout(()=>{
+				clearTimeout(timer);
+				this.$refs.resultDiv.style.height = `calc(100% - ${this.$refs.searchDiv.offsetHeight+this.$refs.selectDiv.offsetHeight+30}px)`;
+			},0)	
 		}
 	}
 };
 </script>
 
 <style lang="scss" scoped>
+.page-list{
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+.result-div{
+	width: 100%;
+	overflow: hidden;
+	overflow-y: scroll;
+}
 .create-btn-div {
 	position: fixed;
 	right: 60px;
@@ -186,7 +239,13 @@ export default {
 	margin-top: 1px;
 	font-size: 15px;
 }
-
+.select-div{
+	width: 100%;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	padding-right: 16px;
+}
 @media screen and (min-width: 960px) {
 	.search-div {
 		width: 100%;
