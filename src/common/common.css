@@ -105,6 +105,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	padding: 0 6px;
 	padding-top: 2px;
 	font-size: 14px;
+	text-align: right;
 }
 .bit-select-com.v-text-field .v-input__slot{
 	margin-bottom: 0;
@@ -175,6 +176,26 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 }
 .bit-radio.nowrap.v-input--radio-group--row .v-input--radio-group__input{
 	flex-wrap: nowrap;
+}
+
+/* bit-list-switch */
+.bit-list-switch.v-input{
+	height: 40px;
+	line-height: 40px;
+	margin-top: 0 !important;
+	padding-top: 0 !important;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+}
+.bit-list-switch .v-input__slot{
+	margin-bottom: 0;
+}
+.bit-list-switch .v-input__control{
+	margin-bottom: 0;
+}
+.bit-list-switch .v-messages{
+	display: none !important;
 }
 
 /* bit-input */

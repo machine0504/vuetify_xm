@@ -182,7 +182,9 @@
 			this.htnr = { ...this.htnr}
 		},
 		created() {
-			this.htnr.ywdy.ycsjz = this.paramData.houseArr[0].sfdy == "否" ? "无" : "有"
+			if(this.paramData){
+				this.htnr.ywdy.ycsjz = this.paramData.houseArr[0].sfdy == "否" ? "无" : "有"
+			}
 		},
 		methods: {
 			reset() {
@@ -192,14 +194,18 @@
 				return this.$refs.form_ycclf.validate();
 			},
 			fklxChange() {
-				if (this.htnr.fklx.ycsjz != "") {
-					this.htnr.ycxfkrq.ycsjz = ""
-					this.htnr.fqkzfsj1.ycsjz = ""
-					this.htnr.fqkzfje1.ycsjz = ""
-					this.htnr.fqkzfsj2.ycsjz = ""
-					this.htnr.fqkzfje2.ycsjz = ""
-					this.htnr.ydfkqtfs.ycsjz = ""
-					this.htnr.ycxfkgfk.ycsjz = ""
+				if ( this.htnr.fklx.ycsjz != "" ){
+					if ( this.htnr.fklx.ycsjz != "一次性付款" ) {
+						this.htnr.ycxfkrq.ycsjz = ""
+						this.htnr.ycxfkgfk.ycsjz = ""
+					}else if( this.htnr.fklx.ycsjz != "分期付款" ){
+						this.htnr.fqkzfsj1.ycsjz = ""
+						this.htnr.fqkzfje1.ycsjz = ""
+						this.htnr.fqkzfsj2.ycsjz = ""
+						this.htnr.fqkzfje2.ycsjz = ""
+					}else if( this.htnr.fklx.ycsjz != "其他方式" ){
+						this.htnr.ydfkqtfs.ycsjz = ""
+					}
 				}
 			},
 			sffsChange() {

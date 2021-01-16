@@ -6,6 +6,8 @@ import 'url-search-params-polyfill';//让IE兼容new URLSearchParams()
 import store from './store/index';
 import VueImageSwipe from 'vue-image-swipe';
 import 'vue-image-swipe/dist/vue-image-swipe.css';
+import '@/directives/index';
+
 //注册全局组件
 import plugins from './components/index'
 Vue.use(plugins);
