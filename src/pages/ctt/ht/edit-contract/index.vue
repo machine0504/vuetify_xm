@@ -268,7 +268,7 @@ export default {
                 inputId = event.target['id']
             }
 
-            console.log(htisEditableList)
+
             let editable=this.isEditable
             if(htisEditableList&&htisEditableList[inputId]!=null){
                 editable=htisEditableList[inputId]
@@ -279,16 +279,19 @@ export default {
             }
 
             let inputConfig = this.inputCfgInfo[inputId]
+
             if (!inputConfig) {
                 inputConfig = inputCfgInfoList[inputId]
                 if(inputConfig){
                     this.inputCfgInfo[inputId] = inputConfig
                 }
             }
+
             if (!inputConfig) {
                 inputConfig = this.getDefaultInputConfigObj(inputId)
                 this.inputCfgInfo[inputId] = inputConfig
             }
+
             if (this.isSignInput(inputConfig)) {
                 //去掉合同内的签名签名，只显示已有签名
                 // return
@@ -416,7 +419,7 @@ export default {
             if (event instanceof Event) {
                 checkboxId = event.target['id']
             }
-            console.log(htisEditableList)
+
             let editable=this.isEditable
             if(htisEditableList&&htisEditableList[checkboxId]!=null){
                 editable=htisEditableList[checkboxId]
@@ -456,7 +459,7 @@ export default {
             if (event instanceof Event) {
                 switchId = event.target['id']
             }
-            console.log(htisEditableList)
+
             let editable=this.isEditable
             if(htisEditableList&&htisEditableList[switchId]!=null){
                 editable=htisEditableList[switchId]
@@ -1128,6 +1131,16 @@ export default {
                 this.switchCfgInfo = ywInfo.switchCfgInfo || {}
                 this.getEditDom().innerHTML = ywInfo.htnr
                 this.wdlb = this.ywInfo.wdlb
+
+                for (let key in this.inputCfgInfo) {
+                    inputCfgInfoList[key]=this.inputCfgInfo[key]
+                }
+                for (let key in this.checkboxCfgInfo) {
+                    checkboxCfgInfoList[key]=this.checkboxCfgInfo[key]
+                }
+                for (let key in this.switchCfgInfo) {
+                    switchCfgInfoList[key]=this.switchCfgInfo[key]
+                }
 
 
                 let applyInfo = await queryContractBaseData(this.htlx, this.ywbh)
