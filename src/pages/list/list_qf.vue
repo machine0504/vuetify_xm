@@ -78,6 +78,7 @@ export default {
 			},
 			headers: [],
 			listData:[],
+			showSelect:false,
 			ywxh:'',
 			ywdy:{},
 			searchData:{
@@ -85,13 +86,17 @@ export default {
 				dqdwlb:'',
 				zjhm:''
 			},
-			
+			selected:[]
 		};
 	},
 	created() {
 		
 	},
-	watch: {},
+	watch: {
+		showSelect(val) {
+			this.headerFn(val);
+		}
+	},
 	async mounted() {
 		this.isLoad = true;
 		if(this.$bit.deviceType=='Mobile'){
