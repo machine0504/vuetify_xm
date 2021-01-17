@@ -591,11 +591,11 @@
 										
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢编号" :disabled="!canEdit" v-model="yszj.zbh" auto-grow clearable></bit-input></v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢坐落" :disabled="!canEdit"  v-model="yszj.zbh" :items="zxhItems"  item-text="zl" item-value="zxh"></bit-select></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" :disabled="!canEdit" :required="true" v-model="yszj.zh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
+										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" :disabled="!canEdit" :required="true" v-model="yszj.zh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col> -->
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="许可证号" :disabled="!canEdit" v-model="yszj.xkzh" auto-grow clearable></bit-input></v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="银行" :disabled="!canEdit" :required="true" v-model="yszj.yh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" :disabled="!canEdit" :required="true" v-model="yszj.jgyhzh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度(万元)" :disabled="!canEdit" :required="true" v-model="yszj.jged" auto-grow clearable :rules="validateRules.mjRulesCanNull"></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度" :disabled="!canEdit" :required="true" v-model="yszj.jged" auto-grow clearable :rules="validateRules.mjRulesCanNull"></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="变更情况" :disabled="!canEdit" v-model="yszj.bgqk" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" disabled style="display:none" v-model="yszj.xh" auto-grow clearable></bit-input></v-col>
 									</v-row>
@@ -1237,14 +1237,9 @@ export default {
 					yszjinfo=this.yszjData;
 					console.log("yushou资金",yszjinfo)
 					for(let i = 0; yszjinfo.length > i; i++){
-						if(yszjinfo[i].zh !=null || yszjinfo[i].yh!=null || yszjinfo[i].jgyhzh!=null || yszjinfo[i].jged!=null){
+						if(yszjinfo[i].yh!=null || yszjinfo[i].jgyhzh!=null || yszjinfo[i].jged!=null){
 							console.log("yushou资金ssss",yszjinfo[i].zh)
-							if(yszjinfo[i].zh==null){
-								this.Step = 12;
-								await this.$message.error('请填写幢号。008ZYX');
-								await this.$loading.hide();
-								return false;
-							}else if(yszjinfo[i].yh==null){
+							if(yszjinfo[i].yh==null){
 								this.Step = 12;
 								await this.$message.error('请填写银行。008ZYX');
 								await this.$loading.hide();
@@ -1507,14 +1502,9 @@ export default {
 					yszjinfo=this.yszjData;
 					console.log("yushou资金",yszjinfo)
 					for(let i = 0; yszjinfo.length > i; i++){
-						if(yszjinfo[i].zh !=null || yszjinfo[i].yh!=null || yszjinfo[i].jgyhzh!=null || yszjinfo[i].jged!=null){
+						if(yszjinfo[i].yh!=null || yszjinfo[i].jgyhzh!=null || yszjinfo[i].jged!=null){
 							console.log("yushou资金ssss",yszjinfo[i].zh)
-							if(yszjinfo[i].zh==null){
-								this.Step = 12;
-								await this.$message.error('请填写幢号。008ZYX');
-								await this.$loading.hide();
-								return false;
-							}else if(yszjinfo[i].yh==null){
+							if(yszjinfo[i].yh==null){
 								this.Step = 12;
 								await this.$message.error('请填写银行。008ZYX');
 								await this.$loading.hide();

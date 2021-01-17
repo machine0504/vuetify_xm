@@ -60,7 +60,7 @@ export default {
   },
   async mounted() {
     let canvas = this.$refs.canvasF;
-    canvas.height = 200;
+    canvas.height = 350;
     canvas.width = document.body.clientWidth;
     this.canvasTxt = canvas.getContext("2d");
     this.canvasTxt.strokeStyle = this.color;
