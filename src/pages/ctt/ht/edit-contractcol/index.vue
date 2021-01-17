@@ -78,6 +78,16 @@
 			validate() {
 				return this.$refs['childRules'].validate()
 			},
+			saveHtNolog() {
+				let data = {}
+				data.ywbh = this.ywbh
+				data.wdlb = this.wdlb
+				data.htnr = { ...this.htnr }
+				//发送请求
+				saveContractColData(data).then((res) => {
+					//保存成功后操作
+				})
+			},
 			saveHt() {
 				let data = {}
 				data.ywbh = this.ywbh
@@ -86,7 +96,7 @@
 				//发送请求
 				saveContractColData(data).then((res) => {
 					//保存成功后操作
-					this.$message.success(SAVE_SUCCESS_MSG)
+					this.$message.success(SAVE_SUCCESS_MSG+" 006ZX")
 				})
 			},
 			printHt() {
@@ -136,7 +146,7 @@
 						} else if (this.collb == "ycclf"){
 							this.htnr = htnr_ycclf
 						} else {
-							this.$message.error('collb参数错误')
+							this.$message.error('collb参数错误'+" 006ZX")
 						}
 
 						let data = {
@@ -163,13 +173,13 @@
 						this.htyllj = `/ctt/ht/editContract?wdlb=${this.wdlb}&ywbh=${this.ywbh}&canedit=false&canbasedata=${this.canbasedata}&canyl=false`;
 
 					} else {
-						this.$message.error('未获取到 collb的值')
+						this.$message.error('未获取到 collb的值'+" 006ZX")
 					}
 				} else {
-					this.$message.error('未获取到 wdlb的值')
+					this.$message.error('未获取到 wdlb的值'+" 006ZX")
 				}
 			} else {
-				this.$message.error('未获取到 ywbh的值')
+				this.$message.error('未获取到 ywbh的值'+" 006ZX")
 			}
 		}
 	}

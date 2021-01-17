@@ -180,22 +180,12 @@
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<template  v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
-											<bit-input
-												disabled 
-												auto-grow 
-												label="原权证号" 
-												v-model="ql.djywzmzshm"
-											></bit-input>
-										</template>
-										<template v-else>
-											<bit-input
-												disabled 
-												auto-grow 
-												label="原权证号" 
-												v-model="ql.jyywzmzshm"
-											></bit-input>
-										</template>
+										<bit-input
+											disabled 
+											auto-grow 
+											label="原权证号" 
+											v-model="ql.djywzmzshm"
+										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
@@ -252,22 +242,12 @@
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<template  v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
-											<bit-input
-												disabled 
-												auto-grow 
-												label="原权证号" 
-												v-model="ql.djywzmzshm"
-											></bit-input>
-										</template>
-										<template v-else>
-											<bit-input
-												disabled 
-												auto-grow 
-												label="原权证号" 
-												v-model="ql.jyywzmzshm"
-											></bit-input>
-										</template>
+										<bit-input
+											disabled 
+											auto-grow 
+											label="原权证号" 
+											v-model="ql.djywzmzshm"
+										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
