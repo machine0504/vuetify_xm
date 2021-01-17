@@ -45,11 +45,11 @@ let htnr_ycclf= {
 		ycxfkgfk:{ycsjmc:'一次性付款付款金额',ycsjz:''},
 		zydjrq:{ycsjmc:'转移登记日期',ycsjz:''},
 		zsjfrq:{ycsjmc:'正式交付日期',ycsjz:''},
-		gmsxsx:{ycsjmc:'更名手续时限',ycsjz:''},
+		gmsxsx:{ycsjmc:'更名手续时限',ycsjz:'10'},
 		sfygdj:{ycsjmc:'是否预告登记',ycsjz:'否'},
 		ygdjrq:{ycsjmc:'预告登记日期',ycsjz:''},
-		jfwysx:{ycsjmc:'甲方违约时限',ycsjz:''},
-		wyjbl:{ycsjmc:'违约金比例',ycsjz:''},
+		jfwysx:{ycsjmc:'甲方违约时限',ycsjz:'10'},
+		wyjbl:{ycsjmc:'违约金比例',ycsjz:'1'},
 		ywdy:{ycsjmc:'有无抵押',ycsjz:''},
 }
 
