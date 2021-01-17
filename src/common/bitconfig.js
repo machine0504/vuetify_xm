@@ -15,6 +15,10 @@ const SZC_LIST_NO = [];
 //户籍
 const HJ_LIST = [];
 const HJ_LIST_NO = [];
+//EMS
+const EMS_LIST = ['体验区','全部'];
+const EMS_LIST_NO = ['连云港','盐城'];
+
 
 //================//
 //===== 方法 =====//
@@ -63,7 +67,14 @@ const showHJ = ()=>{
 		return false;
 	}
 }
-
+//EMS
+const showEMS = ()=>{
+	if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)){
+		return true;
+	}else{
+		return false;
+	}
+}
 
 
 
@@ -72,5 +83,6 @@ const showHJ = ()=>{
 export default{
 	showZFTC,
 	showSZC,
-	showHJ
+	showHJ,
+	showEMS
 }
