@@ -645,6 +645,7 @@ export default {
 													color: '#FF9652',
 													fn: async () => {
 														if(this.formValidateFn()){
+															this.saveHtcol();//保存合同字段
 															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
 																await this.$bit.signature(this.ywbh).then(async res2=>{
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
@@ -685,6 +686,7 @@ export default {
 													color: '#FF9652',
 													fn: async () => {
 														if(this.formValidateFn()){
+															this.saveHtcol();//保存合同字段
 															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
 																await this.$bit.signature(this.ywbh).then(async res2=>{
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
@@ -1065,6 +1067,15 @@ export default {
 				},150)
 			}else{
 				this.hiddenLoadFn(false);
+			}
+		},
+		async saveHtcol(){
+			try {
+				if(this.$refs['tab_htwh_0']){
+					this.$refs['tab_htwh_0'][0].saveHtNolog()
+				}
+			}catch (err){
+
 			}
 		}
 	}
