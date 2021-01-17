@@ -178,6 +178,7 @@ import {ywInfoTranslate} from '@/pages/ctt/ht/edit-template/ywinfoCfg'
 import ShowInput from '@/pages/ctt/ht/edit-contract/components/ShowInput'
 import moment from 'moment'
 import {http_no_response} from '@/common/http'
+import {SAVE_SUCCESS_MSG} from "../../../../apis/ctt-ht";
 
 export default {
     name: "editContract",
@@ -657,7 +658,7 @@ export default {
                     let size  = (fileLength/ 1024).toFixed(2);
                     console.log('imgsize',size)
                     if(size>2048){
-                        this.$message.warning('图片不能超过2M')
+                        this.$message.warning('图片不能超过2M'+" 006ZX")
                         return
                     }
                     let idx = new Date().getTime();
@@ -1068,7 +1069,7 @@ export default {
                 publicData: newDwData
             })
             if (saveContactDataResp && saveHistoryRes && isMsg) {
-                this.$message.success('保存成功')
+                this.$message.success('保存成功'+" 006ZX")
             }
 
             //调用pdf生成
@@ -1159,7 +1160,7 @@ export default {
                 let resp = await queryWdkeyandvalueByWdbm(this.templateId)
                 console.log(resp)
                 if (!resp || !resp.wdbm || !resp.wdlb) {
-                    this.$message.error(`未找到${this.templateId}相对应的文档数据`)
+                    this.$message.error(`未找到${this.templateId}相对应的文档数据`+" 006ZX")
                     return
                 }
                 resp.keyvalue = resp.keyvalue || []
@@ -1262,7 +1263,7 @@ export default {
                     console.log(data)
 
                     if (!(data instanceof Array) || data.length === 0) {
-                        this.errorMsg = '没有可用的合同模版'
+                        this.errorMsg = '没有可用的合同模版'+" 006ZX"
                         this.isShowTemplateSelectDialog = true
                     } else {
                         this.htTemplateList = data
@@ -1283,14 +1284,14 @@ export default {
                         }
                     }
                 }).catch(() => {
-                    this.errorMsg = '没有可用的合同模版'
+                    this.errorMsg = '没有可用的合同模版'+" 006ZX"
                     this.isShowTemplateSelectDialog = true
                 })
 
             } else if (this.templateId && this.ywbh) {
                  this.contractInitOnMounted()
             } else {
-                this.$message.error('参数错误')
+                this.$message.error('参数错误'+" 006ZX")
             }
 
         }, outtime);

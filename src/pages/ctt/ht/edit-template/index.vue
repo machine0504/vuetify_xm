@@ -672,7 +672,7 @@ export default {
                 return
             }
             if (!this.tmpSelection) {
-                this.$message.warning('请点击插入位置出现光标后，再点击此按钮')
+                this.$message.warning('请点击插入位置出现光标后，再点击此按钮'+" 006ZX")
                 return
             }
 
@@ -699,7 +699,7 @@ export default {
                 return
             }
             if (!this.tmpSelection) {
-                this.$message.warning('请点击插入位置出现光标后，再点击此按钮')
+                this.$message.warning('请点击插入位置出现光标后，再点击此按钮'+" 006ZX")
                 return
             }
 
@@ -724,7 +724,7 @@ export default {
                 return
             }
             if (!this.tmpSelection) {
-                this.$message.warning('请点击插入位置出现光标后，再点击此按钮')
+                this.$message.warning('请点击插入位置出现光标后，再点击此按钮'+" 006ZX")
                 return
             }
             this.insertTableDialogModel = true
@@ -804,7 +804,7 @@ export default {
                 return
             }
             if (!this.tmpSelection) {
-                this.$message.warning('请点击插入位置出现光标后，再点击此按钮')
+                this.$message.warning('请点击插入位置出现光标后，再点击此按钮'+" 006ZX")
                 return
             }
             // console.log('selectionNode', window.getSelection(), window.getSelection().baseNode)
@@ -876,7 +876,7 @@ export default {
                 return
             }
             if (!this.tmpSelection) {
-                this.$message.warning('请点击插入位置出现光标后，再点击此按钮')
+                this.$message.warning('请点击插入位置出现光标后，再点击此按钮'+" 006ZX")
                 return
             }
 
@@ -904,7 +904,7 @@ export default {
                 return
             }
             if (!this.tmpSelection) {
-                this.$message.warning('请点击插入位置出现光标后，再点击此按钮')
+                this.$message.warning('请点击插入位置出现光标后，再点击此按钮'+" 006ZX")
                 return
             }
 
@@ -963,7 +963,7 @@ export default {
                     let size  = (fileLength/ 1024/1024).toFixed(2);
                     console.log('imgsize',size)
                     if(size>2){
-                        this.$message.warning('图片不能超过2M')
+                        this.$message.warning('图片不能超过2M'+" 006ZX")
                         return
                     }
                     let idx = new Date().getTime();
@@ -1129,7 +1129,7 @@ export default {
             //校验配置的参数
             if (this.tmpInputConfig.inputType === INPUT_TYPE_USE_YW_INFO) {
                 if (!this.tmpInputConfig.valueKey.finished) {
-                    this.$message.error('请选择数据源')
+                    this.$message.error('请选择数据源'+" 006ZX")
                     return
                 }
             }
@@ -1289,7 +1289,7 @@ export default {
 					resp = await updateWd(wdObj)
 				}
                 if (resp) {
-                    this.$message.success('保存成功')
+                    this.$message.success('保存成功'+" 006ZX")
                 }
             }
         },
@@ -1496,7 +1496,7 @@ export default {
             }
 
         } else {
-            this.$message.error('未获取到文档编码')
+            this.$message.error('未获取到文档编码'+" 006ZX")
         }
 
     },
