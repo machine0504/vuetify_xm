@@ -1237,6 +1237,11 @@ export default {
                 this.isPdfable=false
             }
 
+            if(this.wdlb.indexOf("BBSC-XWBL-QBMM-YD")!=-1||
+                this.wdlb.indexOf("BBSC-XWBL-QBDY-JD")!=-1){
+                outtime=1500;
+            }
+
         }else{
 					//路由获取参数信息
 					this.htlx = this.$route.query.wdbm
@@ -1254,7 +1259,8 @@ export default {
 					        this.isReplaceByApplyInfo = false
 					    }
 					}
-		}
+
+        }
 
         setTimeout(() => {
            if (!this.templateId && this.ywbh && this.wdlb) {
