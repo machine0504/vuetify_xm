@@ -108,7 +108,7 @@
 										 placeholder="" hint="违约之日起几日内双倍返还定金给乙方"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required uppercase auto-grow label="违约金比例" v-model="htnr.wyjbl.ycsjz" suffix="/千" :rules="formRules.intRules"
+										<bit-input required uppercase auto-grow label="违约金比例" v-model="htnr.wyjbl.ycsjz" suffix="/千" :rules="formRules.NOEmpty"
 										 hint="由违约一方向对方给付房地产价款千分之几的违约金"></bit-input>
 									</v-col>
 								</v-row>

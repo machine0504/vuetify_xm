@@ -49,7 +49,7 @@ let htnr_ycclf= {
 		sfygdj:{ycsjmc:'是否预告登记',ycsjz:'否'},
 		ygdjrq:{ycsjmc:'预告登记日期',ycsjz:''},
 		jfwysx:{ycsjmc:'甲方违约时限',ycsjz:'10'},
-		wyjbl:{ycsjmc:'违约金比例',ycsjz:'1'},
+		wyjbl:{ycsjmc:'违约金比例',ycsjz:'一'},
 		ywdy:{ycsjmc:'有无抵押',ycsjz:''},
 }
 
