@@ -83,7 +83,7 @@
               ></v-img>
               <span class="icon-text">交款</span>
             </v-col>
-						<v-col
+						<!-- <v-col
 						  :cols="cols"
 						  align="center"
 						  justify="center"
@@ -98,7 +98,7 @@
 						    lazy-src="../../assets/loading.gif"
 						  ></v-img>
 						  <span class="icon-text">存量房买卖(中介)</span>
-						</v-col>
+						</v-col> -->
             <v-col
               :cols="cols"
               align="center"
