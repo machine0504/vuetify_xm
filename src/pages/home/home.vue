@@ -34,6 +34,22 @@
               ></v-img>
               <span class="icon-text">办件查询</span>
             </v-col>
+			<v-col
+			  :cols="cols"
+			  align="center"
+			  justify="center"
+			  md="2"
+			  v-if="listshow"
+			  @click="myyslist"
+			>
+			  <v-img
+			    width="40"
+			    height="40"
+			    src="../../assets/worklist.svg"
+			    lazy-src="../../assets/loading.gif"
+			  ></v-img>
+			  <span class="icon-text">预售许可反馈</span>
+			</v-col>
             <!-- 住建房管的交易类查询图标 -->
             <v-col
               :cols="cols"
@@ -67,12 +83,12 @@
               ></v-img>
               <span class="icon-text">交款</span>
             </v-col>
-						<v-col
+						<!-- <v-col
 						  :cols="cols"
 						  align="center"
 						  justify="center"
 						  md="2"
-						  v-if="listshow&&grInfo.dwinfo"
+						  v-if="listshow&&grInfo.dwinfo&&grInfo.dwinfo.dwlb=='经纪企业'"
 						  @click="clfzjrFn"
 						>
 						  <v-img
@@ -82,7 +98,7 @@
 						    lazy-src="../../assets/loading.gif"
 						  ></v-img>
 						  <span class="icon-text">存量房买卖(中介)</span>
-						</v-col>
+						</v-col> -->
             <v-col
               :cols="cols"
               align="center"
@@ -1429,7 +1445,15 @@ export default {
       }
       
     },
-
+	myyslist() {
+		if(window.baseConfig.versionType.indexOf('盐城')!=-1&&JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
+			this.$router.push("list_yslsjl");
+		}else if(JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
+			this.$router.push("list_tlxx");
+		}else{
+			this.$router.push("list_yslsjl");
+		}
+	},
     //交易类业务查询
     transactionQuerylist() {
       this.$router.push("/ctt/yw/pubyw/queryList");
@@ -1528,12 +1552,12 @@ export default {
 				config3: `请分享二维码给卖方授权`
 			}
 			
-			//this.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=15991`);
+			this.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=15991`);
 			
-			this.$bit.router.push('/validatecode_zjr_yd',{
-				tokenInfo:'V1rNfWNkBwaXodVwLgGiQJvy7FezW7sSlTLYfx2q6FTrxCQCV8ehod_3Fnx1jeIF',
-				ywxh:'15991'
-			})
+			// this.$bit.router.push('/validatecode_zjr_yd',{
+			// 	tokenInfo:'V1rNfWNkBwaXodVwLgGiQJvy7FezW7sSlTLYfx2q6FTrxCQCV8ehod_3Fnx1jeIF',
+			// 	ywxh:'15991'
+			// })
 			
 			// this.$bit.router.push('/validatecode_zjr_jd',{
 			// 	tokenInfo:'V1rNfWNkBwaXodVwLgGiQJvy7FezW7sSlTLYfx2q6FTrxCQCV8ehod_3Fnx1jeIF',

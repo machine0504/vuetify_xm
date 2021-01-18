@@ -989,11 +989,13 @@ export default {
 							color: 'primary',
 							fn: async () => {
 								console.log('提交管理部门');
-								await this.signature(async () => {
-									await this.saveFn(async () => {
-										await this.submitFn();
+								await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+									await this.signature(async () => {
+										await this.saveFn(async () => {
+											await this.submitFn();
+										});
 									});
-								});
+								})	
 							}
 						}
 					]

@@ -625,15 +625,17 @@ export default {
 													color: '#FF9652',
 													fn: async () => {
 														if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-															await this.$loading.show();
-															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-																await this.$loading.hide();
-																await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																			await this.$bit.router.replace('/list_lsjl');
+															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+																await this.$loading.show();
+																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																	await this.$loading.hide();
+																	await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																				await this.$bit.router.replace('/list_lsjl');
+																			}
 																		}
-																	}
-																]);
-															})
+																	]);
+																})
+															})	
 														}
 													}
 												}
@@ -681,6 +683,7 @@ export default {
 													color: '#FF9652',
 													fn: async () => {
 														if(this.formValidateFn()){
+															this.saveHtcol();//保存合同字段
 															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
 																await this.$bit.signature(this.ywbh).then(async res2=>{
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
@@ -721,6 +724,7 @@ export default {
 													color: '#FF9652',
 													fn: async () => {
 														if(this.formValidateFn()){
+															this.saveHtcol();//保存合同字段
 															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
 																await this.$bit.signature(this.ywbh).then(async res2=>{
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
@@ -772,15 +776,17 @@ export default {
 											color: '#FF9652',
 											fn: async () => {
 												if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-													await this.$loading.show();
-													await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-														await this.$loading.hide();
-														await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																	await this.$bit.router.replace('/list_lsjl');
+													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+														await this.$loading.show();
+														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+															await this.$loading.hide();
+															await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																		await this.$bit.router.replace('/list_lsjl');
+																	}
 																}
-															}
-														]);
-													})
+															]);
+														})
+													})	
 												}
 											}
 										}
@@ -905,15 +911,17 @@ export default {
 											color: '#FF9652',
 											fn: async () => {
 												if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-													await this.$loading.show();
-													await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-														await this.$loading.hide();
-														await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																	await this.$bit.router.replace('/list_lsjl');
+													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+														await this.$loading.show();
+														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+															await this.$loading.hide();
+															await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																		await this.$bit.router.replace('/list_lsjl');
+																	}
 																}
-															}
-														]);
-													})
+															]);
+														})
+													})	
 												}
 											}
 										}
@@ -1097,6 +1105,15 @@ export default {
 				},150)
 			}else{
 				this.hiddenLoadFn(false);
+			}
+		},
+		async saveHtcol(){
+			try {
+				if(this.$refs['tab_htwh_0']){
+					this.$refs['tab_htwh_0'][0].saveHtNolog()
+				}
+			}catch (err){
+
 			}
 		}
 	}
