@@ -322,5 +322,12 @@ export default [ {
 		path: '/search',
 		name: 'search',
 		component: ( ) => import( '@/pages/search/search' )
+	}, {
+		path: '/list_yslsjl',
+		name: 'list_yslsjl',
+		component: ( ) => import( '@/pages/list/list_yslsjl' ),
+		meta: {
+			auth: true
+		}
 	}
 ]
