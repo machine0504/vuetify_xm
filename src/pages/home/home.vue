@@ -1528,12 +1528,12 @@ export default {
 				config3: `请分享二维码给卖方授权`
 			}
 			
-			//this.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=15991`);
+			this.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=15991`);
 			
-			this.$bit.router.push('/validatecode_zjr_yd',{
-				tokenInfo:'V1rNfWNkBwaXodVwLgGiQJvy7FezW7sSlTLYfx2q6FTrxCQCV8ehod_3Fnx1jeIF',
-				ywxh:'15991'
-			})
+			// this.$bit.router.push('/validatecode_zjr_yd',{
+			// 	tokenInfo:'V1rNfWNkBwaXodVwLgGiQJvy7FezW7sSlTLYfx2q6FTrxCQCV8ehod_3Fnx1jeIF',
+			// 	ywxh:'15991'
+			// })
 			
 			// this.$bit.router.push('/validatecode_zjr_jd',{
 			// 	tokenInfo:'V1rNfWNkBwaXodVwLgGiQJvy7FezW7sSlTLYfx2q6FTrxCQCV8ehod_3Fnx1jeIF',
