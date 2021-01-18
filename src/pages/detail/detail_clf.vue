@@ -720,7 +720,7 @@ export default {
 										str: `分享二维码给${this.configName.jdStr}`,
 										color: '#FF9652',
 										fn: async () => {
-											this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
+											this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
 										}
 									}
 								]
