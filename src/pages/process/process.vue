@@ -65,6 +65,7 @@
 										<!-- 已完成的业务 -->
 										<v-stepper-step complete step="">
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi&&!(ifLYG&&lc.hdmc=='申请')">(用时{{lc.yongShi}})</span></span>
+											<v-btn :disabled="lc.zt!='1'" v-if="lc.hdmc=='交款'" small outlined color="primary" @click="goToPay()">查明细</v-btn>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
 											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
