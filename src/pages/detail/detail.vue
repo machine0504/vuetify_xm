@@ -1184,7 +1184,9 @@ export default {
 											color: 'primary',
 											fn: async () => {
 												await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-													await this.submitFn();
+													await this.$bit.signature(this.ywbh).then(async res2=>{
+														await this.submitFn();
+													})
 												})	
 											}
 										}
@@ -1304,7 +1306,9 @@ export default {
 										color: 'primary',
 										fn: async () => {
 											await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-												await this.submitFn();
+												await this.$bit.signature(this.ywbh).then(async res2=>{
+													await this.submitFn();
+												})
 											})	
 											
 										}
