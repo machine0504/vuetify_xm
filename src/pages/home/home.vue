@@ -39,7 +39,7 @@
 			  align="center"
 			  justify="center"
 			  md="2"
-			  v-if="listshow"
+			  v-if="listshow && grInfo.dwinfo && grInfo.dwinfo.dwlb=='开发企业'"
 			  @click="myyslist"
 			>
 			  <v-img
