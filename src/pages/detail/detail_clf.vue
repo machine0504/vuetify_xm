@@ -646,6 +646,7 @@ export default {
 													str: `分享二维码给${this.configName.jdStr}`,
 													color: '#FF9652',
 													fn: async () => {
+														console.log('保存的额数据:',this.modulesData)
 														if(this.formValidateFn()){
 															this.saveHtcol();//保存合同字段
 															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
