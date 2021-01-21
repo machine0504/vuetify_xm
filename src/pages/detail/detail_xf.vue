@@ -486,6 +486,8 @@ export default {
 			//2020113 最新需求
 			//现房 购房人也可以发起 不需要开发企业确认 购房人提交
 			//现房买卖抵 购房人发起 不需要开发企业确认 由购房人分享给银行 银行修改 分享给购房人，银行提交
+			//20210121 需求：
+			//现房即使做过备案或预告 也是可以加人（将登）的
 			this.btnType = {};
 			let shareConfig1={
 				config1: '坐落:',
@@ -516,38 +518,38 @@ export default {
 				//所有权转移
 				if(this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					if(this.confirmData.isJD=='是'&&this.confirmData.isFQR=='是'){
-						//非开发企业 将登发起 不需要已登同意
-						if(this.modulesData.hd.sfygdj=='否'&&this.modulesData.hd.sfjyba=='否'){
-							if(isCA){
-								console.log('1')
-								this.btnType = {
-									tip: `请确认以上信息,如实无误!`,
-									btns:[
-										{
-											str: `分享二维码给共有人`,
-											color: '#FF9652',
-											fn: async () => {
-												if(this.confirmData.jd_qlrsfty=='同意'){
-													this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
-												}else{
-													if(this.formValidateFn()){
-														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-															await this.$bit.signature(this.ywbh).then(async res2=>{
-																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
-																		this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
-																	})
-																})
+						//非开发企业 将登发起 不需要已登同意 可添加将登
+						console.log('1')
+						this.btnType = {
+							tip: `请确认以上信息,如实无误!`,
+							btns:[
+								{
+									str: `分享二维码给共有人`,
+									color: '#FF9652',
+									fn: async () => {
+										if(this.confirmData.jd_brsfty=='同意'){
+											this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+										}else{
+											if(this.formValidateFn()){
+												await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+													await this.$bit.signature(this.ywbh).then(async res2=>{
+														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+															await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
+																this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
 															})
 														})
-													}
-												}
+													})
+												})
 											}
-										},
-										{
-											str: `分享二维码给抵押权人`,
-											color: '#FF9652',
-											fn: async () => {
+										}
+									}
+								},
+								{
+									str: isCA?`分享二维码给抵押权人`:`提交管理部门审核`,
+									color: '#FF9652',
+									fn: async () => {
+										if(this.confirmData.jd_qlrsfty=='同意'){
+											if(isCA){
 												if(this.formValidateFn()){
 													await this.$loading.show();
 													await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
@@ -563,41 +565,8 @@ export default {
 															}, '/validatecode_xf', `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`);
 														});
 													})
-												}	
-											}
-										}
-									]
-								}
-							}else{
-								console.log('1---1')
-								this.btnType = {
-									tip: `请确认以上信息,如实无误!`,
-									btns:[
-										{
-											str: `分享二维码给共有人`,
-											color: '#FF9652',
-											fn: async () => {
-												if(this.confirmData.jd_qlrsfty=='同意'){
-													this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
-												}else{
-													if(this.formValidateFn()){
-														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-															await this.$bit.signature(this.ywbh).then(async res2=>{
-																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
-																		this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
-																	})
-																})
-															})
-														})
-													}
 												}
-											}
-										},
-										{
-											str: `提交管理部门审核`,
-											color: '#FF9652',
-											fn: async () => {
+											}else{
 												if(this.formValidateFn()){
 													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
 														await this.$bit.signature(this.ywbh).then(async res2=>{
@@ -614,112 +583,33 @@ export default {
 													})	
 												}
 											}
-										}
-									]
-								}
-							}	
-						}else{
-							if(this.confirmData.jd_qlrsfty=='同意'){
-								if(isCA){
-									//目前串案 就只有买卖抵
-									console.log('2')
-									this.btnType = {
-										tip: `请确认以上信息,如实无误!`,
-										btns:[
-											{
-												str: `分享二维码给抵押权人`,
-												color: '#FF9652',
-												fn: async () => {
-													if(this.formValidateFn()){
-														await this.$loading.show();
-														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-															await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
-																console.log('下手信息:',res);
-																await this.$loading.hide();
-																this.$bit.shareCodeFn({
-																	config1: '坐落:',
-																	config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-																	config11: '业务编号:',
-																	config22: res.ywbh,
-																	config3: `请抵押权人使用APP应用扫描此二维码`
-																}, '/validatecode_xf', `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`);
-															});
-														})
-													}	
-												}
-											}
-										]
-									}
-								}else{
-									console.log('2--2')
-									this.btnType = {
-										tip: `请确认以上信息,如实无误!`,
-										btns:[
-											{
-												str: `提交管理部门审核`,
-												color: '#FF9652',
-												fn: async () => {
-													if(this.formValidateFn()){
-														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-															await this.$bit.signature(this.ywbh).then(async res2=>{
-																await this.$loading.show();
-																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-																	await this.$loading.hide();
-																	await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																				await this.$bit.router.replace('/list_lsjl');
-																			}
-																		}
-																	]);
+										}else{
+											if(this.confirmData.jd_brsfty=='同意'){
+												await this.$message.warning('请其他共有人确认后,再提交!')
+											}else{
+												if(this.confirmData.jdQlrLen==1){
+													if(isCA){
+														if(this.formValidateFn()){
+															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+																await this.$bit.signature(this.ywbh).then(async res2=>{
+																	await this.$loading.show();
+																	await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																		await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
+																			console.log('下手信息:',res);
+																			await this.$loading.hide();
+																			this.$bit.shareCodeFn({
+																				config1: '坐落:',
+																				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+																				config11: '业务编号:',
+																				config22: res.ywbh,
+																				config3: `请抵押权人使用APP应用扫描此二维码`
+																			}, '/validatecode_xf', `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`);
+																		});
+																	})
 																})
 															})
-														})	
-													}
-												}
-											}
-										]
-									}
-								}
-							}else{
-								if(this.confirmData.jdQlrLen==1){
-									if(isCA){
-										//目前串案 就只有买卖抵
-										console.log('2--3')
-										this.btnType = {
-											tip: `请确认以上信息,如实无误!`,
-											btns:[
-												{
-													str: `分享二维码给抵押权人`,
-													color: '#FF9652',
-													fn: async () => {
-														if(this.formValidateFn()){
-															await this.$loading.show();
-															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-																await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
-																	console.log('下手信息:',res);
-																	await this.$loading.hide();
-																	this.$bit.shareCodeFn({
-																		config1: '坐落:',
-																		config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-																		config11: '业务编号:',
-																		config22: res.ywbh,
-																		config3: `请抵押权人使用APP应用扫描此二维码`
-																	}, '/validatecode_xf', `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`);
-																});
-															})
-														}	
-													}
-												}
-											]
-										}
-									}else{
-										console.log('2--4')
-										this.btnType = {
-											tip: `请确认以上信息,如实无误!`,
-											btns:[
-												{
-													str: `提交管理部门审核`,
-													color: '#FF9652',
-													fn: async () => {
+														}
+													}else{
 														if(this.formValidateFn()){
 															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
 																await this.$bit.signature(this.ywbh).then(async res2=>{
@@ -736,41 +626,14 @@ export default {
 															})	
 														}
 													}
-												}
-											]
+												}else{
+													await this.$message.warning('请其他共有人确认后,再提交!')
+												}	
+											}
 										}
 									}
-								}else if(this.confirmData.jdQlrLen>1){
-									console.log('2--5')
-									this.btnType = {
-										tip: `请确认以上信息,如实无误!`,
-										btns:[
-											{
-												str: `分享二维码给共有人`,
-												color: '#FF9652',
-												fn: async () => {
-													if(this.confirmData.jd_brsfty=='同意'){
-														this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
-													}else{
-														if(this.formValidateFn()){
-															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-																await this.$bit.signature(this.ywbh).then(async res2=>{
-																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																		await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
-																			this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
-																		})
-																	})
-																})
-															})
-														}
-													}
-												}
-											},
-									
-										]
-									}
 								}
-							}
+							]
 						}	
 					}else if(this.confirmData.isYD=='是'){ 
 						if(this.confirmData.isFQR=='是'){
