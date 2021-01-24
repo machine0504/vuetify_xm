@@ -282,13 +282,15 @@ export default {
 		//签名
 		async signatureFn(gr){
 			if(gr.grqch&&gr.zjhm){
-				await this.$bit.signature(this.ywbh,gr).then(async res=>{
-					await this.$loading.hide();
-					await this.$confirm('签名成功!',[{text:'知道了'}])
-				}).catch(async err=>{
-					await this.$loading.hide();
-					await this.$confirm('签名失败,请重试!',[{text:'知道了'}])
-				})
+				await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+					await this.$bit.signature(this.ywbh,gr).then(async res2=>{
+						await this.$loading.hide();
+						await this.$confirm('签名成功!',[{text:'知道了'}])
+					}).catch(async err=>{
+						await this.$loading.hide();
+						await this.$confirm('签名失败,请重试!',[{text:'知道了'}])
+					})
+				})	
 			}else{
 				await this.$message.warning('请先完善信息!');
 			}	

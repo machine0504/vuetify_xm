@@ -460,7 +460,7 @@ const returnModulesConfigFn = async ( ywdy, ywxh, ywxl ) => {
 				resolve( returnConfig )
 			} else {
 				Vue.prototype.$loading.hide( );
-				Vue.prototype.$confirm( '_f:配置信息不存在111!', [ {
+				Vue.prototype.$confirm( '配置信息不存在!004WXT', [ {
 					text: '知道了'
 				} ] );
 			}
@@ -476,13 +476,13 @@ const returnModulesConfigFn = async ( ywdy, ywxh, ywxl ) => {
 				resolve( returnConfig )
 			} else {
 				Vue.prototype.$loading.hide( );
-				Vue.prototype.$confirm( '_f:配置信息不存在!', [ {
+				Vue.prototype.$confirm( '配置信息不存在!004WXT', [ {
 					text: '知道了'
 				} ] );
 			}
 		} else {
 			Vue.prototype.$loading.hide( );
-			Vue.prototype.$confirm( '_f:无相关配置信息!', [ {
+			Vue.prototype.$confirm( '无相关配置信息!004WXT', [ {
 				text: '知道了'
 			} ] );
 		}
@@ -1068,7 +1068,7 @@ const shareCodeFn = (config, path, param,isReplace)=>{
 		}	
 	}else{
 		Vue.prototype.$loading.hide();
-		Vue.prototype.$confirm('二维码参数错误!',[{text:'知道了'}])
+		Vue.prototype.$confirm('二维码参数错误!004WXT',[{text:'知道了'}])
 	}
 }
 
@@ -1198,11 +1198,12 @@ const bitKycFn = async (hddy)=>{
 				});
 			} else {
 				Vue.prototype.$loading.hide();
-				Vue.prototype.$confirm('请在手机上完成人脸识别!',[{text:'知道了',onPress:()=>{
+				Vue.prototype.$confirm('请在移动设备上完成人脸识别!004WXT',[{text:'知道了',onPress:()=>{
 					reject();
 				}}])
 			}
 		} else {
+			console.log('不人脸识别')
 			resolve()
 		}
 	})
