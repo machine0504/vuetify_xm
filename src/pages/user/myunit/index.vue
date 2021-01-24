@@ -68,7 +68,7 @@
           color="blue darken-1"
           dark
           @click="visitMember"
-          v-if="memberShow && hdzt === '已审核'&&dqidArr.length===1"
+          v-if="memberShow && hdzt === '已审核' && dqidArr.length === 1"
           >邀请成员</v-btn
         >
         <v-btn
@@ -130,6 +130,13 @@
             </v-expansion-panel-content>
           </v-expansion-panel>
         </v-expansion-panels>
+        <v-pagination
+          v-model="currPageNo"
+          :length="pageTotal"
+          @input="changePage"
+          class="my-4"
+          v-if="pageTotal>1"
+        ></v-pagination>
       </v-card-text>
       <v-card-actions
         style="display: flex; flex-wrap: wrap"
@@ -327,6 +334,9 @@ export default {
       yhdwfzr: "",
       //拥有角色
       dqidArr: [],
+      //单位成员分页展示
+      currPageNo: 1,
+      pageTotal: 1,
     };
   },
   async created() {
@@ -411,10 +421,11 @@ export default {
           this.sshy = res.dwinfo.sshy;
           this.dwxh = res.dwinfo.dwxh;
           this.$http
-            .post("/organization/management/getAllPerson", {})
+            .post("/organization/management/getAllPerson", { currPageNo: this.currPageNo })
             .then((res) => {
               console.log(res);
               this.memberData = res.rows;
+              this.pageTotal = res.pageTotal;
               let zjhm = this.grInfo.zjhm;
               this.memberData.forEach((v) => {
                 if (v.zjhm === zjhm) {
@@ -494,6 +505,47 @@ export default {
     });
   },
   methods: {
+    //切换页数
+    changePage() {
+      this.$http
+        .post("/organization/management/getAllPerson", {
+          currPageNo: this.currPageNo,
+        })
+        .then((res) => {
+          this.dqidArr=[]
+          this.memberData = res.rows;
+          let zjhm = this.grInfo.zjhm;
+          this.memberData.forEach((v) => {
+            if (v.zjhm === zjhm) {
+              this.dqidArr.push({
+                roleid: v.roleid,
+                grdwj: v.grdwj,
+                grxh: v.grxh,
+              });
+              this.grlb = v.grdwj;
+              if (v.roleid == 50) {
+                this.memberShow = true;
+                this.adminshow = false;
+                this.usershow = false;
+              } else if (v.roleid == 51 || v.roleid == 52) {
+                this.adminshow = true;
+                this.memberShow = false;
+                this.usershow = false;
+              } else {
+                this.adminshow = false;
+                this.memberShow = false;
+                this.usershow = true;
+              }
+            }
+            if (v.roleid == 51) {
+              this.fddbrzjhm = v.zjhm;
+            }
+            if (v.roleid == 52) {
+              this.yhdwfzr = v.zjhm;
+            }
+          });
+        });
+    },
     //查询意见
     selectYj(e, ywbh, hdwz) {
       //阻止冒泡
@@ -578,30 +630,30 @@ export default {
     },
     //选中成员
     sureMember(i, grxh, roleid, grdwj, grqch) {
-        this.grqch = grqch;
-        if (this.grlb === "法定代表人" || this.grlb === "单位负责人") {
-          if (
-            this.index !== i &&
-            grdwj !== "法定代表人" &&
-            grdwj !== "单位负责人"
-          ) {
-            this.disabled = false;
-            this.index = i;
-            this.grxh = grxh;
-          } else {
-            this.disabled = true;
-            this.index = "";
-          }
-        } else if (this.grlb === "单位管理员") {
-          if (this.index !== i && roleid == null) {
-            this.disabled = false;
-            this.index = i;
-            this.grxh = grxh;
-          } else {
-            this.disabled = true;
-            this.index = "";
-          }
+      this.grqch = grqch;
+      if (this.grlb === "法定代表人" || this.grlb === "单位负责人") {
+        if (
+          this.index !== i &&
+          grdwj !== "法定代表人" &&
+          grdwj !== "单位负责人"
+        ) {
+          this.disabled = false;
+          this.index = i;
+          this.grxh = grxh;
+        } else {
+          this.disabled = true;
+          this.index = "";
         }
+      } else if (this.grlb === "单位管理员") {
+        if (this.index !== i && roleid == null) {
+          this.disabled = false;
+          this.index = i;
+          this.grxh = grxh;
+        } else {
+          this.disabled = true;
+          this.index = "";
+        }
+      }
     },
     //权限管理
     authorRity() {
@@ -722,7 +774,7 @@ export default {
             {
               text: "知道了",
               onPress: async () => {
-                if (window.baseConfig.versionType == "体验区") {
+                if (window.baseConfig.versionType.indexOf("体验区") !== -1) {
                   await this.$router.replace("/login");
                 }
               },

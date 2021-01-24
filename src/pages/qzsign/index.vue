@@ -23,6 +23,15 @@
             :counter="13"
           ></v-text-field>
         </v-col>
+        <v-col>
+          <v-text-field
+            prepend-icon="mdi-account"
+            label="法人名称"
+            color="#9575cd"
+            v-model="szxm"
+            :rules="rules"
+          ></v-text-field>
+        </v-col>
       </v-row>
     </v-form>
     <v-btn
@@ -35,11 +44,18 @@
     >
     <div v-if="submitShow">
       <div style="margin: 20px 0">
-        <span style="font-size: 18px; color: orange">签章预览</span>
+        <span style="font-size: 18px; color: orange">公章预览</span>
         <v-divider></v-divider>
       </div>
       <v-row align="center" justify="center">
-        <v-img :src="src" style="max-width: 500px; max-height: 500px"></v-img>
+        <v-img :src="dwgz" style="max-width: 300px; max-height: 500px;margin-bottom:15px"></v-img>
+      </v-row>
+      <div style="margin: 20px 0">
+        <span style="font-size: 18px; color: orange">私章预览</span>
+        <v-divider></v-divider>
+      </div>
+      <v-row align="center" justify="center">
+        <v-img :src="dwsz" style="max-width: 300px; max-height: 500px;margin-bottom:15px"></v-img>
       </v-row>
       <v-btn
         color="primary"
@@ -159,9 +175,11 @@
 export default {
   data() {
     return {
-      src: "",
+      dwgz: "",
+      dwsz:"",
       dwmc: "",
       fwm: "",
+      szxm:"",
       valid: true,
       rules: [(v) => !!v || "不能为空"],
       rules1: [
@@ -185,11 +203,12 @@ export default {
     submit() {
       if (this.$refs.form.validate()) {
         this.$http
-          .get(`/seal/download?cont=${this.dwmc}&num=${this.fwm}&dwid=${this.dwid}`)
+          .get(`/seal/download?cont=${this.dwmc}&num=${this.fwm}&szxm=${this.szxm}&dwid=${this.dwid}`)
           .then((res) => {
             console.log(res)
             this.submitShow = true;
-            this.src = "data:image/jpeg;base64," + res.data;
+            this.dwgz = "data:image/jpeg;base64," + res.data.dwgz;
+            this.dwsz = "data:image/jpeg;base64," + res.data.dwsz;
           });
       }
     },
