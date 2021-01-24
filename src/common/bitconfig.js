@@ -14,7 +14,11 @@ const SZC_LIST = ['体验区','铜陵'];
 const SZC_LIST_NO = [];
 //户籍
 const HJ_LIST = [];
-const HJ_LIST_No = [];
+const HJ_LIST_NO = [];
+//EMS
+const EMS_LIST = ['体验区','全部'];
+const EMS_LIST_NO = ['连云港','盐城'];
+
 
 //================//
 //===== 方法 =====//
@@ -57,7 +61,15 @@ const showSZC = ()=>{
 }
 //户籍
 const showHJ = ()=>{
-	if(containVersionTypeFn(HJ_LIST,HJ_LIST_No)){
+	if(containVersionTypeFn(HJ_LIST,HJ_LIST_NO)){
+		return true;
+	}else{
+		return false;
+	}
+}
+//EMS
+const showEMS = ()=>{
+	if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)){
 		return true;
 	}else{
 		return false;
@@ -68,9 +80,9 @@ const showHJ = ()=>{
 
 
 
-
 export default{
 	showZFTC,
 	showSZC,
-	showHJ
+	showHJ,
+	showEMS
 }

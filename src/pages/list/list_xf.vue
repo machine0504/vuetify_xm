@@ -2,7 +2,7 @@
 	<div class="page-list px-4 py-3" v-if="!isLoad">
 		<!-- 查询 -->
 		<template>
-			<div class="search-div">
+			<div class="search-div" ref="searchDiv">
 				<div class="r">
 					<template v-if="versionType.indexOf('马鞍山')!=-1">
 						<bit-input class="search-input" v-model="searchData.jyywzmzsh" auto-grow label="网签合同编号" placeholder="请输入网签合同编号"></bit-input>
@@ -19,16 +19,22 @@
 				</div>
 			</div>
 		</template>
+		<!-- 多选 -->
+		<template>
+			<div ref="selectDiv" class="select-div">
+				<!-- <v-switch class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)"></v-switch> -->
+			</div>
+		</template>
 		<!-- 查询结果 -->
 		<template>
-			<div class="result-div mt-1 mt-md-4 mt-lg-8">
+			<div ref="resultDiv" class="result-div mt-1 mt-md-4 mt-lg-8" v-pullLoading:[listLoad]="pullLoadingFn">
 				<v-data-table
 					class="bit-table"
 					:headers="headers"
 					:items="listData"
 					item-key="uuid"
 					:page="pageData.currPageNo"
-					:items-per-page="pageData.pageSize"
+					:items-per-page="this.listData.length"
 					mobile-breakpoint="960"
 					hide-default-footer
 					fixed-header
@@ -36,12 +42,6 @@
 					:single-select="false"
 					v-model="selected"
 				>
-					<!-- 多选 目前盐城存量房才有-->
-					<template v-slot:top v-if="listData.length>1">
-						<div style="width: 100%;height: 40px;line-height: 40px;display: flex;justify-content: flex-end;align-items: center;margin-right: -4px;">
-							<v-switch v-model="showSelect" label="住宅+车库(车位)"></v-switch>
-						</div>
-					</template>
 					<template v-slot:header.data-table-select></template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
@@ -89,7 +89,7 @@
 					<template v-slot:item.sfcjdyyw="{ item }">
 						<!-- 业务办理 房 -->
 						<template>
-							<span style="display: flex;justify-content: center;align-items: center;" v-if="item.ghyt.indexOf('住宅') != -1">{{ sfcjdyywFn('是', item) }}</span>
+							<span style="display: flex;justify-content: center;align-items: center;" v-if="(item.ghyt+'').indexOf('住宅') != -1">{{ sfcjdyywFn('是', item) }}</span>
 							<span style="display: flex;justify-content: center;align-items: center;" v-else>
 								<v-radio-group class="bit-radio nowrap" v-model="item.sfcjdyyw" row>
 									<v-radio label="是" value="是"></v-radio>
@@ -124,9 +124,10 @@ export default {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad:true,
+			listLoad:true,
 			pageData:{
 				currPageNo: 1, //当前页
-				pageSize: 10000, //每页显示多少
+				pageSize: 20, //每页显示多少
 				pageTotal: 0, //总页数
 				total: 0 //总数
 			},
@@ -156,12 +157,32 @@ export default {
 	},
 	async mounted() {
 		this.isLoad = true;
+		if(this.$bit.deviceType=='Mobile'){
+			this.pageData.pageSize = Math.ceil(window.innerHeight/300)?Math.ceil(window.innerHeight/300+1):5;
+		}else{
+			this.pageData.pageSize = Math.ceil(window.innerHeight/50)?Math.ceil(window.innerHeight/50):20;
+		}	
 		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
 		next();
 	},
 	methods: {
+		//上拉加载
+		async pullLoadingFn(){
+			if(this.listLoad==false){
+				await this.$loading.show();
+				this.pageData.currPageNo++;
+				this.listLoad = true;
+				await this.$http.post('/spxf/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
+					this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+					await this.$loading.hide();
+					if(res.length>=this.pageData.pageSize){
+						this.listLoad = false;
+					}	
+				})
+			}
+		},
 		//初始化
 		async init(){
 			if (this.$route.query.ywxh) {
@@ -182,14 +203,16 @@ export default {
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
-					//个人不初始加载
-					//单位初始加载
 					if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
 						await this.getListDataFn();
+						this.setHeightFn();
 					}else{
+						this.listLoad = false;
 						this.isLoad = false;
+						this.setHeightFn();
 						await this.$loading.hide();
 					}
+					await this.$loading.hide();
 				});
 			}else{
 				this.$confirm('业务序号不能为空!', [{ text: '知道了' }]);
@@ -240,6 +263,11 @@ export default {
 		async getListDataFn(callback){
 			await this.$http.post('/spxf/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+				if(res.length>=this.pageData.pageSize){
+					this.listLoad = false;
+				}else{
+					this.listLoad = true;
+				}
 				this.isLoad = false;
 				await this.$loading.hide();
 				if (callback) {
@@ -314,10 +342,10 @@ export default {
 				let zzNo = 0;
 				let hasQT = false;
 				this.selected.forEach(val => {
-					if (val.ghyt.indexOf('住宅') != -1) {
+					if (val.ghyt&&val.ghyt.indexOf('住宅') != -1) {
 						iszz = true;
 						zzNo++;
-					} else if (val.ghyt.indexOf('车库') == -1 && val.ghyt.indexOf('车位') == -1) {
+					} else if ((val.ghyt&&val.ghyt.indexOf('车库') == -1 && val.ghyt.indexOf('车位') == -1)||!val.ghyt) {
 						hasQT = true;
 					}
 				});
@@ -374,12 +402,29 @@ export default {
 		sfcjdyywFn(sfcj, item) {
 			item.sfcjdyyw = sfcj;
 			return sfcj;
+		},
+		//设置高度
+		setHeightFn(){
+			let timer = setTimeout(()=>{
+				clearTimeout(timer);
+				this.$refs.resultDiv.style.height = `calc(100% - ${this.$refs.searchDiv.offsetHeight+this.$refs.selectDiv.offsetHeight+30}px)`;
+			},0)	
 		}
 	}
 };
 </script>
 
 <style lang="scss" scoped>
+.page-list{
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+.result-div{
+	width: 100%;
+	overflow: hidden;
+	overflow-y: scroll;
+}
 .create-btn-div {
 	position: fixed;
 	right: 60px;
@@ -405,6 +450,13 @@ export default {
 	cursor: pointer;
 	margin-top: 1px;
 	font-size: 15px;
+}
+.select-div{
+	width: 100%;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	padding-right: 16px;
 }
 @media screen and (min-width: 960px) {
 	.search-div {

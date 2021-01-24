@@ -97,6 +97,7 @@
         </v-btn>
         <!--pdf预览-->
         <v-btn @click="pdfBtnClick"
+               v-show="isPdfable"
                fixed
                fab
                top
@@ -177,6 +178,7 @@ import {ywInfoTranslate} from '@/pages/ctt/ht/edit-template/ywinfoCfg'
 import ShowInput from '@/pages/ctt/ht/edit-contract/components/ShowInput'
 import moment from 'moment'
 import {http_no_response} from '@/common/http'
+import {SAVE_SUCCESS_MSG} from "../../../../apis/ctt-ht";
 
 export default {
     name: "editContract",
@@ -200,6 +202,7 @@ export default {
             INPUT_TYPE_USE_YW_INFO,
             //控制合同是否可编辑，是否是可签名，是否使用业务数据替换
             isEditable: true,
+            isPdfable:true,
             isReplaceByApplyInfo: true,
             //模版ID
             templateId: '',
@@ -266,7 +269,7 @@ export default {
                 inputId = event.target['id']
             }
 
-            console.log(htisEditableList)
+
             let editable=this.isEditable
             if(htisEditableList&&htisEditableList[inputId]!=null){
                 editable=htisEditableList[inputId]
@@ -277,16 +280,19 @@ export default {
             }
 
             let inputConfig = this.inputCfgInfo[inputId]
+
             if (!inputConfig) {
                 inputConfig = inputCfgInfoList[inputId]
                 if(inputConfig){
                     this.inputCfgInfo[inputId] = inputConfig
                 }
             }
+
             if (!inputConfig) {
                 inputConfig = this.getDefaultInputConfigObj(inputId)
                 this.inputCfgInfo[inputId] = inputConfig
             }
+
             if (this.isSignInput(inputConfig)) {
                 //去掉合同内的签名签名，只显示已有签名
                 // return
@@ -414,7 +420,7 @@ export default {
             if (event instanceof Event) {
                 checkboxId = event.target['id']
             }
-            console.log(htisEditableList)
+
             let editable=this.isEditable
             if(htisEditableList&&htisEditableList[checkboxId]!=null){
                 editable=htisEditableList[checkboxId]
@@ -454,7 +460,7 @@ export default {
             if (event instanceof Event) {
                 switchId = event.target['id']
             }
-            console.log(htisEditableList)
+
             let editable=this.isEditable
             if(htisEditableList&&htisEditableList[switchId]!=null){
                 editable=htisEditableList[switchId]
@@ -652,7 +658,7 @@ export default {
                     let size  = (fileLength/ 1024).toFixed(2);
                     console.log('imgsize',size)
                     if(size>2048){
-                        this.$message.warning('图片不能超过2M')
+                        this.$message.warning('图片不能超过2M'+" 006ZX")
                         return
                     }
                     let idx = new Date().getTime();
@@ -1063,7 +1069,7 @@ export default {
                 publicData: newDwData
             })
             if (saveContactDataResp && saveHistoryRes && isMsg) {
-                this.$message.success('保存成功')
+                this.$message.success('保存成功'+" 006ZX")
             }
 
             //调用pdf生成
@@ -1127,6 +1133,16 @@ export default {
                 this.getEditDom().innerHTML = ywInfo.htnr
                 this.wdlb = this.ywInfo.wdlb
 
+                for (let key in this.inputCfgInfo) {
+                    inputCfgInfoList[key]=this.inputCfgInfo[key]
+                }
+                for (let key in this.checkboxCfgInfo) {
+                    checkboxCfgInfoList[key]=this.checkboxCfgInfo[key]
+                }
+                for (let key in this.switchCfgInfo) {
+                    switchCfgInfoList[key]=this.switchCfgInfo[key]
+                }
+
 
                 let applyInfo = await queryContractBaseData(this.htlx, this.ywbh)
                 console.log('baseData', applyInfo)
@@ -1144,7 +1160,7 @@ export default {
                 let resp = await queryWdkeyandvalueByWdbm(this.templateId)
                 console.log(resp)
                 if (!resp || !resp.wdbm || !resp.wdlb) {
-                    this.$message.error(`未找到${this.templateId}相对应的文档数据`)
+                    this.$message.error(`未找到${this.templateId}相对应的文档数据`+" 006ZX")
                     return
                 }
                 resp.keyvalue = resp.keyvalue || []
@@ -1192,27 +1208,46 @@ export default {
         let outtime=0;
 		//以组件形式调用
 		if(this.isComponent){
-					let urlObj = this.$bit.transformUrlToObj(this.urlStr)
-					this.htlx = urlObj.wdbm;
-					this.ywbh = urlObj.ywbh;
-					this.templateId = urlObj.wdbm;
-					this.wdlb = urlObj.wdlb;
-					if (urlObj.canbasedata === 'false') {
-					    this.isReplaceByApplyInfo = false
-					    this.isEditable = false
-					} else if (urlObj.canedit === 'true') {
-					    this.isEditable = true
-					} else if (urlObj.canedit === 'false') {
-					    this.isEditable = false
-					    if (urlObj.canbasedata === 'false') {
-					        this.isReplaceByApplyInfo = false
-					    }
-					}
-					if(this.wdlb.indexOf("HTMB-MMHT-XFQF")!=-1){
-                        this.isshowload=true
-                        this.jcqf = urlObj.jcqf;
-                    }
-				}else{
+            let urlObj = this.$bit.transformUrlToObj(this.urlStr)
+            this.htlx = urlObj.wdbm;
+            this.ywbh = urlObj.ywbh;
+            this.templateId = urlObj.wdbm;
+            this.wdlb = urlObj.wdlb;
+            if (urlObj.canbasedata === 'false') {
+                this.isReplaceByApplyInfo = false
+                this.isEditable = false
+            } else if (urlObj.canedit === 'true') {
+                this.isEditable = true
+            } else if (urlObj.canedit === 'false') {
+                this.isEditable = false
+                if (urlObj.canbasedata === 'false') {
+                    this.isReplaceByApplyInfo = false
+                }
+            }
+            if(this.wdlb.indexOf("HTMB-MMHT-XFQF")!=-1){
+                this.isshowload=true
+                this.jcqf = urlObj.jcqf
+            }
+
+            if (urlObj.canyl === 'false') {
+                this.isPdfable=false
+            }
+
+            if(this.isEditable){
+                this.isPdfable=false
+            }
+
+            if(this.wdlb.indexOf("BBSC-XWBL-QBMM-JD")!=-1||
+                this.wdlb.indexOf("BBSC-XWBL-QBDY-JD")!=-1){
+                outtime=1500;
+            }
+
+            if(this.wdlb.indexOf("BBSC-XWBL-QBMM-YD")!=-1||
+                this.wdlb.indexOf("BBSC-XWBL-QBDY-YD")!=-1){
+                outtime=3000;
+            }
+
+        }else{
 					//路由获取参数信息
 					this.htlx = this.$route.query.wdbm
 					this.ywbh = this.$route.query.ywbh
@@ -1229,7 +1264,8 @@ export default {
 					        this.isReplaceByApplyInfo = false
 					    }
 					}
-		}
+
+        }
 
         setTimeout(() => {
            if (!this.templateId && this.ywbh && this.wdlb) {
@@ -1238,7 +1274,7 @@ export default {
                     console.log(data)
 
                     if (!(data instanceof Array) || data.length === 0) {
-                        this.errorMsg = '没有可用的合同模版'
+                        this.errorMsg = '没有可用的合同模版'+" 006ZX"
                         this.isShowTemplateSelectDialog = true
                     } else {
                         this.htTemplateList = data
@@ -1259,14 +1295,14 @@ export default {
                         }
                     }
                 }).catch(() => {
-                    this.errorMsg = '没有可用的合同模版'
+                    this.errorMsg = '没有可用的合同模版'+" 006ZX"
                     this.isShowTemplateSelectDialog = true
                 })
 
             } else if (this.templateId && this.ywbh) {
                  this.contractInitOnMounted()
             } else {
-                this.$message.error('参数错误')
+                this.$message.error('参数错误'+" 006ZX")
             }
 
         }, outtime);
