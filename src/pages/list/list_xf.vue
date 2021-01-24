@@ -345,7 +345,7 @@ export default {
 					if (val.ghyt&&val.ghyt.indexOf('住宅') != -1) {
 						iszz = true;
 						zzNo++;
-					} else if (val.ghyt&&val.ghyt.indexOf('车库') == -1 && val.ghyt.indexOf('车位') == -1) {
+					} else if ((val.ghyt&&val.ghyt.indexOf('车库') == -1 && val.ghyt.indexOf('车位') == -1)||!val.ghyt) {
 						hasQT = true;
 					}
 				});

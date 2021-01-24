@@ -104,7 +104,7 @@
 					<template v-slot:item.sfcjdyyw="{ item }">
 						<!-- 业务办理 房 -->
 						<template v-if="ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
-							<span v-if="item.ghyt.indexOf('住宅') != -1">{{ sfcjdyywFn('是', item) }}</span>
+							<span v-if="(item.ghyt+'').indexOf('住宅') != -1">{{ sfcjdyywFn('是', item) }}</span>
 							<span v-else>
 								<v-radio-group v-model="item.sfcjdyyw" row>
 									<v-radio label="是" value="是"></v-radio>
@@ -396,10 +396,10 @@ export default {
 				let zzNo = 0;
 				let hasQT = false;
 				this.selected.forEach(val => {
-					if (val.ghyt.indexOf('住宅') != -1) {
+					if (val.ghyt&&val.ghyt.indexOf('住宅') != -1) {
 						iszz = true;
 						zzNo++;
-					} else if (val.ghyt.indexOf('车库') == -1 && val.ghyt.indexOf('车位') == -1) {
+					} else if ((val.ghyt&&val.ghyt.indexOf('车库') == -1 && val.ghyt.indexOf('车位') == -1)||!val.ghyt) {
 						hasQT = true;
 					}
 				});
