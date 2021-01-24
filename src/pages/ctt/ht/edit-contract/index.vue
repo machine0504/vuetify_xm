@@ -1237,9 +1237,14 @@ export default {
                 this.isPdfable=false
             }
 
-            if(this.wdlb.indexOf("BBSC-XWBL-QBMM-YD")!=-1||
+            if(this.wdlb.indexOf("BBSC-XWBL-QBMM-JD")!=-1||
                 this.wdlb.indexOf("BBSC-XWBL-QBDY-JD")!=-1){
                 outtime=1500;
+            }
+
+            if(this.wdlb.indexOf("BBSC-XWBL-QBMM-YD")!=-1||
+                this.wdlb.indexOf("BBSC-XWBL-QBDY-YD")!=-1){
+                outtime=3000;
             }
 
         }else{
