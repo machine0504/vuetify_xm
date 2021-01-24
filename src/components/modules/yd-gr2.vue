@@ -282,6 +282,8 @@ export default {
 		},
 		//签名
 		async signatureFn(gr){
+			//
+			console.log(512,gr)
 			if(gr.grqch&&gr.zjhm){
 				await this.$bit.signature(this.ywbh,gr).then(async res=>{
 					await this.$loading.hide();

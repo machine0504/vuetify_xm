@@ -207,7 +207,9 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjlb_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjlb_0`">
-							<up-load :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh"></up-load>
+							<!-- <zjupload></zjupload> -->
+							<zjupload  :ywbh="ywbh" v-if="uploadState" @ZJdetail="editZj"></zjupload>
+							<up-load :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" v-else></up-load>
 						</v-tab-item>
 					</template>
 				</template>
@@ -248,13 +250,15 @@ import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
+import zjupload from '@/pages/staff/components/zjupload';
 import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import Zjupload from './components/zjupload.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,ems,gh,upLoad,zjupload },
 	data() {
 		return {
 			tabArr:[],
@@ -277,7 +281,9 @@ export default {
 			htyl:[],
 			isFQR:'',
 			btnType:{},
-			isStaff:''
+			isStaff:'',
+			//新增
+			uploadState:true
 		};
 	},
 	async activated() {
@@ -306,6 +312,10 @@ export default {
 		}
 	},
 	methods: {
+		//新增20210115
+		editZj(data){
+			this.uploadState=data
+		},
 		//初始化tab
 		initTabFn(refTab){
 			if(this.tabArr.indexOf(refTab)==-1){
@@ -338,6 +348,7 @@ export default {
 		async getYwdyFn(callback) {
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 					this.ywdy = res;
+					console.log(5123,this.ywdy.hddy)
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}

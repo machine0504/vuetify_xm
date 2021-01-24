@@ -4,8 +4,9 @@ import vuetify from './plugins/vuetify';
 import router from './router/router';
 import 'url-search-params-polyfill';//让IE兼容new URLSearchParams()
 import store from './store/index';
-import VueImageSwipe from 'vue-image-swipe';
-import 'vue-image-swipe/dist/vue-image-swipe.css';
+// import VueImageSwipe from 'vue-image-swipe';
+// import 'vue-image-swipe/dist/vue-image-swipe.css';
+// Vue.use(VueImageSwipe)
 //注册全局组件
 import plugins from './components/index'
 Vue.use(plugins);
@@ -33,9 +34,6 @@ Vue.prototype.$bit = Bit;
 //http请求挂载
 import http from './common/http'
 Vue.prototype.$http=http
-
-
-Vue.use(VueImageSwipe)
 
 Vue.config.productionTip = false
 
