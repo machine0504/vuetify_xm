@@ -20,5 +20,9 @@ export default [
         path: '/xxuploads',
         name: 'xxuploads',
         component: () => import('../pages/xxuploads/index')
+    },{
+        path: '/staff/qianzi',
+        name: 'qianzi',
+        component: () => import('../pages/staff/components/qianzi')
     }
 ]

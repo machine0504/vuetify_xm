@@ -350,8 +350,10 @@ export default {
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
+			console.log(5122,this.ywxh)
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 					this.ywdy = res;
+					console.log(5123,this.ywdy)
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
