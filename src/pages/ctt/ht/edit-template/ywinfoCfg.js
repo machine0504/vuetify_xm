@@ -180,6 +180,7 @@ let hdItems = [
 
     {name: '买卖合同号', id: 'hd#mmhth'},
     {name: '买卖合同二维码', id: 'hd#mmhtewm'},
+    {name: '买卖合同二维码(隐藏)', id: 'hd#mmhtewm_yc'},
 
     {name: '借款合同号', id: 'hd#jkhth'},
     {name: '借款合同二维码', id: 'hd#jkhtewm'},
@@ -657,6 +658,9 @@ let translateBaseData = (data) => {
     //活动
     let hdResult = data.hd || []
     hdResult = hdResult[0] || {}
+    if(!hdResult.mmhtewm){
+        hdResult.mmhtewm_yc=hdResult.mmhtewm
+    }
 
     //资金托管
     let zjtgResult = data.zjtg || []
