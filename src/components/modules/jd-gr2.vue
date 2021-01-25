@@ -389,7 +389,7 @@ export default {
 		//签名
 		async signatureFn(gr){
 			if(gr.grqch&&gr.zjhm){
-				await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+				await this.$bit.bitKycFn(this.ywdy.hddy,gr).then(async res1=>{
 					await this.$bit.signature(this.ywbh,gr).then(async res2=>{
 						await this.$loading.hide();
 						await this.$confirm('签名成功!',[{text:'知道了'}])
