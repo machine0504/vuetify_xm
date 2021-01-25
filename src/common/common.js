@@ -1181,12 +1181,17 @@ const initKDXXFn = (modulesData)=>{
 }
 
 //根据业务定义的sfsmrz 1需要
-const bitKycFn = async (hddy)=>{
+const bitKycFn = async (hddy,grData)=>{
 	await document.activeElement.blur();
 	return new Promise((resolve,reject)=>{
 		if (hddy.sfsmrz == 1) {
 			if (deviceType == 'Mobile') {
-				let grInfo = JSON.parse(storage.getItem('_userinfo'));
+				let grInfo;
+				if(grData == void 0 ){
+					grInfo = JSON.parse(storage.getItem('_userinfo'));
+				}else{
+					grInfo = grData;
+				}
 				window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm }).then(async res1 => {
 					if (res1.msg == '活体核验成功') {
 						resolve(res1)

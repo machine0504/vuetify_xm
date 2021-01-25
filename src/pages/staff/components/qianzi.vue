@@ -12,9 +12,9 @@ export default {
   async created() {
     if (this.$route.query.ywbh && this.$route.query.ywxh) {
       await this.getYwdyFn(this.$route.query.ywxh);
-      await this.$bit.bitKycFn(this.ywdy.hddy).then(async (res1) => {
+      await this.$bit.bitKycFn(this.ywdy.hddy,JSON.parse(this.$route.query.grInfo)).then(async (res1) => {
         await this.$bit
-          .signature(this.$route.query.ywbh, this.grInfo)
+          .signature(this.$route.query.ywbh, JSON.parse(this.$route.query.grInfo))
           .then(async (res2) => {
             await this.$loading.hide();
             await this.$confirm("签名成功!", [{ text: "知道了",onPress:()=>{

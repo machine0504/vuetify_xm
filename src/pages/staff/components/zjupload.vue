@@ -16,7 +16,7 @@
         <template>
           <div class="t">
             <div class="l">
-              <span>请保存二维码,分享给申请人,扫码上传附件资料</span>
+              <span  style="white-space: normal; word-break: break-all">请保存二维码,发送给申请人,使用APP扫码上传资料</span>
             </div>
           </div>
         </template>
@@ -65,7 +65,8 @@ export default {
   methods: {
     bindQRCode: function () {
       new QRCode(this.$refs.qrCodeDiv, {
-        text: window.baseConfig.baseUrl.replace('ii-ui',`ii/#/xxuploads?ywbh=${this.ywbh}`),
+        // text: window.baseConfig.baseUrl.replace('ii-ui',`ii/#/xxuploads?ywbh=${this.ywbh}`),
+        text:`bitscan/xxuploads?ywbh=${this.ywbh}`,
         width: 200,
         height: 200,
         colorDark: "#333333", //二维码颜色

@@ -366,6 +366,7 @@ export default {
       isMiddleman: this.$bit.isMiddlemanFn(this.data, this.ywdy.hddy),
       //新增
       scanShow: false,
+	  grInfo: null,
     };
   },
   async created() {
@@ -373,15 +374,16 @@ export default {
     await this.getGrlbDicFn(this.ywdy.hddy);
   },
   watch: {},
-  mounted: function () {
-    this.$nextTick(function () {
-      this.bindQRCode();
-    });
-  },
+//   mounted: function () {
+//     this.$nextTick(function () {
+//       this.bindQRCode();
+//     });
+//   },
   methods: {
     bindQRCode: function () {
-      //承载页
-      let shareContent = `bitscan/staff/qianzi?ywxh=${this.ywdy.hddy.ywdyxh}&ywbh=${this.ywbh}`;
+	  //承载页
+	  let shareContent = `bitscan/staff/qianzi?ywxh=${this.ywdy.hddy.ywdyxh}&ywbh=${this.ywbh}&grInfo=${JSON.stringify(this.grInfo)}`;
+	  this.$refs.qrCodeDiv.innerHTML=''
       new QRCode(this.$refs.qrCodeDiv, {
         text: encodeURIComponent(shareContent),
         width: 200,
@@ -389,7 +391,7 @@ export default {
         colorDark: "#333333", //二维码颜色
         colorLight: "#ffffff", //二维码背景色
         correctLevel: QRCode.CorrectLevel.L, //容错率，L/M/H
-      });
+	  });
     },
     close() {
       this.scanShow = false;
@@ -451,29 +453,32 @@ export default {
     },
     //签名
     async signatureFn(gr) {
-		console.log(gr)
+      //不需要人脸识别
+      if (this.ywdy.hddy.sfsmrz == 0) {
+        if (gr.grqch && gr.zjhm) {
+          await this.$bit.bitKycFn(this.ywdy.hddy, gr).then(async (res1) => {
+            await this.$bit
+              .signature(this.ywbh, gr)
+              .then(async (res2) => {
+                await this.$loading.hide();
+                await this.$confirm("签名成功!", [{ text: "知道了" }]);
+              })
+              .catch(async (err) => {
+                await this.$loading.hide();
+                await this.$confirm("签名失败,请重试!", [{ text: "知道了" }]);
+              });
+          });
+        } else {
+          await this.$message.warning("请先完善信息!");
+        }
+      } else {
+        this.grInfo = {
+          grqch: gr.grqch,
+          zjhm: gr.zjhm,
+        };
 		this.scanShow = true;
-	  //不需要人脸识别
-    //   if (this.ywdy.hddy.sfsmrz === 0) {
-    //     if (gr.grqch && gr.zjhm) {
-    //       await this.$bit.bitKycFn(this.ywdy.hddy).then(async (res1) => {
-    //         await this.$bit
-    //           .signature(this.ywbh, gr)
-    //           .then(async (res2) => {
-    //             await this.$loading.hide();
-    //             await this.$confirm("签名成功!", [{ text: "知道了" }]);
-    //           })
-    //           .catch(async (err) => {
-    //             await this.$loading.hide();
-    //             await this.$confirm("签名失败,请重试!", [{ text: "知道了" }]);
-    //           });
-    //       });
-    //     } else {
-    //       await this.$message.warning("请先完善信息!");
-    //     }
-    //   }else{
-	// 	this.scanShow = true;
-	//   }
+		this.bindQRCode();
+      }
     },
     canEdit() {
       if (
