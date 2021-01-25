@@ -32,6 +32,24 @@
             >
           </v-btn>
         </template>
+        <template slot="btn" v-if="grInfo.dqdwlb.indexOf('资规')!==-1">
+          <!-- <v-btn
+            class="add-btn"
+            depressed
+            text
+            color="primary"
+            @click="refresh"
+          >
+            <span style="font-size: 16px">手动刷新</span>
+          </v-btn> -->
+            <v-btn
+              icon
+              color="primary"
+              @click="refresh"
+            >
+              <v-icon>mdi-cached</v-icon>
+            </v-btn>
+        </template>
       </bit-title>
     </div>
     <div
@@ -49,7 +67,7 @@
           @click="getYCmarry(up.wjmc, up.wjxh, index)"
           v-if="
             versionType.indexOf('盐城') !== -1 &&
-            up.wjmc.indexOf('婚姻证明') !== -1
+            up.wjmc.indexOf('婚姻证明') !== -1&&grInfo.dqdwlb.indexOf('资规')===-1&&uploadAble
           "
           ><span style="font-size: 16px">获取电子证照</span></v-btn
         >
@@ -76,7 +94,7 @@
 import { getZjList } from "@/common/getZjList";
 export default {
   components: {
-    upLoad: () => import("./index"),
+    upLoad: () => import("@/components/uploads/index"),
     captureDeviceTl: () =>
       import("@/components/captureDeviceTl/captureDeviceTl"),
   },
@@ -142,6 +160,12 @@ export default {
     },
   },
   methods: {
+    //手动刷新
+    async refresh(){
+      await this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
+        this.zjlistData = res.total;
+      });
+    },
     //拉取电子证件照
     async getList() {
       await getZjList(this.grInfo, this.zjlistData, this.ywbh);

@@ -71,6 +71,11 @@ export default {
       },
     };
   },
+  props:{
+    dialog:{
+      type:Boolean
+    }
+  },
   created() {
     this.children.forEach((v) => {
       v.lxdh = JSON.parse(localStorage.getItem("_userinfo")).lxdh;
@@ -82,6 +87,16 @@ export default {
         v.lxdh = JSON.parse(localStorage.getItem("_userinfo")).lxdh;
       });
     },
+    dialog(val){
+      //清空缓存
+      if(val){
+        this.children.forEach((v) => {
+          v.lxdh = JSON.parse(localStorage.getItem("_userinfo")).lxdh;
+          v.grqch='';
+          v.zjhm=''
+        });
+      }
+    }
   },
   methods: {
     addwcn() {
