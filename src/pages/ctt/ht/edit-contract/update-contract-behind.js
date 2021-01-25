@@ -75,6 +75,7 @@ function isSignInput(inputConfig) {
 function isQRCodeInput(inputConfig) {
     return inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
         (inputConfig.valueKey.key === 'hd#mmhtewm'
+            ||inputConfig.valueKey.key === 'hd#mmhtewm_yc'
             || inputConfig.valueKey.key === 'hd#dyhtewm'
             || inputConfig.valueKey.key === 'hd#jkhtewm'
             || inputConfig.valueKey.key === 'hd#zlhtewm'
@@ -160,7 +161,11 @@ let initHtContentInputText = async (htnrHtml, ywInfo, wdbm, ywbh, onlyYwInfo = f
                 } else if (isQRCodeInput(inputDomCfg)) {
                     inputDomCfg.value = targetValue || inputDomCfg.value
                     if (inputDomCfg.value && inputDomCfg.value.indexOf('#') === -1) {
-                        inputDom.innerHTML = `<img class="qrcode-img" src="${inputDomCfg.value}" />`
+                        if(inputDomCfg.value && inputDomCfg.value.indexOf('_yc') === -1){
+                            inputDom.innerHTML = `<img class="qrcode-img  qrcode-img-none" src="${inputDomCfg.value}" />`
+                        }else {
+                            inputDom.innerHTML = `<img class="qrcode-img" src="${inputDomCfg.value}" />`
+                        }
                     } else {
                         inputDom.innerHTML = `<img class="qrcode-img print-display-none" src=""/>`
                     }

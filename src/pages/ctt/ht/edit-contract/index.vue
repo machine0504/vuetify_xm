@@ -398,6 +398,7 @@ export default {
         isQRCodeInput(inputConfig) {
             return inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
                 (inputConfig.valueKey.key === 'hd#mmhtewm'
+                    ||inputConfig.valueKey.key === 'hd#mmhtewm_yc'
                     || inputConfig.valueKey.key === 'hd#dyhtewm'
                     || inputConfig.valueKey.key === 'hd#jkhtewm'
                     || inputConfig.valueKey.key === 'hd#zlhtewm'
@@ -859,7 +860,11 @@ export default {
                         }else if(this.isQRCodeInput(inputDomCfg)){
                             inputDomCfg.value = targetValue || inputDomCfg.value
                             if(inputDomCfg.value && inputDomCfg.value.indexOf('#') === -1){
-                                inputDom.innerHTML =  `<img class="qrcode-img" src="${inputDomCfg.value}" />`
+                                if(inputDomCfg.value && inputDomCfg.value.indexOf('_yc') === -1){
+                                    inputDom.innerHTML =  `<img class="qrcode-img  qrcode-img-none" src="${inputDomCfg.value}" />`
+                                }else{
+                                    inputDom.innerHTML =  `<img class="qrcode-img" src="${inputDomCfg.value}" />`
+                                }
                             }else{
                                 inputDom.innerHTML = `<img class="qrcode-img print-display-none" src="${this.baseUrl + '/img/QRCode-holder.png'}"/>`
                             }
@@ -1237,9 +1242,14 @@ export default {
                 this.isPdfable=false
             }
 
-            if(this.wdlb.indexOf("BBSC-XWBL-QBMM-YD")!=-1||
+            if(this.wdlb.indexOf("BBSC-XWBL-QBMM-JD")!=-1||
                 this.wdlb.indexOf("BBSC-XWBL-QBDY-JD")!=-1){
                 outtime=1500;
+            }
+
+            if(this.wdlb.indexOf("BBSC-XWBL-QBMM-YD")!=-1||
+                this.wdlb.indexOf("BBSC-XWBL-QBDY-YD")!=-1){
+                outtime=3000;
             }
 
         }else{
@@ -1457,6 +1467,9 @@ export default {
             height: 150px;
             margin: 0 10px 0 10px;
             vertical-align: bottom;
+        }
+        .qrcode-img-none {
+            display: none;
         }
         u {
             word-break: break-word;
