@@ -31,7 +31,7 @@ export default {
 				}
 				this.$store.commit('isLogin', false);
 				let DLStr = `?DLSHI=${window.dlshi?window.dlshi:''}&DLQX=${window.dlqx?window.dlqx:''}`;
-				await this.$http.get(`/signIn/tls/signIn/${_wstToken}${DLStr}`).then(async res => {
+				await this.$http.get(`/signIn/mas/signIn/${_wstToken}${DLStr}`).then(async res => {
 					await this.$bit.storage.setItem('isLogin', true);
 					await this.$bit.storage.setItem('isToken', res.token);
 					await this.$bit.storage.setItem('_fromLogin', '/third-login-mas-mobile'+this.$bit.transformObjToUrl(this.$route.query));
