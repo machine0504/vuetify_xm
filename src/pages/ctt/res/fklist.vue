@@ -105,6 +105,7 @@
 			grqch:null,
 			zl:null,
 			zxh:null,
+			zxhold:null,
 			ziyuanItems: [],
 			zxhItems:[],
 			zxhchange: false,
@@ -133,7 +134,7 @@
 						res.rows[i].zxh+=''
 					}
 					this.zxhItems = res.rows
-					this.ziyuanFresh()
+					// this.ziyuanFresh()
 				})
 			}else{
 				this.ziyuanFresh();
@@ -142,8 +143,13 @@
 		computed: {},
 		methods: {
 			zxhQuery(){
-				this.ziyuanFresh()
-				this.zxhchange = true
+				if(this.zxhold==this.zxh){
+					
+				}else{
+					this.zxhold=this.zxh
+					this.ziyuanFresh()
+					this.zxhchange = true
+				}
 			},
 			submit () {
 				this.ziyuanFresh();
