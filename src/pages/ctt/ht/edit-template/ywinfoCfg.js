@@ -658,7 +658,7 @@ let translateBaseData = (data) => {
     //活动
     let hdResult = data.hd || []
     hdResult = hdResult[0] || {}
-    if(!hdResult.mmhtewm){
+    if(hdResult.mmhtewm){
         hdResult.mmhtewm_yc=hdResult.mmhtewm
     }
 
