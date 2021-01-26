@@ -230,6 +230,7 @@
 		</v-tabs>
 		
 		<!-- 按钮 -->
+		<!-- <scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh"></scan> -->
 		<btn ref="btn" :btnType="btnType"></btn>
 
 	</div>
@@ -249,6 +250,7 @@ import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
+// import scan from '@/components/modules/scan.vue';
 
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {

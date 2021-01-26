@@ -323,9 +323,11 @@ export default {
         }
       }
     },
+    imgdata(val){
+      this.uoloadList=val
+    }
   },
   created() {
-    console.log(1234, this.uoloadList);
     this.cordovash = this.$app();
     if (/iphone/i.test(navigator.userAgent)) {
       this.platform = true;
