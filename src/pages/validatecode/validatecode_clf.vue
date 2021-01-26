@@ -231,7 +231,7 @@
 		</v-tabs>
 		
 		<!-- 按钮 -->
-		<scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close"></scan>
+		<scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType"></scan>
 		<btn ref="btn" :btnType="btnType"></btn>
 		
 		<!-- 意见内容 -->
@@ -303,10 +303,8 @@ export default {
 			},
 			//新增
 			qianZiScan:false,
-			//保存方法
-			saveFn:{
-
-			}
+			grType:null,
+			signType:null
 		};
 	},
 	async created() {
@@ -338,7 +336,7 @@ export default {
 		//新增
 		close(data){
 			this.qianZiScan=data
-			this.saveFn.fn()
+			this.init()
 		},
 		//初始化tab
 		initTabFn(refTab){
@@ -625,16 +623,8 @@ export default {
 													//pc下签字
 													if(this.$bit.deviceType=='PC'){
 														this.qianZiScan=true
-														this.saveFn.fn = async ()=>{
-															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																	await this.$loading.hide();
-																	await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																		await this.$bit.router.replace('/list_lsjl');
-																	}}])
-																})
-															})
-														}
+														this.signType=0
+														this.grType={sfyd,qllb,grlb}
 													}
 													else{
 														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
@@ -682,16 +672,8 @@ export default {
 														//pc下签字
 														if(this.$bit.deviceType=='PC'){
 															this.qianZiScan=true
-															this.saveFn.fn = async ()=>{
-																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																		await this.$loading.hide();
-																		await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																			this.$bit.shareCodeFn(shareConfig3, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`,false);
-																		}}])
-																	})
-																})
-															}
+															this.signType=0
+															this.grType={sfyd,qllb,grlb}
 														}
 														else{
 															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
@@ -731,32 +713,22 @@ export default {
 														//pc下签字
 														if(this.$bit.deviceType=='PC'){
 															this.qianZiScan=true
-															this.saveFn.fn = async ()=>{
-																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																		await this.$loading.hide();
-																		await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																			await this.$bit.router.replace('/list_lsjl');
-																		}}])
-																	})
-																})
-															}
+															this.signType=0
+															this.grType={sfyd,qllb,grlb}
 														}
 														else{
 															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-																await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-																	await this.$bit.signature(this.ywbh).then(async res2=>{
-																		await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																			await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																				await this.$loading.hide();
-																				await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																					await this.$bit.router.replace('/list_lsjl');
-																				}}])
-																			})
+																await this.$bit.signature(this.ywbh).then(async res2=>{
+																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																		await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																			await this.$loading.hide();
+																			await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
+																				await this.$bit.router.replace('/list_lsjl');
+																			}}])
 																		})
 																	})
 																})
-															})	
+															})
 														}
 													}	
 												}

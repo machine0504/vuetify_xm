@@ -58,6 +58,15 @@ export default {
       },
       ywbh:{
           type:String
+      },
+      grType:{
+          type:Object,
+          default: () => {
+            return {};
+        },
+      },
+      signType:{
+          type:Number
       }
   },
   created() {},
@@ -73,7 +82,7 @@ export default {
             zjhm:this.grInfo.zjhm
         }
       //承载页
-      let shareContent = `bitscan/staff/qianzi?ywxh=${this.ywxh}&ywbh=${this.ywbh}&grInfo=${JSON.stringify(gr)}`;
+      let shareContent = `bitscan/staff/qianzi?ywxh=${this.ywxh}&ywbh=${this.ywbh}&grInfo=${JSON.stringify(gr)}&signType=${this.signType}&grType=${JSON.stringify(this.grType)}`;
       this.$refs.qrCodeDiv.innerHTML = "";
       new QRCode(this.$refs.qrCodeDiv, {
         text: encodeURIComponent(shareContent),

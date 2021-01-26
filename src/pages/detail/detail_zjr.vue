@@ -10,6 +10,7 @@
 			:grow="false"
 			:prev-icon="undefined"
 			:next-icon="undefined"
+			v-if="!qianZiScan"
 		  >
 			<!-- 2020-12-22 最新排序 -->
 			<!-- 业务 -->
@@ -217,6 +218,7 @@
 		</v-tabs>
 		
 		<!-- 按钮 -->
+		<scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType"></scan>
 		<btn ref="btn" :btnType="btnType"></btn>
 		
 	</div>
@@ -236,12 +238,13 @@ import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
+import scan from '@/components/modules/scan.vue';
 
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,scan },
 	data() {
 		return {
 			tabArr:[],
@@ -261,12 +264,17 @@ export default {
 			htwh:[],
 			htyl:[],
 			isFQR:'',
-			btnType:{}
+			btnType:{},
+			//新增
+			qianZiScan:false,
+			grType:null,
+			signType:null
 		};
 	},
 	async activated() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		this.grInfo = grInfo;
+		this.qianZiScan=false
 		if (this.$route.query.ywbh && this.$route.query.ywxh) {
 			this.ywxh = this.$route.query.ywxh;
 			this.ywbh = this.$route.query.ywbh;
@@ -290,6 +298,11 @@ export default {
 		}
 	},
 	methods: {
+		//新增
+		close(data){
+			this.qianZiScan=data
+			this.init()
+		},
 		//初始化tab
 		initTabFn(refTab){
 			if(this.tabArr.indexOf(refTab)==-1){
@@ -516,19 +529,25 @@ export default {
 									color: '#FF9652',
 									fn: async () => {
 										if(this.formValidateFn()){
-											await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-												await this.$bit.signature(this.ywbh).then(async res2=>{
-													await this.$loading.show();
-													await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-														await this.$loading.hide();
-														await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																	await this.$bit.router.replace('/list_lsjl');
+											if(this.$bit.deviceType=='PC'){
+												this.qianZiScan=true
+												this.signType=1
+											}
+											else{
+												await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+													await this.$bit.signature(this.ywbh).then(async res2=>{
+														await this.$loading.show();
+														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+															await this.$loading.hide();
+															await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																		await this.$bit.router.replace('/list_lsjl');
+																	}
 																}
-															}
-														]);
+															]);
+														})
 													})
-												})
-											})	
+												})	
+											}
 										}	
 									}
 								}
