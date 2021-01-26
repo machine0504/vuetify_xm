@@ -438,6 +438,8 @@ export default {
   },
   methods: {
     async test() {
+      let token = this.$bit.storage.getItem("isToken");
+      console.log(token);
       // window.bitPlugins.bitKyc({
       //   grqch: "黄祖江",//姓名
       //   zjhm: "510121199602046718"//身份证号
