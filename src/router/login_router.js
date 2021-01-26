@@ -16,5 +16,13 @@ export default [
         path: '/finger',
         name: 'finger',
         component: () => import('../pages/login/finger')
+    },{
+        path: '/xxuploads',
+        name: 'xxuploads',
+        component: () => import('../pages/xxuploads/index')
+    },{
+        path: '/staff/qianzi',
+        name: 'qianzi',
+        component: () => import('../pages/staff/components/qianzi')
     }
 ]

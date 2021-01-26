@@ -140,6 +140,7 @@
 		data: () => ({
 			zl: null,
 			zxh: null,
+			zxhold: null,
 			ywxh: null,
 			ywdl: null,
 			selectedFjzy:null,
@@ -179,7 +180,7 @@
 						res.rows[i].zxh+=''
 					}
 					this.zxhItems = res.rows
-					this.ziyuanFresh()
+					// this.ziyuanFresh()
 				})
 			}
 		},
@@ -216,14 +217,7 @@
 					zt: 0,
 					zylx: "h"
 				}).then(resp => {
-					let resultList = resp.rows
-					for(let i=0;i<resultList.length;i++){
-						let count = resultList[i].zl.split("，").length
-						if(count>1){
-							resultList[i].zl=resultList[i].zl.substring(0,30)+'...等'+count+'项记录'
-						}
-					}
-					this.yewuItems = resultList
+					this.yewuItems = resp.rows
 					this.yewuLoadSt = 'success'
 				})
 			},
@@ -245,8 +239,13 @@
 				}
 			},
 			zxhQuery(){
-				this.ziyuanFresh()
-				this.zxhchange = true
+				if(this.zxhold==this.zxh){
+					
+				}else{
+					this.zxhold=this.zxh
+					this.ziyuanFresh()
+					this.zxhchange = true
+				}
 			},
 			//过滤资源信息
 			checkboxBt(_item,checkbox){

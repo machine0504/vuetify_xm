@@ -11,6 +11,12 @@ export default [
 		name: 'third-login-tls-mobile',
 		component: () => import('@/pages/thirdLogin/third-login-tls-mobile')
 	},
+	//马鞍山市
+	{
+		path: '/third-login-mas-mobile',
+		name: 'third-login-mas-mobile',
+		component: () => import('@/pages/thirdLogin/third-login-mas-mobile')
+	},
 	//连云港
 	{
 		path: '/third-login-lyg-mobile',
