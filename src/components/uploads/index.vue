@@ -539,7 +539,7 @@ export default {
               zjxh: this.wjxh,
               ywbh: this.ywbh,
               zjmc: this.wjmc,
-              imgdata: data,
+              imgdata: data[0],
             })
             .then((res) => {
               this.uoloadList.push(res);

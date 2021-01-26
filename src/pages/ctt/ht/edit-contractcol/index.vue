@@ -39,6 +39,8 @@
 	} from '../../../../apis/ctt-ht'
 	import htwh from '@/pages/ctt/ht/edit-contract';
 
+	import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+
 	export default {
 		name: "editContractCol",
 		props: {
@@ -100,6 +102,7 @@
 				})
 			},
 			printHt() {
+				console.info("00000")
 				if (this.canedit == "true") {
 					let data = {}
 					data.ywbh = this.ywbh
@@ -112,10 +115,11 @@
 				} else {
 					this.isyl="true"
 				}
-
+                console.info("111111")
 			},
 			fanhuiHt() {
 				this.isyl="false"
+				console.info("22222")
 			}
 		},
 		watch: {
@@ -149,7 +153,9 @@
 							this.$message.error('collb参数错误'+" 006ZX")
 						}
 
-						let data = {
+                        this.htyllj = `/ctt/ht/editContract?wdlb=${this.wdlb}&ywbh=${this.ywbh}&canedit=false&canbasedata=${this.canbasedata}&canyl=false`;
+
+                        let data = {
 							ywbh: this.ywbh,
 							wdlb: this.wdlb
 						}
@@ -164,13 +170,12 @@
 									data.htnr = { ...this.htnr }
 									//发送请求
 									saveContractColData(data).then((res) => {
-										//保存成功后操作
+										updateContractContent(this.ywbh);
 									})
 								}
 							}
 						})
 
-						this.htyllj = `/ctt/ht/editContract?wdlb=${this.wdlb}&ywbh=${this.ywbh}&canedit=false&canbasedata=${this.canbasedata}&canyl=false`;
 
 					} else {
 						this.$message.error('未获取到 collb的值'+" 006ZX")

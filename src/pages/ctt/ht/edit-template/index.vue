@@ -1207,6 +1207,7 @@ export default {
         isQRCodeInput(inputConfig) {
             return inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
                 (inputConfig.valueKey.key === 'hd#mmhtewm'
+                ||inputConfig.valueKey.key === 'hd#mmhtewm_yc'
                 || inputConfig.valueKey.key === 'hd#dyhtewm'
                 || inputConfig.valueKey.key === 'hd#jkhtewm'
                 || inputConfig.valueKey.key === 'hd#zlhtewm'

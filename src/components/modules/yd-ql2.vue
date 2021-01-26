@@ -350,6 +350,8 @@ export default {
 			dyqrOpts:[],
 			yyqrOpts:[],
 			xzqrOpts:[],
+			isStaff: this.$bit.isStaffFn(this.data, this.ywdy.hddy),
+			isMiddleman: this.$bit.isMiddlemanFn(this.data, this.ywdy.hddy)
 		};
 	},
 	created() {},
@@ -408,7 +410,11 @@ export default {
 			}
 		},
 		canEdit(){
-			return this.$bit.canEditYDFn(this.data,this.confirm);
+			if(this.isMiddleman=='是'&&(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是')){
+				return false;
+			}else{
+				return this.$bit.canEditYDFn(this.data,this.confirm);
+			}
 		}
 	}
 };
