@@ -246,7 +246,7 @@
 		</v-tabs>
 		
 		<!-- 按钮 -->
-		<!-- <scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close"></scan> -->
+		<scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close"></scan>
 		<btn ref="btn" :btnType="btnType"></btn>
 		
 	</div>
@@ -267,12 +267,12 @@ import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 import zjjg from '@/components/modules/zjjg.vue';
-// import scan from '@/components/modules/scan.vue';
+import scan from '@/components/modules/scan.vue';
 
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,scan },
 	data() {
 		return {
 			tabArr:[],
@@ -705,18 +705,17 @@ export default {
 														if(this.formValidateFn()){
 															this.saveHtcol();//保存合同字段
 															//pc下签字
-															// console.log(this.$bit.deviceType)
-															// if(this.$bit.deviceType=='PC'){
-															// 	this.qianZiScan=true
-															// 	this.saveFn.fn = async ()=>{
-																	// await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																	// 	await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
-																	// 		this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
-																	// 	})
-																	// })
-															// 	}
-															// }
-															// else{
+															if(this.$bit.deviceType=='PC'){
+																this.qianZiScan=true
+																this.saveFn.fn = async ()=>{
+																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																		await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
+																			this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+																		})
+																	})
+																}
+															}
+															else{
 																await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
 																	await this.$bit.signature(this.ywbh).then(async res2=>{
 																		await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
@@ -726,7 +725,7 @@ export default {
 																		})
 																	})
 																})
-															// }
+															}
 														}	
 													}
 												}
