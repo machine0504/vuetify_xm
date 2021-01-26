@@ -205,7 +205,8 @@ export default {
 			fkfs:null,
 			fkmc:null,
 			fkfsData:[],
-			nameExit
+			nameExit,
+			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 		};
 	},
 	async created() {
@@ -246,8 +247,11 @@ export default {
 			}
 		},
 		canEdit(){
-			
-			return this.$bit.canEditFn(this.data,this.confirm,this.ywdy);
+			if(this.isMiddleman=='是'&&(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是')){
+				return false;
+			}else{
+				return this.$bit.canEditFn(this.data,this.confirm,this.ywdy);
+			}	
 		}
 	}
 };
