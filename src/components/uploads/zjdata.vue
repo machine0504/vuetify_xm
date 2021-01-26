@@ -1,93 +1,89 @@
 <!-- 上传资料 -->
 <template>
   <div>
-    <div class="bit-title" v-if="!notitle">
-      <bit-title title="附件资料">
-        <template slot="btn" v-if="uploadAble">
-          <v-btn
-            class="add-btn"
-            depressed
-            text
-            color="primary"
-            @click="getList"
-            v-if="isgetList && $bit.deviceType == 'Mobile'"
-          >
-            <span style="font-size: 16px">获取电子证照</span>
-          </v-btn>
-        </template>
-        <template slot="btn" v-if="uploadAble">
-          <v-btn
-            class="add-btn"
-            depressed
-            color="primary"
-            @click="showFn"
-            v-if="isgetList && $bit.deviceType == 'PC'"
-          >
-            <span style="font-size: 16px"
-              ><v-icon
-                size="18"
-                style="width: 10px; margin-top: 0px; margin-right: 4px"
-                >mdi-file-video-outline</v-icon
-              >扫描</span
-            >
-          </v-btn>
-        </template>
-        <template slot="btn" v-if="grInfo.dqdwlb.indexOf('资规')!==-1">
-          <!-- <v-btn
-            class="add-btn"
-            depressed
-            text
-            color="primary"
-            @click="refresh"
-          >
-            <span style="font-size: 16px">手动刷新</span>
-          </v-btn> -->
+    <div v-if="!uploadState||!uploadAble">
+      <div class="bit-title" v-if="!notitle">
+        <bit-title title="附件资料">
+          <template slot="btn" v-if="uploadAble">
             <v-btn
-              icon
+              class="add-btn"
+              depressed
+              text
               color="primary"
-              @click="refresh"
+              @click="getList"
+              v-if="isgetList && $bit.deviceType == 'Mobile'"
             >
-              <v-icon>mdi-cached</v-icon>
+              <span style="font-size: 16px">获取电子证照</span>
             </v-btn>
-        </template>
-      </bit-title>
-    </div>
-    <div
-      class="modules-content pt-3"
-      v-for="(up, index) in zjlistData"
-      :key="index"
-    >
-      <div class="zj-title" style="display:flex;align-items:center">
-        <span>{{ up.wjmc }}:</span>
-        <v-btn
-          class="add-btn"
-          color="primary"
-          depressed
-          text
-          @click="getYCmarry(up.wjmc, up.wjxh, index)"
-          v-if="
-            versionType.indexOf('盐城') !== -1 &&
-            up.wjmc.indexOf('婚姻证明') !== -1&&grInfo.dqdwlb.indexOf('资规')===-1&&uploadAble
-          "
-          ><span style="font-size: 16px">获取电子证照</span></v-btn
-        >
+          </template>
+          <template slot="btn" v-if="uploadAble">
+            <v-btn
+              class="add-btn"
+              depressed
+              color="primary"
+              @click="showFn"
+              v-if="isgetList && $bit.deviceType == 'PC'"
+            >
+              <span style="font-size: 16px"
+                ><v-icon
+                  size="18"
+                  style="width: 10px; margin-top: 0px; margin-right: 4px"
+                  >mdi-file-video-outline</v-icon
+                >扫描</span
+              >
+            </v-btn>
+          </template>
+          <template slot="btn">
+              <v-btn
+                icon
+                color="primary"
+                @click="refresh"
+              >
+                <v-icon>mdi-cached</v-icon>
+              </v-btn>
+          </template>
+        </bit-title>
       </div>
-      <up-load
-        :uploadAble="uploadAble"
-        :ywbh="ywbh"
-        :wjxh="up.wjxh"
-        :wjmc="up.wjmc"
-        :imgdata="up.uploadList"
-      ></up-load>
+      <v-btn icon color="primary" @click="refresh" v-if="notitle" style="position:fixed;top:120px;right:30px">
+          <v-icon>mdi-cached</v-icon>
+      </v-btn>
+      <div
+        class="modules-content pt-3"
+        v-for="(up, index) in zjlistData"
+        :key="index"
+      >
+        <div class="zj-title" style="display:flex;align-items:center">
+          <span>{{ up.wjmc }}:</span>
+          <v-btn
+            class="add-btn"
+            color="primary"
+            depressed
+            text
+            @click="getYCmarry(up.wjmc, up.wjxh, index)"
+            v-if="
+              versionType.indexOf('盐城') !== -1 &&
+              up.wjmc.indexOf('婚姻证明') !== -1&&grInfo.dqdwlb.indexOf('资规')===-1&&uploadAble
+            "
+            ><span style="font-size: 16px">获取电子证照</span></v-btn>
+        </div>
+        <up-load
+          :uploadAble="uploadAble"
+          :ywbh="ywbh"
+          :wjxh="up.wjxh"
+          :wjmc="up.wjmc"
+          :imgdata="up.uploadList"
+        ></up-load>
+      </div>
+      <template v-if="captureDeviceTlShow">
+        <capture-device-tl
+          :data="zjlistData"
+          :ywbh="ywbh"
+          @upload="captureUploadFn"
+          @hide="hideFn"
+        ></capture-device-tl>
+      </template>
     </div>
-    <template v-if="captureDeviceTlShow">
-      <capture-device-tl
-        :data="zjlistData"
-        :ywbh="ywbh"
-        @upload="captureUploadFn"
-        @hide="hideFn"
-      ></capture-device-tl>
-    </template>
+    <zjupload  :ywbh="ywbh" v-if="uploadState&&uploadAble" @ZJdetail="editZj"></zjupload>
   </div>
 </template>
 <script>
@@ -97,16 +93,17 @@ export default {
     upLoad: () => import("@/components/uploads/index"),
     captureDeviceTl: () =>
       import("@/components/captureDeviceTl/captureDeviceTl"),
+    zjupload:()=>import('@/pages/staff/components/zjupload')
   },
   data() {
     return {
       grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
       isgetList: true,
-      //   zjlistData: this.zjlbData,
       zjlistData: [],
       isDisplay: true,
       captureDeviceTlShow: false,
       versionType: window.baseConfig.versionType,
+      uploadState:false
     };
   },
   props: {
@@ -138,6 +135,12 @@ export default {
       this.isgetList = false;
     }
     this.isDisplay = this.display;
+    console.log(5123,this.$bit.deviceType)
+    if(this.$bit.deviceType=="PC"){
+      this.uploadState=true
+    }else{
+      this.uploadState=false
+    }
   },
   watch: {
     display(nVal, oVal) {
@@ -160,10 +163,14 @@ export default {
     },
   },
   methods: {
+    editZj(data){
+      this.uploadState=data
+    },
     //手动刷新
     async refresh(){
       await this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
         this.zjlistData = res.total;
+        this.$forceUpdate()
       });
     },
     //拉取电子证件照
@@ -194,7 +201,7 @@ export default {
       this.$http
         .post("/adiAllPost/dsj-dzzz-zzxz", {
           CertificateHolderCode: this.grInfo.zjhm,
-          CertificateType: "中华人民共和国结婚证",
+          CertificateType: "婚姻登记电子证照",
         })
         .then((res) => {
           if (res.data.dataList) {

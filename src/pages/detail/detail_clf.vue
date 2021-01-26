@@ -10,6 +10,7 @@
 			:grow="false"
 			:prev-icon="undefined"
 			:next-icon="undefined"
+			v-if="!qianZiScan"
 		  >
 			<!-- 2020-12-22 最新排序 -->
 			<!-- 业务 -->
@@ -245,6 +246,7 @@
 		</v-tabs>
 		
 		<!-- 按钮 -->
+		<!-- <scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close"></scan> -->
 		<btn ref="btn" :btnType="btnType"></btn>
 		
 	</div>
@@ -265,6 +267,7 @@ import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 import zjjg from '@/components/modules/zjjg.vue';
+// import scan from '@/components/modules/scan.vue';
 
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
@@ -289,7 +292,13 @@ export default {
 			htwh:[],
 			htyl:[],
 			isFQR:'',
-			btnType:{}
+			btnType:{},
+			//新增
+			qianZiScan:false,
+			//保存方法
+			saveFn:{
+
+			}
 		};
 	},
 	async activated() {
@@ -318,6 +327,11 @@ export default {
 		}
 	},
 	methods: {
+		//新增
+		close(data){
+			this.qianZiScan=data
+			this.saveFn.fn()
+		},
 		//初始化tab
 		initTabFn(refTab){
 			if(this.tabArr.indexOf(refTab)==-1){
@@ -690,15 +704,29 @@ export default {
 													fn: async () => {
 														if(this.formValidateFn()){
 															this.saveHtcol();//保存合同字段
-															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-																await this.$bit.signature(this.ywbh).then(async res2=>{
-																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																		await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
-																			this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+															//pc下签字
+															// console.log(this.$bit.deviceType)
+															// if(this.$bit.deviceType=='PC'){
+															// 	this.qianZiScan=true
+															// 	this.saveFn.fn = async ()=>{
+																	// await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	// 	await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
+																	// 		this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+																	// 	})
+																	// })
+															// 	}
+															// }
+															// else{
+																await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+																	await this.$bit.signature(this.ywbh).then(async res2=>{
+																		await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																			await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
+																				this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+																			})
 																		})
 																	})
 																})
-															})
+															// }
 														}	
 													}
 												}

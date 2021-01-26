@@ -1,0 +1,92 @@
+<template>
+  <v-container
+    class="pa-5 pa-md-6 pa-lg-10"
+    style="display: flex; justify-content: center; align-items: center"
+  >
+    <v-card
+      max-width="375"
+      elevation="12"
+      style="position: relative; width: 100%"
+    >
+      <v-row
+        class="ma-0 px-5"
+        justify="center"
+        style="padding-top: 20px; flex-direction: column; align-items: center"
+      >
+        <template>
+          <div class="t">
+            <div class="l">
+              <span style="white-space: normal; word-break: break-all"
+                >请使用APP扫码签字</span
+              >
+            </div>
+          </div>
+        </template>
+      </v-row>
+      <v-row class="ma-4" justify="center">
+        <div id="qrCode" ref="qrCodeDiv"></div>
+      </v-row>
+      <div
+        class="mt-2"
+        style="
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          width: 100%;
+          margin-bottom: 10px;
+        "
+      >
+        <v-btn class="px-3" large dark color="#FF9652" @click="close"
+          >关闭</v-btn
+        >
+      </div>
+    </v-card>
+  </v-container>
+</template>
+<script>
+import QRCode from "qrcodejs2";
+export default {
+  data() {
+    return {
+        grInfo:JSON.parse(localStorage.getItem('_userinfo'))
+    };
+  },
+  props:{
+      ywxh:{
+          type:String
+      },
+      ywbh:{
+          type:String
+      }
+  },
+  created() {},
+  mounted: function () {
+    this.$nextTick(function () {
+      this.bindQRCode();
+    });
+  },
+  methods: {
+    bindQRCode: function () {
+        let gr={
+            grqch:this.grInfo.grqch,
+            zjhm:this.grInfo.zjhm
+        }
+      //承载页
+      let shareContent = `bitscan/staff/qianzi?ywxh=${this.ywxh}&ywbh=${this.ywbh}&grInfo=${JSON.stringify(gr)}`;
+      this.$refs.qrCodeDiv.innerHTML = "";
+      new QRCode(this.$refs.qrCodeDiv, {
+        text: encodeURIComponent(shareContent),
+        width: 200,
+        height: 200,
+        colorDark: "#333333", //二维码颜色
+        colorLight: "#ffffff", //二维码背景色
+        correctLevel: QRCode.CorrectLevel.L, //容错率，L/M/H
+      });
+    },
+    close(){
+        this.$emit('closeSan',false)
+    }
+  },
+};
+</script>

@@ -16,7 +16,8 @@
         <template>
           <div class="t">
             <div class="l">
-              <span  style="white-space: normal; word-break: break-all">请保存二维码,发送给申请人,使用APP扫码上传资料</span>
+              <span  style="white-space: normal; word-break: break-all" v-if="grInfo.dqdwlb.indexOf('资规局')!==-1">请保存二维码,发送给申请人,使用APP扫码上传资料</span>
+              <span  style="white-space: normal; word-break: break-all" v-else>请使用APP扫码上传资料</span>
             </div>
           </div>
         </template>
@@ -46,7 +47,7 @@ export default {
   name: "qrCode",
   data() {
     return {
-
+      grInfo:JSON.parse(localStorage.getItem('_userinfo'))
     };
   },
   props:{
@@ -55,7 +56,7 @@ export default {
     },
   },
   created(){
-      console.log(123,window.location)
+
   },
   mounted: function () {
     this.$nextTick(function () {
