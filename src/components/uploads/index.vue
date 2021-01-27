@@ -323,9 +323,11 @@ export default {
         }
       }
     },
+    imgdata(val){
+      this.uoloadList=val
+    }
   },
   created() {
-    console.log(1234, this.uoloadList);
     this.cordovash = this.$app();
     if (/iphone/i.test(navigator.userAgent)) {
       this.platform = true;
@@ -537,7 +539,7 @@ export default {
               zjxh: this.wjxh,
               ywbh: this.ywbh,
               zjmc: this.wjmc,
-              imgdata: data,
+              imgdata: data[0],
             })
             .then((res) => {
               this.uoloadList.push(res);
