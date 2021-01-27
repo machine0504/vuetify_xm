@@ -316,6 +316,7 @@ export default {
 		//新增
 		close(data){
 			this.qianZiScan=data
+			this.init()
 		},
 		//初始化tab
 		initTabFn(refTab){

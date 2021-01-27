@@ -15,6 +15,7 @@ export default {
   async created() {
     if (this.$route.query.ywbh && this.$route.query.ywxh) {
       await this.getYwdyFn(this.ywxh);
+      await this.getMoudls(this.ywbh);
       await this.$bit
         .bitKycFn(this.ywdy.hddy, JSON.parse(this.$route.query.grInfo))
         .then(async (res1) => {
@@ -87,6 +88,11 @@ export default {
         .catch(async (err) => {
           await this.$loading.hide();
         });
+    },
+    async getMoudls(ywbh) {
+      await this.$api.queryDetailData({ ywbh: ywbh }).then(async (res) => {
+        this.modulesData = await this.$bit.modulesDataFn(res);
+      });
     },
   },
 };
