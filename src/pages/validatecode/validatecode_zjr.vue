@@ -555,9 +555,11 @@ export default {
 								if(this.formValidateFn()){
 									//pc下签字
 									if(this.$bit.deviceType=='PC'){
-										this.qianZiScan=true
-										this.signType=0
-										this.grType={sfyd,qllb,grlb}
+									    await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+											this.qianZiScan=true
+											this.signType=0
+											this.grType={sfyd,qllb,grlb}
+										})
 									}
 									else{
 										await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
@@ -597,9 +599,11 @@ export default {
 								if(this.formValidateFn()){
 									//pc下签字
 									if(this.$bit.deviceType=='PC'){
-										this.qianZiScan=true
-										this.signType=0
-										this.grType={sfyd,qllb,grlb}
+										await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+											this.qianZiScan=true
+											this.signType=0
+											this.grType={sfyd,qllb,grlb}
+										})
 									}
 									else{
 										await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{

@@ -707,9 +707,11 @@ export default {
 															this.saveHtcol();//保存合同字段
 															//pc下签字
 															if(this.$bit.deviceType=='PC'){
-																this.qianZiScan=true
-																this.signType=0
-																this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
+																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	this.qianZiScan=true
+																	this.signType=0
+																	this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
+																})
 															}
 															else{
 																await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
@@ -756,9 +758,11 @@ export default {
 															this.saveHtcol();//保存合同字段
 															//pc下签字
 															if(this.$bit.deviceType=='PC'){
-																this.qianZiScan=true
-																this.signType=0
-																this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
+																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	this.qianZiScan=true
+																	this.signType=0
+																	this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
+																})
 															}
 															else{
 																await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
@@ -863,9 +867,11 @@ export default {
 											fn: async () => {
 												if(this.formValidateFn()){
 													if(this.$bit.deviceType=='PC'){
-														this.qianZiScan=true
-														this.signType=0
-														this.grType={sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}
+														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																this.qianZiScan=true
+																this.signType=0
+																this.grType={sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}
+														})
 													}
 													else{
 														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
@@ -925,9 +931,11 @@ export default {
 											fn: async () => {
 												if(this.formValidateFn()){
 													if(this.$bit.deviceType=='PC'){
-														this.qianZiScan=true
-														this.signType=0
-														this.grType={sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}
+														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																this.qianZiScan=true
+																this.signType=0
+																this.grType={sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}
+														})
 													}
 													else{
 														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
@@ -1036,9 +1044,11 @@ export default {
 												fn: async () => {
 													if(this.formValidateFn()){
 														if(this.$bit.deviceType=='PC'){
-															this.qianZiScan=true
-															this.signType=0
-															this.grType={sfyd:'已登', qllb:'用益权', grlb:'出租方'}
+															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	this.qianZiScan=true
+																	this.signType=0
+																	this.grType={sfyd:'已登', qllb:'用益权', grlb:'出租方'}
+															})
 														}
 														else{
 															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
@@ -1083,9 +1093,11 @@ export default {
 												fn: async () => {
 										      if(this.formValidateFn()){
 												  		if(this.$bit.deviceType=='PC'){
-															this.qianZiScan=true
-															this.signType=0
-															this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
+															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	this.qianZiScan=true
+																	this.signType=0
+																	this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
+															})
 														}
 														else{
 															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
