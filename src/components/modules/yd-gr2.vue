@@ -382,7 +382,7 @@ export default {
   methods: {
     bindQRCode: function () {
 	  //承载页
-	  let shareContent = `bitscan/staff/qianzi?ywxh=${this.ywdy.hddy.ywdyxh}&ywbh=${this.ywbh}&grInfo=${JSON.stringify(this.grInfo)}`;
+	  let shareContent = `bitscan/staff/qianzi?ywxh=${this.ywdy.hddy.ywdyxh}&ywbh=${this.ywbh}&grInfo=${JSON.stringify(this.grInfo)}&signType=${2}`;
 	  this.$refs.qrCodeDiv.innerHTML=''
       new QRCode(this.$refs.qrCodeDiv, {
         text: encodeURIComponent(shareContent),
