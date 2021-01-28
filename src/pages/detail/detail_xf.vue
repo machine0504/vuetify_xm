@@ -523,7 +523,7 @@ export default {
 				config22: this.ywbh,
 				config3: `请${this.configName.ydStr}使用APP应用扫描此二维码`
 			}
-			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案')?true:false;
+			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'&&this.modulesData.sfcjdyyw=='是')?true:false;
 			console.log('同意状态:',this.confirmData)
 			
 			// 商品现房

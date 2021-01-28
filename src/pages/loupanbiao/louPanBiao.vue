@@ -253,7 +253,10 @@ export default {
       this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
     },
     chooseFangHao2(item,index1,index2){//單選
-        let Hdjdydm = item.hdjdydm;
+        if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
+        	item.sfcjdyyw = '是';
+        }
+				let Hdjdydm = item.hdjdydm;
         let Fbm = item.fbm;
         let data = {};
         data.ywxh = this.ywxh;
