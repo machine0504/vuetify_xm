@@ -3,10 +3,7 @@
 		<v-form ref="form_family_members" lazy-validation>
 			<v-card outlined>
 				<v-card-text class="pa-2 pb-3 pt-0">
-					<bit-title title="家庭成员(配偶及未满18周岁子女)">
-						<template slot="btn">
-							<v-btn title="保存" class="tool-btn" depressed color="primary" @click="saveFamilyMembersFn">保存</v-btn>
-						</template>
+					<bit-title title="家庭成员" tip="(配偶及未满18周岁子女)">
 					</bit-title>
 					<span class="tip-span">根据税务部门要求,请如实填写您的配偶及未满18周岁子女信息,否则将承担相应法律责任。更改、添加、删除信息后,请及时保存。</span>
 					<v-row class="pa-0 ma-0">
@@ -29,50 +26,46 @@
 												<!-- <template v-if="isStaff=='是'">
 													<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signatureFn(spouse)">签名</v-btn>
 												</template> -->
-												<template>
+												<!-- <template>
 													<v-btn title="移除" class="del-btn px-0" depressed text color="error" @click="delSpouseFn(spouse)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-												</template>	
+												</template> -->	
 											</div>	
 										</template>
 									</bit-title>
 									<v-row class="pa-0 ma-0 mb-2">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input 
-												required
+												disabled
 												auto-grow 
 												label="姓名" 
 												v-model="spouse.grqch"
-												:rules="formRules.NOEmpty"
 											></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select
-												required 
+												disabled
 												auto-grow 
 												label="证件名称" 
 												v-model="spouse.zjlb" 
 												:items="tempSelectList.zjzl_ty" 
 												itemValue="dickey" 
 												itemText="dicvalue" 
-												:rules="formRules.NOEmpty"
 											></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input 
-												required
+												disabled
 												auto-grow 
 												label="证件号码" 
 												v-model="spouse.zjhm"
-												:rules="formRules.NOEmpty"
 											></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input 
-												required
+												disabled
 												auto-grow 
 												label="联系电话" 
 												v-model="spouse.lxdh"
-												:rules="formRules.NOEmpty"
 											></bit-input>
 										</v-col>
 									</v-row>
@@ -85,6 +78,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 									<bit-title title="添加未成年子女">
 										<template slot="btn" v-if="canEdit&&(isStaff=='是'||isMiddleman=='是')">
+											<v-btn v-if="childrenData.length>0" title="保存" class="tool-btn mr-2" depressed color="primary" @click="saveFamilyMembersFn">保存</v-btn>
 											<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addChildrenFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 										</template>
 									</bit-title>
@@ -198,7 +192,9 @@ export default {
 			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			grInfo: null,
 			spouseData:[],
-			childrenData:[]
+			childrenData:[],
+			dwid:'',
+			dwqch:'',
 		};
 	},
 	async created() {
@@ -209,14 +205,7 @@ export default {
 	},
 	watch: {},
 	mounted() {},
-	computed:{
-		spouseLen(){
-			return (this.data.jtcy.filter((val)=>{return val.grlb=='配偶'})).length;
-		},
-		childrenLen(){
-			return (this.data.jtcy.filter((val)=>{return val.grlb=='未成年子女'})).length;
-		}
-	},
+	computed:{},
 	methods: {
 		reset() {
 			this.$refs.form_jd_gr2.reset();
@@ -225,8 +214,15 @@ export default {
 			return this.$refs.form_jd_gr2.validate();
 		},
 		//添加配偶
-		addSpouseFn(){
-			
+		async addSpouseFn(){
+			if(this.dwid&&this.dwqch){
+				let shareConfig={
+					config3: `请配偶用APP扫描此二维码,加入家庭`
+				}
+				this.$shareCode.show(shareConfig, '/user/joinunit', `dwid=${this.dwid}&dwqch=${this.dwqch}`,false);
+			}else{
+				await this.$confirm(`请${this.data.grqch}先注册!`,[{text:'知道了'}])
+			}
 		},
 		//添加子女
 		addChildrenFn(){
@@ -240,13 +236,14 @@ export default {
 		},
 		//获取家庭成员
 		async getFamily() {
-			console.log(8888999,this.data.grqch)
 		  await this.$http.post("/family/getSpouseAndChildren", {
 		      zjhm: this.data.zjhm,
 		      grqch: this.data.grqch,
 		    }).then(async (res) => {
 		      this.spouseData = res.spouse?[res.spouse]:[];
 		      this.childrenData = res.children?res.children:[];
+					this.dwid = res.dwxh;
+					this.dwqch = res.dwqch;
 		    });
 		},
 		//删除配偶
@@ -270,7 +267,7 @@ export default {
 					await this.getFamily();
 				})
 			}else{
-				await this.$message.warning('请先完善家庭成员信息!')
+				await this.$message.warning('请完善未成年子女信息!')
 			}
 		}
 	}
