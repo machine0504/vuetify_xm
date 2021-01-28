@@ -208,8 +208,6 @@ export default {
 										zzNo++;
 									} else if ((val.ghyt&&val.ghyt.indexOf('车库') == -1 && val.ghyt.indexOf('车位') == -1)||!val.ghyt) {
 										hasQT = true;
-									}else{
-										hasQT = true;
 									}
 								});									
 								if (!iszz) {
