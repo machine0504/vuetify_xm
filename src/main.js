@@ -55,6 +55,10 @@ Vue.use(confirm)
 import Message from './components/Message'
 Vue.use(Message)
 
+//引入shareCode组件
+import ShareCode from './components/shareCode/index.js'
+Vue.use(ShareCode)
+
 //引入Signature组件
 import Signature from '@/components/qianming/index.js'
 Vue.use(Signature)
