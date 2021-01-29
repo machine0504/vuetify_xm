@@ -4,96 +4,102 @@
 		<v-form ref="form_zjjg" lazy-validation>
 			<div class="bit-title">
 				<bit-title v-if="!notitle" :title="title"></bit-title>
-				<span class="tip-span">主动放弃资金监管，产生的资金纠纷，需要自行承担。</span>
+				<span class="tip-span">为了您的资金安全,请进行资金监管。</span>
 			</div>
-			<template v-for="(zjjg,index) in data.zjr">
-				<div class="modules-content" v-if="zjjg.zjrlb=='保证企业'" :key="index">
+			<template>
+				<div class="modules-content">
 					<v-card outlined>
 						<v-card-text class="pa-1 pb-3 pt-1">
 							<v-row class="pa-0 ma-0">
 								<template>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
-											required
+											:required="required"
 											label="监管银行" 
-											v-model="zjjg.jgyh"
+											v-model="data.zjjg.jgxx.dwxh"
 											:items="jgyhData"
 											itemText="dicvalue"
 											itemValue="dickey"
-											:rules="formRules.NOEmpty"
+											:rules="required?formRules.NOEmpty:[]"
+											noDefault
+											@change="yhChange"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											required
+											:required="required"
 											auto-grow 
 											uppercase
 											label="监管金额" 
 											suffix="元"
-											v-model="zjjg.jgje"
-											:rules="formRules.NOEmpty"
+											v-model="data.zjjg.jgxx.cjjg"
+											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
 								</template>
 								<template v-if="yd_gr_data.length>0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
-											required
+											:required="required"
 											:label="configName.ydStr+'开户名称'" 
-											v-model="zjjg.yd_khmc"
+											v-model="data.zjjg.ydzhxx.grqch"
 											:items="yd_gr_data"
 											itemText="grqch"
 											itemValue="grqch"
-											:rules="formRules.NOEmpty"
+											:rules="required?formRules.NOEmpty:[]"
+											noDefault
+											@change="ydChange"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
-											required
+											:required="required"
 											auto-grow 
 											:label="configName.ydStr+'开户银行'" 
-											v-model="zjjg.yd_khyh"
-											:rules="formRules.NOEmpty"
+											v-model="data.zjjg.ydzhxx.khyh"
+											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											required
+											:required="required"
 											auto-grow 
 											:label="configName.ydStr+'银行账号'" 
-											v-model="zjjg.yd_yhzh"
-											:rules="formRules.NOEmpty"
+											v-model="data.zjjg.ydzhxx.yhzh"
+											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
 								</template>
 								<template v-if="jd_gr_data.length>0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
-											required
+											:required="required"
 											:label="configName.jdStr+'开户名称'" 
-											v-model="zjjg.jd_khmc"
+											v-model="data.zjjg.jdzhxx.grqch"
 											:items="jd_gr_data"
 											itemText="grqch"
 											itemValue="grqch"
-											:rules="formRules.NOEmpty"
+											:rules="required?formRules.NOEmpty:[]"
+											noDefault
+											@change="jdChange"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											required
+											:required="required"
 											auto-grow 
 											:label="configName.jdStr+'开户银行'" 
-											v-model="zjjg.jd_khyh"
-											:rules="formRules.NOEmpty"
+											v-model="data.zjjg.jdzhxx.khyh"
+											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											required
+											:required="required"
 											auto-grow 
 											:label="configName.jdStr+'银行账号'" 
-											v-model="zjjg.jd_yhzh"
-											:rules="formRules.NOEmpty"
+											v-model="data.zjjg.jdzhxx.yhzh"
+											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
 								</template>	
@@ -165,7 +171,8 @@ export default {
 			nameExit,
 			jgyhData:[],
 			yd_gr_data:[],
-			jd_gr_data:[]
+			jd_gr_data:[],
+			required:false
 		};
 	},
 	async created() {
@@ -185,19 +192,23 @@ export default {
 		async yhDataFn(){
 			this.jgyhData = [
 				{
-					dickey:'测试银行1',
+					dickey:'',
+					dicvalue:''
+				},
+				{
+					dickey:'1111',
 					dicvalue:'测试银行1'
 				},
 				{
-					dickey:'测试银行2',
+					dickey:'2222',
 					dicvalue:'测试银行2'
 				},
 				{
-					dickey:'测试银行3',
+					dickey:'3333',
 					dicvalue:'测试银行3'
 				},
 				{
-					dickey:'测试银行4',
+					dickey:'4444',
 					dicvalue:'测试银行4'
 				}
 			]
@@ -216,8 +227,53 @@ export default {
 				}
 			})
 		},
+		yhChange(e){
+			if(e){
+				this.jgyhData.forEach(val=>{
+					if(val.dickey==e){
+						this.required = true;
+						this.data.zjjg.jgxx.dwxh=val.dickey;
+						this.data.zjjg.jgxx.dwqch=val.dicvalue;
+					}
+				})
+			}else{
+				this.required = false;
+				this.data.zjjg.jgxx = {};
+				this.data.zjjg.ydzhxx = {};
+				this.data.zjjg.jdzhxx = {};
+			}
+		},
+		ydChange(e){
+			if(e){
+				this.yd_gr_data.forEach(val=>{
+					if(val.grqch==e){
+						this.data.zjjg.ydzhxx.grqch=val.grqch;
+						this.data.zjjg.ydzhxx.zjhm=val.zjhm;
+						this.data.zjjg.ydzhxx.zjlb=val.zjlb;
+					}
+				})
+			}else{
+				this.data.zjjg.ydzhxx.grqch='';
+				this.data.zjjg.ydzhxx.zjhm='';
+				this.data.zjjg.ydzhxx.zjlb='';
+			}
+		},
+		jdChange(e){
+			if(e){
+				this.jd_gr_data.forEach(val=>{
+					if(val.grqch==e){
+						this.data.zjjg.jdzhxx.grqch=val.grqch;
+						this.data.zjjg.jdzhxx.zjhm=val.zjhm;
+						this.data.zjjg.jdzhxx.zjlb=val.zjlb;
+					}
+				})
+			}else{
+				this.data.zjjg.jdzhxx.grqch='';
+				this.data.zjjg.jdzhxx.zjhm='';
+				this.data.zjjg.jdzhxx.zjlb='';
+			}
+		},
 		canEdit(){
-			
 			return this.$bit.canEditFn(this.data,this.confirm,this.ywdy);
 		}
 	}

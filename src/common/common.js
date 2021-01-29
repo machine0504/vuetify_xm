@@ -415,6 +415,7 @@ const housesGroupFn = ( data ) => {
 const modulesDataFn = async ( data ) => {
 	let returnModulesData = Object.assign( {}, data );
 	returnModulesData.kdxx = data.kdxx ? data.kdxx : [ ];
+	returnModulesData.zjjg = data.zjjg ? data.zjjg : {jgxx:{},ydzhxx:{},jdzhxx:{}};
 	returnModulesData.zjr = data.zjr ? data.zjr : [ ];
 	returnModulesData.businessinfo = data.businessinfo ? data.businessinfo : {};
 	returnModulesData.xgr = data.xgr ? data.xgr : {};
