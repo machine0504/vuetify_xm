@@ -49,25 +49,31 @@ import QRCode from "qrcodejs2";
 export default {
   data() {
     return {
-        grInfo:JSON.parse(localStorage.getItem('_userinfo'))
+      grInfo: JSON.parse(localStorage.getItem("_userinfo")),
     };
   },
-  props:{
-      ywxh:{
-          type:String
+  props: {
+    ywxh: {
+      type: String,
+    },
+    ywbh: {
+      type: String,
+    },
+    grType: {
+      type: Object,
+      default: () => {
+        return {};
       },
-      ywbh:{
-          type:String
+    },
+    signType: {
+      type: Number,
+    },
+    confirm: {
+      type: Object,
+      default: () => {
+        return {};
       },
-      grType:{
-          type:Object,
-          default: () => {
-            return {};
-        },
-      },
-      signType:{
-          type:Number
-      }
+    },
   },
   created() {},
   mounted: function () {
@@ -77,13 +83,25 @@ export default {
   },
   methods: {
     bindQRCode: function () {
-        let gr={
-            grqch:this.grInfo.grqch,
-            zjhm:this.grInfo.zjhm
-        }
+      let gr;
+      //申请人自己操作
+      if (this.confirm.isYD == "是" || this.confirm.isJD == "是") {
+        gr = {
+          grqch: this.grInfo.grqch,
+          zjhm: this.grInfo.zjhm,
+        };
+      }else{
+        //中介操作
+      }
       //承载页
-      let shareContent = `bitscan/staff/qianzi?ywxh=${this.ywxh}&ywbh=${this.ywbh}&grInfo=${JSON.stringify(gr)}&signType=${this.signType}&grType=${JSON.stringify(this.grType)}`;
-      this.$refs.qrCodeDiv.innerHTML = "";
+      let shareContent = `bitscan/staff/qianzi?ywxh=${this.ywxh}&ywbh=${
+        this.ywbh
+      }&grInfo=${JSON.stringify(gr)}&signType=${
+        this.signType
+      }&grType=${JSON.stringify(this.grType)}`;
+      if (this.$refs.qrCodeDiv) {
+        this.$refs.qrCodeDiv.innerHTML = "";
+      }
       new QRCode(this.$refs.qrCodeDiv, {
         text: encodeURIComponent(shareContent),
         width: 200,
@@ -93,9 +111,9 @@ export default {
         correctLevel: QRCode.CorrectLevel.L, //容错率，L/M/H
       });
     },
-    close(){
-        this.$emit('closeSan',false)
-    }
+    close() {
+      this.$emit("closeSan", false);
+    },
   },
 };
 </script>

@@ -415,6 +415,7 @@ const housesGroupFn = ( data ) => {
 const modulesDataFn = async ( data ) => {
 	let returnModulesData = Object.assign( {}, data );
 	returnModulesData.kdxx = data.kdxx ? data.kdxx : [ ];
+	returnModulesData.zjjg = data.zjjg ? data.zjjg : {jgxx:{},ydzhxx:{},jdzhxx:{}};
 	returnModulesData.zjr = data.zjr ? data.zjr : [ ];
 	returnModulesData.businessinfo = data.businessinfo ? data.businessinfo : {};
 	returnModulesData.xgr = data.xgr ? data.xgr : {};
@@ -1282,6 +1283,11 @@ const saveFn = async (modulesData,hddy,ywxh,ywbh)=>{
 				val.lb = '';
 			}
 		});
+		
+		//如果资金监管没有选择监管银行表示不资金监管
+		if(modulesData.zjjg&&modulesData.zjjg.jgxx&&(modulesData.zjjg.jgxx.dwxh==''||modulesData.zjjg.jgxx.dwxh==null||modulesData.zjjg.jgxx.dwxh==undefined)){
+			modulesData.zjjg = {}
+		}
 		
 		//联动过户
 		modulesData.ldgh.forEach(val=>{

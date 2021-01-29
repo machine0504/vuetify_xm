@@ -28,21 +28,6 @@
 				</template>
 			</template>
 			
-			<!-- 资金监管 -->
-			<!-- <template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template>
-					<template>
-						<v-tab :href="`#tab_zjjg_0`" :key="'index_zjjg0'">
-							<span>资金监管</span>
-							<span class="bit-hidden">{{initTabFn(`tab_zjjg_0`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_zjjg_0`" :key="'index_zjjg0'">
-							<zjjg notitle :ref="`tab_zjjg_0`" title="资金监管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName"></zjjg>
-						</v-tab-item>
-					</template>
-				</template>
-			</template> -->
-			
 			<!-- 已登房 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
@@ -151,6 +136,21 @@
 				</template>
 			</template>
 			
+			<!-- 资金监管 -->
+			<!-- <template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template>
+					<template>
+						<v-tab :href="`#tab_zjjg_0`" :key="'index_zjjg0'">
+							<span>资金监管</span>
+							<span class="bit-hidden">{{initTabFn(`tab_zjjg_0`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_zjjg_0`" :key="'index_zjjg0'">
+							<zjjg notitle :ref="`tab_zjjg_0`" title="资金监管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName"></zjjg>
+						</v-tab-item>
+					</template>
+				</template>
+			</template> -->
+			
 			<!-- 合同维护 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template>
@@ -222,7 +222,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjlb_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjlb_0`">
-							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
+							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :confirm="confirmData"></up-load>
 						</v-tab-item>
 					</template>
 				</template>
@@ -246,7 +246,7 @@
 		</v-tabs>
 		
 		<!-- 按钮 -->
-		<scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType"></scan>
+		<scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData"></scan>
 		<btn ref="btn" :btnType="btnType"></btn>
 		
 	</div>
