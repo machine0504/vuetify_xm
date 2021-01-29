@@ -83,7 +83,9 @@ export default {
         }
       //承载页
       let shareContent = `bitscan/staff/qianzi?ywxh=${this.ywxh}&ywbh=${this.ywbh}&grInfo=${JSON.stringify(gr)}&signType=${this.signType}&grType=${JSON.stringify(this.grType)}`;
-      this.$refs.qrCodeDiv.innerHTML = "";
+      if(this.$refs.qrCodeDiv){
+          this.$refs.qrCodeDiv.innerHTML = "";
+      }
       new QRCode(this.$refs.qrCodeDiv, {
         text: encodeURIComponent(shareContent),
         width: 200,
