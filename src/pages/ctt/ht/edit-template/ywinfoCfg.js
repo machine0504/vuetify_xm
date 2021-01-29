@@ -788,10 +788,9 @@ let translateBaseData = (data) => {
         }
         if(htcolResult.dj!=""){
             htcolResult.djdx=digitUppercase(htcolResult.dj)
-            if(ydqResult.cjjg!=""){
-                htcolResult.wk=ydqResult.cjjg-htcolResult.dj
-                htcolResult.wkdx=digitUppercase(htcolResult.wk)
-            }
+        }
+        if(htcolResult.wk!=""){
+            htcolResult.wkdx=digitUppercase(htcolResult.wk)
         }
         if(htcolResult.ycxfkgfk!=""){
             htcolResult.ycxfkgfkdx=digitUppercase(htcolResult.ycxfkgfk)

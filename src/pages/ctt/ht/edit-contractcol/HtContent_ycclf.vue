@@ -42,6 +42,9 @@
 										<bit-input required uppercase auto-grow label="定金" v-model="htnr.dj.ycsjz" suffix="元" :rules="formRules.moneyRules"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input required uppercase auto-grow label="尾款" v-model="htnr.wk.ycsjz" suffix="元" :rules="formRules.moneyRules"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select required label="付款方式" v-model="htnr.fklx.ycsjz" :items="fkfs" @change="fklxChange" :rules="formRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col v-if="htnr.fklx.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
