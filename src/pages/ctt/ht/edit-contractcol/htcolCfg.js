@@ -28,6 +28,7 @@ let htnr_lygclf= {
 }
 let htnr_ycclf= {
         dj:{ycsjmc:'定金',ycsjz:''},
+        wk:{ycsjmc:'尾款',ycsjz:''},
         fklx:{ycsjmc:'付款类型',ycsjz:''},
         ycxfkrq:{ycsjmc:'一次性付款日期',ycsjz:''},
         fqkzfsj1:{ycsjmc:'分期款支付时间1',ycsjz:''},
