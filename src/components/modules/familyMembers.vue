@@ -195,6 +195,7 @@ export default {
 			childrenData:[],
 			dwid:'',
 			dwqch:'',
+			grxh:''
 		};
 	},
 	async created() {
@@ -215,7 +216,7 @@ export default {
 		},
 		//添加配偶
 		async addSpouseFn(){
-			if(this.dwid&&this.dwqch){
+			if(this.dwid&&this.dwqch&&this.grxh){
 				let shareConfig={
 					config3: `请配偶用APP扫描此二维码,加入家庭`
 				}
@@ -244,6 +245,7 @@ export default {
 		      this.childrenData = res.children?res.children:[];
 					this.dwid = res.dwxh;
 					this.dwqch = res.dwqch;
+					this.grxh = res.grxh;
 		    });
 		},
 		//删除配偶
@@ -263,7 +265,7 @@ export default {
 		//保存家庭成员
 		async saveFamilyMembersFn(){
 			if(this.$refs.form_family_members.validate()){
-				await this.$http.post(`/family/saveUnderAgeChildren`,{children:this.childrenData}).then(async res=>{
+				await this.$http.post(`/family/saveUnderAgeChildren`,{children:this.childrenData,grxh:this.grxh}).then(async res=>{
 					await this.getFamily();
 				})
 			}else{
