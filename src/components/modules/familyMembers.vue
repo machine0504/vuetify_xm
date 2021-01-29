@@ -86,7 +86,7 @@
 							</template>
 							<template v-for="(children,index) in childrenData">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" :key="'index_children'+index">
-									<bit-title title="未成年子女">
+									<bit-title :title="`未成年子女`+(+index+1)">
 										<template slot="btn">
 											<div class="tool-btn-div" v-if="canEdit&&(isStaff=='是'||isMiddleman=='是')">
 												<!-- <template v-if="isStaff=='是'">
@@ -195,10 +195,12 @@ export default {
 			childrenData:[],
 			dwid:'',
 			dwqch:'',
-			grxh:''
 		};
 	},
 	async created() {
+		if(!this.data.jtcy){
+			this.$set(this.data,'jtcy',[])
+		}
 		await this.getFamily()
 	},
 	watch: {},
@@ -213,7 +215,7 @@ export default {
 		},
 		//添加配偶
 		async addSpouseFn(){
-			if(this.dwid&&this.dwqch&&this.grxh){
+			if(this.dwid&&this.dwqch){
 				let shareConfig={
 					config3: `请配偶用APP扫描此二维码,加入家庭`
 				}
@@ -242,7 +244,6 @@ export default {
 		      this.childrenData = res.children?res.children:[];
 					this.dwid = res.dwxh;
 					this.dwqch = res.dwqch;
-					this.grxh = res.grxh;
 		    });
 		},
 		//删除配偶
@@ -262,7 +263,7 @@ export default {
 		//保存家庭成员
 		async saveFamilyMembersFn(){
 			if(this.$refs.form_family_members.validate()){
-				await this.$http.post(`/family/saveUnderAgeChildren`,{children:this.childrenData,grxh:this.grxh}).then(async res=>{
+				await this.$http.post(`/family/saveUnderAgeChildren`,{children:this.childrenData}).then(async res=>{
 					await this.getFamily();
 				})
 			}else{
