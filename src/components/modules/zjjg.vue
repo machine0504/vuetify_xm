@@ -231,6 +231,7 @@ export default {
 						this.data.zjjg.ydzhxx.grqch=val.grqch;
 						this.data.zjjg.ydzhxx.zjhm=val.zjhm;
 						this.data.zjjg.ydzhxx.zjlb=val.zjlb;
+						this.data.zjjg.ydzhxx.grxh=val.grxh;
 					}
 				})
 			}else{
@@ -246,12 +247,14 @@ export default {
 						this.data.zjjg.jdzhxx.grqch=val.grqch;
 						this.data.zjjg.jdzhxx.zjhm=val.zjhm;
 						this.data.zjjg.jdzhxx.zjlb=val.zjlb;
+						this.data.zjjg.jdzhxx.grxh=val.grxh;
 					}
 				})
 			}else{
 				this.data.zjjg.jdzhxx.grqch='';
 				this.data.zjjg.jdzhxx.zjhm='';
 				this.data.zjjg.jdzhxx.zjlb='';
+				this.data.zjjg.jdzhxx.grxh='';
 			}
 		},
 		canEdit(){
