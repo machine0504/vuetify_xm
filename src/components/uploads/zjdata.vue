@@ -125,8 +125,15 @@ export default {
       type: [String, Number],
       default: "",
     },
+    confirm:{
+      type:Object,
+      default: () => {
+        return {};
+      },
+    }
   },
   created() {
+    console.log(1234,this.confirm)
     //是否拉取电子证件照
     this.zjlistData = this.zjlbData;
     if (window.baseConfig.versionType.indexOf("铜陵") != -1) {
@@ -135,7 +142,6 @@ export default {
       this.isgetList = false;
     }
     this.isDisplay = this.display;
-    console.log(5123,this.$bit.deviceType)
     if(this.$bit.deviceType=="PC"){
       this.uploadState=true
     }else{
@@ -198,7 +204,9 @@ export default {
     },
     //盐城电子婚姻证明
     getYCmarry(wjmc, wjxh, index) {
-      this.$http
+      //申请人自己操作
+      if(this.confirm.isYD=='是'||this.confirm.isJD=='是'){
+        this.$http
         .post("/adiAllPost/dsj-dzzz-zzxz", {
           CertificateHolderCode: this.grInfo.zjhm,
           CertificateType: "婚姻登记电子证照",
@@ -222,8 +230,9 @@ export default {
               },
             ]);
           }
-          console.log(res);
         });
+      }
+      //中介操作
     },
   },
 };
