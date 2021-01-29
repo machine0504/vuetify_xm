@@ -4,7 +4,7 @@
 		<v-form ref="form_zjjg" lazy-validation>
 			<div class="bit-title">
 				<bit-title v-if="!notitle" :title="title"></bit-title>
-				<span class="tip-span">为了您的资金安全,请进行资金监管。</span>
+				<span class="tip-span">主动放弃资金监管,产生的资金纠纷,需要自行承担。为了您的资金安全,请进行资金监管。</span>
 			</div>
 			<template>
 				<div class="modules-content">
