@@ -1284,6 +1284,11 @@ const saveFn = async (modulesData,hddy,ywxh,ywbh)=>{
 			}
 		});
 		
+		//如果资金监管没有选择监管银行表示不资金监管
+		if(modulesData.zjjg&&modulesData.zjjg.jgxx&&(modulesData.zjjg.jgxx.dwxh==''||modulesData.zjjg.jgxx.dwxh==null||modulesData.zjjg.jgxx.dwxh==undefined)){
+			modulesData.zjjg = {}
+		}
+		
 		//联动过户
 		modulesData.ldgh.forEach(val=>{
 			if(+val.sfyx!=1){
