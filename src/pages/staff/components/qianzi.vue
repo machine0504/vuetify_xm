@@ -37,7 +37,9 @@ export default {
                         .then(async (res4) => {
                             this.$router.replace('/index')
                         });
-                    } else {
+                    } 
+                    //提交管理部门
+                    else if(this.$route.query.signType == 1) {
                       //提交管理部门
                       await this.$loading.show();
                       await this.$bit
@@ -58,6 +60,10 @@ export default {
                             },
                           ]);
                         });
+                    }
+                    //工作人员办理
+                    else if(this.$route.query.signType == 2){
+                        this.$router.replace('/index')
                     }
                   },
                 },

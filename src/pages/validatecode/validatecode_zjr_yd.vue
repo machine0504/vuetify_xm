@@ -198,6 +198,38 @@ export default {
 								await this.$confirm('请选择您要授权的房屋!',[{text:'知道了'}]);
 								return false
 							}
+							if (this.selected.length > 1) {
+								let iszz = false;
+								let zzNo = 0;
+								let hasQT = false;
+								this.selected.forEach(val => {
+									if (val.ghyt&&val.ghyt.indexOf('住宅') != -1) {
+										iszz = true;
+										zzNo++;
+									} else if ((val.ghyt&&val.ghyt.indexOf('车库') == -1 && val.ghyt.indexOf('车位') == -1)||!val.ghyt) {
+										hasQT = true;
+									}
+								});									
+								if (!iszz) {
+									await this.$confirm(`请选择一套住宅!`, [{ text: '知道了' }]);
+									return false;
+								}
+								if (zzNo != 1) {
+									await this.$confirm(`只能有一套住宅!`, [{ text: '知道了' }]);
+									return false;
+								}
+								if (hasQT) {
+									await this.$confirm(`只能选择住宅和车库(或车位)!`, [{ text: '知道了' }]);
+									return false;
+								}
+								this.selected.sort(a => {
+									if (a.ghyt.indexOf('住宅') != -1) {
+										return -1;
+									} else {
+										return 1;
+									}
+								});
+							}
 							//中间人信息
 							let zjrObj = {
 								dwqch:this.zjrData.dwinfo.dwqch,
@@ -213,7 +245,7 @@ export default {
 							for (var index = 0; index < this.selected.length; index++) {
 								let val = this.selected[index];
 								
-								let data = {ywxh: this.ywxh,...val,hdjdydm:val.hdjdydm?val.hdjdydm:'',bdcqzh:'',grqch:this.grInfo.grqch,zjhm:this.grInfo.zjhm};
+								let data = {ywxh: this.ywxh,...val,hdjdydm:val.hdjdydm?val.hdjdydm:'',bdcqzh:''};
 								await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res => {
 										let indexModulesData = await this.$bit.modulesDataFn(res);
 										indexModulesData.ywxh = this.ywxh;

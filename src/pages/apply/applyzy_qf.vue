@@ -231,7 +231,7 @@
 		</v-tabs>
 		
 		<!-- 按钮 -->
-		<scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType"></scan>
+		<scan :ywbh="this.ywbh" :ywxh="this.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType"></scan>
 		<btn ref="btn" :btnType="btnType"></btn>
 		
 	</div>

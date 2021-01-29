@@ -300,6 +300,9 @@ export default {
 			}
 			//判断能否做业务
 			if (item.infoComplete && item.infoComplete == true){
+				if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
+					item.sfcjdyyw = '是';
+				}
 				await this.$http.post('/v2/business/validateCanDone', yzData).then(async res=>{
 					if(this.$route.query.ywxlxh){
 						this.$bit.router.push(`/applyzy_clf?ywxlxh=${this.$route.query.ywxlxh}`, { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
@@ -325,7 +328,7 @@ export default {
 					if (val.ghyt&&val.ghyt.indexOf('住宅') != -1) {
 						iszz = true;
 						zzNo++;
-					} else if (val.ghyt&&val.ghyt.indexOf('车库') == -1 && val.ghyt.indexOf('车位') == -1) {
+					} else if ((val.ghyt&&val.ghyt.indexOf('车库') == -1 && val.ghyt.indexOf('车位') == -1)||!val.ghyt) {
 						hasQT = true;
 					}
 				});
