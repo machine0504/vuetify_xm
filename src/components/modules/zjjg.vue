@@ -190,28 +190,9 @@ export default {
 			return this.$refs.form_zjjg.validate();
 		},
 		async yhDataFn(){
-			this.jgyhData = [
-				{
-					dickey:'',
-					dicvalue:''
-				},
-				{
-					dickey:'1111',
-					dicvalue:'测试银行1'
-				},
-				{
-					dickey:'2222',
-					dicvalue:'测试银行2'
-				},
-				{
-					dickey:'3333',
-					dicvalue:'测试银行3'
-				},
-				{
-					dickey:'4444',
-					dicvalue:'测试银行4'
-				}
-			]
+			if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
+				this.jgyhData = JSON.parse(window.localStorage.getItem('tempSelectList')).clfzjjg;
+			}
 		},
 		async ydDataFn(){
 			this.yd_gr_data =  this.data.yd_gr.filter(val=>{

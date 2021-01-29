@@ -606,8 +606,6 @@ export default {
 									str: `邀请${this.configName.jdStr}授权`,
 									color: '#FF9652',
 									fn: async () => {
-										console.log(this.formValidateFn(),this.modulesData);
-										return false;
 										let shareConfig={
 											config1: '坐落:',
 											config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
