@@ -199,9 +199,6 @@ export default {
 		};
 	},
 	async created() {
-		if(!this.data.jtcy){
-			this.$set(this.data,'jtcy',[])
-		}
 		await this.getFamily()
 	},
 	watch: {},
