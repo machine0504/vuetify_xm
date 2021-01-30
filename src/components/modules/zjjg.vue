@@ -14,6 +14,7 @@
 								<template>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
+											:disabled="!canEdit()"
 											:required="required"
 											label="监管银行" 
 											v-model="data.zjjg.jgxx.dwxh"
@@ -27,6 +28,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
+											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
 											uppercase
@@ -40,6 +42,7 @@
 								<template v-if="yd_gr_data.length>0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
+											:disabled="!canEdit()"
 											:required="required"
 											:label="configName.ydStr+'开户名称'" 
 											v-model="data.zjjg.ydzhxx.grqch"
@@ -53,6 +56,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
+											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
 											:label="configName.ydStr+'开户银行'" 
@@ -62,6 +66,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
+											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
 											:label="configName.ydStr+'银行账号'" 
@@ -73,6 +78,7 @@
 								<template v-if="jd_gr_data.length>0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
+											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
 											:label="configName.jdStr+'开户名称'" 
 											v-model="data.zjjg.jdzhxx.grqch"
@@ -86,6 +92,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
+											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
 											auto-grow 
 											:label="configName.jdStr+'开户银行'" 
@@ -95,6 +102,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
+											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
 											auto-grow 
 											:label="configName.jdStr+'银行账号'" 
@@ -172,13 +180,15 @@ export default {
 			jgyhData:[],
 			yd_gr_data:[],
 			jd_gr_data:[],
-			required:false
+			required:false,
+			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 		};
 	},
 	async created() {
 		await this.yhDataFn();
 		await this.ydDataFn();
 		await this.jdDataFn();
+		console.log('资金监管可编辑:',this.canEdit(),this.canEditYD(),this.canEditJD())
 	},
 	watch: {},
 	mounted() {},
@@ -258,7 +268,29 @@ export default {
 			}
 		},
 		canEdit(){
-			return this.$bit.canEditFn(this.data,this.confirm,this.ywdy);
+			if(this.isMiddleman=='是'&&(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是')){
+				return false;
+			}else{
+				return this.$bit.canEditFn(this.data,this.confirm,this.ywdy);
+			}	
+		},
+		canEditJD(){
+			if(this.isMiddleman=='是'&&(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是')){
+				return false;
+			}else if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+				return true;
+			}else{
+				return this.$bit.canEditJDFn(this.data,this.confirm);
+			}	
+		},
+		canEditYD() {
+			if(this.isMiddleman=='是'&&(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是')){
+				return false;
+			}else if( this.isStaff == "是"&&this.ywdy.hddy.hdwzh == "首活动"&&this.data.hd.hdwzh == "首活动"&&this.$bit.isFQRFn(this.data, this.ywdy.hddy) == "是") {
+		    return true;
+		  } else {
+		    return this.$bit.canEditYDFn(this.data, this.confirm);
+		  }
 		}
 	}
 };
