@@ -9,6 +9,9 @@
 				<bit-input label="业务编号" v-model="ywbh" clearable></bit-input>
 			</v-col>
 			<v-col cols="12" class="py-2">
+				<bit-input label="合同号" v-model="htbh" clearable></bit-input>
+			</v-col>
+			<v-col cols="12" class="py-2">
 				<bit-input label="坐落" v-model="zl" placeholder="模糊查询" clearable></bit-input>
 			</v-col>
 			<v-card-actions class="d-flex justify-space-around">
@@ -73,6 +76,7 @@
 	export default {
 		data: () => ({
 			ywbh: "",
+			htbh: "",
 			zl: "",
 			yewuItems: [],
 			dialog: false,
@@ -99,6 +103,7 @@
 			//重置
 			resetFn() {
 				this.ywbh = "";
+				this.htbh = "";
 				this.zl = "";
 			},
 
@@ -113,7 +118,8 @@
 				let postData = {
 					query: {
 						ywbh: this.ywbh,
-						zl: this.zl
+						zl: this.zl,
+						htbh: this.htbh
 					}
 				};
 				this.p_loadMore(this, "yewuItems", "/v1/business/getAllywforall/page", postData, ifRefresh, null)
