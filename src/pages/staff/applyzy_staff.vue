@@ -385,7 +385,7 @@ export default {
 		async getHouseDetail() {
 			for (var index = 0; index < this.paramData.houseArr.length; index++) {
 				let val = this.paramData.houseArr[index];
-				let data = {...this.paramData,ywxh: this.ywxh,hdjdydm:val.hdjdydm?val.hdjdydm:'',fbm:val.fbm?val.fbm:'',hxh:val.hxh?val.hxh:''};
+				let data = {...this.paramData,ywxh: this.ywxh,...val};
 				let url;
 				if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
 					url = '/businesslpb/getHouseDetail';
