@@ -416,9 +416,9 @@ const modulesDataFn = async ( data ) => {
 	let returnModulesData = Object.assign( {}, data );
 	returnModulesData.kdxx = data.kdxx ? data.kdxx : [ ];
 	returnModulesData.zjjg = data.zjjg ? data.zjjg : {};
-	returnModulesData.zjjg.jgxx = data.zjjg.jgxx ? data.zjjg.jgxx : {};
-	returnModulesData.zjjg.ydzhxx = data.zjjg.ydzhxx ? data.zjjg.ydzhxx : {};
-	returnModulesData.zjjg.jdzhxx = data.zjjg.jdzhxx ? data.zjjg.jdzhxx : {};
+	returnModulesData.zjjg.jgxx = returnModulesData.zjjg.jgxx ? returnModulesData.zjjg.jgxx : {};
+	returnModulesData.zjjg.ydzhxx = returnModulesData.zjjg.ydzhxx ? returnModulesData.zjjg.ydzhxx : {};
+	returnModulesData.zjjg.jdzhxx = returnModulesData.zjjg.jdzhxx ? returnModulesData.zjjg.jdzhxx : {};
 	returnModulesData.zjr = data.zjr ? data.zjr : [ ];
 	returnModulesData.businessinfo = data.businessinfo ? data.businessinfo : {};
 	returnModulesData.xgr = data.xgr ? data.xgr : {};
