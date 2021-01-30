@@ -188,20 +188,8 @@
                       ></bit-radio>
                     </v-col>
                     <!-- 家庭成员 -->
-                    <template
-                      v-if="
-                        (isStaff == '是' || isMiddleman == '是') &&
-                        $bit.isGRFn(gr.zjlb)
-                      "
-                    >
-                      <familyMembers
-                        :data="gr"
-                        :ywdy="ywdy"
-                        :ywbh="ywbh"
-                        :canEdit="canEdit()"
-                        :isStaff="isStaff"
-                        :isMiddleman="isMiddleman"
-                      ></familyMembers>
+                    <template v-if="(isStaff == '是' || isMiddleman == '是'||($bit.isMiddlemanOrStaffFqFn(data)&&$bit.isBRFn(gr))) &&$bit.isGRFn(gr.zjlb)">
+                      <familyMembers :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
                     </template>
                   </template>
                   <!-- 经办人 -->
@@ -488,7 +476,7 @@ export default {
       } else {
         return this.$bit.canEditYDFn(this.data, this.confirm);
       }
-    },
+    }
   },
 };
 </script>

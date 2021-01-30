@@ -550,6 +550,23 @@ const isGRFn = (zjlb)=>{
 		return false;
 	}
 }
+//根据传入的信息判断是否是本人
+const isBRFn = (gr)=>{
+	let grInfo = JSON.parse(storage.getItem('_userinfo'));
+	if(grInfo.grqch==gr.grqch&&grInfo.zjhm==gr.zjhm&&grInfo.zjlb==gr.zjlb){
+		return true;
+	}else{
+		return false;
+	}	
+}
+//业务发起人是否是中介或工作人员
+const isMiddlemanOrStaffFqFn = (modulesData)=>{
+	if(modulesData.xgr.yd_xgr&&(modulesData.xgr.yd_xgr.dwlb=='经纪企业'||modulesData.xgr.yd_xgr.dwlb=='资规局')){
+		return true;
+	}else{
+		return false;
+	}
+}
 
 //是否是首次抵押
 //所有权人与抵押完全匹配 为首次 否则为二次抵押
@@ -1289,7 +1306,10 @@ const saveFn = async (modulesData,hddy,ywxh,ywbh)=>{
 		
 		//如果资金监管没有选择监管银行表示不资金监管
 		if(modulesData.zjjg&&modulesData.zjjg.jgxx&&(modulesData.zjjg.jgxx.dwxh==''||modulesData.zjjg.jgxx.dwxh==null||modulesData.zjjg.jgxx.dwxh==undefined)){
-			modulesData.zjjg = {}
+			modulesData.zjjg.jgxx = {};
+			modulesData.zjjg.ydzhxx = {};
+			modulesData.zjjg.jdzhxx = {};
+			//modulesData.zjjg={};
 		}
 		
 		//联动过户
@@ -1588,6 +1608,8 @@ export default {
 	pluginsInit,
 	returnTodayFn,
 	isGRFn,
+	isBRFn,
+	isMiddlemanOrStaffFqFn,
 	isSCDYFn,
 	isJDFn,
 	isYDFn,

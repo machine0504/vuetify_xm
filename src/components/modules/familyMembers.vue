@@ -9,7 +9,7 @@
 					<v-row class="pa-0 ma-0">
 						<!-- 配偶 -->
 						<template>
-							<template v-if="spouseData.length==0">
+							<template v-if="spouseData.length==0&&canEdit">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 									<bit-title title="添加配偶">
 										<template slot="btn" v-if="canEdit&&(isStaff=='是'||isMiddleman=='是')">
@@ -71,7 +71,7 @@
 						</template>
 						<!-- 未成年子女 -->
 						<template>
-							<template>
+							<template v-if="canEdit">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 									<bit-title title="添加未成年子女">
 										<template slot="btn" v-if="canEdit&&(isStaff=='是'||isMiddleman=='是')">
@@ -98,7 +98,8 @@
 									</bit-title>
 									<v-row class="pa-0 ma-0 mb-2">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input 
+											<bit-input
+												:disabled="!canEdit"
 												required
 												auto-grow 
 												label="姓名" 
@@ -108,6 +109,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select 
+												:disabled="!canEdit"
 												required 
 												auto-grow 
 												label="证件名称" 
@@ -120,6 +122,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input 
+												:disabled="!canEdit"
 												required
 												auto-grow 
 												label="证件号码" 
@@ -195,9 +198,6 @@ export default {
 		};
 	},
 	async created() {
-		if(!this.data.jtcy){
-			this.$set(this.data,'jtcy',[])
-		}
 		await this.getFamily()
 	},
 	watch: {},
@@ -205,10 +205,10 @@ export default {
 	computed:{},
 	methods: {
 		reset() {
-			this.$refs.form_jd_gr2.reset();
+			this.$refs.form_family_members.reset();
 		},
 		validate() {
-			return this.$refs.form_jd_gr2.validate();
+			return this.$refs.form_family_members.validate();
 		},
 		//添加配偶
 		async addSpouseFn(){
@@ -254,20 +254,72 @@ export default {
 		//删除子女
 		async delChildrenFn(children){
 			await this.$loading.show();
-			console.log(children)
-			// children.sfyx = '0';
-			// this.childrenData.splice(this.childrenData.findIndex(val => val.sfyx == '0'), 1);
-			await this.$loading.hide();
-		},
-		//保存家庭成员  子女
-		async saveFamilyMembersFn(){
-			if(this.$refs.form_family_members.validate()){
-				await this.$http.post(`/family/saveUnderAgeChildren`,{children:this.childrenData}).then(async res=>{
+			if(children.grxh){
+				await this.$http.post(`/family/deleteUnderAgeChild`,{grxh: children.grxh}).then(async res=>{
 					await this.getFamily();
 				})
 			}else{
-				await this.$message.warning('请完善未成年子女信息!')
+				children.sfyx = '0';
+				this.childrenData.splice(this.childrenData.findIndex(val => val.sfyx == '0'), 1);
 			}
+			await this.$loading.hide();
+		},
+		//添加未成年子女以及更新子女信息
+		async saveFamilyMembersFn(){
+			if(this.dwid&&this.dwqch){
+				if(this.$refs.form_family_members.validate()){
+					await this.$loading.show();
+				 	await this.updateChildrenFn(async ()=>{
+						await this.saveChildrenFn(async ()=>{
+							await this.getFamily();
+							await this.$loading.hide();
+						})
+					})
+				}else{
+					await this.$message.warning('请完善未成年子女信息!')
+				}
+			}else{
+				await this.$confirm(`请${this.data.grqch}先注册!`,[{text:'知道了'}])
+			}
+			
+		},
+		//新增 子女
+		async saveChildrenFn(callback){
+			let saveData = [];
+			saveData = this.childrenData.filter(val=>{return val.sfyx=='1'});
+			if(saveData.length>0){
+				await this.$http.post(`/family/saveUnderAgeChildren`,{children:saveData,dwxh:this.dwid}).then(async res=>{
+					if(callback){
+						callback();
+					}
+				});
+			}else{
+				if(callback){
+					callback();
+				}
+			}	
+		},
+		//更新子女信息
+		async updateChildrenFn(callback){
+			let updateData = [];
+			updateData = this.childrenData.filter(val=>{return !val.sfyx});
+			if(updateData.length>0){
+				let count = 0;
+				updateData.forEach(async val=>{
+					await this.$http.post(`/family/updateUnderAgeChild`,val).then(async res=>{
+						count++;
+						if(count==updateData.length){
+							if(callback){
+								callback();
+							}
+						}
+					});
+				});
+			}else{
+				if(callback){
+					callback();
+				}
+			}	
 		}
 	}
 };
