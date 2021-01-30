@@ -26,9 +26,6 @@
 												<!-- <template v-if="isStaff=='是'">
 													<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signatureFn(spouse)">签名</v-btn>
 												</template> -->
-												<!-- <template>
-													<v-btn title="移除" class="del-btn px-0" depressed text color="error" @click="delSpouseFn(spouse)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-												</template> -->	
 											</div>	
 										</template>
 									</bit-title>
@@ -228,6 +225,7 @@ export default {
 		addChildrenFn(){
 			this.childrenData.unshift({
 				grqch:'',
+				grxh:'',
 				zjlb:'居民身份证',
 				zjhm:'',
 				lxdh:'',
@@ -256,11 +254,12 @@ export default {
 		//删除子女
 		async delChildrenFn(children){
 			await this.$loading.show();
-			children.sfyx = '0';
-			this.childrenData.splice(this.childrenData.findIndex(val => val.sfyx == '0'), 1);
+			console.log(children)
+			// children.sfyx = '0';
+			// this.childrenData.splice(this.childrenData.findIndex(val => val.sfyx == '0'), 1);
 			await this.$loading.hide();
 		},
-		//保存家庭成员
+		//保存家庭成员  子女
 		async saveFamilyMembersFn(){
 			if(this.$refs.form_family_members.validate()){
 				await this.$http.post(`/family/saveUnderAgeChildren`,{children:this.childrenData}).then(async res=>{
