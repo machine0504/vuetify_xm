@@ -176,6 +176,7 @@ export default {
 		};
 	},
 	async created() {
+		console.log(this.data)
 		await this.yhDataFn();
 		await this.ydDataFn();
 		await this.jdDataFn();
