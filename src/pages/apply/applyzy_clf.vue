@@ -385,7 +385,7 @@ export default {
 		async getHouseDetail() {
 			for (var index = 0; index < this.paramData.houseArr.length; index++) {
 				let val = this.paramData.houseArr[index];
-				let data = {...this.paramData,ywxh: this.ywxh,hdjdydm:val.hdjdydm?val.hdjdydm:'',fbm:val.fbm?val.fbm:'',hxh:val.hxh?val.hxh:''};
+				let data = {...this.paramData,ywxh: this.ywxh,...val};
 				await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;
