@@ -1,5 +1,27 @@
 <template>
 	<v-container fluid class="pt-0">
+		<template >
+			<div class="bit-title">
+				<bit-title title="筛选"></bit-title>
+			</div>
+			<v-col cols="12" class="py-2">
+				<bit-input label="业务编号" v-model="ywbh" placeholder="请输入业务编号" clearable></bit-input>
+			</v-col>
+			<v-col cols="12" class="py-2" v-if="isShowHtbh">
+				<bit-input label="合同号" v-model="htbh" placeholder="请输入合同号" clearable></bit-input>
+			</v-col>
+			<v-col cols="12" class="py-2">
+				<bit-input label="坐落" v-model="zl" placeholder="模糊查询" clearable></bit-input>
+			</v-col>
+			<v-card-actions class="d-flex justify-space-around">
+				<v-btn color="primary" @click="resetFn">
+					重置
+				</v-btn>
+				<v-btn color="primary" @click="doFresh">
+					查询
+				</v-btn>
+			</v-card-actions>
+		</template>
 		<!-- 业务处理 -->
 		<bit-title v-if="zt == 0" :title="$CT.TITLE_YWCL">
 			<template slot="btn">
@@ -10,7 +32,7 @@
 			</template>
 		</bit-title>
 		<!-- 业务反馈-筛选 -->
-		<template v-if="zt == 1">
+		<!-- <template v-if="zt == 1">
 			<div class="bit-title">
 				<bit-title title="筛选"></bit-title>
 			</div>
@@ -25,7 +47,7 @@
 					查询
 				</v-btn>
 			</v-card-actions>
-		</template>
+		</template> -->
 		<!-- 业务反馈 -->
 		<bit-title v-if="zt == 1" :title="$CT.TITLE_YWFK">
 			<!-- <template slot="btn">
@@ -125,6 +147,8 @@
 			TextAreaAutoComplete
 		},
 		data: () => ({
+			htbh: "",
+			zl: "",
 			ywbh: "",
 			zt: 0,
 			llywmc: "",
@@ -138,11 +162,15 @@
 				...validateRules
 			},
 			grInfo: {},
+			isShowHtbh:false
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			this.ywxh = this.$route.query.ywxh;
 			this.llywmc = this.$route.query.llywmc ? this.$route.query.llywmc : "";
+			if(this.llywmc.indexOf('测绘') == -1 && this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('限制') == -1){
+				this.isShowHtbh = true
+			}
 			this.$ctt_dbdhl_init(this, "zt", "zt");
 			//console.log("this.grInfo",this.grInfo)
 			this.doFresh();
@@ -151,6 +179,12 @@
 
 		},
 		methods: {
+			//重置
+			resetFn() {
+				this.ywbh = "";
+				this.htbh = "";
+				this.zl = "";
+			},
 			//动态获取历史意见内容
 			getYjnr(ywxh) {
 				this.$http.post('/v1/business/getAllYjnr', {
@@ -183,7 +217,10 @@
 					postData = {
 						query: {
 							ywxh: this.ywxh,
-							zt: 0
+							zt: 0,
+							ywbh: this.ywbh,
+							htbh: this.htbh,
+							zl: this.zl
 						}
 					}
 				}
@@ -193,6 +230,8 @@
 							ywxh: this.ywxh,
 							zt: 1,
 							ywbh: this.ywbh,
+							htbh: this.htbh,
+							zl: this.zl
 						}
 					}
 				}
