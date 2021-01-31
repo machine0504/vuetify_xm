@@ -92,6 +92,10 @@ export default {
         };
       }else{
         //中介操作
+        gr = {
+          grqch: this.grInfo.grqch,
+          zjhm: this.grInfo.zjhm,
+        };
       }
       //承载页
       let shareContent = `bitscan/staff/qianzi?ywxh=${this.ywxh}&ywbh=${
