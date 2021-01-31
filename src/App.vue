@@ -1,5 +1,5 @@
 <template>
-	<v-app style="width: 100%;height: 100%;">
+	<v-app :class="isYancheng?'yanCheng':'otherCity'" style="width: 100%;height: 100%;">
 		<template v-if="appShow">
 			<!-- appbar -->
 			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show" height="60px">
@@ -154,6 +154,7 @@ export default {
 	data() {
 		return {
 		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
+		isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
 		hiddenLoad:false,
 			//导航抽屉
 	  drawer:false,
@@ -749,9 +750,23 @@ export default {
 	}
 };
 </script>
-<style>
+<style lang="scss">
 @import url('./common/common.css');
 @import url('./common/ctt_dwgr.css');
+.yanCheng{
+	.theme--light.v-app-bar.v-toolbar.v-sheet {
+		background-image: linear-gradient(to left, #40DBD5, #40DBD5, #27CBD6)!important;
+		box-shadow: none!important;
+		color: #ffffff!important;
+	}
+}
+.otherCity{
+	.theme--light.v-app-bar.v-toolbar.v-sheet {
+		background-image: linear-gradient(to left, #FFB85B, #FF9B5B, #FF9652)!important;
+		box-shadow: none!important;
+		color: #ffffff!important;
+	}
+}
 #YSF-BTN-HOLDER {
 	right: 20px!important;
 	top: 12px;
