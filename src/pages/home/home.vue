@@ -73,7 +73,7 @@
               align="center"
               justify="center"
               md="2"
-              v-if="listshow"
+              v-if="listshow&&versionType.indexOf('北海')==-1"
               @click=" () => { $router.push('/jiaoKuan'); } "
             >
               <v-img
@@ -1200,12 +1200,17 @@ export default {
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
               //临时添加
-              let menuarr = [
-              "存量房买卖抵(买卖)",
-              "存量房转移（买卖）",
-              "存量房抵押",
-              "现房抵押",
+              let menuarr;
+            if(this.versionType.indexOf('北海')!==-1){
+              menuarr=["存量房转移（买卖）"]
+            }else{
+              menuarr = [
+                "存量房买卖抵(买卖)",
+                "存量房转移（买卖）",
+                "存量房抵押",
+                "现房抵押",
               ];
+            }
               this.typeArray = showMenu(
                 menuarr,
                 this.typeArray,
