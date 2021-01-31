@@ -14,6 +14,7 @@
 						<v-row class="pa-0 ma-0">
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="自来水用户号" :disabled="!canEdit()" @change="selectWaterData" v-model="water.account"></bit-input>
+								<bit-input auto-grow label="自来水用户坐落" disabled  v-model="water.zl"></bit-input>
 								<bit-input auto-grow label="自来水用户余额" suffix="元" disabled v-model="water.ye"></bit-input>
 								<div style="display:flex;align-items:center" v-if="canEdit()">
 								  <v-checkbox class="mx-2" :disabled="+water.sfyx!=1"></v-checkbox>
@@ -24,6 +25,7 @@
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 							  <bit-input auto-grow label="供电用户号" :disabled="!canEdit()" @change="selectElectricityData" v-model="electricity.account"></bit-input>
+							  <bit-input auto-grow label="供电用户坐落" disabled  v-model="electricity.zl"></bit-input>
 							  <bit-input auto-grow label="供电用户余额" suffix="元" disabled v-model="electricity.ye"></bit-input>
 							  <div style="display:flex;align-items:center" v-if="canEdit()">
 							    <v-checkbox class="mx-2" :disabled="+water.sfyx!=1"></v-checkbox>
@@ -34,6 +36,7 @@
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 							  <bit-input auto-grow label="燃气用户号" :disabled="!canEdit()" @change="selectGasData" v-model="gas.account"></bit-input>
+							  <bit-input auto-grow label="燃气用户坐落" disabled  v-model="gas.zl"></bit-input>
 							  <bit-input auto-grow label="燃气用户余额" suffix="元" disabled v-model="gas.ye"></bit-input>
 							  <div style="display:flex;align-items:center" v-if="canEdit()">
 							    <v-checkbox class="mx-2" :disabled="+water.sfyx!=1"></v-checkbox>
@@ -44,6 +47,7 @@
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 							  <bit-input auto-grow label="有线电视用户号" :disabled="!canEdit()" @change="selectTvData" v-model="tv.account"></bit-input>
+							  <bit-input auto-grow label="有线电视用户坐落" disabled  v-model="tv.zl"></bit-input>
 							  <bit-input auto-grow label="有线电视用户余额" suffix="元" disabled v-model="tv.ye"></bit-input>
 							  <div style="display:flex;align-items:center" v-if="canEdit()">
 							    <v-checkbox class="mx-2" :disabled="+water.sfyx!=1"></v-checkbox>
@@ -112,22 +116,26 @@ export default {
 			water: {
 			  ye: "",
 			  account:"",
-				sfyx:'0'
+				sfyx:'0',
+				zl:""
 			},
 			electricity: {
 			  ye: "",
 			  account:"",
-				sfyx:'0'
+				sfyx:'0',
+				zl:""
 			},
 			gas: {
 			  ye: "",
 			  account:"",
-				sfyx:'0'
+				sfyx:'0',
+				zl:""
 			},
 			tv: {
 			  ye: "",
 			  account:"",
-				sfyx:'0'
+				sfyx:'0',
+				zl:""
 			}
 		};
 	},
@@ -163,7 +171,8 @@ export default {
 		        ye: res.fy.YSFZHYE
 		      });
 					this.water.sfyx = '1';
-		      this.water.ye = res.fy.YSFZHYE;
+			  this.water.ye = res.fy.YSFZHYE;
+			  this.water.zl=res.h.ZL
 		    }).catch(err=>{
 		      this.$confirm('账号错误.014MDX',[{
 					  text: '知道了'
@@ -190,7 +199,8 @@ export default {
 						sfyx:'1'
 		      });
 					this.electricity.sfyx = '1';
-		      this.electricity.ye = res.fy.YSFZHYE;
+			  this.electricity.ye = res.fy.YSFZHYE;
+			  this.electricity.zl=res.h.ZL
 		    }).catch(err=>{
 		      this.$confirm('账号错误.014MDX',[{
 					  text: '知道了'
@@ -216,7 +226,8 @@ export default {
 						sfyx:'1'
 		      });
 					this.gas.sfyx = '1';
-		      this.gas.ye = res.fy.YSFZHYE;
+			  this.gas.ye = res.fy.YSFZHYE;
+			  this.gas.zl=res.h.ZL
 		    }).catch(err=>{
 		      this.$confirm('账号错误.014MDX',[{
 					  text: '知道了'
@@ -242,7 +253,8 @@ export default {
 						sfyx:'1'
 		      });
 					this.tv.sfyx = '1';
-		      this.tv.ye = res.fy.YSFZHYE;
+			  this.tv.ye = res.fy.YSFZHYE;
+			  this.tv.zl=res.h.ZL
 		    }).catch(err=>{
 		      this.$confirm('账号错误.014MDX',[{
 					  text: '知道了'

@@ -3,7 +3,8 @@
     <v-row no-gutters>
       <v-col cols="12">
         <v-form>
-          <v-img @click="test" src="../../assets/banner.png" width="100%" :height="height"></v-img>
+          <v-img v-if="isYancheng" @click="test" src="../../assets/bannerYanCheng.png" width="100%" :height="height"></v-img>
+          <v-img v-else @click="test" src="../../assets/banner.png" width="100%" :height="height"></v-img>
           <v-row>
             <v-col
               :cols="cols"
@@ -72,7 +73,7 @@
               align="center"
               justify="center"
               md="2"
-              v-if="listshow"
+              v-if="listshow&&versionType.indexOf('北海')==-1"
               @click=" () => { $router.push('/jiaoKuan'); } "
             >
               <v-img
@@ -303,6 +304,7 @@ export default {
   },
   data() {
     return {
+      isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
 			grInfo: {},
       height: 150,
       listshow: true,
@@ -1198,12 +1200,17 @@ export default {
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
               //临时添加
-              let menuarr = [
-              "存量房买卖抵(买卖)",
-              "存量房转移（买卖）",
-              "存量房抵押",
-              "现房抵押",
+              let menuarr;
+            if(this.versionType.indexOf('北海')!==-1){
+              menuarr=["存量房转移（买卖）"]
+            }else{
+              menuarr = [
+                "存量房买卖抵(买卖)",
+                "存量房转移（买卖）",
+                "存量房抵押",
+                "现房抵押",
               ];
+            }
               this.typeArray = showMenu(
                 menuarr,
                 this.typeArray,
