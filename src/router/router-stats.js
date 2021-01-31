@@ -14,6 +14,10 @@ export default [
 		name: 'bjxl',
 		component: () => import('@/pages/stats/bjxl')
 	},{
+		path: '/rank',
+		name: 'rank',
+		component: () => import('@/pages/stats/rank')
+	},{
 		path: '/zjrank',
 		name: 'zjrank',
 		component: () => import('@/pages/stats/zjrank'),
