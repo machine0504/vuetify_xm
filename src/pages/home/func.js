@@ -38,7 +38,11 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                                     ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
                                     : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
                             } catch (e) {
-                                return require("../../assets/icon.png")
+                                if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+                                    return require("../../assets/iconYanCheng.png")
+                                }else{
+                                    return require("../../assets/icon.png")
+                                }
                             }
                         }())
                     });
@@ -70,7 +74,12 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                                     ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
                                     : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
                             } catch (e) {
-                                return require("../../assets/icon.png")
+                                if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+                                    return require("../../assets/iconYanCheng.png")
+                                }else{
+                                    return require("../../assets/icon.png")
+                                }
+                                
                             }
                         }())
                     });
@@ -88,7 +97,7 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                 Vue.prototype.$bit.router.push('/list_xf?ywxh=15951&ywxlxh=18297')
             },
             show:true,
-            src:require("../../assets/icon.png")
+            src: window.baseConfig.versionType.indexOf('盐城')!=-1 ? require('../../assets/iconYanCheng.png'):require('../../assets/icon.png')
         })
     }
     return typeArray
@@ -117,7 +126,11 @@ function menuRouter1(res, grlb, typeArray, shzt) {
                                 ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
                                 : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
                         } catch (e) {
-                            return require("../../assets/icon.png")
+                            if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+                                return require("../../assets/iconYanCheng.png")
+                            }else{
+                                return require("../../assets/icon.png")
+                            }
                         }
                     }())
                 });
@@ -142,7 +155,11 @@ function menuRouter1(res, grlb, typeArray, shzt) {
                                 ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
                                 : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
                         } catch (e) {
-                            return require("../../assets/icon.png")
+                            if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+                                return require("../../assets/iconYanCheng.png")
+                            }else{
+                                return require("../../assets/icon.png")
+                            }
                         }
                     }())
                 });
@@ -172,7 +189,7 @@ function menuRouter2(res, typeArray, shzt) {
                         }
                     },
                     show: true,
-                    src: require('../../assets/icon.png')
+                    src: window.baseConfig.versionType.indexOf('盐城')!=-1 ? require('../../assets/iconYanCheng.png'):require('../../assets/icon.png')
                 });
             } else {
                 typeArray.push({
@@ -190,7 +207,7 @@ function menuRouter2(res, typeArray, shzt) {
                         }
                     },
                     show: true,
-                    src: require('../../assets/icon.png')
+                    src: window.baseConfig.versionType.indexOf('盐城')!=-1 ? require('../../assets/iconYanCheng.png'):require('../../assets/icon.png')
                 });
             }
         }
@@ -231,7 +248,11 @@ function menuRouter3(res, typeArray, shzt) {
                             .replace("+", "")
                             .replace("/", "")}.svg`);
                     } catch (e) {
-                        return require("../../assets/icon.png");
+                        if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+                            return require("../../assets/iconYanCheng.png")
+                        }else{
+                            return require("../../assets/icon.png")
+                        }
                     }
                 })(),
             });
@@ -282,7 +303,11 @@ function userRouter(res, grlb, typeArray, shzt) {
                                 ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
                                 : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
                         } catch (e) {
-                            return require("../../assets/icon.png")
+                            if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+                                return require("../../assets/iconYanCheng.png")
+                            }else{
+                                return require("../../assets/icon.png")
+                            }
                         }
                     }())
                 });
@@ -307,7 +332,11 @@ function userRouter(res, grlb, typeArray, shzt) {
                                 ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
                                 : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
                         } catch (e) {
-                            return require("../../assets/icon.png")
+                            if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+                                return require("../../assets/iconYanCheng.png")
+                            }else{
+                                return require("../../assets/icon.png")
+                            }
                         }
                     }())
                 });
