@@ -415,6 +415,10 @@ const housesGroupFn = ( data ) => {
 const modulesDataFn = async ( data ) => {
 	let returnModulesData = Object.assign( {}, data );
 	returnModulesData.kdxx = data.kdxx ? data.kdxx : [ ];
+	returnModulesData.zjjg = data.zjjg ? data.zjjg : {};
+	returnModulesData.zjjg.jgxx = returnModulesData.zjjg.jgxx ? returnModulesData.zjjg.jgxx : {};
+	returnModulesData.zjjg.ydzhxx = returnModulesData.zjjg.ydzhxx ? returnModulesData.zjjg.ydzhxx : {};
+	returnModulesData.zjjg.jdzhxx = returnModulesData.zjjg.jdzhxx ? returnModulesData.zjjg.jdzhxx : {};
 	returnModulesData.zjr = data.zjr ? data.zjr : [ ];
 	returnModulesData.businessinfo = data.businessinfo ? data.businessinfo : {};
 	returnModulesData.xgr = data.xgr ? data.xgr : {};
@@ -541,6 +545,23 @@ const returnTodayFn = ()=>{
 const GR_ZJLB_LIST = ['居民身份证','港澳台身份证','护照','户口簿','军官证（士兵证）','军官证','来往大陆通行证','香港居民身份证','澳门居民身份证','军(警)身份证','台胞证']
 const isGRFn = (zjlb)=>{
 	if(zjlb&&GR_ZJLB_LIST.indexOf(zjlb)!=-1){
+		return true;
+	}else{
+		return false;
+	}
+}
+//根据传入的信息判断是否是本人
+const isBRFn = (gr)=>{
+	let grInfo = JSON.parse(storage.getItem('_userinfo'));
+	if(grInfo.grqch==gr.grqch&&grInfo.zjhm==gr.zjhm&&grInfo.zjlb==gr.zjlb){
+		return true;
+	}else{
+		return false;
+	}	
+}
+//业务发起人是否是中介或工作人员
+const isMiddlemanOrStaffFqFn = (modulesData)=>{
+	if(modulesData.xgr.yd_xgr&&(modulesData.xgr.yd_xgr.dwlb=='经纪企业'||modulesData.xgr.yd_xgr.dwlb=='资规局')){
 		return true;
 	}else{
 		return false;
@@ -1283,6 +1304,14 @@ const saveFn = async (modulesData,hddy,ywxh,ywbh)=>{
 			}
 		});
 		
+		//如果资金监管没有选择监管银行表示不资金监管
+		if(modulesData.zjjg&&modulesData.zjjg.jgxx&&(modulesData.zjjg.jgxx.dwxh==''||modulesData.zjjg.jgxx.dwxh==null||modulesData.zjjg.jgxx.dwxh==undefined)){
+			modulesData.zjjg.jgxx = {};
+			modulesData.zjjg.ydzhxx = {};
+			modulesData.zjjg.jdzhxx = {};
+			//modulesData.zjjg={};
+		}
+		
 		//联动过户
 		modulesData.ldgh.forEach(val=>{
 			if(+val.sfyx!=1){
@@ -1579,6 +1608,8 @@ export default {
 	pluginsInit,
 	returnTodayFn,
 	isGRFn,
+	isBRFn,
+	isMiddlemanOrStaffFqFn,
 	isSCDYFn,
 	isJDFn,
 	isYDFn,

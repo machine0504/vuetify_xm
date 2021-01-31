@@ -207,7 +207,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjlb_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjlb_0`">
-							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh"></up-load>
+							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" :confirm="confirmData"></up-load>
 						</v-tab-item>
 					</template>
 				</template>
@@ -231,7 +231,7 @@
 		</v-tabs>
 		
 		<!-- 按钮 -->
-		<scan :ywbh="this.ywbh" :ywxh="this.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType"></scan>
+		<scan :ywbh="this.ywbh" :ywxh="this.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData"></scan>
 		<btn ref="btn" :btnType="btnType"></btn>
 		
 	</div>
@@ -386,7 +386,7 @@ export default {
 		async getHouseDetail() {
 			for (var index = 0; index < this.paramData.houseArr.length; index++) {
 				let val = this.paramData.houseArr[index];
-				let data = {...this.paramData,ywxh: this.ywxh,hdjdydm:val.hdjdydm?val.hdjdydm:'',fbm:val.fbm?val.fbm:'',hxh:val.hxh?val.hxh:''};
+				let data = {...this.paramData,ywxh: this.ywxh,...val};
 				await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;

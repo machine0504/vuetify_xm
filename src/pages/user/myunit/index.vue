@@ -1,5 +1,6 @@
 <template>
-  <v-container>
+  <!-- <v-touch  class="wrapper" style="touch-action: pan-y !important;" :swipeleft="swiperleft" :swiperight="swiperright"> -->
+   <v-container>
     <v-card elevation="12" style="margin-bottom: 16px" v-if="nousershow">
       <v-card-title>
         <span class="headline">单位信息管理</span>
@@ -291,9 +292,13 @@
         </v-list-item-group>
       </v-list>
     </v-card>
-  </v-container>
+   </v-container>
+  <!-- </v-touch> -->
 </template>
 <script>
+// import Vue from 'vue'
+// import VueTouch from 'vue-touch'
+// Vue.use(VueTouch, {name: 'v-touch'})
 export default {
   data: () => {
     return {
@@ -505,6 +510,12 @@ export default {
     });
   },
   methods: {
+    // swiperleft(){
+    //   console.log('left')
+    // },
+    // swiperright(){
+    //   console.log('right')
+    // },
     //切换页数
     changePage() {
       this.$http

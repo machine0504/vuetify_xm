@@ -28,21 +28,6 @@
 				</template>
 			</template>
 			
-			<!-- 资金监管 -->
-			<!-- <template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template>
-					<template>
-						<v-tab :href="`#tab_zjjg_0`" :key="'index_zjjg0'">
-							<span>资金监管</span>
-							<span class="bit-hidden">{{initTabFn(`tab_zjjg_0`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_zjjg_0`" :key="'index_zjjg0'">
-							<zjjg notitle :ref="`tab_zjjg_0`" title="资金监管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName"></zjjg>
-						</v-tab-item>
-					</template>
-				</template>
-			</template> -->
-			
 			<!-- 已登房 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
@@ -151,6 +136,21 @@
 				</template>
 			</template>
 			
+			<!-- 资金监管 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1">
+					<template>
+						<v-tab :href="`#tab_zjjg_0`" :key="'index_zjjg0'">
+							<span>资金监管</span>
+							<span class="bit-hidden">{{initTabFn(`tab_zjjg_0`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_zjjg_0`" :key="'index_zjjg0'">
+							<zjjg notitle :ref="`tab_zjjg_0`" title="资金监管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName"></zjjg>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+			
 			<!-- 合同维护 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template>
@@ -246,7 +246,7 @@
 		</v-tabs>
 		
 		<!-- 按钮 -->
-		<scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType"></scan>
+		<scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData"></scan>
 		<btn ref="btn" :btnType="btnType"></btn>
 		
 	</div>
@@ -272,7 +272,7 @@ import scan from '@/components/modules/scan.vue';
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,scan },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan },
 	data() {
 		return {
 			tabArr:[],
@@ -430,9 +430,6 @@ export default {
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				this.modulesData = await this.$bit.modulesDataFn(res);
-				this.modulesData.zjr = [{
-					zjrlb:'保证企业'
-				}]
 				this.isFQR = this.$bit.isFQRFn(res,this.ywdy.hddy);
 			})
 			if (callback) {

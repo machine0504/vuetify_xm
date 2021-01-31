@@ -20,6 +20,7 @@
 				<v-spacer></v-spacer>
 				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
 					<template v-if="+appBar.logoType == 1">
+						<v-btn icon color="pink" style="margin: 0 1px;" @click="()=>{$router.replace('/rank')}"><v-icon style="color: #fff;">mdi-chart-line</v-icon></v-btn>
 						<v-btn icon style="color: #fff;letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="showOverlayCity">
 							<v-icon style="color: #fff;" size="20">mdi-database-marker</v-icon>
 							{{ dqCity }}

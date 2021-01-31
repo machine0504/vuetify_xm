@@ -325,7 +325,9 @@ export default {
       //当前单位审核状态
       shzt:"",
       //是否显示签章
-      signshow:false
+      signshow:false,
+      //
+      versionType: window.baseConfig.versionType,
     };
   },
   async created() {
@@ -1121,14 +1123,20 @@ export default {
             this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
             let arrdata=this.typeArray
             //临时添加
-            let menuarr = [
-              "存量房买卖抵(买卖)",
-              "存量房转移（买卖）",
-              "现房买卖",
-              // "现房买卖抵(抵押)",
-              "现房买卖抵(买卖)",
-              e.dwinfo.dwlb==='有房家庭'?"拆迁安置房办证":''
-            ];
+            let menuarr;
+            if(this.versionType.indexOf('北海')!==-1){
+              menuarr=["存量房转移（买卖）"]
+            }
+            else{
+                menuarr= [
+                "存量房买卖抵(买卖)",
+                "存量房转移（买卖）",
+                "现房买卖",
+                // "现房买卖抵(抵押)",
+                "现房买卖抵(买卖)",
+                e.dwinfo.dwlb==='有房家庭'?"拆迁安置房办证":''
+              ];
+            }
             this.typeArray = showMenu(
               menuarr,
               this.typeArray,

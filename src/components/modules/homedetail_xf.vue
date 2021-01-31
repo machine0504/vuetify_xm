@@ -105,9 +105,42 @@
                 <v-row class="pa-0 ma-0">
                   <!-- 成员 -->
                   <template>
+                    <v-col class="pa-0 px-2" cols="12" style="display:flex;justify-content: flex-end;">
+                      <v-btn
+                        class="mx-2"
+                        dark
+                        color="cyan"
+                        @click="editCont(item.grxh)"
+                        v-if="editGrxh != item.grxh"
+                        style="display:block"
+                      >
+                        修改
+                      </v-btn>
+                      <v-btn
+                        class="mx-2"
+                        dark
+                        color="green"
+                        @click="
+                          saveCont(item.grxh, item.grqch, item.zjhm, item.lxdh)
+                        "
+                        v-if="editGrxh == item.grxh"
+                        style="display:block"
+                      >
+                        保存
+                      </v-btn>
+                      <v-btn
+                        class="mx-2"
+                        dark
+                        color="error"
+                        @click="deleteCont(item.grxh)"
+                        style="display:block"
+                      >
+                        删除
+                      </v-btn>
+                    </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input
-                        disabled
+                        :disabled="editGrxh != item.grxh"
                         auto-grow
                         label="姓名"
                         v-model="item.grqch"
@@ -115,7 +148,7 @@
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input
-                        disabled
+                        :disabled="editGrxh != item.grxh"
                         auto-grow
                         label="证件名称"
                         v-model="item.zjlb"
@@ -123,7 +156,7 @@
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input
-                        disabled
+                        :disabled="editGrxh != item.grxh"
                         auto-grow
                         label="证件号码"
                         v-model="item.zjhm"
@@ -131,7 +164,7 @@
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input
-                        disabled
+                        :disabled="editGrxh != item.grxh"
                         auto-grow
                         label="电话号码"
                         v-model="item.lxdh"
@@ -215,7 +248,7 @@
           class="mt-2"
           style="
             display: flex;
-            flex-direction:column ;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             width: 100%;
@@ -226,7 +259,7 @@
             color="indigo"
             class="ma-2 white--text"
             outlined
-            v-if="deviceType=='Mobile'" 
+            v-if="deviceType == 'Mobile'"
             @click="shareFn"
           >
             <v-icon right dark>mdi-share-variant</v-icon>
@@ -256,8 +289,10 @@ export default {
       active: true,
       spouse: {},
       podialog: false,
-      deviceType:'',
-      shareUrl:''
+      deviceType: "",
+      shareUrl: "",
+      //未成年子女更改
+      editGrxh: null,
     };
   },
   props: {
@@ -301,18 +336,51 @@ export default {
     });
   },
   methods: {
+    editCont(grxh) {
+      this.editGrxh = grxh;
+    },
+    async deleteCont(grxh) {
+      await this.$http
+        .post("/family/deleteUnderAgeChild", {
+          grxh: grxh,
+        })
+        .then((res) => {
+          this.getFamily();
+        });
+    },
+    async saveCont(grxh, grqch, zjhm, lxdh) {
+      await this.$http
+        .post("/family/updateUnderAgeChild", {
+          grqch: grqch,
+          zjhm: zjhm,
+          lxdh: lxdh,
+          grxh: grxh,
+        })
+        .then((res) => {
+          this.editGrxh = null;
+          this.getFamily();
+        });
+    },
     bindQRCode: function () {
       //承载页
-      let shareContent=`bitscan/user/joinunit?dwid=${this.grInfo.dwinfo.dwid}&dwqch=${this.grInfo.dwinfo.dwqch}`
-			let sharePageURL = window.baseConfig.versionUrl.replace('/apk/version.json', '/html/index.html');
-      let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(shareContent)}`);
+      let shareContent = `bitscan/user/joinunit?dwid=${this.grInfo.dwinfo.dwid}&dwqch=${this.grInfo.dwinfo.dwqch}`;
+      let sharePageURL = window.baseConfig.versionUrl.replace(
+        "/apk/version.json",
+        "/html/index.html"
+      );
+      let codeContent = encodeURIComponent(
+        `${sharePageURL}?scheme_param=${encodeURIComponent(shareContent)}`
+      );
       //字符串
-			let codeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
-			if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
-				this.shareUrl = codeUrl;
-			}else{
-				this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;
-			}
+      let codeUrl =
+        window.baseConfig.baseUrl +
+        `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
+      if (window.baseConfig.versionType.indexOf("铜陵") != -1) {
+        this.shareUrl = codeUrl;
+      } else {
+        this.shareUrl =
+          window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;
+      }
       new QRCode(this.$refs.qrCodeDiv, {
         text: encodeURIComponent(shareContent),
         width: 200,
@@ -380,9 +448,9 @@ export default {
           }
         });
     },
-		shareFn() {	
-			window.bitPlugins.bitShare({ imageUrl: this.shareUrl });
-		},
+    shareFn() {
+      window.bitPlugins.bitShare({ imageUrl: this.shareUrl });
+    },
   },
 };
 </script>
