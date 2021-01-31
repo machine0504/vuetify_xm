@@ -1,5 +1,5 @@
 <template>
-	<v-app style="width: 100%;height: 100%;">
+	<v-app :class="isYancheng?'yanCheng':'otherCity'" style="width: 100%;height: 100%;">
 		<template v-if="appShow">
 			<!-- appbar -->
 			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show" height="60px">
@@ -14,13 +14,13 @@
 						{{ appBar.title }}
 					</span> -->
 					<v-btn icon color="pink" style="margin: 0 1px;" @click="goUser($event)"><v-icon style="color: #fff;">mdi-account</v-icon></v-btn>
-					<!-- <v-btn icon color="pink" style="margin: 0 1px;" @click="goUser($event)"><v-icon style="color: #fff;">mdi-chart-line</v-icon></v-btn> -->
 				</v-toolbar-title>
 				<div style="color: #fff;position:absolute;top:40px;left:44px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{grqch}}-{{dqjs}}</div>
 				<!-- <div style="color: #fff;position:absolute;top:40px;right:22px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{grqch}}</div> -->
 				<v-spacer></v-spacer>
 				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
 					<template v-if="+appBar.logoType == 1">
+						<v-btn icon color="pink" style="margin: 0 1px;" @click="()=>{$router.replace('/rank')}"><v-icon style="color: #fff;">mdi-chart-line</v-icon></v-btn>
 						<v-btn icon style="color: #fff;letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="showOverlayCity">
 							<v-icon style="color: #fff;" size="20">mdi-database-marker</v-icon>
 							{{ dqCity }}
@@ -155,6 +155,7 @@ export default {
 	data() {
 		return {
 		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
+		isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
 		hiddenLoad:false,
 			//导航抽屉
 	  drawer:false,
@@ -750,9 +751,23 @@ export default {
 	}
 };
 </script>
-<style>
+<style lang="scss">
 @import url('./common/common.css');
 @import url('./common/ctt_dwgr.css');
+.yanCheng{
+	.theme--light.v-app-bar.v-toolbar.v-sheet {
+		background-image: linear-gradient(to left, #40DBD5, #40DBD5, #27CBD6)!important;
+		box-shadow: none!important;
+		color: #ffffff!important;
+	}
+}
+.otherCity{
+	.theme--light.v-app-bar.v-toolbar.v-sheet {
+		background-image: linear-gradient(to left, #FFB85B, #FF9B5B, #FF9652)!important;
+		box-shadow: none!important;
+		color: #ffffff!important;
+	}
+}
 #YSF-BTN-HOLDER {
 	right: 20px!important;
 	top: 12px;
