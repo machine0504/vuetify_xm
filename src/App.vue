@@ -14,13 +14,13 @@
 						{{ appBar.title }}
 					</span> -->
 					<v-btn icon color="pink" style="margin: 0 1px;" @click="goUser($event)"><v-icon style="color: #fff;">mdi-account</v-icon></v-btn>
-					<!-- <v-btn icon color="pink" style="margin: 0 1px;" @click="goUser($event)"><v-icon style="color: #fff;">mdi-chart-line</v-icon></v-btn> -->
 				</v-toolbar-title>
 				<div style="color: #fff;position:absolute;top:40px;left:44px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{grqch}}-{{dqjs}}</div>
 				<!-- <div style="color: #fff;position:absolute;top:40px;right:22px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{grqch}}</div> -->
 				<v-spacer></v-spacer>
 				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
 					<template v-if="+appBar.logoType == 1">
+						<v-btn icon color="pink" style="margin: 0 1px;" @click="()=>{$router.replace('/rank')}"><v-icon style="color: #fff;">mdi-chart-line</v-icon></v-btn>
 						<v-btn icon style="color: #fff;letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="showOverlayCity">
 							<v-icon style="color: #fff;" size="20">mdi-database-marker</v-icon>
 							{{ dqCity }}
