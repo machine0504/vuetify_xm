@@ -19,11 +19,7 @@ html,body{
 	cursor:not-allowed ;
 	box-shadow: none;
 }
-.theme--light.v-app-bar.v-toolbar.v-sheet {
-	background-image: linear-gradient(to left, #FFB85B, #FF9B5B, #FF9652)!important;
-	box-shadow: none!important;
-	color: #ffffff!important;
-}
+
 /* placeholder */
 input::-webkit-input-placeholder,textarea::-webkit-input-placeholder,select::-webkit-input-placeholder{
 		color:rgba(0,0,0,.6) !important;
