@@ -64,6 +64,7 @@ export default {
 			.tip-text {
 				font-size: 14px;
 				color: rgba(0, 0, 0, 0.6);
+				letter-spacing: 0;
 			}
 		}
 		.stripe {
