@@ -154,8 +154,8 @@ export default {
 	name: 'App',
 	data() {
 		return {
-		isBaoJi: null,
-		isYancheng: null,
+		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
+		isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
 		hiddenLoad:false,
 			//导航抽屉
 	  drawer:false,
