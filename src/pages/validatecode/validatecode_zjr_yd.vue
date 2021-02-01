@@ -162,6 +162,9 @@ export default {
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
+				if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+					this.searchData.houseType = '存量房';
+				}
 				if (callback) {
 					callback();
 				}
@@ -169,7 +172,7 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(){
-			await this.$http.post('/v2/business/bdc/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
+			await this.$http.post('/v2/business/bdc/house/list', { ...this.searchData,ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				this.btnTypeFn();
 				this.isLoad = false;
