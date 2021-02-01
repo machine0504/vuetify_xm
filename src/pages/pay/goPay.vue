@@ -233,7 +233,7 @@ watch: {
     this.getPayList();
   },
   async mounted() { 
-    await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
+    await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
             this.ywdy = res;
     })
   },

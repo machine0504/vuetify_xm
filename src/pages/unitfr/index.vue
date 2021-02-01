@@ -150,6 +150,7 @@ export default {
       },
       valid: true,
       isAgree: true,
+      ywdy:{},
     };
   },
   components: {
@@ -182,6 +183,10 @@ export default {
           this.testData.push(res);
         });
     }
+
+    await this.$api.getYwdy({ ywmcxh: this.$route.query.hdxh }).then(async res => {
+        this.ywdy = res;
+    })
   },
   methods: {
     loadData(k) {
@@ -195,9 +200,11 @@ export default {
       this.isAgree = false;
     },
     //同意
-    agree() {
-      this.dialog.flag = true;
-      this.isAgree = true;
+    async agree() {
+      await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{//人脸识别
+        this.dialog.flag = true;
+        this.isAgree = true;
+      })
     },
     //确认
     submit() {
