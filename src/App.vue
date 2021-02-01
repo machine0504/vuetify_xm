@@ -154,8 +154,8 @@ export default {
 	name: 'App',
 	data() {
 		return {
-		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
-		isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
+		isBaoJi: null,
+		isYancheng: null,
 		hiddenLoad:false,
 			//导航抽屉
 	  drawer:false,
@@ -376,6 +376,8 @@ export default {
 					this.overlay_city = false;
 					this.routerShow = false;
 					this.$message.success(`切换到${this.dqCity}成功`);
+					this.isYancheng = window.baseConfig.versionType.indexOf('盐城')!=-1;
+					this.isBaoJi = window.baseConfig.versionType.indexOf('宝鸡')!=-1;
 					this.$bit.pluginsInit();
 					let timer = setTimeout(() => {
 						clearTimeout(timer);
