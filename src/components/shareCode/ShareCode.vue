@@ -72,9 +72,10 @@ export default {
 				this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;
 			}
 			let timer = setTimeout(async ()=>{
+				clearTimeout(timer);
 				this.isLoad = false;
 				await this.$loading.hide();
-			},0)
+			},100)
 		},
 		shareFn() {	
 			window.bitPlugins.bitShare({ imageUrl: this.shareUrl });

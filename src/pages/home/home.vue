@@ -442,8 +442,12 @@ export default {
   },
   methods: {
     async test() {
-      let token = this.$bit.storage.getItem("isToken");
-      console.log(token);
+      // let token = this.$bit.storage.getItem("isToken");
+      // console.log(token);
+      // let url = "http://dzswj.shaanxi.chinatax.gov.cn:8002/app/redirect.do?FxAppId=6a996d4f6bf841908956da18640fa1c3&redirectUrl=http%3A%2F%2Fdzswj.shaanxi.chinatax.gov.cn%3A8002%2Fstatic%2Fpages%2Fsxgs%2Ffcjysb.html%3Fgdslxdm%3D1%26zwbz%3DY" + "&token=" + token;
+      // this.$bit.router.push('/goThreePage',{payUrl: url});
+
+
       // window.bitPlugins.bitKyc({
       //   grqch: "黄祖江",//姓名
       //   zjhm: "510121199602046718"//身份证号
