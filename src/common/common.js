@@ -1311,7 +1311,6 @@ const saveFn = async (modulesData,hddy,ywxh,ywbh)=>{
 			modulesData.zjjg.jdzhxx = {};
 			//modulesData.zjjg={};
 		}
-		
 		//联动过户
 		modulesData.ldgh.forEach(val=>{
 			if(+val.sfyx!=1){
