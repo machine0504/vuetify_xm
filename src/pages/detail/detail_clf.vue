@@ -185,7 +185,7 @@
 						</v-tab>
 						<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
 							<template v-if="ht.lj.indexOf('editContractCol') != -1">
-								<htcol :isComponent="true" :urlStr="ht.lj"></htcol>
+								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
 							</template>
 							<template v-else-if="ht.lj.indexOf('editContract') != -1">
 								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
@@ -913,6 +913,23 @@ export default {
 										}
 									]
 								}	
+							}
+						}
+					}else if(this.confirmData.isFQR=='是'&&this.confirmData.isJJr=='是'){
+						//中介
+						console.log('17-1')
+						if(this.confirmData.jdQlrLen==0){
+							this.btnType = {
+								tip: `请确认以上信息,如实无误!`,
+								btns:[
+									{
+										str: `分享二维码给${this.configName.jdStr}`,
+										color: '#FF9652',
+										fn: async () => {
+											this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`,false);
+										}
+									}
+								]
 							}
 						}
 					}

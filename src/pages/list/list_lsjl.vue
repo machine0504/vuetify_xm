@@ -267,7 +267,7 @@ export default {
 			} else {
 				if(window.baseConfig.versionType.indexOf('盐城')!=-1&&this.grInfo.dwinfo.dwlb=='资规局'){
 					this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else if(item.xgrqllb.split(',')[3]=='经纪企业'){
+				}else if(item.xgrqllb.split(',')[3]=='经纪企业'&&item.sjywmc.indexOf('抵(抵押)')==-1){
 					this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if(item.llywmc.indexOf('现房')!=-1){
 					this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
