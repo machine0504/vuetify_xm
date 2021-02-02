@@ -61,6 +61,12 @@
         <v-btn
           color="blue darken-1"
           dark
+          @click="()=>{$router.push({path:'/unitregister'})}"
+          >新增单位</v-btn
+        >
+        <v-btn
+          color="blue darken-1"
+          dark
           @click="writeData"
           v-if="memberShow && dqdwlb === '有房家庭'"
           >录入未成年信息</v-btn
@@ -468,7 +474,7 @@ export default {
             {
               text: "前往注册",
               onPress: () => {
-                this.$router.replace("/unitregister");
+                this.$router.push({path:"/unitregister"});
               },
             },
             {

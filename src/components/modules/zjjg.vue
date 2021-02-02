@@ -206,14 +206,14 @@ export default {
 		},
 		async ydDataFn(){
 			this.yd_gr_data =  this.data.yd_gr.filter(val=>{
-				if(val.qllb==this.ywdy.hddy.hdczqllb&&val.grlb=='出让方'){
+				if(val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='出让方')||(val.qllb=='抵押权'&&val.grlb=='抵押人'))){
 					return val;
 				}
 			})
 		},
 		async jdDataFn(){
 			this.jd_gr_data =  this.data.jd_gr.filter(val=>{
-				if(val.qllb==this.ywdy.hddy.hdczqllb&&val.grlb=='受让方'){
+				if(val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='受让方')||(val.qllb=='抵押权'&&val.grlb=='抵押权人'))){
 					return val;
 				}
 			})

@@ -151,7 +151,8 @@ export default {
 				{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
 				{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
 				{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
-				{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' }
+				{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
+				{ text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' },
 			];
 		},
 		//根据ywxh获取业务定义
@@ -161,6 +162,9 @@ export default {
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
+				if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+					this.searchData.houseType = '存量房';
+				}
 				if (callback) {
 					callback();
 				}
@@ -168,7 +172,7 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(){
-			await this.$http.post('/v2/business/bdc/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
+			await this.$http.post('/v2/business/bdc/house/list', { ...this.searchData,ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				this.btnTypeFn();
 				this.isLoad = false;

@@ -888,7 +888,7 @@ export default {
 				//抵押权转移 目前已登发起 买卖抵开发商
 				if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					//20210117 第一次分享的时候 抵押人都可以分享给抵押权人 且不需要抵押人同意			
-					if(this.confirmData.isYD=='是'&&(this.confirmData.jdQlrLen==0||this.confirmData.jd_hasty!='是')){
+					if(this.confirmData.isYD=='是'&&this.modulesData.xgr.yd_xgr&&this.modulesData.xgr.yd_xgr.dwlb!='开发企业'&&(this.confirmData.jdQlrLen==0||this.confirmData.jd_hasty!='是')){
 						console.log('9')
 						this.btnType = {
 							tip: `请确认以上信息,如实无误!`,

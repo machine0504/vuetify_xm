@@ -207,7 +207,7 @@ export default {
 		}
 	},
 	async created() {
-		await this.load();
+		// await this.load();
 	},
 	watch:{
 		dqCity(nval){
@@ -376,6 +376,8 @@ export default {
 					this.overlay_city = false;
 					this.routerShow = false;
 					this.$message.success(`切换到${this.dqCity}成功`);
+					this.isYancheng = window.baseConfig.versionType.indexOf('盐城')!=-1;
+					this.isBaoJi = window.baseConfig.versionType.indexOf('宝鸡')!=-1;
 					this.$bit.pluginsInit();
 					let timer = setTimeout(() => {
 						clearTimeout(timer);
@@ -479,54 +481,25 @@ export default {
 		hiddenLoadFn(type){
 			this.hiddenLoad = type;
 		},
-		
-		handleFiles(f) {
-			f.stopPropagation();
-			f.preventDefault();
-			for (var i = 0; i < f.target.files.length; i++) {
-				var reader = new FileReader();
-				reader.onload = (function(theFile) {
-					return function(e) {
-						qrcode.decode(e.target.result);
-						f.target.value = '';
-					};
-				})(f[i]);
-				reader.readAsDataURL(f.target.files[i]);
-			}
-		},
-		htmlEntities(str) {
-			return String(str)
-				.replace(/</g, '&lt;')
-				.replace(/>/g, '&gt;')
-				.replace(/"/g, '&quot;');
-		},
-		read(a) {
-			var html = '';
-			if (a.indexOf('http://') === 0 || a.indexOf('https://') === 0) {
-				html += a;
-			}
-			html = decodeURIComponent(this.htmlEntities(a));
-			console.log(decodeURIComponent(html))
-			//识别结果
-			if (html.indexOf('bitscan') != -1) {
-				if (this.$route.path == '/index') {
-					// 扫码人脸识别
-					this.$bit.router.replace(html.split('bitscan')[1]);	
-				} else {
-					this.$bit.storage.setItem('_topath', html.split('bitscan')[1]);
-					this.$bit.router.replace('/index');
-				}
+		handleFiles(e) {
+			let file = e.target.files[0];
+			let type = file.type.split("/")[0];
+			if (type === "image") {
+				let reader = new FileReader();
+					reader.readAsDataURL(file);
+					const that = this;
+					reader.onload = function () {
+					let valueUrl = this.result;
+					that.$http
+						.post("/common/decodeQRCode", {
+						qrcode: valueUrl.split(",")[1],
+						})
+						.then((res) => {
+							that.$router.replace((decodeURIComponent(res.decodeStr)).split('bitscan')[1])
+						});
+					}
 			} else {
-				this.$confirm(html, [{ text: '好的' }]);
-			}
-		},
-		isCanvasSupported() {
-			var elem = document.createElement('canvas');
-			return !!(elem.getContext && elem.getContext('2d'));
-		},
-		async load() {
-			if (this.isCanvasSupported() && window.File && window.FileReader) {
-				qrcode.callback = this.read;
+				this.$message.error("上传了非图片.014MDX");
 			}
 		},
 
