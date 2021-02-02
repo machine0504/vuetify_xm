@@ -487,6 +487,7 @@ export default {
 				this.tabArr = [];
 				//切换业务细类后重新保存并获取证件列表
 				this.modulesData.ywbh = this.ywbh;
+				console.log(103,this.modulesData)
 				await this.$api.saveData(this.modulesData).then(async res1=>{
 					this.ywbh = res1;
 					//获取合同

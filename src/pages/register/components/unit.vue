@@ -198,7 +198,7 @@ export default {
         .post("/v1/user/register", {
           grqch: this.grqch,
           zjlb: "居民身份证",
-          zjhm: this.Idcard,
+          zjhm: this.Idcard.toLocaleUpperCase(),
           lxdh: this.lxdh,
           dlzh: this.lxdh,
           dlmm: this.dlmm,
@@ -267,7 +267,7 @@ export default {
                 query: {
                   grqch: this.grqch,
                   zjlb: "居民身份证",
-                  zjhm: this.Idcard,
+                  zjhm: this.Idcard.toLocaleUpperCase(),
                   lxdh: this.lxdh,
                   dlzh: this.lxdh,
                   dlmm: this.dlmm
@@ -282,7 +282,7 @@ export default {
     faceConfirm(){
         window.bitPlugins.bitKyc({
           grqch: this.grqch,//姓名
-          zjhm: this.Idcard//身份证号
+          zjhm: this.Idcard.toLocaleUpperCase()//身份证号
         }).then(res=>{
           // alert(res)
           // res = JSON.parse(res);//字符串转对象
@@ -305,7 +305,7 @@ export default {
         .post("/v1/user/register", {
           grqch: this.grqch,
           zjlb: "居民身份证",
-          zjhm: this.Idcard,
+          zjhm: this.Idcard.toLocaleUpperCase(),
           lxdh: this.lxdh,
           wxno: this.wxno,
           dlzh: this.lxdh,
@@ -347,7 +347,7 @@ export default {
           "/v1/user/register/exist",
           {
             type: "idcard",
-            data: this.Idcard
+            data: this.Idcard.toLocaleUpperCase()
           }
         )
         .then(res => {

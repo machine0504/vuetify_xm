@@ -235,28 +235,33 @@ export default {
     };
   },
   created() {
-    console.log(100,this.data)
-    this.data.ldgh.forEach((v,i)=>{
-      if(v.type==='water'){
-        this.water.account=v.accountNo
-        this.water.ye=v.ye
-        this.water.zl=v.zl
-      }else if(v.type==='electricity'){
-        this.electricity.account=v.accountNo
-        this.electricity.ye=v.ye
-        this.electricity.zl=v.zl
-      }else if(v.type==='gas'){
-        this.gas.account=v.accountNo
-        this.gas.ye=v.ye
-        this.gas.zl=v.zl
-      }else{
-        this.tv.account=v.accountNo
-        this.tv.ye=v.ye
-        this.tv.zl=v.zl
+    console.log(100, this.data);
+    this.data.ldgh.forEach((v, i) => {
+      if (v.type === "water") {
+        this.water.account = v.accountNo;
+        this.water.ye = v.ye;
+        //统一展示不动产坐落
+        this.water.zl = this.data.yd_f.zl;
+      } else if (v.type === "electricity") {
+        this.electricity.account = v.accountNo;
+        this.electricity.ye = v.ye;
+        this.electricity.zl = this.data.yd_f.zl;
+      } else if (v.type === "gas") {
+        this.gas.account = v.accountNo;
+        this.gas.ye = v.ye;
+        this.gas.zl = this.data.yd_f.zl;
+      } else {
+        this.tv.account = v.accountNo;
+        this.tv.ye = v.ye;
+        this.tv.zl = this.data.yd_f.zl;
       }
-    })
+    });
   },
-  watch: {},
+  watch: {
+    data(nVal) {
+      this.data = nVal;
+    },
+  },
   mounted() {},
   methods: {
     reset() {
