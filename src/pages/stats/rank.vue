@@ -1,7 +1,8 @@
 <template>
-  <v-card class="mx-auto" width="80%" tile>
+<v-container fluid>
+  <v-card class="mx-auto" width="90%" tile>
     <v-list>
-      <v-subheader>排名</v-subheader>
+      <v-subheader style="font-size: 18px; color: orange">排名</v-subheader>
       <v-list-item-group color="primary">
         <v-list-item v-for="(item, i) in items" :key="i" @click="item.fn">
           <v-list-item-icon>
@@ -14,6 +15,7 @@
       </v-list-item-group>
     </v-list>
   </v-card>
+</v-container>
 </template>
 <script>
 export default {
@@ -26,7 +28,7 @@ export default {
         { text: "银行", icon: "mdi-bank",fn:()=>{
             this.$router.push('yhrank')
         } },
-        { text: "中介机构", icon: "mdi-account",fn:()=>{
+        { text: "中介", icon: "mdi-account",fn:()=>{
             this.$router.push('zjrank')
         } },
       ],

@@ -40,7 +40,6 @@ export default {
                     } 
                     //提交管理部门
                     else if(this.$route.query.signType == 1) {
-                      //提交管理部门
                       await this.$loading.show();
                       await this.$bit
                         .submitFn(
@@ -98,6 +97,7 @@ export default {
     async getMoudls(ywbh) {
       await this.$api.queryDetailData({ ywbh: ywbh }).then(async (res) => {
         this.modulesData = await this.$bit.modulesDataFn(res);
+        console.log(102,this.modulesData)
       });
     },
   },
