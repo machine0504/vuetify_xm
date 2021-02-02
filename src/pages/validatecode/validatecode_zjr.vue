@@ -148,7 +148,7 @@
 						</v-tab>
 						<v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
 							<template v-if="ht.lj.indexOf('editContractCol') != -1">
-								<htcol :isComponent="true" :urlStr="ht.lj"></htcol>
+								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
 							</template>
 							<template v-else-if="ht.lj.indexOf('editContract') != -1">
 								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
@@ -172,7 +172,7 @@
 						</v-tab>
 						<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
 							<template v-if="ht.lj.indexOf('editContractCol') != -1">
-								<htcol :isComponent="true" :urlStr="ht.lj"></htcol>
+								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
 							</template>
 							<template v-else-if="ht.lj.indexOf('editContract') != -1">
 								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
@@ -272,13 +272,14 @@ import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
+import zjjg from '@/components/modules/zjjg.vue';
 import scan from '@/components/modules/scan.vue';
 
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,scan },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan },
 	data() {
 		return {
 			tabArr:[],
