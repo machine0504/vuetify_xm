@@ -76,7 +76,7 @@
                 >
                   <v-checkbox
                     class="mx-2"
-                    :disabled="+water.sfyx != 1"
+                    :disabled="+electricity.sfyx != 1"
                   ></v-checkbox>
                   <span style="font-size: 16px">
                     我已确认以上供电用户号及信息无误,同意线上过户
@@ -110,7 +110,7 @@
                 >
                   <v-checkbox
                     class="mx-2"
-                    :disabled="+water.sfyx != 1"
+                    :disabled="+gas.sfyx != 1"
                   ></v-checkbox>
                   <span style="font-size: 16px">
                     我已确认以上燃气用户号及信息无误,同意线上过户
@@ -144,7 +144,7 @@
                 >
                   <v-checkbox
                     class="mx-2"
-                    :disabled="+water.sfyx != 1"
+                    :disabled="+tv.sfyx != 1"
                   ></v-checkbox>
                   <span style="font-size: 16px">
                     我已确认以上有线电视用户号及信息无误,同意线上过户
@@ -295,10 +295,11 @@ export default {
             accountNo: res.fy.YSFZH,
             zl: res.h.ZL,
             ye: res.fy.YSFZHYE,
+						sfyx:'1'
           });
-          this.water.sfyx = "1";
-          this.water.ye = res.fy.YSFZHYE;
-          this.water.zl = res.h.ZL;
+					this.water.sfyx = "1";
+					this.water.ye = res.fy.YSFZHYE;
+					this.water.zl = res.h.ZL;
           console.log(101,this.data)
         })
         .catch((err) => {
