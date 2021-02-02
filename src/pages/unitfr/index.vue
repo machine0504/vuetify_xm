@@ -201,12 +201,12 @@ export default {
     },
     //同意
     async agree() {
-      // await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{//人脸识别
-      //   this.dialog.flag = true;
-      //   this.isAgree = true;
-      // })
-      this.dialog.flag = true;
-      this.isAgree = true;
+      await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{//人脸识别
+        this.dialog.flag = true;
+        this.isAgree = true;
+      })
+      // this.dialog.flag = true;
+      // this.isAgree = true;
     },
     //确认
     submit() {
