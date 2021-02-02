@@ -102,7 +102,7 @@
 				})
 			},
 			printHt() {
-				console.info("00000")
+				//console.info("00000")
 				if (this.canedit == "true") {
 					let data = {}
 					data.ywbh = this.ywbh
@@ -115,11 +115,11 @@
 				} else {
 					this.isyl="true"
 				}
-                console.info("111111")
+                //console.info("111111")
 			},
 			fanhuiHt() {
 				this.isyl="false"
-				console.info("22222")
+				//console.info("22222")
 			}
 		},
 		watch: {

@@ -892,6 +892,22 @@ export default {
                                 inputDomCfg.value = targetValue
                                 this.setInputDomInnerText(inputDom, targetValue)
                             } else {
+                                if(this.htlx.indexOf("HTMB-MMHT-XF")!=-1||this.htlx.indexOf("HTMB-MMHT-QF")!=-1){
+                                    var ikey=inputDomCfg.valueKey.key
+                                    if(ikey.indexOf("xsxx#")!=-1||ikey.indexOf("ydw#")!=-1||ikey.indexOf("#qlxz")!=-1){
+                                        var iclassVal = inputDom.getAttribute("class");
+                                        iclassVal = iclassVal.replace("color-blue","color-red");
+                                        inputDom.setAttribute("class",iclassVal );
+                                        //console.info('inputDomCfg',inputDomCfg)
+                                        inputDomCfg.inputType=INPUT_TYPE_FREE_INPUT_WITH_HISTORY
+                                        inputDomCfg.value=''
+                                        this.inputCfgInfo[inputId] = inputDomCfg
+                                        inputCfgInfoList[inputId]=inputDomCfg
+                                        if(!onlyYwInfo&&this.isEditable){
+                                            htisEditableList[inputId]=true
+                                        }
+                                    }
+                                 }
                                 inputDomCfg.value = inputDomCfg.value || ''
                                 this.setInputDomInnerText(inputDom)
                             }
@@ -1081,6 +1097,77 @@ export default {
             if(isMsg){
                 this.ywPdfPushTrigger()
             }
+
+        },
+        /**
+         *  保存按钮
+         */
+        async saveHtNolog() {
+            //console.info(this.isEditable)
+            //console.info(this.htlx)
+            if (!this.isEditable) {
+                return
+            }
+            if(this.htlx.indexOf("HTMB-MMHT")==-1){
+                return
+            }
+            //使用原始html更新dom，防止用户自行修改html
+            // this.updateHtmlBeforeSave()
+            let Base64 = require('js-base64').Base64
+            let tmpYwInfo = {}
+            tmpYwInfo.htnr =Base64.encode( this.getEditDom().innerHTML )
+            tmpYwInfo.inputCfg = this.inputCfgInfo
+            tmpYwInfo.checkboxCfgInfo = this.checkboxCfgInfo
+            tmpYwInfo.switchCfgInfo = this.switchCfgInfo
+            tmpYwInfo.wdlb = this.wdlb
+            tmpYwInfo.ywbh = this.ywbh
+            tmpYwInfo.htlx = this.templateId
+            this.ywInfo = {...this.ywInfo,...tmpYwInfo}
+
+            let saveContactDataResp = await saveContractData(tmpYwInfo)
+
+            //处理历史信息保存
+            let newDwData = {}
+            let newGrData = this.history.privateData
+            //查找有变化的数据,转换位单位历史数据和个人数据
+            for (let inputId in this.originInputCfgInfo) {
+                if (this.inputCfgInfo[inputId].value !== this.originInputCfgInfo[inputId].value
+                    && this.inputCfgInfo[inputId].value) {
+                    let newData = {
+                        value: this.inputCfgInfo[inputId].value,
+                        date: moment().format('YYYY-MM-DD HH:mm:ss'),
+                        frequence: 1,
+                    }
+                    //单位数据
+                    newDwData[inputId] = newData
+
+                    console.log(newData)
+                    //个人数据
+                    let repeatItemIndex = null
+                    newGrData[inputId] = newGrData[inputId] || []
+                    for (let index in newGrData[inputId]) {
+                        let item = newGrData[inputId][index]
+                        if (item.value === newData.value) {
+                            newData = {
+                                ...newData,
+                                frequence: item.frequence + 1
+                            }
+                            repeatItemIndex = index
+                            break
+                        }
+                    }
+                    if (repeatItemIndex) {
+                        newGrData[inputId].splice(repeatItemIndex, 1)
+                    }
+                    newGrData[inputId].unshift(newData)
+                }
+            }
+
+            let saveHistoryRes = await newSaveContractHistoryData({
+                mbbm: this.htlx,
+                privateData: newGrData,
+                publicData: newDwData
+            })
 
         },
         async saveContractOnInit() {

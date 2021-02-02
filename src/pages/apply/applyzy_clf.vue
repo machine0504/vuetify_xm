@@ -164,7 +164,7 @@
 								<htcol :isComponent="true" :urlStr="ht.lj" :paramData="paramData" :ref="`tab_htwh_${index}`"></htcol>
 							</template>
 							<template v-else-if="ht.lj.indexOf('editContract') != -1">
-								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+								<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
 							</template>
 							<template v-else>
 								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
