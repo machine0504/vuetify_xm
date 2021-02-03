@@ -55,9 +55,13 @@
                   </span>
                 </div>
                 <div v-else>
-                  <span style="font-size: 16px; margin-left: 4px" v-if="versionType.indexOf('盐城')!=-1&&water.account!=''">
-                    过户前,请仔细阅读<a href="javascript:;" @click.stop="seeWaterAgreement">《自来水用户过户协议》</a>
-                  </span>
+                  <div  v-if="versionType.indexOf('盐城')!=-1&&water.account!=''&&this.confirm.isJD=='是'" style="display: flex; align-items: center">
+                    <!-- 和佟海洋确认过,需要买方有一个点击确认的操作，但无需存入数据库 -->
+                    <v-checkbox class="mx-2"></v-checkbox>
+                    <span style="font-size: 16px;">
+                      已确认信息无误,阅读并同意<a href="javascript:;" @click.stop="seeWaterAgreement">《自来水用户过户协议》</a>
+                    </span>
+                  </div>
                 </div>
               </v-col>
             </v-row>
@@ -271,7 +275,7 @@ export default {
     };
   },
   created() {
-    console.log(100, this.data);
+    console.log(100, this.confirm);
     this.data.ldgh.forEach((v, i) => {
       if (v.type === "water") {
         this.water.account = v.accountNo;
