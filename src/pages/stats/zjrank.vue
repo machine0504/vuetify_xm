@@ -14,9 +14,10 @@
     </v-card-actions>
 
     <div class="bit-title">
-      <bit-title :title="'经济企业排名'"></bit-title>
+      <bit-title :title="'经纪企业排名'"></bit-title>
     </div>
-    <v-card
+    <template v-if="dataList.length>0">
+            <v-card
       class="mb-5"
       v-for="(list, index) in dataList"
       :key="'index1_' + index"
@@ -82,6 +83,10 @@
                 </div>-->
       </v-card-text>
     </v-card>
+    </template>
+    <template v-else>
+        <bit-empty tip="未获取到数据"></bit-empty>
+    </template>
   </div>
 </template>
 

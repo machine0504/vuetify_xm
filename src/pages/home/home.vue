@@ -410,7 +410,7 @@ export default {
     //弹出 提醒用户去查看房屋
     if (this.$route.params.firstlogin && +this.$route.params.firstlogin == 1) {
       delete this.$route.params.firstlogin;
-      this.$confirm("是否需要查看房屋信息?", [
+      this.$confirm("是否需要查看您的房屋信息?", [
         { text: "否" },
         {
           text: "是",
