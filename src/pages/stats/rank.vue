@@ -3,7 +3,7 @@
   <v-card class="mx-auto" width="90%" tile>
     <v-list>
       <v-subheader style="font-size: 18px; color: orange">排名</v-subheader>
-      <v-list-item-group color="primary">
+      <v-list-item-group color="primary" v-model="selectedItem">
         <v-list-item v-for="(item, i) in items" :key="i" @click="item.fn">
           <v-list-item-icon>
             <v-icon v-text="item.icon"></v-icon>
@@ -21,6 +21,7 @@
 export default {
   data() {
     return {
+      selectedItem:0,
       items: [
         { text: "开发企业", icon: "mdi-chemical-weapon",fn:()=>{
             this.$router.push('kfqyrank')
