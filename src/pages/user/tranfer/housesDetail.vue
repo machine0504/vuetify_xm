@@ -290,18 +290,17 @@ export default {
   data() {
     return {
       houseData: {},
-      loadshow:false
+      loadshow:false,
+      listData:{}
     };
   },
   async created () {
+    this.listData=this.$route.query.item;
+    this.listData.czlx='ck'
     await this.$http
-      .post("/businesslpb/getHouseDetail", {
-        fbm: this.$route.query.item.fbm,
-        grqch: this.$route.query.item.grqch,
-        hdjdydm: this.$route.query.item.hdjdydm,
-        ywxh: "15991",
-        zjhm: this.$route.query.item.zjhm,
-      })
+      .post("/businesslpb/getHouseDetail", 
+      this.listData
+      )
       .then((res) => {
         this.houseData = res;
         this.loadshow=true

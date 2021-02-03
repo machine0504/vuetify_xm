@@ -407,19 +407,21 @@ export default {
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
   },
   async mounted() {
-    //弹出绑定单位 勾选菜单或推荐买卖
-    // if (this.$route.params.firstlogin && +this.$route.params.firstlogin == 1) {
-    //   delete this.$route.params.firstlogin;
-    //   this.$confirm("是否需要注册成为单位管理员?", [
-    //     { text: "暂不需要" },
-    //     {
-    //       text: "好的,去注册",
-    //       onPress: () => {
-    //         this.$router.push("unitregister");
-    //       },
-    //     },
-    //   ]);
-    // }
+    //弹出 提醒用户去查看房屋
+    if (this.$route.params.firstlogin && +this.$route.params.firstlogin == 1) {
+      delete this.$route.params.firstlogin;
+      this.$confirm("是否需要查看您的房屋信息?", [
+        { text: "否" },
+        {
+          text: "是",
+          onPress: () => {
+            this.$router.push({
+              path:"/user/myhouses"
+            });
+          },
+        },
+      ]);
+    }
     // await this.getTempSelectList();
     //每次登录弹出提示，是否需要切换体验师
     // if (window.baseConfig.versionType.indexOf("test") !== -1&&localStorage.getItem('isToken')) {
