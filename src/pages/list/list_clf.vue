@@ -78,6 +78,13 @@
 						</template>
 					</template>
 				
+					<!-- 备注 -->
+					<template v-slot:item.bz="{ item }">
+						<template>
+							<span v-if="item.bz" style="color: #ff5252;">{{item.bz}}</span>
+						</template>
+					</template>
+				
 					<!-- 多选车位勾选抵押 -->
 					<template v-slot:item.sfcjdyyw="{ item }">
 						<!-- 业务办理 房 -->
