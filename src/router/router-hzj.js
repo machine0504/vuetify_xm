@@ -121,7 +121,7 @@ export default [
 		component: () => import('../pages/maintain/maintain_btsw')
 	},
 	{
-		path: '/pdfView2',
+		path: '/pdfView2', 
 		name: 'pdfView2',
 		component: () => import('../pages/pdfView/pdfView2')
 	},
@@ -139,5 +139,27 @@ export default [
 		meta: {
 			auth: true
 		}
+	}, {
+		path: '/registerReport',
+		name: 'registerReport',
+		component: ( ) => import( '@/pages/report/registerReport' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/vsitReport',
+		name: 'vsitReport',
+		component: ( ) => import( '@/pages/report/vsitReport' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/workReport',
+		name: 'workReport',
+		component: ( ) => import( '@/pages/report/workReport' ),
+		meta: {
+			auth: true
+		}
 	}, 
+	
 ] 
