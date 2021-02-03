@@ -133,6 +133,14 @@ export default {
                 width: "20%",
                 value: "btns",
               },
+              {
+                text: "备注",
+                align: "center",
+                sortable: false,
+                class: "bit-table-header",
+                width: "20%",
+                value: "bz",
+              }
             ];
             this.listData = res;
             this.isLoad = false;
