@@ -54,6 +54,27 @@
 								<span v-else style="color: #ff5252;font-weight: 700;">否</span>
 							</template>
 						</template>
+						
+						<!-- 备注 -->
+						<template v-slot:item.bz="{ item }">
+							<template>
+								<span v-if="item.bz" style="color: #ff5252;">{{item.bz}}</span>
+							</template>
+						</template>
+						
+						<!-- 多选车位勾选抵押 -->
+						<template v-slot:item.sfcjdyyw="{ item }">
+							<!-- 业务办理 房 -->
+							<template v-if="ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
+								<span style="display: flex;justify-content: center;align-items: center;" v-if="(item.ghyt+'').indexOf('住宅') != -1">{{ sfcjdyywFn('是', item) }}</span>
+								<span style="display: flex;justify-content: center;align-items: center;" v-else>
+									<v-radio-group class="bit-radio nowrap" v-model="item.sfcjdyyw" row>
+										<v-radio label="是" value="是"></v-radio>
+										<v-radio color="#ff5252" label="否" value="否" selected></v-radio>
+									</v-radio-group>
+								</span>
+							</template>
+						</template>
 							
 						<!-- 未获取到或匹配到数据 -->
 						<template v-slot:no-data>
@@ -119,7 +140,6 @@ export default {
 			if (this.$route.query.ywxh&&this.$route.query.tokenInfo) {
 				await this.$loading.show();
 				this.ywxh = this.$route.query.ywxh;
-				this.headerFn();
 				//中介 邀请卖方
 				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 					this.searchData.grqch = this.grInfo.grqch;
@@ -134,6 +154,7 @@ export default {
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
+					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
 						await this.getListDataFn();
 					})	
@@ -144,16 +165,29 @@ export default {
 			}
 		},
 		//初始化header
-		headerFn(val){
-			this.headers = [
-				{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
-				{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
-				{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
-				{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
-				{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
-				{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
-				{ text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' },
-			];
+		headerFn(){
+			if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
+				this.headers = [
+					{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
+					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
+					{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
+					{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
+					{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
+					{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
+					{ text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' },
+					{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcjdyyw' }
+				];
+			}else{
+				this.headers = [
+					{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
+					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
+					{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
+					{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
+					{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
+					{ text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' },
+					{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' }
+				];
+			}
 		},
 		//根据ywxh获取业务定义
 		async getYwdyFn(callback) {
@@ -244,11 +278,39 @@ export default {
 								zjlb: this.zjrData.userinfo.zjlb,
 								zjrlb:'经纪企业'
 							}
+							//判断能否出售
+							let canNext = true;
+							let tipTxt = '';
+							this.selected.forEach(val => {
+								if (!val.infoComplete || val.infoComplete != true) {
+									canNext = false;
+									tipTxt = val.infoCompleteTips;
+								}
+								if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
+									if(this.selected.length>1){
+										if (!val.sfcjdyyw || (val.sfcjdyyw != '是' && val.sfcjdyyw != '否')) {
+											canNext = false;
+											tipTxt = '请勾选车位是否抵押!';
+										}
+									}else{
+										if(!this.selected[0].sfcjdyyw){
+											canNext = false;
+											tipTxt = '请勾选是否抵押!';
+										}else if(this.selected[0].sfcjdyyw!='是'){
+											canNext = false;
+											tipTxt = '您授权的业务需抵押,请仔细核对二维码是否正确!';
+										}
+									}	
+								}	
+							});
+							if(!canNext){
+								await this.$confirm(tipTxt, [{ text: '知道了' }]);
+								return false;
+							}
 							//获取房屋详情
 							await this.$loading.show();
 							for (var index = 0; index < this.selected.length; index++) {
-								let val = this.selected[index];
-								
+								let val = this.selected[index];	
 								let data = {ywxh: this.ywxh,...val};
 								await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res => {
 										let indexModulesData = await this.$bit.modulesDataFn(res);
@@ -315,7 +377,12 @@ export default {
 					callback();
 				}
 			})
-		}
+		},
+		//住宅+车位是否抵押
+		sfcjdyywFn(sfcj, item) {
+			item.sfcjdyyw = sfcj;
+			return sfcj;
+		},
 	}
 };
 </script>

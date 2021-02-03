@@ -699,7 +699,12 @@ const isMiddlemanFn = (modulesData,hddy)=>{
 				} 
 			})
 		}else{
-			isMiddlemanStr = '否';
+			if(modulesData.hd&&modulesData.hd.cjrdwmc==grInfo.dwinfo.dwqch&&modulesData.hd.cjrxh==grInfo.grxh){
+				isMiddlemanStr='是';
+			}else{
+				isMiddlemanStr = '否';
+			}
+			
 		}
 	}else{
 		isMiddlemanStr = '否';
