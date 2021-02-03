@@ -14,7 +14,7 @@
     </v-card-actions>
 
     <div class="bit-title">
-      <bit-title :title="'经济企业排名'"></bit-title>
+      <bit-title :title="'经纪企业排名'"></bit-title>
     </div>
     <v-card
       class="mb-5"

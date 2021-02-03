@@ -25,6 +25,13 @@
           hide-default-footer
           fixed-header
         >
+        		<!-- 备注 -->
+					<template v-slot:item.bz="{ item }">
+						<!-- 业务办理 房 -->
+						<template>
+							<span v-if="item.bz != ''" style="color: #ff5252;font-weight: 700;">{{ item.bz }}</span>
+						</template>
+					</template>
           <template v-slot:item.btns="{ item }">
             <!-- <v-btn class="ml-1 l0" color="primary" @click="goMapFn(item)">
 							地图
