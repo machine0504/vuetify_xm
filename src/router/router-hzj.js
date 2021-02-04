@@ -143,23 +143,14 @@ export default [
 		path: '/registerReport',
 		name: 'registerReport',
 		component: ( ) => import( '@/pages/report/registerReport' ),
-		meta: {
-			auth: true
-		}
 	}, {
 		path: '/vsitReport',
 		name: 'vsitReport',
 		component: ( ) => import( '@/pages/report/vsitReport' ),
-		meta: {
-			auth: true
-		}
 	}, {
 		path: '/workReport',
-		name: 'workReport',
+		name: 'workReport', 
 		component: ( ) => import( '@/pages/report/workReport' ),
-		meta: {
-			auth: true
-		}
 	}, 
 	
 ] 
