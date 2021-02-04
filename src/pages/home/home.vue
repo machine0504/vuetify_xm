@@ -360,6 +360,7 @@ export default {
 					this.grInfo = res;
           await this.topathFn();
           await this.useInitFn();
+          await this.confirmFunc();
         })
         .catch((err) => {});
     }
@@ -407,20 +408,6 @@ export default {
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
   },
   async mounted() {
-    //弹出 提醒用户去查看房屋
-    if(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('有房家庭')!=-1){
-      this.$confirm("是否需要查看您的房屋信息?", [
-        { text: "否" },
-        {
-          text: "是",
-          onPress: () => {
-            this.$router.push({
-              path:"/user/myhouses"
-            });
-          },
-        },
-      ]);
-    }
     // if (this.$route.params.firstlogin && +this.$route.params.firstlogin == 1) {
     //   delete this.$route.params.firstlogin;
     //   this.$confirm("是否需要查看您的房屋信息?", [
@@ -456,6 +443,27 @@ export default {
     // }
   },
   methods: {
+    confirmFunc(){
+      //弹出 提醒用户去查看房屋
+      console.log(858,JSON.parse(localStorage.getItem('_userinfo')))
+      if(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('有房家庭')!=-1){
+        console.log(857,sessionStorage.getItem('confrimHouse'))
+        if(sessionStorage.getItem('confrimHouse')!='1'||sessionStorage.getItem('confrimHouse')==null){
+          sessionStorage.setItem('confrimHouse','1')
+          this.$confirm("是否需要查看您的房屋信息?", [
+            { text: "否" },
+            {
+              text: "是",
+              onPress: () => {
+                this.$router.push({
+                  path:"/user/myhouses"
+                });
+              },
+            },
+          ]);
+        }
+      }
+    },
     async test() {
       // let token = this.$bit.storage.getItem("isToken");
       // console.log(token);
