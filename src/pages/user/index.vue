@@ -100,13 +100,9 @@ export default {
 					text: '确定',
 					onPress: () => {
 						//清除后台token
-						let tempSelectList = this.$bit.storage.getItem('tempSelectList');
 						this.$http.get('/sys/login/logout').then(res => {
 							this.$bit.storage.clear();
 							this.$bit.session.clear();
-							if (tempSelectList) {
-								this.$bit.storage.setItem('tempSelectList', tempSelectList);
-							}
 							this.$router.push('/login');
 						});
 					}
