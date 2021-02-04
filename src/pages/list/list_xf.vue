@@ -76,6 +76,13 @@
 						</template>
 					</template>
 				
+					<!-- 备注 -->
+					<template v-slot:item.bz="{ item }">
+						<template>
+							<span v-if="item.bz" style="color: #ff5252;">{{item.bz}}</span>
+						</template>
+					</template>
+				
 					<!-- 是否已落宗 -->
 					<template v-slot:item.hdjdydm="{ item }">
 						<!-- 业务办理 房 -->
