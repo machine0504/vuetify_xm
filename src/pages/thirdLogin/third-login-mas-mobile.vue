@@ -23,12 +23,8 @@ export default {
 				delete queObj.token;
 				//单点登录
 				console.log('单点登录');
-				let tempSelectList = this.$bit.storage.getItem('tempSelectList');
 				this.$bit.storage.clear();
 				this.$bit.session.clear();
-				if (tempSelectList) {
-					this.$bit.storage.setItem('tempSelectList', tempSelectList);
-				}
 				this.$store.commit('isLogin', false);
 				let DLStr = `?DLSHI=${window.dlshi?window.dlshi:''}&DLQX=${window.dlqx?window.dlqx:''}`;
 				await this.$http.get(`/signIn/mas/signIn/${_wstToken}${DLStr}`).then(async res => {

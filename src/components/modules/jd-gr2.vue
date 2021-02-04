@@ -181,15 +181,18 @@
 												v-model="gr.dz"
 											></bit-input>
 										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showJYZXZ()">
 											<bit-select
 												:disabled="!canEdit()&&+gr.sfyx!=1"
+												required
 												auto-grow 
 												label="交易者性质" 
 												v-model="gr.jyzxz" 
 												:items="tempSelectList.grxz" 
 												itemValue="dickey" 
 												itemText="dickey"
+												noDefault
+												:rules="formRules.NOEmpty"
 											></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">

@@ -45,7 +45,7 @@ const storage = window.localStorage || localStorage;
 router.beforeEach(async (to, from, next)=>{
 	//字典获取
 	if(!Vue.prototype.$bit.storage.getItem('tempSelectList')){
-		await Vue.prototype.$http.get('/dictionary/all', { bitload: false ,errorHandle:false}).then(async res => {
+		await Vue.prototype.$http.get('/dictionary/all', { errorHandle:false}).then(async res => {
 			let tempSelectList = {};
 			for (let dicObj of res) {
 				if (tempSelectList[dicObj.dictype]) {
