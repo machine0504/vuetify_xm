@@ -408,8 +408,7 @@ export default {
   },
   async mounted() {
     //弹出 提醒用户去查看房屋
-    if (this.$route.params.firstlogin && +this.$route.params.firstlogin == 1) {
-      delete this.$route.params.firstlogin;
+    if(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('有房家庭')!=-1){
       this.$confirm("是否需要查看您的房屋信息?", [
         { text: "否" },
         {
@@ -422,6 +421,20 @@ export default {
         },
       ]);
     }
+    // if (this.$route.params.firstlogin && +this.$route.params.firstlogin == 1) {
+    //   delete this.$route.params.firstlogin;
+    //   this.$confirm("是否需要查看您的房屋信息?", [
+    //     { text: "否" },
+    //     {
+    //       text: "是",
+    //       onPress: () => {
+    //         this.$router.push({
+    //           path:"/user/myhouses"
+    //         });
+    //       },
+    //     },
+    //   ]);
+    // }
     // await this.getTempSelectList();
     //每次登录弹出提示，是否需要切换体验师
     // if (window.baseConfig.versionType.indexOf("test") !== -1&&localStorage.getItem('isToken')) {
