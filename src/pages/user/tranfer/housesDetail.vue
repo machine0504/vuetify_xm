@@ -297,6 +297,7 @@ export default {
   async created () {
     this.listData=this.$route.query.item;
     this.listData.czlx='ck'
+    this.listData.ywxh='15991'
     await this.$http
       .post("/businesslpb/getHouseDetail", 
       this.listData
