@@ -7,8 +7,9 @@
       <bit-date label="开始时间" v-model="startDatatime"></bit-date>
       <bit-date label="结束时间" v-model="endDateTime"></bit-date>
     </v-col>
-    <v-card-actions class="d-flex justify-space-around">
+    <v-card-actions>
       <v-btn color="primary" @click="submit"> 查询 </v-btn>
+      <v-btn color="primary" @click="downloadPDf"> 下载PDF </v-btn>
     </v-card-actions>
 
     <div class="bit-title">
@@ -18,9 +19,6 @@
       <v-card-text>
         <v-row class="pa-0 ma-0">
             <!-- PDF -->
-          <v-btn v-if="hasPDF" @click="downloadPDf" class="btnDownload" color="#929191" fab x-small dark>
-              <v-icon>mdi-arrow-down-thick</v-icon>
-          </v-btn>
           <div style="width:100%;hight:400px;" id="demo"></div>
         </v-row>
       </v-card-text>
