@@ -147,6 +147,16 @@ export default {
       endDateTime: "", //结束时间
     };
   },
+  created() {
+    var nowDate = new Date();
+    var year = nowDate.getFullYear();
+    var month =
+      nowDate.getMonth() + 1 < 10
+        ? "0" + (nowDate.getMonth() + 1)
+        : nowDate.getMonth() + 1;
+    var dateStr = year + "-" + month + "-" + "01";
+    this.startDatatime = dateStr;
+  },
   async mounted() {
     await this.init();
   },
@@ -163,14 +173,6 @@ export default {
     //获取办件量列表
     async getFDataFn(callback) {
       let searchObj = {};
-      var nowDate = new Date();
-      var year = nowDate.getFullYear();
-      var month =
-        nowDate.getMonth() + 1 < 10
-          ? "0" + (nowDate.getMonth() + 1)
-          : nowDate.getMonth() + 1;
-      var dateStr = year + "-" + month + "-" + "01";
-      this.startDatatime = dateStr;
       searchObj.startDatatime = this.startDatatime;
       searchObj.endDateTime = this.endDateTime;
 

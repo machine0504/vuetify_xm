@@ -16,7 +16,8 @@
     <div class="bit-title">
       <bit-title :title="'开发企业排名'"></bit-title>
     </div>
-    <v-card
+        <template v-if="dataList.length>0">
+               <v-card
       class="mb-5"
       v-for="(list, index) in dataList"
       :key="'index1_' + index"
@@ -82,6 +83,10 @@
                 </div>-->
       </v-card-text>
     </v-card>
+        </template>
+        <template v-else>
+        <bit-empty tip="未获取到数据"></bit-empty>
+    </template>
   </div>
 </template>
 
@@ -102,6 +107,16 @@ export default {
       endDateTime: "", //结束时间
     };
   },
+  created() {
+    var nowDate = new Date();
+    var year = nowDate.getFullYear();
+    var month =
+      nowDate.getMonth() + 1 < 10
+        ? "0" + (nowDate.getMonth() + 1)
+        : nowDate.getMonth() + 1;
+    var dateStr = year + "-" + month + "-" + "01";
+    this.startDatatime = dateStr;
+  },
   async mounted() {
     await this.init();
   },
@@ -118,14 +133,6 @@ export default {
     //获取办件效率
     async getFDataFn(callback) {
       let searchObj = {};
-      var nowDate = new Date();
-      var year = nowDate.getFullYear();
-      var month =
-        nowDate.getMonth() + 1 < 10
-          ? "0" + (nowDate.getMonth() + 1)
-          : nowDate.getMonth() + 1;
-      var dateStr = year + "-" + month + "-" + "01";
-      this.startDatatime = dateStr;
       searchObj.startDatatime = this.startDatatime;
       searchObj.endDateTime = this.endDateTime;
 
