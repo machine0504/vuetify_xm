@@ -148,7 +148,7 @@
 						</v-tab>
 						<v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
 							<template v-if="ht.lj.indexOf('editContractCol') != -1">
-								<htcol :isComponent="true" :urlStr="ht.lj"></htcol>
+								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
 							</template>
 							<template v-else-if="ht.lj.indexOf('editContract') != -1">
 								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
@@ -172,7 +172,7 @@
 						</v-tab>
 						<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
 							<template v-if="ht.lj.indexOf('editContractCol') != -1">
-								<htcol :isComponent="true" :urlStr="ht.lj"></htcol>
+								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
 							</template>
 							<template v-else-if="ht.lj.indexOf('editContract') != -1">
 								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
@@ -505,10 +505,11 @@ export default {
 			// 4.买方授权后，经纪人填写相关信息
 			// 5.经纪人分享二维码给买卖双方确认
 			// 6.经纪人提交管理部门
+			//7.买卖抵时 抵押有经纪人分享二维码给抵押权人
 			this.btnType = {};
 			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'&&this.modulesData.sfcjdyyw=='是')?true:false;
 			console.log('同意状态:',this.confirmData)
-			if(this.confirmData.isJJr=='是'&&this.confirmData.isFQR=='是'){
+			if(this.confirmData.isJJr=='是'&&this.confirmData.isFQR=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 				if(this.confirmData.yd_qlrsfty=='同意'&&this.confirmData.jd_qlrsfty=='同意'){
 					if(isCA){
 						console.log('1')
@@ -516,7 +517,7 @@ export default {
 							tip: `请确认以上信息,如实无误!`,
 							btns:[
 								{
-									str: `下一步`,
+									str: `分享二维码给抵押权人`,
 									color: '#FF9652',
 									fn: async () => {
 										if(this.formValidateFn()){
@@ -524,10 +525,24 @@ export default {
 											await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 												await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
 													console.log('下手信息:',res);
+													let url;
+													if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+														url = '/validatecode_clf'
+													}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+														url = '/validatecode_xf'
+													}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
+														url = '/validatecode_qf'
+													}
 													await this.$loading.hide();
-													await this.$confirm('提交成功,请继续完成抵押业务!',[{text:'知道了',onPress:async()=>{
-														this.$bit.router.back();
-													}}])
+													if(url){
+														this.$bit.shareCodeFn({
+															config1: '坐落:',
+															config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+															config11: '业务编号:',
+															config22: res.ywbh,
+															config3: `请抵押权人使用APP应用扫描此二维码`
+														}, url, `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`);
+													}													
 												});
 											})
 										}	

@@ -1,6 +1,7 @@
 <template>
   <v-container fluid style="padding:0">
-    <v-row no-gutters>
+    <notice v-if="versionType.indexOf('马鞍山')!=-1" text="房屋属性查询 请关注“马鞍山市不动产登记中心公众号”查询"></notice>
+		<v-row no-gutters>
       <v-col cols="12">
         <v-form>
           <v-img v-if="isYancheng" @click="test" src="../../assets/bannerYanCheng.png" width="100%" :height="height"></v-img>
@@ -281,6 +282,7 @@
 </template>
 <script>
 /* eslint-disable */
+import notice from '@/components/notice/notice.vue';
 import {
   menuRouter,
   menuRouter1,
@@ -299,9 +301,7 @@ import {
   setting
 } from "./func";
 export default {
-  components: {
-    //backTop: () => import("../../components/backtop/index"),
-  },
+  components: {notice},
   data() {
     return {
       isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
@@ -360,25 +360,18 @@ export default {
 					this.grInfo = res;
           await this.topathFn();
           await this.useInitFn();
+          await this.confirmFunc();
         })
         .catch((err) => {});
     }
      else {
       if (window.baseConfig.versionType == "体验区") {
-        let tempSelectList = this.$bit.storage.getItem("tempSelectList");
         this.$bit.storage.clear();
         this.$bit.session.clear();
-        if (tempSelectList) {
-          this.$bit.storage.setItem("tempSelectList", tempSelectList);
-        }
         this.$bit.router.replace("/login");
       } else {
-        let tempSelectList = this.$bit.storage.getItem("tempSelectList");
         this.$bit.storage.clear();
         this.$bit.session.clear();
-        if (tempSelectList) {
-          this.$bit.storage.setItem("tempSelectList", tempSelectList);
-        }
         if (this.$bit.storage.getItem("_fromLogin")) {
           this.$bit.router.replace(
             `${this.$bit.storage.getItem("_fromLogin")}`
@@ -407,15 +400,16 @@ export default {
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
   },
   async mounted() {
-    //弹出绑定单位 勾选菜单或推荐买卖
     // if (this.$route.params.firstlogin && +this.$route.params.firstlogin == 1) {
     //   delete this.$route.params.firstlogin;
-    //   this.$confirm("是否需要注册成为单位管理员?", [
-    //     { text: "暂不需要" },
+    //   this.$confirm("是否需要查看您的房屋信息?", [
+    //     { text: "否" },
     //     {
-    //       text: "好的,去注册",
+    //       text: "是",
     //       onPress: () => {
-    //         this.$router.push("unitregister");
+    //         this.$router.push({
+    //           path:"/user/myhouses"
+    //         });
     //       },
     //     },
     //   ]);
@@ -441,6 +435,27 @@ export default {
     // }
   },
   methods: {
+    confirmFunc(){
+      //弹出 提醒用户去查看房屋
+      console.log(858,JSON.parse(localStorage.getItem('_userinfo')))
+      if(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('有房家庭')!=-1){
+        console.log(857,sessionStorage.getItem('confrimHouse'))
+        if(sessionStorage.getItem('confrimHouse')!='1'||sessionStorage.getItem('confrimHouse')==null){
+          sessionStorage.setItem('confrimHouse','1')
+          this.$confirm("是否需要查看您的房屋信息?", [
+            { text: "否" },
+            {
+              text: "是",
+              onPress: () => {
+                this.$router.push({
+                  path:"/user/myhouses"
+                });
+              },
+            },
+          ]);
+        }
+      }
+    },
     async test() {
       // let token = this.$bit.storage.getItem("isToken");
       // console.log(token);
@@ -1523,16 +1538,12 @@ export default {
     //切换体验师
     async loginFn(logData) {
       await this.$loading.show();
-      let tempSelectList = this.$bit.storage.getItem("tempSelectList");
       await this.$http
         .post("/sys/login/login", logData, { bitload: false })
         .then(async (res1) => {
           await this.$bit.storage.clear();
           await this.$bit.storage.setItem("isLogin", true);
           await this.$bit.storage.setItem("isToken", res1);
-          if (tempSelectList) {
-            await this.$bit.storage.setItem("tempSelectList", tempSelectList);
-          }
           await this.$store.commit("isLogin", true);
           await this.$store.commit("isToken", res1);
           let timer = setTimeout(async () => {
@@ -1551,9 +1562,6 @@ export default {
           await this.$loading.hide();
           await this.$bit.storage.clear();
           await this.$bit.session.clear();
-          if (tempSelectList) {
-            await this.$bit.storage.setItem("tempSelectList", tempSelectList);
-          }
           await this.$confirm("账号切换失败,请重新登录!.014MDX", [
             {
               text: "知道了",

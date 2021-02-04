@@ -693,13 +693,17 @@ const isMiddlemanFn = (modulesData,hddy)=>{
 	if(grInfo.dwinfo.dwlb.indexOf('经纪企业')!=-1){
 		if(modulesData.zjr&&modulesData.zjr.length>0){
 			modulesData.zjr.forEach(val=>{
-				console.log('经纪企业数据1111:',modulesData.zjr,grInfo.dwinfo.dwqch,val.dwqch)
 				if(val.zjrlb=='经纪企业'&&grInfo.dwinfo.dwqch==val.dwqch&&grInfo.grqch==val.grqch&&grInfo.zjhm==val.zjhm){
 					isMiddlemanStr='是';
 				} 
 			})
 		}else{
-			isMiddlemanStr = '否';
+			if(modulesData.xgr&&modulesData.xgr.yd_xgr&&modulesData.xgr.yd_xgr.dwqch==grInfo.dwinfo.dwqch&&modulesData.xgr.yd_xgr.grqch==grInfo.grqch&&modulesData.xgr.yd_xgr.zjhm==grInfo.zjhm){
+				isMiddlemanStr='是';
+			}else{
+				isMiddlemanStr = '否';
+			}
+			
 		}
 	}else{
 		isMiddlemanStr = '否';

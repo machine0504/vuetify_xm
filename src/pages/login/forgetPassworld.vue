@@ -151,7 +151,6 @@ export default {
               account: this.mobilePhone,
               password: this.passworld,
             }).then(async (res2) => {
-              let tempSelectList = this.$bit.storage.getItem("tempSelectList");
               await this.$bit.storage.clear();
               await this.$bit.session.clear();
               await this.$bit.storage.setItem("isLogin", true);
@@ -159,9 +158,6 @@ export default {
               let isLogin = Boolean(localStorage["isLogin"]);
               await this.$store.commit("isLogin", isLogin);
               await this.$store.commit("isToken", res2);
-              if (tempSelectList) {
-                this.$bit.storage.setItem("tempSelectList", tempSelectList);
-              }
               //获取用户信息
               this.$api.getGrInfo().then(async (res3) => {
                 //存到vuex

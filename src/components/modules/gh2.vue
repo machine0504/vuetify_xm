@@ -23,12 +23,16 @@
                   @change="selectWaterData"
                   v-model="water.account"
                 ></bit-input>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input
                   auto-grow
                   label="自来水用户坐落"
                   disabled
                   v-model="water.zl"
                 ></bit-input>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input
                   auto-grow
                   label="自来水用户余额"
@@ -36,6 +40,8 @@
                   disabled
                   v-model="water.ye"
                 ></bit-input>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <div
                   style="display: flex; align-items: center"
                   v-if="canEdit()"
@@ -48,7 +54,18 @@
                     我已确认以上自来水用户号及信息无误,同意线上过户
                   </span>
                 </div>
+                <div v-else>
+                  <div  v-if="versionType.indexOf('盐城')!=-1&&water.account!=''&&this.confirm.isJD=='是'" style="display: flex; align-items: center">
+                    <!-- 和佟海洋确认过,需要买方有一个点击确认的操作，但无需存入数据库 -->
+                    <v-checkbox class="mx-2"></v-checkbox>
+                    <span style="font-size: 16px;">
+                      已确认信息无误,阅读并同意<a href="javascript:;" @click.stop="seeWaterAgreement">《自来水用户过户协议》</a>
+                    </span>
+                  </div>
+                </div>
               </v-col>
+            </v-row>
+            <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input
                   auto-grow
@@ -57,12 +74,16 @@
                   @change="selectElectricityData"
                   v-model="electricity.account"
                 ></bit-input>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input
                   auto-grow
                   label="供电用户坐落"
                   disabled
                   v-model="electricity.zl"
                 ></bit-input>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input
                   auto-grow
                   label="供电用户余额"
@@ -70,6 +91,8 @@
                   disabled
                   v-model="electricity.ye"
                 ></bit-input>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <div
                   style="display: flex; align-items: center"
                   v-if="canEdit()"
@@ -83,6 +106,8 @@
                   </span>
                 </div>
               </v-col>
+            </v-row>
+            <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input
                   auto-grow
@@ -91,12 +116,16 @@
                   @change="selectGasData"
                   v-model="gas.account"
                 ></bit-input>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input
                   auto-grow
                   label="燃气用户坐落"
                   disabled
                   v-model="gas.zl"
                 ></bit-input>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input
                   auto-grow
                   label="燃气用户余额"
@@ -104,6 +133,8 @@
                   disabled
                   v-model="gas.ye"
                 ></bit-input>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <div
                   style="display: flex; align-items: center"
                   v-if="canEdit()"
@@ -117,6 +148,8 @@
                   </span>
                 </div>
               </v-col>
+            </v-row>
+            <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input
                   auto-grow
@@ -125,12 +158,16 @@
                   @change="selectTvData"
                   v-model="tv.account"
                 ></bit-input>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input
                   auto-grow
                   label="有线电视用户坐落"
                   disabled
                   v-model="tv.zl"
                 ></bit-input>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input
                   auto-grow
                   label="有线电视用户余额"
@@ -138,6 +175,8 @@
                   disabled
                   v-model="tv.ye"
                 ></bit-input>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <div
                   style="display: flex; align-items: center"
                   v-if="canEdit()"
@@ -232,10 +271,11 @@ export default {
         sfyx: "0",
         zl: "",
       },
+      versionType: window.baseConfig.versionType,
     };
   },
   created() {
-    console.log(100, this.data);
+    console.log(100, this.confirm);
     this.data.ldgh.forEach((v, i) => {
       if (v.type === "water") {
         this.water.account = v.accountNo;
@@ -273,6 +313,14 @@ export default {
     canEdit() {
       return this.$bit.canEditYDFn(this.data, this.confirm, this.ywdy);
     },
+    seeWaterAgreement() {
+      this.$bit.router.push("/pdf-view", {
+        pdfUrl: encodeURIComponent(
+          window.baseConfig.baseUrl +
+            `/file/downloadpdf?id=2`
+        ),
+      });
+    },
     selectWaterData() {
       if (!this.water.account) {
         this.water.sfyx = "0";
@@ -300,12 +348,12 @@ export default {
             accountNo: res.fy.YSFZH,
             zl: res.h.ZL,
             ye: res.fy.YSFZHYE,
-						sfyx:'1'
+            sfyx: "1",
           });
-					this.water.sfyx = "1";
-					this.water.ye = res.fy.YSFZHYE;
-					this.water.zl = res.h.ZL;
-          console.log(101,this.data)
+          this.water.sfyx = "1";
+          this.water.ye = res.fy.YSFZHYE;
+          this.water.zl = res.h.ZL;
+          console.log(101, this.data);
         })
         .catch((err) => {
           this.$confirm("账号错误.014MDX", [
