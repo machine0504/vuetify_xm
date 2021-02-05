@@ -335,8 +335,8 @@ export default {
 	methods: {
 		//新增
 		close(data){
-			this.qianZiScan=data
-			this.$bit.router.replace('/list_lsjl');
+			this.qianZiScan=data;
+			this.init();
 		},
 		//初始化tab
 		initTabFn(refTab){

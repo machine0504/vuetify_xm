@@ -1034,6 +1034,9 @@ export default {
             }
             //使用原始html更新dom，防止用户自行修改html
             // this.updateHtmlBeforeSave()
+
+            this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace(/【自由输入】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;').replace(/【读取历史数据】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;')
+
             let Base64 = require('js-base64').Base64
             let tmpYwInfo = {}
             tmpYwInfo.htnr =Base64.encode( this.getEditDom().innerHTML )
@@ -1113,6 +1116,9 @@ export default {
             }
             //使用原始html更新dom，防止用户自行修改html
             // this.updateHtmlBeforeSave()
+
+            this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace(/【自由输入】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;').replace(/【读取历史数据】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;')
+
             let Base64 = require('js-base64').Base64
             let tmpYwInfo = {}
             tmpYwInfo.htnr =Base64.encode( this.getEditDom().innerHTML )
@@ -1171,6 +1177,7 @@ export default {
 
         },
         async saveContractOnInit() {
+            this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace(/【自由输入】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;').replace(/【读取历史数据】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;')
             let Base64 = require('js-base64').Base64
             let tmpYwInfo = {}
             tmpYwInfo.htnr =Base64.encode( this.getEditDom().innerHTML)
@@ -1282,6 +1289,7 @@ export default {
                         switchCfgInfoList[keyValueObj.keybm] = keyValue2SwitchConfig(keyValueObj)
                     }
                 }
+
 
                 //加载已有的内容
                 this.inputCfgInfo = editInputCfg

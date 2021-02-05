@@ -18,7 +18,9 @@ const HJ_LIST_NO = [];
 //EMS
 const EMS_LIST = ['体验区','全部'];
 const EMS_LIST_NO = ['连云港','盐城'];
-
+//交易者性质
+const JYZXZ_LIST = ['体验区','北海'];
+const JYZXZ_LIST_NO = [];
 
 //================//
 //===== 方法 =====//
@@ -75,7 +77,14 @@ const showEMS = ()=>{
 		return false;
 	}
 }
-
+//交易者性质
+const showJYZXZ = ()=>{
+	if(containVersionTypeFn(JYZXZ_LIST,JYZXZ_LIST_NO)){
+		return true;
+	}else{
+		return false;
+	}
+}
 
 
 
@@ -84,5 +93,6 @@ export default{
 	showZFTC,
 	showSZC,
 	showHJ,
-	showEMS
+	showEMS,
+	showJYZXZ
 }

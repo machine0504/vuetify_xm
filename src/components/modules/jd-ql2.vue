@@ -24,7 +24,7 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
-											:disabled="!canEdit()&&+ql.sfyx!=1"
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 											noDefault
 											required
 											auto-grow
@@ -39,26 +39,27 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
-											:disabled="!canEdit()&&+ql.sfyx!=1"
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 											noDefault
-											required
+											:required="canEdit(ql)"
 											auto-grow
 											label="共有情况"
 											v-model="ql.gyqk"
 											:items="tempSelectList.gyqk"
 											itemValue="dicvalue"
 											itemText="dickey"
-											:rules="formRules.NOEmpty"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ql.gyqk == '按份共有'">
 										<bit-input
-											:disabled="!canEdit()&&+ql.sfyx!=1"
-											required
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)"
 											auto-grow 
 											label="共有份额" 
 											v-model="ql.gyfe"
 											suffix="%"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -149,20 +150,20 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
 										<bit-select
-											:disabled="!canEdit()&&+ql.sfyx!=1"
-											required
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)"
 											auto-grow
 											label="贷款类别"
 											v-model="ql.dklb"
 											:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
-											:rules="formRules.NOEmpty"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-select>
 									</v-col>
 									<!-- 权利必须关联到人 不显示2020-11-29 -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" style="display: none;">
 										<bit-select 
-											:disabled="!canEdit()&&+ql.sfyx!=1"
-											required 
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)" 
 											auto-grow 
 											label="全称" 
 											v-model="ql.zjhm" 
@@ -170,58 +171,58 @@
 											:items="dyqrOpts" 
 											itemValue="zjhm" 
 											itemText="grqch" 
-											:rules="formRules.NOEmpty"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
-											:disabled="!canEdit()&&+ql.sfyx!=1"
-											required 
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)" 
 											auto-grow 
 											date 
 											label="债务履行起始日期" 
 											placeholder="请选择日期" 
 											v-model="ql.qlqsrq" 
 											:max="ql.qljsrq" 
-											:rules="formRules.NOEmpty"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
-											:disabled="!canEdit()&&+ql.sfyx!=1"
-											required 
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)" 
 											auto-grow 
 											date 
 											label="债务履行终止日期" 
 											placeholder="请选择日期" 
 											v-model="ql.qljsrq" 
 											:min="ql.qlqsrq"
-											:rules="formRules.NOEmpty"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											:disabled="!canEdit()&&+ql.sfyx!=1"
-											required 
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)" 
 											uppercase 
 											auto-grow 
 											label="抵押物价值" 
 											v-model="ql.pgjg" 
 											suffix="元" 
-											:rules="formRules.moneyRules"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											:disabled="!canEdit()&&+ql.sfyx!=1"
-											required 
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)" 
 											uppercase 
 											auto-grow 
 											label="被担保债权数额" 
 											placeholder="请输入金额"
 											v-model="ql.cjjg" 
 											suffix="元" 
-											:rules="formRules.moneyRules"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -242,7 +243,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											:disabled="!canEdit()&&+ql.sfyx!=1"
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 											auto-grow 
 											label="担保范围" 
 											v-model="ql.wqqk" 
@@ -278,8 +279,8 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select 
-											:disabled="!canEdit()&&+ql.sfyx!=1"
-											required 
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)" 
 											auto-grow 
 											label="全称" 
 											v-model="ql.zjhm" 
@@ -287,46 +288,46 @@
 											:items="yyqrOpts" 
 											itemValue="zjhm" 
 											itemText="grqch"
-											:rules="formRules.NOEmpty"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
-											:disabled="!canEdit()&&+ql.sfyx!=1"
-											required 
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)" 
 											auto-grow 
 											date 
 											label="合同生效日期" 
 											placeholder="请选择日期" 
 											v-model="ql.htsxrq" 
 											:max="ql.htzzrq" 
-											:rules="formRules.NOEmpty"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
-											:disabled="!canEdit()&&+ql.sfyx!=1"
-											required 
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)" 
 											auto-grow 
 											date 
 											label="权利起始日期" 
 											placeholder="请选择日期" 
 											v-model="ql.qlqsrq" 
 											:max="ql.qljsrq"
-											:rules="formRules.NOEmpty"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
-											:disabled="!canEdit()&&+ql.sfyx!=1"
-											required 
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)" 
 											auto-grow 
 											date 
 											label="权利结束日期" 
 											placeholder="请选择日期" 
 											v-model="ql.qljsrq" 
 											:min="ql.qlqsrq"
-											:rules="formRules.NOEmpty"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -370,8 +371,8 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select 
-											:disabled="!canEdit()&&+ql.sfyx!=1"
-											required 
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)"  
 											auto-grow 
 											label="全称" 
 											v-model="ql.zjhm" 
@@ -379,46 +380,46 @@
 											:items="yyqrOpts" 
 											itemValue="zjhm" 
 											itemText="grqch" 
-											:rules="formRules.NOEmpty"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
-											:disabled="!canEdit()&&+ql.sfyx!=1"
-											required 
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)"  
 											auto-grow 
 											date 
 											label="合同生效日期" 
 											placeholder="请选择日期" 
 											v-model="ql.htsxrq" 
 											:max="ql.htzzrq" 
-											:rules="formRules.NOEmpty"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
-											:disabled="!canEdit()&&+ql.sfyx!=1"
-											required 
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)"  
 											auto-grow 
 											date 
 											label="权利起始日期" 
 											placeholder="请选择日期" 
 											v-model="ql.qlqsrq" 
 											:max="ql.qljsrq"
-											:rules="formRules.NOEmpty"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
-											:disabled="!canEdit()&&+ql.sfyx!=1"
-											required 
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)"  
 											auto-grow 
 											date 
 											label="权利结束日期" 
 											placeholder="请选择日期" 
 											v-model="ql.qljsrq" 
 											:min="ql.qlqsrq"
-											:rules="formRules.NOEmpty"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -720,15 +721,34 @@ export default {
 				}
 			}
 		},
-		canEdit(){
+		//没有将登修改人的
+		canEdit(ql){
 			if(this.isMiddleman=='是'&&(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是')){
 				return false;
 			}else if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 				return true;
 			}else{
-				return this.$bit.canEditJDFn(this.data,this.confirm);
+				if(ql){
+					return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(ql));
+				}else{
+					return this.$bit.canEditJDFn(this.data,this.confirm);
+				}	
 			}
-			
+		},
+		//当前权利是否是登录人
+		isLoginQlFn(ql){
+			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			let returnBoolean = false;
+			if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+				if(ql.grqch == grInfo.grqch&&ql.zjhm==grInfo.zjhm){
+					returnBoolean = true;
+				}
+			}else{
+				if(ql.grqch == grInfo.grqch){
+					returnBoolean = true;
+				}
+			}
+			return returnBoolean;
 		}
 	}
 };

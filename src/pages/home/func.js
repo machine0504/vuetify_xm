@@ -90,7 +90,7 @@ function menuRouter(res, dwlb, typeArray, shzt) {
         }
     });
     // 新增代码
-    if(dwlb.indexOf('有房家庭')!==-1){
+    if(dwlb.indexOf('有房家庭')!==-1&&window.baseConfig.versionType.indexOf('盐城')==-1){
         typeArray.push({
             name:'拆迁安置房办证',
             fn:()=>{

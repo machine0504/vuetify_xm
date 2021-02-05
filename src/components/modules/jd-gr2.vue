@@ -32,7 +32,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
 											<bit-select
 												v-if="isStaff=='是'"
-												:disabled="!canEdit()" 
+												:disabled="!canEdit(gr)" 
 												required 
 												auto-grow 
 												label="角色" 
@@ -57,7 +57,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input 
 												v-if="isStaff=='是'"
-												:disabled="!canEdit()" 
+												:disabled="!canEdit(gr)" 
 												required
 												auto-grow 
 												:label="$bit.isGRFn(gr.zjlb)?'姓名':'全称'"  
@@ -75,7 +75,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select
 												v-if="isStaff=='是'"
-												:disabled="!canEdit()" 
+												:disabled="!canEdit(gr)" 
 												noDefault
 												required 
 												auto-grow 
@@ -97,7 +97,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input
 												v-if="isStaff=='是'"
-												:disabled="!canEdit()" 
+												:disabled="!canEdit(gr)" 
 												required
 												auto-grow 
 												label="证件号码" 
@@ -115,7 +115,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showHJ()">
 											<bit-input
 												v-if="isStaff=='是'"
-												:disabled="!canEdit()" 
+												:disabled="!canEdit(gr)" 
 												required
 												auto-grow 
 												label="户籍" 
@@ -124,7 +124,7 @@
 											></bit-input>
 											<bit-input 
 												v-else
-												:disabled="!canEdit()" 
+												:disabled="!canEdit(gr)" 
 												auto-grow 
 												label="户籍" 
 												v-model="gr.hj"
@@ -134,7 +134,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input
 												v-if="isStaff=='是'"
-												:disabled="!canEdit()" 
+												:disabled="!canEdit(gr)" 
 												required
 												auto-grow 
 												label="电话号码" 
@@ -152,7 +152,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
 											<bit-input
 												v-if="isStaff=='是'"
-												:disabled="!canEdit()" 
+												:disabled="!canEdit(gr)" 
 												auto-grow 
 												label="微信号" 
 												v-model="gr.wxno"
@@ -168,7 +168,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input
 												v-if="isStaff=='是'"
-												:disabled="!canEdit()" 
+												:disabled="!canEdit(gr)" 
 												auto-grow 
 												label="联系地址" 
 												v-model="gr.dz"
@@ -181,20 +181,23 @@
 												v-model="gr.dz"
 											></bit-input>
 										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showJYZXZ()">
 											<bit-select
-												:disabled="!canEdit()&&+gr.sfyx!=1"
+												:disabled="!canEdit(gr)&&+gr.sfyx!=1"
+												required
 												auto-grow 
 												label="交易者性质" 
 												v-model="gr.jyzxz" 
 												:items="tempSelectList.grxz" 
 												itemValue="dickey" 
 												itemText="dickey"
+												noDefault
+												:rules="formRules.NOEmpty"
 											></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
 											<bit-select
-												:disabled="!canEdit()&&+gr.sfyx!=1"
+												:disabled="!canEdit(gr)&&+gr.sfyx!=1"
 												auto-grow 
 												label="是否持证" 
 												v-model="gr.sfcz" 
@@ -205,8 +208,8 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)">
 											<bit-radio
-												:disabled="!canEdit()&&+gr.sfyx!=1"
-												:required="canEdit()||+gr.sfyx==1"
+												:disabled="!canEdit(gr)&&+gr.sfyx!=1"
+												:required="canEdit(gr)||+gr.sfyx==1"
 												auto-grow 
 												label="房屋套次" 
 												v-model="gr.jtzfts" 
@@ -218,7 +221,7 @@
 										</v-col>
 										<!-- 家庭成员 -->
 										<template v-if="(isStaff == '是' || isMiddleman == '是'||($bit.isMiddlemanOrStaffFqFn(data)&&$bit.isBRFn(gr))) &&$bit.isGRFn(gr.zjlb)">
-											<familyMembers :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
+											<familyMembers :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
 										</template>
 									</template>
 									<!-- 经办人 -->
@@ -483,14 +486,33 @@ export default {
 			}
 		},
 		//修改
-		canEdit(){
+		canEdit(gr){
 			if(this.isMiddleman=='是'&&(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是')){
 				return false;
 			}else if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 				return true;
 			}else{
-				return this.$bit.canEditJDFn(this.data,this.confirm);
+				if(gr){
+					return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(gr));
+				}else{
+					return this.$bit.canEditJDFn(this.data,this.confirm);
+				}
 			}	
+		},
+		//当前权利是否是登录人
+		isLoginQlFn(gr){
+			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			let returnBoolean = false;
+			if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+				if(gr.grqch == grInfo.grqch&&gr.zjhm==grInfo.zjhm){
+					returnBoolean = true;
+				}
+			}else{
+				if(gr.grqch == grInfo.grqch){
+					returnBoolean = true;
+				}
+			}
+			return returnBoolean;
 		}
 	}
 };

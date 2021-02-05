@@ -312,9 +312,10 @@ export default {
 	},
 	methods: {
 		//新增
-		close(data){
+		async close(data){
 			this.qianZiScan=data
-			this.init()
+			//this.$bit.router.replace('/list_lsjl');
+			await this.refreshFn();
 		},
 		//初始化tab
 		initTabFn(refTab){
@@ -1392,6 +1393,21 @@ export default {
 			}else{
 				this.hiddenLoadFn(false);
 			}
+		},
+		//刷新
+		async refreshFn(){
+			await this.$loading.show();
+			this.hiddenLoadFn(true);
+			this.isLoad = true;
+			await this.getDetailDataFn(async ()=>{
+				await this.getRightHolderConfirmData(async ()=>{
+					await this.getHtFn(async ()=>{
+						await this.getZjlbFn(async ()=>{
+							this.btnTypeFn();
+						})
+					})
+				})
+			})
 		}
 	}
 };
