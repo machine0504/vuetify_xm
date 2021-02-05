@@ -22,7 +22,7 @@
             :preview-text="item1.wjmc"
           />
           <img
-            src="../../assets/delete1.png"
+            src="../../assets/delete.png"
             v-if="uploadAble"
             style="
               cursor: pointer;
