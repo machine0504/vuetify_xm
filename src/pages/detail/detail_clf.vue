@@ -718,11 +718,11 @@ export default {
 															//pc下签字
 															this.saveHtcol();//保存合同字段
 															if(this.$bit.deviceType=='PC'){
-															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	this.qianZiScan=true
 																	this.signType=0
 																	this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
-															})
+																})
 															}
 															else{
 																await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
