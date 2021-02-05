@@ -18,8 +18,8 @@
               ></v-text-field>
             </v-col>
             <v-col cols="12" sm="6">
-              <v-text-field
-                label="统一社会信用代码"
+              <v-text-field v-if="grInfo.dwinfo"
+                :label="grInfo.dwinfo.zjlb"
                 disabled
                 dense
                 prepend-icon="mdi-badge-account-horizontal-outline"
@@ -35,7 +35,7 @@
                 disabled
               ></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6" v-if="memberShow || adminshow">
+            <v-col cols="12" sm="6" v-if="(memberShow || adminshow)&&sshy">
               <v-text-field
                 label="所属行业"
                 dense

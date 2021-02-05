@@ -275,7 +275,7 @@ export default {
     };
   },
   created() {
-    console.log(100, this.confirm);
+    console.log(100, this.data);
     this.data.ldgh.forEach((v, i) => {
       if (v.type === "water") {
         this.water.account = v.accountNo;
@@ -296,11 +296,6 @@ export default {
         this.tv.zl = this.data.yd_f.zl;
       }
     });
-  },
-  watch: {
-    data(nVal) {
-      this.data = nVal;
-    },
   },
   mounted() {},
   methods: {
@@ -353,7 +348,6 @@ export default {
           this.water.sfyx = "1";
           this.water.ye = res.fy.YSFZHYE;
           this.water.zl = res.h.ZL;
-          console.log(101, this.data);
         })
         .catch((err) => {
           this.$confirm("账号错误.014MDX", [

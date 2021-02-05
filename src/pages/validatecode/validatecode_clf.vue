@@ -352,8 +352,8 @@ export default {
 	methods: {
 		//新增
 		close(data){
-			this.qianZiScan=data
-			this.$bit.router.replace('/list_lsjl');
+			this.qianZiScan=data;
+			this.init();
 		},
 		//初始化tab
 		initTabFn(refTab){
@@ -465,6 +465,7 @@ export default {
 							this.ywbh = res1;
 							await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res2=>{
 								this.modulesData = await this.$bit.modulesDataFn(res2,this.ywdy.hddy);
+								console.log(10000,this.modulesData)
 								if (callback) {
 									callback();
 								}
@@ -534,6 +535,7 @@ export default {
 				this.tabArr = [];
 				//切换业务细类后重新保存并获取证件列表
 				this.modulesData.ywbh = this.ywbh;
+				console.log(9999,this.modulesData)
 				await this.$api.saveData(this.modulesData).then(async res1=>{
 					this.ywbh = res1;
 					//获取合同
@@ -638,6 +640,7 @@ export default {
 											fn: async () => {
 												if(this.formValidateFn()){
 													//pc下签字
+													console.log(2041,this.modulesData)
 													if(this.$bit.deviceType=='PC'){
 														this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 														this.qianZiScan=true
@@ -732,6 +735,7 @@ export default {
 												fn: async () => {
 													if(this.formValidateFn()){
 														//pc下签字
+														console.log(2042,this.modulesData)
 														if(this.$bit.deviceType=='PC'){
 															this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																this.qianZiScan=true

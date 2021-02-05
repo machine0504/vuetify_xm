@@ -1460,14 +1460,6 @@ const dataValidateFn = (modulesData,hddy,validate)=>{
 //确认状态
 const confirmDataFn = (confirmData,modulesData,hddy)=>{
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
-	let jdXgr,ydXgr;
-	if(modulesData.xgr){
-		jdXgr =  modulesData.xgr.jd_xgr?modulesData.xgr.jd_xgr:{};
-		ydXgr =  modulesData.xgr.yd_xgr?modulesData.xgr.yd_xgr:{};
-	}else{
-		jdXgr = {};
-		ydXgr = {};
-	}
 	let returnConfirmData = {
 		jd_qlrsfty:'',
 		yd_qlrsfty:'',
@@ -1485,6 +1477,19 @@ const confirmDataFn = (confirmData,modulesData,hddy)=>{
 		ydQlrLen:returnQLRLenFn(modulesData,hddy).ydLen,
 		jd_hasty:'否',
 		yd_hasty:'否'
+	}
+	let jdXgr,ydXgr;
+	if(modulesData.xgr){
+		if(!modulesData.xgr.jd_xgr){
+			returnConfirmData.has_jd_xgr='否';
+		}else{
+			returnConfirmData.has_jd_xgr='是';
+		}
+		jdXgr =  modulesData.xgr.jd_xgr?modulesData.xgr.jd_xgr:{};
+		ydXgr =  modulesData.xgr.yd_xgr?modulesData.xgr.yd_xgr:{};
+	}else{
+		jdXgr = {};
+		ydXgr = {};
 	}
 	returnConfirmData.jd_qlrsfty = confirmData.jd_qlrsfty;
 	returnConfirmData.yd_qlrsfty = confirmData.yd_qlrsfty;
@@ -1533,7 +1538,7 @@ const confirmDataFn = (confirmData,modulesData,hddy)=>{
 const canEditJDFn = (data,confirm)=>{
 	let canEditBoolean = false;
 	if(data.hd.hdwzh=='首活动'){
-		if((confirm.isJDXgr=='是'&&confirm.jd_xgrsfty!='同意'&&confirm.jd_qlrsfty!='同意')||(confirm.isValidatecode==true&&confirm.isJD=='是'&&confirm.jdQlrLen==1&&confirm.jd_xgrsfty!='同意'&&confirm.jd_qlrsfty!='同意')){
+		if((confirm.isJDXgr=='是'&&confirm.jd_xgrsfty!='同意'&&confirm.jd_qlrsfty!='同意')||(confirm.isValidatecode==true&&confirm.isJD=='是'&&confirm.jd_xgrsfty!='同意'&&confirm.jd_qlrsfty!='同意')){
 			canEditBoolean = true;
 		}else{
 			canEditBoolean = false;
@@ -1581,7 +1586,7 @@ const canEditFn = (data,confirm,ywdy)=>{
 			}
 		}
 		if(ywdy.hddy.hdczqllb=='限制权'){
-			
+			//限制权的还没做
 		}
 	}else{
 		canEditBoolean = false;
