@@ -18,15 +18,8 @@
               ></v-text-field>
             </v-col>
             <v-col cols="12" sm="6">
-              <v-text-field v-if="dqdwlb == '有房家庭'"
-                label="居民身份证"
-                disabled
-                dense
-                prepend-icon="mdi-badge-account-horizontal-outline"
-                :value="zjhm"
-              ></v-text-field>
-              <v-text-field v-else
-                label="统一社会信用代码"
+              <v-text-field v-if="grInfo.dwinfo"
+                :label="grInfo.dwinfo.zjlb"
                 disabled
                 dense
                 prepend-icon="mdi-badge-account-horizontal-outline"
