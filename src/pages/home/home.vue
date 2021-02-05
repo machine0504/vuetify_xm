@@ -366,20 +366,12 @@ export default {
     }
      else {
       if (window.baseConfig.versionType == "体验区") {
-        let tempSelectList = this.$bit.storage.getItem("tempSelectList");
         this.$bit.storage.clear();
         this.$bit.session.clear();
-        if (tempSelectList) {
-          this.$bit.storage.setItem("tempSelectList", tempSelectList);
-        }
         this.$bit.router.replace("/login");
       } else {
-        let tempSelectList = this.$bit.storage.getItem("tempSelectList");
         this.$bit.storage.clear();
         this.$bit.session.clear();
-        if (tempSelectList) {
-          this.$bit.storage.setItem("tempSelectList", tempSelectList);
-        }
         if (this.$bit.storage.getItem("_fromLogin")) {
           this.$bit.router.replace(
             `${this.$bit.storage.getItem("_fromLogin")}`
@@ -1546,16 +1538,12 @@ export default {
     //切换体验师
     async loginFn(logData) {
       await this.$loading.show();
-      let tempSelectList = this.$bit.storage.getItem("tempSelectList");
       await this.$http
         .post("/sys/login/login", logData, { bitload: false })
         .then(async (res1) => {
           await this.$bit.storage.clear();
           await this.$bit.storage.setItem("isLogin", true);
           await this.$bit.storage.setItem("isToken", res1);
-          if (tempSelectList) {
-            await this.$bit.storage.setItem("tempSelectList", tempSelectList);
-          }
           await this.$store.commit("isLogin", true);
           await this.$store.commit("isToken", res1);
           let timer = setTimeout(async () => {
@@ -1574,9 +1562,6 @@ export default {
           await this.$loading.hide();
           await this.$bit.storage.clear();
           await this.$bit.session.clear();
-          if (tempSelectList) {
-            await this.$bit.storage.setItem("tempSelectList", tempSelectList);
-          }
           await this.$confirm("账号切换失败,请重新登录!.014MDX", [
             {
               text: "知道了",

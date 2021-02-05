@@ -281,6 +281,22 @@
 					</template>
 				</div>
 			</template>
+
+			<template v-if="jjjgData.zjrlb">
+				<div class="modules-div">
+					<div class="bit-title"><bit-title :title="jjjgData.zjrlb"></bit-title></div>
+					<div class="modules-content">
+						<v-card outlined>
+							<v-card-text class="pa-2 pb-3 pt-1">
+								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="经纪企业" v-model="jjjgData.dwqch"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="经纪人" v-model="jjjgData.grqch"></bit-input></v-col>
+								</v-row>
+							</v-card-text>
+						</v-card>
+					</div>
+				</div>
+			</template>
 			
 			<template>
 				<!-- 合同维护 -->
@@ -531,7 +547,8 @@ export default {
 			skfOpts: [],
 			skfData: {},
 			ssywbhData: {},
-			xsywbhData: {}
+			xsywbhData: {},
+			jjjgData: {},
 		};
 	},
 	async activated() {
@@ -844,6 +861,9 @@ export default {
 					this.modulesData.zjr.forEach(val => {
 						if (val.zjrlb == '资金托管') {
 							this.bzjgData = val;
+						}
+						if (val.zjrlb == '经纪企业') {
+							this.jjjgData = val;
 						}
 					});
 					this.bzjgChangeFn(this.bzjgData.qc);

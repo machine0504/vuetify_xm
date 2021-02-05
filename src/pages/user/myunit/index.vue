@@ -376,7 +376,6 @@ export default {
         }
       });
       await this.$loading.show();
-      let tempSelectList = this.$bit.storage.getItem("tempSelectList");
       await this.$http
         .get(`/sys/login/changeRoleType?grxh=${grxh}`, { bitload: false })
         .then(async (res1) => {
@@ -384,9 +383,6 @@ export default {
           await this.$bit.session.clear();
           await this.$bit.storage.setItem("isLogin", true);
           await this.$bit.storage.setItem("isToken", res1);
-          if (tempSelectList) {
-            await this.$bit.storage.setItem("tempSelectList", tempSelectList);
-          }
           await this.$store.commit("isLogin", true);
           await this.$store.commit("isToken", res1);
           await this.$api.getGrInfo().then(async (res) => {
@@ -400,9 +396,6 @@ export default {
           await this.$loading.hide();
           await this.$bit.storage.clear();
           await this.$bit.session.clear();
-          if (tempSelectList) {
-            this.$bit.storage.setItem("tempSelectList", tempSelectList);
-          }
           await this.$confirm("角色切换失败,请重新登录.014MDX", [
             {
               text: "知道了",
@@ -636,12 +629,6 @@ export default {
                     this.$http.get("/sys/login/logout").then((res) => {
                       this.$bit.storage.clear();
                       this.$bit.session.clear();
-                      if (tempSelectList) {
-                        this.$bit.storage.setItem(
-                          "tempSelectList",
-                          tempSelectList
-                        );
-                      }
                       this.$router.push("/login");
                     });
                   },
@@ -762,7 +749,6 @@ export default {
         this.nousershow = true;
       }
       await this.$loading.show();
-      let tempSelectList = this.$bit.storage.getItem("tempSelectList");
       await this.$http
         .get(`/sys/login/changeRoleType?grxh=${logData}`, { bitload: false })
         .then(async (res1) => {
@@ -770,9 +756,6 @@ export default {
           await this.$bit.session.clear();
           await this.$bit.storage.setItem("isLogin", true);
           await this.$bit.storage.setItem("isToken", res1);
-          if (tempSelectList) {
-            await this.$bit.storage.setItem("tempSelectList", tempSelectList);
-          }
           await this.$store.commit("isLogin", true);
           await this.$store.commit("isToken", res1);
           let timer = setTimeout(async () => {
@@ -791,9 +774,6 @@ export default {
           await this.$loading.hide();
           await this.$bit.storage.clear();
           await this.$bit.session.clear();
-          if (tempSelectList) {
-            this.$bit.storage.setItem("tempSelectList", tempSelectList);
-          }
           await this.$confirm("角色切换失败,请重新登录.014MDX", [
             {
               text: "知道了",
