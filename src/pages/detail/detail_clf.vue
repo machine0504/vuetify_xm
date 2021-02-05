@@ -328,8 +328,8 @@ export default {
 	methods: {
 		//新增
 		close(data){
-			this.qianZiScan=data
-			this.init()
+			this.qianZiScan=data;
+			this.init();
 		},
 		//初始化tab
 		initTabFn(refTab){
@@ -430,6 +430,7 @@ export default {
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				this.modulesData = await this.$bit.modulesDataFn(res);
+				console.log(956,this.modulesData)
 				this.isFQR = this.$bit.isFQRFn(res,this.ywdy.hddy);
 			})
 			if (callback) {
@@ -718,11 +719,11 @@ export default {
 															//pc下签字
 															this.saveHtcol();//保存合同字段
 															if(this.$bit.deviceType=='PC'){
-															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	this.qianZiScan=true
 																	this.signType=0
 																	this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
-															})
+																})
 															}
 															else{
 																await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{

@@ -62,7 +62,7 @@
             @click="getYCmarry(up.wjmc, up.wjxh, index)"
             v-if="
               versionType.indexOf('盐城') !== -1 &&
-              up.wjmc.indexOf('婚姻证明') !== -1&&grInfo.dqdwlb.indexOf('资规')===-1&&uploadAble
+              (up.wjmc.indexOf('婚姻证明') !== -1||up.wjmc.indexOf('营业执照') !== -1)&&grInfo.dqdwlb.indexOf('资规')===-1&&uploadAble
             "
             ><span style="font-size: 16px">获取电子证照</span></v-btn>
         </div>
@@ -205,11 +205,11 @@ export default {
     //盐城电子婚姻证明
     getYCmarry(wjmc, wjxh, index) {
       //申请人自己操作
-      if(this.confirm.isYD=='是'||this.confirm.isJD=='是'){
+      // if(this.confirm.isYD=='是'||this.confirm.isJD=='是'){
         this.$http
         .post("/adiAllPost/dsj-dzzz-zzxz", {
-          CertificateHolderCode: this.grInfo.zjhm,
-          CertificateType: "婚姻登记电子证照",
+          CertificateHolderCode: this.grInfo.dwinfo.zjhm,
+          CertificateType: wjmc=='婚姻证明'?"婚姻登记电子证照":wjmc,
         })
         .then((res) => {
           if (res.data.dataList) {
@@ -222,6 +222,7 @@ export default {
               })
               .then((res) => {
                 this.zjlistData[index].uploadList.push(res);
+                this.$previewRefresh();
               });
           } else {
             this.$confirm("未找到,请手动上传.014MDX", [
@@ -231,8 +232,7 @@ export default {
             ]);
           }
         });
-      }
-      //中介操作
+      // }
     },
   },
 };
