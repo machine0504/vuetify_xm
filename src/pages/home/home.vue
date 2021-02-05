@@ -1,6 +1,6 @@
 <template>
   <v-container fluid style="padding:0">
-    <notice v-if="versionType.indexOf('马鞍山')!=-1" text="房屋属性查询 请关注“马鞍山市不动产登记中心公众号”查询"></notice>
+    <notice v-if="versionType.indexOf('马鞍山')!=-1" text="房屋属性查询 请关注微信公众号“马鞍山市不动产登记中心”查询"></notice>
 		<v-row no-gutters>
       <v-col cols="12">
         <v-form>
