@@ -160,7 +160,7 @@
 										<bit-input auto-grow label="合同编号" v-model="zzhdk.htbh"  disabled></bit-input>
 										<bit-input auto-grow label="虚拟子账号" v-model="zzhdk.xnzzh" disabled></bit-input>
 										<bit-input auto-grow label="交易流水号" v-model="zzhdk.jylsh" disabled></bit-input>
-										<bit-input auto-grow label="交易金额" v-model="zzhdk.jyje" disabled></bit-input>
+										<bit-input auto-grow label="交易金额" v-model="zzhdk.jyje" suffix="元" disabled></bit-input>
 										<bit-input auto-grow label="交易时间" v-model="zzhdk.jysj" disabled></bit-input> 
 										<bit-input auto-grow label="交易类型" v-model="zzhdk.sm" disabled></bit-input> 
 									</v-col>
