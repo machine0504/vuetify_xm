@@ -103,7 +103,7 @@
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi&&!(ifLYG&&lc.hdmc=='申请')">(用时{{lc.yongShi}})</span></span>
 											<!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
 											<v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')==-1) && lc.hdmc=='交款'" small outlined color="primary" @click="goToPay()">去支付</v-btn>
-											<v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn>
+											<v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
 											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
@@ -262,6 +262,7 @@ export default {
 			canEdit:false,
 			dialog_dzje:false,
 			isAppear:false,
+			isoldAppear:false,
 			bcskje:null,
 			processData:[
 				{
@@ -354,7 +355,7 @@ export default {
 	},
 	async created() {
 		//this.ywxh=this.$route.query.ywxh;
-		console.log('ywxh',this.ywxh)
+		console.log('ywxh',this.ywxh);
 		//根据ywxh获取ywdy
 		await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
 			console.log("kkkkk",res);
@@ -362,9 +363,23 @@ export default {
 			if (this.ywdy.ywxl.length == 0) {
 				this.ywdy.ywxl.push(this.ywdy.hddy);
 			}
+			if((this.ywdy.hddy.llywmc.indexOf('期房')!=-1) && (this.ywdy.hddy.hdmc=="交款") && (this.ywdy.hddy.sjywmc!='期房买卖抵(抵押)')){
+				await this.$http.post("adiAllPost/yszjjg-check-sflsj",{ywbh:this.$route.query.ywbh}).then(async res => {
+					await this.$loading.hide();
+					console.log("-判断期房转移是否老数据：",res.data);
+					if(res && res.data && res.data.ywbh){//data有值则为新数据
+						this.isoldAppear=false;
+					}else{//无值则为老数据
+						this.isoldAppear=true;
+					}
+				}).catch(async error => {
+					await this.$loading.hide();
+				});
+			}
 		}).catch(async err=>{
 			await this.$loading.hide();
 		})
+		
 	},
 	methods: {
 		async bdcqzBt(){
