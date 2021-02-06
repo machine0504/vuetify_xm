@@ -647,8 +647,6 @@ export default {
 													str: `分享二维码给${this.configName.jdStr}`,
 													color: '#FF9652',
 													fn: async () => {
-														console.log(this.formValidateFn())
-														return false
 														if(this.formValidateFn()){
 															if(this.$bit.deviceType=='PC'){
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
