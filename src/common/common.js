@@ -1314,8 +1314,8 @@ const saveFn = async (modulesData,hddy,ywxh,ywbh)=>{
 		}
 		//联动过户
 		modulesData.ldgh.forEach(val=>{
-			if(+val.sfyx!=1){
-				modulesData.ldgh.splice(modulesData.ldgh.findIndex(val => val.sfyx && +val.sfyx != 1), 1);
+			if(+val.sfyx==0){
+				modulesData.ldgh.splice(modulesData.ldgh.findIndex(val => val.sfyx && +val.sfyx == 0), 1);
 			}
 		})
 		//限售

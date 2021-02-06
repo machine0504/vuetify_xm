@@ -374,7 +374,7 @@ export const aGEbn = ( a,n,aLabel ) => {
 		v => {
 			console.log(a)
 			a = a?a:0;
-			return v>=a*n||`不低于${aLabel}的${n*100}%`
+			return v>=a*n||`不能低于${aLabel}的${n*100}%`
 		},
 	]
 }
