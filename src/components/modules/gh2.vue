@@ -296,6 +296,7 @@ export default {
         this.tv.zl = this.data.yd_f.zl;
       }
     });
+    console.log(1000, this.data);
   },
   mounted() {},
   methods: {
