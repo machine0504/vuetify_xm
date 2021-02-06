@@ -65,7 +65,7 @@
 										<!-- 已完成的业务 -->
 										<v-stepper-step complete step="">
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi&&!(ifLYG&&lc.hdmc=='申请')">(用时{{lc.yongShi}})</span></span>
-											<v-btn :disabled="lc.zt!='1'" v-if="lc.hdmc=='交款'" small outlined color="primary" @click="goToPay()">查明细</v-btn>
+											<v-btn :disabled="lc.zt!='1'" v-if="(ywdy.hddy.llywmc.indexOf('期房')==-1) && lc.hdmc=='交款'" small outlined color="primary" @click="goToPay()">查明细</v-btn>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
 											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
@@ -82,7 +82,7 @@
 														<span>{{htBt.mc}}</span>
 													</v-btn>
 													<v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
-														<span>查询子账户到款信息</span>
+														<span>查询监管账户到款信息</span>
 													</v-btn>
 												</div>
 											</div>
@@ -102,7 +102,8 @@
 										<v-stepper-step complete complete-icon="" step="">
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi&&!(ifLYG&&lc.hdmc=='申请')">(用时{{lc.yongShi}})</span></span>
 											<!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
-											<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='交款'" small outlined color="primary" @click="goToPay()">去支付</v-btn>
+											<v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')==-1) && lc.hdmc=='交款'" small outlined color="primary" @click="goToPay()">去支付</v-btn>
+											<v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
 											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
@@ -119,7 +120,7 @@
 														<span>{{htBt.mc}}</span>
 													</v-btn>
 													<v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
-														<span>查询子账户到款信息</span>
+														<span>查询监管账户到款信息</span>
 													</v-btn>
 												</div>
 											</div>
@@ -160,7 +161,7 @@
 										<bit-input auto-grow label="合同编号" v-model="zzhdk.htbh"  disabled></bit-input>
 										<bit-input auto-grow label="虚拟子账号" v-model="zzhdk.xnzzh" disabled></bit-input>
 										<bit-input auto-grow label="交易流水号" v-model="zzhdk.jylsh" disabled></bit-input>
-										<bit-input auto-grow label="交易金额" v-model="zzhdk.jyje" suffix="元" disabled></bit-input>
+										<bit-input auto-grow label="交易金额" v-model="zzhdk.jyje" suffix="元" disabled uppercase></bit-input>
 										<bit-input auto-grow label="交易时间" v-model="zzhdk.jysj" disabled></bit-input> 
 										<bit-input auto-grow label="交易类型" v-model="zzhdk.sm" disabled></bit-input> 
 									</v-col>
@@ -174,13 +175,38 @@
 							<v-card-text class="pb-0">
 								<v-row>
 									<v-col cols="12" class="py-0">
-										<bit-input auto-grow label="交易总金额" v-model="jyzje"  disabled></bit-input>
+										<bit-input auto-grow label="交易总金额" v-model="jyzje" uppercase disabled></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
 						</div>
 						<v-card-actions class="d-flex justify-space-around">
 							<v-btn color="primary" @click="dkxxClose()">关闭</v-btn>
+						</v-card-actions>
+					</v-card>
+				</v-dialog>
+			</v-row>
+		</template>
+		<template>
+			<v-row justify="center">
+				<v-dialog v-model="dialog_dzje" max-width="600px">
+					<v-card>
+						<div class="modules-content" style="padding-top: 1px;" >
+							<v-form ref="form" >
+							<v-card-text class="pb-0">
+								<v-row>
+									<v-col cols="12" class="py-0">
+										<bit-input auto-grow label="到账总金额" maxlength="9" v-model="bcskje" suffix="元" :disabled="!canEdit" uppercase clearable :rules="formRules.float2Rules"></bit-input>
+									</v-col>
+								</v-row>
+							</v-card-text>
+							</v-form >
+						</div>
+						<v-card-actions>
+							<v-col class="pt-0 d-flex justify-space-around" cols="12">
+								<v-btn color="primary" @click="cancelSave()">取消</v-btn>
+								<v-btn color="primary" v-if="canEdit" @click="saveDzje()">保存</v-btn>
+							</v-col>
 						</v-card-actions>
 					</v-card>
 				</v-dialog>
@@ -208,6 +234,7 @@
 <script>
 
 import Vue from 'vue'
+import { formRules } from '@/common/validate-rules.js';
 import {nameExit} from '@/pages/apply/name';
 export default {
 	components: {},
@@ -231,6 +258,12 @@ export default {
 			ifTL:false,
 			ifLYG:false,
 			dialog_zzhxx:false,
+			formRules,
+			canEdit:false,
+			dialog_dzje:false,
+			isAppear:false,
+			isoldAppear:false,
+			bcskje:null,
 			processData:[
 				{
 					"cjrmc": null,//名称
@@ -312,11 +345,17 @@ export default {
 			await this.getProcessFn();
 			await this.getProcessHt();
 		}
+		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+		console.log("获取登陆信息：",grInfo);
+		if(grInfo.dqdwlb && grInfo.dqdwlb=="开发企业"){
+		//if(grInfo.dqdwlb && grInfo.dqdwlb=="开发企业" && window.baseConfig.versionType.indexOf('盐城')!=-1){
+			this.isAppear=true;
+		}
 		await this.$loading.hide();
 	},
 	async created() {
 		//this.ywxh=this.$route.query.ywxh;
-		console.log('ywxh',this.ywxh)
+		console.log('ywxh',this.ywxh);
 		//根据ywxh获取ywdy
 		await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
 			console.log("kkkkk",res);
@@ -324,9 +363,23 @@ export default {
 			if (this.ywdy.ywxl.length == 0) {
 				this.ywdy.ywxl.push(this.ywdy.hddy);
 			}
+			if((this.ywdy.hddy.llywmc.indexOf('期房')!=-1) && (this.ywdy.hddy.hdmc=="交款") && (this.ywdy.hddy.sjywmc!='期房买卖抵(抵押)')){
+				await this.$http.post("adiAllPost/yszjjg-check-sflsj",{ywbh:this.$route.query.ywbh}).then(async res => {
+					await this.$loading.hide();
+					console.log("-判断期房转移是否老数据：",res.data);
+					if(res && res.data && res.data.ywbh){//data有值则为新数据
+						this.isoldAppear=false;
+					}else{//无值则为老数据
+						this.isoldAppear=true;
+					}
+				}).catch(async error => {
+					await this.$loading.hide();
+				});
+			}
 		}).catch(async err=>{
 			await this.$loading.hide();
 		})
+		
 	},
 	methods: {
 		async bdcqzBt(){
@@ -412,8 +465,38 @@ export default {
 				this.dialog_zzhxx = false;
 			});
 		},
+		saveDzje(){
+			document.activeElement.blur();
+			if (this.$refs.form.validate()) {
+				let saveParaData = {
+					"ywbh": this.ywbh,
+					"yhlsh": this.ywbh,
+					"bcskje": this.bcskje,
+					"jylx": "01"
+				};
+				this.$http.post("spfzjjg/saveQfmmFk",saveParaData).then(async res => {
+					await this.$loading.hide();
+					this.$message.success('保存成功！')
+				}).catch(async error => {
+					 await this.$loading.hide();
+				});
+			}else{
+				this.$bit.scrollToErr();
+			}
+		},
+		goScanDzje(){
+			this.canEdit = false,
+			this.dialog_dzje = true;
+		},
 		dkxxClose(){
 			this.dialog_zzhxx = false;
+		},
+		goTianxie(){
+			this.canEdit = true,
+			this.dialog_dzje = true;
+		},
+		cancelSave(){
+			this.dialog_dzje = false;
 		},
 		wqHeTong(id){
 			//http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
