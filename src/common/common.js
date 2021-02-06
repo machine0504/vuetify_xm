@@ -1287,11 +1287,12 @@ const saveFn = async (modulesData,hddy,ywxh,ywbh)=>{
 		//组装数据
 		modulesData.ywxh = ywxh;
 		modulesData.ywbh = ywbh;
-		if(modulesData.jd_ql.syq.length>0){
+		
+		if(modulesData.jd_ql.syq.length>0&&hddy.hdczqllb=='所有权'){
 			modulesData.jd_ql.syq.forEach(val=>{
-				val.cjjg = modulesData.yd_ql.syq[0].cjjg;
-				val.pgjg = modulesData.yd_ql.syq[0].pgjg;
-				val.htsxrq = modulesData.yd_ql.syq[0].htsxrq;
+				val.cjjg = val.cjjg?val.cjjg:modulesData.yd_ql.syq[0].cjjg;
+				val.pgjg = val.pgjg?val.pgjg:modulesData.yd_ql.syq[0].pgjg;
+				val.htsxrq = val.htsxrq?val.htsxrq:modulesData.yd_ql.syq[0].htsxrq;
 			})
 		}
 		
@@ -1396,7 +1397,7 @@ const submitFn = async (modulesData,ywxh,ywbh,hddy)=>{
 		xgzcFn(ywbh,hddy,async ()=>{
 			if(modulesData.jd_ql.syq.length>0&&hddy.hdczqllb=='所有权'){
 				modulesData.jd_ql.syq.forEach(val=>{
-					val.htsxrq = val.htsxrq?val.htsxrq:returnTodayFn().dateStr;
+					val.htsxrq = returnTodayFn().dateStr;
 				})
 			}
 			await saveFn(modulesData,hddy,ywxh,ywbh).then(async res=>{
