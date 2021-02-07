@@ -401,7 +401,7 @@ const pluginsFn = (versionType) => {
 			return new Promise(async (resolve, reject) => {
 				if (sc.isYCSMT()) {//我的盐城平台
 					sc.chooseImage({
-						count: 1,
+						count: 9,
 						sizeType: ['original', 'compressed'],
 						sourceType: ['album', 'camera']
 					},

@@ -70,14 +70,11 @@ const storage = {
 let userAgentInfo = navigator.userAgent;
 let Agents = [ "Android", "iPhone", "SymbianOS", "Windows Phone", "iPad", "iPod" ];
 let flag = true;
-for ( let v = 0; v < Agents.length; v++ ) {
-	if ( userAgentInfo.indexOf( Agents[ v ] ) > 0 ) {
-		flag = false;
-		break;
-	}
+if(/Android|webOS|iPhone|iPod|BlackBerry|SymbianOS|Windows Phone|/i.test(userAgentInfo)){
+	flag = false;
 }
-
 const deviceType = flag ? "PC" : "Mobile";
+console.log(deviceType);
 
 //定位
 const geolocation = async ( ) => {
@@ -1290,11 +1287,12 @@ const saveFn = async (modulesData,hddy,ywxh,ywbh)=>{
 		//组装数据
 		modulesData.ywxh = ywxh;
 		modulesData.ywbh = ywbh;
-		if(modulesData.jd_ql.syq.length>0){
+		
+		if(modulesData.jd_ql.syq.length>0&&hddy.hdczqllb=='所有权'){
 			modulesData.jd_ql.syq.forEach(val=>{
-				val.cjjg = modulesData.yd_ql.syq[0].cjjg;
-				val.pgjg = modulesData.yd_ql.syq[0].pgjg;
-				val.htsxrq = modulesData.yd_ql.syq[0].htsxrq;
+				val.cjjg = val.cjjg?val.cjjg:modulesData.yd_ql.syq[0].cjjg;
+				val.pgjg = val.pgjg?val.pgjg:modulesData.yd_ql.syq[0].pgjg;
+				val.htsxrq = val.htsxrq?val.htsxrq:modulesData.yd_ql.syq[0].htsxrq;
 			})
 		}
 		
@@ -1317,8 +1315,8 @@ const saveFn = async (modulesData,hddy,ywxh,ywbh)=>{
 		}
 		//联动过户
 		modulesData.ldgh.forEach(val=>{
-			if(+val.sfyx!=1){
-				modulesData.ldgh.splice(modulesData.ldgh.findIndex(val => val.sfyx && +val.sfyx != 1), 1);
+			if(+val.sfyx==0){
+				modulesData.ldgh.splice(modulesData.ldgh.findIndex(val => val.sfyx && +val.sfyx == 0), 1);
 			}
 		})
 		//限售
@@ -1399,7 +1397,7 @@ const submitFn = async (modulesData,ywxh,ywbh,hddy)=>{
 		xgzcFn(ywbh,hddy,async ()=>{
 			if(modulesData.jd_ql.syq.length>0&&hddy.hdczqllb=='所有权'){
 				modulesData.jd_ql.syq.forEach(val=>{
-					val.htsxrq = val.htsxrq?val.htsxrq:returnTodayFn().dateStr;
+					val.htsxrq = returnTodayFn().dateStr;
 				})
 			}
 			await saveFn(modulesData,hddy,ywxh,ywbh).then(async res=>{
@@ -1594,6 +1592,45 @@ const canEditFn = (data,confirm,ywdy)=>{
 	return canEditBoolean;
 }
 
+//判断是否一致 目前只判断了，/的情况
+const isAequalB = (a,b)=>{
+	let returnBoolean = false;
+	if(a==b){
+		returnBoolean = true;
+	}else if(a.indexOf('/')!=-1||a.indexOf(',')!=-1||a.indexOf('，')!=-1){
+		let equalCount = 0;
+		let aArr = [];
+		let bArr = [];
+		if(a.indexOf('/')!=-1){
+			aArr = a.split('/');
+			bArr = b.split('/');
+		}else if(a.indexOf(',')!=-1){
+			aArr = a.split(',');
+			bArr = b.split(',');
+		}else if(a.indexOf('，')!=-1){
+			aArr = a.split('，');
+			bArr = b.split('，');
+		}
+		aArr = [...new Set(aArr)];
+		bArr = [...new Set(bArr)];
+		if(aArr.length>0&&bArr.length>0&&aArr.length===bArr.length){
+			bArr.forEach(val=>{
+				if(aArr.includes(val)){
+					equalCount++;
+				}
+			});
+			if(equalCount===aArr.length){
+				returnBoolean = true;
+			}else{
+				returnBoolean = false;
+			}
+		}else{
+			returnBoolean = false;
+		}
+	}
+	return returnBoolean
+}
+
 
 export default {
 	session,
@@ -1642,5 +1679,6 @@ export default {
 	confirmDataFn,
 	canEditJDFn,
 	canEditYDFn,
-	canEditFn
+	canEditFn,
+	isAequalB
 }

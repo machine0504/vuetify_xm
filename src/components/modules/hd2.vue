@@ -112,9 +112,7 @@
 									</v-col>
 								</template>
 								<!-- 限制权转移 -->
-								<template v-else-if="ywdy.hddy.hdczqllb.indexOf('限制权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
-									
-								</template>
+								<template v-else-if="ywdy.hddy.hdczqllb.indexOf('限制权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1"></template>
 							</template>
 							<template v-if="ywdy.hddy.sjywmc=='期房买卖' || ywdy.hddy.sjywmc=='期房买卖抵(买卖)'">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -139,7 +137,7 @@
 										:label="fkmc"
 										v-model="data.yd_ql.syq[0].sfkje"
 										suffix="元"
-										:rules="formRules.moneyRules"
+										:rules="[...formRules.moneyRules,...formRules.aGEbn(data.yd_ql.syq[0].cjjg,0.2,'成交价格')]"
 									></bit-input>
 								</v-col>
 							</template>

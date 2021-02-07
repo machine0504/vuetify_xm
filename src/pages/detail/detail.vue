@@ -630,6 +630,7 @@ export default {
 			this.skfData = {};
 			this.ssywbhData = {};
 			this.xsywbhData = {};
+			this.jjjgData = {};
 			
 			if (this.$route.query.ywbh && this.$route.query.ywxh) {
 				this.isLoad = true;

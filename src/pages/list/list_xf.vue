@@ -3,16 +3,16 @@
 		<!-- 查询 -->
 		<template>
 			<div class="search-div" ref="searchDiv">
-				<div class="r">
+				<div class="r" v-if="$bit.isKFQYFn()=='否'">
 					<template v-if="versionType.indexOf('马鞍山')!=-1">
 						<bit-input class="search-input" v-model="searchData.jyywzmzsh" auto-grow label="网签合同编号" placeholder="请输入网签合同编号"></bit-input>
 					</template>
 					<template v-else>
-						<bit-input v-if="$bit.isKFQYFn()=='否'" class="search-input" v-model="searchData.dwqch" auto-grow label="开发企业全称" placeholder="请输入开发企业全称"></bit-input>
-						<bit-input v-if="$bit.isKFQYFn()=='否'" class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						<bit-input class="search-input" v-model="searchData.dwqch" auto-grow label="开发企业全称" placeholder="请输入开发企业全称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					
-					<v-btn v-if="$bit.isKFQYFn()=='否'||versionType.indexOf('马鞍山')!=-1" class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
 					</v-btn>
@@ -386,7 +386,7 @@ export default {
 			if (this.selected.length > 0) {
 				let canNext = true;
 				let tipTxt = '';
-				this.selected.forEach(val => {
+				this.selected.forEach((val,index) => {
 					if (!val.infoComplete || val.infoComplete != true) {
 						canNext = false;
 						tipTxt = val.infoCompleteTips;
@@ -394,6 +394,20 @@ export default {
 					if (!val.sfcjdyyw || (val.sfcjdyyw != '是' && val.sfcjdyyw != '否')) {
 						canNext = false;
 						tipTxt = '请勾选车位是否抵押!';
+					}
+					//多套时,权利人必须一致
+					if(index>0){
+						if(this.$bit.isGRFn(val)){
+							if(!(this.$bit.isAequalB(val.grqch,this.selected[0].grqch)&&this.$bit.isAequalB(val.zjlb,this.selected[0].zjlb)&&this.$bit.isAequalB(val.zjhm,this.selected[0].zjhm))){
+								canNext = false;
+								tipTxt = '多套不动产的权利人应一致!';
+							}
+						}else{
+							if(!this.$bit.isAequalB(val.grqch,this.selected[0].grqch)){
+								canNext = false;
+								tipTxt = '多套不动产的权利人应一致!';
+							}
+						}
 					}
 				});
 				if (canNext) {
