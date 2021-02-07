@@ -184,8 +184,8 @@ export default {
 					{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
 					{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
 					{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
-					{ text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' },
-					{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' }
+					{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
+					{ text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' }
 				];
 			}
 		},
@@ -281,7 +281,7 @@ export default {
 							//判断能否出售
 							let canNext = true;
 							let tipTxt = '';
-							this.selected.forEach(val => {
+							this.selected.forEach((val,index) => {
 								if (!val.infoComplete || val.infoComplete != true) {
 									canNext = false;
 									tipTxt = val.infoCompleteTips;
@@ -301,7 +301,21 @@ export default {
 											tipTxt = '您授权的业务需抵押,请仔细核对二维码是否正确!';
 										}
 									}	
-								}	
+								}
+								//多套时,权利人必须一致
+								if(index>0){
+									if(this.$bit.isGRFn(val)){
+										if(!(this.$bit.isAequalB(val.grqch,this.selected[0].grqch)&&this.$bit.isAequalB(val.zjlb,this.selected[0].zjlb)&&this.$bit.isAequalB(val.zjhm,this.selected[0].zjhm))){
+											canNext = false;
+											tipTxt = '多套不动产的权利人应一致!';
+										}
+									}else{
+										if(!this.$bit.isAequalB(val.grqch,this.selected[0].grqch)){
+											canNext = false;
+											tipTxt = '多套不动产的权利人应一致!';
+										}
+									}
+								}
 							});
 							if(!canNext){
 								await this.$confirm(tipTxt, [{ text: '知道了' }]);
