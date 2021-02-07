@@ -212,6 +212,7 @@ export default {
           CertificateType: wjmc=='婚姻证明'?"婚姻登记电子证照":wjmc,
         })
         .then((res) => {
+          console.log(555,res)
           if (res.data.dataList) {
             this.$http
               .post("/file/upload", {

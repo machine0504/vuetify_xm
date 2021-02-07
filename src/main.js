@@ -5,9 +5,12 @@ import router from './router/router';
 import 'url-search-params-polyfill';//让IE兼容new URLSearchParams()
 import store from './store/index';
 import '@/directives/index';
-// import VueImageSwipe from 'vue-image-swipe';
-// import 'vue-image-swipe/dist/vue-image-swipe.css';
-// Vue.use(VueImageSwipe)
+//图片懒加载
+import VueLazyload from 'vue-lazyload'
+Vue.use(VueLazyload, {
+  error: require('./assets/imgerr.jpg'),
+  loading: require('./assets/loading.gif')
+  })
 //注册全局组件
 import plugins from './components/index'
 Vue.use(plugins);
