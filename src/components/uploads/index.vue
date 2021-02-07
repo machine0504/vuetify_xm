@@ -11,15 +11,22 @@
           style="position: relative"
         >
           <img
-            :src="$bit.returnImgUrl(item1)"
-            v-if="item1"
+            v-if="($bit.returnImgUrl(item1)).substring($bit.returnImgUrl(item1).length-3)!='pdf'"
+            v-lazy="compressImg(item1,0)"
             width="100"
             height="100"
-            :lazy-src="imgload"
             class="content"
-            @error="imgError(item1)"
+            :large="compressImg(item1,1)"
             :preview="item1.fjwjxh"
             :preview-text="item1.wjmc"
+          />
+          <img
+            v-else
+            src="../../assets/Pdf.png"
+            width="100"
+            height="100"
+            class="content"
+            @click="seePDF(item1,item1.wjxh)"
           />
           <img
             src="../../assets/delete.png"
@@ -29,39 +36,16 @@
               position: absolute;
               top: 15px;
               left: 85px;
-              z-index: 999;
+              z-index: 2;
             "
             width="25"
             height="25"
             @click="deleteImg($event, item1.wjxh)"
           />
-          <!-- <v-row justify="center" v-if="uploadAble">
-              <v-col>
-                <v-img
-                  style="cursor: pointer;position:absolute;top:5px;right:5px"
-                  src="../../assets/delete1.png"
-                  width="25"
-                  height="25"
-                  @click="deleteImg($event, item1.wjxh)"
-                ></v-img>
-              </v-col>
-            </v-row> -->
-          <!-- </v-img> -->
         </v-col>
         <v-col cols="4" lg="2" xl="1" v-if="uploadAble">
           <div class="upload" @click="takePhoto">
             <img src="../../assets/add.png" alt />
-            <!-- <input type="file" @change="uploadFile1($event)" class="upload-file" ref="inputer" accept="image/*" :multiple="false"/> -->
-            <!-- <input
-              type="file"
-              @change="uploadFile1($event)"
-              title
-              class="upload-file"
-              ref="inputer"
-              accept="image/*"
-              mutiple="mutiple"
-              :capture="platform ? ios : android"
-            />-->
           </div>
         </v-col>
         <v-dialog v-model="dialog" max-width="290">
@@ -74,8 +58,7 @@
                   title
                   class="upload-file"
                   ref="inputer"
-                  accept="image/*"
-                  mutiple="mutiple"
+                  multiple
                   :capture="platform ? ios : android"
                 />
                 <v-list-item-icon>
@@ -232,9 +215,6 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
-    <!-- <template v-if="agoImage.length>0">
-    <v-img v-for="(item,index) in agoImage" :key="index" :src="item"></v-img>
-  </template> -->
   </v-container>
 </template>
 <script>
@@ -264,6 +244,7 @@ export default {
       show: false,
       imgshow: false,
       imgload: require("../../assets/loading.gif"),
+      imgPDF:require("../../assets/Pdf.png"),
       uoloadList: this.imgdata,
       platform: true, //终端判断
       android: "camera",
@@ -285,7 +266,7 @@ export default {
       valueBase64: "",
       dialogList0: false,
       ifTLXX: false, //铜陵线下
-      compressNum: 0, //压缩比列,
+      compressNum: 0.1, //压缩比列,
     };
   },
   props: {
@@ -342,7 +323,6 @@ export default {
       this.grInfo.dqdwlb === "资规局"
     ) {
       this.ifTLXX = true;
-      console.log("11111");
     }
     this.http = axios.create();
     this.http.interceptors.request.use(
@@ -359,13 +339,10 @@ export default {
     );
     this.http.interceptors.response.use(
       async (response) => {
-        console.log(response);
         let res = response.data;
         if (res.type == "success") {
-          console.log(res);
           return Promise.resolve(res.data);
         } else {
-          console.log(res.msg);
           return Promise.reject(res.msg);
         }
       },
@@ -376,10 +353,6 @@ export default {
   mounted() {
     //异步插入的图片
     this.$previewRefresh();
-    //图片查看器打开后，打印本次查看器的实例（事件、方法、属性的示例）
-    // this.$preview.on("imageLoadComplete", (e, item) => {
-    //   console.log(this.$preview.self);
-    // });
   },
   methods: {
     async goCameraPage() {
@@ -525,7 +498,7 @@ export default {
         })
       );
     },
-
+    //盐城APP上传
     takePhoto() {
       //判断是否是盐城app
       if (
@@ -533,18 +506,20 @@ export default {
         this.$bit.deviceType == "Mobile" &&
         !this.cordovash
       ) {
-        window.bitPlugins.uploadFile().then(async (data) => {
-          await this.$http
-            .post("/file/upload", {
-              zjxh: this.wjxh,
-              ywbh: this.ywbh,
-              zjmc: this.wjmc,
-              imgdata: data[0],
+        window.bitPlugins.uploadFile().then((data) => {
+          data.forEach(async v=>{
+            await this.$http
+              .post("/file/upload", {
+                zjxh: this.wjxh,
+                ywbh: this.ywbh,
+                zjmc: this.wjmc,
+                imgdata: v,
+              })
+              .then((res) => {
+                this.uoloadList.push(res);
+                this.$previewRefresh();
+              });
             })
-            .then((res) => {
-              this.uoloadList.push(res);
-              this.$previewRefresh();
-            });
         });
       } else {
         this.dialog = true;
@@ -582,101 +557,106 @@ export default {
         that.$message.error("请在app中进行操作.014MDX");
       }
     },
+    //上传图片、pdf
     uploadFile1(e) {
       this.dialog = false;
-      let file = e.target.files[0];
-      let type = file.type.split("/")[0];
-      if (type === "image") {
-        if (Math.floor(file.size / 1024) > 1024 * 10) {
-          this.$message.error("图片大于10m,无法上传.014MDX");
-        } else {
-          if (Math.floor(file.size / 512) > 512) {
-            if (
-              Math.floor(file.size / 512) > 512 &&
-              Math.floor(file.size / 512) < 1024
-            ) {
-              this.compressNum = 0.9;
-            } else if (
-              Math.floor(file.size / 512) > 1024 &&
-              Math.floor(file.size / 512) < 1024 * 2
-            ) {
-              this.compressNum = 0.7;
-            } else if (
-              Math.floor(file.size / 512) > 1024 * 2 &&
-              Math.floor(file.size / 512) < 1024 * 3
-            ) {
-              this.compressNum = 0.5;
-            } else if (
-              Math.floor(file.size / 512) > 1024 * 3 &&
-              Math.floor(file.size / 512) < 1024 * 4
-            ) {
-              this.compressNum = 0.3;
-            } else {
-              this.compressNum = 0.1;
-            }
-            let reader = new FileReader();
-            reader.readAsDataURL(file);
-            const that = this;
-            reader.onload = function () {
-              that.valueUrl = this.result;
-              let img = new Image();
-              img.src = that.valueUrl;
-              img.onload = function () {
-                that.compressEvent(img, (dataurl) => {
-                  that.uploadImg(dataurl, file);
-                });
+      //let file = e.target.files[0];
+      let file = e.target.files;
+      file.forEach(v=>{
+        let type=v.type.split("/")[1];
+        if(type=='png'||type=='jpg'||type=='jpeg'||type=='gif'||type=='pdf'){
+            if (Math.floor(v.size / 512) > 512&&type!='pdf') {
+              if (
+                Math.floor(v.size / 512) > 512 &&
+                Math.floor(v.size / 512) < 1024
+              ) {
+                this.compressNum = 0.9;
+              } else if (
+                Math.floor(v.size / 512) > 1024 &&
+                Math.floor(v.size / 512) < 1024 * 2
+              ) {
+                this.compressNum = 0.7;
+              } else if (
+                Math.floor(v.size / 512) > 1024 * 2 &&
+                Math.floor(v.size / 512) < 1024 * 3
+              ) {
+                this.compressNum = 0.5;
+              } else if (
+                Math.floor(v.size / 512) > 1024 * 3 &&
+                Math.floor(v.size / 512) < 1024 * 4
+              ) {
+                this.compressNum = 0.3;
+              } 
+              else {
+                this.compressNum = 0.1;
+              }
+              let reader = new FileReader();
+              reader.readAsDataURL(v);
+              const that = this;
+              reader.onload = function () {
+                that.valueUrl = this.result;
+                let img = new Image();
+                img.src = that.valueUrl;
+                img.onload = function () {
+                  that.compressEvent(img, (dataurl) => {
+                    that.uploadImg(dataurl, v,type);
+                  });
+                };
               };
-            };
-          } else {
-            let reader = new FileReader();
-            reader.readAsDataURL(file);
-            const that = this;
-            reader.onload = function () {
-              that.valueUrl = this.result;
-              that.$http
-                .post("/file/upload", {
-                  zjxh: that.wjxh,
-                  ywbh: that.ywbh,
-                  zjmc: that.wjmc,
-                  imgdata: that.valueUrl.split(",")[1],
-                })
-                .then((res) => {
-                  that.uoloadList.push(res);
-                  that.loading.uploadIsLoading = false;
-                  that.$refs.inputer.value = "";
-                  that.$previewRefresh();
-                });
-            };
-          }
+            } else {
+              let reader = new FileReader();
+              reader.readAsDataURL(v);
+              const that = this;
+              reader.onload = async function () {
+                that.valueUrl = this.result;
+                await that.$http
+                  .post("/file/upload", {
+                    zjxh: that.wjxh,
+                    ywbh: that.ywbh,
+                    zjmc: that.wjmc,
+                    imgdata: that.valueUrl.split(",")[1],
+                    suffix:type=='pdf'?'pdf':''
+                  })
+                  .then((res) => {
+                    that.uoloadList.push(res);
+                    that.loading.uploadIsLoading = false;
+                    that.$refs.inputer.value = "";
+                    that.$previewRefresh();
+                  });
+              };
+            }
         }
-      } else {
-        this.$message.error("上传了非图片.014MDX");
-      }
+        else{
+          this.$message.error("上传格式不正确.014MDX");
+        }
+      })
     },
+    //压缩文件
     compressEvent(img, callback) {
       let that = this;
       let canvas = document.getElementById("myCanvas");
       let ctx = canvas.getContext("2d");
-      let initSize = img.src.length;
       let width = img.width;
       let height = img.height;
       canvas.width = width;
       canvas.height = height;
       ctx.drawImage(img, 0, 0, width, height);
-      let dataURL = canvas.toDataURL("image/jpeg", that.compressNum);
+      let dataURL = canvas.toDataURL("image/jpeg",that.compressNum);
       callback ? callback(dataURL) : null; //调用回调函数
     },
-    uploadImg(dataURL, file) {
+    //压缩后上传
+    async uploadImg(dataURL, file,type) {
       //转成二进制
       // let blob = this.dataURItoBlob(dataURL);
       // let formData = new FormData();
       // formData.append("file", blob, file.name);
-      this.$http
+      await this.$http
         .post("/file/upload", {
           zjxh: this.wjxh,
           ywbh: this.ywbh,
           zjmc: this.wjmc,
           imgdata: dataURL.split(",")[1],
+          suffix:type=='pdf'?'pdf':''
         })
         .then((res) => {
           this.uoloadList.push(res);
@@ -697,6 +677,7 @@ export default {
       }
       return new Blob([u8arr], { type: mime });
     },
+    //删除图片、pdf
     deleteImg(e, item) {
       //阻止冒泡
       e.stopPropagation();
@@ -707,32 +688,21 @@ export default {
         );
       });
     },
-    //预览图片
-    previewImg(index) {
-      this.agoImage = [];
-      this.agoImage = this.uoloadList.map((v) => {
-        return this.$bit.returnImgUrl(v);
-      });
-      this.$imagePreview({
-        images: this.agoImage,
-        index: index,
-        defaultOpt: {
-          fullscreenEl: true,
-          shareEl: false,
-          arrowEl: true,
-          preloaderEl: true,
-          loop: false,
-          bgOpacity: 0.85,
-          showHideOpacity: true,
-          errorMsg: '<div class="pswp__error-msg">图片加载失败</div>',
-        },
+    //预览PDF
+    seePDF(item,wjxh){
+      this.$bit.router.push("/pdf-view", {
+        pdfUrl: encodeURIComponent(window.baseConfig.baseUrl+`/file/download?id=${wjxh}`),
       });
     },
-    //图片地址错误，默认显示代替
-    imgError(item1) {
-      // this.imgshow=true
-      // item1.zjlj = require("../../assets/imgerr.jpg");
-      item1.zjlj = this.$bit.returnImgUrl(item1);
+    //处理图片-缩略图
+    compressImg(item,id){
+      if(item.zjlj&&id==0){
+        let a=item.zjlj
+        a=a.split('.jpg')[0]
+        return a+'_slt.jpg'
+      }else{
+        return item.zjlj
+      }
     },
   },
 };

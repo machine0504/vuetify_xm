@@ -1592,6 +1592,45 @@ const canEditFn = (data,confirm,ywdy)=>{
 	return canEditBoolean;
 }
 
+//判断是否一致 目前只判断了，/的情况
+const isAequalB = (a,b)=>{
+	let returnBoolean = false;
+	if(a==b){
+		returnBoolean = true;
+	}else if(a.indexOf('/')!=-1||a.indexOf(',')!=-1||a.indexOf('，')!=-1){
+		let equalCount = 0;
+		let aArr = [];
+		let bArr = [];
+		if(a.indexOf('/')!=-1){
+			aArr = a.split('/');
+			bArr = b.split('/');
+		}else if(a.indexOf(',')!=-1){
+			aArr = a.split(',');
+			bArr = b.split(',');
+		}else if(a.indexOf('，')!=-1){
+			aArr = a.split('，');
+			bArr = b.split('，');
+		}
+		aArr = [...new Set(aArr)];
+		bArr = [...new Set(bArr)];
+		if(aArr.length>0&&bArr.length>0&&aArr.length===bArr.length){
+			bArr.forEach(val=>{
+				if(aArr.includes(val)){
+					equalCount++;
+				}
+			});
+			if(equalCount===aArr.length){
+				returnBoolean = true;
+			}else{
+				returnBoolean = false;
+			}
+		}else{
+			returnBoolean = false;
+		}
+	}
+	return returnBoolean
+}
+
 
 export default {
 	session,
@@ -1640,5 +1679,6 @@ export default {
 	confirmDataFn,
 	canEditJDFn,
 	canEditYDFn,
-	canEditFn
+	canEditFn,
+	isAequalB
 }
