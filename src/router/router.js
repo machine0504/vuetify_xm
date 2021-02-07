@@ -44,7 +44,7 @@ const storage = window.localStorage || localStorage;
 //路由拦截 跳转之前
 router.beforeEach(async (to, from, next)=>{
 	//字典获取
-	if(!Vue.prototype.$bit.storage.getItem('tempSelectList')){
+	if(!storage.getItem('tempSelectList')){
 		await Vue.prototype.$http.get('/dictionary/all', { errorHandle:false}).then(async res => {
 			let tempSelectList = {};
 			for (let dicObj of res) {
@@ -116,6 +116,7 @@ router.beforeEach(async (to, from, next)=>{
 			next(`${decodeURIComponent(fullPath)}`)
 		}else{
 			next();
+			console.log(77744444)
 		}
 	}else{
 		if(to.path=='/user/joinunit'){
@@ -134,12 +135,6 @@ router.beforeEach(async (to, from, next)=>{
 		}
 	}
 
-})
-
-//路由拦截 跳转之后
-router.afterEach(async(after)=>{
-	
-	
 })
 
 export default router;
