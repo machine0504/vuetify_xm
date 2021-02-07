@@ -463,13 +463,50 @@ export default {
 				}
 			}
 		},
-		backFn() {
+		async backFn() {
 			document.activeElement.blur();
-			if (this.$route.Path !== '/index') {
-				if (window.history.length > 1) {
-					this.$router.back();
-				} else {
-					window.close();
+			let current;
+			if(this.$route.matched[0]){
+				current = this.$route.matched[0].instances.default;
+			}
+			if(current){
+				if(current.btnType&&JSON.stringify(current.btnType)!='{}'){
+					await this.$confirm('您还有信息未保存,是否继续返回?',[
+						{
+							text:'取消'
+						},
+						{
+							text:'保存并返回',
+							onPress:async ()=>{
+								await this.$loading.show();
+								await this.$bit.saveFn(current.modulesData,current.ywdy.hddy,current.ywxh,current.ywbh).then(async()=>{
+									if (this.$route.Path !== '/index') {
+										if (window.history.length > 1) {
+											this.$router.back();
+										} else {
+											window.close();
+										}
+									}
+								})
+							}
+						}
+					])
+				}else{
+					if (this.$route.Path !== '/index') {
+						if (window.history.length > 1) {
+							this.$router.back();
+						} else {
+							window.close();
+						}
+					}
+				}
+			}else{
+				if (this.$route.Path !== '/index') {
+					if (window.history.length > 1) {
+						this.$router.back();
+					} else {
+						window.close();
+					}
 				}
 			}
 		},

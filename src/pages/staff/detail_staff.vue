@@ -288,7 +288,7 @@ export default {
 		if (this.$route.query.ywbh && this.$route.query.ywxh) {
 			this.ywxh = this.$route.query.ywxh;
 			this.ywbh = this.$route.query.ywbh;
-			this.init();
+			await this.init();
 		}else{
 			await this.$confirm('参数错误!', [
 				{
