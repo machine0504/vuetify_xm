@@ -541,6 +541,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	position: relative;
 }
 .bit-tabs.v-tabs .v-tab{
+	flex: initial !important;
 	box-sizing: border-box;
 	font-size: 15px;
 	letter-spacing: 0.5px;

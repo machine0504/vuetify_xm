@@ -274,7 +274,6 @@ export default {
     };
   },
   created() {
-    console.log(100, this.data);
     this.data.ldgh.forEach((v, i) => {
       if (v.type === "water") {
         this.water.account = v.accountNo;
@@ -295,7 +294,6 @@ export default {
         this.tv.zl = this.data.yd_f.zl;
       }
     });
-    console.log(1000, this.data);
   },
   mounted() {},
   methods: {
