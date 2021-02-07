@@ -12,10 +12,11 @@
         >
           <img
             v-if="($bit.returnImgUrl(item1)).substring($bit.returnImgUrl(item1).length-3)!='pdf'"
-            v-lazy="$bit.returnImgUrl(item1)"
+            v-lazy="compressImg(item1,0)"
             width="100"
             height="100"
             class="content"
+            :large="compressImg(item1,1)"
             :preview="item1.fjwjxh"
             :preview-text="item1.wjmc"
           />
@@ -25,7 +26,7 @@
             width="100"
             height="100"
             class="content"
-            @click="seePDF(item1.wjxh)"
+            @click="seePDF(item1,item1.wjxh)"
           />
           <img
             src="../../assets/delete.png"
@@ -35,7 +36,7 @@
               position: absolute;
               top: 15px;
               left: 85px;
-              z-index: 999;
+              z-index: 2;
             "
             width="25"
             height="25"
@@ -594,7 +595,6 @@ export default {
               const that = this;
               reader.onload = function () {
                 that.valueUrl = this.result;
-                console.log(555,that.valueUrl)
                 let img = new Image();
                 img.src = that.valueUrl;
                 img.onload = function () {
@@ -642,7 +642,6 @@ export default {
       canvas.height = height;
       ctx.drawImage(img, 0, 0, width, height);
       let dataURL = canvas.toDataURL("image/jpeg",that.compressNum);
-      console.log(666,dataURL)
       callback ? callback(dataURL) : null; //调用回调函数
     },
     //压缩后上传
@@ -690,10 +689,20 @@ export default {
       });
     },
     //预览PDF
-    seePDF(wjxh){
+    seePDF(item,wjxh){
       this.$bit.router.push("/pdf-view", {
         pdfUrl: encodeURIComponent(window.baseConfig.baseUrl+`/file/download?id=${wjxh}`),
       });
+    },
+    //处理图片-缩略图
+    compressImg(item,id){
+      if(item.zjlj&&id==0){
+        let a=item.zjlj
+        a=a.split('.jpg')[0]
+        return a+'_slt.jpg'
+      }else{
+        return item.zjlj
+      }
     },
   },
 };

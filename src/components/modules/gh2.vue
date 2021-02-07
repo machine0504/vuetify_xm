@@ -56,10 +56,9 @@
                 </div>
                 <div v-else>
                   <div  v-if="versionType.indexOf('盐城')!=-1&&water.account!=''&&this.confirm.isJD=='是'" style="display: flex; align-items: center">
-                    <!-- 和佟海洋确认过,需要买方有一个点击确认的操作，但无需存入数据库 -->
-                    <v-checkbox class="mx-2"></v-checkbox>
-                    <span style="font-size: 16px;">
-                      已确认信息无误,阅读并同意<a href="javascript:;" @click.stop="seeWaterAgreement">《自来水用户过户协议》</a>
+                    <!-- 和佟海洋确认过,需要买方可以查看过户合同,不同意则点击不同意按钮即可 -->
+                    <span style="font-size: 16px;margin-left:4px">
+                      线上过户前,请仔细查看<a href="javascript:;" @click.stop="seeWaterAgreement">《自来水用户过户协议》</a>
                     </span>
                   </div>
                 </div>
