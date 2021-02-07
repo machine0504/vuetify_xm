@@ -1538,7 +1538,7 @@ export default {
 
         .sign-qzdwid {
             color: #ffffff;
-            font-size: 1px;
+            font-size: 2px;
         }
 
         .text-link {
