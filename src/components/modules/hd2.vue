@@ -137,8 +137,18 @@
 										:label="fkmc"
 										v-model="data.yd_ql.syq[0].sfkje"
 										suffix="元"
-										:rules="[...formRules.moneyRules,...formRules.aGEbn(data.yd_ql.syq[0].cjjg,0.2,'成交价格')]"
+										:rules="formRules.moneyRules"
 									></bit-input>
+									<!-- <bit-input
+										:disabled="!canEdit()"
+										required
+										uppercase
+										auto-grow
+										:label="fkmc"
+										v-model="data.yd_ql.syq[0].sfkje"
+										suffix="元"
+										:rules="[...formRules.moneyRules,...formRules.aGEbn(data.yd_ql.syq[0].cjjg,0.2,'成交价格')]"
+									></bit-input> -->
 								</v-col>
 							</template>
 						</v-row>
