@@ -735,7 +735,7 @@ export default {
 				}	
 			}
 		},
-		//当前权利是否是登录人
+		//当前登录人是否是jd权利人
 		isLoginQlFn(ql){
 			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			let returnBoolean = false;
@@ -744,7 +744,7 @@ export default {
 					returnBoolean = true;
 				}
 			}else{
-				if(ql.grqch == grInfo.grqch){
+				if(ql.grqch == grInfo.dwinfo.dwqch){
 					returnBoolean = true;
 				}
 			}
