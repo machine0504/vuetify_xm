@@ -113,7 +113,7 @@ export default {
     async getFDataFn() {
         console.log("this.startDatatime:",this.startDatatime);
         console.log("this.endDateTime:",this.endDateTime);
-        this.allurl = window.baseConfig.baseUrl + "export/file/download?id=51462&datastart1="+this.startDatatime+"&dataend1="+this.endDateTime;
+        this.allurl = window.baseConfig.baseUrl + "/export/file/download?id=51462&datastart1="+this.startDatatime+"&dataend1="+this.endDateTime;
         axios.get(this.allurl, {
             responseType: 'arraybuffer'
           })
