@@ -201,7 +201,7 @@ export default {
 				await this.$http.post('/spxf/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
 					this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 					await this.$loading.hide();
-					if(res.length>=this.pageData.pageSize){
+					if(this.listData.length>=this.pageData.pageSize){
 						this.listLoad = false;
 					}	
 				})
@@ -286,7 +286,7 @@ export default {
 		async getListDataFn(btnFn){
 			await this.$http.post('/spxf/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-				if(res.length>=this.pageData.pageSize){
+				if(this.listData.length>=this.pageData.pageSize){
 					this.listLoad = false;
 				}else{
 					this.listLoad = true;

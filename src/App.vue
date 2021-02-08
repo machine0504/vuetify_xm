@@ -470,7 +470,7 @@ export default {
 				current = this.$route.matched[0].instances.default;
 			}
 			if(current){
-				if(current.btnType&&JSON.stringify(current.btnType)!='{}'){
+				if(current.btnType&&current.btnType.backFn!='否'&&JSON.stringify(current.btnType)!='{}'){
 					await this.$confirm('您还有信息未保存,是否继续返回?',[
 						{
 							text:'取消'
