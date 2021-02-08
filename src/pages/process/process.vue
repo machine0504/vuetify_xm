@@ -193,6 +193,9 @@
 					<v-card>
 						<div class="modules-content" style="padding-top: 1px;" >
 							<v-form ref="form" >
+								<div style="margin-top: 10px;">
+									<span style="font-size: 12.5px;text-align: center;margin-left: 8px;height:30px;line-height: 30px;color:red">温馨提示：请确认房款已经到账，否则造成损失由填写人承担。</span>
+								</div>
 							<v-card-text class="pb-0">
 								<v-row>
 									<v-col cols="12" class="py-0">
