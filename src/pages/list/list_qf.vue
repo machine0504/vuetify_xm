@@ -181,15 +181,15 @@ export default {
 			this.selected = [];
 			if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
 				this.headers = [
-					{ text: '小区/院号', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xq' },
-					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'zl' },
-					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
+					{ text: '小区/院号', align: 'center', sortable: false, class: 'bit-table-header', value: 'xq' },
+					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
+					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', value: 'btns' }
 				];
 			}else{
 				this.headers = [
-					{ text: '小区/院号', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xq' },
-					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'zl' },
-					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
+					{ text: '小区/院号', align: 'center', sortable: false, class: 'bit-table-header', value: 'xq' },
+					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
+					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', value: 'btns' }
 				];
 
 			}
