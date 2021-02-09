@@ -273,22 +273,37 @@ function userRouter(res, grlb, typeArray, shzt) {
                     fn: () => {
                         if (shzt === '已审核') {
 													let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
-													if(grInfo.dwinfo.dwlb=='经纪企业'){
-														let shareConfig={
-															config3: `请分享二维码给卖方授权`
+													if(sunItem.llywmc.indexOf('现房')!=-1){
+														if(grInfo.dwinfo.dwlb=='经纪企业'){
+															let shareConfig={
+																config3: `请分享二维码给开发企业授权`
+															}
+															Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_xf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`);
+														}else{
+															sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_xf');
+															Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+														}	
+													}else if(sunItem.llywmc.indexOf('期房')!=-1){
+														if(grInfo.dwinfo.dwlb=='经纪企业'){
+															let shareConfig={
+																config3: `请分享二维码给开发企业授权`
+															}
+															Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_qf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`);
+														}else{
+															sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_qf');
+															Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+														}	
+													}else if(sunItem.llywmc.indexOf('存量房')!=-1){
+														if(grInfo.dwinfo.dwlb=='经纪企业'){
+															let shareConfig={
+																config3: `请分享二维码给卖方授权`
+															}
+															Vue.prototype.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}`);
+														}else{
+															sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_clf');
+															Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
 														}
-														Vue.prototype.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}`);
-													}else{
-														if(sunItem.llywmc.indexOf('现房')!=-1){
-																sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_xf');
-														}else if(sunItem.llywmc.indexOf('期房')!=-1){
-																sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_qf');
-														}else if(sunItem.llywmc.indexOf('存量房')!=-1){
-																sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_clf');
-														}
-														
-														Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
-													}	
+													}
                         }
                         else {
                             Vue.prototype.$confirm('请等待法人代表或单位负责人审核通过.014MDX', [
