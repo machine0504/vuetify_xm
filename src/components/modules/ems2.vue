@@ -352,8 +352,18 @@ export default {
 			this.data.kdxx[index].lxqx = lxqxVaule;
 		},
 		canEdit(){
-			if((this.isStaff=='是'||this.isMiddleman=='是')&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
-				return true;
+			if(this.isMiddleman=='是'){
+				if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'){
+					return false;
+				}else{
+					return true;
+				}
+			}else if(this.isStaff=='是'){
+				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+					return true;
+				}else{
+					return false;
+				}
 			}else if(this.isYD=='是'&&this.isJD=='是'){
 				return this.$bit.canEditYDFn(this.data,this.confirm)||this.$bit.canEditYDFn(this.data,this.confirm);
 			}else if(this.isYD=='是'){
