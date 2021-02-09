@@ -116,7 +116,6 @@ router.beforeEach(async (to, from, next)=>{
 			next(`${decodeURIComponent(fullPath)}`)
 		}else{
 			next();
-			console.log(77744444)
 		}
 	}else{
 		if(to.path=='/user/joinunit'){

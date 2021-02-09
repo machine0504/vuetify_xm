@@ -279,19 +279,19 @@ export default {
         this.water.account = v.accountNo;
         this.water.ye = v.ye;
         //统一展示不动产坐落
-        this.water.zl = this.data.yd_f.zl;
+        this.water.zl = this.data.yd_f.zhlist[0].hlist[0].zl;
       } else if (v.type === "electricity") {
         this.electricity.account = v.accountNo;
         this.electricity.ye = v.ye;
-        this.electricity.zl = this.data.yd_f.zl;
+        this.electricity.zl = this.data.yd_f.zhlist[0].hlist[0].zl;
       } else if (v.type === "gas") {
         this.gas.account = v.accountNo;
         this.gas.ye = v.ye;
-        this.gas.zl = this.data.yd_f.zl;
+        this.gas.zl = this.data.yd_f.zhlist[0].hlist[0].zl;
       } else {
         this.tv.account = v.accountNo;
         this.tv.ye = v.ye;
-        this.tv.zl = this.data.yd_f.zl;
+        this.tv.zl = this.data.yd_f.zhlist[0].hlist[0].zl;
       }
     });
   },

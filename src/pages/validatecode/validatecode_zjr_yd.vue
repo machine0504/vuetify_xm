@@ -411,6 +411,7 @@ export default {
 	padding:0 16px;
 	padding-bottom: 12px;
 	text-align: center;
+	line-height: 20px;
 	span{
 		display: block;
 	}
