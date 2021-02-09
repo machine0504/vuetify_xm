@@ -1,5 +1,14 @@
-<template style="">
-  <v-container style="padding:0px;">
+<template>
+  <div class="page-loupanbiao" ref="loupanbiaoDiv" v-if="!isLoad">
+		<!-- 提示信息 -->
+		<template>
+			<div class="tip-div" ref="tipDiv">
+				<template v-if="isMiddleman&&zjrData.userinfo">
+					<span>{{zjrData.userinfo.grqch}}({{zjrData.dwinfo.dwqch}})邀请您授权!</span>
+					<span>{{nameExit(hddyData.sjywmc)}}</span>
+				</template>
+			</div>
+		</template>
     <!-- <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
       <v-row align="center" justify="center" cols="4">
           <div class="pa-1" style="display:inline-block;padding:0;">有租赁</div>
@@ -29,7 +38,7 @@
       </v-row>
     </v-row> -->
     <v-container style="text-align: center;padding:0px;">
-        <v-container>
+        <v-container ref="topDiv">
           <v-card>
             <v-row  no-gutters class="pa-2" align="center" justify="center"  cols="12" style="">
               <!-- {{ZXH}}幢 -->{{zlName}}
@@ -80,7 +89,7 @@
           </v-card>
         </v-container>
 
-        <v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
+        <v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false" :height="carouselHeight">
           <v-carousel-item v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">
             <v-container  v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
     
@@ -116,14 +125,17 @@
 
 
     </v-container>
-
-  </v-container>
+		
+		<!-- 按钮 -->
+		<btn v-if="isMiddleman" ref="btn" :btnType="btnType"></btn>
+  </div>
 
 </template>
 <script>
 
-import Vue from 'vue'
-
+import Vue from 'vue';
+import btn from '@/components/modules/btn';
+import { nameExit } from '@/pages/apply/name';
 //VueTouch鼠標滑動
 import VueTouch from 'vue-touch'
 Vue.use(VueTouch, {name: 'v-touch'})
@@ -133,11 +145,12 @@ import animate from 'animate.css'
 import { inherits } from 'util';
 Vue.use(animate)
 export default {
-  components: {
-
-  },
+  components: {btn},
   data() {
     return {
+			nameExit,
+			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			isLoad:true,
       checkboxLouCeng:false,
       colors: [
         'primary',
@@ -181,12 +194,17 @@ export default {
           y:null,
           timeStemp:null
       },
-      allChoose:false,
+      allChoose:true,
       queryData:{},
       hddyData:{},
 			paramId:'',
 			paramData:{},
-			toRouter:''
+			toRouter:'',
+			ywdy:{},
+			carouselHeight:'',
+			btnType:{},
+			zjrData:{},
+			isMiddleman:false
     };
   },
   created() {
@@ -218,7 +236,20 @@ export default {
     }
     // this.ZXH = 78166;
     // this.ywxh = 2211;
-    this.getYwdy();
+		//中介判断
+		if(this.paramData){
+			if(this.paramData.type=='middleman'){
+				this.isMiddleman = true;
+			}
+		}
+		if(this.isMiddleman){
+			this.getZJRDataFn(()=>{
+				this.getYwdy();
+			})	
+		}else{
+			this.getYwdy();
+		}
+		
   },
   async mounted() { 
 
@@ -231,6 +262,7 @@ export default {
       this.$http.get("/ywdy/getYwdy?ywmcxh=" + this.queryData.ywxh).then(res => {
         console.log("getYwdy=====");//hdbgdnr  hdczqllb
         console.log(res);
+				this.ywdy = res;
         this.hddyData = res.hddy;
         this.getlpb();
       });
@@ -246,7 +278,9 @@ export default {
         //       this.listData[i].c = this.listData[i].c.reverse();//倒序
         // }
         this.danYuanHao = this.listData[this.danyuanIndex].dy;
-        Vue.prototype.$loading.hide();
+				this.isLoad = false;
+				Vue.prototype.$loading.hide();
+				this.btnTypeFn();
       });
     },
     chooseFangHao(index0,index1,index2){//多選
@@ -261,10 +295,10 @@ export default {
         let data = {};
         data.ywxh = this.ywxh;
         data.fwxx = [];
-	let aaa = {};
-	aaa.hxh = item.hxh;
-	aaa.fbm = item.fbm;
-	aaa.bdcdyh = item.hdjdydm;
+				let aaa = {};
+				aaa.hxh = item.hxh;
+				aaa.fbm = item.fbm;
+				aaa.bdcdyh = item.hdjdydm;
         data.fwxx.push(aaa);
 
         let url = "";
@@ -287,13 +321,29 @@ export default {
         }
 				url = this.toRouter||url;
         let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
+				this.$loading.show();
         this.$http.post("/v2/business/validateCanDone", data).then(res => {//先校验是否可点
 					 // this.$router.push({
 						//  path: url,
 						//  query:{ fbm:Fbm,hxh:item.hxh,...this.queryData}
 					 // });
 					if(this.hddyData.llywmc.indexOf('期房')!=1){
-						this.$bit.router.push(url, { ywxh: this.ywxh,...this.paramData, ...item, houseArr: [item] },true);
+						if(this.isMiddleman){
+							this.$confirm(`确定授权此套房屋?`,[
+								{
+									text:'取消'
+								},
+								{
+									text:'授权',
+									onPress:()=>{
+										this.$loading.show();
+										this.middlemanCreateYWBBHFn([{ywxh: this.ywxh,...this.paramData, ...item}]);
+									}
+								}
+							])
+						}else{
+							this.$bit.router.push(url, { ywxh: this.ywxh,...this.paramData, ...item, houseArr: [item] },true);
+						}	
 					}else{
 						this.$router.push({
 							path: url,
@@ -531,10 +581,101 @@ export default {
       this.$message.success("提交成功!");
       this.$bit.router.push('/index');
     },
+		//按钮判断
+		btnTypeFn(){
+			if(this.isMiddleman){
+				this.btnType = {
+					backFn:'否',
+					tip:'选择房屋直接授权',
+				}
+			}		
+			//动态设置高度
+			let timer = setTimeout(()=>{
+				clearTimeout(timer);
+				console.log(this.$refs.loupanbiaoDiv.offsetHeight)
+				console.log(this.$refs.tipDiv.offsetHeight)
+				console.log(this.$refs.topDiv.offsetHeight)
+				this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight - this.$refs.tipDiv.offsetHeight - this.$refs.topDiv.offsetHeight-12;
+			},0)
+			
+		},
+		//获取经纪人信息
+		async getZJRDataFn(callback){
+			if(this.isMiddleman){
+				await this.$http.post('/v2/business/getInfoByToken', { tokenInfo:this.paramData.tokenInfo},{bitload:false}).then(async res=>{
+					this.zjrData = res;
+					if (callback) {
+						callback();
+					}
+				})
+			}else{
+				if (callback) {
+					callback();
+				}
+			}	
+		},
+		//中介生成业务
+		async middlemanCreateYWBBHFn(selected){
+			let zjrObj = {
+				dwqch:this.zjrData.dwinfo.dwqch,
+				dwxh:this.zjrData.dwinfo.dwxh,
+				grqch: this.zjrData.userinfo.grqch,
+				grxh: this.zjrData.userinfo.grxh,
+				zjhm: this.zjrData.userinfo.zjhm,
+				zjlb: this.zjrData.userinfo.zjlb,
+				zjrlb:'经纪企业'
+			}
+			for (var index = 0; index < selected.length; index++) {
+				let val = selected[index];	
+				let data = {ywxh: this.ywxh,...val};
+				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
+						let indexModulesData = await this.$bit.modulesDataFn(res);
+						indexModulesData.ywxh = this.ywxh;
+						if(this.$route.query.ywxlxh){
+							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+							indexModulesData.hd.ywxlxhAbled = false;
+						}else{
+							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
+						}			
+						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+						indexModulesData.sfcjdyyw = val.sfcjdyyw;
+						//获取联系信息
+						console.log(111231323,indexModulesData)
+						await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
+							indexModulesData = resModulesData;
+							//添加当前人为中间人...
+							indexModulesData.zjr.push(zjrObj);
+							//添加代理人
+							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
+								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
+							}
+							//获取房屋信息之后先保存一次,即先生成业务编号
+							console.log('初次保存的数据:',indexModulesData)
+							if (index == 0) {
+								this.modulesData = indexModulesData;
+							} else {
+								indexModulesData.glywbh = this.ywbh;
+							}
+							await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
+								if (index == 0) {this.ywbh = res1;}
+								if (index == selected.length - 1) {
+									await this.$loading.hide();
+									await this.$confirm('授权成功',[{text:'知道了',onPress:async()=>{
+										await this.$bit.router.replace('/list_lsjl');
+									}}])
+								}
+							})
+						});
+					})
+					.catch(async err => {
+						await this.$loading.hide();
+					});
+			}
+		}
   }
 };
 </script>
-<style scoped>
+<style lang="scss"  scoped>
 .ps__rail-x {
   display: block;
   z-index: 99!important; /*大于fixed table 的z-index*/
@@ -658,6 +799,21 @@ export default {
 }
 .checkBox{
   display: inline;
+}
+
+.page-loupanbiao{
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+.tip-div{
+	padding:0 16px;
+	padding-bottom: 12px;
+	text-align: center;
+	line-height: 20px;
+	span{
+		display: block;
+	}
 }
 </style>
  
