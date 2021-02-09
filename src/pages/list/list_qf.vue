@@ -21,7 +21,7 @@
 				</div> -->
 			</div>
 		</template>
-		<!-- 多选 -->
+		<!-- 多选 暂无多选-->
 		<template>
 			<div ref="selectDiv" class="select-div">
 				<!-- <v-switch v-if="!isMiddleman" class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)" @change="headerFn"></v-switch> -->
@@ -183,16 +183,15 @@ export default {
 				this.headers = [
 					{ text: '小区/院号', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xq' },
 					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'zl' },
+					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
 				];
 			}else{
 				this.headers = [
 					{ text: '小区/院号', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xq' },
 					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'zl' },
+					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
 				];
 
-			}
-			if(!this.isMiddleman&&!this.showSelect){
-				this.headers = [...this.headers,{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }];
 			}
 		},
 		//根据ywxh获取业务定义
