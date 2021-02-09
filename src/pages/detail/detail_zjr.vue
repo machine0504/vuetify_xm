@@ -615,7 +615,7 @@ export default {
 					}else{
 						console.log('4')
 						this.btnType = {
-							tip: `请确认以上信息,如实无误!`,
+							tip: `所有${this.configName.jdStr}授权后,再分享给双方确认!`,
 							btns:[
 								{
 									str: `邀请${this.configName.jdStr}授权`,
