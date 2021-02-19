@@ -68,13 +68,16 @@ const storage = {
 
 //PC还是移动端
 let userAgentInfo = navigator.userAgent;
-let Agents = [ "Android", "iPhone", "SymbianOS", "Windows Phone", "iPad", "iPod" ];
+let Agents = [ "Android","webOS","iPhone","iPod","iPad","BlackBerry","SymbianOS","Windows Phone"];
 let flag = true;
-if(/Android|webOS|iPhone|iPod|BlackBerry|SymbianOS|Windows Phone|/i.test(userAgentInfo)){
-	flag = false;
-}
+Agents.forEach(val=>{
+	if(userAgentInfo.indexOf(val)!=-1){
+		flag = false;
+	}
+})
+console.log(flag)
 const deviceType = flag ? "PC" : "Mobile";
-console.log(deviceType);
+console.log(deviceType)
 
 //定位
 const geolocation = async ( ) => {

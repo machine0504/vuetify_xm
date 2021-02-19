@@ -105,14 +105,18 @@
                 <v-row class="pa-0 ma-0">
                   <!-- 成员 -->
                   <template>
-                    <v-col class="pa-0 px-2" cols="12" style="display:flex;justify-content: flex-end;">
+                    <v-col
+                      class="pa-0 px-2"
+                      cols="12"
+                      style="display: flex; justify-content: flex-end"
+                    >
                       <v-btn
                         class="mx-2"
                         dark
                         color="cyan"
                         @click="editCont(item.grxh)"
                         v-if="editGrxh != item.grxh"
-                        style="display:block"
+                        style="display: block"
                       >
                         修改
                       </v-btn>
@@ -124,7 +128,7 @@
                           saveCont(item.grxh, item.grqch, item.zjhm, item.lxdh)
                         "
                         v-if="editGrxh == item.grxh"
-                        style="display:block"
+                        style="display: block"
                       >
                         保存
                       </v-btn>
@@ -133,7 +137,7 @@
                         dark
                         color="error"
                         @click="deleteCont(item.grxh)"
-                        style="display:block"
+                        style="display: block"
                       >
                         删除
                       </v-btn>
@@ -300,6 +304,12 @@ export default {
       type: Boolean,
       default: true,
     },
+    // data: {
+    //   type: Object,
+    //   default: () => {
+    //     return {};
+    //   },
+    // },
   },
   components: {
     wcndata,
@@ -329,6 +339,14 @@ export default {
     addmember(nval) {
       this.isadd = nval;
     },
+    // 'data.jd_ql':{
+		// 	deep: true,
+		// 	handler(nVal, oVal){
+    //     if(nVal.syq.length>0){
+    //       console.log(nVal)
+    //     }
+		// 	}
+		// }
   },
   mounted: function () {
     this.$nextTick(function () {
@@ -414,6 +432,8 @@ export default {
           }
           if (res.children) {
             this.homelist = res.children;
+          } else {
+            this.homelist = [];
           }
         });
     },

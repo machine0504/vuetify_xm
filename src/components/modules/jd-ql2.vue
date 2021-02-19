@@ -496,7 +496,8 @@ export default {
 			dyqrOpts:[],
 			yyqrOpts:[],
 			xzqrOpts:[],
-			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy)
+			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
+			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 		};
 	},
 	created() {},
@@ -723,10 +724,18 @@ export default {
 		},
 		//没有将登修改人的
 		canEdit(ql){
-			if(this.isMiddleman=='是'&&(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是')){
-				return false;
-			}else if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
-				return true;
+			if(this.isMiddleman=='是'){
+				if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'){
+					return false;
+				}else{
+					return true;
+				}
+			}else if(this.isStaff=='是'){
+				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+					return true;
+				}else{
+					return false;
+				}
 			}else{
 				if(ql){
 					return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(ql));
@@ -735,7 +744,7 @@ export default {
 				}	
 			}
 		},
-		//当前权利是否是登录人
+		//当前登录人是否是jd权利人
 		isLoginQlFn(ql){
 			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			let returnBoolean = false;
@@ -744,7 +753,7 @@ export default {
 					returnBoolean = true;
 				}
 			}else{
-				if(ql.grqch == grInfo.grqch){
+				if(ql.grqch == grInfo.dwinfo.dwqch){
 					returnBoolean = true;
 				}
 			}

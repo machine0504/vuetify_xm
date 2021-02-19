@@ -193,6 +193,9 @@
 					<v-card>
 						<div class="modules-content" style="padding-top: 1px;" >
 							<v-form ref="form" >
+								<div style="margin-top: 10px;">
+									<span style="font-size: 12.5px;text-align: center;margin-left: 8px;height:30px;line-height: 30px;color:red">温馨提示：请确认房款已经到账，否则造成损失由填写人承担。</span>
+								</div>
 							<v-card-text class="pb-0">
 								<v-row>
 									<v-col cols="12" class="py-0">
@@ -366,8 +369,8 @@ export default {
 			if((this.ywdy.hddy.llywmc.indexOf('期房')!=-1) && (this.ywdy.hddy.hdmc=="交款") && (this.ywdy.hddy.sjywmc!='期房买卖抵(抵押)')){
 				await this.$http.post("adiAllPost/yszjjg-check-sflsj",{ywbh:this.$route.query.ywbh}).then(async res => {
 					await this.$loading.hide();
-					console.log("-判断期房转移是否老数据：",res.data);
-					if(res && res.data && res.data.ywbh){//data有值则为新数据
+					console.log("-1判断期房转移是否老数据：",res);
+					if(res && res.ywbh){//data有值则为新数据
 						this.isoldAppear=false;
 					}else{//无值则为老数据
 						this.isoldAppear=true;
@@ -468,11 +471,15 @@ export default {
 		saveDzje(){
 			document.activeElement.blur();
 			if (this.$refs.form.validate()) {
+				let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+				let grxh=grInfo.grxh;
+				console.log("打印个人信息",grxh);
 				let saveParaData = {
 					"ywbh": this.ywbh,
 					"yhlsh": this.ywbh,
 					"bcskje": this.bcskje,
-					"jylx": "01"
+					"jylx": "01",
+					"czzxh": grxh
 				};
 				this.$http.post("spfzjjg/saveQfmmFk",saveParaData).then(async res => {
 					await this.$loading.hide();

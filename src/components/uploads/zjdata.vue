@@ -61,8 +61,7 @@
             text
             @click="getYCmarry(up.wjmc, up.wjxh, index)"
             v-if="
-              versionType.indexOf('盐城') !== -1 &&
-              (up.wjmc.indexOf('婚姻证明') !== -1||up.wjmc.indexOf('营业执照') !== -1)&&grInfo.dqdwlb.indexOf('资规')===-1&&uploadAble
+              versionType.indexOf('盐城') !== -1 &&zjSet(up.wjmc)&&grInfo.dqdwlb.indexOf('资规')===-1&&uploadAble
             "
             ><span style="font-size: 16px">获取电子证照</span></v-btn>
         </div>
@@ -133,7 +132,6 @@ export default {
     }
   },
   created() {
-    console.log(1234,this.confirm)
     //是否拉取电子证件照
     this.zjlistData = this.zjlbData;
     if (window.baseConfig.versionType.indexOf("铜陵") != -1) {
@@ -202,24 +200,25 @@ export default {
     showFn() {
       this.captureDeviceTlShow = true;
     },
-    //盐城电子婚姻证明
-    getYCmarry(wjmc, wjxh, index) {
+    //盐城电子证照
+    getYCmarry(wjmc, wjxh, index,CertificateNumber='') {
       //申请人自己操作
       // if(this.confirm.isYD=='是'||this.confirm.isJD=='是'){
         this.$http
         .post("/adiAllPost/dsj-dzzz-zzxz", {
           CertificateHolderCode: this.grInfo.dwinfo.zjhm,
-          CertificateType: wjmc=='婚姻证明'?"婚姻登记电子证照":wjmc,
+          CertificateNumber:CertificateNumber,//证照编号
+          CertificateType: this.zjName(wjmc),
         })
         .then((res) => {
           console.log(555,res)
-          if (res.data.dataList) {
+          if (res.dataList) {
             this.$http
               .post("/file/upload", {
                 zjxh: wjxh,
                 ywbh: this.ywbh,
                 zjmc: wjmc,
-                imgdata: res.data.dataList[0].imgBase64,
+                imgdata: res.dataList[0].imgBase64,
               })
               .then((res) => {
                 this.zjlistData[index].uploadList.push(res);
@@ -235,6 +234,34 @@ export default {
         });
       // }
     },
+    //拉取电子证照配置
+    zjSet(wjmc){
+      //上传清单所需材料名称
+      let wjmcList=['婚姻证明','营业执照','建设工程规划许可证','开发企业资质证书','建设工程施工许可证','土地使用权证书']
+      if(wjmcList.indexOf(wjmc)!==-1){
+        return true
+      }
+      else{
+        return false
+      }
+    },
+    //传递参数名称
+    zjName(wjmc){
+      switch(wjmc){
+        case '婚姻证明':
+          return '婚姻登记电子证照';
+        case '营业执照':
+          return '营业执照';
+        case '建设工程规划许可证':
+          return '建设工程规划许可证';
+        case '开发企业资质证书':
+          return '中华人民共和国房地产开发企业资质证书';
+        case '建设工程施工许可证':
+          return '中华人民共和国建筑工程施工许可证';
+        case '土地使用权证书':
+          return '不动产权证书';
+      }
+    }
   },
 };
 </script>

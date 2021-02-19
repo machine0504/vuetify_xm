@@ -487,10 +487,18 @@ export default {
 		},
 		//修改
 		canEdit(gr){
-			if(this.isMiddleman=='是'&&(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是')){
-				return false;
-			}else if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
-				return true;
+			if(this.isMiddleman=='是'){
+				if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'){
+					return false;
+				}else{
+					return true;
+				}
+			}else if(this.isStaff=='是'){
+				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+					return true;
+				}else{
+					return false;
+				}
 			}else{
 				if(gr){
 					return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(gr));

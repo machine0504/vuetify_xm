@@ -137,8 +137,18 @@
 										:label="fkmc"
 										v-model="data.yd_ql.syq[0].sfkje"
 										suffix="元"
-										:rules="[...formRules.moneyRules,...formRules.aGEbn(data.yd_ql.syq[0].cjjg,0.2,'成交价格')]"
+										:rules="formRules.moneyRules"
 									></bit-input>
+									<!-- <bit-input
+										:disabled="!canEdit()"
+										required
+										uppercase
+										auto-grow
+										:label="fkmc"
+										v-model="data.yd_ql.syq[0].sfkje"
+										suffix="元"
+										:rules="[...formRules.moneyRules,...formRules.aGEbn(data.yd_ql.syq[0].cjjg,0.2,'成交价格')]"
+									></bit-input> -->
 								</v-col>
 							</template>
 						</v-row>
@@ -245,8 +255,18 @@ export default {
 			}
 		},
 		canEdit(){
-			if(this.isMiddleman=='是'&&(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是')){
-				return false;
+			if(this.isMiddleman=='是'){
+				if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'){
+					return false;
+				}else{
+					return true;
+				}
+			}else if(this.isStaff=='是'){
+				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+					return true;
+				}else{
+					return false;
+				}
 			}else{
 				return this.$bit.canEditFn(this.data,this.confirm,this.ywdy);
 			}	
