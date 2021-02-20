@@ -36,7 +36,7 @@ let htnr_ycclf= {
         fqkzfsj2:{ycsjmc:'分期款支付时间2',ycsjz:''},
         fqkzfje2:{ycsjmc:'分期款支付金额2',ycsjz:''},
         ydfkqtfs:{ycsjmc:'约定付款的其他方式',ycsjz:''},
-        sfcdfs:{ycsjmc:'税费承担方式',ycsjz:'买方承担'},
+        sfcdfs:{ycsjmc:'税费承担方式',ycsjz:'按法律规定各自承担'},
         sfcdfsqtyd:{ycsjmc:'税费承担方式的其他约定',ycsjz:''},
         zyjjfs:{ycsjmc:'争议解决方式',ycsjz:'向房屋所在地人民法院诉讼'},
         ydqtsx:{ycsjmc:'双方约定其他事项',ycsjz:''},
