@@ -114,11 +114,13 @@ export default {
 	watch: {},
 	async mounted() {
 		this.isLoad = true;
-		if(this.$bit.deviceType=='Mobile'){
-			this.pageData.pageSize = Math.ceil(window.innerHeight/300)?Math.ceil(window.innerHeight/300+1):5;
-		}else{
-			this.pageData.pageSize = Math.ceil(window.innerHeight/50)?Math.ceil(window.innerHeight/50):20;
-		}
+		//期房楼盘表 现在没有分页 显示全部
+		this.pageData.pageSize = 9999;
+		// if(this.$bit.deviceType=='Mobile'){
+		// 	this.pageData.pageSize = Math.ceil(window.innerHeight/300)?Math.ceil(window.innerHeight/300+1):5;
+		// }else{
+		// 	this.pageData.pageSize = Math.ceil(window.innerHeight/50)?Math.ceil(window.innerHeight/50):20;
+		// }
 		if(this.$route.query){
 			if(this.$route.query.type=='middleman'){
 				this.isMiddleman = true;
