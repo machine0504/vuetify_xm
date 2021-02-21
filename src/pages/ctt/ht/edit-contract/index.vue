@@ -249,6 +249,10 @@ export default {
         }
     },
     methods: {
+			//预览不验证
+			validate() {
+				return true;
+			},
         /**
          *  模版选择dialog确定按钮
          */

@@ -19,7 +19,7 @@
 		<HtContent_ycclf ref="childRules" v-if="collb=='ycclf'&&isyl=='false'" v-model="htnr" :paramData="paramData" />
 
 		<template v-if="isyl=='true'">
-			<htwh  :isComponent="true" :urlStr="htyllj"></htwh>
+			<htwh  ref="childRules" :isComponent="true" :urlStr="htyllj"></htwh>
 		</template>
 
 	</div>
