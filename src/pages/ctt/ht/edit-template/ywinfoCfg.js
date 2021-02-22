@@ -641,7 +641,7 @@ let translateBaseData = (data) => {
         ydqResult.sfkje_fqfk=ydqResult.sfkje
         ydqResult.sfkjedx_fqfk=ydqResult.sfkjedx
     }else if(ydqResult.fkfs.indexOf('贷款') !== -1){
-        ydqResult.dkfs="3"
+        ydqResult.fkfs="3"
         ydqResult.sfkje_dkfk=ydqResult.sfkje
         ydqResult.sfkjedx_dkfk=ydqResult.sfkjedx
         if(ydqResult.sfkje&&ydqResult.cjjg){
