@@ -816,21 +816,23 @@ export default {
 					await this.$http.post('/v2/business/validateCanDone', this.listData[0]).then(async res => {
 						if ((this.ywdy.hddy.llywmc.indexOf('期房') != -1 || this.ywdy.hddy.llywmc.indexOf('现房') != -1) && this.keyword.type == 'hascontract') {
 							this.$bit.router.push(path, {
-								...this.searchedKeyword,
-								ywxh: this.ywxh,
-								hdjdydm: this.hdjdydm,
-								jyywzmzsh: this.jyywzmzsh,
-								hxh: item.hxh ? item.hxh : '',
-								fbm: item.fbm ? item.fbm : ''
+								// ...this.searchedKeyword,
+								// ywxh: this.ywxh,
+								// hdjdydm: this.hdjdydm,
+								// jyywzmzsh: this.jyywzmzsh,
+								// hxh: item.hxh ? item.hxh : '',
+								// fbm: item.fbm ? item.fbm : ''
+								item:JSON.stringify(this.listData[0])
 							});
 						} else {
 							this.$bit.router.push(path, {
-								...this.searchedKeyword,
-								ywxh: this.ywxh,
-								hdjdydm: item.hdjdydm ? item.hdjdydm : '',
-								jyywzmzsh: this.jyywzmzsh,
-								hxh: item.hxh ? item.hxh : '',
-								fbm: item.fbm ? item.fbm : ''
+								// ...this.searchedKeyword,
+								// ywxh: this.ywxh,
+								// hdjdydm: this.hdjdydm,
+								// jyywzmzsh: this.jyywzmzsh,
+								// hxh: item.hxh ? item.hxh : '',
+								// fbm: item.fbm ? item.fbm : ''
+								item:JSON.stringify(this.listData[0])
 							});
 						}
 					});
