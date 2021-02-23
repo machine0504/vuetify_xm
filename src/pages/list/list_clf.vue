@@ -119,7 +119,7 @@
 			</div>
 		</template>
 		<!-- 申请按钮 -->
-		<div class="create-btn-div" v-if="!isMiddleman&&showSelect"><span class="create-btn" title="申请" @click.prevent="goApplyFn1">申请</span></div>
+		<div class="create-btn-div" v-if="!isMiddleman&&showSelect"><span class="create-btn" title="申请" @click.prevent="goApplyFn1(null)">申请</span></div>
 		<!-- 按钮 -->
 		<btn v-if="isMiddleman" ref="btn" :btnType="btnType"></btn>
 	</div>
