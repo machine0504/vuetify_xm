@@ -140,6 +140,12 @@ export default {
 			},
 			stepNow: 0,
 			//楼盘表用的--
+			pageData:{
+				currPageNo: 1, //当前页
+				pageSize: 20, //每页显示多少
+				pageTotal: 0, //总页数
+				total: 0 //总数
+			},
 			carouselModel: 0,
 			danyuanIndex:0,
 			danYuanHao:0,
@@ -173,6 +179,11 @@ export default {
 
 	},
 	async mounted() {
+		if(this.$bit.deviceType=='Mobile'){
+			this.pageData.pageSize = Math.ceil(window.innerHeight/300)?Math.ceil(window.innerHeight/300+1):5;
+		}else{
+			this.pageData.pageSize = Math.ceil(window.innerHeight/50)?Math.ceil(window.innerHeight/50):20;
+		}
 		this.keyword.grqch = this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch;
 		this.keyword.zjhm = this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm;
 		this.choosedArr = [];
@@ -492,7 +503,7 @@ export default {
 			this.zhuangList = [];
 			this.kfdwmc = "";
 			await this.$loading.show();
-			await this.$api.getLpbZh1({ ...this.keyword,ywxh: this.ywxh}).then(async res => {
+			await this.$api.getLpbZh1({ ...this.keyword,ywxh: this.ywxh,...this.pageData}).then(async res => {
 					if (res.zh1.length > 0) {
 						for(let i = 0; res.zh1.length > i; i++){
 							if(res.zh1[i].sfxs == false){
