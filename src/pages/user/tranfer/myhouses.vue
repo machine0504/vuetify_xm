@@ -82,6 +82,11 @@ export default {
       ? JSON.parse(this.$bit.session.getItem("_keyword1"))
       : {};
     this.keyword.zl = keyword.zl ? keyword.zl : "";
+    if(this.$bit.deviceType=='Mobile'){
+			this.pageData.pageSize = Math.ceil(window.innerHeight/300)?Math.ceil(window.innerHeight/300+1):5;
+		}else{
+			this.pageData.pageSize = Math.ceil(window.innerHeight/50)?Math.ceil(window.innerHeight/50):20;
+		}
     await this.init();
   },
   async beforeRouteEnter(to, from, next) {
