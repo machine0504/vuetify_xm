@@ -399,7 +399,7 @@ export default {
 	async activated() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		let apply = await this.$bit.session.getItem('apply');
-		if ((apply != 'NoRefresh')||(grInfo.zjhm != this.grInfo.zjhm) || (this.hdjdydm + '' != this.$route.query.hdjdydm + '') || (this.ywxh + '' != this.$route.query.ywxh + '')) {
+		if ((apply != 'NoRefresh')||(grInfo.zjhm != this.grInfo.zjhm) || (this.hdjdydm + '' != JSON.parse(this.$route.query.item).hdjdydm + '') || (this.ywxh + '' != JSON.parse(this.$route.query.item).ywxh + '')) {
 			this.grInfo = grInfo;
 			await this.init();
 		}else{
@@ -579,11 +579,11 @@ export default {
 					xzq:{}
 				}
 			};
-			if(this.$route.query.ywxh){
+			if(JSON.parse(this.$route.query.item).ywxh){
 				this.isLoad = true;
-				this.hdjdydm = this.$route.query.hdjdydm?this.$route.query.hdjdydm:'';
-				this.ywxh = this.$route.query.ywxh;
-				this.hxh = this.$route.query.hxh?this.$route.query.hxh:'';
+				this.hdjdydm = JSON.parse(this.$route.query.item).hdjdydm?JSON.parse(this.$route.query.item).hdjdydm:'';
+				this.ywxh = JSON.parse(this.$route.query.item).ywxh;
+				this.hxh = JSON.parse(this.$route.query.item).hxh?JSON.parse(this.$route.query.item).hxh:'';
 				await this.getYwdyFn(async()=>{
 					await this.getPageConfigFn(async ()=>{
 						await this.getHouseDetail();
@@ -628,7 +628,8 @@ export default {
 		},
 		//根据hdjdydm hxh获取房屋信息
 		async getHouseDetail() {
-			let data = {...this.$route.query,...{ywxh:this.ywxh,hdjdydm:this.hdjdydm,hxh:this.hxh}};
+			// let data = {...JSON.parse(this.$route.query.item),...{ywxh:this.ywxh,hdjdydm:this.hdjdydm,hxh:this.hxh}};
+			let data = {...(JSON.parse(this.$route.query.item))};
 			let url;
 			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
 				url = '/businesslpb/getHouseDetail';

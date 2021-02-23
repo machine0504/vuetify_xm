@@ -67,6 +67,12 @@ export default {
       pageSize: 10000, //每页显示多少
       pageTotal: 0, //总页数
       total: 0, //总数
+      pageData:{
+				currPageNo: 1, //当前页
+				pageSize: 20, //每页显示多少
+				pageTotal: 0, //总页数
+				total: 0 //总数
+			},
       headers: [],
       listData: [],
     };
@@ -106,6 +112,7 @@ export default {
             this.grInfo.dwinfo.dwqch.replace('有房单位',''):this.grInfo.dwinfo.dwqch
             : this.grInfo.grqch,
           zjhm: this.grInfo.dwinfo ? this.grInfo.dwinfo.zjhm : this.grInfo.zjhm,
+          ...this.pageData
         })
         .then(async (res) => {
           if (res.length > 0) {
