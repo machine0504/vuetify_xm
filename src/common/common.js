@@ -1393,6 +1393,28 @@ const xgzcFn = async(ywbh,hddy,callback)=>{
 	}
 }
 
+//公租房
+const gzfzcFn = async(gr,hddy,callback)=>{
+	if(hddy.hdczqllb=='所有权'&&isGRFn(gr.zjlb)){
+		Vue.prototype.$api.checkgzfzc({zjhm: gr.zjhm}).then(res=>{
+			if(res.status==true){
+				if(callback){
+					callback();
+				}
+			}else{
+				Vue.prototype.$loading.hide();
+				Vue.prototype.$confirm(res.msg,[{text:'知道了'}]);
+			}
+		}).catch(err=>{
+			Vue.prototype.$loading.hide();
+		})
+	}else{
+		if(callback){
+			callback();
+		}
+	}
+}
+
 //业务提交流程
 const submitFn = async (modulesData,ywxh,ywbh,hddy)=>{
 	await document.activeElement.blur();

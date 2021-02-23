@@ -114,6 +114,7 @@ export default {
 	watch: {},
 	async mounted() {
 		this.isLoad = true;
+		//期房楼盘表 现在没有分页 显示全部
 		if(this.$bit.deviceType=='Mobile'){
 			this.pageData.pageSize = Math.ceil(window.innerHeight/300)?Math.ceil(window.innerHeight/300+1):5;
 		}else{

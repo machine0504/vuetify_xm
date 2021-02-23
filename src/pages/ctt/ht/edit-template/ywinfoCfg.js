@@ -641,7 +641,7 @@ let translateBaseData = (data) => {
         ydqResult.sfkje_fqfk=ydqResult.sfkje
         ydqResult.sfkjedx_fqfk=ydqResult.sfkjedx
     }else if(ydqResult.fkfs.indexOf('贷款') !== -1){
-        ydqResult.dkfs="3"
+        ydqResult.fkfs="3"
         ydqResult.sfkje_dkfk=ydqResult.sfkje
         ydqResult.sfkjedx_dkfk=ydqResult.sfkjedx
         if(ydqResult.sfkje&&ydqResult.cjjg){
@@ -773,8 +773,10 @@ let translateBaseData = (data) => {
             htcolResult.sfcdfs="1"
         }else if(htcolResult.sfcdfs=="卖方承担"){
             htcolResult.sfcdfs="2"
-        }else if(htcolResult.sfcdfs=="其他方式"){
+        }else if(htcolResult.sfcdfs=="按法律规定各自承担"){
             htcolResult.sfcdfs="3"
+        }else if(htcolResult.sfcdfs=="其他方式"){
+            htcolResult.sfcdfs="4"
         }
         if(htcolResult.sfygdj=="否"){
             htcolResult.sfygdj="1"

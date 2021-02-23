@@ -246,9 +246,14 @@ export default {
             errorMsg: '',
             isshowload: true,
             jcqf: '',
+            llywmc:'',
         }
     },
     methods: {
+			//预览不验证
+			validate() {
+				return true;
+			},
         /**
          *  模版选择dialog确定按钮
          */
@@ -1037,6 +1042,10 @@ export default {
 
             this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace(/【自由输入】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;').replace(/【读取历史数据】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;')
 
+            if(this.llywmc.indexOf("期房")==-1){
+                this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('预售许可证号/','')
+            }
+
             let Base64 = require('js-base64').Base64
             let tmpYwInfo = {}
             tmpYwInfo.htnr =Base64.encode( this.getEditDom().innerHTML )
@@ -1119,6 +1128,10 @@ export default {
 
             this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace(/【自由输入】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;').replace(/【读取历史数据】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;')
 
+            if(this.llywmc.indexOf("期房")==-1){
+                this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('预售许可证号/','')
+            }
+
             let Base64 = require('js-base64').Base64
             let tmpYwInfo = {}
             tmpYwInfo.htnr =Base64.encode( this.getEditDom().innerHTML )
@@ -1178,6 +1191,11 @@ export default {
         },
         async saveContractOnInit() {
             this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace(/【自由输入】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;').replace(/【读取历史数据】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;')
+
+            if(this.llywmc.indexOf("期房")==-1){
+                this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('预售许可证号/','')
+            }
+
             let Base64 = require('js-base64').Base64
             let tmpYwInfo = {}
             tmpYwInfo.htnr =Base64.encode( this.getEditDom().innerHTML)
@@ -1296,6 +1314,8 @@ export default {
                 this.checkboxCfgInfo = editCheckboxCfg
                 this.switchCfgInfo = editSwitchCfg
                 this.getEditDom().innerHTML = editContentHtml
+
+                this.llywmc=this.ywInfo['hd']['llywmc']
 
                 await this.initHtContentInputText(editContentHtml, this.ywInfo,false,true)
                 //缓存一份原始的html,保存时使用

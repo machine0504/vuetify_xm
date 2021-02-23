@@ -88,6 +88,8 @@ const checkxgzc = async (data) => http.get(`/xgxs/checkxgzc?huanjing=${window.ba
 //限售政策
 const checkxszc = async (data) => http.post('/xgxs/checkxszc',{huanjing:window.baseConfig.versionType,...data},{bitload:false});
 
+//公租房政策
+const checkgzfzc = async (data) => http.post('/bzxzf-check-gzf',{huanjing:window.baseConfig.versionType,...data},{bitload:false});
 
 export default {
 	getGrInfo,
@@ -118,5 +120,6 @@ export default {
 	getLxxx,
 	getAllFamilyMenbers,
 	checkxgzc,
-	checkxszc
+	checkxszc,
+	checkgzfzc
 }
