@@ -89,7 +89,7 @@ const checkxgzc = async (data) => http.get(`/xgxs/checkxgzc?huanjing=${window.ba
 const checkxszc = async (data) => http.post('/xgxs/checkxszc',{huanjing:window.baseConfig.versionType,...data},{bitload:false});
 
 //公租房政策
-const checkgzfzc = async (data) => http.post('/bzxzf-check-gzf',{huanjing:window.baseConfig.versionType,...data},{bitload:false});
+const checkgzfzc = async (data) => http.post('/adiAllPost/bzxzf-check-gzf',{huanjing:window.baseConfig.versionType,...data},{bitload:false});
 
 export default {
 	getGrInfo,
