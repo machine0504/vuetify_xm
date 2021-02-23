@@ -4,7 +4,7 @@
       <v-icon slot="icon" color="warning" size="36">
         mdi-wifi-strength-alert-outline
       </v-icon>
-      {{ edit ? "请等待法人代表或单位负责人审核!" : "请重新修改并提交!" }}
+      {{ edit ?dwlb=='银行'? "请等待法人代表或单位负责人审核!":"请等待法人代表审核!" : "请重新修改并提交!" }}
     </v-banner>
     <v-form ref="form" lazy-validation v-model="valid">
       <v-row v-for="(item, i) in testData" :key="i">
@@ -163,6 +163,7 @@ export default {
       regisData: {},
       testData: [],
       newdata: {},
+      dwlb:"",
       //校验规则
       validateRules: {
         ...validateRules,
@@ -188,6 +189,7 @@ export default {
           this.regisData = res;
           this.testData.push(res);
           this.inputData = res;
+          this.dwlb=res.dwlb
         });
     }
   },
@@ -216,7 +218,6 @@ export default {
             fddbrqc: this.inputData.fddbrqc,
             fddbrzjlb: this.inputData.fddbrzjlb,
             fddbrzjhm: this.inputData.fddbrzjhm,
-            dwfzrmc: this.inputData.dwdbrmc,
             txdz: this.inputData.txdz,
             qyzzzsh: this.inputData.qyzzzsh,
             fzrqch: this.inputData.fzrqch,
@@ -224,7 +225,7 @@ export default {
             fzrlxdh: this.inputData.fzrlxdh,
             ywbh: this.inputData.ywbh,
           };
-          this.register1(json);
+          this.register(json);
         } else if (this.inputData.dwlb === "保证企业") {
           let json = {
             dwlb: this.inputData.dwlb,
@@ -240,7 +241,6 @@ export default {
             fddbrqc: this.inputData.fddbrqc,
             fddbrzjlb: this.inputData.fddbrzjlb,
             fddbrzjhm: this.inputData.fddbrzjhm,
-            dwfzrmc: this.inputData.dwdbrmc,
             txdz: this.inputData.txdz,
             qyzzzsh: this.inputData.qyzzzsh,
             fzrqch: this.inputData.fzrqch,
@@ -248,7 +248,7 @@ export default {
             fzrlxdh: this.inputData.fzrlxdh,
             ywbh: this.inputData.ywbh,
           };
-          this.register1(json);
+          this.register(json);
         } else if (this.inputData.dwlb === "银行") {
           let json = {
             dwlb: this.inputData.dwlb,
@@ -281,14 +281,13 @@ export default {
             fddbrqc: this.inputData.fddbrqc,
             fddbrzjlb: this.inputData.fddbrzjlb,
             fddbrzjhm: this.inputData.fddbrzjhm,
-            dwfzrmc: this.inputData.dwdbrmc,
             txdz: this.inputData.txdz,
             fzrqch: this.inputData.fzrqch,
             fzrzjhm: this.inputData.fzrzjhm,
             fzrlxdh: this.inputData.fzrlxdh,
             ywbh: this.inputData.ywbh,
           };
-          this.register1(json);
+          this.register(json);
         }
       }
     },
@@ -299,20 +298,52 @@ export default {
       });
     },
     share() {
+      if (this.regisData.dwlb !== "银行") {
+        let shareConfig = {
+          config4: `${this.regisData.fzrqch}(${"单位管理员"}),申请注册${
+            this.regisData.dwlb
+          }-${this.regisData.dwqch}`,
+          config3: `请分享此二维码给法人代表审核`,
+        };
+        let sessionId = "shareConfig_" + this.$bit.uuid();
+        this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+        this.$loading.hide();
+        this.$bit.router.replace("/share", {
+          share: `bitscan/unitfr?ywbh=${this.regisData.ywbh}&hdxh=${this.regisData.ywmcxh}&fddbrqc=${this.regisData.fddbrqc}`,
+          shareType: sessionId,
+        });
+      }else{
+        let shareConfig = {
+          config4: `${this.regisData.fzrqch}(${"单位管理员"}),申请注册${
+            this.regisData.dwlb
+          }-${this.regisData.dwqch}`,
+          config3: `请分享此二维码给法人代表或单位负责人审核`,
+        };
+        let sessionId = "shareConfig_" + this.$bit.uuid();
+        this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+        this.$loading.hide();
+        this.$bit.router.replace("/share", {
+          share: `bitscan/unitfr?ywbh=${this.regisData.ywbh}&hdxh=${this.regisData.ywmcxh}&fddbrqc=${this.regisData.fddbrqc}&dwfzr=${this.regisData.dwdbrmc}`,
+          shareType: sessionId,
+        });
+      }
+    },
+    cxshare(inputData) {
       let shareConfig = {
-        config4: `${this.regisData.fzrqch}(${"单位管理员"}),申请注册${
-          this.regisData.dwlb
-        }-${this.regisData.dwqch}`,
-        config3: `请分享此二维码给法人代表或单位负责人审核`,
+        config4: `${inputData.fzrqch}(${"单位管理员"}),申请注册${
+          inputData.dwlb
+        }-${inputData.dwqch}`,
+        config3: `请分享此二维码给法人代表审核`,
       };
       let sessionId = "shareConfig_" + this.$bit.uuid();
       this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
       this.$loading.hide();
       this.$bit.router.replace("/share", {
-        share: `bitscan/unitfr?ywbh=${this.regisData.ywbh}&hdxh=${this.regisData.ywmcxh}&fddbrqc=${this.regisData.fddbrqc}&dwfzr=${this.regisData.dwdbrmc}`,
+        share: `bitscan/unitfr?ywbh=${inputData.ywbh}&hdxh=${inputData.hdxh}&fddbrqc=${inputData.fddbrqc}`,
         shareType: sessionId,
       });
     },
+  //银行
     cxshare1(inputData) {
       let shareConfig = {
         config4: `${inputData.fzrqch}(${"单位管理员"}),申请注册${
@@ -328,6 +359,20 @@ export default {
         shareType: sessionId,
       });
     },
+    async register(json) {
+      await this.$http.post("/organization/register", json).then((res) => {
+        let inputData = {
+          fzrqch: this.inputData.fzrqch,
+          dwlb: this.inputData.dwlb,
+          dwqch: this.inputData.dwqch,
+          ywbh: res.ywbh,
+          hdxh: res.hdxh,
+          fddbrqc: this.inputData.fddbrqc,
+        };
+        this.cxshare(inputData);
+      });
+    },
+  //银行
     async register1(json) {
       await this.$http.post("/organization/register", json).then((res) => {
         let inputData = {
