@@ -159,6 +159,7 @@
 								<v-row>
 									<v-col cols="12" class="py-0">
 										<bit-input auto-grow label="合同编号" v-model="zzhdk.htbh"  disabled></bit-input>
+										<bit-input auto-grow label="子账户名称" v-model="zzhdk.kfqy" disabled></bit-input>
 										<bit-input auto-grow label="虚拟子账号" v-model="zzhdk.xnzzh" disabled></bit-input>
 										<bit-input auto-grow label="交易流水号" v-model="zzhdk.jylsh" disabled></bit-input>
 										<bit-input auto-grow label="交易金额" v-model="zzhdk.jyje" suffix="元" disabled uppercase></bit-input>
