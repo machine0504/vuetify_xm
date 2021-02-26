@@ -149,7 +149,13 @@
 							<span v-else style="color: #ff5252;font-weight: 700;">否</span>
 						</template>
 					</template>
-
+					<!-- 备注 -->
+					<template v-slot:item.bz="{ item }">
+						<!-- 业务办理 房 -->
+						<template>
+							<span v-if="item.bz != ''" style="color: #ff5252;font-weight: 700;">{{ item.bz }}</span>
+						</template>
+					</template>
 					<!-- 多选车位勾选抵押 -->
 					<template v-slot:item.sfcjdyyw="{ item }">
 						<!-- 业务办理 房 -->
@@ -466,7 +472,7 @@ export default {
 						{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
 						{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
 						{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
-						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcjdyyw' }
+						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcjdyyw' },
 					];
 				} else {
 					this.headers = [
@@ -476,6 +482,7 @@ export default {
 						{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
 						{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
 						{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
+						{ text: "备注", align: "center", sortable: false, class: "bit-table-header", width: "20%",value: "bz"},
 						{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
 					];
 				}
@@ -653,6 +660,7 @@ export default {
 						if (res.length > 0) {
 							this.searchedKeyword = JSON.parse(JSON.stringify(this.keyword));
 							this.listData = res;
+							this.listData[0].ywxh=this.ywxh
 							this.listTypeFn(false);
 							this.isLoad = false;
 							await this.$loading.hide();
@@ -805,24 +813,26 @@ export default {
 					}
 				}
 				if (item.infoComplete && item.infoComplete == true) {
-					await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
+					await this.$http.post('/v2/business/validateCanDone', this.listData[0]).then(async res => {
 						if ((this.ywdy.hddy.llywmc.indexOf('期房') != -1 || this.ywdy.hddy.llywmc.indexOf('现房') != -1) && this.keyword.type == 'hascontract') {
 							this.$bit.router.push(path, {
-								...this.searchedKeyword,
-								ywxh: this.ywxh,
-								hdjdydm: this.hdjdydm,
-								jyywzmzsh: this.jyywzmzsh,
-								hxh: item.hxh ? item.hxh : '',
-								fbm: item.fbm ? item.fbm : ''
+								// ...this.searchedKeyword,
+								// ywxh: this.ywxh,
+								// hdjdydm: this.hdjdydm,
+								// jyywzmzsh: this.jyywzmzsh,
+								// hxh: item.hxh ? item.hxh : '',
+								// fbm: item.fbm ? item.fbm : ''
+								item:JSON.stringify(this.listData[0])
 							});
 						} else {
 							this.$bit.router.push(path, {
-								...this.searchedKeyword,
-								ywxh: this.ywxh,
-								hdjdydm: item.hdjdydm ? item.hdjdydm : '',
-								jyywzmzsh: this.jyywzmzsh,
-								hxh: item.hxh ? item.hxh : '',
-								fbm: item.fbm ? item.fbm : ''
+								// ...this.searchedKeyword,
+								// ywxh: this.ywxh,
+								// hdjdydm: this.hdjdydm,
+								// jyywzmzsh: this.jyywzmzsh,
+								// hxh: item.hxh ? item.hxh : '',
+								// fbm: item.fbm ? item.fbm : ''
+								item:JSON.stringify(this.listData[0])
 							});
 						}
 					});
@@ -889,7 +899,7 @@ export default {
 					let yzData = {};
 					yzData.ywxh = this.ywxh;
 					yzData.fwxx = [...this.selected];
-					await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
+					await this.$http.post('/v2/business/validateCanDone', this.listData[0]).then(async res => {
 						this.$bit.router.push('/applyzy_self_multiple', { ywxh: this.ywxh, ...this.searchedKeyword, houseArr: this.selected }, true);
 					});
 				} else {

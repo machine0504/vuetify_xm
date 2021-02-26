@@ -29,9 +29,20 @@
                 color="primary"
                 @click="visitPo"
                 :disabled="!isadd"
+                v-if="!gyqk"
               >
                 <v-icon dark> mdi-plus </v-icon>
                 邀请配偶
+              </v-btn>
+              <v-btn
+                class="ma-2 white--text"
+                color="primary"
+                @click="addPo"
+                :disabled="!isadd"
+                v-if="gyqk"
+              >
+                <v-icon dark> mdi-plus </v-icon>
+                添加配偶
               </v-btn>
             </v-card-actions>
             <v-card-actions
@@ -210,6 +221,35 @@
           </v-card-actions>
         </v-card>
       </v-dialog>
+      <v-dialog v-model="dialogpo" max-width="90%" min-height="65%" persistent>
+        <v-card>
+          <v-card-title></v-card-title>
+          <v-container>
+            <v-row>
+              <podata ref="po" :dialog="dialogpo"></podata>
+            </v-row>
+          </v-container>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn
+              color="red darken-1"
+              text
+              style="font-size: 20px"
+              @click="pocancel"
+            >
+              取消
+            </v-btn>
+            <v-btn
+              color="green darken-1"
+              text
+              style="font-size: 20px"
+              @click="posubmit"
+            >
+              确认
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
       <div @touchmove.prevent class="bit-mask">
         <v-overlay
           :value="active"
@@ -279,6 +319,7 @@
 </template>
 <script>
 import wcndata from "../addmyhome/wcndata.vue";
+import podata from "../addmyhome/podata.vue";
 import QRCode from "qrcodejs2";
 export default {
   name: "qrCode",
@@ -297,6 +338,9 @@ export default {
       shareUrl: "",
       //未成年子女更改
       editGrxh: null,
+      //共有情况-单独所有可以手动录入配偶信息
+      gyqk: false,
+      dialogpo: false,
     };
   },
   props: {
@@ -304,15 +348,15 @@ export default {
       type: Boolean,
       default: true,
     },
-    // data: {
-    //   type: Object,
-    //   default: () => {
-    //     return {};
-    //   },
-    // },
+    data: {
+      type: Object,
+      default: () => {
+        return {};
+      },
+    },
   },
   components: {
-    wcndata,
+    wcndata,podata
   },
   async created() {
     this.deviceType = this.$bit.deviceType;
@@ -339,14 +383,23 @@ export default {
     addmember(nval) {
       this.isadd = nval;
     },
-    // 'data.jd_ql':{
-		// 	deep: true,
-		// 	handler(nVal, oVal){
-    //     if(nVal.syq.length>0){
-    //       console.log(nVal)
-    //     }
-		// 	}
-		// }
+    "data.jd_ql": {
+      deep: true,
+      handler(nVal, oVal) {
+        if (nVal.syq.length > 0) {
+          console.log(nVal);
+          if (
+            nVal.syq.length == 1 &&
+            nVal.syq[0].gyqk == "单独所有" &&
+            this.showpo
+          ) {
+            this.gyqk = true;
+          } else {
+            this.gyqk = false;
+          }
+        }
+      },
+    },
   },
   mounted: function () {
     this.$nextTick(function () {
@@ -414,8 +467,15 @@ export default {
     cancel() {
       this.dialog = false;
     },
+    pocancel(){
+      this.dialogpo=false
+    },
     visitPo() {
       this.podialog = true;
+    },
+    //添加配偶-单独所有
+    addPo() {
+      this.dialogpo = true;
     },
     async getFamily() {
       await this.$http
@@ -438,16 +498,28 @@ export default {
         });
     },
     async submit() {
-      if (this.$refs.children.saveData()) {
-        await this.$http
-          .post("/family/saveUnderAgeChildren", {
-            children: this.$refs.children.children,
-          })
-          .then((res) => {
-            this.dialog = false;
-            this.getFamily();
-          });
-      }
+        if (this.$refs.children.saveData()) {
+          await this.$http
+            .post("/family/saveUnderAgeChildren", {
+              children: this.$refs.children.children,
+            })
+            .then((res) => {
+              this.dialog = false;
+              this.getFamily();
+            });
+        }
+    },
+    async posubmit(){
+        if (this.$refs.po.saveData()) {
+          await this.$http
+            .post("/family/saveFamilyMember", {
+              gr: this.$refs.po.po,
+            })
+            .then((res) => {
+              this.dialogpo = false;
+              this.getFamily();
+            });
+        }
     },
     async close() {
       await this.$http

@@ -1,5 +1,8 @@
 <template>
   <v-row>
+    <v-col cols="12">
+      <span style="color: orange">请输入单位全称和统一社会信用代码</span>
+    </v-col>
     <v-col cols="12" sm="6">
       <v-text-field
         dense
@@ -20,29 +23,45 @@
         :rules="rules"
       ></v-text-field>
     </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
-        prepend-icon="mdi-book-open-page-variant"
-        label="所属行业"
-        color="#9575cd"
-        v-model="sshy"
-        :rules="rules"
-      ></v-text-field>
+    <v-col cols="12" style="display: flex; justify-content: flex-end">
+      <v-btn
+        class="search-btn mb-1 ml-2 mt-1"
+        large
+        color="primary"
+        @click="selectCont"
+      >
+        <v-icon
+          size="20"
+          style="width: 10px; margin-top: 4px; margin-right: 6px"
+          >mdi-magnify</v-icon
+        >
+        搜索
+      </v-btn>
     </v-col>
-    <v-col cols="12" sm="6">
-      <v-textarea
-        dense
-        prepend-icon="mdi-map-marker"
-        label="通讯地址"
-        color="#9575cd"
-        v-model="txdz"
-        :rules="rules"
-        auto-grow
-        rows="1"
-      ></v-textarea>
-    </v-col>
-    <v-col cols="12" sm="6">
+    <template v-if="listShow">
+      <v-col cols="12" sm="6">
+        <v-text-field
+          dense
+          prepend-icon="mdi-book-open-page-variant"
+          label="所属行业"
+          color="#9575cd"
+          v-model="sshy"
+          :rules="rules"
+        ></v-text-field>
+      </v-col>
+      <v-col cols="12" sm="6">
+        <v-textarea
+          dense
+          prepend-icon="mdi-map-marker"
+          label="通讯地址"
+          color="#9575cd"
+          v-model="txdz"
+          :rules="rules"
+          auto-grow
+          rows="1"
+        ></v-textarea>
+      </v-col>
+      <v-col cols="12" sm="6">
         <v-text-field
           dense
           prepend-icon="mdi-phone-in-talk-outline"
@@ -51,49 +70,50 @@
           v-model="dwlxdh"
           :rules="rules"
         ></v-text-field>
-    </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
-        prepend-icon="mdi-account"
-        label="法定代表人名称"
-        color="#9575cd"
-        v-model="person"
-        :rules="rules"
-      ></v-text-field>
-    </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
-        prepend-icon="mdi-account-check"
-        label="单位管理员姓名"
-        color="#9575cd"
-        v-model="wtdlrqc"
-        :rules="rules"
-        disabled
-      ></v-text-field>
-    </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
-        prepend-icon="mdi-card-account-details-star-outline"
-        label="单位管理员居民身份证号"
-        color="#9575cd"
-        v-model="wtdlrzjhm"
-        :rules="rules"
-        disabled
-      ></v-text-field>
-    </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
-        prepend-icon="mdi-cellphone-iphone"
-        label="单位管理员联系电话"
-        color="#9575cd"
-        v-model="wtdlrlxdh"
-        :rules="Mobilerules"
-      ></v-text-field>
-    </v-col>
+      </v-col>
+      <v-col cols="12" sm="6">
+        <v-text-field
+          dense
+          prepend-icon="mdi-account"
+          label="法定代表人名称"
+          color="#9575cd"
+          v-model="person"
+          :rules="rules"
+        ></v-text-field>
+      </v-col>
+      <v-col cols="12" sm="6">
+        <v-text-field
+          dense
+          prepend-icon="mdi-account-check"
+          label="单位管理员姓名"
+          color="#9575cd"
+          v-model="wtdlrqc"
+          :rules="rules"
+          disabled
+        ></v-text-field>
+      </v-col>
+      <v-col cols="12" sm="6">
+        <v-text-field
+          dense
+          prepend-icon="mdi-card-account-details-star-outline"
+          label="单位管理员居民身份证号"
+          color="#9575cd"
+          v-model="wtdlrzjhm"
+          :rules="rules"
+          disabled
+        ></v-text-field>
+      </v-col>
+      <v-col cols="12" sm="6">
+        <v-text-field
+          dense
+          prepend-icon="mdi-cellphone-iphone"
+          label="单位管理员联系电话"
+          color="#9575cd"
+          v-model="wtdlrlxdh"
+          :rules="Mobilerules"
+        ></v-text-field>
+      </v-col>
+    </template>
   </v-row>
 </template>
 <script>
@@ -131,6 +151,8 @@ export default {
       wtdlrqc: "",
       wtdlrzjhm: "",
       wtdlrlxdh: "",
+      //
+      listShow: false,
     };
   },
   components: {
@@ -141,6 +163,77 @@ export default {
     this.wtdlrqc = _userinfo.grqch;
     this.wtdlrzjhm = _userinfo.zjhm;
     this.wtdlrlxdh = _userinfo.lxdh;
+  },
+  methods: {
+    async selectCont() {
+      if (this.name === "") {
+        this.$confirm("单位全称不能为空.014MDX", [
+          {
+            text: "知道了",
+          },
+        ]);
+      } else {
+        if (this.card === "") {
+          this.$confirm("统一社会信用代码不能为空.014MDX", [
+            {
+              text: "知道了",
+            },
+          ]);
+        } else {
+          try {
+            await this.$http
+              .post(`/adiAllPost/dsj-bb-xzjgxxcx`,{
+                name:this.name,
+                tyshxydm:this.card
+              })
+              .then((res) => {
+                if (JSON.stringify(res) == "{}") {
+                  this.$confirm("未搜索到信息.014MDX", [
+                    {
+                      text: "重新搜索",
+                      onPress: () => {
+                        this.name = "";
+                        this.card = "";
+                      },
+                    },
+                    {
+                      text: "手动录入",
+                      onPress: () => {
+                        this.listShow = true;
+                        this.$emit("alldata", this.listShow);
+                      },
+                    },
+                  ]);
+                } else {
+                  this.name = res.YWXX.JGMC;
+                  this.card = res.YWXX.TYSHXYDM;
+                  this.person = res.YWXX.FZR;
+                  this.txdz = res.YWXX.JGDZ;
+                  if(res.YWXX.QLBS ){
+                    this.sshy=res.YWXX.QLBS
+                  }
+                  this.listShow = true;
+                  this.$emit("alldata", this.listShow);
+                }
+              })
+              .catch((e) => {
+                this.$confirm("未搜索到信息.014MDX", [
+                  {
+                    text: "手动录入",
+                    onPress: () => {
+                      this.listShow = true;
+                      this.$emit("alldata", this.listShow);
+                    },
+                  },
+                ]);
+              });
+          } catch (e) {
+            this.listShow = true;
+            this.$emit("alldata", this.listShow);
+          }
+        }
+      }
+    },
   },
 };
 </script>

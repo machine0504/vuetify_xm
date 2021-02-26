@@ -98,7 +98,7 @@
 						<span class="bit-hidden">{{initTabFn(`tab_jtcy_0`)}}</span>
 					</v-tab>
 					<v-tab-item :value="`tab_jtcy_0`">
-						<homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`"></homedataxf>
+						<homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`" :data="modulesData"></homedataxf>
 					</v-tab-item>
 				</template>
 			</template>
