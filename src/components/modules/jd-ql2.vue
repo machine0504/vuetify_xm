@@ -738,7 +738,6 @@ export default {
 				}
 			}else{
 				if(ql){
-					console.log(88844466,this.$bit.canEditJDFn(this.data,this.confirm),this.isLoginQlFn(ql))
 					return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(ql));
 				}else{
 					return this.$bit.canEditJDFn(this.data,this.confirm);
