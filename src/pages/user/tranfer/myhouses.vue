@@ -67,6 +67,12 @@ export default {
       pageSize: 10000, //每页显示多少
       pageTotal: 0, //总页数
       total: 0, //总数
+      pageData:{
+				currPageNo: 1, //当前页
+				pageSize: 20, //每页显示多少
+				pageTotal: 0, //总页数
+				total: 0 //总数
+			},
       headers: [],
       listData: [],
     };
@@ -76,6 +82,11 @@ export default {
       ? JSON.parse(this.$bit.session.getItem("_keyword1"))
       : {};
     this.keyword.zl = keyword.zl ? keyword.zl : "";
+    if(this.$bit.deviceType=='Mobile'){
+			this.pageData.pageSize = Math.ceil(window.innerHeight/300)?Math.ceil(window.innerHeight/300+1):5;
+		}else{
+			this.pageData.pageSize = Math.ceil(window.innerHeight/50)?Math.ceil(window.innerHeight/50):20;
+		}
     await this.init();
   },
   async beforeRouteEnter(to, from, next) {
@@ -106,6 +117,7 @@ export default {
             this.grInfo.dwinfo.dwqch.replace('有房单位',''):this.grInfo.dwinfo.dwqch
             : this.grInfo.grqch,
           zjhm: this.grInfo.dwinfo ? this.grInfo.dwinfo.zjhm : this.grInfo.zjhm,
+          ...this.pageData
         })
         .then(async (res) => {
           if (res.length > 0) {

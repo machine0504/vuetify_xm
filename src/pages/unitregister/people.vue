@@ -94,7 +94,7 @@
       </v-row>
       <company v-if="company" ref="company" @alldata="clickBtn"></company>
       <money v-else-if="money" ref="money"  @alldata="clickBtn"></money>
-      <government v-else-if="government" ref="government"></government>
+      <government v-else-if="government" ref="government" @alldata="clickBtn"></government>
       <resouce v-else-if="resouce" ref="resouce" @alldata="clickBtn"></resouce>
       <other v-else-if="other" ref="other" @alldata="clickBtn"></other>
       <bz v-else-if="bz" ref="bz" @alldata="clickBtn"></bz>
