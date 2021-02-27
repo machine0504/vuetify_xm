@@ -277,7 +277,7 @@
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设用地规划许可证号" :disabled="!canEdit" v-model="ydgh.zh" :rules="formRules.NOEmpty" :required="true" clearable auto-grow></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设用地规划许可证号" :disabled="!canEdit" v-model="ydgh.zh" :rules="formRules.NOEmpty" :required="true" clearable append-icon="mdi-magnify" @click:append="searchZhInfo(ydgh.zh,index,'ysydghz')"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="用地单位" :disabled="!canEdit" v-model="ydgh.yddw" clearable auto-grow></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="ydgh.xmmc" clearable auto-grow></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="区县" :disabled="!canEdit" v-model="ydgh.qx" clearable auto-grow></bit-input></v-col>
@@ -316,7 +316,7 @@
 										<v-row class="pa-0 ma-0">
 											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" v-model="gytd.xh"></bit-input></v-col> -->
 											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="国有土地使用权证号" :disabled="!canEdit" v-model="gytd.zh" :rules="formRules.NOEmpty" :required="true" clearable auto-grow></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="国有土地使用权证号" :disabled="!canEdit" v-model="gytd.zh" :rules="formRules.NOEmpty" :required="true" clearable append-icon="mdi-magnify" @click:append="searchZhInfo(gytd.zh,index,'ystdz')"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地使用权取得方式" :disabled="!canEdit" v-model="gytd.qdfs" clearable auto-grow></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地使用权人"  :disabled="!canEdit" v-model="gytd.syqr" clearable auto-grow></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="取得价格" :disabled="!canEdit" v-model="gytd.qdjg" :rules="validateRules.mjRulesCanNull" clearable ></bit-input></v-col>
@@ -359,7 +359,7 @@
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设工程规划许可证号" :disabled="!canEdit" v-model="gcgh.zh" :rules="formRules.NOEmpty" :required="true" clearable auto-grow></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设工程规划许可证号" :disabled="!canEdit" v-model="gcgh.zh" :rules="formRules.NOEmpty" :required="true" clearable append-icon="mdi-magnify" @click:append="searchZhInfo(gcgh.zh,index,'ysjsghz')"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设单位" :disabled="!canEdit" v-model="gcgh.jsdw" clearable auto-grow></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="gcgh.xmmc" clearable auto-grow></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设地址" :disabled="!canEdit" v-model="gcgh.jsdz" clearable auto-grow></bit-input></v-col>
@@ -397,7 +397,7 @@
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建筑工程施工许可证号" :disabled="!canEdit" v-model="sgxk.zh" :rules="formRules.NOEmpty" :required="true" clearable auto-grow></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建筑工程施工许可证号" :disabled="!canEdit" v-model="sgxk.zh" :rules="formRules.NOEmpty" :required="true" clearable append-icon="mdi-magnify" @click:append="searchZhInfo(sgxk.zh,index,'yssgz')"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="有效起始日期" :disabled="!canEdit" v-model="sgxk.qsrq" :max="sgxk.zzrq" :today="false" ></bit-date></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="有效终止日期" :disabled="!canEdit" :min="sgxk.qsrq"  v-model="sgxk.zzrq" :today="false"></bit-date></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设单位" :disabled="!canEdit" v-model="sgxk.jsdw" clearable auto-grow></bit-input></v-col>
@@ -791,6 +791,7 @@ import Vue from 'vue'
 import { formRules,NOEmpty,mjRulesCanNull } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
 import upLoad from '@/components/uploads/zjdata';
+import axios from 'axios';
 export default {
 	components: { upLoad },
 	data() {
@@ -970,6 +971,111 @@ export default {
 				this.Step ++;
 			}
 			
+		},
+		async searchZhInfo(zhParam,index,tablename){
+			await document.activeElement.blur();
+			if (zhParam !=null && zhParam !="") {
+				//console.log(zhParam);
+				let confirmData = {
+					"zh": zhParam,
+					"tableName": tablename
+				};
+				await this.$http.post("findQzDataByZh",confirmData).then(async res => {
+					await this.$loading.hide();
+					console.log("获取四证信息数据：",res.data);
+					//this.zsChangeInfo(tablename,index,res);
+					if(res.data===undefined){
+						this.zsChangeInfo(tablename,index,res);
+					}else{
+						await this.$message.error('未查询到证书信息，请手动录入。008ZYX');
+						/* let zsInfo ={
+							"certificatenumber":zhParam
+						}
+						await this.$http.post("adiAllPost/dsj-dzzz-zzxz",zsInfo).then(async res => {
+							await this.$loading.hide();
+							console.log("四证返回数据：",res);
+							this.zsChangeInfo(tablename,index,res);
+						}).catch(async error => {
+							await this.$loading.hide();
+						}); */
+					}
+				}).catch(async error => {
+					 await this.$loading.hide();
+					 console.log("获取四证信息数据：失败");
+				});
+			} else {
+				await this.$scrollToError();
+			}
+			
+		},
+		async zsChangeInfo(tablename,index,dataParam) {
+			if(tablename == "ysydghz"){
+				this.ydghData.zh=dataParam.zh;
+				this.ydghData.yddw=dataParam.yddw;
+				this.ydghData.xmmc=dataParam.xmmc;
+				this.ydghData.qx=dataParam.qx;
+				this.ydghData.ljx=dataParam.ljx;
+				this.ydghData.ymph=dataParam.ymph;
+				this.ydghData.yddz=dataParam.yddz;
+				this.ydghData.jsgm=dataParam.jsgm;
+				this.ydghData.ydmj=dataParam.ydmj;
+				this.ydghData.fzrq=dataParam.fzrq;
+				this.$set(this.ydghData,index, dataParam)
+				console.log("回显四证信息数据1：",this.ydghData);
+			}else if(tablename == "ystdz"){
+				this.gytdData.zh=dataParam.zh;
+				this.gytdData.qdfs=dataParam.qdfs;
+				this.gytdData.syqr=dataParam.syqr;
+				this.gytdData.qdjg=dataParam.qdjg;
+				this.gytdData.zddh=dataParam.zddh;
+				this.gytdData.dkmc=dataParam.dkmc;
+				this.gytdData.qs=dataParam.qs;
+				this.gytdData.ljx=dataParam.ljx;
+				this.gytdData.ymph=dataParam.ymph;
+				this.gytdData.zl=dataParam.zl;
+				this.gytdData.pzyt=dataParam.pzyt;
+				this.gytdData.syqmj=dataParam.syqmj;
+				this.gytdData.qsrq=dataParam.qsrq;
+				this.gytdData.zzrq=dataParam.zzrq;
+				this.gytdData.qllx=dataParam.qllx;
+				this.gytdData.qlxz=dataParam.qlxz;
+				this.gytdData.fzrq=dataParam.fzrq;
+				this.$set(this.gytdData,index, dataParam)
+				console.log("回显四证信息数据2：",this.gytdData);
+			}else if(tablename == "ysjsghz"){
+				this.gcghData.zh=dataParam.zh;
+				this.gcghData.jsdw=dataParam.jsdw;
+				this.gcghData.xmmc=dataParam.xmmc;
+				this.gcghData.jsdz=dataParam.jsdz;
+				this.gcghData.jzmj=dataParam.jzmj;
+				this.gcghData.rjl=dataParam.rjl;
+				this.gcghData.lhl=dataParam.lhl;
+				this.gcghData.zzmj=dataParam.zzmj;
+				this.gcghData.symj=dataParam.symj;
+				this.gcghData.bgmj=dataParam.bgmj;
+				this.gcghData.qtmj=dataParam.qtmj;
+				this.gcghData.fzrq=dataParam.fzrq;
+				this.$set(this.gcghData,index, dataParam)
+				console.log("回显四证信息数据3：",this.gcghData);
+			}else if(tablename == "yssgz"){
+				this.sgxkData.zh=dataParam.zh;
+				this.sgxkData.qsrq=dataParam.qsrq;
+				this.sgxkData.zzrq=dataParam.zzrq;
+				this.sgxkData.jsdw=dataParam.jsdw;
+				this.sgxkData.jsdz=dataParam.jsdz;
+				this.sgxkData.jzgm=dataParam.jzgm;
+				this.sgxkData.gcmc=dataParam.gcmc;
+				this.sgxkData.sgdw=dataParam.sgdw;
+				this.sgxkData.sgjd=dataParam.sgjd;
+				this.sgxkData.sjdw=dataParam.sjdw;
+				this.sgxkData.htjg=dataParam.htjg;
+				this.sgxkData.kgrq=dataParam.kgrq;
+				this.sgxkData.jgrq=dataParam.jgrq;
+				this.sgxkData.jldw=dataParam.jldw;
+				this.sgxkData.fzrq=dataParam.fzrq;
+				this.$set(this.sgxkData,index, dataParam)
+				console.log("回显四证信息数据4：",this.sgxkData);
+			}
 		},
 		//抵押状况改变
 		async dyzkChangeFn(e, param) {
