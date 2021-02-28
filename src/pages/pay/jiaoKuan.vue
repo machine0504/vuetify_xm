@@ -32,33 +32,17 @@
 					>
 						<template v-slot:item.btns="{ item }">
 							<!-- 历史记录 单位/个人 -->
-							<template>
+							<template v-if="item.shuifeizt == 0">
 								<v-btn class="ml-1 l0" color="primary" @click="goJiaoKuan(item)">
-									交款
+									交税费
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 								</v-btn>
-								<!-- <v-btn class="ml-1 l0" color="primary" @click="goDetailPay(item)">
-									明细
-									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-								</v-btn> -->
-							</template>
-						</template>
-
-						<template v-slot:item.zje="{ item }">
-							<template>
-								{{item.zje}}元
 							</template>
 						</template>
 
 						<!-- 未获取到或匹配到数据 start -->
 						<template v-slot:no-data>
 							<bit-empty tip="">
-								<!-- <template v-slot:btn>
-									<v-btn depressed small color="primary" @click="init">
-										<v-icon size="18">mdi-refresh</v-icon>
-										<span style="line-height: 20px;">刷新</span>
-									</v-btn>
-								</template> -->
 							</bit-empty>
 						</template>
 						<template v-slot:no-results>
@@ -122,51 +106,6 @@ export default {
 		//获取历史记录（单位/个人）
 		async getGridData() {
 			await this.$loading.show();
-			//let gridData = {};
-			//if (this.grInfo.dwinfo) {
-			//	gridData = {
-			//		zjhm: this.grInfo.dwinfo.zjhm,
-			//		qc: this.grInfo.dwinfo.dwqch,
-			//		_code: 202007090001,
-			//		rows: this.pageSize,
-			//		page: this.currPageNo,
-			//		query: {
-			//			ywbh: this.keyword
-			//		}
-			//	};
-			//}else{
-			//	gridData = {
-			//		zjhm: this.grInfo.zjhm,
-			//		qc: this.grInfo.grqch,
-			//		_code: 202007090001,
-			//		rows: this.pageSize,
-			//		page: this.currPageNo,
-			//		query: {
-			//			ywbh: this.keyword
-			//		}
-			//	};
-			//}
-		//	await this.$api
-		//		.getGridData(gridData)
-		//		.then(async res => {
-		//			this.listData = res.rows;
-		//			this.pageSize = +res.pageSize;
-		//			this.currPageNo = +res.currPageNo;
-		//			this.pageTotal = +res.pageTotal;
-		//			this.total = +res.total;
-		//			this.headers = [
-		//				{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
-		//				{ text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sjywmc' },
-		//				{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zl' },
-		//				{ text: '应交金额', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zje' },
-		//				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'btns' }
-		//			];
-		//			this.isLoad = false;
-		//			await this.$loading.hide();
-		//		})
-		//		.catch(err => {
-		//			this.isLoad = false;
-		//		});
 				await this.$http.post('/v2/business/getPayingList',{
 				    rows: this.pageSize,
 					page: this.currPageNo,
@@ -184,7 +123,8 @@ export default {
 						{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
 						{ text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sjywmc' },
 						{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zl' },
-						{ text: '应交金额', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zje' },
+						{ text: '资金监管', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zjjg' },
+						{ text: '税费', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sfje' },
 						{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'btns' }
 					];
 					this.isLoad = false;
@@ -197,29 +137,9 @@ export default {
 		//搜索
 		async searchFn() {
 			await document.activeElement.blur();
-			// if (this.keyword != '') {
-			// 	await this.$loading.show();
-			// 	await this.init();
-			// }
 		},
 		//流程进度
 		goJiaoKuan(item) {
-            // let Cordova = window.cordova;
-            // if(Cordova){
-			// 	//人脸识别----
-			// 	let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-			// 	window.bitPlugins.bitKyc({
-			// 	grqch: grInfo.grqch,//姓名
-			// 	zjhm: grInfo.zjhm//身份证号
-			// 	}).then(res=>{
-			// 		this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh, zje: item.zje });
-			// 	}).catch(err=>{
-			// 		this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh, zje: item.zje });
-			// 	})
-            // }else{
-			// 	this.$message.error("请用手机交款!");
-			// }
-			
 			if(window.baseConfig.versionType.indexOf('连云港')!=-1){
 				this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywmcxh});//连云港
 			}else{

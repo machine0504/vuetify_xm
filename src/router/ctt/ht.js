@@ -89,4 +89,10 @@ export default [
         component: () => import('@/pages/ctt/ht/edit-contractcol'),
         meta:{ title: '存量房买卖合同字段',cttBar: true}
     },
+    {
+        path: 'ht/prehtview',
+        name: 'ctt-ht-prehtview',
+        component: () => import('@/pages/ctt/ht/prehtview'),
+        meta:{ title: '合同查看',cttBar: false}
+    },
 ]
