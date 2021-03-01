@@ -161,6 +161,7 @@ import {
     inputCfgInfoList,
     checkboxCfgInfoList,
     switchCfgInfoList,
+    historyList,
     defaultInputConfig,
     pagePrint
 } from '@/pages/ctt/ht/edit-template/cfg'
@@ -377,12 +378,25 @@ export default {
             } else if (inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
                 this.tmpInputConfig = inputConfig
                 this.tmpInputValue = this.tmpInputConfig.value
-                this.tmpInputHistory = this.history.privateData[inputId] || []
                 this.tmpDwInputHistory = this.history.publicData[inputId] || []
+                if(!this.tmpDwInputHistory||this.tmpDwInputHistory.length==0){
+                    this.tmpDwInputHistory = historyList.publicData[inputId] || []
+                }
+                if(!this.tmpDwInputHistory||this.tmpDwInputHistory.length==0) {
+                    this.tmpInputHistory = this.history.privateData[inputId] || []
+                    if (!this.tmpInputHistory || this.tmpInputHistory.length == 0) {
+                        this.tmpInputHistory = historyList.privateData[inputId] || []
+                    }
+                }
+
+                console.log( this.tmpDwInputHistory)
+
                 this.tmpIsUseHistory = inputConfig.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY;
 
                 this.tmpInputConfig = inputConfig
                 this.editInputValueDialog = true
+
+
             }
         },
         /**
@@ -506,10 +520,16 @@ export default {
             //dom赋值并更新到配置信息中
             let inputDom = document.getElementById(this.tmpInputConfig.id)
             if (inputDom) {
+                inputCfgInfoList[this.tmpInputConfig.id]= {
+                    ...inputCfgInfoList[this.tmpInputConfig.id],
+                    value: this.tmpInputValue
+                }
                 this.inputCfgInfo[this.tmpInputConfig.id] = {
                     ...this.inputCfgInfo[this.tmpInputConfig.id],
                     value: this.tmpInputValue
                 }
+
+
                 this.setInputDomInnerText(inputDom, this.tmpInputValue)
             }
             //还原状态
@@ -864,8 +884,10 @@ export default {
                             inputDom.innerHTML =qzdwidHtml+ inputDom.innerHTML
                         }else if(this.isQRCodeInput(inputDomCfg)){
                             inputDomCfg.value = targetValue || inputDomCfg.value
+
                             if(inputDomCfg.value && inputDomCfg.value.indexOf('#') === -1){
-                                if(inputDomCfg.value && inputDomCfg.value.indexOf('_yc') === -1){
+                                console.log('inputDomCfg.valueKey.key',inputDomCfg.valueKey.key)
+                                if(inputDomCfg.valueKey.key.indexOf('_yc') !== -1){
                                     inputDom.innerHTML =  `<img class="qrcode-img  qrcode-img-none" src="${inputDomCfg.value}" />`
                                 }else{
                                     inputDom.innerHTML =  `<img class="qrcode-img" src="${inputDomCfg.value}" />`
@@ -921,7 +943,19 @@ export default {
                         if (onlyYwInfo) {
                             continue
                         }
-                        if (!inputDomCfg.value && this.history && this.history.privateData && this.history.privateData[inputId]) {
+                        if (!inputDomCfg.value && this.history && this.history.publicData && this.history.publicData[inputId]) {
+                            let text = this.history.publicData[inputId]
+                            if (text instanceof Array) {
+                                //按照时间排序
+                                text = text.sort(this.sortedByDate)
+                                text = text[0] || {}
+                                text = text.value
+                            } else {
+                                text = ''
+                            }
+                            inputDomCfg.value = text
+                            this.setInputDomInnerText(inputDom, text)
+                        }else  if (!inputDomCfg.value && this.history && this.history.privateData && this.history.privateData[inputId]) {
                             let text = this.history.privateData[inputId]
                             if (text instanceof Array) {
                                 //按照时间排序
@@ -970,7 +1004,10 @@ export default {
             await this.saveContractOnInit()
 
             //缓存一份原有的配置信息
-            this.originInputCfgInfo = {...this.inputCfgInfo}
+            for (let inputId in this.inputCfgInfo) {
+                this.originInputCfgInfo[inputId]=this.inputCfgInfo[inputId].value
+            }
+
         },
         sortedByDate(a, b) {
             let res = a.date.localeCompare(b.date)
@@ -1037,6 +1074,11 @@ export default {
             if (!this.isEditable) {
                 return
             }
+
+            for (let inputId in this.inputCfgInfo) {
+                this.inputCfgInfo[inputId].value=inputCfgInfoList[inputId].value
+            }
+
             //使用原始html更新dom，防止用户自行修改html
             // this.updateHtmlBeforeSave()
 
@@ -1064,8 +1106,9 @@ export default {
             let newGrData = this.history.privateData
             //查找有变化的数据,转换位单位历史数据和个人数据
             for (let inputId in this.originInputCfgInfo) {
-                if (this.inputCfgInfo[inputId].value !== this.originInputCfgInfo[inputId].value
-                    && this.inputCfgInfo[inputId].value) {
+                if (this.inputCfgInfo[inputId].value != this.originInputCfgInfo[inputId].value
+                    && this.inputCfgInfo[inputId].value
+                    &&  this.inputCfgInfo[inputId].inputType===INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
                     let newData = {
                         value: this.inputCfgInfo[inputId].value,
                         date: moment().format('YYYY-MM-DD HH:mm:ss'),
@@ -1238,6 +1281,17 @@ export default {
 
             this.ywInfo = ywInfo
             this.history = history
+
+            historyList.privateData = historyList.privateData || {}
+            historyList.publicData = historyList.publicData || {}
+            var publicData=this.history.publicData
+            for (let key in publicData) {
+                historyList['publicData'][key]=publicData[key]
+            }
+            var privateData=this.history.privateData
+            for (let key in privateData) {
+                historyList['privateData'][key]=privateData[key]
+            }
 
             console.log('ywInfo', ywInfo)
             console.log('history', history)

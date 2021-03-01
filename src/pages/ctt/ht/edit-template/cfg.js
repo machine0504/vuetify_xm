@@ -416,5 +416,6 @@ export const fontSizeItems = [
 export const inputCfgInfoList ={}
 export const checkboxCfgInfoList ={}
 export const switchCfgInfoList ={}
+export const historyList ={}
 
 export const htisEditableList ={}
