@@ -264,9 +264,9 @@ export default {
       this.btnAble=data
     },
     async goPage() {
-      if(this.government){
-        this.btnAble=true
-      }
+      // if(this.government){
+      //   this.btnAble=true
+      // }
       if(this.btnAble){
         if (this.$refs.form.validate()) {
         //开发企业
@@ -560,7 +560,7 @@ export default {
         }
       }
       else{
-        this.$confirm('请先搜索,完善企业信息.014MDX',[
+        this.$confirm('请先搜索,完善单位信息.014MDX',[
           {
             text:'知道了'
           }
