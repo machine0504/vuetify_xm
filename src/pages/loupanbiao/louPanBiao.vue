@@ -105,7 +105,7 @@
                       <!-- <v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="chooseWu()">
                         <span class="spanZi">{{items2.fh}}</span>
                       </v-card> -->
-                      <v-card :color="syqColor(items2)" class="classCard" v-if="items2.choose && ((items2.syq == 'true'))" justify="center"  align="center" @click="clickFWXX(items2,index1,index2)">
+                      <v-card :color="syqColor(items2)" class="classCard" v-if="items2.choose" justify="center"  align="center" @click="clickFWXX(items2,index1,index2)">
                         <span class="spanZi">{{items2.fh}}</span>
                         <!-- syq -->
                         <!-- <span v-if="items2.syq == 'true'" class="spanZuoShang"></span> -->
@@ -353,25 +353,25 @@ export default {
   methods: {
     syqColor(items2){
       if(items2.ywxl.indexOf("配套")!=-1){
-        return "#3FED8C";
+        return "#00F384";
       }
       if(items2.ywxl.indexOf("物管")!=-1){
-        return "#83DD36";
+        return "#64E104";
       }
       if(items2.ywxl.indexOf("自用")!=-1){
-        return "#AADB55";
+        return "#D3DC31";
       }
       if(items2.ywxl.indexOf("已备案")!=-1){
-        return "#D6DB55";
+        return "#9ADE33";
       }
       if(items2.ywxl.indexOf("已认购议定")!=-1){
-        return "#FFAE51";
+        return "#C5F969";
       }
       if(items2.ywxl.indexOf("已认购草签")!=-1){
-        return "#FFD05B";
+        return "#85EEA0";
       }
       if(items2.ywxl.indexOf("可售")!=-1){
-        return "#FFE7CD";
+        return "#ABF1CA";
       }
       return "#ABF1CA";
     },
@@ -884,7 +884,7 @@ export default {
   bottom: 0;
   left: 0;
   right: 50%;
-  background-color: #DF3E1E!important;
+  background-color: #F67B74!important;
   z-index: 1;
   /* opacity:0.8; */
 }
@@ -894,7 +894,7 @@ export default {
   bottom: 0;
   left: 0;
   right: 50%;
-  background-color: #FD5E45!important;
+  background-color: #FE9680!important;
   z-index: 1;
   /* opacity:0.8; */
 }
@@ -904,7 +904,7 @@ export default {
   bottom: 50%;
   left: 50%;
   right: 0;
-  background-color:#F89241!important;
+  background-color:#FFE67B!important;
   z-index: 1;
   /* opacity:0.8; */
 }
@@ -914,7 +914,7 @@ export default {
   bottom: 0%;
   left: 50%;
   right: 0;
-  background-color: #5EC1FF!important;
+  background-color: #7BB3F7!important;
   z-index: 1;
   /* opacity:0.8; */
 }
