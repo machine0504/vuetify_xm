@@ -116,7 +116,7 @@
                         <!-- dyq -->
                         <span v-if="items2.ywxl.indexOf('在建工程抵押')!=-1" class="spanYouShang"></span>
                         <!-- yyq -->
-                        <span v-if="items2.yyq != 'true'" class="spanYouXia"></span>
+                        <!-- <span v-if="items2.yyq != 'true'" class="spanYouXia"></span> -->
                         <!-- <span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span> -->
                       </v-card>
                     </div>
