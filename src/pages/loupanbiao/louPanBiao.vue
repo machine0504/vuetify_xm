@@ -413,7 +413,11 @@ export default {
     chooseFangHao2(item){//單選
         this.dialogFWXX = false;
         if(item.syq != "true"){
-          this.$message.error("无效房或无权利房。015HZJ");
+          this.$message.error("房屋无权利无法申请。015HZJ");
+          return;
+        }
+        if(item.xzq != "true"){
+          this.$message.error("房屋被限制无法申请。015HZJ");
           return;
         }
         if(this.hddyData.sjywmc.indexOf('抵(买卖)')!=-1){
