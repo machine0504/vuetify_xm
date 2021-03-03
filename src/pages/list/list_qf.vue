@@ -157,6 +157,10 @@ export default {
 					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
 					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
 					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+				}else{
+					this.searchData.grqch = this.grInfo.grqch;
+					this.searchData.zjhm = this.grInfo.zjhm;
+					this.searchData.dqdwlb = this.grInfo.dqdwlb;
 				}
 
 				console.log('初始化...')
@@ -165,7 +169,7 @@ export default {
 				await this.getYwdyFn(async()=>{
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
-						if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
+						if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1||this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 							await this.getListDataFn(true);
 						}else{
 							this.btnTypeFn();
@@ -209,7 +213,8 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(btnFn){
-			await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
+			//await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
+			await this.$http.post('/zxyw/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
 				this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				console.log(this.listData.length,this.pageData.pageSize)
 				if(this.listData.length>=this.pageData.pageSize){
