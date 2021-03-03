@@ -885,7 +885,8 @@ export default {
                         }else if(this.isQRCodeInput(inputDomCfg)){
                             inputDomCfg.value = targetValue || inputDomCfg.value
                             if(inputDomCfg.value && inputDomCfg.value.indexOf('#') === -1){
-                                if(inputDomCfg.value && inputDomCfg.value.indexOf('_yc') === -1){
+                                //console.log('inputDomCfg.valueKey.key',inputDomCfg.valueKey.key)
+                                if(inputDomCfg.valueKey.key.indexOf('_yc') !== -1){
                                     inputDom.innerHTML =  `<img class="qrcode-img  qrcode-img-none" src="${inputDomCfg.value}" />`
                                 }else{
                                     inputDom.innerHTML =  `<img class="qrcode-img" src="${inputDomCfg.value}" />`
