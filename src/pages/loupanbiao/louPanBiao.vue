@@ -102,10 +102,10 @@
                     <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
                       <v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
                       </v-card>
-                      <!-- <v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="chooseWu()">
+                      <v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="clickFWXX(items2,index1,index2)">
                         <span class="spanZi">{{items2.fh}}</span>
-                      </v-card> -->
-                      <v-card :color="syqColor(items2)" class="classCard" v-if="items2.choose" justify="center"  align="center" @click="clickFWXX(items2,index1,index2)">
+                      </v-card>
+                      <v-card :color="syqColor(items2)" class="classCard" v-if="items2.choose && ((items2.syq == 'true'))" justify="center"  align="center" @click="clickFWXX(items2,index1,index2)">
                         <span class="spanZi">{{items2.fh}}</span>
                         <!-- syq -->
                         <!-- <span v-if="items2.syq == 'true'" class="spanZuoShang"></span> -->
@@ -136,10 +136,18 @@
                 <v-radio-group v-model="dialogm1" column>
                   <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                       <v-col cols="5" class="text-left">
+                      房屋状态：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                      {{itemsFWXX.ywxl}}
+                      </v-col>
+                  </v-row>
+                  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
                       建筑面积：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                      {{itemsFWXX.jzmj}}
+                      {{itemsFWXX.jzmj}}㎡
                       </v-col>
                   </v-row>
                   <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -171,7 +179,7 @@
                       房屋坐落：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                      {{itemsFWXX.fwzl}}
+                      {{itemsFWXX.zl}}
                       </v-col>
                   </v-row>
                   <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -187,7 +195,7 @@
                       房屋性质：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                      {{itemsFWXX.fwxz}}
+                      {{itemsFWXX.ghyt}}
                       </v-col>
                   </v-row>
                   <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -195,7 +203,7 @@
                       套内建筑面积：
                       </v-col>
                       <v-col cols="6" class="text-right">
-                      {{itemsFWXX.tnjzmj}}
+                      {{itemsFWXX.tnjzmj}}㎡
                       </v-col>
                   </v-row>
                   <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -203,14 +211,14 @@
                       分摊建筑面积：
                       </v-col>
                       <v-col cols="6" class="text-right">
-                      {{itemsFWXX.gyftmj}}
+                      {{itemsFWXX.ftjzmj}}㎡
                       </v-col>
                   </v-row>
                 </v-radio-group>
               </v-card-text>
               <v-divider></v-divider>
               <v-card-actions>
-                <v-btn color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
+                <v-btn v-if="(itemsFWXX.syq=='true')&&(itemsFWXX.xzq=='true')" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
                 <v-btn color="blue darken-1" text @click="dialogFWXX = false">取消</v-btn>
               </v-card-actions>
             </v-card>
@@ -352,25 +360,25 @@ export default {
   },
   methods: {
     syqColor(items2){
-      if(items2.ywxl.indexOf("配套")!=-1){
-        return "#00F384";
+      if(items2.ywxl.indexOf("配套")!=-1){//不可网签-配套
+        return "#C1CDC2";
       }
-      if(items2.ywxl.indexOf("物管")!=-1){
-        return "#64E104";
+      if(items2.ywxl.indexOf("物管")!=-1){//不可网签-物管
+        return "#DADBC4";
       }
-      if(items2.ywxl.indexOf("自用")!=-1){
-        return "#D3DC31";
+      if(items2.ywxl.indexOf("自用")!=-1){//不可网签-自用
+        return "#D8DBD3";
       }
-      if(items2.ywxl.indexOf("已备案")!=-1){
-        return "#9ADE33";
+      if(items2.ywxl.indexOf("已备案")!=-1){//不可网签-已备案
+        return "#E6E9E4";
       }
-      if(items2.ywxl.indexOf("已认购议定")!=-1){
-        return "#C5F969";
+      if(items2.ywxl.indexOf("已认购议定")!=-1){//不可网签-已网签
+        return "#C6F5B3";
       }
-      if(items2.ywxl.indexOf("已认购草签")!=-1){
+      if(items2.ywxl.indexOf("已认购草签")!=-1){//可网签-已认购
         return "#85EEA0";
       }
-      if(items2.ywxl.indexOf("可售")!=-1){
+      if(items2.ywxl.indexOf("可售")!=-1){//可网签-未认购
         return "#ABF1CA";
       }
       return "#ABF1CA";
@@ -407,6 +415,14 @@ export default {
       this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
     },
     clickFWXX(items2,index1,index2){
+      console.log(items2);
+        // this.$http.get("/businesslpb/getfwqyxx" + this.queryData.ywxh).then(res => {
+        //   console.log("getYwdy=====");//hdbgdnr  hdczqllb
+        //   console.log(res);
+        //   this.ywdy = res;
+        //   this.hddyData = res.hddy;
+        //   this.getlpb();
+        // });
       this.dialogFWXX = true;
       this.itemsFWXX = items2;
     },

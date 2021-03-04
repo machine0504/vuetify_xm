@@ -120,7 +120,7 @@ export default {
 				await this.$store.commit('isLogin', true);
 				//存到vuex
 				await this.$store.commit('userInfo/set', this.userInfo.data);
-				let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
+				let replaceUrl = '/user/myinfo' + this.$bit.transformObjToUrl(queObj);
 				await this.$bit.router.replace(replaceUrl);
 			}else if(this.userInfo.data.realNameStatus == 0 || this.userInfo.data.data.realNameStatus == 0){//未实名
 				await this.$confirm('未实名,请先进行实名。015HZJ',[{text:'知道了',onPress:()=>{
