@@ -460,7 +460,7 @@ export default {
 									});
 								}
 							})
-							if(this.ywbh && this.ywxh){
+							if(this.ywbh && this.ywxh && this.ywxh==15791){
 								this.getzjjgzzhData(this.ywbh,this.ywxh);
 							}
 						});
@@ -487,13 +487,13 @@ export default {
 						 this.$confirm(res.data.msg, [
 						  {
 						    text: "知道了",
-						    onPress: () => {
+						    /* onPress: () => {
 						        this.$api.ywCancel({ ywbh: ywParam, ywmcxh: xhParam }).then(async res => {
 						      	   this.$loading.hide();
 								   console.log('删除业务成功');
 						      	   this.$router.go(-1);
 								});
-						    },
+						    }, */
 						  },
 						 ]); 
 					  }
