@@ -83,7 +83,7 @@
                 src="../../assets/sendmoney.svg"
                 lazy-src="../../assets/loading.gif"
               ></v-img>
-              <span class="icon-text">交款</span>
+              <span class="icon-text">收/付款</span>
             </v-col>
 						<!-- <v-col
 						  :cols="cols"

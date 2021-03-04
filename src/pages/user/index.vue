@@ -52,6 +52,7 @@ export default {
 				{ text: '返回首页', icon: 'mdi-home', to: '/index' },
 				{ text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
 				{ text: '修改手机', icon: 'mdi-tablet-android', to: '/user/resetmobile'},
+				{ text: '我的资料', icon: 'mdi-message-text-outline', to: '/user/myinfo'},
 				{ text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
 				{ text: '我的房屋', icon: 'mdi-folder-home-outline', to: '/user/myhouses' },
 				{ text: '退出登录', icon: 'mdi-handball', to: '' }
@@ -59,6 +60,7 @@ export default {
 		} else {
 			this.items = [
 				{ text: '返回首页', icon: 'mdi-home', to: '/index' },
+				{ text: '我的资料', icon: 'mdi-message-text-outline', to: '/user/myinfo'},
 				{ text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
 				{ text: '我的房屋', icon: 'mdi-cup-water', to: '/user/myhouses' },
 				{ text: '退出登录', icon: 'mdi-handball', to: '' }
