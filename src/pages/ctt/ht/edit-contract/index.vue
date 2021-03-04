@@ -1397,10 +1397,11 @@ export default {
                     this.isReplaceByApplyInfo = false
                 }
             }
-            if(this.wdlb.indexOf("HTMB-MMHT-XFQF")!=-1){
+            if(this.wdlb.indexOf("HTMB-MMHT-XFQF")!=-1||this.wdlb.indexOf("HTMB-MMHT-QFQF")!=-1){
                 this.isshowload=true
                 this.jcqf = urlObj.jcqf
             }
+
 
             if (urlObj.canyl === 'false') {
                 this.isPdfable=false
@@ -1437,6 +1438,11 @@ export default {
 					        this.isReplaceByApplyInfo = false
 					    }
 					}
+
+                    if(this.wdlb.indexOf("HTMB-MMHT-QFQF")!=-1){
+                        this.isshowload=true
+                        this.jcqf = this.$route.query.jcqf
+                    }
 
         }
 
