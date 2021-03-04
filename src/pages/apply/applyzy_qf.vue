@@ -388,7 +388,13 @@ export default {
 			for (var index = 0; index < this.paramData.houseArr.length; index++) {
 				let val = this.paramData.houseArr[index];
 				let data = {...this.paramData,ywxh: this.ywxh,...val};
-				await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res => {
+				let url;
+				if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+					url = '/zxyw/business/house/info';
+				}else{
+					url = '/businesslpb/getHouseDetail';
+				}
+				await this.$http.post(url,data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;
 						if(this.$route.query.ywxlxh){
