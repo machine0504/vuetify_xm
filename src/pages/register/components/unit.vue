@@ -70,6 +70,18 @@
           ></v-text-field>
         </v-col>
         <v-col cols="12" sm="6">
+          <v-textarea
+            dense
+            prepend-icon="mdi-google-maps"
+            label="联系地址"
+            color="#9575cd"
+            v-model="dz"
+            :rules="Lxdzrules"
+            auto-grow
+            rows="1"
+          ></v-textarea>
+        </v-col>
+        <v-col cols="12" sm="6">
           <v-text-field
             dense
             prepend-icon="mdi-lock"
@@ -125,6 +137,7 @@ export default {
       Idcard: "",
       grqch: "",
       wxno:"",
+      dz:"",
       lxdh: "",
       dlmm: "",
       uuid: "",
@@ -144,6 +157,7 @@ export default {
       ],
       Namerules: [v => !!v || "姓名不能为空"],
       Wxnorules:[v => !!v || "微信号不能为空"],
+      Lxdzrules:[v => !!v || "联系地址不能为空"],
       Mobilerules: [
         v => !!v || "手机号不能为空",
         v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
@@ -203,6 +217,7 @@ export default {
           dlzh: this.lxdh,
           dlmm: this.dlmm,
           wxno: this.wxno,
+          dz:this.dz,
           smrz: 1,
           smrz_uuid: "smrz_uuid",
           smrz_auth: "smrz_auth"
@@ -308,6 +323,7 @@ export default {
           zjhm: this.Idcard.toLocaleUpperCase(),
           lxdh: this.lxdh,
           wxno: this.wxno,
+          dz:this.dz,
           dlzh: this.lxdh,
           dlmm: this.dlmm,
           smrz: 1,
