@@ -100,19 +100,23 @@
                 <v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="">
                   <v-col id="bbb" align="start" justify="center" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
                     <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
-                      <!-- <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
-                      </v-card> -->
                       <v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
                       </v-card>
-                      <v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="chooseWu()">
+                      <v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="clickFWXX(items2,index1,index2)">
                         <span class="spanZi">{{items2.fh}}</span>
                       </v-card>
-                      <v-card color="#ABF1CA" class="classCard" v-if="items2.choose && ((items2.syq == 'true'))" justify="center"  align="center" @click="chooseFangHao2(items2,index1,index2)">
+                      <v-card :color="syqColor(items2)" class="classCard" v-if="items2.choose && ((items2.syq == 'true'))" justify="center"  align="center" @click="clickFWXX(items2,index1,index2)">
                         <span class="spanZi">{{items2.fh}}</span>
-                        <span v-if="items2.syq != 'true'" class="spanZuoShang"></span>
-                        <span v-if="items2.xzq != 'true'" class="spanZuoXia"></span>
-                        <span v-if="items2.dyq != 'true'" class="spanYouShang"></span>
-                        <span v-if="items2.yyq != 'true'" class="spanYouXia"></span>
+                        <!-- syq -->
+                        <!-- <span v-if="items2.syq == 'true'" class="spanZuoShang"></span> -->
+                        <!-- xzq -->
+                        <span v-if="items2.ywxl.indexOf('行政限制')!=-1" class="spanZuoXia2"></span>
+                        <!-- xzq -->
+                        <span v-if="items2.ywxl.indexOf('司法限制')!=-1" class="spanZuoXia"></span>
+                        <!-- dyq -->
+                        <span v-if="items2.ywxl.indexOf('在建工程抵押')!=-1" class="spanYouShang"></span>
+                        <!-- yyq -->
+                        <!-- <span v-if="items2.yyq != 'true'" class="spanYouXia"></span> -->
                         <!-- <span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span> -->
                       </v-card>
                     </div>
@@ -123,6 +127,103 @@
           </v-carousel-item>
         </v-carousel>
 
+        <v-row justify="center">
+          <v-dialog v-model="dialogFWXX" scrollable max-width="90%">
+            <v-card>
+              <v-card-title>房屋信息</v-card-title>
+              <v-divider></v-divider>
+              <v-card-text style="height: 300px;">
+                <v-radio-group v-model="dialogm1" column>
+                  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      房屋状态：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                      {{itemsFWXX.ywxl}}
+                      </v-col>
+                  </v-row>
+                  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      建筑面积：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                      {{itemsFWXX.jzmj}}㎡
+                      </v-col>
+                  </v-row>
+                  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      规划用途：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                      {{itemsFWXX.ghyt}}
+                      </v-col>
+                  </v-row>
+                  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      建筑结构：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                      {{itemsFWXX.jzjg}}
+                      </v-col>
+                  </v-row>
+                  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      不动产单元号：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                      {{itemsFWXX.hdjdydm}}
+                      </v-col>
+                  </v-row>
+                  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      房屋坐落：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                      {{itemsFWXX.zl}}
+                      </v-col>
+                  </v-row>
+                  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      名义层：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                      {{itemsFWXX.mylc}}
+                      </v-col>
+                  </v-row>
+                  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      房屋性质：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                      {{itemsFWXX.ghyt}}
+                      </v-col>
+                  </v-row>
+                  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="6" class="text-left">
+                      套内建筑面积：
+                      </v-col>
+                      <v-col cols="6" class="text-right">
+                      {{itemsFWXX.tnjzmj}}㎡
+                      </v-col>
+                  </v-row>
+                  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="6" class="text-left">
+                      分摊建筑面积：
+                      </v-col>
+                      <v-col cols="6" class="text-right">
+                      {{itemsFWXX.ftjzmj}}㎡
+                      </v-col>
+                  </v-row>
+                </v-radio-group>
+              </v-card-text>
+              <v-divider></v-divider>
+              <v-card-actions>
+                <v-btn v-if="(itemsFWXX.syq=='true')&&(itemsFWXX.xzq=='true')" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
+                <v-btn color="blue darken-1" text @click="dialogFWXX = false">取消</v-btn>
+              </v-card-actions>
+            </v-card>
+          </v-dialog>
+        </v-row>
 
     </v-container>
 		
@@ -148,6 +249,9 @@ export default {
   components: {btn},
   data() {
     return {
+      itemsFWXX:{},
+      dialogm1: '',
+      dialogFWXX: false,
 			nameExit,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isLoad:true,
@@ -255,6 +359,30 @@ export default {
 
   },
   methods: {
+    syqColor(items2){
+      if(items2.ywxl.indexOf("配套")!=-1){//不可网签-配套
+        return "#C1CDC2";
+      }
+      if(items2.ywxl.indexOf("物管")!=-1){//不可网签-物管
+        return "#DADBC4";
+      }
+      if(items2.ywxl.indexOf("自用")!=-1){//不可网签-自用
+        return "#D8DBD3";
+      }
+      if(items2.ywxl.indexOf("已备案")!=-1){//不可网签-已备案
+        return "#E6E9E4";
+      }
+      if(items2.ywxl.indexOf("已认购议定")!=-1){//不可网签-已网签
+        return "#C6F5B3";
+      }
+      if(items2.ywxl.indexOf("已认购草签")!=-1){//可网签-已认购
+        return "#85EEA0";
+      }
+      if(items2.ywxl.indexOf("可售")!=-1){//可网签-未认购
+        return "#ABF1CA";
+      }
+      return "#ABF1CA";
+    },
     chooseWu(){
       this.$message.error("无效房或无权利房。015HZJ");
     },
@@ -286,7 +414,28 @@ export default {
     chooseFangHao(index0,index1,index2){//多選
       this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
     },
-    chooseFangHao2(item,index1,index2){//單選
+    clickFWXX(items2,index1,index2){
+      console.log(items2);
+        // this.$http.get("/businesslpb/getfwqyxx" + this.queryData.ywxh).then(res => {
+        //   console.log("getYwdy=====");//hdbgdnr  hdczqllb
+        //   console.log(res);
+        //   this.ywdy = res;
+        //   this.hddyData = res.hddy;
+        //   this.getlpb();
+        // });
+      this.dialogFWXX = true;
+      this.itemsFWXX = items2;
+    },
+    chooseFangHao2(item){//單選
+        this.dialogFWXX = false;
+        if(item.syq != "true"){
+          this.$message.error("房屋无权利无法申请。015HZJ");
+          return;
+        }
+        if(item.xzq != "true"){
+          this.$message.error("房屋被限制无法申请。015HZJ");
+          return;
+        }
         if(this.hddyData.sjywmc.indexOf('抵(买卖)')!=-1){
         	item.sfcjdyyw = '是';
         }
@@ -745,11 +894,21 @@ export default {
   bottom: 50%;
   left: 0;
   right: 50%;
-  background-color: #ABF1CA!important;
+  background-color: #FFE7CD!important;
   z-index: 1;
   /* opacity:0.8; */
 }
 .spanZuoXia{
+  position: absolute;
+  top:50%;
+  bottom: 0;
+  left: 0;
+  right: 50%;
+  background-color: #F67B74!important;
+  z-index: 1;
+  /* opacity:0.8; */
+}
+.spanZuoXia2{
   position: absolute;
   top:50%;
   bottom: 0;
@@ -765,7 +924,7 @@ export default {
   bottom: 50%;
   left: 50%;
   right: 0;
-  background-color: #FFE67B!important;
+  background-color:#FFE67B!important;
   z-index: 1;
   /* opacity:0.8; */
 }

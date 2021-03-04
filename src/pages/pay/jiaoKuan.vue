@@ -2,7 +2,7 @@
 	<div class="page-list pa-4" v-if="!isLoad">
 		<template>
 			<!-- 查询 -->
-			<template>
+			<!-- <template>
 				<div v-if="listData.length > 0" class="search-div  mt-md-4 mt-lg-6" style="display: flex;justify-content: space-between;align-items: center;">
 					<v-row style="display: flex;flex-wrap: wrap;justify-content: center;align-items: center;">
 						<v-col class="py-0 px-4" cols="12" xs="12" sm="10" md="8" lg="6" style="display: flex;justify-content:space-between;align-items: center;">
@@ -14,7 +14,7 @@
 						</v-col>
 					</v-row>
 				</div>
-			</template>
+			</template> -->
 			<!-- 结果 -->
 			<template>
 				<div class="result-div mt-4 mt-md-8 mt-lg-10">
@@ -34,7 +34,7 @@
 							<!-- 历史记录 单位/个人 -->
 							<template v-if="item.shuifeizt == 0">
 								<v-btn class="ml-1 l0" color="primary" @click="goJiaoKuan(item)">
-									交税费
+									交款
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 								</v-btn>
 							</template>
@@ -120,8 +120,8 @@ export default {
 					this.pageTotal = +res.pageTotal;
 					this.total = +res.total;
 					this.headers = [
-						{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
-						{ text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sjywmc' },
+						// { text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
+						// { text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sjywmc' },
 						{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zl' },
 						{ text: '资金监管', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zjjg' },
 						{ text: '税费', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sfje' },

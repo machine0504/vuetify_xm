@@ -648,7 +648,7 @@ let translateBaseData = (data) => {
         ydqResult.sfkje_dkfk=ydqResult.sfkje
         ydqResult.sfkjedx_dkfk=ydqResult.sfkjedx
         if(ydqResult.sfkje&&ydqResult.cjjg){
-            ydqResult.sfkjezb=((ydqResult.sfkje/ydqResult.cjjg).toFixed(4))*100
+            ydqResult.sfkjezb=((ydqResult.sfkje/ydqResult.cjjg)*100).toFixed(2)
         }
     }
 

@@ -81,9 +81,9 @@
 													>
 														<span>{{htBt.mc}}</span>
 													</v-btn>
-													<v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
+													<!-- <v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
 														<span>查询监管账户到款信息</span>
-													</v-btn>
+													</v-btn> -->
 												</div>
 											</div>
 											<!-- <v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn> -->
@@ -119,9 +119,9 @@
 													>
 														<span>{{htBt.mc}}</span>
 													</v-btn>
-													<v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
+													<!-- <v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
 														<span>查询监管账户到款信息</span>
-													</v-btn>
+													</v-btn> -->
 												</div>
 											</div>
 											<div class="sj" v-if="!(ifLYG&&lc.hdmc=='申请')">开始时间: {{lc.cjsj}}</div>
