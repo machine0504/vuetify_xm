@@ -248,6 +248,7 @@ export default {
             isshowload: true,
             jcqf: '',
             llywmc:'',
+            htbh: '',
         }
     },
     methods: {
@@ -1234,7 +1235,7 @@ export default {
         async saveContractOnInit() {
             this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace(/【自由输入】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;').replace(/【读取历史数据】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;')
 
-            if(this.llywmc.indexOf("期房")==-1){
+            if(this.llywmc&&this.llywmc.indexOf("期房")==-1){
                 this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('预售许可证号/','')
             }
 
@@ -1442,6 +1443,10 @@ export default {
                     if(this.wdlb.indexOf("HTMB-MMHT-QFQF")!=-1){
                         this.isshowload=true
                         this.jcqf = this.$route.query.jcqf
+                        this.htbh = this.$route.query.htbh
+                        if((!this.ywbh)&&this.htbh){
+                            this.ywbh=this.htbh
+                        }
                     }
 
         }
@@ -1449,7 +1454,7 @@ export default {
         setTimeout(() => {
            if (!this.templateId && this.ywbh && this.wdlb) {
                 //查询合同模版列表
-                getWdListByWdlbforYw(this.wdlb, this.ywbh,this.jcqf).then(data => {
+                getWdListByWdlbforYw(this.wdlb, this.ywbh,this.jcqf,this.htbh).then(data => {
                     console.log(data)
 
                     if (!(data instanceof Array) || data.length === 0) {
