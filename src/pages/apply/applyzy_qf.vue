@@ -388,7 +388,13 @@ export default {
 			for (var index = 0; index < this.paramData.houseArr.length; index++) {
 				let val = this.paramData.houseArr[index];
 				let data = {...this.paramData,ywxh: this.ywxh,...val};
-				await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res => {
+				let url;
+				if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+					url = '/zxyw/business/house/info';
+				}else{
+					url = '/businesslpb/getHouseDetail';
+				}
+				await this.$http.post(url,data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;
 						if(this.$route.query.ywxlxh){
@@ -454,7 +460,7 @@ export default {
 									});
 								}
 							})
-							if(this.ywbh && this.ywxh){
+							if(this.ywbh && this.ywxh && this.ywxh==15791){
 								this.getzjjgzzhData(this.ywbh,this.ywxh);
 							}
 						});
@@ -481,13 +487,13 @@ export default {
 						 this.$confirm(res.data.msg, [
 						  {
 						    text: "知道了",
-						    onPress: () => {
+						    /* onPress: () => {
 						        this.$api.ywCancel({ ywbh: ywParam, ywmcxh: xhParam }).then(async res => {
 						      	   this.$loading.hide();
 								   console.log('删除业务成功');
 						      	   this.$router.go(-1);
 								});
-						    },
+						    }, */
 						  },
 						 ]); 
 					  }
