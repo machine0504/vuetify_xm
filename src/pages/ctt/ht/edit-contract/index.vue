@@ -249,6 +249,8 @@ export default {
             jcqf: '',
             llywmc:'',
             htbh: '',
+            htzt: '',
+            htbb: '',
         }
     },
     methods: {
@@ -1088,6 +1090,14 @@ export default {
                 this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('预售许可证号/','')
             }
 
+            if(this.htzt==="yd"){
+                this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('商品房买卖合同（预售版）','商品房买卖议定书（预售版）')
+                this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('商品房买卖合同(预售版)','商品房买卖议定书')
+            }else  if(this.htzt==="cq"){
+                this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('商品房买卖合同（预售版）','商品房买卖议定书（预售版）<br>（草签）')
+                this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('商品房买卖合同(预售版)','商品房买卖议定书')
+            }
+
             let Base64 = require('js-base64').Base64
             let tmpYwInfo = {}
             tmpYwInfo.htnr =Base64.encode( this.getEditDom().innerHTML )
@@ -1175,6 +1185,14 @@ export default {
                 this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('预售许可证号/','')
             }
 
+            if(this.htzt==="yd"){
+                this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('商品房买卖合同（预售版）','商品房买卖议定书（预售版）')
+                this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('商品房买卖合同(预售版)','商品房买卖议定书')
+            }else  if(this.htzt==="cq"){
+                this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('商品房买卖合同（预售版）','商品房买卖议定书（预售版）<br>（草签）')
+                this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('商品房买卖合同(预售版)','商品房买卖议定书')
+            }
+
             let Base64 = require('js-base64').Base64
             let tmpYwInfo = {}
             tmpYwInfo.htnr =Base64.encode( this.getEditDom().innerHTML )
@@ -1237,6 +1255,14 @@ export default {
 
             if(this.llywmc&&this.llywmc.indexOf("期房")==-1){
                 this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('预售许可证号/','')
+            }
+
+            if(this.htzt==="yd"){
+                this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('商品房买卖合同（预售版）','商品房买卖议定书（预售版）')
+                this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('商品房买卖合同(预售版)','商品房买卖议定书')
+            }else  if(this.htzt==="cq"){
+                this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('商品房买卖合同（预售版）','商品房买卖议定书（预售版）<br>（草签）')
+                this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('商品房买卖合同(预售版)','商品房买卖议定书')
             }
 
             let Base64 = require('js-base64').Base64
@@ -1444,8 +1470,15 @@ export default {
                         this.isshowload=true
                         this.jcqf = this.$route.query.jcqf
                         this.htbh = this.$route.query.htbh
+                        this.htzt = this.$route.query.htzt
+                        this.htbb = this.$route.query.htbb
                         if((!this.ywbh)&&this.htbh){
                             this.ywbh=this.htbh
+                        }
+                        if(this.htzt==="yd"){
+                            this.ywbh= this.ywbh+"_yd"
+                        }else  if(this.htzt==="cq"){
+                            this.ywbh= this.ywbh+"_cq"
                         }
                     }
 
