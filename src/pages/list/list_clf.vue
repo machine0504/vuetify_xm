@@ -192,8 +192,8 @@ export default {
 				await this.$http.post('/v2/business/bdc/house/list', { ...this.searchData, ywxh: this.ywxh,houseType:'存量房',...this.pageData},{bitload:false}).then(async res=>{
 					this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 					await this.$loading.hide();
-					if(this.listData.length>=this.pageData.pageSize){
-						this.listLoad = false;
+					if(res.length<this.pageData.pageSize){
+						this.listLoad = true;
 					}	
 				})
 			}

@@ -48,7 +48,7 @@
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
 						<!-- 业务办理 幢 -->
-						<template v-if="grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1">
+						<template v-if="ywdy.hddy.sjywmc.indexOf('注销')==-1">
 							<v-btn class="ml-1 l0" color="primary" @click="goLpbFn(item)">
 								楼盘表
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -175,13 +175,23 @@ export default {
 				await this.$loading.show();
 				this.pageData.currPageNo++;
 				this.listLoad = true;
-				await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
-					this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
-					await this.$loading.hide();
-					if(this.listData.length>=this.pageData.pageSize){
-						this.listLoad = false;
-					}	
-				})
+				if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+					await this.$http.post('/zxyw/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
+						this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+						await this.$loading.hide();
+						if(res.length<this.pageData.pageSize){
+							this.listLoad = true;
+						}	
+					})
+				}else{
+					await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
+						this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+						await this.$loading.hide();
+						if(res.zh1.length<this.pageData.pageSize){
+							this.listLoad = true;
+						}	
+					})
+				}
 			}
 		},
 		//初始化
@@ -190,27 +200,22 @@ export default {
 				await this.$loading.show();
 				this.ywxh = this.$route.query.ywxh;
 				//搜索条件赋值登录人
-				if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
-					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
-					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
-					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-				}else{
+				if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 					this.searchData.grqch = this.grInfo.grqch;
 					this.searchData.zjhm = this.grInfo.zjhm;
 					this.searchData.dqdwlb = this.grInfo.dqdwlb;
+				}else{
+					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 				}
-
 				console.log('初始化...')
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
-						if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1||this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-							await this.getListDataFn(true);
-						}else{
-							this.btnTypeFn();
-						}
+						await this.getListDataFn(true);
 					})
 				});
 			}else{
@@ -261,9 +266,9 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(btnFn){
-			if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
-				await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
-					this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				await this.$http.post('/zxyw/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
+					this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 					console.log(this.listData.length,this.pageData.pageSize)
 					if(this.listData.length>=this.pageData.pageSize){
 						this.listLoad = false;
@@ -277,9 +282,9 @@ export default {
 						await this.$loading.hide();
 					}	
 				})
-			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-				await this.$http.post('/zxyw/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
-					this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+			}else{
+				await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
+					this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 					console.log(this.listData.length,this.pageData.pageSize)
 					if(this.listData.length>=this.pageData.pageSize){
 						this.listLoad = false;
