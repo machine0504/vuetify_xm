@@ -460,7 +460,7 @@ export default {
 									});
 								}
 							})
-							if(this.ywbh && this.ywxh && this.ywxh==15791){
+							if(this.ywbh && this.ywxh && (this.ywxh==15791 || this.ywxh==17554)){
 								this.getzjjgzzhData(this.ywbh,this.ywxh);
 							}
 						});

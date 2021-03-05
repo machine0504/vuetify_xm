@@ -342,7 +342,7 @@
                             <v-slider
                                 v-model="columnNumInInsertTableDialog"
                                 min="1"
-                                max="10"
+                                max="20"
                                 dense
                                 hide-details
                                 :label="'列数 ' + columnNumInInsertTableDialog"
