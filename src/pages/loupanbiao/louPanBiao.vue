@@ -142,7 +142,7 @@
                       {{itemsFWXX.ywxl}}
                       </v-col>
                   </v-row>
-                  <v-row v-if="fwqyxxData.syqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-row v-if="(fwqyxxData.syqjd.length > 0) && (fwqyxxData.ywxl.indexOf('已备案')!=-1 || fwqyxxData.ywxl.indexOf('已网签')!=-1)" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                       <v-col cols="5" class="text-left">
                       合同备案编码：
                       </v-col>
@@ -150,7 +150,7 @@
                       <v-btn style="padding: 0 0px!important;" color="blue darken-1" text @click="clickHt(fwqyxxData.syqjd[0].jyywzmhm,fwqyxxData)">{{fwqyxxData.syqjd[0].jyywzmhm}}</v-btn>
                       </v-col>
                   </v-row>
-                  <v-row v-if="fwqyxxData.syqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-row v-if="(fwqyxxData.syqjd.length > 0) && (fwqyxxData.ywxl.indexOf('已备案')!=-1 || fwqyxxData.ywxl.indexOf('已网签')!=-1)" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                       <v-col cols="5" class="text-left">
                       买方：
                       </v-col>
@@ -158,7 +158,7 @@
                       <span v-for="(syqjdItme,index) in fwqyxxData.syqjd" :key="index">  {{syqjdItme.jyzqc}}</span>
                       </v-col>
                   </v-row>
-                  <v-row v-if="fwqyxxData.syqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-row v-if="(fwqyxxData.syqjd.length > 0) && (fwqyxxData.ywxl.indexOf('已备案')!=-1 || fwqyxxData.ywxl.indexOf('已网签')!=-1)" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                       <v-col cols="5" class="text-left">
                       备案时间：
                       </v-col>
@@ -429,8 +429,9 @@ export default {
             htbb= "n";
         }
 
-        let url = "http://yancheng.bit-service.com:8082/ii-ui/#/ctt/ht/editContract?canedit=false&canbasedata=true&jcqf=zj-sb2020-get-htxx&wdlb=HTMB-MMHT-QFQF-ZX&htbh=" + htbh + "&htzt="+ htzt +"&htbb="+ htbb
-        this.$bit.router.push('/goThreePage',{payUrl: url});
+        let url = "/ctt/ht/editContract?canedit=false&canbasedata=true&jcqf=zj-sb2020-get-htxx&wdlb=HTMB-MMHT-QFQF-ZX&htbh=" + htbh + "&htzt="+ htzt +"&htbb="+ htbb;
+
+        this.$bit.router.push(url);
     },
     syqColor(items2){
       if(items2.ywxl.indexOf("配套")!=-1){//不可网签-配套

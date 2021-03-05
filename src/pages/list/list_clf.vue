@@ -194,7 +194,9 @@ export default {
 					await this.$loading.hide();
 					if(res.length<this.pageData.pageSize){
 						this.listLoad = true;
-					}	
+					}else{
+						this.listLoad = false;
+					}
 				})
 			}
 		},
@@ -273,10 +275,10 @@ export default {
 		async getListDataFn(btnFn){
 			await this.$http.post('/v2/business/bdc/house/list', { ...this.searchData, ywxh: this.ywxh,houseType:'存量房',...this.pageData},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-				if(this.listData.length>=this.pageData.pageSize){
-					this.listLoad = false;
-				}else{
+				if(res.length<this.pageData.pageSize){
 					this.listLoad = true;
+				}else{
+					this.listLoad = false;
 				}
 				if(btnFn){
 					this.btnTypeFn();

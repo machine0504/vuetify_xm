@@ -181,7 +181,9 @@ export default {
 						await this.$loading.hide();
 						if(res.length<this.pageData.pageSize){
 							this.listLoad = true;
-						}	
+						}else{
+							this.listLoad = false;
+						}
 					})
 				}else{
 					await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
@@ -189,6 +191,8 @@ export default {
 						await this.$loading.hide();
 						if(res.zh1.length<this.pageData.pageSize){
 							this.listLoad = true;
+						}else{
+							this.listLoad = false;
 						}	
 					})
 				}
@@ -270,10 +274,10 @@ export default {
 				await this.$http.post('/zxyw/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
 					this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 					console.log(this.listData.length,this.pageData.pageSize)
-					if(this.listData.length>=this.pageData.pageSize){
-						this.listLoad = false;
-					}else{
+					if(res.length<this.pageData.pageSize){
 						this.listLoad = true;
+					}else{
+						this.listLoad = false;
 					}
 					if(btnFn){
 						this.btnTypeFn();
@@ -286,10 +290,10 @@ export default {
 				await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
 					this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 					console.log(this.listData.length,this.pageData.pageSize)
-					if(this.listData.length>=this.pageData.pageSize){
-						this.listLoad = false;
-					}else{
+					if(res.zh1.length<this.pageData.pageSize){
 						this.listLoad = true;
+					}else{
+						this.listLoad = false;
 					}
 					if(btnFn){
 						this.btnTypeFn();
