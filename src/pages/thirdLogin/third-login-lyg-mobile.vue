@@ -55,7 +55,8 @@ export default {
 				await this.$store.commit('isLogin', true);
 				//存到vuex
 				await this.$store.commit('userInfo/set', res1);
-				let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
+				let replaceUrl = '/user/myinfo' + this.$bit.transformObjToUrl(queObj);
+				sessionStorage.setItem('thirdLogin',1)
 				await this.$bit.router.replace(replaceUrl);
 			}).catch(async err=>{
 				await this.$loading.hide();

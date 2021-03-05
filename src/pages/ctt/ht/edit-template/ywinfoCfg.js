@@ -6,6 +6,27 @@ import {
     htcolItems_ycclf
 } from '@/pages/ctt/ht/edit-template/ywinfoCfg-clfhtzd_yc'
 
+import {
+    oldqfhtzdItems_yc_httk,
+    oldqfhtzdItems_yc_httk1_1,
+    oldqfhtzdItems_yc_httk1_2,
+    oldqfhtzdItems_yc_httk1_3,
+    oldqfhtzdItems_yc_httk2_1,
+    oldqfhtzdItems_yc_httk2_2,
+    oldqfhtzdItems_yc_httk3_0,
+    oldqfhtzdItems_yc_httk3_3,
+    oldqfhtzdItems_yc_httk3_4,
+    oldqfhtzdItems_yc_httk3_5,
+    oldqfhtzdItems_yc_httk4_y,
+    oldqfhtzdItems_yc_httk4_g,
+    oldqfhtzdItems_yc_httk5_3,
+    oldqfhtzdItems_yc_httk6_1,
+    oldqfhtzdItems_yc_httk8_3,
+    oldqfhtzdItems_yc_httk10_y,
+    oldqfhtzdItems_yc_httk2_6,
+    oldqfhtzdItems_yc_httk_fj
+} from '@/pages/ctt/ht/edit-template/ywinfoCfg-oldqfhtzd_yc'
+
 
 let jdrItems = [
     {name: '全称', id: 'jdr#jdrqch'},
@@ -510,10 +531,156 @@ let htcol_ycclf = [
 let oldqfhtzd_tl = [
     {
         name: '老期房合同字段',
-        id: 'htcol',
+        id: 'oldqfhtzd',
         children: oldqfhtzdItems_tl,
     },
 ]
+
+let oldqfhtzd_yc_httk = [
+    {
+        name: 'httk',
+        id: 'httk',
+        children: oldqfhtzdItems_yc_httk,
+    },
+]
+
+let oldqfhtzd_yc_httk1_1 = [
+    {
+        name: 'httk1_1',
+        id: 'httk1_1',
+        children: oldqfhtzdItems_yc_httk1_1,
+    },
+]
+
+let oldqfhtzd_yc_httk1_2 = [
+    {
+        name: 'httk1_2',
+        id: 'httk1_2',
+        children: oldqfhtzdItems_yc_httk1_2,
+    },
+]
+
+let oldqfhtzd_yc_httk1_3 = [
+    {
+        name: 'httk1_3',
+        id: 'httk1_3',
+        children: oldqfhtzdItems_yc_httk1_3,
+    },
+]
+
+let oldqfhtzd_yc_httk2_1 = [
+    {
+        name: 'httk2_1',
+        id: 'httk2_1',
+        children: oldqfhtzdItems_yc_httk2_1,
+    },
+]
+
+let oldqfhtzd_yc_httk2_2 = [
+    {
+        name: 'httk2_2',
+        id: 'httk2_2',
+        children: oldqfhtzdItems_yc_httk2_2,
+    },
+]
+
+let oldqfhtzd_yc_httk3_0 = [
+    {
+        name: 'httk3_0',
+        id: 'httk3_0',
+        children: oldqfhtzdItems_yc_httk3_0,
+    },
+]
+
+let oldqfhtzd_yc_httk3_3 = [
+    {
+        name: 'httk3_3',
+        id: 'httk3_3',
+        children: oldqfhtzdItems_yc_httk3_3,
+    },
+]
+
+let oldqfhtzd_yc_httk3_4 = [
+    {
+        name: 'httk3_4',
+        id: 'httk3_4',
+        children: oldqfhtzdItems_yc_httk3_4,
+    },
+]
+
+let oldqfhtzd_yc_httk3_5 = [
+    {
+        name: 'httk3_5',
+        id: 'httk3_5',
+        children: oldqfhtzdItems_yc_httk3_5,
+    },
+]
+
+let oldqfhtzd_yc_httk4_y = [
+    {
+        name: 'httk4_y',
+        id: 'httk4_y',
+        children: oldqfhtzdItems_yc_httk4_y,
+    },
+]
+
+let oldqfhtzd_yc_httk4_g = [
+    {
+        name: 'httk4_g',
+        id: 'httk4_g',
+        children: oldqfhtzdItems_yc_httk4_g,
+    },
+]
+
+let oldqfhtzd_yc_httk5_3 = [
+    {
+        name: 'httk5_3',
+        id: 'httk5_3',
+        children: oldqfhtzdItems_yc_httk5_3,
+    },
+]
+
+let oldqfhtzd_yc_httk6_1 = [
+    {
+        name: 'httk6_1',
+        id: 'httk6_1',
+        children: oldqfhtzdItems_yc_httk6_1,
+    },
+]
+
+let oldqfhtzd_yc_httk8_3 = [
+    {
+        name: 'httk8_3',
+        id: 'httk8_3',
+        children: oldqfhtzdItems_yc_httk8_3,
+    },
+]
+
+let oldqfhtzd_yc_httk10_y = [
+    {
+        name: 'httk10_y',
+        id: 'httk10_y',
+        children: oldqfhtzdItems_yc_httk10_y,
+    },
+]
+
+let oldqfhtzd_yc_httk2_6 = [
+    {
+        name: 'httk2_6',
+        id: 'httk2_6',
+        children: oldqfhtzdItems_yc_httk2_6,
+    },
+]
+
+let oldqfhtzd_yc_httk_fj = [
+    {
+        name: 'httk_fj',
+        id: 'httk_fj',
+        children: oldqfhtzdItems_yc_httk_fj,
+    },
+]
+
+
 
 export const applyItems = (keyword) => {
     if (keyword) {
@@ -529,6 +696,27 @@ export const applyItems = (keyword) => {
             if(keyword.indexOf('商品现房买卖合同(已期房备案)') !== -1 && window.baseConfig.versionType.indexOf('铜陵') !== -1
                 && syq[syq.length-1].name!="老期房合同字段"){
                 syq.push(...oldqfhtzd_tl,)
+            }
+            if(keyword.indexOf('商品期房买卖合同(老系统)') !== -1 && window.baseConfig.versionType.indexOf('盐城') !== -1
+                && syq[syq.length-1].name.indexOf("httk")=== -1 ){
+                syq.push(...oldqfhtzd_yc_httk,
+                    ...oldqfhtzd_yc_httk1_1,
+                    ...oldqfhtzd_yc_httk1_2,
+                    ...oldqfhtzd_yc_httk1_3,
+                    ...oldqfhtzd_yc_httk2_1,
+                    ...oldqfhtzd_yc_httk2_2,
+                    ...oldqfhtzd_yc_httk3_0,
+                    ...oldqfhtzd_yc_httk3_3,
+                    ...oldqfhtzd_yc_httk3_4,
+                    ...oldqfhtzd_yc_httk3_5,
+                    ...oldqfhtzd_yc_httk4_y,
+                    ...oldqfhtzd_yc_httk4_g,
+                    ...oldqfhtzd_yc_httk5_3,
+                    ...oldqfhtzd_yc_httk6_1,
+                    ...oldqfhtzd_yc_httk8_3,
+                    ...oldqfhtzd_yc_httk10_y,
+                    ...oldqfhtzd_yc_httk2_6,
+                    ...oldqfhtzd_yc_httk_fj)
             }
             return syq
         }
@@ -684,27 +872,112 @@ let translateBaseData = (data) => {
     //期房老合同字段
     let oldqfhtzdResult = data.oldqfhtzd || []
     oldqfhtzdResult = oldqfhtzdResult[0] || {}
-    if(oldqfhtzdResult.bargain25_1!=null){
-        oldqfhtzdResult.bargain25_1=oldqfhtzdResult.bargain25_1.replace(/\\r\\n/g,'<br>').replace(/\\n\\r/g,'<br>')
-    }
-    if(oldqfhtzdResult.bargain25_2!=null){
-        oldqfhtzdResult.bargain25_2=oldqfhtzdResult.bargain25_2.replace(/\\r\\n/g,'<br>').replace(/\\n\\r/g,'<br>')
-    }
-    if(oldqfhtzdResult.bargain25_3!=null){
-        oldqfhtzdResult.bargain25_3=oldqfhtzdResult.bargain25_3.replace(/\\r\\n/g,'<br>').replace(/\\n\\r/g,'<br>')
-    }
-    if(oldqfhtzdResult.bargain25_4!=null){
-        oldqfhtzdResult.bargain25_4=oldqfhtzdResult.bargain25_4.replace(/\\r\\n/g,'<br>').replace(/\\n\\r/g,'<br>')
-            .replace(/出卖人（签章）：/g,'').replace(/买受人（签章）：/g,'')
-            .replace(/【法定代表人】：/g,'').replace(/【委托代理人】：/g,'')
-            .replace(/法定代表人：/g,'').replace(/委托代理人：/g,'')
-            .replace(/【/g,'').replace(/】：/g,'').replace(/】/g,'').replace(/（签章）/g,'').replace(/(签章)/g,'')
-            .replace(/法定代表人：/g,'').replace(/委托代理人：/g,'')
-            .replace(/出卖人：/g,'').replace(/买受人：/g,'')
-            .replace(/法定代表人/g,'').replace(/委托代理人/g,'')
-            .replace(/出卖人/g,'').replace(/买受人/g,'')
-            .replace(/年/g,'').replace(/月/g,'').replace(/日/g,'').replace(/签于/g,'')
-            .replace(/:/g,'')
+
+    let    oldqfhtzd_yc_httk
+    let    oldqfhtzd_yc_httk1_1
+    let    oldqfhtzd_yc_httk1_2
+    let    oldqfhtzd_yc_httk1_3
+    let    oldqfhtzd_yc_httk2_1
+    let    oldqfhtzd_yc_httk2_2
+    let    oldqfhtzd_yc_httk3_0
+    let    oldqfhtzd_yc_httk3_3
+    let    oldqfhtzd_yc_httk3_4
+    let    oldqfhtzd_yc_httk3_5
+    let    oldqfhtzd_yc_httk4_y
+    let    oldqfhtzd_yc_httk4_g
+    let    oldqfhtzd_yc_httk5_3
+    let    oldqfhtzd_yc_httk6_1
+    let    oldqfhtzd_yc_httk8_3
+    let    oldqfhtzd_yc_httk10_y
+    let    oldqfhtzd_yc_httk2_6
+    let    oldqfhtzd_yc_httk_fj
+
+    if(window.baseConfig.versionType.indexOf('铜陵') !== -1) {
+
+        if (oldqfhtzdResult.bargain25_1 != null) {
+            oldqfhtzdResult.bargain25_1 = oldqfhtzdResult.bargain25_1.replace(/\\r\\n/g, '<br>').replace(/\\n\\r/g, '<br>')
+        }
+        if (oldqfhtzdResult.bargain25_2 != null) {
+            oldqfhtzdResult.bargain25_2 = oldqfhtzdResult.bargain25_2.replace(/\\r\\n/g, '<br>').replace(/\\n\\r/g, '<br>')
+        }
+        if (oldqfhtzdResult.bargain25_3 != null) {
+            oldqfhtzdResult.bargain25_3 = oldqfhtzdResult.bargain25_3.replace(/\\r\\n/g, '<br>').replace(/\\n\\r/g, '<br>')
+        }
+        if (oldqfhtzdResult.bargain25_4 != null) {
+            oldqfhtzdResult.bargain25_4 = oldqfhtzdResult.bargain25_4.replace(/\\r\\n/g, '<br>').replace(/\\n\\r/g, '<br>')
+                .replace(/出卖人（签章）：/g, '').replace(/买受人（签章）：/g, '')
+                .replace(/【法定代表人】：/g, '').replace(/【委托代理人】：/g, '')
+                .replace(/法定代表人：/g, '').replace(/委托代理人：/g, '')
+                .replace(/【/g, '').replace(/】：/g, '').replace(/】/g, '').replace(/（签章）/g, '').replace(/(签章)/g, '')
+                .replace(/法定代表人：/g, '').replace(/委托代理人：/g, '')
+                .replace(/出卖人：/g, '').replace(/买受人：/g, '')
+                .replace(/法定代表人/g, '').replace(/委托代理人/g, '')
+                .replace(/出卖人/g, '').replace(/买受人/g, '')
+                .replace(/年/g, '').replace(/月/g, '').replace(/日/g, '').replace(/签于/g, '')
+                .replace(/:/g, '')
+        }
+    }else if(window.baseConfig.versionType.indexOf('盐城') !== -1){
+        oldqfhtzd_yc_httk={}
+        oldqfhtzd_yc_httk.HTBABM=oldqfhtzdResult['HTBABM']
+        oldqfhtzd_yc_httk.TEXT1=oldqfhtzdResult['TEXT1']
+        oldqfhtzd_yc_httk.TEXT17=oldqfhtzdResult['TEXT17']
+
+        oldqfhtzd_yc_httk1_1=oldqfhtzdResult['httk1-1'] || []
+        oldqfhtzd_yc_httk1_1 = oldqfhtzd_yc_httk1_1[0] || {}
+
+        oldqfhtzd_yc_httk1_2=oldqfhtzdResult['httk1-2'] || []
+        oldqfhtzd_yc_httk1_2 = oldqfhtzd_yc_httk1_2[0] || {}
+
+        oldqfhtzd_yc_httk1_3=oldqfhtzdResult['httk1-3'] || []
+        oldqfhtzd_yc_httk1_3 = oldqfhtzd_yc_httk1_3[0] || {}
+
+        oldqfhtzd_yc_httk2_1=oldqfhtzdResult['httk2-1'] || []
+        oldqfhtzd_yc_httk2_1 = oldqfhtzd_yc_httk2_1[0] || {}
+
+        oldqfhtzd_yc_httk2_2=oldqfhtzdResult['httk2-2'] || []
+        oldqfhtzd_yc_httk2_2 = oldqfhtzd_yc_httk2_2[0] || {}
+
+         oldqfhtzd_yc_httk3_0=oldqfhtzdResult['httk3-0'] || []
+        oldqfhtzd_yc_httk3_0 = oldqfhtzd_yc_httk3_0[0] || {}
+
+        oldqfhtzd_yc_httk3_3=oldqfhtzdResult['httk3-3'] || []
+        oldqfhtzd_yc_httk3_3 = oldqfhtzd_yc_httk3_3[0] || {}
+
+        oldqfhtzd_yc_httk3_4=oldqfhtzdResult['httk3-4'] || []
+        oldqfhtzd_yc_httk3_4 = oldqfhtzd_yc_httk3_4[0] || {}
+
+        oldqfhtzd_yc_httk3_5=oldqfhtzdResult['httk3-5'] || []
+        oldqfhtzd_yc_httk3_5 = oldqfhtzd_yc_httk3_5[0] || {}
+
+        oldqfhtzd_yc_httk4_y=oldqfhtzdResult['httk4-y'] || []
+        oldqfhtzd_yc_httk4_y = oldqfhtzd_yc_httk4_y[0] || {}
+
+        oldqfhtzd_yc_httk4_g=oldqfhtzdResult['httk4-g'] || []
+        oldqfhtzd_yc_httk4_g = oldqfhtzd_yc_httk4_g[0] || {}
+
+        oldqfhtzd_yc_httk5_3=oldqfhtzdResult['httk5-3'] || []
+        oldqfhtzd_yc_httk5_3 = oldqfhtzd_yc_httk5_3[0] || {}
+
+        oldqfhtzd_yc_httk6_1=oldqfhtzdResult['httk6-1'] || []
+        oldqfhtzd_yc_httk6_1 = oldqfhtzd_yc_httk6_1[0] || {}
+
+        oldqfhtzd_yc_httk8_3=oldqfhtzdResult['httk8-3'] || []
+        oldqfhtzd_yc_httk8_3 = oldqfhtzd_yc_httk8_3[0] || {}
+
+        oldqfhtzd_yc_httk10_y=oldqfhtzdResult['httk10-y'] || []
+        oldqfhtzd_yc_httk10_y = oldqfhtzd_yc_httk10_y[0] || {}
+
+        oldqfhtzd_yc_httk2_6=oldqfhtzdResult['httk2-6'] || []
+        oldqfhtzd_yc_httk2_6 = oldqfhtzd_yc_httk2_6[0] || {}
+
+        oldqfhtzd_yc_httk_fj=oldqfhtzdResult['httk-fj'] || []
+        oldqfhtzd_yc_httk_fj = oldqfhtzd_yc_httk_fj[0] || {}
+
+        if (oldqfhtzd_yc_httk_fj.FUJIAN4STR != null) {
+            console.log('oldqfhtzd_yc_httk_fj.FUJIAN4STR',oldqfhtzd_yc_httk_fj.FUJIAN4STR)
+            oldqfhtzd_yc_httk_fj.FUJIAN4STR = oldqfhtzd_yc_httk_fj.FUJIAN4STR.replace(/\n/g, '<br>')
+            oldqfhtzd_yc_httk_fj.FUJIAN4STR = oldqfhtzd_yc_httk_fj.FUJIAN4STR.replace(/ /g, '　')
+        }
     }
 
     //合同字段信息
@@ -807,7 +1080,7 @@ let translateBaseData = (data) => {
             htcolResult.fqkzfje2dx=digitUppercase(htcolResult.fqkzfje2)
         }
     }
-    console.info('htcolResult',htcolResult)
+    //console.info('htcolResult',htcolResult)
 
 
     return {
@@ -824,6 +1097,24 @@ let translateBaseData = (data) => {
         fjxx: fjxxResult,
         oldqfhtzd: oldqfhtzdResult,
         htcol:htcolResult,
+        httk:oldqfhtzd_yc_httk,
+        httk1_1:oldqfhtzd_yc_httk1_1,
+        httk1_2:oldqfhtzd_yc_httk1_2,
+        httk1_3:oldqfhtzd_yc_httk1_3,
+        httk2_1:oldqfhtzd_yc_httk2_1,
+        httk2_2:oldqfhtzd_yc_httk2_2,
+        httk3_0:oldqfhtzd_yc_httk3_0,
+        httk3_3:oldqfhtzd_yc_httk3_3,
+        httk3_4:oldqfhtzd_yc_httk3_4,
+        httk3_5:oldqfhtzd_yc_httk3_5,
+        httk4_y:oldqfhtzd_yc_httk4_y,
+        httk4_g:oldqfhtzd_yc_httk4_g,
+        httk5_3:oldqfhtzd_yc_httk5_3,
+        httk6_1:oldqfhtzd_yc_httk6_1,
+        httk8_3:oldqfhtzd_yc_httk8_3,
+        httk10_y:oldqfhtzd_yc_httk10_y,
+        httk2_6:oldqfhtzd_yc_httk2_6,
+        httk_fj:oldqfhtzd_yc_httk_fj
     }
 }
 

@@ -32,7 +32,8 @@ export default {
 					this.$store.commit('isLogin', true);
 					//存到vuex
 					await this.$store.commit('userInfo/set', res);
-					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
+					let replaceUrl = '/user/myinfo' + this.$bit.transformObjToUrl(queObj);
+					sessionStorage.setItem('thirdLogin',1)
 					await this.$bit.router.replace(replaceUrl);
 				}).catch(async err=>{
 					await this.$confirm('登录失败,请重试!',[{text:'取消'},{text:'重试',onPress:async()=>{await this.tlsPcLogin()}}])
@@ -41,7 +42,8 @@ export default {
 				//没有token
 				//已登录
 				if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
-					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
+					let replaceUrl = '/user/myinfo' + this.$bit.transformObjToUrl(queObj);
+					sessionStorage.setItem('thirdLogin',1)
 					await this.$bit.router.replace(replaceUrl);
 				} else {
 					//未登录

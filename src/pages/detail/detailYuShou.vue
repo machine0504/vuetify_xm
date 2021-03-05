@@ -579,31 +579,35 @@
 			<v-form ref="form" lazy-validation>
 					<div class="modules-div">
 						<v-card flat>
-						<div class="modules-content" v-for="(yszj, index) in yszjData" :key="'yszjIndex_' + index">
 							<div outlined>
-								<v-card-actions v-if="canEdit">
-									<v-spacer></v-spacer>
-									<v-btn dark color="green" fab x-small @click="addNew(7)"><v-icon size="28">mdi-plus</v-icon></v-btn>
-									<v-btn dark color="red" fab x-small @click="delFn(7,index,yszj.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
-								</v-card-actions>
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行" :disabled="!canEdit" :required="true" v-model="yh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" :disabled="!canEdit" :required="true" v-model="jgyhzh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
 										
-										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢编号" :disabled="!canEdit" v-model="yszj.zbh" auto-grow clearable></bit-input></v-col> -->
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢坐落" :disabled="!canEdit"  v-model="yszj.zbh" :items="zxhItems"  item-text="zl" item-value="zxh"></bit-select></v-col>
-										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" :disabled="!canEdit" :required="true" v-model="yszj.zh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col> -->
-										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="许可证号" :disabled="!canEdit" v-model="yszj.xkzh" auto-grow clearable></bit-input></v-col> -->
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="银行" :disabled="!canEdit" :required="true" v-model="yszj.yh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" :disabled="!canEdit" :required="true" v-model="yszj.jgyhzh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度" :disabled="!canEdit" :required="true" v-model="yszj.jged" auto-grow clearable :rules="validateRules.mjRulesCanNull"></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="变更情况" :disabled="!canEdit" v-model="yszj.bgqk" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" disabled style="display:none" v-model="yszj.xh" auto-grow clearable></bit-input></v-col>
+										<div class="modules-content" v-for="(yszj, index) in yszjData" :key="'yszjIndex_' + index">
+											<div outlined >
+												<v-card-actions v-if="canEdit" >
+													<v-spacer></v-spacer>
+													<v-btn dark color="green" fab x-small @click="addNew(7)"><v-icon size="28">mdi-plus</v-icon></v-btn>
+													<v-btn dark color="red" fab x-small @click="delFn(7,index,yszj.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
+												</v-card-actions>
+												<v-card-text class="pa-2 pb-3 pt-1">
+													<v-row class="pa-0 ma-0">
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢坐落" :disabled="!canEdit"  v-model="yszj.zbh" :items="zxhItems"  item-text="zl" item-value="zxh"></bit-select></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管额度" :disabled="!canEdit" :required="true" v-model="yszj.jged" uppercase auto-grow clearable :rules="validateRules.mjRulesCanNull" suffix="元"></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="变更情况" :disabled="!canEdit" v-model="yszj.bgqk" auto-grow clearable></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" disabled style="display:none" v-model="yszj.xh" auto-grow clearable></bit-input></v-col>
+													</v-row>
+												</v-card-text>
+											</div>
+										</div>
 									</v-row>
 								</v-card-text>
 							</div>
-						</div>
 						</v-card>
 					</div>
+					
 			</v-form>
 		</div>
 		<!-- 14.预售质量担保 -->
@@ -819,6 +823,8 @@ export default {
 			ycgs:"",
 			sfwx:"",
 			bcsm:"",
+			yh:null,
+			jgyhzh:null,
 			nsdj:null,//拟售单价
 			htyl:null,
 			dialog: false,
@@ -1121,6 +1127,8 @@ export default {
 			this.ycgs=null;
 			this.sfwx=null;
 			this.bcsm=null;
+			this.yh=null;
+			this.jgyhzh=null;
 			//必须得登录
 			if(!this.$bit.storage.getItem('isToken')){
 				this.$confirm('你还没有登录,请先登录。015HZJ',[{text:'知道了'}])
@@ -1232,6 +1240,9 @@ export default {
 							this.ycgs=null;
 							this.sfwx=null;
 							this.bcsm=null;
+							
+							this.yh=null;
+							this.jgyhzh=null;
 					}else{
 						 console.log("4444444");
 						if(res1.businessinfo.ysfaInfo.ysydghz==undefined){
@@ -1295,6 +1306,8 @@ export default {
 							this.yszjData=[{}];
 						}else{
 							this.yszjData=res1.businessinfo.ysfaInfo.ysyszj;
+							this.yh=this.yszjData[0].yh;
+							this.jgyhzh=this.yszjData[0].jgyhzh;
 						}
 						if(res1.businessinfo.ysfaInfo.yszldb==undefined){
 							this.zldbData=[{}];
@@ -1340,7 +1353,12 @@ export default {
 					console.log("yushou资金111111",yszjinfo)
 					yszjinfo=[];
 				}else{
-					yszjinfo=this.yszjData;
+					yszjinfo=[];
+					for(let i = 0; this.yszjData.length > i; i++){
+						this.yszjData[i].yh = this.yh;
+						this.yszjData[i].jgyhzh = this.jgyhzh;
+					    yszjinfo.push(this.yszjData[i]);
+					}
 					console.log("yushou资金",yszjinfo)
 					for(let i = 0; yszjinfo.length > i; i++){
 						if(yszjinfo[i].yh!=null || yszjinfo[i].jgyhzh!=null || yszjinfo[i].jged!=null){
@@ -1605,7 +1623,12 @@ export default {
 				if(JSON.stringify(this.yszjData[0]) == "{}"){
 					yszjinfo=[];
 				}else{
-					yszjinfo=this.yszjData;
+					yszjinfo=[];
+					for(let i = 0; this.yszjData.length > i; i++){
+						this.yszjData[i].yh = this.yh;
+						this.yszjData[i].jgyhzh = this.jgyhzh;
+					    yszjinfo.push(this.yszjData[i]);
+					}
 					console.log("yushou资金",yszjinfo)
 					for(let i = 0; yszjinfo.length > i; i++){
 						if(yszjinfo[i].yh!=null || yszjinfo[i].jgyhzh!=null || yszjinfo[i].jged!=null){
@@ -1900,6 +1923,8 @@ export default {
 					this.yszjData=[{}];
 				}else{
 					this.yszjData=res1.businessinfo.ysfaInfo.ysyszj;
+					this.yh=this.yszjData[0].yh;
+					this.jgyhzh=this.yszjData[0].jgyhzh;
 				}
 				if(res1.businessinfo.ysfaInfo.yszldb==undefined){
 					this.zldbData=[{}];
@@ -2363,7 +2388,8 @@ export default {
 	background-color: #F8F6F5;
 	font-size: 14px;
 	.modules-content {
-		margin: 8px auto;
+		//margin: 8px auto;
+		width:100%;
 		position: relative;
 	}
 	.step-tools{

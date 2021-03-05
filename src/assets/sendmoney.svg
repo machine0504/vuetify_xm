@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="38px" height="36px" viewBox="0 0 38 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <!-- Generator: Sketch 58 (84663) - https://sketch.com -->
-    <title>交款</title>
+    <title>收/付款</title>
     <desc>Created with Sketch.</desc>
     <defs>
         <linearGradient x1="9.48117494%" y1="11.371245%" x2="63.8575764%" y2="87.9308919%" id="linearGradient-1">
@@ -11,7 +11,7 @@
     </defs>
     <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
         <g id="Android备份" transform="translate(-149.000000, -795.000000)">
-            <g id="交款" transform="translate(146.000000, 791.000000)">
+            <g id="收/付款" transform="translate(146.000000, 791.000000)">
                 <g>
                     <rect id="矩形" x="0" y="0" width="44" height="44"></rect>
                     <g id="icon" transform="translate(3.000000, 4.000000)">
