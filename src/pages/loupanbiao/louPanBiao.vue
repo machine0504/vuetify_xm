@@ -142,6 +142,54 @@
                       {{itemsFWXX.ywxl}}
                       </v-col>
                   </v-row>
+                  <v-row v-if="fwqyxxData.syqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      合同备案编码：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                      <v-btn style="padding: 0 0px!important;" color="blue darken-1" text @click="clickHt(fwqyxxData.syqjd[0].jyywzmhm,fwqyxxData)">{{fwqyxxData.syqjd[0].jyywzmhm}}</v-btn>
+                      </v-col>
+                  </v-row>
+                  <v-row v-if="fwqyxxData.syqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      买方：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                      <span v-for="(syqjdItme,index) in fwqyxxData.syqjd" :key="index">  {{syqjdItme.jyzqc}}</span>
+                      </v-col>
+                  </v-row>
+                  <v-row v-if="fwqyxxData.syqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      备案时间：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                      {{fwqyxxData.syqjd[0].htsxrq}}
+                      </v-col>
+                  </v-row>
+                  <v-row v-if="fwqyxxData.xzqqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      查封类型：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                      {{fwqyxxData.xzqqjd[0].ywxl}}
+                      </v-col>
+                  </v-row>
+                  <v-row v-if="fwqyxxData.xzqqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      查封原因：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                      {{fwqyxxData.xzqqjd[0].jyywzmhm}}
+                      </v-col>
+                  </v-row>
+                  <v-row v-if="fwqyxxData.xzqqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      查封时间：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                      {{fwqyxxData.xzqqjd[0].htsxrq}}
+                      </v-col>
+                  </v-row>
                   <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                       <v-col cols="5" class="text-left">
                       建筑面积：
@@ -252,6 +300,10 @@ export default {
       itemsFWXX:{},
       dialogm1: '',
       dialogFWXX: false,
+      fwqyxxData:{
+        syqjd:[],
+        xzqqjd:[]
+      },
 			nameExit,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isLoad:true,
@@ -359,6 +411,27 @@ export default {
 
   },
   methods: {
+    clickHt(htbabm,fwqyxxData){
+        let htbh = htbabm;
+        let htzt = "";
+        let htbb = "l";
+        if(fwqyxxData.ywxl.indexOf("已备案")!=-1){
+            htzt = "ba";
+        }
+        if(fwqyxxData.ywxl.indexOf("已网签")!=-1){
+            htzt = "yd";
+        }
+        if(fwqyxxData.ywxl.indexOf("已认购")!=-1){
+            htzt = "cq";
+        }
+
+        if(htbabm.indexOf("HTBA2019")!=-1 || htbabm.indexOf("HTBA2020")!=-1 || htbabm.indexOf("HTBA2021")!=-1){
+            htbb= "n";
+        }
+
+        let url = "http://yancheng.bit-service.com:8082/ii-ui/#/ctt/ht/editContract?canedit=false&canbasedata=true&jcqf=zj-sb2020-get-htxx&wdlb=HTMB-MMHT-QFQF-ZX&htbh=" + htbh + "&htzt="+ htzt +"&htbb="+ htbb
+        this.$bit.router.push('/goThreePage',{payUrl: url});
+    },
     syqColor(items2){
       if(items2.ywxl.indexOf("配套")!=-1){//不可网签-配套
         return "#C1CDC2";
@@ -416,15 +489,12 @@ export default {
     },
     clickFWXX(items2,index1,index2){
       console.log(items2);
-        // this.$http.get("/businesslpb/getfwqyxx" + this.queryData.ywxh).then(res => {
-        //   console.log("getYwdy=====");//hdbgdnr  hdczqllb
-        //   console.log(res);
-        //   this.ywdy = res;
-        //   this.hddyData = res.hddy;
-        //   this.getlpb();
-        // });
-      this.dialogFWXX = true;
-      this.itemsFWXX = items2;
+        this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData}).then(res => {
+            this.fwqyxxData = res;
+            this.dialogFWXX = true;
+            this.itemsFWXX = items2;
+        });
+
     },
     chooseFangHao2(item){//單選
         this.dialogFWXX = false;
