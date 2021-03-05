@@ -167,8 +167,10 @@ export default {
 		this.isLoad = true;
 		if(this.$bit.deviceType=='Mobile'){
 			this.pageData.pageSize = Math.ceil(window.innerHeight/300)?Math.ceil(window.innerHeight/300+1):5;
+			this.pageData.pageSize = this.pageData.pageSize>5?this.pageData.pageSize:5;
 		}else{
 			this.pageData.pageSize = Math.ceil(window.innerHeight/50)?Math.ceil(window.innerHeight/50):20;
+			this.pageData.pageSize = this.pageData.pageSize>20?this.pageData.pageSize:20;
 		}
 		if(this.$route.query){
 			if(this.$route.query.type=='middleman'){
