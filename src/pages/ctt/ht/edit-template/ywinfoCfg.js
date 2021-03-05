@@ -23,7 +23,8 @@ import {
     oldqfhtzdItems_yc_httk6_1,
     oldqfhtzdItems_yc_httk8_3,
     oldqfhtzdItems_yc_httk10_y,
-    oldqfhtzdItems_yc_httk2_6
+    oldqfhtzdItems_yc_httk2_6,
+    oldqfhtzdItems_yc_httk_fj
 } from '@/pages/ctt/ht/edit-template/ywinfoCfg-oldqfhtzd_yc'
 
 
@@ -671,6 +672,16 @@ let oldqfhtzd_yc_httk2_6 = [
     },
 ]
 
+let oldqfhtzd_yc_httk_fj = [
+    {
+        name: 'httk_fj',
+        id: 'httk_fj',
+        children: oldqfhtzdItems_yc_httk_fj,
+    },
+]
+
+
+
 export const applyItems = (keyword) => {
     if (keyword) {
         if (keyword.indexOf('买卖') !== -1) {
@@ -704,7 +715,8 @@ export const applyItems = (keyword) => {
                     ...oldqfhtzd_yc_httk6_1,
                     ...oldqfhtzd_yc_httk8_3,
                     ...oldqfhtzd_yc_httk10_y,
-                    ...oldqfhtzd_yc_httk2_6)
+                    ...oldqfhtzd_yc_httk2_6,
+                    ...oldqfhtzd_yc_httk_fj)
             }
             return syq
         }
@@ -878,6 +890,7 @@ let translateBaseData = (data) => {
     let    oldqfhtzd_yc_httk8_3
     let    oldqfhtzd_yc_httk10_y
     let    oldqfhtzd_yc_httk2_6
+    let    oldqfhtzd_yc_httk_fj
 
     if(window.baseConfig.versionType.indexOf('铜陵') !== -1) {
 
@@ -956,6 +969,15 @@ let translateBaseData = (data) => {
 
         oldqfhtzd_yc_httk2_6=oldqfhtzdResult['httk2-6'] || []
         oldqfhtzd_yc_httk2_6 = oldqfhtzd_yc_httk2_6[0] || {}
+
+        oldqfhtzd_yc_httk_fj=oldqfhtzdResult['httk-fj'] || []
+        oldqfhtzd_yc_httk_fj = oldqfhtzd_yc_httk_fj[0] || {}
+
+        if (oldqfhtzd_yc_httk_fj.FUJIAN4STR != null) {
+            console.log('oldqfhtzd_yc_httk_fj.FUJIAN4STR',oldqfhtzd_yc_httk_fj.FUJIAN4STR)
+            oldqfhtzd_yc_httk_fj.FUJIAN4STR = oldqfhtzd_yc_httk_fj.FUJIAN4STR.replace(/\n/g, '<br>')
+            oldqfhtzd_yc_httk_fj.FUJIAN4STR = oldqfhtzd_yc_httk_fj.FUJIAN4STR.replace(/ /g, '　')
+        }
     }
 
     //合同字段信息
@@ -1091,7 +1113,8 @@ let translateBaseData = (data) => {
         httk6_1:oldqfhtzd_yc_httk6_1,
         httk8_3:oldqfhtzd_yc_httk8_3,
         httk10_y:oldqfhtzd_yc_httk10_y,
-        httk2_6:oldqfhtzd_yc_httk2_6
+        httk2_6:oldqfhtzd_yc_httk2_6,
+        httk_fj:oldqfhtzd_yc_httk_fj
     }
 }
 
