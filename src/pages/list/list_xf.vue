@@ -104,7 +104,7 @@
 					<!-- 多选车位勾选抵押 -->
 					<template v-slot:item.sfcjdyyw="{ item }">
 						<!-- 业务办理 房 -->
-						<template>
+						<template v-if="showSelect">
 							<span style="display: flex;justify-content: center;align-items: center;" v-if="(item.ghyt+'').indexOf('住宅') != -1">{{ sfcjdyywFn('是', item) }}</span>
 							<span style="display: flex;justify-content: center;align-items: center;" v-else>
 								<v-radio-group class="bit-radio nowrap" v-model="item.sfcjdyyw" row>
@@ -112,6 +112,9 @@
 									<v-radio color="#ff5252" label="否" value="否" selected></v-radio>
 								</v-radio-group>
 							</span>
+						</template>
+						<template v-else>
+							<span style="display: flex;justify-content: center;align-items: center;">{{ sfcjdyywFn('是', item) }}</span>
 						</template>
 					</template>
 				
