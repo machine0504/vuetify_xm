@@ -141,14 +141,14 @@ export default {
 		//流程进度
 		goJiaoKuan(item) {
 			if(window.baseConfig.versionType.indexOf('连云港')!=-1){
-				this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywmcxh});//连云港
+				this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywxh});//连云港
 			}else{
-				this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh});
+				this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywxh});
 			}
 		},
 		//详情
 		async goDetailPay(item) {
-			this.$bit.router.push('/detailPay', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+			this.$bit.router.push('/detailPay', { ywbh: item.ywbh, ywxh: item.ywxh });
 		}
 	}
 };
