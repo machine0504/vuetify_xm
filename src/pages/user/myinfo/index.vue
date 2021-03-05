@@ -12,7 +12,7 @@
     <v-card class="mx-auto">
       <v-card-text class="text--primary">
         <v-form ref="form" lazy-validation v-model="valid">
-        <v-row>
+          <v-row>
             <v-col cols="12" sm="6">
               <v-text-field
                 dense
@@ -35,7 +35,7 @@
                 rows="1"
               ></v-textarea>
             </v-col>
-        </v-row>
+          </v-row>
         </v-form>
       </v-card-text>
       <v-card-actions>
@@ -61,14 +61,21 @@ export default {
     this.$http
       .get(`/v1/user/getGrByGrxh?grxh=${this.grInfo.grxh}`)
       .then((res) => {
-        this.wxno = res.wxno;
-        this.dz = res.dz;
+        console.log(res);
+        //单点登录 如果有这些信息则跳回主页
+        if (res.wxno && res.dz && sessionStorage.getItem("thirdLogin")) {
+          sessionStorage.removeItem("thirdLogin")
+          this.$router.replace("/index");
+        } else {
+          this.wxno = res.wxno;
+          this.dz = res.dz;
+        }
       });
   },
   methods: {
     async saveData() {
       if (this.$refs.form.validate()) {
-       await this.$http
+        await this.$http
           .post("/v1/user/changeUserInfo", {
             grxh: this.grInfo.grxh,
             wxno: this.wxno,
