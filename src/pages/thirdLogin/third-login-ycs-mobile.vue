@@ -121,6 +121,8 @@ export default {
 				//存到vuex
 				await this.$store.commit('userInfo/set', this.userInfo.data);
 				let replaceUrl = '/user/myinfo' + this.$bit.transformObjToUrl(queObj);
+				//是否为单点登录标志
+				sessionStorage.setItem('thirdLogin',1)
 				await this.$bit.router.replace(replaceUrl);
 			}else if(this.userInfo.data.realNameStatus == 0 || this.userInfo.data.data.realNameStatus == 0){//未实名
 				await this.$confirm('未实名,请先进行实名。015HZJ',[{text:'知道了',onPress:()=>{
