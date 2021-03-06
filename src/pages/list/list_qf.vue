@@ -205,20 +205,20 @@ export default {
 			if (this.$route.query.ywxh) {
 				await this.$loading.show();
 				this.ywxh = this.$route.query.ywxh;
-				//搜索条件赋值登录人
-				if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-					this.searchData.grqch = this.grInfo.grqch;
-					this.searchData.zjhm = this.grInfo.zjhm;
-					this.searchData.dqdwlb = this.grInfo.dqdwlb;
-				}else{
-					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
-					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
-					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-				}
 				console.log('初始化...')
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
+					//搜索条件赋值登录人
+					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+						this.searchData.grqch = this.grInfo.grqch;
+						this.searchData.zjhm = this.grInfo.zjhm;
+						this.searchData.dqdwlb = this.grInfo.dqdwlb;
+					}else{
+						this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+						this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+						this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+					}
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
 						await this.getListDataFn(true);
@@ -399,7 +399,6 @@ export default {
 }
 .tip-div{
 	padding:0 16px;
-	padding-bottom: 12px;
 	text-align: center;
 	line-height: 20px;
 	span{
