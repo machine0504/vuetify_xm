@@ -153,11 +153,13 @@ export default {
 		this.isLoad = true;
 		//期房楼盘表 现在没有分页 显示全部
 		if(this.$bit.deviceType=='Mobile'){
-			this.pageData.pageSize = Math.ceil(window.innerHeight/300)?Math.ceil(window.innerHeight/300+1):5;
-			this.pageData.pageSize = this.pageData.pageSize>5?this.pageData.pageSize:5;
+			let size1 = Math.ceil(window.innerHeight/300)+2;
+			console.log('pagesize',size1)
+			this.pageData.pageSize = size1>5?size1:5;
 		}else{
-			this.pageData.pageSize = Math.ceil(window.innerHeight/50)?Math.ceil(window.innerHeight/50):20;
-			this.pageData.pageSize = this.pageData.pageSize>20?this.pageData.pageSize:20;
+			let size2 = Math.ceil(window.innerHeight/50)+2;
+			console.log('pagesize',size2)
+			this.pageData.pageSize = size2>20?size2:20;
 		}
 		if(this.$route.query){
 			if(this.$route.query.type=='middleman'){
@@ -205,20 +207,20 @@ export default {
 			if (this.$route.query.ywxh) {
 				await this.$loading.show();
 				this.ywxh = this.$route.query.ywxh;
-				//搜索条件赋值登录人
-				if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-					this.searchData.grqch = this.grInfo.grqch;
-					this.searchData.zjhm = this.grInfo.zjhm;
-					this.searchData.dqdwlb = this.grInfo.dqdwlb;
-				}else{
-					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
-					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
-					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-				}
 				console.log('初始化...')
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
+					//搜索条件赋值登录人
+					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+						this.searchData.grqch = this.grInfo.grqch;
+						this.searchData.zjhm = this.grInfo.zjhm;
+						this.searchData.dqdwlb = this.grInfo.dqdwlb;
+					}else{
+						this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+						this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+						this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+					}
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
 						await this.getListDataFn(true);
@@ -399,7 +401,6 @@ export default {
 }
 .tip-div{
 	padding:0 16px;
-	padding-bottom: 12px;
 	text-align: center;
 	line-height: 20px;
 	span{
