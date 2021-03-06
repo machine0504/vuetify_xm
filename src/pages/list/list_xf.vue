@@ -104,7 +104,7 @@
 					<!-- 多选车位勾选抵押 -->
 					<template v-slot:item.sfcjdyyw="{ item }">
 						<!-- 业务办理 房 -->
-						<template>
+						<template v-if="showSelect">
 							<span style="display: flex;justify-content: center;align-items: center;" v-if="(item.ghyt+'').indexOf('住宅') != -1">{{ sfcjdyywFn('是', item) }}</span>
 							<span style="display: flex;justify-content: center;align-items: center;" v-else>
 								<v-radio-group class="bit-radio nowrap" v-model="item.sfcjdyyw" row>
@@ -112,6 +112,9 @@
 									<v-radio color="#ff5252" label="否" value="否" selected></v-radio>
 								</v-radio-group>
 							</span>
+						</template>
+						<template v-else>
+							<span style="display: flex;justify-content: center;align-items: center;">{{ sfcjdyywFn('是', item) }}</span>
 						</template>
 					</template>
 				
@@ -175,9 +178,13 @@ export default {
 	async mounted() {
 		this.isLoad = true;
 		if(this.$bit.deviceType=='Mobile'){
-			this.pageData.pageSize = Math.ceil(window.innerHeight/300)?Math.ceil(window.innerHeight/300+1):5;
+			let size1 = Math.ceil(window.innerHeight/300)+2;
+			console.log('pagesize',size1)
+			this.pageData.pageSize = size1>5?size1:5;
 		}else{
-			this.pageData.pageSize = Math.ceil(window.innerHeight/50)?Math.ceil(window.innerHeight/50):20;
+			let size2 = Math.ceil(window.innerHeight/50)+2;
+			console.log('pagesize',size2)
+			this.pageData.pageSize = size2>20?size2:20;
 		}
 		if(this.$route.query){
 			if(this.$route.query.type=='middleman'){
@@ -201,9 +208,11 @@ export default {
 				await this.$http.post('/spxf/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
 					this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 					await this.$loading.hide();
-					if(this.listData.length>=this.pageData.pageSize){
+					if(res.length<this.pageData.pageSize){
+						this.listLoad = true;
+					}else{
 						this.listLoad = false;
-					}	
+					}
 				})
 			}
 		},
@@ -286,10 +295,10 @@ export default {
 		async getListDataFn(btnFn){
 			await this.$http.post('/spxf/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-				if(this.listData.length>=this.pageData.pageSize){
-					this.listLoad = false;
-				}else{
+				if(res.length<this.pageData.pageSize){
 					this.listLoad = true;
+				}else{
+					this.listLoad = false;
 				}
 				if(btnFn){
 					this.btnTypeFn();
@@ -599,7 +608,6 @@ export default {
 }
 .tip-div{
 	padding:0 16px;
-	padding-bottom: 12px;
 	text-align: center;
 	line-height: 20px;
 	span{

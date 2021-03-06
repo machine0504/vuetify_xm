@@ -107,7 +107,7 @@
                       <v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="chooseWu()">
                         <span class="spanZi">{{items2.fh}}</span>
                       </v-card>
-                      <v-card :color="syqColor(items2)" class="classCard" v-if="items2.choose && ((items2.syq == 'true'))" justify="center"  align="center" @click="chooseFangHao2(items2,index1,index2)">
+                      <v-card color="#ABF1CA" class="classCard" v-if="items2.choose && ((items2.syq == 'true'))" justify="center"  align="center" @click="chooseFangHao2(items2,index1,index2)">
                         <span class="spanZi">{{items2.fh}}</span>
                         <span v-if="items2.syq != 'true'" class="spanZuoShang"></span>
                         <span v-if="items2.xzq != 'true'" class="spanZuoXia"></span>
@@ -255,30 +255,6 @@ export default {
 
   },
   methods: {
-    syqColor(items2){
-      if(items2.ywxl.indexOf("配套")!=-1){
-        return "#3FED8C";
-      }
-      if(items2.ywxl.indexOf("物管")!=-1){
-        return "#83DD36";
-      }
-      if(items2.ywxl.indexOf("自用")!=-1){
-        return "#AADB55";
-      }
-      if(items2.ywxl.indexOf("已备案")!=-1){
-        return "#D6DB55";
-      }
-      if(items2.ywxl.indexOf("已认购议定")!=-1){
-        return "#FFAE51";
-      }
-      if(items2.ywxl.indexOf("已认购草签")!=-1){
-        return "#FFD05B";
-      }
-      if(items2.ywxl.indexOf("可售")!=-1){
-        return "#FFE7CD";
-      }
-      return "#ABF1CA";
-    },
     chooseWu(){
       this.$message.error("无效房或无权利房。015HZJ");
     },

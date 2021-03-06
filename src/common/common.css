@@ -2,7 +2,9 @@
 /*stylelint-disable*/
 html,body{
 	width: 100%;
-	height: calc(100% - env(safe-area-inset-bottom));
+	height:100%;
+	box-sizing: border-box;
+	-webkit-overflow-scrolling:auto;
 }
 
 /* primary: '#1976d2',secondary: '#424242',accent: '#82b1ff',error: '#ff5252',bitwait:'#4c9ed9' */
