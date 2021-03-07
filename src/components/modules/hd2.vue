@@ -129,16 +129,6 @@
 							</template>
 							<template v-if="isappear">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input
-										:disabled="!canEdit()"
-										required
-										uppercase
-										auto-grow
-										:label="fkmc"
-										v-model="data.yd_ql.syq[0].sfkje"
-										suffix="元"
-										:rules="formRules.moneyRules"
-									></bit-input>
 									<!-- <bit-input
 										:disabled="!canEdit()"
 										required
@@ -147,8 +137,18 @@
 										:label="fkmc"
 										v-model="data.yd_ql.syq[0].sfkje"
 										suffix="元"
-										:rules="[...formRules.moneyRules,...formRules.aGEbn(data.yd_ql.syq[0].cjjg,0.2,'成交价格')]"
+										:rules="formRules.moneyRules"
 									></bit-input> -->
+									<bit-input
+										:disabled="!canEdit()"
+										required
+										uppercase
+										auto-grow
+										:label="fkmc"
+										v-model="data.yd_ql.syq[0].sfkje"
+										suffix="元"
+										:rules="[...formRules.moneyRules,...formRules.aGEbn(data.yd_ql.syq[0].cjjg,0.2,'成交价格')]"
+									></bit-input>
 								</v-col>
 							</template>
 						</v-row>
