@@ -438,6 +438,9 @@ const modulesDataFn = async ( data ) => {
 	returnModulesData.yd_ql.dyq = ( data.yd_ql && data.yd_ql.dyq ) ? data.yd_ql.dyq : [ ];
 	returnModulesData.yd_ql.yyq = ( data.yd_ql && data.yd_ql.yyq ) ? data.yd_ql.yyq : [ ];
 	returnModulesData.yd_ql.xzq = ( data.yd_ql && data.yd_ql.xzq ) ? data.yd_ql.xzq : [ ];
+	if(returnModulesData.jd_ql.syq.length>0){
+		returnModulesData.yd_ql.syq[0].cjjg = returnModulesData.jd_ql.syq[0].cjjg;
+	}
 	return returnModulesData;
 }
 
@@ -1613,7 +1616,7 @@ const canEditYDFn = (data,confirm)=>{
 //====20201211 修改人====
 const canEditFn = (data,confirm,ywdy)=>{
 	let canEditBoolean = false;
-	if(data.hd.hdwzh=='首活动'&&ywdy.hddy.hdwzh=='首活动'){
+	if(data.hd.hdwzh=='首活动'&&ywdy.hddy.hdwzh=='首活动'&&data.hd.wqzt!='已网签'){
 		if(ywdy.hddy.hdczqllb=='所有权'){
 			if(confirm.isYDXgr=='是'&&confirm.yd_xgrsfty!='同意'&&confirm.yd_qlrsfty!='同意'&&confirm.jd_qlrsfty!='同意'){
 				canEditBoolean = true;

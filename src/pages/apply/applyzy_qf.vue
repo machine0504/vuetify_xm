@@ -391,7 +391,7 @@ export default {
 				let url;
 				if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
 					url = '/zxyw/business/house/info';
-				}else if(val.ywxl&&val.ywxl.indexOf('网签')!=-1&&val.ywxl.indexOf('备案')==-1){
+				}else if(val.ywxl&&val.ywxl.indexOf('已认购议定')!=-1){
 					url = '/businesslpb/getblscqyxx';
 				}else{
 					url = '/businesslpb/getHouseDetail';
