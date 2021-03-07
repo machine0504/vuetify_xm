@@ -500,11 +500,11 @@ export default {
     },
     chooseFangHao2(item){//單選
         this.dialogFWXX = false;
-        if(item.syq != "true"){
+        if((item.ywxl.indexOf('可售')!=-1)&&(item.syq != "true")){
           this.$message.error("房屋无权利无法申请。015HZJ");
           return;
         }
-        if(item.xzq != "true"){
+        if((item.ywxl.indexOf('可售')!=-1)&&(item.xzq != "true")){
           this.$message.error("房屋被限制无法申请。015HZJ");
           return;
         }
