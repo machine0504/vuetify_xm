@@ -302,6 +302,7 @@ export default {
       dialogFWXX: false,
       fwqyxxData:{
         syqjd:[],
+        ywxl:"",
         xzqqjd:[]
       },
 			nameExit,
