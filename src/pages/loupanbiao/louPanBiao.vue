@@ -9,34 +9,37 @@
 				</template>
 			</div>
 		</template>
-    <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
-      <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">用益权</div>
-          <v-card style="display:inline-block;background-color: #7BB3F7;width:54px;height:26px;"></v-card>
-      </v-row>
-      <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">抵押权</div>
-          <v-card style="display:inline-block;background-color: #FFE67B;width:54px;height:26px;"></v-card>
-      </v-row>
-      <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">限制权</div>
-          <v-card style="display:inline-block;background-color: #FE9680;width:54px;height:26px;"></v-card>
-      </v-row>
-    </v-row>
-    <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
-      <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">所有权</div>
-          <v-card style="display:inline-block;background-color: #ABF1CA;width:54px;height:26px;"></v-card>
-      </v-row>
-      <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">无权利</div>
-          <v-card style="display:inline-block;background-color: #EAE9E8;border: dashed 1px #ABF1CA;width:54px;height:26px;"></v-card>
-      </v-row>
-      <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;width:50px;"></div>
-          <div style="display:inline-block;width:60px;height:26px;"></div>
-      </v-row>
-    </v-row>
+		<!-- 颜色表 -->
+		<div  class="color-div" ref="colorDiv">
+			<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+			  <v-row align="center" justify="center" cols="4">
+			      <div class="pa-1" style="display:inline-block;padding:0;">用益权</div>
+			      <v-card style="display:inline-block;background-color: #7BB3F7;width:54px;height:26px;"></v-card>
+			  </v-row>
+			  <v-row align="center" justify="center" cols="4">
+			      <div class="pa-1" style="display:inline-block;padding:0;">抵押权</div>
+			      <v-card style="display:inline-block;background-color: #FFE67B;width:54px;height:26px;"></v-card>
+			  </v-row>
+			  <v-row align="center" justify="center" cols="4">
+			      <div class="pa-1" style="display:inline-block;padding:0;">限制权</div>
+			      <v-card style="display:inline-block;background-color: #FE9680;width:54px;height:26px;"></v-card>
+			  </v-row>
+			</v-row>
+			<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+			  <v-row align="center" justify="center" cols="4">
+			      <div class="pa-1" style="display:inline-block;padding:0;">所有权</div>
+			      <v-card style="display:inline-block;background-color: #ABF1CA;width:54px;height:26px;"></v-card>
+			  </v-row>
+			  <v-row align="center" justify="center" cols="4">
+			      <div class="pa-1" style="display:inline-block;padding:0;">无权利</div>
+			      <v-card style="display:inline-block;background-color: #EAE9E8;border: dashed 1px #ABF1CA;width:54px;height:26px;"></v-card>
+			  </v-row>
+			  <v-row align="center" justify="center" cols="4">
+			      <div class="pa-1" style="display:inline-block;padding:0;width:50px;"></div>
+			      <div style="display:inline-block;width:60px;height:26px;"></div>
+			  </v-row>
+			</v-row>
+		</div>
     <v-container style="text-align: center;padding:0px;">
         <v-container ref="topDiv">
           <v-card>
@@ -813,10 +816,7 @@ export default {
 			//动态设置高度
 			let timer = setTimeout(()=>{
 				clearTimeout(timer);
-				console.log(this.$refs.loupanbiaoDiv.offsetHeight)
-				console.log(this.$refs.tipDiv.offsetHeight)
-				console.log(this.$refs.topDiv.offsetHeight)
-				this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight - this.$refs.tipDiv.offsetHeight - this.$refs.topDiv.offsetHeight-12;
+				this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  - this.$refs.colorDiv.offsetHeight - this.$refs.tipDiv.offsetHeight - this.$refs.topDiv.offsetHeight-12;
 			},0)
 			
 		},
