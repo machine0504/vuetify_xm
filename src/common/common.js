@@ -354,7 +354,7 @@ const housesGroupFn = ( data ) => {
 		cMask = [ ];
 	for ( let i = 0; i < data.length; i++ ) {
 		dyMask.push( data[ i ].dy );
-		cMask.push( data[ i ].qsc );
+		cMask.push( String(data[ i ].qsc) );
 	}
 	dyMask = unique( dyMask );
 	cMask = unique( cMask );
@@ -370,7 +370,7 @@ const housesGroupFn = ( data ) => {
 		if ( !zhData.dy[ index_dy ].c[ index_c ] ) {
 			zhData.dy[ index_dy ].c[ index_c ] = {
 				h: [ ],
-				qsc: data[ k ].qsc,
+				qsc: String(data[ k ].qsc),
 				dy: data[ k ].dy
 			}
 		}
