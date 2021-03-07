@@ -9,17 +9,17 @@
 				</template>
 			</div>
 		</template>
-    <!-- <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+    <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
       <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">有租赁</div>
-          <v-card style="display:inline-block;background-color: #4169E1;width:54px;height:26px;"></v-card>
+          <div class="pa-1" style="display:inline-block;padding:0;">用益权</div>
+          <v-card style="display:inline-block;background-color: #7BB3F7;width:54px;height:26px;"></v-card>
       </v-row>
       <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">有抵押</div>
+          <div class="pa-1" style="display:inline-block;padding:0;">抵押权</div>
           <v-card style="display:inline-block;background-color: #FFE67B;width:54px;height:26px;"></v-card>
       </v-row>
       <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">有限制</div>
+          <div class="pa-1" style="display:inline-block;padding:0;">限制权</div>
           <v-card style="display:inline-block;background-color: #FE9680;width:54px;height:26px;"></v-card>
       </v-row>
     </v-row>
@@ -30,13 +30,13 @@
       </v-row>
       <v-row align="center" justify="center" cols="4">
           <div class="pa-1" style="display:inline-block;padding:0;">无权利</div>
-          <v-card style="display:inline-block;border: dashed 1px #ABF1CA;width:54px;height:26px;"></v-card>
+          <v-card style="display:inline-block;background-color: #EAE9E8;border: dashed 1px #ABF1CA;width:54px;height:26px;"></v-card>
       </v-row>
       <v-row align="center" justify="center" cols="4">
           <div class="pa-1" style="display:inline-block;padding:0;width:50px;"></div>
           <div style="display:inline-block;width:60px;height:26px;"></div>
       </v-row>
-    </v-row> -->
+    </v-row>
     <v-container style="text-align: center;padding:0px;">
         <v-container ref="topDiv">
           <v-card>
@@ -1034,7 +1034,7 @@ export default {
 .page-loupanbiao{
 	width: 100%;
 	height: 100%;
-	overflow: hidden;
+	overflow-x: hidden;
 }
 .tip-div{
 	padding:0 16px;
