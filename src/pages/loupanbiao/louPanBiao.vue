@@ -142,7 +142,7 @@
                       {{itemsFWXX.ywxl}}
                       </v-col>
                   </v-row>
-                  <v-row v-if="(fwqyxxData.syqjd.length > 0) && (fwqyxxData.ywxl.indexOf('已备案')!=-1 || fwqyxxData.ywxl.indexOf('已网签')!=-1)" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-row v-if="(fwqyxxData.syqjd.length > 0) && (fwqyxxData.ywxl.indexOf('已备案')!=-1 || fwqyxxData.ywxl.indexOf('已认购议定')!=-1)" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                       <v-col cols="5" class="text-left">
                       合同备案编码：
                       </v-col>
@@ -266,7 +266,7 @@
               </v-card-text>
               <v-divider></v-divider>
               <v-card-actions>
-                <v-btn v-if="(itemsFWXX.syq=='true')&&(itemsFWXX.xzq=='true')" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
+                <v-btn v-if="(fwqyxxData.ywxl.indexOf('已认购议定')!=-1)&&(fwqyxxData.ywxl.indexOf('可售')!=-1)" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
                 <v-btn color="blue darken-1" text @click="dialogFWXX = false">取消</v-btn>
               </v-card-actions>
             </v-card>
