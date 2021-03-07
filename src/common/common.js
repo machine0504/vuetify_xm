@@ -1616,7 +1616,7 @@ const canEditYDFn = (data,confirm)=>{
 //====20201211 修改人====
 const canEditFn = (data,confirm,ywdy)=>{
 	let canEditBoolean = false;
-	if(data.hd.hdwzh=='首活动'&&ywdy.hddy.hdwzh=='首活动'){
+	if(data.hd.hdwzh=='首活动'&&ywdy.hddy.hdwzh=='首活动'&&data.hd.wqzt!='已网签'){
 		if(ywdy.hddy.hdczqllb=='所有权'){
 			if(confirm.isYDXgr=='是'&&confirm.yd_xgrsfty!='同意'&&confirm.yd_qlrsfty!='同意'&&confirm.jd_qlrsfty!='同意'){
 				canEditBoolean = true;
