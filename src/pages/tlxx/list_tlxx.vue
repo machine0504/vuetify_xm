@@ -812,7 +812,7 @@ export default {
 					}
 				}
 				if (item.infoComplete && item.infoComplete == true) {
-					await this.$http.post('/v2/business/validateCanDone', this.listData[0]).then(async res => {
+					await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
 						if ((this.ywdy.hddy.llywmc.indexOf('期房') != -1 || this.ywdy.hddy.llywmc.indexOf('现房') != -1) && this.keyword.type == 'hascontract') {
 							item.ywxh=this.ywxh
 							this.$bit.router.push(path, {
@@ -900,7 +900,7 @@ export default {
 					let yzData = {};
 					yzData.ywxh = this.ywxh;
 					yzData.fwxx = [...this.selected];
-					await this.$http.post('/v2/business/validateCanDone', this.listData[0]).then(async res => {
+					await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
 						this.$bit.router.push('/applyzy_self_multiple', { ywxh: this.ywxh, ...this.searchedKeyword, houseArr: this.selected }, true);
 					});
 				} else {
