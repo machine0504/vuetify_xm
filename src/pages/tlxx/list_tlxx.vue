@@ -660,7 +660,6 @@ export default {
 						if (res.length > 0) {
 							this.searchedKeyword = JSON.parse(JSON.stringify(this.keyword));
 							this.listData = res;
-							this.listData[0].ywxh=this.ywxh
 							this.listTypeFn(false);
 							this.isLoad = false;
 							await this.$loading.hide();
@@ -815,6 +814,7 @@ export default {
 				if (item.infoComplete && item.infoComplete == true) {
 					await this.$http.post('/v2/business/validateCanDone', this.listData[0]).then(async res => {
 						if ((this.ywdy.hddy.llywmc.indexOf('期房') != -1 || this.ywdy.hddy.llywmc.indexOf('现房') != -1) && this.keyword.type == 'hascontract') {
+							item.ywxh=this.ywxh
 							this.$bit.router.push(path, {
 								// ...this.searchedKeyword,
 								// ywxh: this.ywxh,
@@ -822,9 +822,10 @@ export default {
 								// jyywzmzsh: this.jyywzmzsh,
 								// hxh: item.hxh ? item.hxh : '',
 								// fbm: item.fbm ? item.fbm : ''
-								item:JSON.stringify(this.listData[0])
+								item:JSON.stringify(item)
 							});
 						} else {
+							item.ywxh=this.ywxh
 							this.$bit.router.push(path, {
 								// ...this.searchedKeyword,
 								// ywxh: this.ywxh,
@@ -832,7 +833,7 @@ export default {
 								// jyywzmzsh: this.jyywzmzsh,
 								// hxh: item.hxh ? item.hxh : '',
 								// fbm: item.fbm ? item.fbm : ''
-								item:JSON.stringify(this.listData[0])
+								item:JSON.stringify(item)
 							});
 						}
 					});
