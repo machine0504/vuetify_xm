@@ -270,6 +270,7 @@
               <v-divider></v-divider>
               <v-card-actions>
                 <v-btn v-if="(fwqyxxData.ywxl.indexOf('已认购议定')!=-1)||(fwqyxxData.ywxl.indexOf('可售')!=-1)" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
+                <v-btn color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
                 <v-btn color="blue darken-1" text @click="dialogFWXX = false">取消</v-btn>
               </v-card-actions>
             </v-card>
@@ -530,9 +531,7 @@ export default {
 					//url = "/applyzy_self";
 					if(this.hddyData.llywmc.indexOf('期房')!=-1){
 						url = "/applyzy_qf";
-					}else{
-						url = "/applyzy_self";//转移 自行成交
-					} 
+					}
         }
         if(this.hddyData.hdbgdnr.indexOf("更名") != -1){
             url = "/applygrm";//更名
@@ -541,7 +540,9 @@ export default {
             url = "/applygw";//更物
         }
         if(this.hddyData.hdbgdnr.indexOf("更内容") != -1){
-            url = "/applygnr";//更内容
+					if(this.hddyData.llywmc.indexOf('期房')!=-1){
+						url = "/applyzy_qf";
+					}
         }
 				url = this.toRouter||url;
         let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
