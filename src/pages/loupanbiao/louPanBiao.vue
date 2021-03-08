@@ -9,34 +9,37 @@
 				</template>
 			</div>
 		</template>
-    <!-- <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
-      <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">有租赁</div>
-          <v-card style="display:inline-block;background-color: #4169E1;width:54px;height:26px;"></v-card>
-      </v-row>
-      <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">有抵押</div>
-          <v-card style="display:inline-block;background-color: #FFE67B;width:54px;height:26px;"></v-card>
-      </v-row>
-      <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">有限制</div>
-          <v-card style="display:inline-block;background-color: #FE9680;width:54px;height:26px;"></v-card>
-      </v-row>
-    </v-row>
-    <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
-      <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">所有权</div>
-          <v-card style="display:inline-block;background-color: #ABF1CA;width:54px;height:26px;"></v-card>
-      </v-row>
-      <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">无权利</div>
-          <v-card style="display:inline-block;border: dashed 1px #ABF1CA;width:54px;height:26px;"></v-card>
-      </v-row>
-      <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;width:50px;"></div>
-          <div style="display:inline-block;width:60px;height:26px;"></div>
-      </v-row>
-    </v-row> -->
+		<!-- 颜色表 -->
+		<div  class="color-div" ref="colorDiv">
+			<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+			  <v-row align="center" justify="center" cols="4">
+			      <div class="pa-1" style="display:inline-block;padding:0;">用益权</div>
+			      <v-card style="display:inline-block;background-color: #7BB3F7;width:54px;height:26px;"></v-card>
+			  </v-row>
+			  <v-row align="center" justify="center" cols="4">
+			      <div class="pa-1" style="display:inline-block;padding:0;">抵押权</div>
+			      <v-card style="display:inline-block;background-color: #FFE67B;width:54px;height:26px;"></v-card>
+			  </v-row>
+			  <v-row align="center" justify="center" cols="4">
+			      <div class="pa-1" style="display:inline-block;padding:0;">限制权</div>
+			      <v-card style="display:inline-block;background-color: #FE9680;width:54px;height:26px;"></v-card>
+			  </v-row>
+			</v-row>
+			<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+			  <v-row align="center" justify="center" cols="4">
+			      <div class="pa-1" style="display:inline-block;padding:0;">所有权</div>
+			      <v-card style="display:inline-block;background-color: #ABF1CA;width:54px;height:26px;"></v-card>
+			  </v-row>
+			  <v-row align="center" justify="center" cols="4">
+			      <div class="pa-1" style="display:inline-block;padding:0;">无权利</div>
+			      <v-card style="display:inline-block;background-color: #EAE9E8;border: dashed 1px #ABF1CA;width:54px;height:26px;"></v-card>
+			  </v-row>
+			  <v-row align="center" justify="center" cols="4">
+			      <div class="pa-1" style="display:inline-block;padding:0;width:50px;"></div>
+			      <div style="display:inline-block;width:60px;height:26px;"></div>
+			  </v-row>
+			</v-row>
+		</div>
     <v-container style="text-align: center;padding:0px;">
         <v-container ref="topDiv">
           <v-card>
@@ -142,7 +145,7 @@
                       {{itemsFWXX.ywxl}}
                       </v-col>
                   </v-row>
-                  <v-row v-if="(fwqyxxData.syqjd.length > 0) && (fwqyxxData.ywxl.indexOf('已备案')!=-1 || fwqyxxData.ywxl.indexOf('已网签')!=-1)" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-row v-if="(fwqyxxData.syqjd.length > 0) && (fwqyxxData.ywxl.indexOf('已备案')!=-1 || fwqyxxData.ywxl.indexOf('已认购议定')!=-1)" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                       <v-col cols="5" class="text-left">
                       合同备案编码：
                       </v-col>
@@ -266,7 +269,7 @@
               </v-card-text>
               <v-divider></v-divider>
               <v-card-actions>
-                <v-btn v-if="(itemsFWXX.syq=='true')&&(itemsFWXX.xzq=='true')" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
+                <v-btn v-if="(fwqyxxData.ywxl.indexOf('已认购议定')!=-1)||(fwqyxxData.ywxl.indexOf('可售')!=-1)" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
                 <v-btn color="blue darken-1" text @click="dialogFWXX = false">取消</v-btn>
               </v-card-actions>
             </v-card>
@@ -302,6 +305,7 @@ export default {
       dialogFWXX: false,
       fwqyxxData:{
         syqjd:[],
+        ywxl:"",
         xzqqjd:[]
       },
 			nameExit,
@@ -499,11 +503,11 @@ export default {
     },
     chooseFangHao2(item){//單選
         this.dialogFWXX = false;
-        if(item.syq != "true"){
+        if((item.ywxl.indexOf('可售')!=-1)&&(item.syq != "true")){
           this.$message.error("房屋无权利无法申请。015HZJ");
           return;
         }
-        if(item.xzq != "true"){
+        if((item.ywxl.indexOf('可售')!=-1)&&(item.xzq != "true")){
           this.$message.error("房屋被限制无法申请。015HZJ");
           return;
         }
@@ -812,10 +816,7 @@ export default {
 			//动态设置高度
 			let timer = setTimeout(()=>{
 				clearTimeout(timer);
-				console.log(this.$refs.loupanbiaoDiv.offsetHeight)
-				console.log(this.$refs.tipDiv.offsetHeight)
-				console.log(this.$refs.topDiv.offsetHeight)
-				this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight - this.$refs.tipDiv.offsetHeight - this.$refs.topDiv.offsetHeight-12;
+				this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  - this.$refs.colorDiv.offsetHeight - this.$refs.tipDiv.offsetHeight - this.$refs.topDiv.offsetHeight-12;
 			},0)
 			
 		},
@@ -1034,7 +1035,7 @@ export default {
 .page-loupanbiao{
 	width: 100%;
 	height: 100%;
-	overflow: hidden;
+	overflow-x: hidden;
 }
 .tip-div{
 	padding:0 16px;
