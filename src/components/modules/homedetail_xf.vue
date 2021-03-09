@@ -354,13 +354,27 @@ export default {
         return {};
       },
     },
+    hddy:{
+      type: Object,
+      default: () => {
+        return {};
+      },
+    },
   },
   components: {
     wcndata,podata
   },
   async created() {
     this.deviceType = this.$bit.deviceType;
-    this.isadd = this.addmember;
+    if(JSON.stringify(this.hddy)!='{}'){
+      if(this.hddy.llywmc.indexOf('期房')!=-1&&this.hddy.sjywmc.indexOf('注销')!=-1){
+        this.isadd=false
+      }else{
+        this.isadd=this.addmember
+      }
+    }else{
+      this.isadd=this.addmember
+    }
     await this.$http
       .post("/family/getSpouseAndChildren", {
         zjhm: this.grInfo.zjhm,

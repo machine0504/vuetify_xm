@@ -1,10 +1,10 @@
 <!-- 上传资料 -->
 <template>
   <div>
-    <div v-if="!uploadState || !uploadAble">
+    <div v-if="!uploadState || !uploadEdit">
       <div class="bit-title" v-if="!notitle">
         <bit-title title="附件资料">
-          <template slot="btn" v-if="uploadAble">
+          <template slot="btn" v-if="uploadEdit">
             <v-btn
               class="add-btn"
               depressed
@@ -16,7 +16,7 @@
               <span style="font-size: 16px">获取电子证照</span>
             </v-btn>
           </template>
-          <template slot="btn" v-if="uploadAble">
+          <template slot="btn" v-if="uploadEdit">
             <v-btn
               class="add-btn"
               depressed
@@ -67,14 +67,14 @@
               versionType.indexOf('盐城') !== -1 &&
               zjSet(up.wjmc) &&
               grInfo.dqdwlb.indexOf('资规') === -1 &&
-              uploadAble
+              uploadEdit
             "
             ><span style="font-size: 16px;">获取电子证照</span>
             </v-btn
           >
         </div>
         <up-load
-          :uploadAble="uploadAble"
+          :uploadAble="uploadEdit"
           :ywbh="ywbh"
           :wjxh="up.wjxh"
           :wjmc="up.wjmc"
@@ -92,7 +92,7 @@
     </div>
     <zjupload
       :ywbh="ywbh"
-      v-if="uploadState && uploadAble"
+      v-if="uploadState && uploadEdit"
       @ZJdetail="editZj"
     ></zjupload>
   </div>
@@ -115,6 +115,8 @@ export default {
       captureDeviceTlShow: false,
       versionType: window.baseConfig.versionType,
       uploadState: false,
+      //能否上传证件
+      uploadEdit:true
     };
   },
   props: {
@@ -142,6 +144,12 @@ export default {
         return {};
       },
     },
+    hddy:{
+      type: Object,
+      default: () => {
+        return {};
+      },
+    },
     data: {
       type: Object,
       default: () => {
@@ -163,6 +171,15 @@ export default {
       this.uploadState = true;
     } else {
       this.uploadState = false;
+    }
+    if(JSON.stringify(this.hddy)!='{}'){
+      if(this.hddy.llywmc.indexOf('期房')!=-1&&this.hddy.sjywmc.indexOf('注销')!=-1){
+        this.uploadEdit=false
+      }else{
+        this.uploadEdit=this.uploadAble
+      }
+    }else{
+      this.uploadEdit=this.uploadAble
     }
   },
   watch: {
