@@ -390,7 +390,15 @@ export default {
 				if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
 					url = '/businesslpb/getHouseDetail';
 				}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
-					url = '/businesslpb/getHouseDetail';
+					if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+						url = '/businesswqba/getwqba';
+					}else if(val.ywxl&&val.ywxl.indexOf('已认购议定')!=-1){
+						url = '/businesslpb/getblscqyxx';
+					}else if(this.ywdy.hddy.llywmc.indexOf('更内容')!=-1){
+						url = '/businesswqba/getwqba';
+					}else{
+						url = '/businesslpb/getHouseDetail';
+					}
 				}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
 					url = '/spxf/business/house/info';
 				}
@@ -408,6 +416,12 @@ export default {
 						console.log(111231323,indexModulesData)
 						await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
 							indexModulesData = resModulesData;
+							//限制 添加当前为将登
+							if(this.ywdy.hddy.hdczqllb=='限制权'){
+								indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
+								indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
+								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'jd');
+							}
 							//获取房屋信息之后先保存一次,即先生成业务编号
 							console.log('初次保存的数据:',indexModulesData)
 							if (index == 0) {
@@ -566,15 +580,13 @@ export default {
 		},
 		//按钮判断
 		btnTypeFn(){
-			//资规工作人员发起 无分享 
-			//存量房主发起 存量房主->买方确认->存量房主提交
+			//工作人员发起 无分享 
 			this.btnType = {};
 			
 			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案')?true:false;
 			console.log('同意状态:',this.confirmData)
 			
-			// 存量房
-			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+			if(true){
 				if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					if(isCA){
 						//目前串案 就只有买卖抵 买方分享二维码给银行

@@ -757,7 +757,7 @@ const modulesConfig = [{
 			},
 			{
 				"module": "jd_ql",
-				"showName": "限制权",
+				"showName": "将登限制权",
 				"qllb": "限制权"
 			},
 			{
@@ -772,11 +772,11 @@ const modulesConfig = [{
 			},
 			{
 				"module": "yd_ql",
-				"showName": "限制权",
+				"showName": "已登限制权",
 				"qllb": "限制权"
 			}
 		],
-		"needShare": "是"
+		"needShare": "否"
 	},
 	{
 		"ywxh": "15926",

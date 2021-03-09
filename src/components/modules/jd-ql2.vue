@@ -726,6 +726,8 @@ export default {
 		canEdit(ql){
 			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 				return false;
+			}if(this.data.hd.wqzt=='已备案'){
+				return false;
 			}else{
 				if(this.isMiddleman=='是'){
 					if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'){
