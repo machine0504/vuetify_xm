@@ -98,7 +98,7 @@
 						<span class="bit-hidden">{{initTabFn(`tab_jtcy_0`)}}</span>
 					</v-tab>
 					<v-tab-item :value="`tab_jtcy_0`">
-						<homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`" :data="modulesData"></homedataxf>
+						<homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`" :data="modulesData" :hddy="ywdy.hddy"></homedataxf>
 					</v-tab-item>
 				</template>
 			</template>
@@ -207,7 +207,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjlb_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjlb_0`">
-							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" :confirm="confirmData"></up-load>
+							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" :confirm="confirmData" :hddy="ywdy.hddy"></up-load>
 						</v-tab-item>
 					</template>
 				</template>
