@@ -928,20 +928,40 @@ let translateBaseData = (data) => {
         oldqfhtzd_yc_httk1_2=oldqfhtzdResult['httk1-2'] || []
         oldqfhtzd_yc_httk1_2 = oldqfhtzd_yc_httk1_2[0] || {}
 
-        oldqfhtzd_yc_httk1_3=oldqfhtzdResult['httk1-3'] || []
-        oldqfhtzd_yc_httk1_3 = oldqfhtzd_yc_httk1_3[0] || {}
+        oldqfhtzd_yc_httk1_3 = {}
+        let oldqfhtzd_yc_httk1_3_sourceData =oldqfhtzdResult['httk1-3'] || []
+        if(oldqfhtzd_yc_httk1_3_sourceData&&oldqfhtzd_yc_httk1_3_sourceData.length>0){
+            for (let key in oldqfhtzd_yc_httk1_3_sourceData[0]) {
+                oldqfhtzd_yc_httk1_3[key] = joinArrayObjProp(oldqfhtzd_yc_httk1_3_sourceData, key)
+            }
+        }
 
         oldqfhtzd_yc_httk2_1=oldqfhtzdResult['httk2-1'] || []
         oldqfhtzd_yc_httk2_1 = oldqfhtzd_yc_httk2_1[0] || {}
 
-        oldqfhtzd_yc_httk2_2=oldqfhtzdResult['httk2-2'] || []
-        oldqfhtzd_yc_httk2_2 = oldqfhtzd_yc_httk2_2[0] || {}
+        oldqfhtzd_yc_httk2_2 = {}
+        let oldqfhtzd_yc_httk2_2_sourceData =oldqfhtzdResult['httk2-2'] || []
+        if(oldqfhtzd_yc_httk2_2_sourceData&&oldqfhtzd_yc_httk2_2_sourceData.length>0){
+            for (let key in oldqfhtzd_yc_httk2_2_sourceData[0]) {
+                oldqfhtzd_yc_httk2_2[key] = joinArrayObjProp(oldqfhtzd_yc_httk2_2_sourceData, key)
+            }
+        }
 
-         oldqfhtzd_yc_httk3_0=oldqfhtzdResult['httk3-0'] || []
-        oldqfhtzd_yc_httk3_0 = oldqfhtzd_yc_httk3_0[0] || {}
+        oldqfhtzd_yc_httk3_0 = {}
+        let oldqfhtzd_yc_httk3_0_sourceData =oldqfhtzdResult['httk3-0'] || []
+        if(oldqfhtzd_yc_httk3_0_sourceData&&oldqfhtzd_yc_httk3_0_sourceData.length>0){
+            for (let key in oldqfhtzd_yc_httk3_0_sourceData[0]) {
+                oldqfhtzd_yc_httk3_0[key] = joinArrayObjProp(oldqfhtzd_yc_httk3_0_sourceData, key)
+            }
+        }
 
-        oldqfhtzd_yc_httk3_3=oldqfhtzdResult['httk3-3'] || []
-        oldqfhtzd_yc_httk3_3 = oldqfhtzd_yc_httk3_3[0] || {}
+        oldqfhtzd_yc_httk3_3 = {}
+        let oldqfhtzd_yc_httk3_3_sourceData =oldqfhtzdResult['httk3-3'] || []
+        if(oldqfhtzd_yc_httk3_3_sourceData&&oldqfhtzd_yc_httk3_3_sourceData.length>0){
+            for (let key in oldqfhtzd_yc_httk3_3_sourceData[0]) {
+                oldqfhtzd_yc_httk3_3[key] = joinArrayObjProp(oldqfhtzd_yc_httk3_3_sourceData, key)
+            }
+        }
 
         oldqfhtzd_yc_httk3_4=oldqfhtzdResult['httk3-4'] || []
         oldqfhtzd_yc_httk3_4 = oldqfhtzd_yc_httk3_4[0] || {}
@@ -974,7 +994,7 @@ let translateBaseData = (data) => {
         oldqfhtzd_yc_httk_fj = oldqfhtzd_yc_httk_fj[0] || {}
 
         if (oldqfhtzd_yc_httk_fj.FUJIAN4STR != null) {
-            console.log('oldqfhtzd_yc_httk_fj.FUJIAN4STR',oldqfhtzd_yc_httk_fj.FUJIAN4STR)
+            //console.log('oldqfhtzd_yc_httk_fj.FUJIAN4STR',oldqfhtzd_yc_httk_fj.FUJIAN4STR)
             oldqfhtzd_yc_httk_fj.FUJIAN4STR = oldqfhtzd_yc_httk_fj.FUJIAN4STR.replace(/\n/g, '<br>')
             oldqfhtzd_yc_httk_fj.FUJIAN4STR = oldqfhtzd_yc_httk_fj.FUJIAN4STR.replace(/ /g, '　')
         }

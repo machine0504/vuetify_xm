@@ -256,12 +256,12 @@ export default {
 		},
 		canEdit(){
 			if(this.isMiddleman=='是'){
-				if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'){
+				if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'||this.data.hd.wqzt!='已网签'){
 					return false;
 				}else{
 					return true;
 				}
-			}else if(this.isStaff=='是'){
+			}else if(this.isStaff=='是'||this.data.hd.wqzt!='已网签'){
 				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 					return true;
 				}else{
