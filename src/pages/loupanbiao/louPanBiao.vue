@@ -269,8 +269,7 @@
               </v-card-text>
               <v-divider></v-divider>
               <v-card-actions>
-                <v-btn v-if="(fwqyxxData.ywxl.indexOf('已认购议定')!=-1)||(fwqyxxData.ywxl.indexOf('可售')!=-1)" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
-                <v-btn color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
+                <v-btn v-if="btApply()" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
                 <v-btn color="blue darken-1" text @click="dialogFWXX = false">取消</v-btn>
               </v-card-actions>
             </v-card>
@@ -301,7 +300,11 @@ export default {
   components: {btn},
   data() {
     return {
-      itemsFWXX:{},
+      itemsFWXX:{
+        ywxl:"",
+        syq:null,
+        xzq:null,
+      },
       dialogm1: '',
       dialogFWXX: false,
       fwqyxxData:{
@@ -416,6 +419,34 @@ export default {
 
   },
   methods: {
+    btApply(){
+        if(this.hddyData.sjywmc.indexOf('更内容')!=-1){
+          if((this.fwqyxxData.ywxl.indexOf('已备案')!=-1)){
+            return true;
+          }else{
+            return false;
+          }
+        }
+        if((this.hddyData.sjywmc.indexOf('期房买卖')!=-1)&&(this.hddyData.sjywmc.indexOf('注销')!=-1)){
+          if(this.fwqyxxData.ywxl.indexOf('已备案')!=-1){
+            return true;
+          }else{
+            return false;
+          }
+        }
+        if((this.itemsFWXX.ywxl.indexOf('可售')!=-1)&&(this.itemsFWXX.syq != "true")){
+          this.$message.error("房屋无权利无法申请。015HZJ");
+          return false;
+        }
+        if((this.itemsFWXX.ywxl.indexOf('可售')!=-1)&&(this.itemsFWXX.xzq != "true")){
+          this.$message.error("房屋被限制无法申请。015HZJ");
+          return false;
+        }
+        if((this.fwqyxxData.ywxl.indexOf('已认购议定')!=-1)||(this.fwqyxxData.ywxl.indexOf('可售')!=-1)){
+          return true;
+        }
+        return false;
+    },
     clickHt(htbabm,fwqyxxData){
         let htbh = htbabm;
         let htzt = "";
@@ -504,14 +535,6 @@ export default {
     },
     chooseFangHao2(item){//單選
         this.dialogFWXX = false;
-        if((item.ywxl.indexOf('可售')!=-1)&&(item.syq != "true")){
-          this.$message.error("房屋无权利无法申请。015HZJ");
-          return;
-        }
-        if((item.ywxl.indexOf('可售')!=-1)&&(item.xzq != "true")){
-          this.$message.error("房屋被限制无法申请。015HZJ");
-          return;
-        }
         if(this.hddyData.sjywmc.indexOf('抵(买卖)')!=-1){
         	item.sfcjdyyw = '是';
         }
@@ -531,7 +554,9 @@ export default {
 					//url = "/applyzy_self";
 					if(this.hddyData.llywmc.indexOf('期房')!=-1){
 						url = "/applyzy_qf";
-					}
+					}else{
+						url = "/applyzy_self";//转移 自行成交
+					} 
         }
         if(this.hddyData.hdbgdnr.indexOf("更名") != -1){
             url = "/applygrm";//更名
@@ -540,9 +565,7 @@ export default {
             url = "/applygw";//更物
         }
         if(this.hddyData.hdbgdnr.indexOf("更内容") != -1){
-					if(this.hddyData.llywmc.indexOf('期房')!=-1){
-						url = "/applyzy_qf";
-					}
+            url = "/applygnr";//更内容
         }
 				url = this.toRouter||url;
         let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
