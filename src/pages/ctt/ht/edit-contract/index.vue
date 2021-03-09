@@ -917,28 +917,48 @@ export default {
                                 inputDom.innerHTML = `<img class="fj-img print-display-none" src=""/>`
                             }
                         } else {
-                            if (isFindValue) {
-                                inputDomCfg.value = targetValue
-                                this.setInputDomInnerText(inputDom, targetValue)
-                            } else {
-                                if(this.htlx.indexOf("HTMB-MMHT-XF")!=-1||this.htlx.indexOf("HTMB-MMHT-QF")!=-1){
-                                    var ikey=inputDomCfg.valueKey.key
-                                    if(ikey.indexOf("xsxx#")!=-1||ikey.indexOf("ydw#")!=-1||ikey.indexOf("#qlxz")!=-1){
-                                        var iclassVal = inputDom.getAttribute("class");
-                                        iclassVal = iclassVal.replace("color-blue","color-red");
-                                        inputDom.setAttribute("class",iclassVal );
-                                        //console.info('inputDomCfg',inputDomCfg)
-                                        inputDomCfg.inputType=INPUT_TYPE_FREE_INPUT_WITH_HISTORY
-                                        inputDomCfg.value=''
-                                        this.inputCfgInfo[inputId] = inputDomCfg
-                                        inputCfgInfoList[inputId]=inputDomCfg
-                                        if(!onlyYwInfo&&this.isEditable){
-                                            htisEditableList[inputId]=true
+                            if(this.llywmc&&this.llywmc.indexOf("更内容")!=-1&&this.htlx.indexOf("HTMB-MMHT-QFQF")!=-1){
+                                var ikey1=inputDomCfg.valueKey.key
+                                if(ikey1.indexOf("httk")!=-1){
+                                    //var iclassVal = inputDom.getAttribute("class");
+                                    //iclassVal = iclassVal.replace("color-blue","color-red");
+                                    //inputDom.setAttribute("class",iclassVal );
+                                    //console.info('inputDomCfg',inputDomCfg)
+                                    if (isFindValue) {
+                                        inputDomCfg.value = targetValue
+                                        this.setInputDomInnerText(inputDom, targetValue)
+                                    }
+                                    inputDomCfg.inputType=INPUT_TYPE_FREE_INPUT_WITH_HISTORY
+                                    this.inputCfgInfo[inputId] = inputDomCfg
+                                    inputCfgInfoList[inputId]=inputDomCfg
+                                    if(!onlyYwInfo&&this.isEditable){
+                                        htisEditableList[inputId]=true
+                                    }
+                                }
+                            }else{
+                                if (isFindValue) {
+                                    inputDomCfg.value = targetValue
+                                    this.setInputDomInnerText(inputDom, targetValue)
+                                } else {
+                                    if(this.htlx.indexOf("HTMB-MMHT-XF")!=-1||this.htlx.indexOf("HTMB-MMHT-QF")!=-1){
+                                        var ikey=inputDomCfg.valueKey.key
+                                        if(ikey.indexOf("xsxx#")!=-1||ikey.indexOf("ydw#")!=-1||ikey.indexOf("#qlxz")!=-1){
+                                            var iclassVal = inputDom.getAttribute("class");
+                                            iclassVal = iclassVal.replace("color-blue","color-red");
+                                            inputDom.setAttribute("class",iclassVal );
+                                            //console.info('inputDomCfg',inputDomCfg)
+                                            inputDomCfg.inputType=INPUT_TYPE_FREE_INPUT_WITH_HISTORY
+                                            inputDomCfg.value=''
+                                            this.inputCfgInfo[inputId] = inputDomCfg
+                                            inputCfgInfoList[inputId]=inputDomCfg
+                                            if(!onlyYwInfo&&this.isEditable){
+                                                htisEditableList[inputId]=true
+                                            }
                                         }
                                     }
-                                 }
-                                inputDomCfg.value = inputDomCfg.value || ''
-                                this.setInputDomInnerText(inputDom)
+                                    inputDomCfg.value = inputDomCfg.value || ''
+                                    this.setInputDomInnerText(inputDom)
+                                }
                             }
                         }
                     } else if (inputDomCfg.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
@@ -1086,7 +1106,7 @@ export default {
 
             this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace(/【自由输入】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;').replace(/【读取历史数据】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;')
 
-            if(this.llywmc.indexOf("期房")==-1){
+            if(this.llywmc&&this.llywmc.indexOf("期房")==-1){
                 this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace('预售许可证号/','')
             }
 
@@ -1347,6 +1367,30 @@ export default {
                 applyInfo = ywInfoTranslate(this.ywInfo.wdlb, applyInfo)
                 console.log(applyInfo)
                 this.ywInfo = {...this.ywInfo, ...applyInfo}
+
+                this.llywmc=this.ywInfo['hd']['llywmc']
+
+                if(this.llywmc&&this.llywmc.indexOf("更内容")!=-1&&this.htlx.indexOf("HTMB-MMHT-QFQF")!=-1){
+                    delete this.ywInfo['httk']
+                    delete this.ywInfo['httk1_1']
+                    delete this.ywInfo['httk1_2']
+                    delete this.ywInfo['httk1_3']
+                    delete this.ywInfo['httk2_1']
+                    delete this.ywInfo['httk2_2']
+                    delete this.ywInfo['httk3_0']
+                    delete this.ywInfo['httk3_3']
+                    delete this.ywInfo['httk3_4']
+                    delete this.ywInfo['httk3_5']
+                    delete this.ywInfo['httk4_y']
+                    delete this.ywInfo['httk4_g']
+                    delete this.ywInfo['httk5_3']
+                    delete this.ywInfo['httk6_1']
+                    delete this.ywInfo['httk8_3']
+                    delete this.ywInfo['httk10_y']
+                    delete this.ywInfo['httk2_6']
+                    delete this.ywInfo['httk_fj']
+                }
+
 
                 //保存后依然带入申请数据
                 await this.initHtContentInputText(ywInfo.htnr, this.ywInfo, true)

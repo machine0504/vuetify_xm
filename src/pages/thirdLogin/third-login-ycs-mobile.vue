@@ -120,7 +120,7 @@ export default {
 				await this.$store.commit('isLogin', true);
 				//存到vuex
 				await this.$store.commit('userInfo/set', this.userInfo.data);
-				let replaceUrl = '/user/myinfo' + this.$bit.transformObjToUrl(queObj);
+				let replaceUrl = '/user/myunit' + this.$bit.transformObjToUrl(queObj);
 				//是否为单点登录标志
 				sessionStorage.setItem('thirdLogin',1)
 				await this.$bit.router.replace(replaceUrl);
