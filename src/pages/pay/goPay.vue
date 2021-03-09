@@ -64,6 +64,10 @@
             <v-col cols="6" align="end">{{zje}}元</v-col>
         </v-row>
         <v-row cols="12">
+            <v-col style="color:#F0AD4E;font-size: 14px;" align="left">{{allList.zjjgxx}}</v-col>
+        </v-row>
+
+        <v-row cols="12">
             <v-spacer></v-spacer>
             <v-col cols="6" align="end" style="color: #F0AD4E;font-size: 14px;margin-top:-20px;">{{zjeCN}}</v-col>
         </v-row>
