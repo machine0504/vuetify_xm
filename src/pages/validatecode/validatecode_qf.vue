@@ -837,14 +837,19 @@ export default {
 		autofillFn(modulesData,hddy){
 			let returnData = modulesData;
 			if (this.autofill && this.autofill.indexOf('_') != -1){
-				console.log('添加将登')
 				let fillGR = this.autofill.split('_')[0];
 				let fillQL = this.autofill.split('_')[1];
 				if(fillGR == 'jd'){
-					if(this.$bit.isJDFn(returnData,this.ywdy.hddy)=='否'){
-						returnData = this.$bit.addJDGRFn(returnData,this.ywdy.hddy);
-						returnData = this.$bit.addJDQLFn(returnData,this.ywdy.hddy,this.grInfo);
-					}
+					//注销业务不能添加人
+					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+						console.log('注销不添加将登')
+					}else{
+						if(this.$bit.isJDFn(returnData,this.ywdy.hddy)=='否'){
+							console.log('添加将登')
+							returnData = this.$bit.addJDGRFn(returnData,this.ywdy.hddy);
+							returnData = this.$bit.addJDQLFn(returnData,this.ywdy.hddy,this.grInfo);
+						}
+					}	
 					returnData = this.$bit.addDLRFn(returnData,this.ywdy.hddy,'jd');
 				}else if(fillGR == 'yd'){
 					console.log('添加已登代理人')

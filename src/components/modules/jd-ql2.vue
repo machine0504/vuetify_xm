@@ -724,25 +724,30 @@ export default {
 		},
 		//没有将登修改人的
 		canEdit(ql){
-			if(this.isMiddleman=='是'){
-				if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'){
-					return false;
-				}else{
-					return true;
-				}
-			}else if(this.isStaff=='是'){
-				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
-					return true;
-				}else{
-					return false;
-				}
+			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				return false;
 			}else{
-				if(ql){
-					return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(ql));
+				if(this.isMiddleman=='是'){
+					if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'){
+						return false;
+					}else{
+						return true;
+					}
+				}else if(this.isStaff=='是'){
+					if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+						return true;
+					}else{
+						return false;
+					}
 				}else{
-					return this.$bit.canEditJDFn(this.data,this.confirm);
-				}	
+					if(ql){
+						return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(ql));
+					}else{
+						return this.$bit.canEditJDFn(this.data,this.confirm);
+					}	
+				}
 			}
+			
 		},
 		//当前登录人是否是jd权利人
 		isLoginQlFn(ql){
