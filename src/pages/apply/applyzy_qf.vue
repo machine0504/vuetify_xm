@@ -390,9 +390,11 @@ export default {
 				let data = {...this.paramData,ywxh: this.ywxh,...val};
 				let url;
 				if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
-					url = '/zxyw/business/house/info';
+					url = '/businesswqba/getwqba';
 				}else if(val.ywxl&&val.ywxl.indexOf('已认购议定')!=-1){
 					url = '/businesslpb/getblscqyxx';
+				}else if(this.ywdy.hddy.llywmc.indexOf('更内容')!=-1){
+					url = '/businesswqba/getwqba';
 				}else{
 					url = '/businesslpb/getHouseDetail';
 				}
@@ -642,7 +644,7 @@ export default {
 			// 商品期房
 			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
 				//所有权转移
-				if(this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+				if(this.ywdy.hddy.hdczqllb=='所有权'&&(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1)&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					//期房只有开发商发起 即已登发起
 					if(this.confirmData.isYD=='是'){
 						if(this.confirmData.isFQR=='是'){

@@ -48,16 +48,9 @@
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
 						<!-- 业务办理 幢 -->
-						<template v-if="ywdy.hddy.sjywmc.indexOf('注销')==-1">
+						<template>
 							<v-btn class="ml-1 l0" color="primary" @click="goLpbFn(item)">
 								楼盘表
-								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
-						</template>
-						<!-- 业务办理 房 注销-->
-						<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
-							<v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)">
-								申请
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
 						</template>
@@ -179,27 +172,15 @@ export default {
 				await this.$loading.show();
 				this.pageData.currPageNo++;
 				this.listLoad = true;
-				if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-					await this.$http.post('/zxyw/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
-						this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-						await this.$loading.hide();
-						if(res.length<this.pageData.pageSize){
-							this.listLoad = true;
-						}else{
-							this.listLoad = false;
-						}
-					})
-				}else{
-					await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
-						this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
-						await this.$loading.hide();
-						if(res.zh1.length<this.pageData.pageSize){
-							this.listLoad = true;
-						}else{
-							this.listLoad = false;
-						}	
-					})
-				}
+				await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
+					this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+					await this.$loading.hide();
+					if(res.zh1.length<this.pageData.pageSize){
+						this.listLoad = true;
+					}else{
+						this.listLoad = false;
+					}	
+				})
 			}
 		},
 		//初始化
@@ -212,15 +193,9 @@ export default {
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
 					//搜索条件赋值登录人
-					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-						this.searchData.grqch = this.grInfo.grqch;
-						this.searchData.zjhm = this.grInfo.zjhm;
-						this.searchData.dqdwlb = this.grInfo.dqdwlb;
-					}else{
-						this.searchData.grqch = this.grInfo.dwinfo.dwqch;
-						this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
-						this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-					}
+					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
 						await this.getListDataFn(true);
@@ -234,18 +209,7 @@ export default {
 		//初始化header
 		headerFn(){
 			this.selected = [];
-			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-				this.headers = [
-					{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
-					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
-					{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
-					{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
-					{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
-					{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
-					{ text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' },
-					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', value: 'btns' }
-				];
-			}else if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
+			if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
 				this.headers = [
 					{ text: '小区/院号', align: 'center', sortable: false, class: 'bit-table-header', value: 'xq' },
 					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
@@ -274,40 +238,21 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(btnFn){
-			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-				await this.$http.post('/zxyw/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
-					this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-					console.log(this.listData.length,this.pageData.pageSize)
-					if(res.length<this.pageData.pageSize){
-						this.listLoad = true;
-					}else{
-						this.listLoad = false;
-					}
-					if(btnFn){
-						this.btnTypeFn();
-					}else{
-						this.isLoad = false;
-						await this.$loading.hide();
-					}	
-				})
-			}else{
-				await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
-					this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-					console.log(this.listData.length,this.pageData.pageSize)
-					if(res.zh1.length<this.pageData.pageSize){
-						this.listLoad = true;
-					}else{
-						this.listLoad = false;
-					}
-					if(btnFn){
-						this.btnTypeFn();
-					}else{
-						this.isLoad = false;
-						await this.$loading.hide();
-					}	
-				})
-			}
-			
+			await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
+				this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+				console.log(this.listData.length,this.pageData.pageSize)
+				if(res.zh1.length<this.pageData.pageSize){
+					this.listLoad = true;
+				}else{
+					this.listLoad = false;
+				}
+				if(btnFn){
+					this.btnTypeFn();
+				}else{
+					this.isLoad = false;
+					await this.$loading.hide();
+				}	
+			})	
 		},
 		//搜索
 		async searchFn(){
