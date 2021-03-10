@@ -207,7 +207,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjlb_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjlb_0`">
-							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh"  :uploadAble="ywdy.hddy.hdwzh == '首活动'" :confirm="confirmData"></up-load>
+							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh"  :uploadAble="ywdy.hddy.hdwzh == '首活动'" :confirm="confirmData" :hddy="ywdy.hddy"></up-load>
 						</v-tab-item>
 					</template>
 				</template>
@@ -521,7 +521,7 @@ export default {
 			// 商品期房
 			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
 				//所有权转移
-				if(this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+				if(this.ywdy.hddy.hdczqllb=='所有权'&&(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1)&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					//期房只有开发商发起 即已登发起
 					if(this.confirmData.isYD=='是'){
 						if(this.confirmData.isFQR=='是'){

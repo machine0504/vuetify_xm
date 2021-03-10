@@ -757,7 +757,7 @@ const modulesConfig = [{
 			},
 			{
 				"module": "jd_ql",
-				"showName": "限制权",
+				"showName": "将登限制权",
 				"qllb": "限制权"
 			},
 			{
@@ -772,11 +772,11 @@ const modulesConfig = [{
 			},
 			{
 				"module": "yd_ql",
-				"showName": "限制权",
+				"showName": "已登限制权",
 				"qllb": "限制权"
 			}
 		],
-		"needShare": "是"
+		"needShare": "否"
 	},
 	{
 		"ywxh": "15926",
@@ -3045,7 +3045,7 @@ const modulesConfig_jy = [{
 			},
 			{
 				"module": "jd_ql",
-				"showName": "限制权",
+				"showName": "将登限制权",
 				"qllb": "限制权"
 			},
 			{
@@ -3060,11 +3060,11 @@ const modulesConfig_jy = [{
 			},
 			{
 				"module": "yd_ql",
-				"showName": "限制权",
+				"showName": "已登限制权",
 				"qllb": "限制权"
 			}
 		],
-		"needShare": "是"
+		"needShare": "否"
 	},
 	{
 		"xtmc": "交易",
@@ -3082,7 +3082,7 @@ const modulesConfig_jy = [{
 			},
 			{
 				"module": "jd_ql",
-				"showName": "限制权",
+				"showName": "将登限制权",
 				"qllb": "限制权"
 			},
 			{
@@ -3097,11 +3097,11 @@ const modulesConfig_jy = [{
 			},
 			{
 				"module": "yd_ql",
-				"showName": "限制权",
+				"showName": "已登限制权",
 				"qllb": "限制权"
 			}
 		],
-		"needShare": "是"
+		"needShare": "否"
 	},
 	{
 		"xtmc": "交易",
@@ -4322,7 +4322,43 @@ const modulesConfig_jy = [{
             }
         ],
         "needShare": "否"
-    },
+    },{
+		"xtmc": "交易",
+		"llywmc": "存量房转移：网签资管备案|收款注销",
+		"sjywmc": "存量房买卖注销",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+			{
+				"module": "jd_gr",
+				"showName": "买方",
+				"qllb": "所有权"
+			},
+			{
+				"module": "jd_ql",
+				"showName": "买方物权",
+				"qllb": "所有权"
+			},
+			{
+				"module": "yd_gr",
+				"showName": "卖方",
+				"qllb": "所有权"
+			},
+			{
+				"module": "yd_f",
+				"showName": "不动产",
+				"qllb": "所有权"
+			},
+			{
+				"module": "yd_ql",
+				"showName": "卖方物权",
+				"qllb": "所有权"
+			}
+		],
+		"needShare": "否"
+	},
 ]
 
 export default {

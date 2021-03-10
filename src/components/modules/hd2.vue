@@ -69,8 +69,8 @@
 								</v-col>
 							</template>
 							<template v-else>
-								<!-- 所有权转移 -->
-								<template v-if="ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
+								<!-- 所有权 -->
+								<template v-if="ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1||ywdy.hddy.hdbgdnr.indexOf('更内容') != -1)">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
@@ -255,20 +255,26 @@ export default {
 			}
 		},
 		canEdit(){
-			if(this.isMiddleman=='是'){
-				if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'||this.data.hd.wqzt!='已网签'){
-					return false;
-				}else{
-					return true;
-				}
-			}else if(this.isStaff=='是'||this.data.hd.wqzt!='已网签'){
-				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
-					return true;
-				}else{
-					return false;
-				}
+			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				return false;
+			}if(this.data.hd.wqzt=='已备案'){
+				return false;
 			}else{
-				return this.$bit.canEditFn(this.data,this.confirm,this.ywdy);
+				if(this.isMiddleman=='是'){
+					if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'||this.data.hd.wqzt!='已网签'){
+						return false;
+					}else{
+						return true;
+					}
+				}else if(this.isStaff=='是'||this.data.hd.wqzt!='已网签'){
+					if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+						return true;
+					}else{
+						return false;
+					}
+				}else{
+					return this.$bit.canEditFn(this.data,this.confirm,this.ywdy);
+				}	
 			}	
 		}
 	}

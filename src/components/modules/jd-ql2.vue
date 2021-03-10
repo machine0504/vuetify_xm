@@ -377,7 +377,7 @@
 											label="全称" 
 											v-model="ql.zjhm" 
 											@change="qlrChange($event, 'yyq', ql)"
-											:items="yyqrOpts" 
+											:items="xzqrOpts" 
 											itemValue="zjhm" 
 											itemText="grqch" 
 											:rules="canEdit(ql)?formRules.NOEmpty:[]"
@@ -421,14 +421,6 @@
 											:min="ql.qlqsrq"
 											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-date>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input 
-											disabled
-											auto-grow 
-											label="物权情况" 
-											v-model="ql.wqqk" 
-										></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -505,6 +497,7 @@ export default {
 		'data.jd_gr':{
 			deep: true,
 			handler(nVal, oVal){
+				console.log(111)
 				if(this.ywdy.hddy.hdczqllb=='所有权'){
 					this.data.jd_ql.syq.forEach(val=>{
 						val.cjjg = this.data.yd_ql.syq[0].cjjg;
@@ -640,6 +633,7 @@ export default {
 						return item;
 					}
 				});
+				console.log(222,this.xzqrOpts)
 			}
 		},
 		//权利人更改
@@ -724,25 +718,32 @@ export default {
 		},
 		//没有将登修改人的
 		canEdit(ql){
-			if(this.isMiddleman=='是'){
-				if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'){
-					return false;
-				}else{
-					return true;
-				}
-			}else if(this.isStaff=='是'){
-				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
-					return true;
-				}else{
-					return false;
-				}
+			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				return false;
+			}if(this.data.hd.wqzt=='已备案'){
+				return false;
 			}else{
-				if(ql){
-					return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(ql));
+				if(this.isMiddleman=='是'){
+					if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'){
+						return false;
+					}else{
+						return true;
+					}
+				}else if(this.isStaff=='是'){
+					if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+						return true;
+					}else{
+						return false;
+					}
 				}else{
-					return this.$bit.canEditJDFn(this.data,this.confirm);
-				}	
+					if(ql){
+						return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(ql));
+					}else{
+						return this.$bit.canEditJDFn(this.data,this.confirm);
+					}	
+				}
 			}
+			
 		},
 		//当前登录人是否是jd权利人
 		isLoginQlFn(ql){
