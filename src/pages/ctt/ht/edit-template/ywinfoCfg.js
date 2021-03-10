@@ -189,6 +189,7 @@ let ydqItems = [
     {name: '贷款付款首付款金额', id: 'ydq#sfkje_dkfk'},
     {name: '贷款付款首付款金额大写', id: 'ydq#sfkjedx_dkfk'},
     {name: '贷款付款首付款占比', id: 'ydq#sfkjezb'},
+    {name: '贷款方式', id: 'ydq#dkfs'},
 ]
 
 let hdItems = [
@@ -825,18 +826,26 @@ let translateBaseData = (data) => {
     if(!ydqResult.fkfs){
         ydqResult.fkfs=""
     }
-    if(ydqResult.fkfs=="一次性付款"){
+    if(ydqResult.fkfs=="一次性付款"||ydqResult.fkfs=="一次性付款（自有款）"){
         ydqResult.fkfs="1"
-    }else if(ydqResult.fkfs=="分期付款"){
+    }else if(ydqResult.fkfs=="分期付款"||ydqResult.fkfs=="分期首付款（自有款）"){
         ydqResult.fkfs="2"
         ydqResult.sfkje_fqfk=ydqResult.sfkje
         ydqResult.sfkjedx_fqfk=ydqResult.sfkjedx
-    }else if(ydqResult.fkfs.indexOf('贷款') !== -1){
+    }else if(ydqResult.fkfs.indexOf('贷款') !== -1||ydqResult.fkfs=="分期余款（商业贷款）"
+        ||ydqResult.fkfs=="分期余款（公积金贷款）"||ydqResult.fkfs=="分期余款（商业公积金组合贷款）"){
         ydqResult.fkfs="3"
         ydqResult.sfkje_dkfk=ydqResult.sfkje
         ydqResult.sfkjedx_dkfk=ydqResult.sfkjedx
         if(ydqResult.sfkje&&ydqResult.cjjg){
             ydqResult.sfkjezb=((ydqResult.sfkje/ydqResult.cjjg)*100).toFixed(2)
+        }
+        if(ydqResult.fkfs=="分期余款（商业贷款）") {
+            ydqResult.dkfs="商业贷款"
+        }else if(ydqResult.fkfs=="分期余款（公积金贷款）") {
+            ydqResult.dkfs="公积金贷款"
+        }else if(ydqResult.fkfs=="分期余款（商业公积金组合贷款）") {
+            ydqResult.dkfs="商业公积金组合贷款"
         }
     }
 
