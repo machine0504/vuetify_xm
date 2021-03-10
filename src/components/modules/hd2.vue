@@ -220,7 +220,6 @@ export default {
 	async created() {
 		if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
 			let sz=JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
-			console.log('wwwwww',this.ywdy.hddy.ywdyxh);
 			if(this.ywdy.hddy.sjywmc=="期房买卖"){//期房买卖
 				for(let i = 0; sz.length > i; i++){
 				    this.fkfsData.push(sz[0]);
