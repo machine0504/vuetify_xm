@@ -85,7 +85,9 @@
 									</v-col>
 									<template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											 <bit-select required label="付款方式"
+											 <bit-select 
+												required 
+												label="付款方式"
 												:disabled="!canEdit()" 
 												v-model="data.yd_ql.syq[0].fkfs" 
 												:items="fkfsData" 
