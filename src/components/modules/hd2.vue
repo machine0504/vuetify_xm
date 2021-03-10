@@ -83,8 +83,20 @@
 											:rules="formRules.moneyRules"
 										></bit-input>
 									</v-col>
+									<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												:disabled="!(ywdy.hddy.hdwzh=='首活动'&&data.hd.hdwzh=='首活动'&&$bit.isFQRFn(this.data,this.ywdy.hddy)=='是')"
+												required
+												auto-grow
+												label="注销原因"
+												v-model="data.jd_ql.syq[0].sm"
+												:rules="formRules.NOEmpty"
+											></bit-input>
+										</v-col>
+									</template>
 								</template>
-								<!-- 抵押权转移 -->
+								<!-- 抵押权 -->
 								<template v-else-if="ywdy.hddy.hdczqllb.indexOf('抵押权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
@@ -96,7 +108,7 @@
 										></bit-input>
 									</v-col>
 								</template>
-								<!-- 用益权转移 -->
+								<!-- 用益权 -->
 								<template v-else-if="ywdy.hddy.hdczqllb.indexOf('用益权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
@@ -111,7 +123,7 @@
 										></bit-input>
 									</v-col>
 								</template>
-								<!-- 限制权转移 -->
+								<!-- 限制权 -->
 								<template v-else-if="ywdy.hddy.hdczqllb.indexOf('限制权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1"></template>
 							</template>
 							<template v-if="ywdy.hddy.sjywmc=='期房买卖' || ywdy.hddy.sjywmc=='期房买卖抵(买卖)'">
