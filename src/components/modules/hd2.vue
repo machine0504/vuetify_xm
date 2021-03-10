@@ -83,8 +83,20 @@
 											:rules="formRules.moneyRules"
 										></bit-input>
 									</v-col>
+									<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												:disabled="!(ywdy.hddy.hdwzh=='首活动'&&data.hd.hdwzh=='首活动'&&$bit.isFQRFn(this.data,this.ywdy.hddy)=='是')"
+												required
+												auto-grow
+												label="注销原因"
+												v-model="data.jd_ql.syq[0].sm"
+												:rules="formRules.NOEmpty"
+											></bit-input>
+										</v-col>
+									</template>
 								</template>
-								<!-- 抵押权转移 -->
+								<!-- 抵押权 -->
 								<template v-else-if="ywdy.hddy.hdczqllb.indexOf('抵押权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
@@ -96,7 +108,7 @@
 										></bit-input>
 									</v-col>
 								</template>
-								<!-- 用益权转移 -->
+								<!-- 用益权 -->
 								<template v-else-if="ywdy.hddy.hdczqllb.indexOf('用益权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
@@ -111,45 +123,8 @@
 										></bit-input>
 									</v-col>
 								</template>
-								<!-- 限制权转移 -->
+								<!-- 限制权 -->
 								<template v-else-if="ywdy.hddy.hdczqllb.indexOf('限制权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1"></template>
-							</template>
-							<template v-if="ywdy.hddy.sjywmc=='期房买卖' || ywdy.hddy.sjywmc=='期房买卖抵(买卖)'">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									 <bit-select required label="付款方式"
-									  :disabled="!canEdit()" 
-									  v-model="data.yd_ql.syq[0].fkfs" 
-									  @change="fkfsChangeFn($event,data.yd_ql.syq[0].fkfs)"
-									  :items="fkfsData" 
-									  itemValue="dickey" 
-									  itemText="dickey" 
-									  :rules="formRules.NOEmpty">
-									  </bit-select>
-								</v-col>
-							</template>
-							<template v-if="isappear">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<!-- <bit-input
-										:disabled="!canEdit()"
-										required
-										uppercase
-										auto-grow
-										:label="fkmc"
-										v-model="data.yd_ql.syq[0].sfkje"
-										suffix="元"
-										:rules="formRules.moneyRules"
-									></bit-input> -->
-									<bit-input
-										:disabled="!canEdit()"
-										required
-										uppercase
-										auto-grow
-										:label="fkmc"
-										v-model="data.yd_ql.syq[0].sfkje"
-										suffix="元"
-										:rules="[...formRules.moneyRules,...formRules.aGEbn(data.yd_ql.syq[0].cjjg,0.2,'成交价格')]"
-									></bit-input>
-								</v-col>
 							</template>
 						</v-row>
 					</v-card-text>
@@ -208,28 +183,17 @@ export default {
 	components: {},
 	data() {
 		return {
-			isappear:false,
+			//isappear:false,
 			formRules,
-			fkfs:null,
+			/* fkfs:null,
 			fkmc:null,
-			fkfsData:[],
+			fkfsData:[], */
 			nameExit,
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 		};
 	},
 	async created() {
-		if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
-			let sz=JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
-			console.log('wwwwww',this.ywdy.hddy.ywdyxh);
-			if(this.ywdy.hddy.sjywmc=="期房买卖"){//期房买卖
-				for(let i = 0; sz.length > i; i++){
-				    this.fkfsData.push(sz[0]);
-					this.fkfsData.push(sz[1]);
-				}
-			}else if(this.ywdy.hddy.sjywmc=="期房买卖抵(买卖)"){//期房买卖抵
-				this.fkfsData.push(sz[2]);
-			}
-		}
+
 	},
 	watch: {},
 	mounted() {},
@@ -240,33 +204,20 @@ export default {
 		validate() {
 			return this.$refs.form_hd2.validate();
 		},
-		//付款方式改变
-		async fkfsChangeFn(e, fkfs) {
-			if(fkfs=="一次性付款"){
-				this.isappear=false;
-			}else if(fkfs=="分期付款"){
-				this.fkmc="首期款";
-				this.isappear=true;
-			}else if(fkfs=="按揭贷款"){
-				this.fkmc="首付款";
-				this.isappear=true;
-			}else{
-				this.isappear=false;
-			}
-		},
+
 		canEdit(){
 			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 				return false;
-			}if(this.data.hd.wqzt=='已备案'){
+			}if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'){
 				return false;
 			}else{
 				if(this.isMiddleman=='是'){
-					if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'||this.data.hd.wqzt!='已网签'){
+					if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'){
 						return false;
 					}else{
 						return true;
 					}
-				}else if(this.isStaff=='是'||this.data.hd.wqzt!='已网签'){
+				}else if(this.isStaff=='是'){
 					if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 						return true;
 					}else{
