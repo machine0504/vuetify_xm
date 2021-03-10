@@ -549,7 +549,7 @@ export default {
 				sfyd = this.confirmData.isJD=='是'?'将登':this.confirmData.isYD=='是'?'已登':'';
 				grlb = this.confirmData.isJD=='是'?'限制方':this.confirmData.isYD=='是'?'被限制方':'';
 			}
-			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案')?true:false;
+			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'&&this.modulesData.sfcjdyyw=='是')?true:false;
 			console.log('同意状态:',this.confirmData)
 			
 			if(this.confirmData.isJD=='是'){

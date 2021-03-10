@@ -108,7 +108,7 @@
 													label="首付款"
 													v-model="data.yd_ql.syq[0].sfkje"
 													suffix="元"
-													:rules="[...formRules.moneyRules,...formRules.aGEbn(data.yd_ql.syq[0].cjjg,0.2,'成交价格')]"
+													:rules="sfkRules()"
 												></bit-input>
 											</v-col>
 										</template>
@@ -264,6 +264,14 @@ export default {
 				return true;
 			}else{
 				return false;
+			}
+		},
+		//首付款校验
+		sfkRules(){
+			if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'||(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1)){
+				return [];
+			}else{
+				return [...this.formRules.moneyRules,...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg,0.2,'成交价格')];
 			}
 		}
 	}
