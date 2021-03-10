@@ -1302,6 +1302,7 @@ const saveFn = async (modulesData,hddy,ywxh,ywbh)=>{
 					val.cjjg = val.cjjg?val.cjjg:modulesData.yd_ql.syq[0].cjjg;
 					val.pgjg = val.pgjg?val.pgjg:modulesData.yd_ql.syq[0].pgjg;
 					val.htsxrq = val.htsxrq?val.htsxrq:modulesData.yd_ql.syq[0].htsxrq;
+					val.sm = val.htsxrq?val.htsxrq:modulesData.yd_ql.syq[0].sm;
 				})
 			}
 			
