@@ -51,6 +51,26 @@
 														:rules="formRules.moneyRules"
 													></bit-input>
 												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
+													  <bit-input
+													  	disabled
+													  	required
+														label="付款方式"
+													  	auto-grow
+													  	v-model="modulesData.yd_ql.syq[0].fkfs"
+													  ></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1&&modulesData.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
+													<bit-input
+														disabled
+														required
+														uppercase
+														auto-grow
+														label="首付款"
+														v-model="modulesData.yd_ql.syq[0].sfkje"
+														suffix="元"
+													></bit-input>
+												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="+modulesData.hd.ywxlxh==18297">
 													<bit-input
 														:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
@@ -462,8 +482,8 @@ export default {
 			nameExit,
 			window:window,
 			formRules,
-			/* isappear:false,
-			fkmc:null, */
+			isappear:false,
+			fkmc:null,
 			updateContractContent,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isLoad: true,
@@ -808,7 +828,7 @@ export default {
 						}
 					}
 					//付款方式页面字段显示判断
-					/* if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
+					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){//期房买卖或者期房买卖抵业务
 						let fkfs=this.modulesData.yd_ql.syq[0].fkfs;
 						console.log("付款方式",fkfs);
 						if(fkfs=="一次性付款"){
@@ -822,7 +842,7 @@ export default {
 						}else{
 							this.isappear=false;
 						}
-					} */
+					}
 					
 					//付款方选项
 					this.modulesData.yd_gr.forEach(val => {
