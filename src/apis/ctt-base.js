@@ -126,12 +126,13 @@ export const ctt_workflow_back = (hdxh, ywbh, yijian) => {
 Vue.prototype.$ctt_workflow_back = ctt_workflow_back;
 
 //退回申请
-export const ctt_workflow_backtoshenqing = (hdxh, ywbh, yijian) => {
-	console.log("ctt_workflow_backtoshenqing", hdxh, ywbh, yijian);
+export const ctt_workflow_backtoshenqing = (hdxh, ywbh, yijian,sfkxg) => {
+	console.log("ctt_workflow_backtoshenqing", hdxh, ywbh, yijian,sfkxg);
 	return http.post('/adi/ctt/cttworkflow/backtoshenqing', {
 		"hdxh": hdxh, // * 业务序号（对应流程步骤的序号）
 		"ywbh": ywbh, // * 业务编号
 		"yijian": yijian ? yijian : "退回申请", // * 意见内容。
+		"sfkxg":sfkxg,
 		"uuid": null //如果是提交返回提示信息（warn）的时候，二次提交需要携带该uuid.
 	});
 };

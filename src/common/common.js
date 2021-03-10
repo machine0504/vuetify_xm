@@ -354,7 +354,7 @@ const housesGroupFn = ( data ) => {
 		cMask = [ ];
 	for ( let i = 0; i < data.length; i++ ) {
 		dyMask.push( data[ i ].dy );
-		cMask.push( String(data[ i ].qsc) );
+		cMask.push( data[ i ].qsc);
 	}
 	dyMask = unique( dyMask );
 	cMask = unique( cMask );
@@ -370,7 +370,7 @@ const housesGroupFn = ( data ) => {
 		if ( !zhData.dy[ index_dy ].c[ index_c ] ) {
 			zhData.dy[ index_dy ].c[ index_c ] = {
 				h: [ ],
-				qsc: String(data[ k ].qsc),
+				qsc: data[ k ].qsc,
 				dy: data[ k ].dy
 			}
 		}
@@ -513,8 +513,8 @@ const retrunGRLBFn = (hddy)=>{
 		obj.jd = '承租人';
 		obj.yd = '出租人';
 	}else if(hddy.hdczqllb=='限制权'){
-		obj.jd = '被限制方';
-		obj.yd = '限制方';
+		obj.jd = '限制方';
+		obj.yd = '被限制方';
 	}
 	return obj;
 }
@@ -681,7 +681,7 @@ const isYDFn = (modulesData,hddy)=>{
 const isStaffFn = (modulesData,hddy)=>{
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let isStaffStr = '';
-	if(grInfo.dwinfo.dwlb.indexOf('资规')!=-1){
+	if(grInfo.dwinfo.dwlb.indexOf('资规')!=-1||grInfo.dwinfo.dwlb.indexOf('住建')!=-1||grInfo.dwinfo.dwlb.indexOf('法院')!=-1){
 		isStaffStr = '是'
 	}else{
 		isStaffStr = '否'
@@ -1056,7 +1056,7 @@ const isFQRFn = (modulesData,hddy)=>{
 	let isFQR = '';
 	if(hddy.hdczqllb == '限制权'){
 		//限制权发起业务的权限是法院、住建/房管、资规
-		if (grInfo.dwinfo && (grInfo.dwlb == '法院' || grInfo.dwlb == '住建/房管' || grInfo.dwlb == '资规')) {
+		if (grInfo.dwinfo && (grInfo.dwinfo.dwlb == '法院' || grInfo.dwinfo.dwlb == '住建/房管' || grInfo.dwinfo.dwlb == '资规')) {
 			isFQR = '是';
 		}
 	}else{
