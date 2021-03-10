@@ -60,13 +60,13 @@
 													  	v-model="modulesData.yd_ql.syq[0].fkfs"
 													  ></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
 														disabled
 														required
 														uppercase
 														auto-grow
-														:label="fkmc"
+														label="首付款"
 														v-model="modulesData.yd_ql.syq[0].sfkje"
 														suffix="元"
 													></bit-input>
