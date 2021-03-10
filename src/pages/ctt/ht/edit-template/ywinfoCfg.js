@@ -823,33 +823,27 @@ let translateBaseData = (data) => {
     let ydqResult = data.ydq || []
     ydqResult = ydqResult[0] || {}
 
+    let sjywmc=hdResult.sjywmc
+
     if(!ydqResult.fkfs){
         ydqResult.fkfs=""
     }
-    if(ydqResult.fkfs=="一次性付款"||ydqResult.fkfs=="一次性付款（自有款）"){
-        ydqResult.fkfs="1"
-    }else if(ydqResult.fkfs=="分期付款"||ydqResult.fkfs=="分期首付款（自有款）"){
-        ydqResult.fkfs="2"
-        ydqResult.sfkje_fqfk=ydqResult.sfkje
-        ydqResult.sfkjedx_fqfk=ydqResult.sfkjedx
-    }else if(ydqResult.fkfs.indexOf('贷款') !== -1||ydqResult.fkfs=="分期余款（商业贷款）"
-        ||ydqResult.fkfs=="分期余款（公积金贷款）"||ydqResult.fkfs=="分期余款（商业公积金组合贷款）"){
-        ydqResult.fkfs="3"
-        ydqResult.sfkje_dkfk=ydqResult.sfkje
-        ydqResult.sfkjedx_dkfk=ydqResult.sfkjedx
-        if(ydqResult.sfkje&&ydqResult.cjjg){
-            ydqResult.sfkjezb=((ydqResult.sfkje/ydqResult.cjjg)*100).toFixed(2)
-        }
-        if(ydqResult.fkfs=="分期余款（商业贷款）") {
-            ydqResult.dkfs="商业贷款"
-        }else if(ydqResult.fkfs=="分期余款（公积金贷款）") {
-            ydqResult.dkfs="公积金贷款"
-        }else if(ydqResult.fkfs=="分期余款（商业公积金组合贷款）") {
-            ydqResult.dkfs="商业公积金组合贷款"
-        }
-    }
+       if(ydqResult.fkfs.indexOf('贷款') !== -1||sjywmc.indexOf('买卖抵') !== -1){
+            ydqResult.fkfs="3"
+            ydqResult.sfkje_dkfk=ydqResult.sfkje
+            ydqResult.sfkjedx_dkfk=ydqResult.sfkjedx
+            if(ydqResult.sfkje&&ydqResult.cjjg){
+                ydqResult.sfkjezb=((ydqResult.sfkje/ydqResult.cjjg)*100).toFixed(2)
+            }
+       } else  if(ydqResult.fkfs.indexOf('一次性付款') !== -1){
+           ydqResult.fkfs="1"
+       }else if(ydqResult.fkfs.indexOf('分期付款') !== -1){
+           ydqResult.fkfs="2"
+           ydqResult.sfkje_fqfk=ydqResult.sfkje
+           ydqResult.sfkjedx_fqfk=ydqResult.sfkjedx
+       }
 
-    //不动产
+       //不动产
     let ydwResult = data.ydw || []
     ydwResult = ydwResult[0] || {}
 
