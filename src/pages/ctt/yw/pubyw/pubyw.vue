@@ -269,7 +269,11 @@
       tuihuishenqing(item) {
         this.$refs.form.validate();
         if (this.valid) {
-          this.$ctt_workflow_backtoshenqing(item.ywxh, item.ywbh, this.yjnr).then(resp => {
+        	let sfkxg='否'
+			if(window.baseConfig.versionType.indexOf('北海') !== -1){
+				sfkxg='是'
+			}
+          this.$ctt_workflow_backtoshenqing(item.ywxh, item.ywbh, this.yjnr,sfkxg).then(resp => {
             this.$message.success(this.$CT.OPER_SUCCESS);
             this.dialog = false;
             this.doFresh();

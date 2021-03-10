@@ -617,6 +617,14 @@ export default {
 						this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
 					}
 				}
+				if(window.baseConfig.versionType.indexOf('北海') !== -1&&this.processData[0].zt==0&&!this.processData[0].tips){
+					for(let i = 0; res.ywrz.length > i; i++){
+						if(res.ywrz[i].tjfx=="打回"){//是否打回
+							this.processData[0].tips = res.ywrz[i].yjnr.replace("网签备案系统","网签备案系统:");
+							break
+						}
+					}
+				}
 				this.zongYongShi = 0; 
 				for(let i = 0; this.processData.length > i; i++){
 					if(this.processData[i].wcsj){
