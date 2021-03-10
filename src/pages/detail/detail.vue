@@ -60,7 +60,7 @@
 													  	v-model="modulesData.yd_ql.syq[0].fkfs"
 													  ></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1&&modulesData.yd_ql.syq[0].fkfs&&modulesData.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
 													<bit-input
 														disabled
 														required

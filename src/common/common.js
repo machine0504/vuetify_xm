@@ -439,9 +439,9 @@ const modulesDataFn = async ( data ) => {
 	returnModulesData.yd_ql.yyq = ( data.yd_ql && data.yd_ql.yyq ) ? data.yd_ql.yyq : [ ];
 	returnModulesData.yd_ql.xzq = ( data.yd_ql && data.yd_ql.xzq ) ? data.yd_ql.xzq : [ ];
 	if(returnModulesData.jd_ql.syq.length>0){
-		returnModulesData.yd_ql.syq[0].cjjg = returnModulesData.jd_ql.syq[0].cjjg+'';
-		returnModulesData.yd_ql.syq[0].fkfs = returnModulesData.jd_ql.syq[0].fkfs;
-		returnModulesData.yd_ql.syq[0].sfkje = returnModulesData.jd_ql.syq[0].sfkje+'';
+		returnModulesData.yd_ql.syq[0].cjjg = returnModulesData.yd_ql.syq[0].cjjg?returnModulesData.yd_ql.syq[0].cjjg:returnModulesData.jd_ql.syq[0].cjjg+'';
+		returnModulesData.yd_ql.syq[0].fkfs = returnModulesData.yd_ql.syq[0].fkfs?returnModulesData.yd_ql.syq[0].fkfs:returnModulesData.jd_ql.syq[0].fkfs;
+		returnModulesData.yd_ql.syq[0].sfkje = returnModulesData.yd_ql.syq[0].sfkje?returnModulesData.yd_ql.syq[0].sfkje:returnModulesData.jd_ql.syq[0].sfkje+'';
 	}
 	return returnModulesData;
 }
@@ -870,6 +870,8 @@ const addJDQLFn = (modulesData,hddy,grData,data)=>{
 			djdydm: modulesData.yd_ql.syq[0].djdydm?modulesData.yd_ql.syq[0].djdydm:'',
 			hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm?modulesData.yd_ql.dyq[0].hdjdydm:'',
 			cjjg: modulesData.yd_ql.syq[0].cjjg?modulesData.yd_ql.syq[0].cjjg:'',
+			sfkje: modulesData.yd_ql.syq[0].sfkje?modulesData.yd_ql.syq[0].sfkje:'',
+			fkfs: modulesData.yd_ql.syq[0].fkfs?modulesData.yd_ql.syq[0].fkfs:'',
 			qlqsrq: modulesData.yd_ql.syq[0].qlqsrq?modulesData.yd_ql.syq[0].qlqsrq:'',
 			qljsrq: modulesData.yd_ql.syq[0].qljsrq?modulesData.yd_ql.syq[0].qljsrq:'',
 			qllx: modulesData.yd_ql.syq[0].qllx?modulesData.yd_ql.syq[0].qllx:'',
@@ -1302,7 +1304,7 @@ const saveFn = async (modulesData,hddy,ywxh,ywbh)=>{
 					val.cjjg = val.cjjg?val.cjjg:modulesData.yd_ql.syq[0].cjjg;
 					val.pgjg = val.pgjg?val.pgjg:modulesData.yd_ql.syq[0].pgjg;
 					val.htsxrq = val.htsxrq?val.htsxrq:modulesData.yd_ql.syq[0].htsxrq;
-					val.sm = val.htsxrq?val.htsxrq:modulesData.yd_ql.syq[0].sm;
+					val.sm = val.sm?val.sm:modulesData.yd_ql.syq[0].sm;
 				})
 			}
 			
