@@ -831,24 +831,27 @@ let translateBaseData = (data) => {
     ydqResult = ydqResult[0] || {}
 
     let sjywmc=hdResult.sjywmc
+    if(!sjywmc){
+        sjywmc=""
+    }
 
     if(!ydqResult.fkfs){
         ydqResult.fkfs=""
     }
-       if(ydqResult.fkfs.indexOf('贷款') !== -1||sjywmc.indexOf('买卖抵') !== -1){
+    if(ydqResult.fkfs.indexOf('贷款') !== -1||sjywmc.indexOf('买卖抵') !== -1){
             ydqResult.fkfs="3"
             ydqResult.sfkje_dkfk=ydqResult.sfkje
             ydqResult.sfkjedx_dkfk=ydqResult.sfkjedx
             if(ydqResult.sfkje&&ydqResult.cjjg){
                 ydqResult.sfkjezb=((ydqResult.sfkje/ydqResult.cjjg)*100).toFixed(2)
             }
-       } else  if(ydqResult.fkfs.indexOf('一次性付款') !== -1){
+    } else  if(ydqResult.fkfs.indexOf('一次性付款') !== -1){
            ydqResult.fkfs="1"
-       }else if(ydqResult.fkfs.indexOf('分期付款') !== -1){
+    }else if(ydqResult.fkfs.indexOf('分期付款') !== -1){
            ydqResult.fkfs="2"
            ydqResult.sfkje_fqfk=ydqResult.sfkje
            ydqResult.sfkjedx_fqfk=ydqResult.sfkjedx
-       }
+    }
 
        //不动产
     let ydwResult = data.ydw || []
