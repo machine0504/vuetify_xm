@@ -98,7 +98,7 @@
 													</bit-select>
 											</v-col>
 										</template>
-										<template v-if="data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
+										<template v-if="data.yd_ql.syq[0].fkfs&&data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input
 													:disabled="!canEdit()"
@@ -214,13 +214,17 @@ export default {
 	data() {
 		return {
 			formRules,
-			fkfsData:JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs,
+			fkfsData:[],
 			nameExit,
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 		};
 	},
 	async created() {
-
+		if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
+			this.fkfsData = [{dickey:'分期付款'}];
+		}else{
+			this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
+		}
 	},
 	watch: {},
 	mounted() {},
