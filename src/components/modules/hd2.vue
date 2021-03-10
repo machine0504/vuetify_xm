@@ -84,30 +84,34 @@
 										></bit-input>
 									</v-col>
 									<template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											 <bit-select 
-												required 
-												label="付款方式"
-												:disabled="!canEdit()" 
-												v-model="data.yd_ql.syq[0].fkfs" 
-												:items="fkfsData" 
-												itemValue="dickey" 
-												itemText="dickey" 
-												:rules="formRules.NOEmpty">
-												</bit-select>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input
-												:disabled="!canEdit()"
-												required
-												uppercase
-												auto-grow
-												label="首付款"
-												v-model="data.yd_ql.syq[0].sfkje"
-												suffix="元"
-												:rules="[...formRules.moneyRules,...formRules.aGEbn(data.yd_ql.syq[0].cjjg,0.2,'成交价格')]"
-											></bit-input>
-										</v-col>
+										<template>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												 <bit-select 
+													required 
+													label="付款方式"
+													:disabled="!canEdit()" 
+													v-model="data.yd_ql.syq[0].fkfs" 
+													:items="fkfsData" 
+													itemValue="dickey" 
+													itemText="dickey" 
+													:rules="formRules.NOEmpty">
+													</bit-select>
+											</v-col>
+										</template>
+										<template v-if="data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input
+													:disabled="!canEdit()"
+													required
+													uppercase
+													auto-grow
+													label="首付款"
+													v-model="data.yd_ql.syq[0].sfkje"
+													suffix="元"
+													:rules="[...formRules.moneyRules,...formRules.aGEbn(data.yd_ql.syq[0].cjjg,0.2,'成交价格')]"
+												></bit-input>
+											</v-col>
+										</template>
 									</template>
 									<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
