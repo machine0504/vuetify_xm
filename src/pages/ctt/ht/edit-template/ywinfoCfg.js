@@ -816,6 +816,13 @@ let translateBaseData = (data) => {
         ydrResult.qzdwid = sourceData[0].qzdwid
     }
 
+    //活动
+    let hdResult = data.hd || []
+    hdResult = hdResult[0] || {}
+    if(hdResult.mmhtewm){
+        hdResult.mmhtewm_yc=hdResult.mmhtewm
+    }
+
     //权利筛选
     let jdqResult = data.jdq || []
     jdqResult = jdqResult[0] || {}
@@ -849,12 +856,6 @@ let translateBaseData = (data) => {
 
     let jdwResult = ydwResult
 
-    //活动
-    let hdResult = data.hd || []
-    hdResult = hdResult[0] || {}
-    if(hdResult.mmhtewm){
-        hdResult.mmhtewm_yc=hdResult.mmhtewm
-    }
 
     //资金托管
     let zjtgResult = data.zjtg || []
