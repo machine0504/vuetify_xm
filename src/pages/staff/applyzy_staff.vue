@@ -58,51 +58,6 @@
 				</template>
 			</template>
 			
-			<!-- 已登权利 -->
-			<!-- 首次抵押时，不显示此分组；二次抵押时，显示分组名称为：老抵押权。存量房抵押登记申请表v20201128-1 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'yd_ql'&&(ywdy.hddy.hdczqllb!='抵押权'||(ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '否'))">
-						<v-tab :href="`#tab_yd_ql_${index}`" :key="'index_yd_ql' + index">
-							<span v-if="ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '否'">老抵押权</span>
-							<span v-else>{{configName.group_yd_ql_name}}</span>
-							<span class="bit-hidden">{{initTabFn(`tab_yd_ql_${index}`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_yd_ql_${index}`" :key="'index_yd_ql' + index">
-							<ydQl2 :ref="`tab_yd_ql_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydQl2>
-						</v-tab-item>
-					</template>
-				</template>
-			</template>
-			
-			<!-- 已登人 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'yd_gr'">
-						<v-tab :href="`#tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
-							<span>{{configName.group_yd_gr_name}}</span>
-							<span class="bit-hidden">{{initTabFn(`tab_yd_gr_${index}`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
-							<ydGr2 :ref="`tab_yd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydGr2>
-						</v-tab-item>
-					</template>
-				</template>
-			</template>
-			
-			<!-- 家庭详情 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
-					<v-tab :href="`#tab_jtcy_0`">
-						<span>家庭成员</span>
-						<span class="bit-hidden">{{initTabFn(`tab_jtcy_0`)}}</span>
-					</v-tab>
-					<v-tab-item :value="`tab_jtcy_0`">
-						<homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`"></homedataxf>
-					</v-tab-item>
-				</template>
-			</template>
-			
 			<!-- 将登人 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
@@ -131,6 +86,38 @@
 						</v-tab>
 						<v-tab-item :value="`tab_jd_ql_${index}`" :key="'index_jd_ql' + index">
 							<jdQl2 :ref="`tab_jd_ql_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdQl2>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+			
+			<!-- 已登权利 -->
+			<!-- 首次抵押时，不显示此分组；二次抵押时，显示分组名称为：老抵押权。存量房抵押登记申请表v20201128-1 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-for="(sort, index) in pageConfig.sort">
+					<template v-if="sort.module == 'yd_ql'&&(ywdy.hddy.hdczqllb!='抵押权'||(ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '否'))">
+						<v-tab :href="`#tab_yd_ql_${index}`" :key="'index_yd_ql' + index">
+							<span v-if="ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '否'">老抵押权</span>
+							<span v-else>{{configName.group_yd_ql_name}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_yd_ql_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_yd_ql_${index}`" :key="'index_yd_ql' + index">
+							<ydQl2 :ref="`tab_yd_ql_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydQl2>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+			
+			<!-- 已登人 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-for="(sort, index) in pageConfig.sort">
+					<template v-if="sort.module == 'yd_gr'">
+						<v-tab :href="`#tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
+							<span>{{configName.group_yd_gr_name}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_yd_gr_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
+							<ydGr2 :ref="`tab_yd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydGr2>
 						</v-tab-item>
 					</template>
 				</template>
@@ -348,7 +335,6 @@ export default {
 		async getYwdyFn(callback) {
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 					this.ywdy = res;
-					console.log(5123,this.ywdy.hddy)
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
@@ -390,15 +376,7 @@ export default {
 				if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
 					url = '/businesslpb/getHouseDetail';
 				}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
-					if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
-						url = '/businesswqba/getwqba';
-					}else if(val.ywxl&&val.ywxl.indexOf('已认购议定')!=-1){
-						url = '/businesslpb/getblscqyxx';
-					}else if(this.ywdy.hddy.llywmc.indexOf('更内容')!=-1){
-						url = '/businesswqba/getwqba';
-					}else{
-						url = '/businesslpb/getHouseDetail';
-					}
+					url = '/businesslpb/getHouseDetail';
 				}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
 					url = '/spxf/business/house/info';
 				}
@@ -416,12 +394,6 @@ export default {
 						console.log(111231323,indexModulesData)
 						await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
 							indexModulesData = resModulesData;
-							//限制 添加当前为将登
-							if(this.ywdy.hddy.hdczqllb=='限制权'){
-								indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
-								indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
-								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'jd');
-							}
 							//获取房屋信息之后先保存一次,即先生成业务编号
 							console.log('初次保存的数据:',indexModulesData)
 							if (index == 0) {
@@ -470,11 +442,15 @@ export default {
 				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
 						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
 						//工作人员
-						this.isStaff =  this.$bit.isStaffFn(this.data,this.ywdy.hddy);
+						this.isStaff =  this.$bit.isStaffFn(this.modulesData,this.ywdy.hddy);
 						if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
-							console.log(123123)
 							if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).jdLen==0){
-								this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,{});
+								if(this.ywdy.hddy.hdczqllb=='限制权'){
+									this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy);
+								}else{
+									this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,{});
+								}
+								
 							}
 							if(this.ywdy.hddy.hdczqllb=='所有权'&&this.modulesData.jd_ql.syq.length==0){
 								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
@@ -483,7 +459,11 @@ export default {
 							}else if(this.ywdy.hddy.hdczqllb=='用益权'&&this.modulesData.jd_ql.yyq.length==0){
 								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
 							}else if(this.ywdy.hddy.hdczqllb=='限制权'&&this.modulesData.jd_ql.xzq.length==0){
-								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
+								if(this.ywdy.hddy.hdczqllb=='限制权'){
+									this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy);
+								}else{
+									this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
+								}
 							}
 							this.modulesData = this.$bit.initKDXXFn(this.modulesData);
 						}	
@@ -586,6 +566,7 @@ export default {
 			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案')?true:false;
 			console.log('同意状态:',this.confirmData)
 			
+			// 存量房
 			if(true){
 				if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					if(isCA){
