@@ -620,7 +620,7 @@ export default {
 				if(window.baseConfig.versionType.indexOf('北海') !== -1&&this.processData[0].zt==0&&!this.processData[0].tips){
 					for(let i = 0; res.ywrz.length > i; i++){
 						if(res.ywrz[i].tjfx=="打回"){//是否打回
-							this.processData[0].tips = res.ywrz[i].yjnr.replace("网签备案系统","网签备案系统:");
+							this.processData[0].tips = res.ywrz[i].yjnr.replace("网签备案系统","");
 							break
 						}
 					}
