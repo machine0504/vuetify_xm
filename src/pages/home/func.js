@@ -230,9 +230,10 @@ function menuRouter3(res, typeArray, shzt) {
                 fn: () => {
                     if (shzt === '已审核') {
                         //铜陵线下
-												if(window.baseConfig.versionType.indexOf('铜陵') !== -1&&JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
-													sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_tlxx');
-												}else if(JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'||JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='住建/房管'||JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='法院'){
+												// if(window.baseConfig.versionType.indexOf('铜陵') !== -1&&JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
+												// 	sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_tlxx');
+												// } 
+												if(JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'||JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='住建/房管'||JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='法院'){
                             sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_staff');
                         }
                         Vue.prototype.$bit.router.push(
