@@ -83,10 +83,10 @@
                 </v-list-item-content>
               </v-list-item>
               <v-list-item @click="carmerFold" v-if="cordovash">
-                <!-- <v-list-item-icon>
+                <v-list-item-icon>
                   <v-icon>mdi-smoke-detector</v-icon>
-                </v-list-item-icon> -->
-                <v-list-item-content>
+                </v-list-item-icon>
+                <v-list-item-content  style="margin-left:-32px">
                   <v-list-item-title>拍照上传</v-list-item-title>
                 </v-list-item-content>
               </v-list-item>
