@@ -51,7 +51,6 @@
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(ht, index) in htyl">
 					<template>
-						{{initTabFn(`tab_htyl_${index}`)}}
 						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
 							<span>{{ht.mc}}</span>
 							<span class="bit-hidden">{{initTabFn(`tab_htyl_${index}`)}}</span>
