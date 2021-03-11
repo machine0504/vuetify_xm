@@ -871,6 +871,17 @@ let translateBaseData = (data) => {
     //预售/现售信息
     let xsxxResult = data.xsxx || []
     xsxxResult = xsxxResult[0] || {}
+    if(!xsxxResult.zdsyqzzrq){
+        if(xsxxResult.zzzdsyqzzrq){
+            xsxxResult.zdsyqzzrq=xsxxResult.zdsyqzzrq+" 住宅:"+xsxxResult.zzzdsyqzzrq
+        }
+        if(xsxxResult.syzdsyqzzrq){
+            xsxxResult.zdsyqzzrq=xsxxResult.zdsyqzzrq+" 商业:"+xsxxResult.syzdsyqzzrq
+        }
+        if(xsxxResult.bgzdsyqzzrq){
+            xsxxResult.zdsyqzzrq=xsxxResult.zdsyqzzrq+" 办公:"+xsxxResult.bgzdsyqzzrq
+        }
+    }
 
     //附件信息
     let fjxxResult = data.fjxx || []
