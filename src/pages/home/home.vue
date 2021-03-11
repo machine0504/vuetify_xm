@@ -1476,23 +1476,10 @@ export default {
       ).initeTypeArray;
     },
     mylist() {
-			if(window.baseConfig.versionType.indexOf('盐城')!=-1&&JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
-				this.$router.push("list_lsjl");
-			}else if(JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
-        this.$router.push("list_tlxx");
-      }else{
-        this.$router.push("list_lsjl");
-      }
-      
+			this.$router.push("list_lsjl");
     },
 	myyslist() {
-		if(window.baseConfig.versionType.indexOf('盐城')!=-1&&JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
-			this.$router.push("list_yslsjl");
-		}else if(JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
-			this.$router.push("list_tlxx");
-		}else{
-			this.$router.push("list_yslsjl");
-		}
+		this.$router.push("list_yslsjl");
 	},
     //交易类业务查询
     transactionQuerylist() {
