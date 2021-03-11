@@ -17,7 +17,7 @@
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
 					<template v-if="sort.module == 'hd'">
-						<v-tab :href="`#tab_hd_${index}`" :key="'index_hd' + index">
+						<v-tab :href="`#tab_hd_${index}`" :key="'index_hd' + index" :title="configName.group_hd_name">
 							<span>{{configName.group_hd_name}}</span>
 							<span class="bit-hidden">{{initTabFn(`tab_hd_${index}`)}}</span>
 						</v-tab>
@@ -32,7 +32,7 @@
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
 					<template v-if="sort.module == 'yd_f'">
-						<v-tab :href="`#tab_yd_f_${index}`" :key="'index_yd_f' + index">
+						<v-tab :href="`#tab_yd_f_${index}`" :key="'index_yd_f' + index" :title="configName.group_yd_f_name">
 							<span>{{configName.group_yd_f_name}}</span>
 							<span class="bit-hidden">{{initTabFn(`tab_yd_f_${index}`)}}</span>
 						</v-tab>
@@ -47,7 +47,7 @@
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
 					<template v-if="sort.module == 'jd_f'">
-						<v-tab :href="`#tab_jd_f_${index}`" :key="'index_jd_f' + index">
+						<v-tab :href="`#tab_jd_f_${index}`" :key="'index_jd_f' + index" :title="configName.group_jd_f_name">
 							<span>{{configName.group_jd_f_name}}</span>
 							<span class="bit-hidden">{{initTabFn(`tab_jd_f_${index}`)}}</span>
 						</v-tab>
@@ -62,7 +62,7 @@
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
 					<template v-if="sort.module == 'jd_gr'&&modulesData.jd_gr.length>0">
-						<v-tab :href="`#tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
+						<v-tab :href="`#tab_jd_gr_${index}`" :key="'index_jd_gr' + index" :title="configName.group_jd_gr_name">
 							<span>{{configName.group_jd_gr_name}}</span>
 							<span class="bit-hidden">{{initTabFn(`tab_jd_gr_${index}`)}}</span>
 						</v-tab>
@@ -78,7 +78,7 @@
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
 					<template v-if="sort.module == 'jd_ql'&&((ywdy.hddy.hdczqllb=='所有权'&&modulesData.jd_ql.syq.length>0)||(ywdy.hddy.hdczqllb=='抵押权'&&modulesData.jd_ql.dyq.length>0)||(ywdy.hddy.hdczqllb=='用益权'&&modulesData.jd_ql.yyq.length>0)||(ywdy.hddy.hdczqllb=='限制权'&&modulesData.jd_ql.xzq.length>0))">
-						<v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index">
+						<v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index" >
 							<span v-if="ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '是'">抵押权</span>
 							<span v-else-if="ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '否'">新抵押权</span>
 							<span v-else>{{configName.group_jd_ql_name}}</span>
