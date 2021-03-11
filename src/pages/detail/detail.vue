@@ -60,13 +60,13 @@
 													  	v-model="modulesData.yd_ql.syq[0].fkfs"
 													  ></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1&&modulesData.yd_ql.syq[0].fkfs&&modulesData.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
 													<bit-input
 														disabled
 														required
 														uppercase
 														auto-grow
-														:label="fkmc"
+														label="首付款"
 														v-model="modulesData.yd_ql.syq[0].sfkje"
 														suffix="元"
 													></bit-input>
@@ -169,6 +169,18 @@
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled auto-grow date label="申请日期" v-model="modulesData.hd.cjsj"></bit-input>
+												</v-col>
+											</template>
+											<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input
+															disabled
+															required
+															auto-grow
+															label="注销原因"
+															v-model="modulesData.jd_ql.syq[0].sm"
+															:rules="formRules.NOEmpty"
+													></bit-input>
 												</v-col>
 											</template>
 										</v-row>

@@ -61,7 +61,8 @@
 
         <v-row cols="12">
             <v-col style="color:#c0c0c0;" cols="6">总金额</v-col>
-            <v-col cols="6" align="end">{{zje}}元</v-col>
+            <!-- <v-col cols="6" align="end">{{zje}}元</v-col> -->
+            <v-col cols="6" align="end">{{allList.zfzje}}元</v-col>
         </v-row>
         <v-row cols="12">
             <v-col style="color:#F0AD4E;font-size: 14px;" align="left">{{allList.zjjgxx}}</v-col>
