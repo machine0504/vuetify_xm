@@ -466,10 +466,11 @@ export default {
 		async backFn() {
 			document.activeElement.blur();
 			let current;
+			let components;
 			if(this.$route.matched[0]){
 				current = this.$route.matched[0].instances.default;
 			}
-			console.log(current)
+			console.log(current.$refs)
 			if(current&&current.ywdy&&current.ywdy.hddy.hdwzh=='首活动'){
 				if(current.btnType&&current.btnType.btns&&current.btnType.btns.length>0&&current.btnType.backFn!='否'&&JSON.stringify(current.btnType)!='{}'){
 					await this.$confirm('您还有信息未保存,是否继续返回?',[
@@ -480,6 +481,13 @@ export default {
 							text:'保存并返回',
 							onPress:async ()=>{
 								await this.$loading.show();
+								try{
+									if(current.$refs.tab_htwh_0&&current.$refs.tab_htwh_0[0]&&current.$refs.tab_htwh_0[0].saveHtNolog){
+										current.$refs.tab_htwh_0[0].saveHtNolog();
+									}
+								}catch(e){
+									//TODO handle the exception
+								}
 								await this.$bit.saveFn(current.modulesData,current.ywdy.hddy,current.ywxh,current.ywbh).then(async()=>{
 									if (this.$route.Path !== '/index') {
 										if (window.history.length > 1) {

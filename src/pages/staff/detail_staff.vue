@@ -155,7 +155,7 @@
 								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
 							</template>
 							<template v-else-if="ht.lj.indexOf('editContract') != -1">
-								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+								<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
 							</template>
 							<template v-else>
 								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
@@ -621,6 +621,7 @@ export default {
 		
 		//表单验证
 		formValidateFn(validate){
+			console.log(1238888)
 			if(validate == void 0){validate = false}
 			if(validate){
 				return validate;
