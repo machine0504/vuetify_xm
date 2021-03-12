@@ -108,7 +108,7 @@
                     <v-card-text class="pa-2 pb-3">
                       <v-row class="pa-0 ma-0">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzsh"></bit-input>
+                          <bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzshm"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input disabled auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
