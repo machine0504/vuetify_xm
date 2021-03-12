@@ -8,16 +8,16 @@
         <v-card outlined>
           <v-card-text class="pa-2 pb-3">
             <v-row class="pa-0 ma-0" v-for="(gr,index) in houseData.yd_gr" :key="index">
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"  v-if="gr.grlb=='出让方'">
                 <bit-input disabled auto-grow label="角色" v-model="gr.grlb"></bit-input>
               </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"  v-if="gr.grlb=='出让方'">
                 <bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
               </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"  v-if="gr.grlb=='出让方'">
                 <bit-input disabled auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
               </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"  v-if="gr.grlb=='出让方'">
                 <bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
               </v-col>
             </v-row>
@@ -143,7 +143,7 @@
                   </v-card>
                 </div>
               </template>
-              <template v-if="houseData.yd_ql.dyq!==null?houseData.yd_ql.dyq.length>0:false">
+              <!-- <template v-if="houseData.yd_ql.dyq!==null?houseData.yd_ql.dyq.length>0:false">
                 <div class="bit-title">
                   <bit-title type="b" title="抵押权"></bit-title>
                 </div>
@@ -277,7 +277,7 @@
                     </v-card-text>
                   </v-card>
                 </div>
-              </template>
+              </template> -->
             </div>
           </v-card-text>
         </v-card>

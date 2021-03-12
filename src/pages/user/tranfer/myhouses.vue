@@ -25,6 +25,23 @@
           hide-default-footer
           fixed-header
         >
+        <!-- 是否已查封 -->
+        		<template v-slot:item.sfcf="{ item }">
+						<!-- 业务办理 房 -->
+						<template>
+							<span v-if="item.sfcf == '是'" style="color: #ff5252;font-weight: 700;">{{ item.sfcf }}</span>
+							<span v-else style="font-weight: 700;">{{ item.sfcf }}</span>
+						</template>
+					</template>
+				
+					<!-- 是否已抵押 -->
+					<template v-slot:item.sfdy="{ item }">
+						<!-- 业务办理 房 -->
+						<template>
+							<span v-if="item.sfdy == '是'" style="color: #ff5252;font-weight: 700;">{{ item.sfdy }}</span>
+							<span v-else style="font-weight: 700;">{{ item.sfdy }}</span>
+						</template>
+					</template>
         		<!-- 备注 -->
 					<template v-slot:item.bz="{ item }">
 						<!-- 业务办理 房 -->
@@ -144,6 +161,8 @@ export default {
                 class: "bit-table-header",
                 value: "zl",
               },
+              { text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
+              { text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
               {
                 text: "操作",
                 align: "center",
