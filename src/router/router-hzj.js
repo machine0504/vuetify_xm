@@ -151,6 +151,11 @@ export default [
 		path: '/workReport',
 		name: 'workReport', 
 		component: ( ) => import( '@/pages/report/workReport' ),
+	}, {
+		path: '/ycxxDevice',
+		name: 'ycxxDevice', 
+		component: ( ) => import( '@/pages/ext-device/ycxxDevice' ),
 	}, 
+	
 	
 ] 

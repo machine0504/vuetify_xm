@@ -917,13 +917,18 @@ export default {
                                 inputDom.innerHTML = `<img class="fj-img print-display-none" src=""/>`
                             }
                         } else {
-                            if(this.llywmc&&this.llywmc.indexOf("更内容")!=-1&&this.htlx.indexOf("HTMB-MMHT-QFQF")!=-1){
-                                var ikey1=inputDomCfg.valueKey.key
-                                if(ikey1.indexOf("httk")!=-1){
-                                    //var iclassVal = inputDom.getAttribute("class");
-                                    //iclassVal = iclassVal.replace("color-blue","color-red");
-                                    //inputDom.setAttribute("class",iclassVal );
-                                    //console.info('inputDomCfg',inputDomCfg)
+                            var ikey1=inputDomCfg.valueKey.key
+                            if(this.llywmc&&this.llywmc.indexOf("更内容")!=-1&&this.htlx.indexOf("HTMB-MMHT-QFQF")!=-1
+                                &&(ikey1.indexOf("httk_fj#")!=-1||ikey1.indexOf("httk3_0#")!=-1||ikey1.indexOf("httk3_3#")!=-1
+                                    ||ikey1.indexOf("httk3_4#")!=-1 ||ikey1.indexOf("httk3_5#")!=-1 ||ikey1.indexOf("httk4_y#")!=-1
+                                    ||ikey1.indexOf("httk4_g#")!=-1 ||ikey1.indexOf("httk5_3#")!=-1 ||ikey1.indexOf("httk6_1#")!=-1
+                                    ||ikey1.indexOf("httk8_3#")!=-1 ||ikey1.indexOf("httk10_y#")!=-1 ||ikey1.indexOf("httk2_6#")!=-1
+                                )
+                            ){
+                                    var iclassVal1 = inputDom.getAttribute("class");
+                                    iclassVal1 = iclassVal1.replace("color-blue","color-red");
+                                    inputDom.setAttribute("class",iclassVal1 );
+                                    console.info('inputDomCfg',inputDomCfg)
                                     if (isFindValue) {
                                         inputDomCfg.value = targetValue
                                         this.setInputDomInnerText(inputDom, targetValue)
@@ -934,7 +939,9 @@ export default {
                                     if(!onlyYwInfo&&this.isEditable){
                                         htisEditableList[inputId]=true
                                     }
-                                }
+
+                                    this.setInputDomInnerText(inputDom)
+
                             }else{
                                 if (isFindValue) {
                                     inputDomCfg.value = targetValue
@@ -1097,8 +1104,10 @@ export default {
                 return
             }
 
-            for (let inputId in this.inputCfgInfo) {
-                this.inputCfgInfo[inputId].value=inputCfgInfoList[inputId].value
+            for (let inputId in this.inputCfgInfo){
+                if(this.inputCfgInfo[inputId]&&inputCfgInfoList[inputId]){
+                    this.inputCfgInfo[inputId].value=inputCfgInfoList[inputId].value
+                }
             }
 
             //使用原始html更新dom，防止用户自行修改html
@@ -1147,7 +1156,7 @@ export default {
                     //单位数据
                     newDwData[inputId] = newData
 
-                    console.log(newData)
+                    //console.log(newData)
                     //个人数据
                     let repeatItemIndex = null
                     newGrData[inputId] = newGrData[inputId] || []
@@ -1196,6 +1205,13 @@ export default {
             if(this.htlx.indexOf("HTMB-MMHT")==-1){
                 return
             }
+
+            for (let inputId in this.inputCfgInfo){
+                if(this.inputCfgInfo[inputId]&&inputCfgInfoList[inputId]){
+                    this.inputCfgInfo[inputId].value=inputCfgInfoList[inputId].value
+                }
+            }
+
             //使用原始html更新dom，防止用户自行修改html
             // this.updateHtmlBeforeSave()
 
@@ -1371,12 +1387,7 @@ export default {
                 this.llywmc=this.ywInfo['hd']['llywmc']
 
                 if(this.llywmc&&this.llywmc.indexOf("更内容")!=-1&&this.htlx.indexOf("HTMB-MMHT-QFQF")!=-1){
-                    delete this.ywInfo['httk']
-                    delete this.ywInfo['httk1_1']
-                    delete this.ywInfo['httk1_2']
-                    delete this.ywInfo['httk1_3']
-                    delete this.ywInfo['httk2_1']
-                    delete this.ywInfo['httk2_2']
+
                     delete this.ywInfo['httk3_0']
                     delete this.ywInfo['httk3_3']
                     delete this.ywInfo['httk3_4']
