@@ -399,9 +399,12 @@ export default {
 						//工作人员 
 						this.isStaff =  this.$bit.isStaffFn(this.data,this.ywdy.hddy);
 						if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
-							console.log(123123)
 							if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).jdLen==0){
-								this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,{});
+								if(this.ywdy.hddy.hdczqllb=='限制权'){
+									this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy);
+								}else{
+									this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,{});
+								}	
 							}
 							if(this.ywdy.hddy.hdczqllb=='所有权'&&this.modulesData.jd_ql.syq.length==0){
 								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
@@ -410,7 +413,11 @@ export default {
 							}else if(this.ywdy.hddy.hdczqllb=='用益权'&&this.modulesData.jd_ql.yyq.length==0){
 								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
 							}else if(this.ywdy.hddy.hdczqllb=='限制权'&&this.modulesData.jd_ql.xzq.length==0){
-								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
+								if(this.ywdy.hddy.hdczqllb=='限制权'){
+									this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy);
+								}else{
+									this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
+								}
 							}
 							this.modulesData = this.$bit.initKDXXFn(this.modulesData);
 						}	
@@ -506,15 +513,14 @@ export default {
 		},
 		//按钮判断
 		btnTypeFn(){
-			//资规工作人员发起 无分享 
-			//存量房主发起 存量房主->买方确认->存量房主提交
+			//工作人员发起 无分享 
 			this.btnType = {};
 			
 			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'&&this.modulesData.sfcjdyyw=='是')?true:false;
 			console.log('同意状态:',this.confirmData)
 			
 			// 存量房
-			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+			if(true){
 				if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					if(isCA){
 						//目前串案 就只有买卖抵 买方分享二维码给银行
