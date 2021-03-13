@@ -145,7 +145,7 @@
 			  append-outer-icon="mdi-card-account-details-outline"
               @click:append-outer="cardOCR"
             ></bit-input>
-			<v-dialog v-model="dialog" max-width="290">
+			      <v-dialog v-model="dialog" max-width="290">
               <v-list>
                 <v-list-item-group color="primary">
                   <v-list-item style="relative">
@@ -459,7 +459,7 @@ export default {
                 idcardstr: v,
               })
               .then((res) => {
-				this.searchData.grqch=res.name.result
+				  this.searchData.grqch=res.name.result
 		  		this.searchData.zjhm=res.idcard_number.result
 			  });
           });
