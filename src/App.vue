@@ -166,30 +166,31 @@ export default {
 	  dqjs:'',
 	  grqch:'',
 	  homedata:[],
-			overlay_city:false,
-			routerShow: true,
-			dialog: true,
-			//盐城帮助文档
-			helpDoc:false,
-			appShow: true,
-			dqversion: '',
-			fwversion: '',
-			updateData: {
-				name: '',
-				version: '',
-				date: '',
-				fileName: '',
-				downUrl: '',
-				desc: '',
-				loaded: 0,
-				total: 0,
-				progress: 0,
-				await: true
-			},
-			dqCity: '',
-			cityOpts: [],
-			isShowBackTop:false,
-			changeCityToPath:null
+		overlay_city:false,
+		routerShow: true,
+		dialog: true,
+		//盐城帮助文档
+		helpDoc:false,
+		appShow: true,
+		dqversion: '',
+		fwversion: '',
+		updateData: {
+			name: '',
+			version: '',
+			date: '',
+			fileName: '',
+			downUrl: '',
+			desc: '',
+			loaded: 0,
+			total: 0,
+			progress: 0,
+			await: true
+		},
+		dqCity: '',
+		cityOpts: [],
+		isShowBackTop:false,
+		changeCityToPath:null,
+		externalDevicesRef:null
 		};
 	},
 	provide () {
