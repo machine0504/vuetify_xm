@@ -149,7 +149,7 @@
 								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
 							</template>
 							<template v-else-if="ht.lj.indexOf('editContract') != -1">
-								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+								<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
 							</template>
 							<template v-else>
 								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
@@ -805,6 +805,7 @@ export default {
 													color: '#FF9652',
 													fn: async () => {
 														if(this.formValidateFn()){
+															this.saveHtcol();//保存合同字段
 															//pc下签字
 															if(this.$bit.deviceType=='PC'){
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
@@ -855,6 +856,7 @@ export default {
 													color: '#FF9652',
 													fn: async () => {
 														if(this.formValidateFn()){
+															this.saveHtcol();//保存合同字段
 															//pc下签字
 															if(this.$bit.deviceType=='PC'){
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
@@ -1324,6 +1326,15 @@ export default {
 				},150)
 			}else{
 				this.hiddenLoadFn(false);
+			}
+		},
+		async saveHtcol(){
+			try {
+				if(this.$refs['tab_htwh_0']){
+					this.$refs['tab_htwh_0'][0].saveHtNolog()
+				}
+			}catch (err){
+
 			}
 		},
 		//刷新

@@ -151,7 +151,7 @@
 								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
 							</template>
 							<template v-else-if="ht.lj.indexOf('editContract') != -1">
-								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+								<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
 							</template>
 							<template v-else>
 								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
@@ -603,6 +603,7 @@ export default {
 											config3: `请分享二维码给${this.configName.jdStr}授权`
 										}
 										await this.$loading.show();
+										this.saveHtcol();//保存合同字段
 										await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 											await this.$loading.hide();
 											this.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_jd', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=${this.ywxh}&ywbh=${this.ywbh}`);
@@ -628,6 +629,7 @@ export default {
 											config3: `请分享二维码给${this.configName.jdStr}授权`
 										}
 										await this.$loading.show();
+										this.saveHtcol();//保存合同字段
 										await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 											await this.$loading.hide();
 											this.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_jd', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=${this.ywxh}&ywbh=${this.ywbh}`);
@@ -647,6 +649,7 @@ export default {
 												config22: this.ywbh,
 												config3: `请分享二维码给${this.configName.ydStr}${this.configName.jdStr}确认`
 											}
+											this.saveHtcol();//保存合同字段
 											await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 												await this.$loading.hide();
 												this.$bit.shareCodeFn(shareConfig, '/validatecode_zjr', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=${this.ywxh}&ywbh=${this.ywbh}`);
@@ -749,6 +752,15 @@ export default {
 				},150)
 			}else{
 				this.hiddenLoadFn(false);
+			}
+		},
+		async saveHtcol(){
+			try {
+				if(this.$refs['tab_htwh_0']){
+					this.$refs['tab_htwh_0'][0].saveHtNolog()
+				}
+			}catch (err){
+
 			}
 		}
 	}

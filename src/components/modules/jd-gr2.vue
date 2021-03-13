@@ -220,8 +220,11 @@
 											></bit-radio>
 										</v-col>
 										<!-- 家庭成员 -->
-										<template v-if="(isStaff == '是' || isMiddleman == '是'||($bit.isMiddlemanOrStaffFqFn(data)&&$bit.isBRFn(gr))) &&$bit.isGRFn(gr.zjlb)&&gr.zjhm.length==18">
+										<template v-if="(isMiddleman == '是'||($bit.isMiddlemanOrStaffFqFn(data)&&$bit.isBRFn(gr))) &&$bit.isGRFn(gr.zjlb)&&gr.zjhm.length==18">
 											<familyMembers :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
+										</template>
+										<template v-if="(isStaff == '是'||($bit.isMiddlemanOrStaffFqFn(data)&&$bit.isBRFn(gr))) &&$bit.isGRFn(gr.zjlb)&&gr.zjhm.length==18">
+											<familyMembersStaff :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembersStaff>
 										</template>
 									</template>
 									<!-- 经办人 -->
@@ -323,6 +326,7 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import familyMembers from '@/components/modules/familyMembers.vue';
+import familyMembersStaff from '@/components/modules/familyMembersStaff.vue';
 import QRCode from "qrcodejs2";
 export default {
 	name: 'jd_gr2',
@@ -368,7 +372,7 @@ export default {
 			default: false
 		}
 	},
-	components: {familyMembers},
+	components: {familyMembers,familyMembersStaff},
 	data() {
 		return {
 			formRules,
