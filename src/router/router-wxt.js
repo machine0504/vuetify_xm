@@ -197,6 +197,7 @@ export default [ {
 		name: 'list_qf',
 		component: ( ) => import( '@/pages/list/list_qf' ),
 		meta: {
+			keepAlive: true,
 			auth: true
 		}
 	}, {
@@ -204,6 +205,7 @@ export default [ {
 		name: 'list_xf',
 		component: ( ) => import( '@/pages/list/list_xf' ),
 		meta: {
+			keepAlive: true,
 			auth: true
 		}
 	}, {
@@ -211,6 +213,7 @@ export default [ {
 		name: 'list_clf',
 		component: ( ) => import( '@/pages/list/list_clf' ),
 		meta: {
+			keepAlive: true,
 			auth: true
 		}
 	}, {
@@ -218,6 +221,7 @@ export default [ {
 		name: 'list_staff',
 		component: ( ) => import( '@/pages/staff/list_staff' ),
 		meta: {
+			keepAlive: true,
 			auth: true
 		}
 	}, {
