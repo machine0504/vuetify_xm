@@ -13,7 +13,7 @@
         <!--输入框提示信息-->
         <v-dialog v-model="editInputValueDialog"
                   persistent
-                  max-width="500">
+                  max-width="1000">
             <v-card>
                 <v-card-title>输入内容</v-card-title>
                 <v-card-text class="pa-0">
@@ -381,6 +381,8 @@ export default {
             } else if (inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
                 this.tmpInputConfig = inputConfig
                 this.tmpInputValue = this.tmpInputConfig.value
+                this.tmpInputValue=this.tmpInputValue.replace(/<br>/g, '\n').replace(/&#12288;/g, '&nbsp;&nbsp;&nbsp;').replace(/&nbsp;/g, ' ')
+                //this.tmpInputValue=this.tmpInputValue.replace(/<br>/g, '\n').replace(/&#160;/g, ' ')
                 this.tmpDwInputHistory = this.history.publicData[inputId] || []
                 if(!this.tmpDwInputHistory||this.tmpDwInputHistory.length==0){
                     this.tmpDwInputHistory = historyList.publicData[inputId] || []
@@ -391,9 +393,6 @@ export default {
                         this.tmpInputHistory = historyList.privateData[inputId] || []
                     }
                 }
-
-                console.log( this.tmpDwInputHistory)
-
                 this.tmpIsUseHistory = inputConfig.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY;
 
                 this.tmpInputConfig = inputConfig
@@ -523,17 +522,20 @@ export default {
             //dom赋值并更新到配置信息中
             let inputDom = document.getElementById(this.tmpInputConfig.id)
             if (inputDom) {
+                let repTmpInputValue=this.tmpInputValue
+                repTmpInputValue=repTmpInputValue.replace(/\n/g, '<br>').replace(/ /g, '&nbsp;').replace(/&nbsp;&nbsp;&nbsp;/g, '&#12288;')
+                //repTmpInputValue=repTmpInputValue.replace(/\n/g, '<br>').replace(/ /g, '&#160;').replace(/&nbsp;/g, '&#160;')
                 inputCfgInfoList[this.tmpInputConfig.id]= {
                     ...inputCfgInfoList[this.tmpInputConfig.id],
-                    value: this.tmpInputValue
+                    value: repTmpInputValue
                 }
                 this.inputCfgInfo[this.tmpInputConfig.id] = {
                     ...this.inputCfgInfo[this.tmpInputConfig.id],
-                    value: this.tmpInputValue
+                    value: repTmpInputValue
                 }
 
 
-                this.setInputDomInnerText(inputDom, this.tmpInputValue)
+                this.setInputDomInnerText(inputDom, repTmpInputValue)
             }
             //还原状态
             this.tmpInputValue = ''
@@ -984,6 +986,8 @@ export default {
                             }
                             inputDomCfg.value = text
                             this.setInputDomInnerText(inputDom, text)
+                            this.inputCfgInfo[inputId] = inputDomCfg
+                            inputCfgInfoList[inputId]=inputDomCfg
                         }else  if (!inputDomCfg.value && this.history && this.history.privateData && this.history.privateData[inputId]) {
                             let text = this.history.privateData[inputId]
                             if (text instanceof Array) {
@@ -996,6 +1000,8 @@ export default {
                             }
                             inputDomCfg.value = text
                             this.setInputDomInnerText(inputDom, text)
+                            this.inputCfgInfo[inputId] = inputDomCfg
+                            inputCfgInfoList[inputId]=inputDomCfg
                         } else {
                             this.setInputDomInnerText(inputDom,inputDomCfg.value)
                         }
@@ -1194,10 +1200,10 @@ export default {
 
         },
         /**
-         *  保存按钮
+         *  自動保存
          */
         async saveHtNolog() {
-						console.log(123123999288888888)
+			//console.log(123123999288888888)
             //console.info(this.isEditable)
             //console.info(this.htlx)
             if (!this.isEditable) {
