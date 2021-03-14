@@ -7,28 +7,14 @@
 					<!-- 现房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('现房') != -1">
 						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
-						<bit-input
-							class="search-input"
-							v-model="searchData.zjhm"
-							required
-							auto-grow
-							label="证件号码"
-							placeholder="请输入证件号码"
-						></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 					</template>
 				</div>
 				<div class="r">
 					<!-- 存量房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
-						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
-						<bit-input
-							class="search-input"
-							v-model="searchData.zjhm"
-							required
-							auto-grow
-							label="证件号码"
-							placeholder="请输入证件号码"
-						></bit-input>
+						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 					</template>
 					<!-- 现房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('现房') != -1">
@@ -37,20 +23,13 @@
 					<!-- 期房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1">
 						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
-						<bit-input
-							class="search-input"
-							v-model="searchData.zjhm"
-							required
-							auto-grow
-							label="证件号码"
-							placeholder="请输入证件号码"
-						></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 					</template>
-					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="getDwListByZjhmFn">
+					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1">
 						<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-card-account-details-outline</v-icon>
 						读取身份证
 					</v-btn>
-					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn2">
 						<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 						搜索
 					</v-btn>
@@ -168,6 +147,27 @@
 		</template>
 		<!-- 申请按钮 -->
 		<div class="create-btn-div" v-if="showSelect"><span class="create-btn" title="申请" @click.prevent="goApplyFn1">申请</span></div>
+		<!-- 单位列表 -->
+		<template>
+			<v-dialog v-model="dwlistDialog" scrollable  width="700px">
+				<v-card>
+					<v-card-title>
+						<span style="color: ;font-size: 16px;">请选择身份</span>
+						<v-spacer></v-spacer>
+						<v-btn small depressed text color="error" @click="dwlistDialog = false"><span style="font-weight: 500;font-size: 20px;letter-spacing: 2px;">关闭</span></v-btn>
+					</v-card-title>
+					<v-card-text> 
+					<v-list>
+						<v-list-item-group>
+							<v-list-item v-for="(item,index) in dwlistData" :key="index" @click="searchFn1(item)">
+								<span>{{item.dwlb}}:</span><span>{{item.dwqch}}</span>
+							</v-list-item>
+						</v-list-item-group>
+					</v-list>
+					</v-card-text>
+				</v-card>
+			</v-dialog>
+		</template>
 	</div>
 </template>
 
@@ -197,21 +197,12 @@ export default {
 				dqdwlb: '',
 				zjhm: '',
 				zl: ''
-			}
+			},
+			dwlistDialog:false,
+			dwlistData:[]
 		};
 	},
-	created() {
-		//回车事件
-		if (this.$bit.deviceType == 'PC') {
-			this.$nextTick(() => {
-				document.onkeydown = e => {
-					if (e.keyCode == 13) {
-						this.searchFn();
-					}
-				};
-			});
-		}
-	},
+	created() {},
 	watch: {
 		showSelect(val) {
 			this.headerFn(val);
@@ -526,7 +517,7 @@ export default {
 			});
 		},
 		//存量房获取数据
-		async getListDataCLFFn(searchObj,callback) {
+		async getListDataCLFFn(searchObj, callback) {
 			await this.$http.post('/v2/business/bdc/house/list', { ...searchObj, ywxh: this.ywxh, houseType: '存量房' }, { bitload: false }).then(async res => {
 				this.listData = res.filter(val => {
 					val.uuid = this.$bit.uuid();
@@ -540,7 +531,7 @@ export default {
 			});
 		},
 		//期房获取数据
-		async getListDataQFFn(searchObj,callback) {
+		async getListDataQFFn(searchObj, callback) {
 			await this.$http.post('/businesslpb/getLpbZh1', { ...searchObj, ywxh: this.ywxh, ...this.pageData }, { bitload: false }).then(async res => {
 				this.listData = res.zh1.filter(val => {
 					val.uuid = this.$bit.uuid();
@@ -554,7 +545,7 @@ export default {
 			});
 		},
 		//现房获取数据
-		async getListDataXFFn(searchObj,callback) {
+		async getListDataXFFn(searchObj, callback) {
 			await this.$http.post('/spxf/business/house/list', { ...searchObj, ywxh: this.ywxh, ...this.pageData }, { bitload: false }).then(async res => {
 				this.listData = res.filter(val => {
 					val.uuid = this.$bit.uuid();
@@ -567,45 +558,27 @@ export default {
 				}
 			});
 		},
-		//搜索
-		async searchFn() {
-			let searchObj = {};
-			await document.activeElement.blur();
-			if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
-				if (this.searchData.zjhm == '' || !this.searchData.zjhm) {
-					await this.$message.warning('请输入证件号码!');
-					return false;
-				}
-				await this.$loading.show();
-				this.pageData.currPageNo = 1;
-				await this.getListDataCLFFn(searchObj);
-			} else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
-				if (this.searchData.grqch == '' || !this.searchData.grqch) {
-					await this.$message.warning('请输入证件号码!');
-					return false;
-				}
-				if (this.searchData.zjhm == '' || !this.searchData.zjhm) {
-					await this.$message.warning('请输入证件号码!');
-					return false;
-				}
-				await this.$loading.show();
-				this.pageData.currPageNo = 1;
-				await this.getListDataQFFn(searchObj);
-			} else if (this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
-				if (this.searchData.grqch == '' || !this.searchData.grqch) {
-					await this.$message.warning('请输入全称!');
-					return false;
-				}
-				if (this.searchData.zjhm == '' || !this.searchData.zjhm) {
-					await this.$message.warning('请输入证件号码!');
-					return false;
-				}
-				await this.$loading.show();
-				this.pageData.currPageNo = 1;
-				await this.getListDataXFFn(searchObj);
+		//搜索1
+		//1.输入全称 证件号码
+		//2.实名认证
+		//3.查询单位
+		//4.选择身份以人查房
+		async searchFn1() {
+				
+		},
+		//搜索2
+		async searchFn2() {
+			if(!this.searchData.grqch||this.searchData.grqch ==''||this.searchData.grqch ==' '||this.searchData.grqch ==null||this.searchData.grqch ==undefined){
+				await this.$message.warning('请输入全称!');
+				return false;
 			}
-			this.$loading.hide();
-			console.log('搜索条件:',this.searchData)
+			if(!this.searchData.zjhm||this.searchData.zjhm ==''||this.searchData.zjhm ==' '||this.searchData.zjhm ==null||this.searchData.zjhm ==undefined){
+				await this.$message.warning('请输入证件号码!');
+				return false;
+			}
+			await this.smrzFn(async ()=>{
+				await this.getDwListByZjhmFn()
+			})
 		},
 		//申请业务
 		async goApplyFn(item) {
@@ -756,10 +729,44 @@ export default {
 			return sfcj;
 		},
 		//根据身份证查单位列表
-		async getDwListByZjhmFn(){
-			await this.$http.post('/businesszy/getDwListByZjhm',{zjhm:'513021198907262174'}).then(async res=>{
-				console.log(res)
-			})
+		async getDwListByZjhmFn() {
+			// await this.$http.post('/businesszy/getDwListByZjhm', { zjhm: '513021198907262174' }).then(async res => {
+			// 	console.log(res);
+			// });
+			let res = [
+				{
+					dwlb:'有房单位',
+					dwqch:'测试有房单位',
+					zjhm:'123456789'
+				}
+			]
+			if(this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
+				this.dwlistData = [...res,{dwlb:'个人',dwqch:'朱艳',zjhm:'320924199005087180'}];
+				this.dwlistDialog = true;
+			}else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1){
+				this.dwlistData = [...res];
+				this.dwlistDialog = true;
+			}else if(this.ywdy.hddy.llywmc.indexOf('现房') != -1){
+				this.dwlistData = [...res];
+				this.dwlistDialog = true;
+			}
+			
+		},
+		//实名认证
+		async smrzFn(callback){
+			// let externalDevices = this.$root.$children[0].$refs.externalDevices;
+			// if(externalDevices){
+			// 	externalDevices.openFn(async (res)=>{
+			// 		console.log(res)
+			// 	});
+			// }
+			if(callback){
+				callback()
+			}
+		},
+		//身份证识别
+		async sfzFn(callback){
+			
 		}
 	}
 };
