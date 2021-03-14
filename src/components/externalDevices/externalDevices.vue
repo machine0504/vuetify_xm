@@ -68,7 +68,7 @@ export default {
 					};
 					//接收到消息的回调方法
 					that.websocket.onmessage = function(event) {
-						var received_msg = event.data;
+						that.wsAccept(event.data)
 					};
 					// 连接关闭的回调方法
 					that.websocket.onclose = function() {
@@ -89,6 +89,18 @@ export default {
 			}else{
 				this.$message.warning('请输入联机编号!');
 			}			
+		},
+		//发送回消息
+		wsSend(data){
+			if(this.websocket){
+				this.websocket.send(data);
+			}else{
+				//。。。
+			}
+		},
+		//接收消息
+		wsAccept(data){
+			
 		},
 		//打开
 		openFn() {
