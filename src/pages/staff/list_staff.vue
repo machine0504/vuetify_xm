@@ -692,13 +692,7 @@ export default {
 					//多套时,权利人必须一致
 					if (index > 0) {
 						if (this.$bit.isGRFn(val)) {
-							if (
-								!(
-									this.$bit.isAequalB(val.grqch, this.selected[0].grqch) &&
-									this.$bit.isAequalB(val.zjlb, this.selected[0].zjlb) &&
-									this.$bit.isAequalB(val.zjhm, this.selected[0].zjhm)
-								)
-							) {
+							if (!(this.$bit.isAequalB(val.grqch, this.selected[0].grqch)&&this.$bit.isAequalB(val.zjlb, this.selected[0].zjlb)&&this.$bit.isAequalB(val.zjhm, this.selected[0].zjhm))) {
 								canNext = false;
 								tipTxt = '多套不动产的权利人应一致!';
 							}
@@ -752,36 +746,36 @@ export default {
 		},
 		//根据身份证查单位列表
 		async getDwListByZjhmFn(gr) {
-			// await this.$http.post('/businesszy/getDwListByZjhm', { zjhm: gr.zjhm }).then(async res => {
-			// 	console.log(res);
-			// });
-			let res = [
-				{
-					dwlb:'有房单位',
-					grqch:'测试有房单位',
-					zjhm:'123456789'
-				}
-			]
-			if(this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
-				this.dwlistData = [...res,{dwlb:'个人',grqch:'刘青青',zjhm:'320902198109070022'}];
-				if(this.dwlistData.length==1){
-					this.searchFn(this.dwlistData[0]);
-				}else if(this.dwlistData.length>1){
-					this.dwlistDialog = true;
+			await this.$http.post('/businesszy/getDwListByZjhm', { zjhm: gr.zjhm }).then(async response => {
+				let res = [];
+				response.forEach(val=>{
+					res.push({
+						dwlb:val.dwlb,
+						grqch:val.dwqch?val.dwqch:(val.grqch?val.grqch:''),
+						zjhm:val.zjhm
+					})
+				})
+				if(this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
+					this.dwlistData = [...res,{dwlb:'个人',grqch:gr.grqch,zjhm:gr.zjhm}];
+					if(this.dwlistData.length==1){
+						this.searchFn(this.dwlistData[0]);
+					}else if(this.dwlistData.length>1){
+						this.dwlistDialog = true;
+					}	
+				}else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1){
+					if(this.dwlistData.length==1){
+						this.searchFn(this.dwlistData[0]);
+					}else if(this.dwlistData.length>1){
+						this.dwlistDialog = true;
+					}	
+				}else if(this.ywdy.hddy.llywmc.indexOf('现房') != -1){
+					if(this.dwlistData.length==1){
+						this.searchFn(this.dwlistData[0]);
+					}else if(this.dwlistData.length>1){
+						this.dwlistDialog = true;
+					}	
 				}	
-			}else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1){
-				if(this.dwlistData.length==1){
-					this.searchFn(this.dwlistData[0]);
-				}else if(this.dwlistData.length>1){
-					this.dwlistDialog = true;
-				}	
-			}else if(this.ywdy.hddy.llywmc.indexOf('现房') != -1){
-				if(this.dwlistData.length==1){
-					this.searchFn(this.dwlistData[0]);
-				}else if(this.dwlistData.length>1){
-					this.dwlistDialog = true;
-				}	
-			}	
+			});
 		},
 		//实名认证
 		async smrzFn(callback){

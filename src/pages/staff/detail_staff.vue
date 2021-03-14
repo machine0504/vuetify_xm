@@ -531,18 +531,21 @@ export default {
 									str: `保存`,
 									color: '#FF9652',
 									fn: async () => {
-										await this.$loading.show();
-										await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-											await this.$loading.hide();
-											await this.$confirm('保存成功!',[{text:'知道了'}])
-										})
+										if(this.formValidateFn()){
+											await this.$loading.show();
+											await this.dealJtcyFn();
+											await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+												await this.$loading.hide();
+												await this.$confirm('保存成功!',[{text:'知道了'}])
+											})
+										}	
 									}
 								},
 								{
 									str: `下一步`,
 									color: '#FF9652',
 									fn: async () => {
-										if(this.formValidateFn()){
+										if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 											await this.$loading.show();
 											await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 												await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
@@ -567,13 +570,14 @@ export default {
 									str: `保存`,
 									color: '#FF9652',
 									fn: async () => {	
-										await this.dealJtcyFn();
-										console.log(this,this.formValidateFn(),this.modulesData)
-										// await this.$loading.show();
-										// await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-										// 	await this.$loading.hide();
-										// 	await this.$confirm('保存成功!',[{text:'知道了'}])
-										// })
+										if(this.formValidateFn()){
+											await this.$loading.show();
+											await this.dealJtcyFn();
+											await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+												await this.$loading.hide();
+												await this.$confirm('保存成功!',[{text:'知道了'}])
+											})
+										}	
 									}
 								},
 								{
