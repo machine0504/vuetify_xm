@@ -238,7 +238,7 @@ export default {
                 .replace(/^整$/, '零元整');
         },
         listItemClick(item) {
-            this.val = item
+            this.val = item.replace(/<br>/g, '\n').replace(/&#12288;/g, '&nbsp;&nbsp;&nbsp;').replace(/&nbsp;/g, ' ')
         },
         keyDownEvent(event) {
             if (event.key === 'Enter') {

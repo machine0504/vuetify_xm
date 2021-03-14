@@ -221,10 +221,10 @@
 										</v-col>
 										<!-- 家庭成员 -->
 										<template v-if="(isMiddleman == '是'||($bit.isMiddlemanOrStaffFqFn(data)&&$bit.isBRFn(gr))) &&$bit.isGRFn(gr.zjlb)&&gr.zjhm.length==18">
-											<familyMembers :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
+											<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
 										</template>
 										<template v-if="(isStaff == '是'||($bit.isMiddlemanOrStaffFqFn(data)&&$bit.isBRFn(gr))) &&$bit.isGRFn(gr.zjlb)&&gr.zjhm.length==18">
-											<familyMembersStaff :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembersStaff>
+											<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembersStaff>
 										</template>
 									</template>
 									<!-- 经办人 -->
@@ -411,10 +411,29 @@ export default {
 			this.scanShow = false;
 		},
 		reset() {
+			if(this.$refs.form_family_members_staff){
+				this.$refs.form_family_members_staff[0].reset();
+			}
+			if(this.$refs.form_family_members){
+				this.$refs.form_family_members[0].reset();
+			}
 			this.$refs.form_jd_gr2.reset();
 		},
 		validate() {
-			return this.$refs.form_jd_gr2.validate();
+			if(this.$refs.form_family_members_staff){
+				return this.$refs.form_jd_gr2.validate()&&this.$refs.form_family_members_staff[0].validate();
+			}else if(this.$refs.form_family_members){
+				return this.$refs.form_jd_gr2.validate()&&this.$refs.form_family_members[0].validate();
+			}else{
+				return this.$refs.form_jd_gr2.validate();
+			}	
+		},
+		dealJtcyFn(){
+			if(this.$refs.form_family_members_staff){
+				this.$refs.form_family_members_staff[0].dealJtcyFn();
+			}else if(this.$refs.form_family_members){
+				this.$refs.form_family_members[0].dealJtcyFn();
+			}
 		},
 		//获取getGrlbDic
 		async getGrlbDicFn(data) {
