@@ -189,8 +189,7 @@ export default {
 		dqCity: '',
 		cityOpts: [],
 		isShowBackTop:false,
-		changeCityToPath:null,
-		externalDevicesRef:null
+		changeCityToPath:null
 		};
 	},
 	provide () {
@@ -200,8 +199,7 @@ export default {
 			fnScan:this.fnScan,
 			handleFiles:this.handleFiles,
 			refreshCurrentPageFn:this.refreshCurrentPageFn,
-			hiddenLoadFn:this.hiddenLoadFn,
-			externalDevicesRef:this.externalDevicesRef
+			hiddenLoadFn:this.hiddenLoadFn
 	  }
 	},
 	computed: {
