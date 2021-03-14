@@ -31,6 +31,6 @@ export default [
     },{
         path: '/cardOCR',
         name: 'cardOCR',
-        component: () => import('../pages/cardOCR/index')
+        component: () => import('../pages/websocket/cardOCR')
     }
 ]
