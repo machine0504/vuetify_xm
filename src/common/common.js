@@ -1686,8 +1686,13 @@ const isAequalB = (a, b) => {
 	}
 	return returnBoolean
 }
-
-
+//全局使用websocket
+const global={
+	ws: {},
+    setWs: function(newWs) {
+        this.ws = newWs
+    }
+}
 export default {
 	session,
 	storage,
@@ -1736,5 +1741,6 @@ export default {
 	canEditJDFn,
 	canEditYDFn,
 	canEditFn,
-	isAequalB
+	isAequalB,
+	global
 }

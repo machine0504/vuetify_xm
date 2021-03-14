@@ -6,15 +6,15 @@
     </template>
     <!-- pc -->
     <template v-else>
-      <template v-if="!Pconstate">
+      <!-- <template v-if="!Pconstate">
         <v-text-field v-model="writeIp" placeholder="请输入需要连接设备的IP"></v-text-field>
         <v-btn @click="connnecT">连接</v-btn>
-      </template>
-      <template v-if="Pconstate">
-        <v-btn @click="test1">签字</v-btn>
-        <v-btn @click="test2">实名认证</v-btn>
-        <v-btn @click="test3">身份证读取</v-btn>
-        <v-btn @click="test4">生成二维码</v-btn>
+      </template> -->
+      <template>
+        <v-btn @click="signature">签字</v-btn>
+        <v-btn @click="bitKycFn">实名认证</v-btn>
+        <v-btn @click="cardOCR">身份证读取</v-btn>
+        <v-btn @click="shareCode">生成二维码</v-btn>
       </template>
     </template>
   </v-container>
@@ -49,15 +49,15 @@ export default {
             if (JSON.parse(msg).name == "signature") {
               let ywbh = JSON.parse(msg).ywbh;
               let grInfo = JSON.parse(msg).grInfo;
-              that.test1(ywbh, grInfo);
+              that.signature(ywbh, grInfo);
             } else if (JSON.parse(msg).name == "bitKycFn") {
               let hddy = JSON.parse(msg).ywbh;
               let grInfo = JSON.parse(msg).grInfo;
-              that.test2(hddy, grInfo);
+              that.bitKycFn(hddy, grInfo);
             } else if (JSON.parse(msg).name == "cardOCR") {
-              that.test3();
+              that.cardOCR();
             } else if (JSON.parse(msg).name == "shareCode") {
-              that.test4();
+              that.shareCode();
             }
             that.wsserver.send({ uuid: conn.uuid }, "ok");
           },
@@ -83,56 +83,56 @@ export default {
   },
   methods: {
     //pc端录入ip,进行websocket连接
-    connnecT() {
-      if ("WebSocket" in window) {
-        var websocketAddress = `ws://${this.writeIp}:1818/`;
-        const that = this;
-        that.websocket = new WebSocket(websocketAddress, ["pad"]);
-        //连接发生错误的回调方法
-        that.websocket.onerror = function () {
-          that.$confirm("连接失败,请重试.014MDX", [
-            {
-              text: "知道啦",
-            },
-          ]);
-        };
-        //连接成功建立的回调方法
-        that.websocket.onopen = function (event) {
-          //   websocket.send("1");
-          that.Pconstate = true;
-        };
-        //接收到消息的回调方法
-        that.websocket.onmessage = function (event) {
-          var received_msg = event.data;
-          //   if (received_msg == "1") {
-          //     that.test1();
-          //   } else {
-          //     websocket.onclose();
-          //   }
-        };
-        // 连接关闭的回调方法
-        that.websocket.onclose = function () {
-          that.$confirm("与ipad连接断开.014MDX", [
-            {
-              text: "知道啦",
-            },
-          ]);
-        };
-        //监听窗口关闭事件，当窗口关闭时，主动去关闭websocket连接，防止连接还没断开就关闭窗口，server端会抛异常。
-        window.onbeforeunload = function () {
-          that.websocket.close();
-        };
-      } else {
-        this.$confirm("本机不支持websocket服务,请更换.014MDX", [
-          {
-            text: "知道啦",
-          },
-        ]);
-      }
-    },
-    async test1(ywbh = "", grInfo = {}) {
+    // connnecT() {
+    //   if ("WebSocket" in window) {
+    //     var websocketAddress = `ws://${this.writeIp}:1818/`;
+    //     const that = this;
+    //     that.websocket = new WebSocket(websocketAddress, ["pad"]);
+    //     //连接发生错误的回调方法
+    //     that.websocket.onerror = function () {
+    //       that.$confirm("连接失败,请重试.014MDX", [
+    //         {
+    //           text: "知道啦",
+    //         },
+    //       ]);
+    //     };
+    //     //连接成功建立的回调方法
+    //     that.websocket.onopen = function (event) {
+    //       //   websocket.send("1");
+    //       that.Pconstate = true;
+    //     };
+    //     //接收到消息的回调方法
+    //     that.websocket.onmessage = function (event) {
+    //       var received_msg = event.data;
+    //       //   if (received_msg == "1") {
+    //       //     that.test1();
+    //       //   } else {
+    //       //     websocket.onclose();
+    //       //   }
+    //     };
+    //     // 连接关闭的回调方法
+    //     that.websocket.onclose = function () {
+    //       that.$confirm("与ipad连接断开.014MDX", [
+    //         {
+    //           text: "知道啦",
+    //         },
+    //       ]);
+    //     };
+    //     //监听窗口关闭事件，当窗口关闭时，主动去关闭websocket连接，防止连接还没断开就关闭窗口，server端会抛异常。
+    //     window.onbeforeunload = function () {
+    //       that.websocket.close();
+    //     };
+    //   } else {
+    //     this.$confirm("本机不支持websocket服务,请更换.014MDX", [
+    //       {
+    //         text: "知道啦",
+    //       },
+    //     ]);
+    //   }
+    // },
+    async signature(ywbh = "", grInfo = {}) {
       if (!window.cordova) {
-        this.websocket.send(
+        this.$bit.global.ws.send(
           JSON.stringify({
             name: "signature",
             ywbh: "100200300",
@@ -150,9 +150,9 @@ export default {
           .catch(async (err) => {});
       }
     },
-    async test2(hddy = {}, grInfo = {}) {
+    async bitKycFn(hddy = {}, grInfo = {}) {
       if (!window.cordova) {
-        this.websocket.send(
+        this.$bit.global.ws.send(
           JSON.stringify({
             name: "bitKycFn",
             hddy: {
@@ -171,9 +171,9 @@ export default {
         });
       }
     },
-    async test3() {
+    async cardOCR() {
       if (!window.cordova) {
-        this.websocket.send(
+        this.$bit.global.ws.send(
           JSON.stringify({
             name: "cardOCR",
           })
@@ -183,9 +183,9 @@ export default {
         this.$router.replace("/cardOCR");
       }
     },
-    test4() {
+    async shareCode() {
       if (!window.cordova) {
-        this.websocket.send(
+        this.$bit.global.ws.send(
           JSON.stringify({
             name: "shareCode",
           })
@@ -197,8 +197,8 @@ export default {
           config3: `请支付购房款`,
         };
         let sessionId = "shareConfig_" + this.$bit.uuid();
-        this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-        this.$bit.router.replace("/share", {
+        await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+        await this.$bit.router.replace("/share", {
           share: encodeURIComponent(`http://www.baidu.com`),
           shareType: sessionId,
         });
