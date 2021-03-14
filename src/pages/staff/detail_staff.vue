@@ -519,7 +519,6 @@ export default {
 			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'&&this.modulesData.sfcjdyyw=='是')?true:false;
 			console.log('同意状态:',this.confirmData)
 			
-			// 存量房
 			if(true){
 				if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					if(isCA){
@@ -567,12 +566,14 @@ export default {
 								{
 									str: `保存`,
 									color: '#FF9652',
-									fn: async () => {
-										await this.$loading.show();
-										await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-											await this.$loading.hide();
-											await this.$confirm('保存成功!',[{text:'知道了'}])
-										})
+									fn: async () => {	
+										await this.dealJtcyFn();
+										console.log(this,this.formValidateFn(),this.modulesData)
+										// await this.$loading.show();
+										// await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+										// 	await this.$loading.hide();
+										// 	await this.$confirm('保存成功!',[{text:'知道了'}])
+										// })
 									}
 								},
 								{
@@ -621,7 +622,6 @@ export default {
 		
 		//表单验证
 		formValidateFn(validate){
-			console.log(1238888)
 			if(validate == void 0){validate = false}
 			if(validate){
 				return validate;
@@ -672,6 +672,17 @@ export default {
 			}else{
 				this.hiddenLoadFn(false);
 			}
+		},
+		//将录入的家庭成员保存到 modulesData
+		async dealJtcyFn(){
+			Object.keys(this.$refs).forEach(key=>{
+				if(this.$refs[key]&&this.$refs[key].dealJtcyFn){
+					this.$refs[key].dealJtcyFn();
+				}
+				if(this.$refs[key]&&this.$refs[key][0]&&this.$refs[key][0].dealJtcyFn){
+					this.$refs[key][0].dealJtcyFn();
+				}
+			})
 		}
 	}
 };
