@@ -71,15 +71,9 @@ export default {
     return {
       peripheralDialog: false,
       connectLoadingShow: false,
-      deviceNo: "",
-      //ipad
-      wsserver: null,
-      ip: null,
-      constate: window.cordova ? true : false,
       //pc
       websocket: null,
-      writeIp: "",
-      Pconstate: false,
+	  deviceNo: "",
     };
   },
   mounted() {},
@@ -108,7 +102,6 @@ export default {
           //连接成功建立的回调方法
           that.websocket.onopen = function (event) {
             //   websocket.send("1");
-            that.Pconstate = true;
             that.$confirm("连接成功.014MDX", [
               {
                 text: "知道啦",
@@ -154,7 +147,7 @@ export default {
       this.peripheralDialog = false;
     },
 	//签名
-	async signature(ywbh = "", grInfo = {}) {
+	async signature(ywbh = "", grInfo = {},token='') {
       if (!window.cordova) {
         this.websocket.send(
           JSON.stringify({
@@ -167,15 +160,9 @@ export default {
           })
         );
       }
-      if (window.cordova) {
-        await this.$bit
-          .signature(ywbh, grInfo)
-          .then(async (res2) => {})
-          .catch(async (err) => {});
-      }
     },
 	//人脸识别
-    async bitKycFn(hddy = {}, grInfo = {}) {
+    async bitKycFn(hddy = {}, grInfo = {},token='') {
       if (!window.cordova) {
         this.websocket.send(
           JSON.stringify({
@@ -190,14 +177,9 @@ export default {
           })
         );
       }
-      if (window.cordova) {
-        await this.$bit.bitKycFn(hddy, grInfo).then(async (res1) => {
-          alert(555);
-        });
-      }
     },
 	//读取身份证
-    async cardOCR() {
+    async cardOCR(token='') {
       if (!window.cordova) {
         this.websocket.send(
           JSON.stringify({
@@ -205,30 +187,15 @@ export default {
           })
         );
       }
-      if (window.cordova) {
-        this.$router.replace("/cardOCR");
-      }
     },
 	//二维码
-    async shareCode() {
+    async shareCode(token='') {
       if (!window.cordova) {
         this.websocket.send(
           JSON.stringify({
             name: "shareCode",
           })
         );
-      }
-      if (window.cordova) {
-        let shareConfig = {
-          config4: `购买房屋需要付款`,
-          config3: `请支付购房款`,
-        };
-        let sessionId = "shareConfig_" + this.$bit.uuid();
-        await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-        await this.$bit.router.replace("/share", {
-          share: encodeURIComponent(`http://www.baidu.com`),
-          shareType: sessionId,
-        });
       }
     },
   },
