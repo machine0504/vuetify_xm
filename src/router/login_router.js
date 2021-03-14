@@ -24,5 +24,13 @@ export default [
         path: '/staff/qianzi',
         name: 'qianzi',
         component: () => import('../pages/staff/components/qianzi')
+    },{
+        path: '/websocket',
+        name: 'websocket',
+        component: () => import('../pages/websocket/index')
+    },{
+        path: '/cardOCR',
+        name: 'cardOCR',
+        component: () => import('../pages/websocket/cardOCR')
     }
 ]

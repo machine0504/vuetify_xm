@@ -108,6 +108,8 @@
 				<span class="tool" title="回到顶部"  @click.prevent="scrollToTopFn" v-if="isShowBackTop"><v-icon>mdi-arrow-collapse-up</v-icon></span>
 				<span class="tool" title="返回上一页" @click.prevent="backFn" v-if="(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1)"><v-icon>mdi-arrow-left</v-icon></span>
 			</div>
+			<!-- 外设 -->
+			<externalDevices ref="externalDevices"></externalDevices>
 		</template>
 		<!-- app升级 -->
 		<template v-if="!appShow && !updateData.await">
@@ -150,8 +152,10 @@
 <script>
 /*eslint-disable*/
 import Vue from 'vue';
+import externalDevices from '@/components/externalDevices/externalDevices.vue';
 export default {
 	name: 'App',
+	components:{externalDevices},
 	data() {
 		return {
 		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
@@ -162,30 +166,30 @@ export default {
 	  dqjs:'',
 	  grqch:'',
 	  homedata:[],
-			overlay_city:false,
-			routerShow: true,
-			dialog: true,
-			//盐城帮助文档
-			helpDoc:false,
-			appShow: true,
-			dqversion: '',
-			fwversion: '',
-			updateData: {
-				name: '',
-				version: '',
-				date: '',
-				fileName: '',
-				downUrl: '',
-				desc: '',
-				loaded: 0,
-				total: 0,
-				progress: 0,
-				await: true
-			},
-			dqCity: '',
-			cityOpts: [],
-			isShowBackTop:false,
-			changeCityToPath:null
+		overlay_city:false,
+		routerShow: true,
+		dialog: true,
+		//盐城帮助文档
+		helpDoc:false,
+		appShow: true,
+		dqversion: '',
+		fwversion: '',
+		updateData: {
+			name: '',
+			version: '',
+			date: '',
+			fileName: '',
+			downUrl: '',
+			desc: '',
+			loaded: 0,
+			total: 0,
+			progress: 0,
+			await: true
+		},
+		dqCity: '',
+		cityOpts: [],
+		isShowBackTop:false,
+		changeCityToPath:null
 		};
 	},
 	provide () {

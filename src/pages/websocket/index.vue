@@ -1,0 +1,112 @@
+<template>
+  <v-container fluid>
+    <!-- ipad -->
+    <template>
+      <span>ip:{{ ip }}</span>
+    </template>
+  </v-container>
+</template>
+<script>
+export default {
+  data() {
+    return {
+      //ipad
+      wsserver: null,
+      ip: null,
+    };
+  },
+  created() {
+    const that = this;
+    //启动websocket服务-app
+    if (window.cordova) {
+      that.wsserver = window.cordova.plugins.wsserver;
+      that.wsserver.start(
+        1818,
+        {
+          // WebSocket Server handlers
+          onFailure: function (addr, port, reason) {
+              that.$message.error(reason)
+          },
+          onOpen: function (conn) {
+            
+          },
+          onMessage: function (conn, msg) {
+            if (JSON.parse(msg).name == "signature") {
+              let name = JSON.parse(msg).name;
+              that.signature(name,conn);
+            } else if (JSON.parse(msg).name == "bitKycFn") {
+              let hddy = JSON.parse(msg).hddy;
+              let grInfo = JSON.parse(msg).grInfo;
+              that.bitKycFn(hddy, grInfo);
+            } else if (JSON.parse(msg).name == "cardOCR") {
+              that.cardOCR(conn);
+            } else if (JSON.parse(msg).name == "shareCode") {
+              that.shareCode();
+            } else if (JSON.parse(msg).name == "token") {
+              //存储token信息
+              localStorage.setItem("isToken", JSON.parse(msg).value);
+            }
+          },
+          onClose: function (conn, code, reason, wasClean) {},
+          // Other options
+          origins: [],
+          protocols: ["pad"],
+          tcpNoDelay: true,
+        },
+        function onStart(addr, port) {},
+        function onDidNotStart(reason) {}
+      );
+      that.wsserver.getInterfaces(function (result) {
+        /*eslint-disable*/
+        for (let k in result) {
+          if (result.hasOwnProperty(k)) {
+            that.ip = result[k].ipv4Addresses;
+            // alert("ipv4地址:" + result[k].ipv4Addresses);
+          }
+        }
+      });
+    }
+  },
+  methods: {
+    async signature(name, conn) {
+      if (window.cordova) {
+        await this.$signature(name)
+          .then(async (res) => {
+            this.wsserver.send({ uuid: conn.uuid }, JSON.stringify({
+                name:'signature',
+                signature:res
+            }));
+          })
+          .catch(async (err) => {});
+      }
+    },
+    async bitKycFn(hddy = {}, grInfo = {}, token = "") {
+      if (window.cordova) {
+        await this.$bit.bitKycFn(hddy, grInfo).then(async (res1) => {
+          alert(555);
+        });
+      }
+    },
+    async cardOCR(conn) {
+      if (window.cordova) {
+        this.$router.replace(`/cardOCR?uuid=${conn.uuid}`);
+      }
+    },
+    async shareCode() {
+      if (window.cordova) {
+        let shareConfig = {
+          config4: `购买房屋需要付款`,
+          config3: `请支付购房款`,
+        };
+        let sessionId = "shareConfig_" + this.$bit.uuid();
+        await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+        await this.$bit.router.replace("/share", {
+          share: encodeURIComponent(`http://www.baidu.com`),
+          shareType: sessionId,
+        });
+      }
+    },
+  },
+};
+</script>
+

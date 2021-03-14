@@ -9,69 +9,69 @@ const sessionVar = window.sessionStorage || sessionStorage;
 const storageVar = window.localStorage || localStorage;
 
 const session = {
-	clear: ( ) => {
-		let notClearNames = [ 'lastCity' ];
-		let notClearKeyValues = [ ];
-		for ( let i = 0; notClearNames.length > i; i++ ) { //取出不清空的对象名和值
+	clear: () => {
+		let notClearNames = ['lastCity'];
+		let notClearKeyValues = [];
+		for (let i = 0; notClearNames.length > i; i++) { //取出不清空的对象名和值
 			let keyValue = {};
-			keyValue.key = notClearNames[ i ];
-			keyValue.value = sessionVar.getItem( notClearNames[ i ] );
-			notClearKeyValues.push( keyValue );
+			keyValue.key = notClearNames[i];
+			keyValue.value = sessionVar.getItem(notClearNames[i]);
+			notClearKeyValues.push(keyValue);
 		}
-		sessionVar.clear( );
-		for ( let i = 0; notClearKeyValues.length > i; i++ ) { //存入不清空的对象名和值
-			sessionVar.setItem( notClearKeyValues[ i ].key, notClearKeyValues[ i ].value );
+		sessionVar.clear();
+		for (let i = 0; notClearKeyValues.length > i; i++) { //存入不清空的对象名和值
+			sessionVar.setItem(notClearKeyValues[i].key, notClearKeyValues[i].value);
 		}
 	},
-	clearAll: ( ) => {
-		sessionVar.clear( );
+	clearAll: () => {
+		sessionVar.clear();
 	},
-	setItem: ( key, val ) => {
-		sessionVar.setItem( key, val );
+	setItem: (key, val) => {
+		sessionVar.setItem(key, val);
 	},
-	getItem: ( key ) => {
-		return sessionVar.getItem( key );
+	getItem: (key) => {
+		return sessionVar.getItem(key);
 	},
-	removeItem: ( key ) => {
-		sessionVar.removeItem( key );
+	removeItem: (key) => {
+		sessionVar.removeItem(key);
 	}
 }
 
 const storage = {
-	clear: ( ) => {
-		let notClearNames = [ 'lastCity' ];
-		let notClearKeyValues = [ ];
-		for ( let i = 0; notClearNames.length > i; i++ ) { //取出不清空的对象名和值
+	clear: () => {
+		let notClearNames = ['lastCity'];
+		let notClearKeyValues = [];
+		for (let i = 0; notClearNames.length > i; i++) { //取出不清空的对象名和值
 			let keyValue = {};
-			keyValue.key = notClearNames[ i ];
-			keyValue.value = storageVar.getItem( notClearNames[ i ] );
-			notClearKeyValues.push( keyValue );
+			keyValue.key = notClearNames[i];
+			keyValue.value = storageVar.getItem(notClearNames[i]);
+			notClearKeyValues.push(keyValue);
 		}
-		storageVar.clear( );
-		for ( let i = 0; notClearKeyValues.length > i; i++ ) { //存入不清空的对象名和值
-			storageVar.setItem( notClearKeyValues[ i ].key, notClearKeyValues[ i ].value );
+		storageVar.clear();
+		for (let i = 0; notClearKeyValues.length > i; i++) { //存入不清空的对象名和值
+			storageVar.setItem(notClearKeyValues[i].key, notClearKeyValues[i].value);
 		}
 	},
-	clearAll: ( ) => {
-		storageVar.clear( );
+	clearAll: () => {
+		storageVar.clear();
 	},
-	setItem: ( key, val ) => {
-		storageVar.setItem( key, val );
+	setItem: (key, val) => {
+		storageVar.setItem(key, val);
 	},
-	getItem: ( key ) => {
-		return storageVar.getItem( key );
+	getItem: (key) => {
+		return storageVar.getItem(key);
 	},
-	removeItem: ( key ) => {
-		storageVar.removeItem( key );
+	removeItem: (key) => {
+		storageVar.removeItem(key);
 	}
 }
 
 //PC还是移动端
 let userAgentInfo = navigator.userAgent;
-let Agents = [ "Android","webOS","iPhone","iPod","iPad","BlackBerry","SymbianOS","Windows Phone"];
+let Agents = ["Android", "webOS", "iPhone", "iPod", "iPad", "BlackBerry", "SymbianOS", "Windows Phone"];
 let flag = true;
-Agents.forEach(val=>{
-	if(userAgentInfo.indexOf(val)!=-1){
+Agents.forEach(val => {
+	if (userAgentInfo.indexOf(val) != -1) {
 		flag = false;
 	}
 })
@@ -80,37 +80,37 @@ const deviceType = flag ? "PC" : "Mobile";
 console.log(deviceType)
 
 //定位
-const geolocation = async ( ) => {
-	return new Promise( ( resolve, reject ) => {
-		let baiduMapGeolocation = new window.BMap.Geolocation( );
-		let baiduMapLocalCity = new window.BMap.LocalCity( );
-		if ( baiduMapGeolocation ) {
-			baiduMapGeolocation.getCurrentPosition( ( r ) => {
-				if ( r && r.address && r.address.province && r.address.city ) {
+const geolocation = async () => {
+	return new Promise((resolve, reject) => {
+		let baiduMapGeolocation = new window.BMap.Geolocation();
+		let baiduMapLocalCity = new window.BMap.LocalCity();
+		if (baiduMapGeolocation) {
+			baiduMapGeolocation.getCurrentPosition((r) => {
+				if (r && r.address && r.address.province && r.address.city) {
 					window.bitGeolocation = '' + r.address.city;
-					resolve( window.bitGeolocation );
+					resolve(window.bitGeolocation);
 				} else {
-					baiduMapLocalCity.get( r => {
+					baiduMapLocalCity.get(r => {
 						window.bitGeolocation = r.name;
-						resolve( window.bitGeolocation );
-					} )
+						resolve(window.bitGeolocation);
+					})
 				}
 
-			} )
+			})
 		} else {
-			reject( '位置获取失败2!' )
+			reject('位置获取失败2!')
 		}
-	} )
+	})
 }
 
 //返回证件图片url
-const returnImgUrl = ( img ) => {
+const returnImgUrl = (img) => {
 	let url = img.zjlj;
-	if ( url ) {
-		if ( url.indexOf( 'http' ) == 0 ) {
+	if (url) {
+		if (url.indexOf('http') == 0) {
 			return url;
 		} else {
-			console.log( window.baseConfig.baseUrl + '/file/download?id=' + img.wjxh )
+			console.log(window.baseConfig.baseUrl + '/file/download?id=' + img.wjxh)
 			return window.baseConfig.baseUrl + '/file/download?id=' + img.wjxh;
 		}
 	} else {
@@ -119,85 +119,85 @@ const returnImgUrl = ( img ) => {
 }
 
 //随机uuid
-const uuid = ( ) => {
-	function ran( ) {
-		return ( ( ( 1 + Math.random( ) ) * 0x10000 ) | 0 ).toString( 16 ).substring( 1 );
+const uuid = () => {
+	function ran() {
+		return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
 	}
-	return ( ( ( new Date( ).getTime( ) ).toString( 36 ).substring( 1 ) ) + ran( ) + ran( ) );
+	return (((new Date().getTime()).toString(36).substring(1)) + ran() + ran());
 }
 
 //路由封装 针对传参比较大需要使用session 路由为path 非name push replace
-const retrunRouterParamId = ( param ) => {
-	let paramUuid = uuid( );
+const retrunRouterParamId = (param) => {
+	let paramUuid = uuid();
 	let paramIdStr = `paramId_${paramUuid}`;
-	session.setItem( paramIdStr, JSON.stringify( param ) );
+	session.setItem(paramIdStr, JSON.stringify(param));
 	return {
-		paramId: encodeURIComponent( paramIdStr )
+		paramId: encodeURIComponent(paramIdStr)
 	}
 }
 
 const router = {
-	push: ( path, data, session ) => {
-		if ( data == void 0 ) {
-			Router.push( {
+	push: (path, data, session) => {
+		if (data == void 0) {
+			Router.push({
 				path: path
-			} )
+			})
 		} else {
-			if ( session === true ) {
-				Router.push( {
+			if (session === true) {
+				Router.push({
 					path: path,
-					query: retrunRouterParamId( data )
-				} )
+					query: retrunRouterParamId(data)
+				})
 			} else {
-				Router.push( {
+				Router.push({
 					path: path,
 					query: data
-				} )
+				})
 			}
 		}
 	},
 	//获取路由传参的实际对象
-	get: ( _this ) => {
-		let strTemp = session.getItem( _this.$route.query.paramId )
-		let paramObj = JSON.parse( strTemp );
+	get: (_this) => {
+		let strTemp = session.getItem(_this.$route.query.paramId)
+		let paramObj = JSON.parse(strTemp);
 		return paramObj;
 	},
-	replace: ( path, data, session ) => {
-		if ( data == void 0 ) {
-			Router.replace( {
+	replace: (path, data, session) => {
+		if (data == void 0) {
+			Router.replace({
 				path: path
-			} )
+			})
 		} else {
-			if ( session === true ) {
-				Router.replace( {
+			if (session === true) {
+				Router.replace({
 					path: path,
-					query: retrunRouterParamId( data )
-				} )
+					query: retrunRouterParamId(data)
+				})
 			} else {
-				Router.replace( {
+				Router.replace({
 					path: path,
 					query: data
-				} )
+				})
 			}
 		}
 	},
-	back: ( num ) => {
-		if ( num == void 0 ) {
+	back: (num) => {
+		if (num == void 0) {
 			num = -1
 		}
-		if ( window.history.length > 1 ) {
-			Router.back( num );
+		if (window.history.length > 1) {
+			Router.back(num);
 		} else {
-			window.close( )
+			window.close()
 		}
 	}
 }
 
 //字符截取
-const subStr = ( str ) => {
+const subStr = (str) => {
 	let returnStr;
-	if ( typeof str == 'string' ) {
-		returnStr = ( str + '' ).split( ' ' )[ 0 ];
+	if (typeof str == 'string') {
+		returnStr = (str + '').split(' ')[0];
 	} else {
 		returnStr = '';
 	}
@@ -205,141 +205,141 @@ const subStr = ( str ) => {
 }
 
 //页面 定位 报错输入框
-const scrollToErr = ( selector ) => {
-	if ( selector == void 0 ) {
+const scrollToErr = (selector) => {
+	if (selector == void 0) {
 		selector = '.bit-input-com.error--text'
 	}
-	document.activeElement.blur( );
-	let timer = setTimeout( ( ) => {
-		clearTimeout( timer );
-		let el = document.querySelector( selector );
-		if ( el ) {
+	document.activeElement.blur();
+	let timer = setTimeout(() => {
+		clearTimeout(timer);
+		let el = document.querySelector(selector);
+		if (el) {
 			let h = window.screen.availHeight;
 			let scrollTop1 = el.parentElement.parentElement.parentElement.parentElement.parentElement.offsetTop;
 			let scrollTop2 = el.parentElement.parentElement.offsetTop;
-			window.scrollTo( 0, scrollTop1 + scrollTop2 - Math.ceil( h / 5 ) );
+			window.scrollTo(0, scrollTop1 + scrollTop2 - Math.ceil(h / 5));
 		}
-	}, 0 );
+	}, 0);
 }
 
 //object 返回url拼接
-const transformObjToUrl = ( parmObj ) => {
-	let obj = JSON.parse( JSON.stringify( parmObj ) );
+const transformObjToUrl = (parmObj) => {
+	let obj = JSON.parse(JSON.stringify(parmObj));
 	let returnUrlStr = '';
-	let objKeys = Object.keys( obj );
-	if ( objKeys.length > 0 ) {
-		objKeys.forEach( ( val, index ) => {
-			returnUrlStr += ( index == 0 ? '?' : '&' ) + val + '=' + obj[ val ];
-		} )
+	let objKeys = Object.keys(obj);
+	if (objKeys.length > 0) {
+		objKeys.forEach((val, index) => {
+			returnUrlStr += (index == 0 ? '?' : '&') + val + '=' + obj[val];
+		})
 	}
 	return returnUrlStr;
 }
 
 //url 返回object
-const transformUrlToObj = ( urlStr ) => {
+const transformUrlToObj = (urlStr) => {
 	let returnObj = {};
-	let objStr, objArr = [ ];
+	let objStr, objArr = [];
 	objStr = urlStr ? urlStr : '';
-	if ( urlStr.indexOf( '?' ) != -1 ) {
-		objStr = urlStr.split( '?' )[ 1 ];
+	if (urlStr.indexOf('?') != -1) {
+		objStr = urlStr.split('?')[1];
 	}
-	if ( objStr.indexOf( '&' ) != -1 ) {
-		objArr = objStr.split( '&' );
+	if (objStr.indexOf('&') != -1) {
+		objArr = objStr.split('&');
 	} else {
-		objArr = [ objStr ];
+		objArr = [objStr];
 	}
-	if ( objArr.length > 0 ) {
-		objArr.forEach( val => {
-			returnObj[ val.split( '=' )[ 0 ] ] = val.split( '=' )[ 1 ] ? val.split( '=' )[ 1 ] : '';
-		} )
+	if (objArr.length > 0) {
+		objArr.forEach(val => {
+			returnObj[val.split('=')[0]] = val.split('=')[1] ? val.split('=')[1] : '';
+		})
 	}
 	return returnObj;
 }
 
 //金额转大写
-const digitUppercase = ( num ) => {
-	if ( !num || num == null || num == undefined ) {
+const digitUppercase = (num) => {
+	if (!num || num == null || num == undefined) {
 		return ''
 	}
-	let n = ( num + '' ).split( ',' ).join( '' );
-	let fraction = [ '角', '分' ];
+	let n = (num + '').split(',').join('');
+	let fraction = ['角', '分'];
 	let digit = [
 		'零', '壹', '贰', '叁', '肆',
 		'伍', '陆', '柒', '捌', '玖'
 	];
 	let unit = [
-		[ '元', '万', '亿' ],
-		[ '', '拾', '佰', '仟' ]
+		['元', '万', '亿'],
+		['', '拾', '佰', '仟']
 	];
 	let head = n < 0 ? '欠' : '';
-	n = Math.abs( n );
+	n = Math.abs(n);
 	let s = '';
 	let i = 0;
-	for ( ; i < fraction.length; i++ ) {
-		s += ( digit[ Math.floor( n * 10 * Math.pow( 10, i ) ) % 10 ] + fraction[ i ] ).replace( /零./, '' );
+	for (; i < fraction.length; i++) {
+		s += (digit[Math.floor(n * 10 * Math.pow(10, i)) % 10] + fraction[i]).replace(/零./, '');
 	}
 	s = s || '整';
-	n = Math.floor( n );
-	for ( i = 0; i < unit[ 0 ].length && n > 0; i++ ) {
+	n = Math.floor(n);
+	for (i = 0; i < unit[0].length && n > 0; i++) {
 		var p = '';
-		for ( var j = 0; j < unit[ 1 ].length && n > 0; j++ ) {
-			p = digit[ n % 10 ] + unit[ 1 ][ j ] + p;
-			n = Math.floor( n / 10 );
+		for (var j = 0; j < unit[1].length && n > 0; j++) {
+			p = digit[n % 10] + unit[1][j] + p;
+			n = Math.floor(n / 10);
 		}
-		s = p.replace( /(零.)*零$/, '' ).replace( /^$/, '零' ) + unit[ 0 ][ i ] + s;
+		s = p.replace(/(零.)*零$/, '').replace(/^$/, '零') + unit[0][i] + s;
 	}
-	if(s.indexOf('undefined')==-1){
-		return head + s.replace( /(零.)*零元/, '元' )
-		.replace( /(零.)+/g, '零' )
-		.replace( /^整$/, '零元整' );
-	}	
+	if (s.indexOf('undefined') == -1) {
+		return head + s.replace(/(零.)*零元/, '元')
+			.replace(/(零.)+/g, '零')
+			.replace(/^整$/, '零元整');
+	}
 }
 
 //数字转大写（非金额的。还在开发中）
-const numUppercase = ( num ) => {
-	if ( !num || num == null || num == undefined ) {
+const numUppercase = (num) => {
+	if (!num || num == null || num == undefined) {
 		return ''
 	}
-	let n = ( num + '' ).split( ',' ).join( '' );
-	let fraction = [ '角', '分' ];
+	let n = (num + '').split(',').join('');
+	let fraction = ['角', '分'];
 	let digit = [
 		'零', '壹', '贰', '叁', '肆',
 		'伍', '陆', '柒', '捌', '玖'
 	];
 	let unit = [
-		[ '元', '万', '亿' ],
-		[ '', '拾', '佰', '仟' ]
+		['元', '万', '亿'],
+		['', '拾', '佰', '仟']
 	];
 	let head = n < 0 ? '欠' : '';
-	n = Math.abs( n );
+	n = Math.abs(n);
 	let s = '';
 	let i = 0;
-	for ( ; i < fraction.length; i++ ) {
-		s += ( digit[ Math.floor( n * 10 * Math.pow( 10, i ) ) % 10 ] + fraction[ i ] ).replace( /零./, '' );
+	for (; i < fraction.length; i++) {
+		s += (digit[Math.floor(n * 10 * Math.pow(10, i)) % 10] + fraction[i]).replace(/零./, '');
 	}
 	s = s || '整';
-	n = Math.floor( n );
-	for ( i = 0; i < unit[ 0 ].length && n > 0; i++ ) {
+	n = Math.floor(n);
+	for (i = 0; i < unit[0].length && n > 0; i++) {
 		var p = '';
-		for ( var j = 0; j < unit[ 1 ].length && n > 0; j++ ) {
-			p = digit[ n % 10 ] + unit[ 1 ][ j ] + p;
-			n = Math.floor( n / 10 );
+		for (var j = 0; j < unit[1].length && n > 0; j++) {
+			p = digit[n % 10] + unit[1][j] + p;
+			n = Math.floor(n / 10);
 		}
-		s = p.replace( /(零.)*零$/, '' ).replace( /^$/, '零' ) + unit[ 0 ][ i ] + s;
+		s = p.replace(/(零.)*零$/, '').replace(/^$/, '零') + unit[0][i] + s;
 	}
-	return head + s.replace( /(零.)*零元/, '元' )
-	.replace( /(零.)+/g, '零' )
-	.replace( /^整$/, '零元整' );
+	return head + s.replace(/(零.)*零元/, '元')
+		.replace(/(零.)+/g, '零')
+		.replace(/^整$/, '零元整');
 }
 
 //房屋分组
-const housesGroupFn = ( data ) => {
+const housesGroupFn = (data) => {
 	//去重
-	let unique = function( arr ) {
-		for ( let j = 0, len = arr.length; j < len; j++ ) {
-			for ( let v = j + 1; v < len; v++ ) {
-				if ( arr[ j ] === arr[ v ] ) {
-					arr.splice( v, 1 );
+	let unique = function (arr) {
+		for (let j = 0, len = arr.length; j < len; j++) {
+			for (let v = j + 1; v < len; v++) {
+				if (arr[j] === arr[v]) {
+					arr.splice(v, 1);
 					len--;
 					v--;
 				}
@@ -348,173 +348,173 @@ const housesGroupFn = ( data ) => {
 		return arr
 	}
 	let zhData = {
-		dy: [ ]
+		dy: []
 	};
-	let dyMask = [ ],
-		cMask = [ ];
-	for ( let i = 0; i < data.length; i++ ) {
-		dyMask.push( data[ i ].dy );
-		cMask.push( data[ i ].qsc);
+	let dyMask = [],
+		cMask = [];
+	for (let i = 0; i < data.length; i++) {
+		dyMask.push(data[i].dy);
+		cMask.push(data[i].qsc);
 	}
-	dyMask = unique( dyMask );
-	cMask = unique( cMask );
-	for ( let k = 0; k < data.length; k++ ) {
-		let index_dy = dyMask.indexOf( data[ k ].dy );
-		let index_c = cMask.indexOf( data[ k ].qsc );
-		if ( !zhData.dy[ index_dy ] ) {
-			zhData.dy[ index_dy ] = {
-				c: [ ],
-				dy: data[ k ].dy
+	dyMask = unique(dyMask);
+	cMask = unique(cMask);
+	for (let k = 0; k < data.length; k++) {
+		let index_dy = dyMask.indexOf(data[k].dy);
+		let index_c = cMask.indexOf(data[k].qsc);
+		if (!zhData.dy[index_dy]) {
+			zhData.dy[index_dy] = {
+				c: [],
+				dy: data[k].dy
 			}
 		}
-		if ( !zhData.dy[ index_dy ].c[ index_c ] ) {
-			zhData.dy[ index_dy ].c[ index_c ] = {
-				h: [ ],
-				qsc: data[ k ].qsc,
-				dy: data[ k ].dy
+		if (!zhData.dy[index_dy].c[index_c]) {
+			zhData.dy[index_dy].c[index_c] = {
+				h: [],
+				qsc: data[k].qsc,
+				dy: data[k].dy
 			}
 		}
-		zhData.dy[ index_dy ].c[ index_c ].h.push( data[ k ] )
+		zhData.dy[index_dy].c[index_c].h.push(data[k])
 	}
 	//排序 单元从小到大
-	zhData.dy.sort( ( a, b ) => {
+	zhData.dy.sort((a, b) => {
 		return a.dy - b.dy;
-	} );
+	});
 	//排序 层从大到小
-	zhData.dy.forEach( val => {
-		val.c.sort( ( a, b ) => {
+	zhData.dy.forEach(val => {
+		val.c.sort((a, b) => {
 			return b.qsc - a.qsc;
-		} )
-	} )
+		})
+	})
 	//排序 户从小到大
-	zhData.dy.forEach( val => {
-		val.c.forEach( va => {
-			va.h.sort( ( a, b ) => {
-				let index = a.fh.indexOf( "-" )
-				if ( -1 == index ) {
+	zhData.dy.forEach(val => {
+		val.c.forEach(va => {
+			va.h.sort((a, b) => {
+				let index = a.fh.indexOf("-")
+				if (-1 == index) {
 					return a.fh - b.fh
 				} else {
-					return a.fh.substr( index + 1, a.fh.length ) - b.fh.substr( index + 1, b.fh.length );
+					return a.fh.substr(index + 1, a.fh.length) - b.fh.substr(index + 1, b.fh.length);
 				}
-			} )
-		} )
-	} )
+			})
+		})
+	})
 	//删除null dy  c
-	zhData.dy = zhData.dy.filter( ( dy ) => {
+	zhData.dy = zhData.dy.filter((dy) => {
 		return dy;
-	} )
-	zhData.dy.forEach( val => {
-		val.c = val.c.filter( ( c ) => {
+	})
+	zhData.dy.forEach(val => {
+		val.c = val.c.filter((c) => {
 			return c;
-		} )
-	} )
+		})
+	})
 	return zhData;
 }
 
 //7 大块
-const modulesDataFn = async ( data ) => {
-	let returnModulesData = Object.assign( {}, data );
-	returnModulesData.kdxx = data.kdxx ? data.kdxx : [ ];
+const modulesDataFn = async (data) => {
+	let returnModulesData = Object.assign({}, data);
+	returnModulesData.kdxx = data.kdxx ? data.kdxx : [];
 	returnModulesData.zjjg = data.zjjg ? data.zjjg : {};
 	returnModulesData.zjjg.jgxx = returnModulesData.zjjg.jgxx ? returnModulesData.zjjg.jgxx : {};
 	returnModulesData.zjjg.ydzhxx = returnModulesData.zjjg.ydzhxx ? returnModulesData.zjjg.ydzhxx : {};
 	returnModulesData.zjjg.jdzhxx = returnModulesData.zjjg.jdzhxx ? returnModulesData.zjjg.jdzhxx : {};
-	returnModulesData.zjr = data.zjr ? data.zjr : [ ];
+	returnModulesData.zjr = data.zjr ? data.zjr : [];
 	returnModulesData.businessinfo = data.businessinfo ? data.businessinfo : {};
 	returnModulesData.xgr = data.xgr ? data.xgr : {};
-	returnModulesData.ldgh = data.ldgh ? data.ldgh : [ ]
+	returnModulesData.ldgh = data.ldgh ? data.ldgh : []
 	returnModulesData.hd = data.hd ? data.hd : {};
-	returnModulesData.jd_gr = data.jd_gr ? data.jd_gr : [ ];
-	returnModulesData.yd_gr = data.yd_gr ? data.yd_gr : [ ];
+	returnModulesData.jd_gr = data.jd_gr ? data.jd_gr : [];
+	returnModulesData.yd_gr = data.yd_gr ? data.yd_gr : [];
 	returnModulesData.jd_f = data.jd_f ? data.jd_f : {};
 	returnModulesData.yd_f = data.yd_f ? data.yd_f : {};
 	returnModulesData.jd_ql = {};
-	returnModulesData.jd_ql.syq = ( data.jd_ql && data.jd_ql.syq ) ? data.jd_ql.syq : [ ];
-	returnModulesData.jd_ql.dyq = ( data.jd_ql && data.jd_ql.dyq ) ? data.jd_ql.dyq : [ ];
-	returnModulesData.jd_ql.yyq = ( data.jd_ql && data.jd_ql.yyq ) ? data.jd_ql.yyq : [ ];
-	returnModulesData.jd_ql.xzq = ( data.jd_ql && data.jd_ql.xzq ) ? data.jd_ql.xzq : [ ];
+	returnModulesData.jd_ql.syq = (data.jd_ql && data.jd_ql.syq) ? data.jd_ql.syq : [];
+	returnModulesData.jd_ql.dyq = (data.jd_ql && data.jd_ql.dyq) ? data.jd_ql.dyq : [];
+	returnModulesData.jd_ql.yyq = (data.jd_ql && data.jd_ql.yyq) ? data.jd_ql.yyq : [];
+	returnModulesData.jd_ql.xzq = (data.jd_ql && data.jd_ql.xzq) ? data.jd_ql.xzq : [];
 	returnModulesData.yd_ql = {};
-	returnModulesData.yd_ql.syq = ( data.yd_ql && data.yd_ql.syq ) ? data.yd_ql.syq : [ ];
-	returnModulesData.yd_ql.dyq = ( data.yd_ql && data.yd_ql.dyq ) ? data.yd_ql.dyq : [ ];
-	returnModulesData.yd_ql.yyq = ( data.yd_ql && data.yd_ql.yyq ) ? data.yd_ql.yyq : [ ];
-	returnModulesData.yd_ql.xzq = ( data.yd_ql && data.yd_ql.xzq ) ? data.yd_ql.xzq : [ ];
-	if(returnModulesData.jd_ql.syq.length>0){
-		returnModulesData.yd_ql.syq[0].cjjg = returnModulesData.yd_ql.syq[0].cjjg?returnModulesData.yd_ql.syq[0].cjjg:returnModulesData.jd_ql.syq[0].cjjg+'';
-		returnModulesData.yd_ql.syq[0].fkfs = returnModulesData.yd_ql.syq[0].fkfs?returnModulesData.yd_ql.syq[0].fkfs:returnModulesData.jd_ql.syq[0].fkfs;
-		returnModulesData.yd_ql.syq[0].sfkje = returnModulesData.yd_ql.syq[0].sfkje?returnModulesData.yd_ql.syq[0].sfkje:returnModulesData.jd_ql.syq[0].sfkje+'';
+	returnModulesData.yd_ql.syq = (data.yd_ql && data.yd_ql.syq) ? data.yd_ql.syq : [];
+	returnModulesData.yd_ql.dyq = (data.yd_ql && data.yd_ql.dyq) ? data.yd_ql.dyq : [];
+	returnModulesData.yd_ql.yyq = (data.yd_ql && data.yd_ql.yyq) ? data.yd_ql.yyq : [];
+	returnModulesData.yd_ql.xzq = (data.yd_ql && data.yd_ql.xzq) ? data.yd_ql.xzq : [];
+	if (returnModulesData.jd_ql.syq.length > 0) {
+		returnModulesData.yd_ql.syq[0].cjjg = returnModulesData.yd_ql.syq[0].cjjg ? returnModulesData.yd_ql.syq[0].cjjg : returnModulesData.jd_ql.syq[0].cjjg + '';
+		returnModulesData.yd_ql.syq[0].fkfs = returnModulesData.yd_ql.syq[0].fkfs ? returnModulesData.yd_ql.syq[0].fkfs : returnModulesData.jd_ql.syq[0].fkfs;
+		returnModulesData.yd_ql.syq[0].sfkje = returnModulesData.yd_ql.syq[0].sfkje ? returnModulesData.yd_ql.syq[0].sfkje : returnModulesData.jd_ql.syq[0].sfkje + '';
 	}
 	return returnModulesData;
 }
 
 //返回modulesConfig 
-const returnModulesConfigFn = async ( ywdy, ywxh, ywxl ) => {
-	return new Promise( ( resolve, reject ) => {
-		if ( ywdy.hddy.xtmc == '一体化' ) {
+const returnModulesConfigFn = async (ywdy, ywxh, ywxl) => {
+	return new Promise((resolve, reject) => {
+		if (ywdy.hddy.xtmc == '一体化') {
 			let returnConfig;
-			for ( var i = 0; i < modulesConfig.modulesConfig.length; i++ ) {
-				if ( ( ywxl == '17789' || ywxl == '18208' ) && window.baseConfig.versionType.indexOf( '连云港' ) != -1 ) {
-					if ( modulesConfig.modulesConfig[ i ].llywmc == ywdy.hddy.llywmc && modulesConfig.modulesConfig[ i ].sjywmc == ywdy.hddy.sjywmc ) {
-						returnConfig = modulesConfig.modulesConfig[ i ][ `ywxl_${ywxl}` ];
+			for (var i = 0; i < modulesConfig.modulesConfig.length; i++) {
+				if ((ywxl == '17789' || ywxl == '18208') && window.baseConfig.versionType.indexOf('连云港') != -1) {
+					if (modulesConfig.modulesConfig[i].llywmc == ywdy.hddy.llywmc && modulesConfig.modulesConfig[i].sjywmc == ywdy.hddy.sjywmc) {
+						returnConfig = modulesConfig.modulesConfig[i][`ywxl_${ywxl}`];
 						break;
 					}
 				} else {
-					if ( modulesConfig.modulesConfig[ i ].llywmc == ywdy.hddy.llywmc && modulesConfig.modulesConfig[ i ].sjywmc == ywdy.hddy.sjywmc ) {
-						returnConfig = modulesConfig.modulesConfig[ i ];
+					if (modulesConfig.modulesConfig[i].llywmc == ywdy.hddy.llywmc && modulesConfig.modulesConfig[i].sjywmc == ywdy.hddy.sjywmc) {
+						returnConfig = modulesConfig.modulesConfig[i];
 						break;
 					}
 				}
 
 			}
-			if ( returnConfig ) {
-				resolve( returnConfig )
+			if (returnConfig) {
+				resolve(returnConfig)
 			} else {
-				Vue.prototype.$loading.hide( );
-				Vue.prototype.$confirm( '配置信息不存在!004WXT', [ {
+				Vue.prototype.$loading.hide();
+				Vue.prototype.$confirm('配置信息不存在!004WXT', [{
 					text: '知道了'
-				} ] );
+				}]);
 			}
-		} else if ( ywdy.hddy.xtmc == '交易' ) {
+		} else if (ywdy.hddy.xtmc == '交易') {
 			let returnConfig;
-			for ( var j = 0; j < modulesConfig.modulesConfig_jy.length; j++ ) {
-				if ( modulesConfig.modulesConfig_jy[ j ].llywmc == ywdy.hddy.llywmc && modulesConfig.modulesConfig_jy[ j ].sjywmc == ywdy.hddy.sjywmc ) {
-					returnConfig = modulesConfig.modulesConfig_jy[ j ];
+			for (var j = 0; j < modulesConfig.modulesConfig_jy.length; j++) {
+				if (modulesConfig.modulesConfig_jy[j].llywmc == ywdy.hddy.llywmc && modulesConfig.modulesConfig_jy[j].sjywmc == ywdy.hddy.sjywmc) {
+					returnConfig = modulesConfig.modulesConfig_jy[j];
 					break;
 				}
 			}
-			if ( returnConfig ) {
-				resolve( returnConfig )
+			if (returnConfig) {
+				resolve(returnConfig)
 			} else {
-				Vue.prototype.$loading.hide( );
-				Vue.prototype.$confirm( '配置信息不存在!004WXT', [ {
+				Vue.prototype.$loading.hide();
+				Vue.prototype.$confirm('配置信息不存在!004WXT', [{
 					text: '知道了'
-				} ] );
+				}]);
 			}
 		} else {
-			Vue.prototype.$loading.hide( );
-			Vue.prototype.$confirm( '无相关配置信息!004WXT', [ {
+			Vue.prototype.$loading.hide();
+			Vue.prototype.$confirm('无相关配置信息!004WXT', [{
 				text: '知道了'
-			} ] );
+			}]);
 		}
 
-	} )
+	})
 }
 
 //根据hddy返回grlb 转移
-const retrunGRLBFn = (hddy)=>{
+const retrunGRLBFn = (hddy) => {
 	let obj = {
-		jd:'',
-		yd:''
+		jd: '',
+		yd: ''
 	}
-	if(hddy.hdczqllb=='所有权'){
+	if (hddy.hdczqllb == '所有权') {
 		obj.jd = '受让方';
 		obj.yd = '出让方';
-	}else if(hddy.hdczqllb=='抵押权'){
+	} else if (hddy.hdczqllb == '抵押权') {
 		obj.jd = '抵押权人';
 		obj.yd = '抵押人';
-	}else if(hddy.hdczqllb=='用益权'){
+	} else if (hddy.hdczqllb == '用益权') {
 		obj.jd = '承租人';
 		obj.yd = '出租人';
-	}else if(hddy.hdczqllb=='限制权'){
+	} else if (hddy.hdczqllb == '限制权') {
 		obj.jd = '限制方';
 		obj.yd = '被限制方';
 	}
@@ -522,227 +522,227 @@ const retrunGRLBFn = (hddy)=>{
 }
 
 //调用原生方法
-const pluginsInit = ( ) => {
-	if ( window.cordova ) {
-		pluginsFn( '体验区' )
-	} else if ( !window.cordova ) {
-		pluginsFn( window.baseConfig.versionType );
+const pluginsInit = () => {
+	if (window.cordova) {
+		pluginsFn('体验区')
+	} else if (!window.cordova) {
+		pluginsFn(window.baseConfig.versionType);
 	}
 };
-pluginsInit( );
+pluginsInit();
 
 //返回今天
-const returnTodayFn = ()=>{
+const returnTodayFn = () => {
 	let nowDate = new Date();
 	let nowYear = nowDate.getFullYear();
 	let nowMonth = nowDate.getMonth() + 1;
 	let nowDay = nowDate.getDate();
 	return {
-		year:nowYear,
-		month:nowMonth,
-		day:nowDay,
-		dateStr:`${nowYear}-${nowMonth>9?nowMonth:('0'+nowMonth)}-${nowDay>9?nowDay:('0'+nowDay)}`
+		year: nowYear,
+		month: nowMonth,
+		day: nowDay,
+		dateStr: `${nowYear}-${nowMonth > 9 ? nowMonth : ('0' + nowMonth)}-${nowDay > 9 ? nowDay : ('0' + nowDay)}`
 	}
 }
 
 
 //根据证件类别 判断是否是个人
-const GR_ZJLB_LIST = ['居民身份证','港澳台身份证','护照','户口簿','军官证（士兵证）','军官证','来往大陆通行证','香港居民身份证','澳门居民身份证','军(警)身份证','台胞证']
-const isGRFn = (zjlb)=>{
-	if(zjlb&&GR_ZJLB_LIST.indexOf(zjlb)!=-1){
+const GR_ZJLB_LIST = ['居民身份证', '港澳台身份证', '护照', '户口簿', '军官证（士兵证）', '军官证', '来往大陆通行证', '香港居民身份证', '澳门居民身份证', '军(警)身份证', '台胞证']
+const isGRFn = (zjlb) => {
+	if (zjlb && GR_ZJLB_LIST.indexOf(zjlb) != -1) {
 		return true;
-	}else{
+	} else {
 		return false;
 	}
 }
 //根据传入的信息判断是否是本人
-const isBRFn = (gr)=>{
+const isBRFn = (gr) => {
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
-	if(grInfo.grqch==gr.grqch&&grInfo.zjhm==gr.zjhm&&grInfo.zjlb==gr.zjlb){
+	if (grInfo.grqch == gr.grqch && grInfo.zjhm == gr.zjhm && grInfo.zjlb == gr.zjlb) {
 		return true;
-	}else{
+	} else {
 		return false;
-	}	
+	}
 }
 //业务发起人是否是中介或工作人员
-const isMiddlemanOrStaffFqFn = (modulesData)=>{
-	if(modulesData.xgr.yd_xgr&&(modulesData.xgr.yd_xgr.dwlb=='经纪企业'||modulesData.xgr.yd_xgr.dwlb=='资规局')){
+const isMiddlemanOrStaffFqFn = (modulesData) => {
+	if (modulesData.xgr.yd_xgr && (modulesData.xgr.yd_xgr.dwlb == '经纪企业' || modulesData.xgr.yd_xgr.dwlb == '资规局')) {
 		return true;
-	}else{
+	} else {
 		return false;
 	}
 }
 
 //是否是首次抵押
 //所有权人与抵押完全匹配 为首次 否则为二次抵押
-const isSCDYFn = ( modulesData ) => {
+const isSCDYFn = (modulesData) => {
 	let returnBoolean = '是';
 	let indexModulesData = modulesData;
-	let qlDataArr = [ ];
-	indexModulesData.yd_ql.dyq.forEach( val => {
+	let qlDataArr = [];
+	indexModulesData.yd_ql.dyq.forEach(val => {
 		let isExist = false;
-		if ( qlDataArr.length > 0 ) {
-			qlDataArr.forEach( val1 => {
-				if ( val1.grqch == val.grqch && val1.zjhm == val.zjhm ) {
+		if (qlDataArr.length > 0) {
+			qlDataArr.forEach(val1 => {
+				if (val1.grqch == val.grqch && val1.zjhm == val.zjhm) {
 					isExist = true;
 				}
-			} );
-			if ( !isExist ) {
-				qlDataArr.push( val );
+			});
+			if (!isExist) {
+				qlDataArr.push(val);
 			}
 		} else {
-			qlDataArr.push( val )
+			qlDataArr.push(val)
 		}
-	} );
-	let grDataArr = [ ];
-	indexModulesData.yd_gr.forEach( val => {
-		if ( val.qllb == '抵押权' && val.grlb == '抵押人' ) {
+	});
+	let grDataArr = [];
+	indexModulesData.yd_gr.forEach(val => {
+		if (val.qllb == '抵押权' && val.grlb == '抵押人') {
 			let isExist1 = false;
-			if ( grDataArr.length > 0 ) {
-				grDataArr.forEach( val1 => {
-					if ( val1.grqch == val.grqch && val1.zjhm == val.zjhm ) {
+			if (grDataArr.length > 0) {
+				grDataArr.forEach(val1 => {
+					if (val1.grqch == val.grqch && val1.zjhm == val.zjhm) {
 						isExist1 = true;
 					}
-				} );
-				if ( !isExist1 ) {
-					grDataArr.push( val );
+				});
+				if (!isExist1) {
+					grDataArr.push(val);
 				}
 			} else {
-				grDataArr.push( val )
+				grDataArr.push(val)
 			}
 		}
 
-	} );
-	if ( qlDataArr.length != grDataArr.length ) {
+	});
+	if (qlDataArr.length != grDataArr.length) {
 		returnBoolean = '否';
 	} else {
-		qlDataArr.forEach( val => {
+		qlDataArr.forEach(val => {
 			let isExist2 = false;
-			grDataArr.forEach( val1 => {
-				if ( val1.grqch == val.grqch && val1.zjhm == val.zjhm ) {
+			grDataArr.forEach(val1 => {
+				if (val1.grqch == val.grqch && val1.zjhm == val.zjhm) {
 					isExist2 = true;
 				}
-			} );
-			if ( !isExist2 ) {
+			});
+			if (!isExist2) {
 				returnBoolean = '否';
 			}
-		} );
+		});
 	}
 	return returnBoolean;
 }
 
 //当前登录人是否将登
-const	isJDFn = (modulesData,hddy)=>{
+const isJDFn = (modulesData, hddy) => {
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let isJDStr = '否';
-	if(modulesData.jd_gr&&modulesData.jd_gr.length>0){
-		modulesData.jd_gr.forEach(val=>{
-			if(hddy.hdczqllb==val.qllb&&(val.grlb=='受让方'||val.grlb=='承租方'||val.grlb=='抵押权人'||val.grlb=='限制方')){
-				if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-					if(grInfo.grqch==val.grqch&&grInfo.zjhm==val.zjhm){
+	if (modulesData.jd_gr && modulesData.jd_gr.length > 0) {
+		modulesData.jd_gr.forEach(val => {
+			if (hddy.hdczqllb == val.qllb && (val.grlb == '受让方' || val.grlb == '承租方' || val.grlb == '抵押权人' || val.grlb == '限制方')) {
+				if (grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
+					if (grInfo.grqch == val.grqch && grInfo.zjhm == val.zjhm) {
 						isJDStr = '是'
 					}
-				}else{
-					if(grInfo.dwinfo.dwqch==val.grqch){
+				} else {
+					if (grInfo.dwinfo.dwqch == val.grqch) {
 						isJDStr = '是'
 					}
 				}
 			}
 		})
-	}else{
+	} else {
 		isJDStr = '否'
 	}
 	return isJDStr;
 }
 
 //当前登录人是否已登
-const isYDFn = (modulesData,hddy)=>{
+const isYDFn = (modulesData, hddy) => {
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let isYDStr = '';
-	if(modulesData.yd_gr&&modulesData.yd_gr.length>0){
-		modulesData.yd_gr.forEach(val=>{
-			if(hddy.hdczqllb==val.qllb&&(val.grlb=='出让方'||val.grlb=='出租方'||val.grlb=='抵押人'||val.grlb=='被限制方')){
-				if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-					if(grInfo.grqch==val.grqch&&grInfo.zjhm==val.zjhm){
+	if (modulesData.yd_gr && modulesData.yd_gr.length > 0) {
+		modulesData.yd_gr.forEach(val => {
+			if (hddy.hdczqllb == val.qllb && (val.grlb == '出让方' || val.grlb == '出租方' || val.grlb == '抵押人' || val.grlb == '被限制方')) {
+				if (grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
+					if (grInfo.grqch == val.grqch && grInfo.zjhm == val.zjhm) {
 						isYDStr = '是'
 					}
-				}else{
-					if(grInfo.dwinfo.dwqch==val.grqch){
+				} else {
+					if (grInfo.dwinfo.dwqch == val.grqch) {
 						isYDStr = '是'
 					}
 				}
 			}
 		})
-	}else{
+	} else {
 		isYDStr = '否'
 	}
 	return isYDStr;
 }
 
 //当前登录人是否资规
-const isStaffFn = (modulesData,hddy)=>{
+const isStaffFn = (modulesData, hddy) => {
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let isStaffStr = '';
-	if(grInfo.dwinfo.dwlb.indexOf('资规')!=-1||grInfo.dwinfo.dwlb.indexOf('住建')!=-1||grInfo.dwinfo.dwlb.indexOf('法院')!=-1){
+	if (grInfo.dwinfo.dwlb.indexOf('资规') != -1 || grInfo.dwinfo.dwlb.indexOf('住建') != -1 || grInfo.dwinfo.dwlb.indexOf('法院') != -1) {
 		isStaffStr = '是'
-	}else{
+	} else {
 		isStaffStr = '否'
 	}
 	return isStaffStr;
 }
 
 //当前登录人是否业务中的经纪人
-const isMiddlemanFn = (modulesData,hddy)=>{
+const isMiddlemanFn = (modulesData, hddy) => {
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let isMiddlemanStr = '';
-	if(grInfo.dwinfo.dwlb.indexOf('经纪企业')!=-1){
-		if(modulesData.zjr&&modulesData.zjr.length>0){
-			modulesData.zjr.forEach(val=>{
-				if(val.zjrlb=='经纪企业'&&grInfo.dwinfo.dwqch==val.dwqch&&grInfo.grqch==val.grqch&&grInfo.zjhm==val.zjhm){
-					isMiddlemanStr='是';
-				} 
+	if (grInfo.dwinfo.dwlb.indexOf('经纪企业') != -1) {
+		if (modulesData.zjr && modulesData.zjr.length > 0) {
+			modulesData.zjr.forEach(val => {
+				if (val.zjrlb == '经纪企业' && grInfo.dwinfo.dwqch == val.dwqch && grInfo.grqch == val.grqch && grInfo.zjhm == val.zjhm) {
+					isMiddlemanStr = '是';
+				}
 			})
-		}else{
-			if(modulesData.xgr&&modulesData.xgr.yd_xgr&&modulesData.xgr.yd_xgr.dwqch==grInfo.dwinfo.dwqch&&modulesData.xgr.yd_xgr.grqch==grInfo.grqch&&modulesData.xgr.yd_xgr.zjhm==grInfo.zjhm){
-				isMiddlemanStr='是';
-			}else{
+		} else {
+			if (modulesData.xgr && modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr.dwqch == grInfo.dwinfo.dwqch && modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm) {
+				isMiddlemanStr = '是';
+			} else {
 				isMiddlemanStr = '否';
 			}
-			
+
 		}
-	}else{
+	} else {
 		isMiddlemanStr = '否';
 	}
-	console.log('经纪企业数据:',isMiddlemanStr)
+	console.log('经纪企业数据:', isMiddlemanStr)
 	return isMiddlemanStr;
 }
 
 //是否是开发企业
-const isKFQYFn = ()=>{
+const isKFQYFn = () => {
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let isKFQYStr = '';
-	if(grInfo.dwinfo.dwlb=='开发企业'){
+	if (grInfo.dwinfo.dwlb == '开发企业') {
 		isKFQYStr = '是';
-	}else{
+	} else {
 		isKFQYStr = '否';
 	}
 	return isKFQYStr;
 }
 
 //返回对应权利人的长度
-const returnQLRLenFn = (modulesData,hddy)=>{
-	let returnQLRLenObj={
-		jdLen:0,
-		ydLen:0
+const returnQLRLenFn = (modulesData, hddy) => {
+	let returnQLRLenObj = {
+		jdLen: 0,
+		ydLen: 0
 	}
 	let indexQL = '';
-	modulesData.yd_gr.forEach(val=>{
-		if(val.qllb==hddy.hdczqllb&&(val.grlb=='出让方'||val.grlb=='抵押人'||val.grlb=='出租方'||val.grlb=='被限制方')){
+	modulesData.yd_gr.forEach(val => {
+		if (val.qllb == hddy.hdczqllb && (val.grlb == '出让方' || val.grlb == '抵押人' || val.grlb == '出租方' || val.grlb == '被限制方')) {
 			returnQLRLenObj.ydLen++;
 		}
 	})
-	modulesData.jd_gr.forEach(val=>{
-		if(val.qllb==hddy.hdczqllb&&(val.grlb=='受让方'||val.grlb=='抵押权人'||val.grlb=='承租方'||val.grlb=='限制方')){
+	modulesData.jd_gr.forEach(val => {
+		if (val.qllb == hddy.hdczqllb && (val.grlb == '受让方' || val.grlb == '抵押权人' || val.grlb == '承租方' || val.grlb == '限制方')) {
 			returnQLRLenObj.jdLen++;
 		}
 	})
@@ -750,73 +750,73 @@ const returnQLRLenFn = (modulesData,hddy)=>{
 }
 
 //自动添加登录人为将登人 非家庭单位为代理人
-const addJDGRFn = (modulesData,hddy,grData)=>{
+const addJDGRFn = (modulesData, hddy, grData) => {
 	let grInfo;
-	if(grData ==void 0){
+	if (grData == void 0) {
 		grInfo = JSON.parse(storage.getItem('_userinfo'));
-	}else{
+	} else {
 		grInfo = grData;
 	}
 	//判断登录人是否是将登
-	let isJD = isJDFn(modulesData,hddy);
+	let isJD = isJDFn(modulesData, hddy);
 	console.log(isJD)
-	if(isJD=='否'&&JSON.stringify(grInfo)!='{}'){
-		if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+	if (isJD == '否' && JSON.stringify(grInfo) != '{}') {
+		if (grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
 			//个人
 			console.log('添加将登个人')
 			modulesData.jd_gr.push({
-				dwlb:grInfo.dwinfo.dwlb,
+				dwlb: grInfo.dwinfo.dwlb,
 				qllb: hddy.hdczqllb,
 				grlb: retrunGRLBFn(hddy).jd,
-				grqch: grInfo.grqch?grInfo.grqch:'',
-				zjlb: grInfo.zjlb?grInfo.zjlb:'',
-				zjhm: grInfo.zjhm?grInfo.zjhm:'',
-				lxdh: grInfo.lxdh?grInfo.lxdh:'',
-				hj: grInfo.hj?grInfo.hj:'',
-				wxno: grInfo.wxno?grInfo.wxno:'',
-				dz: grInfo.dz?grInfo.dz:'',
-				mz: grInfo.mz?grInfo.mz:'',
-				gj: grInfo.gj?grInfo.gj:'',
-				sshy: grInfo.sshy?grInfo.sshy:'',
-				fzjg:grInfo.fzjg?grInfo.fzjg:'',
+				grqch: grInfo.grqch ? grInfo.grqch : '',
+				zjlb: grInfo.zjlb ? grInfo.zjlb : '',
+				zjhm: grInfo.zjhm ? grInfo.zjhm : '',
+				lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+				hj: grInfo.hj ? grInfo.hj : '',
+				wxno: grInfo.wxno ? grInfo.wxno : '',
+				dz: grInfo.dz ? grInfo.dz : '',
+				mz: grInfo.mz ? grInfo.mz : '',
+				gj: grInfo.gj ? grInfo.gj : '',
+				sshy: grInfo.sshy ? grInfo.sshy : '',
+				fzjg: grInfo.fzjg ? grInfo.fzjg : '',
 				sfyx: '1'
 			});
-		}else{
+		} else {
 			//单位
 			console.log('添加将登单位')
 			modulesData.jd_gr.push({
-				dwlb:grInfo.dwinfo.dwlb,
+				dwlb: grInfo.dwinfo.dwlb,
 				qllb: hddy.hdczqllb,
 				grlb: retrunGRLBFn(hddy).jd,
-				grqch: grInfo.dwinfo.dwqch?grInfo.dwinfo.dwqch:'',
-				zjlb: grInfo.dwinfo.zjlb?grInfo.dwinfo.zjlb:'',
-				zjhm: grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:'',
-				lxdh: grInfo.dwinfo.lxdh?grInfo.dwinfo.lxdh:'',
-				wxno: grInfo.dwinfo.wxno?grInfo.dwinfo.wxno:'',
-				dz: grInfo.dwinfo.dz?grInfo.dwinfo.dz:'',
-				sshy: grInfo.dwinfo.sshy?grInfo.dwinfo.sshy:'',
-				fzjg:grInfo.fzjg?grInfo.fzjg:'',
+				grqch: grInfo.dwinfo.dwqch ? grInfo.dwinfo.dwqch : '',
+				zjlb: grInfo.dwinfo.zjlb ? grInfo.dwinfo.zjlb : '',
+				zjhm: grInfo.dwinfo.zjhm ? grInfo.dwinfo.zjhm : '',
+				lxdh: grInfo.dwinfo.lxdh ? grInfo.dwinfo.lxdh : '',
+				wxno: grInfo.dwinfo.wxno ? grInfo.dwinfo.wxno : '',
+				dz: grInfo.dwinfo.dz ? grInfo.dwinfo.dz : '',
+				sshy: grInfo.dwinfo.sshy ? grInfo.dwinfo.sshy : '',
+				fzjg: grInfo.fzjg ? grInfo.fzjg : '',
 				sfyx: '1'
 			});
 			//单位 代理人
 			modulesData.jd_gr.push({
 				qllb: hddy.hdczqllb,
-				grlb: retrunGRLBFn(hddy).jd+'受托代理',
-				grqch: grInfo.grqch?grInfo.grqch:'',
-				zjlb: grInfo.zjlb?grInfo.zjlb:'',
-				zjhm: grInfo.zjhm?grInfo.zjhm:'',
-				lxdh: grInfo.lxdh?grInfo.lxdh:'',
-				hj: grInfo.hj?grInfo.hj:'',
-				wxno: grInfo.wxno?grInfo.wxno:'',
-				dz: grInfo.dz?grInfo.dz:'',
-				mz: grInfo.mz?grInfo.mz:'',
-				gj: grInfo.gj?grInfo.gj:'',
-				sshy: grInfo.sshy?grInfo.sshy:'',
-				fzjg:grInfo.fzjg?grInfo.fzjg:'',
+				grlb: retrunGRLBFn(hddy).jd + '受托代理',
+				grqch: grInfo.grqch ? grInfo.grqch : '',
+				zjlb: grInfo.zjlb ? grInfo.zjlb : '',
+				zjhm: grInfo.zjhm ? grInfo.zjhm : '',
+				lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+				hj: grInfo.hj ? grInfo.hj : '',
+				wxno: grInfo.wxno ? grInfo.wxno : '',
+				dz: grInfo.dz ? grInfo.dz : '',
+				mz: grInfo.mz ? grInfo.mz : '',
+				gj: grInfo.gj ? grInfo.gj : '',
+				sshy: grInfo.sshy ? grInfo.sshy : '',
+				fzjg: grInfo.fzjg ? grInfo.fzjg : '',
 				sfyx: '1'
 			})
 		}
-	}else if(JSON.stringify(grInfo)=='{}'){
+	} else if (JSON.stringify(grInfo) == '{}') {
 		console.log('不添加')
 		modulesData.jd_gr.push({
 			qllb: hddy.hdczqllb,
@@ -831,7 +831,7 @@ const addJDGRFn = (modulesData,hddy,grData)=>{
 			mz: '',
 			gj: '',
 			sshy: '',
-			fzjg:'',
+			fzjg: '',
 			sfyx: '1'
 		});
 	}
@@ -839,92 +839,92 @@ const addJDGRFn = (modulesData,hddy,grData)=>{
 }
 
 //添加权利 将登 
-const addJDQLFn = (modulesData,hddy,grData,data)=>{
-	if(data == void 0){data = {}}
+const addJDQLFn = (modulesData, hddy, grData, data) => {
+	if (data == void 0) { data = {} }
 	let defaultQLObj;
 	let defaultGRObj;
-	if(grData&&grData.dwinfo){
-		if(grData.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+	if (grData && grData.dwinfo) {
+		if (grData.dwinfo.dwlb.indexOf('有房家庭') != -1) {
 			defaultGRObj = {
-				grqch:grData.grqch,
-				zjlb:grData.zjlb?grData.zjlb:'',
-				zjhm:grData.zjhm,
+				grqch: grData.grqch,
+				zjlb: grData.zjlb ? grData.zjlb : '',
+				zjhm: grData.zjhm,
 			}
-		}else{
+		} else {
 			defaultGRObj = {
-				grqch:grData.dwinfo.dwqch,
-				zjlb:grData.dwinfo.zjlb?grData.dwinfo.zjlb:'',
-				zjhm:grData.dwinfo.zjhm,
+				grqch: grData.dwinfo.dwqch,
+				zjlb: grData.dwinfo.zjlb ? grData.dwinfo.zjlb : '',
+				zjhm: grData.dwinfo.zjhm,
 			}
 		}
-	}else{
+	} else {
 		defaultGRObj = {
-			grqch:'',
-			zjlb:'',
-			zjhm:''
+			grqch: '',
+			zjlb: '',
+			zjhm: ''
 		}
 	}
-	if(hddy.hdczqllb=='所有权'){
-		defaultQLObj= {
-			fwdm: modulesData.yd_ql.syq[0].fwdm?modulesData.yd_ql.syq[0].fwdm:'',
-			djdydm: modulesData.yd_ql.syq[0].djdydm?modulesData.yd_ql.syq[0].djdydm:'',
-			hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm?modulesData.yd_ql.dyq[0].hdjdydm:'',
-			cjjg: modulesData.yd_ql.syq[0].cjjg?modulesData.yd_ql.syq[0].cjjg:'',
-			sfkje: modulesData.yd_ql.syq[0].sfkje?modulesData.yd_ql.syq[0].sfkje:'',
-			fkfs: modulesData.yd_ql.syq[0].fkfs?modulesData.yd_ql.syq[0].fkfs:'',
-			qlqsrq: modulesData.yd_ql.syq[0].qlqsrq?modulesData.yd_ql.syq[0].qlqsrq:'',
-			qljsrq: modulesData.yd_ql.syq[0].qljsrq?modulesData.yd_ql.syq[0].qljsrq:'',
-			qllx: modulesData.yd_ql.syq[0].qllx?modulesData.yd_ql.syq[0].qllx:'',
-			pgjg: modulesData.yd_ql.syq[0].pgjg?modulesData.yd_ql.syq[0].pgjg:'',
-			qlxz: modulesData.yd_ql.syq[0].qlxz?modulesData.yd_ql.syq[0].qlxz:'',
-			sfyx:'1'
+	if (hddy.hdczqllb == '所有权') {
+		defaultQLObj = {
+			fwdm: modulesData.yd_ql.syq[0].fwdm ? modulesData.yd_ql.syq[0].fwdm : '',
+			djdydm: modulesData.yd_ql.syq[0].djdydm ? modulesData.yd_ql.syq[0].djdydm : '',
+			hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm ? modulesData.yd_ql.dyq[0].hdjdydm : '',
+			cjjg: modulesData.yd_ql.syq[0].cjjg ? modulesData.yd_ql.syq[0].cjjg : '',
+			sfkje: modulesData.yd_ql.syq[0].sfkje ? modulesData.yd_ql.syq[0].sfkje : '',
+			fkfs: modulesData.yd_ql.syq[0].fkfs ? modulesData.yd_ql.syq[0].fkfs : '',
+			qlqsrq: modulesData.yd_ql.syq[0].qlqsrq ? modulesData.yd_ql.syq[0].qlqsrq : '',
+			qljsrq: modulesData.yd_ql.syq[0].qljsrq ? modulesData.yd_ql.syq[0].qljsrq : '',
+			qllx: modulesData.yd_ql.syq[0].qllx ? modulesData.yd_ql.syq[0].qllx : '',
+			pgjg: modulesData.yd_ql.syq[0].pgjg ? modulesData.yd_ql.syq[0].pgjg : '',
+			qlxz: modulesData.yd_ql.syq[0].qlxz ? modulesData.yd_ql.syq[0].qlxz : '',
+			sfyx: '1'
 		}
-		modulesData.jd_ql.syq.push({...defaultQLObj,...defaultGRObj,...data});
-	}else if(hddy.hdczqllb=='抵押权'){
-		defaultQLObj= {
-			fwdm: modulesData.yd_ql.dyq[0].fwdm?modulesData.yd_ql.dyq[0].fwdm:'',
-			djdydm: modulesData.yd_ql.dyq[0].djdydm?modulesData.yd_ql.dyq[0].djdydm:'',
-			hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm?modulesData.yd_ql.dyq[0].hdjdydm:'',
-			cjjg: modulesData.yd_ql.dyq[0].cjjg?modulesData.yd_ql.dyq[0].cjjg:'',
-			qllx: modulesData.yd_ql.dyq[0].qllx?modulesData.yd_ql.dyq[0].qllx:'',
-			pgjg: modulesData.yd_ql.dyq[0].pgjg?modulesData.yd_ql.dyq[0].pgjg:'',
-			qlxz: modulesData.yd_ql.dyq[0].qlxz?modulesData.yd_ql.dyq[0].qlxz:'',
-			sfyx:'1'
+		modulesData.jd_ql.syq.push({ ...defaultQLObj, ...defaultGRObj, ...data });
+	} else if (hddy.hdczqllb == '抵押权') {
+		defaultQLObj = {
+			fwdm: modulesData.yd_ql.dyq[0].fwdm ? modulesData.yd_ql.dyq[0].fwdm : '',
+			djdydm: modulesData.yd_ql.dyq[0].djdydm ? modulesData.yd_ql.dyq[0].djdydm : '',
+			hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm ? modulesData.yd_ql.dyq[0].hdjdydm : '',
+			cjjg: modulesData.yd_ql.dyq[0].cjjg ? modulesData.yd_ql.dyq[0].cjjg : '',
+			qllx: modulesData.yd_ql.dyq[0].qllx ? modulesData.yd_ql.dyq[0].qllx : '',
+			pgjg: modulesData.yd_ql.dyq[0].pgjg ? modulesData.yd_ql.dyq[0].pgjg : '',
+			qlxz: modulesData.yd_ql.dyq[0].qlxz ? modulesData.yd_ql.dyq[0].qlxz : '',
+			sfyx: '1'
 		}
-		modulesData.jd_ql.dyq.push({...defaultQLObj,...defaultGRObj,...data});
-	}else if(hddy.hdczqllb=='用益权'){
-		defaultQLObj= {
-			fwdm: modulesData.yd_ql.yyq[0].fwdm?modulesData.yd_ql.yyq[0].fwdm:'',
-			djdydm: modulesData.yd_ql.yyq[0].djdydm?modulesData.yd_ql.yyq[0].djdydm:'',
-			hdjdydm: modulesData.yd_ql.yyq[0].hdjdydm?modulesData.yd_ql.yyq[0].hdjdydm:'',
-			cjjg: modulesData.yd_ql.yyq[0].cjjg?modulesData.yd_ql.yyq[0].cjjg:'',
-			qllx: modulesData.yd_ql.yyq[0].qllx?modulesData.yd_ql.yyq[0].qllx:'',
-			pgjg: modulesData.yd_ql.yyq[0].pgjg?modulesData.yd_ql.yyq[0].pgjg:'',
-			qlxz: modulesData.yd_ql.yyq[0].qlxz?modulesData.yd_ql.yyq[0].qlxz:'',
-			sfyx:'1'
+		modulesData.jd_ql.dyq.push({ ...defaultQLObj, ...defaultGRObj, ...data });
+	} else if (hddy.hdczqllb == '用益权') {
+		defaultQLObj = {
+			fwdm: modulesData.yd_ql.yyq[0].fwdm ? modulesData.yd_ql.yyq[0].fwdm : '',
+			djdydm: modulesData.yd_ql.yyq[0].djdydm ? modulesData.yd_ql.yyq[0].djdydm : '',
+			hdjdydm: modulesData.yd_ql.yyq[0].hdjdydm ? modulesData.yd_ql.yyq[0].hdjdydm : '',
+			cjjg: modulesData.yd_ql.yyq[0].cjjg ? modulesData.yd_ql.yyq[0].cjjg : '',
+			qllx: modulesData.yd_ql.yyq[0].qllx ? modulesData.yd_ql.yyq[0].qllx : '',
+			pgjg: modulesData.yd_ql.yyq[0].pgjg ? modulesData.yd_ql.yyq[0].pgjg : '',
+			qlxz: modulesData.yd_ql.yyq[0].qlxz ? modulesData.yd_ql.yyq[0].qlxz : '',
+			sfyx: '1'
 		}
-		modulesData.jd_ql.yyq.push({...defaultQLObj,...defaultGRObj,...data});
-	}else if(hddy.hdczqllb=='限制权'){
-		defaultQLObj= {
-			fwdm: modulesData.yd_ql.xzq[0].fwdm?modulesData.yd_ql.xzq[0].fwdm:'',
-			djdydm: modulesData.yd_ql.xzq[0].djdydm?modulesData.yd_ql.xzq[0].djdydm:'',
-			hdjdydm: modulesData.yd_ql.xzq[0].hdjdydm?modulesData.yd_ql.xzq[0].hdjdydm:'',
-			cjjg: modulesData.yd_ql.xzq[0].cjjg?modulesData.yd_ql.xzq[0].cjjg:'',
-			qllx: modulesData.yd_ql.xzq[0].qllx?modulesData.yd_ql.xzq[0].qllx:'',
-			pgjg: modulesData.yd_ql.xzq[0].pgjg?modulesData.yd_ql.xzq[0].pgjg:'',
-			qlxz: modulesData.yd_ql.xzq[0].qlxz?modulesData.yd_ql.xzq[0].qlxz:'',
-			sfyx:'1'
+		modulesData.jd_ql.yyq.push({ ...defaultQLObj, ...defaultGRObj, ...data });
+	} else if (hddy.hdczqllb == '限制权') {
+		defaultQLObj = {
+			fwdm: modulesData.yd_ql.xzq[0].fwdm ? modulesData.yd_ql.xzq[0].fwdm : '',
+			djdydm: modulesData.yd_ql.xzq[0].djdydm ? modulesData.yd_ql.xzq[0].djdydm : '',
+			hdjdydm: modulesData.yd_ql.xzq[0].hdjdydm ? modulesData.yd_ql.xzq[0].hdjdydm : '',
+			cjjg: modulesData.yd_ql.xzq[0].cjjg ? modulesData.yd_ql.xzq[0].cjjg : '',
+			qllx: modulesData.yd_ql.xzq[0].qllx ? modulesData.yd_ql.xzq[0].qllx : '',
+			pgjg: modulesData.yd_ql.xzq[0].pgjg ? modulesData.yd_ql.xzq[0].pgjg : '',
+			qlxz: modulesData.yd_ql.xzq[0].qlxz ? modulesData.yd_ql.xzq[0].qlxz : '',
+			sfyx: '1'
 		}
-		modulesData.jd_ql.xzq.push({...defaultQLObj,...defaultGRObj,...data});
+		modulesData.jd_ql.xzq.push({ ...defaultQLObj, ...defaultGRObj, ...data });
 	}
 	return modulesData;
 }
 
 //自动添加登录人为代理人
-const addDLRFn = (modulesData,hddy,type)=>{
+const addDLRFn = (modulesData, hddy, type) => {
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
-	if(type=='yd'||type=='YD'||type=='yD'||type=='Yd'||type=='已登'){
-		if((grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1&&isYDFn(modulesData,hddy)=='否')||(grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1&&isYDFn(modulesData,hddy)=='是')){	
+	if (type == 'yd' || type == 'YD' || type == 'yD' || type == 'Yd' || type == '已登') {
+		if ((grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 && isYDFn(modulesData, hddy) == '否') || (grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1 && isYDFn(modulesData, hddy) == '是')) {
 			//判断当前登录人是否已经是已登代理人
 			let isYdDlr = false;
 			modulesData.yd_gr.forEach(val => {
@@ -932,28 +932,28 @@ const addDLRFn = (modulesData,hddy,type)=>{
 					isYdDlr = true;
 				}
 			});
-			if(!isYdDlr){
+			if (!isYdDlr) {
 				modulesData.yd_gr.unshift({
 					qllb: hddy.hdczqllb,
-					grlb: retrunGRLBFn(hddy).yd+'受托代理',
+					grlb: retrunGRLBFn(hddy).yd + '受托代理',
 					grqch: grInfo.grqch,
 					zjlb: grInfo.zjlb,
 					zjhm: grInfo.zjhm,
-					lxdh: grInfo.lxdh?grInfo.lxdh:'',
-					hj: grInfo.hj?grInfo.hj:'',
-					wxno: grInfo.wxno?grInfo.wxno:'',
-					dz: grInfo.dz?grInfo.dz:'',
-					mz: grInfo.mz?grInfo.mz:'',
-					gj: grInfo.gj?grInfo.gj:'',
-					sshy: grInfo.sshy?grInfo.sshy:'',
-					fzjg:grInfo.fzjg?grInfo.fzjg:'',
+					lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+					hj: grInfo.hj ? grInfo.hj : '',
+					wxno: grInfo.wxno ? grInfo.wxno : '',
+					dz: grInfo.dz ? grInfo.dz : '',
+					mz: grInfo.mz ? grInfo.mz : '',
+					gj: grInfo.gj ? grInfo.gj : '',
+					sshy: grInfo.sshy ? grInfo.sshy : '',
+					fzjg: grInfo.fzjg ? grInfo.fzjg : '',
 					sfyx: '1'
 				});
 			}
 		}
 	}
-	if(type=='jd'||type=='JD'||type=='jD'||type=='Jd'||type=='将登'){
-		if((grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1&&isJDFn(modulesData,hddy)=='否')||(grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1&&isJDFn(modulesData,hddy)=='是')){
+	if (type == 'jd' || type == 'JD' || type == 'jD' || type == 'Jd' || type == '将登') {
+		if ((grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 && isJDFn(modulesData, hddy) == '否') || (grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1 && isJDFn(modulesData, hddy) == '是')) {
 			//判断当前登录人是否已经是已登代理人
 			let isJdDlr = false;
 			modulesData.jd_gr.forEach(val => {
@@ -961,21 +961,21 @@ const addDLRFn = (modulesData,hddy,type)=>{
 					isJdDlr = true;
 				}
 			});
-			if(!isJdDlr){
+			if (!isJdDlr) {
 				modulesData.jd_gr.unshift({
 					qllb: hddy.hdczqllb,
-					grlb: retrunGRLBFn(hddy).jd+'受托代理',
+					grlb: retrunGRLBFn(hddy).jd + '受托代理',
 					grqch: grInfo.grqch,
 					zjlb: grInfo.zjlb,
 					zjhm: grInfo.zjhm,
-					lxdh: grInfo.lxdh?grInfo.lxdh:'',
-					hj: grInfo.hj?grInfo.hj:'',
-					wxno: grInfo.wxno?grInfo.wxno:'',
-					dz: grInfo.dz?grInfo.dz:'',
-					mz: grInfo.mz?grInfo.mz:'',
-					gj: grInfo.gj?grInfo.gj:'',
-					sshy: grInfo.sshy?grInfo.sshy:'',
-					fzjg:grInfo.fzjg?grInfo.fzjg:'',
+					lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+					hj: grInfo.hj ? grInfo.hj : '',
+					wxno: grInfo.wxno ? grInfo.wxno : '',
+					dz: grInfo.dz ? grInfo.dz : '',
+					mz: grInfo.mz ? grInfo.mz : '',
+					gj: grInfo.gj ? grInfo.gj : '',
+					sshy: grInfo.sshy ? grInfo.sshy : '',
+					fzjg: grInfo.fzjg ? grInfo.fzjg : '',
 					sfyx: '1'
 				});
 			}
@@ -985,7 +985,7 @@ const addDLRFn = (modulesData,hddy,type)=>{
 }
 
 //查询 将登 已登的联系电话 微信
-const	getLxxxFn = async(modulesData,hddy)=>{
+const getLxxxFn = async (modulesData, hddy) => {
 	return new Promise((resolve, reject) => {
 		let yd_gr_length = 0;
 		let yd_gr_count = 0;
@@ -996,23 +996,23 @@ const	getLxxxFn = async(modulesData,hddy)=>{
 				if (val.qllb == hddy.hdczqllb) {
 					yd_gr_length++;
 					Vue.prototype.$api.getLxxx({
-							grqch: val.grqch,
-							zjlb: val.zjlb ? val.zjlb : '',
-							zjhm: val.zjhm ? val.zjhm : ''
-						}).then(res => {
-							val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
-							val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
-							val.dz = res.dz ? res.dz : val.dz ? val.dz : '';
-							yd_gr_count++;
-							if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
-								resolve(modulesData);
-							}
-						}).catch(err => {
-							yd_gr_count++;
-							if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
-								resolve(modulesData);
-							}
-						});
+						grqch: val.grqch,
+						zjlb: val.zjlb ? val.zjlb : '',
+						zjhm: val.zjhm ? val.zjhm : ''
+					}).then(res => {
+						val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
+						val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
+						val.dz = res.dz ? res.dz : val.dz ? val.dz : '';
+						yd_gr_count++;
+						if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+							resolve(modulesData);
+						}
+					}).catch(err => {
+						yd_gr_count++;
+						if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+							resolve(modulesData);
+						}
+					});
 				}
 			});
 		}
@@ -1022,23 +1022,23 @@ const	getLxxxFn = async(modulesData,hddy)=>{
 				if (val.qllb == hddy.hdczqllb) {
 					jd_gr_length++;
 					Vue.prototype.$api.getLxxx({
-							grqch: val.grqch,
-							zjlb: val.zjlb ? val.zjlb : '',
-							zjhm: val.zjhm ? val.zjhm : ''
-						}).then(res => {
-							val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
-							val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
-							val.dz = res.dz ? res.dz : val.dz ? val.dz : '';
-							jd_gr_count++;
-							if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
-								resolve(modulesData);
-							}
-						}).catch(err => {
-							jd_gr_count++;
-							if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
-								resolve(modulesData);
-							}
-						});
+						grqch: val.grqch,
+						zjlb: val.zjlb ? val.zjlb : '',
+						zjhm: val.zjhm ? val.zjhm : ''
+					}).then(res => {
+						val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
+						val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
+						val.dz = res.dz ? res.dz : val.dz ? val.dz : '';
+						jd_gr_count++;
+						if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+							resolve(modulesData);
+						}
+					}).catch(err => {
+						jd_gr_count++;
+						if (jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count) {
+							resolve(modulesData);
+						}
+					});
 				}
 			});
 		}
@@ -1055,22 +1055,22 @@ const	getLxxxFn = async(modulesData,hddy)=>{
 //现房 所有权：开发企业  抵押权：开发企业  用益权：租主 限制权： 法院
 //存量房 所有权：存量房主  抵押权：新存量房主  用益权：租主 限制权： 法院
 //====20201211 发起人====
-const isFQRFn = (modulesData,hddy)=>{
+const isFQRFn = (modulesData, hddy) => {
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let isFQR = '';
-	if(hddy.hdczqllb == '限制权'){
+	if (hddy.hdczqllb == '限制权') {
 		//限制权发起业务的权限是法院、住建/房管、资规
 		if (grInfo.dwinfo && (grInfo.dwinfo.dwlb == '法院' || grInfo.dwinfo.dwlb == '住建/房管' || grInfo.dwinfo.dwlb == '资规')) {
 			isFQR = '是';
 		}
-	}else{
+	} else {
 		if (modulesData.xgr && modulesData.xgr.yd_xgr) {
-			if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-				if (modulesData.xgr.yd_xgr.dwlb==grInfo.dwinfo.dwlb&&modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm) {
+			if (grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
+				if (modulesData.xgr.yd_xgr.dwlb == grInfo.dwinfo.dwlb && modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm) {
 					isFQR = '是';
 				}
-			}else{
-				if (modulesData.xgr.yd_xgr.dwlb==grInfo.dwinfo.dwlb&&modulesData.xgr.yd_xgr.dwqch==grInfo.dwinfo.dwqch&&modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm) {
+			} else {
+				if (modulesData.xgr.yd_xgr.dwlb == grInfo.dwinfo.dwlb && modulesData.xgr.yd_xgr.dwqch == grInfo.dwinfo.dwqch && modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm) {
 					isFQR = '是';
 				}
 			}
@@ -1080,66 +1080,66 @@ const isFQRFn = (modulesData,hddy)=>{
 }
 
 //分享二维码
-const shareCodeFn = (config, path, param,isReplace)=>{
-	if(isReplace == void 0){isReplace = true}
+const shareCodeFn = (config, path, param, isReplace) => {
+	if (isReplace == void 0) { isReplace = true }
 	if (path) {
-		let shareConfig = config?config:{};
+		let shareConfig = config ? config : {};
 		let sessionId = 'shareConfig_' + uuid();
 		session.setItem(sessionId, JSON.stringify(shareConfig));
 		Vue.prototype.$loading.hide();
-		if(isReplace){
+		if (isReplace) {
 			router.replace('/share', {
 				share: encodeURIComponent(`bitscan${path}?${param}`),
 				shareType: sessionId
 			});
-		}else{
+		} else {
 			router.push('/share', {
 				share: encodeURIComponent(`bitscan${path}?${param}`),
 				shareType: sessionId
 			});
-		}	
-	}else{
+		}
+	} else {
 		Vue.prototype.$loading.hide();
-		Vue.prototype.$confirm('二维码参数错误!004WXT',[{text:'知道了'}])
+		Vue.prototype.$confirm('二维码参数错误!004WXT', [{ text: '知道了' }])
 	}
 }
 
 //根据pageconfig,ywdy返回配置的将登已登别名
-const returnConfigNameFn = (pageConfig,hddy)=>{
-	let returnObj={
-		jdStr:'',
-		ydStr:'',
-		jdQl:'',
-		ydQl:'',
-		group_hd_name:'',
-		group_jd_gr_name:'',
-		group_jd_ql_name:'',
-		group_jd_f_name:'',
-		group_yd_f_name:'',
-		group_yd_gr_name:'',
-		group_yd_ql_name:''
+const returnConfigNameFn = (pageConfig, hddy) => {
+	let returnObj = {
+		jdStr: '',
+		ydStr: '',
+		jdQl: '',
+		ydQl: '',
+		group_hd_name: '',
+		group_jd_gr_name: '',
+		group_jd_ql_name: '',
+		group_jd_f_name: '',
+		group_yd_f_name: '',
+		group_yd_gr_name: '',
+		group_yd_ql_name: ''
 	}
-	pageConfig.sort.forEach(val=>{
-		if(val.module == 'hd'){
-			returnObj.group_hd_name = val.showName;	
+	pageConfig.sort.forEach(val => {
+		if (val.module == 'hd') {
+			returnObj.group_hd_name = val.showName;
 		}
-		if(val.module == 'jd_gr'){
-			returnObj.group_jd_gr_name = val.showName;	
+		if (val.module == 'jd_gr') {
+			returnObj.group_jd_gr_name = val.showName;
 		}
-		if(val.module == 'jd_ql'){
-			returnObj.group_jd_ql_name = val.showName;	
+		if (val.module == 'jd_ql') {
+			returnObj.group_jd_ql_name = val.showName;
 		}
-		if(val.module == 'jd_f'){
-			returnObj.group_jd_f_name = val.showName;	
+		if (val.module == 'jd_f') {
+			returnObj.group_jd_f_name = val.showName;
 		}
-		if(val.module == 'yd_f'){
-			returnObj.group_yd_f_name = val.showName;	
+		if (val.module == 'yd_f') {
+			returnObj.group_yd_f_name = val.showName;
 		}
-		if(val.module == 'yd_gr'){
-			returnObj.group_yd_gr_name = val.showName;	
+		if (val.module == 'yd_gr') {
+			returnObj.group_yd_gr_name = val.showName;
 		}
-		if(val.module == 'yd_ql'){
-			returnObj.group_yd_ql_name = val.showName;	
+		if (val.module == 'yd_ql') {
+			returnObj.group_yd_ql_name = val.showName;
 		}
 		if (hddy.hdczqllb == '所有权' && val.qllb == '所有权' && val.module == 'jd_gr') {
 			returnObj.jdStr = val.showName;
@@ -1172,10 +1172,10 @@ const returnConfigNameFn = (pageConfig,hddy)=>{
 }
 
 //初始化快递信息
-const initKDXXFn = (modulesData)=>{
+const initKDXXFn = (modulesData) => {
 	let yd_kdxx_exist = false;
 	let jd_kdxx_exist = false;
-	if(modulesData.kdxx&&modulesData.kdxx.length>0){
+	if (modulesData.kdxx && modulesData.kdxx.length > 0) {
 		modulesData.kdxx.forEach(val => {
 			if (val.lb == '已登快递信息') {
 				yd_kdxx_exist = true;
@@ -1213,15 +1213,15 @@ const initKDXXFn = (modulesData)=>{
 }
 
 //根据业务定义的sfsmrz 1需要
-const bitKycFn = async (hddy,grData)=>{
+const bitKycFn = async (hddy, grData) => {
 	await document.activeElement.blur();
-	return new Promise((resolve,reject)=>{
+	return new Promise((resolve, reject) => {
 		if (hddy.sfsmrz == 1) {
 			if (deviceType == 'Mobile') {
 				let grInfo;
-				if(grData == void 0 ){
+				if (grData == void 0) {
 					grInfo = JSON.parse(storage.getItem('_userinfo'));
-				}else{
+				} else {
 					grInfo = grData;
 				}
 				window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm }).then(async res1 => {
@@ -1235,9 +1235,11 @@ const bitKycFn = async (hddy,grData)=>{
 				});
 			} else {
 				Vue.prototype.$loading.hide();
-				Vue.prototype.$confirm('请在移动设备上完成人脸识别!004WXT',[{text:'知道了',onPress:()=>{
-					reject();
-				}}])
+				Vue.prototype.$confirm('请在移动设备上完成人脸识别!004WXT', [{
+					text: '知道了', onPress: () => {
+						reject();
+					}
+				}])
 			}
 		} else {
 			console.log('不人脸识别')
@@ -1247,67 +1249,67 @@ const bitKycFn = async (hddy,grData)=>{
 }
 
 //签名确认
-const signature = async (ywbh,grData)=>{
+const signature = async (ywbh, grData) => {
 	await document.activeElement.blur();
-	return new Promise((resolve,reject)=>{
+	return new Promise((resolve, reject) => {
 		Vue.prototype.$signature().then(base64 => {
 			Vue.prototype.$loading.show();
 			let grInfo;
-			if(grData==void 0){
+			if (grData == void 0) {
 				grInfo = JSON.parse(storage.getItem('_userinfo'));
-			}else{
+			} else {
 				grInfo = grData
-			} 
-			Vue.prototype.$http.post('/file/upload',{
-						zjxh: 15,
-						ywbh: ywbh,
-						zjmc: '电子签名',
-						ywmcxh: -1,
-						czzt: grInfo.grqch,
-						czztdm:grInfo.zjhm,
-						imgdata: base64.split(',')[1],
-						suffix: 'png'
-					},{bitload: false}).then(res => {
-						resolve(res);
-					});
-			}).catch(err => {
-				Vue.prototype.$loading.hide();
-				reject(err);
+			}
+			Vue.prototype.$http.post('/file/upload', {
+				zjxh: 15,
+				ywbh: ywbh,
+				zjmc: '电子签名',
+				ywmcxh: -1,
+				czzt: grInfo.grqch,
+				czztdm: grInfo.zjhm,
+				imgdata: base64.split(',')[1],
+				suffix: 'png'
+			}, { bitload: false }).then(res => {
+				resolve(res);
 			});
+		}).catch(err => {
+			Vue.prototype.$loading.hide();
+			reject(err);
+		});
 	})
 }
 
 //业务确认
-const ywConfirm = async (ywbh,opt)=>{
+const ywConfirm = async (ywbh, opt) => {
 	await document.activeElement.blur();
-	return new Promise((resolve,reject)=>{
-		if(opt == void 0){opt = {}}
-		Vue.prototype.$api.ywConfirm({ywbh:ywbh,sfty: '同意',...opt}).then(res => {
-				resolve(res);
-			}).catch(err => {
-				reject(err);
-			});
+	return new Promise((resolve, reject) => {
+		if (opt == void 0) { opt = {} }
+		Vue.prototype.$api.ywConfirm({ ywbh: ywbh, sfty: '同意', ...opt }).then(res => {
+			resolve(res);
+		}).catch(err => {
+			reject(err);
+		});
 	})
 }
 
 //业务保存
-const saveFn = async (modulesData,hddy,ywxh,ywbh)=>{
+const saveFn = async (modulesData, hddy, ywxh, ywbh) => {
 	await document.activeElement.blur();
-	return new Promise((resolve,reject)=>{
-		gzfzcFn(modulesData.jd_gr,hddy,async()=>{
+	return new Promise((resolve, reject) => {
+		gzfzcFn(modulesData.jd_gr, hddy, async () => {
 			//组装数据
 			modulesData.ywxh = ywxh;
 			modulesData.ywbh = ywbh;
-			
-			if(modulesData.jd_ql.syq.length>0&&hddy.hdczqllb=='所有权'){
-				modulesData.jd_ql.syq.forEach(val=>{
-					val.cjjg = val.cjjg?val.cjjg:modulesData.yd_ql.syq[0].cjjg;
-					val.pgjg = val.pgjg?val.pgjg:modulesData.yd_ql.syq[0].pgjg;
-					val.htsxrq = val.htsxrq?val.htsxrq:modulesData.yd_ql.syq[0].htsxrq;
-					val.sm = val.sm?val.sm:modulesData.yd_ql.syq[0].sm;
+
+			if (modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权') {
+				modulesData.jd_ql.syq.forEach(val => {
+					val.cjjg = val.cjjg ? val.cjjg : modulesData.yd_ql.syq[0].cjjg;
+					val.pgjg = val.pgjg ? val.pgjg : modulesData.yd_ql.syq[0].pgjg;
+					val.htsxrq = val.htsxrq ? val.htsxrq : modulesData.yd_ql.syq[0].htsxrq;
+					val.sm = val.sm ? val.sm : modulesData.yd_ql.syq[0].sm;
 				})
 			}
-			
+
 			//如果快递信息未填 全称 地址 电话
 			modulesData.kdxx.forEach(val => {
 				if (!val.grqch && !val.lxxxdz && !val.yddhhm) {
@@ -1317,145 +1319,145 @@ const saveFn = async (modulesData,hddy,ywxh,ywbh)=>{
 					val.lb = '';
 				}
 			});
-			
+
 			//如果资金监管没有选择监管银行表示不资金监管
-			if(modulesData.zjjg&&modulesData.zjjg.jgxx&&(modulesData.zjjg.jgxx.dwxh==''||modulesData.zjjg.jgxx.dwxh==null||modulesData.zjjg.jgxx.dwxh==undefined)){
+			if (modulesData.zjjg && modulesData.zjjg.jgxx && (modulesData.zjjg.jgxx.dwxh == '' || modulesData.zjjg.jgxx.dwxh == null || modulesData.zjjg.jgxx.dwxh == undefined)) {
 				modulesData.zjjg.jgxx = {};
 				modulesData.zjjg.ydzhxx = {};
 				modulesData.zjjg.jdzhxx = {};
 				//modulesData.zjjg={};
 			}
 			//联动过户
-			modulesData.ldgh.forEach(val=>{
-				if(+val.sfyx==0){
+			modulesData.ldgh.forEach(val => {
+				if (+val.sfyx == 0) {
 					modulesData.ldgh.splice(modulesData.ldgh.findIndex(val => val.sfyx && +val.sfyx == 0), 1);
 				}
 			})
 			//限售
-			if(!ywbh||ywbh==''||ywbh==undefined||ywbh==null){
-				xszcFn(modulesData,hddy,async()=>{
+			if (!ywbh || ywbh == '' || ywbh == undefined || ywbh == null) {
+				xszcFn(modulesData, hddy, async () => {
 					//保存
 					await Vue.prototype.$api.saveData(modulesData).then(res => {
-							resolve(res);
-						}).catch(err => {
-							Vue.prototype.$loading.hide();
-							reject(err);
-						});
-				})	
-			}else{
-				//保存
-				Vue.prototype.$api.saveData(modulesData).then(res => {
 						resolve(res);
 					}).catch(err => {
 						Vue.prototype.$loading.hide();
 						reject(err);
 					});
+				})
+			} else {
+				//保存
+				Vue.prototype.$api.saveData(modulesData).then(res => {
+					resolve(res);
+				}).catch(err => {
+					Vue.prototype.$loading.hide();
+					reject(err);
+				});
 			}
-		})	
+		})
 	})
 }
 
 //限售
-const xszcFn = async(data,hddy,callback)=>{
-	if(hddy.hdczqllb=='所有权'){
-		let qlrArr = data.yd_gr.filter((val)=>{
-			return val.grlb=='出让方'
+const xszcFn = async (data, hddy, callback) => {
+	if (hddy.hdczqllb == '所有权') {
+		let qlrArr = data.yd_gr.filter((val) => {
+			return val.grlb == '出让方'
 		})
-		Vue.prototype.$api.checkxszc({bdcdyh:data.yd_f.zhlist[0].hlist[0].hdjdydm,qlr:qlrArr}).then(res=>{
-			if(res.status==true){
-				if(callback){
+		Vue.prototype.$api.checkxszc({ bdcdyh: data.yd_f.zhlist[0].hlist[0].hdjdydm, qlr: qlrArr }).then(res => {
+			if (res.status == true) {
+				if (callback) {
 					callback();
 				}
-			}else{
+			} else {
 				Vue.prototype.$loading.hide();
-				Vue.prototype.$confirm(res.msg,[{text:'知道了'}]);
-			}	
-		}).catch(err=>{
+				Vue.prototype.$confirm(res.msg, [{ text: '知道了' }]);
+			}
+		}).catch(err => {
 			Vue.prototype.$loading.hide();
 		})
-	}else{
-		if(callback){
+	} else {
+		if (callback) {
 			callback();
 		}
 	}
 }
 
 //限购
-const xgzcFn = async(ywbh,hddy,callback)=>{
-	if(hddy.hdczqllb=='所有权'){
-		Vue.prototype.$api.checkxgzc({ywbh: ywbh}).then(res=>{
-			if(res.status==true){
-				if(callback){
+const xgzcFn = async (ywbh, hddy, callback) => {
+	if (hddy.hdczqllb == '所有权') {
+		Vue.prototype.$api.checkxgzc({ ywbh: ywbh }).then(res => {
+			if (res.status == true) {
+				if (callback) {
 					callback();
 				}
-			}else{
+			} else {
 				Vue.prototype.$loading.hide();
-				Vue.prototype.$confirm(res.msg,[{text:'知道了'}]);
+				Vue.prototype.$confirm(res.msg, [{ text: '知道了' }]);
 			}
-		}).catch(err=>{
+		}).catch(err => {
 			Vue.prototype.$loading.hide();
 		})
-	}else{
-		if(callback){
+	} else {
+		if (callback) {
 			callback();
 		}
 	}
 }
 
 //公租房 所有权 受让方 验证 &&isGRFn(gr.zjlb)
-const gzfzcFn = (grList,hddy,callback)=>{
-	if(hddy.hdczqllb=='所有权'){
+const gzfzcFn = (grList, hddy, callback) => {
+	if (hddy.hdczqllb == '所有权') {
 		let grzjhmArr = [];
 		let checkCount = 0;
 		//计算新增个人的数目
-		grList.forEach(val=>{
-			if(val.sfyx&&+val.sfyx==1&&val.qllb=='所有权'&&val.grlb=='受让方'&&isGRFn(val.zjlb)){
+		grList.forEach(val => {
+			if (val.sfyx && +val.sfyx == 1 && val.qllb == '所有权' && val.grlb == '受让方' && isGRFn(val.zjlb)) {
 				grzjhmArr.push(val);
 			}
 		})
-		if(grzjhmArr.length>0){
-			for(var i=0;i<grzjhmArr.length;i++){
-				Vue.prototype.$api.checkgzfzc({zjhm:grzjhmArr[i].zjhm}).then(res=>{
-					if(+res.sfxg!=0){
+		if (grzjhmArr.length > 0) {
+			for (var i = 0; i < grzjhmArr.length; i++) {
+				Vue.prototype.$api.checkgzfzc({ zjhm: grzjhmArr[i].zjhm }).then(res => {
+					if (+res.sfxg != 0) {
 						i = grzjhmArr.length + 1;
 						checkCount = grzjhmArr.length + 1;
 						Vue.prototype.$loading.hide();
-						Vue.prototype.$confirm(res.msg,[{text:'知道了'}]);
+						Vue.prototype.$confirm(res.msg, [{ text: '知道了' }]);
 					}
 					checkCount++;
-					if(+checkCount==+grzjhmArr.length){
-						if(callback){
+					if (+checkCount == +grzjhmArr.length) {
+						if (callback) {
 							callback();
 						}
 					}
-				}).catch(err=>{
+				}).catch(err => {
 					Vue.prototype.$loading.hide();
 				})
 			}
-		}else{
-			if(callback){
+		} else {
+			if (callback) {
 				callback();
 			}
 		}
-	}else{
-		if(callback){
+	} else {
+		if (callback) {
 			callback();
 		}
 	}
 }
 
 //业务提交流程
-const submitFn = async (modulesData,ywxh,ywbh,hddy)=>{
+const submitFn = async (modulesData, ywxh, ywbh, hddy) => {
 	await document.activeElement.blur();
-	return new Promise((resolve,reject)=>{
-		xgzcFn(ywbh,hddy,async ()=>{
-			if(modulesData.jd_ql.syq.length>0&&hddy.hdczqllb=='所有权'){
-				modulesData.jd_ql.syq.forEach(val=>{
+	return new Promise((resolve, reject) => {
+		xgzcFn(ywbh, hddy, async () => {
+			if (modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权') {
+				modulesData.jd_ql.syq.forEach(val => {
 					val.htsxrq = returnTodayFn().dateStr;
 				})
 			}
-			await saveFn(modulesData,hddy,ywxh,ywbh).then(async res=>{
-				await Vue.prototype.$api.submitData({ hdxh: ywxh, ywbh: ywbh, yijian: '同意' }).then(res1=>{
+			await saveFn(modulesData, hddy, ywxh, ywbh).then(async res => {
+				await Vue.prototype.$api.submitData({ hdxh: ywxh, ywbh: ywbh, yijian: '同意' }).then(res1 => {
 					resolve(res1);
 				}).catch(err => {
 					Vue.prototype.$loading.hide();
@@ -1467,11 +1469,11 @@ const submitFn = async (modulesData,ywxh,ywbh,hddy)=>{
 }
 
 //数据验证
-const dataValidateFn = (modulesData,hddy,validate)=>{
-	if(validate == void 0){validate = false}
-	if(!validate){
+const dataValidateFn = (modulesData, hddy, validate) => {
+	if (validate == void 0) { validate = false }
+	if (!validate) {
 		let returnValidate = false;
-		if(hddy.hdbgdnr.indexOf('转移')!=-1){
+		if (hddy.hdbgdnr.indexOf('转移') != -1) {
 			let validate1 = false;
 			let validate2 = false;
 			modulesData.jd_gr.forEach(val => {
@@ -1496,119 +1498,119 @@ const dataValidateFn = (modulesData,hddy,validate)=>{
 					validate2 = true;
 				}
 			});
-			returnValidate = validate1&&validate2;
-		}else{
+			returnValidate = validate1 && validate2;
+		} else {
 			//其他情况暂未判断
 			returnValidate = true
 		}
-		console.log('数据验证:',returnValidate)
+		console.log('数据验证:', returnValidate)
 		return returnValidate;
-	}else{
-		console.log('数据验证:',validate)
+	} else {
+		console.log('数据验证:', validate)
 		return validate;
 	}
 }
 
 //确认状态
-const confirmDataFn = (confirmData,modulesData,hddy)=>{
+const confirmDataFn = (confirmData, modulesData, hddy) => {
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	let returnConfirmData = {
-		jd_qlrsfty:'',
-		yd_qlrsfty:'',
-		jd_brsfty:'',
-		yd_brsfty:'',
-		jd_xgrsfty:'',
-		yd_xgrsfty:'',
-		isJD:'',
-		isYD:'',
-		isJDXgr:'',
-		isYDXgr:'',
-		isJJr:isMiddlemanFn(modulesData,hddy),
-		isFQR:isFQRFn(modulesData,hddy),
-		jdQlrLen:returnQLRLenFn(modulesData,hddy).jdLen,
-		ydQlrLen:returnQLRLenFn(modulesData,hddy).ydLen,
-		jd_hasty:'否',
-		yd_hasty:'否'
+		jd_qlrsfty: '',
+		yd_qlrsfty: '',
+		jd_brsfty: '',
+		yd_brsfty: '',
+		jd_xgrsfty: '',
+		yd_xgrsfty: '',
+		isJD: '',
+		isYD: '',
+		isJDXgr: '',
+		isYDXgr: '',
+		isJJr: isMiddlemanFn(modulesData, hddy),
+		isFQR: isFQRFn(modulesData, hddy),
+		jdQlrLen: returnQLRLenFn(modulesData, hddy).jdLen,
+		ydQlrLen: returnQLRLenFn(modulesData, hddy).ydLen,
+		jd_hasty: '否',
+		yd_hasty: '否'
 	}
-	let jdXgr,ydXgr;
-	if(modulesData.xgr){
-		if(!modulesData.xgr.jd_xgr){
-			returnConfirmData.has_jd_xgr='否';
-		}else{
-			returnConfirmData.has_jd_xgr='是';
+	let jdXgr, ydXgr;
+	if (modulesData.xgr) {
+		if (!modulesData.xgr.jd_xgr) {
+			returnConfirmData.has_jd_xgr = '否';
+		} else {
+			returnConfirmData.has_jd_xgr = '是';
 		}
-		jdXgr =  modulesData.xgr.jd_xgr?modulesData.xgr.jd_xgr:{};
-		ydXgr =  modulesData.xgr.yd_xgr?modulesData.xgr.yd_xgr:{};
-	}else{
+		jdXgr = modulesData.xgr.jd_xgr ? modulesData.xgr.jd_xgr : {};
+		ydXgr = modulesData.xgr.yd_xgr ? modulesData.xgr.yd_xgr : {};
+	} else {
 		jdXgr = {};
 		ydXgr = {};
 	}
 	returnConfirmData.jd_qlrsfty = confirmData.jd_qlrsfty;
 	returnConfirmData.yd_qlrsfty = confirmData.yd_qlrsfty;
-	returnConfirmData.isJD = isJDFn(modulesData,hddy);
-	returnConfirmData.isYD = isYDFn(modulesData,hddy);
-	
-	if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-		if (ydXgr.dwlb==grInfo.dwinfo.dwlb&&ydXgr.grqch == grInfo.grqch && ydXgr.zjhm == grInfo.zjhm) {
+	returnConfirmData.isJD = isJDFn(modulesData, hddy);
+	returnConfirmData.isYD = isYDFn(modulesData, hddy);
+
+	if (grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
+		if (ydXgr.dwlb == grInfo.dwinfo.dwlb && ydXgr.grqch == grInfo.grqch && ydXgr.zjhm == grInfo.zjhm) {
 			returnConfirmData.isYDXgr = '是';
 		}
-		if (jdXgr.dwlb==grInfo.dwinfo.dwlb&&jdXgr.grqch == grInfo.grqch && jdXgr.zjhm == grInfo.zjhm) {
+		if (jdXgr.dwlb == grInfo.dwinfo.dwlb && jdXgr.grqch == grInfo.grqch && jdXgr.zjhm == grInfo.zjhm) {
 			returnConfirmData.isJDXgr = '是';
 		}
-	}else{
-		if (ydXgr.dwlb==grInfo.dwinfo.dwlb&&ydXgr.dwqch==grInfo.dwinfo.dwqch&&ydXgr.grqch == grInfo.grqch && ydXgr.zjhm == grInfo.zjhm) {
+	} else {
+		if (ydXgr.dwlb == grInfo.dwinfo.dwlb && ydXgr.dwqch == grInfo.dwinfo.dwqch && ydXgr.grqch == grInfo.grqch && ydXgr.zjhm == grInfo.zjhm) {
 			returnConfirmData.isYDXgr = '是';
 		}
-		if (jdXgr.dwlb==grInfo.dwinfo.dwlb&&jdXgr.dwqch==grInfo.dwinfo.dwqch&&jdXgr.grqch == grInfo.grqch && jdXgr.zjhm == grInfo.zjhm) {
+		if (jdXgr.dwlb == grInfo.dwinfo.dwlb && jdXgr.dwqch == grInfo.dwinfo.dwqch && jdXgr.grqch == grInfo.grqch && jdXgr.zjhm == grInfo.zjhm) {
 			returnConfirmData.isJDXgr = '是';
 		}
 	}
-	confirmData.items.forEach(val=>{
-		if(val.qllb==hddy.hdczqllb&&val.sfyd=='将登'&&val.grqch==grInfo.grqch&&val.zjhm==grInfo.zjhm){
-			returnConfirmData.jd_brsfty = val.qlrsfty?val.qlrsfty:'';
+	confirmData.items.forEach(val => {
+		if (val.qllb == hddy.hdczqllb && val.sfyd == '将登' && val.grqch == grInfo.grqch && val.zjhm == grInfo.zjhm) {
+			returnConfirmData.jd_brsfty = val.qlrsfty ? val.qlrsfty : '';
 		}
-		if(val.qllb==hddy.hdczqllb&&val.sfyd=='已登'&&val.grqch==grInfo.grqch&&val.zjhm==grInfo.zjhm){
-			returnConfirmData.yd_brsfty = val.qlrsfty?val.qlrsfty:'';
+		if (val.qllb == hddy.hdczqllb && val.sfyd == '已登' && val.grqch == grInfo.grqch && val.zjhm == grInfo.zjhm) {
+			returnConfirmData.yd_brsfty = val.qlrsfty ? val.qlrsfty : '';
 		}
-		if(val.qllb==hddy.hdczqllb&&val.sfyd=='将登'&&val.grqch==jdXgr.grqch&&val.zjhm==jdXgr.zjhm){
-			returnConfirmData.jd_xgrsfty = val.qlrsfty?val.qlrsfty:'';
+		if (val.qllb == hddy.hdczqllb && val.sfyd == '将登' && val.grqch == jdXgr.grqch && val.zjhm == jdXgr.zjhm) {
+			returnConfirmData.jd_xgrsfty = val.qlrsfty ? val.qlrsfty : '';
 		}
-		if(val.qllb==hddy.hdczqllb&&val.sfyd=='已登'&&val.grqch==ydXgr.grqch&&val.zjhm==ydXgr.zjhm){
-			returnConfirmData.yd_xgrsfty = val.qlrsfty?val.qlrsfty:'';
+		if (val.qllb == hddy.hdczqllb && val.sfyd == '已登' && val.grqch == ydXgr.grqch && val.zjhm == ydXgr.zjhm) {
+			returnConfirmData.yd_xgrsfty = val.qlrsfty ? val.qlrsfty : '';
 		}
-		if(val.qllb==hddy.hdczqllb&&val.sfyd=='将登'&&val.qlrsfty=='同意'){
-			returnConfirmData.jd_hasty='是';
+		if (val.qllb == hddy.hdczqllb && val.sfyd == '将登' && val.qlrsfty == '同意') {
+			returnConfirmData.jd_hasty = '是';
 		}
-		if(val.qllb==hddy.hdczqllb&&val.sfyd=='已登'&&val.qlrsfty=='同意'){
-			returnConfirmData.yd_hasty='是';
+		if (val.qllb == hddy.hdczqllb && val.sfyd == '已登' && val.qlrsfty == '同意') {
+			returnConfirmData.yd_hasty = '是';
 		}
-	})	
+	})
 	return returnConfirmData
 }
 
 //是否可编辑
-const canEditJDFn = (data,confirm)=>{
+const canEditJDFn = (data, confirm) => {
 	let canEditBoolean = false;
-	if(data.hd.hdwzh=='首活动'){
-		if((confirm.isJDXgr=='是'&&confirm.jd_xgrsfty!='同意'&&confirm.jd_qlrsfty!='同意')||(confirm.isValidatecode==true&&confirm.isJD=='是')){
+	if (data.hd.hdwzh == '首活动') {
+		if ((confirm.isJDXgr == '是' && confirm.jd_xgrsfty != '同意' && confirm.jd_qlrsfty != '同意') || (confirm.isValidatecode == true && confirm.isJD == '是')) {
 			canEditBoolean = true;
-		}else{
+		} else {
 			canEditBoolean = false;
 		}
-	}else{
+	} else {
 		canEditBoolean = false;
 	}
 	return canEditBoolean
 }
-const canEditYDFn = (data,confirm)=>{
+const canEditYDFn = (data, confirm) => {
 	let canEditBoolean = false;
-	if(data.hd.hdwzh=='首活动'){
-		if(confirm.isYDXgr=='是'&&confirm.yd_xgrsfty!='同意'&&confirm.yd_qlrsfty!='同意'&&confirm.jd_qlrsfty!='同意'){
+	if (data.hd.hdwzh == '首活动') {
+		if (confirm.isYDXgr == '是' && confirm.yd_xgrsfty != '同意' && confirm.yd_qlrsfty != '同意' && confirm.jd_qlrsfty != '同意') {
 			canEditBoolean = true;
-		}else{
+		} else {
 			canEditBoolean = false;
 		}
-	}else{
+	} else {
 		canEditBoolean = false;
 	}
 	return canEditBoolean;
@@ -1619,71 +1621,73 @@ const canEditYDFn = (data,confirm)=>{
 //现房 所有权：开发企业  抵押权：银行  用益权：租主 限制权： 法院
 //存量房 所有权：存量房主  抵押权：银行  用益权：租主 限制权： 法院
 //====20201211 修改人====
-const canEditFn = (data,confirm,ywdy)=>{
+const canEditFn = (data, confirm, ywdy) => {
 	let canEditBoolean = false;
-	if(data.hd.hdwzh=='首活动'&&ywdy.hddy.hdwzh=='首活动'&&data.hd.wqzt!='已网签'){
-		if(ywdy.hddy.hdczqllb=='所有权'){
-			if(confirm.isYDXgr=='是'&&confirm.yd_xgrsfty!='同意'&&confirm.yd_qlrsfty!='同意'&&confirm.jd_qlrsfty!='同意'){
+	if (data.hd.hdwzh == '首活动' && ywdy.hddy.hdwzh == '首活动' && data.hd.wqzt != '已网签') {
+		if (ywdy.hddy.hdczqllb == '所有权') {
+			if (confirm.isYDXgr == '是' && confirm.yd_xgrsfty != '同意' && confirm.yd_qlrsfty != '同意' && confirm.jd_qlrsfty != '同意') {
 				canEditBoolean = true;
 			}
 		}
-		if(ywdy.hddy.hdczqllb=='抵押权'){
-			if(confirm.isJDXgr=='是'&&confirm.jd_xgrsfty!='同意'&&confirm.jd_qlrsfty!='同意'){
+		if (ywdy.hddy.hdczqllb == '抵押权') {
+			if (confirm.isJDXgr == '是' && confirm.jd_xgrsfty != '同意' && confirm.jd_qlrsfty != '同意') {
 				canEditBoolean = true;
 			}
 		}
-		if(ywdy.hddy.hdczqllb=='用益权'){
-			if(confirm.isYDXgr=='是'&&confirm.yd_xgrsfty!='同意'&&confirm.yd_qlrsfty!='同意'){
+		if (ywdy.hddy.hdczqllb == '用益权') {
+			if (confirm.isYDXgr == '是' && confirm.yd_xgrsfty != '同意' && confirm.yd_qlrsfty != '同意') {
 				canEditBoolean = true;
 			}
 		}
-		if(ywdy.hddy.hdczqllb=='限制权'){
+		if (ywdy.hddy.hdczqllb == '限制权') {
 			//限制权的还没做
 		}
-	}else{
+	} else {
 		canEditBoolean = false;
 	}
 	return canEditBoolean;
 }
 
 //判断是否一致 目前只判断了，/的情况
-const isAequalB = (a,b)=>{
+const isAequalB = (a, b) => {
 	let returnBoolean = false;
-	if(a==b){
+	if (a == b) {
 		returnBoolean = true;
-	}else if(a.indexOf('/')!=-1||a.indexOf(',')!=-1||a.indexOf('，')!=-1){
+	} else if (a.indexOf('/') != -1 || a.indexOf(',') != -1 || a.indexOf('，') != -1) {
 		let equalCount = 0;
 		let aArr = [];
 		let bArr = [];
-		if(a.indexOf('/')!=-1){
+		if (a.indexOf('/') != -1) {
 			aArr = a.split('/');
 			bArr = b.split('/');
-		}else if(a.indexOf(',')!=-1){
+		} else if (a.indexOf(',') != -1) {
 			aArr = a.split(',');
 			bArr = b.split(',');
-		}else if(a.indexOf('，')!=-1){
+		} else if (a.indexOf('，') != -1) {
 			aArr = a.split('，');
 			bArr = b.split('，');
 		}
 		aArr = [...new Set(aArr)];
 		bArr = [...new Set(bArr)];
-		if(aArr.length>0&&bArr.length>0&&aArr.length===bArr.length){
-			bArr.forEach(val=>{
-				if(aArr.includes(val)){
+		if (aArr.length > 0 && bArr.length > 0 && aArr.length === bArr.length) {
+			bArr.forEach(val => {
+				if (aArr.includes(val)) {
 					equalCount++;
 				}
 			});
-			if(equalCount===aArr.length){
+			if (equalCount === aArr.length) {
 				returnBoolean = true;
-			}else{
+			} else {
 				returnBoolean = false;
 			}
-		}else{
+		} else {
 			returnBoolean = false;
 		}
 	}
 	return returnBoolean
 }
+
+
 
 
 export default {

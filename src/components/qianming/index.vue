@@ -18,6 +18,7 @@
           large
           @click="closeFn"
           style="margin-right: 20px;background-color: #82b1ff;color: #fff;"
+          v-if="name!='signature'"
         >返回</v-btn>
         <v-btn
           large
@@ -56,6 +57,7 @@ export default {
       linewidth: 3,
       isDraw: false, //签名标记,
       src: "",
+      name:""
     };
   },
   async mounted() {
