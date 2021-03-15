@@ -401,8 +401,16 @@ export default {
 
 		//签字组合
 		async signYitiji() {
-			await this.goIndexPage().then(async () => {
-				await this.goSignPage().then(async () => {});
+			return new Promise((resolve, reject) => {
+				this.goIndexPage().then(async () => {
+					await this.goSignPage()
+						.then(async res => {
+							resolve();
+						})
+						.catch(err => {
+							reject();
+						});
+				});
 			});
 		},
 		//读取身份证组合
@@ -423,10 +431,16 @@ export default {
 		},
 		//人脸识别组合
 		async bitKycYitiji() {
-			await this.goIndexPage().then(async () => {
-				await this.goFaceComparePage().then(async () => {
-					await this.readCompareInfo().then(async info => {
-						let info2 = info;
+			return new Promise((resolve, reject) => {
+				this.goIndexPage().then(async () => {
+					await this.goFaceComparePage().then(async () => {
+						await this.readCompareInfo()
+							.then(async res => {
+								resolve(res);
+							})
+							.catch(err => {
+								reject(err);
+							});
 					});
 				});
 			});
@@ -541,7 +555,13 @@ export default {
 					);
 				}
 			} else {
-				this.signYitiji();
+				this.signYitiji()
+					.then(res => {
+						resolve();
+					})
+					.catch(err => {
+						reject();
+					});
 			}
 		},
 		//人脸识别
@@ -563,7 +583,13 @@ export default {
 					);
 				}
 			} else {
-				this.bitKycYitiji();
+				this.bitKycYitiji()
+					.then(res => {
+						resolve(res);
+					})
+					.catch(err => {
+						reject(err);
+					});
 			}
 		},
 		//读取身份证
