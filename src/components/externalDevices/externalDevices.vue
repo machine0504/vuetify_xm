@@ -401,8 +401,16 @@ export default {
 
 		//签字组合
 		async signYitiji() {
-			await this.goIndexPage().then(async () => {
-				await this.goSignPage().then(async () => {});
+			return new Promise((resolve, reject) => {
+				this.goIndexPage().then(async () => {
+					await this.goSignPage()
+						.then(async res => {
+							resolve();
+						})
+						.catch(err => {
+							reject();
+						});
+				});
 			});
 		},
 		//读取身份证组合
@@ -423,10 +431,16 @@ export default {
 		},
 		//人脸识别组合
 		async bitKycYitiji() {
-			await this.goIndexPage().then(async () => {
-				await this.goFaceComparePage().then(async () => {
-					await this.readCompareInfo().then(async info => {
-						let info2 = info;
+			return new Promise((resolve, reject) => {
+				this.goIndexPage().then(async () => {
+					await this.goFaceComparePage().then(async () => {
+						await this.readCompareInfo()
+							.then(async res => {
+								resolve(res);
+							})
+							.catch(err => {
+								reject(err);
+							});
 					});
 				});
 			});
@@ -546,25 +560,33 @@ export default {
 		},
 		//人脸识别
 		async bitKycFn() {
-			if (this.deviceType == 'pingban') {
-				//平板
-				if (!window.cordova) {
-					this.websocket.send(
-						JSON.stringify({
-							name: 'bitKycFn',
-							hddy: {
-								sfsmrz: 1
-							},
-							grInfo: {
-								grqch: '缪代旭',
-								zjhm: '510311199505042334'
-							}
+			return new Promise((resolve, reject) => {
+				if (this.deviceType == 'pingban') {
+					//平板
+					if (!window.cordova) {
+						this.websocket.send(
+							JSON.stringify({
+								name: 'bitKycFn',
+								hddy: {
+									sfsmrz: 1
+								},
+								grInfo: {
+									grqch: '缪代旭',
+									zjhm: '510311199505042334'
+								}
+							})
+						);
+					}
+				} else {
+					this.bitKycYitiji()
+						.then(res => {
+							resolve(res);
 						})
-					);
+						.catch(err => {
+							reject(err);
+						});
 				}
-			} else {
-				this.bitKycYitiji();
-			}
+			})
 		},
 		//读取身份证
 		async cardOCR() {
