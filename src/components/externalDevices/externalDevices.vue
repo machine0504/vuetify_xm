@@ -446,7 +446,7 @@ export default {
 		/////////////
 		//签名
 		async signature() {
-			if(deviceType == "pingban"){//平板
+			if(this.deviceType == "pingban"){//平板
 				if (!window.cordova) {
 					this.websocket.send(
 						JSON.stringify({
@@ -460,7 +460,7 @@ export default {
 		},
 		//人脸识别
 		async bitKycFn() {
-			if(deviceType == "pingban"){//平板
+			if(this.deviceType == "pingban"){//平板
 				if (!window.cordova) {
 					this.websocket.send(
 						JSON.stringify({
@@ -482,7 +482,7 @@ export default {
 		},
 		//读取身份证
 		async cardOCR() {
-			if(deviceType == "pingban"){//平板
+			if(this.deviceType == "pingban"){//平板
 				if (!window.cordova) {
 					this.websocket.send(
 						JSON.stringify({
