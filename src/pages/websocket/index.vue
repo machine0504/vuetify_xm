@@ -89,7 +89,12 @@ export default {
     },
     async cardOCR(conn) {
       if (window.cordova) {
-        this.$router.replace(`/cardOCR?uuid=${conn.uuid}`);
+        this.$router.push({
+            path:`/cardOCR`,
+            query:{
+                uuid:conn.uuid
+            }
+        });
       }
     },
     async shareCode() {

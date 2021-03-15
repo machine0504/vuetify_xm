@@ -86,7 +86,7 @@ export default {
             })
             .then((res) => {
               that.wsserver.send(
-                { uuid: this.uuid },
+                { uuid: that.uuid },
                 JSON.stringify({
                   name: "cardOCR",
                   grInfo: {
@@ -170,7 +170,7 @@ export default {
                 .then((res) => {
                   that.$refs.inputer.value = "";
                   that.wsserver.send(
-                    { uuid: this.uuid },
+                    { uuid: that.uuid },
                     JSON.stringify({
                       name: "cardOCR",
                       grInfo: {
@@ -233,7 +233,7 @@ export default {
             {
               text: "知道啦",
               onPress: () => {
-                that.$router.replace("/websocket");
+                this.$router.replace("/websocket");
               },
             },
           ]);
