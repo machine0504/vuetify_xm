@@ -175,7 +175,7 @@ export default {
 				await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
 					this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 					await this.$loading.hide();
-					if(res.zh1.length<this.pageData.pageSize){
+					if(res.zh1.length==0){
 						this.listLoad = true;
 					}else{
 						this.listLoad = false;
@@ -241,7 +241,7 @@ export default {
 			await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
 				this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				console.log(this.listData.length,this.pageData.pageSize)
-				if(res.zh1.length<this.pageData.pageSize){
+				if(res.zh1.length==0){
 					this.listLoad = true;
 				}else{
 					this.listLoad = false;

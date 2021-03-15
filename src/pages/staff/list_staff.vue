@@ -755,25 +755,11 @@ export default {
 						zjhm:val.zjhm
 					})
 				})
-				if(this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
-					this.dwlistData = [...res,{dwlb:'个人',grqch:gr.grqch,zjhm:gr.zjhm}];
-					if(this.dwlistData.length==1){
-						this.searchFn(this.dwlistData[0]);
-					}else if(this.dwlistData.length>1){
-						this.dwlistDialog = true;
-					}	
-				}else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1){
-					if(this.dwlistData.length==1){
-						this.searchFn(this.dwlistData[0]);
-					}else if(this.dwlistData.length>1){
-						this.dwlistDialog = true;
-					}	
-				}else if(this.ywdy.hddy.llywmc.indexOf('现房') != -1){
-					if(this.dwlistData.length==1){
-						this.searchFn(this.dwlistData[0]);
-					}else if(this.dwlistData.length>1){
-						this.dwlistDialog = true;
-					}	
+				this.dwlistData = [...res,{dwlb:'',grqch:gr.grqch,zjhm:gr.zjhm}];
+				if(this.dwlistData.length==1){
+					this.searchFn(this.dwlistData[0]);
+				}else if(this.dwlistData.length>1){
+					this.dwlistDialog = true;
 				}	
 			});
 		},

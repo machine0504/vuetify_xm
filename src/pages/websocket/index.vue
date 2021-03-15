@@ -83,13 +83,18 @@ export default {
     async bitKycFn(hddy = {}, grInfo = {}, token = "") {
       if (window.cordova) {
         await this.$bit.bitKycFn(hddy, grInfo).then(async (res1) => {
-          alert(555);
+          this.$message.success('识别成功')
         });
       }
     },
     async cardOCR(conn) {
       if (window.cordova) {
-        this.$router.replace(`/cardOCR?uuid=${conn.uuid}`);
+        this.$router.push({
+            path:`/cardOCR`,
+            query:{
+                uuid:conn.uuid
+            }
+        });
       }
     },
     async shareCode() {

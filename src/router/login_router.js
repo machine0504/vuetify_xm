@@ -32,5 +32,9 @@ export default [
         path: '/cardOCR',
         name: 'cardOCR',
         component: () => import('../pages/websocket/cardOCR')
+    },{
+        path: '/webtest',
+        name: 'cardOCR',
+        component: () => import('../pages/websocket/test')
     }
 ]
