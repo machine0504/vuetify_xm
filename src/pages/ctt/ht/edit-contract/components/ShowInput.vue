@@ -130,7 +130,7 @@ export default {
             // console.log('grList', grList)
             // console.log('dwList', dwList)
 
-
+            /*
             let firstPart = []
             let secondPart = []
             let thirdPart = []
@@ -172,6 +172,15 @@ export default {
             //拼接最后结果
             firstPart.push.apply(firstPart, secondPart)
             firstPart.push.apply(firstPart, thirdPart)
+            return firstPart */
+
+            let firstPart = []
+            //第一部分 单位频率排序
+            firstPart = dwList.sort(this.sortedByFrequence)
+            if(!firstPart||firstPart.length<1){
+                firstPart = grList.sort(this.sortedByFrequence)
+            }
+
             return firstPart
         }
     },
