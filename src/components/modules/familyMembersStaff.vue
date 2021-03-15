@@ -215,6 +215,7 @@ export default {
 		},
 		//获取gr 中的家庭成员
 		init(){
+			console.log(this.data)
 			if(this.data.jtcy&&this.data.jtcy.length>0){
 				this.data.jtcy.forEach(val=>{
 					if(val.grlb=='未成年子女'){

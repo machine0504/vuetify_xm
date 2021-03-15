@@ -246,7 +246,7 @@
                       房屋性质：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                      {{itemsFWXX.ghyt}}
+                      {{itemsFWXX.fwxz}}
                       </v-col>
                   </v-row>
                   <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>

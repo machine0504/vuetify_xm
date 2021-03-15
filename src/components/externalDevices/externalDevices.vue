@@ -23,10 +23,14 @@
 					<v-btn title="最小化" small depressed text color="grey" @click="closeFn"><v-icon style="font-size: 30px">mdi-window-minimize</v-icon></v-btn>
 				</v-card-actions>
 				<v-card-text>
+					<v-radio-group v-model="deviceType" row>
+						<v-radio label="平板" value="pingban"></v-radio>
+						<v-radio label="一体机" value="yitiji"></v-radio>
+					</v-radio-group>
 					<div class="connect-div">
 						<div style="width: 100%; margin-right: 30px"><bit-input :disabled="connectOk" auto-grow label="联机编号" v-model="deviceNo"></bit-input></div>
 						<v-btn v-if="connectOk" class="connect-btn mb-1 ml-2 mt-1" large color="error" @click="stopFn">终止</v-btn>
-						<v-btn v-else class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="connectFn">连接</v-btn>
+						<v-btn v-else class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="connectFn0">连接</v-btn>
 					</div>
 					<div class="content-div" v-if="connectOk">
 						<div class="res-div">
@@ -51,6 +55,8 @@ export default {
 	props: {},
 	data() {
 		return {
+			deviceType: "pingban",
+
 			peripheralDialog: false,
 			connectLoadingShow: false,
 			connectState: '',
@@ -106,16 +112,20 @@ export default {
         },
         //人脸对比，获取图片对比结果
         readCompareInfo() {
-            if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/faceCompare')).then(respData => {
-                    this.$message.success(respData)
-                    this.pageInfo = 'faceCompare'
-                }).catch(err => {
-                    this.$message.error(err)
-                })
-            } else {
-                this.$message.error('请输入正确的连接码！')
-            }
+			return new Promise((resolve, reject) => {
+				if (this.ip && this.machineCode) {
+					this.http.get(this.getServerUrl('/faceCompare')).then(respData => {
+						this.pageInfo = 'faceCompare'
+						resolve(respData);
+					}).catch(err => {
+						this.$message.error(err)
+						reject(err)
+					})
+				} else {
+					this.$message.error('请输入正确的连接码！')
+					reject('请输入正确的连接码！')
+				}
+			})
         },
         //发送请求进入高拍仪页面
         goCameraPage() {
@@ -227,17 +237,20 @@ export default {
         },
         //读取签名图片，回显
         readSignImg() {
-            if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/signImg')).then(respData => {
-                    console.log('signImage', respData)
-                    this.signImg = this.base64ToUrl(respData.img)
-                    this.pageInfo = 'sign'
-                }).catch(err => {
-                    this.$message.error(err)
-                })
-            } else {
-                this.$message.error('请输入正确的连接码！')
-            }
+			return new Promise((resolve, reject) => {
+				if (this.ip && this.machineCode) {
+					this.http.get(this.getServerUrl('/signImg')).then(respData => {
+						this.pageInfo = 'sign'
+						resolve(respData);
+					}).catch(err => {
+						this.$message.error(err)
+						reject(err)
+					})
+				} else {
+					this.$message.error('请输入正确的连接码！')
+					reject('请输入正确的连接码！')
+				}
+			})
         },
         //发送请求进入身份证读取页面
         goIDCardPage() {
@@ -254,18 +267,20 @@ export default {
         },
         //读取身份信息，回显
         readIDCardInfo() {
-            if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/IDCardInfo')).then(respData => {
-                    let idCardInfo = respData
-                    this.pageInfo = 'IDCard'
-                }).catch(err => {
-                    this.$message.error(err)
-                })
-
-
-            } else {
-                this.$message.error('请输入正确的连接码！')
-            }
+			return new Promise((resolve, reject) => {
+				if (this.ip && this.machineCode) {
+					this.http.get(this.getServerUrl('/IDCardInfo')).then(respData => {
+						this.pageInfo = 'IDCard'
+						resolve(respData);
+					}).catch(err => {
+						this.$message.error(err)
+						reject(err)
+					})
+				} else {
+					this.$message.error('请输入正确的连接码！')
+					reject('请输入正确的连接码！')
+				}
+			})
         },
         //发送请求进主页
         goIndexPage() {
@@ -283,10 +298,22 @@ export default {
         //验证app的可访问性
         testServer() {
             if (this.ip && this.machineCode) {
+				this.connectLoadingShow = true;
+					this.connectNo = true;
+					this.connectError = false;
+					this.connectOk = false;
                 this.http.get(this.getServerUrl('/deviceInfo')).then(respData => {
+					this.connectLoadingShow = false;
+					this.connectNo = false;
+					this.connectError = false;
+					this.connectOk = true;
                     this.$message.info(respData)
                 }).catch(err => {
-                    this.$message.error(err)
+					this.$message.error(err)
+					this.connectLoadingShow = false;
+					this.connectNo = false;
+					this.connectError = true;
+					this.connectOk = false;
                 })
             } else {
                 this.$message.error('请输入正确的连接码！')
@@ -310,7 +337,38 @@ export default {
             return URL.createObjectURL(new Blob([ab], {
                 type,
             }))
-        },
+		},
+		
+		//签字组合
+		async signYitiji(){
+			await this.goIndexPage().then(async () => {
+				await this.goSignPage().then(async () => {
+					await this.readSignImg().then(async (info) => {
+						let info2 = info;
+					});
+				});
+			});
+		},
+		//读取身份证组合
+		async cardOCRYitiji(){
+			await this.goIndexPage().then(async () => {
+				await this.goIDCardPage().then(async () => {
+					await this.readIDCardInfo().then(async (info) => {
+						let info2 = info;
+					});
+				});
+			});
+		},
+		//人脸识别组合
+		async bitKycYitiji(){
+			await this.goIndexPage().then(async () => {
+				await this.goFaceComparePage().then(async () => {
+					await this.readCompareInfo().then(async (info) => {
+						let info2 = info;
+					});
+				});
+			});
+		},
 		//一体机↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
 
@@ -320,9 +378,18 @@ export default {
 				this.websocket.close();
 			}
 		},
+		connectFn0(){
+			if(this.deviceType == "pingban"){
+				this.connectFn();
+			}else{
+				this.machineCode = JSON.parse(JSON.stringify(this.deviceNo));
+				this.testServer();
+			}
+		},
 		//连接设备
 		connectFn() {
 			if (this.deviceNo) {
+				this.machineCode = JSON.parse(JSON.stringify(this.deviceNo));
 				if ('WebSocket' in window) {
 					this.connectLoadingShow = true;
 					var websocketAddress = `ws://${this.deviceNo}:1818/`;
@@ -361,6 +428,7 @@ export default {
 						that.connectError = true;
 						that.connectNo = false;
 						that.connectOk = false;
+						that.websocket.close();
 						that.$message.warning('连接已断开!');
 					};
 					//监听窗口关闭事件，当窗口关闭时，主动去关闭websocket连接，防止连接还没断开就关闭窗口，server端会抛异常。
@@ -402,39 +470,52 @@ export default {
 		/////////////
 		//签名
 		async signature() {
-			if (!window.cordova) {
-				this.websocket.send(
-					JSON.stringify({
-						name: 'signature'
-					})
-				);
+			if(this.deviceType == "pingban"){//平板
+				if (!window.cordova) {
+					this.websocket.send(
+						JSON.stringify({
+							name: 'signature'
+						})
+					);
+				}
+			}else{
+				this.signYitiji();
 			}
 		},
 		//人脸识别
 		async bitKycFn() {
-			if (!window.cordova) {
-				this.websocket.send(
-					JSON.stringify({
-						name: 'bitKycFn',
-						hddy: {
-							sfsmrz: 1
-						},
-						grInfo: {
-							grqch: '缪代旭',
-							zjhm: '510311199505042334'
-						}
-					})
-				);
+			if(this.deviceType == "pingban"){//平板
+				if (!window.cordova) {
+					this.websocket.send(
+						JSON.stringify({
+							name: 'bitKycFn',
+							hddy: {
+								sfsmrz: 1
+							},
+							grInfo: {
+								grqch: '缪代旭',
+								zjhm: '510311199505042334'
+							}
+						})
+					);
+				}
+			}else{
+				this.bitKycYitiji();
 			}
+
 		},
 		//读取身份证
 		async cardOCR() {
-			if (!window.cordova) {
-				this.websocket.send(
-					JSON.stringify({
-						name: 'cardOCR'
-					})
-				);
+			if(this.deviceType == "pingban"){//平板
+				if (!window.cordova) {
+					this.websocket.send(
+						JSON.stringify({
+							name: 'cardOCR'
+						})
+					);
+				}
+			}else{
+				this.cardOCRYitiji();
 			}
 		},
 		//二维码
