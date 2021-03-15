@@ -284,8 +284,9 @@ export default {
 		//读卡
 		async cardOCR(gr){
 			await this.externalDevices.cardOCR().then(res=>{
-				gr.grqch = res.name;
-				gr.zjhm = res.id;
+				gr.grqch = res.grqch;
+				gr.zjhm = res.zjhm;
+				gr.zjlb = res.zjlb;
 			})
 		},
 	}

@@ -21,7 +21,7 @@
 									<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
 								</template>
 								<template>
-									<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signatureFn(gr)">签名</v-btn>
+									<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
 								</template>
 								<template>
 									<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
@@ -156,9 +156,11 @@
 											<bit-input
 												v-if="isStaff=='是'"
 												:disabled="!canEdit(gr)" 
+												required 
 												auto-grow 
 												label="微信号" 
 												v-model="gr.wxno"
+												:rules="formRules.NOEmpty"
 											></bit-input>
 											<bit-input 
 												v-else
@@ -172,9 +174,11 @@
 											<bit-input
 												v-if="isStaff=='是'"
 												:disabled="!canEdit(gr)" 
+												required 
 												auto-grow 
 												label="联系地址" 
 												v-model="gr.dz"
+												:rules="formRules.NOEmpty"
 											></bit-input>
 											<bit-input 
 												v-else
@@ -518,8 +522,15 @@ export default {
 		//读卡
 		async cardOCR(gr){
 			await this.externalDevices.cardOCR().then(res=>{
-				gr.grqch = res.name;
-				gr.zjhm = res.id;
+				gr.grqch = res.grqch;
+				gr.zjhm = res.zjhm;
+				gr.zjlb = res.zjlb;
+			})
+		},
+		//外设签名
+		async signature(gr){
+			await this.externalDevices.signature(gr).then(res=>{
+				console.log('签字信息:',res)
 			})
 		},
 		//修改
