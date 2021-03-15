@@ -23,6 +23,9 @@
 									<bit-title title="配偶">
 										<template slot="btn">
 											<div class="tool-btn-div" v-if="canEdit&&(isStaff=='是'||isMiddleman=='是')">
+												<template v-if="externalDevices">
+													<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(spouse)">读卡</v-btn>
+												</template>
 												<template>
 													<v-btn title="移除" class="del-btn px-0" depressed text color="error" @click="delSpouseFn(spouse)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 												</template>
@@ -93,6 +96,9 @@
 									<bit-title :title="`未成年子女`+(+index+1)">
 										<template slot="btn">
 											<div class="tool-btn-div" v-if="canEdit&&(isStaff=='是'||isMiddleman=='是')">
+												<template v-if="externalDevices">
+													<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(children)">读卡</v-btn>
+												</template>
 												<template>
 													<v-btn title="移除" class="del-btn px-0" depressed text color="error" @click="delChildrenFn(children)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 												</template>	
@@ -198,9 +204,14 @@ export default {
 			childrenData:[],
 			dwid:'',
 			dwqch:'',
+			externalDevices:null
 		};
 	},
-	created() {},
+	created() {
+		if(this.$root.$children[0].$refs.externalDevices){
+			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+		}
+	},
 	watch: {},
 	async mounted() {
 		await this.init();
@@ -269,7 +280,14 @@ export default {
 		//将配偶 子女 保存到gr jtcy中
 		dealJtcyFn(){
 			this.data.jtcy = [...this.spouseData,...this.childrenData];
-		}
+		},
+		//读卡
+		async cardOCR(gr){
+			await this.externalDevices.cardOCR().then(res=>{
+				gr.grqch = res.name;
+				gr.zjhm = res.id;
+			})
+		},
 	}
 };
 </script>
