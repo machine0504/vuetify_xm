@@ -30,7 +30,7 @@
 					<div class="connect-div">
 						<div style="width: 100%; margin-right: 30px"><bit-input :disabled="connectOk" auto-grow label="联机编号" v-model="deviceNo"></bit-input></div>
 						<v-btn v-if="connectOk" class="connect-btn mb-1 ml-2 mt-1" large color="error" @click="stopFn">终止</v-btn>
-						<v-btn v-else class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="connectFn">连接</v-btn>
+						<v-btn v-else class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="connectFn0">连接</v-btn>
 					</div>
 					<div class="content-div" v-if="connectOk">
 						<div class="res-div">
@@ -112,18 +112,20 @@ export default {
         },
         //人脸对比，获取图片对比结果
         readCompareInfo() {
-            if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/faceCompare')).then(respData => {
-					this.pageInfo = 'faceCompare'
-					return respData;
-                }).catch(err => {
-					this.$message.error(err)
-					return false;
-                })
-            } else {
-				this.$message.error('请输入正确的连接码！')
-				return false;
-            }
+			return new Promise((resolve, reject) => {
+				if (this.ip && this.machineCode) {
+					this.http.get(this.getServerUrl('/faceCompare')).then(respData => {
+						this.pageInfo = 'faceCompare'
+						resolve(respData);
+					}).catch(err => {
+						this.$message.error(err)
+						reject(err)
+					})
+				} else {
+					this.$message.error('请输入正确的连接码！')
+					reject('请输入正确的连接码！')
+				}
+			})
         },
         //发送请求进入高拍仪页面
         goCameraPage() {
@@ -235,20 +237,20 @@ export default {
         },
         //读取签名图片，回显
         readSignImg() {
-            if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/signImg')).then(respData => {
-                    console.log('signImage', respData)
-					let signImg = this.base64ToUrl(respData.img)
-                    this.pageInfo = 'sign'
-					return signImg;
-                }).catch(err => {
-					this.$message.error(err)
-					return false;
-                })
-            } else {
-				this.$message.error('请输入正确的连接码！')
-				return false;
-            }
+			return new Promise((resolve, reject) => {
+				if (this.ip && this.machineCode) {
+					this.http.get(this.getServerUrl('/signImg')).then(respData => {
+						this.pageInfo = 'sign'
+						resolve(respData);
+					}).catch(err => {
+						this.$message.error(err)
+						reject(err)
+					})
+				} else {
+					this.$message.error('请输入正确的连接码！')
+					reject('请输入正确的连接码！')
+				}
+			})
         },
         //发送请求进入身份证读取页面
         goIDCardPage() {
@@ -265,19 +267,20 @@ export default {
         },
         //读取身份信息，回显
         readIDCardInfo() {
-            if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/IDCardInfo')).then(respData => {
-                    let idCardInfo = respData
-					this.pageInfo = 'IDCard'
-					return idCardInfo;
-                }).catch(err => {
-					this.$message.error(err)
-					return false;
-                })
-            } else {
-				this.$message.error('请输入正确的连接码！')
-				return false;
-            }
+			return new Promise((resolve, reject) => {
+				if (this.ip && this.machineCode) {
+					this.http.get(this.getServerUrl('/IDCardInfo')).then(respData => {
+						this.pageInfo = 'IDCard'
+						resolve(respData);
+					}).catch(err => {
+						this.$message.error(err)
+						reject(err)
+					})
+				} else {
+					this.$message.error('请输入正确的连接码！')
+					reject('请输入正确的连接码！')
+				}
+			})
         },
         //发送请求进主页
         goIndexPage() {
@@ -295,10 +298,22 @@ export default {
         //验证app的可访问性
         testServer() {
             if (this.ip && this.machineCode) {
+				this.connectLoadingShow = true;
+					this.connectNo = true;
+					this.connectError = false;
+					this.connectOk = false;
                 this.http.get(this.getServerUrl('/deviceInfo')).then(respData => {
+					this.connectLoadingShow = false;
+					this.connectNo = false;
+					this.connectError = false;
+					this.connectOk = true;
                     this.$message.info(respData)
                 }).catch(err => {
-                    this.$message.error(err)
+					this.$message.error(err)
+					this.connectLoadingShow = false;
+					this.connectNo = false;
+					this.connectError = true;
+					this.connectOk = false;
                 })
             } else {
                 this.$message.error('请输入正确的连接码！')
@@ -363,9 +378,18 @@ export default {
 				this.websocket.close();
 			}
 		},
+		connectFn0(){
+			if(this.deviceType == "pingban"){
+				this.connectFn();
+			}else{
+				this.machineCode = JSON.parse(JSON.stringify(this.deviceNo));
+				this.testServer();
+			}
+		},
 		//连接设备
 		connectFn() {
 			if (this.deviceNo) {
+				this.machineCode = JSON.parse(JSON.stringify(this.deviceNo));
 				if ('WebSocket' in window) {
 					this.connectLoadingShow = true;
 					var websocketAddress = `ws://${this.deviceNo}:1818/`;
