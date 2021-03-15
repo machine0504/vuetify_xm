@@ -1,6 +1,6 @@
 <template>
   <v-container fluid>
-    <v-dialog v-model="dialog" max-width="290">
+    <v-dialog v-model="dialog" max-width="290" persistent>
       <v-list>
         <v-list-item-group color="primary">
           <v-list-item style="relative">
@@ -48,6 +48,8 @@ export default {
       dialog: true,
       cordovash: true,
       compressNum: 0.1, //压缩比列,
+      wsserver: null,
+      uuid: "",
     };
   },
   created() {
@@ -57,12 +59,18 @@ export default {
     } else if (/Android/i.test(navigator.userAgent)) {
       this.platform = false;
     }
+    if (window.cordova) {
+      this.wsserver = window.cordova.plugins.wsserver;
+    }
+    if (this.$route.query.uuid) {
+      this.uuid = this.$route.query.uuid;
+    }
   },
   methods: {
     //拍照上传
     carmerFold() {
-      /*eslint-disable*/
       this.dialog = false;
+      /*eslint-disable*/
       let cordova = window.cordova;
       const that = this;
       if (cordova) {
@@ -77,9 +85,22 @@ export default {
               idcardstr: imageData,
             })
             .then((res) => {
+              that.wsserver.send(
+                { uuid: this.uuid },
+                JSON.stringify({
+                  name: "cardOCR",
+                  grInfo: {
+                    grqch: res.name.result,
+                    zjhm: res.idcard_number.result,
+                  },
+                })
+              );
               that.$confirm(`${res.name.result}/${res.idcard_number.result}`, [
                 {
                   text: "知道啦",
+                  onPress: () => {
+                    that.$router.replace("/websocket");
+                  },
                 },
               ]);
             });
@@ -148,11 +169,24 @@ export default {
                 })
                 .then((res) => {
                   that.$refs.inputer.value = "";
+                  that.wsserver.send(
+                    { uuid: this.uuid },
+                    JSON.stringify({
+                      name: "cardOCR",
+                      grInfo: {
+                        grqch: res.name.result,
+                        zjhm: res.idcard_number.result,
+                      },
+                    })
+                  );
                   that.$confirm(
                     `${res.name.result}/${res.idcard_number.result}`,
                     [
                       {
                         text: "知道啦",
+                        onPress: () => {
+                          that.$router.replace("/websocket");
+                        },
                       },
                     ]
                   );
@@ -185,9 +219,22 @@ export default {
         })
         .then((res) => {
           this.$refs.inputer.value = "";
+          this.wsserver.send(
+            { uuid: this.uuid },
+            JSON.stringify({
+              name: "cardOCR",
+              grInfo: {
+                grqch: res.name.result,
+                zjhm: res.idcard_number.result,
+              },
+            })
+          );
           this.$confirm(`${res.name.result}/${res.idcard_number.result}`, [
             {
               text: "知道啦",
+              onPress: () => {
+                that.$router.replace("/websocket");
+              },
             },
           ]);
         });

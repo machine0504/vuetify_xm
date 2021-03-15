@@ -159,8 +159,10 @@
 					<v-card-text> 
 					<v-list>
 						<v-list-item-group>
-							<v-list-item v-for="(item,index) in dwlistData" :key="index" @click="searchFn1(item)">
-								<span>{{item.dwlb}}:</span><span>{{item.dwqch}}</span>
+							<v-list-item class="list-item" v-for="(item,index) in dwlistData" :key="index" @click="searchFn(item)">
+								<span style="display: inline-block;letter-spacing: 1px;">
+									{{item.grqch}}
+								</span>
 							</v-list-item>
 						</v-list-item-group>
 					</v-list>
@@ -199,7 +201,8 @@ export default {
 				zl: ''
 			},
 			dwlistDialog:false,
-			dwlistData:[]
+			dwlistData:[],
+			externalDevices:null
 		};
 	},
 	created() {},
@@ -211,6 +214,10 @@ export default {
 	async mounted() {
 		this.isLoad = true;
 		this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+		if(this.$root.$children[0].$refs.externalDevices){
+			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+			console.log(this.externalDevices)
+		}
 		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
@@ -559,8 +566,20 @@ export default {
 			});
 		},
 		//搜索
-		async searchFn(){
-			
+		async searchFn(item){
+			this.dwlistDialog = false;
+			this.searchData.grqch = item.grqch;
+			this.searchData.zjhm = item.zjhm;
+			let searchObj = {...this.searchData,...item};
+			console.log(searchObj)
+			await this.$loading.show();
+			if(this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
+				await this.getListDataCLFFn(searchObj);
+			}else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1){
+				await this.getListDataQFFn(searchObj);
+			}else if(this.ywdy.hddy.llywmc.indexOf('现房') != -1){
+				await this.getListDataXFFn(searchObj);
+			}	
 		},
 		
 		//搜索1
@@ -569,7 +588,7 @@ export default {
 		//3.查询单位
 		//4.选择身份以人查房
 		async searchFn1() {
-				
+				this.externalDevices.cardOCR();
 		},
 		//搜索2
 		async searchFn2() {
@@ -581,9 +600,7 @@ export default {
 				await this.$message.warning('请输入证件号码!');
 				return false;
 			}
-			await this.smrzFn(async ()=>{
-				await this.getDwListByZjhmFn()
-			})
+			await this.getDwListByZjhmFn(this.searchData)
 		},
 		//申请业务
 		async goApplyFn(item) {
@@ -675,13 +692,7 @@ export default {
 					//多套时,权利人必须一致
 					if (index > 0) {
 						if (this.$bit.isGRFn(val)) {
-							if (
-								!(
-									this.$bit.isAequalB(val.grqch, this.selected[0].grqch) &&
-									this.$bit.isAequalB(val.zjlb, this.selected[0].zjlb) &&
-									this.$bit.isAequalB(val.zjhm, this.selected[0].zjhm)
-								)
-							) {
+							if (!(this.$bit.isAequalB(val.grqch, this.selected[0].grqch)&&this.$bit.isAequalB(val.zjlb, this.selected[0].zjlb)&&this.$bit.isAequalB(val.zjhm, this.selected[0].zjhm))) {
 								canNext = false;
 								tipTxt = '多套不动产的权利人应一致!';
 							}
@@ -734,37 +745,40 @@ export default {
 			return sfcj;
 		},
 		//根据身份证查单位列表
-		async getDwListByZjhmFn() {
-			// await this.$http.post('/businesszy/getDwListByZjhm', { zjhm: '513021198907262174' }).then(async res => {
-			// 	console.log(res);
-			// });
-			let res = [
-				{
-					dwlb:'有房单位',
-					dwqch:'测试有房单位',
-					zjhm:'123456789'
-				}
-			]
-			if(this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
-				this.dwlistData = [...res,{dwlb:'个人',dwqch:'朱艳',zjhm:'320924199005087180'}];
-				this.dwlistDialog = true;
-			}else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1){
-				this.dwlistData = [...res];
-				this.dwlistDialog = true;
-			}else if(this.ywdy.hddy.llywmc.indexOf('现房') != -1){
-				this.dwlistData = [...res];
-				this.dwlistDialog = true;
-			}
-			
+		async getDwListByZjhmFn(gr) {
+			await this.$http.post('/businesszy/getDwListByZjhm', { zjhm: gr.zjhm }).then(async response => {
+				let res = [];
+				response.forEach(val=>{
+					res.push({
+						dwlb:val.dwlb,
+						grqch:val.dwqch?val.dwqch:(val.grqch?val.grqch:''),
+						zjhm:val.zjhm
+					})
+				})
+				if(this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
+					this.dwlistData = [...res,{dwlb:'个人',grqch:gr.grqch,zjhm:gr.zjhm}];
+					if(this.dwlistData.length==1){
+						this.searchFn(this.dwlistData[0]);
+					}else if(this.dwlistData.length>1){
+						this.dwlistDialog = true;
+					}	
+				}else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1){
+					if(this.dwlistData.length==1){
+						this.searchFn(this.dwlistData[0]);
+					}else if(this.dwlistData.length>1){
+						this.dwlistDialog = true;
+					}	
+				}else if(this.ywdy.hddy.llywmc.indexOf('现房') != -1){
+					if(this.dwlistData.length==1){
+						this.searchFn(this.dwlistData[0]);
+					}else if(this.dwlistData.length>1){
+						this.dwlistDialog = true;
+					}	
+				}	
+			});
 		},
 		//实名认证
 		async smrzFn(callback){
-			// let externalDevices = this.$root.$children[0].$refs.externalDevices;
-			// if(externalDevices){
-			// 	externalDevices.openFn(async (res)=>{
-			// 		console.log(res)
-			// 	});
-			// }
 			if(callback){
 				callback()
 			}
@@ -803,6 +817,15 @@ export default {
 	cursor: pointer;
 	margin-top: 1px;
 	font-size: 15px;
+}
+.list-item{
+	display: flex;
+	justify-content: flex-start;
+	align-items: flex-start;
+	min-height: initial;
+	line-height: 22px;
+	padding: 10px;
+	font-size: 16px;
 }
 @media screen and (min-width: 960px) {
 	.search-div {

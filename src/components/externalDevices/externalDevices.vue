@@ -8,7 +8,7 @@
 				<div class="connect-loading" v-if="connectLoadingShow">
 					<v-card color="primary" dark width="30%">
 						<v-card-text>
-							<span style=" display: flex;justify-content: center;align-items: center;">
+							<span style="display: flex;justify-content: center;align-items: center;">
 								连接中...
 							</span>
 							<v-progress-linear indeterminate color="white" class="mt-2"></v-progress-linear>
@@ -16,16 +16,27 @@
 					</v-card>
 				</div>
 				<v-card-actions class="pl-5">
-					<span style="color: #00c853">已连接</span>
-					<span style="color: #888888">未连接</span>
-					<span style="color: #d50000">已断开</span>
+					<span style="color: #00c853" v-if="connectOk">已连接</span>
+					<span style="color: #888888" v-if="connectNo">未连接</span>
+					<span style="color: #d50000" v-if="connectError">已断开</span>
 					<v-spacer></v-spacer>
 					<v-btn title="最小化" small depressed text color="grey" @click="closeFn"><v-icon style="font-size: 30px">mdi-window-minimize</v-icon></v-btn>
 				</v-card-actions>
 				<v-card-text>
 					<div class="connect-div">
-						<div style="width: 100%; margin-right: 30px"><bit-input auto-grow label="联机编号" v-model="deviceNo"></bit-input></div>
-						<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="connectFn">连接</v-btn>
+						<div style="width: 100%; margin-right: 30px"><bit-input :disabled="connectOk" auto-grow label="联机编号" v-model="deviceNo"></bit-input></div>
+						<v-btn v-if="connectOk" class="connect-btn mb-1 ml-2 mt-1" large color="error" @click="stopFn">终止</v-btn>
+						<v-btn v-else class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="connectFn">连接</v-btn>
+					</div>
+					<div class="content-div" v-if="connectOk">
+						<div class="res-div">
+							
+						</div>
+						<div class="btn-div">
+							<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="signature">签名</v-btn>
+							<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="cardOCR">身份证</v-btn>
+							<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="bitKycFn">实名认证</v-btn>
+						</div>
 					</div>
 				</v-card-text>
 			</v-card>
@@ -33,6 +44,8 @@
 	</div>
 </template>
 <script>
+import axios from 'axios';
+import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
 export default {
 	name: 'externalDevices',
 	props: {},
@@ -40,17 +53,276 @@ export default {
 		return {
 			peripheralDialog: false,
 			connectLoadingShow: false,
-			connectState:'',
+			connectState: '',
 			websocket: null,
-			deviceNo: ''
+			deviceNo: '',
+			//已连接
+			connectOk: false,
+			//已断开
+			connectError: false,
+			//未连接
+			connectNo: true,
+
+			//一体机-------------
+            machineCode: '',
+            ip: '',
+            http: null,
+            //当前页面
+            pageInfo: 'index',
+            //高拍仪信息
+            cameraImg: '',
+            cameraDeviceList: [],
+            cameraPreviewSizeList: [],
+            //签字版信息
+            signImg: '',
 		};
 	},
+    watch: {
+        machineCode(val) {
+            if(val){
+                this.ip = MachineCodeUtil(val)
+                if (this.ip) {
+                    window.localStorage.setItem('ext-device-code', val)
+                }
+            }
+        }
+    },
 	mounted() {},
 	destroyed() {},
 	methods: {
+		//一体机↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+        //发送请求进入人脸对比页面
+        goFaceComparePage() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/device2/FaceCompare')).then(data => {
+                    this.$message.info(data)
+                    this.pageInfo = 'faceCompare'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //人脸对比，获取图片对比结果
+        readCompareInfo() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/faceCompare')).then(respData => {
+                    this.$message.success(respData)
+                    this.pageInfo = 'faceCompare'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //发送请求进入高拍仪页面
+        goCameraPage() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/device2/UVCCamera')).then(data => {
+                    this.$message.info(data)
+                    this.pageInfo = 'camera'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //读取高拍仪第一张图片，回显
+        readCameraImg() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/camera/getImg')).then(respData => {
+                    this.cameraImg = this.base64ToUrl(respData.img)
+                    this.pageInfo = 'camera'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //高拍仪旋转预览图像
+        rotateCameraImg() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/rotateCamera')).then(respData => {
+                    this.$message.success("已旋转")
+                    this.pageInfo = 'camera'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //高拍仪 获取摄像头列表
+        getCameraDeviceList() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/cameraList')).then(respData => {
+                    this.$message.success("列表获取成功")
+                    this.cameraDeviceList = respData.list;
+                    this.pageInfo = 'camera'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //高拍仪 设置使用的摄像头
+        useOneCameraDevice(deviceName) {
+            if (this.ip && this.machineCode) {
+                //将deviceName中的 去除特殊字符
+                deviceName = deviceName.replace(/\//g,'')
+                this.http.get(this.getServerUrl('/useCamera/' + deviceName)).then(respData => {
+                    this.$message.success("摄像头已切换")
+                    this.pageInfo = 'camera'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //高拍仪 获取摄像分辨率列表
+        getCameraPreviewSizeList() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/cameraPreviewSizeList')).then(respData => {
+                    this.$message.success("列表获取成功")
+                    this.cameraPreviewSizeList = respData.list;
+                    this.pageInfo = 'camera'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //高拍仪 设置使用的摄像头分辨率
+        useOneCameraPreviewSize(previewSize) {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/useCameraPreviewSize/' + previewSize)).then(respData => {
+                    this.$message.success("摄像头分辨率已切换")
+                    this.pageInfo = 'camera'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //发送请求进入签字版页面
+        goSignPage() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/device2/sign')).then(respData => {
+                    this.$message.info(respData)
+                    this.pageInfo = 'sign'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //读取签名图片，回显
+        readSignImg() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/signImg')).then(respData => {
+                    console.log('signImage', respData)
+                    this.signImg = this.base64ToUrl(respData.img)
+                    this.pageInfo = 'sign'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //发送请求进入身份证读取页面
+        goIDCardPage() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/device2/IDCard')).then(respData => {
+                    this.$message.info(respData)
+                    this.pageInfo = 'IDCard'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //读取身份信息，回显
+        readIDCardInfo() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/IDCardInfo')).then(respData => {
+                    let idCardInfo = respData
+                    this.pageInfo = 'IDCard'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+
+
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //发送请求进主页
+        goIndexPage() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/device2/index')).then(respData => {
+                    this.$message.info(respData)
+                    this.pageInfo = 'index'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //验证app的可访问性
+        testServer() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/deviceInfo')).then(respData => {
+                    this.$message.info(respData)
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //拼接URL
+        getServerUrl(url) {
+            return `http://${this.ip}:8795${url}`
+        },
+        //将base64字符串转换位url
+        base64ToUrl(base64, type = 'image/jpeg') {
+            let imgBytes = window.atob(base64)
+            let ab = new ArrayBuffer(imgBytes.length);
+            // 生成视图（直接针对内存）：8位无符号整数，长度1个字节
+            let ia = new Uint8Array(ab);
+
+            for (let i = 0; i < imgBytes.length; i++) {
+                ia[i] = imgBytes.charCodeAt(i);
+            }
+
+            return URL.createObjectURL(new Blob([ab], {
+                type,
+            }))
+        },
+		//一体机↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+
+
+		//断开连接
+		stopFn(){
+			if(this.websocket){
+				this.websocket.close();
+			}
+		},
 		//连接设备
 		connectFn() {
-			if(this.deviceNo){
+			if (this.deviceNo) {
 				if ('WebSocket' in window) {
 					this.connectLoadingShow = true;
 					var websocketAddress = `ws://${this.deviceNo}:1818/`;
@@ -59,20 +331,36 @@ export default {
 					//连接发生错误的回调方法
 					that.websocket.onerror = function() {
 						that.connectLoadingShow = false;
+						that.connectNo = true;
+						that.connectError = false;
+						that.connectOk = false;
 						that.$message.error('连接错误,请重试!');
 					};
 					//连接成功建立的回调方法
 					that.websocket.onopen = function(event) {
 						that.connectLoadingShow = false;
+						that.connectOk = true;
+						that.connectNo = false;
+						that.connectError = false;
+						//连接成功发送token信息
+						that.websocket.send(
+							JSON.stringify({
+								name: 'token',
+								value: localStorage.getItem('isToken')
+							})
+						);
 						that.$message.success('连接成功!');
 					};
 					//接收到消息的回调方法
 					that.websocket.onmessage = function(event) {
-						that.wsAccept(event.data)
+						that.wsAccept(event.data);
 					};
 					// 连接关闭的回调方法
 					that.websocket.onclose = function() {
 						that.connectLoadingShow = false;
+						that.connectError = true;
+						that.connectNo = false;
+						that.connectOk = false;
 						that.$message.warning('连接已断开!');
 					};
 					//监听窗口关闭事件，当窗口关闭时，主动去关闭websocket连接，防止连接还没断开就关闭窗口，server端会抛异常。
@@ -86,21 +374,21 @@ export default {
 						}
 					]);
 				}
-			}else{
+			} else {
 				this.$message.warning('请输入联机编号!');
-			}			
+			}
 		},
 		//发送回消息
-		wsSend(data){
-			if(this.websocket){
+		wsSend(data) {
+			if (this.websocket) {
 				this.websocket.send(data);
-			}else{
+			} else {
 				//。。。
 			}
 		},
 		//接收消息
-		wsAccept(data){
-			
+		wsAccept(data) {
+			console.log('接受到的消息：',data)
 		},
 		//打开
 		openFn() {
@@ -113,22 +401,17 @@ export default {
 		///////////////
 		/////////////
 		//签名
-		async signature(ywbh = '', grInfo = {}, token = '') {
+		async signature() {
 			if (!window.cordova) {
 				this.websocket.send(
 					JSON.stringify({
-						name: 'signature',
-						ywbh: '100200300',
-						grInfo: {
-							grqch: '缪代旭',
-							zjhm: '510311199505042334'
-						}
+						name: 'signature'
 					})
 				);
 			}
 		},
 		//人脸识别
-		async bitKycFn(hddy = {}, grInfo = {}, token = '') {
+		async bitKycFn() {
 			if (!window.cordova) {
 				this.websocket.send(
 					JSON.stringify({
@@ -145,7 +428,7 @@ export default {
 			}
 		},
 		//读取身份证
-		async cardOCR(token = '') {
+		async cardOCR() {
 			if (!window.cordova) {
 				this.websocket.send(
 					JSON.stringify({
@@ -155,7 +438,7 @@ export default {
 			}
 		},
 		//二维码
-		async shareCode(token = '') {
+		async shareCode() {
 			if (!window.cordova) {
 				this.websocket.send(
 					JSON.stringify({
@@ -164,7 +447,31 @@ export default {
 				);
 			}
 		}
-	}
+	},
+    created() {
+        this.http = axios.create()
+        this.http.interceptors.request.use( config => {
+            config.headers['Content-Type'] = 'text/plain'
+            if(config.method === 'post'){
+                config.data = JSON.stringify(config.data)
+            }
+            return config
+        },error => {
+            return Promise.reject(error)
+        })
+        this.http.interceptors.response.use(async response => {
+            console.log(response)
+            let res = response.data
+            if (res.type == 'success') {
+                console.log(res)
+                return Promise.resolve(res.data);
+            } else {
+                console.log(res.msg)
+                return Promise.reject(res.msg)
+            }
+        }, error => Promise.reject(error))
+        this.machineCode = window.localStorage.getItem('ext-device-code')
+    }
 };
 </script>
 <style lang="scss" scoped>

@@ -39,11 +39,25 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="证件名称" v-model="gr.zjlb"></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
-											<bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="联系地址" v-model="gr.dz"></bit-input></v-col>
+										<template v-if="isStaff=='是'">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="电话号码" v-model="gr.lxdh" :rules="formRules.NOEmpty"
+												></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
+												<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="微信号" v-model="gr.wxno" :rules="formRules.NOEmpty"
+												></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="联系地址" v-model="gr.dz" :rules="formRules.NOEmpty"
+												></bit-input>
+											</v-col>
+										</template>
+										<template v-else>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)"><bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="联系地址" v-model="gr.dz"></bit-input></v-col>
+										</template>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb) && $bitconfig.showJYZXZ()">
 											<bit-select
 												:disabled="!canEdit() && +gr.sfyx != 1"
@@ -72,10 +86,10 @@
 										</v-col>
 										<!-- 家庭成员 -->
 										<template v-if="(isMiddleman == '是' || ($bit.isMiddlemanOrStaffFqFn(data) && $bit.isBRFn(gr))) && $bit.isGRFn(gr.zjlb)">
-											<familyMembers :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
+											<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
 										</template>
 										<template v-if="(isStaff == '是' || ($bit.isMiddlemanOrStaffFqFn(data) && $bit.isBRFn(gr))) && $bit.isGRFn(gr.zjlb)">
-											<familyMembersStaff :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembersStaff>
+											<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembersStaff>
 										</template>
 									</template>
 									<!-- 经办人 -->
@@ -228,10 +242,29 @@ export default {
 			this.scanShow = false;
 		},
 		reset() {
+			if(this.$refs.form_family_members_staff){
+				this.$refs.form_family_members_staff[0].reset();
+			}
+			if(this.$refs.form_family_members){
+				this.$refs.form_family_members[0].reset();
+			}
 			this.$refs.form_yd_gr2.reset();
 		},
 		validate() {
-			return this.$refs.form_yd_gr2.validate();
+			if(this.$refs.form_family_members_staff){
+				return this.$refs.form_yd_gr2.validate()&&this.$refs.form_family_members_staff[0].validate();
+			}else if(this.$refs.form_family_members){
+				return this.$refs.form_yd_gr2.validate()&&this.$refs.form_family_members[0].validate();
+			}else{
+				return this.$refs.form_yd_gr2.validate();
+			}	
+		},
+		dealJtcyFn(){
+			if(this.$refs.form_family_members_staff){
+				this.$refs.form_family_members_staff[0].dealJtcyFn();
+			}else if(this.$refs.form_family_members){
+				this.$refs.form_family_members[0].dealJtcyFn();
+			}
 		},
 		//获取getGrlbDic
 		async getGrlbDicFn(data) {
