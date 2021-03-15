@@ -465,10 +465,12 @@ export default {
                 dom.classList.remove('icon-checkbox-fill')
                 dom.classList.add('icon-checkbox')
                 this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: false}
+                checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: false}
             } else {
                 dom.classList.remove('icon-checkbox')
                 dom.classList.add('icon-checkbox-fill')
                 this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: true}
+                checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: true}
             }
         },
 
@@ -506,11 +508,13 @@ export default {
                     dom[0].classList.add('icon-switch-off')
                     dom[1].innerHTML = '否'
                     this.switchCfgInfo[switchId] = {id: switchId, value: false}
+                    switchCfgInfoList[switchId] = {id: switchId, value: false}
                 } else {
                     dom[0].classList.remove('icon-switch-off')
                     dom[0].classList.add('icon-switch-on')
                     dom[1].innerHTML = '是'
                     this.switchCfgInfo[switchId] = {id: switchId, value: true}
+                    switchCfgInfoList[switchId] = {id: switchId, value: true}
                 }
             }
         },
@@ -779,9 +783,34 @@ export default {
                 htCheckIds = new Set(htCheckIds)
             }
             console.log('htCheckIds',htCheckIds)
-            for (let checkbokId of htCheckIds) {
+            for (let checkboxId of htCheckIds) {
                 if(this.isComponent){
-                    htisEditableList[checkbokId]=this.isEditable
+                    htisEditableList[checkboxId]=this.isEditable
+                }
+                let checkbokDom = document.getElementById(checkboxId)
+                if (!onlyYwInfo&&checkbokDom) {
+                    if (this.history && this.history.publicData && this.history.publicData[checkboxId]) {
+                        let cktext = this.history.publicData[checkboxId]
+                        if (cktext instanceof Array) {
+                            //按照时间排序
+                            cktext = cktext.sort(this.sortedByDate)
+                            cktext = cktext[0] || {}
+                            cktext = cktext.value
+                        } else {
+                            cktext = false
+                        }
+                        if (cktext) {
+                            checkbokDom.classList.remove('icon-checkbox-fill')
+                            checkbokDom.classList.add('icon-checkbox')
+                            this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: false}
+                            checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: false}
+                        }else{
+                            checkbokDom.classList.remove('icon-checkbox')
+                            checkbokDom.classList.add('icon-checkbox-fill')
+                            this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: true}
+                            checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: true}
+                        }
+                    }
                 }
             }
 
@@ -1149,6 +1178,32 @@ export default {
             //处理历史信息保存
             let newDwData = {}
             let newGrData = this.history.privateData
+
+            //勾選框
+            let htCheckboxIds = []
+            if ( this.getEditDom().innerHTML) {
+                htCheckboxIds =  this.getEditDom().innerHTML.match(/ht-checkbox-\d+/g);
+                htCheckboxIds = new Set(htCheckboxIds)
+            }
+            //循环所有checkbox
+            for (let checkboxId of htCheckboxIds) {
+                let inputDom = document.getElementById(checkboxId)
+                if (inputDom) {
+                    let temcheckbokVlue=false
+                    if(inputDom.classList.contains('icon-checkbox')){
+                        temcheckbokVlue=true
+                    }
+                    let newCheckData = {
+                        value: temcheckbokVlue,
+                        date: moment().format('YYYY-MM-DD HH:mm:ss'),
+                        frequence: 1,
+                        ywbh:this.ywbh,
+                    }
+                    //单位数据
+                    newDwData[checkboxId] = newCheckData
+                }
+            }
+
             //查找有变化的数据,转换位单位历史数据和个人数据
             for (let inputId in this.originInputCfgInfo) {
                 if (this.inputCfgInfo[inputId].value != this.originInputCfgInfo[inputId].value
@@ -1158,6 +1213,7 @@ export default {
                         value: this.inputCfgInfo[inputId].value,
                         date: moment().format('YYYY-MM-DD HH:mm:ss'),
                         frequence: 1,
+                        ywbh:this.ywbh,
                     }
                     //单位数据
                     newDwData[inputId] = newData
@@ -1252,6 +1308,32 @@ export default {
             //处理历史信息保存
             let newDwData = {}
             let newGrData = this.history.privateData
+
+            //勾選框
+            let htCheckboxIds = []
+            if ( this.getEditDom().innerHTML) {
+                htCheckboxIds =  this.getEditDom().innerHTML.match(/ht-checkbox-\d+/g);
+                htCheckboxIds = new Set(htCheckboxIds)
+            }
+            //循环所有checkbox
+            for (let checkboxId of htCheckboxIds) {
+                let inputDom = document.getElementById(checkboxId)
+                if (inputDom) {
+                    let temcheckbokVlue=false
+                    if(inputDom.classList.contains('icon-checkbox')){
+                        temcheckbokVlue=true
+                    }
+                    let newCheckData = {
+                        value: temcheckbokVlue,
+                        date: moment().format('YYYY-MM-DD HH:mm:ss'),
+                        frequence: 1,
+                        ywbh:this.ywbh,
+                    }
+                    //单位数据
+                    newDwData[checkboxId] = newCheckData
+                }
+            }
+
             //查找有变化的数据,转换位单位历史数据和个人数据
             for (let inputId in this.originInputCfgInfo) {
                 if (this.inputCfgInfo[inputId].value !== this.originInputCfgInfo[inputId].value
@@ -1260,6 +1342,7 @@ export default {
                         value: this.inputCfgInfo[inputId].value,
                         date: moment().format('YYYY-MM-DD HH:mm:ss'),
                         frequence: 1,
+                        ywbh:this.ywbh,
                     }
                     //单位数据
                     newDwData[inputId] = newData
