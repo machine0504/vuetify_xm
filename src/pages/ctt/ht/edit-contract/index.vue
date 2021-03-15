@@ -235,6 +235,7 @@ export default {
             tmpIsUseHistory: false,
             //缓存原有的输入框信息，用于保存时比对是否有更改
             originInputCfgInfo: {},
+            originCheckboxCfgInfo:{},
             //缓存原有的html
             originHtml: '',
             //填写合同时字段
@@ -608,6 +609,7 @@ export default {
                     } else {
                         inputDom.classList.remove('icon-checkbox-fill')
                         inputDom.classList.add('icon-checkbox')
+
                     }
                 }
             }
@@ -788,28 +790,39 @@ export default {
                     htisEditableList[checkboxId]=this.isEditable
                 }
                 let checkbokDom = document.getElementById(checkboxId)
-                if (!onlyYwInfo&&checkbokDom) {
-                    if (this.history && this.history.publicData && this.history.publicData[checkboxId]) {
-                        let cktext = this.history.publicData[checkboxId]
-                        if (cktext instanceof Array) {
-                            //按照时间排序
-                            cktext = cktext.sort(this.sortedByDate)
-                            cktext = cktext[0] || {}
-                            cktext = cktext.value
-                        } else {
-                            cktext = false
+                if (!onlyYwInfo) {
+                    if (checkbokDom) {
+                        if (this.history && this.history.publicData && this.history.publicData[checkboxId]) {
+                            let cktext = this.history.publicData[checkboxId]
+                            if (cktext instanceof Array) {
+                                //按照时间排序
+                                cktext = cktext.sort(this.sortedByDate)
+                                cktext = cktext[0] || {}
+                                cktext = cktext.value
+                            } else {
+                                cktext = false
+                            }
+                            if (cktext) {
+                                checkbokDom.classList.remove('icon-checkbox')
+                                checkbokDom.classList.add('icon-checkbox-fill')
+                                this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: true}
+                                checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: true}
+                            }else{
+                                checkbokDom.classList.remove('icon-checkbox-fill')
+                                checkbokDom.classList.add('icon-checkbox')
+                                this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: false}
+                                checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: false}
+                            }
                         }
-                        if (cktext) {
-                            checkbokDom.classList.remove('icon-checkbox-fill')
-                            checkbokDom.classList.add('icon-checkbox')
-                            this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: false}
-                            checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: false}
-                        }else{
-                            checkbokDom.classList.remove('icon-checkbox')
-                            checkbokDom.classList.add('icon-checkbox-fill')
-                            this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: true}
-                            checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: true}
-                        }
+                    }
+                }
+                if (checkbokDom) {
+                    let temcheckbokVlue=false
+                    if(checkbokDom.classList.contains('icon-checkbox-fill')){
+                        temcheckbokVlue=true
+                    }
+                    if(!this.checkboxCfgInfo[checkboxId]){
+                        this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: temcheckbokVlue}
                     }
                 }
             }
@@ -1072,6 +1085,11 @@ export default {
                 this.originInputCfgInfo[inputId]=this.inputCfgInfo[inputId].value
             }
 
+            //缓存一份原有的配置信息
+            for (let checkboxId in this.checkboxCfgInfo) {
+                this.originCheckboxCfgInfo[checkboxId]=this.checkboxCfgInfo[checkboxId].value
+            }
+
         },
         sortedByDate(a, b) {
             let res = a.date.localeCompare(b.date)
@@ -1175,76 +1193,9 @@ export default {
 
             let saveContactDataResp = await saveContractData(tmpYwInfo)
 
-            //处理历史信息保存
-            let newDwData = {}
-            let newGrData = this.history.privateData
+            //处理历史数据
+            let saveHistoryRes =await this.dealHistoryData(this.getEditDom().innerHTML);
 
-            //勾選框
-            let htCheckboxIds = []
-            if ( this.getEditDom().innerHTML) {
-                htCheckboxIds =  this.getEditDom().innerHTML.match(/ht-checkbox-\d+/g);
-                htCheckboxIds = new Set(htCheckboxIds)
-            }
-            //循环所有checkbox
-            for (let checkboxId of htCheckboxIds) {
-                let inputDom = document.getElementById(checkboxId)
-                if (inputDom) {
-                    let temcheckbokVlue=false
-                    if(inputDom.classList.contains('icon-checkbox')){
-                        temcheckbokVlue=true
-                    }
-                    let newCheckData = {
-                        value: temcheckbokVlue,
-                        date: moment().format('YYYY-MM-DD HH:mm:ss'),
-                        frequence: 1,
-                        ywbh:this.ywbh,
-                    }
-                    //单位数据
-                    newDwData[checkboxId] = newCheckData
-                }
-            }
-
-            //查找有变化的数据,转换位单位历史数据和个人数据
-            for (let inputId in this.originInputCfgInfo) {
-                if (this.inputCfgInfo[inputId].value != this.originInputCfgInfo[inputId].value
-                    && this.inputCfgInfo[inputId].value
-                    &&  this.inputCfgInfo[inputId].inputType===INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
-                    let newData = {
-                        value: this.inputCfgInfo[inputId].value,
-                        date: moment().format('YYYY-MM-DD HH:mm:ss'),
-                        frequence: 1,
-                        ywbh:this.ywbh,
-                    }
-                    //单位数据
-                    newDwData[inputId] = newData
-
-                    //console.log(newData)
-                    //个人数据
-                    let repeatItemIndex = null
-                    newGrData[inputId] = newGrData[inputId] || []
-                    for (let index in newGrData[inputId]) {
-                        let item = newGrData[inputId][index]
-                        if (item.value === newData.value) {
-                            newData = {
-                                ...newData,
-                                frequence: item.frequence + 1
-                            }
-                            repeatItemIndex = index
-                            break
-                        }
-                    }
-                    if (repeatItemIndex) {
-                        newGrData[inputId].splice(repeatItemIndex, 1)
-                    }
-                    newGrData[inputId].unshift(newData)
-                }
-            }
-
-            let saveHistoryRes = await newSaveContractHistoryData({
-                mbbm: this.htlx,
-                privateData: newGrData,
-                publicData: newDwData
-            })
             if (saveContactDataResp && saveHistoryRes && isMsg) {
                 this.$message.success('保存成功'+" 006ZX")
             }
@@ -1305,14 +1256,24 @@ export default {
 
             let saveContactDataResp = await saveContractData(tmpYwInfo)
 
+            //处理历史数据
+            let saveHistoryRes =await this.dealHistoryData(this.getEditDom().innerHTML);
+
+        },
+        /**
+         * 处理历史数据
+         */
+        async dealHistoryData(tInnerHTML) {
+            console.log('dealHistoryData')
             //处理历史信息保存
             let newDwData = {}
             let newGrData = this.history.privateData
 
+            //console.info(this.originCheckboxCfgInfo);
             //勾選框
             let htCheckboxIds = []
-            if ( this.getEditDom().innerHTML) {
-                htCheckboxIds =  this.getEditDom().innerHTML.match(/ht-checkbox-\d+/g);
+            if (tInnerHTML) {
+                htCheckboxIds =  tInnerHTML.match(/ht-checkbox-\d+/g);
                 htCheckboxIds = new Set(htCheckboxIds)
             }
             //循环所有checkbox
@@ -1320,61 +1281,75 @@ export default {
                 let inputDom = document.getElementById(checkboxId)
                 if (inputDom) {
                     let temcheckbokVlue=false
-                    if(inputDom.classList.contains('icon-checkbox')){
+                    if(inputDom.classList.contains('icon-checkbox-fill')){
                         temcheckbokVlue=true
                     }
-                    let newCheckData = {
-                        value: temcheckbokVlue,
-                        date: moment().format('YYYY-MM-DD HH:mm:ss'),
-                        frequence: 1,
-                        ywbh:this.ywbh,
+                    if (temcheckbokVlue !== this.originCheckboxCfgInfo[checkboxId].value){
+                        let newCheckData = {
+                            value: temcheckbokVlue,
+                            date: moment().format('YYYY-MM-DD HH:mm:ss'),
+                            frequence: 1,
+                            ywbh:this.ywbh,
+                        }
+                        newDwData[checkboxId] = newCheckData
                     }
-                    //单位数据
-                    newDwData[checkboxId] = newCheckData
                 }
             }
 
             //查找有变化的数据,转换位单位历史数据和个人数据
             for (let inputId in this.originInputCfgInfo) {
-                if (this.inputCfgInfo[inputId].value !== this.originInputCfgInfo[inputId].value
-                    && this.inputCfgInfo[inputId].value) {
-                    let newData = {
-                        value: this.inputCfgInfo[inputId].value,
-                        date: moment().format('YYYY-MM-DD HH:mm:ss'),
-                        frequence: 1,
-                        ywbh:this.ywbh,
+                if(this.inputCfgInfo[inputId]){
+                    if(this.inputCfgInfo[inputId].inputType!==INPUT_TYPE_FREE_INPUT_WITH_HISTORY){
+                        delete  newDwData[inputId]
+                        delete  newGrData[inputId]
+                        continue
                     }
-                    //单位数据
-                    newDwData[inputId] = newData
-
-                    console.log(newData)
-                    //个人数据
-                    let repeatItemIndex = null
-                    newGrData[inputId] = newGrData[inputId] || []
-                    for (let index in newGrData[inputId]) {
-                        let item = newGrData[inputId][index]
-                        if (item.value === newData.value) {
-                            newData = {
-                                ...newData,
-                                frequence: item.frequence + 1
-                            }
-                            repeatItemIndex = index
-                            break
+                    if(!this.inputCfgInfo[inputId].value){
+                        this.inputCfgInfo[inputId].value=""
+                    }
+                    if (this.inputCfgInfo[inputId].value !== this.originInputCfgInfo[inputId].value
+                        &&  this.inputCfgInfo[inputId].inputType===INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
+                        let newData = {
+                            value: this.inputCfgInfo[inputId].value,
+                            date: moment().format('YYYY-MM-DD HH:mm:ss'),
+                            frequence: 1,
+                            ywbh:this.ywbh,
                         }
+                        //单位数据
+                        newDwData[inputId] = newData
+
+                        //个人数据
+                        let repeatItemIndex = null
+                        newGrData[inputId] = newGrData[inputId] || []
+                        for (let index in newGrData[inputId]) {
+                            let item = newGrData[inputId][index]
+                            if (item.value === newData.value) {
+                                newData = {
+                                    ...newData,
+                                    frequence: item.frequence + 1,
+                                    ywbh:this.ywbh
+                                }
+                                repeatItemIndex = index
+                                break
+                            }
+                        }
+                        if (repeatItemIndex) {
+                            newGrData[inputId].splice(repeatItemIndex, 1)
+                        }
+                        newGrData[inputId].unshift(newData)
                     }
-                    if (repeatItemIndex) {
-                        newGrData[inputId].splice(repeatItemIndex, 1)
-                    }
-                    newGrData[inputId].unshift(newData)
                 }
             }
+
+            //console.log(newGrData)
+            //console.log(newDwData)
 
             let saveHistoryRes = await newSaveContractHistoryData({
                 mbbm: this.htlx,
                 privateData: newGrData,
                 publicData: newDwData
             })
-
+            return saveHistoryRes
         },
         async saveContractOnInit() {
             this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace(/【自由输入】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;').replace(/【读取历史数据】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;')
