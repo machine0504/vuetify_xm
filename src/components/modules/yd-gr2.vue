@@ -21,7 +21,7 @@
 									<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
 								</template>
 								<template>
-									<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signatureFn(gr)">签名</v-btn>
+									<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
 								</template>
 								<template v-if="gr.grlb.indexOf('代理') != -1">
 									<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
@@ -350,11 +350,29 @@ export default {
 				this.bindQRCode();
 			}
 		},
-		//读卡
+		//外设读卡
 		async cardOCR(gr){
 			await this.externalDevices.cardOCR().then(res=>{
-				gr.grqch = res.name;
-				gr.zjhm = res.id;
+				gr.grqch = res.grqch;
+				gr.zjhm = res.zjhm;
+				gr.zjlb = res.zjlb;
+			})
+		},
+		//外设签名(先实名在签字)
+		async signature(gr){
+			this.bitKycFn(gr,async()=>{
+				await this.externalDevices.signature(gr).then(res=>{
+					console.log('签字信息:',res)
+				})
+			});
+		},
+		//外设实名
+		async bitKycFn(gr,callback){
+			await this.externalDevices.bitKycFn(gr).then(res=>{
+				console.log('实名结果:',res)
+				if(callback){
+					callback();
+				}
 			})
 		},
 		canEdit() {

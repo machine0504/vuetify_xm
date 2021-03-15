@@ -588,10 +588,11 @@ export default {
 		//4.选择身份以人查房
 		async searchFn1() {
 			await this.externalDevices.cardOCR().then(res=>{
-				// this.searchData.grqch = res.name;
-				// this.searchData.zjhm = res.id;
 				this.searchData.grqch = '潘素娟';
 				this.searchData.zjhm = '320902197909114543';
+				// this.searchData.grqch = res.grqch;
+				// this.searchData.zjhm = res.zjhm;
+				this.searchData.zjhm = res.zjhm;
 				this.searchFn(this.searchData);
 			})	
 		},
