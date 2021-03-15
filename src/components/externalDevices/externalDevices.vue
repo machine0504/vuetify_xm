@@ -436,6 +436,7 @@ export default {
 					//接收到消息的回调方法
 					that.websocket.onmessage = function(event) {
 						that.wsAccept(event.data);
+						//根据event.data.name信息 执行具体操作 列如JSON.parse(event.data).name='signature' 返回签名信息
 					};
 					// 连接关闭的回调方法
 					that.websocket.onclose = function() {
@@ -484,12 +485,13 @@ export default {
 		///////////////
 		/////////////
 		//签名
-		async signature() {
+		async signature(uuid='123') {
 			if(this.deviceType == "pingban"){//平板
 				if (!window.cordova) {
 					this.websocket.send(
 						JSON.stringify({
-							name: 'signature'
+							name: 'signature',//websocketServer执行事件依据
+							uuid:uuid//序号
 						})
 					);
 				}
@@ -498,19 +500,15 @@ export default {
 			}
 		},
 		//人脸识别
-		async bitKycFn() {
+		async bitKycFn(name='bitKycFn',uuid='123',hddy={sfsmrz: 1},grInfo={grqch: '缪代旭',zjhm: '510311199505042334'}) {
 			if(this.deviceType == "pingban"){//平板
 				if (!window.cordova) {
 					this.websocket.send(
 						JSON.stringify({
-							name: 'bitKycFn',
-							hddy: {
-								sfsmrz: 1
-							},
-							grInfo: {
-								grqch: '缪代旭',
-								zjhm: '510311199505042334'
-							}
+							name: name,//websocketServer执行事件依据
+							uudi:uuid,//序号
+							hddy: hddy,//环境是否支持人脸识别
+							grInfo: grInfo,//需要进行人脸识别的个人信息
 						})
 					);
 				}
@@ -520,12 +518,13 @@ export default {
 
 		},
 		//读取身份证
-		async cardOCR() {
+		async cardOCR(name='cardOCR',uuid='123') {
 			if(this.deviceType == "pingban"){//平板
 				if (!window.cordova) {
 					this.websocket.send(
 						JSON.stringify({
-							name: 'cardOCR'
+							name: name,//websocketServer执行事件依据
+							uudi:uuid,//序号
 						})
 					);
 				}
@@ -534,11 +533,12 @@ export default {
 			}
 		},
 		//二维码
-		async shareCode() {
+		async shareCode(name='shareCode',uuid='123') {
 			if (!window.cordova) {
 				this.websocket.send(
 					JSON.stringify({
-						name: 'shareCode'
+						name: name,//websocketServer执行事件依据
+						uudi:uuid,//序号
 					})
 				);
 			}
