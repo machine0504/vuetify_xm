@@ -17,6 +17,9 @@
 					<div class="modules-content" v-for="(gr, index) in data.jd_gr" :key="'index_jd_gr' + index">
 						<v-card outlined v-if="gr.qllb == ywdy.hddy.hdczqllb">
 							<div class="tool-btn-div" v-if="canEdit()&&isStaff=='是'">
+								<template v-if="externalDevices">
+									<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
+								</template>
 								<template>
 									<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signatureFn(gr)">签名</v-btn>
 								</template>
@@ -220,11 +223,11 @@
 											></bit-radio>
 										</v-col>
 										<!-- 家庭成员 -->
-										<template v-if="(isMiddleman == '是'||($bit.isMiddlemanOrStaffFqFn(data)&&$bit.isBRFn(gr))) &&$bit.isGRFn(gr.zjlb)&&gr.zjhm.length==18">
-											<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
+										<template v-if="(isMiddleman == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr))) && $bit.isGRFn(gr.zjlb)">
+											<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
 										</template>
-										<template v-if="(isStaff == '是'||($bit.isMiddlemanOrStaffFqFn(data)&&$bit.isBRFn(gr))) &&$bit.isGRFn(gr.zjlb)&&gr.zjhm.length==18">
-											<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembersStaff>
+										<template v-if="(isStaff == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr))) && $bit.isGRFn(gr.zjlb)">
+											<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembersStaff>
 										</template>
 									</template>
 									<!-- 经办人 -->
@@ -386,9 +389,13 @@ export default {
 			//新增
 			scanShow: false,
 			grInfo: null,
+			externalDevices:null
 		};
 	},
 	async created() {
+		if(this.$root.$children[0].$refs.externalDevices){
+			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+		}
 		await this.getGrlbDicFn(this.ywdy.hddy);
 	},
 	watch: {},
@@ -507,6 +514,13 @@ export default {
 				this.scanShow = true;
 				this.bindQRCode();
 			}
+		},
+		//读卡
+		async cardOCR(gr){
+			await this.externalDevices.cardOCR().then(res=>{
+				gr.grqch = res.name;
+				gr.zjhm = res.id;
+			})
 		},
 		//修改
 		canEdit(gr){
