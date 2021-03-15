@@ -216,7 +216,6 @@ export default {
 		this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
-			console.log(this.externalDevices)
 		}
 		await this.init();
 	},
@@ -588,7 +587,9 @@ export default {
 		//3.查询单位
 		//4.选择身份以人查房
 		async searchFn1() {
-				this.externalDevices.cardOCR();
+				await this.externalDevices.cardOCR().then(res=>{
+					console.log('拿到的数据:',res)
+				})
 		},
 		//搜索2
 		async searchFn2() {
