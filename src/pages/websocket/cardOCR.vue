@@ -49,7 +49,7 @@ export default {
       cordovash: true,
       compressNum: 0.1, //压缩比列,
       wsserver: null,
-      uuid:''
+      uuid: "",
     };
   },
   created() {
@@ -62,8 +62,8 @@ export default {
     if (window.cordova) {
       this.wsserver = window.cordova.plugins.wsserver;
     }
-    if(this.$route.query.uuid){
-        this.uuid=this.$route.query.uuid
+    if (this.$route.query.uuid) {
+      this.uuid = this.$route.query.uuid;
     }
   },
   methods: {
@@ -98,6 +98,9 @@ export default {
               that.$confirm(`${res.name.result}/${res.idcard_number.result}`, [
                 {
                   text: "知道啦",
+                  onPress: () => {
+                    that.$router.replace("/websocket");
+                  },
                 },
               ]);
             });
@@ -181,6 +184,9 @@ export default {
                     [
                       {
                         text: "知道啦",
+                        onPress: () => {
+                          that.$router.replace("/websocket");
+                        },
                       },
                     ]
                   );
@@ -226,6 +232,9 @@ export default {
           this.$confirm(`${res.name.result}/${res.idcard_number.result}`, [
             {
               text: "知道啦",
+              onPress: () => {
+                that.$router.replace("/websocket");
+              },
             },
           ]);
         });
