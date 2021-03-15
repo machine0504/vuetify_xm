@@ -519,7 +519,7 @@ export default {
 				this.bindQRCode();
 			}
 		},
-		//读卡
+		//外设读卡
 		async cardOCR(gr){
 			await this.externalDevices.cardOCR().then(res=>{
 				gr.grqch = res.grqch;
@@ -527,10 +527,21 @@ export default {
 				gr.zjlb = res.zjlb;
 			})
 		},
-		//外设签名
+		//外设签名(先实名在签字)
 		async signature(gr){
-			await this.externalDevices.signature(gr).then(res=>{
-				console.log('签字信息:',res)
+			this.bitKycFn(gr,async()=>{
+				await this.externalDevices.signature(gr).then(res=>{
+					console.log('签字信息:',res)
+				})
+			});
+		},
+		//外设实名
+		async bitKycFn(gr,callback){
+			await this.externalDevices.bitKycFn(gr).then(res=>{
+				console.log('实名结果:',res)
+				if(callback){
+					callback();
+				}
 			})
 		},
 		//修改

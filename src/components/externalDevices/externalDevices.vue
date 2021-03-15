@@ -355,7 +355,7 @@ export default {
 		},
 
 		//签字组合
-		async signYitiji() {
+		async signYitiji(gr) {
 			return new Promise((resolve, reject) => {
 				this.goIndexPage().then(async () => {
 					await this.goSignPage().then(async res => {
@@ -381,7 +381,7 @@ export default {
 			});
 		},
 		//人脸识别组合
-		async bitKycYitiji() {
+		async bitKycYitiji(gr) {
 			return new Promise((resolve, reject) => {
 				this.goIndexPage().then(async () => {
 					await this.goFaceComparePage().then(async () => {
@@ -515,7 +515,7 @@ export default {
 			})
 		},
 		//人脸识别
-		async bitKycFn() {
+		async bitKycFn(gr) {
 			return new Promise((resolve, reject) => { 
 				if (this.deviceType == 'pingban') {
 					//平板
@@ -534,7 +534,7 @@ export default {
 						);
 					}
 				} else {
-					this.bitKycYitiji().then(res => {
+					this.bitKycYitiji(gr).then(res => {
 							resolve(res);
 						}).catch(err => {
 							reject(err);
