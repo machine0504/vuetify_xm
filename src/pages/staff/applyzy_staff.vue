@@ -646,8 +646,8 @@ export default {
 												await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
 													console.log('下手信息:',res);
 													await this.$loading.hide();
-													await this.$confirm('提交成功,请买方继续完成抵押业务!',[{text:'知道了',onPress:async()=>{
-														this.$bit.router.back();
+													await this.$confirm(`买卖业务提交成功,请继续完成抵押业务!`,[{text:'好的',onPress:async()=>{
+														await this.$bit.router.replace('/detail_staff', { ywbh: res.ywbh,ywxh:res.ywxh});
 													}}])
 												});
 											})
