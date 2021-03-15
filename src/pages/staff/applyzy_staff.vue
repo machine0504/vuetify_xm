@@ -608,8 +608,8 @@ export default {
 		btnTypeFn(){
 			//工作人员发起 无分享 
 			this.btnType = {};
-			
-			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'&&this.modulesData.sfcjdyyw=='是')?true:false;
+			//盐城买卖抵暂无抵押
+			let isCA = (this.versionType.indexOf('盐城')==-1&&this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'&&this.modulesData.sfcjdyyw=='是')?true:false;
 			console.log('同意状态:',this.confirmData)
 			
 			// 存量房
@@ -627,7 +627,7 @@ export default {
 									fn: async () => {
 										if(this.formValidateFn()){
 											await this.$loading.show();
-											await this.dealJtcyFn();
+											await this.saveDataFn();
 											await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 												await this.$loading.hide();
 												await this.$confirm('保存成功!',[{text:'知道了'}])
@@ -641,6 +641,7 @@ export default {
 									fn: async () => {
 										if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 											await this.$loading.show();
+											await this.saveDataFn();
 											await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 												await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
 													console.log('下手信息:',res);
@@ -666,7 +667,7 @@ export default {
 									fn: async () => {
 										if(this.formValidateFn()){
 											await this.$loading.show();
-											await this.dealJtcyFn();
+											await this.saveDataFn();
 											await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 												await this.$loading.hide();
 												await this.$confirm('保存成功!',[{text:'知道了'}])
@@ -681,6 +682,7 @@ export default {
 										console.log('提交的数据:',this.modulesData,this.formValidateFn())
 										if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 											await this.$loading.show();
+											await this.saveDataFn();
 											await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 												await this.$loading.hide();
 												await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
@@ -771,14 +773,24 @@ export default {
 				this.hiddenLoadFn(false);
 			}
 		},
-		//将录入的家庭成员保存到 modulesData
-		async dealJtcyFn(){
-			Object.keys(this.$refs).forEach(key=>{
-				if(this.$refs[key]&&this.$refs[key].dealJtcyFn){
-					this.$refs[key].dealJtcyFn();
+		//将录入的家庭成员保存到 modulesData 并保存合同
+		async saveDataFn(){
+			Object.keys(this.$refs).forEach(async key=>{
+				if(this.$refs[key]){
+					if(this.$refs[key].dealJtcyFn){
+						await this.$refs[key].dealJtcyFn();
+					}
+					if(this.$refs[key].saveHtNolog){
+						await this.$refs[key].saveHtNolog();
+					}	
 				}
-				if(this.$refs[key]&&this.$refs[key][0]&&this.$refs[key][0].dealJtcyFn){
-					this.$refs[key][0].dealJtcyFn();
+				if(this.$refs[key]&&this.$refs[key][0]){
+					if(this.$refs[key][0].dealJtcyFn){
+						await this.$refs[key][0].dealJtcyFn();
+					}
+					if(this.$refs[key][0].saveHtNolog){
+						await this.$refs[key][0].saveHtNolog();
+					}	
 				}
 			})
 		}
