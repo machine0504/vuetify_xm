@@ -284,10 +284,14 @@ export default {
 			btnType:{},
 			isStaff:'',
 			//新增
-			uploadState:true
+			uploadState:true,
+			externalDevices:null
 		};
 	},
 	async activated() {
+		if(this.$root.$children[0].$refs.externalDevices){
+			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+		}
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		this.grInfo = grInfo;
 		if (this.$route.query.ywbh && this.$route.query.ywxh) {
