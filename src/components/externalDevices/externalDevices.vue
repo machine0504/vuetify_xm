@@ -38,6 +38,7 @@
 						</div>
 						<div class="btn-div">
 							<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="signature">签名</v-btn>
+							<v-btn v-if="pageInfo == 'sign'" class="connect-btn mb-1 ml-2 mt-1" large color="#FFC795" @click="readSignImg">获取签字图片</v-btn>
 							<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="cardOCR">身份证</v-btn>
 							<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="bitKycFn">实名认证</v-btn>
 						</div>
@@ -99,16 +100,20 @@ export default {
 		//一体机↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
         //发送请求进入人脸对比页面
         goFaceComparePage() {
-            if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/device2/FaceCompare')).then(data => {
-                    this.$message.info(data)
-                    this.pageInfo = 'faceCompare'
-                }).catch(err => {
-                    this.$message.error(err)
-                })
-            } else {
-                this.$message.error('请输入正确的连接码！')
-            }
+			return new Promise((resolve, reject) => {
+				if (this.ip && this.machineCode) {
+					this.http.get(this.getServerUrl('/device2/FaceCompare')).then(respData => {
+						this.pageInfo = 'faceCompare'
+						resolve();
+					}).catch(err => {
+						this.$message.error(err)
+						reject()
+					})
+				} else {
+					this.$message.error('请输入正确的连接码！')
+					reject()
+				}
+			})
         },
         //人脸对比，获取图片对比结果
         readCompareInfo() {
@@ -224,16 +229,20 @@ export default {
         },
         //发送请求进入签字版页面
         goSignPage() {
-            if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/device2/sign')).then(respData => {
-                    this.$message.info(respData)
-                    this.pageInfo = 'sign'
-                }).catch(err => {
-                    this.$message.error(err)
-                })
-            } else {
-                this.$message.error('请输入正确的连接码！')
-            }
+			return new Promise((resolve, reject) => {
+				if (this.ip && this.machineCode) {
+					this.http.get(this.getServerUrl('/device2/sign')).then(respData => {
+						this.pageInfo = 'sign'
+						resolve();
+					}).catch(err => {
+						this.$message.error(err)
+						reject()
+					})
+				} else {
+					this.$message.error('请输入正确的连接码！')
+					reject()
+				}
+			})
         },
         //读取签名图片，回显
         readSignImg() {
@@ -254,16 +263,20 @@ export default {
         },
         //发送请求进入身份证读取页面
         goIDCardPage() {
-            if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/device2/IDCard')).then(respData => {
-                    this.$message.info(respData)
-                    this.pageInfo = 'IDCard'
-                }).catch(err => {
-                    this.$message.error(err)
-                })
-            } else {
-                this.$message.error('请输入正确的连接码！')
-            }
+			return new Promise((resolve, reject) => {
+				if (this.ip && this.machineCode) {
+					this.http.get(this.getServerUrl('/device2/IDCard')).then(respData => {
+						this.pageInfo = 'IDCard'
+						resolve();
+					}).catch(err => {
+						this.$message.error(err)
+						reject()
+					})
+				} else {
+					this.$message.error('请输入正确的连接码！')
+					reject()
+				}
+			})
         },
         //读取身份信息，回显
         readIDCardInfo() {
@@ -284,16 +297,20 @@ export default {
         },
         //发送请求进主页
         goIndexPage() {
-            if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/device2/index')).then(respData => {
-                    this.$message.info(respData)
-                    this.pageInfo = 'index'
-                }).catch(err => {
-                    this.$message.error(err)
-                })
-            } else {
-                this.$message.error('请输入正确的连接码！')
-            }
+			return new Promise((resolve, reject) => {
+				if (this.ip && this.machineCode) {
+					this.http.get(this.getServerUrl('/device2/index')).then(respData => {
+						this.pageInfo = 'index'
+						resolve();
+					}).catch(err => {
+						this.$message.error(err)
+						reject()
+					})
+				} else {
+					this.$message.error('请输入正确的连接码！')
+					reject()
+				}
+			})
         },
         //验证app的可访问性
         testServer() {
@@ -343,9 +360,7 @@ export default {
 		async signYitiji(){
 			await this.goIndexPage().then(async () => {
 				await this.goSignPage().then(async () => {
-					await this.readSignImg().then(async (info) => {
-						let info2 = info;
-					});
+
 				});
 			});
 		},
