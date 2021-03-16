@@ -554,7 +554,7 @@ export default {
          *  设置输入框显示文本
          */
         setInputDomInnerText(dom, text) {
-            if (text) {
+            if (text && text!=='') {
                 dom.innerHTML = `&nbsp;${text}&nbsp;`
             } else {
                 dom.innerHTML = `&nbsp;&nbsp;${this.placeholder}&nbsp;&nbsp;`
