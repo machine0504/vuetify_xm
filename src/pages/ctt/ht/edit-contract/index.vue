@@ -381,7 +381,7 @@ export default {
 
             } else if (inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
                 this.tmpInputConfig = inputConfig
-                this.tmpInputValue = this.tmpInputConfig.value
+                this.tmpInputValue = this.tmpInputConfig.value||''
                 this.tmpInputValue=this.tmpInputValue.replace(/<br>/g, '\n').replace(/&#12288;/g, '&nbsp;&nbsp;&nbsp;').replace(/&nbsp;/g, ' ')
                 //this.tmpInputValue=this.tmpInputValue.replace(/<br>/g, '\n').replace(/&#160;/g, ' ')
                 this.tmpDwInputHistory = this.history.publicData[inputId] || []
@@ -527,7 +527,7 @@ export default {
             //dom赋值并更新到配置信息中
             let inputDom = document.getElementById(this.tmpInputConfig.id)
             if (inputDom) {
-                let repTmpInputValue=this.tmpInputValue
+                let repTmpInputValue=this.tmpInputValue||''
                 repTmpInputValue=repTmpInputValue.replace(/\n/g, '<br>').replace(/ /g, '&nbsp;').replace(/&nbsp;&nbsp;&nbsp;/g, '&#12288;')
                 //repTmpInputValue=repTmpInputValue.replace(/\n/g, '<br>').replace(/ /g, '&#160;').replace(/&nbsp;/g, '&#160;')
                 inputCfgInfoList[this.tmpInputConfig.id]= {
@@ -554,7 +554,7 @@ export default {
          *  设置输入框显示文本
          */
         setInputDomInnerText(dom, text) {
-            if (text) {
+            if (text && text!=='') {
                 dom.innerHTML = `&nbsp;${text}&nbsp;`
             } else {
                 dom.innerHTML = `&nbsp;&nbsp;${this.placeholder}&nbsp;&nbsp;`

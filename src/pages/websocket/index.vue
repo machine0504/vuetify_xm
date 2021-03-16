@@ -25,26 +25,33 @@ export default {
         {
           // WebSocket Server handlers
           onFailure: function (addr, port, reason) {
-              that.$message.error(reason)
+            that.$message.error(reason);
           },
-          onOpen: function (conn) {
-            
-          },
+          onOpen: function (conn) {},
           onMessage: function (conn, msg) {
             if (JSON.parse(msg).name == "signature") {
               let name = JSON.parse(msg).name;
-              that.signature(name,conn);
+              let uuid = JSON.parse(msg).uuid;
+              that.signature(name, conn, uuid);
             } else if (JSON.parse(msg).name == "bitKycFn") {
               let hddy = JSON.parse(msg).hddy;
               let grInfo = JSON.parse(msg).grInfo;
-              that.bitKycFn(hddy, grInfo);
+              let uuid = JSON.parse(msg).uuid;
+              that.bitKycFn(hddy, grInfo, conn, uuid);
             } else if (JSON.parse(msg).name == "cardOCR") {
-              that.cardOCR(conn);
+              let uuid = JSON.parse(msg).uuid;
+              that.cardOCR(conn, uuid);
             } else if (JSON.parse(msg).name == "shareCode") {
-              that.shareCode();
+              let uuid = JSON.parse(msg).uuid;
+              that.shareCode(conn, uuid);
             } else if (JSON.parse(msg).name == "token") {
               //存储token信息
               localStorage.setItem("isToken", JSON.parse(msg).value);
+            } else if (JSON.parse(msg).name == "heartCheck") {
+              this.wsserver.send(
+                { uuid: conn.uuid },
+                JSON.stringify({ name: "heartOk" })
+              );
             }
           },
           onClose: function (conn, code, reason, wasClean) {},
@@ -68,36 +75,51 @@ export default {
     }
   },
   methods: {
-    async signature(name, conn) {
+    async signature(name, conn, uuid) {
       if (window.cordova) {
         await this.$signature(name)
           .then(async (res) => {
-            this.wsserver.send({ uuid: conn.uuid }, JSON.stringify({
-                name:'signature',
-                signature:res
-            }));
+            this.wsserver.send(
+              { uuid: conn.uuid },
+              JSON.stringify({
+                name: "signature",
+                value: res,
+                uuid: uuid,
+              })
+            );
           })
           .catch(async (err) => {});
       }
     },
-    async bitKycFn(hddy = {}, grInfo = {}, token = "") {
+    async bitKycFn(hddy, grInfo, uuid) {
       if (window.cordova) {
-        await this.$bit.bitKycFn(hddy, grInfo).then(async (res1) => {
-          this.$message.success('识别成功')
+        await this.$bit.bitKycFn(hddy, grInfo).then(async (res) => {
+          this.wsserver.send(
+            { uuid: conn.uuid },
+            JSON.stringify({
+              name: "bitKycFn",
+              value: {
+                grInfo: grInfo,
+                result: res.msg, //识别结果
+              },
+              uuid: uuid,
+            })
+          );
         });
       }
     },
-    async cardOCR(conn) {
+    async cardOCR(conn, uuid) {
       if (window.cordova) {
         this.$router.push({
-            path:`/cardOCR`,
-            query:{
-                uuid:conn.uuid
-            }
+          path: `/cardOCR`,
+          query: {
+            uuid: conn.uuid,
+            uuid1: uuid,
+          },
         });
       }
     },
-    async shareCode() {
+    async shareCode(conn, uuid) {
       if (window.cordova) {
         let shareConfig = {
           config4: `购买房屋需要付款`,
