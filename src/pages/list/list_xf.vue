@@ -205,14 +205,10 @@ export default {
 				await this.$loading.show();
 				this.pageData.currPageNo++;
 				this.listLoad = true;
-				await this.$http.post('/spxf/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grinfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+				await this.$http.post('/spxf/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 					this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 					await this.$loading.hide();
-					if(res.length==0){
-						this.listLoad = true;
-					}else{
-						this.listLoad = false;
-					}
+					this.listLoad = false;
 				})
 			}
 		},
@@ -293,13 +289,9 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(btnFn){
-			await this.$http.post('/spxf/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grinfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+			await this.$http.post('/spxf/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-				if(res.length==0){
-					this.listLoad = true;
-				}else{
-					this.listLoad = false;
-				}
+				this.listLoad = false;
 				if(btnFn){
 					this.btnTypeFn();
 				}else{
@@ -549,7 +541,7 @@ export default {
 			}
 			for (var index = 0; index < this.selected.length; index++) {
 				let val = this.selected[index];	
-				let data = {ywxh: this.ywxh,...val,...{dqdwlb:this.grinfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
+				let data = {ywxh: this.ywxh,...val,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
 				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;
