@@ -86,31 +86,35 @@ export default {
           .catch(async (err) => {});
       }
     },
-    async bitKycFn(hddy = {}, grInfo = {}, uuid) {
+    async bitKycFn(hddy, grInfo, uuid) {
       if (window.cordova) {
         await this.$bit.bitKycFn(hddy, grInfo).then(async (res) => {
           this.wsserver.send(
             { uuid: conn.uuid },
             JSON.stringify({
               name: "bitKycFn",
-              value: res,
+              value: {
+                grInfo:grInfo,
+                result:res.msg,//识别结果
+              },
               uuid: uuid,
             })
           );
         });
       }
     },
-    async cardOCR(conn) {
+    async cardOCR(conn,uuid) {
       if (window.cordova) {
         this.$router.push({
           path: `/cardOCR`,
           query: {
             uuid: conn.uuid,
+            uuid1:uuid
           },
         });
       }
     },
-    async shareCode() {
+    async shareCode(conn,uuid) {
       if (window.cordova) {
         let shareConfig = {
           config4: `购买房屋需要付款`,
