@@ -44,6 +44,11 @@ export default {
             } else if (JSON.parse(msg).name == "shareCode") {
               let uuid = JSON.parse(msg).uuid;
               that.shareCode(conn, uuid);
+            } else if (JSON.parse(msg).name == "detail") {
+              let ywbh = JSON.parse(msg).ywbh;
+              let ywxh = JSON.parse(msg).ywxh;
+              let uuid = JSON.parse(msg).uuid;
+              that.detail(conn, ywbh, ywxh, uuid);
             } else if (JSON.parse(msg).name == "token") {
               //存储token信息
               localStorage.setItem("isToken", JSON.parse(msg).value);
@@ -130,6 +135,26 @@ export default {
         await this.$bit.router.replace("/share", {
           share: encodeURIComponent(`http://www.baidu.com`),
           shareType: sessionId,
+        });
+      }
+    },
+    //查看详情
+    async detail(conn, ywbh, ywxh, uuid) {
+      if (window.cordova) {
+        this.wsserver.send(
+          { uuid: conn.uuid },
+          JSON.stringify({
+            name: "detail",
+            value: "ok",
+            uuid: uuid,
+          })
+        );
+        this.$router.push({
+          path: `/detail_staff`,
+          query: {
+            ywbh: ywbh,
+            ywxh: ywxh,
+          },
         });
       }
     },
