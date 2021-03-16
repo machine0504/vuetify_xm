@@ -1257,7 +1257,7 @@ export default {
             let saveContactDataResp = await saveContractData(tmpYwInfo)
 
             //处理历史数据
-            let saveHistoryRes =await this.dealHistoryData(this.getEditDom().innerHTML);
+            //let saveHistoryRes =await this.dealHistoryData(this.getEditDom().innerHTML);
 
         },
         /**
