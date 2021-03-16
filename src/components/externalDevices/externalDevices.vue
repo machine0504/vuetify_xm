@@ -446,6 +446,9 @@ export default {
 					//接收到消息的回调方法
 					that.websocket.onmessage = function(event) {
 						that.wsAccept(event.data);
+						//根据event.data.name信息 执行具体操作 
+						//列如JSON.parse(event.data).name='signature' 返回签名信息
+						//返回格式{name:'signature',value:返回结果,uuid:uuid}
 					};
 					// 连接关闭的回调方法
 					that.websocket.onclose = function() {
@@ -544,7 +547,7 @@ export default {
 			});
 		},
 		//读取身份证
-		async cardOCR() {
+		async cardOCR(name='cardOCR',uuid='123') {
 			return new Promise((resolve, reject) => {
 				let resObj = {};
 				if (this.deviceType == 'pingban') {
@@ -552,7 +555,8 @@ export default {
 					if (!window.cordova) {
 						this.websocket.send(
 							JSON.stringify({
-								name: 'cardOCR'
+								name: name,//websocketServer执行事件依据
+							    uuid:uuid//序号
 							})
 						);
 					}
@@ -569,11 +573,12 @@ export default {
 			});
 		},
 		//二维码
-		async shareCode() {
+		async shareCode(name='shareCode',uuid='123') {
 			if (!window.cordova) {
 				this.websocket.send(
 					JSON.stringify({
-						name: 'shareCode'
+						name: name,//websocketServer执行事件依据
+						uudi:uuid,//序号
 					})
 				);
 			}
