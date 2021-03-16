@@ -227,10 +227,10 @@
 											></bit-radio>
 										</v-col>
 										<!-- 家庭成员 -->
-										<template v-if="(isMiddleman == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr))) && $bit.isGRFn(gr.zjlb)">
+										<template v-if="(isMiddleman == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)">
 											<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
 										</template>
-										<template v-if="(isStaff == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr))) && $bit.isGRFn(gr.zjlb)">
+										<template v-if="(isStaff == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)">
 											<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembersStaff>
 										</template>
 									</template>
@@ -422,18 +422,18 @@ export default {
 			this.scanShow = false;
 		},
 		reset() {
-			if(this.$refs.form_family_members_staff){
+			if(this.$refs.form_family_members_staff&&this.$refs.form_family_members_staff[0]){
 				this.$refs.form_family_members_staff[0].reset();
 			}
-			if(this.$refs.form_family_members){
+			if(this.$refs.form_family_members&&this.$refs.form_family_members[0]){
 				this.$refs.form_family_members[0].reset();
 			}
 			this.$refs.form_jd_gr2.reset();
 		},
 		validate() {
-			if(this.$refs.form_family_members_staff){
+			if(this.$refs.form_family_members_staff&&this.$refs.form_family_members_staff[0]){
 				return this.$refs.form_jd_gr2.validate()&&this.$refs.form_family_members_staff[0].validate();
-			}else if(this.$refs.form_family_members){
+			}else if(this.$refs.form_family_members&&this.$refs.form_family_members[0]){
 				return this.$refs.form_jd_gr2.validate()&&this.$refs.form_family_members[0].validate();
 			}else{
 				return this.$refs.form_jd_gr2.validate();
