@@ -47,6 +47,11 @@ export default {
             } else if (JSON.parse(msg).name == "token") {
               //存储token信息
               localStorage.setItem("isToken", JSON.parse(msg).value);
+            } else if (JSON.parse(msg).name == "heartCheck") {
+              this.wsserver.send(
+                { uuid: conn.uuid },
+                JSON.stringify({ name: "heartOk" })
+              );
             }
           },
           onClose: function (conn, code, reason, wasClean) {},
@@ -94,8 +99,8 @@ export default {
             JSON.stringify({
               name: "bitKycFn",
               value: {
-                grInfo:grInfo,
-                result:res.msg,//识别结果
+                grInfo: grInfo,
+                result: res.msg, //识别结果
               },
               uuid: uuid,
             })
@@ -103,18 +108,18 @@ export default {
         });
       }
     },
-    async cardOCR(conn,uuid) {
+    async cardOCR(conn, uuid) {
       if (window.cordova) {
         this.$router.push({
           path: `/cardOCR`,
           query: {
             uuid: conn.uuid,
-            uuid1:uuid
+            uuid1: uuid,
           },
         });
       }
     },
-    async shareCode(conn,uuid) {
+    async shareCode(conn, uuid) {
       if (window.cordova) {
         let shareConfig = {
           config4: `购买房屋需要付款`,
