@@ -587,29 +587,35 @@ export default {
 		//3.查询单位
 		//4.选择身份以人查房
 		async searchFn1() {
-			await this.externalDevices.cardOCR().then(res=>{
-				this.searchData.grqch = '潘素娟';
-				this.searchData.zjhm = '320902197909114543';
-				// this.searchData.grqch = res.grqch;
-				// this.searchData.zjhm = res.zjhm;
-				//console.log(this.externalDevices.deviceType)
-				if(this.externalDevices.deviceType=='pingban'){
-					this.externalDevices.wsAccept().then(res1=>{
-						//返回格式
-						// {
-						// 	name:'cardOCR',
-						// 	value:{
-						// 		grqch:'xxx',
-						// 		zjhm:'xxxx'
-						// 	},
-						// 	uuid:'xxxx'
-						// }
-					})
-				}else{
-					this.searchData.zjhm = res.zjhm;
-				    this.searchFn(this.searchData);
-				}
-			})	
+			this.externalDevices.signature({sss:111}).then(res=>{
+				console.log(res)
+			})
+			// this.externalDevices.cardOCR().then(res=>{
+			// 	console.log(res)
+			// })
+			// await this.externalDevices.cardOCR().then(res=>{
+			// 	this.searchData.grqch = '潘素娟';
+			// 	this.searchData.zjhm = '320902197909114543';
+			// 	// this.searchData.grqch = res.grqch;
+			// 	// this.searchData.zjhm = res.zjhm;
+			// 	//console.log(this.externalDevices.deviceType)
+			// 	if(this.externalDevices.deviceType=='pingban'){
+			// 		this.externalDevices.wsAccept().then(res1=>{
+			// 			//返回格式
+			// 			// {
+			// 			// 	name:'cardOCR',
+			// 			// 	value:{
+			// 			// 		grqch:'xxx',
+			// 			// 		zjhm:'xxxx'
+			// 			// 	},
+			// 			// 	uuid:'xxxx'
+			// 			// }
+			// 		})
+			// 	}else{
+			// 		this.searchData.zjhm = res.zjhm;
+			// 	    this.searchFn(this.searchData);
+			// 	}
+			// })	
 		},
 		//搜索2
 		async searchFn2() {

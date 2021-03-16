@@ -2,22 +2,13 @@
   <div class="external-devices">
     <v-dialog v-model="peripheralDialog" persistent max-width="800">
       <template v-slot:activator="{ on, attrs }">
-        <span v-bind="attrs" v-on="on" class="logo" title="外设"
-          ><v-icon style="font-size: 35px">mdi-devices</v-icon></span
-        >
+        <span v-bind="attrs" v-on="on" class="logo" title="外设"><v-icon style="font-size: 35px">mdi-devices</v-icon></span>
       </template>
       <v-card style="position: relative">
         <div class="connect-loading" v-if="connectLoadingShow">
           <v-card color="primary" dark width="30%">
             <v-card-text>
-              <span
-                style="
-                  display: flex;
-                  justify-content: center;
-                  align-items: center;
-                "
-                >连接中...</span
-              >
+              <span style="display: flex;justify-content: center;align-items: center;">连接中...</span>
               <v-progress-linear
                 indeterminate
                 color="white"
@@ -27,77 +18,45 @@
           </v-card>
         </div>
         <v-card-actions class="pl-5">
-          <span style="color: #00c853" v-if="connectOk">已连接</span>
-          <span style="color: #888888" v-if="connectNo">未连接</span>
-          <span style="color: #d50000" v-if="connectError">已断开</span>
+					<div>
+						<span style="color: #00c853" v-if="connectOk">已连接： {{deviceNo}} {{pageInfo}}</span>
+						<span style="color: #888888" v-if="connectNo">未连接</span>
+						<span style="color: #d50000" v-if="connectError">已断开</span>
+					</div>
+					<v-spacer></v-spacer>
+					<div>
+						
+					</div>
           <v-spacer></v-spacer>
-          <v-btn
-            title="最小化"
-            small
-            depressed
-            text
-            color="grey"
-            @click="closeFn"
-            ><v-icon style="font-size: 30px">mdi-window-minimize</v-icon></v-btn
-          >
+					<span v-if="connectOk" style="display: inline-block;width: 50px;">{{deviceType=='pingban'?'平板':'一体机'}}</span>
+          <v-btn title="终止连接" v-if="connectOk" small depressed text color="error" @click="stopFn" ><v-icon style="font-size: 30px;">mdi-power</v-icon></v-btn>
+          <span style="display: inline-block;width: 10px;"></span>
+					<v-btn title="最小化" small depressed text color="grey" @click="closeFn" ><v-icon style="font-size: 30px">mdi-window-minimize</v-icon></v-btn>
         </v-card-actions>
         <v-card-text>
-          <v-radio-group v-model="deviceType" row>
-            <v-radio label="平板" value="pingban"></v-radio>
-            <v-radio label="一体机" value="yitiji"></v-radio>
-          </v-radio-group>
-          <div class="connect-div">
-            <div style="width: 100%; margin-right: 30px">
-              <bit-input
-                :disabled="connectOk"
-                auto-grow
-                label="联机编号"
-                v-model="deviceNo"
-              ></bit-input>
-            </div>
-            <v-btn
-              v-if="connectOk"
-              class="connect-btn mb-1 ml-2 mt-1"
-              large
-              color="error"
-              @click="stopFn"
-              >终止</v-btn
-            >
-            <v-btn
-              v-else
-              class="connect-btn mb-1 ml-2 mt-1"
-              large
-              color="primary"
-              @click="connectFn0"
-              >连接</v-btn
-            >
-          </div>
-          <div class="content-div" v-if="connectOk">
-            <div class="res-div"></div>
-            <div class="btn-div">
-              <v-btn
-                class="connect-btn mb-1 ml-2 mt-1"
-                large
-                color="primary"
-                @click="signature"
-                >签名</v-btn
-              >
-              <v-btn
-                class="connect-btn mb-1 ml-2 mt-1"
-                large
-                color="primary"
-                @click="cardOCR"
-                >身份证</v-btn
-              >
-              <v-btn
-                class="connect-btn mb-1 ml-2 mt-1"
-                large
-                color="primary"
-                @click="bitKycFn"
-                >实名认证</v-btn
-              >
-            </div>
-          </div>
+					<template v-if="!connectOk">
+						<v-radio-group v-model="deviceType" row :disabled="connectOk">
+						  <v-radio label="平板" value="pingban"></v-radio>
+						  <v-radio label="一体机" value="yitiji"></v-radio>
+						</v-radio-group>
+						<div class="connect-div">
+						  <div style="width: 100%; margin-right: 30px">
+						    <bit-input :disabled="connectOk" auto-grow label="联机编号" v-model="deviceNo" ></bit-input>
+						  </div>
+						  <v-btn  v-if="!connectOk" class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="connectFn0" >连接</v-btn >
+						</div>
+					</template>
+          <template>
+						<div class="content-div" v-if="connectOk">
+						  <div class="res-div">
+								<img :src="'data:image/png;base64,'+signatureImg">
+							</div>
+						  <div class="btn-div">
+						    <v-btn class="connect-btn mb-1 ml-2 mt-1" large color="error">重签</v-btn >	
+						    <v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary">确认</v-btn >	
+						  </div>
+						</div>
+					</template>
         </v-card-text>
       </v-card>
     </v-dialog>
@@ -143,6 +102,7 @@ export default {
       timeoutnum: null, //断开 重连倒计时
       timeoutObj: null, //心跳心跳倒计时
       serverTimeoutObj: null, //心跳倒计时
+			signatureImg:null//签字图片
     };
   },
   watch: {
@@ -475,7 +435,10 @@ export default {
               })
               .catch((err) => {
                 reject(err);
-              });
+              })
+							.finally(()=>{
+								this.goIndexPage();
+							})
           });
         });
       });
@@ -516,9 +479,12 @@ export default {
 
     //断开连接
     stopFn() {
-      if (this.websocket) {
-        this.websocket.close();
-      }
+			if(this.pageInfo=='pingban'){
+				if (this.websocket) {
+				  this.websocket.close();
+				}
+			}
+      
     },
     connectFn0() {
       if (this.deviceType == "pingban") {
@@ -685,6 +651,10 @@ export default {
     closeFn() {
       this.peripheralDialog = false;
     },
+		//取消
+		cacelFn(){
+			
+		},
     ///////////////
     /////////////
     //签名
@@ -704,7 +674,10 @@ export default {
         } else {
           this.signYitiji(gr)
             .then((res) => {
+							this.signatureImg = res.img;
+							this.openFn();
               resolve(res);
+							
             })
             .catch((err) => {
               reject(err);
@@ -880,9 +853,29 @@ export default {
 }
 .connect-div {
   display: flex;
-  flex-wrap: nowrap;
   justify-content: center;
   align-items: center;
   width: 100%;
+}
+.content-div{
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+.res-div{
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	min-height: 350px;
+}
+.btn-div{
+	width: 100%;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
 }
 </style>
