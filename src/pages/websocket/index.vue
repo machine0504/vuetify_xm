@@ -38,9 +38,10 @@ export default {
               let grInfo = JSON.parse(msg).grInfo;
               let uuid = JSON.parse(msg).uuid;
               that.bitKycFn(hddy, grInfo, conn, uuid);
-            } else if (JSON.parse(msg).name == "cardOCR") {
+            } else if (JSON.parse(msg).name == "cardOCR"||JSON.parse(msg).name == "cardbitKycFn") {
+              let name = JSON.parse(msg).name;
               let uuid = JSON.parse(msg).uuid;
-              that.cardOCR(conn, uuid);
+              that.cardOCR(name,conn, uuid);
             } else if (JSON.parse(msg).name == "shareCode") {
               let uuid = JSON.parse(msg).uuid;
               that.shareCode(conn, uuid);
@@ -96,7 +97,7 @@ export default {
           .catch(async (err) => {});
       }
     },
-    async bitKycFn(hddy, grInfo, uuid) {
+    async bitKycFn(hddy, grInfo, conn, uuid) {
       if (window.cordova) {
         await this.$bit.bitKycFn(hddy, grInfo).then(async (res) => {
           this.wsserver.send(
@@ -113,11 +114,12 @@ export default {
         });
       }
     },
-    async cardOCR(conn, uuid) {
+    async cardOCR(name,conn, uuid) {
       if (window.cordova) {
         this.$router.push({
           path: `/cardOCR`,
           query: {
+            name:name,
             uuid: conn.uuid,
             uuid1: uuid,
           },
@@ -145,7 +147,7 @@ export default {
           { uuid: conn.uuid },
           JSON.stringify({
             name: "detail",
-            value: "ok",
+            value: "操作成功",
             uuid: uuid,
           })
         );

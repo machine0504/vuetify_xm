@@ -625,22 +625,15 @@ export default {
     },
     //接收消息
     wsAccept(data) {
-      console.log("接受到的消息：", data);
-      switch (JSON.parse(event.data).name) {
-        case "signature":
-          return new Promise((resolve, reject) => {
-            resolve(JSON.parse(data));
-          });
-        case "bitKycFn":
-          return new Promise((resolve, reject) => {
-            resolve(JSON.parse(data));
-          });
-        case "cardOCR":
-          return new Promise((resolve, reject) => {
-            resolve(JSON.parse(data));
-          });
-        default:
-          break;
+      if (data) {
+        switch (JSON.parse(data).name) {
+          case "signature":
+          case "bitKycFn":
+          case "cardOCR":
+            return JSON.parse(data);
+          default:
+            break;
+        }
       }
     },
     //打开
@@ -670,6 +663,10 @@ export default {
                 uuid: uuid, //序号
               })
             );
+            //接收到消息的回调方法
+            this.websocket.onmessage = (event) => {
+              resolve(this.wsAccept(event.data));
+            };
           }
         } else {
           this.signYitiji(gr)
@@ -705,6 +702,10 @@ export default {
                 grInfo: grInfo, //需要验证人的个人信息grqch/zjhm
               })
             );
+            //接收到消息的回调方法
+            this.websocket.onmessage = (event) => {
+              resolve(this.wsAccept(event.data));
+            };
           }
         } else {
           this.bitKycYitiji(gr)
@@ -718,9 +719,10 @@ export default {
       });
     },
     //读取身份证
-    async cardOCR(name = "cardOCR", uuid = "123") {
+	//cardOCR:只读取身份证返回 cardbitKycFn：读取身份证以后人脸核身才返回
+    async cardOCR(name = "cardOCR", uuid = "123456") {
       return new Promise((resolve, reject) => {
-        let resObj = {};
+        let value = {};
         if (this.deviceType == "pingban") {
           //平板
           if (!window.cordova) {
@@ -730,14 +732,18 @@ export default {
                 uuid: uuid, //序号
               })
             );
+            //接收到消息的回调方法
+            this.websocket.onmessage = (event) => {
+              resolve(this.wsAccept(event.data));
+            };
           }
         } else {
           this.cardOCRYitiji()
             .then((res) => {
-              resObj.grqch = res.name;
-              resObj.zjhm = res.id;
-              resObj.zjlb = "居民身份证";
-              resolve(resObj);
+              value.grqch = res.name;
+              value.zjhm = res.id;
+              value.zjlb = "居民身份证";
+              resolve(value);
             })
             .catch((err) => {
               reject(err);
@@ -746,7 +752,7 @@ export default {
       });
     },
     //二维码
-    async shareCode(name = "shareCode", uuid = "123") {
+    async shareCode(name = "shareCode", uuid = "123456") {
       if (!window.cordova) {
         this.websocket.send(
           JSON.stringify({
@@ -770,6 +776,10 @@ export default {
                 ywxh: ywxh, //业务序号
               })
             );
+            //接收到消息的回调方法
+            this.websocket.onmessage = (event) => {
+              resolve(this.wsAccept(event.data));
+            };
           }
         } else {
         }
