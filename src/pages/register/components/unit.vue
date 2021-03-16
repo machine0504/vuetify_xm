@@ -311,7 +311,6 @@ export default {
         }).catch(err=>{
           // alert(res)
           this.$message.error(res);
-          
         })
     },
     //人脸识别成功
