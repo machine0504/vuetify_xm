@@ -1,47 +1,107 @@
 <template>
-	<div class="external-devices">
-		<v-dialog v-model="peripheralDialog" persistent max-width="800">
-			<template v-slot:activator="{ on, attrs }">
-				<span v-bind="attrs" v-on="on" class="logo" title="外设"><v-icon style="font-size: 35px">mdi-devices</v-icon></span>
-			</template>
-			<v-card style="position: relative">
-				<div class="connect-loading" v-if="connectLoadingShow">
-					<v-card color="primary" dark width="30%">
-						<v-card-text>
-							<span style="display: flex;justify-content: center;align-items: center;">连接中...</span>
-							<v-progress-linear indeterminate color="white" class="mt-2"></v-progress-linear>
-						</v-card-text>
-					</v-card>
-				</div>
-				<v-card-actions class="pl-5">
-					<span style="color: #00c853" v-if="connectOk">已连接</span>
-					<span style="color: #888888" v-if="connectNo">未连接</span>
-					<span style="color: #d50000" v-if="connectError">已断开</span>
-					<v-spacer></v-spacer>
-					<v-btn title="最小化" small depressed text color="grey" @click="closeFn"><v-icon style="font-size: 30px">mdi-window-minimize</v-icon></v-btn>
-				</v-card-actions>
-				<v-card-text>
-					<v-radio-group v-model="deviceType" row>
-						<v-radio label="平板" value="pingban"></v-radio>
-						<v-radio label="一体机" value="yitiji"></v-radio>
-					</v-radio-group>
-					<div class="connect-div">
-						<div style="width: 100%; margin-right: 30px"><bit-input :disabled="connectOk" auto-grow label="联机编号" v-model="deviceNo"></bit-input></div>
-						<v-btn v-if="connectOk" class="connect-btn mb-1 ml-2 mt-1" large color="error" @click="stopFn">终止</v-btn>
-						<v-btn v-else class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="connectFn0">连接</v-btn>
-					</div>
-					<div class="content-div" v-if="connectOk">
-						<div class="res-div"></div>
-						<div class="btn-div">
-							<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="signature">签名</v-btn>
-							<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="cardOCR">身份证</v-btn>
-							<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="bitKycFn">实名认证</v-btn>
-						</div>
-					</div>
-				</v-card-text>
-			</v-card>
-		</v-dialog>
-	</div>
+  <div class="external-devices">
+    <v-dialog v-model="peripheralDialog" persistent max-width="800">
+      <template v-slot:activator="{ on, attrs }">
+        <span v-bind="attrs" v-on="on" class="logo" title="外设"
+          ><v-icon style="font-size: 35px">mdi-devices</v-icon></span
+        >
+      </template>
+      <v-card style="position: relative">
+        <div class="connect-loading" v-if="connectLoadingShow">
+          <v-card color="primary" dark width="30%">
+            <v-card-text>
+              <span
+                style="
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                "
+                >连接中...</span
+              >
+              <v-progress-linear
+                indeterminate
+                color="white"
+                class="mt-2"
+              ></v-progress-linear>
+            </v-card-text>
+          </v-card>
+        </div>
+        <v-card-actions class="pl-5">
+          <span style="color: #00c853" v-if="connectOk">已连接</span>
+          <span style="color: #888888" v-if="connectNo">未连接</span>
+          <span style="color: #d50000" v-if="connectError">已断开</span>
+          <v-spacer></v-spacer>
+          <v-btn
+            title="最小化"
+            small
+            depressed
+            text
+            color="grey"
+            @click="closeFn"
+            ><v-icon style="font-size: 30px">mdi-window-minimize</v-icon></v-btn
+          >
+        </v-card-actions>
+        <v-card-text>
+          <v-radio-group v-model="deviceType" row>
+            <v-radio label="平板" value="pingban"></v-radio>
+            <v-radio label="一体机" value="yitiji"></v-radio>
+          </v-radio-group>
+          <div class="connect-div">
+            <div style="width: 100%; margin-right: 30px">
+              <bit-input
+                :disabled="connectOk"
+                auto-grow
+                label="联机编号"
+                v-model="deviceNo"
+              ></bit-input>
+            </div>
+            <v-btn
+              v-if="connectOk"
+              class="connect-btn mb-1 ml-2 mt-1"
+              large
+              color="error"
+              @click="stopFn"
+              >终止</v-btn
+            >
+            <v-btn
+              v-else
+              class="connect-btn mb-1 ml-2 mt-1"
+              large
+              color="primary"
+              @click="connectFn0"
+              >连接</v-btn
+            >
+          </div>
+          <div class="content-div" v-if="connectOk">
+            <div class="res-div"></div>
+            <div class="btn-div">
+              <v-btn
+                class="connect-btn mb-1 ml-2 mt-1"
+                large
+                color="primary"
+                @click="signature"
+                >签名</v-btn
+              >
+              <v-btn
+                class="connect-btn mb-1 ml-2 mt-1"
+                large
+                color="primary"
+                @click="cardOCR"
+                >身份证</v-btn
+              >
+              <v-btn
+                class="connect-btn mb-1 ml-2 mt-1"
+                large
+                color="primary"
+                @click="bitKycFn"
+                >实名认证</v-btn
+              >
+            </div>
+          </div>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+  </div>
 </template>
 <script>
 import axios from 'axios';
@@ -76,7 +136,13 @@ export default {
 			cameraDeviceList: [],
 			cameraPreviewSizeList: [],
 			//签字版信息
-			signImg: ''
+			signImg: '',
+			//websocket心跳检测
+			lockReconnect: false,//是否真正建立连接
+            timeout: 28*1000,//30秒一次心跳
+			timeoutnum: null,//断开 重连倒计时
+			timeoutObj: null,//心跳心跳倒计时
+            serverTimeoutObj: null,//心跳倒计时
 		};
 	},
 	watch: {
@@ -427,6 +493,8 @@ export default {
 						that.connectError = false;
 						that.connectOk = false;
 						that.$message.error('连接错误,请重试!');
+						//重连
+						that.reconnect();
 					};
 					//连接成功建立的回调方法
 					that.websocket.onopen = function(event) {
@@ -442,10 +510,17 @@ export default {
 							})
 						);
 						that.$message.success('连接成功!');
+						//开启心跳
+                        that.start();
 					};
 					//接收到消息的回调方法
 					that.websocket.onmessage = function(event) {
+						//收到服务器信息，心跳重置
+                        that.reset();
 						that.wsAccept(event.data);
+						//根据event.data.name信息 执行具体操作 
+						//列如JSON.parse(event.data).name='signature' 返回签名信息
+						//返回格式{name:'signature',value:返回结果,uuid:uuid}
 					};
 					// 连接关闭的回调方法
 					that.websocket.onclose = function() {
@@ -453,8 +528,9 @@ export default {
 						that.connectError = true;
 						that.connectNo = false;
 						that.connectOk = false;
-						that.websocket.close();
 						that.$message.warning('连接已断开!');
+						//重连
+						that.reconnect();
 					};
 					//监听窗口关闭事件，当窗口关闭时，主动去关闭websocket连接，防止连接还没断开就关闭窗口，server端会抛异常。
 					window.onbeforeunload = function() {
@@ -471,6 +547,51 @@ export default {
 				this.$message.warning('请输入联机编号!');
 			}
 		},
+		//重新连接websocketserver
+		//重连函数
+        reconnect() {//重新连接
+            var that = this;
+			/*eslint-disable*/
+            if(that.lockReconnect) {
+                return;
+            };
+            that.lockReconnect = true;
+            //没连接上会一直重连，设置延迟避免请求过多
+            that.timeoutnum && clearTimeout(that.timeoutnum);
+            that.timeoutnum = setTimeout(function () {
+                //新连接
+                that.connectFn();
+                that.lockReconnect = false;
+            },5000);
+        },
+		reset(){//重置心跳
+            var that = this;
+            //清除时间
+            clearTimeout(that.timeoutObj);
+            clearTimeout(that.serverTimeoutObj);
+            //重启心跳
+            that.start();
+        },
+        start(){//开启心跳
+            var self = this;
+            self.timeoutObj && clearTimeout(self.timeoutObj);
+            self.serverTimeoutObj && clearTimeout(self.serverTimeoutObj);
+            self.timeoutObj = setTimeout(function(){
+                //这里发送一个心跳，后端收到后，返回一个心跳消息，
+                if (self.websocket.readyState == 1) {//如果连接正常
+                    self.websocket.send(JSON.stringify({
+						name:'heartCheck'
+					}));
+                }else{//否则重连
+                    self.reconnect();
+                }
+                self.serverTimeoutObj = setTimeout(function() {
+                    //超时关闭
+                    self.websocket.close();
+                }, self.timeout);
+
+            }, self.timeout)
+        },
 		//发送回消息
 		wsSend(data) {
 			if (this.websocket) {
@@ -494,7 +615,7 @@ export default {
 		///////////////
 		/////////////
 		//签名
-		async signature(gr) {
+		async signature(gr,name='signature',uuid='123456') {
 			console.log('签名个人信息:',gr)
 			return new Promise((resolve, reject) => {
 				if (this.deviceType == 'pingban') {
@@ -502,7 +623,8 @@ export default {
 					if (!window.cordova) {
 						this.websocket.send(
 							JSON.stringify({
-								name: 'signature'
+								name: name,//websocketServer执行事件依据
+							    uuid:uuid//序号
 							})
 						);
 					}
@@ -516,21 +638,17 @@ export default {
 			})
 		},
 		//人脸识别
-		async bitKycFn(gr) {
+		async bitKycFn(gr,name='bitKycFn',uuid='123456',hddy={sfsmrz: 1},grInfo) {
 			return new Promise((resolve, reject) => { 
 				if (this.deviceType == 'pingban') {
 					//平板
 					if (!window.cordova) {
 						this.websocket.send(
 							JSON.stringify({
-								name: 'bitKycFn',
-								hddy: {
-									sfsmrz: 1
-								},
-								grInfo: {
-									grqch: '缪代旭',
-									zjhm: '510311199505042334'
-								}
+								name: name,//websocketServer执行事件依据
+								uuid:uuid,//序号
+								hddy: hddy,//环境是否支持人脸识别
+								grInfo: grInfo,//需要验证人的个人信息grqch/zjhm
 							})
 						);
 					}
@@ -544,7 +662,7 @@ export default {
 			});
 		},
 		//读取身份证
-		async cardOCR() {
+		async cardOCR(name='cardOCR',uuid='123') {
 			return new Promise((resolve, reject) => {
 				let resObj = {};
 				if (this.deviceType == 'pingban') {
@@ -552,7 +670,8 @@ export default {
 					if (!window.cordova) {
 						this.websocket.send(
 							JSON.stringify({
-								name: 'cardOCR'
+								name: name,//websocketServer执行事件依据
+							    uuid:uuid//序号
 							})
 						);
 					}
@@ -569,11 +688,12 @@ export default {
 			});
 		},
 		//二维码
-		async shareCode() {
+		async shareCode(name='shareCode',uuid='123') {
 			if (!window.cordova) {
 				this.websocket.send(
 					JSON.stringify({
-						name: 'shareCode'
+						name: name,//websocketServer执行事件依据
+						uudi:uuid,//序号
 					})
 				);
 			}
@@ -613,52 +733,52 @@ export default {
 </script>
 <style lang="scss" scoped>
 .external-devices {
-	position: fixed;
-	left: 0;
-	bottom: 100px;
-	z-index: 4;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
+  position: fixed;
+  left: 0;
+  bottom: 100px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 .external-devices .logo {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	background-color: #ffa85b;
-	color: #fff;
-	width: 50px;
-	height: 50px;
-	border-radius: 2px;
-	overflow: hidden;
-	opacity: 0.65;
-	position: relative;
-	cursor: pointer;
-	margin-top: 1px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffa85b;
+  color: #fff;
+  width: 50px;
+  height: 50px;
+  border-radius: 2px;
+  overflow: hidden;
+  opacity: 0.65;
+  position: relative;
+  cursor: pointer;
+  margin-top: 1px;
 }
 .external-devices .logo:hover {
-	background-color: #ff9957;
+  background-color: #ff9957;
 }
 .external-devices .logo > i {
-	color: #fff;
-	font-size: 35px;
+  color: #fff;
+  font-size: 35px;
 }
 .connect-loading {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	position: absolute;
-	width: 100%;
-	height: 100%;
-	z-index: 1;
-	background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.2);
 }
 .connect-div {
-	display: flex;
-	flex-wrap: nowrap;
-	justify-content: center;
-	align-items: center;
-	width: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 </style>

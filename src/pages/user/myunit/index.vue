@@ -1,104 +1,118 @@
 <template>
   <!-- <v-touch  class="wrapper" style="touch-action: pan-y !important;" :swipeleft="swiperleft" :swiperight="swiperright"> -->
-   <v-container>
+  <v-container>
     <v-card elevation="12" style="margin-bottom: 16px" v-if="nousershow">
       <v-card-title>
         <span class="headline">单位信息管理</span>
       </v-card-title>
-      <div style="margin-left:16px;color:#f0ad4e;font-size:16px" v-if="grInfo.dqdwlb=='有房家庭'&&!wxno&&!dz">信息不全,不完整,请先完善</div>
+      <div
+        style="margin-left: 16px; color: #f0ad4e; font-size: 16px"
+        v-if="grInfo.dqdwlb == '有房家庭' && !wxno && !dz"
+      >
+        信息不全,不完整,请先完善
+      </div>
       <v-card-text>
         <v-container>
           <v-form ref="form" lazy-validation v-model="valid">
-          <v-row>
-            <v-col cols="12" sm="6" v-if="memberShow || adminshow">
-              <v-text-field
-                label="单位类别"
-                dense
-                prepend-icon="mdi-podium"
-                v-model="dwlb"
-                disabled
-              ></v-text-field>
-            </v-col>
-            <v-col cols="12" sm="6">
-              <v-text-field
-                label="单位名称"
-                disabled
-                dense
-                prepend-icon="mdi-domain"
-                v-model="dwqch"
-              ></v-text-field>
-            </v-col>
-            <v-col cols="12" sm="6">
-              <v-text-field v-if="grInfo.dwinfo"
-                :label="grInfo.dwinfo.zjlb"
-                disabled
-                dense
-                prepend-icon="mdi-badge-account-horizontal-outline"
-                v-model="zjhm"
-              ></v-text-field>
-            </v-col>
-            <v-col cols="12" sm="6" v-if="grInfo.dqdwlb=='有房家庭'">
-              <v-text-field v-if="grInfo.dwinfo"
-                label="联系电话"
-                disabled
-                dense
-                prepend-icon="mdi-tablet-android"
-                v-model="grInfo.lxdh"
-              ></v-text-field>
-            </v-col>
-            <v-col cols="12" sm="6" v-if="grInfo.dqdwlb=='有房家庭'">
-              <v-text-field v-if="grInfo.dwinfo"
-                label="微信号"
-                dense
-                prepend-icon="mdi-wechat"
-                v-model="wxno"
-                color="#9575cd"
-                :rules="Wxnorules"
-              ></v-text-field>
-            </v-col>
-            <v-col cols="12" sm="6"  v-if="grInfo.dqdwlb=='有房家庭'">
-              <v-textarea
-                dense
-                prepend-icon="mdi-google-maps"
-                label="联系地址"
-                color="#9575cd"
-                v-model="dz"
-                :rules="Lxdzrules"
-                auto-grow
-                rows="1"
-              ></v-textarea>
-            </v-col>
-            <v-col cols="12" sm="6" v-if="(memberShow || adminshow)&&sshy">
-              <v-text-field
-                label="所属行业"
-                dense
-                prepend-icon="mdi-book-open-outline"
-                v-model="sshy"
-                disabled
-              ></v-text-field>
-            </v-col>
-          </v-row>
+            <v-row>
+              <v-col cols="12" sm="6" v-if="memberShow || adminshow">
+                <v-text-field
+                  label="单位类别"
+                  dense
+                  prepend-icon="mdi-podium"
+                  v-model="dwlb"
+                  disabled
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12" sm="6">
+                <v-text-field
+                  label="单位名称"
+                  disabled
+                  dense
+                  prepend-icon="mdi-domain"
+                  v-model="dwqch"
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12" sm="6">
+                <v-text-field
+                  v-if="grInfo.dwinfo"
+                  :label="grInfo.dwinfo.zjlb"
+                  disabled
+                  dense
+                  prepend-icon="mdi-badge-account-horizontal-outline"
+                  v-model="zjhm"
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12" sm="6" v-if="grInfo.dqdwlb == '有房家庭'">
+                <v-text-field
+                  v-if="grInfo.dwinfo"
+                  label="联系电话"
+                  disabled
+                  dense
+                  prepend-icon="mdi-tablet-android"
+                  v-model="grInfo.lxdh"
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12" sm="6" v-if="grInfo.dqdwlb == '有房家庭'">
+                <v-text-field
+                  v-if="grInfo.dwinfo"
+                  label="微信号"
+                  dense
+                  prepend-icon="mdi-wechat"
+                  v-model="wxno"
+                  color="#9575cd"
+                  :rules="Wxnorules"
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12" sm="6" v-if="grInfo.dqdwlb == '有房家庭'">
+                <v-textarea
+                  dense
+                  prepend-icon="mdi-google-maps"
+                  label="联系地址"
+                  color="#9575cd"
+                  v-model="dz"
+                  :rules="Lxdzrules"
+                  auto-grow
+                  rows="1"
+                ></v-textarea>
+              </v-col>
+              <v-col cols="12" sm="6" v-if="(memberShow || adminshow) && sshy">
+                <v-text-field
+                  label="所属行业"
+                  dense
+                  prepend-icon="mdi-book-open-outline"
+                  v-model="sshy"
+                  disabled
+                ></v-text-field>
+              </v-col>
+            </v-row>
           </v-form>
         </v-container>
       </v-card-text>
-            <v-card-actions>
+      <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn
           color="green darken-1"
           dark
-           v-if="grInfo.dqdwlb=='有房家庭'"
+          v-if="grInfo.dqdwlb == '有房家庭'"
           @click="saveGrData"
           >保存</v-btn
         >
       </v-card-actions>
       <!-- <v-divider light inset></v-divider> -->
-      <div style="width:100%;height:1px;border-top: solid #ACC0D8 1px;"></div>
+      <div
+        style="width: 100%; height: 1px; border-top: solid #acc0d8 1px"
+      ></div>
       <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn
           color="blue darken-1"
           dark
-          @click="()=>{$router.push({path:'/unitregister'})}"
+          @click="
+            () => {
+              $router.push({ path: '/unitregister' });
+            }
+          "
           >新增单位</v-btn
         >
         <v-btn
@@ -179,7 +193,7 @@
           :length="pageTotal"
           @input="changePage"
           class="my-4"
-          v-if="pageTotal>1"
+          v-if="pageTotal > 1"
         ></v-pagination>
       </v-card-text>
       <v-card-actions
@@ -335,7 +349,7 @@
         </v-list-item-group>
       </v-list>
     </v-card>
-   </v-container>
+  </v-container>
   <!-- </v-touch> -->
 </template>
 <script>
@@ -349,14 +363,14 @@ export default {
       grInfo: JSON.parse(localStorage.getItem("_userinfo")),
       dwqch: "",
       zjhm: "",
-      lxdh:"",
-      wxno:"",
+      lxdh: "",
+      wxno: "",
       dwlb: "",
       sshy: "",
-      dz:"",
-      valid:true,
-      Wxnorules:[v => !!v || "微信号不能为空"],
-      Lxdzrules:[v => !!v || "联系地址不能为空"],
+      dz: "",
+      valid: true,
+      Wxnorules: [(v) => !!v || "微信号不能为空"],
+      Lxdzrules: [(v) => !!v || "联系地址不能为空"],
       dwxh: "",
       shm: "",
       dqdwlb: "",
@@ -394,16 +408,31 @@ export default {
     };
   },
   async created() {
-    await this.$http.get(`/v1/user/getGrByGrxh?grxh=${this.grInfo.grxh}`).then(res=>{
+    //单点登录获取信息
+    if (
+      this.$bit.storage.getItem("isToken") &&
+      this.$bit.storage.getItem("isLogin") &&
+      sessionStorage.getItem("thirdLogin")
+    ) {
+      await this.$api.getGrInfo().then(async (res) => {
+          res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+          //存到vuex
+          await this.$store.commit("userInfo/set", res);
+        })
+        .catch((err) => {});
+    }
+    await this.$http
+      .get(`/v1/user/getGrByGrxh?grxh=${this.grInfo.grxh}`)
+      .then((res) => {
         //单点登录 如果有这些信息则跳回主页
         if (res.wxno && res.dz && sessionStorage.getItem("thirdLogin")) {
-          sessionStorage.removeItem("thirdLogin")
+          sessionStorage.removeItem("thirdLogin");
           this.$router.replace("/index");
         } else {
           this.wxno = res.wxno;
           this.dz = res.dz;
         }
-    })
+      });
     await this.$http.get("/v1/user/getSsdwlbByGrxh").then((res) => {
       console.log(res);
       this.items = res;
@@ -478,7 +507,9 @@ export default {
           this.sshy = res.dwinfo.sshy;
           this.dwxh = res.dwinfo.dwxh;
           this.$http
-            .post("/organization/management/getAllPerson", { currPageNo: this.currPageNo })
+            .post("/organization/management/getAllPerson", {
+              currPageNo: this.currPageNo,
+            })
             .then((res) => {
               console.log(res);
               this.memberData = res.rows;
@@ -520,7 +551,7 @@ export default {
             {
               text: "前往注册",
               onPress: () => {
-                this.$router.push({path:"/unitregister"});
+                this.$router.push({ path: "/unitregister" });
               },
             },
             {
@@ -569,7 +600,7 @@ export default {
     //   console.log('right')
     // },
     //保存微信号、联系地址
-    async saveGrData(){
+    async saveGrData() {
       if (this.$refs.form.validate()) {
         await this.$http
           .post("/v1/user/changeUserInfo", {
@@ -596,7 +627,7 @@ export default {
           currPageNo: this.currPageNo,
         })
         .then((res) => {
-          this.dqidArr=[]
+          this.dqidArr = [];
           this.memberData = res.rows;
           let zjhm = this.grInfo.zjhm;
           this.memberData.forEach((v) => {
