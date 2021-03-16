@@ -286,9 +286,9 @@ export const changeWd = (obj) => http.post('/wd/changeWd',obj)
 export const getWdListByWdlbforYw = (wdlb,ywbh,jcqf,htbh)=> http_noLoadingAndErrorMsg.post('/wd/getWdListByWdlbforYw',{wdlb,ywbh,jcqf,htbh})
 
 //新的查询合同历史数据接口
-export const newQueryContractHistoryData = (wdbm) => http_noLoadingAndErrorMsg.post('/newQueryContractHistoryData', {mbbm:wdbm})
+export const newQueryContractHistoryData = (wdbm,ywbh) => http_noLoadingAndErrorMsg.post('/newQueryContractHistoryData', {mbbm:wdbm,ywbh:ywbh})
 
-export const newQueryContractHistoryData_noloadingAndErrorMsg = (wdbm) => http_noLoadingAndErrorMsg.post('/newQueryContractHistoryData', {mbbm:wdbm})
+export const newQueryContractHistoryData_noloadingAndErrorMsg = (wdbm,ywbh) => http_noLoadingAndErrorMsg.post('/newQueryContractHistoryData', {mbbm:wdbm,ywbh:ywbh})
 
 
 //新的保存合同历史数据接口

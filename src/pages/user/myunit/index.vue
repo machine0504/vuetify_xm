@@ -414,10 +414,7 @@ export default {
       this.$bit.storage.getItem("isLogin") &&
       sessionStorage.getItem("thirdLogin")
     ) {
-      await this.$loading.show();
-      await this.$api
-        .getGrInfo()
-        .then(async (res) => {
+      await this.$api.getGrInfo().then(async (res) => {
           res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
           //存到vuex
           await this.$store.commit("userInfo/set", res);
