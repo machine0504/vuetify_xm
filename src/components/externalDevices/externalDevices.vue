@@ -497,7 +497,7 @@ export default {
 		///////////////
 		/////////////
 		//签名
-		async signature(gr) {
+		async signature(gr,name='signature',uuid='123456') {
 			console.log('签名个人信息:',gr)
 			return new Promise((resolve, reject) => {
 				if (this.deviceType == 'pingban') {
@@ -505,7 +505,8 @@ export default {
 					if (!window.cordova) {
 						this.websocket.send(
 							JSON.stringify({
-								name: 'signature'
+								name: name,//websocketServer执行事件依据
+							    uuid:uuid//序号
 							})
 						);
 					}
@@ -519,21 +520,17 @@ export default {
 			})
 		},
 		//人脸识别
-		async bitKycFn(gr) {
+		async bitKycFn(gr,name='bitKycFn',uuid='123456',hddy={sfsmrz: 1},grInfo) {
 			return new Promise((resolve, reject) => { 
 				if (this.deviceType == 'pingban') {
 					//平板
 					if (!window.cordova) {
 						this.websocket.send(
 							JSON.stringify({
-								name: 'bitKycFn',
-								hddy: {
-									sfsmrz: 1
-								},
-								grInfo: {
-									grqch: '缪代旭',
-									zjhm: '510311199505042334'
-								}
+								name: name,//websocketServer执行事件依据
+								uuid:uuid,//序号
+								hddy: hddy,//环境是否支持人脸识别
+								grInfo: grInfo,//需要验证人的个人信息grqch/zjhm
 							})
 						);
 					}
