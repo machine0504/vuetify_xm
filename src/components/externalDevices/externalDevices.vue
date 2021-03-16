@@ -34,7 +34,6 @@
 						<div class="res-div"></div>
 						<div class="btn-div">
 							<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="signature">签名</v-btn>
-							<v-btn v-if="pageInfo == 'sign'" class="connect-btn mb-1 ml-2 mt-1" large color="#FFC795" @click="readSignImg">获取签字图片</v-btn>
 							<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="cardOCR">身份证</v-btn>
 							<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="bitKycFn">实名认证</v-btn>
 						</div>
@@ -98,13 +97,10 @@ export default {
 		goFaceComparePage() {
 			return new Promise((resolve, reject) => {
 				if (this.ip && this.machineCode) {
-					this.http
-						.get(this.getServerUrl('/device2/FaceCompare'))
-						.then(respData => {
+					this.http.get(this.getServerUrl('/device2/FaceCompare')).then(respData => {
 							this.pageInfo = 'faceCompare';
 							resolve();
-						})
-						.catch(err => {
+						}).catch(err => {
 							this.$message.error(err);
 							reject();
 						});
@@ -118,13 +114,10 @@ export default {
 		readCompareInfo() {
 			return new Promise((resolve, reject) => {
 				if (this.ip && this.machineCode) {
-					this.http
-						.get(this.getServerUrl('/faceCompare'))
-						.then(respData => {
+					this.http.get(this.getServerUrl('/faceCompare')).then(respData => {
 							this.pageInfo = 'faceCompare';
 							resolve(respData);
-						})
-						.catch(err => {
+						}).catch(err => {
 							this.$message.error(err);
 							reject(err);
 						});
@@ -137,13 +130,10 @@ export default {
 		//发送请求进入高拍仪页面
 		goCameraPage() {
 			if (this.ip && this.machineCode) {
-				this.http
-					.get(this.getServerUrl('/device2/UVCCamera'))
-					.then(data => {
+				this.http.get(this.getServerUrl('/device2/UVCCamera')).then(data => {
 						this.$message.info(data);
 						this.pageInfo = 'camera';
-					})
-					.catch(err => {
+					}).catch(err => {
 						this.$message.error(err);
 					});
 			} else {
@@ -153,13 +143,10 @@ export default {
 		//读取高拍仪第一张图片，回显
 		readCameraImg() {
 			if (this.ip && this.machineCode) {
-				this.http
-					.get(this.getServerUrl('/camera/getImg'))
-					.then(respData => {
+				this.http.get(this.getServerUrl('/camera/getImg')).then(respData => {
 						this.cameraImg = this.base64ToUrl(respData.img);
 						this.pageInfo = 'camera';
-					})
-					.catch(err => {
+					}).catch(err => {
 						this.$message.error(err);
 					});
 			} else {
@@ -169,13 +156,10 @@ export default {
 		//高拍仪旋转预览图像
 		rotateCameraImg() {
 			if (this.ip && this.machineCode) {
-				this.http
-					.get(this.getServerUrl('/rotateCamera'))
-					.then(respData => {
+				this.http.get(this.getServerUrl('/rotateCamera')).then(respData => {
 						this.$message.success('已旋转');
 						this.pageInfo = 'camera';
-					})
-					.catch(err => {
+					}).catch(err => {
 						this.$message.error(err);
 					});
 			} else {
@@ -185,14 +169,11 @@ export default {
 		//高拍仪 获取摄像头列表
 		getCameraDeviceList() {
 			if (this.ip && this.machineCode) {
-				this.http
-					.get(this.getServerUrl('/cameraList'))
-					.then(respData => {
+				this.http.get(this.getServerUrl('/cameraList')).then(respData => {
 						this.$message.success('列表获取成功');
 						this.cameraDeviceList = respData.list;
 						this.pageInfo = 'camera';
-					})
-					.catch(err => {
+					}).catch(err => {
 						this.$message.error(err);
 					});
 			} else {
@@ -204,13 +185,10 @@ export default {
 			if (this.ip && this.machineCode) {
 				//将deviceName中的 去除特殊字符
 				deviceName = deviceName.replace(/\//g, '');
-				this.http
-					.get(this.getServerUrl('/useCamera/' + deviceName))
-					.then(respData => {
+				this.http.get(this.getServerUrl('/useCamera/' + deviceName)).then(respData => {
 						this.$message.success('摄像头已切换');
 						this.pageInfo = 'camera';
-					})
-					.catch(err => {
+					}).catch(err => {
 						this.$message.error(err);
 					});
 			} else {
@@ -220,14 +198,11 @@ export default {
 		//高拍仪 获取摄像分辨率列表
 		getCameraPreviewSizeList() {
 			if (this.ip && this.machineCode) {
-				this.http
-					.get(this.getServerUrl('/cameraPreviewSizeList'))
-					.then(respData => {
+				this.http.get(this.getServerUrl('/cameraPreviewSizeList')).then(respData => {
 						this.$message.success('列表获取成功');
 						this.cameraPreviewSizeList = respData.list;
 						this.pageInfo = 'camera';
-					})
-					.catch(err => {
+					}).catch(err => {
 						this.$message.error(err);
 					});
 			} else {
@@ -237,13 +212,10 @@ export default {
 		//高拍仪 设置使用的摄像头分辨率
 		useOneCameraPreviewSize(previewSize) {
 			if (this.ip && this.machineCode) {
-				this.http
-					.get(this.getServerUrl('/useCameraPreviewSize/' + previewSize))
-					.then(respData => {
+				this.http.get(this.getServerUrl('/cameraPreviewSizeList')).then(respData => {
 						this.$message.success('摄像头分辨率已切换');
 						this.pageInfo = 'camera';
-					})
-					.catch(err => {
+					}).catch(err => {
 						this.$message.error(err);
 					});
 			} else {
@@ -254,13 +226,10 @@ export default {
 		goSignPage() {
 			return new Promise((resolve, reject) => {
 				if (this.ip && this.machineCode) {
-					this.http
-						.get(this.getServerUrl('/device2/sign'))
-						.then(respData => {
+					this.http.get(this.getServerUrl('/device2/sign')).then(respData => {
 							this.pageInfo = 'sign';
 							resolve();
-						})
-						.catch(err => {
+						}).catch(err => {
 							this.$message.error(err);
 							reject();
 						});
@@ -274,13 +243,10 @@ export default {
 		readSignImg() {
 			return new Promise((resolve, reject) => {
 				if (this.ip && this.machineCode) {
-					this.http
-						.get(this.getServerUrl('/signImg'))
-						.then(respData => {
+					this.http.get(this.getServerUrl('/signImg')).then(respData => {
 							this.pageInfo = 'sign';
 							resolve(respData);
-						})
-						.catch(err => {
+						}).catch(err => {
 							this.$message.error(err);
 							reject(err);
 						});
@@ -294,13 +260,10 @@ export default {
 		goIDCardPage() {
 			return new Promise((resolve, reject) => {
 				if (this.ip && this.machineCode) {
-					this.http
-						.get(this.getServerUrl('/device2/IDCard'))
-						.then(respData => {
+					this.http.get(this.getServerUrl('/device2/IDCard')).then(respData => {
 							this.pageInfo = 'IDCard';
 							resolve();
-						})
-						.catch(err => {
+						}).catch(err => {
 							this.$message.error(err);
 							reject();
 						});
@@ -314,13 +277,10 @@ export default {
 		readIDCardInfo() {
 			return new Promise((resolve, reject) => {
 				if (this.ip && this.machineCode) {
-					this.http
-						.get(this.getServerUrl('/IDCardInfo'))
-						.then(respData => {
+					this.http.get(this.getServerUrl('/IDCardInfo')).then(respData => {
 							this.pageInfo = 'IDCard';
 							resolve(respData);
-						})
-						.catch(err => {
+						}).catch(err => {
 							this.$message.error(err);
 							reject(err);
 						});
@@ -334,13 +294,10 @@ export default {
 		goIndexPage() {
 			return new Promise((resolve, reject) => {
 				if (this.ip && this.machineCode) {
-					this.http
-						.get(this.getServerUrl('/device2/index'))
-						.then(respData => {
+					this.http.get(this.getServerUrl('/device2/index')).then(respData => {
 							this.pageInfo = 'index';
 							resolve();
-						})
-						.catch(err => {
+						}).catch(err => {
 							this.$message.error(err);
 							reject();
 						});
@@ -357,16 +314,13 @@ export default {
 				this.connectNo = true;
 				this.connectError = false;
 				this.connectOk = false;
-				this.http
-					.get(this.getServerUrl('/deviceInfo'))
-					.then(respData => {
+				this.http.get(this.getServerUrl('/deviceInfo')).then(respData => {
 						this.connectLoadingShow = false;
 						this.connectNo = false;
 						this.connectError = false;
 						this.connectOk = true;
 						this.$message.info(respData);
-					})
-					.catch(err => {
+					}).catch(err => {
 						this.$message.error(err);
 						this.connectLoadingShow = false;
 						this.connectNo = false;
@@ -400,9 +354,17 @@ export default {
 		},
 
 		//签字组合
-		async signYitiji() {
-			await this.goIndexPage().then(async () => {
-				await this.goSignPage().then(async () => {});
+		async signYitiji(gr) {
+			return new Promise((resolve, reject) => {
+				this.goIndexPage().then(async () => {
+					this.goSignPage().then(async () => {
+						await this.readSignImg().then(async res => {
+								resolve(res);
+							}).catch(err => {
+								reject(err);
+							});
+					})
+				});
 			});
 		},
 		//读取身份证组合
@@ -410,11 +372,9 @@ export default {
 			return new Promise((resolve, reject) => {
 				this.goIndexPage().then(async () => {
 					await this.goIDCardPage().then(async () => {
-						await this.readIDCardInfo()
-							.then(async res => {
+						await this.readIDCardInfo().then(async res => {
 								resolve(res);
-							})
-							.catch(err => {
+							}).catch(err => {
 								reject(err);
 							});
 					});
@@ -422,11 +382,15 @@ export default {
 			});
 		},
 		//人脸识别组合
-		async bitKycYitiji() {
-			await this.goIndexPage().then(async () => {
-				await this.goFaceComparePage().then(async () => {
-					await this.readCompareInfo().then(async info => {
-						let info2 = info;
+		async bitKycYitiji(gr) {
+			return new Promise((resolve, reject) => {
+				this.goIndexPage().then(async () => {
+					await this.goFaceComparePage().then(async () => {
+						await this.readCompareInfo().then(async res => {
+								resolve(res);
+							}).catch(err => {
+								reject(err);
+							});
 					});
 				});
 			});
@@ -533,42 +497,59 @@ export default {
 		///////////////
 		/////////////
 		//签名
-		async signature(name='signature',uuid='123') {
-			if (this.deviceType == 'pingban') {
-				//平板
-				if (!window.cordova) {
-					this.websocket.send(
-						JSON.stringify({
-							name: name,//websocketServer执行事件依据
-							uuid:uuid//序号
-						})
-					);
+		async signature(gr) {
+			console.log('签名个人信息:',gr)
+			return new Promise((resolve, reject) => {
+				if (this.deviceType == 'pingban') {
+					//平板
+					if (!window.cordova) {
+						this.websocket.send(
+							JSON.stringify({
+								name: 'signature'
+							})
+						);
+					}
+				} else {
+					this.signYitiji().then(res => {
+							resolve(res);
+						}).catch(err => {
+							reject(err);
+						});
 				}
-			} else {
-				this.signYitiji();
-			}
+			})
 		},
 		//人脸识别
-		async bitKycFn(name='bitKycFn',uuid='123',hddy,grInfo) {
-			if (this.deviceType == 'pingban') {
-				//平板
-				if (!window.cordova) {
-					this.websocket.send(
-						JSON.stringify({
-							name: name,//websocketServer执行事件依据
-							uudi:uuid,//序号
-							hddy: hddy,//环境是否支持人脸识别
-							grInfo: grInfo,//需要进行人脸识别的个人信息
-						})
-					);
+		async bitKycFn(gr) {
+			return new Promise((resolve, reject) => { 
+				if (this.deviceType == 'pingban') {
+					//平板
+					if (!window.cordova) {
+						this.websocket.send(
+							JSON.stringify({
+								name: 'bitKycFn',
+								hddy: {
+									sfsmrz: 1
+								},
+								grInfo: {
+									grqch: '缪代旭',
+									zjhm: '510311199505042334'
+								}
+							})
+						);
+					}
+				} else {
+					this.bitKycYitiji(gr).then(res => {
+							resolve(res);
+						}).catch(err => {
+							reject(err);
+						});
 				}
-			} else {
-				this.bitKycYitiji();
-			}
+			});
 		},
 		//读取身份证
 		async cardOCR(name='cardOCR',uuid='123') {
 			return new Promise((resolve, reject) => {
+				let resObj = {};
 				if (this.deviceType == 'pingban') {
 					//平板
 					if (!window.cordova) {
@@ -580,11 +561,12 @@ export default {
 						);
 					}
 				} else {
-					this.cardOCRYitiji()
-						.then(res => {
-							resolve(res);
-						})
-						.catch(err => {
+					this.cardOCRYitiji().then(res => {
+							resObj.grqch = res.name;
+							resObj.zjhm = res.id;
+							resObj.zjlb = '居民身份证';
+							resolve(resObj);
+						}).catch(err => {
 							reject(err);
 						});
 				}

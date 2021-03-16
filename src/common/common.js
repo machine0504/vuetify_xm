@@ -565,8 +565,8 @@ const isBRFn = (gr) => {
 	}
 }
 //业务发起人是否是中介或工作人员
-const isMiddlemanOrStaffFqFn = (modulesData) => {
-	if (modulesData.xgr.yd_xgr && (modulesData.xgr.yd_xgr.dwlb == '经纪企业' || modulesData.xgr.yd_xgr.dwlb == '资规局')) {
+const isMiddlemanOrStaffFn = (modulesData) => {
+	if (modulesData.xgr.yd_xgr && (modulesData.xgr.yd_xgr.dwlb.indexOf('资规') != -1 || modulesData.xgr.yd_xgr.dwlb.indexOf('住建') != -1 || modulesData.xgr.yd_xgr.dwlb.indexOf('法院') != -1)) {
 		return true;
 	} else {
 		return false;
@@ -1712,7 +1712,7 @@ export default {
 	returnTodayFn,
 	isGRFn,
 	isBRFn,
-	isMiddlemanOrStaffFqFn,
+	isMiddlemanOrStaffFn,
 	isSCDYFn,
 	isJDFn,
 	isYDFn,
