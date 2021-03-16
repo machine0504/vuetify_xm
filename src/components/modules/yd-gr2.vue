@@ -17,8 +17,11 @@
 					<div class="modules-content" v-for="(gr, index) in data.yd_gr" :key="'index_yd_gr' + index">
 						<v-card outlined v-if="gr.qllb == ywdy.hddy.hdczqllb">
 							<div class="tool-btn-div" v-if="canEdit() && isStaff == '是'">
+								<template v-if="gr.grlb.indexOf('代理') != -1&&externalDevices">
+									<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
+								</template>
 								<template>
-									<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signatureFn(gr)">签名</v-btn>
+									<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
 								</template>
 								<template v-if="gr.grlb.indexOf('代理') != -1">
 									<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
@@ -85,10 +88,10 @@
 											></bit-radio>
 										</v-col>
 										<!-- 家庭成员 -->
-										<template v-if="(isMiddleman == '是' || ($bit.isMiddlemanOrStaffFqFn(data) && $bit.isBRFn(gr))) && $bit.isGRFn(gr.zjlb)">
+										<template v-if="(isMiddleman == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr))) && $bit.isGRFn(gr.zjlb)">
 											<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
 										</template>
-										<template v-if="(isStaff == '是' || ($bit.isMiddlemanOrStaffFqFn(data) && $bit.isBRFn(gr))) && $bit.isGRFn(gr.zjlb)">
+										<template v-if="(isStaff == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr))) && $bit.isGRFn(gr.zjlb)">
 											<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembersStaff>
 										</template>
 									</template>
@@ -108,6 +111,9 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="代理人全称" v-model="gr.grqch"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
@@ -211,11 +217,14 @@ export default {
 			isMiddleman: this.$bit.isMiddlemanFn(this.data, this.ywdy.hddy),
 			//新增
 			scanShow: false,
-			grInfo: null
+			grInfo: null,
+			externalDevices:null
 		};
 	},
 	async created() {
-		console.log(1254, this.data.yd_gr);
+		if(this.$root.$children[0].$refs.externalDevices){
+			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+		}
 		await this.getGrlbDicFn(this.ywdy.hddy);
 	},
 	watch: {},
@@ -340,6 +349,31 @@ export default {
 				this.scanShow = true;
 				this.bindQRCode();
 			}
+		},
+		//外设读卡
+		async cardOCR(gr){
+			await this.externalDevices.cardOCR().then(res=>{
+				gr.grqch = res.grqch;
+				gr.zjhm = res.zjhm;
+				gr.zjlb = res.zjlb;
+			})
+		},
+		//外设签名(先实名在签字)
+		async signature(gr){
+			this.bitKycFn(gr,async()=>{
+				await this.externalDevices.signature(gr).then(res=>{
+					console.log('签字信息:',res)
+				})
+			});
+		},
+		//外设实名
+		async bitKycFn(gr,callback){
+			await this.externalDevices.bitKycFn(gr).then(res=>{
+				console.log('实名结果:',res)
+				if(callback){
+					callback();
+				}
+			})
 		},
 		canEdit() {
 			if (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {

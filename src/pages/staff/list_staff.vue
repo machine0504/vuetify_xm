@@ -27,7 +27,7 @@
 					</template>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1">
 						<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-card-account-details-outline</v-icon>
-						读取身份证
+						读卡
 					</v-btn>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn2">
 						<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
@@ -216,7 +216,6 @@ export default {
 		this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
-			console.log(this.externalDevices)
 		}
 		await this.init();
 	},
@@ -588,7 +587,14 @@ export default {
 		//3.查询单位
 		//4.选择身份以人查房
 		async searchFn1() {
-				this.externalDevices.cardOCR();
+			await this.externalDevices.cardOCR().then(res=>{
+				this.searchData.grqch = '潘素娟';
+				this.searchData.zjhm = '320902197909114543';
+				// this.searchData.grqch = res.grqch;
+				// this.searchData.zjhm = res.zjhm;
+				this.searchData.zjhm = res.zjhm;
+				this.searchFn(this.searchData);
+			})	
 		},
 		//搜索2
 		async searchFn2() {

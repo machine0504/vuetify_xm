@@ -89,10 +89,11 @@ export default {
                 { uuid: that.uuid },
                 JSON.stringify({
                   name: "cardOCR",
-                  grInfo: {
+                  value: {
                     grqch: res.name.result,
                     zjhm: res.idcard_number.result,
                   },
+                  uuid: that.$route.query.uuid1,
                 })
               );
               that.$confirm(`${res.name.result}/${res.idcard_number.result}`, [
@@ -173,10 +174,11 @@ export default {
                     { uuid: that.uuid },
                     JSON.stringify({
                       name: "cardOCR",
-                      grInfo: {
+                      value: {
                         grqch: res.name.result,
                         zjhm: res.idcard_number.result,
                       },
+                      uuid: that.$route.query.uuid1,
                     })
                   );
                   that.$confirm(
@@ -223,10 +225,11 @@ export default {
             { uuid: this.uuid },
             JSON.stringify({
               name: "cardOCR",
-              grInfo: {
+              value: {
                 grqch: res.name.result,
                 zjhm: res.idcard_number.result,
               },
+              uuid: this.$route.query.uuid1,
             })
           );
           this.$confirm(`${res.name.result}/${res.idcard_number.result}`, [
