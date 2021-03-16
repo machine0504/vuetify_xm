@@ -507,7 +507,7 @@ export default {
 						);
 					}
 				} else {
-					this.signYitiji().then(res => {
+					this.signYitiji(gr).then(res => {
 							resolve(res);
 						}).catch(err => {
 							reject(err);
