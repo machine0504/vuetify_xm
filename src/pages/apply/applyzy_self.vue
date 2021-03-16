@@ -731,7 +731,7 @@ export default {
 					hdjdydm: this.hdjdydm,
 					hxh: this.hxh
 				},
-				...{dqdwlb:this.grinfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}
+				...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}
 			};
 			await this.$api
 				.getHouseDetail(data)
@@ -863,7 +863,7 @@ export default {
 					hdjdydm: this.hdjdydm,
 					hxh: this.hxh
 				},
-				...{dqdwlb:this.grinfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}
+				...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}
 			};
 			await this.$http
 				.post('/businessgrfc/kfqyxfDetail', data, { bitload: false })
