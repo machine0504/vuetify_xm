@@ -534,6 +534,9 @@ export default {
 					console.log('签字信息:',res)
 				})
 			});
+			// await this.externalDevices.signature(gr).then(res=>{
+			// 	console.log('签字信息:',res)
+			// })
 		},
 		//外设实名
 		async bitKycFn(gr,callback){

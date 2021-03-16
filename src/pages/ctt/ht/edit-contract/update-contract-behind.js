@@ -98,7 +98,7 @@ function sortedByDate(a, b) {
 let initHtContentInputText = async (htnrHtml, ywInfo, wdbm, ywbh, onlyYwInfo = false) => {
     let history = {}
     if (!onlyYwInfo) {
-        history = await newQueryContractHistoryData_noloadingAndErrorMsg(wdbm)
+        history = await newQueryContractHistoryData_noloadingAndErrorMsg(wdbm,ywbh)
         history.privateData = history.privateData || {}
         history.publicData = history.publicData || {}
     }

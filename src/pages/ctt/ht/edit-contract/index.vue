@@ -1346,6 +1346,7 @@ export default {
 
             let saveHistoryRes = await newSaveContractHistoryData({
                 mbbm: this.htlx,
+                ywbh:this.ywbh,
                 privateData: newGrData,
                 publicData: newDwData
             })
@@ -1402,7 +1403,7 @@ export default {
                 ywbh: this.ywbh,
                 htlx: this.htlx,
             })
-            let history = await newQueryContractHistoryData(this.htlx)
+            let history = await newQueryContractHistoryData(this.htlx,this.ywbh)
             history.privateData = history.privateData || {}
             history.publicData = history.publicData || {}
 
