@@ -34,7 +34,6 @@
 						<div class="res-div"></div>
 						<div class="btn-div">
 							<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="signature">签名</v-btn>
-							<v-btn v-if="pageInfo == 'sign'" class="connect-btn mb-1 ml-2 mt-1" large color="#FFC795" @click="readSignImg">获取签字图片</v-btn>
 							<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="cardOCR">身份证</v-btn>
 							<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="bitKycFn">实名认证</v-btn>
 						</div>
@@ -358,11 +357,13 @@ export default {
 		async signYitiji(gr) {
 			return new Promise((resolve, reject) => {
 				this.goIndexPage().then(async () => {
-					await this.goSignPage().then(async res => {
-							resolve(res);
-						}).catch(err => {
-							reject(err);
-						});
+					this.goSignPage().then(async () => {
+						await this.readSignImg().then(async res => {
+								resolve(res);
+							}).catch(err => {
+								reject(err);
+							});
+					})
 				});
 			});
 		},
