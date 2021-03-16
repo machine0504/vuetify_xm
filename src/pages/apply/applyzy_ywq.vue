@@ -676,7 +676,8 @@ export default {
 					ywxh: this.ywxh,
 					hdjdydm: this.hdjdydm,
 					hxh: this.hxh
-				}
+				},
+				...{dqdwlb:this.grinfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}
 			};
 			await this.$http.post('/businesswqba/getwqba', data, { bitload: false }).then(async res => {
 					this.modulesData = await this.$bit.modulesDataFn(res);
@@ -768,7 +769,8 @@ export default {
 				...{
 					hdjdydm: this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm,
 					hxh: this.hxh
-				}
+				},
+				...{dqdwlb:this.grinfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}
 			};
 			await this.$api.getHouseDetail(data).then(async res => {
 					let newModulesData = await this.$bit.modulesDataFn(res);
