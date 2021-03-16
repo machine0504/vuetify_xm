@@ -360,7 +360,7 @@ export default {
   data: () => {
     return {
       //登录人个人序号
-      grInfo: JSON.parse(localStorage.getItem("_userinfo")),
+      grInfo: {},
       dwqch: "",
       zjhm: "",
       lxdh: "",
@@ -414,7 +414,6 @@ export default {
       this.$bit.storage.getItem("isLogin") &&
       sessionStorage.getItem("thirdLogin")
     ) {
-      await this.$loading.show();
       await this.$api
         .getGrInfo()
         .then(async (res) => {
@@ -424,6 +423,7 @@ export default {
         })
         .catch((err) => {});
     }
+    this.grInfo=JSON.parse(localStorage.getItem('_userinfo'))
     await this.$http
       .get(`/v1/user/getGrByGrxh?grxh=${this.grInfo.grxh}`)
       .then((res) => {
