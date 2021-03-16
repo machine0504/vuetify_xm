@@ -592,8 +592,23 @@ export default {
 				this.searchData.zjhm = '320902197909114543';
 				// this.searchData.grqch = res.grqch;
 				// this.searchData.zjhm = res.zjhm;
-				this.searchData.zjhm = res.zjhm;
-				this.searchFn(this.searchData);
+				//console.log(this.externalDevices.deviceType)
+				if(this.externalDevices.deviceType=='pingban'){
+					this.externalDevices.wsAccept().then(res1=>{
+						//返回格式
+						// {
+						// 	name:'cardOCR',
+						// 	value:{
+						// 		grqch:'xxx',
+						// 		zjhm:'xxxx'
+						// 	},
+						// 	uuid:'xxxx'
+						// }
+					})
+				}else{
+					this.searchData.zjhm = res.zjhm;
+				    this.searchFn(this.searchData);
+				}
 			})	
 		},
 		//搜索2

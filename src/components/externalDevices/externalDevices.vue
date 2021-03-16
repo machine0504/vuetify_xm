@@ -660,6 +660,22 @@ export default {
     //接收消息
     wsAccept(data) {
       console.log("接受到的消息：", data);
+      switch (JSON.parse(event.data).name) {
+        case "signature":
+          return new Promise((resolve, reject) => {
+            resolve(JSON.parse(data));
+          });
+        case "bitKycFn":
+          return new Promise((resolve, reject) => {
+            resolve(JSON.parse(data));
+          });
+        case "cardOCR":
+          return new Promise((resolve, reject) => {
+            resolve(JSON.parse(data));
+          });
+        default:
+          break;
+      }
     },
     //打开
     openFn() {
