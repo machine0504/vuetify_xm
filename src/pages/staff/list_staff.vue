@@ -524,7 +524,7 @@ export default {
 		},
 		//存量房获取数据
 		async getListDataCLFFn(searchObj, callback) {
-			await this.$http.post('/v2/business/bdc/house/list', { ...searchObj, ywxh: this.ywxh, houseType: '存量房' }, { bitload: false }).then(async res => {
+			await this.$http.post('/v2/business/bdc/house/list', { ...searchObj, ywxh: this.ywxh, houseType: '存量房' ,...{dqdwlb:this.grinfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}, { bitload: false }).then(async res => {
 				this.listData = res.filter(val => {
 					val.uuid = this.$bit.uuid();
 					return val;
@@ -538,7 +538,7 @@ export default {
 		},
 		//期房获取数据
 		async getListDataQFFn(searchObj, callback) {
-			await this.$http.post('/businesslpb/getLpbZh1', { ...searchObj, ywxh: this.ywxh, ...this.pageData }, { bitload: false }).then(async res => {
+			await this.$http.post('/businesslpb/getLpbZh1', { ...searchObj, ywxh: this.ywxh, ...this.pageData ,...{dqdwlb:this.grinfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}, { bitload: false }).then(async res => {
 				this.listData = res.zh1.filter(val => {
 					val.uuid = this.$bit.uuid();
 					return val;
@@ -552,7 +552,7 @@ export default {
 		},
 		//现房获取数据
 		async getListDataXFFn(searchObj, callback) {
-			await this.$http.post('/spxf/business/house/list', { ...searchObj, ywxh: this.ywxh, ...this.pageData }, { bitload: false }).then(async res => {
+			await this.$http.post('/spxf/business/house/list', { ...searchObj, ywxh: this.ywxh, ...this.pageData ,...{dqdwlb:this.grinfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}, { bitload: false }).then(async res => {
 				this.listData = res.filter(val => {
 					val.uuid = this.$bit.uuid();
 					return val;

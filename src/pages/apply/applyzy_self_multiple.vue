@@ -669,7 +669,8 @@ export default {
 				let data = {
 					...val,
 					...this.paramData,
-					ywxh: this.ywxh
+					ywxh: this.ywxh,
+					...{dqdwlb:this.grinfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}
 				};
 				console.log(1);
 				await this.$api.getHouseDetail(data).then(async res => {
