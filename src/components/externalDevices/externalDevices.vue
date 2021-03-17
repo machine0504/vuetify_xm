@@ -737,6 +737,7 @@ export default {
 			}else{
 				this.goIndexPage();
 				this.closeFn();
+				this.resDataResetFn();
 			}
 		},
     ///////////////
@@ -749,27 +750,38 @@ export default {
         if (this.deviceType == "pingban") {
           //平板
           if (!window.cordova) {
+						this.resDataResetFn();
 						this.resData.dqca = '签名';
+						this.resData.grInfo = gr;
             this.websocket.send(
               JSON.stringify({
                 name: name, //websocketServer执行事件依据
                 uuid: uuid, //序号
-				grInfo:grInfo,//身份信息
+								grInfo:gr,//身份信息
               })
             );
+						this.openFn(); 
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
-              resolve(this.wsAccept(event.data));
+							this.resData.confirmBtn = ()=>{
+								this.closeFn();
+								this.resDataResetFn();
+								resolve(this.wsAccept(event.data));
+							}
+							this.resData.isRes = true;
+							this.openFn();  
             };
           }
         } else {
-					this.resData.dqca = '签名';
+					this.resDataResetFn();
+					 this.resData.dqca = '签名';
 					 this.resData.grInfo = gr;
+					 this.openFn();
            this.signYitiji(gr).then(async (res) => {
-						 console.log('组件签名获取的数据:',res,this.resData)
 							this.resData.resSignImg = res.img;
 							this.resData.confirmBtn = ()=>{
 								this.closeFn();
+								this.resDataResetFn();
 								resolve(res);
 							}
 							this.resData.isRes = true;
