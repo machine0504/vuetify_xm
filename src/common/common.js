@@ -499,6 +499,14 @@ const returnModulesConfigFn = async (ywdy, ywxh, ywxl) => {
 	})
 }
 
+//去除无效的数据 删除将登人 权利的无效（grqch zjhm)
+const delInvalidDataFn = async (data)=>{
+	let returnModulesData = Object.assign({}, data);
+	
+	
+	return returnModulesData;
+}
+
 //根据hddy返回grlb 转移
 const retrunGRLBFn = (hddy) => {
 	let obj = {
@@ -1232,6 +1240,10 @@ const bitKycFn = async (hddy, grData) => {
 						Vue.prototype.$message.error(res1.msg);
 						reject(res1);
 					}
+				}).catch(err=>{
+					Vue.prototype.$loading.hide();
+					Vue.prototype.$message.error(err);
+					reject(err);
 				});
 			} else {
 				Vue.prototype.$loading.hide();
