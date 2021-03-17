@@ -98,7 +98,7 @@ export default {
                 { uuid: conn.uuid },
                 JSON.stringify({
                   name: "signature",
-                  value: res,
+                  value: res.split(',')[1],
                   uuid: uuid,
                 })
               );
