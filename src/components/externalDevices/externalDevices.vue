@@ -85,67 +85,37 @@
             </div>
           </template>
           <template>
-            <div class="content-div" v-if="connectOk">
-              <div class="info-div">
-                <div class="l">
-                  <span style="font-weight: 600">当前功能：</span
-                  ><span>{{ resData.dqca }}</span>
-                </div>
-                <div class="c" style="display: flex" v-if="resData.grInfo">
-                  <span style="font-weight: 600">姓名：</span
-                  ><span>{{ resData.grInfo.grqch }}</span>
-                  <span style="width: 20px"></span>
-                  <span style="font-weight: 600">证件号码：</span
-                  ><span>{{ resData.grInfo.zjhm }}</span>
-                </div>
-                <div class="r"></div>
-              </div>
-              <!-- 无操作 -->
-              <!-- <template>
+						<div class="content-div" v-if="connectOk">
+							<div class="info-div">
+								<div class="l"><span style="font-weight: 600;">当前功能：</span><span>{{resData.dqca}}{{resData.isRes}}</span></div>
+								<div class="c" style="display: flex;" v-if="resData.grInfo">
+									<span style="font-weight: 600;">姓名：</span><span>{{resData.grInfo.grqch}}</span>
+									<span style="width: 20px;"></span>
+									<span style="font-weight: 600;">证件号码：</span><span>{{resData.grInfo.zjhm}}</span>
+								</div>
+								<div class="r"> </div>
+							</div>
+							<!-- 无操作 -->
+							<!-- <template>
 								<div class="res-div"></div>
 								<div class="btn-div"></div>
 							</template> -->
-              <!-- 签名 -->
-              <template>
-                <div class="res-div">
-                  <img
-                    style="width: 524px; height: 394px"
-                    class="xform"
-                    src="http://127.0.0.1:38088/video=stream&camidx=0"
-                  />
-                  <!-- <v-progress-circular v-if="!signatureImg" :size="72" :width="5" color="grey" indeterminate></v-progress-circular>
-									<img v-else :src="'data:image/png;base64,'+signatureImg"> -->
-                </div>
-                <div class="btn-div">
-                  <template v-if="signatureImg">
-                    <v-btn
-                      class="connect-btn mb-1 ml-2 mt-1"
-                      large
-                      color="error"
-                      @click="resData.cancelBtn"
-                      >取消操作</v-btn
-                    >
-                    <div>
-                      <v-btn
-                        class="connect-btn mb-1 ml-2 mt-1"
-                        large
-                        color="warning"
-                        @click="resData.againBtn"
-                        >重签</v-btn
-                      >
-                      <v-btn
-                        class="connect-btn mb-1 ml-2 mt-1"
-                        large
-                        color="primary"
-                        @click="resData.confirmBtn"
-                        >确认</v-btn
-                      >
-                    </div>
-                  </template>
-                </div>
-              </template>
-            </div>
-          </template>
+							<!-- 签名 -->
+							<template>
+								<div class="res-div">
+									<!-- <img style="width: 524px;height: 394px;" class="xform" src="http://127.0.0.1:38088/video=stream&camidx=0"/> -->
+									<v-progress-circular v-if="!resData.isRes" :size="72" :width="5" color="grey" indeterminate></v-progress-circular>
+									<img v-else :src="'data:image/jpeg;base64,'+resData.resSignImg">
+								</div>
+								<div class="btn-div">
+									<template  v-if="resData.isRes">
+										<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="warning" @click="resData.cancelBtn">取消</v-btn>
+										<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="resData.confirmBtn">确认</v-btn >	
+									</template>
+								</div>
+							</template>
+						</div>
+					</template>
         </v-card-text>
       </v-card>
     </v-dialog>
@@ -160,8 +130,20 @@ export default {
   data() {
     return {
       deviceType: "pingban",
-
-      resData: {},
+			
+			resData:{
+				dqca:'无',
+				grInfo:{
+					grqch:'',
+					zjhm:''
+				},
+				isRes:false,
+				resSignImg:'',
+				resIDCardImg:'',
+				resKYCImg:'',
+				cancelBtn:()=>{this.cancelFn()},
+				confirmBtn:()=>{}
+			},
       peripheralDialog: false,
       connectLoadingShow: false,
       connectState: "",
@@ -211,21 +193,21 @@ export default {
   mounted() {},
   destroyed() {},
   methods: {
-    resDataResetFn() {
-      this.resData = {
-        dqca: "无",
-        grInfo: {
-          grqch: "",
-          zjhm: "",
-        },
-        isRes: false,
-        cancelBtn: () => {
-          this.cacelFn();
-        },
-        againBtn: () => {},
-        confirmBtn: () => {},
-      };
-    },
+		resDataResetFn(){
+			this.resData = {
+				dqca:'无',
+				grInfo:{
+					grqch:'',
+					zjhm:''
+				},
+				isRes:false,
+				resSignImg:'',
+				resIDCardImg:'',
+				resKYCImg:'',
+				cancelBtn:()=>{this.cancelFn()},
+				confirmBtn:()=>{}
+			}
+		},
     //一体机↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
     //发送请求进入人脸对比页面
     goFaceComparePage() {
@@ -535,21 +517,22 @@ export default {
     //签字组合
     async signYitiji(gr) {
       return new Promise((resolve, reject) => {
-		this.goSignPage().then(async () => {
-			await this.readSignImg()
-				.then(async (res) => {
-				resolve(res);
-				})
-				.catch((err) => {
-				reject(err);
-				});
-		});
+        this.goIndexPage().then(async () => {
+          await this.goSignPage().then(async () => {
+            await this.readSignImg().then(async (res) => {
+                resolve(res);
+              }).catch((err) => {
+                reject(err);
+              })
+          });
+        });
       });
     },
     //读取身份证组合
+	/*eslint-disable*/
     async cardOCRYitiji() {
       return new Promise((resolve, reject) => {
-		await this.goIDCardPage().then(async () => {
+		 this.goIDCardPage().then(async () => {
 			await this.readIDCardInfo()
 				.then(async (res) => {
 				resolve(res);
@@ -563,7 +546,7 @@ export default {
     //人脸识别组合
     async bitKycYitiji(gr) {
       return new Promise((resolve, reject) => {
-		await this.goFaceComparePage().then(async () => {
+		 this.goFaceComparePage().then(async () => {
 			await this.readCompareInfo()
 				.then(async (res) => {
 				resolve(res);
@@ -747,13 +730,16 @@ export default {
     closeFn() {
       this.peripheralDialog = false;
     },
-    //取消 操作
-    async cacelFn() {
-      if (this.pageInfo == "平板") {
-      } else {
-        this.goIndexPage();
-      }
-    },
+		//取消 操作
+		async cancelFn(){
+			if(this.pageInfo=='平板'){
+				
+			}else{
+				this.goIndexPage();
+				this.closeFn();
+				this.resDataResetFn();
+			}
+		},
     ///////////////
     //////////////
     //签名
@@ -764,58 +750,51 @@ export default {
         if (this.deviceType == "pingban") {
           //平板
           if (!window.cordova) {
+						this.resDataResetFn();
+						this.resData.dqca = '签名';
+						this.resData.grInfo = gr;
             this.websocket.send(
               JSON.stringify({
                 name: name, //websocketServer执行事件依据
                 uuid: uuid, //序号
-				grInfo:grInfo,//身份信息
+								grInfo:gr,//身份信息
               })
             );
+						this.openFn(); 
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
-              resolve(this.wsAccept(event.data));
+							this.resData.confirmBtn = ()=>{
+								this.closeFn();
+								this.resDataResetFn();
+								resolve(this.wsAccept(event.data));
+							}
+							this.resData.isRes = true;
+							this.openFn();  
             };
           }
         } else {
-          this.http
-            .post("http://127.0.0.1:38088/video=grabimage", {
-              camidx: "0",
-              make_uuid: "1",
-              image_storage_info: {
-                xdpi: "200",
-                ydpi: "200",
-                jpg_quality: "60",
-              },
-              image_process_info: {
-                cut_type: "1",
-                multi_object: "1",
-                rotate: "0",
-              },
-            })
-            .then((res) => {
-              console.log(111111, res);
+					this.resDataResetFn();
+					 this.resData.dqca = '签名';
+					 this.resData.grInfo = gr;
+					 this.openFn();
+           this.signYitiji(gr).then(async (res) => {
+							this.resData.resSignImg = res.img;
+							this.resData.confirmBtn = ()=>{
+								this.closeFn();
+								this.resDataResetFn();
+								resolve(res);
+							}
+							this.resData.isRes = true;
+							this.openFn();
+							
+						 }).catch((err) => {
+							 reject(err);
             });
-
-          // this.resData.dqca = '签名';
-          // //this.resData.grInfo = gr;
-          //      this.signYitiji(gr)
-          //        .then((res) => {
-          // 		this.signatureImg = res.img;
-          // 		this.resData.againBtn = ()=>{
-          // 			this.signature(gr)
-          // 		}
-          // 		this.resData.confirmBtn = ()=>{
-          // 			resolve(res)
-          // 		}
-          // 		this.openFn();
-          //        })
-          //        .catch((err) => {
-          //          reject(err);
-          //        });
         }
       });
     },
-    //人脸识别
+    
+		//人脸识别
     async bitKycFn(
       gr,
       name = "bitKycFn",
@@ -853,6 +832,7 @@ export default {
     },
     //读取身份证
     //cardOCR:只读取身份证返回 cardbitKycFn：读取身份证以后人脸核身才返回
+	//传入参数 name=bankcardOCR 读取银行卡信息
     async cardOCR(name = "cardOCR", uuid = "123456") {
       return new Promise((resolve, reject) => {
         let value = {};
@@ -884,7 +864,7 @@ export default {
         }
       });
     },
-    //二维码
+    //二维码shareCode（123）
     async shareCode(name = "shareCode", uuid = "123456") {
       if (!window.cordova) {
         this.websocket.send(
@@ -935,13 +915,10 @@ export default {
     );
     this.http.interceptors.response.use(
       async (response) => {
-        console.log(1, response);
         let res = response.data;
-        if (res.type == "success" || res.code == "0") {
-          console.log(2, res);
+        if (res.type == "success"||res.code=='0') {
           return Promise.resolve(res.data);
         } else {
-          console.log(res.msg);
           return Promise.reject(res.msg);
         }
       },
@@ -1027,11 +1004,11 @@ export default {
   margin-top: 16px;
   margin-bottom: 16px;
 }
-.btn-div {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 44px;
+.btn-div{
+	width: 100%;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	height: 44px;
 }
 </style>
