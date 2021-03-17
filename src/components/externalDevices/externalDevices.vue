@@ -535,49 +535,43 @@ export default {
     //签字组合
     async signYitiji(gr) {
       return new Promise((resolve, reject) => {
-        this.goIndexPage().then(async () => {
-          this.goSignPage().then(async () => {
-            await this.readSignImg()
-              .then(async (res) => {
-                resolve(res);
-              })
-              .catch((err) => {
-                reject(err);
-              });
-          });
-        });
+		this.goSignPage().then(async () => {
+			await this.readSignImg()
+				.then(async (res) => {
+				resolve(res);
+				})
+				.catch((err) => {
+				reject(err);
+				});
+		});
       });
     },
     //读取身份证组合
     async cardOCRYitiji() {
       return new Promise((resolve, reject) => {
-        this.goIndexPage().then(async () => {
-          await this.goIDCardPage().then(async () => {
-            await this.readIDCardInfo()
-              .then(async (res) => {
-                resolve(res);
-              })
-              .catch((err) => {
-                reject(err);
-              });
-          });
-        });
+		await this.goIDCardPage().then(async () => {
+			await this.readIDCardInfo()
+				.then(async (res) => {
+				resolve(res);
+				})
+				.catch((err) => {
+				reject(err);
+				});
+		});
       });
     },
     //人脸识别组合
     async bitKycYitiji(gr) {
       return new Promise((resolve, reject) => {
-        this.goIndexPage().then(async () => {
-          await this.goFaceComparePage().then(async () => {
-            await this.readCompareInfo()
-              .then(async (res) => {
-                resolve(res);
-              })
-              .catch((err) => {
-                reject(err);
-              });
-          });
-        });
+		await this.goFaceComparePage().then(async () => {
+			await this.readCompareInfo()
+				.then(async (res) => {
+				resolve(res);
+				})
+				.catch((err) => {
+				reject(err);
+				});
+		});
       });
     },
     //一体机↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
