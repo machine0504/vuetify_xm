@@ -454,10 +454,10 @@ export default {
         if(fwqyxxData.ywxl.indexOf("已备案")!=-1){
             htzt = "ba";
         }
-        if(fwqyxxData.ywxl.indexOf("已网签")!=-1){
+        if(fwqyxxData.ywxl.indexOf("已认购议定")!=-1){
             htzt = "yd";
         }
-        if(fwqyxxData.ywxl.indexOf("已认购")!=-1){
+        if(fwqyxxData.ywxl.indexOf("已认购草签")!=-1){
             htzt = "cq";
         }
 
