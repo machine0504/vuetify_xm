@@ -468,9 +468,6 @@ export default {
               .catch((err) => {
                 reject(err);
               })
-							.finally(()=>{
-								this.goIndexPage();
-							})
           });
         });
       });
