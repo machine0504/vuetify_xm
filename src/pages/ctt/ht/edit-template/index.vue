@@ -1333,6 +1333,9 @@ export default {
                 }
 
                 let wdObj = {...this.wdObj, keyvalue: keyValueList}
+                if(this.caninput){//开发企业录入内容
+                    wdObj.type='justvalue'
+                }
                 let resp
 				if(this.$route.query.type === 'bg'){
 					resp = await changeWd(wdObj)
