@@ -42,7 +42,7 @@
 						<div class="content-div" v-if="connectOk">
 							<div class="info-div">
 								<div class="l"><span style="font-weight: 600;">当前功能：</span><span>{{resData.dqca}}</span></div>
-								<div class="c" style="display: flex;">
+								<div class="c" style="display: flex;" v-if="resData.grInfo">
 									<span style="font-weight: 600;">姓名：</span><span>{{resData.grInfo.grqch}}</span>
 									<span style="width: 20px;"></span>
 									<span style="font-weight: 600;">证件号码：</span><span>{{resData.grInfo.zjhm}}</span>
@@ -57,8 +57,9 @@
 							<!-- 签名 -->
 							<template>
 								<div class="res-div">
-									<v-progress-circular v-if="!signatureImg" :size="72" :width="5" color="grey" indeterminate></v-progress-circular>
-									<img v-else :src="'data:image/png;base64,'+signatureImg">
+									<img style="width: 524px;height: 394px;" class="xform" src="http://127.0.0.1:38088/video=stream&camidx=0"/>
+									<!-- <v-progress-circular v-if="!signatureImg" :size="72" :width="5" color="grey" indeterminate></v-progress-circular>
+									<img v-else :src="'data:image/png;base64,'+signatureImg"> -->
 								</div>
 								<div class="btn-div">
 									<template v-if="signatureImg">
@@ -706,22 +707,27 @@ export default {
             };
           }
         } else {
-					this.resData.dqca = '签名';
-					//this.resData.grInfo = gr;
-          this.signYitiji(gr)
-            .then((res) => {
-							this.signatureImg = res.img;
-							this.resData.againBtn = ()=>{
-								this.signature(gr)
-							}
-							this.resData.confirmBtn = ()=>{
-								resolve(res)
-							}
-							this.openFn();
-            })
-            .catch((err) => {
-              reject(err);
-            });
+					
+					this.http.post('http://127.0.0.1:38088/video=grabimage',{"camidx":"0","make_uuid":"1","image_storage_info":{ "xdpi":"200", "ydpi":"200", "jpg_quality":"60" },"image_process_info":{"cut_type":"1", "multi_object":"1", "rotate":"0"}}).then(res=>{
+						console.log(111111,res)
+					})
+					
+					// this.resData.dqca = '签名';
+					// //this.resData.grInfo = gr;
+     //      this.signYitiji(gr)
+     //        .then((res) => {
+					// 		this.signatureImg = res.img;
+					// 		this.resData.againBtn = ()=>{
+					// 			this.signature(gr)
+					// 		}
+					// 		this.resData.confirmBtn = ()=>{
+					// 			resolve(res)
+					// 		}
+					// 		this.openFn();
+     //        })
+     //        .catch((err) => {
+     //          reject(err);
+     //        });
         }
       });
     },
@@ -833,7 +839,7 @@ export default {
     this.http = axios.create();
     this.http.interceptors.request.use(
       (config) => {
-        config.headers["Content-Type"] = "text/plain";
+        config.headers["Content-Type"] = "text/plain;application/json";
         if (config.method === "post") {
           config.data = JSON.stringify(config.data);
         }
@@ -845,10 +851,10 @@ export default {
     );
     this.http.interceptors.response.use(
       async (response) => {
-        console.log(response);
+        console.log(1,response);
         let res = response.data;
-        if (res.type == "success") {
-          console.log(res);
+        if (res.type == "success"||res.code=='0') {
+          console.log(2,res);
           return Promise.resolve(res.data);
         } else {
           console.log(res.msg);
