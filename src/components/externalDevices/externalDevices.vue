@@ -111,7 +111,7 @@
 								<div class="res-div">
 									<!-- <img style="width: 524px;height: 394px;" class="xform" src="http://127.0.0.1:38088/video=stream&camidx=0"/> -->
 									<v-progress-circular v-if="!resData.isRes" :size="72" :width="5" color="grey" indeterminate></v-progress-circular>
-									<img v-else :src="resData.resSignImg">
+									<img v-else :src="'data:image/jpeg;base64,'+resData.resSignImg">
 								</div>
 								<div class="btn-div">
 									<template  v-if="resData.isRes">
@@ -791,11 +791,15 @@ export default {
 					 this.resData.grInfo = gr;
 					 this.openFn();
            this.signYitiji(gr).then(async (res) => {
-							this.resData.resSignImg = 'data:image/jpeg;base64,'+res.img;
+							this.resData.resSignImg = res.value;
 							this.resData.confirmBtn = ()=>{
 								this.closeFn();
 								this.resDataResetFn();
-								resolve(res);
+								let data = {}
+								data.value = res;
+								data.name = name;
+								data.uuid = uuid;
+								resolve(data);
 							}
 							this.resData.isRes = true;
 							this.openFn();
@@ -835,7 +839,11 @@ export default {
         } else {
           this.bitKycYitiji(gr)
             .then((res) => {
-              resolve(res);
+			  let data = {}
+			  data.value = res;
+			  data.name = name;
+			  data.uuid = uuid;
+              resolve(data);
             })
             .catch((err) => {
               reject(err);
@@ -866,10 +874,14 @@ export default {
         } else {
           this.cardOCRYitiji()
             .then((res) => {
+			  let data = {}
               value.grqch = res.name;
               value.zjhm = res.id;
-              value.zjlb = "居民身份证";
-              resolve(value);
+			  value.zjlb = "居民身份证";
+			  data.value = value;
+			  data.name = name;
+			  data.uuid = uuid;
+              resolve(data);
             })
             .catch((err) => {
               reject(err);
