@@ -87,25 +87,31 @@
           <template>
 						<div class="content-div" v-if="connectOk">
 							<div class="info-div">
-								<div class="l"><span style="font-weight: 600;">当前功能：</span><span>{{resData.dqca}}{{resData.isRes}}</span></div>
-								<div class="c" style="display: flex;" v-if="resData.grInfo">
-									<span style="font-weight: 600;">姓名：</span><span>{{resData.grInfo.grqch}}</span>
-									<span style="width: 20px;"></span>
-									<span style="font-weight: 600;">证件号码：</span><span>{{resData.grInfo.zjhm}}</span>
-								</div>
+								<div class="l"><span style="font-weight: 600;">当前功能：</span><span>{{resData.dqca}}</span></div>
+								<template v-if="resData.grInfo">
+									<div class="c" style="display: flex;" v-if="resData.grInfo">
+										<template v-if="resData.grqch">
+											<span style="font-weight: 600;">姓名：</span><span>{{resData.grInfo.grqch}}</span>
+										</template>
+										<span style="width: 20px;"></span>
+										<template v-if="resData.zjhm">
+											<span style="font-weight: 600;">证件号码：</span><span>{{resData.grInfo.zjhm}}</span>
+										</template>
+									</div>
+								</template>
 								<div class="r"> </div>
 							</div>
 							<!-- 无操作 -->
-							<!-- <template>
+							<template v-if="resData.dqca=='无'">
 								<div class="res-div"></div>
 								<div class="btn-div"></div>
-							</template> -->
+							</template>
 							<!-- 签名 -->
-							<template>
+							<template v-if="resData.dqca=='签名'">
 								<div class="res-div">
 									<!-- <img style="width: 524px;height: 394px;" class="xform" src="http://127.0.0.1:38088/video=stream&camidx=0"/> -->
 									<v-progress-circular v-if="!resData.isRes" :size="72" :width="5" color="grey" indeterminate></v-progress-circular>
-									<img v-else :src="'data:image/jpeg;base64,'+resData.resSignImg">
+									<img v-else :src="resData.resSignImg">
 								</div>
 								<div class="btn-div">
 									<template  v-if="resData.isRes">
@@ -763,10 +769,12 @@ export default {
 						this.openFn(); 
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
+							let res = this.wsAccept(event.data)
+							this.resData.resSignImg = res.value;
 							this.resData.confirmBtn = ()=>{
 								this.closeFn();
 								this.resDataResetFn();
-								resolve(this.wsAccept(event.data));
+								resolve(res);
 							}
 							this.resData.isRes = true;
 							this.openFn();  
@@ -778,7 +786,7 @@ export default {
 					 this.resData.grInfo = gr;
 					 this.openFn();
            this.signYitiji(gr).then(async (res) => {
-							this.resData.resSignImg = res.img;
+							this.resData.resSignImg = 'data:image/jpeg;base64,'+res.img;
 							this.resData.confirmBtn = ()=>{
 								this.closeFn();
 								this.resDataResetFn();
