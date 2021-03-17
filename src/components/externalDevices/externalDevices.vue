@@ -795,7 +795,11 @@ export default {
 							this.resData.confirmBtn = ()=>{
 								this.closeFn();
 								this.resDataResetFn();
-								resolve(res);
+								let data = {}
+								data.value = res;
+								data.name = name;
+								data.uuid = uuid;
+								resolve(data);
 							}
 							this.resData.isRes = true;
 							this.openFn();
@@ -835,7 +839,11 @@ export default {
         } else {
           this.bitKycYitiji(gr)
             .then((res) => {
-              resolve(res);
+			  let data = {}
+			  data.value = res;
+			  data.name = name;
+			  data.uuid = uuid;
+              resolve(data);
             })
             .catch((err) => {
               reject(err);
@@ -866,10 +874,14 @@ export default {
         } else {
           this.cardOCRYitiji()
             .then((res) => {
+			  let data = {}
               value.grqch = res.name;
               value.zjhm = res.id;
-              value.zjlb = "居民身份证";
-              resolve(value);
+			  value.zjlb = "居民身份证";
+			  data.value = value;
+			  data.name = name;
+			  data.uuid = uuid;
+              resolve(data);
             })
             .catch((err) => {
               reject(err);
