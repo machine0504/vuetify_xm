@@ -2,42 +2,88 @@
   <div class="external-devices">
     <v-dialog v-model="peripheralDialog" persistent max-width="800" scrollable>
       <template v-slot:activator="{ on, attrs }">
-        <span v-bind="attrs" v-on="on" class="logo" title="外设"><v-icon style="font-size: 35px">mdi-devices</v-icon></span>
+        <span v-bind="attrs" v-on="on" class="logo" title="外设"
+          ><v-icon style="font-size: 35px">mdi-devices</v-icon></span
+        >
       </template>
       <v-card style="position: relative">
         <div class="connect-loading" v-if="connectLoadingShow">
           <v-card color="primary" dark width="30%">
             <v-card-text>
-              <span style="display: flex;justify-content: center;align-items: center;">连接中...</span>
-              <v-progress-linear indeterminate color="white" class="mt-2" ></v-progress-linear>
+              <span
+                style="
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                "
+                >连接中...</span
+              >
+              <v-progress-linear
+                indeterminate
+                color="white"
+                class="mt-2"
+              ></v-progress-linear>
             </v-card-text>
           </v-card>
         </div>
         <v-card-actions class="pl-5">
-					<div>
-						<span style="color: #00c853" v-if="connectOk">已连接： {{deviceNo}} {{pageInfo}}</span>
-						<span style="color: #888888" v-if="connectNo">未连接</span>
-						<span style="color: #d50000" v-if="connectError">已断开</span>
-					</div>
+          <div>
+            <span style="color: #00c853" v-if="connectOk"
+              >已连接： {{ deviceNo }} {{ pageInfo }}</span
+            >
+            <span style="color: #888888" v-if="connectNo">未连接</span>
+            <span style="color: #d50000" v-if="connectError">已断开</span>
+          </div>
           <v-spacer></v-spacer>
-					<span v-if="connectOk" style="display: inline-block;width: 50px;">{{deviceType=='pingban'?'平板':'一体机'}}</span>
-          <v-btn title="终止连接" v-if="connectOk" small depressed text color="error" @click="stopFn" ><v-icon style="font-size: 30px;">mdi-power</v-icon></v-btn>
-          <span style="display: inline-block;width: 10px;"></span>
-					<v-btn title="最小化" small depressed text color="grey" @click="closeFn" ><v-icon style="font-size: 30px">mdi-window-minimize</v-icon></v-btn>
+          <span v-if="connectOk" style="display: inline-block; width: 50px">{{
+            deviceType == "pingban" ? "平板" : "一体机"
+          }}</span>
+          <v-btn
+            title="终止连接"
+            v-if="connectOk"
+            small
+            depressed
+            text
+            color="error"
+            @click="stopFn"
+            ><v-icon style="font-size: 30px">mdi-power</v-icon></v-btn
+          >
+          <span style="display: inline-block; width: 10px"></span>
+          <v-btn
+            title="最小化"
+            small
+            depressed
+            text
+            color="grey"
+            @click="closeFn"
+            ><v-icon style="font-size: 30px">mdi-window-minimize</v-icon></v-btn
+          >
         </v-card-actions>
         <v-card-text class="px-5 py-4 pt-0">
-					<template v-if="!connectOk">
-						<v-radio-group v-model="deviceType" row :disabled="connectOk">
-						  <v-radio label="平板" value="pingban"></v-radio>
-						  <v-radio label="一体机" value="yitiji"></v-radio>
-						</v-radio-group>
-						<div class="connect-div">
-						  <div style="width: 100%; margin-right: 30px">
-						    <bit-input :disabled="connectOk" auto-grow label="联机编号" v-model="deviceNo" ></bit-input>
-						  </div>
-						  <v-btn  v-if="!connectOk" class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="connectFn0" >连接</v-btn >
-						</div>
-					</template>
+          <template v-if="!connectOk">
+            <v-radio-group v-model="deviceType" row :disabled="connectOk">
+              <v-radio label="平板" value="pingban"></v-radio>
+              <v-radio label="一体机" value="yitiji"></v-radio>
+            </v-radio-group>
+            <div class="connect-div">
+              <div style="width: 100%; margin-right: 30px">
+                <bit-input
+                  :disabled="connectOk"
+                  auto-grow
+                  label="联机编号"
+                  v-model="deviceNo"
+                ></bit-input>
+              </div>
+              <v-btn
+                v-if="!connectOk"
+                class="connect-btn mb-1 ml-2 mt-1"
+                large
+                color="primary"
+                @click="connectFn0"
+                >连接</v-btn
+              >
+            </div>
+          </template>
           <template>
 						<div class="content-div" v-if="connectOk">
 							<div class="info-div">
@@ -128,7 +174,7 @@ export default {
       timeoutnum: null, //断开 重连倒计时
       timeoutObj: null, //心跳心跳倒计时
       serverTimeoutObj: null, //心跳倒计时
-			signatureImg:null//签字图片
+      signatureImg: null, //签字图片
     };
   },
   watch: {
@@ -141,9 +187,9 @@ export default {
       }
     },
   },
-	created() {
-		this.resDataResetFn();
-	},
+  created() {
+    this.resDataResetFn();
+  },
   mounted() {},
   destroyed() {},
   methods: {
@@ -483,49 +529,46 @@ export default {
       });
     },
     //读取身份证组合
+	/*eslint-disable*/
     async cardOCRYitiji() {
       return new Promise((resolve, reject) => {
-        this.goIndexPage().then(async () => {
-          await this.goIDCardPage().then(async () => {
-            await this.readIDCardInfo()
-              .then(async (res) => {
-                resolve(res);
-              })
-              .catch((err) => {
-                reject(err);
-              });
-          });
-        });
+		 this.goIDCardPage().then(async () => {
+			await this.readIDCardInfo()
+				.then(async (res) => {
+				resolve(res);
+				})
+				.catch((err) => {
+				reject(err);
+				});
+		});
       });
     },
     //人脸识别组合
     async bitKycYitiji(gr) {
       return new Promise((resolve, reject) => {
-        this.goIndexPage().then(async () => {
-          await this.goFaceComparePage().then(async () => {
-            await this.readCompareInfo()
-              .then(async (res) => {
-                resolve(res);
-              })
-              .catch((err) => {
-                reject(err);
-              });
-          });
-        });
+		 this.goFaceComparePage().then(async () => {
+			await this.readCompareInfo()
+				.then(async (res) => {
+				resolve(res);
+				})
+				.catch((err) => {
+				reject(err);
+				});
+		});
       });
     },
     //一体机↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
     //断开连接
     stopFn() {
-			if(this.pageInfo=='pingban'){
-				if (this.websocket) {
-				  this.websocket.close();
-				}
-			}
-			this.connectNo = false;
-			this.connectError = true;
-			this.connectOk = false;	
+      if (this.pageInfo == "pingban") {
+        if (this.websocket) {
+          this.websocket.close();
+        }
+      }
+      this.connectNo = false;
+      this.connectError = true;
+      this.connectOk = false;
     },
     connectFn0() {
       if (this.deviceType == "pingban") {
@@ -677,8 +720,8 @@ export default {
         }
       }
     },
-		///////////////
-		//////////////
+    ///////////////
+    //////////////
     //打开 对话框
     openFn() {
       this.peripheralDialog = true;
@@ -699,7 +742,8 @@ export default {
     ///////////////
     //////////////
     //签名
-    async signature(gr, name = "signature", uuid = "123456") {
+	//name=signature只进行签名 需进行人脸核身签名时需传入参数 name=signbitKycFn grInfo={grqch:'',zjhm:''}
+    async signature(gr, name = "signature", uuid = "123456",grInfo={}) {
       console.log("签名个人信息:", gr);
       return new Promise((resolve, reject) => {
         if (this.deviceType == "pingban") {
@@ -710,6 +754,7 @@ export default {
               JSON.stringify({
                 name: name, //websocketServer执行事件依据
                 uuid: uuid, //序号
+				grInfo:grInfo,//身份信息
               })
             );
             //接收到消息的回调方法
@@ -774,7 +819,8 @@ export default {
       });
     },
     //读取身份证
-	//cardOCR:只读取身份证返回 cardbitKycFn：读取身份证以后人脸核身才返回
+    //cardOCR:只读取身份证返回 cardbitKycFn：读取身份证以后人脸核身才返回
+	//传入参数 name=bankcardOCR 读取银行卡信息
     async cardOCR(name = "cardOCR", uuid = "123456") {
       return new Promise((resolve, reject) => {
         let value = {};
@@ -919,32 +965,32 @@ export default {
   align-items: center;
   width: 100%;
 }
-.content-div{
-	width: 100%;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	min-height: 410px;
+.content-div {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 410px;
 }
-.info-div{
-	width: 100%;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	min-height: 35px;
-	font-size: 16px;
-	letter-spacing: 1px;
+.info-div {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 35px;
+  font-size: 16px;
+  letter-spacing: 1px;
 }
-.res-div{
-	width: 100%;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	min-height: 350px;
-	margin-top: 16px;
-	margin-bottom: 16px;
+.res-div {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 350px;
+  margin-top: 16px;
+  margin-bottom: 16px;
 }
 .btn-div{
 	width: 100%;

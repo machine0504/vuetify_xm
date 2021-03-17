@@ -80,77 +80,107 @@ export default {
         });
         //成功回调
         function takeSuccess(imageData) {
-          that.$http
-            .post("/idcardorc/idcardOrc", {
-              idcardstr: imageData,
-            })
-            .then((res) => {
-              //读取身份证脸核身
-              if (that.$route.query.name == "cardbitKycFn") {
-                window.bitPlugins
-                  .bitKyc({
-                    grqch: res.name.result, //姓名
-                    zjhm: res.idcard_number.result.toLocaleUpperCase(), //身份证号
-                  })
-                  .then((res) => {
-                    if (res.msg == "活体核验成功") {
-                      that.wsserver.send(
-                        { uuid: that.uuid },
-                        JSON.stringify({
-                          name: "cardOCR",
-                          value: {
-                            grqch: res.name.result,
-                            zjhm: res.idcard_number.result,
-                            zjlb: "居民身份证",
-                          },
-                          uuid: that.$route.query.uuid1,
-                        })
-                      );
-                      that.$confirm(
-                        `${res.name.result}/${res.idcard_number.result}`,
-                        [
-                          {
-                            text: "知道啦",
-                            onPress: () => {
-                              that.$router.replace("/websocket");
-                            },
-                          },
-                        ]
-                      );
-                    } else {
-                      that.$message.error(res.msg);
-                    }
-                  })
-                  .catch((err) => {
-                    that.$message.error(err);
-                  });
-              } else {
-                //不需要人脸识别
+          //银行卡识别
+          if (that.$route.query.name == "bankcardOCR") {
+            that.$http
+              .post("/idcardorc/backCardOrc", {
+                backCard: imageData,
+              })
+              .then((res) => {
                 that.wsserver.send(
                   { uuid: that.uuid },
                   JSON.stringify({
-                    name: "cardOCR",
+                    name: "bankcardOCR",
                     value: {
-                      grqch: res.name.result,
-                      zjhm: res.idcard_number.result,
-                      zjlb: "居民身份证",
+                      bank: res.bank,
+                      number: res.number,
                     },
                     uuid: that.$route.query.uuid1,
                   })
                 );
-                that.$confirm(
-                  `${res.name.result}/${res.idcard_number.result}`,
-                  [
-                    {
-                      text: "知道啦",
-                      onPress: () => {
-                        that.$router.replace("/websocket");
-                      },
+                that.$confirm(`${res.bank}/${res.number}`, [
+                  {
+                    text: "知道啦",
+                    onPress: () => {
+                      that.$router.replace("/websocket");
                     },
-                  ]
-                );
-              }
-            });
+                  },
+                ]);
+              });
+          } else {
+            //身份证识别
+            that.$http
+              .post("/idcardorc/idcardOrc", {
+                idcardstr: imageData,
+              })
+              .then((res) => {
+                //读取身份证脸核身
+                if (that.$route.query.name == "cardbitKycFn") {
+                  window.bitPlugins
+                    .bitKyc({
+                      grqch: res.name.result, //姓名
+                      zjhm: res.idcard_number.result.toLocaleUpperCase(), //身份证号
+                    })
+                    .then((res) => {
+                      if (res.msg == "活体核验成功") {
+                        that.wsserver.send(
+                          { uuid: that.uuid },
+                          JSON.stringify({
+                            name: "cardbitKycFn",
+                            value: {
+                              grqch: res.name.result,
+                              zjhm: res.idcard_number.result,
+                              zjlb: "居民身份证",
+                            },
+                            uuid: that.$route.query.uuid1,
+                          })
+                        );
+                        that.$confirm(
+                          `${res.name.result}/${res.idcard_number.result}`,
+                          [
+                            {
+                              text: "知道啦",
+                              onPress: () => {
+                                that.$router.replace("/websocket");
+                              },
+                            },
+                          ]
+                        );
+                      } else {
+                        that.$message.error(res.msg);
+                      }
+                    })
+                    .catch((err) => {
+                      that.$message.error(err);
+                    });
+                } else {
+                  //不需要人脸识别
+                  that.wsserver.send(
+                    { uuid: that.uuid },
+                    JSON.stringify({
+                      name: "cardOCR",
+                      value: {
+                        grqch: res.name.result,
+                        zjhm: res.idcard_number.result,
+                        zjlb: "居民身份证",
+                      },
+                      uuid: that.$route.query.uuid1,
+                    })
+                  );
+                  that.$confirm(
+                    `${res.name.result}/${res.idcard_number.result}`,
+                    [
+                      {
+                        text: "知道啦",
+                        onPress: () => {
+                          that.$router.replace("/websocket");
+                        },
+                      },
+                    ]
+                  );
+                }
+              });
+          }
         }
         //失败回调
         function onFail(message) {
@@ -210,78 +240,109 @@ export default {
             const that = this;
             reader.onload = async function () {
               that.valueUrl = this.result;
-              await that.$http
-                .post("/idcardorc/idcardOrc", {
-                  idcardstr: that.valueUrl.split(",")[1],
-                })
-                .then((res) => {
-                  that.$refs.inputer.value = "";
-                  //读取身份证脸核身
-                  if (that.$route.query.name == "cardbitKycFn") {
-                    window.bitPlugins
-                      .bitKyc({
-                        grqch: res.name.result, //姓名
-                        zjhm: res.idcard_number.result.toLocaleUpperCase(), //身份证号
-                      })
-                      .then((res) => {
-                        if (res.msg == "活体核验成功") {
-                          that.wsserver.send(
-                            { uuid: that.uuid },
-                            JSON.stringify({
-                              name: "cardOCR",
-                              value: {
-                                grqch: res.name.result,
-                                zjhm: res.idcard_number.result,
-                                zjlb: "居民身份证",
-                              },
-                              uuid: that.$route.query.uuid1,
-                            })
-                          );
-                          that.$confirm(
-                            `${res.name.result}/${res.idcard_number.result}`,
-                            [
-                              {
-                                text: "知道啦",
-                                onPress: () => {
-                                  that.$router.replace("/websocket");
-                                },
-                              },
-                            ]
-                          );
-                        } else {
-                          that.$message.error(res.msg);
-                        }
-                      })
-                      .catch((err) => {
-                        that.$message.error(err);
-                      });
-                  } else {
-                    //不需要人脸识别
+              //银行卡识别
+              if (that.$route.query.name == "bankcardOCR") {
+                that.$http
+                  .post("/idcardorc/backCardOrc", {
+                    backCard: imageData,
+                  })
+                  .then((res) => {
+                    that.$refs.inputer.value = "";
                     that.wsserver.send(
                       { uuid: that.uuid },
                       JSON.stringify({
-                        name: "cardOCR",
+                        name: "bankcardOCR",
                         value: {
-                          grqch: res.name.result,
-                          zjhm: res.idcard_number.result,
-                          zjlb: "居民身份证",
+                          bank: res.bank,
+                          number: res.number,
                         },
                         uuid: that.$route.query.uuid1,
                       })
                     );
-                    that.$confirm(
-                      `${res.name.result}/${res.idcard_number.result}`,
-                      [
-                        {
-                          text: "知道啦",
-                          onPress: () => {
-                            that.$router.replace("/websocket");
-                          },
+                    that.$confirm(`${res.bank}/${res.number}`, [
+                      {
+                        text: "知道啦",
+                        onPress: () => {
+                          that.$router.replace("/websocket");
                         },
-                      ]
-                    );
-                  }
-                });
+                      },
+                    ]);
+                  });
+              } else {
+                //身份证识别
+                that.$http
+                  .post("/idcardorc/idcardOrc", {
+                    idcardstr: imageData,
+                  })
+                  .then((res) => {
+                    that.$refs.inputer.value = "";
+                    //读取身份证脸核身
+                    if (that.$route.query.name == "cardbitKycFn") {
+                      window.bitPlugins
+                        .bitKyc({
+                          grqch: res.name.result, //姓名
+                          zjhm: res.idcard_number.result.toLocaleUpperCase(), //身份证号
+                        })
+                        .then((res) => {
+                          if (res.msg == "活体核验成功") {
+                            that.wsserver.send(
+                              { uuid: that.uuid },
+                              JSON.stringify({
+                                name: "cardbitKycFn",
+                                value: {
+                                  grqch: res.name.result,
+                                  zjhm: res.idcard_number.result,
+                                  zjlb: "居民身份证",
+                                },
+                                uuid: that.$route.query.uuid1,
+                              })
+                            );
+                            that.$confirm(
+                              `${res.name.result}/${res.idcard_number.result}`,
+                              [
+                                {
+                                  text: "知道啦",
+                                  onPress: () => {
+                                    that.$router.replace("/websocket");
+                                  },
+                                },
+                              ]
+                            );
+                          } else {
+                            that.$message.error(res.msg);
+                          }
+                        })
+                        .catch((err) => {
+                          that.$message.error(err);
+                        });
+                    } else {
+                      //不需要人脸识别
+                      that.wsserver.send(
+                        { uuid: that.uuid },
+                        JSON.stringify({
+                          name: "cardOCR",
+                          value: {
+                            grqch: res.name.result,
+                            zjhm: res.idcard_number.result,
+                            zjlb: "居民身份证",
+                          },
+                          uuid: that.$route.query.uuid1,
+                        })
+                      );
+                      that.$confirm(
+                        `${res.name.result}/${res.idcard_number.result}`,
+                        [
+                          {
+                            text: "知道啦",
+                            onPress: () => {
+                              that.$router.replace("/websocket");
+                            },
+                          },
+                        ]
+                      );
+                    }
+                  });
+              }
             };
           }
         } else {
@@ -304,66 +365,25 @@ export default {
     },
     //压缩后上传
     async uploadImg(dataURL) {
-      await this.$http
-        .post("/idcardorc/idcardOrc", {
-          idcardstr: dataURL.split(",")[1],
-        })
-        .then((res) => {
-          this.$refs.inputer.value = "";
-          //读取身份证脸核身
-          if (this.$route.query.name == "cardbitKycFn") {
-            window.bitPlugins
-              .bitKyc({
-                grqch: res.name.result, //姓名
-                zjhm: res.idcard_number.result.toLocaleUpperCase(), //身份证号
-              })
-              .then((res) => {
-                if (res.msg == "活体核验成功") {
-                  this.wsserver.send(
-                    { uuid: this.uuid },
-                    JSON.stringify({
-                      name: "cardOCR",
-                      value: {
-                        grqch: res.name.result,
-                        zjhm: res.idcard_number.result,
-                        zjlb: "居民身份证",
-                      },
-                      uuid: this.$route.query.uuid1,
-                    })
-                  );
-                  this.$confirm(
-                    `${res.name.result}/${res.idcard_number.result}`,
-                    [
-                      {
-                        text: "知道啦",
-                        onPress: () => {
-                          this.$router.replace("/websocket");
-                        },
-                      },
-                    ]
-                  );
-                } else {
-                  this.$message.error(res.msg);
-                }
-              })
-              .catch((err) => {
-                this.$message.error(err);
-              });
-          } else {
-            //不需要人脸识别
+      //银行卡识别
+      if (this.$route.query.name == "bankcardOCR") {
+        await this.$http
+          .post("/idcardorc/backCardOrc", {
+            backCard: imageData,
+          })
+          .then((res) => {
             this.wsserver.send(
               { uuid: this.uuid },
               JSON.stringify({
-                name: "cardOCR",
+                name: "bankcardOCR",
                 value: {
-                  grqch: res.name.result,
-                  zjhm: res.idcard_number.result,
-                  zjlb: "居民身份证",
+                  bank: res.bank,
+                  number: res.number,
                 },
                 uuid: this.$route.query.uuid1,
               })
             );
-            this.$confirm(`${res.name.result}/${res.idcard_number.result}`, [
+            this.$confirm(`${res.bank}/${res.number}`, [
               {
                 text: "知道啦",
                 onPress: () => {
@@ -371,8 +391,78 @@ export default {
                 },
               },
             ]);
-          }
-        });
+          });
+      } else {
+        //身份证识别
+        await this.$http
+          .post("/idcardorc/idcardOrc", {
+            idcardstr: imageData,
+          })
+          .then((res) => {
+            //读取身份证脸核身
+            if (this.$route.query.name == "cardbitKycFn") {
+              window.bitPlugins
+                .bitKyc({
+                  grqch: res.name.result, //姓名
+                  zjhm: res.idcard_number.result.toLocaleUpperCase(), //身份证号
+                })
+                .then((res) => {
+                  if (res.msg == "活体核验成功") {
+                    this.wsserver.send(
+                      { uuid: this.uuid },
+                      JSON.stringify({
+                        name: "cardbitKycFn",
+                        value: {
+                          grqch: res.name.result,
+                          zjhm: res.idcard_number.result,
+                          zjlb: "居民身份证",
+                        },
+                        uuid: this.$route.query.uuid1,
+                      })
+                    );
+                    this.$confirm(
+                      `${res.name.result}/${res.idcard_number.result}`,
+                      [
+                        {
+                          text: "知道啦",
+                          onPress: () => {
+                            this.$router.replace("/websocket");
+                          },
+                        },
+                      ]
+                    );
+                  } else {
+                    this.$message.error(res.msg);
+                  }
+                })
+                .catch((err) => {
+                  this.$message.error(err);
+                });
+            } else {
+              //不需要人脸识别
+              this.wsserver.send(
+                { uuid: this.uuid },
+                JSON.stringify({
+                  name: "cardOCR",
+                  value: {
+                    grqch: res.name.result,
+                    zjhm: res.idcard_number.result,
+                    zjlb: "居民身份证",
+                  },
+                  uuid: this.$route.query.uuid1,
+                })
+              );
+              this.$confirm(`${res.name.result}/${res.idcard_number.result}`, [
+                {
+                  text: "知道啦",
+                  onPress: () => {
+                    this.$router.replace("/websocket");
+                  },
+                },
+              ]);
+            }
+          });
+      }
     },
   },
 };
