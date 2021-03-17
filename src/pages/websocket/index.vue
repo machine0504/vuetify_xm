@@ -44,7 +44,8 @@ export default {
               that.bitKycFn(hddy, grInfo, conn, uuid);
             } else if (
               JSON.parse(msg).name == "cardOCR" ||
-              JSON.parse(msg).name == "cardbitKycFn"
+              JSON.parse(msg).name == "cardbitKycFn"||
+              JSON.parse(msg).name == "bankcardOCR"
             ) {
               let name = JSON.parse(msg).name;
               let uuid = JSON.parse(msg).uuid;

@@ -547,9 +547,10 @@ export default {
       });
     },
     //读取身份证组合
+	/*eslint-disable*/
     async cardOCRYitiji() {
       return new Promise((resolve, reject) => {
-		await this.goIDCardPage().then(async () => {
+		 this.goIDCardPage().then(async () => {
 			await this.readIDCardInfo()
 				.then(async (res) => {
 				resolve(res);
@@ -563,7 +564,7 @@ export default {
     //人脸识别组合
     async bitKycYitiji(gr) {
       return new Promise((resolve, reject) => {
-		await this.goFaceComparePage().then(async () => {
+		 this.goFaceComparePage().then(async () => {
 			await this.readCompareInfo()
 				.then(async (res) => {
 				resolve(res);
@@ -853,6 +854,7 @@ export default {
     },
     //读取身份证
     //cardOCR:只读取身份证返回 cardbitKycFn：读取身份证以后人脸核身才返回
+	//传入参数 name=bankcardOCR 读取银行卡信息
     async cardOCR(name = "cardOCR", uuid = "123456") {
       return new Promise((resolve, reject) => {
         let value = {};
