@@ -1319,7 +1319,13 @@ export default {
 
                 //添加inputCfg
                 for (let key in this.inputCfgInfo) {
-                    keyValueList.push(inputConfig2KeyValue(this.inputCfgInfo[key]))
+                    if(this.caninput) {//开发企业录入内容
+                        if(this.inputCfgInfo[key].inputType !== INPUT_TYPE_USE_YW_INFO){
+                            keyValueList.push(inputConfig2KeyValue(this.inputCfgInfo[key]))
+                        }
+                    }else{
+                        keyValueList.push(inputConfig2KeyValue(this.inputCfgInfo[key]))
+                    }
                 }
 
                 //添加checkboxCfg
@@ -1334,7 +1340,7 @@ export default {
 
                 let wdObj = {...this.wdObj, keyvalue: keyValueList}
                 if(this.caninput){//开发企业录入内容
-                    wdObj.type='justvalue'
+                   wdObj.type='justvalue'
                 }
                 let resp
 				if(this.$route.query.type === 'bg'){
