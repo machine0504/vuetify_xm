@@ -111,7 +111,7 @@
 								<div class="res-div">
 									<!-- <img style="width: 524px;height: 394px;" class="xform" src="http://127.0.0.1:38088/video=stream&camidx=0"/> -->
 									<v-progress-circular v-if="!resData.isRes" :size="72" :width="5" color="grey" indeterminate></v-progress-circular>
-									<img v-else :src="resData.resSignImg">
+									<img v-else :src="'data:image/jpeg;base64,'+resData.resSignImg">
 								</div>
 								<div class="btn-div">
 									<template  v-if="resData.isRes">
@@ -136,20 +136,22 @@ export default {
   data() {
     return {
       deviceType: "pingban",
-			
-			resData:{
-				dqca:'无',
-				grInfo:{
-					grqch:'',
-					zjhm:''
-				},
-				isRes:false,
-				resSignImg:'',
-				resIDCardImg:'',
-				resKYCImg:'',
-				cancelBtn:()=>{this.cancelFn()},
-				confirmBtn:()=>{}
-			},
+
+      resData: {
+        dqca: "无",
+        grInfo: {
+          grqch: "",
+          zjhm: "",
+        },
+        isRes: false,
+        resSignImg: "",
+        resIDCardImg: "",
+        resKYCImg: "",
+        cancelBtn: () => {
+          this.cancelFn();
+        },
+        confirmBtn: () => {},
+      },
       peripheralDialog: false,
       connectLoadingShow: false,
       connectState: "",
@@ -199,21 +201,23 @@ export default {
   mounted() {},
   destroyed() {},
   methods: {
-		resDataResetFn(){
-			this.resData = {
-				dqca:'无',
-				grInfo:{
-					grqch:'',
-					zjhm:''
-				},
-				isRes:false,
-				resSignImg:'',
-				resIDCardImg:'',
-				resKYCImg:'',
-				cancelBtn:()=>{this.cancelFn()},
-				confirmBtn:()=>{}
-			}
-		},
+    resDataResetFn() {
+      this.resData = {
+        dqca: "无",
+        grInfo: {
+          grqch: "",
+          zjhm: "",
+        },
+        isRes: false,
+        resSignImg: "",
+        resIDCardImg: "",
+        resKYCImg: "",
+        cancelBtn: () => {
+          this.cancelFn();
+        },
+        confirmBtn: () => {},
+      };
+    },
     //一体机↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
     //发送请求进入人脸对比页面
     goFaceComparePage() {
@@ -525,42 +529,44 @@ export default {
       return new Promise((resolve, reject) => {
         this.goIndexPage().then(async () => {
           await this.goSignPage().then(async () => {
-            await this.readSignImg().then(async (res) => {
+            await this.readSignImg()
+              .then(async (res) => {
                 resolve(res);
-              }).catch((err) => {
-                reject(err);
               })
+              .catch((err) => {
+                reject(err);
+              });
           });
         });
       });
     },
     //读取身份证组合
-	/*eslint-disable*/
+    /*eslint-disable*/
     async cardOCRYitiji() {
       return new Promise((resolve, reject) => {
-		 this.goIDCardPage().then(async () => {
-			await this.readIDCardInfo()
-				.then(async (res) => {
-				resolve(res);
-				})
-				.catch((err) => {
-				reject(err);
-				});
-		});
+        this.goIDCardPage().then(async () => {
+          await this.readIDCardInfo()
+            .then(async (res) => {
+              resolve(res);
+            })
+            .catch((err) => {
+              reject(err);
+            });
+        });
       });
     },
     //人脸识别组合
     async bitKycYitiji(gr) {
       return new Promise((resolve, reject) => {
-		 this.goFaceComparePage().then(async () => {
-			await this.readCompareInfo()
-				.then(async (res) => {
-				resolve(res);
-				})
-				.catch((err) => {
-				reject(err);
-				});
-		});
+        this.goFaceComparePage().then(async () => {
+          await this.readCompareInfo()
+            .then(async (res) => {
+              resolve(res);
+            })
+            .catch((err) => {
+              reject(err);
+            });
+        });
       });
     },
     //一体机↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
@@ -736,37 +742,46 @@ export default {
     closeFn() {
       this.peripheralDialog = false;
     },
-		//取消 操作
-		async cancelFn(){
-			if(this.pageInfo=='平板'){
-				
-			}else{
-				this.goIndexPage();
-				this.closeFn();
-				this.resDataResetFn();
-			}
-		},
+    //取消 操作
+    async cancelFn() {
+      if (this.pageInfo == "平板") {
+      } else {
+        this.goIndexPage();
+        this.closeFn();
+        this.resDataResetFn();
+      }
+    },
     ///////////////
     //////////////
     //签名
-	//name=signature只进行签名 需进行人脸核身签名时需传入参数 name=signbitKycFn grInfo={grqch:'',zjhm:''}
-    async signature(gr, name = "signature", uuid = "123456",grInfo={}) {
+    //name=signature只进行签名 需进行人脸核身签名时需传入参数 name=signbitKycFn grInfo={grqch:'',zjhm:''}
+    /*
+      参数实列:{
+        gr:{
+          grqch:xxx,
+          zjhm:xxx
+        },
+        name:signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+        uuid:xxx
+      }
+    */
+    async signature(gr, name = "signature", uuid = "123456") {
       console.log("签名个人信息:", gr);
       return new Promise((resolve, reject) => {
         if (this.deviceType == "pingban") {
           //平板
           if (!window.cordova) {
-						this.resDataResetFn();
-						this.resData.dqca = '签名';
-						this.resData.grInfo = gr;
+            this.resDataResetFn();
+            this.resData.dqca = "签名";
+            this.resData.grInfo = gr;
             this.websocket.send(
               JSON.stringify({
                 name: name, //websocketServer执行事件依据
                 uuid: uuid, //序号
-								grInfo:gr,//身份信息
+                grInfo: gr, //身份信息
               })
             );
-						this.openFn(); 
+            this.openFn();
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
 							let res = this.wsAccept(event.data)
@@ -786,11 +801,15 @@ export default {
 					 this.resData.grInfo = gr;
 					 this.openFn();
            this.signYitiji(gr).then(async (res) => {
-							this.resData.resSignImg = 'data:image/jpeg;base64,'+res.img;
+							this.resData.resSignImg = res.value;
 							this.resData.confirmBtn = ()=>{
 								this.closeFn();
 								this.resDataResetFn();
-								resolve(res);
+								let data = {}
+								data.value = res;
+								data.name = name;
+								data.uuid = uuid;
+								resolve(data);
 							}
 							this.resData.isRes = true;
 							this.openFn();
@@ -801,8 +820,8 @@ export default {
         }
       });
     },
-    
-		//人脸识别
+
+    //人脸识别
     async bitKycFn(
       gr,
       name = "bitKycFn",
@@ -830,7 +849,11 @@ export default {
         } else {
           this.bitKycYitiji(gr)
             .then((res) => {
-              resolve(res);
+			  let data = {}
+			  data.value = res;
+			  data.name = name;
+			  data.uuid = uuid;
+              resolve(data);
             })
             .catch((err) => {
               reject(err);
@@ -840,7 +863,7 @@ export default {
     },
     //读取身份证
     //cardOCR:只读取身份证返回 cardbitKycFn：读取身份证以后人脸核身才返回
-	//传入参数 name=bankcardOCR 读取银行卡信息
+    //传入参数 name=bankcardOCR 读取银行卡信息
     async cardOCR(name = "cardOCR", uuid = "123456") {
       return new Promise((resolve, reject) => {
         let value = {};
@@ -861,10 +884,14 @@ export default {
         } else {
           this.cardOCRYitiji()
             .then((res) => {
+			  let data = {}
               value.grqch = res.name;
               value.zjhm = res.id;
-              value.zjlb = "居民身份证";
-              resolve(value);
+			  value.zjlb = "居民身份证";
+			  data.value = value;
+			  data.name = name;
+			  data.uuid = uuid;
+              resolve(data);
             })
             .catch((err) => {
               reject(err);
@@ -924,7 +951,7 @@ export default {
     this.http.interceptors.response.use(
       async (response) => {
         let res = response.data;
-        if (res.type == "success"||res.code=='0') {
+        if (res.type == "success" || res.code == "0") {
           return Promise.resolve(res.data);
         } else {
           return Promise.reject(res.msg);
@@ -1012,11 +1039,11 @@ export default {
   margin-top: 16px;
   margin-bottom: 16px;
 }
-.btn-div{
-	width: 100%;
-	display: flex;
-	justify-content: flex-end;
-	align-items: center;
-	height: 44px;
+.btn-div {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 44px;
 }
 </style>
