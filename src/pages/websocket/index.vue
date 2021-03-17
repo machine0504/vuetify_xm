@@ -35,7 +35,7 @@ export default {
             ) {
               let name = JSON.parse(msg).name;
               let uuid = JSON.parse(msg).uuid;
-              let grInfo = JSON.parse(msg).grInfo;
+              let grInfo = JSON.parse(msg).gr;
               that.signature(name, conn, uuid, grInfo);
             } else if (JSON.parse(msg).name == "bitKycFn") {
               let hddy = JSON.parse(msg).hddy;
