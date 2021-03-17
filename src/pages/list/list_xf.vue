@@ -233,11 +233,7 @@ export default {
 				await this.getYwdyFn(async()=>{
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
-						if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
-							await this.getListDataFn(true);
-						}else{
-							this.btnTypeFn();
-						}
+						await this.getListDataFn(true);
 					})
 				});
 			}else{
