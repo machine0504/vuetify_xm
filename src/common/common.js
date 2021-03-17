@@ -439,9 +439,9 @@ const modulesDataFn = async (data) => {
 	returnModulesData.yd_ql.yyq = (data.yd_ql && data.yd_ql.yyq) ? data.yd_ql.yyq : [];
 	returnModulesData.yd_ql.xzq = (data.yd_ql && data.yd_ql.xzq) ? data.yd_ql.xzq : [];
 	if (returnModulesData.jd_ql.syq.length > 0) {
-		returnModulesData.yd_ql.syq[0].cjjg = returnModulesData.yd_ql.syq[0].cjjg ? returnModulesData.yd_ql.syq[0].cjjg : returnModulesData.jd_ql.syq[0].cjjg + '';
-		returnModulesData.yd_ql.syq[0].fkfs = returnModulesData.yd_ql.syq[0].fkfs ? returnModulesData.yd_ql.syq[0].fkfs : returnModulesData.jd_ql.syq[0].fkfs;
-		returnModulesData.yd_ql.syq[0].sfkje = returnModulesData.yd_ql.syq[0].sfkje ? returnModulesData.yd_ql.syq[0].sfkje : returnModulesData.jd_ql.syq[0].sfkje + '';
+		returnModulesData.yd_ql.syq[0].cjjg = returnModulesData.yd_ql.syq[0].cjjg ? returnModulesData.yd_ql.syq[0].cjjg : (returnModulesData.jd_ql.syq[0].cjjg?returnModulesData.jd_ql.syq[0].cjjg:'');
+		returnModulesData.yd_ql.syq[0].fkfs = returnModulesData.yd_ql.syq[0].fkfs ? returnModulesData.yd_ql.syq[0].fkfs : (returnModulesData.jd_ql.syq[0].fkfs?returnModulesData.jd_ql.syq[0].fkfs:'');
+		returnModulesData.yd_ql.syq[0].sfkje = returnModulesData.yd_ql.syq[0].sfkje ? returnModulesData.yd_ql.syq[0].sfkje : (returnModulesData.jd_ql.syq[0].sfkje?returnModulesData.jd_ql.syq[0].sfkje:'');
 	}
 	return returnModulesData;
 }
