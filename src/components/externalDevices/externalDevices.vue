@@ -1,6 +1,6 @@
 <template>
   <div class="external-devices">
-    <v-dialog v-model="peripheralDialog" persistent max-width="800">
+    <v-dialog v-model="peripheralDialog" persistent max-width="800" scrollable>
       <template v-slot:activator="{ on, attrs }">
         <span v-bind="attrs" v-on="on" class="logo" title="外设"><v-icon style="font-size: 35px">mdi-devices</v-icon></span>
       </template>
@@ -9,11 +9,7 @@
           <v-card color="primary" dark width="30%">
             <v-card-text>
               <span style="display: flex;justify-content: center;align-items: center;">连接中...</span>
-              <v-progress-linear
-                indeterminate
-                color="white"
-                class="mt-2"
-              ></v-progress-linear>
+              <v-progress-linear indeterminate color="white" class="mt-2" ></v-progress-linear>
             </v-card-text>
           </v-card>
         </div>
@@ -23,17 +19,13 @@
 						<span style="color: #888888" v-if="connectNo">未连接</span>
 						<span style="color: #d50000" v-if="connectError">已断开</span>
 					</div>
-					<v-spacer></v-spacer>
-					<div>
-						
-					</div>
           <v-spacer></v-spacer>
 					<span v-if="connectOk" style="display: inline-block;width: 50px;">{{deviceType=='pingban'?'平板':'一体机'}}</span>
           <v-btn title="终止连接" v-if="connectOk" small depressed text color="error" @click="stopFn" ><v-icon style="font-size: 30px;">mdi-power</v-icon></v-btn>
           <span style="display: inline-block;width: 10px;"></span>
 					<v-btn title="最小化" small depressed text color="grey" @click="closeFn" ><v-icon style="font-size: 30px">mdi-window-minimize</v-icon></v-btn>
         </v-card-actions>
-        <v-card-text>
+        <v-card-text class="px-5 py-4 pt-0">
 					<template v-if="!connectOk">
 						<v-radio-group v-model="deviceType" row :disabled="connectOk">
 						  <v-radio label="平板" value="pingban"></v-radio>
@@ -48,13 +40,36 @@
 					</template>
           <template>
 						<div class="content-div" v-if="connectOk">
-						  <div class="res-div">
-								<img :src="'data:image/png;base64,'+signatureImg">
+							<div class="info-div">
+								<div class="l"><span style="font-weight: 600;">当前功能：</span><span>{{resData.dqca}}</span></div>
+								<div class="c" style="display: flex;">
+									<span style="font-weight: 600;">姓名：</span><span>{{resData.grInfo.grqch}}</span>
+									<span style="width: 20px;"></span>
+									<span style="font-weight: 600;">证件号码：</span><span>{{resData.grInfo.zjhm}}</span>
+								</div>
+								<div class="r"> </div>
 							</div>
-						  <div class="btn-div">
-						    <v-btn class="connect-btn mb-1 ml-2 mt-1" large color="error">重签</v-btn >	
-						    <v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary">确认</v-btn >	
-						  </div>
+							<!-- 无操作 -->
+							<!-- <template>
+								<div class="res-div"></div>
+								<div class="btn-div"></div>
+							</template> -->
+							<!-- 签名 -->
+							<template>
+								<div class="res-div">
+									<v-progress-circular v-if="!signatureImg" :size="72" :width="5" color="grey" indeterminate></v-progress-circular>
+									<img v-else :src="'data:image/png;base64,'+signatureImg">
+								</div>
+								<div class="btn-div">
+									<template v-if="signatureImg">
+										<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="error" @click="resData.cancelBtn">取消操作</v-btn>
+										<div>
+											<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="warning" @click="resData.againBtn">重签</v-btn >
+											<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="resData.confirmBtn">确认</v-btn >	
+										</div>
+									</template>
+								</div>
+							</template>
 						</div>
 					</template>
         </v-card-text>
@@ -71,7 +86,8 @@ export default {
   data() {
     return {
       deviceType: "pingban",
-
+			
+			resData:{},
       peripheralDialog: false,
       connectLoadingShow: false,
       connectState: "",
@@ -115,9 +131,25 @@ export default {
       }
     },
   },
+	created() {
+		this.resDataResetFn();
+	},
   mounted() {},
   destroyed() {},
   methods: {
+		resDataResetFn(){
+			this.resData = {
+				dqca:'无',
+				grInfo:{
+					grqch:'',
+					zjhm:''
+				},
+				isRes:false,
+				cancelBtn:()=>{this.cacelFn()},
+				againBtn:()=>{},
+				confirmBtn:()=>{}
+			}
+		},
     //一体机↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
     //发送请求进入人脸对比页面
     goFaceComparePage() {
@@ -436,9 +468,6 @@ export default {
               .catch((err) => {
                 reject(err);
               })
-							.finally(()=>{
-								this.goIndexPage();
-							})
           });
         });
       });
@@ -484,7 +513,9 @@ export default {
 				  this.websocket.close();
 				}
 			}
-      
+			this.connectNo = false;
+			this.connectError = true;
+			this.connectOk = false;	
     },
     connectFn0() {
       if (this.deviceType == "pingban") {
@@ -636,20 +667,26 @@ export default {
         }
       }
     },
-    //打开
+		///////////////
+		//////////////
+    //打开 对话框
     openFn() {
       this.peripheralDialog = true;
     },
-    //关闭
+    //关闭 对话框
     closeFn() {
       this.peripheralDialog = false;
     },
-		//取消
-		cacelFn(){
-			
+		//取消 操作
+		async cacelFn(){
+			if(this.pageInfo=='平板'){
+				
+			}else{
+				this.goIndexPage();
+			}
 		},
     ///////////////
-    /////////////
+    //////////////
     //签名
     async signature(gr, name = "signature", uuid = "123456") {
       console.log("签名个人信息:", gr);
@@ -669,12 +706,18 @@ export default {
             };
           }
         } else {
+					this.resData.dqca = '签名';
+					//this.resData.grInfo = gr;
           this.signYitiji(gr)
             .then((res) => {
 							this.signatureImg = res.img;
+							this.resData.againBtn = ()=>{
+								this.signature(gr)
+							}
+							this.resData.confirmBtn = ()=>{
+								resolve(res)
+							}
 							this.openFn();
-              resolve(res);
-							
             })
             .catch((err) => {
               reject(err);
@@ -873,6 +916,16 @@ export default {
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
+	min-height: 410px;
+}
+.info-div{
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	min-height: 35px;
+	font-size: 16px;
+	letter-spacing: 1px;
 }
 .res-div{
 	width: 100%;
@@ -881,11 +934,14 @@ export default {
 	justify-content: center;
 	align-items: center;
 	min-height: 350px;
+	margin-top: 16px;
+	margin-bottom: 16px;
 }
 .btn-div{
 	width: 100%;
 	display: flex;
-	justify-content: flex-end;
+	justify-content: space-between;
 	align-items: center;
+	height: 44px;
 }
 </style>
