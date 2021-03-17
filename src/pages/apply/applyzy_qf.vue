@@ -413,7 +413,7 @@ export default {
 		async getHouseDetail() {
 			for (var index = 0; index < this.paramData.houseArr.length; index++) {
 				let val = this.paramData.houseArr[index];
-				let data = {...this.paramData,ywxh: this.ywxh,...val};
+				let data = {...this.paramData,ywxh: this.ywxh,...val,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
 				let url;
 				if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
 					url = '/businesswqba/getwqba';
@@ -624,8 +624,8 @@ export default {
 					this.ywbh = res1;
 					//获取合同
 					await this.getPageConfigFn(async () => {
-						await this.getRightHolderConfirmData(async ()=>{
-							await this.getDetailDataFn(async ()=>{
+						await this.getDetailDataFn(async ()=>{
+							await this.getRightHolderConfirmData(async ()=>{
 								await this.getHtFn(async ()=>{
 									await this.getZjlbFn(async()=>{
 										this.btnTypeFn();

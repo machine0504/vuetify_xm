@@ -655,7 +655,7 @@ export default {
 			} else {
 				this.$bit.session.setItem('_keyword', JSON.stringify(this.keyword));
 				await this.$http
-					.post('/v2/business/bdc/house/list', { ...this.keyword, ywxh: this.ywxh, houseType: this.ywdy.hddy.llywmc.indexOf('存量房') != -1 ? '存量房' : '' })
+					.post('/v2/business/bdc/house/list', { ...this.keyword, ywxh: this.ywxh, houseType: this.ywdy.hddy.llywmc.indexOf('存量房') != -1 ? '存量房' : '',...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc} })
 					.then(async res => {
 						if (res.length > 0) {
 							this.searchedKeyword = JSON.parse(JSON.stringify(this.keyword));

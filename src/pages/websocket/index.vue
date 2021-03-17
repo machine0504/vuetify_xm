@@ -29,21 +29,35 @@ export default {
           },
           onOpen: function (conn) {},
           onMessage: function (conn, msg) {
-            if (JSON.parse(msg).name == "signature") {
+            if (
+              JSON.parse(msg).name == "signature" ||
+              JSON.parse(msg).name == "signbitKycFn"
+            ) {
               let name = JSON.parse(msg).name;
               let uuid = JSON.parse(msg).uuid;
-              that.signature(name, conn, uuid);
+              let grInfo = JSON.parse(msg).gr;
+              that.signature(name, conn, uuid, grInfo);
             } else if (JSON.parse(msg).name == "bitKycFn") {
               let hddy = JSON.parse(msg).hddy;
               let grInfo = JSON.parse(msg).grInfo;
               let uuid = JSON.parse(msg).uuid;
               that.bitKycFn(hddy, grInfo, conn, uuid);
-            } else if (JSON.parse(msg).name == "cardOCR") {
+            } else if (
+              JSON.parse(msg).name == "cardOCR" ||
+              JSON.parse(msg).name == "cardbitKycFn"||
+              JSON.parse(msg).name == "bankcardOCR"
+            ) {
+              let name = JSON.parse(msg).name;
               let uuid = JSON.parse(msg).uuid;
-              that.cardOCR(conn, uuid);
+              that.cardOCR(name, conn, uuid);
             } else if (JSON.parse(msg).name == "shareCode") {
               let uuid = JSON.parse(msg).uuid;
               that.shareCode(conn, uuid);
+            } else if (JSON.parse(msg).name == "detail") {
+              let ywbh = JSON.parse(msg).ywbh;
+              let ywxh = JSON.parse(msg).ywxh;
+              let uuid = JSON.parse(msg).uuid;
+              that.detail(conn, ywbh, ywxh, uuid);
             } else if (JSON.parse(msg).name == "token") {
               //存储token信息
               localStorage.setItem("isToken", JSON.parse(msg).value);
@@ -75,23 +89,49 @@ export default {
     }
   },
   methods: {
-    async signature(name, conn, uuid) {
+    async signature(name, conn, uuid, grInfo) {
       if (window.cordova) {
-        await this.$signature(name)
-          .then(async (res) => {
-            this.wsserver.send(
-              { uuid: conn.uuid },
-              JSON.stringify({
-                name: "signature",
-                value: res,
-                uuid: uuid,
-              })
-            );
-          })
-          .catch(async (err) => {});
+        if (name == "signature") {
+          await this.$signature(name)
+            .then(async (res) => {
+              this.wsserver.send(
+                { uuid: conn.uuid },
+                JSON.stringify({
+                  name: "signature",
+                  value: res.split(',')[1],
+                  uuid: uuid,
+                })
+              );
+            })
+            .catch(async (err) => {});
+        } else {
+          await window.bitPlugins
+            .bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm })
+            .then(async (res) => {
+              if (res.msg == "活体核验成功") {
+                await this.$signature(name)
+                  .then(async (res) => {
+                    this.wsserver.send(
+                      { uuid: conn.uuid },
+                      JSON.stringify({
+                        name: "signature",
+                        value: res,
+                        uuid: uuid,
+                      })
+                    );
+                  })
+                  .catch(async (err) => {});
+              } else {
+                this.$message.error(res.msg);
+              }
+            })
+            .catch((err) => {
+              this.$message.error(err);
+            });
+        }
       }
     },
-    async bitKycFn(hddy, grInfo, uuid) {
+    async bitKycFn(hddy, grInfo, conn, uuid) {
       if (window.cordova) {
         await this.$bit.bitKycFn(hddy, grInfo).then(async (res) => {
           this.wsserver.send(
@@ -108,11 +148,12 @@ export default {
         });
       }
     },
-    async cardOCR(conn, uuid) {
+    async cardOCR(name, conn, uuid) {
       if (window.cordova) {
         this.$router.push({
           path: `/cardOCR`,
           query: {
+            name: name,
             uuid: conn.uuid,
             uuid1: uuid,
           },
@@ -130,6 +171,26 @@ export default {
         await this.$bit.router.replace("/share", {
           share: encodeURIComponent(`http://www.baidu.com`),
           shareType: sessionId,
+        });
+      }
+    },
+    //查看详情
+    async detail(conn, ywbh, ywxh, uuid) {
+      if (window.cordova) {
+        this.wsserver.send(
+          { uuid: conn.uuid },
+          JSON.stringify({
+            name: "detail",
+            value: "操作成功",
+            uuid: uuid,
+          })
+        );
+        this.$router.push({
+          path: `/detail_staff`,
+          query: {
+            ywbh: ywbh,
+            ywxh: ywxh,
+          },
         });
       }
     },

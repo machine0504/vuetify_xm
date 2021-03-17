@@ -172,14 +172,10 @@ export default {
 				await this.$loading.show();
 				this.pageData.currPageNo++;
 				this.listLoad = true;
-				await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
+				await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 					this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 					await this.$loading.hide();
-					if(res.zh1.length==0){
-						this.listLoad = true;
-					}else{
-						this.listLoad = false;
-					}	
+					this.listLoad = false;
 				})
 			}
 		},
@@ -238,14 +234,10 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(btnFn){
-			await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData},{bitload:false}).then(async res=>{
+			await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 				this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				console.log(this.listData.length,this.pageData.pageSize)
-				if(res.zh1.length==0){
-					this.listLoad = true;
-				}else{
-					this.listLoad = false;
-				}
+				this.listLoad = false;
 				if(btnFn){
 					this.btnTypeFn();
 				}else{
