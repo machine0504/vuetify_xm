@@ -170,15 +170,26 @@
 				</v-card>
 			</v-dialog>
 		</template>
+		<template>
+			<img style="width: 524px;height: 394px;" class="xform" src="http://127.0.0.1:38088/video=stream&camidx=0"/>
+			<br/>
+			<br/>
+			<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="warning" @click="GetVideoStatus()">获取设备状态</v-btn>
+			<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="warning" @click="GetResolution()">获取分辨率</v-btn>
+			<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="warning" @click="SetResolution()">分辨率</v-btn>
+			<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="warning" @click="GrabImage()">拍照</v-btn>
+		</template>
 	</div>
 </template>
 
 <script>
+	import axios from "axios";
 export default {
 	name: 'list_clf',
 	components: {},
 	data() {
 		return {
+			http:null,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad: true,
@@ -202,10 +213,37 @@ export default {
 			},
 			dwlistDialog:false,
 			dwlistData:[],
-			externalDevices:null
+			externalDevices:null,
+			camidx:'0',// "0" 代表采集文档摄像头的图像 "1" 代表采集人像摄像头的图像 "2" 代表采集第二人像摄像头的图像
+			resolutionOptions:[]
 		};
 	},
-	created() {},
+	created() {
+		this.http = axios.create();
+		this.http.interceptors.request.use(
+		  (config) => {
+		    config.headers["Content-Type"] = "text/plain;application/json;application/x-www-form-urlencoded; charset=UTF-8";
+		    if (config.method === "post") {
+		      config.data = JSON.stringify(config.data);
+		    }
+		    return config;
+		  },
+		  (error) => {
+		    return Promise.reject(error);
+		  }
+		);
+		this.http.interceptors.response.use(
+		  async (response) => {
+		    let res = response.data;
+		    if (res.code=='0') {
+		      return Promise.resolve(res);
+		    } else {
+		      return Promise.reject(res);
+		    }
+		  },
+		  (error) => Promise.reject(error)
+		);
+	},
 	watch: {
 		showSelect(val) {
 			this.headerFn(val);
@@ -222,7 +260,73 @@ export default {
 	async beforeRouteEnter(to, from, next) {
 		next();
 	},
-	methods: {
+	methods: {				
+		//获取设备状态
+		async GetVideoStatus(callback){
+			let params = {};
+			let url = "http://127.0.0.1:38088/video=status";
+			await this.http.post(url,params).then(res=>{
+				console.log(res)
+				if(res.video0=='run'){
+					if(callback){
+						callback();
+					}
+				}else if(res.video0!='run'){
+					this.$message.warning('高拍仪摄像头未启动!');
+				}else{
+					this.$confirm(JSON.stringify(res),[{text:'知道了'}]);
+				}
+			}).catch(err=>{
+				this.$message.warning('请先启动驱动程序!');
+			})
+		},
+		//获取分辨率 resolution
+		async GetResolution(callback){
+			let params = {type:'resolution',camidx:this.camidx};
+			let  url = "http://127.0.0.1:38088/param=get";
+			await this.http.post(url,params).then(res=>{
+				console.log(res)
+				this.resolutionOptions = res.resolution.split('|');
+				console.log(this.resolutionOptions)
+			})
+		},
+		//设置分辨率
+		async SetResolution(){
+			let params = {
+				camidx:this.camidx,
+				resolution:{
+					width:'1920',
+					height:'1080'
+				}
+			}
+			let url = "http://127.0.0.1:38088/param=set";
+			await this.http.post(url,params).then(res=>{
+				console.log(res)
+			})
+		},
+		
+		//拍照
+		async GrabImage(){
+			let params = {
+				camidx:this.camidx,
+				make_uuid:"0",//是否生成UUID
+				image_storage_info:{ 
+					xdpi:"200",//图像 dpi。默认"200"。
+					ydpi:"200",//图像 dpi。默认"200"。
+					jpg_quality:"72"//图片质量10-100
+				},
+				image_process_info:{
+					cut_type:"0",//切边方式："0"不切边：即不对页面进行裁剪 "1"自动切边：主要针对文档/证件采集时，根据材料边缘进行自动裁剪 "2" 自定义切边 "3" 书刊展平：对曲面书籍进行展平处理。 该功能仅对部分型号提供支持 "4" 人脸切边：对人脸自动进行裁剪       
+					multi_object:"1", //是否启用多图像输出，默认不启用。当 cut_type 为"1"时，可能会裁剪出多个子图像。此时该参数指示是否同时将这些图像输出，若否，则输出最大的图像。"0"或"false"：不启用,"1"或"true"：启用
+					rotate:"0",//旋转角度，必须为 90 的倍数，默认为"0"。
+				}
+			};
+			let url = "http://127.0.0.1:38088/video=grabimage";
+			this.http.post(url,params).then(res=>{
+				console.log(res)
+			})
+		},
+		
 		//初始化
 		async init() {
 			if (this.$route.query.ywxh) {
