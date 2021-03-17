@@ -9,7 +9,7 @@
       <v-form ref="form" v-model="valid">
         <v-card class="mb-5 blue lighten-5">
           <v-card-text>
-            <bit-res-word :obj="wordObj" :fthis="this" :ifEdit="isAdd" :isAdd="isChange"></bit-res-word>
+            <bit-res-word :obj="wordObj" :fthis="this" :ifEdit="isAdd" :isAdd="isChange" :iskfqy="grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1"></bit-res-word>
           </v-card-text>
         </v-card>
       </v-form>
@@ -37,9 +37,14 @@ export default {
       yw_obj: {},
       wordObj: {},
       savewordObj: {},
+      grInfo:{},
     }
   },
   created() {
+
+    let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+    this.grInfo = grInfo;
+
     this.$getTop();
     this.paramObj = this.$bit.router.get(this)
     console.log('列表至详细的参数', this.paramObj)
@@ -53,6 +58,13 @@ export default {
     }
     if(this.paramObj.copy_keyvalue){//拷贝过来，将实际文档值赋予组件对象
       this.wordObj.keyvalue = this.paramObj.copy_keyvalue;
+    }
+    if(this.paramObj.wdmc){//文档名称
+      this.wordObj.wdmc = this.paramObj.wdmc;
+    }
+    if(this.paramObj.wdlb){//文档类别
+      this.wordObj.wdlb = this.paramObj.wdlb;
+      this.isChange = true;
     }
     this.ywbh = this.paramObj.ywbh
     Vue.prototype.if_entered_detail = true;
@@ -118,6 +130,7 @@ export default {
 
         if('bg_tx' == this.ywdy){
           this.$http.post('/wd/changeWd', {
+            type: 'justmc',
             ywbh: this.ywbh ? this.ywbh : '',
             ywxh: this.ywxh,
             oldxh: this.oldxh,
@@ -142,6 +155,7 @@ export default {
           })
         }else{
           this.$http.post('/wd/addWd', {
+            type: 'justmc',
             ywbh: this.ywbh ? this.ywbh : '',
             ywxh: this.ywxh,
             ...this.savewordObj,

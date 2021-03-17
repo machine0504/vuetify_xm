@@ -755,6 +755,16 @@ export default {
     //////////////
     //签名
     //name=signature只进行签名 需进行人脸核身签名时需传入参数 name=signbitKycFn grInfo={grqch:'',zjhm:''}
+    /*
+      参数实列:{
+        gr:{
+          grqch:xxx,
+          zjhm:xxx
+        },
+        name:signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+        uuid:xxx
+      }
+    */
     async signature(gr, name = "signature", uuid = "123456") {
       console.log("签名个人信息:", gr);
       return new Promise((resolve, reject) => {
