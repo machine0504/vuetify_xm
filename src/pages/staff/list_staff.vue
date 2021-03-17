@@ -589,7 +589,7 @@ export default {
 		async searchFn1() {
 			
 			this.externalDevices.signature({sss:111}).then(res=>{
-				//console.log("签字返回：",res)
+				console.log("签字返回：",res)
 			})
 			// this.externalDevices.cardOCR().then(res=>{
 			// 	console.log(res)
