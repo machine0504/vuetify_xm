@@ -588,8 +588,8 @@ export default {
 		//4.选择身份以人查房
 		async searchFn1() {
 			
-			this.externalDevices.signature({sss:111}).then(res=>{
-				//console.log("签字返回：",res)
+			this.externalDevices.signature({grqch:'王小天',zjhm:'513021198907262174'}).then(res=>{
+				console.log("签字返回：",res)
 			})
 			// this.externalDevices.cardOCR().then(res=>{
 			// 	console.log(res)

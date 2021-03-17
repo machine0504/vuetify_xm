@@ -41,7 +41,7 @@
           <template>
 						<div class="content-div" v-if="connectOk">
 							<div class="info-div">
-								<div class="l"><span style="font-weight: 600;">当前功能：</span><span>{{resData.dqca}}</span></div>
+								<div class="l"><span style="font-weight: 600;">当前功能：</span><span>{{resData.dqca}}{{resData.isRes}}</span></div>
 								<div class="c" style="display: flex;" v-if="resData.grInfo">
 									<span style="font-weight: 600;">姓名：</span><span>{{resData.grInfo.grqch}}</span>
 									<span style="width: 20px;"></span>
@@ -57,17 +57,14 @@
 							<!-- 签名 -->
 							<template>
 								<div class="res-div">
-									<img style="width: 524px;height: 394px;" class="xform" src="http://127.0.0.1:38088/video=stream&camidx=0"/>
-									<!-- <v-progress-circular v-if="!signatureImg" :size="72" :width="5" color="grey" indeterminate></v-progress-circular>
-									<img v-else :src="'data:image/png;base64,'+signatureImg"> -->
+									<!-- <img style="width: 524px;height: 394px;" class="xform" src="http://127.0.0.1:38088/video=stream&camidx=0"/> -->
+									<v-progress-circular v-if="!resData.isRes" :size="72" :width="5" color="grey" indeterminate></v-progress-circular>
+									<img v-else :src="'data:image/jpeg;base64,'+resData.resSignImg">
 								</div>
 								<div class="btn-div">
-									<template v-if="signatureImg">
-										<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="error" @click="resData.cancelBtn">取消操作</v-btn>
-										<div>
-											<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="warning" @click="resData.againBtn">重签</v-btn >
-											<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="resData.confirmBtn">确认</v-btn >	
-										</div>
+									<template  v-if="resData.isRes">
+										<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="warning" @click="resData.cancelBtn">取消</v-btn>
+										<v-btn class="connect-btn mb-1 ml-2 mt-1" large color="primary" @click="resData.confirmBtn">确认</v-btn >	
 									</template>
 								</div>
 							</template>
@@ -88,7 +85,19 @@ export default {
     return {
       deviceType: "pingban",
 			
-			resData:{},
+			resData:{
+				dqca:'无',
+				grInfo:{
+					grqch:'',
+					zjhm:''
+				},
+				isRes:false,
+				resSignImg:'',
+				resIDCardImg:'',
+				resKYCImg:'',
+				cancelBtn:()=>{this.cancelFn()},
+				confirmBtn:()=>{}
+			},
       peripheralDialog: false,
       connectLoadingShow: false,
       connectState: "",
@@ -146,8 +155,10 @@ export default {
 					zjhm:''
 				},
 				isRes:false,
-				cancelBtn:()=>{this.cacelFn()},
-				againBtn:()=>{},
+				resSignImg:'',
+				resIDCardImg:'',
+				resKYCImg:'',
+				cancelBtn:()=>{this.cancelFn()},
 				confirmBtn:()=>{}
 			}
 		},
@@ -461,12 +472,10 @@ export default {
     async signYitiji(gr) {
       return new Promise((resolve, reject) => {
         this.goIndexPage().then(async () => {
-          this.goSignPage().then(async () => {
-            await this.readSignImg()
-              .then(async (res) => {
+          await this.goSignPage().then(async () => {
+            await this.readSignImg().then(async (res) => {
                 resolve(res);
-              })
-              .catch((err) => {
+              }).catch((err) => {
                 reject(err);
               })
           });
@@ -679,11 +688,12 @@ export default {
       this.peripheralDialog = false;
     },
 		//取消 操作
-		async cacelFn(){
+		async cancelFn(){
 			if(this.pageInfo=='平板'){
 				
 			}else{
 				this.goIndexPage();
+				this.closeFn();
 			}
 		},
     ///////////////
@@ -695,6 +705,7 @@ export default {
         if (this.deviceType == "pingban") {
           //平板
           if (!window.cordova) {
+						this.resData.dqca = '签名';
             this.websocket.send(
               JSON.stringify({
                 name: name, //websocketServer执行事件依据
@@ -707,31 +718,26 @@ export default {
             };
           }
         } else {
-					
-					this.http.post('http://127.0.0.1:38088/video=grabimage',{"camidx":"0","make_uuid":"1","image_storage_info":{ "xdpi":"200", "ydpi":"200", "jpg_quality":"60" },"image_process_info":{"cut_type":"1", "multi_object":"1", "rotate":"0"}}).then(res=>{
-						console.log(111111,res)
-					})
-					
-					// this.resData.dqca = '签名';
-					// //this.resData.grInfo = gr;
-     //      this.signYitiji(gr)
-     //        .then((res) => {
-					// 		this.signatureImg = res.img;
-					// 		this.resData.againBtn = ()=>{
-					// 			this.signature(gr)
-					// 		}
-					// 		this.resData.confirmBtn = ()=>{
-					// 			resolve(res)
-					// 		}
-					// 		this.openFn();
-     //        })
-     //        .catch((err) => {
-     //          reject(err);
-     //        });
+					this.resData.dqca = '签名';
+					 this.resData.grInfo = gr;
+           this.signYitiji(gr).then(async (res) => {
+						 console.log('组件签名获取的数据:',res,this.resData)
+							this.resData.resSignImg = res.img;
+							this.resData.confirmBtn = ()=>{
+								this.closeFn();
+								resolve(res);
+							}
+							this.resData.isRes = true;
+							this.openFn();
+							
+						 }).catch((err) => {
+							 reject(err);
+            });
         }
       });
     },
-    //人脸识别
+    
+		//人脸识别
     async bitKycFn(
       gr,
       name = "bitKycFn",
@@ -800,7 +806,7 @@ export default {
         }
       });
     },
-    //二维码
+    //二维码shareCode（123）
     async shareCode(name = "shareCode", uuid = "123456") {
       if (!window.cordova) {
         this.websocket.send(
@@ -851,13 +857,10 @@ export default {
     );
     this.http.interceptors.response.use(
       async (response) => {
-        console.log(1,response);
         let res = response.data;
         if (res.type == "success"||res.code=='0') {
-          console.log(2,res);
           return Promise.resolve(res.data);
         } else {
-          console.log(res.msg);
           return Promise.reject(res.msg);
         }
       },
@@ -946,7 +949,7 @@ export default {
 .btn-div{
 	width: 100%;
 	display: flex;
-	justify-content: space-between;
+	justify-content: flex-end;
 	align-items: center;
 	height: 44px;
 }
