@@ -364,18 +364,52 @@ export default {
 		},
 		//外设签名(先实名在签字)
 		async signature(gr){
-			this.bitKycFn(gr,async()=>{
-				await this.externalDevices.signature(gr).then(res=>{
-					console.log('签字信息:',res)
+			if(this.data.ywbh){
+				let params = {
+					gr:{
+					  grqch:gr.grqch,
+					  zjhm:gr.zjhm,
+						zjlb:gr.zjlb
+					},
+				  name:'signbitKycFn',//signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+				  uuid:this.$bit.uuid()
+				}
+				await this.externalDevices.signature(params).then(async res=>{
+					await this.$loading.show();
+					this.$http.post('/file/upload', {
+						zjxh: 15,
+						ywbh: this.data.ywbh,
+						zjmc: '电子签名',
+						ywmcxh: -1,
+						czzt: gr.grqch,
+						czztdm: gr.zjhm,
+						imgdata: res.value.img,
+						suffix: 'png'
+					}, { bitload: false }).then(async res => {
+						await this.$loading.hide();	
+					}).catch(async err=>{
+						await this.$loading.hide();
+					});
 				})
-			});
+			}else{
+				this.$confirm('未获取到业务编号!',[{text:'知道了'}])
+			}	
 		},
 		//外设实名
-		async bitKycFn(gr,callback){
-			await this.externalDevices.bitKycFn(gr).then(res=>{
-				console.log('实名结果:',res)
-				if(callback){
-					callback();
+		async bitKycFn(gr){
+			let params = {
+				gr:{
+				  grqch:gr.grqch,
+				  zjhm:gr.zjhm,
+					zjlb:gr.zjlb
+				},
+			  name:'bitKycFn',
+				hddy:{sfrmrz:1},
+			  uuid:this.$bit.uuid()
+			}
+			await this.externalDevices.bitKycFn(params).then(async res=>{
+				if(res.value.result){
+					await this.$message.success('认证对比通过!');
 				}
 			})
 		},
