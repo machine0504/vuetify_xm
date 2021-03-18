@@ -921,7 +921,45 @@ export default {
 				//抵押权转移 目前已登发起 买卖抵开发商
 				if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					//20210117 第一次分享的时候 抵押人都可以分享给抵押权人 且不需要抵押人同意			
-					if(this.confirmData.isYD=='是'&&this.modulesData.xgr.yd_xgr&&this.modulesData.xgr.yd_xgr.dwlb!='开发企业'&&(this.confirmData.jdQlrLen==0||this.confirmData.jd_hasty!='是')){
+					//买卖抵的时候 抵押 谁发起谁提交
+					if(this.ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1){
+						if(this.confirmData.isFQR=='是'){
+							console.log('0000')
+							this.btnType = {
+								tip: `请确认以上信息,如实无误!`,
+								btns:[
+									{
+										str: `提交管理部门审核`,
+										color: '#FF9652',
+										fn: async () => {
+											if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
+											//pc下签字
+												if(this.$bit.deviceType=='PC'){
+														this.qianZiScan=true
+														this.signType=1
+												}
+												else{
+													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+														await this.$bit.signature(this.ywbh).then(async res2=>{
+															await this.$loading.show();
+															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																await this.$loading.hide();
+																await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																			await this.$bit.router.replace('/list_lsjl');
+																		}
+																	}
+																]);
+															})
+														})
+													})
+												}	
+											}
+										}
+									}
+								]
+							}
+						}	
+					}else if(this.confirmData.isYD=='是'&&this.modulesData.xgr.yd_xgr&&this.modulesData.xgr.yd_xgr.dwlb!='开发企业'&&(this.confirmData.jdQlrLen==0||this.confirmData.jd_hasty!='是')){
 						console.log('9')
 						this.btnType = {
 							tip: `请确认以上信息,如实无误!`,
