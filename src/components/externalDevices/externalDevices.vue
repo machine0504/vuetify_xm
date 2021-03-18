@@ -797,7 +797,10 @@ export default {
     */
     async signature(data) {
       return new Promise((resolve, reject) => {
-        if (this.deviceType == "pingban") {
+				if(!this.connectOk){
+					this.$message.warning('请先链接设备!');
+					reject('请先链接设备!');
+				}else if (this.deviceType == "pingban") {
           //平板
           if (!window.cordova) {
             this.resDataResetFn();
@@ -890,7 +893,10 @@ export default {
     */
     async bitKycFn(data) {
       return new Promise((resolve, reject) => {
-        if (this.deviceType == "pingban") {
+        if(!this.connectOk){
+        	this.$message.warning('请先链接设备!');
+        	reject('请先链接设备!');
+        }else if (this.deviceType == "pingban") {
           //平板
           if (!window.cordova) {
 						this.resDataResetFn();
@@ -935,8 +941,11 @@ export default {
     */
     async cardOCR(data) {
       return new Promise((resolve, reject) => {
-        let value = {};
-        if (this.deviceType == "pingban") {
+				let value = {};
+        if(!this.connectOk){
+        	this.$message.warning('请先链接设备!');
+        	reject('请先链接设备!');
+        }else if (this.deviceType == "pingban") {
           //平板
           if (!window.cordova) {
 						this.resDataResetFn();
@@ -976,7 +985,10 @@ export default {
     },
     //二维码shareCode（123）
     async shareCode(name = "shareCode", uuid = "123456") {
-      if (!window.cordova) {
+      if(!this.connectOk){
+      	this.$message.warning('请先链接设备!');
+      	reject('请先链接设备!');
+      }else if (!window.cordova) {
         this.websocket.send(
           JSON.stringify({
             name: name, //websocketServer执行事件依据
@@ -988,7 +1000,10 @@ export default {
     //查看详情
     async detail(name = "detail", uuid = "123456", ywbh, ywxh) {
       return new Promise((resolve, reject) => {
-        if (this.deviceType == "pingban") {
+        if(!this.connectOk){
+        	this.$message.warning('请先链接设备!');
+        	reject('请先链接设备!');
+        }else if (this.deviceType == "pingban") {
           //平板
           if (!window.cordova) {
             this.websocket.send(

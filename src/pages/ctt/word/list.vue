@@ -203,10 +203,17 @@
 					"wdlb": _item.wdlb,
 					"wdmc": _item.wdmc,
 					"wdbm": _item.wdbm,
+					"keyvalue":_item.keyvalue,
 					...this.wordObj,
 				}).then(res => {
 						this.yw_obj = res;
 						this.wordObj = res;
+						if(this.wordObj&&this.wordObj.wdmc&&this.wordObj.wdmc.lastIndexOf("【")!==-1){
+							this.wordObj.wdqz=this.wordObj.wdmc.substr(0,this.wordObj.wdmc.lastIndexOf("【"))
+							this.wordObj.wdhz=this.wordObj.wdmc.substr(this.wordObj.wdmc.lastIndexOf("【"))
+						}else{
+							this.wordObj.wdqz=this.wordObj.wdmc
+						}
 						this.$bit.router.push('/ctt/word/change', {
 							ywdy: "bg_tx",
 							ywbh: res.ywbh,
