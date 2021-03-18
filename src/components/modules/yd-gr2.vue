@@ -113,6 +113,20 @@
 											<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="代理人全称" v-model="gr.grqch"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-select
+												:disabled="!canEdit() && +gr.sfyx != 1" 
+												noDefault
+												required 
+												auto-grow 
+												label="证件名称" 
+												v-model="gr.zjlb" 
+												:items="tempSelectList.zjzl_ty" 
+												itemValue="dickey" 
+												itemText="dicvalue" 
+												:rules="formRules.NOEmpty"
+											></bit-select>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -296,7 +310,7 @@ export default {
 				qllb: this.ywdy.hddy.hdczqllb,
 				grlb: this.dllbOpts[0].dicKey,
 				grqch: '',
-				zjlb: '',
+				zjlb: '居民身份证',
 				zjhm: '',
 				lxdh: '',
 				hj: '',
