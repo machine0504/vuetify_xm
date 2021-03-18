@@ -74,6 +74,14 @@ export default {
       type: Boolean,
       default: false
     },
+    wdmc: {
+      type: String,
+      default: ""
+    },
+    wdhz: {
+      type: String,
+      default: ""
+    },
     // keyvalue: {
     // 	type: Array,
     // 	default:() => ([{}])
@@ -81,8 +89,6 @@ export default {
   },
   data() {
     return {
-      wdmc: '',
-      wdhz: '',
       //校验规则
       validateRules: {
         ...validateRules
@@ -91,12 +97,9 @@ export default {
   },
   created() {
     console.log("公共文档组件", this.obj)
-    if(this.obj&&this.obj.wdmc&&this.obj.wdmc.lastIndexOf("【")!==-1){
-      this.wdmc=this.obj.wdmc.substr(0,this.obj.wdmc.lastIndexOf("【"))
-      this.wdhz=this.obj.wdmc.substr(this.obj.wdmc.lastIndexOf("【"))
-    }else{
-      this.wdmc=this.obj.wdmc
-    }
+  },
+  comments:{
+
   },
   methods: {
     wdmcChange(){

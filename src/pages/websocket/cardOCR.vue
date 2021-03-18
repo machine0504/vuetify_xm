@@ -244,7 +244,7 @@ export default {
               if (that.$route.query.name == "bankcardOCR") {
                 that.$http
                   .post("/idcardorc/backCardOrc", {
-                    backCard: imageData,
+                    backCard: that.valueUrl.split(",")[1],
                   })
                   .then((res) => {
                     that.$refs.inputer.value = "";
@@ -272,7 +272,7 @@ export default {
                 //身份证识别
                 that.$http
                   .post("/idcardorc/idcardOrc", {
-                    idcardstr: imageData,
+                    idcardstr: that.valueUrl.split(",")[1],
                   })
                   .then((res) => {
                     that.$refs.inputer.value = "";
@@ -369,7 +369,7 @@ export default {
       if (this.$route.query.name == "bankcardOCR") {
         await this.$http
           .post("/idcardorc/backCardOrc", {
-            backCard: imageData,
+            backCard: dataURL.split(',')[1],
           })
           .then((res) => {
             this.wsserver.send(
@@ -396,7 +396,7 @@ export default {
         //身份证识别
         await this.$http
           .post("/idcardorc/idcardOrc", {
-            idcardstr: imageData,
+            idcardstr: dataURL.split(',')[1],
           })
           .then((res) => {
             //读取身份证脸核身
