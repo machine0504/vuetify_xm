@@ -38,7 +38,7 @@
 						  color="error"
 						  @click="carmerShow=false"
 						  v-if="grInfo.dqdwlb.indexOf('资规') != -1 && $bit.deviceType == 'PC'&&carmerShow"
-						  >停止高拍仪</v-btn
+						  >关闭高拍仪</v-btn
 						>
             <v-btn
               color="primary"
