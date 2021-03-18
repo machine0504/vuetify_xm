@@ -21,6 +21,9 @@ const EMS_LIST_NO = ['连云港','盐城'];
 //交易者性质
 const JYZXZ_LIST = ['体验区','北海'];
 const JYZXZ_LIST_NO = [];
+//禁止抵押财产转让
+const JZDYCCZR_LIST = ['体验区','盐城'];
+const JZDYCCZR_LIST_NO = [];
 
 //================//
 //===== 方法 =====//
@@ -85,6 +88,14 @@ const showJYZXZ = ()=>{
 		return false;
 	}
 }
+//禁止抵押财产转让
+const showJZDYCCZR = ()=>{
+	if(containVersionTypeFn(JZDYCCZR_LIST,JZDYCCZR_LIST_NO)){
+		return true;
+	}else{
+		return false;
+	}
+}
 
 
 
@@ -94,5 +105,6 @@ export default{
 	showSZC,
 	showHJ,
 	showEMS,
-	showJYZXZ
+	showJYZXZ,
+	showJZDYCCZR
 }

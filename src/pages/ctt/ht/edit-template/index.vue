@@ -255,7 +255,7 @@
 
         <!--输入框编辑dialog-->
         <v-dialog v-model="editInputConfigDialog"
-                  max-width="500">
+                  max-width="1000">
             <v-card>
                 <v-card-title class="headline">输入项配置</v-card-title>
                 <v-card-text class="pa-0">
@@ -271,16 +271,19 @@
                                          label="自由输入"
                                          color="red"
                                          hide-details
+                                         v-if="freeinput"
                                 ></v-radio>
                                 <v-radio :value="INPUT_TYPE_FREE_INPUT_WITH_HISTORY"
                                          label="读取历史数据"
                                          color="red"
                                          hide-details
+                                         v-if="historyinput"
                                 ></v-radio>
                                 <v-radio :value="INPUT_TYPE_USE_YW_INFO"
                                          label="读取申请数据"
                                          color="red"
                                          hide-details
+                                         v-if="useywinput"
                                 ></v-radio>
                             </v-radio-group>
                         </v-col>
@@ -292,11 +295,13 @@
                     <v-row v-if="tmpInputConfigInputType !== INPUT_TYPE_USE_YW_INFO "
                            class="mx-8">
                         <v-col class="px-0">
-                            <v-text-field v-model="tmpInputConfig.value"
+                            <v-textarea v-model="tmpInputConfig.value"
                                           outlined
-                                          dense
+                                          auto-grow
+                                          single-line
+                                          clearable
                                           hide-details
-                                          prefix="默认值："></v-text-field>
+                                          prefix="默认值："></v-textarea>
                         </v-col>
                     </v-row>
                     <v-divider class="mt-2"></v-divider>
@@ -304,6 +309,7 @@
                 <v-card-actions>
                     <v-btn color="error"
                            class="ml-4"
+                           v-if="deleteinput"
                            @click="deleteHtInput">删除
                     </v-btn>
                     <v-spacer></v-spacer>
@@ -376,7 +382,7 @@
         </v-dialog>
 
         <!--保存按钮-->
-        <v-btn v-if="isEditable"
+        <v-btn v-if="isEditable||caninput"
                @click="saveBtnClick"
                style=""
                fixed
@@ -509,6 +515,13 @@ export default {
             //删除table dialog控制
             deleteTableDialogModel: false,
             tmpTableDom: null,
+            //是否可填写
+            caninput: false,
+            freeinput:true,
+            historyinput:true,
+            useywinput:true,
+            deleteinput:true,
+            grInfo:{},
         }
     },
     methods: {
@@ -1017,8 +1030,10 @@ export default {
          * @param event
          */
         pictureClickEventHandler(event) {
-            if (!this.isEditable) {
-                return
+            if(!this.caninput){
+                if (!this.isEditable) {
+                    return
+                }
             }
             let inputId = event
             if (event instanceof Event) {
@@ -1038,8 +1053,10 @@ export default {
          * @param event
          */
         inputClickEventHandler(event) {
-            if (!this.isEditable) {
-                return
+            if(!this.caninput){
+                if (!this.isEditable) {
+                    return
+                }
             }
             let inputId = event
             if (event instanceof Event) {
@@ -1054,8 +1071,26 @@ export default {
                 inputConfig = this.getDefaultInputConfigObj(inputId)
                 this.inputCfgInfo[inputId] = inputConfig
             }
+            if(this.caninput){
+                if(inputConfig.inputType === INPUT_TYPE_USE_YW_INFO){
+                    return
+                }
+                this.useywinput=false
+                this.deleteinput=false
+                if(inputConfig.inputType ===INPUT_TYPE_FREE_INPUT ){
+                    this.freeinput=true
+                    this.historyinput=false
+                }
+                if(inputConfig.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY){
+                    this.freeinput=false
+                    this.historyinput=true
+                }
+            }
 
             this.tmpInputConfig = {...inputConfig,valueKey: {...inputConfig.valueKey}}
+            if(this.tmpInputConfig.value){
+                this.tmpInputConfig.value=this.tmpInputConfig.value.replace(/<br>/g, '\n').replace(/&#12288;/g, '&nbsp;&nbsp;&nbsp;').replace(/&nbsp;/g, ' ')
+            }
             this.tmpInputConfigInputType = inputConfig.inputType
             this.editInputConfigDialog = true
         },
@@ -1064,8 +1099,10 @@ export default {
          * @param event
          */
         checkboxClickEventHandler(event) {
-            if (!this.isEditable) {
-                return
+            if(!this.caninput){
+                if (!this.isEditable) {
+                    return
+                }
             }
             let checkboxId = event
             if (event instanceof Event) {
@@ -1088,8 +1125,10 @@ export default {
          * @param event
          */
         switchClickEventHandler(event) {
-            if (!this.isEditable) {
-                return
+            if(!this.caninput){
+                if (!this.isEditable) {
+                    return
+                }
             }
             let switchId = event
             if (event instanceof Event) {
@@ -1134,21 +1173,32 @@ export default {
                 }
             }
 
-
             this.inputCfgInfo[this.tmpInputConfig.id] =  this.tmpInputConfig
             let inputDom = document.getElementById( this.tmpInputConfig.id)
-            //在编辑默认模式下，所有输入框不可编辑
-            if (inputDom) {
-                inputDom.contentEditable = 'false'
-                this.setInputDomInnerText(inputDom, this.getTextOnInputInEditMod( this.tmpInputConfig))
-                inputDom.classList.remove('color-red')
-                inputDom.classList.remove('color-blue')
-                inputDom.classList.add(this.getColorOnInputInEditMod(this.tmpInputConfig))
-            }
-            this.tmpInputConfig = {}
-            this.tmpInputConfigInputType = INPUT_TYPE_FREE_INPUT_WITH_HISTORY
-            this.editInputConfigDialog = false
+                //在编辑默认模式下，所有输入框不可编辑
+                if (inputDom) {
+                    inputDom.contentEditable = 'false'
+                    if(this.caninput&&this.tmpInputConfig.value&&this.tmpInputConfig.value!==''){
+                        let repTmpInputValue=this.tmpInputConfig.value
+                        repTmpInputValue=repTmpInputValue.replace(/\n/g, '<br>').replace(/ /g, '&nbsp;').replace(/&nbsp;&nbsp;&nbsp;/g, '&#12288;')
+                        this.inputCfgInfo[this.tmpInputConfig.id] = {
+                            ...this.inputCfgInfo[this.tmpInputConfig.id],
+                            value: repTmpInputValue
+                        }
+                        this.setInputDomInnerText(inputDom, repTmpInputValue,true)
+                    }else {
+                        this.setInputDomInnerText(inputDom, this.getTextOnInputInEditMod(this.tmpInputConfig))
+                    }
+                    inputDom.classList.remove('color-red')
+                    inputDom.classList.remove('color-blue')
+                    inputDom.classList.add(this.getColorOnInputInEditMod(this.tmpInputConfig))
+                }
+                this.tmpInputConfig = {}
+                this.tmpInputConfigInputType = INPUT_TYPE_FREE_INPUT_WITH_HISTORY
+                this.editInputConfigDialog = false
+
         },
+
         editInputTypeDialogCancel(){
             this.tmpInputConfig = {}
             this.tmpInputConfigInputType = INPUT_TYPE_FREE_INPUT_WITH_HISTORY
@@ -1269,7 +1319,13 @@ export default {
 
                 //添加inputCfg
                 for (let key in this.inputCfgInfo) {
-                    keyValueList.push(inputConfig2KeyValue(this.inputCfgInfo[key]))
+                    if(this.caninput) {//开发企业录入内容
+                        if(this.inputCfgInfo[key].inputType !== INPUT_TYPE_USE_YW_INFO){
+                            keyValueList.push(inputConfig2KeyValue(this.inputCfgInfo[key]))
+                        }
+                    }else{
+                        keyValueList.push(inputConfig2KeyValue(this.inputCfgInfo[key]))
+                    }
                 }
 
                 //添加checkboxCfg
@@ -1283,6 +1339,9 @@ export default {
                 }
 
                 let wdObj = {...this.wdObj, keyvalue: keyValueList}
+                if(this.caninput){//开发企业录入内容
+                   wdObj.type='justvalue'
+                }
                 let resp
 				if(this.$route.query.type === 'bg'){
 					resp = await changeWd(wdObj)
@@ -1325,9 +1384,14 @@ export default {
         /**
          *  设置输入框显示文本
          */
-        setInputDomInnerText(dom, text) {
+        setInputDomInnerText(dom, text,islr) {
             if (text) {
-                dom.innerHTML = `${text}`
+                if(islr){
+                    dom.innerHTML = `&nbsp;${text}&nbsp;`
+                }else{
+                    dom.innerHTML = `${text}`
+                }
+
             } else {
                 dom.innerHTML = '&nbsp;&nbsp;&nbsp;&nbsp;'
             }
@@ -1371,6 +1435,9 @@ export default {
         this.templateId = this.$route.query.wdbm
         console.log(this.templateId)
 
+        let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+        this.grInfo = grInfo;
+
         let content = this.initEditContent()
         //查询模版配置信息
         if (this.templateId) {
@@ -1391,6 +1458,13 @@ export default {
             //根据报文判断是否可编辑
             if (this.$route.query.type === 'bg' || (resp.zt === 0 && resp.hdwzh === '首活动'&& this.$route.query.type != 'zx')) {
                 this.isEditable = true
+            }
+            if(this.isEditable){
+                if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1){
+                    this.caninput=true
+                    this.isEditable=false
+                }
+
             }
 
             resp.keyvalue = resp.keyvalue || []

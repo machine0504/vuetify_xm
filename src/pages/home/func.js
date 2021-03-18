@@ -234,7 +234,9 @@ function menuRouter3(res, typeArray, shzt) {
 												// 	sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_tlxx');
 												// } 
 												if(JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'||JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='住建/房管'||JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='法院'){
-                            sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_staff');
+                            if(sunItem.xtmc=='一体化'){
+															sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_staff');
+														}
                         }
                         Vue.prototype.$bit.router.push(
                             sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true

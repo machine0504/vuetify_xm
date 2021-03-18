@@ -14,17 +14,20 @@
 			<v-card class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
 				<v-card-text class="py-0">
 					<v-row>
-						<v-col cols="12" sm="12" md="6" lg="4">
+						<v-col cols="12" sm="12" md="6" lg="6">
 							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
 						</v-col>
-						<v-col cols="12" sm="12" md="6" lg="4">
+						<v-col cols="12" sm="12" md="6" lg="6">
 							<bit-input auto-grow label="业务名称" v-model="item.llywmc" disabled></bit-input>
 						</v-col>
-						<v-col cols="12" sm="12" md="6" lg="4">
+						<v-col cols="12" sm="12" md="6" lg="6">
 							<bit-input auto-grow label="文档类别" v-model="item.wdlb" disabled></bit-input>
 						</v-col>
-						<v-col cols="12" sm="12" md="6" lg="4">
+						<v-col cols="12" sm="12" md="6" lg="6">
 							<bit-input auto-grow label="文档名称" v-model="item.wdmc" disabled></bit-input>
+						</v-col>
+						<v-col cols="12" sm="12" md="6" lg="6" v-if="grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1">
+							<bit-input auto-grow label="关联楼栋" v-model="item.shm" disabled></bit-input>
 						</v-col>
 						<!-- <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="文档编码" v-model="item.wdbm" disabled></bit-input>
@@ -32,7 +35,7 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<!-- <v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'"  color="primary" @click="shanchu(item)">{{$CT.CLEAN}}</v-btn> -->
+					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'"  color="red" @click="shanchu(item)">{{$CT.CLEAN}}</v-btn>
 					<v-btn v-if="item.hdwzh != '首活动'" color="primary" @click="shenpi(item, 'back')">{{$CT.BACK}}</v-btn>
 					<v-btn v-if="item.zt == 0" color="primary" @click="shenpi(item, 'submit')">{{$CT.SUBMIT}}</v-btn>
 					<v-btn color="primary" @click="detail(item)">{{$CT.DETAIL}}</v-btn>
@@ -53,10 +56,10 @@
 				<v-card class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
 						<v-row>
-							<v-col cols="12" sm="12" md="6" lg="4">
+							<v-col cols="12" sm="12" md="6" lg="6">
 								<bit-input auto-grow label="文档类别" v-model="item.wdlb" disabled></bit-input>
 							</v-col>
-							<v-col cols="12" sm="12" md="6" lg="4">
+							<v-col cols="12" sm="12" md="6" lg="6">
 								<bit-input auto-grow label="文档名称" v-model="item.wdmc" disabled></bit-input>
 							</v-col>
 						</v-row>
@@ -80,7 +83,7 @@
 				<bit-loadmore :more_status="more_status" @fatherFn="loadMore()" :list="ziyuanItems"></bit-loadmore>
 			</div>
 		</template>
-		<v-btn v-if="'xj_tx' == ywdy" color="blue darken-3" class="btn_fab_r_2" fab fixed dark right bottom @click="addOne()">
+		<v-btn v-if="'xj_tx' == ywdy&&grInfo.dwinfo.dwlb.indexOf('开发企业')===-1" color="blue darken-3" class="btn_fab_r_2" fab fixed dark right bottom @click="addOne()">
 			新建
 		</v-btn>
 		<!-- 填写意见 -->
@@ -102,8 +105,13 @@
 			dialog: {
 				flag: false
 			},
+			grInfo:{},
 		}),
 		created() {
+
+			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			this.grInfo = grInfo;
+
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
 			this.ywdy = this.$route.query.ywdy;
@@ -158,6 +166,29 @@
 				};
 				this.p_loadMore(this, "ziyuanItems", "/wd/queryWdList", postData, ifRefresh, null)
 			},
+			shanchu(_item) {
+				this.$confirm("确认清除?", [
+					{
+						text: "取消",
+						onPress: () => {
+							console.log("取消");
+						}
+					},
+					{
+						text: "确认",
+						onPress: () => {
+							this.$http.post('/wd/deleteWd', {
+								"ywbh": _item.ywbh,
+								"wdbm": _item.wdbm
+							}).then(res => {
+								this.$message.success("操作成功");
+								this.doFresh();
+							});
+						}
+					}
+				]);
+
+			},
 			//审批
 			shenpi(item, handle) {
 				this.click_item = item;
@@ -182,6 +213,7 @@
 							ywdl: res.ywdl,
 							ywxh: res.ywxh,
 							wdbm: res.wdbm,
+							wdmc: res.wdmc,
 							oldxh:res.xh,
 							oldwdbm: _item.oldwdbm,
 						}, true)
@@ -200,6 +232,7 @@
 							ywdl: res.ywdl,
 							ywxh: res.ywxh,
 							wdbm: res.wdbm,
+							wdmc: res.wdmc,
 							oldxh:res.xh,
 							oldwdbm: _item.oldwdbm,
 						}, true)
@@ -212,6 +245,7 @@
 					ywdl: this.ywdl,
 					ywxh: this.ywxh,
 					wdbm: _item.wdbm,
+					wdmc: _item.wdmc,
 					oldxh:_item.xh,
 				}, true)
 			},
@@ -229,6 +263,8 @@
 					ywdy: this.ywdy,
 					ywdl: this.ywdl,
 					ywxh: this.ywxh,
+					wdmc: this.grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1?(item.wdmc.indexOf("【")!=-1?item.wdmc:'【'+item.wdmc+'】'):"",
+					wdlb: this.grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1?item.wdlb:'',
 					copy_keyvalue: item.keyvalue
 				}, true)
 			}
