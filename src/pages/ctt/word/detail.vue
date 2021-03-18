@@ -9,7 +9,8 @@
       <v-form ref="form" v-model="valid">
         <v-card class="mb-5 blue lighten-5">
           <v-card-text>
-            <bit-res-word :obj="wordObj" :fthis="this" :ifEdit="isAdd" :isAdd="isChange" :iskfqy="grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1"></bit-res-word>
+            <bit-res-word :obj="wordObj" :fthis="this" :ifEdit="isAdd" :isAdd="isChange" :iskfqy="grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1"
+                          :wdmc="wdmc"  :wdhz="wdhz"></bit-res-word>
           </v-card-text>
         </v-card>
       </v-form>
@@ -38,6 +39,8 @@ export default {
       wordObj: {},
       savewordObj: {},
       grInfo:{},
+      wdmc: '',
+      wdhz: '',
     }
   },
   created() {
@@ -62,6 +65,14 @@ export default {
     if(this.paramObj.wdmc){//文档名称
       this.wordObj.wdmc = this.paramObj.wdmc;
     }
+
+    if(this.wordObj&&this.wordObj.wdmc&&this.wordObj.wdmc.lastIndexOf("【")!==-1){
+      this.wdmc=this.wordObj.wdmc.substr(0,this.wordObj.wdmc.lastIndexOf("【"))
+      this.wdhz=this.wordObj.wdmc.substr(this.wordObj.wdmc.lastIndexOf("【"))
+    }else{
+      this.wdmc=this.wordObj.wdmc
+    }
+
     if(this.paramObj.wdlb){//文档类别
       this.wordObj.wdlb = this.paramObj.wdlb;
       this.isChange = true;
@@ -83,6 +94,12 @@ export default {
           this.isAdd = false;
           this.isChange = true;
           this.wordObj = res[0]; //业务信息+文档对象实体信息
+          if(this.wordObj&&this.wordObj.wdmc&&this.wordObj.wdmc.lastIndexOf("【")!==-1){
+            this.wdmc=this.wordObj.wdmc.substr(0,this.wordObj.wdmc.lastIndexOf("【"))
+            this.wdhz=this.wordObj.wdmc.substr(this.wordObj.wdmc.lastIndexOf("【"))
+          }else{
+            this.wdmc=this.wordObj.wdmc
+          }
         })
       }
     }else{
@@ -96,6 +113,12 @@ export default {
             this.isAdd = false;
           }
           this.wordObj = res; //业务信息+文档对象实体信息
+          if(this.wordObj&&this.wordObj.wdmc&&this.wordObj.wdmc.lastIndexOf("【")!==-1){
+            this.wdmc=this.wordObj.wdmc.substr(0,this.wordObj.wdmc.lastIndexOf("【"))
+            this.wdhz=this.wordObj.wdmc.substr(this.wordObj.wdmc.lastIndexOf("【"))
+          }else{
+            this.wdmc=this.wordObj.wdmc
+          }
         })
       }
     }
@@ -142,6 +165,12 @@ export default {
             this.yw_obj = res;
             this.isChange = true;
             this.wordObj = res;
+            if(this.wordObj&&this.wordObj.wdmc&&this.wordObj.wdmc.lastIndexOf("【")!==-1){
+              this.wdmc=this.wordObj.wdmc.substr(0,this.wordObj.wdmc.lastIndexOf("【"))
+              this.wdhz=this.wordObj.wdmc.substr(this.wordObj.wdmc.lastIndexOf("【"))
+            }else{
+              this.wdmc=this.wordObj.wdmc
+            }
             if (!this.paramObj.wdbm) { //首次新建时，需要进行替换
               //重替换当前界面，加入业务编号参数入参
               this.$bit.router.replace('/ctt/word/detail', {
@@ -163,6 +192,12 @@ export default {
             this.yw_obj = res;
             this.isChange = true;
             this.wordObj = res;
+            if(this.wordObj&&this.wordObj.wdmc&&this.wordObj.wdmc.lastIndexOf("【")!==-1){
+              this.wdmc=this.wordObj.wdmc.substr(0,this.wordObj.wdmc.lastIndexOf("【"))
+              this.wdhz=this.wordObj.wdmc.substr(this.wordObj.wdmc.lastIndexOf("【"))
+            }else{
+              this.wdmc=this.wordObj.wdmc
+            }
             if (!this.paramObj.wdbm) { //首次新建，保存成功后，需要进行路由替换，加入wdbm参数
               this.$bit.router.replace('/ctt/word/detail', {
                 ywdy: this.ywdy,
