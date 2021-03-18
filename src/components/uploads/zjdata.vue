@@ -40,8 +40,7 @@
               v-if="
                 grInfo.dqdwlb.indexOf('资规') != -1 && $bit.deviceType == 'PC'
               "
-              :disabled="carmerShow"
-              >使用高拍仪</v-btn
+              >{{carmerShow?'关闭高拍仪':'开启高拍仪'}}</v-btn
             >
             <v-btn icon color="primary" @click="refresh">
               <v-icon>mdi-cached</v-icon>
@@ -320,7 +319,7 @@ export default {
     /*eslint-disable*/
     //使用高拍仪
     async highCarmer() {
-      this.carmerShow = true;
+      this.carmerShow = !this.carmerShow;
     },
     //拍照
     async GrabImage() {
