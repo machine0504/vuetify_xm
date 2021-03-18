@@ -311,6 +311,7 @@ export default {
         "开发企业资质证书",
         "建设工程施工许可证",
         "土地使用权证书",
+        "身份证"
       ];
       if (wjmcList.indexOf(wjmc) !== -1) {
         return true;
@@ -333,6 +334,8 @@ export default {
           return "中华人民共和国建筑工程施工许可证";
         case "土地使用权证书":
           return "不动产权证书";
+        case "身份证":
+          return "中华人民共和国居民身份证";
       }
     },
   },

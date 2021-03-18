@@ -9,7 +9,8 @@
       <v-form ref="form" v-model="valid">
         <v-card class="mb-5 blue lighten-5">
           <v-card-text>
-            <bit-res-word :obj="wordObj" :fthis="this" :ifEdit="isAdd" :isAdd="isChange"></bit-res-word>
+            <bit-res-word :obj="wordObj" :fthis="this" :ifEdit="isAdd" :isAdd="isChange" :iskfqy="grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1"
+                          :wdmc="wdmc"  :wdhz="wdhz"></bit-res-word>
           </v-card-text>
         </v-card>
       </v-form>
@@ -37,9 +38,16 @@ export default {
       yw_obj: {},
       wordObj: {},
       savewordObj: {},
+      grInfo:{},
+      wdmc: '',
+      wdhz: '',
     }
   },
   created() {
+
+    let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+    this.grInfo = grInfo;
+
     this.$getTop();
     this.paramObj = this.$bit.router.get(this)
     console.log('列表至详细的参数', this.paramObj)
@@ -53,6 +61,21 @@ export default {
     }
     if(this.paramObj.copy_keyvalue){//拷贝过来，将实际文档值赋予组件对象
       this.wordObj.keyvalue = this.paramObj.copy_keyvalue;
+    }
+    if(this.paramObj.wdmc){//文档名称
+      this.wordObj.wdmc = this.paramObj.wdmc;
+    }
+
+    if(this.wordObj&&this.wordObj.wdmc&&this.wordObj.wdmc.lastIndexOf("【")!==-1){
+      this.wdmc=this.wordObj.wdmc.substr(0,this.wordObj.wdmc.lastIndexOf("【"))
+      this.wdhz=this.wordObj.wdmc.substr(this.wordObj.wdmc.lastIndexOf("【"))
+    }else{
+      this.wdmc=this.wordObj.wdmc
+    }
+
+    if(this.paramObj.wdlb){//文档类别
+      this.wordObj.wdlb = this.paramObj.wdlb;
+      this.isChange = true;
     }
     this.ywbh = this.paramObj.ywbh
     Vue.prototype.if_entered_detail = true;
@@ -71,6 +94,12 @@ export default {
           this.isAdd = false;
           this.isChange = true;
           this.wordObj = res[0]; //业务信息+文档对象实体信息
+          if(this.wordObj&&this.wordObj.wdmc&&this.wordObj.wdmc.lastIndexOf("【")!==-1){
+            this.wdmc=this.wordObj.wdmc.substr(0,this.wordObj.wdmc.lastIndexOf("【"))
+            this.wdhz=this.wordObj.wdmc.substr(this.wordObj.wdmc.lastIndexOf("【"))
+          }else{
+            this.wdmc=this.wordObj.wdmc
+          }
         })
       }
     }else{
@@ -84,6 +113,12 @@ export default {
             this.isAdd = false;
           }
           this.wordObj = res; //业务信息+文档对象实体信息
+          if(this.wordObj&&this.wordObj.wdmc&&this.wordObj.wdmc.lastIndexOf("【")!==-1){
+            this.wdmc=this.wordObj.wdmc.substr(0,this.wordObj.wdmc.lastIndexOf("【"))
+            this.wdhz=this.wordObj.wdmc.substr(this.wordObj.wdmc.lastIndexOf("【"))
+          }else{
+            this.wdmc=this.wordObj.wdmc
+          }
         })
       }
     }
@@ -118,6 +153,7 @@ export default {
 
         if('bg_tx' == this.ywdy){
           this.$http.post('/wd/changeWd', {
+            type: 'justmc',
             ywbh: this.ywbh ? this.ywbh : '',
             ywxh: this.ywxh,
             oldxh: this.oldxh,
@@ -129,6 +165,12 @@ export default {
             this.yw_obj = res;
             this.isChange = true;
             this.wordObj = res;
+            if(this.wordObj&&this.wordObj.wdmc&&this.wordObj.wdmc.lastIndexOf("【")!==-1){
+              this.wdmc=this.wordObj.wdmc.substr(0,this.wordObj.wdmc.lastIndexOf("【"))
+              this.wdhz=this.wordObj.wdmc.substr(this.wordObj.wdmc.lastIndexOf("【"))
+            }else{
+              this.wdmc=this.wordObj.wdmc
+            }
             if (!this.paramObj.wdbm) { //首次新建时，需要进行替换
               //重替换当前界面，加入业务编号参数入参
               this.$bit.router.replace('/ctt/word/detail', {
@@ -142,6 +184,7 @@ export default {
           })
         }else{
           this.$http.post('/wd/addWd', {
+            type: 'justmc',
             ywbh: this.ywbh ? this.ywbh : '',
             ywxh: this.ywxh,
             ...this.savewordObj,
@@ -149,6 +192,12 @@ export default {
             this.yw_obj = res;
             this.isChange = true;
             this.wordObj = res;
+            if(this.wordObj&&this.wordObj.wdmc&&this.wordObj.wdmc.lastIndexOf("【")!==-1){
+              this.wdmc=this.wordObj.wdmc.substr(0,this.wordObj.wdmc.lastIndexOf("【"))
+              this.wdhz=this.wordObj.wdmc.substr(this.wordObj.wdmc.lastIndexOf("【"))
+            }else{
+              this.wdmc=this.wordObj.wdmc
+            }
             if (!this.paramObj.wdbm) { //首次新建，保存成功后，需要进行路由替换，加入wdbm参数
               this.$bit.router.replace('/ctt/word/detail', {
                 ywdy: this.ywdy,
