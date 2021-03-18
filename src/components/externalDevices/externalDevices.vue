@@ -924,7 +924,7 @@ export default {
               sendData.value = value;
               sendData.name = data.name;
               sendData.uuid = data.uuid;
-              resolve(data);
+              resolve(sendData);
             })
             .catch((err) => {
               reject(err);
