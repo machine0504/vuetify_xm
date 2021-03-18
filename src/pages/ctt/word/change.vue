@@ -9,7 +9,8 @@
 			<v-form ref="form" v-model="valid">
 				<v-card class="mb-5 blue lighten-5">
 					<v-card-text>
-						<bit-res-word :obj="wordObj" :fthis="this" :ifEdit="isAdd" :isAdd="isAdd"></bit-res-word>
+						<bit-res-word :obj="wordObj" :fthis="this" :ifEdit="isAdd" :isAdd="isAdd" :iskfqy="grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1"
+						></bit-res-word>
 					</v-card-text>
 				</v-card>
 			</v-form>
@@ -35,11 +36,22 @@
 				paramObj: null,
 				yw_obj: {},
 				wordObj: {},
-        savewordObj: {},
+        		savewordObj: {},
+				grInfo:{},
 			}
 		},
 		created() {
 			this.$getTop();
+
+			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			this.grInfo = grInfo;
+
+			if(this.wordObj&&this.wordObj.wdmc&&this.wordObj.wdmc.lastIndexOf("【")!==-1){
+				this.wordObj.wdqz=this.wordObj.wdmc.substr(0,this.wordObj.wdmc.lastIndexOf("【"))
+				this.wordObj.wdhz=this.wordObj.wdmc.substr(this.wordObj.wdmc.lastIndexOf("【"))
+			}else{
+				this.wordObj.wdqz=this.wordObj.wdmc
+			}
 			this.paramObj = this.$bit.router.get(this)
 			console.log('列表至详细的参数', this.paramObj)
 			this.ywdl = this.paramObj.ywdl
@@ -57,6 +69,12 @@
 				}).then(res => {
 					this.yw_obj = res;
 					this.wordObj = res;
+					if(this.wordObj&&this.wordObj.wdmc&&this.wordObj.wdmc.lastIndexOf("【")!==-1){
+						this.wordObj.wdqz=this.wordObj.wdmc.substr(0,this.wordObj.wdmc.lastIndexOf("【"))
+						this.wordObj.wdhz=this.wordObj.wdmc.substr(this.wordObj.wdmc.lastIndexOf("【"))
+					}else{
+						this.wordObj.wdqz=this.wordObj.wdmc
+					}
 					// //重替换当前界面，加入业务编号参数入参
 					// this.$bit.router.replace('/ctt/word/detail', {
 					// 	ywdy: this.ywdy,
@@ -81,6 +99,7 @@
             //console.log(index+":"+this.savewordObj.keyvalue[index].value)
           }
 					this.$http.post('/wd/changeWd', {
+						type: 'justmc',
 						ywbh: this.ywbh ? this.ywbh : '',
 						ywxh: this.ywxh,
 						oldwdbm: this.oldwdbm,
@@ -88,6 +107,12 @@
 					}).then(res => {
 						this.yw_obj = res;
 						this.wordObj = res;
+						if(this.wordObj&&this.wordObj.wdmc&&this.wordObj.wdmc.lastIndexOf("【")!==-1){
+							this.wordObj.wdqz=this.wordObj.wdmc.substr(0,this.wordObj.wdmc.lastIndexOf("【"))
+							this.wordObj.wdhz=this.wordObj.wdmc.substr(this.wordObj.wdmc.lastIndexOf("【"))
+						}else{
+							this.wordObj.wdqz=this.wordObj.wdmc
+						}
 						if (!this.paramObj.wdbm) { //首次新建时，需要进行替换
 							//重替换当前界面，加入业务编号参数入参
 							this.$bit.router.replace('/ctt/word/detail', {

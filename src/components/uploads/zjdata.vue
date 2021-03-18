@@ -332,7 +332,7 @@ export default {
     /*eslint-disable*/
     //使用高拍仪
     async highCarmer() {
-      this.carmerShow = true;
+      this.carmerShow = !this.carmerShow;
     },
     //拍照
     async GrabImage() {
