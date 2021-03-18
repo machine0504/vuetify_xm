@@ -34,13 +34,17 @@
             </v-btn>
           </template>
           <template slot="btn">
+						<v-btn
+						  color="error"
+						  @click="carmerShow=false"
+						  v-if="grInfo.dqdwlb.indexOf('资规') != -1 && $bit.deviceType == 'PC'&&carmerShow"
+						  >关闭高拍仪</v-btn
+						>
             <v-btn
               color="primary"
               @click="highCarmer"
-              v-if="
-                grInfo.dqdwlb.indexOf('资规') != -1 && $bit.deviceType == 'PC'
-              "
-              >{{carmerShow?'关闭高拍仪':'开启高拍仪'}}</v-btn
+              v-if="grInfo.dqdwlb.indexOf('资规') != -1 && $bit.deviceType == 'PC'&&!carmerShow"
+              >使用高拍仪</v-btn
             >
             <v-btn icon color="primary" @click="refresh">
               <v-icon>mdi-cached</v-icon>
@@ -118,7 +122,7 @@
           v-drag
         >
           <img
-            style="width: 600px; height: 400px"
+            style="width: 800px; height: 600px"
             class="xform"
             src="http://127.0.0.1:38088/video=stream&camidx=0"
           />
@@ -313,6 +317,15 @@ export default {
             ev.preventDefault();
         };
       };
+			//预览区域禁用鼠标右键
+			try{
+				el.oncontextmenu = function(e){
+					return false;
+				}
+			}catch(e){
+				return false;
+			}
+			
     },
   },
   methods: {
