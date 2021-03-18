@@ -10,7 +10,7 @@
                   :rules="validateRules.NOEmpty" :disabled="isAdd"></bit-select>
     </v-col>
     <v-col :class="class_in" cols="12" sm="6" lg="6">
-      <bit-input label="文档名称" :hint="wdhz" v-model="wdmc" required auto-grow :rules="[...validateRules.NOEmpty]" :disabled="!ifEdit"
+      <bit-input label="文档名称" :hint="obj.wdhz" v-model="obj.wdqz" required auto-grow :rules="[...validateRules.NOEmpty]" :disabled="!ifEdit"
           @change="wdmcChange()"   clearable></bit-input>
     </v-col>
     <v-col :class="class_in" cols="12" sm="6" lg="6" v-if="iskfqy">
@@ -74,14 +74,6 @@ export default {
       type: Boolean,
       default: false
     },
-    wdmc: {
-      type: String,
-      default: ""
-    },
-    wdhz: {
-      type: String,
-      default: ""
-    },
     // keyvalue: {
     // 	type: Array,
     // 	default:() => ([{}])
@@ -103,7 +95,7 @@ export default {
   },
   methods: {
     wdmcChange(){
-      this.obj.wdmc=this.wdmc+this.wdhz
+      this.obj.wdmc=this.obj.wdqz+this.obj.wdhz
       console.info(this.obj.wdmc);
     },
     detail(item) {
