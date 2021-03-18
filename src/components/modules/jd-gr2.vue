@@ -521,22 +521,30 @@ export default {
 		},
 		//外设读卡
 		async cardOCR(gr){
-			await this.externalDevices.cardOCR().then(res=>{
-				gr.grqch = res.grqch;
-				gr.zjhm = res.zjhm;
-				gr.zjlb = res.zjlb;
+			let params = {
+			  name:'cardOCR',
+			  uuid:this.$bit.uuid()
+			}
+			await this.externalDevices.cardOCR(params).then(res=>{
+				gr.grqch = res.value.grqch;
+				gr.zjhm = res.value.zjhm;
+				gr.zjlb = res.value.zjlb;
 			})
 		},
 		//外设签名(先实名在签字)
 		async signature(gr){
-			this.bitKycFn(gr,async()=>{
-				await this.externalDevices.signature(gr).then(res=>{
-					console.log('签字信息:',res)
-				})
-			});
-			// await this.externalDevices.signature(gr).then(res=>{
-			// 	console.log('签字信息:',res)
-			// })
+			let params = {
+				gr:{
+				  grqch:gr.grqch,
+				  zjhm:gr.zjhm,
+					zjlb:gr.zjlb
+				},
+			  name:'signbitKycFn',//signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+			  uuid:this.$bit.uuid()
+			}
+			await this.externalDevices.signature(params).then(res=>{
+				console.log(res)
+			})
 		},
 		//外设实名
 		async bitKycFn(gr,callback){
