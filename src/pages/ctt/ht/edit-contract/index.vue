@@ -1016,7 +1016,8 @@ export default {
                         if (onlyYwInfo) {
                             continue
                         }
-                        if (!inputDomCfg.value && this.history && this.history.publicData && this.history.publicData[inputId]) {
+                        if (!inputDomCfg.value && this.history && this.history.publicData && this.history.publicData[inputId]
+                          && this.wdlb.indexOf("HTMB-MMHT-CLFW")==-1) {
                             let text = this.history.publicData[inputId]
                             if (text instanceof Array) {
                                 //按照时间排序
@@ -1030,7 +1031,7 @@ export default {
                             this.setInputDomInnerText(inputDom, text)
                             this.inputCfgInfo[inputId] = inputDomCfg
                             inputCfgInfoList[inputId]=inputDomCfg
-                        }else  if (!inputDomCfg.value && this.history && this.history.privateData && this.history.privateData[inputId]) {
+                        /*}else  if (!inputDomCfg.value && this.history && this.history.privateData && this.history.privateData[inputId]) {
                             let text = this.history.privateData[inputId]
                             if (text instanceof Array) {
                                 //按照时间排序
@@ -1044,6 +1045,7 @@ export default {
                             this.setInputDomInnerText(inputDom, text)
                             this.inputCfgInfo[inputId] = inputDomCfg
                             inputCfgInfoList[inputId]=inputDomCfg
+                            */
                         } else {
                             this.setInputDomInnerText(inputDom,inputDomCfg.value)
                         }
@@ -1228,6 +1230,10 @@ export default {
 
             //使用原始html更新dom，防止用户自行修改html
             // this.updateHtmlBeforeSave()
+
+            if(!this.getEditDom()||!this.getEditDom().innerHTML||this.getEditDom().innerHTML===''){
+                return
+            }
 
             this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace(/【自由输入】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;').replace(/【读取历史数据】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;')
 

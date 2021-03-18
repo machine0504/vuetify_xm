@@ -772,7 +772,9 @@ export default {
     },
     //取消 操作
     async cancelFn() {
-      if (this.pageInfo == "平板") {
+      if (this.deviceType == "pingban") {
+				this.closeFn();
+				this.resDataResetFn();
       } else {
         this.goIndexPage();
         this.closeFn();
