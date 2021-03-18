@@ -823,25 +823,51 @@ export default {
           this.resData.dqca = "签名";
           this.resData.grInfo = data.gr;
           this.openFn();
-          this.signYitiji(data.gr)
-            .then(async (res) => {
-							console.log(res)
-              this.resData.resSignImg = res.img;
-              this.resData.confirmBtn = () => {
-                this.closeFn();
-                this.resDataResetFn();
-                let sendData = {};
-                sendData.value = res;
-                sendData.name = data.name;
-                sendData.uuid = data.uuid;
-                resolve(sendData);
-              };
-              this.resData.isRes = true;
-              this.openFn();
-            })
-            .catch((err) => {
-              reject(err);
-            });
+          if(data.name == 'signature'){//只签名
+            this.signYitiji(data.gr)
+              .then(async (res) => {
+                console.log(res)
+                this.resData.resSignImg = res.img;
+                this.resData.confirmBtn = () => {
+                  this.closeFn();
+                  this.resDataResetFn();
+                  let sendData = {};
+                  sendData.value = res;
+                  sendData.name = data.name;
+                  sendData.uuid = data.uuid;
+                  resolve(sendData);
+                };
+                this.resData.isRes = true;
+                this.openFn();
+              })
+              .catch((err) => {
+                reject(err);
+              });
+          }
+          if(data.name == 'signbitKycFn'){//先人脸识别再签名
+            this.bitKycYitiji(data.gr)
+              .then((res1) => {
+                this.signYitiji(data.gr)
+                  .then(async (res) => {
+                    console.log(res)
+                    this.resData.resSignImg = res.img;
+                    this.resData.confirmBtn = () => {
+                      this.closeFn();
+                      this.resDataResetFn();
+                      let sendData = {};
+                      sendData.value = res;
+                      sendData.name = data.name;
+                      sendData.uuid = data.uuid;
+                      resolve(sendData);
+                    };
+                    this.resData.isRes = true;
+                    this.openFn();
+                  })
+                  .catch((err) => {
+                    reject(err);
+                  });
+              })
+          }
         }
       });
     },
@@ -881,7 +907,7 @@ export default {
               sendData.value = res;
               sendData.name = data.name;
               sendData.uuid = data.uuid;
-              resolve(data);
+              resolve(sendData);
             })
             .catch((err) => {
               reject(err);
