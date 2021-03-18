@@ -306,6 +306,13 @@ export default {
           el.style.left = l + "px";
           el.style.top = t + "px";
         };
+        //取消掉H5拖拽事件
+        document.ondragstart = function(ev) {
+            ev.preventDefault();
+        };
+        document.ondragend = function(ev) {
+            ev.preventDefault();
+        };
       };
     },
   },

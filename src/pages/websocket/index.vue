@@ -35,7 +35,7 @@ export default {
             ) {
               let name = JSON.parse(msg).name;
               let uuid = JSON.parse(msg).uuid;
-              let grInfo = JSON.parse(msg).gr;
+              let grInfo = JSON.parse(msg).grInfo;
               that.signature(name, conn, uuid, grInfo);
             } else if (JSON.parse(msg).name == "bitKycFn") {
               let hddy = JSON.parse(msg).hddy;
@@ -62,7 +62,7 @@ export default {
               //存储token信息
               localStorage.setItem("isToken", JSON.parse(msg).value);
             } else if (JSON.parse(msg).name == "heartCheck") {
-              this.wsserver.send(
+              that.wsserver.send(
                 { uuid: conn.uuid },
                 JSON.stringify({ name: "heartOk" })
               );
@@ -97,7 +97,7 @@ export default {
               this.wsserver.send(
                 { uuid: conn.uuid },
                 JSON.stringify({
-                  name: "signature",
+                  name: name,
                   value: res.split(',')[1],
                   uuid: uuid,
                 })
@@ -114,7 +114,7 @@ export default {
                     this.wsserver.send(
                       { uuid: conn.uuid },
                       JSON.stringify({
-                        name: "signature",
+                        name: name,
                         value: res,
                         uuid: uuid,
                       })

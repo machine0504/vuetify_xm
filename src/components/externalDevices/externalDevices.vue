@@ -748,8 +748,12 @@ export default {
       if (data) {
         switch (JSON.parse(data).name) {
           case "signature":
+          case "signbitKycFn":
           case "bitKycFn":
           case "cardOCR":
+          case "cardbitKycFn":
+          case "bankcardOCR":
+          case "detail":  
             return JSON.parse(data);
           default:
             break;
