@@ -136,7 +136,8 @@ export default {
 				grqch:'',
 				zjhm:'',
 				djywzmzsh:'',
-				zl:''
+				zl:'',
+				dqdwlb:''
 			},
 			stepNow: 0,
 			//楼盘表用的--
@@ -186,6 +187,7 @@ export default {
 		}
 		this.keyword.grqch = this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch;
 		this.keyword.zjhm = this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm;
+		this.keyword.dqdwlb = this.grInfo.dwinfo?this.grInfo.dwinfo.dwlb:this.grInfo.dwlb;
 		this.choosedArr = [];
 		if (this.$route.query.ywxh) {
 			this.ywxh = this.$route.query.ywxh;
@@ -233,7 +235,7 @@ export default {
 					this.choosedArr.push(item);
 					this.choosedArrIndex = 0;
 				}
-				this.$http.post("/businesslpb/getlpb", {zhdjdydm:item.zhdjdydm,zjhm: this.keyword.zjhm,grqch: this.keyword.grqch,"lh":item.lh,"ywxh": this.ywxh}).then(res => {
+				this.$http.post("/businesslpb/getlpb", {zhdjdydm:item.zhdjdydm,dqdwlb:this.keyword.dqdwlb,zjhm: this.keyword.zjhm,grqch: this.keyword.grqch,"lh":item.lh,"ywxh": this.ywxh}).then(res => {
 					if(res.length == 0){
 						this.$message.error("该楼无房间,请重新选择。015HZJ");
 						return;

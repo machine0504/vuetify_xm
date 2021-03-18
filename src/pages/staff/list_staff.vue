@@ -586,36 +586,17 @@ export default {
 		//3.查询单位
 		//4.选择身份以人查房
 		async searchFn1() {
-			
-			this.externalDevices.signature({grqch:'王小天',zjhm:'513021198907262174'}).then(res=>{
-				console.log("签字返回：",res)
-			})
-			// this.externalDevices.cardOCR().then(res=>{
-			// 	console.log(res)
-			// })
-			// await this.externalDevices.cardOCR().then(res=>{
-			// 	this.searchData.grqch = '潘素娟';
-			// 	this.searchData.zjhm = '320902197909114543';
-			// 	// this.searchData.grqch = res.grqch;
-			// 	// this.searchData.zjhm = res.zjhm;
-			// 	//console.log(this.externalDevices.deviceType)
-			// 	if(this.externalDevices.deviceType=='pingban'){
-			// 		this.externalDevices.wsAccept().then(res1=>{
-			// 			//返回格式
-			// 			// {
-			// 			// 	name:'cardOCR',
-			// 			// 	value:{
-			// 			// 		grqch:'xxx',
-			// 			// 		zjhm:'xxxx'
-			// 			// 	},
-			// 			// 	uuid:'xxxx'
-			// 			// }
-			// 		})
-			// 	}else{
-			// 		this.searchData.zjhm = res.zjhm;
-			// 	    this.searchFn(this.searchData);
-			// 	}
-			// })	
+			let params = {
+        name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息
+        uuid:this.$bit.uuid()
+      }
+			await this.externalDevices.cardOCR(params).then(res=>{
+				this.searchData.grqch = '许晓燕';
+				this.searchData.zjhm = '320921197601215021';
+				// this.searchData.grqch = res.value.grqch;
+				// this.searchData.zjhm = res.value.zjhm;
+				this.searchFn(this.searchData);
+			})	
 		},
 		//搜索2
 		async searchFn2() {
@@ -789,16 +770,6 @@ export default {
 					this.dwlistDialog = true;
 				}	
 			});
-		},
-		//实名认证
-		async smrzFn(callback){
-			if(callback){
-				callback()
-			}
-		},
-		//身份证识别
-		async sfzFn(callback){
-			
 		}
 	}
 };
