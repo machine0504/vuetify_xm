@@ -228,7 +228,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showJZDYCCZR()">
 										<bit-select
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											required
+											:required="canEdit(ql)"
 											noDefault
 											auto-grow 
 											label="禁止抵押财产转让" 

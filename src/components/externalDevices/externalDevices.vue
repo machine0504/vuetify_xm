@@ -748,8 +748,12 @@ export default {
       if (data) {
         switch (JSON.parse(data).name) {
           case "signature":
+          case "signbitKycFn":
           case "bitKycFn":
           case "cardOCR":
+          case "cardbitKycFn":
+          case "bankcardOCR":
+          case "detail":  
             return JSON.parse(data);
           default:
             break;
@@ -768,7 +772,9 @@ export default {
     },
     //取消 操作
     async cancelFn() {
-      if (this.pageInfo == "平板") {
+      if (this.deviceType == "pingban") {
+				this.closeFn();
+				this.resDataResetFn();
       } else {
         this.goIndexPage();
         this.closeFn();
