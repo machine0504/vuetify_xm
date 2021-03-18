@@ -34,6 +34,15 @@
             </v-btn>
           </template>
           <template slot="btn">
+            <v-btn
+              color="primary"
+              @click="highCarmer"
+              v-if="
+                grInfo.dqdwlb.indexOf('资规') != -1 && $bit.deviceType == 'PC'
+              "
+              :disabled="carmerShow"
+              >使用高拍仪</v-btn
+            >
             <v-btn icon color="primary" @click="refresh">
               <v-icon>mdi-cached</v-icon>
             </v-btn>
@@ -54,7 +63,21 @@
         v-for="(up, index) in zjlistData"
         :key="index"
       >
-      <span style="color:#F0AD4E;font-size:14px;display:block;margin-left:10px" v-if="confirm.isJJr=='是'&&zjSet(up.wjmc)&&versionType.indexOf('盐城') !== -1 &&grInfo.dqdwlb.indexOf('资规') === -1">请转出方、转入方都授权完毕以后再拉取</span>
+        <span
+          style="
+            color: #f0ad4e;
+            font-size: 14px;
+            display: block;
+            margin-left: 10px;
+          "
+          v-if="
+            confirm.isJJr == '是' &&
+            zjSet(up.wjmc) &&
+            versionType.indexOf('盐城') !== -1 &&
+            grInfo.dqdwlb.indexOf('资规') === -1
+          "
+          >请转出方、转入方都授权完毕以后再拉取</span
+        >
         <div class="zj-title" style="display: flex; align-items: center">
           <span>{{ up.wjmc }}:</span>
           <v-btn
@@ -69,9 +92,8 @@
               grInfo.dqdwlb.indexOf('资规') === -1 &&
               uploadEdit
             "
-            ><span style="font-size: 16px;">获取电子证照</span>
-            </v-btn
-          >
+            ><span style="font-size: 16px">获取电子证照</span>
+          </v-btn>
         </div>
         <up-load
           :uploadAble="uploadEdit"
@@ -79,6 +101,7 @@
           :wjxh="up.wjxh"
           :wjmc="up.wjmc"
           :imgdata="up.uploadList"
+          :carmerShow="carmerShow"
         ></up-load>
       </div>
       <template v-if="captureDeviceTlShow">
@@ -89,6 +112,20 @@
           @hide="hideFn"
         ></capture-device-tl>
       </template>
+      <!-- 高拍仪 -->
+      <template v-if="carmerShow">
+        <div
+          style="position: absolute; top: 110px; right: 100px; cursor: pointer"
+          v-drag
+        >
+          <img
+            style="width: 600px; height: 400px"
+            class="xform"
+            src="http://127.0.0.1:38088/video=stream&camidx=0"
+          />
+          <br />
+        </div>
+      </template>
     </div>
     <zjupload
       :ywbh="ywbh"
@@ -98,6 +135,7 @@
   </div>
 </template>
 <script>
+import axios from "axios";
 import { getZjList } from "@/common/getZjList";
 export default {
   components: {
@@ -116,7 +154,18 @@ export default {
       versionType: window.baseConfig.versionType,
       uploadState: false,
       //能否上传证件
-      uploadEdit:true
+      uploadEdit: true,
+      //高拍仪
+      http: null,
+      carmerShow: false,
+      dwlistData: [],
+      externalDevices: null,
+      camidx: "0", // "0" 代表采集文档摄像头的图像 "1" 代表采集人像摄像头的图像 "2" 代表采集第二人像摄像头的图像
+      resolutionOptions: [],
+      //拖拽
+      dragFlag: false,
+      offsetX: 0,
+      offsetY: 0,
     };
   },
   props: {
@@ -144,7 +193,7 @@ export default {
         return {};
       },
     },
-    hddy:{
+    hddy: {
       type: Object,
       default: () => {
         return {};
@@ -167,20 +216,52 @@ export default {
       this.isgetList = false;
     }
     this.isDisplay = this.display;
-    if (this.$bit.deviceType == "PC") {
+    if (
+      this.$bit.deviceType == "PC" &&
+      this.grInfo.dqdwlb.indexOf("资规") == -1
+    ) {
       this.uploadState = true;
     } else {
       this.uploadState = false;
     }
-    if(JSON.stringify(this.hddy)!='{}'){
-      if(this.hddy.llywmc.indexOf('期房')!=-1&&this.hddy.sjywmc.indexOf('注销')!=-1){
-        this.uploadEdit=false
-      }else{
-        this.uploadEdit=this.uploadAble
+    if (JSON.stringify(this.hddy) != "{}") {
+      if (
+        this.hddy.llywmc.indexOf("期房") != -1 &&
+        this.hddy.sjywmc.indexOf("注销") != -1
+      ) {
+        this.uploadEdit = false;
+      } else {
+        this.uploadEdit = this.uploadAble;
       }
-    }else{
-      this.uploadEdit=this.uploadAble
+    } else {
+      this.uploadEdit = this.uploadAble;
     }
+    //高拍仪
+    this.http = axios.create();
+    this.http.interceptors.request.use(
+      (config) => {
+        config.headers["Content-Type"] =
+          "text/plain;application/json;application/x-www-form-urlencoded; charset=UTF-8";
+        if (config.method === "post") {
+          config.data = JSON.stringify(config.data);
+        }
+        return config;
+      },
+      (error) => {
+        return Promise.reject(error);
+      }
+    );
+    this.http.interceptors.response.use(
+      async (response) => {
+        let res = response.data;
+        if (res.code == "0") {
+          return Promise.resolve(res);
+        } else {
+          return Promise.reject(res);
+        }
+      },
+      (error) => Promise.reject(error)
+    );
   },
   watch: {
     display(nVal, oVal) {
@@ -202,7 +283,66 @@ export default {
       }
     },
   },
+  directives: {
+    drag: (el) => {
+      el.onmousedown = function (e) {
+        var l;
+        var t;
+        //计算出元素距离上边和左边的距离（鼠标点击的位置-元素的位置）
+        //这个应该能理解吧
+        var disX = e.clientX - el.offsetLeft;
+        var disY = e.clientY - el.offsetTop;
+        document.onmousemove = function (e) {
+          //鼠标要按住不松开移动才行，松开就会触发onmouseup的事件
+          //计算出元素移动后的位置（鼠标位置-元素初始的disX/disY）
+          l = e.clientX - disX;
+          t = e.clientY - disY;
+          el.style.left = l + "px";
+          el.style.top = t + "px";
+        };
+        document.onmouseup = function (e) {
+          document.onmousemove = null;
+          document.onmouseup = null;
+          el.style.left = l + "px";
+          el.style.top = t + "px";
+        };
+      };
+    },
+  },
   methods: {
+    /*eslint-disable*/
+    //使用高拍仪
+    async highCarmer() {
+      this.carmerShow = true;
+    },
+    //拍照
+    async GrabImage() {
+      return new Promise((resolve, reject) => {
+        let params = {
+          camidx: this.camidx,
+          make_uuid: "0", //是否生成UUID
+          image_storage_info: {
+            xdpi: "200", //图像 dpi。默认"200"。
+            ydpi: "200", //图像 dpi。默认"200"。
+            jpg_quality: "72", //图片质量10-100
+          },
+          image_process_info: {
+            cut_type: "0", //切边方式："0"不切边：即不对页面进行裁剪 "1"自动切边：主要针对文档/证件采集时，根据材料边缘进行自动裁剪 "2" 自定义切边 "3" 书刊展平：对曲面书籍进行展平处理。 该功能仅对部分型号提供支持 "4" 人脸切边：对人脸自动进行裁剪
+            multi_object: "1", //是否启用多图像输出，默认不启用。当 cut_type 为"1"时，可能会裁剪出多个子图像。此时该参数指示是否同时将这些图像输出，若否，则输出最大的图像。"0"或"false"：不启用,"1"或"true"：启用
+            rotate: "0", //旋转角度，必须为 90 的倍数，默认为"0"。
+          },
+        };
+        let url = "http://127.0.0.1:38088/video=grabimage";
+        this.http
+          .post(url, params)
+          .then((res) => {
+            resolve(res);
+          })
+          .catch((err) => {
+            reject(err);
+          });
+      });
+    },
     editZj(data) {
       this.uploadState = data;
     },
@@ -262,11 +402,14 @@ export default {
                     this.$previewRefresh();
                   });
               } else {
-                this.$confirm(`未找到尾号${v.zjhm.substr(-4)}的证件,请手动上传.014MDX`, [
-                  {
-                    text: "知道啦",
-                  },
-                ]);
+                this.$confirm(
+                  `未找到尾号${v.zjhm.substr(-4)}的证件,请手动上传.014MDX`,
+                  [
+                    {
+                      text: "知道啦",
+                    },
+                  ]
+                );
               }
             });
         });
@@ -311,7 +454,7 @@ export default {
         "开发企业资质证书",
         "建设工程施工许可证",
         "土地使用权证书",
-        "身份证"
+        "身份证",
       ];
       if (wjmcList.indexOf(wjmc) !== -1) {
         return true;
