@@ -283,10 +283,14 @@ export default {
 		},
 		//读卡
 		async cardOCR(gr){
-			await this.externalDevices.cardOCR().then(res=>{
-				gr.grqch = res.grqch;
-				gr.zjhm = res.zjhm;
-				gr.zjlb = res.zjlb;
+			let params = {
+			  name:'cardOCR',
+			  uuid:this.$bit.uuid()
+			}
+			await this.externalDevices.cardOCR(params).then(res=>{
+				gr.grqch = res.value.grqch;
+				gr.zjhm = res.value.zjhm;
+				gr.zjlb = res.value.zjlb;
 			})
 		},
 	}

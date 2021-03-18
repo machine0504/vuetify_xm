@@ -500,6 +500,9 @@ export default {
 			//现房买卖抵 购房人发起 不需要开发企业确认 由购房人分享给银行 银行修改 分享给购房人，银行提交
 			//20210121 需求：
 			//现房即使做过备案或预告 也是可以加人（将登）的
+			//20210318 新改动 现房买卖+抵押，前提是做了期房买卖+抵押和首次登记，自动带出实测面积、实测坐落，自动带出现房买卖+抵押
+			//谁发起 谁提交 不需要同意
+			
 			this.btnType = {};
 			let shareConfig1={
 				config1: '坐落:',
@@ -529,7 +532,34 @@ export default {
 			if(this.ywdy.hddy.llywmc.indexOf('商品现房')!=-1){
 				//所有权转移
 				if(this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
-					if(this.confirmData.isJD=='是'&&this.confirmData.isFQR=='是'){
+					if(isCA){
+						if(this.confirmData.isFQR=='是'){
+							console.log('0')
+							this.btnType = {
+								tip: `请确认以上信息,如实无误!`,
+								btns:[
+									{
+										str: `下一步`,
+										color: '#FF9652',
+										fn: async () => {
+											if(this.formValidateFn()){
+												await this.$loading.show();
+												await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+													await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
+														console.log('下手信息:',res);
+														await this.$loading.hide();
+														await this.$confirm(`抵押业务:${res.ywbh}已生成,请继续完成抵押业务!`,[{text:'知道了',onPress:async()=>{
+															await this.$bit.router.replace('/list_lsjl');
+														}}])
+													});
+												})
+											}	
+										}
+									}
+								]
+							}
+						}	
+					}else if(this.confirmData.isJD=='是'&&this.confirmData.isFQR=='是'){
 						//非开发企业 将登发起 不需要已登同意 可添加将登
 						console.log('1')
 						this.btnType = {

@@ -182,7 +182,7 @@ export default {
       connectLoadingShow: false,
       connectState: "",
       websocket: null,
-      deviceNo: "",
+      deviceNo: "S4N24U5",
       //已连接
       connectOk: false,
       //已断开
@@ -553,16 +553,14 @@ export default {
     //签字组合
     async signYitiji(gr) {
       return new Promise((resolve, reject) => {
-        this.goIndexPage().then(async () => {
-          await this.goSignPage().then(async () => {
-            await this.readSignImg()
-              .then(async (res) => {
-                resolve(res);
-              })
-              .catch((err) => {
-                reject(err);
-              });
-          });
+        this.goSignPage().then(async () => {
+          await this.readSignImg()
+            .then(async (res) => {
+              resolve(res);
+            })
+            .catch((err) => {
+              reject(err);
+            });
         });
       });
     },
@@ -792,7 +790,6 @@ export default {
       }
     */
     async signature(data) {
-      console.log("签名个人信息:", data.gr);
       return new Promise((resolve, reject) => {
         if (this.deviceType == "pingban") {
           //平板
@@ -826,9 +823,10 @@ export default {
           this.resData.dqca = "签名";
           this.resData.grInfo = data.gr;
           this.openFn();
-          this.signYitiji(gr)
+          this.signYitiji(data.gr)
             .then(async (res) => {
-              this.resData.resSignImg = res.value;
+							console.log(res)
+              this.resData.resSignImg = res.img;
               this.resData.confirmBtn = () => {
                 this.closeFn();
                 this.resDataResetFn();
@@ -836,7 +834,7 @@ export default {
                 sendData.value = res;
                 sendData.name = data.name;
                 sendData.uuid = data.uuid;
-                resolve(data);
+                resolve(sendData);
               };
               this.resData.isRes = true;
               this.openFn();
