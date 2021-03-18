@@ -32,7 +32,7 @@
 								<v-row class="pa-0 ma-0">
 									<!-- 权利人 -->
 									<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select
 												v-if="isStaff=='是'"
 												:disabled="!canEdit(gr)" 
@@ -236,7 +236,7 @@
 									</template>
 									<!-- 经办人 -->
 									<template v-if="gr.grlb.indexOf('代理')!=-1">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select 
 												:disabled="!canEdit()&&+gr.sfyx!=1"
 												required 
