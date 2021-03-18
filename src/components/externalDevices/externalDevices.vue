@@ -107,7 +107,7 @@
                 <div class="r"></div>
               </div>
               <!-- 无操作 -->
-              <template v-if="resData.dqca == '无'">
+              <template v-if="resData.dqca != '签名'">
                 <div class="res-div"></div>
                 <div class="btn-div"></div>
               </template>
@@ -182,7 +182,7 @@ export default {
       connectLoadingShow: false,
       connectState: "",
       websocket: null,
-      deviceNo: "",
+      deviceNo: "192.168.0.107",
       //已连接
       connectOk: false,
       //已断开
@@ -553,16 +553,14 @@ export default {
     //签字组合
     async signYitiji(gr) {
       return new Promise((resolve, reject) => {
-        this.goIndexPage().then(async () => {
-          await this.goSignPage().then(async () => {
-            await this.readSignImg()
-              .then(async (res) => {
-                resolve(res);
-              })
-              .catch((err) => {
-                reject(err);
-              });
-          });
+        this.goSignPage().then(async () => {
+          await this.readSignImg()
+            .then(async (res) => {
+              resolve(res);
+            })
+            .catch((err) => {
+              reject(err);
+            });
         });
       });
     },
@@ -750,8 +748,12 @@ export default {
       if (data) {
         switch (JSON.parse(data).name) {
           case "signature":
+          case "signbitKycFn":
           case "bitKycFn":
           case "cardOCR":
+          case "cardbitKycFn":
+          case "bankcardOCR":
+          case "detail":  
             return JSON.parse(data);
           default:
             break;
@@ -770,7 +772,9 @@ export default {
     },
     //取消 操作
     async cancelFn() {
-      if (this.pageInfo == "平板") {
+      if (this.deviceType == "pingban") {
+				this.closeFn();
+				this.resDataResetFn();
       } else {
         this.goIndexPage();
         this.closeFn();
@@ -792,7 +796,6 @@ export default {
       }
     */
     async signature(data) {
-      console.log("签名个人信息:", data.gr);
       return new Promise((resolve, reject) => {
         if (this.deviceType == "pingban") {
           //平板
@@ -826,24 +829,51 @@ export default {
           this.resData.dqca = "签名";
           this.resData.grInfo = data.gr;
           this.openFn();
-          this.signYitiji(gr)
-            .then(async (res) => {
-              this.resData.resSignImg = res.value;
-              this.resData.confirmBtn = () => {
-                this.closeFn();
-                this.resDataResetFn();
-                let sendData = {};
-                sendData.value = res;
-                sendData.name = data.name;
-                sendData.uuid = data.uuid;
-                resolve(data);
-              };
-              this.resData.isRes = true;
-              this.openFn();
-            })
-            .catch((err) => {
-              reject(err);
-            });
+          if(data.name == 'signature'){//只签名
+            this.signYitiji(data.gr)
+              .then(async (res) => {
+                console.log(res)
+                this.resData.resSignImg = res.img;
+                this.resData.confirmBtn = () => {
+                  this.closeFn();
+									let sendData = {};
+									sendData.value = res;
+									sendData.name = data.name;
+									sendData.uuid = data.uuid;
+                  this.resDataResetFn();
+                  resolve(sendData);
+                };
+                this.resData.isRes = true;
+                this.openFn();
+              })
+              .catch((err) => {
+                reject(err);
+              });
+          }
+          if(data.name == 'signbitKycFn'){//先人脸识别再签名
+            this.bitKycYitiji(data.gr)
+              .then((res1) => {
+                this.signYitiji(data.gr)
+                  .then(async (res) => {
+                    console.log(res)
+                    this.resData.resSignImg = res.img;
+                    this.resData.confirmBtn = () => {
+                      this.closeFn();
+											let sendData = {};
+											sendData.value = res;
+											sendData.name = data.name;
+											sendData.uuid = data.uuid;
+                      this.resDataResetFn();
+                      resolve(sendData);
+                    };
+                    this.resData.isRes = true;
+                    this.openFn();
+                  })
+                  .catch((err) => {
+                    reject(err);
+                  });
+              })
+          }
         }
       });
     },
@@ -863,6 +893,8 @@ export default {
         if (this.deviceType == "pingban") {
           //平板
           if (!window.cordova) {
+						this.resDataResetFn();
+						this.resData.dqca = "实名认证";
             this.websocket.send(
               JSON.stringify({
                 name: data.name, //websocketServer执行事件依据
@@ -873,17 +905,21 @@ export default {
             );
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
+							this.resDataResetFn();
               resolve(this.wsAccept(event.data));
             };
           }
         } else {
+					this.resDataResetFn();
+					this.resData.dqca = "实名认证";
           this.bitKycYitiji(data.gr)
             .then((res) => {
               let sendData = {};
               sendData.value = res;
               sendData.name = data.name;
               sendData.uuid = data.uuid;
-              resolve(data);
+							this.resDataResetFn();
+              resolve(sendData);
             })
             .catch((err) => {
               reject(err);
@@ -903,6 +939,8 @@ export default {
         if (this.deviceType == "pingban") {
           //平板
           if (!window.cordova) {
+						this.resDataResetFn();
+						this.resData.dqca = "读卡";
             this.websocket.send(
               JSON.stringify({
                 name: data.name, //websocketServer执行事件依据
@@ -911,10 +949,13 @@ export default {
             );
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
+							this.resDataResetFn();
               resolve(this.wsAccept(event.data));
             };
           }
         } else {
+					this.resDataResetFn();
+					this.resData.dqca = "签名";
           this.cardOCRYitiji()
             .then((res) => {
               let sendData = {};
@@ -924,7 +965,8 @@ export default {
               sendData.value = value;
               sendData.name = data.name;
               sendData.uuid = data.uuid;
-              resolve(data);
+							this.resDataResetFn();
+              resolve(sendData);
             })
             .catch((err) => {
               reject(err);

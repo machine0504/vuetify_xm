@@ -225,6 +225,20 @@
 											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showJZDYCCZR()">
+										<bit-select
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)"
+											noDefault
+											auto-grow 
+											label="禁止抵押财产转让" 
+											v-model="data.hd.jzdycczr" 
+											:items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" 
+											itemValue="dickey" 
+											itemText="dickey"
+											:rules="formRules.NOEmpty"
+										></bit-select>
+									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											disabled
@@ -248,20 +262,6 @@
 											label="担保范围" 
 											v-model="ql.wqqk" 
 										></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showJZDYCCZR()">
-										<bit-select
-											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											required
-											noDefault
-											auto-grow 
-											label="禁止抵押财产转让" 
-											v-model="data.hd.jzdycczr" 
-											:items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" 
-											itemValue="dickey" 
-											itemText="dickey"
-											:rules="formRules.NOEmpty"
-										></bit-select>
 									</v-col>
 								</v-row>
 							</v-card-text>

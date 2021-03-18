@@ -11,12 +11,16 @@
           style="position: relative"
         >
           <img
-            v-if="($bit.returnImgUrl(item1)).substring($bit.returnImgUrl(item1).length-3)!='pdf'"
-            v-lazy="compressImg(item1,0)"
+            v-if="
+              $bit
+                .returnImgUrl(item1)
+                .substring($bit.returnImgUrl(item1).length - 3) != 'pdf'
+            "
+            v-lazy="compressImg(item1, 0)"
             width="100"
             height="100"
             class="content"
-            :large="compressImg(item1,1)"
+            :large="compressImg(item1, 1)"
             :preview="item1.fjwjxh"
             :preview-text="item1.wjmc"
           />
@@ -26,7 +30,7 @@
             width="100"
             height="100"
             class="content"
-            @click="seePDF(item1,item1.wjxh)"
+            @click="seePDF(item1, item1.wjxh)"
           />
           <img
             src="../../assets/delete.png"
@@ -86,7 +90,7 @@
                 <v-list-item-icon>
                   <v-icon>mdi-smoke-detector</v-icon>
                 </v-list-item-icon>
-                <v-list-item-content  style="margin-left:-32px">
+                <v-list-item-content style="margin-left: -32px">
                   <v-list-item-title>拍照上传</v-list-item-title>
                 </v-list-item-content>
               </v-list-item>
@@ -244,7 +248,7 @@ export default {
       show: false,
       imgshow: false,
       imgload: require("../../assets/loading.gif"),
-      imgPDF:require("../../assets/Pdf.png"),
+      imgPDF: require("../../assets/Pdf.png"),
       uoloadList: this.imgdata,
       platform: true, //终端判断
       android: "camera",
@@ -267,6 +271,8 @@ export default {
       dialogList0: false,
       ifTLXX: false, //铜陵线下
       compressNum: 0.1, //压缩比列,
+      //高拍仪数据
+      carmerData: null,
     };
   },
   props: {
@@ -294,6 +300,11 @@ export default {
       type: String,
       required: true,
     },
+    //高拍仪状态
+    carmerShow: {
+      type: Boolean,
+      default: false,
+    },
   },
   watch: {
     machineCode(val) {
@@ -304,9 +315,9 @@ export default {
         }
       }
     },
-    imgdata(val){
-      this.uoloadList=val
-    }
+    imgdata(val) {
+      this.uoloadList = val;
+    },
   },
   created() {
     this.cordovash = this.$app();
@@ -507,7 +518,7 @@ export default {
         !this.cordovash
       ) {
         window.bitPlugins.uploadFile().then((data) => {
-          data.forEach(async v=>{
+          data.forEach(async (v) => {
             await this.$http
               .post("/file/upload", {
                 zjxh: this.wjxh,
@@ -519,10 +530,29 @@ export default {
                 this.uoloadList.push(res);
                 this.$previewRefresh();
               });
-            })
+          });
         });
       } else {
-        this.dialog = true;
+        //高拍仪
+        if (this.carmerShow) {
+          this.$parent.GrabImage().then((res) => {
+            this.carmerData = res;
+            //文件上传
+            this.$http
+              .post("/file/upload", {
+                zjxh: this.wjxh,
+                ywbh: this.ywbh,
+                zjmc: this.wjmc,
+                imgdata: this.carmerData.images[0].base64,
+              })
+              .then((res) => {
+                this.uoloadList.push(res);
+                this.$previewRefresh();
+              });
+          });
+        } else {
+          this.dialog = true;
+        }
       }
     },
     //拍照上传
@@ -562,74 +592,78 @@ export default {
       this.dialog = false;
       //let file = e.target.files[0];
       let file = e.target.files;
-      file.forEach(v=>{
-        let type=v.type.split("/")[1];
-        if(type=='png'||type=='jpg'||type=='jpeg'||type=='gif'||type=='pdf'){
-            if (Math.floor(v.size / 512) > 512&&type!='pdf') {
-              if (
-                Math.floor(v.size / 512) > 512 &&
-                Math.floor(v.size / 512) < 1024
-              ) {
-                this.compressNum = 0.9;
-              } else if (
-                Math.floor(v.size / 512) > 1024 &&
-                Math.floor(v.size / 512) < 1024 * 2
-              ) {
-                this.compressNum = 0.7;
-              } else if (
-                Math.floor(v.size / 512) > 1024 * 2 &&
-                Math.floor(v.size / 512) < 1024 * 3
-              ) {
-                this.compressNum = 0.5;
-              } else if (
-                Math.floor(v.size / 512) > 1024 * 3 &&
-                Math.floor(v.size / 512) < 1024 * 4
-              ) {
-                this.compressNum = 0.3;
-              } 
-              else {
-                this.compressNum = 0.1;
-              }
-              let reader = new FileReader();
-              reader.readAsDataURL(v);
-              const that = this;
-              reader.onload = function () {
-                that.valueUrl = this.result;
-                let img = new Image();
-                img.src = that.valueUrl;
-                img.onload = function () {
-                  that.compressEvent(img, (dataurl) => {
-                    that.uploadImg(dataurl, v,type);
-                  });
-                };
-              };
+      file.forEach((v) => {
+        let type = v.type.split("/")[1];
+        if (
+          type == "png" ||
+          type == "jpg" ||
+          type == "jpeg" ||
+          type == "gif" ||
+          type == "pdf"
+        ) {
+          if (Math.floor(v.size / 512) > 512 && type != "pdf") {
+            if (
+              Math.floor(v.size / 512) > 512 &&
+              Math.floor(v.size / 512) < 1024
+            ) {
+              this.compressNum = 0.9;
+            } else if (
+              Math.floor(v.size / 512) > 1024 &&
+              Math.floor(v.size / 512) < 1024 * 2
+            ) {
+              this.compressNum = 0.7;
+            } else if (
+              Math.floor(v.size / 512) > 1024 * 2 &&
+              Math.floor(v.size / 512) < 1024 * 3
+            ) {
+              this.compressNum = 0.5;
+            } else if (
+              Math.floor(v.size / 512) > 1024 * 3 &&
+              Math.floor(v.size / 512) < 1024 * 4
+            ) {
+              this.compressNum = 0.3;
             } else {
-              let reader = new FileReader();
-              reader.readAsDataURL(v);
-              const that = this;
-              reader.onload = async function () {
-                that.valueUrl = this.result;
-                await that.$http
-                  .post("/file/upload", {
-                    zjxh: that.wjxh,
-                    ywbh: that.ywbh,
-                    zjmc: that.wjmc,
-                    imgdata: that.valueUrl.split(",")[1],
-                    suffix:type=='pdf'?'pdf':''
-                  })
-                  .then((res) => {
-                    that.uoloadList.push(res);
-                    that.loading.uploadIsLoading = false;
-                    that.$refs.inputer.value = "";
-                    that.$previewRefresh();
-                  });
-              };
+              this.compressNum = 0.1;
             }
-        }
-        else{
+            let reader = new FileReader();
+            reader.readAsDataURL(v);
+            const that = this;
+            reader.onload = function () {
+              that.valueUrl = this.result;
+              let img = new Image();
+              img.src = that.valueUrl;
+              img.onload = function () {
+                that.compressEvent(img, (dataurl) => {
+                  that.uploadImg(dataurl, v, type);
+                });
+              };
+            };
+          } else {
+            let reader = new FileReader();
+            reader.readAsDataURL(v);
+            const that = this;
+            reader.onload = async function () {
+              that.valueUrl = this.result;
+              await that.$http
+                .post("/file/upload", {
+                  zjxh: that.wjxh,
+                  ywbh: that.ywbh,
+                  zjmc: that.wjmc,
+                  imgdata: that.valueUrl.split(",")[1],
+                  suffix: type == "pdf" ? "pdf" : "",
+                })
+                .then((res) => {
+                  that.uoloadList.push(res);
+                  that.loading.uploadIsLoading = false;
+                  that.$refs.inputer.value = "";
+                  that.$previewRefresh();
+                });
+            };
+          }
+        } else {
           this.$message.error("上传格式不正确.014MDX");
         }
-      })
+      });
     },
     //压缩文件
     compressEvent(img, callback) {
@@ -641,11 +675,11 @@ export default {
       canvas.width = width;
       canvas.height = height;
       ctx.drawImage(img, 0, 0, width, height);
-      let dataURL = canvas.toDataURL("image/jpeg",that.compressNum);
+      let dataURL = canvas.toDataURL("image/jpeg", that.compressNum);
       callback ? callback(dataURL) : null; //调用回调函数
     },
     //压缩后上传
-    async uploadImg(dataURL, file,type) {
+    async uploadImg(dataURL, file, type) {
       //转成二进制
       // let blob = this.dataURItoBlob(dataURL);
       // let formData = new FormData();
@@ -656,7 +690,7 @@ export default {
           ywbh: this.ywbh,
           zjmc: this.wjmc,
           imgdata: dataURL.split(",")[1],
-          suffix:type=='pdf'?'pdf':''
+          suffix: type == "pdf" ? "pdf" : "",
         })
         .then((res) => {
           this.uoloadList.push(res);
@@ -689,19 +723,21 @@ export default {
       });
     },
     //预览PDF
-    seePDF(item,wjxh){
+    seePDF(item, wjxh) {
       this.$bit.router.push("/pdf-view", {
-        pdfUrl: encodeURIComponent(window.baseConfig.baseUrl+`/file/download?id=${wjxh}`),
+        pdfUrl: encodeURIComponent(
+          window.baseConfig.baseUrl + `/file/download?id=${wjxh}`
+        ),
       });
     },
     //处理图片-缩略图
-    compressImg(item,id){
-      if(item.zjlj&&id==0){
-        let a=item.zjlj
-        a=a.split('.jpg')[0]
-        return a+'_slt.jpg'
-      }else{
-        return item.zjlj
+    compressImg(item, id) {
+      if (item.zjlj && id == 0) {
+        let a = item.zjlj;
+        a = a.split(".jpg")[0];
+        return a + "_slt.jpg";
+      } else {
+        return item.zjlj;
       }
     },
   },
