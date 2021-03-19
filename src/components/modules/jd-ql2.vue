@@ -260,7 +260,7 @@
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 											auto-grow 
 											label="担保范围" 
-											v-model="!canEdit(ql)&&+ql.sfyx!=1" 
+											v-model="ql.wqqk" 
 										></bit-input>
 									</v-col>
 								</v-row>
