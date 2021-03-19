@@ -585,10 +585,10 @@ export default {
 		//3.查询单位
 		//4.选择身份以人查房
 		async searchFn1() {
-	    //     let params = {
-		// 	name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
-		// 	uuid:this.$bit.uuid()
-      	// }
+	        let params = {
+			name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
+			uuid:this.$bit.uuid()
+      	}
 		//   	        let params = {
 		// 	name:'signbitKycFn',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
 		// 	uuid:this.$bit.uuid(),
