@@ -579,7 +579,6 @@ export default {
 				await this.getListDataXFFn(searchObj);
 			}	
 		},
-		
 		//搜索1
 		//1.输入全称 证件号码
 		//2.实名认证
