@@ -596,7 +596,7 @@ export default {
 		// 		grqch:"缪代旭",
 		// 		zjhm:"510311199505042334"
 		// 	}
-      	// }
+      	//  }
 			await this.externalDevices.cardOCR(params).then(res=>{
 				// console.log(res)
 				this.searchData.grqch = res.value.grqch;
