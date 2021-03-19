@@ -213,6 +213,7 @@
 												itemText="dicValue"
 											></bit-select>
 										</v-col>
+										<!-- 房屋套次  20210319 根据实际情况 将登不含本次交易房屋-->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)">
 											<bit-radio
 												:disabled="!canEdit(gr)&&+gr.sfyx!=1"
@@ -220,10 +221,11 @@
 												auto-grow 
 												label="房屋套次" 
 												v-model="gr.jtzfts" 
-												:items="[{dicKey:'0',dicValue:'一套'},{dicKey:'1',dicValue:'二套'},{dicKey:'2',dicValue:'三套及以上'}]" 
+												:items="[{dicKey:'0',dicValue:'零套'},{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套及以上'}]" 
 												itemValue="dicKey" 
 												itemText="dicValue"
 												:rules="formRules.NOEmpty"
+												hint="不含本次交易房屋"
 											></bit-radio>
 										</v-col>
 										<!-- 家庭成员 -->
@@ -557,7 +559,7 @@ export default {
 					  zjhm:gr.zjhm,
 						zjlb:gr.zjlb
 					},
-				  name:'signature',//signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+				  name:'signbitKycFn',//signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
 				  uuid:this.$bit.uuid()
 				}
 				await this.externalDevices.signature(params).then(async res=>{

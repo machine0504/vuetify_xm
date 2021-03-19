@@ -233,6 +233,12 @@
 				}).then(res => {
 						this.yw_obj = res;
 						this.wordObj = res;
+						if(this.wordObj&&this.wordObj.wdmc&&this.wordObj.wdmc.lastIndexOf("【")!==-1){
+							this.wordObj.wdqz=this.wordObj.wdmc.substr(0,this.wordObj.wdmc.lastIndexOf("【"))
+							this.wordObj.wdhz=this.wordObj.wdmc.substr(this.wordObj.wdmc.lastIndexOf("【"))
+						}else{
+							this.wordObj.wdqz=this.wordObj.wdmc
+						}
 						this.$bit.router.push('/ctt/word/detail', {
 							ywdy: "zx_tx",
 							ywbh: res.ywbh,
@@ -240,6 +246,7 @@
 							ywxh: res.ywxh,
 							wdbm: res.wdbm,
 							wdmc: res.wdmc,
+							zt: res.zt,
 							oldxh:res.xh,
 							oldwdbm: _item.oldwdbm,
 						}, true)
@@ -254,6 +261,7 @@
 					wdbm: _item.wdbm,
 					wdmc: _item.wdmc,
 					oldxh:_item.xh,
+					zt: _item.zt,
 				}, true)
 			},
 			//新建
