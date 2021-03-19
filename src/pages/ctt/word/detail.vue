@@ -10,14 +10,14 @@
         <v-card class="mb-5 blue lighten-5">
           <v-card-text>
             <bit-res-word :obj="wordObj" :fthis="this" :ifEdit="isAdd" :isAdd="isChange" :iskfqy="grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1"
-              ></bit-res-word>
+              :canEditLh="canEditLh"></bit-res-word>
           </v-card-text>
         </v-card>
       </v-form>
     </template>
     <!-- 按钮区 -->
     <v-col class="d-flex justify-space-around" cols="12">
-      <v-btn v-if="isAdd" color="primary" @click="save()">
+      <v-btn v-if="isAdd||canEditLh" color="primary" @click="save()">
         保存
       </v-btn>
       <v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn>
@@ -29,6 +29,7 @@ import Vue from 'vue'
 export default {
   data() {
     return {
+      canEditLh:false,
       isChange: false,
       isAdd: false, //是否新建
       //form表单校验结果
@@ -71,6 +72,12 @@ export default {
       this.wordObj.wdqz=this.wordObj.wdmc
     }
 
+    if('zx_tx' != this.ywdy&&'zx_sh' != this.ywdy&&'xj_sh' != this.ywdy&&'bg_sh' != this.ywdy){
+      if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1&&this.wordObj.wdhz&&this.wordObj.wdhz!==''){
+        this.canEditLh=true
+      }
+    }
+
     if(this.paramObj.wdlb){//文档类别
       this.wordObj.wdlb = this.paramObj.wdlb;
       this.isChange = true;
@@ -78,7 +85,7 @@ export default {
     this.ywbh = this.paramObj.ywbh
     Vue.prototype.if_entered_detail = true;
     //存在文档编码时，通过文档编码查询数据
-    if('zx_tx' == this.ywdy||'zx_sh' == this.ywdy){
+    if(('zx_tx' == this.ywdy||'zx_sh' == this.ywdy)&&this.paramObj.zt==0){
       if (this.paramObj.wdbm) {
         this.$http.post('/wd/queryWdkeyandvalueByWdbmZx', {
           wdbm: this.paramObj.wdbm,

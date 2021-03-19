@@ -44,7 +44,7 @@ export default {
               that.bitKycFn(hddy, grInfo, conn, uuid);
             } else if (
               JSON.parse(msg).name == "cardOCR" ||
-              JSON.parse(msg).name == "cardbitKycFn"||
+              JSON.parse(msg).name == "cardbitKycFn" ||
               JSON.parse(msg).name == "bankcardOCR"
             ) {
               let name = JSON.parse(msg).name;
@@ -98,7 +98,7 @@ export default {
                 { uuid: conn.uuid },
                 JSON.stringify({
                   name: name,
-                  value: res.split(',')[1],
+                  value: res.split(",")[1],
                   uuid: uuid,
                 })
               );
@@ -107,26 +107,35 @@ export default {
         } else {
           await window.bitPlugins
             .bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm })
-            .then(async (res) => {
-              if (res.msg == "活体核验成功") {
+            .then(async (res1) => {
+              if (res1.msg == "活体核验成功") {
                 await this.$signature(name)
-                  .then(async (res) => {
+                  .then(async (res2) => {
                     this.wsserver.send(
                       { uuid: conn.uuid },
                       JSON.stringify({
                         name: name,
-                        value: res,
+                        value: res2.split(",")[1],
                         uuid: uuid,
                       })
                     );
                   })
-                  .catch(async (err) => {});
+                  .catch(async (err1) => {
+                    this.$message.error(err1);
+                  });
               } else {
-                this.$message.error(res.msg);
+                this.wsserver.send(
+                  { uuid: conn.uuid },
+                  JSON.stringify({
+                    name: name,
+                    value: res1,
+                    uuid: uuid,
+                  })
+                );
               }
             })
-            .catch((err) => {
-              this.$message.error(err);
+            .catch((err2) => {
+              this.$message.error(err2);
             });
         }
       }
