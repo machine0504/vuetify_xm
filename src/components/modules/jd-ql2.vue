@@ -236,7 +236,7 @@
 											:items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" 
 											itemValue="dickey" 
 											itemText="dickey"
-											:rules="formRules.NOEmpty"
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -260,7 +260,7 @@
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 											auto-grow 
 											label="担保范围" 
-											v-model="ql.wqqk" 
+											v-model="!canEdit(ql)&&+ql.sfyx!=1" 
 										></bit-input>
 									</v-col>
 								</v-row>
