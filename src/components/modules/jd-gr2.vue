@@ -229,10 +229,10 @@
 											></bit-radio>
 										</v-col>
 										<!-- 家庭成员 -->
-										<template v-if="(isMiddleman == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)">
+										<template v-if="(isMiddleman == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 											<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
 										</template>
-										<template v-if="(isStaff == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)">
+										<template v-if="(isStaff == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 											<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembersStaff>
 										</template>
 									</template>
