@@ -1,5 +1,5 @@
 <template>
-   <v-col class="pa-0 px-2 pt-3" cols="12" sm="12" md="12" lg="12" v-if="ywdy.hddy.hdczqllb=='所有权'">
+   <v-col class="pa-0 px-2 pt-3" cols="12" sm="12" md="12" lg="12">
 		<v-form ref="form_family_members_staff" lazy-validation>
 			<v-card outlined>
 				<v-card-text class="pa-2 pb-3 pt-0">
