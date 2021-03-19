@@ -32,7 +32,7 @@
 								<v-row class="pa-0 ma-0">
 									<!-- 权利人 -->
 									<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select
 												v-if="isStaff=='是'"
 												:disabled="!canEdit(gr)" 
@@ -236,7 +236,7 @@
 									</template>
 									<!-- 经办人 -->
 									<template v-if="gr.grlb.indexOf('代理')!=-1">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select 
 												:disabled="!canEdit()&&+gr.sfyx!=1"
 												required 
@@ -257,6 +257,23 @@
 												label="代理人全称" 
 												v-model="gr.grqch"
 											></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-select
+												:disabled="!canEdit() && +gr.sfyx != 1"
+												noDefault
+												required 
+												auto-grow 
+												label="证件名称" 
+												v-model="gr.zjlb" 
+												:items="tempSelectList.zjzl_ty" 
+												itemValue="dickey" 
+												itemText="dicvalue" 
+												:rules="formRules.NOEmpty"
+											></bit-select>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input 
@@ -464,7 +481,7 @@ export default {
 				qllb: this.ywdy.hddy.hdczqllb,
 				grlb: this.allOpts[0].dicKey,
 				grqch: '',
-				zjlb: '',
+				zjlb: '居民身份证',
 				zjhm: '',
 				lxdh: '',
 				hj: '',
@@ -540,7 +557,7 @@ export default {
 					  zjhm:gr.zjhm,
 						zjlb:gr.zjlb
 					},
-				  name:'signbitKycFn',//signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+				  name:'signature',//signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
 				  uuid:this.$bit.uuid()
 				}
 				await this.externalDevices.signature(params).then(async res=>{

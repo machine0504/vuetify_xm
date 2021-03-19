@@ -591,10 +591,8 @@ export default {
         uuid:this.$bit.uuid()
       }
 			await this.externalDevices.cardOCR(params).then(res=>{
-				this.searchData.grqch = '许晓燕';
-				this.searchData.zjhm = '320921197601215021';
-				// this.searchData.grqch = res.value.grqch;
-				// this.searchData.zjhm = res.value.zjhm;
+				this.searchData.grqch = res.value.grqch;
+				this.searchData.zjhm = res.value.zjhm;
 				this.searchFn(this.searchData);
 			})	
 		},
