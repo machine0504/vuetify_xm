@@ -259,6 +259,23 @@
 											></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-select
+												:disabled="!canEdit() && +gr.sfyx != 1"
+												noDefault
+												required 
+												auto-grow 
+												label="证件名称" 
+												v-model="gr.zjlb" 
+												:items="tempSelectList.zjzl_ty" 
+												itemValue="dickey" 
+												itemText="dicvalue" 
+												:rules="formRules.NOEmpty"
+											></bit-select>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input 
 												:disabled="!canEdit()&&+gr.sfyx!=1"
 												required 
@@ -464,7 +481,7 @@ export default {
 				qllb: this.ywdy.hddy.hdczqllb,
 				grlb: this.allOpts[0].dicKey,
 				grqch: '',
-				zjlb: '',
+				zjlb: '居民身份证',
 				zjhm: '',
 				lxdh: '',
 				hj: '',
@@ -540,7 +557,7 @@ export default {
 					  zjhm:gr.zjhm,
 						zjlb:gr.zjlb
 					},
-				  name:'signature',//signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+				  name:'signbitKycFn',//signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
 				  uuid:this.$bit.uuid()
 				}
 				await this.externalDevices.signature(params).then(async res=>{
