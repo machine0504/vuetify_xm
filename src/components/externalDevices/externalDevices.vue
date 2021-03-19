@@ -29,7 +29,7 @@
         <v-card-actions class="pl-5">
           <div>
             <span style="color: #00c853" v-if="connectOk"
-              >已连接： {{ deviceNo }} {{ pageInfo }}</span
+              >已连接： {{ deviceNo }}</span
             >
             <span style="color: #888888" v-if="connectNo">未连接</span>
             <span style="color: #d50000" v-if="connectError">已断开</span>
@@ -182,7 +182,7 @@ export default {
       connectLoadingShow: false,
       connectState: "",
       websocket: null,
-      deviceNo: "192.168.0.107",
+      deviceNo: "S4N24U5",
       //已连接
       connectOk: false,
       //已断开
