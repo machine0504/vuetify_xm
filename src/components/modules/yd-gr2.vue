@@ -75,6 +75,7 @@
 												:rules="formRules.NOEmpty"
 											></bit-select>
 										</v-col>
+										<!-- 房屋套次  20210319 根据实际情况 已登含本次交易房屋-->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb)">
 											<bit-radio
 												:disabled="!canEdit() && +gr.sfyx != 1"
@@ -82,9 +83,10 @@
 												auto-grow
 												label="房屋套次"
 												v-model="gr.jtzfts"
-												:items="[{ dicKey: '0', dicValue: '一套' }, { dicKey: '1', dicValue: '二套' }, { dicKey: '2', dicValue: '三套及以上' }]"
+												:items="[{ dicKey: '1', dicValue: '一套' }, { dicKey: '2', dicValue: '二套' }, { dicKey: '3', dicValue: '三套及以上' }]"
 												itemValue="dicKey"
 												itemText="dicValue"
+												hint="含本次交易房屋"
 											></bit-radio>
 										</v-col>
 										<!-- 家庭成员 -->
