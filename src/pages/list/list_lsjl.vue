@@ -166,6 +166,7 @@ export default {
 				this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
 				this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 			}
+			await this.$loading.show();
 			this.getListDataFn(true);
 		},
 		//初始化header
@@ -197,6 +198,8 @@ export default {
 					this.isLoad = false;
 					await this.$loading.hide();
 				}	
+			}).catch(async err=>{
+				await this.$loading.hide();
 			})
 			
 		},
