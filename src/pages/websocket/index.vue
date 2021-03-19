@@ -110,7 +110,6 @@ export default {
           await window.bitPlugins
             .bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm })
             .then(async (res1) => {
-              alert(JSON.stringify(res1))
               if (res1.msg == "活体核验成功") {
                 await this.$signature(name)
                   .then(async (res2) => {
