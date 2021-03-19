@@ -98,7 +98,9 @@ export default {
                 { uuid: conn.uuid },
                 JSON.stringify({
                   name: name,
-                  value: res.split(",")[1],
+                  value: {
+                    img:res.split(",")[1]
+                  },
                   uuid: uuid,
                 })
               );
@@ -108,6 +110,7 @@ export default {
           await window.bitPlugins
             .bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm })
             .then(async (res1) => {
+              alert(JSON.stringify(res1))
               if (res1.msg == "活体核验成功") {
                 await this.$signature(name)
                   .then(async (res2) => {
@@ -115,7 +118,12 @@ export default {
                       { uuid: conn.uuid },
                       JSON.stringify({
                         name: name,
-                        value: res2.split(",")[1],
+                        value: {
+                          img:res2.split(",")[1],
+                          gr:grInfo,
+                          IDCardInfo:grInfo,
+                          cameraImage:res1.data.image.image_best
+                        },
                         uuid: uuid,
                       })
                     );
