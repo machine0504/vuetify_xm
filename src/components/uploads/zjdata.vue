@@ -320,6 +320,7 @@ export default {
 			//预览区域禁用鼠标右键
 			try{
 				el.oncontextmenu = function(e){
+					console.log('oncontextmenu')
 					return false;
 				}
 			}catch(e){
