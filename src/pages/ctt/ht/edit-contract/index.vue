@@ -213,6 +213,8 @@ export default {
             ywbh: '',
             //文档类别
             wdlb: '',
+            //文档名称
+            wdmc: '',
             //控制每个记录的历史数据最大数量
             historyMaxLength: 10,
             //无值时占位符
@@ -265,6 +267,7 @@ export default {
         OkBtnClick() {
             this.templateId = this.htTemplateList[this.radioSelected].wdbm
             this.htlx = this.templateId
+            this.wdmc = this.htTemplateList[this.radioSelected].wdmc
             this.isShowTemplateSelectDialog = false
             //原有合同初始化
             this.contractInitOnMounted()
@@ -792,7 +795,8 @@ export default {
                 let checkbokDom = document.getElementById(checkboxId)
                 if (!onlyYwInfo) {
                     if (checkbokDom) {
-                        if (this.history && this.history.publicData && this.history.publicData[checkboxId]) {
+                        if (this.history && this.history.publicData && this.history.publicData[checkboxId]
+                            && this.wdlb.indexOf("HTMB-MMHT-CLFW")==-1 && this.wdmc.indexOf("【")==-1) {
                             let cktext = this.history.publicData[checkboxId]
                             if (cktext instanceof Array) {
                                 //按照时间排序
@@ -1017,7 +1021,7 @@ export default {
                             continue
                         }
                         if (!inputDomCfg.value && this.history && this.history.publicData && this.history.publicData[inputId]
-                          && this.wdlb.indexOf("HTMB-MMHT-CLFW")==-1) {
+                          && this.wdlb.indexOf("HTMB-MMHT-CLFW")==-1 && this.wdmc.indexOf("【")==-1) {
                             let text = this.history.publicData[inputId]
                             if (text instanceof Array) {
                                 //按照时间排序
@@ -1047,11 +1051,23 @@ export default {
                             inputCfgInfoList[inputId]=inputDomCfg
                             */
                         } else {
+                            let domhtml=inputDom.innerHTML.replace(/【自由输入】/g,'')
+                                .replace(/【读取历史数据】/g,'').replace(/&nbsp;/g,'')
+                            if(domhtml&&domhtml!==''&&(!inputDomCfg.value||inputDomCfg.value==='')){
+                                inputDomCfg.value=domhtml
+                                inputCfgInfoList[inputId]=inputDomCfg
+                            }
                             this.setInputDomInnerText(inputDom,inputDomCfg.value)
                         }
                     } else {
                         if (onlyYwInfo) {
                             continue
+                        }
+                        let domhtml=inputDom.innerHTML.replace(/【自由输入】/g,'')
+                            .replace(/【读取历史数据】/g,'').replace(/&nbsp;/g,'')
+                        if(domhtml&&domhtml!==''&&(!inputDomCfg.value||inputDomCfg.value==='')){
+                            inputDomCfg.value=domhtml
+                            inputCfgInfoList[inputId]=inputDomCfg
                         }
                         this.setInputDomInnerText(inputDom,inputDomCfg.value)
                     }
@@ -1630,6 +1646,7 @@ export default {
                         if (data.length === 1) {
                             this.templateId = this.htTemplateList[0].wdbm
                             this.htlx = this.templateId
+                            this.wdmc = this.htTemplateList[0].wdmc
                             this.isShowTemplateSelectDialog = false
 
                             //原有合同初始化
