@@ -14,7 +14,7 @@
           @change="wdmcChange()"   clearable></bit-input>
     </v-col>
     <v-col :class="class_in" cols="12" sm="6" lg="6" v-if="iskfqy">
-      <bit-input label="关联楼栋" hint="项目名称+楼号,多个楼栋请用/隔开" v-model="obj.shm"  auto-grow   :disabled="!ifEdit" ></bit-input>
+      <bit-input label="关联楼栋" hint="项目名称+楼号,多个楼栋请用/隔开" v-model="obj.shm"  auto-grow   :disabled="!ifEdit&&!canEditLh" ></bit-input>
     </v-col>
     <!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
       <bit-input label="文档编码" v-model="obj.wdbm" auto-grow disabled clearable></bit-input>
@@ -71,6 +71,10 @@ export default {
       default: "py-0"
     },
     iskfqy: {
+      type: Boolean,
+      default: false
+    },
+    canEditLh: {
       type: Boolean,
       default: false
     },
