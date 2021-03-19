@@ -817,6 +817,7 @@ export default {
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
               let res = this.wsAccept(event.data);
+              console.log(res)
               //返回ipad人脸识别标志-msg 表示人脸识别不通过
               if (res.value.msg) {
                 reject(res);
