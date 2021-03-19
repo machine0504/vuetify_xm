@@ -586,14 +586,23 @@ export default {
 		//3.查询单位
 		//4.选择身份以人查房
 		async searchFn1() {
-	        let params = {
-			name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息
-			uuid:this.$bit.uuid()
-      }
-			await this.externalDevices.cardOCR(params).then(res=>{
-				this.searchData.grqch = res.value.grqch;
-				this.searchData.zjhm = res.value.zjhm;
-				this.searchFn(this.searchData);
+	    //     let params = {
+		// 	name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
+		// 	uuid:this.$bit.uuid()
+      	// }
+		  	        let params = {
+			name:'signbitKycFn',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
+			uuid:this.$bit.uuid(),
+			gr:{
+				grqch:"缪代旭",
+				zjhm:"510311199505042334"
+			}
+      	}
+			await this.externalDevices.signature(params).then(res=>{
+				console.log(res)
+				// this.searchData.grqch = res.value.grqch;
+				// this.searchData.zjhm = res.value.zjhm;
+				// this.searchFn(this.searchData);
 			})	
 		},
 		//搜索2

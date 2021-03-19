@@ -817,11 +817,11 @@ export default {
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
               let res = this.wsAccept(event.data);
-              //返回msg 表示人脸识别不通过
+              //返回ipad人脸识别标志-msg 表示人脸识别不通过
               if (res.value.msg) {
                 reject(res);
               } else {
-                this.resData.resSignImg = res.value;
+                this.resData.resSignImg = res.value.img;
                 this.resData.confirmBtn = () => {
                   this.closeFn();
                   this.resDataResetFn();
@@ -842,13 +842,13 @@ export default {
             this.signYitiji(data.gr)
               .then(async (res) => {
                 console.log(res);
-                this.resData.resSignImg = res.img;
+                let sendData = {};
+                sendData.value = res;
+                sendData.name = data.name;
+                sendData.uuid = data.uuid;
+                this.resData.resSignImg = res.value.img;
                 this.resData.confirmBtn = () => {
                   this.closeFn();
-                  let sendData = {};
-                  sendData.value = res;
-                  sendData.name = data.name;
-                  sendData.uuid = data.uuid;
                   this.resDataResetFn();
                   resolve(sendData);
                 };
@@ -862,16 +862,22 @@ export default {
           if (data.name == "signbitKycFn") {
             //先人脸识别再签名
             this.bitKycYitiji(data.gr).then((res1) => {
+              let sendData = {
+                name: data.name,
+                uuid: data.uuid,
+                value: {
+                  cameraImage: res1.cameraImage,
+                  gr: data.gr,
+                  IDCardInfo:res1.IDCardInfo
+                },
+              };
               this.signYitiji(data.gr)
                 .then(async (res) => {
                   console.log(res);
-                  this.resData.resSignImg = res.img;
+                  sendData.value.img = res.img;
+                  this.resData.resSignImg = sendData.value.img;
                   this.resData.confirmBtn = () => {
                     this.closeFn();
-                    let sendData = {};
-                    sendData.value = res;
-                    sendData.name = data.name;
-                    sendData.uuid = data.uuid;
                     this.resDataResetFn();
                     resolve(sendData);
                   };
