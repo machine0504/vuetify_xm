@@ -26,7 +26,7 @@ export default {
 		},
 		speed:{
 			type:Number,
-			default:0.2
+			default:.2
 		}
 	},
 	data(){
@@ -53,15 +53,30 @@ export default {
 				if(this.leftP*-1>=noticeItemW1){
 					this.leftP = 0;
 				}
-			},0.16)
+			},1.67)
 		},0)	
+	},
+	deactivated(){
+		if(this.setIntervalTimer){
+			console.log('定时器销毁!');
+			clearInterval(this.setIntervalTimer);
+		}
 	},
 	destroyed() {
 		if(this.setIntervalTimer){
-			console.log(123123)
-			clearInterval(this.setIntervalTimer)
+			console.log('定时器销毁!');
+			clearInterval(this.setIntervalTimer);
+		}
+	},
+	methods:{
+		stopFn(){
+			if(this.setIntervalTimer){
+				console.log('定时器销毁!');
+				clearInterval(this.setIntervalTimer);
+			}
 		}
 	}
+	
 	
 }
 </script>

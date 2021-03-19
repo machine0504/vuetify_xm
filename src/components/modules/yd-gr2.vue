@@ -76,7 +76,7 @@
 											></bit-select>
 										</v-col>
 										<!-- 房屋套次  20210319 根据实际情况 已登含本次交易房屋-->
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb)">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 											<bit-radio
 												:disabled="!canEdit() && +gr.sfyx != 1"
 												:required="canEdit() || gr.sfyx == 1"
