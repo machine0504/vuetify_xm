@@ -214,7 +214,7 @@
 											></bit-select>
 										</v-col>
 										<!-- 房屋套次  20210319 根据实际情况 将登不含本次交易房屋-->
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 											<bit-radio
 												:disabled="!canEdit(gr)&&+gr.sfyx!=1"
 												:required="canEdit(gr)||+gr.sfyx==1"
@@ -229,10 +229,10 @@
 											></bit-radio>
 										</v-col>
 										<!-- 家庭成员 -->
-										<template v-if="(isMiddleman == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)">
+										<template v-if="(isMiddleman == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 											<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
 										</template>
-										<template v-if="(isStaff == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)">
+										<template v-if="(isStaff == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 											<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembersStaff>
 										</template>
 									</template>

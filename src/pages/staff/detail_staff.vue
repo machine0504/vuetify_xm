@@ -1,5 +1,7 @@
 <template>
 	<div class="page-detail" ref="pageDetail" v-if="!isLoad">
+		<notice ref="notice" v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1" text="温馨提示:提交管理部门审核后,购房人再交款"></notice>
+		<div v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1" style="width: 100%;height: 21px;"></div>
 		<v-tabs
 			v-model="tab"
 			class="bit-tabs"
@@ -259,9 +261,10 @@ import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,ems,gh,upLoad },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,ems,gh,upLoad,notice },
 	data() {
 		return {
 			tabArr:[],
@@ -556,8 +559,8 @@ export default {
 												await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
 													console.log('下手信息:',res);
 													await this.$loading.hide();
-													await this.$confirm('提交成功,请买方继续完成抵押业务!',[{text:'知道了',onPress:async()=>{
-														this.$bit.router.back();
+													await this.$confirm(`买卖业务提交成功,请继续完成抵押业务!`,[{text:'好的',onPress:async()=>{
+														await this.$bit.router.replace('/detail_staff', { ywbh: res.ywbh,ywxh:res.ywxh});
 													}}])
 												});
 											})
