@@ -160,7 +160,7 @@
 										></bit-select>
 									</v-col>
 									<!-- 权利必须关联到人 不显示2020-11-29 -->
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" style="display: none;">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 											:required="canEdit(ql)" 
