@@ -830,7 +830,7 @@ const addJDGRFn = (modulesData, hddy, grData) => {
 			qllb: hddy.hdczqllb,
 			grlb: retrunGRLBFn(hddy).jd,
 			grqch: '',
-			zjlb: '',
+			zjlb: '居民身份证',
 			zjhm: '',
 			lxdh: '',
 			hj: '',
