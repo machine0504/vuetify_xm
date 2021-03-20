@@ -256,7 +256,141 @@ export default {
             htbb: '',
         }
     },
+		async mounted(){
+			await this.init();
+		},
     methods: {
+			//初始化
+			async init(){
+				console.log(11119999)
+				let outtime=0;
+				//以组件形式调用
+				if(this.isComponent){
+				    let urlObj = this.$bit.transformUrlToObj(this.urlStr)
+				    this.htlx = urlObj.wdbm;
+				    this.ywbh = urlObj.ywbh;
+				    this.templateId = urlObj.wdbm;
+				    this.wdlb = urlObj.wdlb;
+				    if (urlObj.canbasedata === 'false') {
+				        this.isReplaceByApplyInfo = false
+				        this.isEditable = false
+				    } else if (urlObj.canedit === 'true') {
+				        this.isEditable = true
+				    } else if (urlObj.canedit === 'false') {
+				        this.isEditable = false
+				        if (urlObj.canbasedata === 'false') {
+				            this.isReplaceByApplyInfo = false
+				        }
+				    }
+				    if(this.wdlb.indexOf("HTMB-MMHT-XFQF")!=-1||this.wdlb.indexOf("HTMB-MMHT-QFQF")!=-1){
+				        this.isshowload=true
+				        this.jcqf = urlObj.jcqf
+				    }
+				
+				
+				    if (urlObj.canyl === 'false') {
+				        this.isPdfable=false
+				    }
+				
+				    if(this.isEditable){
+				        this.isPdfable=false
+				    }
+				
+				    if(this.wdlb.indexOf("BBSC-XWBL-QBMM-JD")!=-1||
+				        this.wdlb.indexOf("BBSC-XWBL-QBDY-JD")!=-1){
+				        outtime=1500;
+				    }
+				
+				    if(this.wdlb.indexOf("BBSC-XWBL-QBMM-YD")!=-1||
+				        this.wdlb.indexOf("BBSC-XWBL-QBDY-YD")!=-1){
+				        outtime=3000;
+				    }
+				
+				}else{
+					//路由获取参数信息
+					this.htlx = this.$route.query.wdbm
+					this.ywbh = this.$route.query.ywbh
+					this.templateId = this.$route.query.wdbm
+					this.wdlb = this.$route.query.wdlb
+					if (this.$route.query.canbasedata === 'false') {
+					    this.isReplaceByApplyInfo = false
+					    this.isEditable = false
+					} else if (this.$route.query.canedit === 'true') {
+					    this.isEditable = true
+					} else if (this.$route.query.canedit === 'false') {
+					    this.isEditable = false
+					    if (this.$route.query.canbasedata === 'false') {
+					        this.isReplaceByApplyInfo = false
+					    }
+					}
+				
+				            if(this.wdlb.indexOf("HTMB-MMHT-QFQF")!=-1){
+				                this.isshowload=true
+				                this.jcqf = this.$route.query.jcqf
+				                this.htbh = this.$route.query.htbh
+				                this.htzt = this.$route.query.htzt
+				                this.htbb = this.$route.query.htbb
+				                if((!this.ywbh)&&this.htbh){
+				                    this.ywbh=this.htbh
+				                }
+				                if(this.htzt==="yd"){
+				                    this.ywbh= this.ywbh+"_yd"
+				                }else  if(this.htzt==="cq"){
+				                    this.ywbh= this.ywbh+"_cq"
+				                }
+				            }
+				
+				}
+				
+				setTimeout(() => {
+				   if (!this.templateId && this.ywbh && this.wdlb) {
+				        //查询合同模版列表
+				        getWdListByWdlbforYw(this.wdlb, this.ywbh,this.jcqf,this.htbh).then(data => {
+				            console.log(data)
+				
+				            if (!(data instanceof Array) || data.length === 0) {
+				                this.errorMsg = '没有可用的合同模版'+" 006ZX"
+				                this.isShowTemplateSelectDialog = true
+				            } else {
+				                this.htTemplateList = data
+				                if (data.length > 0&&this.wdlb.indexOf("HTMB-MMHT-XFQF")!=-1){
+				                    if(this.htTemplateList[0].wdbm.indexOf("XFFW")!=-1){
+				                        this.wdlb=this.wdlb.replace('XFQF','XFFW');
+				                    }
+				                }
+				                if (data.length === 1) {
+				                    this.templateId = this.htTemplateList[0].wdbm
+				                    this.htlx = this.templateId
+				                    this.wdmc = this.htTemplateList[0].wdmc
+				                    this.isShowTemplateSelectDialog = false
+				
+				                    //原有合同初始化
+				                    this.contractInitOnMounted()
+				                } else {
+				                    this.isShowTemplateSelectDialog = true
+				                }
+				            }
+				        }).catch(() => {
+				            this.errorMsg = '没有可用的合同模版'+" 006ZX"
+				            this.isShowTemplateSelectDialog = true
+				        })
+				
+				    } else if (this.templateId && this.ywbh) {
+				         this.contractInitOnMounted()
+				    } else {
+				        this.$message.error('参数错误'+" 006ZX")
+				    }
+				
+				}, outtime);
+				
+				//绑定click事件
+				window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
+				window[CHECKBOX_CLICK_HANDLER_NAME] = this.checkboxClickEventHandler
+				window[SWITCH_CLICK_HANDLER_NAME] = this.switchClickEventHandler
+				window[PICTURE_CLICK_HANDLER_NAME] = this.pictureClickEventHandler
+				window[PICTURE_CHANGE_HANDLER_NAME] = this.onFileChangeEventHandler
+				window[PICTURE_DELETE_HANDLER_NAME] = this.fileDeleteEventHandler
+			},
 			//预览不验证
 			validate() {
 				return true;
@@ -1546,135 +1680,6 @@ export default {
             }
 
         }
-    },
-    async mounted() {
-        let outtime=0;
-		//以组件形式调用
-		if(this.isComponent){
-            let urlObj = this.$bit.transformUrlToObj(this.urlStr)
-            this.htlx = urlObj.wdbm;
-            this.ywbh = urlObj.ywbh;
-            this.templateId = urlObj.wdbm;
-            this.wdlb = urlObj.wdlb;
-            if (urlObj.canbasedata === 'false') {
-                this.isReplaceByApplyInfo = false
-                this.isEditable = false
-            } else if (urlObj.canedit === 'true') {
-                this.isEditable = true
-            } else if (urlObj.canedit === 'false') {
-                this.isEditable = false
-                if (urlObj.canbasedata === 'false') {
-                    this.isReplaceByApplyInfo = false
-                }
-            }
-            if(this.wdlb.indexOf("HTMB-MMHT-XFQF")!=-1||this.wdlb.indexOf("HTMB-MMHT-QFQF")!=-1){
-                this.isshowload=true
-                this.jcqf = urlObj.jcqf
-            }
-
-
-            if (urlObj.canyl === 'false') {
-                this.isPdfable=false
-            }
-
-            if(this.isEditable){
-                this.isPdfable=false
-            }
-
-            if(this.wdlb.indexOf("BBSC-XWBL-QBMM-JD")!=-1||
-                this.wdlb.indexOf("BBSC-XWBL-QBDY-JD")!=-1){
-                outtime=1500;
-            }
-
-            if(this.wdlb.indexOf("BBSC-XWBL-QBMM-YD")!=-1||
-                this.wdlb.indexOf("BBSC-XWBL-QBDY-YD")!=-1){
-                outtime=3000;
-            }
-
-        }else{
-					//路由获取参数信息
-					this.htlx = this.$route.query.wdbm
-					this.ywbh = this.$route.query.ywbh
-					this.templateId = this.$route.query.wdbm
-					this.wdlb = this.$route.query.wdlb
-					if (this.$route.query.canbasedata === 'false') {
-					    this.isReplaceByApplyInfo = false
-					    this.isEditable = false
-					} else if (this.$route.query.canedit === 'true') {
-					    this.isEditable = true
-					} else if (this.$route.query.canedit === 'false') {
-					    this.isEditable = false
-					    if (this.$route.query.canbasedata === 'false') {
-					        this.isReplaceByApplyInfo = false
-					    }
-					}
-
-                    if(this.wdlb.indexOf("HTMB-MMHT-QFQF")!=-1){
-                        this.isshowload=true
-                        this.jcqf = this.$route.query.jcqf
-                        this.htbh = this.$route.query.htbh
-                        this.htzt = this.$route.query.htzt
-                        this.htbb = this.$route.query.htbb
-                        if((!this.ywbh)&&this.htbh){
-                            this.ywbh=this.htbh
-                        }
-                        if(this.htzt==="yd"){
-                            this.ywbh= this.ywbh+"_yd"
-                        }else  if(this.htzt==="cq"){
-                            this.ywbh= this.ywbh+"_cq"
-                        }
-                    }
-
-        }
-
-        setTimeout(() => {
-           if (!this.templateId && this.ywbh && this.wdlb) {
-                //查询合同模版列表
-                getWdListByWdlbforYw(this.wdlb, this.ywbh,this.jcqf,this.htbh).then(data => {
-                    console.log(data)
-
-                    if (!(data instanceof Array) || data.length === 0) {
-                        this.errorMsg = '没有可用的合同模版'+" 006ZX"
-                        this.isShowTemplateSelectDialog = true
-                    } else {
-                        this.htTemplateList = data
-                        if (data.length > 0&&this.wdlb.indexOf("HTMB-MMHT-XFQF")!=-1){
-                            if(this.htTemplateList[0].wdbm.indexOf("XFFW")!=-1){
-                                this.wdlb=this.wdlb.replace('XFQF','XFFW');
-                            }
-                        }
-                        if (data.length === 1) {
-                            this.templateId = this.htTemplateList[0].wdbm
-                            this.htlx = this.templateId
-                            this.wdmc = this.htTemplateList[0].wdmc
-                            this.isShowTemplateSelectDialog = false
-
-                            //原有合同初始化
-                            this.contractInitOnMounted()
-                        } else {
-                            this.isShowTemplateSelectDialog = true
-                        }
-                    }
-                }).catch(() => {
-                    this.errorMsg = '没有可用的合同模版'+" 006ZX"
-                    this.isShowTemplateSelectDialog = true
-                })
-
-            } else if (this.templateId && this.ywbh) {
-                 this.contractInitOnMounted()
-            } else {
-                this.$message.error('参数错误'+" 006ZX")
-            }
-
-        }, outtime);
-
-        //绑定click事件
-        window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
-        window[CHECKBOX_CLICK_HANDLER_NAME] = this.checkboxClickEventHandler
-        window[SWITCH_CLICK_HANDLER_NAME] = this.switchClickEventHandler
-        window[PICTURE_CLICK_HANDLER_NAME] = this.pictureClickEventHandler
-        window[PICTURE_CHANGE_HANDLER_NAME] = this.onFileChangeEventHandler
-        window[PICTURE_DELETE_HANDLER_NAME] = this.fileDeleteEventHandler
     },
 }
 </script>
