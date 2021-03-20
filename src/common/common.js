@@ -825,7 +825,7 @@ const addJDGRFn = (modulesData, hddy, grData) => {
 			})
 		}
 	} else if (JSON.stringify(grInfo) == '{}') {
-		console.log('不添加')
+		console.log('添加{}')
 		modulesData.jd_gr.push({
 			qllb: hddy.hdczqllb,
 			grlb: retrunGRLBFn(hddy).jd,
@@ -867,9 +867,9 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 		}
 	} else {
 		defaultGRObj = {
-			grqch: '',
-			zjlb: '',
-			zjhm: ''
+			grqch: grData.grqch?grData.grqch:'',
+			zjlb: grData.zjlb ? grData.zjlb : '',
+			zjhm: grData.zjhm?grData.zjhm:'',
 		}
 	}
 	if (hddy.hdczqllb == '所有权') {
