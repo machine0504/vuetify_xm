@@ -18,7 +18,7 @@
           large
           @click="closeFn"
           style="margin-right: 20px;background-color: #82b1ff;color: #fff;"
-          v-if="name!='signature'"
+          v-if="!name"
         >返回</v-btn>
         <v-btn
           large

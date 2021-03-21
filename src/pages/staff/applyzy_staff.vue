@@ -102,7 +102,7 @@
 			<!-- 将登人 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'jd_gr'&&modulesData.jd_gr.length>0">
+					<template v-if="sort.module == 'jd_gr'">
 						<v-tab :href="`#tab_jd_gr_${index}`" :key="'index_jd_gr' + index" :title="configName.group_jd_gr_name">
 							<span>{{configName.group_jd_gr_name}}</span>
 							<span class="bit-hidden">{{initTabFn(`tab_jd_gr_${index}`)}}</span>
@@ -118,7 +118,7 @@
 			<!-- 首次抵押时，显示分组名称为：抵押权；二次抵押时，显示分组名称为：新抵押权。 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'jd_ql'&&((ywdy.hddy.hdczqllb=='所有权'&&modulesData.jd_ql.syq.length>0)||(ywdy.hddy.hdczqllb=='抵押权'&&modulesData.jd_ql.dyq.length>0)||(ywdy.hddy.hdczqllb=='用益权'&&modulesData.jd_ql.yyq.length>0)||(ywdy.hddy.hdczqllb=='限制权'&&modulesData.jd_ql.xzq.length>0))">
+					<template v-if="sort.module == 'jd_ql'">
 						<template v-if="ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '是'">
 							<v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index" :title="'抵押权'">
 								<span >抵押权</span>
@@ -157,10 +157,10 @@
 								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
 							</template>
 							<template v-else-if="ht.lj.indexOf('editContract') != -1">
-								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+								<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
 							</template>
 							<template v-else>
-								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+								<htyl :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htyl>
 							</template>
 						</v-tab-item>
 					</template>
@@ -180,10 +180,10 @@
 								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
 							</template>
 							<template v-else-if="ht.lj.indexOf('editContract') != -1">
-								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+								<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htwh>
 							</template>
 							<template v-else>
-								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+								<htyl :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htyl>
 							</template>
 						</v-tab-item>
 					</template>
@@ -261,10 +261,11 @@ import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import notice from '@/components/notice/notice.vue';
 import Zjupload from './components/zjupload.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,ems,gh,upLoad,zjupload },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,ems,gh,upLoad,zjupload,notice },
 	data() {
 		return {
 			tabArr:[],
@@ -587,9 +588,9 @@ export default {
 				this.hiddenLoadFn(true);
 				this.isLoad = true;
 				this.tabArr = [];
-				//切换业务细类后重新保存并获取证件列表 保存的时候去除空数据
+				//切换业务细类后重新保存并获取证件列表
 				this.modulesData.ywbh = this.ywbh;
-				
+				this.modulesData = this.dealJDRQFn();
 				await this.$api.saveData(this.modulesData).then(async res1=>{
 					this.ywbh = res1;
 					//获取合同
@@ -616,7 +617,7 @@ export default {
 			//工作人员发起 无分享 
 			this.btnType = {};
 			//盐城买卖抵暂无抵押
-			let isCA = (this.versionType.indexOf('盐城')==-1&&this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'&&this.modulesData.sfcjdyyw=='是')?true:false;
+			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'&&this.modulesData.sfcjdyyw=='是')?true:false;
 			console.log('同意状态:',this.confirmData)
 			
 			// 存量房
@@ -632,14 +633,24 @@ export default {
 									str: `保存`,
 									color: '#FF9652',
 									fn: async () => {
-										if(this.formValidateFn()){
-											await this.$loading.show();
-											await this.saveDataFn();
-											await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+										await this.$loading.show();
+										await this.saveDataFn();
+										//处理将登人与将登权
+										this.modulesData = this.dealJDRQFn();
+										await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+											//更新合同
+											this.tabArr.forEach(val=>{
+												if(val.indexOf('tab_htwh')!=-1){
+													if(this.$refs[val][0].init){
+														this.$refs[val][0].init()
+													}
+												}
+											});
+											await this.getRightHolderConfirmData(async ()=>{
 												await this.$loading.hide();
-												await this.$confirm('保存成功!',[{text:'知道了'}])
-											})
-										}	
+												await this.$message.success('保存成功!');
+											})	
+										})
 									}
 								},
 								{
@@ -672,14 +683,24 @@ export default {
 									str: `保存`,
 									color: '#FF9652',
 									fn: async () => {
-										if(this.formValidateFn()){
-											await this.$loading.show();
-											await this.saveDataFn();
-											await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+										await this.$loading.show();
+										await this.saveDataFn();
+										//处理将登人与将登权
+										this.modulesData = this.dealJDRQFn();
+										await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+											//更新合同
+											this.tabArr.forEach(val=>{
+												if(val.indexOf('tab_htwh')!=-1){
+													if(this.$refs[val][0].init){
+														this.$refs[val][0].init()
+													}
+												}
+											});
+											await this.getRightHolderConfirmData(async ()=>{
 												await this.$loading.hide();
-												await this.$confirm('保存成功!',[{text:'知道了'}])
-											})
-										}	
+												await this.$message.success('保存成功!');
+											})	
+										})
 									}
 								},
 								{
@@ -800,6 +821,89 @@ export default {
 					}	
 				}
 			})
+		},
+		//处理将登人与将登权
+		dealJDRQFn(){
+			let modulesData = this.modulesData;
+			modulesData.jd_gr.forEach((gr,index_gr)=>{
+				if(gr.qllb==this.ywdy.hddy.hdczqllb&&(gr.grlb=='受让方'||gr.grlb=='抵押权人'||gr.grlb=='承租方'||gr.grlb=='被限制方')){
+					if(!gr.grqch||!gr.zjhm){
+						modulesData.jd_gr.splice(index_gr,1);
+					}else{
+						if(gr.qllb=='所有权'){
+							let qlExist = false;
+							modulesData.jd_ql.syq.forEach((ql,index_ql)=>{
+								if(!ql.grqch||!ql.zjhm){
+									modulesData.jd_ql.syq.splice(index_ql,1);
+								}else if(ql.grqch==gr.grqch&&ql.zjhm==gr.zjhm){
+									qlExist = true;
+								}
+							})
+							if(!qlExist&&gr.grqch&&gr.zjhm){
+								modulesData = this.$bit.addJDQLFn(modulesData,this.ywdy.hddy,gr);
+							}
+						}else if(gr.qllb=='抵押权'){
+							let qlExist = false;
+							modulesData.jd_ql.dyq.forEach((ql,index_ql)=>{
+								if(!ql.grqch||!ql.zjhm){
+									modulesData.jd_ql.dyq.splice(index_ql,1);
+								}else if(ql.grqch==gr.grqch&&ql.zjhm==gr.zjhm){
+									qlExist = true;
+								}
+							})
+							if(!qlExist&&gr.grqch&&gr.zjhm){
+								modulesData = this.$bit.addJDQLFn(modulesData,this.ywdy.hddy,gr);
+							}
+						}else if(gr.qllb=='用益权'){
+							let qlExist = false;
+							modulesData.jd_ql.yyq.forEach((ql,index_ql)=>{
+								if(!ql.grqch||!ql.zjhm){
+									modulesData.jd_ql.yyq.splice(index_ql,1);
+								}else if(ql.grqch==gr.grqch&&ql.zjhm==gr.zjhm){
+									qlExist = true;
+								}
+							})
+							if(!qlExist&&gr.grqch&&gr.zjhm){
+								modulesData = this.$bit.addJDQLFn(modulesData,this.ywdy.hddy,gr);
+							}
+						}else if(gr.qllb=='限制权'){
+							let qlExist = false;
+							modulesData.jd_ql.xzq.forEach((ql,index_ql)=>{
+								if(!ql.grqch||!ql.zjhm){
+									modulesData.jd_ql.xzq.splice(index_ql,1);
+								}else if(ql.grqch==gr.grqch&&ql.zjhm==gr.zjhm){
+									qlExist = true;
+								}
+							})
+							if(!qlExist&&gr.grqch&&gr.zjhm){
+								modulesData = this.$bit.addJDQLFn(modulesData,this.ywdy.hddy,gr);
+							}
+						}
+						
+					}
+				}
+			})
+			modulesData.jd_ql.syq.forEach((ql,index_ql)=>{
+				if(ql.grqch||!ql.zjhm){
+					modulesData.jd_ql.syq.splice(index_ql,1);
+				}
+			})
+			modulesData.jd_ql.dyq.forEach((ql,index_ql)=>{
+				if(ql.grqch||!ql.zjhm){
+					modulesData.jd_ql.dyq.splice(index_ql,1);
+				}
+			})
+			modulesData.jd_ql.yyq.forEach((ql,index_ql)=>{
+				if(ql.grqch||!ql.zjhm){
+					modulesData.jd_ql.yyq.splice(index_ql,1);
+				}
+			})
+			modulesData.jd_ql.xzq.forEach((ql,index_ql)=>{
+				if(ql.grqch||!ql.zjhm){
+					modulesData.jd_ql.xzq.splice(index_ql,1);
+				}
+			})
+			return modulesData;
 		}
 	}
 };

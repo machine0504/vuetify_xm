@@ -122,10 +122,22 @@
                     color="grey"
                     indeterminate
                   ></v-progress-circular>
+                  <div v-else style="display:flex;justify-content:center">
+                    <template v-if="resData.resMouseImg">
                   <img
-                    v-else
-                    :src="'data:image/jpeg;base64,' + resData.resSignImg"
+                    :src="'data:image/jpeg;base64,' + resData.resMouseImg" width="50%" height="450px"
                   />
+                  <img
+                    :src="'data:image/jpeg;base64,' + resData.resSignImg" width="50%" height="450px"
+                  />
+                    </template>
+                    <template v-else>
+                  <img
+                    :src="'data:image/jpeg;base64,' + resData.resSignImg" style="flex:1" height="450px"
+                  />
+                    </template>
+                  </div>
+
                 </div>
                 <div class="btn-div">
                   <template v-if="resData.isRes">
@@ -171,6 +183,7 @@ export default {
         },
         isRes: false,
         resSignImg: "",
+        resMouseImg:"",
         resIDCardImg: "",
         resKYCImg: "",
         cancelBtn: () => {
@@ -182,7 +195,7 @@ export default {
       connectLoadingShow: false,
       connectState: "",
       websocket: null,
-      deviceNo: "S4N24U5",
+      deviceNo: localStorage.getItem('deviceNo')?localStorage.getItem('deviceNo'):'',
       //已连接
       connectOk: false,
       //已断开
@@ -236,6 +249,7 @@ export default {
         },
         isRes: false,
         resSignImg: "",
+        resMouseImg:"",
         resIDCardImg: "",
         resKYCImg: "",
         cancelBtn: () => {
@@ -607,6 +621,7 @@ export default {
       this.connectOk = false;
     },
     connectFn0() {
+      localStorage.setItem('deviceNo',this.deviceNo)
       if (this.deviceType == "pingban") {
         this.connectFn();
       } else {
@@ -754,6 +769,7 @@ export default {
           case "cardbitKycFn":
           case "bankcardOCR":
           case "detail":
+          case "heartOk":
             return JSON.parse(data);
           default:
             break;
@@ -817,12 +833,18 @@ export default {
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
               let res = this.wsAccept(event.data);
-              console.log(res)
+              if(res.name=='heartOk'){
+                return
+              }
               //返回ipad人脸识别标志-msg 表示人脸识别不通过
               if (res.value.msg) {
                 reject(res);
               } else {
                 this.resData.resSignImg = res.value.img;
+                if(res.value.cameraImage){
+                  //人脸核身签名
+                  this.resData.resMouseImg=res.value.cameraImage
+                }
                 this.resData.confirmBtn = () => {
                   this.closeFn();
                   this.resDataResetFn();
@@ -877,6 +899,7 @@ export default {
                   console.log(res);
                   sendData.value.img = res.img;
                   this.resData.resSignImg = sendData.value.img;
+                  this.resData.resMouseImg=sendData.value.cameraImage
                   this.resData.confirmBtn = () => {
                     this.closeFn();
                     this.resDataResetFn();
@@ -925,7 +948,11 @@ export default {
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
               this.resDataResetFn();
-              resolve(this.wsAccept(event.data));
+              let res=this.wsAccept(event.data)
+              if(res.name=='heartOk'){
+                return
+              }
+              resolve(res);
             };
           }
         } else {
@@ -972,7 +999,11 @@ export default {
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
               this.resDataResetFn();
-              resolve(this.wsAccept(event.data));
+              let res=this.wsAccept(event.data)
+              if(res.name=='heartOk'){
+                return
+              }
+              resolve(res);
             };
           }
         } else {
@@ -1029,7 +1060,11 @@ export default {
             );
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
-              resolve(this.wsAccept(event.data));
+              let res=this.wsAccept(event.data)
+              if(res.name=='heartOk'){
+                return
+              }
+              resolve(res);
             };
           }
         } else {
@@ -1145,7 +1180,7 @@ export default {
 .btn-div {
   width: 100%;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-around;
   align-items: center;
   height: 44px;
 }

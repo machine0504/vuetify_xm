@@ -103,8 +103,10 @@ export default {
 					onPress: () => {
 						//清除后台token
 						this.$http.get('/sys/login/logout').then(res => {
+							let deviceNo=localStorage.getItem('deviceNo')
 							this.$bit.storage.clear();
 							this.$bit.session.clear();
+							localStorage.setItem('deviceNo',deviceNo)
 							this.$router.push('/login');
 						});
 					}
