@@ -791,22 +791,22 @@ export default {
 				}
 			})
 			modulesData.jd_ql.syq.forEach((ql,index_ql)=>{
-				if(ql.grqch||!ql.zjhm){
+				if(!ql.grqch||!ql.zjhm){
 					modulesData.jd_ql.syq.splice(index_ql,1);
 				}
 			})
 			modulesData.jd_ql.dyq.forEach((ql,index_ql)=>{
-				if(ql.grqch||!ql.zjhm){
+				if(!ql.grqch||!ql.zjhm){
 					modulesData.jd_ql.dyq.splice(index_ql,1);
 				}
 			})
 			modulesData.jd_ql.yyq.forEach((ql,index_ql)=>{
-				if(ql.grqch||!ql.zjhm){
+				if(!ql.grqch||!ql.zjhm){
 					modulesData.jd_ql.yyq.splice(index_ql,1);
 				}
 			})
 			modulesData.jd_ql.xzq.forEach((ql,index_ql)=>{
-				if(ql.grqch||!ql.zjhm){
+				if(!ql.grqch||!ql.zjhm){
 					modulesData.jd_ql.xzq.splice(index_ql,1);
 				}
 			})
