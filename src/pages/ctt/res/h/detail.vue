@@ -38,6 +38,8 @@
 											 rounded dark @click.stop="delItem(i)">删除</v-btn>
 										</v-col>
 										<span>{{hItem.zl}}</span>
+										<span  class="hspan">{{bussinfo.jzmj+"㎡"}}</span>
+										<span  class="hspan">{{bussinfo.ghyt}}</span>
 									</v-row>
 								</v-card-title>
 								<v-card-text>
@@ -52,6 +54,9 @@
 										<v-row dense float class="float-right">
 											<v-col cols="12" class="">
 												<div class="d-inline-flex align-center" style="height: 28px;">{{'序号' + (i+1)}}</div>
+												<!-- 复制户 -->
+												<v-btn v-if="is_btn_add" float small right max-width="50" class="mr-2 blue lighten-1 float-right"
+													   rounded dark @click.stop="copyHu(bussinfo)">新增</v-btn>
 												<!-- 户新建时，户序号存在的显示批量生成按钮 -->
 												<v-btn v-if="is_btn_add && bussinfo.hxh" top float small right max-width="50" class="mr-2 blue lighten-1 float-right"
 												 rounded dark @click.stop="openQuick(bussinfo)">批量</v-btn>
@@ -60,6 +65,8 @@
 												 rounded dark @click.stop="delItem(i)">删除</v-btn>
 											</v-col>
 											<span>{{bussinfo.zl}}</span>
+											<span  class="hspan">{{bussinfo.jzmj+"㎡"}}</span>
+											<span  class="hspan">{{bussinfo.ghyt}}</span>
 										</v-row>
 									</v-expansion-panel-header>
 									<v-expansion-panel-content>
@@ -212,6 +219,20 @@
 				} else {
 					this.$setAppBar("户详情")
 				}
+			},
+			/**
+			 * 增加户
+			 */
+			copyHu(item) {
+				let copyItem= {}
+				for(let key in item) {
+					copyItem[key]=item[key]
+				}
+				delete copyItem.hxh
+				delete copyItem.hdjdydm
+				delete copyItem.fbm
+				delete copyItem.zl
+				this.bussinfoItems.push(copyItem)
 			},
 			/**
 			 * 打开快速新建户
@@ -427,5 +448,8 @@
 <style>
 	.fab2 {
 		bottom: calc(72px + 16px) !important;
+	}
+	.hspan{
+		padding-left: 10px;
 	}
 </style>

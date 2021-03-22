@@ -1456,7 +1456,9 @@ export default {
           if (res.dwinfo.dwlb === "住建/房管") {
             this.showTransactionQuery = true;
           }
-          this.listshow = false;
+          if(window.baseConfig.versionType.indexOf('北海')==-1){
+              this.listshow = false;
+          }
         }
       }
     },
