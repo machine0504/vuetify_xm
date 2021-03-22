@@ -837,7 +837,7 @@ export default {
               if(res.name=='heartOk'){
                 return
               }
-              //返回ipad人脸识别标志-msg 表示人脸识别不通过
+              //返回ipad人脸识别标志-msg 表示人脸识别不通过 ipad不读取身份证
               if (res.value.msg) {
                 reject(res);
               } else {
@@ -886,32 +886,39 @@ export default {
           if (data.name == "signbitKycFn") {
             //先人脸识别再签名
             this.bitKycYitiji(data.gr).then((res1) => {
-              let sendData = {
-                name: data.name,
-                uuid: data.uuid,
-                value: {
-                  cameraImage: res1.cameraImage,
-                  gr: data.gr,
-                  IDCardInfo:res1.IDCardInfo
-                },
-              };
-              this.signYitiji(data.gr)
-                .then(async (res) => {
-                  console.log(res);
-                  sendData.value.img = res.img;
-                  this.resData.resSignImg = sendData.value.img;
-                  this.resData.resMouseImg=sendData.value.cameraImage
-                  this.resData.confirmBtn = () => {
-                    this.closeFn();
-                    this.resDataResetFn();
-                    resolve(sendData);
-                  };
-                  this.resData.isRes = true;
-                  this.openFn();
-                })
-                .catch((err) => {
-                  reject(err);
-                });
+							//读取的身份证与传入的不一致 也判定为失败
+							if(data.gr.grqch==res1.IDCardInfo.name&&data.gr.zjhm==res1.IDCardInfo.id){
+								let sendData = {
+								  name: data.name,
+								  uuid: data.uuid,
+								  value: {
+								    cameraImage: res1.cameraImage,
+								    gr: data.gr,
+								    IDCardInfo:res1.IDCardInfo
+								  }
+								}
+								this.signYitiji(data.gr).then(async (res) => {
+									console.log(res);
+									sendData.value.img = res.img;
+									this.resData.resSignImg = sendData.value.img;
+									this.resData.resMouseImg=sendData.value.cameraImage
+									this.resData.confirmBtn = () => {
+										this.closeFn();
+										this.resDataResetFn();
+										resolve(sendData);
+									};
+									this.resData.isRes = true;
+									this.openFn();
+								}).catch((err) => {
+									this.closeFn();
+									this.resDataResetFn();
+									reject(err);
+								});
+							}else{
+								this.closeFn();
+								this.resDataResetFn();
+								reject('识别的传入的个人身份不一致');
+							}              
             });
           }
         }
@@ -1009,13 +1016,14 @@ export default {
           }
         } else {
           this.resDataResetFn();
-          this.resData.dqca = "签名";
+          this.resData.dqca = "读卡";
           this.cardOCRYitiji()
             .then((res) => {
               let sendData = {};
               value.grqch = res.name;
               value.zjhm = res.id;
               value.zjlb = "居民身份证";
+              value.dz = res.address;
               sendData.value = value;
               sendData.name = data.name;
               sendData.uuid = data.uuid;

@@ -343,13 +343,10 @@ export default {
 			if (this.ywdy.hddy.sfsmrz == 0) {
 				if (gr.grqch && gr.zjhm) {
 					await this.$bit.bitKycFn(this.ywdy.hddy, gr).then(async res1 => {
-						await this.$bit
-							.signature(this.ywbh, gr)
-							.then(async res2 => {
+						await this.$bit.signature(this.ywbh, gr).then(async res2 => {
 								await this.$loading.hide();
 								await this.$confirm('签名成功!', [{ text: '知道了' }]);
-							})
-							.catch(async err => {
+							}).catch(async err => {
 								await this.$loading.hide();
 								await this.$confirm('签名失败,请重试!', [{ text: '知道了' }]);
 							});
@@ -391,21 +388,29 @@ export default {
 				  uuid:this.$bit.uuid()
 				}
 				await this.externalDevices.signature(params).then(async res=>{
+					console.log('返回的数据:',res)
 					await this.$loading.show();
-					this.$http.post('/file/upload', {
-						zjxh: 15,
-						ywbh: this.data.ywbh,
-						zjmc: '电子签名',
-						ywmcxh: -1,
+					let arr = [{
+						zjmc:'电子签名',
 						czzt: gr.grqch,
 						czztdm: gr.zjhm,
-						imgdata: res.value.img,
-						suffix: 'png'
-					}, { bitload: false }).then(async res => {
-						await this.$loading.hide();	
-					}).catch(async err=>{
-						await this.$loading.hide();
-					});
+						suffix: 'png',
+						imgdata:res.value.img
+					}]
+					if(params.name=='signbitKycFn'){
+						arr.unshift({
+							zjmc:'人像采集',
+							imgdata:res.value.cameraImage
+						})
+					}
+					this.$bit.autoUpLoadFn(arr,this.data.ywbh).then(async res=>{
+						try{
+							this.$parent.$parent.$children[this.$parent.$parent.$children.length-1].$children[0].refresh();
+							await this.$loading.hide();
+						}catch(e){
+							await this.$loading.hide();
+						}	
+					})
 				})
 			}else{
 				this.$confirm('未获取到业务编号!',[{text:'知道了'}])

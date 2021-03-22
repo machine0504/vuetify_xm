@@ -215,7 +215,7 @@
 						</v-tab>
 						<v-tab-item :value="`tab_zjlb_0`">
 							<!-- <zjupload  :ywbh="ywbh" v-if="uploadState" @ZJdetail="editZj"></zjupload> -->
-							<up-load :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh"  :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
+							<up-load :href="`tab_zjlb_0`" :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh"  :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
 						</v-tab-item>
 					</template>
 				</template>
@@ -699,7 +699,8 @@ export default {
 					await this.$loading.show();
 					count++;
 					this.tab = `${this.tabArr[count-1]}`;
-					if(count==this.tabArr.length){
+					console.log(`${this.tabArr[count-1]}`)
+					if(count==this.tabArr.length+1){
 						this.tab = `${this.tabArr[0]}`;
 					}
 					if(count>this.tabArr.length+2){
