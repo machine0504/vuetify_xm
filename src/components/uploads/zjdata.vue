@@ -118,7 +118,7 @@
       <!-- 高拍仪 -->
       <template v-if="carmerShow">
         <div
-          style="position: absolute; top: 110px; right: 100px; cursor: pointer"
+          style="position: absolute; top: 110px; right: 100px; cursor: pointer;z-index: 99;"
           v-drag
         >
           <img
@@ -265,6 +265,8 @@ export default {
       },
       (error) => Promise.reject(error)
     );
+    //启动不切边
+    this.noCutPage()
   },
   watch: {
     display(nVal, oVal) {
@@ -361,6 +363,14 @@ export default {
           .catch((err) => {
             reject(err);
           });
+      });
+    },
+    //不切边
+    async noCutPage(){
+      let params = {cutpage:"false"};
+      let  url = "http://127.0.0.1:38088/param=set"; 
+      await this.http.post(url, params).then((res) => {
+        console.log(3223,res);
       });
     },
     editZj(data) {
