@@ -97,7 +97,7 @@
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf('ftxs') == -1" class="py-0" cols="12" sm="6" lg="4">
-				<bit-input required auto-grow label="分摊系数" v-model="h.ftxs"  :rules="validateRules.mjRules" maxlength="10" :counter="10" clearable
+				<bit-input required auto-grow label="分摊系数" v-model="h.ftxs"  :rules="validateRules.float6Rules" maxlength="10" :counter="10" clearable
 				 :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf('jsh') == -1" class="py-0" cols="12" sm="6" lg="4">
