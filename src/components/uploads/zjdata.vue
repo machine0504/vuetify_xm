@@ -65,47 +65,49 @@
         class="modules-content pt-3"
         v-for="(up, index) in zjlistData"
         :key="index"
-      >
-        <span
-          style="
-            color: #f0ad4e;
-            font-size: 14px;
-            display: block;
-            margin-left: 10px;
-          "
-          v-if="
-            confirm.isJJr == '是' &&
-            zjSet(up.wjmc) &&
-            versionType.indexOf('盐城') !== -1 &&
-            grInfo.dqdwlb.indexOf('资规') === -1
-          "
-          >请转出方、转入方都授权完毕以后再拉取</span
-        >
-        <div class="zj-title" style="display: flex; align-items: center">
-          <span>{{ up.wjmc }}:</span>
-          <v-btn
-            class="add-btn"
-            color="primary"
-            depressed
-            text
-            @click="getYCmarry(up.wjmc, up.wjxh, index)"
-            v-if="
-              versionType.indexOf('盐城') !== -1 &&
-              zjSet(up.wjmc) &&
-              grInfo.dqdwlb.indexOf('资规') === -1 &&
-              uploadEdit
-            "
-            ><span style="font-size: 16px">获取电子证照</span>
-          </v-btn>
-        </div>
-        <up-load
-          :uploadAble="uploadEdit"
-          :ywbh="ywbh"
-          :wjxh="up.wjxh"
-          :wjmc="up.wjmc"
-          :imgdata="up.uploadList"
-          :carmerShow="carmerShow"
-        ></up-load>
+      >	
+			<template v-if="up.wjmc!=='电子签名'">
+				<span
+				  style="
+				    color: #f0ad4e;
+				    font-size: 14px;
+				    display: block;
+				    margin-left: 10px;
+				  "
+				  v-if="
+				    confirm.isJJr == '是' &&
+				    zjSet(up.wjmc) &&
+				    versionType.indexOf('盐城') !== -1 &&
+				    grInfo.dqdwlb.indexOf('资规') === -1
+				  "
+				  >请转出方、转入方都授权完毕以后再拉取</span
+				>
+				<div class="zj-title" style="display: flex; align-items: center">
+				  <span>{{ up.wjmc }}:</span>
+				  <v-btn
+				    class="add-btn"
+				    color="primary"
+				    depressed
+				    text
+				    @click="getYCmarry(up.wjmc, up.wjxh, index)"
+				    v-if="
+				      versionType.indexOf('盐城') !== -1 &&
+				      zjSet(up.wjmc) &&
+				      grInfo.dqdwlb.indexOf('资规') === -1 &&
+				      uploadEdit
+				    "
+				    ><span style="font-size: 16px">获取电子证照</span>
+				  </v-btn>
+				</div>
+				<up-load
+				  :uploadAble="uploadEdit"
+				  :ywbh="ywbh"
+				  :wjxh="up.wjxh"
+				  :wjmc="up.wjmc"
+				  :imgdata="up.uploadList"
+				  :carmerShow="carmerShow"
+				></up-load>
+			</template>  
       </div>
       <template v-if="captureDeviceTlShow">
         <capture-device-tl
@@ -141,6 +143,7 @@
 import axios from "axios";
 import { getZjList } from "@/common/getZjList";
 export default {
+	name:'uploads',
   components: {
     upLoad: () => import("@/components/uploads/index"),
     captureDeviceTl: () =>
