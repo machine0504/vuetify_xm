@@ -65,6 +65,13 @@ const storage = {
 }
 
 const service = axios.create();
+
+service.all = (arr)=>{
+	return axios.all(arr).then(axios.spread((...res)=>{
+			return Promise.resolve(res)
+		}))
+}
+
 //请求之前
 service.interceptors.request.use(async config => {
 	config = Object.assign({
@@ -202,6 +209,9 @@ service.interceptors.response.use(async response => {
 		}
 	}
 })
+
+
+
 
 export default service
 
