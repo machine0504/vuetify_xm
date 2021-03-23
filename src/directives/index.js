@@ -1,14 +1,21 @@
 import Vue from 'vue';
-
+let p=0,t=0;
 Vue.directive('pullLoading', {
   bind: function (el, binding, vnode) {
 		el.addEventListener('scroll',function(e){
-			let distance  = e.target.scrollHeight - e.target.clientHeight-e.target.scrollTop;
-			if(distance<=50*2||(distance>50*2&&distance<=e.target.clientHeight*0.01)){
-				if(binding.arg==false){	
-					binding.value();
-				}	
+			p = e.target.scrollTop;
+			if(p<=t){
+				//console.log('下滚')
+			}else{
+				//console.log('上滚')
+				let distance  = e.target.scrollHeight - e.target.clientHeight-e.target.scrollTop;
+				if(distance<=50*2||(distance>50*2&&distance<=e.target.clientHeight*0.01)){
+					if(binding.arg==false){
+						binding.value();
+					}
+				}
 			}
+			setTimeout(()=>{t = p;},0);
 		},false)
   },
 	unbind: function (el, binding, vnode) {
