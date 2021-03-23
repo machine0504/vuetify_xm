@@ -17,10 +17,10 @@
             prepend-icon="mdi-badge-account-horizontal-outline"
             label="统一社会信用代码"
             color="#9575cd"
-            v-model="fwm"
+            v-model="tyshdm"
             :rules="rules1"
-            maxlength="13"
-            :counter="13"
+            maxlength="18"
+            :counter="18"
           ></v-text-field>
         </v-col>
         <v-col>
@@ -48,14 +48,20 @@
         <v-divider></v-divider>
       </div>
       <v-row align="center" justify="center">
-        <v-img :src="dwgz" style="max-width: 300px; max-height: 500px;margin-bottom:15px"></v-img>
+        <v-img
+          :src="'data:image/jpeg;base64,'+dwgz"
+          style="max-width: 300px; max-height: 500px; margin-bottom: 15px"
+        ></v-img>
       </v-row>
       <div style="margin: 20px 0">
         <span style="font-size: 18px; color: orange">私章预览</span>
         <v-divider></v-divider>
       </div>
       <v-row align="center" justify="center">
-        <v-img :src="dwsz" style="max-width: 300px; max-height: 500px;margin-bottom:15px"></v-img>
+        <v-img
+          :src="'data:image/jpeg;base64,'+dwsz"
+          style="max-width: 300px; max-height: 500px; margin-bottom: 15px"
+        ></v-img>
       </v-row>
       <v-btn
         color="primary"
@@ -64,7 +70,7 @@
         large
         >重新制作</v-btn
       >
-      <v-btn
+      <!-- <v-btn
         color="green"
         style="
           width: 80%;
@@ -76,6 +82,19 @@
         large
         @click="diaShow"
         >确认并提交数字证书</v-btn
+      > -->
+      <v-btn
+        color="green"
+        style="
+          width: 80%;
+          margin-left: 10%;
+          color: #fff;
+          font-size: 18px;
+          margin-top: 20px;
+        "
+        large
+        @click="diaShow"
+        >确认提交</v-btn
       >
     </div>
     <v-row justify="center">
@@ -176,15 +195,15 @@ export default {
   data() {
     return {
       dwgz: "",
-      dwsz:"",
+      dwsz: "",
       dwmc: "",
-      fwm: "",
-      szxm:"",
+      tyshdm: "",
+      szxm: "",
       valid: true,
       rules: [(v) => !!v || "不能为空"],
       rules1: [
         (v) => !!v || "不能为空",
-        (v) => v.length === 13 || "长度不正确",
+        (v) => v.length === 18 || "长度不正确",
       ],
       submitShow: false,
       dialog: false,
@@ -198,17 +217,21 @@ export default {
   },
   created() {
     this.dwid = JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwid;
+    this.dwmc = JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwqch;
+    this.tyshdm = JSON.parse(localStorage.getItem("_userinfo")).dwinfo.zjhm;
   },
   methods: {
     submit() {
       if (this.$refs.form.validate()) {
         this.$http
-          .get(`/seal/download?cont=${this.dwmc}&num=${this.fwm}&szxm=${this.szxm}&dwid=${this.dwid}`)
+          .get(
+            `/seal/download?cont=${this.dwmc}&num=${this.tyshdm}&szxm=${this.szxm}&dwid=${this.dwid}`
+          )
           .then((res) => {
-            console.log(res)
+            console.log(res);
             this.submitShow = true;
-            this.dwgz = "data:image/jpeg;base64," + res.data.dwgz;
-            this.dwsz = "data:image/jpeg;base64," + res.data.dwsz;
+            this.dwgz = res.data.dwgz;
+            this.dwsz = res.data.dwsz;
           });
       }
     },
@@ -216,8 +239,17 @@ export default {
       this.submitShow = false;
     },
     diaShow() {
-      this.dialog = true;
-      this.isSign = true;
+      // this.dialog = true;
+      // this.isSign = true;
+      this.$http.post('/person/seal/customization/legal/img/add',{
+        orgCode:this.tyshdm,
+        orgName:this.dwmc,
+        imgBase64:this.dwgz,
+        width:80,
+        height:80
+      }).then(res=>{
+        console.log(res)
+      })
     },
     beforeUpload(file) {
       if (file) {
