@@ -646,15 +646,19 @@ export default {
 										color: '#FF9652',
 										fn: async () => {
 											if(this.formValidateFn()){
-												await this.$loading.show();
-												await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-													await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
-														console.log('下手信息:',res);
-														await this.$loading.hide();
-														await this.$confirm(`抵押业务:${res.ywbh}已生成,请继续完成抵押业务!`,[{text:'知道了',onPress:async()=>{
-															await this.$bit.router.replace('/list_lsjl');
-														}}])
-													});
+												await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
+													await this.$bit.signature(this.ywbh).then(async res2=>{
+														await this.$loading.show();
+														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+															await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
+																console.log('下手信息:',res);
+																await this.$loading.hide();
+																await this.$confirm(`抵押业务:${res.ywbh}已生成,请继续完成抵押业务!`,[{text:'知道了',onPress:async()=>{
+																	await this.$bit.router.replace('/list_lsjl');
+																}}])
+															});
+														})
+													})
 												})
 											}	
 										}
