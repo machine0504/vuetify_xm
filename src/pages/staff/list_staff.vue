@@ -195,9 +195,9 @@ export default {
 			ywxh: '',
 			ywdy: {},
 			searchData: {
-				grqch: '盐城悦达天惠置业有限公司',
+				grqch: '',
 				dqdwlb: '',
-				zjhm: '91320902591128742T',
+				zjhm: '',
 				zl: ''
 			},
 			dwlistDialog:false,
