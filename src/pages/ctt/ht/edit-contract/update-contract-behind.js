@@ -20,8 +20,8 @@ import {ywInfoTranslate} from '@/pages/ctt/ht/edit-template/ywinfoCfg'
 import {http_no_response, http_noLoadingAndErrorMsg} from '@/common/http'
 
 
-function ywPdfPushTrigger(ywbh, wdbm) {
-    let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${ywbh}&htlx=${wdbm}`
+function ywPdfPushTrigger(ywbh, wdbm,tbupload) {
+    let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${ywbh}&htlx=${wdbm}&tbupload=${tbupload}&justupload=1`
     http_no_response.get(pdfUrl).then(() => {
         console.log('pdf success')
     })
@@ -95,7 +95,7 @@ function sortedByDate(a, b) {
 }
 
 
-let initHtContentInputText = async (htnrHtml, ywInfo, wdbm, ywbh, onlyYwInfo = false) => {
+let initHtContentInputText = async (htnrHtml, ywInfo, wdbm, ywbh, onlyYwInfo = false,tbupload) => {
     let history = {}
     if (!onlyYwInfo) {
         history = await newQueryContractHistoryData_noloadingAndErrorMsg(wdbm,ywbh)
@@ -213,7 +213,7 @@ let initHtContentInputText = async (htnrHtml, ywInfo, wdbm, ywbh, onlyYwInfo = f
     }
     //保存合同信息
     await saveContractOnInit(wdbm, ywInfo, ywbh)
-    ywPdfPushTrigger(ywbh, wdbm)
+    ywPdfPushTrigger(ywbh, wdbm,tbupload)
 }
 
 let editDom;
@@ -221,7 +221,7 @@ let editDom;
 /**
  * 合同展示页面初始化
  */
-let contractInitOnMounted = async (wdbm, ywbh,mustqm) => {
+let contractInitOnMounted = async (wdbm, ywbh,mustqm,tbupload) => {
     editDom =  document.getElementById('tmp-contract-content-div')
     if (editDom) {
         editDom.remove()
@@ -252,7 +252,7 @@ let contractInitOnMounted = async (wdbm, ywbh,mustqm) => {
         ywInfo = {...ywInfo, ...applyInfo}
 
         //保存后依然带入申请数据
-        await initHtContentInputText(ywInfo.htnr, ywInfo, wdbm, ywbh, true)
+        await initHtContentInputText(ywInfo.htnr, ywInfo, wdbm, ywbh, true,tbupload)
     } else {
         console.log('首次初始化')
         let resp = await queryWdkeyandvalueByWdbm_noLoadingAndErrorMsg(wdbm)
@@ -291,7 +291,7 @@ let contractInitOnMounted = async (wdbm, ywbh,mustqm) => {
         ywInfo.switchCfgInfo = editSwitchCfg
         editDom.innerHTML = editContentHtml
 
-        await initHtContentInputText(editContentHtml, ywInfo, wdbm, ywbh,false)
+        await initHtContentInputText(editContentHtml, ywInfo, wdbm, ywbh,false,tbupload)
     }
 
     if (editDom) {
@@ -315,7 +315,7 @@ let timer = (ywbh) => {
             console.log(wdbm)
             if(wdbm){
                 try {
-                    await contractInitOnMounted(wdbm, ywbh,mustqm)
+                    await contractInitOnMounted(wdbm, ywbh,mustqm,0)
                     mustqm=false
                 }catch (err){
                     console.log(err)
@@ -329,7 +329,7 @@ export const updateContractContent = timer
 
 let timer_tb = async (ywbh) => {
 
-    let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYw', {
+    let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYwTb', {
         ywbh
     })
     wdbmList = wdbmList || {}
@@ -342,7 +342,7 @@ let timer_tb = async (ywbh) => {
         console.log(wdbm)
         if (wdbm) {
             try {
-                await contractInitOnMounted(wdbm, ywbh, mustqm)
+                await contractInitOnMounted(wdbm, ywbh, mustqm,1)
                 mustqm = false
             } catch (err) {
                 console.log(err)
@@ -369,7 +369,7 @@ let export_yb = (ywbh) => {
                 if (wdbm&&wdbm.indexOf('HTMB-MMHT-CLFW') !== -1) {
                     //console.log(wdbm)
                     try {
-                        await contractInitOnMounted(wdbm, ywbh, mustqm)
+                        await contractInitOnMounted(wdbm, ywbh, mustqm,0)
                         mustqm = false
                     } catch (err) {
                         //console.log(err)
@@ -384,7 +384,7 @@ export const updateExportYb = export_yb
 
 let export_tb = async (ywbh) => {
 
-    let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYw', {
+    let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYwTb', {
         ywbh
     })
     wdbmList = wdbmList || {}
@@ -397,7 +397,7 @@ let export_tb = async (ywbh) => {
             if (wdbm&&wdbm.indexOf('HTMB-MMHT-CLFW') !== -1) {
                 //console.log(wdbm)
                 try {
-                    await contractInitOnMounted(wdbm, ywbh, mustqm)
+                    await contractInitOnMounted(wdbm, ywbh, mustqm,1)
                     mustqm = false
                 } catch (err) {
                     //console.log(err)
