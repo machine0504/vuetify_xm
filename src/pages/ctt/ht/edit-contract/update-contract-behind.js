@@ -324,8 +324,8 @@ let timer = (ywbh) => {
         }
     },0)
 }
-
 export const updateContractContent = timer
+
 
 let timer_tb = async (ywbh) => {
 
@@ -351,5 +351,27 @@ let timer_tb = async (ywbh) => {
     }
 
 }
-
 export const updateContractContentTb = timer_tb
+
+
+let export_yb = (ywbh) => {
+    setTimeout(async () => {
+        let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYw', {
+            ywbh
+        })
+        console.log('export_yb',wdbmList)
+
+    },0)
+}
+export const updateExportYb = export_yb
+
+
+let export_tb = async (ywbh) => {
+
+    let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYw', {
+        ywbh
+    })
+    console.log(wdbmList)
+
+}
+export const updateExportTb = export_tb

@@ -215,7 +215,7 @@
 						</v-tab>
 						<v-tab-item :value="`tab_zjlb_0`">
 							<!-- <zjupload  :ywbh="ywbh" v-if="uploadState" @ZJdetail="editZj"></zjupload> -->
-							<up-load :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh"  :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
+							<up-load :href="`tab_zjlb_0`" :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh"  :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
 						</v-tab-item>
 					</template>
 				</template>
@@ -260,7 +260,7 @@ import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 
-import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import { updateExportYb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
@@ -269,7 +269,7 @@ export default {
 		return {
 			tabArr:[],
 			tab:'',
-			updateContractContent,
+			updateExportYb,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad: true,
@@ -553,6 +553,8 @@ export default {
 													}
 												}
 											});
+											//更新输出
+											updateExportYb(this.ywbh)
 											await this.getRightHolderConfirmData(async ()=>{
 												await this.$loading.hide();
 												await this.$message.success('保存成功!');
@@ -603,6 +605,8 @@ export default {
 													}
 												}
 											});
+											//更新输出
+											updateExportYb(this.ywbh)
 											await this.getRightHolderConfirmData(async ()=>{
 												await this.$loading.hide();
 												await this.$message.success('保存成功!');
@@ -695,7 +699,8 @@ export default {
 					await this.$loading.show();
 					count++;
 					this.tab = `${this.tabArr[count-1]}`;
-					if(count==this.tabArr.length){
+					console.log(`${this.tabArr[count-1]}`)
+					if(count==this.tabArr.length+1){
 						this.tab = `${this.tabArr[0]}`;
 					}
 					if(count>this.tabArr.length+2){
