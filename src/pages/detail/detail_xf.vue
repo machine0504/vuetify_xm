@@ -557,6 +557,7 @@ export default {
 													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
 														await this.$bit.signature(this.ywbh).then(async res2=>{
 															await this.$loading.show();
+															await updateContractContentTb(this.ywbh);//更新輸出
 															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 																await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
 																	console.log('下手信息:',res);
@@ -568,7 +569,7 @@ export default {
 															})
 														})
 													})
-												}	
+												}
 											}	
 										}
 									}
