@@ -3,7 +3,10 @@
 		<!-- 提示信息 -->
 		<template>
 			<div class="tip-div" ref="tipDiv">
-				
+				<!-- <template v-if="isMiddleman">
+					<span>{{zjrData.userinfo.grqch}}({{zjrData.dwinfo.dwqch}})邀请您授权!</span>
+					<span>{{nameExit(ywdy.hddy.sjywmc)}}</span>
+				</template> -->
 			</div>
 		</template>
 		<!-- 查询 -->
@@ -57,7 +60,7 @@
 					:items="listData"
 					item-key="uuid"
 					:page="pageData.currPageNo"
-					:items-per-page="pageData.pageSize"
+					:items-per-page="this.listData.length"
 					mobile-breakpoint="960"
 					hide-default-footer
 					fixed-header
@@ -82,7 +85,7 @@
 							</v-btn>
 						</template>
 					</template>
-		
+							
 					<!-- 是否已查封 -->
 					<template v-slot:item.sfcf="{ item }">
 						<!-- 业务办理 房 -->
@@ -91,7 +94,7 @@
 							<span v-else style="font-weight: 700">{{ item.sfcf }}</span>
 						</template>
 					</template>
-		
+							
 					<!-- 是否已抵押 -->
 					<template v-slot:item.sfdy="{ item }">
 						<!-- 业务办理 房 -->
@@ -100,7 +103,7 @@
 							<span v-else style="font-weight: 700">{{ item.sfdy }}</span>
 						</template>
 					</template>
-		
+							
 					<!-- 是否已落宗 -->
 					<template v-slot:item.hdjdydm="{ item }">
 						<!-- 业务办理 房 -->
@@ -109,14 +112,14 @@
 							<span v-else style="color: #ff5252; font-weight: 700">否</span>
 						</template>
 					</template>
-		
+							
 					<!-- 备注 -->
 					<template v-slot:item.bz="{ item }">
 						<template>
 							<span v-if="item.bz" style="color: #ff5252">{{ item.bz }}</span>
 						</template>
 					</template>
-		
+							
 					<!-- 多选车位勾选抵押 -->
 					<template v-slot:item.sfcjdyyw="{ item }">
 						<!-- 业务办理 房 -->
@@ -130,7 +133,7 @@
 							</span>
 						</template>
 					</template>
-		
+							
 					<!-- 未获取到或匹配到数据 -->
 					<template v-slot:no-data>
 						<bit-empty tip=""></bit-empty>
@@ -202,11 +205,7 @@ export default {
 		};
 	},
 	created() {},
-	watch: {
-		showSelect(val) {
-			this.headerFn(val);
-		}
-	},
+	watch: {},
 	async mounted() {
 		this.isLoad = true;
 		if(this.$bit.deviceType=='Mobile'){
@@ -218,7 +217,6 @@ export default {
 			console.log('pagesize',size2)
 			this.pageData.pageSize = size2>20?size2:20;
 		}
-		
 		this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
@@ -235,7 +233,6 @@ export default {
 				await this.$loading.show();
 				this.pageData.currPageNo++;
 				this.listLoad = true;
-				await this.$loading.show();
 				if(this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
 					await this.getListDataCLFFn(this.searchData,true);
 				}else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1){

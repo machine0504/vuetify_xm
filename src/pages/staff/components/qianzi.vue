@@ -88,6 +88,7 @@ export default {
       await this.$api
         .getYwdy({ ywmcxh: ywxh })
         .then(async (res) => {
+          console.log(845,res)
           this.ywdy = res;
         })
         .catch(async (err) => {
