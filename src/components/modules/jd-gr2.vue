@@ -545,9 +545,11 @@ export default {
 			  uuid:this.$bit.uuid()
 			}
 			await this.externalDevices.cardOCR(params).then(res=>{
+				console.log('返回的数据:',res)
 				gr.grqch = res.value.grqch;
 				gr.zjhm = res.value.zjhm;
 				gr.zjlb = res.value.zjlb;
+				gr.dz = res.value.dz;
 			})
 		},
 		//外设签名(先实名在签字)
@@ -563,21 +565,29 @@ export default {
 				  uuid:this.$bit.uuid()
 				}
 				await this.externalDevices.signature(params).then(async res=>{
+					console.log('返回的数据:',res)
 					await this.$loading.show();
-					this.$http.post('/file/upload', {
-						zjxh: 15,
-						ywbh: this.data.ywbh,
-						zjmc: '电子签名',
-						ywmcxh: -1,
+					let arr = [{
+						zjmc:'电子签名',
 						czzt: gr.grqch,
 						czztdm: gr.zjhm,
-						imgdata: res.value.img,
-						suffix: 'png'
-					}, { bitload: false }).then(async res => {
-						await this.$loading.hide();	
-					}).catch(async err=>{
-						await this.$loading.hide();
-					});
+						suffix: 'png',
+						imgdata:res.value.img
+					}]
+					if(params.name=='signbitKycFn'){
+						arr.unshift({
+							zjmc:'人像采集',
+							imgdata:res.value.cameraImage
+						})
+					}
+					this.$bit.autoUpLoadFn(arr,this.data.ywbh).then(async res=>{
+						try{
+							this.$parent.$parent.$children[this.$parent.$parent.$children.length-1].$children[0].refresh();
+							await this.$loading.hide();
+						}catch(e){
+							await this.$loading.hide();
+						}	
+					})
 				})
 			}else{
 				this.$confirm('未获取到业务编号!',[{text:'知道了'}])
@@ -601,6 +611,7 @@ export default {
 				}
 			})
 		},
+		
 		//修改
 		canEdit(gr){
 			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){

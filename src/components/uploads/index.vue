@@ -519,6 +519,7 @@ export default {
       ) {
         window.bitPlugins.uploadFile().then((data) => {
           data.forEach(async (v) => {
+            // await this.wordOcr(this.wjmc)
             await this.$http
               .post("/file/upload", {
                 zjxh: this.wjxh,
@@ -740,6 +741,13 @@ export default {
         return item.zjlj;
       }
     },
+    //购房发票shib
+    wordOcr(wjmc,base64){
+      if(wjmc!='购房发票'){
+        return
+      }
+      //调用发票识别接口
+    }
   },
 };
 </script>

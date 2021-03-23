@@ -1272,18 +1272,15 @@ const signature = async (ywbh, grData) => {
 			} else {
 				grInfo = grData
 			}
-			Vue.prototype.$http.post('/file/upload', {
-				zjxh: 15,
-				ywbh: ywbh,
+			autoUpLoadFn([{
 				zjmc: '电子签名',
-				ywmcxh: -1,
 				czzt: grInfo.grqch,
 				czztdm: grInfo.zjhm,
 				imgdata: base64.split(',')[1],
 				suffix: 'png'
-			}, { bitload: false }).then(res => {
+			}],ywbh).then(res=>{
 				resolve(res);
-			});
+			})
 		}).catch(err => {
 			Vue.prototype.$loading.hide();
 			reject(err);
@@ -1700,6 +1697,33 @@ const isAequalB = (a, b) => {
 }
 
 
+//签名、人脸识别 上传
+const autoUpLoadFn = async (arr,ywbh)=>{
+	return new Promise((resolve,reject)=>{
+		//根据ywbh获取文件列表 获取文件序号
+		Vue.prototype.$api.getZjList({ywbh: ywbh}).then(async reszjlb=>{
+			arr.map(v1=>{
+				reszjlb.total.map(v2=>{
+					if(v1.zjmc==v2.wjmc){
+						v1.zjxh=v2.wjxh;
+						v1.ywbh=ywbh;
+						return v1;
+					}
+				})
+			})
+			//上传
+			Vue.prototype.$http.all(arr.map(val=>{return Vue.prototype.$http.post("/file/upload", val,{ bitload: false })})).then(res=>{
+				resolve(res)
+			}).catch(err=>{
+				Vue.prototype.$loading.hide();
+				reject(err)
+			})
+		})
+	})
+}
+
+
+
 /**
  * 图片压缩类
  * @param minSize
@@ -1841,5 +1865,6 @@ export default {
 	canEditYDFn,
 	canEditFn,
 	isAequalB,
+	autoUpLoadFn,
 	PhotoCompress
 }
