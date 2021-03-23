@@ -432,7 +432,6 @@ export default {
                   })
                   .then((res) => {
                     this.zjlistData[index].uploadList.push(res);
-                    this.$previewRefresh();
                   });
               } else {
                 this.$confirm(
@@ -465,7 +464,6 @@ export default {
                 })
                 .then((res) => {
                   this.zjlistData[index].uploadList.push(res);
-                  this.$previewRefresh();
                 });
             } else {
               this.$confirm("未找到,请手动上传.014MDX", [

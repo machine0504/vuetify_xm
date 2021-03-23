@@ -317,6 +317,7 @@ export default {
     },
     imgdata(val) {
       this.uoloadList = val;
+      this.$previewRefresh()
     },
   },
   created() {
@@ -519,7 +520,7 @@ export default {
       ) {
         window.bitPlugins.uploadFile().then((data) => {
           data.forEach(async (v) => {
-            // await this.wordOcr(this.wjmc)
+            await this.wordOcr(this.wjmc,this.ywbh,v)
             await this.$http
               .post("/file/upload", {
                 zjxh: this.wjxh,
@@ -536,10 +537,11 @@ export default {
       } else {
         //高拍仪
         if (this.carmerShow) {
-          this.$parent.GrabImage().then((res) => {
+          this.$parent.GrabImage().then(async (res) => {
             this.carmerData = res;
             //文件上传
-            this.$http
+            await this.wordOcr(this.wjmc,this.ywbh,this.carmerData.images[0].base64)
+            await this.$http
               .post("/file/upload", {
                 zjxh: this.wjxh,
                 ywbh: this.ywbh,
@@ -567,8 +569,9 @@ export default {
           destinationType: Camera.DestinationType.DATA_URL,
         });
         //成功回调
-        function takeSuccess(imageData) {
-          that.$http
+        async function takeSuccess(imageData) {
+          await that.wordOcr(that.wjmc,that.ywbh,imageData)
+          await that.$http
             .post("/file/upload", {
               zjxh: that.wjxh,
               ywbh: that.ywbh,
@@ -645,6 +648,7 @@ export default {
             const that = this;
             reader.onload = async function () {
               that.valueUrl = this.result;
+              await that.wordOcr(that.wjmc,that.ywbh,that.valueUrl.split(",")[1])
               await that.$http
                 .post("/file/upload", {
                   zjxh: that.wjxh,
@@ -685,6 +689,7 @@ export default {
       // let blob = this.dataURItoBlob(dataURL);
       // let formData = new FormData();
       // formData.append("file", blob, file.name);
+      await this.wordOcr(this.wjmc,this.ywbh,dataURL.split(",")[1])
       await this.$http
         .post("/file/upload", {
           zjxh: this.wjxh,
@@ -742,11 +747,17 @@ export default {
       }
     },
     //购房发票shib
-    wordOcr(wjmc,base64){
+    wordOcr(wjmc,ywbh,base64){
       if(wjmc!='购房发票'){
         return
       }
       //调用发票识别接口
+      this.$http.post('/WordsOrc/vatInvoiceAndSave',{
+        image:base64,
+        ywbh:ywbh
+      }).then(res=>{
+        console.log(323,res)
+      })
     }
   },
 };

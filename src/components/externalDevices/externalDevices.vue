@@ -622,7 +622,7 @@ export default {
     },
     connectFn0() {
       localStorage.setItem('deviceNo',this.deviceNo)
-      this.deviceNo=localStorage.getItem('deviceNo')
+      this.deviceNo=localStorage.getItem('deviceNo')?localStorage.getItem('deviceNo'):this.deviceNo
       if (this.deviceType == "pingban") {
         this.connectFn();
       } else {
