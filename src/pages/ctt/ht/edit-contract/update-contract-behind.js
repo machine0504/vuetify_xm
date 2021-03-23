@@ -359,8 +359,24 @@ let export_yb = (ywbh) => {
         let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYw', {
             ywbh
         })
-        console.log('export_yb',wdbmList)
-
+        wdbmList = wdbmList || {}
+        wdbmList = wdbmList.wdbm
+        wdbmList = wdbmList || []
+        //console.log('export_yb',wdbmList)
+        if(window.baseConfig.versionType.indexOf('盐城') !== -1||window.baseConfig.versionType.indexOf('连云港') !== -1){
+            let mustqm = false
+            for (let wdbm of wdbmList) {
+                if (wdbm&&wdbm.indexOf('HTMB-MMHT-CLFW') !== -1) {
+                    //console.log(wdbm)
+                    try {
+                        await contractInitOnMounted(wdbm, ywbh, mustqm)
+                        mustqm = false
+                    } catch (err) {
+                        //console.log(err)
+                    }
+                }
+            }
+        }
     },0)
 }
 export const updateExportYb = export_yb
@@ -371,7 +387,23 @@ let export_tb = async (ywbh) => {
     let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYw', {
         ywbh
     })
-    console.log(wdbmList)
-
+    wdbmList = wdbmList || {}
+    wdbmList = wdbmList.wdbm
+    wdbmList = wdbmList || []
+    //console.log('export_tb',wdbmList)
+    if(window.baseConfig.versionType.indexOf('盐城') !== -1||window.baseConfig.versionType.indexOf('连云港') !== -1){
+        let mustqm = false
+        for (let wdbm of wdbmList) {
+            if (wdbm&&wdbm.indexOf('HTMB-MMHT-CLFW') !== -1) {
+                //console.log(wdbm)
+                try {
+                    await contractInitOnMounted(wdbm, ywbh, mustqm)
+                    mustqm = false
+                } catch (err) {
+                    //console.log(err)
+                }
+            }
+        }
+    }
 }
 export const updateExportTb = export_tb
