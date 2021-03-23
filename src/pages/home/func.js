@@ -12,25 +12,25 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                         name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[0],
                         fn: () => {
                             if (shzt === '已审核') {
-                                if(sunItem.llywmc.indexOf('现房')!=-1){
-                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_xf');
-                                }else if(sunItem.llywmc.indexOf('期房')!=-1){
-                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_qf');
-                                }else if(sunItem.llywmc.indexOf('存量房')!=-1){
-                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_clf');
+                                if (sunItem.llywmc.indexOf('现房') != -1) {
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_xf');
+                                } else if (sunItem.llywmc.indexOf('期房') != -1) {
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
+                                } else if (sunItem.llywmc.indexOf('存量房') != -1) {
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
                                 }
-																
+
                                 Vue.prototype.$bit.router.push(
                                     sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
                                     true
                                 );
                             }
                             else {
-                                if(dwlb=='银行'){
+                                if (dwlb == '银行') {
                                     Vue.prototype.$confirm('请等待法人代表或单位负责人审核通过.014MDX', [
                                         { text: '知道啦' }
                                     ])
-                                }else{
+                                } else {
                                     Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
                                         { text: '知道啦' }
                                     ])
@@ -44,9 +44,9 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                                     ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
                                     : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
                             } catch (e) {
-                                if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+                                if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                                     return require("../../assets/iconYanCheng.png")
-                                }else{
+                                } else {
                                     return require("../../assets/icon.png")
                                 }
                             }
@@ -80,12 +80,12 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                                     ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
                                     : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
                             } catch (e) {
-                                if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+                                if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                                     return require("../../assets/iconYanCheng.png")
-                                }else{
+                                } else {
                                     return require("../../assets/icon.png")
                                 }
-                                
+
                             }
                         }())
                     });
@@ -96,14 +96,14 @@ function menuRouter(res, dwlb, typeArray, shzt) {
         }
     });
     // 新增代码
-    if(dwlb.indexOf('有房家庭')!==-1&&window.baseConfig.versionType.indexOf('盐城')==-1){
+    if (dwlb.indexOf('有房家庭') !== -1 && window.baseConfig.versionType.indexOf('盐城') == -1) {
         typeArray.push({
-            name:'拆迁安置房办证',
-            fn:()=>{
+            name: '拆迁安置房办证',
+            fn: () => {
                 Vue.prototype.$bit.router.push('/list_xf?ywxh=15951&ywxlxh=18297')
             },
-            show:true,
-            src: window.baseConfig.versionType.indexOf('盐城')!=-1 ? require('../../assets/iconYanCheng.png'):require('../../assets/icon.png')
+            show: true,
+            src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png')
         })
     }
     return typeArray
@@ -132,9 +132,9 @@ function menuRouter1(res, grlb, typeArray, shzt) {
                                 ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
                                 : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
                         } catch (e) {
-                            if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+                            if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                                 return require("../../assets/iconYanCheng.png")
-                            }else{
+                            } else {
                                 return require("../../assets/icon.png")
                             }
                         }
@@ -161,9 +161,9 @@ function menuRouter1(res, grlb, typeArray, shzt) {
                                 ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
                                 : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
                         } catch (e) {
-                            if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+                            if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                                 return require("../../assets/iconYanCheng.png")
-                            }else{
+                            } else {
                                 return require("../../assets/icon.png")
                             }
                         }
@@ -195,7 +195,7 @@ function menuRouter2(res, typeArray, shzt) {
                         }
                     },
                     show: true,
-                    src: window.baseConfig.versionType.indexOf('盐城')!=-1 ? require('../../assets/iconYanCheng.png'):require('../../assets/icon.png')
+                    src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png')
                 });
             } else {
                 typeArray.push({
@@ -213,7 +213,7 @@ function menuRouter2(res, typeArray, shzt) {
                         }
                     },
                     show: true,
-                    src: window.baseConfig.versionType.indexOf('盐城')!=-1 ? require('../../assets/iconYanCheng.png'):require('../../assets/icon.png')
+                    src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png')
                 });
             }
         }
@@ -224,50 +224,66 @@ function menuRouter2(res, typeArray, shzt) {
 /*住建-资规*/
 function menuRouter3(res, typeArray, shzt) {
     res.forEach((item, i) => {
-        for (let sunItem of item.children) {
-            typeArray.push({
-                name: sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称+步骤
-                fn: () => {
-                    if (shzt === '已审核') {
-                        //铜陵线下
-												// if(window.baseConfig.versionType.indexOf('铜陵') !== -1&&JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
-												// 	sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_tlxx');
-												// } 
-												if(JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'||JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='住建/房管'||JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='法院'){
-                            if(sunItem.xtmc=='一体化'){
-															sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_staff');
-														}
+            for (let sunItem of item.children) {
+                typeArray.push({
+                    //资规展示
+                    name: Vue.prototype.$bit.isStaffFn()=='是'?staffEdit(sunItem.sjywmc):sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
+                    fn: () => {
+                        if (shzt === '已审核') {
+                            //铜陵线下
+                            // if(window.baseConfig.versionType.indexOf('铜陵') !== -1&&JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
+                            // 	sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_tlxx');
+                            // } 
+                            if (JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb === '资规局' || JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb === '住建/房管' || JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb === '法院') {
+                                if (sunItem.xtmc == '一体化') {
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
+                                }
+                            }
+                            Vue.prototype.$bit.router.push(
+                                sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                            );
                         }
-                        Vue.prototype.$bit.router.push(
-                            sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
-                        );
-                    }
-                    else {
-                        Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
-                            { text: '知道啦' }
-                        ])
-                    }
-                },
-                show: true,
-                src: (function () {
-                    try {
-                        return require(`../../assets/zjfg1/${sunItem.llywmc
-                            .replace(new RegExp(/(：)/g), "")
-                            .replace("|", "")
-                            .replace("+", "")
-                            .replace("/", "")}.svg`);
-                    } catch (e) {
-                        if(window.baseConfig.versionType.indexOf('盐城')!=-1){
-                            return require("../../assets/iconYanCheng.png")
-                        }else{
-                            return require("../../assets/icon.png")
+                        else {
+                            Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                                { text: '知道啦' }
+                            ])
                         }
-                    }
-                })(),
-            });
-        }
+                    },
+                    show: true,
+                    src: (function () {
+                        try {
+                            return require(`../../assets/zjfg1/${sunItem.llywmc
+                                .replace(new RegExp(/(：)/g), "")
+                                .replace("|", "")
+                                .replace("+", "")
+                                .replace("/", "")}.svg`);
+                        } catch (e) {
+                            if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                                return require("../../assets/iconYanCheng.png")
+                            } else {
+                                return require("../../assets/icon.png")
+                            }
+                        }
+                    })(),
+                });
+            }
     });
     return typeArray
+}
+//资规展示菜单名称修改
+function staffEdit(data){
+    switch(data){
+        case '存量房转移（买卖）':
+            return '存量房买卖'
+        case '期房买卖抵(买卖)':
+            return '期房买卖抵'
+        case '现房买卖抵(买卖)':
+            return '现房买卖抵'
+        case '存量房买卖抵(买卖)':
+            return '存量房买卖抵'
+        default:
+            return data;
+    }
 }
 //添加菜单+路由 
 /*消费者*/
@@ -281,39 +297,39 @@ function userRouter(res, grlb, typeArray, shzt) {
                     name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[1],
                     fn: () => {
                         if (shzt === '已审核') {
-													let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
-													if(sunItem.llywmc.indexOf('现房')!=-1){
-														if(grInfo.dwinfo.dwlb=='经纪企业'){
-															let shareConfig={
-																config3: `请分享二维码给开发企业授权`
-															}
-															Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_xf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`);
-														}else{
-															sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_xf');
-															Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
-														}	
-													}else if(sunItem.llywmc.indexOf('期房')!=-1){
-														if(grInfo.dwinfo.dwlb=='经纪企业'){
-															let shareConfig={
-																config3: `请分享二维码给开发企业授权`
-															}
-															Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_qf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`);
-														}else{
-															sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_qf');
-															Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
-														}	
-													}else if(sunItem.llywmc.indexOf('存量房')!=-1){
-														if(grInfo.dwinfo.dwlb=='经纪企业'){
-															let shareConfig={
-																config3: `请分享二维码给卖方授权`
-															}
-															//Vue.prototype.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}`);
-															Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`);
-														}else{
-															sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_clf');
-															Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
-														}
-													}
+                            let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
+                            if (sunItem.llywmc.indexOf('现房') != -1) {
+                                if (grInfo.dwinfo.dwlb == '经纪企业') {
+                                    let shareConfig = {
+                                        config3: `请分享二维码给开发企业授权`
+                                    }
+                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_xf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`);
+                                } else {
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_xf');
+                                    Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                                }
+                            } else if (sunItem.llywmc.indexOf('期房') != -1) {
+                                if (grInfo.dwinfo.dwlb == '经纪企业') {
+                                    let shareConfig = {
+                                        config3: `请分享二维码给开发企业授权`
+                                    }
+                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_qf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`);
+                                } else {
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
+                                    Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                                }
+                            } else if (sunItem.llywmc.indexOf('存量房') != -1) {
+                                if (grInfo.dwinfo.dwlb == '经纪企业') {
+                                    let shareConfig = {
+                                        config3: `请分享二维码给卖方授权`
+                                    }
+                                    //Vue.prototype.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}`);
+                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`);
+                                } else {
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
+                                    Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                                }
+                            }
                         }
                         else {
                             Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
@@ -328,9 +344,9 @@ function userRouter(res, grlb, typeArray, shzt) {
                                 ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
                                 : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
                         } catch (e) {
-                            if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+                            if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                                 return require("../../assets/iconYanCheng.png")
-                            }else{
+                            } else {
                                 return require("../../assets/icon.png")
                             }
                         }
@@ -357,9 +373,9 @@ function userRouter(res, grlb, typeArray, shzt) {
                                 ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
                                 : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
                         } catch (e) {
-                            if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+                            if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                                 return require("../../assets/iconYanCheng.png")
-                            }else{
+                            } else {
                                 return require("../../assets/icon.png")
                             }
                         }
@@ -423,7 +439,7 @@ function showMenu1(typeArray) {
 function showMenu2(typeArray) {
     let liarr = [];
     typeArray.forEach((v) => {
-        if (v.name.indexOf('期房买卖') !== -1 || v.name.indexOf('在建工程抵押') !== -1 || v.name.indexOf('存量房抵押') !== -1 || v.name.indexOf('存量房转移') !== -1 || v.name.indexOf('存量房买卖抵') !== -1) {
+        if (v.name.indexOf('期房买卖') !== -1 || v.name.indexOf('现房买卖') !== -1 || v.name.indexOf('存量房买卖') !== -1) {
             liarr.push(v);
         }
     });
@@ -763,9 +779,9 @@ function indexdata() {
     return homedata
 }
 //有房家庭-开发企业菜单名称修改
-function setting(dwlb,typeArray) {
+function setting(dwlb, typeArray) {
     if (window.baseConfig.versionType.indexOf('连云港') !== -1) {
-        if(dwlb.indexOf('有房家庭')!==-1){
+        if (dwlb.indexOf('有房家庭') !== -1) {
             typeArray.forEach(v => {
                 if (v.name.indexOf('存量房买卖抵') !== -1) {
                     v.name = '二手房买卖(买家贷款)'
@@ -773,27 +789,27 @@ function setting(dwlb,typeArray) {
                 else if (v.name.indexOf('存量房转移') !== -1) {
                     v.name = '二手房买卖(买家全款)'
                 }
-                else if(v.name==='现房买卖'){
+                else if (v.name === '现房买卖') {
                     v.name = '新购商品房办证(全款)'
                 }
-                else if(v.name.indexOf('现房买卖抵')!== -1){
+                else if (v.name.indexOf('现房买卖抵') !== -1) {
                     v.name = '新购商品房办证(贷款)'
                 }
             })
         }
-        else if(dwlb.indexOf('开发企业')!==-1){
+        else if (dwlb.indexOf('开发企业') !== -1) {
             typeArray.forEach(v => {
-                if (v.name==='现房买卖') {
+                if (v.name === '现房买卖') {
                     v.name = '新购商品房办证(全款)'
                 }
-                else if (v.name.indexOf('现房买卖抵')!== -1) {
+                else if (v.name.indexOf('现房买卖抵') !== -1) {
                     v.name = '新购商品房办证(贷款)'
                 }
             })
         }
     }
-    else if(window.baseConfig.versionType.indexOf('铜陵') !== -1){
-        if(dwlb.indexOf('有房家庭')!==-1){
+    else if (window.baseConfig.versionType.indexOf('铜陵') !== -1) {
+        if (dwlb.indexOf('有房家庭') !== -1) {
             typeArray.forEach(v => {
                 if (v.name.indexOf('存量房买卖抵') !== -1) {
                     v.name = '二手房买卖(买方贷款)'
@@ -801,10 +817,10 @@ function setting(dwlb,typeArray) {
                 else if (v.name.indexOf('存量房转移') !== -1) {
                     v.name = '二手房买卖(买方全款)'
                 }
-                else if(v.name==='现房买卖'){
+                else if (v.name === '现房买卖') {
                     v.name = '新购商品房办证(买方全款)'
                 }
-                else if(v.name.indexOf('现房买卖抵')!== -1){
+                else if (v.name.indexOf('现房买卖抵') !== -1) {
                     v.name = '新购商品房办证(买方贷款)'
                 }
             })

@@ -14,8 +14,8 @@
         </v-col>
         <v-col cols="12" sm="6">
           <v-text-field
-            prepend-icon="mdi-alpha-m-box-outline"
-            label="13位防伪码"
+            prepend-icon="mdi-badge-account-horizontal-outline"
+            label="统一社会信用代码"
             color="#9575cd"
             v-model="fwm"
             :rules="rules1"
