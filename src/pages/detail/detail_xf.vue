@@ -944,7 +944,7 @@ export default {
 										fn: async () => {
 											if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 											//pc下签字
-												if(this.$bit.deviceType=='PC'&&false){
+												if(this.$bit.deviceType=='PC'){
 														this.qianZiScan=true
 														this.signType=1
 												}
