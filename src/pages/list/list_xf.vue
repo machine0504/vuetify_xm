@@ -195,8 +195,7 @@ export default {
 			if(this.$route.query.type=='middleman'){
 				this.isMiddleman = true;
 				this.showSelect = true;
-			}
-			if(this.$route.query.type=='agent'){
+			}else if(this.$route.query.type=='agent'){
 				this.isAgent = true;
 				this.showSelect = true;
 			}

@@ -25,6 +25,22 @@
 						  justify="center"
 						  md="2"
 						  v-if="listshow"
+						  @click="$bit.router.push('/list_xf?ywxh=15991&type=agent')"
+						>
+						  <v-img
+						    width="40"
+						    height="40"
+						    src="../../assets/worklist.svg"
+						    lazy-src="../../assets/loading.gif"
+						  ></v-img>
+						  <span class="icon-text">交房即办证(全款)(代理人)</span>
+						</v-col>
+						<v-col
+						  :cols="cols"
+						  align="center"
+						  justify="center"
+						  md="2"
+						  v-if="listshow"
 						  @click="$bit.router.push('/list_xf?ywxh=17709&type=agent')"
 						>
 						  <v-img
@@ -33,7 +49,7 @@
 						    src="../../assets/worklist.svg"
 						    lazy-src="../../assets/loading.gif"
 						  ></v-img>
-						  <span class="icon-text">交房即办证(代理人)</span>
+						  <span class="icon-text">交房即办证(贷款)(代理人)</span>
 						</v-col>
             <!-- 查询图标 -->
             <v-col
