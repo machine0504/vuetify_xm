@@ -28,7 +28,7 @@
 		</template>
 		<!-- 查询结果 -->
 		<template>
-			<div ref="resultDiv" class="result-div mt-1 mt-md-4 mt-lg-8" v-pullLoading:[listLoad]="pullLoadingFn">
+			<div ref="resultDiv" class="result-div mt-1 mt-md-3 mt-lg-3" v-pullLoading:[listLoad]="pullLoadingFn">
 				<v-data-table
 					class="bit-table"
 					:headers="headers"
