@@ -439,9 +439,14 @@ const modulesDataFn = async (data) => {
 	returnModulesData.yd_ql.yyq = (data.yd_ql && data.yd_ql.yyq) ? data.yd_ql.yyq : [];
 	returnModulesData.yd_ql.xzq = (data.yd_ql && data.yd_ql.xzq) ? data.yd_ql.xzq : [];
 	if (returnModulesData.jd_ql.syq.length > 0) {
-		returnModulesData.yd_ql.syq[0].cjjg = returnModulesData.yd_ql.syq[0].cjjg ? returnModulesData.yd_ql.syq[0].cjjg : (returnModulesData.jd_ql.syq[0].cjjg?returnModulesData.jd_ql.syq[0].cjjg:'');
+		let ydqlcjjg = returnModulesData.yd_ql.syq[0].cjjg;
+		let jdqlcjjg = returnModulesData.jd_ql.syq[0].cjjg;
+		let ydqlsfkje = returnModulesData.yd_ql.syq[0].sfkje
+		let jdqlsfkje = returnModulesData.jd_ql.syq[0].sfkje
+		
+		returnModulesData.yd_ql.syq[0].cjjg = (ydqlcjjg+''&&ydqlcjjg+''!='null'&&ydqlcjjg+''!='undefined') ? (ydqlcjjg+'') : ((jdqlcjjg+''&&jdqlcjjg+''!='null'&&jdqlcjjg+''!='undefined')?(jdqlcjjg+''):'');
 		returnModulesData.yd_ql.syq[0].fkfs = returnModulesData.yd_ql.syq[0].fkfs ? returnModulesData.yd_ql.syq[0].fkfs : (returnModulesData.jd_ql.syq[0].fkfs?returnModulesData.jd_ql.syq[0].fkfs:'');
-		returnModulesData.yd_ql.syq[0].sfkje = returnModulesData.yd_ql.syq[0].sfkje ? returnModulesData.yd_ql.syq[0].sfkje : (returnModulesData.jd_ql.syq[0].sfkje?returnModulesData.jd_ql.syq[0].sfkje:'');
+		returnModulesData.yd_ql.syq[0].sfkje = (ydqlsfkje+''&&ydqlsfkje+''!='null'&&ydqlsfkje+''!='undefined') ? (ydqlsfkje+'') : ((jdqlsfkje+''&&jdqlsfkje+''!='null'&&jdqlsfkje+''!='undefined')?(jdqlsfkje+''):'');
 	}
 	return returnModulesData;
 }
@@ -1287,7 +1292,89 @@ const signature = async (ywbh, grData) => {
 		});
 	})
 }
-
+/*324-新增人脸签名上传*/
+const bitFaceSignUpload=async(ywbh,hddy,grData)=>{
+	await document.activeElement.blur();
+	return new Promise((resolve, reject) => {
+		if (hddy.sfsmrz == 1) {
+			if (deviceType == 'Mobile') {
+				let grInfo;
+				if (grData == void 0) {
+					grInfo = JSON.parse(storage.getItem('_userinfo'));
+				} else {
+					grInfo = grData;
+				}
+				window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm }).then(async res1 => {
+					if (res1.msg == '活体核验成功') {
+						// resolve(res1)
+						Vue.prototype.$signature().then(async base64 => {
+							await Vue.prototype.$loading.show();
+							let arr = [{
+								zjmc:'电子签名',
+								czzt: grInfo.grqch,
+								czztdm: grInfo.zjhm,
+								suffix: 'png',
+								imgdata:base64.split(',')[1]
+							}]
+							if(res1.cameraImage){
+								arr.unshift({
+									zjmc:'人像采集',
+									imgdata:res1.cameraImage
+								})
+							}
+							await autoUpLoadFn(arr,ywbh).then(res2=>{
+								resolve(res2);
+							})
+						}).catch(err => {
+							Vue.prototype.$loading.hide();
+							reject(err);
+						});
+						
+					} else {
+						Vue.prototype.$loading.hide();
+						Vue.prototype.$message.error(res1.msg);
+						reject(res1);
+					}
+				}).catch(err=>{
+					Vue.prototype.$loading.hide();
+					Vue.prototype.$message.error(err);
+					reject(err);
+				});
+			} else {
+				Vue.prototype.$loading.hide();
+				Vue.prototype.$confirm('请在移动设备上完成人脸识别!004WXT', [{
+					text: '知道了', onPress: () => {
+						reject();
+					}
+				}])
+			}
+		} else {
+			/*不人脸识别但是要签名*/
+			Vue.prototype.$signature().then(async base64 => {
+				await Vue.prototype.$loading.show();
+				let grInfo;
+				if (grData == void 0) {
+					grInfo = JSON.parse(storage.getItem('_userinfo'));
+				} else {
+					grInfo = grData
+				}
+				let arr = [{
+					zjmc:'电子签名',
+					czzt: grInfo.grqch,
+					czztdm: grInfo.zjhm,
+					suffix: 'png',
+					imgdata:base64.split(',')[1]
+				}]
+				await autoUpLoadFn(arr,ywbh).then(res2=>{
+					resolve(res2);
+				})
+			}).catch(err => {
+				Vue.prototype.$loading.hide();
+				reject(err);
+			});
+		}
+	})
+}
 //业务确认
 const ywConfirm = async (ywbh, opt) => {
 	await document.activeElement.blur();
@@ -1300,6 +1387,7 @@ const ywConfirm = async (ywbh, opt) => {
 		});
 	})
 }
+
 
 //业务保存
 const saveFn = async (modulesData, hddy, ywxh, ywbh) => {
@@ -1856,6 +1944,7 @@ export default {
 	initKDXXFn,
 	bitKycFn,
 	signature,
+	bitFaceSignUpload,
 	ywConfirm,
 	saveFn,
 	submitFn,

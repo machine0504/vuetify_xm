@@ -177,7 +177,8 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)" 
+											:required="canEdit(ql)"
+											:today="canEdit(ql)"
 											auto-grow 
 											date 
 											label="债务履行起始日期" 
@@ -190,7 +191,8 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)" 
+											:required="canEdit(ql)"
+											:today="canEdit(ql)"
 											auto-grow 
 											date 
 											label="债务履行终止日期" 
@@ -308,7 +310,8 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)" 
+											:required="canEdit(ql)"
+											:today="canEdit(ql)"
 											auto-grow 
 											date 
 											label="合同生效日期" 
@@ -321,7 +324,8 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)" 
+											:required="canEdit(ql)"
+											:today="canEdit(ql)"
 											auto-grow 
 											date 
 											label="权利起始日期" 
@@ -334,7 +338,8 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)" 
+											:required="canEdit(ql)"
+											:today="canEdit(ql)"
 											auto-grow 
 											date 
 											label="权利结束日期" 
@@ -400,7 +405,8 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)"  
+											:required="canEdit(ql)"
+											:today="canEdit(ql)"
 											auto-grow 
 											date 
 											label="合同生效日期" 
@@ -413,7 +419,8 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)"  
+											:required="canEdit(ql)"
+											:today="canEdit(ql)"
 											auto-grow 
 											date 
 											label="权利起始日期" 
@@ -426,7 +433,8 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)"  
+											:required="canEdit(ql)"
+											:today="canEdit(ql)"
 											auto-grow 
 											date 
 											label="权利结束日期" 

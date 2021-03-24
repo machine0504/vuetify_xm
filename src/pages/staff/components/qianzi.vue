@@ -29,6 +29,9 @@ export default {
                   onPress: async () => {
                     //签字确认
                     if (this.$route.query.signType == 0) {
+                      // if(this.ywdy.hddy.sjywmc.indexOf('现房买卖抵')!=-1){
+                      //   this.$router.replace('/index')
+                      // }else{
                         await this.$bit
                         .ywConfirm(
                             this.ywbh,
@@ -37,7 +40,8 @@ export default {
                         .then(async (res4) => {
                             this.$router.replace('/index')
                         });
-                    } 
+                      }
+                    // } 
                     //提交管理部门
                     else if(this.$route.query.signType == 1) {
                       await this.$loading.show();
