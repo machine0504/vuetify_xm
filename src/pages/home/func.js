@@ -223,11 +223,12 @@ function menuRouter2(res, typeArray, shzt) {
 //添加菜单+路由 
 /*住建-资规*/
 function menuRouter3(res, typeArray, shzt) {
+    let grInfo = JSON.parse(localStorage.getItem('_userinfo'));
     res.forEach((item, i) => {
             for (let sunItem of item.children) {
                 typeArray.push({
                     //资规展示
-                    name: Vue.prototype.$bit.isStaffFn()=='是'?staffEdit(sunItem.sjywmc):sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
+                    name: grInfo.dwinfo.dwlb.indexOf('资规') != -1?staffEdit(sunItem.sjywmc):sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
                     fn: () => {
                         if (shzt === '已审核') {
                             //铜陵线下
