@@ -231,7 +231,7 @@
 										<bit-select
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 											:required="canEdit(ql)"
-											noDefault
+											:noDefault="+data.ywxh!=17984"
 											auto-grow 
 											label="禁止抵押财产转让" 
 											v-model="data.hd.jzdycczr" 

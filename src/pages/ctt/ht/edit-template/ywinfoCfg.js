@@ -38,6 +38,7 @@ let jdrItems = [
     {name: '联系地址', id: 'jdr#lxdz'},
     {name: '交易者性质', id: 'jdr#jyzxz'},
     {name: '签名', id: 'jdr#qm'},
+    {name: '全称-签名', id: 'jdr#jdrqchqm'},
     {name: '法人', id: 'jdr#fr'},
     {name: '法人联系电话', id: 'jdr#frlxdh'},
     {name: '代理人', id: 'jdr#dlrmc'},
@@ -58,6 +59,7 @@ let ydrItems = [
     {name: '交易者性质', id: 'ydr#jyzxz'},
     {name: '企业资质证书号', id: 'ydr#zzzjhm'},
     {name: '签名', id: 'ydr#qm'},
+    {name: '全称-签名', id: 'ydr#ydrqchqm'},
     {name: '法人', id: 'ydr#fr'},
     {name: '法人联系电话', id: 'ydr#frlxdh'},
     {name: '代理人', id: 'ydr#dlrmc'},
@@ -197,8 +199,10 @@ let hdItems = [
     {name: '业务创建人', id: 'hd#cjrmc'},
     {name: '业务创建单位名称', id: 'hd#cjrdwmc'},
     {name: '理论业务名称', id: 'hd#llywmc'},
+    {name: '实际业务名称', id: 'hd#sjywmc'},
     {name: '业务细类名称', id: 'hd#ywxlmc'},
     {name: '业务创建时间', id: 'hd#cjsj'},
+    {name: '询问人', id: 'hd#xwr'},
 
     {name: '买卖合同号', id: 'hd#mmhth'},
     {name: '买卖合同二维码', id: 'hd#mmhtewm'},
@@ -766,6 +770,13 @@ let arrayObjProp = (arr, prop) => {
 
 
 let translateBaseData = (data) => {
+    //活动
+    let hdResult = data.hd || []
+    hdResult = hdResult[0] || {}
+    if(hdResult.mmhtewm){
+        hdResult.mmhtewm_yc=hdResult.mmhtewm
+    }
+
     //将登人
     let jdrResult = {}
     let sourceData = data.jdr || []
@@ -788,6 +799,11 @@ let translateBaseData = (data) => {
     jdrResult.dlrzjhm = joinArrayObjPropNoRepeat(sourceData, 'dlrzjhm')
     if(sourceData&&sourceData.length>0&&sourceData[0].qzdwid){
         jdrResult.qzdwid = sourceData[0].qzdwid
+    }
+    if(window.baseConfig.versionType.indexOf('盐城') !== -1&&hdResult.llywmc&&hdResult.llywmc.indexOf('现房')!==-1) {
+        jdrResult.jdrqchqm = !jdrResult.jdrqch||jdrResult.jdrqch===''?'&nbsp;':jdrResult.jdrqch
+    }else{
+        jdrResult.jdrqchqm ='&nbsp;'
     }
 
 
@@ -815,12 +831,10 @@ let translateBaseData = (data) => {
     if(sourceData&&sourceData.length>0&&sourceData[0].qzdwid){
         ydrResult.qzdwid = sourceData[0].qzdwid
     }
-
-    //活动
-    let hdResult = data.hd || []
-    hdResult = hdResult[0] || {}
-    if(hdResult.mmhtewm){
-        hdResult.mmhtewm_yc=hdResult.mmhtewm
+    if(window.baseConfig.versionType.indexOf('盐城') !== -1&&hdResult.llywmc&&hdResult.llywmc.indexOf('现房')!==-1) {
+        ydrResult.ydrqchqm = !ydrResult.ydrqch||ydrResult.ydrqch===''?'&nbsp;':ydrResult.ydrqch
+    }else{
+        ydrResult.ydrqchqm ='&nbsp;'
     }
 
     //权利筛选
