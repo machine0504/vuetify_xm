@@ -491,11 +491,6 @@ watch: {
         }
 
         if(window.baseConfig.versionType.indexOf('盐城')!=-1){//盐城环境可能走APP拉取sdk
-            if(!res.payUrl && data.amount == 0){//当支付金额为0且返回的支付链接为空，则直接提示支付成功并重新获取列表
-                this.$message.success("支付成功!");
-                this.getPayList();
-                return;
-            }
             if (sc.isYCSMT()) {
                 //我的盐城平台  走APP支付
                 data.source='yanChengApp';
@@ -506,6 +501,13 @@ watch: {
             }
         }
         await this.$http.post('/pay/createOrder', data).then(res => {
+            if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+                if(!res.payUrl && data.amount == 0){//当支付金额为0且返回的支付链接为空，则直接提示支付成功并重新获取列表
+                    this.$message.success("支付成功!");
+                    this.getPayList();
+                    return;
+                }
+            }
             window.location.replace(res.payUrl)
         });
     },
