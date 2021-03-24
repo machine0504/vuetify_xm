@@ -19,38 +19,40 @@
               <v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif"></v-img>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
-						<v-col
-						  :cols="cols"
-						  align="center"
-						  justify="center"
-						  md="2"
-						  v-if="listshow"
-						  @click="$bit.router.push('/list_xf?ywxh=15991&type=agent')"
-						>
-						  <v-img
-						    width="40"
-						    height="40"
-						    src="../../assets/worklist.svg"
-						    lazy-src="../../assets/loading.gif"
-						  ></v-img>
-						  <span class="icon-text">交房即办证(全款)(代理人)</span>
-						</v-col>
-						<v-col
-						  :cols="cols"
-						  align="center"
-						  justify="center"
-						  md="2"
-						  v-if="listshow"
-						  @click="$bit.router.push('/list_xf?ywxh=17709&type=agent')"
-						>
-						  <v-img
-						    width="40"
-						    height="40"
-						    src="../../assets/worklist.svg"
-						    lazy-src="../../assets/loading.gif"
-						  ></v-img>
-						  <span class="icon-text">交房即办证(贷款)(代理人)</span>
-						</v-col>
+            <!-- 交房即办证 -->
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
+              v-if="xfApply"
+              @click="()=>{$router.replace('/list_xf?ywxh=15951&type=agent')}"
+            >
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/iconYanCheng.png"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
+              <span class="icon-text">交房即发证(全款)</span>
+            </v-col>
+            <!-- 交房即办证 -->
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
+              v-if="xfApply"
+              @click="()=>{$router.replace('/list_xf?ywxh=17709&type=agent')}"
+            >
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/iconYanCheng.png"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
+              <span class="icon-text">交房即发证(贷款)</span>
+            </v-col>
             <!-- 查询图标 -->
             <v-col
               :cols="cols"
@@ -360,6 +362,8 @@ export default {
       signshow:false,
       //
       versionType: window.baseConfig.versionType,
+      //交房即发证
+      xfApply:false
     };
   },
   async created() {
@@ -425,6 +429,12 @@ export default {
       }
       else{
         this.signshow=false
+      }
+      if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='有房家庭'||JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='经纪企业')){
+        this.xfApply=true
+      }
+      else{
+        this.xfApply=false
       }
     }
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
