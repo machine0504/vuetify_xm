@@ -1216,11 +1216,9 @@ export default {
 											str: `提交管理部门受理`,
 											color: 'primary',
 											fn: async () => {
-												await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-													await this.$bit.signature(this.ywbh).then(async res2=>{
-														await this.submitFn();
-													})
-												})	
+												await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+													await this.submitFn();
+												})
 											}
 										}
 									]
@@ -1338,12 +1336,9 @@ export default {
 										str: `提交管理部门受理`,
 										color: 'primary',
 										fn: async () => {
-											await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-												await this.$bit.signature(this.ywbh).then(async res2=>{
-													await this.submitFn();
-												})
-											})	
-											
+											await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+												await this.submitFn();
+											})
 										}
 									}
 								]
