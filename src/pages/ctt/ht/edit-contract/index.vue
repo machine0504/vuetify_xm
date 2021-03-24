@@ -90,7 +90,7 @@
                top
                right
                dark
-               style="margin-top:110px;margin-right:-50px;"
+               style="margin-top:100px;margin-right:-50px;"
                :class="isEditable ? 'btn_fab_r_4' : 'btn_fab_r_4' "
                color="indigo">
             打印
@@ -103,7 +103,7 @@
                top
                right
                dark
-               style="margin-top:110px;margin-right:-50px;"
+               style="margin-top:100px;margin-right:-50px;"
                :class="isEditable ? 'btn_fab_r_3' : 'btn_fab_r_3'"
                color="green">
             预览
@@ -116,7 +116,7 @@
                top
                right
                dark
-               style="margin-top:110px;margin-right:-50px;"
+               style="margin-top:100px;margin-right:-50px;"
                class="btn_fab_r_2 "
                color="primary">
             保存
