@@ -8,7 +8,7 @@ import Vue from 'vue';
 //================//
 //住房套次
 const ZFTC_LIST = ['体验区','全部'];
-const ZFTC_LIST_NO = [];
+const ZFTC_LIST_NO = ['盐城'];
 //所在层
 const SZC_LIST = ['体验区','铜陵'];
 const SZC_LIST_NO = [];
