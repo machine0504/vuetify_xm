@@ -176,4 +176,25 @@ h6 {
 u {
   word-break: break-word;
 }
+.sign-qzdwid {
+  color: #ffffff;
+  font-size: 2px;
+}
+.fj-img{
+   display: inline;
+   width: 100%;
+   vertical-align: top;
+}
+.fj-img-delete{
+   margin: 0;
+   padding: 0;
+   padding-left: calc(100% - 40px);
+   font-size: 16px;
+   font-family: SimSun;
+   line-height: 1.5;
+   color: red;
+}
+.color-picsc{
+   color: #2ce6a2;
+}
 `;

@@ -84,14 +84,14 @@
         </v-dialog>
 
         <!--打印预览-->
-        <v-btn v-if="false" @click="printBtnClick"
+        <v-btn v-if="isdyable" @click="printBtnClick"
                fixed
                fab
                top
                right
                dark
-               style="margin-top:100px;margin-right:-50px;"
-               :class="isEditable ? 'btn_fab_r_4' : 'btn_fab_r_3' "
+               style="margin-top:110px;margin-right:-50px;"
+               :class="isEditable ? 'btn_fab_r_4' : 'btn_fab_r_4' "
                color="indigo">
             打印
         </v-btn>
@@ -103,8 +103,8 @@
                top
                right
                dark
-               style="margin-top:100px;margin-right:-50px;"
-               :class="isEditable ? 'btn_fab_r_3' : 'btn_fab_r_2'"
+               style="margin-top:110px;margin-right:-50px;"
+               :class="isEditable ? 'btn_fab_r_3' : 'btn_fab_r_3'"
                color="green">
             预览
         </v-btn>
@@ -116,7 +116,7 @@
                top
                right
                dark
-               style="margin-top:100px;margin-right:-50px;"
+               style="margin-top:110px;margin-right:-50px;"
                class="btn_fab_r_2 "
                color="primary">
             保存
@@ -202,6 +202,7 @@ export default {
             INPUT_TYPE_FREE_INPUT,
             INPUT_TYPE_USE_YW_INFO,
             //控制合同是否可编辑，是否是可签名，是否使用业务数据替换
+            isdyable: false,
             isEditable: true,
             isPdfable:true,
             isReplaceByApplyInfo: true,
@@ -254,9 +255,13 @@ export default {
             htbh: '',
             htzt: '',
             htbb: '',
+            grInfo:{},
         }
     },
 		async mounted(){
+            let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+            this.grInfo = grInfo;
+
 			await this.init();
 		},
     methods: {
@@ -295,6 +300,10 @@ export default {
 				    if(this.isEditable){
 				        this.isPdfable=false
 				    }
+
+                    if(this.grInfo.dwinfo.dwlb.indexOf('资规')!==-1||this.grInfo.dwinfo.dwlb.indexOf('住建')!==-1){
+                        this.isPdfable=true
+                    }
 				
 				    if(this.wdlb.indexOf("BBSC-XWBL-QBMM-JD")!=-1||
 				        this.wdlb.indexOf("BBSC-XWBL-QBDY-JD")!=-1){
