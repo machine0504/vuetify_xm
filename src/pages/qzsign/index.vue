@@ -241,12 +241,14 @@ export default {
     diaShow() {
       // this.dialog = true;
       // this.isSign = true;
-      this.$http.post('/person/seal/customization/legal/img/add',{
+      this.$http.post('/adiAllPost/dsj-dzyq-xzqyyztp',{
         orgCode:this.tyshdm,
         orgName:this.dwmc,
         imgBase64:this.dwgz,
         width:80,
-        height:80
+        height:80,
+        adiMethod:"post",
+        alias:this.dwmc,
       }).then(res=>{
         console.log(res)
       })

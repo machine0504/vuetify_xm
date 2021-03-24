@@ -7,11 +7,11 @@
 
 		<v-btn v-if="isyl=='false'" @click="printHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_2"
 		 color="green">
-			预览
+			合同
 		</v-btn>
 
 		<v-btn v-if="isyl=='true'" @click="fanhuiHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_2"
-			   color="green">
+			   color="indigo">
 			返回
 		</v-btn>
 

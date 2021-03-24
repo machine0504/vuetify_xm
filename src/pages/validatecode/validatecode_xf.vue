@@ -630,15 +630,13 @@ export default {
 														})
 													}
 													else{
-														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-															await this.$bit.signature(this.ywbh).then(async res2=>{
-																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																		await this.$loading.hide();
-																		await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																			await this.$bit.router.replace('/list_lsjl');
-																		}}])
-																	})
+														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																	await this.$loading.hide();
+																	await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
+																		await this.$bit.router.replace('/list_lsjl');
+																	}}])
 																})
 															})
 														})
@@ -681,15 +679,13 @@ export default {
 															})
 														}
 														else{
-															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-																await this.$bit.signature(this.ywbh).then(async res2=>{
-																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																		await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																			await this.$loading.hide();
-																			await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																				this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`,false);
-																			}}])
-																		})
+															await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																		await this.$loading.hide();
+																		await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
+																			this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`,false);
+																		}}])
 																	})
 																})
 															})
@@ -724,15 +720,13 @@ export default {
 															})
 														}
 														else{
-															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-																await this.$bit.signature(this.ywbh).then(async res2=>{
-																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																		await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																			await this.$loading.hide();
-																			await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																				await this.$bit.router.replace('/list_lsjl');
-																			}}])
-																		})
+															await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																		await this.$loading.hide();
+																		await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
+																			await this.$bit.router.replace('/list_lsjl');
+																		}}])
 																	})
 																})
 															})

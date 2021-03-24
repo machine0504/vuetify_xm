@@ -637,42 +637,67 @@ export default {
 				if(this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					if(this.confirmData.isFQR=='是'){
 						console.log('0')
-						this.btnType = {
-							tip: `请确认以上信息,如实无误!`,
-							btns:[
-								{
-									str: `下一步`,
-									color: '#FF9652',
-									fn: async () => {
-										if(this.formValidateFn()){
-											if(this.$bit.deviceType=='PC'){
-												await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-													this.qianZiScan=true
-													this.signType=0
-													//this.grType={sfyd:'将登', qllb:'所有权', grlb:'受让方'}
+						if(isCA){
+							this.btnType = {
+								tip: `请确认以上信息,如实无误!`,
+								btns:[
+									{
+										str: `下一步`,
+										color: '#FF9652',
+										fn: async () => {
+											if(this.formValidateFn()){
+												await this.$loading.show();
+												await updateContractContentTb(this.ywbh);//更新輸出
+												await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4=>{
+													await this.$api.getXSYWBH({ywbh: this.ywbh}).then(async res => {
+														console.log('下手信息:', res);
+														await this.$loading.hide();
+														await this.$confirm(`抵押业务:${res.ywbh}已生成,请继续完成抵押业务!`,[{text:'知道了',onPress:async()=>{
+															await this.$bit.router.replace('/list_lsjl');
+														}}])
+													});
 												})
-											}else {
-												await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1 => {
-													await this.$bit.signature(this.ywbh).then(async res2 => {
+											}	
+										}
+									}
+								]
+							}
+						}else{
+							this.btnType = {
+								tip: `请确认以上信息,如实无误!`,
+								btns:[
+									{
+										str: `提交管理部门审核`,
+										color: '#FF9652',
+										fn: async () => {
+											if(this.formValidateFn()){
+												if(this.$bit.deviceType=='PC'){
+													await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+														this.qianZiScan=true
+														this.signType=0
+														//this.grType={sfyd:'将登', qllb:'所有权', grlb:'受让方'}
+													})
+												}else {
+													await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 														await this.$loading.show();
 														await updateContractContentTb(this.ywbh);//更新輸出
 														await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4=>{
-															await this.$api.getXSYWBH({ywbh: this.ywbh}).then(async res => {
-																console.log('下手信息:', res);
-																await this.$loading.hide();
-																await this.$confirm(`抵押业务:${res.ywbh}已生成,请继续完成抵押业务!`,[{text:'知道了',onPress:async()=>{
-																	await this.$bit.router.replace('/list_lsjl');
-																}}])
-															});
+															await this.$loading.hide();
+															await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																		await this.$bit.router.replace('/list_lsjl');
+																	}
+																}
+															]);
 														})
 													})
-												})
-											}
-										}	
+												}
+											}	
+										}
 									}
-								}
-							]
+								]
+							}
 						}
+						
 					}else	if(isCA){
 						
 					}else if(this.confirmData.isJD=='是'&&this.confirmData.isFQR=='是'){
@@ -698,15 +723,14 @@ export default {
 													})
 												}
 												else{
-													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-														await this.$bit.signature(this.ywbh).then(async res2=>{
-															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
-																	this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
-																})
+													await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+															await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
+																this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
 															})
 														})
 													})
+													
 												}
 											}
 										}
@@ -743,20 +767,19 @@ export default {
 														this.signType=1
 													}
 													else{
-														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-															await this.$bit.signature(this.ywbh).then(async res2=>{
-																await this.$loading.show();
-																await updateContractContentTb(this.ywbh);//更新輸出
-																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-																	await this.$loading.hide();
-																	await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																				await this.$bit.router.replace('/list_lsjl');
-																			}
+														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+															await this.$loading.show();
+															await updateContractContentTb(this.ywbh);//更新輸出
+															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																await this.$loading.hide();
+																await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																			await this.$bit.router.replace('/list_lsjl');
 																		}
-																	]);
-																})
+																	}
+																]);
 															})
-														})	
+														})
+														
 													}
 												}
 											}
@@ -773,22 +796,20 @@ export default {
 																this.signType=1
 															}
 															else{
-																await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-																	await this.$bit.signature(this.ywbh).then(async res2=>{
-																		await this.$loading.show();
-																		await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-																			await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
-																				console.log('下手信息:',res);
-																				await this.$loading.hide();
-																				this.$bit.shareCodeFn({
-																					config1: '坐落:',
-																					config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-																					config11: '业务编号:',
-																					config22: res.ywbh,
-																					config3: `请抵押权人使用APP应用扫描此二维码`
-																				}, '/validatecode_xf', `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`);
-																			});
-																		})
+																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																	await this.$loading.show();
+																	await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																		await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
+																			console.log('下手信息:',res);
+																			await this.$loading.hide();
+																			this.$bit.shareCodeFn({
+																				config1: '坐落:',
+																				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+																				config11: '业务编号:',
+																				config22: res.ywbh,
+																				config3: `请抵押权人使用APP应用扫描此二维码`
+																			}, '/validatecode_xf', `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`);
+																		});
 																	})
 																})
 															}
@@ -801,19 +822,18 @@ export default {
 																this.signType=1
 															}
 															else{
-																await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-																	await this.$bit.signature(this.ywbh).then(async res2=>{
-																		await this.$loading.show();
-																		await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-																			await this.$loading.hide();
-																			await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																						await this.$bit.router.replace('/list_lsjl');
-																					}
+																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																	await this.$loading.show();
+																	await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																		await this.$loading.hide();
+																		await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																					await this.$bit.router.replace('/list_lsjl');
 																				}
-																			]);
-																		})
+																			}
+																		]);
 																	})
-																})	
+																})
+																
 															}
 														}
 													}
@@ -891,19 +911,18 @@ export default {
 																this.signType=1
 															}
 															else{
-																await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-																	await this.$bit.signature(this.ywbh).then(async res2=>{
-																		await this.$loading.show();
-																		await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-																			await this.$loading.hide();
-																			await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																						await this.$bit.router.replace('/list_lsjl');
-																					}
+																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																await this.$loading.show();
+																	await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																		await this.$loading.hide();
+																		await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																					await this.$bit.router.replace('/list_lsjl');
 																				}
-																			]);
-																		})
+																			}
+																		]);
 																	})
-																})	
+																})
+																
 															}
 														}
 													}
@@ -962,15 +981,14 @@ export default {
 																})
 															}
 															else{
-																await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-																	await this.$bit.signature(this.ywbh).then(async res2=>{
-																		await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																			await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
-																				this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
-																			})
+																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																		await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
+																			this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
 																		})
 																	})
 																})
+																
 															}
 														}	
 													}
@@ -1013,15 +1031,14 @@ export default {
 																})
 															}
 															else{
-																await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-																	await this.$bit.signature(this.ywbh).then(async res2=>{
-																		await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																			await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
-																				this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
-																			})
+																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																		await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
+																			this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
 																		})
 																	})
 																})
+																
 															}
 														}	
 													}
@@ -1055,19 +1072,18 @@ export default {
 														this.signType=1
 												}
 												else{
-													await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-														await this.$bit.signature(this.ywbh).then(async res2=>{
-															await this.$loading.show();
-															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-																await this.$loading.hide();
-																await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																			await this.$bit.router.replace('/list_lsjl');
-																		}
+													await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+														await this.$loading.show();
+														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+															await this.$loading.hide();
+															await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																		await this.$bit.router.replace('/list_lsjl');
 																	}
-																]);
-															})
+																}
+															]);
 														})
 													})
+													
 												}	
 											}
 										}
@@ -1107,19 +1123,18 @@ export default {
 															this.signType=1
 													}
 													else{
-														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-															await this.$bit.signature(this.ywbh).then(async res2=>{
-																await this.$loading.show();
-																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-																	await this.$loading.hide();
-																	await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																				await this.$bit.router.replace('/list_lsjl');
-																			}
+														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+															await this.$loading.show();
+															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																await this.$loading.hide();
+																await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																			await this.$bit.router.replace('/list_lsjl');
 																		}
-																	]);
-																})
+																	}
+																]);
 															})
 														})
+														
 													}	
 												}
 											}
@@ -1160,15 +1175,14 @@ export default {
 														})
 													}
 													else{
-														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-															await this.$bit.signature(this.ywbh).then(async res2=>{
-																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
-																		this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
-																	})
+														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
+																	this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
 																})
 															})
 														})
+														
 													}
 												}	
 											}
@@ -1225,15 +1239,14 @@ export default {
 														})
 													}
 													else{
-														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-															await this.$bit.signature(this.ywbh).then(async res2=>{
-																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
-																		this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
-																	})
+														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
+																	this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
 																})
 															})
 														})
+														
 													}
 												}
 											}
@@ -1294,19 +1307,18 @@ export default {
 															this.signType=1
 													}
 													else{
-														await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-															await this.$bit.signature(this.ywbh).then(async res2=>{
-																await this.$loading.show();
-																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-																	await this.$loading.hide();
-																	await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																				await this.$bit.router.replace('/list_lsjl');
-																			}
+														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+															await this.$loading.show();
+															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																await this.$loading.hide();
+																await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																			await this.$bit.router.replace('/list_lsjl');
 																		}
-																	]);
-																})
+																	}
+																]);
 															})
 														})
+														
 													}	
 												}
 											}
@@ -1363,15 +1375,14 @@ export default {
 															})
 														}
 														else{
-															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-																await this.$bit.signature(this.ywbh).then(async res2=>{
-																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																		await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'用益权', grlb:'出租方'}).then(async res4=>{
-																			this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_yyq`);
-																		})
+															await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'用益权', grlb:'出租方'}).then(async res4=>{
+																		this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_yyq`);
 																	})
 																})
 															})
+															
 														}
 													}	
 												}
@@ -1413,15 +1424,14 @@ export default {
 															})
 														}
 														else{
-															await this.$bit.bitKycFn(this.ywdy.hddy).then(async res1=>{
-																await this.$bit.signature(this.ywbh).then(async res2=>{
-																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																		await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
-																			this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_yyq`);
-																		})
+															await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
+																		this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_yyq`);
 																	})
 																})
 															})
+															
 														}
 													}	
 												}
