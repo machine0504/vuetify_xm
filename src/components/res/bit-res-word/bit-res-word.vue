@@ -99,7 +99,7 @@ export default {
   },
   methods: {
     wdmcChange(){
-      this.obj.wdmc=this.obj.wdqz+this.obj.wdhz
+      this.obj.wdmc=this.obj.wdqz+(!this.obj.wdhz?'':this.obj.wdhz)
       console.info(this.obj.wdmc);
     },
     detail(item) {
