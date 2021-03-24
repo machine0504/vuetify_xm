@@ -439,9 +439,14 @@ const modulesDataFn = async (data) => {
 	returnModulesData.yd_ql.yyq = (data.yd_ql && data.yd_ql.yyq) ? data.yd_ql.yyq : [];
 	returnModulesData.yd_ql.xzq = (data.yd_ql && data.yd_ql.xzq) ? data.yd_ql.xzq : [];
 	if (returnModulesData.jd_ql.syq.length > 0) {
-		returnModulesData.yd_ql.syq[0].cjjg = returnModulesData.yd_ql.syq[0].cjjg ? returnModulesData.yd_ql.syq[0].cjjg : (returnModulesData.jd_ql.syq[0].cjjg?returnModulesData.jd_ql.syq[0].cjjg:'');
+		let ydqlcjjg = returnModulesData.yd_ql.syq[0].cjjg;
+		let jdqlcjjg = returnModulesData.jd_ql.syq[0].cjjg;
+		let ydqlsfkje = returnModulesData.yd_ql.syq[0].sfkje
+		let jdqlsfkje = returnModulesData.jd_ql.syq[0].sfkje
+		
+		returnModulesData.yd_ql.syq[0].cjjg = (ydqlcjjg+''&&ydqlcjjg+''!='null'&&ydqlcjjg+''!='undefined') ? (ydqlcjjg+'') : ((jdqlcjjg+''&&jdqlcjjg+''!='null'&&jdqlcjjg+''!='undefined')?(jdqlcjjg+''):'');
 		returnModulesData.yd_ql.syq[0].fkfs = returnModulesData.yd_ql.syq[0].fkfs ? returnModulesData.yd_ql.syq[0].fkfs : (returnModulesData.jd_ql.syq[0].fkfs?returnModulesData.jd_ql.syq[0].fkfs:'');
-		returnModulesData.yd_ql.syq[0].sfkje = returnModulesData.yd_ql.syq[0].sfkje ? returnModulesData.yd_ql.syq[0].sfkje : (returnModulesData.jd_ql.syq[0].sfkje?returnModulesData.jd_ql.syq[0].sfkje:'');
+		returnModulesData.yd_ql.syq[0].sfkje = (ydqlsfkje+''&&ydqlsfkje+''!='null'&&ydqlsfkje+''!='undefined') ? (ydqlsfkje+'') : ((jdqlsfkje+''&&jdqlsfkje+''!='null'&&jdqlsfkje+''!='undefined')?(jdqlsfkje+''):'');
 	}
 	return returnModulesData;
 }
@@ -1300,6 +1305,7 @@ const ywConfirm = async (ywbh, opt) => {
 		});
 	})
 }
+
 
 //业务保存
 const saveFn = async (modulesData, hddy, ywxh, ywbh) => {

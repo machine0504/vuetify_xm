@@ -16,11 +16,15 @@
 					<template v-if="versionType.indexOf('马鞍山')!=-1">
 						<bit-input class="search-input" v-model="searchData.jyywzmzsh" auto-grow label="网签合同编号" placeholder="请输入网签合同编号"></bit-input>
 					</template>
+					<template v-else-if="isAgent">
+						<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+						<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+					</template>
 					<template v-else>
 						<bit-input class="search-input" v-model="searchData.dwqch" auto-grow label="开发企业全称" placeholder="请输入开发企业全称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
-					
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
@@ -129,7 +133,7 @@
 			</div>
 		</template>
 		<!-- 申请按钮 -->
-		<div class="create-btn-div" v-if="!isMiddleman&&showSelect"><span class="create-btn" title="申请" @click.prevent="goApplyFn1(null)">申请</span></div>
+		<div class="create-btn-div" v-if="!isMiddleman&&showSelect&&listData.length>0"><span class="create-btn" title="申请" @click.prevent="goApplyFn1(null)">申请</span></div>
 		<!-- 按钮 -->
 		<btn v-if="isMiddleman" ref="btn" :btnType="btnType"></btn>
 		
@@ -170,7 +174,8 @@ export default {
 			},
 			btnType:{},
 			zjrData:{},
-			isMiddleman:false
+			isMiddleman:false,
+			isAgent:false
 		};
 	},
 	created() {},
@@ -191,8 +196,11 @@ export default {
 				this.isMiddleman = true;
 				this.showSelect = true;
 			}
+			if(this.$route.query.type=='agent'){
+				this.isAgent = true;
+				this.showSelect = true;
+			}
 		}
-		console.log(this.isMiddleman)
 		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
@@ -217,8 +225,14 @@ export default {
 			if (this.$route.query.ywxh) {
 				await this.$loading.show();
 				this.ywxh = this.$route.query.ywxh;
-				//搜索条件赋值登录人
-				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+				if(this.isAgent){
+					// this.searchData.grqch = '朱月雷';
+					// this.searchData.zjhm = '320922198912193377';
+					// this.searchData.hdjdydm = '320902110011GB00196F00110065';
+					this.searchData.grqch = '';
+					this.searchData.zjhm = '';
+					this.searchData.hdjdydm = '';
+				}else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 					this.searchData.grqch = this.grInfo.grqch;
 					this.searchData.zjhm = this.grInfo.zjhm;
 					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
@@ -233,7 +247,11 @@ export default {
 				await this.getYwdyFn(async()=>{
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
-						await this.getListDataFn(true);
+						if(this.isAgent){
+							this.btnTypeFn();
+						}else{
+							await this.getListDataFn(true);
+						}
 					})
 				});
 			}else{
@@ -304,7 +322,20 @@ export default {
 			// 个人 拆迁安置 必须输入 开发企业+不动产单元号
 			if(this.versionType.indexOf('马鞍山')==-1){
 				console.log(this.searchData)
-				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+				if(this.isAgent){
+					if(!this.searchData.grqch){
+						await this.$message.warning('请输入全称');
+						return false;
+					}
+					if(!this.searchData.zjhm){
+						await this.$message.warning('请输入证件号码');
+						return false;
+					}
+					if(!this.searchData.hdjdydm||this.searchData.hdjdydm.length!=28){
+						await this.$message.warning('请输入28位不动产单元号');
+						return false;
+					}
+				}else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 					if(this.$route.query.ywxlxh&&+this.$route.query.ywxlxh==18297){
 						if(!this.searchData.dwqch){
 							await this.$message.warning('请输入开发企业名称');
@@ -441,8 +472,10 @@ export default {
 					yzData.ywxh = this.ywxh;
 					yzData.fwxx = [...this.selected];
 					await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
-						console.log(callback)
-						if(callback){
+						if(this.isAgent){
+							await this.$loading.show();
+							await this.agentCreateYWBBHFn();
+						}else if(callback){
 							callback();
 						}else{
 							this.$bit.router.push('/applyzy_xf', { ywxh: this.ywxh, ...this.searchData,...this.selected[0], houseArr: this.selected }, true);
@@ -573,6 +606,62 @@ export default {
 									await this.$confirm('授权成功',[{text:'知道了',onPress:async()=>{
 										await this.$bit.router.replace('/list_lsjl');
 									}}])
+								}
+							})
+						});
+					})
+					.catch(async err => {
+						await this.$loading.hide();
+					});
+			}
+		},
+		//代理生成业务与
+		async agentCreateYWBBHFn(){
+			let zjrObj = {
+				dwqch:this.grInfo.dwinfo.dwqch,
+				dwxh:this.grInfo.dwinfo.dwxh,
+				grqch: this.grInfo.grqch,
+				grxh: this.grInfo.grxh,
+				zjhm: this.grInfo.zjhm,
+				zjlb: this.grInfo.zjlb,
+				zjrlb:'代理人'
+			}
+			for (var index = 0; index < this.selected.length; index++) {
+				let val = this.selected[index];	
+				let data = {ywxh: this.ywxh,...val,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
+				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
+						let indexModulesData = await this.$bit.modulesDataFn(res);
+						indexModulesData.ywxh = this.ywxh;
+						if(this.$route.query.ywxlxh){
+							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+							indexModulesData.hd.ywxlxhAbled = false;
+						}else{
+							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
+						}			
+						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+						indexModulesData.sfcjdyyw = val.sfcjdyyw;
+						//获取联系信息
+						console.log(111231323,indexModulesData)
+						await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
+							indexModulesData = resModulesData;
+							//添加当前人为代理人...
+							indexModulesData.zjr.push(zjrObj);
+							//添加代理人
+							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
+								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
+							}
+							//获取房屋信息之后先保存一次,即先生成业务编号
+							console.log('初次保存的数据:',indexModulesData)
+							if (index == 0) {
+								this.modulesData = indexModulesData;
+							} else {
+								indexModulesData.glywbh = this.ywbh;
+							}
+							await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
+								if (index == 0) {this.ywbh = res1;}
+								if (index == this.selected.length - 1) {
+									await this.$loading.hide();
+									this.$bit.router.push('/detail_xf', { ywbh: this.ywbh, ywxh: this.ywxh })
 								}
 							})
 						});

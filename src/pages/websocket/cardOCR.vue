@@ -131,6 +131,7 @@ export default {
                               grqch: res.name.result,
                               zjhm: res.idcard_number.result,
                               zjlb: "居民身份证",
+                              dz:res.address.result
                             },
                             uuid: that.$route.query.uuid1,
                           })
@@ -163,6 +164,7 @@ export default {
                         grqch: res.name.result,
                         zjhm: res.idcard_number.result,
                         zjlb: "居民身份证",
+                        dz:res.address.result
                       },
                       uuid: that.$route.query.uuid1,
                     })
@@ -293,6 +295,7 @@ export default {
                                   grqch: res.name.result,
                                   zjhm: res.idcard_number.result,
                                   zjlb: "居民身份证",
+                                  dz:res.address.result
                                 },
                                 uuid: that.$route.query.uuid1,
                               })
@@ -325,6 +328,7 @@ export default {
                             grqch: res.name.result,
                             zjhm: res.idcard_number.result,
                             zjlb: "居民身份证",
+                            dz:res.address.result
                           },
                           uuid: that.$route.query.uuid1,
                         })
@@ -416,6 +420,7 @@ export default {
                           grqch: res.name.result,
                           zjhm: res.idcard_number.result,
                           zjlb: "居民身份证",
+                          dz:res.address.result
                         },
                         uuid: this.$route.query.uuid1,
                       })
@@ -448,6 +453,7 @@ export default {
                     grqch: res.name.result,
                     zjhm: res.idcard_number.result,
                     zjlb: "居民身份证",
+                    dz:res.address.result
                   },
                   uuid: this.$route.query.uuid1,
                 })

@@ -1,4 +1,6 @@
 /* eslint-disable */
+import axios from 'axios';
+const storage = window.localStorage||localStorage;
 
 const pluginsFn = (versionType) => {
 	let plugins = {};
@@ -322,15 +324,56 @@ const pluginsFn = (versionType) => {
 								// API不⽀持
 								NOT_SUPPORT: -2
 							}
-							if (res.code === CODE.SUCCESS) {
-								// ⼈脸核验成功
-								res.msg = '活体核验成功';
-								resolve(res)
-							} else if (res.code === CODE.VALID_TIME) {
-								// 已⼈脸核验，且在有效期内
-								// alert("已⼈脸核验，且在有效期内")
-								res.msg = '活体核验成功';
-								resolve(res)
+							if (res.code === CODE.SUCCESS) {// ⼈脸核验成功
+								let Base64 = require('js-base64').Base64
+								let data = {};
+								data.appId = APPID;
+								//手机号码
+								data.mobileNo =Base64.encode( JSON.parse(storage.getItem('_userinfo')).lxdh )
+								//获取人脸认证图片
+								axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
+								.then((res2) => {
+									res.cameraImage = "";
+									res.msg = '活体核验成功';
+									if(res2.data){
+										if(res2.data.data){
+											if(res2.data.data.base64Image){
+												res.cameraImage = res2.data.data.base64Image;
+											}
+										}
+									}
+									resolve(res)
+								})
+								.catch((error) => {
+									res.cameraImage = "";
+									res.msg = '活体核验成功';
+									resolve(res)
+								});
+							} else if (res.code === CODE.VALID_TIME) {// 已⼈脸核验，且在有效期内
+								let Base64 = require('js-base64').Base64
+								let data = {};
+								data.appId = APPID;
+								//手机号码
+								data.mobileNo =Base64.encode( JSON.parse(storage.getItem('_userinfo')).lxdh )
+								//获取人脸认证图片
+								axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
+								.then((res2) => {
+									res.cameraImage = "";
+									res.msg = '活体核验成功';
+									if(res2.data){
+										if(res2.data.data){
+											if(res2.data.data.base64Image){
+												res.cameraImage = res2.data.data.base64Image;
+											}
+										}
+									}
+									resolve(res)
+								})
+								.catch((error) => {
+									res.cameraImage = "";
+									res.msg = '活体核验成功';
+									resolve(res)
+								});
 							} else {
 								// 其他情况
 								res.msg = '活体核验失败';

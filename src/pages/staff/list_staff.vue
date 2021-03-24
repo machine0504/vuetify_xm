@@ -1,8 +1,17 @@
 <template>
 	<div class="page-list px-4 py-3" v-if="!isLoad">
+		<!-- 提示信息 -->
+		<template>
+			<div class="tip-div" ref="tipDiv">
+				<!-- <template v-if="isMiddleman">
+					<span>{{zjrData.userinfo.grqch}}({{zjrData.dwinfo.dwqch}})邀请您授权!</span>
+					<span>{{nameExit(ywdy.hddy.sjywmc)}}</span>
+				</template> -->
+			</div>
+		</template>
 		<!-- 查询 -->
 		<template>
-			<div class="search-div">
+			<div class="search-div" ref="searchDiv">
 				<div class="r">
 					<!-- 现房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('现房') != -1">
@@ -36,16 +45,22 @@
 				</div>
 			</div>
 		</template>
+		<!-- 多选 -->
+		<template>
+			<div ref="selectDiv" class="select-div">
+				<v-switch v-if="versionType.indexOf('盐城')!=-1" class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)" @change="headerFn"></v-switch>
+			</div>
+		</template>
 		<!-- 查询结果 -->
 		<template>
-			<div class="result-div mt-1 mt-md-4 mt-lg-8">
+			<div ref="resultDiv" class="result-div mt-1 mt-md-3 mt-lg-3" v-pullLoading:[listLoad]="pullLoadingFn">
 				<v-data-table
 					class="bit-table"
 					:headers="headers"
 					:items="listData"
 					item-key="uuid"
 					:page="pageData.currPageNo"
-					:items-per-page="pageData.pageSize"
+					:items-per-page="this.listData.length"
 					mobile-breakpoint="960"
 					hide-default-footer
 					fixed-header
@@ -53,22 +68,6 @@
 					:single-select="false"
 					v-model="selected"
 				>
-					<!-- 多选 -->
-					<template v-slot:top v-if="listData.length > 1 && versionType.indexOf('盐城') != -1 && ywdy.hddy.llywmc.indexOf('期房') == -1">
-						<div
-							style="
-                width: 100%;
-                height: 40px;
-                line-height: 40px;
-                display: flex;
-                justify-content: flex-end;
-                align-items: center;
-                margin-right: -4px;
-              "
-						>
-							<v-switch v-model="showSelect" label="住宅+车库(车位)"></v-switch>
-						</div>
-					</template>
 					<template v-slot:header.data-table-select></template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
@@ -86,7 +85,7 @@
 							</v-btn>
 						</template>
 					</template>
-
+							
 					<!-- 是否已查封 -->
 					<template v-slot:item.sfcf="{ item }">
 						<!-- 业务办理 房 -->
@@ -95,7 +94,7 @@
 							<span v-else style="font-weight: 700">{{ item.sfcf }}</span>
 						</template>
 					</template>
-
+							
 					<!-- 是否已抵押 -->
 					<template v-slot:item.sfdy="{ item }">
 						<!-- 业务办理 房 -->
@@ -104,7 +103,7 @@
 							<span v-else style="font-weight: 700">{{ item.sfdy }}</span>
 						</template>
 					</template>
-
+							
 					<!-- 是否已落宗 -->
 					<template v-slot:item.hdjdydm="{ item }">
 						<!-- 业务办理 房 -->
@@ -113,14 +112,14 @@
 							<span v-else style="color: #ff5252; font-weight: 700">否</span>
 						</template>
 					</template>
-
+							
 					<!-- 备注 -->
 					<template v-slot:item.bz="{ item }">
 						<template>
 							<span v-if="item.bz" style="color: #ff5252">{{ item.bz }}</span>
 						</template>
 					</template>
-
+							
 					<!-- 多选车位勾选抵押 -->
 					<template v-slot:item.sfcjdyyw="{ item }">
 						<!-- 业务办理 房 -->
@@ -134,7 +133,7 @@
 							</span>
 						</template>
 					</template>
-
+							
 					<!-- 未获取到或匹配到数据 -->
 					<template v-slot:no-data>
 						<bit-empty tip=""></bit-empty>
@@ -175,16 +174,17 @@
 
 <script>
 export default {
-	name: 'list_clf',
+	name: 'list_staff',
 	components: {},
 	data() {
 		return {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
-			isLoad: true,
+			isLoad:true,
+			listLoad:true,
 			pageData: {
 				currPageNo: 1, //当前页
-				pageSize: 10000, //每页显示多少
+				pageSize: 20, //每页显示多少
 				pageTotal: 0, //总页数
 				total: 0 //总数
 			},
@@ -205,13 +205,18 @@ export default {
 		};
 	},
 	created() {},
-	watch: {
-		showSelect(val) {
-			this.headerFn(val);
-		}
-	},
+	watch: {},
 	async mounted() {
 		this.isLoad = true;
+		if(this.$bit.deviceType=='Mobile'){
+			let size1 = Math.ceil(window.innerHeight/300)+2;
+			console.log('pagesize',size1)
+			this.pageData.pageSize = size1>5?size1:5;
+		}else{
+			let size2 = Math.ceil(window.innerHeight/50)+2;
+			console.log('pagesize',size2)
+			this.pageData.pageSize = size2>20?size2:20;
+		}
 		this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
@@ -222,8 +227,23 @@ export default {
 		next();
 	},
 	methods: {
+		//上拉加载
+		async pullLoadingFn(){
+			if(this.listLoad==false){
+				await this.$loading.show();
+				this.pageData.currPageNo++;
+				this.listLoad = true;
+				if(this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
+					await this.getListDataCLFFn(this.searchData,true);
+				}else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1){
+					await this.getListDataQFFn(this.searchData,true);
+				}else if(this.ywdy.hddy.llywmc.indexOf('现房') != -1){
+					await this.getListDataXFFn(this.searchData,true);
+				}	
+			}
+		},
 		//初始化
-		async init() {
+		async init(){
 			if (this.$route.query.ywxh) {
 				await this.$loading.show();
 				this.ywxh = this.$route.query.ywxh;
@@ -234,7 +254,9 @@ export default {
 				await this.getYwdyFn(async () => {
 					this.headerFn();
 					this.isLoad = false;
+					this.listLoad = false;
 					await this.$loading.hide();
+					this.btnTypeFn();
 				});
 			} else {
 				this.$confirm('业务序号不能为空!', [{ text: '知道了' }]);
@@ -242,7 +264,7 @@ export default {
 			}
 		},
 		//初始化header
-		headerFn(val) {
+		headerFn(val){
 			this.selected = [];
 			if (val == void 0) {
 				val = false;
@@ -251,169 +273,38 @@ export default {
 				if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
 					if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1 || this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
 						this.headers = [
-							{
-								text: '权利人',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								value: 'grqch'
-							},
-							{
-								text: '坐落',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								value: 'zl'
-							},
-							{
-								text: '是否已查封',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								value: 'sfcf'
-							},
-							{
-								text: '是否已抵押',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								value: 'sfdy'
-							},
-							{
-								text: '是否已落宗',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								value: 'hdjdydm'
-							},
-							{
-								text: '规划用途',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								value: 'ghyt'
-							},
-							{
-								text: '备注',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								value: 'bz'
-							},
-							{
-								text: '是否抵押',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								value: 'sfcjdyyw'
-							}
+							{text: '权利人',align: 'center',sortable: false,class: 'bit-table-header',value: 'grqch'},
+							{text: '坐落',align: 'center',sortable: false,class: 'bit-table-header',value: 'zl'},
+							{text: '是否已查封',align: 'center',sortable: false,class: 'bit-table-header',value: 'sfcf'},
+							{text: '是否已抵押',align: 'center',sortable: false,class: 'bit-table-header',value: 'sfdy'},
+							{text: '是否已落宗',align: 'center',sortable: false,class: 'bit-table-header',value: 'hdjdydm'},
+							{text: '规划用途',align: 'center',sortable: false,class: 'bit-table-header',value: 'ghyt'},
+							{text: '备注',align: 'center',sortable: false,class: 'bit-table-header',value: 'bz'},
+							{text: '是否抵押',align: 'center',sortable: false,class: 'bit-table-header',value: 'sfcjdyyw'}
 						];
 					} else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
 						this.headers = [
-							{
-								text: '小区/院号',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								width: '20%',
-								value: 'xqyh'
-							},
-							{
-								text: '坐落',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								width: '30%',
-								value: 'zl'
-							},
-							{
-								text: '操作',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								width: '20%',
-								value: 'btns'
-							}
+							{text: '小区/院号',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'xqyh'},
+							{text: '坐落',align: 'center',sortable: false,class: 'bit-table-header',width: '30%',value: 'zl'},
+							{text: '操作',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'btns'}
 						];
 					}
 				} else {
 					if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1 || this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
 						this.headers = [
-							{
-								text: '权利人',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								value: 'grqch'
-							},
-							{
-								text: '坐落',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								value: 'zl'
-							},
-							{
-								text: '是否已查封',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								value: 'sfcf'
-							},
-							{
-								text: '是否已抵押',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								value: 'sfdy'
-							},
-							{
-								text: '是否已落宗',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								value: 'hdjdydm'
-							},
-							{
-								text: '规划用途',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								value: 'ghyt'
-							},
-							{
-								text: '备注',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								value: 'bz'
-							}
+							{text: '权利人',align: 'center',sortable: false,class: 'bit-table-header',value: 'grqch'},
+							{text: '坐落',align: 'center',sortable: false,class: 'bit-table-header',value: 'zl'},
+							{text: '是否已查封',align: 'center',sortable: false,class: 'bit-table-header',value: 'sfcf'},
+							{text: '是否已抵押',align: 'center',sortable: false,class: 'bit-table-header',value: 'sfdy'},
+							{text: '是否已落宗',align: 'center',sortable: false,class: 'bit-table-header',value: 'hdjdydm'},
+							{text: '规划用途',align: 'center',sortable: false,class: 'bit-table-header',value: 'ghyt'},
+							{text: '备注',align: 'center',sortable: false,class: 'bit-table-header',value: 'bz'}
 						];
 					} else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
 						this.headers = [
-							{
-								text: '小区/院号',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								width: '20%',
-								value: 'xqyh'
-							},
-							{
-								text: '坐落',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								width: '30%',
-								value: 'zl'
-							},
-							{
-								text: '操作',
-								align: 'center',
-								sortable: false,
-								class: 'bit-table-header',
-								width: '20%',
-								value: 'btns'
+							{text: '小区/院号',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'xqyh'},
+							{text: '坐落',align: 'center',sortable: false,class: 'bit-table-header',width: '30%',value: 'zl'},
+							{text: '操作',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'btns'
 							}
 						];
 					}
@@ -421,90 +312,20 @@ export default {
 			} else {
 				if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1 || this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
 					this.headers = [
-						{
-							text: '权利人',
-							align: 'center',
-							sortable: false,
-							class: 'bit-table-header',
-							value: 'grqch'
-						},
-						{
-							text: '坐落',
-							align: 'center',
-							sortable: false,
-							class: 'bit-table-header',
-							value: 'zl'
-						},
-						{
-							text: '是否已查封',
-							align: 'center',
-							sortable: false,
-							class: 'bit-table-header',
-							value: 'sfcf'
-						},
-						{
-							text: '是否已抵押',
-							align: 'center',
-							sortable: false,
-							class: 'bit-table-header',
-							value: 'sfdy'
-						},
-						{
-							text: '是否已落宗',
-							align: 'center',
-							sortable: false,
-							class: 'bit-table-header',
-							value: 'hdjdydm'
-						},
-						{
-							text: '规划用途',
-							align: 'center',
-							sortable: false,
-							class: 'bit-table-header',
-							value: 'ghyt'
-						},
-						{
-							text: '备注',
-							align: 'center',
-							sortable: false,
-							class: 'bit-table-header',
-							value: 'bz'
-						},
-						{
-							text: '操作',
-							align: 'center',
-							sortable: false,
-							class: 'bit-table-header',
-							width: '20%',
-							value: 'btns'
-						}
+						{text: '权利人',align: 'center',sortable: false,class: 'bit-table-header',value: 'grqch'},
+						{text: '坐落',align: 'center',sortable: false,class: 'bit-table-header',value: 'zl'},
+						{text: '是否已查封',align: 'center',sortable: false,class: 'bit-table-header',value: 'sfcf'},
+						{text: '是否已抵押',align: 'center',sortable: false,class: 'bit-table-header',value: 'sfdy'},
+						{text: '是否已落宗',align: 'center',sortable: false,class: 'bit-table-header',value: 'hdjdydm'},
+						{text: '规划用途',align: 'center',sortable: false,class: 'bit-table-header',value: 'ghyt'},
+						{text: '备注',align: 'center',sortable: false,class: 'bit-table-header',value: 'bz'},
+						{text: '操作',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'btns'}
 					];
 				} else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
 					this.headers = [
-						{
-							text: '小区/院号',
-							align: 'center',
-							sortable: false,
-							class: 'bit-table-header',
-							width: '20%',
-							value: 'xqyh'
-						},
-						{
-							text: '坐落',
-							align: 'center',
-							sortable: false,
-							class: 'bit-table-header',
-							width: '30%',
-							value: 'zl'
-						},
-						{
-							text: '操作',
-							align: 'center',
-							sortable: false,
-							class: 'bit-table-header',
-							width: '20%',
-							value: 'btns'
-						}
+						{text: '小区/院号',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'xqyh'},
+						{text: '坐落',align: 'center',sortable: false,width: '30%',value: 'zl'},
+						{text: '操作',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'btns'}
 					];
 				}
 			}
@@ -522,45 +343,44 @@ export default {
 			});
 		},
 		//存量房获取数据
-		async getListDataCLFFn(searchObj, callback) {
+		async getListDataCLFFn(searchObj,connect) {
 			await this.$http.post('/v2/business/bdc/house/list', { ...searchObj, ywxh: this.ywxh, houseType: '存量房' ,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}, { bitload: false }).then(async res => {
-				this.listData = res.filter(val => {
-					val.uuid = this.$bit.uuid();
-					return val;
-				});
-				this.isLoad = false;
-				await this.$loading.hide();
-				if (callback) {
-					callback();
+				if(connect==true){
+					this.listData = [...this.listData,...res.filter(val => {val.uuid = this.$bit.uuid();return val;})];
+				}else{
+					this.listData = res.filter(val => {val.uuid = this.$bit.uuid();return val;});
+					this.isLoad = false;
 				}
+				await this.$loading.hide();
+				this.listLoad = false;
+				
 			});
 		},
 		//期房获取数据
-		async getListDataQFFn(searchObj, callback) {
+		async getListDataQFFn(searchObj, connect) {
 			await this.$http.post('/businesslpb/getLpbZh1', { ...searchObj, ywxh: this.ywxh, ...this.pageData ,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}, { bitload: false }).then(async res => {
-				this.listData = res.zh1.filter(val => {
-					val.uuid = this.$bit.uuid();
-					return val;
-				});
-				this.isLoad = false;
-				await this.$loading.hide();
-				if (callback) {
-					callback();
+				if(connect==true){
+					this.listData = [...this.listData,...res.zh1.filter(val => {val.uuid = this.$bit.uuid();return val;})];
+				}else{
+					this.listData = res.zh1.filter(val => {val.uuid = this.$bit.uuid();return val;});
+					this.isLoad = false;
 				}
+				await this.$loading.hide();
+				this.listLoad = false;
 			});
 		},
 		//现房获取数据
-		async getListDataXFFn(searchObj, callback) {
+		async getListDataXFFn(searchObj, connect) {
 			await this.$http.post('/spxf/business/house/list', { ...searchObj, ywxh: this.ywxh, ...this.pageData ,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}, { bitload: false }).then(async res => {
-				this.listData = res.filter(val => {
-					val.uuid = this.$bit.uuid();
-					return val;
-				});
-				this.isLoad = false;
-				await this.$loading.hide();
-				if (callback) {
-					callback();
+				if(connect==true){
+					this.listData = [...this.listData,...res.filter(val => {val.uuid = this.$bit.uuid();return val;})];
+					console.log(this.listData)
+				}else{
+					this.listData = res.filter(val => {val.uuid = this.$bit.uuid();return val;});
+					this.isLoad = false;
 				}
+				await this.$loading.hide();
+				this.listLoad = false;
 			});
 		},
 		//搜索
@@ -568,15 +388,13 @@ export default {
 			this.dwlistDialog = false;
 			this.searchData.grqch = item.grqch;
 			this.searchData.zjhm = item.zjhm;
-			let searchObj = {...this.searchData,...item};
-			console.log(searchObj)
 			await this.$loading.show();
 			if(this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
-				await this.getListDataCLFFn(searchObj);
+				await this.getListDataCLFFn(this.searchData);
 			}else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1){
-				await this.getListDataQFFn(searchObj);
+				await this.getListDataQFFn(this.searchData);
 			}else if(this.ywdy.hddy.llywmc.indexOf('现房') != -1){
-				await this.getListDataXFFn(searchObj);
+				await this.getListDataXFFn(this.searchData);
 			}	
 		},
 		//搜索1
@@ -585,10 +403,10 @@ export default {
 		//3.查询单位
 		//4.选择身份以人查房
 		async searchFn1() {
-	        let params = {
+		      let params = {
 			name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
 			uuid:this.$bit.uuid()
-      	}
+		  	}
 		//   	        let params = {
 		// 	name:'signbitKycFn',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
 		// 	uuid:this.$bit.uuid(),
@@ -596,7 +414,7 @@ export default {
 		// 		grqch:"缪代旭",
 		// 		zjhm:"510311199505042334"
 		// 	}
-      	//  }
+		  	//  }
 			await this.externalDevices.cardOCR(params).then(res=>{
 				// console.log(res)
 				this.searchData.grqch = res.value.grqch;
@@ -667,7 +485,7 @@ export default {
 						hasQT = true;
 					}
 				});
-
+		
 				if (!iszz) {
 					await this.$confirm(`请选择一套住宅!`, [{ text: '知道了' }]);
 					return false;
@@ -776,12 +594,45 @@ export default {
 					this.dwlistDialog = true;
 				}	
 			});
+		},
+		//按钮判断
+		btnTypeFn(){
+			this.isLoad = false;
+			//动态设置高度
+			let timer = setTimeout(()=>{
+				clearTimeout(timer);
+				let tipDivHeight = (this.$refs.tipDiv&&this.$refs.tipDiv.offsetHeight)?this.$refs.tipDiv.offsetHeight:0;
+				let btnHeight = (this.$refs.btn&&this.$refs.btn.$el.offsetHeight)?this.$refs.btn.$el.offsetHeight:0;
+				let searchDivHeight = (this.$refs.searchDiv&&this.$refs.searchDiv.offsetHeight)?this.$refs.searchDiv.offsetHeight:0;
+				let selectDivHeight = (this.$refs.selectDiv&&this.$refs.selectDiv.offsetHeight)?this.$refs.selectDiv.offsetHeight:0;
+				console.log(tipDivHeight,searchDivHeight,selectDivHeight,btnHeight);
+				this.$refs.resultDiv.style.height = `calc(100% - ${btnHeight+tipDivHeight+searchDivHeight+selectDivHeight+12}px)`;
+			},0)
+			this.$loading.hide();
 		}
 	}
 };
 </script>
 
 <style lang="scss" scoped>
+.page-list{
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+.tip-div{
+	padding:0 16px;
+	text-align: center;
+	line-height: 20px;
+	span{
+		display: block;
+	}
+}
+.result-div{
+	width: 100%;
+	overflow: hidden;
+	overflow-y: scroll;
+}
 .create-btn-div {
 	position: fixed;
 	right: 60px;
@@ -807,6 +658,13 @@ export default {
 	cursor: pointer;
 	margin-top: 1px;
 	font-size: 15px;
+}
+.select-div{
+	width: 100%;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	padding-right: 16px;
 }
 .list-item{
 	display: flex;
@@ -846,15 +704,5 @@ export default {
 			text-align: right;
 		}
 	}
-}
-.upload-file {
-	width: 258px !important;
-	height: 56px !important;
-	opacity: 0;
-	padding-top: 0px !important;
-	margin-top: 0px !important;
-	z-index: 1;
-	cursor: pointer;
-	position: absolute;
 }
 </style>
