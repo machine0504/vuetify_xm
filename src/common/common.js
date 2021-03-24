@@ -1350,7 +1350,7 @@ const bitFaceSignUpload=async(ywbh,hddy,grData)=>{
 			}
 		} else {
 			/*不人脸识别但是要签名*/
-			await Vue.prototype.$signature().then(async base64 => {
+			 Vue.prototype.$signature().then(async base64 => {
 				await Vue.prototype.$loading.show();
 				let grInfo;
 				if (grData == void 0) {
