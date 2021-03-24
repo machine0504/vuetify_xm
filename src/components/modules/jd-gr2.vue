@@ -559,7 +559,7 @@ export default {
 					gr:{
 					  grqch:gr.grqch,
 					  zjhm:gr.zjhm,
-						zjlb:gr.zjlb
+					  zjlb:gr.zjlb
 					},
 				  name:'signbitKycFn',//signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
 				  uuid:this.$bit.uuid()
@@ -580,6 +580,7 @@ export default {
 							imgdata:res.value.cameraImage
 						})
 					}
+					console.log(arr)
 					this.$bit.autoUpLoadFn(arr,this.data.ywbh).then(async res=>{
 						try{
 							this.$parent.$parent.$children[this.$parent.$parent.$children.length-1].$children[0].refresh();
