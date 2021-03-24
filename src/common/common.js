@@ -1307,7 +1307,7 @@ const bitFaceSignUpload=async(ywbh,hddy,grData)=>{
 				window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm }).then(async res1 => {
 					if (res1.msg == '活体核验成功') {
 						// resolve(res1)
-						await Vue.prototype.$signature().then(async base64 => {
+						Vue.prototype.$signature().then(async base64 => {
 							await Vue.prototype.$loading.show();
 							let arr = [{
 								zjmc:'电子签名',
@@ -1350,7 +1350,7 @@ const bitFaceSignUpload=async(ywbh,hddy,grData)=>{
 			}
 		} else {
 			/*不人脸识别但是要签名*/
-			 Vue.prototype.$signature().then(async base64 => {
+			Vue.prototype.$signature().then(async base64 => {
 				await Vue.prototype.$loading.show();
 				let grInfo;
 				if (grData == void 0) {
@@ -1944,6 +1944,7 @@ export default {
 	initKDXXFn,
 	bitKycFn,
 	signature,
+	bitFaceSignUpload,
 	ywConfirm,
 	saveFn,
 	submitFn,
@@ -1954,6 +1955,5 @@ export default {
 	canEditFn,
 	isAequalB,
 	autoUpLoadFn,
-	bitFaceSignUpload,
 	PhotoCompress
 }

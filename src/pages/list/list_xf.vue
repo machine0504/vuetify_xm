@@ -195,8 +195,7 @@ export default {
 			if(this.$route.query.type=='middleman'){
 				this.isMiddleman = true;
 				this.showSelect = true;
-			}
-			if(this.$route.query.type=='agent'){
+			}else if(this.$route.query.type=='agent'){
 				this.isAgent = true;
 				this.showSelect = true;
 			}
@@ -226,12 +225,12 @@ export default {
 				await this.$loading.show();
 				this.ywxh = this.$route.query.ywxh;
 				if(this.isAgent){
-					this.searchData.grqch = '朱月雷';
-					this.searchData.zjhm = '320922198912193377';
-					this.searchData.hdjdydm = '320902110011GB00196F00110065';
-					// this.searchData.grqch = '';
-					// this.searchData.zjhm = '';
-					// this.searchData.hdjdydm = '';
+					// this.searchData.grqch = '朱月雷';
+					// this.searchData.zjhm = '320922198912193377';
+					// this.searchData.hdjdydm = '320902110011GB00196F00110065';
+					this.searchData.grqch = '';
+					this.searchData.zjhm = '';
+					this.searchData.hdjdydm = '';
 				}else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 					this.searchData.grqch = this.grInfo.grqch;
 					this.searchData.zjhm = this.grInfo.zjhm;
