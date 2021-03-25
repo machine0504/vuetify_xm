@@ -1798,14 +1798,22 @@ const autoUpLoadFn = async (arr,ywbh)=>{
 						return v1;
 					}
 				})
-			})
-			//上传
-			Vue.prototype.$http.all(arr.map(val=>{return Vue.prototype.$http.post("/file/upload", val,{ bitload: false })})).then(res=>{
-				resolve(res)
-			}).catch(err=>{
-				Vue.prototype.$loading.hide();
-				reject(err)
-			})
+			});
+			//判断没有zjxh 表示不上传
+			arr = arr.filter(val=>{return val.zjmc&&val.zjxh&&val.ywbh});
+			if(arr.length>0){
+				//上传
+				Vue.prototype.$http.all(arr.map(val=>{return Vue.prototype.$http.post("/file/upload", val,{ bitload: false })})).then(res=>{
+					resolve(res);
+				}).catch(err=>{
+					Vue.prototype.$loading.hide();
+					reject(err);
+				})
+			}else{
+				//不上传
+				resolve();
+			}
+			
 		})
 	})
 }
