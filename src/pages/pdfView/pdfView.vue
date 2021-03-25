@@ -4,7 +4,7 @@
       <v-icon>mdi-arrow-down-thick</v-icon>
     </v-btn>
 
-    <div id="demo"></div>
+    <div :id="`demo_${uuid}`"></div>
 
     <v-dialog
       v-model="dialog"
@@ -64,6 +64,7 @@ export default {
 	},
   data() {
     return {
+			uuid:this.$bit.uuid(),
       pdfh5: null,
       allurl:'',
       dialog:false,
@@ -78,7 +79,7 @@ export default {
 			    responseType: 'arraybuffer'
 			  })
 			  .then(res => {
-			    this.pdfh5 = new Pdfh5('#demo', {
+			    this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
 			      data: res.data
 			    });
 					console.log(this.pdfh5)
@@ -91,7 +92,7 @@ export default {
           responseType: 'arraybuffer'
         })
         .then(res => {
-          this.pdfh5 = new Pdfh5('#demo', {
+          this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
             data: res.data
           });
 					console.log(this.pdfh5)
@@ -197,5 +198,9 @@ export default {
   right: 15px;
   z-index: 10;
   // color: #929191;
+}
+.pdfjs .viewerContainer{
+	height: auto !important;
+	overflow: visible;
 }
 </style>
