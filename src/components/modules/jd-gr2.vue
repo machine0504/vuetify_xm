@@ -204,7 +204,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
 											<bit-select
-												:disabled="!canEdit(gr)&&+gr.sfyx!=1"
+												:disabled="!canEdit(gr)&&+gr.sfyx!=1&&!canEditzd('sfcz',gr)"
 												auto-grow 
 												label="是否持证" 
 												v-model="gr.sfcz" 
@@ -615,9 +615,11 @@ export default {
 		
 		//修改
 		canEdit(gr){
-			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+			if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 				return false;
-			}if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'){
+			}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				return false;
+			}else if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'){
 				return false;
 			}else{
 				if(this.isMiddleman=='是'){
@@ -655,7 +657,24 @@ export default {
 				}
 			}
 			return returnBoolean;
+		},
+		//交房即办证  持证方式  经纪人不能改  个人能改 其他的都不能改 20210325
+		canEditzd(zd,gr){
+			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
+				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'&&(zd=='sfcz')){
+					if(this.data.xgr&&this.data.xgr.yd_xgr&&this.data.xgr.yd_xgr.dwlb=='有房家庭'){
+						return true;
+					}else{
+						return false;
+					}
+				}else{
+					return false;
+				}
+			}else{
+				return false;
+			}
 		}
+
 	}
 };
 </script>
