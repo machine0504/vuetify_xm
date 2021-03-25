@@ -35,7 +35,7 @@
 		<!-- 多选 -->
 		<template>
 			<div ref="selectDiv" class="select-div">
-				<v-switch v-if="!isMiddleman&&versionType.indexOf('盐城')!=-1&&listData.length>1" class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)" @change="headerFn"></v-switch>
+				<v-switch v-if="!jfjfz&&!isMiddleman&&versionType.indexOf('盐城')!=-1&&listData.length>1" class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)" @change="headerFn"></v-switch>
 			</div>
 		</template>
 		<!-- 查询结果 -->
@@ -232,9 +232,15 @@ export default {
 					// this.searchData.grqch = '朱月雷';
 					// this.searchData.zjhm = '320922198912193377';
 					// this.searchData.hdjdydm = '320902110011GB00196F00110065';
-					this.searchData.grqch = '';
-					this.searchData.zjhm = '';
-					this.searchData.hdjdydm = '';
+					if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+						this.searchData.grqch = this.grInfo.grqch;
+						this.searchData.zjhm = this.grInfo.zjhm;
+						this.searchData.hdjdydm = '';
+					}else{
+						this.searchData.grqch = '';
+						this.searchData.zjhm = '';
+						this.searchData.hdjdydm = '';
+					}
 				}else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 					this.searchData.grqch = this.grInfo.grqch;
 					this.searchData.zjhm = this.grInfo.zjhm;
@@ -251,7 +257,11 @@ export default {
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
 						if(this.jfjfz){
-							this.btnTypeFn();
+							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+								await this.getListDataFn(true);
+							}else{
+								this.btnTypeFn();
+							}
 						}else{
 							await this.getListDataFn(true);
 						}
