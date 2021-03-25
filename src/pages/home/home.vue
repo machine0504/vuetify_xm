@@ -26,7 +26,7 @@
               justify="center"
               md="2"
               v-if="xfApply"
-              @click="()=>{$router.replace('/list_xf?ywxh=15951&type=agent')}"
+              @click="()=>{$router.replace('/list_xf?ywxh=15951&jfjfz=1&type=agent')}"
             >
               <v-img
                 width="40"
@@ -43,7 +43,7 @@
               justify="center"
               md="2"
               v-if="xfApply"
-              @click="()=>{$router.replace('/list_xf?ywxh=17709&type=agent')}"
+              @click="()=>{$router.replace('/list_xf?ywxh=17709&jfjfz=1&type=agent')}"
             >
               <v-img
                 width="40"
