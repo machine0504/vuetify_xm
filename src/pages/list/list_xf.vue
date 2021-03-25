@@ -232,9 +232,15 @@ export default {
 					// this.searchData.grqch = '朱月雷';
 					// this.searchData.zjhm = '320922198912193377';
 					// this.searchData.hdjdydm = '320902110011GB00196F00110065';
-					this.searchData.grqch = '';
-					this.searchData.zjhm = '';
-					this.searchData.hdjdydm = '';
+					if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+						this.searchData.grqch = this.grInfo.grqch;
+						this.searchData.zjhm = this.grInfo.zjhm;
+						this.searchData.hdjdydm = '';
+					}else{
+						this.searchData.grqch = '';
+						this.searchData.zjhm = '';
+						this.searchData.hdjdydm = '';
+					}
 				}else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 					this.searchData.grqch = this.grInfo.grqch;
 					this.searchData.zjhm = this.grInfo.zjhm;
@@ -250,11 +256,7 @@ export default {
 				await this.getYwdyFn(async()=>{
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
-						if(this.jfjfz){
-							this.btnTypeFn();
-						}else{
-							await this.getListDataFn(true);
-						}
+						await this.getListDataFn(true);
 					})
 				});
 			}else{
