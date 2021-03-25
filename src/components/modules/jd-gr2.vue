@@ -662,7 +662,11 @@ export default {
 		canEditzd(zd,gr){
 			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'&&(zd=='sfcz')){
-					return true;
+					if(this.data.xgr&&this.data.xgr.yd_xgr&&this.data.xgr.yd_xgr.dwlb=='有房家庭'){
+						return true;
+					}else{
+						return false;
+					}
 				}else{
 					return false;
 				}
