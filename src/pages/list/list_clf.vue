@@ -506,6 +506,7 @@ export default {
 		//中介生成业务
 		async middlemanCreateYWBBHFn(){
 			let zjrObj = {
+				dwlb:this.zjrData.dwinfo.dwlb,
 				dwqch:this.zjrData.dwinfo.dwqch,
 				dwxh:this.zjrData.dwinfo.dwxh,
 				grqch: this.zjrData.userinfo.grqch,

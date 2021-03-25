@@ -563,6 +563,7 @@ export default {
 		//中介生成业务
 		async middlemanCreateYWBBHFn(){
 			let zjrObj = {
+				dwlb:this.zjrData.dwinfo.dwlb,
 				dwqch:this.zjrData.dwinfo.dwqch,
 				dwxh:this.zjrData.dwinfo.dwxh,
 				grqch: this.zjrData.userinfo.grqch,
@@ -623,6 +624,7 @@ export default {
 			let zjrObj = null;
 			if(this.isAgent){
 				zjrObj = {
+					dwlb:this.grInfo.dwinfo.dwlb,
 					dwqch:this.grInfo.dwinfo.dwqch,
 					dwxh:this.grInfo.dwinfo.dwxh,
 					grqch: this.grInfo.grqch,
