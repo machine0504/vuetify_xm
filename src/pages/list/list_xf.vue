@@ -256,7 +256,15 @@ export default {
 				await this.getYwdyFn(async()=>{
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
-						await this.getListDataFn(true);
+						if(this.jfjfz){
+							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+								await this.getListDataFn(true);
+							}else{
+								this.btnTypeFn();
+							}
+						}else{
+							await this.getListDataFn(true);
+						}
 					})
 				});
 			}else{
