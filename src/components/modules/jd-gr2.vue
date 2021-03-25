@@ -204,7 +204,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
 											<bit-select
-												:disabled="!canEdit(gr)&&+gr.sfyx!=1&&!canEditzd('sfcz',gr)"
+												:disabled="!canEdit(gr)&&+gr.sfyx!=1"
 												auto-grow 
 												label="是否持证" 
 												v-model="gr.sfcz" 
@@ -659,6 +659,7 @@ export default {
 			return returnBoolean;
 		},
 		//交房即办证  持证方式  经纪人不能改  个人能改 其他的都不能改 20210325
+		//全部 不可以修改
 		canEditzd(zd,gr){
 			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'&&(zd=='sfcz')){
