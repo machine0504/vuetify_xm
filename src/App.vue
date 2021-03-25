@@ -100,8 +100,8 @@
 			</v-app-bar>
 			<!-- 路由 -->
 			<v-content v-if="routerShow" style="width: 100%;height: 100%;" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
-				<keep-alive><router-view v-if="$route.meta.keepAlive"></router-view></keep-alive>
-				<router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect"></router-view>
+				<keep-alive><router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view></keep-alive>
+				<router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" :key="$route.fullPath"></router-view>
 			</v-content>
 			<!-- 返回 -->
 			<div class="silde-tools">
