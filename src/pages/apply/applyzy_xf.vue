@@ -654,9 +654,13 @@ export default {
 														await this.$api.getXSYWBH({ywbh: this.ywbh}).then(async res => {
 															console.log('下手信息:', res);
 															await this.$loading.hide();
-															await this.$confirm(`抵押业务:${res.ywbh}已生成,请继续完成抵押业务!`,[{text:'知道了',onPress:async()=>{
-																await this.$bit.router.replace('/list_lsjl');
-															}}])
+															if(res.ywbh&&res.ywxh){
+																await this.$bit.router.replace('/detail_xf', { ywbh: res.ywbh, ywxh: res.ywxh });
+															}else{
+																await this.$confirm(`抵押业务获取失败!`,[{text:'知道了',onPress:async()=>{
+																	await this.$bit.router.replace('/list_lsjl');
+																}}])
+															}	
 														});
 													})
 												}	

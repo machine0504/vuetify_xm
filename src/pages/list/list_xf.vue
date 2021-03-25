@@ -675,7 +675,7 @@ export default {
 								if (index == 0) {this.ywbh = res1;}
 								if (index == this.selected.length - 1) {
 									await this.$loading.hide();
-									this.$bit.router.push('/detail_xf', { ywbh: this.ywbh, ywxh: this.ywxh })
+									await this.$bit.router.push('/detail_xf', { ywbh: this.ywbh, ywxh: this.ywxh })
 								}
 							})
 						});
