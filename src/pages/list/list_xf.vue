@@ -35,7 +35,7 @@
 		<!-- 多选 -->
 		<template>
 			<div ref="selectDiv" class="select-div">
-				<v-switch v-if="!isMiddleman&&versionType.indexOf('盐城')!=-1&&listData.length>1" class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)" @change="headerFn"></v-switch>
+				<v-switch v-if="(!isMiddleman||!jfjfz)&&versionType.indexOf('盐城')!=-1&&listData.length>1" class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)" @change="headerFn"></v-switch>
 			</div>
 		</template>
 		<!-- 查询结果 -->
