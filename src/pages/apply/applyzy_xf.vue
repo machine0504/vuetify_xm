@@ -1074,6 +1074,7 @@ export default {
 												else{
 													await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 														await this.$loading.show();
+														await updateContractContentTb(this.ywbh);//更新輸出
 														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 															await this.$loading.hide();
 															await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
@@ -1125,6 +1126,7 @@ export default {
 													else{
 														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 															await this.$loading.show();
+															await updateContractContentTb(this.ywbh);//更新輸出
 															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 																await this.$loading.hide();
 																await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
