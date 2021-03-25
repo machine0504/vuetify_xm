@@ -93,8 +93,8 @@
 			</template>
 			
 			<!-- 家庭详情 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
+			<!-- <template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1&&hd.jf">
 					<v-tab :href="`#tab_jtcy_0`">
 						<span>家庭成员</span>
 						<span class="bit-hidden">{{initTabFn(`tab_jtcy_0`)}}</span>
@@ -103,7 +103,7 @@
 						<homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`"></homedataxf>
 					</v-tab-item>
 				</template>
-			</template>
+			</template> -->
 			
 			<!-- 将登人 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
