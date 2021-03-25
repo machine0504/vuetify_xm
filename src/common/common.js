@@ -1811,7 +1811,7 @@ const autoUpLoadFn = async (arr,ywbh)=>{
 				})
 			}else{
 				//不上传
-				resolve(res);
+				resolve();
 			}
 			
 		})
