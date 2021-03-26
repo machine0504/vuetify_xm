@@ -2,9 +2,9 @@
 	<!-- 将登权利 -->
 	<div class="modules-div">
 		<v-form ref="form_jd_ql2" lazy-validation>
-			<div class="bit-title" v-if="!notitle||ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
+			<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是')||ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
 				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?'抵押权':title">
-					<template slot="btn" v-if="canEdit()">
+					<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addQlFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template>
 				</bit-title>
@@ -17,7 +17,7 @@
 				<template v-if="data.jd_ql.syq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.syq" :key="'index_jd_ql_syq' + index">
 						<v-card outlined>
-							<div class="del-btn-div" v-if="canEdit()&&(data.hd.sfjyba!='是'&&data.hd.sfygdj!='是')">
+							<div class="del-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 							</div>
 							<v-card-text class="pa-1 pb-3 pt-1">
@@ -511,6 +511,7 @@ export default {
 			yyqrOpts:[],
 			xzqrOpts:[],
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
+			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy),
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 		};
 	},
@@ -741,7 +742,11 @@ export default {
 		//没有将登修改人的
 		canEdit(ql){
 			if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
-				return false;
+				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+					return true;
+				}else{
+					return false;
+				}
 			}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 				return false;
 			}else if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'){

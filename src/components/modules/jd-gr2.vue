@@ -3,9 +3,9 @@
 	<div>
 		<div class="modules-div"  v-show="!scanShow">
 			<v-form ref="form_jd_gr2" lazy-validation>
-				<div class="bit-title" v-if="!notitle">
+				<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是')">
 					<bit-title :title="title">
-						<template slot="btn" v-if="canEdit()&&isStaff=='是'">
+						<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
 							<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 						</template>
 					</bit-title>
@@ -16,11 +16,11 @@
 				<template v-if="data.jd_gr.length > 0">
 					<div class="modules-content" v-for="(gr, index) in data.jd_gr" :key="'index_jd_gr' + index">
 						<v-card outlined v-if="gr.qllb == ywdy.hddy.hdczqllb">
-							<div class="tool-btn-div" v-if="canEdit()&&isStaff=='是'">
-								<template v-if="externalDevices">
+							<div class="tool-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
+								<template v-if="externalDevices&&isStaff=='是'">
 									<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
 								</template>
-								<template>
+								<template v-if="isStaff=='是'">
 									<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
 								</template>
 								<template>
@@ -34,7 +34,7 @@
 									<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select
-												v-if="isStaff=='是'"
+												v-if="isStaff=='是'||isAgent=='是'"
 												:disabled="!canEdit(gr)" 
 												required 
 												auto-grow 
@@ -59,7 +59,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input 
-												v-if="isStaff=='是'"
+												v-if="isStaff=='是'||isAgent=='是'"
 												:disabled="!canEdit(gr)" 
 												required
 												auto-grow 
@@ -77,7 +77,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select
-												v-if="isStaff=='是'"
+												v-if="isStaff=='是'||isAgent=='是'"
 												:disabled="!canEdit(gr)" 
 												noDefault
 												required 
@@ -99,7 +99,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input
-												v-if="isStaff=='是'"
+												v-if="isStaff=='是'||isAgent=='是'"
 												:disabled="!canEdit(gr)" 
 												required
 												auto-grow 
@@ -117,7 +117,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showHJ()">
 											<bit-input
-												v-if="isStaff=='是'"
+												v-if="isStaff=='是'||isAgent=='是'"
 												:disabled="!canEdit(gr)" 
 												required
 												auto-grow 
@@ -136,7 +136,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input
-												v-if="isStaff=='是'"
+												v-if="isStaff=='是'||isAgent=='是'"
 												:disabled="!canEdit(gr)" 
 												required
 												auto-grow 
@@ -154,7 +154,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
 											<bit-input
-												v-if="isStaff=='是'"
+												v-if="isStaff=='是'||isAgent=='是'"
 												:disabled="!canEdit(gr)" 
 												required 
 												auto-grow 
@@ -172,7 +172,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input
-												v-if="isStaff=='是'"
+												v-if="isStaff=='是'||isAgent=='是'"
 												:disabled="!canEdit(gr)" 
 												required 
 												auto-grow 
@@ -229,13 +229,12 @@
 											></bit-radio>
 										</v-col>
 										<!-- 家庭成员 -->
-										<template v-if="(isMiddleman == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+										<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是')">
+											<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)"></familyMembersStaff>
+										</template>
+										<template v-else-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isBRFn(gr)&& $bit.isGRFn(gr.zjlb)">
 											<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
 										</template>
-										<template v-if="(isStaff == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
-											<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembersStaff>
-										</template>
-										<!-- <familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)||jtcyCanEdit()"></familyMembersStaff> -->
 									</template>
 									<!-- 经办人 -->
 									<template v-if="gr.grlb.indexOf('代理')!=-1">
@@ -246,7 +245,7 @@
 												auto-grow 
 												label="角色" 
 												v-model="gr.grlb" 
-												:items="isStaff=='是'?allOpts:dllbOpts"
+												:items="(isStaff=='是'||isAgent=='是')?allOpts:dllbOpts"
 												itemValue="dicKey" 
 												itemText="dicValue"
 												:rules="formRules.NOEmpty"
@@ -409,6 +408,7 @@ export default {
 			grlbOpts:[],
 			dllbOpts:[],
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
+			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy),
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 			//新增
 			scanShow: false,
@@ -617,7 +617,11 @@ export default {
 		//修改
 		canEdit(gr){
 			if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
-				return false;
+				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+					return true;
+				}else{
+					return false;
+				}
 			}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 				return false;
 			}else if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'){
