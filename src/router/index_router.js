@@ -59,5 +59,11 @@ export default [{
     path: '/previewimg',
     name: 'previewimg',
     component: () => import('../pages/test/previewimg'), 
+},
+//问与答
+{
+    path: '/solveWord',
+    name: 'solveWord',
+    component: () => import('../pages/solveWord/index'), 
 }
 ]

@@ -230,11 +230,12 @@
 										</v-col>
 										<!-- 家庭成员 -->
 										<template v-if="(isMiddleman == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
-											<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
+											<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
 										</template>
 										<template v-if="(isStaff == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 											<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembersStaff>
 										</template>
+										<!-- <familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)||jtcyCanEdit()"></familyMembersStaff> -->
 									</template>
 									<!-- 经办人 -->
 									<template v-if="gr.grlb.indexOf('代理')!=-1">
@@ -658,12 +659,12 @@ export default {
 			}
 			return returnBoolean;
 		},
-		//交房即办证  持证方式  经纪人不能改  个人能改 其他的都不能改 20210325
-		//全部 不可以修改
-		canEditzd(zd,gr){
+		//家庭成员 是否可修改
+		//交房及办证  未提交前 发起人可修改
+		jtcyCanEdit(){
 			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
-				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'&&(zd=='sfcz')){
-					if(this.data.xgr&&this.data.xgr.yd_xgr&&this.data.xgr.yd_xgr.dwlb=='有房家庭'){
+				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
+					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 						return true;
 					}else{
 						return false;
