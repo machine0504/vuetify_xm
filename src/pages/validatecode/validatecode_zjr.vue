@@ -276,7 +276,7 @@ import gh from '@/components/modules/gh2.vue';
 import zjjg from '@/components/modules/zjjg.vue';
 import scan from '@/components/modules/scan.vue';
 
-import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import { updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
@@ -285,7 +285,7 @@ export default {
 		return {
 			tabArr:[],
 			tab:'',
-			updateContractContent,
+			updateContractContentTb,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad: true,
