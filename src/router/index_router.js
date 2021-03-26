@@ -60,10 +60,37 @@ export default [{
     name: 'previewimg',
     component: () => import('../pages/test/previewimg'), 
 },
-//问与答
-{
+    //region 问与答
+    {
     path: '/solveWord',
     name: 'solveWord',
     component: () => import('../pages/solveWord/index'), 
-}
+    },
+    {
+        path: '/wyd_yh_list',
+        name: 'wyd_yh_list',
+        component: () => import('@/pages/solveWord/wyd_yh_list'),
+    },
+    {
+        path: '/wyd_yh_add',
+        name: 'wyd_yh_add',
+        component: () => import('@/pages/solveWord/wyd_yh_add'),
+    },
+    {
+        path: '/wyd_yh_pl',
+        name: 'wyd_yh_pl',
+        component: () => import('@/pages/solveWord/wyd_yh_pl'),
+    },
+    {
+        path: '/wyd_gly_list',
+        name: 'wyd_gly_list',
+        component: () => import('@/pages/solveWord/wyd_gly_list'),
+    },
+    {
+        path: '/wyd_gly_jd',
+        name: 'wyd_gly_jd',
+        component: () => import('@/pages/solveWord/wyd_gly_jd'),
+    },
+    //endregion
+
 ]

@@ -124,7 +124,7 @@
               align="center"
               justify="center"
               md="2"
-              @click="()=>{$router.replace('/solveWord')}"
+              @click="()=>{$router.push('/wyd_yh_list')}"
             >
               <v-img
                 width="40"
