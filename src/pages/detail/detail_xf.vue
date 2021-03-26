@@ -94,7 +94,7 @@
 			
 			<!-- 家庭详情 -->
 			<!-- <template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1&&hd.jf">
+				<template>
 					<v-tab :href="`#tab_jtcy_0`">
 						<span>家庭成员</span>
 						<span class="bit-hidden">{{initTabFn(`tab_jtcy_0`)}}</span>
@@ -550,6 +550,7 @@ export default {
 												if(this.formValidateFn()){
 													await this.$loading.show();
 													await updateContractContentTb(this.ywbh);//更新輸出
+													await this.saveDataFn();
 													await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4=>{
 														await this.$api.getXSYWBH({ywbh: this.ywbh}).then(async res => {
 															console.log('下手信息:', res);
@@ -587,6 +588,7 @@ export default {
 														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 															await this.$loading.show();
 															await updateContractContentTb(this.ywbh);//更新輸出
+															await this.saveDataFn();
 															await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4=>{
 																await this.$loading.hide();
 																await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
@@ -982,13 +984,14 @@ export default {
 															]);
 														})
 													})
+													
 												}	
 											}
 										}
 									}
 								]
 							}
-						}	
+						}
 					}else if(this.confirmData.isYD=='是'&&this.modulesData.xgr.yd_xgr&&this.modulesData.xgr.yd_xgr.dwlb!='开发企业'&&(this.confirmData.jdQlrLen==0||this.confirmData.jd_hasty!='是')){
 						console.log('9')
 						this.btnType = {
@@ -1424,6 +1427,110 @@ export default {
 			}catch (err){
 
 			}
+		},
+		//将录入的家庭成员保存到 modulesData 并保存合同
+		async saveDataFn(){
+			Object.keys(this.$refs).forEach(async key=>{
+				if(this.$refs[key]){
+					if(this.$refs[key].dealJtcyFn){
+						await this.$refs[key].dealJtcyFn();
+					}
+					if(this.$refs[key].saveHtNolog){
+						await this.$refs[key].saveHtNolog();
+					}	
+				}
+				if(this.$refs[key]&&this.$refs[key][0]){
+					if(this.$refs[key][0].dealJtcyFn){
+						await this.$refs[key][0].dealJtcyFn();
+					}
+					if(this.$refs[key][0].saveHtNolog){
+						await this.$refs[key][0].saveHtNolog();
+					}	
+				}
+			})
+		},
+		//处理将登人与将登权
+		dealJDRQFn(){
+			let modulesData = this.modulesData;
+			modulesData.jd_gr.forEach((gr,index_gr)=>{
+				if(gr.qllb==this.ywdy.hddy.hdczqllb&&(gr.grlb=='受让方'||gr.grlb=='抵押权人'||gr.grlb=='承租方'||gr.grlb=='被限制方')){
+					if(!gr.grqch||!gr.zjhm){
+						modulesData.jd_gr.splice(index_gr,1);
+					}else{
+						if(gr.qllb=='所有权'){
+							let qlExist = false;
+							modulesData.jd_ql.syq.forEach((ql,index_ql)=>{
+								if(!ql.grqch||!ql.zjhm){
+									modulesData.jd_ql.syq.splice(index_ql,1);
+								}else if(ql.grqch==gr.grqch&&ql.zjhm==gr.zjhm){
+									qlExist = true;
+								}
+							})
+							if(!qlExist&&gr.grqch&&gr.zjhm){
+								modulesData = this.$bit.addJDQLFn(modulesData,this.ywdy.hddy,gr);
+							}
+						}else if(gr.qllb=='抵押权'){
+							let qlExist = false;
+							modulesData.jd_ql.dyq.forEach((ql,index_ql)=>{
+								if(!ql.grqch||!ql.zjhm){
+									modulesData.jd_ql.dyq.splice(index_ql,1);
+								}else if(ql.grqch==gr.grqch&&ql.zjhm==gr.zjhm){
+									qlExist = true;
+								}
+							})
+							if(!qlExist&&gr.grqch&&gr.zjhm){
+								modulesData = this.$bit.addJDQLFn(modulesData,this.ywdy.hddy,gr);
+							}
+						}else if(gr.qllb=='用益权'){
+							let qlExist = false;
+							modulesData.jd_ql.yyq.forEach((ql,index_ql)=>{
+								if(!ql.grqch||!ql.zjhm){
+									modulesData.jd_ql.yyq.splice(index_ql,1);
+								}else if(ql.grqch==gr.grqch&&ql.zjhm==gr.zjhm){
+									qlExist = true;
+								}
+							})
+							if(!qlExist&&gr.grqch&&gr.zjhm){
+								modulesData = this.$bit.addJDQLFn(modulesData,this.ywdy.hddy,gr);
+							}
+						}else if(gr.qllb=='限制权'){
+							let qlExist = false;
+							modulesData.jd_ql.xzq.forEach((ql,index_ql)=>{
+								if(!ql.grqch||!ql.zjhm){
+									modulesData.jd_ql.xzq.splice(index_ql,1);
+								}else if(ql.grqch==gr.grqch&&ql.zjhm==gr.zjhm){
+									qlExist = true;
+								}
+							})
+							if(!qlExist&&gr.grqch&&gr.zjhm){
+								modulesData = this.$bit.addJDQLFn(modulesData,this.ywdy.hddy,gr);
+							}
+						}
+						
+					}
+				}
+			})
+			modulesData.jd_ql.syq.forEach((ql,index_ql)=>{
+				if(!ql.grqch||!ql.zjhm){
+					modulesData.jd_ql.syq.splice(index_ql,1);
+				}
+			})
+			modulesData.jd_ql.dyq.forEach((ql,index_ql)=>{
+				if(!ql.grqch||!ql.zjhm){
+					modulesData.jd_ql.dyq.splice(index_ql,1);
+				}
+			})
+			modulesData.jd_ql.yyq.forEach((ql,index_ql)=>{
+				if(!ql.grqch||!ql.zjhm){
+					modulesData.jd_ql.yyq.splice(index_ql,1);
+				}
+			})
+			modulesData.jd_ql.xzq.forEach((ql,index_ql)=>{
+				if(!ql.grqch||!ql.zjhm){
+					modulesData.jd_ql.xzq.splice(index_ql,1);
+				}
+			})
+			return modulesData;
 		}
 	}
 };
