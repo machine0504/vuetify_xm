@@ -93,8 +93,8 @@
 			</template>
 			
 			<!-- 家庭详情 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
+			<!-- <template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1&&hd.jf">
 					<v-tab :href="`#tab_jtcy_0`">
 						<span>家庭成员</span>
 						<span class="bit-hidden">{{initTabFn(`tab_jtcy_0`)}}</span>
@@ -103,7 +103,7 @@
 						<homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`"></homedataxf>
 					</v-tab-item>
 				</template>
-			</template>
+			</template> -->
 			
 			<!-- 将登人 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
@@ -554,9 +554,13 @@ export default {
 														await this.$api.getXSYWBH({ywbh: this.ywbh}).then(async res => {
 															console.log('下手信息:', res);
 															await this.$loading.hide();
-															await this.$confirm(`抵押业务:${res.ywbh}已生成,请继续完成抵押业务!`,[{text:'知道了',onPress:async()=>{
-																await this.$bit.router.replace('/list_lsjl');
-															}}])
+															if(res.ywbh&&res.ywxh){
+																await this.$bit.router.replace('/detail_xf', { ywbh: res.ywbh, ywxh: res.ywxh });
+															}else{
+																await this.$confirm(`抵押业务获取失败!`,[{text:'知道了',onPress:async()=>{
+																	await this.$bit.router.replace('/list_lsjl');
+																}}])
+															}	
 														});
 													})
 												}	
