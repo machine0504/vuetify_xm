@@ -1,0 +1,123 @@
+<template>
+  <v-container id="content">
+    <v-form ref="form" lazy-validation v-model="valid">
+      <v-row>
+        <v-col cols="12" sm="12">
+          <v-textarea
+              dense
+              auto-grow
+              label="问题内容"
+              color="#9575cd"
+              v-model="wt"
+              :rules="wtrules"
+          ></v-textarea>
+        </v-col>
+      </v-row>
+
+      <v-row>
+        <v-col cols="12" sm="12">
+          <v-select
+              dense
+              :items="['重要紧急','重要不急','不重要紧急','不重要不紧急']"
+              color="#9575cd"
+              label="重要度"
+              v-model="zyd"
+              :rules="zydrules"
+          ></v-select>
+        </v-col>
+      </v-row>
+      <v-row>
+        <v-col cols="12" sm="12">
+          <v-text-field
+              dense
+              label="问题原因"
+              color="#9575cd"
+              v-model="wtyy"
+          ></v-text-field>
+        </v-col>
+      </v-row>
+
+      <v-row justify="center" align="center">
+        <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="addOrEditQuestions">
+          {{buttonName}}
+        </v-btn>
+      </v-row>
+    </v-form>
+  </v-container>
+
+</template>
+
+<script>
+import moment from "moment";
+export default {
+  name: "wyd_yh_add",
+  data(){
+    return{
+      grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+      versionType: window.baseConfig.versionType,
+      valid:true,
+      wt:'',
+      zyd:'',
+      wtyy:'',
+      wtrules: [v => !!v || "问题不能为空"],
+      zydrules:[v => !!v || "重要度不能为空"],
+      buttonName:'提交问题',
+      curpagetype:'add',
+      wydinfo:{}
+    }
+  },
+  async mounted() {
+    this.curpagetype = this.$route.query.type;
+    if(this.curpagetype == 'edit'){
+      this.buttonName='修改问题'
+      this.wydinfo = this.$route.query.wydinfo
+      this.wt = this.wydinfo.wt
+      this.zyd = this.wydinfo.zyd
+      this.wtyy = this.wydinfo.wtyy
+    }
+  },
+  methods: {
+    async addOrEditQuestions(){
+      if(this.curpagetype == 'edit'){
+        //修改问题
+        this.wydinfo.wt = this.wt
+        this.wydinfo.zyd = this.zyd
+        this.wydinfo.wtyy = this.wtyy
+
+        await this.$http.post("/wyd/updateWydNotSupportNullEmptyString",this.wydinfo).then(async (res)=>{
+          console.log(res)
+          await this.$message.success("修改问题成功!",3000)
+          this.$bit.router.push("/wyd_yh_list")
+        })
+
+      }else {
+        //新增问题
+        let params = {
+          txsj:new moment().format("YYYY-MM-DD HH:mm:ss"),
+          txrxh: this.grInfo.grxh,
+          wt:this.wt,
+          zyd:this.zyd,
+          wtyy:this.wtyy
+        }
+        await this.$http.post("/wyd/saveWyd",params).then(async (res)=>{
+          console.log(res)
+          if (res.xh != null && res.xh !=''){
+            await this.$message.success("提交问题成功!",3000)
+            this.$bit.router.push("/wyd_yh_list")
+          }
+
+        })
+
+      }
+
+    }
+
+  }
+
+
+}
+</script>
+
+<style scoped>
+
+</style>
