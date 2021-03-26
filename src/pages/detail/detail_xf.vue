@@ -954,8 +954,8 @@ export default {
 				//抵押权转移 目前已登发起 买卖抵开发商
 				if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					//20210117 第一次分享的时候 抵押人都可以分享给抵押权人 且不需要抵押人同意			
-					//买卖抵的时候 抵押 谁发起谁提交
-					if(this.ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1){
+					//交房即发证
+					if(this.modulesData.hd.jfjfz&&this.modulesData.hd.jfjfz=='是'){
 						if(this.confirmData.isFQR=='是'){
 							console.log('0000')
 							this.btnType = {
