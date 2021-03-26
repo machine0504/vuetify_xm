@@ -404,10 +404,16 @@ export default {
 		//4.选择身份以人查房
 		async searchFn1() {
 		      let params = {
-			name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
-			uuid:this.$bit.uuid()
+				name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
+				uuid:this.$bit.uuid()
 		  	}
-		//   	        let params = {
+			// let params={
+			// 	name:'detail',
+			// 	uuid:this.$bit.uuid(),
+			// 	ywbh:'2021032600051',
+			// 	ywxh:'17984'
+			// }
+		//  let params = {
 		// 	name:'signbitKycFn',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
 		// 	uuid:this.$bit.uuid(),
 		// 	gr:{
@@ -415,6 +421,9 @@ export default {
 		// 		zjhm:"510311199505042334"
 		// 	}
 		  	//  }
+			// await this.externalDevices.detail(params).then(res=>{
+			// 	console.log(res)
+			// })
 			await this.externalDevices.cardOCR(params).then(res=>{
 				// console.log(res)
 				this.searchData.grqch = res.value.grqch;

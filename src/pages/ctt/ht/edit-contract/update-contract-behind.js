@@ -29,6 +29,11 @@ function ywPdfPushTrigger(ywbh, wdbm,tbupload) {
 
 let saveContractOnInit = async (wdbm, ywInfo, ywbh) => {
     // console.log(editDom.innerHTML)
+
+    if(!editDom||!editDom.innerHTML||editDom.innerHTML===''){
+        return
+    }
+
     let Base64 = require('js-base64').Base64
     let tmpYwInfo = {
         htnr: Base64.encode(editDom.innerHTML),
