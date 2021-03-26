@@ -122,22 +122,27 @@
                     color="grey"
                     indeterminate
                   ></v-progress-circular>
-                  <div v-else style="display:flex;justify-content:center">
+                  <div v-else style="display: flex; justify-content: center">
                     <template v-if="resData.resMouseImg">
-                  <img
-                    :src="'data:image/jpeg;base64,' + resData.resMouseImg" width="50%" height="450px"
-                  />
-                  <img
-                    :src="'data:image/jpeg;base64,' + resData.resSignImg" width="50%" height="450px"
-                  />
+                      <img
+                        :src="'data:image/jpeg;base64,' + resData.resMouseImg"
+                        width="50%"
+                        height="450px"
+                      />
+                      <img
+                        :src="'data:image/jpeg;base64,' + resData.resSignImg"
+                        width="50%"
+                        height="450px"
+                      />
                     </template>
                     <template v-else>
-                  <img
-                    :src="'data:image/jpeg;base64,' + resData.resSignImg" style="flex:1" height="450px"
-                  />
+                      <img
+                        :src="'data:image/jpeg;base64,' + resData.resSignImg"
+                        style="flex: 1"
+                        height="450px"
+                      />
                     </template>
                   </div>
-
                 </div>
                 <div class="btn-div">
                   <template v-if="resData.isRes">
@@ -183,7 +188,7 @@ export default {
         },
         isRes: false,
         resSignImg: "",
-        resMouseImg:"",
+        resMouseImg: "",
         resIDCardImg: "",
         resKYCImg: "",
         cancelBtn: () => {
@@ -195,7 +200,9 @@ export default {
       connectLoadingShow: false,
       connectState: "",
       websocket: null,
-      deviceNo: localStorage.getItem('deviceNo')?localStorage.getItem('deviceNo'):'',
+      deviceNo: localStorage.getItem("deviceNo")
+        ? localStorage.getItem("deviceNo")
+        : "",
       //已连接
       connectOk: false,
       //已断开
@@ -249,7 +256,7 @@ export default {
         },
         isRes: false,
         resSignImg: "",
-        resMouseImg:"",
+        resMouseImg: "",
         resIDCardImg: "",
         resKYCImg: "",
         cancelBtn: () => {
@@ -546,6 +553,21 @@ export default {
     getServerUrl(url) {
       return `http://${this.ip}:8795${url}`;
     },
+    //查看详情页面
+    seeDetail(url) {
+      console.log(`/device2/web?url=${window.baseConfig.baseUrl}${url}`)
+      if (this.ip && this.machineCode) {
+        this.http.get(this.getServerUrl(`/device2/web?url=${window.baseConfig.baseUrl.replace('ii-ui','ii')}${url}`))
+          .then((res) => {
+            console.log(res);
+          })
+          .catch((err) => {
+            this.$message.error(err);
+          });
+      } else {
+        this.$message.error("请输入正确的连接码！");
+      }
+    },
     //将base64字符串转换位url
     base64ToUrl(base64, type = "image/jpeg") {
       let imgBytes = window.atob(base64);
@@ -563,7 +585,6 @@ export default {
         })
       );
     },
-
     //签字组合
     async signYitiji(gr) {
       return new Promise((resolve, reject) => {
@@ -608,7 +629,6 @@ export default {
       });
     },
     //一体机↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
-
     //断开连接
     stopFn() {
       if (this.pageInfo == "pingban") {
@@ -621,8 +641,10 @@ export default {
       this.connectOk = false;
     },
     connectFn0() {
-      localStorage.setItem('deviceNo',this.deviceNo)
-      this.deviceNo=localStorage.getItem('deviceNo')?localStorage.getItem('deviceNo'):this.deviceNo
+      localStorage.setItem("deviceNo", this.deviceNo);
+      this.deviceNo = localStorage.getItem("deviceNo")
+        ? localStorage.getItem("deviceNo")
+        : this.deviceNo;
       if (this.deviceType == "pingban") {
         this.connectFn();
       } else {
@@ -834,17 +856,17 @@ export default {
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
               let res = this.wsAccept(event.data);
-              if(res.name=='heartOk'){
-                return
+              if (res.name == "heartOk") {
+                return;
               }
               //返回ipad人脸识别标志-msg 表示人脸识别不通过 ipad不读取身份证
               if (res.value.msg) {
                 reject(res);
               } else {
                 this.resData.resSignImg = res.value.img;
-                if(res.value.cameraImage){
+                if (res.value.cameraImage) {
                   //人脸核身签名
-                  this.resData.resMouseImg=res.value.cameraImage
+                  this.resData.resMouseImg = res.value.cameraImage;
                 }
                 this.resData.confirmBtn = () => {
                   this.closeFn();
@@ -886,39 +908,44 @@ export default {
           if (data.name == "signbitKycFn") {
             //先人脸识别再签名
             this.bitKycYitiji(data.gr).then((res1) => {
-							//读取的身份证与传入的不一致 也判定为失败
-							if(data.gr.grqch==res1.IDCardInfo.name&&data.gr.zjhm==res1.IDCardInfo.id){
-								let sendData = {
-								  name: data.name,
-								  uuid: data.uuid,
-								  value: {
-								    cameraImage: res1.cameraImage,
-								    gr: data.gr,
-								    IDCardInfo:res1.IDCardInfo
-								  }
-								}
-								this.signYitiji(data.gr).then(async (res) => {
-									console.log(res);
-									sendData.value.img = res.img;
-									this.resData.resSignImg = sendData.value.img;
-									this.resData.resMouseImg=sendData.value.cameraImage
-									this.resData.confirmBtn = () => {
-										this.closeFn();
-										this.resDataResetFn();
-										resolve(sendData);
-									};
-									this.resData.isRes = true;
-									this.openFn();
-								}).catch((err) => {
-									this.closeFn();
-									this.resDataResetFn();
-									reject(err);
-								});
-							}else{
-								this.closeFn();
-								this.resDataResetFn();
-								reject('识别的传入的个人身份不一致');
-							}              
+              //读取的身份证与传入的不一致 也判定为失败
+              if (
+                data.gr.grqch == res1.IDCardInfo.name &&
+                data.gr.zjhm == res1.IDCardInfo.id
+              ) {
+                let sendData = {
+                  name: data.name,
+                  uuid: data.uuid,
+                  value: {
+                    cameraImage: res1.cameraImage,
+                    gr: data.gr,
+                    IDCardInfo: res1.IDCardInfo,
+                  },
+                };
+                this.signYitiji(data.gr)
+                  .then(async (res) => {
+                    console.log(res);
+                    sendData.value.img = res.img;
+                    this.resData.resSignImg = sendData.value.img;
+                    this.resData.resMouseImg = sendData.value.cameraImage;
+                    this.resData.confirmBtn = () => {
+                      this.closeFn();
+                      this.resDataResetFn();
+                      resolve(sendData);
+                    };
+                    this.resData.isRes = true;
+                    this.openFn();
+                  })
+                  .catch((err) => {
+                    this.closeFn();
+                    this.resDataResetFn();
+                    reject(err);
+                  });
+              } else {
+                this.closeFn();
+                this.resDataResetFn();
+                reject("识别的传入的个人身份不一致");
+              }
             });
           }
         }
@@ -956,9 +983,9 @@ export default {
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
               this.resDataResetFn();
-              let res=this.wsAccept(event.data)
-              if(res.name=='heartOk'){
-                return
+              let res = this.wsAccept(event.data);
+              if (res.name == "heartOk") {
+                return;
               }
               resolve(res);
             };
@@ -1007,9 +1034,9 @@ export default {
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
               this.resDataResetFn();
-              let res=this.wsAccept(event.data)
-              if(res.name=='heartOk'){
-                return
+              let res = this.wsAccept(event.data);
+              if (res.name == "heartOk") {
+                return;
               }
               resolve(res);
             };
@@ -1051,34 +1078,32 @@ export default {
       }
     },
     //查看详情
-    async detail(name = "detail", uuid = "123456", ywbh, ywxh) {
-      return new Promise((resolve, reject) => {
-        if (!this.connectOk) {
-          this.$message.warning("请先链接设备!");
-          reject("请先链接设备!");
-        } else if (this.deviceType == "pingban") {
-          //平板
-          if (!window.cordova) {
-            this.websocket.send(
-              JSON.stringify({
-                name: name, //websocketServer执行事件依据
-                uuid: uuid, //序号
-                ywbh: ywbh, //业务编号
-                ywxh: ywxh, //业务序号
-              })
-            );
-            //接收到消息的回调方法
-            this.websocket.onmessage = (event) => {
-              let res=this.wsAccept(event.data)
-              if(res.name=='heartOk'){
-                return
-              }
-              resolve(res);
-            };
-          }
-        } else {
+    async detail(data) {
+      if (!this.connectOk) {
+        this.$message.warning("请先链接设备!");
+        reject("请先链接设备!");
+      } else if (this.deviceType == "pingban") {
+        //平板
+        if (!window.cordova) {
+          this.websocket.send(
+            JSON.stringify({
+              name: data.name, //websocketServer执行事件依据
+              uuid: data.uuid, //序号
+              ywbh: data.ywbh, //业务编号
+              ywxh: data.ywxh, //业务序号
+            })
+          );
+          //接收到消息的回调方法
+          this.websocket.onmessage = (event) => {
+            let res = this.wsAccept(event.data);
+            if (res.name == "heartOk") {
+              return;
+            }
+          };
         }
-      });
+      } else {
+        this.seeDetail(`/detail_staff?ywbh=${data.ywbh}&ywxh=${data.ywxh}`);
+      }
     },
   },
   created() {

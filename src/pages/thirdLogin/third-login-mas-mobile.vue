@@ -34,7 +34,7 @@ export default {
 					await this.$store.commit('isLogin', true);
 					//存到vuex
 					await this.$store.commit('userInfo/set', res);
-					let replaceUrl = '/user/myunit' + this.$bit.transformObjToUrl(queObj);
+					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 					sessionStorage.setItem('thirdLogin',1)
 					await this.$bit.router.replace(replaceUrl);
 				}).catch(async err=>{});
@@ -44,7 +44,7 @@ export default {
 				//已登录
 				if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
 					console.log('已登录---');
-					let replaceUrl = '/user/myunit' + this.$bit.transformObjToUrl(queObj);
+					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 					sessionStorage.setItem('thirdLogin',1)
 					await this.$bit.router.replace(replaceUrl);
 				} else {
