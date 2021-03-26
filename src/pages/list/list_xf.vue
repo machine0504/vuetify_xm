@@ -257,11 +257,12 @@ export default {
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
 						if(this.jfjfz){
-							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-								await this.getListDataFn(true);
-							}else{
-								this.btnTypeFn();
-							}
+							this.btnTypeFn();
+							// if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+							// 	await this.getListDataFn(true);
+							// }else{
+							// 	this.btnTypeFn();
+							// }
 						}else{
 							await this.getListDataFn(true);
 						}

@@ -257,7 +257,7 @@ import gh from '@/components/modules/gh2.vue';
 import zjjg from '@/components/modules/zjjg.vue';
 import scan from '@/components/modules/scan.vue';
 
-import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import { updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
@@ -266,7 +266,7 @@ export default {
 		return {
 			tabArr:[],
 			tab:'',
-			updateContractContent,
+			updateContractContentTb,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad: true,
@@ -510,7 +510,76 @@ export default {
 			this.btnType = {};
 			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'&&this.modulesData.sfcjdyyw=='是')?true:false;
 			console.log('同意状态:',this.confirmData)
-			if(this.confirmData.isJJr=='是'&&this.confirmData.isFQR=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+			//交房即发证
+			if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.modulesData.hd.jfjfz&&this.modulesData.hd.jfjfz=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+				if(this.confirmData.isFQR=='是'){
+					console.log('0')
+					if(isCA){
+						this.btnType = {
+							tip: `请确认以上信息,如实无误!`,
+							btns:[
+								{
+									str: `下一步`,
+									color: '#FF9652',
+									fn: async () => {
+										if(this.formValidateFn()){
+											await this.$loading.show();
+											await updateContractContentTb(this.ywbh);//更新輸出
+											await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4=>{
+												await this.$api.getXSYWBH({ywbh: this.ywbh}).then(async res => {
+													console.log('下手信息:', res);
+													await this.$loading.hide();
+													if(res.ywbh&&res.ywxh){
+														await this.$bit.router.replace('/detail_zjr', { ywbh: res.ywbh, ywxh: res.ywxh });
+													}else{
+														await this.$confirm(`抵押业务获取失败!`,[{text:'知道了',onPress:async()=>{
+															await this.$bit.router.replace('/list_lsjl');
+														}}])
+													}	
+												});
+											})
+										}	
+									}
+								}
+							]
+						}
+					}else{
+						this.btnType = {
+							tip: `请确认以上信息,如实无误!`,
+							btns:[
+								{
+									str: `提交管理部门审核`,
+									color: '#FF9652',
+									fn: async () => {
+										if(this.formValidateFn()){
+											if(this.$bit.deviceType=='PC'){
+												await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+													this.qianZiScan=true
+													this.signType=0
+													//this.grType={sfyd:'将登', qllb:'所有权', grlb:'受让方'}
+												})
+											}else {
+												await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+													await this.$loading.show();
+													await updateContractContentTb(this.ywbh);//更新輸出
+													await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4=>{
+														await this.$loading.hide();
+														await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																	await this.$bit.router.replace('/list_lsjl');
+																}
+															}
+														]);
+													})
+												})
+											}
+										}	
+									}
+								}
+							]
+						}
+					}
+				}
+			}else if(this.confirmData.isJJr=='是'&&this.confirmData.isFQR=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 				if(this.confirmData.yd_qlrsfty=='同意'&&this.confirmData.jd_qlrsfty=='同意'){
 					if(isCA){
 						console.log('1')
