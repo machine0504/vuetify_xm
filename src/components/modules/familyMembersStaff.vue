@@ -12,7 +12,7 @@
 							<template v-if="spouseData.length==0&&canEdit">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 									<bit-title title="添加配偶">
-										<template slot="btn" v-if="canEdit&&(isStaff=='是'||isMiddleman=='是')">
+										<template slot="btn" v-if="canEdit">
 											<v-btn title="添加" class="add-btn px-0" depressed text color="primary" @click="addSpouseFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 										</template>
 									</bit-title>
@@ -22,7 +22,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" :key="'index_spouse'+index">
 									<bit-title title="配偶">
 										<template slot="btn">
-											<div class="tool-btn-div" v-if="canEdit&&(isStaff=='是'||isMiddleman=='是')">
+											<div class="tool-btn-div" v-if="canEdit">
 												<template v-if="externalDevices">
 													<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(spouse)">读卡</v-btn>
 												</template>
@@ -85,7 +85,7 @@
 							<template v-if="canEdit">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 									<bit-title title="添加未成年子女">
-										<template slot="btn" v-if="canEdit&&(isStaff=='是'||isMiddleman=='是')">
+										<template slot="btn" v-if="canEdit">
 											<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addChildrenFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 										</template>
 									</bit-title>
@@ -95,7 +95,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" :key="'index_children'+index">
 									<bit-title :title="`未成年子女`+(+index+1)">
 										<template slot="btn">
-											<div class="tool-btn-div" v-if="canEdit&&(isStaff=='是'||isMiddleman=='是')">
+											<div class="tool-btn-div" v-if="canEdit">
 												<template v-if="externalDevices">
 													<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(children)">读卡</v-btn>
 												</template>

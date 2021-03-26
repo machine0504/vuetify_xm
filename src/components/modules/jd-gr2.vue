@@ -230,11 +230,12 @@
 										</v-col>
 										<!-- 家庭成员 -->
 										<template v-if="(isMiddleman == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
-											<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
+											<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
 										</template>
 										<template v-if="(isStaff == '是'||(isMiddleman != '是'&&isStaff != '是'&&$bit.isBRFn(gr)&&$bit.isMiddlemanOrStaffFn(data))) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 											<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembersStaff>
 										</template>
+										<!-- <familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)||jtcyCanEdit()"></familyMembersStaff> -->
 									</template>
 									<!-- 经办人 -->
 									<template v-if="gr.grlb.indexOf('代理')!=-1">
@@ -615,9 +616,11 @@ export default {
 		
 		//修改
 		canEdit(gr){
-			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+			if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 				return false;
-			}if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'){
+			}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				return false;
+			}else if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'){
 				return false;
 			}else{
 				if(this.isMiddleman=='是'){
@@ -655,7 +658,25 @@ export default {
 				}
 			}
 			return returnBoolean;
+		},
+		//家庭成员 是否可修改
+		//交房及办证  未提交前 发起人可修改
+		jtcyCanEdit(){
+			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
+				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
+					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+						return true;
+					}else{
+						return false;
+					}
+				}else{
+					return false;
+				}
+			}else{
+				return false;
+			}
 		}
+
 	}
 };
 </script>
