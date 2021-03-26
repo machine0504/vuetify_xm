@@ -119,6 +119,21 @@
               ></v-img>
               <span class="icon-text">收/付款</span>
             </v-col>
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
+              @click="()=>{$router.replace('/solveWord')}"
+            >
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/sendmoney.svg"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
+              <span class="icon-text">疑难解答</span>
+            </v-col>
 						<!-- <v-col
 						  :cols="cols"
 						  align="center"
