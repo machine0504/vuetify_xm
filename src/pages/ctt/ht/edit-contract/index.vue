@@ -1518,6 +1518,11 @@ export default {
             return saveHistoryRes
         },
         async saveContractOnInit() {
+
+            if(!this.getEditDom()||!this.getEditDom().innerHTML||this.getEditDom().innerHTML===''){
+                return
+            }
+
             this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace(/【自由输入】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;').replace(/【读取历史数据】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;')
 
             if(this.llywmc&&this.llywmc.indexOf("期房")==-1){
