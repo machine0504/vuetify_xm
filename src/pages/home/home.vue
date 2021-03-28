@@ -26,7 +26,7 @@
               justify="center"
               md="2"
               v-if="xfApply"
-              @click="()=>{$router.replace('/list_xf?ywxh=15951&jfjfz=1&type=agent')}"
+              @click="()=>{$router.push('/list_xf?ywxh=15951&jfjfz=1&type=agent')}"
             >
               <v-img
                 width="40"
@@ -43,7 +43,7 @@
               justify="center"
               md="2"
               v-if="xfApply"
-              @click="()=>{$router.replace('/list_xf?ywxh=17709&jfjfz=1&type=agent')}"
+              @click="()=>{$router.push('/list_xf?ywxh=17709&jfjfz=1&type=agent')}"
             >
               <v-img
                 width="40"
@@ -53,6 +53,24 @@
               ></v-img>
               <span class="icon-text">交房即发证(贷款)</span>
             </v-col>
+						<!-- 铜陵面对面原有菜单20210328 -->
+						<template>
+							<v-col
+							  :cols="cols"
+							  align="center"
+							  justify="center"
+							  md="2"
+							  @click="()=>{$router.push('/list_tlxx?ywxh=15991&cdly=tl')}"
+							>
+							  <v-img
+							    width="40"
+							    height="40"
+							    src="../../assets/iconYanCheng.png"
+							    lazy-src="../../assets/loading.gif"
+							  ></v-img>
+							  <span class="icon-text">存量房买卖(2020)</span>
+							</v-col>
+						</template>
             <!-- 查询图标 -->
             <v-col
               :cols="cols"

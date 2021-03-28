@@ -640,7 +640,6 @@ export default {
 			}
 			await this.$http.post(url,data,{bitload:false}).then(async res => {
 				this.modulesData = await this.$bit.modulesDataFn(res);
-				
 				//判断房屋是否存在
 				if((JSON.stringify(this.modulesData.yd_f)=='{}')||(!this.modulesData.yd_f.zhlist)||(this.modulesData.yd_f.zhlist.length==0)){
 					await this.$loading.hide();
@@ -765,9 +764,8 @@ export default {
 		},
 		//下一步填写合同
 		async goNextFn() {
-        console.log("this.modulesData=====");
-        console.log(this.modulesData);
-
+			console.log("this.modulesData=====");
+			console.log(this.modulesData);
 			await this.$loading.show();
 			//验证数据
 			let canSave1 = false;
@@ -837,7 +835,9 @@ export default {
 				await this.$confirm(`请添加权利信息!`,[{text:'知道了'}]);
 				return false;
 			}
+			this.modulesData.hd.cdly = 'tl';
 			//保存数据
+			console.log(111118899)
 			await this.saveFn(async()=>{
 				await this.getRightHolderConfirmData(async ()=>{
 					await this.dealBdcFeiYongFn(async ()=>{
