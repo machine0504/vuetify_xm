@@ -23,7 +23,7 @@
 									<bit-title title="配偶">
 										<template slot="btn">
 											<div class="tool-btn-div" v-if="canEdit">
-												<template v-if="externalDevices">
+												<template v-if="externalDevices&&isStaff=='是'">
 													<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(spouse)">读卡</v-btn>
 												</template>
 												<template>
@@ -96,7 +96,7 @@
 									<bit-title :title="`未成年子女`+(+index+1)">
 										<template slot="btn">
 											<div class="tool-btn-div" v-if="canEdit">
-												<template v-if="externalDevices">
+												<template v-if="externalDevices&&isStaff=='是'">
 													<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(children)">读卡</v-btn>
 												</template>
 												<template>
@@ -198,6 +198,7 @@ export default {
 		return {
 			formRules,
 			versionType:window.baseConfig.versionType,
+			deviceType:this.$bit.deviceType,
 			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			grInfo: null,
 			spouseData:[],
@@ -231,7 +232,7 @@ export default {
 				this.data.jtcy.forEach(val=>{
 					if(val.grlb=='未成年子女'){
 						this.childrenData.push(val)
-					}else if(val.grlb=='配偶'){
+					}else if(val.grlb=='配偶'||val.grlb=='用户'){
 						this.spouseData.push(val)
 					}
 				})

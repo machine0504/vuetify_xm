@@ -704,6 +704,21 @@ const isStaffFn = (modulesData, hddy) => {
 	return isStaffStr;
 }
 
+//当前登录人是代理人
+const isAgentFn = (modulesData, hddy) => {
+	let grInfo = JSON.parse(storage.getItem('_userinfo'));
+	let isAgentStr = '';
+	if (modulesData.zjr && modulesData.zjr.length > 0) {
+		modulesData.zjr.forEach(val => {
+			if (val.zjrlb == '代理人' && grInfo.dwinfo.dwqch == val.dwqch && grInfo.grqch == val.grqch && grInfo.zjhm == val.zjhm) {
+				isAgentStr = '是';
+			}
+		})
+	} else {
+		isAgentStr = '否';
+	}
+	return isAgentStr;
+}
 //当前登录人是否业务中的经纪人
 const isMiddlemanFn = (modulesData, hddy) => {
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
@@ -726,7 +741,6 @@ const isMiddlemanFn = (modulesData, hddy) => {
 	} else {
 		isMiddlemanStr = '否';
 	}
-	console.log('经纪企业数据:', isMiddlemanStr)
 	return isMiddlemanStr;
 }
 
@@ -1940,6 +1954,7 @@ export default {
 	isJDFn,
 	isYDFn,
 	isStaffFn,
+	isAgentFn,
 	isMiddlemanFn,
 	isKFQYFn,
 	returnQLRLenFn,
