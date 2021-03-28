@@ -443,10 +443,10 @@ const modulesDataFn = async (data) => {
 		let jdqlcjjg = returnModulesData.jd_ql.syq[0].cjjg;
 		let ydqlsfkje = returnModulesData.yd_ql.syq[0].sfkje
 		let jdqlsfkje = returnModulesData.jd_ql.syq[0].sfkje
-		
-		returnModulesData.yd_ql.syq[0].cjjg = (ydqlcjjg+''&&ydqlcjjg+''!='null'&&ydqlcjjg+''!='undefined') ? (ydqlcjjg+'') : ((jdqlcjjg+''&&jdqlcjjg+''!='null'&&jdqlcjjg+''!='undefined')?(jdqlcjjg+''):'');
-		returnModulesData.yd_ql.syq[0].fkfs = returnModulesData.yd_ql.syq[0].fkfs ? returnModulesData.yd_ql.syq[0].fkfs : (returnModulesData.jd_ql.syq[0].fkfs?returnModulesData.jd_ql.syq[0].fkfs:'');
-		returnModulesData.yd_ql.syq[0].sfkje = (ydqlsfkje+''&&ydqlsfkje+''!='null'&&ydqlsfkje+''!='undefined') ? (ydqlsfkje+'') : ((jdqlsfkje+''&&jdqlsfkje+''!='null'&&jdqlsfkje+''!='undefined')?(jdqlsfkje+''):'');
+
+		returnModulesData.yd_ql.syq[0].cjjg = (ydqlcjjg + '' && ydqlcjjg + '' != 'null' && ydqlcjjg + '' != 'undefined') ? (ydqlcjjg + '') : ((jdqlcjjg + '' && jdqlcjjg + '' != 'null' && jdqlcjjg + '' != 'undefined') ? (jdqlcjjg + '') : '');
+		returnModulesData.yd_ql.syq[0].fkfs = returnModulesData.yd_ql.syq[0].fkfs ? returnModulesData.yd_ql.syq[0].fkfs : (returnModulesData.jd_ql.syq[0].fkfs ? returnModulesData.jd_ql.syq[0].fkfs : '');
+		returnModulesData.yd_ql.syq[0].sfkje = (ydqlsfkje + '' && ydqlsfkje + '' != 'null' && ydqlsfkje + '' != 'undefined') ? (ydqlsfkje + '') : ((jdqlsfkje + '' && jdqlsfkje + '' != 'null' && jdqlsfkje + '' != 'undefined') ? (jdqlsfkje + '') : '');
 	}
 	return returnModulesData;
 }
@@ -505,10 +505,10 @@ const returnModulesConfigFn = async (ywdy, ywxh, ywxl) => {
 }
 
 //去除无效的数据 删除将登人 权利的无效（grqch zjhm)
-const delInvalidDataFn = async (data)=>{
+const delInvalidDataFn = async (data) => {
 	let returnModulesData = Object.assign({}, data);
-	
-	
+
+
 	return returnModulesData;
 }
 
@@ -872,9 +872,9 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 		}
 	} else {
 		defaultGRObj = {
-			grqch: grData.grqch?grData.grqch:'',
+			grqch: grData.grqch ? grData.grqch : '',
 			zjlb: grData.zjlb ? grData.zjlb : '',
-			zjhm: grData.zjhm?grData.zjhm:'',
+			zjhm: grData.zjhm ? grData.zjhm : '',
 		}
 	}
 	if (hddy.hdczqllb == '所有权') {
@@ -1245,7 +1245,7 @@ const bitKycFn = async (hddy, grData) => {
 						Vue.prototype.$message.error(res1.msg);
 						reject(res1);
 					}
-				}).catch(err=>{
+				}).catch(err => {
 					Vue.prototype.$loading.hide();
 					Vue.prototype.$message.error(err);
 					reject(err);
@@ -1283,7 +1283,7 @@ const signature = async (ywbh, grData) => {
 				czztdm: grInfo.zjhm,
 				imgdata: base64.split(',')[1],
 				suffix: 'png'
-			}],ywbh).then(res=>{
+			}], ywbh).then(res => {
 				resolve(res);
 			})
 		}).catch(err => {
@@ -1293,7 +1293,7 @@ const signature = async (ywbh, grData) => {
 	})
 }
 /*324-新增人脸签名上传*/
-const bitFaceSignUpload=async(ywbh,hddy,grData)=>{
+const bitFaceSignUpload = async (ywbh, hddy, grData) => {
 	await document.activeElement.blur();
 	return new Promise((resolve, reject) => {
 		if (hddy.sfsmrz == 1) {
@@ -1310,32 +1310,32 @@ const bitFaceSignUpload=async(ywbh,hddy,grData)=>{
 						Vue.prototype.$signature().then(async base64 => {
 							await Vue.prototype.$loading.show();
 							let arr = [{
-								zjmc:'电子签名',
+								zjmc: '电子签名',
 								czzt: grInfo.grqch,
 								czztdm: grInfo.zjhm,
 								suffix: 'png',
-								imgdata:base64.split(',')[1]
+								imgdata: base64.split(',')[1]
 							}]
-							if(res1.cameraImage){
+							if (res1.cameraImage) {
 								arr.unshift({
-									zjmc:'人像采集',
-									imgdata:res1.cameraImage
+									zjmc: '人像采集',
+									imgdata: res1.cameraImage
 								})
 							}
-							await autoUpLoadFn(arr,ywbh).then(res2=>{
+							await autoUpLoadFn(arr, ywbh).then(res2 => {
 								resolve(res2);
 							})
 						}).catch(err => {
 							Vue.prototype.$loading.hide();
 							reject(err);
 						});
-						
+
 					} else {
 						Vue.prototype.$loading.hide();
 						Vue.prototype.$message.error(res1.msg);
 						reject(res1);
 					}
-				}).catch(err=>{
+				}).catch(err => {
 					Vue.prototype.$loading.hide();
 					Vue.prototype.$message.error(err);
 					reject(err);
@@ -1359,13 +1359,13 @@ const bitFaceSignUpload=async(ywbh,hddy,grData)=>{
 					grInfo = grData
 				}
 				let arr = [{
-					zjmc:'电子签名',
+					zjmc: '电子签名',
 					czzt: grInfo.grqch,
 					czztdm: grInfo.zjhm,
 					suffix: 'png',
-					imgdata:base64.split(',')[1]
+					imgdata: base64.split(',')[1]
 				}]
-				await autoUpLoadFn(arr,ywbh).then(res2=>{
+				await autoUpLoadFn(arr, ywbh).then(res2 => {
 					resolve(res2);
 				})
 			}).catch(err => {
@@ -1786,34 +1786,34 @@ const isAequalB = (a, b) => {
 
 
 //签名、人脸识别 上传
-const autoUpLoadFn = async (arr,ywbh)=>{
-	return new Promise((resolve,reject)=>{
+const autoUpLoadFn = async (arr, ywbh) => {
+	return new Promise((resolve, reject) => {
 		//根据ywbh获取文件列表 获取文件序号
-		Vue.prototype.$api.getZjList({ywbh: ywbh}).then(async reszjlb=>{
-			arr.map(v1=>{
-				reszjlb.total.map(v2=>{
-					if(v1.zjmc==v2.wjmc){
-						v1.zjxh=v2.wjxh;
-						v1.ywbh=ywbh;
+		Vue.prototype.$api.getZjList({ ywbh: ywbh }).then(async reszjlb => {
+			arr.map(v1 => {
+				reszjlb.total.map(v2 => {
+					if (v1.zjmc == v2.wjmc) {
+						v1.zjxh = v2.wjxh;
+						v1.ywbh = ywbh;
 						return v1;
 					}
 				})
 			});
 			//判断没有zjxh 表示不上传
-			arr = arr.filter(val=>{return val.zjmc&&val.zjxh&&val.ywbh});
-			if(arr.length>0){
+			arr = arr.filter(val => { return val.zjmc && val.zjxh && val.ywbh });
+			if (arr.length > 0) {
 				//上传
-				Vue.prototype.$http.all(arr.map(val=>{return Vue.prototype.$http.post("/file/upload", val,{ bitload: false })})).then(res=>{
+				Vue.prototype.$http.all(arr.map(val => { return Vue.prototype.$http.post("/file/upload", val, { bitload: false }) })).then(res => {
 					resolve(res);
-				}).catch(err=>{
+				}).catch(err => {
 					Vue.prototype.$loading.hide();
 					reject(err);
 				})
-			}else{
+			} else {
 				//不上传
 				resolve();
 			}
-			
+
 		})
 	})
 }
@@ -1826,7 +1826,7 @@ const autoUpLoadFn = async (arr,ywbh)=>{
  * @param maxSize
  * @constructor
  */
-var PhotoCompress = (minSize, maxSize) =>{
+const PhotoCompress = (minSize, maxSize) => {
 	var nextQ = 0.5; // 压缩比例
 	var maxQ = 1;
 	var minQ = 0;
@@ -1846,7 +1846,7 @@ var PhotoCompress = (minSize, maxSize) =>{
 		while (n--) {
 			u8arr[n] = bStr.charCodeAt(n);
 		}
-		return new File([u8arr], fileName, {type: mime});
+		return new File([u8arr], fileName, { type: mime });
 	}
 
 	/**
@@ -1910,6 +1910,7 @@ var PhotoCompress = (minSize, maxSize) =>{
 		}
 	}
 }
+
 
 
 export default {

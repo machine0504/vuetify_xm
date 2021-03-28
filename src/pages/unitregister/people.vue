@@ -224,7 +224,8 @@ export default {
         v.dickey.indexOf("资规局") !== -1 ||
         v.dickey.indexOf("行政审批局") !== -1 ||
         v.dickey.indexOf("法院") !== -1 ||
-        v.dickey.indexOf("牵头单位") !== -1
+        v.dickey.indexOf("牵头单位") !== -1||
+        v.dickey.indexOf("公积金中心")!==-1
       ) {
         this.zfitems.push(v);
       } else if (
