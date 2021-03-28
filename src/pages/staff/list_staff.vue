@@ -34,10 +34,12 @@
 						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 					</template>
-					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1">
-						<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-card-account-details-outline</v-icon>
-						读卡
-					</v-btn>
+					<template>
+						<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1">
+							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-card-account-details-outline</v-icon>
+							读卡
+						</v-btn>
+					</template>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn2">
 						<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 						搜索
@@ -403,7 +405,7 @@ export default {
 		//3.查询单位
 		//4.选择身份以人查房
 		async searchFn1() {
-		      let params = {
+		  let params = {
 				name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
 				uuid:this.$bit.uuid()
 		  	}
@@ -430,6 +432,12 @@ export default {
 				this.searchData.zjhm = res.value.zjhm;
 				this.searchFn(this.searchData);
 			})	
+		},
+		//铜陵 读卡
+		async searchFnTl(res){
+			this.searchData.grqch = res.partyName;
+			this.searchData.zjhm = res.certNumber;
+			this.searchFn(this.searchData);
 		},
 		//搜索2
 		async searchFn2() {
