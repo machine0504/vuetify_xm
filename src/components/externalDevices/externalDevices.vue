@@ -551,13 +551,14 @@ export default {
     },
     //拼接URL
     getServerUrl(url) {
+      console.log(12521,`http://${this.ip}:8795${url}`)
       return `http://${this.ip}:8795${url}`;
     },
     //查看详情页面
     seeDetail(url) {
-      console.log(`/device2/web?url=${window.baseConfig.baseUrl}${url}`)
+      console.log(`/device2/web?url=${window.baseConfig.baseUrl.replace('ii-ui','ii/#')}${url}`)
       if (this.ip && this.machineCode) {
-        this.http.get(this.getServerUrl(`/device2/web?url=${window.baseConfig.baseUrl.replace('ii-ui','ii')}${url}`))
+        this.http.get(this.getServerUrl(`/device2/web?url=http://192.168.0.101:8080/ii/#/detail_staff?ywbh=2021032600008&ywxh=15951`))
           .then((res) => {
             console.log(res);
           })
@@ -641,6 +642,7 @@ export default {
       this.connectOk = false;
     },
     connectFn0() {
+      console.log(5120,this.deviceNo)
       localStorage.setItem("deviceNo", this.deviceNo);
       this.deviceNo = localStorage.getItem("deviceNo")
         ? localStorage.getItem("deviceNo")
@@ -1102,7 +1104,7 @@ export default {
           };
         }
       } else {
-        this.seeDetail(`/detail_staff?ywbh=${data.ywbh}&ywxh=${data.ywxh}`);
+        this.seeDetail(`/detail_staff?ywbh=${data.ywbh}&ywxh=${data.ywxh}&token=${data.token}`);
       }
     },
   },
