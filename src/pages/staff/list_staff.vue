@@ -423,15 +423,15 @@ export default {
 		// 		zjhm:"510311199505042334"
 		// 	}
 		  	//  }
-			// await this.externalDevices.detail(params).then(res=>{
-			// 	console.log(res)
-			// })
-			await this.externalDevices.cardOCR(params).then(res=>{
-				// console.log(res)
-				this.searchData.grqch = res.value.grqch;
-				this.searchData.zjhm = res.value.zjhm;
-				this.searchFn(this.searchData);
-			})	
+			await this.externalDevices.detail(params).then(res=>{
+				console.log(res)
+			})
+			// await this.externalDevices.cardOCR(params).then(res=>{
+			// 	// console.log(res)
+			// 	this.searchData.grqch = res.value.grqch;
+			// 	this.searchData.zjhm = res.value.zjhm;
+			// 	this.searchFn(this.searchData);
+			// })	
 		},
 		//铜陵 读卡
 		async searchFnTl(res){
