@@ -75,9 +75,6 @@
                 </v-list-item-content>
               </v-list-item>
               <v-list-item style="relative" v-if="ifTLXX">
-                <!-- <v-list-item-icon>
-                    <v-icon>mdi-folder-image</v-icon>
-                  </v-list-item-icon> -->
                 <v-list-item-content>
                   <v-list-item-title>
                     <v-list-item-title @click="goCameraPage"
@@ -242,9 +239,6 @@ export default {
       agoImage: [],
       valueUrl: "",
       fileInfo: [],
-      loading: {
-        uploadIsLoading: false,
-      },
       show: false,
       imgshow: false,
       imgload: require("../../assets/loading.gif"),
@@ -317,7 +311,7 @@ export default {
     },
     imgdata(val) {
       this.uoloadList = val;
-      this.$previewRefresh()
+      this.$previewRefresh();
     },
   },
   created() {
@@ -520,38 +514,25 @@ export default {
       ) {
         window.bitPlugins.uploadFile().then((data) => {
           data.forEach(async (v) => {
-            await this.wordOcr(this.wjmc,this.ywbh,v)
-            await this.$http
-              .post("/file/upload", {
-                zjxh: this.wjxh,
-                ywbh: this.ywbh,
-                zjmc: this.wjmc,
-                imgdata: v,
-              })
-              .then((res) => {
-                this.uoloadList.push(res);
-                this.$previewRefresh();
-              });
+            await this.dealImage('data:image/jpeg;base64,'+v, 1400, (dataurl) =>{
+                this.uploadImg(dataurl);
+            });
           });
         });
       } else {
         //高拍仪
         if (this.carmerShow) {
           this.$parent.GrabImage().then(async (res) => {
-            this.carmerData = res;
+            this.carmerData = res.images[0].base64;
             //文件上传
-            await this.wordOcr(this.wjmc,this.ywbh,this.carmerData.images[0].base64)
-            await this.$http
-              .post("/file/upload", {
-                zjxh: this.wjxh,
-                ywbh: this.ywbh,
-                zjmc: this.wjmc,
-                imgdata: this.carmerData.images[0].base64,
-              })
-              .then((res) => {
-                this.uoloadList.push(res);
-                this.$previewRefresh();
-              });
+            await this.wordOcr(
+              this.wjmc,
+              this.ywbh,
+              this.carmerData
+            );
+            await this.dealImage('data:image/jpeg;base64,'+this.carmerData, 1400, (dataurl) =>{
+                  this.uploadImg(dataurl);
+            });
           });
         } else {
           this.dialog = true;
@@ -570,18 +551,9 @@ export default {
         });
         //成功回调
         async function takeSuccess(imageData) {
-          await that.wordOcr(that.wjmc,that.ywbh,imageData)
-          await that.$http
-            .post("/file/upload", {
-              zjxh: that.wjxh,
-              ywbh: that.ywbh,
-              zjmc: that.wjmc,
-              imgdata: imageData,
-            })
-            .then((res) => {
-              that.uoloadList.push(res);
-              that.$previewRefresh();
-            });
+          await that.dealImage('data:image/jpeg;base64,'+imageData, 1400, (dataurl) =>{
+            that.uploadImg(dataurl);
+          });
         }
         //失败回调
         function onFail(message) {
@@ -605,30 +577,7 @@ export default {
           type == "gif" ||
           type == "pdf"
         ) {
-          if (Math.floor(v.size / 512) > 512 && type != "pdf") {
-            if (
-              Math.floor(v.size / 512) > 512 &&
-              Math.floor(v.size / 512) < 1024
-            ) {
-              this.compressNum = 0.9;
-            } else if (
-              Math.floor(v.size / 512) > 1024 &&
-              Math.floor(v.size / 512) < 1024 * 2
-            ) {
-              this.compressNum = 0.7;
-            } else if (
-              Math.floor(v.size / 512) > 1024 * 2 &&
-              Math.floor(v.size / 512) < 1024 * 3
-            ) {
-              this.compressNum = 0.5;
-            } else if (
-              Math.floor(v.size / 512) > 1024 * 3 &&
-              Math.floor(v.size / 512) < 1024 * 4
-            ) {
-              this.compressNum = 0.3;
-            } else {
-              this.compressNum = 0.1;
-            }
+          if (type != "pdf") {
             let reader = new FileReader();
             reader.readAsDataURL(v);
             const that = this;
@@ -637,8 +586,8 @@ export default {
               let img = new Image();
               img.src = that.valueUrl;
               img.onload = function () {
-                that.compressEvent(img, (dataurl) => {
-                  that.uploadImg(dataurl, v, type);
+                that.dealImage(that.valueUrl, 1400, (dataurl) =>{
+                  that.uploadImg(dataurl);
                 });
               };
             };
@@ -648,18 +597,16 @@ export default {
             const that = this;
             reader.onload = async function () {
               that.valueUrl = this.result;
-              await that.wordOcr(that.wjmc,that.ywbh,that.valueUrl.split(",")[1])
               await that.$http
                 .post("/file/upload", {
                   zjxh: that.wjxh,
                   ywbh: that.ywbh,
                   zjmc: that.wjmc,
                   imgdata: that.valueUrl.split(",")[1],
-                  suffix: type == "pdf" ? "pdf" : "",
+                  suffix: "pdf"
                 })
                 .then((res) => {
                   that.uoloadList.push(res);
-                  that.loading.uploadIsLoading = false;
                   that.$refs.inputer.value = "";
                   that.$previewRefresh();
                 });
@@ -671,51 +618,33 @@ export default {
       });
     },
     //压缩文件
-    compressEvent(img, callback) {
-      let that = this;
-      let canvas = document.getElementById("myCanvas");
-      let ctx = canvas.getContext("2d");
-      let width = img.width;
-      let height = img.height;
-      canvas.width = width;
-      canvas.height = height;
-      ctx.drawImage(img, 0, 0, width, height);
-      let dataURL = canvas.toDataURL("image/jpeg", that.compressNum);
-      callback ? callback(dataURL) : null; //调用回调函数
-    },
+    // compressEvent(img, callback) {
+    //   let that = this;
+    //   let canvas = document.getElementById("myCanvas");
+    //   let ctx = canvas.getContext("2d");
+    //   let width = img.width;
+    //   let height = img.height;
+    //   canvas.width = width;
+    //   canvas.height = height;
+    //   ctx.drawImage(img, 0, 0, width, height);
+    //   let dataURL = canvas.toDataURL("image/jpeg", that.compressNum);
+    //   callback ? callback(dataURL) : null; //调用回调函数
+    // },
     //压缩后上传
-    async uploadImg(dataURL, file, type) {
-      //转成二进制
-      // let blob = this.dataURItoBlob(dataURL);
-      // let formData = new FormData();
-      // formData.append("file", blob, file.name);
-      await this.wordOcr(this.wjmc,this.ywbh,dataURL.split(",")[1])
-      await this.$http
-        .post("/file/upload", {
+    async uploadImg(dataURL) {
+      await this.wordOcr(this.wjmc, this.ywbh, dataURL);
+      await this.$http.post("/file/upload", {
           zjxh: this.wjxh,
           ywbh: this.ywbh,
           zjmc: this.wjmc,
-          imgdata: dataURL.split(",")[1],
-          suffix: type == "pdf" ? "pdf" : "",
-        })
-        .then((res) => {
+          imgdata: dataURL,
+        }).then((res) => {
           this.uoloadList.push(res);
-          this.loading.uploadIsLoading = false;
-          this.$refs.inputer.value = "";
+          if(this.$refs.inputer){
+            this.$refs.inputer.value = "";
+          }
           this.$previewRefresh();
         });
-    },
-    dataURItoBlob(dataurl) {
-      //dataurl是base64格式
-      var arr = dataurl.split(","),
-        mime = arr[0].match(/:(.*?);/)[1],
-        bstr = atob(arr[1]),
-        n = bstr.length,
-        u8arr = new Uint8Array(n);
-      while (n--) {
-        u8arr[n] = bstr.charCodeAt(n);
-      }
-      return new Blob([u8arr], { type: mime });
     },
     //删除图片、pdf
     deleteImg(e, item) {
@@ -746,19 +675,65 @@ export default {
         return item.zjlj;
       }
     },
-    //购房发票shib
-    wordOcr(wjmc,ywbh,base64){
-      if(wjmc!='购房发票'){
-        return
+    //购房发票识别
+    wordOcr(wjmc, ywbh, base64) {
+      if (wjmc != "购房发票") {
+        return;
       }
       //调用发票识别接口
-      this.$http.post('/WordsOrc/vatInvoiceAndSave',{
-        image:base64,
-        ywbh:ywbh
-      }).then(res=>{
-        console.log(323,res)
-      })
-    }
+      this.$http
+        .post("/WordsOrc/vatInvoiceAndSave", {
+          image: base64,
+          ywbh: ywbh,
+        })
+        .then((res) => {
+          console.log(323, res);
+        });
+    },
+    //图片压缩方法
+    dealImage(base64, w, callback) {
+      console.log('压缩前',base64.length/1024)
+      var newImage = new Image();
+      var quality = 0.6; //压缩系数0-1之间
+      newImage.src = base64;
+      newImage.setAttribute("crossOrigin", "Anonymous"); //url为外域时需要
+      var imgWidth, imgHeight;
+      newImage.onload = function () {
+        imgWidth = this.width;
+        imgHeight = this.height;
+        var canvas = document.createElement("canvas");
+        var ctx = canvas.getContext("2d");
+        if (Math.max(imgWidth, imgHeight) > w) {
+          if (imgWidth > imgHeight) {
+            canvas.width = w;
+            canvas.height = (w * imgHeight) / imgWidth;
+          } else {
+            canvas.height = w;
+            canvas.width = (w * imgWidth) / imgHeight;
+          }
+        } else {
+          canvas.width = imgWidth;
+          canvas.height = imgHeight;
+          quality = 0.6;
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(this, 0, 0, canvas.width, canvas.height);
+        var base64 = canvas.toDataURL("image/jpeg", quality); //压缩语句
+        console.log('压缩中',base64.length/1024)
+        // 如想确保图片压缩到自己想要的尺寸,如要求在50-150kb之间，请加以下语句，quality初始值根据情况自定
+        while (base64.length / 1024 > 150) {
+        	quality -= 0.01;
+        	base64 = canvas.toDataURL("image/jpeg", quality);
+        }
+        // 防止最后一次压缩低于最低尺寸，只要quality递减合理，无需考虑
+        while (base64.length / 1024 < 50) {
+        	quality += 0.001;
+        	base64 = canvas.toDataURL("image/jpeg", quality);
+        }
+        console.log('压缩后',base64.length/1024)
+        callback(base64.split(",")[1]); //必须通过回调函数返回，否则无法及时拿到该值
+      };
+    },
   },
 };
 </script>
