@@ -216,14 +216,14 @@
 			
 			<!-- ems -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="$bitconfig.showEMS()&&modulesData.kdxx.length>0">
+				<template v-if="$bitconfig.showEMS()">
 					<template>
 						<v-tab :href="`#tab_ems_0`">
 							<span>EMS</span>
 							<span class="bit-hidden">{{initTabFn(`tab_ems_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_ems_0`">
-							<ems notitle :ref="`tab_ems_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ems>
+							<ems notitle :ref="`tab_ems_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName"></ems>
 						</v-tab-item>
 					</template>
 				</template>

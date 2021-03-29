@@ -238,7 +238,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_ems_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_ems_0`">
-							<ems notitle :ref="`tab_ems_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ems>
+							<ems notitle :ref="`tab_ems_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName"></ems>
 						</v-tab-item>
 					</template>
 				</template>
@@ -450,6 +450,8 @@ export default {
 							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
 								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
 							}
+							//初始化快递信息
+							indexModulesData = this.$bit.initKDXXFn(indexModulesData);
 							//获取房屋信息之后先保存一次,即先生成业务编号
 							console.log('初次保存的数据:',indexModulesData)
 							if (index == 0) {

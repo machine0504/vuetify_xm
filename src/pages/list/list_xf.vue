@@ -229,18 +229,18 @@ export default {
 				await this.$loading.show();
 				this.ywxh = this.$route.query.ywxh;
 				if(this.jfjfz){
-					// this.searchData.grqch = '朱月雷';
-					// this.searchData.zjhm = '320922198912193377';
-					// this.searchData.hdjdydm = '320902110011GB00196F00110065';
-					if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-						this.searchData.grqch = this.grInfo.grqch;
-						this.searchData.zjhm = this.grInfo.zjhm;
-						this.searchData.hdjdydm = '';
-					}else{
-						this.searchData.grqch = '';
-						this.searchData.zjhm = '';
-						this.searchData.hdjdydm = '';
-					}
+					this.searchData.grqch = '朱月雷';
+					this.searchData.zjhm = '320922198912193377';
+					this.searchData.hdjdydm = '320902110011GB00196F00110065';
+					// if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+					// 	this.searchData.grqch = this.grInfo.grqch;
+					// 	this.searchData.zjhm = this.grInfo.zjhm;
+					// 	this.searchData.hdjdydm = '';
+					// }else{
+					// 	this.searchData.grqch = '';
+					// 	this.searchData.zjhm = '';
+					// 	this.searchData.hdjdydm = '';
+					// }
 				}else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 					this.searchData.grqch = this.grInfo.grqch;
 					this.searchData.zjhm = this.grInfo.zjhm;
@@ -606,6 +606,8 @@ export default {
 							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
 								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
 							}
+							//初始化快递信息
+							indexModulesData = this.$bit.initKDXXFn(indexModulesData);
 							//获取房屋信息之后先保存一次,即先生成业务编号
 							console.log('初次保存的数据:',indexModulesData)
 							if (index == 0) {
@@ -663,7 +665,6 @@ export default {
 							indexModulesData.hd.jfjfz = '是';
 						}
 						//获取联系信息
-						console.log(111231323,indexModulesData)
 						await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
 							indexModulesData = resModulesData;
 							//添加当前人为代理人...
@@ -674,6 +675,8 @@ export default {
 							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
 								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
 							}
+							//初始化快递信息
+							indexModulesData = this.$bit.initKDXXFn(indexModulesData);
 							//获取房屋信息之后先保存一次,即先生成业务编号
 							console.log('初次保存的数据:',indexModulesData)
 							if (index == 0) {
