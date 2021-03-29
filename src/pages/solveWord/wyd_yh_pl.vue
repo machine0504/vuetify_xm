@@ -10,6 +10,7 @@
               label="完成率"
               v-model="wcl"
               :rules="wclrules"
+              prepend-icon="mdi-label-percent"
           ></v-select>
         </v-col>
       </v-row>
@@ -23,6 +24,7 @@
               label="评价"
               v-model="pj"
               :rules="pjrules"
+              prepend-icon="mdi-chat-processing"
           ></v-select>
         </v-col>
       </v-row>
