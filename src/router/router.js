@@ -43,6 +43,7 @@ const storage = window.localStorage || localStorage;
 
 //路由拦截 跳转之前
 router.beforeEach(async (to, from, next)=>{
+	alert(to.path)
 	//字典获取
 	if(!storage.getItem('tempSelectList')){
 		await Vue.prototype.$http.get('/dictionary/all', { errorHandle:false}).then(async res => {

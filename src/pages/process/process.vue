@@ -358,6 +358,10 @@ export default {
 		await this.$loading.hide();
 	},
 	async created() {
+		//
+		if(this.$route.query.token){
+			localStorage.setItem('isToken',this.$route.query.token)
+		}
 		//this.ywxh=this.$route.query.ywxh;
 		console.log('ywxh',this.ywxh);
 		//根据ywxh获取ywdy

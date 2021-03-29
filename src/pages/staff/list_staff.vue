@@ -410,8 +410,8 @@ export default {
 			let params={
 				name:'detail',
 				uuid:this.$bit.uuid(),
-				ywbh:'2021032600008',
-				ywxh:'15951',
+				ywbh:'2021032300005',
+				ywxh:'15952',
 				token:localStorage.getItem('isToken')
 			}
 		//  let params = {
