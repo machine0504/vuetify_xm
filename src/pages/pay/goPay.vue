@@ -452,6 +452,8 @@ watch: {
                     }
                 } 
             }
+            this.chenShouZongJi = this.chenShouZongJi.toFixed(2)//保留两位小数
+            this.zhuanRangZongJi = this.zhuanRangZongJi.toFixed(2)//保留两位小数
         });
     },
     async submit1(peopleType){
