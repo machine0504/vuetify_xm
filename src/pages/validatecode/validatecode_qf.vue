@@ -223,7 +223,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_ems_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_ems_0`">
-							<ems notitle :ref="`tab_ems_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ems>
+							<ems notitle :ref="`tab_ems_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName"></ems>
 						</v-tab-item>
 					</template>
 				</template>
