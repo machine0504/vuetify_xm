@@ -54,7 +54,7 @@
               <span class="icon-text">交房即发证(贷款)</span>
             </v-col>
 						<!-- 铜陵面对面原有菜单20210328 -->
-						<template>
+						<template v-if="versionType.indexOf('铜陵')!=-1&&$bit.isStaffFn()=='是'">
 							<v-col
 							  :cols="cols"
 							  align="center"
@@ -136,21 +136,6 @@
                 lazy-src="../../assets/loading.gif"
               ></v-img>
               <span class="icon-text">收/付款</span>
-            </v-col>
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
-              @click="()=>{$router.push('/wyd_yh_list')}"
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/sendmoney.svg"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">疑难解答</span>
             </v-col>
 						<!-- <v-col
 						  :cols="cols"
@@ -463,7 +448,7 @@ export default {
       else{
         this.signshow=false
       }
-      if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='有房家庭'||JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='经纪企业')){
+      if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='有房家庭'||JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='经纪企业'||this.$bit.isStaffFn()==='是')){
         this.xfApply=true
       }
       else{
