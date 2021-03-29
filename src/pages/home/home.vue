@@ -54,7 +54,7 @@
               <span class="icon-text">交房即发证(贷款)</span>
             </v-col>
 						<!-- 铜陵面对面原有菜单20210328 -->
-						<template>
+						<template v-if="versionType.indexOf('铜陵')!=-1">
 							<v-col
 							  :cols="cols"
 							  align="center"
