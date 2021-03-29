@@ -17,7 +17,7 @@
 					<div class="modules-content" v-for="(gr, index) in data.jd_gr" :key="'index_jd_gr' + index">
 						<v-card outlined v-if="gr.qllb == ywdy.hddy.hdczqllb">
 							<div class="tool-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
-								<template v-if="externalDevices&&isStaff=='是'">
+								<template v-if="externalDevices&&isStaff=='是'"> 
 									<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
 								</template>
 								<template v-if="isStaff=='是'">
