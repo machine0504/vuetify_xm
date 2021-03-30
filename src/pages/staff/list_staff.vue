@@ -13,13 +13,6 @@
 		<template>
 			<div class="search-div" ref="searchDiv">
 				<div class="r">
-					<!-- 现房 -->
-					<template v-if="ywdy.hddy.llywmc.indexOf('现房') != -1">
-						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
-						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-					</template>
-				</div>
-				<div class="r">
 					<!-- 存量房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
 						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
@@ -27,6 +20,8 @@
 					</template>
 					<!-- 现房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('现房') != -1">
+						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					<!-- 期房 -->
@@ -417,18 +412,12 @@ export default {
 		// 		zjhm:"510311199505042334"
 		// 	}
 		  	//  }
-			await this.externalDevices.cardOCR(params).then(res=>{
+			await this.externalDevices.cardOCR(params).then(async res=>{
 				// console.log(res)
 				this.searchData.grqch = res.value.grqch;
 				this.searchData.zjhm = res.value.zjhm;
-				this.searchFn(this.searchData);
+				await this.getDwListByZjhmFn(this.searchData);
 			})	
-		},
-		//铜陵 读卡
-		async searchFnTl(res){
-			this.searchData.grqch = res.partyName;
-			this.searchData.zjhm = res.certNumber;
-			this.searchFn(this.searchData);
 		},
 		//搜索2
 		async searchFn2() {
@@ -440,7 +429,7 @@ export default {
 				await this.$message.warning('请输入证件号码!');
 				return false;
 			}
-			await this.getDwListByZjhmFn(this.searchData)
+			await this.getDwListByZjhmFn(this.searchData);
 		},
 		//申请业务
 		async goApplyFn(item) {
@@ -595,7 +584,13 @@ export default {
 						zjhm:val.zjhm
 					})
 				})
-				this.dwlistData = [...res,{dwlb:'',grqch:gr.grqch,zjhm:gr.zjhm}];
+				let arr = [...res,{dwlb:'1',grqch:gr.grqch,zjhm:gr.zjhm},{dwlb:'2',grqch:gr.grqch,zjhm:gr.zjhm}];
+				let hash = {};
+				this.dwlistData = arr.reduce((preVal,curVal)=>{
+					 hash[curVal.id] ? '' : hash[curVal.id] = true && preVal.push(curVal);
+					 return preVal;
+				},[])
+				console.log(arr,this.dwlistData)
 				if(this.dwlistData.length==1){
 					this.searchFn(this.dwlistData[0]);
 				}else if(this.dwlistData.length>1){

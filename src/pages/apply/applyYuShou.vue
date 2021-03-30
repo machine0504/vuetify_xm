@@ -509,8 +509,8 @@
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
 										
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="选聘方式" v-model="wygl.ywxpfs" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="备案机构" v-model="wygl.bajgmc" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业选聘方式" v-model="wygl.ywxpfs" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业选聘机构" v-model="wygl.wyxpjg" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="前期物业服务合同签订日期" v-model="wygl.qqwyhtqdrq" :today="false"></bit-date></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业名称" v-model="wygl.qqywmc" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业资质证号" v-model="wygl.qqywzzzh" auto-grow clearable></bit-input></v-col>
@@ -570,7 +570,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司销售负责人姓名"  v-model="dxgrqch" clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司销售负责人联系方式"  v-model="dxyddhhm" clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select label="选房方式" v-model="xffs"  :disabled="!canEdit" :items="[{dickey:'摇号',dicvalue:'摇号'},{dickey:'先到先选',dicvalue:'先到先选'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
+											<bit-select label="选房方式" v-model="xffs"  :items="[{dickey:'摇号',dicvalue:'摇号'},{dickey:'先到先选',dicvalue:'先到先选'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否允许向境外销售"  v-model="sfwx" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
 										
