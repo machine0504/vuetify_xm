@@ -606,6 +606,8 @@ export default {
 							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
 								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
 							}
+							//初始化快递信息
+							indexModulesData = this.$bit.initKDXXFn(indexModulesData);
 							//获取房屋信息之后先保存一次,即先生成业务编号
 							console.log('初次保存的数据:',indexModulesData)
 							if (index == 0) {
@@ -663,7 +665,6 @@ export default {
 							indexModulesData.hd.jfjfz = '是';
 						}
 						//获取联系信息
-						console.log(111231323,indexModulesData)
 						await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
 							indexModulesData = resModulesData;
 							//添加当前人为代理人...
@@ -674,6 +675,8 @@ export default {
 							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
 								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
 							}
+							//初始化快递信息
+							indexModulesData = this.$bit.initKDXXFn(indexModulesData);
 							//获取房屋信息之后先保存一次,即先生成业务编号
 							console.log('初次保存的数据:',indexModulesData)
 							if (index == 0) {
