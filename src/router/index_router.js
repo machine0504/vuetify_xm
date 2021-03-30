@@ -60,9 +60,9 @@ export default [{
     name: 'previewimg',
     component: () => import('../pages/test/previewimg'), 
 },{
-    path: '/testytj',
-    name: 'testytj',
-    component: () => import('../pages/test/test1'), 
+    path: '/staff/show',
+    name: 'staffshow',
+    component: () => import('../pages/websocket/show'), 
 },
     //region 问与答
     {

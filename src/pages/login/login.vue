@@ -30,6 +30,7 @@
               :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'"
               :type="pasShow ? 'text' : 'password'"
               @click:append="pasShow = !pasShow"
+              @click:prepend="websocketFn"
             ></v-text-field>
           </v-col>
         </v-row>
@@ -38,7 +39,6 @@
         <v-btn text @click="goPage">注册账号</v-btn>
         <a :href="downUrl" download style="text-decoration: none;display: flex;align-items: center;" v-if="!cordovash &&downUrl" >安卓app下载</a>
         <v-btn text @click="forgetPassworld">忘记密码</v-btn>
-        <v-btn text @click="websocketClick">websocket</v-btn>
       </v-row>
       <v-row class="mt-6" justify="center">
         <v-btn class="ma-2" dark ripple large min-width="250" color="#64B5F6" @click="testapi">
@@ -103,7 +103,9 @@ export default {
       //接口返回参数
       userid: 0,
       cordovash: true,
-      downUrl:''
+      downUrl:'',
+      //点击次数
+      clickNum:0
     };
   },
   created() {
@@ -129,8 +131,11 @@ export default {
 		}
 	},
   methods: {
-    //新增websocket服务
-    websocketClick(){
+    websocketFn(){
+      this.clickNum++
+      if(this.clickNum<3){
+        return
+      }
       this.$router.replace("/websocket");
     },
     async ifLogined() {
