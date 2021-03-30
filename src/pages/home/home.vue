@@ -26,7 +26,7 @@
               justify="center"
               md="2"
               v-if="xfApply"
-              @click="()=>{$router.push('/list_xf?ywxh=15951&jfjfz=1&type=agent')}"
+              @click="jfjbzFn('15951')"
             >
               <v-img
                 width="40"
@@ -43,7 +43,7 @@
               justify="center"
               md="2"
               v-if="xfApply"
-              @click="()=>{$router.push('/list_xf?ywxh=17709&jfjfz=1&type=agent')}"
+              @click="jfjbzFn('17709')"
             >
               <v-img
                 width="40"
@@ -1647,6 +1647,14 @@ export default {
 			// 	ywbh:'2021011200024'
 			// })
 			
+		},
+		//交房即办证
+		jfjbzFn(ywxh){
+			if(this.$bit.isStaffFn()==='是'){
+				this.$bit.router.push(`/list_staff?ywxh=${ywxh}&jfjfz=1`);
+			}else{
+				this.$bit.router.push(`/list_xf?ywxh=${ywxh}&jfjfz=1&type=agent`);
+			}
 		}
   },
 };
