@@ -61,6 +61,15 @@ export default {
             } else if (JSON.parse(msg).name == "token") {
               //存储token信息
               localStorage.setItem("isToken", JSON.parse(msg).value);
+            } else if (JSON.parse(msg).name == "ht") {
+              let ywbh = JSON.parse(msg).ywbh;
+              let htlx = JSON.parse(msg).htlx;
+              let uuid = JSON.parse(msg).uuid;
+              that.seeHtorSqb(conn, ywbh, htlx, uuid);
+            } else if (JSON.parse(msg).name == "sqb") {
+              let url = JSON.parse(msg).url;
+              let uuid = JSON.parse(msg).uuid;
+              that.seeSqb(conn, url, uuid);
             } else if (JSON.parse(msg).name == "heartCheck") {
               that.wsserver.send(
                 { uuid: conn.uuid },
@@ -99,7 +108,7 @@ export default {
                 JSON.stringify({
                   name: name,
                   value: {
-                    img:res.split(",")[1]
+                    img: res.split(",")[1],
                   },
                   uuid: uuid,
                 })
@@ -118,10 +127,10 @@ export default {
                       JSON.stringify({
                         name: name,
                         value: {
-                          img:res2.split(",")[1],
-                          gr:grInfo,
-                          IDCardInfo:grInfo,
-                          cameraImage:res1.data.image.image_best
+                          img: res2.split(",")[1],
+                          gr: grInfo,
+                          IDCardInfo: grInfo,
+                          cameraImage: res1.data.image.image_best,
                         },
                         uuid: uuid,
                       })
@@ -174,6 +183,40 @@ export default {
             uuid1: uuid,
           },
         });
+      }
+    },
+    async seeHt(conn, ywbh, htlx, uuid) {
+      if (window.cordova) {
+        let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${ywbh}&htlx=${htlx}`;
+        const allUrl = "/pdf-view?pdfUrl=" + encodeURIComponent(pdfUrl);
+        this.$router.push(allUrl);
+        this.wsserver.send(
+          { uuid: conn.uuid },
+          JSON.stringify({
+            name: "ht",
+            value: {
+              result: "操作成功",
+            },
+            uuid: uuid,
+          })
+        );
+      }
+    },
+    async seeSqb(conn, url, uuid) {
+      if (window.cordova) {
+        this.$bit.router.push("/pdf-view", {
+          pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url),
+        });
+        this.wsserver.send(
+          { uuid: conn.uuid },
+          JSON.stringify({
+            name: "sqb",
+            value: {
+              result: "操作成功",
+            },
+            uuid: uuid,
+          })
+        );
       }
     },
     async shareCode(conn, uuid) {
