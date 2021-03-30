@@ -59,10 +59,6 @@ export default [{
     path: '/previewimg',
     name: 'previewimg',
     component: () => import('../pages/test/previewimg'), 
-},{
-    path: '/staff/show',
-    name: 'staffshow',
-    component: () => import('../pages/websocket/show'), 
 },
     //region 问与答
     {
