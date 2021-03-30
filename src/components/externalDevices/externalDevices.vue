@@ -524,7 +524,6 @@ export default {
     },
     //验证app的可访问性
     testServer() {
-      console.log(328, this.ip, this.machineCode);
       if (this.ip && this.machineCode) {
         this.connectLoadingShow = true;
         this.connectNo = true;
@@ -552,25 +551,7 @@ export default {
     },
     //拼接URL
     getServerUrl(url) {
-      console.log(12521, `http://${this.ip}:8795${url}`);
       return `http://${this.ip}:8795${url}`;
-    },
-    //查看详情页面
-    seeDetail(data) {
-      if (this.ip && this.machineCode) {
-        console.log(329, window.location);
-        //this.getServerUrl(`/device2/web?url=http://192.168.0.103:8080/ii/#/process?ywbh=${data.ywbh}&ywxh=${data.ywxh}&token=${data.token}`)
-        this.http
-          .get(this.getServerUrl(`/device2/web?url=http://www.baidu.com`))
-          .then((res) => {
-            console.log(res);
-          })
-          .catch((err) => {
-            this.$message.error(err);
-          });
-      } else {
-        this.$message.error("请输入正确的连接码！");
-      }
     },
     //将base64字符串转换位url
     base64ToUrl(base64, type = "image/jpeg") {
@@ -645,7 +626,6 @@ export default {
       this.connectOk = false;
     },
     connectFn0() {
-      console.log(5120, this.deviceNo);
       localStorage.setItem("deviceNo", this.deviceNo);
       this.deviceNo = localStorage.getItem("deviceNo")
         ? localStorage.getItem("deviceNo")
@@ -1068,20 +1048,6 @@ export default {
         }
       });
     },
-    //二维码shareCode（123）
-    async shareCode(name = "shareCode", uuid = "123456") {
-      if (!this.connectOk) {
-        this.$message.warning("请先链接设备!");
-        reject("请先链接设备!");
-      } else if (!window.cordova) {
-        this.websocket.send(
-          JSON.stringify({
-            name: name, //websocketServer执行事件依据
-            uudi: uuid, //序号
-          })
-        );
-      }
-    },
     //ipad查看pdf
     /*
     查看pdf所需参数 name=ht url(文件路径) uuid
@@ -1112,7 +1078,7 @@ export default {
             };
           }
         } else {
-          //this.seeDetail(data);
+
         }
       });
     },

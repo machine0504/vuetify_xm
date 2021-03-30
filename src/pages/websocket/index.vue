@@ -6,7 +6,7 @@
       </div>
       <span
         style="display: block; font-size: 18px; color: #000; font-weight: bold"
-        >{{ bdcname }}不动产登记中心</span
+        >{{ bdcname }}</span
       >
     </div>
     <div style="display: flex; justify-content: center; margin-top: 50px">
@@ -182,7 +182,7 @@
             <v-row>
               <v-col cols="12">
                 <v-text-field
-                  label="区域"
+                  label="名称"
                   v-model="bdcname"
                   prepend-icon="mdi-google-maps"
                   color="#9575cd"
@@ -302,14 +302,6 @@ export default {
               let name = JSON.parse(msg).name;
               let uuid = JSON.parse(msg).uuid;
               that.cardOCR(name, conn, uuid);
-            } else if (JSON.parse(msg).name == "shareCode") {
-              let uuid = JSON.parse(msg).uuid;
-              that.shareCode(conn, uuid);
-            } else if (JSON.parse(msg).name == "detail") {
-              let ywbh = JSON.parse(msg).ywbh;
-              let ywxh = JSON.parse(msg).ywxh;
-              let uuid = JSON.parse(msg).uuid;
-              that.detail(conn, ywbh, ywxh, uuid);
             } else if (JSON.parse(msg).name == "token") {
               //存储token信息
               localStorage.setItem("isToken", JSON.parse(msg).value);
@@ -518,40 +510,6 @@ export default {
             uuid: uuid,
           })
         );
-      }
-    },
-    async shareCode(conn, uuid) {
-      if (window.cordova) {
-        let shareConfig = {
-          config4: `购买房屋需要付款`,
-          config3: `请支付购房款`,
-        };
-        let sessionId = "shareConfig_" + this.$bit.uuid();
-        await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-        await this.$bit.router.replace("/share", {
-          share: encodeURIComponent(`http://www.baidu.com`),
-          shareType: sessionId,
-        });
-      }
-    },
-    //查看详情
-    async detail(conn, ywbh, ywxh, uuid) {
-      if (window.cordova) {
-        this.wsserver.send(
-          { uuid: conn.uuid },
-          JSON.stringify({
-            name: "detail",
-            value: "操作成功",
-            uuid: uuid,
-          })
-        );
-        this.$router.push({
-          path: `/detail_staff`,
-          query: {
-            ywbh: ywbh,
-            ywxh: ywxh,
-          },
-        });
       }
     },
   },
