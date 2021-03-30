@@ -1082,10 +1082,9 @@ export default {
         );
       }
     },
-    //ipad查看合同
+    //ipad查看pdf
     /*
-    查看合同所需参数合同 name=ht ywbh htlx uuid
-    查看申请表所需参数 name=sqb url(文件路径) uuid
+    查看pdf所需参数 name=ht url(文件路径) uuid
     返回结果 {name:'ht',value:{result:'操作成功',uuid:xxxx}}
     */
     async seeHtorSqb(data) {
@@ -1096,24 +1095,13 @@ export default {
         } else if (this.deviceType == "pingban") {
           //平板
           if (!window.cordova) {
-            if (data.name == "ht") {
               this.websocket.send(
                 JSON.stringify({
                   name: data.name, //websocketServer执行事件依据
                   uuid: data.uuid, //序号
-                  ywbh: data.ywbh, //业务编号
-                  htlx: data.htlx, //合同类型
+                  url: data.url, //路径
                 })
               );
-            } else {
-              this.websocket.send(
-                JSON.stringify({
-                  name: data.name, //websocketServer执行事件依据
-                  uuid: data.uuid, //序号
-                  url: data.url, //申请表路径
-                })
-              );
-            }
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
               let res = this.wsAccept(event.data);
