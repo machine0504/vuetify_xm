@@ -524,7 +524,7 @@ export default {
     },
     //验证app的可访问性
     testServer() {
-      console.log(328,this.ip,this.machineCode)
+      console.log(328, this.ip, this.machineCode);
       if (this.ip && this.machineCode) {
         this.connectLoadingShow = true;
         this.connectNo = true;
@@ -552,15 +552,16 @@ export default {
     },
     //拼接URL
     getServerUrl(url) {
-      console.log(12521,`http://${this.ip}:8795${url}`)
+      console.log(12521, `http://${this.ip}:8795${url}`);
       return `http://${this.ip}:8795${url}`;
     },
     //查看详情页面
     seeDetail(data) {
       if (this.ip && this.machineCode) {
-        console.log(329,window.location)
+        console.log(329, window.location);
         //this.getServerUrl(`/device2/web?url=http://192.168.0.103:8080/ii/#/process?ywbh=${data.ywbh}&ywxh=${data.ywxh}&token=${data.token}`)
-        this.http.get(this.getServerUrl(`/device2/web?url=http://www.baidu.com`))
+        this.http
+          .get(this.getServerUrl(`/device2/web?url=http://www.baidu.com`))
           .then((res) => {
             console.log(res);
           })
@@ -644,7 +645,7 @@ export default {
       this.connectOk = false;
     },
     connectFn0() {
-      console.log(5120,this.deviceNo)
+      console.log(5120, this.deviceNo);
       localStorage.setItem("deviceNo", this.deviceNo);
       this.deviceNo = localStorage.getItem("deviceNo")
         ? localStorage.getItem("deviceNo")
@@ -1081,33 +1082,51 @@ export default {
         );
       }
     },
-    //查看详情
-    async detail(data) {
-      if (!this.connectOk) {
-        this.$message.warning("请先链接设备!");
-        reject("请先链接设备!");
-      } else if (this.deviceType == "pingban") {
-        //平板
-        if (!window.cordova) {
-          this.websocket.send(
-            JSON.stringify({
-              name: data.name, //websocketServer执行事件依据
-              uuid: data.uuid, //序号
-              ywbh: data.ywbh, //业务编号
-              ywxh: data.ywxh, //业务序号
-            })
-          );
-          //接收到消息的回调方法
-          this.websocket.onmessage = (event) => {
-            let res = this.wsAccept(event.data);
-            if (res.name == "heartOk") {
-              return;
+    //ipad查看合同
+    /*
+    查看合同所需参数合同 name=ht ywbh htlx uuid
+    查看申请表所需参数 name=sqb url(文件路径) uuid
+    返回结果 {name:'ht',value:{result:'操作成功',uuid:xxxx}}
+    */
+    async seeHtorSqb(data) {
+      return new Promise((resolve, reject) => {
+        if (!this.connectOk) {
+          this.$message.warning("请先链接设备!");
+          reject("请先链接设备!");
+        } else if (this.deviceType == "pingban") {
+          //平板
+          if (!window.cordova) {
+            if (data.name == "ht") {
+              this.websocket.send(
+                JSON.stringify({
+                  name: data.name, //websocketServer执行事件依据
+                  uuid: data.uuid, //序号
+                  ywbh: data.ywbh, //业务编号
+                  htlx: data.htlx, //合同类型
+                })
+              );
+            } else {
+              this.websocket.send(
+                JSON.stringify({
+                  name: data.name, //websocketServer执行事件依据
+                  uuid: data.uuid, //序号
+                  url: data.url, //申请表路径
+                })
+              );
             }
-          };
+            //接收到消息的回调方法
+            this.websocket.onmessage = (event) => {
+              let res = this.wsAccept(event.data);
+              if (res.name == "heartOk") {
+                return;
+              }
+              resolve(res);
+            };
+          }
+        } else {
+          //this.seeDetail(data);
         }
-      } else {
-        this.seeDetail(data);
-      }
+      });
     },
   },
   created() {
