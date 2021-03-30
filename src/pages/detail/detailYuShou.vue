@@ -549,7 +549,7 @@
 								<!-- <v-btn v-if="ysjbqkData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(ysjbqk)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="销售方式" :disabled="!canEdit" v-model="xsfs" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="销售方式" :disabled="!canEdit" v-model="xsfs" :items="$selectList.xsfs" item-text="dickey" item-value="dickey"></bit-select></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="销售地点" :disabled="!canEdit" v-model="xsdd" clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="自销负责人姓名" :disabled="!canEdit" v-model="zxgrqch" clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="自销负责人联系方式" :disabled="!canEdit" v-model="zxyddhhm" clearable></bit-input></v-col>
@@ -805,11 +805,11 @@
 		
 		<template v-if="canEdit">
 			<!-- 按钮 -->
-			<div class="classbts" v-if="(zjlbLoadSt == 'success')&&!htwh" style="height: 11%;">
+			<div class="classbts" v-if="(zjlbLoadSt == 'success')&&!htwh">
 				<div class="btn-div">
 					<v-row justify="center">
 						<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-							<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap style="margin-bottom: -7px;"></bit-tip>
+							<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap ></bit-tip>
 							<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
 								<v-btn class="px-3" x-large dark color="#FF9652" @click="submitFn">提交管理部门</v-btn>
 								<v-btn class="px-3" x-large dark color="#FF9652" @click="saveFn">保存</v-btn>
@@ -890,6 +890,8 @@ export default {
 			dialog: false,
 			valid_piliang: true,
 			isappear:true,
+			isappear_zx:true,
+			isappear_dx:true,
 			Step:0,
 			grlbOpts:[],
 			zxhItems: [],
@@ -1103,6 +1105,26 @@ export default {
 				this.dyzhcn=null;
 				this.dychcn=null;
 				
+			}
+		},
+		//销售方式改变
+		async xsfsChangeFn(e, param) {
+			console.log("销售方式",param);
+			if(param=="自销"){
+				this.isappear_zx = true;
+				this.isappear_dx = false;
+				this.dxgsqc=null;
+				this.dxgszjhm=null;
+				this.dxgrqch=null;
+				this.dxyddhhm=null;
+			}else if(param=="代销"){
+				this.isappear_zx = false;
+				this.isappear_dx = true;
+				this.zxgrqch=null;
+				this.zxyddhhm=null;
+			}else if(param=="联合销售"){
+				this.isappear_zx = true;
+				this.isappear_dx = true;
 			}
 		},
 		//初始化
@@ -1626,6 +1648,9 @@ export default {
 					yshbinfo=this.yshbData;
 				}
 				
+				console.log("表单数据",this.listData.businessinfo);
+				
+
 				this.listData.businessinfo.ysfainfo.ysydghz=ydghinfo;
 				this.listData.businessinfo.ysfainfo.ysjsghz=gcghinfo;
 				this.listData.businessinfo.ysfainfo.ystdz=gytdinfo;
@@ -1800,6 +1825,7 @@ export default {
 				this.listData.jd_gr.push(a)
 				
 				this.listData.businessinfo.ysfainfo = {};
+				console.log("表单数据",this.listData.businessinfo);
 				let ydghinfo;
 				if(JSON.stringify(this.ydghData[0]) == "{}"){
 					ydghinfo=[];
@@ -2489,7 +2515,7 @@ export default {
 	}
 	overflow-y: scroll;
 	margin-top: 30px;
-	margin-bottom: 50px;
+	margin-bottom: 100px;
 	background-color: #F8F6F5;
 	font-size: 14px;
 	.modules-content {
