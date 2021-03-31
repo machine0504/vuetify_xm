@@ -577,7 +577,7 @@ export default {
 					}]
 					if(params.name=='signbitKycFn'){
 						arr.unshift({
-							zjmc:'人像采集',
+							zjmc:'现场照',
 							imgdata:res.value.cameraImage
 						})
 					}
