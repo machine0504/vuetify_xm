@@ -1332,7 +1332,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData) => {
 							}]
 							if (res1.cameraImage) {
 								arr.unshift({
-									zjmc: '人像采集',
+									zjmc: '现场照',
 									imgdata: res1.cameraImage
 								})
 							}
