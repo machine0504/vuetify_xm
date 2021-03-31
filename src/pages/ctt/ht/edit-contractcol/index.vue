@@ -162,6 +162,20 @@
 						queryContractColByYwbh(data).then((res) => {
 							if (res.htnr) {
 								this.htnr = res.htnr
+								if (this.collb == "ycclf"){
+									if(!this.htnr.sfkrq){
+										this.htnr.sfkrq={ycsjmc:'首付款日期',ycsjz:''}
+									}
+									if(!this.htnr.sfkje){
+										this.htnr.sfkje={ycsjmc:'首付款金额',ycsjz:''}
+									}
+									if(!this.htnr.dkje){
+										this.htnr.dkje={ycsjmc:'贷款金额',ycsjz:''}
+									}
+									if(!this.htnr.dkfs){
+										this.htnr.dkfs={ycsjmc:'贷款方式',ycsjz:' '}
+									}
+								}
 							} else {
 								if (this.canedit == "true") {
 									let data = {}
