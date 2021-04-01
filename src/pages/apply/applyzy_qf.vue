@@ -1057,8 +1057,6 @@ export default {
 								}
 							]
 						}
-					}else if(this.confirmData.isYD=='是'&&){
-						
 					}else if(this.confirmData.isJD=='是'){
 						if(this.confirmData.yd_qlrsfty=='同意'){
 							if(this.confirmData.jd_qlrsfty=='同意'){
