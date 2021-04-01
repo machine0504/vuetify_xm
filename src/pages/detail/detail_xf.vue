@@ -807,6 +807,12 @@ export default {
 													str: `提交管理部门审核`,
 													color: '#FF9652',
 													fn: async () => {
+														/*电子云签测试*/
+														// this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{
+														// 	ywbh:this.ywbh
+														// }).then(res=>{
+														// 	console.log('3-1',res)
+														// })
 														if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 															//pc下签字
 															if(this.$bit.deviceType=='PC'){
