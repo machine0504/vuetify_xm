@@ -12,7 +12,7 @@
 							<template v-if="spouseData.length==0&&canEdit">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 									<bit-title title="邀请配偶">
-										<template slot="btn" v-if="canEdit&&(isStaff=='是'||isMiddleman=='是')">
+										<template slot="btn" v-if="canEdit">
 											<v-btn title="添加" class="add-btn px-0" depressed text color="primary" @click="addSpouseFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 										</template>
 									</bit-title>
@@ -22,10 +22,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" :key="'index_spouse'+index">
 									<bit-title title="配偶">
 										<template slot="btn">
-											<div class="tool-btn-div" v-if="canEdit&&(isStaff=='是'||isMiddleman=='是')">
-												<!-- <template v-if="isStaff=='是'">
-													<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signatureFn(spouse)">签名</v-btn>
-												</template> -->
+											<div class="tool-btn-div" v-if="canEdit">
 											</div>	
 										</template>
 									</bit-title>
@@ -74,7 +71,7 @@
 							<template v-if="canEdit">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 									<bit-title title="添加未成年子女">
-										<template slot="btn" v-if="canEdit&&(isStaff=='是'||isMiddleman=='是')">
+										<template slot="btn" v-if="canEdit">
 											<v-btn v-if="childrenData.length>0" title="保存" class="tool-btn mr-2" depressed color="primary" @click="saveFamilyMembersFn">保存</v-btn>
 											<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addChildrenFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 										</template>
@@ -85,10 +82,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" :key="'index_children'+index">
 									<bit-title :title="`未成年子女`+(+index+1)">
 										<template slot="btn">
-											<div class="tool-btn-div" v-if="canEdit&&(isStaff=='是'||isMiddleman=='是')">
-												<!-- <template v-if="isStaff=='是'">
-													<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signatureFn(children)">签名</v-btn>
-												</template> -->
+											<div class="tool-btn-div" v-if="canEdit">
 												<template>
 													<v-btn title="移除" class="del-btn px-0" depressed text color="error" @click="delChildrenFn(children)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 												</template>	
@@ -174,14 +168,6 @@ export default {
 		disabled: {
 			type: Boolean,
 			default: false
-		},
-		isStaff:{
-			type: String,
-			default: ''
-		},
-		isMiddleman:{
-			type: String,
-			default: ''
 		}
 	},
 	components: {},

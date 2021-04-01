@@ -24,10 +24,9 @@
 					<v-tab :value="10">11.预售基本情况</v-tab>
 					<v-tab :value="11">12.资金监管情况</v-tab>
 					<v-tab :value="12">13.预售质量担保</v-tab>
-					<v-tab :value="13">14.预售节能</v-tab>
-					<v-tab :value="14">15.预售环保</v-tab>
-					<v-tab :value="15" v-if="this.ywbh != ''">16.预售方案和附件上传</v-tab>
-					<v-tab :value="16" v-if="htwh&&(this.ywbh != '')">17.合同</v-tab>
+					<v-tab :value="13">14.预售节能环保</v-tab>
+					<v-tab :value="14" v-if="this.ywbh != ''">15.预售方案和附件上传</v-tab>
+					<v-tab :value="15" v-if="htwh&&(this.ywbh != '')">16.合同</v-tab>
 					
 					<!-- <v-tab :value="htwh&&(this.ywbh != '')? 5:4" v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">{{htwh&&(this.ywbh != '')?6:5}}.资料</v-tab> -->
 				</v-tabs>
@@ -509,8 +508,9 @@
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
 										
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="选聘方式" v-model="wygl.ywxpfs" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="备案机构" v-model="wygl.bajgmc" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业选聘方式" v-model="wygl.ywxpfs" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业选聘机构" v-model="wygl.wyxpjg" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="备案机构"     v-model="wygl.bajgmc" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="前期物业服务合同签订日期" v-model="wygl.qqwyhtqdrq" :today="false"></bit-date></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业名称" v-model="wygl.qqywmc" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业资质证号" v-model="wygl.qqywzzzh" auto-grow clearable></bit-input></v-col>
@@ -561,19 +561,35 @@
 								<!-- <v-btn v-if="ysjbqkData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(ysjbqk)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="销售方式"  v-model="xsfs" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="销售方式" v-model="xsfs" :items="$selectList.xsfs" item-text="dickey" item-value="dickey"></bit-select></v-col>
+										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="销售方式"  v-model="xsfs" clearable></bit-input></v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="销售地点"  v-model="xsdd" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="自销负责人姓名"  v-model="zxgrqch" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="自销负责人联系方式"  v-model="zxyddhhm" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司名称"  v-model="dxgsqc" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司统一社会信用代码"  v-model="dxgszjhm" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司销售负责人姓名"  v-model="dxgrqch" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司销售负责人联系方式"  v-model="dxyddhhm" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="自销负责人姓名" v-model="zxgrqch" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="自销负责人联系方式" v-model="zxyddhhm" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司名称" v-model="dxgsqc" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司统一社会信用代码" v-model="dxgszjhm" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司销售负责人姓名" v-model="dxgrqch" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司销售负责人联系方式" v-model="dxyddhhm" clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select label="选房方式" v-model="xffs"  :disabled="!canEdit" :items="[{dickey:'摇号',dicvalue:'摇号'},{dickey:'先到先选',dicvalue:'先到先选'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
+											<bit-select label="选房方式" v-model="xffs"  :items="[{dickey:'摇号',dicvalue:'摇号'},{dickey:'先到先选',dicvalue:'先到先选'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否允许向境外销售"  v-model="sfwx" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
 										
+									</v-row>
+								</v-card-text>
+							</v-card>
+						</div>
+						<div class="bit-title"><bit-title title="预售基本情况-价格备案信息"></bit-title></div>
+						<div class="modules-content" >
+							<v-card outlined>
+								<!-- <v-btn v-if="ysjbqkData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(ysjbqk)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
+								<v-card-text class="pa-2 pb-3 pt-1">
+									<v-row class="pa-0 ma-0">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="有无实行价格备案" v-model="ywjgba" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案文件号"  v-model="jgbawjh" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案批准部门" v-model="pzbm" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案特别说明" v-model="tbsm" clearable></bit-input></v-col>
+									
 									</v-row>
 								</v-card-text>
 							</v-card>
@@ -712,7 +728,7 @@
 								<!-- <v-btn v-if="ysjnData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(ysjn)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢坐落" v-model="ysjn.lh" :items="zxhItems"  item-text="zl" item-value="zxh"></bit-select></v-col>
+										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢坐落" v-model="ysjn.lh" :items="zxhItems"  item-text="zl" item-value="zxh"></bit-select></v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设单位" v-model="ysjn.jsdw" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" v-model="ysjn.xmdc" auto-grow clearable></bit-input></v-col>
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" v-model="ysjn.zh" auto-grow clearable></bit-input></v-col> -->
@@ -738,11 +754,6 @@
 						</div>
 						</v-card>
 					</div>
-			</v-form>
-		</div>
-		<!-- 16.预售环保 -->
-		<div class="pa-2" v-if="Step == 14">
-			<v-form ref="form" lazy-validation>
 					<div class="modules-div">
 						<v-card flat>
 						<div class="bit-title"><bit-title title="环保情况说明"></bit-title></div>
@@ -760,9 +771,29 @@
 					</div>
 			</v-form>
 		</div>
+		<!-- 16.预售环保 -->
+		<!-- <div class="pa-2" v-if="Step == 14">
+			<v-form ref="form" lazy-validation>
+					<div class="modules-div">
+						<v-card flat>
+						<div class="bit-title"><bit-title title="环保情况说明"></bit-title></div>
+						<div class="modules-content" v-for="(yshb, index) in yshbData" :key="'yshbIndex_' + index">
+							<v-card outlined>
+								
+								<v-card-text class="pa-2 pb-3 pt-1">
+									
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否进行土壤污染防治" v-model="yshb.sfjxtrwrfz" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" disabled v-model="yshb.xh"></bit-input></v-col>
+								</v-card-text>
+							</v-card>
+						</div>
+						</v-card>
+					</div>
+			</v-form>
+		</div> -->
 		
 		<!-- 17.pdf预览 -->
-		<div class="pa-2" v-if="Step == 15&&this.ywbh != '' && htyl && htyl.length > 0">
+		<div class="pa-2" v-if="Step == 14&&this.ywbh != '' && htyl && htyl.length > 0">
 			<v-form ref="form" lazy-validation>
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="预售方案"></bit-title></div>
@@ -782,7 +813,7 @@
 		</div>
 		
 		<!-- 18.合同维护 -->
-		<div class="pa-2" v-if="(Step == 16)&&htwh&&(this.ywbh != '')">
+		<div class="pa-2" v-if="(Step == 15)&&htwh&&(this.ywbh != '')">
 			<v-form ref="form" lazy-validation>
 				<!-- 从填写合同后返回 -->
 				<template v-if="this.ywbh != ''">
@@ -832,11 +863,11 @@
 		
 		<template v-if="this.ywbh != ''">
 			<!-- 按钮 -->
-			<div class="classbts" v-if="(zjlbLoadSt == 'success')&&!htwh" style="height: 11%;">
+			<div class="classbts" v-if="(zjlbLoadSt == 'success')&&!htwh">
 				<div class="btn-div">
 					<v-row justify="center">
 						<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-							<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap style="margin-bottom: -7px;"></bit-tip>
+							<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
 							<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
 								<v-btn class="px-3" x-large dark color="#FF9652" @click="submitFn">提交管理部门</v-btn>
 								<v-btn class="px-3" x-large dark color="#FF9652" @click="saveFn">保存</v-btn>
@@ -907,6 +938,11 @@ export default {
 			dxgszjhm:"",
 			dxgrqch:"",
 			dxyddhhm:"",
+			//价格备案
+			ywjgba:"",
+			jgbawjh:"",
+			pzbm:"",
+			tbsm:"",
 			
 			//资金监管
 			yh:null,
@@ -920,6 +956,8 @@ export default {
 			dialog: false,
 			valid_piliang: true,
 			isappear:true,
+			isappear_zx:true,
+			isappear_dx:true,
 			Step:0,
 			grlbOpts:[],
 			ifShow:false,
@@ -1068,6 +1106,26 @@ export default {
 				this.dyqrtyzh=null;
 				this.dyzhcn=null;
 				this.dychcn=null;
+			}
+		},
+		//销售方式改变
+		async xsfsChangeFn(e, param) {
+			console.log("销售方式",param);
+			if(param=="自销"){
+				this.isappear_zx = true;
+				this.isappear_dx = false;
+				this.dxgsqc=null;
+				this.dxgszjhm=null;
+				this.dxgrqch=null;
+				this.dxyddhhm=null;
+			}else if(param=="代销"){
+				this.isappear_zx = false;
+				this.isappear_dx = true;
+				this.zxgrqch=null;
+				this.zxyddhhm=null;
+			}else if(param=="联合销售"){
+				this.isappear_zx = true;
+				this.isappear_dx = true;
 			}
 		},
 		//初始化
@@ -1245,69 +1303,15 @@ export default {
 		},
 		async zsChangeInfo(tablename,index,dataParam) {
 			if(tablename == "ysydghz"){
-				this.ydghData.zh=dataParam.zh;
-				this.ydghData.yddw=dataParam.yddw;
-				this.ydghData.xmmc=dataParam.xmmc;
-				this.ydghData.qx=dataParam.qx;
-				this.ydghData.ljx=dataParam.ljx;
-				this.ydghData.ymph=dataParam.ymph;
-				this.ydghData.yddz=dataParam.yddz;
-				this.ydghData.jsgm=dataParam.jsgm;
-				this.ydghData.ydmj=dataParam.ydmj;
-				this.ydghData.fzrq=dataParam.fzrq;
 				this.$set(this.ydghData,index, dataParam)
 				console.log("回显四证信息数据1：",this.ydghData);
 			}else if(tablename == "ystdz"){
-				this.gytdData.zh=dataParam.zh;
-				this.gytdData.qdfs=dataParam.qdfs;
-				this.gytdData.syqr=dataParam.syqr;
-				this.gytdData.qdjg=dataParam.qdjg;
-				this.gytdData.zddh=dataParam.zddh;
-				this.gytdData.dkmc=dataParam.dkmc;
-				this.gytdData.qs=dataParam.qs;
-				this.gytdData.ljx=dataParam.ljx;
-				this.gytdData.ymph=dataParam.ymph;
-				this.gytdData.zl=dataParam.zl;
-				this.gytdData.pzyt=dataParam.pzyt;
-				this.gytdData.syqmj=dataParam.syqmj;
-				this.gytdData.qsrq=dataParam.qsrq;
-				this.gytdData.zzrq=dataParam.zzrq;
-				this.gytdData.qllx=dataParam.qllx;
-				this.gytdData.qlxz=dataParam.qlxz;
-				this.gytdData.fzrq=dataParam.fzrq;
 				this.$set(this.gytdData,index, dataParam)
 				console.log("回显四证信息数据2：",this.gytdData);
 			}else if(tablename == "ysjsghz"){
-				this.gcghData.zh=dataParam.zh;
-				this.gcghData.jsdw=dataParam.jsdw;
-				this.gcghData.xmmc=dataParam.xmmc;
-				this.gcghData.jsdz=dataParam.jsdz;
-				this.gcghData.jzmj=dataParam.jzmj;
-				this.gcghData.rjl=dataParam.rjl;
-				this.gcghData.lhl=dataParam.lhl;
-				this.gcghData.zzmj=dataParam.zzmj;
-				this.gcghData.symj=dataParam.symj;
-				this.gcghData.bgmj=dataParam.bgmj;
-				this.gcghData.qtmj=dataParam.qtmj;
-				this.gcghData.fzrq=dataParam.fzrq;
 				this.$set(this.gcghData,index, dataParam)
 				console.log("回显四证信息数据3：",this.gcghData);
 			}else if(tablename == "yssgz"){
-				this.sgxkData.zh=dataParam.zh;
-				this.sgxkData.qsrq=dataParam.qsrq;
-				this.sgxkData.zzrq=dataParam.zzrq;
-				this.sgxkData.jsdw=dataParam.jsdw;
-				this.sgxkData.jsdz=dataParam.jsdz;
-				this.sgxkData.jzgm=dataParam.jzgm;
-				this.sgxkData.gcmc=dataParam.gcmc;
-				this.sgxkData.sgdw=dataParam.sgdw;
-				this.sgxkData.sgjd=dataParam.sgjd;
-				this.sgxkData.sjdw=dataParam.sjdw;
-				this.sgxkData.htjg=dataParam.htjg;
-				this.sgxkData.kgrq=dataParam.kgrq;
-				this.sgxkData.jgrq=dataParam.jgrq;
-				this.sgxkData.jldw=dataParam.jldw;
-				this.sgxkData.fzrq=dataParam.fzrq;
 				this.$set(this.sgxkData,index, dataParam)
 				console.log("回显四证信息数据4：",this.sgxkData);
 			}
@@ -1321,6 +1325,10 @@ export default {
 				if(JSON.stringify(this.yszjData[0]) == "{}"){
 					console.log("yushou资金111111",yszjinfo)
 					yszjinfo=[];
+					this.Step = 11;
+					await this.$message.error('请填写预售资金监管信息！。008ZYX');
+					await this.$loading.hide();
+					return false;
 				}else{
 					yszjinfo=[];
 					for(let i = 0; this.yszjData.length > i; i++){
@@ -1331,11 +1339,11 @@ export default {
 					}
 					console.log("yushou资金",yszjinfo)
 					for(let i = 0; yszjinfo.length > i; i++){
-						if(yszjinfo[i].yh!=null || yszjinfo[i].jgyhzh!=null || yszjinfo[i].jgxybh!=null  || yszjinfo[i].jged!=null){
+						if(yszjinfo[i].yh==null || yszjinfo[i].jgyhzh==null || yszjinfo[i].jgxybh==null  || yszjinfo[i].jged==null){
 							console.log("yushou资金ssss",yszjinfo[i].zh)
 							if(yszjinfo[i].yh==null){
 								this.Step = 11;
-								await this.$message.error('请填写银行。008ZYX');
+								await this.$message.error('请填写监管银行。008ZYX');
 								await this.$loading.hide();
 								return false;
 							}else if(yszjinfo[i].jgyhzh==null){
@@ -1460,6 +1468,11 @@ export default {
 						this.ysjbqkData[i].dxgszjhm = this.dxgszjhm;
 						this.ysjbqkData[i].dxgrqch = this.dxgrqch;
 						this.ysjbqkData[i].dxyddhhm = this.dxyddhhm;
+						
+						this.ysjbqkData[i].ywjgba= this.ywjgba;
+						this.ysjbqkData[i].jgbawjh= this.jgbawjh;
+						this.ysjbqkData[i].pzbm= this.pzbm;
+						this.ysjbqkData[i].tbsm= this.tbsm;
 					    ysjbqkinfo.push(this.ysjbqkData[i]);
 					}
 				}
@@ -1612,6 +1625,10 @@ export default {
 				let yszjinfo;
 				if(JSON.stringify(this.yszjData[0]) == "{}"){
 					yszjinfo=[];
+					this.Step = 11;
+					await this.$message.error('请填写预售资金监管信息！。008ZYX');
+					await this.$loading.hide();
+					return false;
 				}else{
 					yszjinfo=[];
 					for(let i = 0; this.yszjData.length > i; i++){
@@ -1622,11 +1639,11 @@ export default {
 					}
 					console.log("yushou资金",yszjinfo)
 					for(let i = 0; yszjinfo.length > i; i++){
-						if(yszjinfo[i].yh!=null || yszjinfo[i].jgyhzh!=null || yszjinfo[i].jgxybh!=null || yszjinfo[i].jged!=null){
+						if(yszjinfo[i].yh==null || yszjinfo[i].jgyhzh==null || yszjinfo[i].jgxybh==null || yszjinfo[i].jged==null){
 							console.log("yushou资金ssss",yszjinfo[i].zh)
 							if(yszjinfo[i].yh==null){
 								this.Step = 11;
-								await this.$message.error('请填写银行。008ZYX');
+								await this.$message.error('请填写监管银行。008ZYX');
 								await this.$loading.hide();
 								return false;
 							}else if(yszjinfo[i].jgyhzh==null){
@@ -1749,6 +1766,11 @@ export default {
 						this.ysjbqkData[i].dxgszjhm = this.dxgszjhm;
 						this.ysjbqkData[i].dxgrqch = this.dxgrqch;
 						this.ysjbqkData[i].dxyddhhm = this.dxyddhhm;
+						
+						this.ysjbqkData[i].ywjgba= this.ywjgba;
+						this.ysjbqkData[i].jgbawjh= this.jgbawjh;
+						this.ysjbqkData[i].pzbm= this.pzbm;
+						this.ysjbqkData[i].tbsm= this.tbsm;
 						this.ysjbqkData[i].zxcn = this.zxcn;
 					    ysjbqkinfo.push(this.ysjbqkData[i]);
 					}
@@ -2139,6 +2161,11 @@ export default {
 					this.dxgszjhm=this.ysjbqkData[0].dxgszjhm;
 					this.dxgrqch=this.ysjbqkData[0].dxgrqch;
 					this.dxyddhhm=this.ysjbqkData[0].dxyddhhm;
+					this.ywjgba=this.ysjbqkData[0].ywjgba;
+					this.jgbawjh=this.ysjbqkData[0].jgbawjh;
+					this.pzbm=this.ysjbqkData[0].pzbm;
+					this.tbsm=this.ysjbqkData[0].tbsm;
+					
 				}
 				if(res1.businessinfo.ysfaInfo.ysyszj==undefined){
 					this.yszjData=[{}];
@@ -2226,31 +2253,10 @@ export default {
 					console.log("yszjData",this.yszjData);
 					if(JSON.stringify(this.yszjData[0]) == "{}" || this.yszjData==[]){
 							console.log("资金监管节点为空");
-							let confirmData = {
-								"ywbh": this.ywbh,
-								"jgxyh": "",
-								"sm": "验证主账户信息",
-								"kfqymc": this.jdrData[0].grqch,
-								"kfqyzjlx": this.jdrData[0].zjlb,
-								"kfqyzjhm": this.jdrData[0].zjhm,
-								"jgyh": "",
-								"jgyhbm": "",
-								"jgzh": "",
-								"jgje": "",
-								"jglx": "首付款监管",
-								"hjVersion":window.baseConfig.versionType
-							};
-							console.log("验证监管账号参数",confirmData)
-							await this.$http.post("spfzjjg/checkJgzh",confirmData).then(async res => {
-								await this.$loading.show();
-								console.log("资金监管账户信息验证结果：",res);
-								this.tiTiaoData();
-							}).catch(async error => {
-								 await this.$loading.hide();
-								 console.log("222222");
-							});
+							this.jiaoyanZjjg();
 					}else{
 						console.log("资金监管节点不为空");
+						this.jiaoyanZjjg();
 						for(let i = 0; this.yszjData.length > i; i++){
 							console.log("《《========》》进入资金监管节点不为空");
 							let confirmData = {
@@ -2284,6 +2290,34 @@ export default {
 			} else {
 				// await this.$bit.scrollToErr();
 				await this.$scrollToError();
+			}
+		},
+		async jiaoyanZjjg(){
+			for(let i = 0; this.yszjData.length > i; i++){
+				if(this.yszjData[i].yh==null || this.yszjData[i].jgyhzh==null || this.yszjData[i].jgxybh==null || this.yszjData[i].jged==null){
+					console.log("yushou资金ssss",this.yszjData[i].zh)
+					if(this.yszjData[i].yh==null){
+						this.Step = 11;
+						await this.$message.error('请填写监管银行。008ZYX');
+						await this.$loading.hide();
+						return false;
+					}else if(this.yszjData[i].jgyhzh==null){
+						this.Step = 11;
+						await this.$message.error('请填写监管银行账号。008ZYX');
+						await this.$loading.hide();
+						return false;
+					}else if(this.yszjData[i].jgxybh==null){
+						this.Step = 11;
+						await this.$message.error('请填写监管协议编号。008ZYX');
+						await this.$loading.hide();
+						return false;
+					}else if(this.yszjData[i].jged==null){
+						this.Step = 11;
+						await this.$message.error('请填写监管额度。008ZYX');
+						await this.$loading.hide();
+						return false;
+					}
+				}
 			}
 		},
 		async tiTiaoData(){
@@ -2604,7 +2638,7 @@ export default {
 	}
 	overflow-y: scroll;
 	margin-top: 30px;
-	margin-bottom: 50px;
+	margin-bottom: 100px;
 	background-color: #F8F6F5;
 	font-size: 14px;
 	.modules-content {

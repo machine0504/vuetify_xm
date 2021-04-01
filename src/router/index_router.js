@@ -59,10 +59,6 @@ export default [{
     path: '/previewimg',
     name: 'previewimg',
     component: () => import('../pages/test/previewimg'), 
-},{
-    path: '/testytj',
-    name: 'testytj',
-    component: () => import('../pages/test/test1'), 
 },
     //region 问与答
     {

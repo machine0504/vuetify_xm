@@ -445,6 +445,8 @@ export default {
 						console.log(111231323,indexModulesData)
 						await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
 							indexModulesData = resModulesData;
+							//初始化快递信息
+							indexModulesData = this.$bit.initKDXXFn(indexModulesData);
 							//获取房屋信息之后先保存一次,即先生成业务编号
 							console.log('初次保存的数据:',indexModulesData)
 							if (index == 0) {

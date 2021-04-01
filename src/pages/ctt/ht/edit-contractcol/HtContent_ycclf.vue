@@ -70,9 +70,25 @@
 										<bit-input required uppercase auto-grow label="付款金额" v-model="htnr.fqkzfje2.ycsjz" suffix="元" hint="第二期付款金额" :disabled="htnr.fklx.ycsjz !== '分期付款'"
 										 :rules="htnr.fklx.ycsjz == '分期付款' ? formRules.moneyRules : formRules.ok"></bit-input>
 									</v-col>
+									<v-col  v-show="htnr.fklx.ycsjz=='其他方式'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-date required auto-grow date :today="true" label="首付款日期" v-model="htnr.sfkrq.ycsjz" hint="几日前支付首付款"
+											:rules="htnr.fklx.ycsjz == '其他方式' ? formRules.NOEmpty : formRules.ok"></bit-date>
+									</v-col>
+									<v-col  v-show="htnr.fklx.ycsjz=='其他方式'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input required uppercase auto-grow label="首付款金额" v-model="htnr.sfkje.ycsjz" suffix="元" hint="" :disabled="htnr.fklx.ycsjz !== '其他方式'"
+												   :rules="htnr.fklx.ycsjz == '其他方式' ? formRules.moneyRules : formRules.ok"></bit-input>
+									</v-col>
+									<v-col  v-show="htnr.fklx.ycsjz=='其他方式'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input required uppercase auto-grow label="贷款金额" v-model="htnr.dkje.ycsjz" suffix="元" hint="" :disabled="htnr.fklx.ycsjz !== '其他方式'"
+												   :rules="htnr.fklx.ycsjz == '其他方式' ? formRules.moneyRules : formRules.ok"></bit-input>
+									</v-col>
+									<v-col  v-show="htnr.fklx.ycsjz=='其他方式'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-select required label="贷款方式" v-model="htnr.dkfs.ycsjz" :items="dkfs"
+											:rules="htnr.fklx.ycsjz == '其他方式' ? formRules.NOEmpty : formRules.ok"></bit-select>
+									</v-col>
 									<v-col v-show="htnr.fklx.ycsjz=='其他方式'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required auto-grow label="其他付款方式" v-model="htnr.ydfkqtfs.ycsjz" :disabled="htnr.fklx.ycsjz!== '其他方式'"
-										 :rules="htnr.fklx.ycsjz == '其他方式' ? formRules.NOEmpty : formRules.ok"></bit-input>
+										<bit-input  auto-grow label="其他付款方式说明" v-model="htnr.ydfkqtfs.ycsjz" :disabled="htnr.fklx.ycsjz!== '其他方式'"
+										 ></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -164,6 +180,7 @@
 			return {
 				formRules,
 				fkfs: ['一次性付款', '分期付款', '其他方式'],
+				dkfs: ['商业贷款', '公积金贷款', '组合贷款',' '],
 				sffs: ['按法律规定各自承担','买方承担', '卖方承担', '其他方式'],
 				zyfs: ['向仲裁委员会申请仲裁解决', '向房屋所在地人民法院诉讼'],
 				sfygdj: ['是', '否'],
@@ -205,10 +222,18 @@
 						this.htnr.fqkzfsj2.ycsjz = ""
 						this.htnr.fqkzfje2.ycsjz = ""
 						this.htnr.ydfkqtfs.ycsjz = ""
+						this.htnr.sfkrq.ycsjz = ""
+						this.htnr.sfkje.ycsjz = ""
+						this.htnr.dkje.ycsjz = ""
+						this.htnr.dkfs.ycsjz = " "
 					}else if( this.htnr.fklx.ycsjz == "分期付款" ){
 						this.htnr.ycxfkrq.ycsjz = ""
 						this.htnr.ycxfkgfk.ycsjz = ""
 						this.htnr.ydfkqtfs.ycsjz = ""
+						this.htnr.sfkrq.ycsjz = ""
+						this.htnr.sfkje.ycsjz = ""
+						this.htnr.dkje.ycsjz = ""
+						this.htnr.dkfs.ycsjz = " "
 					}else if( this.htnr.fklx.ycsjz == "其他方式" ){
 						this.htnr.ycxfkrq.ycsjz = ""
 						this.htnr.ycxfkgfk.ycsjz = ""
@@ -216,6 +241,9 @@
 						this.htnr.fqkzfje1.ycsjz = ""
 						this.htnr.fqkzfsj2.ycsjz = ""
 						this.htnr.fqkzfje2.ycsjz = ""
+						if(!this.htnr.dkfs.ycsjz||this.htnr.dkfs.ycsjz===" "||this.htnr.dkfs.ycsjz===""){
+							this.htnr.dkfs.ycsjz="商业贷款"
+						}
 					}
 				}
 			},

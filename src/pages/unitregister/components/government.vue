@@ -183,6 +183,8 @@ export default {
           try {
             await this.$http
               .post(`/adiAllPost/dsj-bb-xzjgxxcx`,{
+                //adiAllPost/dsj-bb-xzjgxxcx 行政机关
+                //adiAllPost/dsj-bb-sydwxx 事业单位
                 name:this.name,
                 tyshxydm:this.card
               })

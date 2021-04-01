@@ -214,6 +214,7 @@ export default {
       machineCode: "",
       ip: "",
       http: null,
+      sysIp:window.location.hostname,
       //当前页面
       pageInfo: "index",
       //高拍仪信息
@@ -524,7 +525,6 @@ export default {
     },
     //验证app的可访问性
     testServer() {
-      console.log(328,this.ip,this.machineCode)
       if (this.ip && this.machineCode) {
         this.connectLoadingShow = true;
         this.connectNo = true;
@@ -552,24 +552,8 @@ export default {
     },
     //拼接URL
     getServerUrl(url) {
-      console.log(12521,`http://${this.ip}:8795${url}`)
       return `http://${this.ip}:8795${url}`;
-    },
-    //查看详情页面
-    seeDetail(data) {
-      if (this.ip && this.machineCode) {
-        console.log(329,window.location)
-        //this.getServerUrl(`/device2/web?url=http://192.168.0.103:8080/ii/#/process?ywbh=${data.ywbh}&ywxh=${data.ywxh}&token=${data.token}`)
-        this.http.get(this.getServerUrl(`/device2/web?url=http://www.baidu.com`))
-          .then((res) => {
-            console.log(res);
-          })
-          .catch((err) => {
-            this.$message.error(err);
-          });
-      } else {
-        this.$message.error("请输入正确的连接码！");
-      }
+      // return `http://`
     },
     //将base64字符串转换位url
     base64ToUrl(base64, type = "image/jpeg") {
@@ -644,7 +628,6 @@ export default {
       this.connectOk = false;
     },
     connectFn0() {
-      console.log(5120,this.deviceNo)
       localStorage.setItem("deviceNo", this.deviceNo);
       this.deviceNo = localStorage.getItem("deviceNo")
         ? localStorage.getItem("deviceNo")
@@ -797,6 +780,7 @@ export default {
           case "bankcardOCR":
           case "detail":
           case "heartOk":
+          case "ht":
             return JSON.parse(data);
           default:
             break;
@@ -1019,6 +1003,15 @@ export default {
       }
     */
     async cardOCR(data) {
+      // this.http.post('http://10.9.211.115:8017/pad/sendUserMes',{
+      //   sysIp:'192.168.0.103',
+      //   name:'缪代旭',
+      //   jobNum:'123',
+      //   winNum:'456',
+      //   userPic:''
+      // }).then(res=>{
+      //   console.log(res)
+      // })
       return new Promise((resolve, reject) => {
         let value = {};
         if (!this.connectOk) {
@@ -1067,47 +1060,39 @@ export default {
         }
       });
     },
-    //二维码shareCode（123）
-    async shareCode(name = "shareCode", uuid = "123456") {
-      if (!this.connectOk) {
-        this.$message.warning("请先链接设备!");
-        reject("请先链接设备!");
-      } else if (!window.cordova) {
-        this.websocket.send(
-          JSON.stringify({
-            name: name, //websocketServer执行事件依据
-            uudi: uuid, //序号
-          })
-        );
-      }
-    },
-    //查看详情
-    async detail(data) {
-      if (!this.connectOk) {
-        this.$message.warning("请先链接设备!");
-        reject("请先链接设备!");
-      } else if (this.deviceType == "pingban") {
-        //平板
-        if (!window.cordova) {
-          this.websocket.send(
-            JSON.stringify({
-              name: data.name, //websocketServer执行事件依据
-              uuid: data.uuid, //序号
-              ywbh: data.ywbh, //业务编号
-              ywxh: data.ywxh, //业务序号
-            })
-          );
-          //接收到消息的回调方法
-          this.websocket.onmessage = (event) => {
-            let res = this.wsAccept(event.data);
-            if (res.name == "heartOk") {
-              return;
-            }
-          };
+    //ipad查看pdf
+    /*
+    查看pdf所需参数 name=ht url(文件路径) uuid
+    返回结果 {name:'ht',value:{result:'操作成功',uuid:xxxx}}
+    */
+    async seeHtorSqb(data) {
+      return new Promise((resolve, reject) => {
+        if (!this.connectOk) {
+          this.$message.warning("请先链接设备!");
+          reject("请先链接设备!");
+        } else if (this.deviceType == "pingban") {
+          //平板
+          if (!window.cordova) {
+              this.websocket.send(
+                JSON.stringify({
+                  name: data.name, //websocketServer执行事件依据
+                  uuid: data.uuid, //序号
+                  url: data.url, //路径
+                })
+              );
+            //接收到消息的回调方法
+            this.websocket.onmessage = (event) => {
+              let res = this.wsAccept(event.data);
+              if (res.name == "heartOk") {
+                return;
+              }
+              resolve(res);
+            };
+          }
+        } else {
+
         }
-      } else {
-        this.seeDetail(data);
-      }
+      });
     },
   },
   created() {

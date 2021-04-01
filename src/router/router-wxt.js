@@ -228,6 +228,13 @@ export default [ {
 			auth: true
 		}
 	}, {
+		path: '/ysxk_louPanBiao',
+		name: 'ysxk_louPanBiao',
+		component: ( ) => import( '@/pages/loupanbiao/ysxk_louPanBiao' ),
+		meta: {
+			auth: true
+		}
+	},{
 		path: '/detail',
 		name: 'detail',
 		component: ( ) => import( '@/pages/detail/detail' ),
