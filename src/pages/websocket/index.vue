@@ -306,9 +306,10 @@ export default {
               //存储token信息
               localStorage.setItem("isToken", JSON.parse(msg).value);
             } else if (JSON.parse(msg).name == "ht") {
-              let url = JSON.parse(msg).url;
+              let ywbh = JSON.parse(msg).ywbh;
+              let ywxh = JSON.parse(msg).ywxh;
               let uuid = JSON.parse(msg).uuid;
-              that.seeHtorSqb(conn, url, uuid);
+              that.seeHtorSqb(conn, ywbh,ywxh, uuid);
             } else if (JSON.parse(msg).name == "heartCheck") {
               that.wsserver.send(
                 { uuid: conn.uuid },
@@ -497,9 +498,15 @@ export default {
         });
       }
     },
-    async seeHtorSqb(conn, url, uuid) {
+    async seeHtorSqb(conn, ywbh,ywxh, uuid) {
       if (window.cordova) {
-        this.$router.push(url);
+        this.$router.push({
+          path:'/goPay',
+          query:{
+            ywbh:ywbh,
+            ywxh:ywxh
+          }
+        });
         this.wsserver.send(
           { uuid: conn.uuid },
           JSON.stringify({
