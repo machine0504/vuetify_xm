@@ -182,14 +182,18 @@ export default {
         } else {
           try {
             await this.$http
-              .post(`/adiAllPost/dsj-bb-xzjgxxcx`,{
+              .post(`/adiAllPost/dsj-bb-sydwxzjg`, {
                 //adiAllPost/dsj-bb-xzjgxxcx 行政机关
                 //adiAllPost/dsj-bb-sydwxx 事业单位
-                name:this.name,
-                tyshxydm:this.card
+                //adiAllPost/dsj-bb-sydwxzjg 行政机关、事业单位统一接口
+                name: this.name,
+                tyshxydm: this.card,
               })
               .then((res) => {
-                if (JSON.stringify(res) == "{}") {
+                if (
+                  JSON.stringify(res.multiThreadResponses[0]) == "{}" &&
+                  JSON.stringify(res.multiThreadResponses[1]) == "{}"
+                ) {
                   this.$confirm("未搜索到信息.014MDX", [
                     {
                       text: "重新搜索",
@@ -207,18 +211,52 @@ export default {
                     },
                   ]);
                 } else {
-                  this.name = res.YWXX.JGMC;
-                  this.card = res.YWXX.TYSHXYDM;
-                  this.person = res.YWXX.FZR;
-                  this.txdz = res.YWXX.JGDZ;
-                  if(res.YWXX.QLBS ){
-                    this.sshy=res.YWXX.QLBS
-                  }
-                  this.listShow = true;
-                  this.$emit("alldata", this.listShow);
+                  res.multiThreadResponses.forEach((v) => {
+                    if (v.YWXX) {
+                      this.name = v.YWXX.JGMC;
+                      this.card = v.YWXX.TYSHXYDM;
+                      this.person = v.YWXX.FZR;
+                      this.txdz = v.YWXX.JGDZ;
+                      if (v.YWXX.QLBS) {
+                        this.sshy = v.YWXX.QLBS;
+                      }
+                      this.listShow = true;
+                      this.$emit("alldata", this.listShow);
+                    }
+                  });
                 }
+                // console.log(45, res);
+                // if (JSON.stringify(res) == "{}") {
+                //   this.$confirm("未搜索到信息.014MDX", [
+                //     {
+                //       text: "重新搜索",
+                //       onPress: () => {
+                //         this.name = "";
+                //         this.card = "";
+                //       },
+                //     },
+                //     {
+                //       text: "手动录入",
+                //       onPress: () => {
+                //         this.listShow = true;
+                //         this.$emit("alldata", this.listShow);
+                //       },
+                //     },
+                //   ]);
+                // } else {
+                //   this.name = res.YWXX.JGMC;
+                //   this.card = res.YWXX.TYSHXYDM;
+                //   this.person = res.YWXX.FZR;
+                //   this.txdz = res.YWXX.JGDZ;
+                //   if (res.YWXX.QLBS) {
+                //     this.sshy = res.YWXX.QLBS;
+                //   }
+                //   this.listShow = true;
+                //   this.$emit("alldata", this.listShow);
+                // }
               })
               .catch((e) => {
+                console.log(56, e);
                 this.$confirm("未搜索到信息.014MDX", [
                   {
                     text: "手动录入",
