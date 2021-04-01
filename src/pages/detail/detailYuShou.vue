@@ -501,7 +501,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="备案机构"  :disabled="!canEdit" v-model="wygl.bajgmc" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="前期物业服务合同签订日期" :disabled="!canEdit" v-model="wygl.qqwyhtqdrq" :today="false"></bit-date></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业名称" :disabled="!canEdit" v-model="wygl.qqywmc" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业资质证号"  :disabled="!canEdit" v-model="wygl.qqywzzzh" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理统一社会信用代码"  :disabled="!canEdit" v-model="wygl.qqywzzzh" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业管理区域四至界线-东至" :disabled="!canEdit" v-model="wygl.wygldz" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业管理区域四至界线-南至" :disabled="!canEdit" v-model="wygl.wyglnz" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业管理区域四至界线-西至" :disabled="!canEdit" v-model="wygl.ywglxz" auto-grow clearable></bit-input></v-col>
@@ -531,7 +531,7 @@
 									<v-row class="pa-0 ma-0">
 										
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="建设用地使用权权利抵押状况" :disabled="!canEdit" v-model="tddy" :items="$selectList.boolean" @change="dyzkChangeFn($event,tddy)" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-input label="已办理抵押登记的幢号" :disabled="!canEdit" v-model="dyzh" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-input label="已办理在建工程抵押的情况" :disabled="!canEdit" v-model="dyzh" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-input label="抵押权人" :disabled="!canEdit" v-model="dyqr" clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-date label="同意办理预售许可证的日期" :disabled="!canEdit" v-model="dyqrtyrq" :today="false"></bit-date></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear"><bit-input label="同意办理预售许可证的幢号" :disabled="!canEdit" v-model="dyqrtyzh" clearable></bit-input></v-col>
