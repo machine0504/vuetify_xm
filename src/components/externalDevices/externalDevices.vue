@@ -214,7 +214,7 @@ export default {
       machineCode: "",
       ip: "",
       http: null,
-      sysIp:window.location.hostname,
+      sysIp: window.location.hostname,
       //当前页面
       pageInfo: "index",
       //高拍仪信息
@@ -613,6 +613,28 @@ export default {
               reject(err);
             });
         });
+      });
+    },
+    //展示PDF
+    async seeHtorSqbYtj(data) {
+      return new Promise((resolve, reject) => {
+        if (this.ip && this.machineCode) {
+          this.http
+            .get(
+              this.getServerUrl(
+                `/device2/web?url=${encodeURIComponent(`${window.baseConfig.baseUrl.replace('ii-ui','ii/#')}goPay?ywbh=${data.ywbh}@ywxh=${data.ywxh}`)}`
+              )
+            )
+            .then((res) => {
+              resolve(data);
+            })
+            .catch((err) => {
+              reject(err);
+            });
+        } else {
+          this.$message.error("请输入正确的连接码！");
+          reject("请输入正确的连接码！");
+        }
       });
     },
     //一体机↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
@@ -1073,13 +1095,14 @@ export default {
         } else if (this.deviceType == "pingban") {
           //平板
           if (!window.cordova) {
-              this.websocket.send(
-                JSON.stringify({
-                  name: data.name, //websocketServer执行事件依据
-                  uuid: data.uuid, //序号
-                  url: data.url, //路径
-                })
-              );
+            this.websocket.send(
+              JSON.stringify({
+                name: data.name, //websocketServer执行事件依据
+                uuid: data.uuid, //序号
+                ywbh: data.ywbh, //业务编号
+                ywxh: data.ywxh, //业务序号
+              })
+            );
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
               let res = this.wsAccept(event.data);
@@ -1090,7 +1113,13 @@ export default {
             };
           }
         } else {
-
+          this.seeHtorSqbYtj(data)
+            .then((res) => {
+              resolve(res);
+            })
+            .catch((err) => {
+              reject(err);
+            });
         }
       });
     },
