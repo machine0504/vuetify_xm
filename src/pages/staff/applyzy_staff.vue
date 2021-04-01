@@ -547,6 +547,42 @@ export default {
 				callback();
 			}
 		},
+		//重新加载输出
+		async reloadHtFn() {
+			this.htyl = [];
+			let dqwqlb = this.ywdy.hddy.hdczqllb;
+			let ydjd = '已登将登';
+			let sfkbj = (this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动')?1:0;
+			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
+				updateExportYb(this.ywbh,'justht')
+				if (res.htyl) {
+					this.htyl = res.htyl ? res.htyl : [];
+				}
+				if(this.tabArr.length>0){
+					let nowTab=this.tab
+					await this.$loading.show();
+					let count = 1;
+					let timer = setInterval(async ()=>{
+						await this.$loading.show();
+						count++;
+						if(`${this.tabArr[count-1]}`&&`${this.tabArr[count-1]}`.indexOf("htyl")!==-1){
+							this.tab = `${this.tabArr[count-1]}`;
+							console.log(`${this.tabArr[count-1]}`)
+						}
+						if(count==this.tabArr.length+1){
+							this.tab = nowTab;
+						}
+						if(count>this.tabArr.length+2){
+							clearInterval(timer);
+							this.hiddenLoadFn(false);
+							await this.$loading.hide();
+						}
+					},0)
+				}
+			}).catch(async err => {
+				await this.$loading.hide();
+			});
+		},
 		//根据ywbh获取合同
 		async getHtFn(callback) {
 			this.htwh = [];
@@ -649,7 +685,7 @@ export default {
 												}
 											});
 											//更新输出
-											updateExportYb(this.ywbh)
+											await this.reloadHtFn()
 											await this.getRightHolderConfirmData(async ()=>{
 												await this.$loading.hide();
 												await this.$message.success('保存成功!');
@@ -701,7 +737,7 @@ export default {
 												}
 											});
 											//更新输出
-											updateExportYb(this.ywbh)
+											await this.reloadHtFn()
 											await this.getRightHolderConfirmData(async ()=>{
 												await this.$loading.hide();
 												await this.$message.success('保存成功!');
