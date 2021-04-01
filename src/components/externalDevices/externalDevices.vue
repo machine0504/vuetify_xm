@@ -214,6 +214,7 @@ export default {
       machineCode: "",
       ip: "",
       http: null,
+      sysIp:window.location.hostname,
       //当前页面
       pageInfo: "index",
       //高拍仪信息
@@ -552,6 +553,7 @@ export default {
     //拼接URL
     getServerUrl(url) {
       return `http://${this.ip}:8795${url}`;
+      // return `http://`
     },
     //将base64字符串转换位url
     base64ToUrl(base64, type = "image/jpeg") {
@@ -778,6 +780,7 @@ export default {
           case "bankcardOCR":
           case "detail":
           case "heartOk":
+          case "ht":
             return JSON.parse(data);
           default:
             break;
@@ -1000,6 +1003,15 @@ export default {
       }
     */
     async cardOCR(data) {
+      // this.http.post('http://10.9.211.115:8017/pad/sendUserMes',{
+      //   sysIp:'192.168.0.103',
+      //   name:'缪代旭',
+      //   jobNum:'123',
+      //   winNum:'456',
+      //   userPic:''
+      // }).then(res=>{
+      //   console.log(res)
+      // })
       return new Promise((resolve, reject) => {
         let value = {};
         if (!this.connectOk) {
