@@ -511,6 +511,7 @@
 										
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业选聘方式" v-model="wygl.ywxpfs" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业选聘机构" v-model="wygl.wyxpjg" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="备案机构"     v-model="wygl.bajgmc" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="前期物业服务合同签订日期" v-model="wygl.qqwyhtqdrq" :today="false"></bit-date></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业名称" v-model="wygl.qqywmc" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业资质证号" v-model="wygl.qqywzzzh" auto-grow clearable></bit-input></v-col>
@@ -561,14 +562,15 @@
 								<!-- <v-btn v-if="ysjbqkData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(ysjbqk)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="销售方式"  v-model="xsfs" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="销售方式" v-model="xsfs" :items="$selectList.xsfs" item-text="dickey" item-value="dickey"></bit-select></v-col>
+										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="销售方式"  v-model="xsfs" clearable></bit-input></v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="销售地点"  v-model="xsdd" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="自销负责人姓名"  v-model="zxgrqch" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="自销负责人联系方式"  v-model="zxyddhhm" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司名称"  v-model="dxgsqc" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司统一社会信用代码"  v-model="dxgszjhm" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司销售负责人姓名"  v-model="dxgrqch" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司销售负责人联系方式"  v-model="dxyddhhm" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="自销负责人姓名" v-model="zxgrqch" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="自销负责人联系方式" v-model="zxyddhhm" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司名称" v-model="dxgsqc" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司统一社会信用代码" v-model="dxgszjhm" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司销售负责人姓名" v-model="dxgrqch" clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="代销公司销售负责人联系方式" v-model="dxyddhhm" clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select label="选房方式" v-model="xffs"  :items="[{dickey:'摇号',dicvalue:'摇号'},{dickey:'先到先选',dicvalue:'先到先选'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
 										</v-col>
@@ -832,11 +834,11 @@
 		
 		<template v-if="this.ywbh != ''">
 			<!-- 按钮 -->
-			<div class="classbts" v-if="(zjlbLoadSt == 'success')&&!htwh" style="height: 11%;">
+			<div class="classbts" v-if="(zjlbLoadSt == 'success')&&!htwh">
 				<div class="btn-div">
 					<v-row justify="center">
 						<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-							<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap style="margin-bottom: -7px;"></bit-tip>
+							<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
 							<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
 								<v-btn class="px-3" x-large dark color="#FF9652" @click="submitFn">提交管理部门</v-btn>
 								<v-btn class="px-3" x-large dark color="#FF9652" @click="saveFn">保存</v-btn>
@@ -920,6 +922,8 @@ export default {
 			dialog: false,
 			valid_piliang: true,
 			isappear:true,
+			isappear_zx:true,
+			isappear_dx:true,
 			Step:0,
 			grlbOpts:[],
 			ifShow:false,
@@ -1068,6 +1072,26 @@ export default {
 				this.dyqrtyzh=null;
 				this.dyzhcn=null;
 				this.dychcn=null;
+			}
+		},
+		//销售方式改变
+		async xsfsChangeFn(e, param) {
+			console.log("销售方式",param);
+			if(param=="自销"){
+				this.isappear_zx = true;
+				this.isappear_dx = false;
+				this.dxgsqc=null;
+				this.dxgszjhm=null;
+				this.dxgrqch=null;
+				this.dxyddhhm=null;
+			}else if(param=="代销"){
+				this.isappear_zx = false;
+				this.isappear_dx = true;
+				this.zxgrqch=null;
+				this.zxyddhhm=null;
+			}else if(param=="联合销售"){
+				this.isappear_zx = true;
+				this.isappear_dx = true;
 			}
 		},
 		//初始化
@@ -1245,69 +1269,15 @@ export default {
 		},
 		async zsChangeInfo(tablename,index,dataParam) {
 			if(tablename == "ysydghz"){
-				this.ydghData.zh=dataParam.zh;
-				this.ydghData.yddw=dataParam.yddw;
-				this.ydghData.xmmc=dataParam.xmmc;
-				this.ydghData.qx=dataParam.qx;
-				this.ydghData.ljx=dataParam.ljx;
-				this.ydghData.ymph=dataParam.ymph;
-				this.ydghData.yddz=dataParam.yddz;
-				this.ydghData.jsgm=dataParam.jsgm;
-				this.ydghData.ydmj=dataParam.ydmj;
-				this.ydghData.fzrq=dataParam.fzrq;
 				this.$set(this.ydghData,index, dataParam)
 				console.log("回显四证信息数据1：",this.ydghData);
 			}else if(tablename == "ystdz"){
-				this.gytdData.zh=dataParam.zh;
-				this.gytdData.qdfs=dataParam.qdfs;
-				this.gytdData.syqr=dataParam.syqr;
-				this.gytdData.qdjg=dataParam.qdjg;
-				this.gytdData.zddh=dataParam.zddh;
-				this.gytdData.dkmc=dataParam.dkmc;
-				this.gytdData.qs=dataParam.qs;
-				this.gytdData.ljx=dataParam.ljx;
-				this.gytdData.ymph=dataParam.ymph;
-				this.gytdData.zl=dataParam.zl;
-				this.gytdData.pzyt=dataParam.pzyt;
-				this.gytdData.syqmj=dataParam.syqmj;
-				this.gytdData.qsrq=dataParam.qsrq;
-				this.gytdData.zzrq=dataParam.zzrq;
-				this.gytdData.qllx=dataParam.qllx;
-				this.gytdData.qlxz=dataParam.qlxz;
-				this.gytdData.fzrq=dataParam.fzrq;
 				this.$set(this.gytdData,index, dataParam)
 				console.log("回显四证信息数据2：",this.gytdData);
 			}else if(tablename == "ysjsghz"){
-				this.gcghData.zh=dataParam.zh;
-				this.gcghData.jsdw=dataParam.jsdw;
-				this.gcghData.xmmc=dataParam.xmmc;
-				this.gcghData.jsdz=dataParam.jsdz;
-				this.gcghData.jzmj=dataParam.jzmj;
-				this.gcghData.rjl=dataParam.rjl;
-				this.gcghData.lhl=dataParam.lhl;
-				this.gcghData.zzmj=dataParam.zzmj;
-				this.gcghData.symj=dataParam.symj;
-				this.gcghData.bgmj=dataParam.bgmj;
-				this.gcghData.qtmj=dataParam.qtmj;
-				this.gcghData.fzrq=dataParam.fzrq;
 				this.$set(this.gcghData,index, dataParam)
 				console.log("回显四证信息数据3：",this.gcghData);
 			}else if(tablename == "yssgz"){
-				this.sgxkData.zh=dataParam.zh;
-				this.sgxkData.qsrq=dataParam.qsrq;
-				this.sgxkData.zzrq=dataParam.zzrq;
-				this.sgxkData.jsdw=dataParam.jsdw;
-				this.sgxkData.jsdz=dataParam.jsdz;
-				this.sgxkData.jzgm=dataParam.jzgm;
-				this.sgxkData.gcmc=dataParam.gcmc;
-				this.sgxkData.sgdw=dataParam.sgdw;
-				this.sgxkData.sgjd=dataParam.sgjd;
-				this.sgxkData.sjdw=dataParam.sjdw;
-				this.sgxkData.htjg=dataParam.htjg;
-				this.sgxkData.kgrq=dataParam.kgrq;
-				this.sgxkData.jgrq=dataParam.jgrq;
-				this.sgxkData.jldw=dataParam.jldw;
-				this.sgxkData.fzrq=dataParam.fzrq;
 				this.$set(this.sgxkData,index, dataParam)
 				console.log("回显四证信息数据4：",this.sgxkData);
 			}
@@ -2604,7 +2574,7 @@ export default {
 	}
 	overflow-y: scroll;
 	margin-top: 30px;
-	margin-bottom: 50px;
+	margin-bottom: 100px;
 	background-color: #F8F6F5;
 	font-size: 14px;
 	.modules-content {

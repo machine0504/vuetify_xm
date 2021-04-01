@@ -438,7 +438,7 @@ const modulesDataFn = async (data) => {
 	returnModulesData.yd_ql.dyq = (data.yd_ql && data.yd_ql.dyq) ? data.yd_ql.dyq : [];
 	returnModulesData.yd_ql.yyq = (data.yd_ql && data.yd_ql.yyq) ? data.yd_ql.yyq : [];
 	returnModulesData.yd_ql.xzq = (data.yd_ql && data.yd_ql.xzq) ? data.yd_ql.xzq : [];
-	if (returnModulesData.jd_ql.syq.length > 0) {
+	if (returnModulesData.jd_ql.syq&&returnModulesData.jd_ql.syq.length > 0) {
 		let ydqlcjjg = returnModulesData.yd_ql.syq[0].cjjg;
 		let jdqlcjjg = returnModulesData.jd_ql.syq[0].cjjg;
 		let ydqlsfkje = returnModulesData.yd_ql.syq[0].sfkje
@@ -892,56 +892,118 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 		}
 	}
 	if (hddy.hdczqllb == '所有权') {
-		defaultQLObj = {
-			fwdm: modulesData.yd_ql.syq[0].fwdm ? modulesData.yd_ql.syq[0].fwdm : '',
-			djdydm: modulesData.yd_ql.syq[0].djdydm ? modulesData.yd_ql.syq[0].djdydm : '',
-			hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm ? modulesData.yd_ql.dyq[0].hdjdydm : '',
-			cjjg: modulesData.yd_ql.syq[0].cjjg ? modulesData.yd_ql.syq[0].cjjg : '',
-			sfkje: modulesData.yd_ql.syq[0].sfkje ? modulesData.yd_ql.syq[0].sfkje : '',
-			fkfs: modulesData.yd_ql.syq[0].fkfs ? modulesData.yd_ql.syq[0].fkfs : '',
-			qlqsrq: modulesData.yd_ql.syq[0].qlqsrq ? modulesData.yd_ql.syq[0].qlqsrq : '',
-			qljsrq: modulesData.yd_ql.syq[0].qljsrq ? modulesData.yd_ql.syq[0].qljsrq : '',
-			qllx: modulesData.yd_ql.syq[0].qllx ? modulesData.yd_ql.syq[0].qllx : '',
-			pgjg: modulesData.yd_ql.syq[0].pgjg ? modulesData.yd_ql.syq[0].pgjg : '',
-			qlxz: modulesData.yd_ql.syq[0].qlxz ? modulesData.yd_ql.syq[0].qlxz : '',
-			sfyx: '1'
+		if(modulesData.jd_ql.syq&&modulesData.jd_ql.syq.length>0){
+			defaultQLObj = {
+				fwdm: modulesData.jd_ql.syq[0].fwdm ? modulesData.jd_ql.syq[0].fwdm : '',
+				djdydm: modulesData.jd_ql.syq[0].djdydm ? modulesData.jd_ql.syq[0].djdydm : '',
+				hdjdydm: modulesData.jd_ql.dyq[0].hdjdydm ? modulesData.jd_ql.dyq[0].hdjdydm : '',
+				cjjg: modulesData.jd_ql.syq[0].cjjg ? modulesData.jd_ql.syq[0].cjjg : '',
+				sfkje: modulesData.jd_ql.syq[0].sfkje ? modulesData.jd_ql.syq[0].sfkje : '',
+				fkfs: modulesData.jd_ql.syq[0].fkfs ? modulesData.jd_ql.syq[0].fkfs : '',
+				qlqsrq: modulesData.jd_ql.syq[0].qlqsrq ? modulesData.jd_ql.syq[0].qlqsrq : '',
+				qljsrq: modulesData.jd_ql.syq[0].qljsrq ? modulesData.jd_ql.syq[0].qljsrq : '',
+				qllx: modulesData.jd_ql.syq[0].qllx ? modulesData.jd_ql.syq[0].qllx : '',
+				pgjg: modulesData.jd_ql.syq[0].pgjg ? modulesData.jd_ql.syq[0].pgjg : '',
+				qlxz: modulesData.jd_ql.syq[0].qlxz ? modulesData.jd_ql.syq[0].qlxz : '',
+				sfyx: '1'
+			}
+		}else{
+			defaultQLObj = {
+				fwdm: modulesData.yd_ql.syq[0].fwdm ? modulesData.yd_ql.syq[0].fwdm : '',
+				djdydm: modulesData.yd_ql.syq[0].djdydm ? modulesData.yd_ql.syq[0].djdydm : '',
+				hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm ? modulesData.yd_ql.dyq[0].hdjdydm : '',
+				cjjg: modulesData.yd_ql.syq[0].cjjg ? modulesData.yd_ql.syq[0].cjjg : '',
+				sfkje: modulesData.yd_ql.syq[0].sfkje ? modulesData.yd_ql.syq[0].sfkje : '',
+				fkfs: modulesData.yd_ql.syq[0].fkfs ? modulesData.yd_ql.syq[0].fkfs : '',
+				qlqsrq: modulesData.yd_ql.syq[0].qlqsrq ? modulesData.yd_ql.syq[0].qlqsrq : '',
+				qljsrq: modulesData.yd_ql.syq[0].qljsrq ? modulesData.yd_ql.syq[0].qljsrq : '',
+				qllx: modulesData.yd_ql.syq[0].qllx ? modulesData.yd_ql.syq[0].qllx : '',
+				pgjg: modulesData.yd_ql.syq[0].pgjg ? modulesData.yd_ql.syq[0].pgjg : '',
+				qlxz: modulesData.yd_ql.syq[0].qlxz ? modulesData.yd_ql.syq[0].qlxz : '',
+				sfyx: '1'
+			}
 		}
+		
 		modulesData.jd_ql.syq.push({ ...defaultQLObj, ...defaultGRObj, ...data });
 	} else if (hddy.hdczqllb == '抵押权') {
-		defaultQLObj = {
-			fwdm: modulesData.yd_ql.dyq[0].fwdm ? modulesData.yd_ql.dyq[0].fwdm : '',
-			djdydm: modulesData.yd_ql.dyq[0].djdydm ? modulesData.yd_ql.dyq[0].djdydm : '',
-			hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm ? modulesData.yd_ql.dyq[0].hdjdydm : '',
-			cjjg: modulesData.yd_ql.dyq[0].cjjg ? modulesData.yd_ql.dyq[0].cjjg : '',
-			qllx: modulesData.yd_ql.dyq[0].qllx ? modulesData.yd_ql.dyq[0].qllx : '',
-			pgjg: modulesData.yd_ql.dyq[0].pgjg ? modulesData.yd_ql.dyq[0].pgjg : '',
-			qlxz: modulesData.yd_ql.dyq[0].qlxz ? modulesData.yd_ql.dyq[0].qlxz : '',
-			sfyx: '1'
+		if(modulesData.jd_ql.dyq&&modulesData.jd_ql.dyq.length>0){
+			defaultQLObj = {
+				fwdm: modulesData.jd_ql.dyq[0].fwdm ? modulesData.jd_ql.dyq[0].fwdm : '',
+				djdydm: modulesData.jd_ql.dyq[0].djdydm ? modulesData.jd_ql.dyq[0].djdydm : '',
+				hdjdydm: modulesData.jd_ql.dyq[0].hdjdydm ? modulesData.jd_ql.dyq[0].hdjdydm : '',
+				cjjg: '',
+				dklb:'',
+				qllx: modulesData.jd_ql.dyq[0].qllx ? modulesData.jd_ql.dyq[0].qllx : '',
+				pgjg: modulesData.jd_ql.dyq[0].pgjg ? modulesData.jd_ql.dyq[0].pgjg : '',
+				qlxz: modulesData.jd_ql.dyq[0].qlxz ? modulesData.jd_ql.dyq[0].qlxz : '',
+				qlqsrq: modulesData.jd_ql.dyq[0].qlqsrq ? modulesData.jd_ql.dyq[0].qlqsrq : '',
+				qljsrq: modulesData.jd_ql.dyq[0].qljsrq ? modulesData.jd_ql.dyq[0].qljsrq : '',
+				sfyx: '1'
+			}
+		}else{
+			defaultQLObj = {
+				fwdm: modulesData.yd_ql.dyq[0].fwdm ? modulesData.yd_ql.dyq[0].fwdm : '',
+				djdydm: modulesData.yd_ql.dyq[0].djdydm ? modulesData.yd_ql.dyq[0].djdydm : '',
+				hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm ? modulesData.yd_ql.dyq[0].hdjdydm : '',
+				cjjg:'',
+				dklb:'商业贷款',
+				qllx: modulesData.yd_ql.dyq[0].qllx ? modulesData.yd_ql.dyq[0].qllx : '',
+				pgjg: modulesData.yd_ql.dyq[0].cjjg ? modulesData.yd_ql.dyq[0].cjjg : '',
+				qlxz: modulesData.yd_ql.dyq[0].qlxz ? modulesData.yd_ql.dyq[0].qlxz : '',
+				sfyx: '1'
+			}
 		}
+		
 		modulesData.jd_ql.dyq.push({ ...defaultQLObj, ...defaultGRObj, ...data });
 	} else if (hddy.hdczqllb == '用益权') {
-		defaultQLObj = {
-			fwdm: modulesData.yd_ql.yyq[0].fwdm ? modulesData.yd_ql.yyq[0].fwdm : '',
-			djdydm: modulesData.yd_ql.yyq[0].djdydm ? modulesData.yd_ql.yyq[0].djdydm : '',
-			hdjdydm: modulesData.yd_ql.yyq[0].hdjdydm ? modulesData.yd_ql.yyq[0].hdjdydm : '',
-			cjjg: modulesData.yd_ql.yyq[0].cjjg ? modulesData.yd_ql.yyq[0].cjjg : '',
-			qllx: modulesData.yd_ql.yyq[0].qllx ? modulesData.yd_ql.yyq[0].qllx : '',
-			pgjg: modulesData.yd_ql.yyq[0].pgjg ? modulesData.yd_ql.yyq[0].pgjg : '',
-			qlxz: modulesData.yd_ql.yyq[0].qlxz ? modulesData.yd_ql.yyq[0].qlxz : '',
-			sfyx: '1'
+		if(modulesData.jd_ql.yyq&&modulesData.jd_ql.yyq.length>0){
+			defaultQLObj = {
+				fwdm: modulesData.jd_ql.yyq[0].fwdm ? modulesData.jd_ql.yyq[0].fwdm : '',
+				djdydm: modulesData.jd_ql.yyq[0].djdydm ? modulesData.jd_ql.yyq[0].djdydm : '',
+				hdjdydm: modulesData.jd_ql.yyq[0].hdjdydm ? modulesData.jd_ql.yyq[0].hdjdydm : '',
+				cjjg: modulesData.jd_ql.yyq[0].cjjg ? modulesData.jd_ql.yyq[0].cjjg : '',
+				qllx: modulesData.jd_ql.yyq[0].qllx ? modulesData.jd_ql.yyq[0].qllx : '',
+				qlxz: modulesData.jd_ql.yyq[0].qlxz ? modulesData.jd_ql.yyq[0].qlxz : '',
+				sfyx: '1'
+			}
+		}else{
+			defaultQLObj = {
+				fwdm: modulesData.yd_ql.yyq[0].fwdm ? modulesData.yd_ql.yyq[0].fwdm : '',
+				djdydm: modulesData.yd_ql.yyq[0].djdydm ? modulesData.yd_ql.yyq[0].djdydm : '',
+				hdjdydm: modulesData.yd_ql.yyq[0].hdjdydm ? modulesData.yd_ql.yyq[0].hdjdydm : '',
+				cjjg: modulesData.yd_ql.yyq[0].cjjg ? modulesData.yd_ql.yyq[0].cjjg : '',
+				qllx: modulesData.yd_ql.yyq[0].qllx ? modulesData.yd_ql.yyq[0].qllx : '',
+				qlxz: modulesData.yd_ql.yyq[0].qlxz ? modulesData.yd_ql.yyq[0].qlxz : '',
+				sfyx: '1'
+			}
 		}
+		
 		modulesData.jd_ql.yyq.push({ ...defaultQLObj, ...defaultGRObj, ...data });
 	} else if (hddy.hdczqllb == '限制权') {
-		defaultQLObj = {
-			fwdm: modulesData.yd_ql.xzq[0].fwdm ? modulesData.yd_ql.xzq[0].fwdm : '',
-			djdydm: modulesData.yd_ql.xzq[0].djdydm ? modulesData.yd_ql.xzq[0].djdydm : '',
-			hdjdydm: modulesData.yd_ql.xzq[0].hdjdydm ? modulesData.yd_ql.xzq[0].hdjdydm : '',
-			cjjg: modulesData.yd_ql.xzq[0].cjjg ? modulesData.yd_ql.xzq[0].cjjg : '',
-			qllx: modulesData.yd_ql.xzq[0].qllx ? modulesData.yd_ql.xzq[0].qllx : '',
-			pgjg: modulesData.yd_ql.xzq[0].pgjg ? modulesData.yd_ql.xzq[0].pgjg : '',
-			qlxz: modulesData.yd_ql.xzq[0].qlxz ? modulesData.yd_ql.xzq[0].qlxz : '',
-			sfyx: '1'
+		if(modulesData.jd_ql.xzq&&modulesData.jd_ql.xzq.length>0){
+			defaultQLObj = {
+				fwdm: modulesData.jd_ql.xzq[0].fwdm ? modulesData.jd_ql.xzq[0].fwdm : '',
+				djdydm: modulesData.jd_ql.xzq[0].djdydm ? modulesData.jd_ql.xzq[0].djdydm : '',
+				hdjdydm: modulesData.jd_ql.xzq[0].hdjdydm ? modulesData.jd_ql.xzq[0].hdjdydm : '',
+				cjjg: modulesData.jd_ql.xzq[0].cjjg ? modulesData.jd_ql.xzq[0].cjjg : '',
+				qllx: modulesData.jd_ql.xzq[0].qllx ? modulesData.jd_ql.xzq[0].qllx : '',
+				pgjg: modulesData.jd_ql.xzq[0].pgjg ? modulesData.jd_ql.xzq[0].pgjg : '',
+				qlxz: modulesData.jd_ql.xzq[0].qlxz ? modulesData.jd_ql.xzq[0].qlxz : '',
+				sfyx: '1'
+			}
+		}else{
+			defaultQLObj = {
+				fwdm: modulesData.yd_ql.xzq[0].fwdm ? modulesData.yd_ql.xzq[0].fwdm : '',
+				djdydm: modulesData.yd_ql.xzq[0].djdydm ? modulesData.yd_ql.xzq[0].djdydm : '',
+				hdjdydm: modulesData.yd_ql.xzq[0].hdjdydm ? modulesData.yd_ql.xzq[0].hdjdydm : '',
+				cjjg: modulesData.yd_ql.xzq[0].cjjg ? modulesData.yd_ql.xzq[0].cjjg : '',
+				qllx: modulesData.yd_ql.xzq[0].qllx ? modulesData.yd_ql.xzq[0].qllx : '',
+				pgjg: modulesData.yd_ql.xzq[0].pgjg ? modulesData.yd_ql.xzq[0].pgjg : '',
+				qlxz: modulesData.yd_ql.xzq[0].qlxz ? modulesData.yd_ql.xzq[0].qlxz : '',
+				sfyx: '1'
+			}
 		}
+		
 		modulesData.jd_ql.xzq.push({ ...defaultQLObj, ...defaultGRObj, ...data });
 	}
 	return modulesData;
@@ -1332,7 +1394,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData) => {
 							}]
 							if (res1.cameraImage) {
 								arr.unshift({
-									zjmc: '人像采集',
+									zjmc: '现场照',
 									imgdata: res1.cameraImage
 								})
 							}

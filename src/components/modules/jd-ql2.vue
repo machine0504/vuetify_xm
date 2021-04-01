@@ -2,7 +2,7 @@
 	<!-- 将登权利 -->
 	<div class="modules-div">
 		<v-form ref="form_jd_ql2" lazy-validation>
-			<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是')||ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
+			<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是')">
 				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?'抵押权':title">
 					<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addQlFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
@@ -143,7 +143,7 @@
 				<template v-if="data.jd_ql.dyq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.dyq" :key="'index_jd_ql_dyq' + index">
 						<v-card outlined>
-							<div class="del-btn-div" v-if="canEdit()&&ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
+							<div class="del-btn-div"  v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 							</div>
 							<v-card-text class="pa-1 pb-3 pt-1">
@@ -152,6 +152,7 @@
 										<bit-select
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 											:required="canEdit(ql)"
+											noDefault
 											auto-grow
 											label="贷款类别"
 											v-model="ql.dklb"
@@ -766,7 +767,11 @@ export default {
 					}
 				}else{
 					if(ql){
-						return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(ql));
+						if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.confirm.jd_xgrsfty != '同意' && this.confirm.jd_qlrsfty != '同意'){
+							return this.isLoginQlFn(ql);
+						}else{
+							return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(ql));
+						}	
 					}else{
 						return this.$bit.canEditJDFn(this.data,this.confirm);
 					}	
