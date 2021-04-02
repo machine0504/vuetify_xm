@@ -4467,7 +4467,7 @@ const modulesConfig_jy = [{
 			}
 		],
 		"needShare": "是"
-	},,{
+	},{
 		"xtmc": "交易",
 		"llywmc": "商品现房抵押：网签资管备案|收款注销",
 		"sjywmc": "现房抵押注销",
@@ -4503,7 +4503,7 @@ const modulesConfig_jy = [{
 			}
 		],
 		"needShare": "是"
-	},,{
+	},{
 		"xtmc": "交易",
 		"llywmc": "存量房抵押：网签资管备案|收款注销",
 		"sjywmc": "存量房抵押注销",
