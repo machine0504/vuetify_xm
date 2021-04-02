@@ -1131,6 +1131,12 @@ let translateBaseData = (data) => {
         if(htcolResult.fqkzfje2!=""){
             htcolResult.fqkzfje2dx=digitUppercase(htcolResult.fqkzfje2)
         }
+        if(htcolResult.sfkje!=""){
+            htcolResult.sfkjedx=digitUppercase(htcolResult.sfkje)
+        }
+        if(htcolResult.dkje!=""){
+            htcolResult.dkjedx=digitUppercase(htcolResult.dkje)
+        }
     }
     //console.info('htcolResult',htcolResult)
 

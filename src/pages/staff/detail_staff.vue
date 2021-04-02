@@ -194,12 +194,12 @@
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 					<template>
-						<v-tab :href="`#tab_gh_0`" :title="'水电气'">
-							<span>水电气</span>
+						<v-tab :href="`#tab_gh_0`" :title="'水 电 气 有线电视'">
+							<span>水 电 气 有线电视</span>
 							<span class="bit-hidden">{{initTabFn(`tab_gh_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_gh_0`">
-							<gh :ref="`tab_gh_0`" title="水电气" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
+							<gh :ref="`tab_gh_0`" title="水 电 气 有线电视" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
 						</v-tab-item>
 					</template>
 				</template>
@@ -453,6 +453,42 @@ export default {
 				callback();
 			}
 		},
+        //重新加载输出
+        async reloadHtFn() {
+			this.htyl = [];
+			let dqwqlb = this.ywdy.hddy.hdczqllb;
+			let ydjd = '已登将登';
+			let sfkbj = (this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动')?1:0;
+			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
+				updateExportYb(this.ywbh,'justht')
+				if (res.htyl) {
+					this.htyl = res.htyl ? res.htyl : [];
+				}
+				if(this.tabArr.length>0){
+					let nowTab=this.tab
+					await this.$loading.show();
+					let count = 1;
+					let timer = setInterval(async ()=>{
+						await this.$loading.show();
+						count++;
+						if(`${this.tabArr[count-1]}`&&`${this.tabArr[count-1]}`.indexOf("htyl")!==-1){
+							this.tab = `${this.tabArr[count-1]}`;
+							console.log(`${this.tabArr[count-1]}`)
+						}
+						if(count==this.tabArr.length+1){
+							this.tab = nowTab;
+						}
+						if(count>this.tabArr.length+2){
+							clearInterval(timer);
+							this.hiddenLoadFn(false);
+							await this.$loading.hide();
+						}
+					},0)
+				}
+			}).catch(async err => {
+				await this.$loading.hide();
+			});
+        },
 		//根据ywbh获取合同
 		async getHtFn(callback) {
 			this.htwh = [];
@@ -554,7 +590,7 @@ export default {
 												}
 											});
 											//更新输出
-											updateExportYb(this.ywbh)
+											await this.reloadHtFn()
 											await this.getRightHolderConfirmData(async ()=>{
 												await this.$loading.hide();
 												await this.$message.success('保存成功!');
@@ -592,7 +628,7 @@ export default {
 									str: `保存`,
 									color: '#FF9652',
 									fn: async () => {	
-										await this.$loading.show();
+										console.log(this.modulesData)
 										await this.saveDataFn();
 										//处理将登人与将登权
 										this.modulesData = this.dealJDRQFn();
@@ -606,7 +642,7 @@ export default {
 												}
 											});
 											//更新输出
-											updateExportYb(this.ywbh)
+										    await this.reloadHtFn()
 											await this.getRightHolderConfirmData(async ()=>{
 												await this.$loading.hide();
 												await this.$message.success('保存成功!');

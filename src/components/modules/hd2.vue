@@ -217,6 +217,8 @@ export default {
 			fkfsData:[],
 			nameExit,
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
+			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
+			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
 		};
 	},
 	async created() {
@@ -254,7 +256,7 @@ export default {
 						return true;
 					}
 				}else if(this.isStaff=='是'){
-					if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+					if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.confirm.isFQR=='是'){
 						return true;
 					}else{
 						return false;

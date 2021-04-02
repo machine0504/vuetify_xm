@@ -807,6 +807,12 @@ export default {
 													str: `提交管理部门审核`,
 													color: '#FF9652',
 													fn: async () => {
+														/*电子云签测试*/
+														// this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{
+														// 	ywbh:this.ywbh
+														// }).then(res=>{
+														// 	console.log('3-1',res)
+														// })
 														if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 															//pc下签字
 															if(this.$bit.deviceType=='PC'){
@@ -1009,41 +1015,40 @@ export default {
 					}else if(this.confirmData.isJD=='是'){
 						if(this.confirmData.yd_qlrsfty=='同意'){
 							if(this.confirmData.jd_qlrsfty=='同意'){
-								console.log('14')
-								this.btnType = {
-									tip: `请确认以上信息,如实无误!`,
-									btns:[
-										{
-											str: `提交管理部门审核`,
-											color: '#FF9652',
-											fn: async () => {
-												if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-													//pc下签字
-													if(this.$bit.deviceType=='PC'){
-															this.qianZiScan=true
-															this.signType=1
-													}
-													else{
-														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
-															await this.$loading.show();
-															await updateContractContentTb(this.ywbh);//更新輸出
-															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-																await this.$loading.hide();
-																await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																			await this.$bit.router.replace('/list_lsjl');
+								if(this.confirmData.isJDXgr=='是'){
+									console.log('14')
+									this.btnType = {
+										tip: `请确认以上信息,如实无误!`,
+										btns:[
+											{
+												str: `提交管理部门审核`,
+												color: '#FF9652',
+												fn: async () => {
+													if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
+														if(this.$bit.deviceType=='PC'){
+																this.qianZiScan=true
+																this.signType=1
+														}
+														else{
+															await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																await this.$loading.show();
+																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																	await this.$loading.hide();
+																	await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																				await this.$bit.router.replace('/list_lsjl');
+																			}
 																		}
-																	}
-																]);
-															})
-														})
-													}	
+																	]);
+																})
+															})	
+														}
+													}
 												}
 											}
-										}
-									]
-								}
+										]
+									}
+								}								
 							}else{
-								//目前就一个抵押权人
 								console.log('15')
 								this.btnType = {
 									tip: `请确认以上信息,如实无误!`,
@@ -1061,51 +1066,53 @@ export default {
 													await this.$confirm('保存失败!',[{text:'知道了'}])
 												})
 											}
-										},
-										{
-											str: `分享二维码给${this.configName.ydStr}`,
-											color: '#FF9652',
-											fn: async () => {
-												if(this.formValidateFn()){
-													//pc下签字
-													if(this.$bit.deviceType=='PC'){
-														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+										}	
+									]
+								}
+								if(this.confirmData.isJDXgr=='是'){
+									this.btnType.btns.push({
+										str: `分享二维码给${this.configName.ydStr}`,
+										color: '#FF9652',
+										fn: async () => {
+											if(this.formValidateFn()){
+												if(this.$bit.deviceType=='PC'){
+													await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															this.qianZiScan=true
 															this.signType=0
 															this.grType={sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}
-														})
-													}
-													else{
-														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
-															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
-																	this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
-																})
+													})
+												}
+												else{
+													await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+															await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
+																this.$bit.shareCodeFn(shareConfig3, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
 															})
 														})
-													}
-												}	
-											}
+													})	
+												}
+											}	
 										}
-									]
-								}	
+									})
+								}
 							}
 						}else{
-							//目前就一个抵押权人
 							if(this.confirmData.jd_qlrsfty=='同意'){
-								console.log('16')
-								this.btnType = {
-									tip: `请确认以上信息,如实无误!`,
-									btns:[
-										{
-											str: `分享二维码给${this.configName.ydStr}`,
-											color: '#FF9652',
-											fn: async () => {
-												this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+								if(this.confirmData.isJDXgr=='是'){
+									console.log('16')
+									this.btnType = {
+										tip: `请确认以上信息,如实无误!`,
+										btns:[
+											{
+												str: `分享二维码给${this.configName.ydStr}`,
+												color: '#FF9652',
+												fn: async () => {
+													this.$bit.shareCodeFn(shareConfig3, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+												}
 											}
-										}
-									]
-								}	
+										]
+									}	
+								}
 							}else{
 								console.log('17')
 								this.btnType = {
@@ -1124,34 +1131,35 @@ export default {
 													await this.$confirm('保存失败!',[{text:'知道了'}])
 												})
 											}
-										},
-										{
-											str: `分享二维码给${this.configName.ydStr}`,
-											color: '#FF9652',
-											fn: async () => {
-												if(this.formValidateFn()){
-													//pc下签字
-													if(this.$bit.deviceType=='PC'){
-														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+										}
+									]
+								}
+								if(this.confirmData.isJDXgr=='是'){
+									this.btnType.btns.push({
+										str: `分享二维码给${this.configName.ydStr}`,
+										color: '#FF9652',
+										fn: async () => {
+											if(this.formValidateFn()){
+												if(this.$bit.deviceType=='PC'){
+													await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															this.qianZiScan=true
 															this.signType=0
 															this.grType={sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}
-														})
-													}
-													else{
-														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
-															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
-																	this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
-																})
+													})
+												}
+												else{
+													await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+															await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
+																this.$bit.shareCodeFn(shareConfig3, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
 															})
 														})
-													}
+													})	
 												}
-											}
+											}	
 										}
-									]
-								}	
+									})
+								}
 							}
 						}
 					}else if(this.confirmData.isFQR=='是'&&this.$bit.isKFQYFn()=='是'){
