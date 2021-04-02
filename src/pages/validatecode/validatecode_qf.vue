@@ -649,7 +649,48 @@ export default {
 							}
 							if(fillGR=='jd'){
 								if(fillQL=='dyq'){
-									if(this.confirmData.isJDXgr=='是'){
+									if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+										this.btnType = {
+											tip: '请确认以上信息,如实无误!',
+											btns: [
+												{
+													str: '不同意',
+													color: 'error',
+													fn: async () => {
+														await this.disagreeDialogShow('jd');
+													}
+												},
+												{
+													str: '同意',
+													color: 'primary',
+													fn: async () => {
+														if(this.formValidateFn()){
+															//pc下签字
+															if(this.$bit.deviceType=='PC'){
+																this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	this.qianZiScan=true
+																	this.signType=0
+																	this.grType={sfyd,qllb,grlb}
+																})
+															}
+															else{
+																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																		await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																			await this.$loading.hide();
+																			await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
+																				await this.$bit.router.replace('/list_lsjl');
+																			}}])
+																		})
+																	})
+																})
+															}
+														}		
+													}
+												}
+											]
+										};
+									}else if(this.confirmData.isJDXgr=='是'){
 										this.btnType = {
 											tip: '请确认以上信息,如实无误!',
 											btns: [
@@ -859,7 +900,7 @@ export default {
 				let fillQL = this.autofill.split('_')[1];
 				if(fillGR == 'jd'){
 					//注销业务不能添加人
-					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 						console.log('注销不添加将登')
 					}else{
 						if(this.$bit.isJDFn(returnData,this.ywdy.hddy)=='否'){

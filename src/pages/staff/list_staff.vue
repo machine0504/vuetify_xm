@@ -404,14 +404,15 @@ export default {
 				name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
 				uuid:this.$bit.uuid()
 		  	}
-		//  let params = {
-		// 	name:'signbitKycFn',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
-		// 	uuid:this.$bit.uuid(),
-		// 	gr:{
-		// 		grqch:"缪代旭",
-		// 		zjhm:"510311199505042334"
-		// 	}
-		  	//  }
+			//   let params={
+			// 	  name:'ht',//支付明细
+			// 	  uuid:this.$bit.uuid,
+			// 	  ywbh:'2021032400078',
+			// 	  ywxh:'17719'
+			//   }
+			//   await this.externalDevices.seeHtorSqb(params).then(res=>{
+			// 	  console.log(res)
+			//   })
 			await this.externalDevices.cardOCR(params).then(async res=>{
 				// console.log(res)
 				this.searchData.grqch = res.value.grqch;

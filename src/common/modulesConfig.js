@@ -1,4 +1,77 @@
-const modulesConfig = [{
+const modulesConfig = [
+	{
+		"ywxh": "20105",
+		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记注销",
+		"sjywmc": "期房买卖抵买卖注销",
+		"sort": [{
+				"module": "hd",
+				"showName": "业务",
+				"qllb": "所有权"
+			},
+			{
+				"module": "jd_gr",
+				"showName": "买方",
+				"qllb": "所有权"
+			},
+			{
+				"module": "jd_ql",
+				"showName": "买方物权",
+				"qllb": "所有权"
+			},
+			{
+				"module": "yd_gr",
+				"showName": "卖方",
+				"qllb": "所有权"
+			},
+			{
+				"module": "yd_f",
+				"showName": "不动产",
+				"qllb": "所有权"
+			},
+			{
+				"module": "yd_ql",
+				"showName": "卖方物权",
+				"qllb": "所有权"
+			}
+		],
+		"needShare": "否"
+	},{
+		"ywxh": "2005",
+		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记注销",
+		"sjywmc": "期房买卖抵抵押注销",
+		"sort": [{
+				"module": "hd",
+				"showName": "业务",
+				"qllb": "抵押权"
+			},
+			{
+				"module": "jd_gr",
+				"showName": "抵押权人",
+				"qllb": "抵押权"
+			},
+			{
+				"module": "jd_ql",
+				"showName": "抵押权",
+				"qllb": "抵押权"
+			},
+			{
+				"module": "yd_gr",
+				"showName": "抵押人",
+				"qllb": "抵押权"
+			},
+			{
+				"module": "yd_f",
+				"showName": "不动产",
+				"qllb": "抵押权"
+			},
+			{
+				"module": "yd_ql",
+				"showName": "抵押权",
+				"qllb": "抵押权"
+			}
+		],
+		"needShare": "否"
+	},{
 	"ywxh": "15796",
 	"llywmc": "商品期房转移：网签资管备案|收款|预告登记注销",
 	"sjywmc": "期房买卖注销",
