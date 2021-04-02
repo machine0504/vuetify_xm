@@ -896,7 +896,7 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 			defaultQLObj = {
 				fwdm: modulesData.jd_ql.syq[0].fwdm ? modulesData.jd_ql.syq[0].fwdm : '',
 				djdydm: modulesData.jd_ql.syq[0].djdydm ? modulesData.jd_ql.syq[0].djdydm : '',
-				hdjdydm: modulesData.jd_ql.dyq[0].hdjdydm ? modulesData.jd_ql.dyq[0].hdjdydm : '',
+				hdjdydm: modulesData.jd_ql.syq[0].hdjdydm ? modulesData.jd_ql.syq[0].hdjdydm : '',
 				cjjg: modulesData.jd_ql.syq[0].cjjg ? modulesData.jd_ql.syq[0].cjjg : '',
 				sfkje: modulesData.jd_ql.syq[0].sfkje ? modulesData.jd_ql.syq[0].sfkje : '',
 				fkfs: modulesData.jd_ql.syq[0].fkfs ? modulesData.jd_ql.syq[0].fkfs : '',
@@ -911,7 +911,7 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 			defaultQLObj = {
 				fwdm: modulesData.yd_ql.syq[0].fwdm ? modulesData.yd_ql.syq[0].fwdm : '',
 				djdydm: modulesData.yd_ql.syq[0].djdydm ? modulesData.yd_ql.syq[0].djdydm : '',
-				hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm ? modulesData.yd_ql.dyq[0].hdjdydm : '',
+				hdjdydm: modulesData.yd_ql.syq[0].hdjdydm ? modulesData.yd_ql.syq[0].hdjdydm : '',
 				cjjg: modulesData.yd_ql.syq[0].cjjg ? modulesData.yd_ql.syq[0].cjjg : '',
 				sfkje: modulesData.yd_ql.syq[0].sfkje ? modulesData.yd_ql.syq[0].sfkje : '',
 				fkfs: modulesData.yd_ql.syq[0].fkfs ? modulesData.yd_ql.syq[0].fkfs : '',
@@ -1502,7 +1502,7 @@ const saveFn = async (modulesData, hddy, ywxh, ywbh) => {
 			}
 			//联动过户
 			modulesData.ldgh.forEach(val => {
-				if (+val.sfyx == 0) {
+				if (+val.sfyx != 1||val.account==''||val.account==null||val.account==undefined) {
 					modulesData.ldgh.splice(modulesData.ldgh.findIndex(val => val.sfyx && +val.sfyx == 0), 1);
 				}
 			})
