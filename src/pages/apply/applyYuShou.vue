@@ -1556,9 +1556,14 @@ export default {
 					// console.log(zlist)
 					let hlist = [];
 					zlist[i].xqyh = zlist[i].xq
+					for(let k = 0; this.zxhItems.length > k; k++){
+						zlist[i].zxh=parseInt(this.zxhItems[k].zxh);
+					}
+					
 					for(let j = 0; zlist[i].hlist.length > j; j++){
 						for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
 							for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
+								zlist[i].hlist[j].c[k].h[l].zxh=zlist[i].zxh
 								hlist.push(zlist[i].hlist[j].c[k].h[l])
 							}
 						}
@@ -1566,7 +1571,9 @@ export default {
 					
 					zlist[i].hlist = hlist
 				}
+				
 				data.jd_f.zhlist = zlist;
+				console.log("zlist---------",zlist)
 				data.zjr = [];
 				console.log("data---------")
 				console.log("yszjData",this.yszjData);
@@ -1855,9 +1862,13 @@ export default {
 					// console.log(zlist)
 					let hlist = [];
 					zlist[i].xqyh = zlist[i].xq
+					for(let k = 0; this.zxhItems.length > k; k++){
+						zlist[i].zxh=parseInt(this.zxhItems[k].zxh);
+					}
 					for(let j = 0; zlist[i].hlist.length > j; j++){
 						for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
 							for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
+								zlist[i].hlist[j].c[k].h[l].zxh=zlist[i].zxh
 								hlist.push(zlist[i].hlist[j].c[k].h[l])
 							}
 						}
