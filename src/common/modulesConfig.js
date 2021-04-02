@@ -4358,6 +4358,42 @@ const modulesConfig_jy = [{
 			}
 		],
 		"needShare": "否"
+	},{
+		"xtmc": "交易",
+		"llywmc": "商品期房抵押：网签资管备案|收款注销",
+		"sjywmc": "期房按揭",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+			{
+				"module": "jd_gr",
+				"showName": "抵押权人",
+				"qllb": "抵押权"
+			},
+			{
+				"module": "jd_ql",
+				"showName": "抵押权",
+				"qllb": "抵押权"
+			},
+			{
+				"module": "yd_gr",
+				"showName": "抵押人",
+				"qllb": "抵押权"
+			},
+			{
+				"module": "yd_f",
+				"showName": "不动产",
+				"qllb": "抵押权"
+			},
+			{
+				"module": "yd_ql",
+				"showName": "抵押权",
+				"qllb": "抵押权"
+			}
+		],
+		"needShare": "是"
 	},
 ]
 
