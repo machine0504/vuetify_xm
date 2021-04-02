@@ -511,9 +511,9 @@ export default {
 			dyqrOpts:[],
 			yyqrOpts:[],
 			xzqrOpts:[],
-			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
-			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy),
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
+			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
+			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
 		};
 	},
 	created() {},
