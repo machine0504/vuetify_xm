@@ -271,6 +271,9 @@ export default {
         zl: "",
       },
       versionType: window.baseConfig.versionType,
+			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
+			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
+			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
     };
   },
   created() {
@@ -302,9 +305,6 @@ export default {
     },
     validate() {
       return this.$refs.form_gh2.validate();
-    },
-    canEdit() {
-      return this.$bit.canEditYDFn(this.data, this.confirm, this.ywdy);
     },
     seeWaterAgreement() {
       this.$bit.router.push("/pdf-view", {
@@ -479,7 +479,36 @@ export default {
           ]);
         });
     },
-  },
+		canEdit() {
+			if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
+				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+					return true;
+				}else{
+					return false;
+				}
+			}else  if (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
+				return false;
+			}else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签') {
+				return false;
+			} else {
+				if (this.isMiddleman == '是') {
+					if (this.confirm.jd_hasty == '是' || this.confirm.yd_hasty == '是') {
+						return false;
+					} else {
+						return true;
+					}
+				} else if (this.isStaff == '是') {
+					if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
+						return true;
+					} else {
+						return false;
+					}
+				} else {
+					return this.$bit.canEditYDFn(this.data, this.confirm);
+				}
+			}
+		}
+  }
 };
 </script>
 <style lang="scss" scoped>
