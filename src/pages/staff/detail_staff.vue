@@ -194,12 +194,12 @@
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 					<template>
-						<v-tab :href="`#tab_gh_0`" :title="'水电气'">
-							<span>水电气</span>
+						<v-tab :href="`#tab_gh_0`" :title="'水 电 气 有线电视'">
+							<span>水 电 气 有线电视</span>
 							<span class="bit-hidden">{{initTabFn(`tab_gh_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_gh_0`">
-							<gh :ref="`tab_gh_0`" title="水电气" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
+							<gh :ref="`tab_gh_0`" title="水 电 气 有线电视" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
 						</v-tab-item>
 					</template>
 				</template>
@@ -628,7 +628,7 @@ export default {
 									str: `保存`,
 									color: '#FF9652',
 									fn: async () => {	
-										await this.$loading.show();
+										console.log(this.modulesData)
 										await this.saveDataFn();
 										//处理将登人与将登权
 										this.modulesData = this.dealJDRQFn();

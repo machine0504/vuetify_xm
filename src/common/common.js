@@ -1502,7 +1502,7 @@ const saveFn = async (modulesData, hddy, ywxh, ywbh) => {
 			}
 			//联动过户
 			modulesData.ldgh.forEach(val => {
-				if (+val.sfyx == 0) {
+				if (+val.sfyx != 1||val.account==''||val.account==null||val.account==undefined) {
 					modulesData.ldgh.splice(modulesData.ldgh.findIndex(val => val.sfyx && +val.sfyx == 0), 1);
 				}
 			})
