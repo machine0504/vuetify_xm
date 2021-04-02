@@ -26,7 +26,7 @@
 								
 					      <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 					        <div style="display: flex; align-items: center">
-					          <v-checkbox class="mr-1" v-model="ldgh.sfyx" value="1" :disabled="ldgh.account==''" :checked="ldgh.account!=''&&ldgh.sfyx=='1'" ></v-checkbox>
+					          <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" v-model="ldgh.sfyx" value="1" :disabled="ldgh.account==''" :checked="ldgh.account!=''&&ldgh.sfyx=='1'" ></v-checkbox>
 					          <span style="font-size: 16px">
 					            <!-- 我已确认以上自来水用户号及信息无误,同意<span style="color: #1976d2;cursor: pointer;">《自来水用户过户协议》</span>及线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span> -->
 											我已确认以上自来水用户号及信息无误,同意线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span>
@@ -55,7 +55,7 @@
 					    	
 					      <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 					        <div style="display: flex; align-items: center">
-					          <v-checkbox class="mr-1" v-model="ldgh.sfyx" value="1" :disabled="ldgh.account==''" :checked="ldgh.account!=''&&ldgh.sfyx=='1'" ></v-checkbox>
+					          <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" v-model="ldgh.sfyx" value="1" :disabled="ldgh.account==''" :checked="ldgh.account!=''&&ldgh.sfyx=='1'" ></v-checkbox>
 					          <span style="font-size: 16px">
 					            <!-- 我已确认以上供电用户号及信息无误,同意<span style="color: #1976d2;cursor: pointer;">《供电用户过户协议》</span>及线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span> -->
 											我已确认以上自来水用户号及信息无误,同意线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span>
@@ -84,7 +84,7 @@
 					    	
 					      <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 					        <div style="display: flex; align-items: center">
-					          <v-checkbox class="mr-1" v-model="ldgh.sfyx" value="1" :disabled="ldgh.account==''" :checked="ldgh.account!=''&&ldgh.sfyx=='1'" ></v-checkbox>
+					          <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" v-model="ldgh.sfyx" value="1" :disabled="ldgh.account==''" :checked="ldgh.account!=''&&ldgh.sfyx=='1'" ></v-checkbox>
 					          <span style="font-size: 16px">
 					            <!-- 我已确认以上燃气用户号及信息无误,同意<span style="color: #1976d2;cursor: pointer;">《燃气用户过户协议》</span>及线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span> -->
 											我已确认以上自来水用户号及信息无误,同意线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span>
@@ -113,7 +113,7 @@
 					    	
 					      <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 					        <div style="display: flex; align-items: center">
-					          <v-checkbox class="mr-1" v-model="ldgh.sfyx" value="1" :disabled="ldgh.account==''" :checked="ldgh.account!=''&&ldgh.sfyx=='1'" ></v-checkbox>
+					          <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" v-model="ldgh.sfyx" value="1" :disabled="ldgh.account==''" :checked="ldgh.account!=''&&ldgh.sfyx=='1'" ></v-checkbox>
 					          <span style="font-size: 16px">
 					            <!-- 我已确认以上有线电视用户号及信息无误,同意<span style="color: #1976d2;cursor: pointer;">《有线电视用户过户协议》</span>及线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span> -->
 											我已确认以上自来水用户号及信息无误,同意线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span>
