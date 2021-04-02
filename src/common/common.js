@@ -1022,7 +1022,7 @@ const addDLRFn = (modulesData, hddy, type) => {
 				}
 			});
 			if (!isYdDlr) {
-				modulesData.yd_gr.unshift({
+				modulesData.yd_gr.push({
 					qllb: hddy.hdczqllb,
 					grlb: retrunGRLBFn(hddy).yd + '受托代理',
 					grqch: grInfo.grqch,
@@ -1051,7 +1051,7 @@ const addDLRFn = (modulesData, hddy, type) => {
 				}
 			});
 			if (!isJdDlr) {
-				modulesData.jd_gr.unshift({
+				modulesData.jd_gr.push({
 					qllb: hddy.hdczqllb,
 					grlb: retrunGRLBFn(hddy).jd + '受托代理',
 					grqch: grInfo.grqch,
@@ -1624,7 +1624,7 @@ const submitFn = async (modulesData, ywxh, ywbh, hddy) => {
 	await document.activeElement.blur();
 	return new Promise((resolve, reject) => {
 		xgzcFn(ywbh, hddy, async () => {
-			if (modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权') {
+			if (modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权'&&hddy.sjywmc.indexOf('注销')==-1) {
 				modulesData.jd_ql.syq.forEach(val => {
 					val.htsxrq = returnTodayFn().dateStr;
 				})
@@ -1718,8 +1718,6 @@ const confirmDataFn = (confirmData, modulesData, hddy) => {
 		jdXgr = {};
 		ydXgr = {};
 	}
-	returnConfirmData.jd_qlrsfty = confirmData.jd_qlrsfty;
-	returnConfirmData.yd_qlrsfty = confirmData.yd_qlrsfty;
 	returnConfirmData.isJD = isJDFn(modulesData, hddy);
 	returnConfirmData.isYD = isYDFn(modulesData, hddy);
 
@@ -1738,7 +1736,16 @@ const confirmDataFn = (confirmData, modulesData, hddy) => {
 			returnConfirmData.isJDXgr = '是';
 		}
 	}
+	returnConfirmData.jd_qlrsfty = '同意';
+	returnConfirmData.yd_qlrsfty = '同意';
+	
 	confirmData.items.forEach(val => {
+		if (val.qllb == hddy.hdczqllb && val.sfyd == '将登' && val.qlrsfty!='同意') {
+			returnConfirmData.jd_qlrsfty = val.qlrsfty ? val.qlrsfty : '';
+		}
+		if (val.qllb == hddy.hdczqllb && val.sfyd == '已登' && val.qlrsfty!='同意') {
+			returnConfirmData.yd_qlrsfty = val.qlrsfty ? val.qlrsfty : '';
+		}
 		if (val.qllb == hddy.hdczqllb && val.sfyd == '将登' && val.grqch == grInfo.grqch && val.zjhm == grInfo.zjhm) {
 			returnConfirmData.jd_brsfty = val.qlrsfty ? val.qlrsfty : '';
 		}

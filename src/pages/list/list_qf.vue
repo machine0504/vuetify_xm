@@ -9,16 +9,18 @@
 				</template>
 			</div>
 		</template>
-		<!-- 查询 暂无查询-->
+		<!-- 查询-->
 		<template>
 			<div class="search-div" ref="searchDiv">
-				<!-- <div class="r">
-					<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+				<div class="r">
+					<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+					<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+					<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
 					</v-btn>
-				</div> -->
+				</div>
 			</div>
 		</template>
 		<!-- 多选 暂无多选-->
@@ -29,7 +31,7 @@
 		</template>
 		<!-- 查询结果 -->
 		<template>
-			<div ref="resultDiv" class="result-div mt-1 mt-md-4 mt-lg-6" v-pullLoading:[listLoad]="pullLoadingFn">
+			<div ref="resultDiv" class="result-div mt-1 mt-md-3 mt-lg-3" v-pullLoading:[listLoad]="pullLoadingFn">
 				<v-data-table
 					class="bit-table"
 					:headers="headers"
@@ -47,8 +49,15 @@
 					<template v-slot:header.data-table-select></template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
+						<!-- 注销业务 房 -->
+						<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+							<v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)">
+								申请
+								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+							</v-btn>
+						</template>
 						<!-- 业务办理 幢 -->
-						<template>
+						<template v-else>
 							<v-btn class="ml-1 l0" color="primary" @click="goLpbFn(item)">
 								楼盘表
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -172,11 +181,19 @@ export default {
 				await this.$loading.show();
 				this.pageData.currPageNo++;
 				this.listLoad = true;
-				await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
-					this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
-					await this.$loading.hide();
-					this.listLoad = false;
-				})
+				if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+					await this.$http.post('/zxyw/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+						this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+						await this.$loading.hide();
+						this.listLoad = false;
+					})
+				}else{
+					await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+						this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+						await this.$loading.hide();
+						this.listLoad = false;
+					})
+				}	
 			}
 		},
 		//初始化
@@ -189,12 +206,38 @@ export default {
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
 					//搜索条件赋值登录人
-					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
-					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
-					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+						if(this.ywdy.hddy.hdczqllb=='抵押权'){
+							this.searchData.grqch = '';
+							this.searchData.zjhm = '';
+							this.searchData.dqdwlb = '';
+						}else{
+							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+								this.searchData.grqch = this.grInfo.grqch;
+								this.searchData.zjhm = this.grInfo.zjhm;
+								this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+							}else if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
+								this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+								this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+								this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+							}
+						}
+					}else{
+						this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+						this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+						this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+					}
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
-						await this.getListDataFn(true);
+						if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+							if(this.ywdy.hddy.hdczqllb=='抵押权'){
+								this.btnTypeFn();
+							}else{
+								await this.getListDataFn1(true);
+							}
+						}else{
+							await this.getListDataFn(true);
+						}
 					})
 				});
 			}else{
@@ -205,7 +248,18 @@ export default {
 		//初始化header
 		headerFn(){
 			this.selected = [];
-			if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
+			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				this.headers = [
+					{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
+					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
+					{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
+					{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
+					{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
+					{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
+					{ text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' },
+					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '10%', value: 'btns' }
+				];
+			}else if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
 				this.headers = [
 					{ text: '小区/院号', align: 'center', sortable: false, class: 'bit-table-header', value: 'xq' },
 					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
@@ -217,7 +271,6 @@ export default {
 					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
 					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', value: 'btns' }
 				];
-
 			}
 		},
 		//根据ywxh获取业务定义
@@ -232,7 +285,7 @@ export default {
 				}
 			});
 		},
-		//获取数据
+		//期房获取数据
 		async getListDataFn(btnFn){
 			await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 				this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
@@ -246,10 +299,43 @@ export default {
 				}	
 			})	
 		},
-		//搜索
+		//注销获取数据
+		async getListDataFn1(btnFn){
+			let url;
+			if(this.ywdy.hddy.hdczqllb=='抵押权'){
+				url = '/zxyw/business/dyzx/list';
+			}else{
+				url = '/zxyw/business/house/list';
+			}
+			await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+				console.log(this.listData.length,this.pageData.pageSize)
+				this.listLoad = true;
+				if(btnFn){
+					this.btnTypeFn();
+				}else{
+					this.isLoad = false;
+					await this.$loading.hide();
+				}	
+			})	
+		},
+		//搜索 现在只有注销的有搜索
 		async searchFn(){
 			await document.activeElement.blur();
-			//暂时无搜索
+			if(!this.searchData.grqch){
+				await this.$message.warning('请输入全称');
+				return false;
+			}
+			if(!this.searchData.zjhm){
+				await this.$message.warning('请输入证件号码');
+				return false;
+			}
+			if(!this.searchData.hdjdydm||this.searchData.hdjdydm.length!=28){
+				await this.$message.warning('请输入28位不动产单元号');
+				return false;
+			}
+			await this.$loading.show();
+			await this.getListDataFn1();
 		},
 		//跳转楼盘表
 		goLpbFn(item){
