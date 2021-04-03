@@ -3,7 +3,7 @@
 	<div class="modules-div">
 		<v-form ref="form_jd_ql2" lazy-validation>
 			<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是')">
-				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?'抵押权':title">
+				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?'':title">
 					<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addQlFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template>
@@ -141,6 +141,15 @@
 					<div class="modules-content"></div>
 				</template>
 				<template v-if="data.jd_ql.dyq.length > 0">
+					<!-- 贷款方式 -->
+					<!-- <div class="dkfs-div px-1 pt-3 pb-1" style="display: flex;justify-content: flex-end;align-items: center;">
+						<span style="margin-right: 4px;">贷款方式:</span>
+						<v-radio-group class="bit-label-radio-group" v-model="dkfs" row>
+							<v-radio class="bit-radio" label="商业" value="商业"></v-radio>
+							<v-radio class="bit-radio" label="公积金" value="公积金"></v-radio>
+							<v-radio class="bit-radio" label="组合" value="组合"></v-radio>
+						</v-radio-group>
+					</div> -->
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.dyq" :key="'index_jd_ql_dyq' + index">
 						<v-card outlined>
 							<div class="del-btn-div"  v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
@@ -152,7 +161,6 @@
 										<bit-select
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 											:required="canEdit(ql)"
-											noDefault
 											auto-grow
 											label="贷款类别"
 											v-model="ql.dklb"
@@ -160,6 +168,15 @@
 											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-select>
 									</v-col>
+									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
+										<bit-select
+											disabled
+											auto-grow
+											label="贷款类别"
+											v-model="ql.dklb"
+											:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
+										></bit-select>
+									</v-col> -->
 									<!-- 权利必须关联到人 不显示2020-11-29 -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" style="display: none;">
 										<bit-select 
@@ -513,7 +530,8 @@ export default {
 			xzqrOpts:[],
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
-			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
+			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy),
+			dkfs:'商业'
 		};
 	},
 	created() {},
@@ -740,6 +758,12 @@ export default {
 				}
 			}
 		},
+		//贷款类别change
+		dklbChangeFn(e){
+			console.log(e)
+			this.dkfs = e;
+			
+		},
 		//没有将登修改人的
 		canEdit(ql){
 			if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
@@ -768,7 +792,7 @@ export default {
 				}else{
 					if(ql){
 						if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.confirm.jd_xgrsfty != '同意' && this.confirm.jd_qlrsfty != '同意'){
-							return this.isLoginQlFn(ql);
+							return this.$bit.canEditJDFn(this.data,this.confirm);
 						}else{
 							return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(ql));
 						}	
