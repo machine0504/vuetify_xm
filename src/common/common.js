@@ -867,6 +867,7 @@ const addJDGRFn = (modulesData, hddy, grData) => {
 
 //添加权利 将登 
 const addJDQLFn = (modulesData, hddy, grData, data) => {
+	console.log(999,grData)
 	if (data == void 0) { data = {} }
 	let defaultQLObj;
 	let defaultGRObj;
@@ -881,7 +882,7 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 			defaultGRObj = {
 				grqch: grData.dwinfo.dwqch,
 				zjlb: grData.dwinfo.zjlb ? grData.dwinfo.zjlb : '',
-				zjhm: grData.dwinfo.zjhm,
+				zjhm: grData.dwinfo.zjhm?grData.dwinfo.zjhm:'',
 			}
 		}
 	} else {
@@ -932,7 +933,6 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 				djdydm: modulesData.jd_ql.dyq[0].djdydm ? modulesData.jd_ql.dyq[0].djdydm : '',
 				hdjdydm: modulesData.jd_ql.dyq[0].hdjdydm ? modulesData.jd_ql.dyq[0].hdjdydm : '',
 				cjjg: '',
-				dklb:'',
 				qllx: modulesData.jd_ql.dyq[0].qllx ? modulesData.jd_ql.dyq[0].qllx : '',
 				pgjg: modulesData.jd_ql.dyq[0].pgjg ? modulesData.jd_ql.dyq[0].pgjg : '',
 				qlxz: modulesData.jd_ql.dyq[0].qlxz ? modulesData.jd_ql.dyq[0].qlxz : '',
@@ -946,7 +946,6 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 				djdydm: modulesData.yd_ql.dyq[0].djdydm ? modulesData.yd_ql.dyq[0].djdydm : '',
 				hdjdydm: modulesData.yd_ql.dyq[0].hdjdydm ? modulesData.yd_ql.dyq[0].hdjdydm : '',
 				cjjg:'',
-				dklb:'商业贷款',
 				qllx: modulesData.yd_ql.dyq[0].qllx ? modulesData.yd_ql.dyq[0].qllx : '',
 				pgjg: modulesData.yd_ql.dyq[0].cjjg ? modulesData.yd_ql.dyq[0].cjjg : '',
 				qlxz: modulesData.yd_ql.dyq[0].qlxz ? modulesData.yd_ql.dyq[0].qlxz : '',
@@ -1501,11 +1500,13 @@ const saveFn = async (modulesData, hddy, ywxh, ywbh) => {
 				//modulesData.zjjg={};
 			}
 			//联动过户
-			modulesData.ldgh.forEach(val => {
-				if (+val.sfyx != 1||val.account==''||val.account==null||val.account==undefined) {
-					modulesData.ldgh.splice(modulesData.ldgh.findIndex(val => val.sfyx && +val.sfyx == 0), 1);
+			modulesData.ldgh.forEach((val,index) => {
+				if(+val.sfyx != 1||val.accountNo==''||val.accountNo==null||val.accountNo==undefined){
+					val.accountNo = '';
+					val.sfyx = '0';
 				}
-			})
+			});
+			console.log(789789,modulesData)
 			//限售
 			if (!ywbh || ywbh == '' || ywbh == undefined || ywbh == null) {
 				xszcFn(modulesData, hddy, async () => {

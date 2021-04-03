@@ -183,22 +183,7 @@
 					</template>
 				</template>
 			</template>
-			
-			<!-- 水电气 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
-					<template>
-						<v-tab :href="`#tab_gh_0`">
-							<span>水电气</span>
-							<span class="bit-hidden">{{initTabFn(`tab_gh_0`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_gh_0`">
-							<gh notitle :ref="`tab_gh_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
-						</v-tab-item>
-					</template>
-				</template>
-			</template>
-			
+						
 			<!-- 上传资料 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-if="zjlbData.length>0">
