@@ -1741,7 +1741,9 @@ const confirmDataFn = (confirmData, modulesData, hddy) => {
 	returnConfirmData.yd_qlrsfty = '同意';
 	
 	confirmData.items.forEach(val => {
-		if (val.qllb == hddy.hdczqllb && val.sfyd == '将登' && val.qlrsfty!='同意') {
+		if(returnConfirmData.jdQlrLen==0){
+			returnConfirmData.jd_qlrsfty = val.qlrsfty ? val.qlrsfty : '';
+		}else if(val.qllb == hddy.hdczqllb && val.sfyd == '将登' && val.qlrsfty!='同意') {
 			returnConfirmData.jd_qlrsfty = val.qlrsfty ? val.qlrsfty : '';
 		}
 		if (val.qllb == hddy.hdczqllb && val.sfyd == '已登' && val.qlrsfty!='同意') {
