@@ -3,10 +3,16 @@
 	<div>
 		<div class="modules-div"  v-show="!scanShow">
 			<v-form ref="form_jd_gr2" lazy-validation>
-				<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是')">
+				<div class="bit-title">
 					<bit-title :title="title">
-						<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
-							<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+						<template slot="btn">
+							<!-- 代理人模式 所有权-->
+							<template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='所有权'">
+								<v-switch class="bit-list-switch" v-model="dlrModel" label="代理人模式" @change="dlrModelChangeFn"></v-switch>
+							</template>
+							<template v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||dlrModel)">
+								<v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+							</template>
 						</template>
 					</bit-title>
 				</div>
@@ -14,7 +20,7 @@
 					<div class="modules-content"></div>
 				</template>
 				<template v-if="data.jd_gr.length > 0">
-					<!-- 抵押权时 -->
+					<!-- 抵押权 -->
 					<template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='抵押权'&&ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1&&canEdit()">
 						<!-- 贷款方式 -->
 						<div class="dkfs-div px-1 pt-3 pb-1" style="display: flex;justify-content: flex-end;align-items: center;">
@@ -29,14 +35,14 @@
 					<template v-for="(gr, index) in data.jd_gr">
 						<div class="modules-content" v-if="gr.qllb == ywdy.hddy.hdczqllb" :key="'index_jd_gr' + index">
 							<v-card outlined>
-								<div class="tool-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
+								<div class="tool-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||dlrModel)">
 									<template v-if="externalDevices&&isStaff=='是'"> 
 										<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
 									</template>
 									<template v-if="isStaff=='是'">
 										<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
 									</template>
-									<template>
+									<template v-if="!dlrModel||(dlrModel&&gr.grlb.indexOf('代理')==-1)">
 										<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 									</template>	
 								</div>
@@ -47,13 +53,13 @@
 										<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select
-													v-if="isStaff=='是'||isAgent=='是'"
+													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
 													:disabled="!canEdit(gr)" 
 													required 
 													auto-grow 
 													label="角色" 
 													v-model="gr.grlb" 
-													:items="allOpts" 
+													:items="dlrModel?grlbOpts:allOpts" 
 													itemValue="dicKey" 
 													itemText="dicValue"
 													:rules="formRules.NOEmpty"
@@ -72,7 +78,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input 
-													v-if="isStaff=='是'||isAgent=='是'"
+													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
 													:disabled="!canEdit(gr)" 
 													required
 													auto-grow 
@@ -90,7 +96,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select
-													v-if="isStaff=='是'||isAgent=='是'"
+													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
 													:disabled="!canEdit(gr)" 
 													noDefault
 													required 
@@ -112,7 +118,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input
-													v-if="isStaff=='是'||isAgent=='是'"
+													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
 													:disabled="!canEdit(gr)" 
 													required
 													auto-grow 
@@ -130,7 +136,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showHJ()">
 												<bit-input
-													v-if="isStaff=='是'||isAgent=='是'"
+													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
 													:disabled="!canEdit(gr)" 
 													required
 													auto-grow 
@@ -149,7 +155,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input
-													v-if="isStaff=='是'||isAgent=='是'"
+													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
 													:disabled="!canEdit(gr)" 
 													required
 													auto-grow 
@@ -167,7 +173,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
 												<bit-input
-													v-if="isStaff=='是'||isAgent=='是'"
+													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
 													:disabled="!canEdit(gr)" 
 													required 
 													auto-grow 
@@ -185,7 +191,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input
-													v-if="isStaff=='是'||isAgent=='是'"
+													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
 													:disabled="!canEdit(gr)" 
 													required 
 													auto-grow 
@@ -242,7 +248,7 @@
 												></bit-radio>
 											</v-col>
 											<!-- 家庭成员 -->
-											<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是')">
+											<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||dlrModel)">
 												<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembersStaff>
 											</template>
 											<template v-else-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isBRFn(gr)&& $bit.isGRFn(gr.zjlb)">
@@ -266,7 +272,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input 
-													:disabled="!canEdit()&&+gr.sfyx!=1"
+													:disabled="(!canEdit()&&+gr.sfyx!=1)||dlrModel"
 													required 
 													auto-grow 
 													label="代理人全称" 
@@ -275,7 +281,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select
-													:disabled="!canEdit() && +gr.sfyx != 1"
+													:disabled="(!canEdit()&&+gr.sfyx!=1)||dlrModel"
 													noDefault
 													required 
 													auto-grow 
@@ -288,7 +294,7 @@
 												></bit-select>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+												<bit-input :disabled="(!canEdit()&&+gr.sfyx!=1)||dlrModel" required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input 
@@ -433,6 +439,7 @@ export default {
 				wxno:'',
 				dz:'',
 			},
+			dlrModel:false,
 			//新增
 			scanShow: false,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -571,7 +578,7 @@ export default {
 			}
 			let len = this.data.jd_gr.length;
 			for(let i =0;i<len;i++){
-				this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0')>0?1:0);
+				this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
 			}
 			await this.$loading.hide();
 			await this.$message.warning('已重置抵押权人及抵押权信息,请注意核对信息!');
@@ -593,6 +600,20 @@ export default {
 				})
 			}
 		},
+		//代理人模式 change
+		dlrModelChangeFn(e){
+			this.data.hd.dlrModel = this.dlrModel;
+			if(e){
+				//添加登录人为将登代理人 modulesData, hddy, type
+				this.data.jd_gr = [];
+				this.addGrFn({});
+				this.data = this.$bit.addDLRFn(this.data,this.ywdy.hddy,'jd');
+			}else{
+				//添加登录人为将登modulesData, hddy, grData, data
+				this.data.jd_gr = [];
+				this.data = this.$bit.addJDGRFn(this.data,this.ywdy.hddy);
+			}
+		},
 		//获取getGrlbDic
 		async getGrlbDicFn(data) {
 			await this.$loading.show();
@@ -607,22 +628,41 @@ export default {
 		},
 		//将登
 		addGrFn(gr){
-			this.data.jd_gr.push({
-				qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
-				grlb: gr.grlb?gr.grlb:this.allOpts[0].dicKey,
-				grqch: gr.grqch?gr.grqch:'',
-				zjlb: gr.zjlb?gr.zjlb:'居民身份证',
-				zjhm: gr.zjhm?gr.zjhm:'',
-				lxdh: gr.lxdh?gr.lxdh:'',
-				hj: gr.hj?gr.hj:'',
-				wxno: gr.wxno?gr.wxno:'',
-				dz: gr.dz?gr.dz:'',
-				mz: gr.mz?gr.mz:'',
-				gj: gr.gj?gr.gj:'',
-				sshy: gr.sshy?gr.sshy:'',
-				fzjg: gr.fzjg?gr.fzjg:'',
-				sfyx: '1'
-			})
+			if(this.dlrModel){
+				this.data.jd_gr.unshift({
+					qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
+					grlb: gr.grlb?gr.grlb:this.allOpts[0].dicKey,
+					grqch: gr.grqch?gr.grqch:'',
+					zjlb: gr.zjlb?gr.zjlb:'居民身份证',
+					zjhm: gr.zjhm?gr.zjhm:'',
+					lxdh: gr.lxdh?gr.lxdh:'',
+					hj: gr.hj?gr.hj:'',
+					wxno: gr.wxno?gr.wxno:'',
+					dz: gr.dz?gr.dz:'',
+					mz: gr.mz?gr.mz:'',
+					gj: gr.gj?gr.gj:'',
+					sshy: gr.sshy?gr.sshy:'',
+					fzjg: gr.fzjg?gr.fzjg:'',
+					sfyx: '1'
+				})
+			}else{
+				this.data.jd_gr.push({
+					qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
+					grlb: gr.grlb?gr.grlb:this.allOpts[0].dicKey,
+					grqch: gr.grqch?gr.grqch:'',
+					zjlb: gr.zjlb?gr.zjlb:'居民身份证',
+					zjhm: gr.zjhm?gr.zjhm:'',
+					lxdh: gr.lxdh?gr.lxdh:'',
+					hj: gr.hj?gr.hj:'',
+					wxno: gr.wxno?gr.wxno:'',
+					dz: gr.dz?gr.dz:'',
+					mz: gr.mz?gr.mz:'',
+					gj: gr.gj?gr.gj:'',
+					sshy: gr.sshy?gr.sshy:'',
+					fzjg: gr.fzjg?gr.fzjg:'',
+					sfyx: '1'
+				})
+			}	
 		},
 		//将登 删除
 		async delGrFn(gr){
@@ -630,7 +670,7 @@ export default {
 			console.log(gr)
 			if(this.$bit.returnQLRLenFn(this.data,this.ywdy.hddy).jdLen>1||gr.grlb.indexOf('代理')!=-1){
 				gr.sfyx = '0';
-				this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+				this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
 				await this.$loading.hide();
 			}else{
 				await this.$loading.hide();
@@ -762,6 +802,12 @@ export default {
 					}
 				}else if(this.isStaff=='是'){
 					if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+						return true;
+					}else{
+						return false;
+					}
+				}else if(this.dlrModel){
+					if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 						return true;
 					}else{
 						return false;
