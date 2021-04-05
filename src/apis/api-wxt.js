@@ -91,6 +91,9 @@ const checkxszc = async (data) => http.post('/xgxs/checkxszc',{huanjing:window.b
 //公租房政策
 const checkgzfzc = async (data) => http.post('/adiAllPost/bzxzf-check-gzf',{huanjing:window.baseConfig.versionType,...data},{bitload:false});
 
+//获取公积金单位信息
+const getZfgjjDwxx = async (data) => http.get('/organization/getZfgjjDwxx',{params:data,bitload:false});
+
 export default {
 	getGrInfo,
 	getLpbZh1,
@@ -121,5 +124,6 @@ export default {
 	getAllFamilyMenbers,
 	checkxgzc,
 	checkxszc,
-	checkgzfzc
+	checkgzfzc,
+	getZfgjjDwxx
 }

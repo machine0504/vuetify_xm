@@ -3,7 +3,7 @@
 	<div class="modules-div">
 		<v-form ref="form_jd_ql2" lazy-validation>
 			<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是')">
-				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?'':title">
+				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?'抵押权':title">
 					<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addQlFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template>
@@ -141,15 +141,6 @@
 					<div class="modules-content"></div>
 				</template>
 				<template v-if="data.jd_ql.dyq.length > 0">
-					<!-- 贷款方式 -->
-					<!-- <div class="dkfs-div px-1 pt-3 pb-1" style="display: flex;justify-content: flex-end;align-items: center;">
-						<span style="margin-right: 4px;">贷款方式:</span>
-						<v-radio-group class="bit-label-radio-group" v-model="dkfs" row>
-							<v-radio class="bit-radio" label="商业" value="商业"></v-radio>
-							<v-radio class="bit-radio" label="公积金" value="公积金"></v-radio>
-							<v-radio class="bit-radio" label="组合" value="组合"></v-radio>
-						</v-radio-group>
-					</div> -->
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.dyq" :key="'index_jd_ql_dyq' + index">
 						<v-card outlined>
 							<div class="del-btn-div"  v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
@@ -157,28 +148,32 @@
 							</div>
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
-										<bit-select
-											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)"
-											auto-grow
-											label="贷款类别"
-											v-model="ql.dklb"
-											:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
-											:rules="canEdit(ql)?formRules.NOEmpty:[]"
-										></bit-select>
-									</v-col>
-									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
-										<bit-select
-											disabled
-											auto-grow
-											label="贷款类别"
-											v-model="ql.dklb"
-											:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
-										></bit-select>
-									</v-col> -->
+									<template v-if="isStaff=='是'">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
+											<bit-select
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)"
+												auto-grow
+												label="贷款类别"
+												v-model="ql.dklb"
+												:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
+												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+											></bit-select>
+										</v-col>
+									</template>
+									<template v-else>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
+											<bit-select
+												disabled
+												auto-grow
+												label="贷款类别"
+												v-model="ql.dklb"
+												:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
+											></bit-select>
+										</v-col>
+									</template>
 									<!-- 权利必须关联到人 不显示2020-11-29 -->
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" style="display: none;">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" :style="{'display':isStaff=='是'?'initial':'none'}">
 										<bit-select 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 											:required="canEdit(ql)" 
@@ -530,16 +525,20 @@ export default {
 			xzqrOpts:[],
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
-			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy),
-			dkfs:'商业'
+			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
 		};
 	},
 	created() {},
 	watch: {
+		data:{
+			deep: true,
+			handler(nVal, oVal){
+				this.data = nVal;
+			}
+		},
 		'data.jd_gr':{
 			deep: true,
 			handler(nVal, oVal){
-				console.log(111)
 				if(this.ywdy.hddy.hdczqllb=='所有权'){
 					this.data.jd_ql.syq.forEach(val=>{
 						val.cjjg = this.data.yd_ql.syq[0].cjjg;
@@ -563,21 +562,31 @@ export default {
 				}
 				if(this.ywdy.hddy.hdczqllb=='抵押权'){
 					this.dyqrOptsFn();
-					this.data.jd_ql.dyq.forEach(ql=>{
-						let yx = false;
-						this.data.jd_gr.forEach(gr=>{
-							if(gr.qllb=='抵押权'&&gr.grlb=='抵押权人'&&gr.zjhm==ql.zjhm){
-								yx = true;
-							}
-						});
-						if(!yx){
-							ql.sfyx = '0';
-							if(this.data.jd_ql.dyq.length==1){
-								this.addQlFn()
-							}
-							this.data.jd_ql.dyq.splice(this.data.jd_ql.dyq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+					this.data.jd_ql.dyq = [];
+					let todayStr = this.$bit.returnTodayFn().dateStr;
+					this.dyqrOpts.forEach(val=>{
+						if(val.grqch.indexOf('公积金管理中心')!=-1){
+							this.$bit.addJDQLFn(this.data,this.ywdy.hddy,val,{dklb:'公积金贷款',qlqsrq:todayStr,qljsrq:todayStr});
+						}else{
+							this.$bit.addJDQLFn(this.data,this.ywdy.hddy,val,{dklb:'商业贷款',qlqsrq:todayStr,qljsrq:todayStr});
 						}
-					});
+						
+					})
+					// this.data.jd_ql.dyq.forEach(ql=>{
+					// 	let yx = false;
+					// 	this.data.jd_gr.forEach(gr=>{
+					// 		if(gr.qllb=='抵押权'&&gr.grlb=='抵押权人'&&gr.zjhm==ql.zjhm||(gr.grqch.indexOf('公积金')!=-1&&ql.grqch.indexOf('公积金')!=-1)){
+					// 			yx = true;
+					// 		}
+					// 	});
+					// 	if(!yx){
+					// 		ql.sfyx = '0';
+					// 		if(this.data.jd_ql.dyq.length==1){
+					// 			this.addQlFn()
+					// 		}
+					// 		this.data.jd_ql.dyq.splice(this.data.jd_ql.dyq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+					// 	}
+					// });
 				}
 				if(this.ywdy.hddy.hdczqllb=='用益权'){
 					this.data.jd_ql.yyq.forEach(val=>{
@@ -675,7 +684,6 @@ export default {
 						return item;
 					}
 				});
-				console.log(222,this.xzqrOpts)
 			}
 		},
 		//权利人更改
@@ -757,12 +765,6 @@ export default {
 					await this.$message.warning('至少有一条权利!');
 				}
 			}
-		},
-		//贷款类别change
-		dklbChangeFn(e){
-			console.log(e)
-			this.dkfs = e;
-			
 		},
 		//没有将登修改人的
 		canEdit(ql){
