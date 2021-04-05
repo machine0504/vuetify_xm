@@ -888,6 +888,7 @@ export default {
 											str: `保存`,
 											color: '#FF9652',
 											fn: async () => {
+												//console.log(this.modulesData)
 												await this.$loading.show();
 												await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
 													await this.$loading.hide();
