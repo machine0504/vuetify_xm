@@ -867,7 +867,7 @@ const addJDGRFn = (modulesData, hddy, grData) => {
 
 //添加权利 将登 
 const addJDQLFn = (modulesData, hddy, grData, data) => {
-	console.log(999,grData)
+	console.log('添加权利 将登',grData)
 	if (data == void 0) { data = {} }
 	let defaultQLObj;
 	let defaultGRObj;
@@ -877,12 +877,18 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 				grqch: grData.grqch,
 				zjlb: grData.zjlb ? grData.zjlb : '',
 				zjhm: grData.zjhm,
+				lxdh: grData.lxdh?grData.lxdh:'',
+				wxno:grData.wxno?grData.wxno:'',
+				dz: grData.dz?grData.dz:'',
 			}
 		} else {
 			defaultGRObj = {
 				grqch: grData.dwinfo.dwqch,
 				zjlb: grData.dwinfo.zjlb ? grData.dwinfo.zjlb : '',
 				zjhm: grData.dwinfo.zjhm?grData.dwinfo.zjhm:'',
+				lxdh: grData.dwinfo.lxdh?grData.dwinfo.lxdh:'',
+				wxno: grData.dwinfo.wxno?grData.dwinfo.wxno:'',
+				dz: grData.dwinfo.dz?grData.dwinfo.dz:'',
 			}
 		}
 	} else {
@@ -890,6 +896,9 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 			grqch: grData.grqch ? grData.grqch : '',
 			zjlb: grData.zjlb ? grData.zjlb : '',
 			zjhm: grData.zjhm ? grData.zjhm : '',
+			lxdh: grData.lxdh ? grData.lxdh : '',
+			wxno: grData.wxno ? grData.wxno : '',
+			dz: grData.dz ? grData.dz : '',
 		}
 	}
 	if (hddy.hdczqllb == '所有权') {
