@@ -8,9 +8,9 @@
 						<template slot="btn">
 							<!-- 代理人模式 所有权-->
 							<template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='所有权'&&canEdit()">
-								<v-switch class="bit-list-switch" v-model="dlrModel" label="代理人模式" @change="dlrModelChangeFn"></v-switch>
+								<v-switch class="bit-list-switch" v-model="zjrModel" label="代理人模式" @change="zjrModelChangeFn"></v-switch>
 							</template>
-							<template v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||dlrModel)">
+							<template v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
 								<v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 							</template>
 						</template>
@@ -35,14 +35,14 @@
 					<template v-for="(gr, index) in data.jd_gr">
 						<div class="modules-content" v-if="gr.qllb == ywdy.hddy.hdczqllb" :key="'index_jd_gr' + index">
 							<v-card outlined>
-								<div class="tool-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||dlrModel)">
+								<div class="tool-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
 									<template v-if="externalDevices&&isStaff=='是'"> 
 										<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
 									</template>
 									<template v-if="isStaff=='是'">
 										<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
 									</template>
-									<template v-if="!dlrModel||(dlrModel&&gr.grlb.indexOf('代理')==-1)">
+									<template v-if="!zjrModel||(zjrModel&&gr.grlb.indexOf('代理')==-1)">
 										<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 									</template>	
 								</div>
@@ -53,13 +53,13 @@
 										<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select
-													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
 													required 
 													auto-grow 
 													label="角色" 
 													v-model="gr.grlb" 
-													:items="dlrModel?grlbOpts:allOpts" 
+													:items="zjrModel?grlbOpts:allOpts" 
 													itemValue="dicKey" 
 													itemText="dicValue"
 													:rules="formRules.NOEmpty"
@@ -78,7 +78,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input 
-													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
 													required
 													auto-grow 
@@ -96,7 +96,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select
-													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
 													noDefault
 													required 
@@ -118,7 +118,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input
-													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
 													required
 													auto-grow 
@@ -136,7 +136,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showHJ()">
 												<bit-input
-													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
 													required
 													auto-grow 
@@ -155,7 +155,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input
-													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
 													required
 													auto-grow 
@@ -173,7 +173,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
 												<bit-input
-													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
 													required 
 													auto-grow 
@@ -191,7 +191,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input
-													v-if="isStaff=='是'||isAgent=='是'||dlrModel"
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
 													required 
 													auto-grow 
@@ -248,7 +248,7 @@
 												></bit-radio>
 											</v-col>
 											<!-- 家庭成员 -->
-											<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||dlrModel)">
+											<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||zjrModel)">
 												<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembersStaff>
 											</template>
 											<template v-else-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isBRFn(gr)&& $bit.isGRFn(gr.zjlb)">
@@ -272,7 +272,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input 
-													:disabled="(!canEdit()&&+gr.sfyx!=1)||dlrModel"
+													:disabled="(!canEdit()&&+gr.sfyx!=1)||zjrModel"
 													required 
 													auto-grow 
 													label="代理人全称" 
@@ -281,7 +281,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select
-													:disabled="(!canEdit()&&+gr.sfyx!=1)||dlrModel"
+													:disabled="(!canEdit()&&+gr.sfyx!=1)||zjrModel"
 													noDefault
 													required 
 													auto-grow 
@@ -294,7 +294,7 @@
 												></bit-select>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="(!canEdit()&&+gr.sfyx!=1)||dlrModel" required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+												<bit-input :disabled="(!canEdit()&&+gr.sfyx!=1)||zjrModel" required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input 
@@ -439,7 +439,7 @@ export default {
 				wxno:'',
 				dz:'',
 			},
-			dlrModel:false,
+			zjrModel:false,
 			//新增
 			scanShow: false,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -601,13 +601,13 @@ export default {
 			}
 		},
 		//代理人模式 change
-		dlrModelChangeFn(e){
-			this.data.hd.dlrModel = this.dlrModel;
+		zjrModelChangeFn(e){
+			this.data.hd.zjrModel = this.zjrModel;
 			if(e){
 				//添加登录人为将登代理人 modulesData, hddy, type
 				this.data.jd_gr = [];
 				this.addGrFn({});
-				this.data = this.$bit.addDLRFn(this.data,this.ywdy.hddy,'jd');
+				this.data = this.$bit.addZJRFn(this.data,'将登代理人');
 			}else{
 				//添加登录人为将登modulesData, hddy, grData, data
 				this.data.jd_gr = [];
@@ -628,7 +628,7 @@ export default {
 		},
 		//将登
 		addGrFn(gr){
-			if(this.dlrModel){
+			if(this.zjrModel){
 				this.data.jd_gr.unshift({
 					qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
 					grlb: gr.grlb?gr.grlb:this.allOpts[0].dicKey,
@@ -729,7 +729,7 @@ export default {
 					  zjhm:gr.zjhm,
 					  zjlb:gr.zjlb
 					},
-				  name:'signbitKycFn',//signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+				  name:this.versionType.indexOf('铜陵')!=-1?'signature':'signbitKycFn',//signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
 				  uuid:this.$bit.uuid()
 				}
 				await this.externalDevices.signature(params).then(async res=>{
@@ -808,7 +808,7 @@ export default {
 					}else{
 						return false;
 					}
-				}else if(this.dlrModel){
+				}else if(this.zjrModel){
 					if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 						return true;
 					}else{
