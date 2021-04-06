@@ -1025,15 +1025,6 @@ export default {
       }
     */
     async cardOCR(data) {
-      // this.http.post('http://10.9.211.115:8017/pad/sendUserMes',{
-      //   sysIp:'192.168.0.103',
-      //   name:'缪代旭',
-      //   jobNum:'123',
-      //   winNum:'456',
-      //   userPic:''
-      // }).then(res=>{
-      //   console.log(res)
-      // })
       return new Promise((resolve, reject) => {
         let value = {};
         if (!this.connectOk) {
