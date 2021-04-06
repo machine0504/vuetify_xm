@@ -221,7 +221,7 @@
 											:required="canEdit(ql)" 
 											uppercase 
 											auto-grow 
-											label="抵押物价值" 
+											:label="'抵押物价值'+ql.sfyx" 
 											v-model="ql.pgjg" 
 											suffix="元" 
 											:rules="canEdit(ql)?formRules.NOEmpty:[]"
@@ -795,7 +795,7 @@ export default {
 					}
 				}else{
 					if(ql){
-						if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.confirm.jd_xgrsfty != '同意' && this.confirm.jd_qlrsfty != '同意'){
+						if(this.ywdy.hddy.hdczqllb=='抵押权'){
 							return this.$bit.canEditJDFn(this.data,this.confirm);
 						}else{
 							return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(ql));
