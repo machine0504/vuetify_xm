@@ -7,7 +7,7 @@
 					<bit-title :title="title">
 						<template slot="btn">
 							<!-- 代理人模式 所有权-->
-							<template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='所有权'">
+							<template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='所有权'&&canEdit()">
 								<v-switch class="bit-list-switch" v-model="dlrModel" label="代理人模式" @change="dlrModelChangeFn"></v-switch>
 							</template>
 							<template v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||dlrModel)">
