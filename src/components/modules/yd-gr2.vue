@@ -403,6 +403,8 @@ export default {
 					if(params.name=='signbitKycFn'){
 						arr.unshift({
 							zjmc:'现场照',
+							czzt: gr.grqch,
+						    czztdm: gr.zjhm,
 							imgdata:res.value.cameraImage
 						})
 					}

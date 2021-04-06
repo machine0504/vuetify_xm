@@ -622,7 +622,7 @@ export default {
           this.http
             .get(
               this.getServerUrl(
-                `/device2/web?url=${encodeURIComponent(`${window.baseConfig.baseUrl.replace('ii-ui','ii/#')}goPay?ywbh=${data.ywbh}@ywxh=${data.ywxh}`)}`
+                `/device2/web?url=${encodeURIComponent(`${window.baseConfig.baseUrl.replace('ii-ui','ii/#')}goPayOffline?ywbh=${data.ywbh}`)}`
               )
             )
             .then((res) => {
@@ -1100,7 +1100,6 @@ export default {
                 name: data.name, //websocketServer执行事件依据
                 uuid: data.uuid, //序号
                 ywbh: data.ywbh, //业务编号
-                ywxh: data.ywxh, //业务序号
               })
             );
             //接收到消息的回调方法

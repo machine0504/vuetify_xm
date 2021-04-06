@@ -501,10 +501,9 @@ export default {
     async seeHtorSqb(conn, ywbh,ywxh, uuid) {
       if (window.cordova) {
         this.$router.push({
-          path:'/goPay',
+          path:'/goPayOffline',
           query:{
             ywbh:ywbh,
-            ywxh:ywxh
           }
         });
         this.wsserver.send(
