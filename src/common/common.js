@@ -933,7 +933,6 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 				sfyx: '1'
 			}
 		}
-		
 		modulesData.jd_ql.syq.push({ ...defaultQLObj, ...defaultGRObj, ...data });
 	} else if (hddy.hdczqllb == '抵押权') {
 		if(modulesData.jd_ql.dyq&&modulesData.jd_ql.dyq.length>0){
@@ -1077,6 +1076,45 @@ const addDLRFn = (modulesData, hddy, type) => {
 				});
 			}
 		}	
+	}
+	return modulesData;
+}
+
+//添加中间人
+const addZJRFn = (modulesData,zjrlb,grData)=>{
+	let grInfo;
+	if(grData == void 0){
+		grInfo = JSON.parse(storage.getItem('_userinfo'));
+	}else{
+		grInfo = grData;
+	}
+	//判断是否已经是代理人
+	let is = false;
+	modulesData.zjr.forEach(val=>{
+		if(val.zjrlb==zjrlb){
+			if(val.dwlb.indexOf('有房家庭')!=-1){
+				if(val.grqch==grInfo.grqch&&val.zjhm==grInfo.dwinfo.zjhm&&val.zjlb==grInfo.dwinfo.zjlb){
+					is = true;
+				}
+			}else{
+				if(val.dwqch==grInfo.dwinfo.dwqch&&val.grqch==grInfo.dwinfo.grqch&&val.zjhm==grInfo.dwinfo.zjhm&&val.zjlb==grInfo.dwinfo.zjlb){
+					is = true;
+				}
+			}
+		}
+	})
+	if(!is){
+		let zjrObj = {
+					dwlb:grInfo.dwinfo.dwlb,
+					dwqch:grInfo.dwinfo.dwqch,
+					dwxh:grInfo.dwinfo.dwxh,
+					grqch:grInfo.grqch,
+					grxh:grInfo.grxh,
+					zjhm:grInfo.zjhm,
+					zjlb:grInfo.zjlb,
+					zjrlb:zjrlb
+				}
+		modulesData.zjr.push(zjrObj);
 	}
 	return modulesData;
 }
@@ -2044,6 +2082,7 @@ export default {
 	addJDGRFn,
 	addJDQLFn,
 	addDLRFn,
+	addZJRFn,
 	getLxxxFn,
 	isFQRFn,
 	shareCodeFn,
