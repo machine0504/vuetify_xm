@@ -602,6 +602,8 @@ export default {
                   zjxh: that.wjxh,
                   ywbh: that.ywbh,
                   zjmc: that.wjmc,
+                  czzt: that.grInfo.grqch,
+					        czztdm: that.grInfo.zjhm,
                   imgdata: that.valueUrl.split(",")[1],
                   suffix: "pdf"
                 })
@@ -637,6 +639,8 @@ export default {
           zjxh: this.wjxh,
           ywbh: this.ywbh,
           zjmc: this.wjmc,
+          czzt: this.grInfo.grqch,
+					czztdm: this.grInfo.zjhm,
           imgdata: dataURL,
         }).then((res) => {
           this.uoloadList.push(res);

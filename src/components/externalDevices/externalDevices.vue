@@ -622,7 +622,7 @@ export default {
           this.http
             .get(
               this.getServerUrl(
-                `/device2/web?url=${encodeURIComponent(`${window.baseConfig.baseUrl.replace('ii-ui','ii/#')}goPay?ywbh=${data.ywbh}@ywxh=${data.ywxh}`)}`
+                `/device2/web?url=${encodeURIComponent(`${window.baseConfig.baseUrl.replace('ii-ui','ii/#')}goPayOffline?ywbh=${data.ywbh}`)}`
               )
             )
             .then((res) => {
@@ -1025,15 +1025,6 @@ export default {
       }
     */
     async cardOCR(data) {
-      // this.http.post('http://10.9.211.115:8017/pad/sendUserMes',{
-      //   sysIp:'192.168.0.103',
-      //   name:'缪代旭',
-      //   jobNum:'123',
-      //   winNum:'456',
-      //   userPic:''
-      // }).then(res=>{
-      //   console.log(res)
-      // })
       return new Promise((resolve, reject) => {
         let value = {};
         if (!this.connectOk) {
@@ -1100,7 +1091,6 @@ export default {
                 name: data.name, //websocketServer执行事件依据
                 uuid: data.uuid, //序号
                 ywbh: data.ywbh, //业务编号
-                ywxh: data.ywxh, //业务序号
               })
             );
             //接收到消息的回调方法

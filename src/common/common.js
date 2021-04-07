@@ -902,7 +902,7 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 		}
 	}
 	if (hddy.hdczqllb == '所有权') {
-		if(modulesData.jd_ql.syq&&modulesData.jd_ql.syq.length>0){
+		if(modulesData.jd_ql.syq&&modulesData.jd_ql.syq.length>0&&modulesData.jd_ql.syq[0].hdjdydm){
 			defaultQLObj = {
 				fwdm: modulesData.jd_ql.syq[0].fwdm ? modulesData.jd_ql.syq[0].fwdm : '',
 				djdydm: modulesData.jd_ql.syq[0].djdydm ? modulesData.jd_ql.syq[0].djdydm : '',
@@ -933,7 +933,6 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 				sfyx: '1'
 			}
 		}
-		
 		modulesData.jd_ql.syq.push({ ...defaultQLObj, ...defaultGRObj, ...data });
 	} else if (hddy.hdczqllb == '抵押权') {
 		if(modulesData.jd_ql.dyq&&modulesData.jd_ql.dyq.length>0){
@@ -1021,58 +1020,101 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 const addDLRFn = (modulesData, hddy, type) => {
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	if (type == 'yd' || type == 'YD' || type == 'yD' || type == 'Yd' || type == '已登') {
-		//判断当前登录人是否已经是已登代理人
-		let isYdDlr = false;
-		modulesData.yd_gr.forEach(val => {
-			if (val.grlb.indexOf('代理') != -1 && val.grqch == grInfo.grqch && val.zjhm == grInfo.zjhm) {
-				isYdDlr = true;
-			}
-		});
-		if (!isYdDlr) {
-			modulesData.yd_gr.push({
-				qllb: hddy.hdczqllb,
-				grlb: retrunGRLBFn(hddy).yd + '受托代理',
-				grqch: grInfo.grqch,
-				zjlb: grInfo.zjlb,
-				zjhm: grInfo.zjhm,
-				lxdh: grInfo.lxdh ? grInfo.lxdh : '',
-				hj: grInfo.hj ? grInfo.hj : '',
-				wxno: grInfo.wxno ? grInfo.wxno : '',
-				dz: grInfo.dz ? grInfo.dz : '',
-				mz: grInfo.mz ? grInfo.mz : '',
-				gj: grInfo.gj ? grInfo.gj : '',
-				sshy: grInfo.sshy ? grInfo.sshy : '',
-				fzjg: grInfo.fzjg ? grInfo.fzjg : '',
-				sfyx: '1'
+		if(isYDFn(modulesData, hddy) == '否'){
+			//判断当前登录人是否已经是已登代理人
+			let isYdDlr = false;
+			modulesData.yd_gr.forEach(val => {
+				if (val.grlb.indexOf('代理') != -1 && val.grqch == grInfo.grqch && val.zjhm == grInfo.zjhm) {
+					isYdDlr = true;
+				}
 			});
-		}
+			if (!isYdDlr) {
+				modulesData.yd_gr.push({
+					qllb: hddy.hdczqllb,
+					grlb: retrunGRLBFn(hddy).yd + '受托代理',
+					grqch: grInfo.grqch,
+					zjlb: grInfo.zjlb,
+					zjhm: grInfo.zjhm,
+					lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+					hj: grInfo.hj ? grInfo.hj : '',
+					wxno: grInfo.wxno ? grInfo.wxno : '',
+					dz: grInfo.dz ? grInfo.dz : '',
+					mz: grInfo.mz ? grInfo.mz : '',
+					gj: grInfo.gj ? grInfo.gj : '',
+					sshy: grInfo.sshy ? grInfo.sshy : '',
+					fzjg: grInfo.fzjg ? grInfo.fzjg : '',
+					sfyx: '1'
+				});
+			}
+		}	
 	}
 	if (type == 'jd' || type == 'JD' || type == 'jD' || type == 'Jd' || type == '将登') {
-		//判断当前登录人是否已经是已登代理人
-		let isJdDlr = false;
-		modulesData.jd_gr.forEach(val => {
-			if (val.grlb.indexOf('代理') != -1 && val.grqch == grInfo.grqch && val.zjhm == grInfo.zjhm) {
-				isJdDlr = true;
-			}
-		});
-		if (!isJdDlr) {
-			modulesData.jd_gr.push({
-				qllb: hddy.hdczqllb,
-				grlb: retrunGRLBFn(hddy).jd + '受托代理',
-				grqch: grInfo.grqch,
-				zjlb: grInfo.zjlb,
-				zjhm: grInfo.zjhm,
-				lxdh: grInfo.lxdh ? grInfo.lxdh : '',
-				hj: grInfo.hj ? grInfo.hj : '',
-				wxno: grInfo.wxno ? grInfo.wxno : '',
-				dz: grInfo.dz ? grInfo.dz : '',
-				mz: grInfo.mz ? grInfo.mz : '',
-				gj: grInfo.gj ? grInfo.gj : '',
-				sshy: grInfo.sshy ? grInfo.sshy : '',
-				fzjg: grInfo.fzjg ? grInfo.fzjg : '',
-				sfyx: '1'
+		if(isJDFn(modulesData, hddy) == '否'){
+			//判断当前登录人是否已经是将登代理人
+			let isJdDlr = false;
+			modulesData.jd_gr.forEach(val => {
+				if (val.grlb.indexOf('代理') != -1 && val.grqch == grInfo.grqch && val.zjhm == grInfo.zjhm) {
+					isJdDlr = true;
+				}
 			});
+			if (!isJdDlr) {
+				modulesData.jd_gr.push({
+					qllb: hddy.hdczqllb,
+					grlb: retrunGRLBFn(hddy).jd + '受托代理',
+					grqch: grInfo.grqch,
+					zjlb: grInfo.zjlb,
+					zjhm: grInfo.zjhm,
+					lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+					hj: grInfo.hj ? grInfo.hj : '',
+					wxno: grInfo.wxno ? grInfo.wxno : '',
+					dz: grInfo.dz ? grInfo.dz : '',
+					mz: grInfo.mz ? grInfo.mz : '',
+					gj: grInfo.gj ? grInfo.gj : '',
+					sshy: grInfo.sshy ? grInfo.sshy : '',
+					fzjg: grInfo.fzjg ? grInfo.fzjg : '',
+					sfyx: '1'
+				});
+			}
+		}	
+	}
+	return modulesData;
+}
+
+//添加中间人
+const addZJRFn = (modulesData,zjrlb,grData)=>{
+	let grInfo;
+	if(grData == void 0){
+		grInfo = JSON.parse(storage.getItem('_userinfo'));
+	}else{
+		grInfo = grData;
+	}
+	//判断是否已经是代理人
+	let is = false;
+	modulesData.zjr.forEach(val=>{
+		if(val.zjrlb==zjrlb){
+			if(val.dwlb.indexOf('有房家庭')!=-1){
+				if(val.grqch==grInfo.grqch&&val.zjhm==grInfo.dwinfo.zjhm&&val.zjlb==grInfo.dwinfo.zjlb){
+					is = true;
+				}
+			}else{
+				if(val.dwqch==grInfo.dwinfo.dwqch&&val.grqch==grInfo.dwinfo.grqch&&val.zjhm==grInfo.dwinfo.zjhm&&val.zjlb==grInfo.dwinfo.zjlb){
+					is = true;
+				}
+			}
 		}
+	})
+	if(!is){
+		let zjrObj = {
+					dwlb:grInfo.dwinfo.dwlb,
+					dwqch:grInfo.dwinfo.dwqch,
+					dwxh:grInfo.dwinfo.dwxh,
+					grqch:grInfo.grqch,
+					grxh:grInfo.grxh,
+					zjhm:grInfo.zjhm,
+					zjlb:grInfo.zjlb,
+					zjrlb:zjrlb
+				}
+		modulesData.zjr.push(zjrObj);
 	}
 	return modulesData;
 }
@@ -1399,6 +1441,8 @@ const bitFaceSignUpload = async (ywbh, hddy, grData) => {
 							if (res1.cameraImage) {
 								arr.unshift({
 									zjmc: '现场照',
+									czzt: grInfo.grqch,
+								    czztdm: grInfo.zjhm,
 									imgdata: res1.cameraImage
 								})
 							}
@@ -1709,7 +1753,8 @@ const confirmDataFn = (confirmData, modulesData, hddy) => {
 		jdQlrLen: returnQLRLenFn(modulesData, hddy).jdLen,
 		ydQlrLen: returnQLRLenFn(modulesData, hddy).ydLen,
 		jd_hasty: '否',
-		yd_hasty: '否'
+		yd_hasty: '否',
+		zjr:''
 	}
 	let jdXgr, ydXgr;
 	if (modulesData.xgr) {
@@ -1747,7 +1792,7 @@ const confirmDataFn = (confirmData, modulesData, hddy) => {
 	
 	confirmData.items.forEach(val => {
 		if(returnConfirmData.jdQlrLen==0){
-			returnConfirmData.jd_qlrsfty = val.qlrsfty ? val.qlrsfty : '';
+			returnConfirmData.jd_qlrsfty = '';
 		}else if(val.qllb == hddy.hdczqllb && val.sfyd == '将登' && val.qlrsfty!='同意') {
 			returnConfirmData.jd_qlrsfty = val.qlrsfty ? val.qlrsfty : '';
 		}
@@ -1773,6 +1818,12 @@ const confirmDataFn = (confirmData, modulesData, hddy) => {
 			returnConfirmData.yd_hasty = '是';
 		}
 	})
+	// modulesData.zjr.forEach(val=>{
+	// 	if()
+	// })
+	
+	
+	
 	return returnConfirmData
 }
 
@@ -2038,6 +2089,7 @@ export default {
 	addJDGRFn,
 	addJDQLFn,
 	addDLRFn,
+	addZJRFn,
 	getLxxxFn,
 	isFQRFn,
 	shareCodeFn,

@@ -414,6 +414,10 @@ export default {
       //中介操作
       if (this.confirm.isJJr == "是") {
         let sqr_zj = this.data.yd_ql.syq.concat(this.data.jd_ql.syq);
+        //传入中介的证件号码
+        sqr_zj.push({
+          zjhm:this.grInfo.zjhm
+        })
         sqr_zj.forEach((v) => {
           this.$http
             .post("/adiAllPost/dsj-dzzz-zzxz", {
@@ -427,6 +431,8 @@ export default {
                   .post("/file/upload", {
                     zjxh: wjxh,
                     ywbh: this.ywbh,
+                    czzt: this.grInfo.grqch,
+					          czztdm: this.grInfo.zjhm,
                     zjmc: wjmc,
                     imgdata: res.dataList[0].imgBase64,
                   })
@@ -460,6 +466,8 @@ export default {
                   zjxh: wjxh,
                   ywbh: this.ywbh,
                   zjmc: wjmc,
+                  czzt: this.grInfo.grqch,
+					        czztdm: this.grInfo.zjhm,
                   imgdata: res.dataList[0].imgBase64,
                 })
                 .then((res) => {

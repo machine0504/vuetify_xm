@@ -106,10 +106,10 @@
 			<!-- 返回 -->
 			<div class="silde-tools">
 				<span class="tool" title="回到顶部"  @click.prevent="scrollToTopFn" v-if="isShowBackTop"><v-icon>mdi-arrow-collapse-up</v-icon></span>
-				<span class="tool" title="返回上一页" @click.prevent="backFn" v-if="(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1)"><v-icon>mdi-arrow-left</v-icon></span>
+				<span class="tool" title="返回上一页" @click.prevent="backFn" v-if="(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1&&($route.path!='/websocket'))"><v-icon>mdi-arrow-left</v-icon></span>
 			</div>
 			<!-- 外设 -->
-			<externalDevices ref="externalDevices" v-if="$bit.deviceType=='PC'"></externalDevices>
+			<externalDevices ref="externalDevices" v-if="$bit.deviceType=='PC'&&$route.path!='/websocket'"></externalDevices>
 		</template>
 		<!-- app升级 -->
 		<template v-if="!appShow && !updateData.await">

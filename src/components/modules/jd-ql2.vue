@@ -2,9 +2,9 @@
 	<!-- 将登权利 -->
 	<div class="modules-div">
 		<v-form ref="form_jd_ql2" lazy-validation>
-			<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是'||dlrModel)">
-				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?('抵押权'+dlrModel):title">
-					<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||dlrModel)">
+			<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是'||zjrModel)">
+				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?('抵押权'+zjrModel):title">
+					<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addQlFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template>
 				</bit-title>
@@ -17,7 +17,7 @@
 				<template v-if="data.jd_ql.syq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.syq" :key="'index_jd_ql_syq' + index">
 						<v-card outlined>
-							<div class="del-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||dlrModel)">
+							<div class="del-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 							</div>
 							<v-card-text class="pa-1 pb-3 pt-1">
@@ -221,7 +221,7 @@
 											:required="canEdit(ql)" 
 											uppercase 
 											auto-grow 
-											label="抵押物价值" 
+											:label="'抵押物价值'+ql.sfyx" 
 											v-model="ql.pgjg" 
 											suffix="元" 
 											:rules="canEdit(ql)?formRules.NOEmpty:[]"
@@ -523,7 +523,7 @@ export default {
 			dyqrOpts:[],
 			yyqrOpts:[],
 			xzqrOpts:[],
-			dlrModel:false,
+			zjrModel:false,
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
 			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
@@ -535,8 +535,8 @@ export default {
 			deep: true,
 			handler(nVal, oVal){
 				this.data = nVal;
-				this.dlrModel = nVal.hd.dlrModel;
-				console.log(nVal.hd.dlrModel)
+				this.zjrModel = nVal.hd.zjrModel;
+				console.log(nVal.hd.zjrModel)
 			}
 		},
 		'data.jd_gr':{
@@ -550,7 +550,7 @@ export default {
 					this.data.jd_ql.syq.forEach(ql=>{
 						let yx = false;
 						this.data.jd_gr.forEach(gr=>{
-							if(gr.qllb=='所有权'&&gr.grlb=='受让方'&&gr.zjhm==ql.zjhm){
+							if(gr.qllb=='所有权'&&gr.grlb=='受让方'&&gr.zjhm==ql.zjhm&&gr.grqch==ql.grqch){
 								yx = true;
 							}
 						});
@@ -651,6 +651,7 @@ export default {
 		//返回syqrOpts
 		syqrOptsFn(){
 			if(this.ywdy.hddy.hdczqllb=='所有权'){
+				this.syqrOpts = [];
 				this.syqrOpts = this.data.jd_gr.filter(item => {
 					if (item.qllb == '所有权' && item.grlb == '受让方' && item.zjhm) {
 						return item;
@@ -795,7 +796,7 @@ export default {
 					}
 				}else{
 					if(ql){
-						if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.confirm.jd_xgrsfty != '同意' && this.confirm.jd_qlrsfty != '同意'){
+						if(this.ywdy.hddy.hdczqllb=='抵押权'||this.zjrModel){
 							return this.$bit.canEditJDFn(this.data,this.confirm);
 						}else{
 							return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(ql));
