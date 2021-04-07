@@ -400,21 +400,21 @@ export default {
 		//3.查询单位
 		//4.选择身份以人查房
 		async searchFn1() {
-		//   let params = {
-		// 		name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
-		// 		uuid:this.$bit.uuid()
-		//   	}
-					  let params = {
-				name:'bitKycFn',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
-				uuid:this.$bit.uuid(),
-				hddy:{
-					sfsmrz:1
-				},
-				gr:{
-					grqch:'缪代旭',
-					zjhm:'510311199505042334'
-				}
+		  let params = {
+				name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
+				uuid:this.$bit.uuid()
 		  	}
+			// 		  let params = {
+			// 	name:'bitKycFn',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
+			// 	uuid:this.$bit.uuid(),
+			// 	hddy:{
+			// 		sfsmrz:1
+			// 	},
+			// 	gr:{
+			// 		grqch:'缪代旭',
+			// 		zjhm:'510311199505042334'
+			// 	}
+		  	// }
 			//   let params={
 			// 	  name:'ht',//支付明细
 			// 	  uuid:this.$bit.uuid,
@@ -424,11 +424,11 @@ export default {
 			//   await this.externalDevices.seeHtorSqb(params).then(res=>{
 			// 	  console.log(res)
 			//   })
-			await this.externalDevices.bitKycFn(params).then(async res=>{
-				console.log(res)
-				// this.searchData.grqch = res.value.grqch;
-				// this.searchData.zjhm = res.value.zjhm;
-				// await this.getDwListByZjhmFn(this.searchData);
+			await this.externalDevices.cardOCR(params).then(async res=>{
+				//console.log(res)
+				this.searchData.grqch = res.value.grqch;
+				this.searchData.zjhm = res.value.zjhm;
+				await this.getDwListByZjhmFn(this.searchData);
 			})	
 		},
 		//搜索2
