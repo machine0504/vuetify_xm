@@ -137,6 +137,7 @@ export default {
 				this.$emit('input',this.selectVal);
 				this.$emit('change',this.selectVal);
 			}else{
+				this.selectVal ='';
 				this.$emit('input',this.selectVal);
 				this.$emit('change',this.selectVal);
 			}
