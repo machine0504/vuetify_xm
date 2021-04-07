@@ -902,7 +902,7 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 		}
 	}
 	if (hddy.hdczqllb == '所有权') {
-		if(modulesData.jd_ql.syq&&modulesData.jd_ql.syq.length>0){
+		if(modulesData.jd_ql.syq&&modulesData.jd_ql.syq.length>0&&modulesData.jd_ql.syq[0].hdjdydm){
 			defaultQLObj = {
 				fwdm: modulesData.jd_ql.syq[0].fwdm ? modulesData.jd_ql.syq[0].fwdm : '',
 				djdydm: modulesData.jd_ql.syq[0].djdydm ? modulesData.jd_ql.syq[0].djdydm : '',
@@ -1753,7 +1753,8 @@ const confirmDataFn = (confirmData, modulesData, hddy) => {
 		jdQlrLen: returnQLRLenFn(modulesData, hddy).jdLen,
 		ydQlrLen: returnQLRLenFn(modulesData, hddy).ydLen,
 		jd_hasty: '否',
-		yd_hasty: '否'
+		yd_hasty: '否',
+		zjr:''
 	}
 	let jdXgr, ydXgr;
 	if (modulesData.xgr) {
@@ -1817,6 +1818,12 @@ const confirmDataFn = (confirmData, modulesData, hddy) => {
 			returnConfirmData.yd_hasty = '是';
 		}
 	})
+	// modulesData.zjr.forEach(val=>{
+	// 	if()
+	// })
+	
+	
+	
 	return returnConfirmData
 }
 
