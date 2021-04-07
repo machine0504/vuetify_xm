@@ -615,8 +615,8 @@ export default {
         });
       });
     },
-    //展示PDF
-    async seeHtorSqbYtj(data) {
+    //线下支付
+    async gozfYtj(data) {
       return new Promise((resolve, reject) => {
         if (this.ip && this.machineCode) {
           this.http
@@ -803,6 +803,7 @@ export default {
           case "detail":
           case "heartOk":
           case "ht":
+          case "zf":
             return JSON.parse(data);
           default:
             break;
@@ -1073,12 +1074,12 @@ export default {
         }
       });
     },
-    //ipad查看pdf
+    //跳转线下支付列表
     /*
-    查看pdf所需参数 name=ht url(文件路径) uuid
-    返回结果 {name:'ht',value:{result:'操作成功',uuid:xxxx}}
+    查看pdf所需参数 name=zf ywbh(业务编号) uuid
+    返回结果 {name:'zf',value:{result:'操作成功',uuid:xxxx}}
     */
-    async seeHtorSqb(data) {
+    async gozf(data) {
       return new Promise((resolve, reject) => {
         if (!this.connectOk) {
           this.$message.warning("请先链接设备!");
@@ -1103,13 +1104,49 @@ export default {
             };
           }
         } else {
-          this.seeHtorSqbYtj(data)
+          this.gozfYtj(data)
             .then((res) => {
               resolve(res);
             })
             .catch((err) => {
               reject(err);
             });
+        }
+      });
+    },
+    //ipad查看pdf
+    /*
+    查看pdf所需参数 name=ht url(文件路径) uuid
+    返回结果 {name:'ht',value:{result:'操作成功',uuid:xxxx}}
+    */
+    async seeHtorSqb(data) {
+      return new Promise((resolve, reject) => {
+        if (!this.connectOk) {
+          this.$message.warning("请先链接设备!");
+          reject("请先链接设备!");
+        } else if (this.deviceType == "pingban") {
+          //平板
+          if (!window.cordova) {
+            this.websocket.send(
+              JSON.stringify({
+                name: data.name, //websocketServer执行事件依据
+                uuid: data.uuid, //序号
+                url: data.url, //pdf文件路径
+              })
+            );
+            //接收到消息的回调方法
+            this.websocket.onmessage = (event) => {
+              let res = this.wsAccept(event.data);
+              if (res.name == "heartOk") {
+                return;
+              }
+              resolve(res);
+            };
+          }
+        } else {
+          resove({
+            msg:'一体机服务暂未开通'
+          })
         }
       });
     },
