@@ -698,16 +698,18 @@ export default {
             that.start();
           };
           //接收到消息的回调方法
-          that.websocket.onmessage = function (event) {
-            //收到服务器信息，心跳重置
-            that.reset();
-            that.wsAccept(event.data);
-            //根据event.data.name信息 执行具体操作
-            //列如JSON.parse(event.data).name='signature' 返回签名信息
-            //返回格式{name:'signature',value:返回结果,uuid:uuid}
-          };
+          // that.websocket.onmessage = function (event) {
+          //   //收到服务器信息，心跳重置
+          //   console.log(2222)
+          //   that.reset();
+          //   //that.wsAccept(event.data);
+          //   //根据event.data.name信息 执行具体操作
+          //   //列如JSON.parse(event.data).name='signature' 返回签名信息
+          //   //返回格式{name:'signature',value:返回结果,uuid:uuid}
+          // };
           // 连接关闭的回调方法
-          that.websocket.onclose = function () {
+          that.websocket.onclose = function (e) {
+            console.log('websocket 断开: ' + e.code + ' ' + e.reason + ' ' + e.wasClean)
             that.connectLoadingShow = false;
             that.connectError = true;
             that.connectNo = false;
@@ -866,6 +868,7 @@ export default {
             this.openFn();
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
+              this.reset()
               let res = this.wsAccept(event.data);
               if (res.name == "heartOk") {
                 return;
@@ -993,6 +996,7 @@ export default {
             );
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
+              this.reset()
               this.resDataResetFn();
               let res = this.wsAccept(event.data);
               if (res.name == "heartOk") {
@@ -1044,6 +1048,7 @@ export default {
             );
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
+              this.reset()
               this.resDataResetFn();
               let res = this.wsAccept(event.data);
               if (res.name == "heartOk") {
@@ -1096,6 +1101,7 @@ export default {
             );
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
+              this.reset()
               let res = this.wsAccept(event.data);
               if (res.name == "heartOk") {
                 return;
@@ -1136,6 +1142,7 @@ export default {
             );
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
+              this.reset()
               let res = this.wsAccept(event.data);
               if (res.name == "heartOk") {
                 return;
