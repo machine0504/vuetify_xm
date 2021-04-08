@@ -433,7 +433,7 @@ export default {
             .catch(async (err) => {});
         } else {
           await window.bitPlugins
-            .bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm })
+            .bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm,options:{sycj:'mdm'} })
             .then(async (res1) => {
               if (res1.msg == "活体核验成功") {
                 await this.$signature(name)
