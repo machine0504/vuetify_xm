@@ -868,6 +868,7 @@ const addJDGRFn = (modulesData, hddy, grData) => {
 //添加权利 将登 
 const addJDQLFn = (modulesData, hddy, grData, data) => {
 	console.log('添加权利 将登',grData)
+	if (grData == void 0) { grData = JSON.parse(storage.getItem('_userinfo')); }
 	if (data == void 0) { data = {} }
 	let defaultQLObj;
 	let defaultGRObj;
@@ -1195,7 +1196,7 @@ const isFQRFn = (modulesData, hddy) => {
 	let isFQR = '';
 	if (hddy.hdczqllb == '限制权') {
 		//限制权发起业务的权限是法院、住建/房管、资规
-		if (grInfo.dwinfo && (grInfo.dwinfo.dwlb == '法院' || grInfo.dwinfo.dwlb == '住建/房管' || grInfo.dwinfo.dwlb == '资规')) {
+		if (grInfo.dwinfo && (grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
 			isFQR = '是';
 		}
 	} else {
@@ -1937,7 +1938,6 @@ const isAequalB = (a, b) => {
 	}
 	return returnBoolean
 }
-
 
 //签名、人脸识别 上传
 const autoUpLoadFn = async (arr, ywbh) => {

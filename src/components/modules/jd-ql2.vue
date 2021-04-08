@@ -616,7 +616,7 @@ export default {
 					this.data.jd_ql.xzq.forEach(ql=>{
 						let yx = false;
 						this.data.jd_gr.forEach(gr=>{
-							if(gr.qllb=='限制权'&&gr.grlb=='被限制方'&&gr.zjhm==ql.zjhm){
+							if(gr.qllb=='限制权'&&gr.grlb=='限制方'&&gr.zjhm==ql.zjhm){
 								yx = true;
 							}
 						});
