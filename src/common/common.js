@@ -1348,18 +1348,23 @@ const initKDXXFn = (modulesData) => {
 }
 
 //根据业务定义的sfsmrz 1需要
-const bitKycFn = async (hddy, grData) => {
+const bitKycFn = async (hddy, grData,options) => {
 	await document.activeElement.blur();
 	return new Promise((resolve, reject) => {
 		if (hddy.sfsmrz == 1) {
 			if (deviceType == 'Mobile') {
-				let grInfo;
+				let grInfo,opts;
 				if (grData == void 0) {
 					grInfo = JSON.parse(storage.getItem('_userinfo'));
 				} else {
 					grInfo = grData;
 				}
-				window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm }).then(async res1 => {
+				if (opts == void 0) {
+					opts = {};
+				} else {
+					opts = options;
+				}
+				window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm,...opts }).then(async res1 => {
 					if (res1.msg == '活体核验成功') {
 						resolve(res1)
 					} else {
@@ -1417,18 +1422,23 @@ const signature = async (ywbh, grData) => {
 	})
 }
 /*324-新增人脸签名上传*/
-const bitFaceSignUpload = async (ywbh, hddy, grData) => {
+const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 	await document.activeElement.blur();
 	return new Promise((resolve, reject) => {
 		if (hddy.sfsmrz == 1) {
 			if (deviceType == 'Mobile') {
-				let grInfo;
+				let grInfo,opts;
 				if (grData == void 0) {
 					grInfo = JSON.parse(storage.getItem('_userinfo'));
 				} else {
 					grInfo = grData;
 				}
-				window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm }).then(async res1 => {
+				if (opts == void 0) {
+					opts = {};
+				} else {
+					opts = options;
+				}
+				window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm,...opts }).then(async res1 => {
 					if (res1.msg == '活体核验成功') {
 						// resolve(res1)
 						Vue.prototype.$signature().then(async base64 => {
