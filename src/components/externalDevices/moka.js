@@ -25,7 +25,7 @@ http.interceptors.response.use(
 );
 //登记系统关闭当前业务接口
 function closeCurrent(sysIp) {
-    http.post('http://10.9.211.115:8017/pad/closeCurrent', {
+    http.post('http://218.206.157.218:8086/pad/closeCurrent', {
         sysIp: sysIp,
     }).then(res => {
         return res
@@ -33,7 +33,7 @@ function closeCurrent(sysIp) {
 }
 //登记系统发起人员信息展示接口
 function sendUserMes(sysIp, name, jobNum, winNum, userPic) {
-    http.post('http://10.9.211.115:8017/pad/sendUserMes', {
+    http.post('http://218.206.157.218:8086/pad/sendUserMes', {
         sysIp: sysIp,
         name: name,
         jobNum: jobNum,
@@ -45,7 +45,7 @@ function sendUserMes(sysIp, name, jobNum, winNum, userPic) {
 }
 //登记系统发起人证比对接口
 function rzbdRequest(sysIp, serviceId, idCard) {
-    http.post('http://10.9.211.115:8017/pad/rzbdRequest', {
+    http.post('http://218.206.157.218:8086/pad/rzbdRequest', {
         sysIp: sysIp,
         serviceId: serviceId,
         idCard: idCard,
@@ -55,7 +55,7 @@ function rzbdRequest(sysIp, serviceId, idCard) {
 }
 //登记系统获取pad人证比对信息
 function gainRzbdMes(serviceId, idCard) {
-    http.post('http://10.9.211.115:8017/pad/gainRzbdMes', {
+    http.post('http://218.206.157.218:8086/pad/gainRzbdMes', {
         serviceId: serviceId,
         idCard: idCard,
     }).then(res => {
@@ -64,7 +64,7 @@ function gainRzbdMes(serviceId, idCard) {
 }
 //登记系统发起评价功能接口(上传省厅接口版)
 function pjscRequest(sysIp, ywbh, jdmc, blry, sqrxm, sqrlxfs, timeOut) {
-    http.post('http://10.9.211.115:8017/pad/pjscRequest', {
+    http.post('http://218.206.157.218:8086/pad/pjscRequest', {
         sysIp: sysIp,
         ywbh: ywbh,
         jdmc: jdmc,
@@ -78,7 +78,7 @@ function pjscRequest(sysIp, ywbh, jdmc, blry, sqrxm, sqrlxfs, timeOut) {
 }
 //登记系统发起签名功能接口
 function qmRequest(sysIp, serviceId, nameList) {
-    http.post('http://10.9.211.115:8017/pad/qmRequest', {
+    http.post('http://218.206.157.218:8086/pad/qmRequest', {
         sysIp: sysIp,
         serviceId: serviceId,
         nameList: nameList,
@@ -88,7 +88,7 @@ function qmRequest(sysIp, serviceId, nameList) {
 }
 //登记系统获取签名图片接口
 function gainQmMes(serviceId) {
-    http.post('http://10.9.211.115:8017/pad/gainQmMes', {
+    http.post('http://218.206.157.218:8086/pad/gainQmMes', {
         serviceId: serviceId
     }).then(res => {
         return res
@@ -96,7 +96,7 @@ function gainQmMes(serviceId) {
 }
 //登记系统发起投屏功能接口
 function tpRequest(sysIp, timeOut, title, screenProCount) {
-    http.post('http://10.9.211.115:8017/pad/tpRequest', {
+    http.post('http://218.206.157.218:8086/pad/tpRequest', {
         sysIp: sysIp,
         timeOut: timeOut,
         title: title,
@@ -107,7 +107,7 @@ function tpRequest(sysIp, timeOut, title, screenProCount) {
 }
 //登记系统发起拍照功能接口
 function pzRequest(sysIp, serviceId) {
-    http.post('http://10.9.211.115:8017/pad/pzRequest', {
+    http.post('http://218.206.157.218:8086/pad/pzRequest', {
         sysIp: sysIp,
         serviceId: serviceId
     }).then(res => {
@@ -116,7 +116,7 @@ function pzRequest(sysIp, serviceId) {
 }
 //登记系统获取拍照图片接口
 function gainPzMes(serviceId) {
-    http.post('http://10.9.211.115:8017/pad/gainPzMes', {
+    http.post('http://218.206.157.218:8086/pad/gainPzMes', {
         serviceId: serviceId
     }).then(res => {
         return res
@@ -124,7 +124,7 @@ function gainPzMes(serviceId) {
 }
 //登记系统发起读取身份证功能
 function dqsfzRequest(sysIp, serviceId) {
-    http.post('http://10.9.211.115:8017/pad/dqsfzRequest', {
+    http.post('http://218.206.157.218:8086/pad/dqsfzRequest', {
         sysIp: sysIp,
         serviceId: serviceId
     }).then(res => {
@@ -133,7 +133,7 @@ function dqsfzRequest(sysIp, serviceId) {
 }
 //登记系统获取身份证信息接口
 function gainDqsfzMes(serviceId) {
-    http.post('http://10.9.211.115:8017/pad/gainDqsfzMes', {
+    http.post('http://218.206.157.218:8086/pad/gainDqsfzMes', {
         serviceId: serviceId
     }).then(res => {
         return res
@@ -141,7 +141,7 @@ function gainDqsfzMes(serviceId) {
 }
 //登记系统发起高拍仪接口
 function gpyRequest(sysIp, serviceId) {
-    http.post('http://10.9.211.115:8017/pad/gpyRequest', {
+    http.post('http://218.206.157.218:8086/pad/gpyRequest', {
         sysIp: sysIp,
         serviceId: serviceId
     }).then(res => {
@@ -150,7 +150,7 @@ function gpyRequest(sysIp, serviceId) {
 }
 //登记系统获取高拍仪拍照图片接口
 function gainGpyMes(serviceId) {
-    http.post('http://10.9.211.115:8017/pad/gainGpyMes', {
+    http.post('http://218.206.157.218:8086/pad/gainGpyMes', {
         serviceId: serviceId
     }).then(res => {
         return res
@@ -158,7 +158,7 @@ function gainGpyMes(serviceId) {
 }
 //打开网址功能
 function openUrl(sysIp, key) {
-    http.post('http://10.9.211.115:8017/pad/openUrl', {
+    http.post('http://218.206.157.218:8086/pad/openUrl', {
         sysIp: sysIp,
         key: key
     }).then(res => {
