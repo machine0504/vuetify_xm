@@ -312,6 +312,12 @@ export default {
 		async init() {
 			if (this.ywxh&&this.ywbh) {
 				await this.$loading.show();
+				//电子签章文件下载
+				// await this.$http.post('/jgdzqz/tldzqzxz',{
+				// 	ywbh:this.$route.query.ywbh
+				// }).then(res=>{
+				// 	console.log(407,res)
+				// })
 				this.hiddenLoadFn(true);
 				this.isLoad = true;
 				this.tabArr = [];
@@ -793,10 +799,16 @@ export default {
 													color: '#FF9652',
 													fn: async () => {
 														/*电子云签测试*/
-														// this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{
+														// await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{
 														// 	ywbh:this.ywbh
-														// }).then(res=>{
+														// }).then(async res=>{
 														// 	console.log('3-1',res)
+														// 	await this.$http.post('/jgdzqz/tlbcdzqzflowid',{
+														// 		ywbh:this.ywbh,
+														// 		flowId:res.data[0].flowId
+														// 	}).then(res1=>{
+														// 		console.log(res1)
+														// 	})
 														// })
 														if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 															//pc下签字
