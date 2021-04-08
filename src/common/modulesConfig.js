@@ -842,11 +842,6 @@ const modulesConfig = [
 				"module": "yd_f",
 				"showName": "不动产",
 				"qllb": "限制权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "已登限制权",
-				"qllb": "限制权"
 			}
 		],
 		"needShare": "否"
@@ -878,11 +873,6 @@ const modulesConfig = [
 			{
 				"module": "yd_f",
 				"showName": "不动产",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "限制权",
 				"qllb": "限制权"
 			}
 		],
@@ -2153,11 +2143,6 @@ const modulesConfig = [
 				"module": "yd_f",
 				"showName": "不动产",
 				"qllb": "限制权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "限制权",
-				"qllb": "限制权"
 			}
 		],
 		"needShare": "是"
@@ -2189,11 +2174,6 @@ const modulesConfig = [
 			{
 				"module": "yd_f",
 				"showName": "不动产",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "限制权",
 				"qllb": "限制权"
 			}
 		],
@@ -2227,11 +2207,6 @@ const modulesConfig = [
 				"module": "yd_f",
 				"showName": "不动产",
 				"qllb": "限制权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "限制权",
-				"qllb": "限制权"
 			}
 		],
 		"needShare": "是"
@@ -2263,11 +2238,6 @@ const modulesConfig = [
 			{
 				"module": "yd_f",
 				"showName": "不动产",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "限制权",
 				"qllb": "限制权"
 			}
 		],
@@ -3130,11 +3100,6 @@ const modulesConfig_jy = [{
 				"module": "yd_f",
 				"showName": "不动产",
 				"qllb": "限制权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "已登限制权",
-				"qllb": "限制权"
 			}
 		],
 		"needShare": "否"
@@ -3166,11 +3131,6 @@ const modulesConfig_jy = [{
 			{
 				"module": "yd_f",
 				"showName": "不动产",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "已登限制权",
 				"qllb": "限制权"
 			}
 		],
