@@ -15,3 +15,9 @@ croods.js
 dsbridge.js
 
 ```
+
+### 盐城市 我的盐城APP
+```
+jpasc-0.4.0.js
+
+```
