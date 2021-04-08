@@ -615,8 +615,8 @@ export default {
         });
       });
     },
-    //展示PDF
-    async seeHtorSqbYtj(data) {
+    //线下支付
+    async gozfYtj(data) {
       return new Promise((resolve, reject) => {
         if (this.ip && this.machineCode) {
           this.http
@@ -698,16 +698,18 @@ export default {
             that.start();
           };
           //接收到消息的回调方法
-          that.websocket.onmessage = function (event) {
-            //收到服务器信息，心跳重置
-            that.reset();
-            that.wsAccept(event.data);
-            //根据event.data.name信息 执行具体操作
-            //列如JSON.parse(event.data).name='signature' 返回签名信息
-            //返回格式{name:'signature',value:返回结果,uuid:uuid}
-          };
+          // that.websocket.onmessage = function (event) {
+          //   //收到服务器信息，心跳重置
+          //   console.log(2222)
+          //   that.reset();
+          //   //that.wsAccept(event.data);
+          //   //根据event.data.name信息 执行具体操作
+          //   //列如JSON.parse(event.data).name='signature' 返回签名信息
+          //   //返回格式{name:'signature',value:返回结果,uuid:uuid}
+          // };
           // 连接关闭的回调方法
-          that.websocket.onclose = function () {
+          that.websocket.onclose = function (e) {
+            console.log('websocket 断开: ' + e.code + ' ' + e.reason + ' ' + e.wasClean)
             that.connectLoadingShow = false;
             that.connectError = true;
             that.connectNo = false;
@@ -803,6 +805,7 @@ export default {
           case "detail":
           case "heartOk":
           case "ht":
+          case "zf":
             return JSON.parse(data);
           default:
             break;
@@ -865,6 +868,7 @@ export default {
             this.openFn();
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
+              this.reset()
               let res = this.wsAccept(event.data);
               if (res.name == "heartOk") {
                 return;
@@ -992,6 +996,7 @@ export default {
             );
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
+              this.reset()
               this.resDataResetFn();
               let res = this.wsAccept(event.data);
               if (res.name == "heartOk") {
@@ -1043,6 +1048,7 @@ export default {
             );
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
+              this.reset()
               this.resDataResetFn();
               let res = this.wsAccept(event.data);
               if (res.name == "heartOk") {
@@ -1073,6 +1079,47 @@ export default {
         }
       });
     },
+    //跳转线下支付列表
+    /*
+    查看pdf所需参数 name=zf ywbh(业务编号) uuid
+    返回结果 {name:'zf',value:{result:'操作成功',uuid:xxxx}}
+    */
+    async gozf(data) {
+      return new Promise((resolve, reject) => {
+        if (!this.connectOk) {
+          this.$message.warning("请先链接设备!");
+          reject("请先链接设备!");
+        } else if (this.deviceType == "pingban") {
+          //平板
+          if (!window.cordova) {
+            this.websocket.send(
+              JSON.stringify({
+                name: data.name, //websocketServer执行事件依据
+                uuid: data.uuid, //序号
+                ywbh: data.ywbh, //业务编号
+              })
+            );
+            //接收到消息的回调方法
+            this.websocket.onmessage = (event) => {
+              this.reset()
+              let res = this.wsAccept(event.data);
+              if (res.name == "heartOk") {
+                return;
+              }
+              resolve(res);
+            };
+          }
+        } else {
+          this.gozfYtj(data)
+            .then((res) => {
+              resolve(res);
+            })
+            .catch((err) => {
+              reject(err);
+            });
+        }
+      });
+    },
     //ipad查看pdf
     /*
     查看pdf所需参数 name=ht url(文件路径) uuid
@@ -1090,11 +1137,12 @@ export default {
               JSON.stringify({
                 name: data.name, //websocketServer执行事件依据
                 uuid: data.uuid, //序号
-                ywbh: data.ywbh, //业务编号
+                url: data.url, //pdf文件路径
               })
             );
             //接收到消息的回调方法
             this.websocket.onmessage = (event) => {
+              this.reset()
               let res = this.wsAccept(event.data);
               if (res.name == "heartOk") {
                 return;
@@ -1103,13 +1151,9 @@ export default {
             };
           }
         } else {
-          this.seeHtorSqbYtj(data)
-            .then((res) => {
-              resolve(res);
-            })
-            .catch((err) => {
-              reject(err);
-            });
+          resove({
+            msg:'一体机服务暂未开通'
+          })
         }
       });
     },

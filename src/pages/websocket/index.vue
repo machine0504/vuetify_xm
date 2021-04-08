@@ -305,11 +305,14 @@ export default {
             } else if (JSON.parse(msg).name == "token") {
               //存储token信息
               localStorage.setItem("isToken", JSON.parse(msg).value);
-            } else if (JSON.parse(msg).name == "ht") {
+            } else if (JSON.parse(msg).name == "zf") {
               let ywbh = JSON.parse(msg).ywbh;
-              let ywxh = JSON.parse(msg).ywxh;
               let uuid = JSON.parse(msg).uuid;
-              that.seeHtorSqb(conn, ywbh,ywxh, uuid);
+              that.gozf(conn, ywbh, uuid);
+            } else if (JSON.parse(msg).name == "ht") {
+              let url = JSON.parse(msg).url;
+              let uuid = JSON.parse(msg).uuid;
+              that.seeHtorSqb(conn, url, uuid);
             } else if (JSON.parse(msg).name == "heartCheck") {
               that.wsserver.send(
                 { uuid: conn.uuid },
@@ -498,7 +501,7 @@ export default {
         });
       }
     },
-    async seeHtorSqb(conn, ywbh,ywxh, uuid) {
+    async gozf(conn, ywbh, uuid) {
       if (window.cordova) {
         this.$router.push({
           path:'/goPayOffline',
@@ -506,6 +509,21 @@ export default {
             ywbh:ywbh,
           }
         });
+        this.wsserver.send(
+          { uuid: conn.uuid },
+          JSON.stringify({
+            name: "zf",
+            value: {
+              result: "操作成功",
+            },
+            uuid: uuid,
+          })
+        );
+      }
+    },
+    async seeHtorSqb(conn, url, uuid) {
+      if (window.cordova) {
+        this.$router.push(url);
         this.wsserver.send(
           { uuid: conn.uuid },
           JSON.stringify({
