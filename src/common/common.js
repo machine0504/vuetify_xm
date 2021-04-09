@@ -125,6 +125,10 @@ const uuid = () => {
 	}
 	return (((new Date().getTime()).toString(36).substring(1)) + ran() + ran());
 }
+//随机编码
+const numuuid=()=>{
+	return Date.now().toString()
+}
 
 //路由封装 针对传参比较大需要使用session 路由为path 非name push replace
 const retrunRouterParamId = (param) => {
@@ -2074,6 +2078,7 @@ export default {
 	geolocation,
 	returnImgUrl,
 	uuid,
+	numuuid,
 	router,
 	subStr,
 	scrollToErr,
