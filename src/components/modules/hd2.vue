@@ -26,9 +26,9 @@
 								></bit-input>
 							</v-col>
 							<!-- 业务细类不可选 -->
-							<template v-if="ywdy.hddy.llywmc.indexOf('期房')==-1">
+							<template>
 								<!-- 业务细类不可选 -->
-								<template v-if="data.hd.ywxlxhAbled==false">
+								<template v-if="ywdy.hddy.llywmc.indexOf('期房')==-1&&data.hd.ywxlxhAbled==false">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
 											disabled
@@ -154,7 +154,18 @@
 									</v-col>
 								</template>
 								<!-- 限制权 -->
-								<template v-else-if="ywdy.hddy.hdczqllb.indexOf('限制权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1"></template>
+								<template v-else-if="ywdy.hddy.hdczqllb.indexOf('限制权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											:disabled="!canEdit()"
+											required
+											auto-grow
+											label="限制原因"
+											v-model="data.jd_ql.xzq[0].sm"
+											:rules="formRules.NOEmpty"
+										></bit-input>
+									</v-col>
+								</template>
 							</template>
 						</v-row>
 					</v-card-text>
@@ -238,7 +249,14 @@ export default {
 			return this.$refs.form_hd2.validate();
 		},
 		canEdit(){
-			if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
+			if(this.ywdy.hddy.hdczqllb==='限制权'){
+				console.log(this.$bit.isFQRFn(this.data,this.ywdy.hddy))
+				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+					return true;
+				}else{
+					return false;
+				}
+			}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 					return true;
 				}else{

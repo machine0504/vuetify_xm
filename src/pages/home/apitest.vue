@@ -2,6 +2,7 @@
   <v-container>
     <v-text-field label="姓名" v-model="grqch"></v-text-field>
     <v-text-field label="身份证号码" v-model="Idcard"></v-text-field>
+	<v-text-field label="options" v-model="options"></v-text-field>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test1">人脸测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test2">二维码测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test3">分享测试</v-btn>
@@ -14,6 +15,7 @@ export default {
     return {
       grqch: "",
       Idcard: "",
+	  options:"{'sycj':'mdm'}",
       appShow: true,
       dqCity: "",
       cityOpts: [],
@@ -311,6 +313,7 @@ export default {
         .bitKyc({
           grqch: this.grqch, //姓名
           zjhm: this.Idcard, //身份证号
+		  options:this.options
         })
         .then((res) => {
           if (res.msg == "活体核验成功") {

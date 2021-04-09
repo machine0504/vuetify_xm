@@ -23,6 +23,33 @@ http.interceptors.response.use(
     },
     (error) => Promise.reject(error)
 );
+//轮询
+const pollFn = async (functionName,intervalTime,overTime)=>{
+	return new Promise((resolve,reject)=>{
+		let count = 1;
+		let timer = setInterval(async()=>{
+			count++;
+			await functionName().then(async (res)=>{
+				if(intervalTime*count<=overTime){
+					//判断能返回的时候返回 返回格式自定义
+					if(true){
+						clearInterval(timer);
+						resolve(res);
+					}
+				}else{
+					clearInterval(timer);
+					reject({});
+				}
+			});
+			//超时返回  返回格式自定义
+			if(intervalTime*count>overTime){
+				clearInterval(timer);
+				reject({});
+			}
+		},intervalTime)
+	});
+}
+					
 //登记系统关闭当前业务接口
 function closeCurrent(sysIp) {
     http.post('http://218.206.157.218:8086/pad/closeCurrent', {
