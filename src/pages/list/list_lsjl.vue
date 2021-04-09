@@ -55,7 +55,7 @@
 								取消
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
-							<v-btn v-if="item.hdmc == '受理'&&isFQR(item)&&item.sjywmc.indexOf('抵(买卖)') == -1" class="ml-1 l0" color="error" @click="revokeFn(item)">
+							<v-btn v-if="item.hdmc == '受理'&&isFQR(item)&&(item.sjywmc.indexOf('抵(买卖)') == -1||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是'))" class="ml-1 l0" color="error" @click="revokeFn(item)">
 								撤回
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
@@ -235,7 +235,7 @@ export default {
 						isFQR = true;
 					}
 				} else {
-					if (this.grInfo.dwinfo && (this.grInfo.dwlb == '法院' || this.grInfo.dwlb == '住建/房管' || this.grInfo.dwlb == '资规')) {
+					if (this.grInfo.dwinfo && (this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
 						isFQR = true;
 					}
 				}
