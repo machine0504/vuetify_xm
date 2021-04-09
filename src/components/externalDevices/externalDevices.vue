@@ -179,7 +179,6 @@ export default {
   data() {
     return {
       deviceType: "pingban",
-
       resData: {
         dqca: "无",
         grInfo: {
