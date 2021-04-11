@@ -613,6 +613,21 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	display: none !important;
 }
 
+/* bit-label-radio-group */
+.bit-label-radio-group{
+	margin: 0;
+	padding: 0;
+}
+.bit-label-radio-group .v-input__slot{
+	margin: 0;
+}
+.bit-label-radio-group .v-messages{
+	display: none;
+}
+.bit-label-radio-group .v-radio{
+	margin-right: 0 !important;
+	margin-left: 10px;
+}
 
 /* APP升级 */
 .bit-app-update-progress-linear .v-progress-linear__determinate{

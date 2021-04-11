@@ -271,9 +271,9 @@ export default {
 			areaData: [],
 			isJD:'',
 			isYD:'',
-			isStaff:'',
-			isAgent:'',
-			isMiddleman:''
+			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
+			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
+			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
 		};
 	},
 	created() {},
@@ -309,9 +309,6 @@ export default {
 		}
 		this.isJD = this.$bit.isJDFn(this.data,this.ywdy.hddy);
 		this.isYD = this.$bit.isYDFn(this.data,this.ywdy.hddy);
-		this.isStaff = this.$bit.isStaffFn(this.data,this.ywdy.hddy);
-		this.isAgent = this.$bit.isAgentFn(this.data,this.ywdy.hddy);
-		this.isMiddleman = this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy);
 		this.isLoad = false;
 	},
 	methods: {

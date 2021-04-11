@@ -14,134 +14,136 @@
 					<div class="modules-content"></div>
 				</template>
 				<template v-if="data.yd_gr.length > 0">
-					<div class="modules-content" v-for="(gr, index) in data.yd_gr" :key="'index_yd_gr' + index">
-						<v-card outlined v-if="gr.qllb == ywdy.hddy.hdczqllb">
-							<div class="tool-btn-div" v-if="canEdit() && isStaff == '是'">
-								<template v-if="gr.grlb.indexOf('代理') != -1&&externalDevices">
-									<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
-								</template>
-								<template>
-									<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
-								</template>
-								<template v-if="gr.grlb.indexOf('代理') != -1">
-									<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-								</template>
-							</div>
-							<v-card-text class="pa-1 pb-3 pt-1">
-								<span class="tip-span" v-if="gr.grlb == '出让方' && $bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb)">
-									根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。
-								</span>
-								<v-row class="pa-0 ma-0">
-									<!-- 权利人 -->
-									<template v-if="gr.grlb == '出让方' || gr.grlb == '抵押人' || gr.grlb == '出租方' || gr.grlb == '被限制方'">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb != '抵押权'">
-											<bit-select disabled auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="证件名称" v-model="gr.zjlb"></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input></v-col>
-										<template v-if="isStaff=='是'">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="电话号码" v-model="gr.lxdh" :rules="formRules.NOEmpty"
-												></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
-												<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="微信号" v-model="gr.wxno" :rules="formRules.NOEmpty"
-												></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="联系地址" v-model="gr.dz" :rules="formRules.NOEmpty"
-												></bit-input>
-											</v-col>
-										</template>
-										<template v-else>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)"><bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="联系地址" v-model="gr.dz"></bit-input></v-col>
-										</template>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb) && $bitconfig.showJYZXZ()">
-											<bit-select
-												:disabled="!canEdit() && +gr.sfyx != 1"
-												required
-												auto-grow
-												label="交易者性质"
-												v-model="gr.jyzxz"
-												:items="tempSelectList.grxz"
-												itemValue="dickey"
-												itemText="dickey"
-												noDefault
-												:rules="formRules.NOEmpty"
-											></bit-select>
-										</v-col>
-										<!-- 房屋套次  20210319 根据实际情况 已登含本次交易房屋-->
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
-											<bit-radio
-												:disabled="!canEdit() && +gr.sfyx != 1"
-												:required="canEdit() || gr.sfyx == 1"
-												auto-grow
-												label="房屋套次"
-												v-model="gr.jtzfts"
-												:items="[{ dicKey: '1', dicValue: '一套' }, { dicKey: '2', dicValue: '二套' }, { dicKey: '3', dicValue: '三套及以上' }]"
-												itemValue="dicKey"
-												itemText="dicValue"
-												hint="含本次交易房屋"
-											></bit-radio>
-										</v-col>
-										<!-- 家庭成员 -->
-										<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是')">
-											<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)"></familyMembersStaff>
-										</template>
-										<template v-else-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isBRFn(gr)&& $bit.isGRFn(gr.zjlb)">
-											<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman"></familyMembers>
-										</template>
+					<template v-for="(gr, index) in data.yd_gr">
+						<div class="modules-content" v-if="gr.qllb == ywdy.hddy.hdczqllb" :key="'index_yd_gr' + index">
+							<v-card outlined>
+								<div class="tool-btn-div" v-if="canEdit() && isStaff == '是'">
+									<template v-if="gr.grlb.indexOf('代理') != -1&&externalDevices">
+										<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
 									</template>
-									<!-- 经办人 -->
+									<template>
+										<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+									</template>
 									<template v-if="gr.grlb.indexOf('代理') != -1">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb != '抵押权'">
-											<bit-select
-												:disabled="!canEdit() && +gr.sfyx != 1"
-												required
-												auto-grow
-												label="角色"
-												v-model="gr.grlb"
-												:items="dllbOpts"
-												itemValue="dicKey"
-												itemText="dicValue"
-											></bit-select>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="代理人全称" v-model="gr.grqch"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select
-												:disabled="!canEdit() && +gr.sfyx != 1" 
-												noDefault
-												required 
-												auto-grow 
-												label="证件名称" 
-												v-model="gr.zjlb" 
-												:items="tempSelectList.zjzl_ty" 
-												itemValue="dickey" 
-												itemText="dicvalue" 
-												:rules="formRules.NOEmpty"
-											></bit-select>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
-										</v-col>
+										<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 									</template>
-								</v-row>
-							</v-card-text>
-						</v-card>
-					</div>
+								</div>
+								<v-card-text class="pa-1 pb-3 pt-1">
+									<span class="tip-span" v-if="gr.grlb == '出让方' && $bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb)">
+										根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。
+									</span>
+									<v-row class="pa-0 ma-0">
+										<!-- 权利人 -->
+										<template v-if="gr.grlb == '出让方' || gr.grlb == '抵押人' || gr.grlb == '出租方' || gr.grlb == '被限制方'">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb != '抵押权'">
+												<bit-select disabled auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch"></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="证件名称" v-model="gr.zjlb"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input></v-col>
+											<template v-if="isStaff=='是'">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="电话号码" v-model="gr.lxdh" :rules="formRules.NOEmpty"
+													></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
+													<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="微信号" v-model="gr.wxno" :rules="formRules.NOEmpty"
+													></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="联系地址" v-model="gr.dz" :rules="formRules.NOEmpty"
+													></bit-input>
+												</v-col>
+											</template>
+											<template v-else>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)"><bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="联系地址" v-model="gr.dz"></bit-input></v-col>
+											</template>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb) && $bitconfig.showJYZXZ()">
+												<bit-select
+													:disabled="!canEdit() && +gr.sfyx != 1"
+													required
+													auto-grow
+													label="交易者性质"
+													v-model="gr.jyzxz"
+													:items="tempSelectList.grxz"
+													itemValue="dickey"
+													itemText="dickey"
+													noDefault
+													:rules="formRules.NOEmpty"
+												></bit-select>
+											</v-col>
+											<!-- 房屋套次  20210319 根据实际情况 已登含本次交易房屋-->
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+												<bit-radio
+													:disabled="!canEdit() && +gr.sfyx != 1"
+													:required="canEdit() || gr.sfyx == 1"
+													auto-grow
+													label="房屋套次"
+													v-model="gr.jtzfts"
+													:items="[{ dicKey: '1', dicValue: '一套' }, { dicKey: '2', dicValue: '二套' }, { dicKey: '3', dicValue: '三套及以上' }]"
+													itemValue="dicKey"
+													itemText="dicValue"
+													hint="含本次交易房屋"
+												></bit-radio>
+											</v-col>
+											<!-- 家庭成员 -->
+											<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是')">
+												<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembersStaff>
+											</template>
+											<template v-else-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isBRFn(gr)&& $bit.isGRFn(gr.zjlb)">
+												<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembers>
+											</template>
+										</template>
+										<!-- 经办人 -->
+										<template v-if="gr.grlb.indexOf('代理') != -1">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb != '抵押权'">
+												<bit-select
+													:disabled="!canEdit() && +gr.sfyx != 1"
+													required
+													auto-grow
+													label="角色"
+													v-model="gr.grlb"
+													:items="dllbOpts"
+													itemValue="dicKey"
+													itemText="dicValue"
+												></bit-select>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="代理人全称" v-model="gr.grqch"></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select
+													:disabled="!canEdit() && +gr.sfyx != 1" 
+													noDefault
+													required 
+													auto-grow 
+													label="证件名称" 
+													v-model="gr.zjlb" 
+													:items="tempSelectList.zjzl_ty" 
+													itemValue="dickey" 
+													itemText="dicvalue" 
+													:rules="formRules.NOEmpty"
+												></bit-select>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+											</v-col>
+										</template>
+									</v-row>
+								</v-card-text>
+							</v-card>
+						</div>
+					</template>
 				</template>
 			</v-form>
 		</div>
@@ -229,9 +231,9 @@ export default {
 			versionType: window.baseConfig.versionType,
 			grlbOpts: [],
 			dllbOpts: [],
-			isStaff: this.$bit.isStaffFn(this.data, this.ywdy.hddy),
+			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
+			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
 			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy),
-			isMiddleman: this.$bit.isMiddlemanFn(this.data, this.ywdy.hddy),
 			//新增
 			scanShow: false,
 			grInfo: null,
@@ -401,6 +403,8 @@ export default {
 					if(params.name=='signbitKycFn'){
 						arr.unshift({
 							zjmc:'现场照',
+							czzt: gr.grqch,
+						    czztdm: gr.zjhm,
 							imgdata:res.value.cameraImage
 						})
 					}

@@ -1,197 +1,127 @@
 <template>
-  <!-- 水电气 -->
+  <!-- 水电气有线电视 -->
   <div class="modules-div">
     <v-form ref="form_gh2" lazy-validation>
       <div v-if="!notitle" class="bit-title">
         <bit-title :title="title"></bit-title>
       </div>
       <div class="modules-content">
-        <v-card outlined>
-          <span
-            class="pt-2"
-            style="margin-left: 16px; color: #aaa; display: inline-block"
-          >
-            线上过户时需填写,如不需要线上过户请勿填写
-          </span>
-          <v-card-text class="pa-1 pb-3">
-            <v-row class="pa-0 ma-0">
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  auto-grow
-                  label="自来水用户号"
-                  :disabled="!canEdit()"
-                  @change="selectWaterData"
-                  v-model="water.account"
-                ></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  auto-grow
-                  label="自来水用户坐落"
-                  disabled
-                  v-model="water.zl"
-                ></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  auto-grow
-                  label="自来水用户余额"
-                  suffix="元"
-                  disabled
-                  v-model="water.ye"
-                ></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <div
-                  style="display: flex; align-items: center"
-                  v-if="canEdit()"
-                >
-                  <v-checkbox
-                    class="mx-2"
-                    :disabled="+water.sfyx != 1"
-                  ></v-checkbox>
-                  <span style="font-size: 16px">
-                    我已确认以上自来水用户号及信息无误,同意线上过户
-                  </span>
-                </div>
-                <div v-else>
-                  <div  v-if="versionType.indexOf('盐城')!=-1&&water.account!=''&&this.confirm.isJD=='是'" style="display: flex; align-items: center">
-                    <!-- 和佟海洋确认过,需要买方可以查看过户合同,不同意则点击不同意按钮即可 -->
-                    <span style="font-size: 16px;margin-left:4px">
-                      线上过户前,请仔细查看<a href="javascript:;" @click.stop="seeWaterAgreement">《自来水用户过户协议》</a>
-                    </span>
-                  </div>
-                </div>
-              </v-col>
-            </v-row>
-            <v-row class="pa-0 ma-0">
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  auto-grow
-                  label="供电用户号"
-                  :disabled="!canEdit()"
-                  @change="selectElectricityData"
-                  v-model="electricity.account"
-                ></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  auto-grow
-                  label="供电用户坐落"
-                  disabled
-                  v-model="electricity.zl"
-                ></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  auto-grow
-                  label="供电用户余额"
-                  suffix="元"
-                  disabled
-                  v-model="electricity.ye"
-                ></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <div
-                  style="display: flex; align-items: center"
-                  v-if="canEdit()"
-                >
-                  <v-checkbox
-                    class="mx-2"
-                    :disabled="+electricity.sfyx != 1"
-                  ></v-checkbox>
-                  <span style="font-size: 16px">
-                    我已确认以上供电用户号及信息无误,同意线上过户
-                  </span>
-                </div>
-              </v-col>
-            </v-row>
-            <v-row class="pa-0 ma-0">
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  auto-grow
-                  label="燃气用户号"
-                  :disabled="!canEdit()"
-                  @change="selectGasData"
-                  v-model="gas.account"
-                ></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  auto-grow
-                  label="燃气用户坐落"
-                  disabled
-                  v-model="gas.zl"
-                ></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  auto-grow
-                  label="燃气用户余额"
-                  suffix="元"
-                  disabled
-                  v-model="gas.ye"
-                ></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <div
-                  style="display: flex; align-items: center"
-                  v-if="canEdit()"
-                >
-                  <v-checkbox
-                    class="mx-2"
-                    :disabled="+gas.sfyx != 1"
-                  ></v-checkbox>
-                  <span style="font-size: 16px">
-                    我已确认以上燃气用户号及信息无误,同意线上过户
-                  </span>
-                </div>
-              </v-col>
-            </v-row>
-            <v-row class="pa-0 ma-0">
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  auto-grow
-                  label="有线电视用户号"
-                  :disabled="!canEdit()"
-                  @change="selectTvData"
-                  v-model="tv.account"
-                ></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  auto-grow
-                  label="有线电视用户坐落"
-                  disabled
-                  v-model="tv.zl"
-                ></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  auto-grow
-                  label="有线电视用户余额"
-                  suffix="元"
-                  disabled
-                  v-model="tv.ye"
-                ></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <div
-                  style="display: flex; align-items: center"
-                  v-if="canEdit()"
-                >
-                  <v-checkbox
-                    class="mx-2"
-                    :disabled="+tv.sfyx != 1"
-                  ></v-checkbox>
-                  <span style="font-size: 16px">
-                    我已确认以上有线电视用户号及信息无误,同意线上过户
-                  </span>
-                </div>
-              </v-col>
-            </v-row>
-          </v-card-text>
-        </v-card>
+				<!-- 水 -->
+				<v-card outlined class="mb-2">
+				  <span class="pt-2" style="margin-left: 16px; color: #aaa; display: inline-block">
+				    线上过户时需填写,如不需要线上过户请勿填写
+				  </span>
+				  <v-card-text class="pa-1 pb-3">
+				    <v-row class="pa-0 ma-0">
+				      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+				        <bit-input
+				          auto-grow
+				          label="自来水用户号"
+				          :disabled="!canEdit()"
+				          v-model="water.accountNo"
+									@change="changeFn(water)"
+				        ></bit-input>
+				      </v-col>
+							
+				      <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+				        <div style="display: flex; align-items: center">
+				          <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" v-model="water.sfyx" value="1" :disabled="water.accountNo==''" :checked="water.accountNo!=''&&water.sfyx=='1'" ></v-checkbox>
+				          <span style="font-size: 16px">
+				            <!-- 我已确认以上自来水用户号及信息无误,同意<span style="color: #1976d2;cursor: pointer;">《自来水用户过户协议》</span>及线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span> -->
+										我已确认以上自来水用户号及信息无误,同意线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span>
+									</span>
+				        </div>
+				      </v-col>
+				    </v-row>
+				  </v-card-text>
+				</v-card>
+				<!-- 电 -->
+				<v-card outlined class="mb-2">
+				  <span class="pt-2" style="margin-left: 16px; color: #aaa; display: inline-block">
+				    线上过户时需填写,如不需要线上过户请勿填写
+				  </span>
+				  <v-card-text class="pa-1 pb-3">
+				    <v-row class="pa-0 ma-0">
+				      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+				        <bit-input
+				          auto-grow
+				          label="供电用户号"
+				          :disabled="!canEdit()"
+				          v-model="electricity.accountNo"
+				    			@change="changeFn(electricity)"
+				        ></bit-input>
+				      </v-col>
+				    	
+				      <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+				        <div style="display: flex; align-items: center">
+				          <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" v-model="electricity.sfyx" value="1" :disabled="electricity.accountNo==''" :checked="electricity.accountNo!=''&&electricity.sfyx=='1'" ></v-checkbox>
+				          <span style="font-size: 16px">
+				            <!-- 我已确认以上供电用户号及信息无误,同意<span style="color: #1976d2;cursor: pointer;">《供电用户过户协议》</span>及线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span> -->
+										我已确认以上自来水用户号及信息无误,同意线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span>
+									</span>
+				        </div>
+				      </v-col>
+				    </v-row>
+				  </v-card-text>
+				</v-card>
+				<!-- 气 -->
+				<v-card outlined class="mb-2">
+				  <span class="pt-2" style="margin-left: 16px; color: #aaa; display: inline-block">
+				    线上过户时需填写,如不需要线上过户请勿填写
+				  </span>
+				  <v-card-text class="pa-1 pb-3">
+				    <v-row class="pa-0 ma-0">
+				      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+				        <bit-input
+				          auto-grow
+				          label="燃气用户号"
+				          :disabled="!canEdit()"
+				          v-model="gas.accountNo"
+				    			@change="changeFn(gas)"
+				        ></bit-input>
+				      </v-col>
+				    	
+				      <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+				        <div style="display: flex; align-items: center">
+				          <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" v-model="gas.sfyx" value="1" :disabled="gas.accountNo==''" :checked="gas.accountNo!=''&&gas.sfyx=='1'" ></v-checkbox>
+				          <span style="font-size: 16px">
+				            <!-- 我已确认以上燃气用户号及信息无误,同意<span style="color: #1976d2;cursor: pointer;">《燃气用户过户协议》</span>及线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span> -->
+										我已确认以上自来水用户号及信息无误,同意线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span>
+									</span>
+				        </div>
+				      </v-col>
+				    </v-row>
+				  </v-card-text>
+				</v-card>
+				<!-- 有线电视 -->
+				<v-card outlined class="mb-2">
+				  <span class="pt-2" style="margin-left: 16px; color: #aaa; display: inline-block">
+				    线上过户时需填写,如不需要线上过户请勿填写
+				  </span>
+				  <v-card-text class="pa-1 pb-3">
+				    <v-row class="pa-0 ma-0">
+				      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+				        <bit-input
+				          auto-grow
+				          label="有线电视用户号"
+				          :disabled="!canEdit()"
+				          v-model="tv.accountNo"
+				    			@change="changeFn(tv)"
+				        ></bit-input>
+				      </v-col>
+				    	
+				      <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+				        <div style="display: flex; align-items: center">
+				          <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" v-model="tv.sfyx" value="1" :disabled="tv.accountNo==''" :checked="tv.accountNo!=''&&tv.sfyx=='1'" ></v-checkbox>
+				          <span style="font-size: 16px">
+				            <!-- 我已确认以上有线电视用户号及信息无误,同意<span style="color: #1976d2;cursor: pointer;">《有线电视用户过户协议》</span>及线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span> -->
+										我已确认以上自来水用户号及信息无误,同意线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span>
+									</span>
+				        </div>
+				      </v-col>
+				    </v-row>
+				  </v-card-text>
+				</v-card>
       </div>
     </v-form>
   </div>
@@ -246,54 +176,85 @@ export default {
   data() {
     return {
       formRules,
-      water: {
-        ye: "",
-        account: "",
-        sfyx: "0",
-        zl: "",
-      },
-      electricity: {
-        ye: "",
-        account: "",
-        sfyx: "0",
-        zl: "",
-      },
-      gas: {
-        ye: "",
-        account: "",
-        sfyx: "0",
-        zl: "",
-      },
-      tv: {
-        ye: "",
-        account: "",
-        sfyx: "0",
-        zl: "",
-      },
       versionType: window.baseConfig.versionType,
+			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
+			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
+			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy),
+			water:{
+				type:'water',
+				accountNoNo:'',
+				zl: "",
+				ye:'',
+				sfyx: "0"
+			},
+			electricity:{
+				type:'electricity',
+				accountNo:'',
+				zl: "",
+				ye:'',
+				sfyx: "0"
+			},
+			gas:{
+				type:'gas',
+				accountNo:'',
+				zl: "",
+				ye:'',
+				sfyx: "0"
+			},
+			tv:{
+				type:'tv',
+				accountNo:'',
+				zl: "",
+				ye:'',
+				sfyx: "0"
+			}
     };
   },
   created() {
-    this.data.ldgh.forEach((v, i) => {
-      if (v.type === "water") {
-        this.water.account = v.accountNo;
-        this.water.ye = v.ye;
-        //统一展示不动产坐落
-        this.water.zl = this.data.yd_f.zhlist[0].hlist[0].zl;
-      } else if (v.type === "electricity") {
-        this.electricity.account = v.accountNo;
-        this.electricity.ye = v.ye;
-        this.electricity.zl = this.data.yd_f.zhlist[0].hlist[0].zl;
-      } else if (v.type === "gas") {
-        this.gas.account = v.accountNo;
-        this.gas.ye = v.ye;
-        this.gas.zl = this.data.yd_f.zhlist[0].hlist[0].zl;
-      } else {
-        this.tv.account = v.accountNo;
-        this.tv.ye = v.ye;
-        this.tv.zl = this.data.yd_f.zhlist[0].hlist[0].zl;
-      }
-    });
+    //初始赋值
+		let waterExist = false,electricityExist = false,gasExist = false,tvExist = false;
+		this.data.ldgh.forEach(val=>{
+			if(val.type&&val.type==='water'){
+				waterExist = true;
+				if(val.accountNo!=''&&val.accountNo!=null&&val.accountNo!=undefined){
+					val.sfyx = '1';
+				}
+				this.water = val;
+			}
+			if(val.type&&val.type==='electricity'){
+				electricityExist = true;
+				if(val.accountNo!=''&&val.accountNo!=null&&val.accountNo!=undefined){
+					val.sfyx = '1';
+				}
+				this.electricity = val;
+			}
+			if(val.type&&val.type==='gas'){
+				gasExist = true;
+				if(val.accountNo!=''&&val.accountNo!=null&&val.accountNo!=undefined){
+					val.sfyx = '1';
+				}
+				this.gas = val;
+			}
+			if(val.type&&val.type==='tv'){
+				tvExist = true;
+				if(val.accountNo!=''&&val.accountNo!=null&&val.accountNo!=undefined){
+					val.sfyx = '1';
+				}
+				this.tv = val;
+			}
+		})
+		if(!waterExist){
+			this.data.ldgh.push(this.water);
+		}
+		if(!electricityExist){
+			this.data.ldgh.push(this.electricity);
+		}
+		if(!gasExist){
+			this.data.ldgh.push(this.gas);
+		}
+		if(!tvExist){
+			this.data.ldgh.push(this.tv)
+		}
   },
   mounted() {},
   methods: {
@@ -303,183 +264,42 @@ export default {
     validate() {
       return this.$refs.form_gh2.validate();
     },
-    canEdit() {
-      return this.$bit.canEditYDFn(this.data, this.confirm, this.ywdy);
-    },
-    seeWaterAgreement() {
-      this.$bit.router.push("/pdf-view", {
-        pdfUrl: encodeURIComponent(
-          window.baseConfig.baseUrl +
-            `/file/downloadpdf?id=2`
-        ),
-      });
-    },
-    selectWaterData() {
-      if (!this.water.account) {
-        this.water.sfyx = "0";
-        return false;
-      }
-      this.$http
-        .post(
-          "/form/validate/water",
-          {
-            account: this.water.account,
-          },
-          { errorHandle: false }
-        )
-        .then((res) => {
-          this.data.ldgh.forEach((v, i) => {
-            if (v.type == "water") {
-              this.data.ldgh.splice(i, 1);
-            }
-          });
-          this.data.ldgh.push({
-            type: "water",
-            grqch: res.fy.JKFQC,
-            zjhm: res.fy.JKFZJHM,
-            dwqch: res.fy.SKFQC,
-            accountNo: res.fy.YSFZH,
-            zl: res.h.ZL,
-            ye: res.fy.YSFZHYE,
-            sfyx: "1",
-          });
-          this.water.sfyx = "1";
-          this.water.ye = res.fy.YSFZHYE;
-          this.water.zl = res.h.ZL;
-        })
-        .catch((err) => {
-          this.$confirm("账号错误.014MDX", [
-            {
-              text: "知道了",
-            },
-          ]);
-        });
-    },
-    selectElectricityData() {
-      if (!this.electricity.account) {
-        this.electricity.sfyx = "0";
-        return false;
-      }
-      this.$http
-        .post(
-          "/form/validate/electricity",
-          {
-            account: this.electricity.account,
-          },
-          { errorHandle: false }
-        )
-        .then((res) => {
-          console.log(res);
-          this.data.ldgh.forEach((v, i) => {
-            if (v.type == "electricity") {
-              this.data.ldgh.splice(i, 1);
-            }
-          });
-          this.data.ldgh.push({
-            type: "electricity",
-            grqch: res.fy.JKFQC,
-            zjhm: res.fy.JKFZJHM,
-            dwqch: res.fy.SKFQC,
-            accountNo: res.fy.YSFZH,
-            zl: res.h.ZL,
-            ye: res.fy.YSFZHYE,
-            sfyx: "1",
-          });
-          this.electricity.sfyx = "1";
-          this.electricity.ye = res.fy.YSFZHYE;
-          this.electricity.zl = res.h.ZL;
-        })
-        .catch((err) => {
-          this.$confirm("账号错误.014MDX", [
-            {
-              text: "知道了",
-            },
-          ]);
-        });
-    },
-    selectGasData() {
-      if (!this.gas.account) {
-        this.gas.sfyx = "0";
-        return false;
-      }
-      this.$http
-        .post(
-          "/form/validate/gas",
-          {
-            account: this.gas.account,
-          },
-          { errorHandle: false }
-        )
-        .then((res) => {
-          this.data.ldgh.forEach((v, i) => {
-            if (v.type == "gas") {
-              this.data.ldgh.splice(i, 1);
-            }
-          });
-          this.data.ldgh.push({
-            type: "gas",
-            grqch: res.fy.JKFQC,
-            zjhm: res.fy.JKFZJHM,
-            dwqch: res.fy.SKFQC,
-            accountNo: res.fy.YSFZH,
-            zl: res.h.ZL,
-            ye: res.fy.YSFZHYE,
-            sfyx: "1",
-          });
-          this.gas.sfyx = "1";
-          this.gas.ye = res.fy.YSFZHYE;
-          this.gas.zl = res.h.ZL;
-        })
-        .catch((err) => {
-          this.$confirm("账号错误.014MDX", [
-            {
-              text: "知道了",
-            },
-          ]);
-        });
-    },
-    selectTvData() {
-      if (!this.tv.account) {
-        this.tv.sfyx = "0";
-        return false;
-      }
-      this.$http
-        .post(
-          "/form/validate/tv",
-          {
-            account: this.tv.account,
-          },
-          { errorHandle: false }
-        )
-        .then((res) => {
-          this.data.ldgh.forEach((v, i) => {
-            if (v.type == "tv") {
-              this.data.ldgh.splice(i, 1);
-            }
-          });
-          this.data.ldgh.push({
-            type: "tv",
-            grqch: res.fy.JKFQC,
-            zjhm: res.fy.JKFZJHM,
-            dwqch: res.fy.SKFQC,
-            accountNo: res.fy.YSFZH,
-            zl: res.h.ZL,
-            ye: res.fy.YSFZHYE,
-            sfyx: "1",
-          });
-          this.tv.sfyx = "1";
-          this.tv.ye = res.fy.YSFZHYE;
-          this.tv.zl = res.h.ZL;
-        })
-        .catch((err) => {
-          this.$confirm("账号错误.014MDX", [
-            {
-              text: "知道了",
-            },
-          ]);
-        });
-    },
-  },
+		//changeFn
+		changeFn(ldgh){
+			if(ldgh.accountNo==''||ldgh.accountNo==null||ldgh.accountNo==undefined){
+				ldgh.sfyx = '0';
+			}
+		},
+		canEdit() {
+			if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
+				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+					return true;
+				}else{
+					return false;
+				}
+			}else  if (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
+				return false;
+			}else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签') {
+				return false;
+			} else {
+				if (this.isMiddleman == '是') {
+					if (this.confirm.jd_hasty == '是' || this.confirm.yd_hasty == '是') {
+						return false;
+					} else {
+						return true;
+					}
+				} else if (this.isStaff == '是') {
+					if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
+						return true;
+					} else {
+						return false;
+					}
+				} else {
+					return this.$bit.canEditYDFn(this.data, this.confirm);
+				}
+			}
+		}
+  }
 };
 </script>
 <style lang="scss" scoped>

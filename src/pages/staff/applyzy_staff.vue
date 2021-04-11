@@ -144,6 +144,21 @@
 				</template>
 			</template>
 				
+			<!-- 水电气 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+					<template>
+						<v-tab :href="`#tab_gh_0`" :title="'水 电 气 有线电视'">
+							<span>水 电 气 有线电视</span>
+							<span class="bit-hidden">{{initTabFn(`tab_gh_0`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_gh_0`">
+							<gh :ref="`tab_gh_0`" title="水 电 气 有线电视" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+				
 			<!-- 合同维护 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template>
@@ -185,21 +200,6 @@
 							<template v-else>
 								<htyl :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htyl>
 							</template>
-						</v-tab-item>
-					</template>
-				</template>
-			</template>
-			
-			<!-- 水电气 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
-					<template>
-						<v-tab :href="`#tab_gh_0`" :title="'水电气'">
-							<span>水电气</span>
-							<span class="bit-hidden">{{initTabFn(`tab_gh_0`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_gh_0`">
-							<gh :ref="`tab_gh_0`" title="水电气" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
 						</v-tab-item>
 					</template>
 				</template>
@@ -454,6 +454,14 @@ export default {
 							} else {
 								indexModulesData.glywbh = this.ywbh;
 							}
+							if(this.ywdy.hddy.hdczqllb=='限制权'){
+								console.log('限制权：',this.$bit.returnQLRLenFn(indexModulesData,this.ywdy.hddy).jdLen)
+								if(this.$bit.returnQLRLenFn(indexModulesData,this.ywdy.hddy).jdLen==0){
+									indexModulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy);
+									indexModulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy);
+								}
+							}
+							
 							await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
 								if (index == 0) {
 									this.ywbh = res1;
@@ -502,11 +510,7 @@ export default {
 						this.isStaff =  this.$bit.isStaffFn(this.modulesData,this.ywdy.hddy);
 						if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
 							if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).jdLen==0){
-								if(this.ywdy.hddy.hdczqllb=='限制权'){
-									this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy);
-								}else{
-									this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,{});
-								}	
+								this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,{});
 							}
 							if(this.ywdy.hddy.hdczqllb=='所有权'&&this.modulesData.jd_ql.syq.length==0){
 								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
@@ -515,11 +519,7 @@ export default {
 							}else if(this.ywdy.hddy.hdczqllb=='用益权'&&this.modulesData.jd_ql.yyq.length==0){
 								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
 							}else if(this.ywdy.hddy.hdczqllb=='限制权'&&this.modulesData.jd_ql.xzq.length==0){
-								if(this.ywdy.hddy.hdczqllb=='限制权'){
-									this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy);
-								}else{
-									this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
-								}
+								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy);
 							}
 							this.modulesData = this.$bit.initKDXXFn(this.modulesData);
 						}	

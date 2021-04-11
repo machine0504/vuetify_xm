@@ -692,23 +692,25 @@
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
 										
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="质量责任承担主体公司变更名称" v-model="zldb.dbqymcbg" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="质量责任承担主体公司名称" v-model="zldb.dbqymcbg" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="白蚁防治受理单号" v-model="zldb.byfzsldh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="业主名称" v-model="zldb.yzmc" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="担保企业全称" v-model="zldb.dbqymc" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="担保企业经营范围" v-model="zldb.dbqyjyfw" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开发企业名称" v-model="zldb.kfqymc" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="担保企业全称" v-model="zldb.dbqymc" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住所" v-model="zldb.zs" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="通讯地址" v-model="zldb.txdz" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="邮政编码" v-model="zldb.yzbm" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="营业执照注册号" v-model="zldb.yezzzch" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法定代表人姓名" v-model="zldb.fddbrxm" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法定代表人联系电话" v-model="zldb.fddbrlxdh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="授权委托人姓名" v-model="zldb.sqwtrxm" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="授权委托人联系电话" v-model="zldb.sqwtrlxdh" clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="签署时间" v-model="zldb.qssj" :today="false"></bit-date></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="签署地点" v-model="zldb.sqdd" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" disabled v-model="zldb.xh"></bit-input></v-col>
+										<v-row class="pa-0 ma-0" v-if="versionType.indexOf('盐城')==-1">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="业主名称" v-model="zldb.yzmc" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住所" v-model="zldb.zs" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="通讯地址" v-model="zldb.txdz" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="邮政编码" v-model="zldb.yzbm" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="营业执照注册号" v-model="zldb.yezzzch" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法定代表人姓名" v-model="zldb.fddbrxm" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法定代表人联系电话" v-model="zldb.fddbrlxdh" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="授权委托人姓名" v-model="zldb.sqwtrxm" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="授权委托人联系电话" v-model="zldb.sqwtrlxdh" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="签署时间" v-model="zldb.qssj" :today="false"></bit-date></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="签署地点" v-model="zldb.sqdd" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" disabled v-model="zldb.xh"></bit-input></v-col>
+										</v-row>
 									</v-row>
 								</v-card-text>
 							</v-card>
@@ -973,7 +975,6 @@ export default {
 			gcghData:[{}],
 			gytdData:[{}],
 			sgxkData:[{}],
-			gjpjData:[{}],
 			wyptData:[{
 			}],
 			wyglData:[{}],
@@ -1108,26 +1109,6 @@ export default {
 				this.dychcn=null;
 			}
 		},
-		//销售方式改变
-		async xsfsChangeFn(e, param) {
-			console.log("销售方式",param);
-			if(param=="自销"){
-				this.isappear_zx = true;
-				this.isappear_dx = false;
-				this.dxgsqc=null;
-				this.dxgszjhm=null;
-				this.dxgrqch=null;
-				this.dxyddhhm=null;
-			}else if(param=="代销"){
-				this.isappear_zx = false;
-				this.isappear_dx = true;
-				this.zxgrqch=null;
-				this.zxyddhhm=null;
-			}else if(param=="联合销售"){
-				this.isappear_zx = true;
-				this.isappear_dx = true;
-			}
-		},
 		//初始化
 		async init1() {
 			this.Step = 0;
@@ -1142,7 +1123,6 @@ export default {
 			this.gcghData = [{}];
 			this.gytdData = [{}];
 			this.sgxkData = [{}];
-			this.gjpjData =[{}];
 			this.wyptData =[{}];
 			this.wyglData=[{}];
 			this.ysjbqkData=[{}];
@@ -1316,9 +1296,24 @@ export default {
 				console.log("回显四证信息数据4：",this.sgxkData);
 			}
 		},
+
+		//生成业务
+		/* async saveCreatYwFn(callback) {
+			this.baocunFunc(callback,1) 
+		}, */
 		//保存业务
 		async saveFn(callback) {
+			this.baocunFunc(callback,2) 
+		},
+		//提交业务
+		async savesubmitFn(callback) {
+			this.baocunFunc(callback,3) 
+		},
+		
+		//保存方法
+		async baocunFunc(callback,bacunvalue) {
 			await document.activeElement.blur();
+			console.log("====bacunvalue",bacunvalue)
 			if (this.$refs.form.validate()) {
 				await this.$loading.show();
 				let yszjinfo;
@@ -1376,140 +1371,63 @@ export default {
 				data.hd = {};
 				data.hd.ywxlxh = this.selectYwxl;  //业务序号细类
 				data.businessinfo = {};
-
+			
 				data.businessinfo.ysfainfo = {};
+				data.businessinfo.ysfainfo.ysydghz=this.ydghData;
+				data.businessinfo.ysfainfo.ysjsghz=this.gcghData;
+				data.businessinfo.ysfainfo.ystdz=this.gytdData;
+				data.businessinfo.ysfainfo.yssgz=this.sgxkData;
 				
-				let ydghinfo;
-				if(JSON.stringify(this.ydghData[0]) == "{}"){
-					ydghinfo=[];
-				}else{
-					ydghinfo=this.ydghData;
+				let wyptinfo=[];
+				for(let i = 0; this.wyptData.length > i; i++){
+					this.wyptData[i].gdwyyfmj = this.gdwyyfmj;
+					this.wyptData[i].hdwyyfmj = this.hdwyyfmj;
+					this.wyptData[i].pjjdctcksl = this.pjjdctcksl;
+					this.wyptData[i].snjdctcwsl = this.snjdctcwsl;
+					this.wyptData[i].qtsm = this.qtsm;
+					this.wyptData[i].htbh = this.htbh;
+					this.wyptData[i].pjqk = this.pjqk;
+				    wyptinfo.push(this.wyptData[i]);
 				}
-				
-				let gcghinfo;
-				if(JSON.stringify(this.gcghData[0]) == "{}"){
-					gcghinfo=[];
-				}else{
-					gcghinfo=this.gcghData;
-				}
-				
-				let gytdinfo;
-				if(JSON.stringify(this.gytdData[0]) == "{}"){
-					gytdinfo=[];
-				}else{
-					gytdinfo=this.gytdData;
-				}
-				
-				let sgxkinfo;
-				if(JSON.stringify(this.sgxkData[0]) == "{}"){
-					sgxkinfo=[];
-				}else{
-					sgxkinfo=this.sgxkData;
-				}
-				
-				let gjpjinfo;
-				if(JSON.stringify(this.gjpjData[0]) == "{}"){
-					gjpjinfo=[];
-				}else{
-					gjpjinfo=this.gjpjData;
-				}
-
-				let wyptinfo;
-				if(JSON.stringify(this.wyptData[0]) == "{}"){
-					wyptinfo=[];
-				}else{
-					wyptinfo=[];
-					for(let i = 0; this.wyptData.length > i; i++){
-						this.wyptData[i].gdwyyfmj = this.gdwyyfmj;
-						this.wyptData[i].hdwyyfmj = this.hdwyyfmj;
-						this.wyptData[i].pjjdctcksl = this.pjjdctcksl;
-						this.wyptData[i].snjdctcwsl = this.snjdctcwsl;
-						this.wyptData[i].qtsm = this.qtsm;
-						this.wyptData[i].htbh = this.htbh;
-						this.wyptData[i].pjqk = this.pjqk;
-					    wyptinfo.push(this.wyptData[i]);
-					}
-					
-				}
-				
-				let wyglinfo;
-				if(JSON.stringify(this.wyglData[0]) == "{}"){
-					wyglinfo=[];
-				}else{
-					wyglinfo=this.wyglData;
-				}
-				
-				let ysjbqkinfo;
-				if(JSON.stringify(this.ysjbqkData[0]) == "{}"){
-					ysjbqkinfo=[];
-				}else{
-					ysjbqkinfo=[];
-					for(let i = 0; this.ysjbqkData.length > i; i++){
-						this.ysjbqkData[i].tddy = this.tddy;
-						this.ysjbqkData[i].dyzh = this.dyzh;
-						this.ysjbqkData[i].dyqr = this.dyqr;
-						this.ysjbqkData[i].dyqrtyrq = this.dyqrtyrq;
-						this.ysjbqkData[i].dyqrtyzh = this.dyqrtyzh;
-						this.ysjbqkData[i].cwqk = this.cwqk;
-						this.ysjbqkData[i].cwsm = this.cwsm;
-						this.ysjbqkData[i].dyzhcn = this.dyzhcn;
-						this.ysjbqkData[i].dychcn = this.dychcn;
-						this.ysjbqkData[i].ycgs = this.ycgs;
-						this.ysjbqkData[i].sfwx = this.sfwx;
-						this.ysjbqkData[i].bcsm = this.bcsm;
-						this.ysjbqkData[i].zxcn = this.zxcn;
-						
-						this.ysjbqkData[i].xsfs = this.xsfs;
-						this.ysjbqkData[i].xsdd = this.xsdd;
-						this.ysjbqkData[i].xffs = this.xffs;
-						this.ysjbqkData[i].zxgrqch = this.zxgrqch;
-						this.ysjbqkData[i].zxyddhhm = this.zxyddhhm;
-						this.ysjbqkData[i].dxgsqc = this.dxgsqc;
-						this.ysjbqkData[i].dxgszjhm = this.dxgszjhm;
-						this.ysjbqkData[i].dxgrqch = this.dxgrqch;
-						this.ysjbqkData[i].dxyddhhm = this.dxyddhhm;
-						
-						this.ysjbqkData[i].ywjgba= this.ywjgba;
-						this.ysjbqkData[i].jgbawjh= this.jgbawjh;
-						this.ysjbqkData[i].pzbm= this.pzbm;
-						this.ysjbqkData[i].tbsm= this.tbsm;
-					    ysjbqkinfo.push(this.ysjbqkData[i]);
-					}
-				}
-								
-				let zldbinfo;
-				if(JSON.stringify(this.zldbData[0]) == "{}"){
-					zldbinfo=[];
-				}else{
-					zldbinfo=this.zldbData;
-				}
-				
-				let ysjninfo;
-				if(JSON.stringify(this.ysjnData[0]) == "{}"){
-					ysjninfo=[];
-				}else{
-					ysjninfo=this.ysjnData;
-				}
-				
-				let yshbinfo;
-				if(JSON.stringify(this.yshbData[0]) == "{}"){
-					yshbinfo=[];
-				}else{
-					yshbinfo=this.yshbData;
-				}
-				
-				data.businessinfo.ysfainfo.ysydghz=ydghinfo;
-				data.businessinfo.ysfainfo.ysjsghz=gcghinfo;
-				data.businessinfo.ysfainfo.ystdz=gytdinfo;
-				data.businessinfo.ysfainfo.yssgz=sgxkinfo;
-				data.businessinfo.ysfainfo.ysgjpt=gjpjinfo;
 				data.businessinfo.ysfainfo.ysptjs=wyptinfo;
-				data.businessinfo.ysfainfo.yswygl=wyglinfo;
+				data.businessinfo.ysfainfo.yswygl=this.wyglData;
+				let ysjbqkinfo=[];
+				for(let i = 0; this.ysjbqkData.length > i; i++){
+					this.ysjbqkData[i].tddy = this.tddy;
+					this.ysjbqkData[i].dyzh = this.dyzh;
+					this.ysjbqkData[i].dyqr = this.dyqr;
+					this.ysjbqkData[i].dyqrtyrq = this.dyqrtyrq;
+					this.ysjbqkData[i].dyqrtyzh = this.dyqrtyzh;
+					this.ysjbqkData[i].cwqk = this.cwqk;
+					this.ysjbqkData[i].cwsm = this.cwsm;
+					this.ysjbqkData[i].dyzhcn = this.dyzhcn;
+					this.ysjbqkData[i].dychcn = this.dychcn;
+					this.ysjbqkData[i].ycgs = this.ycgs;
+					this.ysjbqkData[i].sfwx = this.sfwx;
+					this.ysjbqkData[i].bcsm = this.bcsm;
+					this.ysjbqkData[i].zxcn = this.zxcn;
+					
+					this.ysjbqkData[i].xsfs = this.xsfs;
+					this.ysjbqkData[i].xsdd = this.xsdd;
+					this.ysjbqkData[i].xffs = this.xffs;
+					this.ysjbqkData[i].zxgrqch = this.zxgrqch;
+					this.ysjbqkData[i].zxyddhhm = this.zxyddhhm;
+					this.ysjbqkData[i].dxgsqc = this.dxgsqc;
+					this.ysjbqkData[i].dxgszjhm = this.dxgszjhm;
+					this.ysjbqkData[i].dxgrqch = this.dxgrqch;
+					this.ysjbqkData[i].dxyddhhm = this.dxyddhhm;
+					
+					this.ysjbqkData[i].ywjgba= this.ywjgba;
+					this.ysjbqkData[i].jgbawjh= this.jgbawjh;
+					this.ysjbqkData[i].pzbm= this.pzbm;
+					this.ysjbqkData[i].tbsm= this.tbsm;
+					ysjbqkinfo.push(this.ysjbqkData[i]);
+				}
 				data.businessinfo.ysfainfo.ysjbqk=ysjbqkinfo;
 				data.businessinfo.ysfainfo.ysyszj=yszjinfo;
-				data.businessinfo.ysfainfo.yszldb=zldbinfo;
-				data.businessinfo.ysfainfo.ysjn=ysjninfo;
-				data.businessinfo.ysfainfo.yshb=yshbinfo;
+				data.businessinfo.ysfainfo.yszldb=this.zldbData;
+				data.businessinfo.ysfainfo.ysjn=this.ysjnData;
+				data.businessinfo.ysfainfo.yshb=this.yshbData; 
 					//将登人
 				data.jd_gr = [];
 				for(let i = 0;this.jdrData.length > i; i++){
@@ -1524,7 +1442,7 @@ export default {
 					aaa.wxno = this.jdrData[i].wxno;
 					data.jd_gr.push(aaa);
 				}
-
+			
 					//将登权利（从将登人里面取得）
 				data.jd_ql = {};
 				data.jd_ql.syq = [];
@@ -1542,12 +1460,12 @@ export default {
 						syq.bcysmj = this.bcysmj;
 						syq.bcysts = this.bcysts;
 						// syq.wqqk = this.jdrData[i].wqqk;
-
+			
 						data.jd_ql.syq.push(syq);
 					}
 				}
-
-
+			
+			
 					//将登房
 				data.jd_f = {};
 				let zlist = this.zhlist
@@ -1556,9 +1474,14 @@ export default {
 					// console.log(zlist)
 					let hlist = [];
 					zlist[i].xqyh = zlist[i].xq
+					for(let k = 0; this.zxhItems.length > k; k++){
+						zlist[i].zxh=parseInt(this.zxhItems[k].zxh);
+					}
+					
 					for(let j = 0; zlist[i].hlist.length > j; j++){
 						for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
 							for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
+								zlist[i].hlist[j].c[k].h[l].zxh=zlist[i].zxh
 								hlist.push(zlist[i].hlist[j].c[k].h[l])
 							}
 						}
@@ -1566,312 +1489,49 @@ export default {
 					
 					zlist[i].hlist = hlist
 				}
+				
 				data.jd_f.zhlist = zlist;
 				data.zjr = [];
 				console.log("data---------")
-				console.log("yszjData",this.yszjData);
-				for(let i = 0; yszjinfo.length > i; i++){
-					if(yszjinfo[i].yh!=null &&yszjinfo[i].jgyhzh!=null &&yszjinfo[i].jgxybh!=null &&yszjinfo[i].jged!=null){
-						let confirmData = {
-							"ywbh": this.ywbh,
-							"jgxyh": yszjinfo[i].jgxybh,
-							"sm": "验证主账户信息",
-							"kfqymc": data.jd_gr[0].grqch,
-							"kfqyzjlx": data.jd_gr[0].zjlb,
-							"kfqyzjhm": data.jd_gr[0].zjhm,
-							"jgyh": yszjinfo[i].yh,
-							"jgyhbm": "",
-							"jgzh": yszjinfo[i].jgyhzh,
-							"jgje": yszjinfo[i].jged ,
-							"jglx": "首付款监管",
-							"hjVersion":window.baseConfig.versionType
-						};
-						console.log("验证监管账号参数：",confirmData)
-						await this.$http.post("spfzjjg/checkJgzh",confirmData).then(async res => {
-							await this.$loading.hide();
-							console.log("资金监管验证结果：",res);
-						}).catch(async error => {
-							 await this.$loading.hide();
-							 console.log("222222");
-						});
-					}
-				}
-				console.log(data)
-				await this.$api.saveData(data).then(async res => {
-						this.ywbh = res;
-						await this.queryDetail(res);
-						for(let i = 0; this.zhlist.length > i; i++){
-							
-							var a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
-							this.zhlist[i].hlist = a
-						}
-						await this.$message.success('保存成功!');
-						callback();
-						
-					}).catch(async err => {
-						await this.$loading.hide();
-					});
-			} else {
-				// await this.$bit.scrollToErr();
-				await this.$scrollToError();
-			}
-		},
-		
-		//保存业务
-		async savesubmitFn(callback) {
-			await document.activeElement.blur();
-			if (this.$refs.form.validate()) {
-				await this.$loading.show();
-				let yszjinfo;
-				if(JSON.stringify(this.yszjData[0]) == "{}"){
-					yszjinfo=[];
-					this.Step = 11;
-					await this.$message.error('请填写预售资金监管信息！。008ZYX');
-					await this.$loading.hide();
-					return false;
-				}else{
-					yszjinfo=[];
-					for(let i = 0; this.yszjData.length > i; i++){
-						this.yszjData[i].yh = this.yh;
-						this.yszjData[i].jgyhzh = this.jgyhzh;
-						this.yszjData[i].jgxybh = this.jgxybh;
-					    yszjinfo.push(this.yszjData[i]);
-					}
-					console.log("yushou资金",yszjinfo)
+				
+				if(bacunvalue==2){
+					console.log("yszjData",this.yszjData);
 					for(let i = 0; yszjinfo.length > i; i++){
-						if(yszjinfo[i].yh==null || yszjinfo[i].jgyhzh==null || yszjinfo[i].jgxybh==null || yszjinfo[i].jged==null){
-							console.log("yushou资金ssss",yszjinfo[i].zh)
-							if(yszjinfo[i].yh==null){
-								this.Step = 11;
-								await this.$message.error('请填写监管银行。008ZYX');
+						if(yszjinfo[i].yh!=null &&yszjinfo[i].jgyhzh!=null &&yszjinfo[i].jgxybh!=null &&yszjinfo[i].jged!=null){
+							let confirmData = {
+								"ywbh": this.ywbh,
+								"jgxyh": yszjinfo[i].jgxybh,
+								"sm": "验证主账户信息",
+								"kfqymc": data.jd_gr[0].grqch,
+								"kfqyzjlx": data.jd_gr[0].zjlb,
+								"kfqyzjhm": data.jd_gr[0].zjhm,
+								"jgyh": yszjinfo[i].yh,
+								"jgyhbm": "",
+								"jgzh": yszjinfo[i].jgyhzh,
+								"jgje": yszjinfo[i].jged ,
+								"jglx": "首付款监管",
+								"hjVersion":window.baseConfig.versionType
+							};
+							console.log("验证监管账号参数：",confirmData)
+							await this.$http.post("spfzjjg/checkJgzh",confirmData).then(async res => {
 								await this.$loading.hide();
-								return false;
-							}else if(yszjinfo[i].jgyhzh==null){
-								this.Step = 11;
-								await this.$message.error('请填写监管银行账号。008ZYX');
-								await this.$loading.hide();
-								return false;
-							}else if(yszjinfo[i].jgxybh==null){
-								this.Step = 11;
-								await this.$message.error('请填写监管协议编号。008ZYX');
-								await this.$loading.hide();
-								return false;
-							}else if(yszjinfo[i].jged==null){
-								this.Step = 11;
-								await this.$message.error('请填写监管额度。008ZYX');
-								await this.$loading.hide();
-								return false;
-							}
+								console.log("资金监管验证结果：",res);
+							}).catch(async error => {
+								 await this.$loading.hide();
+								 console.log("222222");
+							});
 						}
 					}
 				}
-				if (callback == void 0) {
-					callback = () => {};
-				}
-				//组装数据
-				let data = {};
-				data.ywbh = this.ywbh;
-				data.ywxh = this.ywxh;
-					//活动
-				data.hd = {};
-				data.hd.ywxlxh = this.selectYwxl;  //业务序号细类
-				data.businessinfo = {};
-		
-				data.businessinfo.ysfainfo = {};
 				
-				let ydghinfo;
-				if(JSON.stringify(this.ydghData[0]) == "{}"){
-					ydghinfo=[];
-				}else{
-					ydghinfo=this.ydghData;
-				}
-				
-				let gcghinfo;
-				if(JSON.stringify(this.gcghData[0]) == "{}"){
-					gcghinfo=[];
-				}else{
-					gcghinfo=this.gcghData;
-				}
-				
-				let gytdinfo;
-				if(JSON.stringify(this.gytdData[0]) == "{}"){
-					gytdinfo=[];
-				}else{
-					gytdinfo=this.gytdData;
-				}
-				
-				let sgxkinfo;
-				if(JSON.stringify(this.sgxkData[0]) == "{}"){
-					sgxkinfo=[];
-				}else{
-					sgxkinfo=this.sgxkData;
-				}
-				
-				let gjpjinfo;
-				if(JSON.stringify(this.gjpjData[0]) == "{}"){
-					gjpjinfo=[];
-				}else{
-					gjpjinfo=this.gjpjData;
-				}
-		
-				let wyptinfo;
-				if(JSON.stringify(this.wyptData[0]) == "{}"){
-					wyptinfo=[];
-				}else{
-					wyptinfo=[];
-					for(let i = 0; this.wyptData.length > i; i++){
-						this.wyptData[i].gdwyyfmj = this.gdwyyfmj;
-						this.wyptData[i].hdwyyfmj = this.hdwyyfmj;
-						this.wyptData[i].pjjdctcksl = this.pjjdctcksl;
-						this.wyptData[i].snjdctcwsl = this.snjdctcwsl;
-						this.wyptData[i].qtsm = this.qtsm;
-						this.wyptData[i].htbh = this.htbh;
-						this.wyptData[i].pjqk = this.pjqk;
-					    wyptinfo.push(this.wyptData[i]);
-					}
-					
-				}
-				
-				let wyglinfo;
-				if(JSON.stringify(this.wyglData[0]) == "{}"){
-					wyglinfo=[];
-				}else{
-					wyglinfo=this.wyglData;
-				}
-				
-				let ysjbqkinfo;
-				if(JSON.stringify(this.ysjbqkData[0]) == "{}"){
-					ysjbqkinfo=[];
-				}else{
-					ysjbqkinfo=[];
-					for(let i = 0; this.ysjbqkData.length > i; i++){
-						this.ysjbqkData[i].tddy = this.tddy;
-						this.ysjbqkData[i].dyzh = this.dyzh;
-						this.ysjbqkData[i].dyqr = this.dyqr;
-						this.ysjbqkData[i].dyqrtyrq = this.dyqrtyrq;
-						this.ysjbqkData[i].dyqrtyzh = this.dyqrtyzh;
-						this.ysjbqkData[i].cwqk = this.cwqk;
-						this.ysjbqkData[i].cwsm = this.cwsm;
-						this.ysjbqkData[i].dyzhcn = this.dyzhcn;
-						this.ysjbqkData[i].dychcn = this.dychcn;
-						this.ysjbqkData[i].ycgs = this.ycgs;
-						this.ysjbqkData[i].sfwx = this.sfwx;
-						this.ysjbqkData[i].bcsm = this.bcsm;
-						this.ysjbqkData[i].xsfs = this.xsfs;
-						this.ysjbqkData[i].xsdd = this.xsdd;
-						this.ysjbqkData[i].xffs = this.xffs;
-						this.ysjbqkData[i].zxgrqch = this.zxgrqch;
-						this.ysjbqkData[i].zxyddhhm = this.zxyddhhm;
-						this.ysjbqkData[i].dxgsqc = this.dxgsqc;
-						this.ysjbqkData[i].dxgszjhm = this.dxgszjhm;
-						this.ysjbqkData[i].dxgrqch = this.dxgrqch;
-						this.ysjbqkData[i].dxyddhhm = this.dxyddhhm;
-						
-						this.ysjbqkData[i].ywjgba= this.ywjgba;
-						this.ysjbqkData[i].jgbawjh= this.jgbawjh;
-						this.ysjbqkData[i].pzbm= this.pzbm;
-						this.ysjbqkData[i].tbsm= this.tbsm;
-						this.ysjbqkData[i].zxcn = this.zxcn;
-					    ysjbqkinfo.push(this.ysjbqkData[i]);
-					}
-				}
-							
-				let zldbinfo;
-				if(JSON.stringify(this.zldbData[0]) == "{}"){
-					zldbinfo=[];
-				}else{
-					zldbinfo=this.zldbData;
-				}
-				
-				let ysjninfo;
-				if(JSON.stringify(this.ysjnData[0]) == "{}"){
-					ysjninfo=[];
-				}else{
-					ysjninfo=this.ysjnData;
-				}
-				
-				let yshbinfo;
-				if(JSON.stringify(this.yshbData[0]) == "{}"){
-					yshbinfo=[];
-				}else{
-					yshbinfo=this.yshbData;
-				}
-				
-				data.businessinfo.ysfainfo.ysydghz=ydghinfo;
-				data.businessinfo.ysfainfo.ysjsghz=gcghinfo;
-				data.businessinfo.ysfainfo.ystdz=gytdinfo;
-				data.businessinfo.ysfainfo.yssgz=sgxkinfo;
-				data.businessinfo.ysfainfo.ysgjpt=gjpjinfo;
-				data.businessinfo.ysfainfo.ysptjs=wyptinfo;
-				data.businessinfo.ysfainfo.yswygl=wyglinfo;
-				data.businessinfo.ysfainfo.ysjbqk=ysjbqkinfo;
-				data.businessinfo.ysfainfo.ysyszj=yszjinfo;
-				data.businessinfo.ysfainfo.yszldb=zldbinfo;
-				data.businessinfo.ysfainfo.ysjn=ysjninfo;
-				data.businessinfo.ysfainfo.yshb=yshbinfo;
-					//将登人
-				data.jd_gr = [];
-				for(let i = 0;this.jdrData.length > i; i++){
-					let aaa = {};
-					// data.jd_gr.qllb = this.ywdy.hddy.hdczqllb;//"所有权"
-					aaa.qllb = "所有权";//"所有权"
-					aaa.grlb = this.jdrData[i].grlb;//单位类别
-					aaa.grqch = this.jdrData[i].grqch;//单位全称
-					aaa.zjlb = this.jdrData[i].zjlb;//证件类别
-					aaa.zjhm = this.jdrData[i].zjhm;//证件号码
-					aaa.lxdh = this.jdrData[i].lxdh;//联系电话
-					aaa.wxno = this.jdrData[i].wxno;
-					data.jd_gr.push(aaa);
-				}
-		
-					//将登权利（从将登人里面取得）
-				data.jd_ql = {};
-				data.jd_ql.syq = [];
-				for(let i = 0; this.jdrData.length > i; i++){
-					if(this.jdrData[i].grlb == "受让方"){//该个人是受让方才添加权利
-						let syq = {};
-						syq.grqch = this.jdrData[i].grqch;
-						syq.zjhm = this.jdrData[i].zjhm;
-						syq.qllx = this.jdrData[i].qllx;
-						syq.qlxz = this.jdrData[i].qlxz;
-						syq.qllb = "所有权";
-						syq.qljsrq = this.jdrData[i].qljsrq;
-						syq.qlqsrq = this.jdrData[i].qlqsrq;
-						syq.gyqk = "单独所有";
-						syq.bcysmj = this.bcysmj;
-						syq.bcysts = this.bcysts;
-						// syq.wqqk = this.jdrData[i].wqqk;
-		
-						data.jd_ql.syq.push(syq);
-					}
-				}
-		
-		
-					//将登房
-				data.jd_f = {};
-				let zlist = this.zhlist
-				
-				for(let i = 0; zlist.length > i; i++){
-					// console.log(zlist)
-					let hlist = [];
-					zlist[i].xqyh = zlist[i].xq
-					for(let j = 0; zlist[i].hlist.length > j; j++){
-						for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
-							for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
-								hlist.push(zlist[i].hlist[j].c[k].h[l])
-							}
-						}
-					}
-					
-					zlist[i].hlist = hlist
-				}
-				data.jd_f.zhlist = zlist;
-				data.zjr = [];
-				console.log("data---------")
 				console.log(data)
 				await this.$api.saveData(data).then(async res => {
 						this.ywbh = res;
+						if(bacunvalue==2){
+							await this.queryDetail(res);
+						}
 						for(let i = 0; this.zhlist.length > i; i++){
+							
 							var a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
 							this.zhlist[i].hlist = a
 						}
@@ -1886,7 +1546,9 @@ export default {
 				await this.$scrollToError();
 			}
 		},
-		//保存业务
+		
+
+		//生成业务
 		async saveCreatYwFn(callback) {
 			await document.activeElement.blur();
 			if (this.$refs.form.validate()) {
@@ -1904,103 +1566,17 @@ export default {
 				data.businessinfo = {};
 			
 				data.businessinfo.ysfainfo = {};
-				
-				let ydghinfo;
-				if(JSON.stringify(this.ydghData[0]) == "{}"){
-					ydghinfo=[];
-				}else{
-					ydghinfo=this.ydghData;
-				}
-				
-				let gcghinfo;
-				if(JSON.stringify(this.gcghData[0]) == "{}"){
-					gcghinfo=[];
-				}else{
-					gcghinfo=this.gcghData;
-				}
-				
-				let gytdinfo;
-				if(JSON.stringify(this.gytdData[0]) == "{}"){
-					gytdinfo=[];
-				}else{
-					gytdinfo=this.gytdData;
-				}
-				
-				let sgxkinfo;
-				if(JSON.stringify(this.sgxkData[0]) == "{}"){
-					sgxkinfo=[];
-				}else{
-					sgxkinfo=this.sgxkData;
-				}
-				
-				let gjpjinfo;
-				if(JSON.stringify(this.gjpjData[0]) == "{}"){
-					gjpjinfo=[];
-				}else{
-					gjpjinfo=this.gjpjData;
-				}
-			
-				let wyptinfo;
-				if(JSON.stringify(this.wyptData[0]) == "{}"){
-					wyptinfo=[];
-				}else{
-					wyptinfo=this.wyptData;
-				}
-				
-				let wyglinfo;
-				if(JSON.stringify(this.wyglData[0]) == "{}"){
-					wyglinfo=[];
-				}else{
-					wyglinfo=this.wyglData;
-				}
-				
-				let ysjbqkinfo;
-				if(JSON.stringify(this.ysjbqkData[0]) == "{}"){
-					ysjbqkinfo=[];
-				}else{
-					ysjbqkinfo=this.ysjbqkData;
-				}
-				
-				let yszjinfo;
-				if(JSON.stringify(this.yszjData[0]) == "{}"){
-					yszjinfo=[];
-				}else{
-					yszjinfo=this.yszjData;
-				}
-				
-				let zldbinfo;
-				if(JSON.stringify(this.zldbData[0]) == "{}"){
-					zldbinfo=[];
-				}else{
-					zldbinfo=this.zldbData;
-				}
-				
-				let ysjninfo;
-				if(JSON.stringify(this.ysjnData[0]) == "{}"){
-					ysjninfo=[];
-				}else{
-					ysjninfo=this.ysjnData;
-				}
-				
-				let yshbinfo;
-				if(JSON.stringify(this.yshbData[0]) == "{}"){
-					yshbinfo=[];
-				}else{
-					yshbinfo=this.yshbData;
-				}
-				
-				data.businessinfo.ysfainfo.ysydghz=ydghinfo;
-				data.businessinfo.ysfainfo.ysjsghz=gcghinfo;
-				data.businessinfo.ysfainfo.ystdz=gytdinfo;
-				data.businessinfo.ysfainfo.yssgz=sgxkinfo;
-				data.businessinfo.ysfainfo.ysgjpt=gjpjinfo;
-				data.businessinfo.ysfainfo.ysptjs=wyptinfo;
-				data.businessinfo.ysfainfo.yswygl=wyglinfo;
-				data.businessinfo.ysfainfo.ysjbqk=ysjbqkinfo;
-				data.businessinfo.ysfainfo.ysyszj=yszjinfo;
-				data.businessinfo.ysfainfo.yszldb=zldbinfo;
-				data.businessinfo.ysfainfo.ysjn=ysjninfo;
-				data.businessinfo.ysfainfo.yshb=yshbinfo;
+				data.businessinfo.ysfainfo.ysydghz=this.ydghData;
+				data.businessinfo.ysfainfo.ysjsghz=this.gcghData;
+				data.businessinfo.ysfainfo.ystdz=this.gytdData;
+				data.businessinfo.ysfainfo.yssgz=this.sgxkData;
+				data.businessinfo.ysfainfo.ysptjs=this.wyptData;
+				data.businessinfo.ysfainfo.yswygl=this.wyglData;
+				data.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
+				data.businessinfo.ysfainfo.ysyszj=this.yszjData;
+				data.businessinfo.ysfainfo.yszldb=this.zldbData;
+				data.businessinfo.ysfainfo.ysjn=this.ysjnData;
+				data.businessinfo.ysfainfo.yshb=this.yshbData;
 					//将登人
 				data.jd_gr = [];
 				for(let i = 0;this.jdrData.length > i; i++){
@@ -2092,104 +1668,54 @@ export default {
 				console.log("幢下拉选择",this.zxhItems);
 				this.businessinfo=res1.businessinfo;
 				
-				if(res1.businessinfo.ysfaInfo.ysydghz==undefined){
-					this.ydghData=[{}];
-				}else{
-					this.ydghData=res1.businessinfo.ysfaInfo.ysydghz;
-				}
-				if(res1.businessinfo.ysfaInfo.ysjsghz==undefined){
-					this.gcghData=[{}];
-				}else{
-					this.gcghData=res1.businessinfo.ysfaInfo.ysjsghz;
-				}
-				if(res1.businessinfo.ysfaInfo.ystdz==undefined){
-					this.gytdData=[{}];
-				}else{
-					this.gytdData=res1.businessinfo.ysfaInfo.ystdz;
-				}
-				if(res1.businessinfo.ysfaInfo.yssgz==undefined){
-					this.sgxkData=[{}];
-				}else{
-					this.sgxkData=res1.businessinfo.ysfaInfo.yssgz;
-				}
-				if(res1.businessinfo.ysfaInfo.ysgjpt==undefined){
-					this.gjpjData=[{}];
-				}else{
-					this.gjpjData=res1.businessinfo.ysfaInfo.ysgjpt;
-				}
-				if(res1.businessinfo.ysfaInfo.ysptjs==undefined){
-					this.wyptData=[{}];
-				}else{
-					this.wyptData=res1.businessinfo.ysfaInfo.ysptjs;
-					this.gdwyyfmj=this.wyptData[0].gdwyyfmj;
-					this.hdwyyfmj=this.wyptData[0].hdwyyfmj;
-					this.pjjdctcksl=this.wyptData[0].pjjdctcksl;
-					this.snjdctcwsl=this.wyptData[0].snjdctcwsl;
-					this.qtsm=this.wyptData[0].qtsm;
-					this.htbh=this.wyptData[0].htbh;
-					this.pjqk=this.wyptData[0].pjqk;
-				}
-				if(res1.businessinfo.ysfaInfo.yswygl==undefined){
-					this.wyglData=[{}];
-				}else{
-					this.wyglData=res1.businessinfo.ysfaInfo.yswygl;
-				}
-				if(res1.businessinfo.ysfaInfo.ysjbqk==undefined){
-					this.ysjbqkData=[{}];
-				}else{
-					this.ysjbqkData=res1.businessinfo.ysfaInfo.ysjbqk;
-					this.tddy=this.ysjbqkData[0].tddy;
-					this.dyzh=this.ysjbqkData[0].dyzh;
-					this.dyqr=this.ysjbqkData[0].dyqr;
-					this.dyqrtyrq=this.ysjbqkData[0].dyqrtyrq;
-					this.dyqrtyzh=this.ysjbqkData[0].dyqrtyzh;
-					this.cwqk=this.ysjbqkData[0].cwqk;
-					this.cwsm=this.ysjbqkData[0].cwsm;
-					this.dyzhcn=this.ysjbqkData[0].dyzhcn;
-					this.dychcn=this.ysjbqkData[0].dychcn;
-					this.ycgs=this.ysjbqkData[0].ycgs;
-					this.sfwx=this.ysjbqkData[0].sfwx;
-					this.bcsm=this.ysjbqkData[0].bcsm;
-					this.cwsm=this.ysjbqkData[0].cwsm;
-					this.zxcn=this.ysjbqkData[0].zxcn;
-					this.xsfs=this.ysjbqkData[0].xsfs;
-					this.xsdd=this.ysjbqkData[0].xsdd;
-					this.xffs=this.ysjbqkData[0].xffs;
-					this.zxgrqch=this.ysjbqkData[0].zxgrqch;
-					this.zxyddhhm=this.ysjbqkData[0].zxyddhhm;
-					this.dxgsqc=this.ysjbqkData[0].dxgsqc;
-					this.dxgszjhm=this.ysjbqkData[0].dxgszjhm;
-					this.dxgrqch=this.ysjbqkData[0].dxgrqch;
-					this.dxyddhhm=this.ysjbqkData[0].dxyddhhm;
-					this.ywjgba=this.ysjbqkData[0].ywjgba;
-					this.jgbawjh=this.ysjbqkData[0].jgbawjh;
-					this.pzbm=this.ysjbqkData[0].pzbm;
-					this.tbsm=this.ysjbqkData[0].tbsm;
-					
-				}
-				if(res1.businessinfo.ysfaInfo.ysyszj==undefined){
-					this.yszjData=[{}];
-				}else{
-					this.yszjData=res1.businessinfo.ysfaInfo.ysyszj;
-					this.yh=this.yszjData[0].yh;
-					this.jgyhzh=this.yszjData[0].jgyhzh;
-					this.jgxybh=this.yszjData[0].jgxybh;
-				}
-				if(res1.businessinfo.ysfaInfo.yszldb==undefined){
-					this.zldbData=[{}];
-				}else{
-					this.zldbData=res1.businessinfo.ysfaInfo.yszldb;
-				}
-				if(res1.businessinfo.ysfaInfo.ysjn==undefined){
-					this.ysjnData=[{}];
-				}else{
-					this.ysjnData=res1.businessinfo.ysfaInfo.ysjn;
-				}
-				if(res1.businessinfo.ysfaInfo.yshb==undefined){
-					this.yshbData=[{}];
-				}else{
-					this.yshbData=res1.businessinfo.ysfaInfo.yshb;
-				}
+				this.ydghData=res1.businessinfo.ysfaInfo.ysydghz;
+				this.gcghData=res1.businessinfo.ysfaInfo.ysjsghz;
+				this.gytdData=res1.businessinfo.ysfaInfo.ystdz;
+				this.sgxkData=res1.businessinfo.ysfaInfo.yssgz;
+				this.wyptData=res1.businessinfo.ysfaInfo.ysptjs;
+				this.gdwyyfmj=this.wyptData[0].gdwyyfmj;
+				this.hdwyyfmj=this.wyptData[0].hdwyyfmj;
+				this.pjjdctcksl=this.wyptData[0].pjjdctcksl;
+				this.snjdctcwsl=this.wyptData[0].snjdctcwsl;
+				this.qtsm=this.wyptData[0].qtsm;
+				this.htbh=this.wyptData[0].htbh;
+				this.pjqk=this.wyptData[0].pjqk;
+				this.wyglData=res1.businessinfo.ysfaInfo.yswygl;
+				this.ysjbqkData=res1.businessinfo.ysfaInfo.ysjbqk;
+				this.tddy=this.ysjbqkData[0].tddy;
+				this.dyzh=this.ysjbqkData[0].dyzh;
+				this.dyqr=this.ysjbqkData[0].dyqr;
+				this.dyqrtyrq=this.ysjbqkData[0].dyqrtyrq;
+				this.dyqrtyzh=this.ysjbqkData[0].dyqrtyzh;
+				this.cwqk=this.ysjbqkData[0].cwqk;
+				this.cwsm=this.ysjbqkData[0].cwsm;
+				this.dyzhcn=this.ysjbqkData[0].dyzhcn;
+				this.dychcn=this.ysjbqkData[0].dychcn;
+				this.ycgs=this.ysjbqkData[0].ycgs;
+				this.sfwx=this.ysjbqkData[0].sfwx;
+				this.bcsm=this.ysjbqkData[0].bcsm;
+				this.cwsm=this.ysjbqkData[0].cwsm;
+				this.zxcn=this.ysjbqkData[0].zxcn;
+				this.xsfs=this.ysjbqkData[0].xsfs;
+				this.xsdd=this.ysjbqkData[0].xsdd;
+				this.xffs=this.ysjbqkData[0].xffs;
+				this.zxgrqch=this.ysjbqkData[0].zxgrqch;
+				this.zxyddhhm=this.ysjbqkData[0].zxyddhhm;
+				this.dxgsqc=this.ysjbqkData[0].dxgsqc;
+				this.dxgszjhm=this.ysjbqkData[0].dxgszjhm;
+				this.dxgrqch=this.ysjbqkData[0].dxgrqch;
+				this.dxyddhhm=this.ysjbqkData[0].dxyddhhm;
+				this.ywjgba=this.ysjbqkData[0].ywjgba;
+				this.jgbawjh=this.ysjbqkData[0].jgbawjh;
+				this.pzbm=this.ysjbqkData[0].pzbm;
+				this.tbsm=this.ysjbqkData[0].tbsm;
+				this.yszjData=res1.businessinfo.ysfaInfo.ysyszj;
+				this.yh=this.yszjData[0].yh;
+				this.jgyhzh=this.yszjData[0].jgyhzh;
+				this.jgxybh=this.yszjData[0].jgxybh;
+				this.zldbData=res1.businessinfo.ysfaInfo.yszldb;
+				this.ysjnData=res1.businessinfo.ysfaInfo.ysjn;
+				this.yshbData=res1.businessinfo.ysfaInfo.yshb;
 				
 				this.$loading.hide();
 				}).catch(async err => {

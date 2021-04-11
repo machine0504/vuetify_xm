@@ -191,6 +191,10 @@ export default {
 		isMiddleman:{
 			type: String,
 			default: ''
+		},
+		isAgent:{
+			type: String,
+			default: ''
 		}
 	},
 	components: {},

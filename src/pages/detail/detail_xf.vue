@@ -183,22 +183,7 @@
 					</template>
 				</template>
 			</template>
-			
-			<!-- 水电气 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
-					<template>
-						<v-tab :href="`#tab_gh_0`">
-							<span>水电气</span>
-							<span class="bit-hidden">{{initTabFn(`tab_gh_0`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_gh_0`">
-							<gh notitle :ref="`tab_gh_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
-						</v-tab-item>
-					</template>
-				</template>
-			</template>
-			
+						
 			<!-- 上传资料 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-if="zjlbData.length>0">
@@ -327,6 +312,12 @@ export default {
 		async init() {
 			if (this.ywxh&&this.ywbh) {
 				await this.$loading.show();
+				//电子签章文件下载
+				// await this.$http.post('/jgdzqz/tldzqzxz',{
+				// 	ywbh:this.$route.query.ywbh
+				// }).then(res=>{
+				// 	console.log(407,res)
+				// })
 				this.hiddenLoadFn(true);
 				this.isLoad = true;
 				this.tabArr = [];
@@ -808,10 +799,16 @@ export default {
 													color: '#FF9652',
 													fn: async () => {
 														/*电子云签测试*/
-														// this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{
+														// await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{
 														// 	ywbh:this.ywbh
-														// }).then(res=>{
+														// }).then(async res=>{
 														// 	console.log('3-1',res)
+														// 	await this.$http.post('/jgdzqz/tlbcdzqzflowid',{
+														// 		ywbh:this.ywbh,
+														// 		flowId:res.data[0].flowId
+														// 	}).then(res1=>{
+														// 		console.log(res1)
+														// 	})
 														// })
 														if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 															//pc下签字
@@ -1086,7 +1083,7 @@ export default {
 													await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
-																this.$bit.shareCodeFn(shareConfig3, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+																this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
 															})
 														})
 													})	
@@ -1107,7 +1104,7 @@ export default {
 												str: `分享二维码给${this.configName.ydStr}`,
 												color: '#FF9652',
 												fn: async () => {
-													this.$bit.shareCodeFn(shareConfig3, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+													this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
 												}
 											}
 										]
@@ -1151,7 +1148,7 @@ export default {
 													await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'抵押权', grlb:'抵押权人'}).then(async res4=>{
-																this.$bit.shareCodeFn(shareConfig3, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+																this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
 															})
 														})
 													})	

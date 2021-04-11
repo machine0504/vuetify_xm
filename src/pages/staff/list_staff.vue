@@ -35,6 +35,13 @@
 							读卡
 						</v-btn>
 					</template>
+					<!-- 登记系统发起人员信息展示 -->
+					<template v-if="userShow">
+						<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="userMes">
+							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-account</v-icon>
+							人员信息展示
+						</v-btn>
+					</template>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn2">
 						<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 						搜索
@@ -166,6 +173,66 @@
 				</v-card>
 			</v-dialog>
 		</template>
+		<!-- 人员展示列表 -->
+		<v-dialog v-model="dialog" persistent max-width="600px">
+      <v-card>
+        <v-card-title>
+          <span class="headline">设置页面</span>
+        </v-card-title>
+        <v-card-text>
+          <v-container>
+            <v-row>
+			  <v-col cols="12">
+                <v-file-input
+                  accept="image/*"
+                  placeholder="请选择一张照片作为头像"
+                  prepend-icon="mdi-camera"
+                  label="工作人员照片"
+                  dense
+                  @change="imageFn($event)"
+                ></v-file-input>
+              </v-col>
+              <v-col cols="12">
+                <v-text-field
+                  label="工作人员姓名"
+                  v-model="staff.staffname"
+                  prepend-icon="mdi-account"
+                  color="#9575cd"
+                  dense
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12">
+                <v-text-field
+                  label="工作人员工号"
+                  v-model="staff.staffnumber"
+                  prepend-icon="mdi-smart-card-outline"
+                  color="#9575cd"
+                  dense
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12">
+                <v-text-field
+                  label="窗口号"
+                  v-model="staff.staffmobile"
+                  prepend-icon="mdi-card-account-phone-outline"
+                  color="#9575cd"
+                  dense
+                ></v-text-field>
+              </v-col>
+            </v-row>
+          </v-container>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="blue darken-1" text @click="dialog = false" x-large>
+            关闭
+          </v-btn>
+          <v-btn color="blue darken-1" text @click="saveFn" x-large>
+            保存
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
 	</div>
 </template>
 
@@ -198,7 +265,17 @@ export default {
 				zl: ''
 			},
 			dwlistDialog:false,
-			dwlistData:[]
+			dwlistData:[],
+			//一体机人员信息展示
+			userShow:false,
+			dialog:false,
+			overlay:false,
+			staff:{
+				staffname:'',
+				staffnumber:'',
+				staffmobile:'',
+				staffimage:''
+			}
 		};
 	},
 	created() {},
@@ -217,6 +294,11 @@ export default {
 		this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+		}
+		if(this.versionType.indexOf('盐城')!=-1){
+			this.userShow=true
+		}else{
+			this.userShow=false
 		}
 		await this.init();
 	},
@@ -281,7 +363,7 @@ export default {
 						];
 					} else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
 						this.headers = [
-							{text: '小区/院号',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'xqyh'},
+							{text: '小区/院号',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'xq'},
 							{text: '坐落',align: 'center',sortable: false,class: 'bit-table-header',width: '30%',value: 'zl'},
 							{text: '操作',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'btns'}
 						];
@@ -299,7 +381,7 @@ export default {
 						];
 					} else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
 						this.headers = [
-							{text: '小区/院号',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'xqyh'},
+							{text: '小区/院号',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'xq'},
 							{text: '坐落',align: 'center',sortable: false,class: 'bit-table-header',width: '30%',value: 'zl'},
 							{text: '操作',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'btns'
 							}
@@ -320,7 +402,7 @@ export default {
 					];
 				} else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
 					this.headers = [
-						{text: '小区/院号',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'xqyh'},
+						{text: '小区/院号',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'xq'},
 						{text: '坐落',align: 'center',sortable: false,width: '30%',value: 'zl'},
 						{text: '操作',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'btns'}
 					];
@@ -394,6 +476,78 @@ export default {
 				await this.getListDataXFFn(this.searchData);
 			}	
 		},
+		//一体机人员信息展示
+		userMes(){
+			this.dialog=true
+		},
+		//保存人员信息
+		async saveFn(){
+			this.dialog=false
+			await this.externalDevices.sendUserMes(this.staff).then(res=>{
+				console.log(res)
+			})
+		},
+		//选择图片
+		imageFn(e) {
+			let reader = new FileReader();
+			reader.readAsDataURL(e);
+			const that = this;
+			reader.onload = function () {
+				let imgbase64 = this.result;
+				let img = new Image();
+				img.src = imgbase64;
+				img.onload = function () {
+				that.dealImage(imgbase64, 1400, (dataurl) => {
+					that.staff.staffimage=dataurl
+				});
+				};
+			};
+		},
+		//图片压缩方法
+		dealImage(base64, w, callback) {
+			console.log('压缩前',base64.length/1024)
+			var newImage = new Image();
+			var quality = 0.6; //压缩系数0-1之间
+			newImage.src = base64;
+			newImage.setAttribute("crossOrigin", "Anonymous"); //url为外域时需要
+			var imgWidth, imgHeight;
+			var that=this;
+			newImage.onload = function () {
+				imgWidth = this.width;
+				imgHeight = this.height;
+				var canvas = document.createElement("canvas");
+				var ctx = canvas.getContext("2d");
+				if (Math.max(imgWidth, imgHeight) > w) {
+				if (imgWidth > imgHeight) {
+					canvas.width = w;
+					canvas.height = (w * imgHeight) / imgWidth;
+				} else {
+					canvas.height = w;
+					canvas.width = (w * imgWidth) / imgHeight;
+				}
+				} else {
+				canvas.width = imgWidth;
+				canvas.height = imgHeight;
+				quality = 0.6;
+				}
+				ctx.clearRect(0, 0, canvas.width, canvas.height);
+				ctx.drawImage(this, 0, 0, canvas.width, canvas.height);
+				var base64 = canvas.toDataURL("image/jpeg", quality); //压缩语句
+				console.log('压缩中',base64.length/1024)
+				// 如想确保图片压缩到自己想要的尺寸,如要求在50-150kb之间，请加以下语句，quality初始值根据情况自定
+				while (base64.length / 1024 > 150) {
+					quality -= 0.01;
+					base64 = canvas.toDataURL("image/jpeg", quality);
+				}
+				// 防止最后一次压缩低于最低尺寸，只要quality递减合理，无需考虑
+				while (base64.length / 1024 < 50) {
+					quality += 0.001;
+					base64 = canvas.toDataURL("image/jpeg", quality);
+				}
+				console.log('压缩后',base64.length/1024)
+				callback(base64.split(',')[1]); //必须通过回调函数返回，否则无法及时拿到该值
+			};
+		},
 		//搜索1
 		//1.输入全称 证件号码
 		//2.实名认证
@@ -402,8 +556,19 @@ export default {
 		async searchFn1() {
 		  let params = {
 				name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
-				uuid:this.$bit.uuid()
+				uuid:this.$bit.uuid(),
 		  	}
+			// 		  let params = {
+			// 	name:'bitKycFn',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
+			// 	uuid:this.$bit.uuid(),
+			// 	hddy:{
+			// 		sfsmrz:1
+			// 	},
+			// 	gr:{
+			// 		grqch:'缪代旭',
+			// 		zjhm:'510311199505042334'
+			// 	}
+		  	// }
 			//   let params={
 			// 	  name:'ht',//支付明细
 			// 	  uuid:this.$bit.uuid,
@@ -414,7 +579,7 @@ export default {
 			// 	  console.log(res)
 			//   })
 			await this.externalDevices.cardOCR(params).then(async res=>{
-				// console.log(res)
+				console.log(res)
 				this.searchData.grqch = res.value.grqch;
 				this.searchData.zjhm = res.value.zjhm;
 				await this.getDwListByZjhmFn(this.searchData);

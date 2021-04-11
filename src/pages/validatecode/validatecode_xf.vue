@@ -183,22 +183,7 @@
 					</template>
 				</template>
 			</template>
-			
-			<!-- 水电气 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
-					<template>
-						<v-tab :href="`#tab_gh_0`">
-							<span>水电气</span>
-							<span class="bit-hidden">{{initTabFn(`tab_gh_0`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_gh_0`">
-							<gh notitle :ref="`tab_gh_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
-						</v-tab-item>
-					</template>
-				</template>
-			</template>
-			
+						
 			<!-- 上传资料 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-if="zjlbData.length>0">
@@ -685,7 +670,7 @@ export default {
 																		await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
 																			await this.$loading.hide();
 																			await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																				this.$bit.shareCodeFn(shareConfig3, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`,false);
+																				this.$bit.shareCodeFn(shareConfig3, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`,false);
 																			}}])
 																		})
 																	})

@@ -2,9 +2,9 @@
 	<!-- 将登权利 -->
 	<div class="modules-div">
 		<v-form ref="form_jd_ql2" lazy-validation>
-			<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是')">
-				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?'抵押权':title">
-					<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
+			<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是'||zjrModel)">
+				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?('抵押权'+zjrModel):title">
+					<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addQlFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template>
 				</bit-title>
@@ -17,7 +17,7 @@
 				<template v-if="data.jd_ql.syq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.syq" :key="'index_jd_ql_syq' + index">
 						<v-card outlined>
-							<div class="del-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
+							<div class="del-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 							</div>
 							<v-card-text class="pa-1 pb-3 pt-1">
@@ -148,20 +148,32 @@
 							</div>
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
-										<bit-select
-											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)"
-											noDefault
-											auto-grow
-											label="贷款类别"
-											v-model="ql.dklb"
-											:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
-											:rules="canEdit(ql)?formRules.NOEmpty:[]"
-										></bit-select>
-									</v-col>
+									<template v-if="isStaff=='是'">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
+											<bit-select
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)"
+												auto-grow
+												label="贷款类别"
+												v-model="ql.dklb"
+												:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
+												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+											></bit-select>
+										</v-col>
+									</template>
+									<template v-else>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
+											<bit-select
+												disabled
+												auto-grow
+												label="贷款类别"
+												v-model="ql.dklb"
+												:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
+											></bit-select>
+										</v-col>
+									</template>
 									<!-- 权利必须关联到人 不显示2020-11-29 -->
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" style="display: none;">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" :style="{'display':isStaff=='是'?'initial':'none'}">
 										<bit-select 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 											:required="canEdit(ql)" 
@@ -209,7 +221,7 @@
 											:required="canEdit(ql)" 
 											uppercase 
 											auto-grow 
-											label="抵押物价值" 
+											:label="'抵押物价值'+ql.sfyx" 
 											v-model="ql.pgjg" 
 											suffix="元" 
 											:rules="canEdit(ql)?formRules.NOEmpty:[]"
@@ -511,17 +523,25 @@ export default {
 			dyqrOpts:[],
 			yyqrOpts:[],
 			xzqrOpts:[],
-			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
-			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy),
+			zjrModel:false,
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
+			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
+			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
 		};
 	},
 	created() {},
 	watch: {
+		data:{
+			deep: true,
+			handler(nVal, oVal){
+				this.data = nVal;
+				this.zjrModel = nVal.hd.zjrModel;
+				console.log(nVal.hd.zjrModel)
+			}
+		},
 		'data.jd_gr':{
 			deep: true,
 			handler(nVal, oVal){
-				console.log(111)
 				if(this.ywdy.hddy.hdczqllb=='所有权'){
 					this.data.jd_ql.syq.forEach(val=>{
 						val.cjjg = this.data.yd_ql.syq[0].cjjg;
@@ -530,7 +550,7 @@ export default {
 					this.data.jd_ql.syq.forEach(ql=>{
 						let yx = false;
 						this.data.jd_gr.forEach(gr=>{
-							if(gr.qllb=='所有权'&&gr.grlb=='受让方'&&gr.zjhm==ql.zjhm){
+							if(gr.qllb=='所有权'&&gr.grlb=='受让方'&&gr.zjhm==ql.zjhm&&gr.grqch==ql.grqch){
 								yx = true;
 							}
 						});
@@ -539,27 +559,36 @@ export default {
 							if(this.data.jd_ql.syq.length==1){
 								this.addQlFn()
 							}
-							this.data.jd_ql.syq.splice(this.data.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+							this.data.jd_ql.syq.splice(this.data.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
 						}
 					});
 				}
 				if(this.ywdy.hddy.hdczqllb=='抵押权'){
 					this.dyqrOptsFn();
-					this.data.jd_ql.dyq.forEach(ql=>{
-						let yx = false;
-						this.data.jd_gr.forEach(gr=>{
-							if(gr.qllb=='抵押权'&&gr.grlb=='抵押权人'&&gr.zjhm==ql.zjhm){
-								yx = true;
-							}
-						});
-						if(!yx){
-							ql.sfyx = '0';
-							if(this.data.jd_ql.dyq.length==1){
-								this.addQlFn()
-							}
-							this.data.jd_ql.dyq.splice(this.data.jd_ql.dyq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+					this.data.jd_ql.dyq = [];
+					let todayStr = this.$bit.returnTodayFn().dateStr;
+					this.dyqrOpts.forEach(val=>{
+						if(val.grqch.indexOf('公积金管理中心')!=-1){
+							this.$bit.addJDQLFn(this.data,this.ywdy.hddy,val,{dklb:'公积金贷款',qlqsrq:todayStr,qljsrq:todayStr});
+						}else{
+							this.$bit.addJDQLFn(this.data,this.ywdy.hddy,val,{dklb:'商业贷款',qlqsrq:todayStr,qljsrq:todayStr});
 						}
-					});
+					})
+					// this.data.jd_ql.dyq.forEach(ql=>{
+					// 	let yx = false;
+					// 	this.data.jd_gr.forEach(gr=>{
+					// 		if(gr.qllb=='抵押权'&&gr.grlb=='抵押权人'&&gr.zjhm==ql.zjhm||(gr.grqch.indexOf('公积金')!=-1&&ql.grqch.indexOf('公积金')!=-1)){
+					// 			yx = true;
+					// 		}
+					// 	});
+					// 	if(!yx){
+					// 		ql.sfyx = '0';
+					// 		if(this.data.jd_ql.dyq.length==1){
+					// 			this.addQlFn()
+					// 		}
+					// 		this.data.jd_ql.dyq.splice(this.data.jd_ql.dyq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.dyq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
+					// 	}
+					// });
 				}
 				if(this.ywdy.hddy.hdczqllb=='用益权'){
 					this.data.jd_ql.yyq.forEach(val=>{
@@ -578,7 +607,7 @@ export default {
 							if(this.data.jd_ql.yyq.length==1){
 								this.addQlFn()
 							}
-							this.data.jd_ql.yyq.splice(this.data.jd_ql.yyq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+							this.data.jd_ql.yyq.splice(this.data.jd_ql.yyq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.yyq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
 						}
 					});
 				}
@@ -587,7 +616,7 @@ export default {
 					this.data.jd_ql.xzq.forEach(ql=>{
 						let yx = false;
 						this.data.jd_gr.forEach(gr=>{
-							if(gr.qllb=='限制权'&&gr.grlb=='被限制方'&&gr.zjhm==ql.zjhm){
+							if(gr.qllb=='限制权'&&gr.grlb=='限制方'&&gr.zjhm==ql.zjhm){
 								yx = true;
 							}
 						});
@@ -596,7 +625,7 @@ export default {
 							if(this.data.jd_ql.xzq.length==1){
 								this.addQlFn()
 							}
-							this.data.jd_ql.xzq.splice(this.data.jd_ql.xzq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+							this.data.jd_ql.xzq.splice(this.data.jd_ql.xzq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.xzq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
 						}
 					});
 				}
@@ -622,6 +651,7 @@ export default {
 		//返回syqrOpts
 		syqrOptsFn(){
 			if(this.ywdy.hddy.hdczqllb=='所有权'){
+				this.syqrOpts = [];
 				this.syqrOpts = this.data.jd_gr.filter(item => {
 					if (item.qllb == '所有权' && item.grlb == '受让方' && item.zjhm) {
 						return item;
@@ -657,7 +687,6 @@ export default {
 						return item;
 					}
 				});
-				console.log(222,this.xzqrOpts)
 			}
 		},
 		//权利人更改
@@ -705,7 +734,7 @@ export default {
 			if(this.ywdy.hddy.hdczqllb=='所有权'){
 				if(this.data.jd_ql.syq.length>1){
 					ql.sfyx = '0';
-					this.data.jd_ql.syq.splice(this.data.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+					this.data.jd_ql.syq.splice(this.data.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
 					await this.$loading.hide();
 				}else{
 					await this.$loading.hide();
@@ -714,7 +743,7 @@ export default {
 			}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
 				if(this.data.jd_ql.dyq.length>1){
 					ql.sfyx = '0';
-					this.data.jd_ql.dyq.splice(this.data.jd_ql.dyq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+					this.data.jd_ql.dyq.splice(this.data.jd_ql.dyq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.dyq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
 					await this.$loading.hide();
 				}else{
 					await this.$loading.hide();
@@ -723,7 +752,7 @@ export default {
 			}else if(this.ywdy.hddy.hdczqllb=='用益权'){
 				if(this.data.jd_ql.yyq.length>1){
 					ql.sfyx = '0';
-					this.data.jd_ql.yyq.splice(this.data.jd_ql.yyq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+					this.data.jd_ql.yyq.splice(this.data.jd_ql.yyq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.yyq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
 					await this.$loading.hide();
 				}else{
 					await this.$loading.hide();
@@ -732,7 +761,7 @@ export default {
 			}else if(this.ywdy.hddy.hdczqllb=='限制权'){
 				if(this.data.jd_ql.xzq.length>1){
 					ql.sfyx = '0';
-					this.data.jd_ql.xzq.splice(this.data.jd_ql.xzq.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+					this.data.jd_ql.xzq.splice(this.data.jd_ql.xzq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.xzq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
 					await this.$loading.hide();
 				}else{
 					await this.$loading.hide();
@@ -767,8 +796,8 @@ export default {
 					}
 				}else{
 					if(ql){
-						if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.confirm.jd_xgrsfty != '同意' && this.confirm.jd_qlrsfty != '同意'){
-							return this.isLoginQlFn(ql);
+						if(this.ywdy.hddy.hdczqllb=='抵押权'||this.zjrModel){
+							return this.$bit.canEditJDFn(this.data,this.confirm);
 						}else{
 							return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(ql));
 						}	
