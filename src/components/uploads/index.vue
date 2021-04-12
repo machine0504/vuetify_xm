@@ -267,6 +267,7 @@ export default {
       compressNum: 0.1, //压缩比列,
       //高拍仪数据
       carmerData: null,
+      externalDevices:null
     };
   },
   props: {
@@ -535,7 +536,32 @@ export default {
             });
           });
         } else {
-          this.dialog = true;
+          //盐城一体机高拍仪
+          if(window.baseConfig.versionType.indexOf("盐城") != -1 &&this.$bit.deviceType == "PC"&&this.grInfo.dqdwlb.indexOf('资规') != -1){
+            if(this.$root.$children[0].$refs.externalDevices){
+                this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+                let data={
+                  uuid:this.$bit.uuid()
+                }
+                this.externalDevices.gpyRequest(data).then(res=>{
+                  res.forEach(async v=>{
+                    //文件上传
+                    await this.wordOcr(
+                      this.wjmc,
+                      this.ywbh,
+                      v
+                    );
+                    await this.dealImage('data:image/jpeg;base64,'+v, 1400, (dataurl) =>{
+                      this.uploadImg(dataurl);
+                    });
+                  })
+                }).catch(err=>{
+                  reject(err)
+                })
+            }
+          }else{
+            this.dialog = true;
+          }
         }
       }
     },
@@ -695,7 +721,7 @@ export default {
         });
     },
     //图片压缩方法
-    dealImage(base64, w, callback) {
+    async dealImage(base64, w, callback) {
       console.log('压缩前',base64.length/1024)
       var newImage = new Image();
       var quality = 0.6; //压缩系数0-1之间
