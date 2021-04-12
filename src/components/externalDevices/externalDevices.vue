@@ -171,7 +171,6 @@
 </template>
 <script>
 import axios from "axios";
-import MachineCodeUtil from "@/pages/ext-device/MachineCodeUtil";
 export default {
   name: "externalDevices",
   props: {},
@@ -196,7 +195,6 @@ export default {
       },
       peripheralDialog: false,
       connectLoadingShow: false,
-      connectState: "",
       websocket: null,
       deviceNo: localStorage.getItem("deviceNo")
         ? localStorage.getItem("deviceNo")
@@ -207,18 +205,9 @@ export default {
       connectError: false,
       //未连接
       connectNo: true,
-
-      //一体机-------------
-      machineCode: "",
       ip: "",
       http: null,
       sysIp: window.location.hostname,
-      //当前页面
-      pageInfo: "index",
-      //高拍仪信息
-      cameraImg: "",
-      cameraDeviceList: [],
-      cameraPreviewSizeList: [],
       //签字版信息
       signImg: "",
       //websocket心跳检测
@@ -229,16 +218,6 @@ export default {
       serverTimeoutObj: null, //心跳倒计时
       signatureImg: null, //签字图片
     };
-  },
-  watch: {
-    machineCode(val) {
-      if (val) {
-        this.ip = MachineCodeUtil(val);
-        if (this.ip) {
-          window.localStorage.setItem("ext-device-code", val);
-        }
-      }
-    },
   },
   created() {
     this.resDataResetFn();
@@ -267,16 +246,16 @@ export default {
     /*eslint-disable*/
     //断开连接
     stopFn() {
-      if (this.pageInfo == "pingban") {
+      if (this.deviceType == "pingban") {
         if (this.websocket) {
+          this.connectNo = false;
+          this.connectError = true;
+          this.connectOk = false;
           this.websocket.close();
         }
       } else {
         this.closeCurrent();
       }
-      this.connectNo = false;
-      this.connectError = true;
-      this.connectOk = false;
     },
     connectFn0() {
       localStorage.setItem("deviceNo", this.deviceNo);
@@ -290,7 +269,6 @@ export default {
     //连接设备
     connectFn() {
       if (this.deviceNo) {
-        this.machineCode = JSON.parse(JSON.stringify(this.deviceNo));
         if ("WebSocket" in window) {
           this.connectLoadingShow = true;
           var websocketAddress = `ws://${this.deviceNo}:1818/`;
@@ -323,16 +301,6 @@ export default {
             //开启心跳
             that.start();
           };
-          //接收到消息的回调方法
-          // that.websocket.onmessage = function (event) {
-          //   //收到服务器信息，心跳重置
-          //   console.log(2222)
-          //   that.reset();
-          //   //that.wsAccept(event.data);
-          //   //根据event.data.name信息 执行具体操作
-          //   //列如JSON.parse(event.data).name='signature' 返回签名信息
-          //   //返回格式{name:'signature',value:返回结果,uuid:uuid}
-          // };
           // 连接关闭的回调方法
           that.websocket.onclose = function (e) {
             console.log(
@@ -516,7 +484,6 @@ export default {
             }
           }
         } else {
-          this.connectOk = true;
           this.resDataResetFn();
           this.resData.dqca = "签名";
           this.resData.grInfo = data.gr;
@@ -619,7 +586,6 @@ export default {
             }
           }
         } else {
-          this.connectOk = true;
           this.resDataResetFn();
           this.resData.dqca = "读卡";
           this.dqsfzRequest(data)
@@ -673,7 +639,6 @@ export default {
             }
           }
         } else {
-          this.connectOk = true;
           this.webRequest(data)
             .then((res) => {
               resolve(res);
@@ -1157,22 +1122,20 @@ export default {
     this.http.interceptors.response.use(
       async (response) => {
         let res = response.data;
-        //旧一体机
-        // if (res.type == "success" || res.code == "0") {
-        //   return Promise.resolve(res.data);
-        // } else {
-        //   return Promise.reject(res.msg);
-        // }
         //新一体机
         if (res.message == "SUCCESS" || res.code == "1") {
+          this.connectNo=false
+          this.connectOk=true
           return Promise.resolve(res.data);
         } else {
+          this.$confirm(res.message,[{
+            text:"知道啦"
+          }])
           return Promise.reject(res.message);
         }
       },
       (error) => Promise.reject(error)
     );
-    this.machineCode = window.localStorage.getItem("ext-device-code");
   },
 };
 </script>
