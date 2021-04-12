@@ -124,7 +124,7 @@
 													auto-grow 
 													label="证件号码" 
 													v-model="gr.zjhm"
-													:rules="formRules.NOEmpty"
+													:rules="(gr.zjlb=='居民身份证')?[...formRules.NOEmpty,...formRules.IDRules]:formRules.NOEmpty"
 												></bit-input>
 												<bit-input 
 													v-else
@@ -294,7 +294,14 @@
 												></bit-select>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="(!canEdit()&&+gr.sfyx!=1)||zjrModel" required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+												<bit-input 
+												:disabled="(!canEdit()&&+gr.sfyx!=1)||zjrModel" 
+												required 
+												auto-grow 
+												label="证件号码" 
+												v-model="gr.zjhm"
+												:rules="(gr.zjlb=='居民身份证')?[...formRules.NOEmpty,...formRules.IDRules]:formRules.NOEmpty"
+												></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input 
