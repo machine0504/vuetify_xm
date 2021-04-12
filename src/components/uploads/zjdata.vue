@@ -37,13 +37,13 @@
 						<v-btn
 						  color="error"
 						  @click="carmerShow=false"
-						  v-if="grInfo.dqdwlb.indexOf('资规') != -1 && $bit.deviceType == 'PC'&&carmerShow"
+						  v-if="grInfo.dqdwlb.indexOf('资规') != -1 && $bit.deviceType == 'PC'&&carmerShow&&versionType.indexOf('盐城') == -1"
 						  >关闭高拍仪</v-btn
 						>
             <v-btn
               color="primary"
               @click="highCarmer"
-              v-if="grInfo.dqdwlb.indexOf('资规') != -1 && $bit.deviceType == 'PC'&&!carmerShow"
+              v-if="grInfo.dqdwlb.indexOf('资规') != -1 && $bit.deviceType == 'PC'&&!carmerShow&&versionType.indexOf('盐城') == -1"
               >使用高拍仪</v-btn
             >
             <v-btn icon color="primary" @click="refresh">
@@ -172,6 +172,7 @@ export default {
       dragFlag: false,
       offsetX: 0,
       offsetY: 0,
+      uuid:this.$bit.uuid()
     };
   },
   props: {
@@ -213,7 +214,9 @@ export default {
     },
   },
   created() {
-    console.log(789, this.data);
+    if(this.$root.$children[0].$refs.externalDevices){
+			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+		}
     //是否拉取电子证件照
     this.zjlistData = this.zjlbData;
     if (window.baseConfig.versionType.indexOf("铜陵") != -1) {
@@ -410,16 +413,17 @@ export default {
       this.captureDeviceTlShow = true;
     },
     //盐城电子证照
-    getYCmarry(wjmc, wjxh, index, CertificateNumber = "") {
+     getYCmarry(wjmc, wjxh, index, CertificateNumber = "") {
       //中介操作
       if (this.confirm.isJJr == "是") {
         let sqr_zj = this.data.yd_ql.syq.concat(this.data.jd_ql.syq);
         //传入中介的证件号码
         sqr_zj.push({
-          zjhm:this.grInfo.zjhm
+          zjhm:this.grInfo.zjhm,
+          grqch:this.grInfo.grqch
         })
-        sqr_zj.forEach((v) => {
-          this.$http
+         sqr_zj.forEach(async (v) => {
+           await this.$http
             .post("/adiAllPost/dsj-dzzz-zzxz", {
               CertificateHolderCode: v.zjhm,
               CertificateNumber: CertificateNumber, //证照编号
@@ -427,18 +431,21 @@ export default {
             })
             .then((res) => {
               if (res.dataList) {
-                this.$http
-                  .post("/file/upload", {
-                    zjxh: wjxh,
-                    ywbh: this.ywbh,
-                    czzt: this.grInfo.grqch,
-					          czztdm: this.grInfo.zjhm,
-                    zjmc: wjmc,
-                    imgdata: res.dataList[0].imgBase64,
-                  })
-                  .then((res) => {
-                    this.zjlistData[index].uploadList.push(res);
-                  });
+                //证件压缩
+                  this.dealImage('data:image/jpeg;base64,'+res.dataList[0].imgBase64, 1400,  (dataurl) => {
+                   this.$http
+                    .post("/file/upload", {
+                      zjxh: wjxh,
+                      ywbh: this.ywbh,
+                      czzt: v.grqch,
+                      czztdm: v.zjhm,
+                      zjmc: wjmc,
+                      imgdata: dataurl,
+                    })
+                    .then((res) => {
+                      this.zjlistData[index].uploadList.push(res);
+                    });
+                });
               } else {
                 this.$confirm(
                   `未找到尾号${v.zjhm.substr(-4)}的证件,请手动上传.014MDX`,
@@ -459,8 +466,9 @@ export default {
             CertificateType: this.zjName(wjmc),
           })
           .then((res) => {
-            console.log(555, res);
             if (res.dataList) {
+              //证件压缩
+              this.dealImage('data:image/jpeg;base64,'+res.dataList[0].imgBase64, 1400,  (dataurl) => {
               this.$http
                 .post("/file/upload", {
                   zjxh: wjxh,
@@ -468,11 +476,12 @@ export default {
                   zjmc: wjmc,
                   czzt: this.grInfo.grqch,
 					        czztdm: this.grInfo.zjhm,
-                  imgdata: res.dataList[0].imgBase64,
+                  imgdata: dataurl,
                 })
                 .then((res) => {
                   this.zjlistData[index].uploadList.push(res);
                 });
+              })
             } else {
               this.$confirm("未找到,请手动上传.014MDX", [
                 {
@@ -519,6 +528,51 @@ export default {
         case "身份证":
           return "中华人民共和国居民身份证";
       }
+    },
+    //图片压缩方法
+    dealImage(base64, w, callback) {
+      console.log('压缩前',base64.length/1024)
+      var newImage = new Image();
+      var quality = 0.6; //压缩系数0-1之间
+      newImage.src = base64;
+      newImage.setAttribute("crossOrigin", "Anonymous"); //url为外域时需要
+      var imgWidth, imgHeight;
+      newImage.onload = function () {
+        imgWidth = this.width;
+        imgHeight = this.height;
+        var canvas = document.createElement("canvas");
+        var ctx = canvas.getContext("2d");
+        if (Math.max(imgWidth, imgHeight) > w) {
+          if (imgWidth > imgHeight) {
+            canvas.width = w;
+            canvas.height = (w * imgHeight) / imgWidth;
+          } else {
+            canvas.height = w;
+            canvas.width = (w * imgWidth) / imgHeight;
+          }
+        } else {
+          canvas.width = imgWidth;
+          canvas.height = imgHeight;
+          quality = 0.6;
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(this, 0, 0, canvas.width, canvas.height);
+        var base64 = canvas.toDataURL("image/jpeg", quality); //压缩语句
+        console.log('压缩中',base64.length/1024)
+        // 如想确保图片压缩到自己想要的尺寸,如要求在50-150kb之间，请加以下语句，quality初始值根据情况自定
+        while (base64.length / 1024 > 150) {
+        	quality -= 0.01;
+        	base64 = canvas.toDataURL("image/jpeg", quality);
+          
+        }
+        // 防止最后一次压缩低于最低尺寸，只要quality递减合理，无需考虑
+        while (base64.length / 1024 < 50) {
+        	quality += 0.001;
+        	base64 = canvas.toDataURL("image/jpeg", quality);
+        }
+        console.log('压缩后',base64.length/1024)
+        callback(base64.split(",")[1]); //必须通过回调函数返回，否则无法及时拿到该值
+      };
     },
   },
 };

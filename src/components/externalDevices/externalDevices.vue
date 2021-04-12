@@ -63,14 +63,9 @@
           <template v-if="!connectOk">
             <v-radio-group v-model="deviceType" row :disabled="connectOk">
               <v-radio label="平板" value="pingban"></v-radio>
-              <v-radio label="一体机" value="yitiji"></v-radio>
-              <v-radio label="新一体机" value="newyitiji"></v-radio>
             </v-radio-group>
             <div class="connect-div">
-              <div
-                style="width: 100%; margin-right: 30px"
-                v-if="deviceType != 'newyitiji'"
-              >
+              <div style="width: 100%; margin-right: 30px">
                 <bit-input
                   :disabled="connectOk"
                   auto-grow
@@ -79,7 +74,7 @@
                 ></bit-input>
               </div>
               <v-btn
-                v-if="!connectOk"
+                v-if="!connectOk && deviceType != 'yitiji'"
                 class="connect-btn mb-1 ml-2 mt-1"
                 large
                 color="primary"
@@ -177,29 +172,12 @@
 <script>
 import axios from "axios";
 import MachineCodeUtil from "@/pages/ext-device/MachineCodeUtil";
-// import {
-//   sendUserMes,
-//   rzbdRequest,
-//   gainRzbdMes,
-//   pjscRequest,
-//   qmRequest,
-//   gainQmMes,
-//   tpRequest,
-//   closeCurrent,
-//   pzRequest,
-//   gainPzMes,
-//   dqsfzRequest,
-//   gainDqsfzMes,
-//   gpyRequest,
-//   gainGpyMes,
-//   openUrl,
-// } from "./moks.js";
 export default {
   name: "externalDevices",
   props: {},
   data() {
     return {
-      deviceType: "pingban",
+      deviceType: "yitiji",
       resData: {
         dqca: "无",
         grInfo: {
@@ -286,389 +264,15 @@ export default {
         confirmBtn: () => {},
       };
     },
-    //一体机↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-    //发送请求进入人脸对比页面
-    goFaceComparePage() {
-      return new Promise((resolve, reject) => {
-        if (this.ip && this.machineCode) {
-          this.http
-            .get(this.getServerUrl("/device2/FaceCompare"))
-            .then((respData) => {
-              this.pageInfo = "faceCompare";
-              resolve();
-            })
-            .catch((err) => {
-              this.$message.error(err);
-              reject();
-            });
-        } else {
-          this.$message.error("请输入正确的连接码！");
-          reject();
-        }
-      });
-    },
-    //人脸对比，获取图片对比结果
-    readCompareInfo() {
-      return new Promise((resolve, reject) => {
-        if (this.ip && this.machineCode) {
-          this.http
-            .get(this.getServerUrl("/faceCompare"))
-            .then((respData) => {
-              this.pageInfo = "faceCompare";
-              resolve(respData);
-            })
-            .catch((err) => {
-              this.$message.error(err);
-              reject(err);
-            });
-        } else {
-          this.$message.error("请输入正确的连接码！");
-          reject("请输入正确的连接码！");
-        }
-      });
-    },
-    //发送请求进入高拍仪页面
-    goCameraPage() {
-      if (this.ip && this.machineCode) {
-        this.http
-          .get(this.getServerUrl("/device2/UVCCamera"))
-          .then((data) => {
-            this.$message.info(data);
-            this.pageInfo = "camera";
-          })
-          .catch((err) => {
-            this.$message.error(err);
-          });
-      } else {
-        this.$message.error("请输入正确的连接码！");
-      }
-    },
-    //读取高拍仪第一张图片，回显
-    readCameraImg() {
-      if (this.ip && this.machineCode) {
-        this.http
-          .get(this.getServerUrl("/camera/getImg"))
-          .then((respData) => {
-            this.cameraImg = this.base64ToUrl(respData.img);
-            this.pageInfo = "camera";
-          })
-          .catch((err) => {
-            this.$message.error(err);
-          });
-      } else {
-        this.$message.error("请输入正确的连接码！");
-      }
-    },
-    //高拍仪旋转预览图像
-    rotateCameraImg() {
-      if (this.ip && this.machineCode) {
-        this.http
-          .get(this.getServerUrl("/rotateCamera"))
-          .then((respData) => {
-            this.$message.success("已旋转");
-            this.pageInfo = "camera";
-          })
-          .catch((err) => {
-            this.$message.error(err);
-          });
-      } else {
-        this.$message.error("请输入正确的连接码！");
-      }
-    },
-    //高拍仪 获取摄像头列表
-    getCameraDeviceList() {
-      if (this.ip && this.machineCode) {
-        this.http
-          .get(this.getServerUrl("/cameraList"))
-          .then((respData) => {
-            this.$message.success("列表获取成功");
-            this.cameraDeviceList = respData.list;
-            this.pageInfo = "camera";
-          })
-          .catch((err) => {
-            this.$message.error(err);
-          });
-      } else {
-        this.$message.error("请输入正确的连接码！");
-      }
-    },
-    //高拍仪 设置使用的摄像头
-    useOneCameraDevice(deviceName) {
-      if (this.ip && this.machineCode) {
-        //将deviceName中的 去除特殊字符
-        deviceName = deviceName.replace(/\//g, "");
-        this.http
-          .get(this.getServerUrl("/useCamera/" + deviceName))
-          .then((respData) => {
-            this.$message.success("摄像头已切换");
-            this.pageInfo = "camera";
-          })
-          .catch((err) => {
-            this.$message.error(err);
-          });
-      } else {
-        this.$message.error("请输入正确的连接码！");
-      }
-    },
-    //高拍仪 获取摄像分辨率列表
-    getCameraPreviewSizeList() {
-      if (this.ip && this.machineCode) {
-        this.http
-          .get(this.getServerUrl("/cameraPreviewSizeList"))
-          .then((respData) => {
-            this.$message.success("列表获取成功");
-            this.cameraPreviewSizeList = respData.list;
-            this.pageInfo = "camera";
-          })
-          .catch((err) => {
-            this.$message.error(err);
-          });
-      } else {
-        this.$message.error("请输入正确的连接码！");
-      }
-    },
-    //高拍仪 设置使用的摄像头分辨率
-    useOneCameraPreviewSize(previewSize) {
-      if (this.ip && this.machineCode) {
-        this.http
-          .get(this.getServerUrl("/cameraPreviewSizeList"))
-          .then((respData) => {
-            this.$message.success("摄像头分辨率已切换");
-            this.pageInfo = "camera";
-          })
-          .catch((err) => {
-            this.$message.error(err);
-          });
-      } else {
-        this.$message.error("请输入正确的连接码！");
-      }
-    },
-    //发送请求进入签字版页面
-    goSignPage() {
-      return new Promise((resolve, reject) => {
-        if (this.ip && this.machineCode) {
-          this.http
-            .get(this.getServerUrl("/device2/sign"))
-            .then((respData) => {
-              this.pageInfo = "sign";
-              resolve();
-            })
-            .catch((err) => {
-              this.$message.error(err);
-              reject();
-            });
-        } else {
-          this.$message.error("请输入正确的连接码！");
-          reject();
-        }
-      });
-    },
-    //读取签名图片，回显
-    readSignImg() {
-      return new Promise((resolve, reject) => {
-        if (this.ip && this.machineCode) {
-          this.http
-            .get(this.getServerUrl("/signImg"))
-            .then((respData) => {
-              this.pageInfo = "sign";
-              resolve(respData);
-            })
-            .catch((err) => {
-              this.$message.error(err);
-              reject(err);
-            });
-        } else {
-          this.$message.error("请输入正确的连接码！");
-          reject("请输入正确的连接码！");
-        }
-      });
-    },
-    //发送请求进入身份证读取页面
-    goIDCardPage() {
-      return new Promise((resolve, reject) => {
-        if (this.ip && this.machineCode) {
-          this.http
-            .get(this.getServerUrl("/device2/IDCard"))
-            .then((respData) => {
-              this.pageInfo = "IDCard";
-              resolve();
-            })
-            .catch((err) => {
-              this.$message.error(err);
-              reject();
-            });
-        } else {
-          this.$message.error("请输入正确的连接码！");
-          reject();
-        }
-      });
-    },
-    //读取身份信息，回显
-    readIDCardInfo() {
-      return new Promise((resolve, reject) => {
-        if (this.ip && this.machineCode) {
-          this.http
-            .get(this.getServerUrl("/IDCardInfo"))
-            .then((respData) => {
-              this.pageInfo = "IDCard";
-              resolve(respData);
-            })
-            .catch((err) => {
-              this.$message.error(err);
-              reject(err);
-            });
-        } else {
-          this.$message.error("请输入正确的连接码！");
-          reject("请输入正确的连接码！");
-        }
-      });
-    },
-    //发送请求进主页
-    goIndexPage() {
-      return new Promise((resolve, reject) => {
-        if (this.ip && this.machineCode) {
-          this.http
-            .get(this.getServerUrl("/device2/index"))
-            .then((respData) => {
-              this.pageInfo = "index";
-              resolve();
-            })
-            .catch((err) => {
-              this.$message.error(err);
-              reject();
-            });
-        } else {
-          this.$message.error("请输入正确的连接码！");
-          reject();
-        }
-      });
-    },
-    //验证app的可访问性
-    testServer() {
-      if (this.ip && this.machineCode) {
-        this.connectLoadingShow = true;
-        this.connectNo = true;
-        this.connectError = false;
-        this.connectOk = false;
-        this.http
-          .get(this.getServerUrl("/deviceInfo"))
-          .then((respData) => {
-            this.connectLoadingShow = false;
-            this.connectNo = false;
-            this.connectError = false;
-            this.connectOk = true;
-            this.$message.info(respData);
-          })
-          .catch((err) => {
-            this.$message.error(err);
-            this.connectLoadingShow = false;
-            this.connectNo = false;
-            this.connectError = true;
-            this.connectOk = false;
-          });
-      } else {
-        this.$message.error("请输入正确的连接码！");
-      }
-    },
-    //拼接URL
-    getServerUrl(url) {
-      return `http://${this.ip}:8795${url}`;
-      // return `http://`
-    },
-    //将base64字符串转换位url
-    base64ToUrl(base64, type = "image/jpeg") {
-      let imgBytes = window.atob(base64);
-      let ab = new ArrayBuffer(imgBytes.length);
-      // 生成视图（直接针对内存）：8位无符号整数，长度1个字节
-      let ia = new Uint8Array(ab);
-
-      for (let i = 0; i < imgBytes.length; i++) {
-        ia[i] = imgBytes.charCodeAt(i);
-      }
-
-      return URL.createObjectURL(
-        new Blob([ab], {
-          type,
-        })
-      );
-    },
-    //签字组合
-    async signYitiji(gr) {
-      return new Promise((resolve, reject) => {
-        this.goSignPage().then(async () => {
-          await this.readSignImg()
-            .then(async (res) => {
-              resolve(res);
-            })
-            .catch((err) => {
-              reject(err);
-            });
-        });
-      });
-    },
-    //读取身份证组合
     /*eslint-disable*/
-    async cardOCRYitiji() {
-      return new Promise((resolve, reject) => {
-        this.goIDCardPage().then(async () => {
-          await this.readIDCardInfo()
-            .then(async (res) => {
-              resolve(res);
-            })
-            .catch((err) => {
-              reject(err);
-            });
-        });
-      });
-    },
-    //人脸识别组合
-    async bitKycYitiji(gr) {
-      return new Promise((resolve, reject) => {
-        this.goFaceComparePage().then(async () => {
-          await this.readCompareInfo()
-            .then(async (res) => {
-              resolve(res);
-            })
-            .catch((err) => {
-              reject(err);
-            });
-        });
-      });
-    },
-    //线下支付
-    async gozfYtj(data) {
-      return new Promise((resolve, reject) => {
-        if (this.ip && this.machineCode) {
-          this.http
-            .get(
-              this.getServerUrl(
-                `/device2/web?url=${encodeURIComponent(
-                  `${window.baseConfig.baseUrl.replace(
-                    "ii-ui",
-                    "ii/#"
-                  )}goPayOffline?ywbh=${data.ywbh}`
-                )}`
-              )
-            )
-            .then((res) => {
-              resolve(data);
-            })
-            .catch((err) => {
-              reject(err);
-            });
-        } else {
-          this.$message.error("请输入正确的连接码！");
-          reject("请输入正确的连接码！");
-        }
-      });
-    },
-    //一体机↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
     //断开连接
     stopFn() {
       if (this.pageInfo == "pingban") {
         if (this.websocket) {
           this.websocket.close();
         }
+      } else {
+        this.closeCurrent();
       }
       this.connectNo = false;
       this.connectError = true;
@@ -681,11 +285,6 @@ export default {
         : this.deviceNo;
       if (this.deviceType == "pingban") {
         this.connectFn();
-      } else if (this.deviceType == "yitiji") {
-        this.machineCode = JSON.parse(JSON.stringify(this.deviceNo));
-        this.testServer();
-      } else {
-        this.connectOk = true;
       }
     },
     //连接设备
@@ -841,8 +440,6 @@ export default {
         }
       }
     },
-    ///////////////
-    //////////////
     //打开 对话框
     openFn() {
       this.peripheralDialog = true;
@@ -857,15 +454,11 @@ export default {
         this.closeFn();
         this.resDataResetFn();
       } else {
-        this.goIndexPage();
+        this.closeCurrent();
         this.closeFn();
         this.resDataResetFn();
       }
     },
-    ///////////////
-    //////////////
-    //签名
-    //name=signature只进行签名 需进行人脸核身签名时需传入参数 name=signbitKycFn grInfo={grqch:'',zjhm:''}
     /*签名
       参数实列:{
         gr:{
@@ -878,64 +471,66 @@ export default {
     */
     async signature(data) {
       return new Promise((resolve, reject) => {
-        if (!this.connectOk) {
-          this.$message.warning("请先链接设备!");
-          reject("请先链接设备!");
-        } else if (this.deviceType == "pingban") {
-          //平板
-          if (!window.cordova) {
-            this.resDataResetFn();
-            this.resData.dqca = "签名";
-            this.resData.grInfo = data.gr;
-            this.websocket.send(
-              JSON.stringify({
-                name: data.name, //websocketServer执行事件依据
-                uuid: data.uuid, //序号
-                grInfo: data.gr, //身份信息
-              })
-            );
-            this.openFn();
-            //接收到消息的回调方法
-            this.websocket.onmessage = (event) => {
-              this.reset();
-              let res = this.wsAccept(event.data);
-              if (res.name == "heartOk") {
-                return;
-              }
-              //返回ipad人脸识别标志-msg 表示人脸识别不通过 ipad不读取身份证
-              if (res.value.msg) {
-                reject(res);
-              } else {
-                this.resData.resSignImg = res.value.img;
-                if (res.value.cameraImage) {
-                  //人脸核身签名
-                  this.resData.resMouseImg = res.value.cameraImage;
+        if (this.deviceType == "pingban") {
+          if (!this.connectOk) {
+            this.$message.warning("请先链接设备!");
+            reject("请先链接设备!");
+          } else {
+            if (!window.cordova) {
+              this.resDataResetFn();
+              this.resData.dqca = "签名";
+              this.resData.grInfo = data.gr;
+              this.websocket.send(
+                JSON.stringify({
+                  name: data.name, //websocketServer执行事件依据
+                  uuid: data.uuid, //序号
+                  grInfo: data.gr, //身份信息
+                })
+              );
+              this.openFn();
+              //接收到消息的回调方法
+              this.websocket.onmessage = (event) => {
+                this.reset();
+                let res = this.wsAccept(event.data);
+                if (res.name == "heartOk") {
+                  return;
                 }
-                this.resData.confirmBtn = () => {
-                  this.closeFn();
-                  this.resDataResetFn();
-                };
-                this.resData.isRes = true;
-                this.openFn();
-                resolve(res);
-              }
-            };
+                //返回ipad人脸识别标志-msg 表示人脸识别不通过 ipad不读取身份证
+                if (res.value.msg) {
+                  reject(res);
+                } else {
+                  this.resData.resSignImg = res.value.img;
+                  if (res.value.cameraImage) {
+                    //人脸核身签名
+                    this.resData.resMouseImg = res.value.cameraImage;
+                  }
+                  this.resData.confirmBtn = () => {
+                    this.closeFn();
+                    this.resDataResetFn();
+                  };
+                  this.resData.isRes = true;
+                  this.openFn();
+                  resolve(res);
+                }
+              };
+            }
           }
         } else {
+          this.connectOk = true;
           this.resDataResetFn();
           this.resData.dqca = "签名";
           this.resData.grInfo = data.gr;
           this.openFn();
           if (data.name == "signature") {
             //只签名
-            this.signYitiji(data.gr)
-              .then(async (res) => {
+            this.qmRequest(data)
+              .then((res) => {
                 console.log(res);
                 let sendData = {};
-                sendData.value = res;
+                sendData.value = res[0];
                 sendData.name = data.name;
                 sendData.uuid = data.uuid;
-                this.resData.resSignImg = res.value.img;
+                this.resData.resSignImg = sendData.value.namePhoto;
                 this.resData.confirmBtn = () => {
                   this.closeFn();
                   this.resDataResetFn();
@@ -950,109 +545,39 @@ export default {
           }
           if (data.name == "signbitKycFn") {
             //先人脸识别再签名
-            // this.bitKycYitiji(data.gr).then((res1) => {
-            //   //读取的身份证与传入的不一致 也判定为失败
-            //   if (
-            //     data.gr.grqch == res1.IDCardInfo.name &&
-            //     data.gr.zjhm == res1.IDCardInfo.id
-            //   ) {
-            //     let sendData = {
-            //       name: data.name,
-            //       uuid: data.uuid,
-            //       value: {
-            //         cameraImage: res1.cameraImage,
-            //         gr: data.gr,
-            //         IDCardInfo: res1.IDCardInfo,
-            //       },
-            //     };
-            //     this.signYitiji(data.gr)
-            //       .then(async (res) => {
-            //         console.log(res);
-            //         sendData.value.img = res.img;
-            //         this.resData.resSignImg = sendData.value.img;
-            //         this.resData.resMouseImg = sendData.value.cameraImage;
-            //         this.resData.confirmBtn = () => {
-            //           this.closeFn();
-            //           this.resDataResetFn();
-            //           resolve(sendData);
-            //         };
-            //         this.resData.isRes = true;
-            //         this.openFn();
-            //       })
-            //       .catch((err) => {
-            //         this.closeFn();
-            //         this.resDataResetFn();
-            //         reject(err);
-            //       });
-            //   } else {
-            //     this.closeFn();
-            //     this.resDataResetFn();
-            //     reject("识别的传入的个人身份不一致");
-            //   }
-            // });
             this.rzbdRequest(data).then((res) => {
               console.log(409, res);
-              resolve(res);
-            });
-          }
-        }
-      });
-    },
-    /*人脸识别
-      参数实列:{
-        gr:{
-          grqch:xxx,
-          zjhm:xxx
-        },
-        name:bitKycFn
-        uuid:xxx,
-        hddy:this.ywdy.hddy
-      }
-    */
-    async bitKycFn(data) {
-      return new Promise((resolve, reject) => {
-        if (!this.connectOk) {
-          this.$message.warning("请先链接设备!");
-          reject("请先链接设备!");
-        } else if (this.deviceType == "pingban") {
-          //平板
-          if (!window.cordova) {
-            this.resDataResetFn();
-            this.resData.dqca = "实名认证";
-            this.websocket.send(
-              JSON.stringify({
-                name: data.name, //websocketServer执行事件依据
-                uuid: data.uuid, //序号
-                hddy: data.hddy, //环境是否支持人脸识别
-                grInfo: data.gr, //需要验证人的个人信息grqch/zjhm
-              })
-            );
-            //接收到消息的回调方法
-            this.websocket.onmessage = (event) => {
-              this.reset();
-              this.resDataResetFn();
-              let res = this.wsAccept(event.data);
-              if (res.name == "heartOk") {
-                return;
+              if (
+                res.rz.cardNum == data.gr.zjhm &&
+                res.rz.name == data.gr.grqch
+              ) {
+                let sendData = {
+                  name: data.name,
+                  uuid: data.uuid,
+                  value: {
+                    cameraImage: res.rz.idcardPhoto,
+                    gr: data.gr,
+                    IDCardInfo: res.rz.cardNum,
+                  },
+                };
+                sendData.value.img = res.qm[0].namePhoto;
+                this.resData.resSignImg = sendData.value.img;
+                this.resData.resMouseImg = sendData.value.cameraImage;
+                this.resData.confirmBtn = () => {
+                  this.closeFn();
+                  this.resDataResetFn();
+                  resolve(sendData);
+                };
+                this.resData.isRes = true;
+                this.openFn();
+              } else {
+                this.closeFn();
+                this.resDataResetFn();
+                reject("识别的传入的个人身份不一致");
               }
               resolve(res);
-            };
-          }
-        } else {
-          this.resDataResetFn();
-          this.resData.dqca = "实名认证";
-          this.bitKycYitiji(data.gr)
-            .then((res) => {
-              let sendData = {};
-              sendData.value = res;
-              sendData.name = data.name;
-              sendData.uuid = data.uuid;
-              this.resDataResetFn();
-              resolve(sendData);
-            })
-            .catch((err) => {
-              reject(err);
             });
+          }
         }
       });
     },
@@ -1064,53 +589,39 @@ export default {
       }
     */
     async cardOCR(data) {
-      this.connectOk = true;
       return new Promise((resolve, reject) => {
         let value = {};
-        if (!this.connectOk) {
-          this.$message.warning("请先链接设备!");
-          reject("请先链接设备!");
-        } else if (this.deviceType == "pingban") {
-          //平板
-          if (!window.cordova) {
-            this.resDataResetFn();
-            this.resData.dqca = "读卡";
-            this.websocket.send(
-              JSON.stringify({
-                name: data.name, //websocketServer执行事件依据
-                uuid: data.uuid, //序号
-              })
-            );
-            //接收到消息的回调方法
-            this.websocket.onmessage = (event) => {
-              this.reset();
+        if (this.deviceType == "pingban") {
+          if (!this.connectOk) {
+            this.$message.warning("请先链接设备!");
+            reject("请先链接设备!");
+          } else {
+            //平板
+            if (!window.cordova) {
               this.resDataResetFn();
-              let res = this.wsAccept(event.data);
-              if (res.name == "heartOk") {
-                return;
-              }
-              resolve(res);
-            };
+              this.resData.dqca = "读卡";
+              this.websocket.send(
+                JSON.stringify({
+                  name: data.name, //websocketServer执行事件依据
+                  uuid: data.uuid, //序号
+                })
+              );
+              //接收到消息的回调方法
+              this.websocket.onmessage = (event) => {
+                this.reset();
+                this.resDataResetFn();
+                let res = this.wsAccept(event.data);
+                if (res.name == "heartOk") {
+                  return;
+                }
+                resolve(res);
+              };
+            }
           }
         } else {
+          this.connectOk = true;
           this.resDataResetFn();
           this.resData.dqca = "读卡";
-          // this.cardOCRYitiji()
-          //   .then((res) => {
-          //     let sendData = {};
-          //     value.grqch = res.name;
-          //     value.zjhm = res.id;
-          //     value.zjlb = "居民身份证";
-          //     value.dz = res.address;
-          //     sendData.value = value;
-          //     sendData.name = data.name;
-          //     sendData.uuid = data.uuid;
-          //     this.resDataResetFn();
-          //     resolve(sendData);
-          //   })
-          //   .catch((err) => {
-          //     reject(err);
-          //   });
           this.dqsfzRequest(data)
             .then((res) => {
               let sendData = {};
@@ -1137,31 +648,33 @@ export default {
     */
     async gozf(data) {
       return new Promise((resolve, reject) => {
-        if (!this.connectOk) {
-          this.$message.warning("请先链接设备!");
-          reject("请先链接设备!");
-        } else if (this.deviceType == "pingban") {
-          //平板
-          if (!window.cordova) {
-            this.websocket.send(
-              JSON.stringify({
-                name: data.name, //websocketServer执行事件依据
-                uuid: data.uuid, //序号
-                ywbh: data.ywbh, //业务编号
-              })
-            );
-            //接收到消息的回调方法
-            this.websocket.onmessage = (event) => {
-              this.reset();
-              let res = this.wsAccept(event.data);
-              if (res.name == "heartOk") {
-                return;
-              }
-              resolve(res);
-            };
+        if (this.deviceType == "pingban") {
+          if (!this.connectOk) {
+            this.$message.warning("请先链接设备!");
+            reject("请先链接设备!");
+          } else {
+            if (!window.cordova) {
+              this.websocket.send(
+                JSON.stringify({
+                  name: data.name, //websocketServer执行事件依据
+                  uuid: data.uuid, //序号
+                  ywbh: data.ywbh, //业务编号
+                })
+              );
+              //接收到消息的回调方法
+              this.websocket.onmessage = (event) => {
+                this.reset();
+                let res = this.wsAccept(event.data);
+                if (res.name == "heartOk") {
+                  return;
+                }
+                resolve(res);
+              };
+            }
           }
         } else {
-          this.gozfYtj(data)
+          this.connectOk = true;
+          this.webRequest(data)
             .then((res) => {
               resolve(res);
             })
@@ -1178,11 +691,11 @@ export default {
     */
     async seeHtorSqb(data) {
       return new Promise((resolve, reject) => {
-        if (!this.connectOk) {
+        if(this.deviceType == "pingban"){
+          if (!this.connectOk) {
           this.$message.warning("请先链接设备!");
           reject("请先链接设备!");
-        } else if (this.deviceType == "pingban") {
-          //平板
+        }else{
           if (!window.cordova) {
             this.websocket.send(
               JSON.stringify({
@@ -1201,10 +714,13 @@ export default {
               resolve(res);
             };
           }
-        } else {
-          resove({
-            msg: "一体机服务暂未开通",
-          });
+        }
+        }else{
+          this.webRequestHt(data).then(res=>{
+            resolve(res)
+          }).catch(err=>{
+            reject(err)
+          })
         }
       });
     },
@@ -1239,27 +755,35 @@ export default {
           })
           .then(async (res) => {
             //登记系统获取身份证信息接口
-            await this.http
-              .post("http://218.206.157.218:8086/pad/gainDqsfzMes", {
-                serviceId: data.uuid,
-              })
+            // await this.http
+            //   .post("http://218.206.157.218:8086/pad/gainDqsfzMes", {
+            //     serviceId: data.uuid,
+            //   })
+            //   .then((res1) => {
+            //     resolve(res1);
+            //   })
+            //   .catch((err1) => {
+            //     let timer = setTimeout(async () => {
+            //       await this.http
+            //         .post("http://218.206.157.218:8086/pad/gainDqsfzMes", {
+            //           serviceId: data.uuid,
+            //         })
+            //         .then((res2) => {
+            //           console.log(typeof(res2))
+            //           resolve(res2);
+            //           clearTimeout(timer);
+            //         })
+            //         .catch((err2) => {
+            //           reject(err2);
+            //         });
+            //     }, 5000);
+            //   });
+            this.pollFn(this.gainDqsfzMes, data, 3000, 30000)
               .then((res1) => {
                 resolve(res1);
               })
               .catch((err1) => {
-                let timer = setTimeout(async () => {
-                  await this.http
-                    .post("http://218.206.157.218:8086/pad/gainDqsfzMes", {
-                      serviceId: data.uuid,
-                    })
-                    .then((res2) => {
-                      resolve(res2);
-                      clearTimeout(timer);
-                    })
-                    .catch((err2) => {
-                      reject(err2);
-                    });
-                }, 5000);
+                reject(err1);
               });
           })
           .catch((err) => {
@@ -1267,8 +791,24 @@ export default {
           });
       });
     },
-    //登记系统发起人证比对接口
+    //登记系统获取身份证信息接口
+    async gainDqsfzMes(data) {
+      return new Promise((resolve, reject) => {
+        this.http
+          .post("http://218.206.157.218:8086/pad/gainDqsfzMes", {
+            serviceId: data.uuid,
+          })
+          .then((res) => {
+            resolve(res);
+          })
+          .catch((err) => {
+            resolve(err);
+          });
+      });
+    },
+    //登记系统发起人证比对-签名综合接口
     async rzbdRequest(data) {
+      let rzqmxx = {};
       return new Promise((resolve, reject) => {
         this.http
           .post("http://218.206.157.218:8086/pad/rzbdRequest", {
@@ -1277,63 +817,24 @@ export default {
             idCard: data.gr.zjhm,
           })
           .then(async (res) => {
-            await this.http
-              .post("http://218.206.157.218:8086/pad/gainRzbdMes", {
-                serviceId: data.uuid,
-                idCard: data.gr.zjhm,
-              })
+            this.pollFn(this.gainRzbdMes, data, 3000, 30000)
               .then((res1) => {
-                console.log(410, res1);
-                resolve(res1);
-              })
-              .catch((err1) => {
+                rzqmxx.rz = res1;
                 let timer = setTimeout(async () => {
                   await this.http
-                    .post("http://218.206.157.218:8086/pad/gainRzbdMes", {
+                    .post("http://218.206.157.218:8086/pad/qmRequest", {
+                      sysIp: this.sysIp,
                       serviceId: data.uuid,
-                      idCard: data.gr.zjhm,
+                      //需要签名的名称集合（若没有名称，可用人员类型代替，例：权利人）
+                      nameList: [data.gr.grqch],
                     })
-                    .then(async (res2) => {
-                      // resolve(res2)
-                      let rzbd = res2;
+                    .then((res2) => {
                       clearTimeout(timer);
-                      await this.http
-                        .post("http://218.206.157.218:8086/pad/qmRequest", {
-                          sysIp: this.sysIp,
-                          serviceId: data.uuid,
-                          //需要签名的名称集合（若没有名称，可用人员类型代替，例：权利人）
-                          nameList: [data.gr.grqch, "权利人"],
-                        })
-                        .then(async (res3) => {
-                          await this.http
-                            .post("http://218.206.157.218:8086/pad/gainQmMes", {
-                              serviceId: data.uuid,
-                            })
-                            .then((res4) => {
-                              resolve(res4);
-                            })
-                            .catch((err4) => {
-                              let timer1 = setTimeout(async () => {
-                                await this.http
-                                  .post(
-                                    "http://218.206.157.218:8086/pad/gainQmMes",
-                                    {
-                                      serviceId: data.uuid,
-                                    }
-                                  )
-                                  .then((res5) => {
-                                    let rzbd1 = res5;
-                                    clearTimeout(timer1);
-                                    resolve({
-                                      data: rzbd,
-                                      data1: rzbd1,
-                                    });
-                                  })
-                                  .catch((err5) => {
-                                    reject(err5);
-                                  });
-                              }, 30000);
-                            });
+                      this.pollFn(this.gainQmMes, data, 3000, 30000)
+                        .then((res3) => {
+                          console.log(res3);
+                          rzqmxx.qm = res3;
+                          resolve(rzqmxx);
                         })
                         .catch((err3) => {
                           reject(err3);
@@ -1342,11 +843,112 @@ export default {
                     .catch((err2) => {
                       reject(err2);
                     });
-                }, 30000);
+                }, 5000);
+              })
+              .catch((err1) => {
+                reject(err1);
               });
+            // await this.http
+            //   .post("http://218.206.157.218:8086/pad/gainRzbdMes", {
+            //     serviceId: data.uuid,
+            //     idCard: data.gr.zjhm,
+            //   })
+            //   .then((res1) => {
+            //     console.log(410, res1);
+            //     resolve(res1);
+            //   })
+            //   .catch((err1) => {
+            //     let timer = setTimeout(async () => {
+            //       await this.http
+            //         .post("http://218.206.157.218:8086/pad/gainRzbdMes", {
+            //           serviceId: data.uuid,
+            //           idCard: data.gr.zjhm,
+            //         })
+            //         .then(async (res2) => {
+            //           // resolve(res2)
+            //           let rzbd = res2;
+            //           clearTimeout(timer);
+            //           await this.http
+            //             .post("http://218.206.157.218:8086/pad/qmRequest", {
+            //               sysIp: this.sysIp,
+            //               serviceId: data.uuid,
+            //               //需要签名的名称集合（若没有名称，可用人员类型代替，例：权利人）
+            //               nameList: [data.gr.grqch, "权利人"],
+            //             })
+            //             .then(async (res3) => {
+            //               await this.http
+            //                 .post("http://218.206.157.218:8086/pad/gainQmMes", {
+            //                   serviceId: data.uuid,
+            //                 })
+            //                 .then((res4) => {
+            //                   resolve(res4);
+            //                 })
+            //                 .catch((err4) => {
+            //                   let timer1 = setTimeout(async () => {
+            //                     await this.http
+            //                       .post(
+            //                         "http://218.206.157.218:8086/pad/gainQmMes",
+            //                         {
+            //                           serviceId: data.uuid,
+            //                         }
+            //                       )
+            //                       .then((res5) => {
+            //                         let rzbd1 = res5;
+            //                         clearTimeout(timer1);
+            //                         resolve({
+            //                           data: rzbd,
+            //                           data1: rzbd1,
+            //                         });
+            //                       })
+            //                       .catch((err5) => {
+            //                         reject(err5);
+            //                       });
+            //                   }, 30000);
+            //                 });
+            //             })
+            //             .catch((err3) => {
+            //               reject(err3);
+            //             });
+            //         })
+            //         .catch((err2) => {
+            //           reject(err2);
+            //         });
+            //     }, 30000);
+            //   });
           })
           .catch((err) => {
             reject(err);
+          });
+      });
+    },
+    //登记系统获取pad人证比对信息
+    async gainRzbdMes(data) {
+      return new Promise((resolve, reject) => {
+        this.http
+          .post("http://218.206.157.218:8086/pad/gainRzbdMes", {
+            serviceId: data.uuid,
+            idCard: data.gr.zjhm,
+          })
+          .then((res) => {
+            resolve(res);
+          })
+          .catch((err) => {
+            resolve(err);
+          });
+      });
+    },
+    //登记系统获取签名图片接口
+    async gainQmMes(data) {
+      return new Promise((resolve, reject) => {
+        this.http
+          .post("http://218.206.157.218:8086/pad/gainQmMes", {
+            serviceId: data.uuid,
+          })
+          .then((res) => {
+            resolve(res);
+          })
+          .catch((err) => {
+            resolve(err);
           });
       });
     },
@@ -1361,10 +963,31 @@ export default {
             nameList: [data.gr.grqch, "权利人"],
           })
           .then(async (res) => {
-            await this.http
-              .post("http://218.206.157.218:8086/pad/gainQmMes", {
-                serviceId: data.uuid,
+            this.pollFn(this.gainQmMes, data, 3000, 30000)
+              .then((res1) => {
+                console.log(res1);
+                resolve(res1);
               })
+              .catch((err1) => {
+                reject(err1);
+              });
+          })
+          .catch((err) => {
+            reject(err);
+          });
+      });
+    },
+    //登记系统发起高拍仪接口
+    async gpyRequest(data) {
+      console.log(5122, data);
+      return new Promise((resolve, reject) => {
+        this.http
+          .post("http://218.206.157.218:8086/pad/gpyRequest", {
+            sysIp: this.sysIp,
+            serviceId: data.uuid,
+          })
+          .then((res) => {
+            this.pollFn(this.gainGpyMes, data, 10000, 180000)
               .then((res1) => {
                 resolve(res1);
               })
@@ -1375,6 +998,145 @@ export default {
           .catch((err) => {
             reject(err);
           });
+      });
+    },
+    //登记系统获取高拍仪拍照图片接口
+    async gainGpyMes(data) {
+      return new Promise((resolve, reject) => {
+        this.http
+          .post("http://218.206.157.218:8086/pad/gainGpyMes", {
+            serviceId: data.uuid,
+          })
+          .then((res) => {
+            resolve(res);
+          })
+          .catch((err) => {
+            resolve(err);
+          });
+      });
+    },
+    //登记系统发起评价功能接口(不上传省厅接口版)
+    async pjRequest(data) {
+      return new Promise((resolve, reject) => {
+        this.http
+          .post("http://218.206.157.218:8086/pad/pjRequest", {
+            sysIp: this.sysIp,
+            serviceId: data.uuid,
+            name: data.name,
+            jobNum: data.jobNum,
+          })
+          .then((res) => {
+            this.pollFn(this.gainPjMes, data, 10000, 180000)
+              .then((res1) => {
+                resolve(res1);
+              })
+              .catch((err1) => {
+                reject(err1);
+              });
+          })
+          .catch((err) => {
+            reject(err);
+          });
+      });
+    },
+    //登记系统获取pad评价信息
+    async gainPjMes(data) {
+      return new Promise((resolve, reject) => {
+        this.http
+          .post("http://218.206.157.218:8086/pad/gainPjMes", {
+            serviceId: data.uuid,
+          })
+          .then((res) => {
+            resolve(res);
+          })
+          .catch((err) => {
+            resolve(err);
+          });
+      });
+    },
+    //打开网址-去支付功能
+    async webRequest(data) {
+      return new Promise((resolve, reject) => {
+        this.http
+          .post("http://218.206.157.218:8086/pad/webRequest", {
+            sysIp: this.sysIp,
+            key: `${window.baseConfig.baseUrl.replace(
+              "ii-ui",
+              "ii/#"
+            )}goPayOffline?ywbh=${data.ywbh}`,
+          })
+          .then((res) => {
+            resolve(res);
+          })
+          .catch((err) => {
+            reject(err);
+          });
+      });
+    },
+    //打开网址-查看合同功能
+    async webRequestHt(data) {
+      return new Promise((resolve, reject) => {
+        this.http
+          .post("http://218.206.157.218:8086/pad/webRequest", {
+            sysIp: this.sysIp,
+            key: `${window.baseConfig.baseUrl.replace(
+              "ii-ui",
+              "ii/#"
+            )}${data.url}`,
+          })
+          .then((res) => {
+            resolve(res);
+          })
+          .catch((err) => {
+            reject(err);
+          });
+      });
+    },
+    //登记系统关闭当前业务接口
+    async closeCurrent() {
+      await this.http
+        .post("http://218.206.157.218:8086/pad/closeCurrent", {
+          sysIp: this.sysIp,
+        })
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          this.$message.error(err);
+        });
+    },
+    //发起轮询
+    async pollFn(functionName, data, intervalTime, overTime) {
+      return new Promise((resolve, reject) => {
+        let count = 1;
+        let timer = setInterval(async () => {
+          count++;
+          await functionName(data).then(async (res) => {
+            if (intervalTime * count <= overTime) {
+              //判断能返回的时候返回 返回格式自定义
+              if (typeof res == "object") {
+                //避免返回空数组
+                if (res.constructor == Array) {
+                  if (res.length > 0) {
+                    clearInterval(timer);
+                    resolve(res);
+                  }
+                } else {
+                  clearInterval(timer);
+                  resolve(res);
+                }
+              }
+            } else {
+              clearInterval(timer);
+              reject({ msg: "操作超时" });
+            }
+          });
+          //超时返回  返回格式自定义
+          if (intervalTime * count > overTime) {
+            clearInterval(timer);
+            reject({ msg: "操作超时" });
+          }
+        }, intervalTime);
       });
     },
   },
@@ -1402,7 +1164,7 @@ export default {
         //   return Promise.reject(res.msg);
         // }
         //新一体机
-        if (res.message == "success" || res.code == "1") {
+        if (res.message == "SUCCESS" || res.code == "1") {
           return Promise.resolve(res.data);
         } else {
           return Promise.reject(res.message);
