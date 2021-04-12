@@ -221,7 +221,7 @@
 											:required="canEdit(ql)" 
 											uppercase 
 											auto-grow 
-											:label="'抵押物价值'+ql.sfyx" 
+											:label="'抵押物价值'" 
 											v-model="ql.pgjg" 
 											suffix="元" 
 											:rules="canEdit(ql)?formRules.NOEmpty:[]"
