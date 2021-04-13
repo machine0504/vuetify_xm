@@ -522,7 +522,7 @@ export default {
                   name: data.name,
                   uuid: data.uuid,
                   value: {
-                    cameraImage: res.rz.idcardPhoto,
+                    cameraImage: res.rz.realPhoto,
                     gr: data.gr,
                     IDCardInfo: res.rz.cardNum,
                   },
@@ -542,7 +542,8 @@ export default {
                 this.resDataResetFn();
                 reject("识别的传入的个人身份不一致");
               }
-              resolve(res);
+            }).catch(err=>{
+              reject(err)
             });
           }
         }
@@ -1128,9 +1129,12 @@ export default {
           this.connectOk=true
           return Promise.resolve(res.data);
         } else {
-          this.$confirm(res.message,[{
-            text:"知道啦"
-          }])
+          //由于轮询 只提示未绑定窗口的错误
+          if(res.message.indexOf('窗口')!=-1){
+            this.$confirm(res.message,[{
+              text:"知道啦"
+            }])
+          }
           return Promise.reject(res.message);
         }
       },
