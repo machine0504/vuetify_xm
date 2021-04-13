@@ -37,13 +37,13 @@
 						<v-btn
 						  color="error"
 						  @click="carmerShow=false"
-						  v-if="grInfo.dqdwlb.indexOf('资规') != -1 && $bit.deviceType == 'PC'&&carmerShow&&versionType.indexOf('盐城') == -1"
+						  v-if="(grInfo.dqdwlb.indexOf('资规') != -1||grInfo.dqdwlb.indexOf('住建') != -1) && $bit.deviceType == 'PC'&&carmerShow&&versionType.indexOf('盐城') == -1"
 						  >关闭高拍仪</v-btn
 						>
             <v-btn
               color="primary"
               @click="highCarmer"
-              v-if="grInfo.dqdwlb.indexOf('资规') != -1 && $bit.deviceType == 'PC'&&!carmerShow&&versionType.indexOf('盐城') == -1"
+              v-if="(grInfo.dqdwlb.indexOf('资规') != -1||grInfo.dqdwlb.indexOf('住建') != -1) && $bit.deviceType == 'PC'&&!carmerShow&&versionType.indexOf('盐城') == -1"
               >使用高拍仪</v-btn
             >
             <v-btn icon color="primary" @click="refresh">
@@ -78,7 +78,7 @@
 				    confirm.isJJr == '是' &&
 				    zjSet(up.wjmc) &&
 				    versionType.indexOf('盐城') !== -1 &&
-				    grInfo.dqdwlb.indexOf('资规') === -1
+				    (grInfo.dqdwlb.indexOf('资规') === -1||grInfo.dqdwlb.indexOf('住建') === -1)
 				  "
 				  >请转出方、转入方都授权完毕以后再拉取</span
 				>
@@ -93,7 +93,7 @@
 				    v-if="
 				      versionType.indexOf('盐城') !== -1 &&
 				      zjSet(up.wjmc) &&
-				      grInfo.dqdwlb.indexOf('资规') === -1 &&
+				      (grInfo.dqdwlb.indexOf('资规') === -1||grInfo.dqdwlb.indexOf('住建') === -1) &&
 				      uploadEdit
 				    "
 				    ><span style="font-size: 16px">获取电子证照</span>
@@ -227,7 +227,7 @@ export default {
     this.isDisplay = this.display;
     if (
       this.$bit.deviceType == "PC" &&
-      this.grInfo.dqdwlb.indexOf("资规") == -1
+      (this.grInfo.dqdwlb.indexOf("资规") == -1||this.grInfo.dqdwlb.indexOf('住建') == -1)
     ) {
       this.uploadState = true;
     } else {
