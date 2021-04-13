@@ -394,7 +394,6 @@ export default {
         switch (JSON.parse(data).name) {
           case "signature":
           case "signbitKycFn":
-          case "bitKycFn":
           case "cardOCR":
           case "cardbitKycFn":
           case "bankcardOCR":
