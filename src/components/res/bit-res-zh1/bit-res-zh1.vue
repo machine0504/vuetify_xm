@@ -167,11 +167,11 @@
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col> -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="分摊土地面积" v-model="zh1.fttdmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
+				<bit-input  label="分摊土地面积" v-model="zh1.fttdmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="独用土地面积" v-model="zh1.dytdmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
+				<bit-input  label="独用土地面积" v-model="zh1.dytdmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">

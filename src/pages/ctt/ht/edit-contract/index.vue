@@ -1296,6 +1296,20 @@ export default {
             let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
             const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
             console.log(allUrl)
+            //资规-住建局展示合同给用户 一体机、ipad
+            if(this.$bit.deviceType == 'PC'&&(JSON.parse(this.$bit.storage.getItem("_userinfo")).dqdwlb.indexOf('资规')!=-1||JSON.parse(this.$bit.storage.getItem("_userinfo")).dqdwlb.indexOf('住建')!=-1)){
+                if(this.$root.$children[0].$refs.externalDevices){
+                    let externalDevices = this.$root.$children[0].$refs.externalDevices;
+                    let data={
+                        url:allUrl,
+                        uuid:this.$bit.uuid(),
+                        name:'ht'
+                    }
+                    externalDevices.seeHtorSqb(data).then(res=>{
+                        console.log(res)
+                    })
+                }
+			}
             this.$router.push(allUrl)
         },
         ywPdfPushTrigger() {

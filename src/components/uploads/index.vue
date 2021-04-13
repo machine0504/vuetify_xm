@@ -267,6 +267,7 @@ export default {
       compressNum: 0.1, //压缩比列,
       //高拍仪数据
       carmerData: null,
+      externalDevices:null
     };
   },
   props: {
@@ -514,7 +515,7 @@ export default {
       ) {
         window.bitPlugins.uploadFile().then((data) => {
           data.forEach(async (v) => {
-            await this.dealImage('data:image/jpeg;base64,'+v, 1400, (dataurl) =>{
+            await this.$bit.dealImage('data:image/jpeg;base64,'+v, 1400, (dataurl) =>{
                 this.uploadImg(dataurl);
             });
           });
@@ -535,7 +536,32 @@ export default {
             });
           });
         } else {
-          this.dialog = true;
+          //盐城一体机高拍仪
+          if(window.baseConfig.versionType.indexOf("盐城") != -1 &&this.$bit.deviceType == "PC"&&this.grInfo.dqdwlb.indexOf('资规') != -1){
+            if(this.$root.$children[0].$refs.externalDevices){
+                this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+                let data={
+                  uuid:this.$bit.uuid()
+                }
+                this.externalDevices.gpyRequest(data).then(res=>{
+                  res.forEach(async v=>{
+                    //文件上传
+                    await this.wordOcr(
+                      this.wjmc,
+                      this.ywbh,
+                      v
+                    );
+                    await this.$bit.dealImage('data:image/jpeg;base64,'+v, 1400, (dataurl) =>{
+                      this.uploadImg(dataurl);
+                    });
+                  })
+                }).catch(err=>{
+                  reject(err)
+                })
+            }
+          }else{
+            this.dialog = true;
+          }
         }
       }
     },
@@ -551,7 +577,7 @@ export default {
         });
         //成功回调
         async function takeSuccess(imageData) {
-          await that.dealImage('data:image/jpeg;base64,'+imageData, 1400, (dataurl) =>{
+          await that.$bit.dealImage('data:image/jpeg;base64,'+imageData, 1400, (dataurl) =>{
             that.uploadImg(dataurl);
           });
         }
@@ -586,7 +612,7 @@ export default {
               let img = new Image();
               img.src = that.valueUrl;
               img.onload = function () {
-                that.dealImage(that.valueUrl, 1400, (dataurl) =>{
+                that.$bit.dealImage(that.valueUrl, 1400, (dataurl) =>{
                   that.uploadImg(dataurl);
                 });
               };
@@ -619,19 +645,6 @@ export default {
         }
       });
     },
-    //压缩文件
-    // compressEvent(img, callback) {
-    //   let that = this;
-    //   let canvas = document.getElementById("myCanvas");
-    //   let ctx = canvas.getContext("2d");
-    //   let width = img.width;
-    //   let height = img.height;
-    //   canvas.width = width;
-    //   canvas.height = height;
-    //   ctx.drawImage(img, 0, 0, width, height);
-    //   let dataURL = canvas.toDataURL("image/jpeg", that.compressNum);
-    //   callback ? callback(dataURL) : null; //调用回调函数
-    // },
     //压缩后上传
     async uploadImg(dataURL) {
       await this.wordOcr(this.wjmc, this.ywbh, dataURL);
@@ -693,50 +706,6 @@ export default {
         .then((res) => {
           console.log(323, res);
         });
-    },
-    //图片压缩方法
-    dealImage(base64, w, callback) {
-      console.log('压缩前',base64.length/1024)
-      var newImage = new Image();
-      var quality = 0.6; //压缩系数0-1之间
-      newImage.src = base64;
-      newImage.setAttribute("crossOrigin", "Anonymous"); //url为外域时需要
-      var imgWidth, imgHeight;
-      newImage.onload = function () {
-        imgWidth = this.width;
-        imgHeight = this.height;
-        var canvas = document.createElement("canvas");
-        var ctx = canvas.getContext("2d");
-        if (Math.max(imgWidth, imgHeight) > w) {
-          if (imgWidth > imgHeight) {
-            canvas.width = w;
-            canvas.height = (w * imgHeight) / imgWidth;
-          } else {
-            canvas.height = w;
-            canvas.width = (w * imgWidth) / imgHeight;
-          }
-        } else {
-          canvas.width = imgWidth;
-          canvas.height = imgHeight;
-          quality = 0.6;
-        }
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(this, 0, 0, canvas.width, canvas.height);
-        var base64 = canvas.toDataURL("image/jpeg", quality); //压缩语句
-        console.log('压缩中',base64.length/1024)
-        // 如想确保图片压缩到自己想要的尺寸,如要求在50-150kb之间，请加以下语句，quality初始值根据情况自定
-        while (base64.length / 1024 > 150) {
-        	quality -= 0.01;
-        	base64 = canvas.toDataURL("image/jpeg", quality);
-        }
-        // 防止最后一次压缩低于最低尺寸，只要quality递减合理，无需考虑
-        while (base64.length / 1024 < 50) {
-        	quality += 0.001;
-        	base64 = canvas.toDataURL("image/jpeg", quality);
-        }
-        console.log('压缩后',base64.length/1024)
-        callback(base64.split(",")[1]); //必须通过回调函数返回，否则无法及时拿到该值
-      };
     },
   },
 };

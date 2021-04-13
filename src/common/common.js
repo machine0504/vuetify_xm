@@ -125,10 +125,7 @@ const uuid = () => {
 	}
 	return (((new Date().getTime()).toString(36).substring(1)) + ran() + ran());
 }
-//随机编码
-const numuuid=()=>{
-	return Date.now().toString()
-}
+
 
 //路由封装 针对传参比较大需要使用session 路由为path 非name push replace
 const retrunRouterParamId = (param) => {
@@ -1976,98 +1973,50 @@ const autoUpLoadFn = async (arr, ywbh) => {
 	})
 }
 
-
-
-/**
- * 图片压缩类
- * @param minSize
- * @param maxSize
- * @constructor
- */
-const PhotoCompress = (minSize, maxSize) => {
-	var nextQ = 0.5; // 压缩比例
-	var maxQ = 1;
-	var minQ = 0;
-
-	/**
-		* 将base64转换为文件
-		* @param base64Codes base64编码
-		* @param fileName 文件名称
-		* @returns {*}
-		*/
-	PhotoCompress.prototype.dataUrlToFile = function (base64Codes, fileName) {
-		var arr = base64Codes.split(','),
-			mime = arr[0].match(/:(.*?);/)[1],
-			bStr = atob(arr[1]),
-			n = bStr.length,
-			u8arr = new Uint8Array(n);
-		while (n--) {
-			u8arr[n] = bStr.charCodeAt(n);
-		}
-		return new File([u8arr], fileName, { type: mime });
-	}
-
-	/**
-		* 图片压缩
-		* @param file 文件
-		* @param callback 回调函数
-		*/
-	PhotoCompress.prototype.compress = function (file, callback) {
-		var self = this;
-		self.imgBase64(file, function (image, canvas) {
-			var base64Codes = canvas.toDataURL(file.type, nextQ); // y压缩
-			var compressFile = self.dataUrlToFile(base64Codes, file.name.split('.')[0]); // 转成file文件
-			var compressFileSize = compressFile.size; // 压缩后文件大小 k
-			console.log("图片质量：" + nextQ);
-			console.log("压缩后文件大小：" + compressFileSize / 1024);
-			if (compressFileSize > maxSize) { // 压缩后文件大于最大值
-				maxQ = nextQ;
-				nextQ = (nextQ + minQ) / 2; // 质量降低
-				self.compress(file, callback);
-			} else if (compressFileSize < minSize) { // 压缩以后文件小于最小值
-				minQ = nextQ;
-				nextQ = (nextQ + maxQ) / 2; // 质量提高
-				self.compress(file, callback);
+    //图片压缩方法
+    const dealImage=async (base64, w, callback)=> {
+		console.log('压缩前',base64.length/1024)
+		var newImage = new Image();
+		var quality = 0.6; //压缩系数0-1之间
+		newImage.src = base64;
+		newImage.setAttribute("crossOrigin", "Anonymous"); //url为外域时需要
+		var imgWidth, imgHeight;
+		newImage.onload = function () {
+		  imgWidth = this.width;
+		  imgHeight = this.height;
+		  var canvas = document.createElement("canvas");
+		  var ctx = canvas.getContext("2d");
+		  if (Math.max(imgWidth, imgHeight) > w) {
+			if (imgWidth > imgHeight) {
+			  canvas.width = w;
+			  canvas.height = (w * imgHeight) / imgWidth;
 			} else {
-				callback(compressFile);
+			  canvas.height = w;
+			  canvas.width = (w * imgWidth) / imgHeight;
 			}
-		});
-	}
-
-	/**
-	* 将图片转化为base64
-	* @param file 文件
-	* @param callback 回调函数
-	*/
-	PhotoCompress.prototype.imgBase64 = function (file, callback) {
-		// 看支持不支持FileReader
-		if (!file || !window.FileReader) return;
-		var image = new Image();
-		// 绑定 load 事件处理器，加载完成后执行
-		image.onload = function () {
-			var canvas = document.createElement('canvas')
-			var ctx = canvas.getContext('2d')
-			ctx.clearRect(0, 0, canvas.width, canvas.height);
-			canvas.width = image.width * nextQ;
-			canvas.height = image.height * nextQ;
-			ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-			callback(image, canvas);
+		  } else {
+			canvas.width = imgWidth;
+			canvas.height = imgHeight;
+			quality = 0.6;
+		  }
+		  ctx.clearRect(0, 0, canvas.width, canvas.height);
+		  ctx.drawImage(this, 0, 0, canvas.width, canvas.height);
+		  var base64 = canvas.toDataURL("image/jpeg", quality); //压缩语句
+		  console.log('压缩中',base64.length/1024)
+		  // 如想确保图片压缩到自己想要的尺寸,如要求在50-150kb之间，请加以下语句，quality初始值根据情况自定
+		  while (base64.length / 1024 > 150) {
+			  quality -= 0.01;
+			  base64 = canvas.toDataURL("image/jpeg", quality);
+		  }
+		  // 防止最后一次压缩低于最低尺寸，只要quality递减合理，无需考虑
+		  while (base64.length / 1024 < 50) {
+			  quality += 0.001;
+			  base64 = canvas.toDataURL("image/jpeg", quality);
+		  }
+		  console.log('压缩后',base64.length/1024)
+		  callback(base64.split(",")[1]); //必须通过回调函数返回，否则无法及时拿到该值
 		};
-		if (/^image/.test(file.type)) {
-			// 创建一个reader
-			var reader = new FileReader();
-			// 将图片将转成 base64 格式
-			reader.readAsDataURL(file);
-			// 读取成功后的回调
-			reader.onload = function () {
-				// self.imgUrls.push(this.result);
-				// 设置src属性，浏览器会自动加载。
-				// 记住必须先绑定事件，才能设置src属性，否则会出同步问题。
-				image.src = this.result;
-			}
-		}
-	}
-}
+	  }
 
 
 
@@ -2078,7 +2027,6 @@ export default {
 	geolocation,
 	returnImgUrl,
 	uuid,
-	numuuid,
 	router,
 	subStr,
 	scrollToErr,
@@ -2125,5 +2073,5 @@ export default {
 	canEditFn,
 	isAequalB,
 	autoUpLoadFn,
-	PhotoCompress
+	dealImage
 }
