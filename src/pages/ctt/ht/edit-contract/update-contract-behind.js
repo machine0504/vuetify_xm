@@ -305,6 +305,7 @@ let contractInitOnMounted = async (wdbm, ywbh,mustqm,tbupload) => {
     }
 }
 
+//异步更新合同+输出
 let timer = (ywbh) => {
     setTimeout(async () => {
         let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYw', {
@@ -331,7 +332,7 @@ let timer = (ywbh) => {
 }
 export const updateContractContent = timer
 
-
+//同步更新合同+输出
 let timer_tb = async (ywbh) => {
 
     let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYwTb', {
@@ -358,7 +359,7 @@ let timer_tb = async (ywbh) => {
 }
 export const updateContractContentTb = timer_tb
 
-
+//异步更新输出
 let export_yb = (ywbh,justht) => {
     setTimeout(async () => {
         let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYw', {
@@ -386,11 +387,11 @@ let export_yb = (ywbh,justht) => {
 }
 export const updateExportYb = export_yb
 
-
-let export_tb = async (ywbh,justht) => {
+//同步更新输出
+let export_tb = async (ywbh) => {
 
     let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYwTb', {
-        ywbh,justht
+        ywbh
     })
     wdbmList = wdbmList || {}
     wdbmList = wdbmList.wdbm
@@ -412,3 +413,13 @@ let export_tb = async (ywbh,justht) => {
     }
 }
 export const updateExportTb = export_tb
+
+
+//同步更新人证识别信息
+let rzsbxx_tb = async (ywbh) => {
+    let justrzsb='justrzsb'
+    let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYwTb', {
+        ywbh,justrzsb
+    })
+}
+export const updateRzsbxxTb = rzsbxx_tb
