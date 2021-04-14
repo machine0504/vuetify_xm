@@ -215,7 +215,7 @@
 						</v-tab>
 						<v-tab-item :value="`tab_zjlb_0`">
 							<zjupload  :ywbh="ywbh" v-if="uploadState" @ZJdetail="editZj"></zjupload>
-							<up-load :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" v-else  :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
+							<up-load :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" v-else  :uploadAble="ywdy.hddy.hdwzh == '首活动'" :data="modulesData"></up-load>
 						</v-tab-item>
 					</template>
 				</template>

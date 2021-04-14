@@ -75,12 +75,11 @@
 				    margin-left: 10px;
 				  "
 				  v-if="
-				    confirm.isJJr == '是' &&
+				    (confirm.isJJr == '是'||grInfo.dqdwlb.indexOf('资规') != -1||grInfo.dqdwlb.indexOf('住建') != -1) &&
 				    zjSet(up.wjmc) &&
-				    versionType.indexOf('盐城') !== -1 &&
-				    (grInfo.dqdwlb.indexOf('资规') === -1||grInfo.dqdwlb.indexOf('住建') === -1)
+				    versionType.indexOf('盐城') !== -1 
 				  "
-				  >请转出方、转入方都授权完毕以后再拉取</span
+				  >请转出方、转入方都授权/录入完毕以后再拉取</span
 				>
 				<div class="zj-title" style="display: flex; align-items: center">
 				  <span>{{ up.wjmc }}:</span>
@@ -93,7 +92,6 @@
 				    v-if="
 				      versionType.indexOf('盐城') !== -1 &&
 				      zjSet(up.wjmc) &&
-				      (grInfo.dqdwlb.indexOf('资规') === -1||grInfo.dqdwlb.indexOf('住建') === -1) &&
 				      uploadEdit
 				    "
 				    ><span style="font-size: 16px">获取电子证照</span>
@@ -227,7 +225,7 @@ export default {
     this.isDisplay = this.display;
     if (
       this.$bit.deviceType == "PC" &&
-      (this.grInfo.dqdwlb.indexOf("资规") == -1||this.grInfo.dqdwlb.indexOf('住建') == -1)
+      (this.grInfo.dqdwlb.indexOf("资规") == -1&&this.grInfo.dqdwlb.indexOf('住建') == -1)
     ) {
       this.uploadState = true;
     } else {
@@ -415,13 +413,15 @@ export default {
     //盐城电子证照
      getYCmarry(wjmc, wjxh, index, CertificateNumber = "") {
       //中介操作
-      if (this.confirm.isJJr == "是") {
+      if (this.confirm.isJJr == "是"||this.grInfo.dqdwlb.indexOf('资规') != -1||this.grInfo.dqdwlb.indexOf('住建') != -1) {
         let sqr_zj = this.data.yd_ql.syq.concat(this.data.jd_ql.syq);
         //传入中介的证件号码
-        sqr_zj.push({
-          zjhm:this.grInfo.zjhm,
-          grqch:this.grInfo.grqch
-        })
+        if(this.confirm.isJJr == "是"){
+          sqr_zj.push({
+            zjhm:this.grInfo.zjhm,
+            grqch:this.grInfo.grqch
+          })
+        }
          sqr_zj.forEach(async (v) => {
            await this.$http
             .post("/adiAllPost/dsj-dzzz-zzxz", {
