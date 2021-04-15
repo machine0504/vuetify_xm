@@ -63,6 +63,7 @@
           <template v-if="!connectOk">
             <v-radio-group v-model="deviceType" row :disabled="connectOk">
               <v-radio label="平板" value="pingban"></v-radio>
+              <v-radio label="一体机" value="yitiji"></v-radio>
             </v-radio-group>
             <div class="connect-div">
               <div style="width: 100%; margin-right: 30px">
@@ -74,7 +75,7 @@
                 ></bit-input>
               </div>
               <v-btn
-                v-if="!connectOk && deviceType != 'yitiji'"
+                v-if="!connectOk"
                 class="connect-btn mb-1 ml-2 mt-1"
                 large
                 color="primary"
@@ -207,7 +208,7 @@ export default {
       connectNo: true,
       ip: "",
       http: null,
-      sysIp: window.location.hostname,
+      sysIp: null,
       //签字版信息
       signImg: "",
       //websocket心跳检测
@@ -223,56 +224,56 @@ export default {
     this.resDataResetFn();
   },
   mounted() {
-    this.getUserIP((ip) => {
-      this.sysIp = ip;
-    });
+    // this.getUserIP((ip) => {
+    //   this.sysIp = ip;
+    // });
   },
   destroyed() {},
   methods: {
     // 获取电脑ip
-    getUserIP(onNewIP) {
-      let MyPeerConnection =
-        window.RTCPeerConnection ||
-        window.mozRTCPeerConnection ||
-        window.webkitRTCPeerConnection;
-      let pc = new MyPeerConnection({
-        iceServers: [],
-      });
-      let noop = () => {};
-      let localIPs = {};
-      let ipRegex = /([0-9]{1,3}(\.[0-9]{1,3}){3}|[a-f0-9]{1,4}(:[a-f0-9]{1,4}){7})/g;
-      let iterateIP = (ip) => {
-        if (!localIPs[ip]) {
-          onNewIP(ip);
-        }
-        localIPs[ip] = true;
-      };
-      pc.createDataChannel("");
-      pc.createOffer()
-        .then((sdp) => {
-          sdp.sdp.split("\n").forEach(function (line) {
-            if (line.indexOf("candidate") < 0) {
-              return;
-            }
-            line.match(ipRegex).forEach(iterateIP);
-          });
-          pc.setLocalDescription(sdp, noop, noop);
-        })
-        .catch((reason) => {
-          console.log(reason);
-        });
-      pc.onicecandidate = (ice) => {
-        if (
-          !ice ||
-          !ice.candidate ||
-          !ice.candidate.candidate ||
-          !ice.candidate.candidate.match(ipRegex)
-        ) {
-          return;
-        }
-        ice.candidate.candidate.match(ipRegex).forEach(iterateIP);
-      };
-    },
+    // getUserIP(onNewIP) {
+    //   let MyPeerConnection =
+    //     window.RTCPeerConnection ||
+    //     window.mozRTCPeerConnection ||
+    //     window.webkitRTCPeerConnection;
+    //   let pc = new MyPeerConnection({
+    //     iceServers: [],
+    //   });
+    //   let noop = () => {};
+    //   let localIPs = {};
+    //   let ipRegex = /([0-9]{1,3}(\.[0-9]{1,3}){3}|[a-f0-9]{1,4}(:[a-f0-9]{1,4}){7})/g;
+    //   let iterateIP = (ip) => {
+    //     if (!localIPs[ip]) {
+    //       onNewIP(ip);
+    //     }
+    //     localIPs[ip] = true;
+    //   };
+    //   pc.createDataChannel("");
+    //   pc.createOffer()
+    //     .then((sdp) => {
+    //       sdp.sdp.split("\n").forEach(function (line) {
+    //         if (line.indexOf("candidate") < 0) {
+    //           return;
+    //         }
+    //         line.match(ipRegex).forEach(iterateIP);
+    //       });
+    //       pc.setLocalDescription(sdp, noop, noop);
+    //     })
+    //     .catch((reason) => {
+    //       console.log(reason);
+    //     });
+    //   pc.onicecandidate = (ice) => {
+    //     if (
+    //       !ice ||
+    //       !ice.candidate ||
+    //       !ice.candidate.candidate ||
+    //       !ice.candidate.candidate.match(ipRegex)
+    //     ) {
+    //       return;
+    //     }
+    //     ice.candidate.candidate.match(ipRegex).forEach(iterateIP);
+    //   };
+    // },
     resDataResetFn() {
       this.resData = {
         dqca: "无",
@@ -312,6 +313,12 @@ export default {
         : this.deviceNo;
       if (this.deviceType == "pingban") {
         this.connectFn();
+      }else{
+        this.sysIp=this.deviceNo
+        this.connectNo = false;
+        this.connectError = false;
+        this.connectOk = true;
+        this.$message.success("连接成功!");
       }
     },
     //连接设备
@@ -842,73 +849,6 @@ export default {
               .catch((err1) => {
                 reject(err1);
               });
-            // await this.http
-            //   .post("http://218.206.157.218:8086/pad/gainRzbdMes", {
-            //     serviceId: data.uuid,
-            //     idCard: data.gr.zjhm,
-            //   })
-            //   .then((res1) => {
-            //     console.log(410, res1);
-            //     resolve(res1);
-            //   })
-            //   .catch((err1) => {
-            //     let timer = setTimeout(async () => {
-            //       await this.http
-            //         .post("http://218.206.157.218:8086/pad/gainRzbdMes", {
-            //           serviceId: data.uuid,
-            //           idCard: data.gr.zjhm,
-            //         })
-            //         .then(async (res2) => {
-            //           // resolve(res2)
-            //           let rzbd = res2;
-            //           clearTimeout(timer);
-            //           await this.http
-            //             .post("http://218.206.157.218:8086/pad/qmRequest", {
-            //               sysIp: this.sysIp,
-            //               serviceId: data.uuid,
-            //               //需要签名的名称集合（若没有名称，可用人员类型代替，例：权利人）
-            //               nameList: [data.gr.grqch, "权利人"],
-            //             })
-            //             .then(async (res3) => {
-            //               await this.http
-            //                 .post("http://218.206.157.218:8086/pad/gainQmMes", {
-            //                   serviceId: data.uuid,
-            //                 })
-            //                 .then((res4) => {
-            //                   resolve(res4);
-            //                 })
-            //                 .catch((err4) => {
-            //                   let timer1 = setTimeout(async () => {
-            //                     await this.http
-            //                       .post(
-            //                         "http://218.206.157.218:8086/pad/gainQmMes",
-            //                         {
-            //                           serviceId: data.uuid,
-            //                         }
-            //                       )
-            //                       .then((res5) => {
-            //                         let rzbd1 = res5;
-            //                         clearTimeout(timer1);
-            //                         resolve({
-            //                           data: rzbd,
-            //                           data1: rzbd1,
-            //                         });
-            //                       })
-            //                       .catch((err5) => {
-            //                         reject(err5);
-            //                       });
-            //                   }, 30000);
-            //                 });
-            //             })
-            //             .catch((err3) => {
-            //               reject(err3);
-            //             });
-            //         })
-            //         .catch((err2) => {
-            //           reject(err2);
-            //         });
-            //     }, 30000);
-            //   });
           })
           .catch((err) => {
             reject(err);
@@ -1158,7 +1098,7 @@ export default {
         } else {
           //由于轮询 只提示未绑定窗口的错误
           if (res.message.indexOf("窗口") != -1) {
-            this.$confirm(res.message, [
+            this.$confirm(res.message+'请链接设备', [
               {
                 text: "知道啦",
               },
