@@ -79,9 +79,7 @@
         </v-list-item-group>
       </v-list>
     </v-card>
-    <div @click='testClear'>测试清除缓存</div>
-
-    <div @click='testAllClear' style='margin-top:100px'>测试清除缓存</div>
+    
   </v-container>
 </template>
 
@@ -149,25 +147,6 @@ export default {
     }
   },
   methods: {
-    testClear(){
-      const storage = window.localStorage||localStorage;
-      let token = storage.getItem('isToken')
-
-      window.bitPlugins.bitCacheClear().then(res=>{
-           storage.setItem('isToken',token)
-           alert('清除缓存成功，保存token成功')
-      }).catch(err=>{
-        alert('清除缓存失败')
-      })
-    },
-    testAllClear(){
-      window.bitPlugins.bitCacheClear().then(res=>{
-           
-           alert('清除全部缓存成功')
-      }).catch(err=>{
-        alert('清除全部缓存失败')
-      })
-    },
     seeHelp(i, imgurl) {
       this.selectedItem = i;
       if (window.baseConfig.versionType.indexOf("盐城") !== -1) {
