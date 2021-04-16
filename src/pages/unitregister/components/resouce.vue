@@ -95,7 +95,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-clipboard-list-outline"
-        label="经济机构备案证明号"
+        label="经纪机构备案证明号"
         color="#9575cd"
         v-model="jjjgbazm"
         :rules="rules"
