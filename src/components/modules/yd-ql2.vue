@@ -27,6 +27,7 @@
 										<bit-select
 											disabled
 											auto-grow
+											noDefault
 											label="共有情况"
 											v-model="ql.gyqk"
 											:items="tempSelectList.gyqk"
