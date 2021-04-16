@@ -72,20 +72,20 @@ const pluginsFn = (versionType) => {
 				Vue.prototype.$message.error('请在app中分享')
 			}
 		},
-			//清除缓存
-			plugins.bitCacheClear = async () => {
-				return new Promise((resolve, reject) => {
-					if (window.CacheClear) {
-						window.CacheClear(res => {
-							resolve(res);
-						}, err => {
-							reject(err);
-						})
-					} else {
-						reject('window.CacheClear 不存在');
-					}
-				})
-			}
+		//清除缓存
+		plugins.bitCacheClear = async () => {
+			return new Promise((resolve, reject) => {
+				if (window.CacheClear) {
+					window.CacheClear(res => {
+						resolve(res);
+					}, err => {
+						reject(err);
+					})
+				} else {
+					reject('window.CacheClear 不存在');
+				}
+			})
+		}
 
 	}
 
