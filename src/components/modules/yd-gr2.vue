@@ -385,7 +385,7 @@ export default {
 					gr:{
 					  grqch:gr.grqch,
 					  zjhm:gr.zjhm,
-						zjlb:gr.zjlb
+					  zjlb:gr.zjlb
 					},
 				  name:'signbitKycFn',//signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
 				  uuid:this.$bit.uuid()
