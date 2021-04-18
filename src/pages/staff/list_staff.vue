@@ -266,6 +266,8 @@ export default {
 			},
 			dwlistDialog:false,
 			dwlistData:[],
+			//读卡时带入yd地址
+			ydgr_dz:'',
 			//一体机人员信息展示
 			userShow:false,
 			dialog:false,
@@ -513,30 +515,11 @@ export default {
 				name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
 				uuid:this.$bit.uuid(),
 		  	}
-			// 		  let params = {
-			// 	name:'bitKycFn',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
-			// 	uuid:this.$bit.uuid(),
-			// 	hddy:{
-			// 		sfsmrz:1
-			// 	},
-			// 	gr:{
-			// 		grqch:'缪代旭',
-			// 		zjhm:'510311199505042334'
-			// 	}
-		  	// }
-			//   let params={
-			// 	  name:'ht',//支付明细
-			// 	  uuid:this.$bit.uuid,
-			// 	  ywbh:'2021032400078',
-			// 	  ywxh:'17719'
-			//   }
-			//   await this.externalDevices.seeHtorSqb(params).then(res=>{
-			// 	  console.log(res)
-			//   })
 			await this.externalDevices.cardOCR(params).then(async res=>{
 				console.log(res)
 				this.searchData.grqch = res.value.grqch;
 				this.searchData.zjhm = res.value.zjhm;
+				this.ydgr_dz=res.value.dz;
 				await this.getDwListByZjhmFn(this.searchData);
 			})	
 		},
@@ -576,9 +559,9 @@ export default {
 				}
 				await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
 					if (this.$route.query.ywxlxh) {
-						this.$bit.router.push(`/applyzy_staff?ywxlxh=${this.$route.query.ywxlxh}`, { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
+						this.$bit.router.push(`/applyzy_staff?ywxlxh=${this.$route.query.ywxlxh}`, { ywxh: this.ywxh, ...this.searchData, houseArr: [item],ydgr_dz:this.ydgr_dz }, true);
 					} else {
-						this.$bit.router.push('/applyzy_staff', { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
+						this.$bit.router.push('/applyzy_staff', { ywxh: this.ywxh, ...this.searchData, houseArr: [item],ydgr_dz:this.ydgr_dz }, true);
 					}
 				});
 			} else {
@@ -664,7 +647,8 @@ export default {
 							{
 								ywxh: this.ywxh,
 								...this.searchData,
-								houseArr: this.selected
+								houseArr: this.selected,
+								ydgr_dz:this.ydgr_dz
 							},
 							true
 						);
