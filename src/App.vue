@@ -33,7 +33,7 @@
 							/>
 							<v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon>
 						</v-btn>
-						<v-btn icon v-if="helpDoc" style="margin: 0 1px;" @click="()=>$router.replace('/help/list')"><v-icon style="color: #fff;">mdi-help</v-icon></v-btn>
+						<v-btn icon v-if="helpDoc" style="margin: 0 1px;" @click="()=>$router.push('/help/list')"><v-icon style="color: #fff;">mdi-help</v-icon></v-btn>
 						<!-- <v-btn icon color="pink" style="margin: 0 1px;"><v-icon style="color: #fff;"></v-icon></v-btn> -->
 					</template>
 					<template v-if="+appBar.logoType > 1">
@@ -251,7 +251,7 @@ export default {
 			console.log(this.dqjs)
 			this.grqch=data1
 		},
-		appshowdata(){
+		appshowdata(){replace
 			this.$router.replace('/user')
 		},
 		//获取config.json
