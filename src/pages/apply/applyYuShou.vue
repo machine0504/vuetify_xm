@@ -1531,11 +1531,6 @@ export default {
 						if(bacunvalue==2){
 							await this.queryDetail(res);
 						}
-						for(let i = 0; this.zhlist.length > i; i++){
-							
-							var a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
-							this.zhlist[i].hlist = a
-						}
 						await this.$message.success('保存成功!');
 						callback();
 						
@@ -1641,12 +1636,6 @@ export default {
 				await this.$api.saveData(data).then(async res => {
 						this.ywbh = res;
 						await this.queryDetail(res);
-						for(let i = 0; this.zhlist.length > i; i++){
-							
-							var a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
-							this.zhlist[i].hlist = a
-						}
-						//await this.$message.success('保存成功!');
 						callback();
 						
 					}).catch(async err => {
@@ -1665,6 +1654,18 @@ export default {
 				this.zxhItems=res1.jd_f.zhlist;
 				for (let i in this.zxhItems){
 					this.zxhItems[i].zxh+=''
+				}
+				for(let i = 0; this.zhlist.length > i; i++){
+					var a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
+					for(let j = 0; this.zhlist[i].hlist.length > j; j++){
+						for(let k = 0; this.zxhItems.length > k; k++){
+							for(let f = 0; this.zxhItems[k].hlist.length > f; f++){
+								this.zhlist[i].hlist[j].hxh=this.zxhItems[k].hlist[f].hxh;
+								console.log("hxh",this.zhlist[i].hlist[j].hxh);
+							}
+						}
+					}
+					this.zhlist[i].hlist = a
 				}
 				console.log("幢下拉选择",this.zxhItems);
 				this.businessinfo=res1.businessinfo;
