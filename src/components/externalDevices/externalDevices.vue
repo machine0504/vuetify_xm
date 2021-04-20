@@ -605,6 +605,33 @@ export default {
                 return;
               }
             };
+            //高拍仪读卡器
+            // this.http
+            //   .post("http://127.0.0.1:38088/card=idcard", {})
+            //   .then((res) => {
+            //     console.log(res);
+            //     if (res.code == 0) {
+            //       let sendData = {};
+            //       value.grqch = res.IDCardInfo.name;
+            //       value.zjhm = res.IDCardInfo.cardID;
+            //       value.zjlb = "居民身份证";
+            //       value.dz = res.IDCardInfo.address;
+            //       sendData.value = value;
+            //       sendData.name = data.name;
+            //       sendData.uuid = data.uuid;
+            //       this.resDataResetFn();
+            //       resolve(sendData);
+            //     } else {
+            //       this.$confirm("读取失败", [
+            //         {
+            //           text: "知道啦",
+            //         },
+            //       ]);
+            //     }
+            //   })
+            //   .catch((err) => {
+            //     reject(err);
+            //   });
             //外接的身份证读卡器
             $.ajax({
               url: "http://localhost:8099/?cmd=readcardnomal&charset=utf8",
@@ -614,7 +641,7 @@ export default {
               jsonp: "callback",
               jsonpCallback: "fnCallback",
               success: (res) => {
-                if(res.resultFlag==0){
+                if (res.resultFlag == 0) {
                   let sendData = {};
                   value.grqch = res.resultContent.partyName;
                   value.zjhm = res.resultContent.certNumber;
@@ -625,10 +652,12 @@ export default {
                   sendData.uuid = data.uuid;
                   this.resDataResetFn();
                   resolve(sendData);
-                }else{
-                  this.$confirm('读取失败',[{
-                    text:'知道啦'
-                  }])
+                } else {
+                  this.$confirm("读取失败", [
+                    {
+                      text: "知道啦",
+                    },
+                  ]);
                 }
               },
               error: (err) => {
