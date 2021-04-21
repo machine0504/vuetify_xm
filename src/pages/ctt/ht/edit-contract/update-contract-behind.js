@@ -31,7 +31,11 @@ let saveContractOnInit = async (wdbm, ywInfo, ywbh) => {
     let newEditDom =  document.getElementById(wdbm.substr(0,17))
 
     if(!newEditDom||!newEditDom.innerHTML||newEditDom.innerHTML===''){
-        return
+        if(!editDom||!editDom.innerHTML||editDom.innerHTML===''){
+            return
+        }else{
+            newEditDom=editDom
+        }
     }
 
     let Base64 = require('js-base64').Base64
