@@ -155,7 +155,11 @@ export default [
 		path: '/ycxxDevice',
 		name: 'ycxxDevice', 
 		component: ( ) => import( '@/pages/ext-device/ycxxDevice' ),
-	}, 
+	},{
+		path: '/goPosPay',
+		name: 'goPosPay',
+		component: ( ) => import( '@/pages/pay/goPosPay' ),
+	},
 	
 	
 ] 

@@ -10,7 +10,7 @@ const storageVar = window.localStorage || localStorage;
 
 const session = {
 	clear: () => {
-		let notClearNames = ['lastCity'];
+		let notClearNames = ['lastCity','tempSelectList'];
 		let notClearKeyValues = [];
 		for (let i = 0; notClearNames.length > i; i++) { //取出不清空的对象名和值
 			let keyValue = {};
@@ -39,7 +39,7 @@ const session = {
 
 const storage = {
 	clear: () => {
-		let notClearNames = ['lastCity'];
+		let notClearNames = ['lastCity','tempSelectList'];
 		let notClearKeyValues = [];
 		for (let i = 0; notClearNames.length > i; i++) { //取出不清空的对象名和值
 			let keyValue = {};
@@ -1976,46 +1976,50 @@ const autoUpLoadFn = async (arr, ywbh) => {
     //图片压缩方法
     const dealImage=async (base64, w, callback)=> {
 		console.log('压缩前',base64.length/1024)
-		var newImage = new Image();
-		var quality = 0.6; //压缩系数0-1之间
-		newImage.src = base64;
-		newImage.setAttribute("crossOrigin", "Anonymous"); //url为外域时需要
-		var imgWidth, imgHeight;
-		newImage.onload = function () {
-		  imgWidth = this.width;
-		  imgHeight = this.height;
-		  var canvas = document.createElement("canvas");
-		  var ctx = canvas.getContext("2d");
-		  if (Math.max(imgWidth, imgHeight) > w) {
-			if (imgWidth > imgHeight) {
-			  canvas.width = w;
-			  canvas.height = (w * imgHeight) / imgWidth;
-			} else {
-			  canvas.height = w;
-			  canvas.width = (w * imgWidth) / imgHeight;
-			}
-		  } else {
-			canvas.width = imgWidth;
-			canvas.height = imgHeight;
-			quality = 0.6;
-		  }
-		  ctx.clearRect(0, 0, canvas.width, canvas.height);
-		  ctx.drawImage(this, 0, 0, canvas.width, canvas.height);
-		  var base64 = canvas.toDataURL("image/jpeg", quality); //压缩语句
-		  console.log('压缩中',base64.length/1024)
-		  // 如想确保图片压缩到自己想要的尺寸,如要求在50-150kb之间，请加以下语句，quality初始值根据情况自定
-		  while (base64.length / 1024 > 150) {
-			  quality -= 0.01;
-			  base64 = canvas.toDataURL("image/jpeg", quality);
-		  }
-		  // 防止最后一次压缩低于最低尺寸，只要quality递减合理，无需考虑
-		  while (base64.length / 1024 < 50) {
-			  quality += 0.001;
-			  base64 = canvas.toDataURL("image/jpeg", quality);
-		  }
-		  console.log('压缩后',base64.length/1024)
-		  callback(base64.split(",")[1]); //必须通过回调函数返回，否则无法及时拿到该值
-		};
+		if(base64.length/1024<150){
+			callback(base64.split(",")[1]); //必须通过回调函数返回，否则无法及时拿到该值
+		}else{
+			var newImage = new Image();
+			var quality = 0.6; //压缩系数0-1之间
+			newImage.src = base64;
+			newImage.setAttribute("crossOrigin", "Anonymous"); //url为外域时需要
+			var imgWidth, imgHeight;
+			newImage.onload = function () {
+			  imgWidth = this.width;
+			  imgHeight = this.height;
+			  var canvas = document.createElement("canvas");
+			  var ctx = canvas.getContext("2d");
+			  if (Math.max(imgWidth, imgHeight) > w) {
+				if (imgWidth > imgHeight) {
+				  canvas.width = w;
+				  canvas.height = (w * imgHeight) / imgWidth;
+				} else {
+				  canvas.height = w;
+				  canvas.width = (w * imgWidth) / imgHeight;
+				}
+			  } else {
+				canvas.width = imgWidth;
+				canvas.height = imgHeight;
+				quality = 0.6;
+			  }
+			  ctx.clearRect(0, 0, canvas.width, canvas.height);
+			  ctx.drawImage(this, 0, 0, canvas.width, canvas.height);
+			  var base64 = canvas.toDataURL("image/jpeg", quality); //压缩语句
+			  console.log('压缩中',base64.length/1024)
+			  // 如想确保图片压缩到自己想要的尺寸,如要求在50-150kb之间，请加以下语句，quality初始值根据情况自定
+			  while (base64.length / 1024 > 150) {
+				  quality -= 0.01;
+				  base64 = canvas.toDataURL("image/jpeg", quality);
+			  }
+			  // 防止最后一次压缩低于最低尺寸，只要quality递减合理，无需考虑
+			  while (base64.length / 1024 < 50) {
+				  quality += 0.001;
+				  base64 = canvas.toDataURL("image/jpeg", quality);
+			  }
+			  console.log('压缩后',base64.length/1024)
+			  callback(base64.split(",")[1]); //必须通过回调函数返回，否则无法及时拿到该值
+			};
+		}
 	  }
 
 

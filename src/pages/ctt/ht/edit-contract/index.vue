@@ -5,7 +5,7 @@
                 <span style="font-size: 20px;padding:5px;">  加载中...</span>
             </div>
             <!--内容编辑区域-->
-            <div ref="pageContent"
+            <div ref="pageContent" :id="pageContentId"
                  class="page-content">
             </div>
         </v-sheet>
@@ -256,6 +256,7 @@ export default {
             htzt: '',
             htbb: '',
             grInfo:{},
+            pageContentId:''
         }
     },
 		async mounted(){
@@ -350,6 +351,8 @@ export default {
 				            }
 				
 				}
+
+                this.pageContentId=this.wdlb
 				
 				setTimeout(() => {
 				   if (!this.templateId && this.ywbh && this.wdlb) {

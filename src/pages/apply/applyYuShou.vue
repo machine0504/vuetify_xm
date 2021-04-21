@@ -281,7 +281,7 @@
 									<v-card-actions>
 										<v-spacer></v-spacer>
 										<v-btn dark color="green" fab x-small @click="addNew(1)"><v-icon size="28">mdi-plus</v-icon></v-btn>
-										<v-btn dark color="red" fab x-small @click="delFn(1,index,ydgh.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
+										<v-btn dark color="red" v-if="index>0" fab x-small @click="delFn(1,index,ydgh.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
 									</v-card-actions>
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
@@ -367,7 +367,7 @@
 									<v-card-actions>
 										<v-spacer></v-spacer>
 										<v-btn dark color="green" fab x-small @click="addNew(3)"><v-icon size="28">mdi-plus</v-icon></v-btn>
-										<v-btn dark color="red" fab x-small @click="delFn(3,index,gcgh.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
+										<v-btn dark color="red" v-if="index>0" fab x-small @click="delFn(3,index,gcgh.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
 									</v-card-actions>
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
@@ -409,7 +409,7 @@
 									<v-card-actions>
 										<v-spacer></v-spacer>
 										<v-btn dark color="green" fab x-small @click="addNew(4)"><v-icon size="28">mdi-plus</v-icon></v-btn>
-										<v-btn dark color="red" fab x-small @click="delFn(4,index,sgxk.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
+										<v-btn dark color="red" v-if="index>0" fab x-small @click="delFn(4,index,sgxk.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
 									</v-card-actions>
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
@@ -469,7 +469,7 @@
 														<v-card-actions>
 															<v-spacer></v-spacer>
 															<v-btn dark color="green" fab x-small @click="addNew(5)"><v-icon size="28">mdi-plus</v-icon></v-btn>
-															<v-btn dark color="red" fab x-small @click="delFn(5,index,wypt.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
+															<v-btn dark color="red" v-if="index>0" fab x-small @click="delFn(5,index,wypt.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
 														</v-card-actions>
 														<v-card-text class="pa-2 pb-3 pt-1">
 															<v-row class="pa-0 ma-0">
@@ -537,7 +537,7 @@
 					<div class="modules-div">
 						<v-card flat>
 						<div class="bit-title"><bit-title title="预售基本情况-抵押信息"></bit-title></div>
-						<div class="modules-content" >
+						<div class="modules-content" style="margin-bottom: 0px;">
 							<v-card outlined>
 								<!-- <v-btn v-if="ysjbqkData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(ysjbqk)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 								<v-card-text class="pa-2 pb-3 pt-1">
@@ -556,7 +556,7 @@
 							</v-card>
 						</div>
 						<div class="bit-title"><bit-title title="预售基本情况-销售信息"></bit-title></div>
-						<div class="modules-content" >
+						<div class="modules-content" style="margin-bottom: 0px;">
 							<v-card outlined>
 								<!-- <v-btn v-if="ysjbqkData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(ysjbqk)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 								<v-card-text class="pa-2 pb-3 pt-1">
@@ -580,7 +580,7 @@
 							</v-card>
 						</div>
 						<div class="bit-title"><bit-title title="预售基本情况-价格备案信息"></bit-title></div>
-						<div class="modules-content" >
+						<div class="modules-content" style="margin-bottom: 0px;">
 							<v-card outlined>
 								<!-- <v-btn v-if="ysjbqkData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(ysjbqk)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 								<v-card-text class="pa-2 pb-3 pt-1">
@@ -595,7 +595,7 @@
 							</v-card>
 						</div>
 						<div class="bit-title"><bit-title title="预售基本情况-其他信息补充说明"></bit-title></div>
-						<div class="modules-content" >
+						<div class="modules-content" style="margin-bottom: 0px;">
 							<v-card outlined>
 								<!-- <v-btn v-if="ysjbqkData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(ysjbqk)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 								<v-card-text class="pa-2 pb-3 pt-1">
@@ -618,7 +618,7 @@
 								<v-card-actions >
 									<v-spacer></v-spacer>
 									<v-btn dark color="green" fab x-small @click="addNew(6)"><v-icon size="28">mdi-plus</v-icon></v-btn>
-									<v-btn dark color="red" fab x-small @click="delFn(6,index,ysjbqk.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
+									<v-btn dark color="red" v-if="index>0" fab x-small @click="delFn(6,index,ysjbqk.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
 								</v-card-actions>
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
@@ -660,7 +660,7 @@
 												<v-card-actions>
 													<v-spacer></v-spacer>
 													<v-btn dark color="green" fab x-small @click="addNew(7)"><v-icon size="28">mdi-plus</v-icon></v-btn>
-													<v-btn dark color="red" fab x-small @click="delFn(7,index,yszj.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
+													<v-btn dark color="red" v-if="index>0" fab x-small @click="delFn(7,index,yszj.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
 												</v-card-actions>
 												<v-card-text class="pa-2 pb-3 pt-1">
 													<v-row class="pa-0 ma-0">
@@ -725,7 +725,7 @@
 					<div class="modules-div">
 						<v-card flat>
 						<div class="bit-title"><bit-title title="节能情况说明"></bit-title></div>
-						<div class="modules-content" v-for="(ysjn, index) in ysjnData" :key="'ysjnIndex_' + index">
+						<div class="modules-content" style="margin-bottom: 0px;" v-for="(ysjn, index) in ysjnData" :key="'ysjnIndex_' + index">
 							<v-card outlined>
 								<!-- <v-btn v-if="ysjnData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(ysjn)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 								<v-card-text class="pa-2 pb-3 pt-1">
@@ -756,7 +756,7 @@
 						</div>
 						</v-card>
 					</div>
-					<div class="modules-div">
+					<div class="modules-div" >
 						<v-card flat>
 						<div class="bit-title"><bit-title title="环保情况说明"></bit-title></div>
 						<div class="modules-content" v-for="(yshb, index) in yshbData" :key="'yshbIndex_' + index">
@@ -905,6 +905,7 @@ export default {
 	data() {
 		return {
 			nameExit,
+			versionType: window.baseConfig.versionType,
 			zh1Ix:null,
 			bcysmj:0,
 			bcysts:0,
@@ -1530,11 +1531,6 @@ export default {
 						if(bacunvalue==2){
 							await this.queryDetail(res);
 						}
-						for(let i = 0; this.zhlist.length > i; i++){
-							
-							var a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
-							this.zhlist[i].hlist = a
-						}
 						await this.$message.success('保存成功!');
 						callback();
 						
@@ -1640,12 +1636,6 @@ export default {
 				await this.$api.saveData(data).then(async res => {
 						this.ywbh = res;
 						await this.queryDetail(res);
-						for(let i = 0; this.zhlist.length > i; i++){
-							
-							var a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
-							this.zhlist[i].hlist = a
-						}
-						//await this.$message.success('保存成功!');
 						callback();
 						
 					}).catch(async err => {
@@ -1664,6 +1654,18 @@ export default {
 				this.zxhItems=res1.jd_f.zhlist;
 				for (let i in this.zxhItems){
 					this.zxhItems[i].zxh+=''
+				}
+				for(let i = 0; this.zhlist.length > i; i++){
+					var a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
+					for(let j = 0; this.zhlist[i].hlist.length > j; j++){
+						for(let k = 0; this.zxhItems.length > k; k++){
+							for(let f = 0; this.zxhItems[k].hlist.length > f; f++){
+								this.zhlist[i].hlist[j].hxh=this.zxhItems[k].hlist[f].hxh;
+								console.log("hxh",this.zhlist[i].hlist[j].hxh);
+							}
+						}
+					}
+					this.zhlist[i].hlist = a
 				}
 				console.log("幢下拉选择",this.zxhItems);
 				this.businessinfo=res1.businessinfo;
@@ -2167,9 +2169,13 @@ export default {
 	margin-bottom: 100px;
 	background-color: #F8F6F5;
 	font-size: 14px;
+	.modules-content.pt-3{
+		margin-bottom: 20px;
+	}
 	.modules-content {
 		margin: 8px auto;
 		position: relative;
+		margin-bottom: 100px;
 	}
 	.step-tools{
 		position: fixed;
