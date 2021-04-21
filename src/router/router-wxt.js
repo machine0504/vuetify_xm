@@ -221,6 +221,20 @@ export default [ {
 			auth: true
 		}
 	}, {
+		path: '/query-list',
+		name: 'query-list',
+		component: ( ) => import( '@/pages/business/query-list' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/details',
+		name: 'details',
+		component: ( ) => import( '@/pages/business/details' ),
+		meta: {
+			auth: true
+		}
+	}, {
 		path: '/listYuShou',
 		name: 'listYuShou',
 		component: ( ) => import( '@/pages/list/listYuShou' ),
