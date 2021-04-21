@@ -28,15 +28,15 @@ function ywPdfPushTrigger(ywbh, wdbm,tbupload) {
 }
 
 let saveContractOnInit = async (wdbm, ywInfo, ywbh) => {
-    // console.log(editDom.innerHTML)
+    let newEditDom =  document.getElementById(wdbm.substr(0,17))
 
-    if(!editDom||!editDom.innerHTML||editDom.innerHTML===''){
+    if(!newEditDom||!newEditDom.innerHTML||newEditDom.innerHTML===''){
         return
     }
 
     let Base64 = require('js-base64').Base64
     let tmpYwInfo = {
-        htnr: Base64.encode(editDom.innerHTML),
+        htnr: Base64.encode(newEditDom.innerHTML),
         inputCfg: ywInfo.inputCfg,
         checkboxCfgInfo: ywInfo.checkboxCfgInfo,
         switchCfgInfo: ywInfo.switchCfgInfo,
@@ -130,17 +130,25 @@ let initHtContentInputText = async (htnrHtml, ywInfo, wdbm, ywbh, onlyYwInfo = f
         if (inputDom) {
             // console.log('替换输入框',inputId)
             if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO) {
+                let qzdwid=""
+                let qzdwidKey=""
+                if(inputDomCfg.valueKey.key.indexOf("#qm")!=-1){//签名
+                    qzdwidKey="qzdwid"
+                }
                 let keys = inputDomCfg.valueKey.key.split("#")
                 let targetValue = ywInfo
                 let isFindValue = true
                 for (let oneKey of keys) {
                     targetValue = targetValue[oneKey]
+                    if(qzdwidKey&&qzdwidKey!=""&&qzdwid==""){
+                        qzdwid=targetValue[qzdwidKey]
+                    }
                     if (!targetValue) {
                         isFindValue = false
                         break
                     }
                 }
-                if (isSignInput(inputDomCfg)) {
+                /*if (isSignInput(inputDomCfg)) {
                     //签名字段特殊处理
                     inputDomCfg.value = targetValue || inputDomCfg.value
                     if (inputDomCfg.value) {
@@ -163,6 +171,43 @@ let initHtContentInputText = async (htnrHtml, ywInfo, wdbm, ywbh, onlyYwInfo = f
                         //签名都从后台操作
                         inputDom.innerHTML = `<img class="sign-img print-display-none" src=""/>`
                     }
+
+                 */
+                if (isSignInput(inputDomCfg)) {
+                    console.log('sineinputDomCfg',inputDomCfg)
+                    var classVal = inputDom.getAttribute("class");
+                    classVal = classVal.concat(" text-link");
+                    inputDom.setAttribute("class",classVal );
+                    let qzdwidHtml='<span class="sign-qzdwid"></span>'
+                    if(qzdwidKey&&qzdwidKey!=""){
+                        console.log('qzdwid',qzdwid)
+                        qzdwid="签章-"+(qzdwid?qzdwid:'')
+                        qzdwidHtml='<span class="sign-qzdwid">'+qzdwid+'</span><br>'
+                    }
+                    //签名字段特殊处理
+                    inputDomCfg.value = targetValue || inputDomCfg.value
+                    if (inputDomCfg.value) {
+                        if (inputDomCfg.value instanceof Array) {
+                            if (inputDomCfg.value.length > 0) {
+                                let html = ''
+                                for (let base64 of inputDomCfg.value) {
+                                    html += `<img class="sign-img" src="${base64}"/>`
+                                }
+                                inputDom.innerHTML = html
+                            } else {
+                                // inputDom.innerHTML = `<span class="sign-tip" ></span>`
+                                inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
+                            }
+                        } else if(inputDomCfg.value.indexOf('#') === -1){
+                            inputDom.innerHTML = `<img class="sign-img" src="${inputDomCfg.value}" />`
+                        } else {
+                            inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
+                        }
+                    } else {
+                        //签名都从后台操作
+                        inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
+                    }
+                    inputDom.innerHTML =qzdwidHtml+ inputDom.innerHTML
                 } else if (isQRCodeInput(inputDomCfg)) {
                     inputDomCfg.value = targetValue || inputDomCfg.value
                     if (inputDomCfg.value && inputDomCfg.value.indexOf('#') === -1) {
@@ -257,7 +302,7 @@ let contractInitOnMounted = async (wdbm, ywbh,mustqm,tbupload) => {
         ywInfo = {...ywInfo, ...applyInfo}
 
         //保存后依然带入申请数据
-        await initHtContentInputText(ywInfo.htnr, ywInfo, wdbm, ywbh, true,tbupload)
+        await initHtContentInputText(editDom.innerHTML, ywInfo, wdbm, ywbh, true,tbupload)
     } else {
         console.log('首次初始化')
         let resp = await queryWdkeyandvalueByWdbm_noLoadingAndErrorMsg(wdbm)
@@ -296,7 +341,7 @@ let contractInitOnMounted = async (wdbm, ywbh,mustqm,tbupload) => {
         ywInfo.switchCfgInfo = editSwitchCfg
         editDom.innerHTML = editContentHtml
 
-        await initHtContentInputText(editContentHtml, ywInfo, wdbm, ywbh,false,tbupload)
+        await initHtContentInputText(editDom.innerHTML, ywInfo, wdbm, ywbh,false,tbupload)
     }
 
     if (editDom) {
