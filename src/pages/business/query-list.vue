@@ -249,7 +249,6 @@ export default {
 			if (this.$route.query.ywxh) {
 				await this.$loading.show();
 				this.ywxh = this.$route.query.ywxh;
-				//资规发起 不初始赋值
 				console.log('初始化...');
 				this.pageData.currPageNo = 1;
 				this.listData = [];
