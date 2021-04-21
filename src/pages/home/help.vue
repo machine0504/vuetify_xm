@@ -8,31 +8,53 @@
           :value="true"
           prepend-icon="mdi-folder-account"
         >
-          <!-- <template v-slot:activator>
-            <v-list-item-title>帮助文档</v-list-item-title>
-          </template> -->
-          <v-list-group no-action sub-group>
+          <v-list-group no-action prepend-icon='mdi-animation'>
             <template v-slot:activator>
               <v-list-item-content>
                 <v-list-item-title>帮助文档</v-list-item-title>
               </v-list-item-content>
             </template>
-            <v-list-item
-              style="padding-left: 12px !important"
-              @click="seeHelp(i, item.imgurl)"
-              v-for="(item, i) in items"
-              :key="i"
-              link
-            >
-              <v-list-item-icon>
-                <v-icon v-text="item.icon"></v-icon>
-              </v-list-item-icon>
-              <v-list-item-title v-text="item.text"></v-list-item-title>
-            </v-list-item>
+            <v-list-group no-action sub-group >
+                <template v-slot:activator>
+                  <v-list-item-content>
+                      <v-list-item-title>存量房文档</v-list-item-title>
+                  </v-list-item-content>
+                </template>
+                <v-list-item
+                  style="padding-left: 52px !important"
+                  @click="seeHelp(i, item.imgurl)"
+                  v-for="(item, i) in items"
+                 :key="i"
+                  link
+                 >  
+                  <v-list-item-icon>
+                      <v-icon v-text="item.icon"></v-icon>
+                  </v-list-item-icon>
+                  <v-list-item-title v-text="item.text"></v-list-item-title>
+                </v-list-item>
+            </v-list-group>
+            <v-list-group no-action sub-group >
+                <template v-slot:activator>
+                    <v-list-item-content>
+                        <v-list-item-title>期房文档</v-list-item-title>
+                    </v-list-item-content>
+                </template>
+                <v-list-item   
+                    style="padding-left: 52px !important"
+                    @click="seeHelp(i, item.imgurl)"
+                    v-for="(item, i) in itemmstwo"
+                    :key="i"
+                    link
+                >  
+                    <v-list-item-icon>
+                        <v-icon v-text="item.icon"></v-icon>
+                    </v-list-item-icon>
+                    <v-list-item-title v-text="item.text"></v-list-item-title></v-list-item>
+            </v-list-group>
           </v-list-group>
           <v-list-group
             no-action
-            sub-group
+              prepend-icon='mdi-help'
             v-if="grInfo.dqdwlb.indexOf('研发人员') == -1"
           >
             <template v-slot:activator>
@@ -55,7 +77,7 @@
               <v-list-item-title v-text="'联系客服'"></v-list-item-title>
             </v-list-item>
           </v-list-group>
-          <v-list-group no-action sub-group v-else>
+          <v-list-group no-action  prepend-icon='mdi-help' v-else>
             <template v-slot:activator>
               <v-list-item-content>
                 <v-list-item-title>疑难解答</v-list-item-title>
@@ -79,6 +101,8 @@
         </v-list-item-group>
       </v-list>
     </v-card>
+    
+    
   </v-container>
 </template>
 
@@ -87,7 +111,11 @@ export default {
   data: () => ({
     selectedItem: 0,
     items: [],
+    test:false,
+    itemmstwo:[],
     grInfo: JSON.parse(localStorage.getItem("_userinfo")),
+
+    
   }),
   created() {
     if (window.baseConfig.versionType.indexOf("盐城") !== -1) {
@@ -132,8 +160,32 @@ export default {
           icon: "mdi-folder-account",
           imgurl: "存量房买卖抵无经纪有资金监管8.jpg",
         },
+        
       ];
+      let itemstwo = [
+        { 
+          text: "存量房买卖(无经纪无资金监管)",
+          icon: "mdi-folder-account",
+          imgurl: "05期房买卖抵(无经纪无资金监管)操作指南.jpg",
+        },
+        { 
+          text: "存量房买卖(无经纪无资金监管)",
+          icon: "mdi-folder-account",
+          imgurl: "06期房买卖抵(无经纪有资金监管)操作指南.jpg",
+        },
+        { 
+          text: "存量房买卖(无经纪无资金监管)",
+          icon: "mdi-folder-account",
+          imgurl: "07期房买卖抵(有经纪无资金监管)操作指南.jpg",
+        },
+        { 
+          text: "存量房买卖(无经纪无资金监管)",
+          icon: "mdi-folder-account",
+          imgurl: "08期房买卖抵(无经纪无资金监管)操作指南.jpg",
+        },
+      ]
       this.items = items;
+      this.itemmstwo = itemstwo
     } else if (window.baseConfig.versionType.indexOf("铜陵") !== -1) {
       let items = [
         {

@@ -215,7 +215,7 @@
 						</v-tab>
 						<v-tab-item :value="`tab_zjlb_0`">
 							<zjupload  :ywbh="ywbh" v-if="uploadState" @ZJdetail="editZj"></zjupload>
-							<up-load :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" v-else  :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
+							<up-load :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" v-else  :uploadAble="ywdy.hddy.hdwzh == '首活动'" :data="modulesData"></up-load>
 						</v-tab-item>
 					</template>
 				</template>
@@ -262,7 +262,6 @@ import gh from '@/components/modules/gh2.vue';
 
 import { updateExportYb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
-import Zjupload from './components/zjupload.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
 	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,ems,gh,upLoad,zjupload,notice },

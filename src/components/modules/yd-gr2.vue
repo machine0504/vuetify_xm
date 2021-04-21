@@ -241,8 +241,18 @@ export default {
 		};
 	},
 	async created() {
+		//线下一体机时 若转出方地址为空则为身份证地址 不然则为系统保留的地址
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+			if(this.$route.query.paramId){
+				if(JSON.parse(sessionStorage.getItem(this.$route.query.paramId)).ydgr_dz){
+					this.data.yd_gr.forEach(v=>{
+						if(!(v.dz)){
+							v.dz=JSON.parse(sessionStorage.getItem(this.$route.query.paramId)).ydgr_dz
+						}
+					})
+			    }
+			}
 		}
 		await this.getGrlbDicFn(this.ywdy.hddy);
 	},
@@ -385,7 +395,7 @@ export default {
 					gr:{
 					  grqch:gr.grqch,
 					  zjhm:gr.zjhm,
-						zjlb:gr.zjlb
+					  zjlb:gr.zjlb
 					},
 				  name:'signbitKycFn',//signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
 				  uuid:this.$bit.uuid()

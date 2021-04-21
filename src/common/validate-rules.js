@@ -267,6 +267,7 @@ export const bankRules = [
 
 //金额
 export const moneyRules = [
+	v => !!v || '金额不能为空',
 	v => /^\d+(\.\d+)?$/.test( v ) || '金额格式不正确',
 ]
 

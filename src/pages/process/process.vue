@@ -577,6 +577,20 @@ export default {
 					ywxh:this.paramData.ywxh
 				}
 				});
+				//面对面业务去支付
+                if(this.$bit.deviceType == 'PC'&&(JSON.parse(this.$bit.storage.getItem("_userinfo")).dqdwlb.indexOf('资规')!=-1||JSON.parse(this.$bit.storage.getItem("_userinfo")).dqdwlb.indexOf('住建')!=-1)){
+					if(this.$root.$children[0].$refs.externalDevices){
+						let externalDevices = this.$root.$children[0].$refs.externalDevices;
+						let data={
+							ywbh:this.paramData.ywbh,
+							uuid:this.$bit.uuid(),
+							name:'zf'
+						}
+						externalDevices.gozf(data).then(res=>{
+							console.log(res)
+						})
+					}
+				}
 			}else{
 				this.$router.push({
 				path: "/goPay",
@@ -585,6 +599,20 @@ export default {
 					ywxh:this.paramData.ywxh
 				}
 				});
+				//面对面业务去支付
+                if(this.$bit.deviceType == 'PC'&&(JSON.parse(this.$bit.storage.getItem("_userinfo")).dqdwlb.indexOf('资规')!=-1||JSON.parse(this.$bit.storage.getItem("_userinfo")).dqdwlb.indexOf('住建')!=-1)){
+					if(this.$root.$children[0].$refs.externalDevices){
+						let externalDevices = this.$root.$children[0].$refs.externalDevices;
+						let data={
+							ywbh:this.paramData.ywbh,
+							uuid:this.$bit.uuid(),
+							name:'zf'
+						}
+						externalDevices.gozf(data).then(res=>{
+							console.log(res)
+						})
+					}
+				}
 			}
 		},
 		//获取流程合同信息
