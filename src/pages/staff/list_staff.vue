@@ -425,7 +425,7 @@ export default {
 		},
 		//存量房获取数据
 		async getListDataCLFFn(searchObj,connect) {
-			await this.$http.post('/v2/business/bdc/house/list', { ...searchObj, ywxh: this.ywxh, houseType: '存量房' ,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}, { bitload: false }).then(async res => {
+			await this.$http.post('/v2/business/bdc/house/list', { ...searchObj, ywxh: this.ywxh, ...this.pageData,houseType: '存量房' ,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}, { bitload: false }).then(async res => {
 				if(connect==true){
 					this.listData = [...this.listData,...res.filter(val => {val.uuid = this.$bit.uuid();return val;})];
 				}else{

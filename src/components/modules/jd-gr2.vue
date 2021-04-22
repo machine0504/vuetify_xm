@@ -21,7 +21,7 @@
 				</template>
 				<template v-if="data.jd_gr.length > 0">
 					<!-- 抵押权 -->
-					<template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='抵押权'&&ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1&&canEdit()">
+					<template v-if="gjjDwxx.grqch&&isStaff!='是'&&ywdy.hddy.hdczqllb==='抵押权'&&ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1&&canEdit()">
 						<!-- 贷款方式 -->
 						<div class="dkfs-div px-1 pt-3 pb-1" style="display: flex;justify-content: flex-end;align-items: center;">
 							<span style="margin-right: 4px;">贷款方式:</span>

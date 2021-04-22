@@ -847,6 +847,7 @@ export default {
 						returnData = this.$bit.addJDGRFn(returnData,this.ywdy.hddy);
 						returnData = this.$bit.addJDQLFn(returnData,this.ywdy.hddy,this.grInfo);
 					}
+					console.log('添加将登代理人')
 					returnData = this.$bit.addDLRFn(returnData,this.ywdy.hddy,'jd');
 				}else if(fillGR == 'yd'){
 					console.log('添加已登代理人')
