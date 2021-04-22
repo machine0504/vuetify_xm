@@ -536,7 +536,6 @@ export default {
 			handler(nVal, oVal){
 				this.data = nVal;
 				this.zjrModel = nVal.hd.zjrModel;
-				console.log(nVal.hd.zjrModel)
 			}
 		},
 		'data.jd_gr':{
