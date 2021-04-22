@@ -799,7 +799,7 @@
 			<v-form ref="form" lazy-validation>
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="预售方案"></bit-title></div>
-					<div class="modules-content pa-2">
+					<div class="modules-content pa-2" style="margin-bottom: 0px;">
 						<v-btn class="px-0 pr-3" v-for="(ht, index) in htyl" :key="index" depressed text color="primary" @click="goContractFn(ht)">
 							<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
 						</v-btn>
@@ -1660,7 +1660,9 @@ export default {
 					for(let j = 0; this.zhlist[i].hlist.length > j; j++){
 						for(let k = 0; this.zxhItems.length > k; k++){
 							for(let f = 0; this.zxhItems[k].hlist.length > f; f++){
-								this.zhlist[i].hlist[j].hxh=this.zxhItems[k].hlist[f].hxh;
+								if(this.zhlist[i].hlist[j].fh==this.zxhItems[k].hlist[f].fh){
+									this.zhlist[i].hlist[j].hxh=this.zxhItems[k].hlist[f].hxh;
+								}
 								console.log("hxh",this.zhlist[i].hlist[j].hxh);
 							}
 						}
