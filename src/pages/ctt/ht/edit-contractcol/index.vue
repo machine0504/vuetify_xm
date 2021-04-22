@@ -80,13 +80,13 @@
 			validate() {
 				return this.$refs['childRules'].validate()
 			},
-			saveHtNolog() {
+			async saveHtNolog() {
 				let data = {}
 				data.ywbh = this.ywbh
 				data.wdlb = this.wdlb
 				data.htnr = { ...this.htnr }
 				//发送请求
-				saveContractColData(data).then((res) => {
+				await saveContractColData(data).then((res) => {
 					//保存成功后操作
 				})
 			},
