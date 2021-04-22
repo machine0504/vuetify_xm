@@ -1022,7 +1022,7 @@ const addJDQLFn = (modulesData, hddy, grData, data) => {
 const addDLRFn = (modulesData, hddy, type) => {
 	let grInfo = JSON.parse(storage.getItem('_userinfo'));
 	if (type == 'yd' || type == 'YD' || type == 'yD' || type == 'Yd' || type == '已登') {
-		if(isYDFn(modulesData, hddy) == '否'){
+		if(isYDFn(modulesData, hddy) == '是'){
 			//判断当前登录人是否已经是已登代理人
 			let isYdDlr = false;
 			modulesData.yd_gr.forEach(val => {
@@ -1051,7 +1051,7 @@ const addDLRFn = (modulesData, hddy, type) => {
 		}	
 	}
 	if (type == 'jd' || type == 'JD' || type == 'jD' || type == 'Jd' || type == '将登') {
-		if(isJDFn(modulesData, hddy) == '否'){
+		if(isJDFn(modulesData, hddy) == '是'){
 			//判断当前登录人是否已经是将登代理人
 			let isJdDlr = false;
 			modulesData.jd_gr.forEach(val => {
