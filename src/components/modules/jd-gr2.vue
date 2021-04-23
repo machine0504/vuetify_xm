@@ -221,7 +221,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
 												<bit-select
-													:disabled="!canEdit(gr)&&+gr.sfyx!=1"
+													:disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit())"
 													auto-grow 
 													label="是否持证" 
 													v-model="gr.sfcz" 
@@ -247,10 +247,10 @@
 											</v-col>
 											<!-- 家庭成员 -->
 											<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||zjrModel)">
-												<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembersStaff>
+												<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)||jtcyCanEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembersStaff>
 											</template>
 											<template v-else-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isBRFn(gr)&& $bit.isGRFn(gr.zjlb)">
-												<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembers>
+												<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)||jtcyCanEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembers>
 											</template>
 										</template>
 										<!-- 经办人 -->
@@ -847,6 +847,24 @@ export default {
 		//家庭成员 是否可修改
 		//交房及办证  未提交前 发起人可修改
 		jtcyCanEdit(){
+			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
+				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
+					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+						return true;
+					}else{
+						return false;
+					}
+				}else{
+					return false;
+				}
+			}else{
+				return false;
+			}
+		},
+		//是否持证 是否可修改
+		//交房及办证  未提交前 发起人可修改
+		sfczCanEdit(){
+			console.log('1asd123')
 			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
