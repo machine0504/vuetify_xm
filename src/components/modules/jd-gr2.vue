@@ -533,6 +533,7 @@ export default {
 			}else{
 				this.dkfs = '';
 			}
+			console.log(this.dkfs)
 		},
 		//贷款方式改变 dkfsChangeFn
 		async dkfsChangeFn(){
