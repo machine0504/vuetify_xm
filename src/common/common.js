@@ -1768,7 +1768,10 @@ const confirmDataFn = (confirmData, modulesData, hddy) => {
 		ydQlrLen: returnQLRLenFn(modulesData, hddy).ydLen,
 		jd_hasty: '否',
 		yd_hasty: '否',
-		zjr:''
+		jjr:'',
+		dlr:'',
+		jddlr:'',
+		yddlr:''
 	}
 	let jdXgr, ydXgr;
 	if (modulesData.xgr) {
@@ -1832,12 +1835,23 @@ const confirmDataFn = (confirmData, modulesData, hddy) => {
 			returnConfirmData.yd_hasty = '是';
 		}
 	})
-	// modulesData.zjr.forEach(val=>{
-	// 	if()
-	// })
-	
-	
-	
+	if(modulesData.zjr.length>0){
+		returnConfirmData.haszjr = '是';
+		modulesData.zjr.forEach(val=>{
+			if(val.zjrlb=='经纪人'){
+				returnConfirmData.jjr = '是';
+			}
+			if(val.zjrlb=='代理人'){
+				returnConfirmData.dlr = '是';
+			}
+			if(val.zjrlb=='将登代理人'){
+				returnConfirmData.jddlr = '是';
+			}
+			if(val.zjrlb=='已登代理人'){
+				returnConfirmData.yddlr = '是';
+			}
+		})
+	}
 	return returnConfirmData
 }
 
