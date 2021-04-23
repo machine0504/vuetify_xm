@@ -1696,6 +1696,11 @@ export default {
                     }
                 }
 
+                if (!this.isReplaceByApplyInfo) {
+                    this.isPdfable=false
+                    this.isshowload=false
+                    return
+                }
 
                 //加载已有的内容
                 this.inputCfgInfo = editInputCfg
