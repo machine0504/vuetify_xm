@@ -655,7 +655,7 @@ export default {
 			}
 			for (var index = 0; index < this.selected.length; index++) {
 				let val = this.selected[index];	
-				let data = {ywxh: this.ywxh,...val,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
+				let data = {ywxh: this.ywxh,...val,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc},xfcxtj:this.searchData};
 				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;
