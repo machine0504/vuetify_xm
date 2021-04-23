@@ -253,8 +253,8 @@ export default {
 					onPress: async () => {
 						await this.$loading.show();
 						await this.$api.ywCancel({ ywbh: item.ywbh, ywmcxh: item.ywmcxh }).then(async res => {
-							await this.$loading.hide();
 							await this.getListDataFn();
+							await this.$loading.hide();
 						});
 					}
 				}

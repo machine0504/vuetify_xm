@@ -389,6 +389,13 @@ export default {
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
+					if(this.ywdy.hddy.hdczqllb=='限制权'){
+						if(this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1){
+							this.ywdy.ywxl =  this.ywdy.ywxl.filter(val=> val.hdmc==='司法限制');
+						}else if(this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1||this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1){
+							this.ywdy.ywxl =  this.ywdy.ywxl.filter(val=> val.hdmc==='行政限制');
+						}
+					}
 					if (callback) {
 						callback();
 					}
@@ -427,7 +434,15 @@ export default {
 				if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
 					url = '/businesslpb/getHouseDetail';
 				}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
-					url = '/businesslpb/getHouseDetail';
+					if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+						if(this.ywdy.hddy.hdczqllb=='限制权'){
+							url = '/zxyw/business/dyzx/info';
+						}else{
+							url = '/zxyw/business/house/info'; 
+						}
+					}else{
+						url = '/businesslpb/getHouseDetail';
+					}
 				}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
 					url = '/spxf/business/house/info';
 				}

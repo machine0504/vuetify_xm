@@ -1,5 +1,37 @@
+
 const modulesConfig = [
 	{
+		"ywxh": "15926",
+		"llywmc": "商品期房限制备案/登记注销",
+		"sjywmc": "期房限制备案注销",
+		"sort": [{
+				"module": "hd",
+				"showName": "业务",
+				"qllb": "限制权"
+			},
+			{
+				"module": "jd_gr",
+				"showName": "限制人",
+				"qllb": "限制权"
+			},
+			{
+				"module": "jd_ql",
+				"showName": "将登限制权",
+				"qllb": "限制权"
+			},
+			{
+				"module": "yd_gr",
+				"showName": "被限制人",
+				"qllb": "限制权"
+			},
+			{
+				"module": "yd_f",
+				"showName": "不动产",
+				"qllb": "限制权"
+			}
+		],
+		"needShare": "否"
+	},{
 		"ywxh": "20105",
 		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记注销",
 		"sjywmc": "期房买卖抵买卖注销",
