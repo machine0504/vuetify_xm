@@ -46,7 +46,7 @@
 											:disabled="!canEdit()"
 											label="业务细类名称"
 											v-model="data.hd.ywxlxh"
-											:items="ywdy.ywxl"
+											:items="ywxlOptsFn()"
 											itemText="hdmc"
 											itemValue="ywdyxh"
 										></bit-select>
@@ -227,6 +227,7 @@ export default {
 			formRules,
 			fkfsData:[],
 			nameExit,
+			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
 			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
@@ -297,6 +298,18 @@ export default {
 				return [];
 			}else{
 				return [...this.formRules.moneyRules,...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg,0.2,'成交价格')];
+			}
+		},
+		//限制权 法院只能发起司法限制 住建资规发起行政限制
+		ywxlOptsFn(){
+			if(this.ywdy.hddy.hdczqllb=='限制权'){
+				if(this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1){
+					return this.ywdy.ywxl.filter(val=> val.hdmc==='司法限制');
+				}else if(this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1||this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1){
+					return this.ywdy.ywxl.filter(val=> val.hdmc==='行政限制');
+				}
+			}else{
+				return this.ywdy.ywxl;
 			}
 		}
 	}
