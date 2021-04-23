@@ -854,7 +854,7 @@ export default {
                     })
                     .then((res2) => {
                       clearTimeout(timer);
-                      this.pollFn(this.gainQmMes, data, 3000, 120000)
+                      this.pollFn(this.gainQmMes, data, 3000, 180000)
                         .then((res3) => {
                           console.log(res3);
                           rzqmxx.qm = res3;
