@@ -646,7 +646,7 @@ export default {
 									}
 								}	
 							}else{
-								if(this.confirmData.jd_qlrsfty=='同意'){
+								if(this.confirmData.jd_qlrsfty=='同意'||this.confirmData.haszjr=='是'){
 									this.btnType = {
 										tip: `请确认以上信息,如实无误!`,
 										btns:[
