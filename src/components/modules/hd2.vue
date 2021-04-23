@@ -74,41 +74,41 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
-											required
+											:required="canEdit()"
 											uppercase
 											auto-grow
 											label="成交价格"
 											v-model="data.yd_ql.syq[0].cjjg"
 											suffix="元"
-											:rules="formRules.moneyRules"
+											:rules="canEdit()?formRules.moneyRules:[]"
 										></bit-input>
 									</v-col>
 									<template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
 										<template>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-select 
-													required 
+													:required="canEdit()" 
 													label="付款方式"
 													:disabled="!canEdit()" 
 													v-model="data.yd_ql.syq[0].fkfs" 
 													:items="fkfsData" 
 													itemValue="dickey" 
 													itemText="dickey" 
-													:rules="formRules.NOEmpty">
-													</bit-select>
+													:rules="canEdit()?formRules.moneyRules:[]"
+													></bit-select>
 											</v-col>
 										</template>
 										<template v-if="data.yd_ql.syq[0].fkfs&&data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input
 													:disabled="!canEdit()"
-													required
+													:required="canEdit()" 
 													uppercase
 													auto-grow
 													label="首付款"
 													v-model="data.yd_ql.syq[0].sfkje"
 													suffix="元"
-													:rules="sfkRules()"
+													:rules="canEdit()?sfkRules():[]"
 												></bit-input>
 											</v-col>
 										</template>
@@ -250,14 +250,17 @@ export default {
 		},
 		canEdit(){
 			if(this.ywdy.hddy.hdczqllb==='限制权'){
-				console.log(this.$bit.isFQRFn(this.data,this.ywdy.hddy))
 				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 					return true;
 				}else{
 					return false;
 				}
 			}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
-				return false;
+				if(this.confirm.dlr=='是'){
+					return false;
+				}else{
+					return false;
+				}	
 			}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 				return false;
 			}if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'){
