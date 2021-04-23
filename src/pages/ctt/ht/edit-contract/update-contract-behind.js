@@ -382,10 +382,10 @@ let timer = (ywbh) => {
 export const updateContractContent = timer
 
 //同步更新合同+输出
-let timer_tb = async (ywbh) => {
+let timer_tb = async (ywbh,justsqb='' ) => {
 
     let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYwTb', {
-        ywbh
+        ywbh,justsqb
     })
     wdbmList = wdbmList || {}
     wdbmList = wdbmList.wdbm
