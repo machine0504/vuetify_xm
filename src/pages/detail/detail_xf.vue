@@ -662,19 +662,23 @@ export default {
 														await this.$loading.show();
 														await this.saveDataFn();
 														updateContractContentTb(this.ywbh);//更新輸出
-														await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4=>{
-															await this.$api.getXSYWBH({ywbh: this.ywbh}).then(async res => {
-																console.log('下手信息:', res);
-																await this.$loading.hide();
-																if(res.ywbh&&res.ywxh){
-																	await this.$bit.router.replace('/detail_xf', { ywbh: res.ywbh, ywxh: res.ywxh });
-																}else{
-																	await this.$confirm(`抵押业务获取失败!`,[{text:'知道了',onPress:async()=>{
-																		await this.$bit.router.replace('/list_lsjl');
-																	}}])
-																}	
-															});
-														})
+														await this.$loading.hide();
+														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res=>{
+															await this.$loading.show();
+															await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4=>{
+																await this.$api.getXSYWBH({ywbh: this.ywbh}).then(async res => {
+																	console.log('下手信息:', res);
+																	await this.$loading.hide();
+																	if(res.ywbh&&res.ywxh){
+																		await this.$bit.router.replace('/detail_xf', { ywbh: res.ywbh, ywxh: res.ywxh });
+																	}else{
+																		await this.$confirm(`抵押业务获取失败!`,[{text:'知道了',onPress:async()=>{
+																			await this.$bit.router.replace('/list_lsjl');
+																		}}])
+																	}	
+																});
+															})
+														})	
 													}	
 												}
 											}
