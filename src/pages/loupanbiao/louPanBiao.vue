@@ -225,6 +225,14 @@
                       {{itemsFWXX.hdjdydm}}
                       </v-col>
                   </v-row>
+				  <v-row v-if="nsdjIsappear" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+				      <v-col cols="5" class="text-left">
+				      拟售单价：
+				      </v-col>
+				      <v-col cols="7" class="text-right">
+				      {{itemsFWXX.nsdj}}元/㎡
+				      </v-col>
+				  </v-row>
                   <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                       <v-col cols="5" class="text-left">
                       房屋坐落：
@@ -304,7 +312,9 @@ export default {
         ywxl:"",
         syq:null,
         xzq:null,
+		nsdj:null,
       },
+	  nsdjIsappear:false,
       dialogm1: '',
       dialogFWXX: false,
       fwqyxxData:{
@@ -529,7 +539,13 @@ export default {
         this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData}).then(res => {
             this.fwqyxxData = res;
             this.dialogFWXX = true;
-            this.itemsFWXX = items2;
+			this.itemsFWXX = items2;
+			if(res.nsdj){
+				this.nsdjIsappear=true;
+				this.itemsFWXX.nsdj=res.nsdj;
+				console.log("拟售单价2",this.itemsFWXX.nsdj);
+			}
+            
         });
 
     },
