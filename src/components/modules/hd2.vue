@@ -94,7 +94,7 @@
 													:items="fkfsData" 
 													itemValue="dickey" 
 													itemText="dickey" 
-													:rules="canEdit()?formRules.moneyRules:[]"
+													:rules="canEdit()?formRules.NOEmpty:[]"
 													></bit-select>
 											</v-col>
 										</template>
