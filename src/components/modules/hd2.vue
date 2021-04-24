@@ -46,7 +46,7 @@
 											:disabled="!canEdit()"
 											label="业务细类名称"
 											v-model="data.hd.ywxlxh"
-											:items="ywxlOptsFn()"
+											:items="ywdy.ywxl"
 											itemText="hdmc"
 											itemValue="ywdyxh"
 										></bit-select>
