@@ -80,7 +80,7 @@
 											label="成交价格"
 											v-model="data.yd_ql.syq[0].cjjg"
 											suffix="元"
-											:rules="canEdit()?formRules.moneyRules:[]"
+											:rules="canEdit()?nsdjRules():[]"
 										></bit-input>
 									</v-col>
 									<template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
@@ -298,6 +298,22 @@ export default {
 				return [];
 			}else{
 				return [...this.formRules.moneyRules,...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg,0.2,'成交价格')];
+			}
+		},
+		//拟售单价校验
+		nsdjRules(){
+			if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'||(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1)){
+				return [];
+			}else{
+				if(this.data.yd_f.zhlist[0].hlist[0].nsdj){
+					//console.log("==校验单价有",this.data.yd_f.zhlist[0].hlist[0].nsdj);
+					return [...this.formRules.moneyRules,...this.formRules.nsdjJYbn(this.data.yd_ql.syq[0].cjjg,
+					this.data.yd_f.zhlist[0].hlist[0].nsdj,
+					this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+				}else{
+					//console.log("==校验单价无",this.data.yd_f.zhlist[0].hlist[0].nsdj);
+					return [...this.formRules.moneyRules];
+				}
 			}
 		},
 		//限制权 法院只能发起司法限制 住建资规发起行政限制
