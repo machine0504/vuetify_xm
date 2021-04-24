@@ -545,7 +545,7 @@ export default {
 														await this.$loading.hide();
 														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 															await this.$loading.show();
-															updateContractContentTb(this.ywbh);//更新輸出
+															await updateContractContentTb(this.ywbh);//更新輸出
 															await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4=>{
 																await this.$api.getXSYWBH({ywbh: this.ywbh}).then(async res => {
 																	console.log('下手信息:', res);
@@ -582,7 +582,7 @@ export default {
 																await this.$loading.show();
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
-																		updateContractContentTb(this.ywbh);//更新輸出
+																		await updateContractContentTb(this.ywbh);//更新輸出
 																		await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4=>{
 																			await this.$api.getXSYWBH({ywbh: this.ywbh}).then(async res => {
 																				console.log('下手信息:', res);
@@ -663,7 +663,7 @@ export default {
 														await this.$loading.hide();
 														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res=>{
 															await this.$loading.show();
-															updateContractContentTb(this.ywbh);//更新輸出
+															await updateContractContentTb(this.ywbh);//更新輸出
 															await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4=>{
 																await this.$api.getXSYWBH({ywbh: this.ywbh}).then(async res => {
 																	console.log('下手信息:', res);
@@ -700,7 +700,7 @@ export default {
 																await this.$loading.show();
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
-																		updateContractContentTb(this.ywbh);//更新輸出
+																		await updateContractContentTb(this.ywbh);//更新輸出
 																		await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4=>{
 																			await this.$api.getXSYWBH({ywbh: this.ywbh}).then(async res => {
 																				console.log('下手信息:', res);
