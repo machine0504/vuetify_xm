@@ -225,6 +225,14 @@
                       {{itemsFWXX.hdjdydm}}
                       </v-col>
                   </v-row>
+				  <v-row v-if="nsdjIsappear" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+				      <v-col cols="5" class="text-left">
+				      拟售单价：
+				      </v-col>
+				      <v-col cols="7" class="text-right">
+				      {{itemsFWXX.nsdj}}元/㎡
+				      </v-col>
+				  </v-row>
                   <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                       <v-col cols="5" class="text-left">
                       房屋坐落：
@@ -304,7 +312,9 @@ export default {
         ywxl:"",
         syq:null,
         xzq:null,
+		nsdj:null,
       },
+	  nsdjIsappear:false,
       dialogm1: '',
       dialogFWXX: false,
       fwqyxxData:{
@@ -420,32 +430,40 @@ export default {
   },
   methods: {
     btApply(){
-        if(this.hddyData.sjywmc.indexOf('更内容')!=-1){
-          if((this.fwqyxxData.ywxl.indexOf('已备案')!=-1)){
-            return true;
-          }else{
-            return false;
-          }
-        }
-        if((this.hddyData.sjywmc.indexOf('期房买卖')!=-1)&&(this.hddyData.sjywmc.indexOf('注销')!=-1)){
-          if(this.fwqyxxData.ywxl.indexOf('已备案')!=-1){
-            return true;
-          }else{
-            return false;
-          }
-        }
-        if((this.itemsFWXX.ywxl.indexOf('可售')!=-1)&&(this.itemsFWXX.syq != "true")){
-          this.$message.error("房屋无权利无法申请。015HZJ");
-          return false;
-        }
-        if((this.itemsFWXX.ywxl.indexOf('可售')!=-1)&&(this.itemsFWXX.xzq != "true")){
-          this.$message.error("房屋被限制无法申请。015HZJ");
-          return false;
-        }
-        if((this.fwqyxxData.ywxl.indexOf('已认购议定')!=-1)||(this.fwqyxxData.ywxl.indexOf('可售')!=-1)){
-          return true;
-        }
-        return false;
+			if(this.hddyData.hdczqllb=='所有权'||this.hddyData.hdczqllb=='抵押权'||this.hddyData.hdczqllb=='用益权'){
+				if(this.hddyData.sjywmc.indexOf('更内容')!=-1){
+				  if((this.fwqyxxData.ywxl.indexOf('已备案')!=-1)){
+				    return true;
+				  }else{
+				    return false;
+				  }
+				}
+				if((this.hddyData.sjywmc.indexOf('期房买卖')!=-1)&&(this.hddyData.sjywmc.indexOf('注销')!=-1)){
+				  if(this.fwqyxxData.ywxl.indexOf('已备案')!=-1){
+				    return true;
+				  }else{
+				    return false;
+				  }
+				}
+				if((this.itemsFWXX.ywxl.indexOf('可售')!=-1)&&(this.itemsFWXX.syq != "true")){
+				  this.$message.error("房屋无权利无法申请。015HZJ");
+				  return false;
+				}
+				if((this.itemsFWXX.ywxl.indexOf('可售')!=-1)&&(this.itemsFWXX.xzq != "true")){
+				  this.$message.error("房屋被限制无法申请。015HZJ");
+				  return false;
+				}
+				if((this.fwqyxxData.ywxl.indexOf('已认购议定')!=-1)||(this.fwqyxxData.ywxl.indexOf('可售')!=-1)){
+				  return true;
+				}
+				return false;
+			}else if(this.hddyData.hdczqllb=='限制权'){
+				 if(this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1||this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1||this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1){
+					 return true;
+				 }else{
+					 return false;
+				 }
+			}
     },
     clickHt(htbabm,fwqyxxData){
         let htbh = htbabm;
@@ -529,7 +547,13 @@ export default {
         this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData}).then(res => {
             this.fwqyxxData = res;
             this.dialogFWXX = true;
-            this.itemsFWXX = items2;
+			this.itemsFWXX = items2;
+			if(res.nsdj){
+				this.nsdjIsappear=true;
+				this.itemsFWXX.nsdj=res.nsdj;
+				console.log("拟售单价2",this.itemsFWXX.nsdj);
+			}
+            
         });
 
     },

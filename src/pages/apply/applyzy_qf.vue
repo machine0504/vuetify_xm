@@ -453,6 +453,12 @@ export default {
 						if(!indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm||indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm.length!=28){
 							indexModulesData.hd.hdjdydmAbled = true;
 						}
+						//户列表增加拟售单价nsdj
+						if(this.paramData.nsdj){
+							indexModulesData.yd_f.zhlist[0].hlist[0].nsdj = this.paramData.nsdj;
+							console.log("增加拟售单价nsdj",this.paramData.nsdj)
+						}
+						
 						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 						indexModulesData.sfcjdyyw = val.sfcjdyyw;
 						//获取联系信息
