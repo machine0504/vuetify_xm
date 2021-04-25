@@ -435,7 +435,9 @@ export default {
 					url = '/businesslpb/getHouseDetail';
 				}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
 					if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
-						url = '/zxyw/business/house/info';
+						if(this.ywdy.hddy.hdczqllb=='限制权'){
+							url = '/zxyw/business/qfxzzx/info';
+						}
 					}else{
 						url = '/businesslpb/getHouseDetail';
 					}
