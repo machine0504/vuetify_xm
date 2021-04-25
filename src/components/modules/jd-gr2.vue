@@ -864,7 +864,6 @@ export default {
 		//是否持证 是否可修改
 		//交房及办证  未提交前 发起人可修改
 		sfczCanEdit(){
-			console.log('1asd123')
 			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
