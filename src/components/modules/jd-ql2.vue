@@ -769,6 +769,8 @@ export default {
 			}
 		},
 		//没有将登修改人的
+		//20210424 对于只有备案、没有预告、没有预抵的情况:请把共有情况放开，可以由经纪人录入
+		
 		canEdit(ql){
 			if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 				return false;
