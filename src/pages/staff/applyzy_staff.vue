@@ -457,6 +457,7 @@ export default {
 						//获取联系信息
 						console.log(111231323,indexModulesData)
 						await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
+							console.log(2222222)
 							indexModulesData = resModulesData;
 							//初始化快递信息
 							indexModulesData = this.$bit.initKDXXFn(indexModulesData);
