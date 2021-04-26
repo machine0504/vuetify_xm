@@ -1,17 +1,34 @@
 <template>
   <v-container fluid class="wrap">
-    <div style="display: flex;height:5vh;align-items: center;">
+    <div style="display: flex; height: 5vh; align-items: center">
       <div @click="editFn">
-        <v-img src="../../assets/bdcLogo.png" width="30" height="30" max-height="5vh"></v-img>
+        <v-img
+          src="../../assets/bdcLogo.png"
+          width="30"
+          height="30"
+          max-height="5vh"
+        ></v-img>
       </div>
       <span
         style="display: block; font-size: 18px; color: #000; font-weight: bold"
         >{{ bdcname }}</span
       >
     </div>
-    <div style="display: flex; justify-content: center;height:25vh;align-items: center;">
+    <div
+      style="
+        display: flex;
+        justify-content: center;
+        height: 25vh;
+        align-items: center;
+      "
+    >
       <div>
-        <v-img :src="staffimage" width="150" height="200" max-height="25vh"></v-img>
+        <v-img
+          :src="staffimage"
+          width="150"
+          height="200"
+          max-height="25vh"
+        ></v-img>
       </div>
     </div>
     <v-row
@@ -19,7 +36,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        height:10vh
+        height: 10vh;
       "
     >
       <v-col
@@ -57,7 +74,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        height:10vh
+        height: 10vh;
       "
     >
       <v-col
@@ -95,7 +112,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        height:10vh
+        height: 10vh;
       "
     >
       <v-col
@@ -133,7 +150,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        height:10vh
+        height: 10vh;
       "
     >
       <v-col
@@ -166,7 +183,15 @@
         />
       </v-col>
     </v-row>
-    <div style="wdith: 100%; display: flex; justify-content: center;height:30vh;align-items: center;">
+    <div
+      style="
+        wdith: 100%;
+        display: flex;
+        justify-content: center;
+        height: 30vh;
+        align-items: center;
+      "
+    >
       <v-chip class="ma-2" color="pink" label text-color="white" large>
         <v-icon left> mdi-cards-heart </v-icon>
         很高兴为您服务
@@ -348,11 +373,11 @@ export default {
     //保存设置内容
     saveFn() {
       this.dialog = false;
-      localStorage.setItem('bdcname',this.bdcname)
-      localStorage.setItem('staffname',this.staffname)
-      localStorage.setItem('staffnumber',this.staffnumber)
-      localStorage.setItem('staffmobile',this.staffmobile)
-      localStorage.setItem('staffimage',this.staffimage)
+      localStorage.setItem("bdcname", this.bdcname);
+      localStorage.setItem("staffname", this.staffname);
+      localStorage.setItem("staffnumber", this.staffnumber);
+      localStorage.setItem("staffmobile", this.staffmobile);
+      localStorage.setItem("staffimage", this.staffimage);
     },
     //选择图片
     imageFn(e) {
@@ -365,7 +390,7 @@ export default {
         img.src = imgbase64;
         img.onload = function () {
           that.$bit.dealImage(imgbase64, 1400, (dataurl) => {
-            that.staffimage='data:image/jpeg;base64,'+dataurl
+            that.staffimage = "data:image/jpeg;base64," + dataurl;
           });
         };
       };
@@ -389,7 +414,11 @@ export default {
             .catch(async (err) => {});
         } else {
           await window.bitPlugins
-            .bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm,options:{sycj:'mdm'} })
+            .bitKyc({
+              grqch: grInfo.grqch,
+              zjhm: grInfo.zjhm,
+              options: { sycj: "mdm" },
+            })
             .then(async (res1) => {
               if (res1.msg == "活体核验成功") {
                 await this.$signature(name)
@@ -460,10 +489,10 @@ export default {
     async gozf(conn, ywbh, uuid) {
       if (window.cordova) {
         this.$router.push({
-          path:'/goPayOffline',
-          query:{
-            ywbh:ywbh,
-          }
+          path: "/goPayOffline",
+          query: {
+            ywbh: ywbh,
+          },
         });
         this.wsserver.send(
           { uuid: conn.uuid },

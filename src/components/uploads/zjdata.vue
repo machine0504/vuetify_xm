@@ -416,14 +416,14 @@ export default {
       if (this.confirm.isJJr == "是"||this.grInfo.dqdwlb.indexOf('资规') != -1||this.grInfo.dqdwlb.indexOf('住建') != -1) {
         let sqr_zj = this.data.yd_ql.syq.concat(this.data.jd_ql.syq);
         //传入中介的证件号码
-        if(this.confirm.isJJr == "是"){
-          if(wjmc.indexOf('身份证')!=-1){
-            sqr_zj.push({
-              zjhm:this.grInfo.zjhm,
-              grqch:this.grInfo.grqch
-            })
-          }
-        }
+        // if(this.confirm.isJJr == "是"){
+        //   if(wjmc.indexOf('身份证')!=-1){
+        //     sqr_zj.push({
+        //       zjhm:this.grInfo.zjhm,
+        //       grqch:this.grInfo.grqch
+        //     })
+        //   }
+        // }
          sqr_zj.forEach(async (v) => {
            await this.$http
             .post("/adiAllPost/dsj-dzzz-zzxz", {
@@ -439,8 +439,6 @@ export default {
                     .post("/file/upload", {
                       zjxh: wjxh,
                       ywbh: this.ywbh,
-                      czzt: v.grqch,
-                      czztdm: v.zjhm,
                       zjmc: wjmc,
                       imgdata: dataurl,
                     })
@@ -476,8 +474,6 @@ export default {
                   zjxh: wjxh,
                   ywbh: this.ywbh,
                   zjmc: wjmc,
-                  czzt: this.grInfo.grqch,
-					        czztdm: this.grInfo.zjhm,
                   imgdata: dataurl,
                 })
                 .then((res) => {

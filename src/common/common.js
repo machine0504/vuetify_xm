@@ -1456,99 +1456,198 @@ const signature = async ( ywbh, grData ) => {
 	} )
 }
 /*324-新增人脸签名上传*/
-const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
-	await document.activeElement.blur( );
-	return new Promise( ( resolve, reject ) => {
-		if ( hddy.sfsmrz == 1 ) {
-			if ( deviceType == 'Mobile' ) {
-				let grInfo, opts;
-				if ( grData == void 0 ) {
-					grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
-				} else {
-					grInfo = grData;
+const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
+	await document.activeElement.blur();
+	return new Promise((resolve, reject) => {
+		sfzable(ywbh).then(res=>{
+			let wjxh;
+			let wjmc;
+			let uploadState=false
+			let grInfo;
+			if (grData == void 0) {
+				grInfo = JSON.parse(storage.getItem('_userinfo'));
+			} else {
+				grInfo = grData
+			}
+			res.total.forEach(v=>{
+				if(v.wjmc.indexOf('身份证')!=-1){
+					wjxh=v.wjxh;
+					wjmc=v.wjmc;
+					if(v.uploadList.length>0){
+						v.uploadList.forEach(m=>{
+							if(m.czztdm==grInfo.zjhm){
+								uploadState=true 
+							}
+						})
+					}
 				}
-				if ( opts == void 0 ) {
-					opts = {};
-				} else {
-					opts = options;
-				}
-				window.bitPlugins.bitKyc( {
-					grqch: grInfo.grqch,
-					zjhm: grInfo.zjhm,
-					...opts
-				} ).then( async res1 => {
-					if ( res1.msg == '活体核验成功' ) {
-						// resolve(res1)
-						Vue.prototype.$signature( ).then( async base64 => {
-							await Vue.prototype.$loading.show( );
-							let arr = [ {
-								zjmc: '电子签名',
-								czzt: grInfo.grqch,
-								czztdm: grInfo.zjhm,
-								suffix: 'png',
-								imgdata: base64.split( ',' )[ 1 ]
-							} ]
-							if ( res1.cameraImage ) {
-								arr.unshift( {
-									zjmc: '现场照',
+			})
+			//为false则需要上传身份证
+			if(!uploadState){
+				//唤起
+				Vue.prototype.$idcardUpload(ywbh,res.total,grInfo,wjxh,wjmc).then(res0=>{
+					if(res0){
+						if (hddy.sfsmrz == 1) {
+							if (deviceType == 'Mobile') {
+								let opts;
+								if (opts == void 0) {
+									opts = {};
+								} else {
+									opts = options;
+								}
+								window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm,...opts }).then(async res1 => {
+									if (res1.msg == '活体核验成功') {
+										// resolve(res1)
+										Vue.prototype.$signature().then(async base64 => {
+											await Vue.prototype.$loading.show();
+											let arr = [{
+												zjmc: '电子签名',
+												czzt: grInfo.grqch,
+												czztdm: grInfo.zjhm,
+												suffix: 'png',
+												imgdata: base64.split(',')[1]
+											}]
+											if (res1.cameraImage) {
+												arr.unshift({
+													zjmc: '现场照',
+													czzt: grInfo.grqch,
+													czztdm: grInfo.zjhm,
+													imgdata: res1.cameraImage
+												})
+											}
+											await autoUpLoadFn(arr, ywbh).then(res2 => {
+												resolve(res2);
+											})
+										}).catch(err => {
+											Vue.prototype.$loading.hide();
+											reject(err);
+										});
+				
+									} else {
+										Vue.prototype.$loading.hide();
+										Vue.prototype.$message.error(res1.msg);
+										reject(res1);
+									}
+								}).catch(err => {
+									Vue.prototype.$loading.hide();
+									Vue.prototype.$message.error(err);
+									reject(err);
+								});
+							} else {
+								Vue.prototype.$loading.hide();
+								Vue.prototype.$confirm('请在移动设备上完成人脸识别!004WXT', [{
+									text: '知道了', onPress: () => {
+										reject();
+									}
+								}])
+							}
+						} else {
+							/*不人脸识别但是要签名*/
+							Vue.prototype.$signature().then(async base64 => {
+								console.log(3)
+								await Vue.prototype.$loading.show();
+								let arr = [{
+									zjmc: '电子签名',
 									czzt: grInfo.grqch,
 									czztdm: grInfo.zjhm,
-									imgdata: res1.cameraImage
-								} )
+									suffix: 'png',
+									imgdata: base64.split(',')[1]
+								}]
+								await autoUpLoadFn(arr, ywbh).then(res2 => {
+									resolve(res2);
+								})
+							}).catch(err => {
+								Vue.prototype.$loading.hide();
+								reject(err);
+							});
+						}
+					}
+				})
+			}else{
+				if (hddy.sfsmrz == 1) {
+					if (deviceType == 'Mobile') {
+						let opts;
+						if (opts == void 0) {
+							opts = {};
+						} else {
+							opts = options;
+						}
+						window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm,...opts }).then(async res1 => {
+							if (res1.msg == '活体核验成功') {
+								// resolve(res1)
+								Vue.prototype.$signature().then(async base64 => {
+									await Vue.prototype.$loading.show();
+									let arr = [{
+										zjmc: '电子签名',
+										czzt: grInfo.grqch,
+										czztdm: grInfo.zjhm,
+										suffix: 'png',
+										imgdata: base64.split(',')[1]
+									}]
+									if (res1.cameraImage) {
+										arr.unshift({
+											zjmc: '现场照',
+											czzt: grInfo.grqch,
+											czztdm: grInfo.zjhm,
+											imgdata: res1.cameraImage
+										})
+									}
+									await autoUpLoadFn(arr, ywbh).then(res2 => {
+										resolve(res2);
+									})
+								}).catch(err => {
+									Vue.prototype.$loading.hide();
+									reject(err);
+								});
+		
+							} else {
+								Vue.prototype.$loading.hide();
+								Vue.prototype.$message.error(res1.msg);
+								reject(res1);
 							}
-							await autoUpLoadFn( arr, ywbh ).then( res2 => {
-								resolve( res2 );
-							} )
-						} ).catch( err => {
-							Vue.prototype.$loading.hide( );
-							reject( err );
-						} );
-
+						}).catch(err => {
+							Vue.prototype.$loading.hide();
+							Vue.prototype.$message.error(err);
+							reject(err);
+						});
 					} else {
-						Vue.prototype.$loading.hide( );
-						Vue.prototype.$message.error( res1.msg );
-						reject( res1 );
+						Vue.prototype.$loading.hide();
+						Vue.prototype.$confirm('请在移动设备上完成人脸识别!004WXT', [{
+							text: '知道了', onPress: () => {
+								reject();
+							}
+						}])
 					}
-				} ).catch( err => {
-					Vue.prototype.$loading.hide( );
-					Vue.prototype.$message.error( err );
-					reject( err );
-				} );
-			} else {
-				Vue.prototype.$loading.hide( );
-				Vue.prototype.$confirm( '请在移动设备上完成人脸识别!004WXT', [ {
-					text: '知道了',
-					onPress: ( ) => {
-						reject( );
-					}
-				} ] )
-			}
-		} else {
-			/*不人脸识别但是要签名*/
-			Vue.prototype.$signature( ).then( async base64 => {
-				await Vue.prototype.$loading.show( );
-				let grInfo;
-				if ( grData == void 0 ) {
-					grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
 				} else {
-					grInfo = grData
+					/*不人脸识别但是要签名*/
+					Vue.prototype.$signature().then(async base64 => {
+						await Vue.prototype.$loading.show();
+						let arr = [{
+							zjmc: '电子签名',
+							czzt: grInfo.grqch,
+							czztdm: grInfo.zjhm,
+							suffix: 'png',
+							imgdata: base64.split(',')[1]
+						}]
+						await autoUpLoadFn(arr, ywbh).then(res2 => {
+							resolve(res2);
+						})
+					}).catch(err => {
+						Vue.prototype.$loading.hide();
+						reject(err);
+					});
 				}
-				let arr = [ {
-					zjmc: '电子签名',
-					czzt: grInfo.grqch,
-					czztdm: grInfo.zjhm,
-					suffix: 'png',
-					imgdata: base64.split( ',' )[ 1 ]
-				} ]
-				await autoUpLoadFn( arr, ywbh ).then( res2 => {
-					resolve( res2 );
-				} )
-			} ).catch( err => {
-				Vue.prototype.$loading.hide( );
-				reject( err );
-			} );
-		}
-	} )
+			}
+		})
+	})
+}
+//获取证件列表
+const sfzable=async(ywbh)=>{
+	return new Promise((resolve,reject)=>{
+		Vue.prototype.$http.get(`/file/getYwZjLb/upload?ywbh=${ywbh}`).then(res=>{
+			resolve(res)
+		})
+	})
 }
 //业务确认
 const ywConfirm = async ( ywbh, opt ) => {
@@ -2043,9 +2142,11 @@ const autoUpLoadFn = async ( arr, ywbh ) => {
 						bitload: false
 					} )
 				} ) ).then( res => {
+					console.log(res)
 					resolve( res );
 				} ).catch( err => {
 					Vue.prototype.$loading.hide( );
+					Vue.prototype.$message.error(err)
 					reject( err );
 				} )
 			} else {
@@ -2185,5 +2286,6 @@ export default {
 	isAequalB,
 	autoUpLoadFn,
 	dealImage,
-	objArrayUniqueFn
+	objArrayUniqueFn,
+	sfzable
 }

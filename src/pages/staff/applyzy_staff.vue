@@ -435,7 +435,9 @@ export default {
 					url = '/businesslpb/getHouseDetail';
 				}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
 					if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
-						url = '/zxyw/business/house/info';
+						if(this.ywdy.hddy.hdczqllb=='限制权'){
+							url = '/zxyw/business/qfxzzx/info';
+						}
 					}else{
 						url = '/businesslpb/getHouseDetail';
 					}
@@ -455,6 +457,7 @@ export default {
 						//获取联系信息
 						console.log(111231323,indexModulesData)
 						await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
+							console.log(2222222)
 							indexModulesData = resModulesData;
 							//初始化快递信息
 							indexModulesData = this.$bit.initKDXXFn(indexModulesData);
@@ -465,7 +468,7 @@ export default {
 							} else {
 								indexModulesData.glywbh = this.ywbh;
 							}
-							if(this.ywdy.hddy.hdczqllb=='限制权'){
+							if(this.ywdy.hddy.hdczqllb=='限制权'&&this.ywdy.hddy.sjywmc.indexOf('注销')==-1){
 								console.log('限制权：',this.$bit.returnQLRLenFn(indexModulesData,this.ywdy.hddy).jdLen)
 								if(this.$bit.returnQLRLenFn(indexModulesData,this.ywdy.hddy).jdLen==0){
 									indexModulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy);
@@ -520,18 +523,23 @@ export default {
 						//工作人员
 						this.isStaff =  this.$bit.isStaffFn(this.modulesData,this.ywdy.hddy);
 						if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
-							if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).jdLen==0){
-								this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,{});
+							if(this.ywdy.hddy.hdczqllb=='限制权'&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+								
+							}else{
+								if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).jdLen==0){
+									this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,{});
+								}
+								if(this.ywdy.hddy.hdczqllb=='所有权'&&this.modulesData.jd_ql.syq.length==0){
+									this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
+								}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.modulesData.jd_ql.dyq.length==0){
+									this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
+								}else if(this.ywdy.hddy.hdczqllb=='用益权'&&this.modulesData.jd_ql.yyq.length==0){
+									this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
+								}else if(this.ywdy.hddy.hdczqllb=='限制权'&&this.modulesData.jd_ql.xzq.length==0){
+									this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy);
+								}
 							}
-							if(this.ywdy.hddy.hdczqllb=='所有权'&&this.modulesData.jd_ql.syq.length==0){
-								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
-							}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.modulesData.jd_ql.dyq.length==0){
-								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
-							}else if(this.ywdy.hddy.hdczqllb=='用益权'&&this.modulesData.jd_ql.yyq.length==0){
-								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
-							}else if(this.ywdy.hddy.hdczqllb=='限制权'&&this.modulesData.jd_ql.xzq.length==0){
-								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy);
-							}
+							
 							this.modulesData = this.$bit.initKDXXFn(this.modulesData);
 						}	
 						if(callback){

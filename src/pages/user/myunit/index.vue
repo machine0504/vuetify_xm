@@ -1,6 +1,6 @@
 <template>
   <!-- <v-touch  class="wrapper" style="touch-action: pan-y !important;" :swipeleft="swiperleft" :swiperight="swiperright"> -->
-  <v-container>
+  <v-container class="wrap">
     <v-card elevation="12" style="margin-bottom: 16px" v-if="nousershow">
       <v-card-title>
         <span class="headline">单位信息管理</span>
@@ -891,6 +891,11 @@ export default {
 };
 </script>
 <style scoped>
+.wrap{
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .dqjs {
   color: red;
 }

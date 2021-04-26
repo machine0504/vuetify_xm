@@ -727,49 +727,125 @@ export default {
 			})
 		},
 		//外设签名(先实名在签字)
-		async signature(gr){
-			if(this.data.ywbh){
+    async signature(gr) {
+      if (this.data.ywbh) {
+        await this.$bit.sfzable(this.data.ywbh).then(async (res) => {
+          let wjxh;
+          let wjmc;
+          let uploadState = false;
+          res.total.forEach((v) => {
+            if (v.wjmc.indexOf("身份证") != -1) {
+              wjxh = v.wjxh;
+              wjmc = v.wjmc;
+              if (v.uploadList.length > 0) {
+                v.uploadList.forEach((m) => {
+                  if (m.czztdm == gr.zjhm) {
+                    uploadState = true;
+                  }
+                });
+              }
+            }
+          });
+          if (!uploadState) {
+            await this.$idcardUpload(
+              this.data.ywbh,
+              res.total,
+              gr,
+              wjxh,
+              wjmc
+            ).then(async (res0) => {
+                if(res0){
+                  let params = {
+                  gr: {
+                    grqch: gr.grqch,
+                    zjhm: gr.zjhm,
+                    zjlb: gr.zjlb,
+                  },
+                  name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+                  uuid: this.$bit.uuid(),
+                  };
+                  await this.externalDevices.signature(params).then(async (res1) => {
+                  console.log("返回的数据:", res1);
+                  await this.$loading.show();
+                  let arr = [
+                    {
+                    zjmc: "电子签名",
+                    czzt: gr.grqch,
+                    czztdm: gr.zjhm,
+                    suffix: "png",
+                    imgdata: res1.value.img,
+                    },
+                  ];
+                  if (params.name == "signbitKycFn") {
+                    arr.unshift({
+                    zjmc: "现场照",
+                    czzt: gr.grqch,
+                    czztdm: gr.zjhm,
+                    imgdata: res1.value.cameraImage,
+                    });
+                  }
+                  console.log(arr);
+                  this.$bit.autoUpLoadFn(arr, this.data.ywbh).then(async (res) => {
+                    try {
+                    this.$parent.$parent.$children[
+                      this.$parent.$parent.$children.length - 1
+                    ].$children[0].refresh();
+                    await this.$loading.hide();
+                    } catch (e) {
+                    await this.$loading.hide();
+                    }
+                  });
+                  });
+                }
+              });
+          }else{
 				let params = {
-					gr:{
-					  grqch:gr.grqch,
-					  zjhm:gr.zjhm,
-					  zjlb:gr.zjlb
+				gr: {
+					grqch: gr.grqch,
+					zjhm: gr.zjhm,
+					zjlb: gr.zjlb,
+				},
+				name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+				uuid: this.$bit.uuid(),
+				};
+				await this.externalDevices.signature(params).then(async (res1) => {
+				console.log("返回的数据:", res1);
+				await this.$loading.show();
+				let arr = [
+					{
+					zjmc: "电子签名",
+					czzt: gr.grqch,
+					czztdm: gr.zjhm,
+					suffix: "png",
+					imgdata: res1.value.img,
 					},
-				  name:'signbitKycFn',//signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
-				  uuid:this.$bit.uuid()
+				];
+				if (params.name == "signbitKycFn") {
+					arr.unshift({
+					zjmc: "现场照",
+					czzt: gr.grqch,
+					czztdm: gr.zjhm,
+					imgdata: res1.value.cameraImage,
+					});
 				}
-				await this.externalDevices.signature(params).then(async res=>{
-					console.log('返回的数据:',res)
-					await this.$loading.show();
-					let arr = [{
-						zjmc:'电子签名',
-						czzt: gr.grqch,
-						czztdm: gr.zjhm,
-						suffix: 'png',
-						imgdata:res.value.img
-					}]
-					if(params.name=='signbitKycFn'){
-						arr.unshift({
-							zjmc:'现场照',
-							czzt: gr.grqch,
-						    czztdm: gr.zjhm,
-							imgdata:res.value.cameraImage
-						})
+				console.log(arr);
+				this.$bit.autoUpLoadFn(arr, this.data.ywbh).then(async (res) => {
+					try {
+					this.$parent.$parent.$children[
+						this.$parent.$parent.$children.length - 1
+					].$children[0].refresh();
+					await this.$loading.hide();
+					} catch (e) {
+					await this.$loading.hide();
 					}
-					console.log(arr)
-					this.$bit.autoUpLoadFn(arr,this.data.ywbh).then(async res=>{
-						try{
-							this.$parent.$parent.$children[this.$parent.$parent.$children.length-1].$children[0].refresh();
-							await this.$loading.hide();
-						}catch(e){
-							await this.$loading.hide();
-						}	
-					})
-				})
-			}else{
-				this.$confirm('未获取到业务编号!',[{text:'知道了'}])
-			}	
-		},
+				});
+				});
+		  }
+        });
+      } else {
+        this.$confirm("未获取到业务编号!", [{ text: "知道了" }]);
+      }
+    },
 		//外设实名
 		async bitKycFn(gr){
 			let params = {
