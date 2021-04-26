@@ -2142,6 +2142,7 @@ const autoUpLoadFn = async ( arr, ywbh ) => {
 						bitload: false
 					} )
 				} ) ).then( res => {
+					console.log(res)
 					resolve( res );
 				} ).catch( err => {
 					Vue.prototype.$loading.hide( );
