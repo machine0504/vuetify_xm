@@ -54,6 +54,10 @@ Vue.prototype.$app=isapp
 import confirm from './components/confirm/index'
 Vue.use(confirm)
 
+//引入身份证上传组件
+import idcardUpload from './components/idcardupload/index'
+Vue.use(idcardUpload)
+
 //引入message组件
 import Message from './components/Message'
 Vue.use(Message)
