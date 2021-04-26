@@ -2142,21 +2142,11 @@ const autoUpLoadFn = async ( arr, ywbh ) => {
 						bitload: false
 					} )
 				} ) ).then( res => {
-					let ifTrue =true
-					res.forEach(item=>{
-                         if(item.type!=='success'){
-							ifTrue=false  
-						 }
-					})
-					if(ifTrue){
-                        resolve( res );
-					}else{
-						
-						throw new Error('有数据返回或提交失败')
-					}
-					
+					console.log(res)
+					resolve( res );
 				} ).catch( err => {
 					Vue.prototype.$loading.hide( );
+					Vue.prototype.$message.error(err)
 					reject( err );
 				} )
 			} else {
