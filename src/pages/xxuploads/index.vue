@@ -9,16 +9,18 @@
       v-for="(up, index) in zjlistData"
       :key="index"
     >
-      <div class="zj-title" style="display: flex; align-items: center">
-        <span>{{ up.wjmc }}:</span>
-      </div>
-      <up-load
-        :uploadAble="uploadAble"
-        :ywbh="ywbh"
-        :wjxh="up.wjxh"
-        :wjmc="up.wjmc"
-        :imgdata="up.uploadList"
-      ></up-load>
+      <template v-if="up.wjmc !== '电子签名'">
+        <div class="zj-title" style="display: flex; align-items: center">
+          <span>{{ up.wjmc }}:</span>
+        </div>
+        <up-load
+          :uploadAble="uploadAble"
+          :ywbh="ywbh"
+          :wjxh="up.wjxh"
+          :wjmc="up.wjmc"
+          :imgdata="up.uploadList"
+        ></up-load>
+      </template>
     </div>
   </div>
 </template>
@@ -37,7 +39,7 @@ export default {
   created() {
     if (this.$route.query.ywbh) {
       this.ywbh = this.$route.query.ywbh;
-      this.getZjlbFn()
+      this.getZjlbFn();
     } else {
       this.$confirm("参数缺失.014MDX", [
         {
