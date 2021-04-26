@@ -279,6 +279,32 @@
 							></jd-ql>
 						</template>
 					</template>
+					<template v-if="sort.module == 'jd_ql' && sort.qllb == '用益权'">
+						<template>
+							<jd-ql
+									:ywbh="ywbh"
+									title="用益权"
+									:editAble="roleTypeData.roleJd == '出租方' && roleTypeData.jd_brsfty != '同意'"
+									:data="modulesData.jd_ql"
+									:grData="modulesData.jd_gr"
+									:config="{ qllb: sort.qllb, ...ywdy.hddy }"
+									:qlDefaultData="qlDefaultData.jd"
+							></jd-ql>
+						</template>
+					</template>
+					<template v-if="sort.module == 'jd_ql' && sort.qllb == '限制权'">
+						<template>
+							<jd-ql
+									:ywbh="ywbh"
+									title="限制权"
+									:editAble="roleTypeData.roleJd == '限制方' && roleTypeData.jd_brsfty != '同意'"
+									:data="modulesData.jd_ql"
+									:grData="modulesData.jd_gr"
+									:config="{ qllb: sort.qllb, ...ywdy.hddy }"
+									:qlDefaultData="qlDefaultData.jd"
+							></jd-ql>
+						</template>
+					</template>
 
 					<!-- 已登权 -->
 					<template v-if="sort.module == 'yd_ql'">
@@ -787,6 +813,8 @@ export default {
 				.then(async res => {
 					this.modulesData = await this.$bit.modulesDataFn(res);
 					//初始赋值
+
+					console.log("this.modulesData",this.modulesData);
 
 					this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0] ? this.modulesData.jd_ql.syq[0] : {};
 					this.qlDefaultData.jd.dyq = this.modulesData.jd_ql.dyq[0] ? this.modulesData.jd_ql.dyq[0] : {};

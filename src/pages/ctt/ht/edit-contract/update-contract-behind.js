@@ -31,7 +31,11 @@ let saveContractOnInit = async (wdbm, ywInfo, ywbh) => {
     let newEditDom =  document.getElementById(wdbm.substr(0,17))
 
     if(!newEditDom||!newEditDom.innerHTML||newEditDom.innerHTML===''){
-        return
+        if(!editDom||!editDom.innerHTML||editDom.innerHTML===''){
+            return
+        }else{
+            newEditDom=editDom
+        }
     }
 
     let Base64 = require('js-base64').Base64
@@ -378,10 +382,10 @@ let timer = (ywbh) => {
 export const updateContractContent = timer
 
 //同步更新合同+输出
-let timer_tb = async (ywbh) => {
+let timer_tb = async (ywbh,justsqb='' ) => {
 
     let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYwTb', {
-        ywbh
+        ywbh,justsqb
     })
     wdbmList = wdbmList || {}
     wdbmList = wdbmList.wdbm

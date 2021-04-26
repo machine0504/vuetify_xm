@@ -39,7 +39,7 @@
 	} from '../../../../apis/ctt-ht'
 	import htwh from '@/pages/ctt/ht/edit-contract';
 
-	import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+	import { updateExportYb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 
 	export default {
 		name: "editContractCol",
@@ -80,13 +80,13 @@
 			validate() {
 				return this.$refs['childRules'].validate()
 			},
-			saveHtNolog() {
+			async saveHtNolog() {
 				let data = {}
 				data.ywbh = this.ywbh
 				data.wdlb = this.wdlb
 				data.htnr = { ...this.htnr }
 				//发送请求
-				saveContractColData(data).then((res) => {
+				await saveContractColData(data).then((res) => {
 					//保存成功后操作
 				})
 			},
@@ -146,9 +146,9 @@
 				if (this.wdlb) {
 					if (this.collb) {
 						if (this.collb == "lygclf") {
-							this.htnr = htnr_lygclf
+							this.htnr=JSON.parse(JSON.stringify(htnr_lygclf));
 						} else if (this.collb == "ycclf"){
-							this.htnr = htnr_ycclf
+							this.htnr = JSON.parse(JSON.stringify(htnr_ycclf));
 						} else {
 							this.$message.error('collb参数错误'+" 006ZX")
 						}
@@ -184,7 +184,7 @@
 									data.htnr = { ...this.htnr }
 									//发送请求
 									saveContractColData(data).then((res) => {
-										updateContractContent(this.ywbh);
+										updateExportYb(this.ywbh,'justht')
 									})
 								}
 							}

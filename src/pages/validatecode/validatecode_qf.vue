@@ -894,10 +894,15 @@ export default {
 							returnData = this.$bit.addJDQLFn(returnData,this.ywdy.hddy,this.grInfo);
 						}
 					}	
-					returnData = this.$bit.addDLRFn(returnData,this.ywdy.hddy,'jd');
+					if(this.$bit.isJDFn(returnData,this.ywdy.hddy)=='是'&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
+						console.log('添加将登代理人')
+						returnData = this.$bit.addDLRFn(returnData,this.ywdy.hddy,'jd');
+					}
 				}else if(fillGR == 'yd'){
-					console.log('添加已登代理人')
-					returnData = this.$bit.addDLRFn(returnData,this.ywdy.hddy,'yd');
+					if(this.$bit.isYDFn(returnData,this.ywdy.hddy)=='是'&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
+						console.log('添加已登代理人')
+						returnData = this.$bit.addDLRFn(returnData,this.ywdy.hddy,'yd');
+					}	
 				}
 			}
 			return returnData;

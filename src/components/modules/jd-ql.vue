@@ -473,7 +473,7 @@ export default {
 			});
 		} else if (this.config.qllb == '限制权') {
 			this.xzqrOpts = this.grData.filter(item => {
-				if (item.qllb == '限制权' && item.grlb == '被限制方') {
+				if (item.qllb == '限制权' && item.grlb == '限制方') {
 					return item;
 				}
 			});
@@ -565,7 +565,7 @@ export default {
 					}
 				} else if (this.config.qllb == '限制权') {
 					this.xzqrOpts = this.grData.filter(item => {
-						if (item.qllb == '限制权' && item.grlb == '被限制方' && item.zjhm) {
+						if (item.qllb == '限制权' && item.grlb == '限制方' && item.zjhm) {
 							return item;
 						}
 					});
