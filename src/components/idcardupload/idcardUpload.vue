@@ -275,7 +275,7 @@ export default {
     /*eslint-disable*/
     //关闭窗口
     closeYW(){
-      this.isShow=false
+       this.isShow=false
     },
     //使用高拍仪
     async highCarmer() {
