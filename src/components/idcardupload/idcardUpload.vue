@@ -127,7 +127,6 @@
         <br />
       </div>
     </template>
-    <externalDevices ref="externalDevices" v-show="false"></externalDevices>
   </div>
 </template>
 <script>
@@ -136,7 +135,6 @@ import axios from "axios";
 import preview from "@/components/preview/vue-photo-preview.js";
 import Vue from "vue";
 import "@/components/preview/skin.css";
-import externalDevices from "@/components/externalDevices/externalDevices.vue";
 var options = {
   fullscreenEl: false, //关闭全屏按钮
 };
@@ -171,7 +169,7 @@ export default {
       carmerShow: false,
     };
   },
-  components: { externalDevices },
+  components: { },
   created() {
     this.cordovash = this.$app();
     if (/iphone/i.test(navigator.userAgent)) {
