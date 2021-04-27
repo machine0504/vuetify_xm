@@ -2,7 +2,7 @@
   <div class="mask" v-if="isShow">
     <div class="idcard-wrap">
       <div class="message" style="position:relative">
-        <span class="title" @click="cs">本人身份证:</span>
+        <span class="title">本人身份证:</span>
         <button
           type="text"
           class="btn"
@@ -269,9 +269,6 @@ export default {
     },
   },
   methods: {
-		cs(){
-			console.log(Vue.prototype)
-		},
     /*eslint-disable*/
     //关闭窗口
     closeYW(){
@@ -360,9 +357,10 @@ export default {
               this.externalDevices = this.$refs.externalDevices;
               let data = {
                 uuid: this.$bit.uuid(),
+                sysIp:localStorage.getItem('deviceNo')
               };
               this.externalDevices
-                .gpyRequest(data)
+                .gpyRequest1(data)
                 .then((res) => {
                   if (res.length > 1) {
                     this.$confirm("请只拍摄一张", [
