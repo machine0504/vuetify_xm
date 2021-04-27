@@ -2,7 +2,7 @@
   <div class="mask" v-if="isShow">
     <div class="idcard-wrap">
       <div class="message" style="position:relative">
-        <span class="title">本人身份证:</span>
+        <span class="title" @click="cs">本人身份证:</span>
         <button
           type="text"
           class="btn"
@@ -167,7 +167,6 @@ export default {
       dialog: false,
       cordovash: true,
       valueUrl: "",
-      externalDevices: null,
       submitBtn: false,
       carmerShow: false,
     };
@@ -272,6 +271,9 @@ export default {
     },
   },
   methods: {
+		cs(){
+			console.log(this.$root.$children[0].gpyRequest())
+		},
     /*eslint-disable*/
     //关闭窗口
     closeYW(){
