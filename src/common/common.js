@@ -2146,7 +2146,7 @@ const autoUpLoadFn = async ( arr, ywbh ) => {
 					resolve( res );
 				} ).catch( err => {
 					Vue.prototype.$loading.hide( );
-					Vue.prototype.$message.error(err)
+					Vue.prototype.$message.error(err);
 					reject( err );
 				} )
 			} else {
