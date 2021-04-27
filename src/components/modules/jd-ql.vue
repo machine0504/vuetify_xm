@@ -315,14 +315,14 @@
 												<bit-input disabled required auto-grow date label="权利结束日期" v-model="ql.qljsrq"></bit-input>
 											</template>
 										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<!--<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<template v-if="config.hdwzh == '首活动' && editAble">
 												<bit-input required auto-grow label="物权情况" v-model="ql.wqqk" :rules="formRules.NOEmpty"></bit-input>
 											</template>
 											<template v-else>
 												<bit-input disabled required auto-grow label="物权情况" v-model="ql.wqqk"></bit-input>
 											</template>
-										</v-col>
+										</v-col>-->
 									</v-row>
 								</v-card-text>
 							</v-card>
