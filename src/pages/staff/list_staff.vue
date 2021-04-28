@@ -52,7 +52,7 @@
 		<!-- 多选 -->
 		<template>
 			<div ref="selectDiv" class="select-div">
-				<v-switch v-if="versionType.indexOf('盐城')!=-1" class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)" @change="headerFn"></v-switch>
+				<v-switch v-if="versionType.indexOf('盐城')!=-1" :disabled="listData.length<2" class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)" @change="headerFn"></v-switch>
 			</div>
 		</template>
 		<!-- 查询结果 -->
@@ -425,7 +425,7 @@ export default {
 		},
 		//存量房获取数据
 		async getListDataCLFFn(searchObj,connect) {
-			await this.$http.post('/v2/business/bdc/house/list', { ...searchObj, ywxh: this.ywxh, houseType: '存量房' ,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}, { bitload: false }).then(async res => {
+			await this.$http.post('/v2/business/bdc/house/list', { ...searchObj, ywxh: this.ywxh, ...this.pageData,houseType: '存量房' ,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}, { bitload: false }).then(async res => {
 				if(connect==true){
 					this.listData = [...this.listData,...res.filter(val => {val.uuid = this.$bit.uuid();return val;})];
 				}else{
@@ -678,7 +678,7 @@ export default {
 			item.sfcjdyyw = sfcj;
 			return sfcj;
 		},
-		//根据身份证查单位列表
+		//根据证件号码查单位列表
 		async getDwListByZjhmFn(gr) {
 			await this.$http.post('/businesszy/getDwListByZjhm', { zjhm: gr.zjhm }).then(async response => {
 				let res = [];
@@ -689,12 +689,8 @@ export default {
 						zjhm:val.zjhm
 					})
 				})
-				let arr = [...res,{dwlb:'1',grqch:gr.grqch,zjhm:gr.zjhm},{dwlb:'2',grqch:gr.grqch,zjhm:gr.zjhm}];
-				let hash = {};
-				this.dwlistData = arr.reduce((preVal,curVal)=>{
-					 hash[curVal.id] ? '' : hash[curVal.id] = true && preVal.push(curVal);
-					 return preVal;
-				},[])
+				let arr = [...res,{dwlb:'1',grqch:gr.grqch,zjhm:gr.zjhm}];
+				this.dwlistData = this.$bit.objArrayUniqueFn(arr,['grqch','zjhm']);
 				console.log(arr,this.dwlistData)
 				if(this.dwlistData.length==1){
 					this.searchFn(this.dwlistData[0]);

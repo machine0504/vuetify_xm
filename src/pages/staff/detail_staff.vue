@@ -260,7 +260,7 @@ import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 
-import { updateExportYb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import { updateExportYb,updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
@@ -270,6 +270,7 @@ export default {
 			tabArr:[],
 			tab:'',
 			updateExportYb,
+			updateContractContentTb,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad: true,
@@ -581,7 +582,9 @@ export default {
 										//处理将登人与将登权
 										this.modulesData = this.dealJDRQFn();
 										await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-											//更新合同
+                                            //更新输出
+                                            await this.reloadHtFn()
+										    //更新合同
 											this.tabArr.forEach(val=>{
 												if(val.indexOf('tab_htwh')!=-1){
 													if(this.$refs[val][0].init){
@@ -589,8 +592,6 @@ export default {
 													}
 												}
 											});
-											//更新输出
-											await this.reloadHtFn()
 											await this.getRightHolderConfirmData(async ()=>{
 												await this.$loading.hide();
 												await this.$message.success('保存成功!');
@@ -605,6 +606,7 @@ export default {
 										if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 											await this.$loading.show();
 											await this.saveDataFn();
+											await updateContractContentTb(this.ywbh,'justsqb');//更新輸出
 											await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 												await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
 													console.log('下手信息:',res);
@@ -633,7 +635,9 @@ export default {
 										//处理将登人与将登权
 										this.modulesData = this.dealJDRQFn();
 										await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-											//更新合同
+                                            //更新输出
+                                            await this.reloadHtFn()
+										    //更新合同
 											this.tabArr.forEach(val=>{
 												if(val.indexOf('tab_htwh')!=-1){
 													if(this.$refs[val][0].init){
@@ -641,8 +645,6 @@ export default {
 													}
 												}
 											});
-											//更新输出
-										    await this.reloadHtFn()
 											await this.getRightHolderConfirmData(async ()=>{
 												await this.$loading.hide();
 												await this.$message.success('保存成功!');
@@ -658,6 +660,7 @@ export default {
 										if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 											await this.$loading.show();
 											await this.saveDataFn();
+											await updateContractContentTb(this.ywbh,'justsqb');//更新輸出
 											await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 												await this.$loading.hide();
 												await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
@@ -758,7 +761,8 @@ export default {
 					}
 					if(this.$refs[key].saveHtNolog){
 						await this.$refs[key].saveHtNolog();
-					}	
+						await this.$loading.show();
+					}
 				}
 				if(this.$refs[key]&&this.$refs[key][0]){
 					if(this.$refs[key][0].dealJtcyFn){
@@ -766,7 +770,8 @@ export default {
 					}
 					if(this.$refs[key][0].saveHtNolog){
 						await this.$refs[key][0].saveHtNolog();
-					}	
+						await this.$loading.show();
+					}
 				}
 			})
 		},

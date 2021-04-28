@@ -151,6 +151,18 @@
 														></bit-input>
 													</v-col>
 												</template> -->
+                                                <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
+                                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                        <bit-input
+                                                                disabled
+                                                                required
+                                                                auto-grow
+                                                                label="注销原因"
+                                                                v-model="modulesData.jd_ql.syq[0].sm"
+                                                                :rules="formRules.NOEmpty"
+                                                        ></bit-input>
+                                                    </v-col>
+                                                </template>
 											</template>
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('用益权') != -1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -166,23 +178,25 @@
 													></bit-input>
 												</v-col>
 											</template>
+                                            <!-- 抵押权 -->
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('抵押权') != -1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled auto-grow date label="申请日期" v-model="modulesData.hd.cjsj"></bit-input>
 												</v-col>
 											</template>
-											<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input
-															disabled
-															required
-															auto-grow
-															label="注销原因"
-															v-model="modulesData.jd_ql.syq[0].sm"
-															:rules="formRules.NOEmpty"
-													></bit-input>
-												</v-col>
-											</template>
+                                            <!-- 限制权 -->
+                                            <template v-else-if="ywdy.hddy.hdczqllb.indexOf('限制权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-input
+                                                            disabled
+                                                            required
+                                                            auto-grow
+                                                            :label="ywdy.hddy.sjywmc.indexOf('注销')!=-1?'注销原因':'限制原因'"
+                                                            v-model="modulesData.jd_ql.xzq[0].sm"
+                                                            :rules="formRules.NOEmpty"
+                                                    ></bit-input>
+                                                </v-col>
+                                            </template>
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -276,6 +290,32 @@
 								:grData="modulesData.jd_gr"
 								:config="{ qllb: sort.qllb, ...ywdy.hddy }"
 								:qlDefaultData="qlDefaultData.jd"
+							></jd-ql>
+						</template>
+					</template>
+					<template v-if="sort.module == 'jd_ql' && sort.qllb == '用益权'">
+						<template>
+							<jd-ql
+									:ywbh="ywbh"
+									title="用益权"
+									:editAble="roleTypeData.roleJd == '出租方' && roleTypeData.jd_brsfty != '同意'"
+									:data="modulesData.jd_ql"
+									:grData="modulesData.jd_gr"
+									:config="{ qllb: sort.qllb, ...ywdy.hddy }"
+									:qlDefaultData="qlDefaultData.jd"
+							></jd-ql>
+						</template>
+					</template>
+					<template v-if="sort.module == 'jd_ql' && sort.qllb == '限制权'">
+						<template>
+							<jd-ql
+									:ywbh="ywbh"
+									title="限制权"
+									:editAble="roleTypeData.roleJd == '限制方' && roleTypeData.jd_brsfty != '同意'"
+									:data="modulesData.jd_ql"
+									:grData="modulesData.jd_gr"
+									:config="{ qllb: sort.qllb, ...ywdy.hddy }"
+									:qlDefaultData="qlDefaultData.jd"
 							></jd-ql>
 						</template>
 					</template>
@@ -787,6 +827,8 @@ export default {
 				.then(async res => {
 					this.modulesData = await this.$bit.modulesDataFn(res);
 					//初始赋值
+
+					console.log("this.modulesData",this.modulesData);
 
 					this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0] ? this.modulesData.jd_ql.syq[0] : {};
 					this.qlDefaultData.jd.dyq = this.modulesData.jd_ql.dyq[0] ? this.modulesData.jd_ql.dyq[0] : {};

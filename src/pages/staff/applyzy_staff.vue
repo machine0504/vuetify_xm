@@ -260,7 +260,7 @@ import zjupload from '@/pages/staff/components/zjupload';
 import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 
-import { updateExportYb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import { updateExportYb,updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
@@ -270,6 +270,7 @@ export default {
 			tabArr:[],
 			tab:'',
 			updateExportYb,
+			updateContractContentTb,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			paramId:null,
@@ -388,6 +389,13 @@ export default {
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
+					if(this.ywdy.hddy.hdczqllb=='限制权'){
+						if(this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1){
+							this.ywdy.ywxl =  this.ywdy.ywxl.filter(val=> val.hdmc==='司法限制');
+						}else if(this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1||this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1){
+							this.ywdy.ywxl =  this.ywdy.ywxl.filter(val=> val.hdmc==='行政限制');
+						}
+					}
 					if (callback) {
 						callback();
 					}
@@ -426,7 +434,13 @@ export default {
 				if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
 					url = '/businesslpb/getHouseDetail';
 				}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
-					url = '/businesslpb/getHouseDetail';
+					if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+						if(this.ywdy.hddy.hdczqllb=='限制权'){
+							url = '/zxyw/business/qfxzzx/info';
+						}
+					}else{
+						url = '/businesslpb/getHouseDetail';
+					}
 				}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
 					url = '/spxf/business/house/info';
 				}
@@ -443,6 +457,7 @@ export default {
 						//获取联系信息
 						console.log(111231323,indexModulesData)
 						await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
+							console.log(2222222)
 							indexModulesData = resModulesData;
 							//初始化快递信息
 							indexModulesData = this.$bit.initKDXXFn(indexModulesData);
@@ -453,7 +468,7 @@ export default {
 							} else {
 								indexModulesData.glywbh = this.ywbh;
 							}
-							if(this.ywdy.hddy.hdczqllb=='限制权'){
+							if(this.ywdy.hddy.hdczqllb=='限制权'&&this.ywdy.hddy.sjywmc.indexOf('注销')==-1){
 								console.log('限制权：',this.$bit.returnQLRLenFn(indexModulesData,this.ywdy.hddy).jdLen)
 								if(this.$bit.returnQLRLenFn(indexModulesData,this.ywdy.hddy).jdLen==0){
 									indexModulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy);
@@ -508,18 +523,23 @@ export default {
 						//工作人员
 						this.isStaff =  this.$bit.isStaffFn(this.modulesData,this.ywdy.hddy);
 						if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
-							if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).jdLen==0){
-								this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,{});
+							if(this.ywdy.hddy.hdczqllb=='限制权'&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+								
+							}else{
+								if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).jdLen==0){
+									this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,{});
+								}
+								if(this.ywdy.hddy.hdczqllb=='所有权'&&this.modulesData.jd_ql.syq.length==0){
+									this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
+								}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.modulesData.jd_ql.dyq.length==0){
+									this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
+								}else if(this.ywdy.hddy.hdczqllb=='用益权'&&this.modulesData.jd_ql.yyq.length==0){
+									this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
+								}else if(this.ywdy.hddy.hdczqllb=='限制权'&&this.modulesData.jd_ql.xzq.length==0){
+									this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy);
+								}
 							}
-							if(this.ywdy.hddy.hdczqllb=='所有权'&&this.modulesData.jd_ql.syq.length==0){
-								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
-							}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.modulesData.jd_ql.dyq.length==0){
-								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
-							}else if(this.ywdy.hddy.hdczqllb=='用益权'&&this.modulesData.jd_ql.yyq.length==0){
-								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,{});
-							}else if(this.ywdy.hddy.hdczqllb=='限制权'&&this.modulesData.jd_ql.xzq.length==0){
-								this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy);
-							}
+							
 							this.modulesData = this.$bit.initKDXXFn(this.modulesData);
 						}	
 						if(callback){
@@ -675,6 +695,8 @@ export default {
 										//处理将登人与将登权
 										this.modulesData = this.dealJDRQFn();
 										await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+											//更新输出
+											await this.reloadHtFn()
 											//更新合同
 											this.tabArr.forEach(val=>{
 												if(val.indexOf('tab_htwh')!=-1){
@@ -683,8 +705,6 @@ export default {
 													}
 												}
 											});
-											//更新输出
-											await this.reloadHtFn()
 											await this.getRightHolderConfirmData(async ()=>{
 												await this.$loading.hide();
 												await this.$message.success('保存成功!');
@@ -699,6 +719,7 @@ export default {
 										if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 											await this.$loading.show();
 											await this.saveDataFn();
+											await updateContractContentTb(this.ywbh,'justsqb');//更新輸出
 											await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 												await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
 													console.log('下手信息:',res);
@@ -727,6 +748,8 @@ export default {
 										//处理将登人与将登权
 										this.modulesData = this.dealJDRQFn();
 										await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+											//更新输出
+											await this.reloadHtFn()
 											//更新合同
 											this.tabArr.forEach(val=>{
 												if(val.indexOf('tab_htwh')!=-1){
@@ -735,8 +758,6 @@ export default {
 													}
 												}
 											});
-											//更新输出
-											await this.reloadHtFn()
 											await this.getRightHolderConfirmData(async ()=>{
 												await this.$loading.hide();
 												await this.$message.success('保存成功!');
@@ -752,6 +773,7 @@ export default {
 										if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 											await this.$loading.show();
 											await this.saveDataFn();
+											await updateContractContentTb(this.ywbh,'justsqb');//更新輸出
 											await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 												await this.$loading.hide();
 												await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
@@ -851,6 +873,7 @@ export default {
 					}
 					if(this.$refs[key].saveHtNolog){
 						await this.$refs[key].saveHtNolog();
+						await this.$loading.show();
 					}	
 				}
 				if(this.$refs[key]&&this.$refs[key][0]){
@@ -859,6 +882,7 @@ export default {
 					}
 					if(this.$refs[key][0].saveHtNolog){
 						await this.$refs[key][0].saveHtNolog();
+						await this.$loading.show();
 					}	
 				}
 			})

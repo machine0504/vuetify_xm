@@ -74,41 +74,41 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
-											required
+											:required="canEdit()"
 											uppercase
 											auto-grow
 											label="成交价格"
 											v-model="data.yd_ql.syq[0].cjjg"
 											suffix="元"
-											:rules="formRules.moneyRules"
+											:rules="canEdit()?nsdjRules():[]"
 										></bit-input>
 									</v-col>
 									<template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
 										<template>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-select 
-													required 
+													:required="canEdit()" 
 													label="付款方式"
 													:disabled="!canEdit()" 
 													v-model="data.yd_ql.syq[0].fkfs" 
 													:items="fkfsData" 
 													itemValue="dickey" 
 													itemText="dickey" 
-													:rules="formRules.NOEmpty">
-													</bit-select>
+													:rules="canEdit()?formRules.NOEmpty:[]"
+													></bit-select>
 											</v-col>
 										</template>
 										<template v-if="data.yd_ql.syq[0].fkfs&&data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input
 													:disabled="!canEdit()"
-													required
+													:required="canEdit()" 
 													uppercase
 													auto-grow
 													label="首付款"
 													v-model="data.yd_ql.syq[0].sfkje"
 													suffix="元"
-													:rules="sfkRules()"
+													:rules="canEdit()?sfkRules():[]"
 												></bit-input>
 											</v-col>
 										</template>
@@ -127,7 +127,7 @@
 									</template>
 								</template>
 								<!-- 抵押权 -->
-								<template v-else-if="ywdy.hddy.hdczqllb.indexOf('抵押权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
+								<template v-if="ywdy.hddy.hdczqllb.indexOf('抵押权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											disabled
@@ -139,7 +139,7 @@
 									</v-col>
 								</template>
 								<!-- 用益权 -->
-								<template v-else-if="ywdy.hddy.hdczqllb.indexOf('用益权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
+								<template v-if="ywdy.hddy.hdczqllb.indexOf('用益权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
@@ -154,13 +154,23 @@
 									</v-col>
 								</template>
 								<!-- 限制权 -->
-								<template v-else-if="ywdy.hddy.hdczqllb.indexOf('限制权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<template v-if="ywdy.hddy.hdczqllb.indexOf('限制权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
+									<v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')==-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
 											required
 											auto-grow
 											label="限制原因"
+											v-model="data.jd_ql.xzq[0].sm"
+											:rules="formRules.NOEmpty"
+										></bit-input>
+									</v-col>
+									<v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											:disabled="!canEdit()"
+											required
+											auto-grow
+											label="限制注销原因"
 											v-model="data.jd_ql.xzq[0].sm"
 											:rules="formRules.NOEmpty"
 										></bit-input>
@@ -227,6 +237,7 @@ export default {
 			formRules,
 			fkfsData:[],
 			nameExit,
+			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
 			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
@@ -250,18 +261,17 @@ export default {
 		},
 		canEdit(){
 			if(this.ywdy.hddy.hdczqllb==='限制权'){
-				console.log(this.$bit.isFQRFn(this.data,this.ywdy.hddy))
 				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 					return true;
 				}else{
 					return false;
 				}
 			}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
-				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
-					return true;
+				if(this.confirm.dlr=='是'){
+					return false;
 				}else{
 					return false;
-				}
+				}	
 			}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 				return false;
 			}if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'){
@@ -298,6 +308,34 @@ export default {
 				return [];
 			}else{
 				return [...this.formRules.moneyRules,...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg,0.2,'成交价格')];
+			}
+		},
+		//拟售单价校验
+		nsdjRules(){
+			if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'||(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1)){
+				return [];
+			}else{
+				if(this.data.yd_f.zhlist[0].hlist[0].nsdj){
+					//console.log("==校验单价有",this.data.yd_f.zhlist[0].hlist[0].nsdj);
+					return [...this.formRules.moneyRules,...this.formRules.nsdjJYbn(this.data.yd_ql.syq[0].cjjg,
+					this.data.yd_f.zhlist[0].hlist[0].nsdj,
+					this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+				}else{
+					//console.log("==校验单价无",this.data.yd_f.zhlist[0].hlist[0].nsdj);
+					return [...this.formRules.moneyRules];
+				}
+			}
+		},
+		//限制权 法院只能发起司法限制 住建资规发起行政限制
+		ywxlOptsFn(){
+			if(this.ywdy.hddy.hdczqllb=='限制权'){
+				if(this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1){
+					return this.ywdy.ywxl.filter(val=> val.hdmc==='司法限制');
+				}else if(this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1||this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1){
+					return this.ywdy.ywxl.filter(val=> val.hdmc==='行政限制');
+				}
+			}else{
+				return this.ywdy.ywxl;
 			}
 		}
 	}

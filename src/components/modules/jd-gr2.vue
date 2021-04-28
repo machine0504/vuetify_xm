@@ -21,7 +21,7 @@
 				</template>
 				<template v-if="data.jd_gr.length > 0">
 					<!-- 抵押权 -->
-					<template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='抵押权'&&ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1&&canEdit()">
+					<template v-if="gjjDwxx.grqch&&isStaff!='是'&&ywdy.hddy.hdczqllb==='抵押权'&&ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1&&canEdit()">
 						<!-- 贷款方式 -->
 						<div class="dkfs-div px-1 pt-3 pb-1" style="display: flex;justify-content: flex-end;align-items: center;">
 							<span style="margin-right: 4px;">贷款方式:</span>
@@ -55,14 +55,14 @@
 												<bit-select
 													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
-													required 
+													:required="canEdit(gr)"
 													auto-grow 
 													label="角色" 
 													v-model="gr.grlb" 
 													:items="zjrModel?grlbOpts:allOpts" 
 													itemValue="dicKey" 
 													itemText="dicValue"
-													:rules="formRules.NOEmpty"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
 												></bit-select>
 												<bit-select 
 													v-else
@@ -73,18 +73,17 @@
 													:items="grlbOpts" 
 													itemValue="dicKey" 
 													itemText="dicValue"
-													:rules="formRules.NOEmpty"
 												></bit-select>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input 
 													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
-													required
+													:required="canEdit(gr)"
 													auto-grow 
 													:label="$bit.isGRFn(gr.zjlb)?'姓名':'全称'"  
 													v-model="gr.grqch"
-													:rules="formRules.NOEmpty"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
 												></bit-input>
 												<bit-input
 													v-else
@@ -99,14 +98,14 @@
 													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
 													noDefault
-													required 
+													:required="canEdit(gr)" 
 													auto-grow 
 													label="证件名称" 
 													v-model="gr.zjlb" 
 													:items="tempSelectList.zjzl_ty" 
 													itemValue="dickey" 
 													itemText="dicvalue" 
-													:rules="formRules.NOEmpty"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
 												></bit-select>
 												<bit-input
 													v-else
@@ -120,11 +119,11 @@
 												<bit-input
 													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
-													required
+													:required="canEdit(gr)"
 													auto-grow 
 													label="证件号码" 
 													v-model="gr.zjhm"
-													:rules="(gr.zjlb=='居民身份证')?[...formRules.NOEmpty,...formRules.IDRules]:formRules.NOEmpty"
+													:rules="(gr.zjlb=='居民身份证'&&canEdit(gr))?[...formRules.NOEmpty,...formRules.IDRules]:(canEdit(gr)?formRules.NOEmpty:[])"
 												></bit-input>
 												<bit-input 
 													v-else
@@ -138,11 +137,11 @@
 												<bit-input
 													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
-													required
+													:required="canEdit(gr)"
 													auto-grow 
 													label="户籍" 
 													v-model="gr.hj"
-													:rules="formRules.NOEmpty"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
 												></bit-input>
 												<bit-input 
 													v-else
@@ -150,18 +149,17 @@
 													auto-grow 
 													label="户籍" 
 													v-model="gr.hj"
-													:rules="formRules.NOEmpty"
 												></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input
 													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
-													required
+													:required="canEdit(gr)"
 													auto-grow 
 													label="电话号码" 
 													v-model="gr.lxdh"
-													:rules="formRules.NOEmpty"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
 												></bit-input>
 												<bit-input 
 													v-else
@@ -175,11 +173,11 @@
 												<bit-input
 													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
-													required 
+													:required="canEdit(gr)" 
 													auto-grow 
 													label="微信号" 
 													v-model="gr.wxno"
-													:rules="formRules.NOEmpty"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
 												></bit-input>
 												<bit-input 
 													v-else
@@ -193,11 +191,11 @@
 												<bit-input
 													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
-													required 
+													:required="canEdit(gr)" 
 													auto-grow 
 													label="联系地址" 
 													v-model="gr.dz"
-													:rules="formRules.NOEmpty"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
 												></bit-input>
 												<bit-input 
 													v-else
@@ -210,7 +208,7 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showJYZXZ()">
 												<bit-select
 													:disabled="!canEdit(gr)&&+gr.sfyx!=1"
-													required
+													:required="canEdit(gr)"
 													auto-grow 
 													label="交易者性质" 
 													v-model="gr.jyzxz" 
@@ -218,12 +216,12 @@
 													itemValue="dickey" 
 													itemText="dickey"
 													noDefault
-													:rules="formRules.NOEmpty"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
 												></bit-select>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb!='抵押权'">
 												<bit-select
-													:disabled="!canEdit(gr)&&+gr.sfyx!=1"
+													:disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit())"
 													auto-grow 
 													label="是否持证" 
 													v-model="gr.sfcz" 
@@ -243,16 +241,16 @@
 													:items="[{dicKey:'0',dicValue:'零套'},{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套及以上'}]" 
 													itemValue="dicKey" 
 													itemText="dicValue"
-													:rules="formRules.NOEmpty"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
 													hint="不含本次交易房屋"
 												></bit-radio>
 											</v-col>
 											<!-- 家庭成员 -->
 											<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||zjrModel)">
-												<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembersStaff>
+												<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)||jtcyCanEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembersStaff>
 											</template>
 											<template v-else-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isBRFn(gr)&& $bit.isGRFn(gr.zjlb)">
-												<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembers>
+												<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)||jtcyCanEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembers>
 											</template>
 										</template>
 										<!-- 经办人 -->
@@ -533,6 +531,7 @@ export default {
 			}else{
 				this.dkfs = '';
 			}
+			console.log(this.dkfs)
 		},
 		//贷款方式改变 dkfsChangeFn
 		async dkfsChangeFn(){
@@ -728,49 +727,125 @@ export default {
 			})
 		},
 		//外设签名(先实名在签字)
-		async signature(gr){
-			if(this.data.ywbh){
+    async signature(gr) {
+      if (this.data.ywbh) {
+        await this.$bit.sfzable(this.data.ywbh).then(async (res) => {
+          let wjxh;
+          let wjmc;
+          let uploadState = false;
+          res.total.forEach((v) => {
+            if (v.wjmc.indexOf("身份证") != -1) {
+              wjxh = v.wjxh;
+              wjmc = v.wjmc;
+              if (v.uploadList.length > 0) {
+                v.uploadList.forEach((m) => {
+                  if (m.czztdm == gr.zjhm) {
+                    uploadState = true;
+                  }
+                });
+              }
+            }
+          });
+          if (!uploadState) {
+            await this.$idcardUpload(
+              this.data.ywbh,
+              res.total,
+              gr,
+              wjxh,
+              wjmc
+            ).then(async (res0) => {
+                if(res0){
+                  let params = {
+                  gr: {
+                    grqch: gr.grqch,
+                    zjhm: gr.zjhm,
+                    zjlb: gr.zjlb,
+                  },
+                  name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+                  uuid: this.$bit.uuid(),
+                  };
+                  await this.externalDevices.signature(params).then(async (res1) => {
+                  console.log("返回的数据:", res1);
+                  await this.$loading.show();
+                  let arr = [
+                    {
+                    zjmc: "电子签名",
+                    czzt: gr.grqch,
+                    czztdm: gr.zjhm,
+                    suffix: "png",
+                    imgdata: res1.value.img,
+                    },
+                  ];
+                  if (params.name == "signbitKycFn") {
+                    arr.unshift({
+                    zjmc: "现场照",
+                    czzt: gr.grqch,
+                    czztdm: gr.zjhm,
+                    imgdata: res1.value.cameraImage,
+                    });
+                  }
+                  console.log(arr);
+                  this.$bit.autoUpLoadFn(arr, this.data.ywbh).then(async (res) => {
+                    try {
+                    this.$parent.$parent.$children[
+                      this.$parent.$parent.$children.length - 1
+                    ].$children[0].refresh();
+                    await this.$loading.hide();
+                    } catch (e) {
+                    await this.$loading.hide();
+                    }
+                  });
+                  });
+                }
+              });
+          }else{
 				let params = {
-					gr:{
-					  grqch:gr.grqch,
-					  zjhm:gr.zjhm,
-					  zjlb:gr.zjlb
+				gr: {
+					grqch: gr.grqch,
+					zjhm: gr.zjhm,
+					zjlb: gr.zjlb,
+				},
+				name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+				uuid: this.$bit.uuid(),
+				};
+				await this.externalDevices.signature(params).then(async (res1) => {
+				console.log("返回的数据:", res1);
+				await this.$loading.show();
+				let arr = [
+					{
+					zjmc: "电子签名",
+					czzt: gr.grqch,
+					czztdm: gr.zjhm,
+					suffix: "png",
+					imgdata: res1.value.img,
 					},
-				  name:'signbitKycFn',//signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
-				  uuid:this.$bit.uuid()
+				];
+				if (params.name == "signbitKycFn") {
+					arr.unshift({
+					zjmc: "现场照",
+					czzt: gr.grqch,
+					czztdm: gr.zjhm,
+					imgdata: res1.value.cameraImage,
+					});
 				}
-				await this.externalDevices.signature(params).then(async res=>{
-					console.log('返回的数据:',res)
-					await this.$loading.show();
-					let arr = [{
-						zjmc:'电子签名',
-						czzt: gr.grqch,
-						czztdm: gr.zjhm,
-						suffix: 'png',
-						imgdata:res.value.img
-					}]
-					if(params.name=='signbitKycFn'){
-						arr.unshift({
-							zjmc:'现场照',
-							czzt: gr.grqch,
-						    czztdm: gr.zjhm,
-							imgdata:res.value.cameraImage
-						})
+				console.log(arr);
+				this.$bit.autoUpLoadFn(arr, this.data.ywbh).then(async (res) => {
+					try {
+					this.$parent.$parent.$children[
+						this.$parent.$parent.$children.length - 1
+					].$children[0].refresh();
+					await this.$loading.hide();
+					} catch (e) {
+					await this.$loading.hide();
 					}
-					console.log(arr)
-					this.$bit.autoUpLoadFn(arr,this.data.ywbh).then(async res=>{
-						try{
-							this.$parent.$parent.$children[this.$parent.$parent.$children.length-1].$children[0].refresh();
-							await this.$loading.hide();
-						}catch(e){
-							await this.$loading.hide();
-						}	
-					})
-				})
-			}else{
-				this.$confirm('未获取到业务编号!',[{text:'知道了'}])
-			}	
-		},
+				});
+				});
+		  }
+        });
+      } else {
+        this.$confirm("未获取到业务编号!", [{ text: "知道了" }]);
+      }
+    },
 		//外设实名
 		async bitKycFn(gr){
 			let params = {
@@ -793,11 +868,11 @@ export default {
 		//修改
 		canEdit(gr){
 			if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
-				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
-					return true;
+				if(this.confirm.dlr=='是'){
+					return false;
 				}else{
 					return false;
-				}
+				}	
 			}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 				return false;
 			}else if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'){
@@ -848,6 +923,23 @@ export default {
 		//家庭成员 是否可修改
 		//交房及办证  未提交前 发起人可修改
 		jtcyCanEdit(){
+			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
+				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
+					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+						return true;
+					}else{
+						return false;
+					}
+				}else{
+					return false;
+				}
+			}else{
+				return false;
+			}
+		},
+		//是否持证 是否可修改
+		//交房及办证  未提交前 发起人可修改
+		sfczCanEdit(){
 			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){

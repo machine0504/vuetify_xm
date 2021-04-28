@@ -854,7 +854,7 @@ export default {
                     })
                     .then((res2) => {
                       clearTimeout(timer);
-                      this.pollFn(this.gainQmMes, data, 3000, 30000)
+                      this.pollFn(this.gainQmMes, data, 3000, 180000)
                         .then((res3) => {
                           console.log(res3);
                           rzqmxx.qm = res3;
@@ -941,6 +941,29 @@ export default {
         this.http
           .post("http://218.206.157.218:8086/pad/gpyRequest", {
             sysIp: this.sysIp,
+            serviceId: data.uuid,
+          })
+          .then((res) => {
+            this.pollFn(this.gainGpyMes, data, 10000, 180000)
+              .then((res1) => {
+                resolve(res1);
+              })
+              .catch((err1) => {
+                reject(err1);
+              });
+          })
+          .catch((err) => {
+            reject(err);
+          });
+      });
+    },
+    //登记系统发起高拍仪-身份证上传接口
+    async gpyRequest1(data) {
+      console.log(5122, data);
+      return new Promise((resolve, reject) => {
+        this.http
+          .post("http://218.206.157.218:8086/pad/gpyRequest", {
+            sysIp: data.sysIp,
             serviceId: data.uuid,
           })
           .then((res) => {

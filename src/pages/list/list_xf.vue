@@ -7,6 +7,11 @@
 					<span>{{zjrData.userinfo.grqch}}({{zjrData.dwinfo.dwqch}})邀请您授权!</span>
 					<span>{{nameExit(ywdy.hddy.sjywmc)}}</span>
 				</template>
+				<template>
+					<!-- <div style="display: flex;justify-content: flex-end;">
+						<v-switch class="bit-list-switch" v-model="isAgentModel" label="代理人模式" @change="AgentModelFn"></v-switch>
+					</div> -->
+				</template>
 			</div>
 		</template>
 		<!-- 查询 -->
@@ -19,7 +24,7 @@
 					<template v-else-if="jfjfz">
 						<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
 						<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-						<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					<template v-else>
 						<bit-input class="search-input" v-model="searchData.dwqch" auto-grow label="开发企业全称" placeholder="请输入开发企业全称"></bit-input>
@@ -176,6 +181,7 @@ export default {
 			zjrData:{},
 			isMiddleman:false,
 			isAgent:false,
+			isAgentModel:false,
 			jfjfz:false
 		};
 	},
@@ -634,6 +640,7 @@ export default {
 		//交房即发证生成业务
 		async jfjfzCreateYWBBHFn(){
 			let zjrObj = null;
+			//判断登录人是否是将登权利人
 			if(this.isAgent){
 				zjrObj = {
 					dwlb:this.grInfo.dwinfo.dwlb,
@@ -648,7 +655,7 @@ export default {
 			}
 			for (var index = 0; index < this.selected.length; index++) {
 				let val = this.selected[index];	
-				let data = {ywxh: this.ywxh,...val,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
+				let data = {ywxh: this.ywxh,...val,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc},xfcxtj:this.searchData};
 				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;
@@ -668,7 +675,7 @@ export default {
 						await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
 							indexModulesData = resModulesData;
 							//添加当前人为代理人...
-							if(this.zjrData){
+							if(this.zjrData&&this.$bit.isJDFn(indexModulesData,this.ywdy.hddy)!='是'){
 								indexModulesData.zjr.push(zjrObj);
 							}
 							//添加代理人
