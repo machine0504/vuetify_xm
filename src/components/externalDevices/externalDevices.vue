@@ -518,6 +518,7 @@ export default {
               });
           }
           if (data.name == "signbitKycFn") {
+            console.log(this.sysIp)
             //先人脸识别再签名
             this.rzbdRequest(data)
               .then((res) => {
@@ -867,7 +868,7 @@ export default {
                     .catch((err2) => {
                       reject(err2);
                     });
-                }, 5000);
+                }, 2000);
               })
               .catch((err1) => {
                 reject(err1);
@@ -941,6 +942,29 @@ export default {
         this.http
           .post("http://218.206.157.218:8086/pad/gpyRequest", {
             sysIp: this.sysIp,
+            serviceId: data.uuid,
+          })
+          .then((res) => {
+            this.pollFn(this.gainGpyMes, data, 10000, 180000)
+              .then((res1) => {
+                resolve(res1);
+              })
+              .catch((err1) => {
+                reject(err1);
+              });
+          })
+          .catch((err) => {
+            reject(err);
+          });
+      });
+    },
+    //登记系统发起高拍仪-身份证上传接口
+    async gpyRequest1(data) {
+      console.log(5122, data);
+      return new Promise((resolve, reject) => {
+        this.http
+          .post("http://218.206.157.218:8086/pad/gpyRequest", {
+            sysIp: data.sysIp,
             serviceId: data.uuid,
           })
           .then((res) => {
