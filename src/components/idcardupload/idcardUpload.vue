@@ -167,7 +167,6 @@ export default {
       dialog: false,
       cordovash: true,
       valueUrl: "",
-      externalDevices: null,
       submitBtn: false,
       carmerShow: false,
     };
@@ -275,7 +274,7 @@ export default {
     /*eslint-disable*/
     //关闭窗口
     closeYW(){
-      this.isShow=false
+       this.isShow=false
     },
     //使用高拍仪
     async highCarmer() {
@@ -339,9 +338,10 @@ export default {
       } else {
         //高拍仪
         if (this.carmerShow) {
+          alert(5)
           this.GrabImage().then(async (res) => {
             this.carmerData = res.images[0].base64;
-            await this.dealImage(
+            await this.$bit.dealImage(
               "data:image/jpeg;base64," + this.carmerData,
               1400,
               (dataurl) => {
@@ -360,9 +360,10 @@ export default {
               this.externalDevices = this.$refs.externalDevices;
               let data = {
                 uuid: this.$bit.uuid(),
+                sysIp:localStorage.getItem('deviceNo')
               };
               this.externalDevices
-                .gpyRequest(data)
+                .gpyRequest1(data)
                 .then((res) => {
                   if (res.length > 1) {
                     this.$confirm("请只拍摄一张", [
