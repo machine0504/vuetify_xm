@@ -47,7 +47,7 @@
 							<v-icon style="color: #fff;">mdi-close</v-icon>
 						</v-btn>
 						</v-toolbar>
-						<v-expansion-panels accordion focusable>
+						<v-expansion-panels accordion focusable v-model="panel">
 							<v-expansion-panel
 								v-for="(item,i) in homedata" :key="i">
 								<v-expansion-panel-header>{{item.name}}
@@ -165,6 +165,7 @@ export default {
 	  drawer:false,
 	  dqjs:'',
 	  grqch:'',
+	  panel:0,
 	  homedata:[],
 		overlay_city:false,
 		routerShow: true,

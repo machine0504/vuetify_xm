@@ -769,7 +769,7 @@ let arrayObjProp = (arr, prop) => {
 }
 
 
-let translateBaseData = (data) => {
+let translateBaseData = (data,htlx) => {
     //活动
     let hdResult = data.hd || []
     hdResult = hdResult[0] || {}
@@ -1083,8 +1083,45 @@ let translateBaseData = (data) => {
         if(htcolResult.yhdkje!=""){
             htcolResult.yhdkjedx=digitUppercase(htcolResult.yhdkje)
         }
-        if(htcolResult.yhdkje!=""){
-            htcolResult.yhdkjedx=digitUppercase(htcolResult.yhdkje)
+        if(htcolResult.gjjdkje!=""){
+            htcolResult.gjjdkjedx=digitUppercase(htcolResult.gjjdkje)
+        }
+        if(!(htlx&&htlx.indexOf("HTMB-MMHT-CLFW-ZX-1607154457536")!=-1)){
+
+            if(ydqResult.cjjg!=""){
+                ydqResult.cjjg=ydqResult.cjjg/10000
+            }
+            if(jdqResult.cjjg!=""){
+                jdqResult.cjjg=jdqResult.cjjg/10000
+            }
+
+            if(htcolResult.dj!=""){
+                htcolResult.dj=htcolResult.dj/10000
+            }
+            if(htcolResult.rcqje!=""){
+                htcolResult.rcqje=htcolResult.rcqje/10000
+            }
+            if(htcolResult.fqkzfje1!=""){
+                htcolResult.fqkzfje1=htcolResult.fqkzfje1/10000
+            }
+            if(htcolResult.fqkzfje2!=""){
+                htcolResult.fqkzfje2=htcolResult.fqkzfje2/10000
+            }
+            if(htcolResult.fqkzfje3!=""){
+                htcolResult.fqkzfje3=htcolResult.fqkzfje3/10000
+            }
+            if(htcolResult.dksfje!=""){
+                htcolResult.dksfje=htcolResult.dksfje/10000
+            }
+            if(htcolResult.dkzje!=""){
+                htcolResult.dkzje=htcolResult.dkzje/10000
+            }
+            if(htcolResult.yhdkje!=""){
+                htcolResult.yhdkje=htcolResult.yhdkje/10000
+            }
+            if(htcolResult.gjjdkje!=""){
+                htcolResult.gjjdkje=htcolResult.gjjdkje/10000
+            }
         }
     }else  if(window.baseConfig.versionType.indexOf('盐城') !== -1){
         if(htcolResult.zxdysx!=="转移登记"){
@@ -1214,5 +1251,6 @@ let digitUppercase=(n)=> {
 
 export const ywInfoTranslate = (lx, data) => {
     //默认返回所有
-    return translateBaseData(data)
+    //console.info('ywInfoTranslate>>>lx',lx)
+    return translateBaseData(data,lx)
 }
