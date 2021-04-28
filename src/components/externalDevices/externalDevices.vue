@@ -518,6 +518,7 @@ export default {
               });
           }
           if (data.name == "signbitKycFn") {
+            console.log(this.sysIp)
             //先人脸识别再签名
             this.rzbdRequest(data)
               .then((res) => {
@@ -867,7 +868,7 @@ export default {
                     .catch((err2) => {
                       reject(err2);
                     });
-                }, 5000);
+                }, 2000);
               })
               .catch((err1) => {
                 reject(err1);
