@@ -753,11 +753,14 @@ export default {
 		//支付结果状态查询
         payReload(){
         let data = {ywbh:this.ywbh}
+	    
         this.$http.post('/pay/queryPayResultYwbh',data).then(res=>{
-            this.$confirm(res, [
+	    
+            this.$confirm(res.msg, [
                   {
                     text: "确定",
                     onPress: () => {
+						
                     },
                   },
                 
