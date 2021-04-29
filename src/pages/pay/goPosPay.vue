@@ -174,6 +174,18 @@
           签到测试
         </v-btn>
 
+        <v-btn
+            class="ma-2"
+            color="#64b5f6"
+            dark
+            ripple
+            large
+            min-width="250"
+            @click="getOrderNo"
+        >
+          生成订单号
+        </v-btn>
+
 
 
         <!--<v-btn
@@ -365,7 +377,7 @@ export default {
     },
     //查询需要支付的钱
     async getNeedPayMeng(ywbh){
-      this.$http.post("/sfzj/list", {
+      await  this.$http.post("/sfzj/list", {
             ywbh: ywbh,
           }).then((res) => {
         console.log('--------->',res);
@@ -432,6 +444,7 @@ export default {
 
         this.djje = dzfk;
         this.yjje = this.jkzje - this.djje;
+
 
       })
 

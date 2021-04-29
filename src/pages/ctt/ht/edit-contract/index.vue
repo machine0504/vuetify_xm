@@ -474,7 +474,7 @@ export default {
                 //         queryContractBaseData(this.htlx, this.ywbh).then(applyInfo => {
                 //             console.log('baseData', applyInfo)
                 //             this.wdlb = this.ywInfo.wdlb
-                //             applyInfo = ywInfoTranslate(this.ywInfo.wdlb, applyInfo)
+                //             applyInfo = ywInfoTranslate(this.htlx, applyInfo)
                 //             console.log(applyInfo)
                 //
                 //             //查找所有签名输入框，全部更新
@@ -1633,7 +1633,7 @@ export default {
                 let applyInfo = await queryContractBaseData(this.htlx, this.ywbh)
                 console.log('baseData', applyInfo)
                 this.wdlb = this.ywInfo.wdlb
-                applyInfo = ywInfoTranslate(this.ywInfo.wdlb, applyInfo)
+                applyInfo = ywInfoTranslate(this.htlx, applyInfo)
                 console.log(applyInfo)
                 this.ywInfo = {...this.ywInfo, ...applyInfo}
 
@@ -1673,7 +1673,7 @@ export default {
                 let applyInfo = await queryContractBaseData(this.htlx, this.ywbh)
                 console.log('baseData', applyInfo)
                 this.wdlb = resp.wdlb
-                applyInfo = ywInfoTranslate(resp.wdlb, applyInfo)
+                applyInfo = ywInfoTranslate(this.htlx, applyInfo)
                 console.log(applyInfo)
                 this.ywInfo = {...this.ywInfo, ...applyInfo}
 
