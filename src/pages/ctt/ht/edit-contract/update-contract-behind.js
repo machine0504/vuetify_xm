@@ -301,7 +301,7 @@ let contractInitOnMounted = async (wdbm, ywbh,mustqm,tbupload) => {
 
         let applyInfo = await queryContractBaseData_noLoadingAndErrorMsg(wdbm, ywbh,mustqm)
         console.log('baseData', applyInfo)
-        applyInfo = ywInfoTranslate(ywInfo.wdlb, applyInfo)
+        applyInfo = ywInfoTranslate(wdbm, applyInfo)
         console.log(applyInfo)
         ywInfo = {...ywInfo, ...applyInfo}
 
@@ -319,7 +319,7 @@ let contractInitOnMounted = async (wdbm, ywbh,mustqm,tbupload) => {
 
         let applyInfo = await queryContractBaseData_noLoadingAndErrorMsg(wdbm, ywbh,mustqm)
         console.log('baseData', applyInfo)
-        applyInfo = ywInfoTranslate(resp.wdlb, applyInfo)
+        applyInfo = ywInfoTranslate(wdbm, applyInfo)
         console.log(applyInfo)
         ywInfo = {...ywInfo, ...applyInfo}
 

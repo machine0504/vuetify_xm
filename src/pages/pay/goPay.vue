@@ -142,6 +142,14 @@
       </v-sheet>
     </v-bottom-sheet>
   </div>
+  <div class='reload'>
+      <v-btn
+          color="blue darken-1"
+          dark
+         @click='payReload'
+          >支付结果查询</v-btn
+        >
+  </div>
   </v-container>
 
 </template>
@@ -579,11 +587,29 @@ watch: {
             this.$message.success("支付成功!");
             this.$bit.router.back();
         });
+    },
+    //支付结果状态查询
+    payReload(){
+        let data = {ywbh:this.ywbh}
+        this.$http.post('/pay/queryPayResultYwbh',data).then(res=>{
+             this.$confirm(res.msg, [
+                  {
+                    text: "确定",
+                    onPress: () => {
+                    },
+                  },
+                ]);
+        })
+        
     }
   }
 };
 </script>
 <style lang="scss">
+.reload{
+    margin-top:15px;
+    text-align: right;
+}
 .aaa{
     color: #c0c0c0;
     font-weight: bolder;
