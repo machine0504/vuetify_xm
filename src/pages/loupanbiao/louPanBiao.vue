@@ -16,7 +16,7 @@
 			      <div class="pa-1" style="display:inline-block;padding:0;">用益权</div>
 			      <v-card style="display:inline-block;background-color: #7BB3F7;width:54px;height:26px;"></v-card>
 			  </v-row>
-			  <v-row align="center" justify="center" cols="4">
+			  <v-row align="center" justify="center" cols="4" >
 			      <div class="pa-1" style="display:inline-block;padding:0;">抵押权</div>
 			      <v-card style="display:inline-block;background-color: #FFE67B;width:54px;height:26px;"></v-card>
 			  </v-row>
@@ -92,10 +92,9 @@
           </v-card>
         </v-container>
 
-        <v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false" :height="carouselHeight">
-          <v-carousel-item v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">
+        <v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false" :height="carouselHeight" >
+          <v-carousel-item v-for="(items1,index1) in listData" :key="index1">
             <v-container  v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
-    
               <v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
                 <v-col cols="3" style="border: solid 1px #d1d4d6;">
                   <v-col @click="chooseFangBt('ceng',index1)" style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
@@ -426,9 +425,10 @@ export default {
 		
   },
   async mounted() { 
-
+     
   },
   methods: {
+    
     btApply(){
 			if(this.hddyData.hdczqllb=='所有权'||this.hddyData.hdczqllb=='抵押权'||this.hddyData.hdczqllb=='用益权'){
 				if(this.hddyData.sjywmc.indexOf('更内容')!=-1){
