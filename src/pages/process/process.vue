@@ -100,7 +100,11 @@
 									<template v-if="(lc.zt+''=='0')">
 										<!-- 进行中的业务 -->
 										<v-stepper-step complete complete-icon="" step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi&&!(ifLYG&&lc.hdmc=='申请')">(用时{{lc.yongShi}})</span></span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}
+												<span v-if="lc.yongShi&&!(ifLYG&&lc.hdmc=='申请')">(用时{{lc.yongShi}})</span>
+												<span v-if="lc.hdmc=='交款'" @click='payReload' class='payReload'>(支付结果状态查询)</span>
+											</span>
+											
 											<!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
 											<v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')==-1) && lc.hdmc=='交款'" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 											<!-- <v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn> -->
@@ -743,7 +747,25 @@ export default {
 		godbsqFn(){
 			this.$confirm('此功能正在开发中!',[{text:'知道了'}])
 			//window.bitPlugins.bitWebView(`http://218.92.10.26:8090/unicloudinlet.html`);
-		}
+		},
+
+		//支付结果状态查询
+		//支付结果状态查询
+        payReload(){
+        let data = {ywbh:this.ywbh}
+        this.$http.post('/pay/queryPayResultYwbh',data).then(res=>{
+            this.$confirm(res.msg, [
+                  {
+                    text: "确定",
+                    onPress: () => {
+						
+                    },
+                  },
+                
+                ]);
+        })
+		
+        }
 	}
 };
 </script>
@@ -804,5 +826,10 @@ export default {
 		margin-left: 10px;
 		height:30px;
 		line-height: 30px;
+	}
+	.payReload{
+		font-size: 14px;
+		text-decoration:underline;
+		color: #64B5F6;
 	}
 </style>
