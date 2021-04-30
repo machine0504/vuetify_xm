@@ -845,6 +845,7 @@ export default {
             this.pollFn(this.gainRzbdMes, data, 3000, 30000)
               .then((res1) => {
                 rzqmxx.rz = res1;
+                //moka设备 人脸识别完成以后有个倒计时3S
                 let timer = setTimeout(async () => {
                   await this.http
                     .post("http://218.206.157.218:8086/pad/qmRequest", {
@@ -868,7 +869,7 @@ export default {
                     .catch((err2) => {
                       reject(err2);
                     });
-                }, 2000);
+                }, 5000);
               })
               .catch((err1) => {
                 reject(err1);

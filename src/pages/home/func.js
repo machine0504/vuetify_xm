@@ -96,15 +96,18 @@ function menuRouter(res, dwlb, typeArray, shzt) {
         }
     });
     // 新增代码
-    if (dwlb.indexOf('有房家庭') !== -1 && window.baseConfig.versionType.indexOf('盐城') == -1) {
-        typeArray.push({
-            name: '拆迁安置房办证',
-            fn: () => {
-                Vue.prototype.$bit.router.push('/list_xf?ywxh=15951&ywxlxh=18297')
-            },
-            show: true,
-            src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png')
-        })
+    if(window.baseConfig.versionType.indexOf('连云港') == -1){
+        //连云港拆迁安置房图标放在交房即发证后面
+        if (dwlb.indexOf('有房家庭') !== -1 && window.baseConfig.versionType.indexOf('盐城') == -1) {
+            typeArray.push({
+                name: '拆迁安置房办证',
+                fn: () => {
+                    Vue.prototype.$bit.router.push('/list_xf?ywxh=15951&ywxlxh=18297')
+                },
+                show: true,
+                src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png')
+            })
+        }
     }
     return typeArray
 }
@@ -790,11 +793,11 @@ function setting(dwlb, typeArray) {
                 else if (v.name.indexOf('存量房转移') !== -1) {
                     v.name = '二手房买卖(买家全款)'
                 }
-                else if (v.name === '现房买卖') {
-                    v.name = '新购商品房办证(全款)'
-                }
                 else if (v.name.indexOf('现房买卖抵') !== -1) {
                     v.name = '新购商品房办证(贷款)'
+                }
+                else if (v.name === '现房买卖') {
+                    v.name = '新购商品房办证(全款)'
                 }
             })
         }
@@ -818,11 +821,11 @@ function setting(dwlb, typeArray) {
                 else if (v.name.indexOf('存量房转移') !== -1) {
                     v.name = '二手房买卖(买方全款)'
                 }
-                else if (v.name === '现房买卖') {
-                    v.name = '新购商品房办证(买方全款)'
-                }
                 else if (v.name.indexOf('现房买卖抵') !== -1) {
                     v.name = '新购商品房办证(买方贷款)'
+                }
+                else if (v.name === '现房买卖') {
+                    v.name = '新购商品房办证(买方全款)'
                 }
             })
         }
