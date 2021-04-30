@@ -1932,7 +1932,8 @@ const confirmDataFn = ( confirmData, modulesData, hddy ) => {
 		jjr: '',
 		dlr: '',
 		jddlr: '',
-		yddlr: ''
+		yddlr: '',
+		isStaff:''
 	}
 	let jdXgr, ydXgr;
 	if ( modulesData.xgr ) {
@@ -1943,13 +1944,16 @@ const confirmDataFn = ( confirmData, modulesData, hddy ) => {
 		}
 		jdXgr = modulesData.xgr.jd_xgr ? modulesData.xgr.jd_xgr : {};
 		ydXgr = modulesData.xgr.yd_xgr ? modulesData.xgr.yd_xgr : {};
+		if ( modulesData.xgr.yd_xgr && ( modulesData.xgr.yd_xgr.dwlb.indexOf( '资规' ) != -1 || modulesData.xgr.yd_xgr.dwlb.indexOf( '住建' ) != -1 || modulesData.xgr.yd_xgr.dwlb.indexOf( '法院' ) != -1 ) ) {
+			returnConfirmData.isStaff = '是';
+		}
 	} else {
 		jdXgr = {};
 		ydXgr = {};
 	}
 	returnConfirmData.isJD = isJDFn( modulesData, hddy );
 	returnConfirmData.isYD = isYDFn( modulesData, hddy );
-
+	
 	if ( grInfo.dwinfo.dwlb.indexOf( '有房家庭' ) != -1 ) {
 		if ( ydXgr.dwlb == grInfo.dwinfo.dwlb && ydXgr.grqch == grInfo.grqch && ydXgr.zjhm == grInfo.zjhm ) {
 			returnConfirmData.isYDXgr = '是';
