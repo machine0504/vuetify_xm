@@ -93,7 +93,7 @@
 			</template>
 			
 			<!-- 家庭详情 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
+			<!-- <template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-if="grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
 					<v-tab :href="`#tab_jtcy_0`">
 						<span>家庭成员</span>
@@ -103,7 +103,7 @@
 						<homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`" :data="modulesData"></homedataxf>
 					</v-tab-item>
 				</template>
-			</template>
+			</template> -->
 			
 			<!-- 将登人 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
@@ -763,6 +763,7 @@ export default {
 															})
 														}
 														else{
+															await this.saveDataFn();
 															await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
@@ -964,6 +965,29 @@ export default {
 			}else{
 				await this.$message.warning('请输入不同意的原因!');
 			}
+		},
+		//将录入的家庭成员保存到 modulesData 并保存合同
+		async saveDataFn(){
+			Object.keys(this.$refs).forEach(async key=>{
+				if(this.$refs[key]){
+					if(this.$refs[key].dealJtcyFn){
+						await this.$refs[key].dealJtcyFn();
+					}
+					if(this.$refs[key].saveHtNolog){
+						await this.$refs[key].saveHtNolog();
+						await this.$loading.show();
+					}	
+				}
+				if(this.$refs[key]&&this.$refs[key][0]){
+					if(this.$refs[key][0].dealJtcyFn){
+						await this.$refs[key][0].dealJtcyFn();
+					}
+					if(this.$refs[key][0].saveHtNolog){
+						await this.$refs[key][0].saveHtNolog();
+						await this.$loading.show();
+					}	
+				}
+			})
 		}
 		
 		
