@@ -26,6 +26,23 @@
               justify="center"
               md="2"
               v-if="xfApply"
+              @click="jfjbzFn('17709')"
+            >
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/iconYanCheng.png"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
+              <span class="icon-text">交房即发证(贷款)</span>
+            </v-col>
+            <!-- 交房即办证 -->
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
+              v-if="xfApply"
               @click="jfjbzFn('15951')"
             >
               <v-img
@@ -36,14 +53,14 @@
               ></v-img>
               <span class="icon-text">交房即发证(全款)</span>
             </v-col>
-            <!-- 交房即办证 -->
+            <!-- 拆迁安置房办证 -->
             <v-col
               :cols="cols"
               align="center"
               justify="center"
               md="2"
-              v-if="xfApply"
-              @click="jfjbzFn('17709')"
+              v-if="lygcqaz"
+              @click="()=>{$router.push('/list_xf?ywxh=15951&ywxlxh=18297')}"
             >
               <v-img
                 width="40"
@@ -51,7 +68,7 @@
                 src="../../assets/iconYanCheng.png"
                 lazy-src="../../assets/loading.gif"
               ></v-img>
-              <span class="icon-text">交房即发证(贷款)</span>
+              <span class="icon-text">拆迁安置房办证</span>
             </v-col>
 						<!-- 铜陵面对面原有菜单20210328 -->
 						<template v-if="versionType.indexOf('铜陵')!=-1&&$bit.isStaffFn()=='是'">
@@ -381,7 +398,9 @@ export default {
       //
       versionType: window.baseConfig.versionType,
       //交房即发证
-      xfApply:false
+      xfApply:false,
+      //连云港拆迁安置
+      lygcqaz:false,
     };
   },
   async created() {
@@ -453,6 +472,12 @@ export default {
       }
       else{
         this.xfApply=false
+      }
+      if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='有房家庭'&&this.versionType.indexOf('连云港')!=-1){
+        this.lygcqaz=true
+      }
+      else{
+        this.lygcqaz=false
       }
     }
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -1210,9 +1235,9 @@ export default {
                 menuarr= [
                 "存量房买卖抵(买卖)",
                 "存量房转移（买卖）",
-                "现房买卖",
                 // "现房买卖抵(抵押)",
                 "现房买卖抵(买卖)",
+                "现房买卖",
                 e.dwinfo.dwlb==='有房家庭'?"拆迁安置房办证":''
               ];
             }
@@ -1225,8 +1250,22 @@ export default {
             this.typeArray = spellRow(this.typeArray);
             //菜单名称修改
             this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
-            //
-            this.expanArray = spellRow(this.expanArray);
+            // this.typeArray=this.typeArray.slice(2,3)
+            //连云港-将现房买卖移到现房买卖抵后面
+            if(this.versionType.indexOf('连云港')!=-1){
+                let newobj=null
+                let newarr=[]
+                this.typeArray.forEach(v=>{
+                    if(v.name === '新购商品房办证(全款)'){
+                        newobj=v
+                    }else{
+                      newarr.push(v)
+                    }
+                })
+                newarr.push(newobj)
+                this.typeArray=newarr
+            }
+            // this.expanArray = spellRow(this.expanArray);
             arrdata=spellRow(arrdata)
             let homedata=indexdata().xfz
             //页面分组
@@ -1261,7 +1300,6 @@ export default {
                 testdata.push(v)
               }
             })
-            console.log(homedata);
             this.$emit("homedata", testdata);
             //this.inite();
           });

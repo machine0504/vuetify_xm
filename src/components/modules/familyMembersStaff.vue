@@ -69,11 +69,11 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input 
 												:disabled="!canEdit"
-												required
+												:required="canEdit"
 												auto-grow 
 												label="联系电话" 
 												v-model="spouse.lxdh"
-												:rules="formRules.NOEmpty"
+												:rules="canEdit?formRules.NOEmpty:[]"
 											></bit-input>
 										</v-col>
 									</v-row>
