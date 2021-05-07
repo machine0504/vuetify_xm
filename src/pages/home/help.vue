@@ -164,22 +164,22 @@ export default {
       ];
       let itemstwo = [
         { 
-          text: "存量房买卖(无经纪无资金监管)",
+          text: "期房买卖(无经纪无资金监管)",
           icon: "mdi-folder-account",
           imgurl: "05期房买卖抵(无经纪无资金监管)操作指南.jpg",
         },
         { 
-          text: "存量房买卖(无经纪无资金监管)",
+          text: "期房买卖(无经纪无资金监管)",
           icon: "mdi-folder-account",
           imgurl: "06期房买卖抵(无经纪有资金监管)操作指南.jpg",
         },
         { 
-          text: "存量房买卖(无经纪无资金监管)",
+          text: "期房买卖(无经纪无资金监管)",
           icon: "mdi-folder-account",
           imgurl: "07期房买卖抵(有经纪无资金监管)操作指南.jpg",
         },
         { 
-          text: "存量房买卖(无经纪无资金监管)",
+          text: "期房买卖(无经纪无资金监管)",
           icon: "mdi-folder-account",
           imgurl: "08期房买卖抵(无经纪无资金监管)操作指南.jpg",
         },
