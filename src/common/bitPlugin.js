@@ -346,6 +346,7 @@ const pluginsFn = (versionType) => {
 									resolve(res)
 								})
 								.catch((error) => {
+									Vue.prototype.$message.error(error+';未获取到实名认证截图')
 									res.cameraImage = "";
 									res.msg = '活体核验成功';
 									resolve(res)
@@ -371,6 +372,7 @@ const pluginsFn = (versionType) => {
 									resolve(res)
 								})
 								.catch((error) => {
+									Vue.prototype.$message.error(error+';未获取到实名认证截图')
 									res.cameraImage = "";
 									res.msg = '活体核验成功';
 									resolve(res)
@@ -378,6 +380,7 @@ const pluginsFn = (versionType) => {
 							} else {
 								// 其他情况
 								res.msg = '活体核验失败';
+								Vue.prototype.$message.error('活体核验失败')
 								reject(res)
 							}
 							// alert("res11")
