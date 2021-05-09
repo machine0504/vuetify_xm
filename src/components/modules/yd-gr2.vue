@@ -144,6 +144,70 @@
 							</v-card>
 						</div>
 					</template>
+					<!-- 代理人 -->
+					<template v-if="data.zjr.length>0">
+						<template v-for="(gr,index) in data.zjr">
+							<div class="modules-content" v-if="gr.zjrlb==='已登代理人'" :key="'index_yd_dlr' + index">
+								<v-card outlined>
+									<div class="tool-btn-div" v-if="canEdit() && isStaff == '是'">
+										<template v-if="externalDevices">
+											<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
+										</template>
+										<template>
+											<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+										</template>
+										<template>
+											<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+										</template>
+									</div>
+									<v-card-text class="pa-1 pb-3 pt-1">
+										<v-row class="pa-0 ma-0">
+											<template>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb != '抵押权'">
+													<bit-select
+														:disabled="!canEdit() && +gr.sfyx != 1"
+														required
+														auto-grow
+														label="角色"
+														v-model="gr.grlb"
+														:items="dllbOpts"
+														itemValue="dicKey"
+														itemText="dicValue"
+													></bit-select>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="代理人全称" v-model="gr.grqch"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-select
+														:disabled="!canEdit() && +gr.sfyx != 1" 
+														noDefault
+														required 
+														auto-grow 
+														label="证件名称" 
+														v-model="gr.zjlb" 
+														:items="tempSelectList.zjzl_ty" 
+														itemValue="dickey" 
+														itemText="dicvalue" 
+														:rules="formRules.NOEmpty"
+													></bit-select>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+												</v-col>
+											</template>
+										</v-row>
+									</v-card-text>
+								</v-card>
+							</div>
+						</template>
+					</template>
 				</template>
 			</v-form>
 		</div>
@@ -321,30 +385,58 @@ export default {
 		},
 		//已登 只能添加代理人
 		addGrFn() {
-			this.data.yd_gr.push({
-				qllb: this.ywdy.hddy.hdczqllb,
-				grlb: this.dllbOpts[0].dicKey,
-				grqch: '',
-				zjlb: '居民身份证',
-				zjhm: '',
-				lxdh: '',
-				hj: '',
-				wxno: '',
-				dz: '',
-				mz: '',
-				gj: '',
-				sshy: '',
-				fzjg: '',
-				sfyx: '1'
-			});
+			if(this.confirm.isStaff==='是'){
+				//代理人要放到zjr分组
+				this.data.zjr.push({
+					dwlb: '',
+					dwqch: '',
+					dwxh: '',
+					grqch: '',
+					grxh: '',
+					zjhm: '',
+					zjlb: '居民身份证',
+					zjrlb: '已登代理人',
+					qllb: this.ywdy.hddy.hdczqllb,
+					grlb: this.dllbOpts[0].dicKey,
+					lxdh:'',
+					wxno:'',
+					sfyx: '1'
+				})
+				console.log(this.data)
+			}else{
+				this.data.yd_gr.push({
+					qllb: this.ywdy.hddy.hdczqllb,
+					grlb: this.dllbOpts[0].dicKey,
+					grqch: '',
+					zjlb: '居民身份证',
+					zjhm: '',
+					lxdh: '',
+					hj: '',
+					wxno: '',
+					dz: '',
+					mz: '',
+					gj: '',
+					sshy: '',
+					fzjg: '',
+					sfyx: '1'
+				});
+			}
+			
 		},
 		//已登 只能删除代理人
 		async delGrFn(gr) {
 			if (gr.grlb.indexOf('代理') != -1) {
-				await this.$loading.show();
-				gr.sfyx = '0';
-				this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
-				await this.$loading.hide();
+				if(this.confirm.isStaff==='是'){
+					await this.$loading.show();
+					gr.sfyx = '0';
+					this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+					await this.$loading.hide();
+				}else{
+					await this.$loading.show();
+					gr.sfyx = '0';
+					this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+					await this.$loading.hide();
+				}	
 			} else {
 				await this.$loading.hide();
 				await this.$message.warning('不能删除该权利人!');
