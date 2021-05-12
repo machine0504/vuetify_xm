@@ -1,8 +1,10 @@
 import notice from '@/components/notice/notice.vue';
+import moneytest from '@/components/moneyTest/moneyTest.vue'
 export default {
   name:"quertlist",
   components:{
-    notice
+    notice,
+    moneytest
   },
   data(){
       return {
@@ -47,7 +49,8 @@ export default {
 				pageTotal: 0, //总页数
 				total: 0 //总数
 		},
-    selected:[]
+    selected:[],
+    moneyTest:false
       }
   },
   mounted(){
@@ -64,7 +67,13 @@ export default {
 
         }
     },
-    searchFn2(){},
+    ceshibox(show){
+      this.moneyTest = show
+    },
+    searchFn2(){
+     
+      this.moneyTest = true
+    },
 
     searchFn1(){},
 
