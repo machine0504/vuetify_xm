@@ -177,7 +177,7 @@ export default {
 		return {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
-			isLoad: true,
+			isLoad: false,
 			listLoad: true,
 			pageData: {
 				currPageNo: 1, //当前页

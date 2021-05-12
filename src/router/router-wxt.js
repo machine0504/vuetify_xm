@@ -227,6 +227,14 @@ export default [ {
 		meta: {
 			auth: true
 		}
+	},
+	{
+		path: '/quertlistt',
+		name: 'quertlist',
+		component: ( ) => import( '@/pages/business/queryList/queryList.vue' ),
+		meta: {
+			auth: true
+		}
 	}, {
 		path: '/details',
 		name: 'details',

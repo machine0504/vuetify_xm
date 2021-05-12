@@ -1,0 +1,111 @@
+
+.page-list {
+	width: 100%;
+    
+	background: white;
+    
+	height: 100%;
+	overflow-y: hidden;
+}
+.father-notice{
+	height: 22px;
+	position: relative;
+}
+.testflex{
+	display: flex;
+	flex-direction:column;
+}
+.tip-div {
+	padding: 0 16px;
+	text-align: center;
+	line-height: 20px;
+	span {
+		display: block;
+	}
+}
+.result-div {
+	width: 100%;
+	overflow: hidden;
+	overflow-y: scroll;
+	
+}
+.tableisphone{
+	overflow-y: scroll;
+  flex:1;
+}
+.create-btn-div {
+	position: fixed;
+	right: 60px;
+	bottom: 100px;
+	z-index: 4;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+.create-btn {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: #1976d2;
+	color: #fff;
+	width: 50px;
+	height: 50px;
+	border-radius: 2px;
+	overflow: hidden;
+	opacity: 1;
+	position: relative;
+	cursor: pointer;
+	margin-top: 1px;
+	font-size: 15px;
+}
+.select-div {
+	width: 100%;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	padding-right: 16px;
+}
+.list-item {
+	display: flex;
+	justify-content: flex-start;
+	align-items: flex-start;
+	min-height: initial;
+	line-height: 22px;
+	padding: 10px;
+	font-size: 16px;
+}
+.pagination{
+	width: 100%;
+	padding-top: 20px;
+}
+@media screen and (min-width: 960px) {
+	.search-div {
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: nowrap;
+		flex-direction: column;
+		.r {
+			width: 100%;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			flex-wrap: nowrap;
+			padding: 0 8px;
+			margin-bottom: 10px;
+			.search-input {
+				flex: 2;
+				margin-right: 20px;
+			}
+		}
+	}
+}
+@media screen and (max-width: 959px) {
+	.search-div {
+		.r {
+			text-align: right;
+		}
+	}
+}
