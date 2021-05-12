@@ -95,6 +95,19 @@ export default {
               bankobj = item
              }
           })
+          if(bankobj.maxMoneyOnce == '待定'||bankobj.maxMoneyOnce=='不支持'){
+              this.$confirm('该银行暂不支持或金额上限暂不确定', [
+                  {
+                    text: "确定",
+                    onPress: () => {
+                        //验证数值之后传出方法
+                        that.$emit('moneyTest',false)
+                    },
+                  },
+                ])
+                return false
+          }
+
           if(bankobj.maxMoneyOnce>=this.money){
                this.$confirm('金额验证通过', [
                   {
@@ -209,8 +222,8 @@ export default {
             },
             {
                 name:'浙商银行网银',
-                maxMoneyOnce:'1000',
-                maxMoneyDay:'1000',
+                maxMoneyOnce:1000,
+                maxMoneyDay:1000,
             },
              {
                 name:'渤海银行',
