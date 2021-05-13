@@ -71,7 +71,8 @@ export default {
         cancelTest(){
            this.isshow = false
         },
-        //验证金额是否通过
+
+        //金额验证方法
         moneyTest(){
           let bankobj = {}
           let that = this
@@ -95,6 +96,7 @@ export default {
               bankobj = item
              }
           })
+
           if(bankobj.maxMoneyOnce == '待定'||bankobj.maxMoneyOnce=='不支持'){
               this.$confirm('该银行暂不支持或金额上限暂不确定', [
                   {
@@ -130,8 +132,6 @@ export default {
                   },
                 ]);
           }
-          
-          
         },
 
         //验证是否为正整数

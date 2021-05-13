@@ -19,7 +19,7 @@
 
     <div @click='testAllClear' style='margin-top:100px'>测试all方法</div>
    </div>
- 
+    <div @click='testbtn'>ccccccccc</div>
 </v-container>
 </template>
 <script>
@@ -48,6 +48,9 @@ export default {
         console.log(res)
       })
     },
+    testbtn(){
+      this.$router.push('/quertlistt')
+    }
   }
 };
 </script>
