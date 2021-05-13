@@ -58,7 +58,6 @@
 						mobile-breakpoint="960"
 						hide-default-footer
 						fixed-header
-						
 						:show-select="showSelect"
 						:single-select="false"
 						v-model="selected"
@@ -140,7 +139,7 @@
 				</div>
                 
 			<!-- pc端分页区域 -->
-            <div v-if="$bit.deviceType=='PC'" class='pagination'><v-pagination  v-model="pageData.currPageNo" :length="6"></v-pagination></div>
+            
             <!-- 下方按钮区域 -->
             <div class="create-btn-div" v-if="showSelect"><span class="create-btn" title="申请" @click.prevent="goApplyFn1">申请</span></div>
 			<div ><span class="create-btn" title="申请" @click.prevent="goApplyFn1">申请</span></div>
