@@ -1279,8 +1279,8 @@ export default {
 								dwzjhm="";
 							}
 							let zsInfo ={
-								//"CertificateHolderCode":dwzjhm,
-								"CertificateHolderCode":"320923196911016958",
+								"CertificateHolderCode":dwzjhm,
+								//"CertificateHolderCode":"320923196911016958",
 								"CertificateNumber":zhParam
 							}
 							let adiUrl;
