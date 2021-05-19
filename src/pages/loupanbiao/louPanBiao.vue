@@ -377,10 +377,12 @@ export default {
 			carouselHeight:'',
 			btnType:{},
 			zjrData:{},
-			isMiddleman:false
+			isMiddleman:false,
+      dqCity:''
     };
   },
   created() {
+     this.dqCity = window.baseConfig.versionType
     Vue.prototype.$loading.show();
     console.log("query=====");
     console.log(this.$route.query);
@@ -445,6 +447,13 @@ export default {
 				    return false;
 				  }
 				}
+        if(this.dqCity.indexOf('铜陵')!=-1){
+          if(this.hddyData.sjywmc.indexOf('期房买卖')!=-1){
+            if(this.fwqyxxData.ywxl.indexOf('已备案')!=-1){
+				      return true;
+				  }
+          }
+        }
 				if((this.itemsFWXX.ywxl.indexOf('可售')!=-1)&&(this.itemsFWXX.syq != "true")){
 				  this.$message.error("房屋无权利无法申请。015HZJ");
 				  return false;
@@ -543,7 +552,7 @@ export default {
       this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
     },
     clickFWXX(items2,index1,index2){
-      console.log(items2);
+      console.log(items2)
         this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData}).then(res => {
             this.fwqyxxData = res;
             this.dialogFWXX = true;
