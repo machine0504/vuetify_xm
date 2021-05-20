@@ -808,7 +808,7 @@ export default {
 .silde-tools{
 	position: fixed;
 	right:0;
-	bottom: 100px;
+	bottom: 140px;
 	z-index: 4;
 	display: flex;
 	flex-direction: column;
@@ -821,11 +821,11 @@ export default {
 	align-items: center;
 	background-color: #4c9ed9;
 	color: #fff;
-	width: 50px;
-	height: 50px;
+	width: 35px;
+	height: 40px;
 	border-radius: 2px;
 	overflow: hidden;
-	opacity: .65;
+	opacity: .5;
 	position: relative;
 	cursor: pointer;
 	margin-top: 1px;
