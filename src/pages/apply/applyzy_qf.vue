@@ -431,7 +431,7 @@ export default {
 					}else{
 						url = '/zxyw/business/house/info'; 
 					}
-				}else if(val.ywxl&&val.ywxl.indexOf('已认购议定')!=-1){
+				}else if(val.ywxl&&(val.ywxl.indexOf('已认购')!=-1||val.ywxl.indexOf('已网签')!=-1||val.ywxl.indexOf('已备案')!=-1)){
 					url = '/businesslpb/getblscqyxx';
 				}else if(this.ywdy.hddy.llywmc.indexOf('更内容')!=-1){
 					url = '/businesswqba/getwqba';
