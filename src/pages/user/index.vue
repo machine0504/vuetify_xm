@@ -65,7 +65,7 @@ export default {
 				// { text: '我的资料', icon: 'mdi-message-text-outline', to: '/user/myinfo'},
 				{ text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
 				{ text: '我的房屋', icon: 'mdi-cup-water', to: '/user/myhouses' },
-				{ text: '退出登录', icon: 'mdi-handball', to: '' }
+				// { text: '退出登录', icon: 'mdi-handball', to: '' }
 			];
 			if (this.cordovash||this.$bit.deviceType == "PC"){
 				this.items.push({ text: '退出登录', icon: 'mdi-handball', to: '' })
