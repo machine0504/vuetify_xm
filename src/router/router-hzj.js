@@ -46,6 +46,11 @@ export default [
 		component: () => import('@/pages/thirdLogin/bjsInite')
 	},
 	{
+		path: '/govlogin',
+		name: 'govlogin',
+		component: () => import('@/pages/thirdLogin/third-login-gov-pc')
+	},
+	{
 		path: '/bjsLogin',
 		name: 'bjsLogin',
 		component: () => import('@/pages/login/bjsLogin')

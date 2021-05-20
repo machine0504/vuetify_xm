@@ -1134,7 +1134,10 @@ const addZJRFn = ( modulesData, zjrlb, grData ) => {
 			grxh: grInfo.grxh,
 			zjhm: grInfo.zjhm,
 			zjlb: grInfo.zjlb,
-			zjrlb: zjrlb
+			zjrlb: zjrlb,
+			grlb:'',
+			lxdh:grInfo.lxdh,
+			wxno:grInfo.wxno
 		}
 		modulesData.zjr.push( zjrObj );
 	}

@@ -1,5 +1,5 @@
 <template>
-    <div class="notice-container">
+    <div class="notice-container" :style="{'height':relative?'22px':'0'}">
     	<div class="notice-div">
 				<div class="notice-content"  ref="noticeContent">
 					<div class="notice-scroll"  ref="noticeScroll" :style="{'transform':'translateX('+leftP+'px)'}">
@@ -20,6 +20,10 @@
 export default {
 	name:'notice',
   props:{
+		relative:{
+			type:Boolean,
+			default:false
+		},
 		text:{
 			type:String,
 			default:''
@@ -53,7 +57,7 @@ export default {
 				if(this.leftP*-1>=noticeItemW1){
 					this.leftP = 0;
 				}
-			},1.67)
+			},1.66)
 		},0)	
 	},
 	deactivated(){
@@ -84,7 +88,6 @@ export default {
     .notice-container{
 			position: relative;
 			width: 100%;
-			height:  0 !important;
 			.notice-div{
 				position: absolute;
 				top: 0;

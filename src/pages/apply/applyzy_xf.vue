@@ -1458,7 +1458,8 @@ export default {
 			let timer = setTimeout(()=>{
 				clearTimeout(timer);
 				let btnHeight = this.$refs.btn.$el.offsetHeight?this.$refs.btn.$el.offsetHeight:0;
-				this.$refs.pageApplyzy.style.height = `calc(100% - ${btnHeight+60}px)`;
+				let noticeHeight = this.$refs.notice&&this.$refs.notice.$el.scrollHeight?this.$refs.notice.$el.scrollHeight:0;
+				this.$refs.pageApplyzy.style.height = `calc(100% - ${btnHeight+60+noticeHeight}px)`;
 				this.loadOnceFn();
 			},0)
 			this.$loading.hide();

@@ -100,10 +100,12 @@
 						<template v-if="showSelect">
 							<span style="display: flex;justify-content: center;align-items: center;" v-if="(item.ghyt+'').indexOf('住宅') != -1">{{ sfcjdyywFn('是', item) }}</span>
 							<span style="display: flex;justify-content: center;align-items: center;" v-else>
-								<v-radio-group class="bit-radio nowrap" v-model="item.sfcjdyyw" row>
+								<!-- <v-radio-group class="bit-radio nowrap" v-model="item.sfcjdyyw" row>
 									<v-radio label="是" value="是"></v-radio>
 									<v-radio color="#ff5252" label="否" value="否" selected></v-radio>
-								</v-radio-group>
+								</v-radio-group> -->
+								<bit-checkbox v-model="item.sfcjdyyw" :items="[{text:'是',value:'是'},{text:'否',value:'否',color:'#ff5252'}]"></bit-checkbox>
+								
 							</span>
 						</template>
 						<template v-else>
@@ -620,6 +622,51 @@ export default {
 	align-items: center;
 	padding-right: 16px;
 }
+.checkbox{
+	width:120px;
+	height: 32px;
+	box-sizing: border-box;
+	.checkbox-item{
+          width: 60px;
+		  height: 32px;
+		  float: left;
+		  line-height: 32px;
+		  font-size: 14px;
+		  text-align: right;
+		  position: relative;
+		  .checkbox-gou{
+			  position:absolute;
+			  top: 6px;
+			  left: 20px;
+			  width: 20px;
+			  height: 20px;
+			  border: 1px solid #000;
+			  box-sizing: border-box;
+			  float: left;
+			  display: flex;
+			  justify-content: center;
+			  align-items: center;
+			  background: cornflowerblue;
+			  .checkbox-showgou{
+				    width: 6px;
+                    height: 12px !important;
+                    border-color: white;
+                    border-style: solid;
+                    border-width: 0 2px 2px 0;
+                    transform: rotate(45deg);
+			  }
+		  }
+	}
+	
+}
+.containertest {
+     width: 8px;
+     height: 16px !important;
+     border-color: white;
+     border-style: solid;
+     border-width: 0 2px 2px 0;
+     transform: rotate(45deg);
+   }
 @media screen and (min-width: 960px) {
 	.search-div {
 		width: 100%;

@@ -221,9 +221,17 @@ export default [ {
 			auth: true
 		}
 	}, {
-		path: '/query-list',
-		name: 'query-list',
-		component: ( ) => import( '@/pages/business/query-list' ),
+		path: '/query_list',
+		name: 'query_list',
+		component: ( ) => import( '@/pages/business/query_list.vue' ),
+		meta: {
+			auth: true
+		}
+	},
+	{
+		path: '/quertlistt',
+		name: 'quertlist',
+		component: ( ) => import( '@/pages/business/queryList/queryList.vue' ),
 		meta: {
 			auth: true
 		}

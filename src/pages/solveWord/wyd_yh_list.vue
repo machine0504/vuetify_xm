@@ -47,12 +47,26 @@
           <template v-slot:item.jd="{ item }">
             {{nvlStr(item.jd,'等待解答中')}}
           </template>
+          <!-- 完成率 -->
+          <template v-slot:item.wcl="{ item }">
+            {{nvlStr(item.wcl,'0%')}}
+          </template>
+
+          <!-- 评论 -->
+          <template v-slot:item.pj="{ item }">
+            {{nvlStr(item.pj,'未评价')}}
+          </template>
+
           <!-- 按钮 -->
           <template v-slot:item.btns="{ item }">
             <!-- 历史记录 -->
             <template>
               <v-btn v-if="item.jdsj==null||item.jdsj==''" class="ml-1 l0" color="primary" @click="goDeleteFn(item)">
                 删除
+                <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+              </v-btn>
+              <v-btn v-if="item.jdsj==null||item.jdsj==''" class="ml-1 l0" color="primary" @click="goDetailFn(item)">
+                查看
                 <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
               </v-btn>
               <v-btn v-if="item.jdsj !=''" class="ml-1 l0" color="primary" @click="changeQuerstion(item)">
@@ -129,11 +143,11 @@ export default {
     //初始化header
     headerFn(){
       this.headers = [
-        { text: '问题内容', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'wt' },
+        /*{ text: '问题内容', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'wt' },*/
         { text: '重要度', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'zyd' },
         { text: '完成率', align: 'center', sortable: false, class: 'bit-table-header', width: '5%', value: 'wcl' },
         { text: '解答时间', align: 'center', sortable: false, class: 'bit-table-header', width: '5%', value: 'jdsj' },
-        { text: '解答内容', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'jd' },
+        /*{ text: '解答内容', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'jd' },*/
         { text: '评价', align: 'center', sortable: false, class: 'bit-table-header', width: '5%', value: 'pj' },
         { text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'btns' }
       ];
@@ -213,6 +227,9 @@ export default {
     async goPlFn(item){
       this.$bit.router.push("/wyd_yh_pl",{wydinfo:item})
     },
+    async goDetailFn(item){
+      this.$bit.router.push("/wyd_yh_add",{type:'detail',wydinfo:item})
+    }
 
   }
 };

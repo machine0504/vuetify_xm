@@ -1269,17 +1269,40 @@ export default {
 					if(res.data===undefined){
 						this.zsChangeInfo(tablename,index,res);
 					}else{
-						await this.$message.error('未查询到证书信息，请手动录入。008ZYX');
-						/* let zsInfo ={
-							"certificatenumber":zhParam
+						if(tablename=="ysjsghz" || tablename=="yssgz"){
+							let infores = JSON.parse(window.localStorage.getItem("_userinfo"));
+							console.log("infores",infores);
+							let dwzjhm;
+							if(infores && infores.dwinfo){
+								dwzjhm=infores.dwinfo.zjhm;
+							}else{
+								dwzjhm="";
+							}
+							let zsInfo ={
+								"CertificateHolderCode":dwzjhm,
+								//"CertificateHolderCode":"320923196911016958",
+								"CertificateNumber":zhParam
+							}
+							let adiUrl;
+							if(tablename=="ysjsghz"){
+								adiUrl="adiAllPost/dsj-zj-jsgcghxkz";
+							}else if(tablename=="yssgz"){
+								adiUrl="adiAllPost/dsj-zj-jzgcsgxkz";
+							}
+							await this.$http.post(adiUrl,zsInfo).then(async res => {
+								await this.$loading.hide();
+								console.log("四证返回数据：",res);
+								if(JSON.stringify(res) == "{}"){
+									await this.$message.error('未查询到证书信息，请手动录入。008ZYX');	
+								}else{
+									this.zsChangeInfo(tablename,index,res);
+								}
+							}).catch(async error => {
+								await this.$loading.hide();
+							});
+						}else{
+							await this.$message.error('未查询到证书信息，请手动录入。008ZYX');	
 						}
-						await this.$http.post("adiAllPost/dsj-dzzz-zzxz",zsInfo).then(async res => {
-							await this.$loading.hide();
-							console.log("四证返回数据：",res);
-							this.zsChangeInfo(tablename,index,res);
-						}).catch(async error => {
-							await this.$loading.hide();
-						}); */
 					}
 				}).catch(async error => {
 					 await this.$loading.hide();
