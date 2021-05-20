@@ -100,7 +100,7 @@ router.beforeEach(async (to, from, next)=>{
 		await store.commit('barShow', true);
 	}
 	//这些路由 不显示 appBar  其他显示
-	if(to.query.tlxx_previewImg||to.path.indexOf('/third-login') !=-1  ||to.path == '/login' || to.path == '/register' || to.path == '/goPayOffline' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister'|| to.path == '/unitfr' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/bjsInite' || to.path == '/bjsLogin'){
+	if(to.query.tlxx_previewImg||to.path.indexOf('/third-login') !=-1  ||to.path == '/login' ||to.path == '/govlogin'|| to.path == '/register' || to.path == '/goPayOffline' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister'|| to.path == '/unitfr' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/bjsInite' || to.path == '/bjsLogin'){
 		await store.commit('barShow', false);
 	}else{
 		await store.commit('barShow', true);
@@ -109,6 +109,8 @@ router.beforeEach(async (to, from, next)=>{
 	if(to.query.tlxx_previewImg){
 		console.log('铜陵一体机查看合同,放行')
 		next();
+	}else if(to.path == '/govlogin'){
+        next();
 	}else if(storage.getItem('isToken')&&storage.getItem('isLogin')){
 		if(to.fullPath&&to.fullPath.indexOf('%2F')==1){
 			let fullPath = to.fullPath;

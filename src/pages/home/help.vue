@@ -204,7 +204,7 @@ export default {
         this.$router.push({
           path: "/help/img",
           query: {
-            imgSrc: `http://120.195.30.105:8081/ii/盐城一体化操作指南/${imgurl}`,
+            imgSrc: `https://yancheng.bit-service.com:30004/ii/盐城一体化操作指南/${imgurl}`,
           },
         });
       } else if (window.baseConfig.versionType.indexOf("铜陵") !== -1) {

@@ -1164,7 +1164,7 @@ export default {
 .external-devices {
   position: fixed;
   left: 0;
-  bottom: 100px;
+  bottom: 140px;
   z-index: 4;
   display: flex;
   flex-direction: column;
