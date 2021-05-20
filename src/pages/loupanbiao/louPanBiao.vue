@@ -553,8 +553,9 @@ export default {
     },
     clickFWXX(items2,index1,index2){
       console.log(items2)
-        this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData}).then(res => {
-            this.fwqyxxData = res;
+        this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData}).then(async res => {
+            await this.$loading.hide();
+						this.fwqyxxData = res;
             this.dialogFWXX = true;
 			this.itemsFWXX = items2;
 			if(res.nsdj){
