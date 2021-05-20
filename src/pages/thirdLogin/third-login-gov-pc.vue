@@ -10,29 +10,21 @@
             </div>
         </div>
         <div class='content-box'>
+            <div class='right-hover'>
+                <div class='weixin'></div>
+                 <div class='weixin'></div>
+                  <div class='weixin'></div>
+            </div>
             <div class='content'>
                 <div class='swiper-box'>
-                    <v-carousel   height='400'>
+                    <v-carousel   height='400'  hide-delimiter-background cycle>
                         <v-carousel-item
-                         v-for="(color, i) in colors"
+                         v-for="color in imgs"
                         :key="color"
                         >
-      <v-sheet
-        :color="color"
-        height="100%"
-      >
-        <v-row
-          class="fill-height"
-          align="center"
-          justify="center"
-        >
-          <div class="display-3">
-            Slide {{ i + 1 }}
-          </div>
-        </v-row>
-      </v-sheet>
-    </v-carousel-item>
-  </v-carousel>
+                        <img :src='color' style="width:100%;height:100%">
+                     </v-carousel-item>
+                    </v-carousel>
 
                 </div>
                 <div class='login-box'>
@@ -60,23 +52,52 @@
                 </div>
             </div>
         </div>
+        <div class='info-box'>
+            <div class='content'>
+                <div class='ul-left ul-left-one'>
+                    <div class='ul-li'>
+                        <span style='float:left'><v-icon class='test' largecolor="blue darken-2">mdi-calendar-text-outline</v-icon>政策法规</span>
+                         <span class='more' style='float:right'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
+                    </div>
+                    <div class='ul-li ui-li-item'>
+                        <span style='float:left'>政策法规</span>
+                         <span style='float:right;color:#999'>2021-05-11</span>
+                    </div>
+                </div>
+                 <div class='ul-left'>
+                     <div class='ul-li'>
+                        <span style='float:left'><v-icon class='test' largecolor="blue darken-2">mdi-calendar-text-outline</v-icon>政策法规</span>
+                         <span class='more' style='float:right'>通知公告<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
+                    </div>
+                     <div class='ul-li ui-li-item'>
+                        <span style='float:left'>政策法规</span>
+                         <span style='float:right;color:#999'>2021-05-11</span>
+                    </div>
+                    <div class='ul-li ui-li-item'>
+                        <span style='float:left'>政策法规</span>
+                         <span style='float:right;color:#999'>2021-05-11</span>
+                    </div>
+                    <div class='ul-li ui-li-item'>
+                        <span style='float:left'>政策法规</span>
+                         <span style='float:right;color:#999'>2021-05-11</span>
+                    </div>
+                 </div>
+            </div>
+        </div>
     </div>
 </template>
 
 <script>
+import img1 from '../../assets/yancheng1.jpg'
+import img2 from '../../assets/yancheng2.jpg'
+import img3 from '../../assets/yancheng3.jpg'
 export default {
     name:'logingov',
     data(){
         return{
             phone:'',
                   model: 0,
-      colors: [
-        'primary',
-        'secondary',
-        'yellow darken-2',
-        'red',
-        'orange',
-      ],
+      imgs:[img1,img2,img3]
 
         }
     }
@@ -84,6 +105,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+html{
+    overflow-x: hidden; overflow-y: hidden  !important;
+}
 .content-body{overflow-y: auto;}
   .tabbar-box{
       width: 100%;
@@ -137,6 +161,20 @@ export default {
       width: 100%;
       background: #f5f5f5;
       box-sizing: border-box;
+      position: relative;
+      .right-hover{
+          position: absolute;
+          right: 50px;
+          height: 300px;
+          width: 90px;
+          background: #fff;
+          top:70px;
+          .weixin{
+              height: 90px;
+              width: 100%;
+             border-bottom: 1px solid #d0d5da;;
+          }
+      }
       .content{
           height: 400px;
             margin-left: auto;
@@ -255,5 +293,54 @@ export default {
 
       }
      
+  }
+  .info-box{
+      height: 245px;
+      width: 100%;
+      background: #fff;
+      .content{
+          height: 245px;
+          width: 1200px;
+          margin-left: auto;
+          margin-right: auto;
+          padding-top: 15px;
+          box-sizing: border-box;
+         .ul-left-one{
+             margin-right: 20px;
+         }
+          .ul-left{
+              width: 590px;
+              float: left;
+              height: 230px;
+              .ul-li{
+                  height: 54px;
+                  font-size: 16px;
+                  text-align: left;
+                  line-height: 54px;
+                  width: 590px;
+                  border-bottom: 1px solid #d0d5da;
+                  .more{
+                      color: #999;
+                  }
+              }
+              .ui-li-item{
+                  border-bottom: 1px dashed #d0d5da;
+                  font-size: 14px;
+                 
+              }
+          }
+          
+      }
+  }
+  
+  .test{
+      color: #1d87d1;
+      font-size: 30px;
+      margin-right: 10px;
+  }
+  .icon-two{
+     font-size: 30px;
+      color: #999;
+      margin-left: 6px;
   }
 </style>
