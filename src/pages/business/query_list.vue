@@ -98,7 +98,7 @@
 <script>
 import notice from '@/components/notice/notice.vue';
 import { nameExit } from '@/pages/apply/name';
-
+import queryListFn from './query_list.js';
 export default {
 	name: 'query_list',
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
@@ -373,7 +373,9 @@ export default {
 			]
 		};
 	},
-	created() {},
+	created() {
+		queryListFn.init(this);
+	},
 	watch: {},
 	mounted() {
 		this.init();
@@ -383,7 +385,7 @@ export default {
 			console.log(this.listData[0],this.cs1)
 		},
 		init(){
-			this.pageSetInitFn();
+			queryListFn.pageSetInitFn();
 		},
 		//上拉加载
 		pullLoadingFn(){
@@ -397,17 +399,6 @@ export default {
 				this.listLoad = false;
 				console.log(1)
 			},2000)
-		},
-		pageSetInitFn(){
-			let scrollRefH = this.$refs.scrollRef.offsetHeight,
-					tipRefH = this.$refs.tipRef.offsetHeight,
-					searchRefH = this.$refs.searchRef.offsetHeight,
-					switchRefH = this.$refs.switchRef.offsetHeight,
-					btnRef = this.$refs.btnRef.offsetHeight;
-			this.$refs.contentRef.style.height = `calc(100% - ${scrollRefH}px)`;
-			this.$refs.resultRef.style.height = `calc(100% - ${scrollRefH+tipRefH+searchRefH+switchRefH+btnRef}px)`;
-			this.resultRefH = this.$refs.resultRef.offsetHeight;
-			console.log(scrollRefH,tipRefH,searchRefH,switchRefH,btnRef,this.$refs.resultRef.offsetHeight)
 		}
 	}
 };
