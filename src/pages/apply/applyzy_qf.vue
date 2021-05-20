@@ -701,39 +701,8 @@ export default {
 			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
 				//所有权转移
 				if(this.ywdy.hddy.hdczqllb=='所有权'&&(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1)&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
-					//期房只有开发商发起 即已登发起 半路上车直接提交 不分享
-					if(this.modulesData.hd.wqzt=='已网签'){
-						console.log('半路上车')
-						this.btnType = {
-							tip: `请确认以上信息,如实无误!`,
-							btns:[{
-										str: `提交管理部门审核`,
-										color: '#FF9652',
-										fn: async () => {
-											if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-												//pc下签字
-												if(this.$bit.deviceType=='PC'){
-													this.qianZiScan=true
-													this.signType=1
-												}
-												else{
-													await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
-														await this.$loading.show();
-														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-															await this.$loading.hide();
-															await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																		await this.$bit.router.replace('/list_lsjl');
-																	}
-																}
-															]);
-														})
-													})
-												}
-											}
-										}
-									}]
-						}
-					}else if(this.confirmData.isYD=='是'){
+					//期房只有开发商发起 即已登发起
+					if(this.confirmData.isYD=='是'){
 						if(this.confirmData.isFQR=='是'){
 							//开发企业发起
 							if(this.confirmData.yd_qlrsfty=='同意'){
@@ -791,8 +760,7 @@ export default {
 													str: `提交管理部门审核`,
 													color: '#FF9652',
 													fn: async () => {
-														if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-															//pc下签字
+														if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){	
 															if(this.$bit.deviceType=='PC'){
 																this.qianZiScan=true
 																this.signType=1
@@ -858,12 +826,11 @@ export default {
 													fn: async () => {
 														if(this.formValidateFn()){
 															this.saveHtcol();//保存合同字段
-															//pc下签字
 															if(this.$bit.deviceType=='PC'){
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																	this.qianZiScan=true
-																	this.signType=0
-																	this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
+																		this.qianZiScan=true
+																		this.signType=0
+																		this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
 																})
 															}
 															else{
@@ -874,7 +841,6 @@ export default {
 																		})
 																	})
 																})
-																
 															}
 														}	
 													}
@@ -908,12 +874,11 @@ export default {
 													fn: async () => {
 														if(this.formValidateFn()){
 															this.saveHtcol();//保存合同字段
-															//pc下签字
 															if(this.$bit.deviceType=='PC'){
-																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																	this.qianZiScan=true
-																	this.signType=0
-																	this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
+																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																		this.qianZiScan=true
+																		this.signType=0
+																		this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
 																})
 															}
 															else{
@@ -1108,7 +1073,6 @@ export default {
 								}								
 							}else{
 								console.log('15')
-								
 								this.btnType = {
 									tip: `请确认以上信息,如实无误!`,
 									btns:[
@@ -1116,6 +1080,7 @@ export default {
 											str: `保存`,
 											color: '#FF9652',
 											fn: async () => {
+												//console.log(this.modulesData)
 												await this.$loading.show();
 												await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
 													await this.$loading.hide();
@@ -1267,7 +1232,6 @@ export default {
 											color: '#FF9652',
 											fn: async () => {
 												if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-													//pc下签字
 													if(this.$bit.deviceType=='PC'){
 														this.qianZiScan=true
 														this.signType=1
@@ -1284,7 +1248,6 @@ export default {
 																]);
 															})
 														})
-														
 													}
 												}
 											}
@@ -1332,9 +1295,8 @@ export default {
 												color: '#FF9652',
 												fn: async () => {
 													if(this.formValidateFn()){
-														//pc下签字
 														if(this.$bit.deviceType=='PC'){
-																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	this.qianZiScan=true
 																	this.signType=0
 																	this.grType={sfyd:'已登', qllb:'用益权', grlb:'出租方'}
@@ -1348,7 +1310,6 @@ export default {
 																	})
 																})
 															})
-															
 														}
 													}	
 												}
@@ -1381,8 +1342,7 @@ export default {
 												color: '#FF9652',
 												fn: async () => {
 													if(this.formValidateFn()){
-														//pc下签字
-														if(this.$bit.deviceType=='PC'){
+													if(this.$bit.deviceType=='PC'){
 															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	this.qianZiScan=true
 																	this.signType=0
@@ -1397,7 +1357,6 @@ export default {
 																	})
 																})
 															})
-														 
 														}
 													}	
 												}
@@ -1409,7 +1368,7 @@ export default {
 						}
 					}
 				}
-				//限制权。。。住建/房管  资规  法院 发起
+				//限制权。。。暂无
 				if(this.ywdy.hddy.hdczqllb=='限制权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					
 				}

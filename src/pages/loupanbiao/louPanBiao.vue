@@ -553,8 +553,9 @@ export default {
     },
     clickFWXX(items2,index1,index2){
       console.log(items2)
-        this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData}).then(res => {
-            this.fwqyxxData = res;
+        this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData}).then(async res => {
+            await this.$loading.hide();
+						this.fwqyxxData = res;
             this.dialogFWXX = true;
 			this.itemsFWXX = items2;
 			if(res.nsdj){
@@ -566,7 +567,7 @@ export default {
         });
 
     },
-    chooseFangHao2(item){//單選
+    async chooseFangHao2(item){//單選
         this.dialogFWXX = false;
         if(this.hddyData.sjywmc.indexOf('抵(买卖)')!=-1){
         	item.sfcjdyyw = '是';
@@ -602,7 +603,7 @@ export default {
         }
 				url = this.toRouter||url;
         let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
-				this.$loading.show();
+				await this.$loading.show();
         this.$http.post("/v2/business/validateCanDone", data).then(res => {//先校验是否可点
 					 // this.$router.push({
 						//  path: url,
