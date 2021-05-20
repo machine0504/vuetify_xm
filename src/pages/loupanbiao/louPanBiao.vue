@@ -447,13 +447,6 @@ export default {
 				    return false;
 				  }
 				}
-        if(this.dqCity.indexOf('铜陵')!=-1){
-          if(this.hddyData.sjywmc.indexOf('期房买卖')!=-1){
-            if(this.fwqyxxData.ywxl.indexOf('已备案')!=-1||this.fwqyxxData.ywxl.indexOf('已认购')!=-1||this.fwqyxxData.ywxl.indexOf('已网签')!=-1){
-				      return true;
-				  }
-          }
-        }
 				if((this.itemsFWXX.ywxl.indexOf('可售')!=-1)&&(this.itemsFWXX.syq != "true")){
 				  this.$message.error("房屋无权利无法申请。015HZJ");
 				  return false;
@@ -462,7 +455,7 @@ export default {
 				  this.$message.error("房屋被限制无法申请。015HZJ");
 				  return false;
 				}
-				if((this.fwqyxxData.ywxl.indexOf('已认购议定')!=-1)||(this.fwqyxxData.ywxl.indexOf('可售')!=-1)){
+				if((this.fwqyxxData.ywxl.indexOf('已备案')!=-1||this.fwqyxxData.ywxl.indexOf('已认购')!=-1||this.fwqyxxData.ywxl.indexOf('已网签')!=-1)||(this.fwqyxxData.ywxl.indexOf('可售')!=-1)){
 				  return true;
 				}
 				return false;
