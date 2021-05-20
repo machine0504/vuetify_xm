@@ -191,8 +191,8 @@ export default {
               })
               .then((res) => {
                 if (
-                  JSON.stringify(res.multiThreadResponses[0]) == "{}" &&
-                  JSON.stringify(res.multiThreadResponses[1]) == "{}"
+                  !res.multiThreadResponses[1].YWXX
+                  // (JSON.stringify(res.multiThreadResponses[0]) == "{}" &&JSON.stringify(res.multiThreadResponses[1]) == "{}")||((!res.multiThreadResponses[0].adi_trackValue)&&(!res.multiThreadResponses[1].adi_trackValue))
                 ) {
                   this.$confirm("未搜索到信息.014MDX", [
                     {
