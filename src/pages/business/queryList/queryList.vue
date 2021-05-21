@@ -144,7 +144,7 @@
             <div class="create-btn-div" v-if="showSelect"><span class="create-btn" title="申请" @click.prevent="goApplyFn1">申请</span></div>
 			<div ><span class="create-btn" title="申请" @click.prevent="goApplyFn1">申请</span></div>
 
-			<moneytest :showMoneyBox='moneyTest' @showbox='ceshibox'></moneytest>
+			<moneytest :showMoneyBox='moneyTesta' @showbox='ceshibox'></moneytest>
         </div>
     </div>
 </template>
