@@ -41,13 +41,11 @@ export default {
 		dqversion:'',
 		fwversion:'',
 		cordova:'',
-		cordovash:false
 	}),
 	async created() {
 		this.dqversion = this.$store.getters['appBar/get'].version.dqversion;
 		this.fwversion = this.$store.getters['appBar/get'].version.fwversion;
 		this.cordova = window.cordova;
-		this.cordovash = this.$app();
 		//配置菜单
 		if (window.baseConfig.versionType.indexOf('体验区')!==-1) {
 			this.items = [
@@ -65,9 +63,9 @@ export default {
 				// { text: '我的资料', icon: 'mdi-message-text-outline', to: '/user/myinfo'},
 				{ text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
 				{ text: '我的房屋', icon: 'mdi-cup-water', to: '/user/myhouses' },
-				{ text: '退出登录', icon: 'mdi-handball', to: '' }
+				// { text: '退出登录', icon: 'mdi-handball', to: '' }
 			];
-			if (this.cordovash||this.$bit.deviceType == "PC"){
+			if (this.cordova||this.$bit.deviceType == "PC"){
 				this.items.push({ text: '退出登录', icon: 'mdi-handball', to: '' })
 			}
 		}

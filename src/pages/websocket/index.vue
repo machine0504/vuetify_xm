@@ -398,7 +398,7 @@ export default {
     async signature(name, conn, uuid, grInfo) {
       if (window.cordova) {
         if (name == "signature") {
-          await this.$signature(name)
+          await this.$signature({name:name})
             .then(async (res) => {
               this.wsserver.send(
                 { uuid: conn.uuid },

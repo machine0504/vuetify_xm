@@ -447,13 +447,6 @@ export default {
 				    return false;
 				  }
 				}
-        if(this.dqCity.indexOf('铜陵')!=-1){
-          if(this.hddyData.sjywmc.indexOf('期房买卖')!=-1){
-            if(this.fwqyxxData.ywxl.indexOf('已备案')!=-1){
-				      return true;
-				  }
-          }
-        }
 				if((this.itemsFWXX.ywxl.indexOf('可售')!=-1)&&(this.itemsFWXX.syq != "true")){
 				  this.$message.error("房屋无权利无法申请。015HZJ");
 				  return false;
@@ -462,7 +455,7 @@ export default {
 				  this.$message.error("房屋被限制无法申请。015HZJ");
 				  return false;
 				}
-				if((this.fwqyxxData.ywxl.indexOf('已认购议定')!=-1)||(this.fwqyxxData.ywxl.indexOf('可售')!=-1)){
+				if((this.fwqyxxData.ywxl.indexOf('已备案')!=-1||this.fwqyxxData.ywxl.indexOf('已认购')!=-1||this.fwqyxxData.ywxl.indexOf('已网签')!=-1)||(this.fwqyxxData.ywxl.indexOf('可售')!=-1)){
 				  return true;
 				}
 				return false;
@@ -553,8 +546,9 @@ export default {
     },
     clickFWXX(items2,index1,index2){
       console.log(items2)
-        this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData}).then(res => {
-            this.fwqyxxData = res;
+        this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData}).then(async res => {
+            await this.$loading.hide();
+						this.fwqyxxData = res;
             this.dialogFWXX = true;
 			this.itemsFWXX = items2;
 			if(res.nsdj){
@@ -566,7 +560,7 @@ export default {
         });
 
     },
-    chooseFangHao2(item){//單選
+    async chooseFangHao2(item){//單選
         this.dialogFWXX = false;
         if(this.hddyData.sjywmc.indexOf('抵(买卖)')!=-1){
         	item.sfcjdyyw = '是';
@@ -602,7 +596,7 @@ export default {
         }
 				url = this.toRouter||url;
         let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
-				this.$loading.show();
+				await this.$loading.show();
         this.$http.post("/v2/business/validateCanDone", data).then(res => {//先校验是否可点
 					 // this.$router.push({
 						//  path: url,
