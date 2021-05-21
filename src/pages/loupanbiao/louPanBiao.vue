@@ -382,7 +382,7 @@ export default {
     };
   },
   created() {
-     this.dqCity = window.baseConfig.versionType
+    this.dqCity = window.baseConfig.versionType
     Vue.prototype.$loading.show();
     console.log("query=====");
     console.log(this.$route.query);
@@ -632,6 +632,8 @@ export default {
       
       if(type == "all")
       {
+        console.log(this.allChoose)
+        console.log( this.listData)
         if(this.allChoose){
           for(let i = 0; this.listData.length > i; i++){
             for(let j = 0; this.listData[i].c.length > j; j++){
