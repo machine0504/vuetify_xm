@@ -11,9 +11,19 @@
         </div>
         <div class='content-box'>
             <div class='right-hover'>
-                <div class='weixin'></div>
-                 <div class='weixin'></div>
-                  <div class='weixin'></div>
+                <div class='weixin'>
+                    <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-account-group</v-icon></div>
+                    <div class='text'>微信公众号</div>
+                </div>
+                 <div class='weixin'>
+                     <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-account-question</v-icon></div>
+                    <div class='text'>智能客服</div>
+                 </div>
+                  <div class='weixin'>
+                      <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-phone-in-talk-outline</v-icon></div>
+                    <div class='text'>市民热线</div>
+                  </div>
+                  <div style='text-align:center'><v-icon style='font-size:30px;color:#999' >mdi-chevron-up</v-icon></div>
             </div>
             <div class='content'>
                 <div class='swiper-box'>
@@ -39,15 +49,16 @@
                             <div class='input'>
                                 <input type="text" v-model='text'  placeholder='请输入验证码' />
                             </div>
-                            <div class='button'>
-                             获取验证码
+                            <div class='button' @click='testphone' v-if="noteCodeText== '重新获取' || this.noteCodeText == '点击获取'">
+                             {{noteCodeText}}
                             </div>
+                            <div class='button noclick' v-else> {{noteCodeText}}</div>
                         </div>
                         <div class='form-item-box-three'>
-                            <div class='font-left'>用户注册</div>
-                            <div class='font-right'>密码找回</div>
+                            <div class='font-left' @click="goPage">用户注册</div>
+                            <div class='font-right' @click='forgetPassworld'>密码找回</div>
                         </div>
-                        <div class='form-item-box-four'>登录</div>
+                        <div class='form-item-box-four' @click='login'>登录</div>
                     </div>
                 </div>
             </div>
@@ -93,13 +104,59 @@ import img2 from '../../assets/yancheng2.jpg'
 import img3 from '../../assets/yancheng3.jpg'
 export default {
     name:'logingov',
+    inject:['showOverlayCity','hideOverlayCity'],
     data(){
         return{
             phone:'',
-                  model: 0,
-      imgs:[img1,img2,img3]
+            model: 0,
+            imgs:[img1,img2,img3],
+            text:'',
+            noteCodeText:"点击获取"
 
         }
+    },
+    methods:{
+         forgetPassworld() {
+      this.$router.push("/forgetPassworld");
+    },
+    goPage() {
+			this.showOverlayCity('/register');
+      //this.$router.replace("/register");
+			
+    },
+    testphone(){
+        if(/^1[3456789]\d{9}$/.test(this.phone)){
+            if (this.noteCodeText == "重新获取" || this.noteCodeText == "点击获取") {
+        //倒计时
+        let num = 60;
+        this.noteCodeText = num + "秒";
+        this.timer = setInterval(() => {
+          --num;
+          if (num > 0) {
+            let numStr = num > 9 ? num + "" : "0" + num;
+            this.noteCodeText = numStr + "秒";
+          } else {
+            clearInterval(this.timer);
+            this.noteCodeText = "重新获取";
+          }
+        }, 1000);
+        this.$http
+          .post("/v1/user/sendVerificationCode", {
+            phone: this.phone
+          })
+          .then(res => {
+            console.log(res);
+            this.uuid = res;
+          });
+      }
+        }else{
+            this.$confirm('请输入正确的电话号码', [{ text: '确定' }]);
+            
+        }
+    },
+    login(){
+
+    }
     }
 }
 </script>
@@ -172,7 +229,17 @@ html{
           .weixin{
               height: 90px;
               width: 100%;
-             border-bottom: 1px solid #d0d5da;;
+              padding-top: 5px;
+             border-bottom: 1px solid #d0d5da;
+             .icon{
+                 text-align: center;
+                 
+             }
+             .text{
+                 text-align: center;
+                     color: #333;
+                     font-size: 14px;
+             }
           }
       }
       .content{
@@ -236,7 +303,12 @@ html{
                     color: #fff;
                     text-align: center;
                     line-height: 42px;
-                        font-size: 14px;
+                    font-size: 14px;
+                    cursor: pointer;
+                  }
+                  .noclick{
+                      background:#c8c9cc;
+                     color: #fff;
                   }
                   input{
                       height: 100%;
@@ -278,6 +350,7 @@ html{
                   }
               }
               .form-item-box-four{
+                  cursor: pointer;
                   width: 100%;
                   height: 42px;
                   font-size: 16px;

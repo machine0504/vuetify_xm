@@ -50,7 +50,7 @@ export default {
 				total: 0 //总数
 		},
     selected:[],
-    moneyTest:false
+    moneyTesta:false
       }
   },
   mounted(){
@@ -68,11 +68,11 @@ export default {
         }
     },
     ceshibox(show){
-      this.moneyTest = show
+      this.moneyTesta = show
     },
     searchFn2(){
-     
-      this.moneyTest = true
+      
+      this.moneyTesta = true
     },
 
     searchFn1(){},
