@@ -47,7 +47,7 @@
             @click="deleteImg($event, item1.wjxh)"
           />
         </v-col>
-        <v-col cols="4" lg="2" xl="1" v-if="uploadAble">
+        <v-col cols="4" lg="2" xl="1" v-if="uploadAble&&!disXcz&&!disSfz">
           <div class="upload" @click="takePhoto">
             <img src="../../assets/add.png" alt />
           </div>
@@ -267,7 +267,10 @@ export default {
       compressNum: 0.1, //压缩比列,
       //高拍仪数据
       carmerData: null,
-      externalDevices:null
+      externalDevices:null,
+      //不用在附件资料那里在单独上传身份证、现场照
+      disSfz:false,
+      disXcz:false,
     };
   },
   props: {
@@ -300,6 +303,12 @@ export default {
       type: Boolean,
       default: false,
     },
+    modulesData:{
+      type: Object,
+      default: () => {
+        return {};
+      },
+    }
   },
   watch: {
     machineCode(val) {
@@ -315,7 +324,25 @@ export default {
       this.$previewRefresh();
     },
   },
-  created() {
+   created() {
+    if(this.wjmc.indexOf('现场照')!=-1){
+      this.disXcz=true
+      // this.disSfzAndXcz=true
+      // if(this.$bit.isAgentFn(this.modulesData)=='否'&&this.$bit.isMiddlemanFn(this.modulesData)=='否'){
+      //   this.disSfzAndXcz=true
+      // }else{
+      //   this.disSfzAndXcz=false
+      // }
+    }else{
+      this.disXcz=false
+    }
+    if(this.wjmc.indexOf('身份证')!=-1){
+      if(this.$bit.isAgentFn(this.modulesData)=='否'&&this.$bit.isMiddlemanFn(this.modulesData)=='否'){
+        this.disSfz=true
+      }else{
+        this.disSfz=false
+      }
+    }
     this.cordovash = this.$app();
     if (/iphone/i.test(navigator.userAgent)) {
       this.platform = true;
