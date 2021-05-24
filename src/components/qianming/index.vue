@@ -17,19 +17,22 @@
         <v-btn
           large
           @click="closeFn"
-          style="margin-right: 20px;background-color: #82b1ff;color: #fff;"
+          style="margin-right: 20px; background-color: #82b1ff; color: #fff"
           v-if="!name"
-        >返回</v-btn>
+          >返回</v-btn
+        >
         <v-btn
           large
           @click="overwrite"
-          style="margin-right: 20px;background-color: #ff5252;color: #fff;"
-        >重签</v-btn>
+          style="margin-right: 20px; background-color: #ff5252; color: #fff"
+          >重签</v-btn
+        >
         <v-btn
           large
           @click="saveImg"
-          style="margin-right: 20px;background-color: #1976d2;color: #fff;"
-        >确认</v-btn>
+          style="margin-right: 20px; background-color: #1976d2; color: #fff"
+          >确认</v-btn
+        >
       </v-col>
     </v-row>
     <!--    <h3>签名预览</h3>
@@ -57,11 +60,11 @@ export default {
       linewidth: 3,
       isDraw: false, //签名标记,
       src: "",
-      name:"",
-      ywbh:""
+      name: "",
+      ywbh: "",
     };
   },
-  async mounted() {	
+  async mounted() {
     let canvas = this.$refs.canvasF;
     canvas.height = 350;
     canvas.width = document.body.clientWidth;
@@ -191,22 +194,48 @@ export default {
       this.src = "";
     },
     //保存
-    saveImg() {
-    /*eslint-disable*/
-    //盐城-单位读取钥匙盘
-    // if(window.baseConfig.versionType.indexOf('盐城')!==-1&&JSON.parse(localStorage.getItem('_userinfo')).dqdwlb!='有房家庭'){
-    //   var tyshxydm=JSON.parse(localStorage.getItem('_userinfo')).dwinfo.zjhm
-    //   var ret = gxcaPKI.getCertInfoByOid("OID.2.5.4.1");
-    //   if(ret.code == "0"){
-    //     var certinfo=ret.certinfo
-    //   }else{
-    //     this.$confirm(ret.errMsg + ",code["+ret.code+"].014MDX",[{
-    //       text:'知道啦'
-    //     }])
-    //   }
-    // }
-      this.src = this.$refs.canvasF.toDataURL("image/png");
-      this.closeFn(null, this.src);
+    async saveImg() {
+      /*eslint-disable*/
+      //盐城-单位读取钥匙盘
+      // if (
+      //   window.baseConfig.versionType.indexOf("盐城") !== -1 &&
+      //   JSON.parse(localStorage.getItem("_userinfo")).dqdwlb != "有房家庭"
+      // ) {
+      //   var tyshxydm = JSON.parse(localStorage.getItem("_userinfo")).dwinfo
+      //     .zjhm;
+      //   var ret = gxcaPKI.signPkcs1("jsgxca", 1);
+      //   if (ret.code == "0") {
+      //     var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1");
+      //     if (retval.code == "0") {
+      //       var certinfo = retval.certinfo;
+      //       await this.$http
+      //         .post("/jgdzqz/tlbcdzqzQyKey", {
+      //           tyshxydm: tyshxydm,
+      //           ywbh: this.ywbh,
+      //           certinfo: certinfo,
+      //         })
+      //         .then((res) => {
+      //           this.src = this.$refs.canvasF.toDataURL("image/png");
+      //           this.closeFn(null, this.src);
+      //         });
+      //     } else {
+      //       this.$confirm(retval.errMsg + ",code[" + retval.code + "].014MDX", [
+      //         {
+      //           text: "知道啦",
+      //         },
+      //       ]);
+      //     }
+      //   } else {
+      //     this.$confirm("err=" + ret.errMsg + " code=" + ret.code, [
+      //       {
+      //         text: "知道啦",
+      //       },
+      //     ]);
+      //   }
+      // } else {
+        this.src = this.$refs.canvasF.toDataURL("image/png");
+        this.closeFn(null, this.src);
+      // }
     },
     //返回
     closeFn(e, res) {

@@ -415,6 +415,9 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 .bit-table-2.v-data-table td{
 	font-size:15px;
 }
+.bit-table-2.v-data-table td.nowrap{
+	white-space: nowrap;
+}
 .bit-table-2.v-data-table td .v-data-table__mobile-row__header{
 	font-size:16px;
 	color: rgba(0,0,0,0.8);
