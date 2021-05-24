@@ -59,7 +59,7 @@
           text
           @click="
             () => {
-              $router.replace('/');
+              $router.go(-1);
             }
           "
           color="primary"

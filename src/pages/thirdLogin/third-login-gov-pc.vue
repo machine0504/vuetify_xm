@@ -4,13 +4,13 @@
             <div class='content'>
                 <div class='logo'></div>
                 <div class='title-box'>
-                    <div class='titel-box-one'>线上苏小登,盐城诚E登</div>
-                    <div class='titel-box-two'>盐城市不动产登记、交易、纳税一体化平台</div>
+                    <div class='titel-box-one'>{{titelObj.titelTextOne}}</div>
+                    <div class='titel-box-two'>{{titelObj.titelTextTwo}}</div>
                 </div>
             </div>
         </div>
         <div class='content-box'>
-            <div class='right-hover'>
+            <div class='right-hover' v-if="dqCity.indexOf('盐城')!=-1">
                 <div class='weixin'>
                     <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-account-group</v-icon></div>
                     <div class='text'>微信公众号</div>
@@ -40,25 +40,33 @@
                 <div class='login-box'>
                     <div class='form-box'>
                         <div class='form-item-box'>
-                            <div class='form-item-children-box active'>个人登录</div>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>个人登录</div>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>企业登录</div>
                         </div>
-                        <div class='form-item-box-two'>
+                        <div class='form-item-box-two' v-if='activeindex==1'>
                             <input type="text" v-model='phone'  placeholder='请输入手机号码' />
                         </div>
-                        <div class='form-item-box-two'>
+                        <div class='form-item-box-two' v-if='activeindex==1'>
                             <div class='input'>
-                                <input type="text" v-model='text'  placeholder='请输入验证码' />
+                                <input type="text" v-model='code'  placeholder='请输入验证码' />
                             </div>
                             <div class='button' @click='testphone' v-if="noteCodeText== '重新获取' || this.noteCodeText == '点击获取'">
                              {{noteCodeText}}
                             </div>
                             <div class='button noclick' v-else> {{noteCodeText}}</div>
                         </div>
+                        <div class='form-item-box-two' v-if='activeindex==2'>
+                            <input type="text" v-model="username"  placeholder='请输入账号' />
+                        </div>
+                        <div class='form-item-box-two' v-if='activeindex==2'>
+                            <input type="text" v-model="password"  placeholder='请输入密码' />
+                        </div>
                         <div class='form-item-box-three'>
                             <div class='font-left' @click="goPage">用户注册</div>
                             <div class='font-right' @click='forgetPassworld'>密码找回</div>
                         </div>
-                        <div class='form-item-box-four' @click='login'>登录</div>
+                        <div class='form-item-box-four' @click='login' v-if='activeindex==1'>登录</div>
+                        <div class='form-item-box-four' @click='logintwo' v-if='activeindex==2'>登录</div>
                     </div>
                 </div>
             </div>
@@ -68,30 +76,23 @@
                 <div class='ul-left ul-left-one'>
                     <div class='ul-li'>
                         <span style='float:left'><v-icon class='test' largecolor="blue darken-2">mdi-calendar-text-outline</v-icon>政策法规</span>
-                         <span class='more' style='float:right'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
+                         <span class='more' style='float:right' @click='openWeb(1)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
                     </div>
-                    <div class='ul-li ui-li-item'>
-                        <span style='float:left'>政策法规</span>
-                         <span style='float:right;color:#999'>2021-05-11</span>
+                    <div class='ul-li ui-li-item' v-for='item in listInfoOne' :key='item.url' @click='openInfo(item)'>
+                        <span style='float:left'>{{item.text}}</span>
+                         <span style='float:right;color:#999'>{{item.date}}</span>
                     </div>
                 </div>
                  <div class='ul-left'>
                      <div class='ul-li'>
-                        <span style='float:left'><v-icon class='test' largecolor="blue darken-2">mdi-calendar-text-outline</v-icon>政策法规</span>
-                         <span class='more' style='float:right'>通知公告<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
+                        <span style='float:left'><v-icon class='test' largecolor="blue darken-2">mdi-calendar-text-outline</v-icon>通知公告</span>
+                         <span class='more' style='float:right' @click='openWeb(2)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
                     </div>
-                     <div class='ul-li ui-li-item'>
-                        <span style='float:left'>政策法规</span>
-                         <span style='float:right;color:#999'>2021-05-11</span>
+                     <div class='ul-li ui-li-item' v-for='item in listInfotwo' :key='item.url' @click='openInfo(item)'>
+                        <span style='float:left'>{{item.text}}</span>
+                         <span style='float:right;color:#999'>{{item.date}}</span>
                     </div>
-                    <div class='ul-li ui-li-item'>
-                        <span style='float:left'>政策法规</span>
-                         <span style='float:right;color:#999'>2021-05-11</span>
-                    </div>
-                    <div class='ul-li ui-li-item'>
-                        <span style='float:left'>政策法规</span>
-                         <span style='float:right;color:#999'>2021-05-11</span>
-                    </div>
+                   
                  </div>
             </div>
         </div>
@@ -102,6 +103,8 @@
 import img1 from '../../assets/yancheng1.jpg'
 import img2 from '../../assets/yancheng2.jpg'
 import img3 from '../../assets/yancheng3.jpg'
+
+import { loginApi } from "../../apis/login-login";
 export default {
     name:'logingov',
     inject:['showOverlayCity','hideOverlayCity'],
@@ -110,18 +113,92 @@ export default {
             phone:'',
             model: 0,
             imgs:[img1,img2,img3],
-            text:'',
-            noteCodeText:"点击获取"
-
+            noteCodeText:"点击获取",
+            uuid:"",
+            code:'',
+            
+            activeindex:1,
+            username:'',
+            password:'',
+            dqCity:'',
+            titelObj:{
+                titelTextOne:'线上苏小登,盐城诚E登',
+                titelTextTwo:'盐城市不动产登记、交易、纳税一体化平台',
+            },
+             listInfoOne:[
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/ztzl/bdczl/zcfg/202101/t20210118_1020104.htm',
+                    text:'中华人民共和国民法典',
+                    date:'2021-01-18'
+                },
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/ztzl/bdczl/zcfg/201905/t20190531_790923.htm',
+                    text:'江苏省不动产登记条例',
+                    date:'2019-05-31'
+                },
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/ztzl/bdczl/zcfg/201710/t20171023_581542.htm',
+                    text:'最高人民法院关于适用《中华人民共和国物权法》若干问题的解释（一）',
+                    date:'2021-05-19'
+                },
+                ],
+            listInfotwo:[
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/tzgg/202105/t20210521_1071792.htm',
+                    text:'《盐城市林木资源收储交易管理办法》专家咨询服务询价采购公告',
+                    date:'2021-05-20'
+                },
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/tzgg/202105/t20210520_1071216.htm',
+                    text:'盐城市规划展览馆零星维修工程中标公示',
+                    date:'2021-05-19'
+                },
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/tzgg/202105/t20210519_1070730.htm',
+                    text:'《基于“互联网+”的自然资源遥感动态监测平台项目》中标（成交）结果公告',
+                    date:'2021-05-19'
+                },
+                ],
+            webUrl1 :"http://zrzy.jiangsu.gov.cn/yc/gtzx/ztzl/bdczl/zcfg/",
+            webUrl2 :'http://zrzy.jiangsu.gov.cn/yc/gtzx/gzdt/'
         }
+    },
+    mounted(){
+         this.dqCity = window.baseConfig.versionType
+         console.log()
+         if( this.dqCity.indexOf('连云港')!=-1){
+             this.titelObj={
+                 titelTextOne:'线上苏小登,连云港云征达',
+                 titelTextTwo:'连云港市不动产登记全市网上‘一窗办事’平台',
+             }
+             this.listInfotwo = [
+                 {
+                    url:'http://zrzy.jiangsu.gov.cn/lyg/gtzx/tzgg/202105/t20210524_1072697.htm',
+                    text:'连不动产【中】遗失公告2021年第520号',
+                    date:'2021-05-24'
+                },
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/lyg/gtzx/tzgg/202105/t20210521_1072524.htm',
+                    text:'连不动产【中】作废公告2021年第124号',
+                    date:'2021-05-21'
+                },
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/lyg/gtzx/tzgg/202105/t20210521_1072512.htm',
+                    text:'连不动产【中】作废公告2021年第125号',
+                    date:'2021-05-21'
+                },
+             ],
+             this.webUrl1 = 'http://zrzy.jiangsu.gov.cn/gtapp/nrglIndex.action?classID=2c9082b55a1b4d4f015a1c66e9ba005d'
+             this.webUrl2 = 'http://zrzy.jiangsu.gov.cn/lyg/gtzx/tzgg/'
+         }
     },
     methods:{
          forgetPassworld() {
       this.$router.push("/forgetPassworld");
     },
     goPage() {
-			this.showOverlayCity('/register');
-      //this.$router.replace("/register");
+		 this.showOverlayCity('/register');
+        //this.$router.replace("/register");
 			
     },
     testphone(){
@@ -145,17 +222,91 @@ export default {
             phone: this.phone
           })
           .then(res => {
-            console.log(res);
             this.uuid = res;
           });
       }
         }else{
             this.$confirm('请输入正确的电话号码', [{ text: '确定' }]);
-            
         }
     },
     login(){
-
+        if(this.code==''){
+          this.$confirm('请输入验证码', [{ text: '确定' }]);
+          return false
+        }
+         if(!/^1[3456789]\d{9}$/.test(this.phone)){
+           this.$confirm('请输入正确的电话号码', [{ text: '确定' }]);
+          return false
+        }
+        this.$http.post('/sys/login/loginWithSMSCode',{
+              "uuid":this.uuid,
+              "code":this.code,
+              "phone":this.phone
+          }).then(res => {
+            localStorage["isLogin"] = true;
+            localStorage["isToken"] = res;
+            let isLogin = Boolean(localStorage["isLogin"]);
+            this.$store.commit("isLogin", isLogin);
+            this.$store.commit("isToken", res);
+            //依据本地配置参数，跳转不同首页
+            if (this.$route.query.id === "1") {
+              this.$http.get("/v1/user/getSession").then(res => {
+                this.userid = res.userid;
+              });
+              this.$router.replace(
+                `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}`
+              );
+            } else {
+              this.$router.replace("/index");
+            }
+          })
+    },
+    async logintwo(){
+        if(this.username==''){
+            this.$confirm('请输入账号', [{ text: '确定' }]);
+            return false
+        }
+        if(this.password==''){
+            this.$confirm('请输入密码', [{ text: '确定' }]);
+            return false
+        }
+        await loginApi({ account: this.username, password: this.password }).then(async res => {
+            let deviceNo=localStorage.getItem('deviceNo')
+            await this.$bit.storage.clear();
+            await this.$bit.session.clear();
+            await this.$bit.storage.setItem('deviceNo',deviceNo)
+            await this.$bit.storage.setItem('isLogin', true);
+            await this.$bit.storage.setItem('isToken', res);
+            let isLogin = Boolean(localStorage["isLogin"]);
+            this.$store.commit("isLogin", isLogin);
+            this.$store.commit("isToken", res);
+            //依据本地配置参数，跳转不同首页
+              //登陆之后 有目标路由就跳往目标路由
+              //获取用户信息
+              await this.$api.getGrInfo().then(async res => {
+                //存到vuex
+								res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                await this.$store.commit("userInfo/set", res);
+								if (this.$route.query._id) {
+                  this.userid = res.userid;
+                  this.$router.replace(
+                    `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`
+                  );
+                } else {
+                  this.$router.replace("/index");
+                }
+              });
+          })
+    },
+    openInfo(item){
+        window.open(item.url)
+    },
+    openWeb(index){
+        if(index==1){
+            window.open(this.webUrl1)
+        }else{
+             window.open(this.webUrl2)
+        }
     }
     }
 }
@@ -277,6 +428,7 @@ html{
                       margin-right: 15px;
                       text-align: center;
                       font-size: 16px;
+                      float: left;
                   }
                   .active{
                       
@@ -394,12 +546,17 @@ html{
                   border-bottom: 1px solid #d0d5da;
                   .more{
                       color: #999;
+                      cursor: pointer;
                   }
+                  
               }
               .ui-li-item{
                   border-bottom: 1px dashed #d0d5da;
                   font-size: 14px;
-                 
+                 cursor: pointer;
+              }
+              .ui-li-item :hover{
+                  color: #1d87d1;
               }
           }
           
