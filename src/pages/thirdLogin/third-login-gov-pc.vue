@@ -88,10 +88,12 @@
                         <div class='form-item-box-four' @click='login' v-if='activeindex==1'>登录</div>
                         <div class='form-item-box-four' @click='logintwo' v-if='activeindex==2'>登录</div>
                         <div  class='form-third-box'>
-                            <div class='form-third-box-item' @click='lognJszw'>
+                            <div v-if='activeindex==1' class='form-third-box-item' @click='lognJszw'>
                                 <img src='../../assets/jszw.png' />
                             </div>
-                            
+                            <div v-if='activeindex==2' class='form-third-box-itemtwo' @click='lognJszw'>
+                                <img src='../../assets/shuzizhengshu.png' />
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -614,6 +616,16 @@ html{
                       margin-right: 10px;
                       img{
                           width: 42px;
+                          height: 42px;
+                      }
+                  }
+                  .form-third-box-itemtwo{
+                      height: 42px;
+                      width: 142px;
+                      float: left;
+                      margin-right: 10px;
+                      img{
+                          width: 142px;
                           height: 42px;
                       }
                   }
