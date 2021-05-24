@@ -454,7 +454,7 @@ export default {
 				if((this.itemsFWXX.ywxl.indexOf('可售')!=-1)&&(this.itemsFWXX.xzq != "true")){
 				  this.$message.error("房屋被限制无法申请。015HZJ");
 				  return false;
-				}
+				} 
 				if(this.dqCity.indexOf('铜陵')!=-1){
 					if(this.fwqyxxData.ywxl.indexOf('已备案')!=-1||this.fwqyxxData.ywxl.indexOf('已网签')!=-1){
 						return true;
