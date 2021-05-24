@@ -121,7 +121,11 @@
       </v-btn> -->
     </v-row>
     <v-row justify="center">
-      <v-btn text to="/login" color="primary">已有帐号去登录</v-btn>
+      <v-btn text  @click="
+            () => {
+              $router.go(-1);
+            }
+          " color="primary">已有帐号去登录</v-btn>
     </v-row>
   </v-container>
 </template>

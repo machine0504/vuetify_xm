@@ -57,10 +57,11 @@ export default {
       linewidth: 3,
       isDraw: false, //签名标记,
       src: "",
-      name:""
+      name:"",
+      ywbh:""
     };
   },
-  async mounted() {
+  async mounted() {	
     let canvas = this.$refs.canvasF;
     canvas.height = 350;
     canvas.width = document.body.clientWidth;
@@ -191,6 +192,19 @@ export default {
     },
     //保存
     saveImg() {
+    /*eslint-disable*/
+    //盐城-单位读取钥匙盘
+    // if(window.baseConfig.versionType.indexOf('盐城')!==-1&&JSON.parse(localStorage.getItem('_userinfo')).dqdwlb!='有房家庭'){
+    //   var tyshxydm=JSON.parse(localStorage.getItem('_userinfo')).dwinfo.zjhm
+    //   var ret = gxcaPKI.getCertInfoByOid("OID.2.5.4.1");
+    //   if(ret.code == "0"){
+    //     var certinfo=ret.certinfo
+    //   }else{
+    //     this.$confirm(ret.errMsg + ",code["+ret.code+"].014MDX",[{
+    //       text:'知道啦'
+    //     }])
+    //   }
+    // }
       this.src = this.$refs.canvasF.toDataURL("image/png");
       this.closeFn(null, this.src);
     },

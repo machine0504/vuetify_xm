@@ -199,7 +199,7 @@ export default {
 			
     },
     forgetPassworld() {
-      this.$router.replace("/forgetPassworld");
+      this.$router.push("/forgetPassworld");
     }
   }
 };

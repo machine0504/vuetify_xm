@@ -1481,7 +1481,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 					window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm,...opts }).then(async res1 => {
 						if (res1.msg == '活体核验成功') {
 							// resolve(res1)
-							Vue.prototype.$signature().then(async base64 => {
+							Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
 								await Vue.prototype.$loading.show();
 								let arr = [{
 									zjmc: '电子签名',
@@ -1526,7 +1526,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 				}
 			} else {
 				/*不人脸识别但是要签名*/
-				Vue.prototype.$signature().then(async base64 => {
+				Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
 					await Vue.prototype.$loading.show();
 					let arr = [{
 						zjmc: '电子签名',
@@ -1583,7 +1583,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 									window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm,...opts }).then(async res1 => {
 										if (res1.msg == '活体核验成功') {
 											// resolve(res1)
-											Vue.prototype.$signature().then(async base64 => {
+											Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
 												await Vue.prototype.$loading.show();
 												let arr = [{
 													zjmc: '电子签名',
@@ -1628,7 +1628,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 								}
 							} else {
 								/*不人脸识别但是要签名*/
-								Vue.prototype.$signature().then(async base64 => {
+								Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
 									console.log(3)
 									await Vue.prototype.$loading.show();
 									let arr = [{
@@ -1660,7 +1660,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 							window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm,...opts }).then(async res1 => {
 								if (res1.msg == '活体核验成功') {
 									// resolve(res1)
-									Vue.prototype.$signature().then(async base64 => {
+									Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
 										await Vue.prototype.$loading.show();
 										let arr = [{
 											zjmc: '电子签名',
@@ -1705,7 +1705,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 						}
 					} else {
 						/*不人脸识别但是要签名*/
-						Vue.prototype.$signature().then(async base64 => {
+						Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
 							await Vue.prototype.$loading.show();
 							let arr = [{
 								zjmc: '电子签名',
@@ -1935,16 +1935,45 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 				} )
 			}
 			await saveFn( modulesData, hddy, ywxh, ywbh ).then( async res => {
-				await Vue.prototype.$api.submitData( {
-					hdxh: ywxh,
-					ywbh: ywbh,
-					yijian: '同意'
-				} ).then( res1 => {
-					resolve( res1 );
-				} ).catch( err => {
-					Vue.prototype.$loading.hide( );
-					reject( err );
-				} );
+				      /*电子云签*/
+					  if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+						await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{
+							ywbh:ywbh,
+						  }).then(async res1=>{
+							await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
+							  ywbh:ywbh,
+							  flowId:res1.flowId
+							}).then(async res2=>{
+								//电子签章文件下载
+								await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{
+									ywbh:ywbh,
+								}).then(async res3=>{
+									await Vue.prototype.$api.submitData( {
+										hdxh: ywxh,
+										ywbh: ywbh,
+										yijian: '同意'
+									} ).then( res4 => {
+										resolve( res4 );
+									} ).catch( err => {
+										Vue.prototype.$loading.hide( );
+										reject( err );
+									} );
+								})
+							})
+						  }) 
+					  }else{
+						await Vue.prototype.$api.submitData( {
+							hdxh: ywxh,
+							ywbh: ywbh,
+							yijian: '同意'
+						} ).then( res4 => {
+							resolve( res4 );
+						} ).catch( err => {
+							Vue.prototype.$loading.hide( );
+							reject( err );
+						} );
+					  }
+
 			} )
 		} )
 	} )
@@ -2227,7 +2256,7 @@ const autoUpLoadFn = async ( arr, ywbh ) => {
 			} );
 			if ( arr.length > 0 ) {
 				//上传
-				Vue.prototype.$http.all( arr.map( val => {
+				await Vue.prototype.$http.all( arr.map( val => {
 					return Vue.prototype.$http.post( "/file/upload", val, {
 						bitload: false
 					} )
