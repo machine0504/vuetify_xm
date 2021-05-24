@@ -456,7 +456,7 @@ export default {
 				  return false;
 				}
 				if(this.dqCity.indexOf('铜陵')!=-1){
-					if(this.fwqyxxData.ywxl.indexOf('已备案')!=-1){
+					if(this.fwqyxxData.ywxl.indexOf('已备案')!=-1||this.fwqyxxData.ywxl.indexOf('已网签')!=-1){
 						return true;
 					}
 				}
