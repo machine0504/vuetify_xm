@@ -531,7 +531,7 @@ export default {
               this.ywbh,
               this.carmerData
             );
-            await this.dealImage('data:image/jpeg;base64,'+this.carmerData, 1400, (dataurl) =>{
+            await this.$bit.dealImage('data:image/jpeg;base64,'+this.carmerData, 1400, (dataurl) =>{
                   this.uploadImg(dataurl);
             });
           });
