@@ -1,5 +1,5 @@
 <template>
-	<div class="bit-page-container">
+	<div class="bit-page-container" v-if="!isLoad">
 		<!-- 横向滚动区域 -->
 		<div class="scroll-area" ref="scrollRef">
 			<template v-if="pageSetData.scrollArea.show">
@@ -20,12 +20,10 @@
 				<div class="search-div">
 					<div class="r" v-if="pageSetData.searchArea.show">
 						<template>
-							<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
-							<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-							<bit-input class="search-input" v-model="searchData.hdjdydm" required auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input" v-model="searchData[search.value]" required auto-grow :label="search.label" :placeholder="'请输入'+search.label"></bit-input>
 						</template>
 						<template>
-							<v-btn class="mb-1 ml-2 mt-1" color="primary">
+							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="cs">
 								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 10px">mdi-card-account-details-outline</v-icon>
 								读卡
 							</v-btn>
@@ -40,7 +38,7 @@
 			<!-- 切换区域 -->
 			<div class="switch-area" ref="switchRef">
 				<div class="switch-div" v-if="pageSetData.switchArea.show">
-					<v-switch class="bit-list-switch" label="住宅+车库(车位)" v-model="csbtn"></v-switch>
+					<v-switch :disabled="listData.length<2" class="bit-list-switch" label="住宅+车库(车位)" v-model="multipleMode"></v-switch>
 				</div>
 			</div>
 			<!-- 结果区域 -->
@@ -57,8 +55,25 @@
 				hide-default-footer
 				v-tablePullLoading:[listLoad]="pullLoadingFn"
 				>
+				<!-- 多选 -->
+				<template v-slot:item.multipleSelect="{item}">
+					<template v-if="multipleMode">
+						<bit-checkbox v-model="listSelectArr" :items="[{text:'',value:item}]"></bit-checkbox>
+					</template>
+				</template>
+				<!-- 操作 -->
+				<template v-slot:item.btns>
+					<v-btn class="mb-1 mx-1 mt-1" color="primary">
+						申请
+						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+					</v-btn>
+					<v-btn class="mb-1 mx-1 mt-1" color="primary">
+						在线匹配
+						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+					</v-btn>
+				</template>
 				<template v-slot:item.btn1="{ item }">
-					<template v-if="csbtn">
+					<template v-if="multipleMode">
 						<bit-checkbox radio v-model="item.sfcjdyyw" :items="[{text:'是',value:'是'},{text:'否',value:'否',color:'#ff5252'}]"></bit-checkbox>
 					</template>
 					<template v-else>
@@ -66,16 +81,13 @@
 					</template>
 					
 				</template>
-				<template v-slot:item.btn="{ item }">
-					<template v-if="csbtn">
-						<bit-checkbox  v-model="cs1" :items="[{text:'选择',value:item}]"></bit-checkbox>
-					</template>
-					<template v-else>
-						<v-btn class="mb-1 ml-2 mt-1" color="primary">
-							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
-							测试
-						</v-btn>
-					</template>
+				
+				<!-- 未获取到或匹配到数据 -->
+				<template v-slot:no-data>
+					<bit-empty tip=""></bit-empty>
+				</template>
+				<template v-slot:no-results>
+					<bit-empty tip=""></bit-empty>
 				</template>
 				</v-data-table>
 			</div>
@@ -108,284 +120,49 @@ export default {
 			nameExit,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
-			ywdy:{
-				hddy:{
-					llywmc:'现房'
-				}
-			},
-			searchData:{
-				
-			},
-			pageSetData:{
-				scrollArea:{
-					show:true,
-					text:'测试的滚动区域'
-				},
-				tipArea:{
-					show:true,
-					text1:'王小天（XXXXX经纪中介服务有限公示）请您授权',
-					text2:'一体化业务',
-				},
-				searchArea:{
-					show:true
-				},
-				switchArea:{
-					show:true
-				},
-				btnArea:{
-					show:true,
-					tip:'请仔细核对以上信息',
-					btns:[
-						{
-							text:'不同意',
-							color:'error',
-							fn:()=>{
-								console.log(this.resultRefH)
-							}	
-						},
-						{
-							text:'同意',
-							icon:'mdi-magnify',
-							fn:()=>{
-								console.log(2)
-							}	
-						}
-					]
-				}
-			},
+			isLoad:true,
+			ywdy:{},
+			ywxh:'',
+			searchData:{},
+			pageSetData:{},
 			resultRefH:0,
-			csbtn:false,
+			multipleMode:false,
 			listLoad:false,
-			cs1:[],
-			headers:[
-				{
-					text:'测试1',
-					align: 'center',
-					value: 'cs1'
-				},
-				{
-					text:'测试2',
-					align: 'center',
-					value: 'cs2'
-				},
-				{
-					text:'测试3',
-					align: 'center',
-					value: 'cs3'
-				},
-				{
-					text:'测试3',
-					align: 'center',
-					value: 'cs3'
-				},
-				{
-					text:'测试3',
-					align: 'center',
-					value: 'btn1'
-				},
-				{
-					text:'测试5',
-					align: 'center',
-					value: 'btn'
-				}
-			],
-			listData:[
-				{
-					cs1:'测试11',
-					cs2:'测试11',
-					cs3:'测试11',
-				},
-				{
-					cs1:'测试22',
-					cs2:'测试22',
-					cs3:'测试22',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				},
-				{
-					cs1:'测试33',
-					cs2:'测试33',
-					cs3:'测试33',
-				}
-			]
+			headers:[],
+			listData:[],
+			listSelectArr:[]
 		};
 	},
-	created() {
-		queryListFn.init(this);
+	async created() {
+		if(this.$route.query.ywxh){
+			this.ywxh = this.$route.query.ywxh;
+			queryListFn.init(this);
+		}else{
+			await this.$confirm('YWXH不存在!005WXT',[{text:'知道了',onPress:async ()=>{
+				await this.$bit.router.back();
+			}}])
+		}
+		
 	},
-	watch: {},
+	watch: {
+		multipleMode(nVal,oVal){
+			if(nVal===true){
+				this.headers.unshift({text: '',align: 'center',value: 'multipleSelect'})
+			}else{
+				let index = this.headers.findIndex((val)=>{val.value==='multipleSelect'});
+				console.log(index)
+				this.headers.splice(index,index>=0?index:0);
+			}
+		}
+	},
+	computed:{},
 	mounted() {
-		this.init();
+		queryListFn.getYwdyFn();
 	},
 	methods: {
 		cs(){
-			console.log(this.listData[0],this.cs1)
-		},
-		init(){
-			queryListFn.pageSetInitFn();
+			console.log(1,this.searchData)
+			queryListFn.cs();
 		},
 		//上拉加载
 		pullLoadingFn(){
