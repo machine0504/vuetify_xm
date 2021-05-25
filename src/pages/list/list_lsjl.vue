@@ -51,12 +51,8 @@
 					<template v-slot:item.btns="{ item }">
 						<!-- 历史记录 -->
 						<template>
-							<v-btn v-if="item.hdmc == '申请'&&isFQR(item)" class="ml-1 l0" color="error" @click="cancelFn(item)">
-								取消
-								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
-							<v-btn v-if="item.hdmc == '受理'&&isFQR(item)&&(item.sjywmc.indexOf('抵(买卖)') == -1||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是'))" class="ml-1 l0" color="error" @click="revokeFn(item)">
-								撤回
+							<v-btn v-if="lcArr.indexOf(item.hdmc)!=-1&&isFQR(item)&&(item.sjywmc.indexOf('抵(买卖)') == -1||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是'))" class="ml-1 l0" color="error" @click="revokeFn2(item)">
+								撤件
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
@@ -91,6 +87,7 @@ export default {
 	data() {
 		return {
 			nameExit,
+			lcArr:['申请','受理','交款','审批'],//1申请-2受理-3支付-4审批-5簿记-6出证-7归档-8办结
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad:true,
@@ -283,6 +280,10 @@ export default {
 				}
 			]);
 		},
+		//撤件
+		async revokeFn2(item){
+			console.log(item)
+		},
 		//流程进度
 		async goProcessFn(item) {
 			await this.$loading.show();
@@ -301,11 +302,7 @@ export default {
 				this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			}else {
 				if(this.grInfo.dwinfo.dwlb=='资规局'||this.grInfo.dwinfo.dwlb=='住建/房管'||this.grInfo.dwinfo.dwlb=='法院'){
-					if(item.cdly=='tl'){
-						this.$bit.router.push('/detail_tlxx', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-					}else{
-						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-					}
+					this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if(item.xgrqllb.split(',')[3]=='经纪企业'&&item.sjywmc.indexOf('抵(抵押)')==-1&&item.jfjfz!='是'){
 					this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if(item.llywmc.indexOf('现房')!=-1){

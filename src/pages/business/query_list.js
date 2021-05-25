@@ -4,7 +4,15 @@ export default {
 	//初始化
 	init:function(_this_){
 		_this = _this_;
-		console.log(this)
+		if(_this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+			_this.searchData.grqch = _this.grInfo.grqch;
+			_this.searchData.zjhm = _this.grInfo.zjhm;
+			_this.searchData.dqdwlb = _this.grInfo.dwinfo.dwlb;
+		}else{
+			_this.searchData.grqch = _this.grInfo.dwinfo.dwqch;
+			_this.searchData.zjhm = _this.grInfo.dwinfo.zjhm;
+			_this.searchData.dqdwlb = _this.grInfo.dwinfo.dwlb;
+		}
 	},
 	//页面区域显示设置
 	pageSetAreaShowFn:function(){
@@ -20,7 +28,7 @@ export default {
 			},
 			searchArea:{
 				show:true,
-				keywordArr:[{label:'全称',value:'grqch'},{label:'证件号码',value:'zjhm'},{label:'不动产单元号',value:'hdjdydm'}]
+				keywordArr:[{label:'全称',value:'grqch'},{label:'证件号码',value:'zjhm'}]
 			},
 			switchArea:{
 				show:true
@@ -32,7 +40,7 @@ export default {
 					{
 						text:'申请',
 						fn:()=>{
-							console.log(this.resultRefH)
+							console.log(_this.listSelectArr)
 						}	
 					}
 				]
@@ -56,7 +64,7 @@ export default {
 		if(_this.ywdy){
 			if(_this.ywdy.hddy.sjywmc.indexOf('存量房')!=-1||_this.ywdy.hddy.sjywmc.indexOf('现房')!=-1){
 				_this.headers = [
-					{text: '权利人',align: 'center',value: 'grqch'},
+					{text: ' 权利人 ',align: 'center',value: 'grqch'},
 					{text: '坐落',align: 'center',value: 'zl'},
 					{text: '是否已查封',align: 'center',value: 'sfcf'},
 					{text: '是否已抵押',align: 'center',value: 'sfdy'},
@@ -80,6 +88,9 @@ export default {
 	},
 	//获取业务定义
 	getYwdyFn:async function (callback){
+		_this.listLoad = true;
+		_this.isLoad = true;
+		await _this.$loading.show();
 		await _this.$api.getYwdy({ ywmcxh: _this.ywxh }).then(async res => {
 				_this.ywdy = res;
 				if (_this.ywdy.ywxl.length == 0) {
@@ -88,34 +99,35 @@ export default {
 				await this.headersFn();
 				await this.pageSetAreaShowFn();
 				await this.getListDataFn();
-				_this.isLoad = false;
+				let timer = setTimeout(()=>{
+					clearTimeout(timer);
+					this.pageSetAreaHeightFn();
+				},0)
 				if (callback) {
 					callback();
 				}
 			});
 	},
 	//获取列表数据
-	getListDataFn:function(){
-		_this.listData = [
-			{
-				grqch:'王小天',
-				zl:'成都市新津区希望路66号',
-				sfcf:'否',
-				sfdy:'是',
-				hdjdydm:'1254632545GB5478965412358745',
-				ghyt:'住宅',
-				bz:'贷款买房',
-			},
-			{
-				grqch:'王小天1',
-				zl:'成都市新津区希望路66号1',
-				sfcf:'否',
-				sfdy:'是',
-				hdjdydm:'1254632545GB5478965412358741',
-				ghyt:'住宅1',
-				bz:'贷款买房1',
-			}
-		]
+	getListDataFn:async function(){
+		let url;
+		let postData = {..._this.searchData, ywxh: _this.ywxh, ..._this.tablePageData,...{dqdwlb:_this.grInfo.dqdwlb,llywmc:_this.ywdy.hddy.llywmc}}
+		if(_this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
+			postData.houseType = '存量房';
+			url = '/v2/business/bdc/house/list';
+		}else if(_this.ywdy.hddy.llywmc.indexOf('现房') != -1){
+			url = '/spxf/business/house/list';
+		}else if(_this.ywdy.hddy.llywmc.indexOf('期房') != -1){
+			url = '/businesslpb/getLpbZh1';
+		}
+		
+		//获取数据
+		await _this.$http.post(url,postData,{ bitload: false }).then(async res=>{
+			_this.listData = res.filter(val=>{val.uuid = _this.$bit.uuid(); return val;});
+			_this.listLoad = false;
+			_this.isLoad = false;
+			await _this.$loading.hide();
+		})
 	},
 	//存量房获取数据
 	getClfDataFn:function(){

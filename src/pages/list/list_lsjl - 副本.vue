@@ -1,33 +1,47 @@
 <template>
-	<div class="page-list px-4 py-3">
+	<div class="page-list px-4 py-3" v-if="!isLoad">
+		<!-- 提示信息 -->
+		<template>
+			<div class="tip-div" ref="tipDiv">
+				<!-- <template v-if="isMiddleman">
+					<span>{{zjrData.userinfo.grqch}}({{zjrData.dwinfo.dwqch}})邀请您授权!</span>
+					<span>{{nameExit(ywdy.hddy.sjywmc)}}</span>
+				</template> -->
+			</div>
+		</template>
 		<!-- 查询 -->
-		<!-- <template>
-			<div class="search-div">
+		<template>
+			<div class="search-div" ref="searchDiv">
 				<div class="r">
-					<template>
-						<bit-input class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input>
-					</template>
-					
+					<bit-input class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号"></bit-input>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
 					</v-btn>
 				</div>
 			</div>
-		</template> -->
+		</template>
+		<!-- 多选 -->
+		<template>
+			<div ref="selectDiv" class="select-div">
+			</div>
+		</template>
 		<!-- 查询结果 -->
 		<template>
-			<div class="result-div mt-1 mt-md-4 mt-lg-8">
+			<div ref="resultDiv" class="result-div mt-1 mt-md-3 mt-lg-3" v-pullLoading:[listLoad]="pullLoadingFn">
 				<v-data-table
 					class="bit-table"
 					:headers="headers"
 					:items="listData"
-					item-key="hdjdydm"
+					item-key="uuid"
 					:page="pageData.currPageNo"
-					:items-per-page="pageData.pageSize"
+					:items-per-page="this.listData.length"
 					mobile-breakpoint="960"
 					hide-default-footer
 					fixed-header
+					:show-select="showSelect"
+					:single-select="false"
+					v-model="selected"
 				>
 					<!-- 业务名称 -->
 					<template v-slot:item.sjywmc="{ item }">
@@ -41,7 +55,7 @@
 								取消
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
-							<v-btn v-if="item.hdmc == '受理'&&isFQR(item)&&item.sjywmc.indexOf('抵(买卖)') == -1" class="ml-1 l0" color="error" @click="revokeFn(item)">
+							<v-btn v-if="item.hdmc == '受理'&&isFQR(item)&&(item.sjywmc.indexOf('抵(买卖)') == -1||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是'))" class="ml-1 l0" color="error" @click="revokeFn(item)">
 								撤回
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
@@ -55,7 +69,7 @@
 							</v-btn>
 						</template>
 					</template>
-				
+									
 					<!-- 未获取到或匹配到数据 -->
 					<template v-slot:no-data>
 						<bit-empty tip=""></bit-empty>
@@ -66,7 +80,6 @@
 				</v-data-table>
 			</div>
 		</template>
-		
 	</div>
 </template>
 
@@ -78,39 +91,68 @@ export default {
 	data() {
 		return {
 			nameExit,
-			isLoad:true,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
+			isLoad:true,
+			listLoad:true,
 			pageData:{
-				currPageNo: 2, //当前页
-				pageSize: 10, //每页显示多少
+				currPageNo: 1, //当前页
+				pageSize: 20, //每页显示多少
 				pageTotal: 0, //总页数
 				total: 0 //总数
 			},
 			headers: [],
 			listData:[],
+			showSelect: false,
+			selected: [],
 			searchData:{
 				grqch:'',
 				dqdwlb:'',
 				zjhm:'',
-				ywbh:''
+				zl:''
 			},
-			
+			btnType:{},
+			zjrData:{},
 		};
 	},
-	created() {
-		
-	},
-	watch: {
-		
-	},
+	created() {},
+	watch: {},
 	async mounted() {
+		this.isLoad = true;
+		if(this.$bit.deviceType=='Mobile'){
+			let size1 = Math.ceil(window.innerHeight/300)+2;
+			console.log('pagesize',size1)
+			this.pageData.pageSize = size1>5?size1:5;
+		}else{
+			let size2 = Math.ceil(window.innerHeight/50)+2;
+			console.log('pagesize',size2)
+			this.pageData.pageSize = size2>20?size2:20;
+		}
 		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
 		next();
 	},
 	methods: {
+		//上拉加载
+		async pullLoadingFn(){
+			if(this.listLoad==false){
+				await this.$loading.show();
+				this.pageData.currPageNo++;
+				this.listLoad = true;
+				let getData = {
+					rows: this.pageData.pageSize,
+					page: this.pageData.currPageNo,
+					type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1 ? '' : 'company',
+					query: {...this.searchData}
+				}
+				await this.$api.getHandleBussDataList(getData).then(async res=>{
+					this.listData = [...this.listData,...res.rows];
+					await this.$loading.hide();
+					this.listLoad = false;
+				})
+			}
+		},
 		//初始化
 		async init(){
 			this.headerFn();
@@ -124,10 +166,12 @@ export default {
 				this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
 				this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 			}
-			this.getListDataFn();
+			await this.$loading.show();
+			this.getListDataFn(true);
 		},
 		//初始化header
 		headerFn(){
+			this.selected = [];
 			this.headers = [
 					{ text: '创建时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'cjsj' },
 					{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
@@ -138,31 +182,26 @@ export default {
 				];
 		},
 		//获取数据
-		async getListDataFn(callback){
+		async getListDataFn(btnFn){
 			let getData = {
 				rows: this.pageData.pageSize,
 				page: this.pageData.currPageNo,
 				type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1 ? '' : 'company',
 				query: {...this.searchData}
 			}
-			await this.$loading.show();
-			await this.$api.getHandleBussDataList(getData).then(async res => {
-					this.listData = [];
-					if (res.rows.length > 0) {
-						this.listData = res.rows;
-						this.pageData.pageSize = +res.pageSize;
-						this.pageData.currPageNo = +res.currPageNo;
-						this.pageData.pageTotal = +res.pageTotal;
-						this.pageData.total = +res.total;
-						this.isLoad = false;
-						await this.$loading.hide();
-					} else {
-						this.isLoad = false;
-						await this.$loading.hide();
-					}
-				}).catch(err => {
+			await this.$api.getHandleBussDataList(getData).then(async res=>{
+				this.listData = res.rows;
+				this.listLoad = false;
+				if(btnFn){
+					this.btnTypeFn();
+				}else{
 					this.isLoad = false;
-				});
+					await this.$loading.hide();
+				}	
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
+			
 		},
 		//搜索
 		async searchFn(){
@@ -196,7 +235,7 @@ export default {
 						isFQR = true;
 					}
 				} else {
-					if (this.grInfo.dwinfo && (this.grInfo.dwlb == '法院' || this.grInfo.dwlb == '住建/房管' || this.grInfo.dwlb == '资规')) {
+					if (this.grInfo.dwinfo && (this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
 						isFQR = true;
 					}
 				}
@@ -214,8 +253,8 @@ export default {
 					onPress: async () => {
 						await this.$loading.show();
 						await this.$api.ywCancel({ ywbh: item.ywbh, ywmcxh: item.ywmcxh }).then(async res => {
-							await this.$loading.hide();
 							await this.getListDataFn();
+							await this.$loading.hide();
 						});
 					}
 				}
@@ -262,8 +301,12 @@ export default {
 				this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			}else {
 				if(this.grInfo.dwinfo.dwlb=='资规局'||this.grInfo.dwinfo.dwlb=='住建/房管'||this.grInfo.dwinfo.dwlb=='法院'){
-					this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else if(item.xgrqllb.split(',')[3]=='经纪企业'&&item.sjywmc.indexOf('抵(抵押)')==-1){
+					if(item.cdly=='tl'){
+						this.$bit.router.push('/detail_tlxx', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					}else{
+						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					}
+				}else if(item.xgrqllb.split(',')[3]=='经纪企业'&&item.sjywmc.indexOf('抵(抵押)')==-1&&item.jfjfz!='是'){
 					this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if(item.llywmc.indexOf('现房')!=-1){
 					this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
@@ -275,38 +318,78 @@ export default {
 					this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}	
 			}
+		},
+		//按钮判断
+		btnTypeFn(){
+			this.isLoad = false;
+			//动态设置高度
+			let timer = setTimeout(()=>{
+				clearTimeout(timer);
+				let tipDivHeight = (this.$refs.tipDiv&&this.$refs.tipDiv.offsetHeight)?this.$refs.tipDiv.offsetHeight:0;
+				let btnHeight = (this.$refs.btn&&this.$refs.btn.$el.offsetHeight)?this.$refs.btn.$el.offsetHeight:0;
+				let searchDivHeight = (this.$refs.searchDiv&&this.$refs.searchDiv.offsetHeight)?this.$refs.searchDiv.offsetHeight:0;
+				let selectDivHeight = (this.$refs.selectDiv&&this.$refs.selectDiv.offsetHeight)?this.$refs.selectDiv.offsetHeight:0;
+				console.log(tipDivHeight,searchDivHeight,selectDivHeight,btnHeight);
+				this.$refs.resultDiv.style.height = `calc(100% - ${btnHeight+tipDivHeight+searchDivHeight+selectDivHeight+12}px)`;
+			},0)
+			this.$loading.hide();
 		}
 	}
 };
 </script>
 
 <style lang="scss" scoped>
-	.create-btn-div {
-		position: fixed;
-		right: 60px;
-		bottom: 30px;
-		z-index: 4;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
+.page-list{
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+.tip-div{
+	padding:0 16px;
+	text-align: center;
+	line-height: 20px;
+	span{
+		display: block;
 	}
-	.create-btn {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		background-color: #1976d2;
-		color: #fff;
-		width: 50px;
-		height: 50px;
-		border-radius: 2px;
-		overflow: hidden;
-		opacity: 1;
-		position: relative;
-		cursor: pointer;
-		margin-top: 1px;
-		font-size: 15px;
-	}
+}
+.result-div{
+	width: 100%;
+	overflow: hidden;
+	overflow-y: scroll;
+}
+.create-btn-div {
+	position: fixed;
+	right: 60px;
+	bottom: 100px;
+	z-index: 4;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+.create-btn {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: #1976d2;
+	color: #fff;
+	width: 50px;
+	height: 50px;
+	border-radius: 2px;
+	overflow: hidden;
+	opacity: 1;
+	position: relative;
+	cursor: pointer;
+	margin-top: 1px;
+	font-size: 15px;
+}
+.select-div{
+	width: 100%;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	padding-right: 16px;
+}
 @media screen and (min-width: 960px) {
 	.search-div {
 		width: 100%;
