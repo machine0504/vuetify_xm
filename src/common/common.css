@@ -411,18 +411,43 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 .bit-table-2.v-data-table thead tr:last-child th{
 	font-size:16px;
 	color: rgba(0,0,0,0.8);
+	white-space: nowrap;
 }
 .bit-table-2.v-data-table td{
-	font-size:15px;
+	font-size:16px;
 }
 .bit-table-2.v-data-table td.nowrap{
 	white-space: nowrap;
 }
+.bit-table-2.v-data-table .v-data-table__mobile-row{
+	min-height: 30px;
+	align-items:flex-start;
+	padding: 0 4px;
+}
+.bit-table-2.v-data-table .v-data-table__mobile-row:last-child{
+	align-items:center;
+}
 .bit-table-2.v-data-table td .v-data-table__mobile-row__header{
 	font-size:16px;
 	color: rgba(0,0,0,0.8);
+	white-space: nowrap;
+	padding: 6px 0;
+	margin-right: 9%;
+}
+.bit-table-2.v-data-table td .v-data-table__mobile-row__cell{
+	word-break: break-all;
+	padding: 6px 0;
+}
+.bit-table-2.v-data-table tbody tr td.v-data-table__mobile-row:last-child{
+	border-bottom: thin solid rgba(0, 0, 0, 0.5) !important;
+}
+.bit-table-2.v-data-table tbody tr td:not(.v-data-table__mobile-row){
+	border-bottom: thin solid rgba(0, 0, 0, 0.12) !important;
 }
 
+.bit-table-2-btn.v-btn:not(.v-btn--round).v-size--default{
+	padding: 0 12px;
+}
 /* bit-snackbar */
 .bit-snackbar.v-snack--top{
 	top: 20%;

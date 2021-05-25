@@ -192,7 +192,14 @@ export default [ {
 		meta: {
 			auth: true
 		}
-	}, {
+	},  {
+		path: '/list_history',
+		name: 'list_history',
+		component: ( ) => import( '@/pages/list/list_history.vue' ),
+		meta: {
+			auth: true
+		}
+	},{
 		path: '/list_qf',
 		name: 'list_qf',
 		component: ( ) => import( '@/pages/list/list_qf' ),
