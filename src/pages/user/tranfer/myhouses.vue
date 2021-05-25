@@ -3,10 +3,6 @@
 		<!-- 提示信息 -->
 		<template>
 			<div class="tip-div" ref="tipDiv">
-				<!-- <template v-if="isMiddleman">
-					<span>{{zjrData.userinfo.grqch}}({{zjrData.dwinfo.dwqch}})邀请您授权!</span>
-					<span>{{nameExit(ywdy.hddy.sjywmc)}}</span>
-				</template> -->
 			</div>
 		</template>
 		<!-- 查询 -->
@@ -142,7 +138,6 @@ export default {
 			listData:[],
 			showSelect: false,
 			selected: [],
-			ywdy:{},
 			searchData:{
 				grqch:'',
 				zjhm:'',
