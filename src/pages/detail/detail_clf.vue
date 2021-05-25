@@ -1101,6 +1101,11 @@ export default {
 					}
 				}
 				
+				//撤件
+				if(this.$route.query.type&&this.$route.query.type==='revoke'){
+					console.log(123123)
+				}
+				
 			}
 			
 			
