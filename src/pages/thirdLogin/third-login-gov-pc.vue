@@ -60,8 +60,8 @@
                 <div class='login-box'>
                     <div class='form-box'>
                         <div class='form-item-box'>
-                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>个人登录</div>
-                            <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>企业登录</div>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>短信登录</div>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>密码登录</div>
                         </div>
                         <div class='form-item-box-two' v-if='activeindex==1'>
                             <input type="text" v-model='phone'  placeholder='请输入手机号码' />
@@ -88,10 +88,10 @@
                         <div class='form-item-box-four' @click='login' v-if='activeindex==1'>登录</div>
                         <div class='form-item-box-four' @click='logintwo' v-if='activeindex==2'>登录</div>
                         <div  class='form-third-box'>
-                            <div v-if='activeindex==1' class='form-third-box-item' @click='lognJszw'>
+                            <div class='form-third-box-item' @click='lognJszw'>
                                 <img src='../../assets/jszw.png' />
                             </div>
-                            <div v-if='activeindex==2' class='form-third-box-itemtwo' @click='lognJszw'>
+                            <div  class='form-third-box-itemtwo' @click='lognJszw'>
                                 <img src='../../assets/shuzizhengshu.png' />
                             </div>
                         </div>
