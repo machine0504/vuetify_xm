@@ -51,10 +51,12 @@
 					<template v-slot:item.btns="{ item }">
 						<!-- 历史记录 -->
 						<template>
-							<v-btn v-if="lcArr.indexOf(item.hdmc)!=-1&&isFQR(item)&&(item.sjywmc.indexOf('抵(买卖)') == -1||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是'))" class="ml-1 l0" color="error" @click="revokeFn2(item)">
-								撤件
-								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
+							<template v-if="item.sjywmc.indexOf('预售许可')===-1&&item.sjywmc.indexOf('现售许可')===-1">
+								<v-btn v-if="(item.hdmc=='申请'&&isFQR(item))||(lcArr.indexOf(item.hdmc)!=-1&&isFQR(item)&&(item.sjywmc.indexOf('抵(买卖)') == -1||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')))" class="ml-1 l0" color="error" @click="revokeFn2(item)">
+									撤件
+									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+								</v-btn>
+							</template>
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
 								进度
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -87,7 +89,7 @@ export default {
 	data() {
 		return {
 			nameExit,
-			lcArr:['申请','受理','交款','审批'],//1申请-2受理-3支付-4审批-5簿记-6出证-7归档-8办结
+			lcArr:['受理','交款','审批'],//20210525   1申请-2受理-3支付-4审批-5簿记-6出证-7归档-8办结 申请默认是可以撤件的
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad:true,
@@ -280,9 +282,19 @@ export default {
 				}
 			]);
 		},
-		//撤件
+		//撤件 预售许可/现售许可暂无撤件
 		async revokeFn2(item){
-			console.log(item)
+			if(this.grInfo.dwinfo.dwlb=='资规局'||this.grInfo.dwinfo.dwlb=='住建/房管'||this.grInfo.dwinfo.dwlb=='法院'){
+				this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh,type:'revoke' });
+			}else if(item.xgrqllb.split(',')[3]=='经纪企业'&&item.sjywmc.indexOf('抵(抵押)')==-1&&item.jfjfz!='是'){
+				this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.ywmcxh,type:'revoke' });
+			}else if(item.llywmc.indexOf('现房')!=-1){
+				this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh,type:'revoke' });
+			}else if(item.llywmc.indexOf('期房')!=-1){
+				this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.ywmcxh,type:'revoke' });
+			}else if(item.llywmc.indexOf('存量房')!=-1){
+				this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.ywmcxh,type:'revoke' });
+			}
 		},
 		//流程进度
 		async goProcessFn(item) {

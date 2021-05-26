@@ -777,7 +777,7 @@ export default {
     async sendUserMes(data) {
       return new Promise((resolve, reject) => {
         this.http
-          .post("http://218.206.157.218:8086/pad/sendUserMes", {
+          .post("https://yancheng.bit-service.com:30004/pad/sendUserMes", {
             sysIp: this.sysIp,
             name: data.staffname,
             jobNum: data.staffnumber,
@@ -797,7 +797,7 @@ export default {
       console.log(data);
       return new Promise((resolve, reject) => {
         this.http
-          .post("http://218.206.157.218:8086/pad/dqsfzRequest", {
+          .post("https://yancheng.bit-service.com:30004/pad/dqsfzRequest", {
             sysIp: this.sysIp,
             serviceId: data.uuid,
           })
@@ -820,7 +820,7 @@ export default {
     async gainDqsfzMes(data) {
       return new Promise((resolve, reject) => {
         this.http
-          .post("http://218.206.157.218:8086/pad/gainDqsfzMes", {
+          .post("https://yancheng.bit-service.com:30004/pad/gainDqsfzMes", {
             serviceId: data.uuid,
           })
           .then((res) => {
@@ -836,7 +836,7 @@ export default {
       let rzqmxx = {};
       return new Promise((resolve, reject) => {
         this.http
-          .post("http://218.206.157.218:8086/pad/rzbdRequest", {
+          .post("https://yancheng.bit-service.com:30004/pad/rzbdRequest", {
             sysIp: this.sysIp,
             serviceId: data.uuid,
             idCard: data.gr.zjhm,
@@ -848,7 +848,7 @@ export default {
                 //moka设备 人脸识别完成以后有个倒计时3S
                 let timer = setTimeout(async () => {
                   await this.http
-                    .post("http://218.206.157.218:8086/pad/qmRequest", {
+                    .post("https://yancheng.bit-service.com:30004/pad/qmRequest", {
                       sysIp: this.sysIp,
                       serviceId: data.uuid,
                       //需要签名的名称集合（若没有名称，可用人员类型代替，例：权利人）
@@ -884,7 +884,7 @@ export default {
     async gainRzbdMes(data) {
       return new Promise((resolve, reject) => {
         this.http
-          .post("http://218.206.157.218:8086/pad/gainRzbdMes", {
+          .post("https://yancheng.bit-service.com:30004/pad/gainRzbdMes", {
             serviceId: data.uuid,
             idCard: data.gr.zjhm,
           })
@@ -900,7 +900,7 @@ export default {
     async gainQmMes(data) {
       return new Promise((resolve, reject) => {
         this.http
-          .post("http://218.206.157.218:8086/pad/gainQmMes", {
+          .post("https://yancheng.bit-service.com:30004/pad/gainQmMes", {
             serviceId: data.uuid,
           })
           .then((res) => {
@@ -915,7 +915,7 @@ export default {
     async qmRequest(data) {
       return new Promise((resolve, reject) => {
         this.http
-          .post("http://218.206.157.218:8086/pad/qmRequest", {
+          .post("https://yancheng.bit-service.com:30004/pad/qmRequest", {
             sysIp: this.sysIp,
             serviceId: data.uuid,
             //需要签名的名称集合（若没有名称，可用人员类型代替，例：权利人）
@@ -941,7 +941,7 @@ export default {
       console.log(5122, data);
       return new Promise((resolve, reject) => {
         this.http
-          .post("http://218.206.157.218:8086/pad/gpyRequest", {
+          .post("https://yancheng.bit-service.com:30004/pad/gpyRequest", {
             sysIp: this.sysIp,
             serviceId: data.uuid,
           })
@@ -964,7 +964,7 @@ export default {
       console.log(5122, data);
       return new Promise((resolve, reject) => {
         this.http
-          .post("http://218.206.157.218:8086/pad/gpyRequest", {
+          .post("https://yancheng.bit-service.com:30004/pad/gpyRequest", {
             sysIp: data.sysIp,
             serviceId: data.uuid,
           })
@@ -986,7 +986,7 @@ export default {
     async gainGpyMes(data) {
       return new Promise((resolve, reject) => {
         this.http
-          .post("http://218.206.157.218:8086/pad/gainGpyMes", {
+          .post("https://yancheng.bit-service.com:30004/pad/gainGpyMes", {
             serviceId: data.uuid,
           })
           .then((res) => {
@@ -1001,7 +1001,7 @@ export default {
     async pjRequest(data) {
       return new Promise((resolve, reject) => {
         this.http
-          .post("http://218.206.157.218:8086/pad/pjRequest", {
+          .post("https://yancheng.bit-service.com:30004/pad/pjRequest", {
             sysIp: this.sysIp,
             serviceId: data.uuid,
             name: data.name,
@@ -1025,7 +1025,7 @@ export default {
     async gainPjMes(data) {
       return new Promise((resolve, reject) => {
         this.http
-          .post("http://218.206.157.218:8086/pad/gainPjMes", {
+          .post("https://yancheng.bit-service.com:30004/pad/gainPjMes", {
             serviceId: data.uuid,
           })
           .then((res) => {
@@ -1040,7 +1040,7 @@ export default {
     async webRequest(data) {
       return new Promise((resolve, reject) => {
         this.http
-          .post("http://218.206.157.218:8086/pad/webRequest", {
+          .post("https://yancheng.bit-service.com:30004/pad/webRequest", {
             sysIp: this.sysIp,
             key: `${window.baseConfig.baseUrl.replace(
               "ii-ui",
@@ -1059,7 +1059,7 @@ export default {
     async webRequestHt(data) {
       return new Promise((resolve, reject) => {
         this.http
-          .post("http://218.206.157.218:8086/pad/webRequest", {
+          .post("https://yancheng.bit-service.com:30004/pad/webRequest", {
             sysIp: this.sysIp,
             key: `${window.baseConfig.baseUrl.replace("ii-ui", "ii/#")}${
               data.url
@@ -1076,7 +1076,7 @@ export default {
     //登记系统关闭当前业务接口
     async closeCurrent() {
       await this.http
-        .post("http://218.206.157.218:8086/pad/closeCurrent", {
+        .post("https://yancheng.bit-service.com:30004/pad/closeCurrent", {
           sysIp: this.sysIp,
         })
         .then((res) => {
