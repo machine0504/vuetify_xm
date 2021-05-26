@@ -79,7 +79,7 @@
                             <input type="text" v-model="username"  placeholder='请输入账号' />
                         </div>
                         <div class='form-item-box-two' v-if='activeindex==2'>
-                            <input type="text" v-model="password"  placeholder='请输入密码' />
+                            <input type="password" v-model="password"  placeholder='请输入密码' />
                         </div>
                         <div class='form-item-box-three'>
                             <div class='font-left' @click="goPage">用户注册</div>
@@ -88,10 +88,10 @@
                         <div class='form-item-box-four' @click='login' v-if='activeindex==1'>登录</div>
                         <div class='form-item-box-four' @click='logintwo' v-if='activeindex==2'>登录</div>
                         <div  class='form-third-box'>
-                            <div class='form-third-box-item' @click='lognJszw'>
+                            <div class='form-third-box-item' v-if='false' @click='lognJszw'>
                                 <img src='../../assets/jszw.png' />
                             </div>
-                            <div  class='form-third-box-itemtwo' @click='lognJszw'>
+                            <div  class='form-third-box-itemtwo' v-if='false' @click='lognJszw'>
                                 <img src='../../assets/shuzizhengshu.png' />
                             </div>
                         </div>
