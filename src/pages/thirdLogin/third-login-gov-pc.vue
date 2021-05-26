@@ -1,28 +1,48 @@
 <template>
     <div class='content-body'>
+        <!-- 头部标题部分 -->
         <div class='tabbar-box'>
             <div class='content'>
                 <div class='logo'></div>
                 <div class='title-box'>
-                    <div class='titel-box-one'>{{titelObj.titelTextOne}}</div>
+                    <div class='titel-box-one'>
+                        <div class='text1'>{{titelObj.titelTextOneitem}}</div>
+                        <div class='circle'>
+                            <div class='circle-item'></div>
+                        </div>
+                        <div class='text2'>{{titelObj.titelTextOneitemtwo}}</div>
+                    </div>
+                        
+                        
                     <div class='titel-box-two'>{{titelObj.titelTextTwo}}</div>
                 </div>
             </div>
         </div>
+        
+        <!-- 轮播图部分以及登录部分 -->
         <div class='content-box'>
             <div class='right-hover' v-if="dqCity.indexOf('盐城')!=-1">
                 <div class='weixin'>
                     <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-account-group</v-icon></div>
                     <div class='text'>微信公众号</div>
+                    <div class='weixin-hover'>
+                        <img src='../../assets/weixin1.jpg' />
+                    </div>
                 </div>
                  <div class='weixin'>
                      <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-account-question</v-icon></div>
                     <div class='text'>智能客服</div>
+                    <div class='weixin-hover'>
+                        <img src='../../assets/weixin2.jpg' />
+                    </div>
                  </div>
                   <div class='weixin'>
                       <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-phone-in-talk-outline</v-icon></div>
                     <div class='text'>市民热线</div>
-                  </div>
+                     <div class='weixin-hover'>
+                      96510
+                    </div>
+                 </div>
                   <div style='text-align:center'><v-icon style='font-size:30px;color:#999' >mdi-chevron-up</v-icon></div>
             </div>
             <div class='content'>
@@ -40,8 +60,8 @@
                 <div class='login-box'>
                     <div class='form-box'>
                         <div class='form-item-box'>
-                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>个人登录</div>
-                            <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>企业登录</div>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>短信登录</div>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>密码登录</div>
                         </div>
                         <div class='form-item-box-two' v-if='activeindex==1'>
                             <input type="text" v-model='phone'  placeholder='请输入手机号码' />
@@ -59,7 +79,7 @@
                             <input type="text" v-model="username"  placeholder='请输入账号' />
                         </div>
                         <div class='form-item-box-two' v-if='activeindex==2'>
-                            <input type="text" v-model="password"  placeholder='请输入密码' />
+                            <input type="password" v-model="password"  placeholder='请输入密码' />
                         </div>
                         <div class='form-item-box-three'>
                             <div class='font-left' @click="goPage">用户注册</div>
@@ -67,10 +87,20 @@
                         </div>
                         <div class='form-item-box-four' @click='login' v-if='activeindex==1'>登录</div>
                         <div class='form-item-box-four' @click='logintwo' v-if='activeindex==2'>登录</div>
+                        <div  class='form-third-box'>
+                            <div class='form-third-box-item' v-if='false' @click='lognJszw'>
+                                <img src='../../assets/jszw.png' />
+                            </div>
+                            <div  class='form-third-box-itemtwo' v-if='false' @click='lognJszw'>
+                                <img src='../../assets/shuzizhengshu.png' />
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- 列表信息部分 -->
         <div class='info-box'>
             <div class='content'>
                 <div class='ul-left ul-left-one'>
@@ -104,6 +134,11 @@ import img1 from '../../assets/yancheng1.jpg'
 import img2 from '../../assets/yancheng2.jpg'
 import img3 from '../../assets/yancheng3.jpg'
 
+import img4 from '../../assets/lianyungang1.png'
+import img5 from '../../assets/lianyungang2.jpg'
+import img6 from '../../assets/lianyungang3.jpg'
+
+
 import { loginApi } from "../../apis/login-login";
 export default {
     name:'logingov',
@@ -122,7 +157,8 @@ export default {
             password:'',
             dqCity:'',
             titelObj:{
-                titelTextOne:'线上苏小登,盐城诚E登',
+                titelTextOneitem:'线上苏小登',
+               titelTextOneitemtwo:'盐城诚E登',
                 titelTextTwo:'盐城市不动产登记、交易、纳税一体化平台',
             },
              listInfoOne:[
@@ -168,9 +204,11 @@ export default {
          console.log()
          if( this.dqCity.indexOf('连云港')!=-1){
              this.titelObj={
-                 titelTextOne:'线上苏小登,连云港云征达',
+                  titelTextOneitem:'线上苏小登',
+                  titelTextOneitemtwo:'连云港云征达',
                  titelTextTwo:'连云港市不动产登记全市网上‘一窗办事’平台',
              }
+             this.imgs= [img4,img5,img6]
              this.listInfotwo = [
                  {
                     url:'http://zrzy.jiangsu.gov.cn/lyg/gtzx/tzgg/202105/t20210524_1072697.htm',
@@ -307,7 +345,10 @@ export default {
         }else{
              window.open(this.webUrl2)
         }
-    }
+    },
+    lognJszw(){
+         this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
+    },
     }
 }
 </script>
@@ -343,12 +384,40 @@ html{
               float: left;
               padding-left: 20px;
               .titel-box-one{
-                  padding-top: 4px;
+                  
                   height: 26px;
                   line-height: 26px;
                   color: #5A6E92;
                   font-size: 18px;
                   letter-spacing:3px;
+                 
+                  .text1{
+                      float: left;
+                      height: 100%;
+                      line-height: 26px;
+                  }
+                  .text2{
+                      float: left;
+                      height: 100%;
+                      line-height: 26px;
+                  }
+                  .circle{
+                      width: 10px;
+                      height: 100%;
+                      float: left;
+                      display: flex;
+                      justify-content: center;
+                      align-items: center;
+                      margin-right: 3px;
+                      .circle-item{
+                          width: 6px;
+                          height: 6px;
+                          background: #5A6E92;
+                          border-radius: 50%;
+                      }
+            
+                      
+                  }
               }
               .titel-box-two{
                   height: 40px;
@@ -357,7 +426,7 @@ html{
                   font-size: 24px;
                   font-weight:bold;
                   letter-spacing:1px;
-                  
+                  text-align: left;
               }
           }
       }
@@ -378,10 +447,11 @@ html{
           background: #fff;
           top:70px;
           .weixin{
-              height: 90px;
-              width: 100%;
-              padding-top: 5px;
+             height: 90px;
+             width: 100%;
+             padding-top: 5px;
              border-bottom: 1px solid #d0d5da;
+             position: relative;
              .icon{
                  text-align: center;
                  
@@ -390,6 +460,28 @@ html{
                  text-align: center;
                      color: #333;
                      font-size: 14px;
+             }
+             .weixin-hover{
+                 width: 90px;
+                 height: 90px;
+                 position: absolute;
+                 background: #fff;
+                 top: 0px;
+                 left: -90px;
+                 display: none;
+                 font-size: 20px;
+                 line-height: 90px;
+                 text-align: center;
+                 img{
+                     width: 90px;
+                     height: 90px;
+
+                 }
+             }
+          }
+          .weixin:hover{
+             .weixin-hover{
+                 display:inline;
              }
           }
       }
@@ -511,6 +603,32 @@ html{
                   background: #1d87d1;
                   text-align: center;
                   letter-spacing:5px;
+              }
+              .form-third-box{
+                  height: 42px;
+                  width: 100%;
+                  margin-top: 10px;
+                  cursor: pointer;
+                  .form-third-box-item{
+                      height: 42px;
+                      width: 42px;
+                      float: left;
+                      margin-right: 10px;
+                      img{
+                          width: 42px;
+                          height: 42px;
+                      }
+                  }
+                  .form-third-box-itemtwo{
+                      height: 42px;
+                      width: 142px;
+                      float: left;
+                      margin-right: 10px;
+                      img{
+                          width: 142px;
+                          height: 42px;
+                      }
+                  }
               }
               
           }

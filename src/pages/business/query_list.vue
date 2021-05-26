@@ -62,26 +62,51 @@
 					</template>
 				</template>
 				<!-- 操作 -->
-				<template v-slot:item.btns>
-					<v-btn class="mb-1 mx-1 mt-1" color="primary">
+				<template v-slot:item.btns="{ item }">
+					<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="applyFn(item)">
 						申请
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
-					<v-btn class="mb-1 mx-1 mt-1" color="primary">
+					<v-btn class="mb-1 ml-2 mt-1" color="primary" v-if="versionType.indexOf('连云港')!=-1&&(!item.hdjdydm||item.hdjdydm.length != 28)">
 						在线匹配
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
 				</template>
-				<template v-slot:item.btn1="{ item }">
-					<template v-if="multipleMode">
-						<bit-checkbox radio v-model="item.sfcjdyyw" :items="[{text:'是',value:'是'},{text:'否',value:'否',color:'#ff5252'}]"></bit-checkbox>
-					</template>
-					<template v-else>
-						测试测试测试
-					</template>
-					
+				<!-- 是否已查封 -->
+				<template v-slot:item.sfcf="{ item }">
+					<span v-if="item.sfcf == '是'" style="color: #ff5252;">{{ item.sfcf }}</span>
+					<span v-else>{{ item.sfcf }}</span>
 				</template>
-				
+				<!-- 是否已抵押 -->
+				<template v-slot:item.sfdy="{ item }">
+					<span v-if="item.sfdy == '是'" style="color: #ff5252;">{{ item.sfdy }}</span>
+					<span v-else>{{ item.sfdy }}</span>
+				</template>
+				<!-- 是否已落宗 -->
+				<template v-slot:item.hdjdydm="{ item }">
+					<span v-if="item.hdjdydm && item.hdjdydm.length == 28">是</span>
+					<span v-else style="color: #ff5252;">否</span>
+				</template>
+				<!-- 备注 -->
+				<template v-slot:item.bz="{ item }">
+					<template>
+						<span v-if="item.bz" style="color: #f0ad4e">{{ item.bz }}</span>
+					</template>
+				</template>
+				<!-- 是否创建抵押业务 -->
+				<template v-slot:item.sfcjdyyw="{ item }">
+					<template v-if="item.ghyt&&item.ghyt.indexOf('住宅')!=-1">
+						{{sfcjdyywFn(item)}}
+					</template>
+					<template v-if="item.ghyt&&item.ghyt.indexOf('住宅')==-1">
+						<template v-if="multipleMode">
+							<bit-checkbox radio v-model="item.sfcjdyyw" :items="[{text:'是',value:'是'},{text:'否',value:'否',color:'#ff5252'}]"></bit-checkbox>
+						</template>
+						<template v-else>
+							{{sfcjdyywFn(item)}}
+						</template>
+					</template>
+				</template>
 				<!-- 未获取到或匹配到数据 -->
 				<template v-slot:no-data>
 					<bit-empty tip=""></bit-empty>
@@ -97,7 +122,7 @@
 					<span>{{pageSetData.btnArea.tip}}</span>
 				</div>
 				<div class="btn-div" v-if="pageSetData.btnArea.show">
-					<v-btn class="mb-1 ml-2 mt-1" large :color="btn.color?btn.color:'primary'" v-for="(btn,index) in pageSetData.btnArea.btns" :key="index" @click="btn.fn">
+					<v-btn class="mb-1 mx-1 mt-1 font-size-16" large :color="btn.color?btn.color:'primary'" v-for="(btn,index) in pageSetData.btnArea.btns" :key="index" @click="btn.fn">
 						<v-icon v-if="btn.icon" size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">{{btn.icon}}</v-icon>
 						{{btn.text}}
 					</v-btn>
@@ -125,6 +150,12 @@ export default {
 			ywxh:'',
 			searchData:{},
 			pageSetData:{},
+			tablePageData: {
+				currPageNo: 1, //当前页
+				pageSize: 20, //每页显示多少
+				pageTotal: 0, //总页数
+				total: 0 //总数
+			},
 			resultRefH:0,
 			multipleMode:false,
 			listLoad:false,
@@ -133,7 +164,34 @@ export default {
 			listSelectArr:[]
 		};
 	},
-	async created() {
+	created() {},
+	watch: {
+		multipleMode(nVal,oVal){
+			if(nVal===true){
+				if(this.headers.findIndex(val=>val.value==='multipleSelect')==-1){
+					this.headers.unshift({text: '',align: 'center',value: 'multipleSelect'});
+				}
+				let index2 = this.headers.findIndex(val=>val.value==='btns');
+				this.headers.splice(index2,index2>=0?1:0);
+				this.pageSetData.btnArea.show = true;
+				setTimeout(()=>{
+					queryListFn.pageSetAreaHeightFn();
+				},0)
+				
+			}else{
+				if(this.headers.findIndex(val=>val.value==='btns')==-1){
+					this.headers.push({text: '操作',align: 'center nowrap',value: 'btns'});
+				}
+				let index1 = this.headers.findIndex(val=>val.value==='multipleSelect');
+				this.headers.splice(index1,index1>=0?1:0);
+				this.pageSetData.btnArea.show = false;
+				setTimeout(()=>{
+					queryListFn.pageSetAreaHeightFn();
+				},0)
+			}
+		}
+	},
+	async mounted() {
 		if(this.$route.query.ywxh){
 			this.ywxh = this.$route.query.ywxh;
 			queryListFn.init(this);
@@ -142,22 +200,7 @@ export default {
 				await this.$bit.router.back();
 			}}])
 		}
-		
-	},
-	watch: {
-		multipleMode(nVal,oVal){
-			if(nVal===true){
-				this.headers.unshift({text: '',align: 'center',value: 'multipleSelect'})
-			}else{
-				let index = this.headers.findIndex((val)=>{val.value==='multipleSelect'});
-				console.log(index)
-				this.headers.splice(index,index>=0?index:0);
-			}
-		}
-	},
-	computed:{},
-	mounted() {
-		queryListFn.getYwdyFn();
+		await queryListFn.getYwdyFn();
 	},
 	methods: {
 		cs(){
@@ -167,15 +210,15 @@ export default {
 		//上拉加载
 		pullLoadingFn(){
 			this.listLoad = true;
-			setTimeout(()=>{
-				this.listData.push({
-					cs1:'测试wwwww',
-					cs2:'测试wwwww',
-					cs3:'测试wwwwww',
-				});
-				this.listLoad = false;
-				console.log(1)
-			},2000)
+		},
+		//创建抵押业务
+		sfcjdyywFn(item){
+			item.sfcjdyyw = '是';
+			return '是';
+		},
+		//申请
+		applyFn(item){
+			console.log(item)
 		}
 	}
 };
