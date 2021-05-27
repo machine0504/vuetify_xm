@@ -54,14 +54,6 @@ export default {
     cordova: "",
   }),
   async created() {
-    //   await window.bitPlugins
-    //     .bitKyc({ grqch: "缪代旭", zjhm: "510311199505042334" })
-    //     .then((res) => {
-    //       alert(res);
-    //     }).catch(err=>{
-	// 		alert(err)
-	// 	});
-    // alert(window.baseConfig.versionType)
     this.dqversion = this.$store.getters["appBar/get"].version.dqversion;
     this.fwversion = this.$store.getters["appBar/get"].version.fwversion;
     this.cordova = window.cordova;
