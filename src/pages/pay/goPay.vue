@@ -158,18 +158,17 @@
           >支付结果查询</v-btn
         >
   </div>
-  <moneytest :showMoneyBox='moneyTesta' @showbox='ShowMoneybox' ></moneytest>
+  
   </v-container>
 
 </template>
 <script>
 import Vue from 'vue'
-import moneytest from '@/components/moneyTest/moneyTest.vue'
 // 忽略代码语法检查
 /*eslint-disable*/
 export default {
   components: {
-     moneytest
+     
   },
   data() {
     return {
@@ -215,7 +214,7 @@ export default {
         chenShouNames:"",//买方姓名
         zhuanRangNames:"",//卖方姓名
 
-        moneyTesta:false
+        
     };
   },
   filters:{
@@ -615,11 +614,8 @@ watch: {
         })
         
     },
-     ShowMoneybox(show){
-      this.moneyTesta = show
-    },
     showmoney(){
-        this.moneyTesta = true
+        this.$router.push('/moneybank')
     }
   }
 };
