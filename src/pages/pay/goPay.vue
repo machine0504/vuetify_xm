@@ -157,7 +157,7 @@
           >支付结果查询</v-btn
         >
   </div>
-  <moneytest :showMoneyBox='moneyTesta' @showbox='ShowMoneybox'></moneytest>
+  <moneytest :showMoneyBox='moneyTesta' @showbox='ShowMoneybox' v-if='isyancheng'></moneytest>
   </v-container>
 
 </template>
@@ -172,6 +172,7 @@ export default {
   },
   data() {
     return {
+        isyancheng:window.baseConfig.versionType.indexOf('盐城')!=-1,
         isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
         zjeCN:'',
         sheet: false,
