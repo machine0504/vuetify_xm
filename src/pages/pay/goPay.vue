@@ -184,8 +184,7 @@ export default {
             {
                 dickey:"huishang",
                 dicvalue:"徽商银行"
-            }
-        ],
+            }],
         realMoney:null,
         zje:0,
         zhiFuJinEr:0,
@@ -249,6 +248,31 @@ watch: {
   async mounted() { 
     await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
             this.ywdy = res;
+            // if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
+            //     let zfyhTlData=[            {
+            //     dickey:"jianhang",
+            //     dicvalue:"建设银行"
+            // },
+            // {
+            //     dickey:"gongshang",
+            //     dicvalue:"工商银行"
+            // },{
+            //     dickey:"nongshang",
+            //     dicvalue:"农商银行"
+            // }]
+            //     this.zfyhTlData=zfyhTlData
+            // }else{
+            //     let zfyhTlData=[
+            // {
+            //     dickey:"jianhang",
+            //     dicvalue:"建设银行"
+            // },
+            // {
+            //     dickey:"huishang",
+            //     dicvalue:"徽商银行"
+            // }]
+            //    this.zfyhTlData=zfyhTlData
+            // }
     })
   },
   methods: {
