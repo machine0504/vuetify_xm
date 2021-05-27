@@ -14,18 +14,18 @@
                     </v-row>
                     <v-row justify="center" v-if='false'>
                         <v-col class="pa-0 px-2" cols="10" >
-			                <bit-select required label="所属地区" v-model="bank" :items="bankArr"  item-text="name" item-value="name" >
+			                <bit-select required label="所属地区"  v-model="bank" :items="bankArr"  item-text="name" item-value="name" >
                             </bit-select>
                         </v-col>
                     </v-row>
                     <v-row justify="center" >
                         <v-col class="pa-0 px-2" cols="10" >
-			                <bit-input class="search-input" v-model="bankobj.maxMoneyDay" required auto-grow label="日支付金额上限" placeholder="请先选择所属银行"></bit-input>
+			                <bit-input class="search-input" :disabled='true' v-model="bankobj.maxMoneyDay" required auto-grow label="日支付金额上限" placeholder="请先选择所属银行"></bit-input>
                         </v-col>
                     </v-row>
                      <v-row justify="center" >
                         <v-col class="pa-0 px-2" cols="10" >
-			                <bit-input class="search-input" v-model="bankobj.maxMoneyOnce" required auto-grow label="单次支付金额上限" placeholder="请先选择所属银行"></bit-input>
+			                <bit-input class="search-input" :disabled='true' v-model="bankobj.maxMoneyOnce" required auto-grow label="单次支付金额上限" placeholder="请先选择所属银行"></bit-input>
                         </v-col>
                     </v-row>
                     <div class='button'>
