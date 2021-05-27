@@ -1,7 +1,15 @@
 <template>
     <div class='page-list'>
         <div class="container-div testflex" style="width: 100%;height: 100%;position: relative;overflow: hidden;">
-        <div class='title-box'><span></span>银行网上交款限额</div>
+        <div class='title-box'>
+            <div class='button-back'> 
+                <v-btn    color="primary"  v-if="$bit.deviceType == 'PC'" @click='routerback'>
+							<v-icon size="20" style="width: 10px">mdi-arrow-left</v-icon>
+							返回
+				</v-btn>
+                
+            </div>
+            银行网上交款限额</div>
         <div ref="resultDiv" :class="{'tableisphone':$bit.deviceType!=='PC'}" class="result-div mt-1 mt-md-3 mt-lg-3" v-pullLoading:[listLoad]="pullLoadingFn" :style="{width:$bit.deviceType=='PC'?'calc(100% + 17px)':'100%'}">
 					<v-data-table
 						class="bit-table"
@@ -33,7 +41,11 @@ export default {
         }else{
 
         }
+        
     },
+    routerback(){
+        this.$router.back();
+    }
     },
     data(){
         return {
@@ -179,11 +191,25 @@ export default {
 <style lang="scss" scoped>
 .title-box{
     width: 100%;
-    height: 40px;
-    font-size: 16px;
+    height: 51px;
+    font-size: 22px;
     text-align: center;
-    line-height: 40px;
+    line-height: 51px;
     border-bottom: 1px solid #3e3e3e;
+    letter-spacing: 1px;
+    font-weight: bold;
+    padding-left: 10px;
+     padding-right: 10px;
+    box-sizing: border-box;
+    position: relative;
+    .button-back{
+        height: 50px;
+        width: 100px;
+        position: absolute;
+        top: 0px;
+        left: 30px;
+        text-align: left;
+    }
 }
 .page-list {
 	width: 100%;
