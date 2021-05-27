@@ -147,6 +147,7 @@
           color="blue darken-1"
           dark
          @click='showmoney'
+         v-if='isyancheng'
          style='margin-right:10px'
           >银行支付额度查询</v-btn
         >
@@ -157,7 +158,7 @@
           >支付结果查询</v-btn
         >
   </div>
-  <moneytest :showMoneyBox='moneyTesta' @showbox='ShowMoneybox' v-if='isyancheng'></moneytest>
+  <moneytest :showMoneyBox='moneyTesta' @showbox='ShowMoneybox' ></moneytest>
   </v-container>
 
 </template>
