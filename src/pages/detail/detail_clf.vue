@@ -1103,7 +1103,75 @@ export default {
 				
 				//撤件
 				if(this.$route.query.type&&this.$route.query.type==='revoke'){
-					console.log(123123)
+					let lcArr = ['申请','受理','交款','审批'];
+					if(lcArr.indexOf(this.ywdy.hddy.hdmc)!=-1&&lcArr.indexOf(this.modulesData.hd.hdmc)!=-1){
+						console.log(this.confirmData)
+						this.modulesData.hd.type = this.$route.query.type;
+						if(this.confirmData.isFQR=='是'){
+							if(this.confirmData.jdQlrLen+this.confirmData.ydQlrLen===1){
+								this.btnType = {
+									tip:'申请撤件将重置申请人确认状态!',
+									btns:[
+										{
+											str: `申请撤件`,
+											color: '#FF9652',
+											fn: async () => {
+												await this.$loading.show();
+												await this.$bit.ywConfirm(this.ywbh,{sfty:'撤件同意'}).then(async res1=>{
+													await this.$bit.revokeFn(this.ywbh,this.ywxh,this.ywdy.hddy).then(async res=>{
+														console.log(res)
+													});
+												})
+											}
+										},
+									]
+								}
+							}else{
+								let  shareObj= {
+									config1: '坐落:',
+									config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+									config11: '业务编号:',
+									config22: this.ywbh,
+									config3: `请共有人/${this.configName.jdStr}使用APP应用扫描此二维码`
+								}
+								this.btnType = {
+									tip:'申请撤件将重置申请人确认状态!',
+									btns:[
+										{
+											str: `发起撤件`,
+											color: '#FF9652',
+											fn: async () => {
+												await this.$loading.show();
+												await this.$bit.ywConfirm(this.ywbh,{sfty:'撤件同意'}).then(async res1=>{
+													this.$bit.shareCodeFn(shareObj, '/detatail_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&type=revoke`,false);
+												})
+											}
+										},
+									]
+								}
+							}
+						}else{
+							let isRevoke = false;
+							
+							this.btnType = {
+								tip:'申请撤件将重置申请人确认状态!',
+								btns:[
+									{
+										str: `申请撤件11`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.$loading.show();
+											await this.$bit.ywConfirm(this.ywbh,{sfty:'撤件同意'}).then(async res1=>{
+												await this.$bit.revokeFn(this.ywbh,this.ywxh,this.ywdy.hddy).then(async res=>{
+													console.log(res)
+												});
+											})
+										}
+									},
+								]
+							}
+						}
+					}
 				}
 				
 			}

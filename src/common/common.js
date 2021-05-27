@@ -1749,6 +1749,7 @@ const ywConfirm = async ( ywbh, opt ) => {
 		} ).then( res => {
 			resolve( res );
 		} ).catch( err => {
+			Vue.prototype.$loading.hide();
 			reject( err );
 		} );
 	} )
@@ -2349,6 +2350,32 @@ const objArrayUniqueFn = (objArr,keyArr) => {
 	return returnArr;
 }
 
+//撤件
+const revokeFn = async (ywbh,ywxh,hddy) =>{
+	await document.activeElement.blur();
+	return new Promise((resolve,reject)=>{
+		Vue.prototype.$api.getRightHolderConfirmData({ ywbh:ywbh }).then(async res=>{
+			console.log(res)
+			Vue.prototype.$loading.hide();
+			router.back();
+		})
+		// if(hddy.hdwzh==='首活动'){
+		// 	Vue.prototype.$api.ywCancel({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
+		// 		resolve(res);
+		// 	}).catch(err=>{
+		// 		Vue.prototype.$loading.hide();
+		// 		reject(err)
+		// 	});
+		// }else{
+		// 	Vue.prototype.$api.ywRevoke({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
+		// 		resolve(res);
+		// 	}).catch(err=>{
+		// 		Vue.prototype.$loading.hide();
+		// 		reject(err)
+		// 	});
+		// }
+	});
+}
 
 
 export default {
@@ -2406,5 +2433,6 @@ export default {
 	autoUpLoadFn,
 	dealImage,
 	objArrayUniqueFn,
-	sfzable
+	sfzable,
+	revokeFn
 }
