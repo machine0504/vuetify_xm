@@ -146,10 +146,19 @@
       <v-btn
           color="blue darken-1"
           dark
+         @click='showmoney'
+         v-if='isyancheng'
+         style='margin-right:10px'
+          >银行支付额度查询</v-btn
+        >
+      <v-btn
+          color="blue darken-1"
+          dark
          @click='payReload'
           >支付结果查询</v-btn
         >
   </div>
+  
   </v-container>
 
 </template>
@@ -159,10 +168,11 @@ import Vue from 'vue'
 /*eslint-disable*/
 export default {
   components: {
-
+     
   },
   data() {
     return {
+        isyancheng:window.baseConfig.versionType.indexOf('盐城')!=-1,
         isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
         zjeCN:'',
         sheet: false,
@@ -202,6 +212,8 @@ export default {
         ywdy:{},
         chenShouNames:"",//买方姓名
         zhuanRangNames:"",//卖方姓名
+
+        
     };
   },
   filters:{
@@ -625,6 +637,9 @@ watch: {
                 ]);
         })
         
+    },
+    showmoney(){
+        this.$router.push('/moneybank')
     }
   }
 };
