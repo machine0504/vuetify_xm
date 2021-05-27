@@ -221,7 +221,6 @@ export default {
   async created() {
     await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
       this.modulesData = await this.$bit.modulesDataFn(res);
-      console.log(88888, this.modulesData);
     });
 
     if (this.$root.$children[0].$refs.externalDevices) {
