@@ -2355,25 +2355,37 @@ const revokeFn = async (ywbh,ywxh,hddy) =>{
 	await document.activeElement.blur();
 	return new Promise((resolve,reject)=>{
 		Vue.prototype.$api.getRightHolderConfirmData({ ywbh:ywbh }).then(async res=>{
-			console.log(res)
-			Vue.prototype.$loading.hide();
-			router.back();
+			//是否都撤件同意
+			let isAll = true;
+			for(let i =0;i<res.items.length;i++){
+				let _item = res.items[i];
+				if(_item.qllb===hddy.hdczqllb){
+					if(_item.qlrsfty!=='撤件同意'){
+						isAll = false;
+						break;
+					}
+				}
+			}
+			console.log('全部撤件同意:',isAll)
+			//全部同意 调用取消/撤件
+			if(isAll){
+				if(hddy.hdwzh==='首活动'){
+					Vue.prototype.$api.ywCancel({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
+						resolve(res);
+					}).catch(err=>{
+						Vue.prototype.$loading.hide();
+						reject(err)
+					});
+				}else{
+					Vue.prototype.$api.ywRevoke({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
+						resolve(res);
+					}).catch(err=>{
+						Vue.prototype.$loading.hide();
+						reject(err)
+					});
+				}
+			}
 		})
-		// if(hddy.hdwzh==='首活动'){
-		// 	Vue.prototype.$api.ywCancel({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
-		// 		resolve(res);
-		// 	}).catch(err=>{
-		// 		Vue.prototype.$loading.hide();
-		// 		reject(err)
-		// 	});
-		// }else{
-		// 	Vue.prototype.$api.ywRevoke({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
-		// 		resolve(res);
-		// 	}).catch(err=>{
-		// 		Vue.prototype.$loading.hide();
-		// 		reject(err)
-		// 	});
-		// }
 	});
 }
 
