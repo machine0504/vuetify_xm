@@ -2414,7 +2414,7 @@ const analyzeIDCard = (IDCard)=>{
 		if(monthNow < monthBirth || (monthNow == monthBirth && dayNow < dayBirth)){
 			age--;
 		}
-		returnData.age = age;
+		returnData.age = age<=0?0:age;
 	}
 	return returnData;
 }

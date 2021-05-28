@@ -233,6 +233,7 @@ export default {
 		init(){
 			console.log(125,this.data)
 			if(this.data.jtcy&&this.data.jtcy.length>0){
+				console.log(this.$bit.analyzeIDCard('513021202105272147'))
 				this.data.jtcy.forEach(val=>{
 					if(val.grlb=='未成年子女'||this.$bit.analyzeIDCard(val.zjhm).age<18){
 						this.childrenData.push(val)
