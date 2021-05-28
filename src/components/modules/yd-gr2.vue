@@ -664,7 +664,9 @@ export default {
 			})
 		},
 		canEdit() {
-			if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
+			if(this.data.hd.type=='revoke'){
+				return false;
+			}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 				if(this.confirm.dlr=='是'){
 					return false;
 				}else{
