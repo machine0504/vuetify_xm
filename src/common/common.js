@@ -2389,6 +2389,35 @@ const revokeFn = async (ywbh,ywxh,hddy) =>{
 	});
 }
 
+//根据18位身份证号 计算性别 年龄 
+const analyzeIDCard = (IDCard)=>{
+	let returnData = {
+		sex:'',
+		age:''
+	}
+	if(IDCard&&IDCard.length===18){
+		//获取性别
+		if(parseInt(IDCard.substr(16,1)) % 2 == 1){
+			returnData.sex = '男';
+		}else{
+			returnData.sex = '女';
+		}
+		//计算年龄
+		let yearBirth = IDCard.substring(6,10);
+		let monthBirth = IDCard.substring(10,12);
+		let dayBirth = IDCard.substring(12,14);
+		//获取当前年月日并计算年龄
+		let myDate = new Date();
+		let monthNow = myDate.getMonth() + 1;
+		let dayNow = myDate.getDay();
+		let age = myDate.getFullYear() - yearBirth;
+		if(monthNow < monthBirth || (monthNow == monthBirth && dayNow < dayBirth)){
+			age--;
+		}
+		returnData.age = age;
+	}
+	return returnData;
+}
 
 export default {
 	session,
@@ -2446,5 +2475,6 @@ export default {
 	dealImage,
 	objArrayUniqueFn,
 	sfzable,
-	revokeFn
+	revokeFn,
+	analyzeIDCard
 }

@@ -234,7 +234,7 @@ export default {
 			console.log(125,this.data)
 			if(this.data.jtcy&&this.data.jtcy.length>0){
 				this.data.jtcy.forEach(val=>{
-					if(val.grlb=='未成年子女'){
+					if(val.grlb=='未成年子女'||this.$bit.analyzeIDCard(val.zjhm).age<18){
 						this.childrenData.push(val)
 					}else if(val.grlb=='配偶'||val.grlb=='用户'){
 						this.spouseData.push(val)
