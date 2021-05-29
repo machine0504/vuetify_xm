@@ -12,8 +12,6 @@
                         </div>
                         <div class='text2'>{{titelObj.titelTextOneitemtwo}}</div>
                     </div>
-                        
-                        
                     <div class='titel-box-two'>{{titelObj.titelTextTwo}}</div>
                 </div>
             </div>
@@ -356,6 +354,7 @@ export default {
 <style lang="scss" scoped>
 html{
     overflow-x: hidden; overflow-y: hidden  !important;
+    font-family: "Helvetica Neue", "Luxi Sans", "DejaVu Sans", Tahoma,  Arial，"Hiragino Sans GB", 'STHeiti', "Microsoft YaHei"
 }
 .content-body{overflow-y: auto;}
   .tabbar-box{
@@ -387,8 +386,8 @@ html{
                   
                   height: 26px;
                   line-height: 26px;
-                  color: #5A6E92;
-                  font-size: 18px;
+                  color: #4A9fda;
+                  font-size: 20px;
                   letter-spacing:3px;
                  
                   .text1{
@@ -412,7 +411,7 @@ html{
                       .circle-item{
                           width: 6px;
                           height: 6px;
-                          background: #5A6E92;
+                          background: #4A9fda;
                           border-radius: 50%;
                       }
             
@@ -423,8 +422,8 @@ html{
                   height: 40px;
                   line-height: 40px;
                   color: #000;
-                  font-size: 24px;
-                  font-weight:bold;
+                  font-size: 30px;
+                  
                   letter-spacing:1px;
                   text-align: left;
               }
@@ -461,6 +460,7 @@ html{
                      color: #333;
                      font-size: 14px;
              }
+             
              .weixin-hover{
                  width: 90px;
                  height: 90px;
@@ -480,6 +480,10 @@ html{
              }
           }
           .weixin:hover{
+              .text{
+                  color:#4a9fda;
+              }
+              
              .weixin-hover{
                  display:inline;
              }
@@ -536,7 +540,7 @@ html{
                       width: 222px;
                       height: 42px;
                       float: left;
-                     
+                      font-size: 14px;
                       margin-right: 10px;
                   }
                   .button{
@@ -560,6 +564,7 @@ html{
                       border: 1px solid #d2d2d2;
                       box-sizing: border-box;
                       padding-left: 10px;
+                      font-size: 14px;
                   }
                   input:focus{ outline: none; }
                   input::-webkit-input-placeholder{
@@ -674,7 +679,7 @@ html{
                  cursor: pointer;
               }
               .ui-li-item :hover{
-                  color: #1d87d1;
+                  color: #4a9fda;
               }
           }
           
@@ -683,7 +688,7 @@ html{
   
   .test{
       color: #1d87d1;
-      font-size: 30px;
+      font-size: 24px;
       margin-right: 10px;
   }
   .icon-two{

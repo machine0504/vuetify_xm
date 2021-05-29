@@ -5,6 +5,16 @@ export default [
         component: () => import('../pages/login/login'),
     },
     {
+		path: '/govlogin',
+		name: 'govlogin',
+		component: () => import('@/pages/thirdLogin/third-login-gov-pc')
+	},
+    {
+		path: '/govlogintext',
+		name: 'govlogintext',
+		component: () => import('@/pages/thirdLogin/third-login-text-pc')
+	},
+    {
         path: '/forgetPassworld',
         name: 'forgetPassworld',
         component: () => import('../pages/login/forgetPassworld')
