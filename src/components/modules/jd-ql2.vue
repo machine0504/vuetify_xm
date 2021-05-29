@@ -3,7 +3,7 @@
 	<div class="modules-div">
 		<v-form ref="form_jd_ql2" lazy-validation>
 			<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是'||zjrModel)">
-				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?('抵押权'+zjrModel):title">
+				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?'抵押权':title">
 					<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addQlFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template>

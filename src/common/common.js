@@ -693,7 +693,7 @@ const isYDFn = ( modulesData, hddy ) => {
 	return isYDStr;
 }
 
-//当前登录人是否资规
+//当前登录人是否工作人员
 const isStaffFn = ( modulesData, hddy ) => {
 	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
 	let isStaffStr = '';
