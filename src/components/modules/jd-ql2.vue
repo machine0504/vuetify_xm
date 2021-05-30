@@ -3,7 +3,7 @@
 	<div class="modules-div">
 		<v-form ref="form_jd_ql2" lazy-validation>
 			<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是'||zjrModel)">
-				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?('抵押权'+zjrModel):title">
+				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?'抵押权':title">
 					<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addQlFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template>
@@ -771,7 +771,9 @@ export default {
 		//没有将登修改人的
 		
 		canEdit(ql){
-			if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
+			if(this.data.hd.type=='revoke'){
+				return false;
+			}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 				return false;
 			}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 				return false;

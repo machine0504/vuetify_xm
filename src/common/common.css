@@ -444,6 +444,9 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 .bit-table-2.v-data-table tbody tr td:not(.v-data-table__mobile-row){
 	border-bottom: thin solid rgba(0, 0, 0, 0.12) !important;
 }
+.bit-table-2.v-data-table tbody tr.v-data-table__empty-wrapper td{
+	border-bottom: none !important;
+}
 
 .bit-table-2-btn.v-btn:not(.v-btn--round).v-size--default{
 	padding: 0 12px;

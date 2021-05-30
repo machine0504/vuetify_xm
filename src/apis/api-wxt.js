@@ -94,6 +94,9 @@ const checkgzfzc = async (data) => http.post('/adiAllPost/bzxzf-check-gzf',{huan
 //获取公积金单位信息
 const getZfgjjDwxx = async (data) => http.get('/organization/getZfgjjDwxx',{params:data,bitload:false});
 
+//根据单位类别获取单位信息
+const getDwListByDwlb = async (data) => http.post('/v1/user/getDwListByDwlb',data,{bitload:false});
+
 export default {
 	getGrInfo,
 	getLpbZh1,
@@ -125,5 +128,6 @@ export default {
 	checkxgzc,
 	checkxszc,
 	checkgzfzc,
-	getZfgjjDwxx
+	getZfgjjDwxx,
+	getDwListByDwlb
 }

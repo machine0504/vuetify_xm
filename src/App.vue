@@ -104,12 +104,12 @@
 				<router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" :key="$route.fullPath"></router-view>
 			</v-content>
 			<!-- 返回 -->
-			<div class="silde-tools">
+			<div class="silde-tools" v-if="$route.path!='/govlogin'">
 				<span class="tool" title="回到顶部"  @click.prevent="scrollToTopFn" v-if="isShowBackTop"><v-icon>mdi-arrow-collapse-up</v-icon></span>
 				<span class="tool" title="返回上一页" @click.prevent="backFn" v-if="(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1&&($route.path!='/websocket'))"><v-icon>mdi-arrow-left</v-icon></span>
 			</div>
 			<!-- 外设 -->
-			<externalDevices ref="externalDevices" v-if="$bit.deviceType=='PC'&&$route.path!='/websocket'"></externalDevices>
+			<externalDevices ref="externalDevices" v-if="$bit.deviceType=='PC'&&$route.path!='/websocket'&&$route.path!='/govlogin'"></externalDevices>
 		</template>
 		<!-- app升级 -->
 		<template v-if="!appShow && !updateData.await">
@@ -190,6 +190,7 @@ export default {
 		dqCity: '',
 		cityOpts: [],
 		isShowBackTop:false,
+		
 		changeCityToPath:null
 		};
 	},
@@ -204,6 +205,7 @@ export default {
 	  }
 	},
 	computed: {
+		
 		appBar() {
 			return this.$store.getters['appBar/get'];
 		},
@@ -225,6 +227,8 @@ export default {
 		}
 	},
 	async mounted() {
+		
+		
 		await this.getConfigFn(async ()=>{
 			if (window.cordova) {
 				this.appShow = false;

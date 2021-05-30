@@ -8,6 +8,10 @@ export default {
 			_this.searchData.grqch = _this.grInfo.grqch;
 			_this.searchData.zjhm = _this.grInfo.zjhm;
 			_this.searchData.dqdwlb = _this.grInfo.dwinfo.dwlb;
+		}else if(_this.$bit.isStaffFn()==='是'){
+			_this.searchData.grqch = '';
+			_this.searchData.zjhm = '';
+			_this.searchData.dqdwlb = _this.grInfo.dwinfo.dwlb;
 		}else{
 			_this.searchData.grqch = _this.grInfo.dwinfo.dwqch;
 			_this.searchData.zjhm = _this.grInfo.dwinfo.zjhm;
@@ -27,11 +31,11 @@ export default {
 				text2:'',
 			},
 			searchArea:{
-				show:true,
+				show:false,
 				keywordArr:[{label:'全称',value:'grqch'},{label:'证件号码',value:'zjhm'}]
 			},
 			switchArea:{
-				show:true
+				show:false
 			},
 			btnArea:{
 				show:false,
@@ -44,6 +48,14 @@ export default {
 						}	
 					}
 				]
+			}
+		}
+		if(_this.$bit.isStaffFn()==='是'){
+			_this.pageSetData.searchArea.show = true;
+		}
+		if(_this.versionType.indexOf('盐城')!=-1){
+			if((_this.ywdy.hddy.hdczqllb==='所有权'&&_this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1)&&(_this.ywdy.hddy.llywmc.indexOf('现房')!=-1||_this.ywdy.hddy.llywmc.indexOf('存量房')!=-1)){
+				_this.pageSetData.switchArea.show = true;
 			}
 		}
 	},
@@ -98,7 +110,13 @@ export default {
 				}
 				await this.headersFn();
 				await this.pageSetAreaShowFn();
-				await this.getListDataFn();
+				if(_this.$bit.isStaffFn()==='是'){
+					_this.listLoad = false;
+					_this.isLoad = false;
+					await _this.$loading.hide();
+				}else{
+					await this.getListDataFn();
+				}	
 				let timer = setTimeout(()=>{
 					clearTimeout(timer);
 					this.pageSetAreaHeightFn();

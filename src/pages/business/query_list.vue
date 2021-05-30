@@ -28,7 +28,7 @@
 								读卡
 							</v-btn>
 						</template>
-						<v-btn class="mb-1 ml-2 mt-1" color="primary">
+						<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
 							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 							搜索
 						</v-btn>
@@ -203,10 +203,6 @@ export default {
 		await queryListFn.getYwdyFn();
 	},
 	methods: {
-		cs(){
-			console.log(1,this.searchData)
-			queryListFn.cs();
-		},
 		//上拉加载
 		pullLoadingFn(){
 			this.listLoad = true;
@@ -215,6 +211,10 @@ export default {
 		sfcjdyywFn(item){
 			item.sfcjdyyw = '是';
 			return '是';
+		},
+		//搜索
+		async searchFn(){
+			console.log(this.searchData)
 		},
 		//申请
 		applyFn(item){
