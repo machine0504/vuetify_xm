@@ -11,7 +11,8 @@
                         </div>
                         <div class='text2'>{{titelObj.titelTextOneitemtwo}}</div>
                     </div>
-                    <div class='two'>盐城市不动产一体化交易中心</div>
+                    <div class='two'>盐城市不动产一体化交易中心
+                    <span></span></div>
                 </div>
                 <div class='back-button'><div class='img'></div>返回网站首页</div>
                 <div class='right'>操作指南</div>
@@ -25,8 +26,17 @@
             <div class='icon'>
                 <v-icon >mdi-greater-than</v-icon>
             </div>
+            <div class='biaoji-three'>政策法规</div>
         </div>
-        <div class='info'></div>
+        <div class='infotable'>
+          <div class='header'>
+            <div class='item'>政策法规</div>
+            
+          </div>
+          <div class='item-two' v-for='(item,index) in infoarr' 
+          :class="{'isactive':index==(infoarr.length-1)}" :key='index'> 
+          {{item}}全国首批海域及海上建（构）筑物一体登记不动产权证颁发<span style='float:right;color: #999;'>2021-03-01</span></div>
+        </div>
     </div>
 </template>
 
@@ -40,6 +50,7 @@ export default {
                titelTextOneitemtwo:'盐城诚E登',
                 titelTextTwo:'盐城市不动产登记、交易、纳税一体化平台',
             },
+            infoarr:[1,2]
         }
     }
 }
@@ -52,6 +63,7 @@ export default {
      flex-direction:column;
      height: 100%;
      overflow: hidden;
+     
      .header{
          height: 60px;
          width: 100%;
@@ -199,12 +211,44 @@ export default {
 
          }
      }
-     .info{
-         height: 440px;
+     .infotable{
+         
          width: 1200px;
          margin-left: auto;
          margin-right: auto;
-         background: chocolate;
+         box-sizing:border-box;
+         border: 1px solid #d0d5da;
+         padding-bottom:10px;
+         .header{
+             height:40px;
+             width:100%;
+             background: #f0f1f4;;
+             .item{
+                 width:120px;
+                 height:40px;
+                 text-align:center;
+                 border-top: 2px solid #1d87d1;
+                 box-sizing:border-box;
+                 background:#fff;
+                 line-height:38px;
+                 font-size:14px;
+                 color: #1d87d1;
+             }
+            
+         }
+          .item-two{
+                 height:40px;
+                 width:100%;
+                 border-bottom: 1px dashed #d0d5da;
+                 box-sizing: border-box;
+                 line-height:39px;
+                 padding-left:10px;
+                 padding-right:10px;
+                 font-size:14px;
+             }
+             .isactive{
+                 border:none
+             }
      }
  }
 </style>
