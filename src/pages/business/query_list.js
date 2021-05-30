@@ -8,6 +8,10 @@ export default {
 			_this.searchData.grqch = _this.grInfo.grqch;
 			_this.searchData.zjhm = _this.grInfo.zjhm;
 			_this.searchData.dqdwlb = _this.grInfo.dwinfo.dwlb;
+		}else if(_this.$bit.isStaffFn()==='是'){
+			_this.searchData.grqch = '';
+			_this.searchData.zjhm = '';
+			_this.searchData.dqdwlb = _this.grInfo.dwinfo.dwlb;
 		}else{
 			_this.searchData.grqch = _this.grInfo.dwinfo.dwqch;
 			_this.searchData.zjhm = _this.grInfo.dwinfo.zjhm;
@@ -98,7 +102,13 @@ export default {
 				}
 				await this.headersFn();
 				await this.pageSetAreaShowFn();
-				await this.getListDataFn();
+				if(_this.$bit.isStaffFn()==='是'){
+					_this.listLoad = false;
+					_this.isLoad = false;
+					await _this.$loading.hide();
+				}else{
+					await this.getListDataFn();
+				}	
 				let timer = setTimeout(()=>{
 					clearTimeout(timer);
 					this.pageSetAreaHeightFn();

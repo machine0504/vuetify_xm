@@ -693,7 +693,7 @@ const isYDFn = ( modulesData, hddy ) => {
 	return isYDStr;
 }
 
-//当前登录人是否资规
+//当前登录人是否工作人员
 const isStaffFn = ( modulesData, hddy ) => {
 	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
 	let isStaffStr = '';
@@ -2355,28 +2355,69 @@ const revokeFn = async (ywbh,ywxh,hddy) =>{
 	await document.activeElement.blur();
 	return new Promise((resolve,reject)=>{
 		Vue.prototype.$api.getRightHolderConfirmData({ ywbh:ywbh }).then(async res=>{
-			console.log(res)
-			Vue.prototype.$loading.hide();
-			router.back();
+			//是否都撤件同意
+			let isAll = true;
+			for(let i =0;i<res.items.length;i++){
+				let _item = res.items[i];
+				if(_item.qllb===hddy.hdczqllb){
+					if(_item.qlrsfty!=='撤件同意'){
+						isAll = false;
+						break;
+					}
+				}
+			}
+			console.log('全部撤件同意:',isAll)
+			//全部同意 调用取消/撤件
+			if(isAll){
+				if(hddy.hdwzh==='首活动'){
+					Vue.prototype.$api.ywCancel({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
+						resolve(res);
+					}).catch(err=>{
+						Vue.prototype.$loading.hide();
+						reject(err)
+					});
+				}else{
+					Vue.prototype.$api.ywRevoke({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
+						resolve(res);
+					}).catch(err=>{
+						Vue.prototype.$loading.hide();
+						reject(err)
+					});
+				}
+			}
 		})
-		// if(hddy.hdwzh==='首活动'){
-		// 	Vue.prototype.$api.ywCancel({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
-		// 		resolve(res);
-		// 	}).catch(err=>{
-		// 		Vue.prototype.$loading.hide();
-		// 		reject(err)
-		// 	});
-		// }else{
-		// 	Vue.prototype.$api.ywRevoke({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
-		// 		resolve(res);
-		// 	}).catch(err=>{
-		// 		Vue.prototype.$loading.hide();
-		// 		reject(err)
-		// 	});
-		// }
 	});
 }
 
+//根据18位身份证号 计算性别 年龄 
+const analyzeIDCard = (IDCard)=>{
+	let returnData = {
+		sex:'',
+		age:''
+	}
+	if(IDCard&&IDCard.length===18){
+		//获取性别
+		if(parseInt(IDCard.substr(16,1)) % 2 == 1){
+			returnData.sex = '男';
+		}else{
+			returnData.sex = '女';
+		}
+		//计算年龄
+		let yearBirth = IDCard.substring(6,10);
+		let monthBirth = IDCard.substring(10,12);
+		let dayBirth = IDCard.substring(12,14);
+		//获取当前年月日并计算年龄
+		let myDate = new Date();
+		let monthNow = myDate.getMonth() + 1;
+		let dayNow = myDate.getDay();
+		let age = myDate.getFullYear() - yearBirth;
+		if(monthNow < monthBirth || (monthNow == monthBirth && dayNow < dayBirth)){
+			age--;
+		}
+		returnData.age = age<=0?0:age;
+	}
+	return returnData;
+}
 
 export default {
 	session,
@@ -2434,5 +2475,6 @@ export default {
 	dealImage,
 	objArrayUniqueFn,
 	sfzable,
-	revokeFn
+	revokeFn,
+	analyzeIDCard
 }
