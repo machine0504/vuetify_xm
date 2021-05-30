@@ -125,7 +125,12 @@
                 <v-select :items="zfyhTlData" v-model="selectModel" item-text="dicvalue" item-value="dickey"></v-select>
             </v-col>
         </v-row>
-
+        <!-- <v-row cols="12" align="center" justify="center" v-if="selectModel=='nongshang'">
+            <v-col style="color:#c0c0c0;text-align: left;" cols="6">支付方式</v-col>
+            <v-col cols="6" align="end">
+                <v-select :items="zfyhTlzffs" v-model="nongshangZffs" item-text="dicvalue" item-value="dickey"></v-select>
+            </v-col>
+        </v-row> -->
         <v-row cols="12">
             <v-col style="color:#c0c0c0;text-align: left;" cols="6">订单信息</v-col>
             <v-col cols="6" align="end">一体化平台-消费</v-col>
@@ -186,8 +191,7 @@ export default {
         selectModel:'',
         items: ['建设银行', '中国银行', '招商银行', '工商银行'],
         zfyhData:[],
-        zfyhTlData:[
-            {
+        zfyhTlData:[{
                 dickey:"jianhang",
                 dicvalue:"建设银行"
             },
@@ -195,6 +199,21 @@ export default {
                 dickey:"huishang",
                 dicvalue:"徽商银行"
             }],
+        //仅在支付平台名称为“农商银行”时有效，不传时默认为 quickPass
+        zfyhTlzffs:[
+            {
+                dickey:'quickPass',
+                dicvalue:'银联云闪付'
+            },{
+                dickey:'weChat',
+                dicvalue:'微信支付'
+            },{
+                dickey:'alipay',
+                dicvalue:'支付宝支付'
+            }
+        ],
+        nongshangZffs:'',
+        //仅在支付平台名称为“农商银行”时有效，不传时默认为 quickPass
         realMoney:null,
         zje:0,
         zhiFuJinEr:0,
@@ -242,6 +261,7 @@ watch: {
     }
 },
   created() {
+    //   this.nongshangZffs=this.zfyhTlzffs[0].dicvalue
       if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
           this.zfyhData = JSON.parse(window.localStorage.getItem('tempSelectList')).zfyh;
       }

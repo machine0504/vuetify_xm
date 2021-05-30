@@ -338,7 +338,6 @@ export default {
       } else {
         //高拍仪
         if (this.carmerShow) {
-          alert(5)
           this.GrabImage().then(async (res) => {
             this.carmerData = res.images[0].base64;
             await this.$bit.dealImage(
