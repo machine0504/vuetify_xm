@@ -203,10 +203,6 @@ export default {
 		await queryListFn.getYwdyFn();
 	},
 	methods: {
-		cs(){
-			console.log(1,this.searchData)
-			queryListFn.cs();
-		},
 		//上拉加载
 		pullLoadingFn(){
 			this.listLoad = true;
