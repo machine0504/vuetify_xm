@@ -335,6 +335,8 @@ export default {
       this.disSfz = false;
     } else {
       if (this.wjmc.indexOf("身份证") != -1) {
+        console.log(123,this.$bit.isAgentFn(this.modulesData))
+        console.log(234,this.$bit.isMiddlemanFn(this.modulesData))
         if (
           this.$bit.isAgentFn(this.modulesData) == "否" &&
           this.$bit.isMiddlemanFn(this.modulesData) == "否"
