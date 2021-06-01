@@ -211,7 +211,6 @@
                     <v-row class="pa-0 ma-0">
                       <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-date
-                            required
                             auto-grow
                             date
                             :today="false"
@@ -242,13 +241,12 @@
                       </v-col>
                       <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input
-							required
                             uppercase
                             auto-grow
                             label="违约金额"
                             v-model="htnr.wyjje.ycsjz"
                             suffix="元/日"
-                            :rules="formRules.moneyRules"
+                            :rules="formRules.float2NullRules"
                             hint="未按约定期限履行义务的，每逾期一日，违约方支付的金额"
                         ></bit-input>
                       </v-col>
