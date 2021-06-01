@@ -276,6 +276,7 @@ let jjjgItems = [
     {name: '代理人联系电话', id: 'jjjg#dlrlxdh'},
     {name: '代理人联系地址', id: 'jjjg#dlrlxdz'},
     {name: '代理人签名', id: 'jjjg#dlrqm'},
+	{name: '机构类别', id: 'jjjg#jglb'},
 ]
 
 let fjxxItems = [
@@ -906,7 +907,20 @@ let translateBaseData = (data,htlx) => {
     //经纪机构
     let jjjgResult = data.jjjg || []
     jjjgResult = jjjgResult[0] || {}
-
+	
+	//连云港合同监证机关判断
+	if(window.baseConfig.versionType.indexOf('连云港') !== -1) {
+		console.log('jjjgResult2========',JSON.stringify(jjjgResult))
+		if(JSON.stringify(jjjgResult) =='{}'){
+			//如果是自行成交，则显示“监证机关：连云港市不动产登记中心”。
+			jjjgResult.jglb="监证机关"
+			jjjgResult.jjjgmc="连云港市不动产交易登记中心"
+		}else{
+			//如果有经纪企业参与，则显示“房地产经纪机构：XXX”；
+			jjjgResult.jglb="房地产经纪机构"
+		}
+	}
+	
     //预售/现售信息
     let xsxxResult = data.xsxx || []
     xsxxResult = xsxxResult[0] || {}
