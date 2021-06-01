@@ -1935,15 +1935,15 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 					  if(window.baseConfig.versionType.indexOf('盐城')!=-1){
 						await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{
 							ywbh:ywbh,
-						  }).then(async res1=>{
+						  },{bitload:false}).then(async res1=>{
 							await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
 							  ywbh:ywbh,
 							  flowId:res1.flowId
-							}).then(async res2=>{
+							},{bitload:false}).then(async res2=>{
 								//电子签章文件下载
 								await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{
 									ywbh:ywbh,
-								}).then(async res3=>{
+								},{bitload:false}).then(async res3=>{
 									await Vue.prototype.$api.submitData( {
 										hdxh: ywxh,
 										ywbh: ywbh,
