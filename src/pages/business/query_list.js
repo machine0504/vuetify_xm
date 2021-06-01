@@ -71,15 +71,14 @@ export default {
 	},
 	//页面区域高度设置
 	pageSetAreaHeightFn:function(){
-		let scrollRefH = _this.$refs.scrollRef.offsetHeight,
-				tipRefH = _this.$refs.tipRef.offsetHeight,
-				searchRefH = _this.$refs.searchRef.offsetHeight,
-				switchRefH = _this.$refs.switchRef.offsetHeight,
-				btnRef = _this.$refs.btnRef.offsetHeight;
+		let scrollRefH = _this.$refs.scrollRef?_this.$refs.scrollRef.offsetHeight:0,
+				tipRefH = _this.$refs.tipRef?_this.$refs.tipRef.offsetHeight:0,
+				searchRefH = _this.$refs.searchRef?_this.$refs.searchRef.offsetHeight:0,
+				switchRefH = _this.$refs.switchRef?_this.$refs.switchRef.offsetHeight:0,
+				btnRef = _this.$refs.btnRef?_this.$refs.btnRef.offsetHeight:0;
 		_this.$refs.contentRef.style.height = `calc(100% - ${scrollRefH}px)`;
 		_this.$refs.resultRef.style.height = `calc(100% - ${scrollRefH+tipRefH+searchRefH+switchRefH+btnRef}px)`;
 		_this.resultRefH = _this.$refs.resultRef.offsetHeight;
-		console.log(_this.resultRefH)
 	},
 	//列表头部
 	headersFn:function(){
@@ -177,7 +176,7 @@ export default {
 		//1. 有且只有一个是住宅 其他的为车库或则车位
 		//2.排序，将住宅放在第一个 以确保申请时，生成的业务编号第一个是住宅的，后续车库/车位的关联业务编号是住宅的，
 		//即车库挂在住宅上
-		
+		await _this.$loading.show();
 		if(selectArr.length>1){
 			let iszz = false;//是否是住宅
 			let zzNo = 0;//住宅套数
@@ -191,14 +190,17 @@ export default {
 				}
 			});
 			if (!iszz) {
+				await _this.$loading.hide();
 				await _this.$confirm(`请选择一套住宅!`, [{ text: '知道了' }]);
 				return false;
 			}
 			if (zzNo != 1) {
+				await _this.$loading.hide();
 				await _this.$confirm(`只能有一套住宅!`, [{ text: '知道了' }]);
 				return false;
 			}
 			if (hasQT) {
+				await _this.$loading.hide();
 				await _this.$confirm(`只能选择住宅和车库(或车位)!`, [{ text: '知道了' }]);
 				return false;
 			}
@@ -213,8 +215,45 @@ export default {
 		}
 		//判断能否出售
 		if(selectArr.length>0){
-		
+			let canNext = true;
+			let tipTxt = '';
+			selectArr.forEach((val, index) => {
+				if (!val.infoComplete || val.infoComplete != true) {
+					canNext = false;
+					tipTxt = val.infoCompleteTips;
+				}
+				//买卖抵时
+				if (_this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
+					if (!val.sfcjdyyw || (val.sfcjdyyw != '是' && val.sfcjdyyw != '否')) {
+						canNext = false;
+						tipTxt = '请勾选车位是否抵押!';
+					}
+				}
+				//多套时,权利人必须一致
+				if (index > 0) {
+					if(_this.$bit.isGRFn(val)){
+						if(!(_this.$bit.isAequalB(val.grqch, selectArr[0].grqch)&&_this.$bit.isAequalB(val.zjlb, selectArr[0].zjlb)&&_this.$bit.isAequalB(val.zjhm, selectArr[0].zjhm))){
+							canNext = false;
+							tipTxt = '多套不动产的权利人应一致!';
+						}
+					}else{
+						if(!_this.$bit.isAequalB(val.grqch, selectArr[0].grqch)){
+							canNext = false;
+							tipTxt = '多套不动产的权利人应一致!';
+						}
+					}
+				}
+			});
+			console.log(canNext,tipTxt)
+			if(canNext){
+				
+			}else{
+				await _this.$loading.hide();
+				await _this.$confirm(`${tipTxt}`, [{ text: '知道了' }]);
+				return false;
+			}
 		}else{
+			await _this.$loading.hide();
 			await _this.$confirm(`请选择不动产!`, [{ text: '知道了' }]);
 			return false;
 		}	
