@@ -300,7 +300,7 @@ export default {
     this.listData.ywxh='15991'
     console.log(754,this.listData)
     await this.$http
-      .post("/businesslpb/getHouseDetail", 
+      .post("/myhouse/business/house/info", 
       this.listData
       )
       .then((res) => {

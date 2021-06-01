@@ -377,10 +377,12 @@ export default {
 			carouselHeight:'',
 			btnType:{},
 			zjrData:{},
-			isMiddleman:false
+			isMiddleman:false,
+      dqCity:''
     };
   },
   created() {
+    this.dqCity = window.baseConfig.versionType
     Vue.prototype.$loading.show();
     console.log("query=====");
     console.log(this.$route.query);
@@ -452,8 +454,13 @@ export default {
 				if((this.itemsFWXX.ywxl.indexOf('可售')!=-1)&&(this.itemsFWXX.xzq != "true")){
 				  this.$message.error("房屋被限制无法申请。015HZJ");
 				  return false;
+				} 
+				if(this.dqCity.indexOf('铜陵')!=-1||this.dqCity.indexOf('连云港')!=-1){
+					if(this.fwqyxxData.ywxl.indexOf('已备案')!=-1||this.fwqyxxData.ywxl.indexOf('已网签')!=-1){
+						return true;
+					}
 				}
-				if((this.fwqyxxData.ywxl.indexOf('已认购议定')!=-1)||(this.fwqyxxData.ywxl.indexOf('可售')!=-1)){
+				if(this.fwqyxxData.ywxl.indexOf('已认购')!=-1||this.fwqyxxData.ywxl.indexOf('可售')!=-1){
 				  return true;
 				}
 				return false;
@@ -543,9 +550,10 @@ export default {
       this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
     },
     clickFWXX(items2,index1,index2){
-      console.log(items2);
-        this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData}).then(res => {
-            this.fwqyxxData = res;
+      console.log(items2)
+        this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData}).then(async res => {
+            await this.$loading.hide();
+						this.fwqyxxData = res;
             this.dialogFWXX = true;
 			this.itemsFWXX = items2;
 			if(res.nsdj){
@@ -557,7 +565,7 @@ export default {
         });
 
     },
-    chooseFangHao2(item){//單選
+    async chooseFangHao2(item){//單選
         this.dialogFWXX = false;
         if(this.hddyData.sjywmc.indexOf('抵(买卖)')!=-1){
         	item.sfcjdyyw = '是';
@@ -593,7 +601,7 @@ export default {
         }
 				url = this.toRouter||url;
         let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
-				this.$loading.show();
+				await this.$loading.show();
         this.$http.post("/v2/business/validateCanDone", data).then(res => {//先校验是否可点
 					 // this.$router.push({
 						//  path: url,
@@ -629,6 +637,8 @@ export default {
       
       if(type == "all")
       {
+        console.log(this.allChoose)
+        console.log( this.listData)
         if(this.allChoose){
           for(let i = 0; this.listData.length > i; i++){
             for(let j = 0; this.listData[i].c.length > j; j++){

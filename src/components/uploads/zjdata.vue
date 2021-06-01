@@ -16,34 +16,29 @@
               <span style="font-size: 16px">获取电子证照</span>
             </v-btn>
           </template>
-          <template slot="btn" v-if="uploadEdit">
-            <v-btn
-              class="add-btn"
-              depressed
-              color="primary"
-              @click="showFn"
-              v-if="isgetList && $bit.deviceType == 'PC'"
-            >
-              <span style="font-size: 16px"
-                ><v-icon
-                  size="18"
-                  style="width: 10px; margin-top: 0px; margin-right: 4px"
-                  >mdi-file-video-outline</v-icon
-                >扫描</span
-              >
-            </v-btn>
-          </template>
           <template slot="btn">
-						<v-btn
-						  color="error"
-						  @click="carmerShow=false"
-						  v-if="(grInfo.dqdwlb.indexOf('资规') != -1||grInfo.dqdwlb.indexOf('住建') != -1) && $bit.deviceType == 'PC'&&carmerShow&&versionType.indexOf('盐城') == -1"
-						  >关闭高拍仪</v-btn
-						>
+            <v-btn
+              color="error"
+              @click="carmerShow = false"
+              v-if="
+                (grInfo.dqdwlb.indexOf('资规') != -1 ||
+                  grInfo.dqdwlb.indexOf('住建') != -1) &&
+                $bit.deviceType == 'PC' &&
+                carmerShow &&
+                versionType.indexOf('盐城') == -1
+              "
+              >关闭高拍仪</v-btn
+            >
             <v-btn
               color="primary"
               @click="highCarmer"
-              v-if="(grInfo.dqdwlb.indexOf('资规') != -1||grInfo.dqdwlb.indexOf('住建') != -1) && $bit.deviceType == 'PC'&&!carmerShow&&versionType.indexOf('盐城') == -1"
+              v-if="
+                (grInfo.dqdwlb.indexOf('资规') != -1 ||
+                  grInfo.dqdwlb.indexOf('住建') != -1) &&
+                $bit.deviceType == 'PC' &&
+                !carmerShow &&
+                versionType.indexOf('盐城') == -1
+              "
               >使用高拍仪</v-btn
             >
             <v-btn icon color="primary" @click="refresh">
@@ -65,47 +60,50 @@
         class="modules-content pt-3"
         v-for="(up, index) in zjlistData"
         :key="index"
-      >	
-			<template v-if="up.wjmc!=='电子签名'">
-				<span
-				  style="
-				    color: #f0ad4e;
-				    font-size: 14px;
-				    display: block;
-				    margin-left: 10px;
-				  "
-				  v-if="
-				    (confirm.isJJr == '是'||grInfo.dqdwlb.indexOf('资规') != -1||grInfo.dqdwlb.indexOf('住建') != -1) &&
-				    zjSet(up.wjmc) &&
-				    versionType.indexOf('盐城') !== -1 
-				  "
-				  >请转出方、转入方都授权/录入完毕以后再拉取</span
-				>
-				<div class="zj-title" style="display: flex; align-items: center">
-				  <span>{{ up.wjmc }}:</span>
-				  <v-btn
-				    class="add-btn"
-				    color="primary"
-				    depressed
-				    text
-				    @click="getYCmarry(up.wjmc, up.wjxh, index)"
-				    v-if="
-				      versionType.indexOf('盐城') !== -1 &&
-				      zjSet(up.wjmc) &&
-				      uploadEdit
-				    "
-				    ><span style="font-size: 16px">获取电子证照</span>
-				  </v-btn>
-				</div>
-				<up-load
-				  :uploadAble="uploadEdit"
-				  :ywbh="ywbh"
-				  :wjxh="up.wjxh"
-				  :wjmc="up.wjmc"
-				  :imgdata="up.uploadList"
-				  :carmerShow="carmerShow"
-				></up-load>
-			</template>  
+      >
+        <template v-if="up.wjmc !== '电子签名'">
+          <span
+            style="
+              color: #f0ad4e;
+              font-size: 14px;
+              display: block;
+              margin-left: 10px;
+            "
+            v-if="
+              (confirm.isJJr == '是' ||
+                grInfo.dqdwlb.indexOf('资规') != -1 ||
+                grInfo.dqdwlb.indexOf('住建') != -1) &&
+              zjSet(up.wjmc) &&
+              versionType.indexOf('盐城') !== -1
+            "
+            >请转出方、转入方都授权/录入完毕以后再拉取</span
+          >
+          <div class="zj-title" style="display: flex; align-items: center">
+            <span>{{ up.wjmc }}:</span>
+            <v-btn
+              class="add-btn"
+              color="primary"
+              depressed
+              text
+              @click="getYCmarry(up.wjmc, up.wjxh, index)"
+              v-if="
+                versionType.indexOf('盐城') !== -1 &&
+                zjSet(up.wjmc) &&
+                uploadEdit&&zjEdit(up.wjmc)
+              "
+              ><span style="font-size: 16px">获取电子证照</span>
+            </v-btn>
+          </div>
+          <up-load
+            :uploadAble="uploadEdit"
+            :ywbh="ywbh"
+            :wjxh="up.wjxh"
+            :wjmc="up.wjmc"
+            :imgdata="up.uploadList"
+            :carmerShow="carmerShow"
+            :modulesData="modulesData"
+          ></up-load>
+        </template>
       </div>
       <template v-if="captureDeviceTlShow">
         <capture-device-tl
@@ -118,7 +116,13 @@
       <!-- 高拍仪 -->
       <template v-if="carmerShow">
         <div
-          style="position: absolute; top: 110px; right: 100px; cursor: pointer;z-index: 99;"
+          style="
+            position: absolute;
+            top: 110px;
+            right: 100px;
+            cursor: pointer;
+            z-index: 99;
+          "
           v-drag
         >
           <img
@@ -141,7 +145,7 @@
 import axios from "axios";
 import { getZjList } from "@/common/getZjList";
 export default {
-	name:'uploads',
+  name: "uploads",
   components: {
     upLoad: () => import("@/components/uploads/index"),
     captureDeviceTl: () =>
@@ -170,7 +174,10 @@ export default {
       dragFlag: false,
       offsetX: 0,
       offsetY: 0,
-      uuid:this.$bit.uuid()
+      uuid: this.$bit.uuid(),
+      modulesData: {},
+      //非代理业务 身份证不在上传资料中上传
+      disSfz: false,
     };
   },
   props: {
@@ -211,10 +218,14 @@ export default {
       },
     },
   },
-  created() {
-    if(this.$root.$children[0].$refs.externalDevices){
-			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
-		}
+  async created() {
+    await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
+      this.modulesData = await this.$bit.modulesDataFn(res);
+    });
+
+    if (this.$root.$children[0].$refs.externalDevices) {
+      this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+    }
     //是否拉取电子证件照
     this.zjlistData = this.zjlbData;
     if (window.baseConfig.versionType.indexOf("铜陵") != -1) {
@@ -225,7 +236,8 @@ export default {
     this.isDisplay = this.display;
     if (
       this.$bit.deviceType == "PC" &&
-      (this.grInfo.dqdwlb.indexOf("资规") == -1&&this.grInfo.dqdwlb.indexOf('住建') == -1)
+      this.grInfo.dqdwlb.indexOf("资规") == -1 &&
+      this.grInfo.dqdwlb.indexOf("住建") == -1
     ) {
       this.uploadState = true;
     } else {
@@ -270,7 +282,7 @@ export default {
       (error) => Promise.reject(error)
     );
     //启动不切边
-    this.noCutPage()
+    this.noCutPage();
   },
   watch: {
     display(nVal, oVal) {
@@ -316,23 +328,22 @@ export default {
           el.style.top = t + "px";
         };
         //取消掉H5拖拽事件
-        document.ondragstart = function(ev) {
-            ev.preventDefault();
+        document.ondragstart = function (ev) {
+          ev.preventDefault();
         };
-        document.ondragend = function(ev) {
-            ev.preventDefault();
+        document.ondragend = function (ev) {
+          ev.preventDefault();
         };
       };
-			//预览区域禁用鼠标右键
-			try{
-				el.oncontextmenu = function(e){
-					console.log('oncontextmenu')
-					return false;
-				}
-			}catch(e){
-				return false;
-			}
-			
+      //预览区域禁用鼠标右键
+      try {
+        el.oncontextmenu = function (e) {
+          console.log("oncontextmenu");
+          return false;
+        };
+      } catch (e) {
+        return false;
+      }
     },
   },
   methods: {
@@ -370,11 +381,11 @@ export default {
       });
     },
     //不切边
-    async noCutPage(){
-      let params = {cutpage:"false"};
-      let  url = "http://127.0.0.1:38088/param=set"; 
+    async noCutPage() {
+      let params = { cutpage: "false" };
+      let url = "http://127.0.0.1:38088/param=set";
       await this.http.post(url, params).then((res) => {
-        console.log(3223,res);
+        console.log(3223, res);
       });
     },
     editZj(data) {
@@ -411,9 +422,13 @@ export default {
       this.captureDeviceTlShow = true;
     },
     //盐城电子证照
-     getYCmarry(wjmc, wjxh, index, CertificateNumber = "") {
+    getYCmarry(wjmc, wjxh, index, CertificateNumber = "") {
       //中介操作
-      if (this.confirm.isJJr == "是"||this.grInfo.dqdwlb.indexOf('资规') != -1||this.grInfo.dqdwlb.indexOf('住建') != -1) {
+      if (
+        this.confirm.isJJr == "是" ||
+        this.grInfo.dqdwlb.indexOf("资规") != -1 ||
+        this.grInfo.dqdwlb.indexOf("住建") != -1
+      ) {
         let sqr_zj = this.data.yd_ql.syq.concat(this.data.jd_ql.syq);
         //传入中介的证件号码
         // if(this.confirm.isJJr == "是"){
@@ -424,8 +439,8 @@ export default {
         //     })
         //   }
         // }
-         sqr_zj.forEach(async (v) => {
-           await this.$http
+        sqr_zj.forEach(async (v) => {
+          await this.$http
             .post("/adiAllPost/dsj-dzzz-zzxz", {
               CertificateHolderCode: v.zjhm,
               CertificateNumber: CertificateNumber, //证照编号
@@ -434,18 +449,22 @@ export default {
             .then((res) => {
               if (res.dataList) {
                 //证件压缩
-                  this.$bit.dealImage('data:image/jpeg;base64,'+res.dataList[0].imgBase64, 1400,  (dataurl) => {
-                   this.$http
-                    .post("/file/upload", {
-                      zjxh: wjxh,
-                      ywbh: this.ywbh,
-                      zjmc: wjmc,
-                      imgdata: dataurl,
-                    })
-                    .then((res) => {
-                      this.zjlistData[index].uploadList.push(res);
-                    });
-                });
+                this.$bit.dealImage(
+                  "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+                  1400,
+                  (dataurl) => {
+                    this.$http
+                      .post("/file/upload", {
+                        zjxh: wjxh,
+                        ywbh: this.ywbh,
+                        zjmc: wjmc,
+                        imgdata: dataurl,
+                      })
+                      .then((res) => {
+                        this.zjlistData[index].uploadList.push(res);
+                      });
+                  }
+                );
               } else {
                 this.$confirm(
                   `未找到尾号${v.zjhm.substr(-4)}的证件,请手动上传.014MDX`,
@@ -468,18 +487,22 @@ export default {
           .then((res) => {
             if (res.dataList) {
               //证件压缩
-              this.$bit.dealImage('data:image/jpeg;base64,'+res.dataList[0].imgBase64, 1400,  (dataurl) => {
-              this.$http
-                .post("/file/upload", {
-                  zjxh: wjxh,
-                  ywbh: this.ywbh,
-                  zjmc: wjmc,
-                  imgdata: dataurl,
-                })
-                .then((res) => {
-                  this.zjlistData[index].uploadList.push(res);
-                });
-              })
+              this.$bit.dealImage(
+                "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+                1400,
+                (dataurl) => {
+                  this.$http
+                    .post("/file/upload", {
+                      zjxh: wjxh,
+                      ywbh: this.ywbh,
+                      zjmc: wjmc,
+                      imgdata: dataurl,
+                    })
+                    .then((res) => {
+                      this.zjlistData[index].uploadList.push(res);
+                    });
+                }
+              );
             } else {
               this.$confirm("未找到,请手动上传.014MDX", [
                 {
@@ -526,6 +549,20 @@ export default {
         case "身份证":
           return "中华人民共和国居民身份证";
       }
+    },
+    //非代理业务 身份证不在上传资料中上传
+    zjEdit(wjmc) {
+      if (wjmc.indexOf("身份证") != -1) {
+        if (
+          this.$bit.isAgentFn(this.modulesData) == "否" &&
+          this.$bit.isMiddlemanFn(this.modulesData) == "否"
+        ) {
+          this.disSfz = true;
+        } else {
+          this.disSfz = false;
+        }
+      }
+      return !this.disSfz
     },
   },
 };

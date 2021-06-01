@@ -104,12 +104,12 @@
 				<router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" :key="$route.fullPath"></router-view>
 			</v-content>
 			<!-- 返回 -->
-			<div class="silde-tools">
+			<div class="silde-tools" v-if="$route.path!='/govlogin'">
 				<span class="tool" title="回到顶部"  @click.prevent="scrollToTopFn" v-if="isShowBackTop"><v-icon>mdi-arrow-collapse-up</v-icon></span>
 				<span class="tool" title="返回上一页" @click.prevent="backFn" v-if="(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1&&($route.path!='/websocket'))"><v-icon>mdi-arrow-left</v-icon></span>
 			</div>
 			<!-- 外设 -->
-			<externalDevices ref="externalDevices" v-if="$bit.deviceType=='PC'&&$route.path!='/websocket'"></externalDevices>
+			<externalDevices ref="externalDevices" v-if="$bit.deviceType=='PC'&&$route.path!='/websocket'&&$route.path!='/govlogin'"></externalDevices>
 		</template>
 		<!-- app升级 -->
 		<template v-if="!appShow && !updateData.await">
@@ -190,6 +190,7 @@ export default {
 		dqCity: '',
 		cityOpts: [],
 		isShowBackTop:false,
+		
 		changeCityToPath:null
 		};
 	},
@@ -204,6 +205,7 @@ export default {
 	  }
 	},
 	computed: {
+		
 		appBar() {
 			return this.$store.getters['appBar/get'];
 		},
@@ -225,6 +227,8 @@ export default {
 		}
 	},
 	async mounted() {
+		
+		
 		await this.getConfigFn(async ()=>{
 			if (window.cordova) {
 				this.appShow = false;
@@ -476,7 +480,7 @@ export default {
 				current = this.$route.matched[0].instances.default;
 			}
 			console.log(current.$refs)
-			if(current&&current.ywdy&&current.ywdy.hddy.hdwzh=='首活动'){
+			if(current&&current.ywdy&&current.ywdy.hddy&&current.ywdy.hddy.hdwzh=='首活动'){
 				if(current.btnType&&current.btnType.btns&&current.btnType.btns.length>0&&current.btnType.backFn!='否'&&JSON.stringify(current.btnType)!='{}'){
 					await this.$confirm('您还有信息未保存,是否继续返回?',[
 						{
@@ -808,7 +812,7 @@ export default {
 .silde-tools{
 	position: fixed;
 	right:0;
-	bottom: 100px;
+	bottom: 140px;
 	z-index: 4;
 	display: flex;
 	flex-direction: column;
@@ -821,11 +825,11 @@ export default {
 	align-items: center;
 	background-color: #4c9ed9;
 	color: #fff;
-	width: 50px;
-	height: 50px;
+	width: 35px;
+	height: 40px;
 	border-radius: 2px;
 	overflow: hidden;
-	opacity: .65;
+	opacity: .5;
 	position: relative;
 	cursor: pointer;
 	margin-top: 1px;

@@ -59,7 +59,7 @@
             @click="sendCode"
           >{{noteCodeText}}</v-btn>
         </v-col>
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="6" v-if="!baoji">
           <v-text-field
             dense
             prepend-icon="mdi-wechat"
@@ -121,7 +121,11 @@
       </v-btn> -->
     </v-row>
     <v-row justify="center">
-      <v-btn text to="/login" color="primary">已有帐号去登录</v-btn>
+      <v-btn text  @click="
+            () => {
+              $router.go(-1);
+            }
+          " color="primary">已有帐号去登录</v-btn>
     </v-row>
   </v-container>
 </template>
@@ -174,6 +178,8 @@ export default {
       timer: "",
       smrz_uuid:"",
       smrz_auth:"",
+      //宝鸡 不需要注册微信号
+      baoji:false
     };
   },
   computed: {
@@ -200,6 +206,11 @@ export default {
 				.catch(async err => {
           this.$message.error(err);
         });
+        if(window.baseConfig.versionType.indexOf('宝鸡')!==-1){
+          this.baoji=true
+        }else{
+          this.baoji=false
+        }
   },
   methods: {
     seeAgreement() {

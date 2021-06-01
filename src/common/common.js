@@ -693,7 +693,7 @@ const isYDFn = ( modulesData, hddy ) => {
 	return isYDStr;
 }
 
-//当前登录人是否资规
+//当前登录人是否工作人员
 const isStaffFn = ( modulesData, hddy ) => {
 	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
 	let isStaffStr = '';
@@ -1481,7 +1481,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 					window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm,...opts }).then(async res1 => {
 						if (res1.msg == '活体核验成功') {
 							// resolve(res1)
-							Vue.prototype.$signature().then(async base64 => {
+							Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
 								await Vue.prototype.$loading.show();
 								let arr = [{
 									zjmc: '电子签名',
@@ -1526,7 +1526,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 				}
 			} else {
 				/*不人脸识别但是要签名*/
-				Vue.prototype.$signature().then(async base64 => {
+				Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
 					await Vue.prototype.$loading.show();
 					let arr = [{
 						zjmc: '电子签名',
@@ -1583,7 +1583,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 									window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm,...opts }).then(async res1 => {
 										if (res1.msg == '活体核验成功') {
 											// resolve(res1)
-											Vue.prototype.$signature().then(async base64 => {
+											Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
 												await Vue.prototype.$loading.show();
 												let arr = [{
 													zjmc: '电子签名',
@@ -1628,7 +1628,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 								}
 							} else {
 								/*不人脸识别但是要签名*/
-								Vue.prototype.$signature().then(async base64 => {
+								Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
 									console.log(3)
 									await Vue.prototype.$loading.show();
 									let arr = [{
@@ -1660,7 +1660,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 							window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm,...opts }).then(async res1 => {
 								if (res1.msg == '活体核验成功') {
 									// resolve(res1)
-									Vue.prototype.$signature().then(async base64 => {
+									Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
 										await Vue.prototype.$loading.show();
 										let arr = [{
 											zjmc: '电子签名',
@@ -1705,7 +1705,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 						}
 					} else {
 						/*不人脸识别但是要签名*/
-						Vue.prototype.$signature().then(async base64 => {
+						Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
 							await Vue.prototype.$loading.show();
 							let arr = [{
 								zjmc: '电子签名',
@@ -1749,6 +1749,7 @@ const ywConfirm = async ( ywbh, opt ) => {
 		} ).then( res => {
 			resolve( res );
 		} ).catch( err => {
+			Vue.prototype.$loading.hide();
 			reject( err );
 		} );
 	} )
@@ -1935,16 +1936,45 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 				} )
 			}
 			await saveFn( modulesData, hddy, ywxh, ywbh ).then( async res => {
-				await Vue.prototype.$api.submitData( {
-					hdxh: ywxh,
-					ywbh: ywbh,
-					yijian: '同意'
-				} ).then( res1 => {
-					resolve( res1 );
-				} ).catch( err => {
-					Vue.prototype.$loading.hide( );
-					reject( err );
-				} );
+				      /*电子云签*/
+					  if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+						await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{
+							ywbh:ywbh,
+						  }).then(async res1=>{
+							await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
+							  ywbh:ywbh,
+							  flowId:res1.flowId
+							}).then(async res2=>{
+								//电子签章文件下载
+								await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{
+									ywbh:ywbh,
+								}).then(async res3=>{
+									await Vue.prototype.$api.submitData( {
+										hdxh: ywxh,
+										ywbh: ywbh,
+										yijian: '同意'
+									} ).then( res4 => {
+										resolve( res4 );
+									} ).catch( err => {
+										Vue.prototype.$loading.hide( );
+										reject( err );
+									} );
+								})
+							})
+						  }) 
+					  }else{
+						await Vue.prototype.$api.submitData( {
+							hdxh: ywxh,
+							ywbh: ywbh,
+							yijian: '同意'
+						} ).then( res4 => {
+							resolve( res4 );
+						} ).catch( err => {
+							Vue.prototype.$loading.hide( );
+							reject( err );
+						} );
+					  }
+
 			} )
 		} )
 	} )
@@ -2227,7 +2257,7 @@ const autoUpLoadFn = async ( arr, ywbh ) => {
 			} );
 			if ( arr.length > 0 ) {
 				//上传
-				Vue.prototype.$http.all( arr.map( val => {
+				await Vue.prototype.$http.all( arr.map( val => {
 					return Vue.prototype.$http.post( "/file/upload", val, {
 						bitload: false
 					} )
@@ -2320,7 +2350,74 @@ const objArrayUniqueFn = (objArr,keyArr) => {
 	return returnArr;
 }
 
+//撤件
+const revokeFn = async (ywbh,ywxh,hddy) =>{
+	await document.activeElement.blur();
+	return new Promise((resolve,reject)=>{
+		Vue.prototype.$api.getRightHolderConfirmData({ ywbh:ywbh }).then(async res=>{
+			//是否都撤件同意
+			let isAll = true;
+			for(let i =0;i<res.items.length;i++){
+				let _item = res.items[i];
+				if(_item.qllb===hddy.hdczqllb){
+					if(_item.qlrsfty!=='撤件同意'){
+						isAll = false;
+						break;
+					}
+				}
+			}
+			console.log('全部撤件同意:',isAll)
+			//全部同意 调用取消/撤件
+			if(isAll){
+				if(hddy.hdwzh==='首活动'){
+					Vue.prototype.$api.ywCancel({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
+						resolve(res);
+					}).catch(err=>{
+						Vue.prototype.$loading.hide();
+						reject(err)
+					});
+				}else{
+					Vue.prototype.$api.ywRevoke({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
+						resolve(res);
+					}).catch(err=>{
+						Vue.prototype.$loading.hide();
+						reject(err)
+					});
+				}
+			}
+		})
+	});
+}
 
+//根据18位身份证号 计算性别 年龄 
+const analyzeIDCard = (IDCard)=>{
+	let returnData = {
+		sex:'',
+		age:''
+	}
+	if(IDCard&&IDCard.length===18){
+		//获取性别
+		if(parseInt(IDCard.substr(16,1)) % 2 == 1){
+			returnData.sex = '男';
+		}else{
+			returnData.sex = '女';
+		}
+		//计算年龄
+		let yearBirth = IDCard.substring(6,10);
+		let monthBirth = IDCard.substring(10,12);
+		let dayBirth = IDCard.substring(12,14);
+		//获取当前年月日并计算年龄
+		let myDate = new Date();
+		let monthNow = myDate.getMonth() + 1;
+		let dayNow = myDate.getDay();
+		let age = myDate.getFullYear() - yearBirth;
+		if(monthNow < monthBirth || (monthNow == monthBirth && dayNow < dayBirth)){
+			age--;
+		}
+		returnData.age = age<=0?0:age;
+	}
+	return returnData;
+}
 
 export default {
 	session,
@@ -2377,5 +2474,7 @@ export default {
 	autoUpLoadFn,
 	dealImage,
 	objArrayUniqueFn,
-	sfzable
+	sfzable,
+	revokeFn,
+	analyzeIDCard
 }

@@ -2,8 +2,7 @@
     <div class='moneyTest'>
         <v-dialog v-model="isShow" scrollable max-width="90%">
             <v-card>
-                
-                <div class='title-money'>支付额度验证</div>
+                <div class='title-money'>支付额度查询</div>
                 <v-card-text style="height: 300px;">
                     <v-row justify="center">
                         <v-col class="pa-0 px-2" cols="10" >
@@ -15,20 +14,23 @@
                     </v-row>
                     <v-row justify="center" v-if='false'>
                         <v-col class="pa-0 px-2" cols="10" >
-			                <bit-select required label="所属地区" v-model="bank" :items="bankArr"  item-text="name" item-value="name" >
-
+			                <bit-select required label="所属地区"  v-model="bank" :items="bankArr"  item-text="name" item-value="name" >
                             </bit-select>
                         </v-col>
-                        
                     </v-row>
                     <v-row justify="center" >
                         <v-col class="pa-0 px-2" cols="10" >
-			                <bit-input class="search-input" v-model="money" required auto-grow label="支付金额" placeholder="请输入所要支付的金额"></bit-input>
+			                <bit-input class="search-input" :disabled='true' v-model="bankobj.maxMoneyDay" required auto-grow label="日支付金额上限" placeholder="请先选择所属银行"></bit-input>
+                        </v-col>
+                    </v-row>
+                     <v-row justify="center" >
+                        <v-col class="pa-0 px-2" cols="10" >
+			                <bit-input class="search-input" :disabled='true' v-model="bankobj.maxMoneyOnce" required auto-grow label="单次支付金额上限" placeholder="请先选择所属银行"></bit-input>
                         </v-col>
                     </v-row>
                     <div class='button'>
                          <v-btn large   class="search-btn mb-1 ml-2 mt-1"  @click='cancelTest' >取消</v-btn>
-                         <v-btn large   class="search-btn mb-1 ml-2 mt-1"  color="primary" style='margin-right:5px' @click='moneyTest'>验证</v-btn>
+                         <v-btn large   class="search-btn mb-1 ml-2 mt-1"  color="primary" style='margin-right:5px' @click='cancelTest'>确定</v-btn>
                     </div>
                 </v-card-text>
             </v-card>
@@ -58,18 +60,26 @@ export default {
     },
     watch:{
         showMoneyBox:function(){
-            this.isshow = this.showMoneyBox
+          this.isShow = this.showMoneyBox  
         },
         isShow:function(){
-            //监听到盒子显示值产生变化发出事件,父组件接收之后修改showMoneyBox值才能再次点击打开弹出框
-            this.$emit('showbox',this.isshow)
-        }
+            this.$emit('showbox',this.isShow)
+        },
+        bank:function(){
+            this.bankArr.forEach(item=>{
+             if(item.name == this.bank) {
+              this.bankobj = item
+             }
+          })
+        },
+        
     },
    
     methods:{
         //取消验证金额
         cancelTest(){
-           this.isshow = false
+           this.isShow = false
+           
         },
 
         //金额验证方法
@@ -144,6 +154,11 @@ export default {
         return {
             isShow:false,
             bank:'中国工商银行',
+            bankobj:{
+                 name:'中国工商银行',
+                maxMoneyOnce:50000,
+                maxMoneyDay:50000,
+            },
             money:0,
             bankArr:[{
                 name:'中国工商银行',

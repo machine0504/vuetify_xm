@@ -3,10 +3,6 @@
 		<!-- 提示信息 -->
 		<template>
 			<div class="tip-div" ref="tipDiv">
-				<!-- <template v-if="isMiddleman">
-					<span>{{zjrData.userinfo.grqch}}({{zjrData.dwinfo.dwqch}})邀请您授权!</span>
-					<span>{{nameExit(ywdy.hddy.sjywmc)}}</span>
-				</template> -->
 			</div>
 		</template>
 		<!-- 查询 -->
@@ -142,7 +138,6 @@ export default {
 			listData:[],
 			showSelect: false,
 			selected: [],
-			ywdy:{},
 			searchData:{
 				grqch:'',
 				zjhm:'',
@@ -226,7 +221,7 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(btnFn){
-			await this.$http.post('/v2/business/bdc/house/list', { ...this.searchData,...this.pageData},{bitload:false}).then(async res=>{
+			await this.$http.post('/myhouse/business/house/list', { ...this.searchData,...this.pageData},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				this.listLoad = false;
 				if(btnFn){

@@ -192,7 +192,14 @@ export default [ {
 		meta: {
 			auth: true
 		}
-	}, {
+	},  {
+		path: '/list_history',
+		name: 'list_history',
+		component: ( ) => import( '@/pages/list/list_history.vue' ),
+		meta: {
+			auth: true
+		}
+	},{
 		path: '/list_qf',
 		name: 'list_qf',
 		component: ( ) => import( '@/pages/list/list_qf' ),
@@ -221,9 +228,9 @@ export default [ {
 			auth: true
 		}
 	}, {
-		path: '/query-list',
-		name: 'query-list',
-		component: ( ) => import( '@/pages/business/query-list' ),
+		path: '/query_list',
+		name: 'query_list',
+		component: ( ) => import( '@/pages/business/query_list.vue' ),
 		meta: {
 			auth: true
 		}

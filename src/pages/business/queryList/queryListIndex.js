@@ -50,7 +50,7 @@ export default {
 				total: 0 //总数
 		},
     selected:[],
-    moneyTest:false
+    moneyTesta:false
       }
   },
   mounted(){
@@ -68,11 +68,11 @@ export default {
         }
     },
     ceshibox(show){
-      this.moneyTest = show
+      this.moneyTesta = show
     },
     searchFn2(){
-     
-      this.moneyTest = true
+      
+      this.moneyTesta = true
     },
 
     searchFn1(){},
@@ -80,7 +80,17 @@ export default {
     goApplyFn(){},
 
     goLPBFn(){},
-
+    debn(fn,delay){
+      let a= null
+      return function te(delay,fn) {
+        if(a){ 
+          
+          a=setTimeout(()=>{fn()},delay)
+        }else{
+          a=setTimeout(()=>{fn()},delay)
+        }
+      }
+    },
     goApplyFn1(){
       console.log('a')
       let a = true

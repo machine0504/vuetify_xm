@@ -522,9 +522,7 @@ export default {
   methods: {
     confirmFunc(){
       //弹出 提醒用户去查看房屋
-      console.log(858,JSON.parse(localStorage.getItem('_userinfo')))
       if(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('有房家庭')!=-1){
-        console.log(857,sessionStorage.getItem('confrimHouse'))
         if(sessionStorage.getItem('confrimHouse')!='1'||sessionStorage.getItem('confrimHouse')==null){
           sessionStorage.setItem('confrimHouse','1')
           this.$confirm("是否需要查看您的房屋信息?", [
@@ -634,7 +632,6 @@ export default {
     //角色菜单
     async rolesData(e) {
       await this.$http.get("/v1/user/getDqdwlbByGrxh").then((res) => {
-        console.log(5558,res);
         this.shzt=res[0].zt
     });
       if (e.dwinfo !== undefined) {
@@ -1344,6 +1341,8 @@ export default {
               // ).expanArray;
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
+              //菜单名称修改
+              this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
               // this.expanArray = spellRow(this.expanArray);
               arrdata=spellRow(arrdata)
               let homedata=indexdata().fkfqy

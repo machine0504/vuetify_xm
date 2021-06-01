@@ -1,0 +1,87 @@
+import Vue from 'vue';
+let _this = null;
+export default {
+	//初始化
+	init:async function(_this_){
+		_this = _this_;
+		if(_this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+			_this.searchData.grqch = _this.grInfo.grqch;
+			_this.searchData.zjhm = _this.grInfo.zjhm;
+			_this.searchData.dqdwlb = _this.grInfo.dwinfo.dwlb;
+		}else{
+			_this.searchData.grqch = _this.grInfo.dwinfo.dwqch;
+			_this.searchData.zjhm = _this.grInfo.dwinfo.zjhm;
+			_this.searchData.dqdwlb = _this.grInfo.dwinfo.dwlb;
+		}
+		await this.headersFn();
+		await this.pageSetAreaShowFn();
+		await this.getListDataFn();
+		let timer = setTimeout(()=>{
+			clearTimeout(timer);
+			this.pageSetAreaHeightFn();
+		},0)
+	},
+	//页面区域显示设置
+	pageSetAreaShowFn:function(){
+		_this.pageSetData = {
+			scrollArea:{
+				show:false,
+				text:''
+			},
+			tipArea:{
+				show:false,
+				text1:'',
+				text2:'',
+			},
+			searchArea:{
+				show:true,
+				keywordArr:[{label:'业务编号',value:'ywbh'}]
+			},
+			switchArea:{
+				show:false
+			},
+			btnArea:{
+				show:false,
+				tip:'',
+				btns:[]
+			}
+		}
+	},
+	//页面区域高度设置
+	pageSetAreaHeightFn:function(){
+		let scrollRefH = _this.$refs.scrollRef.offsetHeight,
+				tipRefH = _this.$refs.tipRef.offsetHeight,
+				searchRefH = _this.$refs.searchRef.offsetHeight,
+				switchRefH = _this.$refs.switchRef.offsetHeight,
+				btnRef = _this.$refs.btnRef.offsetHeight;
+		_this.$refs.contentRef.style.height = `calc(100% - ${scrollRefH}px)`;
+		_this.$refs.resultRef.style.height = `calc(100% - ${scrollRefH+tipRefH+searchRefH+switchRefH+btnRef}px)`;
+		_this.resultRefH = _this.$refs.resultRef.offsetHeight;
+		console.log(scrollRefH,tipRefH,searchRefH,switchRefH,btnRef,_this.$refs.resultRef.offsetHeight)
+	},
+	//列表头部
+	headersFn:function(){
+		_this.headers = [
+			{ text: '创建时间', align: 'center', value: 'cjsj' },
+			{ text: '业务编号', align: 'center', value: 'ywbh' },
+			{ text: '业务名称', align: 'center', value: 'sjywmc' },
+			{ text: '坐落', align: 'center', value: 'zl' },
+			{ text: '当前步骤', align: 'center', value: 'hdmc' },
+			{ text: '操作', align: 'center nowrap', value: 'btns' }
+		];
+	},
+	//获取列表数据
+	getListDataFn:async function(){
+		let getData = {
+			rows: _this.tablePageData.pageSize,
+			page: _this.tablePageData.currPageNo,
+			type: _this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1 ? '' : 'company',
+			query: {..._this.searchData}
+		}
+		await _this.$api.getHandleBussDataList(getData).then(async res=>{
+			_this.listData = res.rows;
+			_this.listLoad = false;
+			_this.isLoad = false;
+		})
+	}
+}

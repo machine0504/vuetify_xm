@@ -1,6 +1,6 @@
 <template>
 	<!-- 资金监管 -->
-	<div class="modules-div">
+	<div class="modules-div" v-if="show">
 		<v-form ref="form_zjjg" lazy-validation>
 			<div class="bit-title">
 				<bit-title v-if="!notitle" :title="title"></bit-title>
@@ -19,8 +19,8 @@
 											label="监管银行" 
 											v-model="data.zjjg.jgxx.dwxh"
 											:items="jgyhData"
-											itemText="dicvalue"
-											itemValue="dickey"
+											itemText="dwqch"
+											itemValue="dwxh"
 											:rules="required?formRules.NOEmpty:[]"
 											noDefault
 											@change="yhChange"
@@ -175,6 +175,7 @@ export default {
 	components: {},
 	data() {
 		return {
+			show:false,
 			formRules,
 			nameExit,
 			jgyhData:[],
@@ -185,7 +186,8 @@ export default {
 		};
 	},
 	async created() {
-		await this.yhDataFn();
+		await this.getDwListByDwlb();
+		//await this.yhDataFn();
 		await this.ydDataFn();
 		await this.jdDataFn();
 		console.log('资金监管可编辑:',this.canEdit(),this.canEditYD(),this.canEditJD())
@@ -193,6 +195,15 @@ export default {
 	watch: {},
 	mounted() {},
 	methods: {
+		//获取资金监管银行
+		async getDwListByDwlb(){
+			await this.$loading.show();
+			await this.$api.getDwListByDwlb({dwlb:'监管银行'}).then(async res=>{
+				this.jgyhData = [{dwqch:'请选择监管银行',dwxh:''},...res];
+				this.show = true;
+				await this.$loading.hide();
+			})
+		},
 		reset() {
 			this.$refs.form_zjjg.reset();
 		},
@@ -221,10 +232,10 @@ export default {
 		yhChange(e){
 			if(e){
 				this.jgyhData.forEach(val=>{
-					if(val.dickey==e){
+					if(val.dwxh==e){
 						this.required = true;
-						this.data.zjjg.jgxx.dwxh=val.dickey;
-						this.data.zjjg.jgxx.dwqch=val.dicvalue;
+						this.data.zjjg.jgxx.dwxh=val.dwxh;
+						this.data.zjjg.jgxx.dwqch=val.dwqch;
 					}
 				})
 			}else{

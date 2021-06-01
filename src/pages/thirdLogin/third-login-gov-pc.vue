@@ -1,0 +1,700 @@
+<template>
+    <div class='content-body'>
+        <!-- 头部标题部分 -->
+        <div class='tabbar-box'>
+            <div class='content'>
+                <div class='logo'></div>
+                <div class='title-box'>
+                    <div class='titel-box-one'>
+                        <div class='text1'>{{titelObj.titelTextOneitem}}</div>
+                        <div class='circle'>
+                            <div class='circle-item'></div>
+                        </div>
+                        <div class='text2'>{{titelObj.titelTextOneitemtwo}}</div>
+                    </div>
+                    <div class='titel-box-two'>{{titelObj.titelTextTwo}}</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 轮播图部分以及登录部分 -->
+        <div class='content-box'>
+            <div class='right-hover' v-if="dqCity.indexOf('盐城')!=-1">
+                <div class='weixin'>
+                    <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-account-group</v-icon></div>
+                    <div class='text'>微信公众号</div>
+                    <div class='weixin-hover'>
+                        <img src='../../assets/weixin1.jpg' />
+                    </div>
+                </div>
+                 <div class='weixin'>
+                     <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-account-question</v-icon></div>
+                    <div class='text'>智能客服</div>
+                    <div class='weixin-hover'>
+                        <img src='../../assets/weixin2.jpg' />
+                    </div>
+                 </div>
+                  <div class='weixin'>
+                      <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-phone-in-talk-outline</v-icon></div>
+                    <div class='text'>市民热线</div>
+                     <div class='weixin-hover'>
+                      96510
+                    </div>
+                 </div>
+                  <div style='text-align:center'><v-icon style='font-size:30px;color:#999' >mdi-chevron-up</v-icon></div>
+            </div>
+            <div class='content'>
+                <div class='swiper-box'>
+                    <v-carousel   height='400'  hide-delimiter-background cycle>
+                        <v-carousel-item
+                         v-for="color in imgs"
+                        :key="color"
+                        >
+                        <img :src='color' style="width:100%;height:100%">
+                     </v-carousel-item>
+                    </v-carousel>
+
+                </div>
+                <div class='login-box'>
+                    <div class='form-box'>
+                        <div class='form-item-box'>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>个人登录</div>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>企业登录</div>
+                        </div>
+                        <div class='form-item-box-two' v-if='activeindex==1'>
+                            <input type="text" v-model='phone'  placeholder='请输入手机号码' />
+                        </div>
+                        <div class='form-item-box-two' v-if='activeindex==1'>
+                            <div class='input'>
+                                <input type="text" v-model='code'  placeholder='请输入验证码' />
+                            </div>
+                            <div class='button' @click='testphone' v-if="noteCodeText== '重新获取' || this.noteCodeText == '点击获取'">
+                             {{noteCodeText}}
+                            </div>
+                            <div class='button noclick' v-else> {{noteCodeText}}</div>
+                        </div>
+                        <div class='form-item-box-two' v-if='activeindex==2'>
+                            <input type="text" v-model="username"  placeholder='请输入账号' />
+                        </div>
+                        <div class='form-item-box-two' v-if='activeindex==2'>
+                            <input type="password" v-model="password"  placeholder='请输入密码' />
+                        </div>
+                        <div class='form-item-box-three'>
+                            <div class='font-left' @click="goPage">用户注册</div>
+                            <div class='font-right' @click='forgetPassworld'>密码找回</div>
+                        </div>
+                        <div class='form-item-box-four' @click='login' v-if='activeindex==1'>登录</div>
+                        <div class='form-item-box-four' @click='logintwo' v-if='activeindex==2'>登录</div>
+                        <div  class='form-third-box'>
+                            <div class='form-third-box-item' v-if='false' @click='lognJszw'>
+                                <img src='../../assets/jszw.png' />
+                            </div>
+                            <div  class='form-third-box-itemtwo' v-if='false' @click='lognJszw'>
+                                <img src='../../assets/shuzizhengshu.png' />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 列表信息部分 -->
+        <div class='info-box'>
+            <div class='content'>
+                <div class='ul-left ul-left-one'>
+                    <div class='ul-li'>
+                        <span style='float:left'><v-icon class='test' largecolor="blue darken-2">mdi-calendar-text-outline</v-icon>政策法规</span>
+                         <span class='more' style='float:right' @click='openWeb(1)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
+                    </div>
+                    <div class='ul-li ui-li-item' v-for='item in listInfoOne' :key='item.url' @click='openInfo(item)'>
+                        <span style='float:left'>{{item.text}}</span>
+                         <span style='float:right;color:#999'>{{item.date}}</span>
+                    </div>
+                </div>
+                 <div class='ul-left'>
+                     <div class='ul-li'>
+                        <span style='float:left'><v-icon class='test' largecolor="blue darken-2">mdi-calendar-text-outline</v-icon>通知公告</span>
+                         <span class='more' style='float:right' @click='openWeb(2)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
+                    </div>
+                     <div class='ul-li ui-li-item' v-for='item in listInfotwo' :key='item.url' @click='openInfo(item)'>
+                        <span style='float:left'>{{item.text}}</span>
+                         <span style='float:right;color:#999'>{{item.date}}</span>
+                    </div>
+                   
+                 </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script>
+import img1 from '../../assets/yancheng1.jpg'
+import img2 from '../../assets/yancheng2.jpg'
+import img3 from '../../assets/yancheng3.jpg'
+
+import img4 from '../../assets/lianyungang1.png'
+import img5 from '../../assets/lianyungang2.jpg'
+import img6 from '../../assets/lianyungang3.jpg'
+
+
+import { loginApi } from "../../apis/login-login";
+export default {
+    name:'logingov',
+    inject:['showOverlayCity','hideOverlayCity'],
+    data(){
+        return{
+            phone:'',
+            model: 0,
+            imgs:[img1,img2,img3],
+            noteCodeText:"点击获取",
+            uuid:"",
+            code:'',
+            
+            activeindex:1,
+            username:'',
+            password:'',
+            dqCity:'',
+            titelObj:{
+                titelTextOneitem:'线上苏小登',
+               titelTextOneitemtwo:'盐城诚E登',
+                titelTextTwo:'盐城市不动产登记、交易、纳税一体化平台',
+            },
+             listInfoOne:[
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/ztzl/bdczl/zcfg/202101/t20210118_1020104.htm',
+                    text:'中华人民共和国民法典',
+                    date:'2021-01-18'
+                },
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/ztzl/bdczl/zcfg/201905/t20190531_790923.htm',
+                    text:'江苏省不动产登记条例',
+                    date:'2019-05-31'
+                },
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/ztzl/bdczl/zcfg/201710/t20171023_581542.htm',
+                    text:'最高人民法院关于适用《中华人民共和国物权法》若干问题的解释（一）',
+                    date:'2021-05-19'
+                },
+                ],
+            listInfotwo:[
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/tzgg/202105/t20210521_1071792.htm',
+                    text:'《盐城市林木资源收储交易管理办法》专家咨询服务询价采购公告',
+                    date:'2021-05-20'
+                },
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/tzgg/202105/t20210520_1071216.htm',
+                    text:'盐城市规划展览馆零星维修工程中标公示',
+                    date:'2021-05-19'
+                },
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/tzgg/202105/t20210519_1070730.htm',
+                    text:'《基于“互联网+”的自然资源遥感动态监测平台项目》中标（成交）结果公告',
+                    date:'2021-05-19'
+                },
+                ],
+            webUrl1 :"http://zrzy.jiangsu.gov.cn/yc/gtzx/ztzl/bdczl/zcfg/",
+            webUrl2 :'http://zrzy.jiangsu.gov.cn/yc/gtzx/gzdt/'
+        }
+    },
+    mounted(){
+         this.dqCity = window.baseConfig.versionType
+         console.log(this.$router)
+         console.log()
+         if( this.dqCity.indexOf('连云港')!=-1){
+             this.titelObj={
+                  titelTextOneitem:'线上苏小登',
+                  titelTextOneitemtwo:'连云港云征达',
+                 titelTextTwo:'连云港市不动产登记全市网上‘一窗办事’平台',
+             }
+             this.imgs= [img4,img5,img6]
+             this.listInfotwo = [
+                 {
+                    url:'http://zrzy.jiangsu.gov.cn/lyg/gtzx/tzgg/202105/t20210524_1072697.htm',
+                    text:'连不动产【中】遗失公告2021年第520号',
+                    date:'2021-05-24'
+                },
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/lyg/gtzx/tzgg/202105/t20210521_1072524.htm',
+                    text:'连不动产【中】作废公告2021年第124号',
+                    date:'2021-05-21'
+                },
+                {
+                    url:'http://zrzy.jiangsu.gov.cn/lyg/gtzx/tzgg/202105/t20210521_1072512.htm',
+                    text:'连不动产【中】作废公告2021年第125号',
+                    date:'2021-05-21'
+                },
+             ],
+             this.webUrl1 = 'http://zrzy.jiangsu.gov.cn/gtapp/nrglIndex.action?classID=2c9082b55a1b4d4f015a1c66e9ba005d'
+             this.webUrl2 = 'http://zrzy.jiangsu.gov.cn/lyg/gtzx/tzgg/'
+         }
+    },
+    methods:{
+         forgetPassworld() {
+      this.$router.push("/forgetPassworld");
+    },
+    goPage() {
+		 this.showOverlayCity('/register');
+        //this.$router.replace("/register");
+			
+    },
+    testphone(){
+        if(/^1[3456789]\d{9}$/.test(this.phone)){
+            if (this.noteCodeText == "重新获取" || this.noteCodeText == "点击获取") {
+        //倒计时
+        let num = 60;
+        this.noteCodeText = num + "秒";
+        this.timer = setInterval(() => {
+          --num;
+          if (num > 0) {
+            let numStr = num > 9 ? num + "" : "0" + num;
+            this.noteCodeText = numStr + "秒";
+          } else {
+            clearInterval(this.timer);
+            this.noteCodeText = "重新获取";
+          }
+        }, 1000);
+        this.$http
+          .post("/v1/user/sendVerificationCode", {
+            phone: this.phone
+          })
+          .then(res => {
+            this.uuid = res;
+          });
+      }
+        }else{
+            this.$confirm('请输入正确的电话号码', [{ text: '确定' }]);
+        }
+    },
+    login(){
+        if(this.code==''){
+          this.$confirm('请输入验证码', [{ text: '确定' }]);
+          return false
+        }
+         if(!/^1[3456789]\d{9}$/.test(this.phone)){
+           this.$confirm('请输入正确的电话号码', [{ text: '确定' }]);
+          return false
+        }
+        this.$http.post('/sys/login/loginWithSMSCode',{
+              "uuid":this.uuid,
+              "code":this.code,
+              "phone":this.phone
+          }).then(res => {
+            localStorage["isLogin"] = true;
+            localStorage["isToken"] = res;
+            let isLogin = Boolean(localStorage["isLogin"]);
+            this.$store.commit("isLogin", isLogin);
+            this.$store.commit("isToken", res);
+            //依据本地配置参数，跳转不同首页
+            if (this.$route.query.id === "1") {
+              this.$http.get("/v1/user/getSession").then(res => {
+                this.userid = res.userid;
+              });
+              this.$router.replace(
+                `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}`
+              );
+            } else {
+              this.$router.replace("/index");
+            }
+          })
+    },
+    async logintwo(){
+        if(this.username==''){
+            this.$confirm('请输入账号', [{ text: '确定' }]);
+            return false
+        }
+        if(this.password==''){
+            this.$confirm('请输入密码', [{ text: '确定' }]);
+            return false
+        }
+        await loginApi({ account: this.username, password: this.password }).then(async res => {
+            let deviceNo=localStorage.getItem('deviceNo')
+            await this.$bit.storage.clear();
+            await this.$bit.session.clear();
+            await this.$bit.storage.setItem('deviceNo',deviceNo)
+            await this.$bit.storage.setItem('isLogin', true);
+            await this.$bit.storage.setItem('isToken', res);
+            let isLogin = Boolean(localStorage["isLogin"]);
+            this.$store.commit("isLogin", isLogin);
+            this.$store.commit("isToken", res);
+            //依据本地配置参数，跳转不同首页
+              //登陆之后 有目标路由就跳往目标路由
+              //获取用户信息
+              await this.$api.getGrInfo().then(async res => {
+                //存到vuex
+								res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                await this.$store.commit("userInfo/set", res);
+								if (this.$route.query._id) {
+                  this.userid = res.userid;
+                  this.$router.replace(
+                    `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`
+                  );
+                } else {
+                  this.$router.replace("/index");
+                }
+              });
+          })
+    },
+    openInfo(item){
+        window.open(item.url)
+    },
+    openWeb(index){
+        if(index==1){
+            window.open(this.webUrl1)
+        }else{
+             window.open(this.webUrl2)
+        }
+    },
+    lognJszw(){
+         this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
+    },
+    }
+}
+</script>
+
+<style lang="scss" scoped>
+html{
+    overflow-x: hidden; overflow-y: hidden  !important;
+    font-family: "Helvetica Neue", "Luxi Sans", "DejaVu Sans", Tahoma,  Arial，"Hiragino Sans GB", 'STHeiti', "Microsoft YaHei"
+}
+.content-body{overflow-y: auto;}
+  .tabbar-box{
+      width: 100%;
+      height: 120px;
+      border-bottom: 1px solid #d0d5da ;
+      .content{
+          width: 1200px;
+          margin-left: auto;
+          margin-right: auto;
+          height: 120px;
+          box-sizing: border-box;
+          padding-top: 27px;
+          .logo{
+              width:66px;
+              height: 66px;
+              float: left;
+              background: url('../../assets/govloginlogo.png');
+              background-repeat:no-repeat;
+                  background-size:66px 66px;
+
+          }
+          .title-box{
+              height: 70px;
+              width: 800px;
+              float: left;
+              padding-left: 20px;
+              .titel-box-one{
+                  
+                  height: 26px;
+                  line-height: 26px;
+                  color: #4A9fda;
+                  font-size: 20px;
+                  letter-spacing:3px;
+                 
+                  .text1{
+                      float: left;
+                      height: 100%;
+                      line-height: 26px;
+                  }
+                  .text2{
+                      float: left;
+                      height: 100%;
+                      line-height: 26px;
+                  }
+                  .circle{
+                      width: 10px;
+                      height: 100%;
+                      float: left;
+                      display: flex;
+                      justify-content: center;
+                      align-items: center;
+                      margin-right: 3px;
+                      .circle-item{
+                          width: 6px;
+                          height: 6px;
+                          background: #4A9fda;
+                          border-radius: 50%;
+                      }
+            
+                      
+                  }
+              }
+              .titel-box-two{
+                  height: 40px;
+                  line-height: 40px;
+                  color: #000;
+                  font-size: 30px;
+                  
+                  letter-spacing:1px;
+                  text-align: left;
+              }
+          }
+      }
+  }
+  .content-box{
+      height: 440px;
+      padding-bottom: 20px;
+      padding-top: 20px;
+      width: 100%;
+      background: #f5f5f5;
+      box-sizing: border-box;
+      position: relative;
+      .right-hover{
+          position: absolute;
+          right: 50px;
+          height: 300px;
+          width: 90px;
+          background: #fff;
+          top:70px;
+          .weixin{
+             height: 90px;
+             width: 100%;
+             padding-top: 5px;
+             border-bottom: 1px solid #d0d5da;
+             position: relative;
+             .icon{
+                 text-align: center;
+                 
+             }
+             .text{
+                 text-align: center;
+                     color: #333;
+                     font-size: 14px;
+             }
+             
+             .weixin-hover{
+                 width: 90px;
+                 height: 90px;
+                 position: absolute;
+                 background: #fff;
+                 top: 0px;
+                 left: -90px;
+                 display: none;
+                 font-size: 20px;
+                 line-height: 90px;
+                 text-align: center;
+                 img{
+                     width: 90px;
+                     height: 90px;
+
+                 }
+             }
+          }
+          .weixin:hover{
+              .text{
+                  color:#4a9fda;
+              }
+              
+             .weixin-hover{
+                 display:inline;
+             }
+          }
+      }
+      .content{
+          height: 400px;
+            margin-left: auto;
+          margin-right: auto;
+          width: 1200px;
+           .swiper-box{
+          width: 808px;
+          height: 400px;
+          float: left;
+      }
+        .login-box{
+          width: 392px;
+          height: 400px;
+          background: #fff;
+          float: left;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          .form-box{
+              width: 392px;
+              height: 255px;
+              padding: 0 30px;
+              box-sizing: border-box;
+              
+              .form-item-box{
+                  width: 100%;
+                  height: 41px;
+                  border-bottom: 1px solid #e6e6e6;
+                  .form-item-children-box{
+                      width: 80px;
+                      height: 41px;
+                      line-height: 39px;
+                      margin-right: 15px;
+                      text-align: center;
+                      font-size: 16px;
+                      float: left;
+                  }
+                  .active{
+                      
+                      border-bottom: 2px solid #1d87d1;
+                  }
+                  
+              }
+              .form-item-box-two{
+                   width: 100%;
+                  height: 42px;
+                  margin-top: 10px;
+                  .input{
+                      width: 222px;
+                      height: 42px;
+                      float: left;
+                      font-size: 14px;
+                      margin-right: 10px;
+                  }
+                  .button{
+                    width: 100px;
+                    height: 42px;
+                    float: left;
+                    background: #009688;
+                    color: #fff;
+                    text-align: center;
+                    line-height: 42px;
+                    font-size: 14px;
+                    cursor: pointer;
+                  }
+                  .noclick{
+                      background:#c8c9cc;
+                     color: #fff;
+                  }
+                  input{
+                      height: 100%;
+                      width: 100%;
+                      border: 1px solid #d2d2d2;
+                      box-sizing: border-box;
+                      padding-left: 10px;
+                      font-size: 14px;
+                  }
+                  input:focus{ outline: none; }
+                  input::-webkit-input-placeholder{
+                    color:#d2d2d2;
+                   font-size:14px;
+                   }
+              }
+              .form-item-box-three{
+                  height: 32px;
+                  width: 100%;
+                  padding: 0 10px;
+                  box-sizing: border-box;
+                  .font-left{
+                      width: 100px;
+                      float: left;
+                      height: 32px;
+                      line-height: 32px;
+                      color: #1d87d1;
+                      font-size: 14px;
+                      text-align: left;
+                      cursor: pointer;
+                  }
+                  .font-right{
+                      width: 100px;
+                      float: right;
+                      height: 32px;
+                      line-height: 32px;
+                      color: #1d87d1;
+                      font-size: 14px;
+                      text-align: right;
+                      cursor: pointer;
+                  }
+              }
+              .form-item-box-four{
+                  cursor: pointer;
+                  width: 100%;
+                  height: 42px;
+                  font-size: 16px;
+                  color: #fff;
+                  line-height: 42px;
+                  background: #1d87d1;
+                  text-align: center;
+                  letter-spacing:5px;
+              }
+              .form-third-box{
+                  height: 42px;
+                  width: 100%;
+                  margin-top: 10px;
+                  cursor: pointer;
+                  .form-third-box-item{
+                      height: 42px;
+                      width: 42px;
+                      float: left;
+                      margin-right: 10px;
+                      img{
+                          width: 42px;
+                          height: 42px;
+                      }
+                  }
+                  .form-third-box-itemtwo{
+                      height: 42px;
+                      width: 142px;
+                      float: left;
+                      margin-right: 10px;
+                      img{
+                          width: 142px;
+                          height: 42px;
+                      }
+                  }
+              }
+              
+          }
+      }
+
+      }
+     
+  }
+  .info-box{
+      height: 245px;
+      width: 100%;
+      background: #fff;
+      .content{
+          height: 245px;
+          width: 1200px;
+          margin-left: auto;
+          margin-right: auto;
+          padding-top: 15px;
+          box-sizing: border-box;
+         .ul-left-one{
+             margin-right: 20px;
+         }
+          .ul-left{
+              width: 590px;
+              float: left;
+              height: 230px;
+              .ul-li{
+                  height: 54px;
+                  font-size: 16px;
+                  text-align: left;
+                  line-height: 54px;
+                  width: 590px;
+                  border-bottom: 1px solid #d0d5da;
+                  .more{
+                      color: #999;
+                      cursor: pointer;
+                  }
+                  
+              }
+              .ui-li-item{
+                  border-bottom: 1px dashed #d0d5da;
+                  font-size: 14px;
+                 cursor: pointer;
+              }
+              .ui-li-item :hover{
+                  color: #4a9fda;
+              }
+          }
+          
+      }
+  }
+  
+  .test{
+      color: #1d87d1;
+      font-size: 24px;
+      margin-right: 10px;
+  }
+  .icon-two{
+     font-size: 30px;
+      color: #999;
+      margin-left: 6px;
+  }
+</style>

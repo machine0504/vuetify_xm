@@ -47,7 +47,7 @@
             @click="deleteImg($event, item1.wjxh)"
           />
         </v-col>
-        <v-col cols="4" lg="2" xl="1" v-if="uploadAble">
+        <v-col cols="4" lg="2" xl="1" v-if="uploadAble && !disXcz && !disSfz">
           <div class="upload" @click="takePhoto">
             <img src="../../assets/add.png" alt />
           </div>
@@ -267,7 +267,10 @@ export default {
       compressNum: 0.1, //压缩比列,
       //高拍仪数据
       carmerData: null,
-      externalDevices:null
+      externalDevices: null,
+      //不用在附件资料那里在单独上传身份证、现场照
+      disSfz: false,
+      disXcz: false,
     };
   },
   props: {
@@ -300,6 +303,12 @@ export default {
       type: Boolean,
       default: false,
     },
+    modulesData: {
+      type: Object,
+      default: () => {
+        return {};
+      },
+    },
   },
   watch: {
     machineCode(val) {
@@ -316,6 +325,28 @@ export default {
     },
   },
   created() {
+    if (this.wjmc.indexOf("现场照") != -1) {
+      this.disXcz = true;
+    } else {
+      this.disXcz = false;
+    }
+    //北海放开身份证上传 因为不做人证固化
+    if (window.baseConfig.versionType.indexOf("北海") != -1) {
+      this.disSfz = false;
+    } else {
+      if (this.wjmc.indexOf("身份证") != -1) {
+        console.log(123,this.$bit.isAgentFn(this.modulesData))
+        console.log(234,this.$bit.isMiddlemanFn(this.modulesData))
+        if (
+          this.$bit.isAgentFn(this.modulesData) == "否" &&
+          this.$bit.isMiddlemanFn(this.modulesData) == "否"
+        ) {
+          this.disSfz = true;
+        } else {
+          this.disSfz = false;
+        }
+      }
+    }
     this.cordovash = this.$app();
     if (/iphone/i.test(navigator.userAgent)) {
       this.platform = true;
@@ -515,9 +546,13 @@ export default {
       ) {
         window.bitPlugins.uploadFile().then((data) => {
           data.forEach(async (v) => {
-            await this.$bit.dealImage('data:image/jpeg;base64,'+v, 1400, (dataurl) =>{
+            await this.$bit.dealImage(
+              "data:image/jpeg;base64," + v,
+              1400,
+              (dataurl) => {
                 this.uploadImg(dataurl);
-            });
+              }
+            );
           });
         });
       } else {
@@ -526,40 +561,47 @@ export default {
           this.$parent.GrabImage().then(async (res) => {
             this.carmerData = res.images[0].base64;
             //文件上传
-            await this.wordOcr(
-              this.wjmc,
-              this.ywbh,
-              this.carmerData
+            await this.wordOcr(this.wjmc, this.ywbh, this.carmerData);
+            await this.$bit.dealImage(
+              "data:image/jpeg;base64," + this.carmerData,
+              1400,
+              (dataurl) => {
+                this.uploadImg(dataurl);
+              }
             );
-            await this.dealImage('data:image/jpeg;base64,'+this.carmerData, 1400, (dataurl) =>{
-                  this.uploadImg(dataurl);
-            });
           });
         } else {
           //盐城一体机高拍仪
-          if(window.baseConfig.versionType.indexOf("盐城") != -1 &&this.$bit.deviceType == "PC"&&this.grInfo.dqdwlb.indexOf('资规') != -1){
-            if(this.$root.$children[0].$refs.externalDevices){
-                this.externalDevices = this.$root.$children[0].$refs.externalDevices;
-                let data={
-                  uuid:this.$bit.uuid()
-                }
-                this.externalDevices.gpyRequest(data).then(res=>{
-                  res.forEach(async v=>{
+          if (
+            window.baseConfig.versionType.indexOf("盐城") != -1 &&
+            this.$bit.deviceType == "PC" &&
+            this.grInfo.dqdwlb.indexOf("资规") != -1
+          ) {
+            if (this.$root.$children[0].$refs.externalDevices) {
+              this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+              let data = {
+                uuid: this.$bit.uuid(),
+              };
+              this.externalDevices
+                .gpyRequest(data)
+                .then((res) => {
+                  res.forEach(async (v) => {
                     //文件上传
-                    await this.wordOcr(
-                      this.wjmc,
-                      this.ywbh,
-                      v
+                    await this.wordOcr(this.wjmc, this.ywbh, v);
+                    await this.$bit.dealImage(
+                      "data:image/jpeg;base64," + v,
+                      1400,
+                      (dataurl) => {
+                        this.uploadImg(dataurl);
+                      }
                     );
-                    await this.$bit.dealImage('data:image/jpeg;base64,'+v, 1400, (dataurl) =>{
-                      this.uploadImg(dataurl);
-                    });
-                  })
-                }).catch(err=>{
-                  reject(err)
+                  });
                 })
+                .catch((err) => {
+                  reject(err);
+                });
             }
-          }else{
+          } else {
             this.dialog = true;
           }
         }
@@ -577,9 +619,13 @@ export default {
         });
         //成功回调
         async function takeSuccess(imageData) {
-          await that.$bit.dealImage('data:image/jpeg;base64,'+imageData, 1400, (dataurl) =>{
-            that.uploadImg(dataurl);
-          });
+          await that.$bit.dealImage(
+            "data:image/jpeg;base64," + imageData,
+            1400,
+            (dataurl) => {
+              that.uploadImg(dataurl);
+            }
+          );
         }
         //失败回调
         function onFail(message) {
@@ -612,7 +658,7 @@ export default {
               let img = new Image();
               img.src = that.valueUrl;
               img.onload = function () {
-                that.$bit.dealImage(that.valueUrl, 1400, (dataurl) =>{
+                that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
                   that.uploadImg(dataurl);
                 });
               };
@@ -629,7 +675,7 @@ export default {
                   ywbh: that.ywbh,
                   zjmc: that.wjmc,
                   imgdata: that.valueUrl.split(",")[1],
-                  suffix: "pdf"
+                  suffix: "pdf",
                 })
                 .then((res) => {
                   that.uoloadList.push(res);
@@ -646,14 +692,16 @@ export default {
     //压缩后上传
     async uploadImg(dataURL) {
       await this.wordOcr(this.wjmc, this.ywbh, dataURL);
-      await this.$http.post("/file/upload", {
+      await this.$http
+        .post("/file/upload", {
           zjxh: this.wjxh,
           ywbh: this.ywbh,
           zjmc: this.wjmc,
           imgdata: dataURL,
-        }).then((res) => {
+        })
+        .then((res) => {
           this.uoloadList.push(res);
-          if(this.$refs.inputer){
+          if (this.$refs.inputer) {
             this.$refs.inputer.value = "";
           }
           this.$previewRefresh();
