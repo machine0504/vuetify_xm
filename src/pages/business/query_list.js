@@ -17,6 +17,16 @@ export default {
 			_this.searchData.zjhm = _this.grInfo.dwinfo.zjhm;
 			_this.searchData.dqdwlb = _this.grInfo.dwinfo.dwlb;
 		}
+		//列表条数
+		if(_this.$bit.deviceType=='Mobile'){
+			let size1 = Math.ceil(window.innerHeight/300)+2;
+			console.log('pagesize1',size1)
+			_this.tablePageData.pageSize = size1>5?size1:5;
+		}else{
+			let size2 = Math.ceil(window.innerHeight/50)+2;
+			console.log('pagesize2',size2)
+			_this.tablePageData.pageSize = size2>20?size2:20;
+		}
 	},
 	//页面区域显示设置
 	pageSetAreaShowFn:function(){
@@ -44,7 +54,7 @@ export default {
 					{
 						text:'申请',
 						fn:()=>{
-							console.log(_this.listSelectArr)
+							this.applyFn(_this.listSelectArr);
 						}	
 					}
 				]
@@ -69,7 +79,7 @@ export default {
 		_this.$refs.contentRef.style.height = `calc(100% - ${scrollRefH}px)`;
 		_this.$refs.resultRef.style.height = `calc(100% - ${scrollRefH+tipRefH+searchRefH+switchRefH+btnRef}px)`;
 		_this.resultRefH = _this.$refs.resultRef.offsetHeight;
-		console.log(scrollRefH,tipRefH,searchRefH,switchRefH,btnRef,_this.$refs.resultRef.offsetHeight)
+		console.log(_this.resultRefH)
 	},
 	//列表头部
 	headersFn:function(){
@@ -127,7 +137,7 @@ export default {
 			});
 	},
 	//获取列表数据
-	getListDataFn:async function(){
+	getListDataFn:async function(connect){
 		let url;
 		let postData = {..._this.searchData, ywxh: _this.ywxh, ..._this.tablePageData,...{dqdwlb:_this.grInfo.dqdwlb,llywmc:_this.ywdy.hddy.llywmc}}
 		if(_this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
@@ -141,23 +151,73 @@ export default {
 		
 		//获取数据
 		await _this.$http.post(url,postData,{ bitload: false }).then(async res=>{
-			_this.listData = res.filter(val=>{val.uuid = _this.$bit.uuid(); return val;});
+			if(connect==true){
+				if(_this.ywdy.hddy.llywmc.indexOf('期房') != -1){
+					_this.listData = [..._this.listData,...res.zh1.filter(val=>{val.uuid = _this.$bit.uuid(); return val;})];
+				}else{
+					_this.listData = [..._this.listData,...res.filter(val=>{val.uuid = _this.$bit.uuid(); return val;})];
+				}
+			}else{
+				if(_this.ywdy.hddy.llywmc.indexOf('期房') != -1){
+					_this.listData = res.zh1.filter(val=>{val.uuid = _this.$bit.uuid(); return val;});
+				}else{
+					_this.listData = res.filter(val=>{val.uuid = _this.$bit.uuid(); return val;});
+				}
+				
+			}
 			_this.listLoad = false;
 			_this.isLoad = false;
+			console.log(_this.listData)
 			await _this.$loading.hide();
 		})
 	},
-	//存量房获取数据
-	getClfDataFn:function(){
+	//申请
+	applyFn:async function(selectArr){
+		//判断：（选择长度大于1时）
+		//1. 有且只有一个是住宅 其他的为车库或则车位
+		//2.排序，将住宅放在第一个 以确保申请时，生成的业务编号第一个是住宅的，后续车库/车位的关联业务编号是住宅的，
+		//即车库挂在住宅上
 		
-	},
-	//期房获取数据
-	getQfDataFn:function(){
+		if(selectArr.length>1){
+			let iszz = false;//是否是住宅
+			let zzNo = 0;//住宅套数
+			let hasQT = false;//是否有其他
+			selectArr.forEach(val => {
+				if (val.ghyt && val.ghyt.indexOf('住宅') != -1) {
+					iszz = true;
+					zzNo++;
+				} else if ((val.ghyt && val.ghyt.indexOf('车库') == -1 && val.ghyt.indexOf('车位') == -1) || !val.ghyt) {
+					hasQT = true;
+				}
+			});
+			if (!iszz) {
+				await _this.$confirm(`请选择一套住宅!`, [{ text: '知道了' }]);
+				return false;
+			}
+			if (zzNo != 1) {
+				await _this.$confirm(`只能有一套住宅!`, [{ text: '知道了' }]);
+				return false;
+			}
+			if (hasQT) {
+				await _this.$confirm(`只能选择住宅和车库(或车位)!`, [{ text: '知道了' }]);
+				return false;
+			}
+			//排序
+			selectArr.sort(a => {
+				if (a.ghyt.indexOf('住宅') != -1) {
+					return -1;
+				} else {
+					return 1;
+				}
+			});	
+		}
+		//判断能否出售
+		if(selectArr.length>0){
 		
-	},
-	//现房获取数据
-	getXfDataFn:function(){
-		
+		}else{
+			await _this.$confirm(`请选择不动产!`, [{ text: '知道了' }]);
+			return false;
+		}	
 	},
 	cs:function(){
 		console.log(2,_this.searchData)
