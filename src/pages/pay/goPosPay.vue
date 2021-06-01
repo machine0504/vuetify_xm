@@ -1,5 +1,5 @@
 <template>
-
+<!--安徽铜陵POS机刷卡缴费页面：参数ywbh   支付成功后跳转未写-->
   <v-container id="content">
     <!--<v-row>
       <v-col cols="12" sm="12">
@@ -59,6 +59,7 @@
       <v-row>
         <v-col cols="12" sm="6">
           <v-textarea
+              disabled
               dense
               auto-grow
               label="业务编号"
@@ -71,6 +72,7 @@
 
         <v-col cols="12" sm="6">
           <v-textarea
+              disabled
               dense
               auto-grow
               label="订单号"
@@ -88,6 +90,7 @@
       <v-row>
         <v-col cols="12" sm="12">
           <v-textarea
+              disabled
               dense
               auto-grow
               label="待交款"
@@ -107,6 +110,244 @@
       >
         交款总金额：{{jkzje}}元。已缴:{{yjje}}元,待缴:{{djje}}元。
       </v-alert>
+
+      <div v-if="successPay">
+        <v-row>
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="返回码"
+                color="#9575cd"
+                v-model="posdata.rspcde"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="返回信息"
+                color="#9575cd"
+                v-model="posdata.rspmes"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+        </v-row>
+
+        <v-row>
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="商户编号"
+                color="#9575cd"
+                v-model="posdata.mercid"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="终端编号"
+                color="#9575cd"
+                v-model="posdata.termid"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+        </v-row>
+
+        <v-row>
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="商户名称中文"
+                color="#9575cd"
+                v-model="posdata.merccn"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="发卡行标识码"
+                color="#9575cd"
+                v-model="posdata.issuer"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+        </v-row>
+
+        <v-row>
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="卡号"
+                color="#9575cd"
+                v-model="posdata.cardno"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="操作员号"
+                color="#9575cd"
+                v-model="posdata.operid"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+        </v-row>
+
+        <v-row>
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="卡号"
+                color="#9575cd"
+                v-model="posdata.cardno"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="交易批次号"
+                color="#9575cd"
+                v-model="posdata.termbn"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+        </v-row>
+
+        <v-row>
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="交易凭证号"
+                color="#9575cd"
+                v-model="posdata.termtn"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="交易日期"
+                color="#9575cd"
+                v-model="posdata.trdttm"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+        </v-row>
+
+        <v-row>
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="授权号"
+                color="#9575cd"
+                v-model="posdata.authno"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="交易系统检索号"
+                color="#9575cd"
+                v-model="posdata.refeno"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+        </v-row>
+
+
+        <v-row>
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="交易金额"
+                color="#9575cd"
+                v-model="posdata.amount"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="收银流水号"
+                color="#9575cd"
+                v-model="posdata.cashtn"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+        </v-row>
+
+        <v-row>
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="交易名称"
+                color="#9575cd"
+                v-model="posdata.trannm"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+
+          <v-col cols="12" sm="6">
+            <v-textarea
+                disabled
+                dense
+                auto-grow
+                label="撤销用一维码"
+                color="#9575cd"
+                v-model="posdata.ylywm"
+                rows="1"
+            ></v-textarea>
+          </v-col>
+        </v-row>
+
+      </div>
 
       <!--<v-row>
         <v-col cols="12" sm="12">
@@ -157,18 +398,6 @@
             ripple
             large
             min-width="250"
-            @click="send_sale"
-        >
-          刷卡缴费
-        </v-btn>
-
-        <v-btn
-            class="ma-2"
-            color="#64b5f6"
-            dark
-            ripple
-            large
-            min-width="250"
             @click="send_login"
         >
           签到测试
@@ -181,7 +410,35 @@
             ripple
             large
             min-width="250"
+            @click="send_sale"
+            v-if="successPay == false"
+        >
+          刷卡缴费
+        </v-btn>
+
+        <v-btn
+            class="ma-2"
+            color="#64b5f6"
+            dark
+            ripple
+            large
+            min-width="250"
+            @click="fnBuDeng"
+        >
+          银行卡补登
+        </v-btn>
+
+
+
+        <v-btn
+            class="ma-2"
+            color="#64b5f6"
+            dark
+            ripple
+            large
+            min-width="250"
             @click="getOrderNo"
+            v-if="successPay == false"
         >
           生成订单号
         </v-btn>
@@ -199,6 +456,19 @@
         >
           缴费成功补录
         </v-btn>-->
+
+        <v-btn
+            class="ma-2"
+            color="#64b5f6"
+            dark
+            ripple
+            large
+            min-width="250"
+            @click="toSuccessPaid"
+            v-if="successPay == true"
+        >
+          刷卡成功通知政融
+        </v-btn>
 
       </v-row>
     </v-form>
@@ -231,6 +501,11 @@ export default {
       connectMsgType:'info',
       connectMsg:'连接中',
       /*websoket 相关参数结束*/
+
+      //是否已经支付成功
+      successPay:false,
+      //POS机调用返回
+      posdata:{},
 
     };
   },
@@ -278,6 +553,31 @@ export default {
         that.writeToScreen('Received message: '+ evt.data,'info');
         console.log("web socket Received message:"+ evt.data);
         //echo_websocket.close();
+        //处理POS机返回
+        let posdata=JSON.parse(evt.data);
+        console.log(posdata);
+        console.log(posdata.trantps);
+        if(posdata.trantp =='51'){ //签到测试返回
+          console.log('aaaa');
+          that.$message.info(posdata.rspmes)
+        }
+
+        if(posdata.trantp=='01'){//银行卡消费交易
+          that.posdata = posdata;
+
+          if(that.posdata.rspcde == '00'){//银行卡消费交易成功
+            that.successPay=true;
+            that.$message.success(posdata.rspmes)
+
+          }else {//刷卡支付失败
+            //输出交易失败的原因
+            that.$message.error(posdata.rspmes)
+
+          }
+
+
+        }
+
 
       };
 
@@ -347,7 +647,7 @@ export default {
       // let sendData = "{ \"amount\": \"000000000001\",\"trantp\" : \"01\",\"merord\":\"105000073946436200601113301005\"}"
       console.log(sendData);
       if (this.echo_websocket != null && this.echo_websocket.readyState == 1) {
-        this.doSend(sendData);
+        this.doSend(JSON.stringify(sendData));
         //	writeToScreen("send data: " + sendData);
 
       } else {
@@ -360,6 +660,17 @@ export default {
       }
 
     },
+    //银行卡补登
+    fnBuDeng(){
+      let data = {
+        trantp:'64',
+        merord:this.ddh //订单号
+      }
+      console.log('补登参数：',data);
+      this.doSend(JSON.stringify(data));
+
+    }
+    ,
     fnPaySucessInput(){
 
     },
@@ -470,6 +781,36 @@ export default {
 
 
     },
+    //刷卡支付成功通知政融
+    async toSuccessPaid(){
+
+      let payItems=[]
+      this.dzflist.forEach(x=>{
+        payItems.push(x.sfzjxh)
+      })
+
+      let param = {
+        ywbh:this.ywbh,
+        jylsh:this.ddh,
+        payItems:payItems,
+        amount:this.djje,
+        posdata:this.posdata
+      }
+      let that = this
+
+
+      await this.$http.post("/pay/savePosSucessData",param).then(res=>{
+        console.log('通知政融接口返回数据',res);
+        if(res == '通知政融成功'){
+          that.$message.success(res);
+          //todo:支付成功后页面跳转写在这里
+
+
+        }
+
+
+      })
+    }
 
   }
 
