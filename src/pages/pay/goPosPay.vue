@@ -803,7 +803,7 @@ export default {
         console.log('通知政融接口返回数据',res);
         if(res == '通知政融成功'){
           that.$message.success(res);
-          //todo:支付成功后页面跳转写在这里
+          this.$router.go(-1)
 
 
         }
