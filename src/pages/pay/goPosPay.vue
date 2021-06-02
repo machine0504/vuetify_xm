@@ -763,10 +763,10 @@ export default {
     //生成订单号
     async getOrderNo(){
       let param = {
-        "ywbh":this.ywbh,
-        "beanType":"ahTlJsyhPay",
-        "payItems":[],
-        "amount":this.djje
+        ywbh:this.ywbh,
+        beanType:"ahTlJsyhPay",
+        payItems:[],
+        amount:this.djje
       }
       this.dzflist.forEach(v=>{
         console.log('v---->',v);
@@ -794,6 +794,7 @@ export default {
         jylsh:this.ddh,
         payItems:payItems,
         amount:this.djje,
+        beanType:"ahTlJsyhPay",
         posdata:this.posdata
       }
       let that = this
@@ -803,7 +804,7 @@ export default {
         console.log('通知政融接口返回数据',res);
         if(res == '通知政融成功'){
           that.$message.success(res);
-          //todo:支付成功后页面跳转写在这里
+          this.$router.go(-1)
 
 
         }
