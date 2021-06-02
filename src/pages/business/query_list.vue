@@ -171,7 +171,13 @@ export default {
 			listLoad:false,
 			headers:[],
 			listData:[],
-			listSelectArr:[]
+			listSelectArr:[],
+			middlemanData:{
+				isMiddleman:false,
+				tokenInfo:'',
+				dwinfo:{},
+				userinfo:{}
+			}
 		};
 	},
 	created() {},
@@ -205,6 +211,11 @@ export default {
 		if(this.$route.query.ywxh){
 			this.ywxh = this.$route.query.ywxh;
 			queryListFn.init(this);
+			//经纪企业
+			if(this.$route.query.type==='middleman'){
+				this.middlemanData.isMiddleman = true;
+				this.middlemanData.tokenInfo = this.$route.query.tokenInfo;
+			}
 		}else{
 			await this.$confirm('YWXH不存在!005WXT',[{text:'知道了',onPress:async ()=>{
 				await this.$bit.router.back();

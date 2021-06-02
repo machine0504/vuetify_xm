@@ -62,6 +62,11 @@ export default {
 				_this.pageSetData.switchArea.show = true;
 			}
 		}
+		if(_this.middlemanData.isMiddleman===true){
+			_this.pageSetData.tipArea.text1 = `${_this.middlemanData.userinfo.grqch}(${_this.middlemanData.dwinfo.dwqch})`;
+			_this.pageSetData.tipArea.text2 = `${_this.middlemanData.userinfo.grqch}(${_this.middlemanData.dwinfo.dwqch})`;
+			_this.pageSetData.tipArea.show = true;
+		}
 	},
 	//页面区域高度设置
 	pageSetAreaHeightFn:function(){
@@ -125,22 +130,40 @@ export default {
 					_this.ywdy.ywxl.push(_this.ywdy.hddy);
 				}
 				await this.headersFn();
-				await this.pageSetAreaShowFn();
-				if(_this.$bit.isStaffFn()==='是'){
-					_this.listLoad = false;
-					_this.isLoad = false;
-					await _this.$loading.hide();
-				}else{
-					await this.getListDataFn();
-				}	
-				let timer = setTimeout(()=>{
-					clearTimeout(timer);
-					this.pageSetAreaHeightFn();
-				},0)
+				await this.getMiddlemanDataFn(async ()=>{
+					await this.pageSetAreaShowFn();
+					if(_this.$bit.isStaffFn()==='是'){
+						_this.listLoad = false;
+						_this.isLoad = false;
+						await _this.$loading.hide();
+					}else{
+						await this.getListDataFn();
+					}	
+					let timer = setTimeout(()=>{
+						clearTimeout(timer);
+						this.pageSetAreaHeightFn();
+					},0)
+					if (callback) {
+						callback();
+					}
+				})	
+			});
+	},
+	//获取中介信息
+	getMiddlemanDataFn:async function(callback){
+		if(_this.middlemanData.isMiddleman===true){
+			await _this.$http.post('/v2/business/getInfoByToken', { tokenInfo:_this.middlemanData.tokenInfo},{bitload:false}).then(async res=>{
+				_this.middlemanData.dwinfo = res.dwinfo;
+				_this.middlemanData.userinfo = res.userinfo;
 				if (callback) {
 					callback();
 				}
-			});
+			})
+		}else{
+			if (callback) {
+				callback();
+			}
+		}	
 	},
 	//获取列表数据
 	getListDataFn:async function(connect){
