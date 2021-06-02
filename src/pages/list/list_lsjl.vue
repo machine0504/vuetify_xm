@@ -48,24 +48,26 @@
 					</template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
-						<v-btn
-							v-if="(item.hdmc == '申请') && isFQR(item)" 
-							class="ml-1 l0" 
-							color="error"
-							@click="cancelFn(item)"
-						>
-							取消
-							<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-						</v-btn>
-						<v-btn
-							v-if="(item.hdmc == '受理') && isFQR(item) && (item.sjywmc.indexOf('抵(买卖)') == -1 || (item.sjywmc.indexOf('抵(买卖)') != -1 && item.sfcjdyyw != '是'))"
-							class="ml-1 l0"
-							color="error"
-							@click="revokeFn(item)"
-						>
-							撤回
-							<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-						</v-btn>
+						<template v-if="isFQRFn(item)">
+							<v-btn
+								v-if="item.hdmc === '申请'" 
+								class="ml-1 l0" 
+								color="error"
+								@click="cancelFn(item)"
+							>
+								取消
+								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+							</v-btn>
+							<v-btn
+								v-if="item.hdmc === '受理' && (item.sjywmc.indexOf('抵(买卖)') == -1 || (item.sjywmc.indexOf('抵(买卖)') != -1 && item.sfcjdyyw != '是'))"
+								class="ml-1 l0"
+								color="error"
+								@click="revokeFn(item)"
+							>
+								撤回
+								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+							</v-btn>
+						</template>
 						<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
 							进度
 							<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -215,7 +217,7 @@ export default {
 		},
 		//是否取消按钮 现在是发起人可取消
 		//20200928 现在是发起人 可取消 判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
-		isFQR(item) {
+		isFQRFn(item) {
 			let isFQR = false;
 			if (item.hdmc == '申请' && (item.ywmcxh == '15781' || item.ywmcxh == '15931')) {
 				//预售\现售许可业务单独判断
