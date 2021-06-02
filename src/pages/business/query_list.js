@@ -20,7 +20,7 @@ export default {
 		//列表条数
 		let size = Math.ceil(window.innerHeight/50)+2;
 		console.log('pagesize',size)
-		_this.tablePageData.pageSize = size>5?size:5;
+		_this.tablePageData.pageSize = 5;
 	},
 	//页面区域显示设置
 	pageSetAreaShowFn:function(){
@@ -73,6 +73,19 @@ export default {
 		_this.$refs.contentRef.style.height = `calc(100% - ${scrollRefH}px)`;
 		_this.$refs.resultRef.style.height = `calc(100% - ${scrollRefH+tipRefH+searchRefH+switchRefH+btnRef}px)`;
 		_this.resultRefH = _this.$refs.resultRef.offsetHeight;
+		if(_this.$bit.deviceType==='PC'){
+			try{
+				_this.$refs.bitTable2Ref.$el.querySelector('.v-data-table__wrapper').style.width = `calc(100% + 17px)`;
+			}catch(e){
+				//TODO handle the exception
+			}
+		}else{
+			try{
+				_this.$refs.bitTable2Ref.$el.querySelector('.v-data-table__wrapper').style.width = `100%`;
+			}catch(e){
+				//TODO handle the exception
+			}
+		}
 	},
 	//列表头部
 	headersFn:function(){
@@ -94,7 +107,7 @@ export default {
 				}
 			}else if(_this.ywdy.hddy.sjywmc.indexOf('期房')!=-1){
 				_this.headers = [
-					{text: '小区/院号',align: 'center',value: 'xqyh'},
+					{text: '小区/院号',align: 'center',value: 'xq'},
 					{text: '坐落',align: 'center',value: 'zl'},
 					{text: '操作',align: 'center nowrap',value: 'btns'}
 				];

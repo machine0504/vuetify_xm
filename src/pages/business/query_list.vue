@@ -45,6 +45,7 @@
 			<div class="result-area" ref="resultRef">
 				<v-data-table
 				class="bit-table-2"
+				ref="bitTable2Ref"
 				:headers="headers"
 				:items="listData"
 				item-key="uuid"
@@ -64,14 +65,22 @@
 				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="applyFn(item)">
-						申请
-						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-					</v-btn>
-					<v-btn class="mb-1 ml-2 mt-1" color="primary" v-if="versionType.indexOf('连云港')!=-1&&(!item.hdjdydm||item.hdjdydm.length != 28)">
-						在线匹配
-						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-					</v-btn>
+					<template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
+						<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goLoupanbiaoFn(item)">
+							楼盘表
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+					</template>
+					<template v-else>
+						<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="applyFn(item)">
+							申请
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+						<v-btn class="mb-1 ml-2 mt-1" color="primary" v-if="versionType.indexOf('连云港')!=-1&&(!item.hdjdydm||item.hdjdydm.length != 28)">
+							在线匹配
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+					</template>
 				</template>
 				<!-- 是否已查封 -->
 				<template v-slot:item.sfcf="{ item }">
@@ -204,6 +213,10 @@ export default {
 		await queryListFn.getYwdyFn();
 	},
 	methods: {
+		//resizeFn
+		resizeFn(){
+			console.log(123)
+		},
 		//上拉加载
 		async pullLoadingFn(){
 			if(!this.listLoad){
@@ -225,6 +238,10 @@ export default {
 		//申请
 		async applyFn(item){
 			await queryListFn.applyFn([item]);
+		},
+		//跳转楼盘表
+		async goLoupanbiaoFn(item){
+			console.log('楼盘表')
 		}
 	}
 };

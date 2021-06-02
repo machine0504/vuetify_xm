@@ -408,6 +408,12 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	color: #337eff;
 }
 /* bit-table-2 */
+.bit-table-2.v-data-table{
+	overflow-x: hidden;
+}
+.bit-table-2.v-data-table .v-data-table__wrapper{
+	overflow-y: scroll;
+}
 .bit-table-2.v-data-table thead tr:last-child th{
 	font-size:16px;
 	color: rgba(0,0,0,0.8);
