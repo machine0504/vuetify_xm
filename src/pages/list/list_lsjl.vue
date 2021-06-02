@@ -48,6 +48,14 @@
 					</template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
+						<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
+							进度1
+							<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+						</v-btn>
+						<v-btn class="ml-1 l0" color="primary" @click="goDetailFn(item)">
+							详情1
+							<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+						</v-btn>
 						<template v-if="isFQRFn(item)">
 							<v-btn
 								v-if="item.hdmc === '申请'" 
@@ -250,6 +258,7 @@ export default {
 			} else {
 				isFQR = false;
 			}
+			console.log(isFQR)
 			return isFQR;
 		},
 		//取消
