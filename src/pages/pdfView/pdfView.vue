@@ -74,6 +74,7 @@ export default {
 		if(this.isComponent){
 			this.allurl = window.baseConfig.baseUrl+this.urlStr
 			console.log('合同预览',this.allurl)
+      
 			// this.allurl = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
 			axios.get(this.allurl, {
 			    responseType: 'arraybuffer'
@@ -87,6 +88,7 @@ export default {
 		}else if(this.$route.query.pdfUrl){
       this.allurl = decodeURIComponent(this.$route.query.pdfUrl);
 			console.log('合同预览123',this.allurl)
+      console.log(window.location.href)
       // this.allurl = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
       axios.get(this.allurl, {
           responseType: 'arraybuffer'
