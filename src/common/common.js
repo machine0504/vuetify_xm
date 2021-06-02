@@ -379,24 +379,19 @@ const housesGroupFn = ( data ) => {
 	}
 	//排序 单元从小到大
 	zhData.dy.sort( ( a, b ) => {
-		return a.dy - b.dy;
+		return +((a.dy+'').replace(/[单元,幢,栋]/g,'')) - +((b.dy+'').replace(/[单元,幢,栋]/g,''));
 	} );
 	//排序 层从大到小
 	zhData.dy.forEach( val => {
 		val.c.sort( ( a, b ) => {
-			return b.qsc - a.qsc;
+			return +((b.qsc+'').replace(/[层,楼]/g,'')) - +((a.qsc+'').replace(/[层,楼]/g,''));
 		} )
 	} )
 	//排序 户从小到大
 	zhData.dy.forEach( val => {
 		val.c.forEach( va => {
 			va.h.sort( ( a, b ) => {
-				let index = a.fh.indexOf( "-" )
-				if ( -1 == index ) {
-					return a.fh - b.fh
-				} else {
-					return a.fh.substr( index + 1, a.fh.length ) - b.fh.substr( index + 1, b.fh.length );
-				}
+				return +((a.fh+'').replace(/[室,号,-]/g,'')) - +((b.fh+'').replace(/[室,号,-]/g,''));
 			} )
 		} )
 	} )
@@ -1940,15 +1935,15 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 					  if(window.baseConfig.versionType.indexOf('盐城')!=-1){
 						await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{
 							ywbh:ywbh,
-						  }).then(async res1=>{
+						  },{bitload:false}).then(async res1=>{
 							await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
 							  ywbh:ywbh,
 							  flowId:res1.flowId
-							}).then(async res2=>{
+							},{bitload:false}).then(async res2=>{
 								//电子签章文件下载
 								await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{
 									ywbh:ywbh,
-								}).then(async res3=>{
+								},{bitload:false}).then(async res3=>{
 									await Vue.prototype.$api.submitData( {
 										hdxh: ywxh,
 										ywbh: ywbh,

@@ -914,7 +914,7 @@ let translateBaseData = (data,htlx) => {
 		if(JSON.stringify(jjjgResult) =='{}'){
 			//如果是自行成交，则显示“监证机关：连云港市不动产登记中心”。
 			jjjgResult.jglb="监证机关"
-			jjjgResult.jjjgmc="连云港市不动产登记中心"
+			jjjgResult.jjjgmc="连云港市不动产交易登记中心"
 		}else{
 			//如果有经纪企业参与，则显示“房地产经纪机构：XXX”；
 			jjjgResult.jglb="房地产经纪机构"

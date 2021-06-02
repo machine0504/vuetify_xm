@@ -221,7 +221,7 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(btnFn){
-			await this.$http.post('/v2/business/bdc/house/list', { ...this.searchData,...this.pageData},{bitload:false}).then(async res=>{
+			await this.$http.post('/myhouse/business/house/list', { ...this.searchData,...this.pageData},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				this.listLoad = false;
 				if(btnFn){
