@@ -18,15 +18,9 @@ export default {
 			_this.searchData.dqdwlb = _this.grInfo.dwinfo.dwlb;
 		}
 		//列表条数
-		if(_this.$bit.deviceType=='Mobile'){
-			let size1 = Math.ceil(window.innerHeight/300)+2;
-			console.log('pagesize1',size1)
-			_this.tablePageData.pageSize = size1>5?size1:5;
-		}else{
-			let size2 = Math.ceil(window.innerHeight/50)+2;
-			console.log('pagesize2',size2)
-			_this.tablePageData.pageSize = size2>20?size2:20;
-		}
+		let size = Math.ceil(window.innerHeight/50)+2;
+		console.log('pagesize',size)
+		_this.tablePageData.pageSize = size>5?size:5;
 	},
 	//页面区域显示设置
 	pageSetAreaShowFn:function(){

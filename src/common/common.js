@@ -2414,6 +2414,51 @@ const analyzeIDCard = (IDCard)=>{
 	return returnData;
 }
 
+//修改的算法 20210602
+const canEditFn2 = (data,confirm,ywdy,modules,zd)=>{
+	//modules 取值：'hd','yd_f','jd_f','yd_ql','jd_ql','yd_gr','jd_gr','gh','ems','zjjg','yd_add_del','jd_add_del'
+	let returnBoolean = false;
+	if(data.hd.type&&data.hd.type==='revoke'){
+		returnBoolean = false;
+	}else if(data.hd.hdwzh == '首活动' && ywdy.hddy.hdwzh == '首活动'){
+		switch (modules){
+			case 'hd':
+				// 'ywbh','ywxlxh','cjjg','fkfs','sfkje','sm'
+				
+				break;
+			case 'yd_f':
+				break;
+			case 'jd_f':
+				break;
+			case 'yd_ql':
+				break;
+			case 'jd_ql':
+				break;
+			case 'yd_gr':
+				break;
+			case 'jd_gr':
+				break;
+			case 'gh':
+				break;
+			case 'ems':
+				break;
+			case 'zjjg':
+				break;
+			case 'yd_add_del':
+				break;
+			case 'jd_add_del':
+				break;
+			default:
+				returnBoolean = false;
+				break;
+		}
+	}else{
+		returnBoolean = false;
+	}
+	return returnBoolean;
+}
+
+
 export default {
 	session,
 	storage,
@@ -2471,5 +2516,6 @@ export default {
 	objArrayUniqueFn,
 	sfzable,
 	revokeFn,
-	analyzeIDCard
+	analyzeIDCard,
+	canEditFn2
 }
