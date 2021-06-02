@@ -514,7 +514,6 @@ export default {
               currPageNo: this.currPageNo,
             })
             .then((res) => {
-              console.log(res);
               this.memberData = res.rows;
               this.pageTotal = res.pageTotal;
               let zjhm = this.grInfo.zjhm;
@@ -547,6 +546,47 @@ export default {
                   this.yhdwfzr = v.zjhm;
                 }
               });
+              //判断当前登陆人是不是在这一页 若不是 继续循环 直到找到当前登陆人为止
+              if(this.dqidArr.length==0){
+                for(let i=2;i<this.pageTotal+1;i++){
+                  this.$http
+                  .post("/organization/management/getAllPerson", {
+                    currPageNo: i,
+                  }).then(res=>{
+                    let memberData=res.rows
+                    let zjhm = this.grInfo.zjhm;
+                      memberData.forEach((v) => {
+                      if (v.zjhm === zjhm) {
+                        this.dqidArr.push({
+                          roleid: v.roleid,
+                          grdwj: v.grdwj,
+                          grxh: v.grxh,
+                        });
+                        this.grlb = v.grdwj;
+                        if (v.roleid == 50) {
+                          this.memberShow = true;
+                          this.adminshow = false;
+                          this.usershow = false;
+                        } else if (v.roleid == 51 || v.roleid == 52) {
+                          this.adminshow = true;
+                          this.memberShow = false;
+                          this.usershow = false;
+                        } else {
+                          this.adminshow = false;
+                          this.memberShow = false;
+                          this.usershow = true;
+                        }
+                      }
+                      if (v.roleid == 51) {
+                        this.fddbrzjhm = v.zjhm;
+                      }
+                      if (v.roleid == 52) {
+                        this.yhdwfzr = v.zjhm;
+                      }
+                    });
+                  })
+                }
+              }
             });
         } else {
           this.nousershow = false;
@@ -630,38 +670,38 @@ export default {
           currPageNo: this.currPageNo,
         })
         .then((res) => {
-          this.dqidArr = [];
+          //this.dqidArr = [];
           this.memberData = res.rows;
-          let zjhm = this.grInfo.zjhm;
-          this.memberData.forEach((v) => {
-            if (v.zjhm === zjhm) {
-              this.dqidArr.push({
-                roleid: v.roleid,
-                grdwj: v.grdwj,
-                grxh: v.grxh,
-              });
-              this.grlb = v.grdwj;
-              if (v.roleid == 50) {
-                this.memberShow = true;
-                this.adminshow = false;
-                this.usershow = false;
-              } else if (v.roleid == 51 || v.roleid == 52) {
-                this.adminshow = true;
-                this.memberShow = false;
-                this.usershow = false;
-              } else {
-                this.adminshow = false;
-                this.memberShow = false;
-                this.usershow = true;
-              }
-            }
-            if (v.roleid == 51) {
-              this.fddbrzjhm = v.zjhm;
-            }
-            if (v.roleid == 52) {
-              this.yhdwfzr = v.zjhm;
-            }
-          });
+          // let zjhm = this.grInfo.zjhm;
+          // this.memberData.forEach((v) => {
+          //   if (v.zjhm === zjhm) {
+          //     this.dqidArr.push({
+          //       roleid: v.roleid,
+          //       grdwj: v.grdwj,
+          //       grxh: v.grxh,
+          //     });
+          //     this.grlb = v.grdwj;
+          //     if (v.roleid == 50) {
+          //       this.memberShow = true;
+          //       this.adminshow = false;
+          //       this.usershow = false;
+          //     } else if (v.roleid == 51 || v.roleid == 52) {
+          //       this.adminshow = true;
+          //       this.memberShow = false;
+          //       this.usershow = false;
+          //     } else {
+          //       this.adminshow = false;
+          //       this.memberShow = false;
+          //       this.usershow = true;
+          //     }
+          //   }
+          //   if (v.roleid == 51) {
+          //     this.fddbrzjhm = v.zjhm;
+          //   }
+          //   if (v.roleid == 52) {
+          //     this.yhdwfzr = v.zjhm;
+          //   }
+          // });
         });
     },
     //查询意见
