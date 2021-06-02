@@ -86,7 +86,7 @@
 <script>
 import { nameExit } from '@/pages/apply/name';
 export default {
-	name: 'list_lsjl',
+	name: 'list_lsjl3',
 	components: {},
 	data() {
 		return {
