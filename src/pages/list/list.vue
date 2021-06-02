@@ -155,10 +155,11 @@
 						<template v-if="listType == 'YWBLF'">
 							<span v-if="item.ghyt.indexOf('住宅') != -1">{{ sfcjdyywFn('是', item) }}</span>
 							<span v-else>
-								<v-radio-group v-model="item.sfcjdyyw" row>
+								<!-- <v-radio-group v-model="item.sfcjdyyw" row>
 									<v-radio label="是" value="是"></v-radio>
 									<v-radio color="#ff5252" label="否" value="否" selected></v-radio>
-								</v-radio-group>
+								</v-radio-group> -->
+								<bit-checkbox radio v-model="item.sfcjdyyw" :items="[{text:'是',value:'是'},{text:'否',value:'否',color:'#ff5252'}]"></bit-checkbox>
 							</span>
 						</template>
 					</template>
