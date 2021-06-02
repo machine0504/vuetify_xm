@@ -48,7 +48,7 @@
 					</template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
-						<template>
+						<!-- <template>
 							<v-btn 
 								v-if="item.hdmc == '申请' && isFQR(item)" 
 								class="ml-1 l0" 
@@ -67,7 +67,7 @@
 								撤回
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
-						</template>
+						</template> -->
 						<template>
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
 								进度
