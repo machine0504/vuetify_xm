@@ -59,7 +59,7 @@
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
 							<v-btn
-								v-if="item.hdmc === '受理' && (item.sjywmc.indexOf('抵(买卖)') == -1 || (item.sjywmc.indexOf('抵(买卖)') != -1 && item.sfcjdyyw != '是'))"
+								v-if="(item.hdmc === '受理') && ((item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是')))"
 								class="ml-1 l0"
 								color="error"
 								@click="revokeFn(item)"
