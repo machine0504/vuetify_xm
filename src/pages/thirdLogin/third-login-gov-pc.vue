@@ -3,7 +3,15 @@
         <!-- 头部标题部分 -->
         <div class='tabbar-box'>
             <div class='content'>
-                <div class='logo'></div>
+                <div class='logo-box'></div>
+                <div class='tab-button'>
+                    <div class='right' @click='enterUser'>用户中心</div>
+                    <div class='right'>登记指南</div>
+                    <div class='right highlight' >网站首页</div>
+                     
+                     
+                </div>
+                <!-- <div class='logo'></div>
                 <div class='title-box'>
                     <div class='titel-box-one'>
                         <div class='text1'>{{titelObj.titelTextOneitem}}</div>
@@ -13,12 +21,14 @@
                         <div class='text2'>{{titelObj.titelTextOneitemtwo}}</div>
                     </div>
                     <div class='titel-box-two'>{{titelObj.titelTextTwo}}</div>
-                </div>
+                </div> -->
             </div>
         </div>
         
         <!-- 轮播图部分以及登录部分 -->
         <div class='content-box'>
+
+            <!-- 右侧浮动区域 -->
             <div class='right-hover' v-if="dqCity.indexOf('盐城')!=-1">
                 <div class='weixin'>
                     <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-account-group</v-icon></div>
@@ -43,6 +53,8 @@
                  </div>
                   <div style='text-align:center'><v-icon style='font-size:30px;color:#999' >mdi-chevron-up</v-icon></div>
             </div>
+
+
             <div class='content'>
                 <div class='swiper-box'>
                     <v-carousel   height='400'  hide-delimiter-background cycle>
@@ -55,12 +67,13 @@
                     </v-carousel>
 
                 </div>
-                <div class='login-box'>
+                <div class='login-box' v-if='!userInfo'>
                     <div class='form-box'>
                         <div class='form-item-box'>
                             <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>个人登录</div>
                             <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>企业登录</div>
                         </div>
+                        <!-- 手机验证码登录 -->
                         <div class='form-item-box-two' v-if='activeindex==1'>
                             <input type="text" v-model='phone'  placeholder='请输入手机号码' />
                         </div>
@@ -73,6 +86,8 @@
                             </div>
                             <div class='button noclick' v-else> {{noteCodeText}}</div>
                         </div>
+                        
+                        <!-- 账号密码登录 -->
                         <div class='form-item-box-two' v-if='activeindex==2'>
                             <input type="text" v-model="username"  placeholder='请输入账号' />
                         </div>
@@ -85,6 +100,8 @@
                         </div>
                         <div class='form-item-box-four' @click='login' v-if='activeindex==1'>登录</div>
                         <div class='form-item-box-four' @click='logintwo' v-if='activeindex==2'>登录</div>
+
+                        <!-- 三方登录 -->
                         <div  class='form-third-box'>
                             <div class='form-third-box-item' v-if='false' @click='lognJszw'>
                                 <img src='../../assets/jszw.png' />
@@ -92,6 +109,20 @@
                             <div  class='form-third-box-itemtwo' v-if='false' @click='lognJszw'>
                                 <img src='../../assets/shuzizhengshu.png' />
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class='login-box' v-else>
+                    <div class='form-box'>
+                        <div class='form-item-box'>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>个人登录</div>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>企业登录</div>
+                        </div>
+                        <div class='logined' style='margin-top:10px'>用户名：{{userInfo.grqch}}</div>
+                        <div class='logined'>您已成功登录,欢迎使用!</div>
+                        <div class='login-button'>
+                            <button @click='exitLogin'>退出登录</button>
                         </div>
                     </div>
                 </div>
@@ -154,11 +185,6 @@ export default {
             username:'',
             password:'',
             dqCity:'',
-            titelObj:{
-                titelTextOneitem:'线上苏小登',
-               titelTextOneitemtwo:'盐城诚E登',
-                titelTextTwo:'盐城市不动产登记、交易、纳税一体化平台',
-            },
              listInfoOne:[
                 {
                     url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/ztzl/bdczl/zcfg/202101/t20210118_1020104.htm',
@@ -194,49 +220,27 @@ export default {
                 },
                 ],
             webUrl1 :"http://zrzy.jiangsu.gov.cn/yc/gtzx/ztzl/bdczl/zcfg/",
-            webUrl2 :'http://zrzy.jiangsu.gov.cn/yc/gtzx/gzdt/'
+            webUrl2 :'http://zrzy.jiangsu.gov.cn/yc/gtzx/gzdt/',
+
+            userInfo:null
         }
     },
     mounted(){
          this.dqCity = window.baseConfig.versionType
-         console.log(this.$router)
-         console.log()
-         if( this.dqCity.indexOf('连云港')!=-1){
-             this.titelObj={
-                  titelTextOneitem:'线上苏小登',
-                  titelTextOneitemtwo:'连云港云征达',
-                 titelTextTwo:'连云港市不动产登记全市网上‘一窗办事’平台',
-             }
-             this.imgs= [img4,img5,img6]
-             this.listInfotwo = [
-                 {
-                    url:'http://zrzy.jiangsu.gov.cn/lyg/gtzx/tzgg/202105/t20210524_1072697.htm',
-                    text:'连不动产【中】遗失公告2021年第520号',
-                    date:'2021-05-24'
-                },
-                {
-                    url:'http://zrzy.jiangsu.gov.cn/lyg/gtzx/tzgg/202105/t20210521_1072524.htm',
-                    text:'连不动产【中】作废公告2021年第124号',
-                    date:'2021-05-21'
-                },
-                {
-                    url:'http://zrzy.jiangsu.gov.cn/lyg/gtzx/tzgg/202105/t20210521_1072512.htm',
-                    text:'连不动产【中】作废公告2021年第125号',
-                    date:'2021-05-21'
-                },
-             ],
-             this.webUrl1 = 'http://zrzy.jiangsu.gov.cn/gtapp/nrglIndex.action?classID=2c9082b55a1b4d4f015a1c66e9ba005d'
-             this.webUrl2 = 'http://zrzy.jiangsu.gov.cn/lyg/gtzx/tzgg/'
+         if(localStorage.getItem('_userinfo')){
+              this.userInfo = JSON.parse(localStorage.getItem('_userinfo'))
          }
     },
     methods:{
-         forgetPassworld() {
-      this.$router.push("/forgetPassworld");
-    },
+      enterUser(){
+          this.$router.push("/govlogintuser");
+      },
+    
+      forgetPassworld() {
+        this.$router.push("/forgetPassworld");
+      },
     goPage() {
 		 this.showOverlayCity('/register');
-        //this.$router.replace("/register");
-			
     },
     testphone(){
         if(/^1[3456789]\d{9}$/.test(this.phone)){
@@ -286,16 +290,13 @@ export default {
             this.$store.commit("isLogin", isLogin);
             this.$store.commit("isToken", res);
             //依据本地配置参数，跳转不同首页
-            if (this.$route.query.id === "1") {
+          
               this.$http.get("/v1/user/getSession").then(res => {
                 this.userid = res.userid;
               });
-              this.$router.replace(
-                `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}`
-              );
-            } else {
-              this.$router.replace("/index");
-            }
+            
+              this.$router.push("/govlogintuser");
+            
           })
     },
     async logintwo(){
@@ -326,25 +327,46 @@ export default {
                 await this.$store.commit("userInfo/set", res);
 								if (this.$route.query._id) {
                   this.userid = res.userid;
-                  this.$router.replace(
-                    `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`
-                  );
+                  this.$router.push("/govlogintuser");
                 } else {
-                  this.$router.replace("/index");
+                  this.$router.push("/govlogintuser");
                 }
               });
           })
     },
     openInfo(item){
-        window.open(item.url)
+       this.$router.push('/govlogintext/textcontent')
     },
     openWeb(index){
         if(index==1){
-            window.open(this.webUrl1)
+            this.$router.push('/govlogintext/text')
         }else{
-             window.open(this.webUrl2)
+            this.$router.push('/govlogintext/text')
         }
     },
+    //退出登录功能
+    exitLogin(){
+        this.$confirm("确定要退出登录", [
+        {
+          text: "取消",
+          onPress: () => {},
+        },
+        {
+          text: "确定",
+          onPress: () => {
+              console.log(this.$http)
+            //清除后台token
+            this.$http.get("/sys/login/logout").then((res) => {
+              let deviceNo = localStorage.getItem("deviceNo");
+              this.$bit.storage.clear();
+              this.$bit.session.clear();
+              localStorage.setItem("deviceNo", deviceNo);
+              this.userInfo =null
+            });
+          },
+        },
+      ]);
+      },
     lognJszw(){
          this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
     },
@@ -368,7 +390,38 @@ html{
           margin-right: auto;
           height: 120px;
           box-sizing: border-box;
-          padding-top: 27px;
+          padding-top:33px;
+          .logo-box{
+              width: 734px;
+              height: 54px;
+              background: url('../../assets/login-logo.png');
+              float: left;
+          }
+          .tab-button{
+              height: 54px;
+              float: right;
+              padding-top: 6px;
+              box-sizing: border-box;
+              .right{
+                  width: 90px;
+                  height: 42px;
+                  float: right;
+                  line-height: 42px;
+                  padding:0 10px;
+                  color: #000;
+                  font-size: 16px;
+                  cursor: pointer;
+                  text-align: center;
+                
+              }
+              .highlight{
+                  color: #fff;
+                  background: #1d87d1;
+              }
+              .right:hover{
+                  text-decoration: underline;
+              }
+          }
           .logo{
               width:66px;
               height: 66px;
@@ -513,7 +566,24 @@ html{
               height: 255px;
               padding: 0 30px;
               box-sizing: border-box;
-              
+              .logined{
+                  height: 32px;
+                  line-height: 32px;
+                  font-size: 14px;
+                  text-align: left;
+              }
+              .login-button{
+                  padding: 20px 0;
+                  text-align: center;
+                  height: 34px;
+                  button{
+                      height: 34px;
+                      background: #1d87d1;
+                      padding: 0 15px;
+                      font-size: 14px;
+                      color: #fff;
+                  }
+              }
               .form-item-box{
                   width: 100%;
                   height: 41px;
