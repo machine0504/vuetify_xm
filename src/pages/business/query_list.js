@@ -63,8 +63,8 @@ export default {
 			}
 		}
 		if(_this.middlemanData.isMiddleman===true){
-			_this.pageSetData.tipArea.text1 = `${_this.middlemanData.userinfo.grqch}(${_this.middlemanData.dwinfo.dwqch})`;
-			_this.pageSetData.tipArea.text2 = `${_this.middlemanData.userinfo.grqch}(${_this.middlemanData.dwinfo.dwqch})`;
+			_this.pageSetData.tipArea.text1 = `${_this.middlemanData.userinfo.grqch}(${_this.middlemanData.dwinfo.dwqch})邀请您,授权:`;
+			_this.pageSetData.tipArea.text2 = `${_this.nameExit(_this.ywdy.hddy.sjywmc)}`;
 			_this.pageSetData.tipArea.show = true;
 		}
 	},

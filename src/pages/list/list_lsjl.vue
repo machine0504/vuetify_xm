@@ -23,8 +23,7 @@
 		</template>
 		<!-- 多选 -->
 		<template>
-			<div ref="selectDiv" class="select-div">
-			</div>
+			<div ref="selectDiv" class="select-div"></div>
 		</template>
 		<!-- 查询结果 -->
 		<template>
@@ -45,26 +44,30 @@
 				>
 					<!-- 业务名称 -->
 					<template v-slot:item.sjywmc="{ item }">
-						<span>{{nameExit(item.sjywmc)}}</span>
+						<span>{{ nameExit(item.sjywmc) }}</span>
 					</template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
 						<template>
-							<v-btn v-if="item.hdmc == '申请'&&isFQR(item)" class="ml-1 l0" color="error" @click="cancelFn(item)">
+							<v-btn 
+								v-if="item.hdmc == '申请' && isFQR(item)" 
+								class="ml-1 l0" 
+								color="error"
+								@click="cancelFn(item)"
+							>
 								取消
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
-							<v-btn v-if="item.hdmc == '受理'&&isFQR(item)&&(item.sjywmc.indexOf('抵(买卖)') == -1||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是'))" class="ml-1 l0" color="error" @click="revokeFn(item)">
+							<v-btn
+								v-if="item.hdmc == '受理' && isFQR(item) && (item.sjywmc.indexOf('抵(买卖)') == -1 || (item.sjywmc.indexOf('抵(买卖)') != -1 && item.sfcjdyyw != '是'))"
+								class="ml-1 l0"
+								color="error"
+								@click="revokeFn(item)"
+							>
 								撤回
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
 						</template>
-						<!-- <template v-if="item.sjywmc.indexOf('预售许可')===-1&&item.sjywmc.indexOf('现售许可')===-1">
-							<v-btn v-if="(item.hdmc=='申请'&&isFQR(item))||(lcArr.indexOf(item.hdmc)!=-1&&isFQR(item)&&(item.sjywmc.indexOf('抵(买卖)') == -1||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')))" class="ml-1 l0" color="error" @click="revokeFn2(item)">
-								撤件
-								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
-						</template> -->
 						<template>
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
 								进度
@@ -76,7 +79,7 @@
 							</v-btn>
 						</template>
 					</template>
-									
+
 					<!-- 未获取到或匹配到数据 -->
 					<template v-slot:no-data>
 						<bit-empty tip=""></bit-empty>
@@ -98,38 +101,38 @@ export default {
 	data() {
 		return {
 			nameExit,
-			lcArr:['受理','交款','审批'],//20210525   1申请-2受理-3支付-4审批-5簿记-6出证-7归档-8办结 申请默认是可以撤件的
+			lcArr: ['受理', '交款', '审批'], //20210525   1申请-2受理-3支付-4审批-5簿记-6出证-7归档-8办结 申请默认是可以撤件的
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
-			isLoad:true,
-			listLoad:true,
-			pageData:{
+			isLoad: true,
+			listLoad: true,
+			pageData: {
 				currPageNo: 1, //当前页
 				pageSize: 20, //每页显示多少
 				pageTotal: 0, //总页数
 				total: 0 //总数
 			},
 			headers: [],
-			listData:[],
+			listData: [],
 			showSelect: false,
 			selected: [],
-			searchData:{
-				grqch:'',
-				dqdwlb:'',
-				zjhm:'',
-				zl:''
+			searchData: {
+				grqch: '',
+				dqdwlb: '',
+				zjhm: '',
+				zl: ''
 			},
-			btnType:{},
-			zjrData:{},
+			btnType: {},
+			zjrData: {}
 		};
 	},
 	created() {},
 	watch: {},
 	async mounted() {
 		this.isLoad = true;
-		let size = Math.ceil(window.innerHeight/50)+2;
-		console.log('pagesize',size)
-		this.pageData.pageSize = size>5?size:5;
+		let size = Math.ceil(window.innerHeight / 50) + 2;
+		console.log('pagesize', size);
+		this.pageData.pageSize = size > 5 ? size : 5;
 		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
@@ -137,33 +140,33 @@ export default {
 	},
 	methods: {
 		//上拉加载
-		async pullLoadingFn(){
-			if(this.listLoad==false){
+		async pullLoadingFn() {
+			if (this.listLoad == false) {
 				await this.$loading.show();
 				this.pageData.currPageNo++;
 				this.listLoad = true;
 				let getData = {
 					rows: this.pageData.pageSize,
 					page: this.pageData.currPageNo,
-					type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1 ? '' : 'company',
-					query: {...this.searchData}
-				}
-				await this.$api.getHandleBussDataList(getData).then(async res=>{
-					this.listData = [...this.listData,...res.rows];
+					type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 ? '' : 'company',
+					query: { ...this.searchData }
+				};
+				await this.$api.getHandleBussDataList(getData).then(async res => {
+					this.listData = [...this.listData, ...res.rows];
 					await this.$loading.hide();
 					this.listLoad = false;
-				})
+				});
 			}
 		},
 		//初始化
-		async init(){
+		async init() {
 			this.headerFn();
 			//搜索条件赋值登录人 目前没有中介
-			if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+			if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
 				this.searchData.grqch = this.grInfo.grqch;
 				this.searchData.zjhm = this.grInfo.zjhm;
 				this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-			}else{
+			} else {
 				this.searchData.grqch = this.grInfo.dwinfo.dwqch;
 				this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
 				this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
@@ -172,45 +175,47 @@ export default {
 			this.getListDataFn(true);
 		},
 		//初始化header
-		headerFn(){
+		headerFn() {
 			this.selected = [];
 			this.headers = [
-					{ text: '创建时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'cjsj' },
-					{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
-					{ text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sjywmc' },
-					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zl' },
-					{ text: '当前步骤', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'hdmc' },
-					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'btns' }
-				];
+				{ text: '创建时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'cjsj' },
+				{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
+				{ text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sjywmc' },
+				{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zl' },
+				{ text: '当前步骤', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'hdmc' },
+				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'btns' }
+			];
 		},
 		//获取数据
-		async getListDataFn(btnFn){
+		async getListDataFn(btnFn) {
 			let getData = {
 				rows: this.pageData.pageSize,
 				page: this.pageData.currPageNo,
-				type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1 ? '' : 'company',
-				query: {...this.searchData}
-			}
-			await this.$api.getHandleBussDataList(getData).then(async res=>{
-				this.listData = res.rows;
-				this.listLoad = false;
-				if(btnFn){
-					this.btnTypeFn();
-				}else{
-					this.isLoad = false;
+				type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 ? '' : 'company',
+				query: { ...this.searchData }
+			};
+			await this.$api
+				.getHandleBussDataList(getData)
+				.then(async res => {
+					this.listData = res.rows;
+					this.listLoad = false;
+					if (btnFn) {
+						this.btnTypeFn();
+					} else {
+						this.isLoad = false;
+						await this.$loading.hide();
+					}
+				})
+				.catch(async err => {
 					await this.$loading.hide();
-				}	
-			}).catch(async err=>{
-				await this.$loading.hide();
-			})
-			
+				});
 		},
 		//搜索
-		async searchFn(){
+		async searchFn() {
 			await document.activeElement.blur();
-			await this.$loading.show()
+			await this.$loading.show();
 			this.pageData.currPageNo = 1;
-			await this.getListDataFn()
+			await this.getListDataFn();
 		},
 		//是否取消按钮 现在是发起人可取消
 		//20200928 现在是发起人 可取消 判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
@@ -233,11 +238,14 @@ export default {
 				let dwlb = lsArr[3];
 				let dwqch = lsArr[4];
 				if (qllb != '限制权') {
-					if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm &&dwlb==this.grInfo.dwinfo.dwlb&&dwqch==this.grInfo.dwinfo.dwqch) {
+					if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm && dwlb == this.grInfo.dwinfo.dwlb && dwqch == this.grInfo.dwinfo.dwqch) {
 						isFQR = true;
 					}
 				} else {
-					if (this.grInfo.dwinfo && (this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
+					if (
+						this.grInfo.dwinfo &&
+						(this.grInfo.dwinfo.dwlb.indexOf('法院') != -1 || this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('资规') != -1)
+					) {
 						isFQR = true;
 					}
 				}
@@ -286,17 +294,17 @@ export default {
 			]);
 		},
 		//撤件 预售许可/现售许可暂无撤件
-		async revokeFn2(item){
-			if(this.grInfo.dwinfo.dwlb=='资规局'||this.grInfo.dwinfo.dwlb=='住建/房管'||this.grInfo.dwinfo.dwlb=='法院'){
-				this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh,type:'revoke' });
-			}else if(item.xgrqllb.split(',')[3]=='经纪企业'&&item.sjywmc.indexOf('抵(抵押)')==-1&&item.jfjfz!='是'){
-				this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.ywmcxh,type:'revoke' });
-			}else if(item.llywmc.indexOf('现房')!=-1){
-				this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh,type:'revoke' });
-			}else if(item.llywmc.indexOf('期房')!=-1){
-				this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.ywmcxh,type:'revoke' });
-			}else if(item.llywmc.indexOf('存量房')!=-1){
-				this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.ywmcxh,type:'revoke' });
+		async revokeFn2(item) {
+			if (this.grInfo.dwinfo.dwlb == '资规局' || this.grInfo.dwinfo.dwlb == '住建/房管' || this.grInfo.dwinfo.dwlb == '法院') {
+				this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh, type: 'revoke' });
+			} else if (item.xgrqllb.split(',')[3] == '经纪企业' && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
+				this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.ywmcxh, type: 'revoke' });
+			} else if (item.llywmc.indexOf('现房') != -1) {
+				this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh, type: 'revoke' });
+			} else if (item.llywmc.indexOf('期房') != -1) {
+				this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.ywmcxh, type: 'revoke' });
+			} else if (item.llywmc.indexOf('存量房') != -1) {
+				this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.ywmcxh, type: 'revoke' });
 			}
 		},
 		//流程进度
@@ -315,35 +323,35 @@ export default {
 				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			} else if (item.llywmc.indexOf('现售许可') != -1) {
 				this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-			}else {
-				if(this.grInfo.dwinfo.dwlb=='资规局'||this.grInfo.dwinfo.dwlb=='住建/房管'||this.grInfo.dwinfo.dwlb=='法院'){
+			} else {
+				if (this.grInfo.dwinfo.dwlb == '资规局' || this.grInfo.dwinfo.dwlb == '住建/房管' || this.grInfo.dwinfo.dwlb == '法院') {
 					this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else if(item.xgrqllb.split(',')[3]=='经纪企业'&&item.sjywmc.indexOf('抵(抵押)')==-1&&item.jfjfz!='是'){
+				} else if (item.xgrqllb.split(',')[3] == '经纪企业' && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
 					this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else if(item.llywmc.indexOf('现房')!=-1){
+				} else if (item.llywmc.indexOf('现房') != -1) {
 					this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else if(item.llywmc.indexOf('期房')!=-1){
+				} else if (item.llywmc.indexOf('期房') != -1) {
 					this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else if(item.llywmc.indexOf('存量房')!=-1){
+				} else if (item.llywmc.indexOf('存量房') != -1) {
 					this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else{
+				} else {
 					this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}	
+				}
 			}
 		},
 		//按钮判断
-		btnTypeFn(){
+		btnTypeFn() {
 			this.isLoad = false;
 			//动态设置高度
-			let timer = setTimeout(()=>{
+			let timer = setTimeout(() => {
 				clearTimeout(timer);
-				let tipDivHeight = (this.$refs.tipDiv&&this.$refs.tipDiv.offsetHeight)?this.$refs.tipDiv.offsetHeight:0;
-				let btnHeight = (this.$refs.btn&&this.$refs.btn.$el.offsetHeight)?this.$refs.btn.$el.offsetHeight:0;
-				let searchDivHeight = (this.$refs.searchDiv&&this.$refs.searchDiv.offsetHeight)?this.$refs.searchDiv.offsetHeight:0;
-				let selectDivHeight = (this.$refs.selectDiv&&this.$refs.selectDiv.offsetHeight)?this.$refs.selectDiv.offsetHeight:0;
-				console.log(tipDivHeight,searchDivHeight,selectDivHeight,btnHeight);
-				this.$refs.resultDiv.style.height = `calc(100% - ${btnHeight+tipDivHeight+searchDivHeight+selectDivHeight+12}px)`;
-			},0)
+				let tipDivHeight = this.$refs.tipDiv && this.$refs.tipDiv.offsetHeight ? this.$refs.tipDiv.offsetHeight : 0;
+				let btnHeight = this.$refs.btn && this.$refs.btn.$el.offsetHeight ? this.$refs.btn.$el.offsetHeight : 0;
+				let searchDivHeight = this.$refs.searchDiv && this.$refs.searchDiv.offsetHeight ? this.$refs.searchDiv.offsetHeight : 0;
+				let selectDivHeight = this.$refs.selectDiv && this.$refs.selectDiv.offsetHeight ? this.$refs.selectDiv.offsetHeight : 0;
+				console.log(tipDivHeight, searchDivHeight, selectDivHeight, btnHeight);
+				this.$refs.resultDiv.style.height = `calc(100% - ${btnHeight + tipDivHeight + searchDivHeight + selectDivHeight + 12}px)`;
+			}, 0);
 			this.$loading.hide();
 		}
 	}
@@ -351,20 +359,20 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.page-list{
+.page-list {
 	width: 100%;
 	height: 100%;
 	overflow: hidden;
 }
-.tip-div{
-	padding:0 16px;
+.tip-div {
+	padding: 0 16px;
 	text-align: center;
 	line-height: 20px;
-	span{
+	span {
 		display: block;
 	}
 }
-.result-div{
+.result-div {
 	width: 100%;
 	overflow: hidden;
 	overflow-y: scroll;
@@ -395,7 +403,7 @@ export default {
 	margin-top: 1px;
 	font-size: 15px;
 }
-.select-div{
+.select-div {
 	width: 100%;
 	display: flex;
 	justify-content: flex-end;

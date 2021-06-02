@@ -84,7 +84,7 @@ export default {
         { text: "我的房屋", icon: "mdi-cup-water", to: "/user/myhouses" },
         // { text: '退出登录', icon: 'mdi-handball', to: '' }
       ];
-      if (this.cordova || this.$bit.deviceType == "PC") {
+      if (this.cordova || this.$bit.deviceType == "PC"||window.baseConfig.lb.indexOf('测试')!=-1) {
         this.items.push({ text: "退出登录", icon: "mdi-handball", to: "" });
       }
     }
