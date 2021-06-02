@@ -49,7 +49,6 @@
 					</template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
-						<!-- 历史记录 -->
 						<template>
 							<v-btn v-if="item.hdmc == '申请'&&isFQR(item)" class="ml-1 l0" color="error" @click="cancelFn(item)">
 								取消
@@ -68,14 +67,13 @@
 						</template> -->
 						<template>
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
-									进度
-									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-								</v-btn>
-								<v-btn class="ml-1 l0" color="primary" @click="goDetailFn(item)">
-									详情
-									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-								</v-btn>
-							</template>
+								进度
+								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+							</v-btn>
+							<v-btn class="ml-1 l0" color="primary" @click="goDetailFn(item)">
+								详情
+								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+							</v-btn>
 						</template>
 					</template>
 									
