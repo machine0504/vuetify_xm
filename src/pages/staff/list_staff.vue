@@ -284,15 +284,9 @@ export default {
 	watch: {},
 	async mounted() {
 		this.isLoad = true;
-		if(this.$bit.deviceType=='Mobile'){
-			let size1 = Math.ceil(window.innerHeight/300)+2;
-			console.log('pagesize',size1)
-			this.pageData.pageSize = size1>5?size1:5;
-		}else{
-			let size2 = Math.ceil(window.innerHeight/50)+2;
-			console.log('pagesize',size2)
-			this.pageData.pageSize = size2>20?size2:20;
-		}
+		let size = Math.ceil(window.innerHeight/50)+2;
+		console.log('pagesize',size)
+		this.pageData.pageSize = size>5?size:5;
 		this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
@@ -405,7 +399,7 @@ export default {
 				} else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
 					this.headers = [
 						{text: '小区/院号',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'xq'},
-						{text: '坐落',align: 'center',sortable: false,width: '30%',value: 'zl'},
+						{text: '坐落',align: 'center',sortable: false,class: 'bit-table-header',width: '30%',value: 'zl'},
 						{text: '操作',align: 'center',sortable: false,class: 'bit-table-header',width: '20%',value: 'btns'}
 					];
 				}

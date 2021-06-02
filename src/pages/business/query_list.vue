@@ -47,6 +47,7 @@
 				class="bit-table-2"
 				:headers="headers"
 				:items="listData"
+				item-key="uuid"
 				fixed-header
 				:height="resultRefH-1"
 				disable-pagination
@@ -204,8 +205,13 @@ export default {
 	},
 	methods: {
 		//上拉加载
-		pullLoadingFn(){
-			this.listLoad = true;
+		async pullLoadingFn(){
+			if(!this.listLoad){
+				await this.$loading.show();
+				this.listLoad = true;
+				this.tablePageData.currPageNo++;
+				await queryListFn.getListDataFn(true);
+			}
 		},
 		//创建抵押业务
 		sfcjdyywFn(item){
@@ -217,8 +223,8 @@ export default {
 			console.log(this.searchData)
 		},
 		//申请
-		applyFn(item){
-			console.log(item)
+		async applyFn(item){
+			await queryListFn.applyFn([item]);
 		}
 	}
 };
