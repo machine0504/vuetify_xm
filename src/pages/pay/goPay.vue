@@ -122,15 +122,15 @@
         <v-row cols="12" align="center" justify="center">
             <v-col style="color:#c0c0c0;text-align: left;" cols="6">收款银行</v-col>
             <v-col cols="6" align="end">
-                <v-select :items="zfyhTlData" v-model="selectModel" item-text="dicvalue" item-value="dickey"></v-select>
+                <v-select :items="zfyhTlData" v-model="selectModel" item-text="dicvalue" item-value="dickey" dense></v-select>
             </v-col>
         </v-row>
-        <!-- <v-row cols="12" align="center" justify="center" v-if="selectModel=='nongshang'">
+        <v-row cols="12" align="center" justify="center" v-if="selectModel=='nongshang'">
             <v-col style="color:#c0c0c0;text-align: left;" cols="6">支付方式</v-col>
             <v-col cols="6" align="end">
-                <v-select :items="zfyhTlzffs" v-model="nongshangZffs" item-text="dicvalue" item-value="dickey"></v-select>
+                <v-select :items="zfyhTlzffs" v-model="nongshangZffs" item-text="dicvalue" item-value="dickey" dense></v-select>
             </v-col>
-        </v-row> -->
+        </v-row>
         <v-row cols="12">
             <v-col style="color:#c0c0c0;text-align: left;" cols="6">订单信息</v-col>
             <v-col cols="6" align="end">一体化平台-消费</v-col>
@@ -141,7 +141,7 @@
             <v-col cols="6" align="end">{{zhiFuJinEr}}元</v-col>
         </v-row>
 
-        <v-col style="margin-top:10px;" class="pa-10" cols="12" align="center" justify="center">
+        <v-col style="margin-top:10px;" cols="12" align="center" justify="center">
             <v-btn @click="pay1('all')" width="250" dark color="#3198df">立即支付</v-btn>
         </v-col>
       </v-sheet>
@@ -191,29 +191,19 @@ export default {
         selectModel:'',
         items: ['建设银行', '中国银行', '招商银行', '工商银行'],
         zfyhData:[],
-        zfyhTlData:[{
-                dickey:"jianhang",
-                dicvalue:"建设银行"
-            },
-            {
-                dickey:"huishang",
-                dicvalue:"徽商银行"
-            }],
-        //仅在支付平台名称为“农商银行”时有效，不传时默认为 quickPass
+        zfyhTlData:[],
+        //仅在支付平台名称为“农商银行”时有效，不传时默认为 noCard
         zfyhTlzffs:[
             {
-                dickey:'quickPass',
-                dicvalue:'银联云闪付'
-            },{
-                dickey:'weChat',
-                dicvalue:'微信支付'
+                dickey:'noCard',
+                dicvalue:'银联在线无卡'
             },{
                 dickey:'alipay',
                 dicvalue:'支付宝支付'
             }
         ],
         nongshangZffs:'',
-        //仅在支付平台名称为“农商银行”时有效，不传时默认为 quickPass
+        //仅在支付平台名称为“农商银行”时有效，不传时默认为 noCard
         realMoney:null,
         zje:0,
         zhiFuJinEr:0,
@@ -261,7 +251,7 @@ watch: {
     }
 },
   created() {
-    //   this.nongshangZffs=this.zfyhTlzffs[0].dicvalue
+      this.nongshangZffs=this.zfyhTlzffs[0]
       if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
           this.zfyhData = JSON.parse(window.localStorage.getItem('tempSelectList')).zfyh;
       }
@@ -280,31 +270,31 @@ watch: {
   async mounted() { 
     await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
             this.ywdy = res;
-            // if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
-            //     let zfyhTlData=[            {
-            //     dickey:"jianhang",
-            //     dicvalue:"建设银行"
-            // },
-            // {
-            //     dickey:"gongshang",
-            //     dicvalue:"工商银行"
-            // },{
-            //     dickey:"nongshang",
-            //     dicvalue:"农商银行"
-            // }]
-            //     this.zfyhTlData=zfyhTlData
-            // }else{
-            //     let zfyhTlData=[
-            // {
-            //     dickey:"jianhang",
-            //     dicvalue:"建设银行"
-            // },
-            // {
-            //     dickey:"huishang",
-            //     dicvalue:"徽商银行"
-            // }]
-            //    this.zfyhTlData=zfyhTlData
-            // }
+            if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
+                let zfyhTlData=[            {
+                dickey:"jianhang",
+                dicvalue:"建设银行"
+            },
+            {
+                dickey:"gongshang",
+                dicvalue:"工商银行"
+            },{
+                dickey:"nongshang",
+                dicvalue:"农商银行"
+            }]
+                this.zfyhTlData=zfyhTlData
+            }else{
+                let zfyhTlData=[
+            {
+                dickey:"jianhang",
+                dicvalue:"建设银行"
+            },
+            {
+                dickey:"huishang",
+                dicvalue:"徽商银行"
+            }]
+               this.zfyhTlData=zfyhTlData
+            }
     })
   },
   methods: {
@@ -571,6 +561,9 @@ watch: {
         
         if(window.baseConfig.versionType.indexOf('铜陵')!=-1){//铜陵环境要传银行
             data.bankType = this.selectModel;
+            if(this.selectModel=='nongshang'){
+                data.zffs=this.nongshangZffs
+            }
         }
 
         if(window.baseConfig.versionType.indexOf('盐城')!=-1){//盐城环境可能走APP拉取sdk
@@ -588,10 +581,14 @@ watch: {
             // console.log(res);
             // window.open(res.payUrl, '_blank');
             if(window.baseConfig.versionType.indexOf('铜陵')!=-1){//铜陵生成二维码识别
-                this.$bit.router.replace('/shareZf', {
-                    share: encodeURIComponent(res.payUrl),
-                    shareType: ''
-                });
+                if(data.zffs){
+                    window.location.href=res.payUrl
+                }else{
+                    this.$bit.router.replace('/shareZf', {
+                        share: encodeURIComponent(res.payUrl),
+                        shareType: ''
+                    });
+                }
             }else if(window.baseConfig.versionType.indexOf('盐城')!=-1){//盐城环境可能走sdk)
                 if(!res.payUrl && data.amount == 0){//当支付金额为0且返回的支付链接为空，则直接提示支付成功并重新获取列表
                     this.$message.success("支付成功!");
@@ -656,7 +653,6 @@ watch: {
                   },
                 ]);
         })
-        
     },
     showmoney(){
         this.$router.push('/moneybank')

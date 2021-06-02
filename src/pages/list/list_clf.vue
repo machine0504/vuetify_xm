@@ -170,15 +170,9 @@ export default {
 	watch: {},
 	async mounted() {
 		this.isLoad = true;
-		if(this.$bit.deviceType=='Mobile'){
-			let size1 = Math.ceil(window.innerHeight/300)+2;
-			console.log('pagesize',size1)
-			this.pageData.pageSize = size1>5?size1:5;
-		}else{
-			let size2 = Math.ceil(window.innerHeight/50)+2;
-			console.log('pagesize',size2)
-			this.pageData.pageSize = size2>20?size2:20;
-		}
+		let size = Math.ceil(window.innerHeight/50)+2;
+		console.log('pagesize',size)
+		this.pageData.pageSize = size>5?size:5;
 		if(this.$route.query){
 			if(this.$route.query.type=='middleman'){
 				this.isMiddleman = true;
