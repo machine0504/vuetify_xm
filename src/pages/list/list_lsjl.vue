@@ -48,35 +48,22 @@
 					</template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
-						<template v-if="isFQRFn(item)" style="display: inline-block;">
-							<v-btn
-								v-if="item.hdmc === '申请'" 
-								class="ml-1 l0" 
-								color="error"
-								@click="cancelFn(item)"
-							>
-								取消
-								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
-							<v-btn
-								v-if="item.hdmc === '受理' && (item.sjywmc.indexOf('抵(买卖)') == -1 || (item.sjywmc.indexOf('抵(买卖)') != -1 && item.sfcjdyyw != '是'))"
-								class="ml-1 l0"
-								color="error"
-								@click="revokeFn(item)"
-							>
-								撤回
-								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
-							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
-								进度
-								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
-							<v-btn class="ml-1 l0" color="primary" @click="goDetailFn(item)">
-								详情
-								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
+						<span style="width: 0 !important;"></span>
+						<template v-if="isFQRFn(item)">
+							<template v-if="item.hdmc == '申请'">
+								<v-btn class="ml-1 l0" color="error" @click="cancelFn(item)" >
+									取消
+									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+								</v-btn>
+							</template>
+							<template v-if="(item.hdmc == '受理') && ((item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是')))">
+								<v-btn class="ml-1 l0" color="error" @click="revokeFn(item)" >
+									撤回
+									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+								</v-btn>
+							</template>
 						</template>
-						<template v-else>
+						<template>
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
 								进度
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -260,7 +247,7 @@ export default {
 			} else {
 				isFQR = false;
 			}
-			console.log(isFQR)
+			console.log(item.ywbh,isFQR)
 			return isFQR;
 		},
 		//取消
