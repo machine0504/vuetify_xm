@@ -59,11 +59,11 @@
                 <input
                   type="file"
                   @change="uploadFile1($event)"
+                  accept="image/*,application/pdf"
                   title
                   class="upload-file"
                   ref="inputer"
                   multiple
-                  :capture="platform ? ios : android"
                 />
                 <v-list-item-icon>
                   <v-icon>mdi-folder-image</v-icon>
@@ -335,8 +335,6 @@ export default {
       this.disSfz = false;
     } else {
       if (this.wjmc.indexOf("身份证") != -1) {
-        console.log(123,this.$bit.isAgentFn(this.modulesData))
-        console.log(234,this.$bit.isMiddlemanFn(this.modulesData))
         if (
           this.$bit.isAgentFn(this.modulesData) == "否" &&
           this.$bit.isMiddlemanFn(this.modulesData) == "否"
@@ -495,8 +493,6 @@ export default {
           .then((respData) => {
             this.cameraImg = this.base64ToUrl(respData.img);
             this.valueBase64 = respData.img;
-            console.log("cameraImg===");
-            console.log(this.cameraImg);
             this.pageInfo = "camera";
             that.$http
               .post("/file/upload", {
@@ -506,7 +502,6 @@ export default {
                 imgdata: that.valueBase64,
               })
               .then((res) => {
-                console.log(158, res);
                 that.uoloadList.push(res);
                 that.dialogList = false;
                 that.$previewRefresh();
@@ -640,7 +635,7 @@ export default {
       this.dialog = false;
       //let file = e.target.files[0];
       let file = e.target.files;
-      file.forEach((v) => {
+      file.forEach( (v) => {
         let type = v.type.split("/")[1];
         if (
           type == "png" ||
@@ -653,15 +648,20 @@ export default {
             let reader = new FileReader();
             reader.readAsDataURL(v);
             const that = this;
-            reader.onload = function () {
+            reader.onload =  function () {
               that.valueUrl = this.result;
-              let img = new Image();
-              img.src = that.valueUrl;
-              img.onload = function () {
-                that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
+              that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
                   that.uploadImg(dataurl);
                 });
-              };
+              // let img = new Image();
+              // img.src = that.valueUrl;
+              // img.onload = function () {
+              //   // that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
+              //   //   that.uploadImg(dataurl);
+              //   // });
+              //   console.log(148,that.valueUrl)
+              //   that.uploadImg(that.valueUrl.split(',')[1]);
+              // };
             };
           } else {
             let reader = new FileReader();
