@@ -763,10 +763,10 @@ export default {
     //生成订单号
     async getOrderNo(){
       let param = {
-        "ywbh":this.ywbh,
-        "beanType":"ahTlJsyhPay",
-        "payItems":[],
-        "amount":this.djje
+        ywbh:this.ywbh,
+        beanType:"ahTlJsyhPay",
+        payItems:[],
+        amount:this.djje
       }
       this.dzflist.forEach(v=>{
         console.log('v---->',v);
@@ -794,6 +794,7 @@ export default {
         jylsh:this.ddh,
         payItems:payItems,
         amount:this.djje,
+        beanType:"ahTlJsyhPay",
         posdata:this.posdata
       }
       let that = this

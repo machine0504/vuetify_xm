@@ -19,7 +19,7 @@ let htnr_lygclf= {
         jfjfrq:{ycsjmc:'甲方交付日期',ycsjz:''},
         zydjts:{ycsjmc:'办理转移登记天数',ycsjz:''},
         yqblzydjts:{ycsjmc:'逾期办理转移登记天数',ycsjz:''},
-        sfcdfs:{ycsjmc:'税费承担方式',ycsjz:'其他方式缴纳'},
+        sfcdfs:{ycsjmc:'税费承担方式',ycsjz:'双方分别缴纳'},
         sfcdfsqtyd:{ycsjmc:'税费承担方式的其他约定',ycsjz:'买方承担'},
         wyjje:{ycsjmc:'双方违约的违约金金额',ycsjz:''},
         wyqtyd:{ycsjmc:'违约的其他约定',ycsjz:''},

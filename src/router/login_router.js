@@ -10,9 +10,27 @@ export default [
 		component: () => import('@/pages/thirdLogin/third-login-gov-pc')
 	},
     {
+        path: '/govlogintuser',
+        name: 'user',
+        component: () => import('@/pages/thirdLogin/suxiaodeng/user.vue'),
+     },
+    {
 		path: '/govlogintext',
 		name: 'govlogintext',
-		component: () => import('@/pages/thirdLogin/third-login-text-pc')
+		component: () => import('@/pages/thirdLogin/third-login-text-pc'),
+        children:[
+             {
+                path: '/govlogintext/text',
+                name: 'text',
+                component: () => import('@/pages/thirdLogin/suxiaodeng/texttable.vue'),
+             },
+             {
+                path: '/govlogintext/textcontent',
+                name: 'textcontent',
+                component: () => import('@/pages/thirdLogin/suxiaodeng/textcontent.vue'),
+             },
+            
+        ]
 	},
     {
         path: '/forgetPassworld',
