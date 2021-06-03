@@ -35,7 +35,6 @@
 					item-key="uuid"
 					:page="pageData.currPageNo"
 					:items-per-page="this.listData.length"
-					mobile-breakpoint="960"
 					hide-default-footer
 					fixed-header
 					:show-select="showSelect"
@@ -247,7 +246,6 @@ export default {
 			} else {
 				isFQR = false;
 			}
-			console.log(item.ywbh,isFQR)
 			return isFQR;
 		},
 		//取消
