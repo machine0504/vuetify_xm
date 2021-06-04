@@ -88,7 +88,7 @@ export default {
      display: flex;
      flex-direction:column;
      height: 100%;
-     overflow: hidden;
+     overflow-y: auto;
      background: #eaf4fe;
      .header{
          height: 60px;
