@@ -68,7 +68,7 @@
           <span>我的电子证照</span>
         </div>
 
-        <div class="item"  :class="{ isInfoActive: isActive == '我的预约' }">
+        <div class="item"  :class="{ isInfoActive: isActive == '我的预约' }"  @click='checkTab(3)' >
           <img
             v-if="isActive != '我的预约'"
             src="../../../assets/sxddate1.png"
@@ -128,7 +128,7 @@
               hide-default-footer
             >
             <template v-slot:item.btns="{ item }">
-              <button class='button-s'  style="margin-left: 5px;" @click="showCardImg(item)">确定</button>
+              <button class='button-s'  style="margin-left: 5px;" @click="showCardImg(item)">查看</button>
             </template>
            </v-data-table>
         </div>
@@ -291,7 +291,8 @@ export default {
       }else if(index==2){
         this.isActive = '我的电子证照'
       }else{
-        this.isActive = '我的预约'
+        this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
+        // this.isActive = '我的预约'
       }
        
     },
