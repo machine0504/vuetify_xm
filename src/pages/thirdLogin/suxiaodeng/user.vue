@@ -68,7 +68,7 @@
           <span>我的电子证照</span>
         </div>
 
-        <div class="item"  :class="{ isInfoActive: isActive == '我的预约' }">
+        <div class="item"  :class="{ isInfoActive: isActive == '我的预约' }"  @click='checkTab(3)' >
           <img
             v-if="isActive != '我的预约'"
             src="../../../assets/sxddate1.png"
@@ -128,7 +128,7 @@
               hide-default-footer
             >
             <template v-slot:item.btns="{ item }">
-              <button class='button-s'  style="margin-left: 5px;" @click="showCardImg(item)">确定</button>
+              <button class='button-s'  style="margin-left: 5px;" @click="showCardImg(item)">查看</button>
             </template>
            </v-data-table>
         </div>
@@ -178,7 +178,7 @@ export default {
     return {
       nameExit,
       isActive: "我的申请",
-      imgdata:[{img:img1,text:'住房信息查询'},
+      imgdata:[{img:img1,text:'不动产登记资料查询'},
                {img:img2,text:'不动产抵押登记'},
                {img:img5,text:'预购商品房抵押预告登记'},
                {img:img5,text:'预购商品房预告登记'},
@@ -250,7 +250,7 @@ export default {
   async mounted(){
     this.init()
 
-    this.getimg()
+    
   },
   methods:{
     inuser(){
@@ -291,7 +291,8 @@ export default {
       }else if(index==2){
         this.isActive = '我的电子证照'
       }else{
-        this.isActive = '我的预约'
+        this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
+        // this.isActive = '我的预约'
       }
        
     },
@@ -373,8 +374,9 @@ export default {
     },
     //获取电子证照方法
     getimg(){
-      this.cardList.forEach(item=>{
-        this.$http
+      this.cardList.forEach((item,index)=>{
+        setTimeout(()=>{
+          this.$http
           .post("/adiAllPost/dsj-dzzz-zzxz", {
             CertificateHolderCode: this.grInfo.dwinfo.zjhm,
             CertificateNumber: '', //证照编号
@@ -392,6 +394,8 @@ export default {
                
             }
           })
+        },index*100)
+        
       })
       
     },
@@ -430,12 +434,15 @@ export default {
 				type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1 ? '' : 'company',
 				query: {...this.searchData}
 			}
+      console.log('aaa')
       await this.$api.getHandleBussDataList(getData).then(async res=>{
 				this.listData = res.rows;
         this.pageData.total = res.total
         this.pageData.pageTotal =res.pageTotal
         this.pageNo = this.pageData.currPageNo
+        
 				this.listLoad = false;
+        this.getimg()
         await this.$loading.hide();
 				
 			}).catch(async err=>{
