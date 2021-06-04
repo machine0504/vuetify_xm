@@ -6,7 +6,7 @@
                 <div class='logo-box'></div>
                 <div class='tab-button'>
                     <div class='right' @click='enterUser'>用户中心</div>
-                    <div class='right' @click='intext'>政策通告</div> 
+                    <!-- <div class='right' @click='intext'>政策通告</div>  -->
                     <div class='right highlight' >网站首页</div>
                      
                      
