@@ -14,12 +14,11 @@
         </div>
         <div class='infotable'>
           <div class='header'>
-            <div class='item'>政策法规</div>
-            
+            <div class='item'>{{textArr[1]}}</div>
           </div>
           <div class='item-two' v-for='(item,index) in infoarr' 
           :class="{'isactive':index==(infoarr.length-1)}" :key='index' @click='openInfo(item)'> 
-          {{item}}全国首批海域及海上建（构）筑物一体登记不动产权证颁发<span style='float:right;color: #999;'>2021-03-01</span></div>
+          {{item.title}}<span style='float:right;color: #999;'>{{item.date}}</span></div>
         </div>
         <div class='paper'>
             <div class='last'></div>
@@ -36,9 +35,37 @@ export default {
              textArr:['首页','政策法规']
         }
     },
+    mounted(){
+        if(this.$route.query.type==2){
+            this.textArr[1] = '通知公告'
+        }else{
+            this.textArr[1] = '政策法规'
+        }
+        
+    },
     methods:{
         openInfo(item){
-       this.$router.push('/govlogintext/textcontent')
+       this.$router.push({path:'/govlogintext/textcontent',
+       query:{
+          type: item.type,
+          title:item.title,
+          date:item.date
+       }
+       })
+    },
+    initinfo(){
+        let type =this.$route.query.type
+        this.$http.get(`/file/getAllPdf?type=${type}&pageSize=${10}&pageNumber=${1}`
+                ).then(res=>{
+                     res.forEach(item=>{
+                        let obj = {
+                            title : item.title,
+                            date:item.yybh.slice(0,4)+'-'+item.yybh.slice(4,6)+'-'+item.yybh.slice(6,8),
+                            type:2
+                        }
+                         this.infoarr.push(obj)
+                    })
+                })
     },
     }
 }

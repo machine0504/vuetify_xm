@@ -13,28 +13,60 @@
            
         </div>
         <div class='content'>
-            <div class='title'>测试字体</div>
-            <div class='title-info'><span style='margin-right:20px'>创建时间：2021-02-09 16:23:54</span><span>作者：徐州市国土自然资源和规划局</span></div>
-            <div id='pdf'></div>
+            <div class='title'>{{textArr[2]}}</div>
+            <div class='title-info'><span style='margin-right:20px'>创建时间：{{date}}</span>
+            <span>作者：盐城市国土自然资源和规划局</span>
+            </div>
+            <div id='pdf' class='pdf-box'>
+                
+            </div>
         </div>
     </div>
 </template>
 
 <script>
 import Pdfh5 from 'pdfh5';
+import axios from 'axios';
 export default {
     name:'textcontent',
     data(){
         return {
              infoarr:[1,2],
-             textArr:['首页','政策法规','测试文件']
+             textArr:['首页','政策法规','测试文件'],
+             date:'',
+             type:null,
+             baseurl:'',
+             pdfh5:null
         }
     },
     mounted(){
-        let pdfh5 = new Pdfh5('#pdf',{
-            pdfurl: "http://www.gov.cn/zhengce/pdfFile/2019_PDF.pdf"
-        })
+        this.textArr[2] = this.$route.query.title
+        this.date = this.$route.query.date
+        this.type = this.$route.query.type
+       if(this.$route.query.type==1){
+            this.textArr[1] = '通知公告'
+        }else{
+            this.textArr[1] = '政策法规'
+        }
+        this.infoInit(this.type)
+    },
+    methods:{
+        infoInit(type){
+            
+            this.$http.get(`/file/getAllPdf?type=${type}&pageSize=${10}&pageNumber=${1}`
+                ).then(res=>{
+                    res.forEach(item=>{
+                        if(item.title == this.textArr[2]){
+                            this.baseurl = item.pdfData
+                            this.pdfh5 = new Pdfh5(`#demo`, {
+			                 data: item.pdfData
+			             });
+                        }
+                    })
+                })
+        },
     }
+
 }
 </script>
 
@@ -110,5 +142,10 @@ export default {
              border-bottom: 1px solid #ccc ;
              
          }
+     }
+     .pdf-box{
+         width: 1200px;
+         height: 200px;
+         background: red;
      }
 </style>
