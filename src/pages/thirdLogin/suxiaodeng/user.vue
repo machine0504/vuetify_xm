@@ -250,7 +250,7 @@ export default {
   async mounted(){
     this.init()
 
-    this.getimg()
+    
   },
   methods:{
     inuser(){
@@ -430,12 +430,15 @@ export default {
 				type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1 ? '' : 'company',
 				query: {...this.searchData}
 			}
+      console.log('aaa')
       await this.$api.getHandleBussDataList(getData).then(async res=>{
 				this.listData = res.rows;
         this.pageData.total = res.total
         this.pageData.pageTotal =res.pageTotal
         this.pageNo = this.pageData.currPageNo
+        
 				this.listLoad = false;
+        this.getimg()
         await this.$loading.hide();
 				
 			}).catch(async err=>{
