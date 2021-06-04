@@ -178,7 +178,7 @@ export default {
     return {
       nameExit,
       isActive: "我的申请",
-      imgdata:[{img:img1,text:'住房信息查询'},
+      imgdata:[{img:img1,text:'不动产登记资料查询'},
                {img:img2,text:'不动产抵押登记'},
                {img:img5,text:'预购商品房抵押预告登记'},
                {img:img5,text:'预购商品房预告登记'},
@@ -373,8 +373,9 @@ export default {
     },
     //获取电子证照方法
     getimg(){
-      this.cardList.forEach(item=>{
-        this.$http
+      this.cardList.forEach((item,index)=>{
+        setTimeout(()=>{
+          this.$http
           .post("/adiAllPost/dsj-dzzz-zzxz", {
             CertificateHolderCode: this.grInfo.dwinfo.zjhm,
             CertificateNumber: '', //证照编号
@@ -392,6 +393,8 @@ export default {
                
             }
           })
+        },index*100)
+        
       })
       
     },
