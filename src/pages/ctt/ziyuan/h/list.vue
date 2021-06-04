@@ -26,7 +26,7 @@
 		<v-row class="mb-12">
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
-				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems" item-key="hxh"
+				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems" item-key="hxh" :mobile-breakpoint="959"
 				 no-data-text="未查询到任何数据" :show-select="activeBtn == -1 && ywxh==8053" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,100]}"
 				 @update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage"
 				 disable-sort>

@@ -64,7 +64,7 @@
 					item-key="hdjdydm"
 					:page="+currPageNo"
 					:items-per-page="+pageSize"
-					
+					:mobile-breakpoint="959"
 					hide-default-footer
 					fixed-header
 					:show-select="showSelect"
