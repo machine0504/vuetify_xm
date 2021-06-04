@@ -2373,12 +2373,7 @@ const revokeFn = async (ywbh,ywxh,hddy,isFQR,shareObj) =>{
 					});
 				}else{
 					Vue.prototype.$api.ywRevoke({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
-						Vue.prototype.$api.ywCancel({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
-							resolve(res);
-						}).catch(err=>{
-							Vue.prototype.$loading.hide();
-							reject(err)
-						});
+						resolve(res);
 					}).catch(err=>{
 						Vue.prototype.$loading.hide();
 						reject(err)
