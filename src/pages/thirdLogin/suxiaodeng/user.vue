@@ -237,7 +237,8 @@ export default {
       cardListt:['婚姻登记电子证照'],
 
       showImg:false,
-      shouwImgSrc:''
+      shouwImgSrc:'',
+      isshowDIANZI:true
     };
   },
   created(){
@@ -289,7 +290,12 @@ export default {
       if(index==1){
           this.isActive = '我的申请'
       }else if(index==2){
+        if(this.isshowDIANZI){
+           this.getimg()
+           this.isshowDIANZI =false
+        }
         this.isActive = '我的电子证照'
+       
       }else{
         this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
         // this.isActive = '我的预约'
@@ -322,7 +328,7 @@ export default {
     },
     //上方按钮事件
     entenin(item){
-      if(item.text=='住房信息查询'){
+      if(item.text=='不动产登记资料查询'){
         this.$router.push('/user/myhouses')
       }
       if(item.text=='不动产抵押登记'){
@@ -360,7 +366,7 @@ export default {
 
     moveLeft(){
         if(this.positionNumber<0){
-          this.$refs.listScrollRef.style.left = this.positionNumber + 180+"px";
+        this.$refs.listScrollRef.style.left = this.positionNumber + 180+"px";
         this.positionNumber = this.positionNumber +180
         }
         
@@ -375,6 +381,7 @@ export default {
     //获取电子证照方法
     getimg(){
       this.cardList.forEach((item,index)=>{
+         this.$loading.show();
         setTimeout(()=>{
           this.$http
           .post("/adiAllPost/dsj-dzzz-zzxz", {
@@ -391,7 +398,7 @@ export default {
                 certificateNumber:res.dataList[0].certificateNumber
                 }
                 this.cardImgArr.push(obj)
-               
+                this.$loading.hide();
             }
           })
         },index*100)
@@ -440,11 +447,8 @@ export default {
         this.pageData.total = res.total
         this.pageData.pageTotal =res.pageTotal
         this.pageNo = this.pageData.currPageNo
-        
 				this.listLoad = false;
-        this.getimg()
         await this.$loading.hide();
-				
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
