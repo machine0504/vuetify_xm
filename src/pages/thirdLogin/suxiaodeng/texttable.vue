@@ -14,12 +14,11 @@
         </div>
         <div class='infotable'>
           <div class='header'>
-            <div class='item'>政策法规</div>
-            
+            <div class='item'>{{textArr[1]}}</div>
           </div>
           <div class='item-two' v-for='(item,index) in infoarr' 
           :class="{'isactive':index==(infoarr.length-1)}" :key='index' @click='openInfo(item)'> 
-          {{item}}全国首批海域及海上建（构）筑物一体登记不动产权证颁发<span style='float:right;color: #999;'>2021-03-01</span></div>
+          {{item.title}}<span style='float:right;color: #999;'>{{item.date}}</span></div>
         </div>
         <div class='paper'>
             <div class='last'></div>
@@ -33,12 +32,53 @@ export default {
     data(){
         return {
              infoarr:[1,2],
-             textArr:['首页','政策法规']
+             textArr:['首页','政策法规'],
+              listInfoOne:[
+                
+                 {title:'江苏省自然资源厅关于贯彻落实“多审合一、多证合一”改革要求的通知',date:'2021-06-04',type:2,cc:'政策1'},
+                 {title:'江苏省自然资源厅关于推进矿产资源管理改革若干事项的通知',date:'2021-06-04',type:2,cc:'政策3'}
+                ],
+                 listInfotwo:[
+               {title:'盐城市应急电源（UPS）全套设备及5年质保项目采购代理服务招标公告',date:'2021-06-02',type:2,cc:'公告1'},
+                 {title:'盐城市国土空间规划“一张图”决策平台项目采购代理服务招标公告',date:'2021-05-31',type:2,cc:'公告2'},
+                 {title:'盐城市不动产登记交易综合服务大厅互联网项目竞争性磋商采购公告',date:'2021-05-24',type:2,cc:'公告3'},
+                ],
         }
+    },
+    mounted(){
+        if(this.$route.query.type==1){
+            this.textArr[1] = '通知公告'
+            this.infoarr = this.listInfotwo
+        }else{
+            this.textArr[1] = '政策法规'
+            this.infoarr = this.listInfoOne
+        }
+        
     },
     methods:{
         openInfo(item){
-       this.$router.push('/govlogintext/textcontent')
+       this.$router.push({path:'/govlogintext/textcontent',
+       query:{
+          type: item.type,
+          date:item.date,
+          title:item.title,
+          cc:item.cc
+       }
+       })
+    },
+    initinfo(){
+        let type =this.$route.query.type
+        this.$http.get(`/file/getAllPdf?type=${type}&pageSize=${10}&pageNumber=${1}`
+                ).then(res=>{
+                     res.forEach(item=>{
+                        let obj = {
+                            title : item.title,
+                            date:item.yybh.slice(0,4)+'-'+item.yybh.slice(4,6)+'-'+item.yybh.slice(6,8),
+                            type:2
+                        }
+                         this.infoarr.push(obj)
+                    })
+                })
     },
     }
 }

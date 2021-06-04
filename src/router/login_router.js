@@ -17,7 +17,7 @@ export default [
     {
 		path: '/govlogintext',
 		name: 'govlogintext',
-		component: () => import('@/pages/thirdLogin/third-login-text-pc'),
+		component: () => import('@/pages/thirdLogin/third-login-sxd'),
         children:[
              {
                 path: '/govlogintext/text',
@@ -28,6 +28,11 @@ export default [
                 path: '/govlogintext/textcontent',
                 name: 'textcontent',
                 component: () => import('@/pages/thirdLogin/suxiaodeng/textcontent.vue'),
+             },
+             {
+                path: '/govlogintext/pdfLoad',
+                name: 'pdfLoad',
+                component: () => import('@/pages/thirdLogin/suxiaodeng/pdfLoad.vue'),
              },
             
         ]

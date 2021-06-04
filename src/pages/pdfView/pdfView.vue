@@ -80,13 +80,16 @@ export default {
 			    responseType: 'arraybuffer'
 			  })
 			  .then(res => {
+         
 			    this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
 			      data: res.data
 			    });
-					console.log(this.pdfh5)
+					
 			  });
 		}else if(this.$route.query.pdfUrl){
+      console.log(this.$route.query.pdfUrl)
       this.allurl = decodeURIComponent(this.$route.query.pdfUrl);
+      console.log(this.allurl)
 			console.log('合同预览123',this.allurl)
       console.log(window.location.href)
       // this.allurl = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
@@ -94,6 +97,7 @@ export default {
           responseType: 'arraybuffer'
         })
         .then(res => {
+          console.log(res)
           this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
             data: res.data
           });

@@ -35,7 +35,7 @@
             item-key="xh"
             :page="pageData.currPageNo"
             :items-per-page="pageData.pageSize"
-            mobile-breakpoint="960"
+            
             hide-default-footer
             fixed-header
         >

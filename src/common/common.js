@@ -2346,7 +2346,7 @@ const objArrayUniqueFn = (objArr,keyArr) => {
 }
 
 //撤件
-const revokeFn = async (ywbh,ywxh,hddy) =>{
+const revokeFn = async (ywbh,ywxh,hddy,isFQR,shareObj) =>{
 	await document.activeElement.blur();
 	return new Promise((resolve,reject)=>{
 		Vue.prototype.$api.getRightHolderConfirmData({ ywbh:ywbh }).then(async res=>{
@@ -2373,11 +2373,29 @@ const revokeFn = async (ywbh,ywxh,hddy) =>{
 					});
 				}else{
 					Vue.prototype.$api.ywRevoke({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
-						resolve(res);
+						Vue.prototype.$api.ywCancel({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
+							resolve(res);
+						}).catch(err=>{
+							Vue.prototype.$loading.hide();
+							reject(err)
+						});
 					}).catch(err=>{
 						Vue.prototype.$loading.hide();
 						reject(err)
 					});
+				}
+			}else{
+				if(isFQR==='是'){
+					let shareUrl = '';
+					if(hddy.llywmc.indexOf('存量房')!=-1){
+						shareUrl = '/detatail_clf';
+					}else if(hddy.llywmc.indexOf('期房')!=-1){
+						shareUrl = '/detatail_qf';
+					}else if(hddy.llywmc.indexOf('现房')!=-1){
+						shareUrl = '/detatail_xf';
+					}
+					Vue.prototype.$loading.hide();
+					Vue.prototype.$bit.shareCodeFn(shareObj, shareUrl, `ywbh=${ywbh}&ywxh=${ywxh}&type=revoke`,false);
 				}
 			}
 		})
