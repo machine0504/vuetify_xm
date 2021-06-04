@@ -85,6 +85,7 @@
               :items="listData"
               :page="pageData.currPageNo"
               :items-per-page="this.listData.length"
+							:mobile-breakpoint="959"
               class="elevation-1"
               hide-default-footer
             >
@@ -124,6 +125,7 @@
            <v-data-table
               :headers="imgHeaders"
               :items="cardImgArr"
+							:mobile-breakpoint="959"
               class="elevation-1"
               hide-default-footer
             >
