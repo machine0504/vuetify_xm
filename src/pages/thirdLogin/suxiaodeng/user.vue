@@ -15,7 +15,7 @@
                     <span></span></div>
                 </div>
                 <div class='back-button' @click='exit'><div class='img'></div>返回网站首页</div>
-                <div class='right' @click='intext'>操作指南</div>
+                <!-- <div class='right' @click='intext'>操作指南</div> -->
                 <div class='right' @click='inuser'>用户中心</div>
                 <div class='right' @click='exitLogin'>退出登录</div>
             </div>
@@ -26,14 +26,29 @@
       <span>联系电话：{{grInfo.lxdh}}</span>
       <span>证件号码：{{grInfo.zjhm}}</span>
     </div>
-    <div class="carouselView">
-      <div class="item" v-for='item in imgdata' :key='item.text' @click='entenin(item)'>
-        <div class="img">
-          <img :src="item.img" />
+    <div class='carouselView-box'>
+       <div class='carouselView-left'>
+         <v-btn fab @click="moveLeft" small color="#1d87d1">
+                    <v-icon color="#fff">mdi-chevron-left</v-icon>
+                  </v-btn>
+       </div>
+       <div class="carouselView">
+         <div class='carouselView-content' ref="listScrollRef">
+           <div class="item" v-for='item in imgdata' :key='item.text' @click='entenin(item)'>
+             <div class="img">
+               <img :src="item.img" />
+             </div>
+             <div class="text">{{item.text}}</div>
+           </div>
+         </div>
+       </div>
+        <div class='carouselView-left'>
+          <v-btn fab @click="moveRight" small color="#1d87d1">
+                    <v-icon color="#fff">mdi-chevron-right</v-icon>
+                  </v-btn>
         </div>
-        <div class="text">{{item.text}}</div>
-      </div>
     </div>
+   
     <div class="table-content">
       <div class="left">
         <div @click='checkTab(1)' class="item" :class="{ isInfoActive: isActive == '我的申请' }">
@@ -53,7 +68,7 @@
           <span>我的电子证照</span>
         </div>
 
-        <div class="item" @click='checkTab(3)' :class="{ isInfoActive: isActive == '我的预约' }">
+        <div class="item"  :class="{ isInfoActive: isActive == '我的预约' }">
           <img
             v-if="isActive != '我的预约'"
             src="../../../assets/sxddate1.png"
@@ -105,6 +120,18 @@
             </div>
           </div>
         </div>
+        <div class='right-second' v-if="isActive=='我的电子证照'">
+           <v-data-table
+              :headers="imgHeaders"
+              :items="cardImgArr"
+              class="elevation-1"
+              hide-default-footer
+            >
+            <template v-slot:item.btns="{ item }">
+              <button class='button-s'  style="margin-left: 5px;" @click="showCardImg(item)">确定</button>
+            </template>
+           </v-data-table>
+        </div>
 
         <div class='right-third' v-if="isActive=='我的预约'">
           
@@ -112,8 +139,22 @@
       </div>
     </div>
     </div>
-   
+    <!-- 复制首页代码用来点击跳转业务组件 -->
     <role :watchText='watchTextClick'></role>
+
+    <!-- 展示证件照 -->
+    <v-dialog v-model="showImg"  max-width="1000px">
+      <div style='height:800px;background:#fff'>
+        <div class='dialog-title'>电子证照</div>
+        <div class='dialog-img'>
+          <img :src="'data:image/png;base64,'+shouwImgSrc"   />
+        </div>
+        <div class='dialog-button'>
+          <button @click='showImg=false'>确定</button>
+        </div>
+         
+      </div>
+    </v-dialog>
   </div>
 </template>
 
@@ -123,6 +164,7 @@ import img2 from '../../../assets/bdcdj.png'
 import img3 from '../../../assets/yuyue02.png'
 import img4 from '../../../assets/yitihua.png'
 import img5 from '../../../assets/fuwu-3.png'
+import img6 from '../../../assets/xianfang.png'
 import { nameExit } from '@/pages/apply/name';
 
 import role from './role.vue'
@@ -140,8 +182,13 @@ export default {
                {img:img2,text:'不动产抵押登记'},
                {img:img5,text:'预购商品房抵押预告登记'},
                {img:img5,text:'预购商品房预告登记'},
-               {img:img4,text:'一体化现有业务'},
-               {img:img3,text:'预约'},],
+               {img:img3,text:'预约'},
+               {img:img4,text:'存量房买卖抵(买卖)'},
+               {img:img4,text:'存量房转移(买卖)'},
+                {img:img6,text:'现房买卖'},
+                {img:img6,text:'现房买卖抵(买卖)'},
+                {img:img2,text:'交房即发证(贷款)'},
+                {img:img2,text:'交房即发证(全款)'}],
       headers: [
 					{ text: '创建时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'cjsj' },
 					{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
@@ -150,6 +197,11 @@ export default {
 					{ text: '当前步骤', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'hdmc' },
 					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '200px', value: 'btns' }
 				],
+      imgHeaders:[
+          { text: '证件号码', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'certificateNumber' },
+					{ text: '证件类型', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'certificateType' },
+					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '100px', value: 'btns' }
+      ],
       listData:[],
       
       searchData:{
@@ -173,9 +225,19 @@ export default {
 
       titelObj:{
                 titelTextOneitem:'线上苏小登',
-               titelTextOneitemtwo:'盐城诚E登',
+                titelTextOneitemtwo:'盐城诚E登',
                 titelTextTwo:'盐城市不动产登记、交易、纳税一体化平台',
             },
+
+      positionNumber:0,
+      cardImgArr:[],
+      cardList:['婚姻登记电子证照','营业执照',
+      '建设工程规划许可证','中华人民共和国房地产开发企业资质证书','中华人民共和国建筑工程施工许可证',
+      '不动产权证书','中华人民共和国居民身份证'],
+      cardListt:['婚姻登记电子证照'],
+
+      showImg:false,
+      shouwImgSrc:''
     };
   },
   created(){
@@ -187,6 +249,8 @@ export default {
   },
   async mounted(){
     this.init()
+
+    this.getimg()
   },
   methods:{
     inuser(){
@@ -269,15 +333,83 @@ export default {
        if(item.text=='预购商品房预告登记'){
         this.watchTextClick = '期房买卖(买卖)'
       }
-      if(item.text=='一体化现有业务'){
-        this.$router.push('/index')
+      if(item.text=='存量房买卖抵(买卖)'){
+        this.watchTextClick = "存量房买卖抵(买卖)"
+      }
+      if(item.text=='存量房转移(买卖)'){
+        this.watchTextClick = "存量房转移（买卖）"
+      }
+       if(item.text=='现房买卖'){
+        this.watchTextClick = "现房买卖"
+      }
+       if(item.text=='现房买卖抵(买卖)'){
+        this.watchTextClick = "现房买卖抵(买卖)"
       }
       if(item.text=='预约'){
         this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
       }
+      if(item.text=='交房即发证(全款)'){
+        this.jfjbzFn('15951')
+      }
+      if(item.text=='交房即发证(贷款)'){
+        this.jfjbzFn('17709')
+      }
     
     },
 
+    moveLeft(){
+        if(this.positionNumber<0){
+          this.$refs.listScrollRef.style.left = this.positionNumber + 180+"px";
+        this.positionNumber = this.positionNumber +180
+        }
+        
+    },
+    moveRight(){
+      if(this.positionNumber>-1080){
+         this.$refs.listScrollRef.style.left = this.positionNumber - 180+"px";
+        this.positionNumber = this.positionNumber -180
+      }
+       
+    },
+    //获取电子证照方法
+    getimg(){
+      this.cardList.forEach(item=>{
+        this.$http
+          .post("/adiAllPost/dsj-dzzz-zzxz", {
+            CertificateHolderCode: this.grInfo.dwinfo.zjhm,
+            CertificateNumber: '', //证照编号
+            CertificateType: item,
+          }).then(res=>{
+            
+            if(res.dataList){
+                let obj = {
+                imgSrc:res.dataList[0].imgBase64,
+                name:res.dataList[0].certificateType,
+                certificateType:res.dataList[0].certificateType,
+                certificateNumber:res.dataList[0].certificateNumber
+                }
+                this.cardImgArr.push(obj)
+               
+            }
+          })
+      })
+      
+    },
+    
+    //查看电子证照方法
+    showCardImg(item){
+      this.showImg =true
+      this.shouwImgSrc = item.imgSrc
+    },
+
+    //交款即发证方法
+    jfjbzFn(ywxh){
+			if(this.$bit.isStaffFn()==='是'){
+				this.$bit.router.push(`/list_staff?ywxh=${ywxh}&jfjfz=1`);
+			}else{
+				this.$bit.router.push(`/list_xf?ywxh=${ywxh}&jfjfz=1&type=agent`);
+			}
+		},
     async init(){
       if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 				this.searchData.grqch = this.grInfo.grqch;
@@ -458,12 +590,37 @@ export default {
       margin-right: 20px;
     }
   }
+  .carouselView-box{
+    width: 100%;
+    height: 140px;
+  }
+  .carouselView-left{
+    width: 70px;
+    float: left;
+    height: 140px;
+    background: #fff;
+    display: flex;
+    padding-top: 30px;
+    box-sizing: border-box;
+    padding-left: 20px;
+  }
   .carouselView {
     background: #fff;
-    padding: 0 60px;
+     float: left;
     box-sizing: border-box;
     height: 140px;
-    width: 100%;
+    width: 1060px;
+    overflow: hidden;
+    position: relative;
+    
+    box-sizing: border-box;
+    .carouselView-content{
+       height: 140px;
+       width:1980px;
+       position: absolute;
+       top: 0px;
+       left: 0px;
+    }
     .item {
       float: left;
       height: 140px;
@@ -473,6 +630,7 @@ export default {
       padding-top: 10px;
       box-sizing: border-box;
       flex-direction: column;
+      cursor: pointer;
       .img {
         width: 60px;
         height: 60px;
@@ -530,11 +688,42 @@ export default {
         height: 100%;
        
       }
+      .right-second{
+        width: 100%;
+        height: 100%;
+        .noImgArr{
+          width: 100%;
+          height: 100%;
+          text-align: center;
+          font-size: 20px;
+          line-height: 60px;
+        }
+        .img-box{
+          height: 200px;
+           width: 300px;
+          margin-right: 10px;
+          float: left;
+          margin-bottom: 10px;
+          box-shadow:0 3px 1px -2px rgb(0 0 0 / 20%), 0 2px 2px 0 rgb(0 0 0 / 14%), 0 1px 5px 0 rgb(0 0 0 / 12%);
+          img{
+            width: 300px;
+            height: 150px;
+          }
+          div{
+            height: 40px;
+            width: 100%;
+            line-height: 40px;
+            text-align: center;
+            font-size: 14px;
+          }
+        }
+      }
       .right-third {
         width: 100%;
         height: 100%;
        
       }
+     
     }
   }
 }
@@ -761,6 +950,45 @@ export default {
 ::v-deep .text-start{
   text-align: center !important;
 }
+.dialog-title{
+  height: 50px;
+  font-size: 20px;
+  line-height: 50px;
+  text-align: center;
+}
+.dialog-img{
+  width: 800px;
+  height: 650px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  border: 2px solid #e2e2e2;
+  margin-left:auto;
+  margin-right: auto;
+
+img{
+    width: 800px;
+  }
+}
+.dialog-button{
+  height: 70px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  button{
+    padding: 0 20px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  background: #1d87d1;
+  border-radius: 2px;
+  color: #fff;
+  font-size: 14px;
+  }
+}
+::v-deep .v-dialog{
+  overflow: hidden !important;
+}
 .button-s{
   padding: 0 10px;
   height: 30px;
@@ -773,5 +1001,8 @@ export default {
 }
 .button-cancel{
   background: #f54743;
+}
+::v-deep .v-btn--fab.v-btn--contained{
+  box-shadow: none;
 }
 </style>
