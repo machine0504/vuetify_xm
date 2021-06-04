@@ -26,7 +26,7 @@
 						:page="+currPageNo"
 						:search="keyword"
 						:items-per-page="+pageSize"
-						mobile-breakpoint="960"
+						
 						hide-default-footer
 						fixed-header
 					>

@@ -2,7 +2,7 @@
 	<div class="page-list pa-4" v-if="!isLoad">
 		<template>
 			<div class="result-div mt-4 mt-md-8 mt-lg-10">
-				<v-data-table class="bit-table" :headers="headers" :items="listData" item-key="listitem" mobile-breakpoint="960"
+				<v-data-table class="bit-table" :headers="headers" :items="listData" item-key="listitem" 
 				 hide-default-footer fixed-header>
 					<template v-slot:item.btns="{ item }">
 

@@ -111,7 +111,7 @@ router.beforeEach(async (to, from, next)=>{
 		next();
 	}else if(to.path == '/govlogin'){
         next();
-	}else if(to.path.indexOf('/govlogintext')!=-1){
+	}else if(to.path.indexOf('/govlogintext')!=-1||to.path.indexOf('/govlogintuser')!=-1){
         next();
 	}
 	else if(storage.getItem('isToken')&&storage.getItem('isLogin')){

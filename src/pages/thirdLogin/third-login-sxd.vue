@@ -15,7 +15,7 @@
                     <span></span></div>
                 </div>
                 <div class='back-button' @click='exit'><div class='img'></div>返回网站首页</div>
-                <div class='right' @click='intext'>操作指南</div>
+                <!-- <div class='right' @click='intext'>操作指南</div> -->
                 <div class='right' @click='inuser'>用户中心</div>
                 <div class='right' @click='exitLogin'>退出登录</div>
             </div>
@@ -51,7 +51,11 @@ export default {
             this.$router.push('/govlogintuser')
         },
         exitLogin(){
-        this.$confirm("确定要退出登录", [
+        if(!localStorage.getItem('isLogin')){
+          this.$confirm('请先填写登录信息', [{ text: '确定' }]);
+          this.$router.push('/govlogin')
+        }else{
+            this.$confirm("确定要退出登录", [
         {
           text: "取消",
           onPress: () => {},
@@ -71,6 +75,8 @@ export default {
           },
         },
       ]);
+        }
+        
       },
     }
 }

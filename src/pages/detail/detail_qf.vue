@@ -266,7 +266,8 @@ export default {
 			//新增
 			qianZiScan:false,
 			grType:null,
-			signType:null
+			signType:null,
+			confirmDataResItems:[]
 		};
 	},
 	async activated() {
@@ -377,6 +378,7 @@ export default {
 		async getRightHolderConfirmData(callback) {
 			if (this.ywbh) {
 				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
+						this.confirmDataResItems = res.items;
 						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
 						if(callback){
 							callback();
@@ -1186,6 +1188,127 @@ export default {
 					this.btnType = {
 						tip:'请继续完成抵押业务!',
 						btns:[]
+					}
+				}
+				
+				//撤件
+				let isRevoke = false;
+				for(let i =0;i<this.confirmDataResItems.length;i++){
+					let _item = this.confirmDataResItems[i];
+					if(_item.qllb===this.ywdy.hddy.hdczqllb){
+						if(_item.qlrsfty==='撤件同意'){
+							isRevoke = true;
+							break;
+						}
+					}
+				}
+				let sfyd = '',qllb = '',grlb = '';
+				if (this.ywdy.hddy.hdczqllb == '所有权') {
+					qllb = '所有权';
+					if(this.confirmData.isYD=='是'){
+						sfyd += '已登';
+						grlb += '转出方';
+					}
+					if(this.confirmData.isJD=='是'){
+						sfyd += '将登';
+						grlb += '转入方';
+					}
+				} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
+					qllb = '抵押权';
+					if(this.confirmData.isYD=='是'){
+						sfyd += '已登';
+						grlb += '抵押人';
+					}
+					if(this.confirmData.isJD=='是'){
+						sfyd += '将登';
+						grlb += '抵押权人';
+					}
+				} else if (this.ywdy.hddy.hdczqllb == '用益权') {
+					qllb = '用益权';
+					if(this.confirmData.isYD=='是'){
+						sfyd += '已登';
+						grlb += '出租方';
+					}
+					if(this.confirmData.isJD=='是'){
+						sfyd += '将登';
+						grlb += '承租方';
+					}
+				} else if (this.ywdy.hddy.hdczqllb == '限制权') {
+					qllb = '限制权';
+					if(this.confirmData.isYD=='是'){
+						sfyd += '已登';
+						grlb += '被限制方';
+					}
+					if(this.confirmData.isJD=='是'){
+						sfyd += '将登';
+						grlb += '限制方';
+					}
+				}
+				let  revokeShareObj= {
+					config1: '坐落:',
+					config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+					config11: '业务编号:',
+					config22: this.ywbh,
+					config3: `请${this.configName.ydStr}/${this.configName.jdStr}使用APP应用扫描此二维码`
+				}
+				if(isRevoke||(this.$route.query.type&&this.$route.query.type==='revoke')){
+					this.modulesData.hd.type = 'revoke';
+					let lcArr = ['申请','受理','交款','审批'];
+					if(lcArr.indexOf(this.ywdy.hddy.hdmc)!=-1&&lcArr.indexOf(this.modulesData.hd.hdmc)!=-1){
+						if(this.confirmData.isFQR=='是'){
+							this.btnType = {
+								tip:'申请撤件将重置申请人确认状态!',
+								btns:[
+									{
+										str: `申请撤件`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.$loading.show();
+											await this.$bit.ywConfirm(this.ywbh,{sfty:'撤件同意',sfyd,qllb,grlb}).then(async res1=>{
+												await this.$bit.revokeFn(this.ywbh,this.ywxh,this.ywdy.hddy,this.confirmData.isFQR,revokeShareObj).then(async res=>{
+													await this.$loading.hide();
+													console.log('撤件结果:',res);
+													await this.$bit.router.back();
+												});
+											})
+										}
+									},
+								]
+							}
+						}else if(this.confirmData.isFQR!='是'){
+							this.btnType = {
+								tip:'申请人已发起申请撤件!',
+								btns:[
+									{
+										str: `不同意`,
+										color: 'error',
+										fn: async () => {
+											await this.$loading.show();
+											await this.$bit.ywConfirm(this.ywbh,{sfty:'撤件不同意',sfyd,qllb,grlb}).then(async res1=>{
+												await this.$loading.hide();
+												await this.$confirm('意见提交成功!',[{text:'知道了',onPress:async ()=>{
+													await this.$bit.router.back();
+												}}])
+											})
+										}
+									},
+									{
+										str: `同意`,
+										color: 'primary',
+										fn: async () => {
+											await this.$loading.show();
+											await this.$bit.ywConfirm(this.ywbh,{sfty:'撤件同意',sfyd,qllb,grlb}).then(async res1=>{
+												await this.$bit.revokeFn(this.ywbh,this.ywxh,this.ywdy.hddy,this.confirmData.isFQR,revokeShareObj).then(async res=>{
+													await this.$loading.hide();
+													console.log('撤件结果:',res);
+													await this.$bit.router.back();
+												})
+											})
+										}
+									}
+								]
+							}
+						}
 					}
 				}
 				
