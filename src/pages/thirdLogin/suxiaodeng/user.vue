@@ -68,7 +68,7 @@
           <span>我的电子证照</span>
         </div>
 
-        <div class="item"  :class="{ isInfoActive: isActive == '我的预约' }">
+        <div class="item"  :class="{ isInfoActive: isActive == '我的预约' }"  @click='checkTab(3)' >
           <img
             v-if="isActive != '我的预约'"
             src="../../../assets/sxddate1.png"
@@ -130,7 +130,7 @@
               hide-default-footer
             >
             <template v-slot:item.btns="{ item }">
-              <button class='button-s'  style="margin-left: 5px;" @click="showCardImg(item)">确定</button>
+              <button class='button-s'  style="margin-left: 5px;" @click="showCardImg(item)">查看</button>
             </template>
            </v-data-table>
         </div>
@@ -180,7 +180,7 @@ export default {
     return {
       nameExit,
       isActive: "我的申请",
-      imgdata:[{img:img1,text:'住房信息查询'},
+      imgdata:[{img:img1,text:'不动产登记资料查询'},
                {img:img2,text:'不动产抵押登记'},
                {img:img5,text:'预购商品房抵押预告登记'},
                {img:img5,text:'预购商品房预告登记'},
@@ -239,7 +239,8 @@ export default {
       cardListt:['婚姻登记电子证照'],
 
       showImg:false,
-      shouwImgSrc:''
+      shouwImgSrc:'',
+      isshowDIANZI:true
     };
   },
   created(){
@@ -252,7 +253,7 @@ export default {
   async mounted(){
     this.init()
 
-    this.getimg()
+    
   },
   methods:{
     inuser(){
@@ -291,9 +292,15 @@ export default {
       if(index==1){
           this.isActive = '我的申请'
       }else if(index==2){
+        if(this.isshowDIANZI){
+           this.getimg()
+           this.isshowDIANZI =false
+        }
         this.isActive = '我的电子证照'
+       
       }else{
-        this.isActive = '我的预约'
+        this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
+        // this.isActive = '我的预约'
       }
        
     },
@@ -323,7 +330,7 @@ export default {
     },
     //上方按钮事件
     entenin(item){
-      if(item.text=='住房信息查询'){
+      if(item.text=='不动产登记资料查询'){
         this.$router.push('/user/myhouses')
       }
       if(item.text=='不动产抵押登记'){
@@ -361,7 +368,7 @@ export default {
 
     moveLeft(){
         if(this.positionNumber<0){
-          this.$refs.listScrollRef.style.left = this.positionNumber + 180+"px";
+        this.$refs.listScrollRef.style.left = this.positionNumber + 180+"px";
         this.positionNumber = this.positionNumber +180
         }
         
@@ -375,8 +382,10 @@ export default {
     },
     //获取电子证照方法
     getimg(){
-      this.cardList.forEach(item=>{
-        this.$http
+      this.cardList.forEach((item,index)=>{
+         this.$loading.show();
+        setTimeout(()=>{
+          this.$http
           .post("/adiAllPost/dsj-dzzz-zzxz", {
             CertificateHolderCode: this.grInfo.dwinfo.zjhm,
             CertificateNumber: '', //证照编号
@@ -391,9 +400,11 @@ export default {
                 certificateNumber:res.dataList[0].certificateNumber
                 }
                 this.cardImgArr.push(obj)
-               
+                this.$loading.hide();
             }
           })
+        },index*100)
+        
       })
       
     },
@@ -432,6 +443,7 @@ export default {
 				type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1 ? '' : 'company',
 				query: {...this.searchData}
 			}
+      console.log('aaa')
       await this.$api.getHandleBussDataList(getData).then(async res=>{
 				this.listData = res.rows;
         this.pageData.total = res.total
@@ -439,7 +451,6 @@ export default {
         this.pageNo = this.pageData.currPageNo
 				this.listLoad = false;
         await this.$loading.hide();
-				
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})

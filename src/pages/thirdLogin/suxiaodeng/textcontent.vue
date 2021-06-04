@@ -17,15 +17,23 @@
             <div class='title-info'><span style='margin-right:20px'>创建时间：{{date}}</span>
             <span>作者：盐城市国土自然资源和规划局</span>
             </div>
-            <div id='pdf' class='pdf-box'>
-                
-            </div>
+            
+             <img :src='src' class='img' >
+            
         </div>
+       
     </div>
 </template>
 
 <script>
 import Pdfh5 from 'pdfh5';
+import img1 from '../../../assets/政策1.jpg'
+import img2 from '../../../assets/政策2.jpg'
+import img3 from '../../../assets/政策3.jpg'
+
+import img4 from '../../../assets/公告1.jpg'
+import img5 from '../../../assets/公告2.jpg'
+import img6 from '../../../assets/公告3.jpg'
 import axios from 'axios';
 export default {
     name:'textcontent',
@@ -36,19 +44,49 @@ export default {
              date:'',
              type:null,
              baseurl:'',
-             pdfh5:null
+             pdfh5:null,
+             imgarr:[{
+                 img:img1,
+                 cc:'政策1',
+             },
+             {
+                 img:img1,
+                 cc:'政策2',
+             },
+             {
+                 img:img3,
+                 cc:'政策3',
+             },
+             {
+                 img:img4,
+                 cc:'公告1',
+             },
+             {
+                 img:img5,
+                 cc:'公告2',
+             },
+              {
+                 img:img6,
+                 cc:'公告3',
+             },],
+             ceshicc:'',
+             src:""
         }
     },
     mounted(){
         this.textArr[2] = this.$route.query.title
         this.date = this.$route.query.date
-        this.type = this.$route.query.type
+        this.imgarr.forEach(item=>{
+            if(item.cc==this.$route.query.cc){
+                this.src=item.img
+            }
+        })
        if(this.$route.query.type==1){
             this.textArr[1] = '通知公告'
         }else{
             this.textArr[1] = '政策法规'
         }
-        this.infoInit(this.type)
+       // this.infoInit(this.type)
     },
     methods:{
         infoInit(type){
@@ -120,9 +158,11 @@ export default {
      .content{
          padding: 20px;
          width: 1200px;
+         
          margin-left: auto;
          margin-right: auto;
          box-sizing: border-box;
+        
          .title{
              height: 46px;
              width: 100%;
@@ -145,7 +185,12 @@ export default {
      }
      .pdf-box{
          width: 1200px;
-         height: 200px;
+          overflow-y:auto ;
          background: red;
+         
      }
+     .img{
+             width: 1200px;
+         }
+         
 </style>
