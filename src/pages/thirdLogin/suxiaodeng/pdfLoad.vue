@@ -176,6 +176,8 @@ export default {
 ::v-deep .v-input{
     height: 34px;
      width: 240px !important;
+     padding: 0px;
+     margin: 0px;
   
 }
 ::v-deep .v-text-field.v-text-field--solo:not(.v-text-field--solo-flat) > .v-input__control > .v-input__slot{
