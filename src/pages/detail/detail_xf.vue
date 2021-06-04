@@ -266,7 +266,8 @@ export default {
 			//新增
 			qianZiScan:false,
 			grType:null,
-			signType:null
+			signType:null,
+			confirmDataResItems:[]
 		};
 	},
 	async activated() {
@@ -383,6 +384,7 @@ export default {
 		async getRightHolderConfirmData(callback) {
 			if (this.ywbh) {
 				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
+						this.confirmDataResItems = res.items;
 						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
 						if(callback){
 							callback();
