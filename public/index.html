@@ -40,7 +40,14 @@
 		<script type="text/javascript" src="./jsSDK/dsbridge.js"></script>
 		<!-- 我的盐城 -->
 		<script src="./jsSDK/jpasc-0.4.0.js"></script>
-		
+		<script type="text/javascript">
+   function set(){
+       cordova.plugins.InvsBle.InvsBle("set");
+    }
+	function duka(){
+       cordova.plugins.InvsBle.InvsBle("duka",function(res){alert(res)},function(error){alert(error)});
+    }
+</script>
 		<style>
 			#loader-wrapper {
 				position: fixed;
@@ -157,5 +164,7 @@
 			</div>
 		</div>
 		<!-- built files will be auto injected -->
+		<button onclick="set()">设置</button>  
+			<button onclick="duka()">读卡</button>  
 	</body>
 </html>
