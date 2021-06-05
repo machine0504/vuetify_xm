@@ -1156,54 +1156,36 @@ export default {
 						grlb += '限制方';
 					}
 				}
+				let  revokeShareObj= {
+					config1: '坐落:',
+					config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+					config11: '业务编号:',
+					config22: this.ywbh,
+					config3: `请${this.configName.ydStr}/${this.configName.jdStr}使用APP应用扫描此二维码`
+				}
 				if(isRevoke||(this.$route.query.type&&this.$route.query.type==='revoke')){
 					this.modulesData.hd.type = 'revoke';
 					let lcArr = ['申请','受理','交款','审批'];
 					if(lcArr.indexOf(this.ywdy.hddy.hdmc)!=-1&&lcArr.indexOf(this.modulesData.hd.hdmc)!=-1){
 						if(this.confirmData.isFQR=='是'){
-							if(this.confirmData.jdQlrLen+this.confirmData.ydQlrLen===1){
-								this.btnType = {
-									tip:'申请撤件将重置申请人确认状态!',
-									btns:[
-										{
-											str: `申请撤件`,
-											color: '#FF9652',
-											fn: async () => {
-												await this.$loading.show();
-												await this.$bit.ywConfirm(this.ywbh,{sfty:'撤件同意',sfyd,qllb,grlb}).then(async res1=>{
-													await this.$bit.revokeFn(this.ywbh,this.ywxh,this.ywdy.hddy).then(async res=>{
-														await this.$loading.hide();
-														console.log('撤件结果:',res);
-														await this.$bit.router.back();
-													});
-												})
-											}
-										},
-									]
-								}
-							}else{
-								let  shareObj= {
-									config1: '坐落:',
-									config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-									config11: '业务编号:',
-									config22: this.ywbh,
-									config3: `请${this.configName.ydStr}/${this.configName.jdStr}使用APP应用扫描此二维码`
-								}
-								this.btnType = {
-									tip:'申请撤件将重置申请人确认状态!',
-									btns:[
-										{
-											str: `发起撤件`,
-											color: '#FF9652',
-											fn: async () => {
-												await this.$loading.show();
-												await this.$bit.ywConfirm(this.ywbh,{sfty:'撤件同意',sfyd,qllb,grlb}).then(async res1=>{
-													this.$bit.shareCodeFn(shareObj, '/detatail_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&type=revoke`,false);
-												})
-											}
-										},
-									]
-								}
+							this.btnType = {
+								tip:'申请撤件将重置申请人确认状态!',
+								btns:[
+									{
+										str: `申请撤件`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.$loading.show();
+											await this.$bit.ywConfirm(this.ywbh,{sfty:'撤件同意',sfyd,qllb,grlb}).then(async res1=>{
+												await this.$bit.revokeFn(this.ywbh,this.ywxh,this.ywdy.hddy,this.confirmData.isFQR,revokeShareObj).then(async res=>{
+													await this.$loading.hide();
+													console.log('撤件结果:',res);
+													await this.$bit.router.back();
+												});
+											})
+										}
+									},
+								]
 							}
 						}else if(this.confirmData.isFQR!='是'){
 							this.btnType = {
@@ -1228,7 +1210,7 @@ export default {
 										fn: async () => {
 											await this.$loading.show();
 											await this.$bit.ywConfirm(this.ywbh,{sfty:'撤件同意',sfyd,qllb,grlb}).then(async res1=>{
-												await this.$bit.revokeFn(this.ywbh,this.ywxh,this.ywdy.hddy).then(async res=>{
+												await this.$bit.revokeFn(this.ywbh,this.ywxh,this.ywdy.hddy,this.confirmData.isFQR,revokeShareObj).then(async res=>{
 													await this.$loading.hide();
 													console.log('撤件结果:',res);
 													await this.$bit.router.back();

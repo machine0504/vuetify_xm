@@ -31,7 +31,7 @@
 						item-key="uuid"
 						:page="pageData.currPageNo"
 						:items-per-page="pageData.pageSize"
-						mobile-breakpoint="960"
+						:mobile-breakpoint="959"
 						hide-default-footer
 						fixed-header
 						:show-select="true"
@@ -68,10 +68,11 @@
 							<template v-if="ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
 								<span style="display: flex;justify-content: center;align-items: center;" v-if="(item.ghyt+'').indexOf('住宅') != -1">{{ sfcjdyywFn('是', item) }}</span>
 								<span style="display: flex;justify-content: center;align-items: center;" v-else>
-									<v-radio-group class="bit-radio nowrap" v-model="item.sfcjdyyw" row>
+									<!-- <v-radio-group class="bit-radio nowrap" v-model="item.sfcjdyyw" row>
 										<v-radio label="是" value="是"></v-radio>
 										<v-radio color="#ff5252" label="否" value="否" selected></v-radio>
-									</v-radio-group>
+									</v-radio-group> -->
+									<bit-checkbox radio v-model="item.sfcjdyyw" :items="[{text:'是',value:'是'},{text:'否',value:'否',color:'#ff5252'}]"></bit-checkbox>
 								</span>
 							</template>
 						</template>

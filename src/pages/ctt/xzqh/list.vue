@@ -10,7 +10,7 @@
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
-				<v-data-table class="ctt" show-select v-model="selected" :headers="headers"
+				<v-data-table class="ctt" show-select v-model="selected" :headers="headers" :mobile-breakpoint="959"
 				    :items="items" item-key="xzqhxh" no-data-text="未查询到任何数据" :server-items-length="itemsTotal"
 				    :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}" :page.sync="pageNo"
 				    :items-per-page.sync="itemsPerPage" @update:items-per-page="changeItemPerPage" @update:page="changePageNum"

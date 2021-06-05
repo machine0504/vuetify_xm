@@ -2,8 +2,8 @@
     <div class='flex'>
         <div class='header'>
             <div class='box'>
-                <div class='icon'></div>
-                <div class='title'>
+                <div class='icon' @click='exit'></div>
+                <div class='title' @click='exit'>
                     <div class='one'>
                         <div class='text1'>{{titelObj.titelTextOneitem}}</div>
                         <div class='circle'>
@@ -14,28 +14,14 @@
                     <div class='two'>盐城市不动产一体化交易中心
                     <span></span></div>
                 </div>
-                <div class='back-button'><div class='img'></div>返回网站首页</div>
-                <div class='right'>操作指南</div>
-                <div class='right'>用户中心</div>
+                <div class='back-button' @click='exit'><div class='img'></div>返回网站首页</div>
+                <!-- <div class='right' @click='intext'>操作指南</div> -->
+                <div class='right' @click='inuser'>用户中心</div>
+                <div class='right' @click='exitLogin'>退出登录</div>
             </div>
         </div>
-        <div class='biaoji'>
-            <div class='house'></div>
-            <div class='biaoji-two'>当前位子:</div>
-            <div class='biaoji-three'>首页</div>
-            <div class='icon'>
-                <v-icon >mdi-greater-than</v-icon>
-            </div>
-            <div class='biaoji-three'>政策法规</div>
-        </div>
-        <div class='infotable'>
-          <div class='header'>
-            <div class='item'>政策法规</div>
-            
-          </div>
-          <div class='item-two' v-for='(item,index) in infoarr' 
-          :class="{'isactive':index==(infoarr.length-1)}" :key='index'> 
-          {{item}}全国首批海域及海上建（构）筑物一体登记不动产权证颁发<span style='float:right;color: #999;'>2021-03-01</span></div>
+        <div>
+            <router-view></router-view>
         </div>
     </div>
 </template>
@@ -50,8 +36,48 @@ export default {
                titelTextOneitemtwo:'盐城诚E登',
                 titelTextTwo:'盐城市不动产登记、交易、纳税一体化平台',
             },
-            infoarr:[1,2]
+           
         }
+    },
+   
+    methods:{
+        exit(){
+            this.$router.push('/govlogin')
+        },
+        intext(){
+            this.$router.push('/govlogintext/text')
+        },
+        inuser(){
+            this.$router.push('/govlogintuser')
+        },
+        exitLogin(){
+        if(!localStorage.getItem('isLogin')){
+          this.$confirm('请先填写登录信息', [{ text: '确定' }]);
+          this.$router.push('/govlogin')
+        }else{
+            this.$confirm("确定要退出登录", [
+        {
+          text: "取消",
+          onPress: () => {},
+        },
+        {
+          text: "确定",
+          onPress: () => {
+              console.log(this.$http)
+            //清除后台token
+            this.$http.get("/sys/login/logout").then((res) => {
+              let deviceNo = localStorage.getItem("deviceNo");
+              this.$bit.storage.clear();
+              this.$bit.session.clear();
+              localStorage.setItem("deviceNo", deviceNo);
+              this.$router.push("/govlogin");
+            });
+          },
+        },
+      ]);
+        }
+        
+      },
     }
 }
 </script>
@@ -62,8 +88,8 @@ export default {
      display: flex;
      flex-direction:column;
      height: 100%;
-     overflow: hidden;
-     
+     overflow-y: auto;
+     background: #eaf4fe;
      .header{
          height: 60px;
          width: 100%;
@@ -85,11 +111,11 @@ export default {
                   background-size:40px 40px;
               }
               .title{
-                  width: 800px;
+                  width: 700px;
                   height: 40px;
                   float: left;
                   padding-left: 10px;
-                  color: #d6e5f4;
+                  color: #fff;
                   
                   .one{
                       height: 16px;
@@ -118,7 +144,7 @@ export default {
                       .circle-item{
                           width: 6px;
                           height: 6px;
-                          background:#d6e5f4;
+                          background:#fff;
                           border-radius: 50%;
                       }
             
@@ -163,92 +189,12 @@ export default {
                   float: right;
                   line-height: 40px;
                   padding:0 20px;
-                  color: #d6e5f4;
+                  color: #fff;
                   font-size: 14px;
+                  cursor: pointer;
               }
          }
      }
-     .biaoji{
-         height: 40px;
-         width: 1200px;
-         margin-left: auto;
-         margin-right: auto;
-        
-         .house{
-             margin-top: 12px;
-             width: 16px;
-             height: 16px;
-              background: url('../../assets/house.png');
-              margin-right: 8px;
-               float: left;
-         }
-         .biaoji-two{
-             width: 70px;
-             height: 40px;
-             line-height: 40px;
-             float: left;
-             color: #999;
-             font-size: 14px;
-         }
-         .biaoji-three{
-             height: 40px;
-             font-size: 14px;
-              float: left;
-               line-height: 40px;
-                color: #999;
-             font-size: 14px;
-         }
-         .icon{
-             float: left;
-             font-size: 4px !important;
-            height: 40px;
-            line-height: 38px;
-            width: 26px;
-            text-align: center;
-            .v-icon{
-                font-size: 4px !important;
-            }
-
-         }
-     }
-     .infotable{
-         
-         width: 1200px;
-         margin-left: auto;
-         margin-right: auto;
-         box-sizing:border-box;
-         border: 1px solid #d0d5da;
-         padding-bottom:10px;
-         .header{
-             height:40px;
-             width:100%;
-             background: #f0f1f4;;
-             .item{
-                 width:120px;
-                 height:40px;
-                 text-align:center;
-                 border-top: 2px solid #1d87d1;
-                 box-sizing:border-box;
-                 background:#fff;
-                 line-height:38px;
-                 font-size:14px;
-                 color: #1d87d1;
-             }
-            
-         }
-          .item-two{
-                 height:40px;
-                 width:100%;
-                 border-bottom: 1px dashed #d0d5da;
-                 box-sizing: border-box;
-                 line-height:39px;
-                 padding-left:10px;
-                 padding-right:10px;
-                 font-size:14px;
-             }
-             .isactive{
-                 border:none
-             }
-     }
+     
  }
 </style>
