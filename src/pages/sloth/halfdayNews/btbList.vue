@@ -5,6 +5,7 @@
       :items="desserts"
       hide-default-footer
       :server-items-length="closePage"
+			:mobile-breakpoint="959"
       sort-by="calories"
       class="elevation-1"
     >
