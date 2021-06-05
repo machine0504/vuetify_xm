@@ -2383,11 +2383,11 @@ const revokeFn = async (ywbh,ywxh,hddy,isFQR,shareObj) =>{
 				if(isFQR==='是'){
 					let shareUrl = '';
 					if(hddy.llywmc.indexOf('存量房')!=-1){
-						shareUrl = '/detatail_clf';
+						shareUrl = '/detail_clf';
 					}else if(hddy.llywmc.indexOf('期房')!=-1){
-						shareUrl = '/detatail_qf';
+						shareUrl = '/detail_qf';
 					}else if(hddy.llywmc.indexOf('现房')!=-1){
-						shareUrl = '/detatail_xf';
+						shareUrl = '/detail_xf';
 					}
 					Vue.prototype.$loading.hide();
 					Vue.prototype.$bit.shareCodeFn(shareObj, shareUrl, `ywbh=${ywbh}&ywxh=${ywxh}&type=revoke`,false);
