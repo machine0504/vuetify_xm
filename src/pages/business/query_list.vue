@@ -51,6 +51,7 @@
 				item-key="uuid"
 				fixed-header
 				:height="resultRefH-1"
+				:mobile-breakpoint="959"
 				disable-pagination
 				disable-filtering
 				disable-sort

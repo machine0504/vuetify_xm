@@ -6,7 +6,7 @@
                 <div class='logo-box'></div>
                 <div class='tab-button'>
                     <div class='right' @click='enterUser'>用户中心</div>
-                    <div class='right'>登记指南</div>
+                    <!-- <div class='right' @click='intext'>政策通告</div>  -->
                     <div class='right highlight' >网站首页</div>
                      
                      
@@ -70,8 +70,8 @@
                 <div class='login-box' v-if='!userInfo'>
                     <div class='form-box'>
                         <div class='form-item-box'>
-                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>个人登录</div>
-                            <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>企业登录</div>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>手机登录</div>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>账号密码</div>
                         </div>
                         <!-- 手机验证码登录 -->
                         <div class='form-item-box-two' v-if='activeindex==1'>
@@ -138,7 +138,7 @@
                          <span class='more' style='float:right' @click='openWeb(1)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
                     </div>
                     <div class='ul-li ui-li-item' v-for='item in listInfoOne' :key='item.url' @click='openInfo(item)'>
-                        <span style='float:left'>{{item.text}}</span>
+                        <span style='float:left'>{{item.title}}</span>
                          <span style='float:right;color:#999'>{{item.date}}</span>
                     </div>
                 </div>
@@ -148,7 +148,7 @@
                          <span class='more' style='float:right' @click='openWeb(2)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
                     </div>
                      <div class='ul-li ui-li-item' v-for='item in listInfotwo' :key='item.url' @click='openInfo(item)'>
-                        <span style='float:left'>{{item.text}}</span>
+                        <span style='float:left'>{{item.title}}</span>
                          <span style='float:right;color:#999'>{{item.date}}</span>
                     </div>
                    
@@ -159,9 +159,9 @@
 </template>
 
 <script>
-import img1 from '../../assets/yancheng1.jpg'
-import img2 from '../../assets/yancheng2.jpg'
-import img3 from '../../assets/yancheng3.jpg'
+import img1 from '../../assets/banner4.jpg'
+import img2 from '../../assets/banner5.jpg'
+import img3 from '../../assets/banner6.jpg'
 
 import img4 from '../../assets/lianyungang1.png'
 import img5 from '../../assets/lianyungang2.jpg'
@@ -186,41 +186,16 @@ export default {
             password:'',
             dqCity:'',
              listInfoOne:[
-                {
-                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/ztzl/bdczl/zcfg/202101/t20210118_1020104.htm',
-                    text:'中华人民共和国民法典',
-                    date:'2021-01-18'
-                },
-                {
-                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/ztzl/bdczl/zcfg/201905/t20190531_790923.htm',
-                    text:'江苏省不动产登记条例',
-                    date:'2019-05-31'
-                },
-                {
-                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/ztzl/bdczl/zcfg/201710/t20171023_581542.htm',
-                    text:'最高人民法院关于适用《中华人民共和国物权法》若干问题的解释（一）',
-                    date:'2021-05-19'
-                },
+                
+                 {title:'江苏省自然资源厅关于贯彻落实“多审合一、多证合一”改革要求的通知',date:'2021-06-04',type:2,cc:'政策1'},
+                 {title:'江苏省自然资源厅关于推进矿产资源管理改革若干事项的通知',date:'2021-06-04',type:2,cc:'政策3'}
                 ],
+                
             listInfotwo:[
-                {
-                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/tzgg/202105/t20210521_1071792.htm',
-                    text:'《盐城市林木资源收储交易管理办法》专家咨询服务询价采购公告',
-                    date:'2021-05-20'
-                },
-                {
-                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/tzgg/202105/t20210520_1071216.htm',
-                    text:'盐城市规划展览馆零星维修工程中标公示',
-                    date:'2021-05-19'
-                },
-                {
-                    url:'http://zrzy.jiangsu.gov.cn/yc/gtzx/tzgg/202105/t20210519_1070730.htm',
-                    text:'《基于“互联网+”的自然资源遥感动态监测平台项目》中标（成交）结果公告',
-                    date:'2021-05-19'
-                },
+               {title:'盐城市应急电源（UPS）全套设备及5年质保项目采购代理服务招标公告',date:'2021-06-02',type:2,cc:'公告1'},
+                 {title:'盐城市国土空间规划“一张图”决策平台项目采购代理服务招标公告',date:'2021-05-31',type:2,cc:'公告2'},
+                 {title:'盐城市不动产登记交易综合服务大厅互联网项目竞争性磋商采购公告',date:'2021-05-24',type:2,cc:'公告3'},
                 ],
-            webUrl1 :"http://zrzy.jiangsu.gov.cn/yc/gtzx/ztzl/bdczl/zcfg/",
-            webUrl2 :'http://zrzy.jiangsu.gov.cn/yc/gtzx/gzdt/',
 
             userInfo:null
         }
@@ -230,8 +205,38 @@ export default {
          if(localStorage.getItem('_userinfo')){
               this.userInfo = JSON.parse(localStorage.getItem('_userinfo'))
          }
+         //this.infoInit()
     },
     methods:{
+        infoInit(){
+            this.$http.get(`/file/getAllPdf?type=${1}&pageSize=${3}&pageNumber=${1}`
+                ).then(res=>{
+                   
+                    this.listInfotwo = []
+                    res.forEach(item=>{
+                        let obj = {
+                            title : item.title,
+                            date:item.yybh.slice(0,4)+'-'+item.yybh.slice(4,6)+'-'+item.yybh.slice(6,8),
+                            type:1
+                        }
+                        this.listInfotwo.push(obj)
+                    })
+                    
+                })
+            this.$http.get(`/file/getAllPdf?type=${2}&pageSize=${3}&pageNumber=${1}`
+                ).then(res=>{
+            
+                   res.forEach(item=>{
+                        let obj = {
+                            title : item.title,
+                            date:item.yybh.slice(0,4)+'-'+item.yybh.slice(4,6)+'-'+item.yybh.slice(6,8),
+                            type:2
+                        }
+                        this.listInfoOne.push(obj)
+                    })
+                    
+                })
+        },
       enterUser(){
           this.$router.push("/govlogintuser");
       },
@@ -242,6 +247,9 @@ export default {
     goPage() {
 		 this.showOverlayCity('/register');
     },
+    intext(){
+            this.$router.push('/govlogintext/text')
+        },
     testphone(){
         if(/^1[3456789]\d{9}$/.test(this.phone)){
             if (this.noteCodeText == "重新获取" || this.noteCodeText == "点击获取") {
@@ -335,13 +343,28 @@ export default {
           })
     },
     openInfo(item){
-       this.$router.push('/govlogintext/textcontent')
+       this.$router.push({path:'/govlogintext/textcontent',
+       query:{
+          type: item.type,
+          date:item.date,
+          title:item.title,
+          cc:item.cc
+       }
+       })
     },
     openWeb(index){
         if(index==1){
-            this.$router.push('/govlogintext/text')
+            this.$router.push({
+                path:'/govlogintext/text'
+                ,query:{
+                    type:2
+                }})
         }else{
-            this.$router.push('/govlogintext/text')
+            this.$router.push({
+                path:'/govlogintext/text'
+                ,query:{
+                    type:1
+                }})
         }
     },
     //退出登录功能
