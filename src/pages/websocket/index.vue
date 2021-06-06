@@ -28,6 +28,7 @@
           width="150"
           height="200"
           max-height="25vh"
+          @click="duka"
         ></v-img>
       </div>
     </div>
@@ -192,7 +193,14 @@
         align-items: center;
       "
     >
-      <v-chip class="ma-2" color="pink" label text-color="white" large>
+      <v-chip
+        class="ma-2"
+        color="pink"
+        label
+        text-color="white"
+        large
+        @click="set"
+      >
         <v-icon left> mdi-cards-heart </v-icon>
         很高兴为您服务
       </v-chip>
@@ -370,6 +378,27 @@ export default {
     editFn() {
       this.dialog = true;
     },
+    //蓝牙设置页面
+    set() {
+      if (window.cordova) {
+        window.cordova.plugins.InvsBle.InvsBle("set");
+      }
+    },
+    //蓝牙读卡页面
+    duka() {
+      if (window.cordova) {
+        //调用蓝牙读卡设备
+        window.cordova.plugins.InvsBle.InvsBle(
+          "duka",
+          function (res) {
+            alert("duka成功:" + res);
+          },
+          function (error) {
+            alert("duka失败:" + error);
+          }
+        );
+      }
+    },
     //保存设置内容
     saveFn() {
       this.dialog = false;
@@ -398,7 +427,7 @@ export default {
     async signature(name, conn, uuid, grInfo) {
       if (window.cordova) {
         if (name == "signature") {
-          await this.$signature({name:name})
+          await this.$signature({ name: name })
             .then(async (res) => {
               this.wsserver.send(
                 { uuid: conn.uuid },
@@ -476,14 +505,24 @@ export default {
     },
     async cardOCR(name, conn, uuid) {
       if (window.cordova) {
-        this.$router.push({
-          path: `/cardOCR`,
-          query: {
-            name: name,
-            uuid: conn.uuid,
-            uuid1: uuid,
+        // this.$router.push({
+        //   path: `/cardOCR`,
+        //   query: {
+        //     name: name,
+        //     uuid: conn.uuid,
+        //     uuid1: uuid,
+        //   },
+        // });
+        //调用蓝牙读卡设备
+        window.cordova.plugins.InvsBle.InvsBle(
+          "duka",
+          function (res) {
+            alert("duka成功:" + res);
           },
-        });
+          function (error) {
+            alert("duka失败:" + error);
+          }
+        );
       }
     },
     async gozf(conn, ywbh, uuid) {

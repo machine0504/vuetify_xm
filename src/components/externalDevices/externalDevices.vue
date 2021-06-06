@@ -575,37 +575,38 @@ export default {
             reject("请先链接设备!");
           } else {
             //平板
-            // if (!window.cordova) {
-            //   this.resDataResetFn();
-            //   this.resData.dqca = "读卡";
-            //   this.websocket.send(
-            //     JSON.stringify({
-            //       name: data.name, //websocketServer执行事件依据
-            //       uuid: data.uuid, //序号
-            //     })
-            //   );
-            //   //接收到消息的回调方法
-            //   this.websocket.onmessage = (event) => {
-            //     this.reset();
-            //     this.resDataResetFn();
-            //     let res = this.wsAccept(event.data);
-            //     if (res.name == "heartOk") {
-            //       return;
-            //     }
-            //     resolve(res);
-            //   };
-            // }
-            this.resDataResetFn();
-            this.resData.dqca = "读卡";
-            //接收到消息的回调方法
-            this.websocket.onmessage = (event) => {
-              this.reset();
+            if (!window.cordova) {
               this.resDataResetFn();
-              let res = this.wsAccept(event.data);
-              if (res.name == "heartOk") {
-                return;
-              }
-            };
+              this.resData.dqca = "读卡";
+              this.websocket.send(
+                JSON.stringify({
+                  name: data.name, //websocketServer执行事件依据
+                  uuid: data.uuid, //序号
+                })
+              );
+              //接收到消息的回调方法
+              this.websocket.onmessage = (event) => {
+                this.reset();
+                this.resDataResetFn();
+                let res = this.wsAccept(event.data);
+                if (res.name == "heartOk") {
+                  return;
+                }
+                resolve(res);
+              };
+            }
+            ////
+            // this.resDataResetFn();
+            // this.resData.dqca = "读卡";
+            // //接收到消息的回调方法
+            // this.websocket.onmessage = (event) => {
+            //   this.reset();
+            //   this.resDataResetFn();
+            //   let res = this.wsAccept(event.data);
+            //   if (res.name == "heartOk") {
+            //     return;
+            //   }
+            // };
             //高拍仪读卡器
             // this.http
             //   .post("http://127.0.0.1:38088/card=idcard", {})
@@ -634,37 +635,37 @@ export default {
             //     reject(err);
             //   });
             //外接的身份证读卡器
-            $.ajax({
-              url: "http://localhost:8099/?cmd=readcardnomal&charset=utf8",
-              type: "get",
-              cache: false,
-              dataType: "jsonp",
-              jsonp: "callback",
-              jsonpCallback: "fnCallback",
-              success: (res) => {
-                if (res.resultFlag == 0) {
-                  let sendData = {};
-                  value.grqch = res.resultContent.partyName;
-                  value.zjhm = res.resultContent.certNumber;
-                  value.zjlb = "居民身份证";
-                  value.dz = res.resultContent.certAddress;
-                  sendData.value = value;
-                  sendData.name = data.name;
-                  sendData.uuid = data.uuid;
-                  this.resDataResetFn();
-                  resolve(sendData);
-                } else {
-                  this.$confirm("读取失败", [
-                    {
-                      text: "知道啦",
-                    },
-                  ]);
-                }
-              },
-              error: (err) => {
-                reject(err);
-              },
-            });
+            // $.ajax({
+            //   url: "http://localhost:8099/?cmd=readcardnomal&charset=utf8",
+            //   type: "get",
+            //   cache: false,
+            //   dataType: "jsonp",
+            //   jsonp: "callback",
+            //   jsonpCallback: "fnCallback",
+            //   success: (res) => {
+            //     if (res.resultFlag == 0) {
+            //       let sendData = {};
+            //       value.grqch = res.resultContent.partyName;
+            //       value.zjhm = res.resultContent.certNumber;
+            //       value.zjlb = "居民身份证";
+            //       value.dz = res.resultContent.certAddress;
+            //       sendData.value = value;
+            //       sendData.name = data.name;
+            //       sendData.uuid = data.uuid;
+            //       this.resDataResetFn();
+            //       resolve(sendData);
+            //     } else {
+            //       this.$confirm("读取失败", [
+            //         {
+            //           text: "知道啦",
+            //         },
+            //       ]);
+            //     }
+            //   },
+            //   error: (err) => {
+            //     reject(err);
+            //   },
+            // });
           }
         } else {
           this.resDataResetFn();
