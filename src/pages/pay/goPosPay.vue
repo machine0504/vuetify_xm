@@ -568,6 +568,7 @@ export default {
           if(that.posdata.rspcde == '00'){//银行卡消费交易成功
             that.successPay=true;
             that.$message.success(posdata.rspmes)
+            that.creditCardSuccess()
 
           }else {//刷卡支付失败
             //输出交易失败的原因
@@ -679,7 +680,7 @@ export default {
       console.log('用户需要支付的金额：'+amount);
       let temp = amount;
       temp=temp*100;
-      parseInt(temp);
+      temp=temp.toFixed(0);
       //需要补充的0的个数
       let num_0 = 12-String(temp).length;
       let res = "0".repeat(num_0)+''+temp;
@@ -691,7 +692,7 @@ export default {
       await  this.$http.post("/sfzj/list", {
             ywbh: ywbh,
           }).then((res) => {
-        console.log('--------->',res);
+        console.log('getNeedPayMeng --------->',res);
         this.jkzje = res.zfzje;
         let wxzj = res.wxzj;//维修资金
         let ldgh = res.ldgh;//联动过户
@@ -700,8 +701,9 @@ export default {
         let dzfk = 0;
         if(wxzj.length>0){
           wxzj.forEach(v=>{
-            if(v.sfzzt==0){//表示待支付
-              dzfk = dzfk+v.xzhbqfs;
+            if(v.sfzzt==0||v.sfzzt==-1){//表示待支付
+              dzfk = parseFloat(dzfk)+parseFloat(v.xzhbqfs);
+              dzfk = parseFloat(dzfk).toFixed(2);
               this.dzflist.push(v)
             }
 
@@ -713,8 +715,9 @@ export default {
 
         if(ldgh.length>0){
           ldgh.forEach(v=>{
-            if(v.sfzzt==0){//表示待支付
-              dzfk = dzfk+v.xzhbqfs;
+            if(v.sfzzt==0||v.sfzzt==-1){//表示待支付
+              dzfk = parseFloat(dzfk)+parseFloat(v.xzhbqfs);
+              dzfk = parseFloat(dzfk).toFixed(2);
               this.dzflist.push(v)
             }
 
@@ -726,8 +729,9 @@ export default {
 
         if(shui.length>0){
           shui.forEach(v=>{
-            if(v.sfzzt==0){//表示待支付
-              dzfk = dzfk+v.xzhbqfs;
+            if(v.sfzzt==0||v.sfzzt==-1){//表示待支付
+              dzfk = parseFloat(dzfk)+parseFloat(v.xzhbqfs);
+              dzfk = parseFloat(dzfk).toFixed(2);
               this.dzflist.push(v)
             }
 
@@ -739,8 +743,9 @@ export default {
 
         if(fksfk.length>0){
           fksfk.forEach(v=>{
-            if(v.sfzzt==0){//表示待支付
-              dzfk = dzfk+v.xzhbqfs;
+            if(v.sfzzt==0||v.sfzzt==-1){//表示待支付
+              dzfk = parseFloat(dzfk)+parseFloat(v.xzhbqfs);
+              dzfk = parseFloat(dzfk).toFixed(2);
               this.dzflist.push(v)
             }
 
@@ -754,7 +759,9 @@ export default {
         console.log('this.yzflist ---->',this.yzflist);
 
         this.djje = dzfk;
-        this.yjje = this.jkzje - this.djje;
+        this.jkzje=this.jkzje.toFixed(2);
+        this.yjje = parseFloat(this.jkzje) - parseFloat(this.djje);
+        this.yjje = parseFloat(this.yjje).toFixed(2);
 
 
       })
@@ -762,6 +769,9 @@ export default {
     },
     //生成订单号
     async getOrderNo(){
+      if(this.djje==null||this.djje==undefined||this.djje==0||this.djje==''){
+        return
+      }
       let param = {
         ywbh:this.ywbh,
         beanType:"ahTlJsyhPay",
@@ -779,6 +789,30 @@ export default {
         this.ddh = res.payOrderNo;
       })
 
+
+    },
+    //刷卡成功通知状态为5
+    async creditCardSuccess(){
+      let param = {
+        ywbh:this.ywbh,
+        beanType:"ahTlJsyhPay",
+        jylsh:this.ddh,
+        payItems:[]
+      }
+      this.dzflist.forEach(v=>{
+        console.log('v---->',v);
+        param.payItems.push(v.sfzjxh)
+      })
+
+      console.log('creditCardSuccess获取订单号的参数------->',param);
+
+      await this.$http.post("/pay/creditCardSuccess",param).then(res=>{
+        console.log('creditCardSuccess--------->',res);
+        if(res=="操作失败"){
+          this.creditCardSuccess()
+        }
+
+      })
 
     },
     //刷卡支付成功通知政融
