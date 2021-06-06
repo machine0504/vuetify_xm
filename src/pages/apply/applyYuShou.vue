@@ -1334,9 +1334,9 @@ export default {
 		},
 		clickFWXX(value,lh,items2){
 		    console.log('房屋信息',items2)
+		    this.itemsFWXX = items2;
 		    this.itemsFWXX.lh=lh;
-		    this.itemsFWXX.tmdj = this.roundFun((items2.nsdj*items2.jzmj)/items2.tnjzmj,2);
-			this.itemsFWXX = items2;
+		    this.itemsFWXX.tmdj =this.roundFun((items2.nsdj*items2.jzmj)/items2.tnjzmj,2);
 		    this.dialogFWXX = true;
 		},
 		//抵押状况改变
