@@ -1189,7 +1189,7 @@ export default {
 							}
 						}else if(this.confirmData.isFQR!='是'){
 							this.btnType = {
-								tip:'申请人已发起申请撤件!',
+								tip:'申请人已申请撤件!',
 								btns:[
 									{
 										str: `不同意`,
