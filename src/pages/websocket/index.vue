@@ -498,11 +498,13 @@ export default {
         //   },
         // });
         //调用蓝牙读卡设备
+        const that = this;
         window.cordova.plugins.InvsBle.InvsBle(
           "duka",
           function (res) {
-            // alert("duka成功:" + res);
-                  this.wsserver.send(
+            alert("duka成功:" + res);
+            alert(JSON.parse(res).data.name)
+                  that.wsserver.send(
                     { uuid: conn.uuid },
                     JSON.stringify({
                       name: name,
@@ -518,7 +520,7 @@ export default {
           },
           function (error) {
             // alert("duka失败:" + error);
-            this.$message.error(error)
+            that.$message.error(error)
           }
         );
       }
