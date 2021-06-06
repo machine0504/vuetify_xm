@@ -418,9 +418,11 @@
 										<v-row>
 											<v-col cols="12" class="py-0">
 												 <bit-select label="本次不可售类别" v-model="bkslb" 
-												 :items="[{dickey:'社区配套用房',dicvalue:'社区配套用房'},
+												 :items="[
+												 {dickey:' ',dicvalue:' '},
+												 {dickey:'社区配套用房',dicvalue:'社区配套用房'},
 												 {dickey:'物业管理用房',dicvalue:'物业管理用房'},
-												 {dickey:'开发商自持',dicvalue:'开发商自持'},{dickey:' ',dicvalue:' '}]" itemValue="dickey" itemText="dicvalue"></bit-select>
+												 {dickey:'开发商自持',dicvalue:'开发商自持'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -1332,9 +1334,9 @@ export default {
 		},
 		clickFWXX(value,lh,items2){
 		    console.log('房屋信息',items2)
+		    this.itemsFWXX = items2;
 		    this.itemsFWXX.lh=lh;
-		    this.itemsFWXX.tmdj = this.roundFun((items2.nsdj*items2.jzmj)/items2.tnjzmj,2);
-			this.itemsFWXX = items2;
+		    this.itemsFWXX.tmdj =this.roundFun((items2.nsdj*items2.jzmj)/items2.tnjzmj,2);
 		    this.dialogFWXX = true;
 		},
 		//抵押状况改变
