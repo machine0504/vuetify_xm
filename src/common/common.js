@@ -2391,6 +2391,11 @@ const revokeFn = async (ywbh,ywxh,hddy,isFQR,shareObj) =>{
 					}
 					Vue.prototype.$loading.hide();
 					Vue.prototype.$bit.shareCodeFn(shareObj, shareUrl, `ywbh=${ywbh}&ywxh=${ywxh}&type=revoke`,false);
+				}else{
+					Vue.prototype.$loading.hide();
+					Vue.prototype.$confirm('意见提交成功!',[{text:'知道了',onPress:()=>{
+						Vue.prototype.$bit.router.back();
+					}}]);
 				}
 			}
 		})
