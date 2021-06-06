@@ -28,7 +28,6 @@
           width="150"
           height="200"
           max-height="25vh"
-          @click="duka"
         ></v-img>
       </div>
     </div>
@@ -199,7 +198,7 @@
         label
         text-color="white"
         large
-        @click="set"
+        @click="lanyaSet"
       >
         <v-icon left> mdi-cards-heart </v-icon>
         很高兴为您服务
@@ -379,24 +378,9 @@ export default {
       this.dialog = true;
     },
     //蓝牙设置页面
-    set() {
+    lanyaSet() {
       if (window.cordova) {
         window.cordova.plugins.InvsBle.InvsBle("set");
-      }
-    },
-    //蓝牙读卡页面
-    duka() {
-      if (window.cordova) {
-        //调用蓝牙读卡设备
-        window.cordova.plugins.InvsBle.InvsBle(
-          "duka",
-          function (res) {
-            alert("duka成功:" + res);
-          },
-          function (error) {
-            alert("duka失败:" + error);
-          }
-        );
       }
     },
     //保存设置内容
@@ -514,13 +498,27 @@ export default {
         //   },
         // });
         //调用蓝牙读卡设备
+        const that = this;
         window.cordova.plugins.InvsBle.InvsBle(
           "duka",
           function (res) {
-            alert("duka成功:" + res);
+                  that.wsserver.send(
+                    { uuid: conn.uuid },
+                    JSON.stringify({
+                      name: name,
+                      value: {
+                        grqch: JSON.parse(res).data.name,
+                        zjhm: JSON.parse(res).data.idNo,
+                        zjlb: "居民身份证",
+                        dz:JSON.parse(res).data.address
+                      },
+                      uuid: uuid,
+                    })
+                  );
           },
           function (error) {
-            alert("duka失败:" + error);
+            // alert("duka失败:" + error);
+            that.$message.error(error)
           }
         );
       }
