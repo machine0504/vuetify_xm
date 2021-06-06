@@ -418,9 +418,11 @@
 										<v-row>
 											<v-col cols="12" class="py-0">
 												 <bit-select label="本次不可售类别" v-model="bkslb" 
-												 :items="[{dickey:'社区配套用房',dicvalue:'社区配套用房'},
+												 :items="[
+												 {dickey:' ',dicvalue:' '},
+												 {dickey:'社区配套用房',dicvalue:'社区配套用房'},
 												 {dickey:'物业管理用房',dicvalue:'物业管理用房'},
-												 {dickey:'开发商自持',dicvalue:'开发商自持'},{dickey:' ',dicvalue:' '}]" itemValue="dickey" itemText="dicvalue"></bit-select>
+												 {dickey:'开发商自持',dicvalue:'开发商自持'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
 											</v-col>
 										</v-row>
 									</v-card-text>
