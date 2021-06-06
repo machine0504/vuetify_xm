@@ -502,8 +502,6 @@ export default {
         window.cordova.plugins.InvsBle.InvsBle(
           "duka",
           function (res) {
-            alert("duka成功:" + res);
-            alert(JSON.parse(res).data.name)
                   that.wsserver.send(
                     { uuid: conn.uuid },
                     JSON.stringify({

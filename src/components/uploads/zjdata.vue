@@ -459,6 +459,7 @@ export default {
                         ywbh: this.ywbh,
                         zjmc: wjmc,
                         imgdata: dataurl,
+                        sjly:"大数据中心"
                       })
                       .then((res) => {
                         this.zjlistData[index].uploadList.push(res);
@@ -497,6 +498,7 @@ export default {
                       ywbh: this.ywbh,
                       zjmc: wjmc,
                       imgdata: dataurl,
+                      sjly:"大数据中心"
                     })
                     .then((res) => {
                       this.zjlistData[index].uploadList.push(res);

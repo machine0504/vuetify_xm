@@ -418,6 +418,7 @@ export default {
           czzt: this.grInfo.grqch,
           czztdm: this.grInfo.zjhm,
           imgdata: dataURL,
+          sjly:"现场拍摄"
         })
         .then((res) => {
           if (this.imgzf == 1) {
@@ -509,6 +510,7 @@ export default {
                     czzt: this.grInfo.grqch,
                     czztdm: this.grInfo.zjhm,
                     imgdata: dataurl,
+                    sjly:'大数据中心'
                   })
                   .then((res) => {
                     this.imgsrczobj = res;
