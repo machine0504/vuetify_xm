@@ -503,16 +503,16 @@ export default {
           function (res) {
             // alert("duka成功:" + res);
                   this.wsserver.send(
-                    { uuid: that.uuid },
+                    { uuid: conn.uuid },
                     JSON.stringify({
-                      name: "cardOCR",
+                      name: name,
                       value: {
                         grqch: JSON.parse(res).data.name,
                         zjhm: JSON.parse(res).data.idNo,
                         zjlb: "居民身份证",
                         dz:JSON.parse(res).data.address
                       },
-                      uuid: that.$route.query.uuid1,
+                      uuid: uuid,
                     })
                   );
           },
