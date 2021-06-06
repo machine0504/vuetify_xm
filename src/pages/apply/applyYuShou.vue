@@ -455,7 +455,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划批准的项目名称"   v-model="jsjd.xmmc" clearable auto-grow></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="具体期数"   v-model="jsjd.qs" clearable auto-grow></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="规划部门编制幢号"    v-model="jsjd.ghzh" :items="zxhItems" item-text="lh" item-value="zxh"></bit-select></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="公安部门对应幢号"    v-model="jsjd.gazh" ></bit-select></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公安部门对应幢号"    v-model="jsjd.gazh" ></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划层数"   v-model="jsjd.ghcs" clearable auto-grow></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="已建层数"   v-model="jsjd.yjcs" clearable auto-grow></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否达到工程进度"   v-model="jsjd.sfddgcjd" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
@@ -755,7 +755,7 @@
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划批准的项目名称" v-model="yszj.bgqk" auto-grow clearable></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="规划部门编制幢号" v-model="yszj.zbh" :items="zxhItems"  item-text="lh" item-value="zxh"></bit-select></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="公安部门对应幢号"  ></bit-select></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公安部门对应幢号"  ></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称"  v-model="yh" auto-grow clearable ></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系电话"   v-model="yh" auto-grow clearable ></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管账户"  v-model="jgyhzh" auto-grow clearable ></bit-input></v-col>
@@ -957,7 +957,7 @@
 									<v-row class="pa-0 ma-0">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划批准的项目名称"   v-model="ysjbqk.ghyt" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="规划部门编制幢号"    v-model="ysjbqk.lh" :items="zxhItems"  item-text="lh" item-value="zxh"></bit-select></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="公安部门对应幢号"    ></bit-select></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公安部门对应幢号"    ></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押物分类"   v-model="ysjbqk.ghyt" clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产登记单元代码"   v-model="ysjbqk.chbgbm" clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人全称"   v-model="dyqr" clearable></bit-input></v-col>
