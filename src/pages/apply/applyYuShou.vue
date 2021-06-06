@@ -262,6 +262,8 @@
 																<span v-if="(items2.bkslb == null) || (items2.bkslb == ' ')" class="spanZi">{{items2.fh}}</span>
 																<span v-if="(items2.bkslb != null) && (items2.bkslb != ' ')"  class="spanZi" style="position: absolute;top: 3%;font-size: 14px;line-height: 14px;">{{items2.fh}}</span>
 																<span v-if="(items2.bkslb != null) && (items2.bkslb != ' ')" class="spanZuoXia" style="position: absolute;bottom: 2%;color: #FE9501;font-size: 10px;line-height: 14px;"></span>
+																<span v-if="(items2.fwxz=='动迁房') || (items2.fwxz=='配套商品房') || (items2.fwxz=='公共租赁住房') || (items2.fwxz=='廉租住房') || (items2.fwxz=='限价普通商品住房') || (items2.fwxz=='经济适用住房') || (items2.fwxz=='定销商品房') || (items2.fwxz=='集资建房') || (items2.fwxz=='福利房') || (items2.fwxz=='共有产权房') "
+																class="spanYouXia" style="position: absolute;bottom: 2%;color: #FE9501;font-size: 10px;line-height: 14px;"></span>
 																<span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span>
 																<span  @click.stop="clickFWXX(1,item.lh,items2)"  style="position: absolute;right: 0%;z-index: 5"><v-icon dark >mdi-gesture-tap-button</v-icon></span>
 															</v-card>
