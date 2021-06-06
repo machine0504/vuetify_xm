@@ -28,7 +28,6 @@
           width="150"
           height="200"
           max-height="25vh"
-          @click="duka"
         ></v-img>
       </div>
     </div>
