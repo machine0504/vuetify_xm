@@ -1997,7 +1997,10 @@ export default {
 				await this.$loading.show();
 				//保存
 				await this.savesubmitFn(async () => {
-					this.tiTiaoData();
+					await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+						await this.$loading.show();
+						this.tiTiaoData();
+					});
 				}).catch(async err=>{
 					await this.$loading.hide();
 				});
