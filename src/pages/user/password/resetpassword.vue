@@ -46,11 +46,11 @@ export default {
       pasShow: false, //显示/隐藏密码
       oldpasrules: [
         v => !!v || "旧密码不能为空",
-        v => (v && v.length <= 12 && v.length >= 6) || "密码长度不小于6位"
+        v => (v && v.length <= 18 && v.length >= 6) || "密码长度不小于6位"
       ],
       newpasrules: [
         v => !!v || "新密码不能为空",
-        v => (v && v.length <= 12 && v.length >= 6) || "密码长度不小于6位"
+          v => (v  && v.length >= 8 &&/^(?![A-Za-z0-9]+$)(?![a-z0-9\W]+$)(?![A-Za-z\W]+$)(?![A-Z0-9\W]+$)[a-zA-Z0-9\W]{8,}$/.test(v)) || "密码由8位以上数字、大小写字母、特殊字符组成"
       ]
     };
   },
