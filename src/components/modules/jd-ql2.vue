@@ -629,6 +629,16 @@ export default {
 					});
 				}
 			}
+		},
+		'data.yd_ql.syq':{
+			deep: true,
+			handler(nVal, oVal){
+				if(this.data.jd_ql.syq&&this.data.jd_ql.syq.length>0){
+					this.data.jd_ql.syq.forEach(val=>{
+						val.cjjg = nVal[0].cjjg;
+					})
+				}
+			}
 		}
 	},
 	mounted() {
