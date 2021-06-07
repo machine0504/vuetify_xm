@@ -1873,7 +1873,10 @@ export default {
 			if (this.$refs.form.validate()) {
 				await this.$loading.show();
 				await this.savesubmitFn(async () => {
-					this.tiTiaoData();
+					await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+						await this.$loading.show();
+						this.tiTiaoData();
+					});
 				}).catch(async err=>{
 					await this.$loading.hide();
 				});
