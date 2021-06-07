@@ -1,6 +1,9 @@
 <template>
-<!--POS机刷卡缴费页面：参数ywbh   支付成功后跳转上一级页面-->
-  <ahtljsyhpospay :ywbh2="ywbh" :visible="ahtljsyhVisible" @returnPage="returnPage"></ahtljsyhpospay>
+  <div>
+    <!--POS机刷卡缴费页面：参数ywbh   支付成功后跳转上一级页面-->
+    <ahtljsyhpospay :ywbh2="ywbh" :visible="ahtljsyhVisible" @returnPage="returnPage"></ahtljsyhpospay>
+  </div>
+
 
 
 
