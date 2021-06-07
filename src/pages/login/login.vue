@@ -234,10 +234,10 @@ export default {
             await this.$bit.session.clear();
             await this.$bit.storage.setItem("deviceNo", deviceNo);
             await this.$bit.storage.setItem("isLogin", true);
-            await this.$bit.storage.setItem("isToken", res);
+            await this.$bit.storage.setItem("isToken", JSON.parse(res).token);
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
-            this.$store.commit("isToken", res);
+            this.$store.commit("isToken", JSON.parse(res).token);
             //依据本地配置参数，跳转不同首页
             //登陆之后 有目标路由就跳往目标路由
             //获取用户信息
