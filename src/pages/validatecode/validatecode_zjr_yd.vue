@@ -29,8 +29,6 @@
 						:headers="headers"
 						:items="listData"
 						item-key="uuid"
-						:page="pageData.currPageNo"
-						:items-per-page="pageData.pageSize"
 						:mobile-breakpoint="959"
 						hide-default-footer
 						fixed-header
