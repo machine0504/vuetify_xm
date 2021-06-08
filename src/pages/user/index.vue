@@ -58,15 +58,15 @@ export default {
     this.fwversion = this.$store.getters["appBar/get"].version.fwversion;
     this.cordova = window.cordova;
     //配置菜单
-    if (window.baseConfig.versionType.indexOf("体验区") !== -1) {
+    if (this.cordova || this.$bit.deviceType == "PC"||window.baseConfig.lb.indexOf('测试')!=-1) {
       this.items = [
         { text: "返回首页", icon: "mdi-home", to: "/index" },
         { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
-        {
-          text: "修改手机",
-          icon: "mdi-tablet-android",
-          to: "/user/resetmobile",
-        },
+        // {
+        //   text: "修改手机",
+        //   icon: "mdi-tablet-android",
+        //   to: "/user/resetmobile",
+        // },
         // { text: '我的资料', icon: 'mdi-message-text-outline', to: '/user/myinfo'},
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
         {
@@ -84,9 +84,9 @@ export default {
         { text: "我的房屋", icon: "mdi-cup-water", to: "/user/myhouses" },
         // { text: '退出登录', icon: 'mdi-handball', to: '' }
       ];
-      if (this.cordova || this.$bit.deviceType == "PC"||window.baseConfig.lb.indexOf('测试')!=-1) {
-        this.items.push({ text: "退出登录", icon: "mdi-handball", to: "" });
-      }
+      // if (this.cordova || this.$bit.deviceType == "PC"||window.baseConfig.lb.indexOf('测试')!=-1) {
+      //   this.items.push({ text: "退出登录", icon: "mdi-handball", to: "" });
+      // }
     }
     if (!this.$system()) {
       this.src = require("../../assets/userbg.jpg");
