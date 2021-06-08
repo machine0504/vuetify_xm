@@ -36,6 +36,9 @@
             :mobile-breakpoint="959"
             hide-default-footer
             fixed-header
+            disable-pagination
+            disable-filtering
+            disable-sort
         >
           <!-- 解答时间 -->
           <template v-slot:item.jdsj="{ item }">
