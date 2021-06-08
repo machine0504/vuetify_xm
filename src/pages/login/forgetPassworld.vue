@@ -147,6 +147,7 @@ export default {
             password: this.passworld,
           }).then(async (res1) => {
             this.$message.success("修改成功");
+            // await this.$router.replace("/login");
             await loginApi({
               account: this.mobilePhone,
               password: this.passworld,
@@ -154,10 +155,10 @@ export default {
               await this.$bit.storage.clear();
               await this.$bit.session.clear();
               await this.$bit.storage.setItem("isLogin", true);
-              await this.$bit.storage.setItem("isToken", res2);
+              await this.$bit.storage.setItem("isToken", JSON.parse(res2).token);
               let isLogin = Boolean(localStorage["isLogin"]);
               await this.$store.commit("isLogin", isLogin);
-              await this.$store.commit("isToken", res2);
+              await this.$store.commit("isToken", JSON.parse(res2).token);
               //获取用户信息
               this.$api.getGrInfo().then(async (res3) => {
                 //存到vuex
@@ -166,6 +167,7 @@ export default {
                 await this.$router.replace("/index");
               });
             });
+
           });
         });
       }
@@ -194,4 +196,5 @@ export default {
 .slide-verify-slider-mask {
   background: #64b5f6 !important;
 }
+
 </style>
