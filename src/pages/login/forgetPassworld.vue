@@ -147,25 +147,7 @@ export default {
             password: this.passworld,
           }).then(async (res1) => {
             this.$message.success("修改成功");
-            await loginApi({
-              account: this.mobilePhone,
-              password: this.passworld,
-            }).then(async (res2) => {
-              await this.$bit.storage.clear();
-              await this.$bit.session.clear();
-              await this.$bit.storage.setItem("isLogin", true);
-              await this.$bit.storage.setItem("isToken", res2);
-              let isLogin = Boolean(localStorage["isLogin"]);
-              await this.$store.commit("isLogin", isLogin);
-              await this.$store.commit("isToken", res2);
-              //获取用户信息
-              this.$api.getGrInfo().then(async (res3) => {
-                //存到vuex
-                res3.userinfo.dqdwlb = res3.dqdwlb[0].dwlb;
-                await this.$store.commit("userInfo/set", res3);
-                await this.$router.replace("/index");
-              });
-            });
+            await this.$router.replace("/login");
           });
         });
       }
@@ -194,4 +176,5 @@ export default {
 .slide-verify-slider-mask {
   background: #64b5f6 !important;
 }
+
 </style>
