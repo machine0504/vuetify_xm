@@ -176,4 +176,5 @@ export default {
 .slide-verify-slider-mask {
   background: #64b5f6 !important;
 }
+
 </style>
