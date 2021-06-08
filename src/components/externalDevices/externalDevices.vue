@@ -578,6 +578,7 @@ export default {
             if (!window.cordova) {
               this.resDataResetFn();
               this.resData.dqca = "读卡";
+              console.log('duka',data)
               this.websocket.send(
                 JSON.stringify({
                   name: data.name, //websocketServer执行事件依据
