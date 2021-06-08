@@ -62,11 +62,12 @@
 					:headers="headers"
 					:items="listData"
 					item-key="hdjdydm"
-					:page="+currPageNo"
-					:items-per-page="+pageSize"
 					:mobile-breakpoint="959"
 					hide-default-footer
 					fixed-header
+					disable-pagination
+					disable-filtering
+					disable-sort
 					:show-select="showSelect"
 					:single-select="false"
 					v-model="selected"

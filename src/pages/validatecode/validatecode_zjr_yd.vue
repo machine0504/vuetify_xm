@@ -32,6 +32,9 @@
 						:mobile-breakpoint="959"
 						hide-default-footer
 						fixed-header
+						disable-pagination
+						disable-filtering
+						disable-sort
 						:show-select="true"
 						:single-select="false"
 						v-model="selected"

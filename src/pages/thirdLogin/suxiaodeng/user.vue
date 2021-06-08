@@ -84,8 +84,12 @@
               :headers="headers"
               :items="listData"
 							:mobile-breakpoint="959"
+							hide-default-footer
+							fixed-header
+							disable-pagination
+							disable-filtering
+							disable-sort
               class="elevation-1"
-              hide-default-footer
             >
               <!-- 业务名称 -->
 					    <template v-slot:item.sjywmc="{ item }">
@@ -124,8 +128,12 @@
               :headers="imgHeaders"
               :items="cardImgArr"
 							:mobile-breakpoint="959"
+							hide-default-footer
+							fixed-header
+							disable-pagination
+							disable-filtering
+							disable-sort
               class="elevation-1"
-              hide-default-footer
             >
             <template v-slot:item.btns="{ item }">
               <button class='button-s'  style="margin-left: 5px;" @click="showCardImg(item)">查看</button>
