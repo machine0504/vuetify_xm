@@ -7,6 +7,7 @@
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test2">二维码测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test3">分享测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test4">app更新及定位测试</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test5">commjs测试</v-btn>
   </v-container>
 </template>
 <script>
@@ -362,6 +363,13 @@ export default {
         }
       });
     },
+		async test5(){
+			await this.$bit.bitKycFn({sfsmrz:1},{grqch:this.grqch,zjhm:this.zjhm}).then(res=>{
+				alert(JSON.stringify(res))
+			}).catch(err=>{
+				alert(JSON.stringify(err))
+			})
+		}
   },
 };
 </script>
