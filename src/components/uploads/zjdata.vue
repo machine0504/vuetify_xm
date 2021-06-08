@@ -177,7 +177,7 @@ export default {
       uuid: this.$bit.uuid(),
       modulesData: {},
       //非代理业务 身份证不在上传资料中上传
-      disSfz: false,
+      disSfz: true,
     };
   },
   props: {
@@ -559,12 +559,14 @@ export default {
           this.$bit.isAgentFn(this.modulesData) == "否" &&
           this.$bit.isMiddlemanFn(this.modulesData) == "否"
         ) {
-          this.disSfz = true;
-        } else {
           this.disSfz = false;
+        } else {
+          this.disSfz = true;
         }
+          return this.disSfz
+      }else{
+        return true
       }
-      return !this.disSfz
     },
   },
 };

@@ -2,7 +2,7 @@
   <v-container id="content" class="page-login" fluid>
     <v-container>
       <v-row class="applogo1" justify="center">
-				<!-- <img src="@/assets/applogo1.gif" style="width: 100%;"/> -->
+        <!-- <img src="@/assets/applogo1.gif" style="width: 100%;"/> -->
         <!-- <v-img v-if="!isBaoJi" src="@/assets/applogo1.gif"></v-img> -->
       </v-row>
       <v-form ref="form" lazy-validation v-model="valid">
@@ -37,11 +37,25 @@
       </v-form>
       <v-row justify="space-between">
         <v-btn text @click="goPage">注册账号</v-btn>
-        <a :href="downUrl" download style="text-decoration: none;display: flex;align-items: center;" v-if="!cordovash &&downUrl" >安卓app下载</a>
+        <a
+          :href="downUrl"
+          download
+          style="text-decoration: none; display: flex; align-items: center"
+          v-if="!cordovash && downUrl"
+          >安卓app下载</a
+        >
         <v-btn text @click="forgetPassworld">忘记密码</v-btn>
       </v-row>
       <v-row class="mt-6" justify="center">
-        <v-btn class="ma-2" dark ripple large min-width="250" color="#64B5F6" @click="testapi">
+        <v-btn
+          class="ma-2"
+          dark
+          ripple
+          large
+          min-width="250"
+          color="#64B5F6"
+          @click="testapi"
+        >
           登录
         </v-btn>
       </v-row>
@@ -53,8 +67,9 @@
           large
           min-width="250"
           center
-          @click="dialog=true"
-        >其它登录方式</v-btn>
+          @click="dialog = true"
+          >其它登录方式</v-btn
+        >
       </v-row>
       <v-dialog v-model="dialog" width="70%">
         <v-card>
@@ -76,84 +91,99 @@
         </v-card>
       </v-dialog>
     </v-container>
-		<v-container v-if="dqCity">
-			<div class="city-div">
-				<span>当前城市：</span>
-				<a style="text-decoration: none;display: flex;align-items: center;color: #1976d2;" @click="showOverlayCity"> {{dqCity}} <v-icon size="24" style="color: #1976d2;">mdi-chevron-down</v-icon></a>
-			</div>
-		</v-container>
+    <v-container v-if="dqCity">
+      <div class="city-div">
+        <span>当前城市：</span>
+        <a
+          style="
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            color: #1976d2;
+          "
+          @click="showOverlayCity"
+        >
+          {{ dqCity }}
+          <v-icon size="24" style="color: #1976d2">mdi-chevron-down</v-icon></a
+        >
+      </div>
+    </v-container>
   </v-container>
 </template>
 <script>
 // import {http} from '@/common/http'
 import { loginApi } from "../../apis/login-login";
 export default {
-	inject:['showOverlayCity','hideOverlayCity'],
+  inject: ["showOverlayCity", "hideOverlayCity"],
   data() {
     return {
-      isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
-			hasCordova:false,
+      isBaoJi: window.baseConfig.versionType.indexOf("宝鸡") != -1,
+      hasCordova: false,
       dialog: false,
       valid: true,
       username: "",
       pasShow: false,
-      usernameRules: [v => !!v || "账号不能为空"],
+      usernameRules: [(v) => !!v || "账号不能为空"],
       password: "",
-      passwordRules: [v => !!v || "密码不能为空"],
+      passwordRules: [(v) => !!v || "密码不能为空"],
       //接口返回参数
       userid: 0,
       cordovash: true,
-      downUrl:'',
+      downUrl: "",
       //点击次数
-      clickNum:0
+      clickNum: 0,
     };
   },
   created() {
-		if(window.baseConfig.versionUrl){
-			this.$http.get(window.baseConfig.versionUrl).then(res=>{
-			  this.downUrl=res.downUrl
-			  this.$loading.hide()
-			})
-		}else{
-			this.$loading.hide()
-		}
-		this.ifLogined();
-    this.cordovash=this.$app()
+    if (window.baseConfig.versionUrl) {
+      this.$http.get(window.baseConfig.versionUrl).then((res) => {
+        this.downUrl = res.downUrl;
+        this.$loading.hide();
+      });
+    } else {
+      this.$loading.hide();
+    }
+    this.ifLogined();
+    this.cordovash = this.$app();
   },
-	computed:{
-		dqCity(){
-			return window.baseConfig.versionType
-		}
-	},
-	mounted() {
-		if(window.cordova){
-			this.hasCordova = true;
-		}
-	},
+  computed: {
+    dqCity() {
+      return window.baseConfig.versionType;
+    },
+  },
+  mounted() {
+    if (window.cordova) {
+      this.hasCordova = true;
+    }
+  },
   methods: {
-    websocketFn(){
-      this.clickNum++
-      if(this.clickNum<3){
-        return
+    websocketFn() {
+      this.clickNum++;
+      if (this.clickNum < 3) {
+        return;
       }
       this.$router.replace("/websocket");
     },
     async ifLogined() {
       let Cordova = window.cordova;
-      if(Cordova){//只在自己的APP上进行记住密码
+      if (Cordova) {
+        //只在自己的APP上进行记住密码
         let isToken = this.$bit.storage.getItem("isToken");
-				if (isToken) {
-          await this.$api.getGrInfo().then(async res => {
-								res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-								await this.$store.commit("userInfo/set", res);
-                await this.$router.replace('/index');
-            }).catch(err => {
+        if (isToken) {
+          await this.$api
+            .getGrInfo()
+            .then(async (res) => {
+              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+              await this.$store.commit("userInfo/set", res);
+              await this.$router.replace("/index");
+            })
+            .catch((err) => {
               console.log(err);
             });
-        }else{
-					await this.$bit.storage.clear();
+        } else {
+          await this.$bit.storage.clear();
           await this.$bit.session.clear();
-				}
+        }
       }
     },
     yanzhen() {
@@ -164,44 +194,78 @@ export default {
     },
     async testapi() {
       if (this.$refs.form.validate()) {
-        await loginApi({ account: this.username, password: this.password }).then(async res => {
-            let deviceNo=localStorage.getItem('deviceNo')
+        await loginApi({
+          account: this.username,
+          password: this.password,
+        }).then(async (res) => {
+          //密码过期
+          if (JSON.parse(res).mes) {
+            await this.$confirm(JSON.parse(res).mes, [
+              {
+                text: "知道了",
+                onPress: async () => {
+                  let deviceNo = localStorage.getItem("deviceNo");
+                  await this.$bit.storage.clear();
+                  await this.$bit.session.clear();
+                  await this.$bit.storage.setItem("deviceNo", deviceNo);
+                  await this.$bit.storage.setItem("isLogin", true);
+                  await this.$bit.storage.setItem(
+                    "isToken",
+                    JSON.parse(res).token
+                  );
+                  let isLogin = Boolean(localStorage["isLogin"]);
+                  this.$store.commit("isLogin", isLogin);
+                  this.$store.commit("isToken", JSON.parse(res).token);
+                  //依据本地配置参数，跳转不同首页
+                  //登陆之后 有目标路由就跳往目标路由
+                  //获取用户信息
+                  await this.$api.getGrInfo().then(async (res) => {
+                    //存到vuex
+                    res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                    await this.$store.commit("userInfo/set", res);
+                    this.$router.push("/user/resetpassword");
+                  });
+                },
+              },
+            ]);
+          } else {
+            let deviceNo = localStorage.getItem("deviceNo");
             await this.$bit.storage.clear();
             await this.$bit.session.clear();
-            await this.$bit.storage.setItem('deviceNo',deviceNo)
-            await this.$bit.storage.setItem('isLogin', true);
-            await this.$bit.storage.setItem('isToken', res);
+            await this.$bit.storage.setItem("deviceNo", deviceNo);
+            await this.$bit.storage.setItem("isLogin", true);
+            await this.$bit.storage.setItem("isToken", JSON.parse(res).token);
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
-            this.$store.commit("isToken", res);
+            this.$store.commit("isToken", JSON.parse(res).token);
             //依据本地配置参数，跳转不同首页
-              //登陆之后 有目标路由就跳往目标路由
-              //获取用户信息
-              await this.$api.getGrInfo().then(async res => {
-                //存到vuex
-								res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-                await this.$store.commit("userInfo/set", res);
-								if (this.$route.query._id) {
-                  this.userid = res.userid;
-                  this.$router.replace(
-                    `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`
-                  );
-                } else {
-                  this.$router.replace("/index");
-                }
-              });
-          })
+            //登陆之后 有目标路由就跳往目标路由
+            //获取用户信息
+            await this.$api.getGrInfo().then(async (res) => {
+              //存到vuex
+              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+              await this.$store.commit("userInfo/set", res);
+              if (this.$route.query._id) {
+                this.userid = res.userid;
+                this.$router.replace(
+                  `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`
+                );
+              } else {
+                this.$router.replace("/index");
+              }
+            });
+          }
+        });
       }
     },
     goPage() {
-			this.showOverlayCity('/register');
+      this.showOverlayCity("/register");
       //this.$router.replace("/register");
-			
     },
     forgetPassworld() {
       this.$router.push("/forgetPassworld");
-    }
-  }
+    },
+  },
 };
 </script>
 <style scoped>
@@ -215,18 +279,18 @@ export default {
   /* background: linear-gradient(to top, #64b5f6 10%, #b2ebf2 100%); */
   height: 100%;
 }
-.page-login{
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	align-items: center;
-	flex-wrap: nowrap;
+.page-login {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
 }
-.city-div{
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	flex-wrap: nowrap;
-	margin-bottom: 10vh;
+.city-div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  margin-bottom: 10vh;
 }
 </style>

@@ -23,7 +23,7 @@
 					<v-tab :value="9">10.节能环保</v-tab>
 					<v-tab :value="10">11.抵押情况</v-tab>
 					<v-tab :value="11">12.销售计划</v-tab>
-					<v-tab :value="12" v-if="this.ywbh != ''">13.预售方案和附件上传</v-tab>
+					<v-tab :value="12" v-if="this.ywbh != ''">13.附件上传</v-tab>
 					<v-tab :value="13" v-if="htwh&&(this.ywbh != '')">14.合同</v-tab>
 					
 				</v-tabs>
@@ -1022,16 +1022,17 @@
 		
 		
 		<!-- 17.pdf预览 -->
-		<div class="pa-2" v-if="Step == 12&&this.ywbh != '' && htyl && htyl.length > 0">
+		<!-- <div class="pa-2" v-if="Step == 12&&this.ywbh != '' && htyl && htyl.length > 0"> -->
+		<div class="pa-2" v-if="Step == 12&&this.ywbh != ''">
 			<v-form ref="form" lazy-validation>
-				<div class="modules-div">
+				<!-- <div class="modules-div">
 					<div class="bit-title"><bit-title title="预售方案"></bit-title></div>
 					<div class="modules-content pa-2" style="margin-bottom: 0px;">
 						<v-btn class="px-0 pr-3" v-for="(ht, index) in htyl" :key="index" depressed text color="primary" @click="goContractFn(ht)">
 							<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
 						</v-btn>
 					</div>
-				</div>
+				</div> -->
 				<!-- 上传资料 拉取-->
 				<div class="modules-div" >
 					<template v-if="zjlbData && zjlbData.length>0">
@@ -1996,7 +1997,10 @@ export default {
 				await this.$loading.show();
 				//保存
 				await this.savesubmitFn(async () => {
-					this.tiTiaoData();
+					await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+						await this.$loading.show();
+						this.tiTiaoData();
+					});
 				}).catch(async err=>{
 					await this.$loading.hide();
 				});
