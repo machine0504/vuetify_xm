@@ -757,19 +757,19 @@
 										</v-card-actions> -->
 											<v-card-text class="pa-2 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划批准的项目名称" v-model="yszj.bgqk" auto-grow clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划批准的项目名称" v-model="yszj.lh" auto-grow clearable></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="规划部门编制幢号" v-model="yszj.zbh" :items="zxhItems"  item-text="lh" item-value="zxh"></bit-select></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公安部门对应幢号"  ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称"  v-model="yh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系电话"   v-model="yh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管账户"  v-model="jgyhzh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管账号"   v-model="jgxybh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系人全称"   v-model="yh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系人电话"   v-model="yh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位全称"   v-model="jgyhzh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位联系电话"   v-model="jgxybh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位联系人全称"   v-model="yh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位联系人电话"   v-model="yh" auto-grow clearable ></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公安部门对应幢号"   ></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="监管银行名称"  v-model="yszj.yh" :items="$selectList.spfzjjg" item-text="dicvalue" item-value="dicvalue"></bit-select></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管账户"   v-model="yszj.jgyhzh" auto-grow clearable ></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管账号"   v-model="yszj.jged" auto-grow clearable ></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系电话"   v-model="yszj.xkzh" auto-grow clearable ></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系人全称"   v-model="yszj.xmmc" auto-grow clearable ></bit-input></v-col>
+													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系人电话" :disabled="!canEdit"  v-model="yszj.jgxybh" auto-grow clearable ></bit-input></v-col> -->
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位全称"   v-model="yszj.bgqk" auto-grow clearable ></bit-input></v-col>
+													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位联系电话" :disabled="!canEdit"  v-model="yszj.jgxybh" auto-grow clearable ></bit-input></v-col> -->
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位联系人全称"   v-model="yszj.jgxybh" auto-grow clearable ></bit-input></v-col>
+													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位联系人电话" :disabled="!canEdit"  v-model="yszj.lh" auto-grow clearable ></bit-input></v-col> -->
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" disabled style="display:none" v-model="yszj.xh" auto-grow clearable></bit-input></v-col>
 													
 												</v-row>
@@ -807,12 +807,12 @@
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业全称"  v-model="wygl.qqywmc" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业统一信用代码"  v-model="wygl.qqywzzzh" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业资质证号"  v-model="wygl.wyglbadd" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业资质证号"  v-model="wygl.qqywzzzh" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业地址"  v-model="wygl.wyglbadd" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业电话号码"  v-model="wygl.wyglbadd" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业选聘方式"  v-model="wygl.ywxpfs" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="前期物业服务合同签订日期"  v-model="wygl.qqwyhtqdrq" :today="false"></bit-date></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业选聘备案单位"  v-model="wygl.wyxpjg" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业选聘备案单位"  v-model="wygl.bajgmc" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业管理企业选聘备案编号"  v-model="wygl.wyglbabh" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="前期物业管理企业选聘备案日期"  v-model="wygl.wyglbarq" :today="false"></bit-date></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业管理区域四至界线-东至"  v-model="wygl.wygldz" auto-grow clearable></bit-input></v-col>
@@ -859,8 +859,8 @@
 								
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="质量责任保证企业全称"  v-model="zldb.dbqymcbg" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="质量责任保证企业统一信用代码"  v-model="zldb.dbqymc" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="质量责任保证企业全称"  v-model="zldb.dbqymc" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="质量责任保证企业统一信用代码"  v-model="zldb.yezzzch" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="白蚁防治服务协议全称"   v-model="zldb.dbqyjyfw" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="白蚁防治服务协议编号"  v-model="zldb.byfzsldh" auto-grow clearable></bit-input></v-col>
 										
@@ -904,15 +904,11 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="外墙墙体材料"  v-model="ysjn.wqqtcl" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="外墙保温形式"  v-model="ysjn.wqbwxs" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="外墙保温材料种类"   v-model="ysjn.wqbwclzl" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="外墙保温层厚度"  v-model="ysjn.bqbwchd" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="外门窗窗框型材"  v-model="ysjn.wmcckxc" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="外墙保温层厚度（东）"   v-model="ysjn.wmccblcld" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="外墙保温层厚度（西）"  v-model="ysjn.wmccblclx" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="外墙保温层厚度（南）"  v-model="ysjn.wmccblcln" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="外墙保温层厚度（北）"  v-model="ysjn.wmccblclb" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="外墙保温层厚度（东西南墙）"   v-model="ysjn.dxnqbwchd" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="外墙保温层厚度（北墙）"  v-model="ysjn.bqbwchd" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住房能源消耗指标"   v-model="ysjn.zfnyxhzb" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="屋面保温层厚度(mm)"  v-model="ysjn.cmbwchd" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="外门窗窗框型材"  v-model="ysjn.wmcckxc" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="外门窗窗玻璃材料（东）"   v-model="ysjn.wmccblcld" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="外门窗窗玻璃材料（西）"  v-model="ysjn.wmccblclx" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="外门窗窗玻璃材料（南）"  v-model="ysjn.wmccblcln" auto-grow clearable></bit-input></v-col>

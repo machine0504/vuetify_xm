@@ -4,14 +4,14 @@
             <div class='box'>
                 <div class='icon' @click='exit'></div>
                 <div class='title' @click='exit'>
-                    <div class='onee'>
+                    <!-- <div class='onee'>
                         <div class='text1'>{{titelObj.titelTextOneitem}}</div>
                         <div class='circle'>
                             <div class='circle-item'></div>
                         </div>
                         <div class='text2'>{{titelObj.titelTextOneitemtwo}}</div>
-                    </div>
-                    <div class='two'>盐城市不动产一体化交易中心
+                    </div> -->
+                    <div class='two'>盐城市不动产登记网上“一窗办事”平台
                     <span></span></div>
                 </div>
                 <div class='back-button' @click='exit'><div class='img'></div>返回网站首页</div>
@@ -90,6 +90,8 @@
 							disable-filtering
 							disable-sort
               class="elevation-1"
+              
+              no-data-text='无申请'
             >
               <!-- 业务名称 -->
 					    <template v-slot:item.sjywmc="{ item }">
@@ -134,6 +136,8 @@
 							disable-filtering
 							disable-sort
               class="elevation-1"
+              
+              no-data-text='无电子证照'
             >
             <template v-slot:item.btns="{ item }">
               <button class='button-s'  style="margin-left: 5px;" @click="showCardImg(item)">查看</button>
@@ -830,17 +834,18 @@ export default {
  .headerd{
          height: 60px;
          width: 100%;
-         background: #4A9fda;
+         background: #1d87d1;
          padding-bottom: 20px;
          .box{
              width: 1200px;
              height: 60px;
-             padding-top: 10px;
+             display: flex;
              margin-left: auto;
              margin-right: auto;
-              padding-bottom: 10px;
+             align-items: center;
+              
               .icon{
-                   width:40px;
+              width:40px;
               height: 40px;
               float: left;
               background: url('../../../assets/govloginlogo.png');
@@ -869,6 +874,7 @@ export default {
                       float: left;
                       height: 100%;
                      line-height: 16px;
+                    
                   }
                   .circle{
                       width: 10px;
@@ -890,20 +896,22 @@ export default {
                   }
                   }
                   .two{
-                      height: 24px;
-                      font-size: 20px;
-                      line-height: 20px;
+                      height: 40px;
+                      font-size: 24px;
+                      line-height: 40px;
+                      cursor: pointer;
+                       font-weight: 30px;
                       
                   }
               }
               .back-button{
                   height: 26px;
                   box-sizing: border-box;
-                  
+                  cursor: pointer;
                   width: 127px;
                   line-height: 24px;
                   float: left;
-                  margin-top: 7px;
+                 
                   border: 1px solid #d6e5f4;
                   border-radius: 5px;
                   text-align: center;
@@ -911,6 +919,7 @@ export default {
                      color: #d6e5f4;
                   position: relative;
                   padding-left: 22px;
+                  margin-right: 10px;
                   .img{
                       width: 17px;
                       height: 13px;
@@ -923,13 +932,17 @@ export default {
               }
               .right{
                   width: 104px;
-                  height: 40px;
+                  height: 60px;
                   float: right;
-                  line-height: 40px;
+                  line-height: 60px;
                   padding:0 20px;
                   color: #fff;
                   font-size: 14px;
                   cursor: pointer;
+                  
+              }
+              .right:hover{
+                background: #1675b8;
               }
          }
      }

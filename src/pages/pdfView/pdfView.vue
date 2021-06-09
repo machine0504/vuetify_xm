@@ -80,11 +80,10 @@ export default {
 			    responseType: 'arraybuffer'
 			  })
 			  .then(res => {
-         
+         console.log(res.data)
 			    this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
 			      data: res.data
 			    });
-					
 			  });
 		}else if(this.$route.query.pdfUrl){
       console.log(this.$route.query.pdfUrl)
