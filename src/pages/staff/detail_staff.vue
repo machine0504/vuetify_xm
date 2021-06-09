@@ -470,8 +470,8 @@ export default {
 				callback();
 			}
 		},
-        //重新加载输出
-        async reloadHtFn() {
+		//重新加载输出
+		async reloadHtFn() {
 			this.htyl = [];
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
 			let ydjd = '已登将登';
@@ -512,7 +512,7 @@ export default {
 			this.htyl = [];
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
 			let ydjd = '已登将登';
-			let sfkbj = (this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动')?1:0;
+			let sfkbj = (this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&&this.$route.query.type!=='revoke')?1:0;
 			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
 					if (res.htwh) {
 						this.htwh = res.htwh ? res.htwh : [];
@@ -699,7 +699,6 @@ export default {
 						btns:[]
 					}
 				}
-				
 			}
 			
 			
