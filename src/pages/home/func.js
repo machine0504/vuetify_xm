@@ -178,7 +178,7 @@ function menuRouter1(res, grlb, typeArray, shzt) {
 }
 //其它
 function menuRouter2(res, typeArray, shzt) {
-    console.log(res)
+   
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
             if (sunItem.xtmc === '一体化') {
@@ -463,6 +463,7 @@ function showMenu4(typeArray) {
     let liarr = [];
     typeArray.forEach((v) => {
         if (v.name.indexOf('测绘成果备案新建') !== -1 || v.name.indexOf('测绘成果备案注销') !== -1 || v.name.indexOf('幢新建') !== -1 || v.name.indexOf('户新建') !== -1 || v.name.indexOf('期转现新建') !== -1) {
+       
             liarr.push(v);
         }
     });
