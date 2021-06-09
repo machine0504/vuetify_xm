@@ -558,8 +558,10 @@
 													<div class="bit-title"><bit-title title="户信息"></bit-title></div>
 													<v-col cols="8" v-if="open" dense float class="float-right">
 														<v-col  class="" >
-															<v-btn  top float small right max-width="80" class="mr-2 blue lighten-1 float-right"
+															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
 															 rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
+															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
+															 rounded dark @click.stop="exportExcel(item.zxh)">导出拟售单价表</v-btn>
 														</v-col>
 													</v-col>
 											    </v-row>
@@ -1102,6 +1104,43 @@
 					</v-row>
 				</div>
 			</div>
+			<v-dialog  v-model="dialog_xiazai" max-width="290">
+			  <v-card>
+			    <v-card-title class="headline" style="font-size: 30px;color:#929191;">请复制链接使用浏览器打开下载</v-card-title>
+			  
+			    <v-card-text>
+			      <!-- {{allurl}} -->
+			      <v-textarea
+			        solo
+			        name="input-7-4"
+			        label="Solo textarea"
+			        :value="allurl"
+			        id="form_tone"
+			      ></v-textarea>
+				      <!-- <input style="display: none;" type="text" value="form_tone" id="form_tone"> -->
+			    </v-card-text>
+			
+			    <v-card-actions>
+			      <v-spacer></v-spacer>
+			
+			      <v-btn
+			        color="green darken-1"
+			        text
+			        @click="copy"
+			      >
+			        复制
+			      </v-btn>
+			
+			      <v-btn
+			        color="green darken-1"
+			        text
+			        @click="dialog_xiazai = false"
+			      >
+			        取消
+			      </v-btn>
+			    </v-card-actions>
+			  </v-card>
+			</v-dialog>
 		</template>
 		</div>
 
@@ -1134,6 +1173,8 @@ export default {
 			itemsFWXX:{
 			  ywxl:"",
 			},
+			allurl:'',
+			dialog_xiazai:false,
 			versionType: window.baseConfig.versionType,
 			zh1Ix:null,
 			bcysmj:0,
@@ -2306,6 +2347,59 @@ export default {
 				this.zh1Ix = i;
 			} else {
 				this.$message.error("请选择房屋!");
+			}
+		},
+		copy() {
+			var copycode = document.getElementById("form_tone");
+			copycode.select(); // 选择对象
+			document.execCommand("Copy"); // 执行浏览器复制命令
+			this.$message.success("链接复制成功!");
+		},
+		exportExcel(zxh){
+			console.log('zxh',zxh)
+			
+			this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1203_ywbh:${this.ywbh}_zxh:${zxh}`
+			console.log('allurl',this.allurl)
+			
+			function checkMobile() {
+				var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
+						"Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
+						"MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
+						"Opera Mini", "Opera Mobi",
+						"Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
+						"SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
+						"Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
+				var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
+				var user_agent = navigator.userAgent.toString();
+				for (let i = 0; i < pda_user_agent_list.length; i++) {
+					if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
+						return true;
+					}
+				}
+				var appName = navigator.appName.toString();
+				for (let i = 0; i < pda_app_name_list.length; i++) {
+					if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
+						return true;
+					}
+				}
+				return false;
+			}
+			if (checkMobile()) {
+				//移动端------
+				let u = navigator.userAgent;
+				let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+				let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+				if(isAndroid){
+					//这个是安卓操作系统
+					window.location.href = this.allurl;
+				}
+				if(isIOS){
+				  //这个是ios操作系统
+				  this.dialog_xiazai = true;//使用复制链接的方法
+				}
+			}else {
+				//pc端------------
+				window.open(this.allurl);
 			}
 		},
 		quickCreate(value){
