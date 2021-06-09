@@ -560,14 +560,30 @@
 														<v-col  class="" >
 															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
 															 rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
-															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
-															 rounded dark @click.stop="exportExcel(item.zxh)">导出拟售单价表</v-btn>
 														</v-col>
 													</v-col>
 											    </v-row>
 											</template>
 										</v-expansion-panel-header>
 										<v-expansion-panel-content class="panel-content" style="margin-left: -20px;margin-right: -20px;">
+											<!-- 颜色表 -->
+											<div  class="color-div" ref="colorDiv" >
+												<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+												  <v-row align="center" justify="center" cols="4" >
+													  <div class='a-upload'>
+														  <v-btn style="height:1px;color:#888;" @click.stop="exportExcel(item.zxh)">导出拟售单价表</v-btn>
+													  </div>
+												  </v-row>
+												  <v-row align="center" justify="center" cols="4">
+												      <div class='a-upload'>
+												          <label for='shuju'></label>
+												          <input  type="file" id="shuju" @change="uploadFile1($event,zhlist)"
+												             accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
+												              />拟售单价表单上传
+												      </div>
+												  </v-row>
+												</v-row>
+											</div>
 											<v-container fluid>
 											<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
 												<v-col @click="chooseFangBt(i,'all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
@@ -1175,6 +1191,7 @@ export default {
 			},
 			allurl:'',
 			dialog_xiazai:false,
+			fileFirstName:'',
 			versionType: window.baseConfig.versionType,
 			zh1Ix:null,
 			bcysmj:0,
@@ -2349,6 +2366,47 @@ export default {
 				this.$message.error("请选择房屋!");
 			}
 		},
+		async uploadFile1(e,zhlist){
+			let file = e.target.files;
+			file.forEach( (v) => {
+				if (v.type.split("/")[1].indexOf('sheet')!=-1||v.type.split("/")[1].indexOf('excel')!=-1) {
+			      let reader = new FileReader();
+			      reader.readAsDataURL(v);
+			      const that = this;
+			      reader.onload = async function () {
+			        that.valueUrl = this.result;
+			        await that.$http
+			          .post("/saveHuNsdjByBatchImport", {
+			            ywbh: that.ywbh,
+			            fileName: v.name,
+			            fileData: that.valueUrl.split(",")[1]
+			          }).then((res) => {
+						  console.log("res",res);
+						  console.log("this.zhlist",zhlist);
+						  let zlist = zhlist;
+						  if(res.hList){
+							 for(let i = 0; zlist.length > i; i++){
+								for(let j = 0; zlist[i].hlist.length > j; j++){
+									for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
+										for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
+											for(let f = 0; res.hList.length > f; f++){
+												if(zlist[i].hlist[j].c[k].h[l].hxh==res.hList[f].hxh){
+													console.log("===3=====",4);
+													zlist[i].hlist[j].c[k].h[l].nsdj = res.hList[f].nsdj;
+												}
+											}
+										}
+									}
+								}
+							 }
+						  }
+			          });
+			      };
+			  } else {
+			    this.$message.error("上传格式不正确.014MDX");
+			  }
+			});
+		},
 		copy() {
 			var copycode = document.getElementById("form_tone");
 			copycode.select(); // 选择对象
@@ -2528,7 +2586,124 @@ export default {
 			font-size: 22px;
 		}
 	}
-
+	.info-box{
+	   
+	    width: 100%;
+	    .info-box-item{
+	        height: 172px;
+	        width: 100%;
+	        padding-left: 20px;
+	        box-sizing: border-box;
+	        .info-title{
+	            width: 100%;
+	            height: 24px;
+	            span{
+	                  display: inline-block;
+	                  width: 6px;
+	                  
+	                  height: 13px;
+	                  background-color: #FFB25A;
+	                  margin-right: 8px;
+	            }
+	        }
+	        .info-file{
+	            padding: 12px;
+	            margin:  0 40px;
+	           
+	            height: 126px;
+	            box-sizing: border-box;
+	            position: relative;
+	            .input{
+	                position: absolute;
+	                z-index: 10;
+	                left: 12px;
+	                top: 12px;
+	                width: 102px;
+	                height: 102px;
+	                background: none;
+	                cursor: pointer;
+	                input{
+	                    display: none;
+	                }
+	                label{
+	                    display: inline-block;
+	                    width: 100%;
+	                    height: 100%;
+	                   cursor: pointer;
+	                }
+	            }
+	            .upload-file {
+	                width: 102px ;
+	                height: 102px ;
+	                border: 1px dashed #8a8a8a;
+	                padding-top: 0px ;
+	                box-sizing: border-box;
+	                margin-top: 0px ;
+	                border-radius: 10px;
+	                position: relative;
+	               img{
+	                    width: 100px ;
+	                    height: 100px ;
+	               }
+	               .file-title{
+	                   position: absolute;
+	                   bottom: -30px;
+	                   left: 50%;
+	                   height: 30px;
+	                   text-align: center;
+	                   font-size: 16px;
+	                   line-height: 30px;
+	                   width: 200px;
+	                   overflow:hidden;
+	                   text-overflow:ellipsis;
+	                    white-space:nowrap;
+	                   transform: translate(-50%,0);
+	               }
+	               .delete-img{
+	                    position: absolute;
+	                    top:-15px;
+	                    right: -15px;
+	                    width: 30px;
+	                    height: 30px;
+	                    cursor: pointer;
+	               }
+	              
+	              }
+	        }
+	    }
+	}
+	.a-upload {
+	    padding: 4px 10px;
+	    height: 30px;
+	    line-height: 20px;
+	    position: relative;
+	    cursor: pointer;
+	    color: #888;
+	    background: #fafafa;
+	    border: 1px solid #ddd;
+	    border-radius: 4px;
+	    overflow: hidden;
+	    display: inline-block;
+	    *display: inline;
+	    *zoom: 1
+	}
+	
+	.a-upload  input {
+	    position: absolute;
+	    font-size: 100px;
+	    right: 0;
+	    top: 0;
+	    opacity: 0;
+	    filter: alpha(opacity=0);
+	    cursor: pointer
+	}
+	
+	.a-upload:hover {
+	    color: #444;
+	    background: #eee;
+	    border-color: #ccc;
+	    text-decoration: none
+	}
 
 
 	.step{
