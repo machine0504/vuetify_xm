@@ -73,7 +73,7 @@
 
           <v-col cols="12" sm="6">
             <v-textarea
-                disabled
+                :disabled="pagetype!='补登'"
                 dense
                 auto-grow
                 label="订单号"
@@ -481,7 +481,7 @@
 
 export default {
   name: "ahtljsyhpospay",
-  props:['ywbh2','visible'],
+  props:['ywbh2','visible','pagetype'],
   data(){
     return{
       grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
@@ -496,6 +496,7 @@ export default {
       ddh_rules: [(v) => !!v || "订单号不能为空"],
       dzflist:[],//待支付的列表
       yzflist:[],//已支付的列表
+
 
 
       /*websoket 相关参数开始*/
@@ -531,8 +532,10 @@ export default {
       if(!this.isEmpty(this.ywbh)){
 
         await this.getNeedPayMeng(this.ywbh)
-
-        await this.getOrderNo()
+        if('补登'!=this.pagetype){
+          console.log('------->',this.pagetype);
+          await this.getOrderNo()
+        }
 
       }else {
         this.$message.error("业务编号为空")
@@ -568,20 +571,23 @@ export default {
         //echo_websocket.close();
         //处理POS机返回
         let posdata=JSON.parse(evt.data);
+        console.log(typeof (posdata));
         console.log(posdata);
-        console.log(posdata.trantps);
+        console.log(posdata.trantp);
         if(posdata.trantp =='51'){ //签到测试返回
           console.log('aaaa');
           that.$message.info(posdata.rspmes)
         }
 
-        if(posdata.trantp=='01'){//银行卡消费交易
+        if(posdata.trantp=='01'||posdata.trantp=='64'){//01银行卡消费交易   64银行卡补登
           that.posdata = posdata;
+          console.log('银行卡消费交易');
 
           if(that.posdata.rspcde == '00'){//银行卡消费交易成功
+            console.log('银行卡消费交易成功');
             that.successPay=true;
             that.$message.success(posdata.rspmes)
-            that.creditCardSuccess()
+            that.creditCardSuccess(3)
 
           }else {//刷卡支付失败
             //输出交易失败的原因
@@ -805,7 +811,7 @@ export default {
 
     },
     //刷卡成功通知状态为5
-    async creditCardSuccess(){
+    async creditCardSuccess(num){ //调用次数
       let param = {
         ywbh:this.ywbh,
         beanType:"ahTlJsyhPay",
@@ -822,7 +828,12 @@ export default {
       await this.$http.post("/pay/creditCardSuccess",param).then(res=>{
         console.log('creditCardSuccess--------->',res);
         if(res=="操作失败"){
-          this.creditCardSuccess()
+          if(parseInt(num)>0){
+            setTimeout(this.creditCardSuccess(parseInt(num)-1),500)//500毫秒再次执行
+          }else {
+            this.$message.error("刷卡错误，请联系运维人员。")
+          }
+
         }
 
       })

@@ -1,7 +1,7 @@
 <template>
   <div>
     <!--POS机刷卡缴费页面：参数ywbh   支付成功后跳转上一级页面-->
-    <ahtljsyhpospay :ywbh2="ywbh" :visible="ahtljsyhVisible" @returnPage="returnPage"></ahtljsyhpospay>
+    <ahtljsyhpospay :ywbh2="ywbh" :visible="ahtljsyhVisible" :pagetype="pagetype" @returnPage="returnPage"></ahtljsyhpospay>
   </div>
 
 
@@ -18,13 +18,18 @@ export default {
   data(){
     return{
       ywbh:'',//业务编号
-      ahtljsyhVisible:false
+      ahtljsyhVisible:false,
+      pagetype:'支付',
 
 
     };
   },
   async mounted() {
     this.ywbh = this.$route.query.ywbh;
+    let pagetype=this.$route.query.pagetype;
+    if (!this.isEmpty(pagetype)){
+      this.pagetype=pagetype;
+    }
 
     if(!this.isEmpty(this.ywbh)){
       this.pageInit();
