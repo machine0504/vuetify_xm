@@ -757,19 +757,19 @@
 										</v-card-actions> -->
 											<v-card-text class="pa-2 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划批准的项目名称" v-model="yszj.bgqk" auto-grow clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划批准的项目名称" v-model="yszj.lh" auto-grow clearable></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="规划部门编制幢号" v-model="yszj.zbh" :items="zxhItems"  item-text="lh" item-value="zxh"></bit-select></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公安部门对应幢号"  ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="监管银行名称" v-model="yszj.yh" :items="$selectList.spfzjjg" item-text="dicvalue" item-value="dicvalue"></bit-select></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系电话"   v-model="yh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管账户"  v-model="jgyhzh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管账号"   v-model="yszj.jgyhzh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系人全称"   v-model="yh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系人电话"   v-model="yh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位全称"   v-model="jgyhzh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位联系电话"   v-model="jgxybh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位联系人全称"   v-model="yh" auto-grow clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位联系人电话"   v-model="yh" auto-grow clearable ></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公安部门对应幢号"   ></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="监管银行名称"  v-model="yszj.yh" :items="$selectList.spfzjjg" item-text="dicvalue" item-value="dicvalue"></bit-select></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管账户"   v-model="yszj.jgyhzh" auto-grow clearable ></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管账号"   v-model="yszj.jged" auto-grow clearable ></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系电话"   v-model="yszj.xkzh" auto-grow clearable ></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系人全称"   v-model="yszj.xmmc" auto-grow clearable ></bit-input></v-col>
+													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系人电话" :disabled="!canEdit"  v-model="yszj.jgxybh" auto-grow clearable ></bit-input></v-col> -->
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位全称"   v-model="yszj.bgqk" auto-grow clearable ></bit-input></v-col>
+													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位联系电话" :disabled="!canEdit"  v-model="yszj.jgxybh" auto-grow clearable ></bit-input></v-col> -->
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位联系人全称"   v-model="yszj.jgxybh" auto-grow clearable ></bit-input></v-col>
+													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程监理单位联系人电话" :disabled="!canEdit"  v-model="yszj.lh" auto-grow clearable ></bit-input></v-col> -->
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" disabled style="display:none" v-model="yszj.xh" auto-grow clearable></bit-input></v-col>
 													
 												</v-row>
