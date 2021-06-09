@@ -36,9 +36,12 @@
 					class="bit-table"
 					:headers="headers_yhmk"
 					:items="yhmk"
-					:page="+currPageNo"
-					:items-per-page="+pageSize"
-                    hide-default-footer
+					:mobile-breakpoint="959"
+					hide-default-footer
+					fixed-header
+					disable-pagination
+					disable-filtering
+					disable-sort
 				>
 					<template v-slot:item.valueA="{ item }">
 						<template>
@@ -145,7 +148,12 @@
 					class="bit-table"
 					:headers="headers_rk"
 					:items="rk"
-                    hide-default-footer
+					:mobile-breakpoint="959"
+					hide-default-footer
+					fixed-header
+					disable-pagination
+					disable-filtering
+					disable-sort
 				>
 					<template v-slot:item.valueA="{ item }">
 						<template>
@@ -252,7 +260,12 @@
 					class="bit-table"
 					:headers="headers_kj"
 					:items="kj"
-                    hide-default-footer
+					:mobile-breakpoint="959"
+					hide-default-footer
+					fixed-header
+					disable-pagination
+					disable-filtering
+					disable-sort
 				>
 					<template v-slot:item.valueA="{ item }">
 						<template>
@@ -359,7 +372,12 @@
 					class="bit-table"
 					:headers="headers_yfwq"
 					:items="yfwq"
-                    hide-default-footer
+					:mobile-breakpoint="959"
+					hide-default-footer
+					fixed-header
+					disable-pagination
+					disable-filtering
+					disable-sort
 				>
 					<template v-slot:item.valueA="{ item }">
 						<template>
@@ -505,7 +523,12 @@
 					class="bit-table"
 					:headers="headers_sc"
 					:items="sc"
-                    hide-default-footer
+					:mobile-breakpoint="959"
+					hide-default-footer
+					fixed-header
+					disable-pagination
+					disable-filtering
+					disable-sort
 				>
 					<template v-slot:item.valueA="{ item }">
 						<template>

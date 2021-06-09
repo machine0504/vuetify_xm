@@ -42,7 +42,7 @@
 			<v-divider class="mx-3"></v-divider> -->
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
-				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems" item-key="zxh"
+				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems" item-key="zxh" :mobile-breakpoint="959"
 				 no-data-text="未查询到任何数据" :show-select="showSelect && ywxh==7953 && activeBtn == -1" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,100]}"
 				 @update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage"
 				 disable-sort>

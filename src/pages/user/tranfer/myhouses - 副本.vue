@@ -31,11 +31,12 @@
 					:headers="headers"
 					:items="listData"
 					item-key="uuid"
-					:page="pageData.currPageNo"
-					:items-per-page="this.listData.length"
-					
+					:mobile-breakpoint="959"
 					hide-default-footer
 					fixed-header
+					disable-pagination
+					disable-filtering
+					disable-sort
 					:show-select="showSelect"
 					:single-select="false"
 					v-model="selected"

@@ -676,6 +676,7 @@ export default {
                   zjmc: that.wjmc,
                   imgdata: that.valueUrl.split(",")[1],
                   suffix: "pdf",
+                  sjly:"现场拍摄"
                 })
                 .then((res) => {
                   that.uoloadList.push(res);
@@ -698,6 +699,7 @@ export default {
           ywbh: this.ywbh,
           zjmc: this.wjmc,
           imgdata: dataURL,
+          sjly:"现场拍摄"
         })
         .then((res) => {
           this.uoloadList.push(res);

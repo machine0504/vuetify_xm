@@ -83,11 +83,18 @@
             <v-data-table
               :headers="headers"
               :items="listData"
-              :page="pageData.currPageNo"
-              :items-per-page="this.listData.length"
+							:mobile-breakpoint="959"
+							hide-default-footer
+							fixed-header
+							disable-pagination
+							disable-filtering
+							disable-sort
               class="elevation-1"
+<<<<<<< HEAD
               hide-default-footer
               no-data-text='无申请'
+=======
+>>>>>>> 0f64241bba213b20de846fc11746200487a059f6
             >
               <!-- 业务名称 -->
 					    <template v-slot:item.sjywmc="{ item }">
@@ -125,9 +132,18 @@
            <v-data-table
               :headers="imgHeaders"
               :items="cardImgArr"
+							:mobile-breakpoint="959"
+							hide-default-footer
+							fixed-header
+							disable-pagination
+							disable-filtering
+							disable-sort
               class="elevation-1"
+<<<<<<< HEAD
               hide-default-footer
               no-data-text='无电子证照'
+=======
+>>>>>>> 0f64241bba213b20de846fc11746200487a059f6
             >
             <template v-slot:item.btns="{ item }">
               <button class='button-s'  style="margin-left: 5px;" @click="showCardImg(item)">查看</button>

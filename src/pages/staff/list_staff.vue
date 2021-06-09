@@ -63,10 +63,12 @@
 					:headers="headers"
 					:items="listData"
 					item-key="uuid"
-					:page="pageData.currPageNo"
-					:items-per-page="this.listData.length"
+					:mobile-breakpoint="959"
 					hide-default-footer
 					fixed-header
+					disable-pagination
+					disable-filtering
+					disable-sort
 					:show-select="showSelect"
 					:single-select="false"
 					v-model="selected"
@@ -424,11 +426,10 @@ export default {
 					this.listData = [...this.listData,...res.filter(val => {val.uuid = this.$bit.uuid();return val;})];
 				}else{
 					this.listData = res.filter(val => {val.uuid = this.$bit.uuid();return val;});
-					this.isLoad = false;
 				}
-				await this.$loading.hide();
+				this.isLoad = false;
 				this.listLoad = false;
-				
+				await this.$loading.hide();
 			});
 		},
 		//期房获取数据

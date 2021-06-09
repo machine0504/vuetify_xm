@@ -77,7 +77,7 @@
 											:required="canEdit()"
 											uppercase
 											auto-grow
-											label="成交价格"
+											label="成交价格1"
 											v-model="data.yd_ql.syq[0].cjjg"
 											suffix="元"
 											:rules="canEdit()?nsdjRules():[]"
@@ -147,7 +147,7 @@
 											uppercase
 											auto-grow
 											label="出租价格"
-											v-model="data.yd_ql.syq[0].cjjg"
+											v-model="data.yd_ql.yyq[0].cjjg"
 											suffix="元"
 											:rules="formRules.moneyRules"
 										></bit-input>

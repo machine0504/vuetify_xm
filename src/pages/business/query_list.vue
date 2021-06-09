@@ -49,12 +49,13 @@
 				:headers="headers"
 				:items="listData"
 				item-key="uuid"
-				fixed-header
 				:height="resultRefH-1"
+				:mobile-breakpoint="959"
+				hide-default-footer
+				fixed-header
 				disable-pagination
 				disable-filtering
 				disable-sort
-				hide-default-footer
 				v-tablePullLoading:[listLoad]="pullLoadingFn"
 				>
 				<!-- 多选 -->

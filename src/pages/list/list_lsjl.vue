@@ -33,10 +33,12 @@
 					:headers="headers"
 					:items="listData"
 					item-key="uuid"
-					:page="pageData.currPageNo"
-					:items-per-page="this.listData.length"
+					:mobile-breakpoint="959"
 					hide-default-footer
 					fixed-header
+					disable-pagination
+					disable-filtering
+					disable-sort
 					:show-select="showSelect"
 					:single-select="false"
 					v-model="selected"
@@ -48,10 +50,24 @@
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
 						<span style="width: 0 !important;"></span>
-						<template v-if="isFQRFn(item)">
+						<template v-if="isFQRFn(item)&&versionType.indexOf('盐城')!=-1">
 							<template v-if="(lcArr.indexOf(item.hdmc)!=-1&&item.llywmc.indexOf('预售许可')==-1&&item.llywmc.indexOf('现售许可')==-1) && ((item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是')))">
 								<v-btn class="ml-1 l0" color="error" @click="revokeFn2(item)" >
 									撤件
+									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+								</v-btn>
+							</template>
+						</template>
+						<template v-if="isFQRFn(item)&&versionType.indexOf('盐城')==-1">
+							<template v-if="item.hdmc == '申请'">
+								<v-btn class="ml-1 l0" color="error" @click="cancelFn(item)" >
+									取消
+									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+								</v-btn>
+							</template>
+							<template v-if="(item.hdmc == '受理') && ((item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是')))">
+								<v-btn class="ml-1 l0" color="error" @click="revokeFn(item)" >
+									撤回
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 								</v-btn>
 							</template>

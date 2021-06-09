@@ -111,7 +111,7 @@ export default {
       passworld: "",
       Pasrules: [
         (v) => !!v || "密码不能为空",
-        (v) => (v && v.length <= 12 && v.length >= 6) || "密码长度应在6-12位",
+          v => (v  && v.length >= 8 &&/^(?![A-Za-z0-9]+$)(?![a-z0-9\W]+$)(?![A-Za-z\W]+$)(?![A-Z0-9\W]+$)[a-zA-Z0-9\W]{8,}$/.test(v)) || "密码由8位以上数字、大小写字母、特殊字符组成",
       ],
     };
   },
@@ -147,6 +147,7 @@ export default {
             password: this.passworld,
           }).then(async (res1) => {
             this.$message.success("修改成功");
+            // await this.$router.replace("/login");
             await loginApi({
               account: this.mobilePhone,
               password: this.passworld,
@@ -154,10 +155,10 @@ export default {
               await this.$bit.storage.clear();
               await this.$bit.session.clear();
               await this.$bit.storage.setItem("isLogin", true);
-              await this.$bit.storage.setItem("isToken", res2);
+              await this.$bit.storage.setItem("isToken", JSON.parse(res2).token);
               let isLogin = Boolean(localStorage["isLogin"]);
               await this.$store.commit("isLogin", isLogin);
-              await this.$store.commit("isToken", res2);
+              await this.$store.commit("isToken", JSON.parse(res2).token);
               //获取用户信息
               this.$api.getGrInfo().then(async (res3) => {
                 //存到vuex
@@ -166,6 +167,7 @@ export default {
                 await this.$router.replace("/index");
               });
             });
+
           });
         });
       }
@@ -194,4 +196,5 @@ export default {
 .slide-verify-slider-mask {
   background: #64b5f6 !important;
 }
+
 </style>

@@ -22,11 +22,12 @@
 					:headers="headers"
 					:items="listData"
 					item-key="hdjdydm"
-					:page="pageData.currPageNo"
-					:items-per-page="pageData.pageSize"
-					
+					:mobile-breakpoint="959"
 					hide-default-footer
 					fixed-header
+					disable-pagination
+					disable-filtering
+					disable-sort
 				>
 					<!-- 业务名称 -->
 					<template v-slot:item.sjywmc="{ item }">

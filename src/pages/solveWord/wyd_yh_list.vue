@@ -33,11 +33,12 @@
             :headers="headers"
             :items="listData"
             item-key="xh"
-            :page="pageData.currPageNo"
-            :items-per-page="pageData.pageSize"
-            
+            :mobile-breakpoint="959"
             hide-default-footer
             fixed-header
+            disable-pagination
+            disable-filtering
+            disable-sort
         >
           <!-- 解答时间 -->
           <template v-slot:item.jdsj="{ item }">

@@ -192,7 +192,14 @@
         align-items: center;
       "
     >
-      <v-chip class="ma-2" color="pink" label text-color="white" large>
+      <v-chip
+        class="ma-2"
+        color="pink"
+        label
+        text-color="white"
+        large
+        @click="lanyaSet"
+      >
         <v-icon left> mdi-cards-heart </v-icon>
         很高兴为您服务
       </v-chip>
@@ -370,6 +377,12 @@ export default {
     editFn() {
       this.dialog = true;
     },
+    //蓝牙设置页面
+    lanyaSet() {
+      if (window.cordova) {
+        window.cordova.plugins.InvsBle.InvsBle("set");
+      }
+    },
     //保存设置内容
     saveFn() {
       this.dialog = false;
@@ -398,7 +411,7 @@ export default {
     async signature(name, conn, uuid, grInfo) {
       if (window.cordova) {
         if (name == "signature") {
-          await this.$signature({name:name})
+          await this.$signature({ name: name })
             .then(async (res) => {
               this.wsserver.send(
                 { uuid: conn.uuid },
@@ -476,14 +489,38 @@ export default {
     },
     async cardOCR(name, conn, uuid) {
       if (window.cordova) {
-        this.$router.push({
-          path: `/cardOCR`,
-          query: {
-            name: name,
-            uuid: conn.uuid,
-            uuid1: uuid,
+        // this.$router.push({
+        //   path: `/cardOCR`,
+        //   query: {
+        //     name: name,
+        //     uuid: conn.uuid,
+        //     uuid1: uuid,
+        //   },
+        // });
+        //调用蓝牙读卡设备
+        const that = this;
+        window.cordova.plugins.InvsBle.InvsBle(
+          "duka",
+          function (res) {
+                  that.wsserver.send(
+                    { uuid: conn.uuid },
+                    JSON.stringify({
+                      name: name,
+                      value: {
+                        grqch: JSON.parse(res).data.name,
+                        zjhm: JSON.parse(res).data.idNo,
+                        zjlb: "居民身份证",
+                        dz:JSON.parse(res).data.address
+                      },
+                      uuid: uuid,
+                    })
+                  );
           },
-        });
+          function (error) {
+            // alert("duka失败:" + error);
+            that.$message.error(error)
+          }
+        );
       }
     },
     async gozf(conn, ywbh, uuid) {
