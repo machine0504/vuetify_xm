@@ -299,7 +299,31 @@ export default {
 		},
 		//撤件 预售许可/现售许可暂无撤件
 		async revokeFn2(item) {
-			if (item.llywmc.indexOf('现房') != -1) {
+			if(this.$bit.isStaffFn()==='是'){
+				await this.$confirm(`确定发起撤件?业务编号:${item.ywbh}`,[
+					{
+						text:'暂不撤回'
+					},
+					{
+						text:'发起撤件',
+						onPress:async ()=>{
+							await this.$loading.show();
+							await this.$bit.revokeFn(item.ywbh,item.ywmcxh,{hdwzh:item.hdmc=='申请'?'首活动':''},'工作人员').then(async res=>{
+								await this.$loading.hide();
+								await this.$confirm('撤回成功!', [
+									{
+										text: '知道了',
+										onPress: async () => {
+											await this.$loading.show();
+											await this.getListDataFn();
+										}
+									}
+								]);
+							});
+						}
+					}
+				])
+			}else if (item.llywmc.indexOf('现房') != -1) {
 				this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh, type: 'revoke' });
 			} else if (item.llywmc.indexOf('期房') != -1) {
 				this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.ywmcxh, type: 'revoke' });
