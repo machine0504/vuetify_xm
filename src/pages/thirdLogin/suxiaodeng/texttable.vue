@@ -34,14 +34,8 @@ export default {
              infoarr:[1,2],
              textArr:['首页','政策法规'],
               listInfoOne:[
-                
-                 {title:'江苏省自然资源厅关于贯彻落实“多审合一、多证合一”改革要求的通知',date:'2021-06-04',type:2,cc:'政策1'},
-                 {title:'江苏省自然资源厅关于推进矿产资源管理改革若干事项的通知',date:'2021-06-04',type:2,cc:'政策3'}
                 ],
-                 listInfotwo:[
-               {title:'盐城市应急电源（UPS）全套设备及5年质保项目采购代理服务招标公告',date:'2021-06-02',type:2,cc:'公告1'},
-                 {title:'盐城市国土空间规划“一张图”决策平台项目采购代理服务招标公告',date:'2021-05-31',type:2,cc:'公告2'},
-                 {title:'盐城市不动产登记交易综合服务大厅互联网项目竞争性磋商采购公告',date:'2021-05-24',type:2,cc:'公告3'},
+              listInfotwo:[
                 ],
         }
     },
@@ -53,7 +47,7 @@ export default {
             this.textArr[1] = '政策法规'
             this.infoarr = this.listInfoOne
         }
-        
+        this.initinfo()
     },
     methods:{
         openInfo(item){
@@ -62,7 +56,8 @@ export default {
           type: item.type,
           date:item.date,
           title:item.title,
-          cc:item.cc
+          cc:item.cc,
+          pdfid:item.pdfId||''
        }
        })
     },
@@ -70,11 +65,13 @@ export default {
         let type =this.$route.query.type
         this.$http.get(`/file/getAllPdf?type=${type}&pageSize=${10}&pageNumber=${1}`
                 ).then(res=>{
+                    this.infoarr = []
                      res.forEach(item=>{
                         let obj = {
-                            title : item.title,
+                             title : item.title,
                             date:item.yybh.slice(0,4)+'-'+item.yybh.slice(4,6)+'-'+item.yybh.slice(6,8),
-                            type:2
+                            type:1,
+                            pdfId:item.pdfId||''
                         }
                          this.infoarr.push(obj)
                     })

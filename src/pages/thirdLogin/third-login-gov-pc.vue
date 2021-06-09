@@ -3,7 +3,11 @@
         <!-- 头部标题部分 -->
         <div class='tabbar-box'>
             <div class='content'>
-                <div class='logo-box'></div>
+                <div class='title-logo'>
+                     <div class='logo-box'></div>
+                     <div class='title-boxtwo'></div>
+                </div>
+               
                 <div class='tab-button'>
                     <div class='right' @click='enterUser'>用户中心</div>
                     <!-- <div class='right' @click='intext'>政策通告</div>  -->
@@ -11,17 +15,7 @@
                      
                      
                 </div>
-                <!-- <div class='logo'></div>
-                <div class='title-box'>
-                    <div class='titel-box-one'>
-                        <div class='text1'>{{titelObj.titelTextOneitem}}</div>
-                        <div class='circle'>
-                            <div class='circle-item'></div>
-                        </div>
-                        <div class='text2'>{{titelObj.titelTextOneitemtwo}}</div>
-                    </div>
-                    <div class='titel-box-two'>{{titelObj.titelTextTwo}}</div>
-                </div> -->
+            
             </div>
         </div>
         
@@ -138,7 +132,7 @@
                          <span class='more' style='float:right' @click='openWeb(1)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
                     </div>
                     <div class='ul-li ui-li-item' v-for='item in listInfoOne' :key='item.url' @click='openInfo(item)'>
-                        <span style='float:left'>{{item.title}}</span>
+                        <span class='ui-li-item-text' style='float:left'>{{item.title}}</span>
                          <span style='float:right;color:#999'>{{item.date}}</span>
                     </div>
                 </div>
@@ -148,8 +142,8 @@
                          <span class='more' style='float:right' @click='openWeb(2)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
                     </div>
                      <div class='ul-li ui-li-item' v-for='item in listInfotwo' :key='item.url' @click='openInfo(item)'>
-                        <span style='float:left'>{{item.title}}</span>
-                         <span style='float:right;color:#999'>{{item.date}}</span>
+                        <span class='ui-li-item-text' style='float:left'>{{item.title}}</span>
+                        <span style='float:right;color:#999'>{{item.date}}</span>
                     </div>
                    
                  </div>
@@ -187,14 +181,10 @@ export default {
             dqCity:'',
              listInfoOne:[
                 
-                 {title:'江苏省自然资源厅关于贯彻落实“多审合一、多证合一”改革要求的通知',date:'2021-06-04',type:2,cc:'政策1'},
-                 {title:'江苏省自然资源厅关于推进矿产资源管理改革若干事项的通知',date:'2021-06-04',type:2,cc:'政策3'}
+                
                 ],
                 
             listInfotwo:[
-               {title:'盐城市应急电源（UPS）全套设备及5年质保项目采购代理服务招标公告',date:'2021-06-02',type:2,cc:'公告1'},
-                 {title:'盐城市国土空间规划“一张图”决策平台项目采购代理服务招标公告',date:'2021-05-31',type:2,cc:'公告2'},
-                 {title:'盐城市不动产登记交易综合服务大厅互联网项目竞争性磋商采购公告',date:'2021-05-24',type:2,cc:'公告3'},
                 ],
 
             userInfo:null
@@ -205,7 +195,7 @@ export default {
          if(localStorage.getItem('_userinfo')){
               this.userInfo = JSON.parse(localStorage.getItem('_userinfo'))
          }
-         //this.infoInit()
+         this.infoInit()
     },
     methods:{
         infoInit(){
@@ -217,7 +207,8 @@ export default {
                         let obj = {
                             title : item.title,
                             date:item.yybh.slice(0,4)+'-'+item.yybh.slice(4,6)+'-'+item.yybh.slice(6,8),
-                            type:1
+                            type:1,
+                            pdfId:item.pdfId||''
                         }
                         this.listInfotwo.push(obj)
                     })
@@ -225,12 +216,13 @@ export default {
                 })
             this.$http.get(`/file/getAllPdf?type=${2}&pageSize=${3}&pageNumber=${1}`
                 ).then(res=>{
-            
+                    this.listInfoOne = []
                    res.forEach(item=>{
                         let obj = {
                             title : item.title,
                             date:item.yybh.slice(0,4)+'-'+item.yybh.slice(4,6)+'-'+item.yybh.slice(6,8),
-                            type:2
+                            type:2,
+                            pdfId:item.pdfId||''
                         }
                         this.listInfoOne.push(obj)
                     })
@@ -348,7 +340,8 @@ export default {
           type: item.type,
           date:item.date,
           title:item.title,
-          cc:item.cc
+          cc:item.cc,
+          pdfid:item.pdfId||''
        }
        })
     },
@@ -413,17 +406,31 @@ html{
           margin-right: auto;
           height: 120px;
           box-sizing: border-box;
-          padding-top:33px;
+          .title-logo{
+              height: 120px;
+              float: left;
+              display: flex;
+              align-items: center;
+          }
+          .title-boxtwo{
+              width: 643px;
+              height: 60px;
+               background: url('../../assets/盐城字标.png')  ;
+               float: left;
+               margin-left: 5px;
+          }
           .logo-box{
-              width: 734px;
-              height: 54px;
-              background: url('../../assets/login-logo.png');
+              width: 60px;
+              height: 60px;
+              background: url('../../assets/govloginlogo.png')  ;
+               background-size:60px 60px;
               float: left;
           }
           .tab-button{
-              height: 54px;
+              height: 120px;
               float: right;
-              padding-top: 6px;
+              padding-bottom: 39px;
+              padding-top: 39px;
               box-sizing: border-box;
               .right{
                   width: 90px;
@@ -454,57 +461,7 @@ html{
                   background-size:66px 66px;
 
           }
-          .title-box{
-              height: 70px;
-              width: 800px;
-              float: left;
-              padding-left: 20px;
-              .titel-box-one{
-                  
-                  height: 26px;
-                  line-height: 26px;
-                  color: #4A9fda;
-                  font-size: 20px;
-                  letter-spacing:3px;
-                 
-                  .text1{
-                      float: left;
-                      height: 100%;
-                      line-height: 26px;
-                  }
-                  .text2{
-                      float: left;
-                      height: 100%;
-                      line-height: 26px;
-                  }
-                  .circle{
-                      width: 10px;
-                      height: 100%;
-                      float: left;
-                      display: flex;
-                      justify-content: center;
-                      align-items: center;
-                      margin-right: 3px;
-                      .circle-item{
-                          width: 6px;
-                          height: 6px;
-                          background: #4A9fda;
-                          border-radius: 50%;
-                      }
-            
-                      
-                  }
-              }
-              .titel-box-two{
-                  height: 40px;
-                  line-height: 40px;
-                  color: #000;
-                  font-size: 30px;
-                  
-                  letter-spacing:1px;
-                  text-align: left;
-              }
-          }
+         
       }
   }
   .content-box{
@@ -771,7 +728,16 @@ html{
                   border-bottom: 1px dashed #d0d5da;
                   font-size: 14px;
                  cursor: pointer;
+                
               }
+               .ui-li-item-text{
+                     display: block;
+                     width: 450px;
+                     overflow: hidden;
+                     height: 100%;
+                     text-overflow:ellipsis;
+                     white-space: nowrap;
+                 }
               .ui-li-item :hover{
                   color: #4a9fda;
               }

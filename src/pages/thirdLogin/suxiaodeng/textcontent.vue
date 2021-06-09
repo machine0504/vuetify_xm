@@ -18,7 +18,8 @@
             <span>作者：盐城市国土自然资源和规划局</span>
             </div>
             
-             <img :src='src' class='img' >
+             <!-- <img :src='src' class='img' > -->
+             <div :id="`demo_${uuid}`"></div>
             
         </div>
        
@@ -41,6 +42,7 @@ export default {
         return {
              infoarr:[1,2],
              textArr:['首页','政策法规','测试文件'],
+             	uuid:this.$bit.uuid(),
              date:'',
              type:null,
              baseurl:'',
@@ -70,12 +72,14 @@ export default {
                  cc:'公告3',
              },],
              ceshicc:'',
-             src:""
+             src:"",
+             pdfid:''
         }
     },
     mounted(){
         this.textArr[2] = this.$route.query.title
         this.date = this.$route.query.date
+        this.pdfid = this.$route.query.pdfid
         this.imgarr.forEach(item=>{
             if(item.cc==this.$route.query.cc){
                 this.src=item.img
@@ -86,29 +90,35 @@ export default {
         }else{
             this.textArr[1] = '政策法规'
         }
-       // this.infoInit(this.type)
+     
+      
+        this.initceshi()
     },
     methods:{
-        infoInit(type){
-            
-            this.$http.get(`/file/getAllPdf?type=${type}&pageSize=${10}&pageNumber=${1}`
-                ).then(res=>{
-                    res.forEach(item=>{
-                        if(item.title == this.textArr[2]){
-                            this.baseurl = item.pdfData
-                            this.pdfh5 = new Pdfh5(`#demo`, {
-			                 data: item.pdfData
-			             });
-                        }
-                    })
+        initceshi(){
+        let a =  window.location.href.split('//')[1].split('/')[0]
+        let arrhref =''
+        if( window.location.href.split('//')[1].split('/')[0]=='localhost:8080'){
+           arrhref = window.baseConfig.baseUrl+'/file/getPdfStream?wjxh='+this.pdfid
+        }else{
+           arrhref = "http://"+a+'/ii-ui/file/getPdfStream?wjxh=' +this.pafid
+        }
+            axios.get(arrhref, {
+                responseType: 'arraybuffer'
                 })
-        },
+                .then(res => {
+                this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+                    data: res.data
+                });
+                });
+        }
     }
 
 }
 </script>
 
 <style lang="scss" scoped>
+@import './pdfh5.css';
 .biaoji{
          height: 40px;
          width: 1200px;

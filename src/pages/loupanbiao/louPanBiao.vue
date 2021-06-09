@@ -531,6 +531,7 @@ export default {
       });
     },
     getlpb(){
+      console.log(this.queryData)
       this.$http.post("/businesslpb/getlpb", this.queryData).then(res => {
         console.log("getlpb=====");
         console.log(res);
@@ -875,7 +876,8 @@ export default {
 			let timer = setTimeout(()=>{
 				clearTimeout(timer);
 				this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  - this.$refs.colorDiv.offsetHeight - this.$refs.tipDiv.offsetHeight - this.$refs.topDiv.offsetHeight-12;
-			},0)
+		     console.log(	this.carouselHeight)
+    },0)
 			
 		},
 		//获取经纪人信息
