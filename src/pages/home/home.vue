@@ -654,9 +654,6 @@ export default {
               arrdata=setting(e.dwinfo.dwlb,arrdata)
               arrdata=spellRow(arrdata)
               let homedata=indexdata().zj
-              if(this.versionType.indexOf('重庆')!=-1){
-
-              }
               arrdata.forEach((v) => {
                 if (
                   v.name.indexOf("测绘成果备案新建")!==-1||
