@@ -336,6 +336,7 @@ const numUppercase = ( num ) => {
 //房屋分组
 const housesGroupFn = ( data ) => {
 	//去重
+	
 	let unique = function( arr ) {
 		for ( let j = 0, len = arr.length; j < len; j++ ) {
 			for ( let v = j + 1; v < len; v++ ) {

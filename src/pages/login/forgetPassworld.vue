@@ -28,13 +28,13 @@
               :maxlength="6"
               dense
             ></v-text-field>
-
             <v-btn
+              style="color: #fff"
               depressed
               color="#64b5f6"
               @click="getNoteCode1"
               ripple
-              dark
+              :disabled="!check_phone || !canSendCode"
               >{{ noteCodeText }}</v-btn
             >
           </v-col>
@@ -52,6 +52,19 @@
               @click:append="pasShow = !pasShow"
             ></v-text-field>
           </v-col>
+          <v-col cols="12" sm="6">
+            <v-text-field
+              dense
+              prepend-icon="mdi-lock-check"
+              placeholder="请确认登录密码"
+              color="#9575cd"
+              v-model="passworldSet"
+              :rules="Pasrules"
+              :append-icon="pasShowSet ? 'mdi-eye' : 'mdi-eye-off'"
+              :type="pasShowSet ? 'text' : 'password'"
+              @click:append="pasShowSet = !pasShowSet"
+            ></v-text-field>
+          </v-col>
         </v-row>
       </v-form>
       <v-row justify="center">
@@ -67,14 +80,18 @@
         >
       </v-row>
       <v-row justify="center">
+          <vue-simple-verify ref="verify" @success="success" />
+      </v-row>
+      <v-row justify="center">
         <v-btn
           class="ma-2"
           color="#64b5f6"
-          dark
+          style="color:#fff"
           ripple
           large
           min-width="250"
           @click="goPage"
+          :disabled="!hdyz"
           >确定</v-btn
         >
       </v-row>
@@ -91,7 +108,7 @@ import {
 export default {
   data() {
     return {
-      isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
+      isBaoJi: window.baseConfig.versionType.indexOf("宝鸡") != -1,
       dialog: false,
       msg: "",
       text: "向右滑",
@@ -99,6 +116,7 @@ export default {
       h: 250,
       valid: true,
       pasShow: false,
+      pasShowSet: false,
       noteCodeText: "点击获取",
       mobilePhone: "",
       uuid: "",
@@ -109,14 +127,37 @@ export default {
       noteCode: "",
       Cardrules: [(v) => !!v || "验证码不能为空"],
       passworld: "",
+      passworldSet: "",
       Pasrules: [
         (v) => !!v || "密码不能为空",
-          v => (v  && v.length >= 8 &&/^(?![A-Za-z0-9]+$)(?![a-z0-9\W]+$)(?![A-Za-z\W]+$)(?![A-Z0-9\W]+$)[a-zA-Z0-9\W]{8,}$/.test(v)) || "密码由8位以上数字、大小写字母、特殊字符组成",
+        (v) =>
+          (v &&
+            v.length >= 8 &&
+            /^(?![A-Za-z0-9]+$)(?![a-z0-9\W]+$)(?![A-Za-z\W]+$)(?![A-Z0-9\W]+$)[a-zA-Z0-9\W]{8,}$/.test(
+              v
+            )) ||
+          "密码由8位以上数字、大小写字母、特殊字符组成",
       ],
+      //滑动验证成功
+      hdyz:false
     };
   },
   created() {},
+  computed: {
+    //检查手机号是否输入正确或后台验证手机号是否能够注册
+    check_phone() {
+      return /^1[3456789]\d{9}$/.test(this.mobilePhone);
+    },
+    //检查能否发送短信验证码
+    canSendCode() {
+      return this.noteCodeText == "重新获取" || this.noteCodeText == "点击获取";
+    },
+  },
   methods: {
+    //滑动验证
+    success(){
+      this.hdyz=true
+    },
     getNoteCode1() {
       getNoteCode({ phone: this.mobilePhone }).then((resp) => {
         this.$message.success("发送成功");
@@ -137,37 +178,49 @@ export default {
     },
     async goPage() {
       if (this.$refs.form.validate()) {
-        await checkNoteCode({
-          phone: this.mobilePhone,
-          uuid: this.uuid,
-          code: this.noteCode,
-        }).then(async (res) => {
-          await changePassworldApi({
-            uuid: res,
-            password: this.passworld,
-          }).then(async (res1) => {
-            this.$message.success("修改成功");
-            await loginApi({
-              account: this.mobilePhone,
+        if (this.passworld == this.passworldSet) {
+          await checkNoteCode({
+            phone: this.mobilePhone,
+            uuid: this.uuid,
+            code: this.noteCode,
+          }).then(async (res) => {
+            await changePassworldApi({
+              uuid: res,
               password: this.passworld,
-            }).then(async (res2) => {
-              await this.$bit.storage.clear();
-              await this.$bit.session.clear();
-              await this.$bit.storage.setItem("isLogin", true);
-              await this.$bit.storage.setItem("isToken", res2);
-              let isLogin = Boolean(localStorage["isLogin"]);
-              await this.$store.commit("isLogin", isLogin);
-              await this.$store.commit("isToken", res2);
-              //获取用户信息
-              this.$api.getGrInfo().then(async (res3) => {
-                //存到vuex
-                res3.userinfo.dqdwlb = res3.dqdwlb[0].dwlb;
-                await this.$store.commit("userInfo/set", res3);
-                await this.$router.replace("/index");
+            }).then(async (res1) => {
+              this.$message.success("修改成功");
+              // await this.$router.replace("/login");
+              await loginApi({
+                account: this.mobilePhone,
+                password: this.passworld,
+              }).then(async (res2) => {
+                await this.$bit.storage.clear();
+                await this.$bit.session.clear();
+                await this.$bit.storage.setItem("isLogin", true);
+                await this.$bit.storage.setItem(
+                  "isToken",
+                  JSON.parse(res2).token
+                );
+                let isLogin = Boolean(localStorage["isLogin"]);
+                await this.$store.commit("isLogin", isLogin);
+                await this.$store.commit("isToken", JSON.parse(res2).token);
+                //获取用户信息
+                this.$api.getGrInfo().then(async (res3) => {
+                  //存到vuex
+                  res3.userinfo.dqdwlb = res3.dqdwlb[0].dwlb;
+                  await this.$store.commit("userInfo/set", res3);
+                  await this.$router.replace("/index");
+                });
               });
             });
           });
-        });
+        } else {
+          this.$confirm("密码不一致,请检查!", [
+            {
+              text: "知道了",
+            },
+          ]);
+        }
       }
     },
   },

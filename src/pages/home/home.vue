@@ -119,7 +119,7 @@
 			    src="../../assets/worklist.svg"
 			    lazy-src="../../assets/loading.gif"
 			  ></v-img>
-			  <span class="icon-text">预售许可反馈</span>
+			  <span class="icon-text">{{versionType.indexOf('重庆')!=-1?'销售计划反馈':'预售许可反馈'}}</span>
 			</v-col>
             <!-- 住建房管的交易类查询图标 -->
             <v-col
@@ -650,9 +650,10 @@ export default {
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               // this.expanArray = spellRow(this.expanArray);
+              //菜单名称修改
+              arrdata=setting(e.dwinfo.dwlb,arrdata)
               arrdata=spellRow(arrdata)
               let homedata=indexdata().zj
-              console.log(homedata)
               arrdata.forEach((v) => {
                 if (
                   v.name.indexOf("测绘成果备案新建")!==-1||
@@ -778,7 +779,18 @@ export default {
                   homedata[9].data.push(v);
                 }
                 else{
-                  homedata[10].data.push(v);
+                  if(this.versionType.indexOf('重庆')!=-1){
+                    if (
+                      v.name.indexOf("销售计划新建")!==-1||
+                      v.name.indexOf("销售计划注销")!==-1
+                    ) {
+                      homedata[1].data[0].data.push(v);
+                    } else{
+                      homedata[10].data.push(v);
+                    }
+                  }else{
+                    homedata[10].data.push(v);
+                  }
                 }
               });
               let testdata=[]
@@ -960,59 +972,66 @@ export default {
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
-              //this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
-              //
+              arrdata=setting(e.dwinfo.dwlb,arrdata)
               //this.expanArray = spellRow(this.expanArray);
               arrdata=spellRow(arrdata)
               let homedata=indexdata().kfqy
               //页面分组
-              arrdata.forEach((v) => {
-                if (
-                  v.name === "预售许可新建" ||
-                  v.name === "预售许可注销" ||
-                  v.name === "期房买卖" ||
-                  v.name === "期房买卖抵(买卖)" ||
-                  v.name === "期房开发企业更名" ||
-                  v.name === "期房开发企业更物" ||
-                  v.name === "期房开发企业更内容" ||
-                  v.name === "在建工程抵押" ||
-                  v.name === "期房租赁" ||
-                  v.name === "期房解抵买卖" ||
-                  v.name === "期房解抵买卖抵"||
-                  v.name === "在建工程最高额抵押"
-                ) {
-                  homedata[0].data.push(v);
-                } else if (
-                  v.name === "现售许可新建" ||
-                  v.name === "现售许可注销" ||
-                  v.name === "现房买卖" ||
-                  v.name === "现房买卖抵(买卖)" ||
-                  v.name === "首次登记" ||
-                  v.name === "注销登记" ||
-                  v.name === "现房开发企业更名" ||
-                  v.name === "现房开发企业更物" ||
-                  v.name === "现房开发企业更内容" ||
-                  v.name === "现房抵押" ||
-                  v.name === "现房最高额抵押" ||
-                  v.name === "现房租赁" ||
-                  v.name === "现房解抵买卖" ||
-                  v.name === "现房解抵买卖抵"
-                ) {
-                  homedata[1].data.push(v);
-                }
-                else if(v.name.indexOf('填写')!==-1){
-                  homedata[2].data.push(v);
-                }
-                else if(v.name.indexOf('审核')!==-1){
-                  homedata[3].data.push(v);
-                }
-                else if(v.name.indexOf('反馈')!==-1){
-                  homedata[4].data.push(v);
-                }
-                else{
-                  homedata[5].data.push(v);
-                }
-              });
+                arrdata.forEach((v) => {
+                  if (
+                    v.name === "预售许可新建" ||
+                    v.name === "预售许可注销" ||
+                    v.name === "期房买卖" ||
+                    v.name === "期房买卖抵(买卖)" ||
+                    v.name === "期房开发企业更名" ||
+                    v.name === "期房开发企业更物" ||
+                    v.name === "期房开发企业更内容" ||
+                    v.name === "在建工程抵押" ||
+                    v.name === "期房租赁" ||
+                    v.name === "期房解抵买卖" ||
+                    v.name === "期房解抵买卖抵"||
+                    v.name === "在建工程最高额抵押"
+                  ) {
+                    homedata[0].data.push(v);
+                  } else if (
+                    v.name === "现售许可新建" ||
+                    v.name === "现售许可注销" ||
+                    v.name === "现房买卖" ||
+                    v.name === "现房买卖抵(买卖)" ||
+                    v.name === "首次登记" ||
+                    v.name === "注销登记" ||
+                    v.name === "现房开发企业更名" ||
+                    v.name === "现房开发企业更物" ||
+                    v.name === "现房开发企业更内容" ||
+                    v.name === "现房抵押" ||
+                    v.name === "现房最高额抵押" ||
+                    v.name === "现房租赁" ||
+                    v.name === "现房解抵买卖" ||
+                    v.name === "现房解抵买卖抵"
+                  ) {
+                    homedata[1].data.push(v);
+                  }
+                  else if(v.name.indexOf('填写')!==-1){
+                    homedata[2].data.push(v);
+                  }
+                  else if(v.name.indexOf('审核')!==-1){
+                    homedata[3].data.push(v);
+                  }
+                  else if(v.name.indexOf('反馈')!==-1){
+                    homedata[4].data.push(v);
+                  }
+                  else{
+                    if(this.versionType.indexOf('重庆')!=-1){
+                      if(v.name === "销售计划新建" ||v.name === "销售计划注销" ){
+                        homedata[0].data.push(v);
+                      }else{
+                        homedata[5].data.push(v);
+                      }
+                    }else{
+                      homedata[5].data.push(v);
+                    }
+                  }
+                });
               let testdata=[]
               homedata.forEach(v=>{
                 if(v.data.length>0){
@@ -1142,6 +1161,8 @@ export default {
               xtmc: this.$xtmc,
             })
             .then((res) => {
+              console.log('aaa')
+              console.log(console.log(res))
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
               this.typeArray = showMenu4(this.typeArray)

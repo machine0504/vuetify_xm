@@ -29,13 +29,29 @@
                       id="male"
                 />
              </div>
+              <div class='showpdf'>
+                  <div class='infotable'>
+                    <div class='header'>
+                        <div class='item' :class="{'item-active':isactive=='政策法规'}" @click="tabClick('政策法规')">政策法规</div>
+                        <div class='item' :class="{'item-active':isactive=='通知公告'}" @click="tabClick('通知公告')">通知公告</div>
+                    </div>
+                    <div class='item-two' v-for='(item,index) in infoarr' 
+                    :class="{'isactive':index==(infoarr.length-1)}" :key='index' > 
+                    {{item.title}}
+                     <span style='float:right;color: #999;margin-left:10px;cursor: pointer;' @click='deletePdf(item)'>删除</span>
+                     <span style='float:right;color: #999;'>{{item.date}}</span>
+                   
+                    </div>
+                  </div>
+              </div>
          </div>
-         <img :src="'data:image/png;base64,'+base645"/>
+       
         
     </div>
 </template>
 
 <script>
+import Pdfh5 from 'pdfh5';
 export default {
     name:'pdfload',
     data(){
@@ -43,9 +59,19 @@ export default {
             items: [{text:'政策法规',value:2},{text:'通知公告',value:1}],
             notBlank:'',
             select:null,
-            base645:""
+            base645:"",
+
+             infoarr:[ ],
+
+             isactive:"政策法规",
+
+             infoarrTypeOne:[],
+             infoarrTypenTwo:[]
         }
         
+    },
+    mounted(){
+        this.initPdfList()
     },
     methods:{
       uploadFile1(e) {
@@ -60,26 +86,65 @@ export default {
             this.$message.error("请选择文章类型");
         }
         else{
-             let reader = new FileReader();
+            let reader = new FileReader();
             reader.readAsDataURL(v);
+           
             reader.onload = async function () {
             let valueUrl = this.result.split(',')[1];
-            that.base645 =this.result.split(',')[1]
-            console.log( that.base645 )
               that.$http
                 .post("/file/pdfUpload", {
                 type:that.select,
                 title:that.notBlank,
                 pdfData:valueUrl
                 }).then(res=>{
-                    
                 })
             }
         }
     },
-    ceshiCLICK(){
-        console.log('aaaa')
+ 
+    tabClick(str){
+        this.isactive = str
+        if(str=='政策法规'){
+            this.infoarr = this.infoarrTypeOne
+        }else{
+            this.infoarr = this.infoarrTypenTwo
+        }
+    },
+
+    initPdfList(){
+        this.$http.get(`/file/getAllPdf?type=${2}&pageSize=${10}&pageNumber=${1}`
+                ).then(res=>{
+                     res.forEach(item=>{
+                        let obj = {
+                            title : item.title,
+                            date:item.yybh.slice(0,4)+'-'+item.yybh.slice(4,6)+'-'+item.yybh.slice(6,8),
+                            type:1,
+                            pdfId:item.pdfId||''
+                        }
+                         this.infoarrTypeOne.push(obj)
+                    })
+                    this.infoarr = this.infoarrTypeOne
+                })
+        this.$http.get(`/file/getAllPdf?type=${1}&pageSize=${10}&pageNumber=${1}`
+                ).then(res=>{
+                     res.forEach(item=>{
+                        let obj = {
+                            title : item.title,
+                            date:item.yybh.slice(0,4)+'-'+item.yybh.slice(4,6)+'-'+item.yybh.slice(6,8),
+                            type:1,
+                            pdfId:item.pdfId||''
+                        }
+                         this.infoarrTypenTwo.push(obj)
+                    })
+                })
+    },
+
+    deletePdf(item){
+        this.$http.get(`/file/deletePdf?wjxh=${item.pdfId}`).then(res=>{
+            this.$message.success('删除成功');
+        })
     }
+    
     }
 }
 </script>
@@ -105,10 +170,11 @@ export default {
           padding-left: 15px;
         }
     }
+    
 }
 .label{
     width: 1200px;
-    height: 500px;
+    height: 700px;
     background: #fff;
     padding-left: 20px;
     padding-top: 20px;
@@ -126,7 +192,56 @@ export default {
             text-align: center;
         }
     }
+    .showpdf{
+    height: 450px;
+    width: 100%;
+    
+    margin-top: 20px;
+     .infotable{
+         
+         width: 1160px;
+        
+         box-sizing:border-box;
+         height: 450px;
+         border: 1px solid #d0d5da;
+         padding-bottom:10px;
+         .header{
+             height:40px;
+             width:100%;
+             background: #f0f1f4;;
+             .item{
+                 width:120px;
+                 height:40px;
+                 text-align:center;
+                 box-sizing:border-box;
+                 line-height:38px;
+                 font-size:14px;
+                 float: left;
+             }
+             .item-active{
+               color: #1d87d1;
+                background: #fff;
+                 border-top: 2px solid #1d87d1;
+              }
+            
+         }
+          .item-two{
+                 height:40px;
+                 width:100%;
+                 border-bottom: 1px dashed #d0d5da;
+                 box-sizing: border-box;
+                 line-height:39px;
+                 padding-left:10px;
+                 padding-right:10px;
+                 font-size:14px;
+             }
+             .isactive{
+                 border:none
+             }
+     }
 }
+}
+
 .form-box{
     margin-top: 20px;
     width: 1200px;

@@ -311,7 +311,16 @@ export default [ {
 			keepAlive: true,
 			auth: true
 		}
-	}, {
+	}, 
+	{
+		path: '/detail_chxj',
+		name: 'detail_chxj',
+		component: ( ) => import( '@/pages/detail/detail_chxj' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},{
 		path: '/detail_tlxx',
 		name: 'detail_tlxx',
 		component: ( ) => import( '@/pages/tlxx/detail_tlxx' ),
