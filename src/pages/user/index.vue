@@ -132,9 +132,11 @@ export default {
             //清除后台token
             this.$http.get("/sys/login/logout").then((res) => {
               let deviceNo = localStorage.getItem("deviceNo");
+              let deviceType = localStorage.getItem("deviceType");
               this.$bit.storage.clear();
               this.$bit.session.clear();
               localStorage.setItem("deviceNo", deviceNo);
+              localStorage.setItem("deviceType", deviceType);
               this.$router.push("/login");
             });
           },
