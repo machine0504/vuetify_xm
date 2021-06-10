@@ -433,6 +433,9 @@ export default {
 					}
 				}else if(val.ywxl&&(val.ywxl.indexOf('已认购')!=-1||val.ywxl.indexOf('已网签')!=-1||val.ywxl.indexOf('已备案')!=-1)){
 					url = '/businesslpb/getblscqyxx';
+				}else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+					//中途上车
+					url = '/businesslpb/getblscqyxx';
 				}else if(this.ywdy.hddy.llywmc.indexOf('更内容')!=-1){
 					url = '/businesswqba/getwqba';
 				}else{
@@ -701,7 +704,7 @@ export default {
 			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
 				//所有权转移
 				if(this.ywdy.hddy.hdczqllb=='所有权'&&(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1)&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
-					//期房只有开发商发起 即已登发起
+					//期房开发商发起 即已登发起
 					if(this.confirmData.isYD=='是'){
 						if(this.confirmData.isFQR=='是'){
 							//开发企业发起
@@ -900,6 +903,7 @@ export default {
 							}
 						}
 					}
+					
 				}
 				//抵押权转移 目前已登发起
 				if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
