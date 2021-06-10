@@ -310,9 +310,11 @@ export default {
         }
         await loginApi({ account: this.username, password: this.password }).then(async res => {
             let deviceNo=localStorage.getItem('deviceNo')
+            let deviceType = localStorage.getItem("deviceType");
             await this.$bit.storage.clear();
             await this.$bit.session.clear();
             await this.$bit.storage.setItem('deviceNo',deviceNo)
+            await this.$bit.storage.setItem("deviceType", deviceType);
             await this.$bit.storage.setItem('isLogin', true);
             await this.$bit.storage.setItem('isToken', res);
             let isLogin = Boolean(localStorage["isLogin"]);
@@ -374,9 +376,11 @@ export default {
             //清除后台token
             this.$http.get("/sys/login/logout").then((res) => {
               let deviceNo = localStorage.getItem("deviceNo");
+              let deviceType = localStorage.getItem("deviceType");
               this.$bit.storage.clear();
               this.$bit.session.clear();
               localStorage.setItem("deviceNo", deviceNo);
+              localStorage.setItem("deviceType", deviceType);
               this.userInfo =null
             });
           },

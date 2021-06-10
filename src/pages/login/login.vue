@@ -205,9 +205,11 @@ export default {
                 text: "知道了",
                 onPress: async () => {
                   let deviceNo = localStorage.getItem("deviceNo");
+                  let deviceType = localStorage.getItem("deviceType");
                   await this.$bit.storage.clear();
                   await this.$bit.session.clear();
                   await this.$bit.storage.setItem("deviceNo", deviceNo);
+                  await this.$bit.storage.setItem("deviceType", deviceType);
                   await this.$bit.storage.setItem("isLogin", true);
                   await this.$bit.storage.setItem(
                     "isToken",
@@ -230,9 +232,11 @@ export default {
             ]);
           } else {
             let deviceNo = localStorage.getItem("deviceNo");
+            let deviceType = localStorage.getItem("deviceType");
             await this.$bit.storage.clear();
             await this.$bit.session.clear();
             await this.$bit.storage.setItem("deviceNo", deviceNo);
+            await this.$bit.storage.setItem("deviceType", deviceType);
             await this.$bit.storage.setItem("isLogin", true);
             await this.$bit.storage.setItem("isToken", JSON.parse(res).token);
             let isLogin = Boolean(localStorage["isLogin"]);
