@@ -3,6 +3,17 @@
         <!-- <div class='title'>请提交材料</div> -->
         <div  v-if='!ishow'>
         <div class='info-box'>
+            <div class='info-box-item info-box-item-first'>
+                <div class='info-title'><span></span>开发企业</div>
+                <div>
+                    <v-row class="pa-0 ma-0">
+						<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-autocomplete required  label="开发企业" v-model="zh.kfqy" select :items="dwQuery" :text="zh.text"
+					    item-text="dwqch" item-value="dwxh"  auto-grow></bit-autocomplete>
+						</v-col>
+                    </v-row>
+                </div>
+            </div>
             <div class='info-box-item'>
                 <div class='info-title'><span></span>测绘数据上传</div>
                
@@ -14,17 +25,17 @@
                             accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
                              />
                      </div>
-                    <div class='upload-file' v-if="fileFirstName==''">
+                    <div class='upload-file' v-if="fileFirstName==''"  >
                         <img src="../../assets/add.png" alt />
                     </div>
-                    <div class='upload-file' v-if="fileFirstName!=''">
+                    <div class='upload-file' v-if="fileFirstName!=''" @click='dialog=true'>
                         <img src="../../assets/excel.jpg" alt />
-                        <img class='delete-img' src='../../assets/delete.png' />
+                        <!-- <img class='delete-img' src='../../assets/delete.png' /> -->
                         <div class='file-title'>{{fileFirstName}}</div>
                     </div>
                 </div>
             </div>
-             <div class='info-box-item'>
+             <!-- <div class='info-box-item'>
                 <div class='info-title'><span></span>测绘数据上传</div>
                 <div class='info-file'>
                     <div class='input' v-if="fileSecondName==''">
@@ -59,16 +70,16 @@
                         <div class='file-title'>{{fileThirdName}}</div>
                     </div>
                 </div>
-            </div>
+            </div> -->
             
         </div>
         <div class='button-box'>
-            <v-btn  class="search-btn mb-1 ml-2 mt-1" color="darken-1"  >
-            预览
-          </v-btn>
-           <v-btn  class="search-btn mb-1 ml-2 mt-1" color="primary"  >
-            新建
-          </v-btn>
+            <!-- <v-btn   class="bit-button px-2 mx-2" x-large min-width="90" color="darken-1"  @click='getDetailDataFn'>
+            图表预览
+          </v-btn> -->
+            <v-btn   class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='uploadNew' >
+    		测绘新建			
+    		</v-btn>
         </div>
         </div>
 
@@ -78,7 +89,7 @@
                  <v-container ref="topDiv">
                      <v-card>
                          <v-row  no-gutters class="pa-2" align="center" justify="center"  cols="12" style="">
-              <!-- {{ZXH}}幢 -->测试名称
+              <!-- {{ZXH}}幢 -->新建楼盘信息
                           </v-row>
                           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
                           <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
@@ -94,7 +105,7 @@
                                   </v-btn>
                                </v-col>
                                <v-col  class="pa-3" cols="4">
-                                  {{danYuanHao}} 单元
+                                  一单元
                                 </v-col>
                                <v-col>
                                    <v-btn fab @click="moveRight" x-small color="#77b5e9">
@@ -113,20 +124,13 @@
                         <v-container  v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
                         <v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
                             <v-col cols="3" style="border: solid 1px #d1d4d6;">
-                            <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
+                            <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.h[0].qsc}}层</v-col><!-- 层号 -->
                             </v-col>
                             <v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="">
                             <v-col id="bbb" align="start" justify="center" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
                                 <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
-                                <v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
-                                </v-card>
-                                <v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" >
+                                <v-card class="classCardWu2"  justify="center"  align="center">
                                     <span class="spanZi">{{items2.fh}}</span>
-                                </v-card>
-                                <v-card color="" class="classCard" v-if="items2.choose && ((items2.syq == 'true'))" justify="center"  align="center">
-                                    <span class="spanZi">{{items2.fh}}</span>
-                                    
-                 
                                 </v-card>
                                 </div>
                             </v-col>
@@ -136,8 +140,124 @@
                     </v-carousel-item>
             </v-carousel>
             </v-container>
+            <div style='text-align:center'>
+             <v-btn   class="bit-button px-2 mx-2" x-large min-width="90" color="darken-1"  @click='ishow=false' >
+            文件上传
+          </v-btn>
+            <v-btn   class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='uploadNew'>
+    							测绘新建
+    		</v-btn>
+            </div>
         </div>
-      
+      <v-dialog v-model="dialog" max-width="290">
+          <v-list>
+              <v-list-item-group color="primary">
+                   <v-list-item style="relative">
+                        <input
+                        @change="uploadFile1($event)"
+                       accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
+                        type="file"
+                        title
+                        class="upload-filet"
+                        ref="inputer"
+                        multiple
+                        />
+                        
+                        <v-list-item-icon>
+                        <v-icon>mdi-folder-image</v-icon>
+                        </v-list-item-icon>
+                        <v-list-item-content>
+                        <v-list-item-title>
+                            <v-list-item-title>重传测绘数据</v-list-item-title>
+                        </v-list-item-title>
+                        </v-list-item-content>
+                    </v-list-item>
+              </v-list-item-group>
+          </v-list>
+      </v-dialog>
+
+
+      <v-dialog v-model="dialogFWXX" scrollable max-width="90%">
+            <v-card>
+              <v-card-title>房屋信息</v-card-title>
+              <v-divider></v-divider>
+              <v-card-text style="height: 300px;">
+                <v-radio-group  column>
+                
+                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      登记单元代码：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     测试名称5
+                      </v-col>
+                  </v-row>
+                    <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      坐落：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     测试名称5
+                      </v-col>
+                  </v-row>
+                   <v-row v style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      建筑结构：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     试名称测3
+                      </v-col>
+                  </v-row>
+                   <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      规划用途：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     测试名称4
+                      </v-col>
+                  </v-row>
+                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      房屋类型：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     测试名称5
+                      </v-col>
+                  </v-row>
+                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      户型结构：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     测试名称6
+                      </v-col>
+                  </v-row>
+                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      建筑面积：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     测试名称7
+                      </v-col>
+                  </v-row>
+                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      套内建筑面积：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     测试名称8
+                      </v-col>
+                  </v-row>
+                 
+                </v-radio-group>
+              </v-card-text>
+              <v-divider></v-divider>
+              <v-card-actions>
+               
+                <v-btn color="blue darken-1" text @click="dialogFWXX = false">确定</v-btn>
+              </v-card-actions>
+            </v-card>
+          </v-dialog>
     </div>
 </template>
 
@@ -166,60 +286,103 @@ export default {
                 timeStemp:null
           },
            ifChangeDanyuan:true,
-           obj:{
-                ywxh: "15791",
-                grqch: "铜陵台新置业有限公司",
-                dqdwlb: "开发企业",
-                zjhm: "91340700581548209Q",
-                jyywzmzsh: "",
-                hdjdydm: "",
-                zhbm: "",
-                jzjg3: "",
-                ghyt1: "",
-                jzjg1: "",
-                ghyt2: "",
-                zcs: "4",
-                dxcs: "1",
-                jzjg2: "",
-                jgrq: "",
-                dscs: "3",
-                zl: "台湾风情文化商贸城一期3号楼",
-                jzhwzht: 2,
-                zhdjdydm: "台湾风情文化商贸城一期3号楼",
-                xmmc: "",
-                zts: "",
-                jzwjbyt: "",
-                xq: "",
-                ljx: "",
-                sfxs: true,
-                lh: "台湾风情文化商贸城一期3号楼",
-                lxh: "",
-                jzwjbjg: "",
-                uuid: "pkw8bf35f6dceca",
-                dwxh: 3882
-            },
             ishow:false,
             fileFirstName:'',
             fileSecondName:'',
-            fileThirdName:''
+            fileThirdName:'',
+
+            ywbh:'',
+            kfqySHUZHU:[
+                {text:'开发企业1',value:'cc'}
+            ],
+           zh:{
+               kfqy:'',
+               text:''
+           },
+
+           dialog:false,
+           dialogFWXX:false,
+           ywbht:'',
+
+           fileBI:null
         }
     },
     mounted(){
     //    this.listData = this.$bit.housesGroupFn(res.lpb).dy;
     //     this.danYuanHao = this.listData[this.danyuanIndex].dy;
-        this.testmethod()
+        //this.testmethod()
+        
+        // if( this.ywbht!==''&&this.ywbht!=undefined){
+        //     this.getDetailDataFn()
+        // }
     },
     methods:{ 
-        init(){
-            this.$http.post('/businesszy/chcgba/save',{ywxh:15761}).then(res=>{
-
+         getDetailDataFn() {
+             this.$loading.show()
+              this.listData= []
+              this.$api.queryDetailData({ ywbh: this.ywbht }).then(res=>{
+                let arr = res.jd_f.zhlist[0].hlist
+                let obj ={
+                    c:[]
+                }
+                let qsc = 10000
+                let data =[]
+                arr.forEach((item,index)=>{
+                    if(qsc == 10000){
+                         qsc = item.qsc
+                         data.push(item)
+                    }else if(item.qsc == qsc){
+                         data.push(item)
+                    } else {
+                        let objtt = {
+                            h:[]
+                        }
+                        data.forEach(item=>{
+                            objtt.h.push(item)
+                        })
+                        obj.c.push(objtt)
+                        qsc = item.qsc
+                        data = []
+                        data.push(item)
+                    }
+                   
+                })
+                let objttt = {
+                            h:[]
+                        }
+                        data.forEach(item=>{
+                            objttt.h.push(item)
+                        })
+                        obj.c.push(objttt)
+               
+               let objcc = {
+                   c:[]
+               }
+               for(let i=0;i<obj.c.length;i++){
+                   objcc.c.push(obj.c[obj.c.length-i-1])
+               }
+               this.listData.push(objcc)
+               this.ishow = true
+               this.btnTypeFn()
+               this.$loading.hide()
             })
         },
+        testaaa(){
+         
+        },
+        dwQuery(v) {
+				return this.$http.post("/organization/query", {
+					dwqch: v
+				})
+			},
+        
         testmethod(){
              let that = this
-             this.$http.post("/businesslpb/getlpb", this.obj).then(res => {
-            console.log("getlpb=====");
-            console.log(res);
+             let objtwo = {
+                        ywxh: "15791",
+             }
+             this.$http.post("/businesslpb/getlpb",this.obj).then(res => {
+           
             this.listData = this.$bit.housesGroupFn(res.lpb).dy;
             for(let i=0;i<20;i++){
                 this.listData[this.danyuanIndex].c.push(this.listData[this.danyuanIndex].c[0])
@@ -245,18 +408,38 @@ export default {
 			//动态设置高度
 			let timer = setTimeout(()=>{
 				clearTimeout(timer);
-				this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight-12;
-		     console.log(	this.carouselHeight)
+
+				this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight-72;
            },0)
 		},
+        uploadNew(){
+             if(this.zh.kfqy== ''){ this.$message.error("请先选择开发企业"); return false}
+             if(this.fileBI==null){this.$message.error("请先选择测绘资料"); return false}
+                let form = new FormData()
+                form.append('uploadFile',this.fileBI)
+                form.append('ywxh',15761)
+                form.append('syqr',this.zh.kfqy)
+                form.append('ywbh ','')
+                this.$http.post('/chcgba/chsjda',form).then(res=>{
+                let aaa =location.href+'?ywbh='+ res.ywbh
+                     this.$router.push({
+                         path:'/detail_chxjsl',
+                         query:{
+                             ywbh :res.ywbh
+                         }
+                     })
+               })
+        },
         uploadFile1(e){
-            let file = e.target.files[0]
-            
+            let file =e.target.files[0]
             if(file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
-                this.fileFirstName =  file.name
+                   this.fileBI = e.target.files[0]
+                   this.fileFirstName =  this.fileBI.name
+                   this.dialog =false
             }else{
-                this.$message.error("上传格式不正确.014MDX");
+              this.$message.error("上传格式不正确.014MDX");
             }
+            
         },
         uploadFile2(e){
             let file = e.target.files[0]
@@ -386,6 +569,7 @@ export default {
     .info-box{
        
         width: 100%;
+        
         .info-box-item{
             height: 172px;
             width: 100%;
@@ -438,6 +622,7 @@ export default {
                     margin-top: 0px ;
                     border-radius: 10px;
                     position: relative;
+                    cursor: pointer;
                    img{
                         width: 100px ;
                         height: 100px ;
@@ -467,6 +652,9 @@ export default {
                   
                   }
             }
+        }
+        .info-box-item-first{
+            height: 80px;
         }
     }
     .button-box{
@@ -623,5 +811,18 @@ export default {
 	span{
 		display: block;
 	}
+}
+
+
+//弹出框样式
+.upload-filet {
+  width: 258px !important;
+  height: 56px !important;
+  opacity: 0;
+  padding-top: 0px !important;
+  margin-top: 0px !important;
+  z-index: 1;
+  cursor: pointer;
+  position: absolute;
 }
 </style>

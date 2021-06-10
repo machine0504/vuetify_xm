@@ -51,7 +51,7 @@
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
 						<!-- 注销业务 房 -->
-						<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+						<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1||grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1">
 							<v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)">
 								申请
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -217,9 +217,15 @@ export default {
 							}
 						}
 					}else{
-						this.searchData.grqch = this.grInfo.dwinfo.dwqch;
-						this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
-						this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+						if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+							this.searchData.grqch = this.grInfo.grqch;
+							this.searchData.zjhm = this.grInfo.zjhm;
+							this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+						}else if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
+							this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+							this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+							this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+						}
 					}
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
@@ -230,7 +236,11 @@ export default {
 								await this.getListDataFn1(true);
 							}
 						}else{
-							await this.getListDataFn(true);
+							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+								await this.getListDataFn2(true);
+							}else{
+								await this.getListDataFn(true);
+							}
 						}
 					})
 				});
@@ -242,7 +252,7 @@ export default {
 		//初始化header
 		headerFn(){
 			this.selected = [];
-			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 				this.headers = [
 					{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
 					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
@@ -279,7 +289,7 @@ export default {
 				}
 			});
 		},
-		//期房获取数据
+		//期房获取数据''
 		async getListDataFn(btnFn){
 			await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 				this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
@@ -305,6 +315,20 @@ export default {
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				console.log(this.listData.length,this.pageData.pageSize)
 				this.listLoad = true;
+				if(btnFn){
+					this.btnTypeFn();
+				}else{
+					this.isLoad = false;
+					await this.$loading.hide();
+				}	
+			})	
+		},
+		//中途上车 购房人发起
+		async getListDataFn2(btnFn){
+			await this.$http.post('/businesswqba/getwqbalist', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+				console.log(this.listData)
+				this.listLoad = false;
 				if(btnFn){
 					this.btnTypeFn();
 				}else{

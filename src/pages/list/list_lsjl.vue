@@ -12,13 +12,13 @@
 		<!-- 查询 -->
 		<template>
 			<div class="search-div" ref="searchDiv">
-				<div class="r">
-					<!-- <bit-input class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号"></bit-input>
+				<!-- <div class="r">
+					<bit-input class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号"></bit-input>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
-					</v-btn> -->
-				</div>
+					</v-btn>
+				</div> -->
 			</div>
 		</template>
 		<!-- 多选 -->
@@ -51,6 +51,12 @@
 					<template v-slot:item.btns="{ item }">
 						<span style="width: 0 !important;"></span>
 						<template v-if="isFQRFn(item)&&versionType.indexOf('盐城')!=-1">
+							<template v-if="item.hdmc == '申请'&&item.llywmc.indexOf('预售许可')==-1&&item.llywmc.indexOf('现售许可')==-1">
+								<v-btn class="ml-1 l0" color="error" @click="revokeFn2(item)" >
+									撤件
+									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+								</v-btn>
+							</template>
 							<template v-if="(lcArr.indexOf(item.hdmc)!=-1&&item.llywmc.indexOf('预售许可')==-1&&item.llywmc.indexOf('现售许可')==-1) && ((item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是')))">
 								<v-btn class="ml-1 l0" color="error" @click="revokeFn2(item)" >
 									撤件
@@ -105,7 +111,7 @@ export default {
 	data() {
 		return {
 			nameExit,
-			lcArr: ['申请','受理', '交款', '审批'], //20210525   1申请-2受理-3支付-4审批-5簿记-6出证-7归档-8办结 申请默认是可以撤件的
+			lcArr: ['受理', '交款', '审批'], //20210525   1申请-2受理-3支付-4审批-5簿记-6出证-7归档-8办结 申请默认是可以撤件的
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad: true,
@@ -299,6 +305,31 @@ export default {
 		},
 		//撤件 预售许可/现售许可暂无撤件
 		async revokeFn2(item) {
+			// if(this.$bit.isStaffFn()==='是'){
+			// 	await this.$confirm(`确定发起撤件?业务编号:${item.ywbh}`,[
+			// 		{
+			// 			text:'暂不撤回'
+			// 		},
+			// 		{
+			// 			text:'发起撤件',
+			// 			onPress:async ()=>{
+			// 				await this.$loading.show();
+			// 				await this.$bit.revokeFn(item.ywbh,item.ywmcxh,{hdwzh:item.hdmc=='申请'?'首活动':''},'工作人员').then(async res=>{
+			// 					await this.$loading.hide();
+			// 					await this.$confirm('撤回成功!', [
+			// 						{
+			// 							text: '知道了',
+			// 							onPress: async () => {
+			// 								await this.$loading.show();
+			// 								await this.getListDataFn();
+			// 							}
+			// 						}
+			// 					]);
+			// 				});
+			// 			}
+			// 		}
+			// 	])
+			// }
 			if (item.llywmc.indexOf('现房') != -1) {
 				this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh, type: 'revoke' });
 			} else if (item.llywmc.indexOf('期房') != -1) {
@@ -318,8 +349,11 @@ export default {
 		},
 		//详情
 		async goDetailFn(item) {
-			await this.$loading.show();
-			if (item.llywmc.indexOf('预售许可') != -1) {
+			if(item.llywmc.indexOf('测绘成果备案新建') != -1){
+                this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.ywmcxh });
+			}else{
+                await this.$loading.show();
+				if (item.llywmc.indexOf('预售许可') != -1) {
 				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			} else if (item.llywmc.indexOf('现售许可') != -1) {
 				this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
@@ -334,10 +368,14 @@ export default {
 					this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				} else if (item.llywmc.indexOf('存量房') != -1) {
 					this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				} else {
+				} 
+				else {
 					this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}
 			}
+			}
+			
+			
 		},
 		//按钮判断
 		btnTypeFn() {

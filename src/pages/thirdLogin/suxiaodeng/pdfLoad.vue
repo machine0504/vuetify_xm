@@ -14,6 +14,10 @@
                      <span>文件类型:</span>
                      <v-select    :items="items"  item-text="text" item-value="value"  v-model='select'></v-select>
                  </div>
+                 <div class='input-item'>
+                     <label for="texttt">文件标题:</label>
+                     <input type='text' id='texttt' v-model='uploadUnit' placeholder='请输入上传单位' />
+                 </div>
              </div>
              
          </div>
@@ -60,6 +64,7 @@ export default {
             notBlank:'',
             select:null,
             base645:"",
+            uploadUnit:'',
 
              infoarr:[ ],
 
@@ -80,7 +85,10 @@ export default {
       let that = this
         if( type != "pdf"){
              this.$message.error("上传格式不正确.014MDX");
-        }else if(this.notBlank==''){
+        }else if(this.uploadUnit==''){
+            this.$message.error("请输入上传单位");
+        }
+        else if(this.notBlank==''){
             this.$message.error("请输入文章标题");
         }else if(!this.select){
             this.$message.error("请选择文章类型");
@@ -95,8 +103,10 @@ export default {
                 .post("/file/pdfUpload", {
                 type:that.select,
                 title:that.notBlank,
-                pdfData:valueUrl
+                pdfData:valueUrl,
+                uploadUnit:that.uploadUnit
                 }).then(res=>{
+                     this.$message.success("上传成功");
                 })
             }
         }

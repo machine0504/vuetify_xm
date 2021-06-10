@@ -215,7 +215,7 @@ const pluginsFn = (versionType) => {
 				}
 			});
 		};
-		//人脸识别
+		//人脸识别 BusinessApi.doSuFaceLiving
 		plugins.bitKyc = async (kycObj) => {
 			return new Promise(async (resolve, reject) => {
 				if (window.bridge) {
