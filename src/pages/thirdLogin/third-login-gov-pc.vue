@@ -308,31 +308,63 @@ export default {
             this.$confirm('请输入密码', [{ text: '确定' }]);
             return false
         }
-        await loginApi({ account: this.username, password: this.password }).then(async res => {
-            let deviceNo=localStorage.getItem('deviceNo')
+        await loginApi({ account: this.username, password: this.password }).then(async (res) => {
+          //密码过期
+          if (JSON.parse(res).mes) {
+            await this.$confirm(JSON.parse(res).mes, [
+              {
+                text: "知道了",
+                onPress: async () => {
+                  let deviceNo = localStorage.getItem("deviceNo");
+                  await this.$bit.storage.clear();
+                  await this.$bit.session.clear();
+                  await this.$bit.storage.setItem("deviceNo", deviceNo);
+                  await this.$bit.storage.setItem("isLogin", true);
+                  await this.$bit.storage.setItem(
+                    "isToken",
+                    JSON.parse(res).token
+                  );
+                  let isLogin = Boolean(localStorage["isLogin"]);
+                  this.$store.commit("isLogin", isLogin);
+                  this.$store.commit("isToken", JSON.parse(res).token);
+                  //依据本地配置参数，跳转不同首页
+                  //登陆之后 有目标路由就跳往目标路由
+                  //获取用户信息
+                  await this.$api.getGrInfo().then(async (res) => {
+                    //存到vuex
+                    res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                    await this.$store.commit("userInfo/set", res);
+                    this.$router.push("/user/resetpassword");
+                  });
+                },
+              },
+            ]);
+          } else {
+            let deviceNo = localStorage.getItem("deviceNo");
             await this.$bit.storage.clear();
             await this.$bit.session.clear();
-            await this.$bit.storage.setItem('deviceNo',deviceNo)
-            await this.$bit.storage.setItem('isLogin', true);
-            await this.$bit.storage.setItem('isToken', res);
+            await this.$bit.storage.setItem("deviceNo", deviceNo);
+            await this.$bit.storage.setItem("isLogin", true);
+            await this.$bit.storage.setItem("isToken", JSON.parse(res).token);
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
-            this.$store.commit("isToken", res);
+            this.$store.commit("isToken", JSON.parse(res).token);
             //依据本地配置参数，跳转不同首页
-              //登陆之后 有目标路由就跳往目标路由
-              //获取用户信息
-              await this.$api.getGrInfo().then(async res => {
-                //存到vuex
-								res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-                await this.$store.commit("userInfo/set", res);
-								if (this.$route.query._id) {
-                  this.userid = res.userid;
-                  this.$router.push("/govlogintuser");
-                } else {
-                  this.$router.push("/govlogintuser");
-                }
-              });
-          })
+            //登陆之后 有目标路由就跳往目标路由
+            //获取用户信息
+            await this.$api.getGrInfo().then(async (res) => {
+              //存到vuex
+              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+              await this.$store.commit("userInfo/set", res);
+              if (this.$route.query._id) {
+                this.userid = res.userid;
+                this.$router.push('/govlogintuser');
+              } else {
+                this.$router.push('/govlogintuser');
+              }
+            });
+          }
+        });
     },
     openInfo(item){
        this.$router.push({path:'/govlogintext/textcontent',

@@ -349,8 +349,11 @@ export default {
 		},
 		//详情
 		async goDetailFn(item) {
-			await this.$loading.show();
-			if (item.llywmc.indexOf('预售许可') != -1) {
+			if(item.llywmc.indexOf('测绘成果备案新建') != -1){
+                this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.ywmcxh });
+			}else{
+                await this.$loading.show();
+				if (item.llywmc.indexOf('预售许可') != -1) {
 				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			} else if (item.llywmc.indexOf('现售许可') != -1) {
 				this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
@@ -365,10 +368,14 @@ export default {
 					this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				} else if (item.llywmc.indexOf('存量房') != -1) {
 					this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				} else {
+				} 
+				else {
 					this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}
 			}
+			}
+			
+			
 		},
 		//按钮判断
 		btnTypeFn() {
