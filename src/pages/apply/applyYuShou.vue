@@ -192,9 +192,9 @@
 											<template v-slot:default="{ open }">
 											     <v-row no-gutters>
 											        <div class="bit-title"><bit-title title="商品房明细"></bit-title></div>
-													<v-col cols="8" v-if="open" dense float class="float-right">
+													<v-col v-if="open" dense float class="float-right">
 														<v-col  class="">
-															<v-btn  top float small right max-width="80" class="mr-2 blue lighten-1 float-right"
+															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
 															 rounded dark @click.stop="openQuick()">不可售房屋</v-btn>
 															 <!-- <v-btn  top float small right max-width="80" class="mr-2 blue lighten-1 float-right"
 															  rounded dark @click.stop="openQuick2()">政策房</v-btn> -->
@@ -556,7 +556,7 @@
 											<template v-slot:default="{ open }">
 											    <v-row no-gutters>
 													<div class="bit-title"><bit-title title="户信息"></bit-title></div>
-													<v-col cols="8" v-if="open" dense float class="float-right">
+													<v-col v-if="open" dense float class="float-right">
 														<v-col  class="" >
 															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
 															 rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
@@ -571,13 +571,13 @@
 												<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
 												  <v-row align="center" justify="center" cols="4" >
 													  <div class='a-upload'>
-														  <v-btn style="height:1px;color:#888;" @click.stop="exportExcel(item.zxh)">导出拟售单价表</v-btn>
+														   <v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel(item.zxh)"><span style="margin-bottom: 3px;">导出拟售单价表</span></v-btn>
 													  </div>
 												  </v-row>
 												  <v-row align="center" justify="center" cols="4">
 												      <div class='a-upload'>
 												          <label for='shuju'></label>
-												          <input  type="file" id="shuju" @change="uploadFile1($event,zhlist)"
+												          <input  type="file" id="shuju" @change="uploadFile1($event,zhlist,i)"
 												             accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
 												              />拟售单价表单上传
 												      </div>
@@ -2366,7 +2366,7 @@ export default {
 				this.$message.error("请选择房屋!");
 			}
 		},
-		async uploadFile1(e,zhlist){
+		async uploadFile1(e,zhlist,zh1Index){
 			let file = e.target.files;
 			file.forEach( (v) => {
 				if (v.type.split("/")[1].indexOf('sheet')!=-1||v.type.split("/")[1].indexOf('excel')!=-1) {
@@ -2384,10 +2384,6 @@ export default {
 						  console.log("res",res);
 						  console.log("this.zhlist",zhlist);
 						  let zlist = zhlist;
-						  /* if(res.hList){
-							  that.queryDetail(that.ywbh);
-							  that.$message.success('导入成功!');
-						  } */
 						  if(res.hList){
 							 for(let i = 0; zlist.length > i; i++){
 								for(let j = 0; zlist[i].hlist.length > j; j++){
@@ -2397,6 +2393,7 @@ export default {
 												if(zlist[i].hlist[j].c[k].h[l].hdjdydm==res.hList[f].hdjdydm){
 													console.log("===4=====",4);
 													zlist[i].hlist[j].c[k].h[l].nsdj = res.hList[f].nsdj;
+													that.chooseFangBt(zh1Index,"all");
 												}
 											}
 										}
@@ -2678,17 +2675,19 @@ export default {
 	    }
 	}
 	.a-upload {
+		width:150px;
 	    padding: 4px 10px;
 	    height: 30px;
 	    line-height: 20px;
 	    position: relative;
 	    cursor: pointer;
 	    color: #888;
-	    background: #fafafa;
+	    background: rgb(241, 242, 243);
 	    border: 1px solid #ddd;
 	    border-radius: 4px;
 	    overflow: hidden;
 	    display: inline-block;
+		text-align: center;
 	    *display: inline;
 	    *zoom: 1
 	}

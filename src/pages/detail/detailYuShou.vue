@@ -185,9 +185,9 @@
 											<template v-slot:default="{ open }">
 											    <v-row no-gutters>
 											        <div class="bit-title"><bit-title title="商品房明细"></bit-title></div>
-													<v-col cols="8" v-if="open" dense float class="float-right">
-														<v-col  class="" v-if="canEdit">
-															<v-btn  top float small right max-width="80" class="mr-2 blue lighten-1 float-right"
+													<v-col v-if="open" dense float class="float-right">
+														<v-col class="" v-if="canEdit">
+															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
 															 rounded dark @click.stop="openQuick()">不可售房屋</v-btn>
 															 <!-- <v-btn  top float small right max-width="80" class="mr-2 blue lighten-1 float-right"
 															  rounded dark @click.stop="openQuick2()">政策房</v-btn> -->
@@ -554,14 +554,13 @@
 											<template v-slot:default="{ open }">
 											    <v-row no-gutters>
 													<div class="bit-title"><bit-title title="户信息"></bit-title></div>
-													<v-col cols="8" v-if="open" dense float class="float-right">
+													<v-col v-if="open" dense float class="float-right">
 														<v-col  class="" v-if="canEdit">
 															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
 															 rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
 														</v-col>
 													</v-col>
 											    </v-row>
-												
 											</template>
 										</v-expansion-panel-header>
 										<v-expansion-panel-content class="panel-content" style="margin-left: -20px;margin-right: -20px;">
@@ -570,7 +569,7 @@
 												<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
 												  <v-row align="center" justify="center" cols="4" >
 													  <div class='a-upload'>
-														  <v-btn style="height:1px;color:#888;" @click.stop="exportExcel(item.zxh)">导出拟售单价表</v-btn>
+														  <v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel(item.zxh)"><span style="margin-bottom: 3px;">导出拟售单价表</span></v-btn>
 													  </div>
 												  </v-row>
 												  <v-row align="center" justify="center" cols="4">
@@ -2518,17 +2517,19 @@ export default {
 	    }
 	}
 	.a-upload {
+		width:150px;
 	    padding: 4px 10px;
 	    height: 30px;
 	    line-height: 20px;
 	    position: relative;
 	    cursor: pointer;
 	    color: #888;
-	    background: #fafafa;
+	    background: rgb(241, 242, 243);
 	    border: 1px solid #ddd;
 	    border-radius: 4px;
 	    overflow: hidden;
 	    display: inline-block;
+		text-align: center;
 	    *display: inline;
 	    *zoom: 1
 	}
