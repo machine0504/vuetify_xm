@@ -109,7 +109,7 @@
             color="blue-grey"
             dark
         >
-          交款总金额：{{jkzje}}元。已缴:{{yjje}}元,待缴:{{djje}}元。
+          交款总金额：{{jkzje}}元。已缴:{{yjje}}元,<span style="color: #ff0051;font-size: 22px">现需缴纳:{{djje}}元。</span>
         </v-alert>
 
         <div v-if="successPay">
@@ -431,7 +431,7 @@
 
 
 
-          <v-btn
+          <!--<v-btn
               class="ma-2"
               color="#64b5f6"
               dark
@@ -442,7 +442,7 @@
               v-if="successPay == false"
           >
             生成订单号
-          </v-btn>
+          </v-btn>-->
 
 
 
@@ -531,15 +531,35 @@ export default {
       this.websocket_init();
       if(!this.isEmpty(this.ywbh)){
 
-        await this.getNeedPayMeng(this.ywbh)
+        await this.taxDeclaration()
+
+        console.log('完成税务申报');
+
         if('补登'!=this.pagetype){
+          await this.getNeedPayMeng(this.ywbh)
           console.log('------->',this.pagetype);
           await this.getOrderNo()
+        }else {
+          await this.getNeedPayMeng2(this.ywbh)
         }
 
       }else {
         this.$message.error("业务编号为空")
       }
+    },
+    //税务申报
+    async taxDeclaration(){
+      let that = this
+      let param = {
+        ywbh:this.ywbh
+      }
+      await this.$http.post('/sfzj/taxDeclaration',param).then((res)=>{
+        if(res != '操作成功' && res != '已完成税款申报'){
+          that.$message.error("税务申报失败");
+          that.returnPage();
+        }
+      })
+
     },
     //将连接情况输出到屏幕  type : success  info  warning error
     writeToScreen(msg,type){
@@ -613,6 +633,7 @@ export default {
       this.echo_websocket.onclose = function () {
         that.writeToScreen('连接已关闭');
         console.log("web socket 连接已关闭");
+        setTimeout(that.createWebsocket(),400);
 
       };
       /*this.writeToScreen("","info")*/
@@ -763,6 +784,87 @@ export default {
         if(fksfk.length>0){
           fksfk.forEach(v=>{
             if(v.sfzzt==0||v.sfzzt==-1){//表示待支付
+              dzfk = parseFloat(dzfk)+parseFloat(v.xzhbqfs);
+              dzfk = parseFloat(dzfk).toFixed(2);
+              this.dzflist.push(v)
+            }
+
+            if (v.sfzzt==1){
+              this.yzflist.push(v)
+            }
+          })
+        }
+
+        console.log('this.dzflist --- >',this.dzflist);
+        console.log('this.yzflist ---->',this.yzflist);
+
+        this.djje = dzfk;
+        this.jkzje=this.jkzje.toFixed(2);
+        this.yjje = parseFloat(this.jkzje) - parseFloat(this.djje);
+        this.yjje = parseFloat(this.yjje).toFixed(2);
+
+
+      })
+
+    },
+
+    //查询需要支付的钱，用于补登
+    async getNeedPayMeng2(ywbh){
+      await  this.$http.post("/sfzj/list", {
+        ywbh: ywbh,
+      }).then((res) => {
+        console.log('getNeedPayMeng --------->',res);
+        this.jkzje = res.zfzje;
+        let wxzj = res.wxzj;//维修资金
+        let ldgh = res.ldgh;//联动过户
+        let shui = res.shui;//税费
+        let fksfk = res.fksfk;//房款首付款
+        let dzfk = 0;
+        if(wxzj.length>0){
+          wxzj.forEach(v=>{
+            if(v.sfzzt==0||v.sfzzt==-1||v.sfzzt==5){//表示待支付
+              dzfk = parseFloat(dzfk)+parseFloat(v.xzhbqfs);
+              dzfk = parseFloat(dzfk).toFixed(2);
+              this.dzflist.push(v)
+            }
+
+            if (v.sfzzt==1){
+              this.yzflist.push(v)
+            }
+          })
+        }
+
+        if(ldgh.length>0){
+          ldgh.forEach(v=>{
+            if(v.sfzzt==0||v.sfzzt==-1||v.sfzzt==5){//表示待支付
+              dzfk = parseFloat(dzfk)+parseFloat(v.xzhbqfs);
+              dzfk = parseFloat(dzfk).toFixed(2);
+              this.dzflist.push(v)
+            }
+
+            if (v.sfzzt==1){
+              this.yzflist.push(v)
+            }
+          })
+        }
+
+        if(shui.length>0){
+          shui.forEach(v=>{
+            if(v.sfzzt==0||v.sfzzt==-1||v.sfzzt==5){//表示待支付
+              dzfk = parseFloat(dzfk)+parseFloat(v.xzhbqfs);
+              dzfk = parseFloat(dzfk).toFixed(2);
+              this.dzflist.push(v)
+            }
+
+            if (v.sfzzt==1){
+              this.yzflist.push(v)
+            }
+          })
+        }
+
+        if(fksfk.length>0){
+          fksfk.forEach(v=>{
+            if(v.sfzzt==0||v.sfzzt==-1||v.sfzzt==5){//表示待支付
               dzfk = parseFloat(dzfk)+parseFloat(v.xzhbqfs);
               dzfk = parseFloat(dzfk).toFixed(2);
               this.dzflist.push(v)
