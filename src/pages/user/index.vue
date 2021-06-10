@@ -78,7 +78,6 @@ export default {
       ];
     } else {
       this.items = [
-				// { text: "测试", icon: "mdi-home", to: "/apitest" },
         { text: "返回首页", icon: "mdi-home", to: "/index" },
         // { text: '我的资料', icon: 'mdi-message-text-outline', to: '/user/myinfo'},
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
@@ -133,9 +132,11 @@ export default {
             //清除后台token
             this.$http.get("/sys/login/logout").then((res) => {
               let deviceNo = localStorage.getItem("deviceNo");
+              let deviceType = localStorage.getItem("deviceType");
               this.$bit.storage.clear();
               this.$bit.session.clear();
               localStorage.setItem("deviceNo", deviceNo);
+              localStorage.setItem("deviceType", deviceType);
               this.$router.push("/login");
             });
           },
