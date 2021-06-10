@@ -2384,14 +2384,18 @@ export default {
 						  console.log("res",res);
 						  console.log("this.zhlist",zhlist);
 						  let zlist = zhlist;
+						  /* if(res.hList){
+							  that.queryDetail(that.ywbh);
+							  that.$message.success('导入成功!');
+						  } */
 						  if(res.hList){
 							 for(let i = 0; zlist.length > i; i++){
 								for(let j = 0; zlist[i].hlist.length > j; j++){
 									for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
 										for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
 											for(let f = 0; res.hList.length > f; f++){
-												if(zlist[i].hlist[j].c[k].h[l].hxh==res.hList[f].hxh){
-													console.log("===3=====",4);
+												if(zlist[i].hlist[j].c[k].h[l].hdjdydm==res.hList[f].hdjdydm){
+													console.log("===4=====",4);
 													zlist[i].hlist[j].c[k].h[l].nsdj = res.hList[f].nsdj;
 												}
 											}
@@ -2399,6 +2403,7 @@ export default {
 									}
 								}
 							 }
+							 that.$message.success('导入成功!');
 						  }
 			          });
 			      };
