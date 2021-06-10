@@ -178,7 +178,9 @@ export default {
   props: {},
   data() {
     return {
-      deviceType: "yitiji",
+      deviceType: localStorage.getItem("deviceType")
+        ? localStorage.getItem("deviceType")
+        : "pingban",
       resData: {
         dqca: "无",
         grInfo: {
@@ -264,6 +266,10 @@ export default {
       this.deviceNo = localStorage.getItem("deviceNo")
         ? localStorage.getItem("deviceNo")
         : this.deviceNo;
+      localStorage.setItem("deviceType", this.deviceType);
+      this.deviceType = localStorage.getItem("deviceType")
+        ? localStorage.getItem("deviceType")
+        : this.deviceType;
       if (this.deviceType == "pingban") {
         this.connectFn();
       } else {
