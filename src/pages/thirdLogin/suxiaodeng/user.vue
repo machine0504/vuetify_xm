@@ -136,7 +136,6 @@
 							disable-filtering
 							disable-sort
               class="elevation-1"
-              
               no-data-text='无电子证照'
             >
             <template v-slot:item.btns="{ item }">
@@ -410,8 +409,10 @@ export default {
                 certificateNumber:res.dataList[0].certificateNumber
                 }
                 this.cardImgArr.push(obj)
+              
                 this.$loading.hide();
             }
+               this.cardImgArr.push({certificateNumber:'1',certificateType:'测试'})
           })
         },index*100)
         
@@ -461,6 +462,7 @@ export default {
         this.pageNo = this.pageData.currPageNo
 				this.listLoad = false;
         await this.$loading.hide();
+        this.listData.push({})
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
@@ -662,6 +664,11 @@ export default {
       .text {
         font-size: 16px;
         line-height: 20px;
+        width: 100%;
+        padding-left: 40px;
+        padding-right: 40px;
+        box-sizing: border-box;
+        text-align: center;
       }
     }
   }

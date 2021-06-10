@@ -320,6 +320,15 @@ export default [ {
 			keepAlive: true,
 			auth: true
 		}
+	},
+	{
+		path: '/detail_chxjsl',
+		name: 'detail_chxjsl',
+		component: ( ) => import( '@/pages/detail/detail_chxjsl' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
 	},{
 		path: '/detail_tlxx',
 		name: 'detail_tlxx',
