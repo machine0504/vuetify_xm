@@ -556,14 +556,33 @@
 													<div class="bit-title"><bit-title title="户信息"></bit-title></div>
 													<v-col cols="8" v-if="open" dense float class="float-right">
 														<v-col  class="" v-if="canEdit">
-															<v-btn  top float small right max-width="80" class="mr-2 blue lighten-1 float-right"
+															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
 															 rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
 														</v-col>
 													</v-col>
 											    </v-row>
+												
 											</template>
 										</v-expansion-panel-header>
 										<v-expansion-panel-content class="panel-content" style="margin-left: -20px;margin-right: -20px;">
+											<!-- 颜色表 -->
+											<div  class="color-div" ref="colorDiv" >
+												<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+												  <v-row align="center" justify="center" cols="4" >
+													  <div class='a-upload'>
+														  <v-btn style="height:1px;color:#888;" @click.stop="exportExcel(item.zxh)">导出拟售单价表</v-btn>
+													  </div>
+												  </v-row>
+												  <v-row align="center" justify="center" cols="4">
+												      <div class='a-upload'>
+												          <label for='shuju'></label>
+												          <input  type="file" id="shuju" @change="uploadFile1($event,listData)"
+												             accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
+												              />拟售单价表单上传
+												      </div>
+												  </v-row>
+												</v-row>
+											</div>
 											<v-container fluid>
 											<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
 												<v-col @click="chooseFangBt(i,'all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
@@ -1084,6 +1103,44 @@
 					</v-row>
 				</div>
 			</div>
+			
+			<v-dialog  v-model="dialog_xiazai" max-width="290">
+			  <v-card>
+			    <v-card-title class="headline" style="font-size: 30px;color:#929191;">请复制链接使用浏览器打开下载</v-card-title>
+			  
+			    <v-card-text>
+			      <!-- {{allurl}} -->
+			      <v-textarea
+			        solo
+			        name="input-7-4"
+			        label="Solo textarea"
+			        :value="allurl"
+			        id="form_tone"
+			      ></v-textarea>
+				      <!-- <input style="display: none;" type="text" value="form_tone" id="form_tone"> -->
+			    </v-card-text>
+			
+			    <v-card-actions>
+			      <v-spacer></v-spacer>
+			
+			      <v-btn
+			        color="green darken-1"
+			        text
+			        @click="copy"
+			      >
+			        复制
+			      </v-btn>
+			
+			      <v-btn
+			        color="green darken-1"
+			        text
+			        @click="dialog_xiazai = false"
+			      >
+			        取消
+			      </v-btn>
+			    </v-card-actions>
+			  </v-card>
+			</v-dialog>
 		</template>
 		</div>
 
@@ -1105,6 +1162,9 @@ export default {
 			itemsFWXX:{
 			  ywxl:"",
 			},
+			allurl:'',
+			fileFirstName:'',
+			dialog_xiazai:false,
 			versionType: window.baseConfig.versionType,
 			zh1Ix:null,
 			bcysmj:0,
@@ -1681,51 +1741,10 @@ export default {
 				this.listData.businessinfo.ysfainfo.ystdz=this.gytdData;
 				this.listData.businessinfo.ysfainfo.yssgz=this.sgxkData;
 				this.listData.businessinfo.ysfainfo.ysgjpt=this.gjpjData;
-				/* let wyptinfo=[];
-				for(let i = 0; this.wyptData.length > i; i++){
-					this.wyptData[i].gdwyyfmj = this.gdwyyfmj;
-					this.wyptData[i].hdwyyfmj = this.hdwyyfmj;
-					this.wyptData[i].pjjdctcksl = this.pjjdctcksl;
-					this.wyptData[i].snjdctcwsl = this.snjdctcwsl;
-					this.wyptData[i].qtsm = this.qtsm;
-					this.wyptData[i].htbh = this.htbh;
-					this.wyptData[i].pjqk = this.pjqk;
-					wyptinfo.push(this.wyptData[i]);
-				} */
+			
 				this.listData.businessinfo.ysfainfo.ysptjs=this.wyptData;
 				this.listData.businessinfo.ysfainfo.yswygl=this.wyglData;
-				/* let ysjbqkinfo=[];
-				for(let i = 0; this.ysjbqkData.length > i; i++){
-					this.ysjbqkData[i].tddy = this.tddy;
-					this.ysjbqkData[i].dyzh = this.dyzh;
-					this.ysjbqkData[i].dyqr = this.dyqr;
-					this.ysjbqkData[i].dyqrtyrq = this.dyqrtyrq;
-					this.ysjbqkData[i].dyqrtyzh = this.dyqrtyzh;
-					this.ysjbqkData[i].cwqk = this.cwqk;
-					this.ysjbqkData[i].cwsm = this.cwsm;
-					this.ysjbqkData[i].dyzhcn = this.dyzhcn;
-					this.ysjbqkData[i].dychcn = this.dychcn;
-					this.ysjbqkData[i].ycgs = this.ycgs;
-					this.ysjbqkData[i].sfwx = this.sfwx;
-					this.ysjbqkData[i].bcsm = this.bcsm;
-					this.ysjbqkData[i].zxcn = this.zxcn;
-					
-					this.ysjbqkData[i].xsfs = this.xsfs;
-					this.ysjbqkData[i].xsdd = this.xsdd;
-					this.ysjbqkData[i].xffs = this.xffs;
-					this.ysjbqkData[i].zxgrqch = this.zxgrqch;
-					this.ysjbqkData[i].zxyddhhm = this.zxyddhhm;
-					this.ysjbqkData[i].dxgsqc = this.dxgsqc;
-					this.ysjbqkData[i].dxgszjhm = this.dxgszjhm;
-					this.ysjbqkData[i].dxgrqch = this.dxgrqch;
-					this.ysjbqkData[i].dxyddhhm = this.dxyddhhm;
-					
-					this.ysjbqkData[i].ywjgba= this.ywjgba;
-					this.ysjbqkData[i].jgbawjh= this.jgbawjh;
-					this.ysjbqkData[i].pzbm= this.pzbm;
-					this.ysjbqkData[i].tbsm= this.tbsm;
-					ysjbqkinfo.push(this.ysjbqkData[i]);
-				} */
+			
 				this.listData.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
 				this.listData.businessinfo.ysfainfo.ysyszj=this.yszjData;
 				this.listData.businessinfo.ysfainfo.yszldb=this.zldbData;
@@ -2187,7 +2206,102 @@ export default {
 				this.$message.error("请选择房屋!");
 			}
 		},
-
+		async uploadFile1(e,listData){
+			
+			let file = e.target.files;
+			file.forEach( (v) => {
+				if (v.type.split("/")[1].indexOf('sheet')!=-1||v.type.split("/")[1].indexOf('excel')!=-1) {
+			      let reader = new FileReader();
+			      reader.readAsDataURL(v);
+			      const that = this;
+			      reader.onload = async function () {
+			        that.valueUrl = this.result;
+			        await that.$http
+			          .post("/saveHuNsdjByBatchImport", {
+			            ywbh: that.ywbh,
+			            fileName: v.name,
+			            fileData: that.valueUrl.split(",")[1]
+			          }).then((res) => {
+						  console.log("res",res);
+						  console.log("this.listData",listData);
+						  let zlist = listData.jd_f.zhlist
+						  if(res.hList){
+							 for(let i = 0; zlist.length > i; i++){
+								for(let j = 0; zlist[i].hlist.length > j; j++){
+									for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
+										for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
+											for(let f = 0; res.hList.length > f; f++){
+												if(zlist[i].hlist[j].c[k].h[l].hdjdydm==res.hList[f].hdjdydm){
+													console.log("===4=====",4);
+													zlist[i].hlist[j].c[k].h[l].nsdj = res.hList[f].nsdj;
+												}
+											}
+										}
+									}
+								}
+							 }
+							 that.$message.success('导入成功!');
+						  }
+			          });
+			      };
+			  } else {
+			    this.$message.error("上传格式不正确.014MDX");
+			  }
+			});
+		},
+		copy() {
+			var copycode = document.getElementById("form_tone");
+			copycode.select(); // 选择对象
+			document.execCommand("Copy"); // 执行浏览器复制命令
+			this.$message.success("链接复制成功!");
+		},
+		exportExcel(zxh){
+			console.log('zxh',zxh)
+			
+			this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1203_ywbh:${this.ywbh}_zxh:${zxh}`
+			console.log('allurl',this.allurl)
+			
+			function checkMobile() {
+				var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
+						"Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
+						"MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
+						"Opera Mini", "Opera Mobi",
+						"Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
+						"SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
+						"Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
+				var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
+				var user_agent = navigator.userAgent.toString();
+				for (let i = 0; i < pda_user_agent_list.length; i++) {
+					if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
+						return true;
+					}
+				}
+				var appName = navigator.appName.toString();
+				for (let i = 0; i < pda_app_name_list.length; i++) {
+					if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
+						return true;
+					}
+				}
+				return false;
+			}
+			if (checkMobile()) {
+				//移动端------
+				let u = navigator.userAgent;
+				let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+				let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+				if(isAndroid){
+					//这个是安卓操作系统
+					window.location.href = this.allurl;
+				}
+				if(isIOS){
+				  //这个是ios操作系统
+				  this.dialog_xiazai = true;//使用复制链接的方法
+				}
+			}else {
+				//pc端------------
+				window.open(this.allurl);
+			}
+		},
 		quickCreate(value){
 			
 			this.$refs.form_piliang.validate()
@@ -2317,8 +2431,124 @@ export default {
 		}
 	}
 
-
-
+	.info-box{
+	   
+	    width: 100%;
+	    .info-box-item{
+	        height: 172px;
+	        width: 100%;
+	        padding-left: 20px;
+	        box-sizing: border-box;
+	        .info-title{
+	            width: 100%;
+	            height: 24px;
+	            span{
+	                  display: inline-block;
+	                  width: 6px;
+	                  
+	                  height: 13px;
+	                  background-color: #FFB25A;
+	                  margin-right: 8px;
+	            }
+	        }
+	        .info-file{
+	            padding: 12px;
+	            margin:  0 40px;
+	           
+	            height: 126px;
+	            box-sizing: border-box;
+	            position: relative;
+	            .input{
+	                position: absolute;
+	                z-index: 10;
+	                left: 12px;
+	                top: 12px;
+	                width: 102px;
+	                height: 102px;
+	                background: none;
+	                cursor: pointer;
+	                input{
+	                    display: none;
+	                }
+	                label{
+	                    display: inline-block;
+	                    width: 100%;
+	                    height: 100%;
+	                   cursor: pointer;
+	                }
+	            }
+	            .upload-file {
+	                width: 102px ;
+	                height: 102px ;
+	                border: 1px dashed #8a8a8a;
+	                padding-top: 0px ;
+	                box-sizing: border-box;
+	                margin-top: 0px ;
+	                border-radius: 10px;
+	                position: relative;
+	               img{
+	                    width: 100px ;
+	                    height: 100px ;
+	               }
+	               .file-title{
+	                   position: absolute;
+	                   bottom: -30px;
+	                   left: 50%;
+	                   height: 30px;
+	                   text-align: center;
+	                   font-size: 16px;
+	                   line-height: 30px;
+	                   width: 200px;
+	                   overflow:hidden;
+	                   text-overflow:ellipsis;
+	                    white-space:nowrap;
+	                   transform: translate(-50%,0);
+	               }
+	               .delete-img{
+	                    position: absolute;
+	                    top:-15px;
+	                    right: -15px;
+	                    width: 30px;
+	                    height: 30px;
+	                    cursor: pointer;
+	               }
+	              
+	              }
+	        }
+	    }
+	}
+	.a-upload {
+	    padding: 4px 10px;
+	    height: 30px;
+	    line-height: 20px;
+	    position: relative;
+	    cursor: pointer;
+	    color: #888;
+	    background: #fafafa;
+	    border: 1px solid #ddd;
+	    border-radius: 4px;
+	    overflow: hidden;
+	    display: inline-block;
+	    *display: inline;
+	    *zoom: 1
+	}
+	
+	.a-upload  input {
+	    position: absolute;
+	    font-size: 100px;
+	    right: 0;
+	    top: 0;
+	    opacity: 0;
+	    filter: alpha(opacity=0);
+	    cursor: pointer
+	}
+	
+	.a-upload:hover {
+	    color: #444;
+	    background: #eee;
+	    border-color: #ccc;
+	    text-decoration: none
+	}
 	.step{
 		position: fixed;
 		right:0px;

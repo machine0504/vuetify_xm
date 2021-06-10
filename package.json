@@ -29,6 +29,7 @@
     "vue-monoplasty-slide-verify": "^1.1.3",
     "vue-router": "~3.0.3",
     "vue-signature": "^2.4.7",
+    "vue-simple-verify": "^1.1.0",
     "vue-touch": "^2.0.0-beta.4",
     "vuetify": "~2.2.11",
     "vuex": "^3.4.0"

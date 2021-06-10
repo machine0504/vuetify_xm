@@ -38,7 +38,7 @@
             v-model="lxdh"
           ></v-text-field>
         </v-col>
-        <v-col v-if="sfsmrz!=0" cols="12" sm="6" style="display:flex">
+        <v-col cols="12" sm="6" style="display:flex" v-if="sfsmrz!=0">
           <v-text-field
             dense
             prepend-icon="mdi-whatsapp"
@@ -54,6 +54,7 @@
           <v-btn
             depressed
             :disabled="!check_phone || !canSendCode"
+            style="color:#fff"
             color="#64B5F6"
             ripple
             @click="sendCode"
@@ -238,10 +239,10 @@ export default {
           loginApi({ account: this.lxdh, password: this.dlmm })
             .then(res => {
               localStorage["isLogin"] = true;
-              localStorage["isToken"] = res;
+              localStorage["isToken"] = JSON.parse(res).token;
               let isLogin = Boolean(localStorage["isLogin"]);
               this.$store.commit("isLogin", isLogin);
-              this.$store.commit("isToken", res);
+              this.$store.commit("isToken", JSON.parse(res).token);
               this.$router.push({
                 name:'index',
                 params:{
@@ -345,10 +346,10 @@ export default {
           loginApi({ account: this.lxdh, password: this.dlmm })
             .then(res => {
               localStorage["isLogin"] = true;
-              localStorage["isToken"] = res;
+              localStorage["isToken"] = JSON.parse(res).token;
               let isLogin = Boolean(localStorage["isLogin"]);
               this.$store.commit("isLogin", isLogin);
-              this.$store.commit("isToken", res);
+              this.$store.commit("isToken", JSON.parse(res).token);
               this.$router.push({
                 name:'index',
                 params:{
