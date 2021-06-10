@@ -3,6 +3,17 @@
         <!-- <div class='title'>请提交材料</div> -->
         <div  v-if='!ishow'>
         <div class='info-box'>
+            <div class='info-box-item info-box-item-first'>
+                <div class='info-title'><span></span>开发企业</div>
+                <div>
+                    <v-row class="pa-0 ma-0">
+						<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-autocomplete required  label="开发企业" v-model="zh.kfqy" select :items="dwQuery" :text="zh.text"
+					    item-text="dwqch" item-value="dwxh"  auto-grow></bit-autocomplete>
+						</v-col>
+                    </v-row>
+                </div>
+            </div>
             <div class='info-box-item'>
                 <div class='info-title'><span></span>测绘数据上传</div>
                
@@ -19,7 +30,7 @@
                     </div>
                     <div class='upload-file' v-if="fileFirstName!=''">
                         <img src="../../assets/excel.jpg" alt />
-                        <img class='delete-img' src='../../assets/delete.png' />
+                        <!-- <img class='delete-img' src='../../assets/delete.png' /> -->
                         <div class='file-title'>{{fileFirstName}}</div>
                     </div>
                 </div>
@@ -63,12 +74,12 @@
             
         </div>
         <div class='button-box'>
-            <v-btn  class="search-btn mb-1 ml-2 mt-1" color="darken-1"  >
-            预览
+            <v-btn   class="bit-button px-2 mx-2" x-large min-width="90" color="darken-1"  @click='testaaa'>
+            图标预览
           </v-btn>
-           <v-btn  class="search-btn mb-1 ml-2 mt-1" color="primary"  >
-            新建
-          </v-btn>
+            <v-btn   class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652">
+    				测绘新建			
+    		</v-btn>
         </div>
         </div>
 
@@ -136,8 +147,41 @@
                     </v-carousel-item>
             </v-carousel>
             </v-container>
+            <div style='text-align:center'>
+             <v-btn   class="bit-button px-2 mx-2" x-large min-width="90" color="darken-1"  >
+            文件上传
+          </v-btn>
+            <v-btn   class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652">
+    							测绘新建
+    		</v-btn>
+            </div>
         </div>
-      
+      <v-dialog v-model="dialog" max-width="290">
+          <v-list>
+              <v-list-item-group color="primary">
+                   <v-list-item style="relative">
+                        <input
+                        @change="uploadFile1($event)"
+                        accept="image/*,application/pdf"
+                        type="file"
+                        title
+                        class="upload-filet"
+                        ref="inputer"
+                        multiple
+                        />
+                        
+                        <v-list-item-icon>
+                        <v-icon>mdi-folder-image</v-icon>
+                        </v-list-item-icon>
+                        <v-list-item-content>
+                        <v-list-item-title>
+                            <v-list-item-title>重传测绘数据</v-list-item-title>
+                        </v-list-item-title>
+                        </v-list-item-content>
+                    </v-list-item>
+              </v-list-item-group>
+          </v-list>
+      </v-dialog>
     </div>
 </template>
 
@@ -167,47 +211,58 @@ export default {
           },
            ifChangeDanyuan:true,
            obj:{
-                ywxh: "15791",
-                grqch: "铜陵台新置业有限公司",
-                dqdwlb: "开发企业",
-                zjhm: "91340700581548209Q",
-                jyywzmzsh: "",
-                hdjdydm: "",
-                zhbm: "",
-                jzjg3: "",
+               dqdwlb: "开发企业",
+                dscs: "",
+                dwxh: 3831,
+                dxcs: "",
                 ghyt1: "",
-                jzjg1: "",
                 ghyt2: "",
-                zcs: "4",
-                dxcs: "1",
-                jzjg2: "",
+                grqch: "铜陵市小开发公司",
+                hdjdydm: "",
                 jgrq: "",
-                dscs: "3",
-                zl: "台湾风情文化商贸城一期3号楼",
+                jyywzmzsh: "",
                 jzhwzht: 2,
-                zhdjdydm: "台湾风情文化商贸城一期3号楼",
-                xmmc: "",
-                zts: "",
-                jzwjbyt: "",
-                xq: "",
-                ljx: "",
-                sfxs: true,
-                lh: "台湾风情文化商贸城一期3号楼",
-                lxh: "",
+                jzjg1: "",
+                jzjg2: "",
+                jzjg3: "",
                 jzwjbjg: "",
-                uuid: "pkw8bf35f6dceca",
-                dwxh: 3882
+                jzwjbyt: "",
+                lh: "1",
+                ljx: "淮河大道",
+                lxh: "",
+                sfxs: true,
+                uuid: "pq94kddda79480a",
+                xmmc: "淮河小区测试03",
+                xq: "淮河小区测试03",
+                ywxh: "15791",
+                zcs: "",
+                zhbm: "",
+                zhdjdydm: "淮河大道淮河小区测试031",
+                zjhm: "1111111",
+                zl: "淮河大道淮河小区测试031",
+                zts: ""
             },
             ishow:false,
             fileFirstName:'',
             fileSecondName:'',
-            fileThirdName:''
+            fileThirdName:'',
+
+            ywbh:'',
+            kfqySHUZHU:[
+                {text:'开发企业1',value:'cc'}
+            ],
+           zh:{
+               kfqy:'',
+               text:''
+           },
+
+           dialog:false
         }
     },
     mounted(){
     //    this.listData = this.$bit.housesGroupFn(res.lpb).dy;
     //     this.danYuanHao = this.listData[this.danyuanIndex].dy;
-        this.testmethod()
+        //this.testmethod()
     },
     methods:{ 
         init(){
@@ -215,11 +270,19 @@ export default {
 
             })
         },
+        testaaa(){
+           
+        },
+        dwQuery(v) {
+				return this.$http.post("/organization/query", {
+					dwqch: v
+				})
+			},
+        
         testmethod(){
              let that = this
              this.$http.post("/businesslpb/getlpb", this.obj).then(res => {
-            console.log("getlpb=====");
-            console.log(res);
+           
             this.listData = this.$bit.housesGroupFn(res.lpb).dy;
             for(let i=0;i<20;i++){
                 this.listData[this.danyuanIndex].c.push(this.listData[this.danyuanIndex].c[0])
@@ -245,15 +308,25 @@ export default {
 			//动态设置高度
 			let timer = setTimeout(()=>{
 				clearTimeout(timer);
-				this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight-12;
-		     console.log(	this.carouselHeight)
+
+				this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight-72;
            },0)
 		},
         uploadFile1(e){
+           
             let file = e.target.files[0]
-            
+            if(this.zh.kfqy == ''){ this.$message.error("请先选择开发企业"); return false}
             if(file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
                 this.fileFirstName =  file.name
+                let form = new FormData()
+                form.append('uploadFile',file)
+                form.append('ywxh',15761)
+                form.append('syqr',this.zh.kfqy)
+                form.append('ywbh ','')
+               this.$http.post('/chcgba/chsjda',form).then(res=>{
+                   	this.$confirm(res.msg, [{ text: '好的' }]);
+                       this.dialog = false
+               })
             }else{
                 this.$message.error("上传格式不正确.014MDX");
             }
@@ -386,6 +459,7 @@ export default {
     .info-box{
        
         width: 100%;
+        
         .info-box-item{
             height: 172px;
             width: 100%;
@@ -438,6 +512,7 @@ export default {
                     margin-top: 0px ;
                     border-radius: 10px;
                     position: relative;
+                    cursor: pointer;
                    img{
                         width: 100px ;
                         height: 100px ;
@@ -467,6 +542,9 @@ export default {
                   
                   }
             }
+        }
+        .info-box-item-first{
+            height: 80px;
         }
     }
     .button-box{
@@ -623,5 +701,18 @@ export default {
 	span{
 		display: block;
 	}
+}
+
+
+//弹出框样式
+.upload-filet {
+  width: 258px !important;
+  height: 56px !important;
+  opacity: 0;
+  padding-top: 0px !important;
+  margin-top: 0px !important;
+  z-index: 1;
+  cursor: pointer;
+  position: absolute;
 }
 </style>

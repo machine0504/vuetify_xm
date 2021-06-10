@@ -101,7 +101,7 @@ export default {
         if( window.location.href.split('//')[1].split('/')[0]=='localhost:8080'){
            arrhref = window.baseConfig.baseUrl+'/file/getPdfStream?wjxh='+this.pdfid
         }else{
-           arrhref = "http://"+a+'/ii-ui/file/getPdfStream?wjxh=' +this.pafid
+           arrhref = "http://"+a+'/ii-ui/file/getPdfStream?wjxh=' +this.pdfid
         }
             axios.get(arrhref, {
                 responseType: 'arraybuffer'

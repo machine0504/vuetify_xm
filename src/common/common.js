@@ -2350,56 +2350,74 @@ const objArrayUniqueFn = (objArr,keyArr) => {
 const revokeFn = async (ywbh,ywxh,hddy,isFQR,shareObj) =>{
 	await document.activeElement.blur();
 	return new Promise((resolve,reject)=>{
-		Vue.prototype.$api.getRightHolderConfirmData({ ywbh:ywbh }).then(async res=>{
-			//是否都撤件同意
-			let isAll = true;
-			for(let i =0;i<res.items.length;i++){
-				let _item = res.items[i];
-				if(_item.qllb===hddy.hdczqllb){
-					if(_item.qlrsfty!=='撤件同意'){
-						isAll = false;
-						break;
-					}
-				}
-			}
-			console.log('全部撤件同意:',isAll)
-			//全部同意 调用取消/撤件
-			if(isAll){
-				if(hddy.hdwzh==='首活动'){
-					Vue.prototype.$api.ywCancel({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
-						resolve(res);
-					}).catch(err=>{
-						Vue.prototype.$loading.hide();
-						reject(err)
-					});
-				}else{
-					Vue.prototype.$api.ywRevoke({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
-						resolve(res);
-					}).catch(err=>{
-						Vue.prototype.$loading.hide();
-						reject(err)
-					});
-				}
+		if(isFQR=='工作人员'){
+			if(hddy.hdwzh==='首活动'){
+				Vue.prototype.$api.ywCancel({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
+					resolve(res);
+				}).catch(err=>{
+					Vue.prototype.$loading.hide();
+					reject(err)
+				});
 			}else{
-				if(isFQR==='是'){
-					let shareUrl = '';
-					if(hddy.llywmc.indexOf('存量房')!=-1){
-						shareUrl = '/detail_clf';
-					}else if(hddy.llywmc.indexOf('期房')!=-1){
-						shareUrl = '/detail_qf';
-					}else if(hddy.llywmc.indexOf('现房')!=-1){
-						shareUrl = '/detail_xf';
-					}
+				Vue.prototype.$api.ywRevoke({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
+					resolve(res);
+				}).catch(err=>{
 					Vue.prototype.$loading.hide();
-					Vue.prototype.$bit.shareCodeFn(shareObj, shareUrl, `ywbh=${ywbh}&ywxh=${ywxh}&type=revoke`,false);
-				}else{
-					Vue.prototype.$loading.hide();
-					Vue.prototype.$confirm('意见提交成功!',[{text:'知道了',onPress:()=>{
-						Vue.prototype.$bit.router.back();
-					}}]);
-				}
+					reject(err)
+				});
 			}
-		})
+		}else{
+			Vue.prototype.$api.getRightHolderConfirmData({ ywbh:ywbh }).then(async res=>{
+				//是否都撤件同意
+				let isAll = true;
+				for(let i =0;i<res.items.length;i++){
+					let _item = res.items[i];
+					if(_item.qllb===hddy.hdczqllb){
+						if(_item.qlrsfty!=='撤件同意'){
+							isAll = false;
+							break;
+						}
+					}
+				}
+				console.log('全部撤件同意:',isAll)
+				//全部同意 调用取消/撤件
+				if(isAll){
+					if(hddy.hdwzh==='首活动'){
+						Vue.prototype.$api.ywCancel({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
+							resolve(res);
+						}).catch(err=>{
+							Vue.prototype.$loading.hide();
+							reject(err)
+						});
+					}else{
+						Vue.prototype.$api.ywRevoke({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
+							resolve(res);
+						}).catch(err=>{
+							Vue.prototype.$loading.hide();
+							reject(err)
+						});
+					}
+				}else{
+					if(isFQR==='是'){
+						let shareUrl = '';
+						if(hddy.llywmc.indexOf('存量房')!=-1){
+							shareUrl = '/detail_clf';
+						}else if(hddy.llywmc.indexOf('期房')!=-1){
+							shareUrl = '/detail_qf';
+						}else if(hddy.llywmc.indexOf('现房')!=-1){
+							shareUrl = '/detail_xf';
+						}
+						Vue.prototype.$loading.hide();
+						Vue.prototype.$bit.shareCodeFn(shareObj, shareUrl, `ywbh=${ywbh}&ywxh=${ywxh}&type=revoke`,false);
+					}else{
+						Vue.prototype.$loading.hide();
+						Vue.prototype.$confirm('意见提交成功!',[{text:'知道了',onPress:()=>{
+							Vue.prototype.$bit.router.back();
+						}}]);
+					}
+				}
+			})
+		}	
 	});
 }
 

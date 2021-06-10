@@ -251,7 +251,7 @@ watch: {
     }
 },
   created() {
-      this.nongshangZffs=this.zfyhTlzffs[0]
+      this.nongshangZffs=this.zfyhTlzffs[0].dickey
       if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
           this.zfyhData = JSON.parse(window.localStorage.getItem('tempSelectList')).zfyh;
       }

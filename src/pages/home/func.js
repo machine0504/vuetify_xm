@@ -463,8 +463,23 @@ function showMenu4(typeArray) {
     let liarr = [];
     typeArray.forEach((v) => {
         if (v.name.indexOf('测绘成果备案新建') !== -1 || v.name.indexOf('测绘成果备案注销') !== -1 || v.name.indexOf('幢新建') !== -1 || v.name.indexOf('户新建') !== -1 || v.name.indexOf('期转现新建') !== -1) {
-       
-            liarr.push(v);
+            if(v.name.indexOf('测绘成果备案新建') !== -1){
+               console.log(v.fn.toString())
+               console.log(v)
+                let obj = {
+                    name:'测绘成果备案新建',
+                    show:true,
+                    src :v.src,
+                    
+                    fn:()=>{
+                        Vue.prototype.$bit.router.push('/detail_chxj')
+                    }
+                }
+                liarr.push(obj)
+            }else{
+                liarr.push(v);
+            }
+            
         }
     });
     return liarr
@@ -782,7 +797,7 @@ function indexdata() {
     }
     return homedata
 }
-//有房家庭-开发企业菜单名称修改
+//有房家庭-开发企业-住建/房管菜单名称修改
 function setting(dwlb, typeArray) {
     if (window.baseConfig.versionType.indexOf('连云港') !== -1) {
         if (dwlb.indexOf('有房家庭') !== -1||dwlb.indexOf('经纪企业')!=-1) {
@@ -826,6 +841,15 @@ function setting(dwlb, typeArray) {
                 }
                 else if (v.name === '现房买卖') {
                     v.name = '新购商品房办证(买方全款)'
+                }
+            })
+        }
+    }
+    else if(window.baseConfig.versionType.indexOf('重庆') !== -1){
+        if (dwlb.indexOf('开发企业') !== -1||dwlb.indexOf('住建') !== -1) {
+            typeArray.forEach(v => {
+                if (v.name.indexOf('预售许可') !== -1) {
+                    v.name=v.name.replace('预售许可','销售计划')
                 }
             })
         }
