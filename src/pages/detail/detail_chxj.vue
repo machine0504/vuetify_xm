@@ -25,10 +25,10 @@
                             accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
                              />
                      </div>
-                    <div class='upload-file' v-if="fileFirstName==''">
+                    <div class='upload-file' v-if="fileFirstName==''"  >
                         <img src="../../assets/add.png" alt />
                     </div>
-                    <div class='upload-file' v-if="fileFirstName!=''">
+                    <div class='upload-file' v-if="fileFirstName!=''" @click='dialog=true'>
                         <img src="../../assets/excel.jpg" alt />
                         <!-- <img class='delete-img' src='../../assets/delete.png' /> -->
                         <div class='file-title'>{{fileFirstName}}</div>
@@ -155,7 +155,7 @@
                    <v-list-item style="relative">
                         <input
                         @change="uploadFile1($event)"
-                        accept="image/*,application/pdf"
+                       accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
                         type="file"
                         title
                         class="upload-filet"
@@ -435,6 +435,7 @@ export default {
             if(file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
                    this.fileBI = e.target.files[0]
                    this.fileFirstName =  this.fileBI.name
+                   this.dialog =false
             }else{
               this.$message.error("上传格式不正确.014MDX");
             }

@@ -138,7 +138,7 @@
 										</v-col>
 										<v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="">
 										<v-col id="bbb" align="start" justify="center" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
-											<div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
+											<div @click='showInfo(items2)'  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
 												<v-card class="classCardWu2"  justify="center"  align="center">
 													<span class="spanZi">{{items2.fh}}</span>
 												</v-card>
@@ -178,9 +178,91 @@
 				<v-btn   class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652">
     							审核通过
     		</v-btn>
-			</div>
+		</div>
 			
 		</div>
+
+		<v-dialog v-model="dialogFWXX" scrollable max-width="90%">
+            <v-card>
+              <v-card-title>房屋信息</v-card-title>
+              <v-divider></v-divider>
+              <v-card-text style="height: 300px;">
+                <v-radio-group  column>
+                
+                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      登记单元代码：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     测试名称5
+                      </v-col>
+                  </v-row>
+                    <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      坐落：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     测试名称5
+                      </v-col>
+                  </v-row>
+                   <v-row v style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      建筑结构：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     试名称测3
+                      </v-col>
+                  </v-row>
+                   <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      规划用途：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     测试名称4
+                      </v-col>
+                  </v-row>
+                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      房屋类型：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     测试名称5
+                      </v-col>
+                  </v-row>
+                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      户型结构：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     测试名称6
+                      </v-col>
+                  </v-row>
+                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      建筑面积：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     测试名称7
+                      </v-col>
+                  </v-row>
+                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                      <v-col cols="5" class="text-left">
+                      套内建筑面积：
+                      </v-col>
+                      <v-col cols="7" class="text-right">
+                     测试名称8
+                      </v-col>
+                  </v-row>
+                 
+                </v-radio-group>
+              </v-card-text>
+              <v-divider></v-divider>
+              <v-card-actions>
+               
+                <v-btn color="blue darken-1" text @click="dialogFWXX = false">确定</v-btn>
+              </v-card-actions>
+            </v-card>
+          </v-dialog>
     </div>
 </template>
 
@@ -247,17 +329,12 @@ export default {
                 zts: "",
             },
 
-			ywbht:""
+			ywbht:"",
+
+			dialogFWXX:false
         }
     },
-	watch:{
-		tab:function(){
-			if(this.tab=='楼盘表'){
-				console.log('aaaa')
-				this.btnTypeFn()
-			}
-		}
-	},
+	
 	 mounted(){
     this.$loading.show()
 	this.ywbht = this.$route.query.ywbh
@@ -272,7 +349,11 @@ export default {
         init(){
         
         },
-        
+        showInfo(item){
+			console.log(item)
+
+			this.dialogFWXX =true
+		},
 		 getDetailDataFn() {
             
               this.listData= []
@@ -490,6 +571,7 @@ export default {
   width: 100px;
   margin-right: 10px;
   margin-top: 12px;
+  cursor: pointer;
 }
 .topClass{
   margin-top:-15px;
