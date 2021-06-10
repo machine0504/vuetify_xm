@@ -2546,7 +2546,7 @@ export default {
 	.step-tools{
 		position: fixed;
 		right:10px;
-		bottom: 150px;
+		bottom: 25%;
 		z-index: 4;
 		display: flex;
 		flex-direction: column;
