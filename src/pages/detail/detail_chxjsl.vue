@@ -63,24 +63,24 @@
 									<bit-input 
 										disabled 
 										auto-grow 
-										label="业务编号" 
-										v-model="ywbh"
+										label="开发企业名称" 
+										v-model="ceshiinfo.grqch"
 									></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input 
 										disabled 
 										auto-grow 
-										label="业务大类名称" 
-										value="测试"
+										label="开发企业证件号码" 
+										v-model="ceshiinfo.zjhm"
 									></bit-input>
 								    </v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input 
 										disabled 
 										auto-grow 
-										label="业务细类名称" 
-										v-model="ywbh"
+										label="开发企业性质" 
+										v-model="ceshiinfo.dz"
 									></bit-input>
 									</v-col>
 							    </v-row>
@@ -176,7 +176,7 @@
         <div class='bottom-button'>
 			<div >
 				<v-btn   class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652">
-    							审核通过
+    							提交管理部门审核
     		</v-btn>
 		</div>
 			
@@ -194,7 +194,7 @@
                       登记单元代码：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                     测试名称5
+                   
                       </v-col>
                   </v-row>
                     <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -202,7 +202,7 @@
                       坐落：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                     测试名称5
+                     {{infoObJ.zl}}
                       </v-col>
                   </v-row>
                    <v-row v style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -210,7 +210,7 @@
                       建筑结构：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                     试名称测3
+                     
                       </v-col>
                   </v-row>
                    <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -218,7 +218,7 @@
                       规划用途：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                     测试名称4
+                     {{infoObJ.ghyt}}
                       </v-col>
                   </v-row>
                    <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -226,15 +226,15 @@
                       房屋类型：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                     测试名称5
+                     {{infoObJ.fwlx}}
                       </v-col>
                   </v-row>
                    <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                       <v-col cols="5" class="text-left">
-                      户型结构：
+                      房屋性质：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                     测试名称6
+                      {{infoObJ.fwxz}}
                       </v-col>
                   </v-row>
                    <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -242,7 +242,7 @@
                       建筑面积：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                     测试名称7
+                   
                       </v-col>
                   </v-row>
                    <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -250,7 +250,7 @@
                       套内建筑面积：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                     测试名称8
+                     
                       </v-col>
                   </v-row>
                  
@@ -331,7 +331,15 @@ export default {
 
 			ywbht:"",
 
-			dialogFWXX:false
+			dialogFWXX:false,
+			infoObJ:{
+				zl:"",
+				fwlx:"",
+				fwxz:'',
+				ghyt:''
+			},
+
+			ceshiinfo:{},
         }
     },
 	
@@ -351,13 +359,14 @@ export default {
         },
         showInfo(item){
 			console.log(item)
-
+            this.infoObJ = item
 			this.dialogFWXX =true
 		},
 		 getDetailDataFn() {
             
-              this.listData= []
+            this.listData= []
             this.$api.queryDetailData({ ywbh: this.ywbht }).then(res=>{
+				this.ceshiinfo = res.jd_gr
                 let arr = res.jd_f.zhlist[0].hlist
                 let obj ={
                     c:[]
