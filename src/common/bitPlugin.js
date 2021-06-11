@@ -215,7 +215,7 @@ const pluginsFn = (versionType) => {
 				}
 			});
 		};
-		//人脸识别 BusinessApi.doSuFaceLiving
+		//人脸识别
 		plugins.bitKyc = async (kycObj) => {
 			return new Promise(async (resolve, reject) => {
 				if (window.bridge) {
@@ -225,12 +225,18 @@ const pluginsFn = (versionType) => {
 							cardId: kycObj.zjhm
 						}
 					});
-					window.bridge.call('BusinessApi.doSocialLiving', data, (response) => {
+					window.bridge.call('BusinessApi.doSuFaceLiving', js_sdk_lyg_config, (response) => {
 						let res = JSON.parse(response);
 						if (res.code == '0000') {
-							if (res.data.resultStatus == "9000") {
-								res.msg = '活体核验成功';
-								resolve(res)
+							if (res.data.authStatus == true||res.data.authStatus == 'true') {
+								if(res.data.card_name==kycObj.grqch&&res.data.card_id==kycObj.zjhm){
+									res.cameraImage = res.data.card_photo;
+									res.msg = '活体核验成功';
+									resolve(res)
+								}else{
+									res.msg = '活体核验失败,人员信息不一致!';
+									reject(res)
+								}	
 							} else {
 								res.msg = '活体核验失败';
 								reject(res)
@@ -244,6 +250,34 @@ const pluginsFn = (versionType) => {
 				}
 			});
 		};
+		// plugins.bitKyc = async (kycObj) => {
+		// 	return new Promise(async (resolve, reject) => {
+		// 		if (window.bridge) {
+		// 			let data = Object.assign(js_sdk_lyg_config, {
+		// 				data: {
+		// 					actualName: kycObj.grqch,
+		// 					cardId: kycObj.zjhm
+		// 				}
+		// 			});
+		// 			window.bridge.call('BusinessApi.doSocialLiving', data, (response) => {
+		// 				let res = JSON.parse(response);
+		// 				if (res.code == '0000') {
+		// 					if (res.data.resultStatus == "9000") {
+		// 						res.msg = '活体核验成功';
+		// 						resolve(res)
+		// 					} else {
+		// 						res.msg = '活体核验失败';
+		// 						reject(res)
+		// 					}
+		// 				} else {
+		// 					reject(`${res.msg}`);
+		// 				}
+		// 			});
+		// 		} else {
+		// 			reject('dsbridge 不存在')
+		// 		}
+		// 	});
+		// };
 		//扫描
 		plugins.bitScan = async () => {
 			return new Promise(async (resolve, reject) => {
