@@ -9,7 +9,23 @@
                     <v-row class="pa-0 ma-0">
 						<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-autocomplete required  label="开发企业" v-model="zh.kfqy" select :items="dwQuery" :text="zh.text"
-					    item-text="dwqch" item-value="dwxh"  auto-grow></bit-autocomplete>
+					                 @change='autocompleteChange' item-text="dwqch" item-value="dwxh"  auto-grow></bit-autocomplete>
+						</v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input 
+										disabled 
+										auto-grow 
+										label="开发企业证件类别" 
+										v-model="companyInfo.zjlb"
+									></bit-input>
+						</v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input 
+										disabled 
+										auto-grow 
+										label="开发企业证件号码" 
+										v-model="companyInfo.zjhm"
+									></bit-input>
 						</v-col>
                     </v-row>
                 </div>
@@ -304,13 +320,19 @@ export default {
            dialogFWXX:false,
            ywbht:'',
 
-           fileBI:null
+           fileBI:null,
+
+           companyInfo:{
+               zjhm:''
+           },
+
+           autocompleteList:[]
         }
     },
     mounted(){
     //    this.listData = this.$bit.housesGroupFn(res.lpb).dy;
     //     this.danYuanHao = this.listData[this.danyuanIndex].dy;
-        //this.testmethod()
+        
         
         // if( this.ywbht!==''&&this.ywbht!=undefined){
         //     this.getDetailDataFn()
@@ -367,44 +389,24 @@ export default {
                this.$loading.hide()
             })
         },
-        testaaa(){
-         
-        },
+       
         dwQuery(v) {
-				return this.$http.post("/organization/query", {
+               
+				this.autocompleteList = this.$http.post("/organization/query", {
 					dwqch: v
 				})
+                return  this.autocompleteList
 			},
-        
-        testmethod(){
-             let that = this
-             let objtwo = {
-                        ywxh: "15791",
-             }
-             this.$http.post("/businesslpb/getlpb",this.obj).then(res => {
-           
-            this.listData = this.$bit.housesGroupFn(res.lpb).dy;
-            for(let i=0;i<20;i++){
-                this.listData[this.danyuanIndex].c.push(this.listData[this.danyuanIndex].c[0])
-            }
-            console.log("listData=====");
-            console.log(this.listData);
-           
-            this.danYuanHao = this.listData[this.danyuanIndex].dy;
-           
-            	let timer = setTimeout(()=>{
-				clearTimeout(timer);
-				that.carouselHeight  =300
-               this.btnTypeFn()
-                //= that.$refs.loupanbiaoDiv.offsetHeight   -   that.$refs.topDiv.offsetHeight-12;
-                   that.ishow =true
-			},0)
-         
-
-				
-      });
+        autocompleteChange(e){
+           this.autocompleteList.then(res=>{
+                  res.forEach(item=>{
+               if(item.dwxh == e) {
+                   this.companyInfo = item
+               }
+           })
+           })
         },
-        	btnTypeFn(){
+        btnTypeFn(){
 			//动态设置高度
 			let timer = setTimeout(()=>{
 				clearTimeout(timer);

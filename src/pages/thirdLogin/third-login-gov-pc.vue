@@ -208,7 +208,8 @@ export default {
                             title : item.title,
                             date:item.yybh.slice(0,4)+'-'+item.yybh.slice(4,6)+'-'+item.yybh.slice(6,8),
                             type:1,
-                            pdfId:item.pdfId||''
+                            pdfId:item.pdfId||'',
+                            uploadUnit:item.uploadUnit
                         }
                         this.listInfotwo.push(obj)
                     })
@@ -222,7 +223,8 @@ export default {
                             title : item.title,
                             date:item.yybh.slice(0,4)+'-'+item.yybh.slice(4,6)+'-'+item.yybh.slice(6,8),
                             type:2,
-                            pdfId:item.pdfId||''
+                            pdfId:item.pdfId||'',
+                            uploadUnit:item.uploadUnit
                         }
                         this.listInfoOne.push(obj)
                     })
@@ -373,7 +375,8 @@ export default {
           date:item.date,
           title:item.title,
           cc:item.cc,
-          pdfid:item.pdfId||''
+          pdfid:item.pdfId||'',
+          uploadUnit:item.uploadUnit
        }
        })
     },

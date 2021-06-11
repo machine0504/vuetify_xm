@@ -286,15 +286,7 @@ export default {
 			]);
 		}
 		let that =this
-		setTimeout(()=>{that.btnType={
-			tip: `请确认以上信息,如实无误!`,
-											btns:[
-												{
-													str: `分享二维码给${this.configName.jdStr}`,
-													color: '#FF9652',
-													fn:()=>{console.log('aaaa')},
-													}]
-		}},5000)
+		
 	},
 	async beforeRouteLeave(to, from, next) {
 		this.hiddenLoadFn(false);

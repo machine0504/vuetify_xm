@@ -412,7 +412,7 @@ export default {
               
                 this.$loading.hide();
             }
-               this.cardImgArr.push({certificateNumber:'1',certificateType:'测试'})
+               
           })
         },index*100)
         
