@@ -464,7 +464,6 @@ export default {
         this.pageNo = this.pageData.currPageNo
 				this.listLoad = false;
         await this.$loading.hide();
-        this.listData.push({})
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
