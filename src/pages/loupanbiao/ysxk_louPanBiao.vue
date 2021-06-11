@@ -80,7 +80,7 @@
 			transition="slide-x-reverse-transition"
 		>
 			<template v-slot:activator >
-				<v-btn @click="submit" color="blue darken-2" dark fab style="bottom: 75px; right: -14px; width: 50px; height: 50px;">
+				<v-btn @click="submit" color="blue darken-2" dark fab style="bottom: 20%; right: -14px; width: 50px; height: 50px;">
 					<span>下一步</span>
 				</v-btn>
 			</template>

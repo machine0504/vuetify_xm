@@ -12,13 +12,13 @@
 		<!-- 查询 -->
 		<template>
 			<div class="search-div" ref="searchDiv">
-				<div class="r">
-					<!-- <bit-input class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号"></bit-input>
+				<!-- <div class="r">
+					<bit-input class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号"></bit-input>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
-					</v-btn> -->
-				</div>
+					</v-btn>
+				</div> -->
 			</div>
 		</template>
 		<!-- 多选 -->
@@ -51,6 +51,12 @@
 					<template v-slot:item.btns="{ item }">
 						<span style="width: 0 !important;"></span>
 						<template v-if="isFQRFn(item)&&versionType.indexOf('盐城')!=-1">
+							<template v-if="item.hdmc == '申请'&&item.llywmc.indexOf('预售许可')==-1&&item.llywmc.indexOf('现售许可')==-1">
+								<v-btn class="ml-1 l0" color="error" @click="revokeFn2(item)" >
+									撤件
+									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+								</v-btn>
+							</template>
 							<template v-if="(lcArr.indexOf(item.hdmc)!=-1&&item.llywmc.indexOf('预售许可')==-1&&item.llywmc.indexOf('现售许可')==-1) && ((item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是')))">
 								<v-btn class="ml-1 l0" color="error" @click="revokeFn2(item)" >
 									撤件
@@ -105,7 +111,7 @@ export default {
 	data() {
 		return {
 			nameExit,
-			lcArr: ['申请','受理', '交款', '审批'], //20210525   1申请-2受理-3支付-4审批-5簿记-6出证-7归档-8办结 申请默认是可以撤件的
+			lcArr: ['受理', '交款', '审批'], //20210525   1申请-2受理-3支付-4审批-5簿记-6出证-7归档-8办结 申请默认是可以撤件的
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad: true,
