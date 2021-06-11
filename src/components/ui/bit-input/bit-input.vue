@@ -19,7 +19,7 @@
 			:hint="(versionType.indexOf('连云港')!=-1&&uppercase)?hint:hint||tip"
 			:error-messages="errorMessages"
 			:suffix="suffix"
-			:prefix="label+' '"
+			:prefix="label?label+' ':''"
 			:clearable="clearable"
 			:uppercase = "uppercase"
 			:append-outer-icon = "appendOuterIcon"
@@ -46,7 +46,7 @@
 			:hint="(versionType.indexOf('连云港')!=-1&&uppercase)?hint:hint||tip"
 			:error-messages="errorMessages"
 			:suffix="suffix"
-			:prefix="label+' '"
+			:prefix="label?label+' ':''"
 			:clearable="clearable"
 			:append-icon="appendIcon"
 			:uppercase = "uppercase"
@@ -190,7 +190,7 @@ export default {
 		}
 	},
 	mounted() {
-		this.offsetWidth = this.$refs.inputRef.querySelector('.v-text-field__prefix').offsetWidth?+this.$refs.inputRef.querySelector('.v-text-field__prefix').offsetWidth:0;
+		this.offsetWidth = this.$refs.inputRef.querySelector('.v-text-field__prefix')&&this.$refs.inputRef.querySelector('.v-text-field__prefix').offsetWidth?+this.$refs.inputRef.querySelector('.v-text-field__prefix').offsetWidth:0;
 	},
 	methods: {
 		//inputFn

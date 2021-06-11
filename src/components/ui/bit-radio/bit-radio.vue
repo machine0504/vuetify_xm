@@ -13,7 +13,7 @@
 			:error="error"
 			:hint="hint"
 			:error-messages="errorMessages"
-			:prefix="label+' '"
+			:prefix="label?label+' ':''"
 			v-model="selectVal"
 			:items="items"
 			:item-text="itemText"
