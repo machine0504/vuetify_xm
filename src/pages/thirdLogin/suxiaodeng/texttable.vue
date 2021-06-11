@@ -2,7 +2,7 @@
     <div>
          <div class='biaoji'>
             <div class='house'></div>
-            <div class='biaoji-two'>当前位子:</div>
+            <div class='biaoji-two'>当前位置:</div>
             <div style='float:left'  v-for='(item,index) in textArr' :key='item'>
                 <div class='biaoji-three' :class="{'isHighLight':index==textArr.length-1}">{{item}}</div>
                 <div class='icon' v-if='index!=textArr.length-1'>
