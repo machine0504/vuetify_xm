@@ -581,7 +581,7 @@ watch: {
             // console.log(res);
             // window.open(res.payUrl, '_blank');
             if(window.baseConfig.versionType.indexOf('铜陵')!=-1){//铜陵生成二维码识别
-                if(data.zffs){
+                if(data.zffs||data.bankType=='gongshang'){
                     window.location.href=res.payUrl
                 }else{
                     this.$bit.router.replace('/shareZf', {
