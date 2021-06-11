@@ -13,8 +13,8 @@
 		<template>
 			<div class="search-div" ref="searchDiv">
 				<!-- <div class="r">
-					<bit-input class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号"></bit-input>
-					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+					<bit-input class="search-input" v-model="searchData.ywbh" auto-grow placeholder="请输入关键词搜索……"></bit-input>
+					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="csFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
 					</v-btn>
@@ -457,7 +457,7 @@ export default {
 		flex-wrap: nowrap;
 		flex-direction: column;
 		.r {
-			width: 100%;
+			width: 80%;
 			display: flex;
 			justify-content: space-between;
 			align-items: center;

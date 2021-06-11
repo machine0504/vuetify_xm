@@ -446,7 +446,19 @@ export default {
 		fnScan() {
 			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			window.bitPlugins.bitScan().then(url => {
-					if (url.result.indexOf('bitscan') != -1) {
+				let urlObj = this.$bit.transformUrlToObj(url.result);
+					if(urlObj.XSBM){
+						//连云港 事项编码：XSBM 目前取值 LYGSXD XM=张三&ZJHM=123456789&YWBH=2021060700001&XSBM=LYGSXD
+						//调用方法  人脸识别 plugins.bitKyc
+						if(urlObj.XSBM=='LYGSXD'){
+							alert(1)
+							window.bitPlugins.bitKyc({grqch:urlObj.XM,zjhm:urlObj.ZJHM}).then(res=>{
+								alert(JSON.stringify(res))
+							})
+						}else{
+							this.$confirm(`二维码无效!${url.result}`, [{ text: '知道了' }]);
+						}	
+					}else if (url.result.indexOf('bitscan') != -1) {
 						if (this.$route.path == '/index') {
 							this.$bit.router.push(url.result.split('bitscan')[1]);
 						} else {

@@ -20,7 +20,7 @@
 				<div class="search-div">
 					<div class="r" v-if="pageSetData.searchArea.show">
 						<template>
-							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="'请输入'+search.label"></bit-input>
+							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
 						</template>
 						<template>
 							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
@@ -142,17 +142,22 @@ export default {
 	},
 	methods: {
 		//上拉加载
-		pullLoadingFn(){
-			this.listLoad = true;
-			console.log(111)
+		async pullLoadingFn(){
+			if(!this.listLoad){
+				await document.activeElement.blur();
+				await this.$loading.show()
+				this.listLoad = true;
+				this.tablePageData.currPageNo++;
+				await listHistoryFn.getListDataFn();
+			}	
 		},
 		//搜索
 		async searchFn(){
 			await document.activeElement.blur();
 			console.log(this.searchData)
-			// await this.$loading.show()
-			// this.pageData.currPageNo = 1;
-			// await this.getListDataFn()
+			await this.$loading.show()
+			this.tablePageData.currPageNo = 1;
+			await listHistoryFn.getListDataFn();
 		},
 		//撤件
 		revokeFn(){
