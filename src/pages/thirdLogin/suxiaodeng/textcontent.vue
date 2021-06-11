@@ -15,7 +15,7 @@
         <div class='content'>
             <div class='title'>{{textArr[2]}}</div>
             <div class='title-info'><span style='margin-right:20px'>创建时间：{{date}}</span>
-            <span>作者：盐城市国土自然资源和规划局</span>
+            <span>作者：{{govTitle}}</span>
             </div>
             
              <!-- <img :src='src' class='img' > -->
@@ -73,13 +73,17 @@ export default {
              },],
              ceshicc:'',
              src:"",
-             pdfid:''
+             pdfid:'',
+
+             govTitle:""
         }
     },
     mounted(){
         this.textArr[2] = this.$route.query.title
         this.date = this.$route.query.date
         this.pdfid = this.$route.query.pdfid
+
+         this.govTitle = this.$route.query.uploadUnit
         this.imgarr.forEach(item=>{
             if(item.cc==this.$route.query.cc){
                 this.src=item.img

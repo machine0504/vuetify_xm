@@ -163,6 +163,7 @@ export default {
                  padding-left:10px;
                  padding-right:10px;
                  font-size:14px;
+                 cursor: pointer;
              }
              .isactive{
                  border:none
