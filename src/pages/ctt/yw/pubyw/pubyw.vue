@@ -308,7 +308,7 @@
 						ywbh: item.ywbh
 					})
 				}else if(this.llywmc.indexOf("幢价格会商") > -1){
-					this.$bit.router.push('/detailyszjghs', {
+					this.$bit.router.push('/detailys_zjghs', {
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
 					})
