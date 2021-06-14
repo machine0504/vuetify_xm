@@ -73,7 +73,7 @@
 						<!-- <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="权利人" v-model="item.qlr" disabled></bit-input>
 						</v-col> -->
-						<v-col v-if="item.llywmc.indexOf('许可') == -1" cols="12" sm="12" md="6" lg="4">
+						<v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="合同号" v-model="item.htbh" disabled></bit-input>
 						</v-col>
 						<v-col cols="12" sm="12" md="6" lg="4">
@@ -162,14 +162,21 @@
 				...validateRules
 			},
 			grInfo: {},
-			isShowHtbh:false
+			isShowHtbh:false,
+			isYSShowHtbh:false
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			this.ywxh = this.$route.query.ywxh;
 			this.llywmc = this.$route.query.llywmc ? this.$route.query.llywmc : "";
-			if(this.llywmc.indexOf('测绘') == -1 && this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('限制') == -1){
+			if(this.llywmc.indexOf('测绘') == -1 && this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('限制') == -1 ){
 				this.isShowHtbh = true
+			}
+			
+			if(this.llywmc.indexOf('建设进度') != -1 || this.llywmc.indexOf('幢价格') != -1 || this.llywmc.indexOf('许可') == -1){
+				this.isYSShowHtbh = false
+			}else{
+				this.isYSShowHtbh = true
 			}
 			this.$ctt_dbdhl_init(this, "zt", "zt");
 			//console.log("this.grInfo",this.grInfo)
@@ -292,6 +299,16 @@
 					})
 				} else if(this.llywmc.indexOf("现售许可") > -1){
 					this.$bit.router.push('/detailXianShou', {
+						ywxh: item.ywxh,
+						ywbh: item.ywbh
+					})
+				}else if(this.llywmc.indexOf("建设进度查勘") > -1){
+					this.$bit.router.push('/detailys_jsjd', {
+						ywxh: item.ywxh,
+						ywbh: item.ywbh
+					})
+				}else if(this.llywmc.indexOf("幢价格会商") > -1){
+					this.$bit.router.push('/detailys_zjghs', {
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
 					})
