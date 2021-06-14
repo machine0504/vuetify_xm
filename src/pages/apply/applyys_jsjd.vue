@@ -20,7 +20,7 @@
 			</div>
 		</div>
 
-		<div v-if="ifShow">
+		<div >
 			<div class="pa-2" v-if="Step == 0">
 				<v-form ref="form" lazy-validation>
 					<!-- 活动 -->
@@ -619,7 +619,6 @@ export default {
 			isappear_dx:true,
 			Step:0,
 			grlbOpts:[],
-			ifShow:false,
 			selectYwxl:null,
 			qllxData: [],
 			qlxzData: [],
@@ -905,7 +904,6 @@ export default {
 					console.log(125423,this.ywdy)
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.ywdy);
-						this.ifShow = true;
 						await this.$loading.hide();
 					}
 					this.selectYwxl = this.ywdy.ywdy.ywdyxh;
