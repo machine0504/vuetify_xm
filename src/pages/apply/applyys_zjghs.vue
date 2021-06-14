@@ -1185,7 +1185,6 @@ export default {
 		//生成业务
 		async saveCreatYwFn(callback) {
 			await document.activeElement.blur();
-			if (this.$refs.form.validate()) {
 				await this.$loading.show();
 				if (callback == void 0) {
 					callback = () => {};
@@ -1282,10 +1281,7 @@ export default {
 					}).catch(async err => {
 						await this.$loading.hide();
 					});
-			} else {
-				// await this.$bit.scrollToErr();
-				await this.$scrollToError();
-			}
+			
 		},
 		
 		async queryDetail(ywbh) {
