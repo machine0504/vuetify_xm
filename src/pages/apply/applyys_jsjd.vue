@@ -1175,6 +1175,7 @@ export default {
 		//生成业务
 		async saveCreatYwFn(callback) {
 			await document.activeElement.blur();
+			await this.$loading.show();
 			if (callback == void 0) {
 				callback = () => {};
 			}
