@@ -848,14 +848,14 @@ export default {
 					console.log(res);
 					let aaa = {};
 					if(res.dwinfo){
-						aaa.grlb = "受让方";
+						aaa.grlb = "出让方";
 						aaa.grqch = res.dwinfo.dwqch;
 						aaa.zjhm = res.dwinfo.zjhm;
 						aaa.zjlb = res.dwinfo.zjlb;
 						aaa.lxdh = res.dwinfo.lxdh;
 						aaa.wxno = res.userinfo.wxno;
 					}else{
-						aaa.grlb = "受让方";
+						aaa.grlb = "出让方";
 						aaa.grqch = res.userinfo.grqch;
 						aaa.zjhm = res.userinfo.zjhm;
 						aaa.zjlb = res.userinfo.zjlb;
@@ -915,7 +915,8 @@ export default {
 			let data = {};
 			data.qllb = '所有权';
 			await this.$api.getGrlbDic(data).then(res=>{
-				this.grlbOpts = res;
+				//this.grlbOpts = res;
+				this.grlbOpts = [{dicValue: "出让方", dicKey: "出让方"}];
 			})
 		},
 		async searchZhInfo(zhParam,index,tablename){
@@ -1104,7 +1105,7 @@ export default {
 				data.jd_ql = {};
 				data.jd_ql.syq = [];
 				for(let i = 0; this.jdrData.length > i; i++){
-					if(this.jdrData[i].grlb == "受让方"){//该个人是受让方才添加权利
+					if(this.jdrData[i].grlb == "出让方"){//该个人是受让方才添加权利
 						let syq = {};
 						syq.grqch = this.jdrData[i].grqch;
 						syq.zjhm = this.jdrData[i].zjhm;
@@ -1220,7 +1221,7 @@ export default {
 			data.jd_ql = {};
 			data.jd_ql.syq = [];
 			for(let i = 0; this.jdrData.length > i; i++){
-				if(this.jdrData[i].grlb == "受让方"){//该个人是受让方才添加权利
+				if(this.jdrData[i].grlb == "出让方"){//该个人是受让方才添加权利
 					let syq = {};
 					syq.grqch = this.jdrData[i].grqch;
 					syq.zjhm = this.jdrData[i].zjhm;
