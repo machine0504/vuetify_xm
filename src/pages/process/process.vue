@@ -89,6 +89,7 @@
 											<!-- <v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn> -->
 											<div class="sj" v-if="!(ifLYG&&lc.hdmc=='申请')">开始时间: {{lc.cjsj}}</div>
 											<div class="sj">完成时间: {{lc.wcsj}}</div>
+											<div class="sj" v-if="lc.yjnr">意见内容: {{lc.yjnr}}</div>
 											<!-- 审批意见 -->
 											<!-- <div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
 												<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">
@@ -130,6 +131,7 @@
 											</div>
 											<div class="sj" v-if="!(ifLYG&&lc.hdmc=='申请')">开始时间: {{lc.cjsj}}</div>
 											<div class="sj" v-if="!lc.tips">业务进行中</div>
+											<div class="sj" v-if="lc.yjnr">意见内容: {{lc.yjnr}}</div>
 											<bit-tip v-if="lc.tips" :tip="'温馨提示: '+lc.tips"></bit-tip>
 										</v-stepper-content>
 									</template>
@@ -139,7 +141,7 @@
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi&&!(ifLYG&&lc.hdmc=='申请')">(用时{{lc.yongShi}})</span></span>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
-											<div class="zw"></div>
+											<div class="zw"><div class="sj" v-if="lc.yjnr">意见内容: {{lc.yjnr}}</div></div>
 										</v-stepper-content>
 									</template>
 									<v-divider v-if="index<processData.length-1" style="display: none !important;"></v-divider>
@@ -663,6 +665,23 @@ export default {
 					}
 					if(res.ywlc[i].hdmc == "审批"){//登记审批
 						this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
+					}
+				}
+				for(let i = 0; res.ywrz.length > i; i++){
+					if(res.ywrz[i].hdmc == "申请"){
+						this.processData[0].yjnr = res.ywrz[i].yjnr;
+					}
+					if(res.ywrz[i].hdmc == "交款"){
+						this.processData[2].yjnr = res.ywrz[i].yjnr;
+					}
+					if(res.ywrz[i].hdmc == "出证"){
+						this.processData[4].yjnr = res.ywrz[i].yjnr;
+					}
+					if(res.ywrz[i].hdmc == "受理"){//交易受理
+						this.processData[1].yjnr = res.ywrz[i].yjnr;
+					}
+					if(res.ywrz[i].hdmc == "审批"){//登记审批
+						this.processData[3].yjnr = res.ywrz[i].yjnr;
 					}
 				}
 				if(window.baseConfig.versionType.indexOf('北海') !== -1&&this.processData[0].zt==0&&!this.processData[0].tips){

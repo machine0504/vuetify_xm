@@ -252,10 +252,7 @@ export default {
 						isFQR = true;
 					}
 				} else {
-					if (
-						this.grInfo.dwinfo &&
-						(this.grInfo.dwinfo.dwlb.indexOf('法院') != -1 || this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('资规') != -1)
-					) {
+					if (this.grInfo.dwinfo &&(this.grInfo.dwinfo.dwlb.indexOf('法院') != -1 || this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('资规') != -1)) {
 						isFQR = true;
 					}
 				}

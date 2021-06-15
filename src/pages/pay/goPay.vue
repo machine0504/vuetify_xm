@@ -581,13 +581,19 @@ watch: {
             // console.log(res);
             // window.open(res.payUrl, '_blank');
             if(window.baseConfig.versionType.indexOf('铜陵')!=-1){//铜陵生成二维码识别
-                if(data.zffs||data.bankType=='gongshang'){
+                if(data.bankType=='nongshang'){
                     window.location.href=res.payUrl
                 }else{
-                    this.$bit.router.replace('/shareZf', {
-                        share: encodeURIComponent(res.payUrl),
-                        shareType: ''
-                    });
+                    if(data.bankType=='gongshang'){
+                        let str = res.payUrl.split('action="')[1];
+                        let str1=str.split('"')[0]
+                         window.location.href=str1
+                    }else{
+                        this.$bit.router.replace('/shareZf', {
+                            share: encodeURIComponent(res.payUrl),
+                            shareType: ''
+                        });
+                    }
                 }
             }else if(window.baseConfig.versionType.indexOf('盐城')!=-1){//盐城环境可能走sdk)
                 if(!res.payUrl && data.amount == 0){//当支付金额为0且返回的支付链接为空，则直接提示支付成功并重新获取列表

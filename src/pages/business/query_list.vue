@@ -225,10 +225,6 @@ export default {
 		await queryListFn.getYwdyFn();
 	},
 	methods: {
-		//resizeFn
-		resizeFn(){
-			console.log(123)
-		},
 		//上拉加载
 		async pullLoadingFn(){
 			if(!this.listLoad){

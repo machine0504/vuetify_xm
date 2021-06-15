@@ -225,7 +225,6 @@ const pluginsFn = (versionType) => {
 							cardId: kycObj.zjhm
 						}
 					});
-					alert(111)
 					window.bridge.call('BusinessApi.doSuFaceLiving', js_sdk_lyg_config, (response) => {
 						let res = JSON.parse(response);
 						if (res.code == '0000') {
