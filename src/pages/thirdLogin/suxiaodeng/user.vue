@@ -262,7 +262,8 @@ export default {
   },
   async mounted(){
     this.init()
-
+    
+    //this.getImgBase()
     
   },
   methods:{
@@ -324,6 +325,7 @@ export default {
       }
        
     },
+
     //页码点击切换
     changePageno(index){
       if(index==1){
@@ -399,6 +401,16 @@ export default {
         this.positionNumber = this.positionNumber -180
       }
        
+    },
+
+    //getImgBase
+    getImgBase(){
+      // this.$http.post('/adiAllPost/bdc-dzzz-zzxx?grqch=王测试'+'&grzjhm=220524198908082211').then(res=>{
+
+      // })
+        this.$http.post('/adiAllPost/bdc-dzzz-zzxx',{grqch:'王测试',grzjhm:220524198908082211}).then(res=>{
+
+      })
     },
     //获取电子证照方法
     getimg(){
