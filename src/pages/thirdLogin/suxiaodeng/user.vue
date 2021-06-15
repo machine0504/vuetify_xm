@@ -17,7 +17,8 @@
                 <div class='back-button' @click='exit'><div class='img'></div>返回网站首页</div>
                 <!-- <div class='right' @click='intext'>操作指南</div> -->
                 <div class='right' @click='inuser'>用户中心</div>
-                <div class='right' @click='exitLogin'>退出登录</div>
+                 <div class='right' @click='openWeb(3)'>操作指南</div>
+                <div class='right'  @click='exitLogin'>退出登录</div>
             </div>
         </div>
     <div class='content-body'>
@@ -268,6 +269,14 @@ export default {
     inuser(){
             this.$router.push('/govlogintuser')
         },
+     openWeb(index){
+            this.$router.push({
+                path:'/govlogintext/text'
+                ,query:{
+                    type:index
+                }})
+        
+    },
     exit(){
             this.$router.push('/govlogin')
         },

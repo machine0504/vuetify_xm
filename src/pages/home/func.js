@@ -464,8 +464,8 @@ function showMenu4(typeArray) {
     typeArray.forEach((v) => {
         if (v.name.indexOf('测绘成果备案新建') !== -1 || v.name.indexOf('测绘成果备案注销') !== -1 || v.name.indexOf('幢新建') !== -1 || v.name.indexOf('户新建') !== -1 || v.name.indexOf('期转现新建') !== -1) {
             if(v.name.indexOf('测绘成果备案新建') !== -1){
-               console.log(v.fn.toString())
-               console.log(v)
+            
+            
                 let obj = {
                     name:'测绘成果备案新建',
                     show:true,
