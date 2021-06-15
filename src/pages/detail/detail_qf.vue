@@ -710,7 +710,7 @@ export default {
 							}
 						}
 					}else{
-						//购房人发起 半路上车  不需要开发企业同意
+						//购房人发起 半路上车  买卖  不需要开发企业和共有人同意
 						if(this.confirmData.isFQR=='是'){
 							if(isCA){
 								//目前串案 就只有买卖抵
