@@ -12,8 +12,9 @@
 				<bit-input v-if="res==='djzq'" label="地籍子区名称" v-model="djzqmc" placeholder="请输入地籍子区名称" clearable></bit-input>
 				<bit-select v-if="res==='h'" label="幢坐落" v-model="zxh" :items="zxhItems" @change="zxhQuery()" item-text="zl" item-value="zxh"></bit-select>
 				<bit-input v-if="res==='c1'" label="幢坐落" v-model="zl" placeholder="支持模糊查询" clearable></bit-input>
+				<bit-input v-if="res==='jsxm'" label="项目名称" v-model="xmmc" placeholder="请输入项目名称" clearable></bit-input>
 			</v-col>
-			<v-col v-if="res==='zd'||res==='zh1'||res==='h'||res==='qzx'" cols="12" class="py-2">
+			<v-col v-if="res==='zd'||res==='zh1'||res==='h'||res==='qzx'||res==='jsxm'" cols="12" class="py-2">
 				<bit-input label="坐落" v-model="zl" placeholder="支持模糊查询" clearable></bit-input>
 			</v-col>
 			<v-card-actions class="d-flex justify-space-around">
@@ -36,6 +37,7 @@
 								<bit-input v-if="res==='h'" label="户坐落" v-model="item.zl" auto-grow disabled></bit-input>
 								<bit-input v-if="res==='gr' || res==='yhzc'" auto-grow label="姓名" v-model="item.grqch" disabled></bit-input>
 								<bit-input v-if="res==='dw'" auto-grow label="单位全称" v-model="item.dwqch" disabled></bit-input>
+								<bit-input v-if="res==='jsxm'" auto-grow label="项目编号" v-model="item.xmbh" disabled></bit-input>
 							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
 							    <bit-input v-if="res==='djq'" auto-grow label="街道办/乡镇" v-model="item.jdb" disabled></bit-input>
@@ -45,6 +47,7 @@
 								<bit-input v-if="res==='zh1'||res==='h'||res==='qzx'" auto-grow label="建筑物状态" v-model="item.qxfmc" disabled></bit-input>
 								<bit-input v-if="res==='gr' || res==='yhzc'" auto-grow label="证件类别" v-model="item.zjlb" disabled></bit-input>
 								<bit-input v-if="res==='dw'" auto-grow label="所属行业" v-model="item.sshy" disabled></bit-input>
+								<bit-input v-if="res==='jsxm'" auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
 							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input v-if="res==='djq'" auto-grow label="地籍区面积" v-model="item.djqmj" suffix="㎡" disabled></bit-input>
@@ -54,6 +57,7 @@
 								<bit-input v-if="res==='h'" auto-grow label="建筑面积" v-model="item.jzmj" suffix="㎡" disabled></bit-input>
 								<bit-input v-if="res==='gr' || res==='yhzc'" auto-grow label="证件号码" v-model="item.zjhm" disabled></bit-input>
 								<bit-input v-if="res==='dw'" auto-grow label="单位类别" v-model="item.dwlb" disabled></bit-input>
+								<bit-input v-if="res==='jsxm'" auto-grow label="项目坐落" v-model="item.xmzl" disabled></bit-input>
 							</v-col>
 							<v-col v-if="res==='c1'" cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="幢坐落" v-model="item.zl" disabled></bit-input>
@@ -98,6 +102,7 @@
 	export default {
 		data: () => ({
 			// 筛选区域条件
+			xmmc:null,
 			djqmc:null,
 			djzqmc:null,
 			xqyh:null,
@@ -176,6 +181,8 @@
 					this.resmc='幢'
 				}else if(this.res==='yhzc'){
 					this.resmc='用户注册'
+				}else if(this.res==='jsxm'){
+					this.resmc='建设项目'
 				}
 				if(this.ywdy==='xj'){
 					this.ywdymc='新建'
@@ -207,8 +214,13 @@
 					xqyh: this.xqyh,
 					dwqch:this.dwqch,
 					grqch:this.grqch,
-					zl: this.zl,
-					zxh: this.zxh
+					zxh: this.zxh,
+					xmmc: this.xmmc
+				}
+				if(this.res==='jsxm'){
+					postData.xmzl=this.zl
+				}else{
+					postData.zl=this.zl
 				}
 				
 				if(this.res==='qzx'){
@@ -247,6 +259,8 @@
 					pData.ywdy = this.ywdy
 				}else if(this.res==='yhzc'){
 					pData.grxh = _item.grxh
+				}else if(this.res==='jsxm'){
+					pData.xh = _item.xh
 				}
 				console.log('详细的参数','/ctt/res/'+this.res+'/'+this.endInfo)
 				console.log(pData)
