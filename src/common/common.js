@@ -2457,7 +2457,7 @@ const canEditFn2 = (data,confirm,ywdy,modules,zd)=>{
 	let returnBoolean = false;
 	if(data.hd.type&&data.hd.type==='revoke'){
 		returnBoolean = false;
-	}else if(data.hd.hdwzh == '首活动' && ywdy.hddy.hdwzh == '首活动'){
+	}else{
 		switch (modules){
 			case 'hd':
 				// 'ywbh','ywxlxh','cjjg','fkfs','sfkje','sm'
@@ -2489,8 +2489,6 @@ const canEditFn2 = (data,confirm,ywdy,modules,zd)=>{
 				returnBoolean = false;
 				break;
 		}
-	}else{
-		returnBoolean = false;
 	}
 	return returnBoolean;
 }

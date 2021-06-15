@@ -451,9 +451,9 @@ export default {
 						//连云港 事项编码：XSBM 目前取值 LYGSXD XM=张三&ZJHM=123456789&YWBH=2021060700001&XSBM=LYGSXD
 						//调用方法  人脸识别 plugins.bitKyc
 						if(urlObj.XSBM=='LYGSXD'){
-							alert(1)
 							window.bitPlugins.bitKyc({grqch:urlObj.XM,zjhm:urlObj.ZJHM}).then(res=>{
 								alert(JSON.stringify(res))
+								//dosomething....
 							})
 						}else{
 							this.$confirm(`二维码无效!${url.result}`, [{ text: '知道了' }]);
