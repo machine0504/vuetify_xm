@@ -997,6 +997,7 @@ export default {
 					this.jdgrNum = 0;
 					for(let i = 0; this.jdrData.length > i; i++){
 						if(this.jdrData[i].qllb == "所有权"){
+							this.jdrData[i].grlb="出让方";
 							this.jdgrNum++;
 						}
 					}
@@ -1065,6 +1066,7 @@ export default {
 						let data = JSON.parse(JSON.stringify(this.listData.jd_gr[i]));
 						for(let j = 0;this.listData.jd_gr.length > j; j++){
 							if(data.grxh == this.listData.jd_gr[j].grxh){
+								this.listData.jd_gr[j].grlb = "出让方";
 								this.listData.jd_gr[j].grqch = data.grqch;
 								this.listData.jd_gr[j].zjlb = data.zjlb;
 								this.listData.jd_gr[j].zjhm = data.zjhm;
@@ -1081,6 +1083,7 @@ export default {
 				for(let i = 0; this.jdgrNum > i; i++){
 					let data = JSON.parse(JSON.stringify(this.jdqlData[i]));
 					var syq = {}
+					syq.grlb= "出让方";
 					syq.grqch = data.grqch;
 					syq.zjhm = data.zjhm;
 					syq.qllx = data.qllx;

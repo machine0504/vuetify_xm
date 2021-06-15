@@ -17,7 +17,8 @@
                 <div class='back-button' @click='exit'><div class='img'></div>返回网站首页</div>
                 <!-- <div class='right' @click='intext'>操作指南</div> -->
                 <div class='right' @click='inuser'>用户中心</div>
-                <div class='right' @click='exitLogin'>退出登录</div>
+                 <div class='right' @click='openWeb(3)'>操作指南</div>
+                <div class='right'  @click='exitLogin'>退出登录</div>
             </div>
         </div>
     <div class='content-body'>
@@ -261,13 +262,22 @@ export default {
   },
   async mounted(){
     this.init()
-
+    
+    //this.getImgBase()
     
   },
   methods:{
     inuser(){
             this.$router.push('/govlogintuser')
         },
+     openWeb(index){
+            this.$router.push({
+                path:'/govlogintext/text'
+                ,query:{
+                    type:index
+                }})
+        
+    },
     exit(){
             this.$router.push('/govlogin')
         },
@@ -315,6 +325,7 @@ export default {
       }
        
     },
+
     //页码点击切换
     changePageno(index){
       if(index==1){
@@ -390,6 +401,16 @@ export default {
         this.positionNumber = this.positionNumber -180
       }
        
+    },
+
+    //getImgBase
+    getImgBase(){
+      // this.$http.post('/adiAllPost/bdc-dzzz-zzxx?grqch=王测试'+'&grzjhm=220524198908082211').then(res=>{
+
+      // })
+        this.$http.post('/adiAllPost/bdc-dzzz-zzxx',{grqch:'王测试',grzjhm:220524198908082211}).then(res=>{
+
+      })
     },
     //获取电子证照方法
     getimg(){

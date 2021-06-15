@@ -64,7 +64,7 @@
 										disabled 
 										auto-grow 
 										label="开发企业名称" 
-										v-model="ceshiinfo.grqch"
+										v-model="kaifaqiye.grqch"
 									></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -72,15 +72,15 @@
 										disabled 
 										auto-grow 
 										label="开发企业证件号码" 
-										v-model="ceshiinfo.zjhm"
+										v-model="kaifaqiye.zjhm"
 									></bit-input>
 								    </v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input 
 										disabled 
 										auto-grow 
-										label="开发企业性质" 
-										v-model="ceshiinfo.dz"
+										label="申请人" 
+										v-model="kaifaqiye.zjlb"
 									></bit-input>
 									</v-col>
 							    </v-row>
@@ -134,11 +134,11 @@
 									<v-container  v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
 									<v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:15px;" no-gutters>
 										<v-col cols="3" style="border: solid 1px #d1d4d6;">
-										<v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.h[0].qsc}}层</v-col><!-- 层号 -->
+										<v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1[0].qsc}}层</v-col><!-- 层号 -->
 										</v-col>
 										<v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="">
 										<v-col id="bbb" align="start" justify="center" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
-											<div @click='showInfo(items2)'  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
+											<div @click='showInfo(items2)'  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1" :key="index2">
 												<v-card class="classCardWu2"  justify="center"  align="center">
 													<span class="spanZi">{{items2.fh}}</span>
 												</v-card>
@@ -194,7 +194,7 @@
                       登记单元代码：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                   
+                        {{infoObJ.fbm}}
                       </v-col>
                   </v-row>
                     <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -210,7 +210,7 @@
                       建筑结构：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                     
+                     {{infoObJ.jzjg}}
                       </v-col>
                   </v-row>
                    <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -242,7 +242,7 @@
                       建筑面积：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                   
+                      {{infoObJ.jzmj}}
                       </v-col>
                   </v-row>
                    <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -250,7 +250,7 @@
                       套内建筑面积：
                       </v-col>
                       <v-col cols="7" class="text-right">
-                     
+                      {{infoObJ.tnjzmj}}
                       </v-col>
                   </v-row>
                  
@@ -339,7 +339,11 @@ export default {
 				ghyt:''
 			},
 
-			ceshiinfo:{},
+			kaifaqiye:{
+                grqch:"",
+                zjhm:'',
+                zjlb:'',
+            },
         }
     },
 	
@@ -366,51 +370,38 @@ export default {
             
             this.listData= []
             this.$api.queryDetailData({ ywbh: this.ywbht }).then(res=>{
-				this.ceshiinfo = res.jd_gr
+				this.kaifaqiye = res.jd_gr[0]
                 let arr = res.jd_f.zhlist[0].hlist
-                let obj ={
-                    c:[]
-                }
-                let qsc = 10000
-                let data =[]
-                arr.forEach((item,index)=>{
-                    if(qsc == 10000){
-                         qsc = item.qsc
-                         data.push(item)
-                    }else if(item.qsc == qsc){
-                         data.push(item)
-                    } else {
-                        let objtt = {
-                            h:[]
-                        }
-                        data.forEach(item=>{
-                            objtt.h.push(item)
-                        })
-                        obj.c.push(objtt)
-                        qsc = item.qsc
-                        data = []
-                        data.push(item)
+                let arrIndex = []
+                arr.forEach(item=>{
+                    if(arrIndex.indexOf(item.qsc)==-1){
+                         arrIndex.push(item.qsc)
                     }
-                   
-                })
-                let objttt = {
-                            h:[]
-                        }
-                        data.forEach(item=>{
-                            objttt.h.push(item)
-                        })
-                        obj.c.push(objttt)
+               })
+               let objT  = {}
                
-               let objcc = {
+               arrIndex = arrIndex.sort()
+               arrIndex.forEach(item=>{
+                   objT[item] = []
+               })
+               arr.forEach(item=>{
+                  objT[item.qsc].push(item)
+               })
+
+               let showObj= {
                    c:[]
                }
-               for(let i=0;i<obj.c.length;i++){
-                   objcc.c.push(obj.c[obj.c.length-i-1])
-               }
-               this.listData.push(objcc)
+                arrIndex.forEach(item=>{
+                 showObj.c.push(objT[item])
+               })
+                
+               this.listData.push(showObj)
                this.ishow = true
-              
                this.$loading.hide()
+
+               //循环遍历出所有楼层号
+              
+              
             })
 			
         },

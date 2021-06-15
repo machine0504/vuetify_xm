@@ -43,7 +43,7 @@
 				<bit-title title="建设项目筛选"></bit-title>
 			</div>
 			<v-col cols="12" class="py-2">
-				<bit-input label="建设项目名称" v-model="zl" placeholder="支持模糊查询" clearable append-icon="mdi-magnify" @click:append="ziyuanFresh"></bit-input>
+				<bit-input label="项目坐落" v-model="zl" placeholder="支持模糊查询" clearable append-icon="mdi-magnify" @click:append="ziyuanFresh"></bit-input>
 			</v-col>
 			<div class="bit-title">
 				<bit-title title="建设项目列表"></bit-title>
@@ -54,16 +54,16 @@
 						<v-checkbox v-if="'hb_tx' == ywdy" v-model="item.checked" class="ctt_zy_checkbox" @change="checkboxBt(item,$event)"></v-checkbox>
 						<v-row>
 							<v-col cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="小区/院号" v-model="item.xqyh" disabled></bit-input>
+								<bit-input auto-grow label="项目编号" v-model="item.xmbh" disabled></bit-input>
 							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="建筑物状态" v-model="item.qxfmc" disabled></bit-input>
+								<bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
 							</v-col>
 							<!-- <v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="总层数" v-model="item.zcs" disabled></bit-input>
 							</v-col> -->
 							<v-col cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
+								<bit-input auto-grow label="项目坐落" v-model="item.xmzl" disabled></bit-input>
 							</v-col>
 						</v-row>
 					</v-card-text>
@@ -80,9 +80,9 @@
 						<v-btn v-if="'xj_tx' == ywdy" color="primary" @click="zyDetail(item)">
 							详情
 						</v-btn>
-						<v-btn color="primary" @click="lpb(item)">
+						<!-- <v-btn color="primary" @click="lpb(item)">
 							楼盘表
-						</v-btn>
+						</v-btn> -->
 					</v-card-actions>
 				</v-card>
 				<v-card v-if="ziyuanItems.length == 0">
@@ -122,7 +122,7 @@
 			dialog:{
 				flag:false
 			},
-			zl:''
+			zl:null
 		}),
 		created() {
 			this.$getTop()
@@ -186,7 +186,7 @@
 			ziyuanFresh() {
 				let postData = {
 					jzhwzht: this.jzhwzht,
-					zl: this.zl,
+					xmzl: this.zl,
 					xmmc: this.xmmc,
 					zxh: this.zxh,
 				}
@@ -271,11 +271,11 @@
 				}
 			},
 			zyDetail(_item) {
-				this.$bit.router.push('/ctt/res/zh1/detail', {
+				this.$bit.router.push('/ctt/res/jsxm/detail', {
 					type: 'zyxx',
 					ywdy: this.ywdy,
 					ywxh: this.ywxh,
-					zxh: _item.zxh,
+					xh: _item.xh,
 				}, true)
 			},
 			lpb(_item){
@@ -291,7 +291,7 @@
 						ywdy: this.ywdy,
 						ywdl: this.ywdl,
 						ywxh: this.ywxh,
-						zxh: _item.zxh,
+						xh: _item.xh,
 					}, true)
 				});
 			},

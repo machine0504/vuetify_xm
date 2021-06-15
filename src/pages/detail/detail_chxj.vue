@@ -573,7 +573,7 @@ export default {
         width: 100%;
         
         .info-box-item{
-            height: 172px;
+           
             width: 100%;
             padding-left: 20px;
             box-sizing: border-box;
@@ -591,14 +591,13 @@ export default {
             }
             .info-file{
                 padding: 12px;
-                margin:  0 40px;
-               
+              
                 height: 126px;
                 box-sizing: border-box;
                 position: relative;
                 .input{
                     position: absolute;
-                    z-index: 10;
+                    z-index: 1;
                     left: 12px;
                     top: 12px;
                     width: 102px;
@@ -655,9 +654,7 @@ export default {
                   }
             }
         }
-        .info-box-item-first{
-            height: 80px;
-        }
+       
     }
     .button-box{
         display: flex;
@@ -827,4 +824,8 @@ export default {
   cursor: pointer;
   position: absolute;
 }
+
+::v-deep .v-text-field__details{
+    display: none;
+} 
 </style>

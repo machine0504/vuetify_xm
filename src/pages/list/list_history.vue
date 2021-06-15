@@ -58,6 +58,10 @@
 						<bit-checkbox v-model="listSelectArr" :items="[{text:'',value:item}]"></bit-checkbox>
 					</template>
 				</template>
+				<!-- 时间 -->
+				<template v-slot:item.cjsj="{ item }">
+					<span>{{$bit.bitDateFormat(item.cjsj)}}</span>
+				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
 					<!-- 撤件 -->
