@@ -10,7 +10,7 @@
                
                 <div class='tab-button'>
                     <div class='right' @click='enterUser'>用户中心</div>
-                    <!-- <div class='right' @click='intext'>政策通告</div>  -->
+                    <div class='right' @click='openWeb(3)'>操作指南</div> 
                     <div class='right highlight' >网站首页</div>
                      
                      
@@ -129,7 +129,7 @@
                 <div class='ul-left ul-left-one'>
                     <div class='ul-li'>
                         <span style='float:left'><v-icon class='test' largecolor="blue darken-2">mdi-calendar-text-outline</v-icon>政策法规</span>
-                         <span class='more' style='float:right' @click='openWeb(1)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
+                         <span class='more' style='float:right' @click='openWeb(2)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
                     </div>
                     <div class='ul-li ui-li-item' v-for='item in listInfoOne' :key='item.url' @click='openInfo(item)'>
                         <span class='ui-li-item-text' style='float:left'>{{item.title}}</span>
@@ -139,7 +139,7 @@
                  <div class='ul-left'>
                      <div class='ul-li'>
                         <span style='float:left'><v-icon class='test' largecolor="blue darken-2">mdi-calendar-text-outline</v-icon>通知公告</span>
-                         <span class='more' style='float:right' @click='openWeb(2)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
+                         <span class='more' style='float:right' @click='openWeb(1)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
                     </div>
                      <div class='ul-li ui-li-item' v-for='item in listInfotwo' :key='item.url' @click='openInfo(item)'>
                         <span class='ui-li-item-text' style='float:left'>{{item.title}}</span>
@@ -385,19 +385,12 @@ export default {
        })
     },
     openWeb(index){
-        if(index==1){
             this.$router.push({
                 path:'/govlogintext/text'
                 ,query:{
-                    type:2
+                    type:index
                 }})
-        }else{
-            this.$router.push({
-                path:'/govlogintext/text'
-                ,query:{
-                    type:1
-                }})
-        }
+        
     },
     //退出登录功能
     exitLogin(){

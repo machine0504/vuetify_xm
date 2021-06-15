@@ -80,6 +80,24 @@ export default [
 		}
 	},
 	{
+		path: '/applyys_jsjd',
+		name: 'applyys_jsjd',
+		component: () => import('@/pages/apply/applyys_jsjd'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/applyys_zjghs',
+		name: 'applyys_zjghs',
+		component: () => import('@/pages/apply/applyys_zjghs'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
 		path: '/applyXianShou',
 		name: 'applyXianShou',
 		component: () => import('@/pages/apply/applyXianShou'),
@@ -92,6 +110,24 @@ export default [
 		path: '/detailYuShou',
 		name: 'detailYuShou',
 		component: () => import('@/pages/detail/detailYuShou'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/detailys_jsjd',
+		name: 'detailys_jsjd',
+		component: () => import('@/pages/detail/detailys_jsjd'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/detailys_zjghs',
+		name: 'detailys_zjghs',
+		component: () => import('@/pages/detail/detailys_zjghs'),
 		meta: {
 			keepAlive: true,
 			auth: true

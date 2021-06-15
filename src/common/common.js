@@ -2494,7 +2494,27 @@ const canEditFn2 = (data,confirm,ywdy,modules,zd)=>{
 	}
 	return returnBoolean;
 }
-
+//时间戳 转换 日期 输出格式 YYYY-MM-DD HH:MM:SS
+const bitDateFormat = (timestamp)=>{
+	try{
+		let dateTime = timestamp?new Date(timestamp):new Date();
+		console.log(dateTime)
+		let year = dateTime.getFullYear();
+		let month = dateTime.getMonth()+1;
+		let day = dateTime.getDate();
+		let h = dateTime.getHours();
+		let m = dateTime.getMinutes();
+		let s = dateTime.getSeconds();
+		month = month>9?month:('0'+month);
+		day = day>9?day:('0'+day);
+		h = h>9?h:('0'+h);
+		m = m>9?h:('0'+m);
+		s = s>9?s:('0'+s);
+		return `${year}-${month}-${day} ${h}:${m}:${s}`;
+	}catch(e){
+		return timestamp+'';
+	}
+}
 
 export default {
 	session,
@@ -2554,5 +2574,6 @@ export default {
 	sfzable,
 	revokeFn,
 	analyzeIDCard,
-	canEditFn2
+	canEditFn2,
+	bitDateFormat
 }

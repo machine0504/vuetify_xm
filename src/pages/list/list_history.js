@@ -13,9 +13,15 @@ export default {
 			_this.searchData.zjhm = _this.grInfo.dwinfo.zjhm;
 			_this.searchData.dqdwlb = _this.grInfo.dwinfo.dwlb;
 		}
+		let size = Math.ceil(window.innerHeight / 50) + 2;
+		console.log('pagesize', size);
+		_this.tablePageData.pageSize = size > 5 ? size : 5;
 		await this.headersFn();
 		await this.pageSetAreaShowFn();
-		await this.getListDataFn();
+		//await this.getListDataFn();
+		_this.listData = [];
+		_this.listLoad = false;
+		_this.isLoad = false;
 		let timer = setTimeout(()=>{
 			clearTimeout(timer);
 			this.pageSetAreaHeightFn();
@@ -35,7 +41,7 @@ export default {
 			},
 			searchArea:{
 				show:true,
-				keywordArr:[{label:'业务编号',value:'ywbh'}]
+				keywordArr:[{label:'',value:'keyword',placeholder:'请输入关键词搜索……'}]
 			},
 			switchArea:{
 				show:false
@@ -65,23 +71,41 @@ export default {
 			{ text: '创建时间', align: 'center', value: 'cjsj' },
 			{ text: '业务编号', align: 'center', value: 'ywbh' },
 			{ text: '业务名称', align: 'center', value: 'sjywmc' },
-			{ text: '坐落', align: 'center', value: 'zl' },
+			{ text: '宗地坐落', align: 'center', value: 'zdzl' },
 			{ text: '当前步骤', align: 'center', value: 'hdmc' },
 			{ text: '操作', align: 'center nowrap', value: 'btns' }
 		];
 	},
 	//获取列表数据
 	getListDataFn:async function(){
-		let getData = {
-			rows: _this.tablePageData.pageSize,
-			page: _this.tablePageData.currPageNo,
-			type: _this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1 ? '' : 'company',
-			query: {..._this.searchData}
+		let esObj = {
+			query: _this.searchData.keyword,
+			currPageNo : _this.tablePageData.currPageNo,
+			pageSize : _this.tablePageData.pageSize
 		}
-		await _this.$api.getHandleBussDataList(getData).then(async res=>{
-			_this.listData = res.rows;
-			_this.listLoad = false;
+		console.log(esObj)
+		await _this.$http.post('/bms/search/pageSearch',esObj).then(async res=>{
+			if(_this.tablePageData.currPageNo==1){
+				_this.listData = res.rows[0];
+			}else{
+				_this.listData = [..._this.listData,...res.rows[0]];
+			}
+			console.log(_this.listData)
 			_this.isLoad = false;
+			_this.listLoad = false;
 		})
 	}
+	// getListDataFn:async function(){
+	// 	let getData = {
+	// 		rows: _this.tablePageData.pageSize,
+	// 		page: _this.tablePageData.currPageNo,
+	// 		type: _this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1 ? '' : 'company',
+	// 		query: {..._this.searchData}
+	// 	}
+	// 	await _this.$api.getHandleBussDataList(getData).then(async res=>{
+	// 		_this.listData = res.rows;
+	// 		_this.listLoad = false;
+	// 		_this.isLoad = false;
+	// 	})
+	// }
 }

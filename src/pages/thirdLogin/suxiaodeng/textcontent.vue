@@ -2,7 +2,7 @@
     <div>
         <div class='biaoji'>
             <div class='house'></div>
-            <div class='biaoji-two'>当前位子:</div>
+            <div class='biaoji-two'>当前位置:</div>
             <div style='float:left'  v-for='(item,index) in textArr' :key='item'>
                 <div class='biaoji-three' :class="{'isHighLight':index==textArr.length-1}">{{item}}</div>
                 <div class='icon' v-if='index!=textArr.length-1'>
@@ -19,8 +19,10 @@
             </div>
             
              <!-- <img :src='src' class='img' > -->
-             <div :id="`demo_${uuid}`"></div>
-            
+             <div v-if='showImgOrPdf' :id="`demo_${uuid}`"></div>
+              <div class='imgDivBox' v-if='!showImgOrPdf'>
+                  <img :src='imgurl' />
+              </div>
         </div>
        
     </div>
@@ -75,20 +77,24 @@ export default {
              src:"",
              pdfid:'',
 
-             govTitle:""
+             govTitle:"",
+
+             showImgOrPdf:false,
+             imgurl:''
         }
     },
     mounted(){
+        if(this.$route.query.type==3){
+          this.govTitle = '盐城市不动产中心'
+          this.imgurl = this.$route.query.url
+        }else{
+            this.showImgOrPdf = true
+          this.pdfid = this.$route.query.pdfid
+          this.govTitle = this.$route.query.uploadUnit
+        }
         this.textArr[2] = this.$route.query.title
         this.date = this.$route.query.date
-        this.pdfid = this.$route.query.pdfid
 
-         this.govTitle = this.$route.query.uploadUnit
-        this.imgarr.forEach(item=>{
-            if(item.cc==this.$route.query.cc){
-                this.src=item.img
-            }
-        })
        if(this.$route.query.type==1){
             this.textArr[1] = '通知公告'
         }else{
@@ -176,7 +182,13 @@ export default {
          margin-left: auto;
          margin-right: auto;
          box-sizing: border-box;
-        
+        .imgDivBox{
+            display: flex;
+            justify-content: center;
+            img{
+                width: 800px;
+            }
+        }
          .title{
              height: 46px;
              width: 100%;

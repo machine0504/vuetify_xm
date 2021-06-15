@@ -15,7 +15,7 @@
 				:rules="rules"
 				:disabled="disabled"
 				v-model="val"
-				:prefix="label+' '"
+				:prefix="label?label+' ':''"
 				color="#9575cd"
 				readonly
 				v-bind="attrs"

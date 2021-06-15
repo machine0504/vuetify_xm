@@ -602,18 +602,20 @@ export default {
 
 		this.$http.post("/v2/business/validateCanDone", data).then(res => {//校验房屋是否有在办理
 			this.$store.commit("userInfo/set", choosedArr2);//将勾选的房屋存到storage里面
-			if(this.ywxh=='15781'){
-				this.$router.push({
-					path: "/applyYuShou",
-					query:{ ywxh:this.ywxh,kfdwmc:this.kfdwmc}
-				});
+			let tzPath;
+			if(this.ywxh=='15781'){//预售许可
+				tzPath='/applyYuShou';
+			}else if(this.ywxh=='18511'){//建设进度查勘新建
+				tzPath='/applyys_jsjd';
+			}else if(this.ywxh=='18551'){//幢价格会商新建
+				tzPath='/applyys_zjghs';
 			}else{
-				this.$router.push({
-					path: "/applyXianShou",
-					query:{ ywxh:this.ywxh,kfdwmc:this.kfdwmc}
-				});
+				tzPath='/applyXianShou';
 			}
-			
+			this.$router.push({
+				path: tzPath,
+				query:{ ywxh:this.ywxh,kfdwmc:this.kfdwmc}
+			});
 		});
 	},
     /* submit(){
