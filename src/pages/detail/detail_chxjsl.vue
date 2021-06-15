@@ -79,7 +79,7 @@
 									<bit-input 
 										disabled 
 										auto-grow 
-										label="开发企业性质" 
+										label="开发企业证件类别" 
 										v-model="ceshiinfo.dz"
 									></bit-input>
 									</v-col>
