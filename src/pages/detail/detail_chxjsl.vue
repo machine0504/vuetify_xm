@@ -1,22 +1,26 @@
 <template>
     <div class='page-detail'  ref="pageDetail">
         <v-tabs
-			ref="bitTabs"
-			v-model="tab"
-			class="bit-tabs"
-			dark
-			center-active
-			:centered="false"
-			:grow="false"
-			:prev-icon="undefined"
-			:next-icon="undefined"
-			@change='tabchange'
-		  >
-        <v-tab  key="业务">
+        v-model="tab"
+        center-active left
+        @change='tabchange'
+        >
+        <v-tabs-slider color="#F6844A"></v-tabs-slider>
+        <v-tab   :value='0'>
 					<span>业务</span>
 				</v-tab>
-				<v-tab-item  key="业务">
-					<div class='tab-content'>
+         <v-tab  :value='1'>
+					<span>开发企业</span>
+				</v-tab>
+         <v-tab  :value='2'>
+					<span>楼盘表</span>
+				</v-tab>
+         <v-tab  :value='3'>
+					<span>附件资料</span>
+				</v-tab>
+        </v-tabs>
+        <div class='tab-iten-box'>
+          <div class='tab-content' v-if="tab==0">
 						<v-card outlined>
 					        <v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
@@ -48,12 +52,8 @@
 							</v-card-text>
 						</v-card>
 					</div>
-				</v-tab-item>
-        <v-tab  key="开发企业">
-					<span>开发企业</span>
-				</v-tab>
-				<v-tab-item  key="开发企业">
-				  <div class='tab-content'>
+
+          <div class='tab-content' v-if="tab==1">
 						<v-card outlined>
 					        <v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
@@ -84,14 +84,10 @@
 							    </v-row>
 							</v-card-text>
 						</v-card>
-					</div>		
-				</v-tab-item>
-				<v-tab  key="楼盘表">
-					<span>楼盘表</span>
-				</v-tab>
-				<v-tab-item :testString="aaaaaa"  key="楼盘表" class='test-im'>
-				  <div class='tab-contenttwo'>
-                      <div  style='height:100%;width:100%' ref="loupanbiaoDiv">
+					</div>
+           
+           <div class='tab-contenttwo' v-if="tab==2">
+            <div  style='height:100%;width:100%' ref="loupanbiaoDiv">
 						<v-container style="text-align:center;padding:0px;">
 							<v-container ref="topDiv">
 								<v-card>
@@ -126,10 +122,10 @@
 									</v-touch>
 								</v-card>
 							</v-container>
-							<v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false" :height="carouselHeight" >
+							<v-carousel v-model="carouselModel" style='margin-top:15px' hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false" :height="carouselHeight" >
 								<v-carousel-item v-for="(items1,index1) in listData" :key="index1">
 									<v-container  v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
-									<v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:15px;" no-gutters>
+									<v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;" no-gutters>
 										<v-col cols="3" style="border: solid 1px #d1d4d6;">
 										<v-col style="border:solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1[0].qsc}}层</v-col><!-- 层号 -->
 										</v-col>
@@ -148,13 +144,9 @@
 						</v-carousel>
 						</v-container>
 					</div>
-				  </div>	
-				</v-tab-item>
-				<v-tab  key="附件资料">
-					<span>附件资料</span>
-				</v-tab>
-				<v-tab-item  key="附件资料">
-				    <div class='content'>
+				  </div>
+
+          <div class='content' v-if="tab==3">
 						 <div class='info-box-item'>
 							<div class='info-title'><span></span>测绘数据上传</div>
 							<div class='info-file'>
@@ -163,108 +155,104 @@
 									<div class='file-title'>吾悦华府B区25号楼(楼盘图）_20210604</div>
 								</div>
 							</div>
-                        </div>
+              </div>
 					</div>	
-				</v-tab-item>
-
-        
-        </v-tabs>
+        </div>
         <div class='bottom-button'>
-			<div >
-        <v-btn v-if='showIdeaBtn'  class="bit-button px-2 mx-2" x-large min-width="90" depressed @click='showIdea=true'>
-    							回退
-    		</v-btn>
-				<v-btn  v-if='!showIdeaBtn' class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='showIdea=true'>
-    							提交管理部门审核
-    		</v-btn>
-        <v-btn  v-if='showIdeaBtn' class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='showIdea=true'>
-    							审核通过
-    		</v-btn>
-		</div>
-			
-		</div>
+		  	  <div >
+          <v-btn v-if='showIdeaBtn'  class="bit-button px-2 mx-2" x-large min-width="90" depressed @click='showIdea=true'>
+                    回退
+          </v-btn>
+          <v-btn  v-if='!showIdeaBtn' class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='showIdea=true'>
+                    提交管理部门审核
+          </v-btn>
+          <v-btn  v-if='showIdeaBtn' class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='showIdea=true'>
+                    审核通过
+          </v-btn>
+		      </div>  
+		    </div>
 
-		<v-dialog v-model="dialogFWXX" scrollable max-width="90%">
-            <v-card>
-              <v-card-title>房屋信息</v-card-title>
-              <v-divider></v-divider>
-              <v-card-text style="height: 300px;">
-                <v-radio-group  column>
-                
-                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      登记单元代码：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                        {{infoObJ.fbm}}
-                      </v-col>
-                  </v-row>
-                    <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      坐落：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                     {{infoObJ.zl}}
-                      </v-col>
-                  </v-row>
-                   <v-row v style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      建筑结构：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                     {{infoObJ.jzjg}}
-                      </v-col>
-                  </v-row>
-                   <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      规划用途：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                     {{infoObJ.ghyt}}
-                      </v-col>
-                  </v-row>
-                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      房屋类型：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                     {{infoObJ.fwlx}}
-                      </v-col>
-                  </v-row>
-                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      房屋性质：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                      {{infoObJ.fwxz}}
-                      </v-col>
-                  </v-row>
-                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      建筑面积：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                      {{infoObJ.jzmj}}
-                      </v-col>
-                  </v-row>
-                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      套内建筑面积：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                      {{infoObJ.tnjzmj}}
-                      </v-col>
-                  </v-row>
-                 
-                </v-radio-group>
-              </v-card-text>
-              <v-divider></v-divider>
-              <v-card-actions>
-               
-                <v-btn color="blue darken-1" text @click="dialogFWXX = false">确定</v-btn>
-              </v-card-actions>
-            </v-card>
-          </v-dialog>
+        <v-dialog v-model="dialogFWXX" scrollable max-width="90%">
+                <v-card>
+                  <v-card-title>房屋信息</v-card-title>
+                  <v-divider></v-divider>
+                  <v-card-text style="height: 300px;">
+                    <v-radio-group  column>
+                    
+                      <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          登记单元代码：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                            {{infoObJ.fbm}}
+                          </v-col>
+                      </v-row>
+                        <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          坐落：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                        {{infoObJ.zl}}
+                          </v-col>
+                      </v-row>
+                      <v-row v style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          建筑结构：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                        {{infoObJ.jzjg}}
+                          </v-col>
+                      </v-row>
+                      <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          规划用途：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                        {{infoObJ.ghyt}}
+                          </v-col>
+                      </v-row>
+                      <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          房屋类型：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                        {{infoObJ.fwlx}}
+                          </v-col>
+                      </v-row>
+                      <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          房屋性质：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                          {{infoObJ.fwxz}}
+                          </v-col>
+                      </v-row>
+                      <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          建筑面积：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                          {{infoObJ.jzmj}}
+                          </v-col>
+                      </v-row>
+                      <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          套内建筑面积：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                          {{infoObJ.tnjzmj}}
+                          </v-col>
+                      </v-row>
+                    
+                    </v-radio-group>
+                  </v-card-text>
+                  <v-divider></v-divider>
+                  <v-card-actions>
+                  
+                    <v-btn color="blue darken-1" text @click="dialogFWXX = false">确定</v-btn>
+                  </v-card-actions>
+                </v-card>
+        </v-dialog> 
 
           <v-dialog v-model="showIdea" max-width="90%">
             <v-card >
@@ -410,6 +398,7 @@ export default {
       }
     },
 		tabchange(e){
+      console.log(e)
 			if(e==2){
 				this.btnTypeFn()
 			}
@@ -448,9 +437,12 @@ export default {
                let showObj= {
                    c:[]
                }
-                arrIndex.forEach(item=>{
+               
+
+              arrIndex.forEach(item=>{
                  showObj.c.push(objT[item])
                })
+                
                 
                this.listData.push(showObj)
                this.ishow = true
@@ -467,8 +459,8 @@ export default {
 			//动态设置高度
 			let timer = setTimeout(()=>{
 				clearTimeout(timer);
-				    
-					this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight;
+        console.log(this.$refs.loupanbiaoDiv.offsetHeight)
+					this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight  ;
            },0)
 		},
     //  createHandlers(value) {
@@ -650,9 +642,7 @@ export default {
 }
 
 
-::v-deep .v-tabs{
-    height: calc(100% - 60px);
-}
+
 .tab-content{
 	margin-top: 4px;
 	margin-bottom: 8px;
@@ -663,7 +653,7 @@ export default {
 	margin-top: 4px;
 	margin-bottom: 8px;
 	position: relative;
-	height: 100%;
+	height: 100% ;
 	width: 100%;
   padding: 0 10px;
 }
@@ -778,7 +768,7 @@ export default {
 
 
 ::v-deep .no-gutters{
-	height: calc(100% -120px);
+	height: calc(100% -140px);
 	padding: 0px;
 }
 ::v-deep .v-window-item{
@@ -796,8 +786,6 @@ export default {
 
 //文件列表样式
 
-       
-        
         
         .info-box-item{
             height: 172px;
@@ -856,7 +844,7 @@ export default {
                    .file-title{
                        position: absolute;
                        bottom: -30px;
-                       left: 50%;
+                       left: -10px;
                        height: 30px;
                        text-align: center;
                        font-size: 16px;
@@ -865,7 +853,7 @@ export default {
                        overflow:hidden;
                        text-overflow:ellipsis;
                         white-space:nowrap;
-                       transform: translate(-50%,0);
+                       
                    }
                    .delete-img{
                         position: absolute;
@@ -881,5 +869,14 @@ export default {
         }
         
     
-
+.v-tab--active{
+			background-color: #FFF2E8!important;
+			color:#F6844A!important;
+		}
+.tab-iten-box{
+  height: calc(100% - 140px);
+  margin-top: 5px;
+  border-top:2px solid  rgba(0, 0, 0, 0.12); ;
+  padding-top: 5px;
+}
 </style>
