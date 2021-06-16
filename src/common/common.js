@@ -1384,7 +1384,7 @@ const bitKycFn = async ( hddy, grData, options ) => {
 				} else {
 					grInfo = grData;
 				}
-				if ( opts == void 0 ) {
+				if ( options == void 0 ) {
 					opts = {};
 				} else {
 					opts = options;

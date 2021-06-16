@@ -60,6 +60,7 @@ export default {
     //配置菜单
     if (this.cordova || this.$bit.deviceType == "PC"||window.baseConfig.lb.indexOf('测试')!=-1) {
       this.items = [
+				{ text: "测试", icon: "mdi-home", to: "/apitest" },
         { text: "返回首页", icon: "mdi-home", to: "/index" },
         { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
         // {

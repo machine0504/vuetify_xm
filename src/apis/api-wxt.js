@@ -101,8 +101,8 @@ const getDwListByDwlb = async (data) => http.post('/v1/user/getDwListByDwlb',dat
 //adiAllPost/{fxbm}
 //params     JSONObject
 //params    里面如果带参数名为   adiMethod   值为post  使用post方法调用adi   不写或者其他都是get请求请求adi 
-const postAdi = async (fxbm,data) => http.post(fxbm,{...data,...{adiMethod:'post'}},{bitload:false});
-const getAdi = async (fxbm,data) => http.get(fxbm,{params:data,bitload:false});
+const postAdi = async (fxbm,data) => http.post('/adiAllPost/'+fxbm,{...data,...{adiMethod:'post'}},{bitload:false});
+const getAdi = async (fxbm,data) => http.get('/adiAllPost/'+fxbm,{params:data,bitload:false});
 
 
 
