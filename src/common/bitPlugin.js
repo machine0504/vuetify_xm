@@ -225,11 +225,10 @@ const pluginsFn = (versionType) => {
 							cardId: kycObj.zjhm
 						}
 					});
-					alert(111)
 					window.bridge.call('BusinessApi.doSuFaceLiving', js_sdk_lyg_config, (response) => {
 						let res = JSON.parse(response);
 						if (res.code == '0000') {
-							if (res.data.authStatus == true||res.data.authStatus == 'true') {
+							if (res.data.authStatus === true||res.data.authStatus === 'true') {
 								if(res.data.card_name==kycObj.grqch&&res.data.card_id==kycObj.zjhm){
 									res.cameraImage = res.data.card_photo;
 									res.msg = '活体核验成功';

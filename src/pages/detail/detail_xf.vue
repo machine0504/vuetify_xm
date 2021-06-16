@@ -568,7 +568,7 @@ export default {
 										]
 									}
 								}else{
-									if(this.confirmData.jdLen==1){
+									if(this.confirmData.jdQlrLen==1){
 										this.btnType = {
 											tip: `请确认以上信息,如实无误!`,
 											btns:[
@@ -686,7 +686,7 @@ export default {
 										]
 									}
 								}else{
-									if(this.confirmData.jdLen==1){
+									if(this.confirmData.jdQlrLen==1){
 										this.btnType = {
 											tip: `请确认以上信息,如实无误!`,
 											btns:[

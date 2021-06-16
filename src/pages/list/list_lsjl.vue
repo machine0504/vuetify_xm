@@ -252,10 +252,7 @@ export default {
 						isFQR = true;
 					}
 				} else {
-					if (
-						this.grInfo.dwinfo &&
-						(this.grInfo.dwinfo.dwlb.indexOf('法院') != -1 || this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('资规') != -1)
-					) {
+					if (this.grInfo.dwinfo &&(this.grInfo.dwinfo.dwlb.indexOf('法院') != -1 || this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('资规') != -1)) {
 						isFQR = true;
 					}
 				}
@@ -349,7 +346,8 @@ export default {
 		},
 		//详情
 		async goDetailFn(item) {
-			if(item.llywmc.indexOf('测绘成果备案新建') != -1){
+
+			if(item.llywmc.indexOf('测绘成果备案新建') != -1&&item.hdmc=='申请'){
                 this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.ywmcxh });
 			}else{
                 await this.$loading.show();

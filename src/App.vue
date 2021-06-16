@@ -448,12 +448,29 @@ export default {
 			window.bitPlugins.bitScan().then(url => {
 				let urlObj = this.$bit.transformUrlToObj(url.result);
 					if(urlObj.XSBM){
-						//连云港 事项编码：XSBM 目前取值 LYGSXD XM=张三&ZJHM=123456789&YWBH=2021060700001&XSBM=LYGSXD
+						//连云港 事项编码：XSBM 目前取值 LYGSXD 
 						//调用方法  人脸识别 plugins.bitKyc
 						if(urlObj.XSBM=='LYGSXD'){
-							alert(1)
-							window.bitPlugins.bitKyc({grqch:urlObj.XM,zjhm:urlObj.ZJHM}).then(res=>{
-								alert(JSON.stringify(res))
+							window.bitPlugins.bitKyc({grqch:urlObj.XM,zjhm:urlObj.ZJHM}).then(async res=>{
+								await this.$loading.show();
+								await this.$api.postAdi('yth-sdx-rlsb-post',{
+									...urlObj,
+									RXZP:res.cameraImage,
+									SBJG:1
+								}).then(async res1=>{
+									await this.$loading.hide();
+									await this.$confirm('识别成功!',[{text:'知道了'}]);
+								})
+							}).catch(async err=>{
+								await this.$loading.show();
+								await this.$api.postAdi('yth-sdx-rlsb-post',{
+									...urlObj,
+									RXZP:res.cameraImage,
+									SBJG:0
+								}).then(async res1=>{
+									await this.$loading.hide();
+									await this.$confirm(err.msg,[{text:'知道了'}]);
+								})
 							})
 						}else{
 							this.$confirm(`二维码无效!${url.result}`, [{ text: '知道了' }]);
@@ -468,8 +485,7 @@ export default {
 					} else {
 						this.$confirm(url.result, [{ text: '好的' }]);
 					}
-				})
-				.catch(err => {
+				}).catch(err => {
 					this.$message.error(err);
 				});
 		},
