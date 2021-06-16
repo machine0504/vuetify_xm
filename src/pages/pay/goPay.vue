@@ -585,9 +585,16 @@ watch: {
                     window.location.href=res.payUrl
                 }else{
                     if(data.bankType=='gongshang'){
-                        let str = res.payUrl.split('action="')[1];
-                        let str1=str.split('"')[0]
-                         window.location.href=str1
+                        //张轩凯提供的方法
+                        // console.log(res.payUrl)
+                        // let url = res.payUrl.split('action="')[1].split('"')[0];
+                        // let value=res.payUrl.split('biz_content')[1].substring(9).split('\"')[0]
+                        //  window.location.href=url+'?biz_content='+value
+                        // this.$http.post('/payConvert/icbcUrlConvert',res.payUrl).then(res1=>{
+                        //     console.log(res1)
+                        // })
+                        document.write(res.payUrl)
+                        document.forms[0].submit()
                     }else{
                         this.$bit.router.replace('/shareZf', {
                             share: encodeURIComponent(res.payUrl),
