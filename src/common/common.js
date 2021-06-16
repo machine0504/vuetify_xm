@@ -1384,7 +1384,7 @@ const bitKycFn = async ( hddy, grData, options ) => {
 				} else {
 					grInfo = grData;
 				}
-				if ( opts == void 0 ) {
+				if ( options == void 0 ) {
 					opts = {};
 				} else {
 					opts = options;
@@ -1469,7 +1469,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 			if (hddy.sfsmrz == 1) {
 				if (deviceType == 'Mobile') {
 					let opts;
-					if (opts == void 0) {
+					if (options == void 0) {
 						opts = {};
 					} else {
 						opts = options;
@@ -1571,7 +1571,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 							if (hddy.sfsmrz == 1) {
 								if (deviceType == 'Mobile') {
 									let opts;
-									if (opts == void 0) {
+									if (options == void 0) {
 										opts = {};
 									} else {
 										opts = options;
@@ -1648,7 +1648,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 					if (hddy.sfsmrz == 1) {
 						if (deviceType == 'Mobile') {
 							let opts;
-							if (opts == void 0) {
+							if (options == void 0) {
 								opts = {};
 							} else {
 								opts = options;

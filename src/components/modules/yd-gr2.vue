@@ -484,7 +484,8 @@ export default {
 		async signature(gr) {
 		if (this.data.ywbh) {
 			//北海线下不进行身份证固化
-			if(this.versionType.indexOf('北海')!=-1){
+			//20210616 张老师指示铜陵线下不进行人证固化
+			if(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('铜陵')!=-1){
 				let params = {
 					gr: {
 						grqch: gr.grqch,

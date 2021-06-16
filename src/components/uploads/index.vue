@@ -331,17 +331,22 @@ export default {
       this.disXcz = false;
     }
     //北海放开身份证上传 因为不做人证固化
+    //2021016 张老师指示 铜陵线下放开身份证上传 不做人证固化
     if (window.baseConfig.versionType.indexOf("北海") != -1) {
       this.disSfz = false;
     } else {
+      if(window.baseConfig.versionType.indexOf("铜陵") != -1&&this.grInfo.dqdwlb.indexOf('资规')!=-1){
+        this.disSfz = false;
+      }else{
       if (this.wjmc.indexOf("身份证") != -1) {
-        if (
-          this.$bit.isAgentFn(this.modulesData) == "否" &&
-          this.$bit.isMiddlemanFn(this.modulesData) == "否"
-        ) {
-          this.disSfz = true;
-        } else {
-          this.disSfz = false;
+          if (
+            this.$bit.isAgentFn(this.modulesData) == "否" &&
+            this.$bit.isMiddlemanFn(this.modulesData) == "否"
+          ) {
+            this.disSfz = true;
+          } else {
+            this.disSfz = false;
+          }
         }
       }
     }
