@@ -15,19 +15,20 @@
 				<div class="r">
 					<!-- 存量房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
-						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
-						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 					</template>
 					<!-- 现房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('现房') != -1">
-						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
-						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					<!-- 期房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1">
-						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
-						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					<template>
 						<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1">
@@ -520,15 +521,19 @@ export default {
 		},
 		//搜索2
 		async searchFn2() {
-			if(!this.searchData.grqch||this.searchData.grqch ==''||this.searchData.grqch ==' '||this.searchData.grqch ==null||this.searchData.grqch ==undefined){
-				await this.$message.warning('请输入全称!');
-				return false;
+			// if(!this.searchData.grqch||this.searchData.grqch ==''||this.searchData.grqch ==' '||this.searchData.grqch ==null||this.searchData.grqch ==undefined){
+			// 	await this.$message.warning('请输入全称!');
+			// 	return false;
+			// }
+			// if(!this.searchData.zjhm||this.searchData.zjhm ==''||this.searchData.zjhm ==' '||this.searchData.zjhm ==null||this.searchData.zjhm ==undefined){
+			// 	await this.$message.warning('请输入证件号码!');
+			// 	return false;
+			// }
+			if(!this.searchData.grqch||!this.searchData.zjhm){
+				await this.searchFn({grqch:'',zjhm:''})
+			}else{
+				await this.getDwListByZjhmFn(this.searchData);
 			}
-			if(!this.searchData.zjhm||this.searchData.zjhm ==''||this.searchData.zjhm ==' '||this.searchData.zjhm ==null||this.searchData.zjhm ==undefined){
-				await this.$message.warning('请输入证件号码!');
-				return false;
-			}
-			await this.getDwListByZjhmFn(this.searchData);
 		},
 		//申请业务
 		async goApplyFn(item) {
