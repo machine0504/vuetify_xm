@@ -631,7 +631,7 @@ export default {
                    .file-title{
                        position: absolute;
                        bottom: -30px;
-                       left: 50%;
+                       left: -10px;
                        height: 30px;
                        text-align: center;
                        font-size: 16px;
@@ -640,7 +640,9 @@ export default {
                        overflow:hidden;
                        text-overflow:ellipsis;
                         white-space:nowrap;
-                       transform: translate(-50%,0);
+                      
+                       margin-left: 10px;
+                     
                    }
                    .delete-img{
                         position: absolute;
@@ -660,6 +662,7 @@ export default {
         display: flex;
         align-items: center;
         justify-content: center;
+        margin-top: 20px;
     }
 }
 .ps__rail-x {
