@@ -710,14 +710,27 @@ export default {
 							}
 						}
 					}else{
-						//购房人发起 半路上车  买卖  不需要开发企业和共有人同意
+						//购房人发起 半路上车  买卖  不需要开发企业和共有人同意 可以添加人
 						if(this.confirmData.isFQR=='是'){
 							if(isCA){
 								//目前串案 就只有买卖抵
 								console.log('33')
 								this.btnType = {
-									tip: `请确认以上信息,如实无误!`,
+									tip: `需添加买方请先分享给买方,再分享给银行`,
 									btns:[
+										{
+											str: `分享二维码给买方`,
+											color: '#FF9652',
+											fn: async () => {
+												this.$bit.shareCodeFn({
+													config1: '坐落:',
+													config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+													config11: '业务编号:',
+													config22: this.ywbh,
+													config3: `请抵买方使用APP应用扫描此二维码`
+												}, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+											}
+										},
 										{
 											str: `分享二维码给抵押权人`,
 											color: '#FF9652',
@@ -755,6 +768,19 @@ export default {
 								this.btnType = {
 									tip: `请确认以上信息,如实无误!`,
 									btns:[
+										{
+											str: `分享二维码给买方`,
+											color: '#FF9652',
+											fn: async () => {
+												this.$bit.shareCodeFn({
+													config1: '坐落:',
+													config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+													config11: '业务编号:',
+													config22: this.ywbh,
+													config3: `请抵买方使用APP应用扫描此二维码`
+												}, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+											}
+										},
 										{
 											str: `提交管理部门审核`,
 											color: '#FF9652',
