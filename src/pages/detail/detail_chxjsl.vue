@@ -12,7 +12,7 @@
 			:next-icon="undefined"
 			@change='tabchange'
 		  >
-                <v-tab  key="业务">
+        <v-tab  key="业务">
 					<span>业务</span>
 				</v-tab>
 				<v-tab-item  key="业务">
@@ -49,9 +49,7 @@
 						</v-card>
 					</div>
 				</v-tab-item>
-
-
-                <v-tab  key="开发企业">
+        <v-tab  key="开发企业">
 					<span>开发企业</span>
 				</v-tab>
 				<v-tab-item  key="开发企业">
@@ -88,11 +86,10 @@
 						</v-card>
 					</div>		
 				</v-tab-item>
-
 				<v-tab  key="楼盘表">
 					<span>楼盘表</span>
 				</v-tab>
-				<v-tab-item  key="楼盘表" class='test-im'>
+				<v-tab-item :testString="aaaaaa"  key="楼盘表" class='test-im'>
 				  <div class='tab-contenttwo'>
                       <div  style='height:100%;width:100%' ref="loupanbiaoDiv">
 						<v-container style="text-align:center;padding:0px;">
@@ -134,9 +131,9 @@
 									<v-container  v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
 									<v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:15px;" no-gutters>
 										<v-col cols="3" style="border: solid 1px #d1d4d6;">
-										<v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1[0].qsc}}层</v-col><!-- 层号 -->
+										<v-col style="border:solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1[0].qsc}}层</v-col><!-- 层号 -->
 										</v-col>
-										<v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="">
+										<v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @mousedown='mouseEvent' @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="">
 										<v-col id="bbb" align="start" justify="center" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
 											<div @click='showInfo(items2)'  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1" :key="index2">
 												<v-card class="classCardWu2"  justify="center"  align="center">
@@ -153,7 +150,6 @@
 					</div>
 				  </div>	
 				</v-tab-item>
-
 				<v-tab  key="附件资料">
 					<span>附件资料</span>
 				</v-tab>
@@ -171,12 +167,18 @@
 					</div>	
 				</v-tab-item>
 
-
+        
         </v-tabs>
         <div class='bottom-button'>
 			<div >
-				<v-btn   class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652">
+        <v-btn v-if='showIdeaBtn'  class="bit-button px-2 mx-2" x-large min-width="90" depressed @click='showIdea=true'>
+    							回退
+    		</v-btn>
+				<v-btn  v-if='!showIdeaBtn' class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='showIdea=true'>
     							提交管理部门审核
+    		</v-btn>
+        <v-btn  v-if='showIdeaBtn' class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='showIdea=true'>
+    							审核通过
     		</v-btn>
 		</div>
 			
@@ -263,6 +265,26 @@
               </v-card-actions>
             </v-card>
           </v-dialog>
+
+          <v-dialog v-model="showIdea" max-width="90%">
+            <v-card >
+              <v-card-title class="headline">
+                填写意见
+             </v-card-title>
+             <v-card-text>
+						<v-form ref="form">
+							<text-area-auto-complete  label="请选择或输入意见内容" v-model="yjnr"  />
+						</v-form>
+            </v-card-text>
+            <v-card-actions>
+              <v-spacer></v-spacer>
+              <v-btn color="red lighten-4" @click="showIdea = false" rounded>取消</v-btn>
+              <v-btn color="blue lighten-4" rounded @click='submitNem'>
+                确认
+              </v-btn>
+            </v-card-actions> 
+            </v-card>
+          </v-dialog>
     </div>
 </template>
 
@@ -273,14 +295,18 @@ import VueTouch from 'vue-touch'
 Vue.use(VueTouch, {name: 'v-touch'})
 import animate from 'animate.css'
 Vue.use(animate)
-
+import TextAreaAutoComplete from '@/components/history/TextAreaAutoComplete'
 export default {
     name:"detail_chxjsl",
+    components: {
+				TextAreaAutoComplete
+			},
     data(){
         return{
             tab:'开发企业',
 			ywbh:'测试',
-
+       showIdea:false,
+       yjnr:"",
 			listData:[],
             carouselModel: 0,
             zlName:'',
@@ -295,6 +321,11 @@ export default {
                 y:null,
                 timeStemp:null
           },
+          startPos:{
+          x:null,
+          y:null,
+          time:null
+      },
            ifChangeDanyuan:true,
            obj:{
                dqdwlb: "业务",
@@ -330,7 +361,7 @@ export default {
             },
 
 			ywbht:"",
-
+ 
 			dialogFWXX:false,
 			infoObJ:{
 				zl:"",
@@ -344,35 +375,61 @@ export default {
                 zjhm:'',
                 zjlb:'',
             },
+      aaaaaa:'测试文本',
+      hdxh:'',
+      showIdeaBtn:false,
         }
+        
+        
     },
 	
 	 mounted(){
     this.$loading.show()
-	this.ywbht = this.$route.query.ywbh
+	  this.ywbht = this.$route.query.ywbh
+    this.hdxh = this.$route.query.ywxh
+    if(this.hdxh=='15762'){
+        this.showIdeaBtn = true
+    }
 	  this.getDetailDataFn()
+    let diva = document.querySelector('.v-window')
+   
 	},
     methods:{
+    submitNem(){
+      if(this.yjnr==''){
+        this.$message.warning('请先输入意见内容')
+      }else{
+       this.$http.post('/workflow/submit',{
+         yijian:this.yjnr,
+         hdxh:this.hdxh,
+         ywbh:this.ywbht
+       }).then(res=>{
+         this.$message.success("提交成功")
+         this.$router.push('/index')
+       })
+      }
+    },
 		tabchange(e){
 			if(e==2){
 				this.btnTypeFn()
 			}
 		},
-        init(){
-        
-        },
-        showInfo(item){
-			console.log(item)
-            this.infoObJ = item
+    mouseEvent(event){
+      event.preventDefault()
+    },
+
+    showInfo(item){
+      this.infoObJ = item
 			this.dialogFWXX =true
 		},
 		 getDetailDataFn() {
-            
             this.listData= []
             this.$api.queryDetailData({ ywbh: this.ywbht }).then(res=>{
-				this.kaifaqiye = res.jd_gr[0]
-                let arr = res.jd_f.zhlist[0].hlist
-                let arrIndex = []
+				    this.kaifaqiye = res.jd_gr[0]
+            let arr = res.jd_f.zhlist[0].hlist
+            
+            console.log( this.hdxh)
+            let arrIndex = []
                 arr.forEach(item=>{
                     if(arrIndex.indexOf(item.qsc)==-1){
                          arrIndex.push(item.qsc)
@@ -410,10 +467,34 @@ export default {
 			//动态设置高度
 			let timer = setTimeout(()=>{
 				clearTimeout(timer);
-				    console.log( this.$refs.loupanbiaoDiv)
+				    
 					this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight;
            },0)
 		},
+    //  createHandlers(value) {
+    //   const wrapper = {
+    //     touchstartX: 0,
+    //     touchstartY: 0,
+    //     touchendX: 0,
+    //     touchendY: 0,
+    //     touchmoveX: 0,
+    //     touchmoveY: 0,
+    //     offsetX: 0,
+    //     offsetY: 0,
+    //     left: value.left,
+    //     right: value.right,
+    //     up: value.up,
+    //     down: value.down,
+    //     start: value.start,
+    //     move: value.move,
+    //     end: value.end
+    //   };
+    //   return {
+    //     touchstart: e => touchstart(e, wrapper),
+    //     touchend: e => touchend(e, wrapper),
+    //     touchmove: e => touchmove(e, wrapper)
+    //   };
+    // },
 		//楼盘表方法
         add(){
         if(this.listData.length < 2){//单元数量少于2时，不切换
@@ -445,6 +526,7 @@ export default {
      
        },
        start (event) {
+       
         let tabbarRef = this.$refs.tabbarRef;
         let touchS = event.targetTouches[0]; //touches数组对象获得屏幕上所有的touch，取第一个touch
         this.startPos.x = touchS.pageX;//取第一个touch的坐标值  
@@ -452,18 +534,52 @@ export default {
         this.startPos.time = new Date();//取第一个touch的坐标值  
         },
         move (event) {
+         
             //当屏幕有多个touch或者页面被缩放过，就不执行move操作
             if(event.targetTouches.length > 1 || event.scale && event.scale !== 1) return;
         },
         end (event) {
+            
             let touchE = event.changedTouches[0];
             this.endPos.x = touchE.pageX; 
             this.endPos.y = touchE.pageY;
             this.endPos.timeStemp = new Date();
             let direction = this.getDirection(this.startPos.x, this.startPos.y, this.endPos.x, this.endPos.y);
         },
+        getAngle(angx, angy) {
+            return Math.atan2(angy, angx) * 180 / Math.PI;
+        },
+         getDirection(startx, starty, endx, endy) {
+            var angx = endx - startx;
+            var angy = endy - starty;
+            var result = 0; //默认标记没有滑动
+            //如果滑动距离太短
+            if (Math.abs(angx) < 2 && Math.abs(angy) < 2) {
+                return result;
+            }
+            var angle = this.getAngle(angx, angy);
+            if (angle >= -135 && angle <= -45) {
+                console.log("向上");
+                result = 1; //向上
+            } else if (angle > 45 && angle < 135) {
+                console.log("向下");
+                result = 2; //向下
+            } else if ((angle >= 135 && angle <= 180) || (angle >= -180 && angle < -135)) {
+                console.log("向左");
+                // if(this.ifChangeDanyuan == true){//向左滑到底切换单元
+                //   this.add();
+                // }
+            } else if (angle >= -45 && angle <= 45) {
+                console.log("向右");
+                // if(this.ifChangeDanyuan == true){//向右滑到底切换单元
+                //   this.reduce();
+                // }
+            }
+            return result;
+          },
         listScroll($event) {               
-            var _this = this                 
+            var _this = this   
+             
             this.ifChangeDanyuan = false;
             if ((parseInt($event.target.clientWidth) + parseInt($event.target.scrollLeft)) === parseInt($event.target.scrollWidth)) 
             {                  
@@ -541,6 +657,7 @@ export default {
 	margin-top: 4px;
 	margin-bottom: 8px;
 	position: relative;
+  padding: 0 10px;
 }
 .tab-contenttwo{
 	margin-top: 4px;
@@ -548,6 +665,7 @@ export default {
 	position: relative;
 	height: 100%;
 	width: 100%;
+  padding: 0 10px;
 }
 
 //楼盘表样式
