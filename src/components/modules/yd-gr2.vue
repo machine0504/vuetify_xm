@@ -49,7 +49,7 @@
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
-													<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="微信号" v-model="gr.wxno" :rules="formRules.NOEmpty"
+													<bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="微信号" v-model="gr.wxno"
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
