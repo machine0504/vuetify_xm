@@ -430,11 +430,7 @@ export default {
         uploadNew(){
              if(this.zh.kfqy== ''){ this.$message.error("请先选择开发企业"); return false}
              if(this.fileBI==null){this.$message.error("请先选择测绘资料"); return false}
-                let form = new FormData()
-                form.append('uploadFile',this.fileBI)
-                form.append('ywxh',15761)
-                form.append('syqr',this.zh.kfqy)
-                form.append('ywbh ','')
+                let form = {uploadFile:this.fileBI,ywxh:15761,syqr:this.zh.kfqy,ywbh:''}
                 this.$http.post('/chcgba/chsjda',form).then(res=>{
                 let aaa =location.href+'?ywbh='+ res.ywbh
                      this.$router.push({
@@ -466,12 +462,11 @@ export default {
         uploadFileExcel(e){
             let that = this
             let file = e.target.files[0]
-           
             if(file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
                    let fileType =''
                    let fileFirstName =  file.name
                    this.fileFirstName = fileFirstName
-                   if(file=='application/vnd.ms-excel'){
+                   if(file.type=='application/vnd.ms-excel'){
                        fileType='xls'
                    }else{
                        fileType='xlsx'
@@ -485,7 +480,7 @@ export default {
                          fileName:fileFirstName,
                          suffix:fileType
                      }).then(res=>{
-
+                        that.fileBI =res.wjxh
                      })
                    }
             }else{

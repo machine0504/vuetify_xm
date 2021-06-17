@@ -276,7 +276,26 @@ export default {
 			});
 			console.log(canNext,tipTxt)
 			if(canNext){
-				
+				selectArr.forEach(async (val,index)=>{
+					let yzData = {};
+					yzData.ywxh = _this.ywxh;
+					yzData.fwxx = [..._this.selected];
+					await _this.$http.post('/v2/business/validateCanDone', yzData).then(async response=>{
+						//可以生成业务
+						let data = {ywxh: _this.ywxh,...val,...{dqdwlb:_this.grInfo.dqdwlb,llywmc:_this.ywdy.hddy.llywmc}};
+						await _this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res=>{
+							let indexModulesData = await _this.$bit.modulesDataFn(res);
+							indexModulesData.ywxh = _this.ywxh;
+							if(_this.$route.query.ywxlxh){
+								indexModulesData.hd.ywxlxh = _this.$route.query.ywxlxh;
+								indexModulesData.hd.ywxlxhAbled = false;
+							}else{
+								indexModulesData.hd.ywxlxh = _this.ywdy.ywxl[0].ywdyxh;					
+							}			
+							indexModulesData.sfcjdyyw = val.sfcjdyyw;
+						})
+					})
+				})
 			}else{
 				await _this.$loading.hide();
 				await _this.$confirm(`${tipTxt}`, [{ text: '知道了' }]);
