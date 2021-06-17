@@ -20,39 +20,79 @@
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
             <!-- 交房即办证 -->
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
-              v-if="xfApply"
-              @click="jfjbzFn('17709')"
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/iconYanCheng.png"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">交房即发证(贷款)</span>
-            </v-col>
+            <template v-if="versionType.indexOf('铜陵')!=-1&&$bit.isStaffFn()=='是'">
+							<v-col
+							  :cols="cols"
+							  align="center"
+							  justify="center"
+							  md="2"
+							  v-if="xfApply"
+							  @click="jfjbzFn('17709')"
+							>
+							  <v-img
+							    width="40"
+							    height="40"
+							    src="../../assets/iconYanCheng.png"
+							    lazy-src="../../assets/loading.gif"
+							  ></v-img>
+							  <span class="icon-text">预购商品房预告预抵转商品房所有权、抵押权登记</span>
+							</v-col>
+						</template>
+						<template v-else>
+							<v-col
+							  :cols="cols"
+							  align="center"
+							  justify="center"
+							  md="2"
+							  v-if="xfApply"
+							  @click="jfjbzFn('17709')"
+							>
+							  <v-img
+							    width="40"
+							    height="40"
+							    src="../../assets/iconYanCheng.png"
+							    lazy-src="../../assets/loading.gif"
+							  ></v-img>
+							  <span class="icon-text">交房即发证(贷款)</span>
+							</v-col>
+						</template>
             <!-- 交房即办证 -->
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
-              v-if="xfApply"
-              @click="jfjbzFn('15951')"
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/iconYanCheng.png"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">交房即发证(全款)</span>
-            </v-col>
+						<template v-if="versionType.indexOf('铜陵')!=-1&&$bit.isStaffFn()=='是'">
+							<v-col
+							  :cols="cols"
+							  align="center"
+							  justify="center"
+							  md="2"
+							  v-if="xfApply"
+							  @click="jfjbzFn('15951')"
+							>
+							  <v-img
+							    width="40"
+							    height="40"
+							    src="../../assets/iconYanCheng.png"
+							    lazy-src="../../assets/loading.gif"
+							  ></v-img>
+							  <span class="icon-text">预购商品房预告转商品房所有权登记</span>
+							</v-col>
+						</template>
+						<template v-else>
+							<v-col
+							  :cols="cols"
+							  align="center"
+							  justify="center"
+							  md="2"
+							  v-if="xfApply"
+							  @click="jfjbzFn('15951')"
+							>
+							  <v-img
+							    width="40"
+							    height="40"
+							    src="../../assets/iconYanCheng.png"
+							    lazy-src="../../assets/loading.gif"
+							  ></v-img>
+							  <span class="icon-text">交房即发证(全款)</span>
+							</v-col>
+						</template>
             <!-- 拆迁安置房办证 -->
             <v-col
               :cols="cols"
@@ -70,24 +110,6 @@
               ></v-img>
               <span class="icon-text">拆迁安置房办证</span>
             </v-col>
-						<!-- 铜陵面对面原有菜单20210328 -->
-						<template v-if="versionType.indexOf('铜陵')!=-1&&$bit.isStaffFn()=='是'">
-							<v-col
-							  :cols="cols"
-							  align="center"
-							  justify="center"
-							  md="2"
-							  @click="()=>{$router.push('/list_tlxx?ywxh=15991&cdly=tl')}"
-							>
-							  <v-img
-							    width="40"
-							    height="40"
-							    src="../../assets/iconYanCheng.png"
-							    lazy-src="../../assets/loading.gif"
-							  ></v-img>
-							  <span class="icon-text">存量房买卖(2020)</span>
-							</v-col>
-						</template>
             <!-- 查询图标 -->
             <v-col
               :cols="cols"
@@ -389,6 +411,7 @@ export default {
   components: {notice},
   data() {
     return {
+			versionType:window.baseConfig.versionType,
       isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
 			grInfo: {},
       height: 150,

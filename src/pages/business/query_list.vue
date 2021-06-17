@@ -23,7 +23,7 @@
 							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input" v-model="searchData[search.value]" required auto-grow :label="search.label" :placeholder="'请输入'+search.label"></bit-input>
 						</template>
 						<template>
-							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="cs">
+							<v-btn class="mb-1 ml-2 mt-1" color="primary">
 								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 10px">mdi-card-account-details-outline</v-icon>
 								读卡
 							</v-btn>
@@ -242,6 +242,11 @@ export default {
 		//搜索
 		async searchFn(){
 			console.log(this.searchData)
+			await this.$loading.show();
+			this.listLoad = true;
+			this.listData = [];
+			this.tablePageData.currPageNo = 1;
+			await queryListFn.getListDataFn();
 		},
 		//申请
 		async applyFn(item){
