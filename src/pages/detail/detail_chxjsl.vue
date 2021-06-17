@@ -437,19 +437,15 @@ export default {
                let showObj= {
                    c:[]
                }
-               
-
               arrIndex.forEach(item=>{
                  showObj.c.push(objT[item])
                })
-                
                 
                this.listData.push(showObj)
                this.ishow = true
                this.$loading.hide()
 
                //循环遍历出所有楼层号
-              
               
             })
 			
