@@ -447,10 +447,10 @@ export default {
 			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			window.bitPlugins.bitScan().then(url => {
 				let urlObj = this.$bit.transformUrlToObj(url.result);
-					if(urlObj.XSBM){
-						//连云港 事项编码：XSBM 目前取值 LYGSXD 
+					if(urlObj.SXBM){
+						//连云港 事项编码：SXBM 目前取值 LYGSXD 
 						//调用方法  人脸识别 plugins.bitKyc
-						if(urlObj.XSBM=='LYGSXD'){
+						if(urlObj.SXBM=='LYGSXD'){
 							window.bitPlugins.bitKyc({grqch:urlObj.XM,zjhm:urlObj.ZJHM}).then(async res=>{
 								await this.$loading.show();
 								await this.$api.postAdi('yth-sdx-rlsb-post',{
