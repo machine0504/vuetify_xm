@@ -466,7 +466,7 @@ export default {
                    let fileType =''
                    let fileFirstName =  file.name
                    this.fileFirstName = fileFirstName
-                   if(file=='application/vnd.ms-excel'){
+                   if(file.type=='application/vnd.ms-excel'){
                        fileType='xls'
                    }else{
                        fileType='xlsx'
