@@ -345,7 +345,7 @@ export default {
             that.$router.push('/index')
           })
       }).catch(err=>{
-        this.$message.error('请先完成赋码')
+        
       })
        
     },

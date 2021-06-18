@@ -120,7 +120,7 @@ export default {
 					this.pageTotal = +res.pageTotal;
 					this.total = +res.total;
 					this.headers = [
-						// { text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
+						{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
 						// { text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sjywmc' },
 						{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zl' },
 						{ text: '资金监管', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zjjg' },
