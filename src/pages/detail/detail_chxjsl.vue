@@ -77,7 +77,7 @@
 									<bit-input 
 										disabled 
 										auto-grow 
-										label="申请人" 
+										label="开发企业证件种类" 
 										v-model="kaifaqiye.zjlb"
 									></bit-input>
 									</v-col>
@@ -161,7 +161,7 @@
         <div class='bottom-button'>
 		  	  <div >
         
-           <v-btn v-if='!showIdeaBtn'  class="bit-button px-2 mx-2" x-large min-width="90" depressed >
+           <v-btn v-if='!showIdeaBtn'  class="bit-button px-2 mx-2" x-large min-width="90" depressed @click='submitEncodeed'>
                     赋码
           </v-btn>
           <v-btn  v-if='!showIdeaBtn' class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='submitNem'>
@@ -339,6 +339,14 @@ export default {
          this.$router.push('/index')
        })
     },
+    submitEncodeed(){
+      this.$http.post('/chcgba/chcgfm',{
+         hdxh:this.hdxh,
+         ywbh:this.ywbht
+       }).then(res=>{
+
+      })
+    },
 		tabchange(e){
       console.log(e)
 			if(e==2){
@@ -410,30 +418,7 @@ export default {
 					this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight  ;
            },0)
 		},
-    //  createHandlers(value) {
-    //   const wrapper = {
-    //     touchstartX: 0,
-    //     touchstartY: 0,
-    //     touchendX: 0,
-    //     touchendY: 0,
-    //     touchmoveX: 0,
-    //     touchmoveY: 0,
-    //     offsetX: 0,
-    //     offsetY: 0,
-    //     left: value.left,
-    //     right: value.right,
-    //     up: value.up,
-    //     down: value.down,
-    //     start: value.start,
-    //     move: value.move,
-    //     end: value.end
-    //   };
-    //   return {
-    //     touchstart: e => touchstart(e, wrapper),
-    //     touchend: e => touchend(e, wrapper),
-    //     touchmove: e => touchmove(e, wrapper)
-    //   };
-    // },
+    
 		//楼盘表方法
         add(){
         if(this.listData.length < 2){//单元数量少于2时，不切换
