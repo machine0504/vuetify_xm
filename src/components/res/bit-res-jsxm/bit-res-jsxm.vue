@@ -6,18 +6,16 @@
 				<bit-input required label="项目编号" v-model="jsxm.xmbh" :rules="[...validateRules.NOEmpty,...validateRules.onlyNumberAndLetters,...validateRules.length(19)]" maxlength="19" :counter="19" clearable
 				 auto-grow :disabled="!ifEdit"></bit-input>
 			</v-col>
-			<!-- 所有权人新字段 -->
-			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<template v-if="grInfo.dqdwlb == '开发企业'">
-					<bit-input required label="所有权人序号" v-model="jsxm.syqr" v-show="false" auto-grow disabled></bit-input>
-					<bit-input required label="所有权人" v-model="jsxm.syqrmc" auto-grow disabled></bit-input>
+					<bit-input required label="开发企业" v-model="jsxm.kfqy" auto-grow disabled></bit-input>
 				</template>
 				<template v-else>
-					<bit-autocomplete required v-show="isAdd || isChange" label="所有权人" v-model="jsxm.syqr" select :items="dwQuery" :text="jsxm.syqrmc"
-					 item-text="dwqch" item-value="dwxh" :rules="validateRules.NOEmpty" auto-grow></bit-autocomplete>
-					<bit-input required v-show="!(isAdd || isChange)" label="所有权人" v-model="jsxm.syqrmc" auto-grow disabled></bit-input>
+					<bit-autocomplete required v-show="isAdd || isChange" label="开发企业" v-model="jsxm.kfqy" select :items="kfdwQuery" :text="jsxm.kfqy"
+					 item-text="dwqch" item-value="dwqch" :rules="validateRules.NOEmpty" auto-grow></bit-autocomplete>
+					<bit-input required v-show="!(isAdd || isChange)" label="开发企业" v-model="jsxm.kfqy" auto-grow disabled></bit-input>
 				</template>
-			</v-col> -->
+			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="项目名称" v-model="jsxm.xmmc" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 				 auto-grow :disabled="!ifEdit"></bit-input>
@@ -112,42 +110,46 @@
 				<bit-input required label="容积率" v-model="jsxm.rjl" :rules="validateRules.mjRules"  suffix="%" maxlength="10" :counter="10"
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
-			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="绿化率" v-model="jsxm.dytdmj" :rules="validateRules.mjRules"  suffix="%" maxlength="10" :counter="10"
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required label="绿化率" v-model="jsxm.lhl" :rules="validateRules.mjRules"  suffix="%" maxlength="10" :counter="10"
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="开发企业" v-model="jsxm.dytdmj" :rules="validateRules.mjRules"  maxlength="10" :counter="10"
-				 clearable :disabled="!ifEdit"></bit-input>
+				<bit-input label="租赁经营单位" v-model="jsxm.zljydw" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="租赁经营单位" v-model="jsxm.dytdmj" :rules="validateRules.mjRules"  maxlength="10" :counter="10"
-				 clearable :disabled="!ifEdit"></bit-input>
+				<bit-input label="建设单位" v-model="jsxm.jsdw" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="建设单位" v-model="jsxm.dytdmj" :rules="validateRules.mjRules"  maxlength="10" :counter="10"
-				 clearable :disabled="!ifEdit"></bit-input>
+				<bit-input label="勘察单位" v-model="jsxm.kcdw" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="勘察单位" v-model="jsxm.dytdmj" :rules="validateRules.mjRules"  maxlength="10" :counter="10"
-				 clearable :disabled="!ifEdit"></bit-input>
+				<bit-input label="设计单位" v-model="jsxm.sjdw" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="设计单位" v-model="jsxm.dytdmj" :rules="validateRules.mjRules"  maxlength="10" :counter="10"
-				 clearable :disabled="!ifEdit"></bit-input>
+				<bit-input label="施工单位" v-model="jsxm.sgdw" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="施工单位" v-model="jsxm.dytdmj" :rules="validateRules.mjRules"  maxlength="10" :counter="10"
-				 clearable :disabled="!ifEdit"></bit-input>
+				<bit-input label="监理单位" v-model="jsxm.jldw" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="监理单位" v-model="jsxm.dytdmj" :rules="validateRules.mjRules"  maxlength="10" :counter="10"
-				 clearable :disabled="!ifEdit"></bit-input>
+				<bit-input required label="总幢数" v-model="jsxm.zzs" :rules="validateRules.intMaxLength(3)" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="说明" v-model="jsxm.dytdmj" :rules="validateRules.mjRules"  maxlength="10" :counter="10"
-				 clearable :disabled="!ifEdit"></bit-input>
-			</v-col> -->
+				<bit-input label="土地使用权取得方式" v-model="jsxm.tdsyqqdfs" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-select label="土地用途" v-model="jsxm.tdyt" :items="$selectList.zdyt" item-text="dickey" item-value="dickey" :disabled="!ifEdit"></bit-select>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="土地使用年限" v-model="jsxm.tdsynx" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-date required label="开工日期" v-model="jsxm.kgrq" :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-date>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-date required label="竣工交付日期" v-model="jsxm.jgrq" :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-date>
+			</v-col>
 		</v-row>
 	</div>
 
@@ -213,11 +215,21 @@
 			}
 		},
 		created() {
-
+			if ((this.grInfo.dqdwlb == '开发企业' || this.grInfo.dqdwlb == '体验用户' || this.grInfo.dqdwlb == '研发人员') && this.isAdd) { //开发企业时，默认所有权人为自己
+				if(!this.jsxm.kfqy){
+					this.jsxm.kfqy = this.grInfo.dwinfo.dwqch;
+				}
+			}
 		},
 		methods: {
 			dwQuery(v) {
 				return this.$http.post("/organization/query", {
+					dwqch: v
+				})
+			},
+			kfdwQuery(v) {
+				return this.$http.post("businesszy/queryByDwlb", {
+					dwlb: '开发企业',
 					dwqch: v
 				})
 			},

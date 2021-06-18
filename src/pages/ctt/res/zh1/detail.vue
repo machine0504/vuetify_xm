@@ -13,7 +13,7 @@
 					<v-form ref="form" v-model="valid">
 						<v-card class="mb-5 blue lighten-5" v-for="(zhItem,i) in bussinfoItems" :key="i">
 							<v-card-text>
-								<bit-res-zh1 :zh1="zhItem" class_in="pa-0 px-2" :ywbh="yw_obj.ywbh" :ifEdit="!is_success" :isAdd="isAdd" :zdxhItems="zdxhItems"></bit-res-zh1>
+								<bit-res-zh1 :zh1="zhItem" class_in="pa-0 px-2" :ywbh="yw_obj.ywbh" :ifEdit="!is_success" :isAdd="isAdd" :zdxhItems="zdxhItems" :jsxmItems="jsxmItems"></bit-res-zh1>
 							</v-card-text>
 						</v-card>
 					</v-form>
@@ -54,6 +54,7 @@ export default {
 			yw_obj:{},
 			bussinfoItems: [],
 			zdxhItems:[],
+			jsxmItems:[],
 			ywdy:''
 		}
 	},
@@ -72,6 +73,16 @@ export default {
 		// 		this.zdxhItems = res.rows
 		// 	}
 		// })
+	
+		//初始化建设项目数据
+		zy_querybycjrdwmc_all('jsxm').then(res => {
+			if (res && res.rows && res.rows.length > 0) {
+				for (let i in res.rows){
+					res.rows[i].xh+=''
+				}
+				this.jsxmItems = res.rows
+			}
+		})
 		//资源列表过来的  或者业务列表的详细过来
 		if(this.paramObj.zxh || this.paramObj.ywbh){
 			this.getZdAndYw()
