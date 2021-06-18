@@ -261,6 +261,8 @@ export default {
 	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan,notice },
 	data() {
 		return {
+			tabTimer:null,
+			firstLoad:true,
 			tabArr:[],
 			tab:'',
 			updateContractContent,
@@ -312,6 +314,24 @@ export default {
 	watch:{
 		'modulesData.hd.ywxlxh'(nVal,oVal){
 			this.ywxlChangeFn(nVal);
+		},
+		tab(nVal,oVal){
+			//modulesData, hddy, ywxh, ywbh
+			if(!this.firstLoad){
+				this.tabTimer = setTimeout(async ()=>{
+					if(this.tabTimer){
+						clearTimeout(this.tabTimer);
+					}
+					await this.$loading.show();
+					await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+						this.modulesData = this.$bit.initKDXXFn(this.modulesData);
+						await this.$loading.hide();
+					}).catch(async err=>{
+						this.modulesData = this.$bit.initKDXXFn(this.modulesData);
+						await this.$loading.hide();
+					})
+				},0)
+			}	
 		}
 	},
 	methods: {
@@ -1522,10 +1542,12 @@ export default {
 						clearInterval(timer);
 						this.hiddenLoadFn(false);
 						await this.$loading.hide();
+						this.firstLoad = false;
 					}
 				},150)
 			}else{
 				this.hiddenLoadFn(false);
+				this.firstLoad = false;
 			}
 		},
 		async saveHtcol(){
