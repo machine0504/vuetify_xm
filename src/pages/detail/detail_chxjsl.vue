@@ -77,7 +77,7 @@
 									<bit-input 
 										disabled 
 										auto-grow 
-										label="申请人" 
+										label="开发企业证件种类" 
 										v-model="kaifaqiye.zjlb"
 									></bit-input>
 									</v-col>
@@ -161,10 +161,10 @@
         <div class='bottom-button'>
 		  	  <div >
         
-           <v-btn v-if='!showIdeaBtn'  class="bit-button px-2 mx-2" x-large min-width="90" depressed >
+           <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" depressed @click='submitEncodeed'>
                     赋码
           </v-btn>
-          <v-btn  v-if='!showIdeaBtn' class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='submitNem'>
+          <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='submitNem'>
                     提交管理部门审核
           </v-btn>
          
@@ -313,7 +313,7 @@ export default {
                 zjlb:'',
             },
       hdxh:'',
-      showIdeaBtn:false,
+      showSubmitBtn:false,
         }
         
         
@@ -325,19 +325,38 @@ export default {
    
     
 	  this.getDetailDataFn()
-    let diva = document.querySelector('.v-window')
    
 	},
     methods:{
+    
+    //将数据提交给管理部门
     submitNem(){
-       this.$http.post('/workflow/submit',{
-         yijian:'同意',
-         hdxh:this.hdxh,
+      let that =this
+       this.$http.post('/chcgba/vilidateChBdcdyh',{
+         ywxh:this.hdxh,
          ywbh:this.ywbht
        }).then(res=>{
-         this.$message.success("提交成功")
-         this.$router.push('/index')
-       })
+            that.$http.post('/workflow/submit',{
+            yijian:'同意',
+            hdxh:that.hdxh,
+            ywbh:that.ywbht
+          }).then(res=>{
+            that.$message.success("提交成功")
+            that.$router.push('/index')
+          })
+      }).catch(err=>{
+        this.$message.error('请先完成赋码')
+      })
+       
+    },
+    //赋码方法
+    submitEncodeed(){
+      this.$http.post('/chcgba/chcgfm',{
+         ywxh:this.hdxh,
+         ywbh:this.ywbht
+       }).then(res=>{
+         this.$message.success('赋码成功')
+      })
     },
 		tabchange(e){
       console.log(e)
@@ -410,30 +429,7 @@ export default {
 					this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight  ;
            },0)
 		},
-    //  createHandlers(value) {
-    //   const wrapper = {
-    //     touchstartX: 0,
-    //     touchstartY: 0,
-    //     touchendX: 0,
-    //     touchendY: 0,
-    //     touchmoveX: 0,
-    //     touchmoveY: 0,
-    //     offsetX: 0,
-    //     offsetY: 0,
-    //     left: value.left,
-    //     right: value.right,
-    //     up: value.up,
-    //     down: value.down,
-    //     start: value.start,
-    //     move: value.move,
-    //     end: value.end
-    //   };
-    //   return {
-    //     touchstart: e => touchstart(e, wrapper),
-    //     touchend: e => touchend(e, wrapper),
-    //     touchmove: e => touchmove(e, wrapper)
-    //   };
-    // },
+    
 		//楼盘表方法
         add(){
         if(this.listData.length < 2){//单元数量少于2时，不切换
