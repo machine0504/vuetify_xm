@@ -161,10 +161,10 @@
         <div class='bottom-button'>
 		  	  <div >
         
-           <v-btn v-if='!showIdeaBtn'  class="bit-button px-2 mx-2" x-large min-width="90" depressed @click='submitEncodeed'>
+           <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" depressed @click='submitEncodeed'>
                     赋码
           </v-btn>
-          <v-btn  v-if='!showIdeaBtn' class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='submitNem'>
+          <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='submitNem'>
                     提交管理部门审核
           </v-btn>
          
@@ -313,7 +313,7 @@ export default {
                 zjlb:'',
             },
       hdxh:'',
-      showIdeaBtn:false,
+      showSubmitBtn:false,
         }
         
         
@@ -325,26 +325,37 @@ export default {
    
     
 	  this.getDetailDataFn()
-    let diva = document.querySelector('.v-window')
    
 	},
     methods:{
+    
+    //将数据提交给管理部门
     submitNem(){
-       this.$http.post('/workflow/submit',{
-         yijian:'同意',
-         hdxh:this.hdxh,
+      let that =this
+       this.$http.post('/chcgba/vilidateChBdcdyh',{
+         ywxh:this.hdxh,
          ywbh:this.ywbht
        }).then(res=>{
-         this.$message.success("提交成功")
-         this.$router.push('/index')
-       })
+            that.$http.post('/workflow/submit',{
+            yijian:'同意',
+            hdxh:that.hdxh,
+            ywbh:that.ywbht
+          }).then(res=>{
+            that.$message.success("提交成功")
+            that.$router.push('/index')
+          })
+      }).catch(err=>{
+        this.$message.error('请先完成赋码')
+      })
+       
     },
+    //赋码方法
     submitEncodeed(){
       this.$http.post('/chcgba/chcgfm',{
-         hdxh:this.hdxh,
+         ywxh:this.hdxh,
          ywbh:this.ywbht
        }).then(res=>{
-
+         this.$message.success('赋码成功')
       })
     },
 		tabchange(e){
