@@ -190,11 +190,9 @@
 												<bit-input
 													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 													:disabled="!canEdit(gr)" 
-													:required="canEdit(gr)" 
 													auto-grow 
 													label="联系地址" 
 													v-model="gr.dz"
-													:rules="canEdit(gr)?formRules.NOEmpty:[]"
 												></bit-input>
 												<bit-input 
 													v-else

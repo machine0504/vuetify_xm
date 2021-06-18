@@ -53,7 +53,7 @@
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="联系地址" v-model="gr.dz" :rules="formRules.NOEmpty"
+													<bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="联系地址" v-model="gr.dz"
 													></bit-input>
 												</v-col>
 											</template>
