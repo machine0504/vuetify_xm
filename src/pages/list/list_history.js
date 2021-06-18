@@ -83,7 +83,7 @@ export default {
 			{ text: '创建时间', align: 'center', value: 'cjsj' },
 			{ text: '业务编号', align: 'center', value: 'ywbh' },
 			{ text: '业务名称', align: 'center', value: 'sjywmc' },
-			{ text: '宗地坐落', align: 'center', value: 'zdzl' },
+			{ text: '坐落', align: 'center', value: 'zl' },
 			{ text: '当前步骤', align: 'center', value: 'hdmc' },
 			{ text: '操作', align: 'center nowrap', value: 'btns' }
 		];
