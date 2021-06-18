@@ -21,7 +21,7 @@
 							<bit-input auto-grow label="业务名称" v-model="item.llywmc" disabled></bit-input>
 						</v-col>
 						<v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
+							<bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
 						</v-col>
 					</v-row>
 				</v-card-text>
