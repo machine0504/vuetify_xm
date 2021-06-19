@@ -73,39 +73,40 @@
 							<div class="modules-content">
 								<template v-if="jdrData.length > 0">
 									<div class="bit-title"><bit-title title="企业信息"></bit-title></div>
-									<div style="margin-top: 20px;" v-for="(gr, index) in jdrData" :key="'index1_' + index">
+									<div style="margin-top: 20px;" v-for="(gr, index) in jdrDataz" :key="'index1_' + index">
 										<v-card outlined>
 											<!-- <v-btn v-if="jdrData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 											<v-card-text class="pa-2 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-select auto-grow label="建设类别" v-model="gr.jslb" :items="jslbOpts" itemValue="text" itemText="value"></bit-select>
+														<bit-select auto-grow label="建设类别" v-model="jsxmData[0].jsfs" :items="jslbOpts" itemValue="text" itemText="value"></bit-select>
 													</v-col>
 													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="建设类别" v-model="jsxm.jsfs" :items="[{dickey:'独建',dicvalue:'独建'},{dickey:'主建',dicvalue:'主建'},{dickey:'从建',dicvalue:'从建'}]" itemValue="dickey" itemText="dicvalue"></bit-select></v-col> -->
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" disabled v-model="gr.grqch"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" disabled auto-grow v-model="gr.grqch"></bit-input></v-col>
 													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件名称" disabled v-model="gr.zjlb"></bit-input></v-col> -->
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业统一信用代码" disabled v-model="gr.zjhm"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业开发资质等级证书号码" v-model="gr.kfqyzzdjzshm"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效开始日期"   v-model="gr.zzyxksrq" clearable :today="false"></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效结束日期"   v-model="gr.zzyxjsrq" clearable :today="false"></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" v-model="gr.qydhhm"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" v-model="gr.qydz"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表全称" v-model="gr.qyfrdbqc"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表身份证号码" v-model="gr.qyfrdbsfzhm"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表电话号码" v-model="gr.qyfrdbdhhm"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表邮箱" v-model="gr.qyfrdbyx"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业项目负责人全称" v-model="gr.qyxmfzrqc"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业项目负责人身份证号码" v-model="gr.qyxmfzrsfzhm"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业项目负责人电话号码" v-model="gr.qyxmfzrdhhm"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业项目负责人邮箱" v-model="gr.qyxmfzryx"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人全称" v-model="gr.qywtdlrqc"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人身份证号码" v-model="gr.qywtdlrsfzhm"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业统一信用代码" disabled auto-grow v-model="gr.zjhm"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业开发资质等级证书号码" disabled auto-grow v-model="gr.kfqyzzdjzshm"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效开始日期" disabled auto-grow v-model="gr.zzyxksrq" clearable :today="false"></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效结束日期" disabled auto-grow v-model="gr.zzyxjsrq" clearable :today="false"></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" disabled auto-grow v-model="gr.qydhhm"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" disabled auto-grow v-model="gr.qydz"></bit-input></v-col>
+													
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="validateRules.NOEmpty" label="企业法人代表全称" v-model="fr.grqch"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表身份证号码" v-model="fr.zjhm"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表电话号码" v-model="fr.lx.yddhhm"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表邮箱" v-model="fr.lx.yx"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="validateRules.NOEmpty" label="企业项目负责人全称" v-model="fzr.grqch"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业项目负责人身份证号码" v-model="fzr.zjhm"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业项目负责人电话号码" v-model="fzr.lx.yddhhm"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业项目负责人邮箱" v-model="fzr.lx.yx"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="validateRules.NOEmpty" label="企业委托代理人全称" v-model="dlr.grqch"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人身份证号码" v-model="dlr.zjhm"></bit-input></v-col>
 													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业项目负责人电话号码" v-model="gr.qyxmfzrdhhm"></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业项目负责人邮箱" v-model="gr.qyxmfzryx"></bit-iput></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人全称" v-model="gr.qywtdlrqc"></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人身份证号码" v-model="gr.qywtdlrsfzhm"></bit-input></v-col> -->
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人电话号码" v-model="gr.qywtdlrdhhm"></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人邮箱" v-model="gr.qywtdlryx"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人电话号码" v-model="dlr.lx.yddhhm"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人邮箱" v-model="dlr.lx.yx"></bit-input></v-col>
 												</v-row>
 											</v-card-text>
 										</v-card>
@@ -1321,6 +1322,8 @@ export default {
 			qlxzValue:"",
 			jdqlData:[],
 			jdrData:[],
+			jdrDataz:[],
+			jdrDatax:[],
 			ydghData:[{}],
 			gcghData:[{}],
 			zjgData:[{}],
@@ -1383,6 +1386,19 @@ export default {
 				}
 			],
 			choosedArrIndex:0,
+			grList:[],
+			fr:{
+				grlb:"法定代表人",
+				lx:{}
+			},
+			fzr:{
+				grlb:"项目负责人",
+				lx:{}
+			},
+			dlr:{
+				grlb:"委托代理人",
+				lx:{}
+			}
 		};
 	},
 	async activated() {
@@ -1468,6 +1484,29 @@ export default {
 				this.dyzhcn=null;
 				this.dychcn=null;
 			}
+		},
+		
+		async getBusinessData(dwlb,dwqch,zjhm){
+			await this.$http.post("getBusinessData", {"dwlb":dwlb,"dwqch":dwqch,"zjhm": zjhm}).then(async res => {
+				console.log(res);
+				let resq = res.qyxx[0]
+				let gr = {};
+				gr.grqch = resq.dwqch;
+				gr.zjhm = resq.zjhm;
+				gr.kfqyzzdjzshm = resq.zzzjhm;
+				gr.zzyxksrq = resq.zzsx1rq;
+				gr.zzyxjsrq = resq.zzsx2rq;
+				gr.qydhhm = resq.dh;
+				gr.qydz = resq.lxxxdz;
+				this.jdrDataz.push(gr);
+				this.fr.grqch = resq.frqch;
+				this.fr.zjhm = resq.frzjhm;
+				this.fr.lx.yddhhm = resq.frlxdh;
+				this.fr.lx.yx = resq.fryx;
+				await this.$loading.hide();
+			}).catch(async err => {
+				await this.$loading.hide();
+			});
 		},
 		//初始化
 		async init1() {
@@ -1556,6 +1595,8 @@ export default {
 						aaa.wxno = res.userinfo.wxno;
 					}
 					this.jdrData.push(aaa);
+					this.jdrDatax = this.jdrData;
+					this.getBusinessData('开发企业',aaa.grqch,aaa.zjhm);
 					this.baseInfo();
 				}).catch(err=>{
 					console.log(err);
@@ -1780,6 +1821,14 @@ export default {
 				data.businessinfo.ysfainfo.yszldb=this.zldbData;
 				data.businessinfo.ysfainfo.ysjn=this.ysjnData;
 				data.businessinfo.ysfainfo.yshb=this.yshbData; 
+				if(this.fr.grqch || this.fzr.grqch || this.dlr.grqch){
+					let grlist = [];
+					grlist.push(this.fr);
+					grlist.push(this.fzr);
+					grlist.push(this.dlr);
+					data.businessinfo.ysfainfo.grList = grlist;
+				}
+				
 					//将登人
 				data.jd_gr = [];
 				for(let i = 0;this.jdrData.length > i; i++){
@@ -1898,6 +1947,12 @@ export default {
 				data.businessinfo.ysfainfo.yszldb=this.zldbData;
 				data.businessinfo.ysfainfo.ysjn=this.ysjnData;
 				data.businessinfo.ysfainfo.yshb=this.yshbData;
+				
+				// let grlist = [];
+				// grlist.push(this.fr);
+				// grlist.push(this.fzr);
+				// grlist.push(this.dlr);
+				// data.businessinfo.ysfainfo.grList = grlist;
 					//将登人
 				data.jd_gr = [];
 				for(let i = 0;this.jdrData.length > i; i++){
@@ -2051,6 +2106,18 @@ export default {
 				this.zldbData=res1.businessinfo.ysfaInfo.yszldb;
 				this.ysjnData=res1.businessinfo.ysfaInfo.ysjn;
 				this.yshbData=res1.businessinfo.ysfaInfo.yshb;
+				if(res1.businessinfo.ysfaInfo.grList){
+					for(let i = 0; res1.businessinfo.ysfaInfo.grList.length > i; i++){
+						if(res1.businessinfo.ysfaInfo.grList[i].grlb.indexOf('法定代表人') > -1){
+							this.fr = res1.businessinfo.ysfaInfo.grList[i]
+						}else if(res1.businessinfo.ysfaInfo.grList[i].grlb.indexOf('负责人') > -1){
+							this.fzr = res1.businessinfo.ysfaInfo.grList[i]
+						}else if(res1.businessinfo.ysfaInfo.grList[i].grlb.indexOf('代理人') > -1){
+							this.dlr = res1.businessinfo.ysfaInfo.grList[i]
+						}
+					}
+				}
+				// this.jdrData = this.jdrDataz;
 				
 				this.$loading.hide();
 				}).catch(async err => {
