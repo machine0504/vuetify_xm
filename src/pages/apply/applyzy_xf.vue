@@ -300,7 +300,7 @@ export default {
 		},
 		tab(nVal,oVal){
 			//modulesData, hddy, ywxh, ywbh
-			if(!this.firstLoad){
+			if(!this.firstLoad&&this.ywdy.hddy.hdmc=='申请'){
 				this.tabTimer = setTimeout(async ()=>{
 					if(this.tabTimer){
 						clearTimeout(this.tabTimer);
