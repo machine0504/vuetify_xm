@@ -90,6 +90,10 @@ Vue.use(BitEmpty)
 import BitInput from '@/components/ui/bit-input/index.js'
 Vue.use(BitInput)
 
+//bit-input-2组件
+import BitInput2 from '@/components/ui/bit-input-2/index.js'
+Vue.use(BitInput2)
+
 //bit-date组件
 import BitDate from '@/components/ui/bit-date/index.js'
 Vue.use(BitDate)
