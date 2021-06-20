@@ -107,24 +107,50 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<template v-if="+data.hd.ywxlxh==18297">
-											<bit-input
-												disabled 
-												uppercase 
-												auto-grow 
-												label="实付金额" 
-												v-model="ql.cjjg" 
-												suffix="元"
-											></bit-input>
+											<template v-if="isStaff==='是'">
+												<bit-input-2
+													disabled 
+													uppercase 
+													auto-grow 
+													label="实付金额" 
+													v-model="ql.cjjg" 
+													suffix="万元"
+												></bit-input-2>
+											</template>
+											<template v-else>
+												<bit-input
+													disabled 
+													uppercase 
+													auto-grow 
+													label="实付金额" 
+													v-model="ql.cjjg" 
+													suffix="元"
+												></bit-input>
+											</template>
+											
 										</template>
 										<template v-else>
-											<bit-input
-												disabled 
-												uppercase 
-												auto-grow 
-												label="成交价格" 
-												v-model="ql.cjjg" 
-												suffix="元"
-											></bit-input>
+											<template v-if="isStaff==='是'">
+												<bit-input-2
+													disabled 
+													uppercase 
+													auto-grow 
+													label="成交价格" 
+													v-model="ql.cjjg" 
+													suffix="万元"
+												></bit-input-2>
+											</template>
+											<template v-else>
+												<bit-input
+													disabled 
+													uppercase 
+													auto-grow 
+													label="成交价格" 
+													v-model="ql.cjjg" 
+													suffix="元"
+												></bit-input>
+											</template>
+											
 										</template>
 									</v-col>
 								</v-row>
@@ -216,29 +242,60 @@
 										></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input 
-											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)" 
-											uppercase 
-											auto-grow 
-											:label="'抵押物价值'" 
-											v-model="ql.pgjg" 
-											suffix="元" 
-											:rules="canEdit(ql)?formRules.NOEmpty:[]"
-										></bit-input>
+										<template v-if="isStaff==='是'">
+											<bit-input-2
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)" 
+												uppercase 
+												auto-grow 
+												:label="'抵押物价值'" 
+												v-model="ql.pgjg" 
+												suffix="万元" 
+												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+											></bit-input-2>
+										</template>
+										<template v-else>
+											<bit-input
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)" 
+												uppercase 
+												auto-grow 
+												:label="'抵押物价值'" 
+												v-model="ql.pgjg" 
+												suffix="元" 
+												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+											></bit-input>
+										</template>
+										
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input 
-											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)" 
-											uppercase 
-											auto-grow 
-											label="被担保债权数额" 
-											placeholder="请输入金额"
-											v-model="ql.cjjg" 
-											suffix="元" 
-											:rules="canEdit(ql)?formRules.NOEmpty:[]"
-										></bit-input>
+										<template v-if="isStaff==='是'">
+											<bit-input-2
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)" 
+												uppercase 
+												auto-grow 
+												label="被担保债权数额" 
+												placeholder="请输入金额"
+												v-model="ql.cjjg" 
+												suffix="万元" 
+												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+											></bit-input-2>
+										</template>
+										<template v-else>
+											<bit-input
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)" 
+												uppercase 
+												auto-grow 
+												label="被担保债权数额" 
+												placeholder="请输入金额"
+												v-model="ql.cjjg" 
+												suffix="元" 
+												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+											></bit-input>
+										</template>
+										
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showJZDYCCZR()">
 										<bit-select
@@ -363,15 +420,29 @@
 										></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input 
-											disabled
-											uppercase 
-											auto-grow 
-											label="出租价格" 
-											v-model="ql.cjjg" 
-											suffix="元" 
-											:rules="formRules.moneyRules"
-										></bit-input>
+										<template v-if="isStaff==='是'">
+											<bit-input-2
+												disabled
+												uppercase 
+												auto-grow 
+												label="出租价格" 
+												v-model="ql.cjjg" 
+												suffix="万元" 
+												:rules="formRules.moneyRules"
+											></bit-input-2>
+										</template>
+										<template v-else>
+											<bit-input
+												disabled
+												uppercase 
+												auto-grow 
+												label="出租价格" 
+												v-model="ql.cjjg" 
+												suffix="元" 
+												:rules="formRules.moneyRules"
+											></bit-input>
+										</template>
+										
 									</v-col>
 								</v-row>
 							</v-card-text>

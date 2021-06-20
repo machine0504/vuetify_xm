@@ -27,16 +27,30 @@
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input 
-											:disabled="!canEdit()"
-											:required="required"
-											auto-grow 
-											uppercase
-											label="监管金额" 
-											suffix="元"
-											v-model="data.zjjg.jgxx.cjjg"
-											:rules="required?formRules.NOEmpty:[]"
-										></bit-input>
+										<template v-if="isStaff==='是'">
+											<bit-input-2
+												:disabled="!canEdit()"
+												:required="required"
+												auto-grow 
+												uppercase
+												label="监管金额" 
+												suffix="万元"
+												v-model="data.zjjg.jgxx.cjjg"
+												:rules="required?formRules.NOEmpty:[]"
+											></bit-input-2>
+										</template>
+										<template v-else>
+											<bit-input
+												:disabled="!canEdit()"
+												:required="required"
+												auto-grow 
+												uppercase
+												label="监管金额" 
+												suffix="元"
+												v-model="data.zjjg.jgxx.cjjg"
+												:rules="required?formRules.NOEmpty:[]"
+											></bit-input>
+										</template>
 									</v-col>
 								</template>
 								<template v-if="yd_gr_data.length>0">
@@ -183,6 +197,8 @@ export default {
 			jd_gr_data:[],
 			required:false,
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
+			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
+			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
 		};
 	},
 	async created() {
