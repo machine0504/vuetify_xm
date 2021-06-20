@@ -124,26 +124,53 @@
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input 
-											disabled 
-											uppercase
-											auto-grow 
-											date 
-											label="抵押物价值" 
-											suffix="元"
-											v-model="ql.pgjg"
-										></bit-input>
+										<template v-if="isStaff==='是'">
+											<bit-input-2
+												disabled 
+												uppercase
+												auto-grow 
+												date 
+												label="抵押物价值" 
+												suffix="万元"
+												v-model="ql.pgjg"
+											></bit-input-2>
+										</template>
+										<template v-else>
+											<bit-input
+												disabled 
+												uppercase
+												auto-grow 
+												date 
+												label="抵押物价值" 
+												suffix="元"
+												v-model="ql.pgjg"
+											></bit-input>
+										</template>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input 
-											disabled 
-											uppercase
-											auto-grow 
-											date 
-											label="被担保债权数额"
-											suffix="元"
-											v-model="ql.cjjg"
-										></bit-input>
+										<template v-if="isStaff==='是'">
+											<bit-input-2
+												disabled 
+												uppercase
+												auto-grow 
+												date 
+												label="被担保债权数额"
+												suffix="万元"
+												v-model="ql.cjjg"
+											></bit-input-2>
+										</template>
+										<template v-else>
+											<bit-input
+												disabled 
+												uppercase
+												auto-grow 
+												date 
+												label="被担保债权数额"
+												suffix="元"
+												v-model="ql.cjjg"
+											></bit-input>
+										</template>
+										
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
@@ -215,15 +242,29 @@
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input 
-											disabled 
-											uppercase
-											auto-grow 
-											date 
-											label="出租价格" 
-											suffix="元"
-											v-model="ql.cjjg"
-										></bit-input>
+										<template v-if="isStaff==='是'">
+											<bit-input-2
+												disabled 
+												uppercase
+												auto-grow 
+												date 
+												label="出租价格" 
+												suffix="万元"
+												v-model="ql.cjjg"
+											></bit-input-2>
+										</template>
+										<template v-else>
+											<bit-input
+												disabled 
+												uppercase
+												auto-grow 
+												date 
+												label="出租价格" 
+												suffix="元"
+												v-model="ql.cjjg"
+											></bit-input>
+										</template>
+										
 									</v-col>
 								</v-row>
 							</v-card-text>

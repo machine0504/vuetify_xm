@@ -56,32 +56,60 @@
 							<!-- 拆迁安置 -->
 							<template v-if="+data.hd.ywxlxh == 18297">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input
-										:disabled="!canEdit()"
-										required
-										uppercase
-										auto-grow
-										label="实付金额"
-										v-model="data.yd_ql.syq[0].cjjg"
-										suffix="元"
-										:rules="formRules.moneyRules"
-									></bit-input>
+									<template v-if="isStaff==='是'">
+										<bit-input-2
+											:disabled="!canEdit()"
+											required
+											uppercase
+											auto-grow
+											label="实付金额"
+											v-model="data.yd_ql.syq[0].cjjg"
+											suffix="万元"
+											:rules="formRules.moneyRules"
+										></bit-input-2>
+									</template>
+									<template v-else>
+										<bit-input
+											:disabled="!canEdit()"
+											required
+											uppercase
+											auto-grow
+											label="实付金额"
+											v-model="data.yd_ql.syq[0].cjjg"
+											suffix="元"
+											:rules="formRules.moneyRules"
+										></bit-input>
+									</template>
 								</v-col>
 							</template>
 							<template v-else>
 								<!-- 所有权 -->
 								<template v-if="ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1||ywdy.hddy.hdbgdnr.indexOf('更内容') != -1)">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input
-											:disabled="!canEdit()"
-											:required="canEdit()"
-											uppercase
-											auto-grow
-											label="成交价格"
-											v-model="data.yd_ql.syq[0].cjjg"
-											suffix="元"
-											:rules="canEdit()?nsdjRules():[]"
-										></bit-input>
+										<template v-if="isStaff==='是'">
+											<bit-input-2
+												:disabled="!canEdit()"
+												:required="canEdit()"
+												uppercase
+												auto-grow
+												label="成交价格"
+												v-model="data.yd_ql.syq[0].cjjg"
+												suffix="万元"
+												:rules="canEdit()?nsdjRules():[]"
+											></bit-input-2>
+										</template>
+										<template v-else>
+											<bit-input
+												:disabled="!canEdit()"
+												:required="canEdit()"
+												uppercase
+												auto-grow
+												label="成交价格"
+												v-model="data.yd_ql.syq[0].cjjg"
+												suffix="元"
+												:rules="canEdit()?nsdjRules():[]"
+											></bit-input>
+										</template>
 									</v-col>
 									<template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
 										<template>
@@ -100,16 +128,30 @@
 										</template>
 										<template v-if="data.yd_ql.syq[0].fkfs&&data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input
-													:disabled="!canEdit()"
-													:required="canEdit()" 
-													uppercase
-													auto-grow
-													label="首付款"
-													v-model="data.yd_ql.syq[0].sfkje"
-													suffix="元"
-													:rules="canEdit()?sfkRules():[]"
-												></bit-input>
+												<template v-if="isStaff==='是'">
+													<bit-input-2
+														:disabled="!canEdit()"
+														:required="canEdit()" 
+														uppercase
+														auto-grow
+														label="首付款"
+														v-model="data.yd_ql.syq[0].sfkje"
+														suffix="万元"
+														:rules="canEdit()?sfkRules():[]"
+													></bit-input-2>
+												</template>
+												<template v-else>
+													<bit-input
+														:disabled="!canEdit()"
+														:required="canEdit()" 
+														uppercase
+														auto-grow
+														label="首付款"
+														v-model="data.yd_ql.syq[0].sfkje"
+														suffix="元"
+														:rules="canEdit()?sfkRules():[]"
+													></bit-input>
+												</template>
 											</v-col>
 										</template>
 									</template>
@@ -137,20 +179,46 @@
 											v-model="data.hd.cjsj"
 										></bit-input>
 									</v-col>
+									<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												:disabled="!zxyxCanEdit()"
+												required
+												auto-grow
+												label="注销原因"
+												v-model="data.jd_ql.dyq[0].sm"
+												:rules="formRules.NOEmpty"
+											></bit-input>
+										</v-col>
+									</template>
 								</template>
 								<!-- 用益权 -->
 								<template v-if="ywdy.hddy.hdczqllb.indexOf('用益权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input
-											:disabled="!canEdit()"
-											required
-											uppercase
-											auto-grow
-											label="出租价格"
-											v-model="data.yd_ql.yyq[0].cjjg"
-											suffix="元"
-											:rules="formRules.moneyRules"
-										></bit-input>
+										<template v-if="isStaff==='是'">
+											<bit-input-2
+												:disabled="!canEdit()"
+												required
+												uppercase
+												auto-grow
+												label="出租价格"
+												v-model="data.yd_ql.yyq[0].cjjg"
+												suffix="万元"
+												:rules="formRules.moneyRules"
+											></bit-input-2>
+										</template>
+										<template v-else>
+											<bit-input
+												:disabled="!canEdit()"
+												required
+												uppercase
+												auto-grow
+												label="出租价格"
+												v-model="data.yd_ql.yyq[0].cjjg"
+												suffix="元"
+												:rules="formRules.moneyRules"
+											></bit-input>
+										</template>
 									</v-col>
 								</template>
 								<!-- 限制权 -->
