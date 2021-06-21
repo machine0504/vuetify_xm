@@ -586,7 +586,7 @@ watch: {
                 }else{
                     if(data.bankType=='gongshang'){
                         //张轩凯提供的方法
-                        // console.log(res.payUrl)
+                        console.log(res.payUrl)
                         // let url = res.payUrl.split('action="')[1].split('"')[0];
                         // let value=res.payUrl.split('biz_content')[1].substring(9).split('\"')[0]
                         //  window.location.href=url+'?biz_content='+value
@@ -594,7 +594,7 @@ watch: {
                         //     console.log(res1)
                         // })
                         document.write(res.payUrl)
-                        document.forms[0].submit()
+                        // document.forms[0].submit()
                     }else{
                         this.$bit.router.replace('/shareZf', {
                             share: encodeURIComponent(res.payUrl),
