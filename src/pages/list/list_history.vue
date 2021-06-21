@@ -41,6 +41,7 @@
 			<div class="result-area" ref="resultRef">
 				<v-data-table
 				class="bit-table-2"
+				ref="bitTable2Ref"
 				:headers="headers"
 				:items="listData"
 				:height="resultRefH-1"
@@ -171,35 +172,35 @@ export default {
 		async goProcessFn(item) {
 			await this.$loading.show();
 			if (item.xtmc == '一体化') {
-				this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.hddyxh });
 			} else {
-				this.$bit.router.push('/ctt/yw/pubyw/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				this.$bit.router.push('/ctt/yw/pubyw/process', { ywbh: item.ywbh, ywxh: item.hddyxh });
 			}
 		},
 		//详情
 		async goDetailFn(item) {
 			await this.$loading.show();
 			if (item.llywmc.indexOf('预售许可') != -1) {
-				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
 			} else if (item.llywmc.indexOf('现售许可') != -1) {
-				this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
 			}else {
 				if(this.grInfo.dwinfo.dwlb=='资规局'||this.grInfo.dwinfo.dwlb=='住建/房管'||this.grInfo.dwinfo.dwlb=='法院'){
 					if(item.cdly=='tl'){
-						this.$bit.router.push('/detail_tlxx', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+						this.$bit.router.push('/detail_tlxx', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					}else{
-						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					}
 				}else if(item.xgrqllb.split(',')[3]=='经纪企业'&&item.sjywmc.indexOf('抵(抵押)')==-1&&item.jfjfz!='是'){
-					this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if(item.llywmc.indexOf('现房')!=-1){
-					this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if(item.llywmc.indexOf('期房')!=-1){
-					this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if(item.llywmc.indexOf('存量房')!=-1){
-					this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else{
-					this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}	
 			}
 		},
@@ -207,7 +208,7 @@ export default {
 		//20200928 发起人 可取消撤回 判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
 		isFQR(item) {
 			let isFQR = false;
-			if (this.lcArr.indexOf(item.hdmc)!=-1 && (item.ywmcxh == '15781' || item.ywmcxh == '15931')) {
+			if (this.lcArr.indexOf(item.hdmc)!=-1 && (item.hddyxh == '15781' || item.hddyxh == '15931')) {
 				//预售\现售许可业务单独判断
 				let grqch = item.jd_grqch;
 				let zjhm = item.jd_zjhm;

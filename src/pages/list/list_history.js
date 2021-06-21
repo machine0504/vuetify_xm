@@ -55,15 +55,27 @@ export default {
 	},
 	//页面区域高度设置
 	pageSetAreaHeightFn:function(){
-		let scrollRefH = _this.$refs.scrollRef.offsetHeight,
-				tipRefH = _this.$refs.tipRef.offsetHeight,
-				searchRefH = _this.$refs.searchRef.offsetHeight,
-				switchRefH = _this.$refs.switchRef.offsetHeight,
-				btnRef = _this.$refs.btnRef.offsetHeight;
+		let scrollRefH = _this.$refs.scrollRef?_this.$refs.scrollRef.offsetHeight:0,
+				tipRefH = _this.$refs.tipRef?_this.$refs.tipRef.offsetHeight:0,
+				searchRefH = _this.$refs.searchRef?_this.$refs.searchRef.offsetHeight:0,
+				switchRefH = _this.$refs.switchRef?_this.$refs.switchRef.offsetHeight:0,
+				btnRef = _this.$refs.btnRef?_this.$refs.btnRef.offsetHeight:0;
 		_this.$refs.contentRef.style.height = `calc(100% - ${scrollRefH}px)`;
 		_this.$refs.resultRef.style.height = `calc(100% - ${scrollRefH+tipRefH+searchRefH+switchRefH+btnRef}px)`;
 		_this.resultRefH = _this.$refs.resultRef.offsetHeight;
-		console.log(scrollRefH,tipRefH,searchRefH,switchRefH,btnRef,_this.$refs.resultRef.offsetHeight)
+		if(_this.$bit.deviceType==='PC'){
+			try{
+				_this.$refs.bitTable2Ref.$el.querySelector('.v-data-table__wrapper').style.width = `calc(100% + 17px)`;
+			}catch(e){
+				//TODO handle the exception
+			}
+		}else{
+			try{
+				_this.$refs.bitTable2Ref.$el.querySelector('.v-data-table__wrapper').style.width = `100%`;
+			}catch(e){
+				//TODO handle the exception
+			}
+		}
 	},
 	//列表头部
 	headersFn:function(){
@@ -71,7 +83,7 @@ export default {
 			{ text: '创建时间', align: 'center', value: 'cjsj' },
 			{ text: '业务编号', align: 'center', value: 'ywbh' },
 			{ text: '业务名称', align: 'center', value: 'sjywmc' },
-			{ text: '宗地坐落', align: 'center', value: 'zdzl' },
+			{ text: '坐落', align: 'center', value: 'zl' },
 			{ text: '当前步骤', align: 'center', value: 'hdmc' },
 			{ text: '操作', align: 'center nowrap', value: 'btns' }
 		];
@@ -86,9 +98,9 @@ export default {
 		console.log(esObj)
 		await _this.$http.post('/bms/search/pageSearch',esObj).then(async res=>{
 			if(_this.tablePageData.currPageNo==1){
-				_this.listData = res.rows[0];
+				_this.listData = res.rows;
 			}else{
-				_this.listData = [..._this.listData,...res.rows[0]];
+				_this.listData = [..._this.listData,...res.rows];
 			}
 			console.log(_this.listData)
 			_this.isLoad = false;

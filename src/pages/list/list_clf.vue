@@ -273,7 +273,9 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(btnFn){
-			await this.$http.post('/v2/business/bdc/house/list', { ...this.searchData, ywxh: this.ywxh,houseType:'存量房',...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+			let url;
+			url = '/v2/business/bdc/house/list';
+			await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh,houseType:'存量房',...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				this.listLoad = false;
 				if(btnFn){

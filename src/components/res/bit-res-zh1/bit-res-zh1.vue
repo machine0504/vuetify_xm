@@ -15,6 +15,11 @@
 				<bit-input required label="宗地登记单元代码" v-model="zh1.zddjdydm" :rules="[...validateRules.NOEmpty,...validateRules.onlyNumberAndLetters,...validateRules.length(19)]" maxlength="19" :counter="19" clearable
 				 auto-grow :disabled="!ifEdit"></bit-input>
 			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<!-- 从无到有，首次保存前的状态，前端可以选择项目，一旦保存，项目不能编辑 -->
+				<bit-select required label="建设项目" v-model="zh1.jsxmxh"  :items="jsxmItems" item-text="xmmc" item-value="xh" 
+				:disabled="!ifEdit" :rules="validateRules.NOEmpty"></bit-select>
+			</v-col>
 			<!-- 所有权人新字段 -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<!-- 判断是开发企业的话 -->
@@ -244,6 +249,12 @@
 			zdzl_edit: {
 				type: Boolean,
 				default: false
+			},
+			jsxmItems: {
+				type: Array,
+				default: function() {
+					return []
+				}
 			},
 			zdxhItems: {
 				type: Array,

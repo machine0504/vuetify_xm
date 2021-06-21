@@ -77,7 +77,7 @@
 									<bit-input 
 										disabled 
 										auto-grow 
-										label="申请人" 
+										label="开发企业证件种类" 
 										v-model="kaifaqiye.zjlb"
 									></bit-input>
 									</v-col>
@@ -160,15 +160,14 @@
         </div>
         <div class='bottom-button'>
 		  	  <div >
-          <v-btn v-if='showIdeaBtn'  class="bit-button px-2 mx-2" x-large min-width="90" depressed @click='showIdea=true'>
-                    回退
+        
+           <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" depressed @click='submitEncodeed'>
+                    赋码
           </v-btn>
-          <v-btn  v-if='!showIdeaBtn' class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='showIdea=true'>
+          <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='submitNem'>
                     提交管理部门审核
           </v-btn>
-          <v-btn  v-if='showIdeaBtn' class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='showIdea=true'>
-                    审核通过
-          </v-btn>
+         
 		      </div>  
 		    </div>
 
@@ -254,25 +253,7 @@
                 </v-card>
         </v-dialog> 
 
-          <v-dialog v-model="showIdea" max-width="90%">
-            <v-card >
-              <v-card-title class="headline">
-                填写意见
-             </v-card-title>
-             <v-card-text>
-						<v-form ref="form">
-							<text-area-auto-complete  label="请选择或输入意见内容" v-model="yjnr"  />
-						</v-form>
-            </v-card-text>
-            <v-card-actions>
-              <v-spacer></v-spacer>
-              <v-btn color="red lighten-4" @click="showIdea = false" rounded>取消</v-btn>
-              <v-btn color="blue lighten-4" rounded @click='submitNem'>
-                确认
-              </v-btn>
-            </v-card-actions> 
-            </v-card>
-          </v-dialog>
+          
     </div>
 </template>
 
@@ -283,19 +264,19 @@ import VueTouch from 'vue-touch'
 Vue.use(VueTouch, {name: 'v-touch'})
 import animate from 'animate.css'
 Vue.use(animate)
-import TextAreaAutoComplete from '@/components/history/TextAreaAutoComplete'
+
 export default {
     name:"detail_chxjsl",
     components: {
-				TextAreaAutoComplete
+				
 			},
     data(){
         return{
             tab:'开发企业',
-			ywbh:'测试',
-       showIdea:false,
-       yjnr:"",
-			listData:[],
+			      ywbh:'',
+       
+            yjnr:"",
+			      listData:[],
             carouselModel: 0,
             zlName:'',
             animateIn:'',
@@ -309,44 +290,13 @@ export default {
                 y:null,
                 timeStemp:null
           },
-          startPos:{
-          x:null,
-          y:null,
-          time:null
-      },
-           ifChangeDanyuan:true,
-           obj:{
-               dqdwlb: "业务",
-                dscs: "",
-                dwxh: 3831,
-                dxcs: "",
-                ghyt1: "",
-                ghyt2: "",
-                grqch: "铜陵市小开发公司",
-                hdjdydm: "",
-                jgrq: "",
-                jyywzmzsh: "",
-                jzhwzht: 2,
-                jzjg1: "",
-                jzjg2: "",
-                jzjg3: "",
-                jzwjbjg: "",
-                jzwjbyt: "",
-                lh: "1",
-                ljx: "淮河大道",
-                lxh: "",
-                sfxs: true,
-                uuid: "pq94kddda79480a",
-                xmmc: "淮河小区测试03",
-                xq: "淮河小区测试03",
-                ywxh: "15791",
-                zcs: "",
-                zhbm: "",
-                zhdjdydm: "淮河大道淮河小区测试031",
-                zjhm: "1111111",
-                zl: "淮河大道淮河小区测试031",
-                zts: "",
+            startPos:{
+            x:null,
+            y:null,
+            time:null
             },
+           ifChangeDanyuan:true,
+           
 
 			ywbht:"",
  
@@ -357,15 +307,13 @@ export default {
 				fwxz:'',
 				ghyt:''
 			},
-
 			kaifaqiye:{
                 grqch:"",
                 zjhm:'',
                 zjlb:'',
             },
-      aaaaaa:'测试文本',
       hdxh:'',
-      showIdeaBtn:false,
+      showSubmitBtn:false,
         }
         
         
@@ -374,28 +322,41 @@ export default {
 	 mounted(){
     this.$loading.show()
 	  this.ywbht = this.$route.query.ywbh
-    this.hdxh = this.$route.query.ywxh
-    if(this.hdxh=='15762'){
-        this.showIdeaBtn = true
-    }
+   
+    
 	  this.getDetailDataFn()
-    let diva = document.querySelector('.v-window')
    
 	},
     methods:{
+    
+    //将数据提交给管理部门
     submitNem(){
-      if(this.yjnr==''){
-        this.$message.warning('请先输入意见内容')
-      }else{
-       this.$http.post('/workflow/submit',{
-         yijian:this.yjnr,
-         hdxh:this.hdxh,
+      let that =this
+       this.$http.post('/chcgba/vilidateChBdcdyh',{
+         ywxh:this.hdxh,
          ywbh:this.ywbht
        }).then(res=>{
-         this.$message.success("提交成功")
-         this.$router.push('/index')
-       })
-      }
+            that.$http.post('/workflow/submit',{
+            yijian:'同意',
+            hdxh:that.hdxh,
+            ywbh:that.ywbht
+          }).then(res=>{
+            that.$message.success("提交成功")
+            that.$router.push('/index')
+          })
+      }).catch(err=>{
+        
+      })
+       
+    },
+    //赋码方法
+    submitEncodeed(){
+      this.$http.post('/chcgba/chcgfm',{
+         ywxh:this.hdxh,
+         ywbh:this.ywbht
+       }).then(res=>{
+         this.$message.success('赋码成功')
+      })
     },
 		tabchange(e){
       console.log(e)
@@ -416,7 +377,7 @@ export default {
             this.$api.queryDetailData({ ywbh: this.ywbht }).then(res=>{
 				    this.kaifaqiye = res.jd_gr[0]
             let arr = res.jd_f.zhlist[0].hlist
-            
+            this.hdxh = res.ywxh
             console.log( this.hdxh)
             let arrIndex = []
                 arr.forEach(item=>{
@@ -425,8 +386,17 @@ export default {
                     }
                })
                let objT  = {}
-               
-               arrIndex = arrIndex.sort()
+               let maxNumber = 0
+               for(let i = 0;i<arrIndex.length;i++){
+                 for(let j=i;j<arrIndex.length;j++){
+                   if(arrIndex[i]<arrIndex[j]){
+                     maxNumber=arrIndex[j];
+                        arrIndex[j]=arrIndex[i];
+                        arrIndex[i]=maxNumber;
+                   }
+                 }
+               }
+               console.log(arrIndex)
                arrIndex.forEach(item=>{
                    objT[item] = []
                })
@@ -437,19 +407,15 @@ export default {
                let showObj= {
                    c:[]
                }
-               
-
               arrIndex.forEach(item=>{
                  showObj.c.push(objT[item])
                })
-                
                 
                this.listData.push(showObj)
                this.ishow = true
                this.$loading.hide()
 
                //循环遍历出所有楼层号
-              
               
             })
 			
@@ -463,30 +429,7 @@ export default {
 					this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight  ;
            },0)
 		},
-    //  createHandlers(value) {
-    //   const wrapper = {
-    //     touchstartX: 0,
-    //     touchstartY: 0,
-    //     touchendX: 0,
-    //     touchendY: 0,
-    //     touchmoveX: 0,
-    //     touchmoveY: 0,
-    //     offsetX: 0,
-    //     offsetY: 0,
-    //     left: value.left,
-    //     right: value.right,
-    //     up: value.up,
-    //     down: value.down,
-    //     start: value.start,
-    //     move: value.move,
-    //     end: value.end
-    //   };
-    //   return {
-    //     touchstart: e => touchstart(e, wrapper),
-    //     touchend: e => touchend(e, wrapper),
-    //     touchmove: e => touchmove(e, wrapper)
-    //   };
-    // },
+    
 		//楼盘表方法
         add(){
         if(this.listData.length < 2){//单元数量少于2时，不切换

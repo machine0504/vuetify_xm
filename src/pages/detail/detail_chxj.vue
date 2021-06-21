@@ -37,7 +37,7 @@
                      <div class='input' v-if="fileFirstName==''">
                          <label for='shuju'></label>
                          <input  type="file" id="shuju"
-                            @change="uploadFile1($event)"
+                            @change="uploadFileExcel($event)"
                             accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
                              />
                      </div>
@@ -96,6 +96,7 @@
             <v-btn   class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='uploadNew' >
     		测绘新建			
     		</v-btn>
+            
         </div>
         </div>
 
@@ -163,6 +164,7 @@
             <v-btn   class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='uploadNew'>
     							测绘新建
     		</v-btn>
+           
             </div>
         </div>
       <v-dialog v-model="dialog" max-width="290">
@@ -170,7 +172,7 @@
               <v-list-item-group color="primary">
                    <v-list-item style="relative">
                         <input
-                        @change="uploadFile1($event)"
+                        @change="uploadFileExcel($event)"
                        accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
                         type="file"
                         title
@@ -414,14 +416,21 @@ export default {
 				this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight-72;
            },0)
 		},
+        //测试一下文件下载
+        fileExport(){
+            this.$http.get('/file/getExcel?wjxh='+93154).then(res=>{
+                console.log(res)
+                if(res.excelDate!=null&&res.excelDate!=undefined){
+                    this.saveData(res.excelDate,res.fileName)
+                }else{
+                    this.$message.error('导出文件失败')
+                }
+            })
+        },
         uploadNew(){
              if(this.zh.kfqy== ''){ this.$message.error("请先选择开发企业"); return false}
              if(this.fileBI==null){this.$message.error("请先选择测绘资料"); return false}
-                let form = new FormData()
-                form.append('uploadFile',this.fileBI)
-                form.append('ywxh',15761)
-                form.append('syqr',this.zh.kfqy)
-                form.append('ywbh ','')
+                let form = {uploadFile:this.fileBI,ywxh:15761,syqr:this.zh.kfqy,ywbh:''}
                 this.$http.post('/chcgba/chsjda',form).then(res=>{
                 let aaa =location.href+'?ywbh='+ res.ywbh
                      this.$router.push({
@@ -432,8 +441,55 @@ export default {
                      })
                })
         },
+        saveData(data, filename) {
+              let byteString = atob(data); //base64 解码
+              let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
+              let intArray = new Uint8Array(arrayBuffer); //创建视图
+                for (let i = 0; i < byteString.length; i++) {
+                    intArray[i] = byteString.charCodeAt(i);
+                }
+              let blob =  new Blob([intArray],{type: "application/vnd.ms-excel;charset=utf-8;"})
+              let objectUrl = URL.createObjectURL(blob);
+              let aLink =  document.createElement('a');//新添加的  尝试
+              let evt = document.createEvent("HTMLEvents");
+              evt.initEvent("click",true,true);
+              aLink.download = filename;//新添加的  尝试
+              aLink.href=objectUrl;
+              aLink.click() 
+              document.body.removeChild(aLink)
+        },
+        //新增一个excel文件上传功能
+        uploadFileExcel(e){
+            let that = this
+            let file = e.target.files[0]
+            if(file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
+                   let fileType =''
+                   let fileFirstName =  file.name
+                   this.fileFirstName = fileFirstName
+                   if(file.type=='application/vnd.ms-excel'){
+                       fileType='xls'
+                   }else{
+                       fileType='xlsx'
+                    }
+                   this.dialog =false
+                   let reader = new FileReader();
+                   reader.readAsDataURL(file);    // 解析成base64格式
+                   reader.onload = function () { 
+                     that.$http.post('/file/excelUpload',{
+                         excelDate:this.result.split('base64,')[1],
+                         fileName:fileFirstName,
+                         suffix:fileType
+                     }).then(res=>{
+                        that.fileBI =res.wjxh
+                     })
+                   }
+            }else{
+              this.$message.error("上传格式不正确.014MDX");
+            }
+        },
         uploadFile1(e){
             let file =e.target.files[0]
+            this.fileFirstName =  file.name
             if(file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
                    this.fileBI = e.target.files[0]
                    this.fileFirstName =  this.fileBI.name
