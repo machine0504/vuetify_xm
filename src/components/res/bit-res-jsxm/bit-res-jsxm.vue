@@ -115,6 +115,10 @@
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required label="绿地率" v-model="jsxm.ldl" :rules="validateRules.mjRules"  suffix="%" maxlength="10" :counter="10"
+				 clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="租赁经营单位" v-model="jsxm.zljydw" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -149,6 +153,33 @@
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-date required label="竣工交付日期" v-model="jsxm.jgrq" :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-date>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="绿色节能等级" v-model="jsxm.lsjndj" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="智慧小区等级" v-model="jsxm.zhxqdj" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="装配式建筑比例" v-model="jsxm.zpsjzbl" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="商圈" v-model="jsxm.sq" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="海景" v-model="jsxm.hj" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="江景" v-model="jsxm.jj" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="轨道交通" v-model="jsxm.gdjt" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="CBD" v-model="jsxm.cbd" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="公园" v-model="jsxm.gy" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 		</v-row>
 	</div>

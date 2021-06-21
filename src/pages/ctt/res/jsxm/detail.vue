@@ -11,11 +11,38 @@
 			<div class="seller-content">
 				<div class="seller-div mb-3">
 					<v-form ref="form" v-model="valid">
-						<v-card class="mb-5 blue lighten-5" v-for="(jsxmItem,i) in bussinfoItems" :key="i">
+						<!-- <v-card class="mb-5 blue lighten-5" v-for="(jsxmItem,i) in bussinfoItems" :key="i">
 							<v-card-text>
 								<bit-res-jsxm :jsxm="jsxmItem" class_in="pa-0 px-2" :ywbh="yw_obj.ywbh" :ifEdit="!is_success" :isAdd="isAdd" :zdxhItems="zdxhItems"></bit-res-jsxm>
 							</v-card-text>
-						</v-card>
+						</v-card> -->
+						
+						<v-expansion-panels :value="bussinfoItems.length == 1 ? 0 : panelvalue" focusable>
+							<v-expansion-panel v-for="(bussinfo,i) in bussinfoItems" :key="i" active-class="" class="mb-5 blue lighten-5">
+								<v-expansion-panel-header>
+									<v-row dense float class="float-right">
+										<v-col cols="12" class="">
+											<div class="d-inline-flex align-center" style="height: 28px;">{{'序号' + (i+1) + '：'}}</div>
+											<span>{{bussinfo.xmmc}}</span>
+											<!-- 复制项目 -->
+											<v-btn v-if="!is_success" float small right max-width="50" class="mr-2 blue lighten-1 float-right"
+												   rounded dark @click.stop="copyJsxm(bussinfo)">新增</v-btn>
+											<!-- 户新建时，至少保留一个户 -->
+											<v-btn v-if="!is_success && bussinfoItems.length > 1" float small right max-width="50" class="mr-2 red lighten-1 float-right"
+											 rounded dark @click.stop="delItem(i)">删除</v-btn>
+										</v-col>
+										<!-- <span>{{bussinfo.xmmc}}</span> -->
+										<!-- <span  class="hspan">{{bussinfo.jzmj+"㎡"}}</span>
+										<span  class="hspan">{{bussinfo.ghyt}}</span> -->
+									</v-row>
+								</v-expansion-panel-header>
+								<v-expansion-panel-content>
+									<bit-res-jsxm :jsxm="bussinfo" class_in="pa-0 px-2" :ywbh="yw_obj.ywbh" :ifEdit="!is_success" :isAdd="isAdd" :zdxhItems="zdxhItems"></bit-res-jsxm>
+								</v-expansion-panel-content>
+							</v-expansion-panel>
+						</v-expansion-panels>
+						
+						
 					</v-form>
 					<v-row class="pa-0 ma-0">
 						<v-col class="py-0 d-flex justify-space-around" cols="12">
@@ -54,7 +81,8 @@ export default {
 			yw_obj:{},
 			bussinfoItems: [],
 			zdxhItems:[],
-			ywdy:''
+			ywdy:'',
+			panelvalue: 0
 		}
 	},
 	created() {
@@ -172,6 +200,27 @@ export default {
 				this.is_btn_zx = false
 			}
 
+		},
+		/**
+		 * 增加项目
+		 */
+		copyJsxm(item) {
+			let copyItem= {}
+			// for(let key in item) {
+			// 	copyItem[key]=item[key]
+			// }
+			// delete copyItem.xmbh
+			// delete copyItem.xmmc
+			
+			this.bussinfoItems.push(copyItem);
+			this.panelvalue = this.bussinfoItems.length - 1;
+		},
+		/**删除
+		 * @param {Object} i
+		 */
+		delItem(i) {
+			this.bussinfoItems.splice(i, 1);
+			this.panelvalue = i - 1;
 		},
 		//保存
 		save() {
