@@ -594,7 +594,7 @@ watch: {
                         //     console.log(res1)
                         // })
                         document.write(res.payUrl)
-                        // document.forms[0].submit()
+                        document.forms[0].submit()
                     }else{
                         this.$bit.router.replace('/shareZf', {
                             share: encodeURIComponent(res.payUrl),
