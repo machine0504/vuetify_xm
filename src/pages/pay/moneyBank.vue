@@ -89,8 +89,8 @@ export default {
             },
             {
                 name:'邮储银行',
-                maxMoneyOnce:200000,
-                maxMoneyDay:200000,
+                maxMoneyOnce:10000,
+                maxMoneyDay:10000,
             },
             {
                 name:'招商银行',
