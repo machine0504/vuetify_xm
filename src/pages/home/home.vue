@@ -35,7 +35,7 @@
 							    src="../../assets/iconYanCheng.png"
 							    lazy-src="../../assets/loading.gif"
 							  ></v-img>
-							  <span class="icon-text">预购商品房预告预抵转商品房所有权、抵押权登记</span>
+							  <span class="icon-text">预购商品房预告预抵转商品房所有权抵押权登记</span>
 							</v-col>
 						</template>
 						<template v-else>
@@ -506,7 +506,7 @@ export default {
       else{
         this.signshow=false
       }
-      if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='有房家庭'||JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='经纪企业'||this.$bit.isStaffFn()==='是')){
+      if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb!='开发企业')){
         this.xfApply=true
       }
       else{

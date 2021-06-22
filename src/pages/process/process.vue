@@ -653,35 +653,44 @@ export default {
 				for(let i = 0; res.ywlc.length > i; i++){
 					if(res.ywlc[i].hdmc == "申请"){
 						this.processData[0] = JSON.parse(JSON.stringify(res.ywlc[i]));
+						this.processData[0].yjnr = '';
 					}
 					if(res.ywlc[i].hdmc == "交款"){
 						this.processData[2] = JSON.parse(JSON.stringify(res.ywlc[i]));
+						this.processData[2].yjnr = '';
 					}
 					if(res.ywlc[i].hdmc == "出证"){
 						this.processData[4] = JSON.parse(JSON.stringify(res.ywlc[i]));
+						this.processData[4].yjnr = '';
 					}
 					if(res.ywlc[i].hdmc == "受理"){//交易受理
 						this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
+						this.processData[1].yjnr = '';
 					}
 					if(res.ywlc[i].hdmc == "审批"){//登记审批
 						this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
+						this.processData[3].yjnr = '';
 					}
 				}
+				res.ywrz = res.ywrz.sort((a,b)=>{
+					return new Date(a.cjsj) - new Date(b.cjsj)
+				})
+				console.log(res.ywrz)
 				for(let i = 0; res.ywrz.length > i; i++){
-					if(res.ywrz[i].hdmc == "申请"){
-						this.processData[0].yjnr = res.ywrz[i].yjnr;
+					if(res.ywrz[i].hdmc == "申请"&&res.ywrz[i].zt==1){
+						this.processData[0].yjnr = res.ywrz[i].yjnr+' ';
 					}
-					if(res.ywrz[i].hdmc == "交款"){
-						this.processData[2].yjnr = res.ywrz[i].yjnr;
+					if(res.ywrz[i].hdmc == "交款"&&res.ywrz[i].zt==1){
+						this.processData[2].yjnr = res.ywrz[i].yjnr+' ';
 					}
-					if(res.ywrz[i].hdmc == "出证"){
-						this.processData[4].yjnr = res.ywrz[i].yjnr;
+					if(res.ywrz[i].hdmc == "出证"&&res.ywrz[i].zt==1){
+						this.processData[4].yjnr = res.ywrz[i].yjnr+' ';
 					}
-					if(res.ywrz[i].hdmc == "受理"){//交易受理
-						this.processData[1].yjnr = res.ywrz[i].yjnr;
+					if(res.ywrz[i].hdmc == "受理"&&res.ywrz[i].zt==1){//交易受理
+						this.processData[1].yjnr = res.ywrz[i].yjnr+' ';
 					}
-					if(res.ywrz[i].hdmc == "审批"){//登记审批
-						this.processData[3].yjnr = res.ywrz[i].yjnr;
+					if(res.ywrz[i].hdmc == "审批"&&res.ywrz[i].zt==1){//登记审批
+						this.processData[3].yjnr = res.ywrz[i].yjnr+' ';
 					}
 				}
 				if(window.baseConfig.versionType.indexOf('北海') !== -1&&this.processData[0].zt==0&&!this.processData[0].tips){

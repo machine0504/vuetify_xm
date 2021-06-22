@@ -448,6 +448,71 @@ const modulesDataFn = async ( data ) => {
 	return returnModulesData;
 }
 
+//注销 目前抵押
+const cancellationmodulesDataFn = async (data,hddy)=>{
+	let returnModulesData = Object.assign( {}, data );
+	if(hddy.sjywmc.indexOf('注销')!=-1){
+		if(hddy.hdczqllb==='抵押权'){
+			//将登个人
+			if(returnModulesData.jd_gr.length==0){
+				returnModulesData.yd_gr.forEach(val1=>{
+					if(val1.qllb=='所有权'&&val1.grlb=='出让方'){
+						returnModulesData.jd_gr.push({
+							djywzmzsh: val1.djywzmzsh,
+							dwxh: val1.dwxh,
+							dz: val1.dz,
+							fzjg: val1.fzjg,
+							gj: val1.gj,
+							grlb: "抵押权人",
+							grqch: val1.grqch,
+							grxh: val1.grxh,
+							hj: val1.hj,
+							llywmc: val1.llywmc,
+							lxdh: val1.lxdh,
+							mz: val1.mz,
+							qllb: "抵押权",
+							sjywmc: val1.sjywmc,
+							sshy: val1.sshy,
+							wxno: val1.wxno,
+							zjhm: val1.zjhm,
+							zjlb: val1.zjlb		
+						})
+					}	
+				})
+			}
+			//将登抵押权
+			if(returnModulesData.jd_ql.dyq.length==0){
+				returnModulesData.yd_ql.syq.forEach(val1=>{
+					returnModulesData.yd_ql.dyq.forEach(val2=>{
+						returnModulesData.jd_ql.dyq.push({
+							grqch: val1.grqch,
+							yb: val1.yb,
+							zjhm: val1.zjhm,
+							zjlb: val1.zjlb,
+							cjjg: val2.cjjg,
+							dz: val1.dz,
+							sshy: val1.sshy,
+							qljsrq: val1.qljsrq,
+							qlqsrq: val1.qlqsrq,
+							djywzmzsh: val2.djywzmzsh,
+							djywzmzshm: val2.djywzmzshm,
+							dyfs: val2.dyfs,
+							hdjdydm: val2.hdjdydm,
+							pgjg: val2.pgjg,
+							qlblsm: val2.qlblsm,
+							qllx: val2.qllx,
+							qlxz: val2.qlxz,
+							wqqk: val2.wqqk,
+							sm:''	
+						})
+					})
+				})
+			}
+		}
+	}
+	return returnModulesData
+}
+
 //返回modulesConfig 
 const returnModulesConfigFn = async ( ywdy, ywxh, ywxl ) => {
 	return new Promise( ( resolve, reject ) => {
@@ -677,6 +742,8 @@ const isYDFn = ( modulesData, hddy ) => {
 						isYDStr = '是'
 					}
 				} else {
+					console.log(7788855111,isYDStr,grInfo.dwinfo.dwqch ,val.grqch)
+					
 					if ( grInfo.dwinfo.dwqch == val.grqch ) {
 						isYDStr = '是'
 					}
@@ -686,6 +753,7 @@ const isYDFn = ( modulesData, hddy ) => {
 	} else {
 		isYDStr = '否'
 	}
+	console.log(7788855222,isYDStr)
 	return isYDStr;
 }
 
@@ -2530,6 +2598,7 @@ export default {
 	numUppercase,
 	housesGroupFn,
 	modulesDataFn,
+	cancellationmodulesDataFn,
 	returnModulesConfigFn,
 	retrunGRLBFn,
 	pluginsInit,
