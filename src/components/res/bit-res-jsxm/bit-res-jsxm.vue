@@ -211,7 +211,7 @@
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="公园" v-model="jsxm.gy" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="规划部门编制幢号" v-model="jsxm.ghbmbzzh" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -226,7 +226,7 @@
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="居住面积" v-model="jsxm.jzmj" :rules="validateRules.mjRules"  suffix="㎡" maxlength="10" :counter="10"
+				<bit-input required label="居住面积" v-model="jsxm.jzhmj" :rules="validateRules.mjRules"  suffix="㎡" maxlength="10" :counter="10"
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -259,7 +259,7 @@
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="套数比" v-model="jsxm.tsb" clearable :disabled="!ifEdit"></bit-input>
-			</v-col>
+			</v-col> -->
 		</v-row>
 	</div>
 
