@@ -245,7 +245,9 @@ export default {
         //                                 resp.zh1[i].zddjdydm = resp.zh1[i].zddjdydm.substring(0,19)
         //                             }
 								// }
-								this.bussinfoItems=resp.jsxm
+								
+								//数据库部分字段未添加，先取消回显赋值
+								// this.bussinfoItems=resp.jsxm
                                 console.log(this.bussinfoItems)
 
 							}
