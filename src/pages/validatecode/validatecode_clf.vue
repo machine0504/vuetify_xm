@@ -669,7 +669,7 @@ export default {
 								}; 
 							}
 							if(fillGR=='jd'&&this.confirmData.isJD=='是'){
-								if(fillQL=='dyq'){
+								if(fillQL=='dyq'&&this.ywdy.hddy.sjywmc.indexOf('注销')==-1){
 									if(this.confirmData.isJDXgr=='是'){
 										this.btnType = {
 											tip: '请确认以上信息,如实无误!',
