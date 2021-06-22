@@ -17,6 +17,12 @@
 				</template>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required label="宗地不动产单元号码" maxlength="19" :counter="19" v-model="jsxm.zdbdcdyhm" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="宗地坐落" v-model="jsxm.zdzl" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="项目名称" v-model="jsxm.xmmc" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 				 auto-grow :disabled="!ifEdit"></bit-input>
 			</v-col>
@@ -99,6 +105,14 @@
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required label="装修工程施工许可证" v-model="jsxm.zxgcsgxkz" :rules="validateRules.NOEmpty" 
+				 clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required label="工程测算面积" v-model="jsxm.gccsmj" :rules="validateRules.mjRules"  suffix="㎡" maxlength="10" :counter="10"
+				 clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="占地面积" v-model="jsxm.zdmj" :rules="validateRules.mjRules"  suffix="㎡" maxlength="10" :counter="10"
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
@@ -117,6 +131,12 @@
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="绿地率" v-model="jsxm.ldl" :rules="validateRules.mjRules"  suffix="%" maxlength="10" :counter="10"
 				 clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="拟建用途" v-model="jsxm.njyt" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="拟建类型" v-model="jsxm.njlx" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="租赁经营单位" v-model="jsxm.zljydw" clearable :disabled="!ifEdit"></bit-input>
@@ -155,6 +175,9 @@
 				<bit-date required label="竣工交付日期" v-model="jsxm.jgrq" :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-date>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-date required label="拟上市时间" v-model="jsxm.nsssj" :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-date>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="绿色节能等级" v-model="jsxm.lsjndj" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -164,7 +187,14 @@
 				<bit-input label="装配式建筑比例" v-model="jsxm.zpsjzbl" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required auto-grow label="项目总投资" v-model="jsxm.xmztz" :rules="validateRules.moneyRules" maxlength="10" suffix="万元" :counter="10" clearable
+				 :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="商圈" v-model="jsxm.sq" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="所属位置" v-model="jsxm.sswz" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="海景" v-model="jsxm.hj" clearable :disabled="!ifEdit"></bit-input>
@@ -180,6 +210,55 @@
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="公园" v-model="jsxm.gy" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="规划部门编制幢号" v-model="jsxm.ghbmbzzh" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="公安部门对应幢号" v-model="jsxm.gabmdyzh" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required label="地上建筑面积" v-model="jsxm.dsjzmj" :rules="validateRules.mjRules"  suffix="㎡" maxlength="10" :counter="10"
+				 clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required label="地下建筑面积" v-model="jsxm.dxjzmj" :rules="validateRules.mjRules"  suffix="㎡" maxlength="10" :counter="10"
+				 clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required label="居住面积" v-model="jsxm.jzmj" :rules="validateRules.mjRules"  suffix="㎡" maxlength="10" :counter="10"
+				 clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required label="配套用房面积" v-model="jsxm.ptyfmj" :rules="validateRules.mjRules"  suffix="㎡" maxlength="10" :counter="10"
+				 clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required label="物业管理用房面积" v-model="jsxm.wyglyfmj" :rules="validateRules.mjRules"  suffix="㎡" maxlength="10" :counter="10"
+				 clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="楼栋号" v-model="jsxm.ldh" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="户型编号" v-model="jsxm.hxbh" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="套数" v-model="jsxm.ts" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required label="套型建筑面积" v-model="jsxm.txjzmj" :rules="validateRules.mjRules"  suffix="㎡" maxlength="10" :counter="10"
+				 clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required label="套型总建筑面积" v-model="jsxm.txzjzmj" :rules="validateRules.mjRules"  suffix="㎡" maxlength="10" :counter="10"
+				 clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="套型面积比" v-model="jsxm.txmjb" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input label="套数比" v-model="jsxm.tsb" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 		</v-row>
 	</div>
