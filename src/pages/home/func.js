@@ -11,7 +11,12 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                         name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[0],
                         fn: () => {
                             if (shzt === '已审核') {
-                                if (sunItem.llywmc.indexOf('现房') != -1) {
+															console.log(77788899,sunItem)
+															if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
+															    if (sunItem.xtmc == '一体化') {
+															        sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
+															    }
+															}else if (sunItem.llywmc.indexOf('现房') != -1) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_xf');
                                 } else if (sunItem.llywmc.indexOf('期房') != -1) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
@@ -233,11 +238,7 @@ function menuRouter3(res, typeArray, shzt) {
                     name: grInfo.dwinfo.dwlb.indexOf('资规') != -1?staffEdit(sunItem.sjywmc):sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
                     fn: () => {
                         if (shzt === '已审核') {
-                            //铜陵线下
-                            // if(window.baseConfig.versionType.indexOf('铜陵') !== -1&&JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb==='资规局'){
-                            // 	sunItem.hddyymxh = sunItem.hddyymxh.replace('list','list_tlxx');
-                            // } 
-                            if (JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb === '资规局' || JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb === '住建/房管' || JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo')).dqdwlb === '法院') {
+                            if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
                                 if (sunItem.xtmc == '一体化') {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
                                 }

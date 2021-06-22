@@ -12,13 +12,15 @@
 		<!-- 查询 -->
 		<template>
 			<div class="search-div" ref="searchDiv">
-				<!-- <div class="r">
-					<bit-input class="search-input" v-model="searchData.zl" auto-grow label="坐落" placeholder="请输入坐落"></bit-input>
+				<div class="r" v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+					<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+					<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+					<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
 					</v-btn>
-				</div> -->
+				</div>
 			</div>
 		</template>
 		<!-- 多选 -->
@@ -205,23 +207,51 @@ export default {
 			if (this.$route.query.ywxh) {
 				await this.$loading.show();
 				this.ywxh = this.$route.query.ywxh;
-				//存量房 已登发起
-				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-					this.searchData.grqch = this.grInfo.grqch;
-					this.searchData.zjhm = this.grInfo.zjhm;
-					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-				}else{
-					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
-					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
-					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-				}
 				console.log('初始化...')
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
+					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+						if(this.ywdy.hddy.hdczqllb=='抵押权'){
+							this.searchData.grqch = '';
+							this.searchData.zjhm = '';
+							this.searchData.dqdwlb = '';
+						}else{
+							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+								this.searchData.grqch = this.grInfo.grqch;
+								this.searchData.zjhm = this.grInfo.zjhm;
+								this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+							}else if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
+								this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+								this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+								this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+							}
+						}
+					}else{
+						//存量房 已登发起
+						if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+							this.searchData.grqch = this.grInfo.grqch;
+							this.searchData.zjhm = this.grInfo.zjhm;
+							this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+						}else{
+							this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+							this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+							this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+						}
+					}
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
-						await this.getListDataFn(true);
+						if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+							if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+								if(this.ywdy.hddy.hdczqllb=='抵押权'){
+									this.btnTypeFn();
+								}else{
+									await this.getListDataFn1(true);
+								}
+							}else{
+								await this.getListDataFn(true);
+							}
+						}
 					})
 				});
 			}else{
@@ -287,9 +317,39 @@ export default {
 			})
 			
 		},
+		//注销获取数据
+		async getListDataFn1(btnFn){
+			let url;
+			if(this.ywdy.hddy.hdczqllb=='抵押权'){
+				url = '/zxyw/business/dyzx/list';
+			}else{
+				url = '/zxyw/business/house/list';
+			}
+			await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+				console.log(this.listData.length,this.pageData.pageSize)
+				this.listLoad = true;
+				if(btnFn){
+					this.btnTypeFn();
+				}else{
+					this.isLoad = false;
+					await this.$loading.hide();
+				}	
+			})	
+		},
 		//搜索
 		async searchFn(){
 			await document.activeElement.blur();
+			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				if(!this.searchData.grqch){
+					await this.$message.warning('请输入全称');
+					return false;
+				}
+				if(!this.searchData.zjhm){
+					await this.$message.warning('请输入证件号码');
+					return false;
+				}
+			}
 			await this.$loading.show()
 			this.pageData.currPageNo = 1;
 			await this.getListDataFn()
