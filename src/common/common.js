@@ -758,11 +758,22 @@ const isYDFn = ( modulesData, hddy ) => {
 }
 
 //当前登录人是否工作人员
+//铜陵 银行也走面对面模式 期房买卖抵押、现房买卖抵、存量房买卖抵。期房抵押注销、现房抵押注销、存量房抵押注销
+//期房买卖 15791；期房买卖抵：17554 ；  现房买卖：15951；  现房买卖抵：17709  ；存量房买卖：15991；存量房买卖抵 17869
+//期房按揭注销 15856    现房抵押注销 16036  存量房抵押注销 16076
+
 const isStaffFn = ( modulesData, hddy ) => {
 	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
 	let isStaffStr = '';
 	if ( grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '法院' ) != -1 ) {
 		isStaffStr = '是'
+	}else if(window.baseConfig.versionType.indexOf('铜陵')!=-1&&grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1){
+		let ywxhArr = ['17554','17709','17869','15856','16036','16076']
+		if(hddy&&hddy.ywdyxh&&ywxhArr.indexOf(hddy.ywdyxh+'')!=-1){
+			isStaffStr = '是'	
+		}else{
+			isStaffStr = '否'	
+		}
 	} else {
 		isStaffStr = '否'
 	}
