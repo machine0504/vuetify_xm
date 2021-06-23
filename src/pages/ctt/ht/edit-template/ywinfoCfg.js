@@ -1076,6 +1076,7 @@ let translateBaseData = (data,htlx) => {
     htcolResult = htcolResult[0] || {}
 
     if(window.baseConfig.versionType.indexOf('连云港') !== -1){
+		console.log("连云港合同",htcolResult.fklx)
         if(htcolResult.fklx=="一次性付款"){
             htcolResult.fklx="1"
         }else if(htcolResult.fklx=="分期付款"){
@@ -1126,13 +1127,13 @@ let translateBaseData = (data,htlx) => {
             htcolResult.gjjdkjedx=digitUppercase(htcolResult.gjjdkje)
         }
         if(!(htlx&&htlx.indexOf("HTMB-MMHT-CLFW-ZX-1607154457536")!=-1)){
-
-            if(ydqResult.cjjg!=""){
+			console.log("连云港合同",ydqResult.cjjg)
+            /* if(ydqResult.cjjg!=""){
                 ydqResult.cjjg=ydqResult.cjjg/10000
             }
             if(jdqResult.cjjg!=""){
                 jdqResult.cjjg=jdqResult.cjjg/10000
-            }
+            } */
 
             if(htcolResult.dj!=""){
                 htcolResult.dj=htcolResult.dj/10000
