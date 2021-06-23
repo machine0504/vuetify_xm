@@ -18,6 +18,11 @@
                  <div class='input-item'>
                      <span>文件类型:</span>
                      <v-select    :items="items"  item-text="text" item-value="value"  v-model='select'></v-select>
+                     <!-- <bit-date 
+						auto-grow 
+						date 
+						placeholder="请选择日期" 
+					></bit-date> -->
                  </div>
              </div>
              
@@ -330,5 +335,9 @@ export default {
 }
 ::v-deep .v-messages theme--light{
     display: none;
+}
+::v-deep .v-input__append-inner{
+    margin-top: 5px !important;
+   
 }
 </style>

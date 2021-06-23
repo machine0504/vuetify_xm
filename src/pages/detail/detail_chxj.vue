@@ -332,6 +332,7 @@ export default {
         }
     },
     mounted(){
+       
     //    this.listData = this.$bit.housesGroupFn(res.lpb).dy;
     //     this.danYuanHao = this.listData[this.danyuanIndex].dy;
         
@@ -429,7 +430,8 @@ export default {
         },
         uploadNew(){
              if(this.zh.kfqy== ''){ this.$message.error("请先选择开发企业"); return false}
-             if(this.fileBI==null){this.$message.error("请先选择测绘资料"); return false}
+             if(this.fileBI==null||this.fileBI==undefined){this.$message.error("请先选择测绘资料"); return false}
+             if(this.fileBI==''){this.$message.error("请等待后台解析资料完毕"); return false}
                 let form = {uploadFile:this.fileBI,ywxh:15761,syqr:this.zh.kfqy,ywbh:''}
                 this.$http.post('/chcgba/chsjda',form).then(res=>{
                 let aaa =location.href+'?ywbh='+ res.ywbh
@@ -463,9 +465,11 @@ export default {
             let that = this
             let file = e.target.files[0]
             if(file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
+                   this.$loading.show()
                    let fileType =''
                    let fileFirstName =  file.name
                    this.fileFirstName = fileFirstName
+                   this.fileBI = ''
                    if(file.type=='application/vnd.ms-excel'){
                        fileType='xls'
                    }else{
@@ -480,6 +484,7 @@ export default {
                          fileName:fileFirstName,
                          suffix:fileType
                      }).then(res=>{
+                          that.$loading.hide()
                         that.fileBI =res.wjxh
                      })
                    }
