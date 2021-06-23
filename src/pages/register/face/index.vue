@@ -156,10 +156,10 @@ export default {
           loginApi({ account: this.registerData.dlzh, password: this.registerData.dlmm })
             .then(res => {
               localStorage["isLogin"] = true;
-              localStorage["isToken"] = res;
+              localStorage["isToken"] = JSON.parse(res).token;
               let isLogin = Boolean(localStorage["isLogin"]);
               this.$store.commit("isLogin", isLogin);
-              this.$store.commit("isToken", res);
+              this.$store.commit("isToken", JSON.parse(res).token);
               this.$router.push({
                 name:'index',
                 params:{
