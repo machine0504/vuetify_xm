@@ -317,7 +317,7 @@ export default [ {
 		name: 'detail_chxj',
 		component: ( ) => import( '@/pages/detail/detail_chxj' ),
 		meta: {
-			keepAlive: true,
+			
 			auth: true
 		}
 	},
@@ -326,7 +326,7 @@ export default [ {
 		name: 'detail_chxjsl',
 		component: ( ) => import( '@/pages/detail/detail_chxjsl' ),
 		meta: {
-			keepAlive: true,
+		
 			auth: true
 		}
 	},{

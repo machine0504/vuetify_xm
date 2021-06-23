@@ -151,8 +151,8 @@
 							<div class='info-title'><span></span>测绘数据上传</div>
 							<div class='info-file'>
 								<div class='upload-file' >
-									<img src="../../assets/excel.jpg" alt />
-									<div class='file-title'>吾悦华府B区25号楼(楼盘图）_20210604</div>
+									<img src="../../assets/excel.jpg" alt @click='exportExclefILE' />
+									<div class='file-title' >{{wjxh.wjmc}}</div>
 								</div>
 							</div>
               </div>
@@ -264,7 +264,7 @@ import VueTouch from 'vue-touch'
 Vue.use(VueTouch, {name: 'v-touch'})
 import animate from 'animate.css'
 Vue.use(animate)
-
+import { getZjList } from "@/common/getZjList";
 export default {
     name:"detail_chxjsl",
     components: {
@@ -314,21 +314,30 @@ export default {
             },
       hdxh:'',
       showSubmitBtn:false,
+       wjxh:{}
         }
         
-        
+      
     },
 	
 	 mounted(){
     this.$loading.show()
 	  this.ywbht = this.$route.query.ywbh
-   
+    
     
 	  this.getDetailDataFn()
-   
+    this.initExcel(this.ywbht)
 	},
     methods:{
-    
+    initExcel(ywbh){
+      this.$http.post('/chcgba/ywsjwjhx',{
+        ywbh:ywbh
+      }).then(res=>{
+        console.log(res)
+         this.wjxh = res[0]
+         
+      })
+    },
     //将数据提交给管理部门
     submitNem(){
       let that =this
@@ -349,6 +358,37 @@ export default {
       })
        
     },
+     exportExclefILE(){
+       
+       if(this.wjxh.wjxh!=undefined){}else{
+
+       }
+            this.$http.get('/file/getExcel?wjxh='+this.wjxh.wjxh).then(res=>{
+                console.log(res)
+                if(res.excelDate!=null&&res.excelDate!=undefined){
+                  this.saveData(res.excelDate,res.fileName)
+                }else{
+                    this.$message.error('导出文件失败')
+                }
+            })
+        },
+    saveData(data, filename) {
+              let byteString = atob(data); //base64 解码
+              let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
+              let intArray = new Uint8Array(arrayBuffer); //创建视图
+                for (let i = 0; i < byteString.length; i++) {
+                    intArray[i] = byteString.charCodeAt(i);
+                }
+              let blob =  new Blob([intArray],{type: "application/vnd.ms-excel;charset=utf-8;"})
+              let objectUrl = URL.createObjectURL(blob);
+              let aLink =  document.createElement('a');//新添加的  尝试
+              let evt = document.createEvent("HTMLEvents");
+              evt.initEvent("click",true,true);
+              aLink.download = filename;//新添加的  尝试
+              aLink.href=objectUrl;
+              aLink.click() 
+              document.body.removeChild(aLink)
+        },
     //赋码方法
     submitEncodeed(){
       this.$http.post('/chcgba/chcgfm',{
@@ -372,6 +412,7 @@ export default {
       this.infoObJ = item
 			this.dialogFWXX =true
 		},
+  
 		 getDetailDataFn() {
             this.listData= []
             this.$api.queryDetailData({ ywbh: this.ywbht }).then(res=>{
@@ -789,7 +830,7 @@ export default {
                        bottom: -30px;
                        left: -10px;
                        height: 30px;
-                       text-align: center;
+                       text-align: left;
                        font-size: 16px;
                        line-height: 30px;
                        width: 200px;
