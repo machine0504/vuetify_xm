@@ -11,7 +11,7 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                         name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[0],
                         fn: () => {
                             if (shzt === '已审核') {
-															console.log(77788899,sunItem)
+															console.log(77788899,Vue.prototype.$bit.isStaffFn({},sunItem),sunItem.sjywmc)
 															if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
 															    if (sunItem.xtmc == '一体化') {
 															        sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');

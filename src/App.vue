@@ -465,7 +465,7 @@ export default {
 								await this.$loading.show();
 								await this.$api.postAdi('yth-sdx-rlsb-post',{
 									...urlObj,
-									RXZP:res.cameraImage,
+									RXZP:err.cameraImage?err.cameraImage:'0',
 									SBJG:0
 								}).then(async res1=>{
 									await this.$loading.hide();
