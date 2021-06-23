@@ -104,7 +104,7 @@ const getDwListByDwlb = async (data) => http.post('/v1/user/getDwListByDwlb',dat
 const postAdi = async (fxbm,data) => http.post('/adiAllPost/'+fxbm,{...data,...{adiMethod:'post'}},{bitload:false});
 const getAdi = async (fxbm,data) => http.get('/adiAllPost/'+fxbm,{params:data,bitload:false});
 
-
+const getXnzzh = async (data) => http.post('/clfzjjg/getXnzzh',{hjVersion:window.baseConfig.versionType,...data},{bitload:false});
 
 
 
@@ -143,5 +143,6 @@ export default {
 	getZfgjjDwxx,
 	getDwListByDwlb,
 	postAdi,
-	getAdi
+	getAdi,
+	getXnzzh
 }

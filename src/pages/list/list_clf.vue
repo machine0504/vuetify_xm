@@ -242,15 +242,13 @@ export default {
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
 						if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-							if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-								if(this.ywdy.hddy.hdczqllb=='抵押权'){
-									this.btnTypeFn();
-								}else{
-									await this.getListDataFn1(true);
-								}
+							if(this.ywdy.hddy.hdczqllb=='抵押权'){
+								this.btnTypeFn();
 							}else{
-								await this.getListDataFn(true);
+								await this.getListDataFn1(true);
 							}
+						}else{
+							await this.getListDataFn(true);
 						}
 					})
 				});

@@ -117,7 +117,7 @@
               justify="center"
               md="2"
               v-if="listshow"
-              @click="mylist"
+              @click="eslist"
             >
               <v-img
                 width="40"
@@ -127,22 +127,6 @@
               ></v-img>
               <span class="icon-text">办件查询</span>
             </v-col>
-						<v-col
-						  :cols="cols"
-						  align="center"
-						  justify="center"
-						  md="2"
-						  v-if="listshow"
-						  @click="eslist"
-						>
-						  <v-img
-						    width="40"
-						    height="40"
-						    src="../../assets/worklist.svg"
-						    lazy-src="../../assets/loading.gif"
-						  ></v-img>
-						  <span class="icon-text">es查询</span>
-						</v-col>
 			<v-col
 			  :cols="cols"
 			  align="center"
