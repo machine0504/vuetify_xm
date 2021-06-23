@@ -1,6 +1,5 @@
 <template>
   <v-container fluid style="padding:0">
-    <notice v-if="versionType.indexOf('马鞍山')!=-1" text="房屋属性查询 请关注微信公众号“马鞍山市不动产登记中心”查询"></notice>
 		<v-row no-gutters>
       <v-col cols="12">
         <v-form>
@@ -117,7 +116,7 @@
               justify="center"
               md="2"
               v-if="listshow"
-              @click="mylist"
+              @click="eslist"
             >
               <v-img
                 width="40"
@@ -127,22 +126,6 @@
               ></v-img>
               <span class="icon-text">办件查询</span>
             </v-col>
-						<v-col
-						  :cols="cols"
-						  align="center"
-						  justify="center"
-						  md="2"
-						  v-if="listshow"
-						  @click="eslist"
-						>
-						  <v-img
-						    width="40"
-						    height="40"
-						    src="../../assets/worklist.svg"
-						    lazy-src="../../assets/loading.gif"
-						  ></v-img>
-						  <span class="icon-text">es查询</span>
-						</v-col>
 			<v-col
 			  :cols="cols"
 			  align="center"
@@ -389,7 +372,6 @@
 </template>
 <script>
 /* eslint-disable */
-import notice from '@/components/notice/notice.vue';
 import {
   menuRouter,
   menuRouter1,
@@ -408,7 +390,7 @@ import {
   setting
 } from "./func";
 export default {
-  components: {notice},
+  components: {},
   data() {
     return {
 			versionType:window.baseConfig.versionType,
