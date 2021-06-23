@@ -322,7 +322,7 @@ export default {
           }
         }).catch(err=>{
           // alert(res)
-          this.$message.error(res);
+          this.$message.error(err);
         })
     },
     //人脸识别成功
@@ -341,7 +341,7 @@ export default {
           smrz_uuid: this.smrz_uuid,
           smrz_auth: this.smrz_auth
         })
-        .then(res => {
+        .then( res => {
           this.$message.success("注册成功!");
           loginApi({ account: this.lxdh, password: this.dlmm })
             .then(res => {
@@ -365,7 +365,6 @@ export default {
         })
         .catch(err => {
           this.$message.error(err);
-          console.log(err);
         });
     },
     IdcardTest() {
