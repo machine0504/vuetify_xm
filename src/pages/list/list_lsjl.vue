@@ -346,9 +346,8 @@ export default {
 		},
 		//详情
 		async goDetailFn(item) {
-
 			if(item.llywmc.indexOf('测绘成果备案新建') != -1&&item.hdmc=='申请'){
-                this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.ywmcxh });
+        this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.ywmcxh });
 			}else{
         await this.$loading.show();
 				if (item.llywmc.indexOf('预售许可') != -1) {
