@@ -110,22 +110,43 @@
               <span class="icon-text">拆迁安置房办证</span>
             </v-col>
             <!-- 查询图标 -->
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
-              v-if="listshow"
-              @click="eslist"
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/worklist.svg"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">办件查询</span>
-            </v-col>
+						<template v-if="versionType.indexOf('铜陵')!=-1||versionType.indexOf('盐城')!=-1">
+							<v-col
+							  :cols="cols"
+							  align="center"
+							  justify="center"
+							  md="2"
+							  v-if="listshow"
+							  @click="eslist"
+							>
+							  <v-img
+							    width="40"
+							    height="40"
+							    src="../../assets/worklist.svg"
+							    lazy-src="../../assets/loading.gif"
+							  ></v-img>
+							  <span class="icon-text">办件查询</span>
+							</v-col>
+						</template>
+						<template v-else>
+							<v-col
+							  :cols="cols"
+							  align="center"
+							  justify="center"
+							  md="2"
+							  v-if="listshow"
+							  @click="mylist"
+							>
+							  <v-img
+							    width="40"
+							    height="40"
+							    src="../../assets/worklist.svg"
+							    lazy-src="../../assets/loading.gif"
+							  ></v-img>
+							  <span class="icon-text">办件查询</span>
+							</v-col>
+						</template>
+           
 			<v-col
 			  :cols="cols"
 			  align="center"
