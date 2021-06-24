@@ -2606,7 +2606,6 @@ const canEditFn2 = (data,confirm,ywdy,modules,zd)=>{
 const bitDateFormat = (timestamp)=>{
 	try{
 		let dateTime = timestamp?new Date(timestamp):new Date();
-		console.log(dateTime)
 		let year = dateTime.getFullYear();
 		let month = dateTime.getMonth()+1;
 		let day = dateTime.getDate();
