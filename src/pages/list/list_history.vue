@@ -221,7 +221,7 @@ export default {
 						isFQR = true;
 					}
 				}
-			} else if (item.xgrqllb && item.xgrqllb != '') {
+			} else if (item.xgrdwqc&&item.xgrqc&&item.xgrzjhm) {
 				let lsArr = item.xgrqllb.split(',');
 				let grqch = lsArr[0];
 				let zjhm = lsArr[1];
