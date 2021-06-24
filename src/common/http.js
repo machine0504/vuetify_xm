@@ -161,6 +161,9 @@ service.interceptors.response.use(async response => {
 		}
 	}
 }, async error => {
+	if(window.baseConfig.versionType.indexOf('连云港')!=-1){
+		alert(JSON.stringify(error))
+	}
 	if(error.config&&error.config['currentPath'] == Router.history.current.fullPath){
 		await Vue.prototype.$loading.hide();
 		if (error.config['errorHandle'] == false) {
