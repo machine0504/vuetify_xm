@@ -65,10 +65,12 @@ export default {
   async mounted(){
       let res = JSON.parse(localStorage.getItem("_userinfo"));
       await this.rolesData(res)
+      console.log(this.typeArray)
+      this.$emit('showbutton',this.typeArray)
   },
   watch:{
       watchText:function(){
-          console.log(this.typeArray)
+          
           let click = false
           this.typeArray.forEach(item=>{
               if(item.name == this.watchText){

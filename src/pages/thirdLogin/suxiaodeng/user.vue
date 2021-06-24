@@ -35,11 +35,11 @@
        </div>
        <div class="carouselView">
          <div class='carouselView-content' ref="listScrollRef">
-           <div class="item" v-for='item in imgdata' :key='item.text' @click='entenin(item)'>
+           <div class="item" v-for='(item,index) in imgdata' :key='item.text' @click='entenin(item)'>
              <div class="img">
                <img :src="item.img" />
              </div>
-             <div class="text">{{item.text}}</div>
+             <div class="text" :class="{texttwo:index>3}">{{item.text}}</div>
            </div>
          </div>
        </div>
@@ -152,7 +152,7 @@
     </div>
     </div>
     <!-- 复制首页代码用来点击跳转业务组件 -->
-    <role :watchText='watchTextClick'></role>
+    <role :watchText='watchTextClick' @showbutton='showButtonFn'></role>
 
     <!-- 展示证件照 -->
     <v-dialog v-model="showImg"  max-width="1000px">
@@ -191,16 +191,16 @@ export default {
       nameExit,
       isActive: "我的申请",
       imgdata:[{img:img1,text:'不动产登记资料查询'},
-               {img:img2,text:'不动产抵押登记'},
-               {img:img5,text:'预购商品房抵押预告登记'},
-               {img:img5,text:'预购商品房预告登记'},
-               {img:img3,text:'预约'},
-               {img:img4,text:'存量房买卖抵(买卖)'},
-               {img:img4,text:'存量房转移(买卖)'},
-                {img:img6,text:'现房买卖'},
-                {img:img6,text:'现房买卖抵(买卖)'},
+                {img:img3,text:'预约'},
                 {img:img2,text:'交房即发证(贷款)'},
-                {img:img2,text:'交房即发证(全款)'}],
+                 {img:img2,text:'交房即发证(全款)'},
+              //   {img:img5,text:'期房买卖(贷款)'},
+              //   {img:img5,text:'期房买卖(全款)'},
+              //   {img:img2,text:'现房买卖(贷款)'},
+              //   {img:img2,text:'现房买卖(全款)'},
+              //  {img:img4,text:'存量房买卖(贷款)'},
+              //  {img:img4,text:'存量房买卖(全款)'},
+                ],
       headers: [
 					{ text: '创建时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'cjsj' },
 					{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
@@ -309,6 +309,36 @@ export default {
         },
       ]);
       },
+      //显示对应的图标
+      showButtonFn(arr){
+          // {img:img5,text:'期房买卖(贷款)'},
+          //       {img:img5,text:'期房买卖(全款)'},
+          //       {img:img2,text:'现房买卖(贷款)'},
+          //       {img:img2,text:'现房买卖(全款)'},
+          //      {img:img4,text:'存量房买卖(贷款)'},
+          //      {img:img4,text:'存量房买卖(全款)'},
+        arr.forEach(item=>{
+          if(item.name=='存量房买卖抵(买卖)'){
+            this.imgdata.push({img:img4,text:'存量房买卖(贷款)'})
+          }
+          if(item.name=='存量房转移（买卖）'){
+            this.imgdata.push({img:img4,text:'存量房买卖(全款)'})
+          }
+          if(item.name=='期房买卖抵(买卖)'){
+            this.imgdata.push({img:img5,text:'期房买卖(贷款)'})
+          }
+          if(item.name=='期房买卖'){
+            this.imgdata.push({img:img5,text:'期房买卖(全款)'})
+          }
+          if(item.name=='现房买卖抵(买卖)'){
+            this.imgdata.push({img:img2,text:'现房买卖(贷款)'})
+          }
+          if(item.name=='现房买卖'){
+            this.imgdata.push({img:img2,text:'现房买卖(全款)'})
+          }
+        })
+      },
+
       checkTab(index){
       if(index==1){
           this.isActive = '我的申请'
@@ -352,28 +382,30 @@ export default {
     },
     //上方按钮事件
     entenin(item){
+      console.log(item)
       if(item.text=='不动产登记资料查询'){
         this.$router.push('/user/myhouses')
       }
-      if(item.text=='不动产抵押登记'){
-        this.watchTextClick = '存量房买卖抵(买卖)'
-      }
-      if(item.text=='预购商品房抵押预告登记'){
+      // if(item.text=='不动产抵押登记'){
+      //   this.watchTextClick = '存量房买卖抵(买卖)'
+      // }
+      if(item.text=='期房买卖(贷款)'){
         this.watchTextClick = '期房买卖抵(买卖)'
       }
-       if(item.text=='预购商品房预告登记'){
-        this.watchTextClick = '期房买卖(买卖)'
+       if(item.text=='期房买卖(全款)'){
+        this.watchTextClick = '期房买卖'
       }
-      if(item.text=='存量房买卖抵(买卖)'){
+      if(item.text=='存量房买卖(贷款)'){
         this.watchTextClick = "存量房买卖抵(买卖)"
       }
-      if(item.text=='存量房转移(买卖)'){
+      if(item.text=='存量房买卖(全款)'){
         this.watchTextClick = "存量房转移（买卖）"
       }
-       if(item.text=='现房买卖'){
+       if(item.text=='现房买卖(全款)'){
         this.watchTextClick = "现房买卖"
       }
-       if(item.text=='现房买卖抵(买卖)'){
+       if(item.text=='现房买卖(贷款)'){
+         console.log('aaa')
         this.watchTextClick = "现房买卖抵(买卖)"
       }
       if(item.text=='预约'){
@@ -691,6 +723,10 @@ export default {
         padding-right: 40px;
         box-sizing: border-box;
         text-align: center;
+      }
+      .texttwo{
+        padding-left:50px;
+        padding-right:50px;
       }
     }
   }
