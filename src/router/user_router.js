@@ -47,7 +47,13 @@ export default [{
   //   keepAlive: true,
 	// 	auth: true
   // }
-}, {
+}, 
+{
+  path: '/user/housedetailesu',
+  name: 'addhouse',
+  component: () => import('../pages/user/tranfer/housedetailesu')
+},
+{
   path: '/user/entry',
   name: 'addhouse',
   component: () => import('../pages/user/tranfer/addhouse')

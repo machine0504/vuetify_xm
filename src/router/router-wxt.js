@@ -383,5 +383,13 @@ export default [ {
 		meta: {
 			auth: true
 		}
+	},
+	{
+		path: '/list_djfy',
+		name: 'list_djfy',
+		component: ( ) => import( '@/pages/list/list_djfy' ),
+		meta: {
+			auth: true
+		}
 	}
 ]
