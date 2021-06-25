@@ -177,7 +177,7 @@ export default {
 		//流程进度
 		async goProcessFn(item) {
 			await this.$loading.show();
-			if (item.xtmc&&item.xtmc != '一体化') {
+			if (item.xtmc&&item.xtmc == '一体化') {
 				this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.hddyxh });
 			} else {
 				this.$bit.router.push('/ctt/yw/pubyw/process', { ywbh: item.ywbh, ywxh: item.hddyxh });
@@ -230,7 +230,7 @@ export default {
 			} else if (item.xgrdwqc&&item.xgrqc&&item.xgrzjhm&&item.xgrdwjs) {
 				let grqch = item.xgrqc;
 				let zjhm = item.xgrzjhm;
-				let qllb = item.qllb;
+				let qllb = item.hdczqllb;
 				let dwlb = item.xgrdwjs;
 				let dwqch = item.xgrdwqc;
 				if (qllb != '限制权') {
