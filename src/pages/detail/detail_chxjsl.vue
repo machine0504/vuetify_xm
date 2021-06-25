@@ -395,7 +395,7 @@ export default {
          ywxh:this.hdxh,
          ywbh:this.ywbht
        }).then(res=>{
-         this.$message.success('赋码成功')
+         this.$message.success('以完成赋码,请提交管理部门')
       })
     },
 		tabchange(e){
