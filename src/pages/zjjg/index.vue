@@ -10,8 +10,6 @@
 			:prev-icon="undefined"
 			:next-icon="undefined"
 		  >
-
-			
 			<!-- 业务 -->
 			<template>
 				<template>
