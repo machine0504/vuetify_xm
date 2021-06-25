@@ -1,7 +1,7 @@
 <template>
     <div class='content'>
       <div class='table'>
-          <div class='title'>不动产登记簿查询纪录</div>
+          <div class='title'>不动产登记簿查询记录</div>
 
           <div class='info-first'>
             <div class='first-left'>不动产基本信息</div>
