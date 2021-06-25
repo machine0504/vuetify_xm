@@ -91,6 +91,12 @@ export default [{
         name: 'wyd_gly_jd',
         component: () => import('@/pages/solveWord/wyd_gly_jd'),
     },
+    //资金监管协议
+    {
+        path: '/zjjg',
+        name: 'zjjg',
+        component: () => import('@/pages/zjjg/index'),
+    },
     //endregion
 
 ]
