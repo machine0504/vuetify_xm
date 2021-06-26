@@ -1,5 +1,8 @@
 <template>
     <div class='flex'>
+       <div class='fixed-box' >
+         <div></div>
+       </div>
         <div class='header'>
             <div class='box'>
                 <div class='icon' @click='exit'></div>
@@ -101,10 +104,21 @@ export default {
      height: 100%;
      overflow-y: auto;
      background: #eaf4fe;
+     .fixed-box{
+        height: 60px ;
+        width: 100%;
+        div{
+             height: 60px ;
+        }
+     }
      .header{
          height: 60px;
          width: 100%;
          background: #1d87d1;
+         position:fixed;
+         top:0px;
+         left:0px;
+         z-index:10;
          .box{
              width: 1200px;
              height: 60px;

@@ -5,7 +5,7 @@
 
           <div class='info-first'>
             <div class='first-left'>不动产基本信息</div>
-            <div class='first-right'>查询编号:202106241510003</div>
+            <div class='first-right'>查询编号:{{searchId}}</div>
           </div>
           <div class='content-first'>
             <div class='item'>
@@ -39,10 +39,7 @@
             </div>
             <div class='item' style='border-top:0px'>
                <div class='item-box-one'>土地使用期限</div>
-               <div class='item-box-two'>
-                 {{houseData.yd_ql.syq[0].qlqsrq&&houseData.yd_ql.syq[0].qlqsrq!=''?houseData.yd_ql.syq[0].qlqsrq:'/'}}
-                 至
-                 {{houseData.yd_ql.syq[0].qljsrq&&houseData.yd_ql.syq[0].qljsrq!=''?houseData.yd_ql.syq[0].qljsrq:'/'}}</div>
+               <div class='item-box-twot'>{{houseData.yd_ql.syq[0].qlqsrq}}至{{houseData.yd_ql.syq[0].qljsrq}}</div>
             </div>
           </div>
 
@@ -57,7 +54,7 @@
                 <div class='item-four-two'>共有比例</div>
                 <div class='item-four-one' style='border-right:0px'>登簿日期</div>
             </div>
-            <div class='item-box-five' v-for='item in houseData.yd_ql.syq' :key='item'>
+            <div class='item-box-five' v-for='item in houseData.yd_ql.syq' :key='item.grqch'>
                 <div class='item-four-one'>{{item.djywzmzshm!=''&&item.djywzmzshm?item.djywzmzshm:'/'}}</div>
                 <div class='item-four-one item-four-one-line'>{{item.grqch!=''&&item.grqch?item.grqch:'/'}}</div>
                 <div class='item-four-one item-four-one-line'>{{item.gyqk!=''&&item.gyqk?item.gyqk:'/'}}</div>
@@ -68,7 +65,7 @@
             </div>
              <div class='item-box-four'  style='border-top:0px'>
                <div class='item-four-one'>附记</div>
-                
+                <div class='item-box-twot'>/</div>
             </div>
           </div>
 
@@ -86,23 +83,27 @@
               <div class='item-six-one width-two'><span  class='font-style'>债务履行期限/债权确定时间</span></div>
               <div class='item-six-one width-two' style='border-right:0px'><span  class='font-style'>登簿时间</span></div>
             </div>
-            <div class='item-box-six' style='border-top:0px' v-for='item in  houseData.yd_ql.dyq' :key='item'>
+            <div class='item-box-six' style='border-top:0px' v-for='item in  taquanArr' :key='item.grqch'>
               <div class='item-six-one'><span>{{item.djywzmzshm!=''&&item.djywzmzshm?item.djywzmzshm:'/'}}</span></div>
               <div class='item-six-one'><span>{{item.grqch!=''&&item.grqch?item.grqch:'/'}}</span></div>
-              <div class='item-six-one width-two'><span>{{houseData.yd_f.zhlist[0].hlist[0].jzmj}}</span></div>
+              <div class='item-six-one width-two'>
+                <span>{{houseData.yd_f.zhlist[0].hlist[0].jzmj!=''&&houseData.yd_f.zhlist[0].hlist[0].jzmj?houseData.yd_f.zhlist[0].hlist[0].jzmj:'/'}}</span>
+            </div>
               <div class='item-six-one width-two'>
                 <span v-if="item.dyfs=='1'">一般抵押</span>
                 <span v-else-if="item.dyfs=='2'">最高额抵押</span>
-                <span v-else>{{item.dyfs}}</span>
+                <span v-else>{{item.dyfs?item.dyfs:'/'}}</span>
              </div>
-              <div class='item-six-one width-two'><span>{{houseData.businessinfo.dyq_djyy}}</span></div>
-              <div class='item-six-one width-two'><span>{{item.cjjg}}</span></div>
-              <div class='item-six-one width-two'><span>{{item.qlqsrq}}/{{item.qljsrq}}</span></div>
+              <div class='item-six-one width-two'>
+                <span>{{houseData.businessinfo.dyq_djyy!=''&&houseData.businessinfo.dyq_djyy?houseData.businessinfo.dyq_djyy:'/'}}</span>
+              </div>
+              <div class='item-six-one width-two'><span>{{item.cjjg!=''&&item.cjjg?item.cjjg:'/'}}</span></div>
+              <div class='item-six-one width-two'><span>{{item.qlqsrq}}至{{item.qljsrq}}</span></div>
               <div class='item-six-one width-two' style='border-right:0px'>
                 <span>{{houseData.businessinfo.dyq_djsj!=''&&houseData.businessinfo.dyq_djsj!=null?houseData.businessinfo.dyq_djsj:'/'}}</span>
               </div>
             </div>
-            <div class='item-box-six' style='border-top:0px' v-if='isShowTq' :key='item'>
+            <div class='item-box-six' style='border-top:0px' v-if='isShowTq' >
               <div class='item-six-one'><span>/</span></div>
               <div class='item-six-one'><span>/</span></div>
               <div class='item-six-one width-two'><span>/</span></div>
@@ -127,11 +128,11 @@
               <div class='item-seven-box' style='border-right:0px'>备注</div>
             </div>
             <div class='item-box-seven' style='border-top:0px'>
-              <div class='item-seven-box'>\</div>
-              <div class='item-seven-box'>\</div>
-              <div class='item-seven-box'>\</div>
-              <div class='item-seven-box'>\</div>
-              <div class='item-seven-box' style='border-right:0px'>\</div>
+              <div class='item-seven-box'>/</div>
+              <div class='item-seven-box'>/</div>
+              <div class='item-seven-box'>/</div>
+              <div class='item-seven-box'>/</div>
+              <div class='item-seven-box' style='border-right:0px'>/</div>
             </div>
           </div>
 
@@ -145,15 +146,23 @@
               <div class='item-seven-boxt' style='border-right:0px'>登记时间</div>
             </div>
             <div class='item-box-seven' style='border-top:0px'>
-              <div class='item-seven-boxt'>\</div>
-              <div class='item-seven-boxt'>\</div>
-              <div class='item-seven-boxt' style='border-right:0px'>\</div>
+              <div class='item-seven-boxt'>/</div>
+              <div class='item-seven-boxt'>/</div>
+              <div class='item-seven-boxt' style='border-right:0px'>/</div>
             </div>
           </div>
 
            <div class='info-third' style='margin-top:30px;padding-bottom:50px'>
              <div class='text-info'>
-               免责声明
+               免责声明<br>
+               1. 本次查询范围为市区主城区范围(含亭湖区、盐都区、盐城经济技术开发区、盐南高新区)，查询数据结果来源为盐城市区不动产登记系统<br>
+               2. 查询结果不含无身份证号或者已出售、已注销的房屋登记信息，请申请人核实查询结果，如信息有误请及时在APP上反馈错误信息或
+               至盐城不动产登记中心现场复核，如电子查询结果与纸质档案不一致的，以纸质档案为准<br>
+               3. 请妥善保管查询结果证明，如涉及国家机密、个人隐私或商业机密，查询人负保管
+               责任；因保管不善、信息泄露或不正当使用产生的一切法律责任，均由查询人自行承担
+             </div>
+             <div class='text-info' style='text-align:right;margin-top:40px'>
+               {{nowDate}}
              </div>
            </div>
       </div>
@@ -169,47 +178,105 @@ export default {
             loadshow:false,
             listData:{},
             isShowtaquan:true,
+            taquanArr:[],
 
-            taquanArr:[]
+            isShowTq:true,
+
+            searchId:'',
+            nowDate:""
         }
     },
     mounted(){
-       this.listData=this.$route.query.item;
+
+        //获取列表页存下的参数
+       this.listData = JSON.parse(sessionStorage.getItem('houseInfoSu')) 
        this.listData.czlx='ck'
        this.listData.ywxh='15991'
        this.$http.post("/myhouse/business/house/info", this.listData)
-      .then((res) => {
+        .then((res) => {
         this.houseData = res;
-        let syqArr = []
-        let dyqArr = []
-        try{
-        this.taquanArr = this.houseData.yd_ql.dyq
+       
+        //以下判断是否有抵押权,判断情况为，如果抵押人中有与所有权不相同的人，则视为存在抵押情况
+        try{ 
         this.houseData.yd_ql.syq.forEach(item=>{
-            if(syqArr.indexOf(item.grqch)<0){
-                syqArr.push(item.grqch)
+            let a = false
+            this.houseData.yd_ql.dyq.forEach(itemt=>{
+              if(item.grqch==itemt.grqch){
+                  a = true
+                }
+            })
+            if(!a){
+                this.taquanArr = this.houseData.yd_ql.dyq
+                this.isShowTq = false
             }
         })
-        this.houseData.yd_ql.dyq.forEach(item=>{
-            if(dyqArr.indexOf(item.grqch)<0){
-                dyqArr.push(item.grqch)
-            }
-        })
-        dyqArr.forEach(item=>{
-            if(syqArr.indexOf(item)<0){
-               this.isShowTq = false
-               this.taquanArr=[]
-            }
-        })
+        this.obsever(this.houseData.businessinfo)
+       
         }catch(e){
               this.taquanArr = []
         }
-       
+        
+         this.dateFn()
+         this.initSearchId()
         this.loadshow=true
       });
     },
     methods:{
         obsever(obj){
-            
+            for(let key in obj){
+                if(obj[key]==null||obj[key]==''){
+                    obj[key] = '/'
+                }
+            }
+        },
+        //初始化查询编号
+        initSearchId(){
+            let now = new Date()
+            var year = now.getFullYear();
+            let month = now.getMonth();//得到月份
+            let date = now.getDate();//得到日期
+            let hour = now.getHours();//得到小时
+            let minu = now.getMinutes();//得到分钟
+            var sec = now.getSeconds();//得到秒
+             month = month + 1;
+            if (month < 10) month = "0" + month;
+            if (date < 10) date = "0" + date;
+            if (hour < 10) hour = "0" + hour;
+            if (minu < 10) minu = "0" + minu;
+
+             this.searchId = year +  month + date+  hour  + minu ;
+             this.nowDate = year+'年'+month+'月'+date+"日"+hour+'时'+minu+'分'+sec+'秒'
+        },
+        //初始化日期格式
+        dateFn(){
+         
+          if(this.houseData.yd_ql.syq[0].qlqsrq!=''&&this.houseData.yd_ql.syq[0].qlqsrq!=null){
+            this.houseData.yd_ql.syq[0].qlqsrq =  this.houseData.yd_ql.syq[0].qlqsrq.substring(0,10)
+          }else{
+            this.houseData.yd_ql.syq[0].qlqsrq ='/'
+          }
+
+          if(this.houseData.yd_ql.syq[0].qljsrq!=''&&this.houseData.yd_ql.syq[0].qljsrq!=null){
+            this.houseData.yd_ql.syq[0].qljsrq =  this.houseData.yd_ql.syq[0].qljsrq.substring(0,10)
+          }else{
+            this.houseData.yd_ql.syq[0].qljsrq ='/'
+          }
+
+          if(this.taquanArr.length>0){
+              this.taquanArr.forEach((item,index)=>{
+                  if(item.qlqsrq!=''&&item.qlqsrq!=null ){
+                      this.taquanArr[index].qlqsrq = this.taquanArr[index].qlqsrq.substring(0,10)
+                  }else{
+                       this.taquanArr[index].qlqsrq ='/'
+                  }
+ 
+                  if(item.qljsrq!=''&&item.qljsrq!=null ){
+                      this.taquanArr[index].qljsrq = this.taquanArr[index].qljsrq.substring(0,10)
+                  }else{
+                       this.taquanArr[index].qljsrq ='/'
+                  }
+              })
+          }
         },
     }
 }
@@ -286,7 +353,7 @@ export default {
                 text-align:left;
                 font-size:16px;
                 line-height:20px;
-                
+                padding-left:5px;
                 float:left;
             }
         }
@@ -430,6 +497,16 @@ export default {
          line-height:20px;
          border-right:1px solid #000;
      }
+     .item-box-twot{
+                width:65%;
+                height:20px;
+                padding-left:5px;
+                text-align:center;
+                font-size:16px;
+                line-height:20px;
+                padding-left:5px;
+                float:left;
+            }
 }
 .item-box-five{
      width:100%;
