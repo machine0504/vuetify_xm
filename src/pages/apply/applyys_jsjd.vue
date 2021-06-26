@@ -200,11 +200,11 @@
 								<div class="bit-title"><bit-title title="建设进度"></bit-title></div>	
 								<div style="margin-top: 10px;" v-for="(jsjd, index) in jsjdData" :key="'index4_' + index">
 									<v-card outlined> 
-										<!-- <v-card-actions v-if="canEdit">
+										<v-card-actions v-if="canEdit">
 											<v-spacer></v-spacer>
 											<v-btn dark color="green" fab x-small @click="addNew(1)"><v-icon size="28">mdi-plus</v-icon></v-btn>
 											<v-btn v-if="index>0" dark color="red" fab x-small @click="delFn(1,index,jsjd.xh)"><v-icon size="28">mdi-minus</v-icon></v-btn>
-										</v-card-actions> -->
+										</v-card-actions>
 										<v-card-text class="pa-2 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划批准的项目名称"   v-model="jsjd.xmmc" clearable auto-grow></bit-input></v-col>
@@ -421,39 +421,10 @@ export default {
 			this.zjgData = [{}];
 			this.jsjdData = [{}];
 			
-
 			if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
 				this.qllxData = JSON.parse(window.localStorage.getItem('tempSelectList')).qllx;
 				this.qlxzData = JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz;
 			}
-			
-			
-			/* if(this.paramData.jsxmxx){
-				let aaa = {};
-				aaa.jsydghxkzh = this.paramData.jsxmxx.jsydghxkzh;
-				aaa.tdsyqzh = this.paramData.jsxmxx.tdsyqzh;
-				aaa.bcxslzsztdzsh = this.paramData.jsxmxx.bcxslzsztdzsh;
-				aaa.jzgcsgxkzh = this.paramData.jsxmxx.jzgcsgxkzh;
-				aaa.jzgcsgxkzh = this.paramData.jsxmxx.jzgcsgxkzh;
-				aaa.xmmc = this.paramData.jsxmxx.xmmc;
-				aaa.lh = this.paramData.jsxmxx.lh;
-				aaa.jsfs = this.paramData.jsxmxx.jsfs;
-				aaa.xmtgm = this.paramData.jsxmxx.xmtgm;
-				aaa.gabzmph = this.paramData.jsxmxx.gabzmph;
-				aaa.xmzl = this.paramData.jsxmxx.xmzl;
-				aaa.zdmj = this.paramData.jsxmxx.zdmj;
-				aaa.jzmj = this.paramData.jsxmxx.jzmj;
-				aaa.zzs = this.paramData.jsxmxx.zzs;
-				aaa.rjl = this.paramData.jsxmxx.rjl;
-				aaa.lhl = this.paramData.jsxmxx.lhl;
-				aaa.tdsyqqdfs = this.paramData.jsxmxx.tdsyqqdfs;
-				aaa.tdyt = this.paramData.jsxmxx.tdyt;
-				aaa.tdsynx = this.paramData.jsxmxx.tdsynx;
-				aaa.kgrq = this.paramData.jsxmxx.kgrq;
-				aaa.jgrq = this.paramData.jsxmxx.jgrq;
-				this.jsxmData.push(this.paramData.jsxmxx);
-				console.log('this.jsxmData',this.jsxmData);
-			} */
 			
 			var a;
 			if(this.zhlist){
@@ -750,7 +721,6 @@ export default {
 				console.log("幢下拉选择",this.zxhItems);
 				this.businessinfo=res1.businessinfo;
 				
-				this.ydghData=res1.businessinfo.ysfaInfo.ysydghz;
 				this.gcghData=res1.businessinfo.ysfaInfo.ysjsghz;
 				this.zjgData=res1.businessinfo.ysfaInfo.yszjg;
 				this.jsjdData=res1.businessinfo.ysfaInfo.ysjsjd;
@@ -835,7 +805,53 @@ export default {
 				this.$bit.router.replace('/index');
 			}).catch(err=>{this.$loading.hide();});
 		},
-
+		//添加人
+		async addNew(value){
+			if(value==1){
+				this.jsjdData.push({
+					xmmc:this.jsjdData[0].xmmc
+				})
+			}
+		},
+		//删除
+		async delFn(value,i,zjxh){
+			let dfn={};
+			let zjmc;
+			if(value==1){
+				zjmc="ysjsjd";
+				dfn=this.jsjdData;
+			}
+			if(zjxh==null || zjxh==""){
+				if (dfn.length > 1) {
+				  dfn.splice(i, 1);
+				  console.log(dfn);
+				} else {
+				  this.$confirm("不能再少了!", [
+				    {
+				      text: "知道了",
+				    },
+				  ]);
+				}
+			}else{
+				if (dfn.length > 1) {
+				  //调用删除接口
+				  await this.$http.post("deleteYsfaData", {"tableName":zjmc,"ywbh":this.ywbh,"xh": zjxh}).then(async res => {
+				  	 dfn.splice(i, 1);
+				  	 await this.$loading.hide();
+					 await this.$message.success('删除成功!');
+				  }).catch(async err => {
+				  	 await this.$loading.hide();
+				  });
+				  console.log(dfn);
+				} else {
+				  this.$confirm("不能再少了!", [
+				    {
+				      text: "知道了",
+				    },
+				  ]);
+				}
+			}
+		},
 		
 		chooseWu(){
 			this.$message.error("该房屋不能选择！");

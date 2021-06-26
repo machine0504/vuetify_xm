@@ -194,7 +194,13 @@ export default {
 					if(callback){
 						callback();
 					}else{
-						this.$bit.router.push('/applyys_jsjd', { ywxh: this.ywxh, zh1Arr: this.selected ,jsxmxx: this.queryData}, true);
+						let tzPath;
+						if(this.ywxh=='18511'){//建设进度查勘新建
+							tzPath='/applyys_jsjd';
+						}else if(this.ywxh=='18551'){//幢价格会商新建
+							tzPath='/applyys_zjghs';
+						}
+						this.$bit.router.push(tzPath, { ywxh: this.ywxh, zh1Arr: this.selected ,jsxmxx: this.queryData}, true);
 					}
 				});
 			} else {
