@@ -4,13 +4,7 @@
             <div class='box'>
                 <div class='icon' @click='exit'></div>
                 <div class='title' @click='exit'>
-                    <!-- <div class='onee'>
-                        <div class='text1'>{{titelObj.titelTextOneitem}}</div>
-                        <div class='circle'>
-                            <div class='circle-item'></div>
-                        </div>
-                        <div class='text2'>{{titelObj.titelTextOneitemtwo}}</div>
-                    </div> -->
+                   
                     <div class='two'>盐城市不动产登记网上“一窗办事”平台
                     <span></span></div>
                 </div>
@@ -237,19 +231,10 @@ export default {
       //触发点击事件
       watchTextClick:'aaa',
 
-      titelObj:{
-                titelTextOneitem:'线上苏小登',
-                titelTextOneitemtwo:'盐城诚E登',
-                titelTextTwo:'盐城市不动产登记、交易、纳税一体化平台',
-            },
 
       positionNumber:0,
       cardImgArr:[],
-      cardList:['婚姻登记电子证照','营业执照',
-      '建设工程规划许可证','中华人民共和国房地产开发企业资质证书','中华人民共和国建筑工程施工许可证',
-      '不动产权证书','中华人民共和国居民身份证'],
-      cardListt:['婚姻登记电子证照'],
-
+  
       showImg:false,
       shouwImgSrc:'',
       isshowDIANZI:true,
@@ -270,7 +255,6 @@ export default {
   async mounted(){
     this.init()
     
-    //this.getImgBase()
     this.showButtonUserFn()
      let res = JSON.parse(localStorage.getItem("_userinfo"));
      this.userdwlb = res.dqdwlb
@@ -414,7 +398,7 @@ export default {
           this.isActive = '我的申请'
       }else if(index==2){
         if(this.isshowDIANZI){
-           this.getimg()
+          
            this.isshowDIANZI =false
         }
         this.isActive = '我的电子证照'
@@ -557,36 +541,6 @@ export default {
         this.$http.post('/adiAllPost/bdc-dzzz-zzxx',{grqch:'王测试',grzjhm:220524198908082211}).then(res=>{
 
       })
-    },
-    //获取电子证照方法
-    getimg(){
-      this.cardList.forEach((item,index)=>{
-         this.$loading.show();
-        setTimeout(()=>{
-          this.$http
-          .post("/adiAllPost/dsj-dzzz-zzxz", {
-            CertificateHolderCode: this.grInfo.dwinfo.zjhm,
-            CertificateNumber: '', //证照编号
-            CertificateType: item,
-          }).then(res=>{
-            
-            if(res.dataList){
-                let obj = {
-                imgSrc:res.dataList[0].imgBase64,
-                name:res.dataList[0].certificateType,
-                certificateType:res.dataList[0].certificateType,
-                certificateNumber:res.dataList[0].certificateNumber
-                }
-                this.cardImgArr.push(obj)
-              
-                this.$loading.hide();
-            }
-               
-          })
-        },index*100)
-        
-      })
-      
     },
     
     //查看电子证照方法
