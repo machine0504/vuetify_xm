@@ -449,6 +449,7 @@ export default {
     if (this.$route.query.dwxh) {
       let grxh = "";
       this.items.forEach((v) => {
+        console.log('测试一下是否输出信息')
         if (v.dwxh == this.$route.query.dwxh) {
           grxh = v.grxh;
         }

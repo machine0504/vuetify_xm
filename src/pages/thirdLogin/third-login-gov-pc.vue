@@ -97,7 +97,7 @@
 
                         <!-- 三方登录 -->
                         <div  class='form-third-box'>
-                            <div class='form-third-box-item' v-if='showJszw'  @click='lognJszw'>
+                            <div class='form-third-box-item' v-if='false'   @click='lognJszw'>
                                 <img src='../../assets/jszw.png' />
                             </div>
                             <div  class='form-third-box-itemtwo' v-if='false' @click='lognJszw'>
@@ -110,8 +110,8 @@
                 <div class='login-box' v-else>
                     <div class='form-box'>
                         <div class='form-item-box'>
-                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>个人登录</div>
-                            <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>企业登录</div>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>手机登录</div>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>密码登录</div>
                         </div>
                         <div class='logined' style='margin-top:10px'>用户名：{{userInfo.grqch}}</div>
                         <div class='logined'>您已成功登录,欢迎使用!</div>

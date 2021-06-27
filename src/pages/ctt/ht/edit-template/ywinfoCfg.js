@@ -1128,12 +1128,16 @@ let translateBaseData = (data,htlx) => {
         }
         if(!(htlx&&htlx.indexOf("HTMB-MMHT-CLFW-ZX-1607154457536")!=-1)){
 			console.log("连云港合同",ydqResult.cjjg)
-            /* if(ydqResult.cjjg!=""){
-                ydqResult.cjjg=ydqResult.cjjg/10000
-            }
-            if(jdqResult.cjjg!=""){
-                jdqResult.cjjg=jdqResult.cjjg/10000
-            } */
+			
+			if(sjywmc.indexOf('存量房') !== -1){
+				console.log("连云存量房222",ydqResult.cjjg)
+				if(ydqResult.cjjg!=""){
+				    ydqResult.cjjg=ydqResult.cjjg/10000
+				}
+				if(jdqResult.cjjg!=""){
+				    jdqResult.cjjg=jdqResult.cjjg/10000
+				}
+			}
 
             if(htcolResult.dj!=""){
                 htcolResult.dj=htcolResult.dj/10000

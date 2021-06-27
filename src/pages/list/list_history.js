@@ -18,10 +18,7 @@ export default {
 		_this.tablePageData.pageSize = size > 5 ? size : 5;
 		await this.headersFn();
 		await this.pageSetAreaShowFn();
-		//await this.getListDataFn();
-		_this.listData = [];
-		_this.listLoad = false;
-		_this.isLoad = false;
+		await this.getListDataFn();
 		let timer = setTimeout(()=>{
 			clearTimeout(timer);
 			this.pageSetAreaHeightFn();

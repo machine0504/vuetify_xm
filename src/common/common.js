@@ -140,20 +140,45 @@ const retrunRouterParamId = ( param ) => {
 const router = {
 	push: ( path, data, session ) => {
 		if ( data == void 0 ) {
+			if(path=='/list_lsjl'&&(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('盐城')!=-1)){
+				Router.push( {
+					path: '/list_history',
+				} )
+			}else{
+				Router.push( {
+					path: path
+				} )
+			}
 			Router.push( {
 				path: path
 			} )
 		} else {
 			if ( session === true ) {
-				Router.push( {
-					path: path,
-					query: retrunRouterParamId( data )
-				} )
+				if(path=='/list_lsjl'&&(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('盐城')!=-1)){
+					Router.push( {
+						path: '/list_history',
+						query: retrunRouterParamId( data )
+					} )
+				}else{
+					Router.push( {
+						path: path,
+						query: retrunRouterParamId( data )
+					} )
+				}
+				
 			} else {
-				Router.push( {
-					path: path,
-					query: data
-				} )
+				if(path=='/list_lsjl'&&(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('盐城')!=-1)){
+					Router.push( {
+						path: '/list_history',
+						query: data
+					} )
+				}else{
+					Router.push( {
+						path: path,
+						query: data
+					} )
+				}
+				
 			}
 		}
 	},
@@ -165,20 +190,42 @@ const router = {
 	},
 	replace: ( path, data, session ) => {
 		if ( data == void 0 ) {
-			Router.replace( {
-				path: path
-			} )
+			if(path=='/list_lsjl'&&(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('盐城')!=-1)){
+				Router.replace( {
+					path: '/list_history'
+				} )
+			}else{
+				Router.replace( {
+					path: path
+				} )
+			}
+			
 		} else {
 			if ( session === true ) {
-				Router.replace( {
-					path: path,
-					query: retrunRouterParamId( data )
-				} )
+				if(path=='/list_lsjl'&&(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('盐城')!=-1)){
+					Router.replace( {
+						path: '/list_history',
+						query: retrunRouterParamId( data )
+					} )
+				}else{
+					Router.replace( {
+						path: path,
+						query: retrunRouterParamId( data )
+					} )
+				}
 			} else {
-				Router.replace( {
-					path: path,
-					query: data
-				} )
+				if(path=='/list_lsjl'&&(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('盐城')!=-1)){
+					Router.replace( {
+						path: '/list_history',
+						query: data
+					} )
+				}else{
+					Router.replace( {
+						path: path,
+						query: data
+					} )
+				}
+				
 			}
 		}
 	},
@@ -2606,7 +2653,6 @@ const canEditFn2 = (data,confirm,ywdy,modules,zd)=>{
 const bitDateFormat = (timestamp)=>{
 	try{
 		let dateTime = timestamp?new Date(timestamp):new Date();
-		console.log(dateTime)
 		let year = dateTime.getFullYear();
 		let month = dateTime.getMonth()+1;
 		let day = dateTime.getDate();
