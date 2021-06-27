@@ -10,7 +10,7 @@
           <div class='content-first'>
             <div class='item'>
                <div class='item-box-one'>土地坐落</div>
-               <div class='item-box-twot'>{{houseData.yd_f.zl!=''&&houseData.yd_f.zl?houseData.yd_f.zl:'/'}}</div>
+               <div class='item-box-twot' >{{houseData.yd_f.zl!=''&&houseData.yd_f.zl?houseData.yd_f.zl:'/'}}</div>
             </div>
             <div class='item-two'>
               <div class='item-box-one'>不动产单元号</div>
@@ -29,16 +29,23 @@
                 {{houseData.yd_f.zhlist[0].hlist[0].jzmj!=''&&houseData.yd_f.zhlist[0].hlist[0].jzmj?houseData.yd_f.zhlist[0].hlist[0].jzmj:'/'}}
               </div>
               <div class='item-box-one'>不动产用途</div>
-              <div class='item-box-three'>{{houseData.yd_f.zhlist[0].hlist[0].ghyt}}</div>
+              <div class='item-box-three'>
+                {{houseData.yd_f.zhlist[0].hlist[0].ghyt&&houseData.yd_f.zhlist[0].hlist[0].ghyt!=''?houseData.yd_f.zhlist[0].hlist[0].ghyt:'/'}}
+              </div>
             </div>
             <div class='item-three-two'>
               <div class='item-box-one'>权利类型</div>
-              <div class='item-box-two'>{{houseData.yd_ql.syq[0].qllx}}</div>
+              <div class='item-box-two'>
+                {{houseData.yd_ql.syq[0].qllx&&houseData.yd_ql.syq[0].qllx!=''?houseData.yd_ql.syq[0].qllx:'/'}}
+              </div>
               <div class='item-box-one'>权利性质</div>
-              <div class='item-box-two' style='line-height:40px;border-right:0px'>{{houseData.yd_ql.syq[0].qlxz}}</div>
+              <div class='item-box-two' style='line-height:40px;border-right:0px'>
+                {{houseData.yd_ql.syq[0].qlxz&&houseData.yd_ql.syq[0].qlxz!=''?houseData.yd_ql.syq[0].qlxz:'/'}}
+              </div>
             </div>
             <div class='item' style='border-top:0px'>
                <div class='item-box-one'>土地使用期限</div>
+
                <div class='item-box-twot'>{{houseData.yd_ql.syq[0].qlqsrq}}至{{houseData.yd_ql.syq[0].qljsrq}}</div>
             </div>
           </div>
@@ -100,10 +107,10 @@
               <div class='item-six-one width-two'><span>{{item.cjjg!=''&&item.cjjg?item.cjjg:'/'}}</span></div>
               <div class='item-six-one width-two'><span>{{item.qlqsrq}}至{{item.qljsrq}}</span></div>
               <div class='item-six-one width-two' style='border-right:0px'>
-                <span>{{houseData.businessinfo.dyq_djsj!=''&&houseData.businessinfo.dyq_djsj!=null?houseData.businessinfo.dyq_djsj:'/'}}</span>
+                <span>{{houseData.businessinfo.dyq_djsj!=''&&houseDatabusinessinfo.dyq_djsj!=null?houseData.businessinfo.dyq_djsj:'/'}}</span>
               </div>
             </div>
-            <div class='item-box-six' style='border-top:0px' v-if='isShowTq' >
+            <div class='item-box-six' style='border-top:0px' v-if='taquanArr.length==0' >
               <div class='item-six-one'><span>/</span></div>
               <div class='item-six-one'><span>/</span></div>
               <div class='item-six-one width-two'><span>/</span></div>
@@ -127,7 +134,7 @@
               <div class='item-seven-box'>查封时间</div>
               <div class='item-seven-box' style='border-right:0px'>备注</div>
             </div>
-            <div class='item-box-seven' style='border-top:0px'>
+            <div class='item-box-seven' style='border-top:0px' v-if='xzquanArr.length==0'>
               <div class='item-seven-box'>/</div>
               <div class='item-seven-box'>/</div>
               <div class='item-seven-box'>/</div>
@@ -179,23 +186,26 @@ export default {
             listData:{},
             isShowtaquan:true,
             taquanArr:[],
+            xzquanArr:[],
 
             isShowTq:true,
+            isShowCf:true,
 
             searchId:'',
             nowDate:""
         }
     },
     mounted(){
-
-        //获取列表页存下的参数
+   
+       //获取列表页存下的参数
        this.listData = JSON.parse(sessionStorage.getItem('houseInfoSu')) 
        this.listData.czlx='ck'
        this.listData.ywxh='15991'
        this.$http.post("/myhouse/business/house/info", this.listData)
         .then((res) => {
         this.houseData = res;
-       
+        
+      
         //以下判断是否有抵押权,判断情况为，如果抵押人中有与所有权不相同的人，则视为存在抵押情况
         try{ 
         this.houseData.yd_ql.syq.forEach(item=>{
@@ -207,15 +217,31 @@ export default {
             })
             if(!a){
                 this.taquanArr = this.houseData.yd_ql.dyq
-                this.isShowTq = false
             }
         })
-        this.obsever(this.houseData.businessinfo)
-       
         }catch(e){
               this.taquanArr = []
         }
-        
+         //以下判断为是否拥有查封信息，如果限制权中有与所有权不相同的人，则视为存在查封信息
+        try{ 
+        this.houseData.yd_ql.syq.forEach(item=>{
+            let b = false
+            this.houseData.yd_ql.xzq.forEach(itemt=>{
+              if(item.grqch==itemt.grqch){
+                  b = true
+                }
+            })
+            if(!b){
+                this.xzquanArr = this.houseData.yd_ql.xzq
+                
+            }
+        })
+        }catch(e){
+              this.xzquanArr = []
+        }
+
+       
+         //初始化时间
          this.dateFn()
          this.initSearchId()
         this.loadshow=true
@@ -223,11 +249,13 @@ export default {
     },
     methods:{
         obsever(obj){
-            for(let key in obj){
-                if(obj[key]==null||obj[key]==''){
-                    obj[key] = '/'
+          let obje = obj
+            for(let key in obje){
+                if(obje[key]==null||obje[key]==''){
+                    obje[key] = '/'
                 }
             }
+          return obje
         },
         //初始化查询编号
         initSearchId(){
@@ -250,13 +278,13 @@ export default {
         //初始化日期格式
         dateFn(){
          
-          if(this.houseData.yd_ql.syq[0].qlqsrq!=''&&this.houseData.yd_ql.syq[0].qlqsrq!=null){
+          if(this.houseData.yd_ql.syq[0].qlqsrq!=''&&this.houseData.yd_ql.syq[0].qlqsrq){
             this.houseData.yd_ql.syq[0].qlqsrq =  this.houseData.yd_ql.syq[0].qlqsrq.substring(0,10)
           }else{
             this.houseData.yd_ql.syq[0].qlqsrq ='/'
           }
 
-          if(this.houseData.yd_ql.syq[0].qljsrq!=''&&this.houseData.yd_ql.syq[0].qljsrq!=null){
+          if(this.houseData.yd_ql.syq[0].qljsrq!=''&&this.houseData.yd_ql.syq[0].qljsrq){
             this.houseData.yd_ql.syq[0].qljsrq =  this.houseData.yd_ql.syq[0].qljsrq.substring(0,10)
           }else{
             this.houseData.yd_ql.syq[0].qljsrq ='/'
@@ -264,13 +292,13 @@ export default {
 
           if(this.taquanArr.length>0){
               this.taquanArr.forEach((item,index)=>{
-                  if(item.qlqsrq!=''&&item.qlqsrq!=null ){
+                  if(item.qlqsrq!=''&&item.qlqsrq ){
                       this.taquanArr[index].qlqsrq = this.taquanArr[index].qlqsrq.substring(0,10)
                   }else{
                        this.taquanArr[index].qlqsrq ='/'
                   }
  
-                  if(item.qljsrq!=''&&item.qljsrq!=null ){
+                  if(item.qljsrq!=''&&item.qljsrq){
                       this.taquanArr[index].qljsrq = this.taquanArr[index].qljsrq.substring(0,10)
                   }else{
                        this.taquanArr[index].qljsrq ='/'
