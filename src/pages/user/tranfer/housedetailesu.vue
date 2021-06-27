@@ -61,12 +61,12 @@
                 <div class='item-four-two'>共有比例</div>
                 <div class='item-four-one' style='border-right:0px'>登簿日期</div>
             </div>
-            <div class='item-box-five' v-for='item in houseData.yd_ql.syq' :key='item.grqch'>
+            <div class='item-box-five ' v-for='item in houseData.yd_ql.syq' :key='item.grqch'>
                 <div class='item-four-one'>{{item.djywzmzshm!=''&&item.djywzmzshm?item.djywzmzshm:'/'}}</div>
-                <div class='item-four-one item-four-one-line'>{{item.grqch!=''&&item.grqch?item.grqch:'/'}}</div>
-                <div class='item-four-one item-four-one-line'>{{item.gyqk!=''&&item.gyqk?item.gyqk:'/'}}</div>
+                <div class='item-four-one'>{{item.grqch!=''&&item.grqch?item.grqch:'/'}}</div>
+                <div class='item-four-one'>{{item.gyqk!=''&&item.gyqk?item.gyqk:'/'}}</div>
                 <div class='item-four-two '>{{item.gyfe!=''&&item.gyfe?item.gyfe:'/'}}</div>
-                <div class='item-four-one item-four-one-line' style='border-right:0px'>
+                <div class='item-four-one' style='border-right:0px'>
                 {{houseData.businessinfo.fdcq_djsj!=''&&houseData.businessinfo.fdcq_djsj!=null?houseData.businessinfo.fdcq_djsj:'/'}}
                 </div>
             </div>
@@ -133,6 +133,17 @@
               <div class='item-seven-box'>查封文号</div>
               <div class='item-seven-box'>查封时间</div>
               <div class='item-seven-box' style='border-right:0px'>备注</div>
+            </div>
+            <div class='item-box-nine' style='border-top:0px' v-for='item in xzquanArr' :key='item.grqch' >
+              <div class='item-seven-box'>{{item.cfjg}}</div>
+              <div class='item-seven-box'>{{item.qlqsrq}}至{{item.qljsrq}}</div>
+              <div class='item-seven-box'>{{item.cfwh}}</div>
+              <div class='item-seven-box'><span></span>
+                {{houseData.businessinfo.xzq_djsj&&houseData.businessinfo.xzq_djsj!=''?houseData.businessinfo.xzq_djsj:'/'}}
+              </div>
+              <div class='item-seven-box' style='border-right:0px'>
+                 {{houseData.businessinfo.xzq_djyy&&houseData.businessinfo.xzq_djyy!=''?houseData.businessinfo.xzq_djyy:'/'}}
+              </div>
             </div>
             <div class='item-box-seven' style='border-top:0px' v-if='xzquanArr.length==0'>
               <div class='item-seven-box'>/</div>
@@ -203,6 +214,7 @@ export default {
        this.listData.ywxh='15991'
        this.$http.post("/myhouse/business/house/info", this.listData)
         .then((res) => {
+        this.$loading.show()
         this.houseData = res;
         
       
@@ -244,7 +256,8 @@ export default {
          //初始化时间
          this.dateFn()
          this.initSearchId()
-        this.loadshow=true
+         this.loadshow=true
+           this.$loading.hide()
       });
     },
     methods:{
@@ -302,6 +315,21 @@ export default {
                       this.taquanArr[index].qljsrq = this.taquanArr[index].qljsrq.substring(0,10)
                   }else{
                        this.taquanArr[index].qljsrq ='/'
+                  }
+              })
+          }
+          if(this.xzquanArr.length>0){
+             this.xzquanArr.forEach((item,index)=>{
+                  if(item.qlqsrq!=''&&item.qlqsrq ){
+                      this.xzquanArr[index].qlqsrq = this.xzquanArr[index].qlqsrq.substring(0,10)
+                  }else{
+                       this.xzquanArr[index].qlqsrq ='/'
+                  }
+ 
+                  if(item.qljsrq!=''&&item.qljsrq){
+                      this.xzquanArr[index].qljsrq = this.xzquanArr[index].qljsrq.substring(0,10)
+                  }else{
+                       this.xzquanArr[index].qljsrq ='/'
                   }
               })
           }
@@ -541,15 +569,17 @@ export default {
      border-bottom:1px solid #000;
      border-left:1px solid #000;
      border-right:1px solid #000;
-     height:40px;
+     display: flex;
      .item-four-one{
          width:22.5%;
          box-sizing:border-box;
          float:left;
          font-size:14px;
          text-align:center;
-       
-         height:40px;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         
          line-height:20px;
          border-right:1px solid #000;
      }
@@ -559,13 +589,12 @@ export default {
          float:left;
          font-size:14px;
          text-align:center;
-         
-         height:40px;
-         line-height:40px;
+          display: flex;
+         justify-content: center;
+         align-items: center;
+     
+         line-height:20px;
          border-right:1px solid #000;
-     }
-     .item-four-one-line{
-         line-height:40px;
      }
 }
 
@@ -622,6 +651,39 @@ export default {
          width:33%;
          float:left;
         height:20px;
+        font-size:14px;
+        line-height:20px;
+        text-align:center;
+        border-right:1px solid #000;
+        box-sizing:border-box;
+    }
+    .text-info{
+        line-height:20px;
+        font-size:14px;
+
+    }
+}
+
+.item-box-nine{
+    display: flex;
+    width:100%;
+    border:1px solid #000;
+    .item-seven-box{
+        width:20%;
+        float:left;
+        display: flex;
+        font-size:14px;
+        line-height:20px;
+        text-align:center;
+        border-right:1px solid #000;
+        box-sizing:border-box;
+        justify-content: center;
+        align-items: center;
+    }
+    .item-seven-boxt{
+         width:33%;
+         float:left;
+       
         font-size:14px;
         line-height:20px;
         text-align:center;
