@@ -100,9 +100,9 @@
 
              <template v-slot:item.btns="{ item }">
                <template >
-								<button class='button-s button-cancel' v-if="item.hdmc == '申请'&&isFQR(item)"  @click="cancelFn(item)">取消</button>
-								<button class='button-s' v-if="item.hdmc == '受理'&&isFQR(item)&&(item.sjywmc.indexOf('抵(买卖)') == -1||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是'))"  @click="revokeFn(item)">
-                  撤回</button>
+								<!-- <button class='button-s button-cancel' v-if="item.hdmc == '申请'&&isFQR(item)"  @click="cancelFn(item)">取消</button> -->
+								<button class='button-s button-cancel' v-if="lcArr.indexOf(item.hdmc)!=-1&&isFQR(item)&&(item.sjywmc.indexOf('抵(买卖)') == -1||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是'))"  @click="revokeFn(item)">
+                  撤件</button>
 							</template>
               <button  class='button-s' style="margin-left: 5px;" @click="goProcessFn(item)">进度</button>
 							<button class='button-s'  style="margin-left: 5px;" @click="goDetailFn(item)">详情</button>
@@ -157,7 +157,8 @@
       <div style='height:800px;background:#fff'>
         <div class='dialog-title'>电子证照</div>
         <div class='dialog-img'>
-          <img :src="'data:image/png;base64,'+shouwImgSrc"   />
+          <img :src="'data:image/png;base64,'+shouwImgSrc"  v-if='showImgBox' />
+          <div  id="demo" v-if='!showImgBox'></div>
         </div>
         <div class='dialog-button'>
           <button @click='showImg=false'>确定</button>
@@ -177,8 +178,8 @@ import img5 from '../../../assets/fuwu-3.png'
 import img6 from '../../../assets/xianfang.png'
 import { nameExit } from '@/pages/apply/name';
 
-
-
+import listHistoryFn from './list_history.js';
+import Pdfh5 from 'pdfh5';
 export default {
   name: "user",
   data() {
@@ -199,7 +200,7 @@ export default {
 					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '200px', value: 'btns' }
 				],
       imgHeaders:[
-          { text: '证件号码', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'certificateNumber' },
+          { text: '证件号码', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'bdcdjdydm' },
 					{ text: '证件类型', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'certificateType' },
 					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '100px', value: 'btns' }
       ],
@@ -225,9 +226,11 @@ export default {
 
       positionNumber:0,
       cardImgArr:[],
-  
+      cardList:['婚姻登记电子证照','营业执照','中华人民共和国房地产开发企业资质证书','中华人民共和国建筑工程施工许可证'
+      ,'中华人民共和国居民身份证'],
       showImg:false,
       shouwImgSrc:'',
+      showImgBox:false,
       isshowDIANZI:true,
 
       userdwlb:'',
@@ -237,18 +240,21 @@ export default {
         {text:'期房买卖(贷款)',router:'/list_qf',query:{ ywxh:17554},img:img5},
         {text:'期房买卖(全款)',router:'/list_qf',query:{ ywxh:15791},img:img5},
         {text:'存量房买卖(贷款)',router:'/list_clf',query:{ ywxh:17869},img:img6},
-        {text:'存量房买卖(全款)',router:'/list_clf',query:{ ywxh:17554},img:img6},
+        {text:'存量房买卖(全款)',router:'/list_clf',query:{ ywxh:15991},img:img6},
         {text:'现房买卖(全款)',router:'/list_xf',query:{ ywxh:15951},img:img2},
         {text:'现房买卖(贷款)',router:'/list_xf',query:{ ywxh:17709},img:img2},
-        {text:'期房抵押',router:'/list_qf',query:{ ywxh:15831},img:img6},
-        {text:'现房抵押',router:'/list_xf',query:{ ywxh:16031},img:img6},
-        {text:'存量房抵押',router:'/list_clf',query:{ ywxh:16071},img:img6},
-        {text:'期房抵押注销',router:'/list_qf',query:{ ywxh:15856},img:img6},
-        {text:'现房抵押注销',router:'/list_xf',query:{ ywxh:16036},img:img6},
-        {text:'存量房抵押注销',router:'/list_clf',query:{ ywxh:16076},img:img6},
+        {text:'在建工程抵押',router:'/list_qf',query:{ ywxh:15831},img:img6},
+        {text:'不动产抵押登记',router:'/list_xf',query:{ ywxh:16031},img:img6},
+        {text:'不动产抵押登记',router:'/list_clf',query:{ ywxh:16071},img:img6},
+        {text:'在建工程抵押注销',router:'/list_qf',query:{ ywxh:15856},img:img6},
+        {text:'现房抵押登记注销',router:'/list_xf',query:{ ywxh:16036},img:img6},
+        {text:'存量房抵押登记注销',router:'/list_clf',query:{ ywxh:16076},img:img6},
       ],
 
-      isshowTabdw:false
+      isshowTabdw:false,
+
+      lcArr:['申请','受理','交款','审批'],
+      	uuid:this.$bit.uuid(),
       
     };
   },
@@ -267,6 +273,8 @@ export default {
      this.userdwlb = res.dqdwlb
 
      this.initUserDw()
+
+     
   },
   methods:{
     inuser(){
@@ -330,15 +338,17 @@ export default {
          let pushData= []
         if(res.dqdwlb=='开发企业'){
            this.Maxright= 1080
-            pushData = ['期房买卖(贷款)','期房买卖(全款)','现房买卖(贷款)','现房买卖(全款)','现房抵押','期房抵押']
+            pushData = ['期房买卖(贷款)','期房买卖(全款)','现房买卖(贷款)','现房买卖(全款)','在建工程抵押']
+             this.imgdata.push( {text:'不动产抵押登记',router:'/list_xf',query:{ ywxh:16031},img:img6})
         }
         if(res.dqdwlb=='有房家庭'){
           this.Maxright= 1080
-            pushData = ['存量房买卖(贷款)','存量房买卖(全款)','现房买卖(贷款)','现房买卖(全款)','现房抵押','存量房抵押']
+            pushData = ['存量房买卖(贷款)','存量房买卖(全款)','现房买卖(贷款)','现房买卖(全款)']
+            this.imgdata.push( {text:'不动产抵押登记',router:'/list_clf',query:{ ywxh:16071},img:img6})
         }
         if(res.dqdwlb=='银行'){
           this.Maxright= 900
-          pushData= ['存量房抵押注销','现房抵押注销','期房抵押注销',]
+          pushData= ['现房抵押登记注销','存量房抵押登记注销','在建工程抵押注销',]
         }
         pushData.forEach(item=>{
             this.routerArr.forEach((itemt,index)=>{
@@ -347,7 +357,6 @@ export default {
               }
             })
           })
-        
       },
       showTabdw(){
         
@@ -364,6 +373,7 @@ export default {
            this.isshowDIANZI =false
         }
         this.isActive = '我的电子证照'
+        this.getImgBase()
        
       }else{
         this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
@@ -436,20 +446,82 @@ export default {
        
     },
 
-    //getImgBase
+    //国图电子证照查询
     getImgBase(){
-      // this.$http.post('/adiAllPost/bdc-dzzz-zzxx?grqch=王测试'+'&grzjhm=220524198908082211').then(res=>{
-
-      // })
-        this.$http.post('/adiAllPost/bdc-dzzz-zzxx',{grqch:'王测试',grzjhm:220524198908082211}).then(res=>{
-
+      this.$loading.show();
+      let obj = {
+        grqch:this.grInfo.grqch,
+        grzjhm:this.grInfo.dwinfo.zjhm
+      }
+        this.$http.post('/adiAllPost/bdc-dzzz-zzxx',obj).then(res=>{
+            this.cardImgArr = res.data
+            this.$loading.hide();
+            this.getimg()
+      }).catch(e=>{
+            this.getimg()
       })
+
+      
+    },
+    //系统内部电子证照
+     getimg(){
+      this.cardList.forEach((item,index)=>{
+        this.$loading.show();
+        setTimeout(()=>{
+          this.$http
+          .post("/adiAllPost/dsj-dzzz-zzxz", {
+            CertificateHolderCode: this.grInfo.dwinfo.zjhm,
+            CertificateNumber: '', //证照编号
+            CertificateType: item,
+          }).then(res=>{
+            if(res.dataList){
+                let obj = {
+                imgSrc:res.dataList[0].imgBase64,
+                name:res.dataList[0].certificateType,
+                certificateType:res.dataList[0].certificateType,
+                bdcdjdydm:res.dataList[0].certificateNumber,
+                fileFormat:'img'
+                }
+                this.cardImgArr.push(obj)
+                this.$loading.hide();
+            } 
+          })
+        },index*100)
+        
+      })
+      
+    },
+    
+    //将base64转换成可以查看的pdf流
+    base64ToArrayBuffer(base64) {
+       let binary_string = window.atob(base64);
+       let rawLength = binary_string.length;
+     
+       let array = new Uint8Array(new ArrayBuffer(rawLength))
+
+        for (var i = 0; i < rawLength; i++) {
+        array[i] = binary_string.charCodeAt(i)& 0xff;
+        }
+        return array;
     },
     
     //查看电子证照方法
     showCardImg(item){
       this.showImg =true
-      this.shouwImgSrc = item.imgSrc
+      if(item.fileFormat=='pdf'){
+        this.showImgBox = false
+        let blob = this.base64ToArrayBuffer(item.base64)
+        setTimeout(() => {
+        this.pdfh5 = new Pdfh5('#demo', {
+                    data:blob
+                });
+        }, 0);
+      }else{
+        this.showImgBox = true
+        this.shouwImgSrc = item.imgSrc
+      }
+      
+      
     },
 
     //交款即发证方法
@@ -477,12 +549,12 @@ export default {
     },
     async getListDataFn(){
       let getData = {
-				rows: this.pageData.pageSize,
-				page: this.pageData.currPageNo,
-				type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1 ? '' : 'company',
-				query: {...this.searchData}
+				pageSize: this.pageData.pageSize,
+				currPageNo: this.pageData.currPageNo,
+				//type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1 ? '' : 'company',
+				//query: {...this.searchData}
 			}
-      await this.$api.getHandleBussDataList(getData).then(async res=>{
+      await this.$http.post('/bms/search/pageSearch',getData).then(async res=>{
 				this.listData = res.rows;
         this.pageData.total = res.total
         this.pageData.pageTotal =res.pageTotal
@@ -495,7 +567,7 @@ export default {
     },
     isFQR(item) {
 			let isFQR = false;
-			if (item.hdmc == '申请' && (item.ywmcxh == '15781' || item.ywmcxh == '15931')) {
+			if (this.lcArr.indexOf(item.hdmc)!=-1 && (item.hddyxh == '15781' || item.hddyxh == '15931')) {
 				//预售\现售许可业务单独判断
 				let grqch = item.jd_grqch;
 				let zjhm = item.jd_zjhm;
@@ -504,13 +576,12 @@ export default {
 						isFQR = true;
 					}
 				}
-			} else if (item.xgrqllb && item.xgrqllb != '') {
-				let lsArr = item.xgrqllb.split(',');
-				let grqch = lsArr[0];
-				let zjhm = lsArr[1];
-				let qllb = lsArr[2];
-				let dwlb = lsArr[3];
-				let dwqch = lsArr[4];
+			} else if (item.xgrdwqc&&item.xgrqc&&item.xgrzjhm&&item.xgrdwjs) {
+				let grqch = item.xgrqc;
+				let zjhm = item.xgrzjhm;
+				let qllb = item.hdczqllb;
+				let dwlb = item.xgrdwjs;
+				let dwqch = item.xgrdwqc;
 				if (qllb != '限制权') {
 					if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm &&dwlb==this.grInfo.dwinfo.dwlb&&dwqch==this.grInfo.dwinfo.dwqch) {
 						isFQR = true;
@@ -528,26 +599,13 @@ export default {
 
     //撤回方法
     async revokeFn(item) {
-			await this.$confirm(`业务编号:${item.ywbh},确认撤回此业务?`, [
-				{ text: '暂不撤回' },
-				{
-					text: '确认撤回',
-					onPress: async () => {
-						await this.$loading.show();
-						await this.$api.ywRevoke({ ywbh: item.ywbh, ywmcxh: item.ywmcxh }).then(async res => {
-							await this.$loading.hide();
-							await this.$confirm('撤回成功!', [
-								{
-									text: '知道了',
-									onPress: async () => {
-										await this.getListDataFn();
-									}
-								}
-							]);
-						});
-					}
-				}
-			]);
+			if (item.llywmc.indexOf('现房') != -1) {
+				this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
+			} else if (item.llywmc.indexOf('期房') != -1) {
+				this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
+			} else if (item.llywmc.indexOf('存量房') != -1) {
+				this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
+			}
 		},
     //取消
 		async cancelFn(item) {
@@ -578,24 +636,32 @@ export default {
     //详情
 		async goDetailFn(item) {
 			await this.$loading.show();
-			if (item.llywmc.indexOf('预售许可') != -1) {
-				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-			} else if (item.llywmc.indexOf('现售许可') != -1) {
-				this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-			}else {
-				if(this.grInfo.dwinfo.dwlb=='资规局'||this.grInfo.dwinfo.dwlb=='住建/房管'||this.grInfo.dwinfo.dwlb=='法院'){
-					this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else if(item.xgrqllb.split(',')[3]=='经纪企业'&&item.sjywmc.indexOf('抵(抵押)')==-1&&item.jfjfz!='是'){
-					this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else if(item.llywmc.indexOf('现房')!=-1){
-					this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else if(item.llywmc.indexOf('期房')!=-1){
-					this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else if(item.llywmc.indexOf('存量房')!=-1){
-					this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else{
-					this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}	
+			if(item.llywmc.indexOf('测绘成果备案新建') != -1&&item.hdmc=='申请'){
+			  this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.hddyxh });
+			}else{
+				if (item.llywmc.indexOf('预售许可') != -1) {
+				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {
+					this.$bit.router.push('/detailys_jsjd', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				} else if (item.llywmc.indexOf('幢价格会商') != -1) {
+					this.$bit.router.push('/detailys_zjghs', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				} else if (item.llywmc.indexOf('现售许可') != -1) {
+					this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				} else {
+					if (this.$bit.isStaffFn({},item)==='是') {
+						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					} else if (item.xgrdwjs.indexOf('经纪企业') != -1 && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
+						this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					} else if (item.llywmc.indexOf('现房') != -1) {
+						this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					} else if (item.llywmc.indexOf('期房') != -1) {
+						this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					} else if (item.llywmc.indexOf('存量房') != -1) {
+						this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					} else {
+						this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					}
+				}
 			}
 		},
 
@@ -646,6 +712,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+@import './pdfh5.css';
 .contenta {
   
   width: 100%;
@@ -741,7 +808,7 @@ export default {
        position: absolute;
        top: 0px;
        left: 0px;
-       transition: left 1s;
+       transition: left 0.5s;
     }
     .item {
       float: left;
