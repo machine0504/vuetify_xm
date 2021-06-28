@@ -258,7 +258,7 @@ export default {
 			}
 		}
 		.lpb-div-content{
-			width: 1288px;
+			width: 100%;
 			display: flex;
 			justify-content: flex-start;
 			align-items: flex-start;

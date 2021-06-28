@@ -12,8 +12,6 @@
                     <div class='right' @click='enterUser'>用户中心</div>
                     <div class='right' @click='openWeb(3)'>操作指南</div> 
                     <div class='right highlight' >网站首页</div>
-                     
-                     
                 </div>
             
             </div>
@@ -194,6 +192,9 @@ export default {
     },
     async mounted(){
          this.dqCity = window.baseConfig.versionType
+         if(this.$route.query.suxiaodeng){
+             this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
+         }
          if(localStorage.getItem('_userinfo')){
               this.userInfo = JSON.parse(localStorage.getItem('_userinfo'))
          }
@@ -203,7 +204,9 @@ export default {
          }
          if(window.location.href.indexOf('http://yancheng.bit-service.com:8081/')!=-1){
              this.showJszw = true
-         }
+        }
+        
+        
     },
     methods:{
         infoInit(){
@@ -393,6 +396,7 @@ export default {
             await this.$bit.storage.setItem("deviceNo", deviceNo);
             await this.$bit.storage.setItem("deviceType", deviceType);
             await this.$bit.storage.setItem("isLogin", true);
+            await this.$bit.storage.setItem('_fromLogin', '/govlogin?suxiaodeng=1')
             await this.$bit.storage.setItem("isToken", JSON.parse(res).token);
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
@@ -464,9 +468,12 @@ export default {
         if(window.location.href.indexOf('http://yancheng.bit-service.com:8081/')!=-1){
             window.location.href = 'http://www.jszwfw.gov.cn/jsjis/front/login.do?uuid=WCxhaq4tCjl5'
         }else{
-            
         }
        
+    },
+
+    initgetTable(){
+        this.$http.post('/bms/search/pageSearch')
     },
     }
 }
