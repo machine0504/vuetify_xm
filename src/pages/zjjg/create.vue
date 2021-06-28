@@ -1,5 +1,5 @@
 <template>
-	<div class="page-zjjg" ref="pageZjjg">
+	<div class="page-zjjg" ref="pageZjjg" v-if="!isLoad">
 		<v-tabs
 			v-model="tab"
 			class="bit-tabs"
@@ -316,17 +316,30 @@ export default {
 		return {
 			nameExit,
 			formRules,
+			isLoad:true,
 			tabArr:[],
 			tab:'',
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
-			isLoad: true,
 			btnType:{},
-			je:''
+			je:'',
+			ywxh:'',
+			hddy:{},
+			ywbh:''
 		};
 	},
-	mounted() {
-		this.init()
+	async mounted() {
+		if (this.$route.query.ywbh && this.$route.query.ywxh) {
+			this.ywxh = this.$route.query.ywxh;
+			this.ywbh = this.$route.query.ywbh;
+			await this.init();
+		}else{
+			await this.$confirm('参数错误!', [
+				{
+					text: '知道了'
+				}
+			]);
+		}
 	},
 	methods: {
 		//初始化tab
@@ -338,12 +351,36 @@ export default {
 		},
 		//初始化
 		async init() {
-			this.btnTypeFn()
+			await this.$loading.show();
+			await this.getYwdyFn(async ()=>{
+				await this.getDetailDataFn(async()=>{
+					this.btnTypeFn()
+				})
+			})
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
-			
+			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
+				this.ywdy = res;
+				if (this.ywdy.ywxl.length == 0) {
+					this.ywdy.ywxl.push(this.ywdy.hddy);
+				}
+				if (callback) {
+					callback();
+				}
+			});
 		},
+		//获取业务详情
+		async getDetailDataFn(callback){
+			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
+				
+			})
+			if (callback) {
+				callback();
+			}
+		},
+		
+		
 		//按钮判断
 		btnTypeFn(){
 			this.isLoad = false;
