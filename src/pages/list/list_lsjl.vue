@@ -12,13 +12,13 @@
 		<!-- 查询 -->
 		<template>
 			<div class="search-div" ref="searchDiv">
-				<div class="r">
+				<!-- <div class="r">
 					<bit-input class="search-input" v-model="searchData.ywbh" auto-grow placeholder="请输入关键词搜索……"></bit-input>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
 					</v-btn>
-				</div>
+				</div> -->
 			</div>
 		</template>
 		<!-- 多选 -->
