@@ -383,7 +383,6 @@ const numUppercase = ( num ) => {
 //房屋分组
 const housesGroupFn = ( data ) => {
 	//去重
-	
 	let unique = function( arr ) {
 		for ( let j = 0, len = arr.length; j < len; j++ ) {
 			for ( let v = j + 1; v < len; v++ ) {
@@ -452,6 +451,24 @@ const housesGroupFn = ( data ) => {
 			return c;
 		} )
 	} )
+	if(!zhData.sfyx){
+		zhData.sfyx = '0';
+	}
+	zhData.dy.forEach(valDy=>{
+		if(!valDy.sfyx){
+			valDy.sfyx = '0';
+		}	
+		valDy.c.forEach(valC=>{
+			if(!valC.sfyx){
+				valC.sfyx = '0';
+			}	
+			valC.h.forEach(valH=>{
+				if(!valH.sfyx){
+					valH.sfyx = '0';
+				}	
+			})
+		})
+	})
 	return zhData;
 }
 

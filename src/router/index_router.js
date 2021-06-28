@@ -97,6 +97,30 @@ export default [{
         name: 'zjjg',
         component: () => import('@/pages/zjjg/index'),
     },
+		//建账户
+		{
+		    path: '/zjjg_create',
+		    name: 'zjjg_create',
+		    component: () => import('@/pages/zjjg/create'),
+		},
+		//收款
+		{
+		    path: '/zjjg_collect',
+		    name: 'zjjg_collect',
+		    component: () => import('@/pages/zjjg/collect'),
+		},
+		//付款
+		{
+		    path: '/zjjg_pay',
+		    name: 'zjjg_pay',
+		    component: () => import('@/pages/zjjg/pay'),
+		},
+		//平衡
+		{
+		    path: '/zjjg_balance',
+		    name: 'zjjg_balance',
+		    component: () => import('@/pages/zjjg/balance'),
+		},
     //endregion
 
 ]

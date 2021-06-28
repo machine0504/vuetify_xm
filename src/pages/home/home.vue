@@ -109,6 +109,21 @@
               ></v-img>
               <span class="icon-text">拆迁安置房办证</span>
             </v-col>
+						<v-col
+						  :cols="cols"
+						  align="center"
+						  justify="center"
+						  md="2"
+						  @click="()=>{$router.push('/list_qf?ywxh=18605')}"
+						>
+						  <v-img
+						    width="40"
+						    height="40"
+						    src="../../assets/iconYanCheng.png"
+						    lazy-src="../../assets/loading.gif"
+						  ></v-img>
+						  <span class="icon-text">资金监管</span>
+						</v-col>
             <!-- 查询图标 -->
 						<template v-if="versionType.indexOf('铜陵')!=-1||versionType.indexOf('盐城')!=-1">
 							<v-col
