@@ -68,7 +68,15 @@ export default {
 			this.selectVal = this.value?this.value:[];
 		}
 	},
-	watch:{},
+	watch:{
+		value(nVal,oVal){
+			if(this.radio){
+				this.selectVal = nVal?nVal:'';
+			}else{
+				this.selectVal = nVal?nVal:[];
+			}
+		}
+	},
 	methods: {
 		clickFn(item){
 			if(this.radio){

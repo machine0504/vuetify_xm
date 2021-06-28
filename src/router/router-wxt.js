@@ -199,6 +199,20 @@ export default [ {
 		meta: {
 			auth: true
 		}
+	},  {
+		path: '/list_zjjg_lpb',
+		name: 'list_zjjg_lpb',
+		component: ( ) => import( '@/pages/list/list_zjjg_lpb.vue' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/list_zjjg_xm',
+		name: 'list_zjjg_xm',
+		component: ( ) => import( '@/pages/list/list_zjjg_xm.vue' ),
+		meta: {
+			auth: true
+		}
 	},{
 		path: '/list_qf',
 		name: 'list_qf',
