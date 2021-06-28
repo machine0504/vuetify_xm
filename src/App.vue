@@ -446,7 +446,36 @@ export default {
 		fnScan() {
 			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			window.bitPlugins.bitScan().then(url => {
-					if (url.result.indexOf('bitscan') != -1) {
+				let urlObj = this.$bit.transformUrlToObj(url.result);
+					if(urlObj.SXBM){
+						//连云港 事项编码：SXBM 目前取值 LYGSXD 
+						//调用方法  人脸识别 plugins.bitKyc
+						if(urlObj.SXBM=='LYGSXD'){
+							window.bitPlugins.bitKyc({grqch:urlObj.XM,zjhm:urlObj.ZJHM}).then(async res=>{
+								await this.$loading.show();
+								await this.$api.postAdi('yth-sdx-rlsb-post',{
+									...urlObj,
+									RXZP:res.cameraImage,
+									SBJG:1
+								}).then(async res1=>{
+									await this.$loading.hide();
+									await this.$confirm('识别成功!',[{text:'知道了'}]);
+								})
+							}).catch(async err=>{
+								await this.$loading.show();
+								await this.$api.postAdi('yth-sdx-rlsb-post',{
+									...urlObj,
+									RXZP:err.cameraImage?err.cameraImage:'0',
+									SBJG:0
+								}).then(async res1=>{
+									await this.$loading.hide();
+									await this.$confirm(err.msg,[{text:'知道了'}]);
+								})
+							})
+						}else{
+							this.$confirm(`二维码无效!${url.result}`, [{ text: '知道了' }]);
+						}	
+					}else if (url.result.indexOf('bitscan') != -1) {
 						if (this.$route.path == '/index') {
 							this.$bit.router.push(url.result.split('bitscan')[1]);
 						} else {
@@ -456,8 +485,7 @@ export default {
 					} else {
 						this.$confirm(url.result, [{ text: '好的' }]);
 					}
-				})
-				.catch(err => {
+				}).catch(err => {
 					this.$message.error(err);
 				});
 		},

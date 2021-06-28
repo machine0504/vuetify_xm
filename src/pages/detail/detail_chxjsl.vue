@@ -1,21 +1,26 @@
 <template>
     <div class='page-detail'  ref="pageDetail">
         <v-tabs
-			ref="bitTabs"
-			v-model="tab"
-			class="bit-tabs"
-			dark
-			center-active
-			:centered="false"
-			:grow="false"
-			:prev-icon="undefined"
-			:next-icon="undefined"
-		  >
-                <v-tab  key="业务">
+        v-model="tab"
+        center-active left
+        @change='tabchange'
+        >
+        <v-tabs-slider color="#F6844A"></v-tabs-slider>
+        <v-tab   :value='0'>
 					<span>业务</span>
 				</v-tab>
-				<v-tab-item  key="业务">
-					<div class='tab-content'>
+         <v-tab  :value='1'>
+					<span>开发企业</span>
+				</v-tab>
+         <v-tab  :value='2'>
+					<span>楼盘表</span>
+				</v-tab>
+         <v-tab  :value='3'>
+					<span>附件资料</span>
+				</v-tab>
+        </v-tabs>
+        <div class='tab-iten-box'>
+          <div class='tab-content' v-if="tab==0">
 						<v-card outlined>
 					        <v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
@@ -24,7 +29,7 @@
 										disabled 
 										auto-grow 
 										label="业务编号" 
-										v-model="ywbh"
+										v-model="ywbht"
 									></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -32,7 +37,7 @@
 										disabled 
 										auto-grow 
 										label="业务大类名称" 
-										value="测试"
+										value="测绘成果备案新建"
 									></bit-input>
 								    </v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -40,21 +45,15 @@
 										disabled 
 										auto-grow 
 										label="业务细类名称" 
-										v-model="ywbh"
+										value="申请"
 									></bit-input>
 									</v-col>
 							    </v-row>
 							</v-card-text>
 						</v-card>
 					</div>
-				</v-tab-item>
 
-
-                <v-tab  key="开发企业">
-					<span>开发企业</span>
-				</v-tab>
-				<v-tab-item  key="开发企业">
-				  <div class='tab-content'>
+          <div class='tab-content' v-if="tab==1">
 						<v-card outlined>
 					        <v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
@@ -62,43 +61,38 @@
 									<bit-input 
 										disabled 
 										auto-grow 
-										label="业务编号" 
-										v-model="ywbh"
+										label="开发企业名称" 
+										v-model="kaifaqiye.grqch"
 									></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input 
 										disabled 
 										auto-grow 
-										label="业务大类名称" 
-										value="测试"
+										label="开发企业证件号码" 
+										v-model="kaifaqiye.zjhm"
 									></bit-input>
 								    </v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input 
 										disabled 
 										auto-grow 
-										label="业务细类名称" 
-										v-model="ywbh"
+										label="开发企业证件种类" 
+										v-model="kaifaqiye.zjlb"
 									></bit-input>
 									</v-col>
 							    </v-row>
 							</v-card-text>
 						</v-card>
-					</div>		
-				</v-tab-item>
-
-				<v-tab  key="楼盘表">
-					<span>楼盘表</span>
-				</v-tab>
-				<v-tab-item  key="楼盘表" class='test-im'>
-				  <div class='tab-contenttwo'>
-                      <div  style='height:100%;width:100%' ref="loupanbiaoDiv">
+					</div>
+           
+           <div class='tab-contenttwo' v-if="tab==2">
+            <div  style='height:100%;width:100%' ref="loupanbiaoDiv">
 						<v-container style="text-align:center;padding:0px;">
 							<v-container ref="topDiv">
 								<v-card>
 									<v-row  no-gutters class="pa-2" align="center" justify="center"  cols="12" style="">
-						<!-- {{ZXH}}幢 -->测试名称
+						<!-- {{ZXH}}幢 -->测绘新建楼盘
 									</v-row>
 									<v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
 									<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
@@ -114,7 +108,7 @@
 											</v-btn>
 										</v-col>
 										<v-col  class="pa-3" cols="4">
-											{{danYuanHao}} 单元
+											一单元
 											</v-col>
 										<v-col>
 											<v-btn fab @click="moveRight" x-small color="#77b5e9">
@@ -128,26 +122,19 @@
 									</v-touch>
 								</v-card>
 							</v-container>
-							<v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false" :height="carouselHeight" >
+							<v-carousel v-model="carouselModel" style='margin-top:15px' hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false" :height="carouselHeight" >
 								<v-carousel-item v-for="(items1,index1) in listData" :key="index1">
 									<v-container  v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
-									<v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
+									<v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;" no-gutters>
 										<v-col cols="3" style="border: solid 1px #d1d4d6;">
-										<v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
+										<v-col style="border:solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1[0].qsc}}层</v-col><!-- 层号 -->
 										</v-col>
-										<v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="">
+										<v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @mousedown='mouseEvent' @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="">
 										<v-col id="bbb" align="start" justify="center" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
-											<div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
-											<v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
-											</v-card>
-											<v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" >
-												<span class="spanZi">{{items2.fh}}</span>
-											</v-card>
-											<v-card color="" class="classCard" v-if="items2.choose && ((items2.syq == 'true'))" justify="center"  align="center">
-												<span class="spanZi">{{items2.fh}}</span>
-												
-							
-											</v-card>
+											<div @click='showInfo(items2)'  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1" :key="index2">
+												<v-card class="classCardWu2"  justify="center"  align="center">
+													<span class="spanZi">{{items2.fh}}</span>
+												</v-card>
 											</div>
 										</v-col>
 										</v-col>
@@ -157,36 +144,116 @@
 						</v-carousel>
 						</v-container>
 					</div>
-				  </div>	
-				</v-tab-item>
+				  </div>
 
-				<v-tab  key="附件资料">
-					<span>附件资料</span>
-				</v-tab>
-				<v-tab-item  key="附件资料">
-				    <div class='content'>
+          <div class='content' v-if="tab==3">
 						 <div class='info-box-item'>
 							<div class='info-title'><span></span>测绘数据上传</div>
 							<div class='info-file'>
 								<div class='upload-file' >
-									<img src="../../assets/excel.jpg" alt />
-									<div class='file-title'>测试文字</div>
+									<img src="../../assets/excel.jpg" alt @click='exportExclefILE' />
+									<div class='file-title' >{{wjxh.wjmc}}</div>
 								</div>
 							</div>
-                        </div>
+              </div>
 					</div>	
-				</v-tab-item>
-
-
-        </v-tabs>
+        </div>
         <div class='bottom-button'>
-			<div >
-				<v-btn   class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652">
-    							审核通过
-    		</v-btn>
-			</div>
-			
-		</div>
+		  	  <div >
+        
+           <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" depressed @click='submitEncodeed'>
+                    赋码
+          </v-btn>
+          <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='submitNem'>
+                    提交管理部门审核
+          </v-btn>
+         
+		      </div>  
+		    </div>
+
+        <v-dialog v-model="dialogFWXX" scrollable max-width="90%">
+                <v-card>
+                  <v-card-title>房屋信息</v-card-title>
+                  <v-divider></v-divider>
+                  <v-card-text style="height: 300px;">
+                    <v-radio-group  column>
+                    
+                      <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          登记单元代码：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                            {{infoObJ.fbm}}
+                          </v-col>
+                      </v-row>
+                        <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          坐落：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                        {{infoObJ.zl}}
+                          </v-col>
+                      </v-row>
+                      <v-row v style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          建筑结构：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                        {{infoObJ.jzjg}}
+                          </v-col>
+                      </v-row>
+                      <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          规划用途：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                        {{infoObJ.ghyt}}
+                          </v-col>
+                      </v-row>
+                      <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          房屋类型：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                        {{infoObJ.fwlx}}
+                          </v-col>
+                      </v-row>
+                      <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          房屋性质：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                          {{infoObJ.fwxz}}
+                          </v-col>
+                      </v-row>
+                      <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          建筑面积：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                          {{infoObJ.jzmj}}
+                          </v-col>
+                      </v-row>
+                      <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                          <v-col cols="5" class="text-left">
+                          套内建筑面积：
+                          </v-col>
+                          <v-col cols="7" class="text-right">
+                          {{infoObJ.tnjzmj}}
+                          </v-col>
+                      </v-row>
+                    
+                    </v-radio-group>
+                  </v-card-text>
+                  <v-divider></v-divider>
+                  <v-card-actions>
+                  
+                    <v-btn color="blue darken-1" text @click="dialogFWXX = false">确定</v-btn>
+                  </v-card-actions>
+                </v-card>
+        </v-dialog> 
+
+          
     </div>
 </template>
 
@@ -197,15 +264,19 @@ import VueTouch from 'vue-touch'
 Vue.use(VueTouch, {name: 'v-touch'})
 import animate from 'animate.css'
 Vue.use(animate)
-
+import { getZjList } from "@/common/getZjList";
 export default {
     name:"detail_chxjsl",
+    components: {
+				
+			},
     data(){
         return{
-            tab:'业务',
-			ywbh:'测试',
-
-			listData:[],
+            tab:'开发企业',
+			      ywbh:'',
+       
+            yjnr:"",
+			      listData:[],
             carouselModel: 0,
             zlName:'',
             animateIn:'',
@@ -219,77 +290,187 @@ export default {
                 y:null,
                 timeStemp:null
           },
-           ifChangeDanyuan:true,
-           obj:{
-               dqdwlb: "开发企业",
-                dscs: "",
-                dwxh: 3831,
-                dxcs: "",
-                ghyt1: "",
-                ghyt2: "",
-                grqch: "铜陵市小开发公司",
-                hdjdydm: "",
-                jgrq: "",
-                jyywzmzsh: "",
-                jzhwzht: 2,
-                jzjg1: "",
-                jzjg2: "",
-                jzjg3: "",
-                jzwjbjg: "",
-                jzwjbyt: "",
-                lh: "1",
-                ljx: "淮河大道",
-                lxh: "",
-                sfxs: true,
-                uuid: "pq94kddda79480a",
-                xmmc: "淮河小区测试03",
-                xq: "淮河小区测试03",
-                ywxh: "15791",
-                zcs: "",
-                zhbm: "",
-                zhdjdydm: "淮河大道淮河小区测试031",
-                zjhm: "1111111",
-                zl: "淮河大道淮河小区测试031",
-                zts: "",
+            startPos:{
+            x:null,
+            y:null,
+            time:null
             },
+           ifChangeDanyuan:true,
+           
+
+			ywbht:"",
+ 
+			dialogFWXX:false,
+			infoObJ:{
+				zl:"",
+				fwlx:"",
+				fwxz:'',
+				ghyt:''
+			},
+			kaifaqiye:{
+                grqch:"",
+                zjhm:'',
+                zjlb:'',
+            },
+      hdxh:'',
+      showSubmitBtn:false,
+       wjxh:{}
         }
+        
+      
     },
-	mounted(){
-	this.testmethod()
+	
+	 mounted(){
+    this.$loading.show()
+	  this.ywbht = this.$route.query.ywbh
+    
+    
+	  this.getDetailDataFn()
+    this.initExcel(this.ywbht)
 	},
     methods:{
-        init(){
+    initExcel(ywbh){
+      this.$http.post('/chcgba/ywsjwjhx',{
+        ywbh:ywbh
+      }).then(res=>{
+        console.log(res)
+         this.wjxh = res[0]
+         
+      })
+    },
+    //将数据提交给管理部门
+    submitNem(){
+      let that =this
+       this.$http.post('/chcgba/vilidateChBdcdyh',{
+         ywxh:this.hdxh,
+         ywbh:this.ywbht
+       }).then(res=>{
+            that.$http.post('/workflow/submit',{
+            yijian:'同意',
+            hdxh:that.hdxh,
+            ywbh:that.ywbht
+          }).then(res=>{
+            that.$message.success("提交成功")
+            that.$router.push('/index')
+          })
+      }).catch(err=>{
         
-        },
-        
-		 testmethod(){
-             let that = this
-            this.$http.post("/businesslpb/getlpb", this.obj).then(res => {
-            console.log("getlpb=====");
-            console.log(res);
-            this.listData = this.$bit.housesGroupFn(res.lpb).dy;
-            for(let i=0;i<20;i++){
-                this.listData[this.danyuanIndex].c.push(this.listData[this.danyuanIndex].c[0])
-            }
-            console.log("listData=====");
-            console.log(this.listData);
-		
-            this.danYuanHao = this.listData[this.danyuanIndex].dy;
-                let timer = setTimeout(()=>{
-				clearTimeout(timer);
-                this.btnTypeFn()
-			},2000)
-           });
-        },
+      })
+       
+    },
+     exportExclefILE(){
+       
+       if(this.wjxh.wjxh!=undefined){}else{
 
+       }
+            this.$http.get('/file/getExcel?wjxh='+this.wjxh.wjxh).then(res=>{
+                console.log(res)
+                if(res.excelDate!=null&&res.excelDate!=undefined){
+                  this.saveData(res.excelDate,res.fileName)
+                }else{
+                    this.$message.error('导出文件失败')
+                }
+            })
+        },
+    saveData(data, filename) {
+              let byteString = atob(data); //base64 解码
+              let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
+              let intArray = new Uint8Array(arrayBuffer); //创建视图
+                for (let i = 0; i < byteString.length; i++) {
+                    intArray[i] = byteString.charCodeAt(i);
+                }
+              let blob =  new Blob([intArray],{type: "application/vnd.ms-excel;charset=utf-8;"})
+              let objectUrl = URL.createObjectURL(blob);
+              let aLink =  document.createElement('a');//新添加的  尝试
+              let evt = document.createEvent("HTMLEvents");
+              evt.initEvent("click",true,true);
+              aLink.download = filename;//新添加的  尝试
+              aLink.href=objectUrl;
+              aLink.click() 
+              document.body.removeChild(aLink)
+        },
+    //赋码方法
+    submitEncodeed(){
+      this.$http.post('/chcgba/chcgfm',{
+         ywxh:this.hdxh,
+         ywbh:this.ywbht
+       }).then(res=>{
+         this.$message.success('以完成赋码,请提交管理部门')
+      })
+    },
+		tabchange(e){
+      console.log(e)
+			if(e==2){
+				this.btnTypeFn()
+			}
+		},
+    mouseEvent(event){
+      event.preventDefault()
+    },
+
+    showInfo(item){
+      this.infoObJ = item
+			this.dialogFWXX =true
+		},
+  
+		 getDetailDataFn() {
+            this.listData= []
+            this.$api.queryDetailData({ ywbh: this.ywbht }).then(res=>{
+				    this.kaifaqiye = res.jd_gr[0]
+            let arr = res.jd_f.zhlist[0].hlist
+            this.hdxh = res.ywxh
+            console.log( this.hdxh)
+            let arrIndex = []
+                arr.forEach(item=>{
+                    if(arrIndex.indexOf(item.qsc)==-1){
+                         arrIndex.push(item.qsc)
+                    }
+               })
+               let objT  = {}
+               let maxNumber = 0
+               for(let i = 0;i<arrIndex.length;i++){
+                 for(let j=i;j<arrIndex.length;j++){
+                   if(arrIndex[i]<arrIndex[j]){
+                     maxNumber=arrIndex[j];
+                        arrIndex[j]=arrIndex[i];
+                        arrIndex[i]=maxNumber;
+                   }
+                 }
+               }
+               console.log(arrIndex)
+               arrIndex.forEach(item=>{
+                   objT[item] = []
+               })
+               arr.forEach(item=>{
+                  objT[item.qsc].push(item)
+               })
+
+               let showObj= {
+                   c:[]
+               }
+              arrIndex.forEach(item=>{
+                 showObj.c.push(objT[item])
+               })
+                
+               this.listData.push(showObj)
+               this.ishow = true
+               this.$loading.hide()
+
+               //循环遍历出所有楼层号
+              
+            })
+			
+        },
+        
 		btnTypeFn(){
 			//动态设置高度
 			let timer = setTimeout(()=>{
 				clearTimeout(timer);
-				    console.log( this.$refs.loupanbiaoDiv)
-					this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight-12;
+        console.log(this.$refs.loupanbiaoDiv.offsetHeight)
+					this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight  ;
            },0)
 		},
+    
 		//楼盘表方法
         add(){
         if(this.listData.length < 2){//单元数量少于2时，不切换
@@ -321,6 +502,7 @@ export default {
      
        },
        start (event) {
+       
         let tabbarRef = this.$refs.tabbarRef;
         let touchS = event.targetTouches[0]; //touches数组对象获得屏幕上所有的touch，取第一个touch
         this.startPos.x = touchS.pageX;//取第一个touch的坐标值  
@@ -328,18 +510,52 @@ export default {
         this.startPos.time = new Date();//取第一个touch的坐标值  
         },
         move (event) {
+         
             //当屏幕有多个touch或者页面被缩放过，就不执行move操作
             if(event.targetTouches.length > 1 || event.scale && event.scale !== 1) return;
         },
         end (event) {
+            
             let touchE = event.changedTouches[0];
             this.endPos.x = touchE.pageX; 
             this.endPos.y = touchE.pageY;
             this.endPos.timeStemp = new Date();
             let direction = this.getDirection(this.startPos.x, this.startPos.y, this.endPos.x, this.endPos.y);
         },
+        getAngle(angx, angy) {
+            return Math.atan2(angy, angx) * 180 / Math.PI;
+        },
+         getDirection(startx, starty, endx, endy) {
+            var angx = endx - startx;
+            var angy = endy - starty;
+            var result = 0; //默认标记没有滑动
+            //如果滑动距离太短
+            if (Math.abs(angx) < 2 && Math.abs(angy) < 2) {
+                return result;
+            }
+            var angle = this.getAngle(angx, angy);
+            if (angle >= -135 && angle <= -45) {
+                console.log("向上");
+                result = 1; //向上
+            } else if (angle > 45 && angle < 135) {
+                console.log("向下");
+                result = 2; //向下
+            } else if ((angle >= 135 && angle <= 180) || (angle >= -180 && angle < -135)) {
+                console.log("向左");
+                // if(this.ifChangeDanyuan == true){//向左滑到底切换单元
+                //   this.add();
+                // }
+            } else if (angle >= -45 && angle <= 45) {
+                console.log("向右");
+                // if(this.ifChangeDanyuan == true){//向右滑到底切换单元
+                //   this.reduce();
+                // }
+            }
+            return result;
+          },
         listScroll($event) {               
-            var _this = this                 
+            var _this = this   
+             
             this.ifChangeDanyuan = false;
             if ((parseInt($event.target.clientWidth) + parseInt($event.target.scrollLeft)) === parseInt($event.target.scrollWidth)) 
             {                  
@@ -410,20 +626,20 @@ export default {
 }
 
 
-::v-deep .v-tabs{
-    height: calc(100% - 60px);
-}
+
 .tab-content{
 	margin-top: 4px;
 	margin-bottom: 8px;
 	position: relative;
+  padding: 0 10px;
 }
 .tab-contenttwo{
 	margin-top: 4px;
 	margin-bottom: 8px;
 	position: relative;
-	height: 100%;
+	height: 100% ;
 	width: 100%;
+  padding: 0 10px;
 }
 
 //楼盘表样式
@@ -447,6 +663,7 @@ export default {
   width: 100px;
   margin-right: 10px;
   margin-top: 12px;
+  cursor: pointer;
 }
 .topClass{
   margin-top:-15px;
@@ -535,21 +752,24 @@ export default {
 
 
 ::v-deep .no-gutters{
-	height: calc(100% -120px);
+	height: calc(100% -140px);
 	padding: 0px;
 }
 ::v-deep .v-window-item{
 	height: 100%;
+	padding: 0px !important;
 }
 ::v-deep .v-window__container{
 	overflow-y: hidden !important;
+	padding: 0px !important;
+}
+::v-deep .container{
+	padding: 0px !important;
 }
 //楼盘表样式结束
 
 //文件列表样式
 
-       
-        
         
         .info-box-item{
             height: 172px;
@@ -608,16 +828,16 @@ export default {
                    .file-title{
                        position: absolute;
                        bottom: -30px;
-                       left: 50%;
+                       left: -10px;
                        height: 30px;
-                       text-align: center;
+                       text-align: left;
                        font-size: 16px;
                        line-height: 30px;
                        width: 200px;
                        overflow:hidden;
                        text-overflow:ellipsis;
                         white-space:nowrap;
-                       transform: translate(-50%,0);
+                       
                    }
                    .delete-img{
                         position: absolute;
@@ -633,5 +853,14 @@ export default {
         }
         
     
-
+.v-tab--active{
+			background-color: #FFF2E8!important;
+			color:#F6844A!important;
+		}
+.tab-iten-box{
+  height: calc(100% - 140px);
+  margin-top: 5px;
+  border-top:2px solid  rgba(0, 0, 0, 0.12); ;
+  padding-top: 5px;
+}
 </style>

@@ -102,7 +102,6 @@ service.interceptors.request.use(async config => {
 
 //响应之后
 service.interceptors.response.use(async response => {
-	//console.log('返回数据:',response)
 	if (response.config&&response.config.url && response.config.url.endsWith('.json')) {
 		return Promise.resolve(response.data);
 	} else {
@@ -159,6 +158,9 @@ service.interceptors.response.use(async response => {
 		}
 	}
 }, async error => {
+	if(window.baseConfig.versionType.indexOf('连云港')!=-1){
+		alert(JSON.stringify(error))
+	}
 	if(error.config&&error.config['currentPath'] == Router.history.current.fullPath){
 		await Vue.prototype.$loading.hide();
 		if (error.config['errorHandle'] == false) {

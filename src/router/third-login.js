@@ -28,5 +28,11 @@ export default [
 		path: '/third-login-ycs-mobile',
 		name: 'third-login-ycs-mobile',
 		component: () => import('@/pages/thirdLogin/third-login-ycs-mobile')
+	},
+	//北海市
+	{
+		path: '/third-login-bh-mobile',
+		name: 'third-login-bh-mobile',
+		component: () => import('@/pages/thirdLogin/third-login-bh-mobile')
 	}
 ]

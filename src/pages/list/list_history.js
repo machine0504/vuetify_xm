@@ -13,6 +13,9 @@ export default {
 			_this.searchData.zjhm = _this.grInfo.dwinfo.zjhm;
 			_this.searchData.dqdwlb = _this.grInfo.dwinfo.dwlb;
 		}
+		let size = Math.ceil(window.innerHeight / 50) + 2;
+		console.log('pagesize', size);
+		_this.tablePageData.pageSize = size > 5 ? size : 5;
 		await this.headersFn();
 		await this.pageSetAreaShowFn();
 		await this.getListDataFn();
@@ -35,7 +38,7 @@ export default {
 			},
 			searchArea:{
 				show:true,
-				keywordArr:[{label:'业务编号',value:'ywbh'}]
+				keywordArr:[{label:'',value:'keyword',placeholder:'请输入关键词搜索……'}]
 			},
 			switchArea:{
 				show:false
@@ -49,15 +52,27 @@ export default {
 	},
 	//页面区域高度设置
 	pageSetAreaHeightFn:function(){
-		let scrollRefH = _this.$refs.scrollRef.offsetHeight,
-				tipRefH = _this.$refs.tipRef.offsetHeight,
-				searchRefH = _this.$refs.searchRef.offsetHeight,
-				switchRefH = _this.$refs.switchRef.offsetHeight,
-				btnRef = _this.$refs.btnRef.offsetHeight;
+		let scrollRefH = _this.$refs.scrollRef?_this.$refs.scrollRef.offsetHeight:0,
+				tipRefH = _this.$refs.tipRef?_this.$refs.tipRef.offsetHeight:0,
+				searchRefH = _this.$refs.searchRef?_this.$refs.searchRef.offsetHeight:0,
+				switchRefH = _this.$refs.switchRef?_this.$refs.switchRef.offsetHeight:0,
+				btnRef = _this.$refs.btnRef?_this.$refs.btnRef.offsetHeight:0;
 		_this.$refs.contentRef.style.height = `calc(100% - ${scrollRefH}px)`;
 		_this.$refs.resultRef.style.height = `calc(100% - ${scrollRefH+tipRefH+searchRefH+switchRefH+btnRef}px)`;
 		_this.resultRefH = _this.$refs.resultRef.offsetHeight;
-		console.log(scrollRefH,tipRefH,searchRefH,switchRefH,btnRef,_this.$refs.resultRef.offsetHeight)
+		if(_this.$bit.deviceType==='PC'){
+			try{
+				_this.$refs.bitTable2Ref.$el.querySelector('.v-data-table__wrapper').style.width = `calc(100% + 17px)`;
+			}catch(e){
+				//TODO handle the exception
+			}
+		}else{
+			try{
+				_this.$refs.bitTable2Ref.$el.querySelector('.v-data-table__wrapper').style.width = `100%`;
+			}catch(e){
+				//TODO handle the exception
+			}
+		}
 	},
 	//列表头部
 	headersFn:function(){
@@ -72,16 +87,34 @@ export default {
 	},
 	//获取列表数据
 	getListDataFn:async function(){
-		let getData = {
-			rows: _this.tablePageData.pageSize,
-			page: _this.tablePageData.currPageNo,
-			type: _this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1 ? '' : 'company',
-			query: {..._this.searchData}
+		let esObj = {
+			query: _this.searchData.keyword,
+			currPageNo : _this.tablePageData.currPageNo,
+			pageSize : _this.tablePageData.pageSize
 		}
-		await _this.$api.getHandleBussDataList(getData).then(async res=>{
-			_this.listData = res.rows;
-			_this.listLoad = false;
+		console.log(esObj)
+		await _this.$http.post('/bms/search/pageSearch',esObj).then(async res=>{
+			if(_this.tablePageData.currPageNo==1){
+				_this.listData = res.rows;
+			}else{
+				_this.listData = [..._this.listData,...res.rows];
+			}
+			console.log(_this.listData)
 			_this.isLoad = false;
+			_this.listLoad = false;
 		})
 	}
+	// getListDataFn:async function(){
+	// 	let getData = {
+	// 		rows: _this.tablePageData.pageSize,
+	// 		page: _this.tablePageData.currPageNo,
+	// 		type: _this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1 ? '' : 'company',
+	// 		query: {..._this.searchData}
+	// 	}
+	// 	await _this.$api.getHandleBussDataList(getData).then(async res=>{
+	// 		_this.listData = res.rows;
+	// 		_this.listLoad = false;
+	// 		_this.isLoad = false;
+	// 	})
+	// }
 }

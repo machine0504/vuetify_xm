@@ -1,6 +1,7 @@
 /* eslint-disable */
 import axios from 'axios';
-const storage = window.localStorage||localStorage;
+import { type } from 'jquery';
+const storage = window.localStorage || localStorage;
 
 const pluginsFn = (versionType) => {
 	let plugins = {};
@@ -12,7 +13,7 @@ const pluginsFn = (versionType) => {
 			return new Promise((resolve, reject) => {
 				if (window.cordova) {
 					window.cordova.plugins.KYCPlugin.kyc(kycObjData, function (res) {
-						JSON.parse(res).cameraImage=JSON.parse(res).data.image.image_best
+						JSON.parse(res).cameraImage = JSON.parse(res).data.image.image_best
 						resolve(JSON.parse(res))
 					}, function (err) {
 						reject(err);
@@ -72,21 +73,21 @@ const pluginsFn = (versionType) => {
 				Vue.prototype.$message.error('请在app中分享')
 			}
 		},
-		//清除缓存
-		plugins.bitCacheClear = async () => {
-			return new Promise((resolve, reject) => {
-				if (window.CacheClear) {
-					window.CacheClear(res => {
-						resolve(res);
-					}, err => {
-						reject(err);
-					})
-				} else {
-					reject('window.CacheClear 不存在');
-				}
-			})
-		}
-  
+			//清除缓存
+			plugins.bitCacheClear = async () => {
+				return new Promise((resolve, reject) => {
+					if (window.CacheClear) {
+						window.CacheClear(res => {
+							resolve(res);
+						}, err => {
+							reject(err);
+						})
+					} else {
+						reject('window.CacheClear 不存在');
+					}
+				})
+			}
+
 	}
 
 	//铜陵市 皖事通
@@ -225,12 +226,18 @@ const pluginsFn = (versionType) => {
 							cardId: kycObj.zjhm
 						}
 					});
-					window.bridge.call('BusinessApi.doSocialLiving', data, (response) => {
+					window.bridge.call('BusinessApi.doSuFaceLiving', js_sdk_lyg_config, (response) => {
 						let res = JSON.parse(response);
 						if (res.code == '0000') {
-							if (res.data.resultStatus == "9000") {
-								res.msg = '活体核验成功';
-								resolve(res)
+							if (res.data.authStatus === true || res.data.authStatus === 'true') {
+								if (res.data.card_name == kycObj.grqch && res.data.card_id == kycObj.zjhm) {
+									res.cameraImage = res.data.card_photo;
+									res.msg = '活体核验成功';
+									resolve(res)
+								} else {
+									res.msg = '活体核验失败,人员信息不一致!';
+									reject(res)
+								}
 							} else {
 								res.msg = '活体核验失败';
 								reject(res)
@@ -244,6 +251,34 @@ const pluginsFn = (versionType) => {
 				}
 			});
 		};
+		// plugins.bitKyc = async (kycObj) => {
+		// 	return new Promise(async (resolve, reject) => {
+		// 		if (window.bridge) {
+		// 			let data = Object.assign(js_sdk_lyg_config, {
+		// 				data: {
+		// 					actualName: kycObj.grqch,
+		// 					cardId: kycObj.zjhm
+		// 				}
+		// 			});
+		// 			window.bridge.call('BusinessApi.doSocialLiving', data, (response) => {
+		// 				let res = JSON.parse(response);
+		// 				if (res.code == '0000') {
+		// 					if (res.data.resultStatus == "9000") {
+		// 						res.msg = '活体核验成功';
+		// 						resolve(res)
+		// 					} else {
+		// 						res.msg = '活体核验失败';
+		// 						reject(res)
+		// 					}
+		// 				} else {
+		// 					reject(`${res.msg}`);
+		// 				}
+		// 			});
+		// 		} else {
+		// 			reject('dsbridge 不存在')
+		// 		}
+		// 	});
+		// };
 		//扫描
 		plugins.bitScan = async () => {
 			return new Promise(async (resolve, reject) => {
@@ -330,53 +365,53 @@ const pluginsFn = (versionType) => {
 								let data = {};
 								data.appId = APPID;
 								//手机号码
-								data.mobileNo =Base64.encode( JSON.parse(storage.getItem('_userinfo')).lxdh )
+								data.mobileNo = Base64.encode(JSON.parse(storage.getItem('_userinfo')).lxdh)
 								//获取人脸认证图片
 								axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
-								.then((res2) => {
-									res.cameraImage = "";
-									res.msg = '活体核验成功';
-									if(res2.data){
-										if(res2.data.data){
-											if(res2.data.data.base64Image){
-												res.cameraImage = res2.data.data.base64Image;
+									.then((res2) => {
+										res.cameraImage = "";
+										res.msg = '活体核验成功';
+										if (res2.data) {
+											if (res2.data.data) {
+												if (res2.data.data.base64Image) {
+													res.cameraImage = res2.data.data.base64Image;
+												}
 											}
 										}
-									}
-									resolve(res)
-								})
-								.catch((error) => {
-									Vue.prototype.$message.error(error+';未获取到实名认证截图')
-									res.cameraImage = "";
-									res.msg = '活体核验成功';
-									resolve(res)
-								});
+										resolve(res)
+									})
+									.catch((error) => {
+										Vue.prototype.$message.error(error + ';未获取到实名认证截图')
+										res.cameraImage = "";
+										res.msg = '活体核验成功';
+										resolve(res)
+									});
 							} else if (res.code === CODE.VALID_TIME) {// 已⼈脸核验，且在有效期内
 								let Base64 = require('js-base64').Base64
 								let data = {};
 								data.appId = APPID;
 								//手机号码
-								data.mobileNo =Base64.encode( JSON.parse(storage.getItem('_userinfo')).lxdh )
+								data.mobileNo = Base64.encode(JSON.parse(storage.getItem('_userinfo')).lxdh)
 								//获取人脸认证图片
 								axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
-								.then((res2) => {
-									res.cameraImage = "";
-									res.msg = '活体核验成功';
-									if(res2.data){
-										if(res2.data.data){
-											if(res2.data.data.base64Image){
-												res.cameraImage = res2.data.data.base64Image;
+									.then((res2) => {
+										res.cameraImage = "";
+										res.msg = '活体核验成功';
+										if (res2.data) {
+											if (res2.data.data) {
+												if (res2.data.data.base64Image) {
+													res.cameraImage = res2.data.data.base64Image;
+												}
 											}
 										}
-									}
-									resolve(res)
-								})
-								.catch((error) => {
-									Vue.prototype.$message.error(error+';未获取到实名认证截图')
-									res.cameraImage = "";
-									res.msg = '活体核验成功';
-									resolve(res)
-								});
+										resolve(res)
+									})
+									.catch((error) => {
+										Vue.prototype.$message.error(error + ';未获取到实名认证截图')
+										res.cameraImage = "";
+										res.msg = '活体核验成功';
+										resolve(res)
+									});
 							} else {
 								// 其他情况
 								res.msg = '活体核验失败';
@@ -460,7 +495,7 @@ const pluginsFn = (versionType) => {
 							}
 						}
 					)
-				}else{
+				} else {
 					//其他平台
 					reject("请从'我的盐城APP'进入")
 				}
@@ -468,9 +503,60 @@ const pluginsFn = (versionType) => {
 		}
 
 	}
+	//北海市 珠海E登
+	if (versionType.indexOf('北海') != -1) {
+		//扫描
+		plugins.bitScan = async () => {
+			return new Promise(async (resolve, reject) => {
+				if (typeof openQRScan !== "undefined") {
+					return openQRScan()
+				}
+				else if (typeof androidjs !== "undefined") {
+					return androidjs.openQRScan()
+				}
+				window.qrCodeScanCallBack = function (result) {
+					alert('bhscan:'+result)
+					resolve(result)
+				}
+			});
+		};
+		//相机功能
+		plugins.camera = async () => {
+			return new Promise(async (resolve, reject) => {
+				if (typeof opencamera !== "undefined") {
+					opencamera('albumCallback');
+				} else if (typeof androidjs !== "undefined") {
+					androidjs.opencamera('albumCallback');
+				}
+				window.albumCallback = function (base64) {//单张上传 
+					$scope.base64 = "data:image/jpeg;base64," + base64;
+					resolve($scope.base64)
+				};
+			})
+		};
+		//相册功能
+		plugins.album = async () => {
+			return new Promise(async (resolve, reject) => {
+				if (typeof openalbum !== "undefined") {
+					openalbum('albumArrayCallback');
+				} else if (typeof androidjs !== "undefined") {
+					androidjs.openalbum('albumArrayCallback');
+				}
+				window.albumArrayCallback = function (base64Array) {//多张上传 
+					$scope.base64Array = JSON.parse(base64Array);
+					if ($scope.base64Array.length === 0) {
+						funcService.goToast("未选择照片");
+						return;
+					}
+					resolve($scope.base64Array)
+				};
+			})
+		}
+
+	}
 
 	//清除缓存
-	plugins.bitCacheClear =  () => {
+	plugins.bitCacheClear = () => {
 		return new Promise((resolve, reject) => {
 			if (window.CacheClear) {
 				window.CacheClear(res => {

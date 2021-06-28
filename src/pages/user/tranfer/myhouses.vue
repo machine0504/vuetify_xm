@@ -264,7 +264,14 @@ export default {
 		},
 		//查看房屋
 		housesDetail(item) {
-			this.$router.push({path: "/housesDetail",query: { item: item }});
+			if(this.$route.query.isSuxiaodeng){
+				let text = JSON.stringify(item)
+				sessionStorage.setItem('houseInfoSu',text)
+				this.$router.push({path:'/user/housedetailesu',query:{item:item}})
+			}else{
+
+				this.$router.push({path: "/housesDetail",query: { item: item }});}
+			
 		}
 
 	}

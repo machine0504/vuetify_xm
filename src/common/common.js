@@ -140,20 +140,45 @@ const retrunRouterParamId = ( param ) => {
 const router = {
 	push: ( path, data, session ) => {
 		if ( data == void 0 ) {
+			if(path=='/list_lsjl'&&(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('盐城')!=-1)){
+				Router.push( {
+					path: '/list_history',
+				} )
+			}else{
+				Router.push( {
+					path: path
+				} )
+			}
 			Router.push( {
 				path: path
 			} )
 		} else {
 			if ( session === true ) {
-				Router.push( {
-					path: path,
-					query: retrunRouterParamId( data )
-				} )
+				if(path=='/list_lsjl'&&(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('盐城')!=-1)){
+					Router.push( {
+						path: '/list_history',
+						query: retrunRouterParamId( data )
+					} )
+				}else{
+					Router.push( {
+						path: path,
+						query: retrunRouterParamId( data )
+					} )
+				}
+				
 			} else {
-				Router.push( {
-					path: path,
-					query: data
-				} )
+				if(path=='/list_lsjl'&&(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('盐城')!=-1)){
+					Router.push( {
+						path: '/list_history',
+						query: data
+					} )
+				}else{
+					Router.push( {
+						path: path,
+						query: data
+					} )
+				}
+				
 			}
 		}
 	},
@@ -165,20 +190,42 @@ const router = {
 	},
 	replace: ( path, data, session ) => {
 		if ( data == void 0 ) {
-			Router.replace( {
-				path: path
-			} )
+			if(path=='/list_lsjl'&&(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('盐城')!=-1)){
+				Router.replace( {
+					path: '/list_history'
+				} )
+			}else{
+				Router.replace( {
+					path: path
+				} )
+			}
+			
 		} else {
 			if ( session === true ) {
-				Router.replace( {
-					path: path,
-					query: retrunRouterParamId( data )
-				} )
+				if(path=='/list_lsjl'&&(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('盐城')!=-1)){
+					Router.replace( {
+						path: '/list_history',
+						query: retrunRouterParamId( data )
+					} )
+				}else{
+					Router.replace( {
+						path: path,
+						query: retrunRouterParamId( data )
+					} )
+				}
 			} else {
-				Router.replace( {
-					path: path,
-					query: data
-				} )
+				if(path=='/list_lsjl'&&(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('盐城')!=-1)){
+					Router.replace( {
+						path: '/list_history',
+						query: data
+					} )
+				}else{
+					Router.replace( {
+						path: path,
+						query: data
+					} )
+				}
+				
 			}
 		}
 	},
@@ -336,7 +383,6 @@ const numUppercase = ( num ) => {
 //房屋分组
 const housesGroupFn = ( data ) => {
 	//去重
-	
 	let unique = function( arr ) {
 		for ( let j = 0, len = arr.length; j < len; j++ ) {
 			for ( let v = j + 1; v < len; v++ ) {
@@ -405,6 +451,24 @@ const housesGroupFn = ( data ) => {
 			return c;
 		} )
 	} )
+	if(!zhData.sfyx){
+		zhData.sfyx = '0';
+	}
+	zhData.dy.forEach(valDy=>{
+		if(!valDy.sfyx){
+			valDy.sfyx = '0';
+		}	
+		valDy.c.forEach(valC=>{
+			if(!valC.sfyx){
+				valC.sfyx = '0';
+			}	
+			valC.h.forEach(valH=>{
+				if(!valH.sfyx){
+					valH.sfyx = '0';
+				}	
+			})
+		})
+	})
 	return zhData;
 }
 
@@ -446,6 +510,71 @@ const modulesDataFn = async ( data ) => {
 		returnModulesData.yd_ql.syq[ 0 ].sfkje = ( ydqlsfkje + '' && ydqlsfkje + '' != 'null' && ydqlsfkje + '' != 'undefined' ) ? ( ydqlsfkje + '' ) : ( ( jdqlsfkje + '' && jdqlsfkje + '' != 'null' && jdqlsfkje + '' != 'undefined' ) ? ( jdqlsfkje + '' ) : '' );
 	}
 	return returnModulesData;
+}
+
+//注销 目前抵押
+const cancellationmodulesDataFn = async (data,hddy)=>{
+	let returnModulesData = Object.assign( {}, data );
+	if(hddy.sjywmc.indexOf('注销')!=-1){
+		if(hddy.hdczqllb==='抵押权'){
+			//将登个人
+			if(returnModulesData.jd_gr.length==0){
+				returnModulesData.yd_gr.forEach(val1=>{
+					if(val1.qllb=='所有权'&&val1.grlb=='出让方'){
+						returnModulesData.jd_gr.push({
+							djywzmzsh: val1.djywzmzsh,
+							dwxh: val1.dwxh,
+							dz: val1.dz,
+							fzjg: val1.fzjg,
+							gj: val1.gj,
+							grlb: "抵押权人",
+							grqch: val1.grqch,
+							grxh: val1.grxh,
+							hj: val1.hj,
+							llywmc: val1.llywmc,
+							lxdh: val1.lxdh,
+							mz: val1.mz,
+							qllb: "抵押权",
+							sjywmc: val1.sjywmc,
+							sshy: val1.sshy,
+							wxno: val1.wxno,
+							zjhm: val1.zjhm,
+							zjlb: val1.zjlb		
+						})
+					}	
+				})
+			}
+			//将登抵押权
+			if(returnModulesData.jd_ql.dyq.length==0){
+				returnModulesData.yd_ql.syq.forEach(val1=>{
+					returnModulesData.yd_ql.dyq.forEach(val2=>{
+						returnModulesData.jd_ql.dyq.push({
+							grqch: val1.grqch,
+							yb: val1.yb,
+							zjhm: val1.zjhm,
+							zjlb: val1.zjlb,
+							cjjg: val2.cjjg,
+							dz: val1.dz,
+							sshy: val1.sshy,
+							qljsrq: val1.qljsrq,
+							qlqsrq: val1.qlqsrq,
+							djywzmzsh: val2.djywzmzsh,
+							djywzmzshm: val2.djywzmzshm,
+							dyfs: val2.dyfs,
+							hdjdydm: val2.hdjdydm,
+							pgjg: val2.pgjg,
+							qlblsm: val2.qlblsm,
+							qllx: val2.qllx,
+							qlxz: val2.qlxz,
+							wqqk: val2.wqqk,
+							sm:''	
+						})
+					})
+				})
+			}
+		}
+	}
+	return returnModulesData
 }
 
 //返回modulesConfig 
@@ -677,6 +806,8 @@ const isYDFn = ( modulesData, hddy ) => {
 						isYDStr = '是'
 					}
 				} else {
+					console.log(7788855111,isYDStr,grInfo.dwinfo.dwqch ,val.grqch)
+					
 					if ( grInfo.dwinfo.dwqch == val.grqch ) {
 						isYDStr = '是'
 					}
@@ -686,15 +817,28 @@ const isYDFn = ( modulesData, hddy ) => {
 	} else {
 		isYDStr = '否'
 	}
+	console.log(7788855222,isYDStr)
 	return isYDStr;
 }
 
 //当前登录人是否工作人员
-const isStaffFn = ( modulesData, hddy ) => {
+//铜陵 银行也走面对面模式 期房买卖抵押、现房买卖抵、存量房买卖抵。期房抵押注销、现房抵押注销、存量房抵押注销
+//期房买卖 15791；期房买卖抵：17554 ；  现房买卖：15951；  现房买卖抵：17709  ；存量房买卖：15991；存量房买卖抵 17869
+//期房按揭注销 15856    现房抵押注销 16036  存量房抵押注销 16076
+
+const isStaffFn = (modulesData,hddy) => {
 	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
 	let isStaffStr = '';
 	if ( grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '法院' ) != -1 ) {
 		isStaffStr = '是'
+	}else if(window.baseConfig.versionType.indexOf('铜陵')!=-1&&grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1){
+		let sjywmcArr = ['期房买卖抵','现房买卖抵','存量房买卖抵','期房按揭注销','现房抵押注销','存量房抵押注销']
+		let sjywmc = (hddy&&hddy.sjywmc)?hddy.sjywmc:'';
+		if(sjywmc&&sjywmcArr.findIndex((val)=>{return (val.indexOf(sjywmc+'')!=-1||(sjywmc+'').indexOf(val)!=-1)})!=-1){
+			isStaffStr = '是'	
+		}else{
+			isStaffStr = '否'	
+		}
 	} else {
 		isStaffStr = '否'
 	}
@@ -1384,7 +1528,7 @@ const bitKycFn = async ( hddy, grData, options ) => {
 				} else {
 					grInfo = grData;
 				}
-				if ( opts == void 0 ) {
+				if ( options == void 0 ) {
 					opts = {};
 				} else {
 					opts = options;
@@ -1403,8 +1547,8 @@ const bitKycFn = async ( hddy, grData, options ) => {
 					}
 				} ).catch( err => {
 					Vue.prototype.$loading.hide( );
-					//Vue.prototype.$message.error(err);
-					Vue.prototype.confirm( JSON.stringify( err ), [ {
+					// Vue.prototype.$message.error(err);
+					Vue.prototype.$confirm(  err , [ {
 						text: '知道',
 						onPress: ( ) => {
 							reject( err );
@@ -1469,7 +1613,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 			if (hddy.sfsmrz == 1) {
 				if (deviceType == 'Mobile') {
 					let opts;
-					if (opts == void 0) {
+					if (options == void 0) {
 						opts = {};
 					} else {
 						opts = options;
@@ -1571,7 +1715,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 							if (hddy.sfsmrz == 1) {
 								if (deviceType == 'Mobile') {
 									let opts;
-									if (opts == void 0) {
+									if (options == void 0) {
 										opts = {};
 									} else {
 										opts = options;
@@ -1648,7 +1792,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 					if (hddy.sfsmrz == 1) {
 						if (deviceType == 'Mobile') {
 							let opts;
-							if (opts == void 0) {
+							if (options == void 0) {
 								opts = {};
 							} else {
 								opts = options;
@@ -1849,6 +1993,25 @@ const xszcFn = async ( data, hddy, callback ) => {
 	}
 }
 
+//查询子账户
+const getXnzzh = async (ywbh, hddy, callback)=>{
+	if ( hddy.llywmc == '存量房' ) {
+		Vue.prototype.$api.getXnzzh( {
+			ywbh: ywbh
+		} ).then( res => {
+			if ( callback ) {
+				callback( );
+			}
+		} ).catch( err => {
+			Vue.prototype.$loading.hide( );
+		} )
+	} else {
+		if ( callback ) {
+			callback( );
+		}
+	}
+}
+
 //限购
 const xgzcFn = async ( ywbh, hddy, callback ) => {
 	if ( hddy.hdczqllb == '所有权' ) {
@@ -1921,58 +2084,62 @@ const gzfzcFn = ( grList, hddy, callback ) => {
 	}
 }
 
+
 //业务提交流程
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	await document.activeElement.blur( );
 	return new Promise( ( resolve, reject ) => {
-		xgzcFn( ywbh, hddy, async ( ) => {
-			if ( modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' && hddy.sjywmc.indexOf( '注销' ) == -1 ) {
-				modulesData.jd_ql.syq.forEach( val => {
-					val.htsxrq = returnTodayFn( ).dateStr;
-				} )
-			}
-			await saveFn( modulesData, hddy, ywxh, ywbh ).then( async res => {
-				      /*电子云签*/
-					  if(window.baseConfig.versionType.indexOf('盐城')!=-1){
-						await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{
-							ywbh:ywbh,
-						  },{bitload:false}).then(async res1=>{
-							await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
-							  ywbh:ywbh,
-							  flowId:res1.flowId
-							},{bitload:false}).then(async res2=>{
-								//电子签章文件下载
-								await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{
-									ywbh:ywbh,
-								},{bitload:false}).then(async res3=>{
-									await Vue.prototype.$api.submitData( {
-										hdxh: ywxh,
-										ywbh: ywbh,
-										yijian: '同意'
-									} ).then( res4 => {
-										resolve( res4 );
-									} ).catch( err => {
-										Vue.prototype.$loading.hide( );
-										reject( err );
-									} );
+		//20210623提交前查询子账户  存量房
+		getXnzzh(ywbh,hddy,async ()=>{
+			xgzcFn( ywbh, hddy, async ( ) => {
+				if ( modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' && hddy.sjywmc.indexOf( '注销' ) == -1 ) {
+					modulesData.jd_ql.syq.forEach( val => {
+						val.htsxrq = returnTodayFn( ).dateStr;
+					} )
+				}
+				await saveFn( modulesData, hddy, ywxh, ywbh ).then( async res => {
+					      /*电子云签*/
+						  if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+							await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{
+								ywbh:ywbh,
+							  },{bitload:false}).then(async res1=>{
+								await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
+								  ywbh:ywbh,
+								  flowId:res1.flowId
+								},{bitload:false}).then(async res2=>{
+									//电子签章文件下载
+									await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{
+										ywbh:ywbh,
+									},{bitload:false}).then(async res3=>{
+										await Vue.prototype.$api.submitData( {
+											hdxh: ywxh,
+											ywbh: ywbh,
+											yijian: '同意'
+										} ).then( res4 => {
+											resolve( res4 );
+										} ).catch( err => {
+											Vue.prototype.$loading.hide( );
+											reject( err );
+										} );
+									})
 								})
-							})
-						  }) 
-					  }else{
-						await Vue.prototype.$api.submitData( {
-							hdxh: ywxh,
-							ywbh: ywbh,
-							yijian: '同意'
-						} ).then( res4 => {
-							resolve( res4 );
-						} ).catch( err => {
-							Vue.prototype.$loading.hide( );
-							reject( err );
-						} );
-					  }
-
+							  }) 
+						  }else{
+							await Vue.prototype.$api.submitData( {
+								hdxh: ywxh,
+								ywbh: ywbh,
+								yijian: '同意'
+							} ).then( res4 => {
+								resolve( res4 );
+							} ).catch( err => {
+								Vue.prototype.$loading.hide( );
+								reject( err );
+							} );
+						  }
+			
+				} )
 			} )
-		} )
+		})
 	} )
 }
 
@@ -2058,6 +2225,13 @@ const confirmDataFn = ( confirmData, modulesData, hddy ) => {
 		ydXgr = modulesData.xgr.yd_xgr ? modulesData.xgr.yd_xgr : {};
 		if ( modulesData.xgr.yd_xgr && ( modulesData.xgr.yd_xgr.dwlb.indexOf( '资规' ) != -1 || modulesData.xgr.yd_xgr.dwlb.indexOf( '住建' ) != -1 || modulesData.xgr.yd_xgr.dwlb.indexOf( '法院' ) != -1 ) ) {
 			returnConfirmData.isStaff = '是';
+		}
+		if(window.baseConfig.versionType.indexOf('铜陵')!=-1&&modulesData.xgr.yd_xgr&&modulesData.xgr.yd_xgr.dwlb.indexOf( '银行' ) != -1){
+			let sjywmcArr = ['期房买卖抵','现房买卖抵','存量房买卖抵','期房按揭注销','现房抵押注销','存量房抵押注销']
+			let sjywmc = (hddy&&hddy.sjywmc)?hddy.sjywmc:'';
+			if(sjywmc&&sjywmcArr.findIndex((val)=>{return (val.indexOf(sjywmc+'')!=-1||(sjywmc+'').indexOf(val)!=-1)})!=-1){
+				returnConfirmData.isStaff = '是';	
+			}
 		}
 	} else {
 		jdXgr = {};
@@ -2457,7 +2631,7 @@ const canEditFn2 = (data,confirm,ywdy,modules,zd)=>{
 	let returnBoolean = false;
 	if(data.hd.type&&data.hd.type==='revoke'){
 		returnBoolean = false;
-	}else if(data.hd.hdwzh == '首活动' && ywdy.hddy.hdwzh == '首活动'){
+	}else{
 		switch (modules){
 			case 'hd':
 				// 'ywbh','ywxlxh','cjjg','fkfs','sfkje','sm'
@@ -2489,12 +2663,29 @@ const canEditFn2 = (data,confirm,ywdy,modules,zd)=>{
 				returnBoolean = false;
 				break;
 		}
-	}else{
-		returnBoolean = false;
 	}
 	return returnBoolean;
 }
-
+//时间戳 转换 日期 输出格式 YYYY-MM-DD HH:MM:SS
+const bitDateFormat = (timestamp)=>{
+	try{
+		let dateTime = timestamp?new Date(timestamp):new Date();
+		let year = dateTime.getFullYear();
+		let month = dateTime.getMonth()+1;
+		let day = dateTime.getDate();
+		let h = dateTime.getHours();
+		let m = dateTime.getMinutes();
+		let s = dateTime.getSeconds();
+		month = month>9?month:('0'+month);
+		day = day>9?day:('0'+day);
+		h = h>9?h:('0'+h);
+		m = m>9?h:('0'+m);
+		s = s>9?s:('0'+s);
+		return `${year}-${month}-${day} ${h}:${m}:${s}`;
+	}catch(e){
+		return timestamp+'';
+	}
+}
 
 export default {
 	session,
@@ -2512,6 +2703,7 @@ export default {
 	numUppercase,
 	housesGroupFn,
 	modulesDataFn,
+	cancellationmodulesDataFn,
 	returnModulesConfigFn,
 	retrunGRLBFn,
 	pluginsInit,
@@ -2554,5 +2746,6 @@ export default {
 	sfzable,
 	revokeFn,
 	analyzeIDCard,
-	canEditFn2
+	canEditFn2,
+	bitDateFormat
 }

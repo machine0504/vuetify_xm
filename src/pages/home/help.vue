@@ -98,6 +98,30 @@
               <v-list-item-title v-text="'问题清单'"></v-list-item-title>
             </v-list-item>
           </v-list-group>
+					<v-list-group
+					  no-action
+					    prepend-icon='mdi-help'
+					>
+					  <template v-slot:activator>
+					    <v-list-item-content>
+					      <v-list-item-title>测试</v-list-item-title>
+					    </v-list-item-content>
+					  </template>
+					  <v-list-item
+					    style="padding-left: 12px !important"
+					    link
+					    @click="
+					      () => {
+					        $router.push({ path: '/list_lsjl' });
+					      }
+					    "
+					  >
+					    <v-list-item-icon>
+					      <v-icon>mdi-account-tie-outline</v-icon>
+					    </v-list-item-icon>
+					    <v-list-item-title v-text="'办件查询'"></v-list-item-title>
+					  </v-list-item>
+					</v-list-group>
         </v-list-item-group>
       </v-list>
     </v-card>

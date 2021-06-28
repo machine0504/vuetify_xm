@@ -2,7 +2,7 @@
     <div>
          <div class='biaoji'>
             <div class='house'></div>
-            <div class='biaoji-two'>当前位子:</div>
+            <div class='biaoji-two'>当前位置:</div>
             <div style='float:left'  v-for='(item,index) in textArr' :key='item'>
                 <div class='biaoji-three' :class="{'isHighLight':index==textArr.length-1}">{{item}}</div>
                 <div class='icon' v-if='index!=textArr.length-1'>
@@ -37,29 +37,133 @@ export default {
                 ],
               listInfotwo:[
                 ],
+                listInfoThree:[
+                    {
+                    title: "存量房买卖(无经纪无资金监管)01",
+                    icon: "mdi-folder-account",
+                    imgurl: "存量房买卖（无经纪无资金监管）操作指南1.jpg",
+                    date:"2021-06-15",
+                    type:3
+                    },
+                    {
+                    title: "存量房买卖(无经纪有资金监管)02",
+                    icon: "mdi-folder-account",
+                    imgurl: "存量房买卖（无经纪有资金监管)操作指南2.jpg",
+                    date:"2021-06-15",
+                    type:3
+                    },
+                    {
+                    title: "存量房买卖(有经纪无资金监管)03",
+                    icon: "mdi-folder-account",
+                    imgurl: "存量房买卖（有经纪无资金监管）操作指南3.jpg",
+                    date:"2021-06-15",
+                    type:3
+                    },
+                    {
+                    title: "存量房买卖(有经纪有资金监管)04",
+                    icon: "mdi-folder-account",
+                    imgurl: "存量房买卖（有经纪有资金监管）操作指南4.jpg",
+                    date:"2021-06-15",
+                    type:3
+                    },
+                    {
+                    title: "存量房买卖抵(有经纪无资金监管)05",
+                    icon: "mdi-folder-account",
+                    imgurl: "存量房买卖抵含经纪无资金监管5.jpg",
+                    date:"2021-06-15",
+                    type:3
+                    },
+                    {
+                    title: "存量房买卖抵(有经纪有资金监管)06",
+                    icon: "mdi-folder-account",
+                    imgurl: "存量房买卖抵含经纪有资金监管6.jpg",
+                    date:"2021-06-15",
+                    type:3
+                    },
+                    {
+                    title: "存量房买卖抵(无经纪无资金监管)07",
+                    icon: "mdi-folder-account",
+                    imgurl: "存量房买卖抵无经纪无资金监管7.jpg",
+                    date:"2021-06-15",
+                    type:3
+                    },
+                    {
+                    title: "存量房买卖抵(无经纪有资金监管)08",
+                    icon: "mdi-folder-account",
+                    imgurl: "存量房买卖抵无经纪有资金监管8.jpg",
+                    date:"2021-06-15",
+                    type:3
+                    },
+                    { 
+                    title: "期房买卖抵(无经纪无资金监管)05",
+                    icon: "mdi-folder-account",
+                    imgurl: "05期房买卖抵(无经纪无资金监管）操作指南(1).jpg",
+                    date:"2021-06-15",
+                    type:3
+                    },
+                    { 
+                    title: "期房买卖抵(无经纪有资金监管)06",
+                    icon: "mdi-folder-account",
+                    imgurl: "06期房买卖抵(无经纪有资金监管）操作指南(1).jpg",
+                    date:"2021-06-15",
+                    type:3
+                    },
+                    { 
+                    title: "期房买卖抵(有经纪无资金监管)07",
+                    icon: "mdi-folder-account",
+                    imgurl: "07期房买卖抵(有经纪无资金监管）操作指南(1).jpg",
+                    date:"2021-06-15",
+                    type:3
+                    },
+                    { 
+                    title: "期房买卖抵(无经纪无资金监管)08",
+                    icon: "mdi-folder-account",
+                    imgurl: "08期房买卖抵(无经纪无资金监管）操作指南(1).jpg",
+                    date:"2021-06-15",
+                    type:3
+                    },
+                ]
         }
     },
     mounted(){
+        console.log(this.$route.query.type)
         if(this.$route.query.type==1){
             this.textArr[1] = '通知公告'
             this.infoarr = this.listInfotwo
-        }else{
+            this.initinfo()
+        }else if(this.$route.query.type==2){
             this.textArr[1] = '政策法规'
             this.infoarr = this.listInfoOne
+            this.initinfo()
+        }else {
+            this.textArr[1] = '操作指南'
+            this.infoarr = this.listInfoThree
         }
-        this.initinfo()
+        
     },
     methods:{
         openInfo(item){
-       this.$router.push({path:'/govlogintext/textcontent',
-       query:{
-          type: item.type,
-          date:item.date,
-          title:item.title,
-          cc:item.cc,
-          pdfid:item.pdfId||''
-       }
-       })
+            if(item.type==3){
+                 this.$router.push({path:'/govlogintext/textcontent',
+                query:{
+                    type: item.type,
+                    date:item.date,
+                    title:item.title,
+                    url: `https://yancheng.bit-service.com:30004/ii/盐城一体化操作指南/${item.imgurl}`,
+                }
+                })
+            }else{
+                this.$router.push({path:'/govlogintext/textcontent',
+                query:{
+                    type: item.type,
+                    date:item.date,
+                    title:item.title,
+                    cc:item.cc,
+                    pdfid:item.pdfId||''
+                }
+                })
+           }
+       
     },
     initinfo(){
         let type =this.$route.query.type
@@ -163,6 +267,7 @@ export default {
                  padding-left:10px;
                  padding-right:10px;
                  font-size:14px;
+                 cursor: pointer;
              }
              .isactive{
                  border:none

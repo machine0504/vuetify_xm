@@ -2,6 +2,7 @@
   <v-container>
     <v-text-field label="姓名" v-model="grqch"></v-text-field>
     <v-text-field label="身份证号码" v-model="Idcard"></v-text-field>
+		<v-img v-if="imgSrc" :src="imgSrc"></v-img>
 	<v-text-field label="options" v-model="options"></v-text-field>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test1">人脸测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test2">二维码测试</v-btn>
@@ -20,6 +21,7 @@ export default {
       appShow: true,
       dqCity: "",
       cityOpts: [],
+			imgSrc:''
     };
   },
   methods: {
@@ -364,11 +366,26 @@ export default {
       });
     },
 		async test5(){
-			await this.$bit.bitKycFn({sfsmrz:1},{grqch:this.grqch,zjhm:this.zjhm}).then(res=>{
-				alert(JSON.stringify(res))
-			}).catch(err=>{
-				alert(JSON.stringify(err))
+			let urlObj = {
+					"YWLX": "300001",
+					"XM": "张三",
+					"SXBM": "LYGSXD",
+					"YWBH": "20210611000012",
+					"ZJHM": "320721199312111010"
+					};
+			this.$api.postAdi('yth-sdx-rlsb-post',{
+				...urlObj,
+				RXZP:'1233',
+				SBJG:0
+			}).then(async res1=>{
+				alert(JSON.stringify(res1))
 			})
+			// await this.$bit.bitKycFn({sfsmrz:1},{grqch:this.grqch,zjhm:this.zjhm}).then(res=>{
+			// 	alert(res.data.card_photo)
+			// 	this.imgSrc = 'data:image/jpg;base64,'+res.data.card_photo;
+			// }).catch(err=>{
+			// 	alert(JSON.stringify(err))
+			// })
 		}
   },
 };

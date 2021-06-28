@@ -12,19 +12,20 @@
 				<v-tabs v-model="Step" center-active left>
 					<v-tabs-slider color="#F6844A"></v-tabs-slider>
 					<v-tab :value="0">1.活动</v-tab>
-					<v-tab :value="1">2.项目</v-tab>
-					<v-tab :value="2">3.商品房</v-tab>
-					<v-tab :value="3">4.进度</v-tab>
-					<v-tab :value="4">5.幢价格</v-tab>
-					<v-tab :value="5">6.户价格</v-tab>
-					<v-tab :value="6">7.资金监管情况</v-tab>
-					<v-tab :value="7">8.业主公约和前期物业</v-tab>
-					<v-tab :value="8">9.质量责任</v-tab>
-					<v-tab :value="9">10.节能环保</v-tab>
-					<v-tab :value="10">11.抵押情况</v-tab>
-					<v-tab :value="11">12.销售计划</v-tab>
-					<v-tab :value="12" v-if="this.ywbh != ''">13.附件上传</v-tab>
-					<v-tab :value="13" v-if="htwh&&(this.ywbh != '')">14.合同</v-tab>
+					<v-tab :value="1">2.企业</v-tab>
+					<v-tab :value="2">3.项目</v-tab>
+					<v-tab :value="3">4.商品房</v-tab>
+					<v-tab :value="4">5.进度</v-tab>
+					<v-tab :value="5">6.幢价格</v-tab>
+					<v-tab :value="6">7.户价格</v-tab>
+					<v-tab :value="7">8.资金监管情况</v-tab>
+					<v-tab :value="8">9.业主公约和前期物业</v-tab>
+					<v-tab :value="9">10.质量责任</v-tab>
+					<v-tab :value="10">11.节能环保</v-tab>
+					<v-tab :value="11">12.抵押情况</v-tab>
+					<v-tab :value="12">13.销售计划</v-tab>
+					<v-tab :value="13" v-if="this.ywbh != ''">14.附件上传</v-tab>
+					<v-tab :value="14" v-if="htwh&&(this.ywbh != '')">15.合同</v-tab>
 				</v-tabs>
 			</div>
 		</div>
@@ -64,42 +65,80 @@
 					</template>
 				</v-form>
 			</div>
-
-
+			
 			<div class="pa-2" v-if="Step == 1">
 				<v-form ref="form" lazy-validation>
-					<!-- 将登人 -->
+					<div class="modules-div">
+						<v-card flat>
+							<div class="modules-content">
+								<template v-if="jdrData.length > 0">
+									<div class="bit-title"><bit-title title="企业信息"></bit-title></div>
+									<div style="margin-top: 20px;" v-for="(gr, index) in jdrDataz" :key="'index1_' + index">
+										<!-- <v-card outlined v-if="gr.qllb == '所有权'"> -->
+										<v-card outlined>
+											<!-- <v-btn v-if="jdrData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
+											<v-card-text class="pa-2 pb-3 pt-1">
+												<v-row class="pa-0 ma-0">
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-select auto-grow label="建设类别" v-model="jsxmData[0].jsfs" :items="jslbOpts" itemValue="text" itemText="value" :disabled="!canEdit"></bit-select>
+													</v-col>
+													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="建设类别" v-model="jsxm.jsfs" :items="[{dickey:'独建',dicvalue:'独建'},{dickey:'主建',dicvalue:'主建'},{dickey:'从建',dicvalue:'从建'}]" itemValue="dickey" itemText="dicvalue"></bit-select></v-col> -->
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" disabled v-model="gr.grqch"></bit-input></v-col>
+													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件名称" disabled v-model="gr.zjlb"></bit-input></v-col> -->
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业统一信用代码" auto-grow disabled v-model="gr.zjhm"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业开发资质等级证书号码" auto-grow v-model="gr.zzzjhm" disabled></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效开始日期"  auto-grow v-model="gr.zzsx1rq" clearable :today="false" disabled></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效结束日期"  auto-grow v-model="gr.zzsx2rq" clearable :today="false" disabled></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" auto-grow v-model="gr.qydhhm" disabled></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" auto-grow v-model="gr.qydz" disabled></bit-input></v-col>
+													
+													<!-- <div style="margin-top: 20px;" v-for="(qygr, index) in grList" :key="'indexGr_' + index"> -->
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表全称" v-model="fr.grqch" :disabled="!canEdit"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表身份证号码" v-model="fr.zjhm" auto-grow :disabled="!canEdit"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表电话号码" v-model="fr.lx.yddhhm" auto-grow :disabled="!canEdit"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表邮箱" v-model="fr.lx.yx" auto-grow :disabled="!canEdit"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业项目负责人全称" v-model="fzr.grqch" :disabled="!canEdit"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业项目负责人身份证号码" v-model="fzr.zjhm" auto-grow :disabled="!canEdit"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业项目负责人电话号码" v-model="fzr.lx.yddhhm" auto-grow :disabled="!canEdit"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业项目负责人邮箱" v-model="fzr.lx.yx" auto-grow :disabled="!canEdit"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人全称" v-model="dlr.grqch" :disabled="!canEdit"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人身份证号码" v-model="dlr.zjhm" auto-grow :disabled="!canEdit"></bit-input></v-col>
+													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业项目负责人电话号码" v-model="gr.qyxmfzrdhhm"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业项目负责人邮箱" v-model="gr.qyxmfzryx"></bit-iput></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人全称" v-model="gr.qywtdlrqc"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人身份证号码" v-model="gr.qywtdlrsfzhm"></bit-input></v-col> -->
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人电话号码" v-model="dlr.lx.yddhhm" auto-grow :disabled="!canEdit"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人邮箱" v-model="dlr.lx.yx" auto-grow :disabled="!canEdit"></bit-input></v-col>
+													<!-- </div> -->
+												</v-row>
+											</v-card-text>
+										<!-- </v-card> -->
+										</v-card>
+									</div>
+								</template>
+							</div>
+						</v-card>
+					</div>
+				</v-form>	
+			</div>
+			
+			<div class="pa-2" v-if="Step == 2">
+				<v-form ref="form" lazy-validation>
 					
 						<div class="modules-div">
 							<v-card flat>
 							<div class="modules-content">
-								<template v-if="jdrData.length > 0">
-									<div class="bit-title"><bit-title title="企业信息"></bit-title></div>
-									<div v-for="(gr, index) in jdrData" :key="'index0_' + index">
-										<v-card outlined v-if="gr.qllb == '所有权'">
-											<v-card-text class="pa-2 pb-3 pt-1">
-												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="角色" disabled :rules="formRules.NOEmpty" v-model="gr.grlb" auto-grow></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="全称" disabled :rules="formRules.NOEmpty" v-model="gr.grqch" auto-grow></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件名称" disabled :rules="formRules.NOEmpty" v-model="gr.zjlb" auto-grow ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" disabled :rules="formRules.NOEmpty" v-model="gr.zjhm" auto-grow></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" :disabled="!canEdit" v-model="gr.lxdh" auto-grow></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="微信号" :disabled="!canEdit" v-model="gr.wxno" auto-grow></bit-input></v-col>
-												</v-row>
-											</v-card-text>
-										</v-card>
-									</div>
-								</template>
-								<div v-for="(jsxm, index) in jsxmData" :key="'index1_' + index">
-									<div class="bit-title"><bit-title title="四证信息"></bit-title></div>
+								<div v-for="(jsxm, index) in jsxmData" :key="'index2_' + index">
+									<div class="bit-title"><bit-title title="证件信息"></bit-title></div>
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设用地规划许可证号" :disabled="!canEdit" :rules="formRules.NOEmpty" v-model="jsxm.jsydghxkzh" auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="国有土地使用证号码（房地产权证号）" :disabled="!canEdit" :rules="formRules.NOEmpty" v-model="jsxm.tdsyqzh" auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售楼幢所占土地权利证书号" :disabled="!canEdit" :rules="formRules.NOEmpty" v-model="jsxm.bcxslzsztdzsh" auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设工程规划许可证号码" :disabled="!canEdit" :rules="formRules.NOEmpty" v-model="jsxm.jsgcghxkzh" auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设工程施工许可证号码" :disabled="!canEdit" v-model="jsxm.jzgcsgxkzh" auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设用地规划许可证号"  :rules="formRules.NOEmpty" v-model="jsxm.jsydghxkzh" auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="国有土地使用证号码（房地产权证号）"  :rules="formRules.NOEmpty" v-model="zd.tdsyzh" auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售楼幢所占土地权利证书号" v-model="jsxm.bcxslzsztdzsh" auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设工程规划许可证号码"  :rules="formRules.NOEmpty" v-model="jsxm.jsgcghxkzh" auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设工程施工许可证号码"  :rules="formRules.NOEmpty" v-model="jsxm.jzgcsgxkzh" auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="装修工程施工许可证" v-model="jsxm.zxgcsgxkz" auto-grow :disabled="!canEdit"></bit-input></v-col>
 											</v-row>
 										</v-card-text>
 									</v-card>
@@ -107,26 +146,48 @@
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划批准的项目名称" :disabled="!canEdit"  v-model="ghbmxmmc" clearable auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划部门编制幢号" :disabled="!canEdit"  v-model="ghbmlh" clearable auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公安部门对应幢号" :disabled="!canEdit"  v-model="jsxm.zjlb" clearable auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="建设类别" :disabled="!canEdit"  v-model="jsxm.jsfs" :items="[{dickey:'独建',dicvalue:'独建'},{dickey:'主建',dicvalue:'主建'},{dickey:'从建',dicvalue:'从建'}]" itemValue="dickey" itemText="dicvalue"></bit-select></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="对外销售项目名称" :disabled="!canEdit"  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次申请预售的楼盘名称（组团）" :disabled="!canEdit" v-model="jsxm.xmtgm" clearable auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目座落（房地产权证登记的座落）" :disabled="!canEdit" v-model="jsxm.xmzl"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公安机关编制的座落门牌号" :disabled="!canEdit"  v-model="jsxm.gabzmph" clearable auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="占地面积（㎡）" :disabled="!canEdit" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" v-model="jsxm.zdmj" clearable auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建筑总规模（㎡）" :disabled="!canEdit" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" v-model="jsxm.jzmj" clearable auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="总幢数" :disabled="!canEdit"  v-model="jsxm.zzs" clearable auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="容积率" :disabled="!canEdit" :rules="validateRules.mjRulesCanNull" suffix="%" maxlength="10" v-model="jsxm.rjl" clearable auto-grow></bit-input></v-col>
-												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="绿地率" :disabled="!canEdit" :rules="validateRules.mjRulesCanNull" suffix="%" maxlength="10" v-model="jsxm.lhl" clearable auto-grow></bit-input></v-col> -->
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="绿化率" :disabled="!canEdit" :rules="validateRules.mjRulesCanNull" suffix="%" maxlength="10" v-model="jsxm.lhl" clearable auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地使用权取得方式" :disabled="!canEdit"  v-model="jsxm.tdsyqqdfs" clearable auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地用途" :disabled="!canEdit"  v-model="jsxm.tdyt" clearable auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地使用年限" :disabled="!canEdit"  v-model="jsxm.tdsynx" clearable auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="开工日期" :disabled="!canEdit" v-model="jsxm.kgrq" :today="false"></bit-date></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="竣工交付日期" :disabled="!canEdit" v-model="jsxm.jgrq" :today="false"></bit-date></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的项目名称"  v-model="ghbmxmmc" clearable auto-grow  :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="对外销售项目名称"   v-model="jsxm.xmmc" clearable auto-grow  :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落编制单位"  v-model="jsxm.xmzlbzdw" :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目座落"  v-model="jsxm.xmzl" :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目幢号编制单位"  v-model="jsxm.xmzhbzdw" :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目幢号"  v-model="ghbmlh" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次申请预售的楼盘名称"  v-model="jsxm.xmtgm" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="总幢数"  v-model="jsxm.zzs" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目总投资"  v-model="jsxm.xmgs" clearable auto-grow :disabled="!canEdit" suffix="万元" maxlength="10"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建筑总规模（㎡）"  :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" v-model="jsxm.jzmj" :disabled="!canEdit" clearable auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="容积率"  :rules="validateRules.mjRulesCanNull" suffix="%" maxlength="10" v-model="jsxm.rjl" :disabled="!canEdit" clearable auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="绿地率"  :rules="validateRules.mjRulesCanNull" suffix="%" maxlength="10" v-model="jsxm.ldl" :disabled="!canEdit" clearable auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="绿化率"  :rules="validateRules.mjRulesCanNull" suffix="%" maxlength="10" v-model="jsxm.lhl" :disabled="!canEdit" clearable auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="开工日期"  v-model="jsxm.kgrq" :today="false" :disabled="!canEdit"></bit-date></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="拟竣工日期"  v-model="jsxm.jgrq" :today="false" :disabled="!canEdit"></bit-date></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="拟交房日期"  v-model="jsxm.njfrq" :today="false" :disabled="!canEdit"></bit-date></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="绿色节能等级"  v-model="jsxm.lsjndj" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="智慧小区等级"  v-model="jsxm.zhxqdj" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="装配式建筑比例"  v-model="jsxm.zpsjzbl" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="商圈"  v-model="jsxm.sq" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="海景"  v-model="jsxm.hj" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="江景"  v-model="jsxm.jj" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="轨道交通"  v-model="jsxm.gdjt" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公园"  v-model="jsxm.gy" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="CBD"  v-model="jsxm.cbd" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="片区"  v-model="jsxm.bk" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地使用权取得方式"   v-model="zd.qdfs" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地出让合同编号"   v-model="zd.tdhtgphtbh" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地划拨文件编号"   v-model="zd.tdhbwjbh" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="宗地不动产单元号码"   v-model="zd.zddjdydm" maxlength="19" :counter="19" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="宗地坐落"   v-model="zd.zl" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="占地面积（㎡）"  :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" v-model="zd.zdmj" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地用途"   v-model="zd.tdyt" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地使用年限"   v-model="jsxm.tdsynx" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" v-model="jsxm.xh"></bit-input></v-col>
+												
+												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划部门编制幢号"  v-model="ghbmlh" clearable auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公安部门对应幢号"   v-model="jsxm.zjlb" clearable auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="建设类别" v-model="jsxm.jsfs" :items="[{dickey:'独建',dicvalue:'独建'},{dickey:'主建',dicvalue:'主建'},{dickey:'从建',dicvalue:'从建'}]" itemValue="dickey" itemText="dicvalue"></bit-select></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公安机关编制的座落门牌号"   v-model="jsxm.gabzmph" clearable auto-grow></bit-input></v-col> -->
+											
+												
 											</v-row>
 										</v-card-text>
 									</v-card>
@@ -134,12 +195,11 @@
 							</div>
 							</v-card>
 						</div>
-					
 				</v-form>
 			</div>
 
 
-			<div class="pa-2" v-if="Step == 2">
+			<div class="pa-2" v-if="Step == 3">
 				<v-form ref="form" lazy-validation>
 					<!-- 将登房 -->
 					<template v-if="zhlist && zhlist.length > 0">
@@ -185,9 +245,9 @@
 											<template v-slot:default="{ open }">
 											    <v-row no-gutters>
 											        <div class="bit-title"><bit-title title="商品房明细"></bit-title></div>
-													<v-col cols="8" v-if="open" dense float class="float-right">
-														<v-col  class="" v-if="canEdit">
-															<v-btn  top float small right max-width="80" class="mr-2 blue lighten-1 float-right"
+													<v-col v-if="open" dense float class="float-right">
+														<v-col class="" v-if="canEdit">
+															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
 															 rounded dark @click.stop="openQuick()">不可售房屋</v-btn>
 															 <!-- <v-btn  top float small right max-width="80" class="mr-2 blue lighten-1 float-right"
 															  rounded dark @click.stop="openQuick2()">政策房</v-btn> -->
@@ -436,7 +496,7 @@
 			</div>
 			
 			<!-- 6.预售土地证 -->
-			<div class="pa-2" v-if="Step == 3">
+			<div class="pa-2" v-if="Step == 4">
 				<v-form ref="form" lazy-validation>
 					<!-- 预售用地规划证 -->
 						<div class="modules-div">
@@ -479,7 +539,7 @@
 			</div>
 			
 			<!-- 7.预售建设规划证 -->
-			<div class="pa-2" v-if="Step == 4">
+			<div class="pa-2" v-if="Step == 5">
 				<v-form ref="form" lazy-validation>
 						<div class="modules-div">
 							<v-card flat>
@@ -532,7 +592,7 @@
 			</div>
 
 			<!-- 8.预售施工证 -->
-			<div class="pa-2" v-if="Step == 5">
+			<div class="pa-2" v-if="Step == 6">
 				<v-form ref="form" lazy-validation>
 					<template v-if="zhlist && zhlist.length > 0">
 						<div class="modules-div">
@@ -554,14 +614,13 @@
 											<template v-slot:default="{ open }">
 											    <v-row no-gutters>
 													<div class="bit-title"><bit-title title="户信息"></bit-title></div>
-													<v-col cols="8" v-if="open" dense float class="float-right">
+													<v-col v-if="open" dense float class="float-right">
 														<v-col  class="" v-if="canEdit">
 															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
 															 rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
 														</v-col>
 													</v-col>
 											    </v-row>
-												
 											</template>
 										</v-expansion-panel-header>
 										<v-expansion-panel-content class="panel-content" style="margin-left: -20px;margin-right: -20px;">
@@ -570,7 +629,7 @@
 												<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
 												  <v-row align="center" justify="center" cols="4" >
 													  <div class='a-upload'>
-														  <v-btn style="height:1px;color:#888;" @click.stop="exportExcel(item.zxh)">导出拟售单价表</v-btn>
+														  <v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel(item.zxh)"><span style="margin-bottom: 3px;">导出拟售单价表</span></v-btn>
 													  </div>
 												  </v-row>
 												  <v-row align="center" justify="center" cols="4">
@@ -761,7 +820,7 @@
 			
 			<!-- 10.物业配套 -->
 			
-			<div class="pa-2" v-if="Step == 6">
+			<div class="pa-2" v-if="Step == 7">
 				<v-form ref="form" lazy-validation>
 					
 						<div class="modules-div">
@@ -804,7 +863,7 @@
 			</div>
 		
 		<!-- 11.预售物业管理 -->
-		<div class="pa-2" v-if="Step == 7">
+		<div class="pa-2" v-if="Step == 8">
 			<v-form ref="form" lazy-validation>
 					<div class="modules-div">
 						<v-card flat>
@@ -855,7 +914,7 @@
 			</v-form>
 		</div>
 		<!-- 12.预售基本情况 -->
-		<div class="pa-2" v-if="Step == 8">
+		<div class="pa-2" v-if="Step == 9">
 			<v-form ref="form" lazy-validation>
 				<div class="modules-div">
 					<v-card flat>
@@ -895,7 +954,7 @@
 			</v-form>
 		</div>
 		<!-- 13.资金监管情况 -->
-		<div class="pa-2" v-if="Step == 9">
+		<div class="pa-2" v-if="Step == 10">
 			<v-form ref="form" lazy-validation>
 				<div class="modules-div">
 					<v-card flat>
@@ -955,7 +1014,7 @@
 			</v-form>
 		</div>
 		<!-- 14.预售质量担保 -->
-		<div class="pa-2" v-if="Step == 10">
+		<div class="pa-2" v-if="Step == 11">
 			<v-form ref="form" lazy-validation>
 				<div class="modules-div">
 					<v-card flat>
@@ -996,7 +1055,7 @@
 			</v-form>
 		</div>
 		<!-- 15.预售节能 -->
-		<div class="pa-2" v-if="Step == 11">
+		<div class="pa-2" v-if="Step == 12">
 			<v-form ref="form" lazy-validation>
 				<div class="bit-title"><bit-title title="销售计划"></bit-title></div>
 				<div class="modules-content" style="margin-bottom: 0px;">
@@ -1034,7 +1093,7 @@
 
 		<!-- 17.pdf预览 -->
 		<!-- <div class="pa-2" v-if="Step == 12&&this.ywbh != '' && htyl && htyl.length > 0"> -->
-		<div class="pa-2" v-if="Step == 12&&this.ywbh != ''">
+		<div class="pa-2" v-if="Step == 13&&this.ywbh != ''">
 			<v-form ref="form" lazy-validation>
 				<!-- <div class="modules-div">
 					<div class="bit-title"><bit-title title="预售方案"></bit-title></div>
@@ -1054,7 +1113,7 @@
 		</div>
 		
 		<!-- 18.合同维护 -->
-		<div class="pa-2" v-if="(Step == 13)&&htwh&&(this.ywbh != '')">
+		<div class="pa-2" v-if="(Step == 14)&&htwh&&(this.ywbh != '')">
 			<v-form ref="form" lazy-validation>
 				<!-- 从填写合同后返回 -->
 				<template v-if="this.ywbh != ''">
@@ -1231,6 +1290,7 @@ export default {
 			qllxData: [],
 			qlxzData: [],
 			zhlist: [],
+			zd:{},
 			qllxValue:"",
 			qlxzValue:"",
 			jdqlData:{
@@ -1243,6 +1303,7 @@ export default {
 			jdgrNum:0,
 			gyqkArr:["单独所有"],
 			jdrData:[],
+			jdrDataz:[],
 			ydghData:[{}],
 			gcghData:[{}],
 			zjgData:[{}],
@@ -1272,6 +1333,11 @@ export default {
 			zjlbLoadSt: '',
 			zjlbData: [],
 			gyqkOpts:[{text:'单独所有',value:'单独所有'}],
+			jslbOpts:[
+							{ text:'独建',value:'独建' },
+							{ text:'主建',value:'主建' },
+							{ text:'从建',value:'从建' },
+						],
 			ldgh:{
 				shh:'',
 				dhh:'',
@@ -1308,6 +1374,19 @@ export default {
 				}
 			],
 			choosedArrIndex:0,
+			grList:[],
+			fr:{
+				grlb:"法定代表人",
+				lx:{}
+			},
+			fzr:{
+				grlb:"项目负责人",
+				lx:{}
+			},
+			dlr:{
+				grlb:"委托代理人",
+				lx:{}
+			}
 		};
 	},
 	async activated() {
@@ -1542,6 +1621,35 @@ export default {
 				}
 			}
 			
+			//获取将登人从getSession
+			if(this.jdrData.length == 0){
+				await this.$http.get("/v1/user/getSession").then(res => {
+					console.log("res");
+					console.log(res);
+					let aaa = {};
+					if(res.dwinfo){
+						aaa.grlb = "受让方";
+						aaa.grqch = res.dwinfo.dwqch;
+						aaa.zjhm = res.dwinfo.zjhm;
+						aaa.zjlb = res.dwinfo.zjlb;
+						aaa.lxdh = res.dwinfo.lxdh;
+						aaa.wxno = res.userinfo.wxno;
+					}else{
+						aaa.grlb = "受让方";
+						aaa.grqch = res.userinfo.grqch;
+						aaa.zjhm = res.userinfo.zjhm;
+						aaa.zjlb = res.userinfo.zjlb;
+						aaa.lxdh = res.userinfo.lxdh;
+						aaa.wxno = res.userinfo.wxno;
+					}
+					this.jdrData.push(aaa);
+					this.getBusinessData('开发企业',aaa.grqch,aaa.zjhm);
+					// this.baseInfo();
+				}).catch(err=>{
+					console.log(err);
+				});
+			}
+			
 			//this.zhlist = [];
 			this.ywxh = this.$route.query.ywxh;
 			this.ywbh = this.$route.query.ywbh;
@@ -1567,7 +1675,8 @@ export default {
 				console.log(res1);
 					this.ywxh = res1.ywxh;
 					this.ywbh = res1.ywbh;
-					
+					// this.zd = res1.jd_f;
+					this.zd = res1.businessinfo.ysfaInfo.ystdz[0];
 					this.zhlist = res1.jd_f.zhlist;
 					console.log('kk',this.zhlist)
 					var a;
@@ -1598,15 +1707,15 @@ export default {
 					
 					this.businessinfo=res1.businessinfo;
 					this.jdqlData = res1.jd_ql.syq;
-					this.jdrData = res1.jd_gr;
-					console.log("将登人信息",this.jdrData);
+					// this.jdrData = res1.jd_gr;
+					// console.log("将登人信息",this.jdrData);
 					
-					this.jdgrNum = 0;
-					for(let i = 0; this.jdrData.length > i; i++){
-						if(this.jdrData[i].qllb == "所有权"){
-							this.jdgrNum++;
-						}
-					}
+					// this.jdgrNum = 0;
+					// for(let i = 0; this.jdrData.length > i; i++){
+					// 	if(this.jdrData[i].qllb == "所有权"){
+					// 		this.jdgrNum++;
+					// 	}
+					// }
 					
 				    console.log("businessinfo信息",res1.businessinfo.ysfaInfo);
 					if(res1.businessinfo.ysfaInfo==undefined){
@@ -1643,11 +1752,35 @@ export default {
 					this.zjlbData = res.total;
 					this.zjlbLoadSt = 'success';
 					await this.$loading.hide();
+					console.log("222222222",this.jdrDataz)
 				}).catch(async err => {
 					await this.$loading.hide();
 				});
 			this.queryhtpageFn();
 		
+		},
+		async getBusinessData(dwlb,dwqch,zjhm){
+			await this.$http.post("getBusinessData", {"dwlb":dwlb,"dwqch":dwqch,"zjhm": zjhm}).then(async res => {
+				console.log(res);
+				let resq = res.qyxx[0]
+				let gr = {};
+				gr.grqch = resq.dwqch;
+				gr.zjhm = resq.zjhm;
+				gr.zzzjhm = resq.zzzjhm;
+				gr.zzsx1rq = resq.zzsx1rq;
+				gr.zzsx2rq = resq.zzsx2rq;
+				gr.qydhhm = resq.dh;
+				gr.qydz = resq.lxxxdz;
+				this.jdrDataz.push(gr);
+				// this.jdrData.push(gr);
+				this.fr.grqch = resq.frqch;
+				this.fr.zjhm = resq.frzjhm;
+				this.fr.lx.yddhhm = resq.frlxdh;
+				this.fr.lx.yx = resq.fryx;
+				await this.$loading.hide();
+			}).catch(async err => {
+				await this.$loading.hide();
+			});
 		},
 		//保存业务
 		async saveFn(callback) {
@@ -1709,6 +1842,7 @@ export default {
 						a = this.listData.jd_gr[i]
 					}
 				}
+				// this.listData.jd_f = this.zd;
 				
 				let zlist = this.listData.jd_f.zhlist
 				
@@ -1738,7 +1872,8 @@ export default {
 				this.listData.businessinfo.ysfainfo.yszjg=this.zjgData;
 				this.listData.businessinfo.ysfainfo.ysjsjd=this.jsjdData;
 				this.listData.businessinfo.ysfainfo.jsxm=this.jsxmData;
-				this.listData.businessinfo.ysfainfo.ystdz=this.gytdData;
+				// this.listData.businessinfo.ysfainfo.ystdz=this.gytdData;
+				this.listData.businessinfo.ysfainfo.ystdz=[this.zd];
 				this.listData.businessinfo.ysfainfo.yssgz=this.sgxkData;
 				this.listData.businessinfo.ysfainfo.ysgjpt=this.gjpjData;
 			
@@ -1751,6 +1886,11 @@ export default {
 				this.listData.businessinfo.ysfainfo.ysjn=this.ysjnData;
 				this.listData.businessinfo.ysfainfo.yshb=this.yshbData;
 				this.listData.businessinfo.ysfainfo.yshb=this.yshbData;
+				let grlist = [];
+				grlist.push(this.fr);
+				grlist.push(this.fzr);
+				grlist.push(this.dlr);
+				this.listData.businessinfo.ysfainfo.grList = grlist;
 			
 				console.log("listData1111");
 				console.log(this.listData);
@@ -1832,6 +1972,20 @@ export default {
 				this.zldbData=res1.businessinfo.ysfaInfo.yszldb;
 				this.ysjnData=res1.businessinfo.ysfaInfo.ysjn;
 				this.yshbData=res1.businessinfo.ysfaInfo.yshb;
+				// this.grList=res1.businessinfo.ysfaInfo.grList;
+				
+				if(res1.businessinfo.ysfaInfo.grList){
+					for(let i = 0; res1.businessinfo.ysfaInfo.grList.length > i; i++){
+						if(res1.businessinfo.ysfaInfo.grList[i].grlb.indexOf('法定代表人') > -1){
+							this.fr = res1.businessinfo.ysfaInfo.grList[i]
+						}else if(res1.businessinfo.ysfaInfo.grList[i].grlb.indexOf('负责人') > -1){
+							this.fzr = res1.businessinfo.ysfaInfo.grList[i]
+						}else if(res1.businessinfo.ysfaInfo.grList[i].grlb.indexOf('代理人') > -1){
+							this.dlr = res1.businessinfo.ysfaInfo.grList[i]
+						}
+					}
+				}
+				
 		},
 		
 		async query_Detail(ywbh) {
@@ -2388,7 +2542,7 @@ export default {
 	.step-tools{
 		position: fixed;
 		right:10px;
-		bottom: 150px;
+		bottom: 25%;
 		z-index: 4;
 		display: flex;
 		flex-direction: column;
@@ -2518,17 +2672,19 @@ export default {
 	    }
 	}
 	.a-upload {
+		width:150px;
 	    padding: 4px 10px;
 	    height: 30px;
 	    line-height: 20px;
 	    position: relative;
 	    cursor: pointer;
 	    color: #888;
-	    background: #fafafa;
+	    background: rgb(241, 242, 243);
 	    border: 1px solid #ddd;
 	    border-radius: 4px;
 	    overflow: hidden;
 	    display: inline-block;
+		text-align: center;
 	    *display: inline;
 	    *zoom: 1
 	}

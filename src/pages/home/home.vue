@@ -1,6 +1,5 @@
 <template>
   <v-container fluid style="padding:0">
-    <notice v-if="versionType.indexOf('马鞍山')!=-1" text="房屋属性查询 请关注微信公众号“马鞍山市不动产登记中心”查询"></notice>
 		<v-row no-gutters>
       <v-col cols="12">
         <v-form>
@@ -20,39 +19,79 @@
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
             <!-- 交房即办证 -->
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
-              v-if="xfApply"
-              @click="jfjbzFn('17709')"
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/iconYanCheng.png"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">交房即发证(贷款)</span>
-            </v-col>
+            <template v-if="versionType.indexOf('铜陵')!=-1&&$bit.isStaffFn()=='是'">
+							<v-col
+							  :cols="cols"
+							  align="center"
+							  justify="center"
+							  md="2"
+							  v-if="xfApply"
+							  @click="jfjbzFn('17709')"
+							>
+							  <v-img
+							    width="40"
+							    height="40"
+							    src="../../assets/iconYanCheng.png"
+							    lazy-src="../../assets/loading.gif"
+							  ></v-img>
+							  <span class="icon-text">预购商品房预告预抵转商品房所有权抵押权登记</span>
+							</v-col>
+						</template>
+						<template v-else>
+							<v-col
+							  :cols="cols"
+							  align="center"
+							  justify="center"
+							  md="2"
+							  v-if="xfApply"
+							  @click="jfjbzFn('17709')"
+							>
+							  <v-img
+							    width="40"
+							    height="40"
+							    src="../../assets/iconYanCheng.png"
+							    lazy-src="../../assets/loading.gif"
+							  ></v-img>
+							  <span class="icon-text">交房即发证(贷款)</span>
+							</v-col>
+						</template>
             <!-- 交房即办证 -->
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
-              v-if="xfApply"
-              @click="jfjbzFn('15951')"
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/iconYanCheng.png"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">交房即发证(全款)</span>
-            </v-col>
+						<template v-if="versionType.indexOf('铜陵')!=-1&&$bit.isStaffFn()=='是'">
+							<v-col
+							  :cols="cols"
+							  align="center"
+							  justify="center"
+							  md="2"
+							  v-if="xfApply"
+							  @click="jfjbzFn('15951')"
+							>
+							  <v-img
+							    width="40"
+							    height="40"
+							    src="../../assets/iconYanCheng.png"
+							    lazy-src="../../assets/loading.gif"
+							  ></v-img>
+							  <span class="icon-text">预购商品房预告转商品房所有权登记</span>
+							</v-col>
+						</template>
+						<template v-else>
+							<v-col
+							  :cols="cols"
+							  align="center"
+							  justify="center"
+							  md="2"
+							  v-if="xfApply"
+							  @click="jfjbzFn('15951')"
+							>
+							  <v-img
+							    width="40"
+							    height="40"
+							    src="../../assets/iconYanCheng.png"
+							    lazy-src="../../assets/loading.gif"
+							  ></v-img>
+							  <span class="icon-text">交房即发证(全款)</span>
+							</v-col>
+						</template>
             <!-- 拆迁安置房办证 -->
             <v-col
               :cols="cols"
@@ -70,41 +109,44 @@
               ></v-img>
               <span class="icon-text">拆迁安置房办证</span>
             </v-col>
-						<!-- 铜陵面对面原有菜单20210328 -->
-						<template v-if="versionType.indexOf('铜陵')!=-1&&$bit.isStaffFn()=='是'">
+            <!-- 查询图标 -->
+						<template v-if="versionType.indexOf('铜陵')!=-1||versionType.indexOf('盐城')!=-1">
 							<v-col
 							  :cols="cols"
 							  align="center"
 							  justify="center"
 							  md="2"
-							  @click="()=>{$router.push('/list_tlxx?ywxh=15991&cdly=tl')}"
+							  v-if="listshow"
+							  @click="eslist"
 							>
 							  <v-img
 							    width="40"
 							    height="40"
-							    src="../../assets/iconYanCheng.png"
+							    src="../../assets/worklist.svg"
 							    lazy-src="../../assets/loading.gif"
 							  ></v-img>
-							  <span class="icon-text">存量房买卖(2020)</span>
+							  <span class="icon-text">办件查询</span>
 							</v-col>
 						</template>
-            <!-- 查询图标 -->
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
-              v-if="listshow"
-              @click="mylist"
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/worklist.svg"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">办件查询</span>
-            </v-col>
+						<template v-else>
+							<v-col
+							  :cols="cols"
+							  align="center"
+							  justify="center"
+							  md="2"
+							  v-if="listshow"
+							  @click="mylist"
+							>
+							  <v-img
+							    width="40"
+							    height="40"
+							    src="../../assets/worklist.svg"
+							    lazy-src="../../assets/loading.gif"
+							  ></v-img>
+							  <span class="icon-text">办件查询</span>
+							</v-col>
+						</template>
+           
 			<v-col
 			  :cols="cols"
 			  align="center"
@@ -351,7 +393,6 @@
 </template>
 <script>
 /* eslint-disable */
-import notice from '@/components/notice/notice.vue';
 import {
   menuRouter,
   menuRouter1,
@@ -370,9 +411,10 @@ import {
   setting
 } from "./func";
 export default {
-  components: {notice},
+  components: {},
   data() {
     return {
+			versionType:window.baseConfig.versionType,
       isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
 			grInfo: {},
       height: 150,
@@ -467,11 +509,15 @@ export default {
       else{
         this.signshow=false
       }
-      if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='有房家庭'||JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='经纪企业'||this.$bit.isStaffFn()==='是')){
+      if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb!='开发企业')){
         this.xfApply=true
       }
       else{
-        this.xfApply=false
+        if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='开发企业'&&this.versionType.indexOf('连云港')!=-1){
+          this.xfApply=true
+        }else{
+          this.xfApply=false
+        }
       }
       if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='有房家庭'&&this.versionType.indexOf('连云港')!=-1){
         this.lygcqaz=true
@@ -1598,6 +1644,9 @@ export default {
     mylist() {
 			this.$router.push("list_lsjl");
     },
+		eslist(){
+			this.$router.push("list_history");
+		},
 	myyslist() {
 		this.$router.push("list_yslsjl");
 	},

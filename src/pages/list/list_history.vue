@@ -20,7 +20,7 @@
 				<div class="search-div">
 					<div class="r" v-if="pageSetData.searchArea.show">
 						<template>
-							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="'请输入'+search.label"></bit-input>
+							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
 						</template>
 						<template>
 							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
@@ -41,6 +41,7 @@
 			<div class="result-area" ref="resultRef">
 				<v-data-table
 				class="bit-table-2"
+				ref="bitTable2Ref"
 				:headers="headers"
 				:items="listData"
 				:height="resultRefH-1"
@@ -58,11 +59,15 @@
 						<bit-checkbox v-model="listSelectArr" :items="[{text:'',value:item}]"></bit-checkbox>
 					</template>
 				</template>
+				<!-- 时间 -->
+				<template v-slot:item.cjsj="{ item }">
+					<span>{{$bit.bitDateFormat(item.cjsj)}}</span>
+				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
 					<!-- 撤件 -->
 					<template v-if="lcArr.indexOf(item.hdmc)!=-1&&isFQR(item)&&(item.sjywmc.indexOf('抵(买卖)') == -1||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是'))">
-						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="applyFn(item)">
+						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="revokeFn(item)">
 							撤件
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
@@ -142,63 +147,80 @@ export default {
 	},
 	methods: {
 		//上拉加载
-		pullLoadingFn(){
-			this.listLoad = true;
-			console.log(111)
+		async pullLoadingFn(){
+			if(!this.listLoad){
+				await document.activeElement.blur();
+				await this.$loading.show()
+				this.listLoad = true;
+				this.tablePageData.currPageNo++;
+				await listHistoryFn.getListDataFn();
+			}	
 		},
 		//搜索
 		async searchFn(){
 			await document.activeElement.blur();
 			console.log(this.searchData)
-			// await this.$loading.show()
-			// this.pageData.currPageNo = 1;
-			// await this.getListDataFn()
+			await this.$loading.show()
+			this.tablePageData.currPageNo = 1;
+			await listHistoryFn.getListDataFn();
 		},
 		//撤件
-		revokeFn(){
-			
+		revokeFn(item){
+			if (item.llywmc.indexOf('现房') != -1) {
+				this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
+			} else if (item.llywmc.indexOf('期房') != -1) {
+				this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
+			} else if (item.llywmc.indexOf('存量房') != -1) {
+				this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
+			}
 		},
 		//流程进度
 		async goProcessFn(item) {
 			await this.$loading.show();
-			if (item.xtmc == '一体化') {
-				this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+			if (item.xtmc&&item.xtmc == '一体化') {
+				this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.hddyxh });
 			} else {
-				this.$bit.router.push('/ctt/yw/pubyw/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				this.$bit.router.push('/ctt/yw/pubyw/process', { ywbh: item.ywbh, ywxh: item.hddyxh });
 			}
 		},
 		//详情
 		async goDetailFn(item) {
 			await this.$loading.show();
-			if (item.llywmc.indexOf('预售许可') != -1) {
-				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-			} else if (item.llywmc.indexOf('现售许可') != -1) {
-				this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-			}else {
-				if(this.grInfo.dwinfo.dwlb=='资规局'||this.grInfo.dwinfo.dwlb=='住建/房管'||this.grInfo.dwinfo.dwlb=='法院'){
-					if(item.cdly=='tl'){
-						this.$bit.router.push('/detail_tlxx', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-					}else{
-						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+			if(item.llywmc.indexOf('测绘成果备案新建') != -1&&item.hdmc=='申请'){
+			  this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.hddyxh });
+			}else{
+				if(item.llywmc.indexOf('资金监管协议')!=-1){
+					this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if (item.llywmc.indexOf('预售许可') != -1) {
+					this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {
+					this.$bit.router.push('/detailys_jsjd', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				} else if (item.llywmc.indexOf('幢价格会商') != -1) {
+					this.$bit.router.push('/detailys_zjghs', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				} else if (item.llywmc.indexOf('现售许可') != -1) {
+					this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				} else {
+					if (this.$bit.isStaffFn({},item)==='是') {
+						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					} else if (item.xgrdwjs.indexOf('经纪企业') != -1 && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
+						this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					} else if (item.llywmc.indexOf('现房') != -1) {
+						this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					} else if (item.llywmc.indexOf('期房') != -1) {
+						this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					} else if (item.llywmc.indexOf('存量房') != -1) {
+						this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					} else {
+						this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					}
-				}else if(item.xgrqllb.split(',')[3]=='经纪企业'&&item.sjywmc.indexOf('抵(抵押)')==-1&&item.jfjfz!='是'){
-					this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else if(item.llywmc.indexOf('现房')!=-1){
-					this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else if(item.llywmc.indexOf('期房')!=-1){
-					this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else if(item.llywmc.indexOf('存量房')!=-1){
-					this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}else{
-					this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				}	
+				}
 			}
 		},
 		//发起人
 		//20200928 发起人 可取消撤回 判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
 		isFQR(item) {
 			let isFQR = false;
-			if (this.lcArr.indexOf(item.hdmc)!=-1 && (item.ywmcxh == '15781' || item.ywmcxh == '15931')) {
+			if (this.lcArr.indexOf(item.hdmc)!=-1 && (item.hddyxh == '15781' || item.hddyxh == '15931')) {
 				//预售\现售许可业务单独判断
 				let grqch = item.jd_grqch;
 				let zjhm = item.jd_zjhm;
@@ -207,13 +229,12 @@ export default {
 						isFQR = true;
 					}
 				}
-			} else if (item.xgrqllb && item.xgrqllb != '') {
-				let lsArr = item.xgrqllb.split(',');
-				let grqch = lsArr[0];
-				let zjhm = lsArr[1];
-				let qllb = lsArr[2];
-				let dwlb = lsArr[3];
-				let dwqch = lsArr[4];
+			} else if (item.xgrdwqc&&item.xgrqc&&item.xgrzjhm&&item.xgrdwjs) {
+				let grqch = item.xgrqc;
+				let zjhm = item.xgrzjhm;
+				let qllb = item.hdczqllb;
+				let dwlb = item.xgrdwjs;
+				let dwqch = item.xgrdwqc;
 				if (qllb != '限制权') {
 					if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm &&dwlb==this.grInfo.dwinfo.dwlb&&dwqch==this.grInfo.dwinfo.dwqch) {
 						isFQR = true;

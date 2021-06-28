@@ -34,6 +34,11 @@ export default [
                 name: 'pdfLoad',
                 component: () => import('@/pages/thirdLogin/suxiaodeng/pdfLoad.vue'),
              },
+             {
+                path: '/govlogintext/yuyue',
+                name: 'yuyue',
+                component: () => import('@/pages/thirdLogin/suxiaodeng/yuyue.vue'),
+             },
             
         ]
 	},

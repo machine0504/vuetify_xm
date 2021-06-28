@@ -1,5 +1,8 @@
 <template>
     <div class='flex'>
+       <div class='fixed-box' >
+         <div></div>
+       </div>
         <div class='header'>
             <div class='box'>
                 <div class='icon' @click='exit'></div>
@@ -17,6 +20,7 @@
                 <div class='back-button' @click='exit'><div class='img'></div>返回网站首页</div>
                 <!-- <div class='right' @click='intext'>操作指南</div> -->
                 <div class='right' @click='inuser'>用户中心</div>
+                <div class='right' @click='openWeb(3)'>操作指南</div>
                 <div class='right' @click='exitLogin'>退出登录</div>
             </div>
         </div>
@@ -50,6 +54,14 @@ export default {
         inuser(){
             this.$router.push('/govlogintuser')
         },
+        openWeb(index){
+            this.$router.push({
+                path:'/govlogintext/text'
+                ,query:{
+                    type:index
+                }})
+        
+    },
         exitLogin(){
         if(!localStorage.getItem('isLogin')){
           this.$confirm('请先填写登录信息', [{ text: '确定' }]);
@@ -67,9 +79,11 @@ export default {
             //清除后台token
             this.$http.get("/sys/login/logout").then((res) => {
               let deviceNo = localStorage.getItem("deviceNo");
+              let deviceType = localStorage.getItem("deviceType");
               this.$bit.storage.clear();
               this.$bit.session.clear();
               localStorage.setItem("deviceNo", deviceNo);
+              localStorage.setItem("deviceType", deviceType);
               this.$router.push("/govlogin");
             });
           },
@@ -90,10 +104,21 @@ export default {
      height: 100%;
      overflow-y: auto;
      background: #eaf4fe;
+     .fixed-box{
+        height: 60px ;
+        width: 100%;
+        div{
+             height: 60px ;
+        }
+     }
      .header{
          height: 60px;
          width: 100%;
          background: #1d87d1;
+         position:fixed;
+         top:0px;
+         left:0px;
+         z-index:10;
          .box{
              width: 1200px;
              height: 60px;

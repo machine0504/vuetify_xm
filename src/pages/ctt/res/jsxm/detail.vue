@@ -1,7 +1,7 @@
 <template>
 	<div class="page-detail pa-3">
 		<!-- 业务基本信息 -->
-		<div v-if="!paramObj.zxh">
+		<div v-if="!paramObj.xh">
 			<bit-hd :data="yw_obj"></bit-hd>
 		</div>
 
@@ -11,11 +11,38 @@
 			<div class="seller-content">
 				<div class="seller-div mb-3">
 					<v-form ref="form" v-model="valid">
-						<v-card class="mb-5 blue lighten-5" v-for="(zhItem,i) in bussinfoItems" :key="i">
+						<!-- <v-card class="mb-5 blue lighten-5" v-for="(jsxmItem,i) in bussinfoItems" :key="i">
 							<v-card-text>
-								<bit-res-jsxm :zh1="zhItem" class_in="pa-0 px-2" :ywbh="yw_obj.ywbh" :ifEdit="!is_success" :isAdd="isAdd" :zdxhItems="zdxhItems"></bit-res-jsxm>
+								<bit-res-jsxm :jsxm="jsxmItem" class_in="pa-0 px-2" :ywbh="yw_obj.ywbh" :ifEdit="!is_success" :isAdd="isAdd" :zdxhItems="zdxhItems"></bit-res-jsxm>
 							</v-card-text>
-						</v-card>
+						</v-card> -->
+						
+						<v-expansion-panels :value="bussinfoItems.length == 1 ? 0 : panelvalue" focusable>
+							<v-expansion-panel v-for="(bussinfo,i) in bussinfoItems" :key="i" active-class="" class="mb-5 blue lighten-5">
+								<v-expansion-panel-header>
+									<v-row dense float class="float-right">
+										<v-col cols="12" class="">
+											<div class="d-inline-flex align-center" style="height: 28px;">{{'序号' + (i+1) + '：'}}</div>
+											<span>{{bussinfo.xmmc}}</span>
+											<!-- 复制项目 -->
+											<v-btn v-if="!is_success" float small right max-width="50" class="mr-2 blue lighten-1 float-right"
+												   rounded dark @click.stop="copyJsxm(bussinfo)">新增</v-btn>
+											<!-- 户新建时，至少保留一个户 -->
+											<v-btn v-if="!is_success && bussinfoItems.length > 1" float small right max-width="50" class="mr-2 red lighten-1 float-right"
+											 rounded dark @click.stop="delItem(i)">删除</v-btn>
+										</v-col>
+										<!-- <span>{{bussinfo.xmmc}}</span> -->
+										<!-- <span  class="hspan">{{bussinfo.jzmj+"㎡"}}</span>
+										<span  class="hspan">{{bussinfo.ghyt}}</span> -->
+									</v-row>
+								</v-expansion-panel-header>
+								<v-expansion-panel-content>
+									<bit-res-jsxm :jsxm="bussinfo" class_in="pa-0 px-2" :ywbh="yw_obj.ywbh" :ifEdit="!is_success" :isAdd="isAdd" :zdxhItems="zdxhItems"></bit-res-jsxm>
+								</v-expansion-panel-content>
+							</v-expansion-panel>
+						</v-expansion-panels>
+						
+						
 					</v-form>
 					<v-row class="pa-0 ma-0">
 						<v-col class="py-0 d-flex justify-space-around" cols="12">
@@ -54,7 +81,8 @@ export default {
 			yw_obj:{},
 			bussinfoItems: [],
 			zdxhItems:[],
-			ywdy:''
+			ywdy:'',
+			panelvalue: 0
 		}
 	},
 	created() {
@@ -73,7 +101,7 @@ export default {
 		// 	}
 		// })
 		//资源列表过来的  或者业务列表的详细过来
-		if(this.paramObj.zxh || this.paramObj.ywbh){
+		if(this.paramObj.xh || this.paramObj.ywbh){
 			this.getZdAndYw()
 		}else{
 			this.checkIfEdit()
@@ -95,32 +123,32 @@ export default {
 		//查询数据
 		getZdAndYw(){
 			let postData = {}
-			if(this.paramObj.zxh){
+			if(this.paramObj.xh){
 				if(this.paramObj.type==='zyfk'){
-					postData.zyxh = this.paramObj.zxh
-					zy_queryFkxx("zh1",this.ywxh,postData).then(resp => {
+					postData.zyxh = this.paramObj.xh
+					zy_queryFkxx("jsxm",this.ywxh,postData).then(resp => {
 						if(resp && resp.rows && resp.rows.length>0){
-							for(let i=0;i<resp.rows.length;i++){
-								resp.rows[i].sfydt+=''
-                                //将幢的宗地不动产单元代码返回的28位截取为19位
-                                if(resp.rows[i].zddjdydm && resp.rows[i].zddjdydm.length > 19){
-                                    resp.rows[i].zddjdydm = resp.rows[i].zddjdydm.substring(0,19)
-                                }
-							}
+							// for(let i=0;i<resp.rows.length;i++){
+							// 	resp.rows[i].sfydt+=''
+       //                          //将幢的宗地不动产单元代码返回的28位截取为19位
+       //                          if(resp.rows[i].zddjdydm && resp.rows[i].zddjdydm.length > 19){
+       //                              resp.rows[i].zddjdydm = resp.rows[i].zddjdydm.substring(0,19)
+       //                          }
+							// }
 							this.bussinfoItems = resp.rows
 						}
 						this.checkIfEdit()
 					})
 				}else{
-					zy_query("zh1", { zxh: this.paramObj.zxh }).then(resp => {
+					zy_query("jsxm", { xh: this.paramObj.xh }).then(resp => {
 						if(resp && resp.rows && resp.rows.length>0){
-							for(let i=0;i<resp.rows.length;i++){
-								resp.rows[i].sfydt+=''
-                                //将幢的宗地不动产单元代码返回的28位截取为19位
-                                if(resp.rows[i].zddjdydm && resp.rows[i].zddjdydm.length > 19){
-                                    resp.rows[i].zddjdydm = resp.rows[i].zddjdydm.substring(0,19)
-                                }
-							}
+							// for(let i=0;i<resp.rows.length;i++){
+							// 	resp.rows[i].sfydt+=''
+       //                          //将幢的宗地不动产单元代码返回的28位截取为19位
+       //                          if(resp.rows[i].zddjdydm && resp.rows[i].zddjdydm.length > 19){
+       //                              resp.rows[i].zddjdydm = resp.rows[i].zddjdydm.substring(0,19)
+       //                          }
+							// }
 							this.bussinfoItems = resp.rows
 						}
 						this.checkIfEdit()
@@ -128,19 +156,19 @@ export default {
 				}
 			}else if(this.paramObj.ywbh){
 				postData.ywbh = this.paramObj.ywbh
-				zy_queryywdetail('zh1',postData).then(resp => {
+				zy_queryywdetail('jsxm',postData).then(resp => {
 					console.log('页面初始化数据',resp)
 					//获取数据并校验数据
 					this.yw_obj = resp
-					if(resp && resp.zh1 && resp.zh1.length>0){
-						for(let i=0;i<resp.zh1.length;i++){
-                            resp.zh1[i].sfydt+=''
-                            //将幢的宗地不动产单元代码返回的28位截取为19位
-                            if(resp.zh1[i].zddjdydm && resp.zh1[i].zddjdydm.length > 19){
-                                resp.zh1[i].zddjdydm = resp.zh1[i].zddjdydm.substring(0,19)
-                            }
-                        }
-						this.bussinfoItems = resp.zh1
+					if(resp && resp.jsxm && resp.jsxm.length>0){
+						// for(let i=0;i<resp.zh1.length;i++){
+      //                       resp.zh1[i].sfydt+=''
+      //                       //将幢的宗地不动产单元代码返回的28位截取为19位
+      //                       if(resp.zh1[i].zddjdydm && resp.zh1[i].zddjdydm.length > 19){
+      //                           resp.zh1[i].zddjdydm = resp.zh1[i].zddjdydm.substring(0,19)
+      //                       }
+      //                   }
+						this.bussinfoItems = resp.jsxm
 					}
 					this.checkIfEdit()
 				})
@@ -173,6 +201,27 @@ export default {
 			}
 
 		},
+		/**
+		 * 增加项目
+		 */
+		copyJsxm(item) {
+			let copyItem= {}
+			// for(let key in item) {
+			// 	copyItem[key]=item[key]
+			// }
+			// delete copyItem.xmbh
+			// delete copyItem.xmmc
+			
+			this.bussinfoItems.push(copyItem);
+			this.panelvalue = this.bussinfoItems.length - 1;
+		},
+		/**删除
+		 * @param {Object} i
+		 */
+		delItem(i) {
+			this.bussinfoItems.splice(i, 1);
+			this.panelvalue = i - 1;
+		},
 		//保存
 		save() {
 			//校验
@@ -188,15 +237,17 @@ export default {
 						console.log('保存返回值:',resp)
 						if(resp){
 							this.yw_obj = resp
-							if(resp.zh1 && resp.zh1.length>0){
-								for(let i=0;i<resp.zh1.length;i++){
-									resp.zh1[i].sfydt+=''
-                                    //将幢的宗地不动产单元代码返回的28位截取为19位
-                                    if(resp.zh1[i].zddjdydm && resp.zh1[i].zddjdydm.length > 19){
-                                        resp.zh1[i].zddjdydm = resp.zh1[i].zddjdydm.substring(0,19)
-                                    }
-								}
-								this.bussinfoItems=resp.zh1
+							if(resp.jsxm && resp.jsxm.length>0){
+								// for(let i=0;i<resp.jsxm.length;i++){
+								// 	resp.zh1[i].sfydt+=''
+        //                             //将幢的宗地不动产单元代码返回的28位截取为19位
+        //                             if(resp.zh1[i].zddjdydm && resp.zh1[i].zddjdydm.length > 19){
+        //                                 resp.zh1[i].zddjdydm = resp.zh1[i].zddjdydm.substring(0,19)
+        //                             }
+								// }
+								
+								//数据库部分字段未添加，先取消回显赋值
+								// this.bussinfoItems=resp.jsxm
                                 console.log(this.bussinfoItems)
 
 							}
@@ -214,10 +265,10 @@ export default {
 			const postData = {
 			   ywxh: this.ywxh,
 			   ywbh: this.paramObj.ywbh,
-			   zh1: this.bussinfoItems
+			   jsxm: this.bussinfoItems
 			}
 			console.log(postData)
-			zyCancel('zh1',postData).then(resp => {
+			zyCancel('jsxm',postData).then(resp => {
 				this.yw_obj = resp
 				this.is_btn_zx=false
 				this.$router.back();

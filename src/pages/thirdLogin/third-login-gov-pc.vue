@@ -10,10 +10,8 @@
                
                 <div class='tab-button'>
                     <div class='right' @click='enterUser'>用户中心</div>
-                    <!-- <div class='right' @click='intext'>政策通告</div>  -->
+                    <div class='right' @click='openWeb(3)'>操作指南</div> 
                     <div class='right highlight' >网站首页</div>
-                     
-                     
                 </div>
             
             </div>
@@ -97,7 +95,7 @@
 
                         <!-- 三方登录 -->
                         <div  class='form-third-box'>
-                            <div class='form-third-box-item' v-if='false' @click='lognJszw'>
+                            <div class='form-third-box-item' v-if='false'   @click='lognJszw'>
                                 <img src='../../assets/jszw.png' />
                             </div>
                             <div  class='form-third-box-itemtwo' v-if='false' @click='lognJszw'>
@@ -110,8 +108,8 @@
                 <div class='login-box' v-else>
                     <div class='form-box'>
                         <div class='form-item-box'>
-                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>个人登录</div>
-                            <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>企业登录</div>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>手机登录</div>
+                            <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>密码登录</div>
                         </div>
                         <div class='logined' style='margin-top:10px'>用户名：{{userInfo.grqch}}</div>
                         <div class='logined'>您已成功登录,欢迎使用!</div>
@@ -129,7 +127,7 @@
                 <div class='ul-left ul-left-one'>
                     <div class='ul-li'>
                         <span style='float:left'><v-icon class='test' largecolor="blue darken-2">mdi-calendar-text-outline</v-icon>政策法规</span>
-                         <span class='more' style='float:right' @click='openWeb(1)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
+                         <span class='more' style='float:right' @click='openWeb(2)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
                     </div>
                     <div class='ul-li ui-li-item' v-for='item in listInfoOne' :key='item.url' @click='openInfo(item)'>
                         <span class='ui-li-item-text' style='float:left'>{{item.title}}</span>
@@ -139,7 +137,7 @@
                  <div class='ul-left'>
                      <div class='ul-li'>
                         <span style='float:left'><v-icon class='test' largecolor="blue darken-2">mdi-calendar-text-outline</v-icon>通知公告</span>
-                         <span class='more' style='float:right' @click='openWeb(2)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
+                         <span class='more' style='float:right' @click='openWeb(1)'>更多<v-icon class='icon-two' >mdi-chevron-double-right</v-icon></span>
                     </div>
                      <div class='ul-li ui-li-item' v-for='item in listInfotwo' :key='item.url' @click='openInfo(item)'>
                         <span class='ui-li-item-text' style='float:left'>{{item.title}}</span>
@@ -187,15 +185,28 @@ export default {
             listInfotwo:[
                 ],
 
-            userInfo:null
+            userInfo:null,
+
+            showJszw:false
         }
     },
-    mounted(){
+    async mounted(){
          this.dqCity = window.baseConfig.versionType
+         if(this.$route.query.suxiaodeng){
+             this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
+         }
          if(localStorage.getItem('_userinfo')){
               this.userInfo = JSON.parse(localStorage.getItem('_userinfo'))
          }
          this.infoInit()
+         if(this.$route.query.ticket!=''&&this.$route.query.ticket!=undefined){
+             await this.govLogin(this.$route.query.ticket)
+         }
+         if(window.location.href.indexOf('http://yancheng.bit-service.com:8081/')!=-1){
+             this.showJszw = true
+        }
+        
+        
     },
     methods:{
         infoInit(){
@@ -208,7 +219,8 @@ export default {
                             title : item.title,
                             date:item.yybh.slice(0,4)+'-'+item.yybh.slice(4,6)+'-'+item.yybh.slice(6,8),
                             type:1,
-                            pdfId:item.pdfId||''
+                            pdfId:item.pdfId||'',
+                            uploadUnit:item.uploadUnit
                         }
                         this.listInfotwo.push(obj)
                     })
@@ -222,18 +234,53 @@ export default {
                             title : item.title,
                             date:item.yybh.slice(0,4)+'-'+item.yybh.slice(4,6)+'-'+item.yybh.slice(6,8),
                             type:2,
-                            pdfId:item.pdfId||''
+                            pdfId:item.pdfId||'',
+                            uploadUnit:item.uploadUnit
                         }
                         this.listInfoOne.push(obj)
                     })
                     
                 })
         },
-      enterUser(){
+
+    async govLogin(tiket){
+             await this.$loading.show()
+             this.$http.get('/login/yc/sso/'+tiket).then(res=>{
+             let deviceNo = localStorage.getItem("deviceNo");
+             let deviceType = localStorage.getItem("deviceType");
+             this.$bit.storage.clear();
+             this.$bit.session.clear();
+             this.$bit.storage.setItem("deviceNo", deviceNo);
+             this.$bit.storage.setItem("deviceType", deviceType);
+             this.$bit.storage.setItem("isLogin", true);
+             this.$bit.storage.setItem("isToken", res.token);
+            let isLogin = Boolean(localStorage["isLogin"]);
+            this.$store.commit("isLogin", isLogin);
+            this.$store.commit("isToken",  res.token);       
+              this.$api.getGrInfo().then(async (res) => {
+              //存到vuex
+              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+              await this.$store.commit("userInfo/set", res);
+              if (this.$route.query._id) {
+              
+                this.userid = res.userid;
+                this.$router.push('/govlogintuser');
+                  await  this.$loading.hide()
+              } else {
+              
+                this.$router.push('/govlogintuser');
+                   await this.$loading.hide()
+              }
+            });
+         }).catch(async err=>{
+					 this.$confirm('登录失败,请重试!',[{text:'取消'}])
+			})
+     },
+    enterUser(){
           this.$router.push("/govlogintuser");
       },
     
-      forgetPassworld() {
+    forgetPassworld() {
         this.$router.push("/forgetPassworld");
       },
     goPage() {
@@ -316,9 +363,11 @@ export default {
                 text: "知道了",
                 onPress: async () => {
                   let deviceNo = localStorage.getItem("deviceNo");
+                  let deviceType = localStorage.getItem("deviceType");
                   await this.$bit.storage.clear();
                   await this.$bit.session.clear();
                   await this.$bit.storage.setItem("deviceNo", deviceNo);
+                  await this.$bit.storage.setItem("deviceType", deviceType);
                   await this.$bit.storage.setItem("isLogin", true);
                   await this.$bit.storage.setItem(
                     "isToken",
@@ -341,10 +390,13 @@ export default {
             ]);
           } else {
             let deviceNo = localStorage.getItem("deviceNo");
+            let deviceType = localStorage.getItem("deviceType");
             await this.$bit.storage.clear();
             await this.$bit.session.clear();
             await this.$bit.storage.setItem("deviceNo", deviceNo);
+            await this.$bit.storage.setItem("deviceType", deviceType);
             await this.$bit.storage.setItem("isLogin", true);
+            await this.$bit.storage.setItem('_fromLogin', '/govlogin?suxiaodeng=1')
             await this.$bit.storage.setItem("isToken", JSON.parse(res).token);
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
@@ -373,24 +425,18 @@ export default {
           date:item.date,
           title:item.title,
           cc:item.cc,
-          pdfid:item.pdfId||''
+          pdfid:item.pdfId||'',
+          uploadUnit:item.uploadUnit
        }
        })
     },
     openWeb(index){
-        if(index==1){
             this.$router.push({
                 path:'/govlogintext/text'
                 ,query:{
-                    type:2
+                    type:index
                 }})
-        }else{
-            this.$router.push({
-                path:'/govlogintext/text'
-                ,query:{
-                    type:1
-                }})
-        }
+        
     },
     //退出登录功能
     exitLogin(){
@@ -406,9 +452,11 @@ export default {
             //清除后台token
             this.$http.get("/sys/login/logout").then((res) => {
               let deviceNo = localStorage.getItem("deviceNo");
+              let deviceType = localStorage.getItem("deviceType");
               this.$bit.storage.clear();
               this.$bit.session.clear();
               localStorage.setItem("deviceNo", deviceNo);
+              localStorage.setItem("deviceType", deviceType);
               this.userInfo =null
             });
           },
@@ -416,7 +464,16 @@ export default {
       ]);
       },
     lognJszw(){
-         this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
+        console.log( window.location.href)
+        if(window.location.href.indexOf('http://yancheng.bit-service.com:8081/')!=-1){
+            window.location.href = 'http://www.jszwfw.gov.cn/jsjis/front/login.do?uuid=WCxhaq4tCjl5'
+        }else{
+        }
+       
+    },
+
+    initgetTable(){
+        this.$http.post('/bms/search/pageSearch')
     },
     }
 }

@@ -468,6 +468,9 @@ export default {
 				}
 				await this.$http.post(url,data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
+						if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+							indexModulesData = await this.$bit.cancellationmodulesDataFn(indexModulesData,this.ywdy.hddy);
+						}
 						indexModulesData.ywxh = this.ywxh;
 						if(this.$route.query.ywxlxh){
 							indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;

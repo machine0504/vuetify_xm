@@ -581,13 +581,26 @@ watch: {
             // console.log(res);
             // window.open(res.payUrl, '_blank');
             if(window.baseConfig.versionType.indexOf('铜陵')!=-1){//铜陵生成二维码识别
-                if(data.zffs){
+                if(data.bankType=='nongshang'){
                     window.location.href=res.payUrl
                 }else{
-                    this.$bit.router.replace('/shareZf', {
-                        share: encodeURIComponent(res.payUrl),
-                        shareType: ''
-                    });
+                    if(data.bankType=='gongshang'){
+                        //张轩凯提供的方法
+                        console.log(res.payUrl)
+                        // let url = res.payUrl.split('action="')[1].split('"')[0];
+                        // let value=res.payUrl.split('biz_content')[1].substring(9).split('\"')[0]
+                        //  window.location.href=url+'?biz_content='+value
+                        // this.$http.post('/payConvert/icbcUrlConvert',res.payUrl).then(res1=>{
+                        //     console.log(res1)
+                        // })
+                        document.write(res.payUrl)
+                        document.forms[0].submit()
+                    }else{
+                        this.$bit.router.replace('/shareZf', {
+                            share: encodeURIComponent(res.payUrl),
+                            shareType: ''
+                        });
+                    }
                 }
             }else if(window.baseConfig.versionType.indexOf('盐城')!=-1){//盐城环境可能走sdk)
                 if(!res.payUrl && data.amount == 0){//当支付金额为0且返回的支付链接为空，则直接提示支付成功并重新获取列表
