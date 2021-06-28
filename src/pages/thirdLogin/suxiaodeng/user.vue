@@ -247,8 +247,8 @@ export default {
         {text:'不动产抵押登记',router:'/list_xf',query:{ ywxh:16031},img:img6},
         {text:'不动产抵押登记',router:'/list_clf',query:{ ywxh:16071},img:img6},
         {text:'在建工程抵押注销',router:'/list_qf',query:{ ywxh:15856},img:img6},
-        {text:'现房抵押登记注销',router:'/list_xf',query:{ ywxh:16036},img:img6},
-        {text:'存量房抵押登记注销',router:'/list_clf',query:{ ywxh:16076},img:img6},
+        {text:'预告登记抵押注销',router:'/list_xf',query:{ ywxh:16036},img:img6},
+        {text:'不动产登记抵押注销',router:'/list_clf',query:{ ywxh:16076},img:img6},
       ],
 
       isshowTabdw:false,
@@ -268,9 +268,9 @@ export default {
         }
   },
   async mounted(){
-    this.init()
+     this.init()
     
-    this.showButtonUserFn()
+     this.showButtonUserFn()
      let res = JSON.parse(localStorage.getItem("_userinfo"));
      this.userdwlb = res.dqdwlb
 
@@ -350,7 +350,7 @@ export default {
         }
         if(res.dqdwlb=='银行'){
           this.Maxright= 900
-          pushData= ['现房抵押登记注销','存量房抵押登记注销','在建工程抵押注销',]
+          pushData= ['预告登记抵押注销','不动产登记抵押注销','在建工程抵押注销',]
         }
         pushData.forEach(item=>{
             this.routerArr.forEach((itemt,index)=>{
