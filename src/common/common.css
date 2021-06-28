@@ -453,9 +453,14 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 .bit-table-2.v-data-table tbody tr.v-data-table__empty-wrapper td{
 	border-bottom: none !important;
 }
-
 .bit-table-2-btn.v-btn:not(.v-btn--round).v-size--default{
 	padding: 0 12px;
+}
+.bit-table-2.v-data-table tbody tr.v-data-table__expanded__content{
+	
+}
+.bit-table-2.v-data-table tbody tr.v-data-table__expanded__content td{
+	padding: 16px 32px;
 }
 /* bit-snackbar */
 .bit-snackbar.v-snack--top{
