@@ -189,8 +189,10 @@ export default {
 			if(item.llywmc.indexOf('测绘成果备案新建') != -1&&item.hdmc=='申请'){
 			  this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.hddyxh });
 			}else{
-				if (item.llywmc.indexOf('预售许可') != -1) {
-				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				if(item.llywmc.indexOf('资金监管协议')!=-1){
+					this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if (item.llywmc.indexOf('预售许可') != -1) {
+					this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {
 					this.$bit.router.push('/detailys_jsjd', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				} else if (item.llywmc.indexOf('幢价格会商') != -1) {
