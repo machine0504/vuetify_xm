@@ -5,12 +5,12 @@
 
           <div class='info-first'>
             <div class='first-left'>不动产基本信息</div>
-            <div class='first-right'>查询编号:202106241510003</div>
+            <div class='first-right'>查询编号:{{searchId}}</div>
           </div>
           <div class='content-first'>
             <div class='item'>
                <div class='item-box-one'>土地坐落</div>
-               <div class='item-box-twot'>{{houseData.yd_f.zl!=''&&houseData.yd_f.zl?houseData.yd_f.zl:'/'}}</div>
+               <div class='item-box-twot' >{{houseData.yd_f.zl!=''&&houseData.yd_f.zl?houseData.yd_f.zl:'/'}}</div>
             </div>
             <div class='item-two'>
               <div class='item-box-one'>不动产单元号</div>
@@ -29,20 +29,24 @@
                 {{houseData.yd_f.zhlist[0].hlist[0].jzmj!=''&&houseData.yd_f.zhlist[0].hlist[0].jzmj?houseData.yd_f.zhlist[0].hlist[0].jzmj:'/'}}
               </div>
               <div class='item-box-one'>不动产用途</div>
-              <div class='item-box-three'>{{houseData.yd_f.zhlist[0].hlist[0].ghyt}}</div>
+              <div class='item-box-three'>
+                {{houseData.yd_f.zhlist[0].hlist[0].ghyt&&houseData.yd_f.zhlist[0].hlist[0].ghyt!=''?houseData.yd_f.zhlist[0].hlist[0].ghyt:'/'}}
+              </div>
             </div>
             <div class='item-three-two'>
               <div class='item-box-one'>权利类型</div>
-              <div class='item-box-two'>{{houseData.yd_ql.syq[0].qllx}}</div>
+              <div class='item-box-two'>
+                {{houseData.yd_ql.syq[0].qllx&&houseData.yd_ql.syq[0].qllx!=''?houseData.yd_ql.syq[0].qllx:'/'}}
+              </div>
               <div class='item-box-one'>权利性质</div>
-              <div class='item-box-two' style='line-height:40px;border-right:0px'>{{houseData.yd_ql.syq[0].qlxz}}</div>
+              <div class='item-box-two' style='line-height:40px;border-right:0px'>
+                {{houseData.yd_ql.syq[0].qlxz&&houseData.yd_ql.syq[0].qlxz!=''?houseData.yd_ql.syq[0].qlxz:'/'}}
+              </div>
             </div>
             <div class='item' style='border-top:0px'>
                <div class='item-box-one'>土地使用期限</div>
-               <div class='item-box-two'>
-                 {{houseData.yd_ql.syq[0].qlqsrq&&houseData.yd_ql.syq[0].qlqsrq!=''?houseData.yd_ql.syq[0].qlqsrq:'/'}}
-                 至
-                 {{houseData.yd_ql.syq[0].qljsrq&&houseData.yd_ql.syq[0].qljsrq!=''?houseData.yd_ql.syq[0].qljsrq:'/'}}</div>
+
+               <div class='item-box-twot'>{{houseData.yd_ql.syq[0].qlqsrq}}至{{houseData.yd_ql.syq[0].qljsrq}}</div>
             </div>
           </div>
 
@@ -57,18 +61,18 @@
                 <div class='item-four-two'>共有比例</div>
                 <div class='item-four-one' style='border-right:0px'>登簿日期</div>
             </div>
-            <div class='item-box-five' v-for='item in houseData.yd_ql.syq' :key='item'>
+            <div class='item-box-five ' v-for='item in houseData.yd_ql.syq' :key='item.grqch'>
                 <div class='item-four-one'>{{item.djywzmzshm!=''&&item.djywzmzshm?item.djywzmzshm:'/'}}</div>
-                <div class='item-four-one item-four-one-line'>{{item.grqch!=''&&item.grqch?item.grqch:'/'}}</div>
-                <div class='item-four-one item-four-one-line'>{{item.gyqk!=''&&item.gyqk?item.gyqk:'/'}}</div>
+                <div class='item-four-one'>{{item.grqch!=''&&item.grqch?item.grqch:'/'}}</div>
+                <div class='item-four-one'>{{item.gyqk!=''&&item.gyqk?item.gyqk:'/'}}</div>
                 <div class='item-four-two '>{{item.gyfe!=''&&item.gyfe?item.gyfe:'/'}}</div>
-                <div class='item-four-one item-four-one-line' style='border-right:0px'>
+                <div class='item-four-one' style='border-right:0px'>
                 {{houseData.businessinfo.fdcq_djsj!=''&&houseData.businessinfo.fdcq_djsj!=null?houseData.businessinfo.fdcq_djsj:'/'}}
                 </div>
             </div>
              <div class='item-box-four'  style='border-top:0px'>
                <div class='item-four-one'>附记</div>
-                
+                <div class='item-box-twot'>/</div>
             </div>
           </div>
 
@@ -86,23 +90,27 @@
               <div class='item-six-one width-two'><span  class='font-style'>债务履行期限/债权确定时间</span></div>
               <div class='item-six-one width-two' style='border-right:0px'><span  class='font-style'>登簿时间</span></div>
             </div>
-            <div class='item-box-six' style='border-top:0px' v-for='item in  houseData.yd_ql.dyq' :key='item'>
+            <div class='item-box-six' style='border-top:0px' v-for='item in  taquanArr' :key='item.grqch'>
               <div class='item-six-one'><span>{{item.djywzmzshm!=''&&item.djywzmzshm?item.djywzmzshm:'/'}}</span></div>
               <div class='item-six-one'><span>{{item.grqch!=''&&item.grqch?item.grqch:'/'}}</span></div>
-              <div class='item-six-one width-two'><span>{{houseData.yd_f.zhlist[0].hlist[0].jzmj}}</span></div>
+              <div class='item-six-one width-two'>
+                <span>{{houseData.yd_f.zhlist[0].hlist[0].jzmj!=''&&houseData.yd_f.zhlist[0].hlist[0].jzmj?houseData.yd_f.zhlist[0].hlist[0].jzmj:'/'}}</span>
+            </div>
               <div class='item-six-one width-two'>
                 <span v-if="item.dyfs=='1'">一般抵押</span>
                 <span v-else-if="item.dyfs=='2'">最高额抵押</span>
-                <span v-else>{{item.dyfs}}</span>
+                <span v-else>{{item.dyfs?item.dyfs:'/'}}</span>
              </div>
-              <div class='item-six-one width-two'><span>{{houseData.businessinfo.dyq_djyy}}</span></div>
-              <div class='item-six-one width-two'><span>{{item.cjjg}}</span></div>
-              <div class='item-six-one width-two'><span>{{item.qlqsrq}}/{{item.qljsrq}}</span></div>
+              <div class='item-six-one width-two'>
+                <span>{{houseData.businessinfo.dyq_djyy!=''&&houseData.businessinfo.dyq_djyy?houseData.businessinfo.dyq_djyy:'/'}}</span>
+              </div>
+              <div class='item-six-one width-two'><span>{{item.cjjg!=''&&item.cjjg?item.cjjg:'/'}}</span></div>
+              <div class='item-six-one width-two'><span>{{item.qlqsrq}}至{{item.qljsrq}}</span></div>
               <div class='item-six-one width-two' style='border-right:0px'>
-                <span>{{houseData.businessinfo.dyq_djsj!=''&&houseData.businessinfo.dyq_djsj!=null?houseData.businessinfo.dyq_djsj:'/'}}</span>
+                <span>{{houseData.businessinfo.dyq_djsj!=''&&houseDatabusinessinfo.dyq_djsj!=null?houseData.businessinfo.dyq_djsj:'/'}}</span>
               </div>
             </div>
-            <div class='item-box-six' style='border-top:0px' v-if='isShowTq' :key='item'>
+            <div class='item-box-six' style='border-top:0px' v-if='taquanArr.length==0' >
               <div class='item-six-one'><span>/</span></div>
               <div class='item-six-one'><span>/</span></div>
               <div class='item-six-one width-two'><span>/</span></div>
@@ -126,12 +134,23 @@
               <div class='item-seven-box'>查封时间</div>
               <div class='item-seven-box' style='border-right:0px'>备注</div>
             </div>
-            <div class='item-box-seven' style='border-top:0px'>
-              <div class='item-seven-box'>\</div>
-              <div class='item-seven-box'>\</div>
-              <div class='item-seven-box'>\</div>
-              <div class='item-seven-box'>\</div>
-              <div class='item-seven-box' style='border-right:0px'>\</div>
+            <div class='item-box-nine' style='border-top:0px' v-for='item in xzquanArr' :key='item.grqch' >
+              <div class='item-seven-box'>{{item.cfjg}}</div>
+              <div class='item-seven-box'>{{item.qlqsrq}}至{{item.qljsrq}}</div>
+              <div class='item-seven-box'>{{item.cfwh}}</div>
+              <div class='item-seven-box'><span></span>
+                {{houseData.businessinfo.xzq_djsj&&houseData.businessinfo.xzq_djsj!=''?houseData.businessinfo.xzq_djsj:'/'}}
+              </div>
+              <div class='item-seven-box' style='border-right:0px'>
+                 {{houseData.businessinfo.xzq_djyy&&houseData.businessinfo.xzq_djyy!=''?houseData.businessinfo.xzq_djyy:'/'}}
+              </div>
+            </div>
+            <div class='item-box-seven' style='border-top:0px' v-if='xzquanArr.length==0'>
+              <div class='item-seven-box'>/</div>
+              <div class='item-seven-box'>/</div>
+              <div class='item-seven-box'>/</div>
+              <div class='item-seven-box'>/</div>
+              <div class='item-seven-box' style='border-right:0px'>/</div>
             </div>
           </div>
 
@@ -145,15 +164,23 @@
               <div class='item-seven-boxt' style='border-right:0px'>登记时间</div>
             </div>
             <div class='item-box-seven' style='border-top:0px'>
-              <div class='item-seven-boxt'>\</div>
-              <div class='item-seven-boxt'>\</div>
-              <div class='item-seven-boxt' style='border-right:0px'>\</div>
+              <div class='item-seven-boxt'>/</div>
+              <div class='item-seven-boxt'>/</div>
+              <div class='item-seven-boxt' style='border-right:0px'>/</div>
             </div>
           </div>
 
            <div class='info-third' style='margin-top:30px;padding-bottom:50px'>
              <div class='text-info'>
-               免责声明
+               免责声明<br>
+               1. 本次查询范围为市区主城区范围(含亭湖区、盐都区、盐城经济技术开发区、盐南高新区)，查询数据结果来源为盐城市区不动产登记系统<br>
+               2. 查询结果不含无身份证号或者已出售、已注销的房屋登记信息，请申请人核实查询结果，如信息有误请及时在APP上反馈错误信息或
+               至盐城不动产登记中心现场复核，如电子查询结果与纸质档案不一致的，以纸质档案为准<br>
+               3. 请妥善保管查询结果证明，如涉及国家机密、个人隐私或商业机密，查询人负保管
+               责任；因保管不善、信息泄露或不正当使用产生的一切法律责任，均由查询人自行承担
+             </div>
+             <div class='text-info' style='text-align:right;margin-top:40px'>
+               {{nowDate}}
              </div>
            </div>
       </div>
@@ -169,47 +196,143 @@ export default {
             loadshow:false,
             listData:{},
             isShowtaquan:true,
+            taquanArr:[],
+            xzquanArr:[],
 
-            taquanArr:[]
+            isShowTq:true,
+            isShowCf:true,
+
+            searchId:'',
+            nowDate:""
         }
     },
     mounted(){
-       this.listData=this.$route.query.item;
+   
+       //获取列表页存下的参数
+       this.listData = JSON.parse(sessionStorage.getItem('houseInfoSu')) 
        this.listData.czlx='ck'
        this.listData.ywxh='15991'
        this.$http.post("/myhouse/business/house/info", this.listData)
-      .then((res) => {
+        .then((res) => {
+        this.$loading.show()
         this.houseData = res;
-        let syqArr = []
-        let dyqArr = []
-        try{
-        this.taquanArr = this.houseData.yd_ql.dyq
+        
+      
+        //以下判断是否有抵押权,判断情况为，如果抵押人中有与所有权不相同的人，则视为存在抵押情况
+        try{ 
         this.houseData.yd_ql.syq.forEach(item=>{
-            if(syqArr.indexOf(item.grqch)<0){
-                syqArr.push(item.grqch)
-            }
-        })
-        this.houseData.yd_ql.dyq.forEach(item=>{
-            if(dyqArr.indexOf(item.grqch)<0){
-                dyqArr.push(item.grqch)
-            }
-        })
-        dyqArr.forEach(item=>{
-            if(syqArr.indexOf(item)<0){
-               this.isShowTq = false
-               this.taquanArr=[]
+            let a = false
+            this.houseData.yd_ql.dyq.forEach(itemt=>{
+              if(item.grqch==itemt.grqch){
+                  a = true
+                }
+            })
+            if(!a){
+                this.taquanArr = this.houseData.yd_ql.dyq
             }
         })
         }catch(e){
               this.taquanArr = []
         }
+         //以下判断为是否拥有查封信息，如果限制权中有与所有权不相同的人，则视为存在查封信息
+        try{ 
+        this.houseData.yd_ql.syq.forEach(item=>{
+            let b = false
+            this.houseData.yd_ql.xzq.forEach(itemt=>{
+              if(item.grqch==itemt.grqch){
+                  b = true
+                }
+            })
+            if(!b){
+                this.xzquanArr = this.houseData.yd_ql.xzq
+                
+            }
+        })
+        }catch(e){
+              this.xzquanArr = []
+        }
+
        
-        this.loadshow=true
+         //初始化时间
+         this.dateFn()
+         this.initSearchId()
+         this.loadshow=true
+           this.$loading.hide()
       });
     },
     methods:{
         obsever(obj){
-            
+          let obje = obj
+            for(let key in obje){
+                if(obje[key]==null||obje[key]==''){
+                    obje[key] = '/'
+                }
+            }
+          return obje
+        },
+        //初始化查询编号
+        initSearchId(){
+            let now = new Date()
+            var year = now.getFullYear();
+            let month = now.getMonth();//得到月份
+            let date = now.getDate();//得到日期
+            let hour = now.getHours();//得到小时
+            let minu = now.getMinutes();//得到分钟
+            var sec = now.getSeconds();//得到秒
+             month = month + 1;
+            if (month < 10) month = "0" + month;
+            if (date < 10) date = "0" + date;
+            if (hour < 10) hour = "0" + hour;
+            if (minu < 10) minu = "0" + minu;
+
+             this.searchId = year +  month + date+  hour  + minu ;
+             this.nowDate = year+'年'+month+'月'+date+"日"+hour+'时'+minu+'分'+sec+'秒'
+        },
+        //初始化日期格式
+        dateFn(){
+         
+          if(this.houseData.yd_ql.syq[0].qlqsrq!=''&&this.houseData.yd_ql.syq[0].qlqsrq){
+            this.houseData.yd_ql.syq[0].qlqsrq =  this.houseData.yd_ql.syq[0].qlqsrq.substring(0,10)
+          }else{
+            this.houseData.yd_ql.syq[0].qlqsrq ='/'
+          }
+
+          if(this.houseData.yd_ql.syq[0].qljsrq!=''&&this.houseData.yd_ql.syq[0].qljsrq){
+            this.houseData.yd_ql.syq[0].qljsrq =  this.houseData.yd_ql.syq[0].qljsrq.substring(0,10)
+          }else{
+            this.houseData.yd_ql.syq[0].qljsrq ='/'
+          }
+
+          if(this.taquanArr.length>0){
+              this.taquanArr.forEach((item,index)=>{
+                  if(item.qlqsrq!=''&&item.qlqsrq ){
+                      this.taquanArr[index].qlqsrq = this.taquanArr[index].qlqsrq.substring(0,10)
+                  }else{
+                       this.taquanArr[index].qlqsrq ='/'
+                  }
+ 
+                  if(item.qljsrq!=''&&item.qljsrq){
+                      this.taquanArr[index].qljsrq = this.taquanArr[index].qljsrq.substring(0,10)
+                  }else{
+                       this.taquanArr[index].qljsrq ='/'
+                  }
+              })
+          }
+          if(this.xzquanArr.length>0){
+             this.xzquanArr.forEach((item,index)=>{
+                  if(item.qlqsrq!=''&&item.qlqsrq ){
+                      this.xzquanArr[index].qlqsrq = this.xzquanArr[index].qlqsrq.substring(0,10)
+                  }else{
+                       this.xzquanArr[index].qlqsrq ='/'
+                  }
+ 
+                  if(item.qljsrq!=''&&item.qljsrq){
+                      this.xzquanArr[index].qljsrq = this.xzquanArr[index].qljsrq.substring(0,10)
+                  }else{
+                       this.xzquanArr[index].qljsrq ='/'
+                  }
+              })
+          }
         },
     }
 }
@@ -286,7 +409,7 @@ export default {
                 text-align:left;
                 font-size:16px;
                 line-height:20px;
-                
+                padding-left:5px;
                 float:left;
             }
         }
@@ -430,21 +553,33 @@ export default {
          line-height:20px;
          border-right:1px solid #000;
      }
+     .item-box-twot{
+                width:65%;
+                height:20px;
+                padding-left:5px;
+                text-align:center;
+                font-size:16px;
+                line-height:20px;
+                padding-left:5px;
+                float:left;
+            }
 }
 .item-box-five{
      width:100%;
      border-bottom:1px solid #000;
      border-left:1px solid #000;
      border-right:1px solid #000;
-     height:40px;
+     display: flex;
      .item-four-one{
          width:22.5%;
          box-sizing:border-box;
          float:left;
          font-size:14px;
          text-align:center;
-       
-         height:40px;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         
          line-height:20px;
          border-right:1px solid #000;
      }
@@ -454,13 +589,12 @@ export default {
          float:left;
          font-size:14px;
          text-align:center;
-         
-         height:40px;
-         line-height:40px;
+          display: flex;
+         justify-content: center;
+         align-items: center;
+     
+         line-height:20px;
          border-right:1px solid #000;
-     }
-     .item-four-one-line{
-         line-height:40px;
      }
 }
 
@@ -517,6 +651,39 @@ export default {
          width:33%;
          float:left;
         height:20px;
+        font-size:14px;
+        line-height:20px;
+        text-align:center;
+        border-right:1px solid #000;
+        box-sizing:border-box;
+    }
+    .text-info{
+        line-height:20px;
+        font-size:14px;
+
+    }
+}
+
+.item-box-nine{
+    display: flex;
+    width:100%;
+    border:1px solid #000;
+    .item-seven-box{
+        width:20%;
+        float:left;
+        display: flex;
+        font-size:14px;
+        line-height:20px;
+        text-align:center;
+        border-right:1px solid #000;
+        box-sizing:border-box;
+        justify-content: center;
+        align-items: center;
+    }
+    .item-seven-boxt{
+         width:33%;
+         float:left;
+       
         font-size:14px;
         line-height:20px;
         text-align:center;

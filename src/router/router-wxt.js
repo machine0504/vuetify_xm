@@ -271,6 +271,20 @@ export default [ {
 			auth: true
 		}
 	}, {
+		path: '/list_ysxm',
+		name: 'list_ysxm',
+		component: ( ) => import( '@/pages/list/list_ysxm' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/list_yslpb',
+		name: 'list_yslpb',
+		component: ( ) => import( '@/pages/list/list_yslpb' ),
+		meta: {
+			auth: true
+		}
+	},{
 		path: '/ysxk_louPanBiao',
 		name: 'ysxk_louPanBiao',
 		component: ( ) => import( '@/pages/loupanbiao/ysxk_louPanBiao' ),

@@ -1,6 +1,6 @@
 <template>
 	<!-- 单位和个人 -->
-	<div class="modules-div" style="overflow-y: auto">
+	<div class="modules-div" style="overflow-y:auto">
 		<v-form ref="form_hd2" lazy-validation>
 			<div class="modules-content">
 				<span class="tip-span">开发企业</span>
