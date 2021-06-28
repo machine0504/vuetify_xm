@@ -254,7 +254,9 @@ export default {
       isshowTabdw:false,
 
       lcArr:['申请','受理','交款','审批'],
-      	uuid:this.$bit.uuid(),
+      uuid:this.$bit.uuid(),
+
+      isFirstImg:true,
       
     };
   },
@@ -372,8 +374,13 @@ export default {
           
            this.isshowDIANZI =false
         }
+        
         this.isActive = '我的电子证照'
-        this.getImgBase()
+        if(this.isFirstImg){
+          this.getImgBase()
+          this.isFirstImg =false
+        }
+        
        
       }else{
         this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
@@ -861,7 +868,7 @@ export default {
         padding-right: 15px;
         line-height: 75px;
         text-align: center;
-
+         cursor: pointer;
         img {
           position: absolute;
           left: 35px;
