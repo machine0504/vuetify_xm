@@ -358,7 +358,7 @@ export default {
 			//申请
 			console.log('申请的数据:',applyData)
 			await this.$api.saveData(applyData).then(async res=>{
-				
+				await this.$bit.router.replace('/zjjg_create', { ywbh: res,ywxh: this.ywxh });
 			})
 		},
 		//处理选择的房屋信息
