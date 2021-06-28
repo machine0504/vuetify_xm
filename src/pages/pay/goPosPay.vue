@@ -2,6 +2,10 @@
   <div>
     <!--POS机刷卡缴费页面：参数ywbh   支付成功后跳转上一级页面-->
     <ahtljsyhpospay :ywbh2="ywbh" :visible="ahtljsyhVisible" :pagetype="pagetype" @returnPage="returnPage"></ahtljsyhpospay>
+    <jsycjsyhpospay :ywbh2="ywbh" :visible="jsycjsyhVisible" @returnPage="returnPage"></jsycjsyhpospay>
+
+
+    <span v-if="ahtljsyhVisible == false && jsycjsyhVisible == false">对不起，此地区暂不支持POS机支付功能</span>
   </div>
 
 
@@ -11,15 +15,18 @@
 
 <script>
 import Ahtljsyhpospay from "@/pages/pay/pospay/ahtljsyhpospay";
+import jsycjsyhpospay from "@/pages/pay/pospay/jsycjsyhpospay";
 
 export default {
   name: "goPosPay",
-  components: {Ahtljsyhpospay},
+  components: {Ahtljsyhpospay,jsycjsyhpospay},
   data(){
     return{
       ywbh:'',//业务编号
       ahtljsyhVisible:false,
       pagetype:'支付',
+      jsycjsyhVisible:false,
+      versionType: window.baseConfig.versionType,
 
 
     };
@@ -41,7 +48,16 @@ export default {
   methods:{
     //确认需要调用的POS机组件
     pageInit(){
-      this.ahtljsyhVisible = true
+      // this.ahtljsyhVisible = true
+
+
+      //判断需要打开的组件
+      if(this.versionType.indexOf('盐城')!==-1){ //盐城
+        this.jsycjsyhVisible = true
+      }
+      if(this.versionType.indexOf('铜陵')!==-1){ //铜陵
+        this.ahtljsyhVisible = true
+      }
 
     },
     //判断是否为空
