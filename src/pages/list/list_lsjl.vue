@@ -14,7 +14,7 @@
 			<div class="search-div" ref="searchDiv">
 				<!-- <div class="r">
 					<bit-input class="search-input" v-model="searchData.ywbh" auto-grow placeholder="请输入关键词搜索……"></bit-input>
-					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="csFn">
+					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
 					</v-btn>
@@ -350,8 +350,10 @@ export default {
         this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.ywmcxh });
 			}else{
         await this.$loading.show();
-				if (item.llywmc.indexOf('预售许可') != -1) {
-				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				if(item.llywmc.indexOf('资金监管协议')!=-1){
+					this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if (item.llywmc.indexOf('预售许可') != -1) {
+					this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {
 					this.$bit.router.push('/detailys_jsjd', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				} else if (item.llywmc.indexOf('幢价格会商') != -1) {
