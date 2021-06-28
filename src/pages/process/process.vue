@@ -105,7 +105,7 @@
 												<span v-if="lc.yongShi&&!(ifLYG&&lc.hdmc=='申请')">(用时{{lc.yongShi}})</span>
 												<span v-if="lc.hdmc=='交款'" @click='payReload' class='payReload'>(支付结果状态查询)</span>
 											</span>
-											<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='交款'&&versionType.indexOf('铜陵')!=-1&&(grInfo.dqdwlb.indexOf('资规')!=-1||grInfo.dqdwlb.indexOf('住建')!=-1)" small outlined color="primary" @click="goPosPay">POS支付</v-btn>
+											<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='交款'&&(versionType.indexOf('铜陵')!=-1||ersionType.indexOf('盐城')!=-1)&&(grInfo.dqdwlb.indexOf('资规')!=-1||grInfo.dqdwlb.indexOf('住建')!=-1)" small outlined color="primary" @click="goPosPay">POS支付</v-btn>
 											<!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
 											<v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')==-1) && lc.hdmc=='交款'" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 											<!-- <v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn> -->
