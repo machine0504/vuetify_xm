@@ -107,7 +107,7 @@
               <div class='item-six-one width-two'><span>{{item.cjjg!=''&&item.cjjg?item.cjjg:'/'}}</span></div>
               <div class='item-six-one width-two'><span>{{item.qlqsrq}}至{{item.qljsrq}}</span></div>
               <div class='item-six-one width-two' style='border-right:0px'>
-                <span>{{houseData.businessinfo.dyq_djsj!=''&&houseDatabusinessinfo.dyq_djsj!=null?houseData.businessinfo.dyq_djsj:'/'}}</span>
+                <span>{{houseData.businessinfo.dyq_djsj!=''&&houseData.businessinfo.dyq_djsj!=null?houseData.businessinfo.dyq_djsj:'/'}}</span>
               </div>
             </div>
             <div class='item-box-six' style='border-top:0px' v-if='taquanArr.length==0' >
