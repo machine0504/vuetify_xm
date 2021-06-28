@@ -9,7 +9,7 @@ export default {
         }
     },
     created(){
-        alert('bhurl:'+this.$route.query)
+        alert('bhurl:'+JSON.stringify(this.$route.query))
     }
 }
 </script>
