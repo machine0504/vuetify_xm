@@ -72,9 +72,9 @@
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业统一信用代码" auto-grow disabled v-model="gr.zjhm"></bit-input></v-col>
 													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="企业资质等级" v-model="gr.zzzjhm" :items="[{dickey:'暂定二级',dicvalue:'暂定二级'},{dickey:'主建',dicvalue:'主建'},{dickey:'从建',dicvalue:'从建'}]" itemValue="dickey" itemText="dicvalue"></bit-select></v-col> -->
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业资质证书号码" auto-grow v-model="gr.zzzjhm" disabled></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效开始日期"  auto-grow v-model="gr.zzsx1rq" clearable :today="false"  ></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效结束日期"  auto-grow v-model="gr.zzsx2rq" clearable :today="false"  ></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" auto-grow v-model="gr.qydhhm"  ></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效开始日期"  auto-grow v-model="dwzz.zzsx1rq" clearable :today="false"  ></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效结束日期"  auto-grow v-model="dwzz.zzsx2rq" clearable :today="false"  ></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" auto-grow v-model="dwzz.lx.qydhhm"  ></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" auto-grow v-model="gr.qydz"  ></bit-input></v-col>
 													
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表全称" v-model="fr.grqch" disabled></bit-input></v-col>
@@ -1488,6 +1488,10 @@ export default {
 			xsdw:{
 				dwlb:"销售单位",
 				lx:{}
+			},
+			dwzz:{
+				dwlb:"开发企业",
+				lx:{}
 			}
 		};
 	},
@@ -1561,6 +1565,7 @@ export default {
 		},
 	
 		async getBusinessData(dwlb,dwqch,zjlb,zjhm){
+			this.jdrDataz=[];
 			await this.$http.post("getBusinessData", {"dwlb":dwlb,"dwqch":dwqch,"zjlb":zjlb,"zjhm": zjhm}).then(async res => {
 				console.log(res);
 				let resq = res.qyxx[0]
@@ -1748,23 +1753,7 @@ export default {
 				data.businessinfo.ysfainfo.ystdz=this.gytdData;
 				data.businessinfo.ysfainfo.ystdz=[this.zd];
 				data.businessinfo.ysfainfo.ysjbqkdy=this.ysjbqkdyData;
-				 
-				if(this.fr.grqch  || this.dlr.grqch){
-					let grlist = [];
-					grlist.push(this.fr);
-					grlist.push(this.dlr);
-					grlist.push(this.xsfr);
-					grlist.push(this.xsfzr);
-					data.businessinfo.ysfainfo.grList = grlist;
-				}
-				if(this.wyfwqy.dwqch  || this.wybabm.dwqch || this.wybabm.dwqch ||this.xsdw.dwqch){
-					let dwlist = [];
-					dwlist.push(this.wyfwqy);
-					dwlist.push(this.wybabm);
-					dwlist.push(this.wyxpqy);
-					dwlist.push(this.xsdw);
-					data.businessinfo.ysfainfo.dwlist = dwlist;
-				}
+			
 					//将登人
 				data.jd_gr = [];
 				for(let i = 0;this.jdrData.length > i; i++){
@@ -1777,9 +1766,31 @@ export default {
 					aaa.zjhm = this.jdrData[i].zjhm;//证件号码
 					aaa.lxdh = this.jdrData[i].lxdh;//联系电话
 					aaa.wxno = this.jdrData[i].wxno;
+					aaa.dwxh = this.jdrData[i].dwxh;
 					data.jd_gr.push(aaa);
 				}
 			
+				if(this.fr.grqch  || this.dlr.grqch){
+					let grlist = [];
+					grlist.push(this.fr);
+					grlist.push(this.dlr);
+					grlist.push(this.xsfr);
+					grlist.push(this.xsfzr);
+					data.businessinfo.ysfainfo.grList = grlist;
+				}
+				if(this.wyfwqy.dwqch  || this.wybabm.dwqch || this.wybabm.dwqch ||this.xsdw.dwqch ||this.dwzz.dwqch){
+					let dwlist = [];
+					dwlist.push(this.wyfwqy);
+					dwlist.push(this.wybabm);
+					dwlist.push(this.wyxpqy);
+					dwlist.push(this.xsdw);
+					this.dwzz.dwqch = this.jdrData[0].grqch;
+					this.dwzz.zjhm =this.jdrData[0].zjhm;
+					this.dwzz.dwxh=this.jdrData[0].dwxh;
+								
+					dwlist.push(this.dwzz);
+					data.businessinfo.ysfainfo.dwlist = dwlist;
+				}
 					//将登权利（从将登人里面取得）
 				data.jd_ql = {};
 				data.jd_ql.syq = [];
@@ -2007,6 +2018,8 @@ export default {
 							this.wybabm = res1.businessinfo.ysfaInfo.dwList[i]
 						}else if(res1.businessinfo.ysfaInfo.dwList[i].dwlb.indexOf('销售单位') > -1){
 							this.xsdw = res1.businessinfo.ysfaInfo.dwList[i]
+						}else if(res1.businessinfo.ysfaInfo.dwList[i].dwlb.indexOf('开发企业') > -1){
+							this.dwzz = res1.businessinfo.ysfaInfo.dwList[i]
 						}
 					}
 				}
