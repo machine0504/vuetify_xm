@@ -330,8 +330,8 @@ export default {
 						ywxlxh:`${this.ywdy.ywxl[0].ywdyxh}`,
 					},
 					yd_f:{
-						xmmc:this.paramData.xmmc,
-						xmzl:this.paramData.xmzl,
+						xmmc:this.paramData.xmData.xmmc,
+						xmzl:this.paramData.xmData.xmzl,
 						zhlist:zhlist
 					},
 					jd_gr:[
