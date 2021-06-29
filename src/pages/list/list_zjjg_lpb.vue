@@ -72,7 +72,7 @@
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers, item }">
 					<td :colspan="headers.length">
-						<lpb :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW"></lpb>
+						<lpb type="select" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-64"></lpb>
 					</td>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -317,8 +317,6 @@ export default {
 		//申请
 		async applyFn(){
 			await document.activeElement.blur( );
-			console.log(this.paramData);
-			//return false;
 			await this.$loading.show();
 			//组装数据 目前开发企业发起
 			let applyData = {};
