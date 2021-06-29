@@ -9,7 +9,40 @@ export default {
         }
     },
     created(){
-        alert('bhurl:'+JSON.stringify(this.$route.query))
+        let queObj;
+		queObj = JSON.parse(JSON.stringify(this.$route.query));
+        this.bhlogin(queObj)
+    },
+    methods:{
+        async bhlogin(queObj){
+            //单点登录
+			let loginData = {};
+			loginData.grlb = "用户";
+			loginData.zjlb = "居民身份证";
+			loginData.smrz = "1";
+			loginData.grqch = queObj.grqch;
+			loginData.lxdh = queObj.lxdh;
+			loginData.zjhm = queObj.zjhm;
+			loginData.DLSHI = window.dlshi?window.dlshi:'';
+			loginData.DLQX = window.dlqx?window.dlqx:'';
+            this.$bit.storage.clear();
+			this.$bit.session.clear();
+            this.$store.commit('isLogin', false);
+			await this.$http.post('/signIn/bh/signIn',loginData).then(async res1=>{
+				await this.$bit.storage.setItem('isLogin', true);
+				await this.$bit.storage.setItem('isToken', res1.token);
+				await this.$bit.storage.setItem('_fromLogin', '/third-login-bh-mobile'+this.$bit.transformObjToUrl(this.$route.query));
+				await this.$store.commit('isLogin', true);
+				//存到vuex
+				await this.$store.commit('userInfo/set', res1);
+				let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
+				// sessionStorage.setItem('thirdLogin',1)
+				await this.$bit.router.replace(replaceUrl);
+			}).catch(async err=>{
+				await this.$loading.hide();
+				await this.$confirm('获取个人信息失败,请退出重试。015HZJ',[{text:'知道了'}])
+			})
+        }
     }
 }
 </script>
