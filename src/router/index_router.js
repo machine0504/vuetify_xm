@@ -121,12 +121,6 @@ export default [{
 		    name: 'zjjg_balance',
 		    component: () => import('@/pages/zjjg/balance'),
 		},
-        //
-		{
-		    path: '/address',
-		    name: 'address',
-		    component: () => import('@/components/address/index'),
-		},
     //endregion
 
 ]
