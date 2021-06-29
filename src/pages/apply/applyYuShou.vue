@@ -262,7 +262,7 @@
 										</v-card-text>
 									</v-card>
 								</div> -->
-								<div class="bit-title"><bit-title title="项目-幢计划（本体）"></bit-title></div>
+								<div class="bit-title"><bit-title title="项目-幢计划"></bit-title></div>
 								<div style="margin-top: 10px;" v-for="(zmx, index) in zhlist" :key="'indexBcmx_' + index">
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
@@ -271,7 +271,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="zmx.lh" auto-grow clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢坐落编制单位"  v-model="zmx.zzlbzdw" :items="$selectList.xmzlbzdw" item-text="dickey" item-value="dickey"></bit-select></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="zmx.zl" auto-grow clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次申请预售的楼盘名称"  v-model="zmx.jfybfzl"  clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次申请预售的楼盘名称"  v-model="zmx.jzwmc"  clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划许可证号"  v-model="zmx.ghxkzh"  clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="施工许可证号"  v-model="zmx.sgxkzh"  clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产测量报告编号"  v-model="zmx.bdcclbgbh" clearable></bit-input></v-col>
@@ -287,7 +287,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本幢总套-间-个数"  v-model="zmx.bzztjgs" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
 												
 												
-												
+												<!-- 
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅（平米）"  v-model="zmx.zzmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅（套数）"  v-model="zmx.zzts" :rules="validateRules.mjRulesCanNull"  maxlength="10"  clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中商业（平米）"  v-model="zmx.symj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
@@ -305,7 +305,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="90-120（平米）住宅套数"  v-model="zmx.lzzts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="120-144（平米）住宅套数"  v-model="zmx.xlzzts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="≥144（平米）住宅套数"  v-model="zmx.xxlzzts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
-												
+												 -->
 											</v-row>
 										</v-card-text>
 									</v-card>
@@ -619,13 +619,16 @@
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
+												
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-select label="省" v-model="xms"    :items="[{dickey:'江苏省',dicvalue:'江苏省'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-select label="市" v-model="xmshi"    :items="[{dickey:'盐城市',dicvalue:'盐城市'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="区县"   v-model="jsxm.qx" clearable auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input label="区县"   v-model="jsxm.qx" clearable auto-grow></bit-input>
+												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"   v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 												
 											</v-row>
@@ -734,10 +737,10 @@
 														<div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
 															<v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
 															</v-card>
-															<v-card class="classCardWu" v-if="items2.choose && (items2.syq == 'false')" justify="center"  align="center" @click="chooseWu()">
+															<!-- <v-card class="classCardWu" v-if="items2.choose && (items2.syq == 'false')" justify="center"  align="center" @click="chooseWu()">
 																<span class="spanZi">{{items2.fh}}</span>
-															</v-card>
-															<v-card color="#66CDAA" class="classCard" style="position: relative;" v-if="items2.choose" justify="center"  align="center" @click="chooseFangHao2(i,items2.hdjdydm,index1,index2)">
+															</v-card> -->
+															<v-card color="#66CDAA" class="classCard" style="position: relative;" v-if="items2.choose&&(items2.syq=='false')" justify="center"  align="center" @click="chooseFangHao2(i,items2.hdjdydm,index1,index2)">
 																<span v-if="items2.nsdj == null" class="spanZi">{{items2.fh}}</span>
 																<span v-if="items2.nsdj != null"  class="spanZi" style="position: absolute;top: 3%;font-size: 14px;line-height: 14px;">{{items2.fh}}</span>
 																<span v-if="items2.nsdj != null" class="spanZi_jg" style="position: absolute;bottom: 2%;color: #FE9501;font-size: 10px;line-height: 14px;">{{items2.nsdj}}元/㎡</span>
@@ -1407,6 +1410,7 @@ export default {
 			gytdData:[{}],
 			ysjbqkdyData:[{}],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			xmData:{},
 			formRules,
 			//校验规则
 			validateRules: {
@@ -1501,6 +1505,7 @@ export default {
 		let apply = await this.$bit.session.getItem('apply');
 		if ((apply != 'NoRefresh')||(grInfo.zjhm != this.grInfo.zjhm) || (this.ywxh + '' != this.$route.query.ywxh + '')) {
 			this.grInfo = grInfo;
+			this.xmData=this.$route.query.xmData;
 			await this.init1();
 		}else if(this.ywbh){
 			this.queryhtpageFn();
@@ -1582,6 +1587,20 @@ export default {
 				this.fr.zjhm = resq.frzjhm;
 				this.fr.lx.yddhhm = resq.frlxdh;
 				this.fr.lx.yx = resq.fryx;
+				
+				
+				this.dlr.grqch =this.grInfo.grqch;
+				this.dlr.zjhm =this.grInfo.zjhm;
+				this.dlr.lx.yddhhm =this.grInfo.lxdh;
+				
+				
+				this.xsdw.dwqch =this.grInfo.dwinfo.dwqch;
+				this.xsdw.zjhm =this.grInfo.dwinfo.zjhm;
+				this.xsdw.lx.lxxxdz =resq.lxxxdz;
+				this.xsdw.lx.yddhhm =resq.dh;
+				this.xsfr.grqch =resq.frqch;
+				this.xsfr.zjhm = resq.frzjhm;
+				this.xsfr.lx.yddhhm =resq.frlxdh;
 				await this.$loading.hide();
 			}).catch(async err => {
 				await this.$loading.hide();
@@ -1608,11 +1627,13 @@ export default {
 			}
 
 			this.zhlist = JSON.parse(this.$bit.storage.getItem('_choosedArr'));
-			let s = this.$route.query.xmData;
-			s.xh = null;
-			this.jsxmData = [s];
-			console.log(this.jsxmData)
-			console.log(this.zhlist)
+			if(this.xmData){
+				let s = this.xmData; 
+				s.xh = null;
+				this.jsxmData = [s];
+				console.log(this.jsxmData)
+				console.log(this.zhlist)
+			}
 			var a;
 			for(let i = 0; this.zhlist.length > i; i++){
 				
