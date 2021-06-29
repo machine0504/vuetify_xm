@@ -1995,7 +1995,7 @@ const xszcFn = async ( data, hddy, callback ) => {
 
 //查询子账户
 const getXnzzh = async (ywbh, hddy, callback)=>{
-	if ( hddy.llywmc == '存量房' ) {
+	if ( hddy.llywmc.indexOf('存量房')!=-1 ) {
 		Vue.prototype.$api.getXnzzh( {
 			ywbh: ywbh
 		} ).then( res => {
