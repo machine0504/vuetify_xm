@@ -317,6 +317,8 @@ export default {
 		//申请
 		async applyFn(){
 			await document.activeElement.blur( );
+			console.log(this.paramData);
+			//return false;
 			await this.$loading.show();
 			//组装数据 目前开发企业发起
 			let applyData = {};
@@ -328,6 +330,8 @@ export default {
 						ywxlxh:`${this.ywdy.ywxl[0].ywdyxh}`,
 					},
 					yd_f:{
+						xmmc:this.paramData.xmData.xmmc,
+						xmzl:this.paramData.xmData.xmzl,
 						zhlist:zhlist
 					},
 					jd_gr:[

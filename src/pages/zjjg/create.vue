@@ -26,13 +26,10 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="业务名称"></bit-input>
+												<bit-select disabled label="业务名称" v-model="ywData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="协议编号"></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 required uppercase auto-grow label="项目监管资金总金额" suffix="万元" :rules="formRules.moneyRules"></bit-input-2>
+												<bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh"></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -51,6 +48,9 @@
 				<v-tab-item value="tab_gr_1" key="tab_gr_1">
 					<div class="modules-div">
 						<v-form ref="form_hd_1" lazy-validation>
+							<div>
+								
+							</div>
 							<!-- 开发企业 -->
 							<template>
 								<div class="bit-title">
@@ -322,10 +322,14 @@ export default {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			btnType:{},
-			je:'',
 			ywxh:'',
 			hddy:{},
-			ywbh:''
+			ywbh:'',
+			ywData:{
+				hd:{},
+				jd_gr:[],
+				yd_f:{}
+			}
 		};
 	},
 	async mounted() {
@@ -352,6 +356,7 @@ export default {
 		//初始化
 		async init() {
 			await this.$loading.show();
+			this.hiddenLoadFn(true);
 			await this.getYwdyFn(async ()=>{
 				await this.getDetailDataFn(async()=>{
 					this.btnTypeFn()
@@ -373,7 +378,8 @@ export default {
 		//获取业务详情
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
-				
+				this.ywData = res;
+				console.log('获取的数据:',this.ywData)
 			})
 			if (callback) {
 				callback();
