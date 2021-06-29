@@ -75,9 +75,9 @@
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业统一信用代码" auto-grow disabled v-model="gr.zjhm"></bit-input></v-col>
 													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="企业资质等级" v-model="gr.zzzjhm" :items="[{dickey:'暂定二级',dicvalue:'暂定二级'},{dickey:'主建',dicvalue:'主建'},{dickey:'从建',dicvalue:'从建'}]" itemValue="dickey" itemText="dicvalue"></bit-select></v-col> -->
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业资质证书号码" auto-grow v-model="gr.zzzjhm" disabled></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效开始日期"  auto-grow v-model="gr.zzsx1rq" clearable :today="false" :disabled="!canEdit"></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效结束日期"  auto-grow v-model="gr.zzsx2rq" clearable :today="false" :disabled="!canEdit"></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" auto-grow v-model="gr.qydhhm" :disabled="!canEdit"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效开始日期"  auto-grow v-model="dwzz.zzsx1rq" clearable :today="false" :disabled="!canEdit"></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效结束日期"  auto-grow v-model="dwzz.zzsx2rq" clearable :today="false" :disabled="!canEdit"></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" auto-grow v-model="dwzz.lx.qydhhm" :disabled="!canEdit"></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" auto-grow v-model="gr.qydz" :disabled="!canEdit"></bit-input></v-col>
 													
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表全称" v-model="fr.grqch" disabled></bit-input></v-col>
@@ -1471,6 +1471,10 @@ export default {
 			xsdw:{
 				dwlb:"销售单位",
 				lx:{}
+			},
+			dwzz:{
+				dwlb:"开发企业",
+				lx:{}
 			}
 		};
 	},
@@ -1731,6 +1735,7 @@ export default {
 								this.listData.jd_gr[j].zjhm = data.zjhm;
 								this.listData.jd_gr[j].lxdh = data.lxdh;
 								this.listData.jd_gr[j].wxno = data.wxno;
+								this.listData.jd_gr[j].dwxh = data.dwxh;
 							}
 						}
 					}
@@ -1805,6 +1810,11 @@ export default {
 				dwlist.push(this.wybabm);
 				dwlist.push(this.wyxpqy);
 				dwlist.push(this.xsdw);
+				this.dwzz.dwqch = this.listData.jd_gr[0].grqch;
+				this.dwzz.zjhm =this.listData.jd_gr[0].zjhm;
+				this.dwzz.dwxh=this.listData.jd_gr[0].dwxh;
+			
+				dwlist.push(this.dwzz);
 				this.listData.businessinfo.ysfainfo.dwList = dwlist;
 				
 				console.log("listData1111");
@@ -1865,6 +1875,8 @@ export default {
 							this.wybabm = res1.businessinfo.ysfaInfo.dwList[i]
 						}else if(res1.businessinfo.ysfaInfo.dwList[i].dwlb.indexOf('销售单位') > -1){
 							this.xsdw = res1.businessinfo.ysfaInfo.dwList[i]
+						}else if(res1.businessinfo.ysfaInfo.dwList[i].dwlb.indexOf('开发企业') > -1){
+							this.dwzz = res1.businessinfo.ysfaInfo.dwList[i]
 						}
 					}
 				}
