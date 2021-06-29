@@ -1,142 +1,244 @@
 <template>
-	<div class="page-list px-4 py-3" v-if="!isLoad">
-		
-		<!-- 查询结果 -->
-		<template>
-			<div ref="resultDiv" class="result-div mt-1 mt-md-4 mt-lg-8" v-pullLoading:[listLoad]="pullLoadingFn">
-				<v-data-table
-					class="bit-table"
-					:headers="headers"
-					:items="listData"
-					item-key="uuid"
-					:mobile-breakpoint="959"
-					hide-default-footer
-					fixed-header
-					disable-pagination
-					disable-filtering
-					disable-sort
-					:single-select="false"
-					
-				>
-					<template v-slot:header.data-table-select></template>
-					<!-- 按钮 -->
-					<template v-slot:item.btns="{ item }">
-						<!-- 业务办理 房 -->
-						<template>
-							<v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)">
-								申请
-								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
+	<div class="bit-page-container" v-if="!isLoad">
+		<!-- 横向滚动区域 -->
+		<div class="scroll-area" ref="scrollRef">
+			<template v-if="pageSetData.scrollArea.show">
+				<notice relative :text="pageSetData.scrollArea.text"></notice>
+			</template>
+		</div>
+		<!-- 内容区域 -->
+		<div class="content-area pt-1 px-4 pb-3" ref="contentRef">
+			<!-- 提示区域 -->
+			<div class="tip-area" ref="tipRef">
+				<div class="tip-div my-1" v-if="pageSetData.tipArea.show">
+					<span>{{pageSetData.tipArea.text1}}</span>
+					<span>{{pageSetData.tipArea.text2}}</span>
+				</div>
+			</div>
+			<!-- 搜索区域 -->
+			<div class="search-area" ref="searchRef">
+				<div class="search-div">
+					<div class="r" v-if="pageSetData.searchArea.show">
+						<!-- <template>
+							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
 						</template>
+						<template>
+							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
+								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+								搜索
+							</v-btn>
+						</template> -->
+					</div>
+				</div>
+			</div>
+			<!-- 切换区域 -->
+			<div class="switch-area" ref="switchRef">
+				<div class="switch-div" v-if="pageSetData.switchArea.show">
+					<!-- <v-switch :disabled="listData.length<2" class="bit-list-switch" label="住宅+车库(车位)" v-model="multipleMode"></v-switch> -->
+				</div>
+			</div>
+			<!-- 结果区域 -->
+			<div class="result-area" ref="resultRef">
+				<v-data-table
+				class="bit-table-2"
+				ref="bitTable2Ref"
+				:headers="headers"
+				:items="listData"
+				:height="resultRefH-1"
+				:mobile-breakpoint="959"
+				item-key="uuid"
+				hide-default-footer
+				fixed-header
+				disable-pagination
+				disable-filtering
+				disable-sort
+				v-tablePullLoading:[listLoad]="pullLoadingFn"
+				>
+				<!-- 多选 -->
+				<template v-slot:item.multipleSelect="{item}">
+					<template v-if="multipleMode">
+						<bit-checkbox v-model="listSelectArr" :items="[{text:'',value:item}]"></bit-checkbox>
 					</template>
-				
-					<!-- 未获取到或匹配到数据 -->
-					<template v-slot:no-data>
-						<bit-empty tip=""></bit-empty>
-					</template>
-					<template v-slot:no-results>
-						<bit-empty tip=""></bit-empty>
-					</template>
+				</template>
+				<!-- 操作 -->
+				<template v-slot:item.btns="{ item }">
+					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn(item)">
+						申请
+						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+					</v-btn>
+				</template>
+				<!-- 未获取到或匹配到数据 -->
+				<template v-slot:no-data>
+					<bit-empty tip=""></bit-empty>
+				</template>
+				<template v-slot:no-results>
+					<bit-empty tip=""></bit-empty>
+				</template>
 				</v-data-table>
 			</div>
-		</template>
+			<!-- 按钮区域 -->
+			<div class="btn-area" ref="btnRef">
+				<div class="btn-tip" v-if="pageSetData.btnArea.show">
+					<span>{{pageSetData.btnArea.tip}}</span>
+				</div>
+				<div class="btn-div" v-if="pageSetData.btnArea.show">
+					<v-btn class="mb-1 mx-1 mt-1 font-size-16" large :color="btn.color?btn.color:'primary'" v-for="(btn,index) in pageSetData.btnArea.btns" :key="index" @click="btn.fn">
+						<v-icon v-if="btn.icon" size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">{{btn.icon}}</v-icon>
+						{{btn.text}}
+					</v-btn>
+				</div>
+			</div>
+		</div>
 	</div>
 </template>
 
 <script>
-import btn from '@/components/modules/btn';
+import notice from '@/components/notice/notice.vue';
 import { nameExit } from '@/pages/apply/name';
 export default {
-	name: 'list_ysxm',
-	components: {},
+	name: 'list_zjjg_lpb',
+	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
+	components: {notice},
 	data() {
 		return {
 			nameExit,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad:true,
-			listLoad:true,
-			pageData:{
+			searchData:{},
+			pageSetData:{},
+			tablePageData: {
 				currPageNo: 1, //当前页
 				pageSize: 20, //每页显示多少
 				pageTotal: 0, //总页数
 				total: 0 //总数
 			},
-			headers: [],
+			resultRefH:0,
+			multipleMode:false,
+			listLoad:false,
+			headers:[],
 			listData:[],
-			ywxh:'',
+			listSelectArr:[],
 			ywdy:{},
-			searchData:{
-				grqch:'',
-				dqdwlb:'',
-				zjhm:'',
-				zl:''
-			},
-			btnType:{}
+			ywxh:'',
+			expanded:[]
 		};
 	},
 	created() {},
-	watch: {},
 	async mounted() {
-		this.isLoad = true;
-		let size = Math.ceil(window.innerHeight/50)+2;
-		console.log('pagesize',size)
-		this.pageData.pageSize = size>5?size:5;
-		await this.init();
-	},
-	async beforeRouteEnter(to, from, next) {
-		next();
+		await this.init()
 	},
 	methods: {
+		cs(item){
+			this.expanded.push(item)
+			console.log(this.expanded)
+		},
 		//上拉加载
 		async pullLoadingFn(){
-			if(this.listLoad==false){
-				await this.$loading.show();
-				this.pageData.currPageNo++;
+			if(!this.listLoad){
+				await document.activeElement.blur();
+				await this.$loading.show()
 				this.listLoad = true;
-				await this.$http.post('/getJsxmList', { ...this.pageData}).then(async res=>{
-					this.listData = res.jsxmList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-					await this.$loading.hide();
-					this.listLoad = false;
-				})
-			}
+				this.tablePageData.currPageNo++;
+				await this.getListDataFn();
+			}	
 		},
 		//初始化
 		async init(){
-			if (this.$route.query.ywxh) {
-				await this.$loading.show();
-				this.ywxh = this.$route.query.ywxh;
-				//存量房 已登发起
-				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-					this.searchData.grqch = this.grInfo.grqch;
-					this.searchData.zjhm = this.grInfo.zjhm;
-					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-				}else{
-					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
-					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
-					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-				}
-				this.listData = [];
-				this.pageData.currPageNo = 1;
-				console.log('初始化...')
-				await this.getYwdyFn(async()=>{
-					this.headerFn();
-					await this.getListDataFn(true);
-				});
+			await this.$loading.show();
+			this.isLoad = true;
+			this.listLoad = true;
+			if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+				this.searchData.grqch = this.grInfo.grqch;
+				this.searchData.zjhm = this.grInfo.zjhm;
+				this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 			}else{
-				this.$confirm('业务序号不能为空!', [{ text: '知道了' }]);
-				return false;
+				this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+				this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+				this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+			}
+			if (this.$route.query.ywxh) {
+				this.ywxh = this.$route.query.ywxh;
+			}
+			let size = Math.ceil(window.innerHeight / 50) + 2;
+			console.log('pagesize', size);
+			this.tablePageData.pageSize = size > 5 ? size : 5;
+			await this.headersFn();
+			await this.pageSetAreaShowFn();
+			await this.getYwdyFn(async ()=>{
+				await this.getListDataFn();
+				let timer = setTimeout(()=>{
+					clearTimeout(timer);
+					this.pageSetAreaHeightFn();
+					this.$loading.hide();
+				},0)
+			})	
+		},
+		//页面区域显示设置
+		pageSetAreaShowFn(){
+			this.pageSetData = {
+				scrollArea:{
+					show:false,
+					text:''
+				},
+				tipArea:{
+					show:false,
+					text1:'',
+					text2:'',
+				},
+				searchArea:{
+					show:false,
+					keywordArr:[]
+				},
+				switchArea:{
+					show:false
+				},
+				btnArea:{
+					show:false,
+					tip:'',
+					btns:[]
+				}
 			}
 		},
-		//初始化header
-		headerFn(){
+		//页面区域高度设置
+		pageSetAreaHeightFn(){
+			let scrollRefH = this.$refs.scrollRef?this.$refs.scrollRef.offsetHeight:0,
+					tipRefH = this.$refs.tipRef?this.$refs.tipRef.offsetHeight:0,
+					searchRefH = this.$refs.searchRef?this.$refs.searchRef.offsetHeight:0,
+					switchRefH = this.$refs.switchRef?this.$refs.switchRef.offsetHeight:0,
+					btnRef = this.$refs.btnRef?this.$refs.btnRef.offsetHeight:0;
+			this.$refs.contentRef.style.height = `calc(100% - ${scrollRefH}px)`;
+			this.$refs.resultRef.style.height = `calc(100% - ${scrollRefH+tipRefH+searchRefH+switchRefH+btnRef}px)`;
+			this.resultRefH = this.$refs.resultRef.offsetHeight;
+			if(this.$bit.deviceType==='PC'){
+				try{
+					this.$refs.bitTable2Ref.$el.querySelector('.v-data-table__wrapper').style.width = `calc(100% + 17px)`;
+				}catch(e){
+					//TODO handle the exception
+				}
+			}else{
+				try{
+					this.$refs.bitTable2Ref.$el.querySelector('.v-data-table__wrapper').style.width = `100%`;
+				}catch(e){
+					//TODO handle the exception
+				}
+			}
+		},
+		//列表头部
+		headersFn(){
 			this.headers = [
-				{ text: '开发企业', align: 'center', sortable: false, class: 'bit-table-header', value: 'kfqy' },
-				{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'xmzl' },
-				{ text: '项目名称', align: 'center', sortable: false, class: 'bit-table-header', value: 'xmmc' },
-				{ text: '建筑面积', align: 'center', sortable: false, class: 'bit-table-header', value: 'jzmj' },
-				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', value: 'btns' }
+				{ text: '项目名称', align: 'center', value: 'xmmc' },
+				{ text: '项目坐落', align: 'center', value: 'xmzl' },
+				{ text: '操作', align: 'center nowrap', value: 'btns' }
 			];
+		},
+		//搜索
+		async searchFn(){
+			await document.activeElement.blur();
+			console.log(this.searchData)
+			await this.$loading.show()
+			this.tablePageData.currPageNo = 1;
+			await this.getListDataFn();
 		},
 		//根据ywxh获取业务定义
 		async getYwdyFn(callback) {
@@ -149,62 +251,25 @@ export default {
 					callback();
 				}
 			});
-		},
-		//获取数据
+		}, 
+		//获取列表数据
 		async getListDataFn(btnFn){
-			await this.$http.post('/getJsxmList', { ...this.pageData}).then(async res=>{
-				this.listData = res.jsxmList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-				console.log(this.listData,this.pageData.pageSize)
-				this.listLoad = false;
-				if(btnFn){
-					this.btnTypeFn();
+			console.log(this.searchData)
+			await this.$http.post('/getJsxmList', { ...this.searchData, ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+				if(this.tablePageData.currPageNo==1){
+					this.listData = res.jsxmList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				}else{
-					this.isLoad = false;
-					await this.$loading.hide();
+					this.listData = [...this.listData,...res.jsxmList.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 				}
-			})
+				this.listLoad = false;
+				this.isLoad = false;
+				await this.$loading.hide();
+			})	
 		},
-		//申请业务
-		async goApplyFn(item,callback){
-			let aaa = {};
-			aaa.jsydghxkzh = item.jsydghxkzh;
-			aaa.tdsyqzh = item.tdsyqzh;
-			aaa.bcxslzsztdzsh = item.bcxslzsztdzsh;
-			aaa.jsgcghxkzh = item.jsgcghxkzh;
-			aaa.jzgcsgxkzh = item.jzgcsgxkzh;
-			aaa.xmmc = item.xmmc;
-			aaa.lh = item.lh;
-			aaa.jsfs = item.jsfs;
-			aaa.xmtgm = item.xmtgm;
-			aaa.gabzmph = item.gabzmph;
-			aaa.xmzl = item.xmzl;
-			aaa.zdmj = item.zdmj;
-			aaa.jzmj = item.jzmj;
-			aaa.zzs = item.zzs;
-			aaa.rjl = item.rjl;
-			aaa.lhl = item.lhl;
-			aaa.tdsyqqdfs = item.tdsyqqdfs;
-			aaa.tdyt = item.tdyt;
-			aaa.tdsynx = item.tdsynx;
-			aaa.kgrq = item.kgrq;
-			aaa.jgrq = item.jgrq;
-			this.$bit.router.push('/list_yslpb',{ywxh: this.ywxh,jsxmxh:item.xh, jsxmxx:aaa},true)
-		},
-		//按钮判断
-		btnTypeFn(){
-			
-			this.isLoad = false;
-			//动态设置高度
-			let timer = setTimeout(()=>{
-				clearTimeout(timer);
-				let tipDivHeight = (this.$refs.tipDiv&&this.$refs.tipDiv.offsetHeight)?this.$refs.tipDiv.offsetHeight:0;
-				let btnHeight = (this.$refs.btn&&this.$refs.btn.$el.offsetHeight)?this.$refs.btn.$el.offsetHeight:0;
-				let searchDivHeight = (this.$refs.searchDiv&&this.$refs.searchDiv.offsetHeight)?this.$refs.searchDiv.offsetHeight:0;
-				let selectDivHeight = (this.$refs.selectDiv&&this.$refs.selectDiv.offsetHeight)?this.$refs.selectDiv.offsetHeight:0;
-				console.log(tipDivHeight,searchDivHeight,selectDivHeight,btnHeight);
-				this.$refs.resultDiv.style.height = `calc(100% - ${btnHeight+tipDivHeight+searchDivHeight+selectDivHeight+12}px)`;
-			},0)
-			this.$loading.hide();
+		//获取罗盘表
+		async applyFn(item){
+			console.log('this.ywxh',this.ywxh)
+			this.$bit.router.push('/list_yslpb', { ywxh: this.ywxh, xmData:item }, true);
 		}
 		
 	}
@@ -212,102 +277,76 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.page-list{
+.bit-page-container {
+	position: fixed;
+	top: 60px;
+	padding: 0 !important;
+	height: calc(100% - 60px) !important;
 	width: 100%;
 	height: 100%;
+	box-sizing: border-box;
 	overflow: hidden;
+	z-index: 1;
 }
-.tip-div{
-	padding:0 16px;
-	text-align: center;
-	line-height: 20px;
-	span{
-		display: block;
-	}
-}
-.result-div{
+.content-area {
 	width: 100%;
-	overflow: hidden;
-	overflow-y: scroll;
-}
-.create-btn-div {
-	position: fixed;
-	right: 60px;
-	bottom: 100px;
-	z-index: 4;
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-}
-.create-btn {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	background-color: #1976d2;
-	color: #fff;
-	width: 50px;
-	height: 50px;
-	border-radius: 2px;
+	justify-content: flex-start;
+	align-items: flex-start;
 	overflow: hidden;
-	opacity: 1;
-	position: relative;
-	cursor: pointer;
-	margin-top: 1px;
-	font-size: 15px;
 }
-.select-div{
+.tip-area {
 	width: 100%;
 	display: flex;
-	justify-content: flex-end;
+	justify-content: center;
 	align-items: center;
-	padding-right: 16px;
-}
-.checkbox{
-	width:120px;
-	height: 32px;
-	box-sizing: border-box;
-	.checkbox-item{
-          width: 60px;
-		  height: 32px;
-		  float: left;
-		  line-height: 32px;
-		  font-size: 14px;
-		  text-align: right;
-		  position: relative;
-		  .checkbox-gou{
-			  position:absolute;
-			  top: 6px;
-			  left: 20px;
-			  width: 20px;
-			  height: 20px;
-			  border: 1px solid #000;
-			  box-sizing: border-box;
-			  float: left;
-			  display: flex;
-			  justify-content: center;
-			  align-items: center;
-			  background: cornflowerblue;
-			  .checkbox-showgou{
-				    width: 6px;
-                    height: 12px !important;
-                    border-color: white;
-                    border-style: solid;
-                    border-width: 0 2px 2px 0;
-                    transform: rotate(45deg);
-			  }
-		  }
+	.tip-div {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		span{
+			text-align: center;
+		}
 	}
-	
 }
-.containertest {
-     width: 8px;
-     height: 16px !important;
-     border-color: white;
-     border-style: solid;
-     border-width: 0 2px 2px 0;
-     transform: rotate(45deg);
-   }
+.search-area {
+	width: 100%;
+}
+.switch-area {
+	width: 100%;
+	.switch-div {
+		display: flex;
+		justify-content: flex-end;
+	}
+}
+.result-area {
+	width: 100%;
+	flex: 1;
+	box-sizing: border-box;
+}
+.btn-area {
+	width: 100%;
+	.btn-tip {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		font-size: 14px;
+		color: #f0ad4e;
+		span {
+			margin-top: 3px;
+		}
+	}
+	.btn-div {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		.font-size-16{
+			font-size: 16px;
+		}
+	}
+}
 @media screen and (min-width: 960px) {
 	.search-div {
 		width: 100%;
@@ -316,8 +355,9 @@ export default {
 		align-items: center;
 		flex-wrap: nowrap;
 		flex-direction: column;
+		margin-top: 6px;
 		.r {
-			width: 100%;
+			width: 80%;
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
@@ -333,9 +373,11 @@ export default {
 }
 @media screen and (max-width: 959px) {
 	.search-div {
+		margin-top: 6px;
 		.r {
 			text-align: right;
 		}
 	}
 }
+
 </style>

@@ -2,7 +2,7 @@
 	<div class="page-list px-4 py-3">
 		<!-- 查询 -->
 		<template>
-			<div class="search-div">
+			<!-- <div class="search-div">
 				<div class="r">
 					<template>
 						<bit-input class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input>
@@ -12,7 +12,7 @@
 						搜索
 					</v-btn>
 				</div>
-			</div>
+			</div> -->
 		</template>
 		<!-- 查询结果 -->
 		<template>
