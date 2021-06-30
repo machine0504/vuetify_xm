@@ -29,7 +29,7 @@
 											    <bit-input auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)" disabled></bit-input>													
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="业务编号" disabled v-model="ywData.hd.ywbh"></bit-input>
+												<bit-input auto-grow label="业务编号" disabled v-model="this.ywbh"></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -321,6 +321,8 @@ export default {
 			btnType:{},
 			je:'',
 			ywdy:null,
+			ywxh:'',
+			ywbh:'',
 			zjlbData:[],
 			confirmData:{},
 			modulesData: {},
@@ -362,7 +364,17 @@ export default {
 		};
 	},
 	async mounted() {
-		await this.init()
+		if (this.$route.query.ywbh && this.$route.query.ywxh) {
+			this.ywxh = this.$route.query.ywxh;
+			this.ywbh = this.$route.query.ywbh;
+			await this.init();
+		}else{
+			await this.$confirm('参数错误!', [
+				{
+					text: '知道了'
+				}
+			]);
+		}
 	},
 	methods: {
 		//初始化tab
@@ -383,7 +395,7 @@ export default {
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
-			await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(res => {
+			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(res => {
 				this.ywdy = res;
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
@@ -525,7 +537,13 @@ export default {
 			// 	"ywbh": 2021062200056,
 			// 	"ywxh": 18019
 			// }
-			await this.$api.queryDetailData({ ywbh: '2021063000020' }).then(async res=>{
+			// await this.$api.queryDetailData({ ywbh: '2021063000020' }).then(async res=>{
+			// 	console.log(12,res)
+			// 	this.ywData=res
+			// })
+			this.$http.post('/v2/business/getBusinessDetailData',{
+				ywbh:this.ywbh
+			}).then(res=>{
 				console.log(12,res)
 				this.ywData=res
 			})
