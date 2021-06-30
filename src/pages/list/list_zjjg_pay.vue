@@ -271,7 +271,7 @@ export default {
 			if(index==1){
                this.$bit.router.push('/zjjg_pay', { ywxh: item.ywdyxh,ywbh: item.ywbh, });
 			}else{
-               this.$bit.router.push('/zjjg_collect', { ywxh: this.ywxh,ywbh: item.ywbh, });
+               this.$bit.router.push('/zjjg_collect', { ywxh: this.ywxh,ywbh: item.ywbh,ywdyxh:item.ywdyxh });
 			}
 			
 		}

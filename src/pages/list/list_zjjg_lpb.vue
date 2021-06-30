@@ -335,13 +335,13 @@ export default {
 					ywxh:this.ywxh
 				}
 				//添加开发企业
-				if(this.paramData.xmData.kfqy){
+				if(this.paramData.xmData.dwqch){
 					applyData.jd_gr.push({
 						js:'开发企业',
 						dwlb:'开发企业',
-						dwqch: this.paramData.xmData.kfqy,
-						zjlb: '',
-						zjhm: '',
+						dwqch: this.paramData.xmData.dwqch,
+						zjlb: this.paramData.xmData.zjlb,
+						zjhm: this.paramData.xmData.zjhm,
 						grxx:[
 							{
 								grlb:'代理人',
@@ -395,6 +395,7 @@ export default {
 				return false;
 			}
 			//申请
+			// await this.$loading.hide();
 			console.log('申请的数据:',this.paramData.xmData,applyData)
 			await this.$api.saveData(applyData).then(async res=>{
 				await this.$bit.router.replace('/zjjg_create', { ywbh: res,ywxh: this.ywxh });
