@@ -48,9 +48,17 @@ export default {
         exportExcel(){
            if(this.start <= this.end){
                if(window.location.href.indexOf('localhost')>-1){
-                   let hreft = window.baseConfig.baseUrl+'/export/downloadTableFile?parameter=51480&_qssj='+this.start+'&_zzsj='+this.end
-                   console.log(hreft)
+                    let hreft = window.baseConfig.baseUrl+'/export/downloadTableFile?parameter=51480&_qssj='+this.start+'&_zzsj='+this.end
+                    console.log(hreft)
                     let aLink =  document.createElement('a')
+                    aLink.download = '登记费用查询导出表格.xlsx';//新添加的  尝试
+                    aLink.href=hreft;
+                    document.body.appendChild(aLink)
+                    aLink.click() 
+                    document.body.removeChild(aLink)
+               }else{
+                   let hreft = window.location.href.split('#')[0] +'/li/ui'+'/export/downloadTableFile?parameter=51480&_qssj='+this.start+'&_zzsj='+this.end
+                   let aLink =  document.createElement('a')
                     aLink.download = '登记费用查询导出表格.xlsx';//新添加的  尝试
                     aLink.href=hreft;
                     document.body.appendChild(aLink)
