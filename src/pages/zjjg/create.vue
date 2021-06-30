@@ -240,7 +240,6 @@
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<add-ress :area="{lxs:ywData.yd_f.sheng,lxshi:ywData.yd_f.shi,lxqx:ywData.yd_f.qx}" @areaData="areaDataFn"></add-ress>
-										
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input auto-grow label="项目名称" v-model="ywData.yd_f.xmmc"></bit-input>
@@ -255,13 +254,13 @@
 												<bit-input auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="项目监管资金额" suffix="万元" v-model="ywData.yd_f.jgzjje"></bit-input-2>
+												<bit-input-2 uppercase auto-grow  label="项目监管资金额" suffix="万元" v-model="ywData.yd_f.jgzjje"></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input auto-grow label="开发贷款银行全称"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="开发贷款金额" suffix="万元"></bit-input-2>
+												<bit-input-2 uppercase auto-grow label="开发贷款金额" suffix="万元"></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-date date :today="false" auto-grow label="开发贷款起始日期" placeholder="请选择日期"></bit-date>
@@ -292,7 +291,7 @@
 													<bit-input disabled auto-grow label="幢监管资金账号" v-model="zh.zjjgzh"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input-2 disabled auto-grow label="幢监管金额" suffix="万元" v-model="zh.zjjgje"></bit-input-2>
+													<bit-input-2 uppercase disabled auto-grow label="幢监管金额" suffix="万元" v-model="zh.zjjgje"></bit-input-2>
 												</v-col>
 												<!-- 户数据 直接展示-->
 												<!-- <template v-for="(h,index1) in zh.hlist">
@@ -310,7 +309,7 @@
 																		<bit-input auto-grow label="户监管资金账号"></bit-input>
 																	</v-col>
 																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																		<bit-input-2 auto-grow label="户监管资金额" suffix="万元"></bit-input-2>
+																		<bit-input-2 uppercase auto-grow label="户监管资金额" suffix="万元"></bit-input-2>
 																	</v-col>
 																</v-row>
 															</v-card-text>
