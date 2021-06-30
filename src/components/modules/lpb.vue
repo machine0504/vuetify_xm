@@ -304,7 +304,7 @@ export default {
 				let lsObj = { ...val };
 				switch (val.dw) {
 					case '万元':
-						lsObj.value = h[val.zd] ? +h[val.zd] / 10000 : '';
+						lsObj.value = h[val.zd]||h[val.zd]==0 ? +h[val.zd] / 10000 : '';
 						break;
 					default:
 						lsObj.value = h[val.zd] ? h[val.zd] : '';
