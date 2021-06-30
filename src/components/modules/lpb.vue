@@ -53,6 +53,7 @@
 														<span>{{tip.text}}</span>
 														<span>:</span>
 														<span>{{tip.value}}</span>
+														<span v-if="tip.dw" style="color: #F0AD4E;">{{tip.dw}}</span>
 													</div>
 												</template>
 											</div>
@@ -270,9 +271,14 @@ export default {
 		tipzdArrFn(h){
 			let tipzdArr = [];
 			this.tipzd.forEach(val=>{
-				let lsObj = {
-					...val,
-					value:h[val.zd]?h[val.zd]:''
+				let lsObj = { ...val };
+				switch (val.dw){
+					case '万元':
+						lsObj.value = h[val.zd]?(+h[val.zd]/10000):'';
+						break;
+					default:
+						lsObj.value = h[val.zd]?h[val.zd]:'';
+						break;
 				}
 				tipzdArr.push(lsObj);
 			})
