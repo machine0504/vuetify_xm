@@ -170,11 +170,7 @@ export default {
 		};
 	},
 	created() {
-		if(this.value+''==0){
-			this.inputVal = '0';
-		}else{
-			this.inputVal = this.date?(this.value?this.value+'':'').split(' ')[0]:(this.value?(+this.value/10000):'');
-		}
+		this.inputVal = this.date?(this.value?this.value+'':'').split(' ')[0]:(this.value?(+this.value/10000):'');
 		if(this.uppercase&&this.inputVal){
 			this.tip = this.$bit.digitUppercase(`${+this.inputVal*10000}`)
 		}
@@ -184,12 +180,8 @@ export default {
 	},
 	watch: {
 		value(nVal, oVal) {
-			if(nVal+''==0){
-				this.inputVal = '0';
-			}else{
-				this.inputVal = this.date?(nVal?nVal+'':'').split(' ')[0]:(nVal?+nVal/10000:'');
-			}
-			this.$emit('input', this.inputVal+'');
+			this.inputVal = this.date?(nVal?nVal+'':'').split(' ')[0]:(nVal?+nVal/10000:'');
+			this.$emit('input', this.inputVal?this.inputVal*10000+'':this.inputVal);
 			if(this.uppercase){
 				this.tip = this.$bit.digitUppercase(`${+this.inputVal*10000}`)
 			}
@@ -204,19 +196,11 @@ export default {
 	methods: {
 		//inputFn
 		inputFn(e) {
-			if(this.inputVal+''==0){
-				this.inputVal = '0';
-			}
-			console.log(this.inputVal+''==0)
-			this.$emit('input', `${this.inputVal?+this.inputVal*10000+'':this.inputVal+''}`);
+			this.$emit('input', `${this.inputVal?+this.inputVal*10000+'':this.inputVal}`);
 		},
 		//changeFn
 		changeFn(e) {
-			if(this.inputVal+''==0){
-				this.inputVal = '0';
-			}
-			console.log(this.inputVal)
-			this.$emit('change', `${this.inputVal?+this.inputVal*10000+'':this.inputVal+''}`);
+			this.$emit('change', `${this.inputVal?+this.inputVal*10000+'':this.inputVal}`);
 		}
 	}
 };
