@@ -190,7 +190,7 @@ export default {
 			  this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.hddyxh });
 			}else{
 				if(item.llywmc.indexOf('资金监管协议')!=-1){
-					this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if (item.llywmc.indexOf('预售许可') != -1) {
 					this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {
