@@ -571,7 +571,7 @@
 							</div> -->
 							<div class="modules-content">
 								<div class="bit-title"><bit-title title="抵押情况"></bit-title></div>
-								<div style="margin-top: 10px;" v-for="(ysjbqkdy, index) in ysjbqkdyData" :key="'index15_' + index">
+								<div style="margin-top: 10px;" v-for="(ysjbqkdy, index) in ysjbqkData" :key="'index15_' + index">
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
@@ -1408,7 +1408,7 @@ export default {
 			jdrDatax:[],
 			jsxmData:[{}],
 			gytdData:[{}],
-			ysjbqkdyData:[{}],
+			ysjbqkData:[{}],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			xmData:{},
 			formRules,
@@ -1577,7 +1577,8 @@ export default {
 				let gr = {};
 				gr.grqch = resq.dwqch;
 				gr.zjhm = resq.zjhm;
-				gr.kfqyzzdjzshm = resq.zzzjhm;
+				//gr.kfqyzzdjzshm = resq.zzzjhm;
+				gr.zzzjhm = resq.zzzjhm;
 				gr.zzyxksrq = resq.zzsx1rq;
 				gr.zzyxjsrq = resq.zzsx2rq;
 				gr.qydhhm = resq.dh;
@@ -1618,7 +1619,7 @@ export default {
 			this.jdqlData = [];
 			this.jsxmData = [{}];
 			this.gytdData = [{}];
-			this.ysjbqkdyData=[{}];
+			this.ysjbqkData=[{}];
 			
 
 			if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
@@ -1773,7 +1774,7 @@ export default {
 				data.businessinfo.ysfainfo.jsxm=this.jsxmData;
 				data.businessinfo.ysfainfo.ystdz=this.gytdData;
 				data.businessinfo.ysfainfo.ystdz=[this.zd];
-				data.businessinfo.ysfainfo.ysjbqkdy=this.ysjbqkdyData;
+				data.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
 			
 					//将登人
 				data.jd_gr = [];
@@ -1903,7 +1904,7 @@ export default {
 				data.businessinfo.ysfainfo.jsxm=this.jsxmData;
 				data.businessinfo.ysfainfo.ystdz=this.gytdData;
 				data.businessinfo.ysfainfo.ystdz=[this.zd];
-				data.businessinfo.ysfainfo.ysjbqkdy=this.ysjbqkdyData;
+				data.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
 				
 					//将登人
 				data.jd_gr = [];
@@ -2012,7 +2013,7 @@ export default {
 				
 				this.jsxmData=res1.businessinfo.ysfaInfo.jsxm;
 				this.gytdData=res1.businessinfo.ysfaInfo.ystdz;
-				this.ysjbqkdyData=res1.businessinfo.ysfaInfo.ysjbqkdy;
+				this.ysjbqkData=res1.businessinfo.ysfaInfo.ysjbqk;
 			    
 				if(res1.businessinfo.ysfaInfo.grList){
 					for(let i = 0; res1.businessinfo.ysfaInfo.grList.length > i; i++){

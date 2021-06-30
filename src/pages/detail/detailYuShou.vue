@@ -590,7 +590,7 @@
 							</div> -->
 							<div class="modules-content">
 								<div class="bit-title"><bit-title title="抵押情况"></bit-title></div>
-								<div style="margin-top: 10px;" v-for="(ysjbqkdy, index) in ysjbqkdyData" :key="'index15_' + index">
+								<div style="margin-top: 10px;" v-for="(ysjbqkdy, index) in ysjbqkData" :key="'index15_' + index">
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
@@ -1400,7 +1400,7 @@ export default {
 			
 			jsxmData:[{}],
 			gytdData:[{}],
-			ysjbqkdyData:[{}],
+			ysjbqkData:[{}],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
 			//校验规则
@@ -1702,7 +1702,7 @@ export default {
 						 console.log("3333333");
 							this.jsxmData=[{}],
 							this.gytdData=[{}];
-							this.ysjbqkdyData=[{}];
+							this.ysjbqkData=[{}];
 							this.in_Param();
 					}else{
 						console.log("4444444");
@@ -1814,7 +1814,7 @@ export default {
 				this.listData.businessinfo.ysfainfo = {};
 				this.listData.businessinfo.ysfainfo.jsxm=this.jsxmData;
 				this.listData.businessinfo.ysfainfo.ystdz=this.gytdData;
-		        this.listData.businessinfo.ysfainfo.ysjbqkdy=this.ysjbqkdyData;
+		        this.listData.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
 				
 				
 				let grlist = [];
@@ -1868,7 +1868,7 @@ export default {
 				this.jsxmData=res1.businessinfo.ysfaInfo.jsxm;
 				this.gytdData=res1.businessinfo.ysfaInfo.ystdz;
 				
-				this.ysjbqkdyData=res1.businessinfo.ysfaInfo.ysjbqkdy;
+				this.ysjbqkData=res1.businessinfo.ysfaInfo.ysjbqk;
 				
 				if(res1.businessinfo.ysfaInfo.grList){
 					for(let i = 0; res1.businessinfo.ysfaInfo.grList.length > i; i++){
