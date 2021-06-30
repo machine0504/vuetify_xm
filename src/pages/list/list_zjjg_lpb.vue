@@ -363,7 +363,8 @@ export default {
 						dwlb:'监管银行',
 						dwqch: this.paramData.xmData.jgyh,
 						zjlb: '',
-						zjhm: ''
+						zjhm: '',
+						grxx:[]
 					})
 				}
 				//添加监理企业
@@ -373,7 +374,8 @@ export default {
 						dwlb:'监理企业',
 						dwqch: this.paramData.xmData.jldw,
 						zjlb: '',
-						zjhm: ''
+						zjhm: '',
+						grxx:[]
 					})
 				}
 				//添加施工企业
@@ -383,7 +385,8 @@ export default {
 						dwlb:'施工企业',
 						dwqch: this.paramData.xmData.sgdw,
 						zjlb: '',
-						zjhm: ''
+						zjhm: '',
+						grxx:[]
 					})
 				}
 			}else{
