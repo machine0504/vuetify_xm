@@ -46,7 +46,7 @@
 													<div class="item-div" style="display: flex;justify-content: flex-start;align-items: flex-start;font-size: 16px;" :key="index3">
 														<span class="l" style="display: flex;">
 															<span style="display: inline-block;white-space: nowrap;">{{ tip.text }}</span>
-															<span style="display: inline-block;margin-right: 6px;">: </span>	
+															<span style="display: inline-block;margin-right: 6px;">:</span>
 														</span>
 														<span class="r" style="display: inline-block;">
 															<span>{{ tip.value }}</span>
@@ -73,7 +73,7 @@
 							<div class="item-div" style="display: flex;justify-content: flex-start;align-items: flex-start;font-size: 16px;" :key="index3">
 								<span class="l" style="display: flex;">
 									<span style="display: inline-block;white-space: nowrap;color: #333;">{{ tip.text }}</span>
-									<span style="display: inline-block;margin-right: 6px;">: </span>	
+									<span style="display: inline-block;margin-right: 6px;">:</span>
 								</span>
 								<span class="r" style="display: inline-block;">
 									<span>{{ tip.value }}</span>
@@ -123,17 +123,17 @@ export default {
 			default: () => {
 				return [];
 			}
-		},
+		}
 	},
 	data() {
 		return {
 			dyIndex: 0,
 			rWidth: 0,
 			show: false,
-			dialogData:{
-				show:false,
-				data:[],
-				close:()=>{
+			dialogData: {
+				show: false,
+				data: [],
+				close: () => {
 					this.dialogData.show = false;
 					this.dialogData.data = [];
 				}
@@ -401,44 +401,8 @@ export default {
 			.l {
 				width: 120px;
 				display: flex;
-				justify-content: center;
-				align-items: center;
-				border-right: 1px solid rgb(209, 212, 214);
-				border-bottom: 1px solid rgb(209, 212, 214);
-				cursor: pointer;
-				-webkit-user-select: none;
-				-moz-user-select: none;
-				-ms-user-select: none;
-				user-select: none;
-				-webkit-tap-highlight-color: transparent;
-				-webkit-touch-callout: none;
-				&.dyselect{
-					background-color:#1976d2 !important;
-					color: #fff;
-				}
-			}
-			.r{
-				width: calc(100% - 120px);
-				height: 55px;
-				display: flex;
-				justify-content: space-around;
-				align-items: center;
-				border-bottom: 1px solid rgb(209, 212, 214);
-				overflow: hidden;
-			}
-		}
-		.lpb-div-content{
-			width: 100%;
-			display: flex;
-			justify-content: flex-start;
-			align-items: flex-start;
-			overflow: hidden;
-			overflow-y: scroll;
-			max-height: 550px;
-			.lc-div{
-				width: 120px;
-				border-right: 1px solid rgb(209, 212, 214);
-				.l{
+				flex-direction: column;
+				.lc-span {
 					width: 120px;
 					height: 55px;
 					display: flex;
@@ -499,6 +463,11 @@ export default {
 		&.hselect {
 			background-color: #1976d2 !important;
 			color: #fff;
+		}
+	}
+	.tooltip-div {
+		& > span {
+			display: inline-block;
 		}
 	}
 }
