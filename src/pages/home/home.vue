@@ -991,6 +991,7 @@ export default {
             })
             .then((res) => {
               //菜单+路由
+              console.log(res)
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
               //去除重复名称

@@ -99,7 +99,7 @@ export default {
 			default:()=>{
 				return []
 			}
-		}
+		},
 	},
 	data() {
 		return {
@@ -366,6 +366,7 @@ export default {
 			align-items: flex-start;
 			overflow: hidden;
 			overflow-y: scroll;
+			max-height: 550px;
 			.lc-div{
 				width: 120px;
 				border-right: 1px solid rgb(209, 212, 214);

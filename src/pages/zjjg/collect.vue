@@ -50,7 +50,7 @@
 						<v-form ref="form_hd_1" lazy-validation>
 							<!-- 开发企业 -->
 								<template  v-for="(gr,index) in ywData.jd_gr">
-								    <div  v-if="gr.dwlb==='开发企业'" :key="index">
+								    <div  v-if="gr.js==='开发企业'" :key="index">
 										<div class="bit-title">
 											<bit-title title="开发企业"></bit-title>
 										</div>
@@ -83,7 +83,7 @@
 										</template>
 								</div>
 								<!-- 监管银行 -->
-								<div  v-if="gr.dwlb==='监管银行'" :key="index">
+								<div  v-if="gr.js==='监管银行'" :key="index">
 									<div class="bit-title">
 										<bit-title title="监管银行"></bit-title>
 									</div>
@@ -116,7 +116,7 @@
 									</template>
 								</div>
 								<!-- 监理企业 -->
-								<div  v-if="gr.dwlb==='监理企业'" :key="index">
+								<div  v-if="gr.js==='监理企业'" :key="index">
 									<div class="bit-title">
 										<bit-title title="监理企业"></bit-title>
 									</div>
@@ -133,7 +133,7 @@
 									</div>
 								</div>
 								<!-- 施工企业 -->
-								<div  v-if="gr.dwlb==='施工企业'" :key="index">
+								<div  v-if="gr.js==='施工企业'" :key="index">
 									<div class="bit-title">
 										<bit-title title="施工企业"></bit-title>
 									</div>
@@ -218,10 +218,10 @@
 										<v-card-text class="pa-1 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="幢号" disabled></bit-input>
+												<bit-input auto-grow label="幢号" disabled v-model="zh.zxh"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="幢座落" disabled></bit-input>
+												<bit-input auto-grow label="幢座落" disabled v-model="zh.zl"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input auto-grow label="幢监管资金账号" disabled></bit-input>
@@ -264,7 +264,7 @@
 														<v-card outlined>
 															<v-card-text class="pa-1 pb-3 pt-1">
 																<v-row class="pa-0 ma-0">
-																	<lpb type="read" :data="$bit.housesGroupFn(zh.hlist)" tip="点击房号可查看详细" :tipzd="[{zd:'fh',text:'房号'}]"></lpb>
+																	<lpb type="read" :data="$bit.housesGroupFn(zh.hlist)" tip="点击房号可查看详细" :tipzd="tipzd"></lpb>
 																</v-row>
 															</v-card-text>
 														</v-card>
@@ -336,7 +336,29 @@ export default {
 				hd:{},
 				jd_gr:[],
 				yd_f:{}
-			}
+			},
+			tipzd:[{
+				zd:'fh',
+				text:'户号'
+			},{
+				zd:'zl',
+				text:'户坐落'
+			},{
+				zd:'',
+				text:'户监管资金账号'
+			},{
+				zd:'',
+				text:'户上期收入结余',
+				dw:'万元'
+			},{
+				zd:'',
+				text:'户本期收入',
+				dw:'万元'
+			},{
+				zd:'',
+				text:'户本期收入结余',
+				dw:'万元'
+			}]
 		};
 	},
 	async mounted() {
@@ -379,130 +401,134 @@ export default {
 		},
 		//获取业务详情
 		async getDetailDataFn(callback){
-			this.ywData = {
-			"businessinfo": {},
-				"hd": {
-					"ywxlxh": "18601",
-					"ywbh":"测试业务编号"
-				},
-				"yd_f": {
-					"xmmc": "项目",
-					"xmzl": "项目z坐落",
-					"zhlist": [{
-						"hlist": [{
-							"hdjdydm": "320902020001GB00043F00130167",
-							"hh": 702,
-							"fh": 702,
-							"hxh": 106667,
-							"jzjg": "钢筋混凝土结构",
-							"jzmj": 105.41,
-							"mjdw": "平方米",
-							"mylc": "8",
-							"qsc": 8,
-							"tnjzmj": 87.96,
-							"zhzhc": 8,
-							"zl": "盐城市亭湖区黄海东路55号万泰时代城华府9幢702室",
-							"zxh": 112911,
-							"zxjl": 106660,
-							"dy":1
-						},{
-							"hdjdydm": "320902020001GB00043F00130168",
-							"hh": 703,
-							"fh": 703,
-							"hxh": 106667,
-							"jzjg": "钢筋混凝土结构",
-							"jzmj": 105.41,
-							"mjdw": "平方米",
-							"mylc": "8",
-							"qsc": 8,
-							"tnjzmj": 87.96,
-							"zhzhc": 8,
-							"zl": "盐城市亭湖区黄海东路55号万泰时代城华府9幢702室",
-							"zxh": 112911,
-							"zxjl": 106660,
-							"dy":2
-						}],
-						"jzmj": 18301.07,
-						"ysdm": "6001030120",
-						"ywbh": 2021062200056,
-						"zcs": 19,
-						"zdxh": 47255,
-						"zxh": 112911
-					}]
-				},
-				"jd_gr": [{
-					"dwlb": "开发企业",
-					"dwqch": "房地产开发有限公司",
-					"zjlb": "社会统一代码",
-					"zjhm": "3649F09E0293848EF",
-					"grxx": [{
-						"grlb": "代理人",
-						"grqch": "王小天",
-						"zjhm": "500521198603125632",
-						"zjlb": "居民身份证",
-						"lxdh": "",
-						"wxno": ""
-					}]
-				}, {
-					"dwlb": "监管银行",
-					"dwqch": "盐城市盐都区农业银行",
-					"zjlb": "社会统一代码",
-					"zjhm": "36ELD098323",
-					"grxx": [{
-						"grlb": "法定代表人",
-						"grqch": "王二小",
-						"zjhm": "3401261199603125632",
-						"zjlb": "居民身份证",
-						"lxdh": "",
-						"wxno": ""
-					}]
-				},
-				{
-					"dwlb": "监理企业",
-					"dwqch": "盐城市盐都区农业银行",
-					"zjlb": "社会统一代码",
-					"zjhm": "36ELD098323",
-					"grxx": [{
-						"grlb": "法定代表人",
-						"grqch": "王二小",
-						"zjhm": "3401261199603125632",
-						"zjlb": "居民身份证",
-						"lxdh": "",
-						"wxno": ""
-					}]
-				},
-				{
-					"dwlb": "施工企业",
-					"dwqch": "盐城市盐都区农业银行",
-					"zjlb": "社会统一代码",
-					"zjhm": "36ELD098323",
-					"grxx": [{
-						"grlb": "法定代表人",
-						"grqch": "王二小",
-						"zjhm": "3401261199603125632",
-						"zjlb": "居民身份证",
-						"lxdh": "",
-						"wxno": ""
-					}]
-				}],
-				"jd_ql": {},
-				"kdxx": [],
-				"xgr": {
-					"jd_xgr": {
-						"dwlb": "经纪企业",
-						"dwqch": "盐城市一帆房产经纪有限公司",
-						"grxh": 1599223,
-						"grqch": "卞雪娇",
-						"zjhm": "320928199112264328",
-						"zjlb": "居民身份证"
-					}
-				},
-				"jd_f": {},
-				"yd_gr": [],
-				"yd_ql": {},
-				"ywbh": 2021062200056,
-				"ywxh": 18019
-			}
+			// this.ywData = {
+			// "businessinfo": {},
+			// 	"hd": {
+			// 		"ywxlxh": "18601",
+			// 		"ywbh":"测试业务编号"
+			// 	},
+			// 	"yd_f": {
+			// 		"xmmc": "项目",
+			// 		"xmzl": "项目z坐落",
+			// 		"zhlist": [{
+			// 			"hlist": [{
+			// 				"hdjdydm": "320902020001GB00043F00130167",
+			// 				"hh": 702,
+			// 				"fh": 702,
+			// 				"hxh": 106667,
+			// 				"jzjg": "钢筋混凝土结构",
+			// 				"jzmj": 105.41,
+			// 				"mjdw": "平方米",
+			// 				"mylc": "8",
+			// 				"qsc": 8,
+			// 				"tnjzmj": 87.96,
+			// 				"zhzhc": 8,
+			// 				"zl": "盐城市亭湖区黄海东路55号万泰时代城华府9幢702室",
+			// 				"zxh": 112911,
+			// 				"zxjl": 106660,
+			// 				"dy":1
+			// 			},{
+			// 				"hdjdydm": "320902020001GB00043F00130168",
+			// 				"hh": 703,
+			// 				"fh": 703,
+			// 				"hxh": 106667,
+			// 				"jzjg": "钢筋混凝土结构",
+			// 				"jzmj": 105.41,
+			// 				"mjdw": "平方米",
+			// 				"mylc": "8",
+			// 				"qsc": 8,
+			// 				"tnjzmj": 87.96,
+			// 				"zhzhc": 8,
+			// 				"zl": "盐城市亭湖区黄海东路55号万泰时代城华府9幢702室",
+			// 				"zxh": 112911,
+			// 				"zxjl": 106660,
+			// 				"dy":2
+			// 			}],
+			// 			"jzmj": 18301.07,
+			// 			"ysdm": "6001030120",
+			// 			"ywbh": 2021062200056,
+			// 			"zcs": 19,
+			// 			"zdxh": 47255,
+			// 			"zxh": 112911
+			// 		}]
+			// 	},
+			// 	"jd_gr": [{
+			// 		"dwlb": "开发企业",
+			// 		"dwqch": "房地产开发有限公司",
+			// 		"zjlb": "社会统一代码",
+			// 		"zjhm": "3649F09E0293848EF",
+			// 		"grxx": [{
+			// 			"grlb": "代理人",
+			// 			"grqch": "王小天",
+			// 			"zjhm": "500521198603125632",
+			// 			"zjlb": "居民身份证",
+			// 			"lxdh": "",
+			// 			"wxno": ""
+			// 		}]
+			// 	}, {
+			// 		"dwlb": "监管银行",
+			// 		"dwqch": "盐城市盐都区农业银行",
+			// 		"zjlb": "社会统一代码",
+			// 		"zjhm": "36ELD098323",
+			// 		"grxx": [{
+			// 			"grlb": "法定代表人",
+			// 			"grqch": "王二小",
+			// 			"zjhm": "3401261199603125632",
+			// 			"zjlb": "居民身份证",
+			// 			"lxdh": "",
+			// 			"wxno": ""
+			// 		}]
+			// 	},
+			// 	{
+			// 		"dwlb": "监理企业",
+			// 		"dwqch": "盐城市盐都区农业银行",
+			// 		"zjlb": "社会统一代码",
+			// 		"zjhm": "36ELD098323",
+			// 		"grxx": [{
+			// 			"grlb": "法定代表人",
+			// 			"grqch": "王二小",
+			// 			"zjhm": "3401261199603125632",
+			// 			"zjlb": "居民身份证",
+			// 			"lxdh": "",
+			// 			"wxno": ""
+			// 		}]
+			// 	},
+			// 	{
+			// 		"dwlb": "施工企业",
+			// 		"dwqch": "盐城市盐都区农业银行",
+			// 		"zjlb": "社会统一代码",
+			// 		"zjhm": "36ELD098323",
+			// 		"grxx": [{
+			// 			"grlb": "法定代表人",
+			// 			"grqch": "王二小",
+			// 			"zjhm": "3401261199603125632",
+			// 			"zjlb": "居民身份证",
+			// 			"lxdh": "",
+			// 			"wxno": ""
+			// 		}]
+			// 	}],
+			// 	"jd_ql": {},
+			// 	"kdxx": [],
+			// 	"xgr": {
+			// 		"jd_xgr": {
+			// 			"dwlb": "经纪企业",
+			// 			"dwqch": "盐城市一帆房产经纪有限公司",
+			// 			"grxh": 1599223,
+			// 			"grqch": "卞雪娇",
+			// 			"zjhm": "320928199112264328",
+			// 			"zjlb": "居民身份证"
+			// 		}
+			// 	},
+			// 	"jd_f": {},
+			// 	"yd_gr": [],
+			// 	"yd_ql": {},
+			// 	"ywbh": 2021062200056,
+			// 	"ywxh": 18019
+			// }
+			await this.$api.queryDetailData({ ywbh: '2021063000020' }).then(async res=>{
+				console.log(12,res)
+				this.ywData=res
+			})
 			// await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 			// 	this.ywData = res;
 			// 	console.log('获取的数据:',this.ywData)
