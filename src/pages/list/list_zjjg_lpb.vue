@@ -72,7 +72,7 @@
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers, item }">
 					<td :colspan="headers.length">
-						<lpb :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW"></lpb>
+						<lpb type="select" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-64"></lpb>
 					</td>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -328,27 +328,66 @@ export default {
 						ywxlxh:`${this.ywdy.ywxl[0].ywdyxh}`,
 					},
 					yd_f:{
+						...this.paramData.xmData,
 						zhlist:zhlist
 					},
-					jd_gr:[
-						{
-							dwlb: this.grInfo.dwinfo.dwlb,
-							dwqch: this.grInfo.dwinfo.dwqch,
-							zjlb: this.grInfo.dwinfo.zjlb,
-							zjhm: this.grInfo.dwinfo.zjhm,
-							grxx:[
-								{
-									grlb:'代理人',
-									grqch:this.grInfo.grqch,
-									zjhm:this.grInfo.zjhm,
-									zjlb:this.grInfo.zjlb,
-									lxdh:this.grInfo.lxdh?this.grInfo.lxdh:'',
-									wxno:this.grInfo.wxno?this.grInfo.wxno:'',
-								}
-							]
-						}
-					],
+					jd_gr:[],
 					ywxh:this.ywxh
+				}
+				//添加开发企业
+				if(this.paramData.xmData.kfqy){
+					applyData.jd_gr.push({
+						js:'开发企业',
+						dwlb:'开发企业',
+						dwqch: this.paramData.xmData.kfqy,
+						zjlb: '',
+						zjhm: '',
+						grxx:[
+							{
+								grlb:'代理人',
+								dwlb:this.grInfo.dwinfo.dwlb,
+								dwqch:this.grInfo.dwinfo.dwqch,
+								grqch:this.grInfo.grqch,
+								zjhm:this.grInfo.zjhm,
+								zjlb:this.grInfo.zjlb,
+								lxdh:this.grInfo.lxdh?this.grInfo.lxdh:'',
+								wxno:this.grInfo.wxno?this.grInfo.wxno:'',
+							}
+						]
+					})
+				}
+				//添加监管银行
+				if(this.paramData.xmData.jgyh){
+					applyData.jd_gr.push({
+						js:'监管银行',
+						dwlb:'监管银行',
+						dwqch: this.paramData.xmData.jgyh,
+						zjlb: '',
+						zjhm: '',
+						grxx:[]
+					})
+				}
+				//添加监理企业
+				if(this.paramData.xmData.jldw){
+					applyData.jd_gr.push({
+						js:'监理企业',
+						dwlb:'监理企业',
+						dwqch: this.paramData.xmData.jldw,
+						zjlb: '',
+						zjhm: '',
+						grxx:[]
+					})
+				}
+				//添加施工企业
+				if(this.paramData.xmData.jldw){
+					applyData.jd_gr.push({
+						js:'施工企业',
+						dwlb:'施工企业',
+						dwqch: this.paramData.xmData.sgdw,
+						zjlb: '',
+						zjhm: '',
+						grxx:[]
+					})
 				}
 			}else{
 				await this.$loading.hide();
@@ -356,7 +395,7 @@ export default {
 				return false;
 			}
 			//申请
-			console.log('申请的数据:',applyData)
+			console.log('申请的数据:',this.paramData.xmData,applyData)
 			await this.$api.saveData(applyData).then(async res=>{
 				await this.$bit.router.replace('/zjjg_create', { ywbh: res,ywxh: this.ywxh });
 			})
@@ -366,26 +405,20 @@ export default {
 			let returnData = [];
 			this.listData.forEach(zh=>{
 				if(zh.lpb){
+					let ysZh = Object.assign({},zh);
+					delete ysZh.hList;
+					delete ysZh.lpb;
+					delete ysZh.sfyx;
 					zh.lpb.dy.forEach(dy=>{
 						dy.c.forEach(c=>{
 							c.h.forEach(h=>{
+								let ysH = Object.assign({},h);
+								delete ysH.sfyx;
 								if(h.sfyx=='1'){
 									let zhIndex = returnData.findIndex(val=>{return val.zxh==zh.zxh});
 									console.log(zhIndex)
 									let hObj = {
-										hdjdydm: h.hdjdydm,
-										hh: h.hh,
-										hxh: h.hxh,
-										jzjg: h.jzjg,
-										jzmj: h.jzmj,
-										mjdw: h.mjdw,
-										mylc: h.mylc,
-										qsc: h.qsc,
-										tnjzmj: h.tnjzmj,
-										zhzhc: h.zhzhc,
-										zl: h.zl,
-										zxh: h.zxh,
-										zxjl: h.zxjl
+										...ysH
 									}
 									if(zhIndex>-1){
 										let hIndex = returnData[zhIndex].hlist.findIndex(val=>{return val.hdjdydm==zh.hdjdydm});
@@ -397,11 +430,7 @@ export default {
 									}else{
 										returnData.push({
 											hlist:[hObj],
-											jzmj:zh.jzmj,
-											ysdm:zh.ysdm,
-											zcs:zh.zcs,
-											zdxh:zh.zdxh,
-											zxh:zh.zxh
+											...ysZh
 										})
 									}
 								}

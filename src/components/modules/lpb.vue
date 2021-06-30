@@ -1,13 +1,18 @@
 <template>
-	<div class="lpb-container" :style="{width:(+wid - 64)+'px'}" v-if="show">
+	<div class="lpb-container" :style="{width:+wid?(+wid+'px'):'100%'}" v-if="show">
 		<div class="lpb-tool">
+			<div class="tip-div">
+				<span>{{tip}}</span>
+			</div>
 			<div class="switch-div">
-				<bit-checkbox radio v-model="data.sfyx" :items="[{text:'全选',value:'1'}]" @change="zhSelectFn"></bit-checkbox>
+				<template v-if="type==='select'">
+					<bit-checkbox radio v-model="data.sfyx" :items="[{text:'全选',value:'1'}]" @change="zhClickFn"></bit-checkbox>
+				</template>
 			</div>
 		</div>
-		<div class="lpb-div" :style="{height:hei?hei+'px':'auto'}">
+		<div class="lpb-div" :style="{height:hei?+hei+'px':'auto'}">
 			<div class="lpb-div-top">
-				<div class="l" :class="{dyselect:data.dy[dyIndex].sfyx=='1'}" @click="dySelectFn(data.dy[dyIndex])">
+				<div class="l" :class="{dyselect:data.dy[dyIndex].sfyx=='1'}" @click="dyClickFn(data.dy[dyIndex])">
 					楼层
 				</div>
 				<div class="r">
@@ -20,11 +25,11 @@
 					</v-btn>
 				</div>
 			</div>
-			<div class="lpb-div-content">
+			<div class="lpb-div-content" :style="{maxHeight:$bit.deviceType=='PC'?'550px':'300px'}" @touchstart="swipeFn" @touchmove="swipeFn" @touchend="swipeFn">
 				<div class="lc-div" :style="{minHeight:(+hei - 57)+'px'}">
 					<div class="l">
 						<template v-for="(c,index) in data.dy[dyIndex].c">
-							<span :key="index" class="lc-span" :class="{cselect:c.sfyx=='1'}" @click="cSelectFn(c)">{{c.qsc}}</span>
+							<span :key="index" class="lc-span" :class="{cselect:c.sfyx=='1'}" @click="cClickFn(c)">{{c.qsc}}</span>
 						</template>
 					</div>
 				</div>
@@ -34,13 +39,30 @@
 							<span :key="'rWidth_'+index1" class="hidden">{{rWidthFn(c.h.length)}}</span>
 							<div :key="index1" class="r" :style="{width:rWidth+'px'}">
 								<template  v-for="(h,index2) in c.h">
-									<span :key="index2" class="f-span" :class="{hselect:h.sfyx=='1'}" @click="hSelectFn(h)">{{h.fh}}</span>
+									<template v-if="$bit.deviceType!='PC'||type==='select'">
+										<span :key="index2" class="f-span" :class="{hselect:h.sfyx=='1'}" @click="hClickFn(h)">{{h.fh}}</span>
+									</template>
+									<template v-if="$bit.deviceType=='PC'&&type==='read'&&tipzd">
+										<v-tooltip top :key="index2">
+											<template v-slot:activator="{ on, attrs }">
+												<span v-bind="attrs" v-on="on" :key="index2" class="f-span" :class="{hselect:h.sfyx=='1'}" @click="hClickFn(h)">{{h.fh}}</span>
+											</template>
+											<div class="tooltip-div">
+												<template v-for="(tip,index3) in tipzdArrFn(h)">
+													<div :key="index3">
+														<span>{{tip.text}}</span>
+														<span>:</span>
+														<span>{{tip.value}}</span>
+													</div>
+												</template>
+											</div>
+										</v-tooltip>
+									</template>
 								</template>
 							</div>
 						</template>
 					</div>
 				</div>
-				
 			</div>
 		</div>
 	</div>
@@ -51,16 +73,30 @@ export default {
 	props:{
 		hei: {
 			type: Number||String,
-			default: ''
+			default: 0
 		},
 		wid: {
 			type: Number||String,
-			default: ''
+			default: 0
 		},
 		data:{
 			type:Object,
 			default:()=>{
 				return {}
+			}
+		},
+		tip:{
+			type: String,
+			default: ''
+		},
+		type:{
+			type: String,
+			default: 'read'
+		},
+		tipzd:{
+			type:Array,
+			default:()=>{
+				return []
 			}
 		}
 	},
@@ -68,7 +104,7 @@ export default {
 		return {
 			dyIndex:0,
 			rWidth:0,
-			show:false,
+			show:false
 		};
 	},
 	mounted() {
@@ -79,6 +115,10 @@ export default {
 		},0)
 	},
 	methods: {
+		swipeFn(e){
+			e.stopPropagation();
+			//e.preventDefault();
+		},
 		//计算宽度
 		rWidthFn(len){
 			this.rWidth = (+this.rWidth<(100*len))?(100*len):this.rWidth;
@@ -93,6 +133,38 @@ export default {
 			}
 			if(resultIndex>=0&&resultIndex<this.data.dy.length&&resultIndex!==this.dyIndex){
 				this.dyIndex = resultIndex;
+			}
+		},
+		//户点击
+		hClickFn(h){
+			if(this.type==='select'){
+				this.hSelectFn(h);
+			}else if(this.type==='read'){
+				console.log(h)
+			}
+		},
+		//层点击
+		cClickFn(c){
+			if(this.type==='select'){
+				this.cSelectFn(c);
+			}else if(this.type==='read'){
+				
+			}
+		},
+		//单元点击
+		dyClickFn(dy){
+			if(this.type==='select'){
+				this.dySelectFn(dy);
+			}else if(this.type==='read'){
+				
+			}
+		},
+		//幢点击
+		zhClickFn(ev){
+			if(this.type==='select'){
+				this.zhSelectFn(ev);
+			}else if(this.type==='read'){
+				
 			}
 		},
 		//户选择
@@ -188,26 +260,50 @@ export default {
 					allDy = false;
 				}
 			})
-			console.log(allDy)
 			if(allDy){
 				this.data.sfyx = '1';
 			}else{
 				this.data.sfyx = '0';
 			}
-			console.log(this.data)
+		},
+		//提示方法
+		tipzdArrFn(h){
+			let tipzdArr = [];
+			this.tipzd.forEach(val=>{
+				let lsObj = {
+					...val,
+					value:h[val.zd]?h[val.zd]:''
+				}
+				tipzdArr.push(lsObj);
+			})
+			return tipzdArr;
 		}
 		
 	}
 };
 </script>
 <style lang="scss" scoped>
-	.switch-div{
+	.lpb-tool{
 		display: flex;
-		justify-content: flex-end;
+		justify-content: space-between;
 		align-items: center;
-		line-height: 40px;
-		padding: 0 16px;
+		.tip-div{
+			padding: 0 10px;
+			span{
+				line-height: 40px;
+				color: #F0AD4E;
+				font-size: 14px;
+			}
+		}
+		.switch-div{
+			display: flex;
+			justify-content: flex-end;
+			align-items: center;
+			line-height: 40px;
+			padding: 0 16px;
+		}
 	}
+	
 	.lpb-container{
 		width: 100%;
 		height: 100%;
@@ -335,6 +431,10 @@ export default {
 				color: #fff;
 			}
 		}
-		
+		.tooltip-div{
+			&>span{
+				display: inline-block;
+			}
+		}
 	}
 </style>
