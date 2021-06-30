@@ -175,19 +175,19 @@
 												<bit-input auto-grow label="项目坐落" v-model="ywData.yd_f.xmzl" disabled></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="项目监管协议编号" disabled></bit-input>
+												<bit-input auto-grow label="项目监管协议编号" disabled v-model="ywData.yd_f.jgxybh"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="项目监管资金账号" disabled></bit-input>
+												<bit-input auto-grow label="项目监管资金账号" disabled v-model="ywData.yd_f.jgzjzh"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="项目上期收入结余" suffix="万元" disabled></bit-input-2>
+												<bit-input-2 auto-grow label="项目上期收入结余" suffix="万元" disabled v-model="ywData.yd_f.sqsrjy"></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="项目本期收入" suffix="万元" disabled></bit-input-2>
+												<bit-input-2 auto-grow label="项目本期收入" suffix="万元" disabled v-model="ywData.yd_f.bqsrfs"></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="项目本期收入结余" suffix="万元" disabled></bit-input-2>
+												<bit-input-2 auto-grow label="项目本期收入结余" suffix="万元" disabled v-model="ywData.yd_f.bqsrjy"></bit-input-2>
 											</v-col>
 											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input auto-grow label="户号"></bit-input>
@@ -218,22 +218,22 @@
 										<v-card-text class="pa-1 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="幢号" disabled v-model="zh.zxh"></bit-input>
+												<bit-input auto-grow label="幢号" disabled v-model="zh.lh"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input auto-grow label="幢座落" disabled v-model="zh.zl"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="幢监管资金账号" disabled></bit-input>
+												<bit-input auto-grow label="幢监管资金账号" disabled v-model="zh.jgzjzzh"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="幢上期收入结余" suffix="万元" disabled></bit-input-2>
+												<bit-input-2 auto-grow label="幢上期收入结余" suffix="万元" disabled v-model="zh.sqsrjy"></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="幢本期收入" suffix="万元" disabled></bit-input-2>
+												<bit-input-2 auto-grow label="幢本期收入" suffix="万元" disabled v-model="zh.bqsrfs"></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="幢本期收入结余" suffix="万元" disabled></bit-input-2>
+												<bit-input-2 auto-grow label="幢本期收入结余" suffix="万元" disabled :value="zh.bqsrjy"></bit-input-2>
 											</v-col>
 												<!-- 户数据 直接展示-->
 												<!-- <template v-for="(h,index1) in zh.hlist">
@@ -322,6 +322,7 @@ export default {
 			je:'',
 			ywdy:null,
 			ywxh:'',
+			ywdyxh:'',
 			ywbh:'',
 			zjlbData:[],
 			confirmData:{},
@@ -330,9 +331,9 @@ export default {
 			cityData: [],
 			areaData: [],
             area:{
-                lxs:'四川省',
-                lxshi:'自贡市',
-                lxqx:'大安区'
+                lxs:'江苏省',
+                lxshi:'盐城市',
+                lxqx:'亭湖区'
             },
 			ywData:{
 				hd:{},
@@ -346,27 +347,28 @@ export default {
 				zd:'zl',
 				text:'户坐落'
 			},{
-				zd:'',
+				zd:'jgzjzzh',
 				text:'户监管资金账号'
 			},{
-				zd:'',
+				zd:'sqsrjy',
 				text:'户上期收入结余',
 				dw:'万元'
 			},{
-				zd:'',
+				zd:'bqsrfs',
 				text:'户本期收入',
 				dw:'万元'
 			},{
-				zd:'',
+				zd:'bqsrjy',
 				text:'户本期收入结余',
 				dw:'万元'
 			}]
 		};
 	},
 	async mounted() {
-		if (this.$route.query.ywbh && this.$route.query.ywxh) {
+		if (this.$route.query.ywbh && this.$route.query.ywxh && this.$route.query.ywdyxh) {
 			this.ywxh = this.$route.query.ywxh;
 			this.ywbh = this.$route.query.ywbh;
+			this.ywdyxh = this.$route.query.ywdyxh
 			await this.init();
 		}else{
 			await this.$confirm('参数错误!', [
@@ -413,145 +415,10 @@ export default {
 		},
 		//获取业务详情
 		async getDetailDataFn(callback){
-			// this.ywData = {
-			// "businessinfo": {},
-			// 	"hd": {
-			// 		"ywxlxh": "18601",
-			// 		"ywbh":"测试业务编号"
-			// 	},
-			// 	"yd_f": {
-			// 		"xmmc": "项目",
-			// 		"xmzl": "项目z坐落",
-			// 		"zhlist": [{
-			// 			"hlist": [{
-			// 				"hdjdydm": "320902020001GB00043F00130167",
-			// 				"hh": 702,
-			// 				"fh": 702,
-			// 				"hxh": 106667,
-			// 				"jzjg": "钢筋混凝土结构",
-			// 				"jzmj": 105.41,
-			// 				"mjdw": "平方米",
-			// 				"mylc": "8",
-			// 				"qsc": 8,
-			// 				"tnjzmj": 87.96,
-			// 				"zhzhc": 8,
-			// 				"zl": "盐城市亭湖区黄海东路55号万泰时代城华府9幢702室",
-			// 				"zxh": 112911,
-			// 				"zxjl": 106660,
-			// 				"dy":1
-			// 			},{
-			// 				"hdjdydm": "320902020001GB00043F00130168",
-			// 				"hh": 703,
-			// 				"fh": 703,
-			// 				"hxh": 106667,
-			// 				"jzjg": "钢筋混凝土结构",
-			// 				"jzmj": 105.41,
-			// 				"mjdw": "平方米",
-			// 				"mylc": "8",
-			// 				"qsc": 8,
-			// 				"tnjzmj": 87.96,
-			// 				"zhzhc": 8,
-			// 				"zl": "盐城市亭湖区黄海东路55号万泰时代城华府9幢702室",
-			// 				"zxh": 112911,
-			// 				"zxjl": 106660,
-			// 				"dy":2
-			// 			}],
-			// 			"jzmj": 18301.07,
-			// 			"ysdm": "6001030120",
-			// 			"ywbh": 2021062200056,
-			// 			"zcs": 19,
-			// 			"zdxh": 47255,
-			// 			"zxh": 112911
-			// 		}]
-			// 	},
-			// 	"jd_gr": [{
-			// 		"dwlb": "开发企业",
-			// 		"dwqch": "房地产开发有限公司",
-			// 		"zjlb": "社会统一代码",
-			// 		"zjhm": "3649F09E0293848EF",
-			// 		"grxx": [{
-			// 			"grlb": "代理人",
-			// 			"grqch": "王小天",
-			// 			"zjhm": "500521198603125632",
-			// 			"zjlb": "居民身份证",
-			// 			"lxdh": "",
-			// 			"wxno": ""
-			// 		}]
-			// 	}, {
-			// 		"dwlb": "监管银行",
-			// 		"dwqch": "盐城市盐都区农业银行",
-			// 		"zjlb": "社会统一代码",
-			// 		"zjhm": "36ELD098323",
-			// 		"grxx": [{
-			// 			"grlb": "法定代表人",
-			// 			"grqch": "王二小",
-			// 			"zjhm": "3401261199603125632",
-			// 			"zjlb": "居民身份证",
-			// 			"lxdh": "",
-			// 			"wxno": ""
-			// 		}]
-			// 	},
-			// 	{
-			// 		"dwlb": "监理企业",
-			// 		"dwqch": "盐城市盐都区农业银行",
-			// 		"zjlb": "社会统一代码",
-			// 		"zjhm": "36ELD098323",
-			// 		"grxx": [{
-			// 			"grlb": "法定代表人",
-			// 			"grqch": "王二小",
-			// 			"zjhm": "3401261199603125632",
-			// 			"zjlb": "居民身份证",
-			// 			"lxdh": "",
-			// 			"wxno": ""
-			// 		}]
-			// 	},
-			// 	{
-			// 		"dwlb": "施工企业",
-			// 		"dwqch": "盐城市盐都区农业银行",
-			// 		"zjlb": "社会统一代码",
-			// 		"zjhm": "36ELD098323",
-			// 		"grxx": [{
-			// 			"grlb": "法定代表人",
-			// 			"grqch": "王二小",
-			// 			"zjhm": "3401261199603125632",
-			// 			"zjlb": "居民身份证",
-			// 			"lxdh": "",
-			// 			"wxno": ""
-			// 		}]
-			// 	}],
-			// 	"jd_ql": {},
-			// 	"kdxx": [],
-			// 	"xgr": {
-			// 		"jd_xgr": {
-			// 			"dwlb": "经纪企业",
-			// 			"dwqch": "盐城市一帆房产经纪有限公司",
-			// 			"grxh": 1599223,
-			// 			"grqch": "卞雪娇",
-			// 			"zjhm": "320928199112264328",
-			// 			"zjlb": "居民身份证"
-			// 		}
-			// 	},
-			// 	"jd_f": {},
-			// 	"yd_gr": [],
-			// 	"yd_ql": {},
-			// 	"ywbh": 2021062200056,
-			// 	"ywxh": 18019
-			// }
-			// await this.$api.queryDetailData({ ywbh: '2021063000020' }).then(async res=>{
-			// 	console.log(12,res)
-			// 	this.ywData=res
-			// })
-			this.$http.post('/v2/business/getBusinessDetailData',{
-				ywbh:this.ywbh
-			}).then(res=>{
+			await this.$http.get(`/v2/business/getBusinessDetailData?ywbh=${this.ywbh}&ywxh=${this.ywdyxh}`).then(res=>{
 				console.log(12,res)
 				this.ywData=res
 			})
-			// await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
-			// 	this.ywData = res;
-			// 	console.log('获取的数据:',this.ywData)
-			// })
-			console.log('楼盘表数据:',this.$bit.housesGroupFn(this.ywData.yd_f.zhlist[0].hlist))
 			if (callback) {
 				callback();
 			}
