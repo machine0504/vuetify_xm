@@ -284,7 +284,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划地上层数"  v-model="zmx.dscs" clearable auto-grow ></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划地下层数"  v-model="zmx.dxcs" clearable auto-grow ></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本幢总建筑面积（㎡）"  :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" v-model="zmx.jzmj"  clearable auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本幢总套-间-个数"  v-model="zmx.bzztjgs" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
+												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本幢总套-间-个数"  v-model="zmx.bzztjgs" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col> -->
 												
 												
 												<!-- 
@@ -737,10 +737,10 @@
 														<div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
 															<v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
 															</v-card>
-															<!-- <v-card class="classCardWu" v-if="items2.choose && (items2.syq == 'false')" justify="center"  align="center" @click="chooseWu()">
+															<v-card class="classCardWu" v-if="items2.choose && (items2.syq == 'false')" justify="center"  align="center" @click="chooseWu()">
 																<span class="spanZi">{{items2.fh}}</span>
-															</v-card> -->
-															<v-card color="#66CDAA" class="classCard" style="position: relative;" v-if="items2.choose&&(items2.syq=='false')" justify="center"  align="center" @click="chooseFangHao2(i,items2.hdjdydm,index1,index2)">
+															</v-card>
+															<v-card color="#66CDAA" class="classCard" style="position: relative;" v-if="items2.choose" justify="center"  align="center" @click="chooseFangHao2(i,items2.hdjdydm,index1,index2)">
 																<span v-if="items2.nsdj == null" class="spanZi">{{items2.fh}}</span>
 																<span v-if="items2.nsdj != null"  class="spanZi" style="position: absolute;top: 3%;font-size: 14px;line-height: 14px;">{{items2.fh}}</span>
 																<span v-if="items2.nsdj != null" class="spanZi_jg" style="position: absolute;bottom: 2%;color: #FE9501;font-size: 10px;line-height: 14px;">{{items2.nsdj}}元/㎡</span>
