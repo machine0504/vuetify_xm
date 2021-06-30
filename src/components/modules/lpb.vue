@@ -123,7 +123,7 @@ export default {
 			default: () => {
 				return [];
 			}
-		}
+		},
 	},
 	data() {
 		return {
@@ -401,8 +401,44 @@ export default {
 			.l {
 				width: 120px;
 				display: flex;
-				flex-direction: column;
-				.lc-span {
+				justify-content: center;
+				align-items: center;
+				border-right: 1px solid rgb(209, 212, 214);
+				border-bottom: 1px solid rgb(209, 212, 214);
+				cursor: pointer;
+				-webkit-user-select: none;
+				-moz-user-select: none;
+				-ms-user-select: none;
+				user-select: none;
+				-webkit-tap-highlight-color: transparent;
+				-webkit-touch-callout: none;
+				&.dyselect{
+					background-color:#1976d2 !important;
+					color: #fff;
+				}
+			}
+			.r{
+				width: calc(100% - 120px);
+				height: 55px;
+				display: flex;
+				justify-content: space-around;
+				align-items: center;
+				border-bottom: 1px solid rgb(209, 212, 214);
+				overflow: hidden;
+			}
+		}
+		.lpb-div-content{
+			width: 100%;
+			display: flex;
+			justify-content: flex-start;
+			align-items: flex-start;
+			overflow: hidden;
+			overflow-y: scroll;
+			max-height: 550px;
+			.lc-div{
+				width: 120px;
+				border-right: 1px solid rgb(209, 212, 214);
+				.l{
 					width: 120px;
 					height: 55px;
 					display: flex;
