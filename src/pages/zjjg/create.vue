@@ -323,7 +323,7 @@
 														<v-card outlined>
 															<v-card-text class="pa-1 pb-3 pt-1">
 																<v-row class="pa-0 ma-0">
-																	<lpb type="read" :data="$bit.housesGroupFn(zh.hlist)" tip="点击房号可查看详细" :tipzd="[{zd:'hh',text:'户号'},{zd:'zl',text:'户坐落'},{zd:'zjjgzh',text:'户监管资金账号'},{zd:'zjjgje',text:'户监管资金额'}]"></lpb>
+																	<lpb type="read" :data="$bit.housesGroupFn(zh.hlist)" tip="点击房号可查看详细" :tipzd="[{zd:'hh',text:'户号'},{zd:'zl',text:'户坐落'},{zd:'zjjgzh',text:'户监管资金账号'},{zd:'zjjgje',text:'户监管资金额',dw:'万元'}]"></lpb>
 																</v-row>
 															</v-card-text>
 														</v-card>
@@ -531,6 +531,28 @@ export default {
 						grxx:[]
 					})
 				}
+				//添加法定代表人
+				res.jd_gr.forEach(val=>{
+					if(val.js==='开发企业'||val.js==='监管银行'){
+						let existFddbr = false;
+						val.grxx.forEach(val1=>{
+							if(val1.js==='法定代表人'){
+								existFddbr = true;
+							}
+						})
+						if(!existFddbr){
+							val.grxx.push({
+								grlb:'法定代表人',
+								grqch:'',
+								zjhm:'',
+								zjlb:'居民身份证',
+								lxdh:'',
+								wxno:'',
+							})
+						}
+					}
+				})
+				
 				this.ywData = res;
 				console.log('获取的数据:',this.ywData)
 			})
