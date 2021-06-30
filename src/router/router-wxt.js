@@ -214,6 +214,14 @@ export default [ {
 			auth: true
 		}
 	},{
+		path: '/list_zjjg_pay',
+		name: 'list_zjjg_pay',
+		component: ( ) => import( '@/pages/list/list_zjjg_pay.vue' ),
+		meta: {
+			auth: true
+		}
+	},
+	{
 		path: '/list_qf',
 		name: 'list_qf',
 		component: ( ) => import( '@/pages/list/list_qf' ),
