@@ -535,12 +535,15 @@ export default {
 				res.jd_gr.forEach(val=>{
 					if(val.js==='开发企业'||val.js==='监管银行'){
 						let existFddbr = false;
-						val.grxx.forEach(val1=>{
-							if(val1.js==='法定代表人'){
-								existFddbr = true;
-							}
-						})
+						if(val.grxx&&val.grxx.length>0){
+							val.grxx.forEach(val1=>{
+								if(val1.js==='法定代表人'){
+									existFddbr = true;
+								}
+							})
+						}
 						if(!existFddbr){
+							if(!val.grxx){val.grxx= [];}
 							val.grxx.push({
 								grlb:'法定代表人',
 								grqch:'',
@@ -576,10 +579,22 @@ export default {
 								let saveDataObj = JSON.parse(JSON.stringify(this.ywData));
 								for ( let j = 0, len = saveDataObj.jd_gr.length; j < len; j++ ) {
 									console.log(saveDataObj.jd_gr[j])
-									if(!saveDataObj.jd_gr[j].dwqch){
+									if((!saveDataObj.jd_gr[j].dwqch)||saveDataObj.jd_gr[j].dwqch==''){
 										saveDataObj.jd_gr.splice(j,1);
 										len--;
 										j--;
+									}else{
+										if(saveDataObj.jd_gr[j].grxx){
+											for ( let k = 0, len = saveDataObj.jd_gr[j].grxx.length; k < len; k++ ) {
+												if(!saveDataObj.jd_gr[j].grxx[k]||!saveDataObj.jd_gr[j].grxx[k].grqch||!saveDataObj.jd_gr[j].grxx[k].zjhm){
+													saveDataObj.jd_gr[j].grxx.splice(k,1);
+													len--;
+													k--;
+												}
+											}
+										}else{
+											saveDataObj.jd_gr[j].grxx = [];
+										}
 									}
 								}
 								console.log(saveDataObj)
@@ -594,7 +609,29 @@ export default {
 							color: '#FF9652',
 							fn: async () => {
 								await this.$loading.show();
-								await this.$api.saveData(this.ywData).then(async res1=>{
+								//数据处理
+								let saveDataObj = JSON.parse(JSON.stringify(this.ywData));
+								for ( let j = 0, len = saveDataObj.jd_gr.length; j < len; j++ ) {
+									console.log(saveDataObj.jd_gr[j])
+									if((!saveDataObj.jd_gr[j].dwqch)||saveDataObj.jd_gr[j].dwqch==''){
+										saveDataObj.jd_gr.splice(j,1);
+										len--;
+										j--;
+									}else{
+										if(saveDataObj.jd_gr[j].grxx){
+											for ( let k = 0, len = saveDataObj.jd_gr[j].grxx.length; k < len; k++ ) {
+												if(!saveDataObj.jd_gr[j].grxx[k]||!saveDataObj.jd_gr[j].grxx[k].grqch||!saveDataObj.jd_gr[j].grxx[k].zjhm){
+													saveDataObj.jd_gr[j].grxx.splice(k,1);
+													len--;
+													k--;
+												}
+											}
+										}else{
+											saveDataObj.jd_gr[j].grxx = [];
+										}
+									}
+								}
+								await this.$api.saveData(saveDataObj).then(async res1=>{
 									await this.$api.submitData({
 										hdxh: this.ywxh,
 										ywbh: this.ywbh,
