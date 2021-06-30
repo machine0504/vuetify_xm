@@ -25,7 +25,7 @@
 					</v-btn>
 				</div>
 			</div>
-			<div class="lpb-div-content">
+			<div class="lpb-div-content" :style="{maxHeight:$bit.deviceType=='PC'?'550px':'300px'}" @touchstart="swipeFn" @touchmove="swipeFn" @touchend="swipeFn">
 				<div class="lc-div" :style="{minHeight:(+hei - 57)+'px'}">
 					<div class="l">
 						<template v-for="(c,index) in data.dy[dyIndex].c">
@@ -39,10 +39,10 @@
 							<span :key="'rWidth_'+index1" class="hidden">{{rWidthFn(c.h.length)}}</span>
 							<div :key="index1" class="r" :style="{width:rWidth+'px'}">
 								<template  v-for="(h,index2) in c.h">
-									<template v-if="type==='select'">
+									<template v-if="$bit.deviceType!='PC'||type==='select'">
 										<span :key="index2" class="f-span" :class="{hselect:h.sfyx=='1'}" @click="hClickFn(h)">{{h.fh}}</span>
 									</template>
-									<template v-if="type==='read'&&tipzd">
+									<template v-if="$bit.deviceType=='PC'&&type==='read'&&tipzd">
 										<v-tooltip top :key="index2">
 											<template v-slot:activator="{ on, attrs }">
 												<span v-bind="attrs" v-on="on" :key="index2" class="f-span" :class="{hselect:h.sfyx=='1'}" @click="hClickFn(h)">{{h.fh}}</span>
@@ -115,6 +115,10 @@ export default {
 		},0)
 	},
 	methods: {
+		swipeFn(e){
+			e.stopPropagation();
+			//e.preventDefault();
+		},
 		//计算宽度
 		rWidthFn(len){
 			this.rWidth = (+this.rWidth<(100*len))?(100*len):this.rWidth;
@@ -136,7 +140,7 @@ export default {
 			if(this.type==='select'){
 				this.hSelectFn(h);
 			}else if(this.type==='read'){
-				
+				console.log(h)
 			}
 		},
 		//层点击
@@ -256,13 +260,11 @@ export default {
 					allDy = false;
 				}
 			})
-			console.log(allDy)
 			if(allDy){
 				this.data.sfyx = '1';
 			}else{
 				this.data.sfyx = '0';
 			}
-			console.log(this.data)
 		},
 		//提示方法
 		tipzdArrFn(h){
@@ -274,7 +276,6 @@ export default {
 				}
 				tipzdArr.push(lsObj);
 			})
-			console.log(tipzdArr)
 			return tipzdArr;
 		}
 		
