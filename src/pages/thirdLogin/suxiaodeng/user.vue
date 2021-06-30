@@ -166,6 +166,7 @@
          
       </div>
     </v-dialog>
+    
   </div>
 </template>
 
@@ -179,9 +180,11 @@ import img6 from '../../../assets/xianfang.png'
 import { nameExit } from '@/pages/apply/name';
 
 import listHistoryFn from './list_history.js';
+
 import Pdfh5 from 'pdfh5';
 export default {
   name: "user",
+
   data() {
     return {
       nameExit,
@@ -227,7 +230,7 @@ export default {
       positionNumber:0,
       cardImgArr:[],
       cardList:['婚姻登记电子证照','营业执照','中华人民共和国房地产开发企业资质证书','中华人民共和国建筑工程施工许可证'
-      ,'中华人民共和国居民身份证'],
+      ,'中华人民共和国居民身份证','建设工程规划许可证'],
       showImg:false,
       shouwImgSrc:'',
       showImgBox:false,
@@ -257,6 +260,8 @@ export default {
       uuid:this.$bit.uuid(),
 
       isFirstImg:true,
+
+      
       
     };
   },
@@ -454,26 +459,24 @@ export default {
     },
 
     //国图电子证照查询
-    getImgBase(){
-      this.$loading.show();
+   async getImgBase(){
+       this.$loading.show()
       let obj = {
         grqch:this.grInfo.grqch,
         grzjhm:this.grInfo.dwinfo.zjhm
       }
-        this.$http.post('/adiAllPost/bdc-dzzz-zzxx',obj).then(res=>{
-            this.cardImgArr = res.data
-            this.$loading.hide();
-            this.getimg()
-      }).catch(e=>{
-            this.getimg()
-      })
-
+       await this.$http.post('/adiAllPost/bdc-dzzz-zzxx',obj).catch(err=>{})
+      this.getimg()
+      
+      
+      
       
     },
     //系统内部电子证照
-     getimg(){
+     async getimg(){
+      let numberIndex = 0
       this.cardList.forEach((item,index)=>{
-        this.$loading.show();
+       
         setTimeout(()=>{
           this.$http
           .post("/adiAllPost/dsj-dzzz-zzxz", {
@@ -490,8 +493,20 @@ export default {
                 fileFormat:'img'
                 }
                 this.cardImgArr.push(obj)
-                this.$loading.hide();
             } 
+            numberIndex = numberIndex +1
+            if(numberIndex==6){
+               this.$loading.hide()
+            }else{
+               this.$loading.show()
+            }
+          }).catch(err=>{
+            numberIndex = numberIndex +1
+            if(numberIndex==6){
+               this.$loading.hide()
+            }else{
+                 this.$loading.show()
+            }
           })
         },index*100)
         
@@ -723,12 +738,13 @@ export default {
 .contenta {
   
   width: 100%;
-  height: 100%;
+  padding-bottom:20px;
   background: #eaf4fe;
   .content-body{
     width: 1200px;
     margin-left: auto;
     margin-right: auto;
+    background: #eaf4fe;
   }
   .one {
     height: 56px;

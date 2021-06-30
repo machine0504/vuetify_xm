@@ -11,12 +11,12 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                         name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[0],
                         fn: () => {
                             if (shzt === '已审核') {
-															console.log(77788899,Vue.prototype.$bit.isStaffFn({},sunItem),sunItem.sjywmc)
-															if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
-															    if (sunItem.xtmc == '一体化') {
-															        sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
-															    }
-															}else if (sunItem.llywmc.indexOf('现房') != -1) {
+                                console.log(77788899,Vue.prototype.$bit.isStaffFn({},sunItem),sunItem.sjywmc)
+                                if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
+                                    if (sunItem.xtmc == '一体化') {
+                                        sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
+                                    }
+                                }else if (sunItem.llywmc.indexOf('现房') != -1) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_xf');
                                 } else if (sunItem.llywmc.indexOf('期房') != -1) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
