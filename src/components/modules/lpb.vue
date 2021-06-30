@@ -136,7 +136,7 @@ export default {
 			if(this.type==='select'){
 				this.hSelectFn(h);
 			}else if(this.type==='read'){
-				
+				console.log(h)
 			}
 		},
 		//层点击
