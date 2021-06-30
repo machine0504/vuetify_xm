@@ -135,6 +135,20 @@
 														<bit-select required v-model="gytd.lxqx" :disabled="!canEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)" label="区县"
 														></bit-select>
 													</v-col> -->
+													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-select required label="省名称" v-model="jsxm.lxs" :items="$ctt_xzqh_lxs(jsxm)"
+														 item-text="dickey" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
+													
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-select required label="市名称" v-model="jsxm.lxshi" :items="$ctt_xzqh_lxshi(jsxm)"
+														 item-text="dickey" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
+													
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-select required label="区县名称" v-model="jsxm.lxqx" :items="$ctt_xzqh_lxqx(jsxm)"
+														 item-text="dickey" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
+														</v-col> -->
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-select label="省" v-model="xms"  :disabled="!canEdit" :items="[{dickey:'江苏省',dicvalue:'江苏省'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
 													</v-col>
@@ -266,7 +280,7 @@
 										</v-card-text>
 									</v-card>
 								</div> -->
-								<div class="bit-title"><bit-title title="项目-幢计划（本体）"></bit-title></div>
+								<div class="bit-title"><bit-title title="项目-幢计划"></bit-title></div>
 								<div style="margin-top: 10px;" v-for="(zmx, index) in zhlist" :key="'indexBcmx_' + index">
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
@@ -275,7 +289,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="zmx.lh" auto-grow clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢坐落编制单位" :disabled="!canEdit" v-model="zmx.zzlbzdw" :items="$selectList.xmzlbzdw" item-text="dickey" item-value="dickey"></bit-select></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="zmx.zl" auto-grow clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次申请预售的楼盘名称"  v-model="zmx.jfybfzl" :disabled="!canEdit" clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次申请预售的楼盘名称"  v-model="zmx.jzwmc" :disabled="!canEdit" clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划许可证号"  v-model="zmx.ghxkzh" :disabled="!canEdit" clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="施工许可证号"  v-model="zmx.sgxkzh" :disabled="!canEdit" clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产测量报告编号"  v-model="zmx.bdcclbgbh" :disabled="!canEdit" clearable></bit-input></v-col>
@@ -291,7 +305,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本幢总套-间-个数"  v-model="zmx.bzztjgs" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
 												
 												
-												
+												<!-- 
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅（平米）"  v-model="zmx.zzmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅（套数）"  v-model="zmx.zzts" :rules="validateRules.mjRulesCanNull"  maxlength="10"  clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中商业（平米）"  v-model="zmx.symj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
@@ -309,7 +323,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="90-120（平米）住宅套数"  v-model="zmx.lzzts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="120-144（平米）住宅套数"  v-model="zmx.xlzzts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="≥144（平米）住宅套数"  v-model="zmx.xxlzzts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
-												
+												 -->
 												
 											</v-row>
 										</v-card-text>
@@ -576,7 +590,7 @@
 							</div> -->
 							<div class="modules-content">
 								<div class="bit-title"><bit-title title="抵押情况"></bit-title></div>
-								<div style="margin-top: 10px;" v-for="(ysjbqkdy, index) in ysjbqkdyData" :key="'index15_' + index">
+								<div style="margin-top: 10px;" v-for="(ysjbqkdy, index) in ysjbqkData" :key="'index15_' + index">
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
@@ -1386,7 +1400,7 @@ export default {
 			
 			jsxmData:[{}],
 			gytdData:[{}],
-			ysjbqkdyData:[{}],
+			ysjbqkData:[{}],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
 			//校验规则
@@ -1436,6 +1450,11 @@ export default {
 					hlist:[]
 				}
 			],
+			jsxm: {
+				lxs:"",
+				lxshi:"",
+				lxqx:"",
+			},
 			choosedArrIndex:0,
 			grList:[],
 			fr:{
@@ -1572,6 +1591,7 @@ export default {
 				"qljsrq":null,
 			};
 			this.in_Param();
+		
 			//必须得登录
 			if(!this.$bit.storage.getItem('isToken')){
 				this.$confirm('你还没有登录,请先登录。015HZJ',[{text:'知道了'}])
@@ -1682,7 +1702,7 @@ export default {
 						 console.log("3333333");
 							this.jsxmData=[{}],
 							this.gytdData=[{}];
-							this.ysjbqkdyData=[{}];
+							this.ysjbqkData=[{}];
 							this.in_Param();
 					}else{
 						console.log("4444444");
@@ -1794,7 +1814,7 @@ export default {
 				this.listData.businessinfo.ysfainfo = {};
 				this.listData.businessinfo.ysfainfo.jsxm=this.jsxmData;
 				this.listData.businessinfo.ysfainfo.ystdz=this.gytdData;
-		        this.listData.businessinfo.ysfainfo.ysjbqkdy=this.ysjbqkdyData;
+		        this.listData.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
 				
 				
 				let grlist = [];
@@ -1848,7 +1868,7 @@ export default {
 				this.jsxmData=res1.businessinfo.ysfaInfo.jsxm;
 				this.gytdData=res1.businessinfo.ysfaInfo.ystdz;
 				
-				this.ysjbqkdyData=res1.businessinfo.ysfaInfo.ysjbqkdy;
+				this.ysjbqkData=res1.businessinfo.ysfaInfo.ysjbqk;
 				
 				if(res1.businessinfo.ysfaInfo.grList){
 					for(let i = 0; res1.businessinfo.ysfaInfo.grList.length > i; i++){
@@ -1950,6 +1970,21 @@ export default {
 				this.fr.zjhm = resq.frzjhm;
 				this.fr.lx.yddhhm = resq.frlxdh;
 				this.fr.lx.yx = resq.fryx;
+				
+				this.dlr.grqch =this.grInfo.grqch;
+				this.dlr.zjhm =this.grInfo.zjhm;
+				this.dlr.lx.yddhhm =this.grInfo.lxdh;
+				
+				
+				this.xsdw.dwqch =this.grInfo.dwinfo.dwqch;
+				this.xsdw.zjhm =this.grInfo.dwinfo.zjhm;
+				this.xsdw.lx.lxxxdz =resq.lxxxdz;
+				this.xsdw.lx.yddhhm =resq.dh;
+			    this.xsfr.grqch =resq.frqch;
+				this.xsfr.zjhm = resq.frzjhm;
+				this.xsfr.lx.yddhhm =resq.frlxdh;
+				
+				console.log('this.grInfo',this.grInfo);
 				await this.$loading.hide();
 			}).catch(async err => {
 				await this.$loading.hide();
