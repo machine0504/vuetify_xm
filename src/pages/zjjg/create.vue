@@ -516,8 +516,7 @@ export default {
 						js:'监理企业',
 						dwqch: '',
 						zjlb: '',
-						zjhm: '',
-						grxx:[]
+						zjhm: ''
 					})
 				}
 				//添加施工企业
@@ -527,20 +526,22 @@ export default {
 						js:'施工企业',
 						dwqch: '',
 						zjlb: '',
-						zjhm: '',
-						grxx:[]
+						zjhm: ''
 					})
 				}
 				//添加法定代表人
 				res.jd_gr.forEach(val=>{
 					if(val.js==='开发企业'||val.js==='监管银行'){
 						let existFddbr = false;
-						val.grxx.forEach(val1=>{
-							if(val1.js==='法定代表人'){
-								existFddbr = true;
-							}
-						})
+						if(val.grxx&&val.grxx.length>0){
+							val.grxx.forEach(val1=>{
+								if(val1.js==='法定代表人'){
+									existFddbr = true;
+								}
+							})
+						}
 						if(!existFddbr){
+							if(!val.grxx){val.grxx= [];}
 							val.grxx.push({
 								grlb:'法定代表人',
 								grqch:'',
