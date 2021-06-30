@@ -232,7 +232,7 @@ export default {
 				{ text: '项目名称', align: 'center', value: 'xmmc' },
 				{ text: '项目坐落', align: 'center', value: 'xmzl' },
 				{ text: '幢号', align: 'center', value: 'lh' },
-				{ text: '幢号', align: 'center', value: 'ywbh' },
+				{ text: '业务编号', align: 'center', value: 'ywbh' },
 				{ text: '操作', align: 'center nowrap', value: 'btns' }
 			];
 		},
