@@ -374,6 +374,8 @@ export default {
 									let zhIndex = returnData.findIndex(val=>{return val.zxh==zh.zxh});
 									console.log(zhIndex)
 									let hObj = {
+										choose: "true",
+										chooseFang:true,
 										...h
 									}
 									if(zhIndex>-1){
