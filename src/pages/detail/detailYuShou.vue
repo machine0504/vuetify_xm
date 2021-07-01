@@ -165,15 +165,15 @@
 										</v-card>
 									</div>
 									<div class="bit-title"><bit-title title="项目-土地执行"></bit-title></div>
-									<div v-for="(gytd, index) in gytdData" :key="'index3_' + index">
+									<div v-for="(gytd, index) in jsxmData" :key="'index3_' + index">
 										<v-card outlined >
 											<v-card-text class="pa-2 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地使用权取得方式" :disabled="!canEdit" v-model="gytd.qdfs" clearable auto-grow></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地使用权取得方式" :disabled="!canEdit" v-model="gytd.tdsyqqdfs" clearable auto-grow></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="占地面积（平米）" :disabled="!canEdit" v-model="gytd.zdmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地用途" :disabled="!canEdit" v-model="gytd.tdyt" clearable :rules="formRules.NOEmpty" auto-grow></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地挂牌设计要点文件编号" :disabled="!canEdit" v-model="gytd.tdhtgphtbh" clearable auto-grow></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" v-model="gytd.xh"></bit-input></v-col>
+													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" v-model="gytd.xh"></bit-input></v-col> -->
 													
 												</v-row>
 											</v-card-text>
@@ -388,7 +388,7 @@
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="开工日期" :disabled="!canEdit" v-model="jsxm.kgrq" :today="false"></bit-date></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目总期数" :disabled="!canEdit" v-model="jsxm.xmzqs" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目总期数" :disabled="!canEdit" v-model="jsxm.xmkfzq" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="目前在建期数" :disabled="!canEdit" v-model="jsxm.mqzjqs" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="拟竣工日期" :disabled="!canEdit" v-model="jsxm.jgrq" :today="false"></bit-date></v-col>
 										
@@ -1131,23 +1131,6 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="区县" :disabled="!canEdit" v-model="jsxm.qx" clearable auto-grow></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
-											<div v-for="(jsxm, index) in jsxmData" :key="'index24_' + index">
-												<v-card outlined >
-													<v-card-text class="pa-2 pb-3 pt-1">
-														<v-row class="pa-0 ma-0">
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-select label="省" v-model="xms"  :disabled="!canEdit" :items="[{dickey:'江苏省',dicvalue:'江苏省'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
-															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-select label="市" v-model="xmshi"  :disabled="!canEdit" :items="[{dickey:'盐城市',dicvalue:'盐城市'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
-															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="区县" :disabled="!canEdit" v-model="jsxm.qx" clearable auto-grow></bit-input></v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
-															
-														</v-row>
-													</v-card-text>
-												</v-card>
-											</div>
 											
 										</v-row>
 									</v-card-text>
@@ -1701,7 +1684,6 @@ export default {
 					}
 					this.bcysmj=this.roundFun(this.bcysmj,2)
 					
-					
 					this.businessinfo=res1.businessinfo;
 					this.jdqlData = res1.jd_ql.syq;
 					this.jdrData = res1.jd_gr;
@@ -1743,7 +1725,18 @@ export default {
 			this.queryhtpageFn();
 		
 		},
-		
+		//查询建设项目信息，自动赋值到本业务关联项目字段
+		async getJxsmInfo(xmParam) {
+			console.log("读取建设项目参数",xmParam);
+			await this.$http.post("getJsxmByXmmc", {"xmmc":xmParam}).then(async res => {
+				console.log("读取建设项目参数res",res);
+				
+				this.$loading.hide();
+				}).catch(async err => {
+					console.log("err");
+					await this.$loading.hide();
+				});
+		},
 		//保存业务
 		async saveFn(callback) {
 			this.baocunInfo(callback,1) 
@@ -1831,7 +1824,7 @@ export default {
 				
 				this.listData.businessinfo.ysfainfo = {};
 				this.listData.businessinfo.ysfainfo.jsxm=this.jsxmData;
-				this.listData.businessinfo.ysfainfo.ystdz=this.gytdData;
+				//this.listData.businessinfo.ysfainfo.ystdz=this.gytdData;
 		        //this.listData.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
 				
 				let grlist = [];
