@@ -82,7 +82,7 @@ export default {
 			{ text: '业务名称', align: 'center', value: 'sjywmc' },
 			{ text: '坐落', align: 'center', value: 'zl' },
 			{ text: '当前步骤', align: 'center', value: 'hdmc' },
-			{ text: '操作', align: 'center nowrap', value: 'btns' }
+			{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
 		];
 	},
 	//获取列表数据

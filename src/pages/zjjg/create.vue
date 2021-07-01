@@ -344,9 +344,7 @@
 					<span class="bit-hidden">{{initTabFn(`tab_fj_1`)}}</span>
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
-					<div class="modules-div">
-						附件
-					</div>
+					<bit-empty tip="未获取到数据"></bit-empty>
 				</v-tab-item>
 			</template>
 		</v-tabs>
