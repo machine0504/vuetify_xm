@@ -1816,25 +1816,24 @@ export default {
 				this.listData.businessinfo.ysfainfo.ystdz=this.gytdData;
 		        this.listData.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
 				
-				
 				let grlist = [];
-				grlist.push(this.fr);
-				//grlist.push(this.fzr);
-				grlist.push(this.dlr);
-				grlist.push(this.xsfr);
-				grlist.push(this.xsfzr);
+				this.fr.grqch ? grlist.push(this.fr) : '';
+				this.dlr.grqch ? grlist.push(this.dlr) : '';
+				this.xsfr.grqch ? grlist.push(this.xsfr) : '';
+				this.xsfzr.grqch ? grlist.push(this.xsfzr) : '';
 				this.listData.businessinfo.ysfainfo.grList = grlist;
 				
 				let dwlist = [];
-				dwlist.push(this.wyfwqy);
-				dwlist.push(this.wybabm);
-				dwlist.push(this.wyxpqy);
-				dwlist.push(this.xsdw);
-				this.dwzz.dwqch = this.listData.jd_gr[0].grqch;
-				this.dwzz.zjhm =this.listData.jd_gr[0].zjhm;
-				this.dwzz.dwxh=this.listData.jd_gr[0].dwxh;
-			
-				dwlist.push(this.dwzz);
+				this.wyfwqy.dwqch ? dwlist.push(this.wyfwqy) : '';
+				this.wybabm.dwqch ? dwlist.push(this.wybabm) : '';
+				this.wyxpqy.dwqch ? dwlist.push(this.wyxpqy) : '';
+				this.xsdw.dwqch ? dwlist.push(this.xsdw) : '';
+				if (this.dwzz.dwqch) {
+					this.dwzz.dwqch = this.jdrData[0].grqch;
+					this.dwzz.zjhm =this.jdrData[0].zjhm;
+					this.dwzz.dwxh=this.jdrData[0].dwxh;
+					dwlist.push(this.dwzz);
+				}
 				this.listData.businessinfo.ysfainfo.dwList = dwlist;
 				
 				console.log("listData1111");

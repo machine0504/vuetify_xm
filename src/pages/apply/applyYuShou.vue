@@ -1791,16 +1791,36 @@ export default {
 					aaa.dwxh = this.jdrData[i].dwxh;
 					data.jd_gr.push(aaa);
 				}
+				
+				let grlist = [];
+				this.fr.grqch ? grlist.push(this.fr) : '';
+				this.dlr.grqch ? grlist.push(this.dlr) : '';
+				this.xsfr.grqch ? grlist.push(this.xsfr) : '';
+				this.xsfzr.grqch ? grlist.push(this.xsfzr) : '';
+				data.businessinfo.ysfainfo.grList = grlist;
 			
-				if(this.fr.grqch  || this.dlr.grqch){
+				/* if(this.fr.grqch  || this.dlr.grqch){
 					let grlist = [];
 					grlist.push(this.fr);
 					grlist.push(this.dlr);
 					grlist.push(this.xsfr);
 					grlist.push(this.xsfzr);
 					data.businessinfo.ysfainfo.grList = grlist;
+				} */
+				let dwlist = [];
+				this.wyfwqy.dwqch ? dwlist.push(this.wyfwqy) : '';
+				this.wybabm.dwqch ? dwlist.push(this.wybabm) : '';
+				this.wyxpqy.dwqch ? dwlist.push(this.wyxpqy) : '';
+				this.xsdw.dwqch ? dwlist.push(this.xsdw) : '';
+				if (this.dwzz.dwqch) {
+					this.dwzz.dwqch = this.jdrData[0].grqch;
+					this.dwzz.zjhm =this.jdrData[0].zjhm;
+					this.dwzz.dwxh=this.jdrData[0].dwxh;
+					dwlist.push(this.dwzz);
 				}
-				if(this.wyfwqy.dwqch  || this.wybabm.dwqch || this.wybabm.dwqch ||this.xsdw.dwqch ||this.dwzz.dwqch){
+				data.businessinfo.ysfainfo.dwlist = dwlist;
+				
+				/* if(this.wyfwqy.dwqch  || this.wybabm.dwqch || this.wybabm.dwqch ||this.xsdw.dwqch ||this.dwzz.dwqch){
 					let dwlist = [];
 					dwlist.push(this.wyfwqy);
 					dwlist.push(this.wybabm);
@@ -1812,7 +1832,7 @@ export default {
 								
 					dwlist.push(this.dwzz);
 					data.businessinfo.ysfainfo.dwlist = dwlist;
-				}
+				} */
 					//将登权利（从将登人里面取得）
 				data.jd_ql = {};
 				data.jd_ql.syq = [];
