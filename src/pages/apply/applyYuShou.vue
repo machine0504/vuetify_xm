@@ -25,7 +25,7 @@
 					<v-tab :value="11">12.预售节能环保</v-tab>
 					<v-tab :value="12">13.信息公开</v-tab>
 					<v-tab :value="13">14.预售行为承诺</v-tab>
-					<v-tab :value="14" v-if="this.ywbh != ''">15.预售方案和附件上传</v-tab>
+					<v-tab :value="14" v-if="this.ywbh != ''">15.附件上传</v-tab>
 					<v-tab :value="15" v-if="htwh&&(this.ywbh != '')">16.合同</v-tab>
 					</v-tabs>
 			</div>
@@ -928,9 +928,9 @@
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="zjjg.lh" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="zjjg.zl" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称"   :required="true" v-model="zjjg.zjjgyhqch" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号"   :required="true" v-model="zjjg.jgzjzzh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管协议编号"   :required="true" v-model="zjjg.zjjgxybh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称"   v-model="zjjg.zjjgyhqch" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号"   v-model="zjjg.jgzjzzh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管协议编号"   v-model="zjjg.zjjgxybh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -1213,14 +1213,14 @@
 		<!-- 17.pdf预览 -->
 		<div class="pa-2" v-if="Step == 14&&this.ywbh != '' && htyl && htyl.length > 0">
 			<v-form ref="form" lazy-validation>
-				<div class="modules-div">
+				<!-- <div class="modules-div">
 					<div class="bit-title"><bit-title title="预售方案"></bit-title></div>
 					<div class="modules-content pa-2" style="margin-bottom: 0px;">
 						<v-btn class="px-0 pr-3" v-for="(ht, index) in htyl" :key="index" depressed text color="primary" @click="goContractFn(ht)">
 							<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
 						</v-btn>
 					</div>
-				</div>
+				</div> -->
 				<!-- 上传资料 拉取-->
 				<div class="modules-div">
 					<template v-if="zjlbData && zjlbData.length>0" >
