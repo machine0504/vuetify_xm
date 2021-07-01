@@ -31,7 +31,7 @@
 			</div>
 		</div>
 
-		<div v-if="ifShow">
+		<div >
 			<div class="pa-2" v-if="Step == 0">
 				<v-form ref="form" lazy-validation>
 					<!-- 活动 -->
@@ -1143,7 +1143,7 @@
 															</v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="区县" :disabled="!canEdit" v-model="jsxm.qx" clearable auto-grow></bit-input></v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地污染防治情况" :disabled="!canEdit" v-model="ysjn.tdwrfzqk" auto-grow clearable></bit-input></v-col>
+															
 														</v-row>
 													</v-card-text>
 												</v-card>
@@ -1169,6 +1169,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="ysjn.zl" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="绿色星级目标" :disabled="!canEdit" v-model="ysjn.lsxjmb" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="节能水平" :disabled="!canEdit"  v-model="ysjn.jnsp" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地污染防治情况" :disabled="!canEdit" v-model="ysjn.tdwrfzqk" auto-grow clearable></bit-input></v-col>
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" disabled v-model="ysjn.xh"></bit-input></v-col> -->
 									</v-row>
 								</v-card-text>
@@ -1830,7 +1831,7 @@ export default {
 				this.listData.businessinfo.ysfainfo = {};
 				this.listData.businessinfo.ysfainfo.jsxm=this.jsxmData;
 				this.listData.businessinfo.ysfainfo.ystdz=this.gytdData;
-		        this.listData.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
+		        //this.listData.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
 				
 				let grlist = [];
 				this.fr.grqch ? grlist.push(this.fr) : '';
@@ -1859,6 +1860,7 @@ export default {
 				await this.$api.saveData(this.listData).then(async res => {
 						this.ywbh = res;
 						if(parvalue==1){
+							await this.$loading.show();
 							await this.query_Detail(res);
 						}
 						for(let i = 0; this.listData.jd_f.zhlist.length > i; i++){
@@ -1869,8 +1871,13 @@ export default {
 						callback();
 						
 					}).catch(async err => {
+						for(let i = 0; this.listData.jd_f.zhlist.length > i; i++){
+							var a = this.$bit.housesGroupFn(this.listData.jd_f.zhlist[i].hlist).dy;
+							this.listData.jd_f.zhlist[i].hlist = a
+						}
 						await this.$loading.hide();
 					});
+					
 			} else {
 				// await this.$bit.scrollToErr();
 				await this.$scrollToError();
