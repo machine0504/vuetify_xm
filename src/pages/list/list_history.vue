@@ -67,6 +67,10 @@
 				<template v-slot:item.btns="{ item }">
 					<!-- 撤件 -->
 					<template v-if="lcArr.indexOf(item.hdmc)!=-1&&isFQR(item)&&(item.sjywmc.indexOf('抵(买卖)') == -1||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是'))">
+						<!-- <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="cancelFn(item)">
+							取消
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn> -->
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="revokeFn(item)">
 							撤件
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
@@ -164,6 +168,12 @@ export default {
 			this.tablePageData.currPageNo = 1;
 			await listHistoryFn.getListDataFn();
 		},
+		//取消
+		async cancelFn(item){
+			await this.$api.ywCancel({ ywbh: item.ywbh, ywmcxh: item.ywmcxh }).then(async res => {
+				listHistoryFn.init(this)
+			});
+		},
 		//撤件
 		revokeFn(item){
 			if (item.llywmc.indexOf('现房') != -1) {
@@ -191,6 +201,10 @@ export default {
 			}else{
 				if(item.llywmc.indexOf('资金监管协议')!=-1){
 					this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if(item.llywmc.indexOf('资金监管收款')!=-1){
+					this.$bit.router.push('/zjjg_collect', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if(item.llywmc.indexOf('资金监管付款')!=-1){
+					this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if (item.llywmc.indexOf('预售许可') != -1) {
 					this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {

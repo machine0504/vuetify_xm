@@ -136,17 +136,13 @@ export default {
 			type: String,
 			default: 'text'
 		},
-		date: {
-			type: Boolean,
-			default: false
-		},
 		required: {
 			type: Boolean,
 			default: false
 		},
 		uppercase: {
 			type: Boolean,
-			default: false
+			default: true
 		},
 		// 数字转大写
 		uppercasenum: {
@@ -166,14 +162,15 @@ export default {
 			inputVal: '',
 			tip:'',
 			offsetWidth:0,
-			versionType:window.baseConfig.versionType
+			versionType:window.baseConfig.versionType,
+			date:false
 		};
 	},
 	created() {
-		if(this.value+''==0){
+		if(this.value+''==='0'||this.value+''==='0.0'||this.value+''==='0.00'){
 			this.inputVal = '0';
 		}else{
-			this.inputVal = this.date?(this.value?this.value+'':'').split(' ')[0]:(this.value?(+this.value/10000):'');
+			this.inputVal = this.inputVal?+this.value/10000+'':'';
 		}
 		if(this.uppercase&&this.inputVal){
 			this.tip = this.$bit.digitUppercase(`${+this.inputVal*10000}`)
@@ -184,12 +181,12 @@ export default {
 	},
 	watch: {
 		value(nVal, oVal) {
-			if(nVal+''==0){
+			if(nVal+''==='0'||nVal+''==='0.0'||nVal+''==='0.00'){
 				this.inputVal = '0';
 			}else{
-				this.inputVal = this.date?(nVal?nVal+'':'').split(' ')[0]:(nVal?+nVal/10000:'');
+				this.inputVal = nVal?+nVal/10000+'':'';
 			}
-			this.$emit('input', this.inputVal+'');
+			this.$emit('input', this.inputVal*10000+'');
 			if(this.uppercase){
 				this.tip = this.$bit.digitUppercase(`${+this.inputVal*10000}`)
 			}
@@ -204,19 +201,11 @@ export default {
 	methods: {
 		//inputFn
 		inputFn(e) {
-			if(this.inputVal+''==0){
-				this.inputVal = '0';
-			}
-			console.log(this.inputVal+''==0)
-			this.$emit('input', `${this.inputVal?+this.inputVal*10000+'':this.inputVal+''}`);
+			this.$emit('input', `${this.inputVal*10000+''}`);
 		},
 		//changeFn
 		changeFn(e) {
-			if(this.inputVal+''==0){
-				this.inputVal = '0';
-			}
-			console.log(this.inputVal)
-			this.$emit('change', `${this.inputVal?+this.inputVal*10000+'':this.inputVal+''}`);
+			this.$emit('change', `${this.inputVal*10000+''}`);
 		}
 	}
 };
