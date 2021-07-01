@@ -30,7 +30,7 @@
 					</v-tabs>
 			</div>
 		</div>
-		<div v-if="ifShow">
+		<div >
 			<div class="pa-2" v-if="Step == 0">
 				<v-form ref="form" lazy-validation>
 					<!-- 活动 -->
@@ -448,7 +448,7 @@
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="xsjh.lh" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="xsjh.zl" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="开盘日期"   v-model="xsjh.kprq" :today="false"></bit-date></v-col>
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="开盘日期"   v-model="xsjh.kprq" :today="false"></bit-date></v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘地点"   v-model="xsjh.kpdd" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="销售方式"   v-model="xsjh.xsfs" :items="$selectList.xsfs" item-text="dickey" item-value="dickey"></bit-select></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="选房方式"   v-model="xsjh.xffs" :items="$selectList.xffs" item-text="dickey" item-value="dickey"></bit-select></v-col>
@@ -1775,7 +1775,7 @@ export default {
 				data.businessinfo.ysfainfo.jsxm=this.jsxmData;
 				data.businessinfo.ysfainfo.ystdz=this.gytdData;
 				data.businessinfo.ysfainfo.ystdz=[this.zd];
-				data.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
+				//data.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
 			
 					//将登人
 				data.jd_gr = [];
@@ -1895,6 +1895,10 @@ export default {
 						callback();
 						
 					}).catch(async err => {
+						for(let i = 0; data.jd_f.zhlist.length > i; i++){
+							var a = this.$bit.housesGroupFn(data.jd_f.zhlist[i].hlist).dy;
+							data.jd_f.zhlist[i].hlist = a
+						}
 						await this.$loading.hide();
 					});
 			/* } else {
@@ -1989,6 +1993,7 @@ export default {
 				console.log(data)
 				await this.$api.saveData(data).then(async res => {
 						this.ywbh = res;
+						await this.$loading.show();
 						await this.queryDetail(res);
 						callback();
 						

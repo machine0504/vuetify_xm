@@ -31,7 +31,7 @@
 			</div>
 		</div>
 
-		<div v-if="ifShow">
+		<div >
 			<div class="pa-2" v-if="Step == 0">
 				<v-form ref="form" lazy-validation>
 					<!-- 活动 -->
@@ -1830,7 +1830,7 @@ export default {
 				this.listData.businessinfo.ysfainfo = {};
 				this.listData.businessinfo.ysfainfo.jsxm=this.jsxmData;
 				this.listData.businessinfo.ysfainfo.ystdz=this.gytdData;
-		        this.listData.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
+		        //this.listData.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
 				
 				let grlist = [];
 				this.fr.grqch ? grlist.push(this.fr) : '';
@@ -1859,6 +1859,7 @@ export default {
 				await this.$api.saveData(this.listData).then(async res => {
 						this.ywbh = res;
 						if(parvalue==1){
+							await this.$loading.show();
 							await this.query_Detail(res);
 						}
 						for(let i = 0; this.listData.jd_f.zhlist.length > i; i++){
@@ -1869,8 +1870,13 @@ export default {
 						callback();
 						
 					}).catch(async err => {
+						for(let i = 0; this.listData.jd_f.zhlist.length > i; i++){
+							var a = this.$bit.housesGroupFn(this.listData.jd_f.zhlist[i].hlist).dy;
+							this.listData.jd_f.zhlist[i].hlist = a
+						}
 						await this.$loading.hide();
 					});
+					
 			} else {
 				// await this.$bit.scrollToErr();
 				await this.$scrollToError();
