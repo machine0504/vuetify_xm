@@ -52,10 +52,10 @@
         color="primary"
         @click="refresh"
         v-if="notitle"
-        style="position: fixed; top: 120px; right: 70px"
+        style="position: fixed; top: 120px; right: 30px"
       >
         <v-icon>mdi-cached</v-icon>
-      </v-btn>
+      <!-- </v-btn>
             <v-btn
         icon
         color="primary"
@@ -64,7 +64,7 @@
         style="position: fixed; top: 120px; right: 30px"
       >
         <v-icon>mdi-qrcode-scan</v-icon>
-      </v-btn>
+      </v-btn> -->
       <div
         class="modules-content pt-3"
         v-for="(up, index) in zjlistData"
