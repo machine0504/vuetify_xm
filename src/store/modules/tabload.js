@@ -1,5 +1,6 @@
 const tabload={
-	show:true
+	show:true,
+	SubarShow:true
 }
 const state={
 	tabload
@@ -16,7 +17,13 @@ let modules={
 			state.tabload={
 				show:barShow
 			}
+		},
+		SubarShow(state,SubarShow){
+			state.SubarShow={
+				SubarShow:SubarShow
+			}
 		}
+
     },
     //有时候我们需要从store中的state里派生出一些状态，列如列表过滤
     getters:{

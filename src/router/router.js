@@ -99,12 +99,19 @@ router.beforeEach(async (to, from, next)=>{
 		});
 		await store.commit('barShow', true);
 	}
+
+
+    
 	//这些路由 不显示 appBar  其他显示
 	if(to.query.tlxx_previewImg||to.path.indexOf('/third-login') !=-1  ||to.path == '/login'||to.path == '/govlogintuser'||to.path.indexOf( '/govlogintext')!=-1 ||to.path == '/govlogin'|| to.path == '/register' || to.path == '/goPayOffline' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister'|| to.path == '/unitfr' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/bjsInite' || to.path == '/bjsLogin'){
 		await store.commit('barShow', false);
+	
 	}else{
 		await store.commit('barShow', true);
+		
 	}
+	
+
 	//已登录 放行  未登录 跳往登录 合同路由有nologin 放行
 	if(to.query.tlxx_previewImg){
 		console.log('铜陵一体机查看合同,放行')
