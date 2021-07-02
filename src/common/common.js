@@ -832,7 +832,7 @@ const isStaffFn = (modulesData,hddy) => {
 	if ( grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '法院' ) != -1 ) {
 		isStaffStr = '是'
 	}else if(window.baseConfig.versionType.indexOf('铜陵')!=-1&&grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1){
-		let sjywmcArr = ['期房买卖抵','现房买卖抵','存量房买卖抵','期房按揭注销','现房抵押注销','存量房抵押注销']
+		let sjywmcArr = ['期房买卖抵','存量房抵押注销','存量房最高额抵押','存量房抵押']
 		let sjywmc = (hddy&&hddy.sjywmc)?hddy.sjywmc:'';
 		if(sjywmc&&sjywmcArr.findIndex((val)=>{return (val.indexOf(sjywmc+'')!=-1||(sjywmc+'').indexOf(val)!=-1)})!=-1){
 			isStaffStr = '是'	
