@@ -345,14 +345,16 @@ export default {
 				};
 				await this.getYwdyFn(async () => {
 					await this.getPageConfigFn(async () => {
-						await this.getDetailDataFn(async ()=>{
-							await this.getRightHolderConfirmData(async ()=>{
-								await this.getHtFn(async ()=>{
-									await this.getZjlbFn(async ()=>{
-										this.btnTypeFn();
-									});
-								})
-							});
+						await this.$bit.scanValidateFn(this.ywdy.hddy,this.autofill).then(async res=>{
+							await this.getDetailDataFn(async ()=>{
+								await this.getRightHolderConfirmData(async ()=>{
+									await this.getHtFn(async ()=>{
+										await this.getZjlbFn(async ()=>{
+											this.btnTypeFn();
+										});
+									})
+								});
+							})
 						})
 					});
 				});
