@@ -170,8 +170,9 @@ export default {
 		if(this.value+''==='0'||this.value+''==='0.0'||this.value+''==='0.00'){
 			this.inputVal = '0';
 		}else{
-			this.inputVal = this.inputVal?+this.value/10000+'':'';
+			this.inputVal = this.value?((+this.value)/10000+''):'';
 		}
+		console.log(777888899,this.inputVal)
 		if(this.uppercase&&this.inputVal){
 			this.tip = this.$bit.digitUppercase(`${+this.inputVal*10000}`)
 		}
