@@ -1,5 +1,5 @@
 <template>
-	<div class="page-zjjg" ref="pageZjjg" >
+	<div class="page-zjjg" ref="pageZjjg" v-if="!isLoad" >
 		<v-tabs
 			v-model="tab"
 			class="bit-tabs"
@@ -26,10 +26,10 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.llywmc"></bit-input>
+												<bit-input disabled auto-grow label="业务编号" v-model="ywData.hd"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh"></bit-input>
+												<bit-input disabled auto-grow label="业务编号" v-model="ywData.hd"></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -219,7 +219,7 @@
 													<bit-input-2 auto-grow label="幢监管金额" disabled suffix="万元"></bit-input-2>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												    <bit-select  label="付款节点"  :rules="formRules.NOEmpty"  v-model="submitArr[indext].jiedian" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+												    <bit-select  label="付款节点"  :rules="formRules.NOEmpty"  v-model="submitArr[indext].jiedian"  itemText="hdmc" itemValue="ywdyxh"></bit-select>
 											    </v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												    <bit-select  label="付款用途" v-model="submitArr[indext].yongtu" :rules="formRules.NOEmpty"></bit-select>
@@ -386,10 +386,11 @@ export default {
 				   }
                 this.submitArr.push(obj)
 				})
-			})
-			if (callback) {
+				if (callback) {
 				callback();
 			}
+			})
+			
 		},
 		
 		
