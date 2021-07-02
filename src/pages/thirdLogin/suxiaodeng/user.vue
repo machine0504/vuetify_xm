@@ -21,10 +21,16 @@
         <span>联系电话：{{grInfo.lxdh}}</span>
         <span>证件号码：{{grInfo.zjhm}}</span>
         <span >当前单位类型：{{userdwlb}}</span>
-        <button class='button-s' v-if='false'  style='margin-top:12px;float:right' @click='showTabdw'>切换当前单位</button>
-        <div class='list-box'  v-if='isshowTabdw'>
-          <div class='list-box-item' v-for='item in DwItems' :key='item.dwlb' @click="loginFn(item.grxh, item.dwlb)">{{item.dwlb}}</div>
+        <button class='button-s'   style='margin-top:12px;float:right' @click='showTabdw'>
+          
+          切换当前单位
+          <div class='list-box'  v-if='false'>
+          <div class='list-box-item' v-for='item in DwItems' :key='item.dwlb' @click="loginFn(item.grxh, item.dwlb)">
+            {{item.dwlb}}-{{item.dwqch}}
+            </div>
         </div>
+          </button>
+        
     </div>
     <div class='carouselView-box'>
        <div class='carouselView-left'>
@@ -90,7 +96,6 @@
 							disable-filtering
 							disable-sort
               class="elevation-1"
-              
               no-data-text='无申请'
             >
               <!-- 业务名称 -->
@@ -305,7 +310,9 @@ export default {
         : (hash[curVal.dwxh] = true && preVal.push(curVal));
         return preVal;
        }, []);
-        
+        this.DwItems = this.DwItems.filter(item=>{
+          return item.dwlb =='开发企业'||item.dwlb =='银行' ||item.dwlb =='有房家庭'
+        })
       });
     },
     exit(){
@@ -713,6 +720,13 @@ export default {
               await this.$loading.hide();
               await this.$message.success("账号切换成功!");
               await this.$router.replace("/govlogintuser");
+              this.pageData.currPageNo = 1
+               let resa = JSON.parse(localStorage.getItem("_userinfo"));
+               this.userdwlb = resa.dqdwlb
+               this.initUserDw()
+               this.showButtonUserFn()
+               this.init()
+               this.isshowTabdw = false
             });
           }, 1000);
         })
@@ -763,33 +777,7 @@ export default {
     white-space: nowrap;
     background: #fff;
     position:relative;
-    .list-box{
-      
-      display:flex;
-     
-      width:104px;
-      box-sizing: border-box;
-      transition: height 2s;
-      position:absolute;
-      flex-direction: column;
-      top:40px;
-      right:20px;
-      z-index:20;
-     border: 1px solid #d2d2d2;
-      background: #fff;
-      .list-box-item{
-        line-height:30px;
-        font-size:14px;
-        text-align:left;
-        color:#000;
-        padding-left:10px;
-      }
-      .list-box-item:hover{
-        background: #1d87d1;
-        color:#fff;
-      }
-      
-    }
+    
     .welcome-word {
       margin-right: 20px;
       display: inline-block;
@@ -1232,7 +1220,41 @@ img{
   border-radius: 2px;
   color: #fff;
   font-size: 14px;
+  position: relative;
+  .list-box{
+      
+      
+      box-sizing: border-box;
+      transition: height 2s;
+      position:absolute;
+      flex-direction: column;
+      top:30px;
+      right:0px;
+      z-index:20;
+      border: 1px solid #d2d2d2;
+      background: #fff;
+      display: none;
+      .list-box-item{
+        line-height:30px;
+        font-size:14px;
+        text-align:left;
+        color:#000;
+        padding-left:10px;
+        padding-right: 10px;
+      }
+      .list-box-item:hover{
+        background: #1d87d1;
+        color:#fff;
+      }
+      
+    }
+    
 }
+.button-s:hover{
+      .list-box{
+        display: flex;
+      }
+    }
 .button-cancel{
   background: #f54743;
 }
