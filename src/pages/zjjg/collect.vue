@@ -368,6 +368,7 @@ export default {
 		if (this.$route.query.ywbh && this.$route.query.ywxh && this.$route.query.ywdyxh) {
 			this.ywxh = this.$route.query.ywxh;
 			this.ywbh = this.$route.query.ywbh;
+			//监管协议业务序号
 			this.ywdyxh = this.$route.query.ywdyxh
 			await this.init();
 		}else{
