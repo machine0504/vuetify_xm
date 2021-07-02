@@ -21,10 +21,10 @@
         <span>联系电话：{{grInfo.lxdh}}</span>
         <span>证件号码：{{grInfo.zjhm}}</span>
         <span >当前单位类型：{{userdwlb}}</span>
-        <button class='button-s'   style='margin-top:12px;float:right' @click='showTabdw'>
+        <button class='button-s' v-if='false'  style='margin-top:12px;float:right' @click='showTabdw'>
           
           切换当前单位
-          <div class='list-box'  v-if='false'>
+          <div class='list-box'  >
           <div class='list-box-item' v-for='item in DwItems' :key='item.dwlb' @click="loginFn(item.grxh, item.dwlb)">
             {{item.dwlb}}-{{item.dwqch}}
             </div>
@@ -40,11 +40,11 @@
        </div>
        <div class="carouselView">
          <div class='carouselView-content' ref="listScrollRef">
-           <div class="item" v-for='(item,index) in imgdata' :key='item.text' @click='entenin(item)'>
+           <div class="item" v-for='item in imgdata' :key='item.text' @click='entenin(item)'>
              <div class="img">
                <img :src="item.img" />
              </div>
-             <div class="text" :class="{texttwo:index>3}">{{item.text}}</div>
+             <div class="text" >{{item.text}}</div>
            </div>
          </div>
        </div>
@@ -245,18 +245,18 @@ export default {
       Maxright:0,
       DwItems:[],
       routerArr:[
-        {text:'期房买卖(贷款)',router:'/list_qf',query:{ ywxh:17554},img:img5},
-        {text:'期房买卖(全款)',router:'/list_qf',query:{ ywxh:15791},img:img5},
-        {text:'存量房买卖(贷款)',router:'/list_clf',query:{ ywxh:17869},img:img6},
-        {text:'存量房买卖(全款)',router:'/list_clf',query:{ ywxh:15991},img:img6},
-        {text:'现房买卖(全款)',router:'/list_xf',query:{ ywxh:15951},img:img2},
-        {text:'现房买卖(贷款)',router:'/list_xf',query:{ ywxh:17709},img:img2},
+        {text:'预告预抵押合并登记',router:'/list_qf',query:{ ywxh:17554},img:img5},
+        {text:'预购商品房预告登记',router:'/list_qf',query:{ ywxh:15791},img:img5},
+        {text:'存量房转移、抵押组合登记',router:'/list_clf',query:{ ywxh:17869},img:img6},
+        {text:'存量房买卖转移登记',router:'/list_clf',query:{ ywxh:15991},img:img6},
+        {text:'新建商品房转移登记',router:'/list_xf',query:{ ywxh:15951},img:img2},
+        {text:'预告商品房期转现(所有权、抵押权)',router:'/list_xf',query:{ ywxh:17709},img:img2},
         {text:'期房抵押权登记',router:'/list_qf',query:{ ywxh:15831},img:img6},
         {text:'现房抵押权登记',router:'/list_xf',query:{ ywxh:16031},img:img6},
-        {text:'存量房抵押权登记',router:'/list_clf',query:{ ywxh:16071},img:img6},
-        {text:'期房抵押权注销',router:'/list_qf',query:{ ywxh:15856},img:img6},
-        {text:'现房抵押权注销',router:'/list_xf',query:{ ywxh:16036},img:img6},
-        {text:'存量房抵押权注销',router:'/list_clf',query:{ ywxh:16076},img:img6},
+        {text:'房屋抵押权首次登记',router:'/list_clf',query:{ ywxh:16071},img:img6},
+        {text:'预抵押注销登记',router:'/list_qf',query:{ ywxh:15856},img:img6},
+        {text:'抵押权注销登记',router:'/list_xf',query:{ ywxh:16036},img:img6},
+        {text:'抵押权注销登记',router:'/list_clf',query:{ ywxh:16076},img:img6},
       ],
 
       isshowTabdw:false,
@@ -356,17 +356,20 @@ export default {
          let pushData= []
         if(res.dqdwlb=='开发企业'){
            this.Maxright= 1080
-            pushData = ['期房买卖(贷款)','期房买卖(全款)','现房买卖(贷款)','现房买卖(全款)','期房抵押权登记']
-             this.imgdata.push( {text:'现房抵押权登记',router:'/list_xf',query:{ ywxh:16031},img:img6})
+            pushData = ['预告预抵押合并登记','预购商品房预告登记','预告商品房期转现(所有权、抵押权)','新建商品房转移登记']
+           
         }
         if(res.dqdwlb=='有房家庭'){
           this.Maxright= 1080
-            pushData = ['存量房买卖(贷款)','存量房买卖(全款)','现房买卖(贷款)','现房买卖(全款)']
-            this.imgdata.push( {text:'存量房抵押权登记',router:'/list_clf',query:{ ywxh:16071},img:img6})
+            pushData = ['存量房转移、抵押组合登记','存量房买卖转移登记','预告商品房期转现(所有权、抵押权)','新建商品房转移登记']
+            this.imgdata.push( {text:'房屋抵押权首次登记',router:'/list_clf',query:{ ywxh:16071},img:img6})
         }
         if(res.dqdwlb=='银行'){
           this.Maxright= 900
-          pushData= ['现房抵押权注销','存量房抵押权注销','期房抵押权注销',]
+          pushData= ['预抵押注销登记',]
+          this.imgdata.push( {text:'抵押权注销登记',router:'/list_xf',query:{ ywxh:16036},img:img6})
+           this.imgdata.push({text:'抵押权注销登记',router:'/list_clf',query:{ ywxh:16076},img:img6})
+       
         }
         pushData.forEach(item=>{
             this.routerArr.forEach((itemt,index)=>{
