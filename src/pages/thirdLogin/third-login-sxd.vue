@@ -1,29 +1,26 @@
 <template>
     <div class='flex'>
-       <div class='fixed-box' >
+        <div class='fixed-box' >
+         <div></div>
+       </div>
+       <!-- <div class='fixed-box' >
          <div></div>
        </div>
         <div class='header'>
             <div class='box'>
                 <div class='icon' @click='exit'></div>
                 <div class='title' @click='exit'>
-                    <!-- <div class='one'>
-                        <div class='text1'>{{titelObj.titelTextOneitem}}</div>
-                        <div class='circle'>
-                            <div class='circle-item'></div>
-                        </div>
-                        <div class='text2'>{{titelObj.titelTextOneitemtwo}}</div>
-                    </div> -->
+                 
                     <div class='two'>盐城市不动产登记网上“一窗办事”平台
                     <span></span></div>
                 </div>
                 <div class='back-button' @click='exit'><div class='img'></div>返回网站首页</div>
-                <!-- <div class='right' @click='intext'>操作指南</div> -->
                 <div class='right' @click='inuser'>用户中心</div>
                 <div class='right' @click='openWeb(3)'>操作指南</div>
                 <div class='right' @click='exitLogin'>退出登录</div>
             </div>
-        </div>
+        </div> -->
+        <suxiaodengtab></suxiaodengtab>
         <div>
             <router-view></router-view>
         </div>
@@ -31,8 +28,13 @@
 </template>
 
 <script>
+import suxiaodengtab from '@/components/suxiaodengtab/suxiaodengtab.vue'
+
 export default {
     name:"govlogintext",
+    components:{
+        suxiaodengtab
+    },
     data(){
         return{
              titelObj:{
@@ -45,53 +47,53 @@ export default {
     },
    
     methods:{
-        exit(){
-            this.$router.push('/govlogin')
-        },
-        intext(){
-            this.$router.push('/govlogintext/text')
-        },
-        inuser(){
-            this.$router.push('/govlogintuser')
-        },
-        openWeb(index){
-            this.$router.push({
-                path:'/govlogintext/text'
-                ,query:{
-                    type:index
-                }})
+    //     exit(){
+    //         this.$router.push('/govlogin')
+    //     },
+    //     intext(){
+    //         this.$router.push('/govlogintext/text')
+    //     },
+    //     inuser(){
+    //         this.$router.push('/govlogintuser')
+    //     },
+    //     openWeb(index){
+    //         this.$router.push({
+    //             path:'/govlogintext/text'
+    //             ,query:{
+    //                 type:index
+    //             }})
         
-    },
-        exitLogin(){
-        if(!localStorage.getItem('isLogin')){
-          this.$confirm('请先填写登录信息', [{ text: '确定' }]);
-          this.$router.push('/govlogin')
-        }else{
-            this.$confirm("确定要退出登录", [
-        {
-          text: "取消",
-          onPress: () => {},
-        },
-        {
-          text: "确定",
-          onPress: () => {
-              console.log(this.$http)
-            //清除后台token
-            this.$http.get("/sys/login/logout").then((res) => {
-              let deviceNo = localStorage.getItem("deviceNo");
-              let deviceType = localStorage.getItem("deviceType");
-              this.$bit.storage.clear();
-              this.$bit.session.clear();
-              localStorage.setItem("deviceNo", deviceNo);
-              localStorage.setItem("deviceType", deviceType);
-              this.$router.push("/govlogin");
-            });
-          },
-        },
-      ]);
-        }
+    // },
+    //     exitLogin(){
+    //     if(!localStorage.getItem('isLogin')){
+    //       this.$confirm('请先填写登录信息', [{ text: '确定' }]);
+    //       this.$router.push('/govlogin')
+    //     }else{
+    //         this.$confirm("确定要退出登录", [
+    //     {
+    //       text: "取消",
+    //       onPress: () => {},
+    //     },
+    //     {
+    //       text: "确定",
+    //       onPress: () => {
+    //           console.log(this.$http)
+    //         //清除后台token
+    //         this.$http.get("/sys/login/logout").then((res) => {
+    //           let deviceNo = localStorage.getItem("deviceNo");
+    //           let deviceType = localStorage.getItem("deviceType");
+    //           this.$bit.storage.clear();
+    //           this.$bit.session.clear();
+    //           localStorage.setItem("deviceNo", deviceNo);
+    //           localStorage.setItem("deviceType", deviceType);
+    //           this.$router.push("/govlogin");
+    //         });
+    //       },
+    //     },
+    //   ]);
+    //     }
         
-      },
+    //   },
     }
 }
 </script>

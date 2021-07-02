@@ -1,7 +1,11 @@
 <template>
 	<v-app :class="isYancheng?'yanCheng':'otherCity'" style="width: 100%;height: 100%;">
 		<template v-if="appShow">
+
+			<!-- <suxiaodengtab v-if="$store.state.tabload.tabload.show&&isShowSuxiaodeng"></suxiaodengtab> -->
 			<!-- appbar -->
+            <!-- 暂时添加苏小登导航按钮 -->
+            
 			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show" height="60px">
 				<v-app-bar-nav-icon style="color: #fff;" v-if="$route.path==='/index'" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
 				<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items:center ">
@@ -153,9 +157,13 @@
 /*eslint-disable*/
 import Vue from 'vue';
 import externalDevices from '@/components/externalDevices/externalDevices.vue';
+//import suxiaodengtab from '@/components/suxiaodengtab/suxiaodengtab.vue';
+
 export default {
 	name: 'App',
-	components:{externalDevices},
+	components:{externalDevices,
+	//suxiaodengtab
+	},
 	data() {
 		return {
 		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
@@ -191,7 +199,9 @@ export default {
 		cityOpts: [],
 		isShowBackTop:false,
 		
-		changeCityToPath:null
+		changeCityToPath:null,
+
+		isShowSuxiaodeng:false,
 		};
 	},
 	provide () {
@@ -227,7 +237,9 @@ export default {
 		}
 	},
 	async mounted() {
-		
+		// if(localStorage.getItem('_fromLogin')=='/govlogin?suxiaodeng=1'){
+		// 	this.isShowSuxiaodeng = true
+		// }
 		
 		await this.getConfigFn(async ()=>{
 			if (window.cordova) {
@@ -247,6 +259,8 @@ export default {
 		}
 	},
 	methods: {
+       
+
 		homeselect(data){
 			this.homedata=data
 			console.log(this.homedata)
