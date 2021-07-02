@@ -2012,10 +2012,33 @@ export default {
 				console.log(res1);
 				this.zd = res1.businessinfo.ysfaInfo.ystdz[0];
 				this.zxhItems=res1.jd_f.zhlist;
+				this.zhlist=res1.jd_f.zhlist;
 				for (let i in this.zxhItems){
 					this.zxhItems[i].zxh+=''
 				}
+				var a;
 				for(let i = 0; this.zhlist.length > i; i++){
+					a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
+					console.log('aaa',a)
+					this.zhlist[i].hlist = a
+					this.zxhItems=this.zhlist;
+					console.log('bbbb',this.zxhItems)
+					
+					for(let l = 0; this.zhlist[i].hlist.length > l; l++){
+						for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
+							for(let k = 0; this.zhlist[i].hlist[l].c[j].h.length > k; k++){
+								Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"chooseFang",false);
+								Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"choose","true");
+								// Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"syq","true");
+								this.bcysts++;
+								this.bcysmj += this.zhlist[i].hlist[l].c[j].h[k].jzmj;
+							}
+						}
+						this.danyuanIndex[i]=0
+						this.allChoose[i]=false
+					}
+				}
+				/* for(let i = 0; this.zhlist.length > i; i++){
 					this.ghbmxmmc=this.zhlist[0].xmmc;
 					this.ghbmlh=this.zhlist[0].lh;
 					var a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
@@ -2030,7 +2053,7 @@ export default {
 						}
 					}
 					this.zhlist[i].hlist = a
-				}
+				} */
 				
 				console.log("查询后处理的幢数据",this.zhlist)
 				console.log("幢下拉选择",this.zxhItems);
