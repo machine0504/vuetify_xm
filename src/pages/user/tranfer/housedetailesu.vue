@@ -27,7 +27,7 @@
               <div class='item-box-one'>不动产面积</div>
               <div class='item-box-two'>
                 {{houseData.yd_f.zhlist[0].hlist[0].jzmj!=''&&houseData.yd_f.zhlist[0].hlist[0].jzmj?houseData.yd_f.zhlist[0].hlist[0].jzmj:'/'}}
-              </div>
+               m<sup>2</sup></div>
               <div class='item-box-one'>不动产用途</div>
               <div class='item-box-three'>
                 {{houseData.yd_f.zhlist[0].hlist[0].ghyt&&houseData.yd_f.zhlist[0].hlist[0].ghyt!=''?houseData.yd_f.zhlist[0].hlist[0].ghyt:'/'}}
@@ -83,7 +83,7 @@
             <div class='item-box-six'>
               <div class='item-six-one'><span  class='font-style'>不动产权证明号</span></div>
               <div class='item-six-one'><span  class='font-style'>他项权人</span></div>
-              <div class='item-six-one width-two'><span  class='font-style'>抵押面积<br>(平方米)</span></div>
+              <div class='item-six-one width-two'><span  class='font-style'>抵押面积<br></span></div>
               <div class='item-six-one width-two'><span  class='font-style'>抵押类型</span></div>
               <div class='item-six-one width-two'><span  class='font-style'>申请类型</span></div>
               <div class='item-six-one width-two'><span  class='font-style'>被担保主债权数额/最高债权数额(元)</span></div>
@@ -94,7 +94,7 @@
               <div class='item-six-one'><span>{{item.djywzmzshm!=''&&item.djywzmzshm?item.djywzmzshm:'/'}}</span></div>
               <div class='item-six-one'><span>{{item.grqch!=''&&item.grqch?item.grqch:'/'}}</span></div>
               <div class='item-six-one width-two'>
-                <span>{{houseData.yd_f.zhlist[0].hlist[0].jzmj!=''&&houseData.yd_f.zhlist[0].hlist[0].jzmj?houseData.yd_f.zhlist[0].hlist[0].jzmj:'/'}}</span>
+                <span>{{houseData.yd_f.zhlist[0].hlist[0].jzmj!=''&&houseData.yd_f.zhlist[0].hlist[0].jzmj?houseData.yd_f.zhlist[0].hlist[0].jzmj:'/'}}m<sup>2</sup></span>
             </div>
               <div class='item-six-one width-two'>
                 <span v-if="item.dyfs=='1'">一般抵押</span>
@@ -203,7 +203,9 @@ export default {
             isShowCf:true,
 
             searchId:'',
-            nowDate:""
+            nowDate:"",
+
+            mianji:'',
         }
     },
     mounted(){
@@ -216,7 +218,13 @@ export default {
         .then((res) => {
         this.$loading.show()
         this.houseData = res;
-        
+        if(this.houseData.yd_f.zhlist[0].hlist[0].mjdw=='平方米'){
+
+        }else if(this.houseData.yd_f.zhlist[0].hlist[0].mjdw=='亩'){
+           this.houseData.yd_f.zhlist[0].hlist[0].jzmj = this.houseData.yd_f.zhlist[0].hlist[0].jzmj * 666.6666
+        }else if(this.houseData.yd_f.zhlist[0].hlist[0].mjdw=='公顷'){
+          this.houseData.yd_f.zhlist[0].hlist[0].jzmj = this.houseData.yd_f.zhlist[0].hlist[0].jzmj * 10000
+        }
       
         //以下判断是否有抵押权,判断情况为，如果抵押人中有与所有权不相同的人，则视为存在抵押情况
         try{ 
@@ -334,7 +342,9 @@ export default {
               })
           }
         },
-    }
+    },
+
+    
 }
 </script>
 
