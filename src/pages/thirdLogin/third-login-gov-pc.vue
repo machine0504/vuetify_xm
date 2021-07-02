@@ -95,7 +95,7 @@
 
                         <!-- 三方登录 -->
                         <div  class='form-third-box'>
-                            <div class='form-third-box-item' v-if='false'   @click='lognJszw'>
+                            <div class='form-third-box-item'    @click='lognJszw'>
                                 <img src='../../assets/jszw.png' />
                             </div>
                             <div  class='form-third-box-itemtwo' v-if='false' @click='lognJszw'>
@@ -468,6 +468,7 @@ export default {
         if(window.location.href.indexOf('http://yancheng.bit-service.com:8081/')!=-1){
             window.location.href = 'http://www.jszwfw.gov.cn/jsjis/front/login.do?uuid=WCxhaq4tCjl5'
         }else{
+             window.location.href = 'http://www.jszwfw.gov.cn/jsjis/front/login.do?uuid=WCxhaq4tCjl5'
         }
        
     },

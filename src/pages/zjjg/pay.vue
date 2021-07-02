@@ -26,10 +26,10 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务编号" v-model="ywData.hd"></bit-input>
+												<bit-input disabled auto-grow label="业务名称" v-model="ywData.hd.llywmc"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务编号" v-model="ywData.hd"></bit-input>
+												<bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh"></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -48,9 +48,9 @@
 				<v-tab-item value="tab_gr_1" key="tab_gr_1">
 					<div class="modules-div">
 						<v-form  lazy-validation>
-							<template v-for="gr in ywData.jd_gr">
+							<template  >
 								<!-- 开发企业 -->
-								<div v-if="gr.dwlb==='开发企业'" :key="gr.dwlb">
+								<div >
 									<div class="bit-title">
 										<bit-title title="开发企业"></bit-title>
 									</div>
@@ -58,15 +58,16 @@
 										<v-card outlined>
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow disabled label="开发企业名称" v-model="gr.dwqch"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-														<bit-input auto-grow disabled label="代理人全称" v-model="gr.grxx.grqch"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow disabled label="代理人电话" v-model="gr.grxx.lxdh"></bit-input>
-													</v-col>
+                                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input auto-grow disabled v-model='peopleInfo.kaifaqiye.mc' label="开发企业名称" ></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" v-model='peopleInfo.kaifaqiye.dlr' cols="12" sm="12" md="6" lg="4" >
+															<bit-input auto-grow disabled label="代理人全称" ></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2"  v-model='peopleInfo.kaifaqiye.dh' cols="12" sm="12" md="6" lg="4">
+															<bit-input auto-grow disabled label="代理人电话"></bit-input>
+														</v-col>
+														
 												</v-row>
 											</v-card-text>
 										</v-card>
@@ -74,7 +75,7 @@
 									
 								</div>
 								<!-- 监管银行 -->
-								<div v-if="gr.dwlb==='监管银行'" :key="gr.dwlb">
+								<div >
 									<div class="bit-title">
 										<bit-title title="监管银行"></bit-title>
 									</div>
@@ -83,13 +84,13 @@
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow disabled label="监管银行名称" v-model="gr.dwqch"></bit-input>
+														<bit-input auto-grow v-model='peopleInfo.yinhang.mc' disabled label="监管银行名称" ></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow disabled label="代理人全称" v-model="gr.grxx.grqch"></bit-input>
+														<bit-input auto-grow v-model='peopleInfo.yinhang.dlr' disabled label="代理人全称"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow disabled label="代理人电话" v-model="gr.grxx.lxdh"></bit-input>
+														<bit-input auto-grow v-model='peopleInfo.yinhang.dh' disabled label="代理人电话" ></bit-input>
 													</v-col>
 												</v-row>
 											</v-card-text>
@@ -98,7 +99,7 @@
 							
 								</div>
 								<!-- 监理企业 -->
-								<div v-if="gr.dwlb==='监理企业'" :key="gr.dwlb">
+								<div >
 									<div class="bit-title">
 										<bit-title title="监理企业"></bit-title>
 									</div>
@@ -107,7 +108,7 @@
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow disabled label="监理企业全称" v-model="gr.dwqch"></bit-input>
+														<bit-input auto-grow v-model='peopleInfo.jianliqiyemc' disabled label="监理企业全称" ></bit-input>
 													</v-col>
 												</v-row>
 											</v-card-text>
@@ -115,7 +116,7 @@
 									</div>
 								</div>
 								<!-- 施工企业 -->
-								<div v-if="gr.dwlb==='施工企业'" :key="gr.dwlb">
+								<div >
 									<div class="bit-title">
 										<bit-title title="施工企业"></bit-title>
 									</div>
@@ -124,7 +125,7 @@
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="施工企业全称" disabled v-model="gr.dwqch"></bit-input>
+														<bit-input auto-grow v-model='peopleInfo.shigongqiyemingc' label="施工企业全称" disabled ></bit-input>
 													</v-col>
 												</v-row>
 											</v-card-text>
@@ -157,13 +158,13 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="省" disabled></bit-input>
+												<bit-input auto-grow label="省" disabled v-model='ywData.yd_f.sh1mc'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="市" disabled></bit-input>
+												<bit-input auto-grow label="市" v-model='ywData.yd_f.sh2mc' disabled></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="区县" disabled></bit-input>
+												<bit-input auto-grow label="区县" v-model='ywData.yd_f.qxmc' disabled></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input auto-grow label="项目名称" disabled v-model="ywData.yd_f.xmmc"></bit-input>
@@ -172,23 +173,20 @@
 												<bit-input auto-grow label="项目坐落" disabled v-model="ywData.yd_f.xmzl"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="项目监管协议编号" disabled></bit-input>
+												<bit-input auto-grow label="项目监管协议编号" v-model="ywData.yd_f.jgxybh" disabled></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="项目监管资账号" disabled></bit-input>
+												<bit-input auto-grow label="项目监管资账号" v-model="ywData.yd_f.jgzjzh" disabled></bit-input>
 												
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="项目上期支出结余" suffix="万元" disabled></bit-input-2>
+												<bit-input-2 auto-grow label="项目上期支出结余" suffix="万元" v-model="ywData.yd_f.sqzcjy" disabled></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="项目本期支出" suffix="万元" disabled></bit-input-2>
+												<bit-input-2 auto-grow  label="项目本期支出" v-model="ywData.yd_f.bqzcfs" suffix="万元" disabled></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="收款企业全称" :rules="formRules.NOEmpty"></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="项目本期支出结余" suffix="万元" disabled></bit-input-2>
+												<bit-input-2 auto-grow label="项目本期支出结余" v-model="ywData.yd_f.bqzcjy"  suffix="万元" disabled></bit-input-2>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -207,43 +205,37 @@
 										<v-card-text class="pa-1 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="幢号" disabled></bit-input>
+													<bit-input auto-grow v-model="zh.zxh" label="幢号" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="幢坐落" disabled></bit-input>
+													<bit-input auto-grow v-model="zh.zl" label="幢坐落" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="幢监管资金账号" disabled></bit-input>
+													<bit-input auto-grow v-model="zh.jgzjzzh" label="幢监管资金账号" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input-2 auto-grow label="幢监管金额" disabled suffix="万元"></bit-input-2>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												    <bit-select  label="付款节点"  :rules="formRules.NOEmpty"  v-model="submitArr[indext].jiedian"  itemText="hdmc" itemValue="ywdyxh"></bit-select>
+												    <bit-select   label="付款节点" disabled  :rules="formRules.NOEmpty"  v-model="zh.skjd"  itemText="hdmc" itemValue="ywdyxh"></bit-select>
 											    </v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												    <bit-select  label="付款用途" v-model="submitArr[indext].yongtu" :rules="formRules.NOEmpty"></bit-select>
+												    <bit-select   disabled label="付款用途" v-model="zh.skjd" :rules="formRules.NOEmpty"></bit-select>
 											    </v-col>												
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="收款企业全称" v-model="submitArr[indext].qiyequancheng" :rules="formRules.NOEmpty"></bit-input>
+													<bit-input disabled auto-grow label="收款企业全称" v-model="zh.skyt" :rules="formRules.NOEmpty"></bit-input>
 												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												    <bit-select :rules="formRules.NOEmpty" v-model="submitArr[indext].kaihuhang"  label="收款企业开户行" ></bit-select>
+												    <bit-select disabled :rules="formRules.NOEmpty" v-model="zh.skdwkhh"  label="收款企业开户行" ></bit-select>
 											    </v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input :rules="formRules.NOEmpty" v-model="submitArr[indext].qiyezhanghao" auto-grow label="收款企业账号"></bit-input>
+													<bit-input disabled :rules="formRules.NOEmpty"  v-model="zh.skdwyhzh" auto-grow label="收款企业账号"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow label="幢监管资金账号"></bit-input>
+													<bit-input auto-grow label="幢上期支出结余" v-model="zh.sqsrjy" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="幢上期支出结余" disabled></bit-input>
+													<bit-input-2 :disabled='isSubmit' @mouseup='watchmoney(zh)' :rules="formRules.moneyRules" auto-grow label="幢本期支出" v-model="zh.bqsrfs" suffix="万元" ></bit-input-2>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input-2 :rules="formRules.moneyRules" auto-grow label="幢本期支出"  v-model="submitArr[indext].zhichu" suffix="万元" ></bit-input-2>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="幢本期支出结余" disabled></bit-input>
+													<bit-input  auto-grow label="幢本期支出结余" v-model="zh.bqzcjy" disabled></bit-input>
 												</v-col>
 												<!-- 户数据 楼盘表 -->
 												<template>
@@ -321,13 +313,33 @@ export default {
 				{zd:'zl',text:'户座落'},
 				{zd:'jgzjzzh',text:'户监管资金账号'},
 				{zd:'sqsrjy',text:'户上期支出结余（万元）'},
-				{zd:'cccc',text:'户本期支出（万元）'},
-				{zd:'dddd',text:'户本期支出结余（万元）'},
+				{zd:'bqsrfs',text:'户本期支出（万元）'},
+				{zd:'bqzcjy',text:'户本期支出结余（万元）'},
 			],
 
-			submitArr:[]
+			
+
+			isSubmit:false,
+
+			
+
+			peopleInfo:{
+				kaifaqiye:{
+					mc:"",
+					dlr:"",
+					dh:""
+				},
+				yinhang:{
+					mc:"",
+					dlr:"",
+					dh:""
+				},
+				jianliqiyemc:"",
+				shigongqiyemingc:"",
+			}
 		};
 	},
+	
 	async mounted() {
 		if (this.$route.query.ywbh) {
 			this.ywbh = this.$route.query.ywbh;
@@ -342,7 +354,9 @@ export default {
 	},
 	methods: {
        
-	
+	    watchmoney(item){
+			console.log(item)
+		},
 		//初始化tab
 		initTabFn(refTab){
 			if(this.tabArr.indexOf(refTab)==-1){
@@ -374,18 +388,41 @@ export default {
 		async getDetailDataFn(callback){
 			this.$http.get('/v2/business/queryDetailData?ywbh='+this.ywbh).then(res=>{
 				this.ywData = res
-				this.ywData.yd_f.zhlist.forEach(item=>{
-                    let obj = {
-					jiedian:"",
-					yongyu:"",
-					qiyequancheng:"",
-					kaihuhang:"",
-					qiyezhanghao:"",
-					zhichu:"",
-					zhuangxuhao:""
-				   }
-                this.submitArr.push(obj)
+			
+				this.ywData.jd_gr.forEach(item=>{
+					if(item.dwlb=='开发企业'){
+						this.peopleInfo.kaifaqiye.mc = item.dwqch
+						if(item.grxx.length>0){
+                             item.grxx.forEach(itemt=>{
+							if(itemt){
+								this.peopleInfo.kaifaqiye.dlr = itemt.grqch
+								this.peopleInfo.kaifaqiye.dh = itemt.lxdh
+							}
+						     })
+						}
+						
+					}
+					if(item.dwlb=='监管银行'){
+						this.peopleInfo.yinhang.mc = item.dwqch
+						if(item.grxx.length>0){
+                             item.grxx.forEach(itemt=>{
+							if(itemt.grlb == '代理人'){
+								this.peopleInfo.yinhang.dlr = itemt.grqch
+								this.peopleInfo.yinhang.dh = itemt.lxdh
+							}
+						 })
+						}
+						
+					}
+					if(item.dwlb =='监理企业'){
+						this.peopleInfo.jianliqiyemc = item.grqch
+					}
+					if(item.dwlb=='施工企业'){
+						this.peopleInfo.shigongqiyemingc = item.grqch}
 				})
+                
+		
+			
 				if (callback) {
 				callback();
 			}
@@ -404,14 +441,16 @@ export default {
 							str: `保存`,
 							color: '#FF9652',
 							fn: async () => {
-								this.$http.post('/v2/business/doCommit',{a:'aaaa'})
+								this.$http.post('/v2/business/saveFkData',this.ywData).then(res=>{
+									this.ywbh = res
+									this.getDetailDataFn()
+								})
 							}
 						},
 						{
 							str: `提交管理部门`,
 							color: '#FF9652',
 							fn: async () => {
-								console.log(this.submitArr)
 							}
 						}
 					]
