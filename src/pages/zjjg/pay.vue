@@ -20,7 +20,7 @@
 				</v-tab>
 				<v-tab-item value="tab_hd_1" key="index_hd_1">
 					<div class="modules-div">
-						<v-form ref="form_hd_1" lazy-validation>
+						<v-form lazy-validation>
 							<div class="modules-content">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
@@ -47,10 +47,10 @@
 				</v-tab>
 				<v-tab-item value="tab_gr_1" key="tab_gr_1">
 					<div class="modules-div">
-						<v-form ref="form_hd_1" lazy-validation>
-							<template v-for="(gr,index) in ywData.jd_gr">
+						<v-form  lazy-validation>
+							<template v-for="gr in ywData.jd_gr">
 								<!-- 开发企业 -->
-								<div v-if="gr.dwlb==='开发企业'" :key="index">
+								<div v-if="gr.dwlb==='开发企业'" :key="gr.dwlb">
 									<div class="bit-title">
 										<bit-title title="开发企业"></bit-title>
 									</div>
@@ -74,7 +74,7 @@
 									
 								</div>
 								<!-- 监管银行 -->
-								<div v-if="gr.dwlb==='监管银行'" :key="index">
+								<div v-if="gr.dwlb==='监管银行'" :key="gr.dwlb">
 									<div class="bit-title">
 										<bit-title title="监管银行"></bit-title>
 									</div>
@@ -98,7 +98,7 @@
 							
 								</div>
 								<!-- 监理企业 -->
-								<div v-if="gr.dwlb==='监理企业'" :key="index">
+								<div v-if="gr.dwlb==='监理企业'" :key="gr.dwlb">
 									<div class="bit-title">
 										<bit-title title="监理企业"></bit-title>
 									</div>
@@ -115,7 +115,7 @@
 									</div>
 								</div>
 								<!-- 施工企业 -->
-								<div v-if="gr.dwlb==='施工企业'" :key="index">
+								<div v-if="gr.dwlb==='施工企业'" :key="gr.dwlb">
 									<div class="bit-title">
 										<bit-title title="施工企业"></bit-title>
 									</div>
@@ -146,7 +146,7 @@
 					<div class="modules-div">
 						<v-form ref="form_hd_1" lazy-validation>
 							<!-- 项目数据 -->
-							<div class="select-title"  @click='showYwBox(1)'>
+							<div class="select-title"  >
 									    <div class='select-icon'></div>
 										<div class='select-text'>
 											项目信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
@@ -185,6 +185,9 @@
 												<bit-input-2 auto-grow label="项目本期支出" suffix="万元" disabled></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input auto-grow label="收款企业全称" :rules="formRules.NOEmpty"></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input-2 auto-grow label="项目本期支出结余" suffix="万元" disabled></bit-input-2>
 											</v-col>
 										</v-row>
@@ -193,7 +196,7 @@
 							</div>
 							<!-- 幢数据 -->
 							<template v-for="(zh,indext) in ywData.yd_f.zhlist">
-								<div class="select-title" :key='indext' >
+								<div class="select-title" :key='zh.bqsrjy' >
 									    <div class='select-icon'></div>
 										<div class='select-text'>
 											{{indext+1}}幢信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
@@ -216,31 +219,31 @@
 													<bit-input-2 auto-grow label="幢监管金额" disabled suffix="万元"></bit-input-2>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												    <bit-select disabled label="付款节点"  v-model="ywData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+												    <bit-select  label="付款节点"  :rules="formRules.NOEmpty"  v-model="submitArr[indext].jiedian" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 											    </v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												    <bit-select disabled label="付款用途" ></bit-select>
+												    <bit-select  label="付款用途" v-model="submitArr[indext].yongtu" :rules="formRules.NOEmpty"></bit-select>
 											    </v-col>												
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="收款企业全称"></bit-input>
+													<bit-input auto-grow label="收款企业全称" v-model="submitArr[indext].qiyequancheng" :rules="formRules.NOEmpty"></bit-input>
 												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												    <bit-select disabled label="收款企业开户行" ></bit-select>
+												    <bit-select :rules="formRules.NOEmpty" v-model="submitArr[indext].kaihuhang"  label="收款企业开户行" ></bit-select>
 											    </v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="收款企业账号"></bit-input>
+													<bit-input :rules="formRules.NOEmpty" v-model="submitArr[indext].qiyezhanghao" auto-grow label="收款企业账号"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="幢监管资金账号"></bit-input>
+													<bit-input disabled auto-grow label="幢监管资金账号"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="幢上期支出结余" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="幢本期支出"></bit-input>
+													<bit-input-2 :rules="formRules.moneyRules" auto-grow label="幢本期支出"  v-model="submitArr[indext].zhichu" suffix="万元" ></bit-input-2>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow label="户本期支出结余"></bit-input>
+													<bit-input auto-grow label="幢本期支出结余" disabled></bit-input>
 												</v-col>
 												<!-- 户数据 楼盘表 -->
 												<template>
@@ -248,7 +251,7 @@
 														<v-card outlined>
 															<v-card-text class="pa-1 pb-3 pt-1">
 																<v-row class="pa-0 ma-0">
-																	<lpb type="read" :data="$bit.housesGroupFn(zh.hlist)" tip="点击房号可查看详细" :tipzd="[{zd:'fh',text:'房号'}]"></lpb>
+																	<lpb type="read" :data="$bit.housesGroupFn(zh.hlist)" tip="点击房号可查看详细" :tipzd="LouPanBiaoHu"></lpb>
 																</v-row>
 															</v-card-text>
 														</v-card>
@@ -311,12 +314,22 @@ export default {
 			},
 
 			showXiangMu:true,
-			showDong:[]
+			showDong:[],
+
+			LouPanBiaoHu:[
+				{zd:'fh',text:'户号'},
+				{zd:'zl',text:'户座落'},
+				{zd:'jgzjzzh',text:'户监管资金账号'},
+				{zd:'sqsrjy',text:'户上期支出结余（万元）'},
+				{zd:'cccc',text:'户本期支出（万元）'},
+				{zd:'dddd',text:'户本期支出结余（万元）'},
+			],
+
+			submitArr:[]
 		};
 	},
 	async mounted() {
-		if (this.$route.query.ywbh && this.$route.query.ywxh) {
-			this.ywxh = this.$route.query.ywxh;
+		if (this.$route.query.ywbh) {
 			this.ywbh = this.$route.query.ywbh;
 			await this.init();
 		}else{
@@ -328,22 +341,8 @@ export default {
 		}
 	},
 	methods: {
-        //显示单元格
-		showYwBox(index){
-			let number = 1
-			if(index==1){
-                this.showXiangMu = !this.showXiangMu
-			}
-			if(index==2){
-				let i = this.showDong.indexOf(number)
-				if(i){
-					this.showDong.push(number)
-				}else{
-					this.showDong.splice(i,1)
-				}
-			}
-		},
-		
+       
+	
 		//初始化tab
 		initTabFn(refTab){
 			if(this.tabArr.indexOf(refTab)==-1){
@@ -355,11 +354,9 @@ export default {
 		async init() {
 			await this.$loading.show();
 			this.hiddenLoadFn(true);
-			await this.getYwdyFn(async ()=>{
 				await this.getDetailDataFn(async()=>{
 					this.btnTypeFn()
 				})
-			})
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
@@ -375,19 +372,21 @@ export default {
 		},
 		//获取业务详情
 		async getDetailDataFn(callback){
-			
-			this.$http.get('v2/business/getBusinessDetailData?ywbh='+this.ywbh+'&ywxh='+this.ywxh).then(res=>{
-				
+			this.$http.get('/v2/business/queryDetailData?ywbh='+this.ywbh).then(res=>{
 				this.ywData = res
-
-				console.log('楼盘表数据:',this.$bit.housesGroupFn(this.ywData.yd_f.zhlist[0].hlist))
+				this.ywData.yd_f.zhlist.forEach(item=>{
+                    let obj = {
+					jiedian:"",
+					yongyu:"",
+					qiyequancheng:"",
+					kaihuhang:"",
+					qiyezhanghao:"",
+					zhichu:"",
+					zhuangxuhao:""
+				   }
+                this.submitArr.push(obj)
+				})
 			})
-			// await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
-			// 	this.ywData = res;
-			// 	console.log('获取的数据:',this.ywData)
-			// })
-			
-			
 			if (callback) {
 				callback();
 			}
@@ -404,14 +403,14 @@ export default {
 							str: `保存`,
 							color: '#FF9652',
 							fn: async () => {
-								
+								this.$http.post('/v2/business/doCommit',{a:'aaaa'})
 							}
 						},
 						{
 							str: `提交管理部门`,
 							color: '#FF9652',
 							fn: async () => {
-								
+								console.log(this.submitArr)
 							}
 						}
 					]
