@@ -55,6 +55,15 @@
         style="position: fixed; top: 120px; right: 30px"
       >
         <v-icon>mdi-cached</v-icon>
+      <!-- </v-btn>
+            <v-btn
+        icon
+        color="primary"
+        @click="refresh"
+        v-if="notitle"
+        style="position: fixed; top: 120px; right: 30px"
+      >
+        <v-icon>mdi-qrcode-scan</v-icon> -->
       </v-btn>
       <div
         class="modules-content pt-3"
