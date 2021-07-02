@@ -21,8 +21,8 @@
         <span>联系电话：{{grInfo.lxdh}}</span>
         <span>证件号码：{{grInfo.zjhm}}</span>
         <span >当前单位类型：{{userdwlb}}</span>
-        <button class='button-s' v-if='false' style='margin-top:12px;float:right' @click='showTabdw'>切换当前单位</button>
-        <div class='list-box' v-if='false' >
+        <button class='button-s' v-if='false'  style='margin-top:12px;float:right' @click='showTabdw'>切换当前单位</button>
+        <div class='list-box'  v-if='isshowTabdw'>
           <div class='list-box-item' v-for='item in DwItems' :key='item.dwlb' @click="loginFn(item.grxh, item.dwlb)">{{item.dwlb}}</div>
         </div>
     </div>
@@ -246,12 +246,12 @@ export default {
         {text:'存量房买卖(全款)',router:'/list_clf',query:{ ywxh:15991},img:img6},
         {text:'现房买卖(全款)',router:'/list_xf',query:{ ywxh:15951},img:img2},
         {text:'现房买卖(贷款)',router:'/list_xf',query:{ ywxh:17709},img:img2},
-        {text:'在建工程抵押',router:'/list_qf',query:{ ywxh:15831},img:img6},
-        {text:'不动产抵押登记',router:'/list_xf',query:{ ywxh:16031},img:img6},
-        {text:'不动产抵押登记',router:'/list_clf',query:{ ywxh:16071},img:img6},
-        {text:'在建工程抵押注销',router:'/list_qf',query:{ ywxh:15856},img:img6},
-        {text:'预告登记抵押注销',router:'/list_xf',query:{ ywxh:16036},img:img6},
-        {text:'不动产登记抵押注销',router:'/list_clf',query:{ ywxh:16076},img:img6},
+        {text:'期房抵押权登记',router:'/list_qf',query:{ ywxh:15831},img:img6},
+        {text:'现房抵押权登记',router:'/list_xf',query:{ ywxh:16031},img:img6},
+        {text:'存量房抵押权登记',router:'/list_clf',query:{ ywxh:16071},img:img6},
+        {text:'期房抵押权注销',router:'/list_qf',query:{ ywxh:15856},img:img6},
+        {text:'现房抵押权注销',router:'/list_xf',query:{ ywxh:16036},img:img6},
+        {text:'存量房抵押权注销',router:'/list_clf',query:{ ywxh:16076},img:img6},
       ],
 
       isshowTabdw:false,
@@ -305,7 +305,7 @@ export default {
         : (hash[curVal.dwxh] = true && preVal.push(curVal));
         return preVal;
        }, []);
-       console.log(this.DwItems)  
+        
       });
     },
     exit(){
@@ -342,20 +342,24 @@ export default {
       //显示对应的图标
       showButtonUserFn(){
          let res = JSON.parse(localStorage.getItem("_userinfo"));
+          this.imgdata = [{img:img1,text:'不动产登记资料查询'},
+                {img:img3,text:'预约'},
+                {img:img2,text:'交房即发证(贷款)'},
+                {img:img2,text:'交房即发证(全款)'},]
          let pushData= []
         if(res.dqdwlb=='开发企业'){
            this.Maxright= 1080
-            pushData = ['期房买卖(贷款)','期房买卖(全款)','现房买卖(贷款)','现房买卖(全款)','在建工程抵押']
-             this.imgdata.push( {text:'不动产抵押登记',router:'/list_xf',query:{ ywxh:16031},img:img6})
+            pushData = ['期房买卖(贷款)','期房买卖(全款)','现房买卖(贷款)','现房买卖(全款)','期房抵押权登记']
+             this.imgdata.push( {text:'现房抵押权登记',router:'/list_xf',query:{ ywxh:16031},img:img6})
         }
         if(res.dqdwlb=='有房家庭'){
           this.Maxright= 1080
             pushData = ['存量房买卖(贷款)','存量房买卖(全款)','现房买卖(贷款)','现房买卖(全款)']
-            this.imgdata.push( {text:'不动产抵押登记',router:'/list_clf',query:{ ywxh:16071},img:img6})
+            this.imgdata.push( {text:'存量房抵押权登记',router:'/list_clf',query:{ ywxh:16071},img:img6})
         }
         if(res.dqdwlb=='银行'){
           this.Maxright= 900
-          pushData= ['预告登记抵押注销','不动产登记抵押注销','在建工程抵押注销',]
+          pushData= ['现房抵押权注销','存量房抵押权注销','期房抵押权注销',]
         }
         pushData.forEach(item=>{
             this.routerArr.forEach((itemt,index)=>{
