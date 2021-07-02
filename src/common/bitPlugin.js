@@ -508,40 +508,35 @@ const pluginsFn = (versionType) => {
 		//扫描
 		plugins.bitScan = async () => {
 			return new Promise(async (resolve, reject) => {
+				window.qrCodeScanCallBack = function (result) {
+					alert('bhscan:'+result)
+					resolve(result)
+				}
 				if (typeof openQRScan !== "undefined") {
 					return openQRScan()
 				}
 				else if (typeof androidjs !== "undefined") {
 					return androidjs.openQRScan()
 				}
-				window.qrCodeScanCallBack = function (result) {
-					alert('bhscan:'+result)
-					resolve(result)
-				}
 			});
 		};
 		//相机功能
 		plugins.camera = async () => {
 			return new Promise(async (resolve, reject) => {
+				window.albumCallback = function (base64) {//单张上传 
+					$scope.base64 = "data:image/jpeg;base64," + base64;
+					resolve($scope.base64)
+				};
 				if (typeof opencamera !== "undefined") {
 					opencamera('albumCallback');
 				} else if (typeof androidjs !== "undefined") {
 					androidjs.opencamera('albumCallback');
 				}
-				window.albumCallback = function (base64) {//单张上传 
-					$scope.base64 = "data:image/jpeg;base64," + base64;
-					resolve($scope.base64)
-				};
 			})
 		};
 		//相册功能
 		plugins.album = async () => {
 			return new Promise(async (resolve, reject) => {
-				if (typeof openalbum !== "undefined") {
-					openalbum('albumArrayCallback');
-				} else if (typeof androidjs !== "undefined") {
-					androidjs.openalbum('albumArrayCallback');
-				}
 				window.albumArrayCallback = function (base64Array) {//多张上传 
 					$scope.base64Array = JSON.parse(base64Array);
 					if ($scope.base64Array.length === 0) {
@@ -550,6 +545,35 @@ const pluginsFn = (versionType) => {
 					}
 					resolve($scope.base64Array)
 				};
+				if (typeof openalbum !== "undefined") {
+					openalbum('albumArrayCallback');
+				} else if (typeof androidjs !== "undefined") {
+					androidjs.openalbum('albumArrayCallback');
+				}
+			})
+		}
+		//人脸识别
+		plugins.bitKyc=async (kycObj)=>{
+			let certName=kycObj.grqch
+			let certNo=kycObj.zjhm
+			let AuthStyleTips='网签备案'
+			return new Promise((resolve,reject)=>{
+				window.openZFBCreditCallback=function(result){
+					//1识别成功 0识别失败
+					if(result.StateCode==1){
+						resolve(result)
+					}
+					else if(result.StateCode==0){
+						Vue.prototype.$message.error(result.Message)
+						reject(result)
+					}
+				}
+				if(typeof openZFBCredit !=='undefined'){
+					return openZFBCredit(certName,certNo,AuthStyleTips)
+				}
+				else if(typeof androidjs !== "undefined"){
+					return androidjs.openZFBCredit(certName,certNo,AuthStyleTips)
+				}
 			})
 		}
 

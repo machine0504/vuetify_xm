@@ -59,28 +59,28 @@
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="开发企业名称" v-model="gr.dwqch"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="开发企业名称" v-model="gr.dwqch"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="开发企业信用代码" v-model="gr.zjhm"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="开发企业信用代码" v-model="gr.zjhm"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="开发企业地址" v-model="gr.dz"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="开发企业地址" v-model="gr.dz"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="开发企业电话" v-model="gr.lxdh"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="开发企业电话" v-model="gr.lxdh"></bit-input>
 													</v-col>
 													<!-- 法定代表人 -->
 													<template v-for="(fd,index2) in gr.grxx">
 														<template v-if="fd.grlb==='法定代表人'">
 															<v-col :key="index2+'1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input auto-grow label="法定代表人全称" v-model="fd.grqch"></bit-input>
+																<bit-input :disabled="!canEditFn()" auto-grow label="法定代表人全称" v-model="fd.grqch"></bit-input>
 															</v-col>
 															<v-col :key="index2+'2'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input auto-grow label="法定代表人身份证号码" v-model="fd.zjhm"></bit-input>
+																<bit-input :disabled="!canEditFn()" auto-grow label="法定代表人身份证号码" v-model="fd.zjhm"></bit-input>
 															</v-col>
 															<v-col :key="index2+'3'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input auto-grow label="法定代表人电话" v-model="fd.lxdh"></bit-input>
+																<bit-input :disabled="!canEditFn()" auto-grow label="法定代表人电话" v-model="fd.lxdh"></bit-input>
 															</v-col>
 														</template>
 													</template>
@@ -95,13 +95,13 @@
 												<v-card-text class="pa-1 pb-3 pt-1">
 													<v-row class="pa-0 ma-0">
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input auto-grow label="代理人全称" v-model="dl.grqch"></bit-input>
+															<bit-input :disabled="!canEditFn()" auto-grow label="代理人全称" v-model="dl.grqch"></bit-input>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input auto-grow label="代理人身份证号码" v-model="dl.zjhm"></bit-input>
+															<bit-input :disabled="!canEditFn()" auto-grow label="代理人身份证号码" v-model="dl.zjhm"></bit-input>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input auto-grow label="代理人电话" v-model="dl.lxdh"></bit-input>
+															<bit-input :disabled="!canEditFn()" auto-grow label="代理人电话" v-model="dl.lxdh"></bit-input>
 														</v-col>
 													</v-row>
 												</v-card-text>
@@ -119,28 +119,28 @@
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="监管银行名称" v-model="gr.dwqch"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="监管银行名称" v-model="gr.dwqch"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="监管银行信用代码" v-model="gr.zjhm"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="监管银行信用代码" v-model="gr.zjhm"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="监管银行地址" v-model="gr.dz"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="监管银行地址" v-model="gr.dz"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="监管银行电话" v-model="gr.lxdh"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="监管银行电话" v-model="gr.lxdh"></bit-input>
 													</v-col>
 													<!-- 法定代表人 -->
 													<template v-for="(fd,index2) in gr.grxx">
 														<template v-if="fd.grlb==='法定代表人'">
 															<v-col :key="index2+'1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input auto-grow label="法定代表人全称" v-model="fd.grqch"></bit-input>
+																<bit-input :disabled="!canEditFn()" auto-grow label="法定代表人全称" v-model="fd.grqch"></bit-input>
 															</v-col>
 															<v-col :key="index2+'2'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input auto-grow label="法定代表人身份证号码" v-model="fd.zjhm"></bit-input>
+																<bit-input :disabled="!canEditFn()" auto-grow label="法定代表人身份证号码" v-model="fd.zjhm"></bit-input>
 															</v-col>
 															<v-col :key="index2+'3'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input auto-grow label="法定代表人电话" v-model="fd.lxdh"></bit-input>
+																<bit-input :disabled="!canEditFn()" auto-grow label="法定代表人电话" v-model="fd.lxdh"></bit-input>
 															</v-col>
 														</template>
 													</template>
@@ -155,13 +155,13 @@
 												<v-card-text class="pa-1 pb-3 pt-1">
 													<v-row class="pa-0 ma-0">
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input auto-grow label="代理人全称" v-model="dl.grqch"></bit-input>
+															<bit-input :disabled="!canEditFn()" auto-grow label="代理人全称" v-model="dl.grqch"></bit-input>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input auto-grow label="代理人身份证号码" v-model="dl.zjhm"></bit-input>
+															<bit-input :disabled="!canEditFn()" auto-grow label="代理人身份证号码" v-model="dl.zjhm"></bit-input>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input auto-grow label="代理人电话" v-model="dl.lxdh"></bit-input>
+															<bit-input :disabled="!canEditFn()" auto-grow label="代理人电话" v-model="dl.lxdh"></bit-input>
 														</v-col>
 													</v-row>
 												</v-card-text>
@@ -179,16 +179,16 @@
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="监理企业全称" v-model="gr.dwqch"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="监理企业全称" v-model="gr.dwqch"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="监理企业信用代码" v-model="gr.zjhm"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="监理企业信用代码" v-model="gr.zjhm"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="监理企业地址" v-model="gr.dz"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="监理企业地址" v-model="gr.dz"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="监理企业电话" v-model="gr.lxdh"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="监理企业电话" v-model="gr.lxdh"></bit-input>
 													</v-col>
 												</v-row>
 											</v-card-text>
@@ -205,16 +205,16 @@
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="施工企业全称" v-model="gr.dwqch"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="施工企业全称" v-model="gr.dwqch"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="施工企业信用代码" v-model="gr.zjhm"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="施工企业信用代码" v-model="gr.zjhm"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="施工企业地址" v-model="gr.dz"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="施工企业地址" v-model="gr.dz"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input auto-grow label="施工企业电话" v-model="gr.lxdh"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="施工企业电话" v-model="gr.lxdh"></bit-input>
 													</v-col>
 												</v-row>
 											</v-card-text>
@@ -239,37 +239,37 @@
 							<div class="modules-content">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
-										<add-ress :area="{lxs:ywData.yd_f.sheng,lxshi:ywData.yd_f.shi,lxqx:ywData.yd_f.qx}" @areaData="areaDataFn"></add-ress>
+										<add-ress :edit="canEditFn()" :area="{lxs:ywData.yd_f.sheng,lxshi:ywData.yd_f.shi,lxqx:ywData.yd_f.qx}" @areaData="areaDataFn"></add-ress>
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="项目名称" v-model="ywData.yd_f.xmmc"></bit-input>
+												<bit-input :disabled="!canEditFn()" auto-grow label="项目名称" v-model="ywData.yd_f.xmmc"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="项目坐落" v-model="ywData.yd_f.xmzl"></bit-input>
+												<bit-input :disabled="!canEditFn()" auto-grow label="项目坐落" v-model="ywData.yd_f.xmzl"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="项目监管协议编号" v-model="ywData.yd_f.jgxybh"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh"></bit-input>
+												<bit-input :disabled="!canEditFn()" auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 uppercase auto-grow  label="项目监管资金额" suffix="万元" v-model="ywData.yd_f.jgzjje"></bit-input-2>
+												<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow  label="项目监管资金额" suffix="万元" v-model="ywData.yd_f.jgzjje"></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="开发贷款银行全称"></bit-input>
+												<bit-input :disabled="!canEditFn()" auto-grow label="开发贷款银行全称"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 uppercase auto-grow label="开发贷款金额" suffix="万元"></bit-input-2>
+												<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow label="开发贷款金额" suffix="万元"></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-date date :today="false" auto-grow label="开发贷款起始日期" placeholder="请选择日期"></bit-date>
+												<bit-date :disabled="!canEditFn()" date :today="false" auto-grow label="开发贷款起始日期" placeholder="请选择日期"></bit-date>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-date date :today="false" auto-grow label="开发贷款结束日期" placeholder="请选择日期"></bit-date>
+												<bit-date :disabled="!canEditFn()" date :today="false" auto-grow label="开发贷款结束日期" placeholder="请选择日期"></bit-date>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="按揭贷款银行全称"></bit-input>
+												<bit-input :disabled="!canEditFn()" auto-grow label="按揭贷款银行全称"></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -291,7 +291,7 @@
 													<bit-input disabled auto-grow label="幢监管资金账号" v-model="zh.zjjgzh"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input-2 uppercase disabled auto-grow label="幢监管金额" suffix="万元" v-model="zh.zjjgje"></bit-input-2>
+													<bit-input-2 disabled uppercase auto-grow label="幢监管金额" suffix="万元" v-model="zh.zjjgje"></bit-input-2>
 												</v-col>
 												<!-- 户数据 直接展示-->
 												<!-- <template v-for="(h,index1) in zh.hlist">
@@ -344,9 +344,7 @@
 					<span class="bit-hidden">{{initTabFn(`tab_fj_1`)}}</span>
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
-					<div class="modules-div">
-						附件
-					</div>
+					<bit-empty tip="未获取到数据"></bit-empty>
 				</v-tab-item>
 			</template>
 		</v-tabs>
@@ -658,6 +656,14 @@ export default {
 				this.loadOnceFn();
 			},0)
 			this.$loading.hide();
+		},
+		//是否可编辑
+		canEditFn(){
+			if(this.ywdy.hddy.hdwzh==='首活动'&&this.ywData.hd.hdwzh==='首活动'){
+				return true;
+			}else{
+				return false;
+			}
 		},
 		//初始化先加载一次
 		async loadOnceFn(){
