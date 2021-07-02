@@ -1857,10 +1857,10 @@ export default {
 							await this.$loading.show();
 							await this.query_Detail(res);
 						}
-						for(let i = 0; this.listData.jd_f.zhlist.length > i; i++){
+						/* for(let i = 0; this.listData.jd_f.zhlist.length > i; i++){
 							var a = this.$bit.housesGroupFn(this.listData.jd_f.zhlist[i].hlist).dy;
 							this.listData.jd_f.zhlist[i].hlist = a
-						}
+						} */
 						await this.$message.success('保存成功!');
 						callback();
 						

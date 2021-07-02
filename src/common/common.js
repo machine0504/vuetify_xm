@@ -2687,6 +2687,46 @@ const bitDateFormat = (timestamp)=>{
 	}
 }
 
+//扫码验证扫码人信息，并提示
+const scanValidateFn = async(hddy,autofill)=>{
+	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
+	return new Promise((resolve,reject)=>{
+		if(hddy.llywmc.indexOf('注销')==-1&&grInfo){
+			if(hddy.hdczqllb=='所有权'){
+				if(autofill.indexOf('jd_syq') !=-1){
+					if(grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1&&grInfo.dwinfo.dwlb.indexOf('有房单位')==-1){
+						Vue.prototype.$loading.hide();
+						Vue.prototype.$confirm('您当前登录单位不是有房家庭或有房单位!',[{text:'返回',onPress:()=>{
+							router.back();
+						}}])
+					}
+				}else{
+					resolve();
+				}
+			}else if(hddy.hdczqllb=='抵押权'){
+				if(autofill.indexOf('jd_dyq') !=-1){
+					if(grInfo.dwinfo.dwlb.indexOf('银行')!=-1){
+						Vue.prototype.$loading.hide();
+						Vue.prototype.$confirm('您当前登录单位不是银行!',[{text:'返回',onPress:()=>{
+							router.back();
+						}}])
+					}
+				}else{
+					resolve();
+				}
+			}else if(hddy.hdczqllb=='用益权'){
+				resolve();
+			}else if(hddy.hdczqllb=='限制权'){
+				resolve();
+			}else{
+				resolve();
+			}
+		}else{
+			resolve();
+		}
+	})
+}
+
 export default {
 	session,
 	storage,
@@ -2747,5 +2787,6 @@ export default {
 	revokeFn,
 	analyzeIDCard,
 	canEditFn2,
-	bitDateFormat
+	bitDateFormat,
+	scanValidateFn
 }
