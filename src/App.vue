@@ -2,7 +2,7 @@
 	<v-app :class="isYancheng?'yanCheng':'otherCity'" style="width: 100%;height: 100%;">
 		<template v-if="appShow">
 
-			<suxiaodengtab v-if="$store.state.tabload.tabload.show&&isShowSuxiaodeng"></suxiaodengtab>
+			<!-- <suxiaodengtab v-if="$store.state.tabload.tabload.show&&isShowSuxiaodeng"></suxiaodengtab> -->
 			<!-- appbar -->
             <!-- 暂时添加苏小登导航按钮 -->
             
@@ -157,12 +157,12 @@
 /*eslint-disable*/
 import Vue from 'vue';
 import externalDevices from '@/components/externalDevices/externalDevices.vue';
-import suxiaodengtab from '@/components/suxiaodengtab/suxiaodengtab.vue';
+//import suxiaodengtab from '@/components/suxiaodengtab/suxiaodengtab.vue';
 
 export default {
 	name: 'App',
 	components:{externalDevices,
-	suxiaodengtab
+	//suxiaodengtab
 	},
 	data() {
 		return {
