@@ -234,12 +234,20 @@ export default {
 			else{
 				this.helpDoc=false
 			}
+		},
+		$route:function(){
+			if(localStorage.getItem('_fromLogin')=='/govlogin?suxiaodeng=1'){
+			this.isShowSuxiaodeng = true
+		     }else{
+				 this.isShowSuxiaodeng = false
+			 }
 		}
+		
 	},
 	async mounted() {
-		// if(localStorage.getItem('_fromLogin')=='/govlogin?suxiaodeng=1'){
-		// 	this.isShowSuxiaodeng = true
-		// }
+		if(localStorage.getItem('_fromLogin')=='/govlogin?suxiaodeng=1'){
+			this.isShowSuxiaodeng = true
+		}
 		
 		await this.getConfigFn(async ()=>{
 			if (window.cordova) {

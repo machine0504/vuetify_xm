@@ -95,7 +95,7 @@
 
                         <!-- 三方登录 -->
                         <div  class='form-third-box'>
-                            <div class='form-third-box-item'    @click='lognJszw'>
+                            <div class='form-third-box-item' v-if='showJszw'    @click='lognJszw'>
                                 <img src='../../assets/jszw.png' />
                             </div>
                             <div  class='form-third-box-itemtwo' v-if='false' @click='lognJszw'>
@@ -201,6 +201,7 @@ export default {
          this.infoInit()
          if(this.$route.query.ticket!=''&&this.$route.query.ticket!=undefined){
              await this.govLogin(this.$route.query.ticket)
+             
          }
          if(window.location.href.indexOf('http://yancheng.bit-service.com:8081/')!=-1){
              this.showJszw = true
