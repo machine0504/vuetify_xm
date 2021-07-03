@@ -3,7 +3,7 @@
         <div class="container-div testflex" style="width: 100%;height: 100%;position: relative;overflow: hidden;">
             <!-- 滚动预警信息 -->
 			<div class='father-notice'>
-				 <notice ref="notice" text="温馨提示:提交管理部门审核后,购房人再交款"></notice>
+				 <notice ref="notice" text=""></notice>
 			</div>
            
             <!-- 授权提示信息 -->

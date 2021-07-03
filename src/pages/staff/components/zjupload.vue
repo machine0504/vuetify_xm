@@ -35,7 +35,7 @@
           margin-bottom: 10px;
         "
       >
-        <v-btn class="px-3" large dark color="#FF9652" @click="seeDetail">查看附件资料</v-btn>
+        <v-btn class="px-3" large dark color="#FF9652" @click="seeDetail">取消</v-btn>
       </div>
     </v-card>
   </v-container>
