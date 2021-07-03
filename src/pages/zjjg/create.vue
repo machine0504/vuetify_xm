@@ -534,7 +534,7 @@ export default {
 						let existFddbr = false;
 						if(val.grxx&&val.grxx.length>0){
 							val.grxx.forEach(val1=>{
-								if(val1.js==='法定代表人'){
+								if(val1.grlb==='法定代表人'){
 									existFddbr = true;
 								}
 							})

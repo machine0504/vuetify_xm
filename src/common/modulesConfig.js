@@ -1,6 +1,37 @@
 
 const modulesConfig = [
 	{
+		"ywxh": "16036",
+		"llywmc": "商品现房抵押：网签资管备案|收款|登记注销",
+		"sjywmc": "现房抵押注销",
+		"sort": [{
+				"module": "hd",
+				"showName": "业务",
+				"qllb": "抵押权"
+			},
+			{
+				"module": "jd_gr",
+				"showName": "抵押权人",
+				"qllb": "抵押权"
+			},
+			{
+				"module": "jd_ql",
+				"showName": "抵押权",
+				"qllb": "抵押权"
+			},
+			{
+				"module": "yd_gr",
+				"showName": "抵押人",
+				"qllb": "抵押权"
+			},
+			{
+				"module": "yd_f",
+				"showName": "不动产",
+				"qllb": "抵押权"
+			}
+		],
+		"needShare": "否"
+	},{
 		"ywxh": "15856",
 		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记注销",
 		"sjywmc": "期房按揭注销",

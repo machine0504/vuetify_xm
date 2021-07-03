@@ -464,7 +464,11 @@ export default {
 						url = '/businesslpb/getHouseDetail';
 					}
 				}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
-					url = '/spxf/business/house/info';
+					if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+						url = '/zxyw/business/dyzx/info';
+					}else{
+						url = '/spxf/business/house/info';
+					}
 				}
 				await this.$http.post(url,data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
