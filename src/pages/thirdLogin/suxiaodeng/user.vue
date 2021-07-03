@@ -21,7 +21,7 @@
         <span>联系电话：{{grInfo.lxdh}}</span>
         <span>证件号码：{{grInfo.zjhm}}</span>
         <span >当前单位类型：{{userdwlb}}</span>
-        <button class='button-s' v-if='false'  style='margin-top:12px;float:right' @click='showTabdw'>
+        <button class='button-s'  v-if='false'  style='margin-top:12px;float:right' @click='showTabdw'>
           
           切换当前单位
           <div class='list-box'  >
@@ -102,7 +102,10 @@
 					    <template v-slot:item.sjywmc="{ item }">
 						    <span>{{nameExit(item.sjywmc)}}</span>
 					    </template>
-
+              <!-- 时间 -->
+              <template v-slot:item.cjsj="{ item }">
+                <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
+              </template>
              <template v-slot:item.btns="{ item }">
                <template >
 								<!-- <button class='button-s button-cancel' v-if="item.hdmc == '申请'&&isFQR(item)"  @click="cancelFn(item)">取消</button> -->
@@ -365,12 +368,14 @@ export default {
             this.imgdata.push( {text:'房屋抵押权首次登记',router:'/list_clf',query:{ ywxh:16071},img:img6})
         }
         if(res.dqdwlb=='银行'){
-          this.Maxright= 900
-          pushData= ['预抵押注销登记',]
-          this.imgdata.push( {text:'抵押权注销登记',router:'/list_xf',query:{ ywxh:16036},img:img6})
+           this.Maxright= 900
            this.imgdata.push({text:'抵押权注销登记',router:'/list_clf',query:{ ywxh:16076},img:img6})
        
         }
+        // if(res.dqdwlb=='经纪企业'){
+        //    pushData = ['存量房转移、抵押组合登记','存量房买卖转移登记','预告商品房期转现(所有权、抵押权)','新建商品房转移登记','预告预抵押合并登记','预购商品房预告登记',]
+        //      this.imgdata.push( {text:'房屋抵押权首次登记',router:'/list_clf',query:{ ywxh:16071},img:img6})
+        // }
         pushData.forEach(item=>{
             this.routerArr.forEach((itemt,index)=>{
               if(item==itemt.text){
@@ -635,7 +640,7 @@ export default {
 
     //撤回方法
     async revokeFn(item) {
-			if (item.llywmc.indexOf('现房') != -1) {
+		if (item.llywmc.indexOf('现房') != -1) {
 				this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
 			} else if (item.llywmc.indexOf('期房') != -1) {
 				this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
@@ -661,11 +666,12 @@ export default {
 		},
     //进度
     async goProcessFn(item) {
+      console.log(item)
 			await this.$loading.show();
 			if (item.xtmc == '一体化') {
-				this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.hddyxh });
 			} else {
-				this.$bit.router.push('/ctt/yw/pubyw/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				this.$bit.router.push('/ctt/yw/pubyw/process', { ywbh: item.ywbh, ywxh: item.hddyxh });
 			}
 		},
 
@@ -675,8 +681,14 @@ export default {
 			if(item.llywmc.indexOf('测绘成果备案新建') != -1&&item.hdmc=='申请'){
 			  this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.hddyxh });
 			}else{
-				if (item.llywmc.indexOf('预售许可') != -1) {
-				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				if(item.llywmc.indexOf('资金监管协议')!=-1){
+					this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if(item.llywmc.indexOf('资金监管收款')!=-1){
+					this.$bit.router.push('/zjjg_collect', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if(item.llywmc.indexOf('资金监管付款')!=-1){
+					this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if (item.llywmc.indexOf('预售许可') != -1) {
+					this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {
 					this.$bit.router.push('/detailys_jsjd', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				} else if (item.llywmc.indexOf('幢价格会商') != -1) {
@@ -686,7 +698,7 @@ export default {
 				} else {
 					if (this.$bit.isStaffFn({},item)==='是') {
 						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
-					} else if (item.xgrdwjs.indexOf('经纪企业') != -1 && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
+					} else if (item.xgrdwjs&&item.xgrdwjs.indexOf('经纪企业') != -1 && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
 						this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					} else if (item.llywmc.indexOf('现房') != -1) {
 						this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh });
@@ -730,6 +742,7 @@ export default {
                this.showButtonUserFn()
                this.init()
                this.isshowTabdw = false
+               this.$refs.listScrollRef.style.left = 0
             });
           }, 1000);
         })
