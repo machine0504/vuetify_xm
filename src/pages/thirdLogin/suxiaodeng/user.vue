@@ -21,10 +21,10 @@
         <span>联系电话：{{grInfo.lxdh}}</span>
         <span>证件号码：{{grInfo.zjhm}}</span>
         <span >当前单位类型：{{userdwlb}}</span>
-        <button class='button-s'   style='margin-top:12px;float:right' @click='showTabdw'>
+        <button class='button-s'  v-if='false'  style='margin-top:12px;float:right' @click='showTabdw'>
           
           切换当前单位
-          <div class='list-box'  v-if='false'>
+          <div class='list-box'  >
           <div class='list-box-item' v-for='item in DwItems' :key='item.dwlb' @click="loginFn(item.grxh, item.dwlb)">
             {{item.dwlb}}-{{item.dwqch}}
             </div>
@@ -102,7 +102,10 @@
 					    <template v-slot:item.sjywmc="{ item }">
 						    <span>{{nameExit(item.sjywmc)}}</span>
 					    </template>
-
+              <!-- 时间 -->
+              <template v-slot:item.cjsj="{ item }">
+                <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
+              </template>
              <template v-slot:item.btns="{ item }">
                <template >
 								<!-- <button class='button-s button-cancel' v-if="item.hdmc == '申请'&&isFQR(item)"  @click="cancelFn(item)">取消</button> -->
