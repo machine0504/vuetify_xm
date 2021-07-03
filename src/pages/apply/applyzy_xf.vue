@@ -420,8 +420,18 @@ export default {
 			for (var index = 0; index < this.paramData.houseArr.length; index++) {
 				let val = this.paramData.houseArr[index];
 				let data = {...this.paramData,ywxh: this.ywxh,...val,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
-				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
+				let url;
+				url = '/spxf/business/house/info';
+				await this.$http.post(url,data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
+						//注销
+						if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+							indexModulesData = await this.$bit.cancellationmodulesDataFn(indexModulesData,this.ywdy.hddy);
+						}
+						//添加代理人
+						if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
+							indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
+						}
 						indexModulesData.ywxh = this.ywxh;
 						if(this.$route.query.ywxlxh){
 							indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
