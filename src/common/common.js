@@ -2740,9 +2740,9 @@ const scanValidateFn = async(hddy,autofill)=>{
 // 期房买卖注销列表：/zxyw/business/mmzx/dyzx
 // 期房买卖注销列表：/zxyw/business/mmzx/info
 
-// 存量房抵押注销列表（查询个人房屋列表）包括限制
+// 存量房、现房抵押注销列表（查询个人房屋列表）包括限制
 
-// 存量房抵押注销详情（查询个人房屋详情）包括限制
+// 存量房、现房抵押注销详情（查询个人房屋详情）包括限制
 
 
 
