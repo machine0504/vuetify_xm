@@ -422,7 +422,17 @@ export default {
 		},
 		//存量房获取数据
 		async getListDataCLFFn(searchObj,connect) {
-			await this.$http.post('/v2/business/bdc/house/list', { ...searchObj, ywxh: this.ywxh, ...this.pageData,houseType: '存量房' ,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}, { bitload: false }).then(async res => {
+			let url;
+			if(this.hddy.llywmc.indexOf('注销')!=-1){
+				if(this.ywdy.hddy.hdczqllb=='抵押权'){
+					url = '/zxyw/business/dyzx/list';
+				}else{
+					url = '/zxyw/business/house/list';
+				}
+			}else{
+				url = '/v2/business/bdc/house/list';
+			}
+			await this.$http.post(url, { ...searchObj, ywxh: this.ywxh, ...this.pageData,houseType: '存量房' ,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}, { bitload: false }).then(async res => {
 				if(connect==true){
 					this.listData = [...this.listData,...res.filter(val => {val.uuid = this.$bit.uuid();return val;})];
 				}else{
@@ -435,6 +445,8 @@ export default {
 		},
 		//期房获取数据
 		async getListDataQFFn(searchObj, connect) {
+			let url;
+			
 			await this.$http.post('/businesslpb/getLpbZh1', { ...searchObj, ywxh: this.ywxh, ...this.pageData ,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}, { bitload: false }).then(async res => {
 				if(connect==true){
 					this.listData = [...this.listData,...res.zh1.filter(val => {val.uuid = this.$bit.uuid();return val;})];
