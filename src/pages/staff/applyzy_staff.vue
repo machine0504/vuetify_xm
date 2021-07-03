@@ -232,8 +232,8 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjlb_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjlb_0`">
-							<zjupload  :ywbh="ywbh" v-if="uploadState" @ZJdetail="editZj"></zjupload>
-							<up-load :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" v-else  :uploadAble="ywdy.hddy.hdwzh == '首活动'" :data="modulesData"></up-load>
+							<!-- <zjupload  :ywbh="ywbh" v-if="uploadState" @ZJdetail="editZj"></zjupload> -->
+							<up-load :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh"  :uploadAble="ywdy.hddy.hdwzh == '首活动'" :data="modulesData"></up-load>
 						</v-tab-item>
 					</template>
 				</template>
@@ -274,7 +274,7 @@ import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
-import zjupload from '@/pages/staff/components/zjupload';
+// import zjupload from '@/pages/staff/components/zjupload';
 import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 import zjjg from '@/components/modules/zjjg.vue';

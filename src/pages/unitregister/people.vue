@@ -216,7 +216,10 @@ export default {
         v.dickey.indexOf("经纪企业") !== -1 ||
         v.dickey.indexOf("担保企业") !== -1 ||
         v.dickey.indexOf("保证企业") !== -1 ||
-        v.dickey.indexOf("政策性企业") !== -1
+        v.dickey.indexOf("政策性企业") !== -1||
+        v.dickey.indexOf("设计企业") !== -1||
+        v.dickey.indexOf("施工企业") !== -1||
+        v.dickey.indexOf("监理企业") !== -1
       ) {
         this.qyitems.push(v);
       } else if (
@@ -245,6 +248,9 @@ export default {
         "测绘企业",
         "权籍调查企业",
         "政策性企业",
+        "设计企业",
+        "施工企业",
+        "监理企业"
       ];
       return arr.indexOf(a.dickey) - arr.indexOf(b.dickey);
     });
@@ -619,6 +625,9 @@ export default {
         case "权籍调查企业":
         case "测绘企业":
         case "担保企业":
+        case "设计企业":
+        case "施工企业":
+        case "监理企业":
           this.government = false;
           this.company = false;
           this.money = false;
