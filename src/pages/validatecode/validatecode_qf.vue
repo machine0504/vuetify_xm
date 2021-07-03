@@ -1,7 +1,5 @@
 <template>
 	<div class="page-validatecode" ref="pageValidatecode" v-if="!isLoad">
-		<notice ref="notice" v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1" text="温馨提示:提交管理部门审核后,购房人再交款"></notice>
-		<div v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1" style="width: 100%;height: 21px;"></div>
 		<v-tabs
 			ref="bitTabs"
 			v-model="tab"
@@ -261,7 +259,7 @@ import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contr
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htwh,htcol,htyl,upLoad,ems,scan,notice },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htwh,htcol,htyl,upLoad,ems,scan },
 	data() {
 		return {
 			tabArr:[],

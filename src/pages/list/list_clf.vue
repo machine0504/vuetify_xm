@@ -244,8 +244,6 @@ export default {
 						if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 							if(this.ywdy.hddy.hdczqllb=='抵押权'){
 								this.btnTypeFn();
-							}else{
-								await this.getListDataFn1(true);
 							}
 						}else{
 							await this.getListDataFn(true);
@@ -314,26 +312,6 @@ export default {
 				}	
 			})
 			
-		},
-		//注销获取数据
-		async getListDataFn1(btnFn){
-			let url;
-			if(this.ywdy.hddy.hdczqllb=='抵押权'){
-				url = '/zxyw/business/dyzx/list';
-			}else{
-				url = '/zxyw/business/house/list';
-			}
-			await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
-				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-				console.log(this.listData.length,this.pageData.pageSize)
-				this.listLoad = true;
-				if(btnFn){
-					this.btnTypeFn();
-				}else{
-					this.isLoad = false;
-					await this.$loading.hide();
-				}	
-			})	
 		},
 		//搜索
 		async searchFn(){

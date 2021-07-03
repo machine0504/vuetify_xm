@@ -22,13 +22,20 @@
 						<bit-input class="search-input" v-model="searchData.jyywzmzsh" auto-grow label="网签合同编号" placeholder="请输入网签合同编号"></bit-input>
 					</template>
 					<template v-else-if="jfjfz">
-						<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+						<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入开发企业全称"></bit-input>
 						<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					<template v-else>
-						<bit-input class="search-input" v-model="searchData.dwqch" auto-grow label="开发企业全称" placeholder="请输入开发企业全称"></bit-input>
-						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+							<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="开发企业全称" placeholder="请输入开发企业全称"></bit-input>
+							<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+							<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						</template>
+						<template v-else>
+							<bit-input class="search-input" v-model="searchData.dwqch" auto-grow label="开发企业全称" placeholder="请输入开发企业全称"></bit-input>
+							<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						</template>
 					</template>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
@@ -230,32 +237,47 @@ export default {
 			if (this.$route.query.ywxh) {
 				await this.$loading.show();
 				this.ywxh = this.$route.query.ywxh;
-				if(this.jfjfz){
-					// this.searchData.grqch = '朱月雷';
-					// this.searchData.zjhm = '320922198912193377';
-					// this.searchData.hdjdydm = '320902110011GB00196F00110065';
-					if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-						this.searchData.grqch = this.grInfo.grqch;
-						this.searchData.zjhm = this.grInfo.zjhm;
-						this.searchData.hdjdydm = '';
-					}else{
-						this.searchData.grqch = '';
-						this.searchData.zjhm = '';
-						this.searchData.hdjdydm = '';
-					}
-				}else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-					this.searchData.grqch = this.grInfo.grqch;
-					this.searchData.zjhm = this.grInfo.zjhm;
-					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-				}else{
-					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
-					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
-					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-				}
 				console.log('初始化...')
 				this.pageData.currPageNo = 1;
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
+					if(this.jfjfz){
+						if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+							this.searchData.grqch = this.grInfo.grqch;
+							this.searchData.zjhm = this.grInfo.zjhm;
+							this.searchData.hdjdydm = '';
+						}else{
+							this.searchData.grqch = '';
+							this.searchData.zjhm = '';
+							this.searchData.hdjdydm = '';
+						}
+					}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+						if(this.ywdy.hddy.hdczqllb=='抵押权'){
+							this.searchData.grqch = '';
+							this.searchData.zjhm = '';
+							this.searchData.dqdwlb = '';
+						}else{
+							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+								this.searchData.grqch = this.grInfo.grqch;
+								this.searchData.zjhm = this.grInfo.zjhm;
+								this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+							}else if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
+								this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+								this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+								this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+							}
+						}
+					}else{
+						if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+							this.searchData.grqch = this.grInfo.grqch;
+							this.searchData.zjhm = this.grInfo.zjhm;
+							this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+						}else{
+							this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+							this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+							this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+						}
+					}
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
 						if(this.jfjfz){
@@ -265,7 +287,13 @@ export default {
 								this.btnTypeFn();
 							}
 						}else{
-							await this.getListDataFn(true);
+							if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+								if(this.ywdy.hddy.hdczqllb=='抵押权'){
+									this.btnTypeFn();
+								}
+							}else{
+								await this.getListDataFn(true);
+							}
 						}
 					})
 				});
@@ -318,7 +346,9 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(btnFn){
-			await this.$http.post('/spxf/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+			let url;
+			url = '/spxf/business/house/list';
+			await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				this.listLoad = false;
 				if(btnFn){
@@ -339,7 +369,7 @@ export default {
 				console.log(this.searchData)
 				if(this.jfjfz){
 					if(!this.searchData.grqch){
-						await this.$message.warning('请输入全称');
+						await this.$message.warning('请输入开发企业全称');
 						return false;
 					}
 					if(!this.searchData.zjhm){
@@ -350,25 +380,40 @@ export default {
 						await this.$message.warning('请输入28位不动产单元号');
 						return false;
 					}
-				}else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-					if(this.$route.query.ywxlxh&&+this.$route.query.ywxlxh==18297){
-						if(!this.searchData.dwqch){
-							await this.$message.warning('请输入开发企业名称');
-							return false;
-						}
-						if(!this.searchData.hdjdydm||this.searchData.hdjdydm.length!=28){
-							await this.$message.warning('请输入28位不动产单元号');
-							return false;
-						}
-					}else{
-						if(this.searchData.dwqch){
+				}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+					if(!this.searchData.grqch){
+						await this.$message.warning('请输入开发企业全称');
+						return false;
+					}
+					if(!this.searchData.zjhm){
+						await this.$message.warning('请输入证件号码');
+						return false;
+					}
+					if(!this.searchData.hdjdydm||this.searchData.hdjdydm.length!=28){
+						await this.$message.warning('请输入28位不动产单元号');
+						return false;
+					}
+				}else{
+					if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+						if(this.$route.query.ywxlxh&&+this.$route.query.ywxlxh==18297){
+							if(!this.searchData.dwqch){
+								await this.$message.warning('请输入开发企业名称');
+								return false;
+							}
 							if(!this.searchData.hdjdydm||this.searchData.hdjdydm.length!=28){
 								await this.$message.warning('请输入28位不动产单元号');
 								return false;
 							}
+						}else{
+							if(this.searchData.dwqch){
+								if(!this.searchData.hdjdydm||this.searchData.hdjdydm.length!=28){
+									await this.$message.warning('请输入28位不动产单元号');
+									return false;
+								}
+							}
 						}
 					}
-				}
+				} 
 			}
 			await this.$loading.show()
 			this.pageData.currPageNo = 1;
