@@ -17,7 +17,7 @@ export default {
     return {
       grqch: "",
       Idcard: "",
-	  options:"{'sycj':'mdm'}",
+	    options:"{'sycj':'mdm'}",
       appShow: true,
       dqCity: "",
       cityOpts: [],
@@ -316,14 +316,15 @@ export default {
         .bitKyc({
           grqch: this.grqch, //姓名
           zjhm: this.Idcard, //身份证号
-		  options:this.options
+		      options:this.options
         })
         .then((res) => {
-          if (res.msg == "活体核验成功") {
+          // if (res.msg == "活体核验成功") {
+          //   this.$message.success("核验成功");
+          // } else {
+          //   this.$message.error(res.msg);
+          // }
             this.$message.success("核验成功");
-          } else {
-            this.$message.error(res.msg);
-          }
         })
         .catch((err) => {
           this.$message.error(err);
