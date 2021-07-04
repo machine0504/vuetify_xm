@@ -1,6 +1,6 @@
 <template>
 	<div class="page-details" ref="pageDetails">
-		<notice ref="notice" text="温馨提示:提交管理部门审核后,购房人再交款"></notice>
+		<notice ref="notice" text=""></notice>
 		<div style="width: 100%;height: 21px;"></div>
 		<div >
 			123

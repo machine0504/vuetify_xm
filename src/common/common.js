@@ -2730,6 +2730,21 @@ const scanValidateFn = async(hddy,autofill)=>{
 		}
 	})
 }
+// 返回房屋列表和房屋信息url
+// 买卖注销业务列表：/zxyw/business/house/list
+// 买卖注销业务详情：/zxyw/business/house/info
+
+// 期房抵押注销列表：/zxyw/business/dyzx/dyzx
+// 期房抵押注销列表：/zxyw/business/dyzx/info
+
+// 期房买卖注销列表：/zxyw/business/mmzx/dyzx
+// 期房买卖注销列表：/zxyw/business/mmzx/info
+
+// 存量房、现房抵押注销列表（查询个人房屋列表）包括限制
+
+// 存量房、现房抵押注销详情（查询个人房屋详情）包括限制
+
+
 
 export default {
 	session,

@@ -1,7 +1,10 @@
 <template>
 	<div class="page-applyzy" ref="pageApplyzy" v-if="!isLoad">
-		<notice ref="notice" v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1" text="温馨提示:提交管理部门审核后,购房人再交款"></notice>
-		<div v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1" style="width: 100%;height: 21px;"></div>
+		<!-- 滚动提示 -->
+		<template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
+			<div style="width:0;height: 21px;"></div>
+		</template>
 		<v-tabs
 			ref="bitTabs"
 			v-model="tab"
@@ -242,7 +245,7 @@ import { updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-con
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan,notice },
+	components: { notice,hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan },
 	data() {
 		return {
 			tabTimer:null,
@@ -420,8 +423,18 @@ export default {
 			for (var index = 0; index < this.paramData.houseArr.length; index++) {
 				let val = this.paramData.houseArr[index];
 				let data = {...this.paramData,ywxh: this.ywxh,...val,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
-				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
+				let url;
+				url = '/spxf/business/house/info';
+				await this.$http.post(url,data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
+						//注销
+						if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+							indexModulesData = await this.$bit.cancellationmodulesDataFn(indexModulesData,this.ywdy.hddy);
+						}
+						//添加代理人
+						if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
+							indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
+						}
 						indexModulesData.ywxh = this.ywxh;
 						if(this.$route.query.ywxlxh){
 							indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;

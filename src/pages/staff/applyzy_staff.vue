@@ -1,7 +1,10 @@
 <template>
 	<div class="page-applyzy" ref="pageApplyzy" v-if="!isLoad">
-		<notice ref="notice" v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1" text="温馨提示:提交管理部门审核后,购房人再交款"></notice>
-		<div v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1" style="width: 100%;height: 21px;"></div>
+		<!-- 滚动提示 -->
+		<template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
+			<div style="width:0;height: 21px;"></div>
+		</template>
 		<v-tabs
 			v-model="tab"
 			class="bit-tabs"
@@ -229,8 +232,8 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjlb_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjlb_0`">
-							<zjupload  :ywbh="ywbh" v-if="uploadState" @ZJdetail="editZj"></zjupload>
-							<up-load :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" v-else  :uploadAble="ywdy.hddy.hdwzh == '首活动'" :data="modulesData"></up-load>
+							<!-- <zjupload  :ywbh="ywbh" v-if="uploadState" @ZJdetail="editZj"></zjupload> -->
+							<up-load :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh"  :uploadAble="ywdy.hddy.hdwzh == '首活动'" :data="modulesData"></up-load>
 						</v-tab-item>
 					</template>
 				</template>
@@ -271,7 +274,7 @@ import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
-import zjupload from '@/pages/staff/components/zjupload';
+// import zjupload from '@/pages/staff/components/zjupload';
 import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 import zjjg from '@/components/modules/zjjg.vue';
@@ -280,7 +283,7 @@ import { updateExportYb,updateContractContentTb } from '@/pages/ctt/ht/edit-cont
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,ems,gh,upLoad,zjupload,notice,zjjg },
+	components: { notice,hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,ems,gh,upLoad,zjjg },
 	data() {
 		return {
 			tabArr:[],
@@ -464,7 +467,11 @@ export default {
 						url = '/businesslpb/getHouseDetail';
 					}
 				}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
-					url = '/spxf/business/house/info';
+					if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+						url = '/zxyw/business/dyzx/info';
+					}else{
+						url = '/spxf/business/house/info';
+					}
 				}
 				await this.$http.post(url,data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
