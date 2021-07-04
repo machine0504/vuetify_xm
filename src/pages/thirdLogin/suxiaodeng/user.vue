@@ -252,12 +252,10 @@ export default {
         {text:'预购商品房预告登记',router:'/list_qf',query:{ ywxh:15791},img:img5},
         {text:'存量房转移、抵押组合登记',router:'/list_clf',query:{ ywxh:17869},img:img6},
         {text:'存量房买卖转移登记',router:'/list_clf',query:{ ywxh:15991},img:img6},
-        {text:'新建商品房转移登记',img:img2},
-        {text:'预告商品房期转现(所有权、抵押权)',img:img2},
-        {text:'期房抵押权登记',router:'/list_qf',query:{ ywxh:15831},img:img6},
-        {text:'现房抵押权登记',router:'/list_xf',query:{ ywxh:16031},img:img6},
+        {text:'新建商品房转移登记',router:'/list_xf',query:{ ywxh:15951,jfjfz:1,type:'agent'},img:img2},
+        {text:'预告商品房期转现(所有权、抵押权)',router:'/list_xf',query:{ ywxh:17709,jfjfz:1,type:'agent'},img:img2},
         {text:'房屋抵押权首次登记',router:'/list_clf',query:{ ywxh:16071},img:img6},
-        {text:'抵押权注销登记',router:'/list_xf',query:{ ywxh:16036},img:img6},
+        {text:'预抵押注销登记',router:'/list_qf',query:{ ywxh:15856},img:img6},
         {text:'抵押权注销登记',router:'/list_clf',query:{ ywxh:16076},img:img6},
       ],
 
@@ -438,20 +436,11 @@ export default {
     //上方按钮事件
     entenin(item){
      
-      if(item.text=='不动产登记资料查询'){
-        this.$router.push({path:'/user/myhouses',query:{
-          isSuxiaodeng:true
-        }})
-      }
-      else if(item.text=='预约'){
+      
+       if(item.text=='预约'){
         this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
       }
-      else if(item.text=='新建商品房转移登记'){
-        this.jfjbzFn('15951')
-      }
-      else if(item.text=='预告商品房期转现(所有权、抵押权'){
-        this.jfjbzFn('17709')
-      }else{
+      else{
         this.$router.push({
           path:item.router,
           query:item.query
