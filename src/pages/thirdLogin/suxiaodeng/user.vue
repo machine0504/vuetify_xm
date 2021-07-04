@@ -21,8 +21,7 @@
         <span>联系电话：{{grInfo.lxdh}}</span>
         <span>证件号码：{{grInfo.zjhm}}</span>
         <span >当前单位类型：{{userdwlb}}</span>
-        <button class='button-s'  v-if='false'  style='margin-top:12px;float:right' @click='showTabdw'>
-          
+        <button class='button-s' v-if='false'   style='margin-top:12px;float:right' @click='showTabdw'>
           切换当前单位
           <div class='list-box'  >
           <div class='list-box-item' v-for='item in DwItems' :key='item.dwlb' @click="loginFn(item.grxh, item.dwlb)">
@@ -369,6 +368,7 @@ export default {
         if(res.dqdwlb=='银行'){
            this.Maxright= 0
            this.imgdata.push({text:'抵押权注销登记',router:'/list_clf',query:{ ywxh:16076},img:img6})
+           this.imgdata.push( {text:'预抵押注销登记',router:'/list_qf',query:{ ywxh:15856},img:img6},)
        
         }
         // if(res.dqdwlb=='经纪企业'){
