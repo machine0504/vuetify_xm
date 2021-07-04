@@ -219,7 +219,12 @@ export default {
         v.dickey.indexOf("政策性企业") !== -1||
         v.dickey.indexOf("设计企业") !== -1||
         v.dickey.indexOf("施工企业") !== -1||
-        v.dickey.indexOf("监理企业") !== -1
+        v.dickey.indexOf("监理企业") !== -1||
+        v.dickey.indexOf("物管企业") !== -1||
+        v.dickey.indexOf("装修企业") !== -1||
+        v.dickey.indexOf("勘查企业") !== -1||
+        v.dickey.indexOf("勘测企业") !== -1||
+        v.dickey.indexOf("租赁企业") !== -1
       ) {
         this.qyitems.push(v);
       } else if (
@@ -250,7 +255,12 @@ export default {
         "政策性企业",
         "设计企业",
         "施工企业",
-        "监理企业"
+        "监理企业",
+        "物管企业",
+        "装修企业",
+        "勘查企业",
+        "勘测企业",
+        "租赁企业",
       ];
       return arr.indexOf(a.dickey) - arr.indexOf(b.dickey);
     });
@@ -628,6 +638,11 @@ export default {
         case "设计企业":
         case "施工企业":
         case "监理企业":
+        case "物管企业":
+        case "装修企业":
+        case "勘查企业":
+        case "勘测企业":
+        case "租赁企业":
           this.government = false;
           this.company = false;
           this.money = false;
