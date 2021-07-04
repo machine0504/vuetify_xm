@@ -354,21 +354,20 @@ export default {
          let res = JSON.parse(localStorage.getItem("_userinfo"));
           this.imgdata = [{img:img1,text:'不动产登记资料查询'},
                 {img:img3,text:'预约'},
-                {img:img2,text:'交房即发证(贷款)'},
-                {img:img2,text:'交房即发证(全款)'},]
+           ]
          let pushData= []
         if(res.dqdwlb=='开发企业'){
-           this.Maxright= 1080
+           this.Maxright= 540
             pushData = ['预告预抵押合并登记','预购商品房预告登记','预告商品房期转现(所有权、抵押权)','新建商品房转移登记']
            
         }
         if(res.dqdwlb=='有房家庭'){
-          this.Maxright= 1080
+          this.Maxright= 540
             pushData = ['存量房转移、抵押组合登记','存量房买卖转移登记','预告商品房期转现(所有权、抵押权)','新建商品房转移登记']
             this.imgdata.push( {text:'房屋抵押权首次登记',router:'/list_clf',query:{ ywxh:16071},img:img6})
         }
         if(res.dqdwlb=='银行'){
-           this.Maxright= 900
+           this.Maxright= 0
            this.imgdata.push({text:'抵押权注销登记',router:'/list_clf',query:{ ywxh:16076},img:img6})
        
         }
