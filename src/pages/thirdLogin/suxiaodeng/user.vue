@@ -254,10 +254,8 @@ export default {
         {text:'存量房买卖转移登记',router:'/list_clf',query:{ ywxh:15991},img:img6},
         {text:'新建商品房转移登记',img:img2},
         {text:'预告商品房期转现(所有权、抵押权)',img:img2},
-        {text:'期房抵押权登记',router:'/list_qf',query:{ ywxh:15831},img:img6},
-        {text:'现房抵押权登记',router:'/list_xf',query:{ ywxh:16031},img:img6},
         {text:'房屋抵押权首次登记',router:'/list_clf',query:{ ywxh:16071},img:img6},
-        {text:'抵押权注销登记',router:'/list_xf',query:{ ywxh:16036},img:img6},
+        {text:'预抵押注销登记',router:'/list_qf',query:{ ywxh:16071},img:img6},
         {text:'抵押权注销登记',router:'/list_clf',query:{ ywxh:16076},img:img6},
       ],
 
@@ -351,7 +349,7 @@ export default {
       //显示对应的图标
       showButtonUserFn(){
          let res = JSON.parse(localStorage.getItem("_userinfo"));
-          this.imgdata = [
+          this.imgdata = [,
                 {img:img3,text:'预约'},
            ]
          let pushData= []
