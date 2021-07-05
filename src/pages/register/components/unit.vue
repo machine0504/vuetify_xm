@@ -27,7 +27,7 @@
           <v-text-field
             dense
             prepend-icon="mdi-badge-account-horizontal-outline"
-            :label="zjValue"
+            label="居民身份证"
             maxlength="18"
             :counter="18"
             clearable
