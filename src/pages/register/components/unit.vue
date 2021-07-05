@@ -12,11 +12,22 @@
             v-model="grqch"
           ></v-text-field>
         </v-col>
+        <!-- <v-col cols="12" sm="6">
+          <v-select
+            label="证件类别"
+            v-model="zjValue"
+            :items="zjitems"
+            itemText="dickey"
+            itemValue="dicvalue"
+            dense
+            prepend-icon="mdi-smart-card-outline">
+          </v-select>
+        </v-col> -->
         <v-col cols="12" sm="6">
           <v-text-field
             dense
             prepend-icon="mdi-badge-account-horizontal-outline"
-            label="居民身份证"
+            :label="zjValue"
             maxlength="18"
             :counter="18"
             clearable
@@ -137,6 +148,9 @@ import { loginApi } from "../../../apis/login-login";
 export default {
   data() {
     return {
+      //数据字典
+      zjitems: JSON.parse(window.localStorage.getItem("tempSelectList")).zjzl_ty,
+      zjValue:'',
       sfsmrz:0,//是否实名认证，0不需要，1需要
       content: "",
       Idcard: "",
@@ -159,6 +173,10 @@ export default {
         v =>
           /(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) ||
           "身份证格式不正确"
+      ],
+      Hzrules:[
+        v => !!v||"护照不能为空",
+        v => /^((1[45]\d{7})|(G\d{8})|(P\d{7})|(S\d{7,8}))?$/.test(v) || "护照格式不正确"
       ],
       Namerules: [v => !!v || "姓名不能为空"],
       Wxnorules:[v => !!v || "微信号不能为空"],
@@ -197,6 +215,7 @@ export default {
     }
   },
   async created() {
+    this.zjValue=this.zjitems[0].dickey
 			await this.$api
 				.getYwdy({
 					ywmcxh: 16217

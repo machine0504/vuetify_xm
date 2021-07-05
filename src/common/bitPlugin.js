@@ -508,7 +508,7 @@ const pluginsFn = (versionType) => {
 		//扫描
 		plugins.bitScan = async () => {
 			return new Promise(async (resolve, reject) => {
-				window.qrCodeScanCallBack = function (result) {
+				window.parent.qrCodeScanCallBack = function (result) {
 					alert('bhscan:'+result)
 					resolve(result)
 				}
@@ -523,7 +523,7 @@ const pluginsFn = (versionType) => {
 		//相机功能
 		plugins.camera = async () => {
 			return new Promise(async (resolve, reject) => {
-				window.albumCallback = function (base64) {//单张上传 
+				window.parent.albumCallback = function (base64) {//单张上传 
 					$scope.base64 = "data:image/jpeg;base64," + base64;
 					resolve($scope.base64)
 				};
@@ -537,7 +537,7 @@ const pluginsFn = (versionType) => {
 		//相册功能
 		plugins.album = async () => {
 			return new Promise(async (resolve, reject) => {
-				window.albumArrayCallback = function (base64Array) {//多张上传 
+				window.parent.albumArrayCallback = function (base64Array) {//多张上传 
 					$scope.base64Array = JSON.parse(base64Array);
 					if ($scope.base64Array.length === 0) {
 						funcService.goToast("未选择照片");
@@ -558,7 +558,7 @@ const pluginsFn = (versionType) => {
 			let certNo=kycObj.zjhm
 			let AuthStyleTips='网签备案'
 			return new Promise((resolve,reject)=>{
-				window.openZFBCreditCallback=function(result){
+				window.parent.openZFBCreditCallback=function(result){
 					//1识别成功 0识别失败
 					if(result.StateCode==1){
 						resolve(result)
