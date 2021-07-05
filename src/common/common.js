@@ -2694,26 +2694,26 @@ const scanValidateFn = async(hddy,autofill)=>{
 		if(hddy.llywmc.indexOf('注销')==-1&&grInfo){
 			if(hddy.hdczqllb=='所有权'){
 				if(autofill.indexOf('jd_syq') !=-1){
-					if(grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1&&grInfo.dwinfo.dwlb.indexOf('有房单位')==-1){
+					if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1){
+						resolve();
+					}else{
 						Vue.prototype.$loading.hide();
 						Vue.prototype.$confirm('您当前登录单位不是有房家庭或有房单位!',[{text:'返回',onPress:()=>{
 							router.back();
 						}}])
-					}else{
-						resolve();
 					}
 				}else{
 					resolve();
 				}
 			}else if(hddy.hdczqllb=='抵押权'){
 				if(autofill.indexOf('jd_dyq') !=-1){
-					if(grInfo.dwinfo.dwlb.indexOf('银行')==-1){
+					if(grInfo.dwinfo.dwlb.indexOf('银行')!=-1){
+						resolve();
+					}else{
 						Vue.prototype.$loading.hide();
 						Vue.prototype.$confirm('您当前登录单位不是银行!',[{text:'返回',onPress:()=>{
 							router.back();
 						}}])
-					}else{
-						resolve();
 					}
 				}else{
 					resolve();
