@@ -423,15 +423,7 @@ export default {
 		//存量房获取数据
 		async getListDataCLFFn(searchObj,connect) {
 			let url;
-			if(this.hddy.llywmc.indexOf('注销')!=-1){
-				if(this.ywdy.hddy.hdczqllb=='抵押权'){
-					url = '/zxyw/business/dyzx/list';
-				}else{
-					url = '/zxyw/business/house/list';
-				}
-			}else{
-				url = '/v2/business/bdc/house/list';
-			}
+			url = '/v2/business/bdc/house/list';
 			await this.$http.post(url, { ...searchObj, ywxh: this.ywxh, ...this.pageData,houseType: '存量房' ,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}, { bitload: false }).then(async res => {
 				if(connect==true){
 					this.listData = [...this.listData,...res.filter(val => {val.uuid = this.$bit.uuid();return val;})];
