@@ -71,11 +71,11 @@
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" disabled v-model="gr.grqch"></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业统一信用代码" auto-grow disabled v-model="gr.zjhm"></bit-input></v-col>
 													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="企业资质等级" v-model="gr.zzzjhm" :items="[{dickey:'暂定二级',dicvalue:'暂定二级'},{dickey:'主建',dicvalue:'主建'},{dickey:'从建',dicvalue:'从建'}]" itemValue="dickey" itemText="dicvalue"></bit-select></v-col> -->
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业资质证书号码" auto-grow v-model="gr.zzzjhm" disabled></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效开始日期"  auto-grow v-model="dwzz.zzsx1rq" clearable :today="false"  ></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效结束日期"  auto-grow v-model="dwzz.zzsx2rq" clearable :today="false"  ></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" auto-grow v-model="dwzz.lx.qydhhm"  ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" auto-grow v-model="gr.qydz"  ></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业资质证书号码" auto-grow v-model="gr.zzzjhm" disabled ></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效开始日期"  auto-grow v-model="gr.zzsx1rq" clearable :today="false" disabled ></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效结束日期"  auto-grow v-model="gr.zzsx2rq" clearable :today="false" disabled ></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" auto-grow v-model="gr.qydhhm"  disabled></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" auto-grow v-model="gr.qydz" disabled ></bit-input></v-col>
 													
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表全称" v-model="fr.grqch" disabled></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表身份证号码" v-model="fr.zjhm" auto-grow disabled></bit-input></v-col>
@@ -446,10 +446,10 @@
 								<v-card outlined>
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="xsjh.lh" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="xsjh.zl" auto-grow clearable></bit-input></v-col>
-											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="开盘日期"   v-model="xsjh.kprq" :today="false"></bit-date></v-col> -->
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="xsjh.lh" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="xsjh.zl" auto-grow clearable></bit-input></v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘地点"   v-model="xsjh.kpdd" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="取得预售许可后几天内（不大于10天）" v-model="xsjh.kprq" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="销售方式"   v-model="xsjh.xsfs" :items="$selectList.xsfs" item-text="dickey" item-value="dickey"></bit-select></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="选房方式"   v-model="xsjh.xffs" :items="$selectList.xffs" item-text="dickey" item-value="dickey"></bit-select></v-col>
 										</v-row>
@@ -1007,8 +1007,8 @@
 							<v-card outlined>
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="gytd.lh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="gytd.zl" auto-grow clearable></bit-input></v-col>
+										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="gytd.lh" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="gytd.zl" auto-grow clearable></bit-input></v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务用房坐落"   v-model="gytd.wyyfzl" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务用房面积（平米）" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"   v-model="gytd.wyyfmj" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="临时物业服务用房坐落"   v-model="gytd.lswyyfzl" auto-grow clearable></bit-input></v-col>
@@ -1493,10 +1493,6 @@ export default {
 			xsdw:{
 				dwlb:"销售单位",
 				lx:{}
-			},
-			dwzz:{
-				dwlb:"开发企业",
-				lx:{}
 			}
 		};
 	},
@@ -1580,8 +1576,8 @@ export default {
 				gr.zjhm = resq.zjhm;
 				//gr.kfqyzzdjzshm = resq.zzzjhm;
 				gr.zzzjhm = resq.zzzjhm;
-				gr.zzyxksrq = resq.zzsx1rq;
-				gr.zzyxjsrq = resq.zzsx2rq;
+				gr.zzsx1rq = resq.zzsx1rq;
+				gr.zzsx2rq = resq.zzsx2rq;
 				gr.qydhhm = resq.dh;
 				gr.qydz = resq.lxxxdz;
 				this.jdrDataz.push(gr);
@@ -1813,12 +1809,7 @@ export default {
 				this.wybabm.dwqch ? dwlist.push(this.wybabm) : '';
 				this.wyxpqy.dwqch ? dwlist.push(this.wyxpqy) : '';
 				this.xsdw.dwqch ? dwlist.push(this.xsdw) : '';
-				if (this.dwzz.dwqch) {
-					this.dwzz.dwqch = this.jdrData[0].grqch;
-					this.dwzz.zjhm =this.jdrData[0].zjhm;
-					this.dwzz.dwxh=this.jdrData[0].dwxh;
-					dwlist.push(this.dwzz);
-				}
+				
 				data.businessinfo.ysfainfo.dwlist = dwlist;
 				
 				/* if(this.wyfwqy.dwqch  || this.wybabm.dwqch || this.wybabm.dwqch ||this.xsdw.dwqch ||this.dwzz.dwqch){
@@ -2089,8 +2080,6 @@ export default {
 							this.wybabm = res1.businessinfo.ysfaInfo.dwList[i]
 						}else if(res1.businessinfo.ysfaInfo.dwList[i].dwlb.indexOf('销售单位') > -1){
 							this.xsdw = res1.businessinfo.ysfaInfo.dwList[i]
-						}else if(res1.businessinfo.ysfaInfo.dwList[i].dwlb.indexOf('开发企业') > -1){
-							this.dwzz = res1.businessinfo.ysfaInfo.dwList[i]
 						}
 					}
 				}

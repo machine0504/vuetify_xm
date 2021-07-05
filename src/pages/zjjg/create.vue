@@ -257,19 +257,19 @@
 												<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow  label="项目监管资金额" suffix="万元" v-model="ywData.yd_f.jgzjje"></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="!canEditFn()" auto-grow label="开发贷款银行全称"></bit-input>
+												<bit-input :disabled="!canEditFn()" auto-grow label="开发贷款银行全称" v-model="ywData.yd_f.kfdkyhqc"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow label="开发贷款金额" suffix="万元"></bit-input-2>
+												<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow label="开发贷款金额" suffix="万元" v-model="ywData.yd_f.kfdkje"></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-date :disabled="!canEditFn()" date :today="false" auto-grow label="开发贷款起始日期" placeholder="请选择日期"></bit-date>
+												<bit-date :disabled="!canEditFn()" date :today="false" auto-grow label="开发贷款起始日期" placeholder="请选择日期" v-model="ywData.yd_f.kfdkqsrq"></bit-date>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-date :disabled="!canEditFn()" date :today="false" auto-grow label="开发贷款结束日期" placeholder="请选择日期"></bit-date>
+												<bit-date :disabled="!canEditFn()" date :today="false" auto-grow label="开发贷款结束日期" placeholder="请选择日期" v-model="ywData.yd_f.kfdkjsrq"></bit-date>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="!canEditFn()" auto-grow label="按揭贷款银行全称"></bit-input>
+												<bit-input :disabled="!canEditFn()" auto-grow label="按揭贷款银行全称" v-model="ywData.yd_f.ajdkyhqc"></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -344,7 +344,7 @@
 					<span class="bit-hidden">{{initTabFn(`tab_fj_1`)}}</span>
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
-					<bit-empty tip="未获取到数据"></bit-empty>
+					<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'&&ywData.hd.hdwzh == '首活动'"></up-load>
 				</v-tab-item>
 			</template>
 		</v-tabs>
@@ -361,9 +361,10 @@ import lpb from '@/components/modules/lpb.vue';
 import { nameExit } from '@/pages/apply/name';
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
+import upLoad from '@/components/uploads/zjdata';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: {btn,lpb,addRess},
+	components: {btn,lpb,addRess,upLoad},
 	data() {
 		return {
 			nameExit,
@@ -381,7 +382,8 @@ export default {
 				hd:{},
 				jd_gr:[],
 				yd_f:{}
-			}
+			},
+			zjlbData:[]
 		};
 	},
 	async mounted() {
@@ -411,7 +413,9 @@ export default {
 			this.hiddenLoadFn(true);
 			await this.getYwdyFn(async ()=>{
 				await this.getDetailDataFn(async()=>{
-					this.btnTypeFn()
+					await this.getZjlbFn(async ()=>{
+						this.btnTypeFn();
+					})	
 				})
 			})
 		},
@@ -560,6 +564,20 @@ export default {
 			if (callback) {
 				callback();
 			}
+		},
+		//获取资料上传列表
+		async getZjlbFn(callback) {
+			this.zjlbData = [];
+			await this.$api.getZjList({ywbh: `${this.ywbh}`}).then(async res => {
+					this.zjlbData = res.total;
+					if (callback) {
+						callback();
+					} else {
+						await this.$loading.hide();
+					}
+				}).catch(async err => {
+					await this.$loading.hide();
+				});
 		},
 		//按钮判断
 		btnTypeFn(){
