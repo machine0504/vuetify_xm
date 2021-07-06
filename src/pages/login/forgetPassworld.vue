@@ -159,7 +159,7 @@ export default {
       this.hdyz=true
     },
     getNoteCode1() {
-      getNoteCode({ phone: this.mobilePhone }).then((resp) => {
+      getNoteCode({ phone: this.mobilePhone,type:'wjmm' }).then((resp) => {
         this.$message.success("发送成功");
         this.uuid = resp;
         //倒计时
