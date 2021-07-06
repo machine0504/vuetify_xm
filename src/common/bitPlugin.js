@@ -508,9 +508,11 @@ const pluginsFn = (versionType) => {
 		//扫描
 		plugins.bitScan = async () => {
 			return new Promise(async (resolve, reject) => {
-				window.parent.qrCodeScanCallBack = function (result) {
-					alert('bhscan:'+result)
-					resolve(result)
+				window.qrCodeScanCallBack = function (result) {
+					let url={
+						result:result
+					}
+					resolve(url)
 				}
 				if (typeof openQRScan !== "undefined") {
 					return openQRScan()
@@ -523,9 +525,9 @@ const pluginsFn = (versionType) => {
 		//相机功能
 		plugins.camera = async () => {
 			return new Promise(async (resolve, reject) => {
-				window.parent.albumCallback = function (base64) {//单张上传 
-					$scope.base64 = "data:image/jpeg;base64," + base64;
-					resolve($scope.base64)
+				window.albumCallback = function (base64) {//单张上传 
+					let base = "data:image/jpeg;base64," + base64;
+					resolve(base)
 				};
 				if (typeof opencamera !== "undefined") {
 					opencamera('albumCallback');
@@ -558,13 +560,13 @@ const pluginsFn = (versionType) => {
 			let certNo=kycObj.zjhm
 			let AuthStyleTips='网签备案'
 			return new Promise((resolve,reject)=>{
-				window.parent.openZFBCreditCallback=function(result){
+				window.openZFBCreditCallback=function(result){
 					//1识别成功 0识别失败
-					if(result.StateCode==1){
+					if(JSON.parse(result).StateCode==1){
 						resolve(result)
 					}
-					else if(result.StateCode==0){
-						Vue.prototype.$message.error(result.Message)
+					else if(JSON.parse(result).StateCode==0){
+						Vue.prototype.$message.error(JSON.parse(result).Message)
 						reject(result)
 					}
 				}
