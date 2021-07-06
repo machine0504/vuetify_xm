@@ -285,9 +285,8 @@
 					<span>附件</span>
 					<span class="bit-hidden">{{initTabFn(`tab_fj_1`)}}</span>
 				</v-tab>
-				<v-tab-item value="tab_fj_1" key="tab_fj_1">
-					<bit-empty tip="未获取到数据"></bit-empty>
-					<!-- <up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :confirm="confirmData"></up-load> -->
+				<v-tab-item value="tab_fj_1" key="tab_fj_1" v-if="ywdy">
+					<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'&&ywData.hd.hdwzh == '首活动'"></up-load>
 				</v-tab-item>
 			</template>
 		</v-tabs>
@@ -308,7 +307,7 @@ import addRess from '@/components/address/index';
 import upLoad from '@/components/uploads/zjdata';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: {btn,addRess,lpb},
+	components: {btn,addRess,lpb,upLoad},
 	data() {
 		return {
 			nameExit,
@@ -391,15 +390,32 @@ export default {
 		async init() {
 			await this.getYwdyFn(async ()=>{
 				await this.getDetailDataFn(async ()=>{
-					this.btnTypeFn()
-					this.provinceData = provinceList.provinceList;
+					await this.getZjlbFn(async ()=>{
+						this.btnTypeFn()
+						this.provinceData = provinceList.provinceList;
+					})
 				})
 			})
+		},
+		//获取资料上传列表
+		async getZjlbFn(callback) {
+			this.zjlbData = [];
+			await this.$api.getZjList({ywbh: `${this.ywbh}`}).then(async res => {
+					this.zjlbData = res.total;
+					if (callback) {
+						callback();
+					} else {
+						await this.$loading.hide();
+					}
+				}).catch(async err => {
+					await this.$loading.hide();
+				});
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(res => {
 				this.ywdy = res;
+				console.log(5213,this.ywdy)
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
