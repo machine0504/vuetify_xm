@@ -171,13 +171,15 @@
 			this.llywmc = this.$route.query.llywmc ? this.$route.query.llywmc : "";
 			if(this.llywmc.indexOf('测绘') == -1 && this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('限制') == -1 ){
 				this.isShowHtbh = true
+				this.isYSShowHtbh = true
 			}
 			
-			if(this.llywmc.indexOf('建设进度') != -1 || this.llywmc.indexOf('幢价格') != -1 || this.llywmc.indexOf('许可') == -1){
+			/* if(this.llywmc.indexOf('建设进度') != -1 || this.llywmc.indexOf('幢价格') != -1 || this.llywmc.indexOf('许可') == -1){
+				console.log("isYSShowHtbh",this.isYSShowHtbh)
 				this.isYSShowHtbh = false
 			}else{
 				this.isYSShowHtbh = true
-			}
+			} */
 			this.$ctt_dbdhl_init(this, "zt", "zt");
 			//console.log("this.grInfo",this.grInfo)
 			this.doFresh();
