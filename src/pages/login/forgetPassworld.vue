@@ -183,6 +183,7 @@ export default {
             phone: this.mobilePhone,
             uuid: this.uuid,
             code: this.noteCode,
+            type:'wjmm'
           }).then(async (res) => {
             await changePassworldApi({
               uuid: res,
