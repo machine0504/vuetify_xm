@@ -241,6 +241,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 .bit-input-com.v-text-field .v-text-field__details .v-messages{
 	color: #F0AD4E;
 	font-size: 14px;
+	min-height: 0px;
 }
 .bit-input-com.v-text-field .v-text-field__details .v-messages .v-messages__message{
 	line-height: 16px;
@@ -341,6 +342,9 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	margin-top: 10px;
 }
 
+.bit-input-com.v-text-field .v-text-field__details{
+	min-height: 0px;
+}
 
 /* bit-stepper */
 .bit-stepper .v-stepper__wrapper{

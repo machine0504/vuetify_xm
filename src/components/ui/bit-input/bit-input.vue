@@ -29,6 +29,8 @@
 			@change="changeFn"
 			@click:append="$emit('click:append',$event)"
 			@click:append-outer = "$emit('click:append-outer',$event)"
+			@focus="focusFn"
+			@blur="blurFn"
 			:counter="counter"
 			:maxlength="maxlength"
 			:type="type"
@@ -200,6 +202,14 @@ export default {
 		//changeFn
 		changeFn(e) {
 			this.$emit('change', this.inputVal);
+		},
+		//focus
+		focusFn(e){
+			this.$emit('focus', '');
+		},
+		//blur
+		blurFn(e){
+			this.$emit('blur', '');
 		}
 	}
 };

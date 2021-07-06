@@ -179,7 +179,7 @@
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="监理企业全称" v-model="gr.dwqch"></bit-input>
+														<bit-autocomplete :disabled="!canEditFn()" label="监理企业全称" v-model="gr.dwqch" auto-grow @change="changeFn(arguments,gr)"  :items="jldwList" itemText="dwqch" itemValue="dwqch" returnItem></bit-autocomplete>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input :disabled="!canEditFn()" auto-grow label="监理企业信用代码" v-model="gr.zjhm"></bit-input>
@@ -205,7 +205,7 @@
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="施工企业全称" v-model="gr.dwqch"></bit-input>
+														<bit-autocomplete :disabled="!canEditFn()" label="施工企业全称" v-model="gr.dwqch" auto-grow @change="changeFn(arguments,gr)"  :items="sgdwList" itemText="dwqch" itemValue="dwqch" returnItem></bit-autocomplete>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input :disabled="!canEditFn()" auto-grow label="施工企业信用代码" v-model="gr.zjhm"></bit-input>
@@ -239,7 +239,7 @@
 							<div class="modules-content">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
-										<add-ress :edit="canEditFn()" :area="{lxs:ywData.yd_f.sheng,lxshi:ywData.yd_f.shi,lxqx:ywData.yd_f.qx}" @areaData="areaDataFn"></add-ress>
+										<add-ress :edit="canEditFn()" :area="{sheng:ywData.yd_f.sheng,shi:ywData.yd_f.shi,qx:ywData.yd_f.qx}" @areaChange="areaChangeFn"></add-ress>
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input :disabled="!canEditFn()" auto-grow label="项目名称" v-model="ywData.yd_f.xmmc"></bit-input>
@@ -257,7 +257,7 @@
 												<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow  label="项目监管资金额" suffix="万元" v-model="ywData.yd_f.jgzjzje"></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="!canEditFn()" auto-grow label="开发贷款银行全称" v-model="ywData.yd_f.kfdkyhqc"></bit-input>
+												<bit-autocomplete :disabled="!canEditFn()" label="开发贷款银行全称" v-model="ywData.yd_f.kfdkyhqc" auto-grow @change="kfdkyhChangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch" returnItem></bit-autocomplete>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow label="开发贷款金额" suffix="万元" v-model="ywData.yd_f.kfdkje"></bit-input-2>
@@ -269,7 +269,7 @@
 												<bit-date :disabled="!canEditFn()" date :today="false" auto-grow label="开发贷款结束日期" placeholder="请选择日期" v-model="ywData.yd_f.kfdkjsrq"></bit-date>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="!canEditFn()" auto-grow label="按揭贷款银行全称" v-model="ywData.yd_f.ajdkyhqc"></bit-input>
+												<bit-autocomplete :disabled="!canEditFn()" label="按揭贷款银行全称" v-model="ywData.yd_f.ajdkyhqc" auto-grow @change="ajdkyhchangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch" returnItem></bit-autocomplete>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -367,7 +367,10 @@ export default {
 				isJGYH:''
 			},
 			type:null,
-			dwinfoData:{}
+			dwinfoData:{},
+			jldwList:[],
+			sgdwList:[],
+			yhList:[]
 		};
 	},
 	async mounted() {
@@ -378,6 +381,7 @@ export default {
 				this.type = this.$route.query.type
 			}
 			await this.init();
+
 		}else{
 			await this.$confirm('参数错误!', [
 				{
@@ -400,13 +404,17 @@ export default {
 			this.hiddenLoadFn(true);
 			await this.getYwdyFn(async ()=>{
 				await this.getDwInfo(async ()=>{
-					await this.getDetailDataFn(async()=>{
-						await this.getRightHolderConfirmData(async()=>{
-							await this.getZjlbFn(async ()=>{
-								this.btnTypeFn();
+					await this.queryDwListInfoByDwlb(async()=>{
+						await this.getDetailDataFn(async()=>{
+							await this.xzqhByBdcdyh(async()=>{
+								await this.getRightHolderConfirmData(async()=>{
+									await this.getZjlbFn(async ()=>{
+										this.btnTypeFn();
+									})	
+								})
 							})	
-						})	
-					})
+						})
+					})	
 				})
 			})
 		},
@@ -418,6 +426,49 @@ export default {
 			if(callback){
 				callback();
 			}
+		},
+		//获取单位列表
+		async queryDwListInfoByDwlb(callback){
+			await this.$api.queryDwListInfoByDwlb({dwlb:'监理企业'}).then(async res=>{
+				res.forEach(async val=>{
+					await this.$api.getDwInfo({dwqch:val.dwqch,zjhm:val.zjhm?val.zjhm:''},{errorHandle:false}).then(res1=>{
+						this.jldwList.push({...val,...res1});
+					})
+				})
+				await this.$api.queryDwListInfoByDwlb({dwlb:'施工企业'}).then(async res=>{
+					res.forEach(async val=>{
+						await this.$api.getDwInfo({dwqch:val.dwqch,zjhm:val.zjhm?val.zjhm:''},{errorHandle:false}).then(res1=>{
+							this.sgdwList.push({...val,...res1});
+						})
+					})
+					await this.$api.queryDwListInfoByDwlb({dwlb:'银行'}).then(async res=>{
+						res.forEach(async val=>{
+							await this.$api.getDwInfo({dwqch:val.dwqch,zjhm:val.zjhm?val.zjhm:''},{errorHandle:false}).then(res1=>{
+								this.yhList.push({...val,...res1});
+							})
+						})
+						if(callback){
+							callback();
+						}
+					})
+				})
+			})
+			
+		},
+		//不动产单元号查询省/市/区县
+		async xzqhByBdcdyh(callback){
+			await this.$api.xzqhByBdcdyh({bdcdyh:this.ywData.yd_f.zhlist[0].hlist[0].hdjdydm}).then(res=>{
+				this.ywData.yd_f.sheng = res.sh1dm?res.sh1dm:'';
+				this.ywData.yd_f.shi = res.sh2dm?res.sh2dm:'';
+				this.ywData.yd_f.qx = res.qxdm?res.qxdm:'';
+				if(callback){
+					callback();
+				}
+			}).catch(err=>{
+				if(callback){
+					callback();
+				}
+			})
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
@@ -807,10 +858,32 @@ export default {
 			}
 		},
 		//区域联动
-		areaDataFn(data){
-			this.ywData.yd_f.sheng = data.lxs;
-			this.ywData.yd_f.shi = data.lxshi;
-			this.ywData.yd_f.qx = data.lxqx;
+		areaChangeFn(data){
+			this.ywData.yd_f.sheng = data.sheng;
+			this.ywData.yd_f.shi = data.shi;
+			this.ywData.yd_f.qx = data.qx;
+		},
+		//监理企业 施工企业changeFn
+		changeFn(arg,gr){
+			gr.dwqch = arg[1].dwqch;
+			gr.dwxh = arg[1].dwxh;
+			gr.zjlb = arg[1].zjlb;
+			gr.zjhm = arg[1].zjhm;
+			gr.lxdh = arg[1].lxdh;
+			gr.dz = arg[1].dz;
+			gr.grxx = [];	
+		},
+		//开发贷款银行change
+		kfdkyhChangeFn(arg){
+			this.ywData.yd_f.kfdkyhqc = arg[1].dwqch;
+			this.ywData.yd_f.kfdkyhzjlb = arg[1].zjlb;
+			this.ywData.yd_f.kfdkyhzjhm = arg[1].zjhm;
+		},
+		//开发贷款银行change
+		ajdkyhchangeFn(arg){
+			this.ywData.yd_f.ajdkyhqc = arg[1].dwqch;
+			this.ywData.yd_f.ajdkyhzjlb = arg[1].zjlb;
+			this.ywData.yd_f.ajdkyhzjhm = arg[1].zjhm;
 		}
 	}
 };
