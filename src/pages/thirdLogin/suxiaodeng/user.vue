@@ -152,7 +152,18 @@
         </div>
 
         <div class='right-third' v-if="isActive=='我的预约'">
-          
+           <v-data-table
+              :headers="imgHeaders"
+							:mobile-breakpoint="959"
+							hide-default-footer
+							fixed-header
+							disable-pagination
+							disable-filtering
+							disable-sort
+              class="elevation-1"
+              no-data-text='无预约信息'
+            >
+           </v-data-table>
         </div>
       </div>
     </div>
@@ -161,11 +172,13 @@
 
     <!-- 展示证件照 -->
     <v-dialog v-model="showImg"  max-width="1000px">
-      <div style='height:800px;background:#fff'>
-        <div class='dialog-title'>电子证照</div>
-        <div class='dialog-img'>
-          <img :src="'data:image/png;base64,'+shouwImgSrc"  v-if='showImgBox' />
-          <div  id="demo" v-if='!showImgBox'></div>
+      <div style='height:600px;background:#fff;display:flex;flex-flow: column' >
+        <div class='dialog-title' >电子证照</div>
+        <div class='dialog-img' v-if='!showImgBox'>
+          <div  :id="`demo_${uuid}`"  ></div>
+        </div>
+        <div class='dialog-img' v-else>
+          <img :src="'data:image/png;base64,'+shouwImgSrc"   />
         </div>
         <div class='dialog-button'>
           <button @click='showImg=false'>确定</button>
@@ -188,12 +201,15 @@ import { nameExit } from '@/pages/apply/name';
 
 import listHistoryFn from './list_history.js';
 
+import {http_noLoadingAndErrorMsg} from '../../../common/http'
+
 import Pdfh5 from 'pdfh5';
 export default {
   name: "user",
 
   data() {
     return {
+      uuid:this.$bit.uuid(),
       nameExit,
       isActive: "我的申请",
       imgdata:[ {img:img1,text:'不动产登记资料查询'},
@@ -213,6 +229,12 @@ export default {
           { text: '证件号码', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'bdcdjdydm' },
 					{ text: '证件类型', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'certificateType' },
 					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '100px', value: 'btns' }
+      ],
+      yuyueHeaders:[
+        { text: '预约人', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'bdcdjdydm' },
+				{ text: '预约时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'certificateType' },
+				{ text: '预约地点', align: 'center', sortable: false, class: 'bit-table-header', width: '100px', value: '' },
+          
       ],
       listData:[],
       
@@ -262,7 +284,7 @@ export default {
       isshowTabdw:false,
 
       lcArr:['申请','受理','交款','审批'],
-      uuid:this.$bit.uuid(),
+      
 
       isFirstImg:true,
 
@@ -394,14 +416,11 @@ export default {
           
            this.isshowDIANZI =false
         }
-        
         this.isActive = '我的电子证照'
         if(this.isFirstImg){
           this.getImgBase()
           this.isFirstImg =false
         }
-        
-       
       }else{
         this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
         // this.isActive = '我的预约'
@@ -435,8 +454,6 @@ export default {
     },
     //上方按钮事件
     entenin(item){
-     
-      
        if(item.text=='预约'){
         this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
       }
@@ -446,15 +463,12 @@ export default {
           query:item.query
         })
       }
-    
     },
-
     moveLeft(){
         if(this.positionNumber<0){
         this.$refs.listScrollRef.style.left = this.positionNumber + 180+"px";
         this.positionNumber = this.positionNumber +180
         }
-        
     },
     moveRight(){
       if(this.positionNumber>-this.Maxright){
@@ -467,17 +481,44 @@ export default {
     //国图电子证照查询
    async getImgBase(){
        this.$loading.show()
+       this.cardImgArr = []
       let obj = {
         grqch:this.grInfo.grqch,
-        grzjhm:this.grInfo.dwinfo.zjhm
+        grzjhm:this.grInfo.zjhm,
       }
-       await this.$http.post('/adiAllPost/bdc-dzzz-zzxx',obj).catch(err=>{})
+       await http_noLoadingAndErrorMsg.post('/adiAllPost/bdc-dzzz-zzxx',obj).then(res=>{
+            this.cardImgArr = res.data
+       }).catch(err=>{
+        if(err.indexOf('未查询到相关的zs信息')>0){
+           this.$confirm('该用户无宗地图，不动产权证，房屋分层分户图，个人房产证，宗地图等相关电子证照信息', [{
+						text: '知道了'
+					}])
+         }
+        
+       })
       this.getimg()
-      
-      
-      
-      
     },
+    saveData(data, filename) {
+      
+               
+                var raw = window.atob(data);
+                let rawLength = raw.length;
+              //转换成pdf.js能直接解析的Uint8Array类型
+                let uInt8Array = new Uint8Array(rawLength);
+                for (let i = 0; i < rawLength; ++i) {
+                  uInt8Array[i] = raw.charCodeAt(i);
+                }
+                let blob = new Blob([uInt8Array], {type: 'application/pdf'})
+                let objectUrl = URL.createObjectURL(blob);
+                let aLink =  document.createElement('a');//新添加的  尝试
+              
+              aLink.download = filename;//新添加的  尝试
+              aLink.href=objectUrl;
+              aLink.click() 
+              console.log('aa2')
+              document.body.removeChild(aLink)
+        },
+     
     //系统内部电子证照
      async getimg(){
       let numberIndex = 0
@@ -524,32 +565,35 @@ export default {
     base64ToArrayBuffer(base64) {
        let binary_string = window.atob(base64);
        let rawLength = binary_string.length;
-     
        let array = new Uint8Array(new ArrayBuffer(rawLength))
-
         for (var i = 0; i < rawLength; i++) {
         array[i] = binary_string.charCodeAt(i)& 0xff;
         }
         return array;
     },
-    
     //查看电子证照方法
     showCardImg(item){
       this.showImg =true
+     
+    
       if(item.fileFormat=='pdf'){
-        this.showImgBox = false
-        let blob = this.base64ToArrayBuffer(item.base64)
-        setTimeout(() => {
-        this.pdfh5 = new Pdfh5('#demo', {
-                    data:blob
-                });
-        }, 0);
+        if(item.certificateType=='不动产权证'){
+             this.showImgBox = false
+              let blob = this.base64ToArrayBuffer(item.base64)
+              setTimeout(() => {
+              this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+                          data:blob
+                      });
+              }, 0);
+        }else{
+           this.showImgBox = true
+        this.shouwImgSrc = item.base64
+        }
+      
       }else{
         this.showImgBox = true
         this.shouwImgSrc = item.imgSrc
       }
-      
-      
     },
 
     //交款即发证方法
@@ -1183,9 +1227,9 @@ export default {
 }
 .dialog-img{
   width: 800px;
-  height: 650px;
+  height: 450px;
   overflow-y:auto;
-  overflow-x:hidden;
+  
   border: 2px solid #e2e2e2;
   margin-left:auto;
   margin-right: auto;
@@ -1200,8 +1244,9 @@ img{
   display: flex;
   justify-content: center;
   align-items: center;
+  z-index: 500;
   button{
-    padding: 0 20px;
+  padding: 0 20px;
   height: 40px;
   line-height: 40px;
   text-align: center;
