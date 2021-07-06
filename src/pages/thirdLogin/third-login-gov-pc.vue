@@ -95,7 +95,7 @@
 
                         <!-- 三方登录 -->
                         <div  class='form-third-box'>
-                            <div class='form-third-box-item' v-if='showJszw'    @click='lognJszw'>
+                            <div class='form-third-box-item'     @click='lognJszw'>
                                 <img src='../../assets/jszw.png' />
                             </div>
                             <div  class='form-third-box-itemtwo' v-if='false' @click='lognJszw'>
@@ -201,7 +201,7 @@ export default {
          this.infoInit()
          if(this.$route.query.ticket!=''&&this.$route.query.ticket!=undefined){
              await this.govLogin(this.$route.query.ticket)
-             
+
          }
          if(window.location.href.indexOf('http://yancheng.bit-service.com:8081/')!=-1){
              this.showJszw = true
@@ -245,7 +245,7 @@ export default {
         },
 
     async govLogin(tiket){
-             await this.$loading.show()
+              this.$loading.show()
              this.$http.get('/login/yc/sso/'+tiket).then(res=>{
              let deviceNo = localStorage.getItem("deviceNo");
              let deviceType = localStorage.getItem("deviceType");
@@ -261,16 +261,16 @@ export default {
               this.$api.getGrInfo().then(async (res) => {
               //存到vuex
               res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-              await this.$store.commit("userInfo/set", res);
+               this.$store.commit("userInfo/set", res);
               if (this.$route.query._id) {
               
                 this.userid = res.userid;
                 this.$router.push('/govlogintuser');
-                  await  this.$loading.hide()
+                    this.$loading.hide()
               } else {
               
                 this.$router.push('/govlogintuser');
-                   await this.$loading.hide()
+                    this.$loading.hide()
               }
             });
          }).catch(async err=>{
