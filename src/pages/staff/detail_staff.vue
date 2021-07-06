@@ -584,7 +584,7 @@ export default {
 			let isCA = (this.versionType.indexOf('盐城')==-1&&this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'&&this.modulesData.sfcjdyyw=='是')?true:false;
 			console.log('同意状态:',this.confirmData)
 			
-			if(true&&this.confirmData.isFQR=='是'){
+			if(this.confirmData.isFQR=='是'){
 				if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					if(isCA){
 						//目前串案 就只有买卖抵 买方分享二维码给银行
