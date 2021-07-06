@@ -174,7 +174,7 @@
     <v-dialog v-model="showImg"  max-width="1000px">
       <div style='height:600px;background:#fff;display:flex;flex-flow: column' >
         <div class='dialog-title' >电子证照</div>
-        <div class='dialog-img' v-if='!showImgBox'>
+        <div class='dialog-img' v-if='!showImgBox' ref='pdfbox'>
           <div  :id="`demo_${uuid}`"  ></div>
         </div>
         <div class='dialog-img' v-else>
@@ -499,24 +499,22 @@ export default {
       this.getimg()
     },
     saveData(data, filename) {
-      
-               
-                var raw = window.atob(data);
-                let rawLength = raw.length;
-              //转换成pdf.js能直接解析的Uint8Array类型
-                let uInt8Array = new Uint8Array(rawLength);
-                for (let i = 0; i < rawLength; ++i) {
-                  uInt8Array[i] = raw.charCodeAt(i);
-                }
-                let blob = new Blob([uInt8Array], {type: 'application/pdf'})
-                let objectUrl = URL.createObjectURL(blob);
-                let aLink =  document.createElement('a');//新添加的  尝试
-              
-              aLink.download = filename;//新添加的  尝试
-              aLink.href=objectUrl;
-              aLink.click() 
-              console.log('aa2')
-              document.body.removeChild(aLink)
+          var raw = window.atob(data);
+          let rawLength = raw.length;
+        //转换成pdf.js能直接解析的Uint8Array类型
+          let uInt8Array = new Uint8Array(rawLength);
+          for (let i = 0; i < rawLength; ++i) {
+            uInt8Array[i] = raw.charCodeAt(i);
+          }
+          let blob = new Blob([uInt8Array], {type: 'application/pdf'})
+          let objectUrl = URL.createObjectURL(blob);
+          let aLink =  document.createElement('a');//新添加的  尝试
+        
+        aLink.download = filename;//新添加的  尝试
+        aLink.href=objectUrl;
+        aLink.click() 
+        console.log('aa2')
+        document.body.removeChild(aLink)
         },
      
     //系统内部电子证照
@@ -577,18 +575,28 @@ export default {
      
     
       if(item.fileFormat=='pdf'){
-        if(item.certificateType=='不动产权证'){
+        //if(item.certificateType=='不动产权证'){
              this.showImgBox = false
               let blob = this.base64ToArrayBuffer(item.base64)
+              let that = this
               setTimeout(() => {
               this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
                           data:blob
                       });
+              //这里判断电子证照是否显示，若不显示  则用图片的方式显示
+              setTimeout(()=>{
+                     if(that.$refs.pdfbox.firstChild.scrollHeight<50){
+                       this.showImgBox = true
+                       this.shouwImgSrc = item.base64
+                     }
+              },100)
+              
               }, 0);
-        }else{
-           this.showImgBox = true
-        this.shouwImgSrc = item.base64
-        }
+        //}
+        // else{
+        //    this.showImgBox = true
+        // this.shouwImgSrc = item.base64
+        // }
       
       }else{
         this.showImgBox = true
