@@ -62,11 +62,11 @@
 				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<v-btn v-if='ywxh!=18615' class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn(1,item)">
+					<v-btn v-if='ywxh!=18615' class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn('付款',item)">
 						付款
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
-					<v-btn v-else class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn(2,item)">
+					<v-btn v-else class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn('收款',item)">
 						收款查询
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
@@ -267,26 +267,17 @@ export default {
 			})	
 		},
 		//跳转收款或者付款
-		async applyFn(index,item){
-			if(index==1){
+		async applyFn(string,item){
+			if(string=='付款'){
 				//在列表页面生成业务编号之后再跳转到付款页面
 				this.$http.get('v2/business/getBusinessDetailData?ywbh='+item.ywbh+'&ywxh='+'18615').then(res=>{
 					this.$loading.show()
 					let obj = res
 					obj.ywxh = '18625'
-					obj.ywbh = ''
-					obj.hd = {
-						llywmc : '商品房资金监管付款',
-					    cjrmc : this.grInfo.grqch,
-					    cjsj : this.initSearchId(),
-						hdwzh:'首活动',
-						hdmc: "申请",
-						cjrdwxh:this.grInfo.grxh,
-						zt: 0,
-                        ywxlxh: "18625",
-					}
-					
+					obj.ywbh = item.ywbh
+					obj.hd.ywxlxh =18621
 					this.$http.post('/v2/business/saveFkData',obj).then(res=>{
+
                         this.$bit.router.push('/zjjg_pay', { ywbh: res, });
 					})
 				})
