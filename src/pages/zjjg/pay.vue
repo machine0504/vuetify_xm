@@ -436,7 +436,6 @@ export default {
 		
 		//按钮判断
 		btnTypeFn(){
-			
 				this.btnType = {
 					btns:[
 						{
