@@ -119,6 +119,10 @@ export default {
 		required: {
 			type: Boolean,
 			default: false
+		},
+		returnItem:{
+			type: Boolean,
+			default: false
 		}
 	},
 	data() {
@@ -310,7 +314,11 @@ export default {
 			this.search = item[this.itemText];
 			this.searchCache = this.search;
 			this.searchVal = item[this.itemValue];
-			this.$emit('change',this.searchVal)
+			if(this.returnItem){
+				this.$emit('change',this.searchVal,item);
+			}else{
+				this.$emit('change',this.searchVal);
+			}
 		},
 		//组织menu在没有历史数据情况下的默认行为
 		stopDefaultHandler(defaultHandler) {
@@ -353,6 +361,9 @@ export default {
 	},
 	created() {
 		if (this.value) {
+			if(this.value&&this.value+''!='null'&&this.value+''!='undefined'){
+				this.search = this.value;
+			}
 			if (this.value instanceof Object) {
 				this.search[this.itemText] = this.value;
 				this.searchCache = this.search;
