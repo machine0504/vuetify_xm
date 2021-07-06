@@ -566,7 +566,7 @@ const pluginsFn = (versionType) => {
 						resolve(result)
 					}
 					else if(JSON.parse(result).StateCode==0){
-						Vue.prototype.$message.error(result.Message)
+						Vue.prototype.$message.error(JSON.parse(result).Message)
 						reject(result)
 					}
 				}
