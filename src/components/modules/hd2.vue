@@ -56,7 +56,7 @@
 							<!-- 拆迁安置 -->
 							<template v-if="+data.hd.ywxlxh == 18297">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<template v-if="isStaff==='是'">
+									<template v-if="isStaff==='是'&&$bitconfig.showWY()">
 										<bit-input-2
 											:disabled="!canEdit()"
 											required
@@ -86,7 +86,7 @@
 								<!-- 所有权 -->
 								<template v-if="ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1||ywdy.hddy.hdbgdnr.indexOf('更内容') != -1)">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<template v-if="isStaff==='是'">
+										<template v-if="isStaff==='是'&&$bitconfig.showWY()">
 											<bit-input-2
 												:disabled="!canEdit()"
 												:required="canEdit()"
@@ -128,7 +128,7 @@
 										</template>
 										<template v-if="data.yd_ql.syq[0].fkfs&&data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<template v-if="isStaff==='是'">
+												<template v-if="isStaff==='是'&&$bitconfig.showWY()">
 													<bit-input-2
 														:disabled="!canEdit()"
 														:required="canEdit()" 
@@ -195,7 +195,7 @@
 								<!-- 用益权 -->
 								<template v-if="ywdy.hddy.hdczqllb.indexOf('用益权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<template v-if="isStaff==='是'">
+										<template v-if="isStaff==='是'&&$bitconfig.showWY()">
 											<bit-input-2
 												:disabled="!canEdit()"
 												required

@@ -556,6 +556,8 @@ export default {
 						dwqch: this.dwinfoData.dwqch,
 						zjlb: this.dwinfoData.zjlb,
 						zjhm: this.dwinfoData.zjhm,
+						lxdh: this.dwinfoData.lxdh,
+						dz: this.dwinfoData.dz,
 						grxx:[
 							{
 								grlb:'法定代表人',
