@@ -29,7 +29,7 @@
 												<bit-input disabled auto-grow label="业务名称" v-model="ywData.hd.llywmc"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh"></bit-input>
+												<bit-input disabled auto-grow label="业务编号" v-model="ywData.ywbh"></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -266,7 +266,7 @@
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
 					<div class="modules-div">
-						附件
+						<bit-empty tip="未获取到数据"></bit-empty>
 					</div>
 				</v-tab-item>
 			</template>
@@ -312,16 +312,14 @@ export default {
 				{zd:'fh',text:'户号'},
 				{zd:'zl',text:'户座落'},
 				{zd:'jgzjzzh',text:'户监管资金账号'},
-				{zd:'sqsrjy',text:'户上期支出结余（万元）'},
-				{zd:'bqsrfs',text:'户本期支出（万元）'},
-				{zd:'bqzcjy',text:'户本期支出结余（万元）'},
+				{zd:'sqsrjy',text:'户上期支出结余（万元）',dw:'万元'},
+				{zd:'bqsrfs',text:'户本期支出（万元）',dw:'万元'},
+				{zd:'bqzcjy',text:'户本期支出结余（万元）',dw:'万元'},
 			],
 
 			
 
 			isSubmit:false,
-
-			
 
 			peopleInfo:{
 				kaifaqiye:{
@@ -387,20 +385,21 @@ export default {
 		//获取业务详情
 		async getDetailDataFn(callback){
 			this.$http.get('/v2/business/queryDetailData?ywbh='+this.ywbh).then(res=>{
+				console.log(res)
 				this.ywData = res
-			
-				this.ywData.jd_gr.forEach(item=>{
+				//将项目/个人信息取出来进行展示
+				if(this.ywData.jd_gr!=null){
+					this.ywData.jd_gr.forEach(item=>{
 					if(item.dwlb=='开发企业'){
 						this.peopleInfo.kaifaqiye.mc = item.dwqch
 						if(item.grxx.length>0){
                              item.grxx.forEach(itemt=>{
-							if(itemt){
+							if(itemt.grlb == '代理人'){
 								this.peopleInfo.kaifaqiye.dlr = itemt.grqch
 								this.peopleInfo.kaifaqiye.dh = itemt.lxdh
 							}
 						     })
 						}
-						
 					}
 					if(item.dwlb=='监管银行'){
 						this.peopleInfo.yinhang.mc = item.dwqch
@@ -420,9 +419,12 @@ export default {
 					if(item.dwlb=='施工企业'){
 						this.peopleInfo.shigongqiyemingc = item.grqch}
 				})
-                
-		
-			
+				}
+				this.ywData.yd_f.zhlist.map(item=>{
+                    if(item.sqsrjy == null||item.sqsrjy==''){
+						return item.sqsrjy =0
+					}
+				})
 				if (callback) {
 				callback();
 			}
@@ -431,18 +433,20 @@ export default {
 		},
 		
 		
+		
 		//按钮判断
 		btnTypeFn(){
-			
 				this.btnType = {
-					
 					btns:[
 						{
 							str: `保存`,
 							color: '#FF9652',
 							fn: async () => {
+								console.log(JSON.stringify(this.ywData))
 								this.$http.post('/v2/business/saveFkData',this.ywData).then(res=>{
 									this.ywbh = res
+
+									//再次回调显示数据
 									this.getDetailDataFn()
 								})
 							}
@@ -451,6 +455,16 @@ export default {
 							str: `提交管理部门`,
 							color: '#FF9652',
 							fn: async () => {
+                                 this.$http.post('/v2/business/saveFkData',this.ywData).then(res=>{
+									//再次回调显示数据
+									this.$api.submitData({
+										//hdxh: res.ywxh,
+										ywbh: res,
+										yijian: '同意'
+									}).then(res=>{}).catch(err=>{
+
+									})
+								})
 							}
 						}
 					]

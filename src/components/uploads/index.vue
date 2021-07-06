@@ -563,6 +563,8 @@ export default {
             await this.$bit.dealImage(res,1400,(dataurl)=>{
               this.uploadImg(dataurl);
             })
+          }).catch(err=>{
+            console.log(err)
           })
       }
        else {
