@@ -25,6 +25,10 @@ const JYZXZ_LIST_NO = [];
 const JZDYCCZR_LIST = ['体验区','盐城'];
 const JZDYCCZR_LIST_NO = [];
 
+//显示万元
+const WY_LIST = ['体验区','全部'];
+const WY_LIST_NO = ['北海'];
+
 //================//
 //===== 方法 =====//
 //================//
@@ -96,6 +100,14 @@ const showJZDYCCZR = ()=>{
 		return false;
 	}
 }
+//显示万元
+const showWY = ()=>{
+	if(containVersionTypeFn(WY_LIST,WY_LIST_NO)){
+		return true;
+	}else{
+		return false;
+	}
+}
 
 
 
@@ -106,5 +118,6 @@ export default{
 	showHJ,
 	showEMS,
 	showJYZXZ,
-	showJZDYCCZR
+	showJZDYCCZR,
+	showWY
 }
