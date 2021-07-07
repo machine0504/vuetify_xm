@@ -2722,8 +2722,8 @@ export default {
 			            fileData: that.valueUrl.split(",")[1]
 			          }).then((res) => {
 						  console.log("res",res);
-						  console.log("this.zhlist",zhlist);
-						  let zlist = zhlist;
+						  console.log("this.zhlist",that.zhlist);
+						  let zlist = that.zhlist;
 						  if(res.hList){
 							 for(let i = 0; zlist.length > i; i++){
 								for(let j = 0; zlist[i].hlist.length > j; j++){
@@ -2733,7 +2733,8 @@ export default {
 												if(zlist[i].hlist[j].c[k].h[l].hdjdydm==res.hList[f].hdjdydm){
 													console.log("===4=====",4);
 													zlist[i].hlist[j].c[k].h[l].nsdj = res.hList[f].nsdj;
-													that.chooseFangBt(zh1Index,"all");
+													that.allChoose[zh1Index] = true;
+													//that.chooseFangBt(zh1Index,"all");
 												}
 											}
 										}
