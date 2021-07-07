@@ -110,6 +110,14 @@ const getXnzzh = async (data) => http.post('/clfzjjg/getXnzzh',{hjVersion:window
 // 获取单位信息
 const getDwInfo = async (data) => http.post('/v2/business/query/dwRelatedInfo',data,{bitload:false});
 
+// 获取单位信息
+const queryDwListInfoByDwlb = async (data) => http.post('/v2/business/query/queryDwListInfoByDwlb',data,{bitload:false});
+
+//不动产单元号查询省/市/区县
+const xzqhByBdcdyh = async (data) => http.post('/v2/business/query/xzqhByBdcdyh',data,{bitload:false,errorHandle:false});
+
+
+
 
 export default {
 	getGrInfo,
@@ -147,5 +155,7 @@ export default {
 	postAdi,
 	getAdi,
 	getXnzzh,
-	getDwInfo
+	getDwInfo,
+	queryDwListInfoByDwlb,
+	xzqhByBdcdyh
 }

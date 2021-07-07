@@ -145,6 +145,14 @@ export default {
 		items(nVal,oVal){
 			if(nVal){
 				this.items = nVal;
+				this.items.forEach(val=>{
+					if(typeof val[this.itemValue] == 'number'){
+						val[this.itemValue] = val[this.itemValue]+'';
+					}
+					if(typeof val[this.itemKey] == 'number'){
+						val[this.itemKey] = val[this.itemKey]+'';
+					}
+				})
 				//默认选中第一
 				if(this.value!=''&&this.value){
 					this.selectVal = this.value+'';
