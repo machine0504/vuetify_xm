@@ -171,7 +171,16 @@ export default [ {
 		meta: {
 			auth: true
 		}
-	}, {
+	},{
+		path: '/validatecode_clf_fb',
+		name: 'validatecode_clf_fb',
+		component: ( ) => import( '@/pages/validatecode/validatecode_clf_fb' ),
+		meta: {
+			auth: true
+		}
+	}, 
+	
+	{
 		path: '/share',
 		name: 'share',
 		component: ( ) => import( '@/pages/share/share' ),
@@ -243,6 +252,13 @@ export default [ {
 			auth: true
 		}
 	}, {
+		path: '/list_clf_fb',
+		name: 'list_clf_fb',
+		component: ( ) => import( '@/pages/list/list_clf_fb' ),
+		meta: {
+			auth: true
+		}
+	},{
 		path: '/list_staff',
 		name: 'list_staff',
 		component: ( ) => import( '@/pages/staff/list_staff' ),
@@ -331,7 +347,18 @@ export default [ {
 			keepAlive: true,
 			auth: true
 		}
-	}, {
+	},
+	{
+		path: '/detail_clf_fb',
+		name: 'detail_clf_fb',
+		component: ( ) => import( '@/pages/detail/detail_clf_fb' ),
+		meta: {
+			
+			auth: true
+		}
+	},  
+	
+	{
 		path: '/detail_staff',
 		name: 'detail_staff',
 		component: ( ) => import( '@/pages/staff/detail_staff' ),

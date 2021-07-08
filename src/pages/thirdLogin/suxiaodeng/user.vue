@@ -149,6 +149,9 @@
               <button class='button-s'  style="margin-left: 5px;" @click="showCardImg(item)">查看</button>
             </template>
            </v-data-table>
+          <div class='page'>
+            <div  class='button-s' @click='getImgBase'>刷新</div>
+          </div>
         </div>
 
         <div class='right-third' v-if="isActive=='我的预约'">
@@ -1277,6 +1280,7 @@ img{
   color: #fff;
   font-size: 14px;
   position: relative;
+  cursor: pointer;
   .list-box{
       
       
