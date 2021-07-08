@@ -114,9 +114,12 @@ Vue.use(BitRadio)
 import BitCheckbox from '@/components/ui/bit-checkbox/index.js'
 Vue.use(BitCheckbox)
 
-//bit-select组件
+//bit-autocomplete组件
 import BitAutocomplete from '@/components/ui/bit-autocomplete/index.js'
 Vue.use(BitAutocomplete)
+
+import BitAutocomplete2 from '@/components/ui/bit-autocomplete-2/index.js'
+Vue.use(BitAutocomplete2)
 
 //bit-title组件
 import BitTitle from '@/components/ui/bit-title/index.js'

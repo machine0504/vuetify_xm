@@ -121,7 +121,7 @@ export default {
 			if(!nVal){
 				nVal = "";
 			}
-			this.inputVal = nVal.split(' ')[0];
+			this.inputVal = nVal.substring(0,10);
 		},
 		inputVal(nVal, oVal) {
 			this.inputVal = nVal;
@@ -140,7 +140,7 @@ export default {
 			this.inputVal =this.$bit.returnTodayFn().dateStr;
 			this.$emit('input', this.inputVal);
 		}else{
-			this.inputVal = this.value?this.value.split(' ')[0]+'':'';
+			this.inputVal = this.value?this.value.substring(0,10)+'':'';
 			this.$emit('input', this.inputVal);
 		}
 	},

@@ -269,7 +269,7 @@
 												<bit-date :disabled="!canEditFn()" date :today="false" auto-grow label="开发贷款结束日期" placeholder="请选择日期" v-model="ywData.yd_f.kfdkjsrq"></bit-date>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-autocomplete :disabled="!canEditFn()" label="按揭贷款银行全称" v-model="ywData.yd_f.ajdkyhqc" auto-grow @change="ajdkyhchangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch" returnItem></bit-autocomplete>
+												<bit-autocomplete multiple :disabled="!canEditFn()" label="按揭贷款银行全称" v-model="ywData.yd_f.ajdkyhqc" auto-grow @change="ajdkyhchangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch" returnItem></bit-autocomplete>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -458,9 +458,15 @@ export default {
 		//不动产单元号查询省/市/区县
 		async xzqhByBdcdyh(callback){
 			await this.$api.xzqhByBdcdyh({bdcdyh:this.ywData.yd_f.zhlist[0].hlist[0].hdjdydm}).then(res=>{
-				this.ywData.yd_f.sheng = res.sh1dm?res.sh1dm:'';
-				this.ywData.yd_f.shi = res.sh2dm?res.sh2dm:'';
-				this.ywData.yd_f.qx = res.qxdm?res.qxdm:'';
+				if(this.ywData.yd_f.qx&&this.ywData.yd_f.qx.length==6&&typeof +this.ywData.yd_f.qx == 'number'){
+					this.ywData.yd_f.sheng = this.ywData.yd_f.qx.substring(0,2)+'0000';
+					this.ywData.yd_f.shi = this.ywData.yd_f.qx.substring(0,4)+'00';
+					this.ywData.yd_f.qx = this.ywData.yd_f.qx.substring(0,6)+'';
+				}else{
+					this.ywData.yd_f.sheng = res.sh1dm?res.sh1dm:'';
+					this.ywData.yd_f.shi = res.sh2dm?res.sh2dm:'';
+					this.ywData.yd_f.qx = res.qxdm?res.qxdm:'';
+				}
 				if(callback){
 					callback();
 				}
@@ -884,6 +890,11 @@ export default {
 			this.ywData.yd_f.ajdkyhqc = arg[1].dwqch;
 			this.ywData.yd_f.ajdkyhzjlb = arg[1].zjlb;
 			this.ywData.yd_f.ajdkyhzjhm = arg[1].zjhm;
+			this.ywData.yd_f.ajdkyh = [{
+				dwqch:arg[1].dwqch,
+				zjlb:arg[1].zjlb,
+				zjhm:arg[1].zjhm,
+			}]
 		}
 	}
 };
