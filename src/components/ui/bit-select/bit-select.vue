@@ -2,87 +2,88 @@
 	<div class="select-container">
 		<v-select
 			class="bit-select-com"
-			:class="{'bit-required':required}"
+			:class="{ 'bit-required': required }"
+			:menu-props="{contentClass:'bit-multiple-select-com-menu',offsetY:true}"
 			persistent-hint
 			hide-details="auto"
 			:rules="rules"
-      :clearable="clearable"
+			:clearable="clearable"
 			:no-data-text="noDataText"
 			:readonly="readonly"
 			:disabled="disabled"
 			:error="error"
 			:hint="hint"
 			:error-messages="errorMessages"
-			:prefix="label?label+' ':''"
+			:prefix="label ? label + ' ' : ''"
 			v-model="selectVal"
-			:placeholder="!disabled?(placeholder?placeholder:'请选择'+label):''"
+			:placeholder="!disabled ? (placeholder ? placeholder : '请选择' + label) : ''"
 			:items="items"
 			:item-text="itemText"
 			:item-value="itemValue"
-			@change="changeFn"
+			@change="changeFn(arguments)"
 			@click="clickFn"
 		></v-select>
 	</div>
 </template>
 <script>
 export default {
-	props:{
+	props: {
 		rules: {
 			type: Array,
 			default: function() {
 				return [];
 			}
 		},
-        clearable:{
-		    type: Boolean,
-            default: false,
-        },
-		label:{
+		clearable: {
+			type: Boolean,
+			default: false
+		},
+		label: {
 			type: String,
 			default: ''
 		},
-		value:{
+		value: {
 			default: ''
 		},
-		items:{
+		items: {
 			type: Array,
 			default: function() {
-			  return []
+				return [];
 			}
 		},
-		placeholder:{
+		placeholder: {
 			type: String,
 			default: ''
 		},
-		readonly:{
+		readonly: {
 			type: Boolean,
 			default: false
 		},
-		disabled:{
+		disabled: {
 			type: Boolean,
 			default: false
 		},
-		error:{
+		error: {
 			type: Boolean,
 			default: false
 		},
-		errorMessages:{
+		errorMessages: {
 			type: String,
 			default: ''
 		},
-		hint:{
+		hint: {
 			type: String,
 			default: ''
 		},
-		noDataText:{
+		noDataText: {
 			type: String,
 			default: '暂无选项数据'
 		},
-		itemText:{
+		itemText: {
 			type: String,
 			default: 'text'
 		},
-		itemValue:{
+		itemValue: {
 			type: String,
 			default: 'value'
 		},
@@ -90,103 +91,150 @@ export default {
 			type: Boolean,
 			default: false
 		},
-		noDefault:{
+		noDefault: {
+			type: Boolean,
+			default: false
+		},
+		returnItem: {
 			type: Boolean,
 			default: false
 		}
 	},
 	data() {
 		return {
-			selectVal:''
+			selectVal: ''
 		};
 	},
 	created() {
-		if(this.items.length>0){
+		if (this.items.length > 0) {
 			//items key转换成string
-			this.items.forEach(val=>{
-				if(typeof val[this.itemValue] == 'number'){
-					val[this.itemValue] = val[this.itemValue]+'';
+			this.items.forEach(val => {
+				if (typeof val[this.itemValue] == 'number') {
+					val[this.itemValue] = val[this.itemValue] + '';
 				}
-				if(typeof val[this.itemKey] == 'number'){
-					val[this.itemKey] = val[this.itemKey]+'';
+				if (typeof val[this.itemKey] == 'number') {
+					val[this.itemKey] = val[this.itemKey] + '';
 				}
-			})
-			
+			});
+
 			//默认选中第一
-			if(this.value!=''&&this.value){
-				this.selectVal = this.value+'';
-				this.$emit('input',this.selectVal);
-				this.$emit('change',this.selectVal);
-			}else if(this.items.length>0&&!this.noDefault){
-				this.selectVal = this.items[0][this.itemValue]+'';
-				this.$emit('input',this.selectVal);
-				this.$emit('change',this.selectVal);
-			}else{
+			if (this.value != '' && this.value) {
+				this.selectVal = this.value + '';
+				if(this.returnItem){
+					this.$emit('input', this.selectVal,this.returnItemFn());
+					this.$emit('change', this.selectVal,this.returnItemFn());
+				}else{
+					this.$emit('input', this.selectVal);
+					this.$emit('change', this.selectVal);
+				}
+			} else if (this.items.length > 0 && !this.noDefault) {
+				this.selectVal = this.items[0][this.itemValue] + '';
+				if(this.returnItem){
+					this.$emit('input', this.selectVal,this.returnItemFn());
+					this.$emit('change', this.selectVal,this.returnItemFn());
+				}else{
+					this.$emit('input', this.selectVal);
+					this.$emit('change', this.selectVal);
+				}
+			} else {
 				this.selectVal = '';
 			}
-			
-		}else{
+		} else {
 			this.selectVal = '';
 		}
-		
 	},
-	watch:{
-		value(nVal,oVal){
-			if(nVal!=''&&nVal){
-				this.selectVal = nVal+'';
-				this.$emit('input',this.selectVal);
-				this.$emit('change',this.selectVal);
-			}else{
-				this.selectVal ='';
-				this.$emit('input',this.selectVal);
-				this.$emit('change',this.selectVal);
+	watch: {
+		value(nVal, oVal) {
+			if (nVal != '' && nVal) {
+				this.selectVal = nVal + '';
+				if(this.returnItem){
+					this.$emit('input', this.selectVal,this.returnItemFn());
+					this.$emit('change', this.selectVal,this.returnItemFn());
+				}else{
+					this.$emit('input', this.selectVal);
+					this.$emit('change', this.selectVal);
+				}
+			} else {
+				this.selectVal = '';
+				if(this.returnItem){
+					this.$emit('input', this.selectVal,this.returnItemFn());
+					this.$emit('change', this.selectVal,this.returnItemFn());
+				}else{
+					this.$emit('input', this.selectVal);
+					this.$emit('change', this.selectVal);
+				}
 			}
 		},
-		items(nVal,oVal){
-			if(nVal){
+		items(nVal, oVal) {
+			if (nVal) {
 				this.items = nVal;
-				this.items.forEach(val=>{
-					if(typeof val[this.itemValue] == 'number'){
-						val[this.itemValue] = val[this.itemValue]+'';
+				this.items.forEach(val => {
+					if (typeof val[this.itemValue] == 'number') {
+						val[this.itemValue] = val[this.itemValue] + '';
 					}
-					if(typeof val[this.itemKey] == 'number'){
-						val[this.itemKey] = val[this.itemKey]+'';
+					if (typeof val[this.itemKey] == 'number') {
+						val[this.itemKey] = val[this.itemKey] + '';
 					}
-				})
+				});
 				//默认选中第一
-				if(this.value!=''&&this.value){
-					this.selectVal = this.value+'';
-					this.$emit('input',this.selectVal);
-					this.$emit('change',this.selectVal);
-				}else if(this.items.length>0&&!this.noDefault){
-					this.selectVal = this.items[0][this.itemValue]+'';
-					this.$emit('input',this.selectVal);
-					this.$emit('change',this.selectVal);
-				}else{
+				if (this.value != '' && this.value) {
+					this.selectVal = this.value + '';
+					if(this.returnItem){
+						this.$emit('input', this.selectVal,this.returnItemFn());
+						this.$emit('change', this.selectVal,this.returnItemFn());
+					}else{
+						this.$emit('input', this.selectVal);
+						this.$emit('change', this.selectVal);
+					}
+				} else if (this.items.length > 0 && !this.noDefault) {
+					this.selectVal = this.items[0][this.itemValue] + '';
+					if(this.returnItem){
+						this.$emit('input', this.selectVal,this.returnItemFn());
+						this.$emit('change', this.selectVal,this.returnItemFn());
+					}else{
+						this.$emit('input', this.selectVal);
+						this.$emit('change', this.selectVal);
+					}
+				} else {
 					this.selectVal = '';
 				}
-			}else{
+			} else {
 				this.selectVal = '';
 			}
 		}
 	},
 	methods: {
 		//changeFn
-		changeFn(e){
-			this.selectVal= e;
-			this.$emit('input',this.selectVal);
-			this.$emit('change',this.selectVal);
+		changeFn(arg) {
+			this.selectVal = arg[0];
+			if(this.returnItem){
+				this.$emit('input', this.selectVal,this.returnItemFn());
+				this.$emit('change', this.selectVal,this.returnItemFn());
+			}else{
+				this.$emit('input', this.selectVal);
+				this.$emit('change', this.selectVal);
+			}
 		},
-		async clickFn(){
+		returnItemFn(){
+			let returnObj;
+			for (let val of this.items) {
+				if(val[this.itemValue]+'' === this.selectVal+''){
+					returnObj = val;
+					break;
+				}
+			}
+			return returnObj;
+		},
+		async clickFn() {
 			await document.activeElement.blur();
 		}
 	}
 };
 </script>
 <style lang="scss" scoped>
-	.select-container{
-		position: relative;
-		padding: 0;
-		margin-bottom: 2px;
-	}
+.select-container {
+	position: relative;
+	padding: 0;
+	margin-bottom: 2px;
+}
 </style>
