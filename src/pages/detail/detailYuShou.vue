@@ -298,9 +298,9 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="交付样板房坐落" :disabled="!canEdit" v-model="zmx.jfybfzl"  clearable></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否列入交房即发证范围" :disabled="!canEdit" v-model="zmx.sfjfjfz" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建筑结构" :disabled="!canEdit" v-model="zmx.jzjg1" clearable auto-grow ></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划地上层数"  v-model="zmx.dscs" clearable auto-grow ></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划地下层数"  v-model="zmx.dxcs" clearable auto-grow ></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本幢总建筑面积（㎡）"  :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" v-model="zmx.jzmj"  clearable auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划地上层数"  :disabled="!canEdit"  v-model="zmx.dscs" clearable auto-grow ></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划地下层数"  :disabled="!canEdit" v-model="zmx.dxcs" clearable auto-grow ></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本幢总建筑面积（㎡）"  :disabled="!canEdit" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" v-model="zmx.jzmj"  clearable auto-grow></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="当前工程形象进度" :disabled="!canEdit" v-model="zmx.dqgcxxjd" clearable></bit-input></v-col>
 												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本幢总套-间-个数"  v-model="zmx.bzztjgs" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col> -->
 												
@@ -489,7 +489,7 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input label="开盘地点" :disabled="!canEdit" v-model="xsjh.kpdd" clearable></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="取得预售许可后几天内（不大于10天）" v-model="xsjh.kprq" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="取得预售许可后几天内（不大于10天）"  :disabled="!canEdit" v-model="xsjh.kprq" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select label="选房方式" :disabled="!canEdit" v-model="xsjh.xffs" :items="$selectList.xffs" item-text="dickey"
 												 item-value="dickey"></bit-select>
@@ -538,7 +538,7 @@
 										</v-row>
 										<div v-for="(xs_fzr, index) in zxfzr" :key="'indexX_' + index">
 											<bit-title title="自销企业负责人信息"></bit-title>
-											<v-card-actions>
+											<v-card-actions v-if="canEdit">
 												<v-spacer></v-spacer>
 												<v-btn class="add-btn" depressed text color="primary" @click="addNew(1)">
 													<v-icon size="36">mdi-plus-circle</v-icon>
@@ -570,7 +570,7 @@
 							<div class="modules-content" style="margin-top: 20px;" v-if="isDXappear">
 								<v-card outlined v-for="(dx_dw, index) in dxdw" :key="'indexdx_dw' + index">
 									<bit-title title="代销企业信息"></bit-title>
-									<v-card-actions>
+									<v-card-actions v-if="canEdit">
 										<v-spacer></v-spacer>
 										<v-btn class="add-btn" depressed text color="primary" @click="addNew(2)">
 											<v-icon size="36">mdi-plus-circle</v-icon>
@@ -605,7 +605,7 @@
 										</v-row>
 										<div v-for="(dx_fzr, index) in dxfzr" :key="'indexG_' + index">
 											<bit-title title="代销企业负责人信息"></bit-title>
-											<v-card-actions>
+											<v-card-actions v-if="canEdit">
 												<v-spacer></v-spacer>
 												<v-btn class="add-btn" depressed text color="primary" @click="addNew(3)">
 													<v-icon size="28">mdi-plus-circle</v-icon>
@@ -1878,7 +1878,6 @@ export default {
 						aaa.wxno = res.userinfo.wxno;
 					}
 					this.jdrData.push(aaa);
-					this.getBusinessData('开发企业',aaa.grqch,aaa.zjlb,aaa.zjhm);
 					// this.baseInfo();
 				}).catch(err=>{
 					console.log(err);
@@ -1941,12 +1940,17 @@ export default {
 					this.jdrData = res1.jd_gr;
 					console.log("将登人信息",this.jdrData);
 					
+					let adwxx = {};
 					this.jdgrNum = 0;
 					for(let i = 0; this.jdrData.length > i; i++){
 						if(this.jdrData[i].qllb == "所有权"){
 							this.jdgrNum++;
+							adwxx.grqch=this.jdrData[i].grqch;
+							adwxx.zjlb=this.jdrData[i].zjlb;
+							adwxx.zjhm=this.jdrData[i].zjhm;
 						}
 					}
+					this.getBusinessData('开发企业',adwxx.grqch,adwxx.zjlb,adwxx.zjhm);
 					
 				    console.log("businessinfo信息",res1.businessinfo.ysfaInfo);
 					if(res1.businessinfo.ysfaInfo==undefined){
