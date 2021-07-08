@@ -257,7 +257,7 @@
 												<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow  label="项目监管资金额" suffix="万元" v-model="ywData.yd_f.jgzjzje"></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-autocomplete :disabled="!canEditFn()" label="开发贷款银行全称" v-model="ywData.yd_f.kfdkyhqc" auto-grow @change="kfdkyhChangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch" returnItem></bit-autocomplete>
+												<bit-select :disabled="!canEditFn()" label="开发贷款银行全称" v-model="ywData.yd_f.kfdkyhqc" @change="kfdkyhChangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch" returnItem noDefault></bit-select>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow label="开发贷款金额" suffix="万元" v-model="ywData.yd_f.kfdkje"></bit-input-2>
@@ -269,7 +269,7 @@
 												<bit-date :disabled="!canEditFn()" date :today="false" auto-grow label="开发贷款结束日期" placeholder="请选择日期" v-model="ywData.yd_f.kfdkjsrq"></bit-date>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-autocomplete :disabled="!canEditFn()" label="按揭贷款银行全称" v-model="ywData.yd_f.ajdkyhqc" auto-grow @change="ajdkyhchangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch" returnItem></bit-autocomplete>
+												<bit-select-2 :disabled="!canEditFn()" label="按揭贷款银行全称" v-model="ywData.yd_f.ajdkyhqc" @change="ajdkyhchangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch"></bit-select-2>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -491,6 +491,13 @@ export default {
 		//获取业务详情
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
+				//处理按揭贷款银行
+				if(res.yd_f.ajdkyh&&res.yd_f.ajdkyh.length>0){
+					res.yd_f.ajdkyhqc = [];
+					res.yd_f.ajdkyh.forEach(val=>{
+						res.yd_f.ajdkyhqc.push(val.dwqch);
+					})
+				}
 				this.ywData = res;
 				console.log('获取的数据:',this.ywData)
 			})
@@ -887,9 +894,7 @@ export default {
 		},
 		//开发贷款银行change
 		ajdkyhchangeFn(arg){
-			this.ywData.yd_f.ajdkyhqc = arg[1].dwqch;
-			this.ywData.yd_f.ajdkyhzjlb = arg[1].zjlb;
-			this.ywData.yd_f.ajdkyhzjhm = arg[1].zjhm;
+			this.ywData.yd_f.ajdkyh = arg[1];
 		}
 	}
 };

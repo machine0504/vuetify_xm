@@ -255,7 +255,8 @@ export default {
 		//获取列表数据
 		async getListDataFn(btnFn){
 			console.log(this.searchData)
-			await this.$http.post('/getJsxmList', { ...this.searchData, ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+			//await this.$http.post('/getJsxmList', { ...this.searchData, ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+			await this.$http.post('/getZjjgJsxmList', { ...this.searchData, ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){
 					this.listData = res.jsxmList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				}else{
