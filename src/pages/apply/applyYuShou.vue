@@ -60,7 +60,7 @@
 					<div class="modules-div">
 						<v-card flat>
 							<div class="modules-content">
-								<template v-if="jdrData.length > 0">
+								<template >
 									<div class="bit-title"><bit-title title="企业信息"></bit-title></div>
 									<div style="margin-top: 20px;" v-for="(gr, index) in jdrDataz" :key="'index1_' + index">
 										<!-- <v-card outlined v-if="gr.qllb == '所有权'"> -->
