@@ -1,13 +1,13 @@
 <template>
 	<v-row class="pa-0 ma-0">
 		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-			<bit-select label="省" v-model="sheng" @change="selectProvince" auto-grow :items="provinceData" item-text="dickey" item-value="dicvalue"></bit-select>
+			<bit-select label="省" :disabled="!edit" v-model="sheng" @change="selectProvince" auto-grow :items="provinceData" item-text="dickey" item-value="dicvalue"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-			<bit-select label="市" v-model="shi" @change="selectCity" auto-grow :items="cityData" item-text="dickey" item-value="dicvalue"></bit-select>
+			<bit-select label="市" :disabled="!edit" v-model="shi" @change="selectCity" auto-grow :items="cityData" item-text="dickey" item-value="dicvalue"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-			<bit-select label="区县" v-model="qx" @change="selectLxqx" auto-grow :items="areaData" item-text="dickey" item-value="dicvalue"></bit-select>
+			<bit-select label="区县" :disabled="!edit" v-model="qx" @change="selectLxqx" auto-grow :items="areaData" item-text="dickey" item-value="dicvalue"></bit-select>
 		</v-col>
 	</v-row>
 </template>
@@ -40,7 +40,7 @@ export default {
 		},
 		edit: {
 			type: Boolean,
-			default: true
+			default: false
 		}
 	},
 	watch: {},
