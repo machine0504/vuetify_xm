@@ -184,7 +184,7 @@
 				<template>
 					<template v-for="(ht, index) in htyl">
 						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
-							<span>{{ht.mc}}</span>
+							<span>{{ht.mc}}{{ht.lj}}</span>
 							<span class="bit-hidden">{{initTabFn(`tab_htyl_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
@@ -415,6 +415,7 @@ export default {
 				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
 						this.confirmDataResItems = res.items;
 						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+						console.log(this.confirmData)
 						if(this.$bit.canEditJDFn(this.modulesData,this.confirmData)||this.$bit.canEditYDFn(this.modulesData,this.confirmData)||this.$bit.canEditFn(this.modulesData,this.confirmData,this.ywdy)){
 							console.log(123123)
 							this.modulesData = this.$bit.initKDXXFn(this.modulesData);
@@ -662,6 +663,7 @@ export default {
 										}
 									}else{
 										console.log('6')
+										console.log('确认一下是这个按钮')
 										this.btnType = {
 											tip: `请确认以上信息,如实无误!`,
 											btns:[
@@ -681,11 +683,11 @@ export default {
 															}
 															else{
 															    await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
-																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																		await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
-																			this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
-																		})
-																	})
+																	// await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	// 	await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
+																	// 		this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+																	// 	})
+																	// })
 																})	
 															}
 														}	
