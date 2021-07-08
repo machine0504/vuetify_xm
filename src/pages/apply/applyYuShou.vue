@@ -2137,9 +2137,20 @@ export default {
 			
 				
 				let dwlist = [];
-				this.wyfwqy.dwqch ? dwlist.push(this.wyfwqy) : '';
-				this.wybabm.dwqch ? dwlist.push(this.wybabm) : '';
-				this.wyxpqy.dwqch ? dwlist.push(this.wyxpqy) : '';
+				//物业企业涉及信息处理
+				if(this.wyfwqy.dwqch && this.wyfwqy.zjhm){
+					this.wyfwqy.ywbh=this.ywbh;
+					dwlist.push(this.wyfwqy) 
+				}
+				if(this.wybabm.dwqch){
+					this.wybabm.ywbh=this.ywbh;
+					dwlist.push(this.wybabm) 
+				}
+				if(this.wyxpqy.dwqch){
+					this.wyxpqy.ywbh=this.ywbh;
+					dwlist.push(this.wyxpqy) 
+				}
+			
 				//自销单位处理
 				if(this.zxdw.dwqch && this.zxdw.zjhm){
 					console.log('自销单位保存==');
@@ -2181,7 +2192,7 @@ export default {
 					}
 				}
 				
-				data.businessinfo.ysfainfo.dwlist = dwlist;
+				data.businessinfo.ysfainfo.dwList = dwlist;
 				
 				
 					//将登权利（从将登人里面取得）
