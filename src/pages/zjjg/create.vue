@@ -269,7 +269,7 @@
 												<bit-date :disabled="!canEditFn()" date :today="false" auto-grow label="开发贷款结束日期" placeholder="请选择日期" v-model="ywData.yd_f.kfdkjsrq"></bit-date>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-autocomplete :disabled="!canEditFn()" label="按揭贷款银行全称" v-model="ywData.yd_f.ajdkyhqc" auto-grow @change="ajdkyhchangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch" returnItem></bit-autocomplete>
+												<bit-autocomplete multiple :disabled="!canEditFn()" label="按揭贷款银行全称" v-model="ywData.yd_f.ajdkyhqc" auto-grow @change="ajdkyhchangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch" returnItem></bit-autocomplete>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -890,6 +890,11 @@ export default {
 			this.ywData.yd_f.ajdkyhqc = arg[1].dwqch;
 			this.ywData.yd_f.ajdkyhzjlb = arg[1].zjlb;
 			this.ywData.yd_f.ajdkyhzjhm = arg[1].zjhm;
+			this.ywData.yd_f.ajdkyh = [{
+				dwqch:arg[1].dwqch,
+				zjlb:arg[1].zjlb,
+				zjhm:arg[1].zjhm,
+			}]
 		}
 	}
 };
