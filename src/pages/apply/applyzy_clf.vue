@@ -437,6 +437,7 @@ export default {
 				if (res.sort.length > 0) {
 					this.pageConfig = res;
 					this.configName = this.$bit.returnConfigNameFn(this.pageConfig,this.ywdy.hddy);
+					console.log(this.configName)
 					if (callback) {
 						callback();
 					}
@@ -530,6 +531,7 @@ export default {
 			if (this.ywbh) {
 				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
 						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+						console.log(this.confirmData)
 						if(callback){
 							callback();
 						}
@@ -751,6 +753,7 @@ export default {
 												color: '#FF9652',
 												fn: async () => {
                           this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
+						  console.log('aaaa')
 												}
 											}
 										]
@@ -775,12 +778,13 @@ export default {
 									}else{
 										console.log('6')
 										this.btnType = {
-											tip: `请确认以上信息,如实无误!`,
+											tip: `请确认以上信息,如实无误2!`,
 											btns:[
 												{
 													str: `分享二维码给${this.configName.jdStr}`,
 													color: '#FF9652',
 													fn: async () => {
+														console.log(this.ywdy.hddy)
 														if(this.formValidateFn()){
 															this.saveHtcol();//保存合同字段
 															//pc下签字
@@ -792,6 +796,7 @@ export default {
 																})
 															}
 															else{
+																
 																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																			await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{

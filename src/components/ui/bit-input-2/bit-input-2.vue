@@ -187,7 +187,7 @@ export default {
 			}else{
 				this.inputVal = nVal?+nVal/10000+'':'';
 			}
-			this.$emit('input', this.inputVal*10000+'');
+			this.$emit('input', +this.inputVal*10000+'');
 			if(this.uppercase){
 				this.tip = this.$bit.digitUppercase(`${+this.inputVal*10000}`)
 			}
@@ -202,11 +202,11 @@ export default {
 	methods: {
 		//inputFn
 		inputFn(e) {
-			this.$emit('input', `${this.inputVal*10000+''}`);
+			this.$emit('input', `${+this.inputVal*10000+''}`);
 		},
 		//changeFn
 		changeFn(e) {
-			this.$emit('change', `${this.inputVal*10000+''}`);
+			this.$emit('change', `${+this.inputVal*10000+''}`);
 		}
 	}
 };

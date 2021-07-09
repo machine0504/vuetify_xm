@@ -254,10 +254,10 @@
 												<bit-input :disabled="!canEditFn()" auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow  label="项目监管资金额" suffix="万元" v-model="ywData.yd_f.jgzjzje"></bit-input-2>
+												<bit-input-2 disabled uppercase auto-grow  label="项目监管资金额" suffix="万元" v-model="ywData.yd_f.jgzjzje"></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-autocomplete :disabled="!canEditFn()" label="开发贷款银行全称" v-model="ywData.yd_f.kfdkyhqc" auto-grow @change="kfdkyhChangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch" returnItem></bit-autocomplete>
+												<bit-select :disabled="!canEditFn()" label="开发贷款银行全称" v-model="ywData.yd_f.kfdkyhqc" @change="kfdkyhChangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch" returnItem noDefault></bit-select>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow label="开发贷款金额" suffix="万元" v-model="ywData.yd_f.kfdkje"></bit-input-2>
@@ -269,7 +269,7 @@
 												<bit-date :disabled="!canEditFn()" date :today="false" auto-grow label="开发贷款结束日期" placeholder="请选择日期" v-model="ywData.yd_f.kfdkjsrq"></bit-date>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-autocomplete multiple :disabled="!canEditFn()" label="按揭贷款银行全称" v-model="ywData.yd_f.ajdkyhqc" auto-grow @change="ajdkyhchangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch" returnItem></bit-autocomplete>
+												<bit-select-2 :disabled="!canEditFn()" label="按揭贷款银行全称" v-model="ywData.yd_f.ajdkyhqc" @change="ajdkyhchangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch"></bit-select-2>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -288,10 +288,10 @@
 													<bit-input disabled auto-grow label="幢坐落" v-model="zh.zl"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow label="幢监管资金账号" v-model="zh.jgzjzje"></bit-input>
+													<bit-input disabled auto-grow label="幢监管资金账号" v-model="zh.jgzjzzh"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input-2 disabled uppercase auto-grow label="幢监管金额" suffix="万元" v-model="zh.zjjgje"></bit-input-2>
+													<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow label="幢监管金额" suffix="万元" v-model="zh.jgzjzje" @change="jgzjzjeChangeFn"></bit-input-2>
 												</v-col>
 												<!-- 户数据 楼盘表 -->
 												<template>
@@ -299,7 +299,7 @@
 														<v-card outlined>
 															<v-card-text class="pa-1 pb-3 pt-1">
 																<v-row class="pa-0 ma-0">
-																	<lpb type="read" :data="$bit.housesGroupFn(zh.hlist)" tip="点击房号可查看详细" :tipzd="[{zd:'hh',text:'户号'},{zd:'zl',text:'户坐落'},{zd:'jgzjzje',text:'户监管资金账号'},{zd:'zjjgje',text:'户监管资金额',dw:'万元'}]"></lpb>
+																	<lpb type="read" :data="$bit.housesGroupFn(zh.hlist)" tip="点击房号可查看详细" :tipzd="[{zd:'hh',text:'户号'},{zd:'zl',text:'户坐落'},{zd:'jgzjzzh',text:'户监管资金账号'},{zd:'jgzjzje',text:'户监管资金额',dw:'万元'}]"></lpb>
 																</v-row>
 															</v-card-text>
 														</v-card>
@@ -491,6 +491,13 @@ export default {
 		//获取业务详情
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
+				//处理按揭贷款银行
+				if(res.yd_f.ajdkyh&&res.yd_f.ajdkyh.length>0){
+					res.yd_f.ajdkyhqc = [];
+					res.yd_f.ajdkyh.forEach(val=>{
+						res.yd_f.ajdkyhqc.push(val.dwqch);
+					})
+				}
 				this.ywData = res;
 				console.log('获取的数据:',this.ywData)
 			})
@@ -713,7 +720,9 @@ export default {
 									fn: async () => {
 										await this.saveDataFn(async()=>{
 											await this.$loading.hide();
-											await this.$confirm('保存成功',[{text:'知道了'}]);
+											await this.$confirm('保存成功',[{text:'知道了',onPress:async ()=>{
+												await this.init();
+											}}]);
 										});
 									}
 								},
@@ -739,16 +748,6 @@ export default {
 						this.btnType = {
 							tip:'请确认以上信息,如实无误!',
 							btns:[
-								{
-									str: `保存`,
-									color: '#FF9652',
-									fn: async () => {
-										await this.saveDataFn(async()=>{
-											await this.$loading.hide();
-											await this.$confirm('保存成功',[{text:'知道了'}]);
-										});
-									}
-								},
 								{
 									str: `提交管理部门`,
 									color: '#FF9652',
@@ -887,14 +886,29 @@ export default {
 		},
 		//开发贷款银行change
 		ajdkyhchangeFn(arg){
-			this.ywData.yd_f.ajdkyhqc = arg[1].dwqch;
-			this.ywData.yd_f.ajdkyhzjlb = arg[1].zjlb;
-			this.ywData.yd_f.ajdkyhzjhm = arg[1].zjhm;
-			this.ywData.yd_f.ajdkyh = [{
-				dwqch:arg[1].dwqch,
-				zjlb:arg[1].zjlb,
-				zjhm:arg[1].zjhm,
-			}]
+			this.ywData.yd_f.ajdkyh = arg[1];
+		},
+		//幢 资金监管金额jgzjzjeChangeFn
+		//执行-研发-采集到设计-所有用户-商品房资金监管v20210708-1
+		//1.幢的监管资金金额 录入
+		//2.项目监管资金额  自动汇总：幢的监管资金金额之和
+		//3.幢监管资金账号 自动生成：项目账号-幢号（后台返回）
+		//4.户监管资金额  幢按面积分摊到户
+		jgzjzjeChangeFn(){
+			let xmjgzjzje = 0;
+			this.ywData.yd_f.zhlist.forEach(zh=>{
+				xmjgzjzje += (zh.jgzjzje?+zh.jgzjzje:0);
+				let hzmj = 0;
+				zh.hlist.forEach(h=>{
+					hzmj += (h.jzmj?+h.jzmj:0);
+				})
+				let mjdj = (zh.jgzjzje?+zh.jgzjzje:0)/(+hzmj);
+				zh.hlist.forEach(h=>{
+					h.jgzjzje = ((Math.ceil((+(+mjdj*(h.jzmj?+h.jzmj:0)).toFixed(3))*100))/100)+'';
+				})
+			})
+			this.ywData.yd_f.jgzjzje = xmjgzjzje;
+			console.log(this.ywData)
 		}
 	}
 };

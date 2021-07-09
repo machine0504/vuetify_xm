@@ -60,7 +60,7 @@
 					<div class="modules-div">
 						<v-card flat>
 							<div class="modules-content">
-								<template v-if="jdrData.length > 0">
+								<template >
 									<div class="bit-title"><bit-title title="企业信息"></bit-title></div>
 									<div style="margin-top: 20px;" v-for="(gr, index) in jdrDataz" :key="'index1_' + index">
 										<!-- <v-card outlined v-if="gr.qllb == '所有权'"> -->
@@ -2137,9 +2137,20 @@ export default {
 			
 				
 				let dwlist = [];
-				this.wyfwqy.dwqch ? dwlist.push(this.wyfwqy) : '';
-				this.wybabm.dwqch ? dwlist.push(this.wybabm) : '';
-				this.wyxpqy.dwqch ? dwlist.push(this.wyxpqy) : '';
+				//物业企业涉及信息处理
+				if(this.wyfwqy.dwqch && this.wyfwqy.zjhm){
+					this.wyfwqy.ywbh=this.ywbh;
+					dwlist.push(this.wyfwqy) 
+				}
+				if(this.wybabm.dwqch){
+					this.wybabm.ywbh=this.ywbh;
+					dwlist.push(this.wybabm) 
+				}
+				if(this.wyxpqy.dwqch){
+					this.wyxpqy.ywbh=this.ywbh;
+					dwlist.push(this.wyxpqy) 
+				}
+			
 				//自销单位处理
 				if(this.zxdw.dwqch && this.zxdw.zjhm){
 					console.log('自销单位保存==');
@@ -2181,7 +2192,7 @@ export default {
 					}
 				}
 				
-				data.businessinfo.ysfainfo.dwlist = dwlist;
+				data.businessinfo.ysfainfo.dwList = dwlist;
 				
 				
 					//将登权利（从将登人里面取得）
