@@ -1381,6 +1381,8 @@ const isFQRFn = ( modulesData, hddy ) => {
 
 //分享二维码
 const shareCodeFn = ( config, path, param, isReplace ) => {
+	console.log(config)
+	console.log('aaaaa')
 	if ( isReplace == void 0 ) {
 		isReplace = true
 	}

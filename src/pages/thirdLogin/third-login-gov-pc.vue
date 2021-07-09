@@ -201,7 +201,6 @@ export default {
          this.infoInit()
          if(this.$route.query.ticket!=''&&this.$route.query.ticket!=undefined){
              await this.govLogin(this.$route.query.ticket)
-
          }
          if(window.location.href.indexOf('http://yancheng.bit-service.com:8081/')!=-1){
              this.showJszw = true
@@ -245,7 +244,7 @@ export default {
         },
 
     async govLogin(tiket){
-              this.$loading.show()
+             await this.$loading.show()
              this.$http.get('/login/yc/sso/'+tiket).then(res=>{
              let deviceNo = localStorage.getItem("deviceNo");
              let deviceType = localStorage.getItem("deviceType");
@@ -266,16 +265,17 @@ export default {
               
                 this.userid = res.userid;
                 this.$router.push('/govlogintuser');
-                    this.$loading.hide()
+                  await  this.$loading.hide()
               } else {
               
                 this.$router.push('/govlogintuser');
-                    this.$loading.hide()
+                  await  this.$loading.hide()
               }
             });
          }).catch(async err=>{
-					 this.$confirm('登录失败,请重试!',[{text:'取消'}])
-			})
+            await  this.$loading.hide()
+			this.$confirm('登录失败,请重试!',[{text:'取消'}])
+	     })
      },
     enterUser(){
           this.$router.push("/govlogintuser");

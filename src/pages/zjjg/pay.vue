@@ -266,7 +266,7 @@
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
 					<div class="modules-div">
-						<bit-empty tip="未获取到数据"></bit-empty>
+					<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'&&ywData.hd.hdwzh == '首活动'"></up-load>
 					</div>
 				</v-tab-item>
 			</template>
@@ -283,9 +283,11 @@ import lpb from '@/components/modules/lpb.vue';
 import { nameExit } from '@/pages/apply/name';
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
+
+import upLoad from '@/components/uploads/zjdata';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: {btn,lpb},
+	components: {btn,lpb,upLoad},
 	data() {
 		return {
 			nameExit,
@@ -334,6 +336,9 @@ export default {
 				},
 				jianliqiyemc:"",
 				shigongqiyemingc:"",
+
+				//资料上传列表数组
+				zjlbData:[]
 			}
 		};
 	},
@@ -367,7 +372,12 @@ export default {
 			await this.$loading.show();
 			this.hiddenLoadFn(true);
 				await this.getDetailDataFn(async()=>{
-					this.btnTypeFn()
+					await this.getYwdyFn(async()=>{
+						await this.getZjlbFn(async()=>{
+                           await this.btnTypeFn()
+						})
+                          
+					})
 				})
 		},
 		//根据ywxh获取ywdy
@@ -387,13 +397,14 @@ export default {
 			this.$http.get('/v2/business/queryDetailData?ywbh='+this.ywbh).then(res=>{
 				console.log(res)
 				this.ywData = res
+				this.ywxh = res.ywxh
 				//将项目/个人信息取出来进行展示
 				if(this.ywData.jd_gr!=null){
 					this.ywData.jd_gr.forEach(item=>{
-					if(item.dwlb=='开发企业'){
+					if(item.js=='开发企业'){
 						this.peopleInfo.kaifaqiye.mc = item.dwqch
-						if(item.grxx.length>0){
-                             item.grxx.forEach(itemt=>{
+						if(item.grxx){
+                            item.grxx.forEach(itemt=>{
 							if(itemt.grlb == '代理人'){
 								this.peopleInfo.kaifaqiye.dlr = itemt.grqch
 								this.peopleInfo.kaifaqiye.dh = itemt.lxdh
@@ -401,9 +412,9 @@ export default {
 						     })
 						}
 					}
-					if(item.dwlb=='监管银行'){
+					if(item.js=='监管银行'){
 						this.peopleInfo.yinhang.mc = item.dwqch
-						if(item.grxx.length>0){
+						if(item.grxx){
                              item.grxx.forEach(itemt=>{
 							if(itemt.grlb == '代理人'){
 								this.peopleInfo.yinhang.dlr = itemt.grqch
@@ -413,11 +424,11 @@ export default {
 						}
 						
 					}
-					if(item.dwlb =='监理企业'){
-						this.peopleInfo.jianliqiyemc = item.grqch
+					if(item.js =='监理企业'){
+						this.peopleInfo.jianliqiyemc = item.dwqch
 					}
-					if(item.dwlb=='施工企业'){
-						this.peopleInfo.shigongqiyemingc = item.grqch}
+					if(item.js=='施工企业'){
+						this.peopleInfo.shigongqiyemingc = item.dwqch}
 				})
 				}
 				this.ywData.yd_f.zhlist.map(item=>{
@@ -425,6 +436,9 @@ export default {
 						return item.sqsrjy =0
 					}
 				})
+				if(this.ywData.yd_f.sqzcjy==null||this.ywData.yd_f.sqzcjy==''){
+					this.ywData.yd_f.sqzcjy = 0
+				}
 				if (callback) {
 				callback();
 			}
@@ -432,7 +446,20 @@ export default {
 			
 		},
 		
-		
+		//获取资料上传列表
+		async getZjlbFn(callback) {
+			this.zjlbData = [];
+			await this.$api.getZjList({ywbh: `${this.ywbh}`}).then(async res => {
+					this.zjlbData = res.total;
+					if (callback) {
+						callback();
+					} else {
+						await this.$loading.hide();
+					}
+				}).catch(async err => {
+					await this.$loading.hide();
+				});
+		},
 		
 		//按钮判断
 		btnTypeFn(){
@@ -470,8 +497,9 @@ export default {
 					]
 				
 			}
-			this.isLoad = false;
+			
 			//动态设置高度
+			this.isLoad = false
 			let timer = setTimeout(()=>{
 				clearTimeout(timer);
 				let btnHeight = this.$refs.btn.$el.offsetHeight?this.$refs.btn.$el.offsetHeight:0;
