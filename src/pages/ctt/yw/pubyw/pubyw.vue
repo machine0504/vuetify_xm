@@ -314,7 +314,12 @@
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
 					})
-				}else {
+				}else if(this.llywmc.indexOf("资金监管协议备案") > -1){
+					this.$bit.router.push('/zjjg_create', {
+						ywxh: item.ywxh,
+						ywbh: item.ywbh
+					})
+				}else{
 					this.$bit.router.push('/detail', {
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
