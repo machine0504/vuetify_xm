@@ -270,7 +270,8 @@ export default {
 			qianZiScan:false,
 			grType:null,
 			signType:null,
-			confirmDataResItems:[]
+			confirmDataResItems:[],
+			ssywData:{},
 		};
 	},
 	async activated() {
@@ -323,13 +324,16 @@ export default {
 					await this.getPageConfigFn(async () => {
 						await this.getDetailDataFn(async ()=>{
 							await this.getRightHolderConfirmData(async ()=>{
-								await this.getHtFn(async ()=>{
-									await this.getZjlbFn(async ()=>{
-										this.btnTypeFn();
-									});
-								})
+								await this.getSSYWBH(async()=>{
+									await this.getHtFn(async ()=>{
+										await this.getZjlbFn(async ()=>{
+											this.btnTypeFn();
+										});
+									})
+								})	
 							});
 						})
+							
 					});
 				});
 			} else {
@@ -479,6 +483,28 @@ export default {
 					await this.$loading.hide();
 				});
 			}
+		},
+		//获取上手业务编号
+		async getSSYWBH(callback){
+			if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+				await this.$api.getSSYWBH({ywbh:this.ywbh}).then(async res=>{
+					this.ssywData = res;
+					this.ssywData.isFQR = '';
+					if(this.ssywData.xgr&&this.ssywData.xgr.yd_xgr){
+						if(this.ssywData.xgr.yd_xgr.dwlb===this.grInfo.dwinfo.dwlb&&this.ssywData.xgr.yd_xgr.dwqch===this.grInfo.dwinfo.dwqch&&this.ssywData.xgr.yd_xgr.grqch===this.grInfo.grqch&&this.ssywData.xgr.yd_xgr.zjhm===this.grInfo.zjhm){
+							this.ssywData.isFQR = '是';
+						}
+					}
+					if(callback){
+						callback();
+					}
+				})
+			}else{
+				if(callback){
+					callback();
+				}
+			}
+			
 		},
 		//按钮判断
 		btnTypeFn(){
@@ -1100,7 +1126,7 @@ export default {
 								}
 							}
 						}
-					}else if(this.confirmData.isFQR=='是'&&this.$bit.isKFQYFn()=='是'){
+					}else if(this.ssywData&&this.ssywData.isFQR=='是'){
 						//开发企业 
 						console.log('17-1')
 						if(this.confirmData.jd_qlrsfty!='同意'){
