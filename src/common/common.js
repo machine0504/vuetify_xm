@@ -1370,7 +1370,11 @@ const isFQRFn = ( modulesData, hddy ) => {
 			isFQR = '是';
 		}
 	} else {
-		if ( modulesData.xgr && modulesData.xgr.yd_xgr ) {
+		if(hddy.hdczqllb=='抵押权'&&modulesData.xgr && modulesData.xgr.jd_xgr&&modulesData.xgr.jd_xgr.dwlb=='银行'){
+			if ( modulesData.xgr.jd_xgr.dwlb == grInfo.dwinfo.dwlb && modulesData.xgr.jd_xgr.dwqch == grInfo.dwinfo.dwqch && modulesData.xgr.jd_xgr.grqch == grInfo.grqch && modulesData.xgr.jd_xgr.zjhm == grInfo.zjhm ) {
+				isFQR = '是';
+			}
+		}else if ( modulesData.xgr && modulesData.xgr.yd_xgr ) {
 			if ( grInfo.dwinfo.dwlb.indexOf( '有房家庭' ) != -1 ) {
 				if ( modulesData.xgr.yd_xgr.dwlb == grInfo.dwinfo.dwlb && modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm ) {
 					isFQR = '是';
@@ -2235,7 +2239,7 @@ const confirmDataFn = ( confirmData, modulesData, hddy ) => {
 			returnConfirmData.isStaff = '是';
 		}
 		if(window.baseConfig.versionType.indexOf('铜陵')!=-1&&modulesData.xgr.yd_xgr&&modulesData.xgr.yd_xgr.dwlb.indexOf( '银行' ) != -1){
-			let sjywmcArr = ['期房买卖抵','现房买卖抵','存量房买卖抵','期房按揭注销','现房抵押注销','存量房抵押注销']
+			let sjywmcArr = ['期房买卖抵','存量房抵押注销','存量房最高额抵押','存量房抵押']
 			let sjywmc = (hddy&&hddy.sjywmc)?hddy.sjywmc:'';
 			if(sjywmc&&sjywmcArr.findIndex((val)=>{return (val.indexOf(sjywmc+'')!=-1||(sjywmc+'').indexOf(val)!=-1)})!=-1){
 				returnConfirmData.isStaff = '是';	
