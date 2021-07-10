@@ -95,6 +95,7 @@ export default {
 		console.log(esObj)
 		await _this.$http.post('/bms/search/pageSearch',esObj).then(async res=>{
 			if(_this.tablePageData.currPageNo==1){
+				_this.listData = [];
 				_this.listData = res.rows;
 			}else{
 				_this.listData = [..._this.listData,...res.rows];

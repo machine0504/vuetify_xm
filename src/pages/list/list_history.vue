@@ -147,6 +147,7 @@ export default {
 	},
 	created() {},
 	async mounted() {
+		console.log(11)
 		await listHistoryFn.init(this)
 	},
 	methods: {
