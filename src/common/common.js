@@ -2537,7 +2537,7 @@ const revokeFn = async (ywbh,ywxh,hddy,isFQR,shareObj) =>{
 	await document.activeElement.blur();
 	return new Promise((resolve,reject)=>{
 		if(isFQR=='工作人员'){
-			if(hddy.hdwzh==='首活动'||hddy.sjywmc.indexOf('抵(抵押)')!=-1){
+			if(hddy.hdwzh==='首活动'){
 				Vue.prototype.$api.ywCancel({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
 					resolve(res);
 				}).catch(err=>{
@@ -2568,7 +2568,7 @@ const revokeFn = async (ywbh,ywxh,hddy,isFQR,shareObj) =>{
 				console.log('全部撤件同意:',isAll)
 				//全部同意 调用取消/撤件
 				if(isAll){
-					if(hddy.hdwzh==='首活动'||hddy.sjywmc.indexOf('抵(抵押)')!=-1){
+					if(hddy.hdwzh==='首活动'){
 						Vue.prototype.$api.ywCancel({ ywbh: ywbh, ywmcxh: ywxh }).then(async res => {
 							resolve(res);
 						}).catch(err=>{
