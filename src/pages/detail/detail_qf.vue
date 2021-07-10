@@ -1379,7 +1379,7 @@ export default {
 					config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 					config11: '业务编号:',
 					config22: this.ywbh,
-					config3: `请${this.configName.ydStr}/${this.configName.jdStr}使用APP应用扫描此二维码`
+					config3: `请${this.configName.ydStr}${this.confirmData.isJD=='是'?'':'/'+this.configName.jdStr}使用APP应用扫描此二维码`
 				}
 				if(isRevoke||(this.$route.query.type&&this.$route.query.type==='revoke')){
 					this.modulesData.hd.type = 'revoke';
