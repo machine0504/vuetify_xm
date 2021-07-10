@@ -835,7 +835,13 @@ const isStaffFn = (modulesData,hddy) => {
 		let sjywmcArr = ['期房买卖抵','存量房抵押注销','存量房最高额抵押','存量房抵押']
 		let sjywmc = (hddy&&hddy.sjywmc)?hddy.sjywmc:'';
 		if(sjywmc&&sjywmcArr.findIndex((val)=>{return (val.indexOf(sjywmc+'')!=-1||(sjywmc+'').indexOf(val)!=-1)})!=-1){
-			isStaffStr = '是'	
+			if(modulesData&&modulesData.xgr){
+				if(modulesData.xgr.yd_xgr&&modulesData.xgr.yd_xgr&&modulesData.xgr.yd_xgr.dwlb=='银行'){
+					isStaffStr = '是'
+				}
+			}else{
+				isStaffStr = '是'
+			}
 		}else{
 			isStaffStr = '否'	
 		}

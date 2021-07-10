@@ -589,6 +589,7 @@ export default {
 		return {
 			formRules,
 			versionType:window.baseConfig.versionType,
+			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			syqrOpts:[],
 			dyqrOpts:[],
@@ -880,6 +881,8 @@ export default {
 				}else if(this.isStaff=='是'){
 					if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 						return true;
+					}else if(ql&&this.ywdy.hddy.hdczqllb=='抵押权'&&this.confirm.isJD=='是'){
+						return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(ql));
 					}else{
 						return false;
 					}

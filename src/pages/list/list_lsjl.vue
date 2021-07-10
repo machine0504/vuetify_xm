@@ -248,8 +248,21 @@ export default {
 				let dwlb = lsArr[3];
 				let dwqch = lsArr[4];
 				if (qllb != '限制权') {
-					if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm && dwlb == this.grInfo.dwinfo.dwlb && dwqch == this.grInfo.dwinfo.dwqch) {
-						isFQR = true;
+					if(qllb == '抵押权'&&item.xgr&&item.sjywmc.indexOf('注销')==-1){
+						if(item.xgr.jd_xgr){
+							dwlb = item.xgr.jd_xgr.dwlb;
+							dwqch = item.xgr.jd_xgr.dwqch;
+							grqch = item.xgr.jd_xgr.grqch;
+							zjhm = item.xgr.jd_xgr.zjhm;
+						}else{
+							dwlb = item.xgr.yd_xgr.dwlb;
+							dwqch = item.xgr.yd_xgr.dwqch;
+							grqch = item.xgr.yd_xgr.grqch;
+							zjhm = item.xgr.yd_xgr.zjhm;
+						}
+						if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm && dwlb == this.grInfo.dwinfo.dwlb && dwqch == this.grInfo.dwinfo.dwqch) {
+							isFQR = true;
+						}
 					}
 				} else {
 					if (this.grInfo.dwinfo &&(this.grInfo.dwinfo.dwlb.indexOf('法院') != -1 || this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('资规') != -1)) {
@@ -365,7 +378,7 @@ export default {
 				} else if (item.llywmc.indexOf('现售许可') != -1) {
 					this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				} else {
-					if (this.$bit.isStaffFn({},item)==='是') {
+					if (this.$bit.isStaffFn(item,item)==='是') {
 						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 					} else if (item.xgrqllb.split(',')[3] == '经纪企业' && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
 						this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.ywmcxh });
