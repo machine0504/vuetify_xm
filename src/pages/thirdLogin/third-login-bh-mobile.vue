@@ -35,9 +35,22 @@ export default {
 				await this.$store.commit('isLogin', true);
 				//存到vuex
 				await this.$store.commit('userInfo/set', res1);
-				let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
-				// sessionStorage.setItem('thirdLogin',1)
-				await this.$bit.router.replace(replaceUrl);
+				//北海根据情况 跳转不同链接
+				//北海不动产app扫描进入一体化
+				if(queObj.type=='scan'){
+					let replaceUrl = queObj.url + this.$bit.transformObjToUrl(queObj);
+					await this.$bit.router.replace(replaceUrl);
+				}
+				//跳转房屋列表页面
+				else if(queObj.type=='apply'){
+					let replaceUrl = '/list_clf?ywxh=15991' + this.$bit.transformObjToUrl(queObj);
+					await this.$bit.router.replace(replaceUrl);
+				}
+				//跳转办件查询界面
+				else if(queObj.type=='list'){
+					let replaceUrl = '/list_lsjl' + this.$bit.transformObjToUrl(queObj);
+					await this.$bit.router.replace(replaceUrl);
+				}
 			}).catch(async err=>{
 				await this.$loading.hide();
 				await this.$confirm('获取个人信息失败,请退出重试。015HZJ',[{text:'知道了'}])

@@ -311,6 +311,7 @@ export default {
 				}
 				this.listLoad = false;
 				this.isLoad = false;
+				console.log(51,this.listData)
 				await this.$loading.hide();
 			})	
 		},
