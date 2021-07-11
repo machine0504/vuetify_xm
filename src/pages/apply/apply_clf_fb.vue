@@ -211,34 +211,42 @@ export default {
 
 				saveObj:{
 
-				}
+				},
+				ywdy:null,
+				
         }
     },
-	mounted(){
-		this.ywbh = this.$route.query.ywbh
-		    this.getDwInfo(()=>{
-				this.saveDate(()=>{
-                     this.btnTypeFn()
-				})
-				
-              
-			})
-			
+	async mounted(){
+		this.$loading.show()
+		
+		this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''})
+		this.dwinfoData = await this.getDwInfo()
+		this.ywdy = await this.getYwdy()
+		this.btnTypeFn()
 		},
 	methods:{
+
+		//二维码关闭按钮
         async close(data){
 			this.qianZiScan=data
 			//this.$bit.router.replace('/list_lsjl');
 			await this.refreshFn();
 		},
+		//页面刷新函数
         async refreshFn(){
 		},
+		//生产tab数组
         initTabFn(refTab){
 			if(this.tabArr.indexOf(refTab)==-1){
 				this.tabArr.push(refTab);
 			}
 			return '';
 		},
+		//获取业务定义数组
+		getYwdy(){
+			return this.$api.getYwdy({ ywmcxh: 18705 })
+		},
+		//生产ywbh函数
 		saveDate(callback){
 			let obj = {
 				qymc:this.dwinfoData.dwqch,
@@ -261,8 +269,9 @@ export default {
 
 			})
 		},
-		//按钮判断
+		//生产按钮，以及页面样式大小生成
 		btnTypeFn(){
+			console.log('111')
 				this.btnType = {
 					btns:[
 						{
@@ -292,7 +301,6 @@ export default {
 								// 		this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
 								// }else{
                                 //   await this.$bit.bitFaceSignUpload(this.ywbh,'11111').then(res=>{
-
 								//    })
 								// }
 									
@@ -311,13 +319,8 @@ export default {
 		},
 
 		//获取单位信息
-		async getDwInfo(callback){
-			await this.$api.getDwInfo({dwqch:this.grInfo.dwinfo.dwqch,zjhm:this.grInfo.dwinfo.zjhm?this.grInfo.dwinfo.zjhm:''},{errorHandle:false}).then(res=>{
-				this.dwinfoData = res?res:{};
-			})
-			if(callback){
-				callback();
-			}
+		async getDwInfo(){
+            return  this.$api.getDwInfo({dwqch:this.grInfo.dwinfo.dwqch,zjhm:this.grInfo.dwinfo.zjhm?this.grInfo.dwinfo.zjhm:''},{errorHandle:false})
 		},
     }
 	

@@ -114,26 +114,26 @@
 							</div>
 
                             <div class="bit-title">
-										<bit-title title="代理人信息"></bit-title>
+										<bit-title title="经纪人信息"></bit-title>
 							</div>
 							<div class="modules-content">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="代理人全称"></bit-input>
+												<bit-input disabled auto-grow label="经纪人全称"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input   disabled auto-grow label="代理人身份证号码" ></bit-input>
+												<bit-input   disabled auto-grow label="经纪人身份证号码" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="代理人资格证书编号" ></bit-input>
+												<bit-input disabled auto-grow label="经纪人资格证书编号" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input  disabled auto-grow label="代理人地址" ></bit-input>
+												<bit-input  disabled auto-grow label="经纪人地址" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="代理人电话号码" ></bit-input>
+												<bit-input disabled auto-grow label="经纪人电话号码" ></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -147,12 +147,15 @@
             <!-- 不动产 -->
             <template>
 				<v-tab href="#tab_bdc_1" key="tab_bdc_1" title="不动产">
-					<span>不动产</span>
+					<span>不动产信息</span>
 					<span class="bit-hidden">{{initTabFn(`tab_bdc_1`)}}</span>
 				</v-tab>
 				<v-tab-item value="tab_bdc_1" key="tab_bdc_1">
 					<div class="modules-div">
 					  <div class="modules-div">
+						   <div class="bit-title">
+										<bit-title title="所有权信息"></bit-title>
+							</div>
 							<div class="modules-content">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
@@ -169,38 +172,50 @@
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="登记用途" ></bit-input>
 											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="不动产单元号" ></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="不动产类型" ></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="不动产面积" ></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="不动产用途" ></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="土地使用期限" ></bit-input>
+											</v-col>
 										</v-row>
 									</v-card-text>
 								</v-card>
 							</div>
-					</div>
-					</div>
-				</v-tab-item>
-			</template>
-              <!-- 物权 -->
-            <template>
-				<v-tab href="#index_wq_1" key="index_wq_1" title="物权">
-					<span>物权</span>
-					<span class="bit-hidden">{{initTabFn(`index_wq_1`)}}</span>
-				</v-tab>
-				<v-tab-item value="index_wq_1" key="index_wq_1">
-					<div class="modules-div">
-					  <div class="modules-div">
+
+							<div class="bit-title">
+										<bit-title title="其他物权信息"></bit-title>
+							</div>
 							<div class="modules-content">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="所有权" ></bit-input>
+												<bit-input disabled auto-grow label="有无抵押" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="抵押权" ></bit-input>
+												<bit-input disabled auto-grow label="有无限制" ></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="用益权" ></bit-input>
+												<bit-input disabled auto-grow label="有无存量房预告" ></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="限制权" ></bit-input>
+												<bit-input disabled auto-grow label="有无租赁" ></bit-input>
+											</v-col>
+											 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="有无网签" ></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="有无网签" ></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -210,6 +225,7 @@
 					</div>
 				</v-tab-item>
 			</template>
+             
 			<!-- 委托协议 -->
 			<template>
 				<v-tab href="#tab_xy_1" key="tab_xy_1" title="委托协议">
@@ -217,16 +233,7 @@
 					<span class="bit-hidden">{{initTabFn(`tab_xy_1`)}}</span>
 				</v-tab>
 				<v-tab-item value="tab_xy_1" key="tab_xy_1">
-					<div class="modules-div">
-						<v-card outlined>
-									<v-card-text class="pa-1 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
-										 	<div id='pdf' class='pdf-box'></div>
-										</v-row>
-									</v-card-text>
-								</v-card>
-					
-					</div>
+					<div id='pdf' class='pdf-box'></div>
 				</v-tab-item>
 			</template>
 			<!-- 附件 -->
@@ -253,6 +260,7 @@
 
 <script>
 import { formRules } from '@/common/validate-rules.js';
+import {http_noLoadingAndErrorMsg} from '../../common/http'
 import scan from '@/components/modules/scan.vue';
 import btn from '@/components/modules/btn';
 import Pdfh5 from 'pdfh5';
@@ -276,22 +284,37 @@ export default {
 				grType:null,
 				signType:null,
 				confirmData:{},
+
+				pdfData:null
         }
     },
 	watch:{
         tab:function(){
-			if(this.tab){
-				this.initpdf()
+			if(this.tab=='tab_xy_1'){
+				//   this.pdfh5 = new Pdfh5('#pdf', {
+			    //    data: this.pdfData
+			    // });
+				setTimeout(()=>{
+				this.pdfh5 = new Pdfh5('#pdf', {
+			       data: this.pdfData
+			    });
+				},100)
+				
+			
 			}
 		}
 	},
 	mounted(){
+	       
 			this.btnTypeFn()
+			this.initpdf()
+			 this.$http.get("/dictionary/getDic/fkyt")
+			 this.$http.get("/dictionary/getDic/fkjt")
+	
 		},
 	methods:{
         async close(data){
 			this.qianZiScan=data
-			//this.$bit.router.replace('/list_lsjl');
 			await this.refreshFn();
 		},
         async refreshFn(){
@@ -308,14 +331,17 @@ export default {
 		},
 		//pdf文件预览
 		initpdf(){
-			let url ='http://zqsrgy.natappfree.cc/ii-ui/export/file/download?id=52104&ywbh=2021061100028'
-				axios.get(url, {
-			    responseType: 'arraybuffer'
-			  }).then(res => {
-			    this.pdfh5 = new Pdfh5('#pdf', {
-			      data: res.data
-			    });
-			  });
+			let url =''
+			if(window.location.href.indexOf('localhost')!=-1){
+				 url = window.baseConfig.baseUrl+'/export/file/download?id=52104&ywbh='+this.ywbh
+			}else{
+				 url =  '/export/file/download?id=52104&ywbh='+this.ywbh
+			}
+			url='http://knwgwh.natappfree.cc/ii-ui/export/file/download?id=52104&ywbh=2021061100028'
+			//将获取到的文件流信息进行保存
+			axios.get(url, { responseType: 'arraybuffer'}).then(res => {
+				  this.pdfData = res.data
+			});
 		},
 		//按钮判断
 		btnTypeFn(){
@@ -329,16 +355,13 @@ export default {
 						}
 					]
 			}
-           this.isLoad = false;
-			let timer = setTimeout(()=>{
+            this.isLoad = false;
+		    let timer = setTimeout(()=>{
 				clearTimeout(timer);
 				let btnHeight = this.$refs.btn.$el.offsetHeight?this.$refs.btn.$el.offsetHeight:0;
 				this.$refs.pageZjjg.style.height = `calc(100% - ${btnHeight+60}px)`;
 			},0)
-			setTimeout(()=>{
-				this.initpdf()
-			},100)
-			
+		
 		},
     }
 	
@@ -348,7 +371,16 @@ export default {
 </script>
 <style lang="scss" scoped>
 
-.aaaaaaaaa{height: 2000px;background: red;}
+//pdfh5样式展示
+@import '../pdfView/pdfh5.css';
+::v-deep .viewerContainer{
+	height: auto !important;
+	overflow: visible !important;
+}
+::v-deep .pdfjs{
+	height: auto !important;
+	overflow: visible !important;
+}
 .page-zjjg{
 	box-sizing: border-box;
 	width: 100%;
