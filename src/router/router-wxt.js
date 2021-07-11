@@ -171,14 +171,7 @@ export default [ {
 		meta: {
 			auth: true
 		}
-	},{
-		path: '/validatecode_clf_fb',
-		name: 'validatecode_clf_fb',
-		component: ( ) => import( '@/pages/validatecode/validatecode_clf_fb' ),
-		meta: {
-			auth: true
-		}
-	}, 
+	},
 	
 	{
 		path: '/share',
