@@ -111,6 +111,11 @@
 						<v-icon>mdi-close</v-icon>
 					</v-btn>
 				</v-card-title>
+				<v-card-text v-if="(this.llywmc.indexOf('预售许可')) > -1 && (click_item.hdwzh == '首活动')">
+					<v-form ref="form" v-model="valid" >
+						<text-area-auto-complete  :rules="validateRules.NOEmpty" label="请输入预售许可证号" v-model="ysxkzh" />
+					</v-form>
+				</v-card-text>
 				<v-card-text>
 					<v-form ref="form" v-model="valid">
 						<text-area-auto-complete :rules="validateRules.NOEmpty" label="请选择或输入意见内容" v-model="yjnr" :history.sync="yjnrList" />
@@ -156,6 +161,7 @@
 			dialog: false,
 			click_item: {}, //选中某行进行处理
 			yjnr: "", //意见内容
+			ysxkzh: "", //预售许可证号
 			yjnrList: [],
 			valid: false,
 			validateRules: {
@@ -336,6 +342,7 @@
 			//打开审批对话框，数据预处理
 			shenpi(item) {
 				this.yjnr = null;
+				this.ysxkzh = null;
 				this.click_item = item;
 				this.getYjnr(item.ywxh)
 				this.dialog = true;
