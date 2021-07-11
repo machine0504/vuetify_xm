@@ -66,7 +66,7 @@
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
 					<!-- 撤件 -->
-					<template v-if="lcArr.indexOf(item.hdmc)!=-1&&isFQR(item)&&(item.sjywmc.indexOf('抵(买卖)') == -1||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是'))">
+					<template v-if="lcArr.indexOf(item.hdmc)!=-1&&isFQR(item)&&(item.sjywmc.indexOf('抵(买卖)') == -1||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是'&&item.hdmc=='申请'))">
 						<!-- <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="cancelFn(item)">
 							取消
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
