@@ -166,7 +166,7 @@
 							<div class="modules-content">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
-										<add-ress :area="area" :edit="false" @areaData="getAreaData"></add-ress>
+										<add-ress :edit="false" :area="{sheng:ywData.yd_f.sheng,shi:ywData.yd_f.shi,qx:ywData.yd_f.qx}"></add-ress>
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input auto-grow label="项目名称" v-model="ywData.yd_f.xmmc" disabled></bit-input>
@@ -180,15 +180,15 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input auto-grow label="项目监管资金账号" disabled v-model="ywData.yd_f.jgzjzh"></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input-2 auto-grow label="项目上期收入结余" suffix="万元" disabled v-model="ywData.yd_f.sqsrjy"></bit-input-2>
-											</v-col>
+											</v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="项目本期收入" suffix="万元" disabled v-model="ywData.yd_f.bqsrfs"></bit-input-2>
+												<bit-input-2 auto-grow label="项目收入金额" suffix="万元" disabled v-model="ywData.yd_f.bqsrfs"></bit-input-2>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input-2 auto-grow label="项目本期收入结余" suffix="万元" disabled v-model="ywData.yd_f.bqsrjy"></bit-input-2>
-											</v-col>
+											</v-col> -->
 											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input auto-grow label="户号"></bit-input>
 											</v-col>
@@ -226,15 +226,15 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input auto-grow label="幢监管资金账号" disabled v-model="zh.jgzjzzh"></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input-2 auto-grow label="幢上期收入结余" suffix="万元" disabled v-model="zh.sqsrjy"></bit-input-2>
-											</v-col>
+											</v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="幢本期收入" suffix="万元" disabled v-model="zh.bqsrfs"></bit-input-2>
+												<bit-input-2 auto-grow label="幢收入金额" suffix="万元" disabled v-model="zh.bqsrfs"></bit-input-2>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input-2 auto-grow label="幢本期收入结余" suffix="万元" disabled :value="zh.bqsrjy"></bit-input-2>
-											</v-col>
+											</v-col> -->
 												<!-- 户数据 直接展示-->
 												<!-- <template v-for="(h,index1) in zh.hlist">
 													<div class="modules-content ma-1" :key="index1">
@@ -349,16 +349,8 @@ export default {
 				zd:'jgzjzzh',
 				text:'户监管资金账号'
 			},{
-				zd:'sqsrjy',
-				text:'户上期收入结余',
-				dw:'万元'
-			},{
 				zd:'bqsrfs',
-				text:'户本期收入',
-				dw:'万元'
-			},{
-				zd:'bqsrjy',
-				text:'户本期收入结余',
+				text:'户收入金额',
 				dw:'万元'
 			}]
 		};
@@ -390,9 +382,11 @@ export default {
 		async init() {
 			await this.getYwdyFn(async ()=>{
 				await this.getDetailDataFn(async ()=>{
-					await this.getZjlbFn(async ()=>{
-						this.btnTypeFn()
-						this.provinceData = provinceList.provinceList;
+					await this.xzqhByBdcdyh(async()=>{
+						await this.getZjlbFn(async ()=>{
+							this.btnTypeFn()
+							this.provinceData = provinceList.provinceList;
+						})
 					})
 				})
 			})
@@ -410,6 +404,27 @@ export default {
 				}).catch(async err => {
 					await this.$loading.hide();
 				});
+		},
+		//不动产单元号查询省/市/区县
+		async xzqhByBdcdyh(callback){
+			await this.$api.xzqhByBdcdyh({bdcdyh:this.ywData.yd_f.zhlist[0].hlist[0].hdjdydm}).then(res=>{
+				if(this.ywData.yd_f.qx&&this.ywData.yd_f.qx.length==6&&typeof +this.ywData.yd_f.qx == 'number'){
+					this.ywData.yd_f.sheng = this.ywData.yd_f.qx.substring(0,2)+'0000';
+					this.ywData.yd_f.shi = this.ywData.yd_f.qx.substring(0,4)+'00';
+					this.ywData.yd_f.qx = this.ywData.yd_f.qx.substring(0,6)+'';
+				}else{
+					this.ywData.yd_f.sheng = res.sh1dm?res.sh1dm:'';
+					this.ywData.yd_f.shi = res.sh2dm?res.sh2dm:'';
+					this.ywData.yd_f.qx = res.qxdm?res.qxdm:'';
+				}
+				if(callback){
+					callback();
+				}
+			}).catch(err=>{
+				if(callback){
+					callback();
+				}
+			})
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
