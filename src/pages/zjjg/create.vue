@@ -299,7 +299,7 @@
 														<v-card outlined>
 															<v-card-text class="pa-1 pb-3 pt-1">
 																<v-row class="pa-0 ma-0">
-																	<lpb type="read" :data="$bit.housesGroupFn(zh.hlist)" tip="点击房号可查看详细" :tipzd="[{zd:'hh',text:'户号'},{zd:'zl',text:'户坐落'},{zd:'jgzjzzh',text:'户监管资金账号'},{zd:'jgzjzje',text:'户监管资金额',dw:'万元'}]"></lpb>
+																	<lpb type="read" :data="$bit.housesGroupFn(zh.hlist)" tip="点击房号可查看详细" :tipzd="[{zd:'hh',text:'户号'},{zd:'zl',text:'户坐落'}]"></lpb>
 																</v-row>
 															</v-card-text>
 														</v-card>
@@ -894,7 +894,8 @@ export default {
 		//2.项目监管资金额  自动汇总：幢的监管资金金额之和
 		//3.幢监管资金账号 自动生成：项目账号-幢号（后台返回）
 		//4.户监管资金额  幢按面积分摊到户
-		jgzjzjeChangeFn(){
+		//20210712 幢上资金汇总，不分摊到户
+		jgzjzjeChangeFn1(){
 			let xmjgzjzje = 0;
 			this.ywData.yd_f.zhlist.forEach(zh=>{
 				xmjgzjzje += (zh.jgzjzje?+zh.jgzjzje:0);
@@ -906,6 +907,14 @@ export default {
 				zh.hlist.forEach(h=>{
 					h.jgzjzje = ((Math.ceil((+(+mjdj*(h.jzmj?+h.jzmj:0)).toFixed(3))*100))/100)+'';
 				})
+			})
+			this.ywData.yd_f.jgzjzje = xmjgzjzje;
+			console.log(this.ywData)
+		},
+		jgzjzjeChangeFn(){
+			let xmjgzjzje = 0;
+			this.ywData.yd_f.zhlist.forEach(zh=>{
+				xmjgzjzje += (zh.jgzjzje?+zh.jgzjzje:0);
 			})
 			this.ywData.yd_f.jgzjzje = xmjgzjzje;
 			console.log(this.ywData)
