@@ -74,7 +74,8 @@
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" disabled v-model="gr.grqch"></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业统一信用代码" auto-grow disabled v-model="gr.zjhm"></bit-input></v-col>
 													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="企业资质等级" v-model="gr.zzzjhm" :items="[{dickey:'暂定二级',dicvalue:'暂定二级'},{dickey:'主建',dicvalue:'主建'},{dickey:'从建',dicvalue:'从建'}]" itemValue="dickey" itemText="dicvalue"></bit-select></v-col> -->
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业资质证书号码" auto-grow v-model="gr.zzzjhm" disabled></bit-input></v-col>
+													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业资质等级" auto-grow v-model="gr.zzzjqc" ></bit-input></v-col> -->
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业资质证书号码" auto-grow v-model="gr.zzzjhm" disabled ></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效开始日期"  auto-grow v-model="gr.zzsx1rq" clearable :today="false" disabled></bit-date></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效结束日期"  auto-grow v-model="gr.zzsx2rq" clearable :today="false" disabled></bit-date></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" auto-grow v-model="gr.qydhhm" disabled></bit-input></v-col>
@@ -699,44 +700,26 @@
 						</div>
 						<div class="modules-div">
 							<v-card flat>
-							<!-- <div class="bit-title"><bit-title title="土地抵押情况"></bit-title></div>
-							<div class="modules-content" style="margin-bottom: 0px;">
-								<v-card outlined>
-									<v-card-text class="pa-2 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
-											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="抵押物分类" :disabled="!canEdit" v-model="dywfl" :items="$selectList.dywfl"  item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人" :disabled="!canEdit" v-model="dyrqc" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人" :disabled="!canEdit" v-model="dyqr" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构" :disabled="!canEdit" v-model="dydjjgqc" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="抵押登记日期" :disabled="!canEdit" v-model="dydjrq" :today="false"></bit-date></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行起始日期" :disabled="!canEdit" v-model="zwlxqzrq" :today="false"></bit-date></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行终止日期" :disabled="!canEdit" v-model="zwlxzzrq" :today="false"></bit-date></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期" :disabled="!canEdit" v-model="dyqrtyrq" :today="false"></bit-date></v-col>
-										</v-row>
-									</v-card-text>
-								</v-card>
-							</div> -->
-							<div class="modules-content">
-								<div class="bit-title"><bit-title title="抵押情况"></bit-title></div>
-								<div style="margin-top: 10px;" v-for="(ysjbqkdy, index) in ysjbqkData" :key="'index15_' + index">
-									<v-card outlined >
-										<v-card-text class="pa-2 pb-3 pt-1">
-											<v-row class="pa-0 ma-0">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="抵押物分类" :disabled="!canEdit" v-model="ysjbqkdy.dywfl" :items="$selectList.dywfl"  item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人" :disabled="!canEdit" v-model="ysjbqkdy.dyrqc" clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人" :disabled="!canEdit" v-model="ysjbqkdy.dyqr" clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构" :disabled="!canEdit" v-model="ysjbqkdy.dydjjgqc" clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="抵押登记日期" :disabled="!canEdit" v-model="ysjbqkdy.dydjrq" :today="false"></bit-date></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行起始日期" :disabled="!canEdit" v-model="ysjbqkdy.zwlxqzrq" :today="false"></bit-date></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行终止日期" :disabled="!canEdit" v-model="ysjbqkdy.zwlxzzrq" :today="false"></bit-date></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期" :disabled="!canEdit" v-model="ysjbqkdy.dyqrtyrq" :today="false"></bit-date></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" v-model="ysjbqkdy.xh"></bit-input></v-col>
-											</v-row>
-										</v-card-text>
-									</v-card>
+								<div class="modules-content">
+									<div class="bit-title"><bit-title title="抵押情况"></bit-title></div>
+									<div style="margin-top: 10px;" v-for="(ysjbqkdy, index) in ysjbqkData" :key="'index15_' + index">
+										<v-card outlined >
+											<v-card-text class="pa-2 pb-3 pt-1">
+												<v-row class="pa-0 ma-0">
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="抵押物分类" :disabled="!canEdit" v-model="ysjbqkdy.dywfl" :items="$selectList.dywfl"  item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人" :disabled="!canEdit" v-model="ysjbqkdy.dyrqc" clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人" :disabled="!canEdit" v-model="ysjbqkdy.dyqr" clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构" :disabled="!canEdit" v-model="ysjbqkdy.dydjjgqc" clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="抵押登记日期" :disabled="!canEdit" v-model="ysjbqkdy.dydjrq" :today="false"></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行起始日期" :disabled="!canEdit" v-model="ysjbqkdy.zwlxqzrq" :today="false"></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行终止日期" :disabled="!canEdit" v-model="ysjbqkdy.zwlxzzrq" :today="false"></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期" :disabled="!canEdit" v-model="ysjbqkdy.dyqrtyrq" :today="false"></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" v-model="ysjbqkdy.xh"></bit-input></v-col>
+												</v-row>
+											</v-card-text>
+										</v-card>
+									</div>
 								</div>
-							</div>
 							</v-card>
 						</div>
 				</v-form>
@@ -790,14 +773,14 @@
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="item.lh" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="item.zl" auto-grow clearable></bit-input></v-col>
-											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="有无实行价格备案" :disabled="!canEdit" v-model="item.ywjgba" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select></v-col> -->
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否实行价格备案" :disabled="!canEdit" v-model="sfsxjgba" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案文件号" :disabled="!canEdit" v-model="item.jgbawh" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案批准部门" :disabled="!canEdit" v-model="item.jgpzbm" clearable></bit-input></v-col>
 											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案特别说明" :disabled="!canEdit" v-model="item.tbsm" clearable></bit-input></v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的住宅均价" :disabled="!canEdit" v-model="item.pzzzjj" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的商业均价" :disabled="!canEdit" v-model="item.pzsyjj" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的办公均价" :disabled="!canEdit" v-model="item.pzbgjj" clearable></bit-input></v-col>
-											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的车库均价" :disabled="!canEdit" v-model="ysjbqk.$bit" clearable></bit-input></v-col> -->
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的车库均价" :disabled="!canEdit" v-model="item.shm" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的车位均价" :disabled="!canEdit" v-model="item.pzcwjj" clearable></bit-input></v-col>
 											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的其他" :disabled="!canEdit" v-model="ysjbqk.$bit" clearable></bit-input></v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的其他均价" :disabled="!canEdit" v-model="item.pzqtjj" clearable></bit-input></v-col>
@@ -1136,6 +1119,7 @@
 						<v-card flat>
 						<div class="bit-title"><bit-title title="物业服务情况说明"></bit-title></div>
 							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否实行前期物业管理" :disabled="!canEdit" v-model="qqwygl" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业全称" :disabled="!canEdit" v-model="wyfwqy.dwqch" auto-grow clearable></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业信用代码"  :disabled="!canEdit" v-model="wyfwqy.zjhm" auto-grow clearable></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业选聘单位" :disabled="!canEdit" v-model="wyxpqy.dwqch" auto-grow clearable></bit-input></v-col>
@@ -1640,6 +1624,8 @@ export default {
 				}]
 			}],
 			dwList:[],
+			sfsxjgba:'是',
+			qqwygl:'是',
 			wybabm:{
 				dwlb:"物业备案部门"
 			},
@@ -1976,6 +1962,8 @@ export default {
 						}
 					}
 					this.getBusinessData('开发企业',adwxx.grqch,adwxx.zjlb,adwxx.zjhm);
+					
+					
 					
 				    console.log("businessinfo信息",res1.businessinfo.ysfaInfo);
 					if(res1.businessinfo.ysfaInfo==undefined){

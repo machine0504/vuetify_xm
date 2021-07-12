@@ -1378,7 +1378,7 @@ export default {
           //经纪企业
           await this.$http
             .post("/qx/tree/getGrantMenus", {
-              xtmc: '一体化',
+              xtmc: this.$xtmc,
             })
             .then((res) => {
               //菜单+路由

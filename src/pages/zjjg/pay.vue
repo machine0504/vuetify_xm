@@ -423,6 +423,7 @@ export default {
 			let arr =  [33927,33934,33941,33948,]
 			let arr2 = [33955,33962]
 		},
+       
 		//获取开户行列表
 		initYinhang(){
 			return this.$http.post('/v2/business/query/queryDwListInfoByDwlb',{dwlb:'银行'})
