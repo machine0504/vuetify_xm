@@ -65,12 +65,9 @@
 				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
+					<span style="width: 0 !important;"></span>
 					<!-- 撤件 -->
-					<template v-if="lcArr.indexOf(item.hdmc)!=-1&&isFQR(item)&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))">
-						<!-- <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="cancelFn(item)">
-							取消
-							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-						</v-btn> -->
+					<template v-if="lcArr.indexOf(item.hdmc)!=-1&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))">
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="revokeFn(item)">
 							撤件
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
@@ -147,7 +144,6 @@ export default {
 	},
 	created() {},
 	async mounted() {
-		console.log(11)
 		await listHistoryFn.init(this)
 	},
 	methods: {
@@ -230,54 +226,7 @@ export default {
 					}
 				}
 			}
-		},
-		//发起人
-		//20200928 发起人 可取消撤回 判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
-		isFQR(item) {
-			let isFQR = false;
-			if (this.lcArr.indexOf(item.hdmc)!=-1 && (item.hddyxh == '15781' || item.hddyxh == '15931')) {
-				//预售\现售许可业务单独判断
-				let grqch = item.jd_grqch;
-				let zjhm = item.jd_zjhm;
-				if (this.grInfo.dqdwlb == '开发企业' && grqch && grqch != null && zjhm && zjhm != null) {
-					if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm) {
-						isFQR = true;
-					}
-				}
-			} else if (item.xgrdwqc&&item.xgrqc&&item.xgrzjhm&&item.xgrdwjs) {
-				let grqch = item.xgrqc;
-				let zjhm = item.xgrzjhm;
-				let qllb = item.hdczqllb;
-				let dwlb = item.xgrdwjs;
-				let dwqch = item.xgrdwqc;
-				if (qllb != '限制权') {
-					if(qllb == '抵押权'&&item.xgr&&item.sjywmc.indexOf('注销')==-1){
-						if(item.xgr.jd_xgr){
-							dwlb = item.xgr.jd_xgr.dwlb;
-							dwqch = item.xgr.jd_xgr.dwqch;
-							grqch = item.xgr.jd_xgr.grqch;
-							zjhm = item.xgr.jd_xgr.zjhm;
-						}else{
-							dwlb = item.xgr.yd_xgr.dwlb;
-							dwqch = item.xgr.yd_xgr.dwqch;
-							grqch = item.xgr.yd_xgr.grqch;
-							zjhm = item.xgr.yd_xgr.zjhm;
-						}
-						
-					}
-					if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm && dwlb == this.grInfo.dwinfo.dwlb && dwqch == this.grInfo.dwinfo.dwqch) {
-						isFQR = true;
-					}
-				} else {
-					if (this.grInfo.dwinfo && (this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
-						isFQR = true;
-					}
-				}
-			} else {
-				isFQR = false;
-			}
-			return isFQR;
-		},
+		}
 	}
 };
 </script>

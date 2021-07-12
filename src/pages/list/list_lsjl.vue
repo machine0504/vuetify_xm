@@ -50,28 +50,28 @@
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
 						<span style="width: 0 !important;"></span>
-						<template v-if="isFQRFn(item)&&versionType.indexOf('盐城')!=-1">
+						<template v-if="item.isFQR=='是'&&versionType.indexOf('盐城')!=-1">
 							<template v-if="item.hdmc == '申请'&&item.llywmc.indexOf('预售许可')==-1&&item.llywmc.indexOf('现售许可')==-1">
 								<v-btn class="ml-1 l0" color="error" @click="revokeFn2(item)" >
 									撤件
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 								</v-btn>
 							</template>
-							<template v-if="(lcArr.indexOf(item.hdmc)!=-1&&item.llywmc.indexOf('预售许可')==-1&&item.llywmc.indexOf('现售许可')==-1) && ((item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是')))">
+							<template v-if="(lcArr.indexOf(item.hdmc)!=-1&&item.llywmc.indexOf('预售许可')==-1&&item.llywmc.indexOf('现售许可')==-1) && ((item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是'))||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))">
 								<v-btn class="ml-1 l0" color="error" @click="revokeFn2(item)" >
 									撤件
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 								</v-btn>
 							</template>
 						</template>
-						<template v-if="isFQRFn(item)&&versionType.indexOf('盐城')==-1">
+						<template v-if="item.isFQR=='是'&&versionType.indexOf('盐城')==-1">
 							<template v-if="item.hdmc == '申请'">
 								<v-btn class="ml-1 l0" color="error" @click="cancelFn(item)" >
 									取消
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 								</v-btn>
 							</template>
-							<template v-if="(item.hdmc == '受理') && ((item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是')))">
+							<template v-if="(item.hdmc == '受理') && ((item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是'))||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))">
 								<v-btn class="ml-1 l0" color="error" @click="revokeFn(item)" >
 									撤回
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -162,7 +162,7 @@ export default {
 					query: { ...this.searchData }
 				};
 				await this.$api.getHandleBussDataList(getData).then(async res => {
-					this.listData = [...this.listData, ...res.rows];
+					this.listData = [...this.listData, ...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn(val)?'是':'否'; return val})];
 					await this.$loading.hide();
 					this.listLoad = false;
 				});
@@ -207,7 +207,7 @@ export default {
 			await this.$api
 				.getHandleBussDataList(getData)
 				.then(async res => {
-					this.listData = res.rows;
+					this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn(val)?'是':'否'; return val});
 					this.listLoad = false;
 					if (btnFn) {
 						this.btnTypeFn();
