@@ -46,6 +46,7 @@
   </v-container>
 </template>
 <script>
+/*eslint-disable*/
 import QRCode from "qrcodejs2";
 export default {
   data() {
@@ -55,7 +56,7 @@ export default {
   },
   props: {
     ywxh: {
-      type: String,
+      type: String|Number
     },
     ywbh: {
       type: String,
