@@ -27,10 +27,10 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务名称" ></bit-input>
+												<bit-input disabled auto-grow label="业务名称" v-model='saveObj.hd.llywmc'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务编号" ></bit-input>
+												<bit-input disabled auto-grow label="业务编号" v-model='saveObj.ywbh'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -57,31 +57,31 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="企业名称" v-model='dwinfoData.dwqch' ></bit-input>
+												<bit-input disabled auto-grow label="企业名称" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="企业信用代码" v-model='dwinfoData.zjhm'></bit-input>
+												<bit-input disabled auto-grow label="企业信用代码" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="备案证书编号" v-model='dwinfoData.zjhm'></bit-input>
+												<bit-input disabled auto-grow label="备案证书编号" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="企业地址" v-model='dwinfoData.dz'></bit-input>
+												<bit-input disabled auto-grow label="企业地址"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="企业电话号码" v-model='dwinfoData.lxdh'></bit-input>
+												<bit-input disabled auto-grow label="企业电话号码"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表全称"  v-model='dwinfoData.fddbr.grqch'></bit-input>
+												<bit-input disabled auto-grow label="法人代表全称"  ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表身份证号码" v-model='dwinfoData.fddbr.zjhm'></bit-input>
+												<bit-input disabled auto-grow label="法人代表身份证号码"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表地址" v-model='dwinfoData.fddbr.dz'></bit-input>
+												<bit-input disabled auto-grow label="法人代表地址" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表电话号码" v-model='dwinfoData.fddbr.lxdh'></bit-input>
+												<bit-input disabled auto-grow label="法人代表电话号码" ></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -96,10 +96,10 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="代理人全称" v-model='grInfo.grqch'></bit-input>
+												<bit-input disabled auto-grow label="代理人全称" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input  v-model='grInfo.zjhm' disabled auto-grow label="代理人身份证号码" ></bit-input>
+												<bit-input   disabled auto-grow label="代理人身份证号码" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="代理人资格证书编号" ></bit-input>
@@ -108,7 +108,7 @@
 												<bit-input  disabled auto-grow label="代理人地址" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input v-model='grInfo.lxdh' disabled auto-grow label="代理人电话号码" ></bit-input>
+												<bit-input  disabled auto-grow label="代理人电话号码" ></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -126,14 +126,15 @@
 				</v-tab>
 				<v-tab-item value="tab_xm_1" key="tab_xm_1">
 					<div class="modules-div">
+						<v-form ref="submitform" lazy-validation>
 						<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												 <bit-date auto-grow date label="协议开始时间" ></bit-date>
+												 <bit-date auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.businessinfo.qlqsrq'></bit-date>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												 <bit-date auto-grow date label="协议结束时间" ></bit-date>
+												 <bit-date auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.businessinfo.qljsrq'></bit-date>
 											</v-col>
 									        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-input
@@ -143,6 +144,7 @@
 													label="委托售价"
 													suffix="元"
 													:rules="formRules.moneyRules"
+													v-model='saveObj.businessinfo.CJJG'
 												></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -156,6 +158,8 @@
 									</v-card-text>
 								</v-card>
 					
+					
+					</v-form>
 					</div>
 				</v-tab-item>
 			</template>
@@ -211,65 +215,62 @@ export default {
 
 				saveObj:{
 
-				}
+				},
+				ywdy:null,
+				
         }
     },
-	mounted(){
+	async mounted(){
+		this.$loading.show()
+		//获取ywdy
+		this.ywdy = await this.getYwdy()
 		this.ywbh = this.$route.query.ywbh
-		    this.getDwInfo(()=>{
-				this.saveDate(()=>{
-                     this.btnTypeFn()
-				})
-				
-              
-			})
-			
+		//获取回显信息
+	    this.saveObj =  await this.initYw()
+	
+		this.btnTypeFn()
 		},
 	methods:{
+         //获取业务信息
+		 initYw(){
+			 return this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''})
+		 },
+		//二维码关闭按钮
         async close(data){
 			this.qianZiScan=data
 			//this.$bit.router.replace('/list_lsjl');
 			await this.refreshFn();
 		},
+		//页面刷新函数
         async refreshFn(){
 		},
+		//生产tab数组
         initTabFn(refTab){
 			if(this.tabArr.indexOf(refTab)==-1){
 				this.tabArr.push(refTab);
 			}
 			return '';
 		},
-		saveDate(callback){
-			let obj = {
-				qymc:this.dwinfoData.dwqch,
-				bazsbh:this.dwinfoData.zzzjhm,
-				qyxydm:this.dwinfoData.zjhm,
-				qydz:this.dwinfoData.dz,
-				qydhhm:this.dwinfoData.fddbr.lxdh,
-				frdbqc:this.dwinfoData.fddbr.grqch,
-				frdbsfzhm:this.dwinfoData.fddbr.zjhm,
-				frdbdz:this.dwinfoData.fddbr.dz,
-				frdbdhhm:this.dwinfoData.fddbr.lxdh,
-				dlrqc:this.grInfo.grqch,
-				dlrsfzhm:this.grInfo.zjhm,
-				dlrdz:'',
-				dlrdhhm:this.grInfo.lxdh,
-				ywbh:this.ywbh
-
-			}
-			this.$http.post('/v2/business/cq/saveData',obj).then(res=>{
-
-			})
+		//获取业务定义数组
+		getYwdy(){
+			return this.$api.getYwdy({ ywmcxh: 18705 })
 		},
-		//按钮判断
+		//生产按钮，以及页面样式大小生成
 		btnTypeFn(){
+			console.log('111')
 				this.btnType = {
 					btns:[
 						{
 							str: `保存`,
 							color: '#FF9652',
 							fn: async () => {
-                               
+                               if(this.$refs.submitform.validate()){
+								   this.$http.post('/v2/business/cq/saveData',{ywbh:this.ywbh,businessV2VO:this.saveObj,ywxh:18705,ywxlxh:18701}).then(res=>{
+									   this.$message.success('保存信息成功')
+								   })
+							   }else{
+								    this.$message.error('必填信息未填写完整，或格式错误')
+							   }
 							}
 						},
 						{
@@ -277,8 +278,8 @@ export default {
 							color: '#FF9652',
 							fn: async () => {
 							let shareConfig={
-								config1: '中介人邀请您授权房源发布:',
-								config2: this.grInfo.grqch,
+								config1: `中介人${ this.grInfo.grqch}邀请您授权房源发布:`,
+								config2: '房源发布',
 								config11: '业务编号:',
 								config22: this.ywbh,
 								config3: `请权利人使用APP应用扫描此二维码`
@@ -292,11 +293,10 @@ export default {
 								// 		this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
 								// }else{
                                 //   await this.$bit.bitFaceSignUpload(this.ywbh,'11111').then(res=>{
-
 								//    })
 								// }
 									
-							this.$bit.shareCodeFn(shareConfig, 'list_clf_fb', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=${15777}&ywbh=${this.ywbh}`)
+							this.$bit.shareCodeFn(shareConfig, 'list_clf_fb', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=${18705}&ywbh=${this.ywbh}`)
 							}
 						}
 					]
@@ -310,15 +310,7 @@ export default {
 			},0)
 		},
 
-		//获取单位信息
-		async getDwInfo(callback){
-			await this.$api.getDwInfo({dwqch:this.grInfo.dwinfo.dwqch,zjhm:this.grInfo.dwinfo.zjhm?this.grInfo.dwinfo.zjhm:''},{errorHandle:false}).then(res=>{
-				this.dwinfoData = res?res:{};
-			})
-			if(callback){
-				callback();
-			}
-		},
+		
     }
 	
 	

@@ -338,9 +338,53 @@ function userRouter(res, grlb, typeArray, shzt) {
                                     Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                                 }
                             } else if (sunItem.llywmc.indexOf('房源发布')!=-1){
-                                    Vue.prototype.$http.post('/v2/business/cq/getYwbh',{ywdyxh:'18700',ywxlxh:'18701'}).then(res=>{
-                                        Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh='+res)
-                                    });
+                                //由于房源发布点击按钮就要生成ywbh
+                                    Vue.prototype.$http.post('/v2/business/cq/getYwbh',{ywdyxh:'18705',ywxlxh:'18701'}).then(async res=>{
+                                        //Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh='+res)
+                                        let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
+                                        let ywbha = res
+                                        let data =  await Vue.prototype.$bit.modulesDataFn({})
+                                            let jingjiqiye  = {
+                                                qllb: '',
+                                                grlb: dw.dwlb,
+                                                grqch: dw.dwqch,
+                                                zjlb: dw.zjlb,
+                                                zjhm: dw.zjhm,
+                                                lxdh: dw.fddbr.lxdh ? dw.fddbr.lxdh : '',
+                                                dz: dw.dz ? dw.dz : '',
+                                                grxh:dw.fddbr.grxh,
+                                                dwxh: dw.dwxh,
+                                                grxx:[{
+                                                    dwxh: dw.dwxh,
+                                                    qllb: '',
+                                                    grlb: '法定代表人',
+                                                    grqch: dw.fddbr.grqch,
+                                                    zjlb:  dw.fddbr.zjlb,
+                                                    zjhm: dw.fddbr.zjhm,
+                                                    lxdh: dw.fddbr.lxdh ? dw.fddbr.lxdh : '',
+                                                    grxh:dw.fddbr.grxh,
+                                                    dz: dw.fddbr.dz ? dw.fddbr.dz : '',},
+                                                    {
+                                                        qllb: '',
+                                                        grlb: '代理人',
+                                                        grqch: grInfo.grqch,
+                                                        zjlb: grInfo.zjlb,
+                                                        zjhm: grInfo.zjhm,
+                                                        lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+                                                        dz: grInfo.dz ? grInfo.dz : '',
+                                                        grxh:grInfo.grxh
+                                                    }
+                                                ]
+                                            }
+                                         
+                                            data.yd_gr.push(jingjiqiye)
+                                            data.ywbh = ywbha
+                                            data.hd.ywxlxh = '18701'
+                                            
+                                            let isGo = await Vue.prototype.$http.post('/v2/business/cq/saveData',{ywbh:ywbha,businessV2VO:data,ywxh:18705,ywxlxh:18701})
+                                    
+                                            if(isGo){Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh='+ywbha)}else{}
+                                        });
                                    
                             }
                         }
