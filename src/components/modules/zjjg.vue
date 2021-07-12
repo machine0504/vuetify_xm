@@ -215,7 +215,7 @@ export default {
 		async getDwListByDwlb(){
 			await this.$loading.show();
 			await this.$api.getDwListByDwlb({dwlb:'监管银行'}).then(async res=>{
-				this.jgyhData = [{dwqch:'请选择监管银行',dwxh:''},...res];
+				this.jgyhData = [{dwqch:'请选择监管银行',khyh:'请选择监管银行',dwxh:''},...res];
 				this.show = true;
 				await this.$loading.hide();
 			})
