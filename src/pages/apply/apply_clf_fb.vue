@@ -309,25 +309,23 @@ export default {
 							str: `分享二维码给权利人`,
 							color: '#FF9652',
 							fn: async () => {
-							let shareConfig={
-								config1: `中介人${ this.grInfo.grqch}邀请您授权房源发布:`,
-								config2: '房源发布',
-								config11: '业务编号:',
-								config22: this.ywbh,
-								config3: `请权利人使用APP应用扫描此二维码`
+							if(this.$refs.submitform.validate()){
+								this.$http.post('/v2/business/cq/saveData',{ywbh:this.ywbh,businessV2VO:this.saveObj,ywxh:18705,ywxlxh:18701}).then(async res=>{
+										let shareConfig={
+											config1: `中介人${ this.grInfo.grqch}邀请您授权房源发布:`,
+											config2: '房源发布',
+											config11: '业务编号:',
+											config22: this.ywbh,
+											config3: `请权利人使用APP应用扫描此二维码`
+							                         }   
+							    this.$bit.shareCodeFn(shareConfig, '/list_clf_fb', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=${18705}&ywbh=${this.ywbh}`,false)
+									
+								})
+							}else{
+								this.tab =  'tab_xm_1'
+								this.$message.error('必填信息未填写完整，或格式错误')
 							}
-                                //  if(this.$bit.deviceType=='PC'){
-								// 	 this.confirmData = {
-								// 		 isYD:true
-								// 	 }
-								// 		this.qianZiScan=true
-								// 		this.signType=1
-								// 		this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
-								// }else{
-                                //   await this.$bit.bitFaceSignUpload(this.ywbh,'11111').then(res=>{
-								//    })
-								// }
-							this.$bit.shareCodeFn(shareConfig, '/list_clf_fb', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=${18705}&ywbh=${this.ywbh}`,false)
+						
 							}
 						}
 					]

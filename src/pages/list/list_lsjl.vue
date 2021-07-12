@@ -378,7 +378,11 @@ export default {
 				} else if (item.llywmc.indexOf('现售许可') != -1) {
 					this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				} else if(item.llywmc.indexOf("房源发布")!=-1){
-					this.$bit.router.push('/detail_clf_fb', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					if(item.zl==null){
+                      this.$bit.router.push('/apply_clf_fb', { ywbh: item.ywbh});
+					}else{
+                      this.$bit.router.push('/detail_clf_fb', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					}
 				}else {
 					if (this.$bit.isStaffFn(item,item)==='是') {
 						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh });
