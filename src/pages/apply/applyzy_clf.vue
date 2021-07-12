@@ -778,7 +778,7 @@ export default {
 									}else{
 										console.log('6')
 										this.btnType = {
-											tip: `请确认以上信息,如实无误2!`,
+											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
 													str: `分享二维码给${this.configName.jdStr}`,
