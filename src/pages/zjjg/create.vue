@@ -291,7 +291,16 @@
 													<bit-input disabled auto-grow label="幢监管资金账号" v-model="zh.jgzjzzh"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow label="幢监管金额" suffix="万元" v-model="zh.jgzjzje" @change="jgzjzjeChangeFn"></bit-input-2>
+													<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow label="地上监管资金" suffix="万元/㎡" v-model="zh.dsjgzj" @change="jgzjzjeChangeFn"></bit-input-2>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled auto-grow label="地上面积" v-model="zh.dsmj" suffix="㎡"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow label="地下监管资金" suffix="万元/㎡" v-model="zh.dxjgzj" @change="jgzjzjeChangeFn"></bit-input-2>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled auto-grow label="地下面积" v-model="zh.dxmj" suffix="㎡"></bit-input>
 												</v-col>
 												<!-- 户数据 楼盘表 -->
 												<template>
@@ -299,7 +308,7 @@
 														<v-card outlined>
 															<v-card-text class="pa-1 pb-3 pt-1">
 																<v-row class="pa-0 ma-0">
-																	<lpb type="read" :data="$bit.housesGroupFn(zh.hlist)" tip="点击房号可查看详细" :tipzd="[{zd:'hh',text:'户号'},{zd:'zl',text:'户坐落'},{zd:'jgzjzzh',text:'户监管资金账号'},{zd:'jgzjzje',text:'户监管资金额',dw:'万元'}]"></lpb>
+																	<lpb type="read" :data="$bit.housesGroupFn(zh.hlist)" tip="点击房号可查看详细" :tipzd="[{zd:'hh',text:'户号'},{zd:'zl',text:'户坐落'}]"></lpb>
 																</v-row>
 															</v-card-text>
 														</v-card>
@@ -501,7 +510,6 @@ export default {
 				this.ywData = res;
 				console.log('获取的数据:',this.ywData)
 			})
-			console.log('楼盘表数据:',this.$bit.housesGroupFn(this.ywData.yd_f.zhlist[0].hlist))
 			if (callback) {
 				callback();
 			}
@@ -894,20 +902,18 @@ export default {
 		//2.项目监管资金额  自动汇总：幢的监管资金金额之和
 		//3.幢监管资金账号 自动生成：项目账号-幢号（后台返回）
 		//4.户监管资金额  幢按面积分摊到户
+		//20210712 幢上资金汇总，不分摊到户
+		//1请在幢表里增加二个字段：地上监管资金；地下监管资金。
+		//2监管资金总金额=地上监管资金（界面录）*地上面积（后台测绘成果）+地下监管资金（界面录）*地下面积（后台测绘成果）。
+		//3请把界面改成：31地上监管资金（录入）；32地下监管资金（录入）；33监管资金总金额（合计）。
 		jgzjzjeChangeFn(){
-			let xmjgzjzje = 0;
+			let xmdsjgzjzje = 0;
+			let xmdxjgzjzje = 0;
 			this.ywData.yd_f.zhlist.forEach(zh=>{
-				xmjgzjzje += (zh.jgzjzje?+zh.jgzjzje:0);
-				let hzmj = 0;
-				zh.hlist.forEach(h=>{
-					hzmj += (h.jzmj?+h.jzmj:0);
-				})
-				let mjdj = (zh.jgzjzje?+zh.jgzjzje:0)/(+hzmj);
-				zh.hlist.forEach(h=>{
-					h.jgzjzje = ((Math.ceil((+(+mjdj*(h.jzmj?+h.jzmj:0)).toFixed(3))*100))/100)+'';
-				})
+				xmdsjgzjzje += (zh.dsjgzj?(+zh.dsjgzj*(zh.dsmj?+zh.dsmj:0)):0);
+				xmdsjgzjzje += (zh.dxjgzj?(+zh.dxjgzj*(zh.dxmj?+zh.dxmj:0)):0);
 			})
-			this.ywData.yd_f.jgzjzje = xmjgzjzje;
+			this.ywData.yd_f.jgzjzje = Math.ceil(+(xmdsjgzjzje+xmdxjgzjzje)*100)/100;
 			console.log(this.ywData)
 		}
 	}
