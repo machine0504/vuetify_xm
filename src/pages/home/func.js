@@ -344,20 +344,10 @@ function userRouter(res, grlb, typeArray, shzt) {
                                         let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
                                         let ywbha = res
                                         let data =  await Vue.prototype.$bit.modulesDataFn({})
-                                            let jingjiren ={
-                                                qllb: '',
-                                                grlb: '代理人',
-                                                grqch: grInfo.grqch,
-                                                zjlb: grInfo.zjlb,
-                                                zjhm: grInfo.zjhm,
-                                                lxdh: grInfo.lxdh ? grInfo.lxdh : '',
-                                                dz: grInfo.dz ? grInfo.dz : '',
-                                                grxh:grInfo.grxh
-                                            }
                                             let jingjiqiye  = {
                                                 qllb: '',
-                                                grlb: '法定代表人',
-                                                grqch: dw.fddbr.grqch,
+                                                grlb: dw.dwlb,
+                                                grqch: dw.dwqch,
                                                 zjlb: dw.zjlb,
                                                 zjhm: dw.zjhm,
                                                 lxdh: dw.fddbr.lxdh ? dw.fddbr.lxdh : '',
@@ -365,18 +355,28 @@ function userRouter(res, grlb, typeArray, shzt) {
                                                 grxh:dw.fddbr.grxh,
                                                 dwxh: dw.dwxh,
                                                 grxx:[{
-                                                dwxh: dw.dwxh,
-                                                qllb: '',
-                                                grlb: '法定代表人',
-                                                grqch: dw.fddbr.grqch,
-                                                zjlb:  dw.fddbr.zjlb,
-                                                zjhm: dw.fddbr.zjhm,
-                                                lxdh: dw.fddbr.lxdh ? dw.fddbr.lxdh : '',
-                                                grxh:dw.fddbr.grxh,
-                                                dz: dw.fddbr.dz ? dw.fddbr.dz : '',}
+                                                    dwxh: dw.dwxh,
+                                                    qllb: '',
+                                                    grlb: '法定代表人',
+                                                    grqch: dw.fddbr.grqch,
+                                                    zjlb:  dw.fddbr.zjlb,
+                                                    zjhm: dw.fddbr.zjhm,
+                                                    lxdh: dw.fddbr.lxdh ? dw.fddbr.lxdh : '',
+                                                    grxh:dw.fddbr.grxh,
+                                                    dz: dw.fddbr.dz ? dw.fddbr.dz : '',},
+                                                    {
+                                                        qllb: '',
+                                                        grlb: '代理人',
+                                                        grqch: grInfo.grqch,
+                                                        zjlb: grInfo.zjlb,
+                                                        zjhm: grInfo.zjhm,
+                                                        lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+                                                        dz: grInfo.dz ? grInfo.dz : '',
+                                                        grxh:grInfo.grxh
+                                                    }
                                                 ]
                                             }
-                                            data.yd_gr.push(jingjiren)
+                                         
                                             data.yd_gr.push(jingjiqiye)
                                             data.ywbh = ywbha
                                             data.hd.ywxlxh = '18701'
