@@ -111,9 +111,9 @@
 						<v-icon>mdi-close</v-icon>
 					</v-btn>
 				</v-card-title>
-				<v-card-text v-if="(this.llywmc.indexOf('预售许可')) > -1 && (click_item.hdwzh == '首活动')">
+				<v-card-text v-if="(this.llywmc.indexOf('预售许可')) > -1 && (click_item.hdwzh == '首活动') && versionType.indexOf('盐城')!=-1">
 					<v-form ref="form" v-model="valid" >
-						<text-area-auto-complete  :rules="validateRules.NOEmpty" label="请输入预售许可证号" v-model="ysxkzh" />
+						<text-area-auto-complete  :rules="validateRules.NOEmpty" label="请输入预售许可证号:盐市房预字()第X号" v-model="ysxkzh" />
 					</v-form>
 				</v-card-text>
 				<v-card-text>
@@ -152,6 +152,7 @@
 			TextAreaAutoComplete
 		},
 		data: () => ({
+			versionType:window.baseConfig.versionType,
 			htbh: "",
 			zl: "",
 			ywbh: "",
@@ -258,14 +259,39 @@
 				this.$refs.form.validate();
 				// console.log("yjnr",!!this.yjnr);
 				if (this.valid) {
-					this.$ctt_workflow_submit(item.ywxh, item.ywbh, this.yjnr).then(resp => {
-						this.$message.success(this.$CT.OPER_SUCCESS);
-						this.dialog = false;
-						this.doFresh();
-					});
+					if(this.versionType.indexOf('盐城') > -1){
+						if(this.llywmc.indexOf('预售许可') > -1){
+							if(this.click_item.hdwzh == '首活动'){
+								if(this.ysxkzh){
+									this.$http.post("/saveYsxkzh",{ywbh:item.ywbh,ysxkzh:this.ysxkzh}).then(async res => {
+										this.tiTiaoData(item);
+									}).catch(async error => {
+										 await this.$loading.hide();
+										 console.log("222222");
+									});
+								}else{
+									this.$message.error("请输入预售许可证号！008ZYX");
+								}
+							}else{
+								this.tiTiaoData(item);
+							}
+						}else{
+							this.tiTiaoData(item);
+						}
+					}else{
+						this.tiTiaoData(item);
+					}
+					
 				} else {
 					this.$message.error(this.$CT.ERR_NULL_SPYJ);
 				}
+			},
+			async tiTiaoData(item){
+				this.$ctt_workflow_submit(item.ywxh, item.ywbh, this.yjnr).then(resp => {
+					this.$message.success(this.$CT.OPER_SUCCESS);
+					this.dialog = false;
+					this.doFresh();
+				});
 			},
 			//回退
 			huitui(item) {

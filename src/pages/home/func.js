@@ -302,6 +302,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                     fn: () => {
                         if (shzt === '已审核') {
                             console.log(sunItem)
+                            
                             console.log(sunItem.llywmc.indexOf('房源发布'))
                             let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
                             if (sunItem.llywmc.indexOf('现房') != -1) {
@@ -322,19 +323,6 @@ function userRouter(res, grlb, typeArray, shzt) {
                                     Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_qf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`);
                                 } else {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
-                                    Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
-                                }
-                            } else if (sunItem.llywmc.indexOf('存量房') != -1) {
-                                if (grInfo.dwinfo.dwlb == '经纪企业') {
-                                    let shareConfig = {
-                                        config3: `请分享二维码给卖方授权`
-                                    }
-                                    //Vue.prototype.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}`);
-                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`);
-                                } else {
-
-                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
-                                    console.log(sunItem.hddyymxh)
                                     Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                                 }
                             } else if (sunItem.llywmc.indexOf('房源发布')!=-1){
@@ -386,7 +374,20 @@ function userRouter(res, grlb, typeArray, shzt) {
                                             if(isGo){Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh='+ywbha)}else{}
                                         });
                                    
-                            }
+                            } else if (sunItem.llywmc.indexOf('存量房') != -1) {
+                                if (grInfo.dwinfo.dwlb == '经纪企业') {
+                                    let shareConfig = {
+                                        config3: `请分享二维码给卖方授权`
+                                    }
+                                    //Vue.prototype.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}`);
+                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`);
+                                } else {
+
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
+                                    console.log(sunItem.hddyymxh)
+                                    Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                                }
+                            } 
                         }
                         else {
                             Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
