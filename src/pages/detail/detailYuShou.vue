@@ -774,7 +774,7 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="item.lh" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="item.zl" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否实行价格备案" :disabled="!canEdit" v-model="sfsxjgba" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案文件号" :disabled="!canEdit" v-model="item.jgbawh" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案文件号" :disabled="!canEdit" v-model="item.jgbawh" @change="jgbawhChangeFn($event,item.jgbawh)" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案批准部门" :disabled="!canEdit" v-model="item.jgpzbm" clearable></bit-input></v-col>
 											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案特别说明" :disabled="!canEdit" v-model="item.tbsm" clearable></bit-input></v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的住宅均价" :disabled="!canEdit" v-model="item.pzzzjj" clearable></bit-input></v-col>
@@ -1124,7 +1124,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业信用代码"  :disabled="!canEdit" v-model="wyfwqy.zjhm" auto-grow clearable></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业选聘单位" :disabled="!canEdit" v-model="wyxpqy.dwqch" auto-grow clearable></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案部门" :disabled="!canEdit" v-model="wybabm.dwqch" auto-grow clearable></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案编号" :disabled="!canEdit" v-model="wybabm.zzzjhm" auto-grow clearable></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案编号" :disabled="!canEdit" v-model="wybabm.zzzjhm" @change="wybabmChangeFn($event,wybabm.zzzjhm)" auto-grow clearable></bit-input></v-col>
 							</v-row>
 						</v-card>
 					</div>
@@ -1710,6 +1710,20 @@ export default {
 		    this.itemsFWXX.tmdj =this.roundFun((items2.nsdj*items2.jzmj)/items2.tnjzmj,2);
 		    this.dialogFWXX = true;
 		},
+		async wybabmChangeFn(e, param){
+			if(param){
+				this.qqwygl='是';
+			}else{
+				this.qqwygl='否';
+			}
+		},
+		async jgbawhChangeFn(e, param){
+			if(param){
+				this.sfsxjgba='是';
+			}else{
+				this.sfsxjgba='否';
+			}
+		},
 		//销售方式改变
 		async xsfsChangeFn(e, param) {
 			console.log("销售方式", param);
@@ -1929,6 +1943,7 @@ export default {
 						this.zhlist[i].hlist = a
 						this.zxhItems=this.zhlist;
 						console.log('bbbb',this.zxhItems)
+						//this.getZjjgInfo(this.zhlist[i].zxh,this.zhlist[i]);
 						
 						for(let l = 0; this.zhlist[i].hlist.length > l; l++){
 							for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
@@ -1996,10 +2011,25 @@ export default {
 		},
 		//查询建设项目信息，自动赋值到本业务关联项目字段
 		async getJxsmInfo(xmParam) {
-			console.log("读取建设项目参数",xmParam);
+			console.log("读取建设项目参数",xmParam); 
 			await this.$http.post("getJsxmByXmmc", {"xmmc":xmParam}).then(async res => {
 				console.log("读取建设项目参数res",res);
 				
+				this.$loading.hide();
+				}).catch(async err => {
+					console.log("err");
+					await this.$loading.hide();
+				});
+		},
+		//查询资金监管信息，自动赋值到本业务关联字段
+		async getZjjgInfo(zxh,zh_1) {
+			await this.$http.post("getZjjgxxByYwbh", {"zxh":zxh,"ywbh":this.ywbh}).then(async res => {
+				console.log("读取资金监管参数res",res);
+				if(res.zjjg){
+					zh_1.zjjgyhqch=res.zjjg.zjjgyhqch;
+					zh_1.jgzjzzh=res.zjjg.jgzjzzh;
+					zh_1.zjjgxybh=res.zjjg.zjjgxybh;
+				}
 				this.$loading.hide();
 				}).catch(async err => {
 					console.log("err");

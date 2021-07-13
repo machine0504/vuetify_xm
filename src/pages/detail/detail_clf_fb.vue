@@ -26,10 +26,10 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务名称" ></bit-input>
+												<bit-input disabled auto-grow label="业务名称" v-model='infoObj.ywbh'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务编号" ></bit-input>
+												<bit-input disabled auto-grow label="业务编号" v-model='infoObj.hd.llywmc'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -56,19 +56,19 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="角色" ></bit-input>
+												<bit-input disabled auto-grow label="角色" v-model='geren.js'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="姓名" ></bit-input>
+												<bit-input disabled auto-grow label="姓名" v-model='geren.grqch'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="身份证号码" ></bit-input>
+												<bit-input disabled auto-grow label="身份证号码" v-model='geren.zjhm'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="地址" ></bit-input>
+												<bit-input disabled auto-grow label="地址" v-model='geren.dz'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="电话号码" ></bit-input>
+												<bit-input disabled auto-grow label="电话号码" v-model='geren.lxdh'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -82,31 +82,31 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="企业名称"  ></bit-input>
+												<bit-input disabled auto-grow label="企业名称" v-model='qiye.dwqch'></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+												<bit-input disabled auto-grow label="企业信用代码" v-model='qiye.zjhm'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="企业信用代码" ></bit-input>
+												<bit-input disabled auto-grow label="备案证书编号" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="备案证书编号"></bit-input>
+												<bit-input disabled auto-grow label="企业地址" v-model='qiye.dz'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="企业地址" ></bit-input>
+												<bit-input disabled auto-grow label="企业电话号码" v-model='qiye.lxdh'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="企业电话号码" ></bit-input>
+												<bit-input disabled auto-grow label="法人代表全称"  v-model='faren.grqch'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表全称"  ></bit-input>
+												<bit-input disabled auto-grow label="法人代表身份证号码" v-model='faren.zjhm'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表身份证号码"></bit-input>
+												<bit-input disabled auto-grow label="法人代表地址" v-model='faren.dz'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表地址" ></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表电话号码" ></bit-input>
+												<bit-input disabled auto-grow label="法人代表电话号码" v-model='faren.lxdh'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -121,19 +121,19 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="经纪人全称"></bit-input>
+												<bit-input disabled auto-grow label="经纪人全称" v-model='jingjiren.grqch'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input   disabled auto-grow label="经纪人身份证号码" ></bit-input>
+												<bit-input   disabled auto-grow label="经纪人身份证号码" v-model='jingjiren.zjhm'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="经纪人资格证书编号" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input  disabled auto-grow label="经纪人地址" ></bit-input>
+												<bit-input  disabled auto-grow label="经纪人地址" v-model='jingjiren.dz'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="经纪人电话号码" ></bit-input>
+												<bit-input  disabled auto-grow label="经纪人电话号码" v-model='jingjiren.lxdh'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -161,25 +161,25 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="不动产权证号" ></bit-input>
+												<bit-input disabled auto-grow label="不动产权证号"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="坐落" ></bit-input>
+												<bit-input disabled auto-grow label="坐落" v-model='budongchan.zl'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="登记时间" ></bit-input>
+												<bit-input disabled auto-grow label="登记时间" v-model='budongchan.zl'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="登记用途" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="不动产单元号" ></bit-input>
+												<bit-input disabled auto-grow label="不动产单元号" v-model='budongchan'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="不动产类型" ></bit-input>
+												<bit-input disabled auto-grow label="不动产类型"  v-model='budongchan.fwlx'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="不动产面积" ></bit-input>
+												<bit-input disabled auto-grow label="不动产面积" v-model='budongchan.jzmj'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="不动产用途" ></bit-input>
@@ -285,31 +285,36 @@ export default {
 				signType:null,
 				confirmData:{},
 
-				pdfData:null
+				pdfData:null,
+
+				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+
+				infoObj:{},
+                //回显对象信息
+				qiye:{},
+				geren:{},
+				faren:{},
+				jingjiren:{},
+
+				//房产信息
+				budongchan:{},
         }
     },
 	watch:{
         tab:function(){
 			if(this.tab=='tab_xy_1'){
-				//   this.pdfh5 = new Pdfh5('#pdf', {
-			    //    data: this.pdfData
-			    // });
 				setTimeout(()=>{
 				this.pdfh5 = new Pdfh5('#pdf', {
 			       data: this.pdfData
 			    });
 				},100)
-				
-			
 			}
 		}
 	},
-	mounted(){
-	       
+	async mounted(){
+	        await this.initInfo()
 			this.btnTypeFn()
 			this.initpdf()
-			 this.$http.get("/dictionary/getDic/fkyt")
-			 this.$http.get("/dictionary/getDic/fkjt")
 	
 		},
 	methods:{
@@ -329,15 +334,45 @@ export default {
 			}
 			return '';
 		},
+		initInfo(){
+			return new Promise((resolve,reject)=>{
+				 this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''}).then(res=>{
+					 this.infoObj = res
+					 try{
+                         this.infoObj.yd_gr.forEach(item=>{
+						  if(item.js== '经纪企业'){
+							  this.qiye = item
+						  }
+						  if(item.dwlb== '有房家庭'){
+                               this.geren = item.grxx[0]
+						  }
+					  })
+
+					    this.qiye.grxx.forEach(item=>{
+						  if(item.js =='法定代表人'){
+							  this.faren = item
+							  console.log(item)
+						  }
+						  if(item.js=='代理人'){
+                              this.jingjiren = item
+						  }
+					  })
+					  this.budongchan =  this.infoObj.yd_f.zhlist[0].hlist[0]
+					  }catch(e){
+
+					  }
+                      resolve()
+				 })
+			})
+		},
 		//pdf文件预览
 		initpdf(){
 			let url =''
 			if(window.location.href.indexOf('localhost')!=-1){
-				 url = window.baseConfig.baseUrl+'/export/file/download?id=52104&ywbh='+this.ywbh
+				 url = window.baseConfig.baseUrl+'/export/file/download?id=52104&ywbh='+this.$route.query.ywbh
 			}else{
-				 url =  '/export/file/download?id=52104&ywbh='+this.ywbh
+				 url =  '/export/file/download?id=52104&ywbh='+this.$route.query.ywbh
 			}
-			url='http://knwgwh.natappfree.cc/ii-ui/export/file/download?id=52104&ywbh=2021061100028'
 			//将获取到的文件流信息进行保存
 			axios.get(url, { responseType: 'arraybuffer'}).then(res => {
 				  this.pdfData = res.data
@@ -345,16 +380,25 @@ export default {
 		},
 		//按钮判断
 		btnTypeFn(){
-				this.btnType = {
+			    if(this.grInfo.dqdwlb=='经纪企业'){
+                   this.btnType = {
 					btns:[
 						{
 							str: `提交管理部门`,
 							color: '#FF9652',
 							fn: async () => {
+								this.$api.submitData({
+										ywbh: this.$route.query.ywbh,
+										yijian: '同意'
+									}).then(res=>{
+									this.$router.push('/index')
+								})
 							}
 						}
 					]
-			}
+			        }
+				}
+				
             this.isLoad = false;
 		    let timer = setTimeout(()=>{
 				clearTimeout(timer);
