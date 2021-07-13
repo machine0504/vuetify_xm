@@ -254,7 +254,7 @@
 												<bit-input :disabled="!canEditFn()" auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 disabled uppercase auto-grow  label="项目监管资金额" suffix="万元" v-model="ywData.yd_f.jgzjzje"></bit-input-2>
+												<bit-input-2 disabled uppercase auto-grow  label="项目监管资金" suffix="万元" v-model="ywData.yd_f.jgzjzje"></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select :disabled="!canEditFn()" label="开发贷款银行全称" v-model="ywData.yd_f.kfdkyhqc" @change="kfdkyhChangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch" returnItem noDefault></bit-select>
@@ -288,19 +288,14 @@
 													<bit-input disabled auto-grow label="幢坐落" v-model="zh.zl"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow label="幢监管资金账号" v-model="zh.jgzjzzh"></bit-input>
+													<bit-input-2 disabled uppercase auto-grow label="幢监管资金" suffix="万元" v-model="zh.jgzjzje"></bit-input-2>
+												</v-col>
+												
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow label="地上监管资金" suffix="万元/平米" v-model="zh.dsjgzj" @change="jgzjzjeChangeFn"></bit-input-2>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow label="地上监管资金" suffix="万元/㎡" v-model="zh.dsjgzj" @change="jgzjzjeChangeFn"></bit-input-2>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow label="地上面积" v-model="zh.dsmj" suffix="㎡"></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow label="地下监管资金" suffix="万元/㎡" v-model="zh.dxjgzj" @change="jgzjzjeChangeFn"></bit-input-2>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow label="地下面积" v-model="zh.dxmj" suffix="㎡"></bit-input>
+													<bit-input-2 :disabled="!canEditFn()" uppercase auto-grow label="地下监管资金" suffix="万元/平米" v-model="zh.dxjgzj" @change="jgzjzjeChangeFn"></bit-input-2>
 												</v-col>
 												<!-- 户数据 楼盘表 -->
 												<template>
@@ -907,13 +902,16 @@ export default {
 		//2监管资金总金额=地上监管资金（界面录）*地上面积（后台测绘成果）+地下监管资金（界面录）*地下面积（后台测绘成果）。
 		//3请把界面改成：31地上监管资金（录入）；32地下监管资金（录入）；33监管资金总金额（合计）。
 		jgzjzjeChangeFn(){
-			let xmdsjgzjzje = 0;
-			let xmdxjgzjzje = 0;
+			let xmjgzjzje = 0;
 			this.ywData.yd_f.zhlist.forEach(zh=>{
-				xmdsjgzjzje += (zh.dsjgzj?(+zh.dsjgzj*(zh.dsmj?+zh.dsmj:0)):0);
-				xmdsjgzjzje += (zh.dxjgzj?(+zh.dxjgzj*(zh.dxmj?+zh.dxmj:0)):0);
+				let zhdsjgzjzje = 0;
+				let zhdxjgzjzje = 0;
+				zhdsjgzjzje += (zh.dsjgzj?(+zh.dsjgzj*(zh.dsmj?+zh.dsmj:0)):0);
+				zhdxjgzjzje += (zh.dxjgzj?(+zh.dxjgzj*(zh.dxmj?+zh.dxmj:0)):0);
+				zh.jgzjzje = Math.ceil(+(zhdsjgzjzje+zhdxjgzjzje)*100)/100;
+				xmjgzjzje += zh.jgzjzje;
 			})
-			this.ywData.yd_f.jgzjzje = Math.ceil(+(xmdsjgzjzje+xmdxjgzjzje)*100)/100;
+			this.ywData.yd_f.jgzjzje = xmjgzjzje;
 			console.log(this.ywData)
 		}
 	}
