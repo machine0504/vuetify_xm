@@ -269,7 +269,8 @@
 												<bit-date :disabled="!canEditFn()" date :today="false" auto-grow label="开发贷款结束日期" placeholder="请选择日期" v-model="ywData.yd_f.kfdkjsrq"></bit-date>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-select-2 :disabled="!canEditFn()" label="按揭贷款银行全称" v-model="ywData.yd_f.ajdkyhqc" @change="ajdkyhchangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch"></bit-select-2>
+												<!-- <bit-select-2 :disabled="!canEditFn()" label="按揭贷款银行全称" v-model="ywData.yd_f.ajdkyhqc" @change="ajdkyhchangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch"></bit-select-2> -->
+												<bit-select :disabled="!canEditFn()" label="开发贷款银行全称" v-model="ywData.yd_f.ajdkyhqc" @change="ajdkyhchangeFn(arguments)"  :items="yhList" itemText="dwqch" itemValue="dwqch" returnItem noDefault></bit-select>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -887,9 +888,12 @@ export default {
 			this.ywData.yd_f.kfdkyhzjlb = arg[1].zjlb;
 			this.ywData.yd_f.kfdkyhzjhm = arg[1].zjhm;
 		},
-		//开发贷款银行change
+		//按揭贷款银行change
 		ajdkyhchangeFn(arg){
-			this.ywData.yd_f.ajdkyh = arg[1];
+			//this.ywData.yd_f.ajdkyh = arg[1];
+			this.ywData.yd_f.ajdkyhqc = arg[1].dwqch;
+			this.ywData.yd_f.ajdkyhzjlb = arg[1].zjlb;
+			this.ywData.yd_f.ajdkyhzjhm = arg[1].zjhm;
 		},
 		//幢 资金监管金额jgzjzjeChangeFn
 		//执行-研发-采集到设计-所有用户-商品房资金监管v20210708-1
@@ -901,6 +905,7 @@ export default {
 		//1请在幢表里增加二个字段：地上监管资金；地下监管资金。
 		//2监管资金总金额=地上监管资金（界面录）*地上面积（后台测绘成果）+地下监管资金（界面录）*地下面积（后台测绘成果）。
 		//3请把界面改成：31地上监管资金（录入）；32地下监管资金（录入）；33监管资金总金额（合计）。
+		//地上监管资金、地下监管资金是录入的，录入什么就存什么。幢监管资金、项目监管资金四舍五入到个位数。
 		jgzjzjeChangeFn(){
 			let xmjgzjzje = 0;
 			this.ywData.yd_f.zhlist.forEach(zh=>{
@@ -908,7 +913,7 @@ export default {
 				let zhdxjgzjzje = 0;
 				zhdsjgzjzje += (zh.dsjgzj?(+zh.dsjgzj*(zh.dsmj?+zh.dsmj:0)):0);
 				zhdxjgzjzje += (zh.dxjgzj?(+zh.dxjgzj*(zh.dxmj?+zh.dxmj:0)):0);
-				zh.jgzjzje = Math.ceil(+(zhdsjgzjzje+zhdxjgzjzje)*100)/100;
+				zh.jgzjzje = Math.round(+(zhdsjgzjzje+zhdxjgzjzje)/10000)*10000;
 				xmjgzjzje += zh.jgzjzje;
 			})
 			this.ywData.yd_f.jgzjzje = xmjgzjzje;
