@@ -1653,7 +1653,26 @@ export default {
 				this.isZXappear = true;
 				this.isDXappear = false;
 				console.log('切换',this.zxdw[0]);
-				if(!this.zxdw[0].zxfzr_gr[0]){
+				if(!this.zxdw[0]){
+					this.zxdw= [{
+						dwlb: "自销单位",
+						lx: {},
+						zxfr_gr:{
+							grlb: "自销法人",
+							lx:{
+								yddhhm:''
+							}
+						},
+						zxfzr_gr:[{
+							grxh:'',
+							grlb: "自销负责人",
+							lx:{
+								yddhhm:''
+							}
+						}]
+					}]
+				}
+				if(this.zxdw[0]){
 					this.zxdw[0].zxfzr_gr=[{
 						grxh:'',
 						grlb: "自销负责人",
@@ -1913,7 +1932,7 @@ export default {
 						}
 					}
 				    //this.getBusinessData('开发企业',adwxx.grqch,adwxx.zjlb,adwxx.zjhm);
-					//this.getDyInfo(adwxx.grqch,adwxx.zjhm,hxx.hdjdydm,res1.jd_f.zddm);
+					this.getDyInfo(adwxx.grqch,adwxx.zjhm,hxx.hdjdydm,res1.jd_f.zddm);
 					this.xzqhByBdcdyh(hxx.hdjdydm);
 					
 				    console.log("businessinfo信息",res1.businessinfo.ysfaInfo);
