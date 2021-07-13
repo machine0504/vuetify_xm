@@ -41,7 +41,12 @@ export default {
 					//北海根据情况 跳转不同链接
 					//北海不动产app扫描进入一体化
 					if(queObj.type=='scan'){
-						let replaceUrl = queObj.scanurl
+						// console.log(this.$route.fullPath)
+						// console.log(decodeURIComponent(this.$route.fullPath))
+						// let scanurl=decodeURIComponent(this.$route.fullPath).split('scanurl=')[1]
+						// console.log(scanurl)
+						let scanurl=queObj.scanurl.replace(/~/g,'&')
+						let replaceUrl = scanurl
 						await this.$bit.router.replace(replaceUrl);
 					}
 					//跳转房屋列表页面
