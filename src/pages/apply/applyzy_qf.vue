@@ -475,7 +475,6 @@ export default {
 							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
 						}
 						//不动产单元号为空或部位28位可修改
-						
 						if(!indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm||indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm.length!=28){
 							indexModulesData.hd.hdjdydmAbled = true;
 						}
