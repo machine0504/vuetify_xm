@@ -372,7 +372,7 @@ export default {
 				fukuanArr:[],
 
 				//幢数组
-				zhuang:[],
+				zhuang:null,
 
 			}
 		};
@@ -492,10 +492,12 @@ export default {
 		},
 		//获取业务详情
 		 getDetailDataFn(callback){
+			this.zhuang = []
 			return new Promise((reslove,rej)=>{
                this.$http.get('/v2/business/queryDetailData?ywbh='+this.ywbh).then(res=>{
 				this.ywData = res
 				this.ywxh = res.ywxh
+				
 				//将项目/个人信息取出来进行展示 防止因为缺失信息导致页面不显示或报错
 				try{
 						this.ywData.jd_gr.forEach(item=>{
@@ -529,12 +531,15 @@ export default {
 							}
 						//传值过来为两个数组，现在合并到一个数组上面去
 
-					    this.ywData.yd_f.zhlist.forEach(item=>{
+					   
+					})
+					 this.ywData.yd_f.zhlist.forEach(item=>{
 							 if(item.zjlb=='重点'){
 								 this.zhuang.push({...item,feisqzcjy:'',feibqzcfs:'',feibqzcjy:''})
 							 }
 						})
-						this.zhuang.forEach((item,index)=>{
+						
+					this.zhuang.forEach((item,index)=>{
 							this.ywData.yd_f.zhlist.forEach(itemt=>{
                               if(item.zl==itemt.zl&&itemt.zjlb=='非重点'){
 								  this.zhuang[index].feisqzcjy = itemt.sqzcjy
@@ -543,11 +548,11 @@ export default {
 							  }
 							})
 						})
-					})
 				}catch(e){
+
 				}
 				//上面执行完毕  执行promise reslove方法
-				reslove()
+				//reslove()
 			    }).catch(()=>{
 					rej()
 				})
