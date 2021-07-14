@@ -51,26 +51,28 @@
 							<div class="bit-title">
 										<bit-title title="权利人信息"></bit-title>
 							</div>
-							<div class="modules-content">
-								<v-card outlined>
-									<v-card-text class="pa-1 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
+							<div class="modules-content" >
+								<v-card outlined >
+									<v-card-text class="pa-1 pb-3 pt-1"  >
+										<template v-for='item in infoObj.yd_gr' >
+										<v-row class="pa-0 ma-0" :key='item.zjhm' v-if="item.dwlb=='有房家庭'">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="角色" v-model='geren.js'></bit-input>
+												<bit-input disabled auto-grow label="角色" v-model='item.grxx[0].js'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="姓名" v-model='geren.grqch'></bit-input>
+												<bit-input disabled auto-grow label="姓名" v-model='item.grxx[0].grqch'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="身份证号码" v-model='geren.zjhm'></bit-input>
+												<bit-input disabled auto-grow label="身份证号码" v-model='item.grxx[0].zjhm'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="地址" v-model='geren.dz'></bit-input>
+												<bit-input disabled auto-grow label="地址" v-model='item.grxx[0].dz'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="电话号码" v-model='geren.lxdh'></bit-input>
+												<bit-input disabled auto-grow label="电话号码" v-model='item.grxx[0].lxdh'></bit-input>
 											</v-col>
 										</v-row>
+										</template>
 									</v-card-text>
 								</v-card>
 							</div>
@@ -167,25 +169,22 @@
 												<bit-input disabled auto-grow label="坐落" v-model='budongchan.zl'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="登记时间" v-model='budongchan.zl'></bit-input>
+												<bit-input disabled auto-grow label="建筑结构" v-model='budongchan.zl'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="登记用途" ></bit-input>
+												<bit-input disabled auto-grow label="规划用途" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="不动产单元号" v-model='budongchan'></bit-input>
+												<bit-input disabled auto-grow label="房屋类型" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="不动产类型"  v-model='budongchan.fwlx'></bit-input>
+												<bit-input disabled auto-grow label="户型结构"  v-model='budongchan.fwlx'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="不动产面积" v-model='budongchan.jzmj'></bit-input>
+												<bit-input disabled auto-grow label="建筑面积" v-model='budongchan.jzmj'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="不动产用途" ></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="土地使用期限" ></bit-input>
+												<bit-input disabled auto-grow label="套内建筑面积" ></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -298,6 +297,14 @@ export default {
 
 				//房产信息
 				budongchan:{},
+
+                //当前房主是否同意
+				showbtntwo:false,
+
+				//所有房主是否同意
+				showsubmit:true,
+
+				userInfo:[]
         }
     },
 	watch:{
@@ -313,14 +320,44 @@ export default {
 	},
 	async mounted(){
 	        await this.initInfo()
+			await this.inttbtn()
 			this.btnTypeFn()
 			this.initpdf()
+		
 	
 		},
 	methods:{
         async close(data){
 			this.qianZiScan=data
 			await this.refreshFn();
+		},
+		inttbtn(){
+			return new Promise((resolve,reject)=>{
+               this.$http.post('/v2/business/getRightHolderConfirmData',{ ywbh: this.$route.query.ywbh},{bitload:false}).then(res=>{
+			    //判断当前用户是否同意
+				res.items.forEach(item=>{
+					if(item.zjhm == this.grInfo.zjhm){
+						if(item.qlrsfty =='同意'){
+							this.showbtntwo =true
+						}
+					}
+                     //判断所有用户是否同意
+					 this.userInfo.forEach(item=>{
+						 res.items.forEach(itemt=>{
+							 if(itemt.zjhm==item.zjhm){
+								 if(itemt.qlrsfty!='同意'){
+									 this.showsubmit = false
+								 }
+							 }
+						 })
+					 })
+
+					 //判断是否有多个所有人
+				})
+				resolve()
+			   })
+			})
+			
 		},
         async refreshFn(){
 			await this.$loading.show();
@@ -339,15 +376,26 @@ export default {
 				 this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''}).then(res=>{
 					 this.infoObj = res
 					 try{
+						 var ishowPage = false
                          this.infoObj.yd_gr.forEach(item=>{
 						  if(item.js== '经纪企业'){
 							  this.qiye = item
 						  }
 						  if(item.dwlb== '有房家庭'){
                                this.geren = item.grxx[0]
+							   this.userInfo.push(item)
 						  }
+						  //判断当前用户是否参与到此业务
+						  item.grxx.forEach(item=>{
+							  if(item.zjhm==this.grInfo.zjhm){
+								  ishowPage =true
+							  }
+						  })
 					  })
-
+                          if(!ishowPage){
+							  this.$message.error('您无相关业务信息')
+							  this.$router.push('/index')
+						  }
 					    this.qiye.grxx.forEach(item=>{
 						  if(item.js =='法定代表人'){
 							  this.faren = item
@@ -380,26 +428,102 @@ export default {
 		},
 		//按钮判断
 		btnTypeFn(){
-			    if(this.grInfo.dqdwlb=='经纪企业'){
-                   this.btnType = {
+			if(this.infoObj.hd.hdmc=='申请'){
+                 if(this.grInfo.dqdwlb=='经纪企业'){
+					 if(this.showsubmit){
+                         this.btnType = {
 					btns:[
 						{
 							str: `提交管理部门`,
 							color: '#FF9652',
 							fn: async () => {
+								this.$loading.show()
 								this.$api.submitData({
 										ywbh: this.$route.query.ywbh,
-										yijian: '同意'
+										yijian: '同意',
+										ywxh:'18705'
 									}).then(res=>{
+										this.$loading.hide()
 									this.$router.push('/index')
 								})
 							}
 						}
 					]
 			        }
+					 }else{
+						  this.btnType = {
+					btns:[
+						{
+							str: `请让房屋所有拥有人扫码同意`,
+							color: '#FF9652',
+							fn: async () => {
+								this.$message.error('请让房屋委托发起人邀请共有人')
+								
+							}
+						}
+					]
+			        }
+					}
+                  
+				}else if(this.grInfo.dqdwlb=='有房家庭'){
+					if(this.showbtntwo&&this.showsubmit){
+                           this.btnType = {btns:[]}
+					}else if(!this.showbtntwo){
+                           this.btnType = {
+						btns:[
+							{
+							str: `同意`,
+							color: '#FF9652',
+							fn: async () => {
+							   this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'准所有权', grlb:'出让方'}).then(res=>{
+								   this.$router.push('/index')
+							   })
+							}
+						},
+						{
+							str: `分享二维码给共有人`,
+							color: '#FF9652',
+							fn: async () => {
+							   let shareConfig={
+											config1: `房屋共有人${this.grInfo.grqch}邀请您授权房源发布:`,
+											config2: '房源发布',
+											config11: '业务编号:',
+											config22: this.$route.query.ywbh,
+											config3: `请权利人使用APP应用扫描此二维码`
+							                }   
+							    this.$bit.shareCodeFn(shareConfig, '/detail_clf_fb', `ywxh=${18705}&ywbh=${this.$route.query.ywbh}`,false)
+							}
+						}
+						]
+					}
+					
+					}else{
+						this.btnType = {
+						btns:[
+						{
+							str: `分享二维码给共有人`,
+							color: '#FF9652',
+							fn: async () => {
+							   let shareConfig={
+											config1: `房屋共有人${this.grInfo.grqch}邀请您授权房源发布:`,
+											config2: '房源发布',
+											config11: '业务编号:',
+											config22: this.$route.query.ywbh,
+											config3: `请权利人使用APP应用扫描此二维码`
+							                }   
+							    this.$bit.shareCodeFn(shareConfig, '/detail_clf_fb', `ywxh=${18705}&ywbh=${this.$route.query.ywbh}`,false)
+							}
+						}
+						]
+					}
+					}
+					
 				}
+			}
+			   
 				
             this.isLoad = false;
+			this.$loading.hide()
 		    let timer = setTimeout(()=>{
 				clearTimeout(timer);
 				let btnHeight = this.$refs.btn.$el.offsetHeight?this.$refs.btn.$el.offsetHeight:0;

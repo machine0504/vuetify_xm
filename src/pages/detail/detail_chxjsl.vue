@@ -20,9 +20,10 @@
 				</v-tab>
         </v-tabs>
         <div class='tab-iten-box'>
-          <div class='tab-content' v-if="tab==0">
+          <div class='tab-content' v-show="tab==0">
+            <v-form ref="submitform" lazy-validation>
 						<v-card outlined>
-					        <v-card-text class="pa-1 pb-3 pt-1">
+					      <v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input 
@@ -46,11 +47,33 @@
 										auto-grow 
 										label="业务细类名称" 
 										value="申请"
+									>
+                  </bit-input>
+                  	</v-col>
+                    	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  	<bit-input
+										auto-grow 
+										label="项目名称" 
+										value="申请"
+                    v-model='submitInfo.xmmc'
+                    :rules="formRules.NOEmpty"
+                
 									></bit-input>
-									</v-col>
+                      </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  	<bit-input
+										auto-grow 
+										label="建设工程规划许可证号" 
+										value="申请"
+                   
+                    v-model='submitInfo.jsgcghxkzh'
+                    :rules="formRules.NOEmpty"
+									  ></bit-input>
+                    </v-col>
 							    </v-row>
 							</v-card-text>
 						</v-card>
+            </v-form>
 					</div>
 
           <div class='tab-content' v-if="tab==1">
@@ -161,7 +184,7 @@
         <div class='bottom-button'>
 		  	  <div >
         
-           <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" depressed @click='submitEncodeed'>
+          <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" depressed @click='submitEncodeed' v-if='isTongLing'>
                     赋码
           </v-btn>
           <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='submitNem'>
@@ -265,16 +288,20 @@ Vue.use(VueTouch, {name: 'v-touch'})
 import animate from 'animate.css'
 Vue.use(animate)
 import { getZjList } from "@/common/getZjList";
+import { formRules } from '@/common/validate-rules.js';
+
 export default {
     name:"detail_chxjsl",
     components: {
+        
 				
 			},
     data(){
         return{
+            formRules,
             tab:'开发企业',
 			      ywbh:'',
-       
+           
             yjnr:"",
 			      listData:[],
             carouselModel: 0,
@@ -314,8 +341,11 @@ export default {
             },
       hdxh:'',
       showSubmitBtn:false,
-       wjxh:{}
-        }
+      wjxh:{},
+       
+      submitInfo:{},
+      isTongLing: window.baseConfig.versionType.indexOf('铜陵')!=-1,
+      }
         
       
     },
@@ -339,23 +369,31 @@ export default {
       })
     },
     //将数据提交给管理部门
-    submitNem(){
+    async submitNem(){
       let that =this
-       this.$http.post('/chcgba/vilidateChBdcdyh',{
-         ywxh:this.hdxh,
-         ywbh:this.ywbht
-       }).then(res=>{
-            that.$http.post('/workflow/submit',{
-            yijian:'同意',
-            hdxh:that.hdxh,
-            ywbh:that.ywbht
-          }).then(res=>{
-            that.$message.success("提交成功")
-            that.$router.push('/index')
-          })
-      }).catch(err=>{
-        
-      })
+      if(this.$refs.submitform.validate()){
+        this.$http.post('/chcgba/vilidateChBdcdyh',{
+            ywxh:this.hdxh,
+            ywbh:this.ywbht
+            }).then(res=>{
+              this.$http.post('/chcgba/updateJsxm',{...this.submitInfo,ywbh:that.ywbht}).then(res=>{
+                that.$http.post('/workflow/submit',{
+                yijian:'同意',
+                hdxh:that.hdxh,
+                ywbh:that.ywbht
+                }).then(res=>{
+                that.$message.success("提交成功")
+                that.$router.push('/index')
+                })
+              })
+            })
+       
+      }else{
+        this.tab =  0
+        this.$message.error('必填信息未填写，或格式错误')
+      }
+      
+       
        
     },
      exportExclefILE(){
@@ -457,6 +495,7 @@ export default {
                this.$loading.hide()
 
                //循环遍历出所有楼层号
+               this.$refs.submitform.validate()
               
             })
 			
