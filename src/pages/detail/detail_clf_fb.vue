@@ -242,7 +242,12 @@
 					<span class="bit-hidden">{{initTabFn(`tab_fj_1`)}}</span>
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
-				
+					<div class="bit-title">
+							<bit-title title="房源核验二维码"></bit-title>
+					</div>
+				  <div v-if='showcrod' class='id-box'>
+					  <img :src='shareUrl'>
+				  </div>
 				</v-tab-item>
 			</template>
 		</v-tabs>
@@ -307,7 +312,11 @@ export default {
 				//是否展示分享按钮
 				showShareButton:false,
 
-				userInfo:[]
+				userInfo:[],
+
+				showcrod:false,
+
+				shareUrl:'',
         }
     },
 	watch:{
@@ -355,7 +364,6 @@ export default {
 						 })
 					 })
 
-					 //判断是否有多个所有人
 				})
 				resolve()
 			   })
@@ -378,6 +386,7 @@ export default {
 			return new Promise((resolve,reject)=>{
 				 this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''}).then(res=>{
 					 this.infoObj = res
+					 this.userInfo = []
 					 try{
 						 var ishowPage = false
                          this.infoObj.yd_gr.forEach(item=>{
@@ -411,6 +420,10 @@ export default {
                               this.jingjiren = item
 						  }
 					  })
+					  if(this.infoObj.hd.hdwzh=='尾活动'){
+                         this.initerweima()
+						 this.showcrod =true
+					  }
 					  this.budongchan =  this.infoObj.yd_f.zhlist[0].hlist[0]
 					  }catch(e){
 
@@ -418,6 +431,17 @@ export default {
                       resolve()
 				 })
 			})
+		},
+		initerweima(){
+				let sharePageURL = window.baseConfig.versionUrl.replace('/apk/version.json', '/html/index.html');
+				let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent('bitscan/list_clf_fb?ywxh=18705&ywbh=2021071400014')}`);
+				let codeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
+				if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
+				this.shareUrl = codeUrl;
+			     }else{
+				this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;
+				console.log(this.shareUrl)
+			     }
 		},
 		//pdf文件预览
 		initpdf(){
@@ -442,16 +466,19 @@ export default {
 						{
 							str: `发布房源`,
 							color: '#FF9652',
-							
 							fn: async () => {
 								this.$loading.show()
 								this.$api.submitData({
 										ywbh: this.$route.query.ywbh,
 										yijian: '同意',
 										ywxh:'18705'
-									}).then(res=>{
+									}).then(async res=>{
+										this.$loading.show()
+										await this.initInfo()
+			                            await this.inttbtn()
+			                            this.btnTypeFn()
 										this.$loading.hide()
-									this.$router.push('/index')
+										this.tab = 'tab_fj_1'
 								})
 							}
 						}
@@ -465,7 +492,6 @@ export default {
 							color: '#607d8b',
 							fn: async () => {
 								this.$message.error('请等待委托人确认此协议')
-								
 							}
 						}
 					]
@@ -568,6 +594,14 @@ export default {
 		top:50%;
 		left: 0px;
 		transform: translate(0,-50%);
+	}
+}
+.id-box{
+	width:150px;
+	height:150px;
+	img{
+		height: 100%;
+		
 	}
 }
 
