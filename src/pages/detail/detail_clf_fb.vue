@@ -242,7 +242,7 @@
 					<span class="bit-hidden">{{initTabFn(`tab_fj_1`)}}</span>
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
-					
+				
 				</v-tab-item>
 			</template>
 		</v-tabs>
@@ -340,7 +340,7 @@ export default {
 			    //判断当前用户是否同意
 				res.items.forEach(item=>{
 					if(item.zjhm == this.grInfo.zjhm){
-						if(item.qllb=='所有权'&&item.qlrsfty =='同意'){
+						if(item.qlrsfty =='同意'){
                           this.showbtntwo =true
 						}
 					}
@@ -348,7 +348,7 @@ export default {
 					 this.userInfo.forEach(item=>{
 						 res.items.forEach(itemt=>{
 							 if(itemt.zjhm==item.zjhm){
-								 if(itemt.qlrsfty!='同意'&&item.qllb=='所有权'){
+								 if(itemt.qlrsfty!='同意'){
 									 this.showsubmit = false
 								 }
 							 }
@@ -438,10 +438,11 @@ export default {
                  if(this.grInfo.dqdwlb=='经纪企业'){
 					 if(this.showsubmit){
                          this.btnType = {
-					btns:[
+					     btns:[
 						{
-							str: `提交管理部门`,
+							str: `发布房源`,
 							color: '#FF9652',
+							
 							fn: async () => {
 								this.$loading.show()
 								this.$api.submitData({
@@ -460,10 +461,10 @@ export default {
 						  this.btnType = {
 					btns:[
 						{
-							str: `请让房屋所有拥有人扫码同意`,
-							color: '#FF9652',
+							str: `发布房源`,
+							color: '#607d8b',
 							fn: async () => {
-								this.$message.error('请让房屋委托发起人邀请共有人')
+								this.$message.error('请等待委托人确认此协议')
 								
 							}
 						}
