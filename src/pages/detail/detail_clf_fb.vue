@@ -163,28 +163,28 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="不动产权证号"></bit-input>
+												<bit-input disabled auto-grow label="不动产单元号" v-model='budongchan.hdjdydm'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="坐落" v-model='budongchan.zl'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="建筑结构" v-model='budongchan.zl'></bit-input>
+												<bit-input disabled auto-grow label="建筑结构" v-model='budongchan.jzjg'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="规划用途" ></bit-input>
+												<bit-input disabled auto-grow label="规划用途" v-model='budongchan.ghyt'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="房屋类型" ></bit-input>
+												<bit-input disabled auto-grow label="房屋类型"  v-model='budongchan.fwlx'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="户型结构"  v-model='budongchan.fwlx'></bit-input>
+												<bit-input disabled auto-grow label="户型结构"  v-model='budongchan.hxjg'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="建筑面积" v-model='budongchan.jzmj'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="套内建筑面积" ></bit-input>
+												<bit-input disabled auto-grow label="套内建筑面积" v-model='budongchan.tnjzmj'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -476,7 +476,7 @@ export default {
 						btns:[]
 					}
 					 if(!this.showbtntwo){
-						 this.btnType.push({
+						 this.btnType.btns.push({
 							str: `同意`,
 							color: '#FF9652',
 							fn: async () => {
@@ -487,7 +487,7 @@ export default {
 						},)
 					 }
 					 if(this.showShareButton&&this.showsubmit){
-						 this.btnType.push(
+						 this.btnType.btns.push(
 							 {
 							str: `分享二维码给共有人`,
 							color: '#FF9652',
