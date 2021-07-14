@@ -120,9 +120,17 @@
 									<div v-for="(jsxm, index) in jsxmData" :key="'index2_' + index">
 										<v-card outlined >
 											<v-card-text class="pa-2 pb-3 pt-1">
-												<add-ress :edit="true"  :area="{sheng:xzqh.sheng,shi:xzqh.shi,qx:xzqh.qx}" @areaChange="areaChangeFn"></add-ress>
+												<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 												<v-row class="pa-0 ma-0">
 													
+													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-select label="省" v-model="xms"    :items="[{dickey:'江苏省',dicvalue:'江苏省'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-select label="市" v-model="xmshi"    :items="[{dickey:'盐城市',dicvalue:'盐城市'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="区县"   v-model="jsxm.qx" clearable auto-grow></bit-input></v-col>
+													 -->
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"   v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目坐落编制单位"   v-model="jsxm.xmzlbzdw" :items="$selectList.xmzlbzdw" item-text="dickey" item-value="dickey"></bit-select></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落"   v-model="jsxm.xmzl" clearable auto-grow></bit-input></v-col>
@@ -213,7 +221,7 @@
 								<div v-for="(jsxm, index) in jsxmData" :key="'index6_' + index">
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
-											<add-ress :edit="true"  :area="{sheng:xzqh.sheng,shi:xzqh.shi,qx:xzqh.qx}" @areaChange="areaChangeFn"></add-ress>
+											<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 											<v-row class="pa-0 ma-0">
 												
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"   v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -333,9 +341,9 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'index8_' + index">
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="true"  :area="{sheng:xzqh.sheng,shi:xzqh.shi,qx:xzqh.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 										<v-row class="pa-0 ma-0">
-											
+										
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"   v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 											
 										</v-row>
@@ -373,7 +381,11 @@
 								</v-card>
 							</div>
 						</div>
+						<div class="modules-content" >
+							<v-card-text class="pa-2 pb-3 pt-1">
 						
+							</v-card-text>
+						</div>
 				</v-form>
 			</div>
 			
@@ -407,7 +419,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'index11_' + index">
 								<v-card outlined>
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="true"  :area="{sheng:xzqh.sheng,shi:xzqh.shi,qx:xzqh.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -614,7 +626,7 @@
 								<div v-for="(jsxm, index) in jsxmData" :key="'index14_' + index">
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
-											<add-ress :edit="true"  :area="{sheng:xzqh.sheng,shi:xzqh.shi,qx:xzqh.qx}" @areaChange="areaChangeFn"></add-ress>
+											<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 											<v-row class="pa-0 ma-0">
 												
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"   v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -709,7 +721,7 @@
 								<div v-for="(jsxm, index) in jsxmData" :key="'index16_' + index">
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
-											<add-ress :edit="true"  :area="{sheng:xzqh.sheng,shi:xzqh.shi,qx:xzqh.qx}" @areaChange="areaChangeFn"></add-ress>
+											<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 											<v-row class="pa-0 ma-0">
 												
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"   v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -983,7 +995,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'index18_' + index">
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="true"  :area="{sheng:xzqh.sheng,shi:xzqh.shi,qx:xzqh.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"   v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -996,18 +1008,30 @@
 					</div>
 					<div class="modules-div">
 						<v-card flat>
+						<div class="bit-title"><bit-title title="项目-幢"></bit-title></div>
+						<div v-for="(gytd, index) in zhlist" :key="'index30_' + index">
+							<v-card outlined>
+								<v-card-text class="pa-2 pb-3 pt-1">
+									<v-row class="pa-0 ma-0">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="gytd.lh" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="gytd.zl" auto-grow clearable></bit-input></v-col>
+									</v-row>
+								</v-card-text>
+							</v-card>
+						</div>
+						</v-card>
+					</div>
+					<div class="modules-div">
+						<v-card flat>
 						<div class="bit-title"><bit-title title="资金监管"></bit-title></div>
 						<div class="modules-content" style="margin-bottom: 10px;">
-						    <div v-for="(zjjg, index) in zhlist" :key="'indexzjjg_' + index">
+						    <div v-for="(zjjg, index) in jsxmData" :key="'indexzjjg_' + index">
 								<v-card outlined>
-									
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="zjjg.lh" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="zjjg.zl" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称"   v-model="zjjg.zjjgyhqch" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号"   v-model="zjjg.jgzjzzh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管协议编号"   v-model="zjjg.zjjgxybh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称" v-model="zjjg.zjjgyhqch" auto-grow clearable disabled></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" v-model="zjjg.jgzjzh" auto-grow clearable disabled></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管协议编号" v-model="zjjg.jgxybh" auto-grow clearable disabled></bit-input></v-col>
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -1048,7 +1072,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'inde20_' + index">
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="true"  :area="{sheng:xzqh.sheng,shi:xzqh.shi,qx:xzqh.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"   v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -1119,9 +1143,9 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'index22_' + index">
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="true"  :area="{sheng:xzqh.sheng,shi:xzqh.shi,qx:xzqh.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 										<v-row class="pa-0 ma-0">
-											
+										
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"   v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 											
 										</v-row>
@@ -1175,7 +1199,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'index24_' + index">
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="true"  :area="{sheng:xzqh.sheng,shi:xzqh.shi,qx:xzqh.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"   v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -1414,9 +1438,9 @@
 <script>
 import Vue from 'vue'
 import { formRules,NOEmpty,mjRulesCanNull } from '@/common/validate-rules.js';
-import addRess from '@/components/address/index.vue';
 import {nameExit} from './name';
 import upLoad from '@/components/uploads/zjdata';
+import addRess from '@/components/address/index.vue';
 export default {
 	components: { upLoad ,addRess},
 	data() {
@@ -1428,6 +1452,8 @@ export default {
 			itemsFWXX:{
 			  ywxl:"",
 			},
+			xms:"江苏省",
+			xmshi:"盐城市",
 			allurl:'',
 			lh:"", 
 			dialog_xiazai:false,
@@ -1436,11 +1462,6 @@ export default {
 			zh1Ix:null,
 			bcysmj:0,
 			bcysts:0,
-			xzqh:{
-				sheng:0,
-				shi:0,
-				qx:0
-			},
 			//自销，代销判断
 			isZXappear: false,
 			isDXappear: false,
@@ -1684,26 +1705,7 @@ export default {
 				this.isZXappear = true;
 				this.isDXappear = false;
 				console.log('切换',this.zxdw[0]);
-				if(!this.zxdw[0]){
-					this.zxdw= [{
-						dwlb: "自销单位",
-						lx: {},
-						zxfr_gr:{
-							grlb: "自销法人",
-							lx:{
-								yddhhm:''
-							}
-						},
-						zxfzr_gr:[{
-							grxh:'',
-							grlb: "自销负责人",
-							lx:{
-								yddhhm:''
-							}
-						}]
-					}]
-				}
-				if(this.zxdw[0]){
+				if(!this.zxdw[0].zxfzr_gr[0]){
 					this.zxdw[0].zxfzr_gr=[{
 						grxh:'',
 						grlb: "自销负责人",
@@ -1712,7 +1714,6 @@ export default {
 						}
 					}]
 				}
-				
 			} else if (param == "代销") {
 				this.isZXappear = false;
 				this.isDXappear = true;
@@ -1819,6 +1820,36 @@ export default {
 			}
 			
 		},
+		//区域联动
+		areaChangeFn(data){
+			for(let l = 0;this.jsxmData.length > l; l++){
+				this.jsxmData[l].sheng = data.sheng;
+				this.jsxmData[l].shi = data.shi;
+				this.jsxmData[l].qx = data.qx;
+			}
+		},
+		//不动产单元号查询省/市/区县
+		async xzqhByBdcdyh(bdcdjdydm){
+			await this.$api.xzqhByBdcdyh({bdcdyh:bdcdjdydm}).then(res=>{
+				console.log('行政区划1',this.jsxmData);
+				for(let l = 0;this.jsxmData.length > l; l++){
+					console.log('行政区划进循环',this.jsxmData[l]);
+					if(this.jsxmData[l].qx&&this.jsxmData[l].qx.length==6&&typeof +this.jsxmData[l].qx == 'number'){
+						console.log('行政区划=已经查到',this.jsxmData[l]);
+						this.jsxmData[l].sheng = this.jsxmData[l].qx.substring(0,2)+'0000';
+						this.jsxmData[l].shi = this.jsxmData[l].qx.substring(0,4)+'00';
+						this.jsxmData[l].qx = this.jsxmData[l].qx.substring(0,6)+'';
+					}else{
+						console.log('行政区划=未查到',this.jsxmData[l]);
+						this.jsxmData[l].sheng = res.sh1dm?res.sh1dm:'';
+						this.jsxmData[l].shi = res.sh2dm?res.sh2dm:'';
+						this.jsxmData[l].qx = res.qxdm?res.qxdm:'';
+					}
+				}
+			}).catch(err=>{
+				
+			})
+		},
 		async getBusinessData(dwlb,dwqch,zjlb,zjhm){
 			this.jdrDataz=[];
 			await this.$http.post("getBusinessData", {"dwlb":dwlb,"dwqch":dwqch,"zjlb":zjlb,"zjhm": zjhm}).then(async res => {
@@ -1829,9 +1860,9 @@ export default {
 				gr.zjhm = resq.zjhm;
 				//gr.kfqyzzdjzshm = resq.zzzjhm;
 				gr.zzzjhm = resq.zzzjhm;
+				gr.zzzjqc=resq.zzzjqc;
 				gr.zzsx1rq = resq.zzsx1rq;
 				gr.zzsx2rq = resq.zzsx2rq;
-				gr.zzzjqc = resq.zzzjqc;
 				gr.qydhhm = resq.dh;
 				gr.qydz = resq.lxxxdz;
 				this.jdrDataz.push(gr);
@@ -1941,7 +1972,7 @@ export default {
 					}
 					this.jdrData.push(aaa);
 					this.jdrDatax = this.jdrData;
-					this.getBusinessData('开发企业',aaa.grqch,aaa.zjlb,aaa.zjhm)
+					this.getBusinessData('开发企业',aaa.grqch,aaa.zjlb,aaa.zjhm);
 					this.baseInfo();
 				}).catch(err=>{
 					console.log(err);
@@ -2066,24 +2097,6 @@ export default {
 					dwlist.push(this.wyxpqy) 
 				}
 			
-				//开发企业信息保存
-				let aaa={}
-				for(let i = 0; this.jdrDataz.length > i; i++){
-					aaa.dwlb='开发企业';
-					aaa.dwqch= this.jdrDataz[i].grqch;
-					aaa.dwxh=this.jdrDataz[i].dwxh;
-					aaa.zjhm=this.jdrDataz[i].zjhm;
-					aaa.zzzjhm=this.jdrDataz[i].zzzjhm;
-					aaa.zzzjqc=this.jdrDataz[i].zzzjqc;
-					aaa.zzsx1rq=this.jdrDataz[i].zzsx1rq;
-					aaa.zzsx2rq=this.jdrDataz[i].zzsx2rq;
-					let lxxx={}
-					lxxx.yddhhm=this.jdrDataz[i].qydhhm;
-					lxxx.lxxxdz=this.jdrDataz[i].qydz;
-					aaa.lx=lxxx;
-				}
-				dwlist.push(aaa);
-				
 				//自销单位保存处理
 				if(this.zxdw){
 					console.log('自销单位0000：',this.zxdw);
@@ -2160,7 +2173,7 @@ export default {
 				let zlist = this.zhlist
 				
 				for(let i = 0; zlist.length > i; i++){
-					console.log('将登房',zlist)
+					// console.log(zlist)
 					let hlist = [];
 					zlist[i].xqyh = zlist[i].xq
 					for(let k = 0; this.zxhItems.length > k; k++){
@@ -2180,12 +2193,8 @@ export default {
 				}
 				
 				data.jd_f.zhlist = zlist;
-				data.jd_f.sheng =this.xzqh.sheng;
-				data.jd_f.shi = this.xzqh.shi;
-				data.jd_f.qx = this.xzqh.qx;
-				
 				data.zjr = [];
-				console.log("data---------");
+				console.log("data---------")
 	
 				console.log(data)
 				await this.$api.saveData(data).then(async res => {
@@ -2232,49 +2241,7 @@ export default {
 				data.businessinfo.ysfainfo.ystdz=this.gytdData;
 				//data.businessinfo.ysfainfo.ystdz=[this.zd];
 				data.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
-				
-				let dwlist = [];
-				//开发企业信息保存
-				let aaa={}
-				for(let i = 0; this.jdrDataz.length > i; i++){
-					aaa.dwlb='开发企业';
-					aaa.dwqch= this.jdrDataz[i].grqch;
-					aaa.zjhm=this.jdrDataz[i].zjhm;
-					aaa.zzzjhm=this.jdrDataz[i].zzzjhm;
-					aaa.zzzjqc=this.jdrDataz[i].zzzjqc;
-					aaa.zzsx1rq=this.jdrDataz[i].zzsx1rq;
-					aaa.zzsx2rq=this.jdrDataz[i].zzsx2rq;
-					let lxxx={}
-					lxxx.yddhhm=this.jdrDataz[i].qydhhm;
-					lxxx.lxxxdz=this.jdrDataz[i].qydz;
-					aaa.lx=lxxx;
-				}
-				dwlist.push(aaa);
-				
-				console.log("初始化",this.zxdw)
-				for(let i = 0; this.zxdw.length > i; i++){
-					if(this.zxdw[i].dwqch && this.zxdw[i].zjhm){
-						let zx_dw={}
-						zx_dw=this.zxdw;
-						let grinfo=[];
-						if(this.zxdw[i].zxfzr_gr){
-							for(let j = 0; this.zxdw[i].zxfzr_gr.length > j; j++){
-								if(this.zxdw[i].zxfzr_gr[j].grqch){
-									grinfo.push(this.zxdw[i].zxfzr_gr[j])
-								}
-							}
-							grinfo.push(this.zxdw[i].zxfr_gr)
-							zx_dw[0].gr=grinfo;
-						}
-						dwlist.push(zx_dw[0]);
-					}
-				} 
-				
-				
-				
-				data.businessinfo.ysfainfo.dwList = dwlist;
 		
-		       
 					//将登人
 				data.jd_gr = [];
 				for(let i = 0;this.jdrData.length > i; i++){
@@ -2311,13 +2278,13 @@ export default {
 						data.jd_ql.syq.push(syq);
 					}
 				}
-				
+			
 			
 					//将登房
 				data.jd_f = {};
 				let zlist = this.zhlist
 				let hxx={};
-				hxx.hdjdydm=zlist[0].hlist[0].c[0].h[0].hdjdydm;
+				//hxx.hdjdydm=zlist[0].hlist[0].c[0].h[0].hdjdydm;
 				for(let i = 0; zlist.length > i; i++){
 					// console.log(zlist)
 					let hlist = [];
@@ -2334,9 +2301,8 @@ export default {
 				}
 				data.jd_f.zhlist = zlist;
 				data.zjr = [];
-				
 				//行政区划
-				this.xzqhByBdcdyh(hxx.hdjdydm);
+				//this.xzqhByBdcdyh(hxx.hdjdydm);
 				console.log("data---------")
 				console.log(data)
 				await this.$api.saveData(data).then(async res => {
@@ -2361,9 +2327,8 @@ export default {
 				this.zd = res1.businessinfo.ysfaInfo.ystdz[0];
 				this.zxhItems=res1.jd_f.zhlist;
 				this.zhlist=res1.jd_f.zhlist;
-				/* this.xzqh.sheng = res1.jd_f.sheng;
-				this.xzqh.shi = res1.jd_f.shi;
-				this.xzqh.qx = res1.jd_f.qx; */
+				let hxx = {};
+				hxx.hdjdydm=res1.jd_f.zhlist[0].hlist[0].hdjdydm;
 				for (let i in this.zxhItems){
 					this.zxhItems[i].zxh+=''
 				}
@@ -2389,6 +2354,8 @@ export default {
 						this.allChoose[i]=false
 					}
 				}
+				//行政区划
+				this.xzqhByBdcdyh(hxx.hdjdydm);
 				/* for(let i = 0; this.zhlist.length > i; i++){
 					this.ghbmxmmc=this.zhlist[0].xmmc;
 					this.ghbmlh=this.zhlist[0].lh;
@@ -2409,7 +2376,6 @@ export default {
 				console.log("查询后处理的幢数据",this.zhlist)
 				console.log("幢下拉选择",this.zxhItems);
 				this.businessinfo=res1.businessinfo;
-				
 				
 				
 				this.jsxmData=res1.businessinfo.ysfaInfo.jsxm;
@@ -2441,19 +2407,6 @@ export default {
 							this.wyxpqy = dw_List[i]
 						}else if(dw_List[i].dwlb.indexOf('物业备案部门') > -1){
 							this.wybabm = dw_List[i]
-						}else if(dw_List[i].dwlb.indexOf('开发企业') > -1){
-							this.jdrDataz=[];
-							let dwxx = {};
-							dwxx.grqch=dw_List[i].dwqch;
-							dwxx.zjhm=dw_List[i].zjhm;
-							dwxx.zzzjhm=dw_List[i].zzzjhm;
-							dwxx.zzzjqc=dw_List[i].zzzjqc;
-							dwxx.zzsx1rq=dw_List[i].zzsx1rq;
-							dwxx.zzsx2rq=dw_List[i].zzsx2rq;
-							dwxx.qydhhm=dw_List[i].lx.yddhhm;
-							dwxx.qydz=dw_List[i].lx.lxxxdz;
-							dwxx.dwxh=dw_List[i].dwxh;
-							this.jdrDataz.push(dwxx);
 						}
 						
 						//自销单位处理
@@ -2519,35 +2472,13 @@ export default {
 					}
 					this.zxdw = s;
 				}
-				
 				this.$loading.hide();
 				}).catch(async err => {
 					console.log("err");
 					await this.$loading.hide();
 				});
 		},
-		//区域联动
-		areaChangeFn(data){
-			this.xzqh.sheng = data.sheng;
-			this.xzqh.shi = data.shi;
-			this.xzqh.qx = data.qx;
-		},
-		//不动产单元号查询省/市/区县
-		async xzqhByBdcdyh(bdcdjdydm){
-			await this.$api.xzqhByBdcdyh({bdcdyh:bdcdjdydm}).then(res=>{
-				if(this.xzqh.qx&&this.xzqh.qx.length==6&&typeof +this.xzqh.qx == 'number'){
-					this.xzqh.sheng = this.xzqh.qx.substring(0,2)+'0000';
-					this.xzqh.shi = this.xzqh.qx.substring(0,4)+'00';
-					this.xzqh.qx = this.xzqh.qx.substring(0,6)+'';
-				}else{
-					this.xzqh.sheng = res.sh1dm?res.sh1dm:'';
-					this.xzqh.shi = res.sh2dm?res.sh2dm:'';
-					this.xzqh.qx = res.qxdm?res.qxdm:'';
-				}
-			}).catch(err=>{
-				
-			})
-		},
+		
 		//预览合同
 		async goContractFn(ht) {
 			await this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + ht.lj) });
@@ -3304,4 +3235,4 @@ export default {
 		  display: inline;
 		}
 		//楼盘表的-----
-</style>
+</style>
