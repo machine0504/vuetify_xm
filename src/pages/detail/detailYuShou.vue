@@ -984,18 +984,30 @@
 					</div>
 					<div class="modules-div">
 						<v-card flat>
+						<div class="bit-title"><bit-title title="项目-幢"></bit-title></div>
+						<div v-for="(gytd, index) in zhlist" :key="'index30_' + index">
+							<v-card outlined>
+								<v-card-text class="pa-2 pb-3 pt-1">
+									<v-row class="pa-0 ma-0">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="gytd.lh" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="gytd.zl" auto-grow clearable></bit-input></v-col>
+									</v-row>
+								</v-card-text>
+							</v-card>
+						</div>
+						</v-card>
+					</div>
+					<div class="modules-div">
+						<v-card flat>
 						<div class="bit-title"><bit-title title="资金监管"></bit-title></div>
 						<div class="modules-content" style="margin-bottom: 10px;">
-						    <div v-for="(zjjg, index) in zhlist" :key="'indexzjjg_' + index">
+						    <div v-for="(zjjg, index) in jsxmData" :key="'indexzjjg_' + index">
 								<v-card outlined>
-									
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="zjjg.lh" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="zjjg.zl" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称" :disabled="!canEdit"  v-model="zjjg.zjjgyhqch" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" :disabled="!canEdit"  v-model="zjjg.jgzjzzh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管协议编号" :disabled="!canEdit"  v-model="zjjg.zjjgxybh" auto-grow clearable :rules="formRules.NOEmpty"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称" v-model="zjjg.zjjgyhqch" auto-grow clearable disabled></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" v-model="zjjg.jgzjzh" auto-grow clearable disabled></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管协议编号" v-model="zjjg.jgxybh" auto-grow clearable disabled></bit-input></v-col>
 										</v-row>
 									</v-card-text>
 								</v-card>
