@@ -13,13 +13,10 @@ export default {
 	methods: {
 		//连云港市 mobile登录
 		async lygMobileLogin() {
-			let herfStr = window.location.href;
-			let queObj;
-			queObj = JSON.parse(JSON.stringify(this.$route.query));
-			//获取当前登录人
+			// 获取当前登录人
 			await this.$loading.show();
 			await window.bitPlugins.getUserInfo().then(async res=>{
-				await this.goLogin(res,queObj);
+				await this.goLogin(res);
 			}).catch(async err=>{
 				if(err.data){
 					if(err.data.resultStatus){
@@ -34,7 +31,7 @@ export default {
 				await this.$confirm(err,[{text:'知道了'}])
 			})
 		},
-		async goLogin(res,queObj){
+		async goLogin(res){
 			//单点登录
 			let loginData = {};
 			loginData.grlb = "用户";
@@ -51,12 +48,11 @@ export default {
 			await this.$http.post('/signIn/lyg/signIn',loginData).then(async res1=>{
 				await this.$bit.storage.setItem('isLogin', true);
 				await this.$bit.storage.setItem('isToken', res1.token);
-				await this.$bit.storage.setItem('_fromLogin', '/third-login-lyg-mobile'+this.$bit.transformObjToUrl(this.$route.query));
+				await this.$bit.storage.setItem('_fromLogin', '/third-login-lyg-mobile');
 				await this.$store.commit('isLogin', true);
 				//存到vuex
 				await this.$store.commit('userInfo/set', res1);
-				let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
-				// sessionStorage.setItem('thirdLogin',1)
+				let replaceUrl = '/index'
 				await this.$bit.router.replace(replaceUrl);
 			}).catch(async err=>{
 				await this.$loading.hide();

@@ -294,7 +294,6 @@ export default {
 							 dwlb:'有房家庭',
 							 grxx:[{
 								grlb: '出让方',
-								js:'出让方',
 								dwlb:'有房家庭',
 								grqch: nameArr[index],
 								zjlb: '居民身份证',
@@ -319,7 +318,6 @@ export default {
 											dwxh: this.grInfo.dwxh,
 											qllb: '',
 											grlb: '出让方',
-											js:'出让方',
 											dwlb:'有房家庭',
 											grqch: this.grInfo.grqch,
 											zjlb:  this.grInfo.zjlb,

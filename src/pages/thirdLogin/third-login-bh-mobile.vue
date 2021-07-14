@@ -45,13 +45,12 @@ export default {
 						// console.log(decodeURIComponent(this.$route.fullPath))
 						// let scanurl=decodeURIComponent(this.$route.fullPath).split('scanurl=')[1]
 						// console.log(scanurl)
-						let scanurl=queObj.scanurl.replace(/~/g,'&')
-						let replaceUrl = scanurl
+						let replaceUrl=queObj.scanurl.replace(/~/g,'&')
 						await this.$bit.router.replace(replaceUrl);
 					}
 					//跳转房屋列表页面
 					else if(queObj.type=='apply'){
-						let replaceUrl = '/list_clf?ywxh=15991'
+						let replaceUrl = '/list_clf?ywxh=15991&sjly=bdcapp'
 						await this.$bit.router.replace(replaceUrl);
 					}
 					//跳转办件查询界面
