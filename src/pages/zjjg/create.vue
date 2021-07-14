@@ -342,7 +342,7 @@
 										</div>
 										<v-card-text class="pa-1 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 													<bit-select
 														:disabled="!canEditFn()"
 														label="按揭贷款银行全称"
@@ -355,9 +355,7 @@
 														noDefault
 													></bit-select>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow label="证件号码" v-model="dkyh.zjhm"></bit-input>
-												</v-col>
+
 											</v-row>
 										</v-card-text>
 									</v-card>
