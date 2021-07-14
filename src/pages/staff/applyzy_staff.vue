@@ -484,7 +484,13 @@ export default {
 							indexModulesData.hd.ywxlxhAbled = false;
 						}else{
 							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
-						}			
+						}
+						//期房 不动产单元号为空或部位28位可修改
+						if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
+							if(!indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm||indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm.length!=28){
+								indexModulesData.hd.hdjdydmAbled = true;
+							}
+						}
 						indexModulesData.sfcjdyyw = val.sfcjdyyw;
 						//获取联系信息
 						console.log(111231323,indexModulesData)
