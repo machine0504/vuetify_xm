@@ -275,42 +275,66 @@ export default {
 		//申请业务
 		async goApplyFn(item){
 			this.$loading.show()
-			let obj =item
-		
-			let data = {ywxh: this.ywxh,houseArr: [item],...obj,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}
+			let data = {ywxh: this.ywxh,houseArr: [item],...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}
 			//这里是调取老接口获取数据 拼装
 		    this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(res=>{
-				let obj = res
 				 this.$api.queryDetailData({ywbh:this.$route.query.ywbh}).then(rest=>{
                      let objt = rest
-					 objt.yd_f = obj.yd_f
-					 let geren  = {
+					 objt.yd_f = res.yd_f
+					 if(item.zjhm.indexOf('/')!=-1){
+						 let idArr = item.zjhm.split('/')
+					     let nameArr = item.grqch.split('/')
+						 nameArr.forEach((e,index)=>{
+                         let geren  = {
+							 grqch: nameArr[index],
+							 zjlb: '居民身份证',
+							 zjhm: idArr[index],
+							 grlb:'出让方',
+							 js:'出让方',
+							 dwlb:'有房家庭',
+							 grxx:[{
+								grlb: '出让方',
+								dwlb:'有房家庭',
+								grqch: nameArr[index],
+								zjlb: '居民身份证',
+								zjhm: idArr[index],}
+							]
+						 }
+						 objt.yd_gr.push(geren)
+					    })
+					 }else{
+                       let geren  = {
 										qllb: '',
-										grlb: this.grInfo.dwinfo.dwlb,
+										grlb: '出让方',
 										grqch: this.grInfo.dwinfo.dwqch,
 										zjlb: this.grInfo.dwinfo.zjlb,
 										zjhm: this.grInfo.dwinfo.zjhm,
 										lxdh:  this.grInfo.dwinfo.lxdh ?  this.grInfo.dwinfo.lxdh : '',
 										dz:  this.grInfo.dwinfo.dz ?  this.grInfo.dwinfo.dz : '',
 										dwxh: this.grInfo.dwinfo.dwxh,
+										dwlb:'有房家庭',
+										js:'出让方',
 										grxx:[{
 											dwxh: this.grInfo.dwxh,
 											qllb: '',
-											grlb: '委托人',
+											grlb: '出让方',
+											dwlb:'有房家庭',
 											grqch: this.grInfo.grqch,
 											zjlb:  this.grInfo.zjlb,
 											zjhm: this.grInfo.zjhm,
 											lxdh: this.grInfo.lxdh ? this.grInfo.lxdh : '',
 											grxh:this.grInfo.grxh,
 											dz: this.grInfo.dz ? this.grInfo.dz : '',},
-											
 										]
                                     }
-					 objt.yd_gr.push(geren)
-					 this.$http.post('/v2/business/cq/saveData',{ywbh:this.ywbh,businessV2VO:objt,ywxh:18705,ywxlxh:18701}).then(res=>{
-                       this.$loading.hide()
-					   this.$router.push({path:'/detail_clf_fb',query:{ywbh:this.$route.ywbh}})
-					 })
+									objt.yd_gr.push(geren)
+					 }
+					
+					//先保存数据
+					this.$http.post('/v2/business/cq/saveData',{ywbh:this.ywbh,businessV2VO:objt,ywxh:18705,ywxlxh:18701}).then(res=>{
+                        this.$loading.hide()
+					    this.$router.push({path:'/detail_clf_fb',query:{ywbh:this.$route.query.ywbh}})
+					})
 			    })
 
 			})
@@ -319,7 +343,15 @@ export default {
 		//申请多套
 	
 	
-	
+	    //获取用户信息
+		initUserInfo(item){
+			// let arr = []
+			// let arr
+			// if(item.zjhm.indexOf('/')){
+            //   arr = item.zjhm.split('/')
+			// }
+			this.$http.post('/v2/business/cq/getUserInfo',{userName:'钟毅',idCard:'450502198610030494'})
+		},
 		//获取经纪人信息
 		async getZJRDataFn(callback){
 				await this.$http.post('/v2/business/getInfoByToken', { tokenInfo:this.$route.query.tokenInfo},{bitload:false}).then(async res=>{

@@ -334,14 +334,15 @@ function userRouter(res, grlb, typeArray, shzt) {
                                         let data =  await Vue.prototype.$bit.modulesDataFn({})
                                             let jingjiqiye  = {
                                                 qllb: '',
-                                                grlb: dw.dwlb,
-                                                grqch: dw.dwqch,
+                                                dwlb: dw.dwlb,
+                                                dwqch: dw.dwqch,
                                                 zjlb: dw.zjlb,
                                                 zjhm: dw.zjhm,
                                                 lxdh: dw.fddbr.lxdh ? dw.fddbr.lxdh : '',
                                                 dz: dw.dz ? dw.dz : '',
                                                 grxh:dw.fddbr.grxh,
                                                 dwxh: dw.dwxh,
+                                                js:'经纪企业',
                                                 grxx:[{
                                                     dwxh: dw.dwxh,
                                                     qllb: '',
@@ -351,7 +352,9 @@ function userRouter(res, grlb, typeArray, shzt) {
                                                     zjhm: dw.fddbr.zjhm,
                                                     lxdh: dw.fddbr.lxdh ? dw.fddbr.lxdh : '',
                                                     grxh:dw.fddbr.grxh,
-                                                    dz: dw.fddbr.dz ? dw.fddbr.dz : '',},
+                                                    dz: dw.fddbr.dz ? dw.fddbr.dz : '',
+                                                   
+                                                },
                                                     {
                                                         qllb: '',
                                                         grlb: '代理人',
@@ -360,7 +363,8 @@ function userRouter(res, grlb, typeArray, shzt) {
                                                         zjhm: grInfo.zjhm,
                                                         lxdh: grInfo.lxdh ? grInfo.lxdh : '',
                                                         dz: grInfo.dz ? grInfo.dz : '',
-                                                        grxh:grInfo.grxh
+                                                        grxh:grInfo.grxh,
+                                                       
                                                     }
                                                 ]
                                             }

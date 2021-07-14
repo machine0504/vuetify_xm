@@ -379,6 +379,7 @@ export default {
 					this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				} else if(item.llywmc.indexOf("房源发布")!=-1){
 					if(item.zl==null){
+						   await this.$loading.hide();
                       this.$bit.router.push('/apply_clf_fb', { ywbh: item.ywbh});
 					}else{
                       this.$bit.router.push('/detail_clf_fb', { ywbh: item.ywbh, ywxh: item.ywmcxh });
