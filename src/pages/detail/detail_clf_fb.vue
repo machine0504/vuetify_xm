@@ -304,6 +304,9 @@ export default {
 				//所有房主是否同意
 				showsubmit:true,
 
+				//是否展示分享按钮
+				showShareButton:false,
+
 				userInfo:[]
         }
     },
@@ -337,15 +340,15 @@ export default {
 			    //判断当前用户是否同意
 				res.items.forEach(item=>{
 					if(item.zjhm == this.grInfo.zjhm){
-						if(item.qlrsfty =='同意'){
-							this.showbtntwo =true
+						if(item.qllb=='所有权'&&item.qlrsfty =='同意'){
+                          this.showbtntwo =true
 						}
 					}
                      //判断所有用户是否同意
 					 this.userInfo.forEach(item=>{
 						 res.items.forEach(itemt=>{
 							 if(itemt.zjhm==item.zjhm){
-								 if(itemt.qlrsfty!='同意'){
+								 if(itemt.qlrsfty!='同意'&&item.qllb=='所有权'){
 									 this.showsubmit = false
 								 }
 							 }
@@ -384,6 +387,9 @@ export default {
 						  if(item.dwlb== '有房家庭'){
                                this.geren = item.grxx[0]
 							   this.userInfo.push(item)
+						  }
+						  if(this.userInfo.length>1){
+							  this.showShareButton= true
 						  }
 						  //判断当前用户是否参与到此业务
 						  item.grxx.forEach(item=>{
@@ -466,12 +472,11 @@ export default {
 					}
                   
 				}else if(this.grInfo.dqdwlb=='有房家庭'){
-					if(this.showbtntwo&&this.showsubmit){
-                           this.btnType = {btns:[]}
-					}else if(!this.showbtntwo){
-                           this.btnType = {
-						btns:[
-							{
+					this.btnType ={
+						btns:[]
+					}
+					 if(!this.showbtntwo){
+						 this.btnType.push({
 							str: `同意`,
 							color: '#FF9652',
 							fn: async () => {
@@ -479,8 +484,11 @@ export default {
 								   this.$router.push('/index')
 							   })
 							}
-						},
-						{
+						},)
+					 }
+					 if(this.showShareButton&&this.showsubmit){
+						 this.btnType.push(
+							 {
 							str: `分享二维码给共有人`,
 							color: '#FF9652',
 							fn: async () => {
@@ -493,30 +501,9 @@ export default {
 							                }   
 							    this.$bit.shareCodeFn(shareConfig, '/detail_clf_fb', `ywxh=${18705}&ywbh=${this.$route.query.ywbh}`,false)
 							}
-						}
-						]
-					}
-					
-					}else{
-						this.btnType = {
-						btns:[
-						{
-							str: `分享二维码给共有人`,
-							color: '#FF9652',
-							fn: async () => {
-							   let shareConfig={
-											config1: `房屋共有人${this.grInfo.grqch}邀请您授权房源发布:`,
-											config2: '房源发布',
-											config11: '业务编号:',
-											config22: this.$route.query.ywbh,
-											config3: `请权利人使用APP应用扫描此二维码`
-							                }   
-							    this.$bit.shareCodeFn(shareConfig, '/detail_clf_fb', `ywxh=${18705}&ywbh=${this.$route.query.ywbh}`,false)
-							}
-						}
-						]
-					}
-					}
+						    }
+						 )
+					 }
 					
 				}
 			}
