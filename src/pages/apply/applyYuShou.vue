@@ -2078,6 +2078,7 @@ export default {
 					data.jd_gr.push(aaa);
 				}
 				
+				
 				let grlist = [];
 				this.fr.grqch ? grlist.push(this.fr) : '';
 				this.dlr.grqch ? grlist.push(this.dlr) : '';
@@ -2101,6 +2102,26 @@ export default {
 					dwlist.push(this.wyxpqy) 
 				}
 			
+				
+				//开发企业信息保存
+				let aaa={}
+				for(let i = 0; this.jdrDataz.length > i; i++){
+					aaa.dwlb='开发企业';
+					aaa.ywbh=this.ywbh;
+					aaa.dwqch= this.jdrDataz[i].grqch;
+					aaa.dwxh=this.jdrDataz[i].dwxh;
+					aaa.zjhm=this.jdrDataz[i].zjhm;
+					aaa.zzzjhm=this.jdrDataz[i].zzzjhm;
+					aaa.zzzjqc=this.jdrDataz[i].zzzjqc;
+					aaa.zzsx1rq=this.jdrDataz[i].zzsx1rq;
+					aaa.zzsx2rq=this.jdrDataz[i].zzsx2rq;
+					let lxxx={}
+					lxxx.yddhhm=this.jdrDataz[i].qydhhm;
+					lxxx.lxxxdz=this.jdrDataz[i].qydz;
+					aaa.lx=lxxx;
+				}
+				dwlist.push(aaa);
+				
 				//自销单位保存处理
 				if(this.zxdw){
 					console.log('自销单位0000：',this.zxdw);
@@ -2109,19 +2130,21 @@ export default {
 							let zx_dw={}
 							zx_dw=this.zxdw;
 							let grinfo=[];
+							grinfo.push(this.zxdw[i].zxfr_gr)
 							if(this.zxdw[i].zxfzr_gr){
 								for(let j = 0; this.zxdw[i].zxfzr_gr.length > j; j++){
 									if(this.zxdw[i].zxfzr_gr[j].grqch){
 										grinfo.push(this.zxdw[i].zxfzr_gr[j])
 									}
 								}
-								grinfo.push(this.zxdw[i].zxfr_gr)
-								zx_dw[0].gr=grinfo;
 							}
+							zx_dw[0].gr=grinfo;
 							dwlist.push(zx_dw[0]);
 						}
 					} 
 				}
+					
+				
 					
 				//代销单位保存处理
 				if(this.dxdw){
@@ -2131,15 +2154,21 @@ export default {
 							let dx_dw={};
 							dx_dw=this.dxdw;
 							let grinfo=[];
+							//代销法人
+							if(this.dxdw[i].dxfr_gr){
+								if(this.dxdw[i].dxfr_gr.grqch){
+									grinfo.push(this.dxdw[i].dxfr_gr);
+								}
+							}
+							//代销负责人
 							if(this.dxdw[i].dxfzr_gr){
 								for(let j = 0; this.dxdw[i].dxfzr_gr.length > j; j++){
 									if(this.dxdw[i].dxfzr_gr[j].grqch){
 										grinfo.push(this.dxdw[i].dxfzr_gr[j])
 									}
 								}
-								grinfo.push(this.dxdw[i].dxfr_gr);
-								dx_dw[i].gr = grinfo;
 							}
+							dx_dw[i].gr = grinfo;
 							dwlist.push(dx_dw[i]);
 						}
 					console.log('代销单位：',dwlist);
@@ -2255,6 +2284,46 @@ export default {
 				//data.businessinfo.ysfainfo.ystdz=[this.zd];
 				data.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
 		
+				let grlist = [];
+				this.fr.grqch ? grlist.push(this.fr) : '';
+				this.dlr.grqch ? grlist.push(this.dlr) : '';
+					
+				data.businessinfo.ysfainfo.grList = grlist;
+		
+				let dwlist = [];
+				//开发企业信息保存
+				let aaa={}
+				for(let i = 0; this.jdrDataz.length > i; i++){
+					aaa.dwlb='开发企业';
+					aaa.dwqch= this.jdrDataz[i].grqch;
+					aaa.zjhm=this.jdrDataz[i].zjhm;
+					aaa.zzzjhm=this.jdrDataz[i].zzzjhm;
+					aaa.zzzjqc=this.jdrDataz[i].zzzjqc;
+					aaa.zzsx1rq=this.jdrDataz[i].zzsx1rq;
+					aaa.zzsx2rq=this.jdrDataz[i].zzsx2rq;
+					let lxxx={}
+					lxxx.yddhhm=this.jdrDataz[i].qydhhm;
+					lxxx.lxxxdz=this.jdrDataz[i].qydz;
+					aaa.lx=lxxx;
+				}
+				dwlist.push(aaa);
+				
+				//自销单位保存处理
+				console.log("初始化",this.zxdw)
+				for(let i = 0; this.zxdw.length > i; i++){
+					if(this.zxdw[i].dwqch && this.zxdw[i].zjhm){
+						let zx_dw={}
+						zx_dw=this.zxdw;
+						let grinfo=[];
+						grinfo.push(this.zxdw[i].zxfr_gr)
+						zx_dw[0].gr=grinfo;
+						dwlist.push(zx_dw[0]);
+					}
+				} 
+				
+				data.businessinfo.ysfainfo.dwList = dwlist;
+		
+		
 					//将登人
 				data.jd_gr = [];
 				for(let i = 0;this.jdrData.length > i; i++){
@@ -2301,7 +2370,7 @@ export default {
 					}
 				}
 			
-			
+				
 					//将登房
 				data.jd_f = {};
 				let zlist = this.zhlist
@@ -2323,6 +2392,9 @@ export default {
 				}
 				data.jd_f.zhlist = zlist;
 				data.zjr = [];
+				
+				
+				
 				//行政区划
 				//this.xzqhByBdcdyh(hxx.hdjdydm);
 				console.log("data---------")
@@ -2429,6 +2501,19 @@ export default {
 							this.wyxpqy = dw_List[i]
 						}else if(dw_List[i].dwlb.indexOf('物业备案部门') > -1){
 							this.wybabm = dw_List[i]
+						}else if(dw_List[i].dwlb.indexOf('开发企业') > -1){
+							this.jdrDataz=[];
+							let dwxx = {};
+							dwxx.grqch=dw_List[i].dwqch;
+							dwxx.zjhm=dw_List[i].zjhm;
+							dwxx.zzzjhm=dw_List[i].zzzjhm;
+							dwxx.zzzjqc=dw_List[i].zzzjqc;
+							dwxx.zzsx1rq=dw_List[i].zzsx1rq;
+							dwxx.zzsx2rq=dw_List[i].zzsx2rq;
+							dwxx.qydhhm=dw_List[i].lx.yddhhm;
+							dwxx.qydz=dw_List[i].lx.lxxxdz;
+							dwxx.dwxh=dw_List[i].dwxh;
+							this.jdrDataz.push(dwxx);
 						}
 						
 						//自销单位处理
@@ -2458,7 +2543,7 @@ export default {
 							}
 							
 							for(let j = 0; dw_List[i].gr.length > j; j++){
-								if(dw_List[i].gr[j].grlb=='自销负责人'){
+								if(dw_List[i].gr[j].grlb.indexOf('自销负责人') > -1){
 									ss.zxfzr_gr.push(dw_List[i].gr[j]);
 								}
 							}
