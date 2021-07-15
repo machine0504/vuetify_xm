@@ -51,7 +51,7 @@
 						<!-- <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="权利人" v-model="item.qlr" disabled></bit-input>
 						</v-col> -->
-						<v-col v-if="item.llywmc.indexOf('许可') == -1" cols="12" sm="12" md="6" lg="4">
+						<v-col v-if="(item.llywmc.indexOf('许可') == -1)" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="合同号" v-model="item.htbh" disabled></bit-input>
 						</v-col>
 						<v-col cols="12" sm="12" md="6" lg="4">
@@ -61,7 +61,8 @@
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
 					<v-btn color="primary" @click="detail(item)">详细</v-btn>
-					<v-btn color="primary" @click="$ctt_goYwrz($router,item)">{{$CT.YWRZ}}</v-btn>
+					<v-btn color="primary" @click="$ctt_goYwrz($router,item)">进度</v-btn>
+					<!-- <v-btn color="primary" @click="$ctt_goYwrz($router,item)">{{$CT.YWRZ}}</v-btn> -->
 				</v-card-actions>
 			</v-card>
 			<!-- 加载更多区域 -->
@@ -81,6 +82,7 @@
 			ywbh: "",
 			htbh: "",
 			zl: "",
+			llywmc:"",
 			yewuItems: [],
 			dialog: false,
 			click_item: {}, //选中某行进行处理
@@ -95,7 +97,6 @@
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			this.ywxh = this.$route.query.ywxh;
-			//console.log("this.grInfo",this.grInfo)
 			this.doFresh();
 		},
 		computed: {

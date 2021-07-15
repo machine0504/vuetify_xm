@@ -76,16 +76,23 @@
 						<v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="合同号" v-model="item.htbh" disabled></bit-input>
 						</v-col>
-						<v-col cols="12" sm="12" md="6" lg="4">
+						<v-col  cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
 						</v-col>
+						<!-- <v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
+						</v-col>
+						<v-col v-if="(item.llywmc.indexOf('预售许可') > -1) || (item.llywmc.indexOf('监管协议') > -1)" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="项目名称" v-model="item.zl" disabled></bit-input>
+						</v-col> -->
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
 					<!-- 反馈界面时，不显示审核菜单 -->
 					<v-btn v-if="zt == 0" color="primary" @click.stop="shenpi(item)">{{item.bzmc}}</v-btn>
 					<v-btn color="primary" @click="detail(item)">详细</v-btn>
-					<v-btn color="primary" @click="goYwrz(item)">{{$CT.YWRZ}}</v-btn>
+					<!-- <v-btn color="primary" @click="goYwrz(item)">{{$CT.YWRZ}}</v-btn> -->
+					<v-btn color="primary" @click="goYwrz(item)">进度</v-btn>
 				</v-card-actions>
 			</v-card>
 			<!-- 加载更多区域 -->
@@ -170,17 +177,20 @@
 			},
 			grInfo: {},
 			isShowHtbh:false,
-			isYSShowHtbh:false
+			isYSShowHtbh:false,
+			isXmmcShow:false,
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			this.ywxh = this.$route.query.ywxh;
 			this.llywmc = this.$route.query.llywmc ? this.$route.query.llywmc : "";
-			if(this.llywmc.indexOf('测绘') == -1 && this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('限制') == -1 ){
+			if(this.llywmc.indexOf('测绘') == -1 && this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('监管协议') == -1  && this.llywmc.indexOf('限制') == -1 ){
 				this.isShowHtbh = true
 				this.isYSShowHtbh = true
 			}
-			
+			if( this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('监管协议') == -1 ){
+				this.isXmmcShow = false
+			}
 			/* if(this.llywmc.indexOf('建设进度') != -1 || this.llywmc.indexOf('幢价格') != -1 || this.llywmc.indexOf('许可') == -1){
 				console.log("isYSShowHtbh",this.isYSShowHtbh)
 				this.isYSShowHtbh = false
