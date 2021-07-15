@@ -654,25 +654,8 @@
 						</div>
 						<div class="modules-div">
 							<v-card flat>
-							<!-- <div class="bit-title"><bit-title title="土地抵押情况"></bit-title></div>
-							<div class="modules-content" style="margin-bottom: 0px;">
-								<v-card outlined>
-									<v-card-text class="pa-2 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
-											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="抵押物分类"   v-model="dywfl" :items="$selectList.dywfl"  item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人"   v-model="dyrqc" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人"   v-model="dyqr" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构"   v-model="dydjjgqc" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="抵押登记日期"   v-model="dydjrq" :today="false"></bit-date></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行起始日期"   v-model="zwlxqzrq" :today="false"></bit-date></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行终止日期"   v-model="zwlxzzrq" :today="false"></bit-date></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期"   v-model="dyqrtyrq" :today="false"></bit-date></v-col>
-										</v-row>
-									</v-card-text>
-								</v-card>
-							</div> -->
-							<div class="modules-content">
+							
+							<!-- <div class="modules-content">
 								<div class="bit-title"><bit-title title="抵押情况"></bit-title></div>
 								<div style="margin-top: 10px;" v-for="(ysjbqkdy, index) in ysjbqkData" :key="'index15_' + index">
 									<v-card outlined >
@@ -687,6 +670,28 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行终止日期"   v-model="ysjbqkdy.zwlxzzrq" :today="false"></bit-date></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期"   v-model="ysjbqkdy.dyqrtyrq" :today="false"></bit-date></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" v-model="ysjbqkdy.xh"></bit-input></v-col>
+											</v-row>
+										</v-card-text>
+									</v-card>
+								</div>
+							</div> -->
+							<div class="modules-content">
+								<div class="bit-title"><bit-title title="抵押情况"></bit-title></div>
+								<div style="margin-top: 20px;" v-for="(syq, index) in jdrData" :key="'index15_' + index">
+									<v-card outlined v-if="syq.grlb == '受让方'">
+										<v-card-text class="pa-2 pb-3 pt-1">
+											<v-row class="pa-0 ma-0">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="抵押物分类"   v-model="syq.qllx" :items="$selectList.dywfl"  item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产登记证明号"  v-model="syq.djywzmzshm" clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押面积"   v-model="syq.pgjg" clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押金额"  v-model="syq.cjjg" clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人全称"   v-model="syq.wqqk" clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人全称"  v-model="syq.sm" clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构全称"   v-model="syq.fkfs" clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="抵押登记日期"  v-model="syq.htsxrq" :today="false"></bit-date></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行起始日期" v-model="syq.qlqsrq" :today="false"></bit-date></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行终止日期"   v-model="syq.qljsrq" :today="false"></bit-date></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期"  v-model="syq.htzzrq" :today="true"></bit-date></v-col>
 											</v-row>
 										</v-card-text>
 									</v-card>
@@ -1975,6 +1980,17 @@ export default {
 				this.jdrData[i].qljsrq = null;
 				this.jdrData[i].qllx = '';
 				this.jdrData[i].qlxz = '';
+				
+				//抵押信息
+				this.jdrData[i].djywzmzshm='';
+				this.jdrData[i].pgjg=null;
+				this.jdrData[i].cjjg=null;
+				this.jdrData[i].wqqk='';
+				this.jdrData[i].sm='';
+				this.jdrData[i].fkfs='';
+				this.jdrData[i].htsxrq=null;
+				this.jdrData[i].htzzrq=null;
+				
 			}
 			await this.init();
 			await this.goNextFn();
@@ -2149,8 +2165,17 @@ export default {
 						syq.gyqk = "单独所有";
 						syq.bcysmj = this.bcysmj;
 						syq.bcysts = this.bcysts;
-						// syq.wqqk = this.jdrData[i].wqqk;
-			
+						
+						//抵押信息
+						syq.djywzmzshm=this.jdrData[i].djywzmzshm;
+						syq.pgjg=this.jdrData[i].pgjg;
+						syq.cjjg=this.jdrData[i].cjjg;
+						syq.wqqk = this.jdrData[i].wqqk;
+						syq.sm=this.jdrData[i].sm;
+						syq.fkfs=this.jdrData[i].fkfs;
+						syq.htsxrq=this.jdrData[i].htsxrq;
+						syq.htzzrq=this.jdrData[i].htzzrq;
+						
 						data.jd_ql.syq.push(syq);
 					}
 				}
@@ -2261,8 +2286,17 @@ export default {
 						syq.gyqk = "单独所有";
 						syq.bcysmj = this.bcysmj;
 						syq.bcysts = this.bcysts;
-						// syq.wqqk = this.jdrData[i].wqqk;
-			
+						
+						//抵押信息
+						syq.djywzmzshm=this.jdrData[i].djywzmzshm;
+						syq.pgjg=this.jdrData[i].pgjg;
+						syq.cjjg=this.jdrData[i].cjjg;
+						syq.wqqk = this.jdrData[i].wqqk;
+						syq.sm=this.jdrData[i].sm;
+						syq.fkfs=this.jdrData[i].fkfs;
+						syq.htsxrq=this.jdrData[i].htsxrq;
+						syq.htzzrq=this.jdrData[i].htzzrq;
+						
 						data.jd_ql.syq.push(syq);
 					}
 				}

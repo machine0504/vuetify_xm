@@ -650,19 +650,21 @@
 							<v-card flat>
 								<div class="modules-content">
 									<div class="bit-title"><bit-title title="抵押情况"></bit-title></div>
-									<div style="margin-top: 10px;" v-for="(ysjbqkdy, index) in ysjbqkData" :key="'index15_' + index">
-										<v-card outlined >
+									<div style="margin-top: 20px;" v-for="(syq, index) in jdqlData" :key="'index15_' + index">
+										<v-card outlined v-if="index < jdgrNum">
 											<v-card-text class="pa-2 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="抵押物分类" :disabled="!canEdit" v-model="ysjbqkdy.dywfl" :items="$selectList.dywfl"  item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人" :disabled="!canEdit" v-model="ysjbqkdy.dyrqc" clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人" :disabled="!canEdit" v-model="ysjbqkdy.dyqr" clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构" :disabled="!canEdit" v-model="ysjbqkdy.dydjjgqc" clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="抵押登记日期" :disabled="!canEdit" v-model="ysjbqkdy.dydjrq" :today="false"></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行起始日期" :disabled="!canEdit" v-model="ysjbqkdy.zwlxqzrq" :today="false"></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行终止日期" :disabled="!canEdit" v-model="ysjbqkdy.zwlxzzrq" :today="false"></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期" :disabled="!canEdit" v-model="ysjbqkdy.dyqrtyrq" :today="false"></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" v-model="ysjbqkdy.xh"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="抵押物分类"  :disabled="!canEdit" v-model="syq.qllx" :items="$selectList.dywfl"  item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产登记证明号" :disabled="!canEdit"  v-model="syq.djywzmzshm" clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押面积" :disabled="!canEdit"  v-model="syq.pgjg" clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押金额"  :disabled="!canEdit" v-model="syq.cjjg" clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人全称"  :disabled="!canEdit" v-model="syq.wqqk" clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人全称" :disabled="!canEdit"  v-model="syq.sm" clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构全称" :disabled="!canEdit"  v-model="syq.fkfs" clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="抵押登记日期" :disabled="!canEdit"  v-model="syq.htsxrq" :today="false"></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行起始日期" :disabled="!canEdit"  v-model="syq.qlqsrq" :today="false"></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行终止日期" :disabled="!canEdit"  v-model="syq.qljsrq" :today="false"></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期" :disabled="!canEdit"  v-model="syq.htzzrq" :today="true"></bit-date></v-col>
 												</v-row>
 											</v-card-text>
 										</v-card>
@@ -1427,7 +1429,6 @@ export default {
 				"gyqk":"单独所有",
 				"qlqsrq":null,
 				"qljsrq":null,
-				"qlxz":"",
 				"qllx":"",
 			},
 			jdgrNum:0,
@@ -2045,6 +2046,16 @@ export default {
 					syq.qljsrq = data.qljsrq;
 					syq.qlqsrq = data.qlqsrq;
 					syq.gyqk = data.gyqk;
+					//抵押信息
+					syq.djywzmzshm=data.djywzmzshm;
+					syq.pgjg=data.pgjg;
+					syq.cjjg=data.cjjg;
+					syq.wqqk=data.wqqk;
+					syq.sm=data.sm;
+					syq.fkfs=data.fkfs;
+					syq.htsxrq=data.htsxrq;
+					syq.htzzrq=data.htzzrq;
+					//预售统计
 					syq.bcysmj = this.bcysmj;
 					syq.bcysts = this.bcysts;
 					this.listData.jd_ql["syq"]=[]
