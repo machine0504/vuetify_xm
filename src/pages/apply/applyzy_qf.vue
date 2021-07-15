@@ -1,7 +1,10 @@
 <template>
 	<div class="page-applyzy" ref="pageApplyzy" v-if="!isLoad">
-		<notice ref="notice" v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1" text="温馨提示:提交管理部门审核后,购房人再交款"></notice>
-		<div v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1" style="width: 100%;height: 21px;"></div>
+		<!-- 滚动提示 -->
+		<template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
+			<div style="width:0;height: 21px;"></div>
+		</template>
 		<v-tabs
 			ref="bitTabs"
 			v-model="tab"
@@ -258,7 +261,7 @@ import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contr
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan,notice },
+	components: { notice,hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan },
 	data() {
 		return {
 			tabTimer:null,
@@ -472,7 +475,6 @@ export default {
 							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
 						}
 						//不动产单元号为空或部位28位可修改
-						
 						if(!indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm||indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm.length!=28){
 							indexModulesData.hd.hdjdydmAbled = true;
 						}

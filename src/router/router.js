@@ -79,6 +79,46 @@ router.beforeEach(async (to, from, next)=>{
 	// 	})
 	// }
 	
+	//行政区划
+	if(!storage.getItem('allXZQH')&&storage.getItem('isToken')&&storage.getItem('isLogin')){
+		await Vue.prototype.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(async res => {
+			let provinceData = [];
+			res.forEach(val => {
+				if ((val.dicvalue + '').indexOf('0000') == 2) {
+					val.shiList = [];
+					provinceData.push(val);
+				}
+			});
+			res.forEach(val => {
+				if ((val.dicvalue + '').indexOf('00') == 4) {
+					for (var i = 0; i < provinceData.length; i++) {
+						if (provinceData[i].dicvalue + '' == (val.dicvalue + '').substring(0, 2) + '0000') {
+							val.qxList = [];
+							provinceData[i].shiList.push(val);
+							break;
+						}
+					}
+				}
+			});
+			res.forEach(val => {
+				if ((val.dicvalue + '').indexOf('0000') != 2 && (val.dicvalue + '').indexOf('00') != 4) {
+					for (var i = 0; i < provinceData.length; i++) {
+						if (provinceData[i].dicvalue + '' == (val.dicvalue + '').substring(0, 2) + '0000') {
+							for (var j = 0; j < provinceData[i].shiList.length; j++) {
+								if (provinceData[i].shiList[j].dicvalue + '' == (val.dicvalue + '').substring(0, 4) + '00') {
+									provinceData[i].shiList[j].qxList.push(val);
+									break;
+								}
+							}
+						}
+					}
+				}
+			});	
+			Vue.prototype.$bit.storage.setItem('allXZQH', JSON.stringify(provinceData));
+			console.log('行政区划')
+		});
+	}
+	
 	//删除自定义事件
 	window.removeEventListener('signatureBack',()=>{},false);
 	//删除签名UI
@@ -99,12 +139,19 @@ router.beforeEach(async (to, from, next)=>{
 		});
 		await store.commit('barShow', true);
 	}
+
+
+    
 	//这些路由 不显示 appBar  其他显示
 	if(to.query.tlxx_previewImg||to.path.indexOf('/third-login') !=-1  ||to.path == '/login'||to.path == '/govlogintuser'||to.path.indexOf( '/govlogintext')!=-1 ||to.path == '/govlogin'|| to.path == '/register' || to.path == '/goPayOffline' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister'|| to.path == '/unitfr' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/bjsInite' || to.path == '/bjsLogin'){
 		await store.commit('barShow', false);
+	
 	}else{
 		await store.commit('barShow', true);
+		
 	}
+	
+
 	//已登录 放行  未登录 跳往登录 合同路由有nologin 放行
 	if(to.query.tlxx_previewImg){
 		console.log('铜陵一体机查看合同,放行')

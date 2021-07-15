@@ -47,15 +47,53 @@
           </template>
         </bit-title>
       </div>
+    <template v-if="$bit.deviceType != 'PC'">
       <v-btn
         icon
         color="primary"
         @click="refresh"
         v-if="notitle"
-        style="position: fixed; top: 120px; right: 30px"
+        style="position: fixed; top: 130px; right: 30px"
       >
         <v-icon>mdi-cached</v-icon>
       </v-btn>
+    </template>
+    <template v-if="$bit.deviceType == 'PC'">
+      <v-tooltip bottom>
+        <template v-slot:activator="{ on, attrs }">
+          <v-icon
+            color="primary"
+            @click="refresh"
+            v-if="notitle"
+            dark
+            v-bind="attrs"
+            v-on="on"
+            style="position: fixed; top: 130px; right: 70px"
+          >
+            mdi-cached
+          </v-icon>
+        </template>
+        <span>刷新</span>
+      </v-tooltip>
+    </template>
+    <template  v-if="$bit.deviceType == 'PC'&&grInfo.dqdwlb.indexOf('资规')==-1&&grInfo.dqdwlb.indexOf('住建')==-1">
+      <v-tooltip bottom>
+        <template v-slot:activator="{ on, attrs }">
+          <v-icon
+            color="primary"
+            @click="scanUpload"
+            v-if="notitle"
+            v-bind="attrs"
+            v-on="on"
+            dark
+            style="position: fixed; top: 130px; right: 30px"
+          >
+            mdi-cellphone-android
+          </v-icon>
+        </template>
+        <span>扫码上传</span>
+      </v-tooltip>
+    </template>
       <div
         class="modules-content pt-3"
         v-for="(up, index) in zjlistData"
@@ -234,15 +272,6 @@ export default {
       this.isgetList = false;
     }
     this.isDisplay = this.display;
-    if (
-      this.$bit.deviceType == "PC" &&
-      this.grInfo.dqdwlb.indexOf("资规") == -1 &&
-      this.grInfo.dqdwlb.indexOf("住建") == -1
-    ) {
-      this.uploadState = true;
-    } else {
-      this.uploadState = false;
-    }
     if (JSON.stringify(this.hddy) != "{}") {
       if (
         this.hddy.llywmc.indexOf("期房") != -1 &&
@@ -348,6 +377,10 @@ export default {
   },
   methods: {
     /*eslint-disable*/
+    //扫码上传
+    scanUpload(){
+      this.uploadState=true
+    },
     //使用高拍仪
     async highCarmer() {
       this.carmerShow = !this.carmerShow;
@@ -526,6 +559,7 @@ export default {
         "建设工程施工许可证",
         "土地使用权证书",
         "身份证",
+        "户口簿"
       ];
       if (wjmcList.indexOf(wjmc) !== -1) {
         return true;
@@ -550,6 +584,8 @@ export default {
           return "不动产权证书";
         case "身份证":
           return "中华人民共和国居民身份证";
+        case "户口簿":
+          return "居民户口簿"
       }
     },
     //非代理业务 身份证不在上传资料中上传

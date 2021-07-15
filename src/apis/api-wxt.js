@@ -107,6 +107,15 @@ const getAdi = async (fxbm,data) => http.get('/adiAllPost/'+fxbm,{params:data,bi
 //存量房查询子账户
 const getXnzzh = async (data) => http.post('/clfzjjg/getXnzzh',{hjVersion:window.baseConfig.versionType,...data},{bitload:false});
 
+// 获取单位信息
+const getDwInfo = async (data) => http.post('/v2/business/query/dwRelatedInfo',data,{bitload:false});
+
+// 获取单位信息
+const queryDwListInfoByDwlb = async (data) => http.post('/v2/business/query/queryDwListInfoByDwlb',data,{bitload:false});
+
+//不动产单元号查询省/市/区县
+const xzqhByBdcdyh = async (data) => http.post('/v2/business/query/xzqhByBdcdyh',data,{bitload:false,errorHandle:false});
+
 
 
 
@@ -145,5 +154,8 @@ export default {
 	getDwListByDwlb,
 	postAdi,
 	getAdi,
-	getXnzzh
+	getXnzzh,
+	getDwInfo,
+	queryDwListInfoByDwlb,
+	xzqhByBdcdyh
 }

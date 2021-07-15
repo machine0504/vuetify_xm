@@ -159,7 +159,7 @@ export default {
       this.hdyz=true
     },
     getNoteCode1() {
-      getNoteCode({ phone: this.mobilePhone }).then((resp) => {
+      getNoteCode({ phone: this.mobilePhone,type:'wjmm' }).then((resp) => {
         this.$message.success("发送成功");
         this.uuid = resp;
         //倒计时
@@ -183,6 +183,7 @@ export default {
             phone: this.mobilePhone,
             uuid: this.uuid,
             code: this.noteCode,
+            type:'wjmm'
           }).then(async (res) => {
             await changePassworldApi({
               uuid: res,

@@ -29,6 +29,8 @@
 			@change="changeFn"
 			@click:append="$emit('click:append',$event)"
 			@click:append-outer = "$emit('click:append-outer',$event)"
+			@focus="focusFn"
+			@blur="blurFn"
 			:counter="counter"
 			:maxlength="maxlength"
 			:type="type"
@@ -171,10 +173,18 @@ export default {
 	created() {
 		this.inputVal = this.date?(this.value?this.value+'':'').split(' ')[0]:this.value;
 		if(this.uppercase&&this.inputVal){
-			this.tip = this.$bit.digitUppercase(this.inputVal)
+			if(this.suffix.indexOf('万元')!=-1){
+				this.tip = this.$bit.digitUppercase(+this.inputVal*10000);
+			}else{
+				this.tip = this.$bit.digitUppercase(this.inputVal);
+			}
 		}
 		if(this.uppercasenum&&this.inputVal){
-			this.tip = this.$bit.numUppercase(this.inputVal)
+			if(this.suffix.indexOf('万元')!=-1){
+				this.tip = this.$bit.numUppercase(+this.inputVal*10000);
+			}else{
+				this.tip = this.$bit.numUppercase(this.inputVal);
+			}
 		}
 	},
 	watch: {
@@ -182,10 +192,18 @@ export default {
 			this.inputVal = this.date?(nVal?nVal+'':'').split(' ')[0]:nVal;
 			this.$emit('input', this.inputVal);
 			if(this.uppercase){
-				this.tip = this.$bit.digitUppercase(this.inputVal)
+				if(this.suffix.indexOf('万元')!=-1){
+					this.tip = this.$bit.digitUppercase(+this.inputVal*10000);
+				}else{
+					this.tip = this.$bit.digitUppercase(this.inputVal);
+				}
 			}
 			if(this.uppercasenum){
-				this.tip = this.$bit.numUppercase(this.inputVal)
+				if(this.suffix.indexOf('万元')!=-1){
+					this.tip = this.$bit.numUppercase(+this.inputVal*10000);
+				}else{
+					this.tip = this.$bit.numUppercase(this.inputVal);
+				}
 			}
 		}
 	},
@@ -200,6 +218,14 @@ export default {
 		//changeFn
 		changeFn(e) {
 			this.$emit('change', this.inputVal);
+		},
+		//focus
+		focusFn(e){
+			this.$emit('focus', '');
+		},
+		//blur
+		blurFn(e){
+			this.$emit('blur', '');
 		}
 	}
 };

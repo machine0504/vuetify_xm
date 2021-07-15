@@ -62,11 +62,11 @@
 				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<v-btn v-if='ywxh!=18615' class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn(1,item)">
+					<v-btn v-if='ywxh!=18615' class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn('付款',item)">
 						付款
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
-					<v-btn v-else class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn(2,item)">
+					<v-btn v-else class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn('收款',item)">
 						收款查询
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
@@ -267,14 +267,45 @@ export default {
 			})	
 		},
 		//跳转收款或者付款
-		async applyFn(index,item){
-			if(index==1){
-               this.$bit.router.push('/zjjg_pay', { ywxh: item.ywdyxh,ywbh: item.ywbh, });
+		async applyFn(string,item){
+			if(string=='付款'){
+				//在列表页面生成业务编号之后再跳转到付款页面
+				this.$http.get('v2/business/getBusinessDetailData?ywbh='+item.ywbh+'&ywxh='+'18615').then(res=>{
+					this.$loading.show()
+					let obj = res
+					obj.ywxh = '18625'
+					obj.ywbh = item.ywbh
+					obj.hd.ywxlxh =18621
+					this.$http.post('/v2/business/saveFkData',obj).then(res=>{
+
+                        this.$bit.router.push('/zjjg_pay', { ywbh: res, });
+					})
+				})
+               //this.$bit.router.push('/zjjg_pay', { ywxh: item.ywdyxh,ywbh: item.ywbh, });
 			}else{
                this.$bit.router.push('/zjjg_collect', { ywxh: this.ywxh,ywbh: item.ywbh,ywdyxh:item.ywdyxh });
 			}
 			
-		}
+		},
+        //生成日期时间
+		initSearchId(){
+            let now = new Date()
+            var year = now.getFullYear();
+            let month = now.getMonth();//得到月份
+            let date = now.getDate();//得到日期
+            let hour = now.getHours();//得到小时
+            let minu = now.getMinutes();//得到分钟
+            var sec = now.getSeconds();//得到秒
+             month = month + 1;
+            if (month < 10) month = "0" + month;
+            if (date < 10) date = "0" + date;
+            if (hour < 10) hour = "0" + hour;
+            if (minu < 10) minu = "0" + minu;
+
+            
+             let Newdate = year+'-'+month+'-'+date+" "+hour+':'+minu+':'+sec
+			 return Newdate
+        },
 		
 	}
 };

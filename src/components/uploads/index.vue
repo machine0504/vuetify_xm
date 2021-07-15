@@ -539,11 +539,9 @@ export default {
     //盐城APP上传
     takePhoto() {
       //判断是否是盐城app
-      if (
-        window.baseConfig.versionType.indexOf("盐城") != -1 &&
+      if (window.baseConfig.versionType.indexOf("盐城") != -1 &&
         this.$bit.deviceType == "Mobile" &&
-        !this.cordovash
-      ) {
+        !this.cordovash) {
         window.bitPlugins.uploadFile().then((data) => {
           data.forEach(async (v) => {
             await this.$bit.dealImage(
@@ -555,7 +553,19 @@ export default {
             );
           });
         });
-      } else {
+      }
+      else if(
+        window.baseConfig.versionType.indexOf("北海") != -1 &&
+        this.$bit.deviceType == "Mobile" &&
+        !this.cordovash){
+          //调用北海app原生相机方法
+          window.bitPlugins.camera().then( async res=>{
+            await this.$bit.dealImage(res,1400,(dataurl)=>{
+              this.uploadImg(dataurl);
+            })
+          })
+      }
+       else {
         //高拍仪
         if (this.carmerShow) {
           this.$parent.GrabImage().then(async (res) => {

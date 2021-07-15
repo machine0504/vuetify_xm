@@ -50,28 +50,28 @@
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
 						<span style="width: 0 !important;"></span>
-						<template v-if="isFQRFn(item)&&versionType.indexOf('盐城')!=-1">
+						<template v-if="item.isFQR=='是'&&versionType.indexOf('盐城')!=-1">
 							<template v-if="item.hdmc == '申请'&&item.llywmc.indexOf('预售许可')==-1&&item.llywmc.indexOf('现售许可')==-1">
 								<v-btn class="ml-1 l0" color="error" @click="revokeFn2(item)" >
 									撤件
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 								</v-btn>
 							</template>
-							<template v-if="(lcArr.indexOf(item.hdmc)!=-1&&item.llywmc.indexOf('预售许可')==-1&&item.llywmc.indexOf('现售许可')==-1) && ((item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是')))">
+							<template v-if="(lcArr.indexOf(item.hdmc)!=-1&&item.llywmc.indexOf('预售许可')==-1&&item.llywmc.indexOf('现售许可')==-1) && ((item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是'))||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))">
 								<v-btn class="ml-1 l0" color="error" @click="revokeFn2(item)" >
 									撤件
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 								</v-btn>
 							</template>
 						</template>
-						<template v-if="isFQRFn(item)&&versionType.indexOf('盐城')==-1">
+						<template v-if="item.isFQR=='是'&&versionType.indexOf('盐城')==-1">
 							<template v-if="item.hdmc == '申请'">
 								<v-btn class="ml-1 l0" color="error" @click="cancelFn(item)" >
 									取消
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 								</v-btn>
 							</template>
-							<template v-if="(item.hdmc == '受理') && ((item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是')))">
+							<template v-if="(item.hdmc == '受理') && ((item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是'))||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))">
 								<v-btn class="ml-1 l0" color="error" @click="revokeFn(item)" >
 									撤回
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -162,7 +162,7 @@ export default {
 					query: { ...this.searchData }
 				};
 				await this.$api.getHandleBussDataList(getData).then(async res => {
-					this.listData = [...this.listData, ...res.rows];
+					this.listData = [...this.listData, ...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn(val)?'是':'否'; return val})];
 					await this.$loading.hide();
 					this.listLoad = false;
 				});
@@ -207,7 +207,7 @@ export default {
 			await this.$api
 				.getHandleBussDataList(getData)
 				.then(async res => {
-					this.listData = res.rows;
+					this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn(val)?'是':'否'; return val});
 					this.listLoad = false;
 					if (btnFn) {
 						this.btnTypeFn();
@@ -248,6 +248,19 @@ export default {
 				let dwlb = lsArr[3];
 				let dwqch = lsArr[4];
 				if (qllb != '限制权') {
+					if(qllb == '抵押权'&&item.xgr&&item.sjywmc.indexOf('注销')==-1){
+						if(item.xgr.jd_xgr){
+							dwlb = item.xgr.jd_xgr.dwlb;
+							dwqch = item.xgr.jd_xgr.dwqch;
+							grqch = item.xgr.jd_xgr.grqch;
+							zjhm = item.xgr.jd_xgr.zjhm;
+						}else{
+							dwlb = item.xgr.yd_xgr.dwlb;
+							dwqch = item.xgr.yd_xgr.dwqch;
+							grqch = item.xgr.yd_xgr.grqch;
+							zjhm = item.xgr.yd_xgr.zjhm;
+						}	
+					}
 					if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm && dwlb == this.grInfo.dwinfo.dwlb && dwqch == this.grInfo.dwinfo.dwqch) {
 						isFQR = true;
 					}
@@ -352,6 +365,10 @@ export default {
         await this.$loading.show();
 				if(item.llywmc.indexOf('资金监管协议')!=-1){
 					this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if(item.llywmc.indexOf('资金监管收款')!=-1){
+					this.$bit.router.push('/zjjg_collect', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if(item.llywmc.indexOf('资金监管付款')!=-1){
+					this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if (item.llywmc.indexOf('预售许可') != -1) {
 					this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {
@@ -360,8 +377,15 @@ export default {
 					this.$bit.router.push('/detailys_zjghs', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				} else if (item.llywmc.indexOf('现售许可') != -1) {
 					this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-				} else {
-					if (this.$bit.isStaffFn({},item)==='是') {
+				} else if(item.llywmc.indexOf("房源发布")!=-1){
+					if(item.zl==null){
+						   await this.$loading.hide();
+                      this.$bit.router.push('/apply_clf_fb', { ywbh: item.ywbh});
+					}else{
+                      this.$bit.router.push('/detail_clf_fb', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					}
+				}else {
+					if (this.$bit.isStaffFn(item,item)==='是') {
 						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 					} else if (item.xgrqllb.split(',')[3] == '经纪企业' && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
 						this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.ywmcxh });

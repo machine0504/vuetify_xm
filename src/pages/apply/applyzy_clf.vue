@@ -1,7 +1,10 @@
 <template>
 	<div class="page-applyzy" ref="pageApplyzy" v-if="!isLoad">
-		<notice ref="notice" v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1" text="温馨提示:提交管理部门审核后,购房人再交款"></notice>
-		<div v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1" style="width: 100%;height: 21px;"></div>
+		<!-- 滚动提示 -->
+		<template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
+			<div style="width:0;height: 21px;"></div>
+		</template>
 		<v-tabs
 			ref="bitTabs"
 			v-model="tab"
@@ -274,7 +277,7 @@ import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contr
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan,notice },
+	components: { notice,hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan },
 	data() {
 		return {
 			tabTimer:null,
@@ -434,6 +437,7 @@ export default {
 				if (res.sort.length > 0) {
 					this.pageConfig = res;
 					this.configName = this.$bit.returnConfigNameFn(this.pageConfig,this.ywdy.hddy);
+					console.log(this.configName)
 					if (callback) {
 						callback();
 					}
@@ -527,6 +531,7 @@ export default {
 			if (this.ywbh) {
 				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
 						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+						console.log(this.confirmData)
 						if(callback){
 							callback();
 						}
@@ -748,6 +753,7 @@ export default {
 												color: '#FF9652',
 												fn: async () => {
                           this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
+						  console.log('aaaa')
 												}
 											}
 										]
@@ -778,6 +784,7 @@ export default {
 													str: `分享二维码给${this.configName.jdStr}`,
 													color: '#FF9652',
 													fn: async () => {
+														console.log(this.ywdy.hddy)
 														if(this.formValidateFn()){
 															this.saveHtcol();//保存合同字段
 															//pc下签字
@@ -789,6 +796,7 @@ export default {
 																})
 															}
 															else{
+																
 																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																			await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{

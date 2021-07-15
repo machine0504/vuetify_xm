@@ -76,16 +76,23 @@
 						<v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="合同号" v-model="item.htbh" disabled></bit-input>
 						</v-col>
-						<v-col cols="12" sm="12" md="6" lg="4">
+						<v-col  cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
 						</v-col>
+						<!-- <v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
+						</v-col>
+						<v-col v-if="(item.llywmc.indexOf('预售许可') > -1) || (item.llywmc.indexOf('监管协议') > -1)" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="项目名称" v-model="item.zl" disabled></bit-input>
+						</v-col> -->
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
 					<!-- 反馈界面时，不显示审核菜单 -->
 					<v-btn v-if="zt == 0" color="primary" @click.stop="shenpi(item)">{{item.bzmc}}</v-btn>
 					<v-btn color="primary" @click="detail(item)">详细</v-btn>
-					<v-btn color="primary" @click="goYwrz(item)">{{$CT.YWRZ}}</v-btn>
+					<!-- <v-btn color="primary" @click="goYwrz(item)">{{$CT.YWRZ}}</v-btn> -->
+					<v-btn color="primary" @click="goYwrz(item)">进度</v-btn>
 				</v-card-actions>
 			</v-card>
 			<!-- 加载更多区域 -->
@@ -111,6 +118,11 @@
 						<v-icon>mdi-close</v-icon>
 					</v-btn>
 				</v-card-title>
+				<v-card-text v-if="(this.llywmc.indexOf('预售许可')) > -1 && (click_item.hdwzh == '首活动') && versionType.indexOf('盐城')!=-1">
+					<v-form ref="form" v-model="valid" >
+						<text-area-auto-complete  :rules="validateRules.NOEmpty" label="请输入预售许可证号:盐市房预字()第X号" v-model="ysxkzh" />
+					</v-form>
+				</v-card-text>
 				<v-card-text>
 					<v-form ref="form" v-model="valid">
 						<text-area-auto-complete :rules="validateRules.NOEmpty" label="请选择或输入意见内容" v-model="yjnr" :history.sync="yjnrList" />
@@ -147,6 +159,7 @@
 			TextAreaAutoComplete
 		},
 		data: () => ({
+			versionType:window.baseConfig.versionType,
 			htbh: "",
 			zl: "",
 			ywbh: "",
@@ -156,6 +169,7 @@
 			dialog: false,
 			click_item: {}, //选中某行进行处理
 			yjnr: "", //意见内容
+			ysxkzh: "", //预售许可证号
 			yjnrList: [],
 			valid: false,
 			validateRules: {
@@ -163,21 +177,26 @@
 			},
 			grInfo: {},
 			isShowHtbh:false,
-			isYSShowHtbh:false
+			isYSShowHtbh:false,
+			isXmmcShow:false,
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			this.ywxh = this.$route.query.ywxh;
 			this.llywmc = this.$route.query.llywmc ? this.$route.query.llywmc : "";
-			if(this.llywmc.indexOf('测绘') == -1 && this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('限制') == -1 ){
+			if(this.llywmc.indexOf('测绘') == -1 && this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('监管协议') == -1  && this.llywmc.indexOf('限制') == -1 ){
 				this.isShowHtbh = true
+				this.isYSShowHtbh = true
 			}
-			
-			if(this.llywmc.indexOf('建设进度') != -1 || this.llywmc.indexOf('幢价格') != -1 || this.llywmc.indexOf('许可') == -1){
+			if( this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('监管协议') == -1 ){
+				this.isXmmcShow = false
+			}
+			/* if(this.llywmc.indexOf('建设进度') != -1 || this.llywmc.indexOf('幢价格') != -1 || this.llywmc.indexOf('许可') == -1){
+				console.log("isYSShowHtbh",this.isYSShowHtbh)
 				this.isYSShowHtbh = false
 			}else{
 				this.isYSShowHtbh = true
-			}
+			} */
 			this.$ctt_dbdhl_init(this, "zt", "zt");
 			//console.log("this.grInfo",this.grInfo)
 			this.doFresh();
@@ -250,14 +269,39 @@
 				this.$refs.form.validate();
 				// console.log("yjnr",!!this.yjnr);
 				if (this.valid) {
-					this.$ctt_workflow_submit(item.ywxh, item.ywbh, this.yjnr).then(resp => {
-						this.$message.success(this.$CT.OPER_SUCCESS);
-						this.dialog = false;
-						this.doFresh();
-					});
+					if(this.versionType.indexOf('盐城') > -1){
+						if(this.llywmc.indexOf('预售许可') > -1){
+							if(this.click_item.hdwzh == '首活动'){
+								if(this.ysxkzh){
+									this.$http.post("/saveYsxkzh",{ywbh:item.ywbh,ysxkzh:this.ysxkzh}).then(async res => {
+										this.tiTiaoData(item);
+									}).catch(async error => {
+										 await this.$loading.hide();
+										 console.log("222222");
+									});
+								}else{
+									this.$message.error("请输入预售许可证号！008ZYX");
+								}
+							}else{
+								this.tiTiaoData(item);
+							}
+						}else{
+							this.tiTiaoData(item);
+						}
+					}else{
+						this.tiTiaoData(item);
+					}
+					
 				} else {
 					this.$message.error(this.$CT.ERR_NULL_SPYJ);
 				}
+			},
+			async tiTiaoData(item){
+				this.$ctt_workflow_submit(item.ywxh, item.ywbh, this.yjnr).then(resp => {
+					this.$message.success(this.$CT.OPER_SUCCESS);
+					this.dialog = false;
+					this.doFresh();
+				});
 			},
 			//回退
 			huitui(item) {
@@ -312,7 +356,12 @@
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
 					})
-				}else {
+				}else if(this.llywmc.indexOf("资金监管协议备案") > -1){
+					this.$bit.router.push('/zjjg_create', {
+						ywxh: item.ywxh,
+						ywbh: item.ywbh
+					})
+				}else{
 					this.$bit.router.push('/detail', {
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
@@ -329,6 +378,7 @@
 			//打开审批对话框，数据预处理
 			shenpi(item) {
 				this.yjnr = null;
+				this.ysxkzh = null;
 				this.click_item = item;
 				this.getYjnr(item.ywxh)
 				this.dialog = true;

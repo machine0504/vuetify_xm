@@ -107,7 +107,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<template v-if="+data.hd.ywxlxh==18297">
-											<template v-if="isStaff==='是'">
+											<template v-if="isStaff==='是'&&$bitconfig.showWY()">
 												<bit-input-2
 													disabled 
 													uppercase 
@@ -130,7 +130,7 @@
 											
 										</template>
 										<template v-else>
-											<template v-if="isStaff==='是'">
+											<template v-if="isStaff==='是'&&$bitconfig.showWY()">
 												<bit-input-2
 													disabled 
 													uppercase 
@@ -242,7 +242,7 @@
 										></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<template v-if="isStaff==='是'">
+										<template v-if="isStaff==='是'&&$bitconfig.showWY()">
 											<bit-input-2
 												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 												:required="canEdit(ql)" 
@@ -269,7 +269,7 @@
 										
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<template v-if="isStaff==='是'">
+										<template v-if="isStaff==='是'&&$bitconfig.showWY()">
 											<bit-input-2
 												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 												:required="canEdit(ql)" 
@@ -420,7 +420,7 @@
 										></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<template v-if="isStaff==='是'">
+										<template v-if="isStaff==='是'&&$bitconfig.showWY()">
 											<bit-input-2
 												disabled
 												uppercase 
@@ -589,6 +589,7 @@ export default {
 		return {
 			formRules,
 			versionType:window.baseConfig.versionType,
+			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			syqrOpts:[],
 			dyqrOpts:[],
@@ -880,6 +881,8 @@ export default {
 				}else if(this.isStaff=='是'){
 					if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 						return true;
+					}else if(ql&&this.ywdy.hddy.hdczqllb=='抵押权'&&this.confirm.isJD=='是'){
+						return (this.$bit.canEditJDFn(this.data,this.confirm)&&this.isLoginQlFn(ql));
 					}else{
 						return false;
 					}

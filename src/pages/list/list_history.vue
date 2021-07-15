@@ -65,8 +65,9 @@
 				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
+					<span style="width: 0 !important;"></span>
 					<!-- 撤件 -->
-					<template v-if="lcArr.indexOf(item.hdmc)!=-1&&isFQR(item)&&(item.sjywmc.indexOf('抵(买卖)') == -1||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是'))">
+					<template v-if="lcArr.indexOf(item.hdmc)!=-1&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))">
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="revokeFn(item)">
 							撤件
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
@@ -164,6 +165,12 @@ export default {
 			this.tablePageData.currPageNo = 1;
 			await listHistoryFn.getListDataFn();
 		},
+		//取消
+		async cancelFn(item){
+			await this.$api.ywCancel({ ywbh: item.ywbh, hddyxh: item.hddyxh }).then(async res => {
+				listHistoryFn.init(this)
+			});
+		},
 		//撤件
 		revokeFn(item){
 			if (item.llywmc.indexOf('现房') != -1) {
@@ -191,6 +198,10 @@ export default {
 			}else{
 				if(item.llywmc.indexOf('资金监管协议')!=-1){
 					this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}else if(item.llywmc.indexOf('资金监管收款')!=-1){
+					this.$bit.router.push('/zjjg_collect', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}else if(item.llywmc.indexOf('资金监管付款')!=-1){
+					this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if (item.llywmc.indexOf('预售许可') != -1) {
 					this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {
@@ -200,7 +211,7 @@ export default {
 				} else if (item.llywmc.indexOf('现售许可') != -1) {
 					this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				} else {
-					if (this.$bit.isStaffFn({},item)==='是') {
+					if (this.$bit.isStaffFn(item,item)==='是') {
 						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					} else if (item.xgrdwjs&&item.xgrdwjs.indexOf('经纪企业') != -1 && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
 						this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
@@ -215,40 +226,7 @@ export default {
 					}
 				}
 			}
-		},
-		//发起人
-		//20200928 发起人 可取消撤回 判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
-		isFQR(item) {
-			let isFQR = false;
-			if (this.lcArr.indexOf(item.hdmc)!=-1 && (item.hddyxh == '15781' || item.hddyxh == '15931')) {
-				//预售\现售许可业务单独判断
-				let grqch = item.jd_grqch;
-				let zjhm = item.jd_zjhm;
-				if (this.grInfo.dqdwlb == '开发企业' && grqch && grqch != null && zjhm && zjhm != null) {
-					if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm) {
-						isFQR = true;
-					}
-				}
-			} else if (item.xgrdwqc&&item.xgrqc&&item.xgrzjhm&&item.xgrdwjs) {
-				let grqch = item.xgrqc;
-				let zjhm = item.xgrzjhm;
-				let qllb = item.hdczqllb;
-				let dwlb = item.xgrdwjs;
-				let dwqch = item.xgrdwqc;
-				if (qllb != '限制权') {
-					if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm &&dwlb==this.grInfo.dwinfo.dwlb&&dwqch==this.grInfo.dwinfo.dwqch) {
-						isFQR = true;
-					}
-				} else {
-					if (this.grInfo.dwinfo && (this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
-						isFQR = true;
-					}
-				}
-			} else {
-				isFQR = false;
-			}
-			return isFQR;
-		},
+		}
 	}
 };
 </script>

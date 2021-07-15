@@ -307,7 +307,8 @@ export default {
 						if(+h[val.zd]==0){
 							lsObj.value = 0
 						}else{
-							lsObj.value = h[val.zd]?+(+h[val.zd] / 10000) : '';
+							// lsObj.value = h[val.zd]?+((+h[val.zd]*100)/1000000)+'' : '';
+							lsObj.value = h[val.zd]?h[val.zd]+'' : '';
 						}	
 						break;
 					default:

@@ -110,7 +110,7 @@
               <span class="icon-text">拆迁安置房办证</span>
             </v-col>
             <!-- 查询图标 -->
-						<template v-if="versionType.indexOf('铜陵')!=-1||versionType.indexOf('盐城')!=-1">
+						<template v-if="versionType.indexOf('铜陵')!=-1||versionType.indexOf('盐城')!=-1||versionType.indexOf('北海')!=-1||versionType.indexOf('宝鸡')!=-1||versionType.indexOf('连云港')!=-1">
 							<v-col
 							  :cols="cols"
 							  align="center"
@@ -233,7 +233,7 @@
               align="center"
               justify="center"
               md="2"
-              v-if="listshow&&wfqtest==='511022198203255536'"
+              v-if="listshow&&(wfqtest==='511022198203255536'||wfqtest==='510311199505042334')"
               @click=" () => { $router.push('/apitest'); } "
             >
               <v-img
@@ -509,14 +509,19 @@ export default {
       else{
         this.signshow=false
       }
-      if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb!='开发企业')){
-        this.xfApply=true
-      }
-      else{
-        if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='开发企业'&&this.versionType.indexOf('连云港')!=-1){
+      //马鞍山没有交房即办证 20210703 张永胜
+      if(this.versionType.indexOf('马鞍山')!=-1){
+        this.xfApply=false
+      }else{
+        if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb!='开发企业')){
           this.xfApply=true
-        }else{
-          this.xfApply=false
+        }
+        else{
+          if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='开发企业'&&this.versionType.indexOf('连云港')!=-1){
+            this.xfApply=true
+          }else{
+            this.xfApply=false
+          }
         }
       }
       if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='有房家庭'&&this.versionType.indexOf('连云港')!=-1){

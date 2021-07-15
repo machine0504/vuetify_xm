@@ -19,7 +19,7 @@
 			:error="error"
 			:hint="(versionType.indexOf('连云港')!=-1&&uppercase)?hint:hint||tip"
 			:error-messages="errorMessages"
-			suffix="万元"
+			:suffix="suffix"
 			:prefix="label?label+' ':''"
 			:clearable="clearable"
 			:uppercase = "uppercase"
@@ -46,7 +46,7 @@
 			:error="error"
 			:hint="(versionType.indexOf('连云港')!=-1&&uppercase)?hint:hint||tip"
 			:error-messages="errorMessages"
-			suffix="万元"
+			:suffix="suffix"
 			:prefix="label?label+' ':''"
 			:clearable="clearable"
 			:append-icon="appendIcon"
@@ -136,17 +136,13 @@ export default {
 			type: String,
 			default: 'text'
 		},
-		date: {
-			type: Boolean,
-			default: false
-		},
 		required: {
 			type: Boolean,
 			default: false
 		},
 		uppercase: {
 			type: Boolean,
-			default: false
+			default: true
 		},
 		// 数字转大写
 		uppercasenum: {
@@ -166,11 +162,17 @@ export default {
 			inputVal: '',
 			tip:'',
 			offsetWidth:0,
-			versionType:window.baseConfig.versionType
+			versionType:window.baseConfig.versionType,
+			date:false
 		};
 	},
 	created() {
-		this.inputVal = this.date?(this.value?this.value+'':'').split(' ')[0]:(this.value?(+this.value/10000):'');
+		if(this.value+''==='0'||this.value+''==='0.0'||this.value+''==='0.00'){
+			this.inputVal = '0';
+		}else{
+			this.inputVal = this.value?((+this.value)/10000+''):'';
+		}
+		//console.log(777888899,this.inputVal)
 		if(this.uppercase&&this.inputVal){
 			this.tip = this.$bit.digitUppercase(`${+this.inputVal*10000}`)
 		}
@@ -180,12 +182,17 @@ export default {
 	},
 	watch: {
 		value(nVal, oVal) {
-			this.inputVal = this.date?(nVal?nVal+'':'').split(' ')[0]:(nVal?+nVal/10000:'');
-			this.$emit('input', this.inputVal?this.inputVal*10000+'':this.inputVal);
-			if(this.uppercase){
+			if(nVal+''==='0'||nVal+''==='0.0'||nVal+''==='0.00'){
+				this.inputVal = '0';
+			}else{
+				this.inputVal = nVal?+nVal/10000+'':'';
+			}
+			//console.log(777888899,this.inputVal)
+			this.$emit('input', +this.inputVal*10000+'');
+			if(this.uppercase&&this.inputVal){
 				this.tip = this.$bit.digitUppercase(`${+this.inputVal*10000}`)
 			}
-			if(this.uppercasenum){
+			if(this.uppercasenum&&this.inputVal){
 				this.tip = this.$bit.numUppercase(`${+this.inputVal*10000}`)
 			}
 		}
@@ -196,11 +203,11 @@ export default {
 	methods: {
 		//inputFn
 		inputFn(e) {
-			this.$emit('input', `${this.inputVal?+this.inputVal*10000+'':this.inputVal}`);
+			this.$emit('input', `${+this.inputVal*10000+''}`);
 		},
 		//changeFn
 		changeFn(e) {
-			this.$emit('change', `${this.inputVal?+this.inputVal*10000+'':this.inputVal}`);
+			this.$emit('change', `${+this.inputVal*10000+''}`);
 		}
 	}
 };

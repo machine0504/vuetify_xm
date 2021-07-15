@@ -146,6 +146,22 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	min-height: 32px;
 }
 
+.bit-multiple-select-com.bit-select-com.v-text-field .v-select__selections{
+	margin-top: 5px;
+}
+
+.bit-multiple-select-com.bit-select-com .v-select__selection--comma{
+	display: contents;
+}
+
+.bit-multiple-select-com-menu .v-list-item__action{
+	display: none !important;
+}
+
+.bit-multiple-select-com-menu .v-list-item{
+	min-height: 43px;
+}
+
 /* bit-radio */
 .bit-radio.v-input--selection-controls{
 	width: 100%;
@@ -241,6 +257,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 .bit-input-com.v-text-field .v-text-field__details .v-messages{
 	color: #F0AD4E;
 	font-size: 14px;
+	min-height: 0px;
 }
 .bit-input-com.v-text-field .v-text-field__details .v-messages .v-messages__message{
 	line-height: 16px;
@@ -341,6 +358,9 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	margin-top: 10px;
 }
 
+.bit-input-com.v-text-field .v-text-field__details{
+	min-height: 0px;
+}
 
 /* bit-stepper */
 .bit-stepper .v-stepper__wrapper{

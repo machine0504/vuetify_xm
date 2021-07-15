@@ -20,14 +20,16 @@
                 </span>
               <span v-else>/</span>
               </div>
-              <div class='item-box-one'>不动产类型</div>
-              <div class='item-box-three'>/</div>
+              <div class='item-box-one' >不动产类型</div>
+              <div class='item-box-three'>
+                {{houseData.businessinfo.bdclx!=''&&houseData.businessinfo.bdclx!=null?houseData.businessinfo.bdclx:'/'}}  
+              </div>
             </div>
             <div class='item-three'>
               <div class='item-box-one'>不动产面积</div>
               <div class='item-box-two'>
                 {{houseData.yd_f.zhlist[0].hlist[0].jzmj!=''&&houseData.yd_f.zhlist[0].hlist[0].jzmj?houseData.yd_f.zhlist[0].hlist[0].jzmj:'/'}}
-              </div>
+               m<sup>2</sup></div>
               <div class='item-box-one'>不动产用途</div>
               <div class='item-box-three'>
                 {{houseData.yd_f.zhlist[0].hlist[0].ghyt&&houseData.yd_f.zhlist[0].hlist[0].ghyt!=''?houseData.yd_f.zhlist[0].hlist[0].ghyt:'/'}}
@@ -83,7 +85,7 @@
             <div class='item-box-six'>
               <div class='item-six-one'><span  class='font-style'>不动产权证明号</span></div>
               <div class='item-six-one'><span  class='font-style'>他项权人</span></div>
-              <div class='item-six-one width-two'><span  class='font-style'>抵押面积<br>(平方米)</span></div>
+              <div class='item-six-one width-two'><span  class='font-style'>抵押面积<br></span></div>
               <div class='item-six-one width-two'><span  class='font-style'>抵押类型</span></div>
               <div class='item-six-one width-two'><span  class='font-style'>申请类型</span></div>
               <div class='item-six-one width-two'><span  class='font-style'>被担保主债权数额/最高债权数额(元)</span></div>
@@ -94,7 +96,7 @@
               <div class='item-six-one'><span>{{item.djywzmzshm!=''&&item.djywzmzshm?item.djywzmzshm:'/'}}</span></div>
               <div class='item-six-one'><span>{{item.grqch!=''&&item.grqch?item.grqch:'/'}}</span></div>
               <div class='item-six-one width-two'>
-                <span>{{houseData.yd_f.zhlist[0].hlist[0].jzmj!=''&&houseData.yd_f.zhlist[0].hlist[0].jzmj?houseData.yd_f.zhlist[0].hlist[0].jzmj:'/'}}</span>
+                <span>{{houseData.yd_f.zhlist[0].hlist[0].jzmj!=''&&houseData.yd_f.zhlist[0].hlist[0].jzmj?houseData.yd_f.zhlist[0].hlist[0].jzmj:'/'}}m<sup>2</sup></span>
             </div>
               <div class='item-six-one width-two'>
                 <span v-if="item.dyfs=='1'">一般抵押</span>
@@ -135,14 +137,19 @@
               <div class='item-seven-box' style='border-right:0px'>备注</div>
             </div>
             <div class='item-box-nine' style='border-top:0px' v-for='item in xzquanArr' :key='item.grqch' >
-              <div class='item-seven-box'>{{item.cfjg}}</div>
-              <div class='item-seven-box'>{{item.qlqsrq}}至{{item.qljsrq}}</div>
-              <div class='item-seven-box'>{{item.cfwh}}</div>
-              <div class='item-seven-box'><span></span>
-                {{houseData.businessinfo.xzq_djsj&&houseData.businessinfo.xzq_djsj!=''?houseData.businessinfo.xzq_djsj:'/'}}
+              <div class='item-seven-box'><span>{{item.cfjg}}</span></div>
+              <div class='item-seven-box'><span>{{item.qlqsrq}}至{{item.qljsrq}}</span></div>
+              <div class='item-seven-box'>
+                <spaN>{{item.cfwh}}</span>
+                </div>
+              <div class='item-seven-box'>
+                <span>
+                  {{houseData.businessinfo.xzq_djsj&&houseData.businessinfo.xzq_djsj!=''?houseData.businessinfo.xzq_djsj:'/'}}
+              </span>
+              
               </div>
               <div class='item-seven-box' style='border-right:0px'>
-                 {{houseData.businessinfo.xzq_djyy&&houseData.businessinfo.xzq_djyy!=''?houseData.businessinfo.xzq_djyy:'/'}}
+                <span> {{houseData.businessinfo.xzq_djyy&&houseData.businessinfo.xzq_djyy!=''?houseData.businessinfo.xzq_djyy:'/'}}</span>
               </div>
             </div>
             <div class='item-box-seven' style='border-top:0px' v-if='xzquanArr.length==0'>
@@ -150,7 +157,7 @@
               <div class='item-seven-box'>/</div>
               <div class='item-seven-box'>/</div>
               <div class='item-seven-box'>/</div>
-              <div class='item-seven-box' style='border-right:0px'>/</div>
+              <div class='item-seven-box' style='border-right:0px'></div>
             </div>
           </div>
 
@@ -163,7 +170,12 @@
               <div class='item-seven-boxt'>锁定原因</div>
               <div class='item-seven-boxt' style='border-right:0px'>登记时间</div>
             </div>
-            <div class='item-box-seven' style='border-top:0px'>
+            <div class='item-box-nine' style='border-top:0px' v-for='item in xzxx' :key='item.YWH'>
+              <div class='item-seven-boxtt'><span>{{item.XZRQC}}</span></div>
+              <div class='item-seven-boxtt'><span>{{item.DJYY}}</span></div>
+              <div class='item-seven-boxtt' style='border-right:0px'><span>{{item.DJSJ}}</span></div>
+            </div>
+            <div class='item-box-seven' style='border-top:0px' v-if='xzxx.length<1'>
               <div class='item-seven-boxt'>/</div>
               <div class='item-seven-boxt'>/</div>
               <div class='item-seven-boxt' style='border-right:0px'>/</div>
@@ -203,7 +215,11 @@ export default {
             isShowCf:true,
 
             searchId:'',
-            nowDate:""
+            nowDate:"",
+
+            mianji:'',
+
+            xzxx:[]
         }
     },
     mounted(){
@@ -216,7 +232,12 @@ export default {
         .then((res) => {
         this.$loading.show()
         this.houseData = res;
-        
+        if(this.houseData.yd_f.zhlist[0].hlist[0].mjdw=='平方米'){
+        }else if(this.houseData.yd_f.zhlist[0].hlist[0].mjdw=='亩'){
+           this.houseData.yd_f.zhlist[0].hlist[0].jzmj = this.houseData.yd_f.zhlist[0].hlist[0].jzmj * 666.6666
+        }else if(this.houseData.yd_f.zhlist[0].hlist[0].mjdw=='公顷'){
+          this.houseData.yd_f.zhlist[0].hlist[0].jzmj = this.houseData.yd_f.zhlist[0].hlist[0].jzmj * 10000
+        }
       
         //以下判断是否有抵押权,判断情况为，如果抵押人中有与所有权不相同的人，则视为存在抵押情况
         try{ 
@@ -251,7 +272,17 @@ export default {
         }catch(e){
               this.xzquanArr = []
         }
-
+         
+        try{
+          if(this.houseData.businessinfo.xzxx.length>0){
+            this.xzxx = this.houseData.businessinfo.xzxx
+            this.xzxx.forEach((item,index)=>{
+              this.xzxx[index].DJSJ = item.DJSJ.substring(0,10)
+            })
+          }
+        }catch(e){
+          this.xzxx = []
+        }
        
          //初始化时间
          this.dateFn()
@@ -334,7 +365,9 @@ export default {
               })
           }
         },
-    }
+    },
+
+    
 }
 </script>
 
@@ -646,6 +679,7 @@ export default {
         text-align:center;
         border-right:1px solid #000;
         box-sizing:border-box;
+         word-wrap:break-word;
     }
     .item-seven-boxt{
          width:33%;
@@ -656,6 +690,7 @@ export default {
         text-align:center;
         border-right:1px solid #000;
         box-sizing:border-box;
+         word-wrap:break-word;
     }
     .text-info{
         line-height:20px;
@@ -673,22 +708,53 @@ export default {
         float:left;
         display: flex;
         font-size:14px;
-        line-height:20px;
-        text-align:center;
         border-right:1px solid #000;
         box-sizing:border-box;
         justify-content: center;
         align-items: center;
+         
+         span{
+             line-height:20px;
+             text-align:center;
+              word-wrap:break-word;
+              display: inline-block;
+              width: 100%;
+         }
+    }
+    .item-seven-boxtt{
+      width:33%;
+        float:left;
+        display: flex;
+        font-size:14px;
+        border-right:1px solid #000;
+        box-sizing:border-box;
+        justify-content: center;
+        align-items: center;
+       
+         span{
+             line-height:20px;
+             text-align:center;
+              word-wrap:break-word;
+              display: inline-block;
+              width: 100%;
+         }
     }
     .item-seven-boxt{
          width:33%;
          float:left;
-       
         font-size:14px;
         line-height:20px;
         text-align:center;
         border-right:1px solid #000;
         box-sizing:border-box;
+         word-wrap:break-word;
+         span{
+             line-height:20px;
+             text-align:center;
+              word-wrap:break-word;
+              display: inline-block;
+              width: 100%;
+         }
     }
     .text-info{
         line-height:20px;

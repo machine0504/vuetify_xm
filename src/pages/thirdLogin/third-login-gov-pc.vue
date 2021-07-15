@@ -95,7 +95,7 @@
 
                         <!-- 三方登录 -->
                         <div  class='form-third-box'>
-                            <div class='form-third-box-item' v-if='false'   @click='lognJszw'>
+                            <div class='form-third-box-item' v-if='showJszw'    @click='lognJszw'>
                                 <img src='../../assets/jszw.png' />
                             </div>
                             <div  class='form-third-box-itemtwo' v-if='false' @click='lognJszw'>
@@ -260,7 +260,7 @@ export default {
               this.$api.getGrInfo().then(async (res) => {
               //存到vuex
               res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-              await this.$store.commit("userInfo/set", res);
+               this.$store.commit("userInfo/set", res);
               if (this.$route.query._id) {
               
                 this.userid = res.userid;
@@ -269,12 +269,13 @@ export default {
               } else {
               
                 this.$router.push('/govlogintuser');
-                   await this.$loading.hide()
+                  await  this.$loading.hide()
               }
             });
          }).catch(async err=>{
-					 this.$confirm('登录失败,请重试!',[{text:'取消'}])
-			})
+            await  this.$loading.hide()
+			this.$confirm('登录失败,请重试!',[{text:'取消'}])
+	     })
      },
     enterUser(){
           this.$router.push("/govlogintuser");
@@ -468,6 +469,7 @@ export default {
         if(window.location.href.indexOf('http://yancheng.bit-service.com:8081/')!=-1){
             window.location.href = 'http://www.jszwfw.gov.cn/jsjis/front/login.do?uuid=WCxhaq4tCjl5'
         }else{
+             window.location.href = 'http://www.jszwfw.gov.cn/jsjis/front/login.do?uuid=WCxhaq4tCjl5'
         }
        
     },

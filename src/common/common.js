@@ -382,6 +382,7 @@ const numUppercase = ( num ) => {
 
 //房屋分组
 const housesGroupFn = ( data ) => {
+	if(!data){data = []}
 	//去重
 	let unique = function( arr ) {
 		for ( let j = 0, len = arr.length; j < len; j++ ) {
@@ -832,10 +833,16 @@ const isStaffFn = (modulesData,hddy) => {
 	if ( grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '法院' ) != -1 ) {
 		isStaffStr = '是'
 	}else if(window.baseConfig.versionType.indexOf('铜陵')!=-1&&grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1){
-		let sjywmcArr = ['期房买卖抵','现房买卖抵','存量房买卖抵','期房按揭注销','现房抵押注销','存量房抵押注销']
+		let sjywmcArr = ['期房买卖抵','存量房抵押注销','存量房最高额抵押','存量房抵押']
 		let sjywmc = (hddy&&hddy.sjywmc)?hddy.sjywmc:'';
 		if(sjywmc&&sjywmcArr.findIndex((val)=>{return (val.indexOf(sjywmc+'')!=-1||(sjywmc+'').indexOf(val)!=-1)})!=-1){
-			isStaffStr = '是'	
+			if(modulesData&&modulesData.xgr){
+				if(modulesData.xgr.yd_xgr&&modulesData.xgr.yd_xgr&&modulesData.xgr.yd_xgr.dwlb=='银行'){
+					isStaffStr = '是'
+				}
+			}else{
+				isStaffStr = '是'
+			}
 		}else{
 			isStaffStr = '否'	
 		}
@@ -1364,7 +1371,11 @@ const isFQRFn = ( modulesData, hddy ) => {
 			isFQR = '是';
 		}
 	} else {
-		if ( modulesData.xgr && modulesData.xgr.yd_xgr ) {
+		if(hddy.hdczqllb=='抵押权'&&modulesData.xgr && modulesData.xgr.jd_xgr&&modulesData.xgr.jd_xgr.dwlb=='银行'){
+			if ( modulesData.xgr.jd_xgr.dwlb == grInfo.dwinfo.dwlb && modulesData.xgr.jd_xgr.dwqch == grInfo.dwinfo.dwqch && modulesData.xgr.jd_xgr.grqch == grInfo.grqch && modulesData.xgr.jd_xgr.zjhm == grInfo.zjhm ) {
+				isFQR = '是';
+			}
+		}else if ( modulesData.xgr && modulesData.xgr.yd_xgr ) {
 			if ( grInfo.dwinfo.dwlb.indexOf( '有房家庭' ) != -1 ) {
 				if ( modulesData.xgr.yd_xgr.dwlb == grInfo.dwinfo.dwlb && modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm ) {
 					isFQR = '是';
@@ -1381,6 +1392,8 @@ const isFQRFn = ( modulesData, hddy ) => {
 
 //分享二维码
 const shareCodeFn = ( config, path, param, isReplace ) => {
+	console.log(config)
+	console.log('aaaaa')
 	if ( isReplace == void 0 ) {
 		isReplace = true
 	}
@@ -2227,7 +2240,7 @@ const confirmDataFn = ( confirmData, modulesData, hddy ) => {
 			returnConfirmData.isStaff = '是';
 		}
 		if(window.baseConfig.versionType.indexOf('铜陵')!=-1&&modulesData.xgr.yd_xgr&&modulesData.xgr.yd_xgr.dwlb.indexOf( '银行' ) != -1){
-			let sjywmcArr = ['期房买卖抵','现房买卖抵','存量房买卖抵','期房按揭注销','现房抵押注销','存量房抵押注销']
+			let sjywmcArr = ['期房买卖抵','存量房抵押注销','存量房最高额抵押','存量房抵押']
 			let sjywmc = (hddy&&hddy.sjywmc)?hddy.sjywmc:'';
 			if(sjywmc&&sjywmcArr.findIndex((val)=>{return (val.indexOf(sjywmc+'')!=-1||(sjywmc+'').indexOf(val)!=-1)})!=-1){
 				returnConfirmData.isStaff = '是';	
@@ -2687,6 +2700,65 @@ const bitDateFormat = (timestamp)=>{
 	}
 }
 
+//扫码验证扫码人信息，并提示
+const scanValidateFn = async(hddy,autofill)=>{
+	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
+	return new Promise((resolve,reject)=>{
+		if(hddy.llywmc.indexOf('注销')==-1&&grInfo){
+			if(hddy.hdczqllb=='所有权'){
+				if(autofill.indexOf('jd_syq') !=-1){
+					if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1){
+						resolve();
+					}else{
+						Vue.prototype.$loading.hide();
+						Vue.prototype.$confirm('您当前登录单位不是有房家庭或有房单位!',[{text:'返回',onPress:()=>{
+							router.back();
+						}}])
+					}
+				}else{
+					resolve();
+				}
+			}else if(hddy.hdczqllb=='抵押权'){
+				if(autofill.indexOf('jd_dyq') !=-1){
+					if(grInfo.dwinfo.dwlb.indexOf('银行')!=-1){
+						resolve();
+					}else{
+						Vue.prototype.$loading.hide();
+						Vue.prototype.$confirm('您当前登录单位不是银行!',[{text:'返回',onPress:()=>{
+							router.back();
+						}}])
+					}
+				}else{
+					resolve();
+				}
+			}else if(hddy.hdczqllb=='用益权'){
+				resolve();
+			}else if(hddy.hdczqllb=='限制权'){
+				resolve();
+			}else{
+				resolve();
+			}
+		}else{
+			resolve();
+		}
+	})
+}
+// 返回房屋列表和房屋信息url
+// 买卖注销业务列表：/zxyw/business/house/list
+// 买卖注销业务详情：/zxyw/business/house/info
+
+// 期房抵押注销列表：/zxyw/business/dyzx/dyzx
+// 期房抵押注销列表：/zxyw/business/dyzx/info
+
+// 期房买卖注销列表：/zxyw/business/mmzx/dyzx
+// 期房买卖注销列表：/zxyw/business/mmzx/info
+
+// 存量房、现房抵押注销列表（查询个人房屋列表）包括限制
+
+// 存量房、现房抵押注销详情（查询个人房屋详情）包括限制
+
+
+
 export default {
 	session,
 	storage,
@@ -2747,5 +2819,6 @@ export default {
 	revokeFn,
 	analyzeIDCard,
 	canEditFn2,
-	bitDateFormat
+	bitDateFormat,
+	scanValidateFn
 }

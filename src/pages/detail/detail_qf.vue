@@ -1,7 +1,10 @@
 <template>
 	<div class="page-detail" ref="pageDetail" v-if="!isLoad">
-		<notice ref="notice" v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1" text="温馨提示:提交管理部门审核后,购房人再交款"></notice>
-		<div v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1" style="width: 100%;height: 21px;"></div>
+		<!-- 滚动提示 -->
+		<template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
+			<div style="width:0;height: 21px;"></div>
+		</template>
 		<v-tabs
 			ref="bitTabs"
 			v-model="tab"
@@ -242,7 +245,7 @@ import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contr
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan,notice },
+	components: { notice,hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan },
 	data() {
 		return {
 			tabArr:[],
@@ -267,7 +270,8 @@ export default {
 			qianZiScan:false,
 			grType:null,
 			signType:null,
-			confirmDataResItems:[]
+			confirmDataResItems:[],
+			ssywData:{},
 		};
 	},
 	async activated() {
@@ -320,13 +324,16 @@ export default {
 					await this.getPageConfigFn(async () => {
 						await this.getDetailDataFn(async ()=>{
 							await this.getRightHolderConfirmData(async ()=>{
-								await this.getHtFn(async ()=>{
-									await this.getZjlbFn(async ()=>{
-										this.btnTypeFn();
-									});
-								})
+								await this.getSSYWBH(async()=>{
+									await this.getHtFn(async ()=>{
+										await this.getZjlbFn(async ()=>{
+											this.btnTypeFn();
+										});
+									})
+								})	
 							});
 						})
+							
 					});
 				});
 			} else {
@@ -476,6 +483,28 @@ export default {
 					await this.$loading.hide();
 				});
 			}
+		},
+		//获取上手业务编号
+		async getSSYWBH(callback){
+			if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+				await this.$api.getSSYWBH({ywbh:this.ywbh}).then(async res=>{
+					this.ssywData = res;
+					this.ssywData.isFQR = '';
+					if(this.ssywData.xgr&&this.ssywData.xgr.yd_xgr){
+						if(this.ssywData.xgr.yd_xgr.dwlb===this.grInfo.dwinfo.dwlb&&this.ssywData.xgr.yd_xgr.dwqch===this.grInfo.dwinfo.dwqch&&this.ssywData.xgr.yd_xgr.grqch===this.grInfo.grqch&&this.ssywData.xgr.yd_xgr.zjhm===this.grInfo.zjhm){
+							this.ssywData.isFQR = '是';
+						}
+					}
+					if(callback){
+						callback();
+					}
+				})
+			}else{
+				if(callback){
+					callback();
+				}
+			}
+			
 		},
 		//按钮判断
 		btnTypeFn(){
@@ -1097,7 +1126,7 @@ export default {
 								}
 							}
 						}
-					}else if(this.confirmData.isFQR=='是'&&this.$bit.isKFQYFn()=='是'){
+					}else if(this.ssywData&&this.ssywData.isFQR=='是'){
 						//开发企业 
 						console.log('17-1')
 						if(this.confirmData.jd_qlrsfty!='同意'){
@@ -1350,7 +1379,7 @@ export default {
 					config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 					config11: '业务编号:',
 					config22: this.ywbh,
-					config3: `请${this.configName.ydStr}/${this.configName.jdStr}使用APP应用扫描此二维码`
+					config3: `请${this.configName.ydStr}${this.confirmData.isJD=='是'?'':'/'+this.configName.jdStr}使用APP应用扫描此二维码`
 				}
 				if(isRevoke||(this.$route.query.type&&this.$route.query.type==='revoke')){
 					this.modulesData.hd.type = 'revoke';

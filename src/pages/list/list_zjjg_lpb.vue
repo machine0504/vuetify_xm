@@ -138,10 +138,14 @@ export default {
 		};
 	},
 	async mounted() {
-		this.paramId = this.$route.query.paramId;
-		this.paramData = JSON.parse(this.$bit.session.getItem(`${this.paramId}`));
-		if (this.paramData.ywxh) {
+		if(this.$route.query.ywxh){
+			this.ywxh = this.$route.query.ywxh;
+		}else if (this.$route.query.paramId){
+			this.paramId = this.$route.query.paramId;
+			this.paramData = JSON.parse(this.$bit.session.getItem(`${this.paramId}`));
 			this.ywxh = this.paramData.ywxh;
+		}
+		if (this.ywxh) {
 			await this.init();
 		}else{
 			await this.$confirm('参数错误!', [
@@ -150,7 +154,6 @@ export default {
 				}
 			]);
 		}
-		await this.init()
 	},
 	methods: {
 		//上拉加载
@@ -303,7 +306,16 @@ export default {
 		}, 
 		//获取列表数据
 		async getListDataFn(btnFn){
-			await this.$http.post('/getZhListByJsxmxh', { ...this.paramData,jsxmxh:this.paramData.xmData.xh ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+			let url = '';
+			let getListData = {};
+			if(this.$route.query.ywxh){
+				url = '/getZhListByLoginUser';
+				getListData={grqch:this.grInfo.dwinfo.dwqch ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}}
+			}else if(this.paramData){
+				url = '/getZhListByJsxmxh';
+				getListData={...this.paramData,jsxmxh:this.paramData.xmData.xh ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}
+			}
+			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){
 					this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				}else{
@@ -311,6 +323,7 @@ export default {
 				}
 				this.listLoad = false;
 				this.isLoad = false;
+				console.log(51,this.listData)
 				await this.$loading.hide();
 			})	
 		},
@@ -328,23 +341,50 @@ export default {
 						ywxlxh:`${this.ywdy.ywxl[0].ywdyxh}`,
 					},
 					yd_f:{
-						...this.paramData.xmData,
 						zhlist:zhlist
 					},
 					jd_gr:[],
 					ywxh:this.ywxh
 				}
+				if(this.paramData){
+					applyData.yd_f = {...this.paramData.xmData,...applyData.yd_f};
+				}
 				//添加开发企业
-				if(this.paramData.xmData.dwqch){
-					applyData.jd_gr.push({
+				if(this.$route.query.ywxh||(this.paramData&&this.paramData.xmData.dwqch)){
+					let resData = null;
+					let getDwInfoData = {};
+					if(this.$route.query.ywxh){
+						getDwInfoData = {dwqch:this.grInfo.dwinfo.dwqch,zjhm:this.grInfo.dwinfo.zjhm?this.grInfo.dwinfo.zjhm:''};
+					}else if(this.paramData&&this.paramData.xmData.dwqch){
+						getDwInfoData = {dwqch:this.paramData.xmData.dwqch,zjhm:this.paramData.xmData.zjhm?this.paramData.xmData.zjhm:''};
+					}
+					await this.$api.getDwInfo(getDwInfoData,{errorHandle:false}).then(res=>{
+						resData = res?res:null;
+					})
+					let obj = {
 						js:'开发企业',
 						dwlb:'开发企业',
-						dwqch: this.paramData.xmData.dwqch,
-						zjlb: this.paramData.xmData.zjlb,
-						zjhm: this.paramData.xmData.zjhm,
-						grxx:[
-							{
+						dwqch: resData.dwqch,
+						zjlb: resData.zjlb?resData.zjlb:'',
+						zjhm: resData.zjhm?resData.zjhm:'',
+						dz: resData.dz?resData.dz:'',
+						lxdh: resData.lxdh?resData.lxdh:'',
+						grxx:[]
+					}
+					if(resData&&resData.fddbr&&resData.fddbr.grqch){
+						obj.grxx.push({
+							grlb:'法定代表人',
+							js:'法定代表人',
+							grqch:resData.fddbr.grqch,
+							zjhm:resData.fddbr.zjhm?resData.fddbr.zjhm:'',
+							zjlb:resData.fddbr.zjlb?resData.fddbr.zjlb:'',
+							lxdh:resData.fddbr.lxdh?resData.fddbr.lxdh:'',
+							wxno:resData.fddbr.wxno?resData.fddbr.wxno:'',
+						})
+					}
+					obj.grxx.push({
 								grlb:'代理人',
+								js:'代理人',
 								dwlb:this.grInfo.dwinfo.dwlb,
 								dwqch:this.grInfo.dwinfo.dwqch,
 								grqch:this.grInfo.grqch,
@@ -352,42 +392,95 @@ export default {
 								zjlb:this.grInfo.zjlb,
 								lxdh:this.grInfo.lxdh?this.grInfo.lxdh:'',
 								wxno:this.grInfo.wxno?this.grInfo.wxno:'',
-							}
-						]
-					})
+							})
+					applyData.jd_gr.push(obj);
 				}
 				//添加监管银行
-				if(this.paramData.xmData.jgyh){
-					applyData.jd_gr.push({
+				if(this.paramData&&this.paramData.xmData.jgyh){
+					let resData = null;
+					await this.$api.getDwInfo({dwqch:this.paramData.xmData.jgyh,zjhm:''},{errorHandle:false}).then(res=>{
+						resData = res?res:null;
+					})
+					let obj = {
 						js:'监管银行',
 						dwlb:'监管银行',
-						dwqch: this.paramData.xmData.jgyh,
-						zjlb: '',
-						zjhm: '',
+						dwqch: resData.dwqch,
+						zjlb: resData.zjlb?resData.zjlb:'',
+						zjhm: resData.zjhm?resData.zjhm:'',
+						dz: resData.dz?resData.dz:'',
+						lxdh: resData.lxdh?resData.lxdh:'',
 						grxx:[]
-					})
+					}
+					if(resData&&resData.fddbr&&resData.fddbr.grqch){
+						obj.grxx.push({
+							grlb:'法定代表人',
+							js:'法定代表人',
+							grqch:resData.fddbr.grqch,
+							zjhm:resData.fddbr.zjhm?resData.fddbr.zjhm:'',
+							zjlb:resData.fddbr.zjlb?resData.fddbr.zjlb:'',
+							lxdh:resData.fddbr.lxdh?resData.fddbr.lxdh:'',
+							wxno:resData.fddbr.wxno?resData.fddbr.wxno:'',
+						})
+					}
+					applyData.jd_gr.push(obj);
 				}
 				//添加监理企业
-				if(this.paramData.xmData.jldw){
-					applyData.jd_gr.push({
+				if(this.paramData&&this.paramData.xmData.jldw){
+					let resData = null;
+					await this.$api.getDwInfo({dwqch:this.paramData.xmData.jldw,zjhm:''},{errorHandle:false}).then(res=>{
+						resData = res?res:null;
+					})
+					let obj = {
 						js:'监理企业',
 						dwlb:'监理企业',
-						dwqch: this.paramData.xmData.jldw,
-						zjlb: '',
-						zjhm: '',
+						dwqch: resData.dwqch,
+						zjlb: resData.zjlb?resData.zjlb:'',
+						zjhm: resData.zjhm?resData.zjhm:'',
+						dz: resData.dz?resData.dz:'',
+						lxdh: resData.lxdh?resData.lxdh:'',
 						grxx:[]
-					})
+					}
+					if(resData&&resData.fddbr&&resData.fddbr.grqch){
+						obj.grxx.push({
+							grlb:'法定代表人',
+							js:'法定代表人',
+							grqch:resData.fddbr.grqch,
+							zjhm:resData.fddbr.zjhm?resData.fddbr.zjhm:'',
+							zjlb:resData.fddbr.zjlb?resData.fddbr.zjlb:'',
+							lxdh:resData.fddbr.lxdh?resData.fddbr.lxdh:'',
+							wxno:resData.fddbr.wxno?resData.fddbr.wxno:'',
+						})
+					}
+					applyData.jd_gr.push(obj);
 				}
 				//添加施工企业
-				if(this.paramData.xmData.jldw){
-					applyData.jd_gr.push({
+				if(this.paramData&&this.paramData.xmData.sgdw){
+					let resData = null;
+					await this.$api.getDwInfo({dwqch:this.paramData.xmData.sgdw,zjhm:''},{errorHandle:false}).then(res=>{
+						resData = res?res:null;
+					})
+					let obj = {
 						js:'施工企业',
 						dwlb:'施工企业',
-						dwqch: this.paramData.xmData.sgdw,
-						zjlb: '',
-						zjhm: '',
+						dwqch: resData.dwqch,
+						zjlb: resData.zjlb?resData.zjlb:'',
+						zjhm: resData.zjhm?resData.zjhm:'',
+						dz: resData.dz?resData.dz:'',
+						lxdh: resData.lxdh?resData.lxdh:'',
 						grxx:[]
-					})
+					}
+					if(resData&&resData.fddbr&&resData.fddbr.grqch){
+						obj.grxx.push({
+							grlb:'法定代表人',
+							js:'法定代表人',
+							grqch:resData.fddbr.grqch,
+							zjhm:resData.fddbr.zjhm?resData.fddbr.zjhm:'',
+							zjlb:resData.fddbr.zjlb?resData.fddbr.zjlb:'',
+							lxdh:resData.fddbr.lxdh?resData.fddbr.lxdh:'',
+							wxno:resData.fddbr.wxno?resData.fddbr.wxno:'',
+						})
+					}
+					applyData.jd_gr.push(obj);
 				}
 			}else{
 				await this.$loading.hide();
@@ -396,7 +489,7 @@ export default {
 			}
 			//申请
 			// await this.$loading.hide();
-			console.log('申请的数据:',this.paramData.xmData,applyData)
+			console.log('申请的数据:',applyData)
 			await this.$api.saveData(applyData).then(async res=>{
 				await this.$bit.router.replace('/zjjg_create', { ywbh: res,ywxh: this.ywxh });
 			})

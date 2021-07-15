@@ -34,10 +34,31 @@ export default {
 				await this.$bit.storage.setItem('_fromLogin', '/third-login-bh-mobile'+this.$bit.transformObjToUrl(this.$route.query));
 				await this.$store.commit('isLogin', true);
 				//存到vuex
-				await this.$store.commit('userInfo/set', res1);
-				let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
-				// sessionStorage.setItem('thirdLogin',1)
-				await this.$bit.router.replace(replaceUrl);
+				await this.$api.getGrInfo().then(async (res2) => {
+					//存到vuex
+					res2.userinfo.dqdwlb = res2.dqdwlb[0].dwlb;
+					await this.$store.commit("userInfo/set", res2);
+					//北海根据情况 跳转不同链接
+					//北海不动产app扫描进入一体化
+					if(queObj.type=='scan'){
+						// console.log(this.$route.fullPath)
+						// console.log(decodeURIComponent(this.$route.fullPath))
+						// let scanurl=decodeURIComponent(this.$route.fullPath).split('scanurl=')[1]
+						// console.log(scanurl)
+						let replaceUrl=queObj.scanurl.replace(/~/g,'&')
+						await this.$bit.router.replace(replaceUrl);
+					}
+					//跳转房屋列表页面
+					else if(queObj.type=='apply'){
+						let replaceUrl = '/list_clf?ywxh=15991&sjly=bdcapp'
+						await this.$bit.router.replace(replaceUrl);
+					}
+					//跳转办件查询界面
+					else if(queObj.type=='list'){
+						let replaceUrl = '/list_lsjl'
+						await this.$bit.router.replace(replaceUrl);
+					}
+				})
 			}).catch(async err=>{
 				await this.$loading.hide();
 				await this.$confirm('获取个人信息失败,请退出重试。015HZJ',[{text:'知道了'}])
