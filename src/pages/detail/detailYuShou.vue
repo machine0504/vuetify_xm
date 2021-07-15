@@ -1131,8 +1131,8 @@
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="白蚁预防公共服务受理单号" :disabled="!canEdit" v-model="zhlist[0].byyfggfwdh" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="质量担保企业全称" :disabled="!canEdit" v-model="zhlist[0].zldbqyqc" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="质量担保企业信用代码" :disabled="!canEdit" v-model="zhlist[0].zldbqyzjhm" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="房屋质量担保企业全称" :disabled="!canEdit" v-model="zhlist[0].zldbqyqc" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="房屋质量担保企业信用代码" :disabled="!canEdit" v-model="zhlist[0].zldbqyzjhm" auto-grow clearable></bit-input></v-col>
 										</v-row>
 									</v-card-text>
 								</v-card>
