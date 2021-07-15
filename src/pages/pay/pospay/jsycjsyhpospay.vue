@@ -500,9 +500,17 @@ export default {
       let amount = this.djje;//待交金额
       let trantp = "01";//交易指令 银行卡消费交易为1
       let merord = this.ddh;//政融订单号(merord)  政融平台下单交易返回的订单号定长30位
+
+
       //处理金额
       amount = this.fnHandleNumber(amount);
       console.log(`send_sale() ---->  待支付金额：${amount}。支付订单号：${merord}`);
+
+      //判断传递给POS机的数据是否符合要求
+      if(this.isEmpty(amount) || this.isEmpty(trantp) || this.isEmpty(merord)||amount<=0){
+        this.$message.error(`待支付金额为${amount} ; 交易指令为：${trantp} ; 订单号为：${merord} 。三个参数中至少有一个出现问题，请刷新页面尝试几次，多次出现联系工程师处理。`);
+        return;
+      }
 
 
       let data = `<?xml version="1.0" encoding="GBK"?>
@@ -513,6 +521,10 @@ export default {
                       <TranSerial>${merord}</TranSerial>
                     </singlee>`;
 
+      if(data.indexOf('<TranSerial></TranSerial>') != -1){
+        this.$message.error('错误订单号为空。三个参数中至少有一个出现问题，请刷新页面尝试几次，多次出现联系工程师处理。');
+        return;
+      }
 
       this.ajax("POST",'http://127.0.0.1:9000',data,(res)=>{
         console.log('jsycjsyhpospay----->',res);
@@ -523,8 +535,42 @@ export default {
         console.log(jsondata.RetCodeDesc);
         let singlee = jsondata.singlee
         this.posdata = singlee
+
+
+
+        let ycsjz = `传递给POS机的数据是：[[${data}]]。POS机返回的数据是：[[${this.xml2String(res)}]]。`;
+
+
         if(singlee.RetCodeDesc=="交易成功"){//刷卡缴费成功
-          console.log('银行卡消费交易成功')
+
+          //region 支付日志相关参数
+
+          let payItems_temp = [];
+          this.dzflist.forEach(v=>{
+            payItems_temp.push(v.sfzjxh)
+          })
+
+          let ztparam = {
+            ywbh:this.ywbh,
+            beanType:"jsYcJsyhPay",
+            jylsh:this.ddh,
+            payItems:payItems_temp
+          }
+
+          let zrparam = {
+            ywbh:this.ywbh,
+            jylsh:this.ddh,
+            payItems:payItems_temp,
+            amount:this.djje,
+            beanType:"jsYcJsyhPay",
+            posdata:this.posdata
+          }
+
+          ycsjz = ycsjz + `刷卡成功将sfzjsl表的相关状态为5，表示刷卡成功，调用接口的参数为：[[${JSON.stringify(ztparam)}]]。通知政融刷卡成功的参数为：[[${JSON.stringify(zrparam)}]]。`;
+          //endregion
+
+
+          console.log('银行卡消费交易成功');
           this.successPay = true;
           this.$message.success(singlee.RetCodeDesc);
           this.creditCardSuccess(3);
@@ -534,9 +580,21 @@ export default {
 
         }
 
+        //记录POS机相关参数作为日志
+        let logdata = {
+          ywbh:this.ywbh,//业务编号
+          ycsjlb:'pos_zf_log_data',//预存数据类别
+          ycsjmc:'pos支付日志数据',//预存数据名称
+          ycsjz:ycsjz,//预存数据值   ****
+        }
+
+        this.updateOrSaveOneLog({logdata:logdata});
+
+
       });
 
     },
+
     //刷卡成功通知政融
     async toSuccessPaid(){
       let payItems=[]
@@ -626,6 +684,12 @@ export default {
       });
 
     },
+    //将支付相关的数据记录到 ycsj（预存数据表），记录日志
+    async updateOrSaveOneLog(logdata){
+      await this.$http.post("/pay/updateOrSaveOneLog",logdata).then(res=>{
+        //应该都会成功，不用处理数据
+      });
+    },
     //处理交易的支付金额
     fnHandleNumber(amount){
       console.log('用户需要支付的金额：'+amount);
@@ -657,10 +721,14 @@ export default {
     },
     //判断是否为空
     isEmpty(val){
-      if(val == null || val == ''){
+      if(val == null || val == '' || val == undefined){
         return true
       }
       return false
+    },
+    xml2String(xmlObject) {
+      //所有浏览器统一用这种方式处理(因为高版本的浏览器都支持)
+      return (new XMLSerializer()).serializeToString(xmlObject);
     },
 
   }
