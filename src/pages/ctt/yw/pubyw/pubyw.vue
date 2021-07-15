@@ -76,15 +76,12 @@
 						<v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="合同号" v-model="item.htbh" disabled></bit-input>
 						</v-col>
-						<v-col  cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
-						</v-col>
-						<!-- <v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
+						<v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
 						</v-col>
 						<v-col v-if="(item.llywmc.indexOf('预售许可') > -1) || (item.llywmc.indexOf('监管协议') > -1)" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="项目名称" v-model="item.zl" disabled></bit-input>
-						</v-col> -->
+							<bit-input auto-grow label="项目坐落" v-model="item.zl" disabled></bit-input>
+						</v-col>
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
