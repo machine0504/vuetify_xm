@@ -265,7 +265,7 @@
 												<bit-input :disabled="!canEditFn()" auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled uppercase mathRound="0" auto-grow label="项目监管资金" suffix="万元" v-model="ywData.yd_f.jgzjzje"></bit-input>
+												<bit-input disabled uppercase auto-grow label="项目监管资金" suffix="万元" v-model="ywData.yd_f.jgzjzje"></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -371,7 +371,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="幢号" v-model="zh.lh"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="幢坐落" v-model="zh.zl"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled uppercase mathRound="0"  auto-grow label="幢监管资金" suffix="万元" v-model="zh.jgzjzje"></bit-input>
+													<bit-input disabled uppercase auto-grow label="幢监管资金" suffix="万元" v-model="zh.jgzjzje"></bit-input>
 												</v-col>
 
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -1096,11 +1096,10 @@ export default {
 				let zhdsjgzjzje = 0;
 				let zhdxjgzjzje = 0;
 				zhdsjgzjzje += zh.dsjgzj ? +zh.dsjgzj * (zh.dsmj ? +zh.dsmj : 0) : 0;
-				zhdsjgzjzje = (Math.ceil(zhdsjgzjzje*1000000))/1000000;
+				zhdsjgzjzje = (Math.ceil(zhdsjgzjzje*10))/10;
 				zhdxjgzjzje += zh.dxjgzj ? +zh.dxjgzj * (zh.dxmj ? +zh.dxmj : 0) : 0;
-				zhdxjgzjzje = (Math.ceil(zhdxjgzjzje*1000000))/1000000;
-				//zh.jgzjzje = Math.round(+(zhdsjgzjzje + zhdxjgzjzje));
-				zh.jgzjzje = +(zhdsjgzjzje + zhdxjgzjzje);
+				zhdxjgzjzje = (Math.ceil(zhdxjgzjzje*10))/10;
+				zh.jgzjzje = Math.round(+(zhdsjgzjzje + zhdxjgzjzje));
 				xmjgzjzje += zh.jgzjzje;
 				console.log(zhdsjgzjzje,zhdxjgzjzje,zh.jgzjzje,xmjgzjzje)
 			});
