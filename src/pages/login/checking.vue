@@ -34,6 +34,7 @@
             ></v-text-field>
             <v-btn
               depressed
+              style="color:#fff"
               :disabled="!check_phone || !canSendCode"
               color="#64B5F6"
               ripple
@@ -102,7 +103,7 @@ export default {
           this.$http.post('/sys/login/loginWithSMSCode',{
             	"uuid":this.uuid,
               "code":this.code,
-              "phone":this.mobile
+              "phone":this.mobile,
           }).then(res => {
             localStorage["isLogin"] = true;
             localStorage["isToken"] = res;
@@ -143,7 +144,8 @@ export default {
         }, 1000);
         this.$http
           .post("/v1/user/sendVerificationCode", {
-            phone: this.mobile
+            phone: this.mobile,
+            type:"wjmm"
           })
           .then(res => {
             console.log(res);
