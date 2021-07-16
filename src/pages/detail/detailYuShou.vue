@@ -984,7 +984,7 @@
 							</div>
 						</v-card>
 					</div>
-					<div class="modules-div">
+					<!-- <div class="modules-div">
 						<v-card flat>
 						<div class="bit-title"><bit-title title="项目-幢"></bit-title></div>
 						<div v-for="(gytd, index) in zhlist" :key="'index30_' + index">
@@ -998,7 +998,7 @@
 							</v-card>
 						</div>
 						</v-card>
-					</div>
+					</div> -->
 					<div class="modules-div">
 						<v-card flat>
 						<div class="bit-title"><bit-title title="资金监管"></bit-title></div>
