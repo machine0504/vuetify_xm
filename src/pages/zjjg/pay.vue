@@ -233,10 +233,10 @@
 													 <bit-input auto-grow v-model="zh.jgzjzzh" label="幢监管资金账号" disabled></bit-input> 
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												  <v-select  class="bit-select-com bit-multiple-select-com"  label="付款节点" multiple :rules="formRules.NOEmpty" :items="fkjdArr"  itemText="dickey" itemValue="id" v-model="zh.fkjd"  ></v-select>
+												  <v-select  class="bit-select-com bit-multiple-select-com" @change='selectchange(indext)' label="付款节点" multiple v-model="zh.fkjd" :rules="formRules.NOEmpty" :items="fkjdArr"  itemText="dickey" itemValue="id"   ></v-select>
 												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												  <v-select class="bit-select-com bit-multiple-select-com"  label="付款用途" @change="testchange" multiple v-model="zh.fkyt" :items="fkytArr" :rules="formRules.NOEmpty"  itemText="dickey" itemValue="id"></v-select>
+												  <v-select class="bit-select-com bit-multiple-select-com"  label="付款用途"  multiple v-model="zh.fkyt" :items="fkytArr" :rules="formRules.NOEmpty"  itemText="dickey" itemValue="id"></v-select>
 											    </v-col>												
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input  auto-grow label="收款企业全称" v-model="zh.skdwqch" :rules="formRules.NOEmpty"></bit-input>
@@ -414,9 +414,7 @@ export default {
 		}
 	},
 	watch:{
-		tab:function(){
-			this.zhuang[0].fkjd = ['33927']
-		}
+		
 	},
 	methods: {
         //初始化tab
@@ -426,9 +424,8 @@ export default {
 			}
 			return '';
 		},
-		testchange(){
-			console.log(Array.isArray(this.zhuang[0].fkyt))
-			console.log(this.zhuang[0].fkyt)
+		selectchange(indext){
+			console.log(this.zhuang[indext].fkjd)
 		},
 		//初始化
 		async init() {
@@ -503,7 +500,7 @@ export default {
 		},
 		//监听非重点付款金额是否超过上线 如果付款用途无非重点将值改成0
 		watchfeiMoneyInput(v,index){
-			console.log(v)
+		
 			let arr =  [33955,33962]
 			let isfeizhongdian = false
 			if(this.zhuang[index].fkyt==null||this.zhuang[index].fkyt==''){
@@ -589,12 +586,13 @@ export default {
 							 
 							 if(item.fkjd!=null){
                                     let fkjd = []
+									console.log(item.fkjd)
 									this.fkjdArr.forEach(itemt=>{
                                        if(item.fkjd.indexOf(itemt.id)!=-1){
 										   fkjd.push(itemt.id)
 									   }
 									})
-									console.log(fkjd)
+									
 									this.ywData.yd_f.zhlist[index].fkjd = fkjd
 							 }
 							 if(item.fkyt!=null){
@@ -610,7 +608,7 @@ export default {
 							 if(item.zjlb=='重点'){
 								 this.zhuang.push({...item,feisqzcjy:'',feibqzcfs:'',feibqzcjy:''})
 							 }
-							console.log(this.zhuang[0].fkyt)
+							
 						})
 					this.zhuang.forEach((item,index)=>{
 						    this.zhuang[index].sqzcjy = this.zhuang[index].sqzcjy?this.zhuang[index].sqzcjy:0
