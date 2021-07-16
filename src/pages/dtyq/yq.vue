@@ -86,7 +86,7 @@
                 zxjl: '',
                 bzxjl: '',
                 currentPage: 1,
-                pageSize: 5,
+                pageSize: 10,
                 pageTotal: 1,
                 flag: false,
                 editDetail: {}

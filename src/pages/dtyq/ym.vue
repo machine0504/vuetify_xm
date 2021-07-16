@@ -78,7 +78,7 @@
                 ymms: '',
                 flag: false,
                 currentPage: 1,
-                pageSize:5,
+                pageSize:10,
                 pageTotal:1,
                 editDetail: {}
             }
