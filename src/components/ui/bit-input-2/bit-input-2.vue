@@ -182,6 +182,7 @@ export default {
 	},
 	watch: {
 		value(nVal, oVal) {
+			console.log(nVal)
 			if(nVal+''==='0'||nVal+''==='0.0'||nVal+''==='0.00'){
 				this.inputVal = '0';
 			}else{
@@ -203,6 +204,7 @@ export default {
 	methods: {
 		//inputFn
 		inputFn(e) {
+			console.log('aaaa')
 			this.$emit('input', `${+this.inputVal*10000+''}`);
 		},
 		//changeFn
