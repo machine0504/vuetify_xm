@@ -559,6 +559,7 @@ export default {
         "建设工程施工许可证",
         "土地使用权证书",
         "身份证",
+        "户口簿"
       ];
       if (wjmcList.indexOf(wjmc) !== -1) {
         return true;
@@ -583,6 +584,8 @@ export default {
           return "不动产权证书";
         case "身份证":
           return "中华人民共和国居民身份证";
+        case "户口簿":
+          return "居民户口簿"
       }
     },
     //非代理业务 身份证不在上传资料中上传

@@ -57,31 +57,31 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="企业名称" ></bit-input>
+												<bit-input disabled auto-grow label="企业名称" v-model='qiye.dwqch'></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="企业信用代码" ></bit-input>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+												<bit-input disabled auto-grow label="企业信用代码" v-model='qiye.zjhm'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="备案证书编号" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="企业地址"></bit-input>
+												<bit-input disabled auto-grow label="企业地址" v-model='qiye.dz'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="企业电话号码"></bit-input>
+												<bit-input disabled auto-grow label="企业电话号码" v-model='qiye.lxdh'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表全称"  ></bit-input>
+												<bit-input disabled auto-grow label="法人代表全称"  v-model='faren.grqch'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表身份证号码"></bit-input>
+												<bit-input disabled auto-grow label="法人代表身份证号码" v-model='faren.zjhm'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表地址" ></bit-input>
+												<bit-input disabled auto-grow label="法人代表地址" v-model='faren.dz'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表电话号码" ></bit-input>
+												<bit-input disabled auto-grow label="法人代表电话号码" v-model='faren.lxdh'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -89,26 +89,26 @@
 							</div>
 
 							<div class="bit-title">
-										<bit-title title="代理人信息"></bit-title>
+										<bit-title title="经纪人信息"></bit-title>
 							</div>
 							<div class="modules-content">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="代理人全称" ></bit-input>
+												<bit-input disabled auto-grow label="经纪人全称" v-model='jingjiren.grqch'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input   disabled auto-grow label="代理人身份证号码" ></bit-input>
+												<bit-input   disabled auto-grow label="经纪人身份证号码" v-model='jingjiren.zjhm'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="代理人资格证书编号" ></bit-input>
+												<bit-input disabled auto-grow label="经纪人资格证书编号" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input  disabled auto-grow label="代理人地址" ></bit-input>
+												<bit-input  disabled auto-grow label="经纪人地址" v-model='jingjiren.dz'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input  disabled auto-grow label="代理人电话号码" ></bit-input>
+												<bit-input  disabled auto-grow label="经纪人电话号码" v-model='jingjiren.lxdh'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -144,7 +144,8 @@
 													label="委托售价"
 													suffix="元"
 													:rules="formRules.moneyRules"
-													v-model='saveObj.businessinfo.CJJG'
+													v-model='saveObj.businessinfo.cjjg'
+													
 												></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -217,6 +218,11 @@ export default {
 
 				},
 				ywdy:null,
+
+				qiye:{},
+				faren:{},
+				jingjiren:{},
+
 				
         }
     },
@@ -226,14 +232,42 @@ export default {
 		this.ywdy = await this.getYwdy()
 		this.ywbh = this.$route.query.ywbh
 		//获取回显信息
-	    this.saveObj =  await this.initYw()
-	
+	    await this.initYw()
 		this.btnTypeFn()
 		},
 	methods:{
+	
          //获取业务信息
 		 initYw(){
-			 return this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''})
+			 return new Promise((reslove,reject)=>{
+               this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''}).then(res=>{
+                      this.saveObj = res
+					  if(this.saveObj.businessinfo==null){
+						  this.saveObj.businessinfo = {}
+					  }
+					  try{
+                         this.saveObj.yd_gr.forEach(item=>{
+						  if(item.js== '经纪企业'){
+							  this.qiye = item
+						  }
+					  })
+
+					    this.qiye.grxx.forEach(item=>{
+						  if(item.js =='法定代表人'){
+							  this.faren = item
+						  }
+						  if(item.js=='代理人'){
+                              this.jingjiren = item
+						  }
+					  })
+					  }catch(e){
+
+					  }
+					 
+					  reslove()
+			   })
+			 })
+			 return 
 		 },
 		//二维码关闭按钮
         async close(data){
@@ -257,7 +291,6 @@ export default {
 		},
 		//生产按钮，以及页面样式大小生成
 		btnTypeFn(){
-			console.log('111')
 				this.btnType = {
 					btns:[
 						{
@@ -265,10 +298,13 @@ export default {
 							color: '#FF9652',
 							fn: async () => {
                                if(this.$refs.submitform.validate()){
-								   this.$http.post('/v2/business/cq/saveData',{ywbh:this.ywbh,businessV2VO:this.saveObj,ywxh:18705,ywxlxh:18701}).then(res=>{
+								   
+								   this.$http.post('/v2/business/cq/saveData',{ywbh:this.ywbh,businessV2VO:this.saveObj,ywxh:18705,ywxlxh:18701}).then(async res=>{
+									   await this.initYw()  
 									   this.$message.success('保存信息成功')
 								   })
 							   }else{
+								   this.tab =  'tab_xm_1'
 								    this.$message.error('必填信息未填写完整，或格式错误')
 							   }
 							}
@@ -277,26 +313,24 @@ export default {
 							str: `分享二维码给权利人`,
 							color: '#FF9652',
 							fn: async () => {
-							let shareConfig={
-								config1: `中介人${ this.grInfo.grqch}邀请您授权房源发布:`,
-								config2: '房源发布',
-								config11: '业务编号:',
-								config22: this.ywbh,
-								config3: `请权利人使用APP应用扫描此二维码`
-							}
-                                //  if(this.$bit.deviceType=='PC'){
-								// 	 this.confirmData = {
-								// 		 isYD:true
-								// 	 }
-								// 		this.qianZiScan=true
-								// 		this.signType=1
-								// 		this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
-								// }else{
-                                //   await this.$bit.bitFaceSignUpload(this.ywbh,'11111').then(res=>{
-								//    })
-								// }
+							if(this.$refs.submitform.validate()){
+							
+								this.$http.post('/v2/business/cq/saveData',{ywbh:this.ywbh,businessV2VO:this.saveObj,ywxh:18705,ywxlxh:18701}).then(async res=>{
+										let shareConfig={
+											config1: `中介人${ this.grInfo.grqch}邀请您授权房源发布:`,
+											config2: '房源发布',
+											config11: '业务编号:',
+											config22: this.ywbh,
+											config3: `请权利人使用APP应用扫描此二维码`
+							                }   
+							    this.$bit.shareCodeFn(shareConfig, '/list_clf_fb', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=${18705}&ywbh=${this.ywbh}`,false)
 									
-							this.$bit.shareCodeFn(shareConfig, 'list_clf_fb', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=${18705}&ywbh=${this.ywbh}`)
+								})
+							}else{
+								this.tab =  'tab_xm_1'
+								this.$message.error('必填信息未填写完整，或格式错误')
+							}
+						
 							}
 						}
 					]
@@ -307,8 +341,31 @@ export default {
 				clearTimeout(timer);
 				let btnHeight = this.$refs.btn.$el.offsetHeight?this.$refs.btn.$el.offsetHeight:0;
 				this.$refs.pageZjjg.style.height = `calc(100% - ${btnHeight+60}px)`;
+				this.loadOnceFn()
 			},0)
 		},
+
+		async loadOnceFn(){
+			if(this.tabArr.length>0){
+				await this.$loading.show();
+				let count = 1;
+				let timer = setInterval(async ()=>{
+					await this.$loading.show();
+					count++;
+					this.tab = `${this.tabArr[count-1]}`;
+					if(count==this.tabArr.length){
+						this.tab = `${this.tabArr[0]}`;
+					}
+					if(count>this.tabArr.length+2){
+						clearInterval(timer);
+						this.hiddenLoadFn(false);
+						await this.$loading.hide();
+					}
+				},150)
+			}else{
+				this.hiddenLoadFn(false);
+			}
+		}
 
 		
     }

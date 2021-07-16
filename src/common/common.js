@@ -382,6 +382,7 @@ const numUppercase = ( num ) => {
 
 //房屋分组
 const housesGroupFn = ( data ) => {
+	if(!data){data = []}
 	//去重
 	let unique = function( arr ) {
 		for ( let j = 0, len = arr.length; j < len; j++ ) {

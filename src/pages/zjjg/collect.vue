@@ -184,7 +184,7 @@
 												<bit-input-2 auto-grow label="项目上期收入结余" suffix="万元" disabled v-model="ywData.yd_f.sqsrjy"></bit-input-2>
 											</v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="项目收入金额" suffix="万元" disabled v-model="ywData.yd_f.bqsrjy"></bit-input-2>
+												<bit-input auto-grow label="项目收入金额" suffix="万元" disabled v-model="ywData.yd_f.bqsrjy"></bit-input>
 											</v-col>
 											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input-2 auto-grow label="项目本期收入结余" suffix="万元" disabled v-model="ywData.yd_f.bqsrjy"></bit-input-2>
@@ -230,7 +230,7 @@
 												<bit-input-2 auto-grow label="幢上期收入结余" suffix="万元" disabled v-model="zh.sqsrjy"></bit-input-2>
 											</v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="幢收入金额" suffix="万元" disabled v-model="zh.bqsrjy"></bit-input-2>
+												<bit-input auto-grow label="幢收入金额" suffix="万元" disabled v-model="zh.bqsrjy"></bit-input>
 											</v-col>
 											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input-2 auto-grow label="幢本期收入结余" suffix="万元" disabled :value="zh.bqsrjy"></bit-input-2>
