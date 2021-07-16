@@ -145,6 +145,7 @@
 													suffix="元"
 													:rules="formRules.moneyRules"
 													v-model='saveObj.businessinfo.cjjg'
+													
 												></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -220,7 +221,8 @@ export default {
 
 				qiye:{},
 				faren:{},
-				jingjiren:{}
+				jingjiren:{},
+
 				
         }
     },
@@ -234,6 +236,7 @@ export default {
 		this.btnTypeFn()
 		},
 	methods:{
+	
          //获取业务信息
 		 initYw(){
 			 return new Promise((reslove,reject)=>{
