@@ -26,10 +26,10 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务名称" v-model='infoObj.ywbh'></bit-input>
+												<bit-input disabled auto-grow label="业务编号" v-model='infoObj.ywbh'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务编号" v-model='infoObj.hd.llywmc'></bit-input>
+												<bit-input disabled auto-grow label="业务名称" v-model='infoObj.hd.llywmc'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -213,9 +213,7 @@
 											 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="有无网签" ></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="有无网签" ></bit-input>
-											</v-col>
+											
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -235,6 +233,16 @@
 					<div id='pdf' class='pdf-box'></div>
 				</v-tab-item>
 			</template>
+			<!-- 测试协议 -->
+			<template>
+				<v-tab href="#tab_ht_1" key="tab_ht_1" title="委托协议">
+					<span>委托协议</span>
+					<span class="bit-hidden">{{initTabFn(`tab_ht_1`)}}</span>
+				</v-tab>
+				<v-tab-item value="tab_ht_1" key="tab_ht_1">
+					<htyl :isComponent="true" :urlStr="ht[0].lj"></htyl>
+				</v-tab-item>
+			</template>
 			<!-- 附件 -->
 			<template>
 				<v-tab href="#tab_fj_1" key="tab_fj_1" title="附件">
@@ -242,7 +250,13 @@
 					<span class="bit-hidden">{{initTabFn(`tab_fj_1`)}}</span>
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
-				
+					<div class="bit-title">
+							<bit-title title="房源核验二维码"></bit-title>
+					</div>
+				  <div v-if='showcrod' class='id-box'>
+					  <img :src='shareUrl'>
+				  </div>
+				  <up-load notitle :ywbh="this.$route.query.ywbh" :zjlbData="zjlbData" :ywxlxh="18701" ></up-load>
 				</v-tab-item>
 			</template>
 		</v-tabs>
@@ -259,14 +273,16 @@
 
 <script>
 import { formRules } from '@/common/validate-rules.js';
-import {http_noLoadingAndErrorMsg} from '../../common/http'
+
+import upLoad from '@/components/uploads/zjdata';
 import scan from '@/components/modules/scan.vue';
 import btn from '@/components/modules/btn';
 import Pdfh5 from 'pdfh5';
 import axios from 'axios';
+import htyl from '@/pages/pdfView/pdfView.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: {btn,scan},
+	components: {btn,scan,upLoad,htyl},
     name:'detail_clf_fb',
     data(){
         return {
@@ -307,7 +323,16 @@ export default {
 				//是否展示分享按钮
 				showShareButton:false,
 
-				userInfo:[]
+				userInfo:[],
+
+				showcrod:false,
+
+				shareUrl:'',
+
+				zjlbData:[],
+
+				//合同数组
+				ht:[]
         }
     },
 	watch:{
@@ -322,8 +347,10 @@ export default {
 		}
 	},
 	async mounted(){
+		   
 	        await this.initInfo()
 			await this.inttbtn()
+			await this.getFileList()
 			this.btnTypeFn()
 			this.initpdf()
 		
@@ -355,7 +382,6 @@ export default {
 						 })
 					 })
 
-					 //判断是否有多个所有人
 				})
 				resolve()
 			   })
@@ -368,16 +394,32 @@ export default {
 			this.isLoad = true;
 			
 		},
+		//合同维护
+		initHT(){
+			this.$api.queryhtpage({ywbh:this.$route.query.ywbh}).then(res=>{
+				this.ht = res.htyl
+			})
+		},
         initTabFn(refTab){
 			if(this.tabArr.indexOf(refTab)==-1){
 				this.tabArr.push(refTab);
 			}
 			return '';
 		},
-		initInfo(){
+		getFileList(){
+			return new Promise((resolve,reject)=>{
+				this.$http.get('/file/getYwZjLb/upload?ywbh='+this.$route.query.ywbh+'').then(res=>{
+					this.zjlbData = res.total;
+					resolve()
+				})
+			})
+		},
+		async initInfo(){
 			return new Promise((resolve,reject)=>{
 				 this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''}).then(res=>{
+					 
 					 this.infoObj = res
+					 this.userInfo = []
 					 try{
 						 var ishowPage = false
                          this.infoObj.yd_gr.forEach(item=>{
@@ -388,16 +430,17 @@ export default {
                                this.geren = item.grxx[0]
 							   this.userInfo.push(item)
 						  }
-						  if(this.userInfo.length>1){
-							  this.showShareButton= true
-						  }
+						  
 						  //判断当前用户是否参与到此业务
 						  item.grxx.forEach(item=>{
 							  if(item.zjhm==this.grInfo.zjhm){
 								  ishowPage =true
 							  }
 						  })
-					  })
+					    })
+					    if(this.userInfo.length>1){
+							  this.showShareButton= true
+					    }
                           if(!ishowPage){
 							  this.$message.error('您无相关业务信息')
 							  this.$router.push('/index')
@@ -411,6 +454,11 @@ export default {
                               this.jingjiren = item
 						  }
 					  })
+					  if(this.infoObj.hd.hdwzh=='尾活动'){
+                         this.initerweima()
+						 this.initHT()
+						 this.showcrod =true
+					  }
 					  this.budongchan =  this.infoObj.yd_f.zhlist[0].hlist[0]
 					  }catch(e){
 
@@ -418,6 +466,18 @@ export default {
                       resolve()
 				 })
 			})
+		},
+		//生成二维码的方法
+		initerweima(){
+				let sharePageURL = window.baseConfig.versionUrl.replace('/apk/version.json', '/html/index.html');
+				let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent('bitscan/list_clf_fb?ywxh=18705&ywbh=2021071400014')}`);
+				let codeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
+				if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
+				this.shareUrl = codeUrl;
+			     }else{
+				this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;
+				console.log(this.shareUrl)
+			     }
 		},
 		//pdf文件预览
 		initpdf(){
@@ -442,16 +502,19 @@ export default {
 						{
 							str: `发布房源`,
 							color: '#FF9652',
-							
 							fn: async () => {
 								this.$loading.show()
 								this.$api.submitData({
 										ywbh: this.$route.query.ywbh,
 										yijian: '同意',
 										ywxh:'18705'
-									}).then(res=>{
+									}).then(async res=>{
+										this.$loading.show()
+										await this.initInfo()
+			                            await this.inttbtn()
+			                            this.btnTypeFn()
 										this.$loading.hide()
-									this.$router.push('/index')
+										this.tab = 'tab_fj_1'
 								})
 							}
 						}
@@ -465,7 +528,6 @@ export default {
 							color: '#607d8b',
 							fn: async () => {
 								this.$message.error('请等待委托人确认此协议')
-								
 							}
 						}
 					]
@@ -568,6 +630,14 @@ export default {
 		top:50%;
 		left: 0px;
 		transform: translate(0,-50%);
+	}
+}
+.id-box{
+	width:150px;
+	height:150px;
+	img{
+		height: 100%;
+		
 	}
 }
 

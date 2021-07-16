@@ -160,6 +160,10 @@ export default {
 		},
 		appendOuterIcon:{
 			type: String
+		},
+		mathRound:{
+			type: String,
+			default:''
 		}
 	},
 	data() {
@@ -172,6 +176,9 @@ export default {
 	},
 	created() {
 		this.inputVal = this.date?(this.value?this.value+'':'').split(' ')[0]:this.value;
+		if(this.mathRound+''&&+this.mathRound>=0){
+			this.inputVal = ((Math.round(this.inputVal*10*(+this.mathRound>0?+this.mathRound:0.1)))/(10*(+this.mathRound>0?+this.mathRound:0.1)))+'';
+		}
 		if(this.uppercase&&this.inputVal){
 			if(this.suffix.indexOf('万元')!=-1){
 				this.tip = this.$bit.digitUppercase(+this.inputVal*10000);
@@ -190,7 +197,12 @@ export default {
 	watch: {
 		value(nVal, oVal) {
 			this.inputVal = this.date?(nVal?nVal+'':'').split(' ')[0]:nVal;
-			this.$emit('input', this.inputVal);
+			if(this.mathRound+''&&+this.mathRound>=0){
+				this.inputVal = ((Math.round(nVal*10*(+this.mathRound>0?+this.mathRound:0.1)))/(10*(+this.mathRound>0?+this.mathRound:0.1)))+'';
+				this.$emit('input', nVal);
+			}else{
+				this.$emit('input', this.inputVal);
+			}
 			if(this.uppercase){
 				if(this.suffix.indexOf('万元')!=-1){
 					this.tip = this.$bit.digitUppercase(+this.inputVal*10000);
@@ -213,11 +225,11 @@ export default {
 	methods: {
 		//inputFn
 		inputFn(e) {
-			this.$emit('input', this.inputVal);
+			this.$emit('input', e);
 		},
 		//changeFn
 		changeFn(e) {
-			this.$emit('change', this.inputVal);
+			this.$emit('change', e);
 		},
 		//focus
 		focusFn(e){

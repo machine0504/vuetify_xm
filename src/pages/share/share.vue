@@ -58,6 +58,7 @@ export default {
 		window.scrollTo(0, 50);
 		if (this.$route.query.share) {
 			this.shareContent = decodeURIComponent(this.$route.query.share);
+			console.log(this.shareContent)
 			this.getCodeUrlFn();
 		}
 		if (this.$route.query.shareType) {

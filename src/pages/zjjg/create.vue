@@ -605,8 +605,6 @@ export default {
 				if(!res.yd_f.ajdkyh){
 					res.ajdkyh = [];
 				}
-				res.yd_f.zhlist[0].dsmj = 5000.129;
-				res.yd_f.zhlist[0].dxmj = 555;
 				this.ywData = res;
 			});
 			if (callback) {
@@ -865,17 +863,18 @@ export default {
 									str: `保存`,
 									color: '#FF9652',
 									fn: async () => {
-										await this.saveDataFn(async () => {
-											await this.$loading.hide();
-											await this.$confirm('保存成功', [
-												{
-													text: '知道了',
-													onPress: async () => {
-														await this.init();
-													}
-												}
-											]);
-										});
+										console.log(this.ywData.yd_f)
+										// await this.saveDataFn(async () => {
+										// 	await this.$loading.hide();
+										// 	await this.$confirm('保存成功', [
+										// 		{
+										// 			text: '知道了',
+										// 			onPress: async () => {
+										// 				await this.init();
+										// 			}
+										// 		}
+										// 	]);
+										// });
 									}
 								},
 								{
@@ -1097,15 +1096,14 @@ export default {
 				let zhdsjgzjzje = 0;
 				let zhdxjgzjzje = 0;
 				zhdsjgzjzje += zh.dsjgzj ? +zh.dsjgzj * (zh.dsmj ? +zh.dsmj : 0) : 0;
-				zhdsjgzjzje = (Math.round(zhdsjgzjzje*1000000))/1000000;
+				zhdsjgzjzje = (Math.ceil(zhdsjgzjzje*10))/10;
 				zhdxjgzjzje += zh.dxjgzj ? +zh.dxjgzj * (zh.dxmj ? +zh.dxmj : 0) : 0;
-				zhdxjgzjzje = (Math.round(zhdxjgzjzje*1000000))/1000000;
+				zhdxjgzjzje = (Math.ceil(zhdxjgzjzje*10))/10;
 				zh.jgzjzje = Math.round(+(zhdsjgzjzje + zhdxjgzjzje));
 				xmjgzjzje += zh.jgzjzje;
 				console.log(zhdsjgzjzje,zhdxjgzjzje,zh.jgzjzje,xmjgzjzje)
 			});
 			this.ywData.yd_f.jgzjzje = xmjgzjzje;
-			console.log(this.ywData.yd_f.jgzjzje,this.ywData.yd_f.zhlist[0].jgzjzje);
 		}
 	}
 };

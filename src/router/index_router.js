@@ -122,5 +122,16 @@ export default [{
 		    component: () => import('@/pages/zjjg/balance'),
 		},
     //endregion
+    // 新增动态页签管理页面路由
+    {
+        path: '/dtyq/ym',
+        name: 'ym',
+        component: () => import('@/pages/dtyq/ym'),
+    },
+    {
+        path: '/dtyq/yq',
+        name: 'dtyq/yq',
+        component: () => import('@/pages/dtyq/yq'),
+    },
 
 ]
