@@ -86,6 +86,15 @@
 				<template v-slot:item.sjywmc="{ item }">
 					<span>{{nameExit(item.sjywmc)}}</span>
 				</template>
+				<!-- 坐落 -->
+				<template v-slot:item.zl="{ item }">
+					<template v-if="item.sjywmc.indexOf('资金监管')!=-1">
+						<span>{{item.zzl}}</span>
+					</template>
+					<template v-else>
+						<span>{{item.zl}}</span>
+					</template>
+				</template>
 				<!-- 未获取到或匹配到数据 -->
 				<template v-slot:no-data>
 					<bit-empty tip=""></bit-empty>

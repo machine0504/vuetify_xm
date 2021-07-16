@@ -118,6 +118,7 @@ export default {
 	},
 	watch: {
 		value(nVal, oVal) {
+			console.log(nVal)
 			if (nVal != '' && nVal.length>0) {
 				this.selectVal = nVal;
 				this.$emit('input', this.selectVal,this.returnItemFn());
