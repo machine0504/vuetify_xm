@@ -149,10 +149,10 @@
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地用途"  v-model="gytd.tdyt" clearable :rules="formRules.NOEmpty" auto-grow></bit-input></v-col>
 												</v-row>
 											</v-card-text>
-											<v-card-text class="pa-2 pb-3 pt-1" v-for="(zd, index) in gytdData" :key="'index33_' + index">
+											<v-card-text class="pa-2 pb-3 pt-1" >
 												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地挂牌设计要点文件编号" v-model="zd.tdgpsjydwjbh" clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" v-model="zd.xh"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地挂牌设计要点文件编号" v-model="gytdData[0].tdgpsjydwjbh" clearable ></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" v-model="gytdData[0].xh"></bit-input></v-col>
 												</v-row>
 											</v-card-text>
 										</v-card>
@@ -654,25 +654,8 @@
 						</div>
 						<div class="modules-div">
 							<v-card flat>
-							<!-- <div class="bit-title"><bit-title title="土地抵押情况"></bit-title></div>
-							<div class="modules-content" style="margin-bottom: 0px;">
-								<v-card outlined>
-									<v-card-text class="pa-2 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
-											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="抵押物分类"   v-model="dywfl" :items="$selectList.dywfl"  item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人"   v-model="dyrqc" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人"   v-model="dyqr" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构"   v-model="dydjjgqc" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="抵押登记日期"   v-model="dydjrq" :today="false"></bit-date></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行起始日期"   v-model="zwlxqzrq" :today="false"></bit-date></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行终止日期"   v-model="zwlxzzrq" :today="false"></bit-date></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期"   v-model="dyqrtyrq" :today="false"></bit-date></v-col>
-										</v-row>
-									</v-card-text>
-								</v-card>
-							</div> -->
-							<div class="modules-content">
+							
+							<!-- <div class="modules-content">
 								<div class="bit-title"><bit-title title="抵押情况"></bit-title></div>
 								<div style="margin-top: 10px;" v-for="(ysjbqkdy, index) in ysjbqkData" :key="'index15_' + index">
 									<v-card outlined >
@@ -687,6 +670,28 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行终止日期"   v-model="ysjbqkdy.zwlxzzrq" :today="false"></bit-date></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期"   v-model="ysjbqkdy.dyqrtyrq" :today="false"></bit-date></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" v-model="ysjbqkdy.xh"></bit-input></v-col>
+											</v-row>
+										</v-card-text>
+									</v-card>
+								</div>
+							</div> -->
+							<div class="modules-content">
+								<div class="bit-title"><bit-title title="抵押情况"></bit-title></div>
+								<div style="margin-top: 20px;" v-for="(syq, index) in jdrData" :key="'index15_' + index">
+									<v-card outlined v-if="syq.grlb == '受让方'">
+										<v-card-text class="pa-2 pb-3 pt-1">
+											<v-row class="pa-0 ma-0">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="抵押物分类"   v-model="syq.qllx" :items="$selectList.dywfl"  item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产登记证明号"  v-model="syq.djywzmzshm" clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押面积"   v-model="syq.pgjg" clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押金额"  v-model="syq.cjjg" clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人全称"   v-model="syq.wqqk" clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人全称"  v-model="syq.sm" clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构全称"   v-model="syq.fkfs" clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="抵押登记日期"  v-model="syq.htsxrq" :today="false"></bit-date></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行起始日期" v-model="syq.qlqsrq" :today="false"></bit-date></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行终止日期"   v-model="syq.qljsrq" :today="false"></bit-date></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期"  v-model="syq.htzzrq" :today="true"></bit-date></v-col>
 											</v-row>
 										</v-card-text>
 									</v-card>
@@ -1153,8 +1158,8 @@
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="白蚁预防公共服务受理单号"   v-model="zhlist[0].byyfggfwdh" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="质量担保企业全称"   v-model="zhlist[0].zldbqyqc" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="质量担保企业信用代码"   v-model="zhlist[0].zldbqyzjhm" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="房屋质量担保企业全称"   v-model="zhlist[0].zldbqyqc" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="房屋质量担保企业信用代码"   v-model="zhlist[0].zldbqyzjhm" auto-grow clearable></bit-input></v-col>
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -1975,6 +1980,17 @@ export default {
 				this.jdrData[i].qljsrq = null;
 				this.jdrData[i].qllx = '';
 				this.jdrData[i].qlxz = '';
+				
+				//抵押信息
+				this.jdrData[i].djywzmzshm='';
+				this.jdrData[i].pgjg=null;
+				this.jdrData[i].cjjg=null;
+				this.jdrData[i].wqqk='';
+				this.jdrData[i].sm='';
+				this.jdrData[i].fkfs='';
+				this.jdrData[i].htsxrq=null;
+				this.jdrData[i].htzzrq=null;
+				
 			}
 			await this.init();
 			await this.goNextFn();
@@ -2062,6 +2078,7 @@ export default {
 					data.jd_gr.push(aaa);
 				}
 				
+				
 				let grlist = [];
 				this.fr.grqch ? grlist.push(this.fr) : '';
 				this.dlr.grqch ? grlist.push(this.dlr) : '';
@@ -2085,6 +2102,26 @@ export default {
 					dwlist.push(this.wyxpqy) 
 				}
 			
+				
+				//开发企业信息保存
+				let aaa={}
+				for(let i = 0; this.jdrDataz.length > i; i++){
+					aaa.dwlb='开发企业';
+					aaa.ywbh=this.ywbh;
+					aaa.dwqch= this.jdrDataz[i].grqch;
+					aaa.dwxh=this.jdrDataz[i].dwxh;
+					aaa.zjhm=this.jdrDataz[i].zjhm;
+					aaa.zzzjhm=this.jdrDataz[i].zzzjhm;
+					aaa.zzzjqc=this.jdrDataz[i].zzzjqc;
+					aaa.zzsx1rq=this.jdrDataz[i].zzsx1rq;
+					aaa.zzsx2rq=this.jdrDataz[i].zzsx2rq;
+					let lxxx={}
+					lxxx.yddhhm=this.jdrDataz[i].qydhhm;
+					lxxx.lxxxdz=this.jdrDataz[i].qydz;
+					aaa.lx=lxxx;
+				}
+				dwlist.push(aaa);
+				
 				//自销单位保存处理
 				if(this.zxdw){
 					console.log('自销单位0000：',this.zxdw);
@@ -2093,19 +2130,21 @@ export default {
 							let zx_dw={}
 							zx_dw=this.zxdw;
 							let grinfo=[];
+							grinfo.push(this.zxdw[i].zxfr_gr)
 							if(this.zxdw[i].zxfzr_gr){
 								for(let j = 0; this.zxdw[i].zxfzr_gr.length > j; j++){
 									if(this.zxdw[i].zxfzr_gr[j].grqch){
 										grinfo.push(this.zxdw[i].zxfzr_gr[j])
 									}
 								}
-								grinfo.push(this.zxdw[i].zxfr_gr)
-								zx_dw[0].gr=grinfo;
 							}
+							zx_dw[0].gr=grinfo;
 							dwlist.push(zx_dw[0]);
 						}
 					} 
 				}
+					
+				
 					
 				//代销单位保存处理
 				if(this.dxdw){
@@ -2115,15 +2154,21 @@ export default {
 							let dx_dw={};
 							dx_dw=this.dxdw;
 							let grinfo=[];
+							//代销法人
+							if(this.dxdw[i].dxfr_gr){
+								if(this.dxdw[i].dxfr_gr.grqch){
+									grinfo.push(this.dxdw[i].dxfr_gr);
+								}
+							}
+							//代销负责人
 							if(this.dxdw[i].dxfzr_gr){
 								for(let j = 0; this.dxdw[i].dxfzr_gr.length > j; j++){
 									if(this.dxdw[i].dxfzr_gr[j].grqch){
 										grinfo.push(this.dxdw[i].dxfzr_gr[j])
 									}
 								}
-								grinfo.push(this.dxdw[i].dxfr_gr);
-								dx_dw[i].gr = grinfo;
 							}
+							dx_dw[i].gr = grinfo;
 							dwlist.push(dx_dw[i]);
 						}
 					console.log('代销单位：',dwlist);
@@ -2149,8 +2194,17 @@ export default {
 						syq.gyqk = "单独所有";
 						syq.bcysmj = this.bcysmj;
 						syq.bcysts = this.bcysts;
-						// syq.wqqk = this.jdrData[i].wqqk;
-			
+						
+						//抵押信息
+						syq.djywzmzshm=this.jdrData[i].djywzmzshm;
+						syq.pgjg=this.jdrData[i].pgjg;
+						syq.cjjg=this.jdrData[i].cjjg;
+						syq.wqqk = this.jdrData[i].wqqk;
+						syq.sm=this.jdrData[i].sm;
+						syq.fkfs=this.jdrData[i].fkfs;
+						syq.htsxrq=this.jdrData[i].htsxrq;
+						syq.htzzrq=this.jdrData[i].htzzrq;
+						
 						data.jd_ql.syq.push(syq);
 					}
 				}
@@ -2230,6 +2284,46 @@ export default {
 				//data.businessinfo.ysfainfo.ystdz=[this.zd];
 				data.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
 		
+				let grlist = [];
+				this.fr.grqch ? grlist.push(this.fr) : '';
+				this.dlr.grqch ? grlist.push(this.dlr) : '';
+					
+				data.businessinfo.ysfainfo.grList = grlist;
+		
+				let dwlist = [];
+				//开发企业信息保存
+				let aaa={}
+				for(let i = 0; this.jdrDataz.length > i; i++){
+					aaa.dwlb='开发企业';
+					aaa.dwqch= this.jdrDataz[i].grqch;
+					aaa.zjhm=this.jdrDataz[i].zjhm;
+					aaa.zzzjhm=this.jdrDataz[i].zzzjhm;
+					aaa.zzzjqc=this.jdrDataz[i].zzzjqc;
+					aaa.zzsx1rq=this.jdrDataz[i].zzsx1rq;
+					aaa.zzsx2rq=this.jdrDataz[i].zzsx2rq;
+					let lxxx={}
+					lxxx.yddhhm=this.jdrDataz[i].qydhhm;
+					lxxx.lxxxdz=this.jdrDataz[i].qydz;
+					aaa.lx=lxxx;
+				}
+				dwlist.push(aaa);
+				
+				//自销单位保存处理
+				console.log("初始化",this.zxdw)
+				for(let i = 0; this.zxdw.length > i; i++){
+					if(this.zxdw[i].dwqch && this.zxdw[i].zjhm){
+						let zx_dw={}
+						zx_dw=this.zxdw;
+						let grinfo=[];
+						grinfo.push(this.zxdw[i].zxfr_gr)
+						zx_dw[0].gr=grinfo;
+						dwlist.push(zx_dw[0]);
+					}
+				} 
+				
+				data.businessinfo.ysfainfo.dwList = dwlist;
+		
+		
 					//将登人
 				data.jd_gr = [];
 				for(let i = 0;this.jdrData.length > i; i++){
@@ -2261,13 +2355,22 @@ export default {
 						syq.gyqk = "单独所有";
 						syq.bcysmj = this.bcysmj;
 						syq.bcysts = this.bcysts;
-						// syq.wqqk = this.jdrData[i].wqqk;
-			
+						
+						//抵押信息
+						syq.djywzmzshm=this.jdrData[i].djywzmzshm;
+						syq.pgjg=this.jdrData[i].pgjg;
+						syq.cjjg=this.jdrData[i].cjjg;
+						syq.wqqk = this.jdrData[i].wqqk;
+						syq.sm=this.jdrData[i].sm;
+						syq.fkfs=this.jdrData[i].fkfs;
+						syq.htsxrq=this.jdrData[i].htsxrq;
+						syq.htzzrq=this.jdrData[i].htzzrq;
+						
 						data.jd_ql.syq.push(syq);
 					}
 				}
 			
-			
+				
 					//将登房
 				data.jd_f = {};
 				let zlist = this.zhlist
@@ -2289,6 +2392,9 @@ export default {
 				}
 				data.jd_f.zhlist = zlist;
 				data.zjr = [];
+				
+				
+				
 				//行政区划
 				//this.xzqhByBdcdyh(hxx.hdjdydm);
 				console.log("data---------")
@@ -2395,6 +2501,19 @@ export default {
 							this.wyxpqy = dw_List[i]
 						}else if(dw_List[i].dwlb.indexOf('物业备案部门') > -1){
 							this.wybabm = dw_List[i]
+						}else if(dw_List[i].dwlb.indexOf('开发企业') > -1){
+							this.jdrDataz=[];
+							let dwxx = {};
+							dwxx.grqch=dw_List[i].dwqch;
+							dwxx.zjhm=dw_List[i].zjhm;
+							dwxx.zzzjhm=dw_List[i].zzzjhm;
+							dwxx.zzzjqc=dw_List[i].zzzjqc;
+							dwxx.zzsx1rq=dw_List[i].zzsx1rq;
+							dwxx.zzsx2rq=dw_List[i].zzsx2rq;
+							dwxx.qydhhm=dw_List[i].lx.yddhhm;
+							dwxx.qydz=dw_List[i].lx.lxxxdz;
+							dwxx.dwxh=dw_List[i].dwxh;
+							this.jdrDataz.push(dwxx);
 						}
 						
 						//自销单位处理
@@ -2424,7 +2543,7 @@ export default {
 							}
 							
 							for(let j = 0; dw_List[i].gr.length > j; j++){
-								if(dw_List[i].gr[j].grlb=='自销负责人'){
+								if(dw_List[i].gr[j].grlb.indexOf('自销负责人') > -1){
 									ss.zxfzr_gr.push(dw_List[i].gr[j]);
 								}
 							}
