@@ -233,10 +233,10 @@
 													 <bit-input auto-grow v-model="zh.jgzjzzh" label="幢监管资金账号" disabled></bit-input> 
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												    <v-select  class="bit-select-com bit-multiple-select-com"  label="付款节点" multiple   :rules="formRules.NOEmpty" :items="fkjdArr"  itemText="dickey" itemValue="id" v-model="zh.fkjd"  ></v-select>
-											    </v-col>
+												  <v-select  class="bit-select-com bit-multiple-select-com" @change='selectchange(indext)' label="付款节点" multiple v-model="zh.fkjd" :rules="formRules.NOEmpty" :items="fkjdArr"  itemText="dickey" itemValue="id"   ></v-select>
+												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												    <v-select class="bit-select-com bit-multiple-select-com"  label="付款用途" @change="testchange" multiple v-model="zh.fkyt" :items="fkytArr" :rules="formRules.NOEmpty"  itemText="dickey" itemValue="id"></v-select>
+												  <v-select class="bit-select-com bit-multiple-select-com"  label="付款用途"  multiple v-model="zh.fkyt" :items="fkytArr" :rules="formRules.NOEmpty"  itemText="dickey" itemValue="id"></v-select>
 											    </v-col>												
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input  auto-grow label="收款企业全称" v-model="zh.skdwqch" :rules="formRules.NOEmpty"></bit-input>
@@ -251,7 +251,7 @@
 													<bit-input disabled  auto-grow label="网签合同总金额"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input required auto-grow label="幢监管金额" v-model='zh.jgzjzje'  disabled suffix="万元"></bit-input>
+													<bit-input  auto-grow label="幢监管金额" v-model='zh.jgzjzje'  disabled suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input required auto-grow label="本次可支付的重点监管资金额" v-model='zh.sqzcjy'  disabled suffix="万元"></bit-input>
@@ -414,9 +414,7 @@ export default {
 		}
 	},
 	watch:{
-		tab:function(){
-			this.zhuang[0].fkjd = ['33927']
-		}
+		
 	},
 	methods: {
         //初始化tab
@@ -426,9 +424,8 @@ export default {
 			}
 			return '';
 		},
-		testchange(){
-			console.log(Array.isArray(this.zhuang[0].fkyt))
-			console.log(this.zhuang[0].fkyt)
+		selectchange(indext){
+			console.log(this.zhuang[indext].fkjd)
 		},
 		//初始化
 		async init() {
@@ -480,19 +477,19 @@ export default {
 				})
 			   return false
 			}
-			if(this.zhuang[index].sqzcjy<=0){
-				this.$message.error('输入的金额超过最大值')
-				 this.$nextTick(()=>{
-					this.zhuang[index].bqzcfs = 0
-				})
-				return false
-			}
-			if(this.zhuang[index].sqzcjy<v){
-				this.$message.error('输入的金额超过最大值')
-				this.$nextTick(()=>{
-					 this.zhuang[index].bqzcfs = this.zhuang[index].sqzcjy
-				})
-			}
+			// if(this.zhuang[index].sqzcjy<=0){
+			// 	this.$message.error('输入的金额超过最大值')
+			// 	 this.$nextTick(()=>{
+			// 		this.zhuang[index].bqzcfs = 0
+			// 	})
+			// 	return false
+			// }
+			// if(this.zhuang[index].sqzcjy<v){
+			// 	this.$message.error('输入的金额超过最大值')
+			// 	this.$nextTick(()=>{
+			// 		 this.zhuang[index].bqzcfs = this.zhuang[index].sqzcjy
+			// 	})
+			// }
 			this.$nextTick(()=>{
 				this.zhuang[index].bqzcjy = parseFloat(this.zhuang[index].sqzcjy) - parseFloat(this.zhuang[index].bqzcfs)
 				if(isNaN(this.zhuang[index].bqzcjy)){
@@ -503,7 +500,7 @@ export default {
 		},
 		//监听非重点付款金额是否超过上线 如果付款用途无非重点将值改成0
 		watchfeiMoneyInput(v,index){
-			console.log(v)
+		
 			let arr =  [33955,33962]
 			let isfeizhongdian = false
 			if(this.zhuang[index].fkyt==null||this.zhuang[index].fkyt==''){
@@ -529,19 +526,19 @@ export default {
 				})
 			   return false
 			}
-			if(this.zhuang[index].feisqzcjy<=0){
-				this.$message.error('输入的金额超过最大值')
-				 this.$nextTick(()=>{
-					this.zhuang[index].feibqzcfs = 0
-				})
-				return false
-			}
-			if(this.zhuang[index].feisqzcjy<v){
-				this.$message.error('输入的金额超过最大值')
-				 this.$nextTick(()=>{
-					this.zhuang[index].feibqzcfs = this.zhuang[index].feisqzcjy
-				})
-			}
+			// if(this.zhuang[index].feisqzcjy<=0){
+			// 	this.$message.error('输入的金额超过最大值')
+			// 	 this.$nextTick(()=>{
+			// 		this.zhuang[index].feibqzcfs = 0
+			// 	})
+			// 	return false
+			// }
+			// if(this.zhuang[index].feisqzcjy<v){
+			// 	this.$message.error('输入的金额超过最大值')
+			// 	 this.$nextTick(()=>{
+			// 		this.zhuang[index].feibqzcfs = this.zhuang[index].feisqzcjy
+			// 	})
+			// }
 			 this.$nextTick(()=>{
 					this.zhuang[index].feibqzcjy = parseFloat(this.zhuang[index].feisqzcjy) - parseFloat(this.zhuang[index].feibqzcfs)
 				if(isNaN(this.zhuang[index].bqzcjy)){
@@ -589,11 +586,13 @@ export default {
 							 
 							 if(item.fkjd!=null){
                                     let fkjd = []
+									console.log(item.fkjd)
 									this.fkjdArr.forEach(itemt=>{
                                        if(item.fkjd.indexOf(itemt.id)!=-1){
-										   fkjd.push(itemt.id+'')
+										   fkjd.push(itemt.id)
 									   }
 									})
+									
 									this.ywData.yd_f.zhlist[index].fkjd = fkjd
 							 }
 							 if(item.fkyt!=null){
@@ -609,7 +608,7 @@ export default {
 							 if(item.zjlb=='重点'){
 								 this.zhuang.push({...item,feisqzcjy:'',feibqzcfs:'',feibqzcjy:''})
 							 }
-							console.log(this.zhuang[0].fkyt)
+							
 						})
 					this.zhuang.forEach((item,index)=>{
 						    this.zhuang[index].sqzcjy = this.zhuang[index].sqzcjy?this.zhuang[index].sqzcjy:0
@@ -674,20 +673,8 @@ export default {
 							str: `保存`,
 							color: '#FF9652',
 							fn: async () => {
-								let payMoney = false
-								this.zhuang.forEach(item=>{
-									if(item.bqzcfs>0||item.feibqzcfs>0){
-										payMoney =true
-									}
-								})
-							//   if(!payMoney){
-							// 	  this.$message.error('至少有一幢有支付金额大于0')
-							// 	  this.tab ='tab_xm_1'
-							// 	  return false
-							//   }
 							   if(this.$refs.form_hd_1.validate()){
 									//将渲染幢的数据 赋值给逻辑幢
-									console.log(this.zhuang)
 									this.ywData.yd_f.zhlist.forEach((item,index)=>{
 											this.zhuang.forEach(itemt=>{
 												if(item.zl==itemt.zl){
@@ -708,10 +695,11 @@ export default {
 												}
 											})
 										})
-                                    this.$http.post('/v2/business/saveFkData',this.ywData).then(res=>{
-									this.ywbh = res
-									this.$message.success('保存成功')
-									this.getDetailDataFn()
+                                    this.$http.post('/v2/business/saveFkData',this.ywData).then(async res=>{
+										this.ywbh = res
+										this.$message.success('保存成功')
+										await this.getDetailDataFn()
+										await this.initDQ()
 									
 								})
 								}else{
@@ -725,17 +713,6 @@ export default {
 							str: `提交管理部门`,
 							color: '#FF9652',
 							fn: async () => {
-								let payMoney = false
-								this.zhuang.forEach(item=>{
-									if(item.bqzcfs>0||item.feibqzcfs>0){
-										payMoney =true
-									}
-								})
-							//   if(!payMoney){
-							// 	   this.tab ='tab_xm_1'
-							// 	  this.$message.error('至少有一幢有支付金额大于0')
-							// 	  return false
-							//   }
 								if(this.$refs.form_hd_1.validate()){
 									//将渲染幢的数据 赋值给逻辑幢
 									this.ywData.yd_f.zhlist.forEach((item,index)=>{
@@ -761,10 +738,10 @@ export default {
                                     this.$http.post('/v2/business/saveFkData',this.ywData).then(res=>{
 									//再次回调显示数据
 									this.$api.submitData({
-										//hdxh: res.ywxh,
-										ywbh: this.$route.query.ywbh,
+										ywbh: res,
 										yijian: '同意'
 									}).then(res=>{
+										this.$message.success('提交付款成功')
 										this.$router.push('/index')
 									}).catch(err=>{
 
@@ -853,4 +830,8 @@ export default {
 		transform: translate(0,-50%);
 	}
 }
+::v-deep .v-list-item__action{
+  display:none !important;
+}
+
 </style>

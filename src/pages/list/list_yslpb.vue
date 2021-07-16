@@ -72,7 +72,7 @@
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers, item }">
 					<td :colspan="headers.length">
-						<lpb type="select" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW"></lpb>
+						<lpb type="select" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-64"></lpb>
 					</td>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
