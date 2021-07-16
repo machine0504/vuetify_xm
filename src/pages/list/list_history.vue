@@ -88,7 +88,7 @@
 				</template>
 				<!-- 坐落 -->
 				<template v-slot:item.zl="{ item }">
-					<template v-if="item.sjywmc.indexOf('资金监管协议备案')!=-1">
+					<template v-if="item.sjywmc.indexOf('资金监管')!=-1">
 						<span>{{item.zzl}}</span>
 					</template>
 					<template v-else>
