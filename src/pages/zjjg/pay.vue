@@ -67,7 +67,7 @@
 											</v-card>
 										</div>
 										<template v-for="(dl,index1) in gr.grxx">
-										<div class="modules-content mt-2" :key="index1">
+										<div v-if="dl.grlb=='代理人'"  class="modules-content mt-2" :key="index1">
 											<v-card outlined>
 												<v-card-text class="pa-1 pb-3 pt-1">
 													<v-row class="pa-0 ma-0">
@@ -100,7 +100,7 @@
 										</v-card>
 									</div>
 									<template v-for="(dl,index1) in gr.grxx">
-									<div class="modules-content mt-2"  :key="index1">
+									<div v-if="dl.grlb=='代理人'" class="modules-content mt-2"  :key="index1">
 										<v-card outlined>
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
