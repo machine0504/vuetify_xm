@@ -21,7 +21,7 @@
             <label>页签显示顺序：<input type="text" v-model="yqsx"></label>
             <label>所属页面：<input type="text" v-model="suym"></label>
             <label>说明：<input type="text" v-model="sm"></label>
-            <label>注销记录：<input type="text" v-model="zxjl"></label><br>
+            <label>注销记录：<input type="text" v-model="zxjl"></label>
             <label>被注销记录：<input type="text" v-model="bzxjl"></label>
             <input type="button" value="新增" @click="add()"/>
         </div>
