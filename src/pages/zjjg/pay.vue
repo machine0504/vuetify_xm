@@ -511,12 +511,14 @@ export default {
 		
 		//根据ywxh获取ywdy
 		 getYwdyFn() {
+			 this.$loading.show()
 			return new Promise((reslove,reject)=>{
                 this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 					this.ywdy = res;
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
+					 this.$loading.hide()
 					reslove()
 			    });
 			})
@@ -599,10 +601,12 @@ export default {
 		
 		//获取资料上传列表
 		 getZjlbFn() {
+			 this.$loading.show()
 			 return new Promise((resolve,reject)=>{
                 this.zjlbData = [];
 			    this.$api.getZjList({ywbh: `${this.ywbh}`}).then(async res => {
 					this.zjlbData = res.total;
+					this.$loading.hide()
 					resolve()
 				}).catch(async err => {
 					 
