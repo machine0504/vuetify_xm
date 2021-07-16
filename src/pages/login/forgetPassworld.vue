@@ -67,16 +67,17 @@
           </v-col>
         </v-row>
       </v-form>
-      <v-row justify="center">
+      <v-row justify="start">
         <v-btn
           text
+          color="#64B5F6"
+          dark
           @click="
             () => {
               $router.go(-1);
             }
           "
-          color="primary"
-          >去登录</v-btn
+          >暂不找回</v-btn
         >
       </v-row>
       <v-row justify="center">
