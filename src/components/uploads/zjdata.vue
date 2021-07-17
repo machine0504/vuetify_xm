@@ -37,7 +37,7 @@
                   grInfo.dqdwlb.indexOf('住建') != -1) &&
                 $bit.deviceType == 'PC' &&
                 !carmerShow &&
-                versionType.indexOf('盐城') == -1
+                versionType.indexOf('盐城') == -1&&versionType.indexOf('北海') == -1
               "
               >使用高拍仪</v-btn
             >

@@ -415,6 +415,7 @@ export default {
           case "heartOk":
           case "ht":
           case "zf":
+          case "pbcarmer":
             return JSON.parse(data);
           default:
             break;
@@ -439,6 +440,40 @@ export default {
         this.closeFn();
         this.resDataResetFn();
       }
+    },
+    /*pc调用平板相机拍照-北海*/
+    /*平板拍照
+      参数实列:{
+        name:pbcaermer
+        uuid:xxx,
+      }
+    */
+    async pbcarmer(data){
+      return new Promise((resolve,rejcet)=>{
+        if(this.deviceType == "pingban"){
+          if(!this.connectOk){
+            this.$message.warning("请先链接设备!");
+          }else{
+            //平板
+            if (!window.cordova) {
+              this.websocket.send(
+                JSON.stringify({
+                  name: data.name, //websocketServer执行事件依据
+                  uuid: data.uuid, //序号
+                })
+              );
+              //接收到消息的回调方法
+              this.websocket.onmessage = (event) => {
+                let res = this.wsAccept(event.data);
+                if (res.name == "heartOk") {
+                  return;
+                }
+                resolve(res);
+              };
+            }
+          }
+        }
+      })
     },
     /*签名
       参数实列:{
@@ -602,77 +637,6 @@ export default {
                 resolve(res);
               };
             }
-            ////
-            // this.resDataResetFn();
-            // this.resData.dqca = "读卡";
-            // //接收到消息的回调方法
-            // this.websocket.onmessage = (event) => {
-            //   this.reset();
-            //   this.resDataResetFn();
-            //   let res = this.wsAccept(event.data);
-            //   if (res.name == "heartOk") {
-            //     return;
-            //   }
-            // };
-            //高拍仪读卡器
-            // this.http
-            //   .post("http://127.0.0.1:38088/card=idcard", {})
-            //   .then((res) => {
-            //     console.log(res);
-            //     if (res.code == 0) {
-            //       let sendData = {};
-            //       value.grqch = res.IDCardInfo.name;
-            //       value.zjhm = res.IDCardInfo.cardID;
-            //       value.zjlb = "居民身份证";
-            //       value.dz = res.IDCardInfo.address;
-            //       sendData.value = value;
-            //       sendData.name = data.name;
-            //       sendData.uuid = data.uuid;
-            //       this.resDataResetFn();
-            //       resolve(sendData);
-            //     } else {
-            //       this.$confirm("读取失败", [
-            //         {
-            //           text: "知道啦",
-            //         },
-            //       ]);
-            //     }
-            //   })
-            //   .catch((err) => {
-            //     reject(err);
-            //   });
-            //外接的身份证读卡器
-            // $.ajax({
-            //   url: "http://localhost:8099/?cmd=readcardnomal&charset=utf8",
-            //   type: "get",
-            //   cache: false,
-            //   dataType: "jsonp",
-            //   jsonp: "callback",
-            //   jsonpCallback: "fnCallback",
-            //   success: (res) => {
-            //     if (res.resultFlag == 0) {
-            //       let sendData = {};
-            //       value.grqch = res.resultContent.partyName;
-            //       value.zjhm = res.resultContent.certNumber;
-            //       value.zjlb = "居民身份证";
-            //       value.dz = res.resultContent.certAddress;
-            //       sendData.value = value;
-            //       sendData.name = data.name;
-            //       sendData.uuid = data.uuid;
-            //       this.resDataResetFn();
-            //       resolve(sendData);
-            //     } else {
-            //       this.$confirm("读取失败", [
-            //         {
-            //           text: "知道啦",
-            //         },
-            //       ]);
-            //     }
-            //   },
-            //   error: (err) => {
-            //     reject(err);
-            //   },
-            // });
           }
         } else {
           this.resDataResetFn();
