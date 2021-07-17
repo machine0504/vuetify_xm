@@ -335,10 +335,13 @@ export default {
     if (window.baseConfig.versionType.indexOf("北海") != -1) {
       this.disSfz = false;
     } else {
-      if(window.baseConfig.versionType.indexOf("铜陵") != -1&&this.grInfo.dqdwlb.indexOf('资规')!=-1){
+      if (
+        window.baseConfig.versionType.indexOf("铜陵") != -1 &&
+        this.grInfo.dqdwlb.indexOf("资规") != -1
+      ) {
         this.disSfz = false;
-      }else{
-      if (this.wjmc.indexOf("身份证") != -1) {
+      } else {
+        if (this.wjmc.indexOf("身份证") != -1) {
           if (
             this.$bit.isAgentFn(this.modulesData) == "否" &&
             this.$bit.isMiddlemanFn(this.modulesData) == "否"
@@ -539,9 +542,11 @@ export default {
     //盐城APP上传
     takePhoto() {
       //判断是否是盐城app
-      if (window.baseConfig.versionType.indexOf("盐城") != -1 &&
+      if (
+        window.baseConfig.versionType.indexOf("盐城") != -1 &&
         this.$bit.deviceType == "Mobile" &&
-        !this.cordovash) {
+        !this.cordovash
+      ) {
         window.bitPlugins.uploadFile().then((data) => {
           data.forEach(async (v) => {
             await this.$bit.dealImage(
@@ -553,19 +558,18 @@ export default {
             );
           });
         });
-      }
-      else if(
+      } else if (
         window.baseConfig.versionType.indexOf("北海") != -1 &&
         this.$bit.deviceType == "Mobile" &&
-        !this.cordovash){
-          //调用北海app原生相机方法
-          window.bitPlugins.camera().then( async res=>{
-            await this.$bit.dealImage(res,1400,(dataurl)=>{
-              this.uploadImg(dataurl);
-            })
-          })
-      }
-       else {
+        !this.cordovash
+      ) {
+        //调用北海app原生相机方法
+        window.bitPlugins.camera().then(async (res) => {
+          await this.$bit.dealImage(res, 1400, (dataurl) => {
+            this.uploadImg(dataurl);
+          });
+        });
+      } else {
         //高拍仪
         if (this.carmerShow) {
           this.$parent.GrabImage().then(async (res) => {
@@ -588,7 +592,8 @@ export default {
             this.grInfo.dqdwlb.indexOf("资规") != -1
           ) {
             if (this.$root.$children[0].$refs.externalDevices) {
-              this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+              this.externalDevices =
+                this.$root.$children[0].$refs.externalDevices;
               let data = {
                 uuid: this.$bit.uuid(),
               };
@@ -612,7 +617,31 @@ export default {
                 });
             }
           } else {
-            this.dialog = true;
+            //北海线下住建代办业务
+            if (
+              window.baseConfig.versionType.indexOf("北海") != -1 &&
+              this.$bit.deviceType == "PC" &&
+              this.grInfo.dqdwlb.indexOf("住建") != -1
+            ) {
+              if (this.$root.$children[0].$refs.externalDevices) {
+                this.externalDevices =this.$root.$children[0].$refs.externalDevices;
+                let params={
+                  name:'pbcarmer',
+                  uuid:this.$bit.uuid()
+                }
+                this.externalDevices.pbcarmer(params).then(async (res) => {
+                  await this.$bit.dealImage(
+                    "data:image/jpeg;base64," + res.base64,
+                    1400,
+                    (dataurl) => {
+                      this.uploadImg(dataurl);
+                    }
+                  );
+                });
+              }
+            } else {
+              this.dialog = true;
+            }
           }
         }
       }
@@ -650,7 +679,7 @@ export default {
       this.dialog = false;
       //let file = e.target.files[0];
       let file = e.target.files;
-      file.forEach( (v) => {
+      file.forEach((v) => {
         let type = v.type.split("/")[1];
         if (
           type == "png" ||
@@ -663,11 +692,11 @@ export default {
             let reader = new FileReader();
             reader.readAsDataURL(v);
             const that = this;
-            reader.onload =  function () {
+            reader.onload = function () {
               that.valueUrl = this.result;
               that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
-                  that.uploadImg(dataurl);
-                });
+                that.uploadImg(dataurl);
+              });
               // let img = new Image();
               // img.src = that.valueUrl;
               // img.onload = function () {
@@ -691,7 +720,7 @@ export default {
                   zjmc: that.wjmc,
                   imgdata: that.valueUrl.split(",")[1],
                   suffix: "pdf",
-                  sjly:"现场拍摄"
+                  sjly: "现场拍摄",
                 })
                 .then((res) => {
                   that.uoloadList.push(res);
@@ -714,7 +743,7 @@ export default {
           ywbh: this.ywbh,
           zjmc: this.wjmc,
           imgdata: dataURL,
-          sjly:"现场拍摄"
+          sjly: "现场拍摄",
         })
         .then((res) => {
           this.uoloadList.push(res);

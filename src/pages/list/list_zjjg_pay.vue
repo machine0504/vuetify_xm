@@ -277,7 +277,6 @@ export default {
 					obj.ywbh = item.ywbh
 					obj.hd.ywxlxh =18621
 					this.$http.post('/v2/business/saveFkData',obj).then(res=>{
-
                         this.$bit.router.push('/zjjg_pay', { ywbh: res, });
 					})
 				})
