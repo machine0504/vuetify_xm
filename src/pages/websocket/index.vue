@@ -278,6 +278,7 @@
 export default {
   data() {
     return {
+      versionType: window.baseConfig.versionType,
       //ipad
       wsserver: null,
       ip: "xxx",
@@ -345,6 +346,10 @@ export default {
               let url = JSON.parse(msg).url;
               let uuid = JSON.parse(msg).uuid;
               that.seeHtorSqb(conn, url, uuid);
+            } else if (JSON.parse(msg).name == "pbcarmer") {
+              let name = JSON.parse(msg).name;
+              let uuid = JSON.parse(msg).uuid;
+              that.pbcarmer(name, conn, uuid);
             } else if (JSON.parse(msg).name == "heartCheck") {
               that.wsserver.send(
                 { uuid: conn.uuid },
@@ -407,6 +412,31 @@ export default {
           });
         };
       };
+    },
+    async pbcarmer(name, conn, uuid) {
+        let cordova = window.cordova;
+        const that = this;
+        if (cordova) {
+          navigator.camera.getPicture(takeSuccess, onFail, {
+            quality: 50, //像素质量[0,100]
+            destinationType: Camera.DestinationType.DATA_URL,
+          });
+          //成功回调
+          async function takeSuccess(imageData) {
+              that.wsserver.send(
+                { uuid: conn.uuid },
+                JSON.stringify({
+                  name: name,
+                  base64: imageData,
+                  uuid: uuid,
+                })
+              );
+          }
+          //失败回调
+          function onFail(message) {
+            that.$message.error("拍照失败.014MDX");
+          }
+        }
     },
     async signature(name, conn, uuid, grInfo) {
       if (window.cordova) {
@@ -489,38 +519,42 @@ export default {
     },
     async cardOCR(name, conn, uuid) {
       if (window.cordova) {
-        // this.$router.push({
-        //   path: `/cardOCR`,
-        //   query: {
-        //     name: name,
-        //     uuid: conn.uuid,
-        //     uuid1: uuid,
-        //   },
-        // });
-        //调用蓝牙读卡设备
-        const that = this;
-        window.cordova.plugins.InvsBle.InvsBle(
-          "duka",
-          function (res) {
-                  that.wsserver.send(
-                    { uuid: conn.uuid },
-                    JSON.stringify({
-                      name: name,
-                      value: {
-                        grqch: JSON.parse(res).data.name,
-                        zjhm: JSON.parse(res).data.idNo,
-                        zjlb: "居民身份证",
-                        dz:JSON.parse(res).data.address
-                      },
-                      uuid: uuid,
-                    })
-                  );
-          },
-          function (error) {
-            // alert("duka失败:" + error);
-            that.$message.error(error)
-          }
-        );
+        /*根据张老师0716指示,除铜陵外,其他地方使用平板读卡*/
+        if (this.versionType.indexOf("铜陵") != -1) {
+          //调用蓝牙读卡设备
+          const that = this;
+          window.cordova.plugins.InvsBle.InvsBle(
+            "duka",
+            function (res) {
+              that.wsserver.send(
+                { uuid: conn.uuid },
+                JSON.stringify({
+                  name: name,
+                  value: {
+                    grqch: JSON.parse(res).data.name,
+                    zjhm: JSON.parse(res).data.idNo,
+                    zjlb: "居民身份证",
+                    dz: JSON.parse(res).data.address,
+                  },
+                  uuid: uuid,
+                })
+              );
+            },
+            function (error) {
+              // alert("duka失败:" + error);
+              that.$message.error(error);
+            }
+          );
+        } else {
+          this.$router.push({
+            path: `/cardOCR`,
+            query: {
+              name: name,
+              uuid: conn.uuid,
+              uuid1: uuid,
+            },
+          });
+        }
       }
     },
     async gozf(conn, ywbh, uuid) {

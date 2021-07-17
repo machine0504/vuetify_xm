@@ -41,10 +41,17 @@ let router = new Router({
 
 const storage = window.localStorage || localStorage;
 
+//字典版本 格式 '日期-版本';
+const zdVersion = '20210717-002';
+//行政区划版本 格式 '日期-版本';
+const xzqhVersion = '20210717-002';
+const storageZdVersion  = storage.getItem('zdVersion')?storage.getItem('zdVersion'):'';
+const storageXzqhVersion  = storage.getItem('xzqhVersion')?storage.getItem('xzqhVersion'):'';
+
 //路由拦截 跳转之前
 router.beforeEach(async (to, from, next)=>{
 	//字典获取
-	if(!storage.getItem('tempSelectList')){
+	if(!storage.getItem('tempSelectList')||storageZdVersion!=zdVersion){
 		await Vue.prototype.$http.get('/dictionary/all', { errorHandle:false}).then(async res => {
 			let tempSelectList = {};
 			for (let dicObj of res) {
@@ -56,6 +63,7 @@ router.beforeEach(async (to, from, next)=>{
 				}
 			}
 			Vue.prototype.$bit.storage.setItem('tempSelectList', JSON.stringify(tempSelectList));
+			Vue.prototype.$bit.storage.setItem('zdVersion', zdVersion);
 			//将数据字典挂载到vue上
 			Vue.prototype.$selectList = tempSelectList;
 			console.log('字典获取')
@@ -80,7 +88,7 @@ router.beforeEach(async (to, from, next)=>{
 	// }
 	
 	//行政区划
-	if(!storage.getItem('allXZQH')&&storage.getItem('isToken')&&storage.getItem('isLogin')){
+	if((!storage.getItem('allXZQH')||storageXzqhVersion!=xzqhVersion)&&storage.getItem('isToken')&&storage.getItem('isLogin')){
 		await Vue.prototype.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(async res => {
 			let provinceData = [];
 			res.forEach(val => {
@@ -115,6 +123,7 @@ router.beforeEach(async (to, from, next)=>{
 				}
 			});	
 			Vue.prototype.$bit.storage.setItem('allXZQH', JSON.stringify(provinceData));
+			Vue.prototype.$bit.storage.setItem('xzqhVersion', xzqhVersion);
 			console.log('行政区划')
 		});
 	}

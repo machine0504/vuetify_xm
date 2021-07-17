@@ -148,9 +148,9 @@
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="省" disabled v-model="ywData.yd_f.sheng"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="市" v-model="ywData.yd_f.shi" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="区县" v-model="ywData.yd_f.qx" disabled></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="省" disabled v-model="ywData.yd_f.sh1mc"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="市" v-model="ywData.yd_f.sh2mc" disabled></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="区县" v-model="ywData.yd_f.qxmc" disabled></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="项目名称" disabled v-model="ywData.yd_f.xmmc"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="项目坐落" disabled v-model="ywData.yd_f.xmzl"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -200,6 +200,7 @@
 														:items="fkjdArr"
 														itemText="dickey"
 														itemValue="id"
+														:disabled="!canEditFn()"
 													></v-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -212,16 +213,17 @@
 														:rules="formRules.NOEmpty"
 														itemText="dickey"
 														itemValue="id"
+														:disabled="!canEditFn()"
 													></v-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="收款企业全称" v-model="zh.skdwqch" :rules="formRules.NOEmpty"></bit-input>
+													<bit-input auto-grow label="收款企业全称" v-model="zh.skdwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select :rules="formRules.NOEmpty" v-model="zh.skdwkhh" :items="yinhang" itemText="dwqch" itemValue="dwxh" label="收款企业开户行"></bit-select>
+													<bit-select :rules="formRules.NOEmpty" v-model="zh.skdwkhh" :items="yinhang" :disabled="!canEditFn()" itemText="dwqch" itemValue="dwxh" label="收款企业开户行"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input :rules="formRules.NOEmpty" v-model="zh.skdwyhzh" auto-grow label="收款企业账号"></bit-input>
+													<bit-input :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdwyhzh" auto-grow label="收款企业账号"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="网签合同总金额"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -239,6 +241,7 @@
 														uppercase
 														@input="watchMoneyInput($event, indext)"
 														label="本次支付的重点监管资金额"
+														:disabled="!canEditFn()"
 														suffix="万元"
 													></bit-input>
 												</v-col>
@@ -252,6 +255,7 @@
 													<bit-input
 														:rules="formRules.moneyRules"
 														v-model="zh.feibqzcfs"
+														:disabled="!canEditFn()"
 														required
 														uppercase
 														@input="watchfeiMoneyInput($event, indext)"
@@ -556,6 +560,18 @@ export default {
 				});
 			});
 		},
+		//是否可编辑
+		canEditFn() {
+			if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
+				if (this.confirmData.isFQR === '是' && this.confirmData.sfty_JGYH != '同意') {
+					return true;
+				} else {
+					return false;
+				}
+			} else {
+				return false;
+			}
+		},
 		//获取业务详情
 		getDetailDataFn(callback) {
 			this.zhuang = [];
@@ -668,19 +684,46 @@ export default {
 				}
 			})
 		},
-		//获取省市县信息
-		initDQ() {
-			this.$loading.show();
-			return new Promise((resolve, reject) => {
-				this.$api.xzqhByBdcdyh({ bdcdyh: this.zhuang[0].hlist[0].hdjdydm }).then(res => {
-					this.ywData.yd_f.sheng = res.sh1mc ? res.sh1mc : '';
-					this.ywData.yd_f.shi = res.sh2mc ? res.sh2mc : '';
-					this.ywData.yd_f.qx = res.qxmc ? res.qxmc : '';
-
-					this.$loading.hide();
-					resolve();
+	
+		//视图幢转换成为逻辑幢
+		zhuanginfo(callback){
+		  if (this.$refs.form_hd_1.validate()) {
+			  this.ywData.yd_f.zhlist.forEach((item, index) => {
+				this.zhuang.forEach(itemt => {
+					if (item.zl == itemt.zl) {
+						this.ywData.yd_f.zhlist[index].skdwqch = itemt.skdwqch;
+						this.ywData.yd_f.zhlist[index].skdwkhh = itemt.skdwkhh;
+						this.ywData.yd_f.zhlist[index].skdwyhzh = itemt.skdwyhzh;
+						this.ywData.yd_f.zhlist[index].fkyt = itemt.fkyt;
+						this.ywData.yd_f.zhlist[index].fkjd = itemt.fkjd;
+						if (item.zjlb == '重点') {
+							this.ywData.yd_f.zhlist[index].sqzcjy = itemt.sqzcjy;
+							this.ywData.yd_f.zhlist[index].bqzcfs = itemt.bqzcfs;
+							this.ywData.yd_f.zhlist[index].bqzcjy = itemt.bqzcjy;
+						} else {
+							this.ywData.yd_f.zhlist[index].sqzcjy = itemt.feisqzcjy;
+							this.ywData.yd_f.zhlist[index].bqzcfs = itemt.feibqzcfs;
+							this.ywData.yd_f.zhlist[index].bqzcjy = itemt.feibqzcjy;
+						}
+					}
 				});
 			});
+			this.$http.post('/v2/business/saveFkData', this.ywData).then(async res => {
+				this.ywbh = res;
+				this.$message.success('保存成功');
+				await this.getDetailDataFn().then(async ()=>{
+					
+					if(callback){
+						callback()
+					}
+			});
+			
+			});
+		  }else{
+			  this.tab = 'tab_xm_1';
+			this.$message.error('必填信息未填写完整，或格式错误');
+		  }
+          
 		},
 		//获取资料上传列表
 		getZjlbFn() {
@@ -718,7 +761,6 @@ export default {
 								fn: async () => {
 									console.log(this.ywData);
 									await this.$loading.show();
-									await this.$api.saveData(this.ywData).then(async res => {
 										this.$api.ywConfirm({
 												ywbh: this.ywbh,
 												sfty: '同意',
@@ -726,9 +768,19 @@ export default {
 												qllb: '准所有权',
 												grlb: ''
 											}).then(async res1 => {
-												await this.$bit.router.replace('/list_lsjl');
+												await this.$loading.hide();
+											    await this.$confirm('意见提交成功',[
+								
+												   { 
+													text: '知道了',
+														onPress: async () => {
+															await this.$bit.router.replace('/list_lsjl');
+														}
+												   }
+											   ])
+												
 											});
-									});
+									
 								}
 							}
 						]
@@ -743,25 +795,16 @@ export default {
 									str: `保存`,
 									color: '#FF9652',
 									fn: async () => {
-										// await this.saveDataFn(async () => {
-										// 	await this.$loading.hide();
-										// 	await this.$confirm('保存成功', [
-										// 		{
-										// 			text: '知道了',
-										// 			onPress: async () => {
-										// 				await this.init();
-										// 			}
-										// 		}
-										// 	]);
-										// });
+										//保存方法
+										this.zhuanginfo()
 									}
 								},
 								{
 									str: `分享二维码给监管银行`,
 									color: '#FF9652',
 									fn: async () => {
-										await this.saveDataFn(async () => {
-											await this.$loading.hide();
+										this.zhuanginfo(async ()=>{
+                                           await this.$loading.hide();
 											this.$bit.shareCodeFn(
 												{
 													config1: '业务名称:',
@@ -773,7 +816,7 @@ export default {
 												'/zjjg_pay',
 												`ywbh=${this.ywbh}&ywxh=${this.ywxh}&type=validatecode_jgyh`
 											);
-										});
+										})
 									}
 								}
 							]
@@ -786,47 +829,22 @@ export default {
 									str: `提交管理部门`,
 									color: '#FF9652',
 									fn: async () => {
-										if (this.$refs.form_hd_1.validate()) {
-											//将渲染幢的数据 赋值给逻辑幢
-											this.ywData.yd_f.zhlist.forEach((item, index) => {
-												this.zhuang.forEach(itemt => {
-													if (item.zl == itemt.zl) {
-														this.ywData.yd_f.zhlist[index].skdwqch = itemt.skdwqch;
-														this.ywData.yd_f.zhlist[index].skdwkhh = itemt.skdwkhh;
-														this.ywData.yd_f.zhlist[index].skdwyhzh = itemt.skdwyhzh;
-														this.ywData.yd_f.zhlist[index].fkyt = itemt.fkyt;
-														this.ywData.yd_f.zhlist[index].fkjd = itemt.fkjd;
-														if (item.zjlb == '重点') {
-															this.ywData.yd_f.zhlist[index].sqzcjy = itemt.sqzcjy;
-															this.ywData.yd_f.zhlist[index].bqzcfs = itemt.bqzcfs;
-															this.ywData.yd_f.zhlist[index].bqzcjy = itemt.bqzcjy;
-														} else {
-															this.ywData.yd_f.zhlist[index].sqzcjy = itemt.feisqzcjy;
-															this.ywData.yd_f.zhlist[index].bqzcfs = itemt.feibqzcfs;
-															this.ywData.yd_f.zhlist[index].bqzcjy = itemt.feibqzcjy;
-														}
-													}
-												});
-											});
-											this.$http.post('/v2/business/saveFkData', this.ywData).then(res => {
-												//再次回调显示数据
-												this.$api
-													.submitData({
-														ywxh:this.ywxh,
-														ywbh: res,
-														yijian: '同意'
-													})
-													.then(res => {
-														this.$message.success('提交付款成功');
-														this.$router.push('/index');
-													})
-													.catch(err => {});
-											});
-										} else {
-											this.tab = 'tab_xm_1';
-											this.$message.error('必填信息未填写完整，或格式错误');
-										}
-									}
+									//将渲染幢的数据 赋值给逻辑幢
+										//再次回调显示数据
+									this.$loading.show()
+									this.$api
+										.submitData({
+											ywxh:this.ywxh,
+											ywbh: this.ywbh,
+											yijian: '同意'
+										})
+										.then(res => {
+											this.$message.success('提交付款成功');
+											this.$loading.hide()
+											this.$router.push('/index');
+										})
+										.catch(err => {});
+								}
 								}
 							]
 						};
