@@ -1642,11 +1642,6 @@ export default {
 
                 let applyInfo = await queryContractBaseData(this.htlx, this.ywbh)
                 console.log('baseData', applyInfo.ysxx)
-				if(applyInfo.ysxx.qllx){
-					document.getElementById('ht-checkbox-1').contenteditable = "true"
-				}else{
-					document.getElementById('ht-checkbox-2').contenteditable = "true"
-				}
                 this.wdlb = this.ywInfo.wdlb
                 applyInfo = ywInfoTranslate(this.htlx, applyInfo)
                 console.log(applyInfo)
