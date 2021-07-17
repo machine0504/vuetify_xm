@@ -843,7 +843,15 @@ export default {
 												grlb: ''
 											})
 											.then(async res1 => {
-												await this.$bit.router.replace('/list_lsjl');
+												await this.$loading.hide();
+												await this.$confirm('意见提交成功', [
+													{
+														text: '知道了',
+														onPress: async () => {
+															await this.$bit.router.replace('/list_lsjl');
+														}
+													}
+												]);
 											});
 									});
 								}
