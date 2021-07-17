@@ -839,7 +839,7 @@ export default {
 										})
 										.then(res => {
 											this.$message.success('提交付款成功');
-											this.loading.hide()
+											this.$loading.hide()
 											this.$router.push('/index');
 										})
 										.catch(err => {});
