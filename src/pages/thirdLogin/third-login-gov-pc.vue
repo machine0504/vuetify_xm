@@ -114,7 +114,7 @@
                         <div class='logined' style='margin-top:10px'>用户名：{{userInfo.grqch}}</div>
                         <div class='logined'>您已成功登录,欢迎使用!</div>
                         <div class='login-button'>
-                             <button  @click='enterUser'  >办事大厅</button>
+                             <button  @click='enterUser'  >用户中心</button>
                             <button @click='exitLogin' style='margin-left:10px;background-color:#f54743'>退出登录</button>
                             
                         </div>
