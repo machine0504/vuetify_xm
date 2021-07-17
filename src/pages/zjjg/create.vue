@@ -614,11 +614,8 @@ export default {
 		//获取同意状态
 		async getRightHolderConfirmData(callback) {
 			if (this.ywbh) {
-				await this.$api
-					.getRightHolderConfirmData({ ywbh: `${this.ywbh}` })
-					.then(res => {
+				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
 						this.confirmDataResItems = res.items ? res.items : [];
-
 						if (this.ywData.xgr && this.ywData.xgr.jd_xgr) {
 							if (
 								this.grInfo.grqch == this.ywData.xgr.jd_xgr.grqch &&
@@ -846,7 +843,15 @@ export default {
 												grlb: ''
 											})
 											.then(async res1 => {
-												await this.$bit.router.replace('/list_lsjl');
+												await this.$loading.hide();
+												await this.$confirm('意见提交成功', [
+													{
+														text: '知道了',
+														onPress: async () => {
+															await this.$bit.router.replace('/list_lsjl');
+														}
+													}
+												]);
 											});
 									});
 								}
@@ -863,18 +868,17 @@ export default {
 									str: `保存`,
 									color: '#FF9652',
 									fn: async () => {
-										console.log(this.ywData.yd_f)
-										// await this.saveDataFn(async () => {
-										// 	await this.$loading.hide();
-										// 	await this.$confirm('保存成功', [
-										// 		{
-										// 			text: '知道了',
-										// 			onPress: async () => {
-										// 				await this.init();
-										// 			}
-										// 		}
-										// 	]);
-										// });
+										await this.saveDataFn(async () => {
+											await this.$loading.hide();
+											await this.$confirm('保存成功', [
+												{
+													text: '知道了',
+													onPress: async () => {
+														await this.init();
+													}
+												}
+											]);
+										});
 									}
 								},
 								{

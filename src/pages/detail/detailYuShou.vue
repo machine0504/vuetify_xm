@@ -126,9 +126,9 @@
 												<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 												<v-row class="pa-0 ma-0">
 													
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目坐落编制单位" :disabled="!canEdit" v-model="jsxm.xmzlbzdw" :items="$selectList.xmzlbzdw" item-text="dickey" item-value="dickey"></bit-select></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落" :disabled="!canEdit" v-model="jsxm.xmzl" clearable auto-grow></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落" disabled v-model="jsxm.xmzl" clearable auto-grow></bit-input></v-col>
 													
 												</v-row>
 											</v-card-text>
@@ -217,7 +217,7 @@
 											<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 											<v-row class="pa-0 ma-0">
 												
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 											
 											</v-row>
 										</v-card-text>
@@ -337,7 +337,7 @@
 										<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 										<v-row class="pa-0 ma-0">
 											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 											
 										</v-row>
 									</v-card-text>
@@ -417,7 +417,7 @@
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input>
+												<bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input>
 											</v-col>
 
 										</v-row>
@@ -623,7 +623,7 @@
 											<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 											<v-row class="pa-0 ma-0">
 												
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 												
 											</v-row>
 										</v-card-text>
@@ -702,7 +702,7 @@
 											<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 											<v-row class="pa-0 ma-0">
 												
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 												
 											</v-row>
 										</v-card-text>
@@ -976,7 +976,7 @@
 										<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 										<v-row class="pa-0 ma-0">
 											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 											
 										</v-row>
 									</v-card-text>
@@ -984,7 +984,7 @@
 							</div>
 						</v-card>
 					</div>
-					<div class="modules-div">
+					<!-- <div class="modules-div">
 						<v-card flat>
 						<div class="bit-title"><bit-title title="项目-幢"></bit-title></div>
 						<div v-for="(gytd, index) in zhlist" :key="'index30_' + index">
@@ -998,7 +998,7 @@
 							</v-card>
 						</div>
 						</v-card>
-					</div>
+					</div> -->
 					<div class="modules-div">
 						<v-card flat>
 						<div class="bit-title"><bit-title title="资金监管"></bit-title></div>
@@ -1053,7 +1053,7 @@
 										<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 										<v-row class="pa-0 ma-0">
 											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 											
 										</v-row>
 									</v-card-text>
@@ -1117,7 +1117,7 @@
 										<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 										<v-row class="pa-0 ma-0">
 										
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 											
 										</v-row>
 									</v-card-text>
@@ -1170,7 +1170,7 @@
 										<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
 										<v-row class="pa-0 ma-0">
 											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 											
 										</v-row>
 									</v-card-text>
