@@ -244,6 +244,27 @@ let xsxxItems = [
     {name: '质量担保公司', id: 'xsxx#dbqymc'},
 ]
 
+let ysxxItems = [
+    {name: '项目坐落', id: 'ysxx#xmzl'},
+    {name: '土地用途', id: 'ysxx#tdyt'},
+    {name: '土地使用权取得方式', id: 'ysxx#tdsyqqdfs'},
+    {name: '土地使用权面积', id: 'ysxx#jzmj'},
+    {name: '预售资金监管账号', id: 'ysxx#jgzjzh'},
+    {name: '预售资金监管协议号', id: 'ysxx#jgxybh'},
+    {name: '规划许可证号', id: 'ysxx#ghxkzh'},
+    {name: '施工许可证号', id: 'ysxx#sgxkzh'},
+    {name: '价格备案批准部门', id: 'ysxx#jgpzbm'},
+    {name: '测绘公司全称', id: 'ysxx#chdwmc'},
+    {name: '抵押类型', id: 'ysxx#qllx'},
+    {name: '抵押人', id: 'ysxx#wqqk'},
+    {name: '抵押权人', id: 'ysxx#sm'},
+    {name: '抵押登记机构', id: 'ysxx#fkfs'},
+    {name: '抵押登记日期', id: 'ysxx#htsxrq'},
+    {name: '债务履行期限', id: 'ysxx#zwlxqx'},
+    {name: '监管银行', id: 'ysxx#jgyhqc'},
+	{name: '前期物业服务单位', id: 'ysxx#wyfwqy'},
+]
+
 let zjtgItems = [
     {name: '监管/托管机构全称', id: 'zjtg#tgjgmc'},
     {name: '监管/托管开户行', id: 'zjtg#jgkhh'},
@@ -359,6 +380,11 @@ let all = [
         id: 'xsxx',
         children: xsxxItems,
     },
+	{
+	    name: '预售信息',
+	    id: 'ysxx',
+	    children: ysxxItems,
+	},
     {
         name: '资金托管',
         id: 'zjtg',
@@ -414,6 +440,11 @@ let syq = [
         id: 'xsxx',
         children: xsxxItems,
     },
+	{
+	    name: '预售信息',
+	    id: 'ysxx',
+	    children: ysxxItems,
+	},
     {
         name: '资金托管',
         id: 'zjtg',
@@ -935,6 +966,9 @@ let translateBaseData = (data,htlx) => {
             xsxxResult.zdsyqzzrq=xsxxResult.zdsyqzzrq+" 办公:"+xsxxResult.bgzdsyqzzrq
         }
     }
+	
+	let ysxxResult = data.ysxx || []
+	ysxxResult = ysxxResult[0] || {}
 
     //附件信息
     let fjxxResult = data.fjxx || []
@@ -1233,6 +1267,7 @@ let translateBaseData = (data,htlx) => {
         zjtg: zjtgResult,
         jjjg: jjjgResult,
         xsxx: xsxxResult,
+		ysxx: ysxxResult,
         fjxx: fjxxResult,
         oldqfhtzd: oldqfhtzdResult,
         htcol:htcolResult,
