@@ -770,11 +770,12 @@ export default {
 											}).then(async res1 => {
 												await this.$loading.hide();
 											    await this.$confirm('意见提交成功',[
+								
 												   { 
-													text:'知道了',
-												    onProess:async ()=>{
-                                                        await this.$bit.router.replace('/list_lsjl');
-												    }
+													text: '知道了',
+														onPress: async () => {
+															await this.$bit.router.replace('/list_lsjl');
+														}
 												   }
 											   ])
 												
@@ -839,7 +840,7 @@ export default {
 										})
 										.then(res => {
 											this.$message.success('提交付款成功');
-											this.loading.hide()
+											this.$loading.hide()
 											this.$router.push('/index');
 										})
 										.catch(err => {});
