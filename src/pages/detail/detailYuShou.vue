@@ -432,9 +432,9 @@
 							<div class="bit-title">
 								<bit-title title="项目-幢-销售计划"></bit-title>
 							</div>
-							<div v-for="(xsjh, index) in zhlist" :key="'indexXsjg_' + index">
+							<div class="mt-2" v-for="(xsjh, index) in zhlist" :key="'indexXsjg_' + index">
 								<v-card outlined>
-									<v-card-text class="pa-2 pb-3 pt-1">
+									<v-card-text class="pa-2 pb-2 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input label="幢号" disabled v-model="xsjh.lh" auto-grow clearable></bit-input>
@@ -457,138 +457,78 @@
 											</v-col>
 										</v-row>
 									</v-card-text>
-								</v-card>
-							</div>
-						</v-card>
-					</div>
-					<div class="modules-div" style="margin-top: 20px;">
-						<v-card flat>
-							<!-- <div class="bit-title">
-								<bit-title title="幢-销售计划"></bit-title>
-							</div> -->
-							<div class="modules-content"  v-if="isZXappear">
-								<v-card outlined v-for="(zx_dw, index) in zxdw" :key="'indexzx_dw' + index">
-									<bit-title title="自销企业"></bit-title>
-									<v-card-text class="pa-2 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="企业全称" :disabled="!canEdit" v-model="zx_dw.dwqch" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="企业信用代码" :disabled="!canEdit" v-model="zx_dw.zjhm" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="企业地址" :disabled="!canEdit" v-model="zx_dw.lx.lxxxdz" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="企业电话号码" :disabled="!canEdit" v-model="zx_dw.lx.yddhhm" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="企业法人代表全称" :disabled="!canEdit" v-model="zx_dw.zxfr_gr.grqch" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="企业法人代表身份证号码" :disabled="!canEdit" v-model="zx_dw.zxfr_gr.zjhm" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="企业法人代表电话号码" :disabled="!canEdit" v-model="zx_dw.zxfr_gr.lx.yddhhm" clearable></bit-input>
-											</v-col>
-										</v-row>
-										<div v-for="(xs_fzr, index) in zx_dw.zxfzr_gr" :key="'indexX_' + index">
-											<bit-title :title="`自销企业负责人`+(+index+1)" ></bit-title>
-											<v-card-actions v-if="canEdit">
-												<v-spacer></v-spacer>
-												<v-btn class="add-btn" depressed text color="primary" @click="addNew(1,0)">
-													<v-icon size="36">mdi-plus-circle</v-icon>
-												</v-btn>
-												<v-btn class="del-btn" v-if="index>0" depressed text color="error" @click="delFn(1,index,0,xs_fzr.grxh)">
-													<v-icon size="36">mdi-minus-circle</v-icon>
-												</v-btn>
-											</v-card-actions>
-											<v-card-text class="pa-2 pb-3 pt-1" >
-												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="企业销售负责人全称" :disabled="!canEdit" v-model="xs_fzr.grqch" clearable></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="企业销售负责人身份证号码" :disabled="!canEdit" v-model="xs_fzr.zjhm" clearable></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="企业销售负责人电话号码" :disabled="!canEdit" v-model="xs_fzr.lx.yddhhm" clearable></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="序号" style="display:none" disabled v-model="xs_fzr.grxh"></bit-input>
-													</v-col>
-												</v-row>
-											</v-card-text>
+									<!-- 企业信息 -->
+									<template>
+										<div class="pa-2 pt-0">
+											<div class="bit-title">
+												<bit-title title="企业信息">
+													<template slot="btn" v-if="xsjh.xsfs=='代销'">
+														<v-btn title="添加" class="add-btn px-0 " depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+													</template>
+												</bit-title>
+											</div>
+											<v-card outlined>
+												<div class="del-btn-div" v-if="xsjh.xsfs=='代销'">
+													<v-btn title="移除" class="del-btn" depressed text color="error"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+												</div>
+												<v-card-text class="pa-2 pb-2 pt-1">
+													<v-row class="pa-0 ma-0">
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input label="企业全称" clearable></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input label="企业信用代码" clearable></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input label="企业地址" clearable></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input label="企业电话号码" clearable></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input label="企业法人代表全称" clearable></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input label="企业法人代表身份证号码" clearable></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input label="企业法人代表电话号码" clearable></bit-input>
+														</v-col>
+													</v-row>
+												</v-card-text>
+												<!-- 企业销售负责人 -->
+												<template>
+													<div class="pa-2 pt-0">
+														<div class="bit-title">
+															<bit-title title="企业销售负责人">
+																<template slot="btn">
+																	<v-btn title="添加" class="add-btn px-0 " depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+																</template>
+															</bit-title>
+														</div>
+														<v-card outlined>
+															<div class="del-btn-div">
+																<v-btn title="移除" class="del-btn" depressed text color="error"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+															</div>
+															<v-card-text class="pa-2 pb-2 pt-1">
+																<v-row class="pa-0 ma-0">
+																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																		<bit-input label="企业全称" clearable></bit-input>
+																	</v-col>
+																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																		<bit-input label="企业信用代码" clearable></bit-input>
+																	</v-col>
+																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																		<bit-input label="企业地址" clearable></bit-input>
+																	</v-col>
+																</v-row>
+															</v-card-text>
+														</v-card>
+													</div>
+												</template>
+											</v-card>
 										</div>
-									</v-card-text>
-								</v-card>
-							</div>
-							<div class="modules-content" style="margin-top: 10px;" v-if="isDXappear">
-								<v-card outlined v-for="(dx_dw, index) in dxdw" :key="'indexdx_dw' + index" style="margin-top: 20px;">
-									<bit-title :title="`代销企业`+(+index+1)" ></bit-title>
-									<v-card-actions v-if="canEdit">
-										<v-spacer></v-spacer>
-										<v-btn class="add-btn" depressed text color="primary" @click="addNew(2,0)">
-											<v-icon size="36">mdi-plus-circle</v-icon>
-										</v-btn>
-										<v-btn class="del-btn" v-if="index>0" depressed text color="error" @click="delFn(2,index,0,dx_dw.grxh)">
-											<v-icon size="36">mdi-minus-circle</v-icon>
-										</v-btn>
-									</v-card-actions>
-									<v-card-text class="pa-2 pb-3 pt-1" >
-										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="代销企业全称" :disabled="!canEdit" v-model="dx_dw.dwqch" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="代销企业信用代码" :disabled="!canEdit" v-model="dx_dw.zjhm" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="代销企业地址" :disabled="!canEdit" v-model="dx_dw.lx.lxxxdz" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="代销企业电话号码" :disabled="!canEdit" v-model="dx_dw.lx.yddhhm" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="代销企业法人代表全称" :disabled="!canEdit" v-model="dx_dw.dxfr_gr.grqch" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="代销企业法人代表身份证号码" :disabled="!canEdit" v-model="dx_dw.dxfr_gr.zjhm" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="代销企业法人代表电话号码" :disabled="!canEdit" v-model="dx_dw.dxfr_gr.lx.yddhhm" clearable></bit-input>
-											</v-col>
-										</v-row>
-										<div v-for="(dx_fzr, index2) in dx_dw.dxfzr_gr" :key="'indexG_' + index2">
-											<bit-title :title="`代销企业负责人`+(+index2+1)" ></bit-title>
-											<v-card-actions v-if="canEdit">
-												<v-spacer></v-spacer>
-												<v-btn class="add-btn" depressed text color="primary" @click="addNew(3, index)">
-													<v-icon size="28">mdi-plus-circle</v-icon>
-												</v-btn>
-												<v-btn class="del-btn" v-if="index2>0" depressed text color="error" @click="delFn(3,index2,index,dx_fzr.grxh)">
-													<v-icon size="28">mdi-minus-circle</v-icon>
-												</v-btn>
-											</v-card-actions>
-											<v-card-text class="pa-2 pb-3 pt-1">
-												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="代销负责人全称" :disabled="!canEdit" v-model="dx_fzr.grqch" clearable></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="代销负责人身份证号码" :disabled="!canEdit" v-model="dx_fzr.zjhm" clearable></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="代销负责人电话号码" :disabled="!canEdit" v-model="dx_fzr.lx.yddhhm" clearable></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="序号" style="display:none" disabled v-model="dx_fzr.grxh"></bit-input>
-													</v-col>
-												</v-row>
-											</v-card-text>
-										</div>
-									</v-card-text>
+									</template>
 								</v-card>
 							</div>
 						</v-card>
@@ -2765,10 +2705,30 @@ export default {
 		margin-bottom: 20px;
 	}
 	.modules-content {
-		//margin: 8px auto;
-		width:100%;
+		width: 100%;
+		margin-top: 4px;
+		margin-bottom: 8px;
 		position: relative;
-		margin-bottom: 100px;
+	}
+	.add-btn {
+		min-width: initial !important;
+		padding: 0 !important;
+		margin-right: 4px;
+	}
+	.del-btn-div {
+		width: 100%;
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+		margin-bottom: -12px;
+	}
+	.del-btn {
+		position: relative;
+		right: 9px;
+		top: 2px;
+		z-index: 1;
+		min-width: initial !important;
+		padding: 0 !important;
 	}
 	.step-tools{
 		position: fixed;
