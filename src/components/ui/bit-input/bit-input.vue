@@ -176,27 +176,29 @@ export default {
 	},
 	created() {
 		this.inputVal = this.date?(this.value?this.value+'':'').split(' ')[0]:this.value;
+		if(this.value+''=='0'){this.inputVal = '0'}
 		if(this.mathRound+''&&+this.mathRound>=0){
 			this.inputVal = ((Math.round(this.inputVal*10*(+this.mathRound>0?+this.mathRound:0.1)))/(10*(+this.mathRound>0?+this.mathRound:0.1)))+'';
 		}
-		if(this.uppercase&&this.inputVal){
+		if(this.uppercase){
 			if(this.suffix.indexOf('万元')!=-1){
-				this.tip = this.$bit.digitUppercase(+this.inputVal*10000);
+				this.tip = this.$bit.digitUppercase((+this.inputVal*10000)+'');
 			}else{
-				this.tip = this.$bit.digitUppercase(this.inputVal);
+				this.tip = this.$bit.digitUppercase(this.inputVal+'');
 			}
 		}
-		if(this.uppercasenum&&this.inputVal){
+		if(this.uppercasenum){
 			if(this.suffix.indexOf('万元')!=-1){
-				this.tip = this.$bit.numUppercase(+this.inputVal*10000);
+				this.tip = this.$bit.numUppercase((+this.inputVal*10000)+'');
 			}else{
-				this.tip = this.$bit.numUppercase(this.inputVal);
+				this.tip = this.$bit.numUppercase(this.inputVal+'');
 			}
 		}
 	},
 	watch: {
 		value(nVal, oVal) {
 			this.inputVal = this.date?(nVal?nVal+'':'').split(' ')[0]:nVal;
+			if(nVal+''=='0'){this.inputVal = '0'}
 			if(this.mathRound+''&&+this.mathRound>=0){
 				this.inputVal = ((Math.round(nVal*10*(+this.mathRound>0?+this.mathRound:0.1)))/(10*(+this.mathRound>0?+this.mathRound:0.1)))+'';
 				this.$emit('input', nVal);
@@ -205,16 +207,16 @@ export default {
 			}
 			if(this.uppercase){
 				if(this.suffix.indexOf('万元')!=-1){
-					this.tip = this.$bit.digitUppercase(+this.inputVal*10000);
+					this.tip = this.$bit.digitUppercase((+this.inputVal*10000)+'');
 				}else{
-					this.tip = this.$bit.digitUppercase(this.inputVal);
+					this.tip = this.$bit.digitUppercase(this.inputVal+'');
 				}
 			}
 			if(this.uppercasenum){
 				if(this.suffix.indexOf('万元')!=-1){
-					this.tip = this.$bit.numUppercase(+this.inputVal*10000);
+					this.tip = this.$bit.numUppercase((+this.inputVal*10000)+'');
 				}else{
-					this.tip = this.$bit.numUppercase(this.inputVal);
+					this.tip = this.$bit.numUppercase(this.inputVal+'');
 				}
 			}
 		}
