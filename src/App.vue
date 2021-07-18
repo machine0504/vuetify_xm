@@ -354,6 +354,7 @@ export default {
 				}
 				window.AmapLocation.getCurrentPosition(config,res=>{
 						console.log('定位成功====',res,res.city)
+						this.$bit.storage.setItem('AmapLocation',JSON.stringify(res));
 				    let hasDQ = false;
 				    let geolocationVersionType = '';
 						let hasLast = false;

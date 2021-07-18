@@ -333,6 +333,19 @@ export default {
 					ywxh: '', //业务序号
 					zt: null, //状态
 					sfyx: '0'
+				},
+				{
+					cjrmc: null, //名称
+					cjsj: null, //开始时间
+					hdmc: '审核',
+					tips: '', //备注
+					tjfx: null,
+					wcrmc: null, //名称
+					wcsj: null, //结束时间
+					yjnr: null, //同意
+					ywxh: '', //业务序号
+					zt: null, //状态
+					sfyx: '0'
 				}
 			],
 			processHtData: [],
@@ -691,6 +704,12 @@ export default {
 						this.processData[3].sfyx = '1';
 						this.processData[3].yjnr = '';
 					}
+					if (res.ywlc[i].hdmc == '审核') {
+						//审核
+						this.processData[5] = JSON.parse(JSON.stringify(res.ywlc[i]));
+						this.processData[5].sfyx = '1';
+						this.processData[5].yjnr = '';
+					}
 				}
 				res.ywrz = res.ywrz.sort((a, b) => {
 					return new Date(a.cjsj) - new Date(b.cjsj);
@@ -713,6 +732,10 @@ export default {
 					if (res.ywrz[i].hdmc == '审批' && res.ywrz[i].zt == 1) {
 						//登记审批
 						this.processData[3].yjnr = res.ywrz[i].yjnr + ' ';
+					}
+					if (res.ywrz[i].hdmc == '审核' && res.ywrz[i].zt == 1) {
+						//登记审批
+						this.processData[5].yjnr = res.ywrz[i].yjnr + ' ';
 					}
 				}
 				if (window.baseConfig.versionType.indexOf('北海') !== -1 && this.processData[0].zt == 0 && !this.processData[0].tips) {
