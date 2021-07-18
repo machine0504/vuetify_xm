@@ -25,21 +25,21 @@
                 <div class='weixin'>
                     <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-account-group</v-icon></div>
                     <div class='text'>微信公众号</div>
-                    <div class='weixin-hover'>
+                    <div class='weixin-hover rightxu'>
                         <img src='../../assets/weixin1.jpg' />
                     </div>
                 </div>
                  <div class='weixin'>
                      <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-account-question</v-icon></div>
                     <div class='text'>智能客服</div>
-                    <div class='weixin-hover'>
+                    <div class='weixin-hover rightxu'>
                         <img src='../../assets/weixin2.jpg' />
                     </div>
                  </div>
                   <div class='weixin'>
                       <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-phone-in-talk-outline</v-icon></div>
                     <div class='text'>市民热线</div>
-                     <div class='weixin-hover'>
+                     <div class='weixin-hover rightxu'>
                       96510
                     </div>
                  </div>
@@ -853,5 +853,8 @@ html{
           z-index: 20;
           left:20px;
       }
+      .rightxu{
+          left:90px !important;
+          }
   }
 </style>
