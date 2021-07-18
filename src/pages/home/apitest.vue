@@ -390,7 +390,7 @@ export default {
 			// })
 		},
 		test6(){
-			alert(this.$bit.storage.getItem('AmapLocation'))
+			alert(this.$bit.storage.getItem('amapLocation'))
 		}
   },
 };
