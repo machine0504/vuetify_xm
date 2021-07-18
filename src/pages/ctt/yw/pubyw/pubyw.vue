@@ -1,7 +1,7 @@
 <template>
 	<v-container fluid class="pt-0">
 		<template >
-			<div class="bit-title">
+			<!-- <div class="bit-title">
 				<bit-title title="筛选"></bit-title>
 			</div>
 			<v-col cols="12" class="py-2">
@@ -20,7 +20,25 @@
 				<v-btn color="primary" @click="doFresh">
 					查询
 				</v-btn>
-			</v-card-actions>
+			</v-card-actions> -->
+			
+			<!-- 搜索区域 -->
+			<div class="search-area" ref="searchRef">
+				<div class="search-div">
+					<div class="r" >
+						<template>
+							<bit-input class="search-input" v-model="searchData" auto-grow  placeholder="请输入..." clearable></bit-input>
+						</template>
+						<template>
+							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
+								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+								搜索
+							</v-btn>
+						</template>
+					</div>
+				</div>
+			</div>
+			
 		</template>
 		<!-- 业务处理 -->
 		<bit-title v-if="zt == 0" :title="$CT.TITLE_YWCL">
@@ -168,6 +186,7 @@
 			zt: 0,
 			llywmc: "",
 			yewuItems: [],
+			searchData:"",
 			dialog: false,
 			click_item: {}, //选中某行进行处理
 			yjnr: "", //意见内容
@@ -230,6 +249,16 @@
 						this.yjnrList = []
 					}
 				})
+			},
+			//搜索
+			async searchFn(){
+				let postData = {
+				    query: this.searchData,
+					xtmc: "交易",
+					currPageNo : 1,
+					pageSize : 20
+				};
+				this.p_loadMore(this, "yewuItems", "/bms/search/pageSearch", postData,  null)
 			},
 			/**
 			 * 业务查询列表
