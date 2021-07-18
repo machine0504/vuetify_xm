@@ -852,7 +852,6 @@ html{
       .topxu{
           z-index: 20;
           left:20px;
-        
       }
   }
 </style>
