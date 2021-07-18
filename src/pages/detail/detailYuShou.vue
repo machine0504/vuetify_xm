@@ -1260,6 +1260,7 @@
 		
 		<template v-if="canEdit">
 			<!-- 按钮 -->
+			<div style="width:100%;height:104px" v-if="(zjlbLoadSt == 'success')&&!htwh"></div>
 			<div class="classbts" v-if="(zjlbLoadSt == 'success')&&!htwh">
 				<div class="btn-div">
 					<v-row justify="center">
