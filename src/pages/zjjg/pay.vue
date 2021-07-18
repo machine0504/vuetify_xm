@@ -161,13 +161,13 @@
 												<bit-input auto-grow label="项目监管资账号" v-model="ywData.yd_f.jgzjzh" disabled></bit-input>
 											</v-col>
 											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="项目上期支出结余" suffix="万元" v-model="ywData.yd_f.sqzcjy" disabled></bit-input-2>
+												<bit-input-2 auto-grow uppercase label="项目上期支出结余" suffix="万元" v-model="ywData.yd_f.sqzcjy" disabled></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow  label="项目本期支出" v-model="ywData.yd_f.bqzcfs" suffix="万元" disabled></bit-input-2>
+												<bit-input-2 auto-grow uppercase  label="项目本期支出" v-model="ywData.yd_f.bqzcfs" suffix="万元" disabled></bit-input-2>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow label="项目本期支出结余" v-model="ywData.yd_f.bqzcjy"  suffix="万元" disabled></bit-input-2>
+												<bit-input-2 auto-grow uppercase label="项目本期支出结余" v-model="ywData.yd_f.bqzcjy"  suffix="万元" disabled></bit-input-2>
 											</v-col> -->
 										</v-row>
 									</v-card-text>
@@ -227,10 +227,10 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="网签合同总金额"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="幢监管金额" v-model="zh.jgzjzje" disabled suffix="万元"></bit-input>
+													<bit-input auto-grow uppercase label="幢监管金额" v-model="zh.jgzjzje" disabled suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input required auto-grow label="本次可支付的重点监管资金额" v-model="zh.sqzcjy" disabled suffix="万元"></bit-input>
+													<bit-input required uppercase auto-grow label="本次可支付的重点监管资金额" v-model="zh.sqzcjy" disabled suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
@@ -249,7 +249,7 @@
 													<bit-input disabled required uppercase v-model="zh.bqzcjy" auto-grow label="本次剩余重点监管资金额" suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input required auto-grow label="本次可支付的非重点监管资金额" v-model="zh.feisqzcjy" suffix="万元" disabled></bit-input>
+													<bit-input required uppercase auto-grow label="本次可支付的非重点监管资金额" v-model="zh.feisqzcjy" suffix="万元" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
