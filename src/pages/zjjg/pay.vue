@@ -448,31 +448,31 @@ export default {
 		},
 		//监听付款重点付款金额是否超过上限制 如果付款用途无重点将值改成0
 		watchMoneyInput(v, index) {
-			let arr = [33927, 33934, 33941, 33948];
-			let iszhongdian = false;
-			if (this.zhuang[index].fkyt == null || this.zhuang[index].fkyt == '') {
-				this.$message.error('请先选择付款用途');
-				//this.zhuang[index].bqzcfs = 0
-				this.$nextTick(() => {
-					this.zhuang[index].bqzcfs = 0;
-				});
-				return false;
-			} else {
-				arr.forEach(item => {
-					this.zhuang[index].fkyt.forEach(itemt => {
-						if (item == itemt) {
-							iszhongdian = true;
-						}
-					});
-				});
-			}
-			if (!iszhongdian) {
-				this.$message.error('请先选择其中一种重点付款用途,1建筑材料,2设备,3进度款,4法定税费');
-				this.$nextTick(() => {
-					this.zhuang[index].bqzcfs = 0;
-				});
-				return false;
-			}
+			// let arr = [33927, 33934, 33941, 33948];
+			// let iszhongdian = false;
+			// if (this.zhuang[index].fkyt == null || this.zhuang[index].fkyt == '') {
+			// 	this.$message.error('请先选择付款用途');
+			// 	//this.zhuang[index].bqzcfs = 0
+			// 	this.$nextTick(() => {
+			// 		this.zhuang[index].bqzcfs = 0;
+			// 	});
+			// 	return false;
+			// } else {
+			// 	arr.forEach(item => {
+			// 		this.zhuang[index].fkyt.forEach(itemt => {
+			// 			if (item == itemt) {
+			// 				iszhongdian = true;
+			// 			}
+			// 		});
+			// 	});
+			// }
+			// if (!iszhongdian) {
+			// 	this.$message.error('请先选择其中一种重点付款用途,1建筑材料,2设备,3进度款,4法定税费');
+			// 	this.$nextTick(() => {
+			// 		this.zhuang[index].bqzcfs = 0;
+			// 	});
+			// 	return false;
+			// }
 			// if(this.zhuang[index].sqzcjy<=0){
 			// 	this.$message.error('输入的金额超过最大值')
 			// 	 this.$nextTick(()=>{
@@ -495,31 +495,31 @@ export default {
 		},
 		//监听非重点付款金额是否超过上线 如果付款用途无非重点将值改成0
 		watchfeiMoneyInput(v, index) {
-			let arr = [33955, 33962];
-			let isfeizhongdian = false;
-			if (this.zhuang[index].fkyt == null || this.zhuang[index].fkyt == '') {
-				this.$message.error('请先选择付款用途');
-				this.$nextTick(() => {
-					this.zhuang[index].feibqzcfs = 0;
-				});
-				return false;
-			} else {
-				//判断选中的付款用途有没有非重点
-				arr.forEach(item => {
-					this.zhuang[index].fkyt.forEach(itemt => {
-						if (item == itemt) {
-							isfeizhongdian = true;
-						}
-					});
-				});
-			}
-			if (!isfeizhongdian) {
-				this.$message.error('请先选择其中一种非重点付款用途,1还贷,2其他');
-				this.$nextTick(() => {
-					this.zhuang[index].feibqzcfs = 0;
-				});
-				return false;
-			}
+			// let arr = [33955, 33962];
+			// let isfeizhongdian = false;
+			// if (this.zhuang[index].fkyt == null || this.zhuang[index].fkyt == '') {
+			// 	this.$message.error('请先选择付款用途');
+			// 	this.$nextTick(() => {
+			// 		this.zhuang[index].feibqzcfs = 0;
+			// 	});
+			// 	return false;
+			// } else {
+			// 	//判断选中的付款用途有没有非重点
+			// 	arr.forEach(item => {
+			// 		this.zhuang[index].fkyt.forEach(itemt => {
+			// 			if (item == itemt) {
+			// 				isfeizhongdian = true;
+			// 			}
+			// 		});
+			// 	});
+			// }
+			// if (!isfeizhongdian) {
+			// 	this.$message.error('请先选择其中一种非重点付款用途,1还贷,2其他');
+			// 	this.$nextTick(() => {
+			// 		this.zhuang[index].feibqzcfs = 0;
+			// 	});
+			// 	return false;
+			// }
 			// if(this.zhuang[index].feisqzcjy<=0){
 			// 	this.$message.error('输入的金额超过最大值')
 			// 	 this.$nextTick(()=>{
