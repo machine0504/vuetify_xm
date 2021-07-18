@@ -120,6 +120,11 @@
 						<text-area-auto-complete  :rules="validateRules.NOEmpty" label="请输入预售许可证号:盐市房预字()第X号" v-model="ysxkzh" />
 					</v-form>
 				</v-card-text>
+				<v-card-text v-if="(this.llywmc.indexOf('预售许可')) > -1 && (click_item.hdwzh == '尾活动') && versionType.indexOf('盐城')!=-1">
+					<v-form ref="form" >
+						<text-area-auto-complete  label="请输入备注" v-model="bzsm" />
+					</v-form>
+				</v-card-text>
 				<v-card-text>
 					<v-form ref="form" v-model="valid">
 						<text-area-auto-complete :rules="validateRules.NOEmpty" label="请选择或输入意见内容" v-model="yjnr" :history.sync="yjnrList" />
@@ -167,6 +172,7 @@
 			click_item: {}, //选中某行进行处理
 			yjnr: "", //意见内容
 			ysxkzh: "", //预售许可证号
+			bzsm:"",//备注
 			yjnrList: [],
 			valid: false,
 			validateRules: {
@@ -270,15 +276,22 @@
 						if(this.llywmc.indexOf('预售许可') > -1){
 							if(this.click_item.hdwzh == '首活动'){
 								if(this.ysxkzh){
-									this.$http.post("/saveYsxkzh",{ywbh:item.ywbh,ysxkzh:this.ysxkzh}).then(async res => {
+									this.$http.post("/saveYsxkzh",{ywbh:item.ywbh,ysxkzh:this.ysxkzh,bclx:this.click_item.hdwzh}).then(async res => {
 										this.tiTiaoData(item);
 									}).catch(async error => {
 										 await this.$loading.hide();
-										 console.log("222222");
 									});
 								}else{
 									this.$message.error("请输入预售许可证号！008ZYX");
 								}
+							}else if(this.click_item.hdwzh == '尾活动'){
+								let sm=this.bzsm==null?"":this.bzsm;
+								console.log("备注说明项",sm)
+								this.$http.post("/saveYsxkzh",{ywbh:item.ywbh,bzsm:sm,bclx:this.click_item.hdwzh}).then(async res => {
+									this.tiTiaoData(item);
+								}).catch(async error => {
+									 await this.$loading.hide();
+								});
 							}else{
 								this.tiTiaoData(item);
 							}
