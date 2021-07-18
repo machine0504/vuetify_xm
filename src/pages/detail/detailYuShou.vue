@@ -436,12 +436,12 @@
 								<v-card outlined>
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
-											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input label="幢号" disabled v-model="xsjh.lh" auto-grow clearable></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input label="幢坐落" disabled v-model="xsjh.zl" auto-grow clearable></bit-input>
-											</v-col> -->
+											</v-col>
 											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="开盘日期" :disabled="!canEdit" v-model="xsjh.kprq" :today="false"></bit-date></v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input label="开盘地点" :disabled="!canEdit" v-model="xsjh.kpdd" clearable></bit-input>

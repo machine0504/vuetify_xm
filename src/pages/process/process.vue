@@ -18,19 +18,10 @@
 						<v-card-text class="py-2 px-0 pb-0" elevation="5">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务大类名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-select
-													disabled
-													label="业务细类名称"
-													v-model="hdbh"
-													:items="ywdy.ywxl"
-													itemText="hdmc"
-													itemValue="ywdyxh"
-												></bit-select>
-											</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-select disabled label="业务细类名称" v-model="hdbh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+								</v-col>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -39,113 +30,117 @@
 		</template>
 		<!-- 业务流程进度 -->
 		<template>
-			<div class="bit-title">
-				<bit-title :title="'业务流程进度'+'(共用时:'+zongYongShi+')'">
-
-				</bit-title>
-			</div>
+			<div class="bit-title"><bit-title :title="'业务流程进度' + '(共用时:' + zongYongShi + ')'"></bit-title></div>
 			<div class="process-content">
 				<template v-if="ifLYG">
 					<div style="display: flex;justify-content: flex-end;flex-wrap: nowrap;">
-						<v-btn class="ml-2" depressed dark color="indigo" @click="godbsqFn">
-							<span style="line-height: 20px;">担保申请</span>
-						</v-btn>
-						<v-btn class="ml-2" depressed dark color="indigo" @click="goTqjgzjFn">
-							<span style="line-height: 20px;">申请提取监管资金</span>
-						</v-btn>
+						<v-btn class="ml-2" depressed dark color="indigo" @click="godbsqFn"><span style="line-height: 20px;">担保申请</span></v-btn>
+						<v-btn class="ml-2" depressed dark color="indigo" @click="goTqjgzjFn"><span style="line-height: 20px;">申请提取监管资金</span></v-btn>
 					</div>
 				</template>
 				<div class="process-div my-3">
 					<v-row class="pa-0 ma-0">
 						<v-col class="pa-0 px-2" cols="12" sm="0" md="1" lg="1"></v-col>
-						<v-col class="pa-0 px-0" cols="12" sm="12" md="10" lg="10" v-if="processData.length>0">						
+						<v-col class="pa-0 px-0" cols="12" sm="12" md="10" lg="10" v-if="processData.length > 0">
 							<v-stepper vertical class="bit-stepper">
-								<div v-for="(lc,index) in processData" :key="index">
-									<template v-if="lc.zt+''=='1'">
-										<!-- 已完成的业务 -->
-										<v-stepper-step complete step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi&&!(ifLYG&&lc.hdmc=='申请')">(用时{{lc.yongShi}})</span></span>
-											<v-btn :disabled="lc.zt!='1'" v-if="(ywdy.hddy.llywmc.indexOf('期房')==-1) && lc.hdmc=='交款'" small outlined color="primary" @click="goToPay()">查明细</v-btn>
-										</v-stepper-step>
-										<v-stepper-content step="" class="py-0">
-											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
-												<div v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')">
-													<v-btn
-														v-for="(htBt,htBtIndex) in ht.wj" 
-														:key="htBtIndex"
-														style="margin:5px;"
-														dark
-														small
-														color="indigo"
-														@click="goPdfViewFn(htBt.lj)"
-													>
-														<span>{{htBt.mc}}</span>
-													</v-btn>
-													<!-- <v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
-														<span>查询监管账户到款信息</span>
-													</v-btn> -->
+								<template v-for="(lc, index) in processData">
+									<div v-if="+lc.sfyx == 1" :key="index">
+										<template v-if="lc.zt + '' == '1'">
+											<!-- 已完成的业务 -->
+											<v-stepper-step complete step="">
+												<span class="bz">
+													{{ index + 1 }}.{{ lc.hdmc }}
+													<span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')">(用时{{ lc.yongShi }})</span>
+												</span>
+												<v-btn :disabled="lc.zt != '1'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
+													查明细
+												</v-btn>
+											</v-stepper-step>
+											<v-stepper-content step="" class="py-0">
+												<div v-for="(ht, htIndex) in processHtData" :key="htIndex">
+													<div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
+														<v-btn v-for="(htBt, htBtIndex) in ht.wj" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+															<span>{{ htBt.mc }}</span>
+														</v-btn>
+														<!-- <v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
+															<span>查询监管账户到款信息</span>
+														</v-btn> -->
+													</div>
 												</div>
-											</div>
-											<!-- <v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn> -->
-											<div class="sj" v-if="!(ifLYG&&lc.hdmc=='申请')">开始时间: {{lc.cjsj}}</div>
-											<div class="sj">完成时间: {{lc.wcsj}}</div>
-											<div class="sj" v-if="lc.yjnr">意见内容: {{lc.yjnr}}</div>
-											<!-- 审批意见 -->
-											<!-- <div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
-												<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">
-													<span >{{itemSp}}</span>
+												<!-- <v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn> -->
+												<div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
+												<div class="sj">完成时间: {{ lc.wcsj }}</div>
+												<div class="sj" v-if="lc.yjnr">意见内容: {{ lc.yjnr }}</div>
+												<!-- 审批意见 -->
+												<!-- <div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
+													<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">
+														<span >{{itemSp}}</span>
+													</div>
+												</div> -->
+											</v-stepper-content>
+										</template>
+										<template v-if="lc.zt + '' == '0'">
+											<!-- 进行中的业务 -->
+											<v-stepper-step complete complete-icon="" step="">
+												<span class="bz">
+													{{ index + 1 }}.{{ lc.hdmc }}
+													<span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')">(用时{{ lc.yongShi }})</span>
+													<span v-if="lc.hdmc == '交款'" @click="payReload" class="payReload">(支付结果状态查询)</span>
+												</span>
+												<v-btn
+													:disabled="lc.zt != '0'"
+													v-if="
+														lc.hdmc == '交款' &&
+															(versionType.indexOf('铜陵') != -1 || versionType.indexOf('盐城') != -1) &&
+															(grInfo.dqdwlb.indexOf('资规') != -1 || grInfo.dqdwlb.indexOf('住建') != -1)
+													"
+													small
+													outlined
+													color="primary"
+													@click="goPosPay"
+												>
+													POS支付
+												</v-btn>
+												<!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
+												<v-btn :disabled="lc.zt != '0'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
+													去支付
+												</v-btn>
+												<!-- <v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn> -->
+											</v-stepper-step>
+											<v-stepper-content step="" class="py-0">
+												<div v-for="(ht, htIndex) in processHtData" :key="htIndex">
+													<div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
+														<v-btn v-for="(htBt, htBtIndex) in ht.wj" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+															<span>{{ htBt.mc }}</span>
+														</v-btn>
+														<!-- <v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
+															<span>查询监管账户到款信息</span>
+														</v-btn> -->
+													</div>
 												</div>
-											</div> -->
-										</v-stepper-content>
-									</template>
-									<template v-if="(lc.zt+''=='0')">
-										<!-- 进行中的业务 -->
-										<v-stepper-step complete complete-icon="" step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}
-												<span v-if="lc.yongShi&&!(ifLYG&&lc.hdmc=='申请')">(用时{{lc.yongShi}})</span>
-												<span v-if="lc.hdmc=='交款'" @click='payReload' class='payReload'>(支付结果状态查询)</span>
-											</span>
-											<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='交款'&&(versionType.indexOf('铜陵')!=-1||versionType.indexOf('盐城')!=-1)&&(grInfo.dqdwlb.indexOf('资规')!=-1||grInfo.dqdwlb.indexOf('住建')!=-1)" small outlined color="primary" @click="goPosPay">POS支付</v-btn>
-											<!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
-											<v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')==-1) && lc.hdmc=='交款'" small outlined color="primary" @click="goToPay()">去支付</v-btn>
-											<!-- <v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn> -->
-										</v-stepper-step>
-										<v-stepper-content step="" class="py-0">
-											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
-												<div v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')">
-													<v-btn
-														v-for="(htBt,htBtIndex) in ht.wj" 
-														:key="htBtIndex"
-														style="margin:5px;"
-														dark
-														small
-														color="indigo"
-														@click="goPdfViewFn(htBt.lj)"
-													>
-														<span>{{htBt.mc}}</span>
-													</v-btn>
-													<!-- <v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
-														<span>查询监管账户到款信息</span>
-													</v-btn> -->
+												<div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
+												<div class="sj" v-if="!lc.tips">业务进行中</div>
+												<div class="sj" v-if="lc.yjnr">意见内容: {{ lc.yjnr }}</div>
+												<bit-tip v-if="lc.tips" :tip="'温馨提示: ' + lc.tips"></bit-tip>
+											</v-stepper-content>
+										</template>
+										<!-- 未进行的业务 -->
+										<template v-if="lc.zt + '' == 'null'">
+											<v-stepper-step step="">
+												<span class="bz">
+													{{ index + 1 }}.{{ lc.hdmc }}
+													<span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')">(用时{{ lc.yongShi }})</span>
+												</span>
+											</v-stepper-step>
+											<v-stepper-content step="" class="py-0">
+												<div class="zw">
+													<div class="sj" v-if="lc.yjnr">意见内容: {{ lc.yjnr }}</div>
 												</div>
-											</div>
-											<div class="sj" v-if="!(ifLYG&&lc.hdmc=='申请')">开始时间: {{lc.cjsj}}</div>
-											<div class="sj" v-if="!lc.tips">业务进行中</div>
-											<div class="sj" v-if="lc.yjnr">意见内容: {{lc.yjnr}}</div>
-											<bit-tip v-if="lc.tips" :tip="'温馨提示: '+lc.tips"></bit-tip>
-										</v-stepper-content>
-									</template>
-									<!-- 未进行的业务 -->
-									<template v-if="lc.zt+''=='null'">
-										<v-stepper-step step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi&&!(ifLYG&&lc.hdmc=='申请')">(用时{{lc.yongShi}})</span></span>
-										</v-stepper-step>
-										<v-stepper-content step="" class="py-0">
-											<div class="zw"><div class="sj" v-if="lc.yjnr">意见内容: {{lc.yjnr}}</div></div>
-										</v-stepper-content>
-									</template>
-									<v-divider v-if="index<processData.length-1" style="display: none !important;"></v-divider>
-								</div>
+											</v-stepper-content>
+										</template>
+										<v-divider v-if="index < processData.length - 1" style="display: none !important;"></v-divider>
+									</div>
+								</template>
 							</v-stepper>
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="0" md="1" lg="1"></v-col>
@@ -159,37 +154,31 @@
 					<v-card>
 						<div class="modules-content" style="padding-top: 1px;" v-for="(zzhdk, index1) in zzhdkxxData" :key="index1">
 							<div class="zzhxxStyle">
-								<span class="head_line">{{'序号' + (index1+1)}}</span>
+								<span class="head_line">{{ '序号' + (index1 + 1) }}</span>
 							</div>
 							<v-card-text class="pb-0">
 								<v-row>
 									<v-col cols="12" class="py-0">
-										<bit-input auto-grow label="合同编号" v-model="zzhdk.htbh"  disabled></bit-input>
+										<bit-input auto-grow label="合同编号" v-model="zzhdk.htbh" disabled></bit-input>
 										<bit-input auto-grow label="子账户名称" v-model="zzhdk.kfqy" disabled></bit-input>
 										<bit-input auto-grow label="虚拟子账号" v-model="zzhdk.xnzzh" disabled></bit-input>
 										<bit-input auto-grow label="交易流水号" v-model="zzhdk.jylsh" disabled></bit-input>
 										<bit-input auto-grow label="交易金额" v-model="zzhdk.jyje" suffix="元" disabled uppercase></bit-input>
-										<bit-input auto-grow label="交易时间" v-model="zzhdk.jysj" disabled></bit-input> 
-										<bit-input auto-grow label="交易类型" v-model="zzhdk.sm" disabled></bit-input> 
+										<bit-input auto-grow label="交易时间" v-model="zzhdk.jysj" disabled></bit-input>
+										<bit-input auto-grow label="交易类型" v-model="zzhdk.sm" disabled></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
 						</div>
 						<div class="modules-content">
-							<div  class="zzhxxStyle">
-								<span class="head_line">交易总金额</span>
-							</div>
+							<div class="zzhxxStyle"><span class="head_line">交易总金额</span></div>
 							<v-card-text class="pb-0">
 								<v-row>
-									<v-col cols="12" class="py-0">
-										<bit-input auto-grow label="交易总金额" v-model="jyzje" uppercase disabled></bit-input>
-									</v-col>
+									<v-col cols="12" class="py-0"><bit-input auto-grow label="交易总金额" v-model="jyzje" uppercase disabled></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</div>
-						<v-card-actions class="d-flex justify-space-around">
-							<v-btn color="primary" @click="dkxxClose()">关闭</v-btn>
-						</v-card-actions>
+						<v-card-actions class="d-flex justify-space-around"><v-btn color="primary" @click="dkxxClose()">关闭</v-btn></v-card-actions>
 					</v-card>
 				</v-dialog>
 			</v-row>
@@ -198,19 +187,31 @@
 			<v-row justify="center">
 				<v-dialog v-model="dialog_dzje" max-width="600px">
 					<v-card>
-						<div class="modules-content" style="padding-top: 1px;" >
-							<v-form ref="form" >
+						<div class="modules-content" style="padding-top: 1px;">
+							<v-form ref="form">
 								<div style="margin-top: 10px;">
-									<span style="font-size: 12.5px;text-align: center;margin-left: 8px;height:30px;line-height: 30px;color:red">温馨提示：请确认房款已经到账，否则造成损失由填写人承担。</span>
+									<span style="font-size: 12.5px;text-align: center;margin-left: 8px;height:30px;line-height: 30px;color:red">
+										温馨提示：请确认房款已经到账，否则造成损失由填写人承担。
+									</span>
 								</div>
-							<v-card-text class="pb-0">
-								<v-row>
-									<v-col cols="12" class="py-0">
-										<bit-input auto-grow label="到账总金额" maxlength="9" v-model="bcskje" suffix="元" :disabled="!canEdit" uppercase clearable :rules="formRules.float2Rules"></bit-input>
-									</v-col>
-								</v-row>
-							</v-card-text>
-							</v-form >
+								<v-card-text class="pb-0">
+									<v-row>
+										<v-col cols="12" class="py-0">
+											<bit-input
+												auto-grow
+												label="到账总金额"
+												maxlength="9"
+												v-model="bcskje"
+												suffix="元"
+												:disabled="!canEdit"
+												uppercase
+												clearable
+												:rules="formRules.float2Rules"
+											></bit-input>
+										</v-col>
+									</v-row>
+								</v-card-text>
+							</v-form>
 						</div>
 						<v-card-actions>
 							<v-col class="pt-0 d-flex justify-space-around" cols="12">
@@ -223,164 +224,164 @@
 			</v-row>
 		</template>
 		<v-dialog v-model="dialog" fullscreen hide-overlay transition="fab-transition">
-		<v-card>
-			<v-toolbar dark color="primary">
-				<v-btn icon dark @click="closeDialog">
-					<v-icon large>mdi-close</v-icon>
-				</v-btn>
-				<v-spacer></v-spacer>
-			</v-toolbar>
-			<v-list three-line subheader>
-				<v-row justify="start" class="wrap">
-					<iframe class="pdf-iframe" :src="allUrlBazm" id="pdfIframe" ref="pdfIframe"></iframe>
-				</v-row>
-			</v-list>
-			<v-divider></v-divider>
-		</v-card>
+			<v-card>
+				<v-toolbar dark color="primary">
+					<v-btn icon dark @click="closeDialog"><v-icon large>mdi-close</v-icon></v-btn>
+					<v-spacer></v-spacer>
+				</v-toolbar>
+				<v-list three-line subheader>
+					<v-row justify="start" class="wrap"><iframe class="pdf-iframe" :src="allUrlBazm" id="pdfIframe" ref="pdfIframe"></iframe></v-row>
+				</v-list>
+				<v-divider></v-divider>
+			</v-card>
 		</v-dialog>
-
 	</div>
 </template>
 <script>
-
-import Vue from 'vue'
 import { formRules } from '@/common/validate-rules.js';
-import {nameExit} from '@/pages/apply/name';
+import { nameExit } from '@/pages/apply/name';
 export default {
 	components: {},
 	data() {
 		return {
 			nameExit,
-			zongYongShi:0,
-			jysp:"", 
-			swsp:"", 
-			djsp:"",
-			allUrlBazm:null,
+			zongYongShi: 0,
+			jysp: '',
+			swsp: '',
+			djsp: '',
+			allUrlBazm: null,
 			dialog: false,
-			isLoad:true,
-			paramData:null,
-			ywbh:'',
-			ywmc:'',
-			hdbh:'',
-			ywdy:null,
-			ywxh:'',
-			spyjData:[],
-			ifTL:false,
-			ifLYG:false,
-			dialog_zzhxx:false,
+			isLoad: true,
+			paramData: null,
+			ywbh: '',
+			ywmc: '',
+			hdbh: '',
+			ywdy: null,
+			ywxh: '',
+			spyjData: [],
+			ifTL: false,
+			ifLYG: false,
+			dialog_zzhxx: false,
 			formRules,
-			canEdit:false,
-			dialog_dzje:false,
-			isAppear:false,
-			isoldAppear:false,
-			bcskje:null,
-			processData:[
+			canEdit: false,
+			dialog_dzje: false,
+			isAppear: false,
+			isoldAppear: false,
+			bcskje: null,
+			processData: [
 				{
-					"cjrmc": null,//名称
-					"cjsj": null,//开始时间
-					"hdmc": "申请",
-					"tips": "",//备注
-					"tjfx": null,
-					"wcrmc": null,//名称
-					"wcsj": null,//结束时间
-					"yjnr": null,//同意
-					"ywxh": "",//业务序号
-					"zt": null//状态
+					cjrmc: null, //名称
+					cjsj: null, //开始时间
+					hdmc: '申请',
+					tips: '', //备注
+					tjfx: null,
+					wcrmc: null, //名称
+					wcsj: null, //结束时间
+					yjnr: null, //同意
+					ywxh: '', //业务序号
+					zt: null, //状态
+					sfyx: '0'
 				},
 				{
-					"cjrmc": null,//名称
-					"cjsj": null,//开始时间
-					"hdmc": "受理",
-					"tips": "",//备注
-					"tjfx": null,
-					"wcrmc": null,//名称
-					"wcsj": null,//结束时间
-					"yjnr": null,//同意
-					"ywxh": "",//业务序号
-					"zt": null//状态
+					cjrmc: null, //名称
+					cjsj: null, //开始时间
+					hdmc: '受理',
+					tips: '', //备注
+					tjfx: null,
+					wcrmc: null, //名称
+					wcsj: null, //结束时间
+					yjnr: null, //同意
+					ywxh: '', //业务序号
+					zt: null, //状态
+					sfyx: '0'
 				},
 				{
-					"cjrmc": null,//名称
-					"cjsj": null,//开始时间
-					"hdmc": "交款",
-					"tips": "",//备注
-					"tjfx": null,
-					"wcrmc": null,//名称
-					"wcsj": null,//结束时间
-					"yjnr": null,//同意
-					"ywxh": "",//业务序号
-					"zt": null//状态
+					cjrmc: null, //名称
+					cjsj: null, //开始时间
+					hdmc: '交款',
+					tips: '', //备注
+					tjfx: null,
+					wcrmc: null, //名称
+					wcsj: null, //结束时间
+					yjnr: null, //同意
+					ywxh: '', //业务序号
+					zt: null, //状态
+					sfyx: '0'
 				},
 				{
-					"cjrmc": null,//名称
-					"cjsj": null,//开始时间
-					"hdmc": "审批",
-					"tips": "",//备注
-					"tjfx": null,
-					"wcrmc": null,//名称
-					"wcsj": null,//结束时间
-					"yjnr": null,//同意
-					"ywxh": "",//业务序号
-					"zt": null//状态
+					cjrmc: null, //名称
+					cjsj: null, //开始时间
+					hdmc: '审批',
+					tips: '', //备注
+					tjfx: null,
+					wcrmc: null, //名称
+					wcsj: null, //结束时间
+					yjnr: null, //同意
+					ywxh: '', //业务序号
+					zt: null, //状态
+					sfyx: '0'
 				},
 				{
-					"cjrmc": null,//名称
-					"cjsj": null,//开始时间
-					"hdmc": "出证",
-					"tips": "",//备注
-					"tjfx": null,
-					"wcrmc": null,//名称
-					"wcsj": null,//结束时间
-					"yjnr": null,//同意
-					"ywxh": "",//业务序号
-					"zt": null//状态
-				},
+					cjrmc: null, //名称
+					cjsj: null, //开始时间
+					hdmc: '出证',
+					tips: '', //备注
+					tjfx: null,
+					wcrmc: null, //名称
+					wcsj: null, //结束时间
+					yjnr: null, //同意
+					ywxh: '', //业务序号
+					zt: null, //状态
+					sfyx: '0'
+				}
 			],
-			processHtData:[],
-			zzhdkxxData:[],
-			jyzje:null,
-			indexBz:0,
+			processHtData: [],
+			zzhdkxxData: [],
+			jyzje: null,
+			indexBz: 0,
 			//602新增
-			versionType:window.baseConfig.versionType,
-			grInfo:JSON.parse(localStorage.getItem('_userinfo'))
+			versionType: window.baseConfig.versionType,
+			grInfo: JSON.parse(localStorage.getItem('_userinfo'))
 		};
 	},
 	async mounted() {
 		await this.$loading.show();
-		if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
+		if (window.baseConfig.versionType.indexOf('铜陵') != -1) {
 			this.ifTL = true;
 		}
-		if(window.baseConfig.versionType.indexOf('连云港')!=-1){
-			this.ifLYG = true
+		if (window.baseConfig.versionType.indexOf('连云港') != -1) {
+			this.ifLYG = true;
 		}
-		if(this.$route.query){
+		if (this.$route.query) {
 			this.paramData = this.$route.query;
 			await this.getProcessFn();
 			await this.getProcessHt();
 		}
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-		console.log("获取登陆信息：",grInfo);
-		if(grInfo.dqdwlb && grInfo.dqdwlb=="开发企业"){
-		//if(grInfo.dqdwlb && grInfo.dqdwlb=="开发企业" && window.baseConfig.versionType.indexOf('盐城')!=-1){
-			this.isAppear=true;
+		console.log('获取登陆信息：', grInfo);
+		if (grInfo.dqdwlb && grInfo.dqdwlb == '开发企业') {
+			//if(grInfo.dqdwlb && grInfo.dqdwlb=="开发企业" && window.baseConfig.versionType.indexOf('盐城')!=-1){
+			this.isAppear = true;
 		}
 		await this.$loading.hide();
 	},
 	async created() {
 		//
-		if(this.$route.query.token){
-			localStorage.setItem('isToken',this.$route.query.token)
+		if (this.$route.query.token) {
+			localStorage.setItem('isToken', this.$route.query.token);
 		}
 		//this.ywxh=this.$route.query.ywxh;
-		console.log('ywxh',this.ywxh);
+		console.log('ywxh', this.ywxh);
 		//根据ywxh获取ywdy
-		await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
-			console.log("kkkkk",res);
-			this.ywdy = res;
-			if (this.ywdy.ywxl.length == 0) {
-				this.ywdy.ywxl.push(this.ywdy.hddy);
-			}
-			/* if((this.ywdy.hddy.llywmc.indexOf('期房')!=-1) && (this.ywdy.hddy.hdmc=="交款") && (this.ywdy.hddy.sjywmc!='期房买卖抵(抵押)')){
+		await this.$api
+			.getYwdy({ ywmcxh: this.$route.query.ywxh })
+			.then(async res => {
+				console.log('kkkkk', res);
+				this.ywdy = res;
+				if (this.ywdy.ywxl.length == 0) {
+					this.ywdy.ywxl.push(this.ywdy.hddy);
+				}
+				/* if((this.ywdy.hddy.llywmc.indexOf('期房')!=-1) && (this.ywdy.hddy.hdmc=="交款") && (this.ywdy.hddy.sjywmc!='期房买卖抵(抵押)')){
 				await this.$http.post("adiAllPost/yszjjg-check-sflsj",{ywbh:this.$route.query.ywbh}).then(async res => {
 					await this.$loading.hide();
 					console.log("-1判断期房转移是否老数据：",res);
@@ -393,139 +394,145 @@ export default {
 					await this.$loading.hide();
 				});
 			} */
-		}).catch(async err=>{
-			await this.$loading.hide();
-		})
-		
+			})
+			.catch(async err => {
+				await this.$loading.hide();
+			});
 	},
 	methods: {
-		async bdcqzBt(){
-            //获取token
-        let userinfo=JSON.parse(this.$bit.storage.getItem("_userinfo"))
-        await this.$http.post('/electronicPhotoLib/ahtl/getToken', {
-              grqch: userinfo.grqch,
-              zjhm: userinfo.zjhm
-        }).then(res => {
-            let token = res.token
-            //证件验证
-            let Croods = window.croods;
-            if (Croods) {
-                Croods.customPlugin({
-                    action: 'CameraPlugin.zzAuthScan',
-                    params: { name: userinfo.grqch, code: userinfo.zjhm, zzkToken: token },
-                    success: res => {
-                         this.$message.success('认证成功')
-                         this.$http.post('/electronicPhotoLib/ahtl/getPhoto', {
-                                type:  'bdcqz',
-                                token: token,
-                                grqch: userinfo.grqch,
-                                lxdh:  userinfo.lxdh
-                            },{errorHandle:false}).then( res => {
-                              if(res.length>0){
-                                this.$router.push({
-                                  name:'previewImgBDC',
-                                  params:{
-                                    data:res
-                                  }
-                                })
-                              }
-                              else{
-                                this.$confirm("暂未获取到相关照片", [
-                                  {
-                                    text: "知道了",
-                                  },
-                                ]);
-                              }
-                            })
-                    },
-                    fail: msg => {
-                        this.$message.error('认证失败')
-                    }
-                });
-            }
-        })
+		async bdcqzBt() {
+			//获取token
+			let userinfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			await this.$http
+				.post('/electronicPhotoLib/ahtl/getToken', {
+					grqch: userinfo.grqch,
+					zjhm: userinfo.zjhm
+				})
+				.then(res => {
+					let token = res.token;
+					//证件验证
+					let Croods = window.croods;
+					if (Croods) {
+						Croods.customPlugin({
+							action: 'CameraPlugin.zzAuthScan',
+							params: { name: userinfo.grqch, code: userinfo.zjhm, zzkToken: token },
+							success: res => {
+								this.$message.success('认证成功');
+								this.$http.post('/electronicPhotoLib/ahtl/getPhoto',{
+											type: 'bdcqz',
+											token: token,
+											grqch: userinfo.grqch,
+											lxdh: userinfo.lxdh
+										},
+										{ errorHandle: false }
+									).then(res => {
+										if (res.length > 0) {
+											this.$router.push({
+												name: 'previewImgBDC',
+												params: {
+													data: res
+												}
+											});
+										} else {
+											this.$confirm('暂未获取到相关照片', [
+												{
+													text: '知道了'
+												}
+											]);
+										}
+									});
+							},
+							fail: msg => {
+								this.$message.error('认证失败');
+							}
+						});
+					}
+				});
 		},
-		directionGet(index){
-			if(index == this.processData.length - 1){//最后一个
-				return "top"
-			}else{
-				return "bottom"
+		directionGet(index) {
+			if (index == this.processData.length - 1) {
+				//最后一个
+				return 'top';
+			} else {
+				return 'bottom';
 			}
 		},
-		btPositionGet(index){
-			if(index == "0"){//第一个
-				return "btPositionOne"
-			}else{
-				return "btPositionNoOne"
+		btPositionGet(index) {
+			if (index == '0') {
+				//第一个
+				return 'btPositionOne';
+			} else {
+				return 'btPositionNoOne';
 			}
 		},
 		closeDialog() {
 			this.dialog = false;
 		},
 		//查询子账号到账信息
-		goQueryDKxx(){
-			console.log("this.ywbh",this.ywbh);
+		goQueryDKxx() {
+			console.log('this.ywbh', this.ywbh);
 			this.$http.get(`spfzjjg/getXnzzhDzxx?ywbh=${this.ywbh}`).then(async res => {
-				await this.$loading.hide();
-				console.log("获取子账户到账成功结果：",res);
-				this.zzhdkxxData=res.jyls;
-				this.jyzje=res.jyzje;
-				if(this.zzhdkxxData.length>0 && this.jyzje!=0){
-					this.dialog_zzhxx = true;
-				}else{
+					await this.$loading.hide();
+					console.log('获取子账户到账成功结果：', res);
+					this.zzhdkxxData = res.jyls;
+					this.jyzje = res.jyzje;
+					if (this.zzhdkxxData.length > 0 && this.jyzje != 0) {
+						this.dialog_zzhxx = true;
+					} else {
+						this.dialog_zzhxx = false;
+						await this.$message.error('未查询到子账户到账信息。008ZYX');
+					}
+				})
+				.catch(async error => {
+					await this.$loading.hide();
+					console.log('获取子账户到账失败结果：');
 					this.dialog_zzhxx = false;
-					await this.$message.error('未查询到子账户到账信息。008ZYX');
-				}
-			}).catch(async error => {
-				await this.$loading.hide();
-				console.log("获取子账户到账失败结果：");
-				this.dialog_zzhxx = false;
-			});
+				});
 		},
-		saveDzje(){
+		saveDzje() {
 			document.activeElement.blur();
 			if (this.$refs.form.validate()) {
 				let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-				let grxh=grInfo.grxh;
-				console.log("打印个人信息",grxh);
+				let grxh = grInfo.grxh;
+				console.log('打印个人信息', grxh);
 				let saveParaData = {
-					"ywbh": this.ywbh,
-					"yhlsh": this.ywbh,
-					"bcskje": this.bcskje,
-					"jylx": "01",
-					"czzxh": grxh
+					ywbh: this.ywbh,
+					yhlsh: this.ywbh,
+					bcskje: this.bcskje,
+					jylx: '01',
+					czzxh: grxh
 				};
-				this.$http.post("spfzjjg/saveQfmmFk",saveParaData).then(async res => {
-					await this.$loading.hide();
-					this.$message.success('保存成功！')
-				}).catch(async error => {
-					 await this.$loading.hide();
-				});
-			}else{
+				this.$http.post('spfzjjg/saveQfmmFk', saveParaData).then(async res => {
+						await this.$loading.hide();
+						this.$message.success('保存成功！');
+					})
+					.catch(async error => {
+						await this.$loading.hide();
+					});
+			} else {
 				this.$bit.scrollToErr();
 			}
 		},
 
-		dkxxClose(){
+		dkxxClose() {
 			this.dialog_zzhxx = false;
 		},
-		goTianxie(){
-			this.canEdit = true,
-			this.dialog_dzje = true;
+		goTianxie() {
+			(this.canEdit = true), (this.dialog_dzje = true);
 		},
-		cancelSave(){
+		cancelSave() {
 			this.dialog_dzje = false;
 		},
-		wqHeTong(id){
+		wqHeTong(id) {
 			//http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
-			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-			let pdfUrlBazm = window.baseConfig.baseUrl + `/export/file/download?id=${id}&ywbh=${this.paramData.ywbh}`
-			console.log("pdfUrlBazm",pdfUrlBazm)
+			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html';
+			let pdfUrlBazm = window.baseConfig.baseUrl + `/export/file/download?id=${id}&ywbh=${this.paramData.ywbh}`;
+			console.log('pdfUrlBazm', pdfUrlBazm);
 			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
 			this.dialog = true;
 		},
 		//去支付
-		goPayPay(){
+		goPayPay() {
 			// this.$router.push({
 			// 	path: "/goPay",
 			// 	query: {
@@ -535,15 +542,15 @@ export default {
 			// });
 		},
 		//pos支付
-		goPosPay(){
-				this.$router.push({
-				path: "/goPosPay",
+		goPosPay() {
+			this.$router.push({
+				path: '/goPosPay',
 				query: {
-					ywbh:this.paramData.ywbh
+					ywbh: this.paramData.ywbh
 				}
-				});
+			});
 		},
-		goToPay(){
+		goToPay() {
 			//人脸识别----
 			// let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			// window.bitPlugins.bitKyc({
@@ -567,309 +574,322 @@ export default {
 			// }
 			// }).catch(err=>{
 			// this.$message.error(res);
-			
+
 			// })
 			// if(window.baseConfig.version == "test"){
-            //     this.$router.push({
-            //     path: "/goPay",
-            //     query: {
+			//     this.$router.push({
+			//     path: "/goPay",
+			//     query: {
 			// 		ywbh:this.paramData.ywbh,
 			// 		ywxh:this.paramData.ywxh
-            //     }
-            //     });
+			//     }
+			//     });
 			// }else{
-            //     this.$router.push({
-            //     path: "/pay",
-            //     query: {
+			//     this.$router.push({
+			//     path: "/pay",
+			//     query: {
 			// 		ywbh:this.paramData.ywbh,
 			// 		ywxh:this.paramData.ywxh
-            //     }
-            //     });
+			//     }
+			//     });
 			// }
 
-			if(window.baseConfig.versionType.indexOf('连云港')!=-1){//连云港
+			if (window.baseConfig.versionType.indexOf('连云港') != -1) {
+				//连云港
 				this.$router.push({
-				path: "/goPay_lyg",
-				query: {
-					ywbh:this.paramData.ywbh,
-					ywxh:this.paramData.ywxh
-				}
+					path: '/goPay_lyg',
+					query: {
+						ywbh: this.paramData.ywbh,
+						ywxh: this.paramData.ywxh
+					}
 				});
 				//面对面业务去支付
-                if(this.$bit.deviceType == 'PC'&&(JSON.parse(this.$bit.storage.getItem("_userinfo")).dqdwlb.indexOf('资规')!=-1||JSON.parse(this.$bit.storage.getItem("_userinfo")).dqdwlb.indexOf('住建')!=-1)){
-					if(this.$root.$children[0].$refs.externalDevices){
+				if (
+					this.$bit.deviceType == 'PC' &&
+					(JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb.indexOf('资规') != -1 || JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb.indexOf('住建') != -1)
+				) {
+					if (this.$root.$children[0].$refs.externalDevices) {
 						let externalDevices = this.$root.$children[0].$refs.externalDevices;
-						let data={
-							ywbh:this.paramData.ywbh,
-							uuid:this.$bit.uuid(),
-							name:'zf'
-						}
-						externalDevices.gozf(data).then(res=>{
-							console.log(res)
-						})
+						let data = {
+							ywbh: this.paramData.ywbh,
+							uuid: this.$bit.uuid(),
+							name: 'zf'
+						};
+						externalDevices.gozf(data).then(res => {
+							console.log(res);
+						});
 					}
 				}
-			}else{
+			} else {
 				this.$router.push({
-				path: "/goPay",
-				query: {
-					ywbh:this.paramData.ywbh,
-					ywxh:this.paramData.ywxh
-				}
+					path: '/goPay',
+					query: {
+						ywbh: this.paramData.ywbh,
+						ywxh: this.paramData.ywxh
+					}
 				});
 				//面对面业务去支付
-                if(this.$bit.deviceType == 'PC'&&(JSON.parse(this.$bit.storage.getItem("_userinfo")).dqdwlb.indexOf('资规')!=-1||JSON.parse(this.$bit.storage.getItem("_userinfo")).dqdwlb.indexOf('住建')!=-1)){
-					if(this.$root.$children[0].$refs.externalDevices){
+				if (
+					this.$bit.deviceType == 'PC' &&
+					(JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb.indexOf('资规') != -1 || JSON.parse(this.$bit.storage.getItem('_userinfo')).dqdwlb.indexOf('住建') != -1)
+				) {
+					if (this.$root.$children[0].$refs.externalDevices) {
 						let externalDevices = this.$root.$children[0].$refs.externalDevices;
-						let data={
-							ywbh:this.paramData.ywbh,
-							uuid:this.$bit.uuid(),
-							name:'zf'
-						}
-						externalDevices.gozf(data).then(res=>{
-							console.log(res)
-						})
+						let data = {
+							ywbh: this.paramData.ywbh,
+							uuid: this.$bit.uuid(),
+							name: 'zf'
+						};
+						externalDevices.gozf(data).then(res => {
+							console.log(res);
+						});
 					}
 				}
 			}
 		},
 		//获取流程合同信息
-		async getProcessHt(){
-			await this.$http.post("/v1/business/queryPdfForWorkflow", {ywbh:this.paramData.ywbh}).then(res => {
-				console.log("流程合同信息=====");
+		async getProcessHt() {
+			await this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: this.paramData.ywbh }).then(res => {
+				console.log('流程合同信息=====');
 				console.log(res);
 				this.processHtData = res;
-				for(let i = 0; this.processHtData.length > i; i++){
+				for (let i = 0; this.processHtData.length > i; i++) {
 					// this.processHtData[i].fab = false;
-					Vue.set(this.processHtData[i],"fab",false);
+					this.$set(this.processHtData[i], 'fab', false);
 				}
 			});
 		},
 		//获取流程
-		async getProcessFn(){
-			await this.$api.getProcess({ywbh:this.paramData.ywbh}).then(async res=>{
-				console.log("res");
+		async getProcessFn() {
+			await this.$api.getProcess({ ywbh: this.paramData.ywbh }).then(async res => {
 				console.log(res);
-				for(let i = 0; res.ywlc.length > i; i++){
-					if(res.ywlc[i].hdmc == "申请"){
+				for (let i = 0; res.ywlc.length > i; i++) {
+					if (res.ywlc[i].hdmc == '申请') {
 						this.processData[0] = JSON.parse(JSON.stringify(res.ywlc[i]));
+						this.processData[0].sfyx = '1';
 						this.processData[0].yjnr = '';
 					}
-					if(res.ywlc[i].hdmc == "交款"){
+					if (res.ywlc[i].hdmc == '交款') {
 						this.processData[2] = JSON.parse(JSON.stringify(res.ywlc[i]));
+						this.processData[2].sfyx = '1';
 						this.processData[2].yjnr = '';
 					}
-					if(res.ywlc[i].hdmc == "出证"){
+					if (res.ywlc[i].hdmc == '出证') {
 						this.processData[4] = JSON.parse(JSON.stringify(res.ywlc[i]));
+						this.processData[4].sfyx = '1';
 						this.processData[4].yjnr = '';
 					}
-					if(res.ywlc[i].hdmc == "受理"){//交易受理
+					if (res.ywlc[i].hdmc == '受理') {
+						//交易受理
 						this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
+						this.processData[1].sfyx = '1';
 						this.processData[1].yjnr = '';
 					}
-					if(res.ywlc[i].hdmc == "审批"){//登记审批
+					if (res.ywlc[i].hdmc == '审批') {
+						//登记审批
 						this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
+						this.processData[3].sfyx = '1';
 						this.processData[3].yjnr = '';
 					}
 				}
-				res.ywrz = res.ywrz.sort((a,b)=>{
-					return new Date(a.cjsj) - new Date(b.cjsj)
-				})
-				console.log(res.ywrz)
-				for(let i = 0; res.ywrz.length > i; i++){
-					if(res.ywrz[i].hdmc == "申请"&&res.ywrz[i].zt==1){
-						this.processData[0].yjnr = res.ywrz[i].yjnr+' ';
+				res.ywrz = res.ywrz.sort((a, b) => {
+					return new Date(a.cjsj) - new Date(b.cjsj);
+				});
+				console.log(res.ywrz);
+				for (let i = 0; res.ywrz.length > i; i++) {
+					if (res.ywrz[i].hdmc == '申请' && res.ywrz[i].zt == 1) {
+						this.processData[0].yjnr = res.ywrz[i].yjnr + ' ';
 					}
-					if(res.ywrz[i].hdmc == "交款"&&res.ywrz[i].zt==1){
-						this.processData[2].yjnr = res.ywrz[i].yjnr+' ';
+					if (res.ywrz[i].hdmc == '交款' && res.ywrz[i].zt == 1) {
+						this.processData[2].yjnr = res.ywrz[i].yjnr + ' ';
 					}
-					if(res.ywrz[i].hdmc == "出证"&&res.ywrz[i].zt==1){
-						this.processData[4].yjnr = res.ywrz[i].yjnr+' ';
+					if (res.ywrz[i].hdmc == '出证' && res.ywrz[i].zt == 1) {
+						this.processData[4].yjnr = res.ywrz[i].yjnr + ' ';
 					}
-					if(res.ywrz[i].hdmc == "受理"&&res.ywrz[i].zt==1){//交易受理
-						this.processData[1].yjnr = res.ywrz[i].yjnr+' ';
+					if (res.ywrz[i].hdmc == '受理' && res.ywrz[i].zt == 1) {
+						//交易受理
+						this.processData[1].yjnr = res.ywrz[i].yjnr + ' ';
 					}
-					if(res.ywrz[i].hdmc == "审批"&&res.ywrz[i].zt==1){//登记审批
-						this.processData[3].yjnr = res.ywrz[i].yjnr+' ';
+					if (res.ywrz[i].hdmc == '审批' && res.ywrz[i].zt == 1) {
+						//登记审批
+						this.processData[3].yjnr = res.ywrz[i].yjnr + ' ';
 					}
 				}
-				if(window.baseConfig.versionType.indexOf('北海') !== -1&&this.processData[0].zt==0&&!this.processData[0].tips){
-					for(let i = 0; res.ywrz.length > i; i++){
-						if(res.ywrz[i].tjfx=="打回"){//是否打回
-							this.processData[0].tips = res.ywrz[i].yjnr.replace("网签备案系统","");
-							break
+				if (window.baseConfig.versionType.indexOf('北海') !== -1 && this.processData[0].zt == 0 && !this.processData[0].tips) {
+					for (let i = 0; res.ywrz.length > i; i++) {
+						if (res.ywrz[i].tjfx == '打回') {
+							//是否打回
+							this.processData[0].tips = res.ywrz[i].yjnr.replace('网签备案系统', '');
+							break;
 						}
 					}
 				}
-				this.zongYongShi = 0; 
-				for(let i = 0; this.processData.length > i; i++){
-					if(this.processData[i].wcsj){
+				this.zongYongShi = 0;
+				for (let i = 0; this.processData.length > i; i++) {
+					if (this.processData[i].wcsj) {
 						let dateA = this.processData[i].cjsj.slice();
-						dateA = dateA.replace(/-/g,'/');
+						dateA = dateA.replace(/-/g, '/');
 						let dateB = this.processData[i].wcsj.slice();
-						dateB = dateB.replace(/-/g,'/');
+						dateB = dateB.replace(/-/g, '/');
 						dateA = new Date(dateA);
 						dateB = new Date(dateB);
 						// this.processData[i].yongShi = (new Date(this.processData[i].wcsj) - new Date(this.processData[i].cjsj))/1000;
-						console.log("dateA");
+						console.log('dateA');
 						console.log(dateA);
-						console.log("dateB");
+						console.log('dateB');
 						console.log(dateB);
-						this.processData[i].yongShi = (dateB - dateA)/1000;
+						this.processData[i].yongShi = (dateB - dateA) / 1000;
 						this.zongYongShi = this.zongYongShi + this.processData[i].yongShi;
 
 						// this.processData[i].yongShi = (this.processData[i].yongShi/60).toFixed(2) + "分钟";
-						if(this.processData[i].yongShi > 60){
-							this.processData[i].yongShi = parseInt(this.processData[i].yongShi/60) + "分钟" + this.processData[i].yongShi%60 + "秒";
-						}else{
-							this.processData[i].yongShi = this.processData[i].yongShi + "秒";
+						if (this.processData[i].yongShi > 60) {
+							this.processData[i].yongShi = parseInt(this.processData[i].yongShi / 60) + '分钟' + (this.processData[i].yongShi % 60) + '秒';
+						} else {
+							this.processData[i].yongShi = this.processData[i].yongShi + '秒';
 						}
-					}else{
+					} else {
 						this.processData[i].yongShi = null;
 					}
 				}
 				// this.zongYongShi = (this.zongYongShi/60).toFixed(2) + "分钟";
-				if(this.zongYongShi > 60){
-					this.zongYongShi = parseInt(this.zongYongShi/60) + "分钟" + this.zongYongShi%60 + "秒";
-				}else{
-					this.zongYongShi = this.zongYongShi + "秒";
+				if (this.zongYongShi > 60) {
+					this.zongYongShi = parseInt(this.zongYongShi / 60) + '分钟' + (this.zongYongShi % 60) + '秒';
+				} else {
+					this.zongYongShi = this.zongYongShi + '秒';
 				}
 				this.spyjData = [];
-				if(this.processData[3].zt){
-					if((this.processData[3].zt == 1) && this.processData[3].yjnr){
+				if (this.processData[3].zt) {
+					if (this.processData[3].zt == 1 && this.processData[3].yjnr) {
 						let spyjStr = this.processData[3].yjnr.slice();
-						spyjStr = spyjStr.split("/");
-						for(let i = 0; spyjStr.length > i; i++){
-							if(spyjStr[i]){
+						spyjStr = spyjStr.split('/');
+						for (let i = 0; spyjStr.length > i; i++) {
+							if (spyjStr[i]) {
 								this.spyjData.push(spyjStr[i]);
 							}
 						}
 					}
 				}
-				console.log("processData");
+				this.processData = this.processData.filter(val=>{return +val.sfyx==1});
+				console.log('processData');
 				console.log(this.processData);
 
 				this.ywbh = res.jbxx.ywbh;
 				this.ywmc = res.jbxx.llywmc;
-				this.hdbh = res.jbxx.hdbh
+				this.hdbh = res.jbxx.hdbh;
 				this.isLoad = false;
 				await this.$loading.hide();
-			})
+			});
 		},
 		//刷新
-		async refreshFn(){
+		async refreshFn() {
 			await this.$loading.show();
 			await this.getProcessFn();
 		},
 		//查看合同
-		goPdfViewFn(url){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
+		goPdfViewFn(url) {
+			this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
 		},
-		wqHeTong1(){
+		wqHeTong1() {
 			// let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
 			// let pdfUrlBazm = window.baseConfig.baseUrl + `/export/file/download?id=1023&qlzl=ygdj&ywbh=${this.paramData.ywbh}`
 			// console.log("pdfUrlBazm",pdfUrlBazm)
 			// this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
 			// this.dialog = true;
-			
+
 			let mbid = 1023;
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + `/export/file/download?id=${mbid}&qlzl=ygdj&ywbh=${this.paramData.ywbh}`)});
+			this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + `/export/file/download?id=${mbid}&qlzl=ygdj&ywbh=${this.paramData.ywbh}`) });
 		},
-		wqHeTong2(){
+		wqHeTong2() {
 			let mbid = 1023;
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + `/export/file/download?id=${mbid}&qlzl=dyyg&ywbh=${this.paramData.ywbh}`)});
+			this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + `/export/file/download?id=${mbid}&qlzl=dyyg&ywbh=${this.paramData.ywbh}`) });
 		},
 		//申请提取监管资金 连云港
-		goTqjgzjFn(){
+		goTqjgzjFn() {
 			window.bitPlugins.bitWebView(`http://218.92.10.26:8090/unicloudinlet.html`);
 		},
 		//
-		godbsqFn(){
-			this.$confirm('此功能正在开发中!',[{text:'知道了'}])
+		godbsqFn() {
+			this.$confirm('此功能正在开发中!', [{ text: '知道了' }]);
 			//window.bitPlugins.bitWebView(`http://218.92.10.26:8090/unicloudinlet.html`);
 		},
 
 		//支付结果状态查询
 		//支付结果状态查询
-        payReload(){
-        let data = {ywbh:this.ywbh}
-        this.$http.post('/pay/queryPayResultYwbh',data).then(res=>{
-            this.$confirm(res.msg, [
-                  {
-                    text: "确定",
-                    onPress: () => {
-						
-                    },
-                  },
-                
-                ]);
-        })
-		
-        }
+		payReload() {
+			let data = { ywbh: this.ywbh };
+			this.$http.post('/pay/queryPayResultYwbh', data).then(res => {
+				this.$confirm(res.msg, [
+					{
+						text: '确定',
+						onPress: () => {}
+					}
+				]);
+			});
+		}
 	}
 };
 </script>
 <style lang="scss" scoped>
-	.bz{
-		font-size: 17px;
-		font-weight: 600;
-		line-height: 24px;
-	}
-	.sj{
-		font-size: 15px;
-		opacity: .85;
-		margin-bottom: 6px;
-		padding: 0 3px;
-	}
-	.zw{
-		min-height: 30px;
-	}
-    .pdf-iframe{
-        width: 100%;
-        height: calc(100vh - 60px);
-        padding: 0;
-        margin: 0;
-        background-color: black;
-    }   
-	.btPosition{
-		display: block;
-		position: absolute;
-		right: 0;
-		max-width: 65%;
-	}
-	.btPosition2{
-		position: absolute;
-		right: 0;
-		// z-index: 11!important;
-	}
-	.btPositionOne{
-		position: absolute;
-		right: 0;
-		z-index: 11;
-	}
-	.btPositionNoOne{
-		position: absolute;
-		right: 0;
-		z-index: 2;
-	}
-	.speed_dial{
-		margin-top: 28px;
-		margin-right: 22px;
-		// z-index: 55!important;
-	}
-	.zzhxxStyle{
-		margin-top: 10px;
-		background-color: #66CDAA;
-	}
-	.head_line{
-		font-size: 17px;
-		margin-left: 10px;
-		height:30px;
-		line-height: 30px;
-	}
-	.payReload{
-		font-size: 14px;
-		text-decoration:underline;
-		color: #64B5F6;
-	}
+.bz {
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 24px;
+}
+.sj {
+	font-size: 15px;
+	opacity: 0.85;
+	margin-bottom: 6px;
+	padding: 0 3px;
+}
+.zw {
+	min-height: 30px;
+}
+.pdf-iframe {
+	width: 100%;
+	height: calc(100vh - 60px);
+	padding: 0;
+	margin: 0;
+	background-color: black;
+}
+.btPosition {
+	display: block;
+	position: absolute;
+	right: 0;
+	max-width: 65%;
+}
+.btPosition2 {
+	position: absolute;
+	right: 0;
+	// z-index: 11!important;
+}
+.btPositionOne {
+	position: absolute;
+	right: 0;
+	z-index: 11;
+}
+.btPositionNoOne {
+	position: absolute;
+	right: 0;
+	z-index: 2;
+}
+.speed_dial {
+	margin-top: 28px;
+	margin-right: 22px;
+	// z-index: 55!important;
+}
+.zzhxxStyle {
+	margin-top: 10px;
+	background-color: #66cdaa;
+}
+.head_line {
+	font-size: 17px;
+	margin-left: 10px;
+	height: 30px;
+	line-height: 30px;
+}
+.payReload {
+	font-size: 14px;
+	text-decoration: underline;
+	color: #64b5f6;
+}
 </style>
