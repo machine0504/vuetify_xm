@@ -9,6 +9,7 @@
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test3">分享测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test4">app更新及定位测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test5">commjs测试</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test6">alert定位</v-btn>
   </v-container>
 </template>
 <script>
@@ -387,6 +388,9 @@ export default {
 			// }).catch(err=>{
 			// 	alert(JSON.stringify(err))
 			// })
+		},
+		test6(){
+			alert(this.$bit.storage.getItem('AmapLocation'))
 		}
   },
 };
