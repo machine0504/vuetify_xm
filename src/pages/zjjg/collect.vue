@@ -301,7 +301,6 @@
 import lpb from '@/components/modules/lpb.vue';
 import { nameExit } from '@/pages/apply/name';
 import { formRules } from '@/common/validate-rules.js';
-import provinceList from '@/common/address';
 import btn from '@/components/modules/btn';
 import addRess from '@/components/address/index';
 import upLoad from '@/components/uploads/zjdata';
@@ -326,14 +325,6 @@ export default {
 			zjlbData:[],
 			confirmData:{},
 			modulesData: {},
-            provinceData: [],
-			cityData: [],
-			areaData: [],
-            area:{
-                lxs:'江苏省',
-                lxshi:'盐城市',
-                lxqx:'亭湖区'
-            },
 			ywData:{
 				hd:{},
 				jd_gr:[],
@@ -385,7 +376,6 @@ export default {
 					await this.xzqhByBdcdyh(async()=>{
 						await this.getZjlbFn(async ()=>{
 							this.btnTypeFn()
-							this.provinceData = provinceList.provinceList;
 						})
 					})
 				})
@@ -454,38 +444,6 @@ export default {
 			if (callback) {
 				callback();
 			}
-		},
-		selectProvince(provinceValue) {
-			this.cityData = [];
-			this.zjjg.lxshi = null;
-			this.areaData = [];
-			this.zjjg.lxqx = null;
-			for (let i = 0; this.provinceData.length > i; i++) {
-				if (this.provinceData[i].name == provinceValue) {
-					this.cityData = this.provinceData[i].cityList;
-				}
-			}
-			this.zjjg.lxshi = this.cityData[0].name;
-			this.selectCity(this.cityData[0].name)
-		
-		},
-		selectCity(cityVaule) {
-			this.areaData = [];
-			for (let i = 0; this.cityData.length > i; i++) {
-				if (this.cityData[i].name == cityVaule) {
-					this.areaData = this.cityData[i].areaList;
-				}
-			}
-			if (this.areaData.length>0) {
-				if(this.areaData[0]){
-					this.selectLxqx( this.areaData[0]);
-				}else{
-					this.selectLxqx(cityVaule)
-				}
-			}
-		},
-        selectLxqx(lxqxVaule){
-			this.zjjg.lxqx = lxqxVaule;
 		},
 		//按钮判断
 		btnTypeFn(){
