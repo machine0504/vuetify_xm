@@ -21,7 +21,7 @@
         <div class='content-box'>
 
             <!-- 右侧浮动区域 -->
-            <div class='right-hover' v-if="dqCity.indexOf('盐城')!=-1">
+            <div class='right-hover topxu' v-if="dqCity.indexOf('盐城')!=-1">
                 <div class='weixin'>
                     <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-account-group</v-icon></div>
                     <div class='text'>微信公众号</div>
@@ -847,5 +847,12 @@ html{
      font-size: 30px;
       color: #999;
       margin-left: 6px;
+  }
+  @media screen and (max-width: 1400px){
+      .topxu{
+          z-index: 20;
+          left:20px;
+        
+      }
   }
 </style>
