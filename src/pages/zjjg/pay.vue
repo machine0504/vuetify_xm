@@ -613,12 +613,12 @@ export default {
 							});
 							this.zhuang.forEach((item, index) => {
 								this.zhuang[index].sqzcjy = this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
-								this.zhuang[index].bqzcjy = this.zhuang[index].bqzcjy ? this.zhuang[index].bqzcjy : this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
+								this.zhuang[index].bqzcjy = this.zhuang[index].bqzcjy==0||this.zhuang[index].bqzcjy ? this.zhuang[index].bqzcjy : this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
 								this.ywData.yd_f.zhlist.forEach(itemt => {
 									if (item.zl == itemt.zl && itemt.zjlb == '非重点') {
 										this.zhuang[index].feisqzcjy = itemt.sqzcjy ? itemt.sqzcjy : 0;
 										this.zhuang[index].feibqzcfs = itemt.bqzcfs;
-										this.zhuang[index].feibqzcjy = itemt.bqzcjy ? itemt.bqzcjy : itemt.sqzcjy ? itemt.sqzcjy : 0;
+										this.zhuang[index].feibqzcjy = itemt.bqzcjy==0||itemt.bqzcjy? itemt.bqzcjy : itemt.sqzcjy ? itemt.sqzcjy : 0;
 									}
 								});
 							});
