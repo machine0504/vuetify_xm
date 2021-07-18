@@ -263,6 +263,11 @@ let ysxxItems = [
     {name: '债务履行期限', id: 'ysxx#zwlxqx'},
     {name: '监管银行', id: 'ysxx#jgyhqc'},
 	{name: '前期物业服务单位', id: 'ysxx#wyfwqy'},
+	{name: '委托销售经纪机构', id: 'ysxx#wtxsjgqc'},
+	{name: '委托销售经纪机构证件号码', id: 'ysxx#wtxsjgzjhm'},
+	{name: '委托销售经纪机构通讯地址', id: 'ysxx#wtxsjgdz'},
+	{name: '委托销售经纪机构法定代表人', id: 'ysxx#wtxsjgfrqc'},
+	{name: '委托销售经纪机构法定代表人电话', id: 'ysxx#wtxsjgfrdh'},
 ]
 
 let zjtgItems = [
