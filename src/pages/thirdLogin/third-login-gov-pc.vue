@@ -340,14 +340,12 @@ export default {
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
             this.$store.commit("isToken", res);
-            //依据本地配置参数，跳转不同首页
-          
               this.$http.get("/v1/user/getSession").then(res => {
-                this.userid = res.userid;
-              });
-            
-              this.$router.push("/govlogintuser");
-            
+                //存到vuex
+                res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                this.$store.commit("userInfo/set", res);     
+                this.$router.push("/govlogintuser");
+              });      
           })
     },
     async logintwo(){
