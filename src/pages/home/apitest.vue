@@ -390,23 +390,7 @@ export default {
 			// })
 		},
 		test6(){
-			let config = {
-			  // ios配置
-			  locationTimeout: 10, // 定位Timeout(s)
-			  reGeocodeTimeout: 10, // 地址信息Timeout(s)
-			  iosAccuracy: 1000, // 精确度(m)
-			  distanceFilter: 10, // 连续定位最小位移(m)
-			  watchWithReGeocode: false, // 连续定位是否返回地址信息
-			  iosBackground: true, // 后台定位
-			  // android配置
-			  interval: 2000, // 连续定位时间间隔（ms）
-			  androidAccuracy: 1, // 精确度 0. Battery_Saving 1. Hight_Accuracy, 2. Device_Sensors
-			  needAddress: true // 是否返回地址信息
-			}
-			window.AmapLocation.getCurrentPosition(config,res=>{
-				alert(res);
-				alert(JSON.stringify(res));
-			})
+			alert(this.$bit.storage.getItem('amapLocation'))
 		}
   },
 };

@@ -14,7 +14,7 @@
 			   color="indigo">
 			返回
 		</v-btn>
-
+        <HtContent_cqclf  ref="childRules" v-if="collb=='cqclf'&&isyl=='false'" v-model="htnr" />
 		<HtContent_lygclf ref="childRules" v-if="collb=='lygclf'&&isyl=='false'" v-model="htnr" />
 		<HtContent_ycclf ref="childRules" v-if="collb=='ycclf'&&isyl=='false'" v-model="htnr" :paramData="paramData" />
 
@@ -32,6 +32,7 @@
 	} from './htcolCfg'
 	import HtContent_lygclf from './HtContent_lygclf'
 	import HtContent_ycclf from './HtContent_ycclf'
+	import HtContent_cqclf from './HtContent_ycclf'
 	import {
 		queryContractColByYwbh,
 		saveContractColData,
@@ -60,6 +61,7 @@
 		components: {
 			HtContent_lygclf,
 			HtContent_ycclf,
+			HtContent_cqclf,
 			htwh
 		},
 		data() {
