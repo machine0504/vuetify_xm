@@ -156,19 +156,9 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input auto-grow label="项目监管协议编号" v-model="ywData.yd_f.jgxybh" disabled></bit-input>
 											</v-col>
-
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input auto-grow label="项目监管资账号" v-model="ywData.yd_f.jgzjzh" disabled></bit-input>
 											</v-col>
-											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow uppercase label="项目上期支出结余" suffix="万元" v-model="ywData.yd_f.sqzcjy" disabled></bit-input-2>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow uppercase  label="项目本期支出" v-model="ywData.yd_f.bqzcfs" suffix="万元" disabled></bit-input-2>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input-2 auto-grow uppercase label="项目本期支出结余" v-model="ywData.yd_f.bqzcjy"  suffix="万元" disabled></bit-input-2>
-											</v-col> -->
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -184,7 +174,7 @@
 								</div>
 								<div class="modules-content mt-2" :key="'indext2_'+indext">
 									<v-card outlined>
-										<v-card-text class="pa-1 pb-3 pt-1">
+										<v-card-text class="pa-1 pb-1 pt-1">
 											<v-row class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.lh" label="幢号" disabled></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.zl" label="幢坐落" disabled></bit-input></v-col>
@@ -203,7 +193,7 @@
 														:disabled="!canEditFn()"
 													></v-select>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<v-select
 														class="bit-select-com bit-multiple-select-com"
 														label="付款用途"
@@ -215,8 +205,8 @@
 														itemValue="id"
 														:disabled="!canEditFn()"
 													></v-select>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												</v-col> -->
+												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="收款企业全称" v-model="zh.skdwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -224,7 +214,7 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdwyhzh" auto-grow label="收款企业账号"></bit-input>
-												</v-col>
+												</v-col> -->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="网签合同总金额"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow uppercase label="幢监管金额" v-model="zh.jgzjzje" disabled suffix="万元"></bit-input>
@@ -267,20 +257,51 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled required uppercase v-model="zh.feibqzcjy" auto-grow suffix="万元" label="本次剩余非重点监管资金额"></bit-input>
 												</v-col>
-												<!-- 户数据 楼盘表 -->
-												<!-- <template>
-													<div class="modules-content ma-1">
-														<v-card outlined>
-															<v-card-text class="pa-1 pb-3 pt-1">
-																<v-row class="pa-0 ma-0">
-																	<lpb type="read" :data="$bit.housesGroupFn(zh.hlist)" tip="点击房号可查看详细" :tipzd="LouPanBiaoHu"></lpb>
-																</v-row>
-															</v-card-text>
-														</v-card>
-													</div>
-												</template> -->
 											</v-row>
 										</v-card-text>
+										<!-- 收款企业 -->
+										<template>
+											<div class="px-3 pb-1">
+												<bit-title title="收款企业">
+													<template slot="btn" v-if="canEditFn()">
+														<v-btn title="添加" class="add-btn px-0 " depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+													</template>
+												</bit-title>
+												<v-card outlined>
+													<div class="del-btn-div" v-if="canEditFn()">
+														<v-btn title="移除" class="del-btn" depressed text color="error"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+													</div>
+													<v-card-text class="pa-1 pb-3 pt-1">
+														<v-row class="pa-0 ma-0">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																<bit-select
+																	:disabled="!canEditFn()"
+																	label="付款用途"
+																	v-model="zh.fkyt"
+																	:items="fkytArr"
+																	itemText="dickey"
+																	itemValue="id"
+																	returnItem
+																	noDefault
+																></bit-select>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																<bit-input auto-grow label="收款企业全称" v-model="zh.skdwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																<bit-select :rules="formRules.NOEmpty" v-model="zh.skdwkhh" :items="yinhang" :disabled="!canEditFn()" itemText="dwqch" itemValue="dwxh" label="收款企业开户行"></bit-select>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																<bit-input :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdwyhzh" auto-grow label="收款企业账号"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																<bit-input :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdwyhzh" auto-grow label="收款金额" suffix="万元"></bit-input>
+															</v-col>
+														</v-row>
+													</v-card-text>
+												</v-card>
+											</div>
+										</template>
 									</v-card>
 								</div>
 							</template>
@@ -308,7 +329,6 @@
 </template>
 
 <script>
-//import lpb from '@/components/modules/lpb.vue';
 import { nameExit } from '@/pages/apply/name';
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
@@ -897,6 +917,29 @@ export default {
 }
 .modules-content {
 	width: 100%;
+	margin-top: 4px;
+	margin-bottom: 8px;
+	position: relative;
+}
+.add-btn {
+	min-width: initial !important;
+	padding: 0 !important;
+	margin-right: 4px;
+}
+.del-btn-div {
+	width: 100%;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	margin-bottom: -12px;
+}
+.del-btn {
+	position: relative;
+	right: 9px;
+	top: 2px;
+	z-index: 1;
+	min-width: initial !important;
+	padding: 0 !important;
 }
 .select-title {
 	height: 44px;
