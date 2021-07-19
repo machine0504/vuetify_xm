@@ -44,7 +44,6 @@
 import { zy_query } from "@/apis/ctt-yw/zy.js";
 export default {
   data: () => ({
-		grInfo: {},
     src: require("../../assets/buyInBg.png"),
     items: [],
     //单位信息修改参数
@@ -55,7 +54,6 @@ export default {
     cordova: "",
   }),
   async created() {
-		this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
     this.dqversion = this.$store.getters["appBar/get"].version.dqversion;
     this.fwversion = this.$store.getters["appBar/get"].version.fwversion;
     this.cordova = window.cordova;
@@ -78,9 +76,6 @@ export default {
         },
         { text: "退出登录", icon: "mdi-handball", to: "" },
       ];
-			if(this.grInfo.zjhm=='513021198907262174'){
-				this.items.push({ text: "APITEST", icon: "mdi-handball", to: "/apitest" })
-			}
     } else {
       this.items = [
         { text: "返回首页", icon: "mdi-home", to: "/index" },
