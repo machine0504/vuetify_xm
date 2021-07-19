@@ -685,87 +685,29 @@ export default {
 				}
 			});
 		},
-		//获取流程
+		//获取流程 申请 受理 交款 审批 出证
 		async getProcessFn() {
 			await this.$api.getProcess({ ywbh: this.paramData.ywbh }).then(async res => {
 				console.log(res);
-				for (let i = 0; res.ywlc.length > i; i++) {
-					if (res.ywlc[i].hdmc == '申请') {
-						this.processData[0] = JSON.parse(JSON.stringify(res.ywlc[i]));
-						this.processData[0].sfyx = '1';
-						this.processData[0].yjnr = '';
-					}
-					if (res.ywlc[i].hdmc == '交款') {
-						this.processData[2] = JSON.parse(JSON.stringify(res.ywlc[i]));
-						this.processData[2].sfyx = '1';
-						this.processData[2].yjnr = '';
-					}
-					if (res.ywlc[i].hdmc == '出证') {
-						this.processData[4] = JSON.parse(JSON.stringify(res.ywlc[i]));
-						this.processData[4].sfyx = '1';
-						this.processData[4].yjnr = '';
-					}
-					if (res.ywlc[i].hdmc == '受理') {
-						//交易受理
-						this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
-						this.processData[1].sfyx = '1';
-						this.processData[1].yjnr = '';
-					}
-					if (res.ywlc[i].hdmc == '审批') {
-						//登记审批
-						this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
-						this.processData[3].sfyx = '1';
-						this.processData[3].yjnr = '';
-					}
-					if (res.ywlc[i].hdmc == '审核') {
-						//审核
-						this.processData[5] = JSON.parse(JSON.stringify(res.ywlc[i]));
-						this.processData[5].sfyx = '1';
-						this.processData[5].yjnr = '';
-					}
-					if (res.ywlc[i].hdmc == '初审') {
-						//初审
-						this.processData[6] = JSON.parse(JSON.stringify(res.ywlc[i]));
-						this.processData[6].sfyx = '1';
-						this.processData[6].yjnr = '';
-					}
-				}
+				this.processData = res.ywlc;
+				this.processData.forEach(val=>{
+					val.yjnr = '';
+					val.sfyx = '1';
+				})
 				res.ywrz = res.ywrz.sort((a, b) => {
 					return new Date(a.cjsj) - new Date(b.cjsj);
 				});
 				console.log(res.ywrz);
-				for (let i = 0; res.ywrz.length > i; i++) {
-					if (res.ywrz[i].hdmc == '申请' && res.ywrz[i].zt == 1) {
-						this.processData[0].yjnr = res.ywrz[i].yjnr + ' ';
+				res.ywrz.forEach(val=>{
+					if(+val.zt == 1){
+						this.processData[this.getIndex(val.hdmc)].yjnr = val.yjnr+'';
 					}
-					if (res.ywrz[i].hdmc == '交款' && res.ywrz[i].zt == 1) {
-						this.processData[2].yjnr = res.ywrz[i].yjnr + ' ';
-					}
-					if (res.ywrz[i].hdmc == '出证' && res.ywrz[i].zt == 1) {
-						this.processData[4].yjnr = res.ywrz[i].yjnr + ' ';
-					}
-					if (res.ywrz[i].hdmc == '受理' && res.ywrz[i].zt == 1) {
-						//交易受理
-						this.processData[1].yjnr = res.ywrz[i].yjnr + ' ';
-					}
-					if (res.ywrz[i].hdmc == '审批' && res.ywrz[i].zt == 1) {
-						//登记审批
-						this.processData[3].yjnr = res.ywrz[i].yjnr + ' ';
-					}
-					if (res.ywrz[i].hdmc == '审核' && res.ywrz[i].zt == 1) {
-						//审核
-						this.processData[5].yjnr = res.ywrz[i].yjnr + ' ';
-					}
-					if (res.ywrz[i].hdmc == '初审' && res.ywrz[i].zt == 1) {
-						//审核
-						this.processData[6].yjnr = res.ywrz[i].yjnr + ' ';
-					}
-				}
-				if (window.baseConfig.versionType.indexOf('北海') !== -1 && this.processData[0].zt == 0 && !this.processData[0].tips) {
+				})
+				if (window.baseConfig.versionType.indexOf('北海') !== -1 &&this.getIndex('申请')>0&& this.processData[this.getIndex('申请')].zt == 0 && !this.processData[this.getIndex('申请')].tips) {
 					for (let i = 0; res.ywrz.length > i; i++) {
 						if (res.ywrz[i].tjfx == '打回') {
 							//是否打回
-							this.processData[0].tips = res.ywrz[i].yjnr.replace('网签备案系统', '');
+							this.processData[this.getIndex('申请')].tips = res.ywrz[i].yjnr.replace('网签备案系统', '');
 							break;
 						}
 					}
@@ -804,9 +746,9 @@ export default {
 					this.zongYongShi = this.zongYongShi + '秒';
 				}
 				this.spyjData = [];
-				if (this.processData[3].zt) {
-					if (this.processData[3].zt == 1 && this.processData[3].yjnr) {
-						let spyjStr = this.processData[3].yjnr.slice();
+				if (this.getIndex('审批')>0&&this.processData[this.getIndex('审批')].zt) {
+					if (this.processData[this.getIndex('审批')].zt == 1 && this.processData[this.getIndex('审批')].yjnr) {
+						let spyjStr = this.processData[this.getIndex('审批')].yjnr.slice();
 						spyjStr = spyjStr.split('/');
 						for (let i = 0; spyjStr.length > i; i++) {
 							if (spyjStr[i]) {
@@ -825,6 +767,14 @@ export default {
 				this.isLoad = false;
 				await this.$loading.hide();
 			});
+		},
+		//根据业务名称 查找ywlc index
+		getIndex(lcmc){
+			if(this.processData.length>0){
+				return this.processData.findIndex(val=>val.hdmc&&val.hdmc==lcmc);
+			}else{
+				return -1;
+			}	
 		},
 		//刷新
 		async refreshFn() {
