@@ -120,17 +120,9 @@
 									<div v-for="(jsxm, index) in jsxmData" :key="'index2_' + index">
 										<v-card outlined >
 											<v-card-text class="pa-2 pb-3 pt-1">
-												<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+												<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 												<v-row class="pa-0 ma-0">
 													
-													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-select label="省" v-model="xms"    :items="[{dickey:'江苏省',dicvalue:'江苏省'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-select label="市" v-model="xmshi"    :items="[{dickey:'盐城市',dicvalue:'盐城市'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="区县"   v-model="jsxm.qx" clearable auto-grow></bit-input></v-col>
-													 -->
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目坐落编制单位"   v-model="jsxm.xmzlbzdw" :items="$selectList.xmzlbzdw" item-text="dickey" item-value="dickey"></bit-select></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落"  disabled v-model="jsxm.xmzl" clearable auto-grow></bit-input></v-col>
@@ -221,7 +213,7 @@
 								<div v-for="(jsxm, index) in jsxmData" :key="'index6_' + index">
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
-											<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+											<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 											<v-row class="pa-0 ma-0">
 												
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -341,7 +333,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'index8_' + index">
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 										
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -419,7 +411,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'index11_' + index">
 								<v-card outlined>
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -618,7 +610,7 @@
 								<div v-for="(jsxm, index) in jsxmData" :key="'index14_' + index">
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
-											<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+											<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 											<v-row class="pa-0 ma-0">
 												
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -718,7 +710,7 @@
 								<div v-for="(jsxm, index) in jsxmData" :key="'index16_' + index">
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
-											<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+											<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 											<v-row class="pa-0 ma-0">
 												
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -992,7 +984,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'index18_' + index">
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -1069,7 +1061,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'inde20_' + index">
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -1131,7 +1123,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'index22_' + index">
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 										
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -1185,7 +1177,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'index24_' + index">
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -1437,8 +1429,6 @@ export default {
 			itemsFWXX:{
 			  ywxl:"",
 			},
-			xms:"江苏省",
-			xmshi:"盐城市",
 			allurl:'',
 			lh:"", 
 			dialog_xiazai:false,
@@ -1626,6 +1616,7 @@ export default {
 		if ((apply != 'NoRefresh')||(grInfo.zjhm != this.grInfo.zjhm) || (this.ywxh + '' != this.$route.query.ywxh + '')) {
 			this.grInfo = grInfo;
 			this.xmData=this.$route.query.xmData;
+			console.log("初始化建设项目信息=====",this.xmData)
 			await this.init1();
 		}else if(this.ywbh){
 			this.queryhtpageFn();
@@ -1836,37 +1827,17 @@ export default {
 			}
 			
 		},
-
-		//区域联动
-		areaChangeFn(data){
+		async xzqhByBdcdyh(){
 			for(let l = 0;this.jsxmData.length > l; l++){
-				this.jsxmData[l].sheng = data.sheng;
-				this.jsxmData[l].shi = data.shi;
-				this.jsxmData[l].qx = data.qx;
+				console.log('行政区划1',this.jsxmData[l].qx);
+				if(this.jsxmData[l].qx&&this.jsxmData[l].qx.length==6&&typeof +this.jsxmData[l].qx == 'number'){
+					this.jsxmData[l].sheng = this.jsxmData[l].qx.substring(0,2)+'0000';
+					this.jsxmData[l].shi = this.jsxmData[l].qx.substring(0,4)+'00';
+					this.jsxmData[l].qx = this.jsxmData[l].qx.substring(0,6)+'';
+				}
 			}
 		},
-		//不动产单元号查询省/市/区县
-		async xzqhByBdcdyh(bdcdjdydm){
-			await this.$api.xzqhByBdcdyh({bdcdyh:bdcdjdydm}).then(res=>{
-				console.log('行政区划1',this.jsxmData);
-				for(let l = 0;this.jsxmData.length > l; l++){
-					console.log('行政区划进循环',this.jsxmData[l]);
-					if(this.jsxmData[l].qx&&this.jsxmData[l].qx.length==6&&typeof +this.jsxmData[l].qx == 'number'){
-						console.log('行政区划=已经查到',this.jsxmData[l]);
-						this.jsxmData[l].sheng = this.jsxmData[l].qx.substring(0,2)+'0000';
-						this.jsxmData[l].shi = this.jsxmData[l].qx.substring(0,4)+'00';
-						this.jsxmData[l].qx = this.jsxmData[l].qx.substring(0,6)+'';
-					}else{
-						console.log('行政区划=未查到',this.jsxmData[l]);
-						this.jsxmData[l].sheng = res.sh1dm?res.sh1dm:'';
-						this.jsxmData[l].shi = res.sh2dm?res.sh2dm:'';
-						this.jsxmData[l].qx = res.qxdm?res.qxdm:'';
-					}
-				}
-			}).catch(err=>{
-				
-			})
-		},
+
 		async getBusinessData(dwlb,dwqch,zjlb,zjhm){
 			this.jdrDataz=[];
 			await this.$http.post("getBusinessData", {"dwlb":dwlb,"dwqch":dwqch,"zjlb":zjlb,"zjhm": zjhm}).then(async res => {
@@ -1933,8 +1904,8 @@ export default {
 				let s = this.xmData; 
 				s.xh = null;
 				this.jsxmData = [s];
-				console.log(this.jsxmData)
-				console.log(this.zhlist)
+				console.log("建设项目信息=====",this.jsxmData)
+				console.log("幢信息====",this.zhlist)
 			}
 			var a;
 			for(let i = 0; this.zhlist.length > i; i++){
@@ -2522,7 +2493,7 @@ export default {
 					}
 				}
 				//行政区划
-				this.xzqhByBdcdyh(hxx.hdjdydm);
+				
 				/* for(let i = 0; this.zhlist.length > i; i++){
 					this.ghbmxmmc=this.zhlist[0].xmmc;
 					this.ghbmlh=this.zhlist[0].lh;
@@ -2549,6 +2520,7 @@ export default {
 				this.gytdData=res1.businessinfo.ysfaInfo.ystdz;
 				this.ysjbqkData=res1.businessinfo.ysfaInfo.ysjbqk;
 				
+				this.xzqhByBdcdyh();
 			    //个人处理
 				if(res1.businessinfo.ysfaInfo.grList){
 					for(let i = 0; res1.businessinfo.ysfaInfo.grList.length > i; i++){
