@@ -245,6 +245,25 @@ export default {
 		
 	},
 	async mounted() {
+		//获取定位
+		if(window.AmapLocation&&window.AmapLocation.getCurrentPosition){
+			let config = {
+			  // ios配置
+			  locationTimeout: 10, // 定位Timeout(s)
+			  reGeocodeTimeout: 10, // 地址信息Timeout(s)
+			  iosAccuracy: 1000, // 精确度(m)
+			  distanceFilter: 10, // 连续定位最小位移(m)
+			  watchWithReGeocode: false, // 连续定位是否返回地址信息
+			  iosBackground: true, // 后台定位
+			  // android配置
+			  interval: 2000, // 连续定位时间间隔（ms）
+			  androidAccuracy: 1, // 精确度 0. Battery_Saving 1. Hight_Accuracy, 2. Device_Sensors
+			  needAddress: true // 是否返回地址信息
+			}
+			window.AmapLocation.getCurrentPosition(config,async res=>{
+				await localStorage.setItem('amapLocation',res.adCode);
+			})
+		}
 		if(localStorage.getItem('_fromLogin')=='/govlogin?suxiaodeng=1'){
 			this.isShowSuxiaodeng = true
 		}
