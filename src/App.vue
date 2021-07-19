@@ -260,8 +260,8 @@ export default {
 			  androidAccuracy: 1, // 精确度 0. Battery_Saving 1. Hight_Accuracy, 2. Device_Sensors
 			  needAddress: true // 是否返回地址信息
 			}
-			window.AmapLocation.getCurrentPosition(config,res=>{
-				localStorage.setItem('amapLocation',res.adCode);
+			window.AmapLocation.getCurrentPosition(config,async res=>{
+				await localStorage.setItem('amapLocation',res.adCode);
 			})
 		}
 		if(localStorage.getItem('_fromLogin')=='/govlogin?suxiaodeng=1'){
