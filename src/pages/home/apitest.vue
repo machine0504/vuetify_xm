@@ -9,7 +9,8 @@
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test3">分享测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test4">app更新及定位测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test5">commjs测试</v-btn>
-    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test6">alert定位</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test6">alert定位1</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test7">alert定位2</v-btn>
   </v-container>
 </template>
 <script>
@@ -391,6 +392,24 @@ export default {
 		},
 		test6(){
 			alert(this.$bit.storage.getItem('amapLocation'))
+		}
+		async test7(){
+			let config = {
+			  // ios配置
+			  locationTimeout: 10, // 定位Timeout(s)
+			  reGeocodeTimeout: 10, // 地址信息Timeout(s)
+			  iosAccuracy: 1000, // 精确度(m)
+			  distanceFilter: 10, // 连续定位最小位移(m)
+			  watchWithReGeocode: false, // 连续定位是否返回地址信息
+			  iosBackground: true, // 后台定位
+			  // android配置
+			  interval: 2000, // 连续定位时间间隔（ms）
+			  androidAccuracy: 1, // 精确度 0. Battery_Saving 1. Hight_Accuracy, 2. Device_Sensors
+			  needAddress: true // 是否返回地址信息
+			}
+			await window.AmapLocation.getCurrentPosition(config,res=>{
+				alert(res.adCode+'');
+			})
 		}
   },
 };
