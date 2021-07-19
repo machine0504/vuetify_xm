@@ -224,11 +224,11 @@
 			</template>
              <!-- 房源发布 -->
 			  <template>
-				<v-tab href="#tab_bdc_1" key="tab_bdc_1" title="不动产">
-					<span>不动产信息</span>
-					<span class="bit-hidden">{{initTabFn(`tab_bdc_1`)}}</span>
+				<v-tab href="#tab_fangyuan" key="tab_fangyuan" title="房源发布">
+					<span>房源发布</span>
+					<span class="bit-hidden">{{initTabFn(`tab_fangyuan`)}}</span>
 				</v-tab>
-				<v-tab-item value="tab_bdc_1" key="tab_bdc_1">
+				<v-tab-item value="tab_fangyuan" key="tab_fangyuan">
 					<div class="modules-div">
 					  <div class="modules-div">
 						   <div class="bit-title">
@@ -270,7 +270,7 @@
 				</v-tab-item>
 			</template>
 			<!-- 委托协议 -->
-			<template>
+			<!-- <template>
 				<v-tab href="#tab_xy_1" key="tab_xy_1" title="委托协议">
 					<span>委托协议</span>
 					<span class="bit-hidden">{{initTabFn(`tab_xy_1`)}}</span>
@@ -278,7 +278,7 @@
 				<v-tab-item value="tab_xy_1" key="tab_xy_1">
 					<div id='pdf' class='pdf-box'></div>
 				</v-tab-item>
-			</template>
+			</template> -->
 			<!-- 测试协议 -->
 			<template>
 				<v-tab href="#tab_ht_1" key="tab_ht_1" title="委托协议">
@@ -328,7 +328,9 @@ import axios from 'axios';
 import htyl from '@/pages/pdfView/pdfView.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: {btn,scan,upLoad,htyl},
+	components: {btn,scan,upLoad,
+	htyl
+	},
     name:'detail_clf_fb',
     data(){
         return {
@@ -502,9 +504,10 @@ export default {
 					  })
 					  if(this.infoObj.hd.hdwzh=='尾活动'){
                          this.initerweima()
-						 this.initHT()
+					      
 						 this.showcrod =true
 					  }
+					  	 this.initHT()
 					  this.budongchan =  this.infoObj.yd_f.zhlist[0].hlist[0]
 					  }catch(e){
 
