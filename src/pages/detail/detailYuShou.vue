@@ -434,7 +434,7 @@
 								<bit-title :title="`项目-幢-销售计划`+(+index+1)" ></bit-title>
 							</div>
 							<v-card outlined>
-								<v-card-text class="pa-2 pb-3 pt-1">
+								<v-card-text class="pa-2 pb-2 pt-1">
 									<v-row class="pa-0 ma-0">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input label="幢号" disabled v-model="xsjh.lh" auto-grow clearable></bit-input>
@@ -451,7 +451,7 @@
 											 item-value="dickey"></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select label="销售方式" :disabled="!canEdit" v-model="xsjh.xsfs"
+											<bit-select label="销售方式" :disabled="!canEdit" v-model="xsjh.xsfs" @change="xsfsChangeFn($event,xsjh.xsfs,index)"
 											 :items="$selectList.xsfs" item-text="dickey" item-value="dickey"></bit-select>
 										</v-col>
 									</v-row>
@@ -1806,73 +1806,53 @@ export default {
 			}
 		},
 		//销售方式改变
-		// async xsfsChangeFn(e, param,lh) {
-		// 	console.log("销售方式", param);
-		// 	if (param == "自销") {
-		// 		for(let l = 0;this.zhlist.length > l; l++){
-		// 			if(this.zhlist[l].lh==lh){
-		// 				this.isZXappear = true;
-		// 				this.isDXappear = false;
-		// 				console.log('切换',this.zxdw[0]);
-		// 				if(!this.zxdw[0].zxfzr_gr[0]){
-		// 					this.zxdw[0].zxfzr_gr=[{
-		// 						grxh:'',
-		// 						grlb: "自销负责人",
-		// 						lx:{
-		// 							yddhhm:''
-		// 						}
-		// 					}]
-		// 				}
-		// 			}
-		// 		}
-		// 	} else if (param == "代销") {
-		// 		for(let l = 0;this.zhlist.length > l; l++){
-		// 			if(this.zhlist[l].lh==lh){
-		// 				this.isZXappear = false;
-		// 				this.isDXappear = true;
-		// 				console.log('代销单位',this.dxdw);
-		// 				if(!this.dxdw[0]){
-		// 					this.dxdw=[{
-		// 						dwlb: "代销单位",
-		// 						lx: {
-		// 							lxxxdz:'',
-		// 							yddhhm:''
-		// 						},
-		// 						dxfr_gr: {
-		// 							grlb: "代销法人",
-		// 							lx: {
-		// 								yddhhm:''
-		// 							}
-		// 						},
-		// 						dxfzr_gr: [{
-		// 							grxh:'',
-		// 							grlb: "代销负责人",
-		// 							lx: {
-		// 								yddhhm:''
-		// 							}
-		// 						}]
-		// 					}]
-		// 				}
-		// 				if(this.dxdw[0].dxfzr_gr.length==0){
-		// 					this.dxdw[0].dxfzr_gr=[{
-		// 						grxh:'',
-		// 						grlb: "代销负责人",
-		// 						lx: {
-		// 							yddhhm:''
-		// 						}
-		// 					}]
-		// 				}
-		// 			}
-		// 		}
-		// 	} else if (param == "联合销售") {
-		// 		for(let l = 0;this.zhlist.length > l; l++){
-		// 			if(this.zhlist[l].lh==lh){
-		// 				this.isZXappear = true;
-		// 				this.isDXappear = true;
-		// 			}
-		// 		}
-		// 	}
-		// },
+		async xsfsChangeFn(e, param,i) {
+			console.log("销售方式", param);
+			if (param == "自销") {
+				if(!this.xszhlist[i].zxdw[0].zxfzr_gr[0]){
+					this.xszhlist[i].zxdw[0].zxfzr_gr=[{
+						grxh:'',
+						grlb: "自销负责人",
+						lx:{
+							yddhhm:''
+						}
+					}]
+				}
+			} else if (param == "代销") {
+				if(!this.xszhlist[i].dxdw[0]){
+					this.xszhlist[i].dxdw=[{
+						dwlb: "代销单位",
+						lx: {
+							lxxxdz:'',
+							yddhhm:''
+						},
+						dxfr_gr: {
+							grlb: "代销法人",
+							lx: {
+								yddhhm:''
+							}
+						},
+						dxfzr_gr: [{
+							grxh:'',
+							grlb: "代销负责人",
+							lx: {
+								yddhhm:''
+							}
+						}]
+					}]
+				}
+				if(this.xszhlist[i].dxdw[0].dxfzr_gr.length==0){
+					this.xszhlist[i].dxdw[0].dxfzr_gr=[{
+						grxh:'',
+						grlb: "代销负责人",
+						lx: {
+							yddhhm:''
+						}
+					}]
+				}
+				
+			} 
+		},
 		//添加人
 		 addNew(value,zindex,zzindex,zzzindex) {
 			if (value == 1) {
@@ -1953,8 +1933,6 @@ export default {
 					}, ]);
 				}
 			}
-			
-			
 			
 		},
 	
@@ -3023,10 +3001,30 @@ export default {
 		margin-bottom: 20px;
 	}
 	.modules-content {
-		//margin: 8px auto;
-		width:100%;
+		width: 100%;
+		margin-top: 4px;
+		margin-bottom: 8px;
 		position: relative;
-		margin-bottom: 100px;
+	}
+	.add-btn {
+		min-width: initial !important;
+		padding: 0 !important;
+		margin-right: 4px;
+	}
+	.del-btn-div {
+		width: 100%;
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+		margin-bottom: -12px;
+	}
+	.del-btn {
+		position: relative;
+		right: 9px;
+		top: 2px;
+		z-index: 1;
+		min-width: initial !important;
+		padding: 0 !important;
 	}
 	.step-tools{
 		position: fixed;
