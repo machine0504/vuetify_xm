@@ -344,6 +344,7 @@ export default {
 					this.$store.commit("userInfo/set", zhlist);//将勾选的房屋存到storage里面
 					if(this.ywxh=='15781'){
 						console.log("this.ywxh",this.ywxh)
+						console.log("建设项目序号",this.jsxmxx)
 						this.$router.push({
 							path: "/applyYuShou",
 							query:{ ywxh:this.ywxh,kfdwmc:this.kfdwmc,jsxmxx: this.jsxmxh,xmData:this.paramData.xmData}

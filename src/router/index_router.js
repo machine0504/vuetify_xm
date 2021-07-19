@@ -133,5 +133,10 @@ export default [{
         name: 'dtyq/yq',
         component: () => import('@/pages/dtyq/yq'),
     },
+    {
+        path: '/dtyq/ziduan',
+        name: 'dtyq/ziduan',
+        component: () => import('@/pages/dtyq/ziDuan')
+    }
 
 ]

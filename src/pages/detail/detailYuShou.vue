@@ -123,7 +123,7 @@
 									<div v-for="(jsxm, index) in jsxmData" :key="'index2_' + index">
 										<v-card outlined >
 											<v-card-text class="pa-2 pb-3 pt-1">
-												<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+												<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 												<v-row class="pa-0 ma-0">
 													
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -214,7 +214,7 @@
 								<div v-for="(jsxm, index) in jsxmData" :key="'index6_' + index">
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
-											<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+											<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 											<v-row class="pa-0 ma-0">
 												
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -334,7 +334,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'index8_' + index">
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -413,7 +413,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'index11_' + index">
 								<v-card outlined>
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -585,135 +585,7 @@
 						</v-card>
 						</div>
 					</div>
-					<!-- <div class="modules-div" style="margin-top: 20px;">
-						<v-card flat>
-							<div class="modules-content"  v-if="isZXappear">
-								<v-card outlined v-for="(zx_dw, index) in zxdw" :key="'indexzx_dw' + index">
-									<bit-title title="自销企业"></bit-title>
-									<v-card-text class="pa-2 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="企业全称" :disabled="!canEdit" v-model="zx_dw.dwqch" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="企业信用代码" :disabled="!canEdit" v-model="zx_dw.zjhm" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="企业地址" :disabled="!canEdit" v-model="zx_dw.lx.lxxxdz" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="企业电话号码" :disabled="!canEdit" v-model="zx_dw.lx.yddhhm" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="企业法人代表全称" :disabled="!canEdit" v-model="zx_dw.zxfr_gr.grqch" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="企业法人代表身份证号码" :disabled="!canEdit" v-model="zx_dw.zxfr_gr.zjhm" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="企业法人代表电话号码" :disabled="!canEdit" v-model="zx_dw.zxfr_gr.lx.yddhhm" clearable></bit-input>
-											</v-col>
-										</v-row>
-										<div v-for="(xs_fzr, index) in zx_dw.zxfzr_gr" :key="'indexX_' + index">
-											<bit-title :title="`自销企业负责人`+(+index+1)" ></bit-title>
-											<v-card-actions v-if="canEdit">
-												<v-spacer></v-spacer>
-												<v-btn class="add-btn" depressed text color="primary" @click="addNew(1,0)">
-													<v-icon size="36">mdi-plus-circle</v-icon>
-												</v-btn>
-												<v-btn class="del-btn" v-if="index>0" depressed text color="error" @click="delFn(1,index,0,xs_fzr.grxh)">
-													<v-icon size="36">mdi-minus-circle</v-icon>
-												</v-btn>
-											</v-card-actions>
-											<v-card-text class="pa-2 pb-3 pt-1" >
-												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="企业销售负责人全称" :disabled="!canEdit" v-model="xs_fzr.grqch" clearable></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="企业销售负责人身份证号码" :disabled="!canEdit" v-model="xs_fzr.zjhm" clearable></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="企业销售负责人电话号码" :disabled="!canEdit" v-model="xs_fzr.lx.yddhhm" clearable></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="序号" style="display:none" disabled v-model="xs_fzr.grxh"></bit-input>
-													</v-col>
-												</v-row>
-											</v-card-text>
-										</div>
-									</v-card-text>
-								</v-card>
-							</div>
-							<div class="modules-content" style="margin-top: 10px;" v-if="isDXappear">
-								<v-card outlined v-for="(dx_dw, index) in dxdw" :key="'indexdx_dw' + index" style="margin-top: 20px;">
-									<bit-title :title="`代销企业`+(+index+1)" ></bit-title>
-									<v-card-actions v-if="canEdit">
-										<v-spacer></v-spacer>
-										<v-btn class="add-btn" depressed text color="primary" @click="addNew(2,0)">
-											<v-icon size="36">mdi-plus-circle</v-icon>
-										</v-btn>
-										<v-btn class="del-btn" v-if="index>0" depressed text color="error" @click="delFn(2,index,0,dx_dw.grxh)">
-											<v-icon size="36">mdi-minus-circle</v-icon>
-										</v-btn>
-									</v-card-actions>
-									<v-card-text class="pa-2 pb-3 pt-1" >
-										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="代销企业全称" :disabled="!canEdit" v-model="dx_dw.dwqch" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="代销企业信用代码" :disabled="!canEdit" v-model="dx_dw.zjhm" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="代销企业地址" :disabled="!canEdit" v-model="dx_dw.lx.lxxxdz" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="代销企业电话号码" :disabled="!canEdit" v-model="dx_dw.lx.yddhhm" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="代销企业法人代表全称" :disabled="!canEdit" v-model="dx_dw.dxfr_gr.grqch" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="代销企业法人代表身份证号码" :disabled="!canEdit" v-model="dx_dw.dxfr_gr.zjhm" clearable></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="代销企业法人代表电话号码" :disabled="!canEdit" v-model="dx_dw.dxfr_gr.lx.yddhhm" clearable></bit-input>
-											</v-col>
-										</v-row>
-										<div v-for="(dx_fzr, index2) in dx_dw.dxfzr_gr" :key="'indexG_' + index2">
-											<bit-title :title="`代销企业负责人`+(+index2+1)" ></bit-title>
-											<v-card-actions v-if="canEdit">
-												<v-spacer></v-spacer>
-												<v-btn class="add-btn" depressed text color="primary" @click="addNew(3, index)">
-													<v-icon size="28">mdi-plus-circle</v-icon>
-												</v-btn>
-												<v-btn class="del-btn" v-if="index2>0" depressed text color="error" @click="delFn(3,index2,index,dx_fzr.grxh)">
-													<v-icon size="28">mdi-minus-circle</v-icon>
-												</v-btn>
-											</v-card-actions>
-											<v-card-text class="pa-2 pb-3 pt-1">
-												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="代销负责人全称" :disabled="!canEdit" v-model="dx_fzr.grqch" clearable></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="代销负责人身份证号码" :disabled="!canEdit" v-model="dx_fzr.zjhm" clearable></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="代销负责人电话号码" :disabled="!canEdit" v-model="dx_fzr.lx.yddhhm" clearable></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input label="序号" style="display:none" disabled v-model="dx_fzr.grxh"></bit-input>
-													</v-col>
-												</v-row>
-											</v-card-text>
-										</div>
-									</v-card-text>
-								</v-card>
-							</div>
-						</v-card>
-					</div> -->
+					
 				</v-form>
 			</div>
 			
@@ -741,7 +613,7 @@
 								<div v-for="(jsxm, index) in jsxmData" :key="'index14_' + index">
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
-											<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+											<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 											<v-row class="pa-0 ma-0">
 												
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -820,7 +692,7 @@
 								<div v-for="(jsxm, index) in jsxmData" :key="'index16_' + index">
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
-											<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+											<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 											<v-row class="pa-0 ma-0">
 												
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -1094,7 +966,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'index18_' + index">
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -1171,7 +1043,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'inde20_' + index">
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -1235,7 +1107,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'index22_' + index">
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 										
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -1288,7 +1160,7 @@
 							<div v-for="(jsxm, index) in jsxmData" :key="'index24_' + index">
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
@@ -1765,16 +1637,9 @@ export default {
 				return false;
 			}
 		},
-		//区域联动
-		areaChangeFn(data){
-			for(let l = 0;this.jsxmData.length > l; l++){
-				this.jsxmData[l].sheng = data.sheng;
-				this.jsxmData[l].shi = data.shi;
-				this.jsxmData[l].qx = data.qx;
-			}
-		},
+		
 		//不动产单元号查询省/市/区县
-		async xzqhByBdcdyh(bdcdjdydm){
+		/* async xzqhByBdcdyh(bdcdjdydm){
 			await this.$api.xzqhByBdcdyh({bdcdyh:bdcdjdydm}).then(res=>{
 				for(let l = 0;this.jsxmData.length > l; l++){
 					if(this.jsxmData[l].qx&&this.jsxmData[l].qx.length==6&&typeof +this.jsxmData[l].qx == 'number'){
@@ -1790,6 +1655,16 @@ export default {
 			}).catch(err=>{
 				
 			})
+		}, */
+		async xzqhByBdcdyh(){
+			for(let l = 0;this.jsxmData.length > l; l++){
+				console.log('行政区划2',this.jsxmData[l].qx);
+				if(this.jsxmData[l].qx&&this.jsxmData[l].qx.length==6&&typeof +this.jsxmData[l].qx == 'number'){
+					this.jsxmData[l].sheng = this.jsxmData[l].qx.substring(0,2)+'0000';
+					this.jsxmData[l].shi = this.jsxmData[l].qx.substring(0,4)+'00';
+					this.jsxmData[l].qx = this.jsxmData[l].qx.substring(0,6)+'';
+				}
+			}
 		},
 		async wybabmChangeFn(e, param){
 			if(param){
@@ -2110,7 +1985,7 @@ export default {
 						}
 					}
 					//this.getBusinessData('开发企业',adwxx.grqch,adwxx.zjlb,adwxx.zjhm);
-					this.xzqhByBdcdyh(hxx.hdjdydm);
+					
 					
 					
 				    console.log("businessinfo信息",res1.businessinfo.ysfaInfo);
@@ -2429,7 +2304,7 @@ export default {
 				
 				this.jsxmData=res1.businessinfo.ysfaInfo.jsxm;
 				this.gytdData=res1.businessinfo.ysfaInfo.ystdz;
-				
+				this.xzqhByBdcdyh();
 				this.ysjbqkData=res1.businessinfo.ysfaInfo.ysjbqk;
 				
 				if(res1.businessinfo.ysfaInfo.grList){
