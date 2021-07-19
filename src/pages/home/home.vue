@@ -233,7 +233,7 @@
               align="center"
               justify="center"
               md="2"
-              v-if="listshow&&(wfqtest==='511022198203255536'||wfqtest==='510311199505042334')"
+              v-if="listshow&&(wfqtest==='511022198203255536'||wfqtest==='510311199505042334'||wfqtest==='513021198907262174')"
               @click=" () => { $router.push('/apitest'); } "
             >
               <v-img
