@@ -121,6 +121,12 @@ export default [{
 		    name: 'zjjg_balance',
 		    component: () => import('@/pages/zjjg/balance'),
 		},
+        //付款节点审核
+		{
+		    path: '/zjjg_audit',
+		    name: 'zjjg_audit',
+		    component: () => import('@/pages/zjjg/audit'),
+		},
     //endregion
     // 新增动态页签管理页面路由
     {

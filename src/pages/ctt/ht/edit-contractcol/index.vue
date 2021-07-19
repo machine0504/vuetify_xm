@@ -156,7 +156,7 @@
 						}
 
                         this.htyllj = `/ctt/ht/editContract?wdlb=${this.wdlb}&ywbh=${this.ywbh}&canedit=false&canbasedata=${this.canbasedata}&canyl=false`;
-
+                        console.log(this.htyllj)
                         let data = {
 							ywbh: this.ywbh,
 							wdlb: this.wdlb
