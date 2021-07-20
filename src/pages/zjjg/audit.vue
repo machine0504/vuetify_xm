@@ -397,6 +397,7 @@ export default {
 				return false;
 			}
 		},
+
 		//获取业务详情
 		getDetailDataFn(callback) {
 			this.zhuang = [];
@@ -417,7 +418,7 @@ export default {
 								}
 							});
                             this.zhuang.forEach((item, index) => {
-                                this.zhuang[index].fkjdbl = item.fkjdbl || item.fkjdbl==0?parseFloat(item.fkjdbl)*100:100
+                                this.zhuang[index].fkjdbl = item.fkjdbl || item.fkjdbl==0?item.fkjdbl:100
                                 this.sqzhjyArr.push(this.zhuang[index].sqzcjy)
 								// this.zhuang[index].sqzcjy = this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
 								// this.zhuang[index].bqzcjy = this.zhuang[index].bqzcjy==0||this.zhuang[index].bqzcjy ? this.zhuang[index].bqzcjy : this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
@@ -495,7 +496,7 @@ export default {
 				this.zhuang.forEach(itemt => {
 					if (item.zl == itemt.zl) {
 						this.ywData.yd_f.zhlist[index].fkjd = itemt.fkjd;
-                        this.ywData.yd_f.zhlist[index].fkjdbl = parseFloat(itemt.fkjdbl)/100
+                        this.ywData.yd_f.zhlist[index].fkjdbl = itemt.fkjdbl
 						if (item.zjlb == '重点') {
 							// this.ywData.yd_f.zhlist[index].sqzcjy = itemt.sqzcjy;
 							// this.ywData.yd_f.zhlist[index].bqzcfs = itemt.bqzcfs;
