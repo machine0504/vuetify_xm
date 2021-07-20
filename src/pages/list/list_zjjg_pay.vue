@@ -274,16 +274,18 @@ export default {
 		async applyFn(string,item){
 			if(string=='付款'){
 				//在列表页面生成业务编号之后再跳转到付款页面
-				this.$http.get('v2/business/getBusinessDetailData?ywbh='+item.ywbh+'&ywxh='+'18615').then(res=>{
-					this.$loading.show()
-					let obj = res
-					obj.ywxh = '18625'
-					obj.ywbh = item.ywbh
-					obj.hd.ywxlxh =18621
+				    this.$loading.show()
+					let obj =	{
+						ywbh: item.ywbh,
+						ywxh: 18625,
+						hd: {
+							"ywxlxh": 18621
+						}
+					}
 					this.$http.post('/v2/business/saveFkData',obj).then(res=>{
                         this.$bit.router.push('/zjjg_pay', { ywbh: res, });
 					})
-				})
+				
                //this.$bit.router.push('/zjjg_pay', { ywxh: item.ywdyxh,ywbh: item.ywbh, });
 			}else if(string=='付款核定'){
 				//在列表页面生成业务编号之后再跳转到付款页面
