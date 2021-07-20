@@ -50,7 +50,7 @@
 									>
                   </bit-input>
                   	</v-col>
-                    	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    	<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   	<bit-input
 										auto-grow 
 										label="项目名称" 
@@ -69,7 +69,7 @@
                     v-model='submitInfo.jsgcghxkzh'
                     :rules="formRules.NOEmpty"
 									  ></bit-input>
-                    </v-col>
+                    </v-col> -->
 							    </v-row>
 							</v-card-text>
 						</v-card>
@@ -376,8 +376,7 @@ export default {
             ywxh:this.hdxh,
             ywbh:this.ywbht
             }).then(res=>{
-              this.$http.post('/chcgba/updateJsxm',{...this.submitInfo,ywbh:that.ywbht}).then(res=>{
-                that.$http.post('/workflow/submit',{
+              that.$http.post('/workflow/submit',{
                 yijian:'同意',
                 hdxh:that.hdxh,
                 ywbh:that.ywbht
@@ -385,7 +384,6 @@ export default {
                 that.$message.success("提交成功")
                 that.$router.push('/index')
                 })
-              })
             })
        
       }else{
