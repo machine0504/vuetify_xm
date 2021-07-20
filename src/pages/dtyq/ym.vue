@@ -227,12 +227,12 @@
         position: relative;
     }
     .content{
-        background-color: white;
+        background-color: beige;
         left: 40%;
         position: fixed;
         top: 30%;
-        width: 300px;
-        height: 300px;
+        width: 500px;
+        height: 450px;
         z-index: 25;
     }
     .content input[type=button]{
