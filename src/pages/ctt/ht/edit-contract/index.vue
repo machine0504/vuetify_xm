@@ -588,6 +588,7 @@ export default {
          * @param event
          */
         checkboxClickEventHandler(event) {
+			console.log(event)
             let checkboxId = event
             if (event instanceof Event) {
                 checkboxId = event.target['id']
@@ -1253,6 +1254,15 @@ export default {
             for (let checkboxId in this.checkboxCfgInfo) {
                 this.originCheckboxCfgInfo[checkboxId]=this.checkboxCfgInfo[checkboxId].value
             }
+			
+			if(ywInfo.ysxx.qllx){
+				htnrHtml.replace("<span class='color-red iconfont icon-checkbox' id='ht-checkbox-1' onclick='__ht_template_checkbox_click_handler('ht-checkbox-1')' contenteditable='false'>",
+				"<span class='color-red iconfont icon-checkbox' id='ht-checkbox-1' onclick='__ht_template_checkbox_click_handler('ht-checkbox-1')' contenteditable='true'>")
+				this.checkboxClickEventHandler('ht-checkbox-1')
+			}
+			if(ywInfo.ysxx.sfjfjfz && '1' == ywInfo.ysxx.sfjfjfz){
+				this.checkboxClickEventHandler('ht-checkbox-19')
+			}
 
         },
         sortedByDate(a, b) {
@@ -1631,7 +1641,7 @@ export default {
 
 
                 let applyInfo = await queryContractBaseData(this.htlx, this.ywbh)
-                console.log('baseData', applyInfo)
+                console.log('baseData', applyInfo.ysxx)
                 this.wdlb = this.ywInfo.wdlb
                 applyInfo = ywInfoTranslate(this.htlx, applyInfo)
                 console.log(applyInfo)
@@ -1672,6 +1682,7 @@ export default {
 
                 let applyInfo = await queryContractBaseData(this.htlx, this.ywbh)
                 console.log('baseData', applyInfo)
+				
                 this.wdlb = resp.wdlb
                 applyInfo = ywInfoTranslate(this.htlx, applyInfo)
                 console.log(applyInfo)
@@ -1701,7 +1712,12 @@ export default {
                     this.isshowload=false
                     return
                 }
-
+				if(this.ywInfo.ysxx.qllx){
+					editContentHtml.replace("<span class='color-red iconfont icon-checkbox' id='ht-checkbox-1' onclick='__ht_template_checkbox_click_handler('ht-checkbox-1')' contenteditable='false'>",
+					"<span class='color-red iconfont icon-checkbox' id='ht-checkbox-1' onclick='__ht_template_checkbox_click_handler('ht-checkbox-1')' contenteditable='true'>")
+					console.log(1111111111111);
+					// this.checkboxClickEventHandler('ht-checkbox-1')
+				}
                 //加载已有的内容
                 this.inputCfgInfo = editInputCfg
                 this.checkboxCfgInfo = editCheckboxCfg

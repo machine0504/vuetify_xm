@@ -2,7 +2,7 @@
 	<v-container fluid class="pt-0">
 		<!-- 业务反馈-筛选 -->
 		<template>
-			<div class="bit-title">
+			<!-- <div class="bit-title">
 				<bit-title title="筛选"></bit-title>
 			</div>
 			<v-col cols="12" class="py-2">
@@ -21,7 +21,23 @@
 				<v-btn color="primary" @click="doFresh">
 					查询
 				</v-btn>
-			</v-card-actions>
+			</v-card-actions> -->
+			
+			<div class="search-area" ref="searchRef">
+				<div class="search-div">
+					<div class="r" >
+						<template>
+							<bit-input class="search-input" v-model="searchData" auto-grow  placeholder="请输入..." clearable></bit-input>
+						</template>
+						<template>
+							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
+								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+								搜索
+							</v-btn>
+						</template>
+					</div>
+				</div>
+			</div>
 		</template>
 		<!-- 业务反馈 -->
 		<bit-title title="业务列表">
@@ -92,18 +108,19 @@
 			validateRules: {
 				...validateRules
 			},
+			searchData:"",
 			grInfo: {},
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			this.ywxh = this.$route.query.ywxh;
 			this.doFresh();
+			//this.searchFn();
 		},
 		computed: {
 
 		},
 		methods: {
-
 			//重置
 			resetFn() {
 				this.ywbh = "";
@@ -128,6 +145,16 @@
 				};
 				this.p_loadMore(this, "yewuItems", "/v1/business/getAllywforall/page", postData, ifRefresh, null)
 			},
+			//搜索
+			async searchFn(){
+				let postData = {
+				    query: this.searchData,
+					xtmc: "交易",
+					currPageNo : 1,
+					pageSize : 20
+				};
+				this.p_loadMore(this, "yewuItems", "/bms/search/pageSearch", postData,  null)
+			},
 			// 详情
 			detail(item) {
 				this.$ctt_dbdhl_forBack(this, "zt", "zt");
@@ -138,6 +165,16 @@
 					})
 				} else if(item.llywmc.indexOf("现售许可") > -1){
 					this.$bit.router.push('/detailXianShou', {
+						ywxh: item.ywxh,
+						ywbh: item.ywbh
+					})
+				}else if(item.llywmc.indexOf("资金监管协议备案") > -1){
+					this.$bit.router.push('/zjjg_create', {
+						ywxh: item.ywxh,
+						ywbh: item.ywbh
+					})
+				}else if(item.llywmc.indexOf("资金监管付款") > -1){
+					this.$bit.router.push('/zjjg_pay', {
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
 					})

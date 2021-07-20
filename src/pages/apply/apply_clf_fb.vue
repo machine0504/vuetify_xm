@@ -164,6 +164,7 @@
 					</div>
 				</v-tab-item>
 			</template>
+			
 			<!-- 附件 -->
 			<template>
 				<v-tab href="#tab_fj_1" key="tab_fj_1" title="附件">

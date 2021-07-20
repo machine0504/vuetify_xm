@@ -62,11 +62,15 @@
 				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<v-btn v-if='ywxh!=18615' class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn('付款',item)">
+					<v-btn v-if='ywxh==18635' class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn('付款核定',item)">
+						节点核定
+						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+					</v-btn>
+					<v-btn v-if='ywxh==18625' class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn('付款',item)">
 						付款
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
-					<v-btn v-else class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn('收款',item)">
+					<v-btn v-if='ywxh==18615' class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn('收款',item)">
 						收款查询
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
@@ -277,12 +281,24 @@ export default {
 					obj.ywbh = item.ywbh
 					obj.hd.ywxlxh =18621
 					this.$http.post('/v2/business/saveFkData',obj).then(res=>{
-
                         this.$bit.router.push('/zjjg_pay', { ywbh: res, });
 					})
 				})
                //this.$bit.router.push('/zjjg_pay', { ywxh: item.ywdyxh,ywbh: item.ywbh, });
-			}else{
+			}else if(string=='付款核定'){
+				//在列表页面生成业务编号之后再跳转到付款页面
+				this.$http.get('v2/business/getBusinessDetailData?ywbh='+item.ywbh+'&ywxh='+'18615').then(res=>{
+					this.$loading.show()
+					let obj = res
+					obj.ywxh = '18635'
+					obj.ywbh = item.ywbh
+					obj.hd.ywxlxh =18631
+					this.$http.post('/v2/business/saveFkData',obj).then(res=>{
+                        this.$bit.router.push('/zjjg_audit', { ywbh: res, });
+					})
+				})
+			}
+			else{
                this.$bit.router.push('/zjjg_collect', { ywxh: this.ywxh,ywbh: item.ywbh,ywdyxh:item.ywdyxh });
 			}
 			

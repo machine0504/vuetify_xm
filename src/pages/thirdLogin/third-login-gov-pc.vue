@@ -11,7 +11,7 @@
                 <div class='tab-button'>
                     <div class='right' @click='enterUser'>用户中心</div>
                     <div class='right' @click='openWeb(3)'>操作指南</div> 
-                    <div class='right highlight' >网站首页</div>
+                    <!-- <div class='right highlight' >网站首页</div> -->
                 </div>
             
             </div>
@@ -21,25 +21,25 @@
         <div class='content-box'>
 
             <!-- 右侧浮动区域 -->
-            <div class='right-hover' v-if="dqCity.indexOf('盐城')!=-1">
+            <div class='right-hover topxu' v-if="dqCity.indexOf('盐城')!=-1">
                 <div class='weixin'>
                     <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-account-group</v-icon></div>
                     <div class='text'>微信公众号</div>
-                    <div class='weixin-hover'>
+                    <div class='weixin-hover rightxu'>
                         <img src='../../assets/weixin1.jpg' />
                     </div>
                 </div>
                  <div class='weixin'>
                      <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-account-question</v-icon></div>
                     <div class='text'>智能客服</div>
-                    <div class='weixin-hover'>
+                    <div class='weixin-hover rightxu'>
                         <img src='../../assets/weixin2.jpg' />
                     </div>
                  </div>
                   <div class='weixin'>
                       <div class="icon"><v-icon style='font-size:50px;color:#1d87d1' >mdi-phone-in-talk-outline</v-icon></div>
                     <div class='text'>市民热线</div>
-                     <div class='weixin-hover'>
+                     <div class='weixin-hover rightxu'>
                       96510
                     </div>
                  </div>
@@ -114,7 +114,9 @@
                         <div class='logined' style='margin-top:10px'>用户名：{{userInfo.grqch}}</div>
                         <div class='logined'>您已成功登录,欢迎使用!</div>
                         <div class='login-button'>
-                            <button @click='exitLogin'>退出登录</button>
+                             <!-- <button  @click='enterUser'  >用户中心</button> -->
+                            <button @click='exitLogin' style='margin-left:10px;background-color:#f54743'>退出登录</button>
+                            
                         </div>
                     </div>
                 </div>
@@ -308,7 +310,8 @@ export default {
         }, 1000);
         this.$http
           .post("/v1/user/sendVerificationCode", {
-            phone: this.phone
+            phone: this.phone,
+            type:"wjmm"
           })
           .then(res => {
             this.uuid = res;
@@ -337,14 +340,12 @@ export default {
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
             this.$store.commit("isToken", res);
-            //依据本地配置参数，跳转不同首页
-          
               this.$http.get("/v1/user/getSession").then(res => {
-                this.userid = res.userid;
-              });
-            
-              this.$router.push("/govlogintuser");
-            
+                //存到vuex
+                res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                this.$store.commit("userInfo/set", res);     
+                this.$router.push("/govlogintuser");
+              });      
           })
     },
     async logintwo(){
@@ -846,5 +847,14 @@ html{
      font-size: 30px;
       color: #999;
       margin-left: 6px;
+  }
+  @media screen and (max-width: 1400px){
+      .topxu{
+          z-index: 20;
+          left:20px;
+      }
+      .rightxu{
+          left:90px !important;
+          }
   }
 </style>
