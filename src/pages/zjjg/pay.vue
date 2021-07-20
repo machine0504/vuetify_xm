@@ -413,11 +413,17 @@ export default {
 				console.log(arr.indexOf(v))
                 if(arr.indexOf(v)!=-1){
 				    this.showzhongdian[index].show='重点'
+					//重点数值改变
+					
 				}
 				if(arr2.indexOf(v)!=-1){
 					this.showzhongdian[index].show='非重点'
+					//非重点数值改变
+					
 				}
-				console.log(this.showzhongdian)
+			  
+				
+
 			})
 			
 		},
