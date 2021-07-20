@@ -392,7 +392,7 @@ export default {
 		},
 		test6(){
 			alert(this.$bit.storage.getItem('amapLocation'))
-		}
+		},
 		async test7(){
 			let config = {
 			  // ios配置
