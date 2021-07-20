@@ -395,6 +395,11 @@
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
 					})
+				}else if(this.llywmc.indexOf("资金监管节点核定") > -1){
+					this.$bit.router.push('/zjjg_audit', {
+						ywxh: item.ywxh,
+						ywbh: item.ywbh
+					})
 				}else if(this.llywmc.indexOf("资金监管协议备案") > -1){
 					this.$bit.router.push('/zjjg_create', {
 						ywxh: item.ywxh,
