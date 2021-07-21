@@ -133,11 +133,11 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input required auto-grow label="房屋交付履行手续" v-model="htnr.fwlxsx.ycsjz" disabled></bit-input>
                     <template>
-                      <v-checkbox v-model="htnr.fwlxsx.ycsjz" :value="fwjf1" :label="fwjf1" dense style="margin-top: 0px"></v-checkbox>
-                      <v-checkbox v-model="htnr.fwlxsx.ycsjz" :value="fwjf2" :label="fwjf2" dense style="margin-top: 0px"></v-checkbox>
-                      <v-checkbox v-model="htnr.fwlxsx.ycsjz" :value="fwjf3" :label="fwjf3" dense style="margin-top: 0px"></v-checkbox>
-                      <v-checkbox v-model="htnr.fwlxsx.ycsjz" :value="fwjf4" :label="fwjf4" dense style="margin-top: 0px"></v-checkbox>
-                      <v-checkbox v-model="htnr.fwlxsx.ycsjz" :value="fwjf5" :label="fwjf5" dense style="margin-top: 0px"></v-checkbox>
+                      <v-checkbox v-model="htnr.fwlxsx.ycsjz" value="（一）" :label="fwjf1" dense style="margin-top: 0px"></v-checkbox>
+                      <v-checkbox v-model="htnr.fwlxsx.ycsjz" value="（二）" :label="fwjf2" dense style="margin-top: 0px"></v-checkbox>
+                      <v-checkbox v-model="htnr.fwlxsx.ycsjz" value="（三）" :label="fwjf3" dense style="margin-top: 0px"></v-checkbox>
+                      <v-checkbox v-model="htnr.fwlxsx.ycsjz" value="（四）" :label="fwjf4" dense style="margin-top: 0px"></v-checkbox>
+                      <v-checkbox v-model="htnr.fwlxsx.ycsjz" value="（五）" :label="fwjf5" dense style="margin-top: 0px"></v-checkbox>
                     </template>
 									</v-col>
                   <v-col class="pa-0 px-2" cols="12">
@@ -224,11 +224,11 @@
         hjqk:['该房屋未附着户籍','该房屋已附着户籍'],
 				fkfs: ['一次性付款', '分期付款', '按揭付款'],
         dkql:['乙方自行筹齐剩余房价款，以现金形式支付给甲方','乙方继续申请其他银行贷款，至贷款批准，其间产生的费用由乙方自行负担'],
-        fwjf1:'甲方保证该房屋附属设施、设备、其装饰装修保持良好',
-        fwjf2:'甲方结清已经产生的水、电、气、电话、有线电视、物业管理、专项维修资金等相关费用，并协助乙方办理上述项目过户登记手续',
-        fwjf3:'甲方、乙方共同对该房屋附属设施设备、装饰装修、相关物品清单等具体情况进行验收',
-        fwjf4:'甲方将相关费用缴结票据交付乙方',
-        fwjf5:'移交房门钥匙',
+        fwjf1:'（一）甲方保证该房屋附属设施、设备、其装饰装修保持良好',
+        fwjf2:'（二）甲方结清已经产生的水、电、气、电话、有线电视、物业管理、专项维修资金等相关费用，并协助乙方办理上述项目过户登记手续',
+        fwjf3:'（三）甲方、乙方共同对该房屋附属设施设备、装饰装修、相关物品清单等具体情况进行验收',
+        fwjf4:'（四）甲方将相关费用缴结票据交付乙方',
+        fwjf5:'（五）移交房门钥匙',
         jfwyzr:['按逾期时间，分别处理（（1）和（2）不作累加）','其它'],
         yfwyzr:['按逾期时间，分别处理（（1）和（2）不作累加）','其它'],
 				sffs: ['由甲方一并承担','由乙方一并承担', '由甲乙双方按规定各自承担'],
