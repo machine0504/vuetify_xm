@@ -487,11 +487,12 @@ export default {
 								  this.userInfo.push(item)
 							  }
 
-							  if(itemt.grlb=='出让人'){
+							  if(itemt.grlb=='出让方'){
                                    churangren.push(item)
 							  }
 						  })
-						  console.log(churangren)
+
+						  
 						  //判断是否有多个房主
 						  if(churangren.length>1){
 							  console.log('aaaa')
@@ -564,7 +565,7 @@ export default {
 		},
 		//按钮判断
 		btnTypeFn(){
-			if(this.infoObj.hd.hdmc=='申请'){
+			if(this.infoObj.hd.hdwzh=='首活动'){
                  if(this.grInfo.dqdwlb=='经纪企业'){
 					 if(this.showsubmit){
                          this.btnType = {
@@ -780,6 +781,10 @@ export default {
 					}
 					
 				}
+			}else{
+				 this.btnType = {
+					   btns:[]
+				 }
 			}
 			   
 				

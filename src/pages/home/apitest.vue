@@ -9,7 +9,7 @@
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test3">分享测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test4">app更新及定位测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test5">commjs测试</v-btn>
-    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test6">alert定位1</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test6">alert定位111</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test7">alert定位2</v-btn>
   </v-container>
 </template>
