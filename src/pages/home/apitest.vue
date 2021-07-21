@@ -326,7 +326,8 @@ export default {
           // } else {
           //   this.$message.error(res.msg);
           // }
-            this.$message.success("核验成功");
+          alert(JSON.stringify(res))
+          this.$message.success("核验成功");
         })
         .catch((err) => {
           this.$message.error(err);

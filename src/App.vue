@@ -373,7 +373,6 @@ export default {
 						if(hasLast&&lastCity==geolocationVersionType){
 							this.changeBaseUrl(lastCity)
 						}else if (geolocationVersionType != window.baseConfig.versionType) {
-							this.$bit.storage.setItem('amapLocation',JSON.stringify(res));
 				    	this.$confirm(`定位显示您在:${res.city}!`, [
 				    		{ text: '不切换' ,onPress:()=>{
 									this.$bit.storage.setItem('lastCity',window.baseConfig.versionType);

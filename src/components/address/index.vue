@@ -1,13 +1,13 @@
 <template>
 	<v-row class="pa-0 ma-0">
 		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-			<bit-select label="省" :disabled="!edit" v-model="sheng" @change="selectProvince" auto-grow :items="provinceData" item-text="dickey" item-value="dicvalue"></bit-select>
+			<bit-select noDefault label="省" :disabled="!edit" v-model="sheng" @change="selectProvince" auto-grow :items="provinceData" item-text="dickey" item-value="dicvalue"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-			<bit-select label="市" :disabled="!edit" v-model="shi" @change="selectCity" auto-grow :items="cityData" item-text="dickey" item-value="dicvalue"></bit-select>
+			<bit-select noDefault label="市" :disabled="!edit" v-model="shi" @change="selectCity" auto-grow :items="cityData" item-text="dickey" item-value="dicvalue"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-			<bit-select label="区县" :disabled="!edit" v-model="qx" @change="selectLxqx" auto-grow :items="areaData" item-text="dickey" item-value="dicvalue"></bit-select>
+			<bit-select noDefault label="区县" :disabled="!edit" v-model="qx" @change="selectLxqx" auto-grow :items="areaData" item-text="dickey" item-value="dicvalue"></bit-select>
 		</v-col>
 	</v-row>
 </template>
@@ -20,6 +20,7 @@ export default {
 			formRules,
 			show: false,
 			provinceData: JSON.parse(this.$bit.storage.getItem('allXZQH')),
+			amapLocation: this.$bit.storage.getItem('amapLocation'),
 			cityData: [],
 			areaData: [],
 			sheng:'',
@@ -41,16 +42,33 @@ export default {
 		edit: {
 			type: Boolean,
 			default: false
+		},
+		default:{
+			type: Boolean,
+			default: false
 		}
 	},
 	watch: {},
 	created() {
 		this.cityData = this.provinceData[0].shiList;
 		this.areaData = this.cityData[0].qxList;
-		this.sheng = this.area.sheng?this.area.sheng+'':this.provinceData[0].dicvalue+'';
-		this.shi = this.area.shi?this.area.shi+'':this.provinceData[0].shiList[0].dicvalue+'';
-		this.qx = this.area.qx?this.area.qx+'':this.provinceData[0].shiList[0].qxList[0].dicvalue+'';
-		this.selectProvince(this.sheng)
+		this.sheng = this.area.sheng?this.area.sheng+'':'';
+		this.shi = this.area.shi?this.area.shi+'':'';
+		this.qx = this.area.qx?this.area.qx+'':'';
+		if(this.edit&&this.default){
+			if(!this.sheng){
+				if(this.amapLocation){
+					this.sheng = this.amapLocation.substring(0, 2) + '0000';
+					this.shi = this.amapLocation.substring(0, 4) + '00';
+					this.qx = this.amapLocation.substring(0, 6);
+				}else{
+					this.sheng = this.provinceData[0].dicvalue+'';
+					this.shi = this.provinceData[0].shiList[0].dicvalue+'';
+					this.qx = this.provinceData[0].shiList[0].qxList[0].dicvalue+'';
+				}
+			}
+			this.selectProvince(this.sheng)
+		}
 	},
 	methods: {
 		selectProvince(provinceValue) {
@@ -65,7 +83,7 @@ export default {
 					hasSHI= true;
 				}
 			})
-			if(!hasSHI){
+			if(!hasSHI&&this.edit&&this.default){
 				this.shi = this.cityData[0].dicvalue+'';
 			}
 		},
@@ -81,7 +99,7 @@ export default {
 					hasQX= true;
 				}
 			})
-			if(!hasQX){
+			if(!hasQX&&this.edit&&this.default){
 				this.qx = this.areaData[0].dicvalue+'';
 			}
 		},
