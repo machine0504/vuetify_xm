@@ -234,12 +234,13 @@
 
 <style scoped>
     .content{
-        background-color: white;
+        background-color: beige;
         left: 40%;
         position: fixed;
+        background-position: center;
         top: 30%;
-        width: 300px;
-        height: 300px;
+        width: 500px;
+        height: 500px;
         z-index: 25;
     }
     .content input[type=button]{

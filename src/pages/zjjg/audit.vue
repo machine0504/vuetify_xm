@@ -189,7 +189,7 @@
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-input  v-model='zh.fkjdbl'   :rules="formRules.NOEmpty"  auto-grow label="节点比例" suffix="%"></bit-input>
 												</v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select
                                                         :disabled="!canEditFn()"
                                                         label="付款用途"
@@ -225,7 +225,7 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled required uppercase v-model="zh.bqzcjy" auto-grow label="本次剩余重点监管资金额" suffix="万元"></bit-input>
-												</v-col>
+												</v-col> -->
 											</v-row>
 										</v-card-text>
 									</v-card>
@@ -397,6 +397,7 @@ export default {
 				return false;
 			}
 		},
+
 		//获取业务详情
 		getDetailDataFn(callback) {
 			this.zhuang = [];
@@ -410,20 +411,19 @@ export default {
 
 						//将项目/个人信息取出来进行展示 防止因为缺失信息导致页面不显示或报错
 						try {
-							//传值过来为两个数组，现在合并到一个数组上面去
+							
 							this.ywData.yd_f.zhlist.forEach((item, index) => {
 								if (item.zjlb == '重点') {
 									this.zhuang.push(item);
 								}
 							});
                             this.zhuang.forEach((item, index) => {
-                                this.zhuang[index].fkjdbl = item.fkjdbl || item.fkjdbl==0?parseFloat(item.fkjdbl)*100:100
-								this.zhuang[index].sqzcjy = this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
+                                this.zhuang[index].fkjdbl = item.fkjdbl || item.fkjdbl==0?item.fkjdbl:100
                                 this.sqzhjyArr.push(this.zhuang[index].sqzcjy)
-								this.zhuang[index].bqzcjy = this.zhuang[index].bqzcjy==0||this.zhuang[index].bqzcjy ? this.zhuang[index].bqzcjy : this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
-
+								// this.zhuang[index].sqzcjy = this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
+								// this.zhuang[index].bqzcjy = this.zhuang[index].bqzcjy==0||this.zhuang[index].bqzcjy ? this.zhuang[index].bqzcjy : this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
 							});
-                            console.log(this.zhuang)
+                            
 							
 						} catch (e) {}
 						//上面执行完毕  执行promise reslove方法
@@ -495,13 +495,12 @@ export default {
 			  this.ywData.yd_f.zhlist.forEach((item, index) => {
 				this.zhuang.forEach(itemt => {
 					if (item.zl == itemt.zl) {
-						this.ywData.yd_f.zhlist[index].fkyt = itemt.fkyt;
 						this.ywData.yd_f.zhlist[index].fkjd = itemt.fkjd;
-                        this.ywData.yd_f.zhlist[index].fkjdbl = parseFloat(itemt.fkjdbl)/100
+                        this.ywData.yd_f.zhlist[index].fkjdbl = itemt.fkjdbl
 						if (item.zjlb == '重点') {
-							this.ywData.yd_f.zhlist[index].sqzcjy = itemt.sqzcjy;
-							this.ywData.yd_f.zhlist[index].bqzcfs = itemt.bqzcfs;
-							this.ywData.yd_f.zhlist[index].bqzcjy = itemt.bqzcjy;
+							// this.ywData.yd_f.zhlist[index].sqzcjy = itemt.sqzcjy;
+							// this.ywData.yd_f.zhlist[index].bqzcfs = itemt.bqzcfs;
+							// this.ywData.yd_f.zhlist[index].bqzcjy = itemt.bqzcjy;
 						}
 					}
 				});

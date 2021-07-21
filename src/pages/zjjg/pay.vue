@@ -181,28 +181,43 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select
                                                         :disabled="!canEditFn()"
+                                                        label="资金类别"
+                                                        :items="zjlbARR"
+                                                        itemText="dickey"
+                                                        itemValue="id"
+														@change='selectchange($event,indext)'
+                                                        returnItem
+                                                        noDefault
+														:rules="formRules.NOEmpty"
+                                                        v-model='zh.zjlb'
+                                                    ></bit-select>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-select
+                                                        :disabled="!canEditFn()"
                                                         label="付款节点"
                                                         :items="fkjdArr"
                                                         itemText="dickey"
                                                         itemValue="id"
                                                         returnItem
+														:rules="formRules.NOEmpty"
                                                         noDefault
                                                         v-model='zh.fkjd'
                                                     ></bit-select>
 												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input  v-model='zh.fkjdbl' auto-grow label="节点比例" suffix="%"></bit-input>
+                                                    <bit-input  :disabled="!canEditFn()" :rules="formRules.NOEmpty"  v-model='zh.fkjdbl' auto-grow label="节点比例" suffix="%"></bit-input>
 												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select
                                                         :disabled="!canEditFn()"
                                                         label="付款用途"
-														@change='selectchange($event,indext)'
                                                         :items="fkytArr"
                                                         itemText="dickey"
                                                         itemValue="id"
                                                         returnItem
                                                         noDefault
+														:rules="formRules.NOEmpty"
                                                         v-model='zh.fkyt'
                                                     ></bit-select>
 												</v-col>
@@ -211,56 +226,77 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow uppercase label="幢监管金额" v-model="zh.jgzjzje" disabled suffix="万元"></bit-input>
 												</v-col>
-												<template v-if="showzhongdian[indext].show=='重点'">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input required uppercase auto-grow label="本次可支付的重点监管资金额" v-model="zh.sqzcjy" disabled suffix="万元"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input
-															v-model="zh.bqzcfs"
-															:rules="formRules.moneyRules"
-															auto-grow
-															required
-															uppercase
-															@input="watchMoneyInput($event, indext)"
-															label="本次支付的重点监管资金额"
-															:disabled="!canEditFn()"
-															suffix="万元"
-														></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled required uppercase v-model="zh.bqzcjy" auto-grow label="本次剩余重点监管资金额" suffix="万元"></bit-input>
-													</v-col>
-												</template>
-												<template  v-if="showzhongdian[indext].show=='非重点'">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input required uppercase auto-grow label="本次可支付的非重点监管资金额" v-model="zh.feisqzcjy" suffix="万元" disabled></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input
-															:rules="formRules.moneyRules"
-															v-model="zh.feibqzcfs"
-															:disabled="!canEditFn()"
-															required
-															uppercase
-															@input="watchfeiMoneyInput($event, indext)"
-															auto-grow
-															label="本次支付的非重点监管资金额"
-															suffix="万元"
-														></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled required uppercase v-model="zh.feibqzcjy" auto-grow suffix="万元" label="本次剩余非重点监管资金额"></bit-input>
-													</v-col>
-												</template>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="收款企业全称" v-model="zh.dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
+													<bit-input required uppercase auto-grow label="本次可支付的重点监管资金额" v-model="zh.sqzcjy" disabled suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select :rules="formRules.NOEmpty" v-model="zh.khh" :items="yinhang" :disabled="!canEditFn()" itemText="dwqch" itemValue="dwxh" label="收款企业开户行"></bit-select>
+													<bit-input
+														v-model="zh.bqzcfs"
+														:rules="formRules.moneyRules"
+														auto-grow
+														required
+														uppercase
+													    v-if='!canEditFn()'
+														label="本次支付的重点监管资金额"
+														disabled
+														suffix="万元"
+													></bit-input>
+													<bit-input
+														v-model="zh.bqzcfs"
+														:rules="formRules.moneyRules"
+														auto-grow
+														required
+														v-else
+														uppercase
+														@input="watchMoneyInput($event, indext)"
+														label="本次支付的重点监管资金额"
+														:disabled="zh.zjlb!='重点'"
+														suffix="万元"
+													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.yhzh" auto-grow label="收款企业账号"></bit-input>
+													<bit-input disabled required uppercase v-model="zh.bqzcjy" auto-grow label="本次剩余重点监管资金额" suffix="万元"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input  required uppercase auto-grow label="本次可支付的非重点监管资金额" v-model="zh.feisqzcjy" suffix="万元" disabled></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input
+														:rules="formRules.moneyRules"
+														v-model="zh.feibqzcfs"
+														disabled
+														required
+														uppercase
+														v-if='!canEditFn()'
+														@input="watchfeiMoneyInput($event, indext)"
+														auto-grow
+														label="本次支付的非重点监管资金额"
+														suffix="万元"
+													></bit-input>
+													<bit-input
+													    v-else
+														:rules="formRules.moneyRules"
+														v-model="zh.feibqzcfs"
+														:disabled="zh.zjlb!='非重点'"
+														required
+														uppercase
+														@input="watchfeiMoneyInput($event, indext)"
+														auto-grow
+														label="本次支付的非重点监管资金额"
+														suffix="万元"
+													></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled required uppercase v-model="zh.feibqzcjy" auto-grow suffix="万元" label="本次剩余非重点监管资金额"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input auto-grow label="收款企业全称"  v-model="zh.skdw[0].dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-select :rules="formRules.NOEmpty" v-model="zh.skdw[0].khh" :items="yinhang" :disabled="!canEditFn()" itemText="dwqch" itemValue="dwxh" label="收款企业开户行"></bit-select>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
 												</v-col>
 											</v-row>
 										</v-card-text>
@@ -371,15 +407,21 @@ export default {
 			//幢数组
 			zhuang: null,
 
-			//幢重点非重点显示数组 为0 都不显示 
-			showzhongdian:[],
 
 			testA: '请先选择付款用途',
 			confirmDataResItems: [],
 			confirmData:{},
 			type: null,
-
-		
+   
+            //付款资金类别数组
+			zjlbARR:[{
+				dickey: "重点",
+                id: '重点'
+			},{
+				dickey: "非重点",
+                id: '非重点'
+			}]
+	
 		};
 	},
 	async mounted() {
@@ -407,29 +449,27 @@ export default {
 			return '';
 		},
 		selectchange(v,index) {
-			let arr = ['33927', '33934', '33941', '33948'];
-			let arr2 = ['33955', '33962'];
 			this.$nextTick(()=>{
-				console.log(arr.indexOf(v))
-                if(arr.indexOf(v)!=-1){
-				    this.showzhongdian[index].show='重点'
+				if(v=='非重点'){
+					this.zhuang[index].bqzcfs = 0
+					this.zhuang[index].bqzcjy = parseFloat(this.zhuang[index].sqzcjy) - parseFloat(this.zhuang[index].bqzcfs);
+					
+					
+				}else{
+					this.zhuang[index].feibqzcfs = 0
+					this.zhuang[index].feibqzcjy = parseFloat(this.zhuang[index].feisqzcjy) - parseFloat(this.zhuang[index].feibqzcfs);
+				    
 				}
-				if(arr2.indexOf(v)!=-1){
-					this.showzhongdian[index].show='非重点'
-				}
-				console.log(this.showzhongdian)
 			})
 			
 		},
-	
+	   
 		//初始化
 		async init() {
 			await this.$loading.show();
 			this.hiddenLoadFn(true);
 			this.fkjdArr = JSON.parse(localStorage.getItem('tempSelectList')).fkjd;
 			this.fkytArr = JSON.parse(localStorage.getItem('tempSelectList')).fkyt;
-			//this.fkytArr = [{sortno: null, dicvalue: "1", state: 1, id: 33927, dickey: "建筑材料", dictype: "fkyt"},{sortno: null, dicvalue: "2", state: 1, id: 33934, dickey: "设备", dictype: "fkyt"}]
-			//this.fkjdArr = [{sortno: null, dicvalue: "1", state: 1, id: 33927, dickey: "建筑材料", dictype: "fkyt"},{sortno: null, dicvalue: "2", state: 1, id: 33934, dickey: "设备", dictype: "fkyt"}]
 			//获取银行信息
 			this.yinhang = await this.initYinhang();
 			//获取付款相关信息
@@ -582,38 +622,17 @@ export default {
 						this.ywData = res;
 						this.ywxh = res.ywxh;
 						this.zhuang = [];
-
 						//将项目/个人信息取出来进行展示 防止因为缺失信息导致页面不显示或报错
 						try {
 							//传值过来为两个数组，现在合并到一个数组上面去
 							this.ywData.yd_f.zhlist.forEach((item, index) => {
-								if (item.fkjd != null) {
-									let fkjd = [];
-									console.log(item.fkjd);
-									this.fkjdArr.forEach(itemt => {
-										if (item.fkjd.indexOf(itemt.id) != -1) {
-											fkjd.push(itemt.id);
-										}
-									});
-
-									this.ywData.yd_f.zhlist[index].fkjd = fkjd;
-								}
-								if (item.fkyt != null) {
-									let fkyt = [];
-									this.fkytArr.forEach(itemt => {
-										if (item.fkyt.indexOf(itemt.id) != -1) {
-											fkyt.push(itemt.id);
-										}
-									});
-									this.ywData.yd_f.zhlist[index].fkyt = fkyt;
-								}
 								if (item.zjlb == '重点') {
 									this.zhuang.push({ ...item, feisqzcjy: '', feibqzcfs: '', feibqzcjy: '' });
 								}
 							});
+							
 							this.zhuang.forEach((item, index) => {
 								//为幢显示数组赋值
-								this.showzhongdian.push({show:''})
 								this.zhuang[index].sqzcjy = this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
 								this.zhuang[index].bqzcjy = this.zhuang[index].bqzcjy==0||this.zhuang[index].bqzcjy ? this.zhuang[index].bqzcjy : this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
 								this.ywData.yd_f.zhlist.forEach(itemt => {
@@ -624,9 +643,35 @@ export default {
 									}
 								});
 							});
-						} catch (e) {}
+
+							//根据支出发生的金额来判断是否为重点资金 或非重点资金
+                            this.zhuang.forEach((item,index)=>{
+							
+								if(item.skdw.length<1){
+                                   item.skdw.push({
+									khh:null,
+									yhzh:'',
+									dwqch:''
+								})
+								}
+								
+								if(item.bqzcfs!=null&item.bqzcfs!=0){
+									this.zhuang[index].zjlb = '重点'
+								}else if(item.feibqzcfs!=null&item.feibqzcfs!=0){
+									this.zhuang[index].zjlb = '非重点'
+								}else{
+									this.zhuang[index].zjlb = ''
+								}
+                               
+							
+								
+							})
+							reslove();
+						} catch (e) {
+                           console.log(e)
+						}
 						//上面执行完毕  执行promise reslove方法
-						reslove();
+						
 					})
 					.catch(() => {
 						rej();
@@ -686,16 +731,14 @@ export default {
 				}
 			})
 		},
-	
 		//视图幢转换成为逻辑幢
 		zhuanginfo(callback){
 		  if (this.$refs.form_hd_1.validate()) {
 			  this.ywData.yd_f.zhlist.forEach((item, index) => {
 				this.zhuang.forEach(itemt => {
 					if (item.zl == itemt.zl) {
-						this.ywData.yd_f.zhlist[index].skdwqch = itemt.skdwqch;
-						this.ywData.yd_f.zhlist[index].skdwkhh = itemt.skdwkhh;
-						this.ywData.yd_f.zhlist[index].skdwyhzh = itemt.skdwyhzh;
+						this.ywData.yd_f.zhlist[index].skdw = itemt.skdw;
+						this.ywData.yd_f.zhlist[index].fkjdbl = itemt.fkjdbl
 						this.ywData.yd_f.zhlist[index].fkyt = itemt.fkyt;
 						this.ywData.yd_f.zhlist[index].fkjd = itemt.fkjd;
 						if (item.zjlb == '重点') {

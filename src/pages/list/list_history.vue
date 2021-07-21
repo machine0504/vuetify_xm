@@ -205,7 +205,9 @@ export default {
 			if(item.llywmc.indexOf('测绘成果备案新建') != -1&&item.hdmc=='申请'){
 			  this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.hddyxh });
 			}else{
-				if(item.llywmc.indexOf('资金监管协议')!=-1){
+				if(item.llywmc.indexOf('资金监管节点核定')!=-1){
+					this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if(item.llywmc.indexOf('资金监管协议')!=-1){
 					this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if(item.llywmc.indexOf('资金监管收款')!=-1){
 					this.$bit.router.push('/zjjg_collect', { ywbh: item.ywbh, ywxh: item.hddyxh });
