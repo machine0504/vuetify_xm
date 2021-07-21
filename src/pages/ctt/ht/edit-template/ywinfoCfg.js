@@ -348,6 +348,58 @@ let htcolItems_lygclf= [
     {name:'双方约定其他事项',id:'htcol#ydqtsx'}
 ]
 
+let htcolItems_cqclf=[
+    {name:'成交方式',id:'htcol#cjfs'},
+    {name:'居间服务合同编号',id:'htcol#jjfwhtbh'},
+    {name:'抵押情况',id:'htcol#dyqk'},
+    {name:'抵押注销日期',id:'htcol#dyzxrq'},
+    {name:'租赁情况',id:'htcol#zlqk'},
+    {name:'户籍情况',id:'htcol#hjqk'},
+    {name:'户籍迁出日期',id:'htcol#hjqcrq'},
+    {name:'户籍违约金额',id:'htcol#hjwyje'},
+    {name:'定金',id:'htcol#dj'},
+    {name:'定金付款时间',id:'htcol#djfksj'},
+    {name:'付款方式',id:'htcol#fkfs'},
+    {name:'一次性付款日期',id:'htcol#ycxfkrq'},
+    {name:'一次性付款金额',id:'htcol#ycxfkje'},
+    {name:'分期款支付时间1',id:'htcol#fqkzfsj1'},
+    {name:'分期款支付金额1',id:'htcol#fqkzfje1'},
+    {name:'分期款支付时间2',id:'htcol#fqkzfsj2'},
+    {name:'分期款支付金额2',id:'htcol#fqkzfje2'},
+    {name:'首付款日期',id:'htcol#sfkrq'},
+    {name:'首付款金额',id:'htcol#sfkje'},
+    {name:'贷款金额',id:'htcol#dkje'},
+    {name:'贷款违约方案',id:'htcol#dkwyfa'},
+    {name:'转移登记日期',id:'htcol#zydjrq'},
+    {name:'税费承担方式',id:'htcol#sfcdfs'},
+    {name:'房屋交付日期',id:'htcol#fwjfrq'},
+    {name:'房屋履行手续',id:'htcol#fwlxsx'},
+    {name:'甲方违约责任',id:'htcol#jfwyzr'},
+    {name:'甲方违约日期',id:'htcol#jfwyrq'},
+    {name:'甲方违约金比例',id:'htcol#jfwyjbl'},
+    {name:'甲方退房日期',id:'htcol#jftfrq'},
+    {name:'甲方退房违约金',id:'htcol#jftfwyj'},
+    {name:'甲方退房违约金比例',id:'htcol#jftfwyjbl'},
+    {name:'甲方违约责任第二种',id:'htcol#jfwyzrdez'},
+    {name:'乙方违约责任',id:'htcol#yfwyzr'},
+    {name:'乙方违约日期',id:'htcol#yfwyrq'},
+    {name:'乙方违约金比例',id:'htcol#yfwyjbl'},
+    {name:'乙方退房日期',id:'htcol#yftfrq'},
+    {name:'乙方退房违约金',id:'htcol#yftfwyj'},
+    {name:'乙方退房违约金比例',id:'htcol#yftfwyjbl'},
+    {name:'乙方违约责任第二种',id:'htcol#yfwyzrdez'},
+    {name:'转移登记违约情况',id:'htcol#zydjwyqk'},
+    {name:'转移登记违约情况其它',id:'htcol#zydjwyqkqt'},
+    {name:'甲方退房通知书日期',id:'htcol#jftftzsrq'},
+    {name:'甲方支付房款违约金',id:'htcol#jfzffkwyj'},
+    {name:'甲方支付房款比例',id:'htcol#jfzffkbl'},
+    {name:'乙方退房通知书日期',id:'htcol#yftftzsrq'},
+    {name:'乙方支付房款违约金',id:'htcol#yfzffkwyj'},
+    {name:'乙方支付房款比例',id:'htcol#yfzffkbl'},
+    {name:'争议解决方式',id:'htcol#zyjjfs'},
+    {name:'争议解决方式其它',id:'htcol#zyjjfsqt'}
+]
+
 
 let all = [
     {
@@ -570,6 +622,15 @@ let htcol_ycclf = [
     },
 ]
 
+let htcol_cqclf = [
+    {
+        name: '合同字段',
+        id: 'htcol',
+        children: htcolItems_cqclf,
+    },
+]
+
+
 let oldqfhtzd_tl = [
     {
         name: '老期房合同字段',
@@ -734,6 +795,10 @@ export const applyItems = (keyword) => {
             if(keyword.indexOf('存量房') !== -1 && window.baseConfig.versionType.indexOf('盐城') !== -1
                 && syq[syq.length-1].name!="合同字段"){
                 syq.push(...htcol_ycclf,)
+            }
+            if(keyword.indexOf('存量房') !== -1 && window.baseConfig.versionType.indexOf('重庆') !== -1
+                && syq[syq.length-1].name!="合同字段"){
+                syq.push(...htcol_cqclf,)
             }
             if(keyword.indexOf('商品现房买卖合同(已期房备案)') !== -1 && window.baseConfig.versionType.indexOf('铜陵') !== -1
                 && syq[syq.length-1].name!="老期房合同字段"){

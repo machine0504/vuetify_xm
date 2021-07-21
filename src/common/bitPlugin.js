@@ -562,12 +562,14 @@ const pluginsFn = (versionType) => {
 			return new Promise((resolve,reject)=>{
 				window.openZFBCreditCallback=function(result){
 					//1识别成功 0识别失败
-					if(JSON.parse(result).StateCode==1){
-						resolve(result)
+					let resobj=SON.parse(result)
+					if(resobj.StateCode==1){
+						resobj.msg='活体核验成功'
+						resolve(resobj)
 					}
-					else if(JSON.parse(result).StateCode==0){
-						Vue.prototype.$message.error(JSON.parse(result).Message)
-						reject(result)
+					else if(resobj.StateCode==0){
+						Vue.prototype.$message.error(resobj.Message)
+						reject(resobj)
 					}
 				}
 				if(typeof openZFBCredit !=='undefined'){

@@ -14,7 +14,7 @@
 			   color="indigo">
 			返回
 		</v-btn>
-        <HtContent_cqclf  ref="childRules" v-if="collb=='cqclf'&&isyl=='false'" v-model="htnr" />
+        <HtContent_cqclf  ref="childRules" v-if="collb=='cqclf'&&isyl=='false'" v-model="htnr" :paramData="paramData"/>
 		<HtContent_lygclf ref="childRules" v-if="collb=='lygclf'&&isyl=='false'" v-model="htnr" />
 		<HtContent_ycclf ref="childRules" v-if="collb=='ycclf'&&isyl=='false'" v-model="htnr" :paramData="paramData" />
 
@@ -28,11 +28,12 @@
 <script>
 	import {
 		htnr_lygclf,
-		htnr_ycclf
+		htnr_ycclf,
+		htnr_cqclf
 	} from './htcolCfg'
 	import HtContent_lygclf from './HtContent_lygclf'
 	import HtContent_ycclf from './HtContent_ycclf'
-	import HtContent_cqclf from './HtContent_ycclf'
+	import HtContent_cqclf from './HtContent_cqclf'
 	import {
 		queryContractColByYwbh,
 		saveContractColData,
@@ -151,7 +152,10 @@
 							this.htnr=JSON.parse(JSON.stringify(htnr_lygclf));
 						} else if (this.collb == "ycclf"){
 							this.htnr = JSON.parse(JSON.stringify(htnr_ycclf));
-						} else {
+						} else if(this.collb == "cqclf"){
+							this.htnr = JSON.parse(JSON.stringify(htnr_cqclf));
+						}
+						else {
 							this.$message.error('collb参数错误'+" 006ZX")
 						}
 

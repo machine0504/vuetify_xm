@@ -250,7 +250,7 @@
 								<div class="bit-title"><bit-title title="基本信息"></bit-title></div>
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
-										<add-ress :edit="canEditFn()" :area="{ sheng: ywData.yd_f.sheng, shi: ywData.yd_f.shi, qx: ywData.yd_f.qx }" @areaChange="areaChangeFn"></add-ress>
+										<add-ress default :edit="canEditFn()" :area="{ sheng: ywData.yd_f.sheng, shi: ywData.yd_f.shi, qx: ywData.yd_f.qx }" @areaChange="areaChangeFn"></add-ress>
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input :disabled="!canEditFn()" auto-grow label="项目名称" v-model="ywData.yd_f.xmmc"></bit-input>
