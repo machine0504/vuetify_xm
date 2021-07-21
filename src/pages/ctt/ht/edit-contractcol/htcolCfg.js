@@ -82,7 +82,7 @@ let htnr_cqclf= {
         zydjrq:{ycsjmc:'转移登记日期',ycsjz:''},
         sfcdfs:{ycsjmc:'税费承担方式',ycsjz:'由甲乙双方按规定各自承担'},
         fwjfrq:{ycsjmc:'房屋交付日期',ycsjz:''},
-        fwlxsx:{ycsjmc:'房屋履行手续',ycsjz:[]},
+        fwlxsx:{ycsjmc:'房屋履行手续',ycsjz:['（一）','（二）','（三）','（四）','（五）']},
         jfwyzr:{ycsjmc:'甲方违约责任',ycsjz:''},
         jfwyrq:{ycsjmc:'甲方违约日期',ycsjz:''},
         jfwyjbl:{ycsjmc:'甲方违约金比例',ycsjz:'一'},
