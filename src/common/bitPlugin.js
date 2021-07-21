@@ -562,7 +562,7 @@ const pluginsFn = (versionType) => {
 			return new Promise((resolve,reject)=>{
 				window.openZFBCreditCallback=function(result){
 					//1识别成功 0识别失败
-					let resobj=SON.parse(result)
+					let resobj=JSON.parse(result)
 					if(resobj.StateCode==1){
 						resobj.msg='活体核验成功'
 						resolve(resobj)

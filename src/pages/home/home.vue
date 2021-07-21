@@ -164,7 +164,7 @@
 			  <span class="icon-text">{{versionType.indexOf('重庆')!=-1?'销售计划反馈':'预售许可反馈'}}</span>
 			</v-col>
             <!-- 住建房管的交易类查询图标 -->
-            <v-col
+            <!-- <v-col
               :cols="cols"
               align="center"
               justify="center"
@@ -178,8 +178,8 @@
                 src="../../assets/worklist.svg"
                 lazy-src="../../assets/loading.gif"
               ></v-img>
-              <span class="icon-text">查询</span>
-            </v-col>
+              <span class="icon-text">查询1</span>
+            </v-col> -->
             <v-col
               :cols="cols"
               align="center"
