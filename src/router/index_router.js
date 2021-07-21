@@ -29,6 +29,12 @@ export default [{
     name: 'qzsign',
     component: () => import('../pages/qzsign/index'), 
 },
+//跳转外部签字框
+{
+    path: '/qianziiframe',
+    name: 'qianziiframe',
+    component: () => import('../pages/qzsign/qianziiframe'), 
+},
 //资源管理
 {
     path: '/resource/identify',

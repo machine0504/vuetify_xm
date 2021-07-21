@@ -80,6 +80,15 @@ export default [
 		}
 	},
 	{
+		path: '/applyYuShouCq',
+		name: 'applyYuShouCq',
+		component: () => import('@/pages/apply/applyYuShouCq'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
 		path: '/applyys_jsjd',
 		name: 'applyys_jsjd',
 		component: () => import('@/pages/apply/applyys_jsjd'),
