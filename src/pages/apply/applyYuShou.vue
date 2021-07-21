@@ -123,7 +123,7 @@
 												<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 												<v-row class="pa-0 ma-0">
 													
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目坐落编制单位"   v-model="jsxm.xmzlbzdw" :items="$selectList.xmzlbzdw" item-text="dickey" item-value="dickey"></bit-select></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落"  disabled v-model="jsxm.xmzl" clearable auto-grow></bit-input></v-col>
 													
@@ -216,7 +216,7 @@
 											<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 											<v-row class="pa-0 ma-0">
 												
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"   v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 											
 											</v-row>
 										</v-card-text>
@@ -336,7 +336,7 @@
 										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 										
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 											
 										</v-row>
 									</v-card-text>
@@ -415,7 +415,7 @@
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input label="项目名称" disabled v-model="jsxm.xmmc" clearable auto-grow></bit-input>
+												<bit-input label="项目名称"  v-model="jsxm.xmmc" clearable auto-grow></bit-input>
 											</v-col>
 
 										</v-row>
@@ -613,7 +613,7 @@
 											<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 											<v-row class="pa-0 ma-0">
 												
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 												
 											</v-row>
 										</v-card-text>
@@ -713,7 +713,7 @@
 											<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 											<v-row class="pa-0 ma-0">
 												
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 												
 											</v-row>
 										</v-card-text>
@@ -987,7 +987,7 @@
 										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 											
 										</v-row>
 									</v-card-text>
@@ -1064,7 +1064,7 @@
 										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 											
 										</v-row>
 									</v-card-text>
@@ -1083,7 +1083,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业全称"   v-model="wyfwqy.dwqch" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业信用代码"    v-model="wyfwqy.zjhm" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业选聘单位"   v-model="wyxpqy.dwqch" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案部门"   v-model="wybabm.dwqch" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业服务备案部门"   v-model="wybabm.dwqch" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案编号"   v-model="wybabm.zzzjhm" @change="wybabmChangeFn($event,wybabm.zzzjhm)" auto-grow clearable></bit-input></v-col>
 									</v-row>
 									<v-row class="pa-0 ma-0">
@@ -1126,7 +1126,7 @@
 										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 										
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 											
 										</v-row>
 									</v-card-text>
@@ -1180,7 +1180,7 @@
 										<add-ress :edit="false" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" ></add-ress>
 										<v-row class="pa-0 ma-0">
 											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 											
 										</v-row>
 									</v-card-text>
