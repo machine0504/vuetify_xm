@@ -380,7 +380,7 @@
 														uppercase
 														auto-grow
 														label="地上监管资金"
-														suffix="万元/平米"
+														suffix="元/平米"
 														v-model="zh.dsjgzj"
 														@change="jgzjzjeChangeFn"
 													></bit-input>
@@ -391,7 +391,7 @@
 														uppercase
 														auto-grow
 														label="地下监管资金"
-														suffix="万元/平米"
+														suffix="元/平米"
 														v-model="zh.dxjgzj"
 														@change="jgzjzjeChangeFn"
 													></bit-input>
@@ -1094,15 +1094,16 @@ export default {
 		//2监管资金总金额=地上监管资金（界面录）*地上面积（后台测绘成果）+地下监管资金（界面录）*地下面积（后台测绘成果）。
 		//3请把界面改成：31地上监管资金（录入）；32地下监管资金（录入）；33监管资金总金额（合计）。
 		//地上监管资金、地下监管资金是录入的，录入什么就存什么。幢监管资金、项目监管资金四舍五入到个位数 单位：万元 。
+		//20210722 地上监管资金、地下监管资金单位改为元 。
 		jgzjzjeChangeFn() {
 			let xmjgzjzje = 0;
 			this.ywData.yd_f.zhlist.forEach(zh => {
 				let zhdsjgzjzje = 0;
 				let zhdxjgzjzje = 0;
 				zhdsjgzjzje += zh.dsjgzj ? +zh.dsjgzj * (zh.dsmj ? +zh.dsmj : 0) : 0;
-				zhdsjgzjzje = (Math.ceil(zhdsjgzjzje*10))/10;
+				zhdsjgzjzje = (Math.ceil(zhdsjgzjzje*10))/100000;
 				zhdxjgzjzje += zh.dxjgzj ? +zh.dxjgzj * (zh.dxmj ? +zh.dxmj : 0) : 0;
-				zhdxjgzjzje = (Math.ceil(zhdxjgzjzje*10))/10;
+				zhdxjgzjzje = (Math.ceil(zhdxjgzjzje*10))/100000;
 				zh.jgzjzje = Math.round(+(zhdsjgzjzje + zhdxjgzjzje));
 				xmjgzjzje += zh.jgzjzje;
 				console.log(zhdsjgzjzje,zhdxjgzjzje,zh.jgzjzje,xmjgzjzje)
