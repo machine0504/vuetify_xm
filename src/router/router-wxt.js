@@ -295,6 +295,13 @@ export default [ {
 			auth: true
 		}
 	}, {
+		path: '/list_xsfa',
+		name: '/list_xsfa',
+		component: ( ) => import( '@/pages/list/list_xsfa' ),
+		meta: {
+			auth: true
+		}
+	}, {
 		path: '/list_yslpb',
 		name: 'list_yslpb',
 		component: ( ) => import( '@/pages/list/list_yslpb' ),
