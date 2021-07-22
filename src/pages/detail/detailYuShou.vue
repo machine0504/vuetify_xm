@@ -128,7 +128,7 @@
 													
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目坐落编制单位" :disabled="!canEdit" v-model="jsxm.xmzlbzdw" :items="$selectList.xmzlbzdw" item-text="dickey" item-value="dickey"></bit-select></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落" disabled v-model="jsxm.xmzl" clearable auto-grow></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落" :disabled="!canEdit" v-model="jsxm.xmzl" clearable auto-grow></bit-input></v-col>
 													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目坐落编制单位" :disabled="!canEdit" v-model="jsxm.xmqw" :items="$bzzdzObj.qw" item-text="dickey" item-value="dickey"></bit-select></v-col> -->
 												</v-row>
 											</v-card-text>
@@ -1646,7 +1646,7 @@ export default {
 			}
 		},
 		//不动产单元号查询省/市/区县
-		/* async xzqhByBdcdyh(bdcdjdydm){
+		async xzqhByBdcdyh(bdcdjdydm){
 			await this.$api.xzqhByBdcdyh({bdcdyh:bdcdjdydm}).then(res=>{
 				for(let l = 0;this.jsxmData.length > l; l++){
 					if(this.jsxmData[l].qx&&this.jsxmData[l].qx.length==6&&typeof +this.jsxmData[l].qx == 'number'){
@@ -1662,8 +1662,8 @@ export default {
 			}).catch(err=>{
 				
 			})
-		}, */
-		async xzqhByBdcdyh(){
+		},
+		/* async xzqhByBdcdyh(){
 			for(let l = 0;this.jsxmData.length > l; l++){
 				console.log('行政区划2',this.jsxmData[l].qx);
 				if(this.jsxmData[l].qx&&this.jsxmData[l].qx.length==6&&typeof +this.jsxmData[l].qx == 'number'){
@@ -1672,7 +1672,7 @@ export default {
 					this.jsxmData[l].qx = this.jsxmData[l].qx.substring(0,6)+'';
 				}
 			}
-		},
+		}, */
 		async wybabmChangeFn(e, param){
 			if(param){
 				this.qqwygl='是';
@@ -1904,6 +1904,22 @@ export default {
 					this.ywxh = res1.ywxh;
 					this.ywbh = res1.ywbh;
 					
+					this.businessinfo=res1.businessinfo;
+					this.jdqlData = res1.jd_ql.syq;
+					this.jdrData = res1.jd_gr;
+					console.log("将登人信息",this.jdrData);
+					
+					let adwxx = {};
+					this.jdgrNum = 0;
+					for(let i = 0; this.jdrData.length > i; i++){
+						if(this.jdrData[i].qllb == "所有权"){
+							this.jdgrNum++;
+							adwxx.grqch=this.jdrData[i].grqch;
+							adwxx.zjlb=this.jdrData[i].zjlb;
+							adwxx.zjhm=this.jdrData[i].zjhm;
+						}
+					}
+					
 					this.zhlist = res1.jd_f.zhlist;
 					console.log('kk',this.zhlist)
 					this.xszhlist = []
@@ -1951,6 +1967,7 @@ export default {
 					}
 					let hxx = {};
 					hxx.hdjdydm=res1.jd_f.zhlist[0].hlist[0].hdjdydm;
+					
 					var a;
 					for(let i = 0; this.zhlist.length > i; i++){
 						a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
@@ -1959,6 +1976,7 @@ export default {
 						this.zxhItems=this.zhlist;
 						console.log('bbbb',this.zxhItems)
 						//this.getZjjgInfo(this.zhlist[i].zxh,this.zhlist[i]);
+						this.getZjjgxxByZh1Info(adwxx.grqch,this.zhlist[i].zxh,this.zhlist[i].zl,this.zhlist[i].zhdjdydm);
 						
 						for(let l = 0; this.zhlist[i].hlist.length > l; l++){
 							for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
@@ -1975,26 +1993,7 @@ export default {
 						}
 					}
 					this.bcysmj=this.roundFun(this.bcysmj,2)
-					
-					this.businessinfo=res1.businessinfo;
-					this.jdqlData = res1.jd_ql.syq;
-					this.jdrData = res1.jd_gr;
-					console.log("将登人信息",this.jdrData);
-					
-					let adwxx = {};
-					this.jdgrNum = 0;
-					for(let i = 0; this.jdrData.length > i; i++){
-						if(this.jdrData[i].qllb == "所有权"){
-							this.jdgrNum++;
-							adwxx.grqch=this.jdrData[i].grqch;
-							adwxx.zjlb=this.jdrData[i].zjlb;
-							adwxx.zjhm=this.jdrData[i].zjhm;
-						}
-					}
 					//this.getBusinessData('开发企业',adwxx.grqch,adwxx.zjlb,adwxx.zjhm);
-					
-					
-					
 				    console.log("businessinfo信息",res1.businessinfo.ysfaInfo);
 					if(res1.businessinfo.ysfaInfo==undefined){
 							this.jsxmData=[{}],
@@ -2004,6 +2003,7 @@ export default {
 					}else{
 						this.chaxunDetail(res1);
 					}
+					this.xzqhByBdcdyh(hxx.hdjdydm);
 					this.listData = res1;
 					console.log("查询封装数据",this.listData);
 					this.$loading.hide();
@@ -2042,6 +2042,29 @@ export default {
 					zh_1.zjjgyhqch=res.zjjg.zjjgyhqch;
 					zh_1.jgzjzzh=res.zjjg.jgzjzzh;
 					zh_1.zjjgxybh=res.zjjg.zjjgxybh;
+				}
+				this.$loading.hide();
+				}).catch(async err => {
+					console.log("err");
+					await this.$loading.hide();
+				});
+		},
+		//查询资金监管信息
+		async getZjjgxxByZh1Info(dwqch,zxh,zl,zhdjdydm) {
+			let sendPost={
+				"dwqch":dwqch,
+				"zxh":zxh,
+				"zl":zl,
+				"zhdjdydm":zhdjdydm
+			}
+			await this.$http.post("getZjjgxxByZh1Info", sendPost).then(async res => {
+				console.log("读取资金监管参数=====res",res);
+				if(res){
+					for(let l = 0;this.jsxmData.length > l; l++){
+						this.jsxmData[l].zjjgyhqch = res.zjjgyhqch;
+						this.jsxmData[l].jgzjzh = res.jgzjzh;
+						this.jsxmData[l].jgxybh = res.jgxybh;
+					}
 				}
 				this.$loading.hide();
 				}).catch(async err => {
@@ -2311,7 +2334,7 @@ export default {
 				
 				this.jsxmData=res1.businessinfo.ysfaInfo.jsxm;
 				this.gytdData=res1.businessinfo.ysfaInfo.ystdz;
-				this.xzqhByBdcdyh();
+				//this.xzqhByBdcdyh();
 				this.ysjbqkData=res1.businessinfo.ysfaInfo.ysjbqk;
 				
 				if(res1.businessinfo.ysfaInfo.grList){

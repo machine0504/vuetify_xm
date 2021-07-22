@@ -208,7 +208,7 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select
-                                                        :disabled="!canEditFn()"
+                                                        disabled
                                                         label="付款节点"
                                                         :items="fkjdArr"
                                                         itemText="dickey"
@@ -220,7 +220,7 @@
                                                     ></bit-select>
 												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input  :disabled="!canEditFn()" :rules="formRules.NOEmpty"  v-model='zh.fkjdbl' auto-grow label="节点比例" suffix="%"></bit-input>
+                                                    <bit-input  disabled :rules="formRules.NOEmpty"  v-model='zh.fkjdbl' auto-grow label="节点比例" suffix="%"></bit-input>
 												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select
@@ -552,7 +552,7 @@ export default {
 			// 	})
 			// }
 			this.$nextTick(() => {
-				this.zhuang[index].bqzcjy = parseFloat(this.zhuang[index].sqzcjy) - parseFloat(this.zhuang[index].bqzcfs);
+				this.zhuang[index].bqzcjy = (parseFloat(this.zhuang[index].sqzcjy)*10000 - parseFloat(this.zhuang[index].bqzcfs)*10000)/10000;
 				if (isNaN(this.zhuang[index].bqzcjy)) {
 					this.zhuang[index].bqzcjy = parseFloat(this.zhuang[index].sqzcjy) - 0;
 				}
@@ -599,7 +599,7 @@ export default {
 			// 	})
 			// }
 			this.$nextTick(() => {
-				this.zhuang[index].feibqzcjy = parseFloat(this.zhuang[index].feisqzcjy) - parseFloat(this.zhuang[index].feibqzcfs);
+				this.zhuang[index].feibqzcjy = (parseFloat(this.zhuang[index].feisqzcjy)*10000 - parseFloat(this.zhuang[index].feibqzcfs)*10000)/10000;
 				if (isNaN(this.zhuang[index].bqzcjy)) {
 					this.zhuang[index].feibqzcjy = parseFloat(this.zhuang[index].feisqzcjy) - 0;
 				}
