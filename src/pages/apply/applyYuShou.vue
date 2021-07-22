@@ -125,7 +125,7 @@
 													
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目坐落编制单位"   v-model="jsxm.xmzlbzdw" :items="$selectList.xmzlbzdw" item-text="dickey" item-value="dickey"></bit-select></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落"  disabled v-model="jsxm.xmzl" clearable auto-grow></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落"  v-model="jsxm.xmzl" clearable auto-grow></bit-input></v-col>
 													
 												</v-row>
 											</v-card-text>
@@ -1615,8 +1615,10 @@ export default {
 		let apply = await this.$bit.session.getItem('apply');
 		if ((apply != 'NoRefresh')||(grInfo.zjhm != this.grInfo.zjhm) || (this.ywxh + '' != this.$route.query.ywxh + '')) {
 			this.grInfo = grInfo;
-			this.xmData=this.$route.query.xmData;
-			console.log("初始化建设项目信息=====",this.xmData)
+			if(this.$route.query.xmData){
+				this.xmData=this.$route.query.xmData;
+				console.log("初始化建设项目信息=====",this.xmData)
+			}
 			await this.init1();
 		}else if(this.ywbh){
 			this.queryhtpageFn();
@@ -1835,7 +1837,29 @@ export default {
 				this.jsxmData[l].qx = data.qx;
 			}
 		},
-		async xzqhByBdcdyh(){
+		//不动产单元号查询省/市/区县
+		async xzqhByBdcdyh(bdcdjdydm){
+			await this.$api.xzqhByBdcdyh({bdcdyh:bdcdjdydm}).then(res=>{
+				console.log('行政区划1',this.jsxmData);
+				for(let l = 0;this.jsxmData.length > l; l++){
+					console.log('行政区划进循环',this.jsxmData[l]);
+					if(this.jsxmData[l].qx&&this.jsxmData[l].qx.length==6&&typeof +this.jsxmData[l].qx == 'number'){
+						console.log('行政区划=已经查到',this.jsxmData[l]);
+						this.jsxmData[l].sheng = this.jsxmData[l].qx.substring(0,2)+'0000';
+						this.jsxmData[l].shi = this.jsxmData[l].qx.substring(0,4)+'00';
+						this.jsxmData[l].qx = this.jsxmData[l].qx.substring(0,6)+'';
+					}else{
+						console.log('行政区划=未查到',this.jsxmData[l]);
+						this.jsxmData[l].sheng = res.sh1dm?res.sh1dm:'';
+						this.jsxmData[l].shi = res.sh2dm?res.sh2dm:'';
+						this.jsxmData[l].qx = res.qxdm?res.qxdm:'';
+					}
+				}
+			}).catch(err=>{
+				
+			})
+		},
+		/* async xzqhByBdcdyh(){
 			for(let l = 0;this.jsxmData.length > l; l++){
 				console.log('行政区划1',this.jsxmData[l].qx);
 				if(this.jsxmData[l].qx&&this.jsxmData[l].qx.length==6&&typeof +this.jsxmData[l].qx == 'number'){
@@ -1845,7 +1869,7 @@ export default {
 				}
 			}
 		},
-
+        */
 		async getBusinessData(dwlb,dwqch,zjlb,zjhm){
 			this.jdrDataz=[];
 			await this.$http.post("getBusinessData", {"dwlb":dwlb,"dwqch":dwqch,"zjlb":zjlb,"zjhm": zjhm}).then(async res => {
@@ -2221,7 +2245,7 @@ export default {
 				for(let i = 0; zlist.length > i; i++){
 					// console.log(zlist)
 					let hlist = [];
-					zlist[i].xqyh = zlist[i].xq
+					//zlist[i].xqyh = zlist[i].xq
 					for(let k = 0; this.zxhItems.length > k; k++){
 						zlist[i].zxh=parseInt(this.zxhItems[k].zxh);
 					}
@@ -2382,11 +2406,11 @@ export default {
 				data.jd_f = {};
 				let zlist = this.zhlist
 				let hxx={};
-				//hxx.hdjdydm=zlist[0].hlist[0].c[0].h[0].hdjdydm;
+				hxx.hdjdydm=zlist[0].hlist[0].c[0].h[0].hdjdydm;
 				for(let i = 0; zlist.length > i; i++){
 					// console.log(zlist)
 					let hlist = [];
-					zlist[i].xqyh = zlist[i].xq
+					//zlist[i].xqyh = zlist[i].xq
 					for(let j = 0; zlist[i].hlist.length > j; j++){
 						for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
 							for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
@@ -2400,10 +2424,6 @@ export default {
 				data.jd_f.zhlist = zlist;
 				data.zjr = [];
 				
-				
-				
-				//行政区划
-				//this.xzqhByBdcdyh(hxx.hdjdydm);
 				console.log("data---------")
 				console.log(data)
 				await this.$api.saveData(data).then(async res => {
@@ -2429,6 +2449,12 @@ export default {
 				this.zxhItems=res1.jd_f.zhlist;
 				this.zhlist=res1.jd_f.zhlist;
 				
+				let grxxxx = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+				console.log("获取当前登陆信息",grxxxx.dwinfo.dwqch);
+				let dqdwmc;
+				if(grxxxx.dwinfo){
+					dqdwmc=grxxxx.dwinfo.dwqch;
+				}
 				this.xszhlist = []
 				for (var i = 0; i < this.zhlist.length; i++) {
 						this.xszhlist.push({
@@ -2485,6 +2511,8 @@ export default {
 					this.zhlist[i].hlist = a
 					this.zxhItems=this.zhlist;
 					console.log('bbbb',this.zxhItems)
+					//读取资金监管信息
+					this.getZjjgxxByZh1Info(dqdwmc,this.zhlist[i].zxh,this.zhlist[i].zl,this.zhlist[i].zhdjdydm);
 					
 					for(let l = 0; this.zhlist[i].hlist.length > l; l++){
 						for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
@@ -2501,7 +2529,7 @@ export default {
 					}
 				}
 				//行政区划
-				
+				this.xzqhByBdcdyh(hxx.hdjdydm);
 				/* for(let i = 0; this.zhlist.length > i; i++){
 					this.ghbmxmmc=this.zhlist[0].xmmc;
 					this.ghbmlh=this.zhlist[0].lh;
@@ -2528,7 +2556,7 @@ export default {
 				this.gytdData=res1.businessinfo.ysfaInfo.ystdz;
 				this.ysjbqkData=res1.businessinfo.ysfaInfo.ysjbqk;
 				
-				this.xzqhByBdcdyh();
+				//this.xzqhByBdcdyh();
 			    //个人处理
 				if(res1.businessinfo.ysfaInfo.grList){
 					for(let i = 0; res1.businessinfo.ysfaInfo.grList.length > i; i++){
@@ -2658,6 +2686,29 @@ export default {
 				});
 		},
 		
+		//查询资金监管信息
+		async getZjjgxxByZh1Info(dwqch,zxh,zl,zhdjdydm) {
+			let sendPost={
+				"dwqch":dwqch,
+				"zxh":zxh,
+				"zl":zl,
+				"zhdjdydm":zhdjdydm
+			}
+			await this.$http.post("getZjjgxxByZh1Info", sendPost).then(async res => {
+				console.log("读取资金监管参数=====res",res);
+				if(res){
+					for(let l = 0;this.jsxmData.length > l; l++){
+						this.jsxmData[l].zjjgyhqch = res.zjjgyhqch;
+						this.jsxmData[l].jgzjzh = res.jgzjzh;
+						this.jsxmData[l].jgxybh = res.jgxybh;
+					}
+				}
+				this.$loading.hide();
+				}).catch(async err => {
+					console.log("err");
+					await this.$loading.hide();
+				});
+		},
 		//预览合同
 		async goContractFn(ht) {
 			await this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + ht.lj) });
