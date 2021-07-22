@@ -568,8 +568,9 @@ const pluginsFn = (versionType) => {
 						resolve(resobj)
 					}
 					else if(resobj.StateCode==0){
-						Vue.prototype.$message.error(resobj.Message)
-						reject(resobj)
+						// Vue.prototype.$message.error(resobj.Message)
+						resobj.msg='活体核验失败'
+						reject(resobj.msg)
 					}
 				}
 				if(typeof openZFBCredit !=='undefined'){

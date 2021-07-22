@@ -1372,6 +1372,7 @@ let translateBaseData = (data,htlx) => {
             htcolResult.sfcdfs="（三）"
         }
         if(htcolResult.fwlxsx.length>0){
+            console.log(1234,htcolResult.fwlxsx)
             let data=''
             htcolResult.fwlxsx.forEach(v=>{
                 data+=v+'，'
