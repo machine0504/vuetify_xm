@@ -55,7 +55,7 @@ export default {
 					}
 					//跳转办件查询界面
 					else if(queObj.type=='list'){
-						let replaceUrl = '/list_lsjl'
+						let replaceUrl = '/list_history'
 						await this.$bit.router.replace(replaceUrl);
 					}
 				})
