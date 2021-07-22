@@ -473,11 +473,6 @@ export default {
 						item.bqzcjy = parseFloat(item.sqzcjy) - parseFloat(item.bqzcfs);
 						item.feibqzcfs = 0
 						item.feibqzcjy = parseFloat(item.feisqzcjy) - parseFloat(item.feibqzcfs);
-						item.zjlb = ''
-						item.fkjd = ''
-						item.fkyt = ''
-						item.fkjdbl =null
-						item.skdw = [{}]
 					})
 				}
 			})
@@ -702,7 +697,7 @@ export default {
 							}
 							reslove();
 						} catch (e) {
-                           console.log(e)
+                         
 						}
 						//上面执行完毕  执行promise reslove方法
 						
@@ -768,6 +763,14 @@ export default {
 		//视图幢转换成为逻辑幢
 		zhuanginfo(callback){
 		  if (this.$refs.form_hd_1.validate()) {
+			  this.zhuang.forEach(item=>{
+				if(item.lh!=this.showzhuang){
+						item.bqzcfs = 0
+						item.bqzcjy = parseFloat(item.sqzcjy) - parseFloat(item.bqzcfs);
+						item.feibqzcfs = 0
+						item.feibqzcjy = parseFloat(item.feisqzcjy) - parseFloat(item.feibqzcfs);
+				}
+			})
 			  this.ywData.yd_f.zhlist.forEach((item, index) => {
 				this.zhuang.forEach(itemt => {
 					if (item.zl == itemt.zl) {
