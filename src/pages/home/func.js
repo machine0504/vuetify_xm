@@ -327,6 +327,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                                 }
                             } else if (sunItem.llywmc.indexOf('房源发布')!=-1){
                                 //由于房源发布点击按钮就要生成ywbh
+                               
                                     Vue.prototype.$http.post('/v2/business/cq/getYwbh',{ywdyxh:'18705',ywxlxh:'18701'}).then(async res=>{
                                         //Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh='+res)
                                         let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
