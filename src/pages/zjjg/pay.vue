@@ -159,20 +159,34 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input auto-grow label="项目监管资账号" v-model="ywData.yd_f.jgzjzh" disabled></bit-input>
 											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-select
+                                                        :disabled="!canEditFn()"
+                                                        label="付款幢"
+                                                        :items="zhuang"
+                                                        itemText="lh"
+                                                        itemValue="lh"
+                                                        returnItem
+                                                        noDefault
+														@change='selectchangezhuang($event)'
+														:rules="formRules.NOEmpty"
+														v-model='showzhuang'
+                                                    ></bit-select>
+												</v-col>
 										</v-row>
 									</v-card-text>
 								</v-card>
 							</div>
 							<!-- 幢数据 -->
-							<template v-for="(zh, indext) in zhuang">
-								<div class="select-title" :key="'indext1_'+indext">
+							<template v-for="(zh, indext) in zhuang" >
+								<div class="select-title" :key="'indext1_'+indext" v-if='zh.lh==showzhuang'>
 									<div class="select-icon"></div>
 									<div class="select-text">
 										{{ zh.lh }}
 										<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 									</div>
 								</div>
-								<div class="modules-content mt-2" :key="'indext2_'+indext">
+								<div class="modules-content mt-2" v-if='zh.lh==showzhuang' :key="'indext2_'+indext" >
 									<v-card outlined>
 										<v-card-text class="pa-1 pb-1 pt-1">
 											<v-row class="pa-0 ma-0">
@@ -420,7 +434,9 @@ export default {
 			},{
 				dickey: "非重点",
                 id: '非重点'
-			}]
+			}],
+
+			showzhuang:''
 	
 		};
 	},
@@ -448,22 +464,31 @@ export default {
 			}
 			return '';
 		},
+		//改变幢的方法
+		selectchangezhuang(v){
+			this.zhuang.forEach(item=>{
+				if(item.lh!=v){
+					this.$nextTick(()=>{
+						item.bqzcfs = 0
+						item.bqzcjy = parseFloat(item.sqzcjy) - parseFloat(item.bqzcfs);
+						item.feibqzcfs = 0
+						item.feibqzcjy = parseFloat(item.feisqzcjy) - parseFloat(item.feibqzcfs);
+					})
+				}
+			})
+		},
 		selectchange(v,index) {
 			this.$nextTick(()=>{
 				if(v=='非重点'){
 					this.zhuang[index].bqzcfs = 0
 					this.zhuang[index].bqzcjy = parseFloat(this.zhuang[index].sqzcjy) - parseFloat(this.zhuang[index].bqzcfs);
-					
-					
 				}else{
 					this.zhuang[index].feibqzcfs = 0
 					this.zhuang[index].feibqzcjy = parseFloat(this.zhuang[index].feisqzcjy) - parseFloat(this.zhuang[index].feibqzcfs);
 				    
 				}
 			})
-			
 		},
-	   
 		//初始化
 		async init() {
 			await this.$loading.show();
@@ -645,8 +670,8 @@ export default {
 							});
 
 							//根据支出发生的金额来判断是否为重点资金 或非重点资金
+							let ismoney = 2
                             this.zhuang.forEach((item,index)=>{
-							
 								if(item.skdw.length<1){
                                    item.skdw.push({
 									khh:null,
@@ -654,21 +679,25 @@ export default {
 									dwqch:''
 								})
 								}
-								
 								if(item.bqzcfs!=null&item.bqzcfs!=0){
 									this.zhuang[index].zjlb = '重点'
+									this.showzhuang = item.lh
+									ismoney =1
 								}else if(item.feibqzcfs!=null&item.feibqzcfs!=0){
 									this.zhuang[index].zjlb = '非重点'
+									this.showzhuang = item.lh
+									ismoney =1
 								}else{
 									this.zhuang[index].zjlb = ''
 								}
                                
-							
-								
 							})
+							if(ismoney==2){
+								this.showzhuang = this.zhuang[0].lh
+							}
 							reslove();
 						} catch (e) {
-                           console.log(e)
+                         
 						}
 						//上面执行完毕  执行promise reslove方法
 						
@@ -734,6 +763,14 @@ export default {
 		//视图幢转换成为逻辑幢
 		zhuanginfo(callback){
 		  if (this.$refs.form_hd_1.validate()) {
+			  this.zhuang.forEach(item=>{
+				if(item.lh!=this.showzhuang){
+						item.bqzcfs = 0
+						item.bqzcjy = parseFloat(item.sqzcjy) - parseFloat(item.bqzcfs);
+						item.feibqzcfs = 0
+						item.feibqzcjy = parseFloat(item.feisqzcjy) - parseFloat(item.feibqzcfs);
+				}
+			})
 			  this.ywData.yd_f.zhlist.forEach((item, index) => {
 				this.zhuang.forEach(itemt => {
 					if (item.zl == itemt.zl) {

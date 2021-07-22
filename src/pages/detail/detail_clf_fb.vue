@@ -271,13 +271,13 @@
 			</template>
 
 			<!-- 委托协议 -->
-			<template>
-				<v-tab href="#tab_ht_1" key="tab_ht_1" title="委托协议">
-					<span>委托协议</span>
+			<template  v-for="(ht, index) in ht">
+				<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+					<span>{{ht.mc}}</span>
 					<span class="bit-hidden">{{initTabFn(`tab_ht_1`)}}</span>
 				</v-tab>
-				<v-tab-item value="tab_ht_1" key="tab_ht_1">
-					<htyl :isComponent="true" :urlStr="ht[0].lj"></htyl>
+				<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+					<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
 				</v-tab-item>
 			</template>
 			<!-- 附件 -->
@@ -319,7 +319,8 @@ import axios from 'axios';
 import htyl from '@/pages/pdfView/pdfView.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: {btn,scan,upLoad,
+	components: {btn,scan,
+	upLoad,
 	htyl
 	},
     name:'detail_clf_fb',
@@ -373,7 +374,9 @@ export default {
 				zjlbData:[],
 
 				//合同数组
-				ht:[]
+				ht:[],
+
+				flowId:''
         }
     },
 	watch:{
@@ -390,11 +393,21 @@ export default {
 	async mounted(){
 		   
 	        await this.initInfo()
+			console.log(1)
 			await this.inttbtn()
+			console.log(2)
 			await this.getFileList()
+			console.log(3)
 			await this.initHT()
-			this.btnTypeFn()
+			console.log(4)
+			try{
+				this.btnTypeFn()
+				
 			this.initpdf()
+			}catch(e){
+				console.log(e)
+			}
+			
 		
 	
 		},
@@ -575,18 +588,37 @@ export default {
 							color: '#FF9652',
 							fn: async () => {
 								this.$loading.show()
-								this.$api.submitData({
+								this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(res=>{
+									this.flowId = res.flowId
+									if(res.isFinish){
+                                        this.$api.submitData({
 										ywbh: this.$route.query.ywbh,
 										yijian: '同意',
 										ywxh:'18705'
-									}).then(async res=>{
-										this.$loading.show()
-										await this.initInfo()
-			                            await this.inttbtn()
-			                            this.btnTypeFn()
-										this.$loading.hide()
-										this.tab = 'tab_fj_1'
+										}).then(async res=>{
+											this.$message.success('提交管理部门成功')
+											this.$loading.show()
+											await this.initInfo()
+											await this.inttbtn()
+											this.btnTypeFn()
+											this.$loading.hide()
+											this.tab = 'tab_fj_1'
+									    })
+									}else{
+										this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.$route.query.ywbh,flowId:this.flowId}).then(res=>{
+											let shareConfig={
+													config1: `前往签字确认页面:`,
+													config2: '房源发布',
+													config11: '业务编号:',
+													config22: this.$route.query.ywbh,
+													config3: `请权利人使用APP应用扫描此二维码`
+													}
+												this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.$route.query.ywbh}`,false)
+										})
+									}
+                                    
 								})
+								
 							}
 						}
 					]
