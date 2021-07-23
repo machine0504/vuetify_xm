@@ -166,7 +166,8 @@ export default {
 			},
 			btnType:{},
 			zjrData:{},
-			isMiddleman:false
+			isMiddleman:false,
+			sjly:''
 		};
 	},
 	created() {},
@@ -177,11 +178,15 @@ export default {
 		console.log('pagesize',size)
 		this.pageData.pageSize = size>5?size:5;
 		if(this.$route.query){
+			if(this.$route.query.sjly){
+				this.sjly = this.$route.query.sjly;
+			}
 			if(this.$route.query.type=='middleman'){
 				this.isMiddleman = true;
 				this.showSelect = true;
 			}
 		}
+		
 		console.log(this.isMiddleman)
 		await this.init();
 	},
@@ -361,9 +366,9 @@ export default {
 						callback();
 					}else{
 						if(this.$route.query.ywxlxh){
-							this.$bit.router.push(`/applyzy_clf?ywxlxh=${this.$route.query.ywxlxh}`, { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
+							this.$bit.router.push(`/applyzy_clf?ywxlxh=${this.$route.query.ywxlxh}`+(this.sjly?this.sjly:''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
 						}else{
-							this.$bit.router.push('/applyzy_clf', { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
+							this.$bit.router.push('/applyzy_clf'+(this.sjly?this.sjly:''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
 						}
 					}
 				})	
@@ -453,7 +458,7 @@ export default {
 						if(callback){
 							callback();
 						}else{
-							this.$bit.router.push('/applyzy_clf', { ywxh: this.ywxh, ...this.searchData,...this.selected[0], houseArr: this.selected }, true);
+							this.$bit.router.push('/applyzy_clf'+(this.sjly?this.sjly:''), { ywxh: this.ywxh, ...this.searchData,...this.selected[0], houseArr: this.selected }, true);
 						}
 					});
 				} else {
@@ -556,6 +561,9 @@ export default {
 				await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;
+						if(this.sjly){
+							indexModulesData.hd.sjly = this.sjly;
+						}
 						if(this.$route.query.ywxlxh){
 							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 							indexModulesData.hd.ywxlxhAbled = false;
