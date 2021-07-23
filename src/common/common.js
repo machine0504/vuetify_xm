@@ -420,6 +420,7 @@ const housesGroupFn = ( data ) => {
 			zhData.dy[ index_dy ].c[ index_c ] = {
 				h: [ ],
 				qsc: data[ k ].qsc,
+				zhzhc: data[ k ].zhzhc,
 				dy: data[ k ].dy
 			}
 		}
@@ -470,6 +471,7 @@ const housesGroupFn = ( data ) => {
 			})
 		})
 	})
+	//console.log(753,zhData)
 	return zhData;
 }
 
