@@ -1213,13 +1213,11 @@ export default {
               xtmc: this.$xtmc,
             })
             .then((res) => {
-              console.log('aaa')
-              console.log(console.log(res))
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
-              let arrdata=this.typeArray
               this.typeArray = showMenu4(this.typeArray)
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
+              let arrdata=this.typeArray
               arrdata=spellRow(arrdata)
               let homedata=indexdata().ch
               arrdata.forEach((v) => {
