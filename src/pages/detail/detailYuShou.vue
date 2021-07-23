@@ -2550,9 +2550,13 @@ export default {
 			await document.activeElement.blur();
 			if (this.$refs.form.validate()) {
 				await this.$loading.show();
+				//保存
 				await this.savesubmitFn(async () => {
-					this.tiTiaoData();
-					
+				    await this.$loading.hide();
+					await this.$bit.signature(this.ywbh).then(async res1=>{
+						await this.$loading.show();
+						this.tiTiaoData();
+					})
 				}).catch(async err=>{
 					await this.$loading.hide();
 				});
@@ -2562,11 +2566,23 @@ export default {
 		},
 
 		async tiTiaoData(){
-			await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
-				await this.$loading.hide();
-				await this.$message.success('提交成功!');
-				this.$bit.router.replace('/index');
-			}).catch(err=>{this.$loading.hide();});
+			await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh},{bitload:false}).then(async res1=>{
+				await this.$http.post('/jgdzqz/tlbcdzqzflowid',{
+					ywbh:this.ywbh,
+					flowId:res1.flowId
+				},{bitload:false}).then(async res2=>{
+					//电子签章文件下载
+					await this.$http.post('/jgdzqz/tldzqzxz',{
+						ywbh:this.ywbh,
+					},{bitload:false}).then(async res3=>{
+						await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+							await this.$loading.hide();
+							await this.$message.success('提交成功!');
+							this.$bit.router.replace('/index');
+						}).catch(err=>{this.$loading.hide();});
+					})
+				})
+			}) 
 		},
 		
 		//楼盘表
@@ -3253,4 +3269,4 @@ export default {
 		  display: inline;
 		}
 		//楼盘表的-----
-</style>
+</style>
