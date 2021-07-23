@@ -2334,7 +2334,8 @@ export default {
 				
 				this.jsxmData=res1.businessinfo.ysfaInfo.jsxm;
 				this.gytdData=res1.businessinfo.ysfaInfo.ystdz;
-				//this.xzqhByBdcdyh();
+				console.log("行政区划",this.zhlist[0].hlist[0].hdjdydm);
+				this.xzqhByBdcdyh(this.zhlist[0].hlist[0].hdjdydm);
 				this.ysjbqkData=res1.businessinfo.ysfaInfo.ysjbqk;
 				
 				if(res1.businessinfo.ysfaInfo.grList){
