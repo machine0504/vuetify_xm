@@ -265,7 +265,7 @@
 												<bit-input :disabled="!canEditFn()" auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled uppercase auto-grow label="项目监管资金" suffix="万元" v-model="ywData.yd_f.jgzjzje"></bit-input>
+												<bit-input disabled uppercase auto-grow label="项目监管资金" suffix="元" v-model="ywData.yd_f.jgzjzje"></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -299,7 +299,7 @@
 													></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input :disabled="!canEditFn()" uppercase auto-grow label="开发贷款金额" suffix="万元" v-model="dkyh.cjjg"></bit-input>
+													<bit-input :disabled="!canEditFn()" uppercase auto-grow label="开发贷款金额" suffix="元" v-model="dkyh.cjjg"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-date
@@ -371,7 +371,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="幢号" v-model="zh.lh"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="幢坐落" v-model="zh.zl"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled uppercase auto-grow label="幢监管资金" suffix="万元" v-model="zh.jgzjzje"></bit-input>
+													<bit-input disabled uppercase auto-grow label="幢监管资金" suffix="元" v-model="zh.jgzjzje"></bit-input>
 												</v-col>
 
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -1095,15 +1095,16 @@ export default {
 		//3请把界面改成：31地上监管资金（录入）；32地下监管资金（录入）；33监管资金总金额（合计）。
 		//地上监管资金、地下监管资金是录入的，录入什么就存什么。幢监管资金、项目监管资金四舍五入到个位数 单位：万元 。
 		//20210722 地上监管资金、地下监管资金单位改为元 。
+		//20210723 地上监管资金、地下监管资金 项目 幢  监管金额 单位都改为元 。
 		jgzjzjeChangeFn() {
 			let xmjgzjzje = 0;
 			this.ywData.yd_f.zhlist.forEach(zh => {
 				let zhdsjgzjzje = 0;
 				let zhdxjgzjzje = 0;
 				zhdsjgzjzje += zh.dsjgzj ? +zh.dsjgzj * (zh.dsmj ? +zh.dsmj : 0) : 0;
-				zhdsjgzjzje = (Math.ceil(zhdsjgzjzje*10))/100000;
+				zhdsjgzjzje = (Math.ceil(zhdsjgzjzje*100))/100;
 				zhdxjgzjzje += zh.dxjgzj ? +zh.dxjgzj * (zh.dxmj ? +zh.dxmj : 0) : 0;
-				zhdxjgzjzje = (Math.ceil(zhdxjgzjzje*10))/100000;
+				zhdxjgzjzje = (Math.ceil(zhdxjgzjzje*100))/100;
 				zh.jgzjzje = Math.round(+(zhdsjgzjzje + zhdxjgzjzje));
 				xmjgzjzje += zh.jgzjzje;
 				console.log(zhdsjgzjzje,zhdxjgzjzje,zh.jgzjzje,xmjgzjzje)
