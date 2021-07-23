@@ -1042,7 +1042,8 @@ export default {
                     v.name === "期房租赁" ||
                     v.name === "期房解抵买卖" ||
                     v.name === "期房解抵买卖抵"||
-                    v.name === "在建工程最高额抵押"
+                    v.name === "在建工程最高额抵押"||
+                     v.name === "销售方案"
                   ) {
                     homedata[0].data.push(v);
                   } else if (

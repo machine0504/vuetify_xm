@@ -308,7 +308,16 @@ export default [ {
 		meta: {
 			auth: true
 		}
-	},{
+	},
+	{
+		path: '/list_xsfalpb',
+		name: 'list_xsfalpb',
+		component: ( ) => import( '@/pages/list/list_xsfalpb' ),
+		meta: {
+			auth: true
+		}
+	},
+	{
 		path: '/ysxk_louPanBiao',
 		name: 'ysxk_louPanBiao',
 		component: ( ) => import( '@/pages/loupanbiao/ysxk_louPanBiao' ),

@@ -138,12 +138,16 @@ export default {
 		};
 	},
 	async mounted() {
-		this.paramId = this.$route.query.paramId;
-		this.paramData = JSON.parse(this.$bit.session.getItem(`${this.paramId}`));
-		if (this.paramData.ywxh) {
+		if(this.$route.query.ywxh){
+			this.ywxh = this.$route.query.ywxh;
+		}else if (this.$route.query.paramId){
+			this.paramId = this.$route.query.paramId;
+			this.paramData = JSON.parse(this.$bit.session.getItem(`${this.paramId}`));
 			this.ywxh = this.paramData.ywxh;
 			this.jsxmxh = this.paramData.xmData.xh;
 			console.log('建设项目信息',this.jsxmxh);
+		}
+		if (this.ywxh) {
 			await this.init();
 		}else{
 			await this.$confirm('参数错误!', [
@@ -152,7 +156,7 @@ export default {
 				}
 			]);
 		}
-		await this.init()
+		
 	},
 	methods: {
 		//上拉加载
@@ -305,7 +309,7 @@ export default {
 		}, 
 		//获取列表数据
 		async getListDataFn(btnFn){
-			await this.$http.post('/getZhListByJsxmxh', { ...this.paramData,jsxmxh:this.paramData.xmData.xh ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+			/* await this.$http.post('/getZhListByJsxmxh', { ...this.paramData,jsxmxh:this.paramData.xmData.xh ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){
 					this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				}else{
@@ -315,6 +319,27 @@ export default {
 				this.isLoad = false;
 				await this.$loading.hide();
 			})	
+			 */
+			let url = '';
+			let getListData = {};
+			if(this.$route.query.ywxh){
+				url = '/getZhListByLoginUser';
+				getListData={grqch:this.grInfo.dwinfo.dwqch ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}}
+			}else if(this.paramData){
+				url = '/getZhListByJsxmxh';
+				getListData={...this.paramData,jsxmxh:this.paramData.xmData.xh ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}
+			}
+			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
+				if(this.tablePageData.currPageNo==1){
+					this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+				}else{
+					this.listData = [...this.listData,...res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+				}
+				this.listLoad = false;
+				this.isLoad = false;
+				console.log(51,this.listData)
+				await this.$loading.hide();
+			})
 		},
 		
 		//申请多套
@@ -322,6 +347,7 @@ export default {
 			await document.activeElement.blur( );
 			await this.$loading.show();
 			let zhlist = this.dealHDataFn();
+			console.log("申请幢list",zhlist)
 			if(zhlist.length>0){
 				let choosedArr2 = [];
 				for(let i = 0; zhlist.length > i; i++){
@@ -341,13 +367,13 @@ export default {
 				}	
 				console.log("choosedArr2",choosedArr2)
 				this.$http.post("/v2/business/validateCanDone", data).then(res => {//校验房屋是否有在办理
-					this.$store.commit("userInfo/set", zhlist);//将勾选的房屋存到storage里面
+					this.$store.commit("userInfo/set", choosedArr2);//将勾选的房屋存到storage里面
 					if(this.ywxh=='15781'){
 						console.log("this.ywxh",this.ywxh)
-						console.log("建设项目序号",this.jsxmxx)
 						this.$router.push({
 							path: "/applyYuShou",
-							query:{ ywxh:this.ywxh,kfdwmc:this.kfdwmc,jsxmxx: this.jsxmxh,xmData:this.paramData.xmData}
+							//query:{ ywxh:this.ywxh,kfdwmc:this.kfdwmc,jsxmxx: this.jsxmxh,xmData:this.paramData.xmData},
+							query:{ ywxh:this.ywxh}
 						});
 						// this.$router.push('/applyYuShou',{ ywxh:this.ywxh,kfdwmc:this.kfdwmc,jsxmxx: this.jsxmxh});
 					}else if(this.ywxh=='18511'){//建设进度查勘新建
