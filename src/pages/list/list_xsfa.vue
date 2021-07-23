@@ -270,7 +270,8 @@ export default {
 		//获取罗盘表
 		async applyFn(item){
 			console.log('this.ywxh',this.ywxh)
-			this.$bit.router.push('/list_yslpb', { ywxh: this.ywxh, xmData:item }, true);
+			
+			this.$bit.router.push('/list_xsfalpb', { ywxh: this.ywxh, xmData:item }, true);
 		}
 		
 	}

@@ -1042,7 +1042,8 @@ export default {
                     v.name === "期房租赁" ||
                     v.name === "期房解抵买卖" ||
                     v.name === "期房解抵买卖抵"||
-                    v.name === "在建工程最高额抵押"
+                    v.name === "在建工程最高额抵押"||
+                     v.name === "销售方案"
                   ) {
                     homedata[0].data.push(v);
                   } else if (
@@ -1213,13 +1214,11 @@ export default {
               xtmc: this.$xtmc,
             })
             .then((res) => {
-              console.log('aaa')
-              console.log(console.log(res))
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
-              let arrdata=this.typeArray
               this.typeArray = showMenu4(this.typeArray)
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
+              let arrdata=this.typeArray
               arrdata=spellRow(arrdata)
               let homedata=indexdata().ch
               arrdata.forEach((v) => {

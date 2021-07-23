@@ -371,20 +371,25 @@ const pluginsFn = (versionType) => {
 									.then((res2) => {
 										res.cameraImage = "";
 										res.msg = '活体核验成功';
+										let msg='未获取到实名认证截图'
 										if (res2.data) {
 											if (res2.data.data) {
 												if (res2.data.data.base64Image) {
 													res.cameraImage = res2.data.data.base64Image;
+													resolve(res)
+												}else{
+													reject(msg)
 												}
+											}else{
+												reject(msg)
 											}
+										}else{
+											reject(msg)
 										}
-										resolve(res)
 									})
 									.catch((error) => {
-										Vue.prototype.$message.error(error + ';未获取到实名认证截图')
-										res.cameraImage = "";
-										res.msg = '活体核验成功';
-										resolve(res)
+										let msg = '未获取到实名认证截图';
+										reject(msg)
 									});
 							} else if (res.code === CODE.VALID_TIME) {// 已⼈脸核验，且在有效期内
 								let Base64 = require('js-base64').Base64
@@ -397,26 +402,30 @@ const pluginsFn = (versionType) => {
 									.then((res2) => {
 										res.cameraImage = "";
 										res.msg = '活体核验成功';
+										let msg='未获取到实名认证截图'
 										if (res2.data) {
 											if (res2.data.data) {
 												if (res2.data.data.base64Image) {
 													res.cameraImage = res2.data.data.base64Image;
+													resolve(res)
+												}else{
+													reject(msg)
 												}
+											}else{
+												reject(msg)
 											}
+										}else{
+											reject(msg)
 										}
-										resolve(res)
 									})
 									.catch((error) => {
-										Vue.prototype.$message.error(error + ';未获取到实名认证截图')
-										res.cameraImage = "";
-										res.msg = '活体核验成功';
-										resolve(res)
+										let msg = '未获取到实名认证截图';
+										reject(msg)
 									});
 							} else {
 								// 其他情况
-								res.msg = '活体核验失败';
-								Vue.prototype.$message.error('活体核验失败')
-								reject(res)
+								let msg = '活体核验失败';
+								reject(msg)
 							}
 							// alert("res11")
 							// alert(JSON.stringify(res))
