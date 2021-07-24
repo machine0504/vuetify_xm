@@ -467,6 +467,9 @@ export default {
 							indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
 						}
 						indexModulesData.ywxh = this.ywxh;
+						if(this.sjly){
+							indexModulesData.hd.sjly = this.$route.query.sjly;
+						}
 						if(this.$route.query.ywxlxh){
 							indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
 							indexModulesData.hd.ywxlxhAbled = false;

@@ -1996,7 +1996,7 @@ export default {
 					}
 					this.jdrData.push(aaa);
 					this.jdrDatax = this.jdrData;
-					this.getBusinessData('开发企业',aaa.grqch,aaa.zjlb,aaa.zjhm);
+					//this.getBusinessData('开发企业',aaa.grqch,aaa.zjlb,aaa.zjhm);
 					this.baseInfo();
 				}).catch(err=>{
 					console.log(err);
@@ -2319,22 +2319,50 @@ export default {
 				data.businessinfo.ysfainfo.grList = grlist;
 		
 				let dwlist = [];
-				//开发企业信息保存
-				let aaa={}
-				for(let i = 0; this.jdrDataz.length > i; i++){
-					aaa.dwlb='开发企业';
-					aaa.dwqch= this.jdrDataz[i].grqch;
-					aaa.zjhm=this.jdrDataz[i].zjhm;
-					aaa.zzzjhm=this.jdrDataz[i].zzzjhm;
-					aaa.zzzjqc=this.jdrDataz[i].zzzjqc;
-					aaa.zzsx1rq=this.jdrDataz[i].zzsx1rq;
-					aaa.zzsx2rq=this.jdrDataz[i].zzsx2rq;
+				let grxxxx = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+				await this.$loading.show();
+				await this.$http.post("getBusinessData", {"dwlb":'开发企业',"dwqch":grxxxx.dwinfo.dwqch,"zjlb":grxxxx.dwinfo.zjlb,"zjhm": grxxxx.dwinfo.zjhm}).then(async res => {
+					console.log(res);
+			
+					let resq = res.qyxx[0]
+					let gr = {};
+					gr.dwlb='开发企业';
+					gr.dwqch = resq.dwqch;
+					gr.zjhm = resq.zjhm;
+					gr.zzzjhm = resq.zzzjhm;
+					gr.zzzjqc=resq.zzzjqc;
+					gr.zzsx1rq = resq.zzsx1rq;
+					gr.zzsx2rq = resq.zzsx2rq;
 					let lxxx={}
-					lxxx.yddhhm=this.jdrDataz[i].qydhhm;
-					lxxx.lxxxdz=this.jdrDataz[i].qydz;
-					aaa.lx=lxxx;
-				}
-				dwlist.push(aaa);
+					lxxx.yddhhm = resq.dh;
+					lxxx.lxxxdz = resq.lxxxdz;
+					gr.lx=lxxx;
+					dwlist.push(gr);
+					
+					this.fr.grqch = resq.frqch;
+					this.fr.zjhm = resq.frzjhm;
+					this.fr.lx.yddhhm = resq.frlxdh;
+					this.fr.lx.yx = resq.fryx;
+					
+					
+					this.dlr.grqch =this.grInfo.grqch;
+					this.dlr.zjhm =this.grInfo.zjhm;
+					this.dlr.lx.yddhhm =this.grInfo.lxdh;
+					
+					console.log("this.zxdw",this.zxdw);
+					
+					this.zxdw[0].dwqch =this.grInfo.dwinfo.dwqch;
+					this.zxdw[0].zjhm =this.grInfo.dwinfo.zjhm;
+					this.zxdw[0].lx.lxxxdz =resq.lxxxdz;
+					this.zxdw[0].lx.yddhhm =resq.dh;
+					this.zxdw[0].zxfr_gr.grqch =resq.frqch;
+					this.zxdw[0].zxfr_gr.zjhm = resq.frzjhm;
+					this.zxdw[0].zxfr_gr.lx.yddhhm =resq.frlxdh;
+				
+					await this.$loading.hide();
+				}).catch(async err => {
+					await this.$loading.hide();
+				});
 				
 				//自销单位保存处理
 				console.log("初始化",this.zxdw)
@@ -2426,6 +2454,7 @@ export default {
 				
 				console.log("data---------")
 				console.log(data)
+				await this.$loading.show();
 				await this.$api.saveData(data).then(async res => {
 						this.ywbh = res;
 						await this.$loading.show();
@@ -2761,10 +2790,11 @@ export default {
 				await this.$loading.show();
 				//保存
 				await this.savesubmitFn(async () => {
-					await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+				    await this.$loading.hide();
+					await this.$bit.signature(this.ywbh).then(async res1=>{
 						await this.$loading.show();
 						this.tiTiaoData();
-					});
+					})
 				}).catch(async err=>{
 					await this.$loading.hide();
 				});
@@ -2774,11 +2804,31 @@ export default {
 		},
 	
 		async tiTiaoData(){
-			await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
-				await this.$loading.hide();
-				await this.$message.success('提交成功!');
-				this.$bit.router.replace('/index');
-			}).catch(err=>{this.$loading.hide();});
+			if(window.baseConfig.versionType.indexOf("盐城") !== -1){
+				await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh},{bitload:false}).then(async res1=>{
+					await this.$http.post('/jgdzqz/tlbcdzqzflowid',{
+						ywbh:this.ywbh,
+						flowId:res1.flowId
+					},{bitload:false}).then(async res2=>{
+						//电子签章文件下载
+						await this.$http.post('/jgdzqz/tldzqzxz',{
+							ywbh:this.ywbh,
+						},{bitload:false}).then(async res3=>{
+							await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+								await this.$loading.hide();
+								await this.$message.success('提交成功!');
+								this.$bit.router.replace('/index');
+							}).catch(err=>{this.$loading.hide();});
+						})
+					})
+				}) 
+			}else{
+				await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+					await this.$loading.hide();
+					await this.$message.success('提交成功!');
+					this.$bit.router.replace('/index');
+				}).catch(err=>{this.$loading.hide();});
+			}
 		},
 
 
@@ -3465,4 +3515,4 @@ export default {
 		  display: inline;
 		}
 		//楼盘表的-----
-</style>
+</style>
