@@ -2804,7 +2804,8 @@ export default {
 		},
 	
 		async tiTiaoData(){
-			await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh},{bitload:false}).then(async res1=>{
+			if(window.baseConfig.versionType.indexOf("盐城") !== -1){
+				await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh},{bitload:false}).then(async res1=>{
 					await this.$http.post('/jgdzqz/tlbcdzqzflowid',{
 						ywbh:this.ywbh,
 						flowId:res1.flowId
@@ -2821,6 +2822,13 @@ export default {
 						})
 					})
 				}) 
+			}else{
+				await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+					await this.$loading.hide();
+					await this.$message.success('提交成功!');
+					this.$bit.router.replace('/index');
+				}).catch(err=>{this.$loading.hide();});
+			}
 		},
 
 
