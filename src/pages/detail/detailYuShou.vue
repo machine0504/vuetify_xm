@@ -135,23 +135,16 @@
 										</v-card>
 									</div>
 									<div class="bit-title"><bit-title title="项目-土地执行"></bit-title></div>
-									<div v-for="(gytd, index) in jsxmData" :key="'index3_' + index">
 										<v-card outlined >
 											<v-card-text class="pa-2 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地使用权取得方式" :disabled="!canEdit" v-model="gytd.tdsyqqdfs" clearable auto-grow></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="占地面积（平米）" :disabled="!canEdit" v-model="gytd.zdmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地用途" :disabled="!canEdit" v-model="gytd.tdyt" clearable :rules="formRules.NOEmpty" auto-grow></bit-input></v-col>
-												</v-row>
-											</v-card-text>
-											<v-card-text class="pa-2 pb-3 pt-1" >
-												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地挂牌设计要点文件编号" :disabled="!canEdit" v-model="gytdData[0].tdgpsjydwjbh" clearable ></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" v-model="gytdData[0].xh"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地使用权取得方式" :disabled="!canEdit" v-model="qdfs" clearable auto-grow></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="占地面积（平米）" :disabled="!canEdit" v-model="zdmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地用途" :disabled="!canEdit" v-model="tdyt" clearable :rules="formRules.NOEmpty" auto-grow></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地挂牌设计要点文件编号" :disabled="!canEdit" v-model="tdgpsjydwjbh" clearable ></bit-input></v-col>
 												</v-row>
 											</v-card-text>
 										</v-card>
-									</div>
 									<div class="bit-title"><bit-title title="项目-幢汇总计划"></bit-title></div>
 									<div v-for="(jsxm, index) in jsxmData" :key="'indexJh_' + index">
 										<v-card outlined >
@@ -684,6 +677,14 @@
 											          </v-row>
 													  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
 													      <v-col cols="6" class="text-left">
+													      装修类型：
+													      </v-col>
+													      <v-col cols="6" class="text-right">
+													      {{itemsFWXX.zxzt}}
+													      </v-col>
+													  </v-row>
+													  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+													      <v-col cols="6" class="text-left">
 													      建面价格(元/㎡)：
 													      </v-col>
 													      <v-col cols="6" class="text-right">
@@ -723,6 +724,10 @@
 								<v-form ref="form_piliang" v-model="valid_piliang">
 									<v-card-text class="pb-0">
 										<v-row>
+											<v-col cols="12" class="py-0">
+												<bit-select label="装修类型" v-model="zxzt"
+												 :items="$selectList.zxsp" item-text="dickey" item-value="dicvalue"></bit-select>
+											</v-col>
 											<v-col cols="12" class="py-0">
 												<bit-input required auto-grow label="建面价格(元/㎡)" v-model="nsdj" :rules="formRules.float2Rules"
 												 clearable></bit-input>
@@ -1197,7 +1202,7 @@ export default {
 			bcysts:0,
 	
 			lh:"", 
-			tdgpsjydwjbh:null,
+			zxzt:null,
 
 			nsdj:null,//拟售单价
 			htyl:null,
@@ -1228,6 +1233,10 @@ export default {
 			gyqkArr:["单独所有"],
 			jdrData:[],
 			jdrDataz:[],
+			qdfs:null,
+			zdmj:null,
+			tdyt:null,
+			tdgpsjydwjbh:null,
 			//自销，代销判断
 			isZXappear: false,
 			isDXappear: false,
@@ -1368,6 +1377,7 @@ export default {
 		this.bcysmj = 0;
 		this.bcysts = 0;
 		this.nsdj = null;
+		this.zxzt =null;
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
 			await this.$bit.session.setItem('apply','NoRefresh');
 		}else{
@@ -1622,6 +1632,9 @@ export default {
 		async in_Param() {
 			this.lh=null; 
 			this.zl=null;
+			this.qdfs=null;
+			this.zdmj=null;
+			this.tdyt=null;
 			this.tdgpsjydwjbh=null;
 		},
 		//初始化
@@ -1707,6 +1720,10 @@ export default {
 					this.businessinfo=res1.businessinfo;
 					this.jdqlData = res1.jd_ql.syq;
 					this.jdrData = res1.jd_gr;
+					this.qdfs=res1.jd_f.qdfs ;
+					this.zdmj=res1.jd_f.zdmj ;
+					this.tdyt=res1.jd_f.tdyt ;
+					this.tdgpsjydwjbh=res1.jd_f.tdgpsjydwjbh ;
 					console.log("将登人信息",this.jdrData);
 					
 					let adwxx = {};
@@ -1947,6 +1964,7 @@ export default {
 				
 				let zlist = this.listData.jd_f.zhlist
 				
+				
 				for(let i = 0; zlist.length > i; i++){
 					// console.log(zlist)
 					let hlist = [];
@@ -1962,7 +1980,10 @@ export default {
 					zlist[i].hlist = hlist
 				}
 				this.listData.jd_f.zhlist = zlist;
-				
+				this.listData.jd_f.qdfs = this.qdfs;
+				this.listData.jd_f.zdmj = this.zdmj;
+				this.listData.jd_f.tdyt =  this.tdyt;
+				this.listData.jd_f.tdgpsjydwjbh = this.tdgpsjydwjbh;
 				this.listData.jd_gr=[]
 				this.listData.zjr=[]
 				this.listData.jd_gr.push(a)
@@ -2605,6 +2626,7 @@ export default {
 												if(zlist[i].hlist[j].c[k].h[l].hdjdydm==res.hList[f].hdjdydm){
 													console.log("===4=====",4);
 													zlist[i].hlist[j].c[k].h[l].nsdj = res.hList[f].nsdj;
+													zlist[i].hlist[j].c[k].h[l].zxzt = res.hList[f].zxzt;
 												}
 											}
 										}
@@ -2686,6 +2708,7 @@ export default {
 							this.choosedArr[i].hlist[j].bkslb = this.bkslb;
 						}else{
 							this.choosedArr[i].hlist[j].nsdj = this.nsdj;
+							this.choosedArr[i].hlist[j].zxzt = this.zxzt;
 							this.choosedArr[i].hlist[j].nszj = this.roundFun(this.nsdj * this.choosedArr[i].hlist[j].jzmj,2);
 							this.choosedArr[i].hlist[j].tmdj = this.roundFun((this.nsdj * this.choosedArr[i].hlist[j].jzmj)/this.choosedArr[i].hlist[j].tnjzmj,2);
 						}
@@ -2699,6 +2722,7 @@ export default {
 					this.$http.post("/updateYsxkBkslb", changeData)
 				}else{
 					changeData.nsdj = this.nsdj
+					changeData.zxzt = this.zxzt
 					console.log(changeData)
 					this.$http.post("/updateYsxkNsdj", changeData)
 				}
