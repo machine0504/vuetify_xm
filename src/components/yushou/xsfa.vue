@@ -193,7 +193,6 @@ export default {
 			zjhm:this.dwinfoData.zjhm,
 			lxdh:this.dwinfoData.lxdh,
 			dz:this.dwinfoData.dz,
-			zxh: 50333,
 			grxx:[{
 				grlb: '法定代表人',
 				grqch: this.dwinfoData.fddbr.grqch,
@@ -293,6 +292,9 @@ export default {
 					wxno: this.dwinfoData.fddbr.wxno
 				}],
 				dwlb:'销售企业',
+				qllb:'所有权',
+				js:'销售企业',
+				grlb:'受让方',
 				xsfzr:[{
 					grlb:'销售负责人',
 					grqch:this.grInfo.grqch,
