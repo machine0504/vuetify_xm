@@ -55,7 +55,7 @@
 									</bit-title>
 								</div>
 								<div v-for="(xsqy,index1) in data.jd_gr" :key="'indexxsqy_' + index1" :style="{marginTop:index1>0?'12px':''}">
-									<v-card outlined v-if="xsqy.qllb=='所有权'&&xsqy.grlb=='受让方'">
+									<v-card outlined v-if="xsqy.qllb=='所有权'&&xsqy.grlb=='受让方'&&xsqy.js=='销售企业'">
 										<div class="del-btn-div">
 											<v-btn title="移除" class="del-btn" depressed text color="error" @click="xsqyDelFn(xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 										</div>
@@ -231,7 +231,7 @@ export default {
 			console.log('销售方式:',e,xsqy);
 			if(e==='代销'){
 				xsqy.dwqch = '';
-				xsqy.zjlb = '';
+				xsqy.zjlb = '统一社会信用代码';
 				xsqy.zjhm = '';
 				xsqy.lxdh = '';
 				xsqy.dz = '';
@@ -239,14 +239,14 @@ export default {
 					grlb: '法定代表人',
 					grqch: '',
 					zjhm: '',
-					zjlb: '',
+					zjlb: '居民身份证',
 					lxdh: '',
 					wxno: '',
 				}];
 				xsqy.xsfzr = [{
 					grlb:'销售负责人',
 					grqch:'',
-					zjlb:'',
+					zjlb:'居民身份证',
 					zjhm:'',
 					lxdh:'',
 				}];
@@ -317,7 +317,7 @@ export default {
 			xsqy.xsfzr.unshift({
 				grlb:'销售负责人',
 				grqch:'',
-				zjlb:'',
+				zjlb:'居民身份证',
 				zjhm:'',
 				lxdh:'',
 			})
