@@ -1301,15 +1301,18 @@ export default {
 			qqwygl:'是',
 			wybabm:{
 				dwlb:"物业备案部门",
-				grlb:"物业备案部门"
+				grlb:"物业备案部门",
+				zjlb:"统一社会信用代码"
 			},
 			wyxpqy:{
 				dwlb:"物业选聘单位",
-				grlb:"物业选聘单位"
+				grlb:"物业选聘单位",
+				zjlb:"统一社会信用代码"
 			},
 			wyfwqy:{
 				dwlb:"物业服务企业",
-				grlb:"物业服务企业"
+				grlb:"物业服务企业",
+				zjlb:"统一社会信用代码"
 			}
 		};
 	},
