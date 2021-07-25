@@ -1566,15 +1566,28 @@ export default {
 			}
 			this.xmfzr.grxh = null;
 			this.xmfzr.dwxh = null;
-			if(r == 0){this.xmfzr.grqch ? aaa[0].grxx.push(this.xmfzr) : '';}
+			if(r == 0){this.xmfzr.grqch ? this.ywData.jd_gr[0].grxx.push(this.xmfzr) : '';}
 			aaa[0].dwxh = null
-			this.wyfwqy.dwqch ? aaa.push(this.wyfwqy) : '';
-			this.wybabm.dwqch ? aaa.push(this.wybabm) : '';
-			this.wyxpqy.dwqch ? aaa.push(this.wyxpqy) : '';
-			for (var j = 0; j < aaa.length; j++) {
-				this.ywData.jd_gr.push(aaa[j])
+			let wy = 0;
+			let xp = 0;
+			let ba = 0;
+			for (var i = 0; i < this.ywData.jd_gr.length; i++) {
+				if(this.ywData.jd_gr[i].dwlb == '物业服务企业'){
+					wy++
+				}else if(this.ywData.jd_gr[i].dwlb == '物业选聘单位'){
+					xp++
+				}else if(this.ywData.jd_gr[i].dwlb == '物业备案部门'){
+					ba++
+				}
 			}
-			
+			let aa = []
+			this.wyfwqy.dwqch && wy==0 ? aa.push(this.wyfwqy) : '';
+			this.wybabm.dwqch && ba==0 ? aa.push(this.wybabm) : '';
+			this.wyxpqy.dwqch && xp==0 ? aa.push(this.wyxpqy) : '';
+			for (var j = 0; j < aa.length; j++) {
+				this.ywData.jd_gr.push(aa[j])
+			}
+			// this.ywData.jd_gr.shift()
 			await this.$api.saveData(this.ywData).then(async res => {
 				console.log(res)
 			})
