@@ -280,7 +280,7 @@ export default [ {
 		meta: {
 			auth: true
 		}
-	}, {
+	},{
 		path: '/listYuShou',
 		name: 'listYuShou',
 		component: ( ) => import( '@/pages/list/listYuShou' ),

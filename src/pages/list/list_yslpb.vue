@@ -582,7 +582,8 @@ export default {
 						 this.$loading.show();
 						 // this.queryDetail(res);
 						// callback(); 
-						this.$bit.router.push('/detailYuShou', { ywbh: res, ywxh: this.ywxh });
+						
+						this.$bit.router.push('/detailYuShou_zyx', { ywbh: res, ywxh: this.ywxh });
 					}).catch(async err => {
 						 this.$loading.hide();
 					});
