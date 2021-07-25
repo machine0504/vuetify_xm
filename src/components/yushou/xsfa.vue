@@ -84,8 +84,8 @@
 														</template>
 													</bit-title>
 												</div>
-												<div v-for="(xsfzr,index2) in xsqy.xsfzr" :key="'indexxsfzr_' + index2" :style="{marginTop:index2>0?'12px':''}">
-													<v-card outlined>
+												<div v-for="(xsfzr,index2) in xsqy.grxx" :key="'indexxsfzr_' + index2" :style="{marginTop:index2>0?'12px':''}">
+													<v-card outlined v-if="xsfzr.grlb=='销售负责人'">
 														<div class="del-btn-div">
 															<v-btn title="移除" class="del-btn" depressed text color="error" @click="xsfzrDelFn(xsfzr,xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 														</div>
@@ -153,38 +153,9 @@ export default {
 	watch: {},
 	async created() {
 		if(this.data.jd_f.qx){
-			this.data.jd_f.sheng = this.data.jd_f.qx.substring(0,2)+'0000';
-			this.data.jd_f.shi = this.data.jd_f.qx.substring(0,4)+'00';
+			this.data.jd_f.sheng = (this.data.jd_f.qx+'').substring(0,2)+'0000';
+			this.data.jd_f.shi = (this.data.jd_f.qx+'').substring(0,4)+'00';
 		}
-		// this.data.jd_f.zhlist.forEach(val=>{
-		// 	if(!val.xsqy||(val.xsqy&&val.xsqy.length==0)){
-		// 		console.log('添加销售企业')
-		// 		val.xsqy = [{
-		// 			xsfs:'自销',
-		// 			dwqch:this.dwinfoData.dwqch,
-		// 			zjlb:this.dwinfoData.zjlb,
-		// 			zjhm:this.dwinfoData.zjhm,
-		// 			lxdh:this.dwinfoData.lxdh,
-		// 			dz:this.dwinfoData.dz,
-		// 			grxx:[{
-		// 				grlb: '法定代表人',
-		// 				grqch: this.dwinfoData.fddbr.grqch,
-		// 				zjhm: this.dwinfoData.fddbr.zjhm,
-		// 				zjlb: this.dwinfoData.fddbr.zjlb,
-		// 				lxdh: this.dwinfoData.fddbr.lxdh,
-		// 				wxno: this.dwinfoData.fddbr.wxno
-		// 			}],
-		// 			dwlb:'销售企业',
-		// 			xsfzr:[{
-		// 				grlb:'销售负责人',
-		// 				grqch:this.grInfo.grqch,
-		// 				zjlb:this.grInfo.zjlb,
-		// 				zjhm:this.grInfo.zjhm,
-		// 				lxdh:this.grInfo.lxdh,
-		// 			}]
-		// 		}];
-		// 	}	
-		// })
 		this.data.jd_gr.push({
 			xsfs:'自销',
 			dwqch:this.dwinfoData.dwqch,
@@ -193,25 +164,28 @@ export default {
 			zjhm:this.dwinfoData.zjhm,
 			lxdh:this.dwinfoData.lxdh,
 			dz:this.dwinfoData.dz,
-			grxx:[{
-				grlb: '法定代表人',
-				grqch: this.dwinfoData.fddbr.grqch,
-				zjhm: this.dwinfoData.fddbr.zjhm,
-				zjlb: this.dwinfoData.fddbr.zjlb,
-				lxdh: this.dwinfoData.fddbr.lxdh,
-				wxno: this.dwinfoData.fddbr.wxno
-			}],
 			dwlb:'销售企业',
 			qllb:'所有权',
 			js:'销售企业',
 			grlb:'受让方',
-			xsfzr:[{
-				grlb:'销售负责人',
-				grqch:this.grInfo.grqch,
-				zjlb:this.grInfo.zjlb,
-				zjhm:this.grInfo.zjhm,
-				lxdh:this.grInfo.lxdh,
-			}]
+			grxx:[
+				{
+					grlb: '法定代表人',
+					js: '法定代表人',
+					grqch: this.dwinfoData.fddbr.grqch,
+					zjhm: this.dwinfoData.fddbr.zjhm,
+					zjlb: this.dwinfoData.fddbr.zjlb,
+					lxdh: this.dwinfoData.fddbr.lxdh,
+					wxno: this.dwinfoData.fddbr.wxno
+				},{
+					grlb:'销售负责人',
+					js:'销售负责人',
+					grqch:this.grInfo.grqch,
+					zjlb:this.grInfo.zjlb,
+					zjhm:this.grInfo.zjhm,
+					lxdh:this.grInfo.lxdh,
+				}
+			]
 		})
 		console.log('组件获取的数据:',this.data)
 		this.show = true;
@@ -235,74 +209,84 @@ export default {
 				xsqy.zjhm = '';
 				xsqy.lxdh = '';
 				xsqy.dz = '';
-				xsqy.grxx = [{
-					grlb: '法定代表人',
-					grqch: '',
-					zjhm: '',
-					zjlb: '居民身份证',
-					lxdh: '',
-					wxno: '',
-				}];
-				xsqy.xsfzr = [{
-					grlb:'销售负责人',
-					grqch:'',
-					zjlb:'居民身份证',
-					zjhm:'',
-					lxdh:'',
-				}];
+				xsqy.grxx = [
+					{
+						grlb: '法定代表人',
+						js: '法定代表人',
+						grqch: '',
+						zjhm: '',
+						zjlb: '居民身份证',
+						lxdh: '',
+						wxno: '',
+					},{
+						grlb:'销售负责人',
+						js:'销售负责人',
+						grqch:'',
+						zjlb:'居民身份证',
+						zjhm:'',
+						lxdh:'',
+					}
+				];
 			}else if(e==='自销'){
 				xsqy.dwqch = this.dwinfoData.dwqch;
 				xsqy.zjlb = this.dwinfoData.zjlb;
 				xsqy.zjhm = this.dwinfoData.zjhm;
 				xsqy.lxdh = this.dwinfoData.lxdh;
 				xsqy.dz = this.dwinfoData.dz;
-				xsqy.grxx = [{
-					grlb: '法定代表人',
-					grqch: this.dwinfoData.fddbr.grqch,
-					zjhm: this.dwinfoData.fddbr.zjhm,
-					zjlb: this.dwinfoData.fddbr.zjlb,
-					lxdh: this.dwinfoData.fddbr.lxdh,
-					wxno: this.dwinfoData.fddbr.wxno
-				}];
-				xsqy.xsfzr = [{
-					grlb:'销售负责人',
-					grqch:this.grInfo.grqch,
-					zjlb:this.grInfo.zjlb,
-					zjhm:this.grInfo.zjhm,
-					lxdh:this.grInfo.lxdh,
-				}];
+				xsqy.grxx = [
+					{
+						grlb: '法定代表人',
+						js: '法定代表人',
+						grqch: this.dwinfoData.fddbr.grqch,
+						zjhm: this.dwinfoData.fddbr.zjhm,
+						zjlb: this.dwinfoData.fddbr.zjlb,
+						lxdh: this.dwinfoData.fddbr.lxdh,
+						wxno: this.dwinfoData.fddbr.wxno
+					},{
+						grlb:'销售负责人',
+						js:'销售负责人',
+						grqch:this.grInfo.grqch,
+						zjlb:this.grInfo.zjlb,
+						zjhm:this.grInfo.zjhm,
+						lxdh:this.grInfo.lxdh,
+					}
+				];
 			}
 			this.$forceUpdate();
 		},
 		//销售企业添加
-		xsqyAddFn(zh){
+		xsqyAddFn(){
 			this.data.jd_gr.unshift({
-				xsfs:'自销',
-				dwqch:this.dwinfoData.dwqch,
-				zjlb:this.dwinfoData.zjlb,
-				zjhm:this.dwinfoData.zjhm,
-				lxdh:this.dwinfoData.lxdh,
-				dz:this.dwinfoData.dz,
-				grxx:[{
+			xsfs:'自销',
+			dwqch:this.dwinfoData.dwqch,
+			grqch:this.dwinfoData.dwqch,
+			zjlb:this.dwinfoData.zjlb,
+			zjhm:this.dwinfoData.zjhm,
+			lxdh:this.dwinfoData.lxdh,
+			dz:this.dwinfoData.dz,
+			dwlb:'销售企业',
+			qllb:'所有权',
+			js:'销售企业',
+			grlb:'受让方',
+			grxx:[
+				{
 					grlb: '法定代表人',
+					js: '法定代表人',
 					grqch: this.dwinfoData.fddbr.grqch,
 					zjhm: this.dwinfoData.fddbr.zjhm,
 					zjlb: this.dwinfoData.fddbr.zjlb,
 					lxdh: this.dwinfoData.fddbr.lxdh,
 					wxno: this.dwinfoData.fddbr.wxno
-				}],
-				dwlb:'销售企业',
-				qllb:'所有权',
-				js:'销售企业',
-				grlb:'受让方',
-				xsfzr:[{
+				},{
 					grlb:'销售负责人',
+					js:'销售负责人',
 					grqch:this.grInfo.grqch,
 					zjlb:this.grInfo.zjlb,
 					zjhm:this.grInfo.zjhm,
 					lxdh:this.grInfo.lxdh,
-				}]
-			})
+				}
+			]
+		})
 			this.$forceUpdate();
 		},
 		//销售企业删除
@@ -314,8 +298,9 @@ export default {
 		},
 		//销售负责人添加
 		xsfzrAddFn(xsqy){
-			xsqy.xsfzr.unshift({
+			xsqy.grxx.unshift({
 				grlb:'销售负责人',
+				js:'销售负责人',
 				grqch:'',
 				zjlb:'居民身份证',
 				zjhm:'',
@@ -326,8 +311,8 @@ export default {
 		//销售负责人删除
 		xsfzrDelFn(xsfzr,xsqy){
 			xsfzr.sfyx = '0';
-			let delIndex = xsqy.xsfzr.findIndex(val => val.sfyx && val.sfyx == '0');
-			xsqy.xsfzr.splice(delIndex, delIndex>-1?1:0);
+			let delIndex = xsqy.grxx.findIndex(val => val.sfyx && val.sfyx == '0');
+			xsqy.grxx.splice(delIndex, delIndex>-1?1:0);
 			this.$forceUpdate();
 		},
 	}
