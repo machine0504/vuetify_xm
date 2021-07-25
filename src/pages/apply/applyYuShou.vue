@@ -375,108 +375,13 @@
 			</div>
 			
 			<!-- 6.销售计划 -->
-			<div class="pa-2" v-if="Step == 5">
-				<xsfa :ywbh="ywbh" :ywdy="ywdy" :data="data"></xsfa>
+			<div class="pa-2" v-show="Step == 5">
+				<xsfa :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></xsfa>
 			</div>
 			
-			<!-- 7.预售建设规划证 -->
+			<!-- 7.抵押情况 -->
 			<div class="pa-2" v-if="Step == 6">
-				<v-form ref="form" lazy-validation>
-						<div class="modules-div">
-							<v-card flat>
-							<div class="bit-title"><bit-title title="业务"></bit-title></div>
-								<v-card outlined>
-									<v-card-text class="pa-2 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
-											</v-col>
-										</v-row>
-									</v-card-text>
-								</v-card>
-							</v-card>
-						</div>
-						<div class="modules-div">
-							<v-card flat>
-								<div class="bit-title"><bit-title title="项目"></bit-title></div>
-								<div v-for="(jsxm, index) in jsxmData" :key="'index14_' + index">
-									<v-card outlined >
-										<v-card-text class="pa-2 pb-3 pt-1">
-											<add-ress :edit="true" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
-											<v-row class="pa-0 ma-0">
-												
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"  v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
-												
-											</v-row>
-										</v-card-text>
-									</v-card>
-								</div>
-							</v-card>
-						</div>
-						<div class="modules-div">
-							<v-card flat>
-							<div class="bit-title"><bit-title title="项目-幢"></bit-title></div>
-							<div v-for="(gytd, index) in zhlist" :key="'indexGytd_' + index">
-								<v-card outlined>
-									<v-card-text class="pa-2 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="gytd.lh" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="gytd.zl" auto-grow clearable></bit-input></v-col>
-										</v-row>
-									</v-card-text>
-								</v-card>
-							</div>
-							</v-card>
-						</div>
-						<div class="modules-div">
-							<v-card flat>
-							
-							<!-- <div class="modules-content">
-								<div class="bit-title"><bit-title title="抵押情况"></bit-title></div>
-								<div style="margin-top: 10px;" v-for="(ysjbqkdy, index) in ysjbqkData" :key="'index15_' + index">
-									<v-card outlined >
-										<v-card-text class="pa-2 pb-3 pt-1">
-											<v-row class="pa-0 ma-0">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="抵押物分类"   v-model="ysjbqkdy.dywfl" :items="$selectList.dywfl"  item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人"   v-model="ysjbqkdy.dyrqc" clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人"   v-model="ysjbqkdy.dyqr" clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构"   v-model="ysjbqkdy.dydjjgqc" clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="抵押登记日期"   v-model="ysjbqkdy.dydjrq" :today="false"></bit-date></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行起始日期"   v-model="ysjbqkdy.zwlxqzrq" :today="false"></bit-date></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行终止日期"   v-model="ysjbqkdy.zwlxzzrq" :today="false"></bit-date></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期"   v-model="ysjbqkdy.dyqrtyrq" :today="false"></bit-date></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" v-model="ysjbqkdy.xh"></bit-input></v-col>
-											</v-row>
-										</v-card-text>
-									</v-card>
-								</div>
-							</div> -->
-							<div class="modules-content">
-								<div class="bit-title"><bit-title title="抵押情况"></bit-title></div>
-								<div style="margin-top: 20px;" v-for="(syq, index) in jdrData" :key="'index15_' + index">
-									<v-card outlined v-if="syq.grlb == '受让方'">
-										<v-card-text class="pa-2 pb-3 pt-1">
-											<v-row class="pa-0 ma-0">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="抵押物分类"   v-model="syq.qllx" :items="$selectList.dywfl"  item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产登记证明号"  v-model="syq.djywzmzshm" clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押面积"   v-model="syq.pgjg" clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押金额"  v-model="syq.cjjg" clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人全称"   v-model="syq.wqqk" clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人全称"  v-model="syq.sm" clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构全称"   v-model="syq.fkfs" clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="抵押登记日期"  v-model="syq.htsxrq" :today="false"></bit-date></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行起始日期" v-model="syq.qlqsrq" :today="false"></bit-date></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行终止日期"   v-model="syq.qljsrq" :today="false"></bit-date></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期"  v-model="syq.htzzrq" :today="true"></bit-date></v-col>
-											</v-row>
-										</v-card-text>
-									</v-card>
-								</div>
-							</div>
-							</v-card>
-						</div>
-				</v-form>
+				<dyqk :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></dyqk>
 			</div>
 		
 			<div class="pa-2" v-if="Step == 7">
@@ -1224,8 +1129,9 @@ import {nameExit} from './name';
 import upLoad from '@/components/uploads/zjdata';
 import addRess from '@/components/address/index.vue';
 import xsfa from '@/components/yushou/xsfa.vue';
+import dyqk from '@/components/yushou/dyqk.vue';
 export default {
-	components: { upLoad ,addRess,xsfa},
+	components: { upLoad ,addRess,xsfa,dyqk},
 	data() {
 		return {
 			nameExit,
@@ -1286,6 +1192,8 @@ export default {
 			tdyt:null,
 			tdgpsjydwjbh:null,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			dwinfoData:{},
+			ywData:{},
 			xmData:{},
 			formRules,
 			//校验规则
@@ -1452,6 +1360,15 @@ export default {
 		next();
 	},
 	methods: {
+		//获取单位详细信息
+		async getDwInfo(callback) {
+			await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
+				this.dwinfoData = res ? res : {};
+			});
+			if (callback) {
+				callback();
+			}
+		},
 		roundFun(value, n){
 			return Math.round(value*Math.pow(10,n))/Math.pow(10,n)
 		},
@@ -1739,7 +1656,7 @@ export default {
 			this.tdyt=null;
 			this.tdgpsjydwjbh=null;
 			
-
+			await this.getDwInfo();
 			if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
 				this.qllxData = JSON.parse(window.localStorage.getItem('tempSelectList')).qllx;
 				this.qlxzData = JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz;
@@ -2292,7 +2209,7 @@ export default {
 				this.tdgpsjydwjbh=res1.jd_f.tdgpsjydwjbh ;
 				this.zxhItems=res1.jd_f.zhlist;
 				this.zhlist=res1.jd_f.zhlist;
-				
+				this.ywData  =  res1;
 				let grxxxx = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 				console.log("获取当前登陆信息",grxxxx.dwinfo.dwqch);
 				let dqdwmc;
