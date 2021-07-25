@@ -384,87 +384,13 @@
 			</div>
 			
 			<!-- 6.销售计划 -->
-			<div class="pa-2" v-if="Step == 5">
-				<xsfa :ywbh="ywbh" :ywdy="ywdy" :data="{}"></xsfa>
+			<div class="pa-4" v-if="Step == 5">
+				<xsfa :ywbh="ywbh" :ywdy="ywdy" :data="ywData"></xsfa>
 			</div>
 			
 			<!-- 7.抵押 -->
 			<div class="pa-2" v-if="Step == 6">
-				<v-form ref="form" lazy-validation>
-						<div class="modules-div">
-							<v-card flat>
-							<div class="bit-title"><bit-title title="业务"></bit-title></div>
-								<v-card outlined>
-									<v-card-text class="pa-2 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
-											</v-col>
-										</v-row>
-									</v-card-text>
-								</v-card>
-							</v-card>
-						</div>
-						<div class="modules-div">
-							<v-card flat>
-								<div class="bit-title"><bit-title title="项目"></bit-title></div>
-								<div v-for="(jsxm, index) in jsxmData" :key="'index14_' + index">
-									<v-card outlined >
-										<v-card-text class="pa-2 pb-3 pt-1">
-											<add-ress :edit="canEditFn()" :area="{sheng:jsxm.sheng,shi:jsxm.shi,qx:jsxm.qx}" @areaChange="areaChangeFn"></add-ress>
-											<v-row class="pa-0 ma-0">
-												
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
-												
-											</v-row>
-										</v-card-text>
-									</v-card>
-								</div>
-							</v-card>
-						</div>
-						<div class="modules-div">
-							<v-card flat>
-							<div class="bit-title"><bit-title title="项目-幢"></bit-title></div>
-							<div v-for="(gytd, index) in zhlist" :key="'indexGytd_' + index">
-								<v-card outlined>
-									<v-card-text class="pa-2 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="gytd.lh" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="gytd.zl" auto-grow clearable></bit-input></v-col>
-										</v-row>
-									</v-card-text>
-								</v-card>
-							</div>
-							</v-card>
-						</div>
-						<div class="modules-div">
-							<v-card flat>
-								<div class="modules-content">
-									<div class="bit-title"><bit-title title="抵押情况"></bit-title></div>
-									<div style="margin-top: 20px;" v-for="(syq, index) in jdqlData" :key="'index15_' + index">
-										<v-card outlined v-if="index < jdgrNum">
-											<v-card-text class="pa-2 pb-3 pt-1">
-												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="抵押物分类"  :disabled="!canEdit" v-model="syq.qllx" :items="$selectList.dywfl"  item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产登记证明号" :disabled="!canEdit"  v-model="syq.djywzmzshm" clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押面积" :disabled="!canEdit"  v-model="syq.pgjg" clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押金额"  :disabled="!canEdit" v-model="syq.cjjg" clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人全称"  :disabled="!canEdit" v-model="syq.wqqk" clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人全称" :disabled="!canEdit"  v-model="syq.sm" clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构全称" :disabled="!canEdit"  v-model="syq.fkfs" clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="抵押登记日期" :disabled="!canEdit"  v-model="syq.htsxrq" :today="false"></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行起始日期" :disabled="!canEdit"  v-model="syq.qlqsrq" :today="false"></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="债务履行终止日期" :disabled="!canEdit"  v-model="syq.qljsrq" :today="false"></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同意办理预售许可证的日期" :disabled="!canEdit"  v-model="syq.htzzrq" :today="true"></bit-date></v-col>
-												</v-row>
-											</v-card-text>
-										</v-card>
-									</div>
-								</div>
-							</v-card>
-						</div>
-				</v-form>
+				<dyqk :ywbh="ywbh" :ywdy="ywdy" :data="ywData"></dyqk>
 			</div>
 
 			<div class="pa-2" v-if="Step == 7">
@@ -1175,8 +1101,9 @@ import upLoad from '@/components/uploads/zjdata';
 import addRess from '@/components/address/index.vue';
 import axios from 'axios';
 import xsfa from '@/components/yushou/xsfa.vue';
+import dyqk from '@/components/yushou/dyqk.vue';
 export default {
-	components: { upLoad ,addRess,xsfa},
+	components: { upLoad ,addRess,xsfa,dyqk},
 	data() {
 		return {
 			nameExit,
@@ -1236,6 +1163,7 @@ export default {
 			ysjbqkData:[{}],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
+			ywData:{},
 			//校验规则
 			validateRules: {
 				NOEmpty,
@@ -1705,6 +1633,7 @@ export default {
 					this.ywbh = res1.ywbh;
 					
 					this.businessinfo=res1.businessinfo;
+					this.ywData  =  res1;
 					this.jdqlData = res1.jd_ql.syq;
 					this.jdrData = res1.jd_gr;
 					console.log("将登人信息",this.jdrData);
