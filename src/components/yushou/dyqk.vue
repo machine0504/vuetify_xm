@@ -27,9 +27,9 @@
 				<div>
 					<v-card outlined>
 						<v-card-text class="pa-2 pb-3 pt-1">
-							<add-ress :edit="true"></add-ress>
+							<add-ress :edit="false" :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}"></add-ress>
 							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" clearable auto-grow></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled clearable auto-grow v-model="data.jd_f.xmmc"></bit-input></v-col>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -132,7 +132,14 @@ export default {
 		};
 	},
 	watch: {},
-	mounted() {},
+	async created() {
+		if(this.data.jd_f.qx){
+			this.data.jd_f.sheng = this.data.jd_f.qx.substring(0,2)+'0000';
+			this.data.jd_f.shi = this.data.jd_f.qx.substring(0,4)+'00';
+		}
+		console.log('组件获取的数据:',this.data)
+		this.show = true;
+	},
 	methods: {
 		reset() {
 			this.$refs.form_dyqk.reset();
