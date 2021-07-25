@@ -21,9 +21,9 @@
 				<div>
 					<v-card outlined>
 						<v-card-text class="pa-2 pb-3 pt-1">
-							<add-ress :edit="true"></add-ress>
+							<add-ress :edit="false" :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}"></add-ress>
 							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" clearable auto-grow></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled clearable auto-grow v-model="data.jd_f.xmmc"></bit-input></v-col>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -50,14 +50,14 @@
 								<div class="bit-title">
 									<bit-title title="销售企业">
 										<template slot="btn">
-											<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="xsqyAddFn(zh)"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+											<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="xsqyAddFn()"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 										</template>
 									</bit-title>
 								</div>
-								<div v-for="(xsqy,index1) in zh.xsqy" :key="'indexxsqy_' + index1" :style="{marginTop:index1>0?'12px':''}">
-									<v-card outlined>
+								<div v-for="(xsqy,index1) in data.jd_gr" :key="'indexxsqy_' + index1" :style="{marginTop:index1>0?'12px':''}">
+									<v-card outlined v-if="xsqy.qllb=='所有权'&&xsqy.grlb=='受让方'&&xsqy.js=='销售企业'">
 										<div class="del-btn-div">
-											<v-btn title="移除" class="del-btn" depressed text color="error" @click="xsqyDelFn(xsqy,zh)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+											<v-btn title="移除" class="del-btn" depressed text color="error" @click="xsqyDelFn(xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 										</div>
 										<v-card-text class="pa-2 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
@@ -84,8 +84,8 @@
 														</template>
 													</bit-title>
 												</div>
-												<div v-for="(xsfzr,index2) in xsqy.xsfzr" :key="'indexxsfzr_' + index2" :style="{marginTop:index2>0?'12px':''}">
-													<v-card outlined>
+												<div v-for="(xsfzr,index2) in xsqy.grxx" :key="'indexxsfzr_' + index2" :style="{marginTop:index2>0?'12px':''}">
+													<v-card outlined v-if="xsfzr.grlb=='销售负责人'">
 														<div class="del-btn-div">
 															<v-btn title="移除" class="del-btn" depressed text color="error" @click="xsfzrDelFn(xsfzr,xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 														</div>
@@ -152,34 +152,40 @@ export default {
 	},
 	watch: {},
 	async created() {
-		this.data.jd_f.zhlist.forEach(val=>{
-			if(!val.xsqy||(val.xsqy&&val.xsqy.length==0)){
-				console.log('添加销售企业')
-				val.xsqy = [{
-					xsfs:'自销',
-					dwqch:this.dwinfoData.dwqch,
-					zjlb:this.dwinfoData.zjlb,
-					zjhm:this.dwinfoData.zjhm,
-					lxdh:this.dwinfoData.lxdh,
-					dz:this.dwinfoData.dz,
-					grxx:[{
-						grlb: '法定代表人',
-						grqch: this.dwinfoData.fddbr.grqch,
-						zjhm: this.dwinfoData.fddbr.zjhm,
-						zjlb: this.dwinfoData.fddbr.zjlb,
-						lxdh: this.dwinfoData.fddbr.lxdh,
-						wxno: this.dwinfoData.fddbr.wxno
-					}],
-					dwlb:'销售企业',
-					xsfzr:[{
-						grlb:'销售负责人',
-						grqch:this.grInfo.grqch,
-						zjlb:this.grInfo.zjlb,
-						zjhm:this.grInfo.zjhm,
-						lxdh:this.grInfo.lxdh,
-					}]
-				}];
-			}	
+		if(this.data.jd_f.qx){
+			this.data.jd_f.sheng = (this.data.jd_f.qx+'').substring(0,2)+'0000';
+			this.data.jd_f.shi = (this.data.jd_f.qx+'').substring(0,4)+'00';
+		}
+		this.data.jd_gr.push({
+			xsfs:'自销',
+			dwqch:this.dwinfoData.dwqch,
+			grqch:this.dwinfoData.dwqch,
+			zjlb:this.dwinfoData.zjlb,
+			zjhm:this.dwinfoData.zjhm,
+			lxdh:this.dwinfoData.lxdh,
+			dz:this.dwinfoData.dz,
+			dwlb:'销售企业',
+			qllb:'所有权',
+			js:'销售企业',
+			grlb:'受让方',
+			grxx:[
+				{
+					grlb: '法定代表人',
+					js: '法定代表人',
+					grqch: this.dwinfoData.fddbr.grqch,
+					zjhm: this.dwinfoData.fddbr.zjhm,
+					zjlb: this.dwinfoData.fddbr.zjlb,
+					lxdh: this.dwinfoData.fddbr.lxdh,
+					wxno: this.dwinfoData.fddbr.wxno
+				},{
+					grlb:'销售负责人',
+					js:'销售负责人',
+					grqch:this.grInfo.grqch,
+					zjlb:this.grInfo.zjlb,
+					zjhm:this.grInfo.zjhm,
+					lxdh:this.grInfo.lxdh,
+				}
+			]
 		})
 		console.log('组件获取的数据:',this.data)
 		this.show = true;
@@ -199,90 +205,104 @@ export default {
 			console.log('销售方式:',e,xsqy);
 			if(e==='代销'){
 				xsqy.dwqch = '';
-				xsqy.zjlb = '';
+				xsqy.zjlb = '统一社会信用代码';
 				xsqy.zjhm = '';
 				xsqy.lxdh = '';
 				xsqy.dz = '';
-				xsqy.grxx = [{
-					grlb: '法定代表人',
-					grqch: '',
-					zjhm: '',
-					zjlb: '',
-					lxdh: '',
-					wxno: '',
-				}];
-				xsqy.xsfzr = [{
-					grlb:'销售负责人',
-					grqch:'',
-					zjlb:'',
-					zjhm:'',
-					lxdh:'',
-				}];
+				xsqy.grxx = [
+					{
+						grlb: '法定代表人',
+						js: '法定代表人',
+						grqch: '',
+						zjhm: '',
+						zjlb: '居民身份证',
+						lxdh: '',
+						wxno: '',
+					},{
+						grlb:'销售负责人',
+						js:'销售负责人',
+						grqch:'',
+						zjlb:'居民身份证',
+						zjhm:'',
+						lxdh:'',
+					}
+				];
 			}else if(e==='自销'){
 				xsqy.dwqch = this.dwinfoData.dwqch;
 				xsqy.zjlb = this.dwinfoData.zjlb;
 				xsqy.zjhm = this.dwinfoData.zjhm;
 				xsqy.lxdh = this.dwinfoData.lxdh;
 				xsqy.dz = this.dwinfoData.dz;
-				xsqy.grxx = [{
-					grlb: '法定代表人',
-					grqch: this.dwinfoData.fddbr.grqch,
-					zjhm: this.dwinfoData.fddbr.zjhm,
-					zjlb: this.dwinfoData.fddbr.zjlb,
-					lxdh: this.dwinfoData.fddbr.lxdh,
-					wxno: this.dwinfoData.fddbr.wxno
-				}];
-				xsqy.xsfzr = [{
-					grlb:'销售负责人',
-					grqch:this.grInfo.grqch,
-					zjlb:this.grInfo.zjlb,
-					zjhm:this.grInfo.zjhm,
-					lxdh:this.grInfo.lxdh,
-				}];
+				xsqy.grxx = [
+					{
+						grlb: '法定代表人',
+						js: '法定代表人',
+						grqch: this.dwinfoData.fddbr.grqch,
+						zjhm: this.dwinfoData.fddbr.zjhm,
+						zjlb: this.dwinfoData.fddbr.zjlb,
+						lxdh: this.dwinfoData.fddbr.lxdh,
+						wxno: this.dwinfoData.fddbr.wxno
+					},{
+						grlb:'销售负责人',
+						js:'销售负责人',
+						grqch:this.grInfo.grqch,
+						zjlb:this.grInfo.zjlb,
+						zjhm:this.grInfo.zjhm,
+						lxdh:this.grInfo.lxdh,
+					}
+				];
 			}
 			this.$forceUpdate();
 		},
 		//销售企业添加
-		xsqyAddFn(zh){
-			zh.xsqy.unshift({
-				xsfs:'自销',
-				dwqch:this.dwinfoData.dwqch,
-				zjlb:this.dwinfoData.zjlb,
-				zjhm:this.dwinfoData.zjhm,
-				lxdh:this.dwinfoData.lxdh,
-				dz:this.dwinfoData.dz,
-				grxx:[{
+		xsqyAddFn(){
+			this.data.jd_gr.unshift({
+			xsfs:'自销',
+			dwqch:this.dwinfoData.dwqch,
+			grqch:this.dwinfoData.dwqch,
+			zjlb:this.dwinfoData.zjlb,
+			zjhm:this.dwinfoData.zjhm,
+			lxdh:this.dwinfoData.lxdh,
+			dz:this.dwinfoData.dz,
+			dwlb:'销售企业',
+			qllb:'所有权',
+			js:'销售企业',
+			grlb:'受让方',
+			grxx:[
+				{
 					grlb: '法定代表人',
+					js: '法定代表人',
 					grqch: this.dwinfoData.fddbr.grqch,
 					zjhm: this.dwinfoData.fddbr.zjhm,
 					zjlb: this.dwinfoData.fddbr.zjlb,
 					lxdh: this.dwinfoData.fddbr.lxdh,
 					wxno: this.dwinfoData.fddbr.wxno
-				}],
-				dwlb:'销售企业',
-				xsfzr:[{
+				},{
 					grlb:'销售负责人',
+					js:'销售负责人',
 					grqch:this.grInfo.grqch,
 					zjlb:this.grInfo.zjlb,
 					zjhm:this.grInfo.zjhm,
 					lxdh:this.grInfo.lxdh,
-				}]
-			})
+				}
+			]
+		})
 			this.$forceUpdate();
 		},
 		//销售企业删除
 		xsqyDelFn(xsqy,zh){
 			xsqy.sfyx = '0';
-			let delIndex = zh.xsqy.findIndex(val => val.sfyx && val.sfyx == '0');
-			zh.xsqy.splice(delIndex, delIndex>-1?1:0);
+			let delIndex = this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx == '0');
+			this.data.jd_gr.splice(delIndex, delIndex>-1?1:0);
 			this.$forceUpdate();
 		},
 		//销售负责人添加
 		xsfzrAddFn(xsqy){
-			xsqy.xsfzr.unshift({
+			xsqy.grxx.unshift({
 				grlb:'销售负责人',
+				js:'销售负责人',
 				grqch:'',
-				zjlb:'',
+				zjlb:'居民身份证',
 				zjhm:'',
 				lxdh:'',
 			})
@@ -291,8 +311,8 @@ export default {
 		//销售负责人删除
 		xsfzrDelFn(xsfzr,xsqy){
 			xsfzr.sfyx = '0';
-			let delIndex = xsqy.xsfzr.findIndex(val => val.sfyx && val.sfyx == '0');
-			xsqy.xsfzr.splice(delIndex, delIndex>-1?1:0);
+			let delIndex = xsqy.grxx.findIndex(val => val.sfyx && val.sfyx == '0');
+			xsqy.grxx.splice(delIndex, delIndex>-1?1:0);
 			this.$forceUpdate();
 		},
 	}

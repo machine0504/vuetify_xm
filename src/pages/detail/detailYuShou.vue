@@ -38,7 +38,7 @@
 					<template v-if="ywdy">
 						<div class="modules-div">
 							<v-card flat>
-							<!-- <div class="bit-title"><bit-title title="活动"></bit-title></div> -->
+						
 							<div class="modules-content" style="margin-top: 20px;">
 								<v-card outlined>
 									<v-card-text class="pa-2 pb-3 pt-1">
@@ -106,6 +106,7 @@
 				</v-form>	
 			</div>
 
+			<!-- 项目 -->
 			<div class="pa-2" v-if="Step == 2">
 				<v-form ref="form" lazy-validation>
 						<div class="modules-div">
@@ -125,33 +126,29 @@
 										</v-card>
 									</div>
 									<div class="bit-title"><bit-title title="项目"></bit-title></div>
-									<!-- <div v-for="(jsxm, index) in jsxmData" :key="'index2_' + index"> -->
 										<v-card outlined >
 											<v-card-text class="pa-2 pb-3 pt-1">
 												<add-ress :edit="canEditFn()" :area="{sheng:jsxmData.sheng,shi:jsxmData.shi,qx:jsxmData.qx}" @areaChange="areaChangeFn"></add-ress>
 												<v-row class="pa-0 ma-0">
 													
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxm.xmmc" clearable auto-grow></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目坐落编制单位" :disabled="!canEdit" v-model="jsxm.xmzlbzdw" :items="$selectList.xmzlbzdw" item-text="dickey" item-value="dickey"></bit-select></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落" :disabled="!canEdit" v-model="jsxm.xmzl" clearable auto-grow></bit-input></v-col>
-													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目坐落编制单位" :disabled="!canEdit" v-model="jsxm.xmqw" :items="$bzzdzObj.qw" item-text="dickey" item-value="dickey"></bit-select></v-col> -->
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxmData.xmmc" clearable auto-grow></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目坐落编制单位" :disabled="!canEdit" v-model="jsxmData.xmzlbzdw" :items="$selectList.xmzlbzdw" item-text="dickey" item-value="dickey"></bit-select></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落" :disabled="!canEdit" v-model="jsxmData.xmzl" clearable auto-grow></bit-input></v-col>
 												</v-row>
 											</v-card-text>
 										</v-card>
-									<!-- </div> -->
 									<div class="bit-title"><bit-title title="项目-土地执行"></bit-title></div>
 										<v-card outlined >
 											<v-card-text class="pa-2 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地使用权取得方式" :disabled="!canEdit" v-model="qdfs" clearable auto-grow></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="占地面积（平米）" :disabled="!canEdit" v-model="zdmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地用途" :disabled="!canEdit" v-model="tdyt" clearable :rules="formRules.NOEmpty" auto-grow></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地挂牌设计要点文件编号" :disabled="!canEdit" v-model="tdgpsjydwjbh" clearable ></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="土地使用权取得方式"  v-model="jsxmData.qdfs" :items="$selectList.qlxz" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="占地面积（平米）" :disabled="!canEdit" v-model="jsxmData.zdmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地用途" :disabled="!canEdit" v-model="jsxmData.tdyt" clearable :rules="formRules.NOEmpty" auto-grow></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地挂牌设计要点文件编号" :disabled="!canEdit" v-model="jsxmData.tdgpsjydwjbh" clearable ></bit-input></v-col>
 												</v-row>
 											</v-card-text>
 										</v-card>
 									<div class="bit-title"><bit-title title="项目-幢汇总计划"></bit-title></div>
-									<!-- <div v-for="(jsxm, index) in jsxmData" :key="'indexJh_' + index"> -->
 										<v-card outlined >
 											<v-card-text class="pa-2 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
@@ -169,10 +166,9 @@
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中其他（套-间-个数）" :disabled="!canEdit" v-model="jsxmData.qtts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
 												</v-row>
 											</v-card-text>
-										</v-card>
-									<!-- </div>	 -->
+										</v-card>	
 									<div class="bit-title"><bit-title title="项目-幢汇总计划（配套）"></bit-title></div>
-									<!-- <div v-for="(jsxm, index) in jsxmData" :key="'indexPt_' + index"> -->
+									
 										<v-card outlined>
 											<v-card-text class="pa-2 pb-3 pt-1" >
 												<v-row class="pa-0 ma-0">
@@ -182,13 +178,14 @@
 												</v-row>
 											</v-card-text>
 										</v-card>
-									<!-- </div> -->
+									
 								</div>
 							</v-card>
 						</div>
 				</v-form>
 			</div>
 			
+			<!-- 商品房（幢） -->
 			<div class="pa-2" v-if="Step == 3">
 				<v-form ref="form" lazy-validation>
 					
@@ -209,7 +206,6 @@
 									</v-card>
 								</div>
 								<div class="bit-title"><bit-title title="项目"></bit-title></div>
-								<!-- <div v-for="(jsxm, index) in jsxmData" :key="'index6_' + index"> -->
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
 											<add-ress :edit="canEditFn()" :area="{sheng:jsxmData.sheng,shi:jsxmData.shi,qx:jsxmData.qx}" @areaChange="areaChangeFn"></add-ress>
@@ -220,30 +216,7 @@
 											</v-row>
 										</v-card-text>
 									</v-card>
-								<!-- </div> -->
-								<!-- <div v-for="(gcgh,index) in gcghData" :key="'indexZH_' + index">
-									<div class="bit-title"><bit-title title="幢计划（本体）-本次申请汇总"></bit-title></div>
-									<v-card outlined >
-										<v-card-text class="pa-2 pb-3 pt-1">
-											<v-row class="pa-0 ma-0">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次申请预售商品房幢数"  v-model="gcgh.symj" clearable auto-grow ></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="可售建筑面积（平米）"  :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" v-model="gcgh.symj"  clearable auto-grow></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅（平米）"  v-model="gcgh.zzmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅（套数）"  v-model="gcgh.zzts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中商业（平米）"  v-model="gcgh.symj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中商业（间数）"  v-model="gcgh.bgmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中办公（平米）"  v-model="gcgh.cwts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中办公（间数）"  v-model="gcgh.qtmj" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中停车位（平米）"  v-model="gcgh.qtts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中停车位（个）"  v-model="gcgh.qtmj" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中其他（平米）"  v-model="gcgh.qtts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中其他（套-间-个数）"  v-model="gcgh.qtmj" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="序号" style="display:none" v-model="gcgh.xh"></bit-input></v-col>
-											
-											</v-row>
-										</v-card-text>
-									</v-card>
-								</div> -->
+								
 								<div class="bit-title"><bit-title title="项目-幢计划"></bit-title></div>
 								<div style="margin-top: 10px;" v-for="(zmx, index) in zhlist" :key="'indexBcmx_' + index">
 									<v-card outlined >
@@ -309,7 +282,7 @@
 				</v-form>
 			</div>
 			
-
+			<!-- 进度 -->
 			<div class="pa-2" v-if="Step == 4">
 				<v-form ref="form" lazy-validation>
 						<div class="modules-div">
@@ -329,7 +302,6 @@
 						</div>
 						<div class="modules-div">
 							<div class="bit-title"><bit-title title="项目"></bit-title></div>
-							<!-- <div v-for="(jsxm, index) in jsxmData" :key="'index8_' + index"> -->
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<add-ress :edit="canEditFn()" :area="{sheng:jsxmData.sheng,shi:jsxmData.shi,qx:jsxmData.qx}" @areaChange="areaChangeFn"></add-ress>
@@ -340,9 +312,7 @@
 										</v-row>
 									</v-card-text>
 								</v-card>
-							<!-- </div> -->
 							<div class="bit-title"><bit-title title="项目-进度"></bit-title></div>
-							<!-- <div v-for="(jsxm, index) in jsxmData" :key="'indexxmjd_' + index"> -->
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
@@ -354,7 +324,6 @@
 										</v-row>
 									</v-card-text>
 								</v-card>
-							<!-- </div> -->
 						</div>
 						<div class="modules-div">
 							<div class="bit-title"><bit-title title="幢-进度"></bit-title></div>
@@ -391,6 +360,7 @@
 				<dyqk :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></dyqk>
 			</div>
 
+			<!-- 8.价格 -->
 			<div class="pa-2" v-if="Step == 7">
 				<v-form ref="form" lazy-validation>
 					<template v-if="zhlist && zhlist.length > 0">
@@ -412,7 +382,6 @@
 						<div class="modules-div">
 							<v-card flat>
 								<div class="bit-title"><bit-title title="项目"></bit-title></div>
-								<!-- <div v-for="(jsxm, index) in jsxmData" :key="'index16_' + index"> -->
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
 											<add-ress :edit="canEditFn()" :area="{sheng:jsxmData.sheng,shi:jsxmData.shi,qx:jsxmData.qx}" @areaChange="areaChangeFn"></add-ress>
@@ -423,7 +392,6 @@
 											</v-row>
 										</v-card-text>
 									</v-card>
-								<!-- </div> -->
 							</v-card>
 						</div>
 						<div class="modules-div"    v-for="(item,i) in zhlist" :key="i">
@@ -698,7 +666,6 @@
 					<div class="modules-div">
 						<v-card flat>
 							<div class="bit-title"><bit-title title="项目"></bit-title></div>
-							<!-- <div v-for="(jsxm, index) in jsxmData" :key="'index18_' + index"> -->
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<add-ress :edit="canEditFn()" :area="{sheng:jsxmData.sheng,shi:jsxmData.shi,qx:jsxmData.qx}" @areaChange="areaChangeFn"></add-ress>
@@ -709,29 +676,12 @@
 										</v-row>
 									</v-card-text>
 								</v-card>
-							<!-- </div> -->
 						</v-card>
 					</div>
-					<!-- <div class="modules-div">
-						<v-card flat>
-						<div class="bit-title"><bit-title title="项目-幢"></bit-title></div>
-						<div v-for="(gytd, index) in zhlist" :key="'index30_' + index">
-							<v-card outlined>
-								<v-card-text class="pa-2 pb-3 pt-1">
-									<v-row class="pa-0 ma-0">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="gytd.lh" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="gytd.zl" auto-grow clearable></bit-input></v-col>
-									</v-row>
-								</v-card-text>
-							</v-card>
-						</div>
-						</v-card>
-					</div> -->
 					<div class="modules-div">
 						<v-card flat>
 						<div class="bit-title"><bit-title title="资金监管"></bit-title></div>
 						<div class="modules-content" style="margin-bottom: 10px;">
-						    <!-- <div v-for="(zjjg, index) in jsxmData" :key="'indexzjjg_' + index"> -->
 								<v-card outlined>
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
@@ -741,7 +691,6 @@
 										</v-row>
 									</v-card-text>
 								</v-card>
-							<!-- </div> -->
 							<v-card-text class="pa-2 pb-3 pt-1">
 								<span style="color: forestgreen;">
 									<p>*我公司承诺：与公积金中心、商业银行等机构合作按揭贷款业务时，购房人的按揭款由金融机构直接划到预售款缴款账户（托管账户）；承诺将购房人交纳的转为房款的定金、首付款、首期款、分期付款等各阶段购房款全部存入缴款账户（托管账户）；
@@ -806,6 +755,8 @@
 									
 									<div style="margin-top: 10px;" v-for="(wyfw, index) in zhlist" :key="'wyfwIndex_' + index">
 										<v-row class="pa-0 ma-0">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="wyfw.lh" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="wyfw.zl" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务用房坐落" :disabled="!canEdit"  v-model="wyfw.wyyfzl" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务用房面积（平米）" :disabled="!canEdit" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"   v-model="wyfw.wyyfmj" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="临时物业服务用房坐落" :disabled="!canEdit" v-model="wyfw.lswyyfzl" auto-grow clearable></bit-input></v-col>
@@ -1130,8 +1081,6 @@ export default {
 			itemsFWXX:{
 			  ywxl:"",
 			},
-			xms:"江苏省",
-			xmshi:"盐城市",
 			allurl:'',
 			fileFirstName:'',
 			dialog_xiazai:false,
@@ -1147,9 +1096,6 @@ export default {
 			htyl:null,
 			dialog: false,
 			valid_piliang: true,
-			isappear:true,
-			isappear_zx:true,
-			isappear_dx:true,
 			Step:0,
 			grlbOpts:[],
 			zxhItems: [],
@@ -1172,13 +1118,7 @@ export default {
 			gyqkArr:["单独所有"],
 			jdrData:[],
 			jdrDataz:[],
-			qdfs:null,
-			zdmj:null,
-			tdyt:null,
-			tdgpsjydwjbh:null,
 			//自销，代销判断
-			isZXappear: false,
-			isDXappear: false,
 			jsxmData:{},
 			gytdData:[{}],
 			ysjbqkData:[{}],
@@ -1233,11 +1173,6 @@ export default {
 					hlist:[]
 				}
 			],
-			jsxm: {
-				lxs:"",
-				lxshi:"",
-				lxqx:"",
-			},
 			choosedArrIndex:0,
 			grList:[],
 			fr:{
@@ -1255,48 +1190,6 @@ export default {
 			xmfzr:{
 				grlb:"项目负责人",
 			},
-			xszhlist:[{
-				//自销单位
-				zxdw: [{
-					dwlb: "自销单位",
-					lx: {},
-					zxfr_gr:{
-						grlb: "自销法人",
-						lx:{
-							yddhhm:''
-						}
-					},
-					zxfzr_gr:[{
-						grxh:'',
-						grlb: "自销负责人",
-						lx:{
-							yddhhm:''
-						}
-					}]
-				}],
-				//代销单位
-				dxdw:[{
-					dwlb: "代销单位",
-					lx: {
-						lxxxdz:'',
-						yddhhm:''
-					},
-					dxfr_gr: {
-						grlb: "代销法人",
-						lx: {
-							yddhhm:''
-						}
-					},
-					dxfzr_gr: [{
-						grxh:'',
-						grlb: "代销负责人",
-						lx: {
-							yddhhm:''
-						}
-					}]
-				}],
-			}],
-			dwList:[],
 			sfsxjgba:'是',
 			qqwygl:'是',
 			wybabm:{
@@ -1377,15 +1270,12 @@ export default {
 		async stepNext(){
 			if(this.canEdit == true){
 				if (this.$refs.form.validate()) {
-					// window.scrollTo(0, 0);
 					this.$getTop()
 					this.Step ++;
 				} else {
-					// await this.$bit.scrollToErr();
 					await this.$scrollToError();
 				}
 			}else{
-				// window.scrollTo(0, 0);
 				this.$getTop()
 				this.Step ++;
 			}
@@ -1408,16 +1298,15 @@ export default {
 		},
 		//区域联动
 		areaChangeFn(data){
-			// for(let l = 0;this.jsxmData.length > l; l++){
+			
 				this.jsxmData.sheng = data.sheng;
 				this.jsxmData.shi = data.shi;
 				this.jsxmData.qx = data.qx;
-			// }
+		
 		},
 		//不动产单元号查询省/市/区县
 		async xzqhByBdcdyh(bdcdjdydm){
 			await this.$api.xzqhByBdcdyh({bdcdyh:bdcdjdydm}).then(res=>{
-				// for(let l = 0;this.jsxmData.length > l; l++){
 					if(this.jsxmData.qx&&this.jsxmData.qx.length==6&&typeof +this.jsxmData.qx == 'number'){
 						this.jsxmData.sheng = this.jsxmData.qx.substring(0,2)+'0000';
 						this.jsxmData.shi = this.jsxmData.qx.substring(0,4)+'00';
@@ -1427,174 +1316,15 @@ export default {
 						this.jsxmData.shi = res.sh2dm?res.sh2dm:'';
 						this.jsxmData.qx = res.qxdm?res.qxdm:'';
 					}
-				// }
 			}).catch(err=>{
 				
 			})
 		},
-		/* async xzqhByBdcdyh(){
-			for(let l = 0;this.jsxmData.length > l; l++){
-				console.log('行政区划2',this.jsxmData[l].qx);
-				if(this.jsxmData[l].qx&&this.jsxmData[l].qx.length==6&&typeof +this.jsxmData[l].qx == 'number'){
-					this.jsxmData[l].sheng = this.jsxmData[l].qx.substring(0,2)+'0000';
-					this.jsxmData[l].shi = this.jsxmData[l].qx.substring(0,4)+'00';
-					this.jsxmData[l].qx = this.jsxmData[l].qx.substring(0,6)+'';
-				}
-			}
-		}, */
-		async wybabmChangeFn(e, param){
-			if(param){
-				this.qqwygl='是';
-			}else{
-				this.qqwygl='否';
-			}
-		},
-		async jgbawhChangeFn(e, param){
-			if(param){
-				this.sfsxjgba='是';
-			}else{
-				this.sfsxjgba='否';
-			}
-		},
-		//销售方式改变
-		async xsfsChangeFn(e, param,i) {
-			console.log("销售方式", param);
-			if (param == "自销") {
-				if(!this.xszhlist[i].zxdw[0].zxfzr_gr[0]){
-					this.xszhlist[i].zxdw[0].zxfzr_gr=[{
-						grxh:'',
-						grlb: "自销负责人",
-						lx:{
-							yddhhm:''
-						}
-					}]
-				}
-			} else if (param == "代销") {
-				if(!this.xszhlist[i].dxdw[0]){
-					this.xszhlist[i].dxdw=[{
-						dwlb: "代销单位",
-						lx: {
-							lxxxdz:'',
-							yddhhm:''
-						},
-						dxfr_gr: {
-							grlb: "代销法人",
-							lx: {
-								yddhhm:''
-							}
-						},
-						dxfzr_gr: [{
-							grxh:'',
-							grlb: "代销负责人",
-							lx: {
-								yddhhm:''
-							}
-						}]
-					}]
-				}
-				if(this.xszhlist[i].dxdw[0].dxfzr_gr.length==0){
-					this.xszhlist[i].dxdw[0].dxfzr_gr=[{
-						grxh:'',
-						grlb: "代销负责人",
-						lx: {
-							yddhhm:''
-						}
-					}]
-				}
-				
-			} 
-		},
-		//添加人
-		 addNew(value,zindex,zzindex,zzzindex) {
-			if (value == 1) {
-				this.xszhlist[zindex].zxdw[0].zxfzr_gr.push({
-					grxh:'',
-					grlb: "自销负责人",
-					lx:{
-						yddhhm:''
-					}
-				})
-			}else if(value == 2){
-				this.xszhlist[zindex].dxdw.push(
-					{
-						dwlb: "代销单位",
-						lx: {
-							lxxxdz:'',
-							yddhhm:''
-						},
-						dxfr_gr: {
-							grlb: "代销法人",
-							lx: {
-								yddhhm:''
-							}
-						},
-						dxfzr_gr: [{
-							grxh:'',
-							grlb: "代销负责人",
-							lx: {
-								yddhhm:''
-							}
-						}]
-					},
-				)
-			}else if(value == 3){
-				this.xszhlist[zindex].dxdw[zzindex].dxfzr_gr.push(
-					{
-						grxh:'',
-						grlb: "代销负责人",
-						lx: {
-							yddhhm:''
-						}
-					}
-					
-				)
-			}
-		},
-		//删除
-		async delFn(value,i,dwIndex,grxh) {
-			let dfn = {};
-			let zjmc;
-			if (value == 1) {
-				dfn = this.xszhlist[i].zxdw[dwIndex].zxfzr_gr;
-				if (dfn.length > 1) {
-					dfn.splice(grxh, 1);
-				} else {
-					this.$confirm("不能再少了!", [{
-						text: "知道了",
-					}, ]);
-				}
-			}
-			if (value == 2) {
-				dfn = this.xszhlist[i].dxdw;
-				if (dfn.length > 1) {
-					dfn.splice(i, 1);
-				} else {
-					this.$confirm("不能再少了!", [{
-						text: "知道了",
-					}, ]);
-				}
-			}
-			if (value == 3) {
-				dfn = this.xszhlist[i].dxdw[dwIndex].dxfzr_gr;
-				if (dfn.length > 1) {
-					dfn.splice(grxh, 1);
-				} else {
-					this.$confirm("不能再少了!", [{
-						text: "知道了",
-					}, ]);
-				}
-			}
-			
-		},
-	
+
 		//初始化参数
 		async in_Param() {
 			this.lh=null; 
 			this.zl=null;
-			this.qdfs=null;
-			this.zdmj=null;
-			this.tdyt=null;
-			this.tdgpsjydwjbh=null;
 		},
 		//初始化
 		async init() {
@@ -1694,10 +1424,6 @@ export default {
 					this.ywData  =  res1;
 					this.jdqlData = res1.jd_ql.syq;
 					this.jdrData = res1.jd_gr;
-					this.qdfs=res1.jd_f.qdfs ;
-					this.zdmj=res1.jd_f.zdmj ;
-					this.tdyt=res1.jd_f.tdyt ;
-					this.tdgpsjydwjbh=res1.jd_f.tdgpsjydwjbh ;
 					console.log("将登人信息",this.jdrData);
 					
 					let adwxx = {};
@@ -1713,52 +1439,10 @@ export default {
 					
 					this.zhlist = res1.jd_f.zhlist;
 					console.log('kk',this.zhlist)
-					this.xszhlist = []
-					for (var i = 0; i < this.zhlist.length; i++) {
-							this.xszhlist.push({
-							zxdw: [{
-								dwlb: "自销单位",
-								lx: {},
-								zxfr_gr:{
-									grlb: "自销法人",
-									lx:{
-										yddhhm:''
-									}
-								},
-								zxfzr_gr:[{
-									grxh:'',
-									grlb: "自销负责人",
-									lx:{
-										yddhhm:''
-									}
-								}]
-							}],
-							//代销单位
-							dxdw:[{
-								dwlb: "代销单位",
-								lx: {
-									lxxxdz:'',
-									yddhhm:''
-								},
-								dxfr_gr: {
-									grlb: "代销法人",
-									lx: {
-										yddhhm:''
-									}
-								},
-								dxfzr_gr: [{
-									grxh:'',
-									grlb: "代销负责人",
-									lx: {
-										yddhhm:''
-									}
-								}]
-							}],
-						})
-					}
+					
 					let hxx = {};
 					hxx.hdjdydm=res1.jd_f.zhlist[0].hlist[0].hdjdydm;
-					
+					console.log("查询方法登记单元代码=========",hxx.hdjdydm);
 					var a;
 					for(let i = 0; this.zhlist.length > i; i++){
 						a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
@@ -1783,17 +1467,8 @@ export default {
 							this.allChoose[i]=false
 						}
 					}
-					this.bcysmj=this.roundFun(this.bcysmj,2)
-					//this.getBusinessData('开发企业',adwxx.grqch,adwxx.zjlb,adwxx.zjhm);
-				    console.log("businessinfo信息",res1.businessinfo.ysfaInfo);
-					if(res1.businessinfo.ysfaInfo==undefined){
-							this.jsxmData={},
-							this.gytdData=[{}];
-							this.ysjbqkData=[{}];
-							this.in_Param();
-					}else{
-						this.chaxunDetail(res1);
-					}
+					this.bcysmj=this.roundFun(this.bcysmj,2);
+					this.jsxmData=res1.jd_f;
 					this.xzqhByBdcdyh(hxx.hdjdydm);
 					this.listData = res1;
 					console.log("查询封装数据",this.listData);
@@ -1812,6 +1487,20 @@ export default {
 				});
 			this.queryhtpageFn();
 		
+		},
+		async wybabmChangeFn(e, param){
+			if(param){
+				this.qqwygl='是';
+			}else{
+				this.qqwygl='否';
+			}
+		},
+		async jgbawhChangeFn(e, param){
+			if(param){
+				this.sfsxjgba='是';
+			}else{
+				this.sfsxjgba='否';
+			}
 		},
 		//查询建设项目信息，自动赋值到本业务关联项目字段
 		async getJxsmInfo(xmParam) {
@@ -1851,11 +1540,9 @@ export default {
 			await this.$http.post("getZjjgxxByZh1Info", sendPost).then(async res => {
 				console.log("读取资金监管参数=====res",res);
 				if(res){
-					// for(let l = 0;this.jsxmData.length > l; l++){
-						this.jsxmData.zjjgyhqch = res.zjjgyhqch;
-						this.jsxmData.jgzjzh = res.jgzjzh;
-						this.jsxmData.jgxybh = res.jgxybh;
-					// }
+					this.jsxmData.zjjgyhqch = res.zjjgyhqch;
+					this.jsxmData.jgzjzh = res.jgzjzh;
+					this.jsxmData.jgxybh = res.jgxybh;
 				}
 				this.$loading.hide();
 				}).catch(async err => {
@@ -1866,7 +1553,32 @@ export default {
 		//保存业务
 		async saveFn(callback) {
 			console.log(this.ywData)
-			this.baocunInfo(callback,1) 
+			let aaa = JSON.parse(JSON.stringify(this.jdrDataz))
+			let r = 0;
+			console.log(aaa)
+			console.log(this.jdrDataz)
+			for (let i = 0; i < aaa[0].grxx.length; i++) {
+				aaa[0].grxx[i].grxh=null;
+				aaa[0].grxx[i].dwxh= null;
+				if(aaa[0].grxx[i].grlb == '项目负责人'){
+					r++;
+				}
+			}
+			this.xmfzr.grxh = null;
+			this.xmfzr.dwxh = null;
+			if(r == 0){this.xmfzr.grqch ? aaa[0].grxx.push(this.xmfzr) : '';}
+			aaa[0].dwxh = null
+			this.wyfwqy.dwqch ? aaa.push(this.wyfwqy) : '';
+			this.wybabm.dwqch ? aaa.push(this.wybabm) : '';
+			this.wyxpqy.dwqch ? aaa.push(this.wyxpqy) : '';
+			for (var j = 0; j < aaa.length; j++) {
+				this.ywData.jd_gr.push(aaa[j])
+			}
+			
+			await this.$api.saveData(this.ywData).then(async res => {
+				console.log(res)
+			})
+			//this.baocunInfo(callback,1) 
 		},
 		//提交业务
 		async savesubmitFn(callback) {
@@ -1937,6 +1649,8 @@ export default {
 					}
 				}
 				
+				this.listData.jd_f = this.jsxmData;
+				
 				let zlist = this.listData.jd_f.zhlist
 				
 				
@@ -1955,10 +1669,7 @@ export default {
 					zlist[i].hlist = hlist
 				}
 				this.listData.jd_f.zhlist = zlist;
-				this.listData.jd_f.qdfs = this.qdfs;
-				this.listData.jd_f.zdmj = this.zdmj;
-				this.listData.jd_f.tdyt =  this.tdyt;
-				this.listData.jd_f.tdgpsjydwjbh = this.tdgpsjydwjbh;
+				
 				this.listData.jd_gr=[]
 				this.listData.jd_gr=JSON.parse(JSON.stringify(this.jdrDataz))
 				let r = 0;
@@ -1982,137 +1693,22 @@ export default {
 				this.wyxpqy.dwqch ? this.listData.jd_gr.push(this.wyxpqy) : '';
 				
 				
-				this.listData.businessinfo.ysfainfo = {};
-				this.listData.businessinfo.ysfainfo.jsxm=this.jsxmData;
+			
+			
 				
-				this.listData.businessinfo.ysfainfo.ystdz=this.gytdData;
-		        //this.listData.businessinfo.ysfainfo.ysjbqk=this.ysjbqkData;
-				
-				let grlist = [];
-				this.fr.grqch ? grlist.push(this.fr) : '';
-				this.dlr.grqch ? grlist.push(this.dlr) : '';
-				
-				this.listData.businessinfo.ysfainfo.grList = grlist;
-				
-				let dwlist = [];
-				
-				
-				//开发企业信息保存
-				let aaa={}
-				for(let i = 0; this.jdrDataz.length > i; i++){
-					aaa.dwlb='开发企业';
-					aaa.ywbh=this.ywbh;
-					aaa.dwqch= this.jdrDataz[i].grqch;
-					aaa.dwxh=this.jdrDataz[i].dwxh;
-					aaa.zjhm=this.jdrDataz[i].zjhm;
-					aaa.zzzjhm=this.jdrDataz[i].zzzjhm;
-					aaa.zzzjqc=this.jdrDataz[i].zzzjqc;
-					aaa.zzsx1rq=this.jdrDataz[i].zzsx1rq;
-					aaa.zzsx2rq=this.jdrDataz[i].zzsx2rq;
-					let lxxx={}
-					lxxx.yddhhm=this.jdrDataz[i].qydhhm;
-					lxxx.lxxxdz=this.jdrDataz[i].qydz;
-					aaa.lx=lxxx;
-				}
-				dwlist.push(aaa);
+			
 				
 				
 				
-				for (var i = 0; i < this.xszhlist.length; i++) {
-						
-					if(this.xszhlist[i].zxdw){
-						for(let j = 0; this.xszhlist[i].zxdw.length > j; j++){
-							if(this.xszhlist[i].zxdw[j].dwqch && this.xszhlist[i].zxdw[j].zjhm){
-								let zx_dw={}
-								zx_dw=this.xszhlist[i].zxdw;
-								let grinfo=[];
-								grinfo.push(this.xszhlist[i].zxdw[j].zxfr_gr)
-								if(this.xszhlist[i].zxdw[j].zxfzr_gr){
-									for(let k = 0; this.xszhlist[i].zxdw[j].zxfzr_gr.length > k; k++){
-										if(this.xszhlist[i].zxdw[j].zxfzr_gr[k].grqch){
-											grinfo.push(this.xszhlist[i].zxdw[j].zxfzr_gr[k])
-										}
-									}
-								}
-								zx_dw[0].gr=grinfo;
-								zx_dw[0].shm=this.zhlist[i].lh
-								dwlist.push(zx_dw[0]);
-							}
-						} 
-					}
-					
-					//代销单位保存处理
-					if(this.xszhlist[i].dxdw){
-						for(let j = 0; this.xszhlist[i].dxdw.length > j; j++){
-							if(this.xszhlist[i].dxdw[j].dwqch && this.xszhlist[i].dxdw[j].zjhm){
-								let dx_dw;
-								dx_dw=this.xszhlist[i].dxdw[j];
-								let grinfo=[];
-								
-								if(this.xszhlist[i].dxdw[j].dxfzr_gr){
-									for(let k = 0; this.xszhlist[i].dxdw[j].dxfzr_gr.length > k; k++){
-										if(this.xszhlist[i].dxdw[j].dxfzr_gr[k].grqch){
-											grinfo.push(this.xszhlist[i].dxdw[j].dxfzr_gr[k])
-										}
-									}
-									grinfo.push(this.xszhlist[i].dxdw[j].dxfr_gr);
-									dx_dw.gr = []
-									dx_dw.gr = grinfo;
-									dx_dw.shm=this.zhlist[i].lh
-								}
-								dwlist.push(dx_dw);
-							}
-						}
-					}
-				}
-				console.log(dwlist)
 				
-				//自销单位保存处理
-				/* if(this.zxdw){
-					console.log('自销单位0000：',this.zxdw);
-					for(let i = 0; this.zxdw.length > i; i++){
-						if(this.zxdw[i].dwqch && this.zxdw[i].zjhm){
-							let zx_dw={}
-							zx_dw=this.zxdw;
-							let grinfo=[];
-							grinfo.push(this.zxdw[i].zxfr_gr)
-							if(this.zxdw[i].zxfzr_gr){
-								for(let j = 0; this.zxdw[i].zxfzr_gr.length > j; j++){
-									if(this.zxdw[i].zxfzr_gr[j].grqch){
-										grinfo.push(this.zxdw[i].zxfzr_gr[j])
-									}
-								}
-							}
-							zx_dw[0].gr=grinfo;
-							dwlist.push(zx_dw[0]);
-						}
-					} 
-				}
-	
-				//代销单位保存处理
-				if(this.dxdw){
-					console.log('代销单位0000：',this.dxdw);
-					for(let i = 0; this.dxdw.length > i; i++){
-						if(this.dxdw[i].dwqch && this.dxdw[i].zjhm){
-							let dx_dw={};
-							dx_dw=this.dxdw;
-							let grinfo=[];
-							
-							if(this.dxdw[i].dxfzr_gr){
-								for(let j = 0; this.dxdw[i].dxfzr_gr.length > j; j++){
-									if(this.dxdw[i].dxfzr_gr[j].grqch){
-										grinfo.push(this.dxdw[i].dxfzr_gr[j])
-									}
-								}
-								grinfo.push(this.dxdw[i].dxfr_gr);
-								dx_dw[i].gr = grinfo;
-							}
-							dwlist.push(dx_dw[i]);
-						}
-					}
-				} */
+			
 				
-				this.listData.businessinfo.ysfainfo.dwList = dwlist;
+				
+				
+				
+				
+				
+			
 				
 				console.log("listData1111");
 				console.log(this.listData);
@@ -2144,24 +1740,10 @@ export default {
 	 
 		//查询详细参数
 		async chaxunDetail(res1) {
-				this.jsxmData=res1.businessinfo.ysfaInfo.jsxm;
-				this.gytdData=res1.businessinfo.ysfaInfo.ystdz;
-				console.log("行政区划",this.zhlist[0].hlist[0].hdjdydm);
-				this.xzqhByBdcdyh(this.zhlist[0].hlist[0].hdjdydm);
-				this.ysjbqkData=res1.businessinfo.ysfaInfo.ysjbqk;
 				
-				if(res1.businessinfo.ysfaInfo.grList){
-					for(let i = 0; res1.businessinfo.ysfaInfo.grList.length > i; i++){
-						if(res1.businessinfo.ysfaInfo.grList[i].grlb.indexOf('法定代表人') > -1){
-							this.fr = res1.businessinfo.ysfaInfo.grList[i]
-						}else if(res1.businessinfo.ysfaInfo.grList[i].grlb.indexOf('负责人') > -1){
-							this.fzr = res1.businessinfo.ysfaInfo.grList[i]
-						}else if(res1.businessinfo.ysfaInfo.grList[i].grlb.indexOf('代理人') > -1){
-							this.dlr = res1.businessinfo.ysfaInfo.grList[i]
-						}
-					}
-				}
-				let dw_List = res1.businessinfo.ysfaInfo.dwList;
+				this.xzqhByBdcdyh(this.zhlist[0].hlist[0].hdjdydm);
+				
+				
 				
 		this.jsxmData = res1.jd_f;
 			this.jdrDataz = []
@@ -2179,108 +1761,7 @@ export default {
 					}
 				}
 				
-				if(dw_List){
-					
-					let dxdw=[];
-					let zxdw=[];
-					
-					for (var p = 0; p < this.zhlist.length; p++) {
-						let bbb = [];
-						let ccc = [];
-						
-						let s = [];
-						
-						for(let i = 0; dw_List.length > i; i++){
-							
-							let aaaa = {}
-							if(dw_List[i].dwlb.indexOf('物业服务企业') > -1){
-								this.wyfwqy = dw_List[i]
-							}else if(dw_List[i].dwlb.indexOf('物业选聘单位') > -1){
-								this.wyxpqy = dw_List[i]
-							}else if(dw_List[i].dwlb.indexOf('物业备案部门') > -1){
-								this.wybabm = dw_List[i]
-							}else if(dw_List[i].dwlb.indexOf('开发企业') > -1){
-								this.jdrDataz=[];
-								let dwxx = {};
-								dwxx.grqch=dw_List[i].dwqch;
-								dwxx.zjhm=dw_List[i].zjhm;
-								dwxx.zzzjhm=dw_List[i].zzzjhm;
-								dwxx.zzzjqc=dw_List[i].zzzjqc;
-								dwxx.zzsx1rq=dw_List[i].zzsx1rq;
-								dwxx.zzsx2rq=dw_List[i].zzsx2rq;
-								dwxx.qydhhm=dw_List[i].lx.yddhhm;
-								dwxx.qydz=dw_List[i].lx.lxxxdz;
-								dwxx.dwxh=dw_List[i].dwxh;
-								this.jdrDataz.push(dwxx);
-							}
-							//自销单位处理
-							if(dw_List[i].dwlb=='自销单位' && dw_List[i].shm && (dw_List[i].shm == this.zhlist[p].lh)){
-								let ss = {
-									dwlb: "自销单位",
-									lx: {},
-									zxfr_gr:{
-										grlb: "自销法人",
-										lx:{
-											yddhhm:''
-										}
-									},
-									zxfzr_gr:[]
-								}
-								ss.dwqch = dw_List[i].dwqch;
-								ss.zjhm = dw_List[i].zjhm;
-								ss.dwxh = dw_List[i].dwxh;
-								ss.lx.lxxxdz = dw_List[i].lx.lxxxdz;
-								ss.lx.yddhhm = dw_List[i].lx.yddhhm;
-								ss.shm = dw_List[i].shm;
-								
-								for(let j = 0; dw_List[i].gr.length > j; j++){
-									if(dw_List[i].gr[j].grlb=='自销法人'){
-										
-										ss.zxfr_gr=dw_List[i].gr[j];
-									}
-								}
-								
-								for(let j = 0; dw_List[i].gr.length > j; j++){
-									if(dw_List[i].gr[j].grlb=='自销负责人'){
-										ss.zxfzr_gr.push(dw_List[i].gr[j]);
-									}
-								}
-								this.xszhlist[p].zxdw=[ss];
-							}
-							
-							//代销单位处理
-							if(dw_List[i].dwlb=='代销单位' && dw_List[i].shm && dw_List[i].shm == this.zhlist[p].lh){
-								let aaa={};
-								aaa.dwlb=dw_List[i].dwlb;
-								aaa.dwqch=dw_List[i].dwqch;
-								aaa.zjhm=dw_List[i].zjhm;
-								aaa.dwxh=dw_List[i].dwxh;
-								aaa.shm = dw_List[i].shm;
-								let lxxx ={};
-								lxxx.lxxxdz=dw_List[i].lx.lxxxdz;
-								lxxx.yddhhm=dw_List[i].lx.yddhhm;
-								aaa.lx=lxxx;
-								let bb=[];
-								for(let j = 0; dw_List[i].gr.length > j; j++){
-									if(aaa.dwqch==dw_List[i].dwqch){
-										if(dw_List[i].gr[j].grlb=='代销法人'){
-											aaa.dxfr_gr=dw_List[i].gr[j];
-										}
-										if(dw_List[i].gr[j].grlb=='代销负责人'){
-											bb.push(dw_List[i].gr[j]);
-										}
-									}
-								}
-								aaa.dxfzr_gr=bb;
-								ccc.push(aaa);
-							}	
-						}
-						bbb = s;
-						// this.xszhlist[p].zxdw=bbb;
-						this.xszhlist[p].dxdw=ccc;
-					}
-					
-				}
+				
 		},
 		
 		async query_Detail(ywbh) {
@@ -2331,47 +1812,7 @@ export default {
 				.catch(async err => {});
 		},
 		
-		async getBusinessData(dwlb,dwqch,zjlb,zjhm){
-			this.jdrDataz = [];
-			await this.$http.post("getBusinessData", {"dwlb":dwlb,"dwqch":dwqch,"zjlb":zjlb,"zjhm": zjhm}).then(async res => {
-				console.log(res);
-				let resq = res.qyxx[0]
-				let gr = {};
-				gr.grqch = resq.dwqch;
-				gr.zjhm = resq.zjhm;
-				gr.zzzjhm = resq.zzzjhm;
-				gr.zzzjqc=resq.zzzjqc;
-				gr.zzsx1rq = resq.zzsx1rq;
-				gr.zzsx2rq = resq.zzsx2rq;
-				gr.qydhhm = resq.dh;
-				gr.qydz = resq.lxxxdz;
-				this.jdrDataz.push(gr);
-				// this.jdrData.push(gr);
-				this.fr.grqch = resq.frqch;
-				this.fr.zjhm = resq.frzjhm;
-				this.fr.lx.yddhhm = resq.frlxdh;
-				this.fr.lx.yx = resq.fryx;
-				
-				this.dlr.grqch =this.grInfo.grqch;
-				this.dlr.zjhm =this.grInfo.zjhm;
-				this.dlr.lx.yddhhm =this.grInfo.lxdh;
-				
-				
-				console.log("this.zxdw",this.zxdw);
-				this.zxdw[0].dwqch =this.grInfo.dwinfo.dwqch;
-				this.zxdw[0].zjhm =this.grInfo.dwinfo.zjhm;
-				this.zxdw[0].lx.lxxxdz =resq.lxxxdz;
-				this.zxdw[0].lx.yddhhm =resq.dh;
-			    this.zxdw[0].zxfr_gr.grqch =resq.frqch;
-				this.zxdw[0].zxfr_gr.zjhm = resq.frzjhm;
-				this.zxdw[0].zxfr_gr.lx.yddhhm =resq.frlxdh;
-				
-				console.log('this.grInfo',this.grInfo);
-				await this.$loading.hide();
-			}).catch(async err => {
-				await this.$loading.hide();
-			});
-		},
+		
 		//提交
 		async submitFn(){
 			await document.activeElement.blur();
