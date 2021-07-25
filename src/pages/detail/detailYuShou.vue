@@ -1831,7 +1831,7 @@ export default {
 		//保存业务
 		async saveFn(callback) {
 			console.log(this.ywData)
-			//this.baocunInfo(callback,1) 
+			this.baocunInfo(callback,1) 
 		},
 		//提交业务
 		async savesubmitFn(callback) {
