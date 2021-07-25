@@ -1,0 +1,175 @@
+<template>
+	<v-form ref="form_dyqk" lazy-validation>
+		<!-- 业务 -->
+		<div class="modules-div">
+			<v-card flat>
+				<div class="bit-title"><bit-title title="业务"></bit-title></div>
+				<v-card outlined>
+					<v-card-text class="pa-2 pb-3 pt-1">
+						<v-row class="pa-0 ma-0">
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" :value="ywbh"></bit-input></v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input></v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-select label="抵押权人是否同意办理预售许可证" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" item-text="dickey" item-value="dickey"></bit-select>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-select label="抵押权人是否同意上市销售" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" item-text="dickey" item-value="dickey"></bit-select>
+							</v-col>
+						</v-row>
+					</v-card-text>
+				</v-card>
+			</v-card>
+		</div>
+		<!-- 项目 -->
+		<div class="modules-div">
+			<v-card flat>
+				<div class="bit-title"><bit-title title="项目"></bit-title></div>
+				<div>
+					<v-card outlined>
+						<v-card-text class="pa-2 pb-3 pt-1">
+							<add-ress :edit="true"></add-ress>
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" clearable auto-grow></bit-input></v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</v-card>
+		</div>
+		<!-- 幢 -->
+		<div class="modules-div">
+			<!-- <div v-for="(xsjh, index) in zhlist" :key="'indexXsjg_' + index"> -->
+			<div>
+				<v-card flat>
+					<div class="bit-title"><bit-title :title="`项目-幢`"></bit-title></div>
+					<v-card outlined>
+						<v-card-text class="pa-2 pb-3 pt-1">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled auto-grow clearable></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled auto-grow clearable></bit-input></v-col>
+							</v-row>
+							<!-- 抵押情况 -->
+							<div class="modules-div">
+								<!-- <div v-for="(xsjh, index) in zhlist" :key="'indexXsjg_' + index"> -->
+								<div>
+									<v-card flat>
+										<div class="bit-title">
+											<bit-title title="抵押情况">
+												<template slot="btn">
+													<v-btn title="添加" class="add-btn px-0 " depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+												</template>
+											</bit-title>
+										</div>
+										<v-card outlined>
+											<div class="del-btn-div">
+												<v-btn title="移除" class="del-btn" depressed text color="error"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+											</div>
+											<v-card-text class="pa-2 pb-3 pt-1">
+												<v-row class="pa-0 ma-0">
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-select label="抵押物分类" :items="$selectList.dywfl" item-text="dickey" item-value="dicvalue"></bit-select>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产登记证明号" auto-grow clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="不动产登记单元代码" date auto-grow placeholder="请选择日期"></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押面积" auto-grow clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押金额" auto-grow clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人全称" auto-grow clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人全称" auto-grow clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构全称" auto-grow clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="抵押登记日期" date auto-grow placeholder="请选择日期"></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="债务履行起始日期" date auto-grow placeholder="请选择日期"></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="债务履行终止日期" date auto-grow placeholder="请选择日期"></bit-date></v-col>
+												</v-row>
+											</v-card-text>
+										</v-card>
+									</v-card>
+								</div>
+							</div>
+						</v-card-text>
+					</v-card>
+				</v-card>
+			</div>
+		</div>
+	</v-form>
+</template>
+<script>
+import { formRules } from '@/common/validate-rules.js';
+import { nameExit } from '@/pages/apply/name';
+import addRess from '@/components/address/index.vue';
+
+export default {
+	name: 'dyqk',
+	props: {
+		data: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
+		dwinfoData: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
+		ywbh: {
+			type: [String, Number],
+			default: ''
+		},
+		ywdy: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		}
+	},
+	components: {addRess},
+	data() {
+		return {
+			formRules,
+			nameExit,
+			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo'))
+		};
+	},
+	watch: {},
+	mounted() {},
+	methods: {
+		reset() {
+			this.$refs.form_dyqk.reset();
+		},
+		validate() {
+			return this.$refs.form_dyqk.validate();
+		},
+		canEdit() {
+			return true;
+		}
+	}
+};
+</script>
+<style lang="scss" scoped>
+.modules-content {
+	margin-top: 4px;
+	margin-bottom: 8px;
+	position: relative;
+}
+.add-btn {
+	min-width: initial !important;
+	padding: 0 !important;
+	margin-right: 4px;
+}
+.del-btn-div {
+	width: 100%;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	margin-bottom: -16px;
+}
+.del-btn {
+	position: relative;
+	right: 9px;
+	top: 2px;
+	z-index: 1;
+	min-width: initial !important;
+	padding: 0 !important;
+}
+</style>
