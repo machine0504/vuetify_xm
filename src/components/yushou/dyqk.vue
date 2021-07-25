@@ -1,5 +1,5 @@
 <template>
-	<v-form ref="form_xsfa" lazy-validation>
+	<v-form ref="form_dyqk" lazy-validation>
 		<!-- 业务 -->
 		<div class="modules-div">
 			<v-card flat>
@@ -69,13 +69,13 @@
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-select label="抵押物分类" :items="$selectList.dywfl" item-text="dickey" item-value="dicvalue"></bit-select>
 													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产登记证明号" disabled auto-grow clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产登记证明号" auto-grow clearable></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="不动产登记单元代码" date auto-grow placeholder="请选择日期"></bit-date></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押面积" clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押金额" clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人全称" clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人全称" clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构全称" clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押面积" auto-grow clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押金额" auto-grow clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人全称" auto-grow clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人全称" auto-grow clearable></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构全称" auto-grow clearable></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="抵押登记日期" date auto-grow placeholder="请选择日期"></bit-date></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="债务履行起始日期" date auto-grow placeholder="请选择日期"></bit-date></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="债务履行终止日期" date auto-grow placeholder="请选择日期"></bit-date></v-col>
@@ -106,6 +106,12 @@ export default {
 				return {};
 			}
 		},
+		dwinfoData: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
 		ywbh: {
 			type: [String, Number],
 			default: ''
@@ -129,10 +135,10 @@ export default {
 	mounted() {},
 	methods: {
 		reset() {
-			this.$refs.form_xsfa.reset();
+			this.$refs.form_dyqk.reset();
 		},
 		validate() {
-			return this.$refs.form_xsfa.validate();
+			return this.$refs.form_dyqk.validate();
 		},
 		canEdit() {
 			return true;

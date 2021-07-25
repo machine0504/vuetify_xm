@@ -377,13 +377,13 @@
 			</div>
 			
 			<!-- 6.销售计划 -->
-			<div class="pa-4" v-if="Step == 5">
-				<xsfa :ywbh="ywbh" :ywdy="ywdy" :data="ywData"></xsfa>
+			<div class="pa-4" v-show="Step == 5">
+				<xsfa :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></xsfa>
 			</div>
 			
 			<!-- 7.抵押 -->
-			<div class="pa-2" v-if="Step == 6">
-				<dyqk :ywbh="ywbh" :ywdy="ywdy" :data="ywData"></dyqk>
+			<div class="pa-2" v-show="Step == 6">
+				<dyqk :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></dyqk>
 			</div>
 
 			<div class="pa-2" v-if="Step == 7">
@@ -1171,6 +1171,7 @@ export default {
 			gytdData:[{}],
 			ysjbqkData:[{}],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			dwinfoData:{},
 			formRules,
 			ywData:{},
 			//校验规则
@@ -1317,6 +1318,15 @@ export default {
 		next();
 	},
 	methods: {
+		//获取单位详细信息
+		async getDwInfo(callback) {
+			await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
+				this.dwinfoData = res ? res : {};
+			});
+			if (callback) {
+				callback();
+			}
+		},
 		roundFun(value, n){
 			return Math.round(value*Math.pow(10,n))/Math.pow(10,n)
 		},
@@ -1638,7 +1648,7 @@ export default {
 				}).catch(async err => {
 					await this.$loading.hide();
 				});
-			
+			await this.getDwInfo();
 			await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res1=>{
 				console.log("queryDetailData");
 				console.log(res1);
@@ -1820,7 +1830,8 @@ export default {
 		},
 		//保存业务
 		async saveFn(callback) {
-			this.baocunInfo(callback,1) 
+			console.log(this.ywData)
+			//this.baocunInfo(callback,1) 
 		},
 		//提交业务
 		async savesubmitFn(callback) {
@@ -2081,7 +2092,6 @@ export default {
 	 
 		//查询详细参数
 		async chaxunDetail(res1) {
-				
 				this.jsxmData=res1.businessinfo.ysfaInfo.jsxm;
 				this.gytdData=res1.businessinfo.ysfaInfo.ystdz;
 				console.log("行政区划",this.zhlist[0].hlist[0].hdjdydm);

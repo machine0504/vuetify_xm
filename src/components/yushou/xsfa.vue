@@ -1,5 +1,5 @@
 <template>
-	<v-form ref="form_xsfa" lazy-validation>
+	<v-form ref="form_xsfa" lazy-validation v-if="show">
 		<!-- 业务 -->
 		<div class="modules-div">
 			<v-card flat>
@@ -57,20 +57,24 @@
 								<div v-for="(xsqy,index1) in zh.xsqy" :key="'indexxsqy_' + index1" :style="{marginTop:index1>0?'12px':''}">
 									<v-card outlined>
 										<div class="del-btn-div">
-											<v-btn title="移除" class="del-btn" depressed text color="error" @click="xsqyAddFn(xsqy,zh)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+											<v-btn title="移除" class="del-btn" depressed text color="error" @click="xsqyDelFn(xsqy,zh)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 										</div>
 										<v-card-text class="pa-2 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-select label="销售方式" :items="$selectList.xsfs" item-text="dickey" item-value="dickey" v-model="xsqy.xsfs" @change="xsfsChangeFn($event,xsqy)"></bit-select>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" disabled auto-grow clearable v-model="xsqy.dwqch"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业信用代码" disabled auto-grow clearable v-model="xsqy.zjhm"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" clearable  v-model="xsqy.dz"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" clearable v-model="xsqy.lxdh"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法人代表全称" clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法人代表身份证号码" clearable></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法人代表电话号码" clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" auto-grow clearable v-model="xsqy.dwqch"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业信用代码" auto-grow clearable v-model="xsqy.zjhm"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" auto-grow clearable  v-model="xsqy.dz"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" auto-grow clearable v-model="xsqy.lxdh"></bit-input></v-col>
+												<template v-for="(grxx,indexfddbr) in xsqy.grxx">
+													<template v-if="grxx.grlb=='法定代表人'">
+															<v-col :key="'indexfddbr1_'+indexfddbr" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法人代表全称" auto-grow clearable v-model="grxx.grqch"></bit-input></v-col>
+															<v-col :key="'indexfddbr2_'+indexfddbr" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法人代表身份证号码" auto-grow clearable v-model="grxx.zjhm"></bit-input></v-col>
+															<v-col :key="'indexfddbr3_'+indexfddbr" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法人代表电话号码" auto-grow clearable v-model="grxx.lxdh"></bit-input></v-col>
+													</template>
+												</template>
 											</v-row>
 											<div class="modules-div">
 												<div class="bit-title">
@@ -87,9 +91,9 @@
 														</div>
 														<v-card-text class="pa-2 pb-3 pt-1">
 															<v-row class="pa-0 ma-0">
-																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="负责人全称" clearable v-model="xsfzr.grqch"></bit-input></v-col>
-																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="负责人身份证号码" clearable v-model="xsfzr.zjhm"></bit-input></v-col>
-																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="负责人电话号码" clearable v-model="xsfzr.lxdh"></bit-input></v-col>
+																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="负责人全称" auto-grow clearable v-model="xsfzr.grqch"></bit-input></v-col>
+																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="负责人身份证号码" auto-grow clearable v-model="xsfzr.zjhm"></bit-input></v-col>
+																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="负责人电话号码" auto-grow clearable v-model="xsfzr.lxdh"></bit-input></v-col>
 															</v-row>
 														</v-card-text>
 													</v-card>
@@ -120,6 +124,12 @@ export default {
 				return {};
 			}
 		},
+		dwinfoData: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
 		ywbh: {
 			type: [String, Number],
 			default: ''
@@ -137,42 +147,42 @@ export default {
 			formRules,
 			nameExit,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
-			dwinfoData:{}
+			show:false
 		};
 	},
 	watch: {},
-	mounted() {
+	async created() {
 		this.data.jd_f.zhlist.forEach(val=>{
-			val.xsqy = [{
-				xsfs:'自销',
-				dwqch:this.grInfo.dwinfo.dwqch,
-				zjlb:this.grInfo.dwinfo.zjlb,
-				zjhm:this.grInfo.dwinfo.zjhm,
-				lxdh:this.grInfo.dwinfo.lxdh,
-				dwlb:'销售企业',
-				xsfzr:[{
-					grlb:'销售负责人',
-					grqch:this.grInfo.grqch,
-					zjlb:this.grInfo.zjlb,
-					zjhm:this.grInfo.zjhm,
-					lxdh:this.grInfo.lxdh,
-				}]
-			},{
-				xsfs:'代销',
-				dwqch:'',
-				zjlb:'',
-				zjhm:'',
-				dwlb:'销售企业',
-				xsfzr:[{
-					grlb:'销售负责人',
-					grqch:'',
-					zjlb:'',
-					zjhm:''
-				}]
-			}];
+			if(!val.xsqy||(val.xsqy&&val.xsqy.length==0)){
+				console.log('添加销售企业')
+				val.xsqy = [{
+					xsfs:'自销',
+					dwqch:this.dwinfoData.dwqch,
+					zjlb:this.dwinfoData.zjlb,
+					zjhm:this.dwinfoData.zjhm,
+					lxdh:this.dwinfoData.lxdh,
+					dz:this.dwinfoData.dz,
+					grxx:[{
+						grlb: '法定代表人',
+						grqch: this.dwinfoData.fddbr.grqch,
+						zjhm: this.dwinfoData.fddbr.zjhm,
+						zjlb: this.dwinfoData.fddbr.zjlb,
+						lxdh: this.dwinfoData.fddbr.lxdh,
+						wxno: this.dwinfoData.fddbr.wxno
+					}],
+					dwlb:'销售企业',
+					xsfzr:[{
+						grlb:'销售负责人',
+						grqch:this.grInfo.grqch,
+						zjlb:this.grInfo.zjlb,
+						zjhm:this.grInfo.zjhm,
+						lxdh:this.grInfo.lxdh,
+					}]
+				}];
+			}	
 		})
 		console.log('组件获取的数据:',this.data)
-		
+		this.show = true;
 	},
 	methods: {
 		reset() {
@@ -184,27 +194,71 @@ export default {
 		canEdit() {
 			return true;
 		},
-		//获取单位详细信息
-		async getDwInfo(callback) {
-			await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
-				this.dwinfoData = res ? res : {};
-			});
-			if (callback) {
-				callback();
-			}
-		},
 		//销售方式xsfsChangeFn
 		xsfsChangeFn(e,xsqy){
 			console.log('销售方式:',e,xsqy);
+			if(e==='代销'){
+				xsqy.dwqch = '';
+				xsqy.zjlb = '';
+				xsqy.zjhm = '';
+				xsqy.lxdh = '';
+				xsqy.dz = '';
+				xsqy.grxx = [{
+					grlb: '法定代表人',
+					grqch: '',
+					zjhm: '',
+					zjlb: '',
+					lxdh: '',
+					wxno: '',
+				}];
+				xsqy.xsfzr = [{
+					grlb:'销售负责人',
+					grqch:'',
+					zjlb:'',
+					zjhm:'',
+					lxdh:'',
+				}];
+			}else if(e==='自销'){
+				xsqy.dwqch = this.dwinfoData.dwqch;
+				xsqy.zjlb = this.dwinfoData.zjlb;
+				xsqy.zjhm = this.dwinfoData.zjhm;
+				xsqy.lxdh = this.dwinfoData.lxdh;
+				xsqy.dz = this.dwinfoData.dz;
+				xsqy.grxx = [{
+					grlb: '法定代表人',
+					grqch: this.dwinfoData.fddbr.grqch,
+					zjhm: this.dwinfoData.fddbr.zjhm,
+					zjlb: this.dwinfoData.fddbr.zjlb,
+					lxdh: this.dwinfoData.fddbr.lxdh,
+					wxno: this.dwinfoData.fddbr.wxno
+				}];
+				xsqy.xsfzr = [{
+					grlb:'销售负责人',
+					grqch:this.grInfo.grqch,
+					zjlb:this.grInfo.zjlb,
+					zjhm:this.grInfo.zjhm,
+					lxdh:this.grInfo.lxdh,
+				}];
+			}
+			this.$forceUpdate();
 		},
 		//销售企业添加
 		xsqyAddFn(zh){
 			zh.xsqy.unshift({
 				xsfs:'自销',
-				dwqch:this.grInfo.dwinfo.dwqch,
-				zjlb:this.grInfo.dwinfo.zjlb,
-				zjhm:this.grInfo.dwinfo.zjhm,
-				lxdh:this.grInfo.dwinfo.lxdh,
+				dwqch:this.dwinfoData.dwqch,
+				zjlb:this.dwinfoData.zjlb,
+				zjhm:this.dwinfoData.zjhm,
+				lxdh:this.dwinfoData.lxdh,
+				dz:this.dwinfoData.dz,
+				grxx:[{
+					grlb: '法定代表人',
+					grqch: this.dwinfoData.fddbr.grqch,
+					zjhm: this.dwinfoData.fddbr.zjhm,
+					zjlb: this.dwinfoData.fddbr.zjlb,
+					lxdh: this.dwinfoData.fddbr.lxdh,
+					wxno: this.dwinfoData.fddbr.wxno
+				}],
 				dwlb:'销售企业',
 				xsfzr:[{
 					grlb:'销售负责人',
@@ -217,7 +271,7 @@ export default {
 			this.$forceUpdate();
 		},
 		//销售企业删除
-		xsqyDelddFn(xsqy,zh){
+		xsqyDelFn(xsqy,zh){
 			xsqy.sfyx = '0';
 			let delIndex = zh.xsqy.findIndex(val => val.sfyx && val.sfyx == '0');
 			zh.xsqy.splice(delIndex, delIndex>-1?1:0);
@@ -227,10 +281,10 @@ export default {
 		xsfzrAddFn(xsqy){
 			xsqy.xsfzr.unshift({
 				grlb:'销售负责人',
-				grqch:this.grInfo.grqch,
-				zjlb:this.grInfo.zjlb,
-				zjhm:this.grInfo.zjhm,
-				lxdh:this.grInfo.lxdh,
+				grqch:'',
+				zjlb:'',
+				zjhm:'',
+				lxdh:'',
 			})
 			this.$forceUpdate();
 		},
