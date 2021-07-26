@@ -579,7 +579,7 @@
 													      装修类型：
 													      </v-col>
 													      <v-col cols="6" class="text-right">
-													      {{itemsFWXX.zxzt}}
+													      {{itemsFWXX.zxsp}}
 													      </v-col>
 													  </v-row>
 													  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -624,7 +624,7 @@
 									<v-card-text class="pb-0">
 										<v-row>
 											<v-col cols="12" class="py-0">
-												<bit-select label="装修类型" v-model="zxzt"
+												<bit-select label="装修类型" v-model="zxsp"
 												 :items="$selectList.zxsp" item-text="dickey" item-value="dicvalue"></bit-select>
 											</v-col>
 											<v-col cols="12" class="py-0">
@@ -741,7 +741,7 @@
 					
 					<div class="modules-div">
 						<v-card flat>
-						<div class="bit-title"><bit-title title="物业服务情况说明"></bit-title></div>
+						<div class="bit-title"><bit-title title="物业服务企业"></bit-title></div>
 							<div class="modules-content" >
 								<v-card outlined>
 									<v-row class="pa-0 ma-0">
@@ -749,11 +749,20 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业全称"  :disabled="!canEdit" v-model="wyfwqy.dwqch" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业信用代码" :disabled="!canEdit"   v-model="wyfwqy.zjhm" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业选聘单位" :disabled="!canEdit"  v-model="wyxpqy.dwqch" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业服务备案部门" :disabled="!canEdit"  v-model="wybabm.dwqch" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案编号"  :disabled="!canEdit" v-model="wyfwqy.wyfwqybabh" @change="wybabmChangeFn($event,wybabm.zzzjhm)" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案部门" :disabled="!canEdit"  v-model="wybabm.dwqch" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案编号"  :disabled="!canEdit" v-model="wyfwqy.wyfwqybabh" @change="wybabmChangeFn($event,wyfwqy.wyfwqybabh)" auto-grow clearable></bit-input></v-col>
 									</v-row>
-									
+								</v-card>
+							</div>
+						</v-card>
+					</div>
+					<div class="modules-div">
+						<v-card flat>
+						<div class="bit-title"><bit-title title="幢-物业用房坐落"></bit-title></div>
+							<div class="modules-content" >
 									<div style="margin-top: 10px;" v-for="(wyfw, index) in zhlist" :key="'wyfwIndex_' + index">
+										<v-card outlined>
+											<!-- <v-card-text class="pa-2 pb-3 pt-1"> -->
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="wyfw.lh" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="wyfw.zl" auto-grow clearable></bit-input></v-col>
@@ -762,10 +771,9 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="临时物业服务用房坐落" :disabled="!canEdit" v-model="wyfw.lswyyfzl" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="临时物业服务用房面积（平米）" :disabled="!canEdit" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"   v-model="wyfw.lswyyfmj" auto-grow clearable></bit-input></v-col>
 										</v-row>
-										
+										<!-- </v-card-text> -->
+										</v-card>
 									</div>
-									
-								</v-card>
 							</div>
 						</v-card>
 					</div>
@@ -974,17 +982,7 @@
 			<v-form ref="form" lazy-validation>
 				<!-- 从填写合同后返回 -->
 				<template v-if="this.ywbh != ''">
-					<!-- 维护合同 -->
-					<div class="modules-div" v-if="htwh">
-						<div class="bit-title">
-							<bit-title title="填写合同"></bit-title>
-							<div class="modules-content" style="margin-bottom: 0px;">
-								<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text dark color="#FF9652" @click="goContractFn(ht)"><span style="line-height: 20px;">{{ht.mc}}</span></v-btn>
-							</div>
-						</div>
-					</div>
-		
-		
+					
 					<!-- 按钮 -->
 					<div class="modules-div" v-if="(zjlbLoadSt == 'success')&&!htwh">
 						<div class="btn-div">
@@ -1090,7 +1088,7 @@ export default {
 			bcysts:0,
 	
 			lh:"", 
-			zxzt:null,
+			zxsp:null,
 
 			nsdj:null,//拟售单价
 			htyl:null,
@@ -1138,16 +1136,9 @@ export default {
 			zjlbLoadSt: '',
 			zjlbData: [],
 			gyqkOpts:[{text:'单独所有',value:'单独所有'}],
-			ldgh:{
-				shh:'',
-				dhh:'',
-				qhh:'',
-				yxdshh:''
-			},
 			htwh:null,
 			isgetList:true,
 			canEdit:false,
-			businessinfo:{},
 			//楼盘表
 			carouselModel: 0,
 			danyuanIndex:[],
@@ -1193,18 +1184,18 @@ export default {
 			sfsxjgba:'是',
 			qqwygl:'是',
 			wybabm:{
-				dwlb:"物业备案部门",
-				grlb:"物业备案部门",
+				dwlb:"住建/房管",
+				grlb:"住建/房管",
 				zjlb:"统一社会信用代码"
 			},
 			wyxpqy:{
-				dwlb:"物业选聘单位",
-				grlb:"物业选聘单位",
+				dwlb:"业主委员会",
+				grlb:"业主委员会",
 				zjlb:"统一社会信用代码"
 			},
 			wyfwqy:{
-				dwlb:"物业服务企业",
-				grlb:"物业服务企业",
+				dwlb:"物管企业",
+				grlb:"物管企业",
 				zjlb:"统一社会信用代码"
 			}
 		};
@@ -1220,7 +1211,7 @@ export default {
 		this.bcysmj = 0;
 		this.bcysts = 0;
 		this.nsdj = null;
-		this.zxzt =null;
+		this.zxsp =null;
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
 			await this.$bit.session.setItem('apply','NoRefresh');
 		}else{
@@ -1353,33 +1344,32 @@ export default {
 					return false;
 				}
 			}
-			//获取将登人从getSession
-			if(this.jdrData.length == 0){
-				await this.$http.get("/v1/user/getSession").then(res => {
-					console.log("res");
-					console.log(res);
-					let aaa = {};
-					if(res.dwinfo){
-						aaa.grlb = "出让方";
-						aaa.grqch = res.dwinfo.dwqch;
-						aaa.zjhm = res.dwinfo.zjhm;
-						aaa.zjlb = res.dwinfo.zjlb;
-						aaa.lxdh = res.dwinfo.lxdh;
-						aaa.wxno = res.userinfo.wxno;
-					}else{
-						aaa.grlb = "出让方";
-						aaa.grqch = res.userinfo.grqch;
-						aaa.zjhm = res.userinfo.zjhm;
-						aaa.zjlb = res.userinfo.zjlb;
-						aaa.lxdh = res.userinfo.lxdh;
-						aaa.wxno = res.userinfo.wxno;
-					}
-					this.jdrData.push(aaa);
-					// this.baseInfo();
-				}).catch(err=>{
-					console.log(err);
-				});
-			}
+			// //获取将登人从getSession
+			// if(this.jdrData.length == 0){
+			// 	await this.$http.get("/v1/user/getSession").then(res => {
+			// 		console.log("res");
+			// 		console.log(res);
+			// 		let aaa = {};
+			// 		if(res.dwinfo){
+			// 			aaa.grlb = "出让方";
+			// 			aaa.grqch = res.dwinfo.dwqch;
+			// 			aaa.zjhm = res.dwinfo.zjhm;
+			// 			aaa.zjlb = res.dwinfo.zjlb;
+			// 			aaa.lxdh = res.dwinfo.lxdh;
+			// 			aaa.wxno = res.userinfo.wxno;
+			// 		}else{
+			// 			aaa.grlb = "出让方";
+			// 			aaa.grqch = res.userinfo.grqch;
+			// 			aaa.zjhm = res.userinfo.zjhm;
+			// 			aaa.zjlb = res.userinfo.zjlb;
+			// 			aaa.lxdh = res.userinfo.lxdh;
+			// 			aaa.wxno = res.userinfo.wxno;
+			// 		}
+			// 		this.jdrData.push(aaa);
+			// 	}).catch(err=>{
+			// 		console.log(err);
+			// 	});
+			// }
 			//this.zhlist = [];
 			this.ywxh = this.$route.query.ywxh;
 			this.ywbh = this.$route.query.ywbh;
@@ -1400,27 +1390,67 @@ export default {
 					await this.$loading.hide();
 				});
 			await this.getDwInfo();
-			await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res1=>{
+			await this.query_detail(this.ywbh);
+			await this.$api.getZjList({ ywbh: this.ywbh }).then(async res => {
+					this.zjlbData = res.total;
+					this.zjlbLoadSt = 'success';
+					await this.$loading.hide();
+				}).catch(async err => {
+					await this.$loading.hide();
+				});
+			this.queryhtpageFn();
+		
+		},
+		async wybabmChangeFn(e, param){
+			if(param){
+				this.qqwygl='是';
+			}else{
+				this.qqwygl='否';
+			}
+		},
+		async jgbawhChangeFn(e, param){
+			console.log(param)
+			if(param){
+				this.sfsxjgba='是';
+			}else{
+				this.sfsxjgba='否';
+			}
+		},
+		
+		async query_detail(ywbh){
+			await this.$api.queryDetailData({ywbh:ywbh}).then(async res1=>{
 				console.log("queryDetailData");
 				console.log(res1);
 					this.ywxh = res1.ywxh;
 					this.ywbh = res1.ywbh;
 					this.jsxmData = res1.jd_f;
-						this.jdrDataz = []
+					this.jdrDataz = []
 					let s = res1.jd_gr[0]
-							console.log(s)
-							this.jdrDataz.push(res1.jd_gr[0])
-							console.log(this.jdrDataz)
-							for(let i = 0; s.grxx.length > i; i++){
-								if(s.grxx[i].grlb.indexOf('法定代表人') > -1){
-									this.fr = s.grxx[i]
-								}else if(s.grxx[i].grlb.indexOf('项目负责人') > -1){
-									this.xmfzr = s.grxx[i]
-								}else if(s.grxx[i].grlb.indexOf('委托代理人') > -1){
-									this.dlr = s.grxx[i]
-								}
-							}
-					this.businessinfo=res1.businessinfo;
+					console.log(s)
+					this.wyfwqy = {}
+					this.wybabm = {}
+					this.wyxpqy = {}
+					for (var i = 0; i < res1.jd_gr.length; i++) {
+						if(res1.jd_gr[i].grlb == '物管企业'){
+							this.wyfwqy = res1.jd_gr[i]
+						}else if(res1.jd_gr[i].grlb == '住建/房管'){
+							this.wybabm = res1.jd_gr[i]
+						}else if(res1.jd_gr[i].grlb == '业主委员会'){
+							this.wyxpqy = res1.jd_gr[i]
+						}
+						
+					}
+					this.jdrDataz.push(res1.jd_gr[0])
+					console.log(this.jdrDataz)
+					for(let i = 0; s.grxx.length > i; i++){
+						if(s.grxx[i].grlb.indexOf('法定代表人') > -1){
+							this.fr = s.grxx[i]
+						}else if(s.grxx[i].grlb.indexOf('项目负责人') > -1){
+							this.xmfzr = s.grxx[i]
+						}else if(s.grxx[i].grlb.indexOf('委托代理人') > -1){
+							this.dlr = s.grxx[i]
+						}
+					}
 					this.ywData  =  res1;
 					this.jdqlData = res1.jd_ql.syq;
 					this.jdrData = res1.jd_gr;
@@ -1478,29 +1508,6 @@ export default {
 					console.log("err");
 					await this.$loading.hide();
 				});
-			await this.$api.getZjList({ ywbh: this.ywbh }).then(async res => {
-					this.zjlbData = res.total;
-					this.zjlbLoadSt = 'success';
-					await this.$loading.hide();
-				}).catch(async err => {
-					await this.$loading.hide();
-				});
-			this.queryhtpageFn();
-		
-		},
-		async wybabmChangeFn(e, param){
-			if(param){
-				this.qqwygl='是';
-			}else{
-				this.qqwygl='否';
-			}
-		},
-		async jgbawhChangeFn(e, param){
-			if(param){
-				this.sfsxjgba='是';
-			}else{
-				this.sfsxjgba='否';
-			}
 		},
 		//查询建设项目信息，自动赋值到本业务关联项目字段
 		async getJxsmInfo(xmParam) {
@@ -1552,45 +1559,104 @@ export default {
 		},
 		//保存业务
 		async saveFn(callback) {
+			await this.$loading.show();
 			console.log(this.ywData)
 			let aaa = JSON.parse(JSON.stringify(this.jdrDataz))
 			let r = 0;
 			console.log(aaa)
 			console.log(this.jdrDataz)
 			for (let i = 0; i < aaa[0].grxx.length; i++) {
-				aaa[0].grxx[i].grxh=null;
-				aaa[0].grxx[i].dwxh= null;
+				// aaa[0].grxx[i].grxh=null;
+				// aaa[0].grxx[i].dwxh= null;
 				if(aaa[0].grxx[i].grlb == '项目负责人'){
 					r++;
 				}
 			}
 			this.xmfzr.grxh = null;
 			this.xmfzr.dwxh = null;
-			if(r == 0){this.xmfzr.grqch ? this.ywData.jd_gr[0].grxx.push(this.xmfzr) : '';}
+			this.xmfzr.grlb = '项目负责人'
+			if(r == 0){
+				this.xmfzr.grqch ? this.ywData.jd_gr[0].grxx.push(this.xmfzr) : '';
+			}else{
+				if(this.xmfzr.grqch == ''){
+					this.xmfzr = {}
+					this.ywData.jd_gr[0].grxx.pop()
+				}else{
+					this.ywData.jd_gr[0].grxx[2] = this.xmfzr
+				}
+			}
+			// if(r == 0){this.xmfzr.grqch ? this.ywData.jd_gr[0].grxx.push(this.xmfzr) : '';}
 			aaa[0].dwxh = null
 			let wy = 0;
 			let xp = 0;
 			let ba = 0;
 			for (var i = 0; i < this.ywData.jd_gr.length; i++) {
-				if(this.ywData.jd_gr[i].dwlb == '物业服务企业'){
+				if(this.ywData.jd_gr[i].dwlb == '物管企业'){
 					wy++
-				}else if(this.ywData.jd_gr[i].dwlb == '物业选聘单位'){
+				}else if(this.ywData.jd_gr[i].dwlb == '业主委员会'){
 					xp++
-				}else if(this.ywData.jd_gr[i].dwlb == '物业备案部门'){
+				}else if(this.ywData.jd_gr[i].dwlb == '住建/房管'){
 					ba++
 				}
 			}
 			let aa = []
-			this.wyfwqy.dwqch && wy==0 ? aa.push(this.wyfwqy) : '';
-			this.wybabm.dwqch && ba==0 ? aa.push(this.wybabm) : '';
-			this.wyxpqy.dwqch && xp==0 ? aa.push(this.wyxpqy) : '';
+			if(this.wyfwqy.dwqch && this.wyfwqy.dwqch != null && wy==0){
+				this.wyfwqy.grlb = '物管企业'
+				this.wyfwqy.dwlb = '物管企业'
+				this.wyfwqy.zjlb = '统一社会信用代码'
+				aa.push(this.wyfwqy)
+				console.log("添加服务企业",aa)
+			} 
+			if(this.wybabm.dwqch && this.wybabm.dwqch != null && ba==0){
+				this.wybabm.grlb = '住建/房管'
+				this.wybabm.dwlb = '住建/房管'
+				this.wybabm.zjlb = '统一社会信用代码'
+				aa.push(this.wybabm)
+				console.log("添加备案部门",aa)
+			} 
+			if(this.wyxpqy.dwqch && this.wyxpqy.dwqch != null && xp==0){
+				this.wyxpqy.grlb = '业主委员会'
+				this.wyxpqy.dwlb = '业主委员会'
+				this.wyxpqy.zjlb = '统一社会信用代码'
+				aa.push(this.wyxpqy)
+				console.log("添加选聘",aa)
+			} 
 			for (var j = 0; j < aa.length; j++) {
 				this.ywData.jd_gr.push(aa[j])
 			}
+			
+			
+			this.ywData.jd_f = this.jsxmData;
+			
+			let zlist = this.zhlist
+			
+			
+			for(let i = 0; zlist.length > i; i++){
+				console.log("楼房信息=====",this.ywData);
+				let hlist = [];
+				// zlist[i].xqyh = zlist[i].xq
+				for(let j = 0; zlist[i].hlist.length > j; j++){
+					for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
+						for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
+							hlist.push(zlist[i].hlist[j].c[k].h[l])
+						}
+					}
+				}
+				
+				zlist[i].hlist = hlist
+			}
+			this.ywData.jd_f.zhlist = zlist
+			
 			// this.ywData.jd_gr.shift()
 			await this.$api.saveData(this.ywData).then(async res => {
-				console.log(res)
-			})
+				await this.query_detail(res)
+			}).catch(async err => {
+				for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
+					var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
+					this.ywData.jd_f.zhlist[i].hlist = a
+				}
+				await this.$loading.hide();
+			});
 			//this.baocunInfo(callback,1) 
 		},
 		//提交业务
@@ -1668,7 +1734,7 @@ export default {
 				
 				
 				for(let i = 0; zlist.length > i; i++){
-					// console.log(zlist)
+					console.log("楼房信息=====",this.listData.jd_f);
 					let hlist = [];
 					// zlist[i].xqyh = zlist[i].xq
 					for(let j = 0; zlist[i].hlist.length > j; j++){
@@ -1756,7 +1822,19 @@ export default {
 				
 				this.xzqhByBdcdyh(this.zhlist[0].hlist[0].hdjdydm);
 				
-				
+				this.wyfwqy = {}
+				this.wybabm = {}
+				this.wyxpqy = {}
+				for (var i = 0; i < res1.jd_gr.length; i++) {
+					if(res1.jd_gr[i].grlb == '物管企业'){
+						this.wyfwqy = res1.jd_gr[i]
+					}else if(res1.jd_gr[i].grlb == '住建/房管'){
+						this.wybabm = res1.jd_gr[i]
+					}else if(res1.jd_gr[i].grlb == '业主委员会'){
+						this.wyxpqy = res1.jd_gr[i]
+					}
+					
+				}
 				
 		this.jsxmData = res1.jd_f;
 			this.jdrDataz = []
@@ -1781,6 +1859,7 @@ export default {
 			await this.$api.queryDetailData({ywbh:ywbh}).then(async res1=>{
 				console.log("query_Detail");
 				this.chaxunDetail(res1);
+				this.ywData = res1;
 				this.$loading.hide();
 				}).catch(async err => {
 					console.log("err");
@@ -1832,7 +1911,7 @@ export default {
 			if (this.$refs.form.validate()) {
 				await this.$loading.show();
 				//保存
-				await this.savesubmitFn(async () => {
+				await this.saveFn(async () => {
 				    await this.$loading.hide();
 					await this.$bit.signature(this.ywbh).then(async res1=>{
 						await this.$loading.show();
@@ -2085,7 +2164,7 @@ export default {
 												if(zlist[i].hlist[j].c[k].h[l].hdjdydm==res.hList[f].hdjdydm){
 													console.log("===4=====",4);
 													zlist[i].hlist[j].c[k].h[l].nsdj = res.hList[f].nsdj;
-													zlist[i].hlist[j].c[k].h[l].zxzt = res.hList[f].zxzt;
+													zlist[i].hlist[j].c[k].h[l].zxsp = res.hList[f].zxsp;
 												}
 											}
 										}
@@ -2167,7 +2246,7 @@ export default {
 							this.choosedArr[i].hlist[j].bkslb = this.bkslb;
 						}else{
 							this.choosedArr[i].hlist[j].nsdj = this.nsdj;
-							this.choosedArr[i].hlist[j].zxzt = this.zxzt;
+							this.choosedArr[i].hlist[j].zxsp = this.zxsp;
 							this.choosedArr[i].hlist[j].nszj = this.roundFun(this.nsdj * this.choosedArr[i].hlist[j].jzmj,2);
 							this.choosedArr[i].hlist[j].tmdj = this.roundFun((this.nsdj * this.choosedArr[i].hlist[j].jzmj)/this.choosedArr[i].hlist[j].tnjzmj,2);
 						}
@@ -2181,7 +2260,7 @@ export default {
 					this.$http.post("/updateYsxkBkslb", changeData)
 				}else{
 					changeData.nsdj = this.nsdj
-					changeData.zxzt = this.zxzt
+					changeData.zxsp = this.zxsp
 					console.log(changeData)
 					this.$http.post("/updateYsxkNsdj", changeData)
 				}
@@ -2191,7 +2270,72 @@ export default {
 			} else {
 				// this.$message.error(this.$CT.ERR_NOT_NULL);
 			}
-		}
+		},
+		//查询回显
+				async detailxxxx(ywbh){
+					await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res1=>{
+						console.log("queryDetailData");
+						console.log(res1);
+							this.ywxh = res1.ywxh;
+							this.ywbh = res1.ywbh;
+							
+							this.jdqlData = res1.jd_ql.syq;
+							this.jdrData = res1.jd_gr;
+							console.log("将登人信息",this.jdrData);
+							
+							let adwxx = {};
+							this.jdgrNum = 0;
+							for(let i = 0; this.jdrData.length > i; i++){
+								if(this.jdrData[i].qllb == "所有权"){
+									this.jdgrNum++;
+									adwxx.grqch=this.jdrData[i].grqch;
+									adwxx.zjlb=this.jdrData[i].zjlb;
+									adwxx.zjhm=this.jdrData[i].zjhm;
+								}
+							}
+							
+							this.zhlist = res1.jd_f.zhlist;
+							console.log('kk',this.zhlist)
+							
+							let hxx = {};
+							hxx.hdjdydm=res1.jd_f.zhlist[0].hlist[0].hdjdydm;
+							console.log("查询方法登记单元代码=========",hxx.hdjdydm);
+							var a;
+							for(let i = 0; this.zhlist.length > i; i++){
+								a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
+								console.log('aaa',a)
+								this.zhlist[i].hlist = a
+								this.zxhItems=this.zhlist;
+								console.log('bbbb',this.zxhItems)
+								this.getZjjgxxByZh1Info(adwxx.grqch,this.zhlist[i].zxh,this.zhlist[i].zl,this.zhlist[i].zhdjdydm);
+								
+								for(let l = 0; this.zhlist[i].hlist.length > l; l++){
+									for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
+										for(let k = 0; this.zhlist[i].hlist[l].c[j].h.length > k; k++){
+											Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"chooseFang",false);
+											Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"choose","true");
+											Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"syq","true");
+											this.bcysts++;
+											this.bcysmj += this.zhlist[i].hlist[l].c[j].h[k].jzmj;
+										}
+									}
+									this.danyuanIndex[i]=0
+									this.allChoose[i]=false
+								}
+							}
+							this.bcysmj=this.roundFun(this.bcysmj,2);
+							this.jsxmData=res1.jd_f;
+							this.listData = res1;
+							this.xzqhByBdcdyh(hxx.hdjdydm);
+							console.log("查询封装数据",this.listData);
+							this.$loading.hide();
+							this.ifShow = true;
+						}).catch(async err => {
+							console.log("err");
+							await this.$loading.hide();
+						});
+				},
+		
 	}
 };
 </script>

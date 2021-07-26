@@ -306,9 +306,8 @@
 			</div>
 			
 			<!-- 6.销售计划 -->
-			<div class="pa-2" v-if="Step == 5">
-				<xsfa :ywbh="ywbh" :ywdy="ywdy" :data="{}"></xsfa>
-			</div>
+			<!-- <div class="pa-2" v-if="Step == 5">
+			</div> -->
 			
 			<!-- 7.抵押 -->
 			<!-- <div class="pa-2" v-if="Step == 6">
@@ -536,7 +535,7 @@
 													      装修类型：
 													      </v-col>
 													      <v-col cols="6" class="text-right">
-													      {{itemsFWXX.zxzt}}
+													      {{itemsFWXX.zxsp}}
 													      </v-col>
 													  </v-row>
 													  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -581,7 +580,7 @@
 									<v-card-text class="pb-0">
 										<v-row>
 											<v-col cols="12" class="py-0">
-												<bit-select label="装修类型" v-model="zxzt"
+												<bit-select label="装修类型" v-model="zxsp"
 												 :items="$selectList.zxsp" item-text="dickey" item-value="dicvalue"></bit-select>
 											</v-col>
 											<v-col cols="12" class="py-0">
@@ -762,17 +761,7 @@
 			<v-form ref="form" lazy-validation>
 				<!-- 从填写合同后返回 -->
 				<template v-if="this.ywbh != ''">
-					<!-- 维护合同 -->
-					<div class="modules-div" v-if="htwh">
-						<div class="bit-title">
-							<bit-title title="填写合同"></bit-title>
-							<div class="modules-content" style="margin-bottom: 0px;">
-								<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text dark color="#FF9652" @click="goContractFn(ht)"><span style="line-height: 20px;">{{ht.mc}}</span></v-btn>
-							</div>
-						</div>
-					</div>
-		
-		
+					
 					<!-- 按钮 -->
 					<div class="modules-div" v-if="(zjlbLoadSt == 'success')&&!htwh">
 						<div class="btn-div">
@@ -856,9 +845,8 @@ import { nameExit } from '@/pages/apply/name';
 import upLoad from '@/components/uploads/zjdata';
 import addRess from '@/components/address/index.vue';
 import axios from 'axios';
-import xsfa from '@/components/yushou/xsfa.vue';
 export default {
-	components: { upLoad ,addRess,xsfa},
+	components: { upLoad ,addRess},
 	data() {
 		return {
 			nameExit,
@@ -877,7 +865,7 @@ export default {
 			bcysts:0,
 	
 			lh:"", 
-			zxzt:null,
+			zxsp:null,
 
 			nsdj:null,//拟售单价
 			htyl:null,
@@ -923,12 +911,6 @@ export default {
 			zjlbLoadSt: '',
 			zjlbData: [],
 			gyqkOpts:[{text:'单独所有',value:'单独所有'}],
-			ldgh:{
-				shh:'',
-				dhh:'',
-				qhh:'',
-				yxdshh:''
-			},
 			htwh:null,
 			isgetList:true,
 			canEdit:false,
@@ -984,7 +966,7 @@ export default {
 		this.bcysmj = 0;
 		this.bcysts = 0;
 		this.nsdj = null;
-		this.zxzt =null;
+		this.zxsp =null;
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
 			await this.$bit.session.setItem('apply','NoRefresh');
 		}else{
@@ -1081,6 +1063,15 @@ export default {
 			this.lh=null; 
 			this.zl=null;
 		},
+		
+		//价格
+		async jgbawhChangeFn(e, param){
+			if(param){
+				this.sfsxjgba='是';
+			}else{
+				this.sfsxjgba='否';
+			}
+		},
 		//初始化
 		async init() {
 			this.Step = 0;
@@ -1130,7 +1121,6 @@ export default {
 						aaa.wxno = res.userinfo.wxno;
 					}
 					this.jdrData.push(aaa);
-					// this.baseInfo();
 				}).catch(err=>{
 					console.log(err);
 				});
@@ -1155,69 +1145,8 @@ export default {
 					await this.$loading.hide();
 				});
 			
-			await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res1=>{
-				console.log("queryDetailData");
-				console.log(res1);
-					this.ywxh = res1.ywxh;
-					this.ywbh = res1.ywbh;
-					
-					this.businessinfo=res1.businessinfo;
-					this.jdqlData = res1.jd_ql.syq;
-					this.jdrData = res1.jd_gr;
-					console.log("将登人信息",this.jdrData);
-					
-					let adwxx = {};
-					this.jdgrNum = 0;
-					for(let i = 0; this.jdrData.length > i; i++){
-						if(this.jdrData[i].qllb == "所有权"){
-							this.jdgrNum++;
-							adwxx.grqch=this.jdrData[i].grqch;
-							adwxx.zjlb=this.jdrData[i].zjlb;
-							adwxx.zjhm=this.jdrData[i].zjhm;
-						}
-					}
-					
-					this.zhlist = res1.jd_f.zhlist;
-					console.log('kk',this.zhlist)
-					
-					let hxx = {};
-					hxx.hdjdydm=res1.jd_f.zhlist[0].hlist[0].hdjdydm;
-					console.log("查询方法登记单元代码=========",hxx.hdjdydm);
-					var a;
-					for(let i = 0; this.zhlist.length > i; i++){
-						a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
-						console.log('aaa',a)
-						this.zhlist[i].hlist = a
-						this.zxhItems=this.zhlist;
-						console.log('bbbb',this.zxhItems)
-						//this.getZjjgInfo(this.zhlist[i].zxh,this.zhlist[i]);
-						this.getZjjgxxByZh1Info(adwxx.grqch,this.zhlist[i].zxh,this.zhlist[i].zl,this.zhlist[i].zhdjdydm);
-						
-						for(let l = 0; this.zhlist[i].hlist.length > l; l++){
-							for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
-								for(let k = 0; this.zhlist[i].hlist[l].c[j].h.length > k; k++){
-									Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"chooseFang",false);
-									Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"choose","true");
-									Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"syq","true");
-									this.bcysts++;
-									this.bcysmj += this.zhlist[i].hlist[l].c[j].h[k].jzmj;
-								}
-							}
-							this.danyuanIndex[i]=0
-							this.allChoose[i]=false
-						}
-					}
-					this.bcysmj=this.roundFun(this.bcysmj,2);
-					this.jsxmData=res1.jd_f;
-					this.listData = res1;
-					this.xzqhByBdcdyh(hxx.hdjdydm);
-					console.log("查询封装数据",this.listData);
-					this.$loading.hide();
-					this.ifShow = true;
-				}).catch(async err => {
-					console.log("err");
-					await this.$loading.hide();
-				});
+			await this.detailxxxx(this.ywbh);
+			
 			await this.$api.getZjList({ ywbh: this.ywbh }).then(async res => {
 					this.zjlbData = res.total;
 					this.zjlbLoadSt = 'success';
@@ -1351,9 +1280,11 @@ export default {
 				
 				this.listData.jd_f = this.jsxmData;
 				
+				
 				let zlist = this.listData.jd_f.zhlist
+				
 				for(let i = 0; zlist.length > i; i++){
-					// console.log(zlist)
+					console.log("楼房信息=====",this.listData.jd_f);
 					let hlist = [];
 					// zlist[i].xqyh = zlist[i].xq
 					for(let j = 0; zlist[i].hlist.length > j; j++){
@@ -1361,6 +1292,7 @@ export default {
 							for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
 								hlist.push(zlist[i].hlist[j].c[k].h[l])
 							}
+						
 						}
 					}
 					
@@ -1380,7 +1312,7 @@ export default {
 						this.ywbh = res;
 						if(parvalue==1){
 							await this.$loading.show();
-							await this.query_Detail(res);
+							this.detailxxxx(this.ywbh);
 						}
 						await this.$message.success('保存成功!');
 						callback();
@@ -1394,23 +1326,68 @@ export default {
 					});
 					
 			} else {
-				// await this.$bit.scrollToErr();
 				await this.$scrollToError();
 			}
 		},
-			//查询详细参数
-		async chaxunDetail(res1) {
-			this.xzqhByBdcdyh(this.zhlist[0].hlist[0].hdjdydm);
-			this.jsxmData = res1.jd_f;	
-		},
-		
-		async query_Detail(ywbh) {
-			await this.$api.queryDetailData({ywbh:ywbh}).then(async res1=>{
-				console.log("query_Detail");
-				this.businessinfo=res1.businessinfo;
-				this.jsxmData=res1.jd_f;
-				this.chaxunDetail(res1);
-				this.$loading.hide();
+		//查询回显
+		async detailxxxx(ywbh){
+			await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res1=>{
+				console.log("queryDetailData");
+				console.log(res1);
+					this.ywxh = res1.ywxh;
+					this.ywbh = res1.ywbh;
+					
+					this.jdqlData = res1.jd_ql.syq;
+					this.jdrData = res1.jd_gr;
+					console.log("将登人信息",this.jdrData);
+					
+					let adwxx = {};
+					this.jdgrNum = 0;
+					for(let i = 0; this.jdrData.length > i; i++){
+						if(this.jdrData[i].qllb == "所有权"){
+							this.jdgrNum++;
+							adwxx.grqch=this.jdrData[i].grqch;
+							adwxx.zjlb=this.jdrData[i].zjlb;
+							adwxx.zjhm=this.jdrData[i].zjhm;
+						}
+					}
+					
+					this.zhlist = res1.jd_f.zhlist;
+					console.log('kk',this.zhlist)
+					
+					let hxx = {};
+					hxx.hdjdydm=res1.jd_f.zhlist[0].hlist[0].hdjdydm;
+					console.log("查询方法登记单元代码=========",hxx.hdjdydm);
+					var a;
+					for(let i = 0; this.zhlist.length > i; i++){
+						a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
+						console.log('aaa',a)
+						this.zhlist[i].hlist = a
+						this.zxhItems=this.zhlist;
+						console.log('bbbb',this.zxhItems)
+						this.getZjjgxxByZh1Info(adwxx.grqch,this.zhlist[i].zxh,this.zhlist[i].zl,this.zhlist[i].zhdjdydm);
+						
+						for(let l = 0; this.zhlist[i].hlist.length > l; l++){
+							for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
+								for(let k = 0; this.zhlist[i].hlist[l].c[j].h.length > k; k++){
+									Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"chooseFang",false);
+									Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"choose","true");
+									Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"syq","true");
+									this.bcysts++;
+									this.bcysmj += this.zhlist[i].hlist[l].c[j].h[k].jzmj;
+								}
+							}
+							this.danyuanIndex[i]=0
+							this.allChoose[i]=false
+						}
+					}
+					this.bcysmj=this.roundFun(this.bcysmj,2);
+					this.jsxmData=res1.jd_f;
+					this.listData = res1;
+					this.xzqhByBdcdyh(hxx.hdjdydm);
+					console.log("查询封装数据",this.listData);
+					this.$loading.hide();
+					this.ifShow = true;
 				}).catch(async err => {
 					console.log("err");
 					await this.$loading.hide();
@@ -1713,7 +1690,7 @@ export default {
 												if(zlist[i].hlist[j].c[k].h[l].hdjdydm==res.hList[f].hdjdydm){
 													console.log("===4=====",4);
 													zlist[i].hlist[j].c[k].h[l].nsdj = res.hList[f].nsdj;
-													zlist[i].hlist[j].c[k].h[l].zxzt = res.hList[f].zxzt;
+													zlist[i].hlist[j].c[k].h[l].zxsp = res.hList[f].zxsp;
 												}
 											}
 										}
@@ -1795,7 +1772,7 @@ export default {
 							this.choosedArr[i].hlist[j].bkslb = this.bkslb;
 						}else{
 							this.choosedArr[i].hlist[j].nsdj = this.nsdj;
-							this.choosedArr[i].hlist[j].zxzt = this.zxzt;
+							this.choosedArr[i].hlist[j].zxsp = this.zxsp;
 							this.choosedArr[i].hlist[j].nszj = this.roundFun(this.nsdj * this.choosedArr[i].hlist[j].jzmj,2);
 							this.choosedArr[i].hlist[j].tmdj = this.roundFun((this.nsdj * this.choosedArr[i].hlist[j].jzmj)/this.choosedArr[i].hlist[j].tnjzmj,2);
 						}
@@ -1809,7 +1786,7 @@ export default {
 					this.$http.post("/updateYsxkBkslb", changeData)
 				}else{
 					changeData.nsdj = this.nsdj
-					changeData.zxzt = this.zxzt
+					changeData.zxsp = this.zxsp
 					console.log(changeData)
 					this.$http.post("/updateYsxkNsdj", changeData)
 				}
