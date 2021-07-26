@@ -296,8 +296,8 @@ export default [ {
 		}
 	}, {
 		path: '/list_xsfa',
-		name: '/list_xsfa',
-		component: ( ) => import( '@/pages/list/list_xsfa' ),
+		name: 'list_xsfalpb',
+		component: ( ) => import( '@/pages/list/list_xsfalpb' ),
 		meta: {
 			auth: true
 		}
@@ -309,14 +309,7 @@ export default [ {
 			auth: true
 		}
 	},
-	{
-		path: '/list_xsfalpb',
-		name: 'list_xsfalpb',
-		component: ( ) => import( '@/pages/list/list_xsfalpb' ),
-		meta: {
-			auth: true
-		}
-	},
+	
 	{
 		path: '/ysxk_louPanBiao',
 		name: 'ysxk_louPanBiao',

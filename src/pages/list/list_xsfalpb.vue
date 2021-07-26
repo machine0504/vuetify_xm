@@ -497,6 +497,7 @@ export default {
 		
 		//生成业务
 		async saveCreatYwFn() {
+			console.log('ceshiyixia')
 			 document.activeElement.blur();
 			 this.$loading.show();
 			
