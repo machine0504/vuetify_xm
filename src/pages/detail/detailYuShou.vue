@@ -1184,18 +1184,18 @@ export default {
 			sfsxjgba:'是',
 			qqwygl:'是',
 			wybabm:{
-				dwlb:"物业备案部门",
-				grlb:"物业备案部门",
+				dwlb:"住建/房管",
+				grlb:"住建/房管",
 				zjlb:"统一社会信用代码"
 			},
 			wyxpqy:{
-				dwlb:"物业选聘单位",
-				grlb:"物业选聘单位",
+				dwlb:"业主委员会",
+				grlb:"业主委员会",
 				zjlb:"统一社会信用代码"
 			},
 			wyfwqy:{
-				dwlb:"物业服务企业",
-				grlb:"物业服务企业",
+				dwlb:"物管企业",
+				grlb:"物管企业",
 				zjlb:"统一社会信用代码"
 			}
 		};
@@ -1431,11 +1431,11 @@ export default {
 					this.wybabm = {}
 					this.wyxpqy = {}
 					for (var i = 0; i < res1.jd_gr.length; i++) {
-						if(res1.jd_gr[i].grlb == '物业服务企业'){
+						if(res1.jd_gr[i].grlb == '物管企业'){
 							this.wyfwqy = res1.jd_gr[i]
-						}else if(res1.jd_gr[i].grlb == '物业备案部门'){
+						}else if(res1.jd_gr[i].grlb == '住建/房管'){
 							this.wybabm = res1.jd_gr[i]
-						}else if(res1.jd_gr[i].grlb == '物业选聘单位'){
+						}else if(res1.jd_gr[i].grlb == '业主委员会'){
 							this.wyxpqy = res1.jd_gr[i]
 						}
 						
@@ -1591,32 +1591,32 @@ export default {
 			let xp = 0;
 			let ba = 0;
 			for (var i = 0; i < this.ywData.jd_gr.length; i++) {
-				if(this.ywData.jd_gr[i].dwlb == '物业服务企业'){
+				if(this.ywData.jd_gr[i].dwlb == '物管企业'){
 					wy++
-				}else if(this.ywData.jd_gr[i].dwlb == '物业选聘单位'){
+				}else if(this.ywData.jd_gr[i].dwlb == '业主委员会'){
 					xp++
-				}else if(this.ywData.jd_gr[i].dwlb == '物业备案部门'){
+				}else if(this.ywData.jd_gr[i].dwlb == '住建/房管'){
 					ba++
 				}
 			}
 			let aa = []
 			if(this.wyfwqy.dwqch && this.wyfwqy.dwqch != null && wy==0){
-				this.wyfwqy.grlb = '物业服务企业'
-				this.wyfwqy.dwlb = '物业服务企业'
+				this.wyfwqy.grlb = '物管企业'
+				this.wyfwqy.dwlb = '物管企业'
 				this.wyfwqy.zjlb = '统一社会信用代码'
 				aa.push(this.wyfwqy)
 				console.log("添加服务企业",aa)
 			} 
 			if(this.wybabm.dwqch && this.wybabm.dwqch != null && ba==0){
-				this.wybabm.grlb = '物业备案部门'
-				this.wybabm.dwlb = '物业备案部门'
+				this.wybabm.grlb = '住建/房管'
+				this.wybabm.dwlb = '住建/房管'
 				this.wybabm.zjlb = '统一社会信用代码'
 				aa.push(this.wybabm)
 				console.log("添加备案部门",aa)
 			} 
 			if(this.wyxpqy.dwqch && this.wyxpqy.dwqch != null && xp==0){
-				this.wyxpqy.grlb = '物业选聘单位'
-				this.wyxpqy.dwlb = '物业选聘单位'
+				this.wyxpqy.grlb = '业主委员会'
+				this.wyxpqy.dwlb = '业主委员会'
 				this.wyxpqy.zjlb = '统一社会信用代码'
 				aa.push(this.wyxpqy)
 				console.log("添加选聘",aa)
@@ -1799,11 +1799,11 @@ export default {
 				this.wybabm = {}
 				this.wyxpqy = {}
 				for (var i = 0; i < res1.jd_gr.length; i++) {
-					if(res1.jd_gr[i].grlb == '物业服务企业'){
+					if(res1.jd_gr[i].grlb == '物管企业'){
 						this.wyfwqy = res1.jd_gr[i]
-					}else if(res1.jd_gr[i].grlb == '物业备案部门'){
+					}else if(res1.jd_gr[i].grlb == '住建/房管'){
 						this.wybabm = res1.jd_gr[i]
-					}else if(res1.jd_gr[i].grlb == '物业选聘单位'){
+					}else if(res1.jd_gr[i].grlb == '业主委员会'){
 						this.wyxpqy = res1.jd_gr[i]
 					}
 					
