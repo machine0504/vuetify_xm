@@ -1175,7 +1175,7 @@ export default {
 				lx:{}
 			},
 			dlr:{
-				grlb:"委托代理人",
+				grlb:"出让方受托代理",
 				lx:{}
 			},
 			xmfzr:{
@@ -1447,7 +1447,7 @@ export default {
 							this.fr = s.grxx[i]
 						}else if(s.grxx[i].grlb.indexOf('项目负责人') > -1){
 							this.xmfzr = s.grxx[i]
-						}else if(s.grxx[i].grlb.indexOf('委托代理人') > -1){
+						}else if(s.grxx[i].grlb.indexOf('出让方受托代理') > -1){
 							this.dlr = s.grxx[i]
 						}
 					}
@@ -1624,12 +1624,39 @@ export default {
 			for (var j = 0; j < aa.length; j++) {
 				this.ywData.jd_gr.push(aa[j])
 			}
-			this.ywData.jd_f.zhlist = this.zhlist
+			
+			
+			this.ywData.jd_f = this.jsxmData;
+			
+			let zlist = this.zhlist
+			
+			
+			for(let i = 0; zlist.length > i; i++){
+				console.log("楼房信息=====",this.ywData);
+				let hlist = [];
+				// zlist[i].xqyh = zlist[i].xq
+				for(let j = 0; zlist[i].hlist.length > j; j++){
+					for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
+						for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
+							hlist.push(zlist[i].hlist[j].c[k].h[l])
+						}
+					}
+				}
+				
+				zlist[i].hlist = hlist
+			}
+			this.ywData.jd_f.zhlist = zlist
 			
 			// this.ywData.jd_gr.shift()
 			await this.$api.saveData(this.ywData).then(async res => {
 				await this.query_detail(res)
-			})
+			}).catch(async err => {
+				for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
+					var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
+					this.ywData.jd_f.zhlist[i].hlist = a
+				}
+				await this.$loading.hide();
+			});
 			//this.baocunInfo(callback,1) 
 		},
 		//提交业务
@@ -1820,7 +1847,7 @@ export default {
 						this.fr = s.grxx[i]
 					}else if(s.grxx[i].grlb.indexOf('项目负责人') > -1){
 						this.xmfzr = s.grxx[i]
-					}else if(s.grxx[i].grlb.indexOf('委托代理人') > -1){
+					}else if(s.grxx[i].grlb.indexOf('出让方受托代理') > -1){
 						this.dlr = s.grxx[i]
 					}
 				}
