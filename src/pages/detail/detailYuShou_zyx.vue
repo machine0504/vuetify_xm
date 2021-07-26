@@ -535,7 +535,7 @@
 													      装修类型：
 													      </v-col>
 													      <v-col cols="6" class="text-right">
-													      {{itemsFWXX.zxzt}}
+													      {{itemsFWXX.zxsp}}
 													      </v-col>
 													  </v-row>
 													  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -580,7 +580,7 @@
 									<v-card-text class="pb-0">
 										<v-row>
 											<v-col cols="12" class="py-0">
-												<bit-select label="装修类型" v-model="zxzt"
+												<bit-select label="装修类型" v-model="zxsp"
 												 :items="$selectList.zxsp" item-text="dickey" item-value="dicvalue"></bit-select>
 											</v-col>
 											<v-col cols="12" class="py-0">
@@ -865,7 +865,7 @@ export default {
 			bcysts:0,
 	
 			lh:"", 
-			zxzt:null,
+			zxsp:null,
 
 			nsdj:null,//拟售单价
 			htyl:null,
@@ -966,7 +966,7 @@ export default {
 		this.bcysmj = 0;
 		this.bcysts = 0;
 		this.nsdj = null;
-		this.zxzt =null;
+		this.zxsp =null;
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
 			await this.$bit.session.setItem('apply','NoRefresh');
 		}else{
@@ -1690,7 +1690,7 @@ export default {
 												if(zlist[i].hlist[j].c[k].h[l].hdjdydm==res.hList[f].hdjdydm){
 													console.log("===4=====",4);
 													zlist[i].hlist[j].c[k].h[l].nsdj = res.hList[f].nsdj;
-													zlist[i].hlist[j].c[k].h[l].zxzt = res.hList[f].zxzt;
+													zlist[i].hlist[j].c[k].h[l].zxsp = res.hList[f].zxsp;
 												}
 											}
 										}
@@ -1772,7 +1772,7 @@ export default {
 							this.choosedArr[i].hlist[j].bkslb = this.bkslb;
 						}else{
 							this.choosedArr[i].hlist[j].nsdj = this.nsdj;
-							this.choosedArr[i].hlist[j].zxzt = this.zxzt;
+							this.choosedArr[i].hlist[j].zxsp = this.zxsp;
 							this.choosedArr[i].hlist[j].nszj = this.roundFun(this.nsdj * this.choosedArr[i].hlist[j].jzmj,2);
 							this.choosedArr[i].hlist[j].tmdj = this.roundFun((this.nsdj * this.choosedArr[i].hlist[j].jzmj)/this.choosedArr[i].hlist[j].tnjzmj,2);
 						}
@@ -1786,7 +1786,7 @@ export default {
 					this.$http.post("/updateYsxkBkslb", changeData)
 				}else{
 					changeData.nsdj = this.nsdj
-					changeData.zxzt = this.zxzt
+					changeData.zxsp = this.zxsp
 					console.log(changeData)
 					this.$http.post("/updateYsxkNsdj", changeData)
 				}
