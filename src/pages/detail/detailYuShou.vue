@@ -1632,7 +1632,7 @@ export default {
 			
 			
 			for(let i = 0; zlist.length > i; i++){
-				console.log("楼房信息=====",this.listData.jd_f);
+				console.log("楼房信息=====",this.ywData);
 				let hlist = [];
 				// zlist[i].xqyh = zlist[i].xq
 				for(let j = 0; zlist[i].hlist.length > j; j++){
@@ -1650,7 +1650,13 @@ export default {
 			// this.ywData.jd_gr.shift()
 			await this.$api.saveData(this.ywData).then(async res => {
 				await this.query_detail(res)
-			})
+			}).catch(async err => {
+				for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
+					var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
+					this.ywData.jd_f.zhlist[i].hlist = a
+				}
+				await this.$loading.hide();
+			});
 			//this.baocunInfo(callback,1) 
 		},
 		//提交业务
