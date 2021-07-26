@@ -1626,6 +1626,8 @@ export default {
 			for (var j = 0; j < aa.length; j++) {
 				this.ywData.jd_gr.push(aa[j])
 			}
+			this.ywData.jd_f.zhlist = this.zhlist
+			
 			// this.ywData.jd_gr.shift()
 			await this.$api.saveData(this.ywData).then(async res => {
 				await this.query_Detail(res)
