@@ -55,7 +55,7 @@
 									</bit-title>
 								</div>
 								<div v-for="(xsqy,index1) in data.jd_gr" :key="'indexxsqy_' + index1" :style="{marginTop:index1>0?'12px':''}">
-									<v-card outlined v-if="xsqy.qllb=='所有权'&&xsqy.grlb=='受让方'&&xsqy.js=='销售企业'">
+									<v-card outlined v-if="xsqy.dwlb=='自销企业'||xsqy.dwlb=='代销销企业'">
 										<div class="del-btn-div">
 											<v-btn title="移除" class="del-btn" depressed text color="error" @click="xsqyDelFn(xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 										</div>
@@ -85,7 +85,7 @@
 													</bit-title>
 												</div>
 												<div v-for="(xsfzr,index2) in xsqy.grxx" :key="'indexxsfzr_' + index2" :style="{marginTop:index2>0?'12px':''}">
-													<v-card outlined v-if="xsfzr.grlb=='销售负责人'">
+													<v-card outlined v-if="xsfzr.grlb=='法定代理人'">
 														<div class="del-btn-div">
 															<v-btn title="移除" class="del-btn" depressed text color="error" @click="xsfzrDelFn(xsfzr,xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 														</div>
@@ -164,10 +164,8 @@ export default {
 			zjhm:this.dwinfoData.zjhm,
 			lxdh:this.dwinfoData.lxdh,
 			dz:this.dwinfoData.dz,
-			dwlb:'销售企业',
-			qllb:'所有权',
-			js:'销售企业',
-			grlb:'受让方',
+			dwlb:'自销企业',
+			js:'自销企业',
 			grxx:[
 				{
 					grlb: '法定代表人',
@@ -178,8 +176,8 @@ export default {
 					lxdh: this.dwinfoData.fddbr.lxdh,
 					wxno: this.dwinfoData.fddbr.wxno
 				},{
-					grlb:'销售负责人',
-					js:'销售负责人',
+					grlb:'法定代理人',
+					js:'法定代理人',
 					grqch:this.grInfo.grqch,
 					zjlb:this.grInfo.zjlb,
 					zjhm:this.grInfo.zjhm,
@@ -209,6 +207,8 @@ export default {
 				xsqy.zjhm = '';
 				xsqy.lxdh = '';
 				xsqy.dz = '';
+				xsqy.dwlb = '代销企业';
+				xsqy.js = '代销企业';
 				xsqy.grxx = [
 					{
 						grlb: '法定代表人',
@@ -219,8 +219,8 @@ export default {
 						lxdh: '',
 						wxno: '',
 					},{
-						grlb:'销售负责人',
-						js:'销售负责人',
+						grlb:'法定代理人',
+						js:'法定代理人',
 						grqch:'',
 						zjlb:'居民身份证',
 						zjhm:'',
@@ -233,6 +233,8 @@ export default {
 				xsqy.zjhm = this.dwinfoData.zjhm;
 				xsqy.lxdh = this.dwinfoData.lxdh;
 				xsqy.dz = this.dwinfoData.dz;
+				xsqy.dwlb = '自销企业';
+				xsqy.js = '自销企业';
 				xsqy.grxx = [
 					{
 						grlb: '法定代表人',
@@ -243,8 +245,8 @@ export default {
 						lxdh: this.dwinfoData.fddbr.lxdh,
 						wxno: this.dwinfoData.fddbr.wxno
 					},{
-						grlb:'销售负责人',
-						js:'销售负责人',
+						grlb:'法定代理人',
+						js:'法定代理人',
 						grqch:this.grInfo.grqch,
 						zjlb:this.grInfo.zjlb,
 						zjhm:this.grInfo.zjhm,
@@ -264,10 +266,8 @@ export default {
 			zjhm:this.dwinfoData.zjhm,
 			lxdh:this.dwinfoData.lxdh,
 			dz:this.dwinfoData.dz,
-			dwlb:'销售企业',
-			qllb:'所有权',
-			js:'销售企业',
-			grlb:'受让方',
+			dwlb:'自销企业',
+			js:'自销企业',
 			grxx:[
 				{
 					grlb: '法定代表人',
@@ -278,8 +278,8 @@ export default {
 					lxdh: this.dwinfoData.fddbr.lxdh,
 					wxno: this.dwinfoData.fddbr.wxno
 				},{
-					grlb:'销售负责人',
-					js:'销售负责人',
+					grlb:'法定代理人',
+					js:'法定代理人',
 					grqch:this.grInfo.grqch,
 					zjlb:this.grInfo.zjlb,
 					zjhm:this.grInfo.zjhm,
@@ -299,8 +299,8 @@ export default {
 		//销售负责人添加
 		xsfzrAddFn(xsqy){
 			xsqy.grxx.unshift({
-				grlb:'销售负责人',
-				js:'销售负责人',
+				grlb:'法定代理人',
+				js:'法定代理人',
 				grqch:'',
 				zjlb:'居民身份证',
 				zjhm:'',

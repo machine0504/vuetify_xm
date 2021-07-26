@@ -545,9 +545,7 @@ export default {
 			yzData.ywxh = this.ywxh;
 			yzData.fwxx = [
 				{
-					hxh: item.hxh ? item.hxh : '',
-					fbm: item.fbm ? item.fbm : '',
-					bdcdyh: item.hdjdydm ? item.hdjdydm : ''
+					...item
 				}
 			];
 			if (this.versionType.indexOf('连云港') != -1) {
