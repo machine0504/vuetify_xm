@@ -111,6 +111,7 @@ export default {
 	data() {
 		return {
 			nameExit,
+			jdrData:[{}],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad:true,
@@ -138,12 +139,16 @@ export default {
 		};
 	},
 	async mounted() {
-		this.paramId = this.$route.query.paramId;
-		this.paramData = JSON.parse(this.$bit.session.getItem(`${this.paramId}`));
-		if (this.paramData.ywxh) {
+		if(this.$route.query.ywxh){
+			this.ywxh = this.$route.query.ywxh;
+		}else if (this.$route.query.paramId){
+			this.paramId = this.$route.query.paramId;
+			this.paramData = JSON.parse(this.$bit.session.getItem(`${this.paramId}`));
 			this.ywxh = this.paramData.ywxh;
 			this.jsxmxh = this.paramData.xmData.xh;
 			console.log('建设项目信息',this.jsxmxh);
+		}
+		if (this.ywxh) {
 			await this.init();
 		}else{
 			await this.$confirm('参数错误!', [
@@ -152,7 +157,7 @@ export default {
 				}
 			]);
 		}
-		await this.init()
+		
 	},
 	methods: {
 		//上拉加载
@@ -305,7 +310,7 @@ export default {
 		}, 
 		//获取列表数据
 		async getListDataFn(btnFn){
-			await this.$http.post('/getZhListByJsxmxh', { ...this.paramData,jsxmxh:this.paramData.xmData.xh ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+			/* await this.$http.post('/getZhListByJsxmxh', { ...this.paramData,jsxmxh:this.paramData.xmData.xh ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){
 					this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				}else{
@@ -315,6 +320,27 @@ export default {
 				this.isLoad = false;
 				await this.$loading.hide();
 			})	
+			 */
+			let url = '';
+			let getListData = {};
+			if(this.$route.query.ywxh){
+				url = '/getZhListByLoginUser';
+				getListData={grqch:this.grInfo.dwinfo.dwqch ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}}
+			}else if(this.paramData){
+				url = '/getZhListByJsxmxh';
+				getListData={...this.paramData,jsxmxh:this.paramData.xmData.xh ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}
+			}
+			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
+				if(this.tablePageData.currPageNo==1){
+					this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+				}else{
+					this.listData = [...this.listData,...res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+				}
+				this.listLoad = false;
+				this.isLoad = false;
+				console.log(51,this.listData)
+				await this.$loading.hide();
+			})
 		},
 		
 		//申请多套
@@ -322,6 +348,7 @@ export default {
 			await document.activeElement.blur( );
 			await this.$loading.show();
 			let zhlist = this.dealHDataFn();
+			console.log("申请幢list",zhlist)
 			if(zhlist.length>0){
 				let choosedArr2 = [];
 				for(let i = 0; zhlist.length > i; i++){
@@ -341,17 +368,9 @@ export default {
 				}	
 				console.log("choosedArr2",choosedArr2)
 				this.$http.post("/v2/business/validateCanDone", data).then(res => {//校验房屋是否有在办理
-					this.$store.commit("userInfo/set", zhlist);//将勾选的房屋存到storage里面
-					console.log(this.ywxh)
+					this.$store.commit("userInfo/set", choosedArr2);//将勾选的房屋存到storage里面
 					if(this.ywxh=='21131'){
-						console.log("this.ywxh",this.ywxh)
-						console.log("建设项目序号",this.jsxmxx)
-						localStorage.setItem('chongqiyushou',JSON.stringify(this.paramData.xmData))
-						this.$router.push({
-							path: "/applyYuShouCq",
-							query:{ ywxh:this.ywxh,kfdwmc:this.kfdwmc,jsxmxx: this.jsxmxh,}
-						});
-						// this.$router.push('/applyYuShou',{ ywxh:this.ywxh,kfdwmc:this.kfdwmc,jsxmxx: this.jsxmxh});
+						this.saveCreatYwFn()
 					}else if(this.ywxh=='18511'){//建设进度查勘新建
 						this.$bit.router.push('/applyys_jsjd', { ywxh: this.ywxh, zh1Arr: zhlist ,jsxmxx: this.jsxmxh}, true);
 					}else if(this.ywxh=='18605'){//幢价格会商新建
@@ -401,6 +420,173 @@ export default {
 				}
 			})
 			return returnData;
+		},
+		
+		async setJdrData(){
+			this.jdrData = []
+			//获取将登人从getSession
+				if(this.jdrData.length == 0){
+				 await this.$http.get("/v1/user/getSession").then(res => {
+						console.log("res");
+						console.log(res);
+						let aaa = {};
+						if(res.dwinfo){
+							aaa.grlb = "受让方";
+							aaa.grqch = res.dwinfo.dwqch;
+							aaa.zjhm = res.dwinfo.zjhm;
+							aaa.zjlb = res.dwinfo.zjlb;
+							aaa.lxdh = res.dwinfo.lxdh;
+							aaa.wxno = res.userinfo.wxno;
+						}else{
+							aaa.grlb = "受让方";
+							aaa.grqch = res.userinfo.grqch;
+							aaa.zjhm = res.userinfo.zjhm;
+							aaa.zjlb = res.userinfo.zjlb;
+							aaa.lxdh = res.userinfo.lxdh;
+							aaa.wxno = res.userinfo.wxno;
+						}
+						this.jdrData.push(aaa);
+						// this.jdrDatax = this.jdrData;
+						//this.getBusinessData('开发企业',aaa.grqch,aaa.zjlb,aaa.zjhm);
+						// this.baseInfo();
+					}).catch(err=>{
+						console.log(err);
+					});
+				}
+				//根据将登人来添加物权(物权放到将登人里面)
+				// this.jdqlData = [];
+				for(let i = 0; this.jdrData.length > i; i++){
+					this.jdrData[i].gyqkArr = ["单独所有"];
+					this.jdrData[i].gyqk = "单独所有";
+					this.jdrData[i].qlqsrq = null;
+					this.jdrData[i].qljsrq = null;
+					this.jdrData[i].qllx = '';
+					this.jdrData[i].qlxz = '';
+					
+					//抵押信息
+					this.jdrData[i].djywzmzshm='';
+					this.jdrData[i].pgjg=null;
+					this.jdrData[i].cjjg=null;
+					this.jdrData[i].wqqk='';
+					this.jdrData[i].sm='';
+					this.jdrData[i].fkfs='';
+					this.jdrData[i].htsxrq=null;
+					this.jdrData[i].htzzrq=null;
+					
+				}
+				console.log(this.jdrData)
+		},
+		
+		setSrf(ss){
+			console.log(ss)
+			let aaa = {};
+			for(let i = 0;ss.length > i; i++){
+				
+				// data.jd_gr.qllb = this.ywdy.hddy.hdczqllb;//"所有权"
+				aaa.qllb = "所有权";//"所有权"
+				aaa.grlb = ss[i].grlb;//单位类别
+				aaa.grqch = ss[i].grqch;//单位全称
+				aaa.zjlb = ss[i].zjlb;//证件类别
+				aaa.zjhm = ss[i].zjhm;//证件号码
+				aaa.lxdh = ss[i].lxdh;//联系电话
+				aaa.wxno = ss[i].wxno;
+				
+			}
+			return aaa 
+		},
+		
+		//生成业务
+		async saveCreatYwFn() {
+			 document.activeElement.blur();
+			 this.$loading.show();
+			
+			await this.setJdrData();
+			//组装数据
+			let data = {};
+			data.ywbh = '';
+			data.ywxh = this.ywxh;
+			//活动
+			data.hd = {};
+			data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh; //业务序号细类
+			//将登人 
+			data.jd_gr = [];
+			await data.jd_gr.push(this.setSrf(this.jdrData))
+				console.log(this.grInfo)
+				let kfqyInfo = {}
+				await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
+					kfqyInfo = {...res}
+					kfqyInfo.fddbr.grxh = null;
+					kfqyInfo.fddbr.dwxh = null;
+					kfqyInfo.dwlb = '开发企业'
+					kfqyInfo.grxx = [kfqyInfo.fddbr]
+					kfqyInfo.dwxh = null
+					
+					delete kfqyInfo.fddbr
+					delete kfqyInfo.js
+					let ss = JSON.parse(JSON.stringify(this.grInfo))
+					delete ss.dwinfo
+					ss.grlb = '委托代理人'
+					ss.grxh = null
+					ss.dwxh = null
+					kfqyInfo.grxx.push(ss)
+					kfqyInfo.grlb = '开发企业'
+					kfqyInfo.qllb = "所有权"
+				});
+				console.log(kfqyInfo)
+				data.jd_gr.push(kfqyInfo)
+			
+					//将登权利（从将登人里面取得）
+				data.jd_ql = {};
+				data.jd_ql.syq = [];
+				for(let i = 0; this.jdrData.length > i; i++){
+					if(this.jdrData[i].grlb == "受让方"){//该个人是受让方才添加权利
+						let syq = {};
+						syq.grqch = this.jdrData[i].grqch;
+						syq.zjhm = this.jdrData[i].zjhm;
+						syq.qllx = this.jdrData[i].qllx;
+						syq.qlxz = this.jdrData[i].qlxz;
+						syq.qllb = "所有权";
+						syq.qljsrq = this.jdrData[i].qljsrq;
+						syq.qlqsrq = this.jdrData[i].qlqsrq;
+						syq.gyqk = "单独所有";
+						syq.bcysmj = this.bcysmj;
+						syq.bcysts = this.bcysts;
+						
+						//抵押信息
+						syq.djywzmzshm=this.jdrData[i].djywzmzshm;
+						syq.pgjg=this.jdrData[i].pgjg;
+						syq.cjjg=this.jdrData[i].cjjg;
+						syq.wqqk = this.jdrData[i].wqqk;
+						syq.sm=this.jdrData[i].sm;
+						syq.fkfs=this.jdrData[i].fkfs;
+						syq.htsxrq=this.jdrData[i].htsxrq;
+						syq.htzzrq=this.jdrData[i].htzzrq;
+						
+						data.jd_ql.syq.push(syq);
+					}
+				}
+			
+				
+					//将登房
+				data.jd_f = {};
+				let zlist = this.dealHDataFn();
+				
+				data.jd_f.zhlist = zlist;
+				data.zjr = [];
+				
+				console.log("data---------")
+				console.log(data)
+				 this.$loading.show();
+				 this.$api.saveData(data).then(async res => {
+						this.ywbh = res;
+						 this.$loading.show();
+						 // this.queryDetail(res);
+						// callback(); 
+						this.$bit.router.push('/detailYuShouqiansan', { ywbh: res, ywxh: this.ywxh });
+					}).catch(async err => {
+						 this.$loading.hide();
+					});
+			
 		},
 		
 	}
