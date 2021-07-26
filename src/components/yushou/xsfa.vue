@@ -55,7 +55,7 @@
 									</bit-title>
 								</div>
 								<div v-for="(xsqy,index1) in data.jd_gr" :key="'indexxsqy_' + index1" :style="{marginTop:index1>0?'12px':''}">
-									<v-card outlined v-if="xsqy.qllb=='所有权'&&xsqy.grlb=='受让方'&&xsqy.js=='销售企业'">
+									<v-card outlined v-if="xsqy.dwlb=='自销企业'||xsqy.dwlb=='代销销企业'">
 										<div class="del-btn-div">
 											<v-btn title="移除" class="del-btn" depressed text color="error" @click="xsqyDelFn(xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 										</div>
@@ -85,7 +85,7 @@
 													</bit-title>
 												</div>
 												<div v-for="(xsfzr,index2) in xsqy.grxx" :key="'indexxsfzr_' + index2" :style="{marginTop:index2>0?'12px':''}">
-													<v-card outlined v-if="xsfzr.grlb=='销售负责人'">
+													<v-card outlined v-if="xsfzr.grlb=='法定代理人'">
 														<div class="del-btn-div">
 															<v-btn title="移除" class="del-btn" depressed text color="error" @click="xsfzrDelFn(xsfzr,xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 														</div>
