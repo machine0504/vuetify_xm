@@ -802,9 +802,7 @@ export default {
 				yzData.ywxh = this.ywxh;
 				yzData.fwxx = [
 					{
-						hxh: item.hxh ? item.hxh : '',
-						fbm: item.fbm,
-						bdcdyh: item.hdjdydm
+						...item
 					}
 				];
 				if (this.showzxpp) {
