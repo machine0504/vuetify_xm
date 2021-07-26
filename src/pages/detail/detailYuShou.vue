@@ -749,7 +749,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业全称"  :disabled="!canEdit" v-model="wyfwqy.dwqch" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业信用代码" :disabled="!canEdit"   v-model="wyfwqy.zjhm" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业选聘单位" :disabled="!canEdit"  v-model="wyxpqy.dwqch" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业服务备案部门" :disabled="!canEdit"  v-model="wybabm.dwqch" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案部门" :disabled="!canEdit"  v-model="wybabm.dwqch" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案编号"  :disabled="!canEdit" v-model="wyfwqy.wyfwqybabh" @change="wybabmChangeFn($event,wyfwqy.wyfwqybabh)" auto-grow clearable></bit-input></v-col>
 									</v-row>
 								</v-card>
@@ -1626,6 +1626,8 @@ export default {
 			for (var j = 0; j < aa.length; j++) {
 				this.ywData.jd_gr.push(aa[j])
 			}
+			this.ywData.jd_f.zhlist = this.zhlist
+			
 			// this.ywData.jd_gr.shift()
 			await this.$api.saveData(this.ywData).then(async res => {
 				await this.query_Detail(res)
