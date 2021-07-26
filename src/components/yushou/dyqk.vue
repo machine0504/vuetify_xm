@@ -52,7 +52,7 @@
 								<div class="bit-title">
 									<bit-title title="抵押情况">
 										<template slot="btn">
-											<v-btn title="添加" class="add-btn px-0 " depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+											<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="dyqkAddFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 										</template>
 									</bit-title>
 								</div>
@@ -60,7 +60,7 @@
 									<v-card flat  v-if="ql.qllb=='抵押权'&&ql.js=='抵押权人'">	
 										<v-card outlined>
 											<div class="del-btn-div">
-												<v-btn title="移除" class="del-btn" depressed text color="error"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+												<v-btn title="移除" class="del-btn" depressed text color="error" @click="dyqkDelFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 											</div>
 											<v-card-text class="pa-2 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
@@ -74,7 +74,7 @@
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人全称" auto-grow clearable></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人全称" auto-grow clearable v-model="ql.grqch"></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构全称" auto-grow clearable></bit-input></v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="抵押登记日期" date auto-grow placeholder="请选择日期"></bit-date></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="抵押登记日期" date :today="false" auto-grow placeholder="请选择日期"></bit-date></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="债务履行起始日期" date auto-grow placeholder="请选择日期" v-model="ql.qlqsrq"></bit-date></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="债务履行终止日期" date auto-grow placeholder="请选择日期" v-model="ql.qljsrq"></bit-date></v-col>
 												</v-row>
@@ -147,6 +147,14 @@ export default {
 		},
 		canEdit() {
 			return true;
+		},
+		//抵押情况添加
+		dyqkAddFn(){
+			
+		},
+		//抵押情况删除
+		dyqkDelFn(){
+			
 		}
 	}
 };
