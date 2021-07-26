@@ -246,7 +246,7 @@ export default {
 		async goDetailFn(item) {
 			await this.$loading.show();
 			if (item.llywmc.indexOf('预售许可') != -1) {
-				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				this.$bit.router.push('/detailYuShou_zyx', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			} else if (item.llywmc.indexOf('现售许可') != -1) {
 				this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			} else if (this.versionType.indexOf('铜陵') != -1 && this.grInfo.dqdwlb.indexOf('资规') != -1) {

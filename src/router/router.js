@@ -42,9 +42,9 @@ let router = new Router({
 const storage = window.localStorage || localStorage;
 
 //字典版本 格式 '日期-版本';
-const zdVersion = '20210717-002';
+const zdVersion = '20210717-004';
 //行政区划版本 格式 '日期-版本';
-const xzqhVersion = '20210717-002';
+const xzqhVersion = '20210717-004';
 const storageZdVersion  = storage.getItem('zdVersion')?storage.getItem('zdVersion'):'';
 const storageXzqhVersion  = storage.getItem('xzqhVersion')?storage.getItem('xzqhVersion'):'';
 

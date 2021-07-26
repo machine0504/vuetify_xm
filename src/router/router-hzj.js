@@ -1,0 +1,228 @@
+//路由
+export default [
+	{
+		path: '/zhifuTest',
+		name: 'zhifuTest',
+		component: () => import('@/pages/test/zhifuTest')
+	},
+	{
+		path: '/louPanBiaoTest',
+		name: 'louPanBiaoTest',
+		component: () => import('@/pages/test/louPanBiaoTest')
+	},
+	{
+		path: '/test',
+		name: 'test',
+		component: () => import('@/pages/test/test')
+	},
+	{
+		path: '/louPanBiao',
+		name: 'louPanBiao',
+		component: () => import('@/pages/loupanbiao/louPanBiao')
+	},
+	{
+		path: '/pay',
+		name: 'pay',
+		component: () => import('@/pages/pay/pay')
+	},
+	{
+		path: '/moneybank',
+		name: 'moneybank',
+		component: () => import('@/pages/pay/moneyBank')
+	},
+	{
+		path: '/goPay',
+		name: 'goPay',
+		component: () => import('@/pages/pay/goPay')
+	},
+	{
+		path: '/goPay_lyg',
+		name: 'goPay_lyg',
+		component: () => import('@/pages/pay/goPay_lyg')
+	},
+	{
+		path: '/goPayOffline',
+		name: 'goPayOffline',
+		component: () => import('@/pages/pay/goPayOffline')
+	},
+	{
+		path: '/bjsInite',
+		name: 'bjsInite',
+		component: () => import('@/pages/thirdLogin/bjsInite')
+	},
+	{
+		path: '/bjsLogin',
+		name: 'bjsLogin',
+		component: () => import('@/pages/login/bjsLogin')
+	},
+	{
+		path: '/scanAdvance',
+		name: 'scanAdvance',
+		component: () => import('@/pages/TLOffline/scanAdvance')
+	},
+	{
+		path: '/jiaoKuan',
+		name: 'jiaoKuan',
+		component: () => import('@/pages/pay/jiaoKuan')
+	},
+	{
+		path: '/detailPay',
+		name: 'detailPay',
+		component: () => import('@/pages/pay/detailPay')
+	},
+	{
+		path: '/applyYuShou',
+		name: 'applyYuShou',
+		component: () => import('@/pages/apply/applyYuShou'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/applyYuShouCq',
+		name: 'applyYuShouCq',
+		component: () => import('@/pages/apply/applyYuShouCq'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/applyys_jsjd',
+		name: 'applyys_jsjd',
+		component: () => import('@/pages/apply/applyys_jsjd'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/applyys_zjghs',
+		name: 'applyys_zjghs',
+		component: () => import('@/pages/apply/applyys_zjghs'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/applyXianShou',
+		name: 'applyXianShou',
+		component: () => import('@/pages/apply/applyXianShou'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/detailYuShou',
+		name: 'detailYuShou',
+		component: () => import('@/pages/detail/detailYuShou'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/detailYuShou_zyx',
+		name: 'detailYuShou_zyx',
+		component: () => import('@/pages/detail/detailYuShou_zyx'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/detailys_jsjd',
+		name: 'detailys_jsjd',
+		component: () => import('@/pages/detail/detailys_jsjd'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/detailys_zjghs',
+		name: 'detailys_zjghs',
+		component: () => import('@/pages/detail/detailys_zjghs'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/detailXianShou',
+		name: 'detailXianShou',
+		component: () => import('@/pages/detail/detailXianShou'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/goThreePage',
+		name: 'goThreePage',
+		component: () => import('@/pages/pay/goThreePage')
+	},
+	{
+		path: '/housesDetail',
+		name: 'housesDetail',
+		component: () => import('../pages/user/tranfer/housesDetail'),
+		// meta: {
+		// 	keepAlive: true,
+		// 	auth: true
+		// }
+	},
+	{
+		path: '/maintain_btsw',
+		name: 'maintain_btsw',
+		component: () => import('../pages/maintain/maintain_btsw')
+	},
+	{
+		path: '/pdfView2', 
+		name: 'pdfView2',
+		component: () => import('../pages/pdfView/pdfView2')
+	},
+	{
+		path: '/shareZf',
+		name: 'shareZf',
+		component: () => import('@/pages/share/shareZf'),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/list_tlxx',
+		name: 'list_tlxx',
+		component: ( ) => import( '@/pages/tlxx/list_tlxx' ),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/registerReport',
+		name: 'registerReport',
+		component: ( ) => import( '@/pages/report/registerReport' ),
+	}, {
+		path: '/vsitReport',
+		name: 'vsitReport',
+		component: ( ) => import( '@/pages/report/vsitReport' ),
+	}, {
+		path: '/workReport',
+		name: 'workReport', 
+		component: ( ) => import( '@/pages/report/workReport' ),
+	}, {
+		path: '/ycxxDevice',
+		name: 'ycxxDevice', 
+		component: ( ) => import( '@/pages/ext-device/ycxxDevice' ),
+	},{
+		path: '/goPosPay',
+		name: 'goPosPay',
+		component: ( ) => import( '@/pages/pay/goPosPay' ),
+	}
+	,{
+		path: '/apply_clf_fb',
+		name: 'apply_clf_fb',
+		component: ( ) => import( '@/pages/apply/apply_clf_fb.vue' ),
+	}
+	
+] 
