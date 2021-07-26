@@ -446,35 +446,11 @@ export default {
 							aaa.wxno = res.userinfo.wxno;
 						}
 						this.jdrData.push(aaa);
-						// this.jdrDatax = this.jdrData;
-						//this.getBusinessData('开发企业',aaa.grqch,aaa.zjlb,aaa.zjhm);
-						// this.baseInfo();
+						console.log(this.jdrData)
 					}).catch(err=>{
 						console.log(err);
 					});
 				}
-				//根据将登人来添加物权(物权放到将登人里面)
-				// this.jdqlData = [];
-				for(let i = 0; this.jdrData.length > i; i++){
-					this.jdrData[i].gyqkArr = ["单独所有"];
-					this.jdrData[i].gyqk = "单独所有";
-					this.jdrData[i].qlqsrq = null;
-					this.jdrData[i].qljsrq = null;
-					this.jdrData[i].qllx = '';
-					this.jdrData[i].qlxz = '';
-					
-					//抵押信息
-					this.jdrData[i].djywzmzshm='';
-					this.jdrData[i].pgjg=null;
-					this.jdrData[i].cjjg=null;
-					this.jdrData[i].wqqk='';
-					this.jdrData[i].sm='';
-					this.jdrData[i].fkfs='';
-					this.jdrData[i].htsxrq=null;
-					this.jdrData[i].htzzrq=null;
-					
-				}
-				console.log(this.jdrData)
 		},
 		
 		setSrf(ss){
@@ -497,8 +473,8 @@ export default {
 		
 		//生成业务
 		async saveCreatYwFn() {
-			 document.activeElement.blur();
-			 this.$loading.show();
+			document.activeElement.blur();
+			this.$loading.show();
 			
 			await this.setJdrData();
 			//组装数据
@@ -525,44 +501,33 @@ export default {
 					delete kfqyInfo.js
 					let ss = JSON.parse(JSON.stringify(this.grInfo))
 					delete ss.dwinfo
-					ss.grlb = '委托代理人'
+					ss.grlb = '出让方受托代理'
 					ss.grxh = null
 					ss.dwxh = null
 					kfqyInfo.grxx.push(ss)
-					kfqyInfo.grlb = '开发企业'
-					kfqyInfo.qllb = "所有权"
+					// kfqyInfo.grlb = '出让方受托代理'
+					kfqyInfo.qllb = '所有权'
 				});
 				console.log(kfqyInfo)
 				data.jd_gr.push(kfqyInfo)
 			
-					//将登权利（从将登人里面取得）
+				//将登权利（从将登人里面取得）
 				data.jd_ql = {};
 				data.jd_ql.syq = [];
+				data.jd_ql.dyq = [];
+				data.jd_ql.xzq = [];
+				data.jd_ql.yyq = [];
 				for(let i = 0; this.jdrData.length > i; i++){
 					if(this.jdrData[i].grlb == "受让方"){//该个人是受让方才添加权利
-						let syq = {};
-						syq.grqch = this.jdrData[i].grqch;
-						syq.zjhm = this.jdrData[i].zjhm;
-						syq.qllx = this.jdrData[i].qllx;
-						syq.qlxz = this.jdrData[i].qlxz;
-						syq.qllb = "所有权";
-						syq.qljsrq = this.jdrData[i].qljsrq;
-						syq.qlqsrq = this.jdrData[i].qlqsrq;
-						syq.gyqk = "单独所有";
-						syq.bcysmj = this.bcysmj;
-						syq.bcysts = this.bcysts;
-						
-						//抵押信息
-						syq.djywzmzshm=this.jdrData[i].djywzmzshm;
-						syq.pgjg=this.jdrData[i].pgjg;
-						syq.cjjg=this.jdrData[i].cjjg;
-						syq.wqqk = this.jdrData[i].wqqk;
-						syq.sm=this.jdrData[i].sm;
-						syq.fkfs=this.jdrData[i].fkfs;
-						syq.htsxrq=this.jdrData[i].htsxrq;
-						syq.htzzrq=this.jdrData[i].htzzrq;
+						let syq = {...this.jdrData[i],qllb:"所有权",gyqk:"单独所有"};
 						
 						data.jd_ql.syq.push(syq);
+						syq.qllb = "抵押权"
+						data.jd_ql.dyq.push(syq);
+						syq.qllb = "限制权"
+						data.jd_ql.xzq.push(syq);
+						syq.qllb = "用益权"
+						data.jd_ql.yyq.push(syq);
 					}
 				}
 			
