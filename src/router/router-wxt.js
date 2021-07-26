@@ -456,5 +456,13 @@ export default [ {
 		meta: {
 			auth: true
 		}
+	},
+	{
+		path: '/detailYuShou_wxt',
+		name: 'detailYuShou_wxt',
+		component: ( ) => import( '@/pages/detail/detailYuShou_wxt' ),
+		meta: {
+			auth: true
+		}
 	}
 ]
