@@ -1002,7 +1002,20 @@ export default {
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
               //临时显示图标
-              let menuarr = [
+            let menuarr;
+            if(this.versionType.indexOf('连云港')!==-1){
+              //7.26 李祥要求开发企业只保留交房及办证
+              menuarr = [
+                "期房买卖抵(买卖)",
+                "期房买卖",
+                // "现房买卖",
+                // "现房买卖抵(买卖)",
+                "在建工程抵押",
+                "文档新建-填写",
+                "文档新建-审核"
+              ];
+            }else{
+               menuarr = [
                 "期房买卖抵(买卖)",
                 "期房买卖",
                 "现房买卖",
@@ -1011,6 +1024,7 @@ export default {
                 "文档新建-填写",
                 "文档新建-审核"
               ];
+            }
               this.typeArray = showMenu(
                 menuarr,
                 this.typeArray,
