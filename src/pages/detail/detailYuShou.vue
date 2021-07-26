@@ -1599,18 +1599,21 @@ export default {
 				this.wyfwqy.dwlb = '物业服务企业'
 				this.wyfwqy.zjlb = '统一社会信用代码'
 				aa.push(this.wyfwqy)
+				console.log("添加服务企业",aa)
 			} 
 			if(this.wybabm.dwqch && this.wybabm.dwqch != null && ba==0){
 				this.wybabm.grlb = '物业备案部门'
 				this.wybabm.dwlb = '物业备案部门'
 				this.wybabm.zjlb = '统一社会信用代码'
 				aa.push(this.wybabm)
+				console.log("添加备案部门",aa)
 			} 
 			if(this.wyxpqy.dwqch && this.wyxpqy.dwqch != null && xp==0){
 				this.wyxpqy.grlb = '物业选聘单位'
 				this.wyxpqy.dwlb = '物业选聘单位'
 				this.wyxpqy.zjlb = '统一社会信用代码'
 				aa.push(this.wyxpqy)
+				console.log("添加选聘",aa)
 			} 
 			for (var j = 0; j < aa.length; j++) {
 				this.ywData.jd_gr.push(aa[j])
@@ -1821,6 +1824,7 @@ export default {
 			await this.$api.queryDetailData({ywbh:ywbh}).then(async res1=>{
 				console.log("query_Detail");
 				this.chaxunDetail(res1);
+				this.ywData = res1;
 				this.$loading.hide();
 				}).catch(async err => {
 					console.log("err");
