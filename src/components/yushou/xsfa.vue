@@ -55,7 +55,7 @@
 									</bit-title>
 								</div>
 								<div v-for="(xsqy,index1) in data.jd_gr" :key="'indexxsqy_' + index1" :style="{marginTop:index1>0?'12px':''}">
-									<v-card outlined v-if="xsqy.dwlb=='自销企业'||xsqy.dwlb=='代销销企业'">
+									<v-card outlined v-if="xsqy.dwlb=='自销企业'||xsqy.dwlb=='代销企业'">
 										<div class="del-btn-div">
 											<v-btn title="移除" class="del-btn" depressed text color="error" @click="xsqyDelFn(xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 										</div>
@@ -85,7 +85,7 @@
 													</bit-title>
 												</div>
 												<div v-for="(xsfzr,index2) in xsqy.grxx" :key="'indexxsfzr_' + index2" :style="{marginTop:index2>0?'12px':''}">
-													<v-card outlined v-if="xsfzr.grlb=='法定代理人'">
+													<v-card outlined v-if="xsfzr.grlb=='销售负责人'">
 														<div class="del-btn-div">
 															<v-btn title="移除" class="del-btn" depressed text color="error" @click="xsfzrDelFn(xsfzr,xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 														</div>
@@ -176,8 +176,8 @@ export default {
 					lxdh: this.dwinfoData.fddbr.lxdh,
 					wxno: this.dwinfoData.fddbr.wxno
 				},{
-					grlb:'法定代理人',
-					js:'法定代理人',
+					grlb:'销售负责人',
+					js:'销售负责人',
 					grqch:this.grInfo.grqch,
 					zjlb:this.grInfo.zjlb,
 					zjhm:this.grInfo.zjhm,
@@ -219,8 +219,8 @@ export default {
 						lxdh: '',
 						wxno: '',
 					},{
-						grlb:'法定代理人',
-						js:'法定代理人',
+						grlb:'销售负责人',
+						js:'销售负责人',
 						grqch:'',
 						zjlb:'居民身份证',
 						zjhm:'',
@@ -245,8 +245,8 @@ export default {
 						lxdh: this.dwinfoData.fddbr.lxdh,
 						wxno: this.dwinfoData.fddbr.wxno
 					},{
-						grlb:'法定代理人',
-						js:'法定代理人',
+						grlb:'销售负责人',
+						js:'销售负责人',
 						grqch:this.grInfo.grqch,
 						zjlb:this.grInfo.zjlb,
 						zjhm:this.grInfo.zjhm,
@@ -278,8 +278,8 @@ export default {
 					lxdh: this.dwinfoData.fddbr.lxdh,
 					wxno: this.dwinfoData.fddbr.wxno
 				},{
-					grlb:'法定代理人',
-					js:'法定代理人',
+					grlb:'销售负责人',
+					js:'销售负责人',
 					grqch:this.grInfo.grqch,
 					zjlb:this.grInfo.zjlb,
 					zjhm:this.grInfo.zjhm,
@@ -299,8 +299,8 @@ export default {
 		//销售负责人添加
 		xsfzrAddFn(xsqy){
 			xsqy.grxx.unshift({
-				grlb:'法定代理人',
-				js:'法定代理人',
+				grlb:'销售负责人',
+				js:'销售负责人',
 				grqch:'',
 				zjlb:'居民身份证',
 				zjhm:'',
