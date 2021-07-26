@@ -741,7 +741,7 @@
 					
 					<div class="modules-div">
 						<v-card flat>
-						<div class="bit-title"><bit-title title="物业服务情况说明"></bit-title></div>
+						<div class="bit-title"><bit-title title="物业服务企业"></bit-title></div>
 							<div class="modules-content" >
 								<v-card outlined>
 									<v-row class="pa-0 ma-0">
@@ -752,8 +752,17 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业服务备案部门" :disabled="!canEdit"  v-model="wybabm.dwqch" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案编号"  :disabled="!canEdit" v-model="wyfwqy.wyfwqybabh" @change="wybabmChangeFn($event,wyfwqy.wyfwqybabh)" auto-grow clearable></bit-input></v-col>
 									</v-row>
-									
+								</v-card>
+							</div>
+						</v-card>
+					</div>
+					<div class="modules-div">
+						<v-card flat>
+						<div class="bit-title"><bit-title title="幢-物业用房坐落"></bit-title></div>
+							<div class="modules-content" >
 									<div style="margin-top: 10px;" v-for="(wyfw, index) in zhlist" :key="'wyfwIndex_' + index">
+										<v-card outlined>
+											<!-- <v-card-text class="pa-2 pb-3 pt-1"> -->
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="wyfw.lh" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="wyfw.zl" auto-grow clearable></bit-input></v-col>
@@ -762,10 +771,9 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="临时物业服务用房坐落" :disabled="!canEdit" v-model="wyfw.lswyyfzl" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="临时物业服务用房面积（平米）" :disabled="!canEdit" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"   v-model="wyfw.lswyyfmj" auto-grow clearable></bit-input></v-col>
 										</v-row>
-										
+										<!-- </v-card-text> -->
+										</v-card>
 									</div>
-									
-								</v-card>
 							</div>
 						</v-card>
 					</div>
