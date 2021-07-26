@@ -215,7 +215,8 @@ export default {
               var tyshxydm = JSON.parse(localStorage.getItem("_userinfo")).dwinfo.zjhm;
               var ret = gxcaPKI.signPkcs1("jsgxca", 1);
               if (ret.code == "0") {
-                var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1");
+                //CA公司 7.26修改
+                var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1111");
                 if (retval.code == "0") {
                   var certinfo = retval.certinfo;
                   await this.$http
@@ -229,11 +230,26 @@ export default {
                       this.closeFn(null, this.src);
                     });
                 } else {
-                  this.$confirm(retval.errMsg + ",code[" + retval.code + "].014MDX", [
-                    {
-                      text: "知道啦",
-                    },
-                  ]);
+                  var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1");
+                  if(retval.code == "0"){
+                    var certinfo = retval.certinfo;
+                    await this.$http
+                      .post("/jgdzqz/tlbcdzqzQyKey", {
+                        tyshxydm: tyshxydm,
+                        ywbh: this.ywbh,
+                        certinfo: certinfo,
+                      })
+                      .then((res) => {
+                        this.src = this.$refs.canvasF.toDataURL("image/png");
+                        this.closeFn(null, this.src);
+                      });
+                  }else{
+                    this.$confirm(retval.errMsg + ",code[" + retval.code + "].014MDX", [
+                      {
+                        text: "知道啦",
+                      },
+                    ]);
+                  }
                 }
               } else {
                 this.$confirm("err=" + ret.errMsg + " code=" + ret.code, [

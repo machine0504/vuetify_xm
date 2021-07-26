@@ -110,7 +110,6 @@
 
 <script>
     export default {
-        name: "ziduan",
         data() {
             return {
                 zdzwmc: "",
@@ -125,15 +124,15 @@
                 listData: [],
                 isShow: false,
                 currentPage: 1,
-                pageSize:10,
-                pageTotal:1,
+                pageSize: 10,
+                pageTotal: 1,
                 ziduanData: {}
             };
         },
         mounted() {
             this.getAll();
         },
-        created() {},
+        create() {},
         methods: {
             getAll() {
                 // 查询分页参数
@@ -162,7 +161,7 @@
                     xslx: this.xslx,
                     sm: this.sm,
                     zxjl: this.zxjl,
-                    bzxjl: this.bzxjl,
+                    bzxjl: this.bzxjl
                 };
                 // 将数据置为空
                 this.zdzwmc = "";
@@ -217,7 +216,7 @@
                     xslx: this.xslx,
                     sm: this.sm,
                     zxjl: this.zxjl,
-                    bzxjl: this.bzxjl,
+                    bzxjl: this.bzxjl
                 };
                 // 显示编辑&更新框
                 this.isShow = true;
@@ -244,8 +243,8 @@
             },
             prePage() {
                 let data = {
-                    currentPage:this.currentPage -= 1,
-                    pageSize:this.pageSize
+                    currentPage: this.currentPage -= 1,
+                    pageSize: this.pageSize
                 }
                 if(this.currentPage === 0){
                     this.currentPage = 1;
