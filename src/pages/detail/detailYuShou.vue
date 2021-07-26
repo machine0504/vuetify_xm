@@ -347,7 +347,7 @@ export default {
 				lx:{}
 			},
 			dlr:{
-				grlb:"出让方受托代理",
+				grlb:"法定代理人",
 				lx:{}
 			},
 			xmfzr:{
@@ -542,7 +542,7 @@ export default {
 							this.fr = s.grxx[i]
 						}else if(s.grxx[i].grlb.indexOf('项目负责人') > -1){
 							this.xmfzr = s.grxx[i]
-						}else if(s.grxx[i].grlb.indexOf('出让方受托代理') > -1){
+						}else if(s.grxx[i].grlb.indexOf('法定代理人') > -1){
 							this.dlr = s.grxx[i]
 						}
 					}

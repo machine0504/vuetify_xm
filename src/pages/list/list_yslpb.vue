@@ -431,14 +431,14 @@ export default {
 						console.log(res);
 						let aaa = {};
 						if(res.dwinfo){
-							aaa.grlb = "受让方";
+							aaa.grlb = "出让方";
 							aaa.grqch = res.dwinfo.dwqch;
 							aaa.zjhm = res.dwinfo.zjhm;
 							aaa.zjlb = res.dwinfo.zjlb;
 							aaa.lxdh = res.dwinfo.lxdh;
 							aaa.wxno = res.userinfo.wxno;
 						}else{
-							aaa.grlb = "受让方";
+							aaa.grlb = "出让方";
 							aaa.grqch = res.userinfo.grqch;
 							aaa.zjhm = res.userinfo.zjhm;
 							aaa.zjlb = res.userinfo.zjlb;
@@ -501,11 +501,10 @@ export default {
 					delete kfqyInfo.js
 					let ss = JSON.parse(JSON.stringify(this.grInfo))
 					delete ss.dwinfo
-					ss.grlb = '出让方受托代理'
+					ss.grlb = '法定代理人'
 					ss.grxh = null
 					ss.dwxh = null
 					kfqyInfo.grxx.push(ss)
-					// kfqyInfo.grlb = '出让方受托代理'
 					kfqyInfo.qllb = '所有权'
 				});
 				console.log(kfqyInfo)
@@ -518,7 +517,7 @@ export default {
 				data.jd_ql.xzq = [];
 				data.jd_ql.yyq = [];
 				for(let i = 0; this.jdrData.length > i; i++){
-					if(this.jdrData[i].grlb == "受让方"){//该个人是受让方才添加权利
+					if(this.jdrData[i].grlb == "出让方"){//出让方
 						let syq = {...this.jdrData[i],qllb:"所有权",gyqk:"单独所有"};
 						
 						data.jd_ql.syq.push(syq);
