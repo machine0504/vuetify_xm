@@ -750,7 +750,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业信用代码" :disabled="!canEdit"   v-model="wyfwqy.zjhm" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业选聘单位" :disabled="!canEdit"  v-model="wyxpqy.dwqch" auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="前期物业服务备案部门" :disabled="!canEdit"  v-model="wybabm.dwqch" auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案编号"  :disabled="!canEdit" v-model="wyfwqy.wyfwqybabh" @change="wybabmChangeFn($event,wybabm.zzzjhm)" auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案编号"  :disabled="!canEdit" v-model="wyfwqy.wyfwqybabh" @change="wybabmChangeFn($event,wyfwqy.wyfwqybabh)" auto-grow clearable></bit-input></v-col>
 									</v-row>
 									
 									<div style="margin-top: 10px;" v-for="(wyfw, index) in zhlist" :key="'wyfwIndex_' + index">
@@ -1496,6 +1496,7 @@ export default {
 			}
 		},
 		async jgbawhChangeFn(e, param){
+			console.log(param)
 			if(param){
 				this.sfsxjgba='是';
 			}else{
@@ -1552,21 +1553,33 @@ export default {
 		},
 		//保存业务
 		async saveFn(callback) {
+			await this.$loading.show();
 			console.log(this.ywData)
 			let aaa = JSON.parse(JSON.stringify(this.jdrDataz))
 			let r = 0;
 			console.log(aaa)
 			console.log(this.jdrDataz)
 			for (let i = 0; i < aaa[0].grxx.length; i++) {
-				aaa[0].grxx[i].grxh=null;
-				aaa[0].grxx[i].dwxh= null;
+				// aaa[0].grxx[i].grxh=null;
+				// aaa[0].grxx[i].dwxh= null;
 				if(aaa[0].grxx[i].grlb == '项目负责人'){
 					r++;
 				}
 			}
 			this.xmfzr.grxh = null;
 			this.xmfzr.dwxh = null;
-			if(r == 0){this.xmfzr.grqch ? this.ywData.jd_gr[0].grxx.push(this.xmfzr) : '';}
+			this.xmfzr.grlb = '项目负责人'
+			if(r == 0){
+				this.xmfzr.grqch ? this.ywData.jd_gr[0].grxx.push(this.xmfzr) : '';
+			}else{
+				if(this.xmfzr.grqch == ''){
+					this.xmfzr = {}
+					this.ywData.jd_gr[0].grxx.pop()
+				}else{
+					this.ywData.jd_gr[0].grxx[2] = this.xmfzr
+				}
+			}
+			// if(r == 0){this.xmfzr.grqch ? this.ywData.jd_gr[0].grxx.push(this.xmfzr) : '';}
 			aaa[0].dwxh = null
 			let wy = 0;
 			let xp = 0;
@@ -1581,15 +1594,33 @@ export default {
 				}
 			}
 			let aa = []
-			this.wyfwqy.dwqch && wy==0 ? aa.push(this.wyfwqy) : '';
-			this.wybabm.dwqch && ba==0 ? aa.push(this.wybabm) : '';
-			this.wyxpqy.dwqch && xp==0 ? aa.push(this.wyxpqy) : '';
+			if(this.wyfwqy.dwqch && this.wyfwqy.dwqch != null && wy==0){
+				this.wyfwqy.grlb = '物业服务企业'
+				this.wyfwqy.dwlb = '物业服务企业'
+				this.wyfwqy.zjlb = '统一社会信用代码'
+				aa.push(this.wyfwqy)
+				console.log("添加服务企业",aa)
+			} 
+			if(this.wybabm.dwqch && this.wybabm.dwqch != null && ba==0){
+				this.wybabm.grlb = '物业备案部门'
+				this.wybabm.dwlb = '物业备案部门'
+				this.wybabm.zjlb = '统一社会信用代码'
+				aa.push(this.wybabm)
+				console.log("添加备案部门",aa)
+			} 
+			if(this.wyxpqy.dwqch && this.wyxpqy.dwqch != null && xp==0){
+				this.wyxpqy.grlb = '物业选聘单位'
+				this.wyxpqy.dwlb = '物业选聘单位'
+				this.wyxpqy.zjlb = '统一社会信用代码'
+				aa.push(this.wyxpqy)
+				console.log("添加选聘",aa)
+			} 
 			for (var j = 0; j < aa.length; j++) {
 				this.ywData.jd_gr.push(aa[j])
 			}
 			// this.ywData.jd_gr.shift()
 			await this.$api.saveData(this.ywData).then(async res => {
-				console.log(res)
+				await this.query_Detail(res)
 			})
 			//this.baocunInfo(callback,1) 
 		},
@@ -1756,7 +1787,19 @@ export default {
 				
 				this.xzqhByBdcdyh(this.zhlist[0].hlist[0].hdjdydm);
 				
-				
+				this.wyfwqy = {}
+				this.wybabm = {}
+				this.wyxpqy = {}
+				for (var i = 0; i < res1.jd_gr.length; i++) {
+					if(res1.jd_gr[i].grlb == '物业服务企业'){
+						this.wyfwqy = res1.jd_gr[i]
+					}else if(res1.jd_gr[i].grlb == '物业备案部门'){
+						this.wybabm = res1.jd_gr[i]
+					}else if(res1.jd_gr[i].grlb == '物业选聘单位'){
+						this.wyxpqy = res1.jd_gr[i]
+					}
+					
+				}
 				
 		this.jsxmData = res1.jd_f;
 			this.jdrDataz = []
@@ -1781,6 +1824,7 @@ export default {
 			await this.$api.queryDetailData({ywbh:ywbh}).then(async res1=>{
 				console.log("query_Detail");
 				this.chaxunDetail(res1);
+				this.ywData = res1;
 				this.$loading.hide();
 				}).catch(async err => {
 					console.log("err");
