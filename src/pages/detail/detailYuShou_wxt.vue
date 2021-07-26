@@ -23,10 +23,8 @@
 									<v-card outlined>
 										<v-card-text class="pa-1 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select disabled label="业务名称" v-model="ywData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
-												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" :value="nameExit(ywData.hd.sjywmc)"></bit-input></v-col>
 											</v-row>
 										</v-card-text>
 									</v-card>
@@ -193,7 +191,7 @@
 				<!-- 合同 -->
 				<template>
 					<v-tab href="#tab_ht_1" key="index_ht_1" title="合同">
-						<span>16.合同</span>
+						<span>15.合同</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_ht_1`) }}</span>
 					</v-tab>
 					<v-tab-item value="tab_ht_1" key="index_ht_1">
@@ -209,6 +207,7 @@
 	</div>
 </template>
 <script>
+import { nameExit } from '@/pages/apply/name';
 import btn from '@/components/modules/btn';
 
 import xsfa from '@/components/yushou/xsfa.vue';
@@ -220,6 +219,7 @@ export default {
 	components: { btn,xsfa,dyqk },
 	data() {
 		return {
+			nameExit,
 			tabArr:[],
 			tab:'',
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -300,6 +300,7 @@ export default {
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				this.ywData = res;
+				console.log(this.ywData)
 			})
 			if (callback) {
 				callback();
@@ -325,14 +326,14 @@ export default {
 						str: `提交管理部门审核`,
 						color: '#FF9652',
 						fn: async () => {
-							
+							await this.submitFn();
 						}
 					},
 					{
 						str: `保存`,
 						color: '#FF9652',
 						fn: async () => {	
-							
+							await this.saveFn();
 						}
 					},
 				]
@@ -350,7 +351,20 @@ export default {
 			},0)
 			this.$loading.hide();
 		},
-		
+		//保存业务
+		async saveFn(){
+			console.log(this.ywData)
+			await this.$loading.show();
+			await this.$api.saveData(this.ywData).then(async res => {
+				await this.$loading.hide();
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
+		},
+		//提交业务
+		async submitFn(){
+			console.log(this.ywData)
+		},
 		//表单验证
 		formValidateFn(validate){
 			if(validate == void 0){validate = false}

@@ -156,35 +156,6 @@ export default {
 			this.data.jd_f.sheng = (this.data.jd_f.qx+'').substring(0,2)+'0000';
 			this.data.jd_f.shi = (this.data.jd_f.qx+'').substring(0,4)+'00';
 		}
-		this.data.jd_gr.push({
-			xsfs:'自销',
-			dwqch:this.dwinfoData.dwqch,
-			grqch:this.dwinfoData.dwqch,
-			zjlb:this.dwinfoData.zjlb,
-			zjhm:this.dwinfoData.zjhm,
-			lxdh:this.dwinfoData.lxdh,
-			dz:this.dwinfoData.dz,
-			dwlb:'自销企业',
-			js:'自销企业',
-			grxx:[
-				{
-					grlb: '法定代表人',
-					js: '法定代表人',
-					grqch: this.dwinfoData.fddbr.grqch,
-					zjhm: this.dwinfoData.fddbr.zjhm,
-					zjlb: this.dwinfoData.fddbr.zjlb,
-					lxdh: this.dwinfoData.fddbr.lxdh,
-					wxno: this.dwinfoData.fddbr.wxno
-				},{
-					grlb:'销售负责人',
-					js:'销售负责人',
-					grqch:this.grInfo.grqch,
-					zjlb:this.grInfo.zjlb,
-					zjhm:this.grInfo.zjhm,
-					lxdh:this.grInfo.lxdh,
-				}
-			]
-		})
 		console.log('组件获取的数据:',this.data)
 		this.show = true;
 	},
