@@ -1624,7 +1624,28 @@ export default {
 			for (var j = 0; j < aa.length; j++) {
 				this.ywData.jd_gr.push(aa[j])
 			}
-			this.ywData.jd_f.zhlist = this.zhlist
+			
+			
+			this.ywData.jd_f = this.jsxmData;
+			
+			let zlist = this.zhlist
+			
+			
+			for(let i = 0; zlist.length > i; i++){
+				console.log("楼房信息=====",this.listData.jd_f);
+				let hlist = [];
+				// zlist[i].xqyh = zlist[i].xq
+				for(let j = 0; zlist[i].hlist.length > j; j++){
+					for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
+						for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
+							hlist.push(zlist[i].hlist[j].c[k].h[l])
+						}
+					}
+				}
+				
+				zlist[i].hlist = hlist
+			}
+			this.ywData.jd_f.zhlist = zlist
 			
 			// this.ywData.jd_gr.shift()
 			await this.$api.saveData(this.ywData).then(async res => {
