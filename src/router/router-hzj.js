@@ -116,6 +116,15 @@ export default [
 		}
 	},
 	{
+		path: '/detailYuShou',
+		name: 'detailYuShou',
+		component: () => import('@/pages/detail/detailYuShou'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
 		path: '/detailYuShou_zyx',
 		name: 'detailYuShou_zyx',
 		component: () => import('@/pages/detail/detailYuShou_zyx'),
