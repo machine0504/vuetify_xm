@@ -118,8 +118,8 @@ export default [
 	},
 	{
 		path: '/detailYuShouqiansan',
-		name: 'detailYuShouqiansan',
-		component: () => import('@/pages/detail/detailYuShouqiansan'),
+		name: 'detailXiaoShou',
+		component: () => import('@/pages/detail/detailXiaoShou'),
 		meta: {
 			keepAlive: true,
 			auth: true

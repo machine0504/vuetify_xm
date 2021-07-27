@@ -5,27 +5,26 @@
                 <div class="modules-content">
                     <template >
                         <div class="bit-title"><bit-title title="企业信息"></bit-title></div>
-                        <div style="margin-top: 20px;" v-for="(gr, index) in data.jd_gr" :key="'index1_' + index">
+                        <div >
                             <!-- <v-card outlined v-if="gr.qllb == '所有权'"> -->
-                            <v-card outlined v-if="gr.qllb=='所有权'&&gr.dwlb!='销售企业'">
+                            <v-card outlined >
                                 <v-card-text class="pa-2 pb-3 pt-1">
                                     <v-row class="pa-0 ma-0">
-                                        
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="建设类别" :items="jslbOpts"
                                             itemText="text"
-                                            itemValue="value" v-model='gr.jslb'></bit-select></v-col>
-                                        <v-col v-if="gr.jslb=='从建'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所属集团公司名称"  ></bit-input></v-col>
-                                        <v-col v-if="gr.jslb=='从建'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所属集团公司信用代码" auto-grow></bit-input></v-col>
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所占比例"  v-model='gr.szbl'></bit-input></v-col>
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" disabled v-model="gr.grqch"></bit-input></v-col>
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业统一信用代码" auto-grow disabled v-model="gr.zjhm"></bit-input></v-col>
+                                            itemValue="value" v-model='data.jslb'></bit-select></v-col>
+                                        <v-col v-if="data.jslb=='从建'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所属集团公司名称"  ></bit-input></v-col>
+                                        <v-col v-if="data.jslb=='从建'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所属集团公司信用代码" auto-grow></bit-input></v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所占比例"  v-model='data.szbl'></bit-input></v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" disabled v-model="data.grqch"></bit-input></v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业统一信用代码" auto-grow disabled v-model="data.zjhm"></bit-input></v-col>
                                         <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="企业资质等级" v-model="gr.zzzjhm" :items="[{dickey:'暂定二级',dicvalue:'暂定二级'},{dickey:'主建',dicvalue:'主建'},{dickey:'从建',dicvalue:'从建'}]" itemValue="dickey" itemText="dicvalue"></bit-select></v-col> -->
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开发资质等级证书编号" auto-grow v-model="gr.zzzjhm"  ></bit-input></v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开发资质等级证书编号" auto-grow v-model="data.zzzjhm"  ></bit-input></v-col>
                                         <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开发资质等级" auto-grow v-model="gr.zzzjqc" ></bit-input></v-col> -->
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效开始日期"  auto-grow v-model="gr.zzsx1rq" clearable :today="false" ></bit-date></v-col>
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效结束日期"  auto-grow v-model="gr.zzsx2rq" clearable :today="false" ></bit-date></v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效开始日期"  auto-grow v-model="data.zzsx1rq" clearable :today="false" ></bit-date></v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效结束日期"  auto-grow v-model="data.zzsx2rq" clearable :today="false" ></bit-date></v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" auto-grow  disabled></bit-input></v-col>
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" auto-grow v-model="gr.qydz" disabled ></bit-input></v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" auto-grow v-model="data.qydz" disabled ></bit-input></v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业邮编" disabled ></bit-input></v-col>
                                         
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表全称" v-model="fr.grqch" disabled></bit-input></v-col>
@@ -67,12 +66,6 @@ export default {
 			type: Object,
 			default: () => {
 				return {};
-			}
-		},
-		jdrDataz: {
-			type: Array,
-			default: () => {
-				return [];
 			}
 		},
         fr:{
