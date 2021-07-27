@@ -13,9 +13,11 @@
 					<v-tabs-slider color="#F6844A"></v-tabs-slider>
 					<v-tab :value="0">1.业务</v-tab>
 					<v-tab :value="1">2.开发企业</v-tab>
-					<v-tab :value="2">10.物业服务</v-tab>
-					<v-tab :value="3">11.白蚁防治和质量责任承担</v-tab>
-					<v-tab :value="4">12.预售节能环保</v-tab>
+					<v-tab :value="2">6.销售方式</v-tab>
+					<v-tab :value="3">7.抵押情况</v-tab>
+					<v-tab :value="4">10.物业服务</v-tab>
+					<v-tab :value="5">11.白蚁防治和质量责任承担</v-tab>
+					<v-tab :value="6">12.预售节能环保</v-tab>
 				</v-tabs>
 			</div>
 		</div>
@@ -91,9 +93,18 @@
 					</div>
 				</v-form>	
 			</div>
+			<!-- 6.销售计划 -->
+			<div class="pa-4" v-show="Step == 2">
+				<xsfa :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></xsfa>
+			</div>
+			
+			<!-- 7.抵押 -->
+			<div class="pa-2" v-show="Step == 3">
+				<dyqk :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></dyqk>
+			</div>
 			
 		<!-- 11.预售物业管理 -->
-		<div class="pa-2" v-if="Step == 2">
+		<div class="pa-2" v-if="Step == 4">
 			<v-form ref="form" lazy-validation>
 					<div class="modules-div">
 						<v-card flat>
@@ -168,7 +179,7 @@
 		</div>
 		
 		<!-- 14.预售质量担保 -->
-		<div class="pa-2" v-if="Step == 3">
+		<div class="pa-2" v-if="Step == 5">
 			<v-form ref="form" lazy-validation>
 					<div class="modules-div">
 						<v-card flat>
@@ -223,7 +234,7 @@
 			</v-form>
 		</div>
 		<!-- 15.预售节能 -->
-		<div class="pa-2" v-if="Step == 4">
+		<div class="pa-2" v-if="Step == 6">
 			<v-form ref="form" lazy-validation>
 					<div class="modules-div">
 						<v-card flat>
@@ -306,9 +317,11 @@ import Vue from 'vue'
 import { formRules,NOEmpty,mjRulesCanNull } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
 import addRess from '@/components/address/index.vue';
+import xsfa from '@/components/yushou/xsfa.vue';
+import dyqk from '@/components/yushou/dyqk.vue';
 import axios from 'axios';
 export default {
-	components: {addRess},
+	components: {addRess,xsfa,dyqk},
 	data() {
 		return {
 			nameExit,
@@ -358,17 +371,20 @@ export default {
 			wybabm:{
 				dwlb:"住建/房管",
 				grlb:"住建/房管",
-				zjlb:"统一社会信用代码"
+				zjlb:"统一社会信用代码",
+				js:"住建/房管"
 			},
 			wyxpqy:{
 				dwlb:"业主委员会",
 				grlb:"业主委员会",
-				zjlb:"统一社会信用代码"
+				zjlb:"统一社会信用代码",
+				js:"住建/房管"
 			},
 			wyfwqy:{
 				dwlb:"物管企业",
 				grlb:"物管企业",
-				zjlb:"统一社会信用代码"
+				zjlb:"统一社会信用代码",
+				js:"住建/房管"
 			}
 		};
 	},
@@ -595,16 +611,27 @@ export default {
 			this.xmfzr.grxh = null;
 			this.xmfzr.dwxh = null;
 			this.xmfzr.grlb = '项目负责人'
-			if(r == 0){
-				this.xmfzr.grqch ? this.ywData.jd_gr[0].grxx.push(this.xmfzr) : '';
-			}else{
-				if(this.xmfzr.grqch == ''){
-					this.xmfzr = {}
-					this.ywData.jd_gr[0].grxx.pop()
-				}else{
-					this.ywData.jd_gr[0].grxx[2] = this.xmfzr
+			for (var o = 0; o < this.ywData.jd_gr.length; o++) {
+				console.log(this.ywData.jd_gr[o])
+				console.log(this.ywData.jd_gr[o])
+				if(this.ywData.jd_gr[o].js && this.ywData.jd_gr[o].js == '出让方'){
+					if(r == 0){
+						this.xmfzr.grqch ? this.ywData.jd_gr[o].grxx.push(this.xmfzr) : '';
+						console.log("tianjia",this.ywData.jd_gr)
+					}else{
+						if(this.xmfzr.grqch == ''){
+							this.xmfzr = {}
+							this.ywData.jd_gr[o].grxx.pop()
+							console.log("pop",this.ywData.jd_gr)
+						}else{
+							this.ywData.jd_gr[o].grxx[2] = this.xmfzr
+							console.log("youcuanzai shuax ",this.ywData.jd_gr)
+						}
+					}
 				}
 			}
+			
+			
 			aaa[0].dwxh = null
 			let wy = 0;
 			let xp = 0;
