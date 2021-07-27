@@ -198,7 +198,7 @@ export default {
 					text: '确认取消',
 					onPress: async () => {
 						await this.$loading.show();
-						await this.$api.ywCancel({ ywbh: item.ywbh, ywmcxh: item.ywmcxh }).then(async res => {
+						await this.$api.ywCancel({ ywbh: item.ywbh, hddyxh: item.hddyxh }).then(async res => {
 							listHistoryFn.init(this);
 						});
 					}
@@ -213,7 +213,7 @@ export default {
 					text: '确认撤回',
 					onPress: async () => {
 						await this.$loading.show();
-						await this.$api.ywRevoke({ ywbh: item.ywbh, ywmcxh: item.ywmcxh }).then(async res => {
+						await this.$api.ywRevoke({ ywbh: item.ywbh, hddyxh: item.hddyxh }).then(async res => {
 							await this.$loading.hide();
 							await this.$confirm('撤回成功!', [
 								{
@@ -231,11 +231,11 @@ export default {
 		//撤件 预售许可/现售许可暂无撤件
 		async revokeFn2(item) {
 			if (item.llywmc.indexOf('现房') != -1) {
-				this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.ywmcxh, type: 'revoke' });
+				this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
 			} else if (item.llywmc.indexOf('期房') != -1) {
-				this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.ywmcxh, type: 'revoke' });
+				this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
 			} else if (item.llywmc.indexOf('存量房') != -1) {
-				this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.ywmcxh, type: 'revoke' });
+				this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
 			}
 		},
 		//流程进度
@@ -254,7 +254,7 @@ export default {
 			  this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.hddyxh });
 			}else{
 				if(item.llywmc.indexOf('资金监管节点核定')!=-1){
-					this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if(item.llywmc.indexOf('资金监管协议')!=-1){
 					this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if(item.llywmc.indexOf('资金监管收款')!=-1){
