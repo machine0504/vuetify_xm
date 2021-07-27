@@ -33,28 +33,28 @@
                 <tbody>
                     <tr>
                         <td>
-                            <input type="text" v-model="ziduanData.zdzwmc">
+                            <input type="text" v-model="zdzwmc">
                         </td>
                         <td>
-                            <input type="text" v-model="ziduanData.zdywmc">
+                            <input type="text" v-model="zdywmc">
                         </td>
                         <td>
-                            <input type="text" v-model="ziduanData.zdsx">
+                            <input type="text" v-model="zdsx">
                         </td>
                         <td>
-                            <input type="text" v-model="ziduanData.ssyq">
+                            <input type="text" v-model="ssyq">
                         </td>
                         <td>
-                            <input type="text" v-model="ziduanData.xslx">
+                            <input type="text" v-model="xslx">
                         </td>
                         <td>
-                            <input type="text" v-model="ziduanData.sm">
+                            <input type="text" v-model="sm">
                         </td>
                         <td>
-                            <input type="text" v-model="ziduanData.zxjl">
+                            <input type="text" v-model="zxjl">
                         </td>
                         <td>
-                            <input type="text" v-model="ziduanData.bzxjl">
+                            <input type="text" v-model="bzxjl">
                         </td>
                         <td>
                             <input type="button" @click="insert()" value="新增"/>
@@ -172,10 +172,11 @@
                 this.sm = "";
                 this.zxjl = "";
                 this.bzxjl = "";
+                console.log("新增字段:",ziduan)
                 this.$http.post("/dtyq/ziduan/save", ziduan).then((res) => {
                     console.log(res)
                     if (res !== null){
-                        console.log(res+"==========")
+                        console.log(res + "==========");
                         alert("字段数据保存成功");
                         // 刷新listData集合
                         this.getAll();
@@ -209,14 +210,15 @@
             editZd(zd) {
                 console.log(zd);
                 this.ziduanData = {
-                    zdzwmc: this.zdzwmc,
-                    zdywmc: this.zdywmc,
-                    zdsx: this.zdsx,
-                    ssyq: this.ssyq,
-                    xslx: this.xslx,
-                    sm: this.sm,
-                    zxjl: this.zxjl,
-                    bzxjl: this.bzxjl
+                    zdxh: zd.zdxh,
+                    zdzwmc: zd.zdzwmc,
+                    zdywmc: zd.zdywmc,
+                    zdsx: zd.zdsx,
+                    ssyq: zd.ssyq,
+                    xslx: zd.xslx,
+                    sm: zd.sm,
+                    zxjl: zd.zxjl,
+                    bzxjl: zd.bzxjl
                 };
                 // 显示编辑&更新框
                 this.isShow = true;
