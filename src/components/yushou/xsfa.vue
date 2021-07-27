@@ -69,7 +69,7 @@
 					<v-card-text class="pa-2 pb-3 pt-1">
 						<v-row class="pa-0 ma-0">
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-select label="销售方式" :items="$selectList.xsfs" item-text="dickey" item-value="dickey" v-model="xsqy.xsfs" @change="xsfsChangeFn($event,xsqy)"></bit-select>
+								<bit-select label="销售方式" noDefault :items="$selectList.xsfs" item-text="dickey" item-value="dickey" v-model="xsqy.xsfs" @change="xsfsChangeFn($event,xsqy)"></bit-select>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" auto-grow clearable v-model="xsqy.dwqch"></bit-input></v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业信用代码" auto-grow clearable v-model="xsqy.zjhm"></bit-input></v-col>
@@ -175,57 +175,11 @@ export default {
 		xsfsChangeFn(e,xsqy){
 			console.log('销售方式:',e,xsqy);
 			if(e==='代销'){
-				xsqy.dwqch = '';
-				xsqy.zjlb = '统一社会信用代码';
-				xsqy.zjhm = '';
-				xsqy.lxdh = '';
-				xsqy.dz = '';
 				xsqy.dwlb = '代销企业';
 				xsqy.js = '代销企业';
-				xsqy.grxx = [
-					{
-						grlb: '法定代表人',
-						js: '法定代表人',
-						grqch: '',
-						zjhm: '',
-						zjlb: '居民身份证',
-						lxdh: '',
-						wxno: '',
-					},{
-						grlb:'销售负责人',
-						js:'销售负责人',
-						grqch:'',
-						zjlb:'居民身份证',
-						zjhm:'',
-						lxdh:'',
-					}
-				];
 			}else if(e==='自销'){
-				xsqy.dwqch = this.dwinfoData.dwqch;
-				xsqy.zjlb = this.dwinfoData.zjlb;
-				xsqy.zjhm = this.dwinfoData.zjhm;
-				xsqy.lxdh = this.dwinfoData.lxdh;
-				xsqy.dz = this.dwinfoData.dz;
 				xsqy.dwlb = '自销企业';
 				xsqy.js = '自销企业';
-				xsqy.grxx = [
-					{
-						grlb: '法定代表人',
-						js: '法定代表人',
-						grqch: this.dwinfoData.fddbr.grqch,
-						zjhm: this.dwinfoData.fddbr.zjhm,
-						zjlb: this.dwinfoData.fddbr.zjlb,
-						lxdh: this.dwinfoData.fddbr.lxdh,
-						wxno: this.dwinfoData.fddbr.wxno
-					},{
-						grlb:'销售负责人',
-						js:'销售负责人',
-						grqch:this.grInfo.grqch,
-						zjlb:this.grInfo.zjlb,
-						zjhm:this.grInfo.zjhm,
-						lxdh:this.grInfo.lxdh,
-					}
-				];
 			}
 			this.$forceUpdate();
 		},
