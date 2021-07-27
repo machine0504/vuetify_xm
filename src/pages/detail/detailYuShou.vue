@@ -25,6 +25,7 @@
 					<v-tab :value="11">12.预售节能环保</v-tab>
 					<v-tab :value="12">13.信息公开</v-tab>
 					<v-tab :value="13">14.预售行为承诺</v-tab>
+					<v-tab :value="14" v-if="this.ywbh != ''">15.附件上传</v-tab>
 				</v-tabs>
 			</div>
 		</div>
@@ -842,6 +843,25 @@
 					</div>
 			</v-form>
 		</div>
+		<!-- 17.pdf预览 -->
+		<div class="pa-2" v-if="Step == 14&&this.ywbh != '' && htyl && htyl.length > 0">
+			<v-form ref="form" lazy-validation>
+				<!-- <div class="modules-div">
+					<div class="bit-title"><bit-title title="预售方案"></bit-title></div>
+					<div class="modules-content pa-2" style="margin-bottom: 0px;">
+						<v-btn class="px-0 pr-3" v-for="(ht, index) in htyl" :key="index" depressed text color="primary" @click="goContractFn(ht)">
+							<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
+						</v-btn>
+					</div>
+				</div> -->
+				<!-- 上传资料 拉取-->
+				<div class="modules-div">
+					<template v-if="zjlbData && zjlbData.length>0" >
+						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+					</template>
+				</div>
+			</v-form>	
+		</div>
 					
 		
 		<template v-if="canEdit">
@@ -910,9 +930,10 @@ import xsfa from '@/components/yushou/xsfa.vue';
 import dyqk from '@/components/yushou/dyqk.vue';
 import ysjn from '@/components/yushou/ysjn.vue';
 import yszldb from '@/components/yushou/yszldb.vue';
+import upLoad from '@/components/uploads/zjdata';
 import axios from 'axios';
 export default {
-	components: {addRess,xsfa,dyqk,ysjn,yszldb},
+	components: {addRess,upLoad,xsfa,dyqk,ysjn,yszldb},
 	data() {
 		return {
 			nameExit,
@@ -1214,7 +1235,7 @@ export default {
 				}).catch(async err => {
 					await this.$loading.hide();
 				});
-		
+			this.queryhtpageFn();
 		},
 		async wybabmChangeFn(e, param){
 			if(param){
