@@ -67,7 +67,7 @@
 											<v-card-text class="pa-2 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" v-model="gr.grqch" disabled></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" v-model="gr.dwqch" disabled></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业统一信用代码" auto-grow v-model="gr.zjhm" disabled></bit-input></v-col>
 													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="企业资质等级" v-model="gr.zzzjhm" :items="[{dickey:'暂定二级',dicvalue:'暂定二级'},{dickey:'主建',dicvalue:'主建'},{dickey:'从建',dicvalue:'从建'}]" itemValue="dickey" itemText="dicvalue"></bit-select></v-col> -->
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业资质证书号码" auto-grow v-model="gr.zzzjhm" :disabled="!canEdit" ></bit-input></v-col>
@@ -775,13 +775,119 @@
 		</div>
 		
 		<!-- 14.预售质量担保 -->
-		<div class="pa-4" v-show="Step == 10">
-			<yszldb :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></yszldb>
-		</div>
-		<!-- 15.预售节能 -->
-		<div class="pa-4" v-show="Step == 11">
-			<ysjn :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></ysjn>
-		</div>
+				<div class="pa-2" v-if="Step == 10">
+					<v-form ref="form" lazy-validation>
+							<div class="modules-div">
+								<v-card flat>
+								<div class="bit-title"><bit-title title="业务"></bit-title></div>
+									<v-card outlined>
+										<v-card-text class="pa-2 pb-3 pt-1">
+											<v-row class="pa-0 ma-0">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
+												</v-col>
+											</v-row>
+										</v-card-text>
+									</v-card>
+								</v-card>
+							</div>
+							<div class="modules-div">
+								<v-card flat>
+									<div class="bit-title"><bit-title title="项目"></bit-title></div>
+									<!-- <div v-for="(jsxm, index) in jsxmData" :key="'index22_' + index"> -->
+										<v-card outlined >
+											<v-card-text class="pa-2 pb-3 pt-1">
+												<add-ress :edit="true" :area="{sheng:jsxmData.sheng,shi:jsxmData.shi,qx:jsxmData.qx}" @areaChange="areaChangeFn"></add-ress>
+												<v-row class="pa-0 ma-0">
+												
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxmData.xmmc" clearable auto-grow></bit-input></v-col>
+													
+												</v-row>
+											</v-card-text>
+										</v-card>
+									<!-- </div> -->
+								</v-card>
+							</div>
+							<div class="modules-div">
+								<v-card flat>
+								<div class="bit-title"><bit-title title="项目-白蚁防治和质量担保情况说明"></bit-title></div>
+									<div class="modules-content" >
+										<div style="margin-top: 10px;" v-for="(byzl, index) in zhlist" :key="'byzlIndex_' + index">
+											<v-card outlined>
+												<v-card-text class="pa-2 pb-3 pt-1">
+													<v-row class="pa-0 ma-0">
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="byzl.lh" auto-grow clearable></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="byzl.zl" auto-grow clearable></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="白蚁预防公共服务受理单号/合格证号" :disabled="!canEdit"  v-model="byzl.byyfggfwdh" auto-grow clearable></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="房屋质量担保企业全称" :disabled="!canEdit"  v-model="byzl.zldbqyqc" auto-grow clearable></bit-input></v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="房屋质量担保企业信用代码"  :disabled="!canEdit" v-model="byzl.zldbqyzjhm" auto-grow clearable></bit-input></v-col>
+													</v-row>
+												</v-card-text>
+											</v-card>
+										</div>
+									</div>
+								</v-card>
+							</div>
+					</v-form>
+				</div>
+				<!-- 15.预售节能 -->
+				<div class="pa-2" v-if="Step == 11">
+					<v-form ref="form" lazy-validation>
+							<div class="modules-div">
+								<v-card flat>
+								<div class="bit-title"><bit-title title="业务"></bit-title></div>
+									<v-card outlined>
+										<v-card-text class="pa-2 pb-3 pt-1">
+											<v-row class="pa-0 ma-0">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
+												</v-col>
+											</v-row>
+										</v-card-text>
+									</v-card>
+								</v-card>
+							</div>
+							<div class="modules-div">
+								<v-card flat>
+									<div class="bit-title"><bit-title title="项目"></bit-title></div>
+									<!-- <div v-for="(jsxm, index) in jsxmData" :key="'index24_' + index"> -->
+										<v-card outlined >
+											<v-card-text class="pa-2 pb-3 pt-1">
+												<add-ress :edit="true" :area="{sheng:jsxmData.sheng,shi:jsxmData.shi,qx:jsxmData.qx}" @areaChange="areaChangeFn"></add-ress>
+												<v-row class="pa-0 ma-0">
+													
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxmData.xmmc" clearable auto-grow></bit-input></v-col>
+													
+												</v-row>
+											</v-card-text>
+										</v-card>
+									<!-- </div> -->
+								</v-card>
+							</div>
+							
+							<div class="modules-div" >
+								<v-card flat>
+								<div class="bit-title"><bit-title title="建筑绿色设计"></bit-title></div>
+								<div style="margin-top: 10px;" v-for="(ysjn, index) in zhlist" :key="'ysjnIndex_' + index">
+									<v-card outlined>
+										<v-card-text class="pa-2 pb-3 pt-1">
+											<v-row class="pa-0 ma-0">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="ysjn.lh" auto-grow clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="ysjn.zl" auto-grow clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="绿色星级目标" :disabled="!canEdit" v-model="ysjn.lsxjmb" auto-grow clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="节能水平" :disabled="!canEdit"  v-model="ysjn.jnsp" auto-grow clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地污染防治情况" :disabled="!canEdit" v-model="ysjn.tdwrfzqk" auto-grow clearable></bit-input></v-col>
+											</v-row>
+										</v-card-text>
+									</v-card>
+								</div>
+								</v-card>
+							</div>
+							<div class="modules-content"></div>
+					</v-form>
+				</div>
 		<div class="pa-2" v-if="Step == 12">
 			<v-form ref="form" lazy-validation>
 					<div class="modules-div">
@@ -928,12 +1034,12 @@ import { nameExit } from '@/pages/apply/name';
 import addRess from '@/components/address/index.vue';
 import xsfa from '@/components/yushou/xsfa.vue';
 import dyqk from '@/components/yushou/dyqk.vue';
-import ysjn from '@/components/yushou/ysjn.vue';
-import yszldb from '@/components/yushou/yszldb.vue';
+// import ysjn from '@/components/yushou/ysjn.vue';
+// import yszldb from '@/components/yushou/yszldb.vue';
 import upLoad from '@/components/uploads/zjdata';
 import axios from 'axios';
 export default {
-	components: {addRess,upLoad,xsfa,dyqk,ysjn,yszldb},
+	components: {addRess,upLoad,xsfa,dyqk},
 	data() {
 		return {
 			nameExit,
@@ -1355,8 +1461,8 @@ export default {
 					}).catch(err=>{
 						
 					})
-					this.xzqhByBdcdyh(hxx.hdjdydm);
-					this.ywData  =  res1;
+					// this.xzqhByBdcdyh(hxx.hdjdydm);
+					// this.ywData  =  res1;
 					this.$loading.hide();
 					this.ifShow = true;
 				}).catch(async err => {
