@@ -6,7 +6,6 @@
 			dark
 			center-active
 			:centered="false"
-			:grow="$bit.deviceType=='PC'?false:true"
 			:prev-icon="undefined"
 			:next-icon="undefined"
 		  >
@@ -16,7 +15,7 @@
 						<span>1.业务</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_hd_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_hd_1" key="index_hd_1">
+					<v-tab-item class="px-4 py-3" value="tab_hd_1" key="index_hd_1">
 						<div class="modules-div">
 							<v-form ref="form_hd_1" lazy-validation>
 								<div class="modules-content">
@@ -40,7 +39,7 @@
 						<span>2.开发企业</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_kfqy_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_kfqy_1" key="index_kfqy_1">
+					<v-tab-item class="px-4 py-3" value="tab_kfqy_1" key="index_kfqy_1">
 						开发企业
 					</v-tab-item>
 				</template>
@@ -51,7 +50,7 @@
 						<span>3.项目</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_xm_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_xm_1" key="index_xm_1">
+					<v-tab-item class="px-4 py-3" value="tab_xm_1" key="index_xm_1">
 						项目
 					</v-tab-item>
 				</template>
@@ -62,7 +61,7 @@
 						<span>4.商品房</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_zh_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_zh_1" key="index_zh_1">
+					<v-tab-item class="px-4 py-3" value="tab_zh_1" key="index_zh_1">
 						商品房
 					</v-tab-item>
 				</template>
@@ -73,7 +72,7 @@
 						<span>5.进度</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_jd_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_jd_1" key="index_jd_1">
+					<v-tab-item class="px-4 py-3" value="tab_jd_1" key="index_jd_1">
 						进度
 					</v-tab-item>
 				</template>
@@ -84,7 +83,7 @@
 						<span>6.销售方式</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_xsfa_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_xsfa_1" key="index_xsfa_1">
+					<v-tab-item class="px-4 py-3" value="tab_xsfa_1" key="index_xsfa_1">
 						<xsfa :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></xsfa>
 					</v-tab-item>
 				</template>
@@ -95,7 +94,7 @@
 						<span>7.抵押情况</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_dyqk_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_dyqk_1" key="index_dyqk_1">
+					<v-tab-item class="px-4 py-3" value="tab_dyqk_1" key="index_dyqk_1">
 						<dyqk :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></dyqk>
 					</v-tab-item>
 				</template>
@@ -106,7 +105,7 @@
 						<span>8.价格备案情况</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_jg_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_jg_1" key="index_jg_1">
+					<v-tab-item class="px-4 py-3" value="tab_jg_1" key="index_jg_1">
 						价格备案情况
 					</v-tab-item>
 				</template>
@@ -117,7 +116,7 @@
 						<span>9.预售资金监管</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_zjjg_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_zjjg_1" key="index_zjjg_1">
+					<v-tab-item class="px-4 py-3" value="tab_zjjg_1" key="index_zjjg_1">
 						预售资金监管
 					</v-tab-item>
 				</template>
@@ -128,7 +127,7 @@
 						<span>10.物业服务</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_wy_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_wy_1" key="index_wy_1">
+					<v-tab-item class="px-4 py-3" value="tab_wy_1" key="index_wy_1">
 						物业服务
 					</v-tab-item>
 				</template>
@@ -139,7 +138,7 @@
 						<span>11.白蚁防治和质量责任承担</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_fzcd_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_fzcd_1" key="index_fzcd_1">
+					<v-tab-item class="px-4 py-3" value="tab_fzcd_1" key="index_fzcd_1">
 						白蚁防治和质量责任承担
 					</v-tab-item>
 				</template>
@@ -150,7 +149,7 @@
 						<span>12.预售节能环保</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_jnhb_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_jnhb_1" key="index_jnhb_1">
+					<v-tab-item class="px-4 py-3" value="tab_jnhb_1" key="index_jnhb_1">
 						预售节能环保
 					</v-tab-item>
 				</template>
@@ -161,7 +160,7 @@
 						<span>13.信息公开</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_xxgk_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_xxgk_1" key="index_xxgk_1">
+					<v-tab-item class="px-4 py-3" value="tab_xxgk_1" key="index_xxgk_1">
 						信息公开
 					</v-tab-item>
 				</template>
@@ -172,7 +171,7 @@
 						<span>14.预售行为承诺</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_xwcn_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_xwcn_1" key="index_xwcn_1">
+					<v-tab-item class="px-4 py-3" value="tab_xwcn_1" key="index_xwcn_1">
 						预售行为承诺
 					</v-tab-item>
 				</template>
@@ -183,7 +182,7 @@
 						<span>15.附件上传</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_fj_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_fj_1" key="index_fj_1">
+					<v-tab-item class="px-4 py-3" value="tab_fj_1" key="index_fj_1">
 						附件上传
 					</v-tab-item>
 				</template>
@@ -194,7 +193,7 @@
 						<span>15.合同</span>
 						<span class="bit-hidden">{{ initTabFn(`tab_ht_1`) }}</span>
 					</v-tab>
-					<v-tab-item value="tab_ht_1" key="index_ht_1">
+					<v-tab-item class="px-4 py-3" value="tab_ht_1" key="index_ht_1">
 						合同
 					</v-tab-item>
 				</template>
