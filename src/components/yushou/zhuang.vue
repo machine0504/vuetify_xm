@@ -20,7 +20,7 @@
                 <div >
                     <v-card outlined >
                         <v-card-text class="pa-2 pb-3 pt-1">
-                            <add-ress :edit="true" :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}" @areaChange="areaChangeFn"></add-ress>
+                            <add-ress :edit="true" :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}" ></add-ress>
                             <v-row class="pa-0 ma-0">
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"   v-model="data.jd_f.xmmc" clearable auto-grow></bit-input></v-col>
                             </v-row>
@@ -100,9 +100,12 @@
 </template>
 
 <script>
-import { formRules } from '@/common/validate-rules.js';
+
 import { nameExit } from '@/pages/apply/name';
+import { formRules,NOEmpty,mjRulesCanNull } from '@/common/validate-rules.js';
+import addRess from '@/components/address/index.vue';
 export default {
+     components: { addRess},
   name:"zhuang",
   props: {
 		data: {
@@ -133,6 +136,10 @@ export default {
 				{ text:'主建',value:'主建' },
 				{ text:'从建',value:'从建' },
 			],
+            validateRules: {
+				NOEmpty,
+				mjRulesCanNull,
+			},
 		};
 	},   
 }
