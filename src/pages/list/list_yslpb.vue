@@ -486,7 +486,7 @@ export default {
 			data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh; //业务序号细类
 			//将登人 
 			data.jd_gr = [];
-			await data.jd_gr.push(this.setSrf(this.jdrData))
+			// await data.jd_gr.push(this.setSrf(this.jdrData))
 				console.log(this.grInfo)
 				let kfqyInfo = {}
 				await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
@@ -496,6 +496,8 @@ export default {
 					kfqyInfo.dwlb = '开发企业'
 					kfqyInfo.grxx = [kfqyInfo.fddbr]
 					kfqyInfo.dwxh = null
+					kfqyInfo.grqch = this.grInfo.dwinfo.dwqch
+					kfqyInfo.grlb = '出让方'
 					
 					delete kfqyInfo.fddbr
 					delete kfqyInfo.js
