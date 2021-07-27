@@ -48,7 +48,13 @@ export default {
 			default: false
 		}
 	},
-	watch: {},
+	watch: {
+		area(nVal,oVal){
+			this.sheng = nVal.sheng?nVal.sheng+'':'';
+			this.shi = nVal.shi?nVal.shi+'':'';
+			this.qx = nVal.qx?nVal.qx+'':'';
+		}
+	},
 	created() {
 		this.cityData = this.provinceData[0].shiList;
 		this.areaData = this.cityData[0].qxList;

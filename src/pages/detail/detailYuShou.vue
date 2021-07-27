@@ -1403,7 +1403,7 @@ export default {
 					for(let i = 0; this.jdrData.length > i; i++){
 						if(this.jdrData[i].qllb == "所有权"){
 							this.jdgrNum++;
-							adwxx.grqch=this.jdrData[i].grqch;
+							adwxx.dwqch=this.jdrData[i].dwqch;
 							adwxx.zjlb=this.jdrData[i].zjlb;
 							adwxx.zjhm=this.jdrData[i].zjhm;
 						}
@@ -1423,7 +1423,7 @@ export default {
 						this.zxhItems=this.zhlist;
 						console.log('bbbb',this.zxhItems)
 						//this.getZjjgInfo(this.zhlist[i].zxh,this.zhlist[i]);
-						this.getZjjgxxByZh1Info(adwxx.grqch,this.zhlist[i].zxh,this.zhlist[i].zl,this.zhlist[i].zhdjdydm);
+						this.getZjjgxxByZh1Info(adwxx.dwqch,this.zhlist[i].zxh,this.zhlist[i].zl,this.zhlist[i].zhdjdydm);
 						
 						for(let l = 0; this.zhlist[i].hlist.length > l; l++){
 							for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
@@ -2258,7 +2258,7 @@ export default {
 							for(let i = 0; this.jdrData.length > i; i++){
 								if(this.jdrData[i].qllb == "所有权"){
 									this.jdgrNum++;
-									adwxx.grqch=this.jdrData[i].grqch;
+									adwxx.dwqch=this.jdrData[i].dwqch;
 									adwxx.zjlb=this.jdrData[i].zjlb;
 									adwxx.zjhm=this.jdrData[i].zjhm;
 								}
@@ -2277,7 +2277,7 @@ export default {
 								this.zhlist[i].hlist = a
 								this.zxhItems=this.zhlist;
 								console.log('bbbb',this.zxhItems)
-								this.getZjjgxxByZh1Info(adwxx.grqch,this.zhlist[i].zxh,this.zhlist[i].zl,this.zhlist[i].zhdjdydm);
+								this.getZjjgxxByZh1Info(adwxx.dwqch,this.zhlist[i].zxh,this.zhlist[i].zl,this.zhlist[i].zhdjdydm);
 								
 								for(let l = 0; this.zhlist[i].hlist.length > l; l++){
 									for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){

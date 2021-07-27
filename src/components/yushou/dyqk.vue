@@ -56,7 +56,7 @@
 					</template>
 				</bit-title>
 			</div>
-			<div v-for="(ql, index) in data.jd_ql.dyq" :key="'indexdyq_' + index">
+			<div v-for="(ql, index) in dyxxData" :key="'indexdyq_' + index">
 				<v-card flat>	
 					<v-card outlined>
 						<div class="del-btn-div">
@@ -128,24 +128,11 @@ export default {
 		return {
 			formRules,
 			nameExit,
-			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo'))
+			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			dyxxData:[]
 		};
 	},
-	watch: {
-		data:{
-			deep: true,
-			handler(nVal, oVal){
-				console.log(1)
-				this.data = nVal;
-			}
-		},
-		'data.yd_ql.dyq':{
-			deep: true,
-			handler(nVal, oVal){
-				console.log(nVal)
-			}
-		}
-	},
+	watch: {},
 	async mounted() {
 		if(this.data.jd_f.qx){
 			this.data.jd_f.sheng = (this.data.jd_f.qx+'').substring(0,2)+'0000';
@@ -164,9 +151,17 @@ export default {
 		canEdit() {
 			return true;
 		},
+		//获取预售许可的抵押情况
+		async getYsxkdyxxFn(){
+			
+		},
+		//保存预售许可的抵押情况
+		async saveYsxkdyxxFn(){
+			console.log()
+		},
 		//抵押情况添加
 		dyqkAddFn(){
-			this.data.jd_ql.dyq.push({
+			this.dyxxData.push({
 				dywfl:'1',
 				dyrqc:this.grInfo.dwinfo.dwqch
 			})
@@ -175,8 +170,8 @@ export default {
 		//抵押情况删除
 		dyqkDelFn(ql){
 			ql.sfyx = '0';
-			let delIndex = this.data.jd_ql.dyq.findIndex(val => val.sfyx && val.sfyx == '0');
-			this.data.jd_ql.dyq.splice(delIndex, delIndex>-1?1:0);
+			let delIndex = this.dyxxData.findIndex(val => val.sfyx && val.sfyx == '0');
+			this.dyxxData.splice(delIndex, delIndex>-1?1:0);
 			this.$forceUpdate()
 		}
 	}
