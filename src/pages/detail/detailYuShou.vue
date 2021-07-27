@@ -1373,11 +1373,11 @@ export default {
 					this.wybabm = {}
 					this.wyxpqy = {}
 					for (var i = 0; i < res1.jd_gr.length; i++) {
-						if(res1.jd_gr[i].grlb == '物管企业'){
+						if(res1.jd_gr[i].dwlb == '物管企业'){
 							this.wyfwqy = res1.jd_gr[i]
-						}else if(res1.jd_gr[i].grlb == '住建/房管'){
+						}else if(res1.jd_gr[i].dwlb == '住建/房管'){
 							this.wybabm = res1.jd_gr[i]
-						}else if(res1.jd_gr[i].grlb == '业主委员会'){
+						}else if(res1.jd_gr[i].dwlb == '业主委员会'){
 							this.wyxpqy = res1.jd_gr[i]
 						}
 						
