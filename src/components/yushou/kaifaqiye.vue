@@ -13,8 +13,8 @@
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="建设类别" :items="jslbOpts"
                                             itemText="text"
                                             itemValue="value" v-model='data.jslb'></bit-select></v-col>
-                                        <v-col v-if="data.jslb=='从建'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所属集团公司名称"  ></bit-input></v-col>
-                                        <v-col v-if="data.jslb=='从建'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所属集团公司信用代码" auto-grow></bit-input></v-col>
+                                        <!-- <v-col v-if="data.jslb=='从建'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所属集团公司名称"  ></bit-input></v-col>
+                                        <v-col v-if="data.jslb=='从建'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所属集团公司信用代码" auto-grow></bit-input></v-col> -->
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所占比例"  v-model='data.szbl'></bit-input></v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" disabled v-model="data.grqch"></bit-input></v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业统一信用代码" auto-grow disabled v-model="data.zjhm"></bit-input></v-col>

@@ -371,25 +371,29 @@ const pluginsFn = (versionType) => {
 									.then((res2) => {
 										res.cameraImage = "";
 										res.msg = '活体核验成功';
-										let msg='未获取到实名认证截图'
 										if (res2.data) {
-											if (res2.data.data) {
-												if (res2.data.data.base64Image) {
-													res.cameraImage = res2.data.data.base64Image;
-													resolve(res)
+											//响应成功
+											if(res2.data.code=='200'){
+												if(res2.data.data){
+													if(res2.data.data.base64Image){
+														res.cameraImage = res2.data.data.base64Image;
+														resolve(res)
+													}else{
+														reject('4.4.base64Image不存在!请重试')
+													}
 												}else{
-													reject(msg)
+													reject('3.3.data不能为null!请重试')
 												}
-											}else{
-												reject(msg)
+											}
+											else{
+												reject('2.2.'+res2.data.msg)
 											}
 										}else{
-											reject(msg)
+											reject('1.1.实名认证截图调用失败!请重试')
 										}
 									})
 									.catch((error) => {
-										let msg = '未获取到实名认证截图';
-										reject(msg)
+										reject(error)
 									});
 							} else if (res.code === CODE.VALID_TIME) {// 已⼈脸核验，且在有效期内
 								let Base64 = require('js-base64').Base64
@@ -402,25 +406,29 @@ const pluginsFn = (versionType) => {
 									.then((res2) => {
 										res.cameraImage = "";
 										res.msg = '活体核验成功';
-										let msg='未获取到实名认证截图'
 										if (res2.data) {
-											if (res2.data.data) {
-												if (res2.data.data.base64Image) {
-													res.cameraImage = res2.data.data.base64Image;
-													resolve(res)
+											//响应成功
+											if(res2.data.code=='200'){
+												if(res2.data.data){
+													if(res2.data.data.base64Image){
+														res.cameraImage = res2.data.data.base64Image;
+														resolve(res)
+													}else{
+														reject('4-4.base64Image不存在!请重试')
+													}
 												}else{
-													reject(msg)
+													reject('3-3.data不能为null!请重试')
 												}
-											}else{
-												reject(msg)
+											}
+											else{
+												reject('2-2.'+res2.data.msg)
 											}
 										}else{
-											reject(msg)
+											reject('1-1.实名认证截图调用失败!请重试')
 										}
 									})
 									.catch((error) => {
-										let msg = '未获取到实名认证截图';
-										reject(msg)
+										reject(error)
 									});
 							} else {
 								// 其他情况
