@@ -77,7 +77,7 @@
               $router.go(-1);
             }
           "
-          >去登录</v-btn
+          >返回</v-btn
         >
       </v-row>
       <v-row justify="center">
