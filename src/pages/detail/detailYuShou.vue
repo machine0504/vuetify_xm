@@ -1623,6 +1623,7 @@ export default {
 			if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxFn){
 				await this.$refs.dyqk.saveYsxkdyxxFn().then(async res=>{
 					await this.$api.saveData(this.ywData).then(async res => {
+						await this.$message.success('保存成功!');
 						await this.query_detail(res)
 					}).catch(async err => {
 						for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
@@ -1634,6 +1635,7 @@ export default {
 				})
 			}else{
 				await this.$api.saveData(this.ywData).then(async res => {
+					await this.$message.success('保存成功!');
 					await this.query_detail(res)
 				}).catch(async err => {
 					for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
@@ -1647,162 +1649,136 @@ export default {
 			//this.baocunInfo(callback,1) 
 		},
 		//提交业务
-		async savesubmitFn(callback) {
-			this.baocunInfo(callback,2) 
-		},
-		//保存
-		async baocunInfo(callback,parvalue) {
-			await document.activeElement.blur();
-			console.log("====parvalue",parvalue)
-			if (this.$refs.form.validate()) {
-				await this.$loading.show();
-			
-				if (callback == void 0) {
-					callback = () => {};
+		async savesubmitFn() {
+			//保存业务
+			await this.$loading.show();
+			console.log(this.ywData)
+			let aaa = JSON.parse(JSON.stringify(this.jdrDataz))
+			let r = 0;
+			console.log(aaa)
+			console.log(this.jdrDataz)
+			for (let i = 0; i < aaa[0].grxx.length; i++) {
+				// aaa[0].grxx[i].grxh=null;
+				// aaa[0].grxx[i].dwxh= null;
+				if(aaa[0].grxx[i].grlb == '项目负责人'){
+					r++;
 				}
-				// for(let i = 0;this.listData.jd_gr.length > i; i++){
-				// 	if(this.listData.jd_gr[i].qllb == "所有权"){
-				// 		let data = JSON.parse(JSON.stringify(this.listData.jd_gr[i]));
-				// 		for(let j = 0;this.listData.jd_gr.length > j; j++){
-				// 			if(data.grxh == this.listData.jd_gr[j].grxh){
-				// 				this.listData.jd_gr[j].grqch = data.grqch;
-				// 				this.listData.jd_gr[j].zjlb = data.zjlb;
-				// 				this.listData.jd_gr[j].zjhm = data.zjhm;
-				// 				this.listData.jd_gr[j].lxdh = data.lxdh;
-				// 				this.listData.jd_gr[j].wxno = data.wxno;
-				// 				this.listData.jd_gr[j].dwxh = data.dwxh;
-				// 			}
-				// 		}
-				// 	}
-				// }
-				
-				delete this.listData.jd_ql["dyq"]
-				delete this.listData.jd_ql["xzq"]
-				delete this.listData.jd_ql["yyq"]
-				for(let i = 0; this.jdgrNum > i; i++){
-					let data = JSON.parse(JSON.stringify(this.jdqlData[i]));
-					var syq = {}
-					syq.grqch = data.grqch;
-					syq.zjhm = data.zjhm;
-					syq.qllx = data.qllx;
-					syq.qlxz = data.qlxz;
-					syq.qllb = data.qllb;
-					syq.qljsrq = data.qljsrq;
-					syq.qlqsrq = data.qlqsrq;
-					syq.gyqk = data.gyqk;
-					//抵押信息
-					syq.djywzmzshm=data.djywzmzshm;
-					syq.pgjg=data.pgjg;
-					syq.cjjg=data.cjjg;
-					syq.wqqk=data.wqqk;
-					syq.sm=data.sm;
-					syq.fkfs=data.fkfs;
-					syq.htsxrq=data.htsxrq;
-					syq.htzzrq=data.htzzrq;
-					//预售统计
-					syq.bcysmj = this.bcysmj;
-					syq.bcysts = this.bcysts;
-					this.listData.jd_ql["syq"]=[]
-					this.listData.jd_ql["syq"].push(syq)
-				}
-				
-				
-				var a ;
-				for(let i = 0;this.listData.jd_gr.length > i; i++){
-					if(this.listData.jd_gr[i].qllb == "所有权"){
-						a = this.listData.jd_gr[i]
-					}
-				}
-				
-				this.listData.jd_f = this.jsxmData;
-				
-				let zlist = this.listData.jd_f.zhlist
-				
-				
-				for(let i = 0; zlist.length > i; i++){
-					console.log("楼房信息=====",this.listData.jd_f);
-					let hlist = [];
-					// zlist[i].xqyh = zlist[i].xq
-					for(let j = 0; zlist[i].hlist.length > j; j++){
-						for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
-							for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
-								hlist.push(zlist[i].hlist[j].c[k].h[l])
-							}
+			}
+			this.xmfzr.grxh = null;
+			this.xmfzr.dwxh = null;
+			this.xmfzr.grlb = '项目负责人'
+			for (var o = 0; o < this.ywData.jd_gr.length; o++) {
+				console.log(this.ywData.jd_gr[o])
+				console.log(this.ywData.jd_gr[o])
+				if(this.ywData.jd_gr[o].js && this.ywData.jd_gr[o].js == '出让方'){
+					if(r == 0){
+						this.xmfzr.grqch ? this.ywData.jd_gr[o].grxx.push(this.xmfzr) : '';
+						console.log("tianjia",this.ywData.jd_gr)
+					}else{
+						if(this.xmfzr.grqch == ''){
+							this.xmfzr = {}
+							this.ywData.jd_gr[o].grxx.pop()
+							console.log("pop",this.ywData.jd_gr)
+						}else{
+							this.ywData.jd_gr[o].grxx[2] = this.xmfzr
+							console.log("youcuanzai shuax ",this.ywData.jd_gr)
 						}
 					}
-					
-					zlist[i].hlist = hlist
 				}
-				this.listData.jd_f.zhlist = zlist;
-				
-				this.listData.jd_gr=[]
-				this.listData.jd_gr=JSON.parse(JSON.stringify(this.jdrDataz))
-				let r = 0;
-				console.log(this.listData.jd_gr)
-				console.log(this.jdrDataz)
-				for (let i = 0; i < this.listData.jd_gr[0].grxx.length; i++) {
-					this.listData.jd_gr[0].grxx[i].grxh=null;
-					this.listData.jd_gr[0].grxx[i].dwxh= null;
-					if(this.listData.jd_gr[0].grxx[i].grlb == '项目负责人'){
-						r++;
+			}
+			
+			
+			aaa[0].dwxh = null
+			let wy = 0;
+			let xp = 0;
+			let ba = 0;
+			for (var i = 0; i < this.ywData.jd_gr.length; i++) {
+				if(this.ywData.jd_gr[i].dwlb == '物管企业'){
+					wy++
+				}else if(this.ywData.jd_gr[i].dwlb == '业主委员会'){
+					xp++
+				}else if(this.ywData.jd_gr[i].dwlb == '住建/房管'){
+					ba++
+				}
+			}
+			let aa = []
+			if(this.wyfwqy.dwqch && this.wyfwqy.dwqch != null && wy==0){
+				this.wyfwqy.grlb = '物管企业'
+				this.wyfwqy.dwlb = '物管企业'
+				this.wyfwqy.zjlb = '统一社会信用代码'
+				aa.push(this.wyfwqy)
+				console.log("添加服务企业",aa)
+			} 
+			if(this.wybabm.dwqch && this.wybabm.dwqch != null && ba==0){
+				this.wybabm.grlb = '住建/房管'
+				this.wybabm.dwlb = '住建/房管'
+				this.wybabm.zjlb = '统一社会信用代码'
+				aa.push(this.wybabm)
+				console.log("添加备案部门",aa)
+			} 
+			if(this.wyxpqy.dwqch && this.wyxpqy.dwqch != null && xp==0){
+				this.wyxpqy.grlb = '业主委员会'
+				this.wyxpqy.dwlb = '业主委员会'
+				this.wyxpqy.zjlb = '统一社会信用代码'
+				aa.push(this.wyxpqy)
+				console.log("添加选聘",aa)
+			} 
+			for (var j = 0; j < aa.length; j++) {
+				this.ywData.jd_gr.push(aa[j])
+			}
+			
+			
+			this.ywData.jd_f = this.jsxmData;
+			
+			let zlist = this.zhlist
+			
+			
+			for(let i = 0; zlist.length > i; i++){
+				console.log("楼房信息=====",this.ywData);
+				let hlist = [];
+				// zlist[i].xqyh = zlist[i].xq
+				for(let j = 0; zlist[i].hlist.length > j; j++){
+					for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
+						for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
+							hlist.push(zlist[i].hlist[j].c[k].h[l])
+						}
 					}
 				}
-				this.xmfzr.grxh = null;
-				this.xmfzr.dwxh = null;
-				if(r == 0){this.xmfzr.grqch ? this.listData.jd_gr[0].grxx.push(this.xmfzr) : '';}
-				this.listData.zjr=[]
-				// this.listData.jd_gr.push(a)
-				this.listData.jd_gr[0].dwxh = null
-				this.wyfwqy.dwqch ? this.listData.jd_gr.push(this.wyfwqy) : '';
-				this.wybabm.dwqch ? this.listData.jd_gr.push(this.wybabm) : '';
-				this.wyxpqy.dwqch ? this.listData.jd_gr.push(this.wyxpqy) : '';
 				
-				
+				zlist[i].hlist = hlist
+			}
+			this.ywData.jd_f.zhlist = this.zhlist
 			
-			
-				
-			
-				
-				
-				
-				
-			
-				
-				
-				
-				
-				
-				
-			
-				
-				console.log("listData1111");
-				console.log(this.listData);
-			
-				
-				await this.$api.saveData(this.listData).then(async res => {
-						this.ywbh = res;
-						if(parvalue==1){
-							await this.$loading.show();
-							await this.query_Detail(res);
-						}
-						await this.$message.success('保存成功!');
-						callback();
-						
+			// this.ywData.jd_gr.shift()
+			//先保存抵押情况
+			if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxFn){
+				await this.$refs.dyqk.saveYsxkdyxxFn().then(async res=>{
+					await this.$api.saveData(this.ywData).then(async res => {
+						//await this.query_detail(res)
+						this.tiTiaoData();
 					}).catch(async err => {
-						for(let i = 0; this.listData.jd_f.zhlist.length > i; i++){
-							var a = this.$bit.housesGroupFn(this.listData.jd_f.zhlist[i].hlist).dy;
-							this.listData.jd_f.zhlist[i].hlist = a
+						for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
+							var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
+							this.ywData.jd_f.zhlist[i].hlist = a
 						}
 						await this.$loading.hide();
 					});
-					
-			} else {
-				// await this.$bit.scrollToErr();
-				await this.$scrollToError();
+				})
+			}else{
+				await this.$api.saveData(this.ywData).then(async res => {
+					//await this.query_detail(res)
+					this.tiTiaoData();
+				}).catch(async err => {
+					for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
+						var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
+						this.ywData.jd_f.zhlist[i].hlist = a
+					}
+					await this.$loading.hide();
+				});
 			}
+				
 		},
-		
-	 
+		 
 		//查询详细参数
 		async chaxunDetail(res1) {
 				
@@ -1896,22 +1872,20 @@ export default {
 			await document.activeElement.blur();
 			if (this.$refs.form.validate()) {
 				await this.$loading.show();
-				//保存
-				await this.saveFn(async () => {
-				    await this.$loading.hide();
-					await this.$bit.signature(this.ywbh).then(async res1=>{
-						await this.$loading.show();
+				//保存提交
+				this.savesubmitFn();
+				/* await this.saveFn(async () => {
 						this.tiTiaoData();
-					})
 				}).catch(async err=>{
 					await this.$loading.hide();
-				});
+				}); */
 			} else {
 				await this.$bit.scrollToErr();
 			}
 		},
 
 		async tiTiaoData(){
+			console.log("提交数据111111111111");
 			if(window.baseConfig.versionType.indexOf("盐城") !== -1){
 				await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh},{bitload:false}).then(async res1=>{
 					await this.$http.post('/jgdzqz/tlbcdzqzflowid',{
