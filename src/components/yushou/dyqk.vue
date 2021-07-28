@@ -68,7 +68,7 @@
 									<bit-select label="抵押权人是否同意办理预售许可证" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" item-text="dickey" item-value="dickey" v-model="ql.dyqrsftyblysxkz"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-date  label="抵押权人同意办理预售许可证的日期" date :today="false" auto-grow placeholder="请选择日期" v-model="ql.tyqrtyrq"></bit-date>
+									<bit-date  label="抵押权人同意办理预售许可证的日期" date :today="false" auto-grow placeholder="请选择日期" v-model="ql.dyqrtyrq"></bit-date>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-select label="抵押权人是否同意上市销售" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" item-text="dickey" item-value="dickey" v-model="ql.dyqrsftyssxs"></bit-select>
@@ -158,31 +158,24 @@ export default {
 		},
 		//获取预售许可的抵押情况
 		async getYsxkdyxxFn(callback){
-			// await this.$http.post('/v2/business/ysxk/queryYsxkdyxx',{ywbh:this.ywbh},{bitload:false}).then(async res=>{
-			// 	this.dyxxData = res.ysxkdyxx;
-			// 	if(callback){
-			// 		callback();
-			// 	}
-			// }).catch(async err=>{
-			// 	await this.$loading.show();
-			// })
-			setTimeout(async ()=>{
-					this.dyxxData = [];
-					if(callback){
-						callback();
-					}
-			},1000)
+			await this.$http.post('/v2/business/ysxk/queryYsxkdyxx',{ywbh:this.ywbh},{bitload:false}).then(async res=>{
+				this.dyxxData = res;
+				if(callback){
+					callback();
+				}
+			}).catch(async err=>{
+				await this.$loading.show();
+			})
 		},
 		//保存预售许可的抵押情况
 		async saveYsxkdyxxFn(){
 			return new Promise((resolve, reject)=>{
-				// this.$http.post('/v2/business/ysxk/queryYsxkdyxx',{ywbh:this.ywbh,ysxkdyxx:this.dyxxData},{bitload:false}).then(async res=>{
-				// 	resolve(res)
-				// }).catch(async err=>{
-				// 	await this.$loading.hide();
-				// 	reject(err)
-				// })
-				resolve()
+				this.$http.post('/v2/business/ysxk/saveYsxkdyxx',{ywbh:this.ywbh,ysxkdyxx:this.dyxxData},{bitload:false}).then(async res=>{
+					resolve(res)
+				}).catch(async err=>{
+					await this.$loading.hide();
+					reject(err)
+				})
 			})
 		},
 		//抵押情况添加

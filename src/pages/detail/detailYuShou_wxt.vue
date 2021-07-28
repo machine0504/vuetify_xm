@@ -95,7 +95,7 @@
 						<span class="bit-hidden">{{ initTabFn(`tab_dyqk_1`) }}</span>
 					</v-tab>
 					<v-tab-item class="px-4 py-3" value="tab_dyqk_1" key="index_dyqk_1">
-						<dyqk :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></dyqk>
+						<dyqk ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></dyqk>
 					</v-tab-item>
 				</template>
 				
@@ -332,7 +332,12 @@ export default {
 						str: `保存`,
 						color: '#FF9652',
 						fn: async () => {	
-							await this.saveFn();
+							if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxFn){
+								await this.$refs.dyqk.saveYsxkdyxxFn().then(async res=>{
+									await this.saveFn();
+								})
+							}
+							
 						}
 					},
 				]
