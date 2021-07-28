@@ -518,7 +518,7 @@ export default {
 						})
 						.then(res => {
 							if (res.dataList) {
-								console.log('a')
+								
 								let obj = {
 									imgSrc: res.dataList[0].imgBase64,
 									name: res.dataList[0].certificateType,
@@ -547,75 +547,76 @@ export default {
 				}, index * 100);
 			});
 			}else{
-            imgarrtwo.forEach((item, index) => {
-					this.$http
-						.post('/adiAllPost/dsj-dzzz-zzxz', {
-							CertificateHolderCode: this.grInfo.dwinfo.zjhm,
-							CertificateNumber: '', //证照编号
-							CertificateType: item
-						})
-						.then(res => {
-							
-							if (res.dataList) {
-								let obj = {
-									imgSrc: res.dataList[0].imgBase64,
-									name: res.dataList[0].certificateType,
-									certificateType: res.dataList[0].certificateType,
-									bdcdjdydm: res.dataList[0].certificateNumber,
-									fileFormat: 'img'
-								};
-								that.cardImgArr.push(obj);
+				imgarrtwo.forEach((item, index) => {
+						this.$http
+							.post('/adiAllPost/dsj-dzzz-zzxz', {
+								CertificateHolderCode: this.grInfo.dwinfo.zjhm,
+								CertificateNumber: '', //证照编号
+								CertificateType: item
+							})
+							.then(res => {
 								
-							}
-							numberIndex = numberIndex + 1;
-							if (numberIndex == 6) {
-								this.$loading.hide();
-							} else {
-								this.$loading.show();
-							}
-						})
-						.catch(err => {
-							numberIndex = numberIndex + 1;
-						});
-			});
+								if (res.dataList) {
+									let obj = {
+										imgSrc: res.dataList[0].imgBase64,
+										name: res.dataList[0].certificateType,
+										certificateType: res.dataList[0].certificateType,
+										bdcdjdydm: res.dataList[0].certificateNumber,
+										fileFormat: 'img'
+									};
+									that.cardImgArr.push(obj);
+									
+								}
+								numberIndex = numberIndex + 1;
+								if (numberIndex == 6) {
+									this.$loading.hide();
+								} else {
+									this.$loading.show();
+								}
+							})
+							.catch(err => {
+								numberIndex = numberIndex + 1;
+							});
+				});
+			    imgarr.forEach((item, index) => {
+				
+						this.$http
+							.post('/adiAllPost/dsj-dzzz-zzxz', {
+								CertificateHolderCode: this.grInfo.zjhm,
+								CertificateNumber: '', //证照编号
+								CertificateType: item
+							})
+							.then(res => {
+								if (res.dataList) {
+									console.log('a')
+									let obj = {
+										imgSrc: res.dataList[0].imgBase64,
+										name: res.dataList[0].certificateType,
+										certificateType: res.dataList[0].certificateType,
+										bdcdjdydm: res.dataList[0].certificateNumber,
+										fileFormat: 'img'
+									};
+									that.cardImgArr.push(obj);
+									
+								}
+								numberIndex = numberIndex + 1;
+							
+								if (numberIndex == 6) {
+									this.$loading.hide();
+								} else {
+									this.$loading.show();
+								}
+								
+							})
+							.catch(err => {
+								numberIndex = numberIndex + 1;
+								
+							});
+					}
+				);
+				
 			}
-			imgarr.forEach((item, index) => {
-			
-					this.$http
-						.post('/adiAllPost/dsj-dzzz-zzxz', {
-							CertificateHolderCode: this.grInfo.zjhm,
-							CertificateNumber: '', //证照编号
-							CertificateType: item
-						})
-						.then(res => {
-							if (res.dataList) {
-								console.log('a')
-								let obj = {
-									imgSrc: res.dataList[0].imgBase64,
-									name: res.dataList[0].certificateType,
-									certificateType: res.dataList[0].certificateType,
-									bdcdjdydm: res.dataList[0].certificateNumber,
-									fileFormat: 'img'
-								};
-								that.cardImgArr.push(obj);
-								
-							}
-							numberIndex = numberIndex + 1;
-						
-							if (numberIndex == 6) {
-								this.$loading.hide();
-							} else {
-								this.$loading.show();
-							}
-							
-						})
-						.catch(err => {
-							numberIndex = numberIndex + 1;
-							
-						});
-				}
-			);
-			
+				
 		},
          
 		//将base64转换成可以查看的pdf流
