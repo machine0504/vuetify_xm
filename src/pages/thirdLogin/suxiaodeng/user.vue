@@ -466,7 +466,10 @@ export default {
 			await http_noLoadingAndErrorMsg
 				.post('/adiAllPost/bdc-dzzz-zzxx', obj)
 				.then(res => {
-					this.cardImgArr = res.data;
+					if(res.data){
+                       this.cardImgArr = res.data;
+					}
+					
 				})
 				.catch(err => {
 					if (err.indexOf('未查询到相关的zs信息') > 0) {
@@ -501,8 +504,50 @@ export default {
 		//系统内部电子证照
 		async getimg() {
 			let numberIndex = 0;
-			this.cardList.forEach((item, index) => {
+			let that = this
+			let imgarr = ['婚姻登记电子证照','中华人民共和国居民身份证',]
+			let imgarrtwo =  [ '营业执照', '中华人民共和国房地产开发企业资质证书', '中华人民共和国建筑工程施工许可证',  '建设工程规划许可证']
+			if(this.userdwlb=='有房家庭'){
+              imgarr.forEach((item, index) => {
 				setTimeout(() => {
+					this.$http
+						.post('/adiAllPost/dsj-dzzz-zzxz', {
+							CertificateHolderCode: this.grInfo.zjhm,
+							CertificateNumber: '', //证照编号
+							CertificateType: item
+						})
+						.then(res => {
+							if (res.dataList) {
+								console.log('a')
+								let obj = {
+									imgSrc: res.dataList[0].imgBase64,
+									name: res.dataList[0].certificateType,
+									certificateType: res.dataList[0].certificateType,
+									bdcdjdydm: res.dataList[0].certificateNumber,
+									fileFormat: 'img'
+								};
+								that.cardImgArr.push(obj);
+								
+							}
+							numberIndex = numberIndex + 1;
+							if (numberIndex == 2) {
+								this.$loading.hide();
+							} else {
+								this.$loading.show();
+							}
+						})
+						.catch(err => {
+							numberIndex = numberIndex + 1;
+							if (numberIndex == 2) {
+								this.$loading.hide();
+							} else {
+								this.$loading.show();
+							}
+						});
+				}, index * 100);
+			});
+			}else{
+            imgarrtwo.forEach((item, index) => {
 					this.$http
 						.post('/adiAllPost/dsj-dzzz-zzxz', {
 							CertificateHolderCode: this.grInfo.dwinfo.zjhm,
@@ -510,6 +555,7 @@ export default {
 							CertificateType: item
 						})
 						.then(res => {
+							
 							if (res.dataList) {
 								let obj = {
 									imgSrc: res.dataList[0].imgBase64,
@@ -518,7 +564,8 @@ export default {
 									bdcdjdydm: res.dataList[0].certificateNumber,
 									fileFormat: 'img'
 								};
-								this.cardImgArr.push(obj);
+								that.cardImgArr.push(obj);
+								
 							}
 							numberIndex = numberIndex + 1;
 							if (numberIndex == 6) {
@@ -529,16 +576,48 @@ export default {
 						})
 						.catch(err => {
 							numberIndex = numberIndex + 1;
+						});
+			});
+			}
+			imgarr.forEach((item, index) => {
+			
+					this.$http
+						.post('/adiAllPost/dsj-dzzz-zzxz', {
+							CertificateHolderCode: this.grInfo.zjhm,
+							CertificateNumber: '', //证照编号
+							CertificateType: item
+						})
+						.then(res => {
+							if (res.dataList) {
+								console.log('a')
+								let obj = {
+									imgSrc: res.dataList[0].imgBase64,
+									name: res.dataList[0].certificateType,
+									certificateType: res.dataList[0].certificateType,
+									bdcdjdydm: res.dataList[0].certificateNumber,
+									fileFormat: 'img'
+								};
+								that.cardImgArr.push(obj);
+								
+							}
+							numberIndex = numberIndex + 1;
+						
 							if (numberIndex == 6) {
 								this.$loading.hide();
 							} else {
 								this.$loading.show();
 							}
+							
+						})
+						.catch(err => {
+							numberIndex = numberIndex + 1;
+							
 						});
-				}, index * 100);
-			});
+				}
+			);
+			
 		},
-
+         
 		//将base64转换成可以查看的pdf流
 		base64ToArrayBuffer(base64) {
 			let binary_string = window.atob(base64);
@@ -762,7 +841,9 @@ export default {
 							this.initUserDw();
 							this.showButtonUserFn();
 							this.init();
+							this.isActive  ='我的申请'
 							this.isshowTabdw = false;
+							this.isFirstImg = true
 							this.$refs.listScrollRef.style.left = 0;
 						});
 					}, 1000);
