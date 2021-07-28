@@ -44,7 +44,7 @@
           v-if="!cordovash && downUrl"
           >安卓app下载</a
         >
-        <v-btn text @click="forgetPassworld">找回密码</v-btn>
+        <v-btn text @click="forgetPassworld">忘记密码</v-btn>
       </v-row>
       <v-row class="mt-6" justify="center">
         <v-btn

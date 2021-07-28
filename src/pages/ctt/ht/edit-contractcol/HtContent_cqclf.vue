@@ -125,11 +125,11 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input required auto-grow label="房屋交付履行手续" v-model="htnr.fwlxsx.ycsjz" disabled></bit-input>
 										<template>
-										<v-checkbox v-model="htnr.fwlxsx.ycsjz" value="（一）" :label="fwjf1" dense style="margin-top: 0px"></v-checkbox>
-										<v-checkbox v-model="htnr.fwlxsx.ycsjz" value="（二）" :label="fwjf2" dense style="margin-top: 0px"></v-checkbox>
-										<v-checkbox v-model="htnr.fwlxsx.ycsjz" value="（三）" :label="fwjf3" dense style="margin-top: 0px"></v-checkbox>
-										<v-checkbox v-model="htnr.fwlxsx.ycsjz" value="（四）" :label="fwjf4" dense style="margin-top: 0px"></v-checkbox>
-										<v-checkbox v-model="htnr.fwlxsx.ycsjz" value="（五）" :label="fwjf5" dense style="margin-top: 0px"></v-checkbox>
+										<v-checkbox v-model="htnr.fwlxsxItem1.ycsjz" value="（一）" :label="fwjf1" dense style="margin-top: 0px" @change="checkItem1"></v-checkbox>
+										<v-checkbox v-model="htnr.fwlxsxItem2.ycsjz" value="（二）" :label="fwjf2" dense style="margin-top: 0px" @change="checkItem2"></v-checkbox>
+										<v-checkbox v-model="htnr.fwlxsxItem3.ycsjz" value="（三）" :label="fwjf3" dense style="margin-top: 0px" @change="checkItem3"></v-checkbox>
+										<v-checkbox v-model="htnr.fwlxsxItem4.ycsjz" value="（四）" :label="fwjf4" dense style="margin-top: 0px" @change="checkItem4"></v-checkbox>
+										<v-checkbox v-model="htnr.fwlxsxItem5.ycsjz" value="（五）" :label="fwjf5" dense style="margin-top: 0px" @change="checkItem5"></v-checkbox>
 										</template>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12">
@@ -244,6 +244,53 @@
 			// }
 		},
 		methods: {
+			//房屋交付手续
+			checkItem1(e){
+				if(e){
+					if(this.htnr.fwlxsx.ycsjz.indexOf(e)==-1){
+						this.htnr.fwlxsx.ycsjz+=e
+					}
+				}else{
+					console.log(this.htnr.fwlxsx.ycsjz)
+					this.htnr.fwlxsx.ycsjz=this.htnr.fwlxsx.ycsjz.replace(/（一）/,'')
+				}
+			},
+			checkItem2(e){
+				if(e){
+					if(this.htnr.fwlxsx.ycsjz.indexOf(e)==-1){
+						this.htnr.fwlxsx.ycsjz+=e
+					}
+				}else{
+					this.htnr.fwlxsx.ycsjz=this.htnr.fwlxsx.ycsjz.replace(/（二）/,'')
+				}
+			},
+			checkItem3(e){
+				if(e){
+					if(this.htnr.fwlxsx.ycsjz.indexOf(e)==-1){
+						this.htnr.fwlxsx.ycsjz+=e
+					}
+				}else{
+					this.htnr.fwlxsx.ycsjz=this.htnr.fwlxsx.ycsjz.replace(/（三）/,'')
+				}
+			},
+			checkItem4(e){
+				if(e){
+					if(this.htnr.fwlxsx.ycsjz.indexOf(e)==-1){
+						this.htnr.fwlxsx.ycsjz+=e
+					}
+				}else{
+					this.htnr.fwlxsx.ycsjz=this.htnr.fwlxsx.ycsjz.replace(/（四）/,'')
+				}
+			},
+			checkItem5(e){
+				if(e){
+					if(this.htnr.fwlxsx.ycsjz.indexOf(e)==-1){
+						this.htnr.fwlxsx.ycsjz+=e
+					}
+				}else{
+					this.htnr.fwlxsx.ycsjz=this.htnr.fwlxsx.ycsjz.replace(/（五）/,'')
+				}
+			},
 			reset() {
 				this.$refs.form_ycclf.reset();
 			},
