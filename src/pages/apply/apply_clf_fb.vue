@@ -172,7 +172,7 @@
 					<span class="bit-hidden">{{initTabFn(`tab_fj_1`)}}</span>
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
-					
+					 <up-load notitle :ywbh="this.$route.query.ywbh" :zjlbData="zjlbData" :ywxlxh="18701" ></up-load>
 				</v-tab-item>
 			</template>
 		</v-tabs>
@@ -188,12 +188,13 @@
 </template>
 
 <script>
+import upLoad from '@/components/uploads/zjdata';
 import { formRules } from '@/common/validate-rules.js';
 import scan from '@/components/modules/scan.vue';
 import btn from '@/components/modules/btn';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: {btn,scan},
+	components: {btn,scan,upLoad},
     name:'apply_clf_fb',
     data(){
         return {
@@ -224,6 +225,8 @@ export default {
 				faren:{},
 				jingjiren:{},
 
+				zjlbData:[]
+
 				
         }
     },
@@ -234,6 +237,7 @@ export default {
 		this.ywbh = this.$route.query.ywbh
 		//获取回显信息
 	    await this.initYw()
+		await this.getFileList()
 		this.btnTypeFn()
 		},
 	methods:{
@@ -270,6 +274,15 @@ export default {
 			 })
 			 return 
 		 },
+		 //获取上传附件的信息
+		 getFileList(){
+			return new Promise((resolve,reject)=>{
+				this.$http.get('/file/getYwZjLb/upload?ywbh='+this.$route.query.ywbh+'').then(res=>{
+					this.zjlbData = res.total;
+					resolve()
+				})
+			})
+		},
 		//二维码关闭按钮
         async close(data){
 			this.qianZiScan=data
