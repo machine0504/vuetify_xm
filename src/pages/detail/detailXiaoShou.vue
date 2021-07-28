@@ -7,17 +7,17 @@
 					<v-tab :value="0">1.业务</v-tab>
 					<v-tab :value="1">2.开发企业</v-tab>
 					<v-tab :value="2">3.项目</v-tab>
-					<v-tab :value="3">4.商品房</v-tab>
+					<v-tab :value="3">4.幢</v-tab>
 					<v-tab :value="4">5.进度</v-tab>
 					<v-tab :value="5">6.销售方式</v-tab>
 					<v-tab :value="6">7.抵押情况</v-tab>
 					<v-tab :value="7">8.价格备案情况</v-tab>
 					<v-tab :value="8">9.预售资金监管</v-tab>
 					<v-tab :value="9">10.物业服务</v-tab>
-					<v-tab :value="10">11.白蚁防治和质量责任承担</v-tab>
-					<v-tab :value="11">12.预售节能环保</v-tab>
-					<v-tab :value="12">13.信息公开</v-tab>
-					<v-tab :value="13">14.预售行为承诺</v-tab>
+					<!-- <v-tab :value="10">11.白蚁防治和质量责任承担</v-tab> -->
+					<v-tab :value="11">11.预售节能环保</v-tab>
+					<v-tab :value="12">12.信息公开</v-tab>
+					<v-tab :value="13">13.预售行为承诺</v-tab>
 					
 				</v-tabs>
 			</div>
@@ -45,25 +45,30 @@
 			</div>
 			
 			<!-- 企业 -->
-			<div class="pa-2" v-show="Step == 1">
+			<div class="pa-2 paddingbox" v-show="Step == 1">
 				<kaifaqiye :ywbh="ywbh" :ywdy="ywdy"  :data="kaifaqiye"  :fr='fr' :dlr='dlr' :fzr='fzr'></kaifaqiye>
 			</div>
 			<!-- 项目 -->
-			<div class="pa-2" v-show="Step == 2">
+			<div class="pa-2 paddingbox" v-show="Step == 2">
 				<xiangmu :ywbh="ywbh" :ywdy="ywdy" :data="ywData"></xiangmu>
 			</div>
 			<!-- 幢 -->
-			<div class="pa-2" v-show="Step == 3">
+			<div class="pa-2 paddingbox" v-show="Step == 3">
 				<zhuang :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit'></zhuang>
 			</div>
 			<!-- 进度 -->
 			<div class="pa-2 paddingbox" v-show="Step == 4">
 				<jingdu :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit'></jingdu>
 			</div>
-			<!-- 销售方式 -->
+		
 			<!-- 6.销售计划 -->
 			<div class="pa-4" v-show="Step == 5">
 				<xsfa :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></xsfa>
+			</div>
+
+			<!-- 6.预售资金监管 -->
+			<div class="pa-4 paddingbox" v-show="Step == 8">
+				<zijin :ywbh="ywbh" :ywdy="ywdy" :data="ywData"></zijin>
 			</div>
 
 
@@ -92,8 +97,9 @@ import xiangmu from '@/components/yushou/xiangmu.vue';
 //import upLoad from '@/components/uploads/zjdata';
 import zhuang from '@/components/yushou/zhuang';
 import jingdu from '@/components/yushou/jingdu';
+import zijin from '@/components/yushou/zijin';
 export default {
-	components: { kaifaqiye,xiangmu,zhuang,jingdu,xsfa},
+	components: { kaifaqiye,xiangmu,zhuang,jingdu,xsfa,zijin},
     name:'xiaoshoufangan',
 	data(){
 		return {
@@ -109,96 +115,147 @@ export default {
 			//三个角色
 			fr:{},
 			dlr:{},
-			fzr:{},
+			fzr:{
+				grlb:"项目负责人",
+			},
 			kaifaqiye:{},
 
 			//销售方案需要的对象
 			dwinfoData:{},
 		}
 	},
-	mounted(){
+	async mounted(){
 		this.$loading.show();
         this.ywbh = this.$route.query.ywbh
-		this.init(()=>{
-              this.xzqhByBdcdyh(this.ywData.jd_f.zhlist[0].hlist[0].hdjdydm)
-		})
+		await this.getYwdy()
+		await this.getDanwei()
+		await this.init()
+		await this.xzqhByBdcdyh(this.ywData.jd_f.zhlist[0].hlist[0].hdjdydm)
+		await this.getZjjgxxByZh1Info()
+
+		this.ifShow = false
 	},
 	methods:{
-		async init(callback){
+		init(){
+			
 			//先获取业务定义
-			await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
-					this.ywdy = res;
-					if (this.ywdy.ywxl.length == 0) {
-						this.ywdy.ywxl.push(this.ywdy.ywdy);
-					}
-					this.selectYwxl = this.ywdy.ywdy.ywdyxh;
-					if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.hddy.xtmc == '一体化' ){
-						this.canEdit = true;
-					}else{
-						this.canEdit = false;
-					}
-				}).catch(async err => {
-					
-				});
-			//再获取详情
-			await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
-                this.ywxh = res.ywxh;
-				this.ywbh = res.ywbh;
-				this.ywData  =  res
-				
+			return new Promise((reslove,reject)=>{
+				this.$loading.show()
+				 
+			
+				//再获取详情
+				this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
+					this.ywxh = res.ywxh;
+					this.ywbh = res.ywbh;
+					this.ywData  =  res
 
-				//开发企业页签数据处理
-				let showfzr = false
-				this.ywData.jd_gr.forEach(item=>{
-					if(item.qllb=='所有权'&&item.dwlb!='销售企业'){
-						this.kaifaqiye = item
-						item.grxx.forEach(itemt=>{
-							if(itemt.grlb == '法定代表人'){
-								this.fr = itemt
-							}
-							if(itemt.grlb=='委托代理人'){
-								this.dlr = itemt
-							}
-							if(itemt.grlb == '项目负责人'){
-								showfzr = true
-								this.fzr = itemt}
-						})
-					}
-				})
-				if(!showfzr){
+					//开发企业页签数据处理
+					let showfzr = false
 					this.ywData.jd_gr.forEach(item=>{
 						if(item.qllb=='所有权'&&item.dwlb!='销售企业'){
-							item.grxx.push(this.fzr)
+							this.kaifaqiye = item
+							item.grxx.forEach(itemt=>{
+								console.log(itemt)
+								if(itemt.grlb == '法定代表人'){
+									this.fr = itemt
+								}
+								if(itemt.grlb=='法定代理人'){
+									this.dlr = itemt
+								}
+								if(itemt.grlb == '项目负责人'){
+									showfzr = true
+									this.fzr = itemt}
+							})
 						}
 					})
-				}
-				if(callback){
-					callback()
-				}
+					if(!showfzr){
+						this.ywData.jd_gr.forEach(item=>{
+							if(item.qllb=='所有权'&&item.dwlb!='销售企业'){
+								item.grxx.push(this.fzr)
+							}
+						})
+					}
+					this.$loading.hide()
+					reslove()
+				})
+			})
+			
+		},
+		//获取ywdy
+		getYwdy(){
+			return new Promise((reslove,reject)=>{
+                this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
+						this.ywdy = res;
+						if (this.ywdy.ywxl.length == 0) {
+							this.ywdy.ywxl.push(this.ywdy.ywdy);
+						}
+						this.selectYwxl = this.ywdy.ywdy.ywdyxh;
+						if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.hddy.xtmc == '一体化' ){
+							this.canEdit = true;
+						}else{
+							this.canEdit = false;
+						}
+						reslove()
+				})
+			})
+		},
+		//获取单位信息
+        getDanwei(){
+			return new Promise((reslove,reject)=>{
+                this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
+					this.dwinfoData = res ? res : {};
+					reslove()
+				})
 			})
 		},
 		//获取省市县
 		 xzqhByBdcdyh(bdcdjdydm){
-			 this.$api.xzqhByBdcdyh({bdcdyh:bdcdjdydm}).then(res=>{
-					if(this.ywData.jd_f.qx&&this.ywData.jd_f.qx.length==6&&typeof +this.ywData.jd_f.qx == 'number'){
-						this.ywData.jd_f.sheng = this.jsxmData.qx.substring(0,2)+'0000';
-						this.ywData.jd_f.shi = this.jsxmData.qx.substring(0,4)+'00';
-						this.ywData.jd_f.qx = this.jsxmData.qx.substring(0,6)+'';
-					}else{
-						this.ywData.jd_f.sheng = res.sh1dm?res.sh1dm:'';
-						this.ywData.jd_f.shi = res.sh2dm?res.sh2dm:'';
-						this.ywData.jd_f.qx = res.qxdm?res.qxdm:'';
-					}
-		     	this.ifShow = false
-				this.$loading.hide()
-			}).catch(err=>{
-				
+			return new Promise((reslove,reject)=>{
+                this.$loading.show()
+				this.$api.xzqhByBdcdyh({bdcdyh:bdcdjdydm}).then(res=>{
+						if(this.ywData.jd_f.qx&&this.ywData.jd_f.qx.length==6&&typeof +this.ywData.jd_f.qx == 'number'){
+							this.ywData.jd_f.sheng = this.ywData.jd_f.qx.substring(0,2)+'0000';
+							this.ywData.jd_f.shi = this.ywData.jd_f.qx.substring(0,4)+'00';
+							this.ywData.jd_f.qx = this.ywData.jd_f.qx.substring(0,6)+'';
+						}else{
+							this.ywData.jd_f.sheng = res.sh1dm?res.sh1dm:'';
+							this.ywData.jd_f.shi = res.sh2dm?res.sh2dm:'';
+							this.ywData.jd_f.qx = res.qxdm?res.qxdm:'';
+						}
+					
+					reslove()
+					this.$loading.hide()
+				})
 			})
+			
 		},
-
+		
+        //获取资金监管协议
+		getZjjgxxByZh1Info(){
+			return new Promise((reslove,reject)=>{
+                let sendPost={
+				"dwqch": this.grInfo.dwinfo.dwqch,
+				"zxh":this.ywData.jd_f.zhlist[0].zxh,
+				"zl":this.ywData.jd_f.zhlist[0].zl,
+			}
+			this.$loading.show()
+			 this.$http.post("getZjjgxxByZh1Info", sendPost).then(async res => {
+				console.log("读取资金监管参数=====res",res);
+				if(res){
+					this.ywData.jd_f.zjjgyhqch = res.zjjgyhqch;
+					this.ywData.jd_f.jgzjzh = res.jgzjzh;
+					this.ywData.jd_f.jgxybh = res.jgxybh;
+				}
+				reslove()
+				this.$loading.hide();
+				})
+			})
+			
+		},
 		submitFn(){},
 
 		saveFn(){
+			 this.$loading.show()
 			 this.$api.saveData(this.ywData).then(res=>{
 				 this.init()
 			 })
