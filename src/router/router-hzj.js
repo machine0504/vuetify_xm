@@ -117,7 +117,7 @@ export default [
 		}
 	},
 	{
-		path: '/detailYuShouqiansan',
+		path: '/detailXiaoShou',
 		name: 'detailXiaoShou',
 		component: () => import('@/pages/detail/detailXiaoShou'),
 		meta: {
