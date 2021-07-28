@@ -353,7 +353,7 @@
 			
 			<!-- 7.抵押 -->
 			<div class="pa-2" v-show="Step == 6">
-				<dyqk :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></dyqk>
+				<dyqk ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></dyqk>
 			</div>
 
 			<!-- 8.价格 -->
@@ -1619,15 +1619,31 @@ export default {
 			this.ywData.jd_f.zhlist = this.zhlist
 			
 			// this.ywData.jd_gr.shift()
-			await this.$api.saveData(this.ywData).then(async res => {
-				await this.query_detail(res)
-			}).catch(async err => {
-				for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
-					var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
-					this.ywData.jd_f.zhlist[i].hlist = a
-				}
-				await this.$loading.hide();
-			});
+			//先保存抵押情况
+			if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxFn){
+				await this.$refs.dyqk.saveYsxkdyxxFn().then(async res=>{
+					await this.$api.saveData(this.ywData).then(async res => {
+						await this.query_detail(res)
+					}).catch(async err => {
+						for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
+							var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
+							this.ywData.jd_f.zhlist[i].hlist = a
+						}
+						await this.$loading.hide();
+					});
+				})
+			}else{
+				await this.$api.saveData(this.ywData).then(async res => {
+					await this.query_detail(res)
+				}).catch(async err => {
+					for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
+						var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
+						this.ywData.jd_f.zhlist[i].hlist = a
+					}
+					await this.$loading.hide();
+				});
+			}
+			
 			//this.baocunInfo(callback,1) 
 		},
 		//提交业务
