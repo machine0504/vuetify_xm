@@ -1371,14 +1371,6 @@ let translateBaseData = (data,htlx) => {
         }else if(htcolResult.sfcdfs=="由甲乙双方按规定各自承担"){
             htcolResult.sfcdfs="（三）"
         }
-        // if(htcolResult.fwlxsx.length>0){
-        //     console.log(1234,htcolResult.fwlxsx)
-        //     let data=''
-        //     htcolResult.fwlxsx.forEach(v=>{
-        //         data+=v+'，'
-        //     }) 
-        //     htcolResult.fwlxsx=data
-        // }
         if(htcolResult.jfwyzr!=""){
             if(htcolResult.jfwyzr=='其它'){
                 htcolResult.jfwyzr='2'

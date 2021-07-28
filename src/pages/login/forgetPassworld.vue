@@ -77,7 +77,7 @@
               $router.go(-1);
             }
           "
-          >暂不找回</v-btn
+          >去登录</v-btn
         >
       </v-row>
       <v-row justify="center">
@@ -211,7 +211,12 @@ export default {
                   //存到vuex
                   res3.userinfo.dqdwlb = res3.dqdwlb[0].dwlb;
                   await this.$store.commit("userInfo/set", res3);
-                  await this.$router.replace("/index");
+                  //判断是否是苏小登忘记密码
+                  if(this.$route.query.sxd){
+                    await this.$router.replace("/govlogintuser");
+                  }else{
+                    await this.$router.replace("/index");
+                  }
                 });
               });
             });
