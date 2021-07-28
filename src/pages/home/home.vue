@@ -686,7 +686,7 @@ export default {
         this.shzt=res[0].zt
     });
       if (e.dwinfo !== undefined) {
-        if (e.dwinfo.dwlb === "住建/房管") {
+        if (e.dwinfo.dwlb === "住建/房管"||e.dwinfo.dwlb === "行政审批局") {
           await this.$http
             .post("/qx/tree/getGrantMenus", {
               xtmc: this.$xtmc,
