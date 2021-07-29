@@ -15,9 +15,9 @@
 					<v-tab :value="8">9.预售资金监管</v-tab>
 					<v-tab :value="9">10.物业服务</v-tab>
 					<!-- <v-tab :value="10">11.白蚁防治和质量责任承担</v-tab> -->
-					<v-tab :value="11">11.预售节能环保</v-tab>
-					<v-tab :value="12">12.信息公开</v-tab>
-					<v-tab :value="13">13.预售行为承诺</v-tab>
+					<v-tab :value="10">11.预售节能环保</v-tab>
+					<v-tab :value="11">12.信息公开</v-tab>
+					<v-tab :value="12">13.预售行为承诺</v-tab>
 					
 				</v-tabs>
 			</div>
@@ -66,9 +66,28 @@
 				<xsfa :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></xsfa>
 			</div>
 
-			<!-- 6.预售资金监管 -->
+			<!-- 7.抵押 -->
+			<div class="pa-2" v-show="Step == 6">
+				<dyqk ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></dyqk>
+			</div>
+            <!-- 价格备案情况 -->
+			<!-- <div>
+                <jiagebeian :ywbh="ywbh" :ywdy="ywdy" :data="ywData"></jiagebeian>
+			</div> -->
+			
+			<!-- 8.预售资金监管 -->
 			<div class="pa-4 paddingbox" v-show="Step == 8">
-				<zijin :ywbh="ywbh" :ywdy="ywdy" :data="ywData"></zijin>
+				<zijin :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData"></zijin>
+			</div>
+
+			<!-- 9.物业服务 -->
+			<div class="pa-4 paddingbox" v-show="Step == 9">
+				<wuyefuwu :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData" :wyfwqy='wyfwqy' :wybabm='wybabm' :wyxpqy='wyxpqy' ></wuyefuwu>
+			</div>
+
+			<!-- 11.预售节能环保 -->
+			<div class="pa-4 paddingbox" v-show="Step == 10">
+				<jieneng :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData"  ></jieneng>
 			</div>
 
 
@@ -91,15 +110,19 @@
 <script>
 import { nameExit } from '@/pages/apply/name';
 import xsfa from '@/components/yushou/xsfa.vue';
-//import dyqk from '@/components/yushou/dyqk.vue';
+import dyqk from '@/components/yushou/dyqk.vue';
 import kaifaqiye from '@/components/yushou/kaifaqiye.vue';
 import xiangmu from '@/components/yushou/xiangmu.vue';
 //import upLoad from '@/components/uploads/zjdata';
 import zhuang from '@/components/yushou/zhuang';
 import jingdu from '@/components/yushou/jingdu';
 import zijin from '@/components/yushou/zijin';
+import wuyefuwu from '@/components/yushou/wuyefuwu';
+import jieneng from '@/components/yushou/jieneng';
+//import jiagebeian from '@/components/yushou/jiagebeian';
+import Vue from 'vue'
 export default {
-	components: { kaifaqiye,xiangmu,zhuang,jingdu,xsfa,zijin},
+	components: { kaifaqiye,xiangmu,zhuang,jingdu,xsfa,zijin,wuyefuwu,jieneng,dyqk},
     name:'xiaoshoufangan',
 	data(){
 		return {
@@ -113,8 +136,12 @@ export default {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             
 			//三个角色
-			fr:{},
-			dlr:{},
+			fr:{
+				grlb: "法定代表人"
+			},
+			dlr:{
+				grlb: "法定代理人"
+			},
 			fzr:{
 				grlb:"项目负责人",
 			},
@@ -122,6 +149,27 @@ export default {
 
 			//销售方案需要的对象
 			dwinfoData:{},
+
+			//物业服务需要
+			qqwygl:'',
+			wybabm:{
+				dwlb:"住建/房管",
+				grlb:"住建/房管",
+				zjlb:"统一社会信用代码",
+				js:"住建/房管"
+			},
+			wyxpqy:{
+				dwlb:"业主委员会",
+				grlb:"业主委员会",
+				zjlb:"统一社会信用代码",
+				js:"住建/房管"
+			},
+			wyfwqy:{
+				dwlb:"物管企业",
+				grlb:"物管企业",
+				zjlb:"统一社会信用代码",
+				js:"住建/房管"
+			}
 		}
 	},
 	async mounted(){
@@ -151,11 +199,13 @@ export default {
 
 					//开发企业页签数据处理
 					let showfzr = false
+					let showfr = false
+					let showdlr = false
 					this.ywData.jd_gr.forEach(item=>{
-						if(item.qllb=='所有权'&&item.dwlb!='销售企业'){
+						if(item.qllb=='所有权'&&item.js=='出让方'){
 							this.kaifaqiye = item
 							item.grxx.forEach(itemt=>{
-								console.log(itemt)
+								
 								if(itemt.grlb == '法定代表人'){
 									this.fr = itemt
 								}
@@ -167,14 +217,53 @@ export default {
 									this.fzr = itemt}
 							})
 						}
+						if(item.dwlb == '物管企业'){
+							this.wyfwqy = item
+						}
+						if(item.dwlb == '住建/房管'){
+							this.wybabm = item
+						} 
+						if(item.dwlb == '业主委员会'){
+							this.wyxpqy = item
+						}
 					})
+					
+					//判断是否存在 项目负责人 法定代理人  法定代表人
 					if(!showfzr){
-						this.ywData.jd_gr.forEach(item=>{
-							if(item.qllb=='所有权'&&item.dwlb!='销售企业'){
-								item.grxx.push(this.fzr)
-							}
-						})
+						this.kaifaqiye.grxx.push(this.fzr)
 					}
+					if(!showfr){
+						this.kaifaqiye.grxx.push(this.fr)
+					}
+					if(!showdlr){
+						this.kaifaqiye.grxx.push(this.dlr)
+					}
+					
+					//幢数据处理
+					for(let i = 0; this.ywData.jd_f.length > i; i++){
+						let a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
+				
+						this.zhlist[i].hlist = a
+						
+						
+						
+						for(let l = 0; this.ywData.jd_f.zhlist[i].hlist.length > l; l++){
+							for(let j = 0; this.ywData.jd_f.zhlist[i].hlist[l].c.length > j; j++){
+								for(let k = 0;this.ywData.jd_f.zhlist[i].hlist[l].c[j].h.length > k; k++){
+									Vue.set(this.ywData.jd_f.zhlist[i].hlist[l].c[j].h[k],"chooseFang",false);
+									Vue.set(this.ywData.jd_f.zhlist[i].hlist[l].c[j].h[k],"choose","true");
+									Vue.set(this.ywData.jd_f.zhlist[i].hlist[l].c[j].h[k],"syq","true");
+									this.bcysts++;
+									this.bcysmj += this.zhlist[i].hlist[l].c[j].h[k].jzmj;
+								}
+							}
+							this.danyuanIndex[i]=0
+							this.allChoose[i]=false
+						}
+					}
+							
+				
+					
 					this.$loading.hide()
 					reslove()
 				})
@@ -256,6 +345,22 @@ export default {
 
 		saveFn(){
 			 this.$loading.show()
+			 
+			 //判断是否存在以下三中企业
+			 let dw = ''
+			 this.ywData.jd_gr.forEach(item=>{
+                dw = dw + item.dwlb
+			 })
+			 if(dw.indexOf('物管企业')<0){
+				 this.ywData.jd_gr.push(this.wyfwqy)
+			 }
+			 if(dw.indexOf('住建/房管')<0){
+				 this.ywData.jd_gr.push(this.wybabm)
+			 }
+			  if(dw.indexOf('住建/房管')<0){
+				 this.ywData.jd_gr.push(this.wyxpqy)
+			 }
+
 			 this.$api.saveData(this.ywData).then(res=>{
 				 this.init()
 			 })

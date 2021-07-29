@@ -389,16 +389,20 @@ export default {
 			let returnData = [];
 			this.listData.forEach(zh=>{
 				if(zh.lpb){
+					let ysZh = Object.assign({},zh);
+					delete ysZh.hList;
+					delete ysZh.lpb;
+					delete ysZh.sfyx;
 					zh.lpb.dy.forEach(dy=>{
 						dy.c.forEach(c=>{
 							c.h.forEach(h=>{
+								let ysH = Object.assign({},h);
+								delete ysH.sfyx;
 								if(h.sfyx=='1'){
 									let zhIndex = returnData.findIndex(val=>{return val.zxh==zh.zxh});
 									console.log(zhIndex)
 									let hObj = {
-										choose: "true",
-										chooseFang:true,
-										...h
+										...ysH
 									}
 									if(zhIndex>-1){
 										let hIndex = returnData[zhIndex].hlist.findIndex(val=>{return val.hdjdydm==zh.hdjdydm});
@@ -410,7 +414,7 @@ export default {
 									}else{
 										returnData.push({
 											hlist:[hObj],
-											...zh
+											...ysZh
 										})
 									}
 								}

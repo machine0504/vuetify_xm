@@ -137,7 +137,7 @@
 										<v-card outlined >
 											<v-card-text class="pa-2 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="土地使用权取得方式"  v-model="jsxmData.qdfs" :items="$selectList.qlxz" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="土地使用权取得方式" :disabled="!canEdit" v-model="jsxmData.qdfs" :items="$selectList.qlxz" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="占地面积（平米）" :disabled="!canEdit" v-model="jsxmData.zdmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地用途" :disabled="!canEdit" v-model="jsxmData.tdyt" clearable :rules="formRules.NOEmpty" auto-grow></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地挂牌设计要点文件编号" :disabled="!canEdit" v-model="jsxmData.tdgpsjydwjbh" clearable ></bit-input></v-col>
@@ -722,7 +722,7 @@
 							<!-- <div v-for="(jsxm, index) in jsxmData" :key="'inde20_' + index"> -->
 								<v-card outlined >
 									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="true" :area="{sheng:jsxmData.sheng,shi:jsxmData.shi,qx:jsxmData.qx}" @areaChange="areaChangeFn"></add-ress>
+										<add-ress :edit="canEditFn()" :area="{sheng:jsxmData.sheng,shi:jsxmData.shi,qx:jsxmData.qx}" @areaChange="areaChangeFn"></add-ress>
 										<v-row class="pa-0 ma-0">
 											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"  v-model="jsxmData.xmmc" clearable auto-grow :disabled="!canEdit"></bit-input></v-col>
@@ -798,7 +798,7 @@
 									<!-- <div v-for="(jsxm, index) in jsxmData" :key="'index22_' + index"> -->
 										<v-card outlined >
 											<v-card-text class="pa-2 pb-3 pt-1">
-												<add-ress :edit="true" :area="{sheng:jsxmData.sheng,shi:jsxmData.shi,qx:jsxmData.qx}" @areaChange="areaChangeFn"></add-ress>
+												<add-ress :edit="canEditFn()" :area="{sheng:jsxmData.sheng,shi:jsxmData.shi,qx:jsxmData.qx}" @areaChange="areaChangeFn"></add-ress>
 												<v-row class="pa-0 ma-0">
 												
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxmData.xmmc" clearable auto-grow></bit-input></v-col>
@@ -855,7 +855,7 @@
 									<!-- <div v-for="(jsxm, index) in jsxmData" :key="'index24_' + index"> -->
 										<v-card outlined >
 											<v-card-text class="pa-2 pb-3 pt-1">
-												<add-ress :edit="true" :area="{sheng:jsxmData.sheng,shi:jsxmData.shi,qx:jsxmData.qx}" @areaChange="areaChangeFn"></add-ress>
+												<add-ress :edit="canEditFn()" :area="{sheng:jsxmData.sheng,shi:jsxmData.shi,qx:jsxmData.qx}" @areaChange="areaChangeFn"></add-ress>
 												<v-row class="pa-0 ma-0">
 													
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxmData.xmmc" clearable auto-grow></bit-input></v-col>
