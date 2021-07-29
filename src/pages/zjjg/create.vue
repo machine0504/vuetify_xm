@@ -286,7 +286,7 @@
 										<v-card-text class="pa-1 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select
+													<!-- <bit-select
 														:disabled="!canEditFn()"
 														label="开发贷款银行全称"
 														v-model="dkyh.dwqch"
@@ -296,7 +296,17 @@
 														itemValue="dwqch"
 														returnItem
 														noDefault
-													></bit-select>
+													></bit-select> -->
+													<bit-autocomplete
+														:disabled="!canEditFn()"
+														label="开发贷款银行全称"
+														auto-grow
+														v-model="dkyh.dwqch"
+														@change="kfdkyhChangeFn(arguments,dkyh)"
+														:items="yhList"
+														itemText="dwqch"
+														itemValue="dwqch"
+														></bit-autocomplete>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input :disabled="!canEditFn()" uppercase auto-grow label="开发贷款金额" suffix="元" v-model="dkyh.cjjg"></bit-input>
@@ -343,7 +353,7 @@
 										<v-card-text class="pa-1 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-													<bit-select
+													<!-- <bit-select
 														:disabled="!canEditFn()"
 														label="按揭贷款银行全称"
 														v-model="dkyh.dwqch"
@@ -353,7 +363,17 @@
 														itemValue="dwqch"
 														returnItem
 														noDefault
-													></bit-select>
+													></bit-select> -->
+													<bit-autocomplete
+														:disabled="!canEditFn()"
+														label="按揭贷款银行全称"
+														auto-grow
+														v-model="dkyh.dwqch"
+														@change="ajdkyhChangeFn(arguments,dkyh)"
+														:items="yhList"
+														itemText="dwqch"
+														itemValue="dwqch"
+														></bit-autocomplete>
 												</v-col>
 
 											</v-row>
@@ -548,11 +568,12 @@ export default {
 						});
 					});
 					await this.$api.queryDwListInfoByDwlb({ dwlb: '银行' }).then(async res => {
-						res.forEach(async val => {
-							await this.$api.getDwInfo({ dwqch: val.dwqch, zjhm: val.zjhm ? val.zjhm : '' }, { errorHandle: false }).then(res1 => {
-								this.yhList.push({ ...val, ...res1 });
-							});
-						});
+						// res.forEach(async val => {
+						// 	await this.$api.getDwInfo({ dwqch: val.dwqch, zjhm: val.zjhm ? val.zjhm : '' }, { errorHandle: false }).then(res1 => {
+						// 		this.yhList.push({ ...val, ...res1 });
+						// 	});
+						// });
+						this.yhList = res;
 						if (callback) {
 							callback();
 						}
@@ -883,6 +904,7 @@ export default {
 									str: `保存`,
 									color: '#FF9652',
 									fn: async () => {
+										console.log(this.ywData)
 										await this.saveDataFn(async () => {
 											await this.$loading.hide();
 											await this.$confirm('保存成功', [
@@ -1059,9 +1081,10 @@ export default {
 		},
 		//开发贷款银行
 		kfdkyhChangeFn(arg,dkyh) {
-			dkyh.dwxh = arg[1].dwxh;
-			dkyh.zjlb = arg[1].zjlb;
-			dkyh.zjhm = arg[1].zjhm;
+			console.log(arg,dkyh)
+			// dkyh.dwxh = arg[1].dwxh;
+			// dkyh.zjlb = arg[1].zjlb;
+			// dkyh.zjhm = arg[1].zjhm;
 		},
 		kfdkyhAddFn(){
 			this.ywData.yd_f.kfdkyh.push({
@@ -1081,9 +1104,9 @@ export default {
 		},
 		//按揭贷款银行
 		ajdkyhChangeFn(arg,dkyh) {
-			dkyh.dwxh = arg[1].dwxh;
-			dkyh.zjlb = arg[1].zjlb;
-			dkyh.zjhm = arg[1].zjhm;
+			// dkyh.dwxh = arg[1].dwxh;
+			// dkyh.zjlb = arg[1].zjlb;
+			// dkyh.zjhm = arg[1].zjhm;
 		},
 		ajdkyhAddFn(){
 			this.ywData.yd_f.ajdkyh.push({

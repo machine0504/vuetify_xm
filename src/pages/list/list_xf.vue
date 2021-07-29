@@ -261,6 +261,12 @@ export default {
 							this.searchData.grqch = '';
 							this.searchData.zjhm = '';
 							this.searchData.hdjdydm = '';
+							// this.searchData.grqch = '温若愚';
+							// this.searchData.zjhm = '130982199603219313';
+							// this.searchData.hdjdydm = '320703207005GB00363F00030014';
+							// this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+							// this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+							// this.searchData.hdjdydm = '320703207005GB00363F00030014';
 						}
 					}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 						if(this.ywdy.hddy.hdczqllb=='抵押权'){
@@ -355,7 +361,7 @@ export default {
 				}
 			});
 		},
-		//获取数据
+		//获取数据 
 		async getListDataFn(btnFn){
 			let url;
 			url = '/spxf/business/house/list';

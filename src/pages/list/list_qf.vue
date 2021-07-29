@@ -353,6 +353,7 @@ export default {
 				return false;
 			}
 			await this.$loading.show();
+			this.pageData.currPageNo = 1;
 			await this.getListDataFn1();
 		},
 		//跳转楼盘表
