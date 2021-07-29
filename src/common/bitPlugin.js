@@ -341,6 +341,11 @@ const pluginsFn = (versionType) => {
 	//盐城市 我的盐城
 	if (versionType.indexOf('盐城') != -1) {
 		let APPID = '9defdb75a1504f7390ff07c5ac180915';//政企号appid
+		let Base64 = require('js-base64').Base64
+		let data = {};
+		data.appId = APPID;
+		//手机号码
+		data.mobileNo = Base64.encode(JSON.parse(storage.getItem('_userinfo')).lxdh)
 		//人脸识别
 		plugins.bitKyc = async (kycObj) => {
 			return new Promise(async (resolve, reject) => {
@@ -361,13 +366,9 @@ const pluginsFn = (versionType) => {
 								NOT_SUPPORT: -2
 							}
 							if (res.code === CODE.SUCCESS) {// ⼈脸核验成功
-								let Base64 = require('js-base64').Base64
-								let data = {};
-								data.appId = APPID;
-								//手机号码
-								data.mobileNo = Base64.encode(JSON.parse(storage.getItem('_userinfo')).lxdh)
 								//获取人脸认证图片
-								axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
+								if(data.mobileNo){
+									axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
 									.then((res2) => {
 										res.cameraImage = "";
 										res.msg = '活体核验成功';
@@ -386,7 +387,7 @@ const pluginsFn = (versionType) => {
 												}
 											}
 											else{
-												reject('2.2.'+res2.data.msg)
+												reject('2.2.'+res2.data.msg+'/'+data.mobileNo)
 											}
 										}else{
 											reject('1.1.实名认证截图调用失败!请重试')
@@ -395,14 +396,13 @@ const pluginsFn = (versionType) => {
 									.catch((error) => {
 										reject(error)
 									});
+								}else{
+									reject('1.0.手机号获取失败'+'/'+data.mobileNo)
+								}
 							} else if (res.code === CODE.VALID_TIME) {// 已⼈脸核验，且在有效期内
-								let Base64 = require('js-base64').Base64
-								let data = {};
-								data.appId = APPID;
-								//手机号码
-								data.mobileNo = Base64.encode(JSON.parse(storage.getItem('_userinfo')).lxdh)
-								//获取人脸认证图片
-								axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
+								if(data.mobileNo){
+									//获取人脸认证图片
+									axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
 									.then((res2) => {
 										res.cameraImage = "";
 										res.msg = '活体核验成功';
@@ -421,7 +421,7 @@ const pluginsFn = (versionType) => {
 												}
 											}
 											else{
-												reject('2-2.'+res2.data.msg)
+												reject('2-2.'+res2.data.msg+'/'+data.mobileNo)
 											}
 										}else{
 											reject('1-1.实名认证截图调用失败!请重试')
@@ -430,6 +430,9 @@ const pluginsFn = (versionType) => {
 									.catch((error) => {
 										reject(error)
 									});
+								}else{
+									reject('1-0.手机号获取失败'+'/'+data.mobileNo)
+								}
 							} else {
 								// 其他情况
 								let msg = '活体核验失败';
