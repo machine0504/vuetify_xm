@@ -534,6 +534,7 @@ export default {
 			// 	return false;
 			// }
 			if(!this.searchData.grqch||!this.searchData.zjhm){
+				this.pageData.currPageNo = 1;
 				await this.searchFn({grqch:'',zjhm:''})
 			}else{
 				await this.getDwListByZjhmFn(this.searchData);
@@ -695,6 +696,7 @@ export default {
 				this.dwlistData = this.$bit.objArrayUniqueFn(arr,['grqch','zjhm']);
 				console.log(arr,this.dwlistData)
 				if(this.dwlistData.length==1){
+					this.pageData.currPageNo = 1;
 					this.searchFn(this.dwlistData[0]);
 				}else if(this.dwlistData.length>1){
 					this.dwlistDialog = true;
