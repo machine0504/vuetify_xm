@@ -341,13 +341,13 @@ const pluginsFn = (versionType) => {
 	//盐城市 我的盐城
 	if (versionType.indexOf('盐城') != -1) {
 		let APPID = '9defdb75a1504f7390ff07c5ac180915';//政企号appid
-		let Base64 = require('js-base64').Base64
-		let data = {};
-		data.appId = APPID;
-		//手机号码
-		data.mobileNo = Base64.encode(JSON.parse(storage.getItem('_userinfo')).lxdh)
 		//人脸识别
 		plugins.bitKyc = async (kycObj) => {
+			let Base64 = require('js-base64').Base64
+			let data = {};
+			data.appId = APPID;
+			//手机号码
+			data.mobileNo = Base64.encode(JSON.parse(storage.getItem('_userinfo')).lxdh)
 			return new Promise(async (resolve, reject) => {
 				// 人脸识别
 				if (sc.isYCSMT()) {//我的盐城平台
