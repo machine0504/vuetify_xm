@@ -70,6 +70,7 @@ export default {
 				this.shareUrl = codeUrl;
 			}else{
 				this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;
+				console.log(this.shareUrl)
 			}
 			let timer = setTimeout(async ()=>{
 				clearTimeout(timer);
