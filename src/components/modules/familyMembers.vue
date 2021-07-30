@@ -199,7 +199,6 @@ export default {
 		//添加配偶
 		async addSpouseFn(){
 			if(this.dwid&&this.dwqch){
-				console.log(this.dwid,this.dwqch)
 				let shareConfig={
 					config3: `请配偶用APP扫描此二维码,加入家庭`
 				}
