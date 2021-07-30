@@ -104,7 +104,7 @@
 				</template>
 				<!-- 坐落 -->
 				<template v-slot:item.zl="{ item }">
-					<template v-if="item.sjywmc.indexOf('资金监管')!=-1">
+					<template v-if="item.sjywmc.indexOf('资金监管')!=-1||item.sjywmc.indexOf('预售许可')!=-1||item.sjywmc.indexOf('预售方案')!=-1">
 						<span>{{item.zzl}}</span>
 					</template>
 					<template v-else>

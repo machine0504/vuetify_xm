@@ -458,6 +458,14 @@ export default [ {
 		}
 	},
 	{
+		path: '/detail_dtcs',
+		name: 'detail_dtcs',
+		component: ( ) => import( '@/pages/dtyqcs/detail_dtcs' ),
+		meta: {
+			keepAlive: true,
+		}
+	},
+	{
 		path: '/detailYuShou_wxt',
 		name: 'detailYuShou_wxt',
 		component: ( ) => import( '@/pages/detail/detailYuShou_wxt' ),
