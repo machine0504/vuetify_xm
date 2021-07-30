@@ -105,6 +105,7 @@ export default {
     },
     methods:{
         initceshi(){
+            this.$loading.show()
         let a =  window.location.href.split('//')[1].split('/')[0]
         let arrhref =''
         if( window.location.href.split('//')[1].split('/')[0]=='localhost:8080'){
@@ -116,7 +117,8 @@ export default {
                 responseType: 'arraybuffer'
                 })
                 .then(res => {
-                    console.log(res.data)
+                    this.$loading.hide()
+                    
                 this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
                     data: res.data
                 });
