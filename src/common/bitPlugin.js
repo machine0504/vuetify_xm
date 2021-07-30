@@ -13,8 +13,10 @@ const pluginsFn = (versionType) => {
 			return new Promise((resolve, reject) => {
 				if (window.cordova) {
 					window.cordova.plugins.KYCPlugin.kyc(kycObjData, function (res) {
-						JSON.parse(res).cameraImage = JSON.parse(res).data.image.image_best
-						resolve(JSON.parse(res))
+						let resobj=JSON.parse(res)
+						resobj.cameraImage=''
+						resobj.cameraImage = resobj.data.image.image_best
+						resolve(resobj)
 					}, function (err) {
 						reject(err);
 					})
@@ -73,20 +75,20 @@ const pluginsFn = (versionType) => {
 				Vue.prototype.$message.error('请在app中分享')
 			}
 		},
-			//清除缓存
-			plugins.bitCacheClear = async () => {
-				return new Promise((resolve, reject) => {
-					if (window.CacheClear) {
-						window.CacheClear(res => {
-							resolve(res);
-						}, err => {
-							reject(err);
-						})
-					} else {
-						reject('window.CacheClear 不存在');
-					}
-				})
-			}
+		//清除缓存
+		plugins.bitCacheClear = async () => {
+			return new Promise((resolve, reject) => {
+				if (window.CacheClear) {
+					window.CacheClear(res => {
+						resolve(res);
+					}, err => {
+						reject(err);
+					})
+				} else {
+					reject('window.CacheClear 不存在');
+				}
+			})
+		}
 
 	}
 

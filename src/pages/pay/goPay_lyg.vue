@@ -362,8 +362,9 @@ export default {
                     let url='http://222.189.10.17:54879/zrr/templates/csfw/wdlyg/wdlygzlf/skxx.html?'
                     let parm=`ythywid=${this.ywbh}`
                     let p=encodeURIComponent(`${parm}`)
+                    // window.location.href=url+p
                     window.bitPlugins.bitWebView(`${url+p}`)
-                    console.log(url+p);
+                    // console.log(url+p);
                 }
                 else{
                     let url = 'http://222.189.10.17:54879/zrr/templates/csfw/wdlyg/wdlygclf/clfsb.html?';
