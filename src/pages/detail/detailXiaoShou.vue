@@ -62,18 +62,18 @@
 			</div>
 		
 			<!-- 6.销售计划 -->
-			<div class="pa-4" v-show="Step == 5">
+			<div class="pa-4 paddingbox" v-show="Step == 5">
 				<xsfa :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></xsfa>
 			</div>
 
 			<!-- 7.抵押 -->
-			<div class="pa-2" v-show="Step == 6">
-				<dyqk ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></dyqk>
+			<div class="pa-2 paddingbox" v-show="Step == 6">
+				<dyqk  ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></dyqk>
 			</div>
             <!-- 价格备案情况 -->
-			<!-- <div>
-                <jiagebeian :ywbh="ywbh" :ywdy="ywdy" :data="ywData"></jiagebeian>
-			</div> -->
+			<div class="pa-4 paddingbox" v-show="Step == 7">
+                <jiagebeian ref="jiagebeian" v-if='!ifShow' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit'></jiagebeian>
+			</div>
 			
 			<!-- 8.预售资金监管 -->
 			<div class="pa-4 paddingbox" v-show="Step == 8">
@@ -119,10 +119,10 @@ import jingdu from '@/components/yushou/jingdu';
 import zijin from '@/components/yushou/zijin';
 import wuyefuwu from '@/components/yushou/wuyefuwu';
 import jieneng from '@/components/yushou/jieneng';
-//import jiagebeian from '@/components/yushou/jiagebeian';
+import jiagebeian from '@/components/yushou/jiagebeian';
 import Vue from 'vue'
 export default {
-	components: { kaifaqiye,xiangmu,zhuang,jingdu,xsfa,zijin,wuyefuwu,jieneng,dyqk},
+	components: { kaifaqiye,xiangmu,zhuang,jingdu,xsfa,zijin,wuyefuwu,jieneng,dyqk,jiagebeian},
     name:'xiaoshoufangan',
 	data(){
 		return {
@@ -134,7 +134,9 @@ export default {
 			ifShow:true,
 			nameExit,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
-            
+            hdjdydm:'',
+			danyuanIndex:[],
+			allChoose:[],
 			//三个角色
 			fr:{
 				grlb: "法定代表人"
@@ -178,7 +180,7 @@ export default {
 		await this.getYwdy()
 		await this.getDanwei()
 		await this.init()
-		await this.xzqhByBdcdyh(this.ywData.jd_f.zhlist[0].hlist[0].hdjdydm)
+		await this.xzqhByBdcdyh(this.hdjdydm)
 		await this.getZjjgxxByZh1Info()
 
 		this.ifShow = false
@@ -193,10 +195,11 @@ export default {
 			
 				//再获取详情
 				this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
+					this.ifShow = true
 					this.ywxh = res.ywxh;
 					this.ywbh = res.ywbh;
 					this.ywData  =  res
-
+                    console.log(this.ywData)
 					//开发企业页签数据处理
 					let showfzr = false
 					let showfr = false
@@ -240,29 +243,7 @@ export default {
 					}
 					
 					//幢数据处理
-					for(let i = 0; this.ywData.jd_f.length > i; i++){
-						let a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
-				
-						this.zhlist[i].hlist = a
-						
-						
-						
-						for(let l = 0; this.ywData.jd_f.zhlist[i].hlist.length > l; l++){
-							for(let j = 0; this.ywData.jd_f.zhlist[i].hlist[l].c.length > j; j++){
-								for(let k = 0;this.ywData.jd_f.zhlist[i].hlist[l].c[j].h.length > k; k++){
-									Vue.set(this.ywData.jd_f.zhlist[i].hlist[l].c[j].h[k],"chooseFang",false);
-									Vue.set(this.ywData.jd_f.zhlist[i].hlist[l].c[j].h[k],"choose","true");
-									Vue.set(this.ywData.jd_f.zhlist[i].hlist[l].c[j].h[k],"syq","true");
-									this.bcysts++;
-									this.bcysmj += this.zhlist[i].hlist[l].c[j].h[k].jzmj;
-								}
-							}
-							this.danyuanIndex[i]=0
-							this.allChoose[i]=false
-						}
-					}
-							
-				
+					this.hdjdydm = this.ywData.jd_f.zhlist[0].hlist[0].hdjdydm
 					
 					this.$loading.hide()
 					reslove()
@@ -341,9 +322,11 @@ export default {
 			})
 			
 		},
-		submitFn(){},
+		submitFn(){
 
-		saveFn(){
+		},
+
+		async saveFn(){
 			 this.$loading.show()
 			 
 			 //判断是否存在以下三中企业
@@ -360,10 +343,29 @@ export default {
 			  if(dw.indexOf('住建/房管')<0){
 				 this.ywData.jd_gr.push(this.wyxpqy)
 			 }
-
-			 this.$api.saveData(this.ywData).then(res=>{
-				 this.init()
-			 })
+            if(this.$refs.jiagebeian){
+				 this.$refs.jiagebeian.savezhuang()
+			}
+            if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxFn){
+				await this.$refs.dyqk.saveYsxkdyxxFn().then(async res=>{
+					await this.$api.saveData(this.ywData).then(async res => {
+						await this.init()
+						this.ifShow = false
+					}).catch(async err => {
+						await this.$loading.hide();
+						this.ifShow = false
+					});
+				})
+			}else{
+				await this.$api.saveData(this.ywData).then(async res => {
+					await this.init()
+					this.ifShow = false
+				}).catch(async err => {
+					await this.$loading.hide();
+					this.ifShow = false
+				});
+			}
+			 
 		},
 	}
 }
@@ -378,6 +380,7 @@ export default {
 		margin-right: auto;
 		width: 100%;
 		bottom: 0px;
+		z-index:1000;
 	}
 	overflow-y: scroll;
 	margin-top: 30px;
