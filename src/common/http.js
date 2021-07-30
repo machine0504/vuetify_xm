@@ -105,11 +105,23 @@ service.interceptors.response.use(async response => {
 	if (response.config&&response.config.url && response.config.url.endsWith('.json')) {
 		return Promise.resolve(response.data);
 	} else {
-		let res = response.data
+		let res = response.data;
 		if (res.type == 'success') {
 			if (response.config['bitload']) {
 				await Vue.prototype.$loading.hide();
 			}
+			//事件处理
+			if(response.config['handlerEvent']){
+				if(response.config['handlerEvent']=='ycxzqh'){
+					//20210730 盐城：如果亭湖区(320902)、开发区(320913)和盐都区(320903)的不动产登记单元代码的第7位是5，则区县名称为“盐南新区(320982)”。
+					let dmArr = ['320902','320913','320903'];
+					if(dmArr.indexOf(response.data.data.qxdm+'')>-1&&(JSON.parse(response.config['data']).bdcdyh+'').substring(6,7)=='5'){
+						res.data.qxdm = 320982;
+						res.data.qxmc = '盐南新区';
+					}
+				}
+			}
+			
 			if(res.data){
 				return Promise.resolve(res.data);
 			}else{
