@@ -447,5 +447,14 @@ export default [ {
 		meta: {
 			auth: true
 		}
+	},
+	{
+		path: '/detail_dtcs',
+		name: 'detail_dtcs',
+		component: ( ) => import( '@/pages/dtyqcs/detail_dtcs' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
 	}
 ]
