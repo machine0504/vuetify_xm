@@ -123,7 +123,8 @@
               text
               @click="getYCmarry(up.wjmc, up.wjxh, index)"
               v-if="
-                versionType.indexOf('盐城') !== -1 &&
+                (versionType.indexOf('盐城') !== -1 ||
+                versionType.indexOf('宝鸡测试') !== -1)&&
                 zjSet(up.wjmc) &&
                 uploadEdit&&zjEdit(up.wjmc)
               "

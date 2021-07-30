@@ -326,7 +326,8 @@ export default {
           // } else {
           //   this.$message.error(res.msg);
           // }
-          alert(JSON.stringify(res))
+          alert(res.cameraImage)
+          alert(res.msg)
           this.$message.success("核验成功");
         })
         .catch((err) => {
