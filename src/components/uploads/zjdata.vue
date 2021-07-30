@@ -36,39 +36,38 @@
                 (grInfo.dqdwlb.indexOf('资规') != -1 ||
                   grInfo.dqdwlb.indexOf('住建') != -1) &&
                 $bit.deviceType == 'PC' &&
+                uploadEdit&&
                 !carmerShow &&
                 versionType.indexOf('盐城') == -1&&versionType.indexOf('北海') == -1
               "
               >使用高拍仪</v-btn
             >
-            <v-btn icon color="primary" @click="refresh">
+            <!-- <v-btn icon color="primary" @click="refresh">
               <v-icon>mdi-cached</v-icon>
-            </v-btn>
+            </v-btn> -->
           </template>
         </bit-title>
       </div>
-    <template v-if="$bit.deviceType != 'PC'">
+    <template v-if="$bit.deviceType != 'PC'&&uploadEdit">
       <v-btn
         icon
         color="primary"
         @click="refresh"
-        v-if="notitle"
-        style="position: fixed; top: 130px; right: 30px"
+        style="position: fixed; top: 140px; right: 30px"
       >
         <v-icon>mdi-cached</v-icon>
       </v-btn>
     </template>
-    <template v-if="$bit.deviceType == 'PC'">
+    <template v-if="$bit.deviceType == 'PC'&&uploadEdit">
       <v-tooltip bottom>
         <template v-slot:activator="{ on, attrs }">
           <v-icon
             color="primary"
             @click="refresh"
-            v-if="notitle"
             dark
             v-bind="attrs"
             v-on="on"
-            style="position: fixed; top: 130px; right: 70px"
+            style="position: fixed; top: 140px; right: 70px"
           >
             mdi-cached
           </v-icon>
@@ -76,17 +75,16 @@
         <span>刷新</span>
       </v-tooltip>
     </template>
-    <template  v-if="$bit.deviceType == 'PC'&&grInfo.dqdwlb.indexOf('资规')==-1&&grInfo.dqdwlb.indexOf('住建')==-1">
+    <template  v-if="$bit.deviceType == 'PC'&&grInfo.dqdwlb.indexOf('资规')==-1&&grInfo.dqdwlb.indexOf('住建')==-1&&uploadEdit">
       <v-tooltip bottom>
         <template v-slot:activator="{ on, attrs }">
           <v-icon
             color="primary"
             @click="scanUpload"
-            v-if="notitle"
             v-bind="attrs"
             v-on="on"
             dark
-            style="position: fixed; top: 130px; right: 30px"
+            style="position: fixed; top: 140px; right: 30px"
           >
             mdi-cellphone-android
           </v-icon>
@@ -125,7 +123,8 @@
               text
               @click="getYCmarry(up.wjmc, up.wjxh, index)"
               v-if="
-                versionType.indexOf('盐城') !== -1 &&
+                (versionType.indexOf('盐城') !== -1 ||
+                versionType.indexOf('宝鸡测试') !== -1)&&
                 zjSet(up.wjmc) &&
                 uploadEdit&&zjEdit(up.wjmc)
               "
@@ -257,6 +256,7 @@ export default {
     },
   },
   async created() {
+    console.log(this.$bit.deviceType)
     await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
       this.modulesData = await this.$bit.modulesDataFn(res);
     });

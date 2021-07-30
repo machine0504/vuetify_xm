@@ -10,30 +10,30 @@
 						<v-card outlined>
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									  <bit-select required label="成交方式" v-model="htnr.cjfs.ycsjz" :items="cjfs" :rules="formRules.NOEmpty" @change="cjfschange"></bit-select>
 									</v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.cjfs.ycsjz=='经纪成交'">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.cjfs.ycsjz=='经纪成交'">
 									  <bit-input required auto-grow label="居间服务合同编号" v-model="htnr.jjfwhtbh.ycsjz"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									  <bit-select required label="抵押情况" v-model="htnr.dyqk.ycsjz" :items="dyqk" :rules="formRules.NOEmpty" @change="dyqkchange"></bit-select>
 									</v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dyqk.ycsjz=='该房屋已设定抵押权'">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dyqk.ycsjz=='该房屋已设定抵押权'">
 									  <bit-date required auto-grow date :today="false" label="抵押注销日期" v-model="htnr.dyzxrq.ycsjz" :rules="formRules.NOEmpty"
 										 hint="甲方应于所选日期之前办理抵押注销手续"></bit-date>
 									</v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									  <bit-select required label="租赁情况" v-model="htnr.zlqk.ycsjz" :items="zlqk" :rules="formRules.NOEmpty"></bit-select>
 									</v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									  <bit-select required label="户籍情况" v-model="htnr.hjqk.ycsjz" :items="hjqk" :rules="formRules.NOEmpty" @change="hjqkchange"></bit-select>
 									</v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.hjqk.ycsjz=='该房屋已附着户籍'">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.hjqk.ycsjz=='该房屋已附着户籍'">
 									  <bit-date required auto-grow date :today="false" label="户籍迁移日期" v-model="htnr.hjqcrq.ycsjz" :rules="formRules.NOEmpty"
 										 hint="甲方应于所选日期之前迁出户籍"></bit-date>
 									</v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.hjqk.ycsjz=='该房屋已附着户籍'">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.hjqk.ycsjz=='该房屋已附着户籍'">
 									  <bit-input required uppercase auto-grow label="违约金比例" v-model="htnr.hjwyje.ycsjz" suffix="/万" :rules="formRules.NOEmpty"
 										 hint="未按约定期限履行义务的，每逾期一日，违约方支付房地产价款万分之几的违约金"></bit-input>
 									</v-col>
@@ -56,7 +56,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input required uppercase auto-grow label="定金" v-model="htnr.dj.ycsjz" suffix="元" :rules="formRules.moneyRules"></bit-input>
 									</v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date required auto-grow date :today="false" label="定金付款日期" v-model="htnr.djfksj.ycsjz" :rules="formRules.NOEmpty"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -97,17 +97,9 @@
 										<bit-input required uppercase auto-grow label="贷款金额" v-model="htnr.dkje.ycsjz" suffix="元" hint="" :disabled="htnr.fkfs.ycsjz !== '按揭付款'"
 											:rules="htnr.fkfs.ycsjz == '按揭付款' ? formRules.moneyRules : formRules.ok"></bit-input>
 									</v-col>
-                  <v-col v-if="htnr.fkfs.ycsjz=='按揭付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="htnr.fkfs.ycsjz=='按揭付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select required label="贷款违约方案" v-model="htnr.dkwyfa.ycsjz" :items="dkql" :rules="formRules.NOEmpty" hint="乙方因自身原因未获得银行批准"></bit-select>
 									</v-col>
-									<!-- <v-col  v-if="htnr.fkfs.ycsjz=='按揭付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select required label="贷款方式" v-model="htnr.dkfs.ycsjz" :items="dkfs"
-											:rules="htnr.fkfs.ycsjz == '按揭付款' ? formRules.NOEmpty : formRules.ok"></bit-select>
-									</v-col>
-									<v-col v-if="htnr.fkfs.ycsjz=='按揭付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input  auto-grow label="其他付款方式说明" v-model="htnr.ydfkqtfs.ycsjz" :disabled="htnr.fkfs.ycsjz!== '按揭付款'"
-										 ></bit-input>
-									</v-col> -->
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -130,47 +122,45 @@
 										<bit-date required auto-grow date :today="false" label="转移登记日期" v-model="htnr.zydjrq.ycsjz" :rules="formRules.NOEmpty"
 										 hint="过户日期"></bit-date>
 									</v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input required auto-grow label="房屋交付履行手续" v-model="htnr.fwlxsx.ycsjz" disabled></bit-input>
-                    <template>
-                      <v-checkbox v-model="htnr.fwlxsx.ycsjz" :value="fwjf1" :label="fwjf1" dense style="margin-top: 0px"></v-checkbox>
-                      <v-checkbox v-model="htnr.fwlxsx.ycsjz" :value="fwjf2" :label="fwjf2" dense style="margin-top: 0px"></v-checkbox>
-                      <v-checkbox v-model="htnr.fwlxsx.ycsjz" :value="fwjf3" :label="fwjf3" dense style="margin-top: 0px"></v-checkbox>
-                      <v-checkbox v-model="htnr.fwlxsx.ycsjz" :value="fwjf4" :label="fwjf4" dense style="margin-top: 0px"></v-checkbox>
-                      <v-checkbox v-model="htnr.fwlxsx.ycsjz" :value="fwjf5" :label="fwjf5" dense style="margin-top: 0px"></v-checkbox>
-                    </template>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input required auto-grow label="房屋交付履行手续" v-model="htnr.fwlxsx.ycsjz" disabled></bit-input>
+										<template>
+										<v-checkbox v-model="htnr.fwlxsxItem1.ycsjz" value="（一）" :label="fwjf1" dense style="margin-top: 0px" @change="checkItem1"></v-checkbox>
+										<v-checkbox v-model="htnr.fwlxsxItem2.ycsjz" value="（二）" :label="fwjf2" dense style="margin-top: 0px" @change="checkItem2"></v-checkbox>
+										<v-checkbox v-model="htnr.fwlxsxItem3.ycsjz" value="（三）" :label="fwjf3" dense style="margin-top: 0px" @change="checkItem3"></v-checkbox>
+										<v-checkbox v-model="htnr.fwlxsxItem4.ycsjz" value="（四）" :label="fwjf4" dense style="margin-top: 0px" @change="checkItem4"></v-checkbox>
+										<v-checkbox v-model="htnr.fwlxsxItem5.ycsjz" value="（五）" :label="fwjf5" dense style="margin-top: 0px" @change="checkItem5"></v-checkbox>
+										</template>
 									</v-col>
-                  <v-col class="pa-0 px-2" cols="12">
-										<bit-select required label="甲方违约责任" v-model="htnr.jfwyzr.ycsjz" :items="jfwyzr" :rules="formRules.NOEmpty" hint="（二）甲方逾期交房的违约责任" @change="jfwychange"></bit-select>
+									<v-col class="pa-0 px-2" cols="12">
+										<bit-select required label="甲方违约责任" v-model="htnr.jfwyzr.ycsjz" :items="jfwyzr" :rules="formRules.NOEmpty" hint="甲方逾期交房的违约责任" @change="jfwychange"></bit-select>
 									</v-col>
-                  <v-col v-if="htnr.jfwyzr.ycsjz=='按逾期时间，分别处理（（1）和（2）不作累加）'" class="pa-0 px-2" cols="12">
-                     <div>(1)逾期在<input type="text" v-model="htnr.jfwyrq.ycsjz" />日之内，自交付期限届满次日起至实际交付之日止，甲方按日计算向乙方支付已付房价款万分之<input type="text" v-model="htnr.jfwyjbl.ycsjz" />的违约金，合同继续履行；</div>
-                     <div>(2)逾期超过上款约定时间的，乙方有权退房。乙方退房的，甲方应自退房通知送达之日起<input type="text" v-model="htnr.jftfrq.ycsjz" />日内退还已付房价款，并按已付房价款金额的<input type="text" v-model="htnr.jftfwyj.ycsjz" />%向乙方支付违约金。
-                     乙方要求继续履行合同的，合同继续履行，自本合同第九条约定的最后交付期限次日起至实际交付日止，甲方按日向乙方支付已付房价款万分之<input type="text" v-model="htnr.jftfwyjbl.ycsjz" />的违约金。</div>
+									<v-col v-if="htnr.jfwyzr.ycsjz=='按逾期时间，分别处理（（1）和（2）不作累加）'" class="pa-0 px-2" cols="12">
+										<div>(1)逾期在<input type="text" v-model="htnr.jfwyrq.ycsjz" />日之内，自交付期限届满次日起至实际交付之日止，甲方按日计算向乙方支付已付房价款万分之<input type="text" v-model="htnr.jfwyjbl.ycsjz"/>的违约金，合同继续履行；</div>
+										<div>(2)逾期超过上款约定时间的，乙方有权退房。乙方退房的，甲方应自退房通知送达之日起<input type="text" v-model="htnr.jftfrq.ycsjz" />日内退还已付房价款，并按已付房价款金额的<input type="text" v-model="htnr.jftfwyj.ycsjz" />%向乙方支付违约金。
+										乙方要求继续履行合同的，合同继续履行，自本合同第九条约定的最后交付期限次日起至实际交付日止，甲方按日向乙方支付已付房价款万分之<input type="text" v-model="htnr.jftfwyjbl.ycsjz" />的违约金。</div>
 									</v-col>
-                  <v-col v-if="htnr.jfwyzr.ycsjz=='其它'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                     <bit-input required  auto-grow label="其它约定事项" v-model="htnr.jfwyzrdez.ycsjz" :rules="formRules.NOEmpty"
-										 ></bit-input>
+									<v-col v-if="htnr.jfwyzr.ycsjz=='其它'" class="pa-0 px-2" cols="12">
+										<bit-input required  auto-grow label="其它约定事项" v-model="htnr.jfwyzrdez.ycsjz" :rules="formRules.NOEmpty"></bit-input>
 									</v-col>
-                  <v-col class="pa-0 px-2" cols="12">
+									<v-col class="pa-0 px-2" cols="12">
 										<bit-select required label="乙方违约责任" v-model="htnr.yfwyzr.ycsjz" :items="yfwyzr" :rules="formRules.NOEmpty" hint="乙方逾期付款的违约责任" @change="yfwychange"></bit-select>
 									</v-col>
-                  <v-col v-if="htnr.yfwyzr.ycsjz=='按逾期时间，分别处理（（1）和（2）不作累加）'" class="pa-0 px-2" cols="12">
-                     <div>(1)逾期在<input type="text" v-model="htnr.yfwyrq.ycsjz" />日之内，自约定应付房价款期限届满次日起至实际支付之日止，乙方按日向甲方支付未付部分房价款万分之<input type="text" v-model="htnr.yfwyjbl.ycsjz" />的违约金，合同继续履行；</div>
-                     <div>(2)期超过上款约定时间的，甲方有权解除合同。甲方解除合同的，乙方应自解除合同通知送达之日起<input type="text" v-model="htnr.yftfrq.ycsjz" />日内按累计逾期未付部分房价款金额的<input type="text" v-model="htnr.yftfwyj.ycsjz" />%向甲方支付违约金，甲方退还乙方全部已付房价款。
-                     甲方不解除合同的，合同继续履行，自本合同约定的未付房价款期限次日起至实际支付未付部分房价款之日止，乙方按日向甲方支付逾期未付房价款万分之<input type="text" v-model="htnr.yftfwyjbl.ycsjz" />的违约金。</div>
+									<v-col v-if="htnr.yfwyzr.ycsjz=='按逾期时间，分别处理（（1）和（2）不作累加）'" class="pa-0 px-2" cols="12">
+										<div>(1)逾期在<input type="text" v-model="htnr.yfwyrq.ycsjz" />日之内，自约定应付房价款期限届满次日起至实际支付之日止，乙方按日向甲方支付未付部分房价款万分之<input type="text" v-model="htnr.yfwyjbl.ycsjz" />的违约金，合同继续履行；</div>
+										<div>(2)期超过上款约定时间的，甲方有权解除合同。甲方解除合同的，乙方应自解除合同通知送达之日起<input type="text" v-model="htnr.yftfrq.ycsjz" />日内按累计逾期未付部分房价款金额的<input type="text" v-model="htnr.yftfwyj.ycsjz" />%向甲方支付违约金，甲方退还乙方全部已付房价款。
+										甲方不解除合同的，合同继续履行，自本合同约定的未付房价款期限次日起至实际支付未付部分房价款之日止，乙方按日向甲方支付逾期未付房价款万分之<input type="text" v-model="htnr.yftfwyjbl.ycsjz" />的违约金。</div>
 									</v-col>
-                  <v-col v-if="htnr.yfwyzr.ycsjz=='其它'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                     <bit-input required  auto-grow label="其它约定事项" v-model="htnr.yfwyzrdez.ycsjz" :rules="formRules.NOEmpty"
-										 ></bit-input>
+									<v-col v-if="htnr.yfwyzr.ycsjz=='其它'" class="pa-0 px-2" cols="12">
+										<bit-input required  auto-grow label="其它约定事项" v-model="htnr.yfwyzrdez.ycsjz" :rules="formRules.NOEmpty"></bit-input>
 									</v-col>
-                  <v-col class="pa-0 px-2" cols="12">
+									<v-col class="pa-0 px-2" cols="12">
 										<div style="font-size:16px;color:#ff5252;font-weight:bold;margin:16px 0">未按约定办理房屋权属转移登记的违约责任</div>
-                    <div>甲乙双方未能在上述约定期限内向房屋所在地不动产登记机构申请办理房屋权属转移登记手续的，双方同意按下列第<input type="text" v-model="htnr.zydjwyqk.ycsjz"  @change="zydjwychange"/>种方式处理：</div>
-                    <div>1、因甲方责任导致的，乙方有权退房；乙方退房的，甲方应当自退房书面通知送达之日起<input type="text" v-model="htnr.jftftzsrq.ycsjz"/>日内退还乙方全部已付房价款，并向乙方支付已付房价款<input type="text" v-model="htnr.jfzffkwyj.ycsjz" />%的违约金；乙方不退房的，自本合同第七条约定的期限届满
-                    次日起至实际办理申请日止，甲方按日向乙方支付已付房价款万分之<input type="text" v-model="htnr.jfzffkbl.ycsjz" />的违约金。因乙方责任导致的，甲方有权解除本合同；甲方解除合同的，甲方应当自解除合同书面通知送达之日起<input type="text" v-model="htnr.yftftzsrq.ycsjz" />日内退还乙方全部已付房价款，
-                    乙方应当向甲方支付已付房价款<input type="text" v-model="htnr.yfzffkwyj.ycsjz" />%的违约金；甲方不解除合同的，自本合同第七条约定的期限届满次日起至实际办理申请日止，乙方按日向甲方支付已付房价款万分之<input type="text" v-model="htnr.yfzffkbl.ycsjz" />的违约金。</div>
-                     <bit-input  auto-grow label="2、" v-model="htnr.zydjwyqkqt.ycsjz" placeholder="如选择第二种方式则请输入"></bit-input>
+										<div>甲乙双方未能在上述约定期限内向房屋所在地不动产登记机构申请办理房屋权属转移登记手续的，双方同意按下列第<input type="text" v-model="htnr.zydjwyqk.ycsjz"  @change="zydjwychange"/>种方式处理：</div>
+										<div>1、因甲方责任导致的，乙方有权退房；乙方退房的，甲方应当自退房书面通知送达之日起<input type="text" v-model="htnr.jftftzsrq.ycsjz"/>日内退还乙方全部已付房价款，并向乙方支付已付房价款<input type="text" v-model="htnr.jfzffkwyj.ycsjz" />%的违约金；乙方不退房的，自本合同第七条约定的期限届满
+										次日起至实际办理申请日止，甲方按日向乙方支付已付房价款万分之<input type="text" v-model="htnr.jfzffkbl.ycsjz" />的违约金。因乙方责任导致的，甲方有权解除本合同；甲方解除合同的，甲方应当自解除合同书面通知送达之日起<input type="text" v-model="htnr.yftftzsrq.ycsjz" />日内退还乙方全部已付房价款，
+										乙方应当向甲方支付已付房价款<input type="text" v-model="htnr.yfzffkwyj.ycsjz" />%的违约金；甲方不解除合同的，自本合同第七条约定的期限届满次日起至实际办理申请日止，乙方按日向甲方支付已付房价款万分之<input type="text" v-model="htnr.yfzffkbl.ycsjz" />的违约金。</div>
+										<bit-input  auto-grow label="2、" v-model="htnr.zydjwyqkqt.ycsjz" placeholder="如选择第2种方式则请输入"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -193,9 +183,8 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select required label="争议解决方式" v-model="htnr.zyjjfs.ycsjz" :items="zyfs"></bit-select>
 									</v-col>
-                  <v-col v-if="htnr.zyjjfs.ycsjz=='其它'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required auto-grow label="争议解决方式其它" v-model="htnr.zyjjfsqt.ycsjz" :rules="formRules.NOEmpty"
-										 ></bit-input>
+									<v-col v-if="htnr.zyjjfs.ycsjz=='其它'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input required auto-grow label="争议解决方式其它" v-model="htnr.zyjjfsqt.ycsjz" :rules="formRules.NOEmpty"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -218,19 +207,19 @@
 		data() {
 			return {
 				formRules,
-        cjfs:['自行成交','经纪成交'],
-        dyqk:['该房屋未设定抵押权','该房屋已设定抵押权'],
-        zlqk:['甲方未将该房屋出租','甲方已将该房屋出租：【乙方为该房屋承租人】【乙方已知晓该房屋已出租且承租人已放弃优先购买权】'],
-        hjqk:['该房屋未附着户籍','该房屋已附着户籍'],
+				cjfs:['自行成交','经纪成交'],
+				dyqk:['该房屋未设定抵押权','该房屋已设定抵押权'],
+				zlqk:['甲方未将该房屋出租','甲方已将该房屋出租：【乙方为该房屋承租人】【乙方已知晓该房屋已出租且承租人已放弃优先购买权】'],
+				hjqk:['该房屋未附着户籍','该房屋已附着户籍'],
 				fkfs: ['一次性付款', '分期付款', '按揭付款'],
-        dkql:['乙方自行筹齐剩余房价款，以现金形式支付给甲方','乙方继续申请其他银行贷款，至贷款批准，其间产生的费用由乙方自行负担'],
-        fwjf1:'甲方保证该房屋附属设施、设备、其装饰装修保持良好',
-        fwjf2:'甲方结清已经产生的水、电、气、电话、有线电视、物业管理、专项维修资金等相关费用，并协助乙方办理上述项目过户登记手续',
-        fwjf3:'甲方、乙方共同对该房屋附属设施设备、装饰装修、相关物品清单等具体情况进行验收',
-        fwjf4:'甲方将相关费用缴结票据交付乙方',
-        fwjf5:'移交房门钥匙',
-        jfwyzr:['按逾期时间，分别处理（（1）和（2）不作累加）','其它'],
-        yfwyzr:['按逾期时间，分别处理（（1）和（2）不作累加）','其它'],
+				dkql:['乙方自行筹齐剩余房价款，以现金形式支付给甲方','乙方继续申请其他银行贷款，至贷款批准，其间产生的费用由乙方自行负担'],
+				fwjf1:'（一）甲方保证该房屋附属设施、设备、其装饰装修保持良好',
+				fwjf2:'（二）甲方结清已经产生的水、电、气、电话、有线电视、物业管理、专项维修资金等相关费用，并协助乙方办理上述项目过户登记手续',
+				fwjf3:'（三）甲方、乙方共同对该房屋附属设施设备、装饰装修、相关物品清单等具体情况进行验收',
+				fwjf4:'（四）甲方将相关费用缴结票据交付乙方',
+				fwjf5:'（五）移交房门钥匙',
+				jfwyzr:['按逾期时间，分别处理（（1）和（2）不作累加）','其它'],
+				yfwyzr:['按逾期时间，分别处理（（1）和（2）不作累加）','其它'],
 				sffs: ['由甲方一并承担','由乙方一并承担', '由甲乙双方按规定各自承担'],
 				zyfs: ['向人民法院起诉', '向重庆仲裁委员会申请仲裁','其它'],
 			};
@@ -255,74 +244,121 @@
 			// }
 		},
 		methods: {
-			// reset() {
-			// 	this.$refs.form_ycclf.reset();
-			// },
-			// validate() {
-			// 	return this.$refs.form_ycclf.validate();
-			// },
-      cjfschange(){
-        if(this.htnr.cjfs.ycsjz != ""){
-          if(this.htnr.cjfs.ycsjz=='自行成交'){
-            this.htnr.jjfwhtbh.ycsjz=''
-          }
-        }
-      },
-      dyqkchange(){
-        if(this.htnr.dyqk.ycsjz != ""){
-          if(this.htnr.dyqk.ycsjz=='该房屋未设定抵押权'){
-            this.htnr.dyzxrq.ycsjz=''
-          }
-        }
-      },
-      hjqkchange(){
-        if(this.htnr.hjqk.ycsjz != ""){
-          if(this.htnr.hjqk.ycsjz=='该房屋未附着户籍'){
-            this.htnr.hjqcrq.ycsjz=''
-            this.htnr.hjwyje.ycsjz=''
-          }
-        }
-      },
-      jfwychange(){
-        if(this.htnr.jfwyzr.ycsjz != ""){
-          if(this.htnr.jfwyzr.ycsjz=='其它'){
-            this.htnr.jfwyrq.ycsjz=''
-            this.htnr.jfwyjbl.ycsjz=''
-            this.htnr.jftfrq.ycsjz=''
-            this.htnr.jftfwyj.ycsjz=''
-            this.htnr.jftfwyjbl.ycsjz=''
-          }else{
-            this.htnr.jfwyzrdez.ycsjz=''
-          }
-        }
-      },
-      yfwychange(){
-        if(this.htnr.yfwyzr.ycsjz != ""){
-          if(this.htnr.yfwyzr.ycsjz=='其它'){
-            this.htnr.yfwyrq.ycsjz=''
-            this.htnr.yfwyjbl.ycsjz=''
-            this.htnr.yftfrq.ycsjz=''
-            this.htnr.yftfwyj.ycsjz=''
-            this.htnr.yftfwyjbl.ycsjz=''
-          }else{
-            this.htnr.yfwyzrdez.ycsjz=''
-          }
-        }
-      },
-      zydjwychange(){
-        if(this.htnr.zydjwyqk.ycsjz != ""){
-          if(this.htnr.zydjwyqk.ycsjz==1){
-            this.htnr.zydjwyqkqt.ycsjz=''
-          }else if(this.htnr.zydjwyqk.ycsjz==2){
-            this.htnr.jftftzsrq.ycsjz=''
-            this.htnr.jfzffkwyj.ycsjz=''
-            this.htnr.jfzffkbl.ycsjz=''
-            this.htnr.yftftzsrq.ycsjz=''
-            this.htnr.yfzffkwyj.ycsjz=''
-            this.htnr.yfzffkbl.ycsjz=''
-          }
-        }
-      },
+			//房屋交付手续
+			checkItem1(e){
+				if(e){
+					if(this.htnr.fwlxsx.ycsjz.indexOf(e)==-1){
+						this.htnr.fwlxsx.ycsjz+=e
+					}
+				}else{
+					console.log(this.htnr.fwlxsx.ycsjz)
+					this.htnr.fwlxsx.ycsjz=this.htnr.fwlxsx.ycsjz.replace(/（一）/,'')
+				}
+			},
+			checkItem2(e){
+				if(e){
+					if(this.htnr.fwlxsx.ycsjz.indexOf(e)==-1){
+						this.htnr.fwlxsx.ycsjz+=e
+					}
+				}else{
+					this.htnr.fwlxsx.ycsjz=this.htnr.fwlxsx.ycsjz.replace(/（二）/,'')
+				}
+			},
+			checkItem3(e){
+				if(e){
+					if(this.htnr.fwlxsx.ycsjz.indexOf(e)==-1){
+						this.htnr.fwlxsx.ycsjz+=e
+					}
+				}else{
+					this.htnr.fwlxsx.ycsjz=this.htnr.fwlxsx.ycsjz.replace(/（三）/,'')
+				}
+			},
+			checkItem4(e){
+				if(e){
+					if(this.htnr.fwlxsx.ycsjz.indexOf(e)==-1){
+						this.htnr.fwlxsx.ycsjz+=e
+					}
+				}else{
+					this.htnr.fwlxsx.ycsjz=this.htnr.fwlxsx.ycsjz.replace(/（四）/,'')
+				}
+			},
+			checkItem5(e){
+				if(e){
+					if(this.htnr.fwlxsx.ycsjz.indexOf(e)==-1){
+						this.htnr.fwlxsx.ycsjz+=e
+					}
+				}else{
+					this.htnr.fwlxsx.ycsjz=this.htnr.fwlxsx.ycsjz.replace(/（五）/,'')
+				}
+			},
+			reset() {
+				this.$refs.form_ycclf.reset();
+			},
+			validate() {
+				return this.$refs.form_cqclf.validate();
+			},
+			cjfschange(){
+				if(this.htnr.cjfs.ycsjz != ""){
+					if(this.htnr.cjfs.ycsjz=='自行成交'){
+						this.htnr.jjfwhtbh.ycsjz=''
+					}
+				}
+			},
+			dyqkchange(){
+				if(this.htnr.dyqk.ycsjz != ""){
+					if(this.htnr.dyqk.ycsjz=='该房屋未设定抵押权'){
+						this.htnr.dyzxrq.ycsjz=''
+					}
+				}
+			},
+			hjqkchange(){
+				if(this.htnr.hjqk.ycsjz != ""){
+					if(this.htnr.hjqk.ycsjz=='该房屋未附着户籍'){
+						this.htnr.hjqcrq.ycsjz=''
+						this.htnr.hjwyje.ycsjz=''
+					}
+				}
+			},
+			jfwychange(){
+				if(this.htnr.jfwyzr.ycsjz != ""){
+					if(this.htnr.jfwyzr.ycsjz=='其它'){
+						this.htnr.jfwyrq.ycsjz=''
+						this.htnr.jfwyjbl.ycsjz=''
+						this.htnr.jftfrq.ycsjz=''
+						this.htnr.jftfwyj.ycsjz=''
+						this.htnr.jftfwyjbl.ycsjz=''
+					}else{
+						this.htnr.jfwyzrdez.ycsjz=''
+					}
+				}
+			},
+			yfwychange(){
+				if(this.htnr.yfwyzr.ycsjz != ""){
+					if(this.htnr.yfwyzr.ycsjz=='其它'){
+						this.htnr.yfwyrq.ycsjz=''
+						this.htnr.yfwyjbl.ycsjz=''
+						this.htnr.yftfrq.ycsjz=''
+						this.htnr.yftfwyj.ycsjz=''
+						this.htnr.yftfwyjbl.ycsjz=''
+					}else{
+						this.htnr.yfwyzrdez.ycsjz=''
+					}
+				}
+			},
+			zydjwychange(){
+				if(this.htnr.zydjwyqk.ycsjz != ""){
+					if(this.htnr.zydjwyqk.ycsjz==1){
+						this.htnr.zydjwyqkqt.ycsjz=''
+					}else if(this.htnr.zydjwyqk.ycsjz==2){
+						this.htnr.jftftzsrq.ycsjz=''
+						this.htnr.jfzffkwyj.ycsjz=''
+						this.htnr.jfzffkbl.ycsjz=''
+						this.htnr.yftftzsrq.ycsjz=''
+						this.htnr.yfzffkwyj.ycsjz=''
+						this.htnr.yfzffkbl.ycsjz=''
+					}
+				}
+			},
 			fklxChange() {
 				if ( this.htnr.fkfs.ycsjz != "" ){
 					if ( this.htnr.fkfs.ycsjz == "一次性付款" ) {
@@ -359,15 +395,15 @@
 		margin: 8px auto;
 		position: relative;
 	}
-  input{
-    height: 25px;
-    border: none;
-    border-bottom: 2px solid #ff5252;
-    background-color: transparent;
-    outline: none;
-    width:25px;
-    color:#000;
-    font-weight: bold;
-    font-size: 18px;
-  }
+	input{
+		height: 25px;
+		border: none;
+		border-bottom: 2px solid #ff5252;
+		background-color: transparent;
+		outline: none;
+		width:25px;
+		color:#000;
+		font-weight: bold;
+		font-size: 18px;
+	}
 </style>

@@ -420,6 +420,7 @@ const housesGroupFn = ( data ) => {
 			zhData.dy[ index_dy ].c[ index_c ] = {
 				h: [ ],
 				qsc: data[ k ].qsc,
+				zhzhc: data[ k ].zhzhc,
 				dy: data[ k ].dy
 			}
 		}
@@ -470,6 +471,7 @@ const housesGroupFn = ( data ) => {
 			})
 		})
 	})
+	//console.log(753,zhData)
 	return zhData;
 }
 
@@ -1588,8 +1590,8 @@ const bitKycFn = async ( hddy, grData, options ) => {
 const signature = async ( ywbh, grData ) => {
 	await document.activeElement.blur( );
 	return new Promise( ( resolve, reject ) => {
-		Vue.prototype.$signature( ).then( base64 => {
-			Vue.prototype.$loading.show( );
+		Vue.prototype.$signature({ywbh:ywbh} ).then( base64 => {
+		 Vue.prototype.$loading.show( );
 			let grInfo;
 			if ( grData == void 0 ) {
 				grInfo = JSON.parse( storage.getItem( '_userinfo' ) );

@@ -358,17 +358,23 @@ let htcolItems_cqclf=[
     {name:'户籍迁出日期',id:'htcol#hjqcrq'},
     {name:'户籍违约金额',id:'htcol#hjwyje'},
     {name:'定金',id:'htcol#dj'},
+    {name:'定金大写',id:'htcol#djdx'},
     {name:'定金付款时间',id:'htcol#djfksj'},
     {name:'付款方式',id:'htcol#fkfs'},
     {name:'一次性付款日期',id:'htcol#ycxfkrq'},
     {name:'一次性付款金额',id:'htcol#ycxfkje'},
+    {name:'一次性付款金额大写',id:'htcol#ycxfkjedx'},
     {name:'分期款支付时间1',id:'htcol#fqkzfsj1'},
     {name:'分期款支付金额1',id:'htcol#fqkzfje1'},
+    {name:'分期款支付金额1大写',id:'htcol#fqkzfje1dx'},
     {name:'分期款支付时间2',id:'htcol#fqkzfsj2'},
     {name:'分期款支付金额2',id:'htcol#fqkzfje2'},
+    {name:'分期款支付金额2大写',id:'htcol#fqkzfje2dx'},
     {name:'首付款日期',id:'htcol#sfkrq'},
     {name:'首付款金额',id:'htcol#sfkje'},
+    {name:'首付款金额大写',id:'htcol#sfkjedx'},
     {name:'贷款金额',id:'htcol#dkje'},
+    {name:'贷款金额大写',id:'htcol#dkjedx'},
     {name:'贷款违约方案',id:'htcol#dkwyfa'},
     {name:'转移登记日期',id:'htcol#zydjrq'},
     {name:'税费承担方式',id:'htcol#sfcdfs'},
@@ -1322,6 +1328,96 @@ let translateBaseData = (data,htlx) => {
         if(htcolResult.dkje!=""){
             htcolResult.dkjedx=digitUppercase(htcolResult.dkje)
         }
+    }else  if(window.baseConfig.versionType.indexOf('重庆') !== -1){
+        if(htcolResult.cjfs!=""){
+            if(htcolResult.cjfs=='自行成交'){
+                htcolResult.cjfs='（1）'
+            }else{
+                htcolResult.cjfs='（2）'
+            }
+        }
+        if(htcolResult.dyqk!=""){
+            if(htcolResult.dyqk=='该房屋未设定抵押权'){
+                htcolResult.dyqk='1'
+            }else{
+                htcolResult.dyqk='2'
+            }
+        }
+        if(htcolResult.zlqk!=""){
+            if(htcolResult.zlqk=='甲方未将该房屋出租'){
+                htcolResult.zlqk='1'
+            }else{
+                htcolResult.zlqk='2'
+            }
+        }
+        if(htcolResult.hjqk!=""){
+            if(htcolResult.hjqk=='该房屋未附着户籍'){
+                htcolResult.hjqk='1'
+            }else{
+                htcolResult.hjqk='2'
+            }
+        }
+        if(htcolResult.dkwyfa!=""){
+            if(htcolResult.dkwyfa=='乙方自行筹齐剩余房价款，以现金形式支付给甲方'){
+                htcolResult.dkwyfa='（1）'
+            }else{
+                htcolResult.dkwyfa='（2）'
+            }
+        }
+        if(htcolResult.sfcdfs=="由甲方一并承担"){
+            htcolResult.sfcdfs="（一）"
+        }else if(htcolResult.sfcdfs=="由乙方一并承担"){
+            htcolResult.sfcdfs="（二）"
+        }else if(htcolResult.sfcdfs=="由甲乙双方按规定各自承担"){
+            htcolResult.sfcdfs="（三）"
+        }
+        if(htcolResult.jfwyzr!=""){
+            if(htcolResult.jfwyzr=='其它'){
+                htcolResult.jfwyzr='2'
+            }else{
+                htcolResult.jfwyzr='1'
+            }
+        }
+        if(htcolResult.yfwyzr!=""){
+            if(htcolResult.yfwyzr=='其它'){
+                htcolResult.yfwyzr='2'
+            }else{
+                htcolResult.yfwyzr='1'
+            }
+        }
+        if(htcolResult.zyjjfs=="向人民法院起诉"){
+            htcolResult.zyjjfs="1"
+        }else if(htcolResult.zyjjfs=="向重庆仲裁委员会申请仲裁"){
+            htcolResult.zyjjfs="2"
+        }else{
+            htcolResult.zyjjfs="3"
+        }
+        if(htcolResult.dj!=""){
+            htcolResult.djdx=digitUppercase(htcolResult.dj)
+        }
+        if(htcolResult.fkfs=="一次性付款"){
+            htcolResult.fkfs="（1）"
+        }else if(htcolResult.fkfs=="分期付款"){
+            htcolResult.fkfs="（2）"
+        }else if(htcolResult.fkfs=="按揭付款"){
+            htcolResult.fkfs="（3）"
+        }
+        if(htcolResult.ycxfkje!=""){
+            htcolResult.ycxfkjedx=digitUppercase(htcolResult.ycxfkje)
+        }
+        if(htcolResult.fqkzfje1!=""){
+            htcolResult.fqkzfje1dx=digitUppercase(htcolResult.fqkzfje1)
+        }
+        if(htcolResult.fqkzfje2!=""){
+            htcolResult.fqkzfje2dx=digitUppercase(htcolResult.fqkzfje2)
+        }
+        if(htcolResult.sfkje!=""){
+            htcolResult.sfkjedx=digitUppercase(htcolResult.sfkje)
+        }
+        if(htcolResult.dkje!=""){
+            htcolResult.dkjedx=digitUppercase(htcolResult.dkje)
+        }
+        
     }
     //console.info('htcolResult',htcolResult)
 

@@ -79,6 +79,7 @@ export default [
 			auth: true
 		}
 	},
+	
 	{
 		path: '/applyys_jsjd',
 		name: 'applyys_jsjd',
@@ -110,6 +111,24 @@ export default [
 		path: '/detailYuShou',
 		name: 'detailYuShou',
 		component: () => import('@/pages/detail/detailYuShou'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/detailXiaoShou',
+		name: 'detailXiaoShou',
+		component: () => import('@/pages/detail/detailXiaoShou'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/detailYuShou_zyx',
+		name: 'detailYuShou_zyx',
+		component: () => import('@/pages/detail/detailYuShou_zyx'),
 		meta: {
 			keepAlive: true,
 			auth: true

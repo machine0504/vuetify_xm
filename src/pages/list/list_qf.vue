@@ -353,6 +353,7 @@ export default {
 				return false;
 			}
 			await this.$loading.show();
+			this.pageData.currPageNo = 1;
 			await this.getListDataFn1();
 		},
 		//跳转楼盘表
@@ -372,9 +373,7 @@ export default {
 			yzData.ywxh = this.ywxh;
 			yzData.fwxx = [
 				{
-					hxh: item.hxh ? item.hxh : '',
-					fbm: item.fbm?item.fbm:'',
-					bdcdyh: item.hdjdydm?item.hdjdydm:''
+					...item
 				}
 			];
 			//判断能否做业务

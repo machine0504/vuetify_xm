@@ -42,6 +42,17 @@
 						搜索
 					</v-btn>
 				</div>
+				<div class="r" v-if="$bit.isKFQYFn()=='是'">
+					<template v-if="jfjfz">
+						<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入开发企业全称"></bit-input>
+						<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+					</template>
+					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+						搜索
+					</v-btn>
+				</div>
 			</div>
 		</template>
 		<!-- 多选 -->
@@ -344,7 +355,7 @@ export default {
 				}
 			});
 		},
-		//获取数据
+		//获取数据 
 		async getListDataFn(btnFn){
 			let url;
 			url = '/spxf/business/house/list';
@@ -417,6 +428,7 @@ export default {
 			}
 			await this.$loading.show()
 			this.pageData.currPageNo = 1;
+			this.selected = [];
 			await this.getListDataFn()
 		},
 		//申请业务
@@ -428,9 +440,7 @@ export default {
 			yzData.ywxh = this.ywxh;
 			yzData.fwxx = [
 				{
-					hxh: item.hxh ? item.hxh : '',
-					fbm: item.fbm?item.fbm:'',
-					bdcdyh: item.hdjdydm?item.hdjdydm:''
+					...item
 				}
 			];
 			//判断能否做业务

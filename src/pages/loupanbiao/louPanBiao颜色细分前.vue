@@ -294,12 +294,7 @@ export default {
         let Fbm = item.fbm;
         let data = {};
         data.ywxh = this.ywxh;
-        data.fwxx = [];
-				let aaa = {};
-				aaa.hxh = item.hxh;
-				aaa.fbm = item.fbm;
-				aaa.bdcdyh = item.hdjdydm;
-        data.fwxx.push(aaa);
+        data.fwxx = [{...item}];
 
         let url = "";
         if(this.hddyData.hdbgdnr.indexOf("转移") != -1){

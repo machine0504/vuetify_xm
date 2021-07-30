@@ -356,14 +356,27 @@ export default {
         let userinfo = JSON.parse(this.$bit.storage.getItem('_userinfo'))
         if(type == "shui"){
             // this.allList.shui
-            let url = 'http://222.189.10.17:54879/zrr/templates/csfw/wdlyg/wdlygclf/clfsb.html?';
-            let parm = `token=sfjklsfdjlsf&fcjycjxxuuid=${this.allList.shui[0].swuuid}&sfzjhm=${userinfo.zjhm}&nsrmc=${userinfo.grqch}`;
-            console.log("parm");
-            console.log(parm);
-            let p =  encodeURIComponent(`${parm}`);
-            window.bitPlugins.bitWebView(`${url+p}`)
-            console.log("url+p");
-            console.log(url+p);
+            //7.29 赵友加要求 交税 分增量房
+            this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
+                if(res.hd.llywmc.indexOf('现房')!=-1){
+                    let url='http://222.189.10.17:54879/zrr/templates/csfw/wdlyg/wdlygzlf/skxx.html?'
+                    let parm=`ythywid=${this.ywbh}`
+                    let p=encodeURIComponent(`${parm}`)
+                    // window.location.href=url+p
+                    window.bitPlugins.bitWebView(`${url+p}`)
+                    // console.log(url+p);
+                }
+                else{
+                    let url = 'http://222.189.10.17:54879/zrr/templates/csfw/wdlyg/wdlygclf/clfsb.html?';
+                    let parm = `token=sfjklsfdjlsf&fcjycjxxuuid=${this.allList.shui[0].swuuid}&sfzjhm=${userinfo.zjhm}&nsrmc=${userinfo.grqch}`;
+                    console.log("parm");
+                    console.log(parm);
+                    let p =  encodeURIComponent(`${parm}`);
+                    window.bitPlugins.bitWebView(`${url+p}`)
+                    console.log("url+p");
+                    console.log(url+p);
+                }
+            })
         }
         if(type == "fei"){
             this.zhiFuJinEr = 0;

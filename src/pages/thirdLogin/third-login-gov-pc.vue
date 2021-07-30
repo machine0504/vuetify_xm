@@ -88,7 +88,7 @@
                         </div>
                         <div class='form-item-box-three'>
                             <div class='font-left' @click="goPage">用户注册</div>
-                            <div class='font-right' @click='forgetPassworld'>密码找回</div>
+                            <div class='font-right' @click='forgetPassworld'>忘记密码</div>
                         </div>
                         <div class='form-item-box-four' @click='login' v-if='activeindex==1'>登录</div>
                         <div class='form-item-box-four' @click='logintwo' v-if='activeindex==2'>登录</div>
@@ -284,7 +284,7 @@ export default {
       },
     
     forgetPassworld() {
-        this.$router.push("/forgetPassworld");
+        this.$router.push("/forgetPassworld?sxd=1");
       },
     goPage() {
 		 this.showOverlayCity('/register');

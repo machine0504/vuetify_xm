@@ -280,7 +280,7 @@ export default [ {
 		meta: {
 			auth: true
 		}
-	}, {
+	},{
 		path: '/listYuShou',
 		name: 'listYuShou',
 		component: ( ) => import( '@/pages/list/listYuShou' ),
@@ -295,13 +295,22 @@ export default [ {
 			auth: true
 		}
 	}, {
+		path: '/list_xsfa',
+		name: 'list_xsfalpb',
+		component: ( ) => import( '@/pages/list/list_xsfalpb' ),
+		meta: {
+			auth: true
+		}
+	}, {
 		path: '/list_yslpb',
 		name: 'list_yslpb',
 		component: ( ) => import( '@/pages/list/list_yslpb' ),
 		meta: {
 			auth: true
 		}
-	},{
+	},
+	
+	{
 		path: '/ysxk_louPanBiao',
 		name: 'ysxk_louPanBiao',
 		component: ( ) => import( '@/pages/loupanbiao/ysxk_louPanBiao' ),
@@ -454,6 +463,10 @@ export default [ {
 		component: ( ) => import( '@/pages/dtyqcs/detail_dtcs' ),
 		meta: {
 			keepAlive: true,
+		path: '/detailYuShou_wxt',
+		name: 'detailYuShou_wxt',
+		component: ( ) => import( '@/pages/detail/detailYuShou_wxt' ),
+		meta: {
 			auth: true
 		}
 	}

@@ -66,7 +66,7 @@ export default {
     name:'pdfload',
     data(){
         return{
-            items: [{text:'政策法规',value:2},{text:'通知公告',value:1}],
+            items: [{text:'操作手册',value:3},{text:'政策法规',value:2},{text:'通知公告',value:1}],
             notBlank:'',
             select:null,
             base645:"",
@@ -86,6 +86,7 @@ export default {
     },
     methods:{
       uploadFile1(e) {
+          console.log('aaaa')
       let v = e.target.files[0];
       let type = v.type.split("/")[1];
       let that = this
@@ -105,6 +106,7 @@ export default {
            
             reader.onload = async function () {
             let valueUrl = this.result.split(',')[1];
+            console.log(valueUrl)
               that.$http
                 .post("/file/pdfUpload", {
                 type:that.select,
@@ -126,7 +128,9 @@ export default {
             this.infoarr = this.infoarrTypenTwo
         }
     },
-
+    test(fn,delay){
+        
+    },
     initPdfList(){
         this.$http.get(`/file/getAllPdf?type=${2}&pageSize=${10}&pageNumber=${1}`
                 ).then(res=>{

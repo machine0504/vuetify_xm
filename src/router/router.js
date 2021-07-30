@@ -42,9 +42,9 @@ let router = new Router({
 const storage = window.localStorage || localStorage;
 
 //字典版本 格式 '日期-版本';
-const zdVersion = '20210717-002';
+const zdVersion = '20210728-001';
 //行政区划版本 格式 '日期-版本';
-const xzqhVersion = '20210717-002';
+const xzqhVersion = '20210728-001';
 const storageZdVersion  = storage.getItem('zdVersion')?storage.getItem('zdVersion'):'';
 const storageXzqhVersion  = storage.getItem('xzqhVersion')?storage.getItem('xzqhVersion'):'';
 
@@ -70,19 +70,19 @@ router.beforeEach(async (to, from, next)=>{
 		})
 	}
 	//标准字段值
-	await Vue.prototype.$http.get('/dictionary/bzzdzAll', { bitload: false ,errorHandle:false}).then(async res => {
-		let bzzdzObj = {};
-		res.forEach(val=>{
-			if(bzzdzObj[val.zdlb]){
-				bzzdzObj[val.zdlb].push(val);
-			}else{
-				bzzdzObj[val.zdlb] = [];
-				bzzdzObj[val.zdlb].push(val);
-			}
-		})
-		//将标准字段值挂载到VUE上
-		console.log('标准字段值',bzzdzObj)
-	})
+	// await Vue.prototype.$http.get('/dictionary/bzzdzAll', { bitload: false ,errorHandle:false}).then(async res => {
+	// 	let bzzdzObj = {};
+	// 	res.forEach(val=>{
+	// 		if(bzzdzObj[val.zdlb]){
+	// 			bzzdzObj[val.zdlb].push(val);
+	// 		}else{
+	// 			bzzdzObj[val.zdlb] = [];
+	// 			bzzdzObj[val.zdlb].push(val);
+	// 		}
+	// 	})
+	// 	//将标准字段值挂载到VUE上
+	// 	console.log('标准字段值',bzzdzObj)
+	// })
 	
 	//行政区划
 	if((!storage.getItem('allXZQH')||storageXzqhVersion!=xzqhVersion)&&storage.getItem('isToken')&&storage.getItem('isLogin')){

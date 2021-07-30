@@ -194,48 +194,77 @@ export default {
       this.src = "";
     },
     //保存
-    async saveImg() {
+    saveImg() {
       /*eslint-disable*/
       //盐城-单位读取钥匙盘
-      // if (
-      //   window.baseConfig.versionType.indexOf("盐城") !== -1 &&
-      //   JSON.parse(localStorage.getItem("_userinfo")).dqdwlb != "有房家庭"
-      // ) {
-      //   var tyshxydm = JSON.parse(localStorage.getItem("_userinfo")).dwinfo
-      //     .zjhm;
-      //   var ret = gxcaPKI.signPkcs1("jsgxca", 1);
-      //   if (ret.code == "0") {
-      //     var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1");
-      //     if (retval.code == "0") {
-      //       var certinfo = retval.certinfo;
-      //       await this.$http
-      //         .post("/jgdzqz/tlbcdzqzQyKey", {
-      //           tyshxydm: tyshxydm,
-      //           ywbh: this.ywbh,
-      //           certinfo: certinfo,
-      //         })
-      //         .then((res) => {
-      //           this.src = this.$refs.canvasF.toDataURL("image/png");
-      //           this.closeFn(null, this.src);
-      //         });
-      //     } else {
-      //       this.$confirm(retval.errMsg + ",code[" + retval.code + "].014MDX", [
-      //         {
-      //           text: "知道啦",
-      //         },
-      //       ]);
-      //     }
-      //   } else {
-      //     this.$confirm("err=" + ret.errMsg + " code=" + ret.code, [
-      //       {
-      //         text: "知道啦",
-      //       },
-      //     ]);
-      //   }
-      // } else {
+      if (
+        window.baseConfig.versionType.indexOf("盐城") !== -1 &&
+        JSON.parse(localStorage.getItem("_userinfo")).dqdwlb != "有房家庭"
+      ) {
+        this.$confirm('是否启用电子签章?',[
+          {
+            text:'否',
+            onPress:()=>{
+              this.src = this.$refs.canvasF.toDataURL("image/png");
+              this.closeFn(null, this.src);
+            }
+          },
+          {
+            text:'是',
+            onPress:async ()=>{
+              var tyshxydm = JSON.parse(localStorage.getItem("_userinfo")).dwinfo.zjhm;
+              var ret = gxcaPKI.signPkcs1("jsgxca", 1);
+              if (ret.code == "0") {
+                //CA公司 7.26修改
+                var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1111");
+                if (retval.code == "0") {
+                  var certinfo = retval.certinfo;
+                  await this.$http
+                    .post("/jgdzqz/tlbcdzqzQyKey", {
+                      tyshxydm: tyshxydm,
+                      ywbh: this.ywbh,
+                      certinfo: certinfo,
+                    })
+                    .then((res) => {
+                      this.src = this.$refs.canvasF.toDataURL("image/png");
+                      this.closeFn(null, this.src);
+                    });
+                } else {
+                  var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1");
+                  if(retval.code == "0"){
+                    var certinfo = retval.certinfo;
+                    await this.$http
+                      .post("/jgdzqz/tlbcdzqzQyKey", {
+                        tyshxydm: tyshxydm,
+                        ywbh: this.ywbh,
+                        certinfo: certinfo,
+                      })
+                      .then((res) => {
+                        this.src = this.$refs.canvasF.toDataURL("image/png");
+                        this.closeFn(null, this.src);
+                      });
+                  }else{
+                    this.$confirm(retval.errMsg + ",code[" + retval.code + "].014MDX", [
+                      {
+                        text: "知道啦",
+                      },
+                    ]);
+                  }
+                }
+              } else {
+                this.$confirm("err=" + ret.errMsg + " code=" + ret.code, [
+                  {
+                    text: "知道啦",
+                  },
+                ]);
+              }
+            }
+          }
+        ])
+      } else {
         this.src = this.$refs.canvasF.toDataURL("image/png");
         this.closeFn(null, this.src);
-      // }
+      }
     },
     //返回
     closeFn(e, res) {

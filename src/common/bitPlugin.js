@@ -13,8 +13,10 @@ const pluginsFn = (versionType) => {
 			return new Promise((resolve, reject) => {
 				if (window.cordova) {
 					window.cordova.plugins.KYCPlugin.kyc(kycObjData, function (res) {
-						JSON.parse(res).cameraImage = JSON.parse(res).data.image.image_best
-						resolve(JSON.parse(res))
+						let resobj=JSON.parse(res)
+						resobj.cameraImage=''
+						resobj.cameraImage = resobj.data.image.image_best
+						resolve(resobj)
 					}, function (err) {
 						reject(err);
 					})
@@ -73,20 +75,20 @@ const pluginsFn = (versionType) => {
 				Vue.prototype.$message.error('请在app中分享')
 			}
 		},
-			//清除缓存
-			plugins.bitCacheClear = async () => {
-				return new Promise((resolve, reject) => {
-					if (window.CacheClear) {
-						window.CacheClear(res => {
-							resolve(res);
-						}, err => {
-							reject(err);
-						})
-					} else {
-						reject('window.CacheClear 不存在');
-					}
-				})
-			}
+		//清除缓存
+		plugins.bitCacheClear = async () => {
+			return new Promise((resolve, reject) => {
+				if (window.CacheClear) {
+					window.CacheClear(res => {
+						resolve(res);
+					}, err => {
+						reject(err);
+					})
+				} else {
+					reject('window.CacheClear 不存在');
+				}
+			})
+		}
 
 	}
 
@@ -343,6 +345,11 @@ const pluginsFn = (versionType) => {
 		let APPID = '9defdb75a1504f7390ff07c5ac180915';//政企号appid
 		//人脸识别
 		plugins.bitKyc = async (kycObj) => {
+			let Base64 = require('js-base64').Base64
+			let data = {};
+			data.appId = APPID;
+			//手机号码
+			data.mobileNo = Base64.encode(JSON.parse(storage.getItem('_userinfo')).lxdh)
 			return new Promise(async (resolve, reject) => {
 				// 人脸识别
 				if (sc.isYCSMT()) {//我的盐城平台
@@ -361,62 +368,77 @@ const pluginsFn = (versionType) => {
 								NOT_SUPPORT: -2
 							}
 							if (res.code === CODE.SUCCESS) {// ⼈脸核验成功
-								let Base64 = require('js-base64').Base64
-								let data = {};
-								data.appId = APPID;
-								//手机号码
-								data.mobileNo = Base64.encode(JSON.parse(storage.getItem('_userinfo')).lxdh)
 								//获取人脸认证图片
-								axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
+								if(data.mobileNo){
+									axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
 									.then((res2) => {
 										res.cameraImage = "";
 										res.msg = '活体核验成功';
 										if (res2.data) {
-											if (res2.data.data) {
-												if (res2.data.data.base64Image) {
-													res.cameraImage = res2.data.data.base64Image;
+											//响应成功
+											if(res2.data.code=='200'){
+												if(res2.data.data){
+													if(res2.data.data.base64Image){
+														res.cameraImage = res2.data.data.base64Image;
+														resolve(res)
+													}else{
+														reject('4.4.base64Image不存在!请重试')
+													}
+												}else{
+													reject('3.3.data不能为null!请重试')
 												}
 											}
+											else{
+												reject('2.2.'+res2.data.msg+'/'+data.mobileNo)
+											}
+										}else{
+											reject('1.1.实名认证截图调用失败!请重试')
 										}
-										resolve(res)
 									})
 									.catch((error) => {
-										Vue.prototype.$message.error(error + ';未获取到实名认证截图')
-										res.cameraImage = "";
-										res.msg = '活体核验成功';
-										resolve(res)
+										reject(error)
 									});
+								}else{
+									reject('1.0.手机号获取失败'+'/'+data.mobileNo)
+								}
 							} else if (res.code === CODE.VALID_TIME) {// 已⼈脸核验，且在有效期内
-								let Base64 = require('js-base64').Base64
-								let data = {};
-								data.appId = APPID;
-								//手机号码
-								data.mobileNo = Base64.encode(JSON.parse(storage.getItem('_userinfo')).lxdh)
-								//获取人脸认证图片
-								axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
+								if(data.mobileNo){
+									//获取人脸认证图片
+									axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
 									.then((res2) => {
 										res.cameraImage = "";
 										res.msg = '活体核验成功';
 										if (res2.data) {
-											if (res2.data.data) {
-												if (res2.data.data.base64Image) {
-													res.cameraImage = res2.data.data.base64Image;
+											//响应成功
+											if(res2.data.code=='200'){
+												if(res2.data.data){
+													if(res2.data.data.base64Image){
+														res.cameraImage = res2.data.data.base64Image;
+														resolve(res)
+													}else{
+														reject('4-4.base64Image不存在!请重试')
+													}
+												}else{
+													reject('3-3.data不能为null!请重试')
 												}
 											}
+											else{
+												reject('2-2.'+res2.data.msg+'/'+data.mobileNo)
+											}
+										}else{
+											reject('1-1.实名认证截图调用失败!请重试')
 										}
-										resolve(res)
 									})
 									.catch((error) => {
-										Vue.prototype.$message.error(error + ';未获取到实名认证截图')
-										res.cameraImage = "";
-										res.msg = '活体核验成功';
-										resolve(res)
+										reject(error)
 									});
+								}else{
+									reject('1-0.手机号获取失败'+'/'+data.mobileNo)
+								}
 							} else {
 								// 其他情况
-								res.msg = '活体核验失败';
-								Vue.prototype.$message.error('活体核验失败')
-								reject(res)
+								let msg = '活体核验失败';
+								reject(msg)
 							}
 							// alert("res11")
 							// alert(JSON.stringify(res))
@@ -562,14 +584,15 @@ const pluginsFn = (versionType) => {
 			return new Promise((resolve,reject)=>{
 				window.openZFBCreditCallback=function(result){
 					//1识别成功 0识别失败
-					let resobj=SON.parse(result)
+					let resobj=JSON.parse(result)
 					if(resobj.StateCode==1){
 						resobj.msg='活体核验成功'
 						resolve(resobj)
 					}
 					else if(resobj.StateCode==0){
-						Vue.prototype.$message.error(resobj.Message)
-						reject(resobj)
+						// Vue.prototype.$message.error(resobj.Message)
+						resobj.msg='活体核验失败'
+						reject(resobj.msg)
 					}
 				}
 				if(typeof openZFBCredit !=='undefined'){
