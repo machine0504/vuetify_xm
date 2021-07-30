@@ -515,6 +515,7 @@ export default {
                 if (res.value.msg) {
                   reject(res);
                 } else {
+                  console.log(45,res)
                   this.resData.resSignImg = res.value.img;
                   if (res.value.cameraImage) {
                     //人脸核身签名
