@@ -84,21 +84,20 @@ export default {
         }
     },
     mounted(){
-        if(this.$route.query.type==3){
-          this.govTitle = '盐城市不动产中心'
-          this.imgurl = this.$route.query.url
-        }else{
-            this.showImgOrPdf = true
-          this.pdfid = this.$route.query.pdfid
-          this.govTitle = this.$route.query.uploadUnit
-        }
+        
+        this.showImgOrPdf = true
+        this.pdfid = this.$route.query.pdfid
+        this.govTitle = this.$route.query.uploadUnit
+        
         this.textArr[2] = this.$route.query.title
         this.date = this.$route.query.date
 
        if(this.$route.query.type==1){
             this.textArr[1] = '通知公告'
-        }else{
+        }else if(this.$route.query.type==2){
             this.textArr[1] = '政策法规'
+        }else{
+            this.textArr[1] = '操作指南'
         }
      
       
