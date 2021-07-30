@@ -1059,7 +1059,7 @@ export default {
 	
 			lh:"", 
 			zxsp:null,
-
+			zxdj:null,
 			nsdj:null,//拟售单价
 			htyl:null,
 			dialog: false,
@@ -1181,6 +1181,7 @@ export default {
 		this.bcysts = 0;
 		this.nsdj = null;
 		this.zxsp =null;
+		this.zxdj =null;
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
 			await this.$bit.session.setItem('apply','NoRefresh');
 		}else{
@@ -2125,6 +2126,7 @@ export default {
 													console.log("===4=====",4);
 													zlist[i].hlist[j].c[k].h[l].nsdj = res.hList[f].nsdj;
 													zlist[i].hlist[j].c[k].h[l].zxsp = res.hList[f].zxsp;
+													zlist[i].hlist[j].c[k].h[l].zxdj = res.hList[f].zxdj;
 												}
 											}
 										}

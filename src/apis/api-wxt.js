@@ -114,7 +114,7 @@ const getDwInfo = async (data) => http.post('/v2/business/query/dwRelatedInfo',d
 const queryDwListInfoByDwlb = async (data) => http.post('/v2/business/query/queryDwListInfoByDwlb',data,{bitload:false});
 
 //不动产单元号查询省/市/区县
-const xzqhByBdcdyh = async (data) => http.post('/v2/business/query/xzqhByBdcdyh',data,{bitload:false,errorHandle:false});
+const xzqhByBdcdyh = async (data) => http.post('/v2/business/query/xzqhByBdcdyh',data,{bitload:false,errorHandle:false,handlerEvent:'ycxzqh'});
 
 
 
