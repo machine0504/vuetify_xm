@@ -152,7 +152,7 @@
 												 <bit-select
 													required
 													label="争议解决方式"
-													
+													:items="zhengyi" item-text="text" item-value="value"
 												></bit-select>
 											</v-col>
 										</v-row>
@@ -225,7 +225,15 @@ export default {
 				faren:{},
 				jingjiren:{},
 
-				zjlbData:[]
+				zjlbData:[],
+
+				zhengyi:[{
+					text:'向重庆仲裁委员会申请仲裁',
+					value:'向重庆仲裁委员会申请仲裁'
+				},{
+					text:'向法院提起诉讼',
+					value:'向法院提起诉讼'
+				}]
 
 				
         }
