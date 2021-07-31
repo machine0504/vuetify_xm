@@ -234,7 +234,7 @@ export default {
 				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '200px', value: 'btns' }
 			],
 			imgHeaders: [
-				{ text: '证件号码', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zjhm' },
+				{ text: '电子证照编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zjhm' },
 				{ text: '证件类型', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'certificateType' },
 				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '100px', value: 'btns' }
 			],
