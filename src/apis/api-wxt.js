@@ -116,7 +116,8 @@ const queryDwListInfoByDwlb = async (data) => http.post('/v2/business/query/quer
 //不动产单元号查询省/市/区县
 const xzqhByBdcdyh = async (data) => http.post('/v2/business/query/xzqhByBdcdyh',data,{bitload:false,errorHandle:false,handlerEvent:'ycxzqh'});
 
-
+//动态页签字段
+const getDtyq = async (data) => http.get('/dtyq/getDtyq',{params:data,bitload:false});
 
 
 export default {
@@ -157,5 +158,6 @@ export default {
 	getXnzzh,
 	getDwInfo,
 	queryDwListInfoByDwlb,
-	xzqhByBdcdyh
+	xzqhByBdcdyh,
+	getDtyq
 }

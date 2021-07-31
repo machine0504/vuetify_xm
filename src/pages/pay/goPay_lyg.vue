@@ -361,9 +361,9 @@ export default {
                 if(res.hd.llywmc.indexOf('现房')!=-1){
                     let url='http://222.189.10.17:54879/zrr/templates/csfw/wdlyg/wdlygzlf/skxx.html?'
                     let parm=`ythywid=${this.ywbh}`
-                    let p=encodeURIComponent(`${parm}`)
-                    // window.location.href=url+p
-                    window.bitPlugins.bitWebView(`${url+p}`)
+                    // let p=encodeURIComponent(`${parm}`)
+                    // window.location.href=url+parm
+                    window.bitPlugins.bitWebView(`${url+parm}`)
                     // console.log(url+p);
                 }
                 else{
