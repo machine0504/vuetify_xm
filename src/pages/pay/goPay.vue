@@ -78,7 +78,8 @@
             <!-- 2021.07.31李祥说延安演示 -->
             <v-col style="color:#c0c0c0;" cols="6">总金额</v-col>
             <!-- <v-col cols="6" align="end">{{zje}}元</v-col> -->
-            <v-col cols="6" align="end">{{jgzt?Number(allList.zfzje)+Number(cjjg):allList.zfzje}}元</v-col>
+            <!-- <v-col cols="6" align="end">{{jgzt?Number(allList.zfzje)+Number(cjjg):allList.zfzje}}元</v-col> -->
+            <v-col cols="6" align="end">{{jgzt?Number(zje)+Number(cjjg):allList.zfzje}}元</v-col>
             <!-- ... -->
         </v-row>
         <v-row cols="12">
@@ -270,7 +271,8 @@ export default {
   },
 watch: {
     zje(nVal, oVal) {
-        this.zjeCN = this.$bit.digitUppercase(this.zje)
+        // this.zjeCN = this.$bit.digitUppercase(this.zje)
+        this.zjeCN = this.$bit.digitUppercase(this.jgzt?Number(this.zje)+Number(this.cjjg):this.zje)
     }
 },
   async created() {
