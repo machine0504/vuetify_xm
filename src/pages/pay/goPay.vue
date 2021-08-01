@@ -70,7 +70,7 @@
             </template>
         </v-alert>
         <!-- 2021.07.31李祥说延安演示完再放开 -->
-        <v-row v-if="versionType=='宝鸡'" cols="12" align="center" justify="center">
+        <v-row v-if="versionType.indexOf('宝鸡')!=-1&&lb.indexOf('测试')==-1" cols="12" align="center" justify="center">
             <v-btn style="width:70%" @click="BJBanShui()" outlined color="#F0AD4E">在线办税</v-btn>
         </v-row>
         <!-- ... -->
@@ -241,7 +241,8 @@ export default {
         //2021.07.31李祥说延安演示
         jgzt:false,
         cjjg:0,
-        versionType:window.baseConfig.versionType
+        versionType:window.baseConfig.versionType,
+        lb:window.baseConfig.lb
         //
 
         
@@ -288,7 +289,7 @@ watch: {
     this.ywxh = this.$route.query.ywxh;
     this.ywbh = this.$route.query.ywbh;
     //2021.07.31李祥说延安演示-点击接口立即支付
-     if( window.baseConfig.versionType.indexOf('宝鸡测试')!=-1){
+     if( window.baseConfig.versionType.indexOf('宝鸡')!=-1&&window.baseConfig.lb.indexOf('测试')!=-1){
         await this.$http.post('/yanAnShowTest/queryZjjgInfo',{
             key:"yanAnShow",
             ywbh:this.ywbh
@@ -554,7 +555,7 @@ watch: {
             this.sheet_tl = !this.sheet_tl;
         }else{
             //2021.07.31李祥说延安演示-点击接口立即支付
-            if( window.baseConfig.versionType.indexOf('宝鸡测试')!=-1){
+            if( window.baseConfig.versionType.indexOf('宝鸡')!=-1&&window.baseConfig.lb.indexOf('测试')!=-1){
                 await this.$http.post('/yanAnShowTest/updateSfzjslSfzztHasPaid',{
                     key:"yanAnShow",
                     ywbh:this.ywbh
