@@ -181,6 +181,7 @@ export default {
 			childrenData:[],
 			dwid:'',
 			dwqch:'',
+			lb:window.baseConfig.lb,
 		};
 	},
 	async created() {
@@ -270,16 +271,53 @@ export default {
 			}
 			
 		},
+		//公安接口判断姓名身份证是否匹配
+		policeValidate(arr){
+			return new Promise((resolve,reject)=>{
+				let flag=0
+				arr.forEach(async v=>{
+				    await this.$http.post('/adiAllPost/dsj-ga-gmsfxxcx',{
+						zjhm:v.zjhm,
+						name:v.grqch
+					}).then(res=>{
+						if(res.YWXX){
+							flag++
+							if(flag==arr.length){
+								resolve(flag)
+							}
+						}else{
+							reject(`姓名${v.grqch}与证件号码${v.zjhm}不匹配!`)
+						}
+					})
+				})
+			})
+		},
 		//新增 子女
 		async saveChildrenFn(callback){
 			let saveData = [];
 			saveData = this.childrenData.filter(val=>{return val.sfyx=='1'});
 			if(saveData.length>0){
-				await this.$http.post(`/family/saveUnderAgeChildren`,{children:saveData,dwxh:this.dwid}).then(async res=>{
-					if(callback){
-						callback();
-					}
-				});
+				// 2021.8.1李祥要求延安演示
+				if(this.versionType.indexOf('宝鸡')!=-1&&this.lb.indexOf('测试')!=-1){
+					await this.policeValidate(saveData).then(async res=>{
+						await this.$http.post(`/family/saveUnderAgeChildren`,{children:saveData,dwxh:this.dwid}).then(async res=>{
+							this.$message.success('保存成功')
+							if(callback){
+								callback();
+							}
+						});
+					}).catch(err=>{
+						this.$confirm(err,[{
+							text:'知道了'
+						}])
+					})
+				}else{
+					await this.$http.post(`/family/saveUnderAgeChildren`,{children:saveData,dwxh:this.dwid}).then(async res=>{
+						if(callback){
+							callback();
+						}
+					});
+				}
 			}else{
 				if(callback){
 					callback();
