@@ -7,7 +7,7 @@
           type="text"
           class="btn"
           @click="getdzzj"
-          v-if="(versionType.indexOf('盐城') !== -1||versionType.indexOf('宝鸡测试') !== -1)"
+          v-if="(versionType.indexOf('盐城') !== -1||(versionType.indexOf('宝鸡') !== -1&&lb.indexOf('测试')!=-1))"
         >
           获取电子证照
         </button>
@@ -169,6 +169,8 @@ export default {
       valueUrl: "",
       submitBtn: false,
       carmerShow: false,
+      //
+      lb:window.baseConfig.lb,
     };
   },
   components: { externalDevices },
