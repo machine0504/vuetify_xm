@@ -228,8 +228,8 @@ export default {
 				zjlbData:[],
 
 				zhengyi:[{
-					text:'向重庆仲裁委员会申请仲裁',
-					value:'向重庆仲裁委员会申请仲裁'
+					text:'向仲裁委员会申请仲裁',
+					value:'向仲裁委员会申请仲裁'
 				},{
 					text:'向法院提起诉讼',
 					value:'向法院提起诉讼'
