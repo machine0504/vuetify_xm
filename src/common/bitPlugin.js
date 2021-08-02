@@ -9,7 +9,7 @@ const pluginsFn = (versionType) => {
 	if (versionType.indexOf('体验区') != -1) {
 		//人脸识别 
 		plugins.bitKyc = async (kycObj) => {
-			let kycObjData = { url: window.baseConfig.baseUrl, ...kycObj }
+			let kycObjData = { url: window.baseConfig.baseUrl+'/', ...kycObj }
 			return new Promise((resolve, reject) => {
 				if (window.cordova) {
 					window.cordova.plugins.KYCPlugin.kyc(kycObjData, function (res) {
