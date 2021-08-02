@@ -308,10 +308,12 @@ export default {
 					let configObj = {
 						versionType:'',
 						baseUrl:'',
-						versionUrl:''
+						versionUrl:'',
+						lb:''
 					}
 					if(val.tyzybs&&val.tyzybs.yfwq){
 						configObj.versionType = val.tyzybs.mc;
+						configObj.lb = val.tyzybs.lb;
 						if(configObj.versionType==lastCity){
 							isLastCityExist = true;
 						}
