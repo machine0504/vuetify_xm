@@ -51,7 +51,6 @@ const pluginsFn = (versionType) => {
 						//flashlight
 						flashlightEnable: "true" //(支持手电筒, 默认false)
 					}, res => {
-						alert(url)
 						let url = JSON.parse(res);
 						resolve(url)
 					}, error => {
