@@ -291,7 +291,7 @@ watch: {
     this.ywxh = this.$route.query.ywxh;
     this.ywbh = this.$route.query.ywbh;
     //2021.07.31李祥说延安演示-点击接口立即支付
-     if( window.baseConfig.versionType.indexOf('宝鸡')!=-1&&window.baseConfig.lb.indexOf('测试')!=-1){
+     if( (window.baseConfig.versionType.indexOf('宝鸡')!=-1||window.baseConfig.versionType.indexOf('邢台')!=-1)&&window.baseConfig.lb.indexOf('测试')!=-1){
         await this.$http.post('/yanAnShowTest/queryZjjgInfo',{
             key:"yanAnShow",
             ywbh:this.ywbh
@@ -557,7 +557,7 @@ watch: {
             this.sheet_tl = !this.sheet_tl;
         }else{
             //2021.07.31李祥说延安演示-点击接口立即支付
-            if( window.baseConfig.versionType.indexOf('宝鸡')!=-1&&window.baseConfig.lb.indexOf('测试')!=-1){
+            if( (window.baseConfig.versionType.indexOf('宝鸡')!=-1||window.baseConfig.versionType.indexOf('邢台')!=-1)&&window.baseConfig.lb.indexOf('测试')!=-1){
                 await this.$http.post('/yanAnShowTest/updateSfzjslSfzztHasPaid',{
                     key:"yanAnShow",
                     ywbh:this.ywbh

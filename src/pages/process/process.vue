@@ -53,13 +53,13 @@
 													<span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')">(用时{{ lc.yongShi }})</span>
 												</span>
 												<!-- 2021.07.31李祥说延安演示 -->
-												<v-btn :disabled="lc.zt != '1'" v-if="versionType.indexOf('宝鸡') == -1&&ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
+												<v-btn :disabled="lc.zt != '1'" v-if="versionType.indexOf('宝鸡') == -1&&versionType.indexOf('邢台') == -1&&ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
 													查明细
 												</v-btn>
-												<v-btn :disabled="lc.zt != '1'" v-if="versionType.indexOf('宝鸡') != -1&&lb.indexOf('测试')!=-1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
+												<v-btn :disabled="lc.zt != '1'" v-if="(versionType.indexOf('宝鸡') != -1||versionType.indexOf('邢台') != -1)&&lb.indexOf('测试')!=-1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
 													查明细
 												</v-btn>
-												<v-btn :disabled="lc.zt != '1'" v-if="versionType.indexOf('宝鸡') != -1&&lb.indexOf('测试')==-1&&ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
+												<v-btn :disabled="lc.zt != '1'" v-if="(versionType.indexOf('宝鸡') != -1||versionType.indexOf('邢台') != -1)&&lb.indexOf('测试')==-1&&ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
 													查明细
 												</v-btn>
 												<!-- ... -->
@@ -111,13 +111,13 @@
 												</v-btn>
 												<!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
 												<!-- 2021.07.31李祥说延安演示 -->
-												<v-btn :disabled="lc.zt != '0'" v-if="versionType.indexOf('宝鸡') == -1&&ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
+												<v-btn :disabled="lc.zt != '0'" v-if="versionType.indexOf('宝鸡') == -1&&versionType.indexOf('邢台') == -1&&ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
 													去支付
 												</v-btn>
-												<v-btn :disabled="lc.zt != '0'" v-if="versionType.indexOf('宝鸡') != -1&&lb.indexOf('测试')!=-1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
+												<v-btn :disabled="lc.zt != '0'" v-if="(versionType.indexOf('宝鸡') != -1||versionType.indexOf('邢台') != -1)&&lb.indexOf('测试')!=-1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
 													去支付
 												</v-btn>
-												<v-btn :disabled="lc.zt != '0'" v-if="versionType.indexOf('宝鸡') != -1&&lb.indexOf('测试')==-1&&ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
+												<v-btn :disabled="lc.zt != '0'" v-if="(versionType.indexOf('宝鸡') != -1||versionType.indexOf('邢台') != -1)&&lb.indexOf('测试')==-1&&ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
 													去支付
 												</v-btn>
 												<!-- ... -->
