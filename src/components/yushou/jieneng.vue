@@ -27,7 +27,7 @@
                 </v-card>
         </div>
         <div class="modules-div">
-            <div class="bit-title"><bit-title title="幢-进度"></bit-title></div>
+            <div class="bit-title"><bit-title title="物业服务"></bit-title></div>
             <div style="margin-top: 10px;" v-for="(ysjn, index) in data.jd_f.zhlist" :key="'indexjd_' + index">
                 <v-card outlined >
                     <v-card-text class="pa-2 pb-3 pt-1">
