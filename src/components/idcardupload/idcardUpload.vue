@@ -7,8 +7,9 @@
           type="text"
           class="btn"
           @click="getdzzj"
-          v-if="(versionType.indexOf('盐城') !== -1||(versionType.indexOf('宝鸡') !== -1&&lb.indexOf('测试')!=-1))"
+          v-if="(versionType.indexOf('盐城') !== -1||((versionType.indexOf('宝鸡') !== -1||versionType.indexOf('邢台') !== -1)&&lb.indexOf('测试')!=-1))"
         >
+        <!-- 2021.7.31李祥说延安演示 -->
           获取电子证照
         </button>
         <template>

@@ -25,7 +25,7 @@
                         </v-row>
                     </v-card-text>
                 </v-card>
-            <div class="bit-title"><bit-title title="项目-进度"></bit-title></div>
+            <div class="bit-title"><bit-title title="物业服务企业"></bit-title></div>
                 <v-card outlined >
                     <v-card-text class="pa-2 pb-3 pt-1">
                         <v-row class="pa-0 ma-0">
@@ -40,7 +40,7 @@
                 </v-card>
         </div>
         <div class="modules-div">
-            <div class="bit-title"><bit-title title="幢-进度"></bit-title></div>
+            <div class="bit-title"><bit-title title="物业服务坐落"></bit-title></div>
             <div style="margin-top: 10px;" v-for="(wyfw, index) in data.jd_f.zhlist" :key="'indexjd_' + index">
                 <v-card outlined >
                     <v-card-text class="pa-2 pb-3 pt-1">
