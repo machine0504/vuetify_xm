@@ -158,6 +158,14 @@
 							class="elevation-1"
 							no-data-text="无电子证照"
 						>
+							<template v-slot:item.zjhm="{ item }">
+								<template v-if="item.type&&item.type=='中华人民共和国居民身份证'">
+									<span>{{item.zjhm}}</span>
+								</template>
+								<template v-else>
+									<span>{{item.bdcdjdydm}}</span>
+								</template>
+							</template>
 							<template v-slot:item.btns="{ item }">
 								<button class="button-s" style="margin-left: 5px;" @click="showCardImg(item)">查看</button>
 							</template>
@@ -226,7 +234,7 @@ export default {
 				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '200px', value: 'btns' }
 			],
 			imgHeaders: [
-				{ text: '证件号码', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'bdcdjdydm' },
+				{ text: '电子证照编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zjhm' },
 				{ text: '证件类型', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'certificateType' },
 				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '100px', value: 'btns' }
 			],
@@ -467,7 +475,7 @@ export default {
 				.post('/adiAllPost/bdc-dzzz-zzxx', obj)
 				.then(res => {
 					if(res.data){
-                       this.cardImgArr = res.data;
+            this.cardImgArr = res.data;
 					}
 					
 				})
@@ -520,6 +528,8 @@ export default {
 							if (res.dataList) {
 								
 								let obj = {
+									type: item,
+									zjhm:this.grInfo.zjhm,
 									imgSrc: res.dataList[0].imgBase64,
 									name: res.dataList[0].certificateType,
 									certificateType: res.dataList[0].certificateType,
@@ -527,7 +537,7 @@ export default {
 									fileFormat: 'img'
 								};
 								that.cardImgArr.push(obj);
-								
+								console.log(8889999,that.cardImgArr)
 							}
 							numberIndex = numberIndex + 1;
 							if (numberIndex == 2) {

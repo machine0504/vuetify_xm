@@ -104,7 +104,7 @@
 				</template>
 				<!-- 坐落 -->
 				<template v-slot:item.zl="{ item }">
-					<template v-if="item.sjywmc.indexOf('资金监管')!=-1">
+					<template v-if="item.sjywmc.indexOf('资金监管')!=-1||item.sjywmc.indexOf('预售许可')!=-1||item.sjywmc.indexOf('预售方案')!=-1">
 						<span>{{item.zzl}}</span>
 					</template>
 					<template v-else>
@@ -269,7 +269,15 @@ export default {
 					this.$bit.router.push('/detailys_zjghs', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				} else if (item.llywmc.indexOf('现售许可') != -1) {
 					this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
-				} else {
+				} else if(item.llywmc.indexOf("房源发布")!=-1){
+					if(item.zl==null){
+						   await this.$loading.hide();
+                      this.$bit.router.push('/apply_clf_fb', { ywbh: item.ywbh});
+					}else{
+                      this.$bit.router.push('/detail_clf_fb', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					}
+				}
+				else {
 					if (this.$bit.isStaffFn(item,item)==='是') {
 						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					} else if (item.xgrdwjs&&item.xgrdwjs.indexOf('经纪企业') != -1 && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
