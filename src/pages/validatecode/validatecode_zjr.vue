@@ -572,8 +572,6 @@ export default {
 							str: `同意`,
 							color: 'primary',
 							fn: async () => {
-								alert(1)
-								alert(this.formValidateFn())
 								if(this.formValidateFn()){
 									//pc下签字
 									if(this.$bit.deviceType=='PC'){
@@ -584,7 +582,6 @@ export default {
 										})
 									}
 									else{
-										alert(2)
 										await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 											await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 												await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
