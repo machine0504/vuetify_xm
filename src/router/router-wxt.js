@@ -468,6 +468,7 @@ export default [ {
 		component: ( ) => import( '@/pages/detail/detailYuShou_wxt' ),
 		meta: {
 			auth: true
+			}
 		}
 	}
 ]
