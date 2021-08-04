@@ -596,7 +596,7 @@ export default {
 										yijian: '同意',
 										ywxh:'18705'
 										}).then(async res=>{
-											this.$message.success('提交管理部门成功')
+											this.$message.success('房源发布成功')
 											this.$loading.show()
 											await this.initInfo()
 											await this.inttbtn()

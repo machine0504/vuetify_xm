@@ -388,7 +388,7 @@ export default {
 				        })
 				
 				    } else if (this.templateId && this.ywbh) {
-				         this.contractInitOnMounted()
+				         // this.contractInitOnMounted()
 				    } else {
 				        this.$message.error('参数错误'+" 006ZX")
 				    }
@@ -1255,7 +1255,7 @@ export default {
                 this.originCheckboxCfgInfo[checkboxId]=this.checkboxCfgInfo[checkboxId].value
             }
 			
-			if(ywInfo.ysxx.qllx){
+			if(ywInfo.ysxx.tddywfl || ywInfo.ysxx.zjgcdywfl){
 				htnrHtml.replace("<span class='color-red iconfont icon-checkbox' id='ht-checkbox-1' onclick='__ht_template_checkbox_click_handler('ht-checkbox-1')' contenteditable='false'>",
 				"<span class='color-red iconfont icon-checkbox' id='ht-checkbox-1' onclick='__ht_template_checkbox_click_handler('ht-checkbox-1')' contenteditable='true'>")
 				this.checkboxClickEventHandler('ht-checkbox-1')
@@ -1323,7 +1323,7 @@ export default {
                     })
                 }
 			}
-            this.$router.push(allUrl)
+            this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + '/file/downloadpdf?id=' + this.ywInfo.wjxh) });
         },
         ywPdfPushTrigger() {
             setTimeout(() => {
@@ -1331,6 +1331,13 @@ export default {
                 http_no_response.post(pdfUrl)
             },0)
         },
+		createHtmlFile(){
+			setTimeout(() => {
+			    http_no_response.post('/createHtmlFileByYwbhAnaHtlx',{"ywbh":this.ywbh,"htlx":this.htlx,"justupload":1}).then(res=>{
+					console.log(res)
+				})
+			},0)
+		},
         /**
          *  打印按钮
          */
@@ -1390,7 +1397,9 @@ export default {
 
             //调用pdf生成
             if(isMsg){
-                this.ywPdfPushTrigger()
+                // this.ywPdfPushTrigger()
+				//创建Html文件
+				this.createHtmlFile()
             }
 
         },
@@ -1578,7 +1587,9 @@ export default {
                 console.log('保存成功')
             }
             //调用pdf生成
-            this.ywPdfPushTrigger()
+            // this.ywPdfPushTrigger()
+			//创建Html文件
+			this.createHtmlFile()
         },
         /**
          *  获取编辑区域的dom

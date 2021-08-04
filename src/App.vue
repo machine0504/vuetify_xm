@@ -532,7 +532,7 @@ export default {
 			if(this.$route.matched[0]){
 				current = this.$route.matched[0].instances.default;
 			}
-			console.log(current.$refs)
+			console.log(current)
 			if(current&&current.ywdy&&current.ywdy.hddy&&current.ywdy.hddy.hdwzh=='首活动'){
 				if(current.btnType&&current.btnType.btns&&current.btnType.btns.length>0&&current.btnType.backFn!='否'&&JSON.stringify(current.btnType)!='{}'){
 					await this.$confirm('您还有信息未保存,是否继续返回?',[

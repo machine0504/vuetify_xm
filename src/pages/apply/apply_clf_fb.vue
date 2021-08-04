@@ -314,6 +314,7 @@ export default {
 		//生产按钮，以及页面样式大小生成
 		btnTypeFn(){
 				this.btnType = {
+					backFn:'否',
 					btns:[
 						{
 							str: `保存`,

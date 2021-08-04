@@ -1,5 +1,5 @@
 <template>
-	<div class="page-zjjg" ref="pageZjjg" v-if="!isLoad">
+	<div class="page-zjjg" ref="pageZjjg" >
 		<v-tabs
 			v-model="tab"
 			class="bit-tabs"
@@ -59,10 +59,10 @@
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开发资质等级证书编号" auto-grow   ></bit-input></v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效开始日期"  auto-grow  clearable :today="false" ></bit-date></v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="资质有效结束日期"  auto-grow  clearable :today="false" ></bit-date></v-col>
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" v-mo auto-grow  disabled></bit-input></v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码"  auto-grow  disabled></bit-input></v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" auto-grow  disabled ></bit-input></v-col>
                                        
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表全称" v-model="fr.grqch" disabled></bit-input></v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表全称"  disabled></bit-input></v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表身份证号码"   auto-grow disabled></bit-input></v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表电话号码"  auto-grow disabled></bit-input></v-col>
                                         
@@ -95,17 +95,17 @@
                             <div >
                                 <v-card outlined >
                                     <v-card-text class="pa-2 pb-3 pt-1">
-                                        <add-ress :edit="true" :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}"></add-ress>
+                                        
                                         <v-row class="pa-0 ma-0">
 
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目编号" v-model="data.jd_f.xmbh"  clearable auto-grow></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称编制单位"  v-model="data.jd_f.xmmcbzdw"    clearable auto-grow></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  v-model="data.jd_f.xmmc" clearable auto-grow></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目推广名" v-model="data.jd_f.xmtgm"   clearable auto-grow></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目坐落编制单位"   v-model="data.jd_f.xmzlbzdw"  ></bit-select></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落"  disabled v-model="data.jd_f.xmzl" clearable auto-grow></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目坐落1编制单位"   v-model="data.jd_f.xmzlbzdw"  ></bit-select></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落1"  disabled v-model="data.jd_f.xmzl" clearable auto-grow></bit-input></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目编号"   clearable auto-grow></bit-input></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称编制单位"      clearable auto-grow></bit-input></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled  clearable auto-grow></bit-input></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目推广名"   clearable auto-grow></bit-input></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目坐落编制单位"     ></bit-select></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落"  disabled  clearable auto-grow></bit-input></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目坐落1编制单位"     ></bit-select></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目坐落1"  disabled  clearable auto-grow></bit-input></v-col>
                                             
                                         </v-row>
                                     </v-card-text>
@@ -116,14 +116,14 @@
                                 <v-card outlined >
                                     <v-card-text class="pa-2 pb-3 pt-1">
                                         <v-row class="pa-0 ma-0">
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设用地规划许可证号码"  v-model="data.jd_f.jsydghxkzh" clearable auto-grow></bit-input></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设用地规划许可证号码"   clearable auto-grow></bit-input></v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目地块数"   clearable auto-grow></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地出让合同编号" v-model="data.jd_f.tdhtgphtbh"  clearable auto-grow></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地划拨文件编号" v-model="data.jd_f.gyjsydhbjds"   clearable auto-grow></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="容积率" v-model="data.jd_f.rjl"  clearable suffix="%" auto-grow></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="计容总建筑面积"   clearable auto-grow suffix="㎡"></bit-input></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地出让合同编号"  clearable auto-grow></bit-input></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地划拨文件编号"    clearable auto-grow></bit-input></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="容积率"  clearable suffix="%" auto-grow></bit-input></v-col>
+                                           
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地单价（万元/平米）"  :rules="formRules.moneyRules" suffix="万元"  clearable auto-grow></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="取得价格（万元）" v-model="data.jd_f.qdjg"  clearable auto-grow :rules="formRules.moneyRules" suffix="万元"></bit-input></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="取得价格（万元）" clearable auto-grow :rules="formRules.moneyRules" suffix="万元"></bit-input></v-col>
                                         </v-row>
                                     </v-card-text>
                                 
@@ -134,12 +134,12 @@
                                 <v-card outlined >
                                     <v-card-text class="pa-2 pb-3 pt-1">
                                         <v-row class="pa-0 ma-0">
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="国有土地使用证号码"   v-model="data.jd_f.tdsyzh"  clearable auto-grow></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="宗地不动产单元号码/宗地代码/宗地编号" v-model="data.jd_f.zddm"  clearable auto-grow></bit-input></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="国有土地使用证号码"   clearable auto-grow></bit-input></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="宗地不动产单元号码" v-model="data.jd_f.zddm"  clearable auto-grow></bit-input></v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="宗地坐落" v-model="data.jd_f.zl"  clearable auto-grow></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="街道办"   clearable auto-grow></bit-input></v-col>
+                                          
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="路街巷" v-model="data.jd_f.ljx"  clearable auto-grow></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="社区"   clearable auto-grow></bit-input></v-col>
+                                         
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="东至" v-model="data.jd_f.dz"  clearable auto-grow></bit-input></v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="西至" v-model="data.jd_f.xz"  clearable auto-grow></bit-input></v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="南至" v-model="data.jd_f.nz"  clearable auto-grow></bit-input></v-col>
@@ -208,45 +208,47 @@
 				</v-tab-item>
 			</template>
             <template>
-				<v-tab href="#tab_xm_1" key="tab_xm_1" title="幢">
-					<span>项目</span>
-					<span class="bit-hidden">{{ initTabFn(`tab_xm_1`) }}</span>
+				<v-tab href="#tab_zhuang_1" key="tab_zhuang_1" title="幢">
+					<span>幢</span>
+					<span class="bit-hidden">{{ initTabFn(`tab_zhuang_1`) }}</span>
 				</v-tab>
-				<v-tab-item value="tab_xm_1" key="tab_xm_1">
+				<v-tab-item value="tab_zhuang_1" key="tab_zhuang_1">
 					<div class="modules-div">
 						<v-form lazy-validation>
 							<div class="modules-content">
-								<v-card outlined>
-									<v-card-text class="pa-1 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢号编制单位"  v-model="zmx.zhbzdw" :items="$selectList.xmzlbzdw" item-text="dickey" item-value="dickey"></bit-select></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="zmx.lh" auto-grow clearable></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢坐落编制单位"   v-model="zmx.zzlbzdw" :items="$selectList.xmzlbzdw" item-text="dickey" item-value="dickey"></bit-select></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="zmx.zl" auto-grow clearable></bit-input></v-col>
-                                
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="楼号" disabled  v-model="zmx.lh"  auto-grow clearable></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次申请预售的楼盘名称"  v-model="zmx.jzwmc"   clearable></bit-input></v-col>
-                               
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设工程规划许可证号"  v-model="zmx.ghxkzh" clearable></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设工程施工许可证号"  v-model="zmx.sgxkzh"  clearable></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产测量报告编号"  v-model="zmx.bdcclbgbh"  clearable></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="测绘公司全称"  v-model="zmx.chdwmc" auto-grow clearable></bit-input></v-col>
-                                
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="交付样板房坐落"  v-model="zmx.jfybfzl"  clearable></bit-input></v-col>
-                               
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否为成品住房交付" v-model='zmx.sfcpzfjd' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"  clearable></bit-select></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否列入交房即发证范围"  v-model="zmx.sfjfjfz" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建筑结构"  v-model="zmx.jzjg1" clearable auto-grow ></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划地上层数"  v-model="zmx.dscs" clearable auto-grow ></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划地下层数"  v-model="zmx.dxcs" clearable auto-grow ></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本幢总建筑面积（㎡）"  :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" v-model="zmx.jzmj"  clearable auto-grow></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本幢总套-间-个数"  v-model="zmx.zts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="装配式建筑比例"  ></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="物业类型"  ></bit-select></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="用途"  ></bit-select></v-col>
-										</v-row>
-									</v-card-text>
-								</v-card>
+								<div v-for="(zmx, index) in data.jd_f.zhlist" :key="'indexBcmx_' + index">
+									<v-card outlined>
+										<v-card-text class="pa-1 pb-3 pt-1">
+											<v-row class="pa-0 ma-0">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢号编制单位"  v-model="zmx.zhbzdw" :items="$selectList.xmzlbzdw" item-text="dickey" item-value="dickey"></bit-select></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="zmx.lh" auto-grow clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="幢坐落编制单位"   v-model="zmx.zzlbzdw" :items="$selectList.xmzlbzdw" item-text="dickey" item-value="dickey"></bit-select></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="zmx.zl" auto-grow clearable></bit-input></v-col>
+												
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="楼号" disabled  v-model="zmx.lh"  auto-grow clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次申请预售的楼盘名称"  v-model="zmx.jzwmc"   clearable></bit-input></v-col>
+											
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设工程规划许可证号"  v-model="zmx.ghxkzh" clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设工程施工许可证号"  v-model="zmx.sgxkzh"  clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产测量报告编号"  v-model="zmx.bdcclbgbh"  clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="测绘公司全称"  v-model="zmx.chdwmc" auto-grow clearable></bit-input></v-col>
+												
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="交付样板房坐落"  v-model="zmx.jfybfzl"  clearable></bit-input></v-col>
+											
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否为成品住房交付" v-model='zmx.sfcpzfjd' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"  clearable></bit-select></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否列入交房即发证范围"  v-model="zmx.sfjfjfz" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建筑结构"  v-model="zmx.jzjg1" clearable auto-grow ></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划地上层数"  v-model="zmx.dscs" clearable auto-grow ></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划地下层数"  v-model="zmx.dxcs" clearable auto-grow ></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本幢总建筑面积（㎡）"  :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" v-model="zmx.jzmj"  clearable auto-grow></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本幢总套-间-个数"  v-model="zmx.zts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="装配式建筑比例"  ></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="物业类型"  ></bit-select></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="用途"  ></bit-select></v-col>
+											</v-row>
+										</v-card-text>
+									</v-card>
+								</div>
 							</div>
 						</v-form>
 					</div>
@@ -256,26 +258,37 @@
 			
 		</v-tabs>
 
+	
 		<!-- 按钮 -->
-		
+		<btn ref="btn" :btnType="btnType"></btn>
 	</div>
 </template>
 
 <script>
 import { nameExit } from '@/pages/apply/name';
-import { formRules } from '@/common/validate-rules.js';
 
-
+import { formRules,NOEmpty,mjRulesCanNull } from '@/common/validate-rules.js';
+import btn from '@/components/modules/btn';
 
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-	components: {  },
+	components: { btn },
 	data() {
 		return {
 			nameExit,
+			 validateRules: {
+				NOEmpty,
+				mjRulesCanNull,
+			},
 			formRules,
 			isLoad: true,
 			tabArr: [],
+			jslbOpts:[
+				{ text:'独建',value:'独建' },
+				{ text:'联建',value:'联建' },
+				{ text:'主建',value:'主建' },
+				{ text:'从建',value:'从建' },
+			],
 			tab: '',
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
@@ -283,15 +296,13 @@ export default {
 			ywxh: '',
 			hddy: {},
 			ywbh: '',
-			ywData: {
-				hd: {},
-				jd_gr: [],
-				yd_f: {}
-			},
+		
             data:{
                 jd_f:{
-
-            }}
+					zhlist:[]
+				},
+			},
+				
 		
 
 			
@@ -299,7 +310,8 @@ export default {
 		};
 	},
 	async mounted() {
-		this.loadOnceFn()
+		console.log('111')
+		this.btnTypeFn()
 	},
 	watch: {},
 	methods: {
@@ -310,7 +322,19 @@ export default {
 			}
 			return '';
 		},
-		
+		//初始化高度
+		//按钮判断
+		btnTypeFn() {
+			//动态设置高度
+			this.isLoad = false;
+			let timer = setTimeout(() => {
+				clearTimeout(timer);
+				let btnHeight = 0;
+				this.$refs.pageZjjg.style.height = `calc(100% - ${btnHeight + 60}px)`;
+				this.loadOnceFn();
+			}, 0);
+			
+		},
 		//初始化将tab标签展示一遍防止元素未渲染
 		async loadOnceFn() {
 			if (this.tabArr.length > 0) {
@@ -336,6 +360,9 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+::v-deep .v-window__container{
+	overflow-y: auto;
+}
 .page-zjjg {
 	box-sizing: border-box;
 	width: 100%;
@@ -349,6 +376,7 @@ export default {
 	margin-top: 4px;
 	margin-bottom: 8px;
 	position: relative;
+	overflow-y: auto;
 }
 .add-btn {
 	min-width: initial !important;
