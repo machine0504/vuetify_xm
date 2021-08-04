@@ -405,7 +405,7 @@ export default {
 				
 				zlist[i].hlist = hlist
 			}
-			this.data.jd_f.zhlist = zlist
+			this.data.jd_f.zhlist.hlist = zlist
         },
         openQuick(i){
 			if(this.choosedArr[0].hlist.length != 0){

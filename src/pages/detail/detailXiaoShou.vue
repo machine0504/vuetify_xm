@@ -16,8 +16,8 @@
 					<v-tab :value="9">10.物业服务</v-tab>
 					<!-- <v-tab :value="10">11.白蚁防治和质量责任承担</v-tab> -->
 					<!-- <v-tab :value="10">11.预售节能环保</v-tab> -->
-					<v-tab :value="11">12.信息公开</v-tab>
-					<v-tab :value="12">13.预售行为承诺</v-tab>
+					<v-tab :value="10">11.信息公开</v-tab>
+					<v-tab :value="11">12.预售行为承诺</v-tab>
 					
 				</v-tabs>
 			</div>
@@ -90,7 +90,7 @@
 				<jieneng :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData"  ></jieneng>
 			</div> -->
 
-			<div class="pa-2 paddingbox" v-show="Step == 11">
+			<div class="pa-2 paddingbox" v-show="Step == 10">
 			<v-form ref="form" lazy-validation>
 					<div class="modules-div">
 						<v-card flat>
@@ -116,7 +116,7 @@
 			</v-form>
 		</div>
 
-		<div class="pa-2 paddingbox" v-show="Step == 12">
+		<div class="pa-2 paddingbox" v-show="Step == 11">
 			<v-form ref="form" lazy-validation>
 					<div class="modules-div">
 						<v-card flat>
