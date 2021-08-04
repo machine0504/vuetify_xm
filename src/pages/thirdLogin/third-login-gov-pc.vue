@@ -95,7 +95,7 @@
 
                         <!-- 三方登录 -->
                         <div  class='form-third-box'>
-                            <div class='form-third-box-item' v-if='showJszw'    @click='lognJszw'>
+                            <div class='form-third-box-item'     @click='lognJszw'>
                                 <img src='../../assets/jszw.png' />
                             </div>
                             <div  class='form-third-box-itemtwo' v-if='false' @click='lognJszw'>
@@ -202,6 +202,7 @@ export default {
          }
          this.infoInit()
          if(this.$route.query.ticket!=''&&this.$route.query.ticket!=undefined){
+             
              await this.govLogin(this.$route.query.ticket)
          }
          if(window.location.href.indexOf('http://yancheng.bit-service.com:8081/')!=-1){
@@ -214,7 +215,6 @@ export default {
         infoInit(){
             this.$http.get(`/file/getAllPdf?type=${1}&pageSize=${3}&pageNumber=${1}`
                 ).then(res=>{
-                   
                     this.listInfotwo = []
                     res.forEach(item=>{
                         let obj = {
@@ -248,6 +248,7 @@ export default {
     async govLogin(tiket){
              await this.$loading.show()
              this.$http.get('/login/yc/sso/'+tiket).then(res=>{
+             this.$loading.show()
              let deviceNo = localStorage.getItem("deviceNo");
              let deviceType = localStorage.getItem("deviceType");
              this.$bit.storage.clear();
@@ -260,18 +261,16 @@ export default {
             this.$store.commit("isLogin", isLogin);
             this.$store.commit("isToken",  res.token);       
               this.$api.getGrInfo().then(async (res) => {
+              await this.$loading.show()
               //存到vuex
               res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-               this.$store.commit("userInfo/set", res);
+              this.$store.commit("userInfo/set", res);
               if (this.$route.query._id) {
-              
                 this.userid = res.userid;
                 this.$router.push('/govlogintuser');
-                  await  this.$loading.hide()
               } else {
-              
                 this.$router.push('/govlogintuser');
-                  await  this.$loading.hide()
+                 
               }
             });
          }).catch(async err=>{
