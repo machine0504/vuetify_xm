@@ -11,7 +11,17 @@
 			<div>
 				<v-tabs v-model="Step" center-active left>
 					<v-tabs-slider color="#F6844A"></v-tabs-slider>
-						<v-tab v-for="(yq,index) in tabArr" :key="index" :value="index" >{{index+1}}.{{yq.yqbt}}</v-tab>
+						<template v-for="(yq,index) in tabArr">
+							<template v-if="yq.yqbt=='附件上传'">
+								<v-tab :key="index" :value="index" v-if="(ywbh != '')" >{{index+1}}.{{yq.yqbt}}</v-tab>
+							</template>
+							<template v-if="yq.yqbt=='合同'">
+								<v-tab :key="index" :value="index" v-if="htwh&&(ywbh != '')" >{{index+1}}.{{yq.yqbt}}</v-tab>
+							</template>
+							<template v-if="yq.yqbt!='合同'&&yq.yqbt!='附件上传'">
+								<v-tab :key="index" :value="index">{{index+1}}.{{yq.yqbt}}</v-tab>
+							</template>
+						</template>
 					</v-tabs>
 			</div>
 		</div>
@@ -53,60 +63,62 @@
 							<div class="modules-div">
 								<v-card flat>
 									<div class="modules-content">
-										<template v-if="zd.xslx=='title'&&zd.zdywmc=='qyxx'&&zd.jdrData.length > 0">
-											<div class="bit-title" :key="idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
-											<div v-for="(gr,idx_gr) in zd.jdrDataz" :key="'index1' + idx_gr">
-												<v-card outlined>
-													<v-card-text class="pa-2 pb-3 pt-1">
-														<v-row class="pa-0 ma-0">
-															<v-col v-for="(zjd,idx_zjd) in zd.zjd" :key="'index2' + idx_zjd" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<template v-if="zjd.zdywmc=='qyqc'">
-																	<bit-input :label="zjd.zdzwmc" disabled v-model="gr.grqch"></bit-input>
-																</template>
-																<template v-if="zjd.zdywmc=='qytyxydm'">
-																	<bit-input :label="zjd.zdzwmc" auto-grow disabled v-model="gr.zjhm"></bit-input>
-																</template>
-																<template v-if="zjd.zdywmc=='qyzzzshm'">
-																	<bit-input :label="zjd.zdzwmc" auto-grow v-model="gr.zzzjhm" disabled></bit-input>
-																</template>
-																<template v-if="zjd.zdywmc=='qyzzdj'">
-																	<bit-input :label="zjd.zdzwmc" auto-grow v-model="gr.zzzjqc" :disabled="!canEdit"></bit-input>
-																</template>
-																<template v-if="zjd.zdywmc=='zzyxksrq'">
-																	<bit-date :label="zjd.zdzwmc" auto-grow v-model="gr.zzsx1rq" clearable :today="false" :disabled="!canEdit"></bit-date>
-																</template>
-																<template v-if="zjd.zdywmc=='zzyxjsrq'">
-																	<bit-date :label="zjd.zdzwmc" auto-grow v-model="gr.zzsx2rq" clearable :today="false" :disabled="!canEdit"></bit-date>
-																</template>
-																<template v-if="zjd.zdywmc=='qydhhm'">
-																	<bit-input auto-grow v-model="gr.qydhhm" disabled></bit-input>
-																</template>
-																<template v-if="zjd.zdywmc=='qydz'">
-																	<bit-input :label="zjd.zdzwmc" auto-grow v-model="gr.qydz" disabled></bit-input>
-																</template>
-																<template v-if="zjd.zdywmc=='qyfrdbqc'">
-																	<bit-input :label="zjd.zdzwmc" v-model="fr.grqch" disabled></bit-input>
-																</template>
-																<template v-if="zjd.zdywmc=='qyfrdbsfzhm'">
-																	<bit-input :label="zjd.zdzwmc" v-model="fr.zjhm" auto-grow disabled></bit-input>
-																</template>
-																<template v-if="zjd.zdywmc=='qyfrdbdhhm'">
-																	<bit-input :label="zjd.zdzwmc" v-model="fr.yddhhm" auto-grow disabled></bit-input>
-																</template>
-																<template v-if="zjd.zdywmc=='qywtdlrqc'">
-																	<bit-input :label="zjd.zdzwmc"  v-model="dlr.grqch" :disabled="!canEdit"></bit-input>
-																</template>
-																<template v-if="zjd.zdywmc=='qywtdlrsfzhm'">
-																	<bit-input :label="zjd.zdzwmc" v-model="dlr.zjhm" auto-grow :disabled="!canEdit"></bit-input>
-																</template>
-																<template v-if="zjd.zdywmc=='qywtdlrdhhm'">
-																	<bit-input :label="zjd.zdzwmc" v-model="dlr.lx.yddhhm" auto-grow :disabled="!canEdit"></bit-input>
-																</template>
-															</v-col>
-														</v-row>
-													</v-card-text>
-												</v-card>
-											</div>
+										<template v-for="(zd,idx_zd) in tab.ziduanList">
+											<template v-if="zd.xslx=='title'&&zd.zdywmc=='qyxx'&&jdrData.length > 0">
+												<div class="bit-title" :key="idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
+												<div v-for="(gr,idx_gr) in zd.jdrDataz" :key="'index1' + idx_gr">
+													<v-card outlined>
+														<v-card-text class="pa-2 pb-3 pt-1">
+															<v-row class="pa-0 ma-0">
+																<v-col v-for="(zjd,idx_zjd) in zd.zjd" :key="'index2' + idx_zjd" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																	<template v-if="zjd.zdywmc=='qyqc'">
+																		<bit-input :label="zjd.zdzwmc" disabled v-model="gr.grqch"></bit-input>
+																	</template>
+																	<template v-if="zjd.zdywmc=='qytyxydm'">
+																		<bit-input :label="zjd.zdzwmc" auto-grow disabled v-model="gr.zjhm"></bit-input>
+																	</template>
+																	<template v-if="zjd.zdywmc=='qyzzzshm'">
+																		<bit-input :label="zjd.zdzwmc" auto-grow v-model="gr.zzzjhm" disabled></bit-input>
+																	</template>
+																	<template v-if="zjd.zdywmc=='qyzzdj'">
+																		<bit-input :label="zjd.zdzwmc" auto-grow v-model="gr.zzzjqc" :disabled="!canEdit"></bit-input>
+																	</template>
+																	<template v-if="zjd.zdywmc=='zzyxksrq'">
+																		<bit-date :label="zjd.zdzwmc" auto-grow v-model="gr.zzsx1rq" clearable :today="false" :disabled="!canEdit"></bit-date>
+																	</template>
+																	<template v-if="zjd.zdywmc=='zzyxjsrq'">
+																		<bit-date :label="zjd.zdzwmc" auto-grow v-model="gr.zzsx2rq" clearable :today="false" :disabled="!canEdit"></bit-date>
+																	</template>
+																	<template v-if="zjd.zdywmc=='qydhhm'">
+																		<bit-input auto-grow v-model="gr.qydhhm" disabled></bit-input>
+																	</template>
+																	<template v-if="zjd.zdywmc=='qydz'">
+																		<bit-input :label="zjd.zdzwmc" auto-grow v-model="gr.qydz" disabled></bit-input>
+																	</template>
+																	<template v-if="zjd.zdywmc=='qyfrdbqc'">
+																		<bit-input :label="zjd.zdzwmc" v-model="fr.grqch" disabled></bit-input>
+																	</template>
+																	<template v-if="zjd.zdywmc=='qyfrdbsfzhm'">
+																		<bit-input :label="zjd.zdzwmc" v-model="fr.zjhm" auto-grow disabled></bit-input>
+																	</template>
+																	<template v-if="zjd.zdywmc=='qyfrdbdhhm'">
+																		<bit-input :label="zjd.zdzwmc" v-model="fr.yddhhm" auto-grow disabled></bit-input>
+																	</template>
+																	<template v-if="zjd.zdywmc=='qywtdlrqc'">
+																		<bit-input :label="zjd.zdzwmc"  v-model="dlr.grqch" :disabled="!canEdit"></bit-input>
+																	</template>
+																	<template v-if="zjd.zdywmc=='qywtdlrsfzhm'">
+																		<bit-input :label="zjd.zdzwmc" v-model="dlr.zjhm" auto-grow :disabled="!canEdit"></bit-input>
+																	</template>
+																	<template v-if="zjd.zdywmc=='qywtdlrdhhm'">
+																		<bit-input :label="zjd.zdzwmc" v-model="dlr.lx.yddhhm" auto-grow :disabled="!canEdit"></bit-input>
+																	</template>
+																</v-col>
+															</v-row>
+														</v-card-text>
+													</v-card>
+												</div>
+											</template>
 										</template>
 									</div>
 								</v-card>
@@ -839,237 +851,239 @@
 												</template>
 												<template v-if="zd.xslx=='title'&&zd.zdywmc=='jgba'">
 													<div class="bit-title" :key="idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
-													<v-card outlined :key="idx_zd">
-															<v-card-text class="pa-2 pb-3 pt-1">
-																<v-row class="pa-0 ma-0">
-																	<v-col v-for="(zjd,idx_zjd) in zd.zjd" :key="'index6' + idx_zjd" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																		<template v-if="zjd.zdywmc=='dh'">
-																			<bit-input :label="zjd.zdzwmc" disabled  v-model="item.lh" auto-grow clearable></bit-input>
-																		</template>
-																		<template v-if="zjd.zdywmc=='dzl'">
-																			<bit-input :label="zjd.zdzwmc" disabled  v-model="item.zl" auto-grow clearable></bit-input>
-																		</template>
-																		<template v-if="zjd.zdywmc=='sfsxjgba'">
-																			<bit-select :label="zjd.zdzwmc" :disabled="!canEdit" v-model="sfsxjgba" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>
-																		</template>
-																		<template v-if="zjd.zdywmc=='jgbawjh'">
-																			<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.jgbawh" @change="jgbawhChangeFn($event,item.jgbawh)" clearable></bit-input>
-																		</template>
-																		<template v-if="zjd.zdywmc=='jgbapzbm'">
-																			<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.jgpzbm" clearable></bit-input>
-																		</template>
-																		<template v-if="zjd.zdywmc=='pzzzjj'">
-																			<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.pzzzjj" clearable></bit-input>
-																		</template>
-																		<template v-if="zjd.zdywmc=='pzsyjj'">
-																			<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.pzsyjj" clearable></bit-input>
-																		</template>
-																		<template v-if="zjd.zdywmc=='pzbgjj'">
-																			<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.pzbgjj" clearable></bit-input>
-																		</template>
-																		<template v-if="zjd.zdywmc=='pzckjj'">
-																			<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.shm" clearable></bit-input>
-																		</template>
-																		<template v-if="zjd.zdywmc=='pzcwjj'">
-																			<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.pzcwjj" clearable></bit-input>
-																		</template>
-																		<template v-if="zjd.zdywmc=='pzqtjj'">
-																			<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.pzqtjj" clearable></bit-input>
-																		</template>
-																	</v-col>
-																</v-row>
-															</v-card-text>
+													<div class="modules-div" v-for="(item,i) in zd.zhlist" :key="'div'+i">
+														<v-card flat>
+															<v-card outlined >
+																<v-card-text class="pa-2 pb-3 pt-1">
+																	<v-row class="pa-0 ma-0">
+																		<v-col v-for="(zjd,idx_zjd) in zd.zjd" :key="'index6' + idx_zjd" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																			<template v-if="zjd.zdywmc=='dh'">
+																				<bit-input :label="zjd.zdzwmc" disabled  v-model="item.lh" auto-grow clearable></bit-input>
+																			</template>
+																			<template v-if="zjd.zdywmc=='dzl'">
+																				<bit-input :label="zjd.zdzwmc" disabled  v-model="item.zl" auto-grow clearable></bit-input>
+																			</template>
+																			<template v-if="zjd.zdywmc=='sfsxjgba'">
+																				<bit-select :label="zjd.zdzwmc" :disabled="!canEdit" v-model="sfsxjgba" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>
+																			</template>
+																			<template v-if="zjd.zdywmc=='jgbawjh'">
+																				<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.jgbawh" @change="jgbawhChangeFn($event,item.jgbawh)" clearable></bit-input>
+																			</template>
+																			<template v-if="zjd.zdywmc=='jgbapzbm'">
+																				<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.jgpzbm" clearable></bit-input>
+																			</template>
+																			<template v-if="zjd.zdywmc=='pzzzjj'">
+																				<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.pzzzjj" clearable></bit-input>
+																			</template>
+																			<template v-if="zjd.zdywmc=='pzsyjj'">
+																				<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.pzsyjj" clearable></bit-input>
+																			</template>
+																			<template v-if="zjd.zdywmc=='pzbgjj'">
+																				<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.pzbgjj" clearable></bit-input>
+																			</template>
+																			<template v-if="zjd.zdywmc=='pzckjj'">
+																				<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.shm" clearable></bit-input>
+																			</template>
+																			<template v-if="zjd.zdywmc=='pzcwjj'">
+																				<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.pzcwjj" clearable></bit-input>
+																			</template>
+																			<template v-if="zjd.zdywmc=='pzqtjj'">
+																				<bit-input :label="zjd.zdzwmc" :disabled="!canEdit" v-model="item.pzqtjj" clearable></bit-input>
+																			</template>
+																		</v-col>
+																	</v-row>
+																</v-card-text>
+															</v-card>
 														</v-card>
+														<v-card flat>
+															<!-- <div class="bit-title"><bit-title title="不动产"></bit-title></div> -->
+															<div class="modules-content" style="margin-top: 20px;">
+																<v-row class="pa-0 ma-0">
+																	<v-expansion-panels popout >
+																		<v-expansion-panel  style="max-width: calc(100% - 5px);margin-top: 10px;">
+																		<v-expansion-panel-header style="margin-left: -24px;"  @click="removeChoosed">
+																			<template v-slot:default="{ open }">
+																					<v-row no-gutters>
+																					<div class="bit-title"><bit-title title="一房一价"></bit-title></div>
+																					<v-col v-if="open" dense float class="float-right">
+																						<v-col  class="" v-if="canEdit">
+																							<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
+																							rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
+																						</v-col>
+																					</v-col>
+																					</v-row>
+																			</template>
+																		</v-expansion-panel-header>
+																		<v-expansion-panel-content class="panel-content" style="margin-left: -20px;margin-right: -20px;">
+																			<!-- 颜色表 -->
+																			<div  class="color-div" ref="colorDiv" >
+																				<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+																					<v-row align="center" justify="center" cols="4" >
+																						<div class='a-upload'>
+																							<v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel(item.zxh)"><span style="margin-bottom: 3px;">导出拟售单价表</span></v-btn>
+																						</div>
+																					</v-row>
+																					<v-row align="center" justify="center" cols="4">
+																							<div class='a-upload'>
+																									<label for='shuju'></label>
+																									<input  type="file" id="shuju" @change="uploadFile1($event,listData)"
+																										accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
+																											/>拟售单价表单上传
+																							</div>
+																					</v-row>
+																				</v-row>
+																			</div>
+																			<v-container fluid>
+																			<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
+																				<v-col @click="chooseFangBt(i,'all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
+																						楼层
+																						<v-icon v-if="allChoose[i] && hasChoose && canEdit" color="#77b5df">mdi-check-circle-outline</v-icon>
+																						<v-icon v-if="!allChoose[i] && hasChoose && canEdit" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
+																				</v-col>
+																					<v-col>
+																						<v-icon v-if="item.hlist.length > 1" @click="reduce(i)" color="#77b5e9">mdi-chevron-double-left</v-icon>
+																						<v-icon @click="moveLeft(i)" color="#77b5e9">mdi-chevron-left</v-icon>
+																					</v-col>
+																					<v-col @click="chooseFangBt(i,'danyuan')" class="pa-3" cols="4">
+																						{{item.hlist[danyuanIndex[i]].dy}}
+																						单元
+																						<v-icon v-if="item.hlist[danyuanIndex[i]].chooseDanYuan && hasChoose && canEdit" color="#77b5df">mdi-check-circle-outline</v-icon>
+																						<v-icon v-if="!item.hlist[danyuanIndex[i]].chooseDanYuan && hasChoose && canEdit" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
+																					</v-col>
+																					<v-col>
+																						<v-icon @click="moveRight(i)" color="#77b5e9">mdi-chevron-right</v-icon>
+																						<v-icon v-if="item.hlist.length > 1" @click="add(i)" color="#77b5e9">mdi-chevron-double-right</v-icon>
+																					</v-col>
+																			</v-row>
+																			</v-container>
+																			
+																			<v-carousel style="height:auto!important;min-height:80px;max-height:100%;" v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
+																			<v-carousel-item v-for="(items1,index1) in item.hlist[danyuanIndex[i]].c" :key="'item' + index1">
+																				<v-container  no-gutters style="height:100%;overflow-y: hidden;max-width:100%;">
+																									
+																				<v-row id="waibu_row" class="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
+																					<v-col cols="3" style="border: solid 1px #d1d4d6;">
+																					<v-col @click="chooseFangBt(i,'ceng',index1)" style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in item.hlist[danyuanIndex[i]].c" :key="'ccc' + index1">{{items1.qsc}}层</v-col>
+																					</v-col>
+																					<v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" cols="9" style="">
+																					<v-col id="bbb" v-for="(items1,index1) in item.hlist[danyuanIndex[i]].c" :key="'bbb'+index1" style="border: solid 1px #fff;">
+																						<div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="'chaochu'+index2">
+																							<v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
+																							</v-card>
+																							<v-card class="classCardWu" v-if="items2.choose && (items2.syq == 'false')" justify="center"  align="center" @click="chooseWu()">
+																								<span class="spanZi">{{items2.fh}}</span>
+																							</v-card>
+																							<v-card color="#66CDAA" class="classCard" style="position: relative;" v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center" @click="chooseFangHao2(i,items2.hdjdydm,index1,index2)">
+																								<span v-if="items2.nsdj == null" class="spanZi">{{items2.fh}}</span>
+																								<span v-if="items2.nsdj != null"  class="spanZi" style="position: absolute;top: 3%;font-size: 14px;line-height: 14px;">{{items2.fh}}</span>
+																								<span v-if="items2.nsdj != null" class="spanZi_jg" style="position: absolute;bottom: 2%;color: #FE9501;font-size: 10px;line-height: 14px;">{{items2.nsdj}}元/㎡</span>
+																								<span v-if="items2.chooseFang == true && canEdit" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span>
+																								<span  @click.stop="clickFWXX(2,item.lh,items2)"  style="position: absolute;right: 0%;z-index: 5"><v-icon dark >mdi-gesture-tap-button</v-icon></span>
+																							</v-card>
+																						</div>
+																					</v-col>
+																					</v-col>
+																				</v-row>
+																				</v-container>
+																			</v-carousel-item>
+																			</v-carousel>
+																			<v-row justify="center">
+																				<v-dialog v-model="dialogFWXX" scrollable max-width="90%">
+																					<v-card>
+																						<v-card-title style="background-color: aliceblue;">房屋信息</v-card-title>
+																						<v-divider></v-divider>
+																						<v-card-text style="height: 300px;">
+																							<v-radio-group v-model="dialogm1" column>
+																								<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+																										<v-col cols="5" class="text-left">
+																										所在起始层：
+																										</v-col>
+																										<v-col cols="7" class="text-right">
+																										{{itemsFWXX.qsc}}
+																										</v-col>
+																								</v-row>
+																								<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+																										<v-col cols="5" class="text-left">
+																										所在终止层：
+																										</v-col>
+																										<v-col cols="7" class="text-right">
+																										{{itemsFWXX.zhzhc}}
+																										</v-col>
+																								</v-row>
+																								<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+																										<v-col cols="5" class="text-left">
+																										房号：
+																										</v-col>
+																										<v-col cols="7" class="text-right">
+																										{{itemsFWXX.fh}}
+																										</v-col>
+																								</v-row>
+																								<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+																										<v-col cols="5" class="text-left">
+																										户型居室：
+																										</v-col>
+																										<v-col cols="7" class="text-right">
+																										{{itemsFWXX.hx}}
+																										</v-col>
+																								</v-row>
+																								<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+																										<v-col cols="5" class="text-left">
+																										建筑面积（㎡）：
+																										</v-col>
+																										<v-col cols="7" class="text-right">
+																										{{itemsFWXX.jzmj}}
+																										</v-col>
+																								</v-row>
+																								<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+																										<v-col cols="6" class="text-left">
+																										套内建筑面积（㎡）：
+																										</v-col>
+																										<v-col cols="6" class="text-right">
+																										{{itemsFWXX.tnjzmj}}㎡
+																										</v-col>
+																								</v-row>
+																								<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+																										<v-col cols="6" class="text-left">
+																										分摊建筑面积（㎡）：
+																										</v-col>
+																										<v-col cols="6" class="text-right">
+																										{{itemsFWXX.ftjzmj}}㎡
+																										</v-col>
+																								</v-row>
+																						<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+																								<v-col cols="6" class="text-left">
+																								建面价格(元/㎡)：
+																								</v-col>
+																								<v-col cols="6" class="text-right">
+																								{{itemsFWXX.nsdj}}元/㎡
+																								</v-col>
+																						</v-row>
+																						<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+																								<v-col cols="6" class="text-left">
+																								套面价格(元/㎡)：
+																								</v-col>
+																								<v-col cols="6" class="text-right">
+																								{{itemsFWXX.tmdj}}元/㎡
+																								</v-col>
+																						</v-row>
+																							</v-radio-group>
+																						</v-card-text>
+																						<v-divider></v-divider>
+																						<v-card-actions>
+																							<v-btn color="blue darken-1" style="background-color: aliceblue;" text @click="dialogFWXX = false">取消</v-btn>
+																						</v-card-actions>
+																					</v-card>
+																				</v-dialog>
+																			</v-row>
+																		</v-expansion-panel-content>
+																		</v-expansion-panel>
+																	</v-expansion-panels>
+																</v-row>
+															</div>
+														</v-card>
+														</div>
 												</template>
 											</template>
-											<v-card flat>
-												<!-- <div class="bit-title"><bit-title title="不动产"></bit-title></div> -->
-												<div class="modules-content" style="margin-top: 20px;">
-													<v-row class="pa-0 ma-0">
-														<v-expansion-panels popout >
-															<v-expansion-panel  style="max-width: calc(100% - 5px);margin-top: 10px;">
-															
-															<v-expansion-panel-header style="margin-left: -24px;"  @click="removeChoosed">
-																<template v-slot:default="{ open }">
-																		<v-row no-gutters>
-																		<div class="bit-title"><bit-title title="一房一价"></bit-title></div>
-																		<v-col v-if="open" dense float class="float-right">
-																			<v-col  class="" v-if="canEdit">
-																				<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
-																				rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
-																			</v-col>
-																		</v-col>
-																		</v-row>
-																</template>
-															</v-expansion-panel-header>
-															<v-expansion-panel-content class="panel-content" style="margin-left: -20px;margin-right: -20px;">
-																<!-- 颜色表 -->
-																<div  class="color-div" ref="colorDiv" >
-																	<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
-																		<v-row align="center" justify="center" cols="4" >
-																			<div class='a-upload'>
-																				<v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel(item.zxh)"><span style="margin-bottom: 3px;">导出拟售单价表</span></v-btn>
-																			</div>
-																		</v-row>
-																		<v-row align="center" justify="center" cols="4">
-																				<div class='a-upload'>
-																						<label for='shuju'></label>
-																						<input  type="file" id="shuju" @change="uploadFile1($event,listData)"
-																							accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
-																								/>拟售单价表单上传
-																				</div>
-																		</v-row>
-																	</v-row>
-																</div>
-																<v-container fluid>
-																<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
-																	<v-col @click="chooseFangBt(i,'all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
-																			楼层
-																			<v-icon v-if="allChoose[i] && hasChoose && canEdit" color="#77b5df">mdi-check-circle-outline</v-icon>
-																			<v-icon v-if="!allChoose[i] && hasChoose && canEdit" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
-																	</v-col>
-																		<v-col>
-																			<v-icon v-if="item.hlist.length > 1" @click="reduce(i)" color="#77b5e9">mdi-chevron-double-left</v-icon>
-																			<v-icon @click="moveLeft(i)" color="#77b5e9">mdi-chevron-left</v-icon>
-																		</v-col>
-																		<v-col @click="chooseFangBt(i,'danyuan')" class="pa-3" cols="4">
-																			{{item.hlist[danyuanIndex[i]].dy}}
-																			单元
-																			<v-icon v-if="item.hlist[danyuanIndex[i]].chooseDanYuan && hasChoose && canEdit" color="#77b5df">mdi-check-circle-outline</v-icon>
-																			<v-icon v-if="!item.hlist[danyuanIndex[i]].chooseDanYuan && hasChoose && canEdit" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
-																		</v-col>
-																		<v-col>
-																			<v-icon @click="moveRight(i)" color="#77b5e9">mdi-chevron-right</v-icon>
-																			<v-icon v-if="item.hlist.length > 1" @click="add(i)" color="#77b5e9">mdi-chevron-double-right</v-icon>
-																		</v-col>
-																</v-row>
-																</v-container>
-																
-																<v-carousel style="height:auto!important;min-height:80px;max-height:100%;" v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
-																<v-carousel-item v-for="(items1,index1) in item.hlist[danyuanIndex[i]].c" :key="index1">
-																	<v-container  no-gutters style="height:100%;overflow-y: hidden;max-width:100%;">
-																						
-																	<v-row id="waibu_row" class="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
-																		<v-col cols="3" style="border: solid 1px #d1d4d6;">
-																		<v-col @click="chooseFangBt(i,'ceng',index1)" style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in item.hlist[danyuanIndex[i]].c" :key="index1">{{items1.qsc}}层</v-col>
-																		</v-col>
-																		<v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" cols="9" style="">
-																		<v-col id="bbb" v-for="(items1,index1) in item.hlist[danyuanIndex[i]].c" :key="index1" style="border: solid 1px #fff;">
-																			<div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
-																				<v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
-																				</v-card>
-																				<v-card class="classCardWu" v-if="items2.choose && (items2.syq == 'false')" justify="center"  align="center" @click="chooseWu()">
-																					<span class="spanZi">{{items2.fh}}</span>
-																				</v-card>
-																				<v-card color="#66CDAA" class="classCard" style="position: relative;" v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center" @click="chooseFangHao2(i,items2.hdjdydm,index1,index2)">
-																					<span v-if="items2.nsdj == null" class="spanZi">{{items2.fh}}</span>
-																					<span v-if="items2.nsdj != null"  class="spanZi" style="position: absolute;top: 3%;font-size: 14px;line-height: 14px;">{{items2.fh}}</span>
-																					<span v-if="items2.nsdj != null" class="spanZi_jg" style="position: absolute;bottom: 2%;color: #FE9501;font-size: 10px;line-height: 14px;">{{items2.nsdj}}元/㎡</span>
-																					<span v-if="items2.chooseFang == true && canEdit" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span>
-																					<span  @click.stop="clickFWXX(2,item.lh,items2)"  style="position: absolute;right: 0%;z-index: 5"><v-icon dark >mdi-gesture-tap-button</v-icon></span>
-																				</v-card>
-																			</div>
-																		</v-col>
-																		</v-col>
-																	</v-row>
-																	</v-container>
-																</v-carousel-item>
-																</v-carousel>
-																<v-row justify="center">
-																	<v-dialog v-model="dialogFWXX" scrollable max-width="90%">
-																		<v-card>
-																			<v-card-title style="background-color: aliceblue;">房屋信息</v-card-title>
-																			<v-divider></v-divider>
-																			<v-card-text style="height: 300px;">
-																				<v-radio-group v-model="dialogm1" column>
-																					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-																							<v-col cols="5" class="text-left">
-																							所在起始层：
-																							</v-col>
-																							<v-col cols="7" class="text-right">
-																							{{itemsFWXX.qsc}}
-																							</v-col>
-																					</v-row>
-																					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-																							<v-col cols="5" class="text-left">
-																							所在终止层：
-																							</v-col>
-																							<v-col cols="7" class="text-right">
-																							{{itemsFWXX.zhzhc}}
-																							</v-col>
-																					</v-row>
-																					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-																							<v-col cols="5" class="text-left">
-																							房号：
-																							</v-col>
-																							<v-col cols="7" class="text-right">
-																							{{itemsFWXX.fh}}
-																							</v-col>
-																					</v-row>
-																					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-																							<v-col cols="5" class="text-left">
-																							户型居室：
-																							</v-col>
-																							<v-col cols="7" class="text-right">
-																							{{itemsFWXX.hx}}
-																							</v-col>
-																					</v-row>
-																					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-																							<v-col cols="5" class="text-left">
-																							建筑面积（㎡）：
-																							</v-col>
-																							<v-col cols="7" class="text-right">
-																							{{itemsFWXX.jzmj}}
-																							</v-col>
-																					</v-row>
-																					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-																							<v-col cols="6" class="text-left">
-																							套内建筑面积（㎡）：
-																							</v-col>
-																							<v-col cols="6" class="text-right">
-																							{{itemsFWXX.tnjzmj}}㎡
-																							</v-col>
-																					</v-row>
-																					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-																							<v-col cols="6" class="text-left">
-																							分摊建筑面积（㎡）：
-																							</v-col>
-																							<v-col cols="6" class="text-right">
-																							{{itemsFWXX.ftjzmj}}㎡
-																							</v-col>
-																					</v-row>
-																			<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-																					<v-col cols="6" class="text-left">
-																					建面价格(元/㎡)：
-																					</v-col>
-																					<v-col cols="6" class="text-right">
-																					{{itemsFWXX.nsdj}}元/㎡
-																					</v-col>
-																			</v-row>
-																			<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-																					<v-col cols="6" class="text-left">
-																					套面价格(元/㎡)：
-																					</v-col>
-																					<v-col cols="6" class="text-right">
-																					{{itemsFWXX.tmdj}}元/㎡
-																					</v-col>
-																			</v-row>
-																				</v-radio-group>
-																			</v-card-text>
-																			<v-divider></v-divider>
-																			<v-card-actions>
-																				<v-btn color="blue darken-1" style="background-color: aliceblue;" text @click="dialogFWXX = false">取消</v-btn>
-																			</v-card-actions>
-																		</v-card>
-																	</v-dialog>
-																</v-row>
-															</v-expansion-panel-content>
-															</v-expansion-panel>
-														</v-expansion-panels>
-													</v-row>
-												</div>
-											</v-card>
-
 										</div>
 									</v-card>
 								</div>
@@ -1107,7 +1121,7 @@
 										<div class="modules-content">
 											<template v-for="(zd,idx_zd) in tab.ziduanList">
 												<template v-if="zd.xslx=='title'&&zd.zdywmc=='yw'">
-													<div class="bit-title" :key="idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
+													<div class="bit-title" :key="'title_' + idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
 													<v-card outlined :key="'index1' + idx_zd" >
 														<v-card-text class="pa-2 pb-3 pt-1">
 															<v-row class="pa-0 ma-0">
@@ -1124,7 +1138,7 @@
 													</v-card>
 												</template>
 												<template v-if="zd.xslx=='title'&&zd.zdywmc=='xm'">
-													<div class="bit-title" :key="idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
+													<div class="bit-title" :key="'title-' + idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
 													<div v-for="(jsxm,idx_jsxm) in zd.jsxmData" :key="'index3' + idx_jsxm">
 														<v-card outlined>
 															<v-card-text class="pa-2 pb-3 pt-1">
@@ -1141,7 +1155,7 @@
 													</div>
 												</template>
 												<template v-if="zd.xslx=='title'&&zd.zdywmc=='xmjd'">
-													<div class="bit-title" :key="idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
+													<div class="bit-title" :key="'title~' + idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
 													<div v-for="(zjjg,idx_zjjg) in zd.jsxmData" :key="'index5' + idx_zjjg">
 														<v-card outlined>
 															<v-card-text class="pa-2 pb-3 pt-1">
@@ -1217,8 +1231,8 @@
 													</div>
 												</template>
 												<template v-if="zd.xslx=='title'&&zd.zdywmc=='wyfwqksm'">
-													<div class="bit-title" :key="idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
-														<v-card outlined :key="idx_zd">
+													<div class="bit-title" :key="'title' + idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
+														<v-card outlined :key="'card' + idx_zd">
 															<v-card-text class="pa-2 pb-3 pt-1">
 																<v-row class="pa-0 ma-0">
 																	<v-col v-for="(zjd,idx_zjd) in zd.zjd" :key="'index6' + idx_zjd" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -1306,8 +1320,8 @@
 													</div>
 												</template>
 												<template v-if="zd.xslx=='title'&&zd.zdywmc=='byfzhzldbqksm'">
-													<div class="bit-title" :key="idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
-														<v-card outlined :key="idx_zd">
+													<div class="bit-title" :key="'title' + idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
+														<v-card outlined :key="'card' + idx_zd">
 															<v-card-text class="pa-2 pb-3 pt-1">
 																<v-row class="pa-0 ma-0">
 																	<v-col v-for="(zjd,idx_zjd) in zd.zjd" :key="'index6' + idx_zjd" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -1416,8 +1430,8 @@
 										<div class="modules-content">
 											<template v-for="(zd,idx_zd) in tab.ziduanList">
 												<template v-if="zd.xslx=='title'&&zd.zdywmc=='xxgk'">
-													<div class="bit-title" :key="idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
-													<v-card outlined :key="idx_zd">
+													<div class="bit-title" :key="'title' + idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
+													<v-card outlined :key="'card' + idx_zd">
 														<v-card-text class="pa-2 pb-3 pt-1">
 															<span style="color: forestgreen;">
 																<p>*按照规范要求做好预售现场相关信息对外公示，具体包括：</p>
@@ -1447,8 +1461,8 @@
 										<div class="modules-content">
 											<template v-for="(zd,idx_zd) in tab.ziduanList">
 												<template v-if="zd.xslx=='title'&&zd.zdywmc=='ysxwcn'">
-													<div class="bit-title" :key="idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
-													<v-card outlined :key="idx_zd">
+													<div class="bit-title" :key="'title' + idx_zd"><bit-title :title="zd.zdzwmc"></bit-title></div>
+													<v-card outlined :key="'card' + idx_zd">
 														<v-card-text class="pa-2 pb-3 pt-1">
 															<span style="color: forestgreen;">
 																<p>1.承诺严格按照本方案预售商品房。预售方案中主要内容发生变更时，及时报主管部门备案并公示。</p>
@@ -1479,7 +1493,7 @@
 						</v-form>
 					</div>
 				</template>
-				<template v-if="tab.yqbt=='附件上传'&&this.ywbh != '' && htyl && htyl.length > 0">
+				<template v-if="tab.yqbt=='附件上传'&&ywbh != '' && htyl && htyl.length > 0">
 					<div class="pa-2" v-if="Step == index" :key="'index' + index">
 						<v-form ref="form" lazy-validation>
 							<!-- <div class="modules-div">
@@ -1499,7 +1513,7 @@
 						</v-form>	
 					</div>
 				</template>
-				<template v-if="tab.yqbt=='合同'&&htwh&&(this.ywbh != '')">
+				<template v-if="tab.yqbt=='合同'&&htwh&&(ywbh != '')">
 					<div class="pa-2" v-if="Step == index" :key="'index' + index">
 						<v-form ref="form" lazy-validation>
 							<!-- 从填写合同后返回 -->
@@ -2214,6 +2228,7 @@ export default {
 							this.ysjbqkData=[{}];
 							await this.$api.getDtyq({'ymly':'detailYuShou'}).then(res=>{
 								let arr = JSON.parse(res)['yqList']
+								console.log('页签列表:',arr)
 								arr.forEach(yq=>{
 										let title_index = -1
 										if(yq.ziduanList.some(i=>i.xslx=='title')){
@@ -2625,6 +2640,7 @@ export default {
 							}
 							await this.$api.getDtyq({'ymly':'detailYuShou'}).then(res=>{
 								let arr = JSON.parse(res)['yqList']
+								console.log('页签列表:',arr)
 								arr.forEach(yq=>{
 										let title_index = -1
 										if(yq.ziduanList.some(i=>i.xslx=='title')){
