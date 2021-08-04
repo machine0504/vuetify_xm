@@ -341,7 +341,7 @@ export default {
 						objt.yd_gr.push(geren)
 						objt.yd_gr.push(weituo)
 					 }
-					
+					console.log(objt)
 					//先保存数据
 					this.$http.post('/v2/business/cq/saveData',{ywbh:this.ywbh,businessV2VO:objt,ywxh:18705,ywxlxh:18701}).then(res=>{
                         this.$loading.hide()

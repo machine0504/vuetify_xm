@@ -224,6 +224,11 @@ export default [
 		path: '/apply_clf_fb',
 		name: 'apply_clf_fb',
 		component: ( ) => import( '@/pages/apply/apply_clf_fb.vue' ),
+	},
+	{
+		path: '/apply_xmgl',
+		name: 'apply_xmgl',
+		component: ( ) => import( '@/pages/apply/apply_xmgl.vue' ),
 	}
 	
 ] 
