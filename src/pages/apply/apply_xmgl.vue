@@ -216,6 +216,13 @@
 					<div class="modules-div">
 						<v-form lazy-validation>
 							<div class="modules-content">
+								<div class="bit-title">
+									<bit-title title="幢">
+										<template slot="btn">
+											<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" ><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+										</template>
+									</bit-title>
+								</div>
 								<div v-for="(zmx, index) in data.jd_f.zhlist" :key="'indexBcmx_' + index">
 									<v-card outlined>
 										<v-card-text class="pa-1 pb-3 pt-1">
@@ -299,19 +306,22 @@ export default {
 		
             data:{
                 jd_f:{
-					zhlist:[]
+					zhlist:[{}]
 				},
 			},
 				
-		
+		   jdrData:[{}],
 
-			
+			ywdy: null,
+			selectYwxl:null,
 	
 		};
 	},
 	async mounted() {
 		console.log('111')
+		await this.getYwdy()
 		this.btnTypeFn()
+		this.getUser()
 	},
 	watch: {},
 	methods: {
@@ -326,10 +336,34 @@ export default {
 		//按钮判断
 		btnTypeFn() {
 			//动态设置高度
+			this.btnType = {
+							tip: '请确认以上信息,如实无误!',
+							btns: [
+								{
+									str: `保存`,
+									color: '#FF9652',
+									fn: async () => {
+										//保存方法
+										this.data.hd={
+											ywxlxh:this.selectYwxl
+										}
+									   this.data.ywxh = this.$route.query.ywxh
+									   this.$api.saveData(this.data)
+									}
+								},
+								{
+									str: `提交管理部门`,
+									color: '#FF9652',
+									fn: async () => {
+										
+									}
+								}
+							]
+						};
 			this.isLoad = false;
 			let timer = setTimeout(() => {
 				clearTimeout(timer);
-				let btnHeight = 0;
+				let btnHeight = this.$refs.btn.$el.offsetHeight ? this.$refs.btn.$el.offsetHeight : 0;
 				this.$refs.pageZjjg.style.height = `calc(100% - ${btnHeight + 60}px)`;
 				this.loadOnceFn();
 			}, 0);
@@ -355,7 +389,104 @@ export default {
 			} else {
 				
 			}
-		}
+		},
+		//获取ywdy
+		getYwdy(){
+			return new Promise((reslove,reject)=>{
+                this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
+						this.ywdy = res;
+						if (this.ywdy.ywxl.length == 0) {
+							this.ywdy.ywxl.push(this.ywdy.ywdy);
+						}
+						this.selectYwxl = this.ywdy.ywdy.ywdyxh;
+						if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.hddy.xtmc == '一体化' ){
+							
+						}else{
+							
+						}
+						reslove()
+				})
+			})
+		},
+		async getUser(){
+                this.$loading.show()
+			    if(this.jdrData.length == 0){
+				 await this.$http.get("/v1/user/getSession").then(res => {
+						
+						let aaa = {};
+						if(res.dwinfo){
+							aaa.grlb = "出让方";
+							aaa.grqch = res.dwinfo.dwqch;
+							aaa.zjhm = res.dwinfo.zjhm;
+							aaa.zjlb = res.dwinfo.zjlb;
+							aaa.lxdh = res.dwinfo.lxdh;
+							aaa.wxno = res.userinfo.wxno;
+						}else{
+							aaa.grlb = "出让方";
+							aaa.grqch = res.userinfo.grqch;
+							aaa.zjhm = res.userinfo.zjhm;
+							aaa.zjlb = res.userinfo.zjlb;
+							aaa.lxdh = res.userinfo.lxdh;
+							aaa.wxno = res.userinfo.wxno;
+						}
+						this.jdrData.push(aaa);
+						
+					}).catch(err=>{
+						
+					});
+				}
+			    let kfqyInfo = {}
+				await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
+					kfqyInfo = {...res}
+					kfqyInfo.fddbr.grxh = null;
+					kfqyInfo.fddbr.dwxh = null;
+					kfqyInfo.dwlb = '开发企业'
+					kfqyInfo.grxx = [kfqyInfo.fddbr]
+					kfqyInfo.dwxh = null
+					kfqyInfo.grqch = this.grInfo.dwinfo.dwqch
+					kfqyInfo.grlb = '出让方'
+					
+					delete kfqyInfo.fddbr
+					delete kfqyInfo.js
+					let ss = JSON.parse(JSON.stringify(this.grInfo))
+					delete ss.dwinfo
+					ss.grlb = '法定代理人'
+					ss.grxh = null
+					ss.dwxh = null
+					kfqyInfo.grxx.push(ss)
+					kfqyInfo.qllb = '所有权'
+
+					this.data.jd_gr = []
+					this.data.jd_gr.push(kfqyInfo)
+
+
+					this.data.jd_ql = {};
+					this.data.jd_ql.syq = [];
+					this.data.jd_ql.dyq = [];
+					this.data.jd_ql.xzq = [];
+					this.data.jd_ql.yyq = [];
+					for(let i = 0; this.jdrData.length > i; i++){
+						if(this.jdrData[i].grlb == "出让方"){//出让方
+							let syq = {...this.jdrData[i],qllb:"所有权",gyqk:"单独所有"};
+							
+							this.data.jd_ql.syq.push(syq);
+							syq.qllb = "抵押权"
+							this.data.jd_ql.dyq.push(syq);
+							syq.qllb = "限制权"
+							this.data.jd_ql.xzq.push(syq);
+							syq.qllb = "用益权"
+							this.data.jd_ql.yyq.push(syq);
+						}
+					}
+				});
+				this.$loading.hide()
+		},
+
+		async setJdrData(){
+			this.jdrData = []
+			//获取将登人从getSession
+				
+		},
 	}
 };
 </script>

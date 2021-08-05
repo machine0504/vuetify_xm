@@ -2,7 +2,13 @@
   <v-container fluid class="wrap">
     <div style="display: flex; height: 5vh; align-items: center">
       <div @click="editFn">
-        <v-img
+        <v-img v-if="versionType.indexOf('北海')!=-1"
+          src="../../assets/fdcLogo.jpg"
+          width="30"
+          height="30"
+          max-height="5vh"
+        ></v-img>
+        <v-img v-else
           src="../../assets/bdcLogo.png"
           width="30"
           height="30"
