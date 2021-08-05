@@ -110,64 +110,10 @@
 					</div>
            
            <div class='tab-contenttwo' v-if="tab==2">
-            <div  style='height:100%;width:100%' ref="loupanbiaoDiv">
-						<v-container style="text-align:center;padding:0px;">
-							<v-container ref="topDiv">
-								<v-card>
-									<v-row  no-gutters class="pa-2" align="center" justify="center"  cols="12" style="">
-						<!-- {{ZXH}}幢 -->测绘新建楼盘
-									</v-row>
-									<v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
-									<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
-										<v-col  class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
-												楼层
-										</v-col>
-										<v-col>
-											<v-btn fab @click="moveLeft" x-small color="#77b5e9">
-												<v-icon color="#fff">mdi-chevron-left</v-icon>
-											</v-btn>
-											<v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
-												<v-icon color="#fff">mdi-chevron-double-left</v-icon>
-											</v-btn>
-										</v-col>
-										<v-col  class="pa-3" cols="4">
-											一单元
-											</v-col>
-										<v-col>
-											<v-btn fab @click="moveRight" x-small color="#77b5e9">
-												<v-icon color="#fff">mdi-chevron-right</v-icon>
-											</v-btn>
-											<v-btn fab @click="add" x-small color="#77b5e9" v-if="listData.length > 1">
-												<v-icon color="#fff">mdi-chevron-double-right</v-icon>
-											</v-btn>
-											</v-col>
-									</v-row>
-									</v-touch>
-								</v-card>
-							</v-container>
-							<v-carousel v-model="carouselModel" style='margin-top:15px' hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false" :height="carouselHeight" >
-								<v-carousel-item v-for="(items1,index1) in listData" :key="index1">
-									<v-container  v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
-									<v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;" no-gutters>
-										<v-col cols="3" style="border: solid 1px #d1d4d6;">
-										<v-col style="border:solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1[0].qsc}}层</v-col><!-- 层号 -->
-										</v-col>
-										<v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @mousedown='mouseEvent' @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="">
-										<v-col id="bbb" align="start" justify="center" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
-											<div @click='showInfo(items2)'  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1" :key="index2">
-												<v-card class="classCardWu2"  justify="center"  align="center">
-													<span class="spanZi">{{items2.fh}}</span>
-												</v-card>
-											</div>
-										</v-col>
-										</v-col>
-									</v-row>
-									</v-container>
-								</v-carousel-item>
-						</v-carousel>
-						</v-container>
-					</div>
-				  </div>
+             <v-row class="pa-0 ma-0" v-for='(item,i) in zhlist' :key="i+'loupan'">
+								<lpb type="read" :data="$bit.housesGroupFn(item.hlist)" tip="点击房号可查看详细" :tipzd="tipzd"></lpb>
+							</v-row>
+           </div>
 
           <div class='content' v-if="tab==3">
 						 <div class='info-box-item'>
@@ -182,7 +128,7 @@
 					</div>	
         </div>
         <div class='bottom-button'>
-		  	  <div >
+		  	  <div v-if='ywxh==15761'>
         
           <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" depressed @click='submitEncodeed' v-if='isTongLing'>
                     赋码
@@ -194,87 +140,7 @@
 		      </div>  
 		    </div>
 
-        <v-dialog v-model="dialogFWXX" scrollable max-width="90%">
-                <v-card>
-                  <v-card-title>房屋信息</v-card-title>
-                  <v-divider></v-divider>
-                  <v-card-text style="height: 300px;">
-                    <v-radio-group  column>
-                    
-                      <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                          <v-col cols="5" class="text-left">
-                          登记单元代码：
-                          </v-col>
-                          <v-col cols="7" class="text-right">
-                            {{infoObJ.fbm}}
-                          </v-col>
-                      </v-row>
-                        <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                          <v-col cols="5" class="text-left">
-                          坐落：
-                          </v-col>
-                          <v-col cols="7" class="text-right">
-                        {{infoObJ.zl}}
-                          </v-col>
-                      </v-row>
-                      <v-row v style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                          <v-col cols="5" class="text-left">
-                          建筑结构：
-                          </v-col>
-                          <v-col cols="7" class="text-right">
-                        {{infoObJ.jzjg}}
-                          </v-col>
-                      </v-row>
-                      <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                          <v-col cols="5" class="text-left">
-                          规划用途：
-                          </v-col>
-                          <v-col cols="7" class="text-right">
-                        {{infoObJ.ghyt}}
-                          </v-col>
-                      </v-row>
-                      <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                          <v-col cols="5" class="text-left">
-                          房屋类型：
-                          </v-col>
-                          <v-col cols="7" class="text-right">
-                        {{infoObJ.fwlx}}
-                          </v-col>
-                      </v-row>
-                      <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                          <v-col cols="5" class="text-left">
-                          房屋性质：
-                          </v-col>
-                          <v-col cols="7" class="text-right">
-                          {{infoObJ.fwxz}}
-                          </v-col>
-                      </v-row>
-                      <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                          <v-col cols="5" class="text-left">
-                          建筑面积：
-                          </v-col>
-                          <v-col cols="7" class="text-right">
-                          {{infoObJ.jzmj}}
-                          </v-col>
-                      </v-row>
-                      <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                          <v-col cols="5" class="text-left">
-                          套内建筑面积：
-                          </v-col>
-                          <v-col cols="7" class="text-right">
-                          {{infoObJ.tnjzmj}}
-                          </v-col>
-                      </v-row>
-                    
-                    </v-radio-group>
-                  </v-card-text>
-                  <v-divider></v-divider>
-                  <v-card-actions>
-                  
-                    <v-btn color="blue darken-1" text @click="dialogFWXX = false">确定</v-btn>
-                  </v-card-actions>
-                </v-card>
-        </v-dialog> 
+        
 
           
     </div>
@@ -289,12 +155,11 @@ import animate from 'animate.css'
 Vue.use(animate)
 import { getZjList } from "@/common/getZjList";
 import { formRules } from '@/common/validate-rules.js';
-
+import lpb from '@/components/modules/lpb.vue'
 export default {
     name:"detail_chxjsl",
     components: {
-        
-				
+        lpb
 			},
     data(){
         return{
@@ -345,15 +210,46 @@ export default {
        
       submitInfo:{},
       isTongLing: window.baseConfig.versionType.indexOf('铜陵')!=-1,
+       ywxh:'',
+       zhlist:[],
+
+       tipzd:[{
+				zd:'fbm',
+				text:'登记单元代码'
+			},{
+				zd:'zl',
+				text:'户坐落'
+			},{
+				zd:'jzjg',
+				text:'建筑结构'
+			},{
+				zd:'ghyt',
+				text:'规划用途',
+			},{
+				zd:'fwlx',
+				text:'房屋类型',
+			},{
+				zd:'fwxz',
+				text:'房屋性质',
+			},{
+				zd:'jzmj',
+				text:'建筑面积',
+			},
+      {
+				zd:'tnjzmj',
+				text:'套内建筑面积',
+			},
+      ]
       }
-        
+      
+     
       
     },
 	
 	 mounted(){
     this.$loading.show()
 	  this.ywbht = this.$route.query.ywbh
-    
+    this.ywxh = this.$route.query.ywxh
     
 	  this.getDetailDataFn()
     this.initExcel(this.ywbht)
@@ -448,52 +344,17 @@ export default {
       this.infoObJ = item
 			this.dialogFWXX =true
 		},
-  
+    
 		 getDetailDataFn() {
             this.listData= []
             this.$api.queryDetailData({ ywbh: this.ywbht }).then(res=>{
 				    this.kaifaqiye = res.jd_gr[0]
-            let arr = res.jd_f.zhlist[0].hlist
+            this.zhlist = res.jd_f.zhlist
             this.hdxh = res.ywxh
-            console.log( this.hdxh)
-            let arrIndex = []
-                arr.forEach(item=>{
-                    if(arrIndex.indexOf(item.qsc)==-1){
-                         arrIndex.push(item.qsc)
-                    }
-               })
-               let objT  = {}
-               let maxNumber = 0
-               for(let i = 0;i<arrIndex.length;i++){
-                 for(let j=i;j<arrIndex.length;j++){
-                   if(arrIndex[i]<arrIndex[j]){
-                     maxNumber=arrIndex[j];
-                        arrIndex[j]=arrIndex[i];
-                        arrIndex[i]=maxNumber;
-                   }
-                 }
-               }
-               console.log(arrIndex)
-               arrIndex.forEach(item=>{
-                   objT[item] = []
-               })
-               arr.forEach(item=>{
-                  objT[item.qsc].push(item)
-               })
+            this.ishow = true
+            this.$loading.hide()
 
-               let showObj= {
-                   c:[]
-               }
-              arrIndex.forEach(item=>{
-                 showObj.c.push(objT[item])
-               })
-                
-               this.listData.push(showObj)
-               this.ishow = true
-               this.$loading.hide()
-
-               //循环遍历出所有楼层号
-               this.$refs.submitform.validate()
+            this.$refs.submitform.validate()
               
             })
 			
@@ -503,8 +364,8 @@ export default {
 			//动态设置高度
 			let timer = setTimeout(()=>{
 				clearTimeout(timer);
-        console.log(this.$refs.loupanbiaoDiv.offsetHeight)
-					this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight  ;
+        
+					// this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight  ;
            },0)
 		},
     
@@ -633,6 +494,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+::v-deep .tab-iten-box{overflow-y: auto;}
 .page-detail{
 	box-sizing: border-box;
 	width: 100%;
