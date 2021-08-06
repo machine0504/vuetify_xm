@@ -438,7 +438,8 @@ export default {
                      this.$router.push({
                          path:'/detail_chxjsl',
                          query:{
-                             ywbh :res.ywbh
+                             ywbh :res.ywbh,
+                             ywxh:15761,
                          }
                      })
                })
