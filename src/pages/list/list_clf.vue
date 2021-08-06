@@ -366,7 +366,7 @@ export default {
 						if(this.$route.query.ywxlxh){
 							this.$bit.router.push(`/applyzy_clf?ywxlxh=${this.$route.query.ywxlxh}`+(this.sjly?('&sjly='+this.sjly):''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
 						}else{
-							this.$bit.router.push('/applyzy_clf'+(this.sjly?('&sjly='+this.sjly):''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
+							this.$bit.router.push('/applyzy_clf'+(this.sjly?('?sjly='+this.sjly):''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
 						}
 					}
 				})	
