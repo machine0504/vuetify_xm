@@ -116,7 +116,6 @@
           >
           <div class="zj-title" style="display: flex; align-items: center">
             <span>{{ up.wjmc }}:</span>
-            <!-- 2021.08.01李祥要求宝鸡测试拉电子证照 -->
             <v-btn
               class="add-btn"
               color="primary"
@@ -124,8 +123,7 @@
               text
               @click="getYCmarry(up.wjmc, up.wjxh, index)"
               v-if="
-                (versionType.indexOf('盐城') !== -1 ||
-                ((versionType.indexOf('宝鸡') !== -1||versionType.indexOf('邢台') !== -1)&&lb.indexOf('测试')!=-1))&&
+              versionType.indexOf('盐城') !== -1 &&
                 zjSet(up.wjmc) &&
                 uploadEdit&&zjEdit(up.wjmc)
               "
