@@ -44,7 +44,6 @@
 export default {
   data() {
     return {
-      versionType: window.baseConfig.versionType,
       isShow: false,
       dqgrInfo: JSON.parse(localStorage.getItem("_userinfo")),
       submitBtn: true,
@@ -187,77 +186,6 @@ export default {
   font-size: 18px;
   font-family: "Courier New", Courier, monospace;
   font-weight: bold;
-}
-.idcard-wrap .message .btn {
-  color: #2196f3;
-  font-family: "Courier New", Courier, monospace;
-  font-weight: bold;
-  font-size: 14px;
-  margin-left: 5px;
-  height: 40px;
-  line-height: 40px;
-  outline: none;
-}
-.upload {
-  margin: 10px 0;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.upload .delete {
-  cursor: pointer;
-  position: absolute;
-  top: 15px;
-  left: calc(50% + 50px);
-  z-index: 2;
-}
-.upload-file {
-  width: 258px !important;
-  height: 56px !important;
-  opacity: 0;
-  padding-top: 0px !important;
-  margin-top: 0px !important;
-  z-index: 1;
-  cursor: pointer;
-  position: absolute;
-}
-.file-wrap {
-  display: flex;
-  /* justify-content: space-around; */
-  flex-direction: column;
-  align-items: center;
-  width: 40%;
-  max-width: 300px;
-  height: auto;
-  background-color: #bdbdbd;
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 5px;
-}
-.file {
-  position: relative;
-  display: inline-block;
-  background: #ffffff;
-  /* border: 1px solid #99d3f5; */
-  border-radius: 6px;
-  padding: 4px 12px;
-  overflow: hidden;
-  color: #000;
-  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
-  line-height: 20px;
-  margin: 10px 0;
-}
-.file input {
-  position: absolute;
-  font-size: 100px;
-  right: 0;
-  top: 0;
-  opacity: 0;
-  cursor: pointer;
 }
 .submit {
   display: flex;

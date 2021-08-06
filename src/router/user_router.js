@@ -107,9 +107,4 @@ export default [{
   name: 'array',
   component: () => import('../pages/test/array')
 }
-,{
-  path: '/sendcode',
-  name: 'sendcode',
-  component: () => import('@/components/sendcode/sendCode.vue')
-}
 ]
