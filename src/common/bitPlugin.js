@@ -1,5 +1,6 @@
 /* eslint-disable */
 import axios from 'axios';
+import Vue from 'vue';
 import { type } from 'jquery';
 const storage = window.localStorage || localStorage;
 
@@ -94,29 +95,42 @@ const pluginsFn = (versionType) => {
 
 	//铜陵市 皖事通
 	if (versionType.indexOf('铜陵') != -1) {
-		//人脸识别
+		//人脸识别-改为发送验证码
+		// plugins.bitKyc = async (kycObj) => {
+		// 	return new Promise((resolve, reject) => {
+		// 		if (window.croods) {
+		// 			window.croods.customPlugin({
+		// 				action: 'ALIFacePlugin.faceConfirmParam',
+		// 				params: { name: kycObj.grqch, code: kycObj.zjhm },
+		// 				success: function (res) {
+		// 					if (res.flag + '' == 'true') {
+		// 						res.msg = '活体核验成功';
+		// 						resolve(res)
+		// 					} else {
+		// 						res.msg = '活体核验失败';
+		// 						reject(res)
+		// 					}
+		// 				},
+		// 				fail: function (msg) {
+		// 					reject(msg)
+		// 				}
+		// 			});
+		// 		} else {
+		// 			reject('croods 不存在')
+		// 		}
+		// 	})
+		// };
+		//人脸识别-改为发送验证码 2021.08.06 缪代旭 皖事通人脸识别调用不起 改为发送验证码
 		plugins.bitKyc = async (kycObj) => {
 			return new Promise((resolve, reject) => {
-				if (window.croods) {
-					window.croods.customPlugin({
-						action: 'ALIFacePlugin.faceConfirmParam',
-						params: { name: kycObj.grqch, code: kycObj.zjhm },
-						success: function (res) {
-							if (res.flag + '' == 'true') {
-								res.msg = '活体核验成功';
-								resolve(res)
-							} else {
-								res.msg = '活体核验失败';
-								reject(res)
-							}
-						},
-						fail: function (msg) {
-							reject(msg)
+				Vue.prototype.$sendCode().then(res=>{
+					if(res){
+						let resobj={
+							msg:'活体核验成功'
 						}
-					});
-				} else {
-					reject('croods 不存在')
-				}
+						resolve(resobj)
+					}
+				})
 			})
 		};
 		//扫描
