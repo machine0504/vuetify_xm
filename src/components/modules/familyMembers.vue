@@ -298,26 +298,26 @@ export default {
 			saveData = this.childrenData.filter(val=>{return val.sfyx=='1'});
 			if(saveData.length>0){
 				// 2021.8.1李祥要求延安演示
-				if((this.versionType.indexOf('宝鸡')!=-1||this.versionType.indexOf('邢台')!=-1)&&this.lb.indexOf('测试')!=-1){
-					await this.policeValidate(saveData).then(async res=>{
-						await this.$http.post(`/family/saveUnderAgeChildren`,{children:saveData,dwxh:this.dwid}).then(async res=>{
-							this.$message.success('保存成功')
-							if(callback){
-								callback();
-							}
-						});
-					}).catch(err=>{
-						this.$confirm(err,[{
-							text:'知道了'
-						}])
-					})
-				}else{
+				// if((this.versionType.indexOf('宝鸡')!=-1||this.versionType.indexOf('邢台')!=-1)&&this.lb.indexOf('测试')!=-1){
+				// 	await this.policeValidate(saveData).then(async res=>{
+				// 		await this.$http.post(`/family/saveUnderAgeChildren`,{children:saveData,dwxh:this.dwid}).then(async res=>{
+				// 			this.$message.success('保存成功')
+				// 			if(callback){
+				// 				callback();
+				// 			}
+				// 		});
+				// 	}).catch(err=>{
+				// 		this.$confirm(err,[{
+				// 			text:'知道了'
+				// 		}])
+				// 	})
+				// }else{
 					await this.$http.post(`/family/saveUnderAgeChildren`,{children:saveData,dwxh:this.dwid}).then(async res=>{
 						if(callback){
 							callback();
 						}
 					});
-				}
+				// }
 			}else{
 				if(callback){
 					callback();
