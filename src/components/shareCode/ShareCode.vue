@@ -21,7 +21,7 @@
 							</div>
 						</div>
 						<div class="b" style="text-align: center;" v-if="shareConfig.config4">{{shareConfig.config4}}</div>
-						<div class="b" v-if="shareConfig.config3"><bit-tip :tip="shareConfig.config3" center></bit-tip></div>
+						<div class="b" v-if="shareConfig.config3"><bit-tip redBold :tip="shareConfig.config3" center></bit-tip></div>
 					</template>
 				</v-row>
 				<v-row class="ma-0" style="justify-content: center;"><v-img class="white--text align-end" :src="shareUrl" max-width="300" max-height="300"></v-img></v-row>
