@@ -7,6 +7,11 @@ export default [
 		component: () => import('@/pages/thirdLogin/third-login-tls-pc')
 	},
 	{
+		path: '/third-login-tls-pc-zww',
+		name: 'third-login-tls-pc-zww',
+		component: () => import('@/pages/thirdLogin/third-login-tls-pc-zww')
+	},
+	{
 		path: '/third-login-tls-mobile',
 		name: 'third-login-tls-mobile',
 		component: () => import('@/pages/thirdLogin/third-login-tls-mobile')

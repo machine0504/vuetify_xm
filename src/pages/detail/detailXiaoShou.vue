@@ -446,7 +446,7 @@ export default {
 		margin-right: auto;
 		width: 100%;
 		bottom: 0px;
-		z-index:1000;
+		z-index:0;
 	}
 	overflow-y: scroll;
 	margin-top: 30px;

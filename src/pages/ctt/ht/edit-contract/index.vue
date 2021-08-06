@@ -1323,7 +1323,11 @@ export default {
                     })
                 }
 			}
-            this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + '/file/downloadpdf?id=' + this.ywInfo.wjxh) });
+			if(this.ywInfo.wjxh){
+				this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + '/file/downloadpdf?id=' + this.ywInfo.wjxh) });
+			} else {
+				this.$router.push(allUrl)
+			}
         },
         ywPdfPushTrigger() {
             setTimeout(() => {
