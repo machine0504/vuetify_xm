@@ -2,7 +2,12 @@
 <div class="page-apply-yuShou" v-if="!ifShow" >
     <div class="step">
 			<div>
-				<v-tabs v-model="Step"  >
+				<v-tabs v-model="Step"  
+				 next-icon="mdi-arrow-right"
+                 prev-icon="mdi-arrow-left"
+                 show-arrows
+				 center-active
+				 left>
 				
 					<v-tab :value="0">1.业务</v-tab>
 					<v-tab :value="1">2.开发企业</v-tab>
@@ -16,8 +21,9 @@
 					<v-tab :value="9">10.物业服务</v-tab>
 					<!-- <v-tab :value="10">11.白蚁防治和质量责任承担</v-tab> -->
 					<!-- <v-tab :value="10">11.预售节能环保</v-tab> -->
-					<v-tab :value="10">11.信息公开</v-tab>
-					<v-tab :value="11">12.预售行为承诺</v-tab>
+					<!-- <v-tab :value="10">11.信息公开</v-tab> -->
+					<v-tab :value="10">11.预售行为承诺</v-tab>
+					<v-tab :value="11">12.附件</v-tab>
 					
 				</v-tabs>
 			</div>
@@ -90,7 +96,7 @@
 				<jieneng :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData"  ></jieneng>
 			</div> -->
 
-			<div class="pa-2 paddingbox" v-show="Step == 10">
+			<!-- <div class="pa-2 paddingbox" v-show="Step == 10">
 			<v-form ref="form" lazy-validation>
 					<div class="modules-div">
 						<v-card flat>
@@ -114,9 +120,9 @@
 						</v-card>
 					</div>
 			</v-form>
-		</div>
+		</div> -->
 
-		<div class="pa-2 paddingbox" v-show="Step == 11">
+		<div class="pa-2 paddingbox" v-show="Step == 10">
 			<v-form ref="form" lazy-validation>
 					<div class="modules-div">
 						<v-card flat>
@@ -155,6 +161,12 @@
 			</v-form>
 		</div>
 
+		<div class="pa-2 paddingbox" v-show="Step == 11">
+			<template v-if='zjlbData.length>0'>
+                <up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+			</template>
+		</div>
+
 
 		<div class="classbts">
 			<div class="btn-div">
@@ -185,9 +197,10 @@ import zijin from '@/components/yushou/zijin';
 import wuyefuwu from '@/components/yushou/wuyefuwu';
 //import jieneng from '@/components/yushou/jieneng';
 import jiagebeian from '@/components/yushou/jiagebeian';
-import Vue from 'vue'
+import upLoad from '@/components/uploads/zjdata';
+
 export default {
-	components: { kaifaqiye,xiangmu,zhuang,jingdu,xsfa,zijin,wuyefuwu,dyqk,jiagebeian},
+	components: { kaifaqiye,xiangmu,zhuang,jingdu,xsfa,zijin,wuyefuwu,dyqk,jiagebeian,upLoad},
     name:'xiaoshoufangan',
 	data(){
 		return {
@@ -237,16 +250,19 @@ export default {
 				zjlb:"统一社会信用代码",
 				js:"住建/房管"
 			},
-			checkbox:''
+			checkbox:'',
+
+			zjlbData:[],
 		}
 	},
 	async mounted(){
 		this.$loading.show();
         this.ywbh = this.$route.query.ywbh
+		this.getfujian()
 		await this.getYwdy()
 		await this.getDanwei()
 		await this.init()
-		await this.xzqhByBdcdyh(this.hdjdydm)
+		//await this.xzqhByBdcdyh(this.hdjdydm)
 		await this.getZjjgxxByZh1Info()
 
 		this.ifShow = false
@@ -358,7 +374,7 @@ export default {
 							this.ywData.jd_f.shi = res.sh2dm?res.sh2dm:'';
 							this.ywData.jd_f.qx = res.qxdm?res.qxdm:'';
 						}
-					
+					   console.log(this.ywData.jd_f.qx)
 					reslove()
 					this.$loading.hide()
 				})
@@ -366,6 +382,13 @@ export default {
 			
 		},
 		
+		//获取附件列表
+		getfujian(){
+			this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async res => {
+					this.zjlbData = res.total;
+				})
+		},
+
         //获取资金监管协议
 		getZjjgxxByZh1Info(){
 			return new Promise((reslove,reject)=>{
@@ -389,7 +412,11 @@ export default {
 			
 		},
 		submitFn(){
-
+             this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+								await this.$loading.hide();
+								await this.$message.success('提交成功!');
+								this.$bit.router.replace('/index');
+							}).catch(err=>{this.$loading.hide();});
 		},
 
 		async saveFn(){
@@ -448,7 +475,7 @@ export default {
 		bottom: 0px;
 		z-index:0;
 	}
-	overflow-y: scroll;
+	
 	margin-top: 30px;
 	margin-bottom: 100px;
 	background-color: white;
