@@ -373,6 +373,9 @@ export default {
 					this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if (item.llywmc.indexOf('预售许可') != -1) {
 					this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if (item.llywmc.indexOf('预售方案') != -1) {
+					await this.$loading.hide()
+					this.$bit.router.push('/detailXiaoShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {
 					this.$bit.router.push('/detailys_jsjd', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				} else if (item.llywmc.indexOf('幢价格会商') != -1) {
