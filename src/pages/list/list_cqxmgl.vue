@@ -1,0 +1,267 @@
+<template>
+    <div class='page-list' v-if='!isLoad'>
+         <template>
+			<div ref="resultDiv" class="result-div" v-pullLoading:[listLoad]="pullLoadingFn">
+				<v-data-table
+					class="bit-table"
+					:headers="headers"
+					:items="listData"
+					item-key="uuid"
+					:mobile-breakpoint="959"
+					hide-default-footer
+					fixed-header
+					disable-pagination
+					disable-filtering
+					disable-sort
+					
+					:single-select="false"
+					v-model="selected"
+				>
+                    <template v-slot:item.select="{ item }">
+						<template >
+							<span style="display: flex;justify-content: center;align-items: center;">
+								<bit-checkbox radio v-model="item.select" :items="[{text:'',value:'是'}]"></bit-checkbox>
+							</span>
+						</template>
+					</template>
+					<!-- 未获取到或匹配到数据 -->
+					<template v-slot:no-data>
+						<bit-empty tip=""></bit-empty>
+					</template>
+					<template v-slot:no-results>
+						<bit-empty tip=""></bit-empty>
+					</template>
+				</v-data-table>
+			</div>
+		</template>
+        
+           <div class='xmgl-btn'>
+               <v-btn class="mb-1 mx-1 mt-1 font-size-16" large color="primary" @click='saveCreatYwFn'>
+					申请
+				</v-btn>
+           </div>
+       
+    </div>
+   
+</template>
+
+<script>
+
+export default {
+    components:{},
+    name:'list_cqxmgl',
+    data(){
+        return {
+            showSelect: true,
+            selected: [],
+            grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+            headers : [
+				{ text: '小区/院号', align: 'center', value: 'xqyh' },
+				{ text: '坐落', align: 'center', value: 'zl' },
+				{ text: '申请管理楼盘', align: 'center nowrap', value: 'select' }
+			],
+            listData:[],
+            tablePageData: {
+				currPageNo: 1, //当前页
+				pageSize: 20, //每页显示多少
+				pageTotal: 0, //总页数
+				total: 0 //总数
+			},
+            isLoad:true,
+            ywdy:null,
+            ywxh:'',
+            listLoad:false,
+
+            btnType:{},
+
+            jdrData:[],
+            kaifaqiye:{},
+        }
+    },
+    mounted(){
+        this.ywxh = this.$route.query.ywxh
+        this.getYwdyFn(()=>{
+             this.init()
+        })
+       
+    },
+    methods:{
+        	async init(){
+                this.$loading.show();
+                this.isLoad = true;
+                let size = Math.ceil(window.innerHeight / 50) + 2;
+                this.tablePageData.pageSize = size > 5 ? size : 5;
+                this.getListDataFn();
+		    },
+            getYwdyFn(callback) {
+			 this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
+				this.ywdy = res;
+				if (this.ywdy.ywxl.length == 0) {
+					this.ywdy.ywxl.push(this.ywdy.hddy);
+				}
+				if (callback) {
+					callback();
+				}
+			});
+		    }, 
+            getListDataFn(btnFn){
+                let getListData = getListData={grqch:this.grInfo.dwinfo.dwqch ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}}
+                this.$http.post('/getZhListByLoginUser', getListData,{bitload:false}).then(async res=>{
+                    if(this.tablePageData.currPageNo==1){
+                        this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val});
+                    }else{
+                        this.listData = [...this.listData,...res.zhList.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val})];
+                    }
+                    this.listLoad = false;
+                    this.isLoad = false
+                    this.$loading.hide()
+                    if(btnFn){
+                        btnFn()
+                    }
+                })
+		    },
+
+            async pullLoadingFn(){
+                if(!this.listLoad){
+                    this.$loading.show()
+                    this.listLoad = true
+                    this.tablePageData.currPageNo++;
+                    this.getListDataFn();
+                }
+				
+		    },
+
+            
+
+            async saveCreatYwFn() {
+			
+                this.$loading.show();
+                
+                //组装数据
+                let data = {};
+                data.ywbh = '';
+                data.ywxh = this.ywxh;
+                //活动
+                data.hd = {};
+                data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh; //业务序号细类
+
+                //将登人 
+                data.jd_gr = [];
+                    let kfqyInfo = {}
+                    await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
+                        kfqyInfo = {...res}
+                        kfqyInfo.fddbr.grxh = null;
+                        kfqyInfo.fddbr.dwxh = null;
+                        kfqyInfo.dwlb = '开发企业'
+                        kfqyInfo.grxx = [kfqyInfo.fddbr]
+                        kfqyInfo.dwxh = null
+                        kfqyInfo.grqch = this.grInfo.dwinfo.dwqch
+                        kfqyInfo.grlb = '出让方'
+
+                        delete kfqyInfo.fddbr
+                        delete kfqyInfo.js
+                        let ss = JSON.parse(JSON.stringify(this.grInfo))
+                        delete ss.dwinfo
+                        ss.grlb = '法定代理人'
+                        ss.grxh = null
+                        ss.dwxh = null
+                        kfqyInfo.grxx.push(ss)
+                        kfqyInfo.qllb = '所有权'
+                    });
+                    data.jd_gr.push(kfqyInfo)
+                    
+                    //将登权利
+                    this.jdrData = []
+                    if(this.jdrData.length == 0){
+                        await this.$http.get("/v1/user/getSession").then(res => {
+                                console.log("res");
+                                console.log(res);
+                                let aaa = {};
+                                if(res.dwinfo){
+                                    aaa.grlb = "出让方";
+                                    aaa.grqch = res.dwinfo.dwqch;
+                                    aaa.zjhm = res.dwinfo.zjhm;
+                                    aaa.zjlb = res.dwinfo.zjlb;
+                                    aaa.lxdh = res.dwinfo.lxdh;
+                                    aaa.wxno = res.userinfo.wxno;
+                                }else{
+                                    aaa.grlb = "出让方";
+                                    aaa.grqch = res.userinfo.grqch;
+                                    aaa.zjhm = res.userinfo.zjhm;
+                                    aaa.zjlb = res.userinfo.zjlb;
+                                    aaa.lxdh = res.userinfo.lxdh;
+                                    aaa.wxno = res.userinfo.wxno;
+                                }
+                                this.jdrData.push(aaa);
+                            })
+                    }
+                    //将登权利（从将登人里面取得）
+                    data.jd_ql = {};
+                    data.jd_ql.syq = [];
+                    data.jd_ql.dyq = [];
+                    data.jd_ql.xzq = [];
+                    data.jd_ql.yyq = [];
+                    for(let i = 0; this.jdrData.length > i; i++){
+                        if(this.jdrData[i].grlb == "出让方"){//出让方
+                            let syq = {...this.jdrData[i],qllb:"所有权",gyqk:"单独所有"};
+                            data.jd_ql.syq.push(syq);
+                            syq.qllb = "抵押权"
+                            data.jd_ql.dyq.push(syq);
+                            syq.qllb = "限制权"
+                            data.jd_ql.xzq.push(syq);
+                            syq.qllb = "用益权"
+                            data.jd_ql.yyq.push(syq);
+                        }
+                    }
+                
+                   
+                        //将登房
+                    data.jd_f = {};
+                    let zlist = [];
+                   
+                    this.listData.forEach(item=>{
+                        if(item.select=='是'){
+                            zlist.push(item)
+                        }
+                    })
+                    data.jd_f.zhlist = zlist;
+                    data.zjr = [];
+                    
+              
+                    this.$loading.show();
+                    this.$api.saveData(data).then(async res => {
+                            this.ywbh = res;
+                            this.$loading.show();
+                            this.$bit.router.push('/detail_xmgl', { ywbh: res, ywxh: this.ywxh });
+                        }).catch(async err => {
+                            this.$loading.hide();
+                        });
+			
+		    },
+
+            
+    }
+}
+</script>
+
+<style lang="scss" scoped>
+.page-list{
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+.result-div{
+	width: 100%;
+	overflow: hidden;
+	overflow-y: scroll;
+    height: calc(100% - 60px);
+}
+.xmgl-btn{
+    height: 60px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+</style>
+

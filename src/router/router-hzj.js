@@ -162,6 +162,15 @@ export default [
 		}
 	},
 	{
+		path: '/detail_xmgl',
+		name: 'detail_xmgl',
+		component: () => import('@/pages/detail/detail_xmgl'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
 		path: '/goThreePage',
 		name: 'goThreePage',
 		component: () => import('@/pages/pay/goThreePage')
@@ -227,8 +236,8 @@ export default [
 	},
 	{
 		path: '/apply_xmgl',
-		name: 'apply_xmgl',
-		component: ( ) => import( '@/pages/apply/apply_xmgl.vue' ),
+		name: 'list_cqxmgl',
+		component: ( ) => import( '@/pages/list/list_cqxmgl.vue' ),
 	}
 	
 ] 
