@@ -1727,8 +1727,8 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 					//唤起
 					Vue.prototype.$idcardUpload(ywbh,res.total,grInfo,wjxh,wjmc).then(res0=>{
 						if(res0){
-							if (hddy.sfsmrz == 1) {
-								if (deviceType == 'Mobile') {
+							if (hddy.sfsmrz != 1) {
+								if (deviceType != 'Mobile') {
 									let opts;
 									if (options == void 0) {
 										opts = {};
