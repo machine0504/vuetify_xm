@@ -1189,7 +1189,7 @@ export default {
                     }else {
                         this.setInputDomInnerText(inputDom, this.getTextOnInputInEditMod(this.tmpInputConfig))
                     }
-                    inputDom.classList.remove('color-red')
+                    inputDom.classList.remove('color-orange')
                     inputDom.classList.remove('color-blue')
                     inputDom.classList.add(this.getColorOnInputInEditMod(this.tmpInputConfig))
                 }
@@ -1272,10 +1272,10 @@ export default {
             let color = ''
             switch (cfgObj.inputType) {
                 case INPUT_TYPE_FREE_INPUT :
-                    color = 'color-red';
+                    color = 'color-orange';
                     break;
                 case INPUT_TYPE_FREE_INPUT_WITH_HISTORY :
-                    color = 'color-red';
+                    color = 'color-orange';
                     break;
                 case INPUT_TYPE_USE_YW_INFO :
                     color = 'color-blue';
@@ -1704,6 +1704,10 @@ export default {
         .color-red {
             color: red;
         }
+		
+		.color-orange {
+		    color: #ff7500;
+		}
 
         .color-blue {
             color: blue;

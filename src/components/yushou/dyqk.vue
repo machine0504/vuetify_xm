@@ -15,7 +15,7 @@
 			</v-card>
 		</div>
 		<!-- 项目 -->
-		<div class="modules-div">
+		<div class="modules-div" v-if='false'>
 			<v-card flat>
 				<div class="bit-title"><bit-title title="项目"></bit-title></div>
 				<div>
@@ -100,7 +100,7 @@ import { nameExit } from '@/pages/apply/name';
 import addRess from '@/components/address/index.vue';
 
 export default {
-	name: 'dyqk',
+	name: 'cqdyqk',
 	props: {
 		data: {
 			type: Object,
