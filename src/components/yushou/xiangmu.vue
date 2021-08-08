@@ -24,7 +24,7 @@
                                 <v-row class="pa-0 ma-0">
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="市" disabled v-model="shi"   clearable auto-grow></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="区"   :items="shilist" itemText="dickey" itemValue="id"  v-model="data.jd_f.qx"  ></bit-select></v-col>
-                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="总项目名称"    clearable auto-grow></bit-input></v-col>
+                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="总项目名称" v-model='data.jd_f.jsydghxmmc'    clearable auto-grow></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目编号" v-model="data.jd_f.xmbh"  clearable auto-grow></bit-input></v-col>
                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称编制单位"  v-model="data.jd_f.xmmcbzdw"    clearable auto-grow></bit-input></v-col> -->
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称"   v-model="data.jd_f.xmmc" clearable auto-grow></bit-input></v-col>
@@ -106,6 +106,9 @@
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中停车位（平米）"  v-model="data.jd_f.tcwmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中停车位套内（平米）" v-model="data.jd_f.cwtnmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中停车位（个）"  v-model="data.jd_f.tcwts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="机动车停车位地面个数（个）"  v-model="data.jd_f.jdctcwdmgs"  :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="机动车停车位地下个数（个）"  v-model="data.jd_f.jdctcwdxgs"  :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
+                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="机械立体式车位个数（个）"  v-model="data.jd_f.jxltscwgs"   :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中其他（平米）"  v-model="data.jd_f.qtmj" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中其他套内（平米）"  v-model="data.jd_f.qttnmj"  suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中其他（套-间-个数）"  v-model="data.jd_f.qtts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>	
@@ -126,6 +129,12 @@
                                 <v-row class="pa-0 ma-0">
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务用房（平米）" v-model="data.jd_f.wyfwyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="社区用房（平米）" v-model="data.jd_f.sqyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
+                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="道路面积" v-model="data.jd_f.dlmj" suffix="㎡"   clearable></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公厕面积" v-model="data.jd_f.gcmj" suffix="㎡"   clearable></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幼儿园面积" suffix="㎡" v-model="data.jd_f.yeymj"   clearable></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="绿化面积" suffix="㎡" v-model="data.jd_f.lhmj"   clearable></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="垃圾转运站面积" suffix="㎡" v-model="data.jd_f.ljzyzmj"   clearable></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="会所面积" suffix="㎡" v-model="data.jd_f.hsmj"   clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其他配套用房（平米）" v-model="data.jd_f.qtptmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
                                 </v-row>
                             </v-card-text>
@@ -149,8 +158,7 @@
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="绿色节能等级" :items="lsjndj" itemText="dickey" itemValue="id"  v-model="data.jd_f.lsjndj"   clearable></bit-select></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="智慧小区等级" :items="zhxqdj" itemText="dickey" itemValue="id"    v-model="data.jd_f.zhxqdj"  clearable></bit-select></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="装配式建筑比例" suffix="%" v-model="data.jd_f.zpsjzbl"  clearable></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="道路面积" suffix="%"   clearable></bit-input></v-col>
-                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公厕面积" suffix="%"   clearable></bit-input></v-col>
+                                   
                                 </v-row>
                             </v-card-text>
                         </v-card>

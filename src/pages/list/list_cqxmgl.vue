@@ -74,7 +74,8 @@ export default {
 
             btnType:{},
 
-            jdrData:[]
+            jdrData:[],
+            kaifaqiye:{},
         }
     },
     mounted(){
@@ -231,7 +232,7 @@ export default {
                     this.$api.saveData(data).then(async res => {
                             this.ywbh = res;
                             this.$loading.show();
-                           // this.$bit.router.push('/detailXiaoShou', { ywbh: res, ywxh: this.ywxh });
+                            this.$bit.router.push('/detail_xmgl', { ywbh: res, ywxh: this.ywxh });
                         }).catch(async err => {
                             this.$loading.hide();
                         });
