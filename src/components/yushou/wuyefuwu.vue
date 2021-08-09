@@ -16,8 +16,8 @@
             </v-card>
         </div>
         <div class="modules-div">
-            <div class="bit-title"><bit-title title="项目"></bit-title></div>
-                <v-card outlined >
+            <div class="bit-title" v-if='false'><bit-title title="项目"></bit-title></div>
+                <v-card outlined v-if='false'>
                     <v-card-text class="pa-2 pb-3 pt-1">
                         <add-ress :edit="canEdit" :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}"></add-ress>
                         <v-row class="pa-0 ma-0">

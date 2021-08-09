@@ -158,7 +158,7 @@ export default {
   border: 1px solid #ccc;
   border-radius: 3px;
   padding: 13px 14px;
-  width: 284px;
+  width: 60%;
   height: 40px;
   font-size: 14px;
   font-weight: 700;
@@ -173,7 +173,7 @@ export default {
   font-size: 12px;
   text-align: center;
   height: 30px;
-  width: 60px;
+  width: 20%;
   line-height: 30px;
   outline: none;
   border-radius: 5px;

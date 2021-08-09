@@ -255,6 +255,7 @@ export default {
     this.initExcel(this.ywbht)
 	},
     methods:{
+
     initExcel(ywbh){
       this.$http.post('/chcgba/ywsjwjhx',{
         ywbh:ywbh
@@ -286,8 +287,6 @@ export default {
         this.tab =  0
         this.$message.error('必填信息未填写，或格式错误')
       }
-      
-       
        
     },
      exportExclefILE(){
@@ -331,14 +330,11 @@ export default {
       })
     },
 		tabchange(e){
-      console.log(e)
 			if(e==2){
 				this.btnTypeFn()
 			}
 		},
-    mouseEvent(event){
-      event.preventDefault()
-    },
+   
 
     showInfo(item){
       this.infoObJ = item
@@ -370,125 +366,7 @@ export default {
 		},
     
 		//楼盘表方法
-        add(){
-        if(this.listData.length < 2){//单元数量少于2时，不切换
-            return;
-        }
-        this.carouselModel++;
-
-        this.animateIn = '';
-        this.animateOut = '';
-        if( (this.danyuanIndex + 1) == this.listData.length){
-            this.danyuanIndex = 0;
-        }else{
-            this.danyuanIndex++;
-        }
-        this.danYuanHao = this.listData[this.danyuanIndex].dy;
-
-        this.animateIn = 'animate__animated animate__rotateInDownRight';
-        this.animateOut = 'animate__animated animate__rotateOutDownRight';
-        this.visible = !this.visible;
-        },
-
-        moveLeft(){
-            this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft - 88;
-        },
-        moveRight(){
-            this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft + 88;
-        },
-        test() {
-     
-       },
-       start (event) {
        
-        let tabbarRef = this.$refs.tabbarRef;
-        let touchS = event.targetTouches[0]; //touches数组对象获得屏幕上所有的touch，取第一个touch
-        this.startPos.x = touchS.pageX;//取第一个touch的坐标值  
-        this.startPos.y = touchS.pageY;//取第一个touch的坐标值  
-        this.startPos.time = new Date();//取第一个touch的坐标值  
-        },
-        move (event) {
-         
-            //当屏幕有多个touch或者页面被缩放过，就不执行move操作
-            if(event.targetTouches.length > 1 || event.scale && event.scale !== 1) return;
-        },
-        end (event) {
-            
-            let touchE = event.changedTouches[0];
-            this.endPos.x = touchE.pageX; 
-            this.endPos.y = touchE.pageY;
-            this.endPos.timeStemp = new Date();
-            let direction = this.getDirection(this.startPos.x, this.startPos.y, this.endPos.x, this.endPos.y);
-        },
-        getAngle(angx, angy) {
-            return Math.atan2(angy, angx) * 180 / Math.PI;
-        },
-         getDirection(startx, starty, endx, endy) {
-            var angx = endx - startx;
-            var angy = endy - starty;
-            var result = 0; //默认标记没有滑动
-            //如果滑动距离太短
-            if (Math.abs(angx) < 2 && Math.abs(angy) < 2) {
-                return result;
-            }
-            var angle = this.getAngle(angx, angy);
-            if (angle >= -135 && angle <= -45) {
-                console.log("向上");
-                result = 1; //向上
-            } else if (angle > 45 && angle < 135) {
-                console.log("向下");
-                result = 2; //向下
-            } else if ((angle >= 135 && angle <= 180) || (angle >= -180 && angle < -135)) {
-                console.log("向左");
-                // if(this.ifChangeDanyuan == true){//向左滑到底切换单元
-                //   this.add();
-                // }
-            } else if (angle >= -45 && angle <= 45) {
-                console.log("向右");
-                // if(this.ifChangeDanyuan == true){//向右滑到底切换单元
-                //   this.reduce();
-                // }
-            }
-            return result;
-          },
-        listScroll($event) {               
-            var _this = this   
-             
-            this.ifChangeDanyuan = false;
-            if ((parseInt($event.target.clientWidth) + parseInt($event.target.scrollLeft)) === parseInt($event.target.scrollWidth)) 
-            {                  
-                this.ifChangeDanyuan = true;
-            }   
-            if (parseInt($event.target.scrollLeft) === 0) 
-            { 
-                this.ifChangeDanyuan = true;
-            }           
-        },
-         reduce(){
-            if(this.listData.length < 2){//单元数量少于2时，不切换
-                return;
-            }
-            
-            if(this.carouselModel == 0){
-                this.carouselModel = this.listData.length - 1;
-            }else{
-                this.carouselModel --;
-            }
-        
-            
-            this.animateIn = '';
-            this.animateOut = '';
-            if( this.danyuanIndex == 0){
-                this.danyuanIndex = this.listData.length - 1;
-            }else{
-                this.danyuanIndex--;
-            }
-            this.danYuanHao = this.listData[this.danyuanIndex].dy;
-
-            this.animateIn = 'animate__animated animate__rotateInDownLeft';
-            this.animateOut = 'animate__animated animate__rotateOutDownLeft';
-            this.visible = !this.visible;
-            },
     }
 }
 </script>

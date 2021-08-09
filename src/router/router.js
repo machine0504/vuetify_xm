@@ -88,12 +88,34 @@ router.beforeEach(async (to, from, next)=>{
 	if((!storage.getItem('allXZQH')||storageXzqhVersion!=xzqhVersion)&&storage.getItem('isToken')&&storage.getItem('isLogin')){
 		await Vue.prototype.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(async res => {
 			let provinceData = [];
+			//重庆特殊处理
+		    let chongqing = []
+			let chongqingobj = {
+				dickey: "重庆市",
+                dicvalue: 500000,
+				shiList:[{
+					dickey: "市辖区",
+					dicvalue: 500100,
+					qxList:[]
+					},
+					{
+					dickey: "区县",
+					dicvalue: 500200,
+					qxList:[]
+					},
+			    ],
+			}
 			res.forEach(val => {
+			    if((val.dicvalue + '').substring(0,2)=='50'){
+					chongqing.push(val)
+				}
+
 				if ((val.dicvalue + '').indexOf('0000') == 2) {
 					val.shiList = [];
 					provinceData.push(val);
 				}
 			});
+			
 			res.forEach(val => {
 				if ((val.dicvalue + '').indexOf('00') == 4) {
 					for (var i = 0; i < provinceData.length; i++) {
@@ -119,6 +141,17 @@ router.beforeEach(async (to, from, next)=>{
 					}
 				}
 			});	
+			
+			//重庆添加
+			chongqing.forEach(item=>{
+				if((item.dicvalue + '').substring(2,4)=='01'){
+					chongqingobj.shiList[0].qxList.push(item)
+				}else{
+					chongqingobj.shiList[1].qxList.push(item)
+				}
+			})
+			provinceData.push(chongqingobj)
+			
 			Vue.prototype.$bit.storage.setItem('allXZQH', JSON.stringify(provinceData));
 			Vue.prototype.$bit.storage.setItem('xzqhVersion', xzqhVersion);
 			console.log('行政区划')

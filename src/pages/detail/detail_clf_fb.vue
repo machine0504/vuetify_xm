@@ -273,7 +273,7 @@
 			<!-- 委托协议 -->
 			<template  v-for="(ht, index) in ht">
 				<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
-					<span>{{ht.mc}}</span>
+					<span>委托协议</span>
 					<span class="bit-hidden">{{initTabFn(`tab_ht_1`)}}</span>
 				</v-tab>
 				<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
@@ -563,6 +563,10 @@ export default {
 				console.log(this.shareUrl)
 			     }
 		},
+		//生成签字后的文件
+		initqianziPDF(){
+			this.$http.get('/adiAllPost/dsj-dzyq-wjxz',{ywbh:this.$router.query.ywbh,flowId:this.flowId})
+		},
 		//pdf文件预览
 		initpdf(){
 			let url =''
@@ -601,6 +605,7 @@ export default {
 											await this.initInfo()
 											await this.inttbtn()
 											this.btnTypeFn()
+											//this.initqianziPDF()
 											this.$loading.hide()
 											this.tab = 'tab_fj_1'
 									    })
