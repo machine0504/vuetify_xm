@@ -14,7 +14,7 @@
                 <v-list-item-title>帮助文档</v-list-item-title>
               </v-list-item-content>
             </template>
-            <v-list-group no-action sub-group >
+            <v-list-group no-action sub-group v-if="itemstwo.length>0">
                 <template v-slot:activator>
                     <v-list-item-content>
                         <v-list-item-title>期房文档</v-list-item-title>
@@ -32,7 +32,7 @@
                     </v-list-item-icon>
                     <v-list-item-title v-text="item.text"></v-list-item-title></v-list-item>
             </v-list-group>
-            <v-list-group no-action sub-group >
+            <v-list-group no-action sub-group v-if="itemsone.length>0">
                 <template v-slot:activator>
                   <v-list-item-content>
                       <v-list-item-title>现房文档</v-list-item-title>
@@ -51,7 +51,7 @@
                   <v-list-item-title v-text="item.text"></v-list-item-title>
                 </v-list-item>
             </v-list-group>
-            <v-list-group no-action sub-group >
+            <v-list-group no-action sub-group v-if="items.length>0">
                 <template v-slot:activator>
                   <v-list-item-content>
                       <v-list-item-title>存量房文档</v-list-item-title>
