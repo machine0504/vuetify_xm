@@ -20,10 +20,10 @@
                     <div >
                         <v-card outlined >
                             <v-card-text class="pa-2 pb-3 pt-1">
-                                
+                                   <add-ress v-if='!isChongQing' :edit="canEdit" :area="{sheng:diqu.sheng,shi:diqu.shi,qx:diqu.xian}"></add-ress>
                                 <v-row class="pa-0 ma-0">
-                                    <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="市" disabled v-model="shi"   clearable auto-grow></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="区" :disabled="!canEdit"  :items="shilist" itemText="dickey" itemValue="dicvalue"  v-model="data.jd_f.qx"  ></bit-select></v-col> -->
+                                    <v-col v-if='isChongQing' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="市" disabled v-model="shi"   clearable auto-grow></bit-input></v-col>
+                                    <v-col v-if='isChongQing' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="区" :disabled="!canEdit"  :items="shilist" itemText="dickey" itemValue="dicvalue"  v-model="data.jd_f.qx"  ></bit-select></v-col>
                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="总项目名称" :disabled="!canEdit" v-model='data.jd_f.jsydghxmmc'    clearable auto-grow></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目编号" :disabled="!canEdit" v-model="data.jd_f.xmbh"  clearable auto-grow></bit-input></v-col>
                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称编制单位"  v-model="data.jd_f.xmmcbzdw"    clearable auto-grow></bit-input></v-col> -->
@@ -175,10 +175,10 @@
 
 import { nameExit } from '@/pages/apply/name';
 import { formRules,NOEmpty,mjRulesCanNull } from '@/common/validate-rules.js';
-
+import addRess from '@/components/address/index.vue';
 
 export default {
-  components: { },
+  components: {addRess },
   name:"xiangmu",
   
   props: {
@@ -205,7 +205,7 @@ export default {
 			}
 		}
 	},
-    mounted(){
+      async  mounted(){
       
       this.xmuzlbzdw = JSON.parse(localStorage.getItem('tempSelectList')).xmzlbzdw;
       this.xmuzlbzdw = JSON.parse(localStorage.getItem('tempSelectList')).xmzlbzdw;
@@ -220,6 +220,16 @@ export default {
           this.shilist = item.shiList[0].qxList
         }
       })
+
+      //暂时兼容其他城市
+       this.$api.xzqhByBdcdyh({bdcdyh:this.data.jd_f.zhlist[0].hlist[0].hdjdydm}).then(res=>{
+                this.diqu.sheng = res.sh1dm?res.sh1dm:'';
+                this.diqu.shi = res.sh2dm?res.sh2dm:'';
+                this.diqu.xian = res.qxdm?res.qxdm:'';
+            
+    }).catch(err=>{
+        
+    })
     //   try{
     //         this.jirongmianji = (this.data.jd_f.rjl * this.data.jd_f.jzmj)/100
     //         if (isNaN(this.jirongmianji)) {
@@ -242,6 +252,8 @@ export default {
 				{ text:'主建',value:'主建' },
 				{ text:'从建',value:'从建' },
 			],
+
+            isChongQing: window.baseConfig.versionType.indexOf('重庆')!=-1,
             validateRules: {
 				NOEmpty,
 				mjRulesCanNull,
@@ -258,7 +270,13 @@ export default {
             
             jirongmianji:0,
 
-            qudefangshi:[{text:'出让',value:'出让'},{text:'划拨',value:'划拨'}]
+            qudefangshi:[{text:'出让',value:'出让'},{text:'划拨',value:'划拨'}],
+
+            diqu:{
+                sheng:'',
+                shi:'',
+                xian:'',
+            }
 		};
 	}, 
     methods:{
