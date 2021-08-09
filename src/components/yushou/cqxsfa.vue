@@ -43,7 +43,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="开盘日期" date auto-grow placeholder="请选择日期" v-model="zh.kprq"></bit-date></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘地点" clearable v-model="zh.kpdd"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="选房方式" :items="xffs" item-text="text" item-value="value"></bit-select>
+									<bit-select label="选房方式" v-model='zh.xffs' :items="xffs" item-text="text" item-value="value"></bit-select>
 								</v-col>
 							</v-row>
 
@@ -120,6 +120,7 @@ import addRess from '@/components/address/index.vue';
 export default {
 	name: 'cqxsfa',
 	props: {
+		
 		data: {
 			type: Object,
 			default: () => {
