@@ -32,21 +32,21 @@
         <v-card flat>
         <div class="bit-title"><bit-title title="资金监管">
             <template slot="btn">
-				<v-btn title="添加" class="add-btn px-0 " @click='jgyAddFn' depressed text color="primary" ><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+				<v-btn v-if='showadd' title="添加" class="add-btn px-0 " @click='jgyAddFn' depressed text color="primary" ><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 			</template>    
         </bit-title></div>
         <div v-for="(juyh,index1) in data.jd_gr"  :key="'indexjuyh_' + index1" class="modules-content" style="margin-bottom: 10px;">
                 <v-card outlined v-if="juyh.dwlb=='监管银行'">
                     <div class="del-btn-div">
-						<v-btn title="移除" class="del-btn" depressed text color="error" @click="jgyhDelFn(juyh)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+						<v-btn v-if='showde' title="移除" class="del-btn" depressed text color="error" @click="jgyhDelFn(juyh)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 					</div>
                     <v-card-text class="pa-2 pb-3 pt-1">
                         <v-row class="pa-0 ma-0">
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称" v-model="data.jd_f.zjjgyhqch" auto-grow clearable ></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" v-model="data.jd_f.jgzjzh" auto-grow clearable ></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管协议编号" v-model="data.jd_f.jgxybh" auto-grow clearable ></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系人"  auto-grow clearable ></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系方式"  auto-grow clearable ></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称" v-model="juyh.dwqch" auto-grow clearable ></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" v-model="juyh.jgzjzh" auto-grow clearable ></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管协议编号"  auto-grow clearable ></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系人" v-model="juyh.grxx[0].grqch" auto-grow clearable ></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系方式" v-model="juyh.lxdh" auto-grow clearable ></bit-input></v-col>
                         </v-row>
                     </v-card-text>
                 </v-card>
@@ -95,6 +95,8 @@ export default {
 			}
 		}
 	},
+  
+    
     data() {
 		return {
 			formRules,
@@ -110,8 +112,14 @@ export default {
 				NOEmpty,
 				mjRulesCanNull,
 			},
+            showadd:true,
+            showde:true,
+          
 		};
 	},  
+    mounted(){
+        this.watchjianguan()
+    },
     methods:{
         jgyAddFn(){
 			this.data.jd_gr.push({
@@ -129,14 +137,36 @@ export default {
 				}
 			]
 		})
+         this.watchjianguan()
         this.$forceUpdate();
         },
         jgyhDelFn(jgyh){
 			jgyh.cccc='t'
 			let delIndex = this.data.jd_gr.findIndex(val => val.cccc && val.cccc == 't');
 			this.data.jd_gr.splice(delIndex, delIndex>-1?1:0);
+            this.watchjianguan()
 			this.$forceUpdate();
 		},
+        watchjianguan(){
+           let yinhangshu = 0
+           this.data.jd_gr.forEach(item=>{
+               if(item.dwlb=='监管银行'){
+                   yinhangshu = yinhangshu + 1
+               }
+           })
+           
+           if(yinhangshu<3){
+               this.showadd = true
+           }else{
+               this.showadd = false
+           }
+
+           if(yinhangshu<2){
+               this.showde = false
+           }else{
+               this.showde = true
+           }
+        },
         
     } 
 }

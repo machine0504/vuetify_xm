@@ -49,11 +49,11 @@
 			
 			<!-- 企业 -->
 			<div class="pa-2 paddingbox" v-show="Step == 1">
-				<kaifaqiye :ywbh="ywbh" :ywdy="ywdy"  :data="kaifaqiye"  :fr='fr' :dlr='dlr' :fzr='fzr'></kaifaqiye>
+				<kaifaqiye :ywbh="ywbh" :canEdit='canEdit' :ywdy="ywdy"  :data="kaifaqiye"  :fr='fr' :dlr='dlr' :fzr='fzr'></kaifaqiye>
 			</div>
 			<!-- 项目 -->
 			<div class="pa-2 paddingbox" v-show="Step == 2">
-				<xiangmu :ywbh="ywbh" :ywdy="ywdy" :data="ywData"></xiangmu>
+				<xiangmu :ywbh="ywbh" :canEdit='canEdit' :ywdy="ywdy" :data="ywData"></xiangmu>
 			</div>
 			<!-- 幢 -->
 			<div class="pa-2 paddingbox" v-show="Step == 3">
@@ -66,7 +66,7 @@
 		
 			<!-- 6.销售计划 -->
 			<div class="pa-4 paddingbox" v-show="Step == 5">
-				<cqxsfa :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></cqxsfa>
+				<cqxsfa :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
 			</div>
 
 			<!-- 7.抵押 -->
@@ -135,7 +135,7 @@
 			</div>
 
 
-		<div class="classbts">
+		<div class="classbts" >
 			<div class="btn-div">
 				<v-row justify="center">
 					<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
@@ -231,23 +231,18 @@ export default {
 		await this.getDanwei()
 		await this.init()
 		
-
-		
 	},
 	methods:{
 		init(){
-			
 			//先获取业务定义
 			return new Promise((reslove,reject)=>{
 				this.$loading.show()
-				 
-			
 				//再获取详情
 				this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
 					this.ywxh = res.ywxh;
 					this.ywbh = res.ywbh;
 					this.ywData  =  res
-                    console.log(this.ywData)
+                    console.log('aaaaa')
 					//开发企业页签数据处理
 					let showfzr = false
 					let showfr = false
@@ -291,7 +286,7 @@ export default {
 					}
 					
 					
-					this.ifShow = false
+				    this.ifShow = false
 					this.$loading.hide()
 					reslove()
 				})
@@ -364,19 +359,23 @@ export default {
 			  if(dw.indexOf('住建/房管')<0){
 				 this.ywData.jd_gr.push(this.wyxpqy)
 			 }
+			
+			//先修改价格备案情况数据格式
             if(this.$refs.jiagebeian){
 				 this.$refs.jiagebeian.savezhuang()
 			}
             
 			await this.$refs.dyqk.saveYsxkdyxxFn().then(async res=>{
 				await this.$api.saveData(this.ywData).then(async res => {
-					
 					if(typeof callback === "function"){
 						callback()
-					}else{
+					}
+					else{
 						this.ifShow = true
-						this.ifShow = false
-					
+						
+						this.init()
+						
+						
 					}
 				})
 			})
