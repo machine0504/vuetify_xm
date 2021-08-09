@@ -15,7 +15,7 @@
 			</v-card>
 		</div>
 		<!-- 项目 -->
-		<div class="modules-div">
+		<div class="modules-div" v-if='false'>
 			<v-card flat>
 				<div class="bit-title"><bit-title title="项目"></bit-title></div>
 				<div>
@@ -74,7 +74,7 @@
 									<bit-select label="抵押权人是否同意上市销售" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" item-text="dickey" item-value="dickey" v-model="ql.dyqrsftyssxs"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="抵押物分类" :items="$selectList.dywfl" item-text="dickey" item-value="dicvalue" v-model="ql.dywfl"></bit-select>
+									<bit-select label="抵押物分类" :items="cqdiyawu" item-text="dickey" item-value="dicvalue" v-model="ql.dywfl"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产登记证明号" auto-grow clearable v-model="ql.bdcdjzmh"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产登记单元代码" auto-grow clearable v-model="ql.bdcdjdydm"></bit-input></v-col>
@@ -132,7 +132,9 @@ export default {
 			nameExit,
 			show:false,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
-			dyxxData:[]
+			dyxxData:[],
+
+			cqdiyawu:[{dickey:'土地',dicvalue:'土地'}]
 		};
 	},
 	watch: {},

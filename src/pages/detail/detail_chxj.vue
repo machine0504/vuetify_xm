@@ -38,7 +38,7 @@
                          <label for='shuju'></label>
                          <input  type="file" id="shuju"
                             @change="uploadFileExcel($event)"
-                            accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
+                            accept=".csv,.fcy, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
                              />
                      </div>
                     <div class='upload-file' v-if="fileFirstName==''"  >
@@ -463,19 +463,34 @@ export default {
         },
         //新增一个excel文件上传功能
         uploadFileExcel(e){
+			
             let that = this
             let file = e.target.files[0]
-            if(file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
+		
+            if(file.name.toUpperCase().indexOf(".FCY")>0 || file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
                    this.$loading.show()
                    let fileType =''
                    let fileFirstName =  file.name
                    this.fileFirstName = fileFirstName
+				    
+				  
+				
                    this.fileBI = ''
                    if(file.type=='application/vnd.ms-excel'){
                        fileType='xls'
                    }else{
                        fileType='xlsx'
                     }
+					
+					let inpos=fileFirstName.toUpperCase().indexOf(".FCY");
+									
+					if (inpos>0)
+					{
+					  fileType="mdb";			  
+					  fileFirstName=fileFirstName.substring(0,inpos)+".mdb";
+					}
+					
+					
                    this.dialog =false
                    let reader = new FileReader();
                    reader.readAsDataURL(file);    // 解析成base64格式
@@ -486,6 +501,7 @@ export default {
                          suffix:fileType
                      }).then(res=>{
                           that.$loading.hide()
+						
                         that.fileBI =res.wjxh
                      })
                    }
