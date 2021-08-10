@@ -20,7 +20,7 @@
                     <div >
                         <v-card outlined >
                             <v-card-text class="pa-2 pb-3 pt-1">
-                                   <add-ress v-if='!isChongQing' :edit="canEdit" :area="{sheng:diqu.sheng,shi:diqu.shi,qx:diqu.xian}"></add-ress>
+                                   <add-ress v-if='!isChongQing' :edit="canEdit" :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}"  @areaChange="areaChangeFn"></add-ress>
                                 <v-row class="pa-0 ma-0">
                                     <v-col v-if='isChongQing' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="市" disabled v-model="shi"   clearable auto-grow></bit-input></v-col>
                                     <v-col v-if='isChongQing' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="区" :disabled="!canEdit"  :items="shilist" itemText="dickey" itemValue="dicvalue"  v-model="data.jd_f.qx"  ></bit-select></v-col>
@@ -41,8 +41,8 @@
                             </v-card-text>
                         </v-card>
                     </div>
-                    <div class="bit-title"><bit-title title="项目-用地规划"></bit-title></div>
-                    <div >
+                    <div v-if='showzijin' class="bit-title"><bit-title title="项目-用地规划"></bit-title></div>
+                    <div  v-if='showzijin'>
                         <v-card outlined >
                             <v-card-text class="pa-2 pb-3 pt-1">
                                 <v-row class="pa-0 ma-0">
@@ -61,8 +61,8 @@
                         
                         </v-card>
                     </div>
-                    <div class="bit-title"><bit-title title="项目-宗地信息"></bit-title></div>
-                    <div >
+                    <div v-if='showzijin' class="bit-title"><bit-title title="项目-宗地信息"></bit-title></div>
+                    <div v-if='showzijin'>
                         <v-card outlined >
                             <v-card-text class="pa-2 pb-3 pt-1">
                                 <v-row class="pa-0 ma-0">
@@ -86,8 +86,8 @@
                             </v-card-text>
                         </v-card>
                     </div>
-                    <div class="bit-title"><bit-title title="项目规划方案"></bit-title></div>
-                    <div >
+                    <div v-if='showzijin' class="bit-title"><bit-title title="项目规划方案"></bit-title></div>
+                    <div v-if='showzijin'>
                         <v-card outlined >
                             <v-card-text class="pa-2 pb-3 pt-1">
                                 <v-row class="pa-0 ma-0">
@@ -97,22 +97,22 @@
                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划总建筑面积（平米）" :disabled="!canEdit"  v-model="data.jd_f.jzmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"   clearable auto-grow></bit-input></v-col> -->
                                     
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅（平米）" :disabled="!canEdit" v-model="data.jd_f.zzmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅套内（平米）" :disabled="!canEdit" v-model="data.jd_f.zttlmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
+                                    <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅套内（平米）" :disabled="!canEdit" v-model="data.jd_f.zttlmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col> -->
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅（套数）" :disabled="!canEdit"  v-model="data.jd_f.zzts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中商业（平米）" :disabled="!canEdit"  v-model="data.jd_f.symj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中商业套内（平米）" :disabled="!canEdit"  v-model="data.jd_f.sytnmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
+                                    <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中商业套内（平米）" :disabled="!canEdit"  v-model="data.jd_f.sytnmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col> -->
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中商业（间数）" :disabled="!canEdit"  v-model="data.jd_f.syts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中办公（平米）" :disabled="!canEdit"  v-model="data.jd_f.bgmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中办公套内（平米）" :disabled="!canEdit"  v-model="data.jd_f.bgtnmj"  :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
+                                    <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中办公套内（平米）" :disabled="!canEdit"  v-model="data.jd_f.bgtnmj"  :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col> -->
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中办公（间数）" :disabled="!canEdit"  v-model="data.jd_f.bgts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中停车位（平米）" :disabled="!canEdit"  v-model="data.jd_f.tcwmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中停车位套内（平米)" :disabled="!canEdit" v-model="data.jd_f.cwtnmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
+                                    <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中停车位套内（平米)" :disabled="!canEdit" v-model="data.jd_f.cwtnmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col> -->
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中停车位（个）" :disabled="!canEdit"  v-model="data.jd_f.tcwts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="机动车停车位地面个数（个）"  :disabled="!canEdit"  v-model="data.jd_f.jdctcwdmgs"  :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="机动车停车位地下个数（个）" :disabled="!canEdit"  v-model="data.jd_f.jdctcwdxgs"  :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="机械立体式车位个数（个）" :disabled="!canEdit"  v-model="data.jd_f.jxltscwgs"   :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中其他（平米）" :disabled="!canEdit"  v-model="data.jd_f.qtmj" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中其他套内（平米）" :disabled="!canEdit"  v-model="data.jd_f.qttnmj"  suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
+                                    <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中其他套内（平米）" :disabled="!canEdit"  v-model="data.jd_f.qttnmj"  suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col> -->
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中其他（套-间-个数）" :disabled="!canEdit"  v-model="data.jd_f.qtts" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>	
                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中工业（平米）" v-model="data.jd_f.gymj" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中工业套内（平米）" v-model="data.jd_f.gytnmj"  suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
@@ -124,8 +124,8 @@
                             </v-card-text>
                         </v-card>
                     </div>	
-                    <div class="bit-title"><bit-title title="项目配套用房"></bit-title></div>
-                    <div >
+                    <div v-if='showzijin' class="bit-title"><bit-title title="项目配套用房"></bit-title></div>
+                    <div v-if='showzijin'>
                         <v-card outlined>
                             <v-card-text class="pa-2 pb-3 pt-1" >
                                 <v-row class="pa-0 ma-0">
@@ -142,8 +142,8 @@
                             </v-card-text>
                         </v-card>
                     </div>
-                    <div class="bit-title"><bit-title title="项目特征"></bit-title></div>
-                    <div >
+                    <div v-if='showzijin' class="bit-title"><bit-title title="项目特征"></bit-title></div>
+                    <div v-if='showzijin'>
                         <v-card outlined>
                             <v-card-text class="pa-2 pb-3 pt-1" >
                                 <v-row class="pa-0 ma-0">
@@ -160,7 +160,6 @@
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="绿色节能等级" :disabled="!canEdit" :items="lsjndj" itemText="dickey" itemValue="dicvalue"  v-model="data.jd_f.lsjndj"   clearable></bit-select></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="智慧小区等级" :disabled="!canEdit" :items="zhxqdj" itemText="dickey" itemValue="dicvalue"    v-model="data.jd_f.zhxqdj"  clearable></bit-select></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="装配式建筑比例" :disabled="!canEdit" suffix="%" v-model="data.jd_f.zpsjzbl"  clearable></bit-input></v-col>
-                                   
                                 </v-row>
                             </v-card-text>
                         </v-card>
@@ -194,6 +193,12 @@ export default {
                 return false
             }
         },
+        showzijin:{
+            type:Boolean,
+            default:()=>{
+                return true
+            }
+        },
 		ywbh: {
 			type: [String, Number],
 			default: ''
@@ -220,16 +225,26 @@ export default {
           this.shilist = item.shiList[0].qxList
         }
       })
+      try{
+          console.log(this.data.jd_f.sheng)
+          if(this.data.jd_f.qx==''||this.data.jd_f.qx==null){
+               this.$api.xzqhByBdcdyh({bdcdyh:this.data.jd_f.zhlist[0].hlist[0].hdjdydm}).then(res=>{
+               this.data.jd_f.sheng = res.sh1dm?res.sh1dm:'';
+               this.data.jd_f.shi = res.sh2dm?res.sh2dm:'';
+               this.data.jd_f.qx = res.qxdm?res.qxdm:'';
+            })
+          }else{
+               this.data.jd_f.sheng =  this.data.jd_f.qx.substring(0,2)+'0000';
+			   this.data.jd_f.shi =  this.data.jd_f.qx.substring(0,4)+'00';
+					
+          }
+         
+      }catch(e){
 
+      }
+      
       //暂时兼容其他城市
-       this.$api.xzqhByBdcdyh({bdcdyh:this.data.jd_f.zhlist[0].hlist[0].hdjdydm}).then(res=>{
-                this.diqu.sheng = res.sh1dm?res.sh1dm:'';
-                this.diqu.shi = res.sh2dm?res.sh2dm:'';
-                this.diqu.xian = res.qxdm?res.qxdm:'';
-            
-    }).catch(err=>{
-        
-    })
+      
     //   try{
     //         this.jirongmianji = (this.data.jd_f.rjl * this.data.jd_f.jzmj)/100
     //         if (isNaN(this.jirongmianji)) {
@@ -280,6 +295,13 @@ export default {
 		};
 	}, 
     methods:{
+        areaChangeFn(data){
+			
+				this.data.jd_f.sheng = data.sheng;
+				this.data.jd_f.shi = data.shi;
+				this.data.jd_f.qx = data.qx;
+		
+		},
         // watchMoneyInput(v, index) {
 			
 		// 	this.$nextTick(() => {

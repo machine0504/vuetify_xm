@@ -220,6 +220,7 @@ export default {
 			checkbox:'',
 
 			zjlbData:[],
+			canEdit:true,
 		}
 	},
 	async mounted(){
