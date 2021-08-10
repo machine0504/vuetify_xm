@@ -194,7 +194,7 @@ export default [
 	{
 		path: '/housesDetail',
 		name: 'housesDetail',
-		component: () => import('../pages/user/tranfer/housesDetail'),
+		component: () => import('../pages/user/tranfer/housesDetail3'),
 		// meta: {
 		// 	keepAlive: true,
 		// 	auth: true
