@@ -13,17 +13,29 @@
 					disable-pagination
 					disable-filtering
 					disable-sort
-					
+					:expanded.sync="expanded"
 					:single-select="false"
 					v-model="selected"
 				>
                     <template v-slot:item.select="{ item }">
 						<template >
-							<span style="display: flex;justify-content: center;align-items: center;">
-								<bit-checkbox radio v-model="item.select" :items="[{text:'',value:'是'}]"></bit-checkbox>
-							</span>
+							<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
+                                幢表
+                                <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+                            </v-btn>
 						</template>
 					</template>
+
+                    <template v-slot:expanded-item="{ headers }">
+                        <td :colspan="headers.length">
+                           <div class='zhuang-box'>
+                               <v-btn v-for="item in 2" :key='item' class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary">
+                                幢表ccccccc
+                               
+                            </v-btn>
+                           </div>
+                        </td>
+                    </template>
 					<!-- 未获取到或匹配到数据 -->
 					<template v-slot:no-data>
 						<bit-empty tip=""></bit-empty>
@@ -49,7 +61,7 @@
 
 export default {
     components:{},
-    name:'list_cqxmgl',
+    name:'list_jghs',
     data(){
         return {
             showSelect: true,
@@ -58,7 +70,7 @@ export default {
             headers : [
 				{ text: '小区/院号', align: 'center', value: 'xqyh' },
 				{ text: '坐落', align: 'center', value: 'zl' },
-				{ text: '申请管理楼盘', align: 'center nowrap', value: 'select' }
+				{ text: '选择价格商谈幢', align: 'center nowrap', value: 'select' }
 			],
             listData:[],
             tablePageData: {
@@ -76,6 +88,9 @@ export default {
 
             jdrData:[],
             kaifaqiye:{},
+
+            expanded:[],
+            singleExpand:true,
         }
     },
     mounted(){
@@ -131,7 +146,22 @@ export default {
 				
 		    },
 
-            
+            async switchExpandFn(item){
+			let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
+				if(index!=-1){
+					this.expanded.splice(index,index>-1?1:0);
+				}else{
+					if(this.singleExpand){
+						this.expanded = [];
+						this.expanded.push(item);
+					}else{
+						this.expanded.push(item)
+					}	
+				}
+				await this.$loading.hide();
+			
+			console.log(item)
+		},
 
             async saveCreatYwFn() {
 			
@@ -232,7 +262,7 @@ export default {
                     this.$api.saveData(data).then(async res => {
                             this.ywbh = res;
                             this.$loading.show();
-                            this.$bit.router.push('/detail_xmgl', { ywbh: res, ywxh: this.ywxh });
+                            this.$bit.router.push('/detail_jghs', { ywbh: res, ywxh: this.ywxh });
                         }).catch(async err => {
                             this.$loading.hide();
                         });
@@ -245,6 +275,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+::v-deep .v-data-table tbody tr.v-data-table__expanded__content{
+    box-shadow:none;
+}
 .page-list{
 	width: 100%;
 	height: 100%;
@@ -262,6 +295,12 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
+}
+.zhuang-box{
+    display: flex;
+    padding: 10px;
+    flex-wrap: wrap;
+
 }
 </style>
 

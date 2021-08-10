@@ -166,7 +166,23 @@ export default [
 		name: 'detail_xmgl',
 		component: () => import('@/pages/detail/detail_xmgl'),
 		meta: {
-			keepAlive: true,
+			
+			auth: true
+		}
+	},
+	{
+		path: '/list_xmgl',
+		name: 'list_xmgl',
+		component: ( ) => import( '@/pages/list/list_xmgl.vue' ),
+		meta: {
+			auth: true
+		}
+	},
+	{
+		path: '/list_dwgl',
+		name: 'list_dwgl',
+		component: ( ) => import( '@/pages/list/list_dwgl.vue' ),
+		meta: {
 			auth: true
 		}
 	},
@@ -235,9 +251,14 @@ export default [
 		component: ( ) => import( '@/pages/apply/apply_clf_fb.vue' ),
 	},
 	{
-		path: '/apply_xmgl',
-		name: 'list_cqxmgl',
-		component: ( ) => import( '@/pages/list/list_cqxmgl.vue' ),
+		path: '/list_jghs',
+		name: 'list_jghs',
+		component: ( ) => import( '@/pages/list/list_jghs.vue' ),
+	},
+	{
+		path: '/list_jdck',
+		name: 'list_jdck',
+		component: ( ) => import( '@/pages/list/list_jdck.vue' ),
 	}
 	
 ] 
