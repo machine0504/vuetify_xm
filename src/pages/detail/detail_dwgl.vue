@@ -64,7 +64,7 @@
 							<div class="modules-content" v-if='zjlbData.length>0'>
 								 <up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 							</div>
-                            <div>
+                            <div v-else>
                                 生成业务编号之后显示上传附件列表
                             </div>
 						</v-form>
