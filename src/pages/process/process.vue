@@ -783,8 +783,12 @@ export default {
 			await this.getProcessFn();
 		},
 		//查看合同
-		goPdfViewFn(url) {
-			this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
+		goPdfViewFn(url){
+			if(url!=null && url.indexOf("einvoice.jsczt.cn")!=-1){
+				window.location.href = url;
+			}else{
+				this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
+			}
 		},
 		wqHeTong1() {
 			// let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
