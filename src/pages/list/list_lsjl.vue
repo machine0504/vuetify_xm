@@ -201,7 +201,8 @@ export default {
 			let getData = {
 				rows: this.pageData.pageSize,
 				page: this.pageData.currPageNo,
-				type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 ? '' : 'company',
+				//type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 ? '' : 'company',
+				type:1,
 				query: { ...this.searchData }
 			};
 			await this.$api

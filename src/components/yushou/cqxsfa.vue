@@ -43,7 +43,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="开盘日期" date auto-grow placeholder="请选择日期" v-model="zh.kprq"></bit-date></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘地点" clearable v-model="zh.kpdd"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="选房方式" :items="$selectList.xffs" item-text="dickey" item-value="dickey"></bit-select>
+									<bit-select label="选房方式" :items="xiaoshou" item-text="text" item-value="value"></bit-select>
 								</v-col>
 							</v-row>
 							<!-- 销售企业 -->
@@ -149,7 +149,8 @@ export default {
 			nameExit,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			show:false,
-			cqxsfs:[{text:'自销',value:'自销'},{text:'代销',value:'代销'}]
+			cqxsfs:[{text:'自销',value:'自销'},{text:'代销',value:'代销'}],
+			xiaoshou:[{text:'刚需优先',value:'刚需优先'},{text:"先到先得",value:'先到先得'}]
 		};
 	},
 	watch: {},
@@ -213,10 +214,10 @@ export default {
 				},{
 					grlb:'销售负责人',
 					js:'销售负责人',
-					grqch:this.grInfo.grqch,
-					zjlb:this.grInfo.zjlb,
-					zjhm:this.grInfo.zjhm,
-					lxdh:this.grInfo.lxdh,
+					grqch:'',
+					zjlb:'居民身份证',
+					zjhm:'',
+					lxdh:'',
 				}
 			]
 		})
