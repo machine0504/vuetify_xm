@@ -104,14 +104,12 @@ router.beforeEach(async (to, from, next)=>{
 				}
 
 				if((val.dicvalue+'') =='500000'){
-					
                     shi.push({dickey: "重庆市",
 								dicvalue: 500000,
 								qxList:[]
-								})
+					})
 				}
 			});
-			
 			
 			qxList.forEach(item=>{
 				for(let i =0;i<shi.length;i++){
@@ -133,7 +131,6 @@ router.beforeEach(async (to, from, next)=>{
 						sheng[i].shiList.push(item)
 						break;
 					}
-					
 				}
 			})
 			

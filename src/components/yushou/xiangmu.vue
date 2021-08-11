@@ -226,7 +226,6 @@ export default {
         }
       })
       try{
-          console.log(this.data.jd_f.sheng)
           if(this.data.jd_f.qx==''||this.data.jd_f.qx==null){
                this.$api.xzqhByBdcdyh({bdcdyh:this.data.jd_f.zhlist[0].hlist[0].hdjdydm}).then(res=>{
                this.data.jd_f.sheng = res.sh1dm?res.sh1dm:'';
@@ -234,9 +233,13 @@ export default {
                this.data.jd_f.qx = res.qxdm?res.qxdm:'';
             })
           }else{
-               this.data.jd_f.sheng =  this.data.jd_f.qx.substring(0,2)+'0000';
-			   this.data.jd_f.shi =  this.data.jd_f.qx.substring(0,4)+'00';
-					
+              if(this.data.jd_f.qx.substring(0,2)=='50'){
+                this.data.jd_f.sheng =  this.data.jd_f.qx.substring(0,2)+'0000';
+			    this.data.jd_f.shi =  '500000';
+              }else{
+                this.data.jd_f.sheng =  this.data.jd_f.qx.substring(0,2)+'0000';
+			    this.data.jd_f.shi =  this.data.jd_f.qx.substring(0,4)+'00';
+              }
           }
          
       }catch(e){
