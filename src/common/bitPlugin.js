@@ -15,9 +15,13 @@ const pluginsFn = (versionType) => {
 				if (window.cordova) {
 					window.cordova.plugins.KYCPlugin.kyc(kycObjData, function (res) {
 						let resobj=JSON.parse(res)
-						resobj.cameraImage=''
-						resobj.cameraImage = resobj.data.image.image_best
-						resolve(resobj)
+						if(resobj.type&&resobj.type=='success'){
+							resobj.cameraImage=''
+							resobj.cameraImage = resobj.data.image.image_best
+							resolve(resobj)
+						}else{
+							reject(resobj);
+						}
 					}, function (err) {
 						reject(err);
 					})

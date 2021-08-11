@@ -1,0 +1,364 @@
+<template>
+  <div class="page-detail" ref="pageDetail"  v-if="loadshow">
+        <v-tabs
+        ref="bitTabs"
+        v-model="tab"
+        class="bit-tabs"
+        dark
+        center-active
+        :centered="false"
+        :grow="false"
+        :prev-icon="undefined"
+        :next-icon="undefined"
+        >
+        			<!-- 已登房 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-for="(sort, index) in pageConfig.sort">
+					<template v-if="sort.module == 'yd_f'">
+						<v-tab :href="`#tab_yd_f_${index}`" :key="'index_yd_f' + index">
+							<span>{{configName.group_yd_f_name}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_yd_f_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_yd_f_${index}`" :key="'index_yd_f' + index">
+              <div class="modules-div">
+                <div class="modules-content">
+                  <v-card outlined>
+                    <v-card-text class="pa-2 pb-3">
+                      <v-row class="pa-0 ma-0">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input disabled auto-grow label="宗地面积" v-model="houseData.yd_f.zdmj" suffix="㎡"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input disabled auto-grow label="宗地用途" v-model="houseData.yd_f.tdyt"></bit-input>
+                        </v-col>
+                      </v-row>
+                    </v-card-text>
+                  </v-card>
+                </div>
+                <template v-for="(zh,index) in houseData.yd_f.zhlist">
+                  <div :key="'index_zh'+index">
+                    <div class="modules-content" v-for="(f,index) in zh.hlist" :key="'index_f'+index">
+                      <v-card outlined>
+                        <v-card-text class="pa-2 pb-3">
+                          <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input disabled auto-grow label="登记单元代码" v-model="f.hdjdydm"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input disabled auto-grow label="坐落" v-model="f.zl"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input disabled auto-grow label="建筑结构" v-model="f.jzjg"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input disabled auto-grow label="规划用途" v-model="f.ghyt"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input disabled auto-grow label="房屋类型" v-model="f.fwlx"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input disabled auto-grow label="户型结构" v-model="f.hxjg"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input disabled auto-grow label="建筑面积" v-model="f.jzmj" suffix="㎡"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input disabled auto-grow label="套内建筑面积" v-model="f.tnjzmj" suffix="㎡"></bit-input>
+                            </v-col>
+                          </v-row>
+                        </v-card-text>
+                      </v-card>
+                    </div>
+                  </div>
+                </template>
+              </div>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+      			<!-- 已登人 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-for="(sort, index) in pageConfig.sort">
+					<template v-if="sort.module == 'yd_gr'">
+						<v-tab :href="`#tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
+							<span>{{configName.group_yd_gr_name}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_yd_gr_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
+              <div class="modules-div">
+                <div class="modules-content">
+                  <v-card outlined>
+                    <v-card-text class="pa-2 pb-3">
+                      <v-row class="pa-0 ma-0" v-for="(gr,index) in houseData.yd_gr" :key="index">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"  v-if="gr.grlb=='出让方'">
+                          <bit-input disabled auto-grow label="角色" v-model="gr.grlb"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"  v-if="gr.grlb=='出让方'">
+                          <bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"  v-if="gr.grlb=='出让方'">
+                          <bit-input disabled auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"  v-if="gr.grlb=='出让方'">
+                          <bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+                        </v-col>
+                      </v-row>
+                    </v-card-text>
+                  </v-card>
+                </div>
+              </div>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+          	<!-- 已登权利 -->
+			<!-- 首次抵押时，不显示此分组；二次抵押时，显示分组名称为：老抵押权。存量房抵押登记申请表v20201128-1 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-for="(sort, index) in pageConfig.sort">
+					<template v-if="sort.module == 'yd_ql'">
+						<v-tab :href="`#tab_yd_ql_${index}`" :key="'index_yd_ql' + index">
+							<span>{{configName.group_yd_ql_name}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_yd_ql_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_yd_ql_${index}`" :key="'index_yd_ql' + index">
+							    <div class="modules-div">
+                    <div
+                      class="modules-content"
+                      v-if="(houseData.yd_ql.syq.length==0||houseData.yd_ql.syq==null)&&(houseData.yd_ql.dyq.length==0||houseData.yd_ql.dyq==null)&&(houseData.yd_ql.yyq.length==0||houseData.yd_ql.yyq==null)&&(houseData.yd_ql.xzq.length==0||houseData.yd_ql.xzq==null)"
+                    ></div>
+                    <div class="modules-content" v-else>
+                      <v-card outlined>
+                        <v-card-text class="pa-2 pb-3">
+                          <div class="modules-div">
+                            <template v-if="houseData.yd_ql.syq!==null?houseData.yd_ql.syq.length>0:false">
+                              <!-- <div class="bit-title">
+                                <bit-title type="b" title="所有权"></bit-title>
+                              </div> -->
+                              <div
+                                class="modules-content"
+                                v-for="(ql,index) in houseData.yd_ql.syq"
+                                :key="'index1_'+index"
+                              >
+                                <v-card class="pt-6" outlined>
+                                  <v-card-text class="pa-2 pb-3">
+                                    <v-row class="pa-0 ma-0">
+                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzshm"></bit-input>
+                                      </v-col>
+                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input disabled auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
+                                      </v-col>
+                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input disabled auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
+                                      </v-col>
+                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input disabled auto-grow label="全称" v-model="ql.grqch"></bit-input>
+                                      </v-col>
+                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input disabled auto-grow label="共有情况" v-model="ql.gyqk"></bit-input>
+                                      </v-col>
+                                      <v-col
+                                        class="pa-0 px-2"
+                                        cols="12"
+                                        sm="12"
+                                        md="6"
+                                        lg="4"
+                                        v-if="ql.gyqk=='按份共有'"
+                                      >
+                                        <bit-input disabled auto-grow label="共有份额" v-model="ql.gyfe" suffix="%"></bit-input>
+                                      </v-col>
+                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input disabled auto-grow date label="土地使用起始日期" v-model="ql.qlqsrq"></bit-input>
+                                      </v-col>
+                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input disabled auto-grow date label="土地使用结束日期" v-model="ql.qljsrq"></bit-input>
+                                      </v-col>
+                                    </v-row>
+                                  </v-card-text>
+                                </v-card>
+                              </div>
+                            </template>
+                          </div>
+                        </v-card-text>
+                      </v-card>
+                    </div>
+                  </div>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+      <!-- 分层分户图 -->
+      <template v-if="fcfht.length > 0">
+				<template v-for="(sort, index) in fcfht">
+					<template>
+						<v-tab :href="`#tab_fcfht_${index}`" :key="'index_fcfht' + index">
+							<span>分层分户图</span>
+							<span class="bit-hidden">{{initTabFn(`tab_fcfht_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_fcfht_${index}`" :key="'index_fcfht' + index">
+              <div class="modules-div">
+                <div class="modules-content">
+                   <img :src="'data:image/jpeg;base64,'+sort" alt="" style="width:100%;max-width:350px;height:350px" :preview="index"
+                    :preview-text="'分层分户图'">
+                </div>
+              </div>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+      <!-- 宗地图 -->
+      <template v-if="fcfht.length > 0">
+				<template v-for="(sort, indexT) in zdt">
+					<template>
+						<v-tab :href="`#tab_zdt_${indexT}`" :key="'index_zdt' + indexT">
+							<span>宗地图</span>
+							<span class="bit-hidden">{{initTabFn(`tab_zdt_${indexT}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_zdt_${indexT}`" :key="'index_zdt' + indexT">
+              <div class="modules-div">
+                <div class="modules-content">1
+                <img :src="'data:image/jpeg;base64,'+sort" alt="" style="width:100%;max-width:350px;height:350px" :preview="indexT"
+                  :preview-text="'宗地图'">
+                </div>
+              </div>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+        </v-tabs>
+  </div>
+</template>
+<script>
+//引入图片预览插件
+import preview from "@/components/preview/vue-photo-preview.js";
+import Vue from "vue";
+import "@/components/preview/skin.css";
+var options = {
+  fullscreenEl: false, //关闭全屏按钮
+};
+Vue.use(preview, options);
+export default {
+  data() {
+    return {
+      houseData: {},
+      loadshow:false,
+      listData:{},
+      tabArr:[],
+			tab:'',
+			versionType: window.baseConfig.versionType,
+			pageConfig: null,
+			configName:{},
+			ywxh: '15991',
+			ywdy: null,
+      fbm:'',
+      hdjdydm:'',
+      fcfht:[],
+      zdt:[]
+    };
+  },
+  async created () {
+    await this.getYwdyFn(async () => {
+					await this.getPageConfigFn(async () => {
+            this.listData=this.$route.query.item;
+            this.listData.czlx='ck'
+            this.listData.ywxh='15991'
+            await this.$http
+              .post("/myhouse/business/house/info", 
+              this.listData
+              )
+              .then(async (res) => {
+                this.houseData = res;
+                this.fbm=res.yd_f.zhlist[0].hlist[0].fbm
+                this.hdjdydm=res.yd_f.zhlist[0].hlist[0].hdjdydm
+                this.loadshow=true
+                if(this.versionType.indexOf('宝鸡')!=-1){
+                  await this.getfcfht()
+                  await this.getzdt()
+                }
+              });
+          })
+      })
+  },
+  mounted(){
+        //异步插入的图片
+    this.$previewRefresh();
+  },
+  methods: {
+    		//初始化tab
+		initTabFn(refTab){
+			if(this.tabArr.indexOf(refTab)==-1){
+				this.tabArr.push(refTab);
+			}
+			return '';
+		},
+    		//根据ywxh获取ywdy
+		async getYwdyFn(callback) {
+			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
+					this.ywdy = res;
+					if (this.ywdy.ywxl.length == 0) {
+						this.ywdy.ywxl.push(this.ywdy.hddy);
+					}
+					if (callback) {
+						callback();
+					}
+				}).catch(async err => {
+					await this.$loading.hide();
+				});
+		},
+		//根据ywxh获取pageConfig
+		async getPageConfigFn(callback, ywxlxh) {
+			if (!ywxlxh) {
+				ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+			}
+			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh, ywxlxh).then(async res => {
+				if (res.sort.length > 0) {
+					this.pageConfig = res;
+					this.configName = this.$bit.returnConfigNameFn(this.pageConfig,this.ywdy.hddy);
+					if (callback) {
+						callback();
+					}
+				} else {
+					await this.$loading.hide();
+					await this.$confirm('未获取到页面配置信息', [
+						{
+							text: '知道了'
+						}
+					]);
+				}
+			});
+		},
+    //获取房屋分层分布图
+    async getfcfht(){
+      await this.$http.post('/myhouse/business/house/fcfht',{
+        fbm:this.fbm
+      }).then(res=>{
+        this.fcfht=res
+        this.$previewRefresh();
+      })
+    },
+    //获取房屋宗地图
+    async getzdt(){
+      await this.$http.post('/myhouse/business/house/zdt',{
+        hdjdydm:this.hdjdydm
+      }).then(res=>{
+        this.zdt=res
+        this.$previewRefresh();
+      })
+    }
+  },
+};
+</script>
+<style lang="scss" scoped>
+.page-detail{
+	box-sizing: border-box;
+	width: 100%;
+	position: fixed;
+	z-index: 4;
+	top: 60px;
+	left: 0;
+}
+.modules-content {
+  margin: 8px auto;
+	position: relative;
+}
+</style>
