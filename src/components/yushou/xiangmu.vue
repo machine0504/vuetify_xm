@@ -130,10 +130,10 @@
                                 <v-row class="pa-0 ma-0">
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务用房（平米）" :disabled="!canEdit" v-model="data.jd_f.wyfwyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="社区用房（平米）" :disabled="!canEdit" v-model="data.jd_f.sqyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
-                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="道路面积" :disabled="!canEdit" v-model="data.jd_f.dlmj" suffix="㎡"   clearable></bit-input></v-col>
+                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="道路面积" :disabled="!canEdit" v-model="data.jd_f.dlmj" suffix="㎡"   clearable></bit-input></v-col> -->
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公厕面积" :disabled="!canEdit" v-model="data.jd_f.gcmj" suffix="㎡"   clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幼儿园面积" :disabled="!canEdit" suffix="㎡" v-model="data.jd_f.yeymj"   clearable></bit-input></v-col>
-                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="养老面积" :disabled="!canEdit" suffix="㎡"    clearable></bit-input></v-col>
+                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="养老面积" :disabled="!canEdit" suffix="㎡"    clearable></bit-input></v-col> -->
                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="绿化面积" :disabled="!canEdit" suffix="㎡" v-model="data.jd_f.lhmj"   clearable></bit-input></v-col> -->
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="垃圾转运站面积" :disabled="!canEdit" suffix="㎡" v-model="data.jd_f.ljzyzmj"   clearable></bit-input></v-col>
                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="会所面积" :disabled="!canEdit" suffix="㎡" v-model="data.jd_f.hsmj"   clearable></bit-input></v-col> -->

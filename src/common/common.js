@@ -1554,6 +1554,7 @@ const bitKycFn = async ( hddy, grData, options ) => {
 					...opts
 				} ).then( async res1 => {
 					if ( res1.msg == '活体核验成功' ) {
+						Vue.prototype.$message.success('人体核验通过!');
 						resolve( res1 )
 					} else {
 						Vue.prototype.$loading.hide( );
@@ -1636,6 +1637,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 					window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm,...opts }).then(async res1 => {
 						if (res1.msg == '活体核验成功') {
 							// resolve(res1)
+							Vue.prototype.$message.success('人体核验通过!');
 							Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
 								await Vue.prototype.$loading.show();
 								let arr = [{
@@ -1738,6 +1740,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 									window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm,...opts }).then(async res1 => {
 										if (res1.msg == '活体核验成功') {
 											// resolve(res1)
+											Vue.prototype.$message.success('人体核验通过!');
 											Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
 												await Vue.prototype.$loading.show();
 												let arr = [{
@@ -1815,6 +1818,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 							window.bitPlugins.bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm,...opts }).then(async res1 => {
 								if (res1.msg == '活体核验成功') {
 									// resolve(res1)
+									Vue.prototype.$message.success('人体核验通过!');
 									Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
 										await Vue.prototype.$loading.show();
 										let arr = [{
