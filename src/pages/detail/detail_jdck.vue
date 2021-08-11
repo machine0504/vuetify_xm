@@ -239,23 +239,23 @@ export default {
 						if(item.qllb=='所有权'&&item.js=='出让方'){
 							this.kaifaqiye = item
 							
-                            // item.grxx.forEach(itemt=>{
+                            item.grxx.forEach(itemt=>{
 								
-							// 	if(itemt.grlb == '法定代表人'){
-							// 		this.fr = itemt
-							// 	}
-							// 	if(itemt.grlb=='法定代理人'){
-							// 		this.dlr = itemt
-							// 	}
-							// 	if(itemt.grlb == '项目负责人'){
-							// 		showfzr = true
-							// 		this.fzr = itemt}
-							// })
+								if(itemt.grlb == '法定代表人'){
+									this.fr = itemt
+								}
+								if(itemt.grlb=='法定代理人'){
+									this.dlr = itemt
+								}
+								if(itemt.grlb == '项目负责人'){
+									showfzr = true
+									this.fzr = itemt}
+							})
 							
 							
 						}
 					})
-					this.kaifaqiye.grxx = []
+					
 					//判断是否存在 项目负责人 法定代理人  法定代表人
 					if(!showfzr){
 						this.kaifaqiye.grxx.push(this.fzr)
@@ -280,12 +280,14 @@ export default {
         //保存数据
 		 saveFn(callback){
 			this.$loading.show()
-			console.log(this.data)
+			 this.isLoad = true
 		     this.$api.saveData(this.data).then(async res => {
 				if(callback){
 					callback()
 				}else{
                    await this.init()
+				   this.isLoad = false
+				   this.btnTypeFn()
 				}
 			})
 		},
