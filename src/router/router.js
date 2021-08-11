@@ -89,70 +89,38 @@ router.beforeEach(async (to, from, next)=>{
 		await Vue.prototype.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(async res => {
 			let provinceData = [];
 			//重庆特殊处理
-		    let chongqing = []
-			let chongqingobj = {
-				dickey: "重庆市",
-                dicvalue: 500000,
-				shiList:[{
-					dickey: "市辖区",
-					dicvalue: 500100,
-					qxList:[]
-					},
-					{
-					dickey: "区县",
-					dicvalue: 500200,
-					qxList:[]
-					},
-			    ],
-			}
-			res.forEach(val => {
-			    if((val.dicvalue + '').substring(0,2)=='50'){
-					chongqing.push(val)
-				}
-
-				if ((val.dicvalue + '').indexOf('0000') == 2) {
+		    let sheng = []
+			let shi = []
+			let qxList = []
+            res.forEach(val => {
+				if ((val.dicvalue + '').indexOf('0000')>0) {
 					val.shiList = [];
-					provinceData.push(val);
+					sheng.push(val);
+				}else if((val.dicvalue+'').substring(4, 6)!='00'){
+					qxList.push(val)
+				}else {
+					val.qxList = []
+                    shi.push(val)
 				}
 			});
-			
-			res.forEach(val => {
-				if ((val.dicvalue + '').indexOf('00') == 4) {
-					for (var i = 0; i < provinceData.length; i++) {
-						if (provinceData[i].dicvalue + '' == (val.dicvalue + '').substring(0, 2) + '0000') {
-							val.qxList = [];
-							provinceData[i].shiList.push(val);
-							break;
-						}
+			qxList.forEach(item=>{
+				for(let i =0;i<shi.length;i++){
+					if((item.dicvalue + '').substring(0, 4)==(shi[i].dicvalue + '').substring(0, 4)){
+						shi[i].qxList.push(item)
+						break;
 					}
-				}
-			});
-			res.forEach(val => {
-				if ((val.dicvalue + '').indexOf('0000') != 2 && (val.dicvalue + '').indexOf('00') != 4) {
-					for (var i = 0; i < provinceData.length; i++) {
-						if (provinceData[i].dicvalue + '' == (val.dicvalue + '').substring(0, 2) + '0000') {
-							for (var j = 0; j < provinceData[i].shiList.length; j++) {
-								if (provinceData[i].shiList[j].dicvalue + '' == (val.dicvalue + '').substring(0, 4) + '00') {
-									provinceData[i].shiList[j].qxList.push(val);
-									break;
-								}
-							}
-						}
-					}
-				}
-			});	
-			
-			//重庆添加
-			chongqing.forEach(item=>{
-				if((item.dicvalue + '').substring(2,4)=='01'){
-					chongqingobj.shiList[0].qxList.push(item)
-				}else{
-					chongqingobj.shiList[1].qxList.push(item)
 				}
 			})
-			provinceData.push(chongqingobj)
+			shi.forEach(item=>{
+                for(let i =0;i<sheng.length;i++){
+					if((item.dicvalue + '').substring(0, 2)==(sheng[i].dicvalue + '').substring(0, 2)){
+						sheng[i].shiList.push(item)
+						break;
+					}
+				}
+			})
 			
-			Vue.prototype.$bit.storage.setItem('allXZQH', JSON.stringify(provinceData));
+			Vue.prototype.$bit.storage.setItem('allXZQH', JSON.stringify(sheng));
 			Vue.prototype.$bit.storage.setItem('xzqhVersion', xzqhVersion);
 			console.log('行政区划')
 		});
