@@ -37,14 +37,14 @@
         </bit-title></div>
         <div v-for="(juyh,index1) in data.jd_gr"  :key="'indexjuyh_' + index1" class="modules-content" style="margin-bottom: 10px;">
                 <v-card outlined v-if="juyh.dwlb=='监管银行'">
-                    <div class="del-btn-div">
-						<v-btn v-if='showde' title="移除" class="del-btn" depressed text color="error" @click="jgyhDelFn(juyh)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+                    <div class="del-btn-div" v-if='showde'>
+						<v-btn  title="移除" class="del-btn" depressed text color="error" @click="jgyhDelFn(juyh)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 					</div>
                     <v-card-text class="pa-2 pb-3 pt-1">
                         <v-row class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称" v-model="juyh.dwqch" auto-grow clearable ></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" v-model="juyh.jgzjzh" auto-grow clearable ></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管协议编号"  auto-grow clearable ></bit-input></v-col>
+                            <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管协议编号"  auto-grow clearable ></bit-input></v-col> -->
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系人" v-model="juyh.grxx[0].grqch" auto-grow clearable ></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系方式" v-model="juyh.lxdh" auto-grow clearable ></bit-input></v-col>
                         </v-row>

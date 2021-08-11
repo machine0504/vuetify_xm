@@ -221,6 +221,7 @@ export default {
       timeoutObj: null, //心跳心跳倒计时
       serverTimeoutObj: null, //心跳倒计时
       signatureImg: null, //签字图片
+      firstConc:1,//第一次连接
     };
   },
   created() {
@@ -311,7 +312,9 @@ export default {
                 value: localStorage.getItem("isToken"),
               })
             );
-            that.$message.success("连接成功!");
+            if(that.firstConc==1){
+              that.$message.success("连接成功!");
+            }
             //开启心跳
             that.start();
           };
@@ -324,7 +327,13 @@ export default {
             that.connectError = true;
             that.connectNo = false;
             that.connectOk = false;
-            that.$message.warning("连接已断开!");
+            if(e.code==1000){
+              that.firstConc=0
+              //表示正常连接断开
+            }else{
+              that.firstConc=1
+              that.$message.warning("连接已断开!");
+            }
             //重连
             that.reconnect();
           };
