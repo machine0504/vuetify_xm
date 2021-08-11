@@ -102,12 +102,28 @@ router.beforeEach(async (to, from, next)=>{
 					val.qxList = []
                     shi.push(val)
 				}
+
+				if((val.dicvalue+'') =='500000'){
+					
+                    shi.push({dickey: "重庆市",
+								dicvalue: 500000,
+								qxList:[]
+								})
+				}
 			});
+			
+			
 			qxList.forEach(item=>{
 				for(let i =0;i<shi.length;i++){
 					if((item.dicvalue + '').substring(0, 4)==(shi[i].dicvalue + '').substring(0, 4)){
 						shi[i].qxList.push(item)
 						break;
+					}
+					if((item.dicvalue + '').substring(0, 2)=='50'){
+						if((item.dicvalue + '').substring(0, 3)==(shi[i].dicvalue + '').substring(0, 3)){
+							shi[i].qxList.push(item)
+							break;
+						}
 					}
 				}
 			})
@@ -117,6 +133,7 @@ router.beforeEach(async (to, from, next)=>{
 						sheng[i].shiList.push(item)
 						break;
 					}
+					
 				}
 			})
 			
