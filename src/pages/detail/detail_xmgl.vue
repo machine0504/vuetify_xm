@@ -96,6 +96,9 @@
 							<div class="modules-content" v-if='zjlbData.length>0'>
 								 <up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 							</div>
+							<div v-else>
+								请先生成业务编号
+							</div>
 						</v-form>
 					</div>
 				</v-tab-item>

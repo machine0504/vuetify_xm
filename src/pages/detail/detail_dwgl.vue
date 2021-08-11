@@ -76,7 +76,7 @@
 
 	
 		<!-- 按钮 -->
-		<btn v-if='showbutton' ref="btn" :btnType="btnType"></btn>
+		<btn v-if='canEdit' ref="btn" :btnType="btnType"></btn>
 	</div>
 </template>
 
@@ -159,7 +159,9 @@ export default {
 	async mounted() {
 		
 		this.ywxh = this.$route.query.ywxh
-		
+		if(this.$route.query.ywbh){
+			localStorage.setItem("dwgl_ywbh",this.$route.query.ywbh)
+		}
 		await this.getYwdy()
 		//await this.getRightHolderConfirmData()
 		  if(localStorage.getItem("dwgl_ywbh")){
