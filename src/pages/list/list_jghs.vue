@@ -19,19 +19,18 @@
 				>
                     <template v-slot:item.select="{ item }">
 						<template >
-							<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
+							<v-btn v-if='item.zd.length>0' class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
                                 幢表
                                 <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
                             </v-btn>
 						</template>
 					</template>
 
-                    <template v-slot:expanded-item="{ headers }">
+                    <template v-slot:expanded-item="{ headers,item }">
                         <td :colspan="headers.length">
-                           <div class='zhuang-box'>
-                               <v-btn v-for="item in 2" :key='item' class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary">
-                                幢表ccccccc
-                               
+                           <div class='zhuang-box' v-if='item.zd.length>0'>
+                               <v-btn v-for="(i,index) in item.zd[0].zh1" :key="index+'ceshi'" class="mb-1 ml-2 mt-1 bit-table-2-btn" @click='checkitem(item,index)' color="primary">
+                                 {{i.lh}}<v-icon v-if='i.check==2' style="width: 10px; margin-left:5px">mdi-check</v-icon>
                             </v-btn>
                            </div>
                         </td>
@@ -58,19 +57,19 @@
 </template>
 
 <script>
-
+import Vue from 'vue'
 export default {
     components:{},
-    name:'list_jghs',
+    name:'detail_jghs',
     data(){
         return {
             showSelect: true,
             selected: [],
             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             headers : [
-				{ text: '小区/院号', align: 'center', value: 'xqyh' },
-				{ text: '坐落', align: 'center', value: 'zl' },
-				{ text: '选择价格商谈幢', align: 'center nowrap', value: 'select' }
+				{ text: '项目名称', align: 'center', value: 'xmmc' },
+				{ text: '项目坐落', align: 'center', value: 'xmzl' },
+				{ text: '选择对应幢', align: 'center nowrap', value: 'select' }
 			],
             listData:[],
             tablePageData: {
@@ -119,13 +118,20 @@ export default {
 				}
 			});
 		    }, 
+            checkitem(item,index){
+            let i = this.listData.indexOf(item)
+            if(this.listData[i].zd[0].zh1[index].check==2){
+                Vue.set(this.listData[i].zd[0].zh1[index],"check",1);
+            }else{
+                Vue.set(this.listData[i].zd[0].zh1[index],"check",2);
+            }
+            },
             getListDataFn(btnFn){
-                let getListData = getListData={grqch:this.grInfo.dwinfo.dwqch ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}}
-                this.$http.post('/getZhListByLoginUser', getListData,{bitload:false}).then(async res=>{
+                this.$http.post('/adiAllPost/jghs-ldxx-get',{dwqch:this.grInfo.dwinfo.dwqch,sjywmc:'项目管理',ywmcxh:'21315'}).then(res=>{
                     if(this.tablePageData.currPageNo==1){
-                        this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val});
+                        this.listData = res.jsxm.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val});
                     }else{
-                        this.listData = [...this.listData,...res.zhList.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val})];
+                        this.listData = [...this.listData,...res.jsxm.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val})];
                     }
                     this.listLoad = false;
                     this.isLoad = false
@@ -134,6 +140,21 @@ export default {
                         btnFn()
                     }
                 })
+               // let getListData = getListData={grqch:this.grInfo.dwinfo.dwqch ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}}
+                // this.$http.post('/getZhListByLoginUser', getListData,{bitload:false}).then(async res=>{
+                //     if(this.tablePageData.currPageNo==1){
+                //         this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val});
+                //     }else{
+                //         this.listData = [...this.listData,...res.zhList.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val})];
+                //     }
+                //     this.listLoad = false;
+                //     this.isLoad = false
+                //     this.$loading.hide()
+                //     if(btnFn){
+                //         btnFn()
+                //     }
+                // })
+                
 		    },
 
             async pullLoadingFn(){
@@ -148,6 +169,12 @@ export default {
 
             async switchExpandFn(item){
 			let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
+             let checkindex = this.listData.indexOf(item)
+            this.listData.forEach(item=>{
+                item.zd[0].checkselect = false
+            })
+           
+            this.listData[checkindex].zd[0].checkselect = true
 				if(index!=-1){
 					this.expanded.splice(index,index>-1?1:0);
 				}else{
@@ -160,7 +187,7 @@ export default {
 				}
 				await this.$loading.hide();
 			
-			console.log(item)
+			
 		},
 
             async saveCreatYwFn() {
@@ -250,11 +277,23 @@ export default {
                     let zlist = [];
                    
                     this.listData.forEach(item=>{
-                        if(item.select=='是'){
-                            zlist.push(item)
+                        if(item.zd[0].checkselect ==true){
+                             data.jd_f = {...item.zd[0]}
+                             item.zd[0].zh1.forEach(itemt=>{
+                            if(itemt.check==2){
+                                zlist.push(itemt)
+                            }
+                        })
                         }
+                        
                     })
+                    zlist.forEach(item=>{
+                        item.hlist = []
+                        item.hlist.push({zl:'房屋虚拟坐落',hdjdydm:'999999'})
+                    })
+                    data.jd_f.zhlist = []
                     data.jd_f.zhlist = zlist;
+                    delete data.jd_f.zh1
                     data.zjr = [];
                     
               

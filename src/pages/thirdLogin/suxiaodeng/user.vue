@@ -93,7 +93,6 @@
 							<v-data-table
 								:headers="headers"
 								:items="listData"
-								:mobile-breakpoint="959"
 								hide-default-footer
 								fixed-header
 								disable-pagination
@@ -885,6 +884,7 @@ export default {
 	width: 100%;
 	padding-bottom: 20px;
 	background: #eaf4fe;
+	overflow-x:scroll ;
 	.content-body {
 		width: 1200px;
 		margin-left: auto;
@@ -1379,4 +1379,10 @@ export default {
 ::v-deep .v-btn--fab.v-btn--contained {
 	box-shadow: none;
 }
+ @media screen and (max-width: 1200px){
+     	.headerd{
+			 	width: 1200px;
+		 }
+  }
+
 </style>
