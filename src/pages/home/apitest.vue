@@ -11,6 +11,8 @@
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test5">commjs测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test6">alert定位111</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test7">alert定位2</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test8">人脸测试2</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test9">人脸测试3</v-btn>
   </v-container>
 </template>
 <script>
@@ -314,8 +316,7 @@ export default {
       }
     },
     test1() {
-      window.bitPlugins
-        .bitKyc({
+      window.bitPlugins.bitKyc({
           grqch: this.grqch, //姓名
           zjhm: this.Idcard, //身份证号
 		      options:this.options
@@ -410,6 +411,20 @@ export default {
 			}
 			await window.AmapLocation.getCurrentPosition(config,res=>{
 				alert(res.adCode+'');
+			})
+		},
+		async test8(){
+			this.$bit.bitKycFn({sfsmrz:1},{grqch: this.grqch,zjhm: this.Idcard}).then(res=>{
+				
+			}).catch(err=>{
+				
+			})
+		},
+		async test9(){
+			this.$bit.bitFaceSignUpload('123',{sfsmrz:1},{grqch: this.grqch,zjhm: this.Idcard}).then(res=>{
+				
+			}).catch(err=>{
+				
 			})
 		}
   },
