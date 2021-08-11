@@ -218,7 +218,9 @@ export default {
         shengBaoYwbh:null,
         ywdy:{},
         chenShouNames:"",//买方姓名
-        zhuanRangNames:"",//卖方姓名
+        zhuanRangNames:"",//卖方姓名,
+        //税款申报避免重复点击
+        skClick:true
 
 
         
@@ -309,13 +311,21 @@ watch: {
         this.$bit.router.push('/goThreePage',{payUrl: url});
     },
     goTaxDeclaration(){
-        Vue.prototype.$loading.show();
-        this.$http.post('/sfzj/taxDeclaration', { ywbh: this.shengBaoYwbh }).then(res => {
-            console.log('Confirm');
-            console.log(res);
-            Vue.prototype.$loading.hide();
-            this.getPayList();
-        });
+        if(this.skClick){
+            this.skClick=false
+            Vue.prototype.$loading.show();
+            this.$http.post('/sfzj/taxDeclaration', { ywbh: this.shengBaoYwbh }).then(res => {
+                console.log('Confirm');
+                console.log(res);
+                Vue.prototype.$loading.hide();
+                this.getPayList();
+                this.skClick=true
+            });
+        }else{
+            this.$confirm('请不要重复点击!',[{
+                text:'知道了'
+            }])
+        }
     },
     async getPayList() {
         Vue.prototype.$loading.show();

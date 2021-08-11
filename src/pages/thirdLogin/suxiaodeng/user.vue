@@ -272,14 +272,14 @@ export default {
 			Maxright: 0,
 			DwItems: [],
 			routerArr: [
-				{ text: '预告预抵押合并登记', router: '/list_qf', query: { ywxh: 17554 }, img: img5 },
+				{ text: '预告预抵押合并登记', router: '/list_qf', query: { ywxh: 17554 }, img: img5 },//期房买卖抵(买卖)
 				{ text: '不动产登记资料查询', router: '/user/myhouses', query: { isSuxiaodeng: true }, img: img1 },
-				{ text: '预购商品房预告登记', router: '/list_qf', query: { ywxh: 15791 }, img: img5 },
-				{ text: '存量房转移、抵押组合登记', router: '/list_clf', query: { ywxh: 17869 }, img: img6 },
-				{ text: '存量房买卖转移登记', router: '/list_clf', query: { ywxh: 15991 }, img: img6 },
-				{ text: '新建商品房转移登记', router: '/list_xf', query: { ywxh: 15951, jfjfz: 1, type: 'agent' }, img: img2 },
-				{ text: '预告商品房期转现(所有权、抵押权)', router: '/list_xf', query: { ywxh: 17709, jfjfz: 1, type: 'agent' }, img: img2 },
-				{ text: '房屋抵押权首次登记', router: '/list_clf', query: { ywxh: 16071 }, img: img6 },
+				{ text: '预购商品房预告登记', router: '/list_qf', query: { ywxh: 15791 }, img: img5 },//期房买卖
+				{ text: '存量房转移、抵押组合登记', router: '/list_clf', query: { ywxh: 17869 }, img: img6 },//存量房买卖抵(买卖)
+				{ text: '存量房买卖转移登记', router: '/list_clf', query: { ywxh: 15991 }, img: img6 },//存量房转移（买卖）
+				{ text: '新建商品房转移登记', router: '/list_xf', query: { ywxh: 15951, jfjfz: 1, type: 'agent' }, img: img2 },//现房买卖
+				{ text: '预告商品房期转现(所有权、抵押权)', router: '/list_xf', query: { ywxh: 17709, jfjfz: 1, type: 'agent' }, img: img2 },//现房买卖抵(买卖)
+				{ text: '房屋抵押权首次登记', router: '/list_clf', query: { ywxh: 16071 }, img: img6 },//存量房抵押
 				{ text: '预抵押注销登记', router: '/list_qf', query: { ywxh: 15856 }, img: img6 },
 				{ text: '抵押权注销登记', router: '/list_clf', query: { ywxh: 16076 }, img: img6 }
 			],
