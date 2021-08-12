@@ -130,10 +130,10 @@
                                 <v-row class="pa-0 ma-0">
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务用房（平米）" :disabled="!canEdit" v-model="data.jd_f.wyfwyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="社区用房（平米）" :disabled="!canEdit" v-model="data.jd_f.sqyfmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
-                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="道路面积" :disabled="!canEdit" v-model="data.jd_f.dlmj" suffix="㎡"   clearable></bit-input></v-col>
+                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="道路面积" :disabled="!canEdit" v-model="data.jd_f.dlmj" suffix="㎡"   clearable></bit-input></v-col> -->
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="公厕面积" :disabled="!canEdit" v-model="data.jd_f.gcmj" suffix="㎡"   clearable></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幼儿园面积" :disabled="!canEdit" suffix="㎡" v-model="data.jd_f.yeymj"   clearable></bit-input></v-col>
-                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="养老面积" :disabled="!canEdit" suffix="㎡"    clearable></bit-input></v-col>
+                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="养老面积" :disabled="!canEdit" suffix="㎡"    clearable></bit-input></v-col> -->
                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="绿化面积" :disabled="!canEdit" suffix="㎡" v-model="data.jd_f.lhmj"   clearable></bit-input></v-col> -->
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="垃圾转运站面积" :disabled="!canEdit" suffix="㎡" v-model="data.jd_f.ljzyzmj"   clearable></bit-input></v-col>
                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="会所面积" :disabled="!canEdit" suffix="㎡" v-model="data.jd_f.hsmj"   clearable></bit-input></v-col> -->
@@ -226,7 +226,6 @@ export default {
         }
       })
       try{
-          console.log(this.data.jd_f.sheng)
           if(this.data.jd_f.qx==''||this.data.jd_f.qx==null){
                this.$api.xzqhByBdcdyh({bdcdyh:this.data.jd_f.zhlist[0].hlist[0].hdjdydm}).then(res=>{
                this.data.jd_f.sheng = res.sh1dm?res.sh1dm:'';
@@ -234,9 +233,13 @@ export default {
                this.data.jd_f.qx = res.qxdm?res.qxdm:'';
             })
           }else{
-               this.data.jd_f.sheng =  this.data.jd_f.qx.substring(0,2)+'0000';
-			   this.data.jd_f.shi =  this.data.jd_f.qx.substring(0,4)+'00';
-					
+              if(this.data.jd_f.qx.substring(0,2)=='50'){
+                this.data.jd_f.sheng =  this.data.jd_f.qx.substring(0,2)+'0000';
+			    this.data.jd_f.shi =  '500000';
+              }else{
+                this.data.jd_f.sheng =  this.data.jd_f.qx.substring(0,2)+'0000';
+			    this.data.jd_f.shi =  this.data.jd_f.qx.substring(0,4)+'00';
+              }
           }
          
       }catch(e){
