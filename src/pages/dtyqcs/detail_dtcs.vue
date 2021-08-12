@@ -1,81 +1,108 @@
 <template>
-	<div class="page-detail" ref="pageDetail" v-if="!isLoad">
-		<!-- 滚动提示 -->
-		<!-- <template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+  <div class="page-detail" ref="pageDetail" v-if="!isLoad">
+    <!-- 滚动提示 -->
+    <!-- <template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
 			<div style="width:0;height: 21px;"></div>
 		</template> -->
-		<v-tabs
-			ref="bitTabs"
-			v-model="tab"
-			class="bit-tabs"
-			dark
-			center-active
-			:centered="false"
-			:grow="false"
-			:prev-icon="undefined"
-			:next-icon="undefined"
-		  >
-				<template v-for="(tab, index) in tabArr">
-					<template v-if="tab.yqbt == '业务'">
-						<v-tab :href="`#tab_yw_${index}`" :key="'index_yw' + index">
-							<span>{{tab.yqbt}}</span>
-							<span class="bit-hidden">{{initTabFn(`tab_yw_${index}`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_yw_${index}`" :key="'index_yw' + index">
-							<hd2 notitle :ref="`tab_yw_${index}`" :dtzd="tab.ziduanList"  :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></hd2>
-						</v-tab-item>
-					</template>
-				</template>
-		</v-tabs>
-		
-	</div>
+    <v-tabs v-model="tab" class="bit-tabs" :class="{'vertical':$bit.deviceType=='PC'}" dark center-active :centered="false" :vertical="$bit.deviceType=='PC'?true:false" :grow="$bit.deviceType=='PC'?false:true" :prev-icon="undefined" :next-icon="undefined">
+      <template v-for="(tab, index) in tabArr">
+        <template v-if="tab.yqbt == '业务'">
+          <v-tab :href="`#tab_yw_${index}`" :key="'index_yw' + index">
+            <span>{{tab.yqbt}}</span>
+            <span class="bit-hidden">{{initTabFn(`tab_yw_${index}`)}}</span>
+          </v-tab>
+          <v-tab-item :value="`tab_yw_${index}`" :key="'index_yw' + index">
+            <hd2 notitle :ref="`tab_yw_${index}`" :dtzd="tab.ziduanList" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></hd2>
+          </v-tab-item>
+        </template>
+
+        <template v-if="tab.yqbt == '不动产'">
+          <v-tab :href="`#tab_yw_${index}`" :key="'index_yw' + index">
+            <span>{{tab.yqbt}}</span>
+            <span class="bit-hidden">{{initTabFn(`tab_yw_${index}`)}}</span>
+          </v-tab>
+          <v-tab-item :value="`tab_yw_${index}`" :key="'index_yw' + index">
+            <ydF2 notitle :ref="`tab_yd_f_${index}`" :dtzd="tab.ziduanList" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
+          </v-tab-item>
+        </template>
+
+        <template v-if="tab.yqbt == '将登房'">
+          <v-tab :href="`#tab_yw_${index}`" :key="'index_yw' + index">
+            <span>{{tab.yqbt}}</span>
+            <span class="bit-hidden">{{initTabFn(`tab_yw_${index}`)}}</span>
+          </v-tab>
+          <v-tab-item :value="`tab_yw_${index}`" :key="'index_yw' + index">
+            <jdF2 notitle :ref="`tab_jd_f_${index}`" :dtzd="tab.ziduanList" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdF2>
+          </v-tab-item>
+        </template>
+      </template>
+    </v-tabs>
+
+  </div>
 </template>
 <script>
 import hd2 from './hd2.vue';
+import ydF2 from './yd-f2.vue';
+import jdF2 from './jd-f2.vue';
 export default {
-	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2 },
-	data() {
-		return {
-			tabArr:[],
-			tab:'',
-			isLoad:false,
-			ywdy:{},
-			ywbh:123456,
-			confirmData:{},
-			modulesData:{}
-		};
-	},
-	async activated() {
-		await this.$api.getDtyq({'ymly':'cs'}).then(res=>{
-      console.log(JSON.parse(res))
-			this.tabArr = JSON.parse(res)['yqList']
-			console.log(this.tabArr)
-    })	
-	},
-	async beforeRouteLeave(to, from, next) {
-		this.hiddenLoadFn(false);
-		next();
-	},
-	methods: {
-	//初始化tab
-		initTabFn(refTab){
-			if(this.tabArr.indexOf(refTab)==-1){
-				this.tabArr.push(refTab);
-			}
-			return '';
-		},
-	}
+  inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
+  components: { hd2, ydF2, jdF2 },
+  data() {
+    return {
+      tabArr: [],
+      tab: '',
+      isLoad: false,
+      ywdy: { "ywdy": { "ywdyxh": 7058, "llywmc": "存量房抵押：网签资管备案|收款|登记新建", "sjywmc": "存量房抵押", "fjywdyxh": null, "hdmc": "存量房抵押", "hdbim": null, "hdbm": null, "hdwzh": null, "hdjgx": null, "sbhdxh": null, "ywblsc": null, "hdtb": "存量房抵押", "xtmc": "一体化", "hddyymxh": "list?ywxh=~ywxh~", "hdczqllb": "抵押权", "hdbgdnr": "交易登记-转移", "sfsmrz": 0, "bzxjl": null, "zxjl": null, "sm": "关系类" }, "hddy": { "ywdyxh": 16071, "llywmc": "存量房抵押：网签资管备案|收款|登记新建", "sjywmc": "存量房抵押", "fjywdyxh": 7058, "hdmc": "申请", "hdbim": null, "hdbm": null, "hdwzh": "首活动", "hdjgx": null, "sbhdxh": null, "ywblsc": null, "hdtb": "存量房抵押", "xtmc": "一体化", "hddyymxh": "list?ywxh=~ywxh~", "hdczqllb": "抵押权", "hdbgdnr": "交易登记-转移", "sfsmrz": 0, "bzxjl": null, "zxjl": null, "sm": "关系类" }, "ywxl": [{ "ywdyxh": 9027, "llywmc": "存量房抵押：网签资管备案|收款|登记新建", "sjywmc": "存量房抵押", "fjywdyxh": 7058, "hdmc": "一般抵押", "hdbim": null, "hdbm": null, "hdwzh": null, "hdjgx": null, "sbhdxh": null, "ywblsc": null, "hdtb": "存量房抵押", "xtmc": "一体化", "hddyymxh": "list?ywxh=~ywxh~", "hdczqllb": null, "hdbgdnr": null, "sfsmrz": 0, "bzxjl": null, "zxjl": null, "sm": "业务细类" }] },
+      ywbh: 123456,
+      confirmData: { "jd_qlrsfty": "同意", "yd_qlrsfty": "", "jd_brsfty": "", "yd_brsfty": "", "jd_xgrsfty": "同意", "yd_xgrsfty": "", "isJD": "否", "isYD": "", "isJDXgr": "", "isYDXgr": "", "isJJr": "否", "isFQR": "", "jdQlrLen": 1, "ydQlrLen": 1, "jd_hasty": "是", "yd_hasty": "否", "jjr": "", "dlr": "", "jddlr": "", "yddlr": "", "isStaff": "", "has_jd_xgr": "是" },
+      modulesData: { "ywxh": 16071, "ywbh": 2021071600027, "optUserID": null, "ssywbh": "FWSYQ2001004551", "sfcjdyyw": "", "glywbh": null, "hd": { "sjywmc": "存量房抵押", "hdwzh": "首活动", "hdmc": "申请", "llywmc": "存量房抵押：网签资管备案|收款|登记新建", "cjrmc": "仓洪军", "jzdycczr": "是", "cjrdwxh": 19442, "cjsj": "2021-07-16 10:09:23", "sjly": "", "cjrdwmc": "仓洪军有房家庭", "zt": 0, "ywbh": "2021071600027", "ywxlxh": "9027", "cjrxh": 1307904, "jyywzmzsh": "" }, "businessinfo": { "ssqdfwfs": "房改售房", "ssqdfwjg": 0, "sfcjdyyw": "", "ssdjsj": "2001-08-01", "ssywbh": "FWSYQ2001004551" }, "zjjg": { "jdzhxx": {}, "jgxx": {}, "ydzhxx": {} }, "yd_gr": [{ "qllb": "所有权", "grxh": 1307911, "jslb": null, "szbl": null, "ywmcxh": null, "llywmc": null, "sjywmc": null, "dwxh": null, "ywbh": null, "grlb": "出让方", "grqch": "仓洪军", "zjlb": "居民身份证", "zjhm": "320902195808011052", "hj": null, "mz": null, "gj": null, "sshy": null, "fzjg": null, "wxno": "wx13888888888", "lxdh": "13888888888", "dz": "13888888888", "yb": null, "jtzfts": null, "qlfe": null, "qlfesm": null, "shm": null, "jtcy": [], "djywzmzsh": null, "sfty": null, "xgr": null, "yjnr": null, "zhlb": null, "khyh": null, "yhzh": null, "sfcz": null, "jyzxz": null, "dwqch": null, "dwlb": null, "grxx": null, "js": "出让方", "zzzjhm": null, "zzzjqc": null, "zzsx1rq": null, "zzsx2rq": null, "gjjzh": null, "xzqhxh": null, "yyzz": null, "zzjgdm": null, "wyfwqybabh": null, "xsfs": null, "xsxx": null }, { "qllb": "抵押权", "grxh": 1307918, "jslb": null, "szbl": null, "ywmcxh": null, "llywmc": null, "sjywmc": null, "dwxh": null, "ywbh": null, "grlb": "抵押人", "grqch": "仓洪军", "zjlb": "居民身份证", "zjhm": "320902195808011052", "hj": null, "mz": null, "gj": null, "sshy": null, "fzjg": null, "wxno": "wx13888888888", "lxdh": "8323722", "dz": " ", "yb": null, "jtzfts": null, "qlfe": null, "qlfesm": null, "shm": null, "jtcy": [], "djywzmzsh": null, "sfty": null, "xgr": null, "yjnr": null, "zhlb": null, "khyh": null, "yhzh": null, "sfcz": null, "jyzxz": null, "dwqch": null, "dwlb": null, "grxx": null, "js": "抵押人", "zzzjhm": null, "zzzjqc": null, "zzsx1rq": null, "zzsx2rq": null, "gjjzh": null, "xzqhxh": null, "yyzz": null, "zzjgdm": null, "wyfwqybabh": null, "xsfs": null, "xsxx": null }, { "qllb": "限制权", "grxh": 1307925, "jslb": null, "szbl": null, "ywmcxh": null, "llywmc": null, "sjywmc": null, "dwxh": null, "ywbh": null, "grlb": "被限制方", "grqch": "仓洪军", "zjlb": "居民身份证", "zjhm": "320902195808011052", "hj": null, "mz": null, "gj": null, "sshy": null, "fzjg": null, "wxno": "wx13888888888", "lxdh": "8323722", "dz": " ", "yb": null, "jtzfts": null, "qlfe": null, "qlfesm": null, "shm": null, "jtcy": [], "djywzmzsh": null, "sfty": null, "xgr": null, "yjnr": null, "zhlb": null, "khyh": null, "yhzh": null, "sfcz": null, "jyzxz": null, "dwqch": null, "dwlb": null, "grxx": null, "js": "被限制方", "zzzjhm": null, "zzzjqc": null, "zzsx1rq": null, "zzsx2rq": null, "gjjzh": null, "xzqhxh": null, "yyzz": null, "zzjgdm": null, "wyfwqybabh": null, "xsfs": null, "xsxx": null }, { "qllb": "用益权", "grxh": 1307932, "jslb": null, "szbl": null, "ywmcxh": null, "llywmc": null, "sjywmc": null, "dwxh": null, "ywbh": null, "grlb": "出租方", "grqch": "仓洪军", "zjlb": "居民身份证", "zjhm": "320902195808011052", "hj": null, "mz": null, "gj": null, "sshy": null, "fzjg": null, "wxno": "wx13888888888", "lxdh": "8323722", "dz": " ", "yb": null, "jtzfts": null, "qlfe": null, "qlfesm": null, "shm": null, "jtcy": [], "djywzmzsh": null, "sfty": null, "xgr": null, "yjnr": null, "zhlb": null, "khyh": null, "yhzh": null, "sfcz": null, "jyzxz": null, "dwqch": null, "dwlb": null, "grxx": null, "js": "出租方", "zzzjhm": null, "zzzjqc": null, "zzsx1rq": null, "zzsx2rq": null, "gjjzh": null, "xzqhxh": null, "yyzz": null, "zzjgdm": null, "wyfwqybabh": null, "xsfs": null, "xsxx": null }], "yd_jbr": null, "jd_gr": [{ "qllb": "所有权", "grxh": 1307911, "jslb": null, "szbl": null, "ywmcxh": null, "llywmc": null, "sjywmc": null, "dwxh": null, "ywbh": null, "grlb": "受让方", "grqch": "仓洪军", "zjlb": "居民身份证", "zjhm": "320902195808011052", "hj": null, "mz": null, "gj": null, "sshy": null, "fzjg": null, "wxno": "wx13888888888", "lxdh": "13888888888", "dz": "13888888888", "yb": null, "jtzfts": null, "qlfe": null, "qlfesm": null, "shm": null, "jtcy": [], "djywzmzsh": null, "sfty": null, "xgr": null, "yjnr": null, "zhlb": null, "khyh": null, "yhzh": null, "sfcz": null, "jyzxz": null, "dwqch": null, "dwlb": null, "grxx": null, "js": "出让方", "zzzjhm": null, "zzzjqc": null, "zzsx1rq": null, "zzsx2rq": null, "gjjzh": null, "xzqhxh": null, "yyzz": null, "zzjgdm": null, "wyfwqybabh": null, "xsfs": null, "xsxx": null }, { "qllb": "限制权", "grxh": 1307925, "jslb": null, "szbl": null, "ywmcxh": null, "llywmc": null, "sjywmc": null, "dwxh": null, "ywbh": null, "grlb": "限制方", "grqch": "仓洪军", "zjlb": "居民身份证", "zjhm": "320902195808011052", "hj": null, "mz": null, "gj": null, "sshy": null, "fzjg": null, "wxno": "wx13888888888", "lxdh": "8323722", "dz": " ", "yb": null, "jtzfts": null, "qlfe": null, "qlfesm": null, "shm": null, "jtcy": [], "djywzmzsh": null, "sfty": null, "xgr": null, "yjnr": null, "zhlb": null, "khyh": null, "yhzh": null, "sfcz": null, "jyzxz": null, "dwqch": null, "dwlb": null, "grxx": null, "js": "被限制方", "zzzjhm": null, "zzzjqc": null, "zzsx1rq": null, "zzsx2rq": null, "gjjzh": null, "xzqhxh": null, "yyzz": null, "zzjgdm": null, "wyfwqybabh": null, "xsfs": null, "xsxx": null }, { "qllb": "用益权", "grxh": 1307932, "jslb": null, "szbl": null, "ywmcxh": null, "llywmc": null, "sjywmc": null, "dwxh": null, "ywbh": null, "grlb": "承租方", "grqch": "仓洪军", "zjlb": "居民身份证", "zjhm": "320902195808011052", "hj": null, "mz": null, "gj": null, "sshy": null, "fzjg": null, "wxno": "wx13888888888", "lxdh": "8323722", "dz": " ", "yb": null, "jtzfts": null, "qlfe": null, "qlfesm": null, "shm": null, "jtcy": [], "djywzmzsh": null, "sfty": null, "xgr": null, "yjnr": null, "zhlb": null, "khyh": null, "yhzh": null, "sfcz": null, "jyzxz": null, "dwqch": null, "dwlb": null, "grxx": null, "js": "出租方", "zzzjhm": null, "zzzjqc": null, "zzsx1rq": null, "zzsx2rq": null, "gjjzh": null, "xzqhxh": null, "yyzz": null, "zzjgdm": null, "wyfwqybabh": null, "xsfs": null, "xsxx": null }, { "qllb": "抵押权", "grxh": null, "jslb": null, "szbl": null, "ywmcxh": null, "llywmc": null, "sjywmc": null, "dwxh": 19527, "ywbh": null, "grlb": "抵押权人", "grqch": "测试银行1", "zjlb": "统一社会信用代码", "zjhm": "11111111111111", "hj": null, "mz": null, "gj": null, "sshy": null, "fzjg": null, "wxno": "", "lxdh": "", "dz": "", "yb": null, "jtzfts": null, "qlfe": null, "qlfesm": null, "shm": null, "jtcy": [], "djywzmzsh": null, "sfty": null, "xgr": null, "yjnr": null, "zhlb": null, "khyh": null, "yhzh": null, "sfcz": null, "jyzxz": null, "dwqch": null, "dwlb": null, "grxx": null, "js": "抵押权人", "zzzjhm": null, "zzzjqc": null, "zzsx1rq": null, "zzsx2rq": null, "gjjzh": null, "xzqhxh": null, "yyzz": null, "zzjgdm": null, "wyfwqybabh": null, "xsfs": null, "xsxx": null }, { "qllb": "抵押权", "grxh": 1308241, "jslb": null, "szbl": null, "ywmcxh": null, "llywmc": null, "sjywmc": null, "dwxh": 19464, "ywbh": null, "grlb": "抵押权人受托代理", "grqch": "成效洋", "zjlb": "居民身份证", "zjhm": "320902198902206116", "hj": null, "mz": null, "gj": null, "sshy": null, "fzjg": null, "wxno": null, "lxdh": "13777777777", "dz": null, "yb": null, "jtzfts": null, "qlfe": null, "qlfesm": null, "shm": null, "jtcy": null, "djywzmzsh": null, "sfty": null, "xgr": null, "yjnr": null, "zhlb": null, "khyh": null, "yhzh": null, "sfcz": null, "jyzxz": null, "dwqch": null, "dwlb": null, "grxx": null, "js": "抵押权人受托代理", "zzzjhm": null, "zzzjqc": null, "zzsx1rq": null, "zzsx2rq": null, "gjjzh": null, "xzqhxh": null, "yyzz": null, "zzjgdm": null, "wyfwqybabh": null, "xsfs": null, "xsxx": null }], "jd_jbr": null, "yd_ql": { "syq": [{ "pgjg": null, "gyfe": "", "qlsdfs": "地表", "wqqk": null, "jyywzmzshm": "", "qlqsrq": null, "js": "出让方", "cjjg": "", "zjhm": "320902195808011052", "djdydm": "320902016003GB00001F00010049", "ssywbh": "FWSYQ2001004551", "qllx": "国有建设用地使用权/房屋（构筑物）所有权", "dklb": null, "qljsrq": null, "htzzrq": null, "xgrxh": 1307904, "sm": null, "zjlb": "居民身份证", "htsxrq": null, "qllb": "所有权", "xgrzjlb": "居民身份证", "qlxz": null, "qlrsfty": null, "qszt": "1", "fwdm": 158181, "sfyd": "已登", "grxh": 1307911, "grqch": "仓洪军", "yjnr": null, "xgrmc": "仓洪军", "sfzj": null, "xgrzjhm": "320902195808011052", "sfkje": "", "djywzmzshm": "市区015329", "gyqk": "单独所有", "fkfs": "" }], "dyq": [{ "pgjg": null, "gyfe": "", "qlsdfs": "地表", "wqqk": null, "jyywzmzshm": "", "qlqsrq": null, "js": "抵押人", "cjjg": null, "zjhm": "320902195808011052", "djdydm": "320902016003GB00001F00010049", "ssywbh": "FWSYQ2001004551", "qllx": "国有建设用地使用权/房屋（构筑物）所有权", "dklb": null, "qljsrq": null, "htzzrq": null, "xgrxh": 1307904, "sm": null, "zjlb": "居民身份证", "htsxrq": null, "qllb": "抵押权", "xgrzjlb": "居民身份证", "qlxz": null, "qlrsfty": null, "qszt": "1", "fwdm": 158181, "sfyd": "已登", "grxh": 1307918, "grqch": "仓洪军", "yjnr": null, "xgrmc": "仓洪军", "sfzj": null, "xgrzjhm": "320902195808011052", "sfkje": null, "djywzmzshm": "市区015329", "gyqk": "单独所有", "fkfs": null }], "yyq": [{ "pgjg": null, "gyfe": "", "qlsdfs": "地表", "wqqk": null, "jyywzmzshm": "", "qlqsrq": null, "js": "出租方", "cjjg": null, "zjhm": "320902195808011052", "djdydm": "320902016003GB00001F00010049", "ssywbh": "FWSYQ2001004551", "qllx": "国有建设用地使用权/房屋（构筑物）所有权", "dklb": null, "qljsrq": null, "htzzrq": null, "xgrxh": 1307904, "sm": null, "zjlb": "居民身份证", "htsxrq": null, "qllb": "用益权", "xgrzjlb": "居民身份证", "qlxz": null, "qlrsfty": null, "qszt": "1", "fwdm": 158181, "sfyd": "已登", "grxh": 1307932, "grqch": "仓洪军", "yjnr": null, "xgrmc": "仓洪军", "sfzj": null, "xgrzjhm": "320902195808011052", "sfkje": null, "djywzmzshm": "市区015329", "gyqk": "单独所有", "fkfs": null }], "xzq": [{ "pgjg": null, "gyfe": "", "qlsdfs": "地表", "wqqk": null, "jyywzmzshm": "", "qlqsrq": null, "js": "被限制方", "cjjg": null, "zjhm": "320902195808011052", "djdydm": "320902016003GB00001F00010049", "ssywbh": "FWSYQ2001004551", "qllx": "国有建设用地使用权/房屋（构筑物）所有权", "dklb": null, "qljsrq": null, "htzzrq": null, "xgrxh": 1307904, "sm": null, "zjlb": "居民身份证", "htsxrq": null, "qllb": "限制权", "xgrzjlb": "居民身份证", "qlxz": null, "qlrsfty": null, "qszt": "1", "fwdm": 158181, "sfyd": "已登", "grxh": 1307925, "grqch": "仓洪军", "yjnr": null, "xgrmc": "仓洪军", "sfzj": null, "xgrzjhm": "320902195808011052", "sfkje": null, "djywzmzshm": "市区015329", "gyqk": "单独所有", "fkfs": null }] }, "jd_ql": { "syq": [{ "pgjg": null, "gyfe": "", "qlsdfs": "地表", "wqqk": null, "jyywzmzshm": "", "qlqsrq": null, "js": "出让方", "cjjg": null, "zjhm": "320902195808011052", "djdydm": "320902016003GB00001F00010049", "ssywbh": "FWSYQ2001004551", "qllx": "国有建设用地使用权/房屋（构筑物）所有权", "dklb": null, "qljsrq": null, "htzzrq": null, "xgrxh": 1308214, "sm": null, "zjlb": "居民身份证", "htsxrq": null, "qllb": "所有权", "xgrzjlb": "居民身份证", "qlxz": null, "qlrsfty": "同意", "qszt": "1", "fwdm": 158181, "sfyd": "将登", "grxh": 1307911, "grqch": "仓洪军", "yjnr": null, "xgrmc": "成效洋", "sfzj": null, "xgrzjhm": "320902198902206116", "sfkje": null, "djywzmzshm": "市区015329", "gyqk": "单独所有", "fkfs": "" }], "dyq": [{ "pgjg": 11111, "gyfe": "", "qlsdfs": null, "wqqk": "111", "jyywzmzshm": "DY2021071600027", "qlqsrq": "2021-07-16 00:00:00", "js": "抵押权人", "cjjg": 11111, "zjhm": "11111111111111", "djdydm": "320902016003GB00001F00010049", "ssywbh": "FWSYQ2001004551", "qllx": "国有建设用地使用权/房屋（构筑物）所有权", "dklb": null, "qljsrq": "2021-07-16 00:00:00", "htzzrq": null, "xgrxh": 1308214, "sm": null, "zjlb": "统一社会信用代码", "htsxrq": null, "qllb": "抵押权", "xgrzjlb": "居民身份证", "qlxz": "", "qlrsfty": "同意", "qszt": null, "fwdm": 158181, "sfyd": "将登", "grqch": "测试银行1", "dwxh": 19527, "yjnr": "", "xgrmc": "成效洋", "sfzj": null, "xgrzjhm": "320902198902206116", "sfkje": null, "djywzmzshm": null, "gyqk": null, "fkfs": null }], "yyq": [{ "pgjg": null, "gyfe": "", "qlsdfs": "地表", "wqqk": null, "jyywzmzshm": "", "qlqsrq": null, "js": "出租方", "cjjg": null, "zjhm": "320902195808011052", "djdydm": "320902016003GB00001F00010049", "ssywbh": "FWSYQ2001004551", "qllx": "国有建设用地使用权/房屋（构筑物）所有权", "dklb": null, "qljsrq": null, "htzzrq": null, "xgrxh": 1308214, "sm": null, "zjlb": "居民身份证", "htsxrq": null, "qllb": "用益权", "xgrzjlb": "居民身份证", "qlxz": null, "qlrsfty": "同意", "qszt": "1", "fwdm": 158181, "sfyd": "将登", "grxh": 1307932, "grqch": "仓洪军", "yjnr": null, "xgrmc": "成效洋", "sfzj": null, "xgrzjhm": "320902198902206116", "sfkje": null, "djywzmzshm": "市区015329", "gyqk": "单独所有", "fkfs": null }], "xzq": [{ "pgjg": null, "gyfe": "", "qlsdfs": "地表", "wqqk": null, "jyywzmzshm": "", "qlqsrq": null, "js": "被限制方", "cjjg": null, "zjhm": "320902195808011052", "djdydm": "320902016003GB00001F00010049", "ssywbh": "FWSYQ2001004551", "qllx": "国有建设用地使用权/房屋（构筑物）所有权", "dklb": null, "qljsrq": null, "htzzrq": null, "xgrxh": 1308214, "sm": null, "zjlb": "居民身份证", "htsxrq": null, "qllb": "限制权", "xgrzjlb": "居民身份证", "qlxz": null, "qlrsfty": "同意", "qszt": "1", "fwdm": 158181, "sfyd": "将登", "grxh": 1307925, "grqch": "仓洪军", "yjnr": null, "xgrmc": "成效洋", "sfzj": null, "xgrzjhm": "320902198902206116", "sfkje": null, "djywzmzshm": "市区015329", "gyqk": "单独所有", "fkfs": null }] }, "yd_f": { "ywmcxh": null, "ywbh": 2021071600027, "llywmc": null, "sjywmc": null, "bzxjl": null, "zxjl": 1598, "zdxh": 1605, "qhxh": null, "zddjdydm": null, "zddm": "320902016003GB00001", "zdtzm": "B", "ljx": "320902016", "xqyh": null, "zl": "大庆南路1号", "dz": null, "xz": null, "nz": null, "bz": null, "mjdw": "平方米", "zdmj": null, "tdyt": "071", "tddj": null, "jzzmj": null, "rjl": null, "jzmd": null, "jzxg": null, "ysdm": "6001010000", "tfh": null, "zdtyxh": null, "zdtybm": null, "zdwjmc": null, "zdslt": "无", "zdyxt": null, "shm": null, "tdsyzh": null, "tdhtgphtbh": null, "hdmc": null, "hdbm": null, "qdfs": null, "syqr": null, "qdjg": null, "dkmc": null, "qsrq": null, "zzrq": null, "qllx": null, "qlxz": null, "fzrq": null, "tdhbwjbh": null, "tdsynx": null, "bcxslzsztdqlzsh": null, "tdgpsjydwjbh": null, "gyjsydhbjdsbh": null, "jdb": null, "sq1": null, "zhlist": [{ "ywmcxh": null, "ywbh": 2021071600027, "llywmc": null, "sjywmc": null, "bzxjl": null, "zxjl": 14618, "zxh": 14625, "zdxh": 1605, "jzhwzht": null, "zhdjdydm": null, "zhbm": null, "xmmc": null, "jzwmc": null, "lxh": null, "lbm": null, "ljx": null, "xqyh": null, "lh": "1", "zl": null, "mjdw": null, "jzmj": 2093.22, "zcs": 5, "dscs": null, "dxcs": null, "dsmj": null, "dxmj": null, "jzwgd": null, "dxsd": null, "qtmj": null, "jgrq": null, "jzjg1": null, "jzjg2": null, "jzjg3": null, "jzwjbjg": null, "ghyt1": null, "ghyt2": null, "ghyt3": null, "jzwjbyt": null, "zts": null, "zzdmj": null, "zydmj": null, "ftxs": null, "gytdmj": null, "fttdmj": null, "dytdmj": null, "ysdm": "6001030120", "ztyxh": null, "ztybm": null, "zwjmc": null, "zslt": null, "zyxt": null, "jcnd": null, "shm": null, "sfydt": null, "chdwmc": null, "kfdwmc": null, "jsxmxh": null, "zhbzdw": null, "zzlbzdw": null, "ghxkzh": null, "sgxkzh": null, "bdcclbgbh": null, "jfybfzl": null, "dqgcxxjd": null, "sfcpzfjf": null, "sfjfjfz": null, "kgrq": null, "ssxmqs": null, "kprq": null, "kpdd": null, "xffs": null, "jgbawh": null, "jgpzbm": null, "pzzzjj": null, "pzsyjj": null, "pzbgjj": null, "pzcwjj": null, "pzqtjj": null, "zjjgxybh": null, "zjjgyhqch": null, "wyyfzl": null, "wyyfmj": null, "lswyyfzl": null, "lswyyfmj": null, "byyfggfwdh": null, "zldbqyqc": null, "zldbqyzjhm": null, "lsxjmb": null, "jnsp": null, "tdwrfzqk": null, "jgzjzzh": null, "jgzjzje": null, "dsjgzj": null, "dxjgzj": null, "sqzcjy": null, "bqzcfs": null, "bqzcjy": null, "sqsrjy": null, "bqsrfs": null, "bqsrjy": null, "zjlb": null, "fkjd": null, "fkyt": null, "wqhtzje": null, "fkjdbl": null, "jfsj": null, "zzjgzkyhqk": null, "syjgzkyhqk": null, "bgjgzkyhqk": null, "cwjgzkyhqk": null, "gyjgzkyhqk": null, "ccjgzkyhqk": null, "qtjgzkyhqk": null, "pzgyjj": null, "pzccjj": null, "zzmj": null, "zztnmj": null, "zzts": null, "symj": null, "sytnmj": null, "syjs": null, "bgmj": null, "bgtnmj": null, "bgjs": null, "cwmj": null, "cwtnmj": null, "cwgs": null, "gymj": null, "gytnmj": null, "gysl": null, "ccmj": null, "cctnmj": null, "ccsl": null, "qtmj2": null, "qttnmj": null, "qtsl": null, "wylx": null, "tdcb": null, "jacb": null, "yycb": null, "yjsf": null, "zxfy": null, "qtfy": null, "sqbajmdj": null, "sqwqjmdj": null, "sqdjsj": null, "ypysmj": null, "kgjgwyqk": null, "twyxtpqzgj": null, "twyxtpqzgjxmmc": null, "twyxtpqzgjdjsj": null, "kcsj": null, "yjcs": null, "xcqksm": null, "hlist": [{ "ywmcxh": null, "ywbh": null, "llywmc": null, "sjywmc": null, "bzxjl": null, "zxjl": 158174, "hxh": 158181, "zxh": 14625, "hdjdydm": "320902016003GB00001F00010049", "fbm": "578895", "hh": 506, "qsc": 5, "zhzhc": 5, "mylc": "5", "dy": null, "fh": "506", "zl": "市区庆南路1幢506室", "jzjg": "混合结构", "ghyt": "住宅", "fwlx": "其它", "hx": "其它", "hxjg": null, "mjdw": "平方米", "jzmj": 87.7, "tnjzmj": 0, "ftjzmj": 0, "dxbfjzmj": null, "qtjzmj": null, "ftxs": null, "gytdmj": null, "fttdmj": 0, "dytdmj": 0, "zhl": null, "chx": null, "jsh": null, "fcfht": null, "shm": null, "shh": null, "dhh": null, "rqhh": null, "gdhh": null, "nqhh": null, "fwxz": "【其它商品房】", "nsdj": null, "nszj": null, "cg": null, "zxsp": null, "bkslb": null, "sqzcjy": null, "bqzcfs": null, "bqzcjy": null, "sqsrjy": null, "bqsrfs": null, "bqsrjy": null, "jgzjzzh": null, "jgzjzje": null, "zjlb": null, "zxdj": null, "mpjj": null, "zxjj": null }], "clist": null, "skdwqch": null, "skdwkhh": null, "skdwyhzh": null, "skdw": null }], "bqsrjy": null, "jgxybh": null, "jgzjzh": null, "jgzjzje": null, "xh": null, "xmmc": null, "xmzl": null, "qx": null, "zzmj": null, "zzts": null, "symj": null, "syts": null, "bgmj": null, "bgts": null, "xmzl1bzdw": null, "xmzl1": null, "xmbh": null, "xmtgm": null, "xmzlbzdw": null, "sheng": null, "shi": null, "bk": null, "fw": null, "xmksnd": null, "xmkfzq": null, "szfw": null, "jsfs": null, "xmxz": null, "xmgs": null, "xmlxspwh": null, "tdcrhth": null, "jsydpzsh": null, "tdsyqzh": null, "jsydghxkzh": null, "jsgcghxkzh": null, "jzgcsgxkzh": null, "xmkfjyqzh": null, "xmzdmj": null, "jzmj": null, "xmrjl": null, "lhl": null, "kfqy": null, "zljydw": null, "jsdw": null, "kcdw": null, "sjdw": null, "sgdw": null, "jldw": null, "bcxslzsztdzsh": null, "zzs": null, "tdsyqqdfs": null, "kgrq": null, "jgrq": null, "xmzhbzdw": null, "ldl": null, "njfrq": null, "lsjndj": null, "zhxqdj": null, "zpsjzbl": null, "sq": null, "hj": null, "jj": null, "gdjt": null, "gy": null, "cbd": null, "zjlb": null, "xmmcbzdw": null, "xmztz": null, "wyfwyfmj": null, "sqyfmj": null, "qtptmj": null, "pq": null, "xmzqs": null, "mqzjqs": null, "sm": null, "tcwmj": null, "tcwts": null, "gymj": null, "gysl": null, "ccmj": null, "ccsl": null, "zttlmj": null, "sytnmj": null, "bgtnmj": null, "cwtnmj": null, "gytnmj": null, "cctnmj": null, "qttnmj": null, "qtmj": null, "qtts": null, "kfdkyh": null, "ajdkyh": null, "sqsyjy": null, "bqsyfs": null, "bqsyjy": null, "sqzcjy": null, "bqzcfs": null, "bqzcjy": null, "sumMoneyStr": null, "qxmc": null, "sh2mc": null, "sh1mc": null, "xmdks": null, "jsydghxmmc": null, "jdctcwdmgs": null, "jdctcwdxgs": null, "jxltscwgs": null, "yeymj": null, "lhmj": null, "dlmj": null, "gcmj": null, "ljzyzmj": null, "hsmj": null, "crhtydkgrq": null, "crhtydjgrq": null }, "jd_f": {}, "ldgh": [], "kdxx": [], "xgr": { "jd_xgr": { "dwlb": "银行", "dwqch": "测试银行1", "grxh": 1308214, "grqch": "成效洋", "zjhm": "320902198902206116", "zjlb": "居民身份证" }, "yd_xgr": { "dwlb": "有房家庭", "dwqch": "仓洪军有房家庭", "grxh": 1307904, "grqch": "仓洪军", "zjhm": "320902195808011052", "zjlb": "居民身份证" } }, "zjr": [] }
+    };
+  },
+  async activated() {
+    await this.$api.getDtyq({ 'ymly': 'cs' }).then(res => {
+      let arr = res.yqList
+      arr.forEach(yq => {
+        let title_index = -1
+        if (yq.ziduanList.some(i => i.xslx == 'title')) {
+          yq.ziduanList.forEach((zd, idx_zd) => {
+            if (zd.xslx == 'title') {
+              title_index = idx_zd
+              zd.zjd = []
+            } else {
+              if (title_index != -1) {
+                yq.ziduanList[title_index].zjd.push(zd)
+              }
+            }
+          })
+        }
+      })
+      this.tabArr = arr
+      console.log(this.tabArr)
+    })
+  },
+  async beforeRouteLeave(to, from, next) {
+    this.hiddenLoadFn(false);
+    next();
+  },
+  methods: {
+    //初始化tab
+    initTabFn(refTab) {
+      if (this.tabArr.indexOf(refTab) == -1) {
+        this.tabArr.push(refTab);
+      }
+      return '';
+    },
+  }
 };
 </script>
 <style lang="scss" scoped>
-.page-detail{
-	box-sizing: border-box;
-	width: 100%;
-	position: fixed;
-	z-index: 4;
-	top: 60px;
-	left: 0;
+.page-detail {
+  box-sizing: border-box;
+  width: 100%;
+  position: fixed;
+  z-index: 4;
+  top: 60px;
+  left: 0;
 }
 </style>
