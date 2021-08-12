@@ -408,241 +408,239 @@ export default {
     };
   },
   async created() {
-    //单点登录获取信息
-    if (
-      this.$bit.storage.getItem("isToken") &&
-      this.$bit.storage.getItem("isLogin") &&
-      sessionStorage.getItem("thirdLogin")
-    ) {
-      await this.$api
-        .getGrInfo()
-        .then(async (res) => {
-          res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-          //存到vuex
-          await this.$store.commit("userInfo/set", res);
-        })
-        .catch((err) => {});
-    }
-    this.grInfo=JSON.parse(localStorage.getItem('_userinfo'))
-    await this.$http
-      .get(`/v1/user/getGrByGrxh?grxh=${this.grInfo.grxh}`)
-      .then((res) => {
-        //单点登录 如果有这些信息则跳回主页
-        if (res.wxno && res.dz && sessionStorage.getItem("thirdLogin")) {
-          sessionStorage.removeItem("thirdLogin");
-          this.$router.replace("/index");
-        } else {
-          this.wxno = res.wxno;
-          this.dz = res.dz;
-        }
-      });
-    await this.$http.get("/v1/user/getSsdwlbByGrxh").then((res) => {
-      console.log(res);
-      this.items = res;
-    });
-    await this.$http.get("/v1/user/getDqdwlbByGrxh").then((res) => {
-      console.log(res);
-      this.hdzt = res[0].zt;
-      this.isadmin = res[0].isadmin;
-      this.dqdwlb = res[0].dwlb;
-    });
-    if (this.$route.query.dwxh) {
-      let grxh = "";
-      this.items.forEach((v) => {
-        console.log('测试一下是否输出信息')
-        if (v.dwxh == this.$route.query.dwxh) {
-          grxh = v.grxh;
-        }
-      });
-      await this.$loading.show();
-      await this.$http
-        .get(`/sys/login/changeRoleType?grxh=${grxh}`, { bitload: false })
-        .then(async (res1) => {
-          await this.$bit.storage.clear();
-          await this.$bit.session.clear();
-          await this.$bit.storage.setItem("isLogin", true);
-          await this.$bit.storage.setItem("isToken", res1);
-          await this.$store.commit("isLogin", true);
-          await this.$store.commit("isToken", res1);
-          await this.$api.getGrInfo().then(async (res) => {
+    await this.init()
+  },
+  methods: {
+    //初始化函数
+    async init(){
+      //单点登录获取信息
+      if (
+        this.$bit.storage.getItem("isToken") &&
+        this.$bit.storage.getItem("isLogin") &&
+        sessionStorage.getItem("thirdLogin")
+      ) {
+        await this.$api
+          .getGrInfo()
+          .then(async (res) => {
             res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
             //存到vuex
             await this.$store.commit("userInfo/set", res);
-            await this.$loading.hide();
-          });
-        })
-        .catch(async (err) => {
-          await this.$loading.hide();
-          await this.$bit.storage.clear();
-          await this.$bit.session.clear();
-          await this.$confirm("角色切换失败,请重新登录.014MDX", [
-            {
-              text: "知道了",
-              onPress: async () => {
-                if (window.baseConfig.versionType == "体验区") {
-                  await this.$router.replace("/login");
-                }
-              },
-            },
-          ]);
+          })
+          .catch((err) => {});
+      }
+      this.grInfo=JSON.parse(localStorage.getItem('_userinfo'))
+      await this.$http
+        .get(`/v1/user/getGrByGrxh?grxh=${this.grInfo.grxh}`)
+        .then((res) => {
+          //单点登录 如果有这些信息则跳回主页
+          if (res.wxno && res.dz && sessionStorage.getItem("thirdLogin")) {
+            sessionStorage.removeItem("thirdLogin");
+            this.$router.replace("/index");
+          } else {
+            this.wxno = res.wxno;
+            this.dz = res.dz;
+          }
         });
-    }
-    if (localStorage["isLogin"] !== undefined) {
-      await this.$http.get("/v1/user/getSession").then((res) => {
+      await this.$http.get("/v1/user/getSsdwlbByGrxh").then((res) => {
         console.log(res);
-        if (res.dwinfo !== undefined) {
-          this.dwqch =
-            res.dwinfo.dwqch.indexOf("有房家庭") !== -1
-              ? res.dwinfo.dwqch.replace("有房家庭", "购房家庭和有房家庭")
-              : res.dwinfo.dwqch.indexOf("有房单位") !== -1
-              ? res.dwinfo.dwqch.replace("有房家庭", "购房企业和有房企业")
-              : res.dwinfo.dwqch;
-          this.zjhm = res.dwinfo.zjhm;
-          this.dwlb =
-            res.dwinfo.dwlb.indexOf("有房家庭") !== -1
-              ? "购房家庭和有房家庭"
-              : res.dwinfo.dwlb.indexOf("有房单位") !== -1
-              ? "购房企业和有房企业"
-              : res.dwinfo.dwlb.indexOf("住建/房管") !== -1
-              ? "住建/房管局"
-              : res.dwinfo.dwlb.indexOf("权籍调查企业") !== -1
-              ? "权调企业"
-              : res.dwinfo.dwlb;
-          this.sshy = res.dwinfo.sshy;
-          this.dwxh = res.dwinfo.dwxh;
-          this.$http
-            .post("/organization/management/getAllPerson", {
-              currPageNo: this.currPageNo,
-            })
-            .then((res) => {
-              this.memberData = res.rows;
-              this.pageTotal = res.pageTotal;
-              let zjhm = this.grInfo.zjhm;
-              this.memberData.forEach((v) => {
-                if (v.zjhm === zjhm) {
-                  this.dqidArr.push({
-                    roleid: v.roleid,
-                    grdwj: v.grdwj,
-                    grxh: v.grxh,
-                  });
-                  this.grlb = v.grdwj;
-                  if (v.roleid == 50) {
-                    this.memberShow = true;
-                    this.adminshow = false;
-                    this.usershow = false;
-                  } else if (v.roleid == 51 || v.roleid == 52) {
-                    this.adminshow = true;
-                    this.memberShow = false;
-                    this.usershow = false;
-                  } else {
-                    this.adminshow = false;
-                    this.memberShow = false;
-                    this.usershow = true;
+        this.items = res;
+      });
+      await this.$http.get("/v1/user/getDqdwlbByGrxh").then((res) => {
+        console.log(res);
+        this.hdzt = res[0].zt;
+        this.isadmin = res[0].isadmin;
+        this.dqdwlb = res[0].dwlb;
+      });
+      if (this.$route.query.dwxh) {
+        let grxh = "";
+        this.items.forEach((v) => {
+          console.log('测试一下是否输出信息')
+          if (v.dwxh == this.$route.query.dwxh) {
+            grxh = v.grxh;
+          }
+        });
+        await this.$loading.show();
+        await this.$http
+          .get(`/sys/login/changeRoleType?grxh=${grxh}`, { bitload: false })
+          .then(async (res1) => {
+            await this.$bit.storage.clear();
+            await this.$bit.session.clear();
+            await this.$bit.storage.setItem("isLogin", true);
+            await this.$bit.storage.setItem("isToken", res1);
+            await this.$store.commit("isLogin", true);
+            await this.$store.commit("isToken", res1);
+            await this.$api.getGrInfo().then(async (res) => {
+              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+              //存到vuex
+              await this.$store.commit("userInfo/set", res);
+              await this.$loading.hide();
+            });
+          })
+          .catch(async (err) => {
+            await this.$loading.hide();
+            await this.$bit.storage.clear();
+            await this.$bit.session.clear();
+            await this.$confirm("角色切换失败,请重新登录.014MDX", [
+              {
+                text: "知道了",
+                onPress: async () => {
+                  if (window.baseConfig.versionType == "体验区") {
+                    await this.$router.replace("/login");
+                  }
+                },
+              },
+            ]);
+          });
+      }
+      if (localStorage["isLogin"] !== undefined) {
+        await this.$http.get("/v1/user/getSession").then((res) => {
+          console.log(res);
+          if (res.dwinfo !== undefined) {
+            this.dwqch =
+              res.dwinfo.dwqch.indexOf("有房家庭") !== -1
+                ? res.dwinfo.dwqch.replace("有房家庭", "购房家庭和有房家庭")
+                : res.dwinfo.dwqch.indexOf("有房单位") !== -1
+                ? res.dwinfo.dwqch.replace("有房家庭", "购房企业和有房企业")
+                : res.dwinfo.dwqch;
+            this.zjhm = res.dwinfo.zjhm;
+            this.dwlb =
+              res.dwinfo.dwlb.indexOf("有房家庭") !== -1
+                ? "购房家庭和有房家庭"
+                : res.dwinfo.dwlb.indexOf("有房单位") !== -1
+                ? "购房企业和有房企业"
+                : res.dwinfo.dwlb.indexOf("住建/房管") !== -1
+                ? "住建/房管局"
+                : res.dwinfo.dwlb.indexOf("权籍调查企业") !== -1
+                ? "权调企业"
+                : res.dwinfo.dwlb;
+            this.sshy = res.dwinfo.sshy;
+            this.dwxh = res.dwinfo.dwxh;
+            this.$http
+              .post("/organization/management/getAllPerson", {
+                currPageNo: this.currPageNo,
+              })
+              .then((res) => {
+                this.memberData = res.rows;
+                this.pageTotal = res.pageTotal;
+                let zjhm = this.grInfo.zjhm;
+                this.memberData.forEach((v) => {
+                  if (v.zjhm === zjhm) {
+                    this.dqidArr.push({
+                      roleid: v.roleid,
+                      grdwj: v.grdwj,
+                      grxh: v.grxh,
+                    });
+                    this.grlb = v.grdwj;
+                    if (v.roleid == 50) {
+                      this.memberShow = true;
+                      this.adminshow = false;
+                      this.usershow = false;
+                    } else if (v.roleid == 51 || v.roleid == 52) {
+                      this.adminshow = true;
+                      this.memberShow = false;
+                      this.usershow = false;
+                    } else {
+                      this.adminshow = false;
+                      this.memberShow = false;
+                      this.usershow = true;
+                    }
+                  }
+                  if (v.roleid == 51) {
+                    this.fddbrzjhm = v.zjhm;
+                  }
+                  if (v.roleid == 52) {
+                    this.yhdwfzr = v.zjhm;
+                  }
+                });
+                //判断当前登陆人是不是在这一页 若不是 继续循环 直到找到当前登陆人为止
+                if(this.dqidArr.length==0){
+                  for(let i=2;i<this.pageTotal+1;i++){
+                    this.$http
+                    .post("/organization/management/getAllPerson", {
+                      currPageNo: i,
+                    }).then(res=>{
+                      let memberData=res.rows
+                      let zjhm = this.grInfo.zjhm;
+                        memberData.forEach((v) => {
+                        if (v.zjhm === zjhm) {
+                          this.dqidArr.push({
+                            roleid: v.roleid,
+                            grdwj: v.grdwj,
+                            grxh: v.grxh,
+                          });
+                          this.grlb = v.grdwj;
+                          if (v.roleid == 50) {
+                            this.memberShow = true;
+                            this.adminshow = false;
+                            this.usershow = false;
+                          } else if (v.roleid == 51 || v.roleid == 52) {
+                            this.adminshow = true;
+                            this.memberShow = false;
+                            this.usershow = false;
+                          } else {
+                            this.adminshow = false;
+                            this.memberShow = false;
+                            this.usershow = true;
+                          }
+                        }
+                        if (v.roleid == 51) {
+                          this.fddbrzjhm = v.zjhm;
+                        }
+                        if (v.roleid == 52) {
+                          this.yhdwfzr = v.zjhm;
+                        }
+                      });
+                    })
                   }
                 }
-                if (v.roleid == 51) {
-                  this.fddbrzjhm = v.zjhm;
-                }
-                if (v.roleid == 52) {
-                  this.yhdwfzr = v.zjhm;
-                }
               });
-              //判断当前登陆人是不是在这一页 若不是 继续循环 直到找到当前登陆人为止
-              if(this.dqidArr.length==0){
-                for(let i=2;i<this.pageTotal+1;i++){
-                  this.$http
-                  .post("/organization/management/getAllPerson", {
-                    currPageNo: i,
-                  }).then(res=>{
-                    let memberData=res.rows
-                    let zjhm = this.grInfo.zjhm;
-                      memberData.forEach((v) => {
-                      if (v.zjhm === zjhm) {
-                        this.dqidArr.push({
-                          roleid: v.roleid,
-                          grdwj: v.grdwj,
-                          grxh: v.grxh,
-                        });
-                        this.grlb = v.grdwj;
-                        if (v.roleid == 50) {
-                          this.memberShow = true;
-                          this.adminshow = false;
-                          this.usershow = false;
-                        } else if (v.roleid == 51 || v.roleid == 52) {
-                          this.adminshow = true;
-                          this.memberShow = false;
-                          this.usershow = false;
-                        } else {
-                          this.adminshow = false;
-                          this.memberShow = false;
-                          this.usershow = true;
-                        }
-                      }
-                      if (v.roleid == 51) {
-                        this.fddbrzjhm = v.zjhm;
-                      }
-                      if (v.roleid == 52) {
-                        this.yhdwfzr = v.zjhm;
-                      }
-                    });
-                  })
-                }
-              }
-            });
-        } else {
-          this.nousershow = false;
-          this.$confirm("游客角色下,可注册/绑定新单位.014MDX", [
-            {
-              text: "前往注册",
-              onPress: () => {
-                this.$router.push({ path: "/unitregister" });
+          } else {
+            this.nousershow = false;
+            this.$confirm("游客角色下,可注册/绑定新单位.014MDX", [
+              {
+                text: "前往注册",
+                onPress: () => {
+                  this.$router.push({ path: "/unitregister" });
+                },
               },
-            },
-            {
-              text: "暂不需要",
-            },
-          ]);
+              {
+                text: "暂不需要",
+              },
+            ]);
+          }
+        });
+        let dqjs = this.grInfo.dwinfo
+          ? this.grInfo.dwinfo.dwlb.indexOf("有房家庭") !== -1
+            ? "购房家庭和有房家庭"
+            : this.grInfo.dwinfo.dwlb.indexOf("有房单位") !== -1
+            ? "购房企业和有房企业"
+            : this.grInfo.dwinfo.dwlb.indexOf("住建/房管") !== -1
+            ? "住建/房管局-" + this.grInfo.dwinfo.dwqch
+            : this.grInfo.dwinfo.dwlb.indexOf("权籍调查企业") !== -1
+            ? "权调企业-" + this.grInfo.dwinfo.dwqch
+            : this.grInfo.dwinfo.dwlb + "-" + this.grInfo.dwinfo.dwqch
+          : "游客";
+        let dqgr = this.grInfo.grqch;
+        this.$emit("dqdata", dqjs, dqgr);
+      } else {
+        this.$router.push("login");
+      }
+      //单位列表去重
+      let hash = {};
+      this.items = this.items.reduce((preVal, curVal) => {
+        hash[curVal.dwxh]
+          ? ""
+          : (hash[curVal.dwxh] = true && preVal.push(curVal));
+        return preVal;
+      }, []);
+      //角色切换
+      this.items.map((v, i) => {
+        if (v.dwxh === this.dwxh) {
+          this.item = i;
+          return;
         }
       });
-      let dqjs = this.grInfo.dwinfo
-        ? this.grInfo.dwinfo.dwlb.indexOf("有房家庭") !== -1
-          ? "购房家庭和有房家庭"
-          : this.grInfo.dwinfo.dwlb.indexOf("有房单位") !== -1
-          ? "购房企业和有房企业"
-          : this.grInfo.dwinfo.dwlb.indexOf("住建/房管") !== -1
-          ? "住建/房管局-" + this.grInfo.dwinfo.dwqch
-          : this.grInfo.dwinfo.dwlb.indexOf("权籍调查企业") !== -1
-          ? "权调企业-" + this.grInfo.dwinfo.dwqch
-          : this.grInfo.dwinfo.dwlb + "-" + this.grInfo.dwinfo.dwqch
-        : "游客";
-      let dqgr = this.grInfo.grqch;
-      this.$emit("dqdata", dqjs, dqgr);
-    } else {
-      this.$router.push("login");
-    }
-    //单位列表去重
-    let hash = {};
-    this.items = this.items.reduce((preVal, curVal) => {
-      hash[curVal.dwxh]
-        ? ""
-        : (hash[curVal.dwxh] = true && preVal.push(curVal));
-      return preVal;
-    }, []);
-    //角色切换
-    this.items.map((v, i) => {
-      if (v.dwxh === this.dwxh) {
-        this.item = i;
-        return;
-      }
-    });
-  },
-  methods: {
-    // swiperleft(){
-    //   console.log('left')
-    // },
-    // swiperright(){
-    //   console.log('right')
-    // },
+    },
     //保存微信号、联系地址
     async saveGrData() {
       if (this.$refs.form.validate()) {
@@ -820,7 +818,7 @@ export default {
         })
         .then((res) => {
           this.$message.success(res);
-          window.location.reload();
+          this.init()
         });
     },
     //取消单位管理员
@@ -831,7 +829,7 @@ export default {
         })
         .then((res) => {
           this.$message.success(res);
-          window.location.reload();
+          this.init()
         });
     },
     //移除成员

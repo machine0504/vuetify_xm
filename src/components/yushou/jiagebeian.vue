@@ -18,7 +18,7 @@
 							</v-card>
 						</div>
 						<div class="modules-div">
-							<v-card flat>
+							<v-card flat v-if='false'>
 								<div class="bit-title"><bit-title title="项目"></bit-title></div>
 									<v-card outlined >
 										<v-card-text class="pa-2 pb-3 pt-1">
@@ -32,34 +32,70 @@
 									</v-card>
 							</v-card>
 						</div>
+
+                        <div class='modules-div'>
+                            <div class="bit-title"><bit-title title="价格"></bit-title></div>
+							<v-card outlined>
+								<v-card-text class="pa-2 pb-3 pt-1">
+									<v-row class="pa-0 ma-0">
+										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="申报建面单价(元/平米)"    auto-grow clearable></bit-input></v-col> -->
+									    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地成本(元/平米)" v-model="jiage.tdcb"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建安成本(元/平米)" v-model="jiage.jacb"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="运营成本(元/平米)" v-model="jiage.yycb"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="应缴税费(元/平米)" v-model="jiage.yjsf"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="装修费用(元/平米)" v-model="jiage.zxfy"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其他(元/平米)" v-model="jiage.qtfy"  auto-grow clearable></bit-input></v-col>
+									</v-row>
+								</v-card-text>
+							</v-card>
+						</div>
+
+						<div class='modules-div'>
+                            <div class="bit-title"><bit-title title="上期同业态价格信息"></bit-title></div>
+							<v-card outlined>
+								<v-card-text class="pa-2 pb-3 pt-1">
+									<v-row class="pa-0 ma-0">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期备案建面单价(元/平米)" v-model="jiage.sqbajmdj"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期网签建面单价(元/平米)" v-model="jiage.sqwqjmdj"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="上期定价时间" v-model="jiage.sqdjsj"  :today="false"  auto-grow clearable></bit-date></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="同物业形态片区最高价(元/平米)" v-model="jiage.twyxtpqzgj"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="同物业形态片区最高价的项目名称" v-model="jiage.twyxtpqzgjxmmc"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同物业形态片区最高价的定价时间" v-model="jiage.twyxtpqzgjdjsj" TWYXTPQZGJDJSJ :today="false"  ></bit-date></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="已批预售面积(平米)" v-model="jiage.ypysmj"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="开工、竣工是否违约情况" v-model="jiage.kgjgwyqk"  :items="$selectList.boolean" item-text="dickey" item-value="dicvalue" clearable></bit-select></v-col>
+									</v-row>
+								</v-card-text>
+							</v-card>
+						</div>
+
 						<div class="modules-div"   v-for="(item,i) in zhuanglist" :key="i">
 							<v-card flat>
 							<div class="bit-title"><bit-title title="价格备案"></bit-title></div>
 								<v-card outlined>
 									<v-card-text class="pa-2 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="item.lh" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="item.zl" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否实行价格备案" :disabled="!canEdit" v-model="sfsxjgba" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="data.jd_f.zhlist[i].lh" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="data.jd_f.zhlist[i].zl" auto-grow clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否实行价格备案" :disabled="!canEdit" v-model="data.jd_f.zhlist[i].sfsxjgba" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
 											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案文件号" :disabled="!canEdit" v-model="item.jgbawh"  clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案批准部门" :disabled="!canEdit" v-model="item.jgpzbm" clearable></bit-input></v-col> -->
 											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案特别说明" :disabled="!canEdit" v-model="item.tbsm" clearable></bit-input></v-col> -->
 											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的住宅均价" :disabled="!canEdit"  clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅价格折扣优惠情况" :disabled="!canEdit" v-model="item.pzzzjj" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的商业均价" :disabled="!canEdit" v-model="item.pzsyjj" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="商业价格折扣优惠情况" :disabled="!canEdit"  clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的办公均价" :disabled="!canEdit" v-model="item.pzbgjj" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="办公价格折扣优惠情况" :disabled="!canEdit" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的车位均价" :disabled="!canEdit" v-model="item.pzcwjj" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="车位价格折扣优惠情况" :disabled="!canEdit"  clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的工业均价" :disabled="!canEdit" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工业价格折扣优惠情况" :disabled="!canEdit" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的仓储均价" :disabled="!canEdit" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="仓储价格折扣优惠情况" :disabled="!canEdit"  clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅备案建面均价" :disabled="!canEdit" v-model="data.jd_f.zhlist[i].pzzzjj" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="住宅价格折扣优惠情况" v-model='data.jd_f.zhlist[i].zzjgzkyhqk' :items="youhui" item-text="text" item-value="value" :disabled="!canEdit"  clearable></bit-select></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="商业备案建面均价" :disabled="!canEdit" v-model="data.jd_f.zhlist[i].pzsyjj" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="商业价格折扣优惠情况" v-model='data.jd_f.zhlist[i].syjgzkyhqk' :items="youhui" item-text="text" item-value="value" :disabled="!canEdit"  clearable></bit-select></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="办公备案建面均价" :disabled="!canEdit" v-model="data.jd_f.zhlist[i].pzbgjj" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="办公价格折扣优惠情况" v-model='data.jd_f.zhlist[i].bgjgzkyhqk' :items="youhui" item-text="text" item-value="value" :disabled="!canEdit" clearable></bit-select></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="车位备案建面均价" :disabled="!canEdit" v-model="data.jd_f.zhlist[i].pzcwjj" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="车位价格折扣优惠情况" v-model='data.jd_f.zhlist[i].cwjgzkyhqk' :items="youhui" item-text="text" item-value="value" :disabled="!canEdit"  clearable></bit-select></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工业备案建面均价" v-model='data.jd_f.zhlist[i].pzgyjj' :disabled="!canEdit" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="工业价格折扣优惠情况" v-model='data.jd_f.zhlist[i].gyjgzkyhqk' :items="youhui" item-text="text" item-value="value"  :disabled="!canEdit" clearable></bit-select></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="仓储备案建面均价" v-model='data.jd_f.zhlist[i].pzccjj' :disabled="!canEdit" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="仓储价格折扣优惠情况" v-model='data.jd_f.zhlist[i].ccjgzkyhqk' :items="youhui" item-text="text" item-value="value" :disabled="!canEdit"  clearable></bit-select></v-col>
 											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的其他" :disabled="!canEdit" v-model="ysjbqk.$bit" clearable></bit-input></v-col> -->
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的其他均价" :disabled="!canEdit" v-model="item.pzqtjj" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其他价格折扣优惠情况" :disabled="!canEdit"  clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其他备案建面均价" :disabled="!canEdit" v-model="data.jd_f.zhlist[i].pzqtjj" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="其他价格折扣优惠情况" v-model='data.jd_f.zhlist[i].qtjgzkyhqk' :items="youhui" item-text="text" item-value="value" :disabled="!canEdit"  clearable></bit-select></v-col>
 											</v-row>
 									</v-card-text>
 								</v-card>
@@ -276,6 +312,8 @@
                                 <v-col cols="12" class="py-0">
                                     <bit-input required auto-grow label="建面价格(元/㎡)" v-model="nsdj" :rules="formRules.float2Rules"
                                         clearable></bit-input>
+									<bit-input required auto-grow label="毛坯价格(元/㎡)" v-model="mpjj" :rules="formRules.float2Rules"
+                                        clearable></bit-input>
                                 </v-col>
                             </v-row>
                         </v-card-text>
@@ -327,9 +365,7 @@ export default {
       
 	},
     mounted(){
-       
         this.zhuanglist = JSON.parse(JSON.stringify(this.data.jd_f.zhlist))
-        console.log( this.zhuanglist)
         for(let i = 0; this.zhuanglist.length > i; i++){
             let a = this.$bit.housesGroupFn(this.zhuanglist[i].hlist).dy;
             this.zhuanglist[i].hlist = a
@@ -347,6 +383,12 @@ export default {
                 this.allChoose[i]=false
             }
 		}
+		
+		for(let i in this.jiage){
+			this.jiage[i] = this.data.jd_f.zhlist[0][i]
+		}
+		
+
     },
     data() {
 		return {
@@ -376,18 +418,47 @@ export default {
 
             dialog: false,
             nsdj:null,
+			mpjj:null,
 
             itemsFWXX:{
 			  ywxl:"",
 			},
          
-
+            
             valid_piliang: true,
 
             zxsp:null,
             zhuanglist:[],
             danyuanIndex:[],
 			allChoose:[],
+
+			youhui:[{text:'0.95',value:'0.95'},
+			        {text:'0.96',value:'0.96'},
+					{text:'0.97',value:'0.97'},
+					{text:'0.98',value:'0.98'},
+					{text:'0.99',value:'0.99'},
+					{text:'无',value:'无'}],
+
+			jiage:{
+				//sqbajmdj tdcb jacb yycb yjsf zxfy qtfy sqbajmdj sqwqjmdj sqdjsj twyxtpqzgj twyxtpqzgjxmmc twyxtpqzgjdjsj ypysmj kgjgwyqk
+                
+				tdcb:'',
+				jacb:'',
+				yycb:'',
+				yjsf:'',
+				zxfy:'',
+				qtfy:'',
+				sqbajmdj:'',
+				sqwqjmdj:'',
+				sqdjsj:'',
+				twyxtpqzgj:'',
+				twyxtpqzgjxmmc:'',
+				twyxtpqzgjdjsj:'',
+				ypysmj:'',
+				kgjgwyqk:'',
+				
+				
+			}
 		};
 	},  
     methods:{
@@ -405,7 +476,16 @@ export default {
 				
 				zlist[i].hlist = hlist
 			}
-			this.data.jd_f.zhlist = zlist
+			this.data.jd_f.zhlist.hlist = zlist
+
+			//因为每一幢的数据相同 
+			this.data.jd_f.zhlist.forEach(item=>{
+				
+				for(let key in this.jiage){
+					console.log(key)
+					item[key] = this.jiage[key]
+				}
+			})
         },
         openQuick(i){
 			if(this.choosedArr[0].hlist.length != 0){
@@ -492,7 +572,7 @@ export default {
 			            fileData: that.valueUrl.split(",")[1]
 			          }).then((res) => {
 						 
-						  let zlist = this.zhuanglist
+						  let zlist = that.zhuanglist
 						  if(res.hList){
 							 for(let i = 0; zlist.length > i; i++){
 								for(let j = 0; zlist[i].hlist.length > j; j++){
@@ -683,9 +763,6 @@ export default {
 			this.$message.error("该房屋不能选择！");
 		},
         quickCreate(value){
-			
-		
-		
 				let changeData = {
 					hxh:[],
 				}
@@ -705,16 +782,18 @@ export default {
 				}
 				if(value==1){
 					changeData.bkslb = this.bkslb
-					console.log(changeData)
+					
 					this.$http.post("/updateYsxkBkslb", changeData)
 				}else{
 					changeData.nsdj = this.nsdj
 					changeData.zxsp = this.zxsp
-					console.log(changeData)
+					changeData.mpjj = this.mpjj
+					
 					this.$http.post("/updateYsxkNsdj", changeData)
 				}
+				this.zxsp =''
+				this.nsdj = ''
 				this.removeChoosed()
-				console.log('mm',this.choosedArr)
 				this.dialog = !this.dialog;
 		},
         clickFWXX(value,lh,items2){

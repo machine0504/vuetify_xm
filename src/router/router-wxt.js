@@ -387,6 +387,33 @@ export default [ {
 		}
 	},
 	{
+		path: '/detail_jghs',
+		name: 'detail_jghs',
+		component: ( ) => import( '@/pages/detail/detail_jghs' ),
+		meta: {
+			
+			auth: true
+		}
+	},
+	{
+		path: '/detail_jghs',
+		name: 'detail_jghs',
+		component: ( ) => import( '@/pages/detail/detail_jghs' ),
+		meta: {
+			
+			auth: true
+		}
+	},
+	{
+		path: '/detail_jdck',
+		name: 'detail_jdck',
+		component: ( ) => import( '@/pages/detail/detail_jdck' ),
+		meta: {
+			
+			auth: true
+		}
+	},
+	{
 		path: '/detail_chxjsl',
 		name: 'detail_chxjsl',
 		component: ( ) => import( '@/pages/detail/detail_chxjsl' ),
@@ -480,5 +507,14 @@ export default [ {
 		meta: {
 			auth: true
 		}
-	}
+	},
+	{
+		path: '/detail_dwgl',
+		name: 'detail_dwgl',
+		component: ( ) => import( '@/pages/detail/detail_dwgl' ),
+		meta: {
+			auth: true
+		}
+	},
+	
 ]

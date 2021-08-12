@@ -2,7 +2,12 @@
 <div class="page-apply-yuShou" v-if="!ifShow" >
     <div class="step">
 			<div>
-				<v-tabs v-model="Step"  >
+				<v-tabs v-model="Step"  
+				 next-icon="mdi-arrow-right"
+                 prev-icon="mdi-arrow-left"
+                 show-arrows
+				 center-active
+				 left>
 				
 					<v-tab :value="0">1.业务</v-tab>
 					<v-tab :value="1">2.开发企业</v-tab>
@@ -14,10 +19,8 @@
 					<v-tab :value="7">8.价格备案情况</v-tab>
 					<v-tab :value="8">9.预售资金监管</v-tab>
 					<v-tab :value="9">10.物业服务</v-tab>
-					<!-- <v-tab :value="10">11.白蚁防治和质量责任承担</v-tab> -->
-					<!-- <v-tab :value="10">11.预售节能环保</v-tab> -->
-					<v-tab :value="11">12.信息公开</v-tab>
-					<v-tab :value="12">13.预售行为承诺</v-tab>
+					<v-tab :value="10">11.预售行为承诺</v-tab>
+					<v-tab :value="11">12.附件</v-tab>
 					
 				</v-tabs>
 			</div>
@@ -27,7 +30,7 @@
 						<!-- 活动 -->
 					<div class="modules-div">
 						<v-card flat>
-						<!-- <div class="bit-title"><bit-title title="活动"></bit-title></div> -->
+						
 						<div class="modules-content" style="margin-top: 20px;">
 							<v-card outlined>
 								<v-card-text class="pa-2 pb-3 pt-1">
@@ -46,11 +49,11 @@
 			
 			<!-- 企业 -->
 			<div class="pa-2 paddingbox" v-show="Step == 1">
-				<kaifaqiye :ywbh="ywbh" :ywdy="ywdy"  :data="kaifaqiye"  :fr='fr' :dlr='dlr' :fzr='fzr'></kaifaqiye>
+				<kaifaqiye :ywbh="ywbh" :canEdit='canEdit' :ywdy="ywdy"  :data="kaifaqiye"  :fr='fr' :dlr='dlr' :fzr='fzr'></kaifaqiye>
 			</div>
 			<!-- 项目 -->
 			<div class="pa-2 paddingbox" v-show="Step == 2">
-				<xiangmu :ywbh="ywbh" :ywdy="ywdy" :data="ywData"></xiangmu>
+				<xiangmu :ywbh="ywbh" :canEdit='canEdit' :ywdy="ywdy" :data="ywData"></xiangmu>
 			</div>
 			<!-- 幢 -->
 			<div class="pa-2 paddingbox" v-show="Step == 3">
@@ -63,12 +66,12 @@
 		
 			<!-- 6.销售计划 -->
 			<div class="pa-4 paddingbox" v-show="Step == 5">
-				<xsfa :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></xsfa>
+				<cqxsfa :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
 			</div>
 
 			<!-- 7.抵押 -->
 			<div class="pa-2 paddingbox" v-show="Step == 6">
-				<dyqk  ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></dyqk>
+				<cqdyqk  ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></cqdyqk>
 			</div>
             <!-- 价格备案情况 -->
 			<div class="pa-4 paddingbox" v-show="Step == 7">
@@ -85,78 +88,54 @@
 				<wuyefuwu :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData" :wyfwqy='wyfwqy' :wybabm='wybabm' :wyxpqy='wyxpqy' ></wuyefuwu>
 			</div>
 
-			<!-- 11.预售节能环保 -->
-			<!-- <div class="pa-4 paddingbox" v-show="Step == 10">
-				<jieneng :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData"  ></jieneng>
-			</div> -->
+
+			<div class="pa-2 paddingbox" v-show="Step == 10">
+				<v-form ref="form" lazy-validation>
+						<div class="modules-div">
+							<v-card flat>
+							<div class="bit-title"><bit-title title="预售行为承诺"></bit-title></div>
+							<div class="modules-content">
+								<v-card outlined>
+									<v-card-text class="pa-2 pb-3 pt-1">
+										<span style="color: forestgreen;">
+											<p>1、本方案各项内容申报属实，并严格履行本方案中的各项内容。如方案内容发生变更，本公司将按规定向当地房地产交易监督管理部门办理备案。</p>
+											<p>2、严格遵守国家法律法规，合法、诚信经营，公平公正公开销售商品房；不捏造、散布涨价信息、虚假宣传等方式恶意炒作、哄抬房价，扰乱市场秩序。</p>
+											<p>3、有序接待到访客户，不集中组织购房人登记办卡，不集中组织开盘活动，避免引起购房现场排长队和秩序混乱。</p>
+											<p>4、未取得商品房预售许可证，不以认购、预订、排号、发卡等方式向买受人收取定金、预订款、诚意金等费用，不擅自销售商品房；不采取任何形式变相收款、落位、锁房；不以存款证明、冻结资金等强制资金限制作为看房条件。</p>
+											<p>5、自取得商品房预售许可证10日内在销售现场醒目位置公示房源信息，并一次性公开销售全部房源，不捂盘惜售或囤积房源，不预留关系房源、内部房源；收取购房者预定款性质费用时，按照可销售房源与需求购房者1：1的比例确定交款购房户数，不高于可售房源数量收取购房者预定款性质费用。</p>
+											<p>6、在 年 月 日前（应在开盘时间前3日），按照价格主管部门的规定，制作每幢预售商品房面积价格公示栏，并在销售现场公示每套预售商品房的建面、套面销售价格，以及与商品房价格密切相关的因素。严格按照不高于在主管部门备案的“一房一价”价格销售商品房，不自行或委托第三方收取除房价款外的“会员费”“团购费”“信息咨询费”“茶水费”“指标费”等其他任何费用。</p>
+											<p>7、采取公平公正公开的方式销售商品房，不强制要求购房人一次性付款或一次性付款优先选房，不按首付款支付比例高低差别化安排客户选房顺序，不拒绝购房人正常使用住房公积金或商业个人贷款购房；不强制要求购房人在购买商品房时一并购买车位及地下室或签订房屋装修合同等捆绑搭售行为。</p>
+											<p>8、不采取返本销售或者变相返本销售的方式销售商品房，不采取售后包租或者变相售后包租的方式销售未竣工商品房。</p>
+											<p>9、本公司或委托的销售代理机构不在企业内部系统、互联网平台、网络自媒体、APP软件、销售现场等发布任何与中小学入学资格相关的广告宣传，不出现“名校”“学区房”“学位房”“学府房”“指标房”等词语。在商品房销售过程中，不以任何方式与商品房买受人签订或约定中小学入读协议。</p>
+											<p>10、每幢预售商品住房中若有自留商品住房的，将在备注栏中明确房屋数量和用途，自留房源数原则上不得超过办理预售总房源的10%，自留房源在办理新建房屋首次登记前，不对外进行销售。</p>
+											<p>11、在售房现场主动公示房地产管理部门批准的预售商品房幢号、套数和面积，并进行购房风险提示，欢迎群众举证举报，加强公司内部审计，规范公司人员从业行为。</p>
+											<p>若违背以上承诺，自愿接受暂停网上签约、暂缓后续项目预售许可办理等行政限制措施，并立即整改；若发现公司销售人员有违规行为，将对销售人员进行严厉处罚直至解除劳动合同，若发现代理销售的中介机构及人员有违规收取其他费用等违规行为，将解除代理协议，并与代理机构共同承担相应责任；发现违法行为的，及时移送有关机关查处。</p>
+											</span>
+											<v-row justify="center" align="center">
+											<v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意预售承诺相关协议']" required color="green">
+												<template v-slot:label>
+												<div @click.stop>
+													是否同意该预售行为承诺?
+												</div>
+												</template>
+											</v-checkbox>
+											</v-row>
+									</v-card-text>
+								</v-card>
+							</div>
+							</v-card>
+						</div>
+				</v-form>
+			</div>
 
 			<div class="pa-2 paddingbox" v-show="Step == 11">
-			<v-form ref="form" lazy-validation>
-					<div class="modules-div">
-						<v-card flat>
-						<div class="bit-title"><bit-title title="信息公开"></bit-title></div>
-						<div class="modules-content">
-							<v-card outlined>
-								<v-card-text class="pa-2 pb-3 pt-1">
-									<span style="color: forestgreen;">
-										<p>*按照规范要求做好预售现场相关信息对外公示，具体包括：</p>
-										<p>1.企业信息：开发企业营业执照、开发企业资质证书、代理销售的房地产经纪机构营业执照、物业服务企业营业执照等；</p>
-										<p>2.项目信息：土地使用权的不动产权证（国有土地使用权证）、项目规划总平图、公共配套设施情况；</p>
-										<p>3.批建批售信息：建设工程规划许可证、建筑工程施工许可证、商品房预售许可证或商品房现售备案证、商品房预售方案、预售资金监管协议；</p>
-										<p>4.物业管理信息：前期物业服务合同、临时管理规约、物业服务收费标准；</p>
-										<p>5.房源信息：房屋坐落（楼栋号、房号），建筑面积（套内、公摊），规划用途，发改委批复的“一房一价”表（如有），挂牌销售价格、优惠政策，房源动态销售情况（待售、订购、已备案、查封/抵押）；</p>
-										<p>6.装修信息：材料及设备的品牌、型号、等级等；</p>
-										<p>7.其他：商品房买卖合同文本、商品房销售管理办法、城市商品房预售管理办法、项目不利因素、代收代付项目（标准及收费依据）以及其他应公示的信息等。</p>
-										</span>
-								</v-card-text>
-							</v-card>
-						</div>
-						</v-card>
-					</div>
-			</v-form>
-		</div>
-
-		<div class="pa-2 paddingbox" v-show="Step == 12">
-			<v-form ref="form" lazy-validation>
-					<div class="modules-div">
-						<v-card flat>
-						<div class="bit-title"><bit-title title="预售行为承诺"></bit-title></div>
-						<div class="modules-content">
-							<v-card outlined>
-								<v-card-text class="pa-2 pb-3 pt-1">
-									<span style="color: forestgreen;">
-										<p>1、本方案各项内容申报属实，并严格履行本方案中的各项内容。如方案内容发生变更，本公司将按规定向当地房地产交易监督管理部门办理备案。</p>
-										<p>2、严格遵守国家法律法规，合法、诚信经营，公平公正公开销售商品房；不捏造、散布涨价信息、虚假宣传等方式恶意炒作、哄抬房价，扰乱市场秩序。</p>
-										<p>3、有序接待到访客户，不集中组织购房人登记办卡，不集中组织开盘活动，避免引起购房现场排长队和秩序混乱。</p>
-										<p>4、未取得商品房预售许可证，不以认购、预订、排号、发卡等方式向买受人收取定金、预订款、诚意金等费用，不擅自销售商品房；不采取任何形式变相收款、落位、锁房；不以存款证明、冻结资金等强制资金限制作为看房条件。</p>
-										<p>5、自取得商品房预售许可证10日内在销售现场醒目位置公示房源信息，并一次性公开销售全部房源，不捂盘惜售或囤积房源，不预留关系房源、内部房源；收取购房者预定款性质费用时，按照可销售房源与需求购房者1：1的比例确定交款购房户数，不高于可售房源数量收取购房者预定款性质费用。</p>
-										<p>6、在 年 月 日前（应在开盘时间前3日），按照价格主管部门的规定，制作每幢预售商品房面积价格公示栏，并在销售现场公示每套预售商品房的建面、套面销售价格，以及与商品房价格密切相关的因素。严格按照不高于在主管部门备案的“一房一价”价格销售商品房，不自行或委托第三方收取除房价款外的“会员费”“团购费”“信息咨询费”“茶水费”“指标费”等其他任何费用。</p>
-										<p>7、采取公平公正公开的方式销售商品房，不强制要求购房人一次性付款或一次性付款优先选房，不按首付款支付比例高低差别化安排客户选房顺序，不拒绝购房人正常使用住房公积金或商业个人贷款购房；不强制要求购房人在购买商品房时一并购买车位及地下室或签订房屋装修合同等捆绑搭售行为。</p>
-										<p>8、不采取返本销售或者变相返本销售的方式销售商品房，不采取售后包租或者变相售后包租的方式销售未竣工商品房。</p>
-										<p>9、本公司或委托的销售代理机构不在企业内部系统、互联网平台、网络自媒体、APP软件、销售现场等发布任何与中小学入学资格相关的广告宣传，不出现“名校”“学区房”“学位房”“学府房”“指标房”等词语。在商品房销售过程中，不以任何方式与商品房买受人签订或约定中小学入读协议。</p>
-										<p>10、每幢预售商品住房中若有自留商品住房的，将在备注栏中明确房屋数量和用途，自留房源数原则上不得超过办理预售总房源的10%，自留房源在办理新建房屋首次登记前，不对外进行销售。</p>
-										<p>11、在售房现场主动公示房地产管理部门批准的预售商品房幢号、套数和面积，并进行购房风险提示，欢迎群众举证举报，加强公司内部审计，规范公司人员从业行为。</p>
-										<p>若违背以上承诺，自愿接受暂停网上签约、暂缓后续项目预售许可办理等行政限制措施，并立即整改；若发现公司销售人员有违规行为，将对销售人员进行严厉处罚直至解除劳动合同，若发现代理销售的中介机构及人员有违规收取其他费用等违规行为，将解除代理协议，并与代理机构共同承担相应责任；发现违法行为的，及时移送有关机关查处。</p>
-										</span>
-										<v-row justify="center" align="center">
-										  <v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意预售承诺相关协议']" required color="green">
-										    <template v-slot:label>
-										      <div @click.stop>
-										        是否同意该预售行为承诺?
-										      </div>
-										    </template>
-										  </v-checkbox>
-										</v-row>
-								</v-card-text>
-							</v-card>
-						</div>
-						</v-card>
-					</div>
-			</v-form>
-		</div>
+				<template v-if='zjlbData.length>0'>
+					<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+				</template>
+			</div>
 
 
-		<div class="classbts">
+		<div class="classbts" >
 			<div class="btn-div">
 				<v-row justify="center">
 					<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
@@ -174,8 +153,8 @@
 
 <script>
 import { nameExit } from '@/pages/apply/name';
-import xsfa from '@/components/yushou/xsfa.vue';
-import dyqk from '@/components/yushou/dyqk.vue';
+import cqxsfa from '@/components/yushou/cqxsfa.vue';
+import cqdyqk from '@/components/yushou/cqdyqk.vue';
 import kaifaqiye from '@/components/yushou/kaifaqiye.vue';
 import xiangmu from '@/components/yushou/xiangmu.vue';
 //import upLoad from '@/components/uploads/zjdata';
@@ -185,9 +164,10 @@ import zijin from '@/components/yushou/zijin';
 import wuyefuwu from '@/components/yushou/wuyefuwu';
 //import jieneng from '@/components/yushou/jieneng';
 import jiagebeian from '@/components/yushou/jiagebeian';
-import Vue from 'vue'
+import upLoad from '@/components/uploads/zjdata';
+
 export default {
-	components: { kaifaqiye,xiangmu,zhuang,jingdu,xsfa,zijin,wuyefuwu,dyqk,jiagebeian},
+	components: { kaifaqiye,xiangmu,zhuang,jingdu,cqxsfa,zijin,wuyefuwu,cqdyqk,jiagebeian,upLoad},
     name:'xiaoshoufangan',
 	data(){
 		return {
@@ -237,35 +217,33 @@ export default {
 				zjlb:"统一社会信用代码",
 				js:"住建/房管"
 			},
-			checkbox:''
+			checkbox:'',
+
+			zjlbData:[],
+			canEdit:true,
 		}
 	},
 	async mounted(){
+		this.ifShow = true
 		this.$loading.show();
         this.ywbh = this.$route.query.ywbh
+		this.getfujian()
 		await this.getYwdy()
 		await this.getDanwei()
 		await this.init()
-		await this.xzqhByBdcdyh(this.hdjdydm)
-		await this.getZjjgxxByZh1Info()
-
-		this.ifShow = false
+		
 	},
 	methods:{
 		init(){
-			
 			//先获取业务定义
 			return new Promise((reslove,reject)=>{
 				this.$loading.show()
-				 
-			
 				//再获取详情
 				this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
-					this.ifShow = true
 					this.ywxh = res.ywxh;
 					this.ywbh = res.ywbh;
 					this.ywData  =  res
-                    console.log(this.ywData)
+                    console.log('aaaaa')
 					//开发企业页签数据处理
 					let showfzr = false
 					let showfr = false
@@ -308,9 +286,8 @@ export default {
 						this.kaifaqiye.grxx.push(this.dlr)
 					}
 					
-					//幢数据处理
-					this.hdjdydm = this.ywData.jd_f.zhlist[0].hlist[0].hdjdydm
 					
+				    this.ifShow = false
 					this.$loading.hide()
 					reslove()
 				})
@@ -344,55 +321,29 @@ export default {
 				})
 			})
 		},
-		//获取省市县
-		 xzqhByBdcdyh(bdcdjdydm){
-			return new Promise((reslove,reject)=>{
-                this.$loading.show()
-				this.$api.xzqhByBdcdyh({bdcdyh:bdcdjdydm}).then(res=>{
-						if(this.ywData.jd_f.qx&&this.ywData.jd_f.qx.length==6&&typeof +this.ywData.jd_f.qx == 'number'){
-							this.ywData.jd_f.sheng = this.ywData.jd_f.qx.substring(0,2)+'0000';
-							this.ywData.jd_f.shi = this.ywData.jd_f.qx.substring(0,4)+'00';
-							this.ywData.jd_f.qx = this.ywData.jd_f.qx.substring(0,6)+'';
-						}else{
-							this.ywData.jd_f.sheng = res.sh1dm?res.sh1dm:'';
-							this.ywData.jd_f.shi = res.sh2dm?res.sh2dm:'';
-							this.ywData.jd_f.qx = res.qxdm?res.qxdm:'';
-						}
-					
-					reslove()
-					this.$loading.hide()
+		//获取附件列表
+		getfujian(){
+			this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async res => {
+					this.zjlbData = res.total;
 				})
-			})
-			
 		},
-		
-        //获取资金监管协议
-		getZjjgxxByZh1Info(){
-			return new Promise((reslove,reject)=>{
-                let sendPost={
-				"dwqch": this.grInfo.dwinfo.dwqch,
-				"zxh":this.ywData.jd_f.zhlist[0].zxh,
-				"zl":this.ywData.jd_f.zhlist[0].zl,
-			}
-			this.$loading.show()
-			 this.$http.post("getZjjgxxByZh1Info", sendPost).then(async res => {
-				console.log("读取资金监管参数=====res",res);
-				if(res){
-					this.ywData.jd_f.zjjgyhqch = res.zjjgyhqch;
-					this.ywData.jd_f.jgzjzh = res.jgzjzh;
-					this.ywData.jd_f.jgxybh = res.jgxybh;
-				}
-				reslove()
-				this.$loading.hide();
-				})
-			})
-			
-		},
+
+      
+		//提交管理部门
 		submitFn(){
-
+			this.saveFn(()=>{
+                this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+					await this.$loading.hide();
+					await this.$message.success('提交成功!');
+					this.$bit.router.replace('/index');
+				})
+			})
+            
 		},
 
-		async saveFn(){
+		async saveFn(callback){
+			
+			//传回调是为了提交管理部门时先执行保存方法
 			 this.$loading.show()
 			 
 			 //判断是否存在以下三中企业
@@ -409,28 +360,27 @@ export default {
 			  if(dw.indexOf('住建/房管')<0){
 				 this.ywData.jd_gr.push(this.wyxpqy)
 			 }
+			
+			//先修改价格备案情况数据格式
             if(this.$refs.jiagebeian){
 				 this.$refs.jiagebeian.savezhuang()
 			}
-            if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxFn){
-				await this.$refs.dyqk.saveYsxkdyxxFn().then(async res=>{
-					await this.$api.saveData(this.ywData).then(async res => {
-						await this.init()
-						this.ifShow = false
-					}).catch(async err => {
-						await this.$loading.hide();
-						this.ifShow = false
-					});
-				})
-			}else{
+            
+			await this.$refs.dyqk.saveYsxkdyxxFn().then(async res=>{
 				await this.$api.saveData(this.ywData).then(async res => {
-					await this.init()
-					this.ifShow = false
-				}).catch(async err => {
-					await this.$loading.hide();
-					this.ifShow = false
-				});
-			}
+					if(typeof callback === "function"){
+						callback()
+					}
+					else{
+						this.ifShow = true
+						
+						this.init()
+						
+						
+					}
+				})
+			})
+			
 			 
 		},
 	}
@@ -446,9 +396,9 @@ export default {
 		margin-right: auto;
 		width: 100%;
 		bottom: 0px;
-		z-index:1000;
+		z-index:0;
 	}
-	overflow-y: scroll;
+	
 	margin-top: 30px;
 	margin-bottom: 100px;
 	background-color: white;

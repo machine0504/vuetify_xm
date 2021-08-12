@@ -24,10 +24,12 @@ const JYZXZ_LIST_NO = [];
 //禁止抵押财产转让
 const JZDYCCZR_LIST = ['体验区','盐城'];
 const JZDYCCZR_LIST_NO = [];
-
 //显示万元
 const WY_LIST = ['体验区','全部'];
 const WY_LIST_NO = ['北海'];
+//ES配置
+const ES_LIST = ['宝鸡','北海','连云港','邢台','铜陵','盐城'];
+const ES_LIST_NO = [];
 
 //================//
 //===== 方法 =====//
@@ -108,8 +110,14 @@ const showWY = ()=>{
 		return false;
 	}
 }
-
-
+//ES配置
+const showES = ()=>{
+	if(containVersionTypeFn(ES_LIST,ES_LIST_NO)){
+		return true;
+	}else{
+		return false;
+	}
+}
 
 
 export default{
@@ -119,5 +127,6 @@ export default{
 	showEMS,
 	showJYZXZ,
 	showJZDYCCZR,
-	showWY
+	showWY,
+	showES
 }

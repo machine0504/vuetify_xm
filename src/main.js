@@ -61,6 +61,9 @@ Vue.use(confirm)
 //引入身份证上传组件
 import idcardUpload from './components/idcardupload/index'
 Vue.use(idcardUpload)
+//引入发送验证码上传组件
+import sendCode from './components/sendcode/index'
+Vue.use(sendCode)
 
 //引入message组件
 import Message from './components/Message'

@@ -12,33 +12,18 @@
                     {{ item.xzhbqfs }}元
                     </v-col>
                 </v-row>
-                <!-- 2021.07.31李祥说延安演示 -->
-                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-if="jgzt">
-                    <v-col cols="7" class="text-left">
-                         监管资金：
-                    </v-col>
-                    <v-col cols="5" class="text-right">
-                        {{ cjjg }}元
-                    </v-col>
-                </v-row>
-                <!-- ... -->
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                     <v-col cols="5" class="text-left" style="color:#c0c0c0;">
                     合计：
                     </v-col>
                     <v-col cols="7" class="text-right" style="color:#c0c0c0;">
-                    <!-- 2021.07.31李祥说延安演示完再放开 -->
-                    <!-- {{ chenShouZongJi }}元 -->
-                    {{jgzt?(Number(chenShouZongJi)+Number(cjjg)).toFixed(2):chenShouZongJi}}元
-                    <!-- ... -->
+                    {{ chenShouZongJi }}元
                     </v-col>
                 </v-row>
 
                 <v-col class="pa-8" cols="12" align="center" justify="center">
                     <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" style="width:100%" outlined color="#3198df">税款申报</v-btn>
-                    <!-- 2021.07.31李祥说延安演示完再放开 -->
-                    <v-btn v-else-if="keZhiFuCS" @click="submit1('chengShouFang')"  style="width:100%" outlined color="#3198df">支付{{jgzt?Number(zhiFuJinErCSF)+Number(cjjg):zhiFuJinErCSF}}元</v-btn>
-                    <!-- ... -->
+                    <v-btn v-else-if="keZhiFuCS" @click="submit1('chengShouFang')"  style="width:100%" outlined color="#3198df">支付{{zhiFuJinErCSF}}元</v-btn>
                 </v-col>
             </template>
         </v-alert>
@@ -69,18 +54,13 @@
                 </v-col>
             </template>
         </v-alert>
-        <!-- 2021.07.31李祥说延安演示完再放开 -->
-        <v-row v-if="versionType.indexOf('宝鸡')!=-1&&lb.indexOf('测试')==-1" cols="12" align="center" justify="center">
+        <v-row v-if="isBaoJi" cols="12" align="center" justify="center">
             <v-btn style="width:70%" @click="BJBanShui()" outlined color="#F0AD4E">在线办税</v-btn>
         </v-row>
-        <!-- ... -->
         <v-row cols="12">
-            <!-- 2021.07.31李祥说延安演示 -->
             <v-col style="color:#c0c0c0;" cols="6">总金额</v-col>
             <!-- <v-col cols="6" align="end">{{zje}}元</v-col> -->
-            <!-- <v-col cols="6" align="end">{{jgzt?Number(allList.zfzje)+Number(cjjg):allList.zfzje}}元</v-col> -->
-            <v-col cols="6" align="end">{{jgzt?Number(zje)+Number(cjjg):allList.zfzje}}元</v-col>
-            <!-- ... -->
+            <v-col cols="6" align="end">{{allList.zfzje}}元</v-col>
         </v-row>
         <v-row cols="12">
             <v-col style="color:#F0AD4E;font-size: 14px;" align="left">{{allList.zjjgxx}}</v-col>
@@ -238,13 +218,10 @@ export default {
         shengBaoYwbh:null,
         ywdy:{},
         chenShouNames:"",//买方姓名
-        zhuanRangNames:"",//卖方姓名
-        //2021.07.31李祥说延安演示
-        jgzt:false,
-        cjjg:0,
-        versionType:window.baseConfig.versionType,
-        lb:window.baseConfig.lb
-        //
+        zhuanRangNames:"",//卖方姓名,
+        //税款申报避免重复点击
+        skClick:true
+
 
         
     };
@@ -271,8 +248,7 @@ export default {
   },
 watch: {
     zje(nVal, oVal) {
-        // this.zjeCN = this.$bit.digitUppercase(this.zje)
-        this.zjeCN = this.$bit.digitUppercase(this.jgzt?Number(this.zje)+Number(this.cjjg):this.zje)
+        this.zjeCN = this.$bit.digitUppercase(this.zje)
     }
 },
   async created() {
@@ -290,19 +266,6 @@ watch: {
     }
     this.ywxh = this.$route.query.ywxh;
     this.ywbh = this.$route.query.ywbh;
-    //2021.07.31李祥说延安演示-点击接口立即支付
-     if( (window.baseConfig.versionType.indexOf('宝鸡')!=-1||window.baseConfig.versionType.indexOf('邢台')!=-1)&&window.baseConfig.lb.indexOf('测试')!=-1){
-        await this.$http.post('/yanAnShowTest/queryZjjgInfo',{
-            key:"yanAnShow",
-            ywbh:this.ywbh
-        }).then(res=>{
-            if(res.jgzt){
-                this.jgzt=res.jgzt
-                this.cjjg=res.cjjg
-            }
-        })
-      }
-    //
     this.getPayList();
   },
   async mounted() { 
@@ -348,13 +311,21 @@ watch: {
         this.$bit.router.push('/goThreePage',{payUrl: url});
     },
     goTaxDeclaration(){
-        Vue.prototype.$loading.show();
-        this.$http.post('/sfzj/taxDeclaration', { ywbh: this.shengBaoYwbh }).then(res => {
-            console.log('Confirm');
-            console.log(res);
-            Vue.prototype.$loading.hide();
-            this.getPayList();
-        });
+        if(this.skClick){
+            this.skClick=false
+            Vue.prototype.$loading.show();
+            this.$http.post('/sfzj/taxDeclaration', { ywbh: this.shengBaoYwbh }).then(res => {
+                console.log('Confirm');
+                console.log(res);
+                Vue.prototype.$loading.hide();
+                this.getPayList();
+                this.skClick=true
+            });
+        }else{
+            this.$confirm('请不要重复点击!',[{
+                text:'知道了'
+            }])
+        }
     },
     async getPayList() {
         Vue.prototype.$loading.show();
@@ -556,19 +527,7 @@ watch: {
             this.selectModel = "jianhang";//默认选中一个银行
             this.sheet_tl = !this.sheet_tl;
         }else{
-            //2021.07.31李祥说延安演示-点击接口立即支付
-            if( (window.baseConfig.versionType.indexOf('宝鸡')!=-1||window.baseConfig.versionType.indexOf('邢台')!=-1)&&window.baseConfig.lb.indexOf('测试')!=-1){
-                await this.$http.post('/yanAnShowTest/updateSfzjslSfzztHasPaid',{
-                    key:"yanAnShow",
-                    ywbh:this.ywbh
-                }).then(res=>{
-                    this.$message.success('支付成功')
-                })
-            }else{
-                this.pay1(peopleType);
-            }
-            // 原代码
-            // this.pay1(peopleType);
+            this.pay1(peopleType);
         }
 
         

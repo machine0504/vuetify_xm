@@ -201,7 +201,8 @@ export default {
 			let getData = {
 				rows: this.pageData.pageSize,
 				page: this.pageData.currPageNo,
-				type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 ? '' : 'company',
+				//type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 ? '' : 'company',
+				type:1,
 				query: { ...this.searchData }
 			};
 			await this.$api
@@ -359,7 +360,7 @@ export default {
 		},
 		//详情
 		async goDetailFn(item) {
-			if(item.llywmc.indexOf('测绘成果备案新建') != -1&&item.hdmc=='申请'){
+			if(item.llywmc.indexOf('测绘成果备案新建') != -1){
         this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.ywmcxh });
 			}else{
         await this.$loading.show();
@@ -372,7 +373,28 @@ export default {
 				}else if(item.llywmc.indexOf('资金监管付款')!=-1){
 					this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if (item.llywmc.indexOf('预售许可') != -1) {
-					this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					if(item.sjywmc.indexOf('单位管理')!=-1){
+                         	await this.$loading.hide()
+					        this.$bit.router.push('/detail_dwgl', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					}else if(item.sjywmc.indexOf('价格会商')!=-1){
+						    await this.$loading.hide()
+					        this.$bit.router.push('/detail_jghs', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					}else if(item.sjywmc.indexOf('项目管理')!=-1){
+						    await this.$loading.hide()
+					        this.$bit.router.push('/detail_xmgl', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					}else if(item.sjywmc.indexOf('进度勘察')!=-1){
+						    await this.$loading.hide()
+					        this.$bit.router.push('/detail_jdck', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					}
+					else{
+                        	this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					}
+				}else if (item.llywmc.indexOf('项目管理') != -1) {
+					await this.$loading.hide()
+					this.$bit.router.push('/detail_xmgl', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+				}else if (item.llywmc.indexOf('预售方案') != -1) {
+					await this.$loading.hide()
+					this.$bit.router.push('/detailXiaoShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {
 					this.$bit.router.push('/detailys_jsjd', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 				} else if (item.llywmc.indexOf('幢价格会商') != -1) {

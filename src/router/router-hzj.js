@@ -162,6 +162,31 @@ export default [
 		}
 	},
 	{
+		path: '/detail_xmgl',
+		name: 'detail_xmgl',
+		component: () => import('@/pages/detail/detail_xmgl'),
+		meta: {
+			
+			auth: true
+		}
+	},
+	{
+		path: '/list_xmgl',
+		name: 'list_xmgl',
+		component: ( ) => import( '@/pages/list/list_xmgl.vue' ),
+		meta: {
+			auth: true
+		}
+	},
+	{
+		path: '/list_dwgl',
+		name: 'list_dwgl',
+		component: ( ) => import( '@/pages/list/list_dwgl.vue' ),
+		meta: {
+			auth: true
+		}
+	},
+	{
 		path: '/goThreePage',
 		name: 'goThreePage',
 		component: () => import('@/pages/pay/goThreePage')
@@ -169,7 +194,7 @@ export default [
 	{
 		path: '/housesDetail',
 		name: 'housesDetail',
-		component: () => import('../pages/user/tranfer/housesDetail'),
+		component: () => import('../pages/user/tranfer/housesDetail3'),
 		// meta: {
 		// 	keepAlive: true,
 		// 	auth: true
@@ -224,6 +249,16 @@ export default [
 		path: '/apply_clf_fb',
 		name: 'apply_clf_fb',
 		component: ( ) => import( '@/pages/apply/apply_clf_fb.vue' ),
+	},
+	{
+		path: '/list_jghs',
+		name: 'list_jghs',
+		component: ( ) => import( '@/pages/list/list_jghs.vue' ),
+	},
+	{
+		path: '/list_jdck',
+		name: 'list_jdck',
+		component: ( ) => import( '@/pages/list/list_jdck.vue' ),
 	}
 	
 ] 

@@ -3,7 +3,7 @@
 		<v-row no-gutters>
       <v-col cols="12">
         <v-form>
-          <v-img v-if="isYancheng" @click="test" src="../../assets/bannerYanCheng3.png" width="100%" :height="height"></v-img>
+          <v-img v-if="isYancheng" @click="test" src="../../assets/bannerYanCheng6.png" width="100%" :height="height"></v-img>
           <v-img v-else @click="test" src="../../assets/banner.png" width="100%" :height="height"></v-img>
           <v-row>
             <v-col
@@ -110,7 +110,7 @@
               <span class="icon-text">拆迁安置房办证</span>
             </v-col>
             <!-- 查询图标 -->
-						<template v-if="versionType.indexOf('铜陵')!=-1||versionType.indexOf('盐城')!=-1||versionType.indexOf('北海')!=-1||versionType.indexOf('宝鸡')!=-1||versionType.indexOf('连云港')!=-1">
+						<template v-if="$bitconfig.showES()">
 							<v-col
 							  :cols="cols"
 							  align="center"
