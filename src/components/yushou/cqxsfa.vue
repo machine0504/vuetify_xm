@@ -40,40 +40,43 @@
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled auto-grow clearable v-model="zh.lh"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled auto-grow clearable v-model="zh.zl"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="开盘日期" date auto-grow placeholder="请选择日期" v-model="zh.kprq"></bit-date></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘地点" clearable v-model="zh.kpdd"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="开盘日期" :disabled="!canEdit" date auto-grow placeholder="请选择日期" v-model="zh.kprq"></bit-date></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘地点" :disabled="!canEdit" clearable v-model="zh.kpdd"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="选房方式" :items="xiaoshou" item-text="text" item-value="value"></bit-select>
+									<bit-select :disabled="!canEdit" label="选房方式" :items="xiaoshou" v-model="zh.xffs" item-text="text" item-value="value"></bit-select>
 								</v-col>
+								<!-- <v-col class="pa-0 px-2" cols="12" sm="12" v-if="zh.xffs!='刚需优先'&&zh.xffs!='先到先得'" @change='changexffs' md="6" lg="4"><bit-input label="自定义选房方式" auto-grow :disabled="!canEdit"  clearable ></bit-input></v-col> -->
+								
 							</v-row>
 							<!-- 销售企业 -->
 							<div class="modules-div">
 								<div class="bit-title">
 									<bit-title title="销售企业">
 										<template slot="btn">
-											<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="xsqyAddFn(zh)"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+											<v-btn title="添加" v-if='canEdit' class="add-btn px-0 " depressed text color="primary" @click="xsqyAddFn(zh)"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 										</template>
 									</bit-title>
 								</div>
 								<div v-for="(xsqy,index1) in data.jd_gr" :key="'indexxsqy_' + index1" :style="{marginTop:index1>0?'12px':''}">
 									<v-card outlined v-if="(xsqy.dwlb=='自销企业'||xsqy.dwlb=='代销企业')&&xsqy.xsxx[0]&&xsqy.xsxx[0].zhdjdydm==zh.zhdjdydm">
 										<div class="del-btn-div">
-											<v-btn title="移除" class="del-btn" depressed text color="error" @click="xsqyDelFn(xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+											<v-btn title="移除" v-if='canEdit' class="del-btn" depressed text color="error" @click="xsqyDelFn(xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 										</div>
 										<v-card-text class="pa-2 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select label="销售方式" noDefault :items="cqxsfs" item-text="text" item-value="value" v-model="xsqy.xsfs" @change="xsfsChangeFn($event,xsqy)"></bit-select>
+													<bit-select label="销售方式" :disabled="!canEdit" noDefault :items="cqxsfs" item-text="text" item-value="value" v-model="xsqy.xsfs" @change="xsfsChangeFn($event,xsqy)"></bit-select>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" auto-grow clearable v-model="xsqy.dwqch"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业信用代码" auto-grow clearable v-model="xsqy.zjhm"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" auto-grow clearable  v-model="xsqy.dz"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" auto-grow clearable v-model="xsqy.lxdh"></bit-input></v-col>
+												
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" auto-grow :disabled="!canEdit" clearable v-model="xsqy.dwqch"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业信用代码" :disabled="!canEdit" auto-grow clearable v-model="xsqy.zjhm"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" :disabled="!canEdit" auto-grow clearable  v-model="xsqy.dz"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" :disabled="!canEdit" auto-grow clearable v-model="xsqy.lxdh"></bit-input></v-col>
 												<template v-for="(grxx,indexfddbr) in xsqy.grxx">
 													<template v-if="grxx.grlb=='法定代表人'">
-															<v-col :key="'indexfddbr1_'+indexfddbr" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法人代表全称" auto-grow clearable v-model="grxx.grqch"></bit-input></v-col>
-															<v-col :key="'indexfddbr2_'+indexfddbr" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法人代表身份证号码" auto-grow clearable v-model="grxx.zjhm"></bit-input></v-col>
-															<v-col :key="'indexfddbr3_'+indexfddbr" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法人代表电话号码" auto-grow clearable v-model="grxx.lxdh"></bit-input></v-col>
+															<v-col :key="'indexfddbr1_'+indexfddbr" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法人代表全称" :disabled="!canEdit" auto-grow clearable v-model="grxx.grqch"></bit-input></v-col>
+															<v-col :key="'indexfddbr2_'+indexfddbr" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法人代表身份证号码" :disabled="!canEdit" auto-grow clearable v-model="grxx.zjhm"></bit-input></v-col>
+															<v-col :key="'indexfddbr3_'+indexfddbr" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法人代表电话号码" :disabled="!canEdit" auto-grow clearable v-model="grxx.lxdh"></bit-input></v-col>
 													</template>
 												</template>
 											</v-row>
@@ -81,20 +84,20 @@
 												<div class="bit-title">
 													<bit-title title="销售负责人">
 														<template slot="btn">
-															<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="xsfzrAddFn(xsqy)"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+															<v-btn title="添加" v-if='canEdit' class="add-btn px-0 " depressed text color="primary" @click="xsfzrAddFn(xsqy)"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 														</template>
 													</bit-title>
 												</div>
 												<div v-for="(xsfzr,index2) in xsqy.grxx" :key="'indexxsfzr_' + index2" :style="{marginTop:index2>0?'12px':''}">
 													<v-card outlined v-if="xsfzr.grlb=='销售负责人'">
 														<div class="del-btn-div">
-															<v-btn title="移除" class="del-btn" depressed text color="error" @click="xsfzrDelFn(xsfzr,xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+															<v-btn title="移除" v-if='canEdit' class="del-btn" depressed text color="error" @click="xsfzrDelFn(xsfzr,xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 														</div>
 														<v-card-text class="pa-2 pb-3 pt-1">
 															<v-row class="pa-0 ma-0">
-																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="负责人全称" auto-grow clearable v-model="xsfzr.grqch"></bit-input></v-col>
-																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="负责人身份证号码" auto-grow clearable v-model="xsfzr.zjhm"></bit-input></v-col>
-																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="负责人电话号码" auto-grow clearable v-model="xsfzr.lxdh"></bit-input></v-col>
+																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="负责人全称" :disabled="!canEdit" auto-grow clearable v-model="xsfzr.grqch"></bit-input></v-col>
+																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="负责人身份证号码" :disabled="!canEdit" auto-grow clearable v-model="xsfzr.zjhm"></bit-input></v-col>
+																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="负责人电话号码" :disabled="!canEdit" auto-grow clearable v-model="xsfzr.lxdh"></bit-input></v-col>
 															</v-row>
 														</v-card-text>
 													</v-card>
@@ -117,7 +120,7 @@ import { nameExit } from '@/pages/apply/name';
 import addRess from '@/components/address/index.vue';
 
 export default {
-	name: 'xsfa',
+	name: 'cqxsfa',
 	props: {
 		data: {
 			type: Object,
@@ -125,6 +128,12 @@ export default {
 				return {};
 			}
 		},
+		canEdit:{
+            type:Boolean,
+            default:()=>{
+                return false
+            }
+        },
 		dwinfoData: {
 			type: Object,
 			default: () => {
@@ -150,7 +159,7 @@ export default {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			show:false,
 			cqxsfs:[{text:'自销',value:'自销'},{text:'代销',value:'代销'}],
-			xiaoshou:[{text:'刚需优先',value:'刚需优先'},{text:"先到先得",value:'先到先得'}]
+			xiaoshou:[{text:'刚需优先',value:'刚需优先'},{text:"先到先得",value:'先到先得'},{text:"其他",value:'其他'}]
 		};
 	},
 	watch: {},
@@ -169,9 +178,6 @@ export default {
 		validate() {
 			return this.$refs.form_xsfa.validate();
 		},
-		canEdit() {
-			return true;
-		},
 		//销售方式xsfsChangeFn
 		xsfsChangeFn(e,xsqy){
 			console.log('销售方式:',e,xsqy);
@@ -182,6 +188,11 @@ export default {
 				xsqy.dwlb = '自销企业';
 				xsqy.js = '自销企业';
 			}
+			this.$forceUpdate();
+		},
+		//选房方式改变
+		changexffs(){
+			console.log('aaaa')
 			this.$forceUpdate();
 		},
 		//销售企业添加
