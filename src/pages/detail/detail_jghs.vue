@@ -121,7 +121,7 @@
 
 	
 		<!-- 按钮 -->
-		<btn v-if='showbutton' ref="btn" :btnType="btnType"></btn>
+		<btn v-if='showbutton&&canEdit' ref="btn" :btnType="btnType"></btn>
 	</div>
 </template>
 

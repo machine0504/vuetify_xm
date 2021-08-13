@@ -1,0 +1,343 @@
+<template>
+	<div class='yewu-box'>
+		<template >
+			<div class="search-area" ref="searchRef">
+				<div class="search-div">
+					<div class="r" >
+						<template>
+							<bit-input class="search-input" v-model="searchData" auto-grow  placeholder="请输入..." clearable></bit-input>
+						</template>
+						
+					</div>
+				</div>
+			</div>
+			
+		</template>
+		<!-- 业务处理 -->
+		<bit-title  :title="titletext">
+			<template slot="btn">
+				<v-btn depressed text color="primary" @click="searchFn">
+					<v-icon size="18">mdi-refresh</v-icon>
+					<span style="line-height: 20px;">刷新</span>
+				</v-btn>
+			</template>
+		</bit-title>
+	
+		
+		<div class='table-div' v-tablePullLoading:[listLoad]="pullLoadingFn">
+			<v-card  class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
+				<v-card-text class="py-0">
+					<v-row>
+						<v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务名称" v-model="item.sjywmc" disabled></bit-input>
+						</v-col>
+						<v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
+						</v-col>
+						<v-col v-if="zt == 1" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务状态" v-model="item.hdmc" disabled></bit-input>
+						</v-col>
+						<!-- <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="权利人" v-model="item.qlr" disabled></bit-input>
+						</v-col> -->
+						<v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="合同号" v-model="item.htbh" disabled></bit-input>
+						</v-col>
+						<v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
+						</v-col>
+						<v-col v-if="(item.llywmc.indexOf('预售许可') > -1) || (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="项目坐落" v-model="item.zl" disabled></bit-input>
+						</v-col>
+					</v-row>
+				</v-card-text>
+				<v-card-actions class="d-flex justify-space-around">
+					<!-- 反馈界面时，不显示审核菜单 -->
+					<v-btn v-if="zt == 0" color="primary" @click.stop="shenpi(item)">{{item.hdmc}}</v-btn>
+					<v-btn color="primary" @click="detail(item)">详细</v-btn>
+					<!-- <v-btn color="primary" @click="goYwrz(item)">{{$CT.YWRZ}}</v-btn> -->
+					<v-btn color="primary" @click="goYwrz(item)">进度</v-btn>
+				</v-card-actions>
+			</v-card>
+		
+		</div>
+		<v-bottom-navigation  v-model="zt" @change="searchFn()" fixed color="blue lighten-1">
+			<v-btn>
+				<span>处理</span>
+				<v-icon>mdi-clipboard-arrow-right</v-icon>
+			</v-btn>
+			<v-btn>
+				<span>已办结业务</span>
+				<v-icon>mdi-clipboard-check</v-icon>
+			</v-btn>
+		</v-bottom-navigation>
+		<!-- 录入意见 -->
+		<v-dialog v-model="dialog" max-width="90%">
+			<v-card v-if="dialog">
+				<v-card-title class="headline">
+					{{click_item.bzmc}}
+					<v-btn icon color="red" absolute :right="true" @click="dialog = !dialog">
+						<v-icon>mdi-close</v-icon>
+					</v-btn>
+				</v-card-title>
+				<v-card-text>
+					<v-form ref="form" v-model="valid">
+						<text-area-auto-complete :rules="validateRules.NOEmpty" label="请选择或输入意见内容" v-model="yjnr" :history.sync="yjnrList" />
+					</v-form>
+				</v-card-text>
+				<v-card-actions>
+					<v-spacer></v-spacer>
+					<v-btn  color="red lighten-4" rounded
+					 @click="huitui(click_item)">
+						回退
+					</v-btn>
+					<v-btn  color="blue lighten-4" rounded @click="tijiao(click_item)">
+						提交
+					</v-btn>
+				</v-card-actions>
+			</v-card>
+		</v-dialog>
+	</div>
+</template>
+
+<script>
+	import validateRules from '@/common/validate-rules'
+	
+	import TextAreaAutoComplete from '@/components/history/TextAreaAutoComplete'
+
+	export default {
+        name:'yewuliucheng',
+		components: {
+			TextAreaAutoComplete
+		},
+		data: () => ({
+			versionType:window.baseConfig.versionType,
+		
+	
+			ywbh: "",
+			zt: 0,
+			
+			yewuItems: [],
+			searchData:"",
+			dialog: false,
+			click_item: {}, //选中某行进行处理
+			yjnr: "", //意见内容
+			
+			
+			yjnrList: [],
+			valid: false,
+			validateRules: {
+				...validateRules
+			},
+			grInfo: {},
+			isShowHtbh:false,
+			isYSShowHtbh:false,
+			isXmmcShow:false,
+
+           
+            shifouguidang:false,
+            pageInfo:{
+                currPageNo : 1,
+				pageSize : 20,
+            },
+
+            titletext:'业务处理',
+            listLoad:true,
+		}),
+		created() {
+			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			this.ywxh = this.$route.query.ywxh;
+		    this.searchFn()
+		},
+		computed: {
+
+		},
+		methods: {
+            //搜索时点击的方法
+            searchDataFn(){
+                this.$loading.show()
+			    this.pageInfo={
+                    currPageNo : 1,
+				    pageSize : 20,
+                }
+                this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, zt:this.zt,}).then(res=>{
+                    this.$loading.hide()
+                    if(this.pageInfo.currPageNo==1){
+                        this.yewuItems = res.rows
+                    }else{
+                        this.yewuItems = [...this.yewuItems,res.rows]
+                    }
+                })
+            },
+            //滚动时列表查询
+            pullLoadingFn(){
+                this.$loading.show()
+                this.listLoad = false
+                if(!this.listLoad){
+                    this.listLoad= true
+                    this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
+                    this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, zt:this.zt,}).then(res=>{
+                        this.$loading.hide()
+                        if(this.pageInfo.currPageNo==1){
+
+                        }else{
+
+                        }
+                })
+                }
+            },
+			
+            //初始化
+			async searchFn(){
+                this.$loading.show()
+                let esobj = {
+                    pageInfo:{
+                        currPageNo : 1,
+				        pageSize : 20,
+                    },
+                    hddyxh:this.ywxh,
+                    zt:this.zt,
+                }
+				this.$http.post('/bms/search/pageSearch',esobj).then(res=>{
+                    this.$loading.hide()
+                        this.yewuItems = res.rows
+                })
+			},
+			
+			
+			
+			//提交  
+			tijiao(item) {
+                  if(this.yjnr!=''&&this.yjnr!=null){
+                     this.$api.submitData({hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
+                         this.$loading.show()
+                         this.dialog = false
+                         //这里等待0.5秒  让后台流程代码走完再刷新列表
+                         setTimeout(() => {
+                              this.searchFn()
+                         }, 500);
+                         this.$message.success('审核成功')
+                     })
+                  }else{
+                      this.$message.error('意见内容不能为空')
+                  }
+                  
+            },
+			
+			//回退
+			huitui(item) {
+				if(this.yjnr!=''&&this.yjnr!=null){
+                     this.$http.post('/workflow/back',{hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
+                         this.$loading.show()
+                         this.dialog = false
+                         setTimeout(() => {
+                              this.searchFn()
+                         }, 500);
+                         this.$message.success('回退成功')
+                     })
+                  }else{
+                      this.$message.error('意见内容不能为空')
+                  }
+			},
+      
+			// 详情
+        async detail(item) {
+            if(item.llywmc.indexOf('测绘成果备案新建') != -1){
+                this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.hddyxh });
+            }else{
+                await this.$loading.show();
+                if(item.llywmc.indexOf('资金监管节点核定')!=-1){
+                    this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                }else if(item.llywmc.indexOf('资金监管协议')!=-1){
+                    this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                }else if(item.llywmc.indexOf('资金监管收款')!=-1){
+                    this.$bit.router.push('/zjjg_collect', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                }else if(item.llywmc.indexOf('资金监管付款')!=-1){
+                    this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                }else if (item.llywmc.indexOf('预售许可') != -1) {
+                    if(item.sjywmc.indexOf('单位管理')!=-1){
+                            await this.$loading.hide()
+                            this.$bit.router.push('/detail_dwgl', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                    }else if(item.sjywmc.indexOf('价格会商')!=-1){
+                            await this.$loading.hide()
+                            this.$bit.router.push('/detail_jghs', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                    }else if(item.sjywmc.indexOf('项目管理')!=-1){
+                            await this.$loading.hide()
+                            this.$bit.router.push('/detail_xmgl', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                    }else if(item.sjywmc.indexOf('进度勘察')!=-1){
+                            await this.$loading.hide()
+                            this.$bit.router.push('/detail_jdck', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                    }
+                    else{
+                            this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                    }
+                }else if (item.llywmc.indexOf('项目管理') != -1) {
+                    await this.$loading.hide()
+                    this.$bit.router.push('/detail_xmgl', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                }else if (item.llywmc.indexOf('预售方案') != -1) {
+                    await this.$loading.hide()
+                    this.$bit.router.push('/detailXiaoShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                }else if (item.llywmc.indexOf('建设进度查勘') != -1) {
+                    this.$bit.router.push('/detailys_jsjd', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                } else if (item.llywmc.indexOf('幢价格会商') != -1) {
+                    this.$bit.router.push('/detailys_zjghs', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                } else if (item.llywmc.indexOf('现售许可') != -1) {
+                    this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                } else if(item.llywmc.indexOf("房源发布")!=-1){
+                    if(item.zl==null){
+                            await this.$loading.hide();
+                        this.$bit.router.push('/apply_clf_fb', { ywbh: item.ywbh});
+                    }else{
+                        this.$bit.router.push('/detail_clf_fb', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                    }
+                }else {
+                    if (this.$bit.isStaffFn(item,item)==='是') {
+                        this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                    } else if (item.xgrqllb.split(',')[3] == '经纪企业' && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
+                        this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                    } else if (item.llywmc.indexOf('现房') != -1) {
+                        this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                    } else if (item.llywmc.indexOf('期房') != -1) {
+                        this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                    } else if (item.llywmc.indexOf('存量房') != -1) {
+                        this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                    } else {
+                        this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                    }
+                }
+            }
+        },
+
+    //业务日志
+    goYwrz(item) {
+        this.$router.push(`/ctt/yw/pubyw/process?ywxh=${item.ywxh}&ywbh=${item.ywbh}`)
+    },
+
+    //打开审批对话框，数据预处理
+    shenpi(item) {
+        this.yjnr = null;
+        this.click_item = item;
+        this.dialog = true;
+    }
+	}
+	}
+</script>
+
+<style lang="scss" scoped>
+.yewu-box{
+    display: flex;
+    padding: 10px 10px;
+    flex-direction:column;
+    height: 100%;
+    box-sizing: border-box;
+}
+.table-div{
+    width: 100%;
+	overflow: hidden;
+	overflow-y: scroll;
+    padding-bottom:40px ;
+}
+.table-div::-webkit-scrollbar {
+  display: none;
+}
+</style>
