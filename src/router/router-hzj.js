@@ -259,6 +259,11 @@ export default [
 		path: '/list_jdck',
 		name: 'list_jdck',
 		component: ( ) => import( '@/pages/list/list_jdck.vue' ),
+	},
+	{
+		path: '/yewuliucheng',
+		name: 'yewuliucheng',
+		component: ( ) => import( '@/pages/yewuliucheng/yewuliucheng.vue' ),
 	}
 	
 ] 

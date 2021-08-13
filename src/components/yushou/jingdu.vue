@@ -37,8 +37,8 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目总期数" :disabled="!canEdit" v-model="data.jd_f.xmzqs" :items="qishu" item-text="text" item-value="value" clearable></bit-select></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="目前在建期数" :disabled="!canEdit" v-model="data.jd_f.mqzjqs" :items="qishu" item-text="text" item-value="value"  clearable></bit-select></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="拟竣工日期" :disabled="!canEdit" v-model="data.jd_f.jgrq" :today="false"></bit-date></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="出让合同约定开工时间" v-model="data.jd_f.crhtydkgrq"  :today="false"></bit-date></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="出让合同约定竣工时间" v-model="data.jd_f.crhtydjgrq" :today="false"></bit-date></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="出让合同约定开工时间" :disabled="!canEdit" v-model="data.jd_f.crhtydkgrq"  :today="false"></bit-date></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="出让合同约定竣工时间" :disabled="!canEdit" v-model="data.jd_f.crhtydjgrq" :today="false"></bit-date></v-col>
                             
                         </v-row>
                     </v-card-text>
@@ -54,9 +54,9 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="jd.zl" auto-grow clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="所属项目期数" :disabled="!canEdit" v-model="jd.ssxmqs" :items="qishu" item-text="text" item-value="value"  clearable></bit-select></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="开工日期" v-model='jd.kgrq'  :disabled="!canEdit" :today="false"></bit-date></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="拟上市时间" v-model='jd.kprq' :today="false"></bit-date></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="拟上市时间" :disabled="!canEdit" v-model='jd.kprq' :today="false"></bit-date></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="拟竣工日期" :disabled="!canEdit" v-model="jd.jgrq" :today="false"></bit-date></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="拟交房日期" v-model='jd.jfsj' :today="false"></bit-date></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="拟交房日期" :disabled="!canEdit" v-model='jd.jfsj' :today="false"></bit-date></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="已建层数" v-model='jd.yjcs' :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="现场情况说明" v-model='jd.xcqksm' :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否达到工程形象进度" v-model='jd.dqgcxxjd' :disabled="!canEdit" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"  clearable></bit-select></v-col>

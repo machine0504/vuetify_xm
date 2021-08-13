@@ -71,7 +71,7 @@
 
 			<!-- 7.抵押 -->
 			<div class="pa-2 paddingbox" v-show="Step == 6">
-				<cqdyqk  ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></cqdyqk>
+				<cqdyqk  ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData" :canEdit='canEdit'></cqdyqk>
 			</div>
             <!-- 价格备案情况 -->
 			<div class="pa-4 paddingbox" v-show="Step == 7">
@@ -135,7 +135,7 @@
 			</div>
 
 
-		<div class="classbts" >
+		<div class="classbts" v-if='canEdit'>
 			<div class="btn-div">
 				<v-row justify="center">
 					<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
