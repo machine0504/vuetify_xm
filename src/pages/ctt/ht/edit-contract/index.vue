@@ -1390,23 +1390,69 @@ export default {
             tmpYwInfo.htlx = this.templateId
             this.ywInfo = {...this.ywInfo,...tmpYwInfo}
 
-            let saveContactDataResp = await saveContractData(tmpYwInfo)
-
-            //处理历史数据
-            let saveHistoryRes =await this.dealHistoryData(this.getEditDom().innerHTML);
-
-            if (saveContactDataResp && saveHistoryRes && isMsg) {
-                this.$message.success('保存成功'+" 006ZX")
-            }
-
-            //调用pdf生成
-            if(isMsg){
-                // this.ywPdfPushTrigger()
-				//创建Html文件
-				this.createHtmlFile()
-            }
+           if(window.baseConfig.versionType.indexOf('盐城') !== -1){
+				if(tmpYwInfo.htlx=='HTMB-MMHT-QFFW-ZX-1628679296705'){//成品住房合同
+					let checkYwInfo = {}
+					//计价方式1按套计算
+					//tmpYwInfo.yi_spfzjk = tmpYwInfo.inputCfg['ht-input-10035358'].value;
+					checkYwInfo.yi_zxzjk = tmpYwInfo.inputCfg['ht-input-10035362'].value;
+					checkYwInfo.yi_mpzjk = tmpYwInfo.inputCfg['ht-input-10035365'].value;
+					
+					//计价方式2按套内建筑面积计算
+					checkYwInfo.er_spfdj = tmpYwInfo.inputCfg['ht-input-10035322'].value;
+					//tmpYwInfo.er_spfzj = tmpYwInfo.inputCfg['ht-input-10035368'].value;
+					checkYwInfo.er_zxdj = tmpYwInfo.inputCfg['ht-input-10035324'].value;
+					checkYwInfo.er_zxzj = tmpYwInfo.inputCfg['ht-input-10035326'].value;
+					checkYwInfo.er_mpdj = tmpYwInfo.inputCfg['ht-input-10035329'].value;
+					checkYwInfo.er_mpzj = tmpYwInfo.inputCfg['ht-input-10035331'].value;
+					
+					//计价方式3按建筑面积计算
+					checkYwInfo.san_spfdj = tmpYwInfo.inputCfg['ht-input-10035334'].value;
+					//tmpYwInfo.san_spfzj = tmpYwInfo.inputCfg['ht-input-10035371'].value;
+					checkYwInfo.san_zxdj = tmpYwInfo.inputCfg['ht-input-10035336'].value;
+					checkYwInfo.san_zxzj = tmpYwInfo.inputCfg['ht-input-10035338'].value;
+					checkYwInfo.san_mpdj = tmpYwInfo.inputCfg['ht-input-10035341'].value;
+					checkYwInfo.san_mpzj = tmpYwInfo.inputCfg['ht-input-10035343'].value;
+					checkYwInfo.ywbh = this.ywbh;
+					checkYwInfo.htlx = this.templateId;
+					this.jiaoyanHTInfo(checkYwInfo,tmpYwInfo,isMsg);
+				}else{
+					this.baocunHTData(tmpYwInfo,isMsg);
+				}
+			}else{
+				this.baocunHTData(tmpYwInfo,isMsg);
+			}
 
         },
+		
+		//校验合同信息
+		async jiaoyanHTInfo(ywInfo,tmpYwInfo,isMsg) {
+			await this.$http.post("validateContractData", ywInfo).then(async res => {
+				console.log("检验合同数据=====res",res);
+				if(res.type=="success"){
+					this.baocunHTData(tmpYwInfo,isMsg);
+				}
+			})
+		},
+		
+		//保存合同方法
+		async baocunHTData(tmpYwInfo,isMsg) {
+			console.log("tmpYwInfo=====",tmpYwInfo);
+			let saveContactDataResp = await saveContractData(tmpYwInfo)
+			//处理历史数据
+			let saveHistoryRes =await this.dealHistoryData(this.getEditDom().innerHTML);
+			
+			if (saveContactDataResp && saveHistoryRes && isMsg) {
+			    this.$message.success('保存成功'+" 006ZX")
+			}
+			//调用pdf生成
+			if(isMsg){
+			    // this.ywPdfPushTrigger()
+				//创建Html文件
+				this.createHtmlFile()
+			}
+		},
+		
         /**
          *  自動保存
          */
@@ -1459,7 +1505,43 @@ export default {
             tmpYwInfo.htlx = this.templateId
             this.ywInfo = {...this.ywInfo,...tmpYwInfo}
 
-            let saveContactDataResp = await saveContractData(tmpYwInfo)
+            if(window.baseConfig.versionType.indexOf('盐城') !== -1){
+				if(tmpYwInfo.htlx=='HTMB-MMHT-QFFW-ZX-1628679296705'){//成品住房合同
+					let checkYwInfo = {}
+					//计价方式1按套计算
+					//tmpYwInfo.yi_spfzjk = tmpYwInfo.inputCfg['ht-input-10035358'].value;
+					checkYwInfo.yi_zxzjk = tmpYwInfo.inputCfg['ht-input-10035362'].value;
+					checkYwInfo.yi_mpzjk = tmpYwInfo.inputCfg['ht-input-10035365'].value;
+					
+					//计价方式2按套内建筑面积计算
+					checkYwInfo.er_spfdj = tmpYwInfo.inputCfg['ht-input-10035322'].value;
+					//tmpYwInfo.er_spfzj = tmpYwInfo.inputCfg['ht-input-10035368'].value;
+					checkYwInfo.er_zxdj = tmpYwInfo.inputCfg['ht-input-10035324'].value;
+					checkYwInfo.er_zxzj = tmpYwInfo.inputCfg['ht-input-10035326'].value;
+					checkYwInfo.er_mpdj = tmpYwInfo.inputCfg['ht-input-10035329'].value;
+					checkYwInfo.er_mpzj = tmpYwInfo.inputCfg['ht-input-10035331'].value;
+					
+					//计价方式3按建筑面积计算
+					checkYwInfo.san_spfdj = tmpYwInfo.inputCfg['ht-input-10035334'].value;
+					//tmpYwInfo.san_spfzj = tmpYwInfo.inputCfg['ht-input-10035371'].value;
+					checkYwInfo.san_zxdj = tmpYwInfo.inputCfg['ht-input-10035336'].value;
+					checkYwInfo.san_zxzj = tmpYwInfo.inputCfg['ht-input-10035338'].value;
+					checkYwInfo.san_mpdj = tmpYwInfo.inputCfg['ht-input-10035341'].value;
+					checkYwInfo.san_mpzj = tmpYwInfo.inputCfg['ht-input-10035343'].value;
+					checkYwInfo.ywbh = this.ywbh;
+					checkYwInfo.htlx = this.templateId;
+					await this.$http.post("validateContractData", checkYwInfo).then(async res => {
+						console.log("检验合同数据=====res",res);
+						if(res.type=="success"){
+							let saveContactDataResp = await saveContractData(tmpYwInfo)
+						}
+					})
+				}else{
+					let saveContactDataResp = await saveContractData(tmpYwInfo)
+				}
+			}else{
+				let saveContactDataResp = await saveContractData(tmpYwInfo)
+			}
 
             //处理历史数据
             //let saveHistoryRes =await this.dealHistoryData(this.getEditDom().innerHTML);
