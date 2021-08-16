@@ -108,7 +108,7 @@
 
 	
 		<!-- 按钮 -->
-		<btn v-if='showbutton' ref="btn" :btnType="btnType"></btn>
+		<btn v-if='canEdit' ref="btn" :btnType="btnType"></btn>
 	</div>
 </template>
 
@@ -405,11 +405,11 @@ export default {
 					res.items.forEach(item=>{
 						if(item.qllb=='所有权'){
                           if(item.qlrsfty=='同意'){
-							  this.showbutton = false
+							
 							  this.canEdit = false
 						  }
 						  if(item.zjhm!=this.grInfo.zjhm){
-                              this.showbutton = false
+                              
 							   this.canEdit = false
 						  } 
 						}

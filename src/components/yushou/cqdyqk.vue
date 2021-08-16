@@ -52,7 +52,7 @@
 			<div class="bit-title">
 				<bit-title title="抵押情况">
 					<template slot="btn">
-						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="dyqkAddFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+						<v-btn title="添加" v-if='canEdit' class="add-btn px-0 " depressed text color="primary" @click="dyqkAddFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template>
 				</bit-title>
 			</div>
@@ -60,32 +60,32 @@
 				<v-card flat>	
 					<v-card outlined>
 						<div class="del-btn-div">
-							<v-btn title="移除" class="del-btn" depressed text color="error" @click="dyqkDelFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+							<v-btn title="移除" v-if='canEdit' class="del-btn" depressed text color="error" @click="dyqkDelFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 						</div>
 						<v-card-text class="pa-2 pb-3 pt-1">
 							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="抵押权人是否同意办理预售许可证" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" item-text="dickey" item-value="dickey" v-model="ql.dyqrsftyblysxkz"></bit-select>
+								<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-select label="抵押权人是否同意办理预售许可证" :disabled="!canEdit" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" item-text="dickey" item-value="dickey" v-model="ql.dyqrsftyblysxkz"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-date  label="抵押权人同意办理预售许可证的日期" date :today="false" auto-grow placeholder="请选择日期" v-model="ql.dyqrtyrq"></bit-date>
+									<bit-date  label="抵押权人同意办理预售许可证的日期" :disabled="!canEdit" date :today="false" auto-grow placeholder="请选择日期" v-model="ql.dyqrtyrq"></bit-date>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="抵押权人是否同意上市销售" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" item-text="dickey" item-value="dickey" v-model="ql.dyqrsftyssxs"></bit-select>
-								</v-col>
+									<bit-select label="抵押权人是否同意上市销售" :disabled="!canEdit" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" item-text="dickey" item-value="dickey" v-model="ql.dyqrsftyssxs"></bit-select>
+								</v-col> -->
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="抵押物分类" :items="cqdiyawu" item-text="dickey" item-value="dicvalue" v-model="ql.dywfl"></bit-select>
+									<bit-select label="抵押物分类" :items="cqdiyawu" :disabled="!canEdit" item-text="dickey" item-value="dicvalue" v-model="ql.dywfl"></bit-select>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产登记证明号" auto-grow clearable v-model="ql.bdcdjzmh"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产登记单元代码" auto-grow clearable v-model="ql.bdcdjdydm"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押面积" auto-grow clearable v-model="ql.dymj" suffix="平米"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押金额" auto-grow clearable v-model="ql.dyje" suffix="元"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人全称" auto-grow clearable v-model="ql.dyrqc"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人全称" auto-grow clearable v-model="ql.dyqr"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押登记机构全称" auto-grow clearable v-model="ql.dydjjgqc"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="抵押登记日期" date :today="false" auto-grow placeholder="请选择日期" v-model="ql.dydjrq"></bit-date></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="债务履行起始日期" date :today="false" auto-grow placeholder="请选择日期" v-model="ql.zwlxqzrq"></bit-date></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="债务履行终止日期" date :today="false" auto-grow placeholder="请选择日期" v-model="ql.zwlxzzrq"></bit-date></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="不动产登记证明号" auto-grow clearable v-model="ql.bdcdjzmh"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="不动产登记单元代码" auto-grow clearable v-model="ql.bdcdjdydm"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="抵押面积" auto-grow clearable v-model="ql.dymj" suffix="平米"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="抵押金额" auto-grow clearable v-model="ql.dyje" suffix="元"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="抵押人全称" auto-grow clearable v-model="ql.dyrqc"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="抵押权人全称" auto-grow clearable v-model="ql.dyqr"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="抵押登记机构全称" auto-grow clearable v-model="ql.dydjjgqc"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="!canEdit"  label="抵押登记日期" date :today="false" auto-grow placeholder="请选择日期" v-model="ql.dydjrq"></bit-date></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="!canEdit"  label="债务履行起始日期" date :today="false" auto-grow placeholder="请选择日期" v-model="ql.zwlxqzrq"></bit-date></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="!canEdit"  label="债务履行终止日期" date :today="false" auto-grow placeholder="请选择日期" v-model="ql.zwlxzzrq"></bit-date></v-col>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -100,8 +100,14 @@ import { nameExit } from '@/pages/apply/name';
 import addRess from '@/components/address/index.vue';
 
 export default {
-	name: 'dyqk',
+	name: 'cqdyqk',
 	props: {
+		canEdit:{
+            type:Boolean,
+            default:()=>{
+                return false
+            }
+        },
 		data: {
 			type: Object,
 			default: () => {
@@ -155,9 +161,7 @@ export default {
 		validate() {
 			return this.$refs.form_dyqk.validate();
 		},
-		canEdit() {
-			return true;
-		},
+		
 		//获取预售许可的抵押情况
 		async getYsxkdyxxFn(callback){
 			await this.$http.post('/v2/business/ysxk/queryYsxkdyxx',{ywbh:this.ywbh},{bitload:false}).then(async res=>{
