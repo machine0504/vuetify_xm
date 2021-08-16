@@ -823,7 +823,8 @@ export default {
                 else if(v.name.indexOf('填写')!==-1){
                   homedata[7].data.push(v);
                 }
-                else if(v.name.indexOf('审核')!==-1){
+                //预售方案审核应放在其它里面
+                else if(v.name.indexOf('审核')!==-1&&v.name.indexOf('预售方案')==-1){
                   homedata[8].data.push(v);
                 }
                 else if(v.name.indexOf('反馈')!==-1){
