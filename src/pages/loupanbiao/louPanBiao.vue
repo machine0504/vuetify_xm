@@ -455,7 +455,7 @@ export default {
 				  this.$message.error("房屋被限制无法申请。015HZJ");
 				  return false;
 				} 
-				if(this.dqCity.indexOf('铜陵')!=-1||this.dqCity.indexOf('连云港')!=-1||this.dqCity.indexOf('宝鸡')!=-1){
+				if(this.dqCity.indexOf('铜陵')!=-1||this.dqCity.indexOf('连云港')!=-1||this.dqCity.indexOf('宝鸡')!=-1||this.dqCity.indexOf('盐城')!=-1){
 					if(this.fwqyxxData.ywxl.indexOf('已备案')!=-1||this.fwqyxxData.ywxl.indexOf('已网签')!=-1){
 						return true;
 					}
