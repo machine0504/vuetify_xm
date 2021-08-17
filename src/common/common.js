@@ -1701,6 +1701,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 				});
 			}
 		}else{
+			
 			sfzable(ywbh).then(res=>{
 				let wjxh;
 				let wjmc;
@@ -1711,6 +1712,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 				} else {
 					grInfo = grData
 				}
+				console.log(res)
 				res.total.forEach(v=>{
 					if(v.wjmc.indexOf('身份证')!=-1){
 						wjxh=v.wjxh;
