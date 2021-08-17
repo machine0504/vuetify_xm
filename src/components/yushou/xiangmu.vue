@@ -24,10 +24,10 @@
                                 <v-row class="pa-0 ma-0">
                                     <v-col v-if='isChongQing' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="市" disabled v-model="shi"   clearable auto-grow></bit-input></v-col>
                                     <v-col v-if='isChongQing' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="区" :disabled="!canEdit"  :items="shilist" itemText="dickey" itemValue="dicvalue"  v-model="data.jd_f.qx"  ></bit-select></v-col>
-                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="总项目名称" :disabled="!canEdit" v-model='data.jd_f.jsydghxmmc'    clearable auto-grow></bit-input></v-col>
+                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="用地规划项目名称" :disabled="!canEdit" v-model='data.jd_f.jsydghxmmc'    clearable auto-grow></bit-input></v-col>
                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目编号" :disabled="!canEdit" v-model="data.jd_f.xmbh"  clearable auto-grow></bit-input></v-col> -->
                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称编制单位"  v-model="data.jd_f.xmmcbzdw"    clearable auto-grow></bit-input></v-col> -->
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit"   v-model="data.jd_f.xmmc" clearable auto-grow></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="工程规划项目名称" :disabled="!canEdit"   v-model="data.jd_f.xmmc" clearable auto-grow></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目推广名" :disabled="!canEdit" v-model="data.jd_f.xmtgm"   clearable auto-grow></bit-input></v-col>
                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="项目坐落编制单位"  :items="xmuzlbzdw" itemText="dickey" itemValue="id"  v-model="data.jd_f.xmzlbzdw"  ></bit-select></v-col> -->
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划项目坐落" :disabled="!canEdit"   v-model="data.jd_f.xmzl" clearable auto-grow></bit-input></v-col>
