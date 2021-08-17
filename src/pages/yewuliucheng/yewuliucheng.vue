@@ -24,7 +24,7 @@
 		</bit-title>
 	
 		
-		<div class='table-div' v-tablePullLoading:[listLoad]="pullLoadingFn">
+		<div class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
 			<v-card  class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
 				<v-card-text class="py-0">
 					<v-row>
@@ -113,7 +113,6 @@
 		data: () => ({
 			versionType:window.baseConfig.versionType,
 		
-	
 			ywbh: "",
 			zt: 0,
 			
@@ -122,7 +121,6 @@
 			dialog: false,
 			click_item: {}, //选中某行进行处理
 			yjnr: "", //意见内容
-			
 			
 			yjnrList: [],
 			valid: false,
@@ -134,7 +132,6 @@
 			isYSShowHtbh:false,
 			isXmmcShow:false,
 
-           
             shifouguidang:false,
             pageInfo:{
                 currPageNo : 1,
@@ -160,7 +157,7 @@
                     currPageNo : 1,
 				    pageSize : 20,
                 }
-                this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, zt:this.zt,}).then(res=>{
+                this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, zt:this.zt,xtmc:"交易",}).then(res=>{
                     this.$loading.hide()
                     if(this.pageInfo.currPageNo==1){
                         this.yewuItems = res.rows
@@ -176,7 +173,7 @@
                 if(!this.listLoad){
                     this.listLoad= true
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-                    this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, zt:this.zt,}).then(res=>{
+                    this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, zt:this.zt,xtmc:"交易",}).then(res=>{
                         this.$loading.hide()
                         if(this.pageInfo.currPageNo==1){
 
@@ -197,6 +194,8 @@
                     },
                     hddyxh:this.ywxh,
                     zt:this.zt,
+                    xtmc:"交易",
+                    query:''
                 }
 				this.$http.post('/bms/search/pageSearch',esobj).then(res=>{
                     this.$loading.hide()

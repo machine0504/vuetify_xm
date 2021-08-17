@@ -75,14 +75,26 @@
                 "zxjl": 0,
                 "sm": {
                   "disabled": "!canEdit",
-                  "items":[
-                    { "text":"独建","value":"独建" },
-                    { "text":"联建","value":"联建" },
-                    { "text":"主建","value":"主建" },
-                    { "text":"从建","value":"从建" }
+                  "items": [
+                    {
+                      "text": "独建",
+                      "value": "独建"
+                    },
+                    {
+                      "text": "联建",
+                      "value": "联建"
+                    },
+                    {
+                      "text": "主建",
+                      "value": "主建"
+                    },
+                    {
+                      "text": "从建",
+                      "value": "从建"
+                    }
                   ],
-                  "itemText":"text",
-                  "itemValue":"value"
+                  "itemText": "text",
+                  "itemValue": "value"
                 },
                 "bzxjl": 0,
                 "xslx": "select"
@@ -153,7 +165,7 @@
                 "sm": {
                   "disabled": "!canEdit",
                   "autoGrow": false,
-                  "clearable": "true",
+                  "clearable": true,
                   "today": false
                 },
                 "bzxjl": 0,
@@ -169,7 +181,7 @@
                 "sm": {
                   "disabled": "!canEdit",
                   "autoGrow": false,
-                  "clearable": "true",
+                  "clearable": true,
                   "today": false
                 },
                 "bzxjl": 0,

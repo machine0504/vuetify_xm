@@ -282,10 +282,12 @@ export default {
         //保存数据
 		 saveFn(callback){
 			 if(this.$refs.jiagebeian){
+
 				 this.$refs.jiagebeian.savezhuang()
 			}
 			this.$loading.show()
 			this.isLoad = true
+			console.log(this.data)
 		     this.$api.saveData(this.data).then(async res => {
 				if(callback){
 					callback()
