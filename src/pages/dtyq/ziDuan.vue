@@ -9,8 +9,6 @@
                 <p>所属分组 <input type="text" v-model="ziduanData.ssfz"></p>
                 <p>显示类型 <input type="text" v-model="ziduanData.xslx"></p>
                 <p>说明 <input type="text" v-model="ziduanData.sm"></p>
-                <p>注销记录 <input type="text" v-model="ziduanData.zxjl"></p>
-                <p>被注销记录 <input type="text" v-model="ziduanData.bzxjl"></p>
                 <input type="button" @click="updateZd()" value="更新"/>
                 <input type="button" @click="isShow=false" value="取消"/>
             </div>
@@ -26,8 +24,6 @@
                     <th>所属分组</th>
                     <th>显示类型</th>
                     <th>说明</th>
-                    <th>注销记录</th>
-                    <th>被注销记录</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -49,12 +45,6 @@
                         </td>
                         <td>
                             <input type="text" v-model="sm">
-                        </td>
-                        <td>
-                            <input type="text" v-model="zxjl">
-                        </td>
-                        <td>
-                            <input type="text" v-model="bzxjl">
                         </td>
                         <td>
                             <input type="button" @click="insert()" value="新增"/>
@@ -114,12 +104,10 @@
             return {
                 zdzwmc: "",
                 zdywmc: "",
-                zdsx: "",
-                ssfz: "",
+                zdsx: null,
+                ssfz: null,
                 xslx: "",
                 sm: "",
-                zxjl: "",
-                bzxjl: "",
                 //接口返回参数
                 listData: [],
                 isShow: false,
@@ -159,19 +147,15 @@
                     zdsx: this.zdsx,
                     ssfz: this.ssfz,
                     xslx: this.xslx,
-                    sm: this.sm,
-                    zxjl: this.zxjl,
-                    bzxjl: this.bzxjl
+                    sm: this.sm
                 };
                 // 将数据置为空
                 this.zdzwmc = "";
                 this.zdywmc = "";
-                this.zdsx = "";
-                this.ssfz = "";
+                this.zdsx = null;
+                this.ssfz = null;
                 this.xslx = "";
                 this.sm = "";
-                this.zxjl = "";
-                this.bzxjl = "";
                 console.log("新增字段:",ziduan)
                 this.$http.post("/dtyq/ziduan/save", ziduan).then((res) => {
                     console.log(res)
@@ -216,9 +200,7 @@
                     zdsx: zd.zdsx,
                     ssfz: zd.ssfz,
                     xslx: zd.xslx,
-                    sm: zd.sm,
-                    zxjl: zd.zxjl,
-                    bzxjl: zd.bzxjl
+                    sm: zd.sm
                 };
                 // 显示编辑&更新框
                 this.isShow = true;

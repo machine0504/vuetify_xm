@@ -4,8 +4,6 @@
                 <div class="content">
                     <p>页面路由：<input type="text" v-model="editDetail.ymly"></p>
                     <p>说明：<input type="text" v-model="editDetail.sm"></p>
-                    <p>注销记录：<input type="text" v-model="editDetail.zxjl"></p>
-                    <p>被注销记录：<input type="text" v-model="editDetail.bzxjl"></p>
                     <p>页面标题：<input type="text" v-model="editDetail.ymbt"></p>
                     <p>页面描述：<input type="text" v-model="editDetail.ymms"></p>
                     <input type="button" @click="editYm()" value="编辑"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -15,8 +13,6 @@
         <div class="add">
             <label>页面路由：<input type="text" v-model="ymly"></label>
             <label>说明：<input type="text" v-model="sm"></label>
-            <label>注销记录：<input type="text" v-model="zxjl"></label>
-            <label>被注销记录：<input type="text" v-model="bzxjl"></label>
             <label>页面标题：<input type="text" v-model="ymbt"></label>
             <label>页面描述：<input type="text" v-model="ymms"></label>
             <input type="button" @click="add()" value="新增"/>
@@ -28,8 +24,6 @@
                     <th>页面序号</th>
                     <th>页面路由</th>
                     <th>说明</th>
-                    <th>注销记录</th>
-                    <th>被注销记录</th>
                     <th>页面标题</th>
                     <th>页面描述</th>
                     <th>操作</th>
@@ -40,8 +34,6 @@
                     <td v-text="ym.ymxh"></td>
                     <td v-text="ym.ymly"></td>
                     <td v-text="ym.sm"></td>
-                    <td v-text="ym.zxjl"></td>
-                    <td v-text="ym.bzxjl"></td>
                     <td v-text="ym.ymbt"></td>
                     <td v-text="ym.ymms"></td>
                     <td>
@@ -72,8 +64,6 @@
                 lists: [],
                 ymly: '',
                 sm: '',
-                zxjl: '',
-                bzxjl: '',
                 ymbt: '',
                 ymms: '',
                 flag: false,
@@ -113,16 +103,12 @@
                 let param = {
                     ymly: this.ymly,
                     sm: this.sm,
-                    zxjl: this.zxjl,
-                    bzxjl: this.bzxjl,
                     ymbt: this.ymbt,
                     ymms: this.ymms
                 };
                 // 将数据置为空
                 this.ymly = "";
                 this.sm = "";
-                this.zxjl = "";
-                this.bzxjl = "";
                 this.ymbt = "";
                 this.ymms = "";
                 this.$http.post("/dtyq/ym/save", param).then((res) => {
@@ -152,8 +138,6 @@
                     ymxh: ym.ymxh,
                     ymly: ym.ymly,
                     sm: ym.sm,
-                    zxjl: ym.zxjl,
-                    bzxjl: ym.bzxjl,
                     ymbt: ym.ymbt,
                     ymms: ym.ymms,
                 };

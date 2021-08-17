@@ -8,8 +8,6 @@
                 <p>页签显示顺序：<input type="text" v-model="editDetail.yqsx"></p>
                 <p>所属页面：<input type="text" v-model="editDetail.suym"></p>
                 <p>说明：<input type="text" v-model="editDetail.sm"></p>
-                <p>注销记录：<input type="text" v-model="editDetail.zxjl"></p>
-                <p>被注销记录：<input type="text" v-model="editDetail.bzxjl"></p>
                 <input type="button" @click="editYq()" value="编辑"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                 <input type="button" @click="flag=false" value="取消"/>
             </div>
@@ -21,8 +19,6 @@
             <label>页签显示顺序：<input type="text" v-model="yqsx"></label>
             <label>所属页面：<input type="text" v-model="suym"></label>
             <label>说明：<input type="text" v-model="sm"></label>
-            <label>注销记录：<input type="text" v-model="zxjl"></label>
-            <label>被注销记录：<input type="text" v-model="bzxjl"></label>
             <input type="button" value="新增" @click="add()"/>
         </div>
         <div class="ymtable">
@@ -36,8 +32,6 @@
                     <th>页签顺序</th>
                     <th>所属页面</th>
                     <th>说明</th>
-                    <th>注销记录</th>
-                    <th>被注销记录</th>
                     <th>操作</th>
                 </tr>
                 </thead>
@@ -50,8 +44,6 @@
                     <td v-text="yq.yqsx"></td>
                     <td v-text="yq.suym"></td>
                     <td v-text="yq.sm"></td>
-                    <td v-text="yq.zxjl"></td>
-                    <td v-text="yq.bzxjl"></td>
                     <td>
                         <input type="button" @click="updateYq(yq)" value="编辑"/>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -79,12 +71,10 @@
                 lists: [],
                 yqbt: '',
                 yqms: '',
-                mhgs: '',
-                yqsx: '',
-                suym: '',
+                mhgs: null,
+                yqsx: null,
+                suym: null,
                 sm: '',
-                zxjl: '',
-                bzxjl: '',
                 currentPage: 1,
                 pageSize: 10,
                 pageTotal: 1,
@@ -122,19 +112,15 @@
                     mhgs: this.mhgs,
                     yqsx: this.yqsx,
                     suym: this.suym,
-                    sm: this.sm,
-                    zxjl: this.zxjl,
-                    bzxjl: this.bzxjl
+                    sm: this.sm
                 };
                 // 将数据置为空
                 this.yqbt = "";
                 this.yqms = "";
-                this.mhgs = "";
-                this.yqsx = "";
-                this.suym = "";
+                this.mhgs = null;
+                this.yqsx = null;
+                this.suym = null;
                 this.sm = "";
-                this.zxjl = "";
-                this.bzxjl = ""
                 this.$http.post("/dtyq/yq/save", param).then((res) => {
                     if (res != null) {
                         this.pageTotal = res.pageTotal;
@@ -142,8 +128,7 @@
                         // 将数据放入集合
                         this.getAll();
                     }
-
-                })
+                });
             },
             deleteYq(yqxh) {
                 this.$http.delete("/dtyq/yq/delete/" + yqxh).then((res) => {
@@ -152,8 +137,7 @@
                         this.getAll();
                         alert(res.msg)
                     }
-                })
-
+                });
             },
             updateYq(yq) {
                 this.editDetail = {
@@ -162,8 +146,6 @@
                     yqsx: yq.yqsx,
                     yqbt: yq.yqbt,
                     sm: yq.sm,
-                    zxjl: yq.zxjl,
-                    bzxjl: yq.bzxjl,
                     suym: yq.suym,
                     mhgs: yq.mhgs
                 };
@@ -184,7 +166,7 @@
                             // 再次请求
                             this.getAll();
                         }
-                    })
+                    });
             },
             nextPage() {
                 let data = {
@@ -205,7 +187,7 @@
                         this.lists = res.rows;
                         console.log(this.lists)
                     }
-                })
+                });
             },
             prePage() {
                 let data = {
@@ -226,7 +208,7 @@
                         this.lists = res.rows;
                         console.log(this.lists)
                     }
-                })
+                });
             }
         }
     }
