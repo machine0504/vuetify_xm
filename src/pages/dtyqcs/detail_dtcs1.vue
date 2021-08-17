@@ -186,40 +186,11 @@ export default {
           if (!showdlr) {
             this.kaifaqiye.grxx.push(this.dlr)
           }
-          let arr = data.data.yqList
-          arr.forEach(yq => {
-            if (yq.yqbt == '业务') {
-              yq.fzxxList.forEach(fenzu => {
-                fenzu.ziduanList.forEach(zd => {
-                  if (zd.zdywmc == 'ywmc') {
-                    zd.modelVal = nameExit(this.ywdy.ywdy.hdmc)
-                  } else {
-                    zd.modelVal = this[zd.zdywmc]
-                  }
-                })
-              })
-            }
-            else if (yq.yqbt == '开发企业') {
-              yq.fzxxList.forEach(fenzu => {
-                fenzu.ziduanList.forEach(zd => {
-                  if (zd.zdzwmc.indexOf("企业法人代表")) {
-                    zd.modelVal = this.fr[zd.zdywmc]
-                  } else if (zd.zdzwmc.indexOf("企业委托代理人")) {
-                    zd.modelVal = this.dlr[zd.zdywmc]
-                  } else if (zd.zdzwmc.indexOf("项目负责人")) {
-                    zd.modelVal = this.fzr[zd.zdywmc]
-                  } else {
-                    zd.modelVal = this.kaifaqiye[zd.zdywmc]
-                  }
-                  if (zd.sm.disabled == '!canEdit') {
-                    zd.sm.disabled = !this.canEdit
-                  }
-                })
-              })
-            }
-            else if (yq.yqbt == '项目') {
-              yq.fzxxList.forEach(fenzu => {
-                if (fenzu.fzmc == "业务") {
+          this.$api.getDtyq({ 'ymly': 'detail_dtcs' }).then(res => {
+            let arr = res.yqList
+            arr.forEach(yq => {
+              if (yq.yqbt == '业务') {
+                yq.fzxxList.forEach(fenzu => {
                   fenzu.ziduanList.forEach(zd => {
                     if (zd.zdywmc == 'ywmc') {
                       zd.modelVal = nameExit(this.ywdy.ywdy.hdmc)
@@ -227,18 +198,49 @@ export default {
                       zd.modelVal = this[zd.zdywmc]
                     }
                   })
-                } else {
+                })
+              }
+              else if (yq.yqbt == '开发企业') {
+                yq.fzxxList.forEach(fenzu => {
                   fenzu.ziduanList.forEach(zd => {
-                    zd.modelVal = res.jd_f[zd.zdywmc]
+                    if (zd.zdzwmc.indexOf("企业法人代表")) {
+                      zd.modelVal = this.fr[zd.zdywmc]
+                    } else if (zd.zdzwmc.indexOf("企业委托代理人")) {
+                      zd.modelVal = this.dlr[zd.zdywmc]
+                    } else if (zd.zdzwmc.indexOf("项目负责人")) {
+                      zd.modelVal = this.fzr[zd.zdywmc]
+                    } else {
+                      zd.modelVal = this.kaifaqiye[zd.zdywmc]
+                    }
+                    if (zd.sm.disabled == '!canEdit') {
+                      zd.sm.disabled = !this.canEdit
+                    }
                   })
-                }
-              })
-            }
+                })
+              }
+              else if (yq.yqbt == '项目') {
+                yq.fzxxList.forEach(fenzu => {
+                  if (fenzu.fzmc == "业务") {
+                    fenzu.ziduanList.forEach(zd => {
+                      if (zd.zdywmc == 'ywmc') {
+                        zd.modelVal = nameExit(this.ywdy.ywdy.hdmc)
+                      } else {
+                        zd.modelVal = this[zd.zdywmc]
+                      }
+                    })
+                  } else {
+                    fenzu.ziduanList.forEach(zd => {
+                      zd.modelVal = res.jd_f[zd.zdywmc]
+                    })
+                  }
+                })
+              }
+            })
+            this.tabArr = arr
+            this.ifShow = false
+            this.$loading.hide()
+            reslove()
           })
-          this.tabArr = arr
-          this.ifShow = false
-          this.$loading.hide()
-          reslove()
         })
       })
 
