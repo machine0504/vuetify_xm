@@ -350,7 +350,7 @@ export default {
 				}else{
 				   if(localStorage.getItem("dwgl_ywbh")){}
                    await this.queryDetail()
-
+                    this.getfujian()
 				   this.isLoad = false
 				   this.btnTypeFn()
 				}

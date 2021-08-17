@@ -169,11 +169,13 @@ export default {
 
             async switchExpandFn(item){
 			let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
-             let checkindex = this.listData.indexOf(item)
+            let checkindex = this.listData.indexOf(item)
             this.listData.forEach(item=>{
-                item.zd[0].checkselect = false
+                if(item.zd.length>0){
+                    item.zd[0].checkselect = false
+                }
+                
             })
-           
             this.listData[checkindex].zd[0].checkselect = true
 				if(index!=-1){
 					this.expanded.splice(index,index>-1?1:0);
@@ -277,14 +279,17 @@ export default {
                     let zlist = [];
                    
                     this.listData.forEach(item=>{
-                        if(item.zd[0].checkselect ==true){
-                             data.jd_f = {...item.zd[0]}
-                             item.zd[0].zh1.forEach(itemt=>{
-                            if(itemt.check==2){
-                                zlist.push(itemt)
+                        if(item.zd.length>0){
+                            if(item.zd[0].checkselect ==true){
+                                data.jd_f = {...item.zd[0]}
+                                item.zd[0].zh1.forEach(itemt=>{
+                                if(itemt.check==2){
+                                    zlist.push(itemt)
+                                }
+                            })
                             }
-                        })
                         }
+                        
                         
                     })
                     zlist.forEach(item=>{

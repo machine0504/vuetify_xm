@@ -20,7 +20,7 @@ export default {
              localStorage.removeItem('xmgl_ywbh')
         }
        
-        this.$bit.router.push('/detail_xmgl', { ywxh: this.$route.query.ywxh });
+        this.$bit.router.replace('/detail_xmgl', { ywxh: this.$route.query.ywxh });
     },
     methods:{
         getYwdy(){
