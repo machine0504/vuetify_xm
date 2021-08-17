@@ -138,10 +138,6 @@ export default {
       //先获取业务定义
       return new Promise((reslove, reject) => {
         this.$loading.show()
-
-        this.$api.getDtyq({ 'ymly': 'detail_dtcs' }).then(res => {
-          console.log(512,res)
-        })
         //再获取详情
         this.$api.queryDetailData({ ywbh: this.ywbh }).then(res => {
           this.ywxh = res.ywxh;
