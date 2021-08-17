@@ -85,7 +85,7 @@
                             </v-card-text>
                         </v-card>
                     </div>
-                    <div v-if='showzijin' class="bit-title"><bit-title title="项目规划方案"></bit-title></div>
+                    <div v-if='showzijin' class="bit-title"><bit-title title="宗地规划方案"></bit-title></div>
                     <div v-if='showzijin'>
                         <v-card outlined >
                             <v-card-text class="pa-2 pb-3 pt-1">

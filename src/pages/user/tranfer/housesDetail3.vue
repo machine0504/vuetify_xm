@@ -207,23 +207,21 @@
 				</template>
 			</template>
       <!-- 宗地图 -->
-      <template v-if="fcfht.length > 0">
-				<template v-for="(sort, indexT) in zdt">
-					<template>
-						<v-tab :href="`#tab_zdt_${indexT}`" :key="'index_zdt' + indexT">
+      <template v-if="JSON.stringify(zdt) !='{}'">
+        <template v-if="zdt.data">
+          	<v-tab :href="`#tab_zdt_1`">
 							<span>宗地图</span>
-							<span class="bit-hidden">{{initTabFn(`tab_zdt_${indexT}`)}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_zdt_1`)}}</span>
 						</v-tab>
-						<v-tab-item :value="`tab_zdt_${indexT}`" :key="'index_zdt' + indexT">
+						<v-tab-item :value="`tab_zdt_1`">
               <div class="modules-div">
-                <div class="modules-content">1
-                <img :src="'data:image/jpeg;base64,'+sort" alt="" style="width:100%;max-width:350px;height:350px" :preview="indexT"
+                <div class="modules-content">
+                <img :src="'data:image/jpeg;base64,'+zdt.data" alt="" style="width:100%;max-width:350px;height:350px" :preview="1"
                   :preview-text="'宗地图'">
                 </div>
               </div>
 						</v-tab-item>
-					</template>
-				</template>
+        </template>
 			</template>
         </v-tabs>
   </div>
@@ -253,7 +251,7 @@ export default {
       fbm:'',
       hdjdydm:'',
       fcfht:[],
-      zdt:[]
+      zdt:{}
     };
   },
   async created () {
@@ -274,6 +272,7 @@ export default {
                 if(this.versionType.indexOf('宝鸡')!=-1){
                   await this.getfcfht()
                   await this.getzdt()
+                  this.$previewRefresh();
                 }
               });
           })
@@ -286,6 +285,7 @@ export default {
   methods: {
     		//初始化tab
 		initTabFn(refTab){
+      this.$previewRefresh();
 			if(this.tabArr.indexOf(refTab)==-1){
 				this.tabArr.push(refTab);
 			}
@@ -333,7 +333,6 @@ export default {
         fbm:this.fbm
       }).then(res=>{
         this.fcfht=res
-        this.$previewRefresh();
       })
     },
     //获取房屋宗地图
@@ -342,7 +341,6 @@ export default {
         hdjdydm:this.hdjdydm
       }).then(res=>{
         this.zdt=res
-        this.$previewRefresh();
       })
     }
   },

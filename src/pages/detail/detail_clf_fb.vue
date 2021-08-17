@@ -594,7 +594,7 @@ export default {
 								this.$loading.show()
 								this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(res=>{
 									this.flowId = res.flowId
-									if(res.isFinish){
+									if(res.isFinish||!res.isJumpOther){
                                         this.$api.submitData({
 										ywbh: this.$route.query.ywbh,
 										yijian: '同意',
