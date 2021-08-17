@@ -6,7 +6,7 @@
                 <p>字段中文名称 <input type="text" v-model="ziduanData.zdzwmc"></p>
                 <p>字段英文名称 <input type="text" v-model="ziduanData.zdywmc"></p>
                 <p>字段顺序 <input type="text" v-model="ziduanData.zdsx"></p>
-                <p>所属页签 <input type="text" v-model="ziduanData.ssyq"></p>
+                <p>所属分组 <input type="text" v-model="ziduanData.ssfz"></p>
                 <p>显示类型 <input type="text" v-model="ziduanData.xslx"></p>
                 <p>说明 <input type="text" v-model="ziduanData.sm"></p>
                 <p>注销记录 <input type="text" v-model="ziduanData.zxjl"></p>
@@ -23,7 +23,7 @@
                     <th>字段中文名称</th>
                     <th>字段英文名称</th>
                     <th>字段顺序</th>
-                    <th>所属页签</th>
+                    <th>所属分组</th>
                     <th>显示类型</th>
                     <th>说明</th>
                     <th>注销记录</th>
@@ -42,7 +42,7 @@
                             <input type="text" v-model="zdsx">
                         </td>
                         <td>
-                            <input type="text" v-model="ssyq">
+                            <input type="text" v-model="ssfz">
                         </td>
                         <td>
                             <input type="text" v-model="xslx">
@@ -72,7 +72,7 @@
                     <th>字段中文名称</th>
                     <th>字段英文名称</th>
                     <th>字段顺序</th>
-                    <th>所属页签</th>
+                    <th>所属分组</th>
                     <th>显示类型</th>
                     <th>说明</th>
                     <th>注销记录</th>
@@ -86,7 +86,7 @@
                     <td v-text="zd.zdzwmc"></td>
                     <td v-text="zd.zdywmc"></td>
                     <td v-text="zd.zdsx"></td>
-                    <td v-text="zd.ssyq"></td>
+                    <td v-text="zd.ssfz"></td>
                     <td v-text="zd.xslx"></td>
                     <td v-text="zd.sm"></td>
                     <td v-text="zd.zxjl"></td>
@@ -115,7 +115,7 @@
                 zdzwmc: "",
                 zdywmc: "",
                 zdsx: "",
-                ssyq: "",
+                ssfz: "",
                 xslx: "",
                 sm: "",
                 zxjl: "",
@@ -157,7 +157,7 @@
                     zdzwmc: this.zdzwmc,
                     zdywmc: this.zdywmc,
                     zdsx: this.zdsx,
-                    ssyq: this.ssyq,
+                    ssfz: this.ssfz,
                     xslx: this.xslx,
                     sm: this.sm,
                     zxjl: this.zxjl,
@@ -167,7 +167,7 @@
                 this.zdzwmc = "";
                 this.zdywmc = "";
                 this.zdsx = "";
-                this.ssyq = "";
+                this.ssfz = "";
                 this.xslx = "";
                 this.sm = "";
                 this.zxjl = "";
@@ -214,7 +214,7 @@
                     zdzwmc: zd.zdzwmc,
                     zdywmc: zd.zdywmc,
                     zdsx: zd.zdsx,
-                    ssyq: zd.ssyq,
+                    ssfz: zd.ssfz,
                     xslx: zd.xslx,
                     sm: zd.sm,
                     zxjl: zd.zxjl,
