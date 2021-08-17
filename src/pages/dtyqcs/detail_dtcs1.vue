@@ -187,6 +187,7 @@ export default {
             this.kaifaqiye.grxx.push(this.dlr)
           }
           this.$api.getDtyq({ 'ymly': 'detail_dtcs' }).then(res => {
+            console.log(res)
             let arr = res.yqList
             arr.forEach(yq => {
               if (yq.yqbt == '业务') {
@@ -211,6 +212,9 @@ export default {
                       zd.modelVal = this.fzr[zd.zdywmc]
                     } else {
                       zd.modelVal = this.kaifaqiye[zd.zdywmc]
+                    }
+                    if (zd.sm) {
+                      zd.sm = JSON.parse(zd.sm)
                     }
                     if (zd.sm.disabled == '!canEdit') {
                       zd.sm.disabled = !this.canEdit
