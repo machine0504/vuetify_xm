@@ -35,8 +35,7 @@
                 "zxjl": 0,
                 "sm": {
                   "disabled": true,
-                  "autoGrow": true,
-                  "value": "ywbh"
+                  "autoGrow": true
                 },
                 "bzxjl": 0,
                 "xslx": "input"
@@ -70,11 +69,46 @@
               {
                 "zdxh": 613,
                 "ssfz": 2,
-                "zdzwmc": "企业全称",
-                "zdywmc": "qyqc",
+                "zdzwmc": "建设类别",
+                "zdywmc": "jslb",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "items": [
+                    {
+                      "text": "独建",
+                      "value": "独建"
+                    },
+                    {
+                      "text": "联建",
+                      "value": "联建"
+                    },
+                    {
+                      "text": "主建",
+                      "value": "主建"
+                    },
+                    {
+                      "text": "从建",
+                      "value": "从建"
+                    }
+                  ],
+                  "itemText": "text",
+                  "itemValue": "value"
+                },
+                "bzxjl": 0,
+                "xslx": "select"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "企业全称",
+                "zdywmc": "dwqch",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -82,32 +116,42 @@
                 "zdxh": 613,
                 "ssfz": 2,
                 "zdzwmc": "企业统一信用代码",
-                "zdywmc": "qytyxydm",
+                "zdywmc": "zjhm",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": true,
+                  "autoGrow": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
               {
                 "zdxh": 613,
                 "ssfz": 2,
-                "zdzwmc": "企业资质证书号码",
-                "zdywmc": "qyzzzshm",
+                "zdzwmc": "开发资质等级证书编号",
+                "zdywmc": "zzzjhm",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": false,
+                  "appendIcon": "mdi-magnify"
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
               {
                 "zdxh": 613,
                 "ssfz": 2,
-                "zdzwmc": "企业资质等级",
-                "zdywmc": "qyzzdj",
+                "zdzwmc": "开发资质等级",
+                "zdywmc": "zzzjqc",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": false
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -115,10 +159,15 @@
                 "zdxh": 613,
                 "ssfz": 2,
                 "zdzwmc": "资质有效开始日期",
-                "zdywmc": "zzyxksrq",
+                "zdywmc": "zzsx1rq",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": false,
+                  "clearable": true,
+                  "today": false
+                },
                 "bzxjl": 0,
                 "xslx": "date"
               },
@@ -126,10 +175,15 @@
                 "zdxh": 613,
                 "ssfz": 2,
                 "zdzwmc": "资质有效结束日期",
-                "zdywmc": "zzyxjsrq",
+                "zdywmc": "zzsx2rq",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": false,
+                  "clearable": true,
+                  "today": false
+                },
                 "bzxjl": 0,
                 "xslx": "date"
               },
@@ -137,10 +191,13 @@
                 "zdxh": 613,
                 "ssfz": 2,
                 "zdzwmc": "企业电话号码",
-                "zdywmc": "qydhhm",
+                "zdywmc": "lxdh",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": true,
+                  "autoGrow": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -148,10 +205,13 @@
                 "zdxh": 613,
                 "ssfz": 2,
                 "zdzwmc": "企业地址",
-                "zdywmc": "qydz",
+                "zdywmc": "dz",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": true,
+                  "autoGrow": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -159,10 +219,12 @@
                 "zdxh": 613,
                 "ssfz": 2,
                 "zdzwmc": "企业法人代表全称",
-                "zdywmc": "qyfrdbqc",
+                "zdywmc": "grqch",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -170,10 +232,13 @@
                 "zdxh": 613,
                 "ssfz": 2,
                 "zdzwmc": "企业法人代表身份证号码",
-                "zdywmc": "qyfrdbsfzhm",
+                "zdywmc": "zjhm",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": true,
+                  "autoGrow": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -181,10 +246,13 @@
                 "zdxh": 613,
                 "ssfz": 2,
                 "zdzwmc": "企业法人代表电话号码",
-                "zdywmc": "qyfrdbdhhm",
+                "zdywmc": "lxdh",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": true,
+                  "autoGrow": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -192,10 +260,13 @@
                 "zdxh": 613,
                 "ssfz": 2,
                 "zdzwmc": "企业委托代理人全称",
-                "zdywmc": "qywtdlrqc",
+                "zdywmc": "grqch",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -203,10 +274,13 @@
                 "zdxh": 613,
                 "ssfz": 2,
                 "zdzwmc": "企业委托代理人身份证号码",
-                "zdywmc": "qywtdlrsfzhm",
+                "zdywmc": "zjhm",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -214,10 +288,54 @@
                 "zdxh": 613,
                 "ssfz": 2,
                 "zdzwmc": "企业委托代理人电话号码",
-                "zdywmc": "qywtdlrdhhm",
+                "zdywmc": "lxdh",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "项目负责人全称",
+                "zdywmc": "grqch",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit"
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "项目负责人身份证号码",
+                "zdywmc": "zjhm",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "项目负责人电话号码",
+                "zdywmc": "lxdh",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               }
@@ -225,8 +343,8 @@
             "fzxh": 2,
             "fjfz": null,
             "zxjl": 0,
-            "fzmc": "",
-            "sm": "企业信息",
+            "fzmc": "企业信息",
+            "sm": "",
             "fzpx": 100,
             "bzxjl": 0,
             "subFzxxList": [],
