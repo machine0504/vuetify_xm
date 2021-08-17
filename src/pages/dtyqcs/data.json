@@ -1,0 +1,697 @@
+{
+  "type": "success",
+  "data": {
+    "yqList": [
+      {
+        "yqxh": 4,
+        "suym": 1,
+        "yqbt": "业务",
+        "mhgs": 1,
+        "yqsx": 2,
+        "yqms": "业务",
+        "fzxxList": [
+          {
+            "ziduanList": [
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "业务编号",
+                "zdywmc": "ywbh",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "业务名称",
+                "zdywmc": "ywmc",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              }
+            ],
+            "fzxh": 2,
+            "fjfz": null,
+            "zxjl": 0,
+            "fzmc": "",
+            "sm": "",
+            "fzpx": 100,
+            "bzxjl": 0,
+            "subFzxxList": [],
+            "ssyq": 4
+          }
+        ],
+        "zxjl": 1,
+        "sm": "",
+        "bzxjl": 4
+      },
+      {
+        "yqxh": 4,
+        "suym": 1,
+        "yqbt": "开发企业",
+        "mhgs": 1,
+        "yqsx": 2,
+        "yqms": "开发企业",
+        "fzxxList": [
+          {
+            "ziduanList": [
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "建设类别",
+                "zdywmc": "jslb",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "items": [
+                    {
+                      "text": "独建",
+                      "value": "独建"
+                    },
+                    {
+                      "text": "联建",
+                      "value": "联建"
+                    },
+                    {
+                      "text": "主建",
+                      "value": "主建"
+                    },
+                    {
+                      "text": "从建",
+                      "value": "从建"
+                    }
+                  ],
+                  "itemText": "text",
+                  "itemValue": "value"
+                },
+                "bzxjl": 0,
+                "xslx": "select"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "企业全称",
+                "zdywmc": "dwqch",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "企业统一信用代码",
+                "zdywmc": "zjhm",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "开发资质等级证书编号",
+                "zdywmc": "zzzjhm",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": false,
+                  "appendIcon": "mdi-magnify"
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "开发资质等级",
+                "zdywmc": "zzzjqc",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": false
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "资质有效开始日期",
+                "zdywmc": "zzsx1rq",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": false,
+                  "clearable": true,
+                  "today": false
+                },
+                "bzxjl": 0,
+                "xslx": "date"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "资质有效结束日期",
+                "zdywmc": "zzsx2rq",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": false,
+                  "clearable": true,
+                  "today": false
+                },
+                "bzxjl": 0,
+                "xslx": "date"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "企业电话号码",
+                "zdywmc": "lxdh",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "企业地址",
+                "zdywmc": "dz",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "企业法人代表全称",
+                "zdywmc": "grqch",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "企业法人代表身份证号码",
+                "zdywmc": "zjhm",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "企业法人代表电话号码",
+                "zdywmc": "lxdh",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "企业委托代理人全称",
+                "zdywmc": "grqch",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "企业委托代理人身份证号码",
+                "zdywmc": "zjhm",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "企业委托代理人电话号码",
+                "zdywmc": "lxdh",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "项目负责人全称",
+                "zdywmc": "grqch",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit"
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "项目负责人身份证号码",
+                "zdywmc": "zjhm",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "项目负责人电话号码",
+                "zdywmc": "lxdh",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              }
+            ],
+            "fzxh": 2,
+            "fjfz": null,
+            "zxjl": 0,
+            "fzmc": "企业信息",
+            "sm": "",
+            "fzpx": 100,
+            "bzxjl": 0,
+            "subFzxxList": [],
+            "ssyq": 4
+          }
+        ],
+        "zxjl": 1,
+        "sm": "",
+        "bzxjl": 4
+      },
+      {
+        "yqxh": 4,
+        "suym": 1,
+        "yqbt": "项目",
+        "mhgs": 1,
+        "yqsx": 2,
+        "yqms": "项目",
+        "fzxxList": [
+          {
+            "ziduanList": [
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "业务编号",
+                "zdywmc": "ywbh",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "业务名称",
+                "zdywmc": "ywmc",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              }
+            ],
+            "fzxh": 2,
+            "fjfz": null,
+            "zxjl": 0,
+            "fzmc": "业务",
+            "sm": "",
+            "fzpx": 100,
+            "bzxjl": 0,
+            "subFzxxList": [],
+            "ssyq": 4
+          },
+          {
+            "ziduanList": [
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "项目名称",
+                "zdywmc": "xmmc",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "项目坐落编制单位",
+                "zdywmc": "xmzlbzdw",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "项目坐落",
+                "zdywmc": "xmzl",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              }
+            ],
+            "fzxh": 2,
+            "fjfz": null,
+            "zxjl": 0,
+            "fzmc": "项目",
+            "sm": "",
+            "fzpx": 100,
+            "bzxjl": 0,
+            "subFzxxList": [],
+            "ssyq": 4
+          },
+          {
+            "ziduanList": [
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "土地使用权取得方式",
+                "zdywmc": "tdsyqqdfs",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "占地面积（平米）",
+                "zdywmc": "zdmj",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "土地用途",
+                "zdywmc": "tdyt",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "土地挂牌设计要点文件编号",
+                "zdywmc": "tdgpsjydwjbh",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "规划总幢数",
+                "zdywmc": "zzs",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "总建筑面积（平米）",
+                "zdywmc": "jzmj",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "其中住宅（平米）",
+                "zdywmc": "zzmj",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "其中住宅（套数）",
+                "zdywmc": "zzts",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "其中商业（平米）",
+                "zdywmc": "symj",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "其中商业（间数）",
+                "zdywmc": "syts",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "其中办公（平米）",
+                "zdywmc": "bgmj",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "其中办公（间数）",
+                "zdywmc": "bgts",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "其中停车位（平米）",
+                "zdywmc": "tcwmj",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "其中停车位（个）",
+                "zdywmc": "tcwts",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "其中其他（平米）",
+                "zdywmc": "qtmj",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "其中其他（套-间-个数）",
+                "zdywmc": "qtts",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              }
+            ],
+            "fzxh": 2,
+            "fjfz": null,
+            "zxjl": 0,
+            "fzmc": "项目-土地执行",
+            "sm": "",
+            "fzpx": 100,
+            "bzxjl": 0,
+            "subFzxxList": [],
+            "ssyq": 4
+          },
+          {
+            "ziduanList": [
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "物业服务用房（平米）",
+                "zdywmc": "wyfwyfmj",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "社区用房（平米）",
+                "zdywmc": "sqyfmj",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "其他配套用房（平米）",
+                "zdywmc": "qtptmj",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": "",
+                "bzxjl": 0,
+                "xslx": "input"
+              }
+            ],
+            "fzxh": 2,
+            "fjfz": null,
+            "zxjl": 0,
+            "fzmc": "项目-幢汇总计划（配套）",
+            "sm": "",
+            "fzpx": 100,
+            "bzxjl": 0,
+            "subFzxxList": [],
+            "ssyq": 4
+          }
+        ],
+        "zxjl": 1,
+        "sm": "",
+        "bzxjl": 4
+      }
+    ],
+    "ymms": "预售许可",
+    "ymly": "/detailYuShou",
+    "zxjl": 2,
+    "sm": "",
+    "ymxh": 1,
+    "bzxjl": 2,
+    "ymbt": "预售许可"
+  },
+  "msg": "通过页面路由(ymly)成功获取动态页签"
+}

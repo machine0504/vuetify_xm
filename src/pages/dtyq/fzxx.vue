@@ -8,8 +8,6 @@
                 <p>分组排序 <input type="text" v-model="fzxxData.fzpx"></p>
                 <p>父级分组 <input type="text" v-model="fzxxData.fjfz"></p>
                 <p>说明 <input type="text" v-model="fzxxData.sm"></p>
-                <p>注销记录 <input type="text" v-model="fzxxData.zxjl"></p>
-                <p>被注销记录 <input type="text" v-model="fzxxData.bzxjl"></p>
                 <input type="button" @click="updateFzxx()" value="更新"/>
                 <input type="button" @click="isShow=false" value="取消"/>
             </div>
@@ -24,8 +22,6 @@
                     <th>分组排序</th>
                     <th>父级分组</th>
                     <th>说明</th>
-                    <th>注销记录</th>
-                    <th>被注销记录</th>
                     <th>操作</th>
                 </tr>
                 </thead>
@@ -45,12 +41,6 @@
                         </td>
                         <td>
                             <input type="text" v-model="sm">
-                        </td>
-                        <td>
-                            <input type="text" v-model="zxjl">
-                        </td>
-                        <td>
-                            <input type="text" v-model="bzxjl">
                         </td>
                         <td>
                             <input type="button" @click="insert()" value="新增"/>
@@ -111,8 +101,6 @@
                 fzpx: null,
                 fjfz: null,
                 sm: "",
-                zxjl: null,
-                bzxjl: null,
                 //接口返回参数
                 listData: [],
                 isShow: false,
@@ -151,9 +139,7 @@
                     ssyq: this.ssyq,
                     fzpx: this.fzpx,
                     fjfz: this.fjfz,
-                    sm: this.sm,
-                    zxjl: this.zxjl,
-                    bzxjl: this.bzxjl
+                    sm: this.sm
                 };
                 // 将数据置为空
                 this.fzmc = "";
@@ -161,8 +147,6 @@
                 this.fzpx = null;
                 this.fjfz = null;
                 this.sm = "";
-                this.zxjl = null;
-                this.bzxjl = null;
                 console.log("新增分组信息:",fzxx)
                 this.$http.post("/dtyq/fzxx/save", fzxx).then((res) => {
                     console.log(res)
@@ -206,9 +190,7 @@
                     ssyq: fzxx.ssyq,
                     fzpx: fzxx.fzpx,
                     fjfz: fzxx.fjfz,
-                    sm: fzxx.sm,
-                    zxjl: fzxx.zxjl,
-                    bzxjl: fzxx.bzxjl
+                    sm: fzxx.sm
                 };
                 // 显示编辑&更新框
                 this.isShow = true;

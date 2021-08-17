@@ -5,6 +5,7 @@
 			class="bit-tabs"
 			:class="{'vertical':$bit.deviceType=='PC'}"
 			dark
+			v-if="!qianZiScan"
 			center-active
 			:centered="false"
 			:vertical="$bit.deviceType=='PC'?true:false"
@@ -301,7 +302,7 @@
 		<!-- 按钮 -->
 	   <!-- 按钮 -->
 	   <scan :ywbh="this.ywbh" :ywxh="this.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData"></scan>
-	   <btn ref="btn" :btnType="btnType"></btn>
+	   <btn ref="btn"  :btnType="btnType"></btn>
 
 	   
        
@@ -334,7 +335,7 @@ export default {
 				isLoad:true,
 
 				ywbh:"",
-				ywxh:'',
+				ywxh:'18705',
 				qianZiScan:false,
 				grType:null,
 				signType:null,
@@ -376,7 +377,9 @@ export default {
 				//合同数组
 				ht:[],
 
-				flowId:''
+				flowId:'',
+
+				ywdy:null
         }
     },
 	watch:{
@@ -392,10 +395,12 @@ export default {
 	},
 	async mounted(){
 		   
+            this.ywbh = this.$route.query.ywbh
 	        await this.initInfo()
 			console.log(1)
 			await this.inttbtn()
 			console.log(2)
+		    this.ywdy = await this.getYwdy()
 			await this.getFileList()
 			console.log(3)
 			await this.initHT()
@@ -452,6 +457,10 @@ export default {
 			this.hiddenLoadFn(true);
 			this.isLoad = true;
 			
+		},
+		//获取业务定义数组
+		getYwdy(){
+			return this.$api.getYwdy({  ywmcxh: 18705})
 		},
 		//合同维护
 		initHT(){
@@ -582,7 +591,7 @@ export default {
 		},
 		//按钮判断
 		btnTypeFn(){
-			if(this.infoObj.hd.hdwzh=='首活动'){
+			if(this.infoObj.hd.hdwzh=='首活动'&&this.infoObj.hd.hdmc=='申请'){
                  if(this.grInfo.dqdwlb=='经纪企业'){
 					 if(this.showsubmit){
                          this.btnType = {
@@ -652,6 +661,14 @@ export default {
 										str: `同意`,
 										color: '#FF9652',
 										fn: async () => {
+											// if(this.$bit.deviceType=='PC'){
+												
+											// 	this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
+											// 	this.qianZiScan=true
+											// 	this.signType=1
+											// 	return false
+											// }
+										await this.$bit.bitFaceSignUpload(this.$route.query.ywbh,this.ywdy.hddy)
 										this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'准所有权', grlb:'出让方'}).then(res=>{
 											this.$message.success('授权房源发布成功')
 											this.$router.push('/index')
@@ -693,8 +710,6 @@ export default {
 															}
 											//将其他出让人改变个人类别为委托人加入jd_gr
 											let arr = []
-											let weituoren = []
-
 											this.infoObj.yd_gr.forEach(item=>{
 												if(item.grxx[0].grlb=='出让方'){
 													let weituo  = {
@@ -736,11 +751,7 @@ export default {
 							
 											})
 										    
-											
-												this.infoObj.yd_gr=arr
-												console.log(this.infoObj.yd_gr)
-											
-											
+											this.infoObj.yd_gr=arr
 											this.$http.post('/v2/business/cq/saveData',{ywbh:this.$route.query.ywbh,businessV2VO: this.infoObj,ywxh:18705,ywxlxh:18701}).then(res=>{
 												this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'准所有权', grlb:'出让方'}).then(res=>{
 													this.$loading.hide()
@@ -760,6 +771,13 @@ export default {
 											str: `同意`,
 											color: '#FF9652',
 											fn: async () => {
+											if(this.$bit.deviceType=='PC'){
+												this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
+												this.qianZiScan=true
+												this.signType=1
+												return false
+											}
+											await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy)
 											this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'准所有权', grlb:'出让方'}).then(res=>{
 												this.$message.success('授权房源发布成功')
 												this.$router.push('/index')

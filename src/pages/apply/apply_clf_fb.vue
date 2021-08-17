@@ -337,16 +337,6 @@ export default {
 							color: '#FF9652',
 							fn: async () => {
 							if(this.$refs.submitform.validate()){
-							    if(this.$bit.deviceType=='PC'){
-									this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
-									this.qianZiScan=true
-									this.signType=1
-
-									return false
-								}
-                             await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
-
-							 })
 								this.$http.post('/v2/business/cq/saveData',{ywbh:this.ywbh,businessV2VO:this.saveObj,ywxh:18705,ywxlxh:18701}).then(async res=>{
 										let shareConfig={
 											config1: `中介人${ this.grInfo.grqch}邀请您授权房源发布:`,
@@ -356,7 +346,6 @@ export default {
 											config3: `请权利人使用APP应用扫描此二维码`
 							                }   
 							    this.$bit.shareCodeFn(shareConfig, '/list_clf_fb', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=${18705}&ywbh=${this.ywbh}`,false)
-									
 								})
 							}else{
 								this.tab =  'tab_xm_1'

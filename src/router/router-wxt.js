@@ -487,7 +487,7 @@ export default [ {
 	{
 		path: '/detail_dtcs',
 		name: 'detail_dtcs',
-		component: ( ) => import( '@/pages/dtyqcs/detail_dtcs' ),
+		component: ( ) => import( '@/pages/dtyqcs/detail_dtcs1' ),
 		meta: {
 			keepAlive: true,
 		}
