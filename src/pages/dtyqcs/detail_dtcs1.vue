@@ -35,10 +35,13 @@
                           <v-row class="pa-0 ma-0">
                             <v-col v-for="(zd,zd_index) in fenzu.ziduanList" :key="'zd' + zd_index" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                               <template v-if="zd.xslx=='input'">
-                                <bit-input :disabled="zd.sm.disabled" :auto-grow="zd.sm.autoGrow" :rules="zd.sm.rules" :clearable="zd.sm.clearable" :suffix="zd.sm.suffix" :maxlength="zd.sm.maxlength" :label="zd.zdzwmc" v-model="zd.modelVal"></bit-input>
+                                <bit-input :disabled="zd.sm.disabled" :auto-grow="zd.sm.autoGrow" :append-icon="zd.sm.appendIcon" :rules="zd.sm.rules" :clearable="zd.sm.clearable" :suffix="zd.sm.suffix" :maxlength="zd.sm.maxlength" :label="zd.zdzwmc" v-model="zd.modelVal"></bit-input>
                               </template>
                               <template v-if="zd.xslx=='date'">
-                                <bit-date :label="zd.zdzwmc" auto-grow v-model="zd.modelVal" clearable :today="false" :disabled="!canEdit"></bit-date>
+                                <bit-date :label="zd.zdzwmc" :auto-grow="zd.sm.autoGrow" v-model="zd.modelVal" :clearable="zd.sm.clearable" :today="zd.sm.today" :disabled="zd.sm.disabled"></bit-date>
+                              </template>
+                              <template v-if="zd.xslx=='select'">
+                                <bit-select :label="zd.zdzwmc" :auto-grow="zd.sm.autoGrow" v-model="zd.modelVal" :clearable="zd.sm.clearable" :disabled="zd.sm.disabled" :items="zd.sm.items" :itemText="zd.sm.itemText" :itemValue="zd.sm.itemValue"></bit-select>
                               </template>
                             </v-col>
                           </v-row>
@@ -192,6 +195,24 @@ export default {
                     zd.modelVal = nameExit(this.ywdy.ywdy.hdmc)
                   } else {
                     zd.modelVal = this[zd.zdywmc]
+                  }
+                })
+              })
+            }
+            else if (yq.yqbt == '开发企业') {
+              yq.fzxxList.forEach(fenzu => {
+                fenzu.ziduanList.forEach(zd => {
+                  if (zd.zdzwmc.indexOf("企业法人代表")) {
+                    zd.modelVal = this.fr[zd.zdywmc]
+                  } else if (zd.zdzwmc.indexOf("企业委托代理人")) {
+                    zd.modelVal = this.dlr[zd.zdywmc]
+                  } else if (zd.zdzwmc.indexOf("项目负责人")) {
+                    zd.modelVal = this.fzr[zd.zdywmc]
+                  } else {
+                    zd.modelVal = this.kaifaqiye[zd.zdywmc]
+                  }
+                  if (zd.sm.disabled == '!canEdit') {
+                    zd.sm.disabled = !this.canEdit
                   }
                 })
               })
