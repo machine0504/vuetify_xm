@@ -127,10 +127,31 @@ export default {
     this.ifShow = true
     this.$loading.show();
     this.ywbh = this.$route.query.ywbh
-    this.getfujian()
+    if (!this.ywbh) {
+      this.$api.getDtyq({ 'ymly': 'detail_dtcs' }).then(res => {
+        console.log(res)
+        let arr = res.yqList
+        arr.forEach(yq => {
+          yq.fzxxList.forEach(fenzu => {
+            fenzu.ziduanList.forEach(zd => {
+              if (zd.sm) {
+                zd.sm = JSON.parse(zd.sm)
+              }
+              if (zd.sm.disabled == '!canEdit') {
+                zd.sm.disabled = !this.canEdit
+              }
+            })
+          })
+        })
+        this.tabArr = arr
+        this.ifShow = false
+        this.$loading.hide()
+      })
+    }
+    // this.getfujian()
     await this.getYwdy()
-    await this.getDanwei()
-    await this.init()
+    // await this.getDanwei()
+    // await this.init()
 
   },
   methods: {
@@ -140,7 +161,7 @@ export default {
         this.$loading.show()
 
         this.$api.getDtyq({ 'ymly': 'detail_dtcs' }).then(res => {
-          console.log(512,res)
+          console.log(512, res)
         })
         //再获取详情
         this.$api.queryDetailData({ ywbh: this.ywbh }).then(res => {
