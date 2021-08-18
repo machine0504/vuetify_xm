@@ -26,6 +26,8 @@
                     <th>说明</th>
                     <th>页面标题</th>
                     <th>页面描述</th>
+                    <th>注销记录</th>
+                    <th>被注销记录</th>
                     <th>操作</th>
                 </tr>
                 </thead>
@@ -36,6 +38,8 @@
                     <td v-text="ym.sm"></td>
                     <td v-text="ym.ymbt"></td>
                     <td v-text="ym.ymms"></td>
+                    <td v-text="ym.zxjl"></td>
+                    <td v-text="ym.bzxjl"></td>
                     <td>
                         <input type="button" @click="updateYm(ym)" value="编辑"/>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
