@@ -403,33 +403,75 @@
               {
                 "zdxh": 613,
                 "ssfz": 2,
-                "zdzwmc": "项目名称",
+                "zdzwmc": "用地规划项目名称",
+                "zdywmc": "jsydghxmmc",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "工程规划项目名称",
                 "zdywmc": "xmmc",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
               {
                 "zdxh": 613,
                 "ssfz": 2,
-                "zdzwmc": "项目坐落编制单位",
-                "zdywmc": "xmzlbzdw",
+                "zdzwmc": "项目推广名",
+                "zdywmc": "xmtgm",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
               {
                 "zdxh": 613,
                 "ssfz": 2,
-                "zdzwmc": "项目坐落",
+                "zdzwmc": "规划项目坐落",
                 "zdywmc": "xmzl",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "公安机关项目坐落",
+                "zdywmc": "xmzl1",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               }
@@ -449,22 +491,315 @@
               {
                 "zdxh": 613,
                 "ssfz": 2,
-                "zdzwmc": "土地使用权取得方式",
-                "zdywmc": "tdsyqqdfs",
+                "zdzwmc": "建设用地规划许可证号码",
+                "zdywmc": "jsydghxkzh",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
               {
                 "zdxh": 613,
                 "ssfz": 2,
-                "zdzwmc": "占地面积（平米）",
+                "zdzwmc": "项目地块数",
+                "zdywmc": "xmdks",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "土地出让合同编号",
+                "zdywmc": "tdhtgphtbh",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "土地划拨文件编号",
+                "zdywmc": "gyjsydhbjdsbh",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "计容总建筑面积",
+                "zdywmc": "jzmj",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true,
+                  "suffix": "㎡"
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "容积率",
+                "zdywmc": "rjl",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "取得价格（万元）",
+                "zdywmc": "qdjg",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true,
+                  "suffix": "万元",
+                  "rules": "formRules.moneyRules"
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              }
+            ],
+            "fzxh": 2,
+            "fjfz": null,
+            "zxjl": 0,
+            "fzmc": "项目-用地规划",
+            "sm": "",
+            "fzpx": 100,
+            "bzxjl": 0,
+            "subFzxxList": [],
+            "ssyq": 4
+          },
+          {
+            "ziduanList": [
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "国有土地使用证号码",
+                "zdywmc": "tdsyzh",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "宗地不动产单元号码",
+                "zdywmc": "zddm",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "宗地坐落",
+                "zdywmc": "zl",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "街道办",
+                "zdywmc": "jdb",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "路街巷",
+                "zdywmc": "ljx",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "社区",
+                "zdywmc": "sq1",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "东至",
+                "zdywmc": "dz",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "西至",
+                "zdywmc": "xz",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "南至",
+                "zdywmc": "nz",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "北至",
+                "zdywmc": "bz",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "土地使用权取得方式",
+                "zdywmc": "tdsyqqdfs",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "items": [
+                    {
+                      "text": "出让",
+                      "value": "出让"
+                    },
+                    {
+                      "text": "划拨",
+                      "value": "划拨"
+                    }
+                  ],
+                  "itemText": "text",
+                  "itemValue": "value"
+                },
+                "bzxjl": 0,
+                "xslx": "select"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "宗地面积（平米）",
                 "zdywmc": "zdmj",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true,
+                  "suffix": "㎡",
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -475,18 +810,72 @@
                 "zdywmc": "tdyt",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true,
+                  "rules": "formRules.NOEmpty"
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
               {
                 "zdxh": 613,
                 "ssfz": 2,
-                "zdzwmc": "土地挂牌设计要点文件编号",
-                "zdywmc": "tdgpsjydwjbh",
+                "zdzwmc": "土地使用权起始日期",
+                "zdywmc": "qsrq",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true,
+                  "today": false
+                },
+                "bzxjl": 0,
+                "xslx": "date"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "土地使用权结束日期",
+                "zdywmc": "zzrq",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true,
+                  "today": false
+                },
+                "bzxjl": 0,
+                "xslx": "date"
+              }
+            ],
+            "fzxh": 2,
+            "fjfz": null,
+            "zxjl": 0,
+            "fzmc": "项目-宗地信息",
+            "sm": "",
+            "fzpx": 100,
+            "bzxjl": 0,
+            "subFzxxList": [],
+            "ssyq": 4
+          },
+          {
+            "ziduanList": [
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "建设工程规划许可证号码",
+                "zdywmc": "jsgcghxkzh",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -497,18 +886,28 @@
                 "zdywmc": "zzs",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "autoGrow": true
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
               {
                 "zdxh": 613,
                 "ssfz": 2,
-                "zdzwmc": "总建筑面积（平米）",
-                "zdywmc": "jzmj",
+                "zdzwmc": "规划总面积",
+                "zdywmc": "zdmj",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "suffix": "㎡",
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -519,7 +918,13 @@
                 "zdywmc": "zzmj",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "suffix": "㎡",
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -530,7 +935,12 @@
                 "zdywmc": "zzts",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -541,18 +951,13 @@
                 "zdywmc": "symj",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
-                "bzxjl": 0,
-                "xslx": "input"
-              },
-              {
-                "zdxh": 613,
-                "ssfz": 2,
-                "zdzwmc": "其中商业（间数）",
-                "zdywmc": "syts",
-                "zdsx": "11111",
-                "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "suffix": "㎡",
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -563,18 +968,13 @@
                 "zdywmc": "bgmj",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
-                "bzxjl": 0,
-                "xslx": "input"
-              },
-              {
-                "zdxh": 613,
-                "ssfz": 2,
-                "zdzwmc": "其中办公（间数）",
-                "zdywmc": "bgts",
-                "zdsx": "11111",
-                "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "suffix": "㎡",
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -585,7 +985,13 @@
                 "zdywmc": "tcwmj",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "suffix": "㎡",
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -596,7 +1002,44 @@
                 "zdywmc": "tcwts",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "机动车停车位地面个数（个）",
+                "zdywmc": "jdctcwdmgs",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "机动车停车位地下个数（个）",
+                "zdywmc": "jdctcwdxgs",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -607,18 +1050,13 @@
                 "zdywmc": "qtmj",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
-                "bzxjl": 0,
-                "xslx": "input"
-              },
-              {
-                "zdxh": 613,
-                "ssfz": 2,
-                "zdzwmc": "其中其他（套-间-个数）",
-                "zdywmc": "qtts",
-                "zdsx": "11111",
-                "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "suffix": "㎡",
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               }
@@ -626,7 +1064,7 @@
             "fzxh": 2,
             "fjfz": null,
             "zxjl": 0,
-            "fzmc": "项目-土地执行",
+            "fzmc": "宗地规划方案",
             "sm": "",
             "fzpx": 100,
             "bzxjl": 0,
@@ -642,7 +1080,13 @@
                 "zdywmc": "wyfwyfmj",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "suffix": "㎡",
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -653,7 +1097,81 @@
                 "zdywmc": "sqyfmj",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "suffix": "㎡",
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "公厕面积",
+                "zdywmc": "gcmj",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "suffix": "㎡",
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "幼儿园面积",
+                "zdywmc": "yeymj",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "suffix": "㎡",
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "养老用房面积",
+                "zdywmc": "",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "suffix": "㎡",
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
+                "bzxjl": 0,
+                "xslx": "input"
+              },
+              {
+                "zdxh": 613,
+                "ssfz": 2,
+                "zdzwmc": "垃圾转运站面积",
+                "zdywmc": "ljzyzmj",
+                "zdsx": "11111",
+                "zxjl": 0,
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "suffix": "㎡",
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               },
@@ -664,7 +1182,13 @@
                 "zdywmc": "qtptmj",
                 "zdsx": "11111",
                 "zxjl": 0,
-                "sm": "",
+                "sm": {
+                  "disabled": "!canEdit",
+                  "clearable": true,
+                  "suffix": "㎡",
+                  "rules": "validateRules.mjRulesCanNull",
+                  "maxlength": 10
+                },
                 "bzxjl": 0,
                 "xslx": "input"
               }
@@ -672,7 +1196,7 @@
             "fzxh": 2,
             "fjfz": null,
             "zxjl": 0,
-            "fzmc": "项目-幢汇总计划（配套）",
+            "fzmc": "项目配套用房",
             "sm": "",
             "fzpx": 100,
             "bzxjl": 0,
