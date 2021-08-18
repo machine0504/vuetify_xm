@@ -1391,7 +1391,7 @@ export default {
             this.ywInfo = {...this.ywInfo,...tmpYwInfo}
 
            if(window.baseConfig.versionType.indexOf('盐城') !== -1){
-				if(tmpYwInfo.htlx=='HTMB-MMHT-QFFW-ZX-1628679296705'){//成品住房合同
+				if(tmpYwInfo.htlx=='HTMB-MMHT-QFFW-ZX-1629224389057'){//成品住房合同
 					let checkYwInfo = {}
 					//计价方式1按套计算
 					//tmpYwInfo.yi_spfzjk = tmpYwInfo.inputCfg['ht-input-10035358'].value;
@@ -1402,17 +1402,17 @@ export default {
 					checkYwInfo.er_spfdj = tmpYwInfo.inputCfg['ht-input-10035322'].value;
 					//tmpYwInfo.er_spfzj = tmpYwInfo.inputCfg['ht-input-10035368'].value;
 					checkYwInfo.er_zxdj = tmpYwInfo.inputCfg['ht-input-10035324'].value;
-					checkYwInfo.er_zxzj = tmpYwInfo.inputCfg['ht-input-10035326'].value;
-					checkYwInfo.er_mpdj = tmpYwInfo.inputCfg['ht-input-10035329'].value;
-					checkYwInfo.er_mpzj = tmpYwInfo.inputCfg['ht-input-10035331'].value;
+					checkYwInfo.er_zxzj = tmpYwInfo.inputCfg['ht-input-10035326'].value;  
+					checkYwInfo.er_mpdj = tmpYwInfo.inputCfg['ht-input-10035329'].value;  
+					checkYwInfo.er_mpzj = tmpYwInfo.inputCfg['ht-input-10035331'].value; 
 					
 					//计价方式3按建筑面积计算
-					checkYwInfo.san_spfdj = tmpYwInfo.inputCfg['ht-input-10035334'].value;
+					checkYwInfo.san_spfdj = tmpYwInfo.inputCfg['ht-input-10035334'].value; 
 					//tmpYwInfo.san_spfzj = tmpYwInfo.inputCfg['ht-input-10035371'].value;
-					checkYwInfo.san_zxdj = tmpYwInfo.inputCfg['ht-input-10035336'].value;
-					checkYwInfo.san_zxzj = tmpYwInfo.inputCfg['ht-input-10035338'].value;
-					checkYwInfo.san_mpdj = tmpYwInfo.inputCfg['ht-input-10035341'].value;
-					checkYwInfo.san_mpzj = tmpYwInfo.inputCfg['ht-input-10035343'].value;
+					checkYwInfo.san_zxdj = tmpYwInfo.inputCfg['ht-input-10035336'].value; 
+					checkYwInfo.san_zxzj = tmpYwInfo.inputCfg['ht-input-10035338'].value; 
+					checkYwInfo.san_mpdj = tmpYwInfo.inputCfg['ht-input-10035341'].value; 
+					checkYwInfo.san_mpzj = tmpYwInfo.inputCfg['ht-input-10035343'].value; 
 					checkYwInfo.ywbh = this.ywbh;
 					checkYwInfo.htlx = this.templateId;
 					this.jiaoyanHTInfo(checkYwInfo,tmpYwInfo,isMsg);
@@ -1506,7 +1506,7 @@ export default {
             this.ywInfo = {...this.ywInfo,...tmpYwInfo}
 
             if(window.baseConfig.versionType.indexOf('盐城') !== -1){
-				if(tmpYwInfo.htlx=='HTMB-MMHT-QFFW-ZX-1628679296705'){//成品住房合同
+				if(tmpYwInfo.htlx=='HTMB-MMHT-QFFW-ZX-1629224389057'){//成品住房合同
 					let checkYwInfo = {}
 					//计价方式1按套计算
 					//tmpYwInfo.yi_spfzjk = tmpYwInfo.inputCfg['ht-input-10035358'].value;
