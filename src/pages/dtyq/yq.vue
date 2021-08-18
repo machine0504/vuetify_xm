@@ -32,6 +32,8 @@
                     <th>页签顺序</th>
                     <th>所属页面</th>
                     <th>说明</th>
+                    <th>注销记录</th>
+                    <th>被注销记录</th>
                     <th>操作</th>
                 </tr>
                 </thead>
@@ -44,6 +46,8 @@
                     <td v-text="yq.yqsx"></td>
                     <td v-text="yq.suym"></td>
                     <td v-text="yq.sm"></td>
+                    <td v-text="yq.zxjl"></td>
+                    <td v-text="yq.bzxjl"></td>
                     <td>
                         <input type="button" @click="updateYq(yq)" value="编辑"/>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
