@@ -516,5 +516,14 @@ export default [ {
 			auth: true
 		}
 	},
+	//动态页面
+	{
+		path: '/detail_dtyq_dwgl',
+		name: 'detail_dtyq_dwgl',
+		component: ( ) => import( '@/pages/dtyqcs/detail_dtyq_dwgl' ),
+		meta: {
+			auth: true
+		}
+	},
 	
 ]
