@@ -525,5 +525,13 @@ export default [ {
 			auth: true
 		}
 	},
+	{
+		path: '/detail_dtyq_xmgl',
+		name: 'detail_dtyq_xmgl',
+		component: ( ) => import( '@/pages/dtyqcs/detail_dtyq_xmgl' ),
+		meta: {
+			auth: true
+		}
+	},
 	
 ]
