@@ -127,6 +127,7 @@ export let queryInfo =(data,listdata)=>{
         }
 
         if(yq.sm.suoshu=='zhlist'){
+            console.log(125,data)
             let len = data.jd_f.zhlist.length
             if(len>1){
                 for(let i =0;i<len-1;i++){
