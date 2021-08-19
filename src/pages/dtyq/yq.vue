@@ -38,7 +38,7 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr v-for="yq in lists" :key="yq">
+                <tr v-for="(yq,index) in lists" :key="index">
                     <td v-text="yq.yqxh"></td>
                     <td v-text="yq.yqbt"></td>
                     <td v-text="yq.yqms"></td>
@@ -52,6 +52,8 @@
                         <input type="button" @click="updateYq(yq)" value="编辑"/>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         <input type="button" @click="deleteYq(yq.yqxh)" value="删除"/>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <input type="button" @click="copyYq(yq)" value="复制"/>
                     </td>
                 </tr>
                 </tbody>
@@ -131,6 +133,15 @@
                         alert("保存成功");
                         // 将数据放入集合
                         this.getAll();
+                    }
+                });
+            },
+            copyYq(yq) {
+                this.$http.post("/dtyq/ziduan/copy",yq).then((res) => {
+                    if (res != null) {
+                        // 重新请求
+                        this.getAll();
+                        alert(res.msg)
                     }
                 });
             },

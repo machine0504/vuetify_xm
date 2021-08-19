@@ -245,7 +245,7 @@ export default {
     getdayq(callback){
       this.ifShow = true
       this.$loading.show();
-        this.$api.getDtyq({ 'ymly': 'detail_dtyq_dwgl' }).then(res => {
+        this.$api.getDtyq({ 'ymly': 'detail_dtyq_xmgl' }).then(res => {
           console.log(res)
           this.tabArr = res.yqList
           this.tabArr=this.tabArr.sort(this.arrSort('yqsx'))
