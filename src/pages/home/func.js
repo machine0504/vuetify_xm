@@ -23,7 +23,7 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                                 } else if (sunItem.llywmc.indexOf('存量房') != -1) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
                                 }
-
+                            
                                 Vue.prototype.$bit.router.push(
                                     sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
                                     true

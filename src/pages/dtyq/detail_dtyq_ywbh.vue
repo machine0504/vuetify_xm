@@ -191,6 +191,7 @@ import upLoad from "@/components/uploads/zjdata";
 import btn from "@/components/modules/btn";
 import addRess from "@/components/address/index.vue";
 import { dwgl, saveInfo, queryInfo } from "./savedata.js";
+import { peizhi} from "./route.js";
 export default {
   components: { upLoad, btn, addRess },
   data() {
@@ -207,11 +208,14 @@ export default {
       zjlbData: [],
       canEdit: true,
       data: {},
+      //动态页面页面路由
+      dayqRt:''
     };
   },
   async created() {
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
+        this.dayqRt=peizhi(this.ywxh)
         await this.getYwData()
         await this.getYwdy(async ()=>{
          await this.getdayq(async ()=>{
@@ -239,7 +243,7 @@ export default {
     getdayq(callback) {
       this.ifShow = true;
       this.$loading.show();
-      this.$api.getDtyq({ ymly: "detail_dtyq_xmgl" }).then((res) => {
+      this.$api.getDtyq({ ymly: this.dayqRt }).then((res) => {
         this.tabArr = res.yqList;
         this.tabArr = this.tabArr.sort(this.arrSort("yqsx"));
         this.tabArr.forEach((yq) => {
