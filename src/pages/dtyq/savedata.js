@@ -142,6 +142,13 @@ export let queryInfo =(data,listdata)=>{
                 })
             })
         }
+        if(yq.sm.suoshu=='jiagehuishang'){
+            yq.fzxxList.forEach(fz=>{
+                fz.ziduanList.forEach(ziduan=>{
+                    ziduan.modelVal =  data.jd_f.zhlist[0][ziduan.zdywmc]
+                })
+            })
+        }
    })
 }
 export let saveInfo = (data,listdata)=>{
@@ -184,9 +191,16 @@ export let saveInfo = (data,listdata)=>{
                 data.jd_f.zhlist.push(obj)
             })
         }
-       
+        if(yq.sm.suoshu=='jiagehuishang'){
+            yq.fzxxList.forEach(fz=>{
+                fz.ziduanList.forEach(ziduan=>{
+                    data.jd_f.zhlist.forEach(zhuang=>{
+                        zhuang[ziduan.zdywmc] = ziduan.modelVal
+                    })
+                })
+            })
+        }
     })
-    
 }
 
 
