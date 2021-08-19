@@ -251,18 +251,23 @@ export default {
 					this.ywData.jd_gr.forEach(item=>{
 						if(item.qllb=='所有权'&&item.js=='出让方'){
 							this.kaifaqiye = item
-							item.grxx.forEach(itemt=>{
-								
-								if(itemt.grlb == '法定代表人'){
-									this.fr = itemt
-								}
-								if(itemt.grlb=='法定代理人'){
-									this.dlr = itemt
-								}
-								if(itemt.grlb == '项目负责人'){
-									showfzr = true
-									this.fzr = itemt}
-							})
+							if(item.grxx!=null&&item.grxx!=undefined){
+								item.grxx.forEach(itemt=>{
+									
+									if(itemt.grlb == '法定代表人'){
+										this.fr = itemt
+									}
+									if(itemt.grlb=='法定代理人'){
+										this.dlr = itemt
+									}
+									if(itemt.grlb == '项目负责人'){
+										showfzr = true
+										this.fzr = itemt}
+								})
+							}else{
+								this.kaifaqiye.grxx = []
+							}
+							
 						}
 						if(item.dwlb == '物管企业'){
 							this.wyfwqy = item

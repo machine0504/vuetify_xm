@@ -441,13 +441,16 @@ export default {
 					this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
 							this.confirmDataResItems = res.items ? res.items : [];
 							if (this.ywData.jd_gr && this.ywData.jd_gr.length > 0) {
+								
 								this.ywData.jd_gr.forEach(val => {
 									if (val.js === '开发企业') {
 										if (val.grxx && val.grxx.length > 0) {
 											val.grxx.forEach(gr => {
 												if (gr.grlb == '代理人') {
-													if (val.dwqch == this.grInfo.dwinfo.dwqch && gr.grqch == this.grInfo.grqch && gr.zjhm == this.grInfo.zjhm) {
+													console.log('bbb')
+													if ( gr.grqch == this.grInfo.grqch) {
 														this.confirmData.isFQR = '是';
+													     console.log('aaaa')
 													}
 												}
 											});

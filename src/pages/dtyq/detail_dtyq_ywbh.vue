@@ -38,6 +38,7 @@
                             <add-ress
                               :edit="canEdit"
                               @areaChange="areaChangeFn"
+                              :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}"
                             ></add-ress>
                           </v-card-text>
                         </v-card>
@@ -61,7 +62,6 @@
                         <div
                           class="add-btn-div"
                           v-if="fenzu.sm.add"
-                          @click="addFenzu(fenzu, tab.fzxxList)"
                         >
                           <v-btn
                             title="添加"
@@ -69,7 +69,9 @@
                             depressed
                             text
                             color="primary"
-                            ><v-icon size="36">mdi-plus-circle</v-icon></v-btn
+                            ><v-icon size="36"
+                             @click="addFenzu(fenzu, tab.fzxxList)"
+                            >mdi-plus-circle</v-icon></v-btn
                           >
                         </div>
                       </template>
@@ -189,6 +191,7 @@ import upLoad from "@/components/uploads/zjdata";
 import btn from "@/components/modules/btn";
 import addRess from "@/components/address/index.vue";
 import { dwgl, saveInfo, queryInfo } from "./savedata.js";
+import { peizhi} from "./route.js";
 export default {
   components: { upLoad, btn, addRess },
   data() {
@@ -204,26 +207,43 @@ export default {
       btnType: {},
       zjlbData: [],
       canEdit: true,
-      data: { jd_gr: [], jd_f: {}, hd: {} },
+      data: {},
+      //动态页面页面路由
+      dayqRt:''
     };
   },
   async created() {
-    this.init();
+        this.ywbh = this.$route.query.ywbh
+        this.ywxh = this.$route.query.ywxh
+        this.dayqRt=peizhi(this.ywxh)
+        await this.getYwData()
+        await this.getYwdy(async ()=>{
+         await this.getdayq(async ()=>{
+           await this.getfujian(async()=>{
+             this.btnTypeFn()
+           })
+         })
+    })
   },
   methods: {
-    async init() {
-      this.data = await dwgl();
-      await this.getYwdy(async () => {
-        await this.getdayq(async () => {
-          this.btnTypeFn();
-        });
-      });
-    },
+    //获取已经保存的页面数据
+    getYwData(){
+			//先获取业务定义
+			return new Promise((reslove,reject)=>{
+				this.$loading.show()
+				//再获取详情
+				this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
+					this.data  =  res
+					reslove()
+				})
+			})
+			
+		},
     //获取动态页签
     getdayq(callback) {
       this.ifShow = true;
       this.$loading.show();
-      this.$api.getDtyq({ ymly: "detail_dtyq_xmgl" }).then((res) => {
+      this.$api.getDtyq({ ymly: this.dayqRt }).then((res) => {
         this.tabArr = res.yqList;
         this.tabArr = this.tabArr.sort(this.arrSort("yqsx"));
         this.tabArr.forEach((yq) => {
@@ -341,11 +361,14 @@ export default {
         });
     },
     //获取附件列表
-    getfujian() {
+    getfujian(callback) {
       this.$api
         .getZjList({ ywbh: this.$route.query.ywbh })
         .then(async (res) => {
           this.zjlbData = res.total;
+          if (callback) {
+            callback();
+          }
         });
     },
     //按钮判断
@@ -358,14 +381,14 @@ export default {
             str: `保存`,
             color: "#FF9652",
             fn: async () => {
-              this.saveFn();
+              await this.saveFn();
             },
           },
           {
             str: `提交管理部门`,
             color: "#FF9652",
             fn: async () => {
-              // await this.submitFn();
+              await this.submitFn();
             },
           },
         ],
@@ -403,11 +426,12 @@ export default {
       }
     },
     //保存数据
-    saveFn() {
+    saveFn(callback) {
       this.data.ywxh = this.$route.query.ywxh;
       this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
       saveInfo(this.data, this.tabArr);
       this.$api.saveData(this.data).then((res) => {
+        this.$message.success('保存成功')
         this.$router.push({
           path: "detail_dtyq_ywbh",
           query: {
@@ -415,6 +439,9 @@ export default {
             ywxh: this.$route.query.ywxh,
           },
         });
+        if (callback) {
+            callback();
+        }
       });
     },
     //提交管理部门

@@ -517,18 +517,18 @@ export default [ {
 		}
 	},
 	//动态页面
+	// {
+	// 	path: '/detail_dtyq_dwgl',
+	// 	name: 'detail_dtyq_dwgl',
+	// 	component: ( ) => import( '@/pages/dtyqcs/detail_dtyq_dwgl_cc' ),
+	// 	meta: {
+	// 		auth: true
+	// 	}
+	// },
 	{
-		path: '/detail_dtyq_dwgl',
-		name: 'detail_dtyq_dwgl',
-		component: ( ) => import( '@/pages/dtyqcs/detail_dtyq_dwgl_cc' ),
-		meta: {
-			auth: true
-		}
-	},
-	{
-		path: '/detail_dtyq_xmgl',
-		name: 'detail_dtyq_xmgl',
-		component: ( ) => import( '@/pages/dtyqcs/detail_dtyq_xmgl' ),
+		path: '/detail_dtyq',
+		name: 'detail_dtyq',
+		component: ( ) => import( '@/pages/dtyq/detail_dtyq' ),
 		meta: {
 			auth: true
 		}
@@ -537,7 +537,7 @@ export default [ {
 	{
 		path: '/detail_dtyq_ywbh',
 		name: 'detail_dtyq_ywbh',
-		component: ( ) => import( '@/pages/dtyqcs/detail_dtyq_ywbh' ),
+		component: ( ) => import( '@/pages/dtyq/detail_dtyq_ywbh' ),
 		meta: {
 			auth: true
 		}
