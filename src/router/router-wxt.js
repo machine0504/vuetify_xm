@@ -525,10 +525,11 @@ export default [ {
 			auth: true
 		}
 	},
+	//带业务编号的动态表单
 	{
-		path: '/detail_dtyq_xmgl',
-		name: 'detail_dtyq_xmgl',
-		component: ( ) => import( '@/pages/dtyqcs/detail_dtyq_xmgl' ),
+		path: '/detail_dtyq_ywbh',
+		name: 'detail_dtyq_ywbh',
+		component: ( ) => import( '@/pages/dtyqcs/detail_dtyq_ywbh' ),
 		meta: {
 			auth: true
 		}
