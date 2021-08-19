@@ -73,7 +73,7 @@ import { formRules, NOEmpty, mjRulesCanNull } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
 import upLoad from '@/components/uploads/zjdata';
 import btn from '@/components/modules/btn';
-import {dwgl,saveInfo} from "./savedata.js"
+import {dwgl,saveInfo,queryInfo} from "./savedata.js"
 import addRess from '@/components/address/index.vue';
 import data from './data.json';
 import axios from 'axios';
@@ -143,9 +143,9 @@ export default {
   },
   async created() {
     
-    if(this.$route.query.ywxh=='21215'){
-      this.data = await dwgl()
-    }
+    
+    this.data = await dwgl()
+    
     
       
    
@@ -163,40 +163,28 @@ export default {
     getdayq(callback){
       this.ifShow = true
       this.$loading.show();
-        this.$api.getDtyq({ 'ymly': 'detail_dtyq_dwgl' }).then(res => {
+        this.$api.getDtyq({ 'ymly': 'detail_dtyq_xmgl' }).then(res => {
           console.log(res)
           this.tabArr = res.yqList
           this.tabArr=this.tabArr.sort(this.arrSort('yqsx'))
           this.tabArr.forEach(yq => {
+            if(yq.sm!=''){
+               yq.sm = JSON.parse(yq.sm)
+               console.log(yq.sm)
+            }
+            
                yq.fzxxList.forEach(fz=>{
                  fz.ziduanList.forEach(zditem=>{
                    zditem.sm = JSON.parse(zditem.sm)
-                 })
-               })
-          })
 
-          //分别从那里取值
-          this.tabArr.forEach(yq => {
-               yq.fzxxList.forEach(fz=>{
-                 fz.ziduanList.forEach(ziduan=>{
-                    if(ziduan.sm.dwlb=='开发企业'){
-                      this.data.jd_gr.forEach(kaifaqiye=>{
-                        if(kaifaqiye.dwlb=='开发企业'){
-                            if(ziduan.sm.grlb!=''&&ziduan.sm.grlb!=undefined){
-                                kaifaqiye.grxx.forEach(item=>{
-                                    if(item.grlb == ziduan.sm.grlb){
-                                     ziduan.modelVal = item[ziduan.zdywmc] 
-                                    }
-                                })
-                            }else{
-                                ziduan.modelVal = kaifaqiye[ziduan.zdywmc] 
-                            }
-                        }
-                      })
-                    }
+                   if (zditem.sm.disabled == '!canEdit') {
+                    zditem.sm.disabled = !this.canEdit
+                  }
                  })
                })
           })
+          queryInfo(this.data,this.tabArr)
+         
           this.ifShow = false
           this.$loading.hide()
           if (callback) {
@@ -256,7 +244,7 @@ export default {
 									str: `保存`,
 									color: '#FF9652',
 									fn: async () => {
-                    this.$loading.show()
+                    //this.$loading.show()
                     this.data.ywxh = this.$route.query.ywxh
                     this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh
                     saveInfo(this.data,this.tabArr)

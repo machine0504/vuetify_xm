@@ -539,7 +539,7 @@ export default {
 		},
 		//按钮判断
 		btnTypeFn() {
-			console.log('确认:', this.confirmData);
+			console.log('确认:', this.confirmData.isFQR);
 			if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
 				if (this.confirmData.isFQR === '是') {
 					this.btnType ={
