@@ -1,0 +1,194 @@
+
+
+import Vue from 'vue'
+export let dwgl =   ()=>{
+    return new Promise((resolve,reject)=>{
+        let grInfo =  JSON.parse(localStorage.getItem('_userinfo'))
+        let data = {}
+        let jdrData = []
+        data.jd_gr = []
+        data.hd = {};
+        let kfqyInfo = {
+            grxx:[]
+        }
+
+        Vue.prototype.$api.getDwInfo({ dwqch: grInfo.dwinfo.dwqch, zjhm: grInfo.dwinfo.zjhm ? grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
+            kfqyInfo = {...res}
+            kfqyInfo.fddbr.grxh = null;
+            kfqyInfo.fddbr.dwxh = null;
+            kfqyInfo.dwlb = '开发企业'
+            kfqyInfo.grxx = [kfqyInfo.fddbr]
+            kfqyInfo.dwxh = null
+            kfqyInfo.dwqch = grInfo.dwinfo.dwqch
+            kfqyInfo.grlb = '出让方'
+            kfqyInfo.qllb = '所有权'
+            
+            delete kfqyInfo.fddbr
+            delete kfqyInfo.js
+
+            let ss = JSON.parse(JSON.stringify(grInfo))
+            delete ss.dwinfo
+            ss.grlb = '法定代理人'
+            ss.grxh = null
+            ss.dwxh = null
+            
+            kfqyInfo.grxx.push({
+                grlb:"项目负责人"
+            })
+            kfqyInfo.grxx.push({
+                grlb:"法定代理人"
+            })
+            data.jd_gr.push(kfqyInfo)
+            
+
+            Vue.prototype.$http.get("/v1/user/getSession").then(res1 => {
+                let aaa = {};
+                if(res1.dwinfo){
+                    aaa.grlb = "出让方";
+                    aaa.grqch = res1.dwinfo.dwqch;
+                    aaa.zjhm = res1.dwinfo.zjhm;
+                    aaa.zjlb = res1.dwinfo.zjlb;
+                    aaa.lxdh = res1.dwinfo.lxdh;
+                    aaa.wxno = res1.userinfo.wxno;
+                }else{
+                    aaa.grlb = "出让方";
+                    aaa.grqch = res1.userinfo.grqch;
+                    aaa.zjhm = res1.userinfo.zjhm;
+                    aaa.zjlb = res1.userinfo.zjlb;
+                    aaa.lxdh = res1.userinfo.lxdh;
+                    aaa.wxno = res1.userinfo.wxno;
+                }
+                jdrData.push(aaa);
+
+                data.jd_ql = {};
+                data.jd_ql.syq = [];
+                data.jd_ql.dyq = [];
+                data.jd_ql.xzq = [];
+                data.jd_ql.yyq = [];
+                for(let i = 0; jdrData.length > i; i++){
+                    if(jdrData[i].grlb == "出让方"){//出让方
+                        let syq = {...jdrData[i],qllb:"所有权",gyqk:"单独所有"};
+                        data.jd_ql.syq.push(syq);
+                        syq.qllb = "抵押权"
+                        data.jd_ql.dyq.push(syq);
+                        syq.qllb = "限制权"
+                        data.jd_ql.xzq.push(syq);
+                        syq.qllb = "用益权"
+                        data.jd_ql.yyq.push(syq);
+                    }
+                }
+
+                data.jd_f = {}
+                data.jd_f.zl = '宗地拟坐落'
+                data.jd_f.zddjdydm = '999999'
+                data.jd_f.zhlist = []
+                data.jd_f.zhlist.push({
+                    zl:'幢虚拟坐落',
+                    zhdjdydm:'999999'
+                })
+                data.jd_f.zhlist[0].hlist= []
+                data.jd_f.zhlist[0].hlist.push({zl:'房屋虚拟坐落',hdjdydm:'999999'})
+                resolve(data)
+            })
+        });	
+    })
+}
+export let queryInfo =(data,listdata)=>{
+     //分别从那里取值
+     listdata.forEach(yq => {
+         console.log(yq)
+        if(yq.sm.suoshu=='jd_gr'){
+            console.log(yq)
+            yq.fzxxList.forEach(fz=>{
+                fz.ziduanList.forEach(ziduan=>{
+                    data.jd_gr.forEach(kaifaqiye=>{
+                        if(kaifaqiye.dwlb=='开发企业'){
+                            if(ziduan.sm.grlb!=''&&ziduan.sm.grlb!=undefined){
+                                kaifaqiye.grxx.forEach(item=>{
+                                    if(item.grlb == ziduan.sm.grlb){
+                                        ziduan.modelVal = item[ziduan.zdywmc] 
+                                    }
+                                })
+                            }else{
+                                console.log(kaifaqiye[ziduan.zdywmc])
+                                ziduan.modelVal = kaifaqiye[ziduan.zdywmc] 
+                            }
+                        }
+                    })
+                })
+            })
+        }
+        if(yq.sm.suoshu=='jd_f'){
+            yq.fzxxList.forEach(fz=>{
+                fz.ziduanList.forEach(ziduan=>{
+                    ziduan.modelVal = data.jd_f[ziduan.zdywmc]
+                })
+            })
+        }
+
+        if(yq.sm.suoshu=='zhlist'){
+            console.log(125,data)
+            let len = data.jd_f.zhlist.length
+            if(len>1){
+                for(let i =0;i<len-1;i++){
+                    let yqobj = JSON.parse(JSON.stringify(yq.fzxxList[0]))
+                    yq.fzxxList.push(yqobj)
+                }
+            }
+            yq.fzxxList.forEach((fz,index)=>{
+                let obj = data.jd_f.zhlist[index]
+                fz.ziduanList.forEach(ziduan=>{
+                    ziduan.modelVal = obj[ziduan.zdywmc]
+                })
+            })
+        }
+   })
+}
+export let saveInfo = (data,listdata)=>{
+    listdata.forEach(yq=>{
+        if(yq.sm.suoshu=='jd_gr'){
+            yq.fzxxList.forEach(fz=>{
+                fz.ziduanList.forEach(ziduan=>{
+                    data.jd_gr.forEach(kaifaqiye=>{
+                        if(kaifaqiye.dwlb=='开发企业'){
+                            if(ziduan.sm.grlb!=''&&ziduan.sm.grlb!=undefined){
+                                kaifaqiye.grxx.forEach(item=>{
+                                    if(item.grlb == ziduan.sm.grlb){
+                                        item[ziduan.zdywmc] = ziduan.modelVal 
+                                    }
+                                })
+                            }else{
+                                kaifaqiye[ziduan.zdywmc] = ziduan.modelVal 
+                            }
+                        }
+                    })
+                })
+            })
+        }
+        if(yq.sm.suoshu=='jd_f'){
+            yq.fzxxList.forEach(fz=>{
+                fz.ziduanList.forEach(ziduan=>{
+                    data.jd_f[ziduan.zdywmc] = ziduan.modelVal 
+                })
+            })
+        }
+        if(yq.sm.suoshu=='zhlist'){
+            data.jd_f.zhlist = []
+            yq.fzxxList.forEach(fz=>{
+                let obj = {}
+                fz.ziduanList.forEach(zd=>{
+                    obj[zd.zdywmc]=zd.modelVal
+                })
+                obj.hlist = []
+                obj.hlist.push({zl:'房屋虚拟坐落',hdjdydm:'999999'})
+                data.jd_f.zhlist.push(obj)
+            })
+        }
+       
+    })
+    
+}
+
+
+
+

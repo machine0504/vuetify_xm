@@ -377,14 +377,14 @@ export default {
             str: `保存`,
             color: "#FF9652",
             fn: async () => {
-              this.saveFn();
+              await this.saveFn();
             },
           },
           {
             str: `提交管理部门`,
             color: "#FF9652",
             fn: async () => {
-              // await this.submitFn();
+              await this.submitFn();
             },
           },
         ],
@@ -422,21 +422,23 @@ export default {
       }
     },
     //保存数据
-    saveFn() {
-      // this.data.ywxh = this.$route.query.ywxh;
-      // this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
-      console.log(1,this.tabArr)
-      // saveInfo(this.data, this.tabArr);
-      // console.log(2,this.data.jd_f.zhlist)
-      // this.$api.saveData(this.data).then((res) => {
-      //   this.$router.push({
-      //     path: "detail_dtyq_ywbh",
-      //     query: {
-      //       ywbh: res,
-      //       ywxh: this.$route.query.ywxh,
-      //     },
-      //   });
-      // });
+    saveFn(callback) {
+      this.data.ywxh = this.$route.query.ywxh;
+      this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
+      saveInfo(this.data, this.tabArr);
+      this.$api.saveData(this.data).then((res) => {
+        this.$message.success('保存成功')
+        this.$router.push({
+          path: "detail_dtyq_ywbh",
+          query: {
+            ywbh: res,
+            ywxh: this.$route.query.ywxh,
+          },
+        });
+        if (callback) {
+            callback();
+        }
+      });
     },
     //提交管理部门
     submitFn() {
