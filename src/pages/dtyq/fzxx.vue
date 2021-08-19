@@ -66,7 +66,7 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr v-for="fzxx in this.listData" :key="fzxx">
+                <tr v-for="(fzxx,index) in this.listData" :key="index">
                     <td v-text="fzxx.fzxh"></td>
                     <td v-text="fzxx.fzmc"></td>
                     <td v-text="fzxx.ssyq"></td>
@@ -78,6 +78,7 @@
                     <td>
                         <input type="button" @click="editFzxx(fzxx)" value="编辑"/>
                         <input type="button" @click="deleteFzxx(fzxx.fzxh)" value="删除"/>
+                        <input type="button" @click="copyFz(fzxx)" value="复制"/>
                     </td>
                 </tr>
                 </tbody>
@@ -155,6 +156,15 @@
                         alert("分组信息数据保存成功");
                         // 刷新listData集合
                         this.getAll();
+                    }
+                });
+            },
+            copyFz(fzxx) {
+                this.$http.post("/dtyq/ziduan/copy",fzxx).then((res) => {
+                    if (res != null) {
+                        // 重新请求
+                        this.getAll();
+                        alert(res.msg)
                     }
                 });
             },

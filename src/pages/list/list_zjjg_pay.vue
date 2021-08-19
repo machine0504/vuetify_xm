@@ -280,8 +280,10 @@ export default {
 		//跳转收款或者付款
 		async applyFn(string,item){
 			if(string=='付款'){
-				//在列表页面生成业务编号之后再跳转到付款页面
-				    this.$loading.show()
+				if(item.oldsys=='1'){
+                    
+				}else{
+                    this.$loading.show()
 					let obj =	{
 						ywbh: item.ywbh,
 						ywxh: 18625,
@@ -292,20 +294,45 @@ export default {
 					this.$http.post('/v2/business/saveFkData',obj).then(res=>{
                         this.$bit.router.push('/zjjg_pay', { ywbh: res, });
 					})
-				
-               //this.$bit.router.push('/zjjg_pay', { ywxh: item.ywdyxh,ywbh: item.ywbh, });
+				}
 			}else if(string=='付款核定'){
 				//在列表页面生成业务编号之后再跳转到付款页面
-				this.$http.get('v2/business/getBusinessDetailData?ywbh='+item.ywbh+'&ywxh='+'18615').then(res=>{
-					this.$loading.show()
-					let obj = res
+				if(item.oldsys=='1'){
+					let obj = {
+						hd:{},
+					}
+					let lharr = []
 					obj.ywxh = '18635'
-					obj.ywbh = item.ywbh
-					obj.hd.ywxlxh =18631
+					obj.ywbh = ''
+					obj.hd.ywxlxh ='18631'
+					obj.yd_f = {}
+					obj.yd_f.xmmc = item.xmmc
+					if(item.lh.indexOf('、')>=0){
+						obj.yd_f.zhlist = []
+						lharr = item.lh.split('、')
+						lharr.forEach(itemt=>{
+							obj.yd_f.zhlist.push({lh:itemt})
+						})
+					}else{
+						obj.yd_f.zhlist = []
+						obj.yd_f.zhlist.push({lh:item.lh})
+					}
 					this.$http.post('/v2/business/saveFkData',obj).then(res=>{
-                        this.$bit.router.push('/zjjg_audit', { ywbh: res, });
+							this.$bit.router.push('/zjjg_audit', { ywbh: res, });
 					})
-				})
+				}else{
+                    this.$http.get('v2/business/getBusinessDetailData?ywbh='+item.ywbh+'&ywxh='+'18615').then(res=>{
+						this.$loading.show()
+						let obj = res
+						obj.ywxh = '18635'
+						obj.ywbh = item.ywbh
+						obj.hd.ywxlxh =18631
+						this.$http.post('/v2/business/saveFkData',obj).then(res=>{
+							this.$bit.router.push('/zjjg_audit', { ywbh: res, });
+						})
+					})
+				}
+				
 			}
 			else{
                this.$bit.router.push('/zjjg_collect', { ywxh: this.ywxh,ywbh: item.ywbh,ywdyxh:item.ywdyxh });
