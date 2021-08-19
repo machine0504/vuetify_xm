@@ -218,7 +218,15 @@ export default {
       this.data = await dwgl();
       await this.getYwdy(async () => {
         await this.getdayq(async () => {
-          this.btnTypeFn();
+          if (this.$route.query.ywbh) {
+              //如果ywbh存在 就获取文件上传列表
+              this.ywbh=this.$route.query.ywbh
+              await this.getfujian(async()=>{
+                  this.btnTypeFn();
+              })
+            }else{
+               this.btnTypeFn();
+            }
         });
       });
     },
@@ -344,11 +352,14 @@ export default {
         });
     },
     //获取附件列表
-    getfujian() {
-      this.$api
+    async getfujian(callback) {
+      await this.$api
         .getZjList({ ywbh: this.$route.query.ywbh })
         .then(async (res) => {
           this.zjlbData = res.total;
+          if (callback) {
+            callback();
+          }
         });
     },
     //按钮判断
@@ -406,16 +417,18 @@ export default {
       }
     },
     //保存数据
-    saveFn(callback) {
+    async saveFn(callback) {
       this.data.ywxh = this.$route.query.ywxh;
       this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
       saveInfo(this.data, this.tabArr);
-      this.$api.saveData(this.data).then((res) => {
+      await this.$api.saveData(this.data).then((res) => {
         this.$message.success('保存成功')
+        this.ywbh=res
+        this.ywxh=this.$route.query.ywxh
         this.$router.push({
           path: "detail_dtyq_ywbh",
           query: {
-            ywbh: res,
+            ywbh: this.ywbh,
             ywxh: this.$route.query.ywxh,
           },
         });
@@ -425,9 +438,9 @@ export default {
       });
     },
     //提交管理部门
-    submitFn() {
-      this.saveFn(() => {
-        this.$api
+    async submitFn() {
+      await this.saveFn(async () => {
+        await this.$api
           .submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" })
           .then(async (res4) => {
             await this.$loading.hide();

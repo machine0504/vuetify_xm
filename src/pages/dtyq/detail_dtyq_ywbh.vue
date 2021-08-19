@@ -361,8 +361,8 @@ export default {
         });
     },
     //获取附件列表
-    getfujian(callback) {
-      this.$api
+    async getfujian(callback) {
+      await this.$api
         .getZjList({ ywbh: this.$route.query.ywbh })
         .then(async (res) => {
           this.zjlbData = res.total;
@@ -426,11 +426,11 @@ export default {
       }
     },
     //保存数据
-    saveFn(callback) {
+    async saveFn(callback) {
       this.data.ywxh = this.$route.query.ywxh;
       this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
       saveInfo(this.data, this.tabArr);
-      this.$api.saveData(this.data).then((res) => {
+      await this.$api.saveData(this.data).then((res) => {
         this.$message.success('保存成功')
         this.$router.push({
           path: "detail_dtyq_ywbh",
@@ -445,9 +445,9 @@ export default {
       });
     },
     //提交管理部门
-    submitFn() {
-      this.saveFn(() => {
-        this.$api
+    async submitFn() {
+      await this.saveFn(async () => {
+        await this.$api
           .submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" })
           .then(async (res4) => {
             await this.$loading.hide();
