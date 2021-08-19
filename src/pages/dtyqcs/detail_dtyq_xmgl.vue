@@ -376,17 +376,20 @@ export default {
     },
     //添加分组
     addFenzu(fenzu,fzxx){
-      let arr=fenzu
-      arr.ziduanList.forEach(v=>{
-        v.modelVal=''
-      })
+        let arr=JSON.parse(JSON.stringify(fenzu))
         fzxx.push(arr)
         this.$forceUpdate();
     },
     //减少分组
     deleteFenzu(index,fzxx){
-        // fzxx.splice(index,1)
-        // this.$forceUpdate();
+      if(fzxx.length>1){
+        fzxx.splice(index,1)
+        this.$forceUpdate();
+      }else{
+        this.$confirm('不能再少了!',[{
+          text:'知道了'
+        }])
+      }
     },
     //省市区回调
     areaChangeFn(data){
