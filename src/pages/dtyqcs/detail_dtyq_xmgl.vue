@@ -182,21 +182,20 @@
   </div>
 </template>
 <script>
-import Vue from "vue";
-import { formRules, NOEmpty, mjRulesCanNull } from "@/common/validate-rules.js";
+// import Vue from "vue";
+// import { formRules, NOEmpty, mjRulesCanNull } from "@/common/validate-rules.js";
 import { nameExit } from "@/pages/apply/name";
 import upLoad from "@/components/uploads/zjdata";
 import btn from "@/components/modules/btn";
 import addRess from "@/components/address/index.vue";
 import { dwgl, saveInfo } from "./savedata.js";
-import data from "./data.json";
-import axios from "axios";
+// import data from "./data.json";
+// import axios from "axios";
 export default {
   components: { upLoad, btn, addRess },
   data() {
     return {
       tabArr: [],
-      // modelData: {},
       Step: 0,
       ywdy: null,
       ywbh: null,
@@ -205,46 +204,7 @@ export default {
       nameExit,
       grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
       btnType: {},
-      // hdjdydm: '',
-      // danyuanIndex: [],
-      // allChoose: [],
-      //三个角色
-      // fr: {
-      //   grlb: "法定代表人"
-      // },
-      // dlr: {
-      //   grlb: "法定代理人"
-      // },
-      // fzr: {
-      //   grlb: "项目负责人",
-      // },
-      // kaifaqiye: {},
-
-      //销售方案需要的对象
       dwinfoData: {},
-
-      //物业服务需要
-      // qqwygl: '',
-      // wybabm: {
-      //   dwlb: "住建/房管",
-      //   grlb: "住建/房管",
-      //   zjlb: "统一社会信用代码",
-      //   js: "住建/房管"
-      // },
-      // wyxpqy: {
-      //   dwlb: "业主委员会",
-      //   grlb: "业主委员会",
-      //   zjlb: "统一社会信用代码",
-      //   js: "住建/房管"
-      // },
-      // wyfwqy: {
-      //   dwlb: "物管企业",
-      //   grlb: "物管企业",
-      //   zjlb: "统一社会信用代码",
-      //   js: "住建/房管"
-      // },
-      checkbox: "",
-
       zjlbData: [],
       canEdit: true,
       moudlesData: {},
@@ -252,25 +212,25 @@ export default {
     };
   },
   async created() {
+      this.init();
     // await dwgl();
-    await this.getYwdy(async () => {
-      await this.getDanwei(async () => {
-        await this.getdayq(async () => {
-          this.btnTypeFn();
-        });
-      });
-    });
   },
   methods: {
-    async init(callback) {
-
+    async init() {
+      await this.getYwdy(async () => {
+        await this.getDanwei(async () => {
+          await this.getdayq(async () => {
+            this.data = await dwgl()
+            this.btnTypeFn();
+          });
+        });
+      });
     },
     //获取动态页签
     getdayq(callback) {
       this.ifShow = true;
       this.$loading.show();
       this.$api.getDtyq({ ymly: "detail_dtyq_xmgl" }).then((res) => {
-        console.log(222, res);
         this.tabArr = res.yqList;
         this.tabArr = this.tabArr.sort(this.arrSort("yqsx"));
         this.tabArr.forEach((yq) => {
@@ -377,7 +337,11 @@ export default {
       }
     },
     //省市区回调
-    areaChangeFn(data) {},
+    areaChangeFn(data) {
+      this.data.jd_f.sheng = data.sheng;
+      this.data.jd_f.shi = data.shi;
+      this.data.jd_f.qx = data.qx;
+    },
     //获取ywdy
     async getYwdy(callback) {
       await this.$api
@@ -484,49 +448,19 @@ export default {
     },
     //保存数据
     saveFn() {
-      //  console.log(541,this.tabArr)
-      //  this.tabArr.forEach(yq=>{
-      //    if(yq.yqbt=='开发企业'){
-      //      yq.fzxxList.forEach(fz=>{
-      //        fz.ziduanList.forEach(zd=>{
-
-      //        })
-      //      })
-      //    }
-      //  })
-      // this.$loading.show();
-      // this.data.ywxh = this.$route.query.ywxh;
-      // this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
-      // saveInfo(this.data, this.tabArr);
-      // this.$api.saveData(this.data).then((res) => {
-      //   this.$router.push({
-      //     path: "detail_dtyq_ywbh",
-      //     query: {
-      //       ywbh: res,
-      //       ywxh: this.$route.query.ywxh,
-      //     },
-      //   });
-      // });
-      console.log(512,this.tabArr)
-      // if(this.data.jd_f.zhlist.length>0){
-      // 	this.$loading.show()
-      // 	this.isLoad = true
-      // 	this.$api.saveData(this.data).then(async res => {
-      // 	localStorage.setItem("dwgl_ywbh",res)
-      // 	this.ywbh = res
-      // 	if(callback){
-      // 		callback()
-      // 	}else{
-      // 	   if(localStorage.getItem("dwgl_ywbh")){}
-      //           await this.queryDetail()
-      //           this.getfujian()
-      // 	   this.isLoad = false
-      // 	   this.btnTypeFn()
-      // 	}
-      //     })
-      // }else{
-      // 	this.$message.error('至少需要填写一个幢')
-      // }
+        this.$loading.show();
+        this.data.ywxh = this.$route.query.ywxh;
+        this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
+        saveInfo(this.data, this.tabArr);
+        this.$api.saveData(this.data).then((res) => {
+          this.$router.push({
+            path: "detail_dtyq_ywbh",
+            query: {
+              ywbh: res,
+              ywxh: this.$route.query.ywxh,
+            },
+          });
+        });
     },
     //提交管理部门
     submitFn() {
