@@ -188,9 +188,7 @@ import { nameExit } from "@/pages/apply/name";
 import upLoad from "@/components/uploads/zjdata";
 import btn from "@/components/modules/btn";
 import addRess from "@/components/address/index.vue";
-import { dwgl, saveInfo } from "./savedata.js";
-// import data from "./data.json";
-// import axios from "axios";
+import { dwgl, saveInfo, queryInfo } from "./savedata.js";
 export default {
   components: { upLoad, btn, addRess },
   data() {
@@ -204,25 +202,20 @@ export default {
       nameExit,
       grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
       btnType: {},
-      dwinfoData: {},
       zjlbData: [],
       canEdit: true,
-      moudlesData: {},
       data: { jd_gr: [], jd_f: {}, hd: {} },
     };
   },
   async created() {
-      this.init();
-    // await dwgl();
+    this.init();
   },
   methods: {
     async init() {
+      this.data = await dwgl();
       await this.getYwdy(async () => {
-        await this.getDanwei(async () => {
-          await this.getdayq(async () => {
-            this.data = await dwgl()
-            this.btnTypeFn();
-          });
+        await this.getdayq(async () => {
+          this.btnTypeFn();
         });
       });
     },
@@ -280,28 +273,9 @@ export default {
                 }
               });
             });
-          } else if (yq.yqbt == "开发企业") {
-            yq.fzxxList.forEach((fenzu) => {
-              fenzu.ziduanList.forEach((zd) => {
-                if (zd.zdzwmc.indexOf("企业法人代表") != -1) {
-                  zd.modelVal = this.dwinfoData.fddbr[zd.zdywmc];
-                } else if (zd.zdzwmc == "企业全称") {
-                  zd.modelVal = this.dwinfoData.dwqch;
-                } else if (zd.zdzwmc == "企业地址") {
-                  zd.modelVal = this.dwinfoData.dz;
-                } else if (zd.zdzwmc == "企业统一信用代码") {
-                  zd.modelVal = this.dwinfoData.zjhm;
-                } else if (zd.zdzwmc == "企业电话号码") {
-                  zd.modelVal = this.dwinfoData.lxdh;
-                } else if (zd.zdzwmc == "资质有效结束日期") {
-                  zd.modelVal = this.dwinfoData.zzsx2rq;
-                } else if (zd.zdzwmc == "资质有效开始日期") {
-                  zd.modelVal = this.dwinfoData.zzsx1rq;
-                }
-              });
-            });
           }
         });
+        queryInfo(this.data, this.tabArr);
         this.ifShow = false;
         this.$loading.hide();
         if (callback) {
@@ -366,24 +340,6 @@ export default {
           }
         });
     },
-    //获取单位信息
-    async getDanwei(callback) {
-      await this.$api
-        .getDwInfo(
-          {
-            dwqch: this.grInfo.dwinfo.dwqch,
-            zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : "",
-          },
-          { errorHandle: false }
-        )
-        .then((res) => {
-          console.log(123, res);
-          this.dwinfoData = res;
-          if (callback) {
-            callback();
-          }
-        });
-    },
     //获取附件列表
     getfujian() {
       this.$api
@@ -409,7 +365,7 @@ export default {
             str: `提交管理部门`,
             color: "#FF9652",
             fn: async () => {
-              await this.submitFn();
+              // await this.submitFn();
             },
           },
         ],
@@ -448,19 +404,18 @@ export default {
     },
     //保存数据
     saveFn() {
-        this.$loading.show();
-        this.data.ywxh = this.$route.query.ywxh;
-        this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
-        saveInfo(this.data, this.tabArr);
-        this.$api.saveData(this.data).then((res) => {
-          this.$router.push({
-            path: "detail_dtyq_ywbh",
-            query: {
-              ywbh: res,
-              ywxh: this.$route.query.ywxh,
-            },
-          });
+      this.data.ywxh = this.$route.query.ywxh;
+      this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
+      saveInfo(this.data, this.tabArr);
+      this.$api.saveData(this.data).then((res) => {
+        this.$router.push({
+          path: "detail_dtyq_ywbh",
+          query: {
+            ywbh: res,
+            ywxh: this.$route.query.ywxh,
+          },
         });
+      });
     },
     //提交管理部门
     submitFn() {

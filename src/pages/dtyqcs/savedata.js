@@ -127,6 +127,7 @@ export let queryInfo =(data,listdata)=>{
         }
 
         if(yq.sm.suoshu=='zhlist'){
+            console.log(125,data)
             let len = data.jd_f.zhlist.length
             if(len>1){
                 for(let i =0;i<len-1;i++){
@@ -172,17 +173,15 @@ export let saveInfo = (data,listdata)=>{
         }
         if(yq.sm.suoshu=='zhlist'){
             data.jd_f.zhlist = []
-            let len = yq.fzxxList.length
-            for(let i =0;i<len;i++){
+            yq.fzxxList.forEach(fz=>{
                 let obj = {}
-                yq.fzxxList[i].ziduanList.forEach(ziduan=>{
-                    obj[ziduan.zdywmc] = ziduan.modelVal 
+                fz.ziduanList.forEach(zd=>{
+                    obj[zd.zdywmc]=zd.modelVal
                 })
                 obj.hlist = []
                 obj.hlist.push({zl:'房屋虚拟坐落',hdjdydm:'999999'})
                 data.jd_f.zhlist.push(obj)
-                
-            }
+            })
         }
        
     })
