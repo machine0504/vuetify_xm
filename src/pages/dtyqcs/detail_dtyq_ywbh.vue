@@ -62,7 +62,6 @@
                         <div
                           class="add-btn-div"
                           v-if="fenzu.sm.add"
-                          @click="addFenzu(fenzu, tab.fzxxList)"
                         >
                           <v-btn
                             title="添加"
@@ -70,7 +69,9 @@
                             depressed
                             text
                             color="primary"
-                            ><v-icon size="36">mdi-plus-circle</v-icon></v-btn
+                            ><v-icon size="36"
+                             @click="addFenzu(fenzu, tab.fzxxList)"
+                            >mdi-plus-circle</v-icon></v-btn
                           >
                         </div>
                       </template>
@@ -422,10 +423,11 @@ export default {
     },
     //保存数据
     saveFn() {
-      this.data.ywxh = this.$route.query.ywxh;
-      this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
-      saveInfo(this.data, this.tabArr);
-      console.log(this.data.jd_f.zhlist)
+      // this.data.ywxh = this.$route.query.ywxh;
+      // this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
+      console.log(1,this.tabArr)
+      // saveInfo(this.data, this.tabArr);
+      // console.log(2,this.data.jd_f.zhlist)
       // this.$api.saveData(this.data).then((res) => {
       //   this.$router.push({
       //     path: "detail_dtyq_ywbh",
