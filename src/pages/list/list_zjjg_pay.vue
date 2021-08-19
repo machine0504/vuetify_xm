@@ -262,8 +262,15 @@ export default {
 		}, 
 		//获取列表数据
 		async getListDataFn(btnFn){
+			let querystr = ''
 			let token = localStorage.getItem('isToken')
-			await this.$http.get('/v2/business/getJgxyh?token='+token,).then(async res=>{
+			if(this.$route.query.ywxh=='18615'){
+				querystr = '/v2/business/getJgxyh?token='+token
+			}else{
+                querystr = '/v2/business/getJgbaList?token='+token
+			}
+			
+			await this.$http.get(querystr).then(async res=>{
 				this.listData =res
 				this.listLoad = false;
 				this.isLoad = false;
