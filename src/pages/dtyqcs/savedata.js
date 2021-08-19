@@ -93,29 +93,100 @@ export let dwgl =   ()=>{
         });	
     })
 }
+export let queryInfo =(data,listdata)=>{
+     //分别从那里取值
+     listdata.forEach(yq => {
+         console.log(yq)
+        if(yq.sm.suoshu=='jd_gr'){
+            console.log(yq)
+            yq.fzxxList.forEach(fz=>{
+                fz.ziduanList.forEach(ziduan=>{
+                    data.jd_gr.forEach(kaifaqiye=>{
+                        if(kaifaqiye.dwlb=='开发企业'){
+                            if(ziduan.sm.grlb!=''&&ziduan.sm.grlb!=undefined){
+                                kaifaqiye.grxx.forEach(item=>{
+                                    if(item.grlb == ziduan.sm.grlb){
+                                        ziduan.modelVal = item[ziduan.zdywmc] 
+                                    }
+                                })
+                            }else{
+                                console.log(kaifaqiye[ziduan.zdywmc])
+                                ziduan.modelVal = kaifaqiye[ziduan.zdywmc] 
+                            }
+                        }
+                    })
+                })
+            })
+        }
+        if(yq.sm.suoshu=='jd_f'){
+            yq.fzxxList.forEach(fz=>{
+                fz.ziduanList.forEach(ziduan=>{
+                    ziduan.modelVal = data.jd_f[ziduan.zdywmc]
+                })
+            })
+        }
 
+        if(yq.sm.suoshu=='zhlist'){
+            let len = data.jd_f.zhlist.length
+            if(len>1){
+                for(let i =0;i<len-1;i++){
+                    yq.fzxxList.push(yq.fzxxList[0])
+                }
+            }
+            yq.fzxxList.forEach((fz,index)=>{
+                let obj = data.jd_f.zhlist[index]
+                fz.ziduanList.forEach(ziduan=>{
+                    ziduan.modelVal = obj[ziduan.zdywmc]
+                })
+            })
+        }
+   })
+}
 export let saveInfo = (data,listdata)=>{
     listdata.forEach(yq=>{
-        yq.fzxxList.forEach(fz=>{
-           fz.ziduanList.forEach(ziduan=>{
-            if(ziduan.sm.dwlb=='开发企业'){
-                data.jd_gr.forEach(kaifaqiye=>{
-                  if(kaifaqiye.dwlb=='开发企业'){
-                      if(ziduan.sm.grlb!=''&&ziduan.sm.grlb!=undefined){
-                          kaifaqiye.grxx.forEach(item=>{
-                              if(item.grlb == ziduan.sm.grlb){
-                                item[ziduan.zdywmc] =   ziduan.modelVal 
-                              }
-                          })
-                      }else{
-                        kaifaqiye[ziduan.zdywmc] = ziduan.modelVal 
-                      }
-                  }
+        if(yq.sm.suoshu=='jd_gr'){
+            yq.fzxxList.forEach(fz=>{
+                fz.ziduanList.forEach(ziduan=>{
+                    data.jd_gr.forEach(kaifaqiye=>{
+                        if(kaifaqiye.dwlb=='开发企业'){
+                            if(ziduan.sm.grlb!=''&&ziduan.sm.grlb!=undefined){
+                                kaifaqiye.grxx.forEach(item=>{
+                                    if(item.grlb == ziduan.sm.grlb){
+                                        item[ziduan.zdywmc] = ziduan.modelVal 
+                                    }
+                                })
+                            }else{
+                                kaifaqiye[ziduan.zdywmc] = ziduan.modelVal 
+                            }
+                        }
+                    })
                 })
-                }
-           })
-        })
+            })
+        }
+        if(yq.sm.suoshu=='jd_f'){
+            yq.fzxxList.forEach(fz=>{
+                fz.ziduanList.forEach(ziduan=>{
+                    data.jd_f[ziduan.zdywmc] = ziduan.modelVal 
+                })
+            })
+        }
+        if(yq.sm.suoshu=='zhlist'){
+            data.jd_f.zhlist = []
+            let len = yq.fzxxList.length
+            for(let i =0;i<len;i++){
+                let obj = {}
+                yq.fzxxList[i].ziduanList.forEach(ziduan=>{
+                    obj[ziduan.zdywmc] = ziduan.modelVal 
+                })
+                obj.hlist = []
+                obj.hlist.push({zl:'房屋虚拟坐落',hdjdydm:'999999'})
+                data.jd_f.zhlist.push(obj)
+                
+            }
+        }
+       
     })
+    
 }
 
 
