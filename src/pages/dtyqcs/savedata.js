@@ -131,7 +131,8 @@ export let queryInfo =(data,listdata)=>{
             let len = data.jd_f.zhlist.length
             if(len>1){
                 for(let i =0;i<len-1;i++){
-                    yq.fzxxList.push(yq.fzxxList[0])
+                    let yqobj = JSON.parse(JSON.stringify(yq.fzxxList[0]))
+                    yq.fzxxList.push(yqobj)
                 }
             }
             yq.fzxxList.forEach((fz,index)=>{
