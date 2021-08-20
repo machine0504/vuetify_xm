@@ -209,7 +209,9 @@ export default {
       canEdit: true,
       data: {},
       //动态页面页面路由
-      dtyqRt:''
+      dtyqRt:'',
+
+      tabArrCopy:[]
     };
   },
   async created() {
@@ -294,6 +296,7 @@ export default {
             });
           }
         });
+        this.tabArrCopy = JSON.parse(JSON.stringify(this.tabArr))
         queryInfo(this.data, this.tabArr);
         this.ifShow = false;
         this.$loading.hide();
@@ -380,7 +383,16 @@ export default {
             str: `保存`,
             color: "#FF9652",
             fn: async () => {
-              await this.saveFn();
+              await this.saveFn(async ()=>{
+                this.$loading.show()
+                this.ifShow = true
+                this.data = {}
+                this.tabArr  = JSON.parse(JSON.stringify(this.tabArrCopy ))
+                await this.getYwData()
+                queryInfo(this.data,this.tabArr);
+                this.$loading.hide()
+                this.ifShow = false
+              });
             },
           },
           {
@@ -426,6 +438,7 @@ export default {
     },
     //保存数据
     async saveFn(callback) {
+      this.$loading.show()
       this.data.ywxh = this.$route.query.ywxh;
       this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
       saveInfo(this.data, this.tabArr);

@@ -516,6 +516,15 @@ export default [ {
 			auth: true
 		}
 	},
+		//数据展示
+		{
+			path: '/data_view',
+			name: 'data_view',
+			component: ( ) => import( '@/pages/dataView/index' ),
+			meta: {
+				auth: true
+			}
+		},
 	//动态页面
 	// {
 	// 	path: '/detail_dtyq_dwgl',
