@@ -267,13 +267,13 @@ export default {
 					        this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					}else if(item.sjywmc.indexOf('价格会商')!=-1){
 						    await this.$loading.hide()
-					        this.$bit.router.push('/detail_jghs', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					        this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					}else if(item.sjywmc.indexOf('项目管理')!=-1){
 						    await this.$loading.hide()
 					        this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					}else if(item.sjywmc.indexOf('进度勘察')!=-1){
 						    await this.$loading.hide()
-					        this.$bit.router.push('/detail_jdck', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					        this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					}
 					else{
                         	this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
