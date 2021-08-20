@@ -1,16 +1,18 @@
-function peizhi(ywxh){
-    //项目管理
-    if(ywxh=='21315'){
-        return 'detail_dtyq_xmgl'
-    }
-    //单位管理
-    else if(ywxh=='21215'){
-        return 'detail_dtyq_dwgl'
-    }
-    //价格会商
-    else if(ywxh=='21415'){
-        return 'detail_dtyq_jghs'
-    }
+
+async function peizhi(sjywmc){
+        if(sjywmc.indexOf('项目管理')!=-1){
+            return 'detail_dtyq_xmgl'
+        }
+        else if(sjywmc.indexOf('单位管理')!=-1){
+            return 'detail_dtyq_dwgl'
+        }
+        else if(sjywmc.indexOf('价格会商')!=-1){
+            return 'detail_dtyq_jghs'
+        }
+        else if(sjywmc.indexOf('进度勘察')!=-1){
+            return 'detail_dtyq_jdkc'
+        }
+
 }
 export{
     peizhi
