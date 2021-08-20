@@ -137,7 +137,7 @@
                 });
             },
             copyYq(yq) {
-                this.$http.post("/dtyq/ziduan/copy",yq).then((res) => {
+                this.$http.post("/dtyq/yq/copy",yq).then((res) => {
                     if (res != null) {
                         // 重新请求
                         this.getAll();
