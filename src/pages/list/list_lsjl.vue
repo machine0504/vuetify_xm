@@ -375,16 +375,16 @@ export default {
 				}else if (item.llywmc.indexOf('预售许可') != -1) {
 					if(item.sjywmc.indexOf('单位管理')!=-1){
                          	await this.$loading.hide()
-					        this.$bit.router.push('/detail_dwgl', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					        this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 					}else if(item.sjywmc.indexOf('价格会商')!=-1){
 						    await this.$loading.hide()
-					        this.$bit.router.push('/detail_jghs', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					        this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 					}else if(item.sjywmc.indexOf('项目管理')!=-1){
 						    await this.$loading.hide()
-					        this.$bit.router.push('/detail_xmgl', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					        this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 					}else if(item.sjywmc.indexOf('进度勘察')!=-1){
 						    await this.$loading.hide()
-					        this.$bit.router.push('/detail_jdck', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+					        this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 					}
 					else{
                         	this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
