@@ -117,7 +117,7 @@ export default {
 			
 		
             data:{
-                zhlist:[]
+               
 				
 			},
 			showadd:true,

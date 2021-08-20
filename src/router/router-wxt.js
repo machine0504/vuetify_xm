@@ -516,5 +516,31 @@ export default [ {
 			auth: true
 		}
 	},
+	//动态页面
+	// {
+	// 	path: '/detail_dtyq_dwgl',
+	// 	name: 'detail_dtyq_dwgl',
+	// 	component: ( ) => import( '@/pages/dtyqcs/detail_dtyq_dwgl_cc' ),
+	// 	meta: {
+	// 		auth: true
+	// 	}
+	// },
+	{
+		path: '/detail_dtyq',
+		name: 'detail_dtyq',
+		component: ( ) => import( '@/pages/dtyq/detail_dtyq' ),
+		meta: {
+			auth: true
+		}
+	},
+	//带业务编号的动态表单
+	{
+		path: '/detail_dtyq_ywbh',
+		name: 'detail_dtyq_ywbh',
+		component: ( ) => import( '@/pages/dtyq/detail_dtyq_ywbh' ),
+		meta: {
+			auth: true
+		}
+	},
 	
 ]

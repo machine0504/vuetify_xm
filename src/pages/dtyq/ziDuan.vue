@@ -71,7 +71,7 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr v-for="zd in this.listData" :key="zd">
+                <tr v-for="(zd,index) in this.listData" :key="index">
                     <td v-text="zd.zdxh"></td>
                     <td v-text="zd.zdzwmc"></td>
                     <td v-text="zd.zdywmc"></td>
@@ -84,6 +84,7 @@
                     <td>
                         <input type="button" @click="editZd(zd)" value="编辑"/>
                         <input type="button" @click="deleteZd(zd.zdxh)" value="删除"/>
+                        <input type="button" @click="copyZd(zd)" value="复制"/>
                     </td>
                 </tr>
                 </tbody>
@@ -164,6 +165,15 @@
                         alert("字段数据保存成功");
                         // 刷新listData集合
                         this.getAll();
+                    }
+                });
+            },
+            copyZd(zd) {
+                this.$http.post("/dtyq/ziduan/copy",zd).then((res) => {
+                    if (res != null) {
+                        // 重新请求
+                        this.getAll();
+                        alert(res.msg)
                     }
                 });
             },

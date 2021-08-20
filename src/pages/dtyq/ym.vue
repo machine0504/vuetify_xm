@@ -26,20 +26,26 @@
                     <th>说明</th>
                     <th>页面标题</th>
                     <th>页面描述</th>
+                    <th>注销记录</th>
+                    <th>被注销记录</th>
                     <th>操作</th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr v-for="ym in this.lists" :key="ym">
+                <tr v-for="(ym,index) in this.lists" :key="index">
                     <td v-text="ym.ymxh"></td>
                     <td v-text="ym.ymly"></td>
                     <td v-text="ym.sm"></td>
                     <td v-text="ym.ymbt"></td>
                     <td v-text="ym.ymms"></td>
+                    <td v-text="ym.zxjl"></td>
+                    <td v-text="ym.bzxjl"></td>
                     <td>
                         <input type="button" @click="updateYm(ym)" value="编辑"/>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         <input type="button" @click="deleteYm(ym.ymxh)" value="删除"/>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <input type="button" @click="copyYm(ym)" value="复制"/>
                     </td>
                 </tr>
                 </tbody>
@@ -121,6 +127,15 @@
                     }
                 })
 
+            },
+            copyYm(ym) {
+                this.$http.post("/dtyq/ziduan/copy",ym).then((res) => {
+                    if (res != null) {
+                        // 重新请求
+                        this.getAll();
+                        alert(res.msg)
+                    }
+                });
             },
             deleteYm(ymxh) {
                 this.$http.delete("/dtyq/ym/delete/" + ymxh).then((res) => {

@@ -128,7 +128,7 @@ export default {
     this.$loading.show();
     this.ywbh = this.$route.query.ywbh
     if (!this.ywbh) {
-      this.$api.getDtyq({ 'ymly': 'detail_dtcs' }).then(res => {
+      this.$api.getDtyq({ 'ymly': 'detail_dtyq_jghs' }).then(res => {
         console.log(res)
         let arr = res.yqList
         arr.forEach(yq => {
