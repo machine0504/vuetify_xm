@@ -209,13 +209,12 @@ export default {
       canEdit: true,
       data: {},
       //动态页面页面路由
-      dayqRt:''
+      dtyqRt:''
     };
   },
   async created() {
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
-        this.dayqRt=peizhi(this.ywxh)
         await this.getYwData()
         await this.getYwdy(async ()=>{
          await this.getdayq(async ()=>{
@@ -243,7 +242,7 @@ export default {
     getdayq(callback) {
       this.ifShow = true;
       this.$loading.show();
-      this.$api.getDtyq({ ymly: this.dayqRt }).then((res) => {
+      this.$api.getDtyq({ ymly: this.dtyqRt }).then((res) => {
         this.tabArr = res.yqList;
         this.tabArr = this.tabArr.sort(this.arrSort("yqsx"));
         this.tabArr.forEach((yq) => {
@@ -342,7 +341,6 @@ export default {
         .getYwdy({ ywmcxh: this.$route.query.ywxh })
         .then(async (res) => {
           this.ywdy = res;
-          console.log(51, res);
           if (this.ywdy.ywxl.length == 0) {
             this.ywdy.ywxl.push(this.ywdy.ywdy);
           }
@@ -355,6 +353,7 @@ export default {
           } else {
             this.canEdit = false;
           }
+          this.dtyqRt=await peizhi(res.ywdy.sjywmc)
           if (callback) {
             callback();
           }
