@@ -262,15 +262,15 @@ export default {
 		}, 
 		//获取列表数据
 		async getListDataFn(btnFn){
-			let querystr = ''
+			// let querystr = ''
 			let token = localStorage.getItem('isToken')
-			if(this.$route.query.ywxh=='18615'){
-				querystr = '/v2/business/getJgxyh?token='+token
-			}else{
-                querystr = '/v2/business/getJgbaList?token='+token
-			}
+			// if(this.$route.query.ywxh=='18615'){
+			// 	querystr = '/v2/business/getJgxyh?token='+token
+			// }else{
+            //     querystr = '/v2/business/getJgbaList?token='+token
+			// }
 			
-			await this.$http.get(querystr).then(async res=>{
+			await this.$http.get('/v2/business/getJgxyh?token='+token).then(async res=>{
 				this.listData =res
 				this.listLoad = false;
 				this.isLoad = false;
@@ -281,6 +281,17 @@ export default {
 		async applyFn(string,item){
 			if(string=='付款'){
 				if(item.oldsys=='1'){
+					this.$loading.show()
+					let obj =	{
+						ywbh: '',
+						ywxh: 18625,
+						hd: {
+							"ywxlxh": 18621
+						}
+					}
+					this.$http.post('/v2/business/saveFkData',obj).then(res=>{
+                        this.$bit.router.push('/zjjg_pay', { ywbh: res, });
+					})
                     
 				}else{
                     this.$loading.show()
