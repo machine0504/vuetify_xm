@@ -371,7 +371,15 @@ export default {
             str: `保存`,
             color: "#FF9652",
             fn: async () => {
-              await this.saveFn();
+              await this.saveFn(()=>{
+                  this.$router.push({
+                    path: "detail_dtyq_ywbh",
+                    query: {
+                      ywbh: this.ywbh,
+                      ywxh: this.$route.query.ywxh,
+                    },
+                  });
+              });
             },
           },
           {
@@ -417,6 +425,7 @@ export default {
     },
     //保存数据
     async saveFn(callback) {
+      this.$loading.show()
       this.data.ywxh = this.$route.query.ywxh;
       this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
       saveInfo(this.data, this.tabArr);
@@ -424,13 +433,6 @@ export default {
         this.$message.success('保存成功')
         this.ywbh=res
         this.ywxh=this.$route.query.ywxh
-        this.$router.push({
-          path: "detail_dtyq_ywbh",
-          query: {
-            ywbh: this.ywbh,
-            ywxh: this.$route.query.ywxh,
-          },
-        });
         if (callback) {
             callback();
         }
@@ -438,7 +440,8 @@ export default {
     },
     //提交管理部门
     async submitFn() {
-      await this.saveFn(async () => {
+      this.$loading.show()
+      this.saveFn(async () => {
         await this.$api
           .submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" })
           .then(async (res4) => {
