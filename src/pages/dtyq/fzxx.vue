@@ -160,7 +160,7 @@
                 });
             },
             copyFz(fzxx) {
-                this.$http.post("/dtyq/ziduan/copy",fzxx).then((res) => {
+                this.$http.post("/dtyq/fzxx/copy",fzxx).then((res) => {
                     if (res != null) {
                         // 重新请求
                         this.getAll();

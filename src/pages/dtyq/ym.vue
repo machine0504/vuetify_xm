@@ -129,7 +129,7 @@
 
             },
             copyYm(ym) {
-                this.$http.post("/dtyq/ziduan/copy",ym).then((res) => {
+                this.$http.post("/dtyq/ym/copy",ym).then((res) => {
                     if (res != null) {
                         // 重新请求
                         this.getAll();
