@@ -517,14 +517,6 @@ export default [ {
 		}
 	},
 	//动态页面
-	// {
-	// 	path: '/detail_dtyq_dwgl',
-	// 	name: 'detail_dtyq_dwgl',
-	// 	component: ( ) => import( '@/pages/dtyqcs/detail_dtyq_dwgl_cc' ),
-	// 	meta: {
-	// 		auth: true
-	// 	}
-	// },
 	{
 		path: '/detail_dtyq',
 		name: 'detail_dtyq',
@@ -542,5 +534,21 @@ export default [ {
 			auth: true
 		}
 	},
-	
+	//资金监管半路上车
+	{
+		path: '/list_zjjg_blsc',
+		name: 'list_zjjg_blsc',
+		component: ( ) => import( '@/pages/list/list_zjjg_blsc' ),
+		meta: {
+			auth: true
+		}
+	},
+	{
+		path: '/zjjg_create_blsc',
+		name: 'zjjg_create_blsc',
+		component: ( ) => import( '@/pages/zjjg/create_blsc' ),
+		meta: {
+			auth: true
+		}
+	},
 ]
