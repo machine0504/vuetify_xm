@@ -1042,6 +1042,16 @@ export default {
               arrdata=setting(e.dwinfo.dwlb,arrdata)
               //this.expanArray = spellRow(this.expanArray);
               arrdata=spellRow(arrdata)
+              if(this.versionType.indexOf('盐城')!=-1){
+                // 盐城资金监管半路上车 8.20 
+                arrdata.push({
+                  fn:()=>{
+                    this.$bit.router.push('/list_zjjg_blsc',true)
+                  },
+                  name:'商品房资金监管协议(半路上车)',
+                  show:true
+                })
+              }
               let homedata=indexdata().kfqy
               //页面分组
                 arrdata.forEach((v) => {
