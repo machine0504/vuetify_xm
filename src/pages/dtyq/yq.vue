@@ -48,7 +48,7 @@
               <input type="text" v-model="sm">
             </td>
             <td>
-              <input type="button" @click="insert()" value="新增" />
+              <input type="button" @click="add()" value="新增" />
             </td>
             <td>
               <input type="number" v-model.number="ssym">
