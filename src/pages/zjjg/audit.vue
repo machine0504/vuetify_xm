@@ -187,7 +187,7 @@
                                                     ></bit-select>
 												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input  v-model='zh.fkjdbl'   :rules="formRules.NOEmpty"  auto-grow label="节点比例" suffix="%"></bit-input>
+                                                    <bit-input  v-model='zh.fkjdbl' :disabled="!canEditFn()"  :rules="formRules.NOEmpty"  auto-grow label="节点比例" suffix="%"></bit-input>
 												</v-col>
                                                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select
@@ -388,11 +388,12 @@ export default {
 		//是否可编辑
 		canEditFn() {
 			if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
-				if (this.confirmData.isFQR === '是' && this.confirmData.sfty_JGYH != '同意') {
-					return true;
-				} else {
-					return false;
-				}
+				// if (this.confirmData.isFQR === '是' && this.confirmData.sfty_JGYH != '同意') {
+				// 	return true;
+				// } else {
+				// 	return false;
+				// }
+				return true;
 			} else {
 				return false;
 			}
@@ -450,7 +451,7 @@ export default {
 													console.log('bbb')
 													if ( gr.grqch == this.grInfo.grqch) {
 														this.confirmData.isFQR = '是';
-													     console.log('aaaa')
+													     
 													}
 												}
 											});
@@ -542,9 +543,7 @@ export default {
 		},
 		//按钮判断
 		btnTypeFn() {
-			console.log('确认:', this.confirmData.isFQR);
 			if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
-				if (this.confirmData.isFQR === '是') {
 					this.btnType ={
                         tip: '请确认以上信息,如实无误!',
                         btns: [
@@ -582,7 +581,7 @@ export default {
 
                         ]
                     }
-				}
+				
 			}
 			//动态设置高度
 			this.isLoad = false;
