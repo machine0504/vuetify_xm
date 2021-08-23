@@ -724,18 +724,19 @@ export default {
 									}
 									if (val.js === '监管银行') {
 				                        //判断代理人是否同意
-										val.grxx.forEach(item=>{
-											this.confirmDataResItems.forEach(gr=>{
-											console.log(gr)
-												if(gr.grqch == item.grqch){
-													console.log('aaa')
-													if(gr.qlrsfty == '同意'){
-														console.log('aaa')
-														this.sfty_JGYH = '同意'
+										if(val.grxx&&val.grxx.length>0&&this.confirmDataResItems.length>0){
+											val.grxx.forEach(item=>{
+												this.confirmDataResItems.forEach(gr=>{
+													if(gr.grqch == item.grqch){
+														if(gr.qlrsfty == '同意'){
+															console.log('aaa')
+															this.sfty_JGYH = '同意'
+														}
 													}
-												}
+												})
 											})
-										})
+										}
+										
 
 										if(this.grInfo.dwinfo.dwqch==val.dwqch){
 											this.confirmData.isJGYH = '是';
@@ -918,7 +919,7 @@ export default {
 		btnTypeFn() {
 			console.log('确认:', this.confirmData);
 			if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
-				if (this.confirmData.isJGYH === '是') {
+				if (this.confirmData.isJGYH === '是'&&this.sfty_JGYH!='同意') {
 					this.btnType = {
 						tip: '请确认以上信息,如实无误!',
 						btns: [
@@ -1002,8 +1003,6 @@ export default {
 									str: `提交管理部门`,
 									color: '#FF9652',
 									fn: async () => {
-									//将渲染幢的数据 赋值给逻辑幢
-										//再次回调显示数据
 									this.$loading.show()
 									this.$api
 										.submitData({
