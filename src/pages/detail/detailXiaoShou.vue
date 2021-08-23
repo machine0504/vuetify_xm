@@ -85,7 +85,7 @@
 
 			<!-- 9.物业服务 -->
 			<div class="pa-4 paddingbox" v-show="Step == 9">
-				<wuyefuwu :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData" :wyfwqy='wyfwqy' :wybabm='wybabm' :wyxpqy='wyxpqy' ></wuyefuwu>
+				<wuyefuwu ref='wuyefuwu' :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData" :wyfwqy='wyfwqy' :wybabm='wybabm' :wyxpqy='wyxpqy' ></wuyefuwu>
 			</div>
 
 
@@ -224,6 +224,7 @@ export default {
 		}
 	},
 	async mounted(){
+		this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
 		this.ifShow = true
 		this.$loading.show();
         this.ywbh = this.$route.query.ywbh
@@ -337,11 +338,32 @@ export default {
 		//提交管理部门
 		submitFn(){
 			this.saveFn(()=>{
-                this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
-					await this.$loading.hide();
-					await this.$message.success('提交成功!');
-					this.$bit.router.replace('/index');
+				//先调用电子签名接口
+				this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(res=>{
+					if(!res.isJumpOther){
+                        if(res.isFinish){
+							this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+								await this.$loading.hide();
+								await this.$message.success('提交成功!');
+								this.$bit.router.replace('/index');
+						    })
+						}else{
+                            this.$router.push({
+								path:'qianziiframe',
+								query:{
+									ywbh:this.ywbh
+								}
+							})
+						}
+					}else{
+						this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+							await this.$loading.hide();
+							await this.$message.success('提交成功!');
+							this.$bit.router.replace('/index');
+						})
+					}
 				})
+                
 			})
             
 		},
@@ -370,6 +392,10 @@ export default {
             if(this.$refs.jiagebeian){
 				 this.$refs.jiagebeian.savezhuang()
 			}
+
+			this.$refs.wuyefuwu.savewuye()
+
+			//修改物业费用
             
 			await this.$refs.dyqk.saveYsxkdyxxFn().then(async res=>{
 				await this.$api.saveData(this.ywData).then(async res => {

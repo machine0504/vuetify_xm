@@ -34,6 +34,9 @@
                   <v-col v-if='isChongQing' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select label="区" :disabled="!canEdit" :items="shilist" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.qx"></bit-select>
                   </v-col>
+                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input label="开发处项目建档编号" :disabled="!canEdit" v-model='data.jd_f.xmbh' clearable auto-grow></bit-input>
+                  </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="用地规划项目名称" :disabled="!canEdit" v-model='data.jd_f.jsydghxmmc' clearable auto-grow></bit-input>
                   </v-col>
@@ -238,7 +241,7 @@
                     <bit-input label="幼儿园面积" :disabled="!canEdit" suffix="㎡" v-model="data.jd_f.yeymj" clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="养老用房面积" :disabled="!canEdit" suffix="㎡" clearable></bit-input>
+                    <bit-input label="养老用房面积" :disabled="!canEdit" suffix="㎡" v-model="data.jd_f.ylyfmj" clearable></bit-input>
                   </v-col>
                   <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="绿化面积" :disabled="!canEdit" suffix="㎡" v-model="data.jd_f.lhmj"   clearable></bit-input></v-col> -->
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -285,10 +288,10 @@
                     <bit-input label="绿化率（%）" :disabled="!canEdit" suffix="%" v-model="data.jd_f.lhl" clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="海绵城市规划条件" clearable></bit-input>
+                    <bit-input label="海绵城市规划条件" v-model='data.jd_f.hmcsghtj'  clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="工程项目数字化建造试点" clearable></bit-input>
+                    <bit-select label="工程项目数字化建造试点"  v-model='data.jd_f.sfszhjzsd'  :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"   clearable></bit-select>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select label="绿色节能等级" :disabled="!canEdit" :items="lsjndj" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.lsjndj" clearable></bit-select>

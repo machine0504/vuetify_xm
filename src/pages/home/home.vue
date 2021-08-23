@@ -443,8 +443,6 @@ export default {
       xfApply:false,
       //连云港拆迁安置
       lygcqaz:false,
-      //资金监管半路上传
-      zjjg_blsc:false
     };
   },
   async created() {
