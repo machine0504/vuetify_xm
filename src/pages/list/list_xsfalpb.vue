@@ -1,277 +1,182 @@
 <template>
-	<div class="bit-page-container" v-if="!isLoad">
-		<!-- 横向滚动区域 -->
-		<div class="scroll-area" ref="scrollRef">
-			<template v-if="pageSetData.scrollArea.show">
-				<notice relative :text="pageSetData.scrollArea.text"></notice>
-			</template>
-		</div>
-		<!-- 内容区域 -->
-		<div class="content-area pt-1 px-4 pb-3" ref="contentRef">
-			<!-- 提示区域 -->
-			<div class="tip-area" ref="tipRef">
-				<div class="tip-div my-1" v-if="pageSetData.tipArea.show">
-					<span>{{pageSetData.tipArea.text1}}</span>
-					<span>{{pageSetData.tipArea.text2}}</span>
-				</div>
-			</div>
-			<!-- 搜索区域 -->
-			<div class="search-area" ref="searchRef">
-				<div class="search-div">
-					<div class="r" v-if="pageSetData.searchArea.show">
-						<!-- <template>
-							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
-						</template>
-						<template>
-							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
-								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
-								搜索
-							</v-btn>
-						</template> -->
-					</div>
-				</div>
-			</div>
-			<!-- 切换区域 -->
-			<div class="switch-area" ref="switchRef">
-				<div class="switch-div" v-if="pageSetData.switchArea.show">
-					<!-- <v-switch :disabled="listData.length<2" class="bit-list-switch" label="住宅+车库(车位)" v-model="multipleMode"></v-switch> -->
-				</div>
-			</div>
-			<!-- 结果区域 -->
-			<div class="result-area" ref="resultRef">
+    <div class='page-list' v-if='!isLoad'>
+         <template>
+			<div ref="resultDiv" class="result-div" v-pullLoading:[listLoad]="pullLoadingFn">
 				<v-data-table
-				class="bit-table-2"
-				ref="bitTable2Ref"
-				:headers="headers"
-				:items="listData"
-				:height="resultRefH-1"
-				:mobile-breakpoint="959"
-				item-key="uuid"
-				hide-default-footer
-				fixed-header
-				single-expand
-				:expanded.sync="expanded"
-				disable-pagination
-				disable-filtering
-				disable-sort
-				v-tablePullLoading:[listLoad]="pullLoadingFn"
+					class="bit-table"
+					:headers="headers"
+					:items="listData"
+					item-key="uuid"
+					:mobile-breakpoint="959"
+					hide-default-footer
+					fixed-header
+					disable-pagination
+					disable-filtering
+					disable-sort
+					:expanded.sync="expanded"
+					:single-select="false"
+					v-model="selected"
 				>
-				<!-- 多选 -->
-				<template v-slot:item.multipleSelect="{item}">
-					<template v-if="multipleMode">
-						<bit-checkbox v-model="listSelectArr" :items="[{text:'',value:item}]"></bit-checkbox>
+                    <template v-slot:item.select="{ item }">
+						<template >
+							<v-btn v-if='item.zd.length>0' class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
+                                幢表
+                                <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+                            </v-btn>
+						</template>
 					</template>
-				</template>
-				<!-- 操作 -->
-				<template v-slot:item.btns="{ item }">
-					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
-						楼盘表
-						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-					</v-btn>
-				</template>
-				<!-- 楼盘表 -->
-				<template v-slot:expanded-item="{ headers, item }">
-					<td :colspan="headers.length">
-						<lpb type="select" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-64"></lpb>
-					</td>
-				</template>
-				<!-- 未获取到或匹配到数据 -->
-				<template v-slot:no-data>
-					<bit-empty tip=""></bit-empty>
-				</template>
-				<template v-slot:no-results>
-					<bit-empty tip=""></bit-empty>
-				</template>
+
+                    <template v-slot:expanded-item="{ headers,item }">
+                        <td :colspan="headers.length">
+                           <div class='zhuang-box' v-if='item.zd.length>0'>
+                               <v-btn v-for="(i,index) in item.zd[0].zh1" :key="index+'ceshi'" class="mb-1 ml-2 mt-1 bit-table-2-btn" @click='checkitem(item,index)' color="primary">
+                                 {{i.lh}}<v-icon v-if='i.check==2' style="width: 10px; margin-left:5px">mdi-check</v-icon>
+                            </v-btn>
+                           </div>
+                        </td>
+                    </template>
+					<!-- 未获取到或匹配到数据 -->
+					<template v-slot:no-data>
+						<bit-empty tip=""></bit-empty>
+					</template>
+					<template v-slot:no-results>
+						<bit-empty tip=""></bit-empty>
+					</template>
 				</v-data-table>
 			</div>
-			<!-- 按钮区域 -->
-			<div class="btn-area" ref="btnRef">
-				<div class="btn-tip" v-if="pageSetData.btnArea.show">
-					<span>{{pageSetData.btnArea.tip}}</span>
-				</div>
-				<div class="btn-div" v-if="pageSetData.btnArea.show">
-					<v-btn class="mb-1 mx-1 mt-1 font-size-16" large :color="btn.color?btn.color:'primary'" v-for="(btn,index) in pageSetData.btnArea.btns" :key="index" @click="btn.fn">
-						<v-icon v-if="btn.icon" size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">{{btn.icon}}</v-icon>
-						{{btn.text}}
-					</v-btn>
-				</div>
-			</div>
-		</div>
-	</div>
+		</template>
+        
+           <div class='xmgl-btn'>
+               <v-btn class="mb-1 mx-1 mt-1 font-size-16" large color="primary" @click='saveCreatYwFn'>
+					申请
+				</v-btn>
+           </div>
+       
+    </div>
+   
 </template>
 
 <script>
-import notice from '@/components/notice/notice.vue';
-import lpb from '@/components/modules/lpb.vue';
-import { nameExit } from '@/pages/apply/name';
+import Vue from 'vue'
 export default {
-	name: 'list_zjjg_lpb',
-	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: {notice,lpb},
-	data() {
-		return {
-			nameExit,
-			jdrData:[{}],
-			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
-			versionType: window.baseConfig.versionType,
-			isLoad:true,
-			paramId:null,
-			paramData:null,
-			searchData:{},
-			pageSetData:{},
-			tablePageData: {
+    components:{},
+    name:'list_xsfalpb',
+    data(){
+        return {
+            showSelect: true,
+            selected: [],
+            grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+            headers : [
+				{ text: '项目名称', align: 'center', value: 'xmmc' },
+				{ text: '项目坐落', align: 'center', value: 'xmzl' },
+				{ text: '选择对应幢', align: 'center nowrap', value: 'select' }
+			],
+            listData:[],
+            tablePageData: {
 				currPageNo: 1, //当前页
 				pageSize: 20, //每页显示多少
 				pageTotal: 0, //总页数
 				total: 0 //总数
 			},
-			resultRefH:0,
-			resultRefW:0,
-			multipleMode:false,
-			listLoad:false,
-			headers:[],
-			listData:[],
-			listSelectArr:[],
-			ywdy:{},
-			ywxh:'',
-			expanded:[],
-			singleExpand:true
-		};
-	},
-	async mounted() {
-		if(this.$route.query.ywxh){
-			this.ywxh = this.$route.query.ywxh;
-		}else if (this.$route.query.paramId){
-			this.paramId = this.$route.query.paramId;
-			this.paramData = JSON.parse(this.$bit.session.getItem(`${this.paramId}`));
-			this.ywxh = this.paramData.ywxh;
-			this.jsxmxh = this.paramData.xmData.xh;
-			console.log('建设项目信息',this.jsxmxh);
-		}
-		if (this.ywxh) {
-			await this.init();
-		}else{
-			await this.$confirm('参数错误!', [
-				{
-					text: '知道了'
+            isLoad:true,
+            ywdy:null,
+            ywxh:'',
+            listLoad:false,
+
+            btnType:{},
+
+            jdrData:[],
+            kaifaqiye:{},
+
+            expanded:[],
+            singleExpand:true,
+        }
+    },
+    mounted(){
+        this.ywxh = this.$route.query.ywxh
+        this.getYwdyFn(()=>{
+             this.init()
+        })
+       
+    },
+    methods:{
+        	async init(){
+                this.$loading.show();
+                this.isLoad = true;
+                let size = Math.ceil(window.innerHeight / 50) + 2;
+                this.tablePageData.pageSize = size > 5 ? size : 5;
+                this.getListDataFn();
+		    },
+            getYwdyFn(callback) {
+			 this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
+				this.ywdy = res;
+				if (this.ywdy.ywxl.length == 0) {
+					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
-			]);
-		}
-		
-	},
-	methods: {
-		//上拉加载
-		async pullLoadingFn(){
-			if(!this.listLoad){
-				await document.activeElement.blur();
-				await this.$loading.show()
-				this.listLoad = true;
-				this.tablePageData.currPageNo++;
-				await this.getListDataFn();
-			}	
-		},
-		//初始化
-		async init(){
-			await this.$loading.show();
-			this.isLoad = true;
-			this.listLoad = true;
-			if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-				this.searchData.grqch = this.grInfo.grqch;
-				this.searchData.zjhm = this.grInfo.zjhm;
-				this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-			}else{
-				this.searchData.grqch = this.grInfo.dwinfo.dwqch;
-				this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
-				this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-			}
-			let size = Math.ceil(window.innerHeight / 50) + 2;
-			console.log('pagesize', size);
-			this.tablePageData.pageSize = size > 5 ? size : 5;
-			await this.headersFn();
-			await this.pageSetAreaShowFn();
-			await this.getYwdyFn(async ()=>{
-				await this.getListDataFn();
-				let timer = setTimeout(()=>{
-					clearTimeout(timer);
-					this.pageSetAreaHeightFn();
-					this.$loading.hide();
-				},0)
-			})	
-		},
-		//页面区域显示设置
-		pageSetAreaShowFn(){
-			this.pageSetData = {
-				scrollArea:{
-					show:false,
-					text:''
-				},
-				tipArea:{
-					show:false,
-					text1:'',
-					text2:'',
-				},
-				searchArea:{
-					show:false,
-					keywordArr:[]
-				},
-				switchArea:{
-					show:false
-				},
-				btnArea:{
-					show:true,
-					tip:'请先选择房屋',
-					btns:[
-						{
-							text:'申请',
-							fn:async ()=>{
-								await this.applyFn();
-							}
-						}
-					]
+				if (callback) {
+					callback();
 				}
-			}
-		},
-		//页面区域高度设置
-		pageSetAreaHeightFn(){
-			let scrollRefH = this.$refs.scrollRef?this.$refs.scrollRef.offsetHeight:0,
-					tipRefH = this.$refs.tipRef?this.$refs.tipRef.offsetHeight:0,
-					searchRefH = this.$refs.searchRef?this.$refs.searchRef.offsetHeight:0,
-					switchRefH = this.$refs.switchRef?this.$refs.switchRef.offsetHeight:0,
-					btnRef = this.$refs.btnRef?this.$refs.btnRef.offsetHeight:0;
-			this.$refs.contentRef.style.height = `calc(100% - ${scrollRefH}px)`;
-			this.$refs.resultRef.style.height = `calc(100% - ${scrollRefH+tipRefH+searchRefH+switchRefH+btnRef}px)`;
-			this.resultRefH = this.$refs.resultRef.offsetHeight;
-			this.resultRefW = this.$refs.resultRef.offsetWidth;
-			if(this.$bit.deviceType==='PC'){
-				try{
-					this.$refs.bitTable2Ref.$el.querySelector('.v-data-table__wrapper').style.width = `calc(100% + 17px)`;
-				}catch(e){
-					//TODO handle the exception
-				}
-			}else{
-				try{
-					this.$refs.bitTable2Ref.$el.querySelector('.v-data-table__wrapper').style.width = `100%`;
-				}catch(e){
-					//TODO handle the exception
-				}
-			}
-			
-		},
-		//列表头部
-		headersFn(){
-			this.headers = [
-				{ text: '小区/院号', align: 'center', value: 'xqyh' },
-				{ text: '坐落', align: 'center', value: 'zl' },
-				{ text: '操作', align: 'center nowrap', value: 'btns' }
-			];
-		},
-		//switchExpandFn
-		async switchExpandFn(item){
+			});
+		    }, 
+            checkitem(item,index){
+            let i = this.listData.indexOf(item)
+            if(this.listData[i].zd[0].zh1[index].check==2){
+                Vue.set(this.listData[i].zd[0].zh1[index],"check",1);
+            }else{
+                Vue.set(this.listData[i].zd[0].zh1[index],"check",2);
+            }
+            },
+            getListDataFn(btnFn){
+                this.$http.post('/adiAllPost/ysfa-lpxx-get',{dwqch:this.grInfo.dwinfo.dwqch}).then(res=>{
+                    if(this.tablePageData.currPageNo==1){
+                        this.listData = res.jsxm.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val});
+                    }else{
+                        this.listData = [...this.listData,...res.jsxm.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val})];
+                    }
+                    this.listLoad = false;
+                    this.isLoad = false
+                    this.$loading.hide()
+                    if(btnFn){
+                        btnFn()
+                    }
+                })
+               // let getListData = getListData={grqch:this.grInfo.dwinfo.dwqch ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}}
+                // this.$http.post('/getZhListByLoginUser', getListData,{bitload:false}).then(async res=>{
+                //     if(this.tablePageData.currPageNo==1){
+                //         this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val});
+                //     }else{
+                //         this.listData = [...this.listData,...res.zhList.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val})];
+                //     }
+                //     this.listLoad = false;
+                //     this.isLoad = false
+                //     this.$loading.hide()
+                //     if(btnFn){
+                //         btnFn()
+                //     }
+                // })
+                
+		    },
+
+            async pullLoadingFn(){
+                if(!this.listLoad){
+                    this.$loading.show()
+                    this.listLoad = true
+                    this.tablePageData.currPageNo++;
+                    this.getListDataFn();
+                }
+				
+		    },
+
+            async switchExpandFn(item){
 			let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
-			if(item.hList&&item.hList.length>0){
-				if(!item.lpb){
-					item.lpb = this.$bit.housesGroupFn(item.hList);
-				}
+             let checkindex = this.listData.indexOf(item)
+            this.listData.forEach(item=>{
+                 if(item.zd.length>0){
+                    item.zd[0].checkselect = false
+                }
+            })
+           
+            this.listData[checkindex].zd[0].checkselect = true
 				if(index!=-1){
 					this.expanded.splice(index,index>-1?1:0);
 				}else{
@@ -283,389 +188,96 @@ export default {
 					}	
 				}
 				await this.$loading.hide();
-			}else{
-				await this.$confirm('该幢下还未建户信息,请先建户!',[{text:'知道了'}])
-			}
-			console.log(item)
-		},
-		//搜索
-		async searchFn(){
-			await document.activeElement.blur();
-			console.log(this.searchData)
-			await this.$loading.show()
-			this.tablePageData.currPageNo = 1;
-			await this.getListDataFn();
-		},
-		//根据ywxh获取业务定义
-		async getYwdyFn(callback) {
-			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
-				this.ywdy = res;
-				if (this.ywdy.ywxl.length == 0) {
-					this.ywdy.ywxl.push(this.ywdy.hddy);
-				}
-				if (callback) {
-					callback();
-				}
-			});
-		}, 
-		//获取列表数据
-		async getListDataFn(btnFn){
-			/* await this.$http.post('/getZhListByJsxmxh', { ...this.paramData,jsxmxh:this.paramData.xmData.xh ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
-				if(this.tablePageData.currPageNo==1){
-					this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-				}else{
-					this.listData = [...this.listData,...res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
-				}
-				this.listLoad = false;
-				this.isLoad = false;
-				await this.$loading.hide();
-			})	
-			 */
-			let url = '';
-			let getListData = {};
-			if(this.$route.query.ywxh){
-				url = '/getZhListByLoginUser';
-				getListData={grqch:this.grInfo.dwinfo.dwqch ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}}
-			}else if(this.paramData){
-				url = '/getZhListByJsxmxh';
-				getListData={...this.paramData,jsxmxh:this.paramData.xmData.xh ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}
-			}
-			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
-				if(this.tablePageData.currPageNo==1){
-					this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-				}else{
-					this.listData = [...this.listData,...res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
-				}
-				this.listLoad = false;
-				this.isLoad = false;
-				console.log(51,this.listData)
-				await this.$loading.hide();
-			})
-		},
-		
-		//申请多套
-		async applyFn() {
-			await document.activeElement.blur( );
-			await this.$loading.show();
-			let zhlist = this.dealHDataFn();
-			console.log("申请幢list",zhlist)
-			if(zhlist.length>0){
-				let choosedArr2 = [];
-				for(let i = 0; zhlist.length > i; i++){
-					if(zhlist[i].hlist.length > 0){
-						choosedArr2.push(zhlist[i]);
-					}
-				}
-				let data = {};
-				data.ywxh = this.ywxh;
-				data.fwxx = [];
-				for(let i = 0; choosedArr2.length > i; i++){
-					for(let j = 0; choosedArr2[i].hlist.length > j; j++){
-						let aaa = {};
-						aaa.fbm = choosedArr2[i].hlist[j].fbm;
-						data.fwxx.push(aaa);
-					}
-				}	
-				console.log("choosedArr2",choosedArr2)
-				this.$http.post("/v2/business/validateCanDone", data).then(res => {//校验房屋是否有在办理
-					this.$store.commit("userInfo/set", choosedArr2);//将勾选的房屋存到storage里面
-					if(this.ywxh=='21131'){
-						this.saveCreatYwFn()
-					}else if(this.ywxh=='18511'){//建设进度查勘新建
-						this.$bit.router.push('/applyys_jsjd', { ywxh: this.ywxh, zh1Arr: zhlist ,jsxmxx: this.jsxmxh}, true);
-					}else if(this.ywxh=='18605'){//幢价格会商新建
-						this.$bit.router.push('/applyys_zjghs', { ywxh: this.ywxh, zh1Arr: zhlist ,jsxmxx: this.jsxmxh}, true);
-					}
-				});
-			}else{
-				await this.$loading.hide();
-				await this.$confirm('请先选择房屋!',[{text:'知道了'}]);
-				return false;
-			}
-		},
-		
-		//处理选择的房屋信息
-		dealHDataFn(){
-			let returnData = [];
-			this.listData.forEach(zh=>{
-				if(zh.lpb){
-					let ysZh = Object.assign({},zh);
-					delete ysZh.hList;
-					delete ysZh.lpb;
-					delete ysZh.sfyx;
-					zh.lpb.dy.forEach(dy=>{
-						dy.c.forEach(c=>{
-							c.h.forEach(h=>{
-								let ysH = Object.assign({},h);
-								delete ysH.sfyx;
-								if(h.sfyx=='1'){
-									let zhIndex = returnData.findIndex(val=>{return val.zxh==zh.zxh});
-									console.log(zhIndex)
-									let hObj = {
-										...ysH
-									}
-									if(zhIndex>-1){
-										let hIndex = returnData[zhIndex].hlist.findIndex(val=>{return val.hdjdydm==zh.hdjdydm});
-										if(hIndex>-1){
-											returnData[zhIndex].hlist[hIndex] = hObj;
-										}else{
-											returnData[zhIndex].hlist.push(hObj);
-										}	
-									}else{
-										returnData.push({
-											hlist:[hObj],
-											...ysZh
-										})
-									}
-								}
-							})
-						})
-					})
-				}
-			})
-			return returnData;
-		},
-		
-		async setJdrData(){
-			this.jdrData = []
-			//获取将登人从getSession
-				if(this.jdrData.length == 0){
-				 await this.$http.get("/v1/user/getSession").then(res => {
-						console.log("res");
-						console.log(res);
-						let aaa = {};
-						if(res.dwinfo){
-							aaa.grlb = "出让方";
-							aaa.grqch = res.dwinfo.dwqch;
-							aaa.zjhm = res.dwinfo.zjhm;
-							aaa.zjlb = res.dwinfo.zjlb;
-							aaa.lxdh = res.dwinfo.lxdh;
-							aaa.wxno = res.userinfo.wxno;
-						}else{
-							aaa.grlb = "出让方";
-							aaa.grqch = res.userinfo.grqch;
-							aaa.zjhm = res.userinfo.zjhm;
-							aaa.zjlb = res.userinfo.zjlb;
-							aaa.lxdh = res.userinfo.lxdh;
-							aaa.wxno = res.userinfo.wxno;
-						}
-						this.jdrData.push(aaa);
-						console.log(this.jdrData)
-					}).catch(err=>{
-						console.log(err);
-					});
-				}
-		},
-		
-		setSrf(ss){
-			console.log(ss)
-			let aaa = {};
-			for(let i = 0;ss.length > i; i++){
-				
-				// data.jd_gr.qllb = this.ywdy.hddy.hdczqllb;//"所有权"
-				aaa.qllb = "所有权";//"所有权"
-				aaa.grlb = ss[i].grlb;//单位类别
-				aaa.grqch = ss[i].grqch;//单位全称
-				aaa.zjlb = ss[i].zjlb;//证件类别
-				aaa.zjhm = ss[i].zjhm;//证件号码
-				aaa.lxdh = ss[i].lxdh;//联系电话
-				aaa.wxno = ss[i].wxno;
-				
-			}
-			return aaa 
-		},
-		
-		//生成业务
-		async saveCreatYwFn() {
-			document.activeElement.blur();
-			this.$loading.show();
 			
-			await this.setJdrData();
-			//组装数据
-			let data = {};
-			data.ywbh = '';
-			data.ywxh = this.ywxh;
-			//活动
-			data.hd = {};
-			data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh; //业务序号细类
-			//将登人 
-			data.jd_gr = [];
-			// await data.jd_gr.push(this.setSrf(this.jdrData))
-				console.log(this.grInfo)
-				let kfqyInfo = {}
-				await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
-					kfqyInfo = {...res}
-					kfqyInfo.fddbr.grxh = null;
-					kfqyInfo.fddbr.dwxh = null;
-					kfqyInfo.dwlb = '开发企业'
-					kfqyInfo.grxx = [kfqyInfo.fddbr]
-					kfqyInfo.dwxh = null
-					kfqyInfo.grqch = this.grInfo.dwinfo.dwqch
-					kfqyInfo.grlb = '出让方'
-					
-					delete kfqyInfo.fddbr
-					delete kfqyInfo.js
-					let ss = JSON.parse(JSON.stringify(this.grInfo))
-					delete ss.dwinfo
-					ss.grlb = '法定代理人'
-					ss.grxh = null
-					ss.dwxh = null
-					kfqyInfo.grxx.push(ss)
-					kfqyInfo.qllb = '所有权'
-				});
-				console.log(kfqyInfo)
-				data.jd_gr.push(kfqyInfo)
-			
-				//将登权利（从将登人里面取得）
-				data.jd_ql = {};
-				data.jd_ql.syq = [];
-				data.jd_ql.dyq = [];
-				data.jd_ql.xzq = [];
-				data.jd_ql.yyq = [];
-				for(let i = 0; this.jdrData.length > i; i++){
-					if(this.jdrData[i].grlb == "出让方"){//出让方
-						let syq = {...this.jdrData[i],qllb:"所有权",gyqk:"单独所有"};
-						
-						data.jd_ql.syq.push(syq);
-						syq.qllb = "抵押权"
-						data.jd_ql.dyq.push(syq);
-						syq.qllb = "限制权"
-						data.jd_ql.xzq.push(syq);
-						syq.qllb = "用益权"
-						data.jd_ql.yyq.push(syq);
-					}
-				}
-			
-				
-					//将登房
-				data.jd_f = {};
-				let zlist = this.dealHDataFn();
-				
-				data.jd_f.zhlist = zlist;
-				data.zjr = [];
-				
-				console.log("data---------")
-				console.log(data)
-				 this.$loading.show();
-				 this.$api.saveData(data).then(async res => {
-						this.ywbh = res;
-						 this.$loading.show();
-						 // this.queryDetail(res);
-						// callback(); 
-						
-						this.$bit.router.push('/detailXiaoShou', { ywbh: res, ywxh: this.ywxh });
-					}).catch(async err => {
-						 this.$loading.hide();
-					});
 			
 		},
-		
-	}
-};
+
+            async saveCreatYwFn() {
+			
+                this.$loading.show();
+                
+                //组装数据
+                let data = {};
+                data.ywbh = '';
+                data.ywxh = this.ywxh;
+                //活动
+                data.hd = {};
+                data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh; //业务序号细类
+                let queryywbh = ''
+                let zlist = [];
+                   
+                    this.listData.forEach(item=>{
+                       if(item.zd.length>0){
+                            if(item.zd[0].checkselect ==true){
+                                queryywbh = item.ywbh
+                                data.jd_f = {...item.zd[0]}
+                                item.zd[0].zh1.forEach(itemt=>{
+                                if(itemt.check==2){
+                                    zlist.push(itemt)
+                                }
+                            })
+                            }
+                        }
+                        
+                    })
+                    zlist.forEach(item=>{
+                        item.hlist = []
+                        item.hlist.push({zl:'房屋虚拟坐落',hdjdydm:'999999'})
+                    })
+                    await this.$api.queryDetailData({ywbh:queryywbh}).then(res=>{
+                        data.jd_gr  =  res.jd_gr
+                        data.jd_f  =  res.jd_f
+                        data.jd_ql  =  res.jd_ql
+				    })
+                    data.jd_f.zhlist = []
+                    data.jd_f.zhlist = zlist;
+                    delete data.jd_f.zh1
+                    data.zjr = [];
+                    
+              
+                    this.$loading.show();
+                    this.$api.saveData(data).then(async res => {
+                            this.ywbh = res;
+                            this.$loading.show();
+                            this.$bit.router.push('/detailXiaoShou', { ywbh: res, ywxh: this.ywxh });
+                        }).catch(async err => {
+                            this.$loading.hide();
+                        });
+			
+		    },
+
+            
+    }
+}
 </script>
 
 <style lang="scss" scoped>
-.bit-page-container {
-	position: fixed;
-	top: 60px;
-	padding: 0 !important;
-	height: calc(100% - 60px) !important;
+::v-deep .v-data-table tbody tr.v-data-table__expanded__content{
+    box-shadow:none;
+}
+.page-list{
 	width: 100%;
 	height: 100%;
-	box-sizing: border-box;
-	overflow: hidden;
-	z-index: 1;
-}
-.content-area {
-	width: 100%;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-start;
-	align-items: flex-start;
 	overflow: hidden;
 }
-.tip-area {
+.result-div{
 	width: 100%;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	.tip-div {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		span{
-			text-align: center;
-		}
-	}
+	overflow: hidden;
+	overflow-y: scroll;
+    height: calc(100% - 60px);
 }
-.search-area {
-	width: 100%;
+.xmgl-btn{
+    height: 60px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
-.switch-area {
-	width: 100%;
-	.switch-div {
-		display: flex;
-		justify-content: flex-end;
-	}
-}
-.result-area {
-	width: 100%;
-	flex: 1;
-	box-sizing: border-box;
-}
-.btn-area {
-	width: 100%;
-	.btn-tip {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		font-size: 14px;
-		color: #f0ad4e;
-		span {
-			margin-top: 3px;
-		}
-	}
-	.btn-div {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		.font-size-16{
-			font-size: 16px;
-		}
-	}
-}
-@media screen and (min-width: 960px) {
-	.search-div {
-		width: 100%;
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		flex-wrap: nowrap;
-		flex-direction: column;
-		margin-top: 6px;
-		.r {
-			width: 80%;
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			flex-wrap: nowrap;
-			padding: 0 8px;
-			margin-bottom: 10px;
-			.search-input {
-				flex: 2;
-				margin-right: 20px;
-			}
-		}
-	}
-}
-@media screen and (max-width: 959px) {
-	.search-div {
-		margin-top: 6px;
-		.r {
-			text-align: right;
-		}
-	}
-}
+.zhuang-box{
+    display: flex;
+    padding: 10px;
+    flex-wrap: wrap;
 
+}
 </style>
+
