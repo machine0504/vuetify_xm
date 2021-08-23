@@ -196,10 +196,10 @@ export default {
     //保存
     saveImg() {
       /*eslint-disable*/
-      //盐城-单位读取钥匙盘
+      //盐城-(开发企业)单位读取钥匙盘
       if (
         window.baseConfig.versionType.indexOf("盐城") !== -1 &&
-        JSON.parse(localStorage.getItem("_userinfo")).dqdwlb != "有房家庭"
+        JSON.parse(localStorage.getItem("_userinfo")).dqdwlb == "开发企业"
       ) {
         this.$confirm('是否启用电子签章?',[
           {

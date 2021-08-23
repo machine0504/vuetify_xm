@@ -1,5 +1,6 @@
 
 async function peizhi(sjywmc){
+    console.log(215,sjywmc)
         if(sjywmc.indexOf('项目管理')!=-1){
             return 'detail_dtyq_xmgl'
         }
@@ -11,6 +12,9 @@ async function peizhi(sjywmc){
         }
         else if(sjywmc.indexOf('进度勘察')!=-1){
             return 'detail_dtyq_jdkc'
+        }
+        else if(sjywmc.indexOf('预售方案')!=-1){
+            return 'detail_dtyq_ysfa'
         }
 
 }

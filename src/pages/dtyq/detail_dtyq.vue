@@ -207,7 +207,7 @@ export default {
       canEdit: true,
       data: { jd_gr: [], jd_f: {}, hd: {} },
       //动态页面页面路由
-      dtyqRt:''
+      dtyqRt:'',
     };
   },
   async created() {
@@ -222,7 +222,7 @@ export default {
               //如果ywbh存在 就获取文件上传列表
               this.ywbh=this.$route.query.ywbh
               await this.getfujian(async()=>{
-                  this.btnTypeFn();
+                this.btnTypeFn();
               })
             }else{
                this.btnTypeFn();
@@ -310,7 +310,13 @@ export default {
     },
     //减少分组
     deleteFenzu(index, fzxx) {
-      if (fzxx.length > 1) {
+      let len=0
+      fzxx.forEach(v=>{
+        if(v.sm.delete){
+          len++
+        }
+      })
+      if (len > 1) {
         fzxx.splice(index, 1);
         this.$forceUpdate();
       } else {
