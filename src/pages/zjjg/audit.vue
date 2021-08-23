@@ -569,7 +569,7 @@ export default {
                                                 yijian: '同意'
                                             })
                                             .then(res => {
-                                                this.$message.success('提交付款成功');
+                                                this.$message.success('提交管理部门成功');
                                                 this.$loading.hide()
                                                 this.$router.push('/index');
                                             })
