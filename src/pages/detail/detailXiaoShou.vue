@@ -339,30 +339,30 @@ export default {
 		submitFn(){
 			this.saveFn(()=>{
 				//先调用电子签名接口
-				this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(res=>{
-					if(!res.isJumpOther){
-                        if(res.isFinish){
-							this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
-								await this.$loading.hide();
-								await this.$message.success('提交成功!');
-								this.$bit.router.replace('/index');
-						    })
-						}else{
-                            this.$router.push({
-								path:'qianziiframe',
-								query:{
-									ywbh:this.ywbh
-								}
-							})
-						}
-					}else{
+				// this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(res=>{
+				// 	if(!res.isJumpOther){
+                //         if(res.isFinish){
+				// 			this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+				// 				await this.$loading.hide();
+				// 				await this.$message.success('提交成功!');
+				// 				this.$bit.router.replace('/index');
+				// 		    })
+				// 		}else{
+                //             this.$router.push({
+				// 				path:'qianziiframe',
+				// 				query:{
+				// 					ywbh:this.ywbh
+				// 				}
+				// 			})
+				// 		}
+				// 	}else{
 						this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
 							await this.$loading.hide();
 							await this.$message.success('提交成功!');
 							this.$bit.router.replace('/index');
 						})
-					}
-				})
+				// 	}
+				// })
                 
 			})
             
