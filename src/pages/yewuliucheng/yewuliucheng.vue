@@ -139,7 +139,7 @@
             },
 
             titletext:'业务处理',
-            listLoad:true,
+            listLoad:false,
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -169,16 +169,15 @@
             //滚动时列表查询
             pullLoadingFn(){
                 this.$loading.show()
-                this.listLoad = false
                 if(!this.listLoad){
                     this.listLoad= true
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
                     this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, zt:this.zt,xtmc:"交易",}).then(res=>{
                         this.$loading.hide()
                         if(this.pageInfo.currPageNo==1){
-
+                            this.yewuItems = res.rows
                         }else{
-
+                            this.yewuItems = [...this.yewuItems,res.rows]
                         }
                 })
                 }
@@ -207,6 +206,7 @@
 			
 			//提交  
 			tijiao(item) {
+                  this.$loading.show()
                   if(this.yjnr!=''&&this.yjnr!=null){
                      this.$api.submitData({hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
                          this.$loading.show()

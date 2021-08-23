@@ -436,7 +436,8 @@ export default {
                 id: '非重点'
 			}],
 
-			showzhuang:''
+			showzhuang:'',
+			sfty_JGYH:''
 	
 		};
 	},
@@ -495,6 +496,8 @@ export default {
 			this.hiddenLoadFn(true);
 			this.fkjdArr = JSON.parse(localStorage.getItem('tempSelectList')).fkjd;
 			this.fkytArr = JSON.parse(localStorage.getItem('tempSelectList')).fkyt;
+
+			
 			//获取银行信息
 			this.yinhang = await this.initYinhang();
 			//获取付款相关信息
@@ -505,6 +508,7 @@ export default {
 						//获取资料上传列表
 						await this.getZjlbFn().then(async res4=>{
 							this.btnTypeFn();
+							
 						});
 					});
 				})
@@ -715,33 +719,82 @@ export default {
 							this.confirmDataResItems = res.items ? res.items : [];
 							if (this.ywData.jd_gr && this.ywData.jd_gr.length > 0) {
 								this.ywData.jd_gr.forEach(val => {
-									if (val.js === '开发企业') {
-										if (val.grxx && val.grxx.length > 0) {
-											val.grxx.forEach(gr => {
-												if (gr.grlb == '代理人') {
-													if (val.dwqch == this.grInfo.dwinfo.dwqch && gr.grqch == this.grInfo.grqch && gr.zjhm == this.grInfo.zjhm) {
-														this.confirmData.isFQR = '是';
-													}
-												}
-											});
-										}
+									if(this.grInfo.dwinfo.dwlb=='开发企业'){
+										this.confirmData.isFQR = '是';
 									}
 									if (val.js === '监管银行') {
-										this.confirmData.hasJGYH = '是';
-										if (val.grxx && val.grxx.length > 0) {
-											val.grxx.forEach(gr => {
-												if (gr.grlb == '代理人') {
-													if (val.dwqch == this.grInfo.dwinfo.dwqch && gr.grqch == this.grInfo.grqch && gr.zjhm == this.grInfo.zjhm) {
-														this.confirmData.isJGYH = '是';
-													}
-													this.confirmDataResItems.forEach(item => {
-														if (gr.grqch == item.grqch && gr.zjhm == item.zjhm) {
-															this.confirmData.sfty_JGYH = item.qlrsfty;
+				                        //判断代理人是否同意
+										if(val.grxx&&val.grxx.length>0&&this.confirmDataResItems.length>0){
+											val.grxx.forEach(item=>{
+												this.confirmDataResItems.forEach(gr=>{
+													if(gr.grqch == item.grqch){
+														if(gr.qlrsfty == '同意'){
+															console.log('aaa')
+															this.sfty_JGYH = '同意'
 														}
-													});
-												}
-											});
+													}
+												})
+											})
 										}
+										
+
+										if(this.grInfo.dwinfo.dwqch==val.dwqch){
+											this.confirmData.isJGYH = '是';
+											
+
+											if (val.grxx && val.grxx.length > 0) {
+												let isgr = false
+												val.grxx.forEach(gr => {
+													if (gr.grlb == '代理人') {
+														if(gr.grqch==this.grInfo.grqch){
+															isgr = true
+														}
+													}
+												});
+												//如果当前登录人不在grxx里面则添加
+												if(!isgr){
+													if(this.grInfo.dwinfo.dwlb=='银行'){
+													
+													val.grxx.push({
+														grlb: "代理人",
+														grqch:this.grInfo.grqch,
+														js: "代理人",
+														lxdh:this.grInfo.lxdh,
+														zjlb: "居民身份证",
+														zjhm:this.grInfo.zjhm,
+													})
+													reject('aaaa')
+													
+													this.$loading.show()
+													this.isLoad = true
+													this.zhuanginfotwo( ()=>{
+														this.init()
+													})
+												}
+												}
+											}else{
+												if(this.grInfo.dwinfo.dwlb=='银行'){
+													val.grxx = []
+													val.grxx.push({
+														grlb: "代理人",
+														grqch:this.grInfo.grqch,
+														js: "代理人",
+														lxdh:this.grInfo.lxdh,
+														zjlb: "居民身份证",
+														zjhm:this.grInfo.zjhm,
+													})
+													reject()
+													this.$loading.show()
+													this.isLoad = true
+													this.zhuanginfotwo(()=>{
+														this.init()
+													})
+												}
+											}
+										}else{
+
+										}
+										
 									}
 								});
 							}
@@ -807,6 +860,46 @@ export default {
 		  }
           
 		},
+		zhuanginfotwo(callback){
+		  
+			this.zhuang.forEach(item=>{
+				if(item.lh!=this.showzhuang){
+						item.bqzcfs = 0
+						item.bqzcjy = parseFloat(item.sqzcjy) - parseFloat(item.bqzcfs);
+						item.feibqzcfs = 0
+						item.feibqzcjy = parseFloat(item.feisqzcjy) - parseFloat(item.feibqzcfs);
+				}
+			})
+			console.log(this.ywData.yd_f.zhlist)
+			console.log(this.zhuang)
+			this.ywData.yd_f.zhlist.forEach((item, index) => {
+				this.zhuang.forEach(itemt => {
+					if (item.zl == itemt.zl) {
+						this.ywData.yd_f.zhlist[index].skdw = itemt.skdw;
+						this.ywData.yd_f.zhlist[index].fkjdbl = itemt.fkjdbl
+						this.ywData.yd_f.zhlist[index].fkyt = itemt.fkyt;
+						this.ywData.yd_f.zhlist[index].fkjd = itemt.fkjd;
+						if (item.zjlb == '重点') {
+							this.ywData.yd_f.zhlist[index].sqzcjy = itemt.sqzcjy;
+							this.ywData.yd_f.zhlist[index].bqzcfs = itemt.bqzcfs;
+							this.ywData.yd_f.zhlist[index].bqzcjy = itemt.bqzcjy;
+						} else {
+							this.ywData.yd_f.zhlist[index].sqzcjy = itemt.feisqzcjy;
+							this.ywData.yd_f.zhlist[index].bqzcfs = itemt.feibqzcfs;
+							this.ywData.yd_f.zhlist[index].bqzcjy = itemt.feibqzcjy;
+						}
+					}
+				});
+			});
+				
+			this.$http.post('/v2/business/saveFkData', this.ywData).then(async res => {
+				this.ywbh = res;
+				this.$message.success('保存成功');
+				if(callback){
+						callback()
+					}
+			});
+		},
 		//获取资料上传列表
 		getZjlbFn() {
 			this.$loading.show();
@@ -826,7 +919,7 @@ export default {
 		btnTypeFn() {
 			console.log('确认:', this.confirmData);
 			if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
-				if (this.confirmData.isJGYH === '是' && this.type === 'validatecode_jgyh') {
+				if (this.confirmData.isJGYH === '是'&&this.sfty_JGYH!='同意') {
 					this.btnType = {
 						tip: '请确认以上信息,如实无误!',
 						btns: [
@@ -852,7 +945,6 @@ export default {
 											}).then(async res1 => {
 												await this.$loading.hide();
 											    await this.$confirm('意见提交成功',[
-								
 												   { 
 													text: '知道了',
 														onPress: async () => {
@@ -869,7 +961,7 @@ export default {
 					};
 				}
 				if (this.confirmData.isFQR === '是') {
-					if (this.confirmData.hasJGYH != '是' || this.confirmData.sfty_JGYH != '同意') {
+					if ( this.sfty_JGYH != '同意') {
 						this.btnType = {
 							tip: '请确认以上信息,如实无误!',
 							btns: [
@@ -903,7 +995,7 @@ export default {
 								}
 							]
 						};
-					} else if (this.confirmData.hasJGYH == '是' && this.confirmData.sfty_JGYH == '同意') {
+					} else if ( this.sfty_JGYH == '同意') {
 						this.btnType = {
 							tip: '请确认以上信息,如实无误!',
 							btns: [
@@ -911,8 +1003,6 @@ export default {
 									str: `提交管理部门`,
 									color: '#FF9652',
 									fn: async () => {
-									//将渲染幢的数据 赋值给逻辑幢
-										//再次回调显示数据
 									this.$loading.show()
 									this.$api
 										.submitData({

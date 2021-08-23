@@ -101,7 +101,7 @@
 								</v-card>
 							</v-card>
 						
-							<v-card flat>
+							<!-- <v-card flat>
 							
 							<div class="modules-content" style="margin-top: 20px;">
 								<v-row class="pa-0 ma-0">
@@ -121,7 +121,7 @@
 											</template>
 										</v-expansion-panel-header>
 										<v-expansion-panel-content class="panel-content" style="margin-left: -20px;margin-right: -20px;">
-											<!-- 颜色表 -->
+										
 											<div  class="color-div" ref="colorDiv" >
 												<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
 												  <v-row align="center" justify="center" cols="4" >
@@ -153,8 +153,7 @@
 													<v-col @click="chooseFangBt(i,'danyuan')" class="pa-3" cols="4">
 														{{item.hlist[danyuanIndex[i]].dy}}
 														单元
-														<!-- <v-icon v-if="item.hlist[danyuanIndex[i]].chooseDanYuan && hasChoose && canEdit" color="#77b5df">mdi-check-circle-outline</v-icon>
-														<v-icon v-if="!item.hlist[danyuanIndex[i]].chooseDanYuan && hasChoose && canEdit" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon> -->
+									
 													</v-col>
 													<v-col>
 														<v-icon @click="moveRight(i)" color="#77b5e9">mdi-chevron-right</v-icon>
@@ -294,7 +293,7 @@
 									</v-expansion-panels>
 								</v-row>
 							</div>
-							</v-card>
+							</v-card> -->
 						</div>
 	</template>	
 </v-form>

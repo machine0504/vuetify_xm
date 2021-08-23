@@ -279,6 +279,7 @@ export default {
 		},
 		//跳转收款或者付款
 		async applyFn(string,item){
+			
 			if(string=='付款'){
 				if(item.oldsys=='1'){
 					this.$loading.show()
@@ -332,11 +333,12 @@ export default {
 							this.$bit.router.push('/zjjg_audit', { ywbh: res, });
 					})
 				}else{
+					let itema = item
                     this.$http.get('v2/business/getBusinessDetailData?ywbh='+item.ywbh+'&ywxh='+'18615').then(res=>{
 						this.$loading.show()
 						let obj = res
 						obj.ywxh = '18635'
-						obj.ywbh = item.ywbh
+						obj.ywbh = itema.ywbh
 						obj.hd.ywxlxh =18631
 						this.$http.post('/v2/business/saveFkData',obj).then(res=>{
 							this.$bit.router.push('/zjjg_audit', { ywbh: res, });
