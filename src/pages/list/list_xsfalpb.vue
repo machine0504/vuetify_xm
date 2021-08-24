@@ -224,11 +224,15 @@ export default {
                         item.hlist = []
                         item.hlist.push({zl:'房屋虚拟坐落',hdjdydm:'999999'})
                     })
+
+                    
+
                     await this.$api.queryDetailData({ywbh:queryywbh}).then(res=>{
                         data.jd_gr  =  res.jd_gr
                         data.jd_f  =  res.jd_f
                         data.jd_ql  =  res.jd_ql
 				    })
+                    await  this.$http.post('/adiAllPost/ysfa-lpxx-get',{dwqch:this.grInfo.dwinfo.dwqch})
                     data.jd_f.zhlist = []
                     data.jd_f.zhlist = zlist;
                     delete data.jd_f.zh1
