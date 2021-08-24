@@ -23,12 +23,6 @@
       <!-- 结果区域 -->
       <div class="result-area" ref="resultRef">
         <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listData" :height="resultRefH-1" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort v-tablePullLoading:[listLoad]="pullLoadingFn">
-
-          <!-- 时间 -->
-          <template v-slot:item.cjsj="{ item }">
-            <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
-          </template>
-
           <!-- 操作 -->
           <template v-slot:item.btns="{ item }">
             <span style="width: 0 !important;"></span>
