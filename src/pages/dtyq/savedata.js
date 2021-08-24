@@ -22,6 +22,7 @@ export let dwgl =   ()=>{
             kfqyInfo.dwqch = grInfo.dwinfo.dwqch
             kfqyInfo.grlb = '出让方'
             kfqyInfo.qllb = '所有权'
+            kfqyInfo.zjlb = '统一社会信用代码'
             
             delete kfqyInfo.fddbr
             delete kfqyInfo.js
@@ -34,11 +35,13 @@ export let dwgl =   ()=>{
             
             kfqyInfo.grxx.push({
                 grlb:"项目负责人",
-                js:'项目负责人'
+                js:'项目负责人',
+                zjlb:"居民身份证"
             })
             kfqyInfo.grxx.push({
                 grlb:"法定代理人",
-                js:'法定代理人'
+                js:'法定代理人',
+                zjlb:"居民身份证"
             })
             data.jd_gr.push(kfqyInfo)
             
