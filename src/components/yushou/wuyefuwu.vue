@@ -116,11 +116,18 @@ export default {
 		}
 	},
     mounted(){
-        let arr = this.data.jd_f.zhlist[0].wyf.split('/')
-        this.zhuzhai   = arr[0]
-        this.shangye   = arr[1]
-        this.bangong   = arr[2]
-        this.chewei   = arr[3]
+            let arr = []
+        if( this.data.jd_f.zhlist[0].wyf.indexOf('/')>0){
+            let arr = this.data.jd_f.zhlist[0].wyf.split('/')
+        }
+        if(arr.length>0){
+            this.zhuzhai   = arr[0]
+            this.shangye   = arr[1]
+            this.bangong   = arr[2]
+            this.chewei   = arr[3]
+        }
+       
+        
 
     },
     data() {
