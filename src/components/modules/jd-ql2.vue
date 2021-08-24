@@ -198,6 +198,20 @@
 											></bit-select>
 										</v-col>
 									</template>
+									<!-- 纯抵押 8.20 mdx -->
+									<template v-if="ywdy.hddy.sjywmc=='存量房抵押'||ywdy.hddy.sjywmc=='存量房最高额抵押'">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-select
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)"
+												auto-grow
+												label="贷款类别"
+												v-model="ql.dklb"
+												:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' },{text:'组合贷款',value:'组合贷款'},{text:'其它',value:'其它'}]"
+												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+											></bit-select>
+										</v-col>
+									</template>
 									<!-- 权利必须关联到人 不显示2020-11-29 -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" :style="{'display':isStaff=='是'?'initial':'none'}">
 										<bit-select 
@@ -303,8 +317,8 @@
 											:required="canEdit(ql)"
 											:noDefault="+data.ywxh!=17984"
 											auto-grow 
-											label="禁止抵押财产转让" 
-											v-model="data.hd.jzdycczr" 
+											label="是否禁止抵押财产转让" 
+											v-model="ql.sfjzdycczr" 
 											:items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" 
 											itemValue="dickey" 
 											itemText="dickey"
@@ -601,7 +615,9 @@ export default {
 			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
 		};
 	},
-	created() {},
+	created() {
+		console.log(5123,this.isStaff,this.ywdy.hddy.sjywmc)
+	},
 	watch: {
 		data:{
 			deep: true,

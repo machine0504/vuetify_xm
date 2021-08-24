@@ -23,7 +23,7 @@
       <template v-for="(tab, index) in tabArr">
         <template>
           <div class="pa-2" v-if="Step == index" :key="'index' + index">
-            <template v-if="tab.yqbt != '附件'">
+            <template v-if="tab.yqbt != '附件'&&tab.yqbt != '预售行为承诺'">
               <v-form ref="form" lazy-validation>
                 <template v-if="ywdy">
                   <!-- 页签下的省市区存在不 -->
@@ -44,6 +44,10 @@
                         </v-card>
                       </div>
                     </v-card>
+                  </div>
+                  <!-- 页签下的销售企业存在不 -->
+                  <div class="modules-div" v-if="tab.sm.xsqy">
+                      <xsqy :data="data" :dwinfoData="dwinfoData"></xsqy>
                   </div>
                   <div class="modules-div">
                     <v-card
@@ -108,6 +112,7 @@
                                     :disabled="zd.sm.disabled"
                                     :auto-grow="zd.sm.autoGrow"
                                     :append-icon="zd.sm.appendIcon"
+                                     @click:append="query(zd.sm.appendstring)"
                                     :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
                                     :suffix="zd.sm.suffix"
@@ -145,9 +150,13 @@
                       </div>
                     </v-card>
                   </div>
+                  <!-- 页签下的一房一价存在不 -->
+                   <div class="modules-div" v-if="tab.sm.yfyj">
+                      <yfyj :data="data" :ywbh="ywbh" :canEdit="canEdit"></yfyj>
+                  </div>
                   <!-- 页签有无特别提示若有请自行添加提示及判断条件，以下为项目管理/幢页签的提示 -->
                   <div class="modules-content" v-if="tab.sm.title">
-                    <v-card-text class="pa-2 pb-3 pt-1">
+                    <v-card-text class="pa-2 pb-3 pt-1" v-if="tab.sm.title=='zhuang'">
                       <span style="color: forestgreen" ref="sphtml">
                         <p>*本公司承诺：</p>
                         <p>
@@ -160,6 +169,12 @@
                           我公司已认真阅读并理解，并且严格按上述承诺办事，如有违反承诺，自愿承担相应的法律、经济责任。
                         </p>
                       </span>
+                    </v-card-text>
+                    <v-card-text class="pa-2 pb-3 pt-1" v-if="tab.sm.title=='zijin'">
+                        <span style="color: forestgreen;">
+                            <p>*我公司承诺：与公积金中心、商业银行等机构合作按揭贷款业务时，购房人的按揭款由金融机构直接划到预售款缴款账户（托管账户）；承诺将购房人交纳的转为房款的定金、首付款、首期款、分期付款等各阶段购房款全部存入缴款账户（托管账户）；
+                            承诺严格执行商品房预售资金监管各项规定，在本项目相应楼栋撤销预售资金监管前，依法依规使用预售资金。</p>
+                        </span>
                     </v-card-text>
                   </div>
                 </template>
@@ -174,6 +189,45 @@
               <template v-else>
                 <up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
               </template>
+            </template>
+            <template>
+              <div class="pa-2 paddingbox" v-if="tab.yqbt=='预售行为承诺'">
+                <v-form ref="form" lazy-validation>
+                    <div class="modules-div">
+                      <v-card flat>
+                      <div class="modules-content">
+                        <v-card outlined>
+                          <v-card-text class="pa-2 pb-3 pt-1">
+                            <span style="color: forestgreen;">
+                              <p>1、本方案各项内容申报属实，并严格履行本方案中的各项内容。如方案内容发生变更，本公司将按规定向当地房地产交易监督管理部门办理备案。</p>
+                              <p>2、严格遵守国家法律法规，合法、诚信经营，公平公正公开销售商品房；不捏造、散布涨价信息、虚假宣传等方式恶意炒作、哄抬房价，扰乱市场秩序。</p>
+                              <p>3、有序接待到访客户，不集中组织购房人登记办卡，不集中组织开盘活动，避免引起购房现场排长队和秩序混乱。</p>
+                              <p>4、未取得商品房预售许可证，不以认购、预订、排号、发卡等方式向买受人收取定金、预订款、诚意金等费用，不擅自销售商品房；不采取任何形式变相收款、落位、锁房；不以存款证明、冻结资金等强制资金限制作为看房条件。</p>
+                              <p>5、自取得商品房预售许可证10日内在销售现场醒目位置公示房源信息，并一次性公开销售全部房源，不捂盘惜售或囤积房源，不预留关系房源、内部房源；收取购房者预定款性质费用时，按照可销售房源与需求购房者1：1的比例确定交款购房户数，不高于可售房源数量收取购房者预定款性质费用。</p>
+                              <p>6、在 年 月 日前（应在开盘时间前3日），按照价格主管部门的规定，制作每幢预售商品房面积价格公示栏，并在销售现场公示每套预售商品房的建面、套面销售价格，以及与商品房价格密切相关的因素。严格按照不高于在主管部门备案的“一房一价”价格销售商品房，不自行或委托第三方收取除房价款外的“会员费”“团购费”“信息咨询费”“茶水费”“指标费”等其他任何费用。</p>
+                              <p>7、采取公平公正公开的方式销售商品房，不强制要求购房人一次性付款或一次性付款优先选房，不按首付款支付比例高低差别化安排客户选房顺序，不拒绝购房人正常使用住房公积金或商业个人贷款购房；不强制要求购房人在购买商品房时一并购买车位及地下室或签订房屋装修合同等捆绑搭售行为。</p>
+                              <p>8、不采取返本销售或者变相返本销售的方式销售商品房，不采取售后包租或者变相售后包租的方式销售未竣工商品房。</p>
+                              <p>9、本公司或委托的销售代理机构不在企业内部系统、互联网平台、网络自媒体、APP软件、销售现场等发布任何与中小学入学资格相关的广告宣传，不出现“名校”“学区房”“学位房”“学府房”“指标房”等词语。在商品房销售过程中，不以任何方式与商品房买受人签订或约定中小学入读协议。</p>
+                              <p>10、每幢预售商品住房中若有自留商品住房的，将在备注栏中明确房屋数量和用途，自留房源数原则上不得超过办理预售总房源的10%，自留房源在办理新建房屋首次登记前，不对外进行销售。</p>
+                              <p>11、在售房现场主动公示房地产管理部门批准的预售商品房幢号、套数和面积，并进行购房风险提示，欢迎群众举证举报，加强公司内部审计，规范公司人员从业行为。</p>
+                              <p>若违背以上承诺，自愿接受暂停网上签约、暂缓后续项目预售许可办理等行政限制措施，并立即整改；若发现公司销售人员有违规行为，将对销售人员进行严厉处罚直至解除劳动合同，若发现代理销售的中介机构及人员有违规收取其他费用等违规行为，将解除代理协议，并与代理机构共同承担相应责任；发现违法行为的，及时移送有关机关查处。</p>
+                              </span>
+                              <v-row justify="center" align="center">
+                              <v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意预售承诺相关协议']" required color="green">
+                                <template v-slot:label>
+                                <div @click.stop>
+                                  是否同意该预售行为承诺?
+                                </div>
+                                </template>
+                              </v-checkbox>
+                              </v-row>
+                          </v-card-text>
+                        </v-card>
+                      </div>
+                      </v-card>
+                    </div>
+                </v-form>
+              </div>
             </template>
           </div>
         </template>
@@ -190,10 +244,12 @@ import { nameExit } from "@/pages/apply/name";
 import upLoad from "@/components/uploads/zjdata";
 import btn from "@/components/modules/btn";
 import addRess from "@/components/address/index.vue";
+import xsqy from "./components/xsqy.vue";
+import yfyj from "./components/yfyj.vue";
 import { dwgl, saveInfo, queryInfo } from "./savedata.js";
 import { peizhi} from "./route.js";
 export default {
-  components: { upLoad, btn, addRess },
+  components: { upLoad, btn, addRess,xsqy,yfyj },
   data() {
     return {
       tabArr: [],
@@ -210,8 +266,9 @@ export default {
       data: {},
       //动态页面页面路由
       dtyqRt:'',
-
-      tabArrCopy:[]
+      dwinfoData:{},
+      tabArrCopy:[],
+      checkbox:'',
     };
   },
   async created() {
@@ -221,7 +278,9 @@ export default {
         await this.getYwdy(async ()=>{
          await this.getdayq(async ()=>{
            await this.getfujian(async()=>{
-             this.btnTypeFn()
+             await this.getDwInfo(async ()=>{
+               this.btnTypeFn()
+             })
            })
          })
     })
@@ -305,6 +364,15 @@ export default {
         }
       });
     },
+    //获取单位详细信息
+		async getDwInfo(callback) {
+			await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
+				this.dwinfoData = res ? res : {};
+        if (callback) {
+          callback();
+        }
+			});
+		},
     //页签排序
     arrSort(key) {
       return function (value1, value2) {
@@ -321,7 +389,13 @@ export default {
     },
     //减少分组
     deleteFenzu(index, fzxx) {
-      if (fzxx.length > 1) {
+      let len=0
+      fzxx.forEach(v=>{
+        if(v.sm.delete){
+          len++
+        }
+      })
+      if (len > 1) {
         fzxx.splice(index, 1);
         this.$forceUpdate();
       } else {
@@ -468,6 +542,103 @@ export default {
           });
       });
     },
+
+    //查询数据
+    query(string){
+      if(string=='jzgcsgxkzh'){
+          let jzgcsgxkzh = ''
+          this.tabArr.forEach(yq=>{
+              yq.fzxxList.forEach(fenzu=>{
+                  if(fenzu.ziduanList.length>0){
+                    fenzu.ziduanList.forEach(zd=>{
+                      console.log(zd)
+                        if(zd.sm.appendstring == 'jzgcsgxkzh'){
+                          
+                            jzgcsgxkzh = zd.modelVal
+                        }
+                    })
+                  }
+              })
+          })
+          if(jzgcsgxkzh!=''&&jzgcsgxkzh!=null){
+                 this.$http.post('/adiAllPost/dsj-zj-jzgcsgxkz',{certificatenumber:jzgcsgxkzh}).then(res=>{
+                        if(res.jsdw){
+                          this.tabArr.forEach(yq=>{
+                              yq.fzxxList.forEach(fenzu=>{
+                                  if(fenzu.ziduanList.length>0){
+                                      
+                                    fenzu.ziduanList.forEach(zd=>{
+                                        if(zd.zdzwmc=='设计单位'){
+                                            zd.modelVal = res.sjdw
+                                        }
+                                        if(zd.zdzwmc=='施工单位'){
+                                            zd.modelVal = res.sgdw
+                                        }
+                                          if(zd.zdzwmc=='监理单位'){
+                                            zd.modelVal = res.jldw
+                                          }
+                                          this.$forceUpdate();
+                                    })
+                                  }
+                              })
+                        })
+              
+                        }else{
+                             this.$message.error('该建设工程施工许可证号未查询到数据')
+                        }
+                        this.$forceUpdate();
+                 })
+            }else{
+                this.$message.error('请先输入建设工程施工许可证号')
+            }
+      }
+      if(string=='zzzjhm'){
+          let zzzjhm = ''
+          this.tabArr.forEach(yq=>{
+              yq.fzxxList.forEach(fenzu=>{
+                  if(fenzu.ziduanList.length>0){
+                    fenzu.ziduanList.forEach(zd=>{
+                      console.log(zd)
+                        if(zd.sm.appendstring == 'zzzjhm'){
+                          
+                            zzzjhm = zd.modelVal
+                        }
+                    })
+                  }
+              })
+          })
+       
+          if(zzzjhm!=''&&zzzjhm!=null){
+                this.$http.post('/adiAllPost/dsj-zj-qyzzdjzs',{zsbh:zzzjhm}).then(res=>{
+                      if(res.JCXX){
+                        this.tabArr.forEach(yq=>{
+                              yq.fzxxList.forEach(fenzu=>{
+                                  if(fenzu.ziduanList.length>0){
+                                      
+                                    fenzu.ziduanList.forEach(zd=>{
+                                        if(zd.zdzwmc=='开发资质等级'){
+                                            zd.modelVal = res.YWXX.ZZDJ
+                                        }
+                                        if(zd.zdzwmc=='资质有效开始日期'){
+                                            zd.modelVal = res.JCXX.FZRQ
+                                        }
+                                          if(zd.zdzwmc=='资质有效结束日期'){
+                                            zd.modelVal = res.JCXX.YXJZRQ
+                                          }
+                                          this.$forceUpdate();
+                                    })
+                                  }
+                              })
+                        })
+                      }else{
+                            this.$message.error('该资质登记证书编号未查询到数据')
+                      }
+                })
+          }else{
+              this.$message.error('请先输入开发企业资质登记证书编号')
+          }
+      }
+    }
   },
 };
 </script>

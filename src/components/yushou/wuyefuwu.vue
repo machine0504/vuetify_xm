@@ -32,8 +32,11 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否实行前期物业管理" :disabled="!canEdit" v-model="qqwygl" :items="iswuye" item-text="text" item-value="value"></bit-select></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业全称"  :disabled="!canEdit" v-model="wyfwqy.dwqch" auto-grow clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业信用代码" :disabled="!canEdit"   v-model="wyfwqy.zjhm" auto-grow clearable></bit-input></v-col>
-                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业星级" :disabled="!canEdit"   auto-grow clearable></bit-input></v-col>
-                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业费用（元/平米）" suffix="万元" :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="物业星级" :disabled="!canEdit" v-model="wyfwqy.zzzjqc" :items="$selectList.wyfwqyxydj" item-text="dickey" item-value="dickey"   auto-grow clearable></bit-select></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅物业费(元/平米）" v-model="zhuzhai" suffix="元" :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="商业物业费(元/平米）" v-model="shangye" suffix="元" :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="办公物业费(元/平米）" v-model="bangong" suffix="元" :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="车库物业费(元/个)" v-model="chewei" suffix="元" :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
                             <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业选聘单位" :disabled="!canEdit"  v-model="wyxpqy.dwqch" auto-grow clearable></bit-input></v-col> -->
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案部门" :disabled="!canEdit"  v-model="wybabm.dwqch" auto-grow clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案编号"  :disabled="!canEdit" v-model="wyfwqy.wyfwqybabh" @change="wybabmChangeFn($event,wyfwqy.wyfwqybabh)" auto-grow clearable></bit-input></v-col>
@@ -50,9 +53,9 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="wyfw.lh" auto-grow clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="wyfw.zl" auto-grow clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务用房坐落" :disabled="!canEdit"  v-model="wyfw.wyyfzl" auto-grow clearable></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务用房面积（平米）" :disabled="!canEdit" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"   v-model="wyfw.wyyfmj" auto-grow clearable></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业用房面积（平米）" :disabled="!canEdit" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"   v-model="wyfw.wyyfmj" auto-grow clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="临时物业服务用房坐落" :disabled="!canEdit" v-model="wyfw.lswyyfzl" auto-grow clearable></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="临时物业服务用房面积（平米）" :disabled="!canEdit" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"   v-model="wyfw.lswyyfmj" auto-grow clearable></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="临时物业用房面积（平米）" :disabled="!canEdit" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"   v-model="wyfw.lswyyfmj" auto-grow clearable></bit-input></v-col>
                         </v-row>
                     </v-card-text>
                 </v-card>
@@ -112,6 +115,14 @@ export default {
 			}
 		}
 	},
+    mounted(){
+        let arr = this.data.jd_f.zhlist[0].wyf.split('/')
+        this.zhuzhai   = arr[0]
+        this.shangye   = arr[1]
+        this.bangong   = arr[2]
+        this.chewei   = arr[3]
+
+    },
     data() {
 		return {
 			formRules,
@@ -132,6 +143,12 @@ export default {
 				NOEmpty,
 				mjRulesCanNull,
 			},
+            
+            zhuzhai:'',
+            shangye:"",
+            bangong:"",
+            chewei:'',
+            
 		};
 	},  
     methods:{
@@ -142,6 +159,12 @@ export default {
 				this.qqwygl='否';
 			}
 		},
+        savewuye(){
+            let feiyong = this.zhuzhai + '/'+this.shangye + "/" +this.bangong + '/' + this.chewei
+            this.data.jd_f.zhlist.forEach(item=>{
+                 item.wyf = feiyong
+            })
+        },
     }
 }
 </script>

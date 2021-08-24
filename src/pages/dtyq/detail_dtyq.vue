@@ -105,6 +105,7 @@
                                     :disabled="zd.sm.disabled"
                                     :auto-grow="zd.sm.autoGrow"
                                     :append-icon="zd.sm.appendIcon"
+                                     @click:append="query(zd.sm.appendstring)"
                                     :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
                                     :suffix="zd.sm.suffix"
@@ -206,7 +207,7 @@ export default {
       canEdit: true,
       data: { jd_gr: [], jd_f: {}, hd: {} },
       //动态页面页面路由
-      dtyqRt:''
+      dtyqRt:'',
     };
   },
   async created() {
@@ -221,7 +222,7 @@ export default {
               //如果ywbh存在 就获取文件上传列表
               this.ywbh=this.$route.query.ywbh
               await this.getfujian(async()=>{
-                  this.btnTypeFn();
+                this.btnTypeFn();
               })
             }else{
                this.btnTypeFn();
@@ -309,7 +310,13 @@ export default {
     },
     //减少分组
     deleteFenzu(index, fzxx) {
-      if (fzxx.length > 1) {
+      let len=0
+      fzxx.forEach(v=>{
+        if(v.sm.delete){
+          len++
+        }
+      })
+      if (len > 1) {
         fzxx.splice(index, 1);
         this.$forceUpdate();
       } else {
@@ -451,6 +458,57 @@ export default {
           });
       });
     },
+    query(string){
+      if(string=='jzgcsgxkzh'){
+          
+      }
+      if(string=='zzzjhm'){
+          let zzzjhm = ''
+          this.tabArr.forEach(yq=>{
+              yq.fzxxList.forEach(fenzu=>{
+                  if(fenzu.ziduanList.length>0){
+                    fenzu.ziduanList.forEach(zd=>{
+                      console.log(zd)
+                        if(zd.sm.appendstring == 'zzzjhm'){
+                          
+                            zzzjhm = zd.modelVal
+                        }
+                    })
+                  }
+              })
+          })
+       
+          if(zzzjhm!=''&&zzzjhm!=null){
+                this.$http.post('/adiAllPost/dsj-zj-qyzzdjzs',{zsbh:zzzjhm}).then(res=>{
+                      if(res.JCXX){
+                        this.tabArr.forEach(yq=>{
+                              yq.fzxxList.forEach(fenzu=>{
+                                  if(fenzu.ziduanList.length>0){
+                                      
+                                    fenzu.ziduanList.forEach(zd=>{
+                                        if(zd.zdzwmc=='开发资质等级'){
+                                            zd.modelVal = res.YWXX.ZZDJ
+                                        }
+                                        if(zd.zdzwmc=='资质有效开始日期'){
+                                            zd.modelVal = res.JCXX.FZRQ
+                                        }
+                                          if(zd.zdzwmc=='资质有效结束日期'){
+                                            zd.modelVal = res.JCXX.YXJZRQ
+                                          }
+                                          this.$forceUpdate();
+                                    })
+                                  }
+                              })
+                        })
+                      }else{
+                            this.$message.error('该资质登记证书编号未查询到数据')
+                      }
+                })
+          }else{
+              this.$message.error('请先输入开发企业资质登记证书编号')
+          }
+      }
+    }
   },
 };
 </script>

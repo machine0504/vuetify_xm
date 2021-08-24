@@ -217,22 +217,6 @@
               align="center"
               justify="center"
               md="2"
-              v-if="signshow"
-              @click=" () => { $router.push('/qzsign'); } "
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/sign1.svg"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">签章制作</span>
-            </v-col>
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
               v-if="listshow&&(wfqtest==='511022198203255536'||wfqtest==='510311199505042334'||wfqtest==='513021198907262174')"
               @click=" () => { $router.push('/apitest'); } "
             >
@@ -435,8 +419,6 @@ export default {
       wfqtest: "",
       //当前单位审核状态
       shzt:"",
-      //是否显示签章
-      signshow:false,
       //
       versionType: window.baseConfig.versionType,
       //交房即发证
@@ -503,12 +485,6 @@ export default {
       ?'权调企业-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb+'-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:'游客'
       let dqgr=JSON.parse(localStorage.getItem('_userinfo')).grqch
       this.$emit('dqdata',dqjs,dqgr)
-      if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='开发企业'||JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='银行'||JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='担保企业')){
-        this.signshow=true
-      }
-      else{
-        this.signshow=false
-      }
       //马鞍山没有交房即办证 20210703 张永胜
       if(this.versionType.indexOf('马鞍山')!=-1){
         this.xfApply=false
