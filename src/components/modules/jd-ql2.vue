@@ -207,8 +207,7 @@
 												auto-grow
 												label="贷款类别"
 												v-model="ql.dklb"
-												:items="$selectList.dklb"
-												item-text="dickey" item-value="dicvalue"
+												:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' },{text:'组合贷款',value:'组合贷款'},{text:'其它',value:'其它'}]"
 												:rules="canEdit(ql)?formRules.NOEmpty:[]"
 											></bit-select>
 										</v-col>
