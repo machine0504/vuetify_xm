@@ -79,7 +79,7 @@
         </thead>
         <tbody>
           <tr v-for="(yq,index) in lists" :key="index">
-            <td v-text="yq.yqxh"></td>
+            <td v-text="yq.yqxh" @click="jinru(yq.yqxh)"></td>
             <td v-text="yq.yqbt"></td>
             <td v-text="yq.yqms"></td>
             <td v-text="yq.mhgs"></td>
@@ -135,12 +135,24 @@ export default {
     }
   },
   mounted() {
+    if(this.$route.query.query){
+       this.ssym = this.$route.query.query
+    }
     this.getAll()
+    
   },
   create() {
 
   },
   methods: {
+    jinru(yq){
+                this.$router.push({
+                    path:"/dtyq/fzxx",
+                    query:{
+                        query:yq
+                    }
+                })
+            },
     getAll() {
       // 查询数据库
       let data = {

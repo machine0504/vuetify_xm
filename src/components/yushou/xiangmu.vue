@@ -143,7 +143,7 @@
                     <bit-input label="宗地面积" :disabled="!canEdit" v-model="data.jd_f.zdmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="土地用途" :disabled="!canEdit" v-model="data.jd_f.tdyt" clearable :rules="formRules.NOEmpty" auto-grow></bit-input>
+                     <bit-select label="土地用途" :disabled="!canEdit" :items="zhxqdj" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.cqtdyt" clearable></bit-select>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-date label="土地使用权起始日期" :disabled="!canEdit" v-model="data.jd_f.qsrq" clearable auto-grow :today='false'></bit-date>
