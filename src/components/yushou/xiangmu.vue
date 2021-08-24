@@ -26,14 +26,8 @@
           <div>
             <v-card outlined>
               <v-card-text class="pa-2 pb-3 pt-1">
-                <add-ress v-if='!isChongQing' :edit="canEdit" :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}" @areaChange="areaChangeFn"></add-ress>
+                <add-ress key="" :edit="canEdit" :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}" @areaChange="areaChangeFn"></add-ress>
                 <v-row class="pa-0 ma-0">
-                  <v-col v-if='isChongQing' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="市" disabled v-model="shi" clearable auto-grow></bit-input>
-                  </v-col>
-                  <v-col v-if='isChongQing' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select label="区" :disabled="!canEdit" :items="shilist" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.qx"></bit-select>
-                  </v-col>
                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="开发处项目建档编号" :disabled="!canEdit" v-model='data.jd_f.xmbh' clearable auto-grow></bit-input>
                   </v-col>
@@ -362,31 +356,8 @@ export default {
     this.lsjndj = JSON.parse(localStorage.getItem('tempSelectList')).lsjndj;
     this.cqcbd = JSON.parse(localStorage.getItem('tempSelectList')).cqcbd;
     this.zhxqdj = JSON.parse(localStorage.getItem('tempSelectList')).zhxqdj;
-    JSON.parse(localStorage.getItem('allXZQH')).forEach(item => {
-      if (item.dickey == '重庆市') {
-        this.shilist = item.shiList[0].qxList
-      }
-    })
-    try {
-      if (this.data.jd_f.qx == '' || this.data.jd_f.qx == null) {
-        this.$api.xzqhByBdcdyh({ bdcdyh: this.data.jd_f.zhlist[0].hlist[0].hdjdydm }).then(res => {
-          this.data.jd_f.sheng = res.sh1dm ? res.sh1dm : '';
-          this.data.jd_f.shi = res.sh2dm ? res.sh2dm : '';
-          this.data.jd_f.qx = res.qxdm ? res.qxdm : '';
-        })
-      } else {
-        if (this.data.jd_f.qx.substring(0, 2) == '50') {
-          this.data.jd_f.sheng = this.data.jd_f.qx.substring(0, 2) + '0000';
-          this.data.jd_f.shi = '500000';
-        } else {
-          this.data.jd_f.sheng = this.data.jd_f.qx.substring(0, 2) + '0000';
-          this.data.jd_f.shi = this.data.jd_f.qx.substring(0, 4) + '00';
-        }
-      }
-
-    } catch (e) {
-
-    }
+    
+   
 
     //暂时兼容其他城市
 

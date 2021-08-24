@@ -466,6 +466,7 @@ export default {
                 queryInfo(this.data,this.tabArr);
                 this.$loading.hide()
                 this.ifShow = false
+                this.btnTypeFn()
               });
             },
           },
