@@ -59,6 +59,7 @@ export default {
 	created() {
         if(this.isChongQing){
             this.sheng = '500000'
+			this.shi = '500000'
 		}else{
             this.sheng = this.area.sheng?this.area.sheng+'':'';
 		}
