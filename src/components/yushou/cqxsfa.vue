@@ -46,7 +46,7 @@
 									<bit-select :disabled="!canEdit" label="选房方式" :items="xiaoshou" v-model="zh.xffs" item-text="text" item-value="value"></bit-select>
 								</v-col>
 								<!-- <v-col class="pa-0 px-2" cols="12" sm="12" v-if="zh.xffs!='刚需优先'&&zh.xffs!='先到先得'" @change='changexffs' md="6" lg="4"><bit-input label="自定义选房方式" auto-grow :disabled="!canEdit"  clearable ></bit-input></v-col> -->
-								
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="样板间坐落" :disabled="!canEdit" clearable v-model="zh.ybfzl" ></bit-input></v-col>
 							</v-row>
 							<!-- 销售企业 -->
 							<div class="modules-div">
@@ -207,6 +207,7 @@ export default {
 			dz:this.dwinfoData.dz,
 			dwlb:'自销企业',
 			js:'自销企业',
+			
 			xsxx:[
 				{
 					zl:zh.zl,

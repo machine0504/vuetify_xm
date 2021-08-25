@@ -134,7 +134,10 @@ export default {
     }
   },
   mounted() {
-    this.getAll();
+     if(this.$route.query.query){
+     this.ssfz_search = this.$route.query.query
+    }
+    this.getAll()
   },
   create() { },
   methods: {
