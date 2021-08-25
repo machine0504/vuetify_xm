@@ -570,9 +570,17 @@ export default {
 		},
 		dealJtcyFn(){
 			if(this.$refs.form_family_members_staff){
-				this.$refs.form_family_members_staff[0].dealJtcyFn();
+				if(this.$refs.form_family_members_staff.length>0){
+					this.$refs.form_family_members_staff.forEach(val=>{
+						val.dealJtcyFn();
+					})
+				}
 			}else if(this.$refs.form_family_members){
-				this.$refs.form_family_members[0].dealJtcyFn();
+				if(this.$refs.form_family_members.length>0){
+					this.$refs.form_family_members.forEach(val=>{
+						val.dealJtcyFn();
+					})
+				}
 			}
 		},
 		//贷款方式判断
