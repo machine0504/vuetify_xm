@@ -176,10 +176,36 @@ export let queryInfo =(data,listdata)=>{
             })
         }
         if(yq.sm.suoshu=='jiagehuishang'){
-            yq.fzxxList.forEach(fz=>{
-                fz.ziduanList.forEach(ziduan=>{
-                    ziduan.modelVal =  data.jd_f.zhlist[0][ziduan.zdywmc]
+            let number = 0
+            let len = data.jd_f.zhlist.length
+            if(len>1){
+                let obj = {}
+                    yq.fzxxList.forEach(fz=>{
+                        if(fz.sm.suoshu=='zhlist'){
+                            obj = JSON.parse(JSON.stringify(fz))
+                        }
                 })
+                for(let i =0;i<len-1;i++){
+                    let jinduobj = {}
+                    jinduobj = JSON.parse(JSON.stringify(obj))
+                    yq.fzxxList.splice(yq.fzxxList.length-1,0,jinduobj)
+                }
+            }
+            let arr = []
+            
+            yq.fzxxList.forEach(fz=>{
+                console.log(fz)
+                if(fz.sm.suoshu=='zhlist'){
+                    fz.ziduanList.forEach(ziduan=>{
+                        ziduan.modelVal = data.jd_f.zhlist[number][ziduan.zdywmc]
+                    })
+                    number= number+1
+                    
+                }else{
+                    fz.ziduanList.forEach(ziduan=>{
+                        ziduan.modelVal =  data.jd_f.zhlist[0][ziduan.zdywmc]
+                    })
+                } 
             })
         }
    })
@@ -229,19 +255,27 @@ export let saveInfo = (data,listdata)=>{
             
             yq.fzxxList.forEach((fz,index)=>{
                 fz.ziduanList.forEach(zd=>{
-                    console.log(data.jd_f.zhlist)
+                  
                     data.jd_f.zhlist[index][zd.zdywmc]=zd.modelVal
                 })
                 
             })
         }
         if(yq.sm.suoshu=='jiagehuishang'){
+            let number = 0
             yq.fzxxList.forEach(fz=>{
-                fz.ziduanList.forEach(ziduan=>{
-                    data.jd_f.zhlist.forEach(zhuang=>{
-                        zhuang[ziduan.zdywmc] = ziduan.modelVal
+                if(fz.sm.suoshu=='zhlist'){
+                    fz.ziduanList.forEach(ziduan=>{
+                        data.jd_f.zhlist[number][ziduan.zdywmc] = ziduan.modelVal
                     })
-                })
+                    number =  number  + 1
+                }else{
+                    fz.ziduanList.forEach(ziduan=>{
+                        data.jd_f.zhlist.forEach(zhuang=>{
+                            zhuang[ziduan.zdywmc] = ziduan.modelVal
+                        })
+                    })
+                }
             })
         }
         if(yq.sm.suoshu=='jindu'){

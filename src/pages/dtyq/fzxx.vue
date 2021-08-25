@@ -75,7 +75,7 @@
         </thead>
         <tbody>
           <tr v-for="(fzxx,index) in this.listData" :key="index">
-            <td v-text="fzxx.fzxh"></td>
+            <td v-text="fzxx.fzxh" @click="jinru(fzxx.fzxh)"></td>
             <td v-text="fzxx.fzmc"></td>
             <td v-text="fzxx.ssyq"></td>
             <td v-text="fzxx.fzpx"></td>
@@ -126,10 +126,21 @@ export default {
     }
   },
   mounted() {
-    this.getAll();
+     if(this.$route.query.query){
+      this.ssyq_search = this.$route.query.query
+    }
+    this.getAll()
   },
   create() { },
   methods: {
+     jinru(yq){
+                this.$router.push({
+                    path:"/dtyq/ziduan",
+                    query:{
+                        query:yq
+                    }
+                })
+            },
     getAll() {
       // 查询分页参数
       let data = {

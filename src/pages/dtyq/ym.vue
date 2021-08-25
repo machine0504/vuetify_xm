@@ -21,7 +21,7 @@
             <table >
                 <thead>
                 <tr>
-                    <th>页面序号</th>
+                    <th >页面序号</th>
                     <th>页面路由</th>
                     <th>说明</th>
                     <th>页面标题</th>
@@ -33,7 +33,7 @@
                 </thead>
                 <tbody>
                 <tr v-for="(ym,index) in this.lists" :key="index">
-                    <td v-text="ym.ymxh"></td>
+                    <td v-text="ym.ymxh" @click="jinru(ym.ymxh)"></td>
                     <td v-text="ym.ymly"></td>
                     <td v-text="ym.sm"></td>
                     <td v-text="ym.ymbt"></td>
@@ -86,6 +86,14 @@
 
         },
         methods: {
+            jinru(yq){
+                this.$router.push({
+                    path:"/dtyq/yq",
+                    query:{
+                        query:yq
+                    }
+                })
+            },
             getAll() {
                 // 查询数据库
                 let  data={

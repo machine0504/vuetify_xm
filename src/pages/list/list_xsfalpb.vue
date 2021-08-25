@@ -67,7 +67,7 @@ export default {
             selected: [],
             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             headers : [
-				{ text: '项目名称', align: 'center', value: 'xmmc' },
+				{ text: '项目名称', align: 'center', value: 'jsydghxmmc' },
 				{ text: '项目坐落', align: 'center', value: 'xmzl' },
 				{ text: '选择对应幢', align: 'center nowrap', value: 'select' }
 			],
@@ -90,6 +90,12 @@ export default {
 
             expanded:[],
             singleExpand:true,
+             
+            jghs:['tdcb','jacb','yycb','yjsf','zxfy','qtfy','zzmj','pzzzjj','sqbajmdj','sqwqjmdj','sqdjsj','ypysmj','kgjgwyqk','twyxtpqzgj','twyxtpqzgjxmmc','twyxtpqzgjdjsj'],
+
+            jdck:['ssxmqs','yjcs','xcqksm','dqgcxxjd','kcsj'],
+
+            jsxm:['kgrq','xmzqs','mqzjqs','jgrq','crhtydkgrq','crhtydjgrq']
         }
     },
     mounted(){
@@ -227,18 +233,33 @@ export default {
 
                     
 
-                    await this.$api.queryDetailData({ywbh:queryywbh}).then(res=>{
-                        data.jd_gr  =  res.jd_gr
-                        data.jd_f  =  res.jd_f
-                        data.jd_ql  =  res.jd_ql
-				    })
-                    await  this.$http.post('/adiAllPost/ysfa-lpxx-get',{dwqch:this.grInfo.dwinfo.dwqch})
+                   let queryobj = await this.$api.queryDetailData({ywbh:queryywbh})
+                    data.jd_gr  =  queryobj.jd_gr
+                    data.jd_f  =  queryobj.jd_f
+                    data.jd_ql  =  queryobj.jd_ql
+                    for(let i=0;i<zlist.length;i++){
+                        let obj1 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zlist[i].jgshzxh,ywmcxh:21419})
+                        let obj2 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zlist[i].jdkczxh,ywmcxh:21519})
+                        this.jghs.forEach(item=>{
+                            zlist[i][item] = obj1.jsxm[0].zd[0].zh1[0][item]
+                        })
+                        this.jdck.forEach(item=>{
+                             zlist[i][item] = obj2.jsxm[0].zd[0].zh1[0][item]
+                        })
+                        this.jsxm.forEach(item=>{
+                          
+                            data.jd_f[item] = obj2.jsxm[0][item]
+                        })
+
+                    }
+                   
+                    
                     data.jd_f.zhlist = []
                     data.jd_f.zhlist = zlist;
                     delete data.jd_f.zh1
                     data.zjr = [];
                     
-              
+                   
                     this.$loading.show();
                     this.$api.saveData(data).then(async res => {
                             this.ywbh = res;

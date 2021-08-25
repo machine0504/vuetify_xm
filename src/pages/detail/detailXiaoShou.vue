@@ -339,9 +339,10 @@ export default {
 		submitFn(){
 			this.saveFn(()=>{
 				
-				this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(res=>{
+				this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(async res=>{
 					if(res.isJumpOther){
                         if(res.isFinish){
+							await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh,},{bitload:false})
 							this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
 								await this.$loading.hide();
 								await this.$message.success('提交成功!');

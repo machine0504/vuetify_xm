@@ -1,7 +1,7 @@
 <template>
 	<v-row class="pa-0 ma-0">
-		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-			<bit-select noDefault label="省" :disabled="!edit" v-model="sheng" @change="selectProvince" auto-grow :items="provinceData" item-text="dickey" item-value="dicvalue"></bit-select>
+		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-show='!isChongQing'>
+			<bit-select  noDefault label="省" :disabled="!edit" v-model="sheng" @change="selectProvince" auto-grow :items="provinceData" item-text="dickey" item-value="dicvalue"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 			<bit-select noDefault label="市" :disabled="!edit" v-model="shi" @change="selectCity" auto-grow :items="cityData" item-text="dickey" item-value="dicvalue"></bit-select>
@@ -25,7 +25,8 @@ export default {
 			areaData: [],
 			sheng:'',
 			shi:'',
-			qx:''
+			qx:'',
+			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 		};
 	},
 	props: {
@@ -56,9 +57,15 @@ export default {
 		}
 	},
 	created() {
+        if(this.isChongQing){
+            this.sheng = '500000'
+			this.shi = '500000'
+		}else{
+            this.sheng = this.area.sheng?this.area.sheng+'':'';
+		}
 		this.cityData = this.provinceData[0].shiList;
 		this.areaData = this.cityData[0].qxList;
-		this.sheng = this.area.sheng?this.area.sheng+'':'';
+		
 		this.shi = this.area.shi?this.area.shi+'':'';
 		this.qx = this.area.qx?this.area.qx+'':'';
 		if(this.edit&&this.default){
