@@ -38,6 +38,7 @@
                             <add-ress
                               :edit="canEdit"
                               @areaChange="areaChangeFn"
+                               :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}"
                             ></add-ress>
                           </v-card-text>
                         </v-card>
@@ -329,6 +330,7 @@ export default {
     },
     //省市区回调
     areaChangeFn(data) {
+      console.log(data)
       this.data.jd_f.sheng = data.sheng;
       this.data.jd_f.shi = data.shi;
       this.data.jd_f.qx = data.qx;
