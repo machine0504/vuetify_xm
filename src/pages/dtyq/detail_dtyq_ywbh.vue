@@ -483,11 +483,12 @@ export default {
             color: "#FF9652",
             fn: async () => {
               console.log(this.tabArr)
-              if( this.ymms!='项目管理'){
-                 await this.submitFn();
-              }else{
-                this.submitFnNoSign();
-              }
+              // if( this.ymms!='项目管理'){
+              //    await this.submitFn();
+              // }else{
+              //   this.submitFnNoSign();
+              // }
+              this.submitFnNoSign();
               
             },
           },
