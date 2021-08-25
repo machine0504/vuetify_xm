@@ -45,35 +45,44 @@ export default {
 	},
 	//获取列表数据
 	getListDataFn: async function () {
-		// let esObj = {
-		// 	starttime: _this.startTime,
-		// 	endtime: _this.endTime,
-		// 	pagenum: _this.tablePageData.currPageNo,
-		// 	pagesize: _this.tablePageData.pageSize
-		// }
-		// console.log(esObj)
-		// await _this.$http.post('query/business/bdc/zhzsxx', esObj).then(async res => {
-		// 	if (_this.tablePageData.currPageNo == 1) {
-		// 		_this.listData = [];
-		// 		_this.listData = res.rows
-		// 	} else {
-		// 		_this.listData = [..._this.listData, ...res.rows];
-		// 	}
-		// 	console.log(_this.listData)
-		// 	_this.isLoad = false;
-		// 	_this.listLoad = false;
-		// })
-		_this.listData = data.data
-		let header = []
-		for (let key in _this.listData[0]) {
-			let item = {
-				text: key, align: 'center', value: key
-			}
-			header.push(item)
+		let esObj = {
+			starttime: _this.startTime,
+			endtime: _this.endTime,
+			pagenum: _this.tablePageData.currPageNo,
+			pagesize: _this.tablePageData.pageSize
 		}
-		header.push({ text: '操作', align: 'center nowrap', value: 'btns', width: '120px' })
-		this.headersFn(header)
-		_this.isLoad = false;
-		_this.listLoad = false;
+		await _this.$http.post('query/business/bdc/zhzsxx', esObj).then(async res => {
+			if (_this.tablePageData.currPageNo == 1) {
+				_this.listData = [];
+				_this.listData = res
+			} else {
+				_this.listData = [..._this.listData, ...res];
+			}
+			console.log(_this.listData)
+			let header = []
+			for (let key in _this.listData[0]) {
+				let item = {
+					text: key, align: 'center', value: key
+				}
+				header.push(item)
+			}
+			header.push({ text: '操作', align: 'center nowrap', value: 'btns', width: '120px' })
+			this.headersFn(header)
+			_this.isLoad = false;
+			_this.listLoad = false;
+		}).catch(() => {
+			_this.listData = data.data
+			let header = []
+			for (let key in _this.listData[0]) {
+				let item = {
+					text: key, align: 'center', value: key
+				}
+				header.push(item)
+			}
+			header.push({ text: '操作', align: 'center nowrap', value: 'btns', width: '120px' })
+			this.headersFn(header)
+			_this.isLoad = false;
+			_this.listLoad = false;
+		})
 	}
 }

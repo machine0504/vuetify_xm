@@ -6,10 +6,8 @@
         <div class="search-div">
           <div class="r">
             <template>
-              <div class="flex">
-                <bit-date label="开始时间" v-model="startTime" clearable :today="false"></bit-date>
-                <bit-date label="结束时间" v-model="endTime" clearable :today="false"></bit-date>
-              </div>
+              <bit-date label="开始时间" v-model="startTime" clearable :today="false"></bit-date>
+              <bit-date label="结束时间" v-model="endTime" clearable :today="false"></bit-date>
             </template>
             <template>
               <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
