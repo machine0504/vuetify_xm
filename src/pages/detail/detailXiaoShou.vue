@@ -349,12 +349,14 @@ export default {
 								this.$bit.router.replace('/index');
 						    })
 						}else{
-                            this.$router.push({
-								path:'/qianziiframe',
-								query:{
-									ywbh:this.ywbh
-								}
-							})
+                                let shareConfig={
+													config1: `前往签字确认页面:`,
+													config2: '销售方案',
+													config11: '业务编号:',
+													config22: this.$route.query.ywbh,
+													config3: `请代理人使用APP应用扫描此二维码`
+													}
+                                 this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.$route.query.ywbh}`,false)
 						}
 					}else{
 						

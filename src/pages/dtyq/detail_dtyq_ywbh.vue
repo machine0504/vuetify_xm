@@ -269,6 +269,7 @@ export default {
       dwinfoData:{},
       tabArrCopy:[],
       checkbox:'',
+      ymms:''
     };
   },
   async created() {
@@ -305,6 +306,7 @@ export default {
       this.ifShow = true;
       this.$loading.show();
       this.$api.getDtyq({ ymly: this.dtyqRt }).then((res) => {
+        this.ymms = res.ymms
         this.tabArr = res.yqList;
         this.tabArr = this.tabArr.sort(this.arrSort("yqsx"));
         this.tabArr.forEach((yq) => {
@@ -480,7 +482,8 @@ export default {
             str: `提交管理部门`,
             color: "#FF9652",
             fn: async () => {
-              if( this.tabArr.ymms!='项目管理'){
+              console.log(this.tabArr)
+              if( this.ymms!='项目管理'){
                  await this.submitFn();
               }else{
                 this.submitFnNoSign();
@@ -555,12 +558,20 @@ export default {
                   this.$bit.router.replace("/index");
                 })
              }else{
-                this.$router.push({
-                  path:'/qianziiframe',
-                  query:{
-                    ywbh:this.ywbh
-                  }
-                })
+                // this.$router.push({
+                //   path:'/qianziiframe',
+                //   query:{
+                //     ywbh:this.ywbh
+                //   }
+                // })
+                let shareConfig={
+													config1: `前往签字确认页面:`,
+													config2: this.ymms,
+													config11: '业务编号:',
+													config22: this.$route.query.ywbh,
+													config3: `请代理人使用APP应用扫描此二维码`
+													}
+                this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.$route.query.ywbh}`,false)
              }
           }else{
             this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
