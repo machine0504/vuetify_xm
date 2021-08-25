@@ -2,9 +2,11 @@
   <div></div>
 </template>
 <script>
+import { updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
   data() {
     return {
+      updateContractContentTb,
       grInfo: JSON.parse(localStorage.getItem("_userinfo")),
       ywdy: null,
       modulesData: null,
@@ -38,6 +40,9 @@ export default {
                 // }
                 //提交管理部门
                 else if (this.$route.query.signType == 1) {
+                  if(this.ywdy.hddy.sjywmc.indexOf('现房买卖抵')!=-1||this.ywdy.hddy.sjywmc.indexOf('现房买卖')!=-1){
+                    await updateContractContentTb(this.ywbh)
+                  }
                   await this.$loading.show();
                   await this.$bit
                     .submitFn(

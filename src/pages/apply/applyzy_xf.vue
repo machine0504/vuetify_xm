@@ -674,8 +674,7 @@ export default {
 														await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 															await this.$loading.hide();
 															this.qianZiScan = true;
-															this.signType = 0;
-															//this.grType={sfyd:'将登', qllb:'所有权', grlb:'受让方'}
+															this.signType = 1;
 														});
 													}else{
 														await this.$loading.show();
@@ -724,8 +723,7 @@ export default {
 														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															await this.$loading.hide();
 															this.qianZiScan=true
-															this.signType=0
-															//this.grType={sfyd:'将登', qllb:'所有权', grlb:'受让方'}
+															this.signType=1
 														})
 													}else {
 														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
