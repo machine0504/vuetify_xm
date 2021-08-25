@@ -311,7 +311,7 @@ export default {
             if (fenzu.ziduanList.length > 0) {
               fenzu.ziduanList.forEach((zd) => {
                 if (zd.sm) {
-                  zd.sm = JSON.parse(zd.sm);
+                     zd.sm = JSON.parse(zd.sm);
                   //如果items=[],则引入缓存里的数据字典
                   if (zd.sm.items && zd.sm.items.length == 0) {
                     zd.sm.items = JSON.parse(
@@ -466,6 +466,7 @@ export default {
                 queryInfo(this.data,this.tabArr);
                 this.$loading.hide()
                 this.ifShow = false
+                this.btnTypeFn()
               });
             },
           },

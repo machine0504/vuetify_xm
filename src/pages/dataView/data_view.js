@@ -1,4 +1,5 @@
 import Vue from 'vue';
+import data from './response.json';
 let _this = null;
 export default {
 	//初始化
@@ -40,31 +41,39 @@ export default {
 	},
 	//列表头部
 	headersFn: function (header) {
-		_this.headers = [
-			{ text: '创建时间', align: 'center', value: 'cjsj' },
-			{ text: '业务编号', align: 'center', value: 'ywbh' },
-			{ text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }
-		];
+		_this.headers = header
 	},
 	//获取列表数据
 	getListDataFn: async function () {
-		let esObj = {
-			startTime: _this.startTime,
-			endTime: _this.endTime,
-			pageNum: _this.tablePageData.currPageNo,
-			pageSize: _this.tablePageData.pageSize
-		}
-		console.log(esObj)
-		await _this.$http.post('/bms/search/pageSearch', esObj).then(async res => {
-			if (_this.tablePageData.currPageNo == 1) {
-				_this.listData = [];
-				_this.listData = res.rows
-			} else {
-				_this.listData = [..._this.listData, ...res.rows];
+		// let esObj = {
+		// 	starttime: _this.startTime,
+		// 	endtime: _this.endTime,
+		// 	pagenum: _this.tablePageData.currPageNo,
+		// 	pagesize: _this.tablePageData.pageSize
+		// }
+		// console.log(esObj)
+		// await _this.$http.post('query/business/bdc/zhzsxx', esObj).then(async res => {
+		// 	if (_this.tablePageData.currPageNo == 1) {
+		// 		_this.listData = [];
+		// 		_this.listData = res.rows
+		// 	} else {
+		// 		_this.listData = [..._this.listData, ...res.rows];
+		// 	}
+		// 	console.log(_this.listData)
+		// 	_this.isLoad = false;
+		// 	_this.listLoad = false;
+		// })
+		_this.listData = data.data
+		let header = []
+		for (let key in _this.listData[0]) {
+			let item = {
+				text: key, align: 'center', value: key
 			}
-			console.log(_this.listData)
-			_this.isLoad = false;
-			_this.listLoad = false;
-		})
+			header.push(item)
+		}
+		header.push({ text: '操作', align: 'center nowrap', value: 'btns', width: '120px' })
+		this.headersFn(header)
+		_this.isLoad = false;
+		_this.listLoad = false;
 	}
 }

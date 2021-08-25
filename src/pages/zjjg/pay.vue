@@ -235,8 +235,8 @@
                                                         v-model='zh.fkyt'
                                                     ></bit-select>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.wqhtzje' auto-grow label="网签合同总金额"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.bqsrjy' auto-grow label="网签合同到账总金额"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.wqhtzje' auto-grow label="网签合同总金额" suffix="万元"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.bqsrjy' auto-grow label="网签合同到账总金额" suffix="万元"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow uppercase label="幢监管金额" v-model="zh.jgzjzje" disabled suffix="万元"></bit-input>
 												</v-col>
@@ -662,6 +662,7 @@ export default {
 							
 							this.zhuang.forEach((item, index) => {
 								//为幢显示数组赋值
+								item.jgzjzje = item.jgzjzje/10000
 								this.zhuang[index].sqzcjy = this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
 								this.zhuang[index].bqzcjy = this.zhuang[index].bqzcjy==0||this.zhuang[index].bqzcjy ? this.zhuang[index].bqzcjy : this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
 								this.ywData.yd_f.zhlist.forEach(itemt => {
@@ -817,6 +818,7 @@ export default {
 		zhuanginfo(callback){
 		  if (this.$refs.form_hd_1.validate()) {
 			  this.zhuang.forEach(item=>{
+				item.jgzjzje = item.jgzjzje*10000
 				if(item.lh!=this.showzhuang){
 						item.bqzcfs = 0
 						item.bqzcjy = parseFloat(item.sqzcjy) - parseFloat(item.bqzcfs);
@@ -863,6 +865,7 @@ export default {
 		zhuanginfotwo(callback){
 		  
 			this.zhuang.forEach(item=>{
+				item.jgzjzje = item.jgzjzje*10000
 				if(item.lh!=this.showzhuang){
 						item.bqzcfs = 0
 						item.bqzcjy = parseFloat(item.sqzcjy) - parseFloat(item.bqzcfs);
@@ -870,8 +873,7 @@ export default {
 						item.feibqzcjy = parseFloat(item.feisqzcjy) - parseFloat(item.feibqzcfs);
 				}
 			})
-			console.log(this.ywData.yd_f.zhlist)
-			console.log(this.zhuang)
+			
 			this.ywData.yd_f.zhlist.forEach((item, index) => {
 				this.zhuang.forEach(itemt => {
 					if (item.zl == itemt.zl) {
