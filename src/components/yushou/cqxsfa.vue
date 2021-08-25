@@ -207,6 +207,7 @@ export default {
 			dz:this.dwinfoData.dz,
 			dwlb:'自销企业',
 			js:'自销企业',
+			
 			xsxx:[
 				{
 					zl:zh.zl,

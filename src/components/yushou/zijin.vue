@@ -128,6 +128,7 @@ export default {
 			bh:'',
 			dwlb:'监管银行',
 			js:'监管银行',
+            zjlb:'统一社会信用代码',
 			grxx:[
 				{
 					grlb: '抵押权人受托代理',
