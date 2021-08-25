@@ -112,7 +112,7 @@
                                     :disabled="zd.sm.disabled"
                                     :auto-grow="zd.sm.autoGrow"
                                     :append-icon="zd.sm.appendIcon"
-                                     @click:append="query(zd.sm.appendstring)"
+                                     @click:append="query(zd.sm.appendstring,fenzu_index)"
                                     :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
                                     :suffix="zd.sm.suffix"
@@ -312,7 +312,12 @@ export default {
             if (fenzu.ziduanList.length > 0) {
               fenzu.ziduanList.forEach((zd) => {
                 if (zd.sm) {
-                     zd.sm = JSON.parse(zd.sm);
+                    try{
+                       zd.sm = JSON.parse(zd.sm);
+                    }catch(e){
+                       console.log(zd)
+                    }
+                    
                   //如果items=[],则引入缓存里的数据字典
                   if (zd.sm.items && zd.sm.items.length == 0) {
                     zd.sm.items = JSON.parse(
@@ -579,44 +584,38 @@ export default {
     },
 
     //查询数据
-    query(string){
+    query(string,fenzu_index){
       if(string=='jzgcsgxkzh'){
           let jzgcsgxkzh = ''
           this.tabArr.forEach(yq=>{
-              yq.fzxxList.forEach(fenzu=>{
-                  if(fenzu.ziduanList.length>0){
-                    fenzu.ziduanList.forEach(zd=>{
-                      console.log(zd)
-                        if(zd.sm.appendstring == 'jzgcsgxkzh'){
-                          
+            if(yq.yqbt=='进度'){
+               yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                   if(zd.sm.appendstring == 'jzgcsgxkzh'){
                             jzgcsgxkzh = zd.modelVal
                         }
-                    })
-                  }
-              })
+               })
+            }
+             
           })
           if(jzgcsgxkzh!=''&&jzgcsgxkzh!=null){
                  this.$http.post('/adiAllPost/dsj-zj-jzgcsgxkz',{certificatenumber:jzgcsgxkzh}).then(res=>{
                         if(res.jsdw){
                           this.tabArr.forEach(yq=>{
-                              yq.fzxxList.forEach(fenzu=>{
-                                  if(fenzu.ziduanList.length>0){
-                                      
-                                    fenzu.ziduanList.forEach(zd=>{
-                                        if(zd.zdzwmc=='设计单位'){
-                                            zd.modelVal = res.sjdw
-                                        }
-                                        if(zd.zdzwmc=='施工单位'){
-                                            zd.modelVal = res.sgdw
-                                        }
-                                          if(zd.zdzwmc=='监理单位'){
-                                            zd.modelVal = res.jldw
-                                          }
-                                          this.$forceUpdate();
-                                    })
+                            if(yq.yqbt=='进度'){
+                               yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                                 if(zd.zdzwmc=='设计单位'){
+                                      zd.modelVal = res.sjdw
                                   }
-                              })
-                        })
+                                  if(zd.zdzwmc=='施工单位'){
+                                      zd.modelVal = res.sgdw
+                                  }
+                                  if(zd.zdzwmc=='监理单位'){
+                                    zd.modelVal = res.jldw
+                                  }
+                                  this.$forceUpdate();
+                               })
+                            }
+                          })
               
                         }else{
                              this.$message.error('该建设工程施工许可证号未查询到数据')
