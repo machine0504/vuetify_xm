@@ -112,7 +112,7 @@
                                     :disabled="zd.sm.disabled"
                                     :auto-grow="zd.sm.autoGrow"
                                     :append-icon="zd.sm.appendIcon"
-                                     @click:append="query(zd.sm.appendstring)"
+                                     @click:append="query(zd.sm.appendstring,fenzu_index)"
                                     :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
                                     :suffix="zd.sm.suffix"
@@ -269,6 +269,7 @@ export default {
       dwinfoData:{},
       tabArrCopy:[],
       checkbox:'',
+      ymms:''
     };
   },
   async created() {
@@ -305,6 +306,7 @@ export default {
       this.ifShow = true;
       this.$loading.show();
       this.$api.getDtyq({ ymly: this.dtyqRt }).then((res) => {
+        this.ymms = res.ymms
         this.tabArr = res.yqList;
         this.tabArr = this.tabArr.sort(this.arrSort("yqsx"));
         this.tabArr.forEach((yq) => {
@@ -312,7 +314,12 @@ export default {
             if (fenzu.ziduanList.length > 0) {
               fenzu.ziduanList.forEach((zd) => {
                 if (zd.sm) {
-                     zd.sm = JSON.parse(zd.sm);
+                    try{
+                       zd.sm = JSON.parse(zd.sm);
+                    }catch(e){
+                       console.log(zd)
+                    }
+                    
                   //如果items=[],则引入缓存里的数据字典
                   if (zd.sm.items && zd.sm.items.length == 0) {
                     zd.sm.items = JSON.parse(
@@ -475,7 +482,8 @@ export default {
             str: `提交管理部门`,
             color: "#FF9652",
             fn: async () => {
-              if( this.tabArr.ymms!='项目管理'){
+              console.log(this.tabArr)
+              if( this.ymms!='项目管理'){
                  await this.submitFn();
               }else{
                 this.submitFnNoSign();
@@ -550,12 +558,20 @@ export default {
                   this.$bit.router.replace("/index");
                 })
              }else{
-                this.$router.push({
-                  path:'/qianziiframe',
-                  query:{
-                    ywbh:this.ywbh
-                  }
-                })
+                // this.$router.push({
+                //   path:'/qianziiframe',
+                //   query:{
+                //     ywbh:this.ywbh
+                //   }
+                // })
+                let shareConfig={
+													config1: `前往签字确认页面:`,
+													config2: this.ymms,
+													config11: '业务编号:',
+													config22: this.$route.query.ywbh,
+													config3: `请代理人使用APP应用扫描此二维码`
+													}
+                this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.$route.query.ywbh}`,false)
              }
           }else{
             this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
@@ -579,44 +595,38 @@ export default {
     },
 
     //查询数据
-    query(string){
+    query(string,fenzu_index){
       if(string=='jzgcsgxkzh'){
           let jzgcsgxkzh = ''
           this.tabArr.forEach(yq=>{
-              yq.fzxxList.forEach(fenzu=>{
-                  if(fenzu.ziduanList.length>0){
-                    fenzu.ziduanList.forEach(zd=>{
-                      console.log(zd)
-                        if(zd.sm.appendstring == 'jzgcsgxkzh'){
-                          
+            if(yq.yqbt=='进度'){
+               yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                   if(zd.sm.appendstring == 'jzgcsgxkzh'){
                             jzgcsgxkzh = zd.modelVal
                         }
-                    })
-                  }
-              })
+               })
+            }
+             
           })
           if(jzgcsgxkzh!=''&&jzgcsgxkzh!=null){
                  this.$http.post('/adiAllPost/dsj-zj-jzgcsgxkz',{certificatenumber:jzgcsgxkzh}).then(res=>{
                         if(res.jsdw){
                           this.tabArr.forEach(yq=>{
-                              yq.fzxxList.forEach(fenzu=>{
-                                  if(fenzu.ziduanList.length>0){
-                                      
-                                    fenzu.ziduanList.forEach(zd=>{
-                                        if(zd.zdzwmc=='设计单位'){
-                                            zd.modelVal = res.sjdw
-                                        }
-                                        if(zd.zdzwmc=='施工单位'){
-                                            zd.modelVal = res.sgdw
-                                        }
-                                          if(zd.zdzwmc=='监理单位'){
-                                            zd.modelVal = res.jldw
-                                          }
-                                          this.$forceUpdate();
-                                    })
+                            if(yq.yqbt=='进度'){
+                               yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                                 if(zd.zdzwmc=='设计单位'){
+                                      zd.modelVal = res.sjdw
                                   }
-                              })
-                        })
+                                  if(zd.zdzwmc=='施工单位'){
+                                      zd.modelVal = res.sgdw
+                                  }
+                                  if(zd.zdzwmc=='监理单位'){
+                                    zd.modelVal = res.jldw
+                                  }
+                                  this.$forceUpdate();
+                               })
+                            }
+                          })
               
                         }else{
                              this.$message.error('该建设工程施工许可证号未查询到数据')

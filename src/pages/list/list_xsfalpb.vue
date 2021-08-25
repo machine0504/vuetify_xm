@@ -91,9 +91,9 @@ export default {
             expanded:[],
             singleExpand:true,
              
-            jghs:['tdcb','jacb','yycb','yjsf','zxfy','qtfy','zzmj','pzzzjj','sqbajmdj','sqwqjmdj','sqdjsj','ypysmj','kgjgwyqk','twyxtpqzgj','twyxtpqzgjxmmc','twyxtpqzgjdjsj'],
+            jghs:['tdcb','jacb','yycb','yjsf','zxfy','qtfy','zzmj','pzzzjj','sqbajmdj','sqwqjmdj','sqdjsj','ypysmj','kgjgwyqk','twyxtpqzgj','twyxtpqzgjxmmc','twyxtpqzgjdjsj',],
 
-            jdck:['ssxmqs','yjcs','xcqksm','dqgcxxjd','kcsj'],
+            jdck:['ssxmqs','yjcs','xcqksm','dqgcxxjd','kcsj','sgxkzh','ghxkzh','sjdw','sgdw','jldw','zzmj','zzts','symj','bgmj','cwmj','qtmj'],
 
             jsxm:['kgrq','xmzqs','mqzjqs','jgrq','crhtydkgrq','crhtydjgrq']
         }

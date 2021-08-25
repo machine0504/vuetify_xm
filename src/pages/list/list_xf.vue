@@ -22,9 +22,9 @@
 						<bit-input class="search-input" v-model="searchData.jyywzmzsh" auto-grow label="网签合同编号" placeholder="请输入网签合同编号"></bit-input>
 					</template>
 					<template v-else-if="jfjfz">
-						<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入开发企业全称"></bit-input>
+						<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入购房人全称"></bit-input>
 						<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					<template v-else>
 						<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
@@ -268,9 +268,6 @@ export default {
 							this.searchData.grqch = '';
 							this.searchData.zjhm = '';
 							this.searchData.hdjdydm = '';
-							this.searchData.grqch = '陈莫霏';
-							this.searchData.zjhm = '332501199312170221';
-							this.searchData.hdjdydm = '320703001001GB00685F00010538';
 						}
 					}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 						if(this.ywdy.hddy.hdczqllb=='抵押权'){
