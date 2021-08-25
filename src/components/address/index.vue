@@ -57,16 +57,18 @@ export default {
 		}
 	},
 	created() {
+		
         if(this.isChongQing){
             this.sheng = '500000'
 			this.shi = '500000'
 		}else{
             this.sheng = this.area.sheng?this.area.sheng+'':'';
+			this.shi = this.area.shi?this.area.shi+'':'';
 		}
 		this.cityData = this.provinceData[0].shiList;
 		this.areaData = this.cityData[0].qxList;
 		
-		this.shi = this.area.shi?this.area.shi+'':'';
+		
 		this.qx = this.area.qx?this.area.qx+'':'';
 		if(this.edit&&this.default){
 			if(!this.sheng){
