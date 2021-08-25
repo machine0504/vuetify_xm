@@ -272,6 +272,7 @@ export default {
     };
   },
   async created() {
+        this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
         await this.getYwData()
@@ -474,7 +475,12 @@ export default {
             str: `提交管理部门`,
             color: "#FF9652",
             fn: async () => {
-              await this.submitFn();
+              if( this.tabArr.ymms!='项目管理'){
+                 await this.submitFn();
+              }else{
+                this.submitFnNoSign();
+              }
+              
             },
           },
         ],
@@ -534,14 +540,42 @@ export default {
     //提交管理部门
     async submitFn() {
       await this.saveFn(async () => {
-        await this.$api
-          .submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" })
-          .then(async (res4) => {
+        this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(async res=>{
+          if(res.isJumpOther){
+             if(res.isFinish){
+               	await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh,},{bitload:false})
+                this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                  await this.$loading.hide();
+                  await this.$message.success("提交成功!");
+                  this.$bit.router.replace("/index");
+                })
+             }else{
+                this.$router.push({
+                  path:'/qianziiframe',
+                  query:{
+                    ywbh:this.ywbh
+                  }
+                })
+             }
+          }else{
+            this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+              await this.$loading.hide();
+              await this.$message.success("提交成功!");
+              this.$bit.router.replace("/index");
+            })    
+          }
+        })
+        
+      });
+    },
+    submitFnNoSign(){
+      this.saveFn(()=>{
+        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
             await this.$loading.hide();
             await this.$message.success("提交成功!");
             this.$bit.router.replace("/index");
-          });
-      });
+        })
+      })
     },
 
     //查询数据
