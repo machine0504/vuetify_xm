@@ -2122,36 +2122,22 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 					      /*电子云签*/
 						  if(window.baseConfig.versionType.indexOf('盐城')!=-1){
 							  //调用张永胜接口获取业务签章状态-8.24
-							  if(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb=='开发企业'){
+							  if(hddy.sjywmc.indexOf('期房买卖')!=-1){
 								  await Vue.prototype.$http.post('/jgdzqz/hqywqzzt',{
 									  ywbh:ywbh
 								  }).then(async res=>{
 									  //此业务不需要签章 直接提交
 									  if(res.ywsfxyqz=='否'){
-										await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{
-											ywbh:ywbh,
-										  },{bitload:false}).then(async res1=>{
-											await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
-											  ywbh:ywbh,
-											  flowId:res1.flowId
-											},{bitload:false}).then(async res2=>{
-												//电子签章文件下载
-												await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{
-													ywbh:ywbh,
-												},{bitload:false}).then(async res3=>{
-													await Vue.prototype.$api.submitData( {
-														hdxh: ywxh,
-														ywbh: ywbh,
-														yijian: '同意'
-													} ).then( res4 => {
-														resolve( res4 );
-													} ).catch( err => {
-														Vue.prototype.$loading.hide( );
-														reject( err );
-													} );
-												})
-											})
-										  }) 
+										await Vue.prototype.$api.submitData( {
+											hdxh: ywxh,
+											ywbh: ywbh,
+											yijian: '同意'
+										} ).then( res4 => {
+											resolve( res4 );
+										} ).catch( err => {
+											Vue.prototype.$loading.hide( );
+											reject( err );
+										} );
 									  }else if(res.ywsfxyqz=='是'){
 										  //此业务已经签章完成
 										  if(res.ywsfyjqz=='是'){
@@ -2191,30 +2177,16 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 									  }
 								  })
 							  }else{
-								await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{
-									ywbh:ywbh,
-								  },{bitload:false}).then(async res1=>{
-									await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
-									  ywbh:ywbh,
-									  flowId:res1.flowId
-									},{bitload:false}).then(async res2=>{
-										//电子签章文件下载
-										await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{
-											ywbh:ywbh,
-										},{bitload:false}).then(async res3=>{
-											await Vue.prototype.$api.submitData( {
-												hdxh: ywxh,
-												ywbh: ywbh,
-												yijian: '同意'
-											} ).then( res4 => {
-												resolve( res4 );
-											} ).catch( err => {
-												Vue.prototype.$loading.hide( );
-												reject( err );
-											} );
-										})
-									})
-								  }) 
+									await Vue.prototype.$api.submitData( {
+										hdxh: ywxh,
+										ywbh: ywbh,
+										yijian: '同意'
+									} ).then( res4 => {
+										resolve( res4 );
+									} ).catch( err => {
+										Vue.prototype.$loading.hide( );
+										reject( err );
+									} );
 							  }
 						  }else{
 							await Vue.prototype.$api.submitData( {
