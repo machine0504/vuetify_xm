@@ -2122,7 +2122,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 					      /*电子云签*/
 						  if(window.baseConfig.versionType.indexOf('盐城')!=-1){
 							  //调用张永胜接口获取业务签章状态-8.24
-							  if(hddy.sjywmc.indexOf('期房买卖')!=-1){
+							  if(hddy.llywmc.indexOf('商品期房转移')!=-1){
 								  await Vue.prototype.$http.post('/jgdzqz/hqywqzzt',{
 									  ywbh:ywbh
 								  }).then(async res=>{
