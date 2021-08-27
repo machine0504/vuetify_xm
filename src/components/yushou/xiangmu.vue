@@ -169,7 +169,7 @@
                   </v-col>
                   <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅套内（平米）" :disabled="!canEdit" v-model="data.jd_f.zttlmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col> -->
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="其中住宅（套数）" :disabled="!canEdit" v-model="data.jd_f.zzts" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
+                    <bit-input label="其中住宅" :disabled="!canEdit" suffix="套数" v-model="data.jd_f.zzts" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="其中商业" :disabled="!canEdit" v-model="data.jd_f.symj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input>
@@ -186,13 +186,13 @@
                   </v-col>
                   <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中停车位套内（平米)" :disabled="!canEdit" v-model="data.jd_f.cwtnmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col> -->
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="其中停车位（个）" :disabled="!canEdit" v-model="data.jd_f.tcwts" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
+                    <bit-input label="其中停车位" :disabled="!canEdit" suffix="个" v-model="data.jd_f.tcwts" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="机动车停车位地面个数（个）" :disabled="!canEdit" v-model="data.jd_f.jdctcwdmgs" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
+                    <bit-input label="机动车停车位地面个数" suffix="个" :disabled="!canEdit" v-model="data.jd_f.jdctcwdmgs" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="机动车停车位地下个数（个）" :disabled="!canEdit" v-model="data.jd_f.jdctcwdxgs" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
+                    <bit-input label="机动车停车位地下个数" suffix="个" :disabled="!canEdit" v-model="data.jd_f.jdctcwdxgs" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
                   </v-col>
                   <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="机械立体式车位个数（个）" :disabled="!canEdit"  v-model="data.jd_f.jxltscwgs"   :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col> -->
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -274,9 +274,9 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="绿地率" :disabled="!canEdit" suffix="%" v-model="data.jd_f.ldl" clearable></bit-input>
                   </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="绿化率" :disabled="!canEdit" suffix="%" v-model="data.jd_f.lhl" clearable></bit-input>
-                  </v-col>
+                  </v-col> -->
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="海绵城市规划条件" v-model='data.jd_f.hmcsghtj'  clearable></bit-input>
                   </v-col>

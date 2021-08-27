@@ -29,7 +29,10 @@
                   <!-- 页签下的省市区存在不 -->
                   <div class="modules-div" v-if="tab.sm.shengshiqu">
                     <v-card flat>
-                      <div class="bit-title">
+                      <div class="bit-title" v-if='isChongQing'>
+                        <bit-title title="市、区"></bit-title>
+                      </div>
+                      <div class="bit-title" v-else>
                         <bit-title title="省、市、区"></bit-title>
                       </div>
                       <div class="modules-content" style="margin-top: 20px">
@@ -269,13 +272,17 @@ export default {
       dwinfoData:{},
       tabArrCopy:[],
       checkbox:'',
-      ymms:''
+      ymms:'',
+
+      isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+     
     };
   },
   async created() {
-        this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+      
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
+        
         await this.getYwData()
         await this.getYwdy(async ()=>{
          await this.getdayq(async ()=>{
@@ -310,7 +317,15 @@ export default {
         this.tabArr = res.yqList;
         this.tabArr = this.tabArr.sort(this.arrSort("yqsx"));
         this.tabArr.forEach((yq) => {
+          //页签sm转json
+          if (yq.sm) {
+            yq.sm = JSON.parse(yq.sm);
+          }
           yq.fzxxList.forEach((fenzu) => {
+            //分组sm转json
+            if (fenzu.sm) {
+              fenzu.sm = JSON.parse(fenzu.sm);
+            }
             if (fenzu.ziduanList.length > 0) {
               fenzu.ziduanList.forEach((zd) => {
                 if (zd.sm) {
@@ -319,7 +334,6 @@ export default {
                     }catch(e){
                        console.log(zd)
                     }
-                    
                   //如果items=[],则引入缓存里的数据字典
                   if (zd.sm.items && zd.sm.items.length == 0) {
                     zd.sm.items = JSON.parse(
@@ -327,20 +341,22 @@ export default {
                     )[zd.sm.zd];
                   }
                 }
-                if (zd.sm.disabled == "!canEdit") {
-                  zd.sm.disabled = !this.canEdit;
+                if( this.$route.query.canedit){
+                  if(yq.sm.yqcanedit){
+                    if(yq.sm.yqcanedit<=this.$route.query.canedit){
+                      zd.sm.disabled = true;
+                    }
+                  }
+                }else{
+                  if (zd.sm.disabled == "!canEdit") {
+                    zd.sm.disabled = !this.canEdit;
+                  }
                 }
+                
               });
             }
-            //分组sm转json
-            if (fenzu.sm) {
-              fenzu.sm = JSON.parse(fenzu.sm);
-            }
+         
           });
-          //页签sm转json
-          if (yq.sm) {
-            yq.sm = JSON.parse(yq.sm);
-          }
         });
         this.tabArr.forEach((yq) => {
           if (yq.yqbt == "业务") {
@@ -422,18 +438,13 @@ export default {
     },
     //获取ywdy
     async getYwdy(callback) {
-      await this.$api
-        .getYwdy({ ywmcxh: this.$route.query.ywxh })
-        .then(async (res) => {
+      await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async (res) => {
           this.ywdy = res;
           if (this.ywdy.ywxl.length == 0) {
             this.ywdy.ywxl.push(this.ywdy.ywdy);
           }
           this.selectYwxl = this.ywdy.ywdy.ywdyxh;
-          if (
-            this.ywdy.hddy.hdwzh == "首活动" &&
-            this.ywdy.hddy.xtmc == "一体化"
-          ) {
+          if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
             this.canEdit = true;
           } else {
             this.canEdit = false;
@@ -446,9 +457,7 @@ export default {
     },
     //获取附件列表
     async getfujian(callback) {
-      await this.$api
-        .getZjList({ ywbh: this.$route.query.ywbh })
-        .then(async (res) => {
+      await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
           this.zjlbData = res.total;
           if (callback) {
             callback();
