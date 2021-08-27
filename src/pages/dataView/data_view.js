@@ -70,19 +70,6 @@ export default {
 			this.headersFn(header)
 			_this.isLoad = false;
 			_this.listLoad = false;
-		}).catch(() => {
-			_this.listData = data.data
-			let header = []
-			for (let key in _this.listData[0]) {
-				let item = {
-					text: key, align: 'center', value: key
-				}
-				header.push(item)
-			}
-			header.push({ text: '操作', align: 'center nowrap', value: 'btns', width: '120px' })
-			this.headersFn(header)
-			_this.isLoad = false;
-			_this.listLoad = false;
 		})
 	}
 }

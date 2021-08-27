@@ -7,7 +7,10 @@
 						<template>
 							<bit-input class="search-input" v-model="searchData" auto-grow  placeholder="请输入..." clearable></bit-input>
 						</template>
-						
+                            <v-btn class="mb-1 ml-2 mt-1" color="primary">
+                                <v-icon @click='searchDataFn' size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+                                搜索
+                            </v-btn>
 					</div>
 				</div>
 			</div>
@@ -156,6 +159,7 @@
 			    this.pageInfo={
                     currPageNo : 1,
 				    pageSize : 20,
+                    hddyxh:this.ywxh,
                 }
                 this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, zt:this.zt,xtmc:"交易",}).then(res=>{
                     this.$loading.hide()
@@ -172,12 +176,16 @@
                 if(!this.listLoad){
                     this.listLoad= true
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-                    this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, zt:this.zt,xtmc:"交易",}).then(res=>{
+                    this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, hddyxh:this.ywxh,zt:this.zt,xtmc:"交易",}).then(res=>{
                         this.$loading.hide()
+                        this.listLoad= false
+                        if(res.rows.length<20){
+                            this.$message.error('已无更多数据')
+                        }
                         if(this.pageInfo.currPageNo==1){
                             this.yewuItems = res.rows
                         }else{
-                            this.yewuItems = [...this.yewuItems,res.rows]
+                            this.yewuItems = [...this.yewuItems,...res.rows]
                         }
                 })
                 }
@@ -187,10 +195,8 @@
 			async searchFn(){
                 this.$loading.show()
                 let esobj = {
-                    pageInfo:{
-                        currPageNo : 1,
-				        pageSize : 20,
-                    },
+                    currPageNo : 1,
+				    pageSize : 20,
                     hddyxh:this.ywxh,
                     zt:this.zt,
                     xtmc:"交易",
@@ -338,5 +344,37 @@
 }
 .table-div::-webkit-scrollbar {
   display: none;
+}
+@media screen and (min-width: 960px) {
+	.search-div {
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: nowrap;
+		flex-direction: column;
+		margin-top: 6px;
+		.r {
+			width: 80%;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			flex-wrap: nowrap;
+			padding: 0 8px;
+			margin-bottom: 10px;
+			.search-input {
+				flex: 2;
+				margin-right: 20px;
+			}
+		}
+	}
+}
+@media screen and (max-width: 959px) {
+	.search-div {
+		margin-top: 6px;
+		.r {
+			text-align: right;
+		}
+	}
 }
 </style>

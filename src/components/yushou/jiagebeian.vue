@@ -39,12 +39,12 @@
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="申报建面单价(元/平米)"    auto-grow clearable></bit-input></v-col> -->
-									    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地成本(元/平米)" :disabled="!canEdit" v-model="jiage.tdcb"  auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建安成本(元/平米)" :disabled="!canEdit" v-model="jiage.jacb"  auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="运营成本(元/平米)" :disabled="!canEdit" v-model="jiage.yycb"  auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="应缴税费(元/平米)" :disabled="!canEdit" v-model="jiage.yjsf"  auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="装修费用(元/平米)" :disabled="!canEdit" v-model="jiage.zxfy"  auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其他(元/平米)" :disabled="!canEdit" v-model="jiage.qtfy"  auto-grow clearable></bit-input></v-col>
+									    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地成本" suffix="元/平米" :disabled="!canEdit" v-model="jiage.tdcb"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建安成本" suffix="元/平米" :disabled="!canEdit" v-model="jiage.jacb"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="运营成本" suffix="元/平米" :disabled="!canEdit" v-model="jiage.yycb"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="应缴税费" suffix="元/平米" :disabled="!canEdit" v-model="jiage.yjsf"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="装修费用" suffix="元/平米" :disabled="!canEdit" v-model="jiage.zxfy"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其他费用" suffix="元/平米" :disabled="!canEdit" v-model="jiage.qtfy"  auto-grow clearable></bit-input></v-col>
 									</v-row>
 								</v-card-text>
 							</v-card>
@@ -55,13 +55,13 @@
 							<v-card outlined>
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期备案建面单价(元/平米)" :disabled="!canEdit" v-model="jiage.sqbajmdj"  auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期网签建面单价(元/平米)" :disabled="!canEdit" v-model="jiage.sqwqjmdj"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期备案建面单价" suffix="元/平米" :disabled="!canEdit" v-model="jiage.sqbajmdj"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期网签建面单价" suffix="元/平米" :disabled="!canEdit" v-model="jiage.sqwqjmdj"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="上期定价时间" :disabled="!canEdit" v-model="jiage.sqdjsj"  :today="false"  auto-grow clearable></bit-date></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="同物业形态片区最高价(元/平米)" :disabled="!canEdit" v-model="jiage.twyxtpqzgj"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="同物业形态片区最高价" suffix="元/平米" :disabled="!canEdit" v-model="jiage.twyxtpqzgj"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="同物业形态片区最高价的项目名称" :disabled="!canEdit" v-model="jiage.twyxtpqzgjxmmc"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同物业形态片区最高价的定价时间" :disabled="!canEdit" v-model="jiage.twyxtpqzgjdjsj" TWYXTPQZGJDJSJ :today="false"  ></bit-date></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="已批预售面积(平米)" :disabled="!canEdit" v-model="jiage.ypysmj"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="已批预售面积" suffix="㎡" :disabled="!canEdit" v-model="jiage.ypysmj"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="开工、竣工是否违约情况" :disabled="!canEdit" v-model="jiage.kgjgwyqk"  :items="$selectList.boolean" item-text="dickey" item-value="dicvalue" clearable></bit-select></v-col>
 									</v-row>
 								</v-card-text>
