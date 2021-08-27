@@ -17,7 +17,7 @@
                                         <v-col v-if="data.jslb=='从建'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所属集团公司信用代码" auto-grow></bit-input></v-col> -->
                                         <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所占比例" :disabled="!canEdit"  suffix="%" v-model='data.szbl'></bit-input></v-col> -->
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" disabled v-model="data.dwqch"></bit-input></v-col>
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业统一信用代码"  auto-grow disabled v-model="data.zjhm"></bit-input></v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业统一社会信用代码"  auto-grow disabled v-model="data.zjhm"></bit-input></v-col>
                                         <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="企业资质等级" v-model="gr.zzzjhm" :items="[{dickey:'暂定二级',dicvalue:'暂定二级'},{dickey:'主建',dicvalue:'主建'},{dickey:'从建',dicvalue:'从建'}]" itemValue="dickey" itemText="dicvalue"></bit-select></v-col> -->
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开发资质等级证书编号"   @click:append="query" :disabled="!canEdit" :auto-grow='false' v-model="data.zzzjhm"  :append-icon="'mdi-magnify'"></bit-input></v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开发资质等级" :disabled="!canEdit" auto-grow v-model="data.zzzjqc" ></bit-input></v-col>
@@ -27,20 +27,20 @@
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" auto-grow v-model="data.dz" disabled ></bit-input></v-col>
                                         <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业邮编" disabled ></bit-input></v-col> -->
                                         
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表全称" v-model="fr.grqch" disabled></bit-input></v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表姓名" v-model="fr.grqch" disabled></bit-input></v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表身份证号码" v-model="fr.zjhm"  auto-grow disabled></bit-input></v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业法人代表电话号码" v-model="fr.lxdh" auto-grow disabled></bit-input></v-col>
                                         <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法定代表人邮编" v-model="fr.yb" ></bit-input></v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法定代表人微信"  v-model="fr.wxno"  ></bit-input></v-col> -->
                                         
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人全称" :disabled="!canEdit" v-model="dlr.grqch"  auto-grow></bit-input></v-col>
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人身份证号码" :disabled="!canEdit" v-model="dlr.zjhm" auto-grow  ></bit-input></v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人姓名" :disabled="!canEdit" v-model="dlr.grqch"  auto-grow></bit-input></v-col>
+                                        <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人身份证号码" :disabled="!canEdit" v-model="dlr.zjhm" auto-grow  ></bit-input></v-col> -->
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业委托代理人电话号码" :disabled="!canEdit" v-model="dlr.lxdh" auto-grow  ></bit-input></v-col>
                                         <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="委托代理人邮编" v-model="dlr.yb"  auto-grow  ></bit-input></v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="委托代理人微信"  v-model="dlr.wxno" auto-grow  ></bit-input></v-col> -->
 
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目负责人全称" :disabled="!canEdit"  v-model='fzr.grqch'  ></bit-input></v-col>
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目负责人身份证号码" :disabled="!canEdit"  v-model='fzr.zjhm'  auto-grow  ></bit-input></v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目负责人姓名" :disabled="!canEdit"  v-model='fzr.grqch'  ></bit-input></v-col>
+                                        <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目负责人身份证号码" :disabled="!canEdit"  v-model='fzr.zjhm'  auto-grow  ></bit-input></v-col> -->
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目负责人电话号码" :disabled="!canEdit"  v-model='fzr.lxdh'  auto-grow  ></bit-input></v-col>
                                         <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目负责人邮编"  v-model='fzr.yb'  auto-grow  ></bit-input></v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目负责人微信"  v-model='fzr.wxno'  auto-grow  ></bit-input></v-col> -->
