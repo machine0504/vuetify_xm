@@ -286,13 +286,14 @@ export default {
   position: relative;
 }
 .content {
-  background-color: white;
-  left: 40%;
+  background-color: #fff;
+  left: 100px;
   position: fixed;
   top: 30%;
-  width: 300px;
+  width: 1000px;
   height: 300px;
   z-index: 25;
+  border: 1px solid #000;
 }
 .content input[type="button"] {
   width: 70px;
@@ -307,7 +308,7 @@ export default {
 }
 
 .content input {
-  width: 100px;
+  width: 700px;
   padding: 5px 10px;
   font-size: 14px;
   border-radius: 4px;
