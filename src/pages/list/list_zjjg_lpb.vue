@@ -506,7 +506,8 @@ export default {
 			let returnData = [];
 			let hasZHMJ = true;
 			this.listData.forEach(zh=>{
-				if(!zh.dsmj||!zh.dxmj){
+				//if(!((zh.dsmj||zh.dsmj==0)&&(zh.dxmj||zh.dxmj==0))){
+				if(!((zh.dsmj&&+zh.dsmj>0)&&(zh.dxmj&&zh.dxmj>0))){
 					hasZHMJ = false;
 				}else if(zh.lpb){
 					let ysZh = Object.assign({},zh);
