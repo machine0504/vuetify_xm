@@ -106,7 +106,7 @@
                                     :disabled="zd.sm.disabled"
                                     :auto-grow="zd.sm.autoGrow"
                                     :append-icon="zd.sm.appendIcon"
-                                     @click:append="query(zd.sm.appendstring)"
+                                     @click:append="query(zd.sm.appendstring,fenzu_index)"
                                     :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
                                     :suffix="zd.sm.suffix"
@@ -459,9 +459,47 @@ export default {
           });
       });
     },
-    query(string){
+    query(string,fenzu_index){
       if(string=='jzgcsgxkzh'){
-          
+          let jzgcsgxkzh = ''
+          this.tabArr.forEach(yq=>{
+            if(yq.yqbt=='幢'){
+               yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                   if(zd.sm.appendstring == 'jzgcsgxkzh'){
+                            jzgcsgxkzh = zd.modelVal
+                        }
+               })
+            }
+             
+          })
+          if(jzgcsgxkzh!=''&&jzgcsgxkzh!=null){
+                 this.$http.post('/adiAllPost/dsj-zj-jzgcsgxkz',{certificatenumber:jzgcsgxkzh}).then(res=>{
+                        if(res.jsdw){
+                          this.tabArr.forEach(yq=>{
+                            if(yq.yqbt=='幢'){
+                               yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                                 if(zd.zdzwmc=='设计单位'){
+                                      zd.modelVal = res.sjdw
+                                  }
+                                  if(zd.zdzwmc=='施工单位'){
+                                      zd.modelVal = res.sgdw
+                                  }
+                                  if(zd.zdzwmc=='监理单位'){
+                                    zd.modelVal = res.jldw
+                                  }
+                                  this.$forceUpdate();
+                               })
+                            }
+                          })
+              
+                        }else{
+                             this.$message.error('该建设工程施工许可证号未查询到数据')
+                        }
+                        this.$forceUpdate();
+                 })
+            }else{
+                this.$message.error('请先输入建设工程施工许可证号')
+            }
       }
       if(string=='zzzjhm'){
           let zzzjhm = ''
