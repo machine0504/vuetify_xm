@@ -1079,7 +1079,11 @@ export default {
 					}else{
 						return false;
 					}
-				}else{
+				
+				}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
+                       return true
+				}
+				else{
 					return false;
 				}
 			}else{

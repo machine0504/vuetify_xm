@@ -156,7 +156,7 @@ export default {
           // 拿到数据
           this.listData = res.rows;
           this.pageTotal = res.pageTotal;
-          console.log(this.listData);
+         
         }
       });
     },
@@ -176,7 +176,6 @@ export default {
       this.ssfz = null;
       this.xslx = "";
       this.sm = "";
-      console.log("新增字段:", ziduan)
       this.$http.post("/dtyq/ziduan/save", ziduan).then((res) => {
         console.log(res)
         if (res !== null) {
