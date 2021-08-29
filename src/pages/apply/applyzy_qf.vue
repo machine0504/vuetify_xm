@@ -457,6 +457,9 @@ export default {
 				}else if(val.ywxl&&(val.ywxl.indexOf('已认购')!=-1||val.ywxl.indexOf('已网签')!=-1||val.ywxl.indexOf('已备案')!=-1)){
 					//半路上车
 					url = '/businesslpb/getblscqyxx';
+				}else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+					//中途上车 购房人发起
+					url = '/businesslpb/getblscqyxx';
 				}else if(this.ywdy.hddy.llywmc.indexOf('更内容')!=-1){
 					url = '/businesswqba/getwqba';
 				}else{
