@@ -13,7 +13,7 @@
             </div>
             <div class='scroll-xiangmu' v-if='!showtable' ref='scroll'>
                 <div class='xiangmu-box'>
-                    <div class='card-box' v-for='item in 4' :key='item'>
+                    <div class='card-box' @click='injianshe' v-for='(item,index) in 4' :key='item'>
                         <div class='title'>建设项目名称 </div>
                         <div class='content-text'>现有宗地数:</div>
                         <div class='content-button'>
@@ -21,13 +21,21 @@
                                 <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px"> mdi-plus</v-icon>
                                     新增宗地
                              </v-btn>
-                             <v-btn @click='addZhuang' class=" mt-1" style="margin-left:10px" color="primary">
+                             <v-btn @click.stop='addZhuang(index)' class=" mt-1" style="margin-left:10px" color="primary">
                                 <v-icon  size="20" style="width: 10px; margin-top: 4px; margin-right: 6px"> mdi-plus</v-icon>
                                     新增幢
                              </v-btn>
                         </div>
-
-                        <div class='zhuang-box'></div>
+                        <div class='zhuang-box'  :class="{activezhuang:(active.indexOf(index)>-1)}">
+                            <div class='title-twp'>请选择要新增幢的宗地 
+                                <div class='right'  @click.stop='shoujianshe(index)'>返回  <v-icon  size="14" style="  color:hsla(0,0%,100%,.7);width: 10px">mdi-arrow-right</v-icon>  </div>
+                            </div>
+                            <div class='button-box'>
+                                <v-btn  color="primary">
+                                    测试宗地名称
+                                </v-btn>
+                            </div>
+                        </div>
                     </div>
                     <div class='card-box-ding' v-for='(item,index) in 5' :key="'index' + index"></div>
                 </div>
@@ -92,14 +100,19 @@ export default {
             expanded:[],
             listData:[{xmmc:''},{xmmc:''},{xmmc:''},{xmmc:''},{xmmc:''},{xmmc:''},{xmmc:''},],
             showtable:false,
+            active:[],
         }
     },
     mounted(){
     },
     methods:{
-        addZhuang(){
-            this.showtable = true
+        addZhuang(index){
+            this.active.push(index)  
         },
+        shoujianshe(index){
+              this.active.splice(this.active.indexOf(index),1)
+        },
+        injianshe(){},
     }
 }
 </script>
@@ -119,18 +132,18 @@ export default {
           
             .xiangmu-box{
                 display: flex;
-                padding-left: 30px;
-                padding-right: 30px;
+              
                 flex-wrap: wrap;
                 justify-content:  space-evenly;
                 .card-box{
                     cursor: pointer;
                     height: 168px;
-                    width: 384px;
+                    width: 360px;
                     position: relative;
                     background: rgb(31, 112, 135);
                     margin-bottom: 10px;
-                    border-radius: 5px;
+                    border-radius: 5px !important;
+                    overflow: hidden;
                     box-shadow: 0 3px 1px -2px rgb(0 0 0 / 20%), 0 2px 2px 0 rgb(0 0 0 / 14%), 0 1px 5px 0 rgb(0 0 0 / 12%);
                     .title{
                         height: 56px;
@@ -154,17 +167,51 @@ export default {
                         padding-left: 16px;
                         height: 56px;
                     }
+                   
                     .zhuang-box{
                         position: absolute;
-                         width: 384px;
-                         height: 168px;
-                         top: 0px;
-                         left: 0px;
+                        width: 360px;
+                        height: 168px;
+                        top: 168px;
+                        left: 0px;
+                        transition: all 0.5s;
+                        
+                        background-color: rgb(56, 95, 115);
+                        .title-twp{
+                            width: 360px;
+                            height: 40px;
+                            line-height: 40px;
+                            color: #fff;
+                            font-size: 16px;
+                            text-align: center;
+                            position: relative;
+                            .right{
+                                height: 40px;
+                                position: absolute;
+                                top: 0px;
+                                right: 10px;
+                                color:hsla(0,0%,100%,.7);
+                                line-height: 40px;
+                                font-size: 14px;
+                                
+                            }
+                        }
+                        .button-box{
+                            height: 128px;
+                            width: 360px;
+                            display: flex;
+                             flex-wrap: wrap;
+                            justify-content:  space-evenly;
+                        }
+                    }
+                     .activezhuang{
+                        top:0px
                     }
                 }
                 .card-box-ding{
-                    width: 384px;
+                    width: 360px;
                     height: 0px;
+                    
                 }
             }
            
