@@ -554,14 +554,32 @@ export default {
             await this.$http.post('/v2/business/getOldZjjgDetailFromAdi',{
                 zjjgxybh:this.zjjgxybh
             }).then(async res=>{
-                let modulesDta=res
-                this.ywxh=modulesDta.ywxh
-                await this.$api.saveData(modulesDta).then(res1=>{
-                    this.ywbh=res1			
-                    if (callback) {
-				       callback();
-			        }
-                })
+                let modulesDta=res;
+								//判断幢上是否有地上面积 地下面积
+								let hasZHMJ = true;
+								if(modulesDta.yd_f&&modulesDta.yd_f.zhlist&&modulesDta.yd_f.zhlist.length>0){
+									modulesDta.yd_f.zhlist.forEach(zh=>{
+										if(!((zh.dsmj||zh.dsmj==0)&&(zh.dxmj||zh.dxmj==0))){
+											hasZHMJ = false;
+										}
+									})
+								}else{
+									hasZHMJ = false;
+								}
+								if(hasZHMJ){
+									this.ywxh=modulesDta.ywxh
+									await this.$api.saveData(modulesDta).then(res1=>{
+									    this.ywbh=res1			
+									    if (callback) {
+											 callback();
+											}
+									})
+								}else{
+									await this.$loading.hide();
+									await this.$confirm('未获取到幢的地上面积或地下面积!',[{text:'知道了'}]);
+									return false;
+								}
+                
             })
         },
 		//获取单位详细信息
@@ -646,19 +664,20 @@ export default {
 				}
 				//计算已选的幢的地上面积、地下面积
 				//用起始层来判断，小于0的，加起来就是地下面积，大于0的加起来就是地上面积
-				res.yd_f.zhlist.forEach(zh=>{
-					let zhdsmj = 0;
-					let zhdxmj = 0;
-					zh.hlist.forEach(h=>{
-						if(+h.qsc<0){
-							zhdxmj += (h.jzmj?h.jzmj:0);
-						}else if(+h.qsc>=0){
-							zhdsmj += (h.jzmj?h.jzmj:0);
-						}
-					});
-					zh.zhdsmj = zhdsmj;
-					zh.zhdxmj = zhdxmj;
-				})
+				//20210828 不计算了 直接从幢上面取值 不管是否是整幢 地上面积dsmj 地下面积dxmj
+				// res.yd_f.zhlist.forEach(zh=>{
+				// 	let zhdsmj = 0;
+				// 	let zhdxmj = 0;
+				// 	zh.hlist.forEach(h=>{
+				// 		if(+h.qsc<0){
+				// 			zhdxmj += (h.jzmj?h.jzmj:0);
+				// 		}else if(+h.qsc>=0){
+				// 			zhdsmj += (h.jzmj?h.jzmj:0);
+				// 		}
+				// 	});
+				// 	zh.zhdsmj = zhdsmj;
+				// 	zh.zhdxmj = zhdxmj;
+				// })
 				this.ywData = res;
 			});
 			if (callback) {
@@ -1157,9 +1176,9 @@ export default {
 			this.ywData.yd_f.zhlist.forEach(zh => {
 				let zhdsjgzjzje = 0;
 				let zhdxjgzjzje = 0;
-				zhdsjgzjzje += zh.dsjgzj ? +zh.dsjgzj * (zh.zhdsmj ? +zh.zhdsmj : 0) : 0;
+				zhdsjgzjzje += zh.dsjgzj ? +zh.dsjgzj * (zh.dsmj ? +zh.dsmj : 0) : 0;
 				zhdsjgzjzje = (Math.ceil(zhdsjgzjzje*100))/100;
-				zhdxjgzjzje += zh.dxjgzj ? +zh.dxjgzj * (zh.zhdxmj ? +zh.zhdxmj : 0) : 0;
+				zhdxjgzjzje += zh.dxjgzj ? +zh.dxjgzj * (zh.dxmj ? +zh.dxmj : 0) : 0;
 				zhdxjgzjzje = (Math.ceil(zhdxjgzjzje*100))/100;
 				zh.jgzjzje = Math.round(+(zhdsjgzjzje + zhdxjgzjzje));
 				xmjgzjzje += zh.jgzjzje;
