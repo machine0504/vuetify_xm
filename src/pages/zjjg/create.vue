@@ -626,19 +626,21 @@ export default {
 				}
 				//计算已选的幢的地上面积、地下面积
 				//用起始层来判断，小于0的，加起来就是地下面积，大于0的加起来就是地上面积
-				res.yd_f.zhlist.forEach(zh=>{
-					let zhdsmj = 0;
-					let zhdxmj = 0;
-					zh.hlist.forEach(h=>{
-						if(+h.qsc<0){
-							zhdxmj += (h.jzmj?h.jzmj:0);
-						}else if(+h.qsc>=0){
-							zhdsmj += (h.jzmj?h.jzmj:0);
-						}
-					});
-					zh.zhdsmj = zhdsmj;
-					zh.zhdxmj = zhdxmj;
-				})
+				//20210828 不计算了 直接从幢上面取值 不管是否是整幢 地上面积dsmj 地下面积dxmj 没有
+				
+				// res.yd_f.zhlist.forEach(zh=>{
+				// 	let zhdsmj = 0;
+				// 	let zhdxmj = 0;
+				// 	zh.hlist.forEach(h=>{
+				// 		if(+h.qsc<0){
+				// 			zhdxmj += (h.jzmj?h.jzmj:0);
+				// 		}else if(+h.qsc>=0){
+				// 			zhdsmj += (h.jzmj?h.jzmj:0);
+				// 		}
+				// 	});
+				// 	zh.zhdsmj = zhdsmj;
+				// 	zh.zhdxmj = zhdxmj;
+				// })
 				this.ywData = res;
 			});
 			if (callback) {
@@ -1137,9 +1139,9 @@ export default {
 			this.ywData.yd_f.zhlist.forEach(zh => {
 				let zhdsjgzjzje = 0;
 				let zhdxjgzjzje = 0;
-				zhdsjgzjzje += zh.dsjgzj ? +zh.dsjgzj * (zh.zhdsmj ? +zh.zhdsmj : 0) : 0;
+				zhdsjgzjzje += zh.dsjgzj ? +zh.dsjgzj * (zh.dsmj ? +zh.dsmj : 0) : 0;
 				zhdsjgzjzje = (Math.ceil(zhdsjgzjzje*100))/100;
-				zhdxjgzjzje += zh.dxjgzj ? +zh.dxjgzj * (zh.zhdxmj ? +zh.zhdxmj : 0) : 0;
+				zhdxjgzjzje += zh.dxjgzj ? +zh.dxjgzj * (zh.dxmj ? +zh.dxmj : 0) : 0;
 				zhdxjgzjzje = (Math.ceil(zhdxjgzjzje*100))/100;
 				zh.jgzjzje = Math.round(+(zhdsjgzjzje + zhdxjgzjzje));
 				xmjgzjzje += zh.jgzjzje;
