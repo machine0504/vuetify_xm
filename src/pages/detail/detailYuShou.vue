@@ -1887,7 +1887,13 @@ export default {
 
 		async tiTiaoData(){
 			console.log("提交数据111111111111");
-			if(window.baseConfig.versionType.indexOf("盐城") !== -1){
+			await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+				await this.$loading.hide();
+				await this.$message.success('提交成功!');
+				this.$bit.router.replace('/index');
+			}).catch(err=>{this.$loading.hide();});
+			
+			/* if(window.baseConfig.versionType.indexOf("盐城") !== -1){
 				await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh},{bitload:false}).then(async res1=>{
 					await this.$http.post('/jgdzqz/tlbcdzqzflowid',{
 						ywbh:this.ywbh,
@@ -1911,7 +1917,7 @@ export default {
 					await this.$message.success('提交成功!');
 					this.$bit.router.replace('/index');
 				}).catch(err=>{this.$loading.hide();});
-			}
+			} */
 		},
 		
 		//楼盘表

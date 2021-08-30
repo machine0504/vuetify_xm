@@ -333,7 +333,14 @@ export default {
 			await this.$loading.show();
 			//组装数据 目前开发企业发起
 			let applyData = {};
-			let zhlist = this.dealHDataFn();
+			let dealHData = this.dealHDataFn();
+			let zhlist = dealHData.returnData;
+			let hasZHMJ = dealHData.hasZHMJ;
+			if(!hasZHMJ){
+				await this.$loading.hide();
+				await this.$confirm('未获取到幢的地上面积或地下面积!',[{text:'知道了'}]);
+				return false;
+			}
 			if(zhlist.length>0){
 				applyData = {
 					businessinfo:{},
@@ -497,8 +504,12 @@ export default {
 		//处理选择的房屋信息
 		dealHDataFn(){
 			let returnData = [];
+			let hasZHMJ = true;
 			this.listData.forEach(zh=>{
-				if(zh.lpb){
+				//if(!((zh.dsmj||zh.dsmj==0)&&(zh.dxmj||zh.dxmj==0))){
+				if(!((zh.dsmj&&+zh.dsmj>0)&&(zh.dxmj&&zh.dxmj>0))){
+					hasZHMJ = false;
+				}else if(zh.lpb){
 					let ysZh = Object.assign({},zh);
 					delete ysZh.hList;
 					delete ysZh.lpb;
@@ -533,7 +544,7 @@ export default {
 					})
 				}
 			})
-			return returnData;
+			return {returnData,hasZHMJ};
 		},
 		
 	}
