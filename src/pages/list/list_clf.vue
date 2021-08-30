@@ -330,6 +330,10 @@ export default {
 					await this.$message.warning('请输入证件号码');
 					return false;
 				}
+				// if(!this.searchData.hdjdydm){
+				// 	await this.$message.warning('请输入不动产单元号');
+				// 	return false;
+				// }
 			}
 			await this.$loading.show()
 			this.pageData.currPageNo = 1;

@@ -188,9 +188,7 @@ export default {
 					}	
 				}
 				await this.$loading.hide();
-			
-			
-		},
+		    },
 
             async saveCreatYwFn() {
 			
