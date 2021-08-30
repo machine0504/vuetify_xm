@@ -1638,7 +1638,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 						if (res1.msg == '活体核验成功') {
 							// resolve(res1)
 							Vue.prototype.$message.success('人体核验通过!');
-							Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
+							Vue.prototype.$signature({ywbh:ywbh,hddy:hddy}).then(async base64 => {
 								await Vue.prototype.$loading.show();
 								let arr = [{
 									zjmc: '电子签名',
@@ -1683,7 +1683,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 				}
 			} else {
 				/*不人脸识别但是要签名*/
-				Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
+				Vue.prototype.$signature({ywbh:ywbh,hddy:hddy}).then(async base64 => {
 					await Vue.prototype.$loading.show();
 					let arr = [{
 						zjmc: '电子签名',
@@ -1743,7 +1743,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 										if (res1.msg == '活体核验成功') {
 											// resolve(res1)
 											Vue.prototype.$message.success('人体核验通过!');
-											Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
+											Vue.prototype.$signature({ywbh:ywbh,hddy:hddy}).then(async base64 => {
 												await Vue.prototype.$loading.show();
 												let arr = [{
 													zjmc: '电子签名',
@@ -1788,7 +1788,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 								}
 							} else {
 								/*不人脸识别但是要签名*/
-								Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
+								Vue.prototype.$signature({ywbh:ywbh,hddy:hddy}).then(async base64 => {
 									console.log(3)
 									await Vue.prototype.$loading.show();
 									let arr = [{
@@ -1821,7 +1821,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 								if (res1.msg == '活体核验成功') {
 									// resolve(res1)
 									Vue.prototype.$message.success('人体核验通过!');
-									Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
+									Vue.prototype.$signature({ywbh:ywbh,hddy:hddy}).then(async base64 => {
 										await Vue.prototype.$loading.show();
 										let arr = [{
 											zjmc: '电子签名',
@@ -1866,7 +1866,7 @@ const bitFaceSignUpload = async (ywbh, hddy, grData,options) => {
 						}
 					} else {
 						/*不人脸识别但是要签名*/
-						Vue.prototype.$signature({ywbh:ywbh}).then(async base64 => {
+						Vue.prototype.$signature({ywbh:ywbh,hddy:hddy}).then(async base64 => {
 							await Vue.prototype.$loading.show();
 							let arr = [{
 								zjmc: '电子签名',
