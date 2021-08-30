@@ -273,9 +273,8 @@ export default {
       tabArrCopy:[],
       checkbox:'',
       ymms:'',
-
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
-     
+      yqcanedit:0,
     };
   },
   async created() {
@@ -327,6 +326,7 @@ export default {
               fenzu.sm = JSON.parse(fenzu.sm);
             }
             if (fenzu.ziduanList.length > 0) {
+              fenzu.ziduanList = fenzu.ziduanList.sort(this.arrSort("zdsx"))
               fenzu.ziduanList.forEach((zd) => {
                 if (zd.sm) {
                     try{
@@ -341,12 +341,16 @@ export default {
                     )[zd.sm.zd];
                   }
                 }
-                if( this.$route.query.canedit){
+                if(this.yqcanedit > 0){
                   if(yq.sm.yqcanedit){
-                    if(yq.sm.yqcanedit<=this.$route.query.canedit){
+                    if(yq.sm.yqcanedit<=this.yqcanedit){
                       zd.sm.disabled = true;
+                    }else{
+                       zd.sm.disabled = !this.canEdit;
                     }
-                  }
+                  }else{
+                       zd.sm.disabled = !this.canEdit;
+                    }
                 }else{
                   if (zd.sm.disabled == "!canEdit") {
                     zd.sm.disabled = !this.canEdit;
@@ -363,10 +367,12 @@ export default {
             yq.fzxxList.forEach((fenzu) => {
               fenzu.ziduanList.forEach((zd) => {
                 if (zd.zdywmc == "ywmc") {
+                     zd.sm.disabled = true;
                   zd.modelVal = nameExit(this.ywdy.ywdy.hdmc);
                 } else {
                   if (zd.zdywmc == "ywbh") {
                     if (this.$route.query.ywbh) {
+                         zd.sm.disabled = true;
                       zd.modelVal = this.$route.query.ywbh;
                     } else {
                       zd.modelVal = "保存业务后自动回显";
@@ -381,6 +387,7 @@ export default {
         });
         this.tabArrCopy = JSON.parse(JSON.stringify(this.tabArr))
         queryInfo(this.data, this.tabArr);
+        
         this.ifShow = false;
         this.$loading.hide();
         if (callback) {
@@ -449,6 +456,15 @@ export default {
           } else {
             this.canEdit = false;
           }
+          //这判断控制页签是否能够输入
+          if(res.ywdy.sjywmc=='项目管理|宗地新建'){
+            this.yqcanedit = 2
+          }else if(res.ywdy.sjywmc=='项目管理|幢新建'){
+             this.yqcanedit = 3
+          }else{
+             this.yqcanedit = 0
+          }
+
           this.dtyqRt=await peizhi(res.ywdy.sjywmc)
           if (callback) {
             callback();
@@ -543,14 +559,7 @@ export default {
       saveInfo(this.data, this.tabArr);
       await this.$api.saveData(this.data).then((res) => {
         this.$message.success('保存成功')
-        this.$router.push({
-          path: "detail_dtyq_ywbh",
-          query: {
-            ywbh: res,
-            ywxh: this.$route.query.ywxh,
-          },
-        });
-        if (callback) {
+         if (callback) {
             callback();
         }
       });

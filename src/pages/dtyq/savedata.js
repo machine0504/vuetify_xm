@@ -41,11 +41,14 @@ export let dwgl =   ()=>{
             kfqyInfo.grxx.push({
                 grlb:"法定代理人",
                 js:'法定代理人',
-                zjlb:"居民身份证"
+                zjlb:"居民身份证",
+                grqch:ss.grqch,
+                lxdh:ss.lxdh,
+                zjhm:ss.lxdh,
+                
             })
             data.jd_gr.push(kfqyInfo)
             
-
             Vue.prototype.$http.get("/v1/user/getSession").then(res1 => {
                 let aaa = {};
                 if(res1.dwinfo){

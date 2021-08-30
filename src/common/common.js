@@ -785,7 +785,7 @@ const isJDFn = ( modulesData, hddy ) => {
 						isJDStr = '是'
 					}
 				} else {
-					if ( grInfo.dwinfo.dwqch == val.grqch ) {
+					if ( dwqchIndexOfFn(grInfo.dwinfo.dwqch,val.grqch) ) {
 						isJDStr = '是'
 					}
 				}
@@ -811,7 +811,7 @@ const isYDFn = ( modulesData, hddy ) => {
 				} else {
 					console.log(7788855111,isYDStr,grInfo.dwinfo.dwqch ,val.grqch)
 					
-					if ( grInfo.dwinfo.dwqch == val.grqch ) {
+					if ( dwqchIndexOfFn(grInfo.dwinfo.dwqch,val.grqch) ) {
 						isYDStr = '是'
 					}
 				}
@@ -822,6 +822,18 @@ const isYDFn = ( modulesData, hddy ) => {
 	}
 	console.log(7788855222,isYDStr)
 	return isYDStr;
+}
+
+//20210830 现在抵押注销是发现有 银行和公积金中心用、给开的
+
+const dwqchIndexOfFn = (qchStr1,qchStr2)=>{
+	let returnBoolean = false;
+	let qchArr1 = qchStr1.split('、');
+	let qchArr2 = qchStr2.split('、');
+	if(qchArr1.indexOf(qchStr2)!=-1||qchArr2.indexOf(qchStr1)!=-1){
+		returnBoolean = true;
+	}
+	return returnBoolean
 }
 
 //当前登录人是否工作人员
