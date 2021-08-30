@@ -327,6 +327,7 @@ export default {
               fenzu.sm = JSON.parse(fenzu.sm);
             }
             if (fenzu.ziduanList.length > 0) {
+              fenzu.ziduanList = fenzu.ziduanList.sort(this.arrSort("zdsx"))
               fenzu.ziduanList.forEach((zd) => {
                 if (zd.sm) {
                     try{
@@ -345,6 +346,8 @@ export default {
                   if(yq.sm.yqcanedit){
                     if(yq.sm.yqcanedit<=this.$route.query.canedit){
                       zd.sm.disabled = true;
+                    }else{
+                       zd.sm.disabled = !this.canEdit;
                     }
                   }
                 }else{
@@ -381,6 +384,7 @@ export default {
         });
         this.tabArrCopy = JSON.parse(JSON.stringify(this.tabArr))
         queryInfo(this.data, this.tabArr);
+        
         this.ifShow = false;
         this.$loading.hide();
         if (callback) {
