@@ -249,6 +249,7 @@ export default {
               fenzu.sm = JSON.parse(fenzu.sm);
             }
             if (fenzu.ziduanList.length > 0) {
+                 fenzu.ziduanList = fenzu.ziduanList.sort(this.arrSort("zdsx"))
               fenzu.ziduanList.forEach((zd) => {
                 if (zd.sm) {
                   try{
