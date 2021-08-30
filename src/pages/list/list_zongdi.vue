@@ -13,12 +13,12 @@
             </div>
             <div class='scroll-xiangmu' v-if='!showtable' ref='scroll'>
                 <div class='xiangmu-box'>
-                    <div class='card-box' @click='injianshe' v-for='(item,index) in 4' :key='item'>
+                    <div class='card-box'  v-for='(item,index) in listData' :key="'index_zongdi' + index">
                         <div class='title'>建设项目名称 </div>
-                        <div class='content-text'>现有宗地数:</div>
+                        <div class='content-text'>现有宗地数:<span style='margin-right:5px'></span>{{item.zd.length}}</div>
                         <div class='content-button'>
-                            <v-btn class=" mt-1" color="primary">
-                                <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px"> mdi-plus</v-icon>
+                            <v-btn class=" mt-1" color="primary" @click.stop='addzongdi(item)'>
+                                <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px" > mdi-plus</v-icon>
                                     新增宗地
                              </v-btn>
                              <v-btn @click.stop='addZhuang(index)' class=" mt-1" style="margin-left:10px" color="primary">
@@ -31,7 +31,7 @@
                                 <div class='right'  @click.stop='shoujianshe(index)'>返回  <v-icon  size="14" style="  color:hsla(0,0%,100%,.7);width: 10px">mdi-arrow-right</v-icon>  </div>
                             </div>
                             <div class='button-box'>
-                                <v-btn  color="primary">
+                                <v-btn  color="primary" v-for="zd in item.zd" :key='zd'>
                                     测试宗地名称
                                 </v-btn>
                             </div>
@@ -77,9 +77,9 @@
                 </template>
                 </v-data-table>
             </div>
-            <div class='bottom-button' v-if='showtable'>
-                <v-btn @click='showtable=false' class="mb-1 ml-2 mt-1" color="primary">
-                    返回建设项目
+            <div class='bottom-button' v-if='!showtable'>
+                <v-btn @click='addnew' class="mb-1 ml-2 mt-1" color="primary">
+                    新增建设项目
                 </v-btn>
             </div>
         </div>
@@ -98,12 +98,20 @@ export default {
 				{ text: '幢操作', align: 'center nowrap', value: 'select', width: '25%', }
 			],
             expanded:[],
-            listData:[{xmmc:''},{xmmc:''},{xmmc:''},{xmmc:''},{xmmc:''},{xmmc:''},{xmmc:''},],
+            listData:[],
             showtable:false,
             active:[],
+             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+               tablePageData: {
+				currPageNo: 1, //当前页
+				pageSize: 20, //每页显示多少
+				pageTotal: 0, //总页数
+				total: 0 //总数
+			},
         }
     },
     mounted(){
+        this.getListDataFn()
     },
     methods:{
         addZhuang(index){
@@ -112,7 +120,48 @@ export default {
         shoujianshe(index){
               this.active.splice(this.active.indexOf(index),1)
         },
+        async addzongdi(item){
+            this.$loading.show()
+             let data = {}
+            await this.$api.queryDetailData({ywbh:item.ywbh}).then(res=>{
+                data.jd_f = res.jd_f
+                data.jd_ql = res.jd_ql
+                data.jd_gr = res.jd_gr
+			})
+            data.jd_f.zhlist = []
+            data.jd_f.zhlist.push({
+                zl:'幢虚拟坐落',
+                zhdjdydm:'999999'
+            })
+             data.jd_f.zhlist[0].hlist = [{zl:'房屋虚拟坐落',hdjdydm:'999999'}]
+            
+            data.hd = {}
+            data.hd.ywxlxh = 21315
+            data.ywxh = 21315;
+             this.$api.saveData(data).then(async res => {
+                this.$loading.show();
+                this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: res,canedit:2,ywxh:21315});
+            }).catch(async err => {
+                this.$loading.hide();
+            });
+        },
+        addnew(){
+         
+             this.$router.push('/detail_dtyq?ywxh='+this.$route.query.ywxh)
+        },
         injianshe(){},
+         getListDataFn(){
+                this.$http.post('/adiAllPost/jghs-ldxx-get',{dwqch:this.grInfo.dwinfo.dwqch,sjywmc:'项目管理',ywmcxh:'21315'}).then(res=>{
+                    if(this.tablePageData.currPageNo==1){
+                        this.listData = res.jsxm.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val});
+                    }else{
+                        this.listData = [...this.listData,...res.jsxm.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val})];
+                    }
+                    this.listLoad = false;
+                    this.isLoad = false
+                    this.$loading.hide()
+                })
+		    },
     }
 }
 </script>
@@ -127,9 +176,9 @@ export default {
         display: flex;
 	    flex-direction:column;
         .scroll-xiangmu{
-           
+           padding-bottom:60px ;
             width: 100%;
-          
+            
             .xiangmu-box{
                 display: flex;
               
