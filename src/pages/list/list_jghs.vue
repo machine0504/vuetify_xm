@@ -1,11 +1,38 @@
 <template>
-    <div class='page-list' v-if='!isLoad'>
-         <template>
-			<div ref="resultDiv" class="result-div" v-pullLoading:[listLoad]="pullLoadingFn">
-				<v-data-table
+    <div class='page_list'>
+        <div class='flex-box'>
+            <div class='top-box' v-if='!showtable'></div>
+            <div class='search' v-if='!showtable' ref='search'>
+                <div class="r">
+                    <bit-input  class="search-input"  auto-grow  ></bit-input>
+                    <v-btn class="mb-1 ml-2 mt-1" color="primary">
+                        <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+                        搜索
+                    </v-btn>
+                </div>    
+            </div>
+            <div class='scroll-xiangmu' v-if='!showtable' ref='scroll'>
+                <div class='xiangmu-box'>
+                    <div class='card-box'  v-for='(item,index) in listData' :key="'index_zongdi' + index">
+                        <div class='title'>建设项目名称: {{item.jsydghxmmc}}</div>
+                        <div class='content-text'>现有宗地数:<span style='margin-right:5px'></span>{{item.zd.length}}</div>
+                        <div class='content-button'>
+                            <v-btn class=" mt-1" color="primary" @click.stop='jiagehuishang(item)'>
+                                <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px" > mdi-plus</v-icon>
+                                    宗地列表
+                             </v-btn>
+                             
+                        </div>
+                       
+                    </div>
+                    <div class='card-box-ding' v-for='(item,index) in 5' :key="'index' + index"></div>
+                </div>
+            </div>
+            <div class='table-box' v-if='showtable'>
+                <v-data-table
 					class="bit-table"
 					:headers="headers"
-					:items="listData"
+					:items="listDatatwo"
 					item-key="uuid"
 					:mobile-breakpoint="959"
 					hide-default-footer
@@ -17,117 +44,120 @@
 					:single-select="false"
 					v-model="selected"
 				>
-                    <template v-slot:item.select="{ item }">
-						<template >
-							<v-btn v-if='item.zd.length>0' class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
-                                幢表
-                                <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-                            </v-btn>
-						</template>
-					</template>
-
-                    <template v-slot:expanded-item="{ headers,item }">
-                        <td :colspan="headers.length">
-                           <div class='zhuang-box' v-if='item.zd.length>0'>
-                               <v-btn v-for="(i,index) in item.zd[0].zh1" :key="index+'ceshi'" class="mb-1 ml-2 mt-1 bit-table-2-btn" @click='checkitem(item,index)' color="primary">
-                                 {{i.lh}}<v-icon v-if='i.check==2' style="width: 10px; margin-left:5px">mdi-check</v-icon>
-                            </v-btn>
-                           </div>
-                        </td>
+                <template v-slot:item.select="{item}">
+                    <template >
+                        <v-btn  class="mb-1 ml-2 mt-1 " color="primary" @click='showzhuang(item)'>
+                            幢列表
+                            <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+                        </v-btn>
                     </template>
-					<!-- 未获取到或匹配到数据 -->
-					<template v-slot:no-data>
-						<bit-empty tip=""></bit-empty>
-					</template>
-					<template v-slot:no-results>
-						<bit-empty tip=""></bit-empty>
-					</template>
-				</v-data-table>
-			</div>
-		</template>
-        
-           <div class='xmgl-btn'>
-               <v-btn class="mb-1 mx-1 mt-1 font-size-16" large color="primary" @click='saveCreatYwFn'>
-					申请
-				</v-btn>
-           </div>
-       
+                </template>
+                
+                <template v-slot:expanded-item="{ headers,item }">
+                    <td :colspan="headers.length">
+                        <div class='zhuang-box'>
+                            <v-btn v-for="(i,index) in item.zh1" :key="index+'ceshi'" class="mb-1 ml-2 mt-1 bit-table-2-btn" @click='checkitem(item,index)' color="primary">
+                                {{i.lh}}<v-icon v-if='i.check==2' style="width: 10px; margin-left:5px">mdi-check</v-icon>
+                        </v-btn>
+                        </div>
+                    </td>
+                </template>
+                <!-- 未获取到或匹配到数据 -->
+                <template v-slot:no-data>
+                    <bit-empty tip=""></bit-empty>
+                </template>
+                <template v-slot:no-results>
+                    <bit-empty tip=""></bit-empty>
+                </template>
+                </v-data-table>
+            </div>
+            <div class='bottom-button' v-if='showtable'>
+                 <v-btn @click='showtable=false' class="mb-1 ml-2 mt-1" color="primary">
+                    <v-icon  size="14" style="margin-right:5px;margin-top:2px;width:10px">mdi-arrow-left</v-icon>返回建设项目列表
+                </v-btn>
+                <v-btn @click='addnewJghs' class="mb-1 ml-2 mt-1" color="primary">
+                    申请价格会商
+                </v-btn>
+            </div>
+        </div>
     </div>
-   
 </template>
 
 <script>
 import Vue from 'vue'
 export default {
-    components:{},
-    name:'detail_jghs',
+    name:"list_jghs",
     data(){
-        return {
-            showSelect: true,
-            selected: [],
-            grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
-            headers : [
+        return{
+              headers : [
 				{ text: '项目名称', align: 'center', value: 'xmmc' },
-				{ text: '项目坐落', align: 'center', value: 'xmzl' },
-				{ text: '选择对应幢', align: 'center nowrap', value: 'select' }
+                { text: '宗地名称', align: 'center', value: 'dkmc' },
+				{ text: '宗地坐落', align: 'center', value: 'xmzl' },
+				{ text: '幢操作', align: 'center nowrap', value: 'select', width: '25%', }
 			],
+            expanded:[],
             listData:[],
-            tablePageData: {
+            showtable:false,
+            active:[],
+             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+               tablePageData: {
 				currPageNo: 1, //当前页
 				pageSize: 20, //每页显示多少
 				pageTotal: 0, //总页数
 				total: 0 //总数
 			},
-            isLoad:true,
-            ywdy:null,
-            ywxh:'',
-            listLoad:false,
-
-            btnType:{},
-
-            jdrData:[],
-            kaifaqiye:{},
-
-            expanded:[],
+            listDatatwo:[],
             singleExpand:true,
+            selected:[],
+           
         }
     },
     mounted(){
-        this.ywxh = this.$route.query.ywxh
-        this.getYwdyFn(()=>{
-             this.init()
-        })
-       
+        this.getListDataFn()
     },
     methods:{
-        	async init(){
-                this.$loading.show();
-                this.isLoad = true;
-                let size = Math.ceil(window.innerHeight / 50) + 2;
-                this.tablePageData.pageSize = size > 5 ? size : 5;
-                this.getListDataFn();
-		    },
-            getYwdyFn(callback) {
-			 this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
-				this.ywdy = res;
-				if (this.ywdy.ywxl.length == 0) {
-					this.ywdy.ywxl.push(this.ywdy.hddy);
-				}
-				if (callback) {
-					callback();
-				}
-			});
-		    }, 
-            checkitem(item,index){
-            let i = this.listData.indexOf(item)
-            if(this.listData[i].zd[0].zh1[index].check==2){
-                Vue.set(this.listData[i].zd[0].zh1[index],"check",1);
+        jiagehuishang(item){
+            if(item.zd.length>0){
+                this.listDatatwo = item.zd
+                this.showtable = true
             }else{
-                Vue.set(this.listData[i].zd[0].zh1[index],"check",2);
+                this.$message.error('该项目下无宗地')
             }
-            },
-            getListDataFn(btnFn){
-                this.$http.post('/adiAllPost/jghs-ldxx-get',{dwqch:this.grInfo.dwinfo.dwqch,sjywmc:'项目管理',ywmcxh:'21315'}).then(res=>{
+           
+        },
+        addnewJghs(){
+            
+        },
+        showzhuang(item){
+            console.log(item)
+            let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
+            let i = this.listDatatwo.indexOf(item)
+            this.listDatatwo.forEach(item=>{
+                    item.checkselect = false
+            })
+            this.listDatatwo[i].checkselect = false
+            if(index!=-1){
+					this.expanded.splice(i,i>-1?1:0);
+            }else{
+                if(this.singleExpand){
+                    this.expanded = [];
+                    this.expanded.push(item);
+                }else{
+                    this.expanded.push(item)
+                }	
+            }
+            console.log( this.expanded)
+        },
+        checkitem(item,index){
+            let i = this.listDatatwo.indexOf(item)
+            if(this.listData[i].zd[0].zh1[index].check==2){
+                Vue.set(this.listDatatwo[i].zh1[index],"check",1);
+            }else{
+                Vue.set(this.listDatatwo[i].zh1[index],"check",2);
+            }
+        },
+         getListDataFn(){
+                this.$http.post('/adiAllPost/jghs-ldxx-get',{dwqch:this.grInfo.dwinfo.dwqch}).then(res=>{
                     if(this.tablePageData.currPageNo==1){
                         this.listData = res.jsxm.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val});
                     }else{
@@ -136,157 +166,173 @@ export default {
                     this.listLoad = false;
                     this.isLoad = false
                     this.$loading.hide()
-                    if(btnFn){
-                        btnFn()
-                    }
                 })
-               // let getListData = getListData={grqch:this.grInfo.dwinfo.dwqch ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}}
-                // this.$http.post('/getZhListByLoginUser', getListData,{bitload:false}).then(async res=>{
-                //     if(this.tablePageData.currPageNo==1){
-                //         this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val});
-                //     }else{
-                //         this.listData = [...this.listData,...res.zhList.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val})];
-                //     }
-                //     this.listLoad = false;
-                //     this.isLoad = false
-                //     this.$loading.hide()
-                //     if(btnFn){
-                //         btnFn()
-                //     }
-                // })
-                
 		    },
-
-            async pullLoadingFn(){
-                if(!this.listLoad){
-                    this.$loading.show()
-                    this.listLoad = true
-                    this.tablePageData.currPageNo++;
-                    this.getListDataFn();
-                }
-				
-		    },
-
-            async switchExpandFn(item){
-			let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
-            let checkindex = this.listData.indexOf(item)
-            this.listData.forEach(item=>{
-                if(item.zd.length>0){
-                    item.zd[0].checkselect = false
-                }
-            })
-            this.listData[checkindex].zd[0].checkselect = true
-				if(index!=-1){
-					this.expanded.splice(index,index>-1?1:0);
-				}else{
-					if(this.singleExpand){
-						this.expanded = [];
-						this.expanded.push(item);
-					}else{
-						this.expanded.push(item)
-					}	
-				}
-				await this.$loading.hide();
-			
-			
-		},
-
-            async saveCreatYwFn() {
-			
-                this.$loading.show();
-                
-                //组装数据
-                let data = {};
-                data.ywbh = '';
-                data.ywxh = this.ywxh;
-                //活动
-                data.hd = {};
-                data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh; //业务序号细类
-
-                //将登人 
-                data.jd_gr = [];
-                
-                let queryywbh = ''
-                    
-                    
-                    //将登权利（从将登人里面取得）
-                    
-                let zlist = [];
-                
-                this.listData.forEach(item=>{
-                    if(item.zd.length>0){
-                        if(item.zd[0].checkselect ==true){
-                            console.log(item)
-                            queryywbh = item.ywbh
-                            data.jd_f = {...item.zd[0]}
-                            item.zd[0].zh1.forEach(itemt=>{
-                            if(itemt.check==2){
-                                zlist.push(itemt)
-                            }
-                        })
-                        }
-                    }
-                })
-
-                zlist.forEach(item=>{
-                    item.hlist = []
-                    item.hlist.push({zl:'房屋虚拟坐落',hdjdydm:'999999'})
-                })
-                await this.$api.queryDetailData({ywbh:queryywbh}).then(res=>{
-					data.jd_gr  =  res.jd_gr
-                    data.jd_f  =  res.jd_f
-                    data.jd_ql  =  res.jd_ql
-				})
-                    
-                data.jd_f.zhlist = []
-                data.jd_f.zhlist = zlist;
-                delete data.jd_f.zh1
-                data.zjr = [];
-                    
-              
-                    this.$loading.show();
-                    this.$api.saveData(data).then(async res => {
-                            this.ywbh = res;
-                            this.$loading.show();
-                            this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: res, ywxh: this.ywxh });
-                        }).catch(async err => {
-                            this.$loading.hide();
-                        });
-			
-		    },
-
-            
     }
 }
 </script>
 
 <style lang="scss" scoped>
-::v-deep .v-data-table tbody tr.v-data-table__expanded__content{
-    box-shadow:none;
-}
-.page-list{
-	width: 100%;
+.page_list{
+    width: 100%;
+	background: white;
 	height: 100%;
-	overflow: hidden;
+	
+    .flex-box{
+        display: flex;
+	    flex-direction:column;
+        .scroll-xiangmu{
+           padding-bottom:60px ;
+            width: 100%;
+            
+            .xiangmu-box{
+                display: flex;
+              
+                flex-wrap: wrap;
+                justify-content:  space-evenly;
+                .card-box{
+                    cursor: pointer;
+                    height: 168px;
+                    width: 360px;
+                    position: relative;
+                    background: rgb(31, 112, 135);
+                    margin-bottom: 10px;
+                    border-radius: 5px !important;
+                    overflow: hidden;
+                    box-shadow: 0 3px 1px -2px rgb(0 0 0 / 20%), 0 2px 2px 0 rgb(0 0 0 / 14%), 0 1px 5px 0 rgb(0 0 0 / 12%);
+                    .title{
+                        height: 56px;
+                        width: 100%;
+                        box-sizing: border-box;
+                        padding: 16px;
+                        color:#fff;
+                        font-size: 20px;
+                        span{
+                            float: right;
+                            font-size: 12px;
+                        }
+                    }
+                    .content-text{
+                        padding-left: 16px;
+                        color:#fff;
+                        height: 56px;
+                        font-size: 16px;
+                    }
+                    .content-button{
+                        padding-left: 16px;
+                        height: 56px;
+                    }
+                   
+                    .zhuang-box{
+                        position: absolute;
+                        width: 360px;
+                        height: 168px;
+                        top: 168px;
+                        left: 0px;
+                        transition: all 0.5s;
+                        
+                        background-color: rgb(56, 95, 115);
+                        .title-twp{
+                            width: 360px;
+                            height: 40px;
+                            line-height: 40px;
+                            color: #fff;
+                            font-size: 16px;
+                            text-align: center;
+                            position: relative;
+                            .right{
+                                height: 40px;
+                                position: absolute;
+                                top: 0px;
+                                right: 10px;
+                                color:hsla(0,0%,100%,.7);
+                                line-height: 40px;
+                                font-size: 14px;
+                                
+                            }
+                        }
+                        .button-box{
+                            height: 128px;
+                            width: 360px;
+                            display: flex;
+                             flex-wrap: wrap;
+                            justify-content:  space-evenly;
+                        }
+                    }
+                     .activezhuang{
+                        top:0px
+                    }
+                }
+                .card-box-ding{
+                    width: 360px;
+                    height: 0px;
+                    
+                }
+            }
+           
+        }
+        .table-box{
+            margin-top: 20px;
+            padding-left: 20px;
+            padding-right: 20px;
+            width: 100%;
+            padding-bottom: 60px;
+        }
+    }
 }
-.result-div{
-	width: 100%;
-	overflow: hidden;
-	overflow-y: scroll;
-    height: calc(100% - 60px);
-}
-.xmgl-btn{
+.bottom-button{
     height: 60px;
     width: 100%;
     display: flex;
+    position: fixed;
+    bottom: 0px;
+    left: 0px;
     justify-content: center;
     align-items: center;
+    background: #fff;
 }
+.top-box{
+    height: 61px;
+    width: 100%;
+   
+}
+.search {
+    z-index: 50;
+    padding-top: 6px;
+    position: fixed;
+    background: white;
+    top: 60px;
+    left: 0px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-direction: column;
+  
+   
+    .r {
+        width: 80%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: nowrap;
+        padding: 0 8px;
+        margin-bottom: 10px;
+        .search-input {
+            flex: 2;
+            margin-right: 20px;
+        }
+    }
+}
+
 .zhuang-box{
     display: flex;
     padding: 10px;
     flex-wrap: wrap;
 
 }
+::v-deep .v-data-table tbody tr.v-data-table__expanded__content{
+    box-shadow:none;
+}
 </style>
-
