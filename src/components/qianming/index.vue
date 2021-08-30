@@ -206,6 +206,7 @@ export default {
         this.$http.post('/jgdzqz/hqywqzzt',{
           ywbh:this.ywbh
         }).then(res=>{
+          //存在则不再弹窗
           if(res.ywsfxyqz&&res.ywsfyjqz){
                 this.src = this.$refs.canvasF.toDataURL("image/png");
                 this.closeFn(null, this.src);
