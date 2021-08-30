@@ -25,7 +25,6 @@ import {
     oldqfhtzdItems_yc_httk2_6,
     oldqfhtzdItems_yc_httk_fj
 } from '@/pages/ctt/ht/edit-template/ywinfoCfg-oldqfhtzd_yc'
-import Vue from 'vue';
 
 let jdrItems = [
     {name: '全称', id: 'jdr#jdrqch'},
