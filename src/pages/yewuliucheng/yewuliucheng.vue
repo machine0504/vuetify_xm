@@ -230,7 +230,7 @@
 				//这里加一个预售许可受理步骤的特殊提交
 				  if(this.ywxh==15782){
                     if(this.$refs.form.validate()){
-						 this.$loading.show()
+						this.$loading.show()
                         this.$api.submitData({hdxh:this.ywxh,bz:this.ysxkzbz,jyywzmzshm:this.ysxkzh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
 							this.$loading.show()
 							this.dialog = false
