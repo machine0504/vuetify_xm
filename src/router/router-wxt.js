@@ -516,15 +516,15 @@ export default [ {
 			auth: true
 		}
 	},
-		//数据展示
-		{
-			path: '/data_view',
-			name: 'data_view',
-			component: ( ) => import( '@/pages/dataView/index' ),
-			meta: {
-				auth: true
-			}
-		},
+	//数据展示
+	{
+		path: '/data_view',
+		name: 'data_view',
+		component: ( ) => import( '@/pages/dataView/index' ),
+		meta: {
+			auth: true
+		}
+	},
 	//动态页面
 	{
 		path: '/detail_dtyq',
@@ -556,6 +556,15 @@ export default [ {
 		path: '/zjjg_create_blsc',
 		name: 'zjjg_create_blsc',
 		component: ( ) => import( '@/pages/zjjg/create_blsc' ),
+		meta: {
+			auth: true
+		}
+	},
+	//报表菜单
+	{
+		path: '/report_menu',
+		name: 'report_menu',
+		component: ( ) => import( '@/pages/report_menu/report_menu' ),
 		meta: {
 			auth: true
 		}
