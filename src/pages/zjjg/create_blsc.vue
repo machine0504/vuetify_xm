@@ -559,8 +559,7 @@ export default {
 								let hasZHMJ = true;
 								if(modulesDta.yd_f&&modulesDta.yd_f.zhlist&&modulesDta.yd_f.zhlist.length>0){
 									modulesDta.yd_f.zhlist.forEach(zh=>{
-										//if(!((zh.dsmj||zh.dsmj==0)&&(zh.dxmj||zh.dxmj==0))){
-										if(!((zh.dsmj&&+zh.dsmj>0)&&(zh.dxmj&&zh.dxmj>0))){
+										if(!((zh.dsmj&&+zh.dsmj>=0)&&(zh.dxmj&&+zh.dxmj>=0))){
 											hasZHMJ = false;
 										}
 									})
