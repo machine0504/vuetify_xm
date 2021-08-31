@@ -140,6 +140,39 @@
         >注册</v-btn
       >
     </v-row>
+    <v-dialog
+      v-model="dialog"
+      width="500"
+    >
+      <v-card>
+        <v-card-title class="text-h5 grey lighten-2">
+          请选择审核方式
+        </v-card-title>
+        <v-card-text>
+          <v-radio-group v-model="radioGroup">
+            <v-radio
+              label="法人审核"
+              value="1"
+            ></v-radio>
+            <v-radio
+              label="政府审核"
+              value="2"
+            ></v-radio>
+          </v-radio-group>
+        </v-card-text>
+        <v-divider></v-divider>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            color="primary"
+            text
+            @click="xzshfs"
+          >
+            确定
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-container>
 </template>
 <script>
@@ -153,6 +186,12 @@ import bz from "./components/bz";
 export default {
   data() {
     return {
+      //8.30 新增
+      dialog:false,
+      radioGroup:'1',
+      unitdata:null,
+      rgsdata:null,
+      //
       firstVal: "",
       cols: 6,
       card: "",
@@ -280,6 +319,18 @@ export default {
     clickBtn(data){
       this.btnAble=data
     },
+    //选择审核方式
+    xzshfs(){
+      this.dialog=false
+      //法人审核
+      if(this.radioGroup=='1'){
+        this.share1(this.unitdata,this.rgsdata);
+      }
+      //政府审核
+      else if(this.radioGroup=='2'){
+        this.$router.push('/list_dwgl?ywxh=21215')
+      }
+    },
     async goPage() {
       // if(this.government){
       //   this.btnAble=true
@@ -320,7 +371,14 @@ export default {
                   dwlb: this.dwlb,
                   dwqch: this.$refs.company.name,
                 }
-                this.share1(unitdata,rgsdata);
+                //8.30 祥哥要求 重庆开发企业可以政府审核和法人审核
+                if(window.baseConfig.versionType.indexOf('重庆')!=-1&&this.dwlb=='开发企业'){
+                  this.dialog=true
+                  this.unitdata=unitdata
+                  this.rgsdata=rgsdata
+                }else{
+                  this.share1(unitdata,rgsdata);
+                }
               } else {
                 this.$confirm("注册失败.014MDX", [
                   {
