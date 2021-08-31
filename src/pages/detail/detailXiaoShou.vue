@@ -12,15 +12,16 @@
 					<v-tab :value="0">1.业务</v-tab>
 					<v-tab :value="1">2.开发企业</v-tab>
 					<v-tab :value="2">3.项目</v-tab>
-					<v-tab :value="3">4.幢</v-tab>
-					<v-tab :value="4">5.进度</v-tab>
-					<v-tab :value="5">6.销售方式</v-tab>
-					<v-tab :value="6">7.抵押情况</v-tab>
-					<v-tab :value="7">8.价格备案情况</v-tab>
-					<v-tab :value="8">9.预售资金监管</v-tab>
-					<v-tab :value="9">10.物业服务</v-tab>
-					<v-tab :value="10">11.预售行为承诺</v-tab>
-					<v-tab :value="11">12.附件</v-tab>
+					<v-tab :value="3">4.宗地</v-tab>
+					<v-tab :value="4">4.幢</v-tab>
+					<v-tab :value="5">5.建设进度情况</v-tab>
+					<v-tab :value="6">6.价格备案情况</v-tab>
+					<v-tab :value="7">7.销售方式</v-tab>
+					<v-tab :value="8">8.抵押情况</v-tab>
+					<v-tab :value="9">9.预售资金监管</v-tab>
+					<v-tab :value="10">10.物业服务</v-tab>
+					<v-tab :value="11">11.预售行为承诺</v-tab>
+					<v-tab :value="12">12.附件</v-tab>
 					
 				</v-tabs>
 			</div>
@@ -55,41 +56,44 @@
 			<div class="pa-2 paddingbox" v-show="Step == 2">
 				<xiangmu :ywbh="ywbh" :canEdit='canEdit' :ywdy="ywdy" :data="ywData"></xiangmu>
 			</div>
-			<!-- 幢 -->
+			<!-- 宗地 -->
 			<div class="pa-2 paddingbox" v-show="Step == 3">
+				<zongdi :ywbh="ywbh" :canEdit='canEdit' :ywdy="ywdy" :data="ywData"></zongdi>
+			</div>
+			<!-- 幢 -->
+			<div class="pa-2 paddingbox" v-show="Step == 4">
 				<zhuang :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit'></zhuang>
 			</div>
 			<!-- 进度 -->
-			<div class="pa-2 paddingbox" v-show="Step == 4">
+			<div class="pa-2 paddingbox" v-show="Step == 5">
 				<jingdu :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit'></jingdu>
 			</div>
-		
+		      <!-- 价格备案情况 -->
+			<div class="pa-4 paddingbox" v-show="Step == 6">
+                <jiagebeian ref="jiagebeian" v-if='!ifShow' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit'></jiagebeian>
+			</div>
 			<!-- 6.销售计划 -->
-			<div class="pa-4 paddingbox" v-show="Step == 5">
-				<cqxsfa :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
+			<div class="pa-4 paddingbox" v-show="Step == 7">
+				<cqxsfa ref="xiaoshou" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
 			</div>
 
 			<!-- 7.抵押 -->
-			<div class="pa-2 paddingbox" v-show="Step == 6">
+			<div class="pa-2 paddingbox" v-show="Step == 8">
 				<cqdyqk  ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData" :canEdit='canEdit'></cqdyqk>
 			</div>
-            <!-- 价格备案情况 -->
-			<div class="pa-4 paddingbox" v-show="Step == 7">
-                <jiagebeian ref="jiagebeian" v-if='!ifShow' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit'></jiagebeian>
-			</div>
-			
+          
 			<!-- 8.预售资金监管 -->
-			<div class="pa-4 paddingbox" v-show="Step == 8">
+			<div class="pa-4 paddingbox" v-show="Step == 9">
 				<zijin :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData"></zijin>
 			</div>
 
 			<!-- 9.物业服务 -->
-			<div class="pa-4 paddingbox" v-show="Step == 9">
+			<div class="pa-4 paddingbox" v-show="Step == 10">
 				<wuyefuwu ref='wuyefuwu' :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData" :wyfwqy='wyfwqy' :wybabm='wybabm' :wyxpqy='wyxpqy' ></wuyefuwu>
 			</div>
 
 
-			<div class="pa-2 paddingbox" v-show="Step == 10">
+			<div class="pa-2 paddingbox" v-show="Step == 11">
 				<v-form ref="form" lazy-validation>
 						<div class="modules-div">
 							<v-card flat>
@@ -128,7 +132,7 @@
 				</v-form>
 			</div>
 
-			<div class="pa-2 paddingbox" v-show="Step == 11">
+			<div class="pa-2 paddingbox" v-show="Step == 12">
 				<template v-if='zjlbData.length>0'>
 					<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 				</template>
@@ -157,6 +161,7 @@ import cqxsfa from '@/components/yushou/cqxsfa.vue';
 import cqdyqk from '@/components/yushou/cqdyqk.vue';
 import kaifaqiye from '@/components/yushou/kaifaqiye.vue';
 import xiangmu from '@/components/yushou/xiangmu.vue';
+import zongdi from '@/components/yushou/zongdi.vue';
 //import upLoad from '@/components/uploads/zjdata';
 import zhuang from '@/components/yushou/zhuang';
 import jingdu from '@/components/yushou/jingdu';
@@ -167,7 +172,7 @@ import jiagebeian from '@/components/yushou/jiagebeian';
 import upLoad from '@/components/uploads/zjdata';
 
 export default {
-	components: { kaifaqiye,xiangmu,zhuang,jingdu,cqxsfa,zijin,wuyefuwu,cqdyqk,jiagebeian,upLoad},
+	components: { kaifaqiye,xiangmu,zhuang,jingdu,cqxsfa,zijin,wuyefuwu,cqdyqk,jiagebeian,upLoad,zongdi},
     name:'xiaoshoufangan',
 	data(){
 		return {
@@ -395,7 +400,7 @@ export default {
             if(this.$refs.jiagebeian){
 				 this.$refs.jiagebeian.savezhuang()
 			}
-
+            this.$refs.xiaoshou.savexiaoshou()
 			this.$refs.wuyefuwu.savewuye()
 
 			//修改物业费用

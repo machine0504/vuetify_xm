@@ -14,7 +14,7 @@
             <div class='scroll-xiangmu' v-if='!showtable' ref='scroll'>
                 <div class='xiangmu-box'>
                     <div class='card-box'  v-for='(item,index) in listData' :key="'index_zongdi' + index">
-                        <div class='title'>建设项目名称: {{item.jsydghxmmc}}</div>
+                        <div class='title-ttt'>建设项目名称: {{item.jsydghxmmc}}</div>
                         <div class='content-text'>现有宗地数:<span style='margin-right:5px'></span>{{item.zd.length}}</div>
                         <div class='content-button'>
                             <v-btn class=" mt-1" color="primary" @click.stop='jiagehuishang(item)'>
@@ -143,16 +143,21 @@ export default {
            
         },
         async addnewJghs(){
+            this.$loading.show()
             let jghsobj = {}
             jghsobj.hd={}
             jghsobj.ywbh = '';
-            jghsobj.ywxh = this.ywxh;
-            jghsobj.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
+            jghsobj.ywxh = this.$route.query.ywxh;
+            jghsobj.hd.ywxlxh =  this.$route.query.ywxh;
             let ywbharr = []
             let zhuanghao = []
+           
             if(this.expanded.length>0){
-                this.expanded.zh1.forEach(item=>{
-                    if(ywbharr.indexOf(item>-1)){
+                this.expanded[0].zh1.forEach(item=>{
+                  
+                
+                    if(ywbharr.indexOf(item.ywbh)>-1){
+   
                     }else{
                         if(item.check==2){
                             zhuanghao.push(item.lh)
@@ -160,22 +165,31 @@ export default {
                         }
                     }
                 })
+                console.log(ywbharr)
                 if(ywbharr.length>0){
-                    let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded.ywbh})
+                    
+                    let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
                     jghsobj.jd_gr  =  zongdiobj.jd_gr
                     jghsobj.jd_f  =  zongdiobj.jd_f
                     jghsobj.jd_ql  =  zongdiobj.jd_ql
                     jghsobj.jd_f.zhlist = []
                     for(let i =0;i<ywbharr.length;i++){
-                        let zhuangobj =  await this.$api.queryDetailData({ywbh:ywbharr[i].ywbh})
+                        let zhuangobj =  await this.$api.queryDetailData({ywbh:ywbharr[i]})
                         zhuangobj.jd_f.zhlist.forEach(zhuang=>{
                             if(zhuanghao.indexOf(zhuang.lh)>-1){
                                 jghsobj.jd_f.zhlist.push(JSON.parse(JSON.stringify(zhuang)))
                             }
                         })
                     }
+                     this.$api.saveData(jghsobj).then(async res => {
+                            this.ywbh = res;
+                            this.$loading.show();
+                            this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: res, ywxh: this.ywxh });
+                        }).catch(async err => {
+                            this.$loading.hide();
+                        });
                 }else{
-                    this.$message.error('请先选择对应宗地或宗地')
+                    this.$message.error('请先选择对应宗地或宗地1')
                 }
             }else{
                 this.$message.error('请先选择对应宗地或宗地')
@@ -252,8 +266,9 @@ export default {
                     border-radius: 5px !important;
                     overflow: hidden;
                     box-shadow: 0 3px 1px -2px rgb(0 0 0 / 20%), 0 2px 2px 0 rgb(0 0 0 / 14%), 0 1px 5px 0 rgb(0 0 0 / 12%);
-                    .title{
-                        height: 56px;
+                    .title-ttt{
+                        height: 66px;
+                        line-height: 26px;
                         width: 100%;
                         box-sizing: border-box;
                         padding: 16px;
@@ -267,7 +282,7 @@ export default {
                     .content-text{
                         padding-left: 16px;
                         color:#fff;
-                        height: 56px;
+                        height: 40px;
                         font-size: 16px;
                     }
                     .content-button{

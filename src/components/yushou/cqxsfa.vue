@@ -30,23 +30,36 @@
 				</div>
 			</v-card>
 		</div>
+		<div class="modules-div" >
+			<v-card flat>
+				<div class="bit-title"><bit-title title="销售计划"></bit-title></div>
+				<div>
+					<v-card outlined>
+						<v-card-text class="pa-2 pb-3 pt-1">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="开盘日期" :disabled="!canEdit" date auto-grow placeholder="请选择日期" v-model="zhuang.kprq"></bit-date></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘地点" :disabled="!canEdit" clearable v-model="zhuang.kpdd"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘地点经度" :disabled="!canEdit" clearable v-model="zhuang.kpddjd"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘地点经度" :disabled="!canEdit" clearable v-model="zhuang.kpddwd"></bit-input></v-col>
+							    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-select :disabled="!canEdit" label="选房方式" :items="xiaoshou" v-model="zhuang.xffs" item-text="text" item-value="value"></bit-select>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</v-card>
+		</div>
 		<!-- 幢 -->
 		<div class="modules-div">
-			<div class="bit-title"><bit-title :title="`项目-幢-销售计划`"></bit-title></div>
+			<div class="bit-title"><bit-title :title="`幢-销售计划`"></bit-title></div>
 			<div v-for="(zh,index) in data.jd_f.zhlist" :key="'indexzh_' + index" :style="{marginTop:index>0?'12px':''}">
 				<v-card flat>
 					<v-card outlined>
 						<v-card-text class="pa-2 pb-3 pt-1">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled auto-grow clearable v-model="zh.lh"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled auto-grow clearable v-model="zh.zl"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="开盘日期" :disabled="!canEdit" date auto-grow placeholder="请选择日期" v-model="zh.kprq"></bit-date></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘地点" :disabled="!canEdit" clearable v-model="zh.kpdd"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select :disabled="!canEdit" label="选房方式" :items="xiaoshou" v-model="zh.xffs" item-text="text" item-value="value"></bit-select>
-								</v-col>
-								<!-- <v-col class="pa-0 px-2" cols="12" sm="12" v-if="zh.xffs!='刚需优先'&&zh.xffs!='先到先得'" @change='changexffs' md="6" lg="4"><bit-input label="自定义选房方式" auto-grow :disabled="!canEdit"  clearable ></bit-input></v-col> -->
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="样板间坐落" :disabled="!canEdit" clearable v-model="zh.ybfzl" ></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="交付样板房坐落" :disabled="!canEdit" clearable v-model="zh.ybfzl" ></bit-input></v-col>
 							</v-row>
 							<!-- 销售企业 -->
 							<div class="modules-div">
@@ -159,19 +172,33 @@ export default {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			show:false,
 			cqxsfs:[{text:'自销',value:'自销'},{text:'代销',value:'代销'}],
-			xiaoshou:[{text:'刚需优先',value:'刚需优先'},{text:"先到先得",value:'先到先得'},{text:"其他",value:'其他'}]
+			xiaoshou:[{text:'刚需优先',value:'刚需优先'},{text:"先到先得",value:'先到先得'},{text:"其他",value:'其他'}],
+			zhuang:{
+				kprq :'',
+				kpdd :"",
+				kpddjd :"",
+				kpddwd :'',
+				xffs:'',
+			}
 		};
 	},
 	watch: {},
 	async created() {
-		if(this.data.jd_f.qx){
-			this.data.jd_f.sheng = (this.data.jd_f.qx+'').substring(0,2)+'0000';
-			this.data.jd_f.shi = (this.data.jd_f.qx+'').substring(0,4)+'00';
+		
+	    for(let i in this.zhuang){
+			this.zhuang[i] = this.data.jd_f.zhlist[0][i]
 		}
-		console.log('组件获取的数据:',this.data)
 		this.show = true;
 	},
 	methods: {
+		savexiaoshou(){
+			//因为每一幢的数据相同 
+			this.data.jd_f.zhlist.forEach(item=>{
+				for(let key in this.zhuang){
+					item[key] = this.zhuang[key]
+				}
+			})
+        },
 		reset() {
 			this.$refs.form_xsfa.reset();
 		},
