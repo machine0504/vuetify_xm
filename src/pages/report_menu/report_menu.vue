@@ -1,0 +1,239 @@
+<template>
+  <div class="table">
+    <div class="ymtable">
+      <table>
+        <thead>
+          <tr>
+            <th>报表名称</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(item,index) in list" :key="index">
+            <td>{{item.name}}</td>
+            <td style="width:150px;">
+              <input type="button" @click="output(item.param)" value="输出" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</template>
+
+<script>
+
+export default {
+  data() {
+    return {
+      list: [
+        {
+          name: "预售许可查询",
+          param: "1210"
+        },
+        {
+          name: "商品房合同管理列表",
+          param: "52131"
+        },
+        {
+          name: "监管协议下全部楼栋信息",
+          param: "52133"
+        },
+        {
+          name: "楼栋信息",
+          param: ""
+        },
+        {
+          name: "楼栋具体入账信息",
+          param: ""
+        },
+        {
+          name: "预售资金记账记录",
+          param: ""
+        },
+        {
+          name: "重点监管资金拨付列表",
+          param: ""
+        },
+        {
+          name: "非重点监管资金拨付列表",
+          param: ""
+        },
+      ],
+      link: "http://yancheng.bit-service.com:8082/ii-ui/export/downloadTableFile?parameter="
+    }
+  },
+  methods: {
+    output(param) {
+      if (!param) {
+        alert("功能开发中!")
+        return
+      }
+      let a = document.createElement("a")
+      a.setAttribute("href", this.link + param)
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+    }
+  }
+}
+</script>
+
+<style scoped>
+.page {
+  position: relative;
+}
+.content {
+  background-color: beige;
+  left: 40%;
+  position: fixed;
+  top: 30%;
+  width: 500px;
+  height: 450px;
+  z-index: 25;
+}
+.content input[type="button"] {
+  width: 70px;
+
+  background-color: rgb(50, 120, 180);
+
+  padding: 5px 20px;
+
+  letter-spacing: 5px;
+
+  color: #eee;
+}
+
+.content p {
+  margin-right: 20px;
+}
+
+.content input {
+  width: 150px;
+
+  padding: 5px 10px;
+
+  font-size: 14px;
+
+  border-radius: 4px;
+
+  outline: none;
+
+  border: 1px solid #aaa;
+}
+.add {
+  text-align: center;
+}
+
+.ymtable {
+  text-align: center;
+  width: 80%;
+}
+.table.ymtable table tr td a {
+  color: #369;
+  text-decoration: none;
+}
+.table .ymtable {
+  padding: 20px;
+}
+
+.table .ymtable table {
+  width: 80%;
+
+  border: 1px solid #ccc;
+
+  border-collapse: collapse;
+}
+
+.table .ymtable table tr td,
+.table .ymtable table tr th {
+  padding: 10px;
+
+  border: 1px solid #ccc;
+
+  text-align: center;
+
+  font-size: 14px;
+
+  line-height: 14px;
+}
+
+.table .ymtable table tr td a {
+  color: #369;
+
+  text-decoration: none;
+}
+
+.table .ymtable table .firstCol {
+  width: 50px;
+}
+.table {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 50px auto;
+  border-radius: 5px;
+}
+
+.table .add {
+  border-bottom: 1px solid #ccc;
+
+  padding: 20px;
+}
+
+.table .add label {
+  margin-right: 20px;
+}
+
+.table .add input {
+  width: 150px;
+
+  padding: 5px 10px;
+
+  font-size: 14px;
+
+  border-radius: 4px;
+
+  outline: none;
+
+  border: 1px solid #aaa;
+}
+
+.table .add input[type="button"] {
+  width: 70px;
+
+  background-color: rgb(50, 120, 180);
+
+  padding: 5px 20px;
+
+  letter-spacing: 5px;
+
+  color: #eee;
+}
+
+.table .add .xz {
+  margin-left: 50px;
+}
+.table .ymtable input[type="button"] {
+  width: 70px;
+
+  background-color: rgb(50, 120, 180);
+
+  padding: 5px 20px;
+
+  letter-spacing: 5px;
+
+  color: #eee;
+}
+.ymtable.page input[type="button"] {
+  width: 80px;
+
+  background-color: rgb(50, 120, 180);
+
+  padding: 5px 20px;
+
+  letter-spacing: 5px;
+
+  color: #eee;
+}
+</style>

@@ -85,7 +85,15 @@
 				</v-card-title>
 				<v-card-text>
 					<v-form ref="form" v-model="valid">
-						<text-area-auto-complete :rules="validateRules.NOEmpty" label="请选择或输入意见内容" v-model="yjnr" :history.sync="yjnrList" />
+						<v-card-text>
+							<text-area-auto-complete v-if='ywxh==15782' :rules="validateRules.NOEmpty" label="请输入预售许可证号:" v-model="ysxkzh"  />
+						</v-card-text>
+						<v-card-text>
+							<text-area-auto-complete v-if='ywxh==15782'   label="请输入预售证备注项" v-model="ysxkzbz"  />
+						</v-card-text>
+						<v-card-text>
+							<text-area-auto-complete  :rules="validateRules.NOEmpty" label="请选择或输入意见内容" v-model="yjnr" :history.sync="yjnrList" />
+						</v-card-text>
 					</v-form>
 				</v-card-text>
 				<v-card-actions>
@@ -100,6 +108,9 @@
 				</v-card-actions>
 			</v-card>
 		</v-dialog>
+		<!-- 特殊提交方式 -->
+		<submit :dialog='showsubmitbox' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitbox=false'></submit>
+		<submitjd :dialog='showsubmitJD' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitJD=false'></submitjd>
 	</div>
 </template>
 
@@ -107,11 +118,14 @@
 	import validateRules from '@/common/validate-rules'
 	
 	import TextAreaAutoComplete from '@/components/history/TextAreaAutoComplete'
-
+    import submit from './submit.vue'
+	import submitjd from './submitjd.vue'
 	export default {
         name:'yewuliucheng',
 		components: {
-			TextAreaAutoComplete
+			TextAreaAutoComplete,
+			submit,
+			submitjd
 		},
 		data: () => ({
 			versionType:window.baseConfig.versionType,
@@ -143,6 +157,14 @@
 
             titletext:'业务处理',
             listLoad:false,
+
+			//特殊提交判断符
+			showsubmitbox:false,
+			showsubmitJD:false,
+			submitywbh:"",
+
+            ysxkzh:"",
+			ysxkzbz:'',
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -207,25 +229,40 @@
                         this.yewuItems = res.rows
                 })
 			},
-			
-			
-			
 			//提交  
 			tijiao(item) {
-                  this.$loading.show()
-                  if(this.yjnr!=''&&this.yjnr!=null){
-                     this.$api.submitData({hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
-                         this.$loading.show()
-                         this.dialog = false
-                         //这里等待0.5秒  让后台流程代码走完再刷新列表
-                         setTimeout(() => {
-                              this.searchFn()
-                         }, 500);
-                         this.$message.success('审核成功')
-                     })
-                  }else{
-                      this.$message.error('意见内容不能为空')
-                  }
+				//这里加一个预售许可受理步骤的特殊提交
+				  if(this.ywxh==15782){
+                    if(this.$refs.form.validate()){
+						this.$loading.show()
+                        this.$api.submitData({hdxh:this.ywxh,bz:this.ysxkzbz,jyywzmzshm:this.ysxkzh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
+							this.$loading.show()
+							this.dialog = false
+							//这里等待0.5秒  让后台流程代码走完再刷新列表
+							setTimeout(() => {
+								this.searchFn()
+							}, 500);
+							this.$message.success('审核成功')
+						})
+					}else{
+					    this.$message.error('意见内容和预售许可证号不能为空')
+					}
+				  }else{
+					if(this.yjnr!=''&&this.yjnr!=null){
+						this.$api.submitData({hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
+							this.$loading.show()
+							this.dialog = false
+							//这里等待0.5秒  让后台流程代码走完再刷新列表
+							setTimeout(() => {
+								this.searchFn()
+							}, 500);
+							this.$message.success('审核成功')
+						})
+					}else{
+						this.$message.error('意见内容不能为空')
+					}
+				  }
+                 
                   
             },
 			
@@ -320,6 +357,16 @@
 
     //打开审批对话框，数据预处理
     shenpi(item) {
+		if(this.ywxh=='21416'){
+			this.submitywbh = item.ywbh
+			this.showsubmitbox = true
+			return false
+		}
+		if(this.ywxh=='21516'){
+			this.showsubmitJD = true
+			this.submitywbh = item.ywbh
+			return false
+		}
         this.yjnr = null;
         this.click_item = item;
         this.dialog = true;
