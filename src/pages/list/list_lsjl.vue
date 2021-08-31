@@ -93,7 +93,18 @@
 							</v-btn>
 						</template>
 					</template>
-
+					<!-- 坐落 -->
+					<template v-slot:item.zl="{ item }">
+						<template v-if="item.sjywmc.indexOf('预售许可')!=-1||item.sjywmc.indexOf('预售方案')!=-1||item.sjywmc.indexOf('项目管理')!=-1||item.sjywmc.indexOf('价格会商')!=-1||item.sjywmc.indexOf('进度勘察')!=-1">
+							<span>{{item.zzl}}</span>
+						</template>
+						<template v-else-if="item.sjywmc.indexOf('资金监管')!=-1">
+							<span>{{item.xmzl}}</span>
+						</template>
+						<template v-else>
+							<span>{{item.zl}}</span>
+						</template>
+					</template>
 					<!-- 未获取到或匹配到数据 -->
 					<template v-slot:no-data>
 						<bit-empty tip=""></bit-empty>
