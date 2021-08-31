@@ -341,21 +341,33 @@ export default {
                     )[zd.sm.zd];
                   }
                 }
-                if(this.yqcanedit > 0){
-                  if(yq.sm.yqcanedit){
-                    if(yq.sm.yqcanedit<=this.yqcanedit){
-                      zd.sm.disabled = true;
+                try{
+                  if(this.yqcanedit > 0){
+                    if(yq.sm.yqcanedit){
+                      if(yq.sm.yqcanedit<=this.yqcanedit){
+                        zd.sm.disabled = true;
+                      }else{
+                        zd.sm.disabled = !this.canEdit;
+                      }
                     }else{
-                       zd.sm.disabled = !this.canEdit;
-                    }
+                      if(zd.sm.disabled == "!canEdit"){
+                         zd.sm.disabled = !this.canEdit;
+                      }else{
+                          zd.sm.disabled = true;
+                      }
+                       
+                      }
                   }else{
-                       zd.sm.disabled = !this.canEdit;
+                    if (zd.sm.disabled == "!canEdit") {
+                      zd.sm.disabled = !this.canEdit;
+                    }else{
+                       zd.sm.disabled = true;
                     }
-                }else{
-                  if (zd.sm.disabled == "!canEdit") {
-                    zd.sm.disabled = !this.canEdit;
                   }
+                }catch(e){
+                  console.log(zd)
                 }
+                
                 
               });
             }
@@ -461,7 +473,10 @@ export default {
             this.yqcanedit = 2
           }else if(res.ywdy.sjywmc=='项目管理|幢新建'){
              this.yqcanedit = 3
-          }else{
+          }else if(res.ywdy.sjywmc=='价格会商'||res.ywdy.sjywmc=='进度勘察'){
+            this.yqcanedit = 3
+          }
+          else{
              this.yqcanedit = 0
           }
 

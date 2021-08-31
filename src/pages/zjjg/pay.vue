@@ -556,7 +556,7 @@ export default {
 			// 	})
 			// }
 			this.$nextTick(() => {
-				this.zhuang[index].bqzcjy = (parseFloat(this.zhuang[index].sqzcjy)*10000 - parseFloat(this.zhuang[index].bqzcfs)*10000)/10000;
+				this.zhuang[index].bqzcjy = (parseFloat(this.zhuang[index].sqzcjy)*10000000 - parseFloat(this.zhuang[index].bqzcfs)*10000000)/10000000;
 				if (isNaN(this.zhuang[index].bqzcjy)) {
 					this.zhuang[index].bqzcjy = parseFloat(this.zhuang[index].sqzcjy) - 0;
 				}
@@ -603,7 +603,7 @@ export default {
 			// 	})
 			// }
 			this.$nextTick(() => {
-				this.zhuang[index].feibqzcjy = (parseFloat(this.zhuang[index].feisqzcjy)*10000 - parseFloat(this.zhuang[index].feibqzcfs)*10000)/10000;
+				this.zhuang[index].feibqzcjy = (parseFloat(this.zhuang[index].feisqzcjy)*10000000 - parseFloat(this.zhuang[index].feibqzcfs)*10000000)/10000000;
 				if (isNaN(this.zhuang[index].bqzcjy)) {
 					this.zhuang[index].feibqzcjy = parseFloat(this.zhuang[index].feisqzcjy) - 0;
 				}

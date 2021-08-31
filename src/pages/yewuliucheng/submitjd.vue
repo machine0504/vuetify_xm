@@ -1,0 +1,110 @@
+<template>
+    <div>
+        <v-dialog v-model="dialog" max-width="90%">
+            <v-card>
+            <v-card-text style='padding-top:20px'>
+                <v-form ref="submit_form" >
+                    <bit-input
+                            auto-grow
+                            :rules="validateRules.NOEmpty"
+                            label="请选择或输入意见内容"
+                            v-model="yjnr"
+                        ></bit-input>
+                        <bit-select label="是否达到工程形象进度"  :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" item-text="dickey" item-value="dickey" v-model="dqgcxxjd"></bit-select>
+                        <bit-input
+                            auto-grow
+                            :rules="validateRules.NOEmpty"
+                            label="现场情况说明"
+                            v-model="xcqksm"
+                        ></bit-input>
+                </v-form>
+            </v-card-text>
+            <v-card-actions>
+					<v-spacer></v-spacer>
+					<v-btn  color="red lighten-4" rounded
+					 @click="huitui">
+						回退
+					</v-btn>
+					<v-btn  color="blue lighten-4" rounded @click="tijiao">
+						提交
+					</v-btn>
+			</v-card-actions>
+            </v-card>
+        </v-dialog>
+    </div>
+</template>
+
+<script>
+
+import validateRules from '@/common/validate-rules'
+export default {
+
+    props:{
+        dialog:{
+			type:Boolean,
+			default:()=>{
+				return false
+			}
+		},
+        ywbh:{
+            type:String,
+            default:()=>{
+				return ''
+			}
+        },
+    },
+    watch:{
+        dialog(nval){
+            if(this.dialog==false){
+                 this.$emit("cancel");
+            }
+           
+        }
+    },
+    data(){
+        return {
+           
+            yjnr:'',
+         
+            xcqksm:"",
+            
+            dqgcxxjd:'',
+            
+            validateRules: {
+				...validateRules
+			},
+        }
+    },
+    methods:{
+        async tijiao(){
+           
+            if(!this.$refs.submit_form.validate()){
+                this.$message.error('请填写完整内容')
+                return false
+            }
+            let data = {}
+            this.$loading.show()
+             await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
+                data = res
+			})
+            data.jd_f.zhlist.forEach(item=>{
+                item.xcqksm = this.xcqksm
+                item.dqgcxxjd = this.dqgcxxjd
+              
+            })
+            this.$api.saveData(data).then(async res => {
+                this.$loading.show()
+                this.$api.submitData({hdxh:21516,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                    this.$loading.hide()
+                    this.$message.success('审核成功')
+                    this.dialog = false
+                    this.$emit('newInfo')
+                })
+            })
+        },
+        huitui(){
+
+        },
+    }
+}
+</script>
