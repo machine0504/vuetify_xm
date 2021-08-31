@@ -109,35 +109,87 @@ export default {
             listDatatwo:[],
             singleExpand:true,
             selected:[],
+
+            ywdy:null,
            
         }
     },
-    mounted(){
+    async mounted(){
+        await this.getYwdy()
         this.getListDataFn()
     },
     methods:{
+        getYwdy(){
+            this.$loading.show()
+			return new Promise((reslove,reject)=>{
+                this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
+                    this.$loading.hide()
+						this.ywdy = res;
+						if (this.ywdy.ywxl.length == 0) {
+							this.ywdy.ywxl.push(this.ywdy.ywdy);
+						}
+						reslove()
+				})
+			})
+		},
         jiagehuishang(item){
             if(item.zd.length>0){
                 this.listDatatwo = item.zd
                 this.showtable = true
+                this.listDatatwo = this.listDatatwo.filter(val=>{val.uuid = this.$bit.uuid();val.checkselect=false; return val});
             }else{
                 this.$message.error('该项目下无宗地')
             }
            
         },
-        addnewJghs(){
-            
+        async addnewJghs(){
+            let jghsobj = {}
+            jghsobj.hd={}
+            jghsobj.ywbh = '';
+            jghsobj.ywxh = this.ywxh;
+            jghsobj.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
+            let ywbharr = []
+            let zhuanghao = []
+            if(this.expanded.length>0){
+                this.expanded.zh1.forEach(item=>{
+                    if(ywbharr.indexOf(item>-1)){
+                    }else{
+                        if(item.check==2){
+                            zhuanghao.push(item.lh)
+                            ywbharr.push(item.ywbh)
+                        }
+                    }
+                })
+                if(ywbharr.length>0){
+                    let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded.ywbh})
+                    jghsobj.jd_gr  =  zongdiobj.jd_gr
+                    jghsobj.jd_f  =  zongdiobj.jd_f
+                    jghsobj.jd_ql  =  zongdiobj.jd_ql
+                    jghsobj.jd_f.zhlist = []
+                    for(let i =0;i<ywbharr.length;i++){
+                        let zhuangobj =  await this.$api.queryDetailData({ywbh:ywbharr[i].ywbh})
+                        zhuangobj.jd_f.zhlist.forEach(zhuang=>{
+                            if(zhuanghao.indexOf(zhuang.lh)>-1){
+                                jghsobj.jd_f.zhlist.push(JSON.parse(JSON.stringify(zhuang)))
+                            }
+                        })
+                    }
+                }else{
+                    this.$message.error('请先选择对应宗地或宗地')
+                }
+            }else{
+                this.$message.error('请先选择对应宗地或宗地')
+            }
         },
         showzhuang(item){
-            console.log(item)
             let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
             let i = this.listDatatwo.indexOf(item)
             this.listDatatwo.forEach(item=>{
                     item.checkselect = false
             })
-            this.listDatatwo[i].checkselect = false
+            this.listDatatwo[i].checkselect = true
             if(index!=-1){
-					this.expanded.splice(i,i>-1?1:0);
+					this.expanded.splice(index,index>-1?1:0);
             }else{
                 if(this.singleExpand){
                     this.expanded = [];
@@ -146,11 +198,11 @@ export default {
                     this.expanded.push(item)
                 }	
             }
-            console.log( this.expanded)
         },
         checkitem(item,index){
+            console.log(index)
             let i = this.listDatatwo.indexOf(item)
-            if(this.listData[i].zd[0].zh1[index].check==2){
+            if(this.listDatatwo[i].zh1[index].check==2){
                 Vue.set(this.listDatatwo[i].zh1[index],"check",1);
             }else{
                 Vue.set(this.listDatatwo[i].zh1[index],"check",2);
