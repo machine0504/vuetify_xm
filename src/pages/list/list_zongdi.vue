@@ -14,7 +14,7 @@
             <div class='scroll-xiangmu' v-if='!showtable' ref='scroll'>
                 <div class='xiangmu-box'>
                     <div class='card-box'  v-for='(item,index) in listData' :key="'index_zongdi' + index">
-                        <div class='title'>建设项目名称: {{item.jsydghxmmc}}</div>
+                        <div class='title-ttt'>建设项目名称: {{item.jsydghxmmc}}</div>
                         <div class='content-text'>现有宗地数:<span style='margin-right:5px'></span>{{item.zd.length}}</div>
                         <div class='content-button'>
                             <v-btn class=" mt-1" color="primary" @click.stop='addzongdi(item)'>
@@ -153,9 +153,10 @@ export default {
 
         //新增幢
         async newzhuang(zd){
+            console.log(zd)
             this.$loading.show()
             let data = {}
-            await this.$api.queryDetailData({ywbh:zd.ywbh}).then(res=>{
+            await this.$api.queryDetailData({ywbh:zd.zdywbh}).then(res=>{
                 data.jd_f = res.jd_f
                 data.jd_ql = res.jd_ql
                 data.jd_gr = res.jd_gr
@@ -226,8 +227,9 @@ export default {
                     border-radius: 5px !important;
                     overflow: hidden;
                     box-shadow: 0 3px 1px -2px rgb(0 0 0 / 20%), 0 2px 2px 0 rgb(0 0 0 / 14%), 0 1px 5px 0 rgb(0 0 0 / 12%);
-                    .title{
-                        height: 56px;
+                    .title-ttt{
+                        height: 60px;
+                        line-height: 30px;
                         width: 100%;
                         box-sizing: border-box;
                         padding: 16px;
@@ -241,8 +243,9 @@ export default {
                     .content-text{
                         padding-left: 16px;
                         color:#fff;
-                        height: 56px;
+                        height: 50px;
                         font-size: 16px;
+                        line-height: 50px;
                     }
                     .content-button{
                         padding-left: 16px;
