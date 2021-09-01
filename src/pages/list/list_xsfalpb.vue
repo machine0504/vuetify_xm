@@ -114,9 +114,9 @@ export default {
             ywdy:null,
             xmmc:'',
 
-            jghs:['tdcb','jacb','yycb','yjsf','zxfy','qtfy','zzmj','pzzzjj','sqbajmdj','sqwqjmdj','sqdjsj','ypysmj','twyxtpqzgj','twyxtpqzgjxmmc','twyxtpqzgjdjsj',],
+            jghs:['tdcb','jacb','yycb','yjsf','zxfy','qtfy','zzmj','pzzzjj','sqbajmdj','sqwqjmdj','sqdjsj','ypysmj','twyxtpqzgj','twyxtpqzgjxmmc','twyxtpqzgjdjsj','kgjgwyqk'],
 
-            jdck:['sgxkzh','sgxkzh','yjcs','sjdw','sgdw','jldw','zl','ssxmqs','yjcs','xcqksm','dqgcxxjd'],
+            jdck:['sgxkzh','sgxkzh','yjcs','sjdw','sgdw','jldw','zl','ssxmqs','yjcs','xcqksm','dqgcxxjd',],
 
             jsxm:['kgrq','mqzjqs','jgrq']
            
@@ -217,7 +217,7 @@ export default {
                      this.$api.saveData(data).then(async res => {
                             this.ywbh = res;
                             this.$loading.show();
-                            this.$bit.router.push('/detail_dtyq_ywbh',{ ywbh: res, ywxh: this.$route.query.ywxh });
+                            this.$bit.router.push('/detailXiaoShou',{ ywbh: res, ywxh: this.$route.query.ywxh });
                         }).catch(async err => {
                             this.$loading.hide();
                         });

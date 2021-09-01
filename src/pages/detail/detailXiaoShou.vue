@@ -396,10 +396,10 @@ export default {
 				 this.ywData.jd_gr.push(this.wyxpqy)
 			 }
 			
-			//先修改价格备案情况数据格式
-            if(this.$refs.jiagebeian){
-				 this.$refs.jiagebeian.savezhuang()
-			}
+			// //先修改价格备案情况数据格式
+            // if(this.$refs.jiagebeian){
+			// 	 this.$refs.jiagebeian.savezhuang()
+			// }
             this.$refs.xiaoshou.savexiaoshou()
 			this.$refs.wuyefuwu.savewuye()
 

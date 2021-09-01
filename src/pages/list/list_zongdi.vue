@@ -172,9 +172,9 @@ export default {
                 data.jd_ql = res.jd_ql
                 data.jd_gr = res.jd_gr
 			})
-            console.log(datajd_f)
-             this.zhuangobjg.forEach(item=>{
-                 data.jd_f[item] = datajd_f[item]
+           
+            this.zhuangobjg.forEach(item=>{
+                data.jd_f[item] = datajd_f[item]
             })
             data.jd_f.zhlist = []
             data.jd_f.zhlist.push({

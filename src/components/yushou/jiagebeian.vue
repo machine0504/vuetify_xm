@@ -39,7 +39,7 @@
                             <div class="bit-title"><bit-title title="幢-价格"></bit-title></div>
 							<v-card outlined>
 								<v-card-text class="pa-2 pb-3 pt-1">
-									<v-row class="pa-0 ma-0" v-for="(item,i) in zhuanglist" :key="'item'+i">
+									<v-row class="pa-0 ma-0" v-for="(item,i) in data.jd_f.zhlist" :key="'item'+i">
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="申报建面单价(元/平米)"    auto-grow clearable></bit-input></v-col> -->
 									    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号"  disabled v-model="item.lh"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅建筑面积" suffix="㎡" disabled v-model="item.zzmj"  auto-grow clearable></bit-input></v-col>
@@ -71,7 +71,8 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="同物业形态片区最高价" suffix="元/平米" disabled v-model="jiage.twyxtpqzgj"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="同物业形态片区最高价的项目名称" disabled v-model="jiage.twyxtpqzgjxmmc"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同物业形态片区最高价的定价时间" disabled v-model="jiage.twyxtpqzgjdjsj" TWYXTPQZGJDJSJ :today="false"  ></bit-date></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="开工、竣工是否违约情况" disabled v-model="jiage.kgjgwyqk"  :items="$selectList.boolean" item-text="dickey" item-value="dicvalue" clearable></bit-select></v-col>
+										
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开工、竣工是否违约情况" v-model='jiage.kgjgwyqk' disabled ></bit-input></v-col>
 									</v-row>
 								</v-card-text>
 							</v-card>
