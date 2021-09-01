@@ -108,8 +108,12 @@ export default {
 				pageTotal: 0, //总页数
 				total: 0 //总数
 			},
-            zongdiobj:['tdsyzh','zddm','zl','jdb','ljx','sq1','dz','xz','nz','bz','tdsyqqdfs','zdmj',
-            'tdyt','qsrq','zzrq','zzs','dkmc','jzzmj','zzmj','zzts','tcwmj','tcwts','jdctcwdmgs','jdctcwdxgs','sm'],
+            zongdiobj:['xmbh','jsydghxkzh','jsydghxmmc','xmtgm','xmzl','xmzl1','tdhtgphtbh','crhtydkgrq',
+            'crhtydjgrq','xmzqs','jzmj','lmdj','pq','sq','jj','gdjt','gy','cbd','sfszhjzsd','lsjndj','zhxqdj','zpsjzbl',''],
+            zhuangobjg:['xmbh','jsydghxkzh','jsydghxmmc','xmtgm','xmzl','xmzl1','tdhtgphtbh','crhtydkgrq',
+            'crhtydjgrq','xmzqs','jzmj','lmdj','pq','sq','jj','gdjt','gy','cbd','sfszhjzsd','lsjndj','zhxqdj','zpsjzbl',
+            'tdsyzh','zddm','zl','jdb','ljx','sq1','dz','xz','nz','bz','tdsyqqdfs','zdmj','tdyt','qsrq','zzrq',
+            'zzs','dkmc','jzzmj','zzmj','zzts','tcwmj','tcwts','jdctcwdmgs','jdctcwdxgs','sm'],
         }
     },
     mounted(){
@@ -125,9 +129,12 @@ export default {
         //新增宗地
         async addzongdi(item){
             this.$loading.show()
-            let data = {}
+            let data = {
+                jd_f:{}
+            }
+            let datajd_f = {}
             await this.$api.queryDetailData({ywbh:item.ywbh}).then(res=>{
-                data.jd_f = res.jd_f
+                datajd_f = res.jd_f
                 data.jd_ql = res.jd_ql
                 data.jd_gr = res.jd_gr
 			})
@@ -136,10 +143,11 @@ export default {
                 zl:'幢虚拟坐落',
                 zhdjdydm:'999999'
             })
+             data.jd_f.zhlist[0].hlist = [{zl:'房屋虚拟坐落',hdjdydm:'999999'}]
             this.zongdiobj.forEach(item=>{
-                 data.jd_f[item] = ''
+                 data.jd_f[item] = datajd_f[item]
             })
-            data.jd_f.zhlist[0].hlist = [{zl:'房屋虚拟坐落',hdjdydm:'999999'}]
+           
             data.hd = {}
             data.hd.ywxlxh = 31157
             data.ywxh = 31157;
@@ -155,12 +163,19 @@ export default {
         async newzhuang(zd){
             console.log(zd)
             this.$loading.show()
-            let data = {}
+            let data = {
+                jd_f:{}
+            }
+            let datajd_f = {}
             await this.$api.queryDetailData({ywbh:zd.zdywbh}).then(res=>{
-                data.jd_f = res.jd_f
+                datajd_f = res.jd_f
                 data.jd_ql = res.jd_ql
                 data.jd_gr = res.jd_gr
 			})
+            console.log(datajd_f)
+             this.zhuangobjg.forEach(item=>{
+                 data.jd_f[item] = datajd_f[item]
+            })
             data.jd_f.zhlist = []
             data.jd_f.zhlist.push({
                 zl:'幢虚拟坐落',
