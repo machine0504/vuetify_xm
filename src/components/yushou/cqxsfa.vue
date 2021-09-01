@@ -224,8 +224,9 @@ export default {
 		},
 		//销售企业添加
 		xsqyAddFn(zh){
-			zh.zhdjdydm = zh.zxh
-			console.log(999988877,zh)
+			if(zh.zhdjdydm==''||zh.zhdjdydm==null){
+                zh.zhdjdydm =  this.$bit.uuid()
+			}
 			this.data.jd_gr.push({
 			xsfs:'自销',
 			dwqch:this.dwinfoData.dwqch,
