@@ -330,7 +330,7 @@ export default {
       //政府审核
       else if(this.radioGroup=='2'){
         this.objData.ywxh='21215'
-        this.$router.push({name:'list_dwgl',params:this.objData})
+        this.$router.push({path:'list_dwgl',query:{params:this.objData}})
       }
     },
     async goPage() {
