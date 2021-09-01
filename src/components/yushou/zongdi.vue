@@ -114,9 +114,12 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="机动车停车位地下个数" suffix="个" disabled v-model="data.jd_f.jdctcwdxgs" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
                   </v-col>
-                
+<!--                 
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="其中其他" disabled v-model="data.jd_f.qtmj" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
+                    <bit-input label="其中其他面积" disabled v-model="data.jd_f.qtmj" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
+                  </v-col> -->
+                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input label="公共服务设施说明" disabled v-model="data.jd_f.sm"  :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
                   </v-col>
                  
                 </v-row>

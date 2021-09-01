@@ -172,7 +172,10 @@ export default {
     this.cqcbd = JSON.parse(localStorage.getItem('tempSelectList')).cqcbd;
     this.zhxqdj = JSON.parse(localStorage.getItem('tempSelectList')).zhxqdj;
     
+   if(this.isChongQing){
+     this.data.jd_f.sheng = '500000'
    
+   }
 
     //暂时兼容其他城市
 
