@@ -622,7 +622,6 @@ export default {
 		//不动产单元号查询省/市/区县
 		async xzqhByBdcdyh(callback) {
 			await this.$api.xzqhByBdcdyh({ bdcdyh: this.ywData.yd_f.zhlist[0].hlist[0].hdjdydm }).then(res => {
-				console.log(1111111119999,res)
 					if (this.ywData.yd_f.qx && this.ywData.yd_f.qx.length == 6 && typeof +this.ywData.yd_f.qx == 'number') {
 						this.ywData.yd_f.sheng = this.ywData.yd_f.qx.substring(0, 2) + '0000';
 						this.ywData.yd_f.shi = this.ywData.yd_f.qx.substring(0, 4) + '00';

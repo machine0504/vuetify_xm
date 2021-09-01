@@ -341,9 +341,6 @@ export default {
 				await this.$confirm('未获取到幢的地上面积或地下面积!',[{text:'知道了'}]);
 				return false;
 			}
-			await this.$loading.hide()
-			console.log(zhlist,hasZHMJ)
-			return false;
 			if(zhlist.length>0){
 				applyData = {
 					businessinfo:{},
