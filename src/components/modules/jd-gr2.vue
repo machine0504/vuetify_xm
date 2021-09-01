@@ -826,37 +826,46 @@ export default {
 		if (this.data.ywbh) {
 			//北海线下不进行身份证固化
 			//20210616 张老师指示铜陵线下不进行人证固化
-			if(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('铜陵')!=-1){
-				let params = {
-					gr: {
-						grqch: gr.grqch,
-						zjhm: gr.zjhm,
-						zjlb: gr.zjlb,
-					},
-					name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
-					uuid: this.$bit.uuid(),
-					};
-					await this.externalDevices.signature(params).then(async (res1) => {
-					console.log("返回的数据:", res1);
-					await this.$loading.show();
-					let arr = [
-						{
-						zjmc: "电子签名",
-						czzt: gr.grqch,
-						czztdm: gr.zjhm,
-						suffix: "png",
-						imgdata: res1.value.img,
-						},
-					];
-					if (params.name == "signbitKycFn") {
-						arr.unshift({
-						zjmc: "现场照",
-						czzt: gr.grqch,
-						czztdm: gr.zjhm,
-						imgdata: res1.value.cameraImage,
-						});
-					}
-					console.log(arr);
+			if(this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('铜陵')!=-1){
+				// let params = {
+				// 	gr: {
+				// 		grqch: gr.grqch,
+				// 		zjhm: gr.zjhm,
+				// 		zjlb: gr.zjlb,
+				// 	},
+				// 	name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+				// 	uuid: this.$bit.uuid(),
+				// 	};
+				// 	await this.externalDevices.signature(params).then(async (res1) => {
+				// 	console.log("返回的数据:", res1);
+				// 	await this.$loading.show();
+				// 	let arr = [
+				// 		{
+				// 		zjmc: "电子签名",
+				// 		czzt: gr.grqch,
+				// 		czztdm: gr.zjhm,
+				// 		suffix: "png",
+				// 		imgdata: res1.value.img,
+				// 		},
+				// 	];
+					// if (params.name == "signbitKycFn") {
+					// 	arr.unshift({
+					// 	zjmc: "现场照",
+					// 	czzt: gr.grqch,
+					// 	czztdm: gr.zjhm,
+					// 	imgdata: res1.value.cameraImage,
+					// 	});
+					// }
+					// console.log(arr);
+					this.$signature({ywbh:this.data.ywbh}).then(async base64 => {
+						await this.$loading.show();
+						let arr = [{
+							zjmc: '电子签名',
+							czzt: gr.grqch,
+							czztdm: gr.zjhm,
+							suffix: 'png',
+							imgdata: base64.split(',')[1]
+						}]
 					this.$bit.autoUpLoadFn(arr, this.data.ywbh).then(async (res) => {
 						try {
 						this.$parent.$parent.$children[
