@@ -341,6 +341,9 @@ export default {
 				await this.$confirm('未获取到幢的地上面积或地下面积!',[{text:'知道了'}]);
 				return false;
 			}
+			await this.$loading.hide()
+			console.log(zhlist,hasZHMJ)
+			return false;
 			if(zhlist.length>0){
 				applyData = {
 					businessinfo:{},
@@ -506,7 +509,7 @@ export default {
 			let returnData = [];
 			let hasZHMJ = true;
 			this.listData.forEach(zh=>{
-				if(!((zh.dsmj&&+zh.dsmj>=0)&&(zh.dxmj&&+zh.dxmj>=0))){
+				if(!(((zh.dsmj&&+zh.dsmj>=0)||(+zh.dsmj==0))&&((zh.dxmj&&+zh.dxmj>=0)||(+zh.dxmj==0)))){
 					hasZHMJ = false;
 				}else if(zh.lpb){
 					let ysZh = Object.assign({},zh);
