@@ -110,6 +110,7 @@
 		</v-dialog>
 		<!-- 特殊提交方式 -->
 		<submit :dialog='showsubmitbox' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitbox=false'></submit>
+		<submitjd :dialog='showsubmitJD' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitJD=false'></submitjd>
 	</div>
 </template>
 
@@ -118,11 +119,13 @@
 	
 	import TextAreaAutoComplete from '@/components/history/TextAreaAutoComplete'
     import submit from './submit.vue'
+	import submitjd from './submitjd.vue'
 	export default {
         name:'yewuliucheng',
 		components: {
 			TextAreaAutoComplete,
-			submit
+			submit,
+			submitjd
 		},
 		data: () => ({
 			versionType:window.baseConfig.versionType,
@@ -157,6 +160,7 @@
 
 			//特殊提交判断符
 			showsubmitbox:false,
+			showsubmitJD:false,
 			submitywbh:"",
 
             ysxkzh:"",
@@ -356,6 +360,11 @@
 		if(this.ywxh=='21416'){
 			this.submitywbh = item.ywbh
 			this.showsubmitbox = true
+			return false
+		}
+		if(this.ywxh=='21516'){
+			this.showsubmitJD = true
+			this.submitywbh = item.ywbh
 			return false
 		}
         this.yjnr = null;

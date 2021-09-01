@@ -44,6 +44,7 @@
 					:single-select="false"
 					v-model="selected"
 				>
+                
                 <template v-slot:item.select="{item}">
                     <template >
                         <v-btn  class="mb-1 ml-2 mt-1 " color="primary" @click='showzhuang(item)'>
@@ -111,6 +112,7 @@ export default {
             selected:[],
 
             ywdy:null,
+            xmmc:'',
            
         }
     },
@@ -136,14 +138,15 @@ export default {
             if(item.zd.length>0){
                 this.listDatatwo = item.zd
                 this.showtable = true
-                this.listDatatwo = this.listDatatwo.filter(val=>{val.uuid = this.$bit.uuid();val.checkselect=false; return val});
+                this.xmmc = item.jsydghxmmc
+                this.listDatatwo = this.listDatatwo.filter(val=>{val.uuid = this.$bit.uuid();val.checkselect=false;val.xmmc=this.xmmc; return val});
             }else{
                 this.$message.error('该项目下无宗地')
             }
            
         },
         async addnewJghs(){
-            this.$loading.show()
+            
             let jghsobj = {}
             jghsobj.hd={}
             jghsobj.ywbh = '';
@@ -167,7 +170,7 @@ export default {
                 })
                 console.log(ywbharr)
                 if(ywbharr.length>0){
-                    
+                     this.$loading.show()
                     let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
                     jghsobj.jd_gr  =  zongdiobj.jd_gr
                     jghsobj.jd_f  =  zongdiobj.jd_f
@@ -184,7 +187,7 @@ export default {
                      this.$api.saveData(jghsobj).then(async res => {
                             this.ywbh = res;
                             this.$loading.show();
-                            this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: res, ywxh: this.ywxh });
+                            this.$bit.router.push('/detail_dtyq_ywbh',{ ywbh: res, ywxh: this.$route.query.ywxh });
                         }).catch(async err => {
                             this.$loading.hide();
                         });
@@ -208,6 +211,7 @@ export default {
                 if(this.singleExpand){
                     this.expanded = [];
                     this.expanded.push(item);
+                
                 }else{
                     this.expanded.push(item)
                 }	
