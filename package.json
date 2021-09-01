@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "serve": "npx --max_old_space_size=8192 vue-cli-service serve",
-    "build": "npx --max_old_space_size=8192 vue-cli-service serve build",
+    "build": "vue-cli-service serve build --max_old_space_size=8192",
     "lint": "vue-cli-service lint"
   },
   "dependencies": {
