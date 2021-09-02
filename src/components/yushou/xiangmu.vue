@@ -32,7 +32,7 @@
                     <bit-input label="开发处项目建档编号" disabled v-model='data.jd_f.xmbh' clearable auto-grow></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="用地规划许可证号码" disabled  clearable auto-grow></bit-input>
+                    <bit-input label="用地规划许可证号码" disabled v-model='data.jd_f.jsydghxkzh'  clearable auto-grow></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="用地规划项目名称" disabled v-model='data.jd_f.jsydghxmmc' clearable auto-grow></bit-input>
@@ -93,12 +93,12 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select label="CBD" disabled :items="cqcbd" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.cbd"></bit-select>
                   </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="绿地率" disabled suffix="%" v-model="data.jd_f.ldl" clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="海绵城市规划条件" disabled v-model='data.jd_f.hmcsghtj'  clearable></bit-input>
-                  </v-col>
+                  </v-col> -->
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select label="是否数字化建造试点" disabled  v-model='data.jd_f.sfszhjzsd'  :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"   clearable></bit-select>
                   </v-col>
@@ -172,7 +172,10 @@ export default {
     this.cqcbd = JSON.parse(localStorage.getItem('tempSelectList')).cqcbd;
     this.zhxqdj = JSON.parse(localStorage.getItem('tempSelectList')).zhxqdj;
     
+   if(this.isChongQing){
+     this.data.jd_f.sheng = '500000'
    
+   }
 
     //暂时兼容其他城市
 

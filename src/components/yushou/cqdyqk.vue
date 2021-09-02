@@ -31,7 +31,7 @@
 			</v-card>
 		</div>
 		<!-- 幢 -->
-		<div class="modules-div">
+		<!-- <div class="modules-div">
 			<div v-for="(zh, index) in data.jd_f.zhlist" :key="'indexzh_' + index">
 				<v-card flat>
 					<div class="bit-title"><bit-title :title="`项目-幢`"></bit-title></div>
@@ -46,7 +46,7 @@
 					</v-card>
 				</v-card>
 			</div>
-		</div>
+		</div> -->
 		<!-- 抵押情况 -->
 		<div class="modules-div">
 			<div class="bit-title">

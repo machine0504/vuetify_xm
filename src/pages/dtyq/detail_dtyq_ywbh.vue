@@ -353,6 +353,7 @@ export default {
                         zd.sm.disabled = true;
                     }else{
                       if(zd.sm.disabled == "!canEdit"){
+                        console.log(zd)
                          zd.sm.disabled = !this.canEdit;
                       }else{
                           zd.sm.disabled = true;
