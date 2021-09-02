@@ -39,6 +39,7 @@
       </v-btn>
     </v-col>
     <template v-if="listShow">
+      <!-- <add-ress  :edit="true" @areaChange="areaChangeFn"></add-ress> -->
       <v-col cols="12" sm="6">
         <v-text-field
           dense
@@ -118,6 +119,7 @@
 </template>
 <script>
 /*eslint-disable*/
+// import addRess from '@/components/address/index.vue'
 export default {
   data() {
     return {
@@ -153,11 +155,10 @@ export default {
       wtdlrlxdh: "",
       //
       listShow: false,
+      xzqhxh:''
     };
   },
-  components: {
-    upload: () => import("../../../components/uploads/test"),
-  },
+  // components: {addRess},
   created() {
     let _userinfo = JSON.parse(localStorage.getItem("_userinfo"));
     this.wtdlrqc = _userinfo.grqch;
@@ -165,6 +166,9 @@ export default {
     this.wtdlrlxdh = _userinfo.lxdh;
   },
   methods: {
+    areaChangeFn(data){
+      this.xzqhxh = data.qx;
+    },
     async selectCont() {
       if (this.name === "") {
         this.$confirm("单位全称不能为空.014MDX", [

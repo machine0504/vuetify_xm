@@ -438,7 +438,8 @@ export default {
         }
         //政府单位
         else if (this.government) {
-          await this.$http
+          // if(this.$refs.government.xzqhxh){
+            await this.$http
             .post("/organization/register", {
               dwlb: this.dwlb,
               dwqch: this.$refs.government.name,
@@ -452,7 +453,8 @@ export default {
               fzrqch: this.$refs.government.wtdlrqc,
               fzrzjhm: this.$refs.government.wtdlrzjhm,
               fzrlxdh: this.$refs.government.wtdlrlxdh,
-              dwlxdh:this.$refs.government.dwlxdh
+              dwlxdh:this.$refs.government.dwlxdh,
+              xzqhxh:this.$refs.government.xzqhxh
             })
             .then((res) => {
               if (res.newUserID) {
@@ -478,6 +480,11 @@ export default {
                 ]);
               }
             });
+          // }else{
+          //   this.$confirm('行政区划-区县不能为空!',[{
+          //     text:'知道了'
+          //   }])
+          // }
         }
         //中介机构
         else if (this.resouce) {
