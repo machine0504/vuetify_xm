@@ -351,7 +351,6 @@ export default {
                     })
                     zd.sm.items = items
                   }else if(zd.sm.items && zd.sm.items.length > 0){
-                    console.log(zd.sm.items)
                      zd.sm.items.unshift({text: "请选择",value:''})
                   }
                 }
@@ -380,8 +379,6 @@ export default {
                 }catch(e){
                   console.log(zd)
                 }
-                
-                
               });
             }
          

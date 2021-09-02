@@ -82,7 +82,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="抵押金额" auto-grow clearable v-model="ql.dyje" suffix="元"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="抵押人全称" auto-grow clearable v-model="ql.dyrqc"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="抵押权人全称" auto-grow clearable v-model="ql.dyqr"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="抵押登记机构全称" auto-grow clearable v-model="ql.dydjjgqc"></bit-input></v-col>
+								<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="抵押登记机构全称" auto-grow clearable v-model="ql.dydjjgqc"></bit-input></v-col> -->
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="!canEdit"  label="抵押登记日期" date :today="false" auto-grow placeholder="请选择日期" v-model="ql.dydjrq"></bit-date></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="!canEdit"  label="债务履行起始日期" date :today="false" auto-grow placeholder="请选择日期" v-model="ql.zwlxqzrq"></bit-date></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="!canEdit"  label="债务履行终止日期" date :today="false" auto-grow placeholder="请选择日期" v-model="ql.zwlxzzrq"></bit-date></v-col>

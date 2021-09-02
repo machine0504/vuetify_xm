@@ -229,11 +229,11 @@ export default {
 			}
 			this.data.jd_gr.push({
 			xsfs:'自销',
-			dwqch:this.dwinfoData.dwqch,
-			zjlb:this.dwinfoData.zjlb,
-			zjhm:this.dwinfoData.zjhm,
-			lxdh:this.dwinfoData.lxdh,
-			dz:this.dwinfoData.dz,
+			dwqch:'',
+			zjlb:'统一社会信用代码',
+			zjhm:'',
+			lxdh:'',
+			dz:'',
 			dwlb:'自销企业',
 			js:'自销企业',
 			
@@ -247,11 +247,11 @@ export default {
 				{
 					grlb: '法定代表人',
 					js: '法定代表人',
-					grqch: this.dwinfoData.fddbr.grqch,
-					zjhm: this.dwinfoData.fddbr.zjhm,
-					zjlb: this.dwinfoData.fddbr.zjlb,
-					lxdh: this.dwinfoData.fddbr.lxdh,
-					wxno: this.dwinfoData.fddbr.wxno
+					grqch: '',
+					zjhm: '',
+					zjlb: '居民身份证',
+					lxdh: '',
+				
 				},{
 					grlb:'销售负责人',
 					js:'销售负责人',
