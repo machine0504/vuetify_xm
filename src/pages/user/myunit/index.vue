@@ -223,6 +223,11 @@
         v-if="dqidArr.length > 1"
       >
         <v-spacer></v-spacer>
+        <!-- <v-btn
+          color="primary"
+          @click="editfr"
+          >更改法人</v-btn
+        > -->
         <v-btn
           color="primary"
           :disabled="disabled"
@@ -640,6 +645,10 @@ export default {
           return;
         }
       });
+    },
+    //更改法人
+    editfr(){
+
     },
     //保存微信号、联系地址
     async saveGrData() {

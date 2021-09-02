@@ -61,6 +61,7 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="计容总建筑面积" v-model="data.jd_f.jzmj" disabled  clearable auto-grow suffix="㎡"></bit-input>
                   </v-col>
+                  
                 </v-row>
               </v-card-text>
             </v-card>
@@ -78,20 +79,20 @@
                     <bit-input label="片区" disabled v-model="data.jd_f.pq" clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select label="商圈" disabled :items="cqsq" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.sq"></bit-select>
+                    <bit-input label="商圈" disabled :items="cqsq" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.sq"></bit-input>
                   </v-col>
 
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select label="江景" disabled :items="cqjj" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.jj"></bit-select>
+                    <bit-input label="江景" disabled :items="cqjj" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.jj"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select label="轨道交通" disabled :items="cqgdjt" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.gdjt"></bit-select>
+                    <bit-input label="轨道交通" disabled :items="cqgdjt" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.gdjt"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="公园" disabled v-model="data.jd_f.gy" clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select label="CBD" disabled :items="cqcbd" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.cbd"></bit-select>
+                    <bit-input label="CBD" disabled :items="cqcbd" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.cbd"></bit-input>
                   </v-col>
                   <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="绿地率" disabled suffix="%" v-model="data.jd_f.ldl" clearable></bit-input>
@@ -100,13 +101,13 @@
                     <bit-input label="海绵城市规划条件" disabled v-model='data.jd_f.hmcsghtj'  clearable></bit-input>
                   </v-col> -->
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select label="是否数字化建造试点" disabled  v-model='data.jd_f.sfszhjzsd'  :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"   clearable></bit-select>
+                    <bit-input label="是否数字化建造试点" disabled  v-model='data.jd_f.sfszhjzsd'  :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"   clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select label="绿色节能等级" disabled :items="lsjndj" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.lsjndj" clearable></bit-select>
+                    <bit-input label="绿色节能等级" disabled :items="lsjndj" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.lsjndj" clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select label="智慧小区等级" disabled :items="zhxqdj" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.zhxqdj" clearable></bit-select>
+                    <bit-input label="智慧小区等级" disabled :items="zhxqdj" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.zhxqdj" clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="装配式建筑比例" disabled suffix="%" v-model="data.jd_f.zpsjzbl" clearable></bit-input>

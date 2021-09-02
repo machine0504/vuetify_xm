@@ -342,9 +342,16 @@ export default {
                     }
                   //如果items=[],则引入缓存里的数据字典
                   if (zd.sm.items && zd.sm.items.length == 0) {
-                    zd.sm.items = JSON.parse(
+                    let items = JSON.parse(
                       localStorage.getItem("tempSelectList")
                     )[zd.sm.zd];
+                    items.unshift({
+                       dickey: "请选择",
+                       dicvalue:''
+                    })
+                    zd.sm.items = items
+                  }else if(zd.sm.items && zd.sm.items.length > 0){
+                     zd.sm.items.unshift({text: "请选择",value:''})
                   }
                 }
                 //是否可编辑
@@ -372,8 +379,6 @@ export default {
                 }catch(e){
                   console.log(zd)
                 }
-                
-                
               });
             }
          
