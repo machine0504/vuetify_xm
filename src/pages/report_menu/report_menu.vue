@@ -53,11 +53,11 @@ export default {
         },
         {
           name: "重点监管资金拨付列表",
-          param: ""
+          param: "1230"
         },
         {
           name: "非重点监管资金拨付列表",
-          param: ""
+          param: "1220  "
         },
       ],
       link: "http://yancheng.bit-service.com:8082/ii-ui/export/downloadTableFile?parameter="
@@ -66,7 +66,7 @@ export default {
   methods: {
     output(param) {
       if (!param) {
-        alert("功能开发中!")
+        this.$message.error("功能开发中!")
         return
       }
       let a = document.createElement("a")
