@@ -7,7 +7,7 @@
                     <bit-input
                             auto-grow
                             :rules="validateRules.NOEmpty"
-                            label="请选择或输入意见内容"
+                            label="请输入意见内容"
                             v-model="yjnr"
                         ></bit-input>
                         <bit-select label="是否达到工程形象进度"  :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" item-text="dickey" item-value="dickey" v-model="dqgcxxjd"></bit-select>
@@ -94,7 +94,7 @@ export default {
             })
             this.$api.saveData(data).then(async res => {
                 this.$loading.show()
-                this.$api.submitData({hdxh:21516,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                this.$api.submitData({hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                     this.$loading.hide()
                     this.$message.success('审核成功')
                     this.dialog = false
@@ -103,7 +103,18 @@ export default {
             })
         },
         huitui(){
-
+            if(this.yjnr!=''&&this.yjnr!=null){
+                     this.$http.post('/workflow/back',{hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                         this.$loading.show()
+                         this.dialog = false
+                         setTimeout(() => {
+                                 this.$emit('newInfo')
+                         }, 500);
+                         this.$message.success('回退成功')
+                     })
+            }else{
+                this.$message.error('意见内容不能为空')
+            }
         },
     }
 }

@@ -40,7 +40,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="开盘日期" :disabled="!canEdit" date auto-grow placeholder="请选择日期" v-model="zhuang.kprq"></bit-date></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘地点" :disabled="!canEdit" clearable v-model="zhuang.kpdd"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘地点经度" :disabled="!canEdit" clearable v-model="zhuang.kpddjd"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘地点经度" :disabled="!canEdit" clearable v-model="zhuang.kpddwd"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘地点纬度" :disabled="!canEdit" clearable v-model="zhuang.kpddwd" ></bit-input></v-col>
 							    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-select :disabled="!canEdit" label="选房方式" :items="xiaoshou" v-model="zhuang.xffs" item-text="text" item-value="value"></bit-select>
 								</v-col>
@@ -59,7 +59,7 @@
 						<v-card-text class="pa-2 pb-3 pt-1">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled auto-grow clearable v-model="zh.lh"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="交付样板房坐落" :disabled="!canEdit" clearable v-model="zh.ybfzl" ></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="交付样板房坐落" :disabled="!canEdit" clearable v-model="zh.jfybfzl" ></bit-input></v-col>
 							</v-row>
 							<!-- 销售企业 -->
 							<div class="modules-div">
@@ -224,32 +224,34 @@ export default {
 		},
 		//销售企业添加
 		xsqyAddFn(zh){
-			console.log(999988877,zh)
+			if(zh.zhdjdydm==''||zh.zhdjdydm==null){
+                zh.zhdjdydm =  this.$bit.uuid()
+			}
 			this.data.jd_gr.push({
 			xsfs:'自销',
-			dwqch:this.dwinfoData.dwqch,
-			zjlb:this.dwinfoData.zjlb,
-			zjhm:this.dwinfoData.zjhm,
-			lxdh:this.dwinfoData.lxdh,
-			dz:this.dwinfoData.dz,
+			dwqch:'',
+			zjlb:'统一社会信用代码',
+			zjhm:'',
+			lxdh:'',
+			dz:'',
 			dwlb:'自销企业',
 			js:'自销企业',
 			
 			xsxx:[
 				{
 					zl:zh.zl,
-					zhdjdydm:zh.zhdjdydm
+					zhdjdydm:zh.zhdjdydm,
 				}
 			],
 			grxx:[
 				{
 					grlb: '法定代表人',
 					js: '法定代表人',
-					grqch: this.dwinfoData.fddbr.grqch,
-					zjhm: this.dwinfoData.fddbr.zjhm,
-					zjlb: this.dwinfoData.fddbr.zjlb,
-					lxdh: this.dwinfoData.fddbr.lxdh,
-					wxno: this.dwinfoData.fddbr.wxno
+					grqch: '',
+					zjhm: '',
+					zjlb: '居民身份证',
+					lxdh: '',
+				
 				},{
 					grlb:'销售负责人',
 					js:'销售负责人',

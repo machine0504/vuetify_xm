@@ -18,6 +18,7 @@ export default {
     async mounted(){
      
        //  this.init()
+	   this.$loading.show()
 	  this.params = this.$route.query.params
       this.init()
     },
@@ -55,9 +56,9 @@ export default {
 			let fzren = {
 				grlb: "法定代理人",
 				zjlb:'居民身份证',
-				zjhm:this.params.fzrqch,
+				zjhm:this.params.fzrzjhm,
                 js:"法定代理人",
-				grqch: this.params.fzrzjhm,
+				grqch: this.params.fzrqch,
 				lxdh:this.params.fzrlxdh,
 			
 			}
@@ -121,7 +122,11 @@ export default {
                 })
 				this.data.jd_f.zhlist[0].hlist= []
 				this.data.jd_f.zhlist[0].hlist.push({zl:'房屋虚拟坐落',hdjdydm:'999999'})
-			    this.$api.saveData(this.data)
+				this.$loading.show()
+			    this.$api.saveData(this.data).then(res=>{
+					this.$loading.show()
+					this.$router.replace({path:'/detail_dtyq_ywbh',query:{ywbh:res,ywxh:this.params.ywxh}})
+				})
    		},
         
        
