@@ -12,17 +12,15 @@ export default {
             ywdy:null,
             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             data:{},
+			params:{}
         }
     },
     async mounted(){
-        // await this.getYwdy()
-        // this.$loading.show()
-        // this.saveCreatYwFn()
-        if(localStorage.getItem("dwgl_ywbh")){
-             localStorage.removeItem('dwgl_ywbh')
-        }
-       
-        this.$bit.router.replace('/detail_dwgl', { ywxh: this.$route.query.ywxh });
+     
+       //  this.init()
+	   this.$loading.show()
+	  this.params = this.$route.query.params
+      this.init()
     },
     methods:{
         getYwdy(){
@@ -35,56 +33,61 @@ export default {
 						
 						
 						reslove()
+						 this.$bit.router.replace('/detail_dwgl', { ywxh: this.$route.query.ywxh });
 				})
 			})
 		},
       async init(callback){
+		  console.log(this.params)
 			this.data.jd_gr = []
-			this.data.ywxh = this.ywxh
+			this.data.ywxh = this.params.ywxh
 			this.data.hd = {};
-			this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh
-			let kfqyInfo = {}
+			this.data.hd.ywxlxh = this.params.ywxh
+			let kfqyInfo = {
+				grxx:[]
+			}
+			let faren = {
+				grlb: "法定代表人",
+				zjlb:'居民身份证',
+				zjhm:"",
+                js:"法定代表人",
+				grqch: this.params.fddbrqc,
+			}
+			let fzren = {
+				grlb: "法定代理人",
+				zjlb:'居民身份证',
+				zjhm:this.params.fzrzjhm,
+                js:"法定代理人",
+				grqch: this.params.fzrqch,
+				lxdh:this.params.fzrlxdh,
+			
+			}
+			kfqyInfo.grxx.push(fzren)
+			kfqyInfo.grxx.push(faren)
 			await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
-					kfqyInfo = {...res}
-					kfqyInfo.fddbr.grxh = null;
-					kfqyInfo.fddbr.dwxh = null;
-					kfqyInfo.dwlb = '开发企业'
-					kfqyInfo.grxx = [kfqyInfo.fddbr]
+					kfqyInfo.dwlb = res.dwlb
 					kfqyInfo.dwxh = null
-					kfqyInfo.grqch = this.grInfo.dwinfo.dwqch
+					kfqyInfo.dwqch = res.dwqch
 					kfqyInfo.grlb = '出让方'
-					
-					delete kfqyInfo.fddbr
-					delete kfqyInfo.js
-					let ss = JSON.parse(JSON.stringify(this.grInfo))
-					delete ss.dwinfo
-					ss.grlb = '法定代理人'
-					ss.grxh = null
-					ss.dwxh = null
-					//kfqyInfo.grxx.push(ss)
 					kfqyInfo.qllb = '所有权'
+					kfqyInfo.zjlb = res.zjlb
+					kfqyInfo.dz = res.dz
+					kfqyInfo.zjhm = res.zjhm
+					kfqyInfo.zzjgdm = this.params.zzjgdm
+					kfqyInfo.sshy = this.params.sshy
+					kfqyInfo.yyzz = this.params.yyzz
+					kfqyInfo.lxdh = this.params.dwlxdh
+					kfqyInfo.zzzjhm = this.params.qyzzzsh
 				});	
 				this.data.jd_gr.push(kfqyInfo)
-
 				if(this.jdrData.length == 0){
 				 await this.$http.get("/v1/user/getSession").then(res => {
-						
 						let aaa = {};
-						if(res.dwinfo){
 							aaa.grlb = "出让方";
 							aaa.grqch = res.dwinfo.dwqch;
 							aaa.zjhm = res.dwinfo.zjhm;
 							aaa.zjlb = res.dwinfo.zjlb;
 							aaa.lxdh = res.dwinfo.lxdh;
-							aaa.wxno = res.userinfo.wxno;
-						}else{
-							aaa.grlb = "出让方";
-							aaa.grqch = res.userinfo.grqch;
-							aaa.zjhm = res.userinfo.zjhm;
-							aaa.zjlb = res.userinfo.zjlb;
-							aaa.lxdh = res.userinfo.lxdh;
-							aaa.wxno = res.userinfo.wxno;
-						}
 						this.jdrData.push(aaa);
 						
 					}).catch(err=>{
@@ -119,12 +122,12 @@ export default {
                 })
 				this.data.jd_f.zhlist[0].hlist= []
 				this.data.jd_f.zhlist[0].hlist.push({zl:'房屋虚拟坐落',hdjdydm:'999999'})
-				this.kaifaqiye = this.data.jd_gr[0]
-               
-                this.kaifaqiye.grxx.push(this.fzr)
-                this.kaifaqiye.grxx.push(this.dlr)
-				
-		},
+				this.$loading.show()
+			    this.$api.saveData(this.data).then(res=>{
+					this.$loading.show()
+					this.$router.replace({path:'/detail_dtyq_ywbh',query:{ywbh:res,ywxh:this.params.ywxh}})
+				})
+   		},
         
        
     }

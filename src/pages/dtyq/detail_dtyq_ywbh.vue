@@ -20,11 +20,12 @@
       </div>
     </div>
     <div>
+       <v-form ref="form" lazy-validation>
       <template v-for="(tab, index) in tabArr">
         <template>
           <div class="pa-2" v-if="Step == index" :key="'index' + index">
             <template v-if="tab.yqbt != '附件'&&tab.yqbt != '预售行为承诺'">
-              <v-form ref="form" lazy-validation>
+             
                 <template v-if="ywdy">
                   <!-- 页签下的省市区存在不 -->
                   <div class="modules-div" v-if="tab.sm.shengshiqu">
@@ -118,6 +119,7 @@
                                      @click:append="query(zd.sm.appendstring,fenzu_index)"
                                     :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
+                                     :required='zd.sm.required'
                                     :suffix="zd.sm.suffix"
                                     :maxlength="zd.sm.maxlength"
                                     :label="zd.zdzwmc"
@@ -132,6 +134,7 @@
                                     :clearable="zd.sm.clearable"
                                     :today="zd.sm.today"
                                     :disabled="zd.sm.disabled"
+                                    :required='zd.sm.required'
                                   ></bit-date>
                                 </template>
                                 <template v-if="zd.xslx == 'select'">
@@ -144,6 +147,7 @@
                                     :items="zd.sm.items"
                                     :itemText="zd.sm.itemText"
                                     :itemValue="zd.sm.itemValue"
+                                    :required='zd.sm.required'
                                   ></bit-select>
                                 </template>
                               </v-col>
@@ -181,7 +185,7 @@
                     </v-card-text>
                   </div>
                 </template>
-              </v-form>
+              
             </template>
             <template v-if="tab.yqbt == '附件'">
               <template v-if="zjlbData.length == 0">
@@ -235,6 +239,7 @@
           </div>
         </template>
       </template>
+      </v-form>
     </div>
     <!-- 按钮 -->
     <btn v-if="canEdit" ref="btn" :btnType="btnType"></btn>
@@ -329,6 +334,7 @@ export default {
               fenzu.ziduanList = fenzu.ziduanList.sort(this.arrSort("zdsx"))
               fenzu.ziduanList.forEach((zd) => {
                 if (zd.sm) {
+                    //说明配置错误打印对应字段
                     try{
                        zd.sm = JSON.parse(zd.sm);
                     }catch(e){
@@ -341,29 +347,28 @@ export default {
                     )[zd.sm.zd];
                   }
                 }
+                //是否可编辑
                 try{
-                  if(this.yqcanedit > 0){
-                    if(yq.sm.yqcanedit){
-                      if(yq.sm.yqcanedit<=this.yqcanedit){
+                    if(yq.sm.yqcanedit=='否'){
                         zd.sm.disabled = true;
-                      }else{
-                        zd.sm.disabled = !this.canEdit;
-                      }
                     }else{
                       if(zd.sm.disabled == "!canEdit"){
+                        console.log(zd)
                          zd.sm.disabled = !this.canEdit;
                       }else{
                           zd.sm.disabled = true;
                       }
-                       
-                      }
-                  }else{
-                    if (zd.sm.disabled == "!canEdit") {
-                      zd.sm.disabled = !this.canEdit;
-                    }else{
-                       zd.sm.disabled = true;
                     }
-                  }
+                    if(this.ywdy.hddy.sjywmc=='项目管理|宗地新建'){
+                      if(yq.yqbt=='开发企业'||yq.yqbt=='项目'){
+                        zd.sm.disabled = true;
+                      }
+                    }
+                    if(this.ywdy.hddy.sjywmc=='项目管理|幢新建'){
+                      if(yq.yqbt=='开发企业'||yq.yqbt=='项目'||yq.yqbt=='宗地'){
+                        zd.sm.disabled = true;
+                      }
+                    }
                 }catch(e){
                   console.log(zd)
                 }
@@ -468,17 +473,7 @@ export default {
           } else {
             this.canEdit = false;
           }
-          //这判断控制页签是否能够输入
-          if(res.ywdy.sjywmc=='项目管理|宗地新建'){
-            this.yqcanedit = 2
-          }else if(res.ywdy.sjywmc=='项目管理|幢新建'){
-             this.yqcanedit = 3
-          }else if(res.ywdy.sjywmc=='价格会商'||res.ywdy.sjywmc=='进度勘察'){
-            this.yqcanedit = 3
-          }
-          else{
-             this.yqcanedit = 0
-          }
+          
 
           this.dtyqRt=await peizhi(res.ywdy.sjywmc)
           if (callback) {
@@ -568,6 +563,10 @@ export default {
     },
     //保存数据
     async saveFn(callback) {
+      if(!this.$refs.form.validate()){
+        this.$message.error('请将信息填写完整')
+        return false
+      }
       this.$loading.show()
       this.data.ywxh = this.$route.query.ywxh;
       this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;

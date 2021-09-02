@@ -191,6 +191,7 @@ export default {
       radioGroup:'1',
       unitdata:null,
       rgsdata:null,
+      objData:null,
       //
       firstVal: "",
       cols: 6,
@@ -328,7 +329,8 @@ export default {
       }
       //政府审核
       else if(this.radioGroup=='2'){
-        this.$router.push('/list_dwgl?ywxh=21215')
+        this.objData.ywxh='21215'
+        this.$router.push({path:'list_dwgl',query:{params:this.objData}})
       }
     },
     async goPage() {
@@ -339,8 +341,7 @@ export default {
         if (this.$refs.form.validate()) {
         //开发企业
         if (this.company) {
-          await this.$http
-            .post("/organization/register", {
+          this.objData={
               dwlb: this.dwlb,
               dwqch: this.$refs.company.name,
               zjlb: this.$refs.company.zjlb,
@@ -357,7 +358,9 @@ export default {
               fzrzjhm: this.$refs.company.wtdlrzjhm,
               fzrlxdh: this.$refs.company.wtdlrlxdh,
               dwlxdh:this.$refs.company.dwlxdh
-            })
+            }
+          await this.$http
+            .post("/organization/register", this.objData)
             .then((res) => {
               if (res.newUserID) {
                 this.func(res.newUserID);
