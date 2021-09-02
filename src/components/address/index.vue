@@ -1,7 +1,17 @@
 <template>
 	<v-row class="pa-0 ma-0">
-		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-show='!isChongQing'>
-			<bit-select  noDefault label="省" :disabled="!edit" v-model="sheng" @change="selectProvince" auto-grow :items="provinceData" item-text="dickey" item-value="dicvalue"></bit-select>
+		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-show="!isChongQing">
+			<bit-select
+				noDefault
+				label="省"
+				:disabled="!edit"
+				v-model="sheng"
+				@change="selectProvince"
+				auto-grow
+				:items="provinceData"
+				item-text="dickey"
+				item-value="dicvalue"
+			></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 			<bit-select noDefault label="市" :disabled="!edit" v-model="shi" @change="selectCity" auto-grow :items="cityData" item-text="dickey" item-value="dicvalue"></bit-select>
@@ -23,10 +33,10 @@ export default {
 			amapLocation: this.$bit.storage.getItem('amapLocation'),
 			cityData: [],
 			areaData: [],
-			sheng:'',
-			shi:'',
-			qx:'',
-			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+			sheng: '',
+			shi: '',
+			qx: '',
+			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1
 		};
 	},
 	props: {
@@ -44,46 +54,38 @@ export default {
 			type: Boolean,
 			default: false
 		},
-		default:{
+		default: {
 			type: Boolean,
 			default: false
 		}
 	},
-	watch: {
-		area(nVal,oVal){
-			this.sheng = nVal.sheng?nVal.sheng+'':'';
-			this.shi = nVal.shi?nVal.shi+'':'';
-			this.qx = nVal.qx?nVal.qx+'':'';
-		}
-	},
 	created() {
-		
-        if(this.isChongQing){
-            this.sheng = '500000'
-			this.shi = '500000'
-		}else{
-            this.sheng = this.area.sheng?this.area.sheng+'':'';
-			this.shi = this.area.shi?this.area.shi+'':'';
+		if (this.isChongQing) {
+			this.sheng = '500000';
+			this.shi = '500000';
+		} else {
+			this.sheng = this.area.sheng ? this.area.sheng + '' : '';
+			this.shi = this.area.shi ? this.area.shi + '' : '';
 		}
 		this.cityData = this.provinceData[0].shiList;
 		this.areaData = this.cityData[0].qxList;
-		
-		
-		this.qx = this.area.qx?this.area.qx+'':'';
-		if(this.edit&&this.default){
-			if(!this.sheng){
-				if(this.amapLocation){
+
+		this.qx = this.area.qx ? this.area.qx + '' : '';
+		if (this.edit && this.default) {
+			if (!this.sheng) {
+				if (this.amapLocation) {
 					this.sheng = this.amapLocation.substring(0, 2) + '0000';
 					this.shi = this.amapLocation.substring(0, 4) + '00';
 					this.qx = this.amapLocation.substring(0, 6);
-				}else{
-					this.sheng = this.provinceData[0].dicvalue+'';
-					this.shi = this.provinceData[0].shiList[0].dicvalue+'';
-					this.qx = this.provinceData[0].shiList[0].qxList[0].dicvalue+'';
+				} else {
+					this.sheng = this.provinceData[0].dicvalue + '';
+					this.shi = this.provinceData[0].shiList[0].dicvalue + '';
+					this.qx = this.provinceData[0].shiList[0].qxList[0].dicvalue + '';
 				}
 			}
-			this.selectProvince(this.sheng)
+			this.selectProvince(this.sheng);
 		}
+		console.log(this.sheng, this.shi, this.qx);
 	},
 	methods: {
 		selectProvince(provinceValue) {
@@ -93,13 +95,13 @@ export default {
 				}
 			}
 			let hasSHI = false;
-			this.cityData.forEach(val=>{
-				if(val.dicvalue + '' == this.shi+''){
-					hasSHI= true;
+			this.cityData.forEach(val => {
+				if (val.dicvalue + '' == this.shi + '') {
+					hasSHI = true;
 				}
-			})
-			if(!hasSHI&&this.edit&&this.default){
-				this.shi = this.cityData[0].dicvalue+'';
+			});
+			if (!hasSHI && this.edit && this.default) {
+				this.shi = this.cityData[0].dicvalue + '';
 			}
 		},
 		selectCity(cityVaule) {
@@ -109,22 +111,22 @@ export default {
 				}
 			}
 			let hasQX = false;
-			this.areaData.forEach(val=>{
-				if(val.dicvalue + '' == this.qx+''){
-					hasQX= true;
+			this.areaData.forEach(val => {
+				if (val.dicvalue + '' == this.qx + '') {
+					hasQX = true;
 				}
-			})
-			if(!hasQX&&this.edit&&this.default){
-				this.qx = this.areaData[0].dicvalue+'';
+			});
+			if (!hasQX && this.edit && this.default) {
+				this.qx = this.areaData[0].dicvalue + '';
 			}
 		},
 		selectLxqx(lxqxVaule) {
 			this.qx = lxqxVaule;
-			this.$emit('areaChange',{
-				sheng:this.sheng,
-				shi:this.shi,
-				qx:this.qx
-			})
+			this.$emit('areaChange', {
+				sheng: this.sheng,
+				shi: this.shi,
+				qx: this.qx
+			});
 		}
 	}
 };
