@@ -375,7 +375,7 @@ export default {
                   dwqch: this.$refs.company.name,
                 }
                 //8.30 祥哥要求 重庆开发企业可以政府审核和法人审核
-                if(this.dwlb=='开发企业'){
+                if(window.baseConfig.versionType.indexOf('重庆')!=-1&&this.dwlb=='开发企业'){
                   this.dialog=true
                   this.unitdata=unitdata
                   this.rgsdata=rgsdata
