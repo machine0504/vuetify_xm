@@ -569,4 +569,13 @@ export default [ {
 			auth: true
 		}
 	},
+	//存量房资金监管买卖合同
+	{
+		path: '/fund_supervision',
+		name: 'fund_supervision',
+		component: ( ) => import( '@/pages/fund_supervision/fund_supervision' ),
+		meta: {
+			auth: true
+		}
+	},
 ]
