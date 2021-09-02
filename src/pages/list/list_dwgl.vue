@@ -125,7 +125,7 @@ export default {
 				this.$loading.show()
 			    this.$api.saveData(this.data).then(res=>{
 					this.$loading.show()
-					this.$router.replace({path:'/detail_dtyq_ywbh',query:{ywxbh:res,ywxh:this.params.ywxh}})
+					this.$router.replace({path:'/detail_dtyq_ywbh',query:{ywbh:res,ywxh:this.params.ywxh}})
 				})
    		},
         
