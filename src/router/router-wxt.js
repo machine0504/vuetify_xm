@@ -578,4 +578,13 @@ export default [ {
 			auth: true
 		}
 	},
+	//交易明细
+	{
+		path: '/fund_supervision_detail',
+		name: 'fund_supervision_detail',
+		component: ( ) => import( '@/pages/fund_supervision/fund_supervision_detail' ),
+		meta: {
+			auth: true
+		}
+	},
 ]
