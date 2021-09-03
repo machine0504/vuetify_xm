@@ -39,7 +39,7 @@
       </v-btn>
     </v-col>
     <template v-if="listShow">
-      <!-- <add-ress  :edit="true" @areaChange="areaChangeFn"></add-ress> -->
+      <add-ress  :edit="true" @areaChange="areaChangeFn"></add-ress>
       <v-col cols="12" sm="6">
         <v-text-field
           dense
@@ -119,7 +119,7 @@
 </template>
 <script>
 /*eslint-disable*/
-// import addRess from '@/components/address/index.vue'
+import addRess from '@/components/address/index.vue'
 export default {
   data() {
     return {
@@ -158,7 +158,7 @@ export default {
       xzqhxh:''
     };
   },
-  // components: {addRess},
+  components: {addRess},
   created() {
     let _userinfo = JSON.parse(localStorage.getItem("_userinfo"));
     this.wtdlrqc = _userinfo.grqch;
