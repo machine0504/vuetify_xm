@@ -226,7 +226,7 @@
         <v-btn
           color="primary"
           @click="editfr"
-          >更改法人</v-btn
+          >更改法定代表人</v-btn
         >
         <v-btn
           color="primary"
@@ -252,7 +252,7 @@
           color="primary"
           @click="editfr"
           v-if="!memberShow && adminshow && !usershow"
-          >更改法人</v-btn
+          >更改法定代表人</v-btn
         >
         <v-btn
           color="primary"
@@ -652,7 +652,7 @@ export default {
         }
       });
     },
-    //更改法人
+    //更改法定代表人
     async editfr(){
       let grInfo = JSON.parse(this.$bit.storage.getItem("_userinfo"));
       let shareConfig = {
