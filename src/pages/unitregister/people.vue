@@ -438,7 +438,7 @@ export default {
         }
         //政府单位
         else if (this.government) {
-          // if(this.$refs.government.xzqhxh){
+          if(this.$refs.government.xzqhxh){
             await this.$http
             .post("/organization/register", {
               dwlb: this.dwlb,
@@ -480,11 +480,11 @@ export default {
                 ]);
               }
             });
-          // }else{
-          //   this.$confirm('行政区划-区县不能为空!',[{
-          //     text:'知道了'
-          //   }])
-          // }
+          }else{
+            this.$confirm('行政区划-区县不能为空!',[{
+              text:'知道了'
+            }])
+          }
         }
         //中介机构
         else if (this.resouce) {
