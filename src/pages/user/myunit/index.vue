@@ -223,11 +223,11 @@
         v-if="dqidArr.length > 1"
       >
         <v-spacer></v-spacer>
-        <!-- <v-btn
+        <v-btn
           color="primary"
           @click="editfr"
           >更改法人</v-btn
-        > -->
+        >
         <v-btn
           color="primary"
           :disabled="disabled"
@@ -248,6 +248,12 @@
         v-if="dqidArr.length === 1"
       >
         <v-spacer></v-spacer>
+        <v-btn
+          color="primary"
+          @click="editfr"
+          v-if="!memberShow && adminshow && !usershow"
+          >更改法人</v-btn
+        >
         <v-btn
           color="primary"
           :disabled="disabled"
@@ -647,8 +653,21 @@ export default {
       });
     },
     //更改法人
-    editfr(){
-
+    async editfr(){
+      let grInfo = JSON.parse(this.$bit.storage.getItem("_userinfo"));
+      let shareConfig = {
+        config4: `请分享给新法人代表扫码`,
+        config3: `请使用APP应用扫描此二维码`,
+      };
+      let sessionId = "shareConfig_" + this.$bit.uuid();
+      await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+      await this.$loading.hide();
+      this.$bit.router.replace("/share", {
+        share: encodeURIComponent(
+          `bitscan/user/editfr?dwid=${grInfo.dwinfo.dwid}&dwqch=${grInfo.dwinfo.dwqch}&zjhm=${grInfo.dwinfo.zjhm}`
+        ),
+        shareType: sessionId,
+      });
     },
     //保存微信号、联系地址
     async saveGrData() {

@@ -758,14 +758,17 @@ export default {
 											await this.$loading.show();
 											await this.saveDataFn();
 											await updateContractContentTb(this.ywbh,'justsqb');//更新輸出
-											await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-												await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
-													console.log('下手信息:',res);
-													await this.$loading.hide();
-													await this.$confirm(`买卖业务提交成功,请继续完成抵押业务!`,[{text:'好的',onPress:async()=>{
-														await this.$bit.router.replace('/detail_staff', { ywbh: res.ywbh,ywxh:res.ywxh});
-													}}])
-												});
+											//签名判断
+											await this.verifySignatureFn(async ()=>{
+												await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+													await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
+														console.log('下手信息:',res);
+														await this.$loading.hide();
+														await this.$confirm(`买卖业务提交成功,请继续完成抵押业务!`,[{text:'好的',onPress:async()=>{
+															await this.$bit.router.replace('/detail_staff', { ywbh: res.ywbh,ywxh:res.ywxh});
+														}}])
+													});
+												})
 											})
 										}	
 									}
@@ -807,7 +810,6 @@ export default {
 									str: `提交管理部门审核`,
 									color: '#FF9652',
 									fn: async () => {
-										console.log('提交的数据:',this.modulesData,this.formValidateFn())
 										if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 											await this.$loading.show();
 											await this.saveDataFn();
@@ -822,14 +824,17 @@ export default {
 													}
 												}
 											});
-											await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-												await this.$loading.hide();
-												await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-															await this.$bit.router.replace('/list_lsjl');
+											//签名判断
+											await this.verifySignatureFn(async ()=>{
+												await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+													await this.$loading.hide();
+													await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																await this.$bit.router.replace('/list_lsjl');
+															}
 														}
-													}
-												]);
-											})
+													]);
+												})
+											})	
 										})
 											// await updateContractContentTb(this.ywbh,'justsqb');//更新輸出
 										}
@@ -1020,6 +1025,76 @@ export default {
 				}
 			})
 			return modulesData;
+		},
+		//20210902 提交的验证是否都已签名
+		//面对面逻辑
+		//1.判断需要验证的人名+证件号码
+		//1.1权利人 或则 代理人 有代理人时取代理人
+		//2.与获取签名附件的对比
+		//现在 签名无法区分将登已登……
+		async verifySignatureFn(callback){
+			//先获取最新的附件
+			await this.$api.getZjList({ywbh: `${this.ywbh}`}).then(async res=>{
+				let index = res.total.findIndex(val=>{return val.wjmc=='电子签名'})
+				let fjList = index!=-1?res.total[index].uploadList:[]
+				let verifyYD = [];
+				let verifyJD = [];
+				let hasYDdlr = false;
+				let hasJDdlr = false;
+				//代理人的判断
+				this.modulesData.zjr.forEach(zjr=>{
+					if(zjr.zjrlb.indexOf('已登')!=-1&&zjr.zjrlb.indexOf('代理人')!=-1){
+						hasYDdlr = true;
+						verifyYD.push(Object.assign({sfqm:'否'},zjr));
+					}
+					if(zjr.zjrlb.indexOf('将登')!=-1&&zjr.zjrlb.indexOf('代理人')!=-1){
+						hasJDdlr = true;
+						verifyJD.push(Object.assign({sfqm:'否'},zjr));
+					}
+				})
+				//获取已登 权利人 有代理人就不加了
+				if(!hasYDdlr){
+					this.modulesData.yd_gr.forEach(yd=>{
+						if(yd.qllb==this.ywdy.hddy.hdczqllb){
+							verifyYD.push(Object.assign({sfqm:'否'},yd));
+						}
+					})
+				}
+				//获取将登 权利人 有代理人就不加了
+				if(!hasJDdlr){
+					this.modulesData.jd_gr.forEach(jd=>{
+						if(jd.qllb==this.ywdy.hddy.hdczqllb){
+							verifyYD.push(Object.assign({sfqm:'否'},jd));
+						}
+					})
+				}
+				//判断是否签名
+				verifyYD.forEach(yd=>{
+					for (let qm of fjList) {
+						if(yd.grqch==qm.czzt&&yd.zjhm==qm.czztdm){
+							yd.sfqm = '是';
+							break;
+						}
+					}
+				})
+				verifyJD.forEach(jd=>{
+					for (let qm of fjList) {
+						if(jd.grqch==qm.czzt&&jd.zjhm==qm.czztdm){
+							jd.sfqm = '是';
+							break;
+						}
+					}
+				})
+				if(verifyYD.findIndex(val=>{return val.sfqm!='是'})!=-1||verifyJD.findIndex(val=>{return val.sfqm!='是'})!=-1){
+					console.log(fjList,verifyYD,verifyJD)
+					await this.$loading.hide();
+					await this.$confirm('还有人员没有签字!', [{text: '知道了'}]);
+				}else{
+					if(callback){
+						callback();
+					}
+				}
+			})
 		}
 	}
 };
