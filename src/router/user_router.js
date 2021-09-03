@@ -106,5 +106,11 @@ export default [{
   path: '/test/array',
   name: 'array',
   component: () => import('../pages/test/array')
+},
+//更改法人
+{
+  path: '/user/editfr',
+  name: 'editfr',
+  component: () => import('../pages/user/myunit/editfr')
 }
 ]

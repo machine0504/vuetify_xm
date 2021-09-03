@@ -3,7 +3,7 @@
 		<v-row no-gutters>
       <v-col cols="12">
         <v-form>
-          <v-img v-if="isYancheng" @click="test" src="../../assets/bannerYanCheng6.png" width="100%" :height="height"></v-img>
+          <v-img v-if="isYancheng" @click="test" src="../../assets/bannerYanCheng7.png" width="100%" :height="height"></v-img>
           <v-img v-else @click="test" src="../../assets/banner.png" width="100%" :height="height"></v-img>
           <v-row>
             <v-col

@@ -157,11 +157,11 @@ export default {
            
             if(this.expanded.length>0){
                 this.expanded[0].zh1.forEach(item=>{
-                    if(ywbharr.indexOf(item.ywbh)>-1){
-   
-                    }else{
-                        if(item.check==2){
-                            zhuanghao.push(item.lh)
+                    if(item.check==2){
+                        zhuanghao.push(item.lh)
+                        if(ywbharr.indexOf(item.ywbh)>-1){
+                            
+                        }else{
                             ywbharr.push(item.ywbh)
                         }
                     }

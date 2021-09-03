@@ -92,7 +92,7 @@
 							<text-area-auto-complete v-if='ywxh==15782'   label="请输入预售证备注项" v-model="ysxkzbz"  />
 						</v-card-text>
 						<v-card-text>
-							<text-area-auto-complete  :rules="validateRules.NOEmpty" label="请选择或输入意见内容" v-model="yjnr" :history.sync="yjnrList" />
+							<text-area-auto-complete  :rules="validateRules.NOEmpty" label="请输入意见内容" v-model="yjnr" :history.sync="yjnrList" />
 						</v-card-text>
 					</v-form>
 				</v-card-text>
@@ -357,12 +357,12 @@
 
     //打开审批对话框，数据预处理
     shenpi(item) {
-		if(this.ywxh=='21416'){
+		if(this.ywxh=='21417'){
 			this.submitywbh = item.ywbh
 			this.showsubmitbox = true
 			return false
 		}
-		if(this.ywxh=='21516'){
+		if(this.ywxh=='21517'){
 			this.showsubmitJD = true
 			this.submitywbh = item.ywbh
 			return false
