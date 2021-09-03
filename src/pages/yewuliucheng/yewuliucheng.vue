@@ -110,7 +110,7 @@
 		</v-dialog>
 		<!-- 特殊提交方式 -->
 		<submit :dialog='showsubmitbox' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitbox=false'></submit>
-		<submitjd :dialog='showsubmitJD' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitJD=false'></submitjd>
+		<!-- <submitjd :dialog='showsubmitJD' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitJD=false'></submitjd> -->
 	</div>
 </template>
 
@@ -125,7 +125,7 @@
 		components: {
 			TextAreaAutoComplete,
 			submit,
-			submitjd
+			//submitjd
 		},
 		data: () => ({
 			versionType:window.baseConfig.versionType,
