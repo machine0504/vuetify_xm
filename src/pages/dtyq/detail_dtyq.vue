@@ -249,7 +249,8 @@ export default {
               fenzu.sm = JSON.parse(fenzu.sm);
             }
             if (fenzu.ziduanList.length > 0) {
-                 fenzu.ziduanList = fenzu.ziduanList.sort(this.arrSort("zdsx"))
+              //字段排序
+              fenzu.ziduanList = fenzu.ziduanList.sort(this.arrSort("zdsx"))
               fenzu.ziduanList.forEach((zd) => {
                 if (zd.sm) {
                   try{
@@ -259,23 +260,17 @@ export default {
                   }
                   //如果items=[],则引入缓存里的数据字典
                   if (zd.sm.items && zd.sm.items.length == 0) {
-                  let items = JSON.parse(
-                      localStorage.getItem("tempSelectList")
-                    )[zd.sm.zd];
-                     items.unshift({
-                       dickey: "请选择",
-                       dicvalue:''
-                    })
+                  //给所有字典下拉添加一个请选择的空选项
+                    let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd];
+                    items.unshift({dickey: "请选择",dicvalue:''})
                     zd.sm.items = items
                   }else if(zd.sm.items && zd.sm.items.length > 0){
-                    console.log(zd.sm.items)
-                     zd.sm.items.unshift({text: "请选择",value:''})
+                    zd.sm.items.unshift({text: "请选择",value:''})
                   }
-                  
                 }
-                  if (zd.sm.disabled == "!canEdit") {
-                    zd.sm.disabled = !this.canEdit;
-                  }
+                if (zd.sm.disabled == "!canEdit") {
+                  zd.sm.disabled = !this.canEdit;
+                }
                 
               });
             }
@@ -469,6 +464,9 @@ export default {
           });
       });
     },
+
+    //价格会商监听输入金额方法
+  
     query(string,fenzu_index){
       if(string=='jzgcsgxkzh'){
           let jzgcsgxkzh = ''
@@ -488,13 +486,13 @@ export default {
                           this.tabArr.forEach(yq=>{
                             if(yq.yqbt=='幢'){
                                yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                                 if(zd.zdzwmc=='设计单位'){
+                                 if(zd.zdzwmc=='设计单位名称'){
                                       zd.modelVal = res.sjdw
                                   }
-                                  if(zd.zdzwmc=='施工单位'){
+                                  if(zd.zdzwmc=='施工单位名称'){
                                       zd.modelVal = res.sgdw
                                   }
-                                  if(zd.zdzwmc=='监理单位'){
+                                  if(zd.zdzwmc=='监理单位名称'){
                                     zd.modelVal = res.jldw
                                   }
                                   this.$forceUpdate();
