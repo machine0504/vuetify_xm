@@ -109,8 +109,8 @@ export default [{
 },
 //更改法人
 {
-  path: '/user/editfr',
+  path: '/editfr',
   name: 'editfr',
-  component: () => import('../pages/user/myunit/editfr')
+  component: () => import('../pages/editfr/index')
 }
 ]
