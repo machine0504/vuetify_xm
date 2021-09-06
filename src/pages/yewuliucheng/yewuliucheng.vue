@@ -249,6 +249,7 @@
 					}
 				  }else{
 					if(this.yjnr!=''&&this.yjnr!=null){
+						    this.$loading.show()
 						this.$api.submitData({hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
 							this.$loading.show()
 							this.dialog = false

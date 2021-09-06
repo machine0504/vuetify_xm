@@ -252,6 +252,12 @@ watch: {
     }
 },
   async created() {
+    //   this.$http.post('/v2/business/redis/opt',{
+    //       type:'get',
+    //       ywbh:this.ywbh
+    //   }).then(res=>{
+    //       console.log(1542,res)
+    //   })
       this.nongshangZffs=this.zfyhTlzffs[0].dickey
       if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
           this.zfyhData = JSON.parse(window.localStorage.getItem('tempSelectList')).zfyh;
