@@ -261,9 +261,13 @@ export default {
                   //如果items=[],则引入缓存里的数据字典
                   if (zd.sm.items && zd.sm.items.length == 0) {
                   //给所有字典下拉添加一个请选择的空选项
-                    let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd];
-                    items.unshift({dickey: "请选择",dicvalue:''})
-                    zd.sm.items = items
+                    try{
+                      let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
+                      items.unshift({dickey: "请选择",dicvalue:''})
+                      zd.sm.items = items
+                    }catch(e){
+                      console.log(zd)
+                    }
                   }else if(zd.sm.items && zd.sm.items.length > 0){
                     zd.sm.items.unshift({text: "请选择",value:''})
                   }

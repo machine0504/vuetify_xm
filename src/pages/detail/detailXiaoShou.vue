@@ -229,7 +229,7 @@ export default {
 		}
 	},
 	async mounted(){
-		this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+	
 		this.ifShow = true
 		this.$loading.show();
         this.ywbh = this.$route.query.ywbh
@@ -341,39 +341,46 @@ export default {
 
       
 		//提交管理部门
-		submitFn(){
-			this.saveFn(()=>{
-				this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
-					await this.$loading.hide();
-					await this.$message.success('提交成功!');
-					this.$bit.router.replace('/index');
-				})
-			})
+		async submitFn(){
 			// this.saveFn(()=>{
-			// 	this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(async res=>{
-			// 		if(res.isJumpOther){
-            //             if(res.isFinish){
-			// 				await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh,},{bitload:false})
-			// 				this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
-			// 					await this.$loading.hide();
-			// 					await this.$message.success('提交成功!');
-			// 					this.$bit.router.replace('/index');
-			// 			    })
-			// 			}else{
-			// 				let shareConfig={
-			// 					config1: `前往签字确认页面:`,
-			// 					config2: '销售方案',
-			// 					config11: '业务编号:',
-			// 					config22: this.$route.query.ywbh,
-			// 					config3: `请代理人使用APP应用扫描此二维码`
-			// 					}
-			// 				this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.$route.query.ywbh}`,false)
-			// 			}
-			// 		}else{
-			// 		}
+			// 	this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+			// 		await this.$loading.hide();
+			// 		await this.$message.success('提交成功!');
+			// 		this.$bit.router.replace('/index');
 			// 	})
-                
 			// })
+			this.$loading.show()
+
+			//先生成需要签名的文件
+			await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+			this.saveFn(()=>{
+				this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(async res=>{
+					this.$loading.show()
+					await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.$route.query.ywbh,flowId:res.flowId})
+					if(res.isJumpOther){
+                        if(res.isFinish){
+							this.$loading.show()
+							await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh,},{bitload:false})
+							this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+								await this.$loading.hide();
+								await this.$message.success('提交成功!');
+								this.$bit.router.replace('/index');
+						    })
+						}else{
+							let shareConfig={
+								config1: `前往签字确认页面:`,
+								config2: '销售方案',
+								config11: '业务编号:',
+								config22: this.$route.query.ywbh,
+								config3: `请代理人使用APP应用扫描此二维码`
+								}
+							this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.$route.query.ywbh}`,false)
+						}
+					}else{
+					}
+				})
+                
+			})
 		},
 
 		async saveFn(callback){
