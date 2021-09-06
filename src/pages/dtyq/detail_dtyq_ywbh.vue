@@ -344,9 +344,13 @@ export default {
                   //如果items=[],则引入缓存里的数据字典
                   if (zd.sm.items && zd.sm.items.length == 0) {
                   //给所有字典下拉添加一个请选择的空选项
-                    let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd];
-                    items.unshift({dickey: "请选择",dicvalue:''})
-                    zd.sm.items = items
+                    try{
+                      let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
+                      items.unshift({dickey: "请选择",dicvalue:''})
+                      zd.sm.items = items
+                    }catch(e){
+                    }
+                   
                   }else if(zd.sm.items && zd.sm.items.length > 0){
                     zd.sm.items.unshift({text: "请选择",value:''})
                   }
@@ -357,8 +361,7 @@ export default {
                         zd.sm.disabled = true;
                     }else{
                       if(zd.sm.disabled == "!canEdit"){
-                        console.log(zd)
-                         zd.sm.disabled = !this.canEdit;
+                        zd.sm.disabled = !this.canEdit;
                       }else{
                           zd.sm.disabled = true;
                       }
@@ -458,9 +461,16 @@ export default {
     },
     //省市区回调
     areaChangeFn(data) {
-      this.data.jd_f.sheng = data.sheng;
-      this.data.jd_f.shi = data.shi;
-      this.data.jd_f.qx = data.qx;
+      if(this.isChongQing){
+        this.data.jd_f.sheng = 500000
+        this.data.jd_f.shi = 500000
+        this.data.jd_f.qx = data.qx;
+      }else{
+        this.data.jd_f.sheng = data.sheng;
+        this.data.jd_f.shi = data.shi;
+        this.data.jd_f.qx = data.qx;
+      }
+      
     },
     //获取ywdy
     async getYwdy(callback) {
@@ -519,13 +529,15 @@ export default {
             str: `提交管理部门`,
             color: "#FF9652",
             fn: async () => {
-              console.log(this.tabArr)
-              // if( this.ymms!='项目管理'){
-              //    await this.submitFn();
-              // }else{
-              //   this.submitFnNoSign();
-              // }
-              this.submitFnNoSign();
+             
+              if( this.ymms!='项目管理'){
+                  this.$loading.show()
+                  //await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+                  await this.submitFn();
+              }else{
+                this.submitFnNoSign();
+              }
+         
               
             },
           },
@@ -583,10 +595,14 @@ export default {
     
     //要签字的提交管理部门
     async submitFn() {
+      this.$loading.show()
       await this.saveFn(async () => {
         this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(async res=>{
+          this.$loading.show()
+          await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.$route.query.ywbh,flowId:res.flowId})
           if(res.isJumpOther){
              if(res.isFinish){
+               this.$loading.show()
                	await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh,},{bitload:false})
                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                   await this.$loading.hide();
