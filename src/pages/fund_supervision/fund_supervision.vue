@@ -51,8 +51,8 @@
         </v-card-text>
         <v-card-actions class="d-flex justify-space-around">
           <v-btn color="primary" @click="detail(item)">进出账明细</v-btn>
-          <v-btn color="primary" @click="refund(item)">退款给买方</v-btn>
-          <v-btn color="primary" @click="transferFund(item)">划款给卖方</v-btn>
+          <v-btn color="primary" @click="refund(item)" v-if="zt!=1">退款给买方</v-btn>
+          <v-btn color="primary" @click="transferFund(item)" v-if="zt!=1">划款给卖方</v-btn>
         </v-card-actions>
       </v-card>
 
@@ -97,7 +97,7 @@ export default {
       let esobj = {
         currPageNo: 1,
         pageSize: 20,
-        zjjgzt: this.zt == 1 ? '已完成' : '监管中',
+        zjjgzt: this.zt == 1 ? '已完成' : '进行中',
         xtmc: "交易",
         query: ''
       }
@@ -116,7 +116,7 @@ export default {
         currPageNo: 1,
         pageSize: 20,
       }
-      this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, zjjgzt: this.zt == 1 ? '已完成' : '监管中', xtmc: "交易", }).then(res => {
+      this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, zjjgzt: this.zt == 1 ? '已完成' : '进行中', xtmc: "交易", }).then(res => {
         this.$loading.hide()
         // res.rows.forEach(item => {
         //   item.zt = item.zt == 1 ? '已完成' : '进行中'
@@ -134,7 +134,7 @@ export default {
       if (!this.listLoad) {
         this.listLoad = true
         this.pageInfo.currPageNo = this.pageInfo.currPageNo + 1
-        this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, zjjgzt: this.zt == 1 ? '已完成' : '监管中', xtmc: "交易", }).then(res => {
+        this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, zjjgzt: this.zt == 1 ? '已完成' : '进行中', xtmc: "交易", }).then(res => {
           this.$loading.hide()
           // res.rows.forEach(item => {
           //   item.zt = item.zt == 1 ? '已完成' : '进行中'
