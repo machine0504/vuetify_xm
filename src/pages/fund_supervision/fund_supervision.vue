@@ -30,10 +30,10 @@
         <v-card-text class="py-0">
           <v-row>
             <v-col cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="业务编号" v-model="item.bh" disabled></bit-input>
+              <bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
             </v-col>
             <v-col cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="买卖合同号" v-model="item.hth" disabled></bit-input>
+              <bit-input auto-grow label="买卖合同号" v-model="item.ssywbh" disabled></bit-input>
             </v-col>
             <v-col cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
@@ -51,10 +51,12 @@
         </v-card-text>
         <v-card-actions class="d-flex justify-space-around">
           <v-btn color="primary" @click="detail(item)">进出账明细</v-btn>
-          <v-btn color="primary" @click="goYwrz(item)">退款给买方</v-btn>
-          <v-btn color="primary" @click="goYwrz(item)">划款给卖方</v-btn>
+          <v-btn color="primary" @click="refund(item)">退款给买方</v-btn>
+          <v-btn color="primary" @click="transferFund(item)">划款给卖方</v-btn>
         </v-card-actions>
       </v-card>
+
+      <!-- 明细 -->
 
     </div>
     <v-bottom-navigation v-model="zt" @change="searchFn()" fixed color="blue lighten-1">
@@ -74,7 +76,6 @@
 export default {
   name: 'fund_supervision',
   data: () => ({
-    ywbh: "",
     zt: 1,
     yewuItems: [],
     searchData: "",
@@ -84,21 +85,42 @@ export default {
     },
     titletext: '业务处理',
     listLoad: false,
+    yhmc: ''
   }),
   created() {
-    this.ywxh = this.$route.query.ywxh;
     this.searchFn()
   },
   methods: {
-    //搜索时点击的方法
+    // 初始化
+    async searchFn() {
+      this.$loading.show()
+      let esobj = {
+        currPageNo: 1,
+        pageSize: 20,
+        zjjgzt: this.zt == 1 ? '已完成' : '监管中',
+        xtmc: "交易",
+        query: ''
+      }
+      this.$http.post('/bms/search/pageSearch', esobj).then(res => {
+        this.$loading.hide()
+        // res.rows.forEach(item => {
+        //   item.zt = item.zt == 1 ? '已完成' : '进行中'
+        // })
+        this.yewuItems = res.rows
+      })
+    },
+    // 搜索
     searchDataFn() {
       this.$loading.show()
       this.pageInfo = {
         currPageNo: 1,
         pageSize: 20,
       }
-      this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, zjjgzt: this.zt==1? '已完成':'监管中', xtmc: "交易", }).then(res => {
+      this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, zjjgzt: this.zt == 1 ? '已完成' : '监管中', xtmc: "交易", }).then(res => {
         this.$loading.hide()
+        // res.rows.forEach(item => {
+        //   item.zt = item.zt == 1 ? '已完成' : '进行中'
+        // })
         if (this.pageInfo.currPageNo == 1) {
           this.yewuItems = res.rows
         } else {
@@ -106,14 +128,17 @@ export default {
         }
       })
     },
-    //滚动时列表查询
+    // 滚动时列表查询
     pullLoadingFn() {
       this.$loading.show()
       if (!this.listLoad) {
         this.listLoad = true
         this.pageInfo.currPageNo = this.pageInfo.currPageNo + 1
-        this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, hddyxh: this.ywxh, zt: this.zt, xtmc: "交易", }).then(res => {
+        this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, zjjgzt: this.zt == 1 ? '已完成' : '监管中', xtmc: "交易", }).then(res => {
           this.$loading.hide()
+          // res.rows.forEach(item => {
+          //   item.zt = item.zt == 1 ? '已完成' : '进行中'
+          // })F
           this.listLoad = false
           if (res.rows.length < 20) {
             this.$message.error('已无更多数据')
@@ -126,108 +151,55 @@ export default {
         })
       }
     },
-    //初始化
-    async searchFn() {
-      // this.$loading.show()
-      let esobj = {
-        currPageNo: 1,
-        pageSize: 20,
-        hddyxh: this.ywxh,
-        zt: this.zt,
-        xtmc: "交易",
-        query: ''
-      }
-      this.yewuItems = [{
-        bh: '1111',
-        hth: '1111',
-        zl: '北京市东城区',
-        jgje: '998',
-        zzhye: '10086',
-        htzt: '1'
-      },
-      {
-        bh: '2222',
-        hth: '2222',
-        zl: '上海市浦东新区',
-        jgje: '666',
-        zzhye: '1313',
-        htzt: '0'
-      }]
-      // this.$http.post('/bms/search/pageSearch', esobj).then(res => {
-      //   this.$loading.hide()
-      //   this.yewuItems = res.rows
-      // })
-    },
-    // 详情
+    // 明细
     async detail(item) {
-      if (item.llywmc.indexOf('测绘成果备案新建') != -1) {
-        this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh, ywxh: item.hddyxh });
-      } else {
-        await this.$loading.show();
-        if (item.llywmc.indexOf('资金监管节点核定') != -1) {
-          this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        } else if (item.llywmc.indexOf('资金监管协议') != -1) {
-          this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        } else if (item.llywmc.indexOf('资金监管收款') != -1) {
-          this.$bit.router.push('/zjjg_collect', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        } else if (item.llywmc.indexOf('资金监管付款') != -1) {
-          this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        } else if (item.llywmc.indexOf('预售许可') != -1) {
-          if (item.sjywmc.indexOf('单位管理') != -1) {
-            await this.$loading.hide()
-            this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
-          } else if (item.sjywmc.indexOf('价格会商') != -1) {
-            await this.$loading.hide()
-            this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
-          } else if (item.sjywmc.indexOf('项目管理') != -1) {
-            await this.$loading.hide()
-            this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
-          } else if (item.sjywmc.indexOf('进度勘察') != -1) {
-            await this.$loading.hide()
-            this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
-          }
-          else {
-            this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
-          }
-        } else if (item.llywmc.indexOf('项目管理') != -1) {
-          await this.$loading.hide()
-          this.$bit.router.push('/detail_xmgl', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        } else if (item.llywmc.indexOf('预售方案') != -1) {
-          await this.$loading.hide()
-          this.$bit.router.push('/detailXiaoShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        } else if (item.llywmc.indexOf('建设进度查勘') != -1) {
-          this.$bit.router.push('/detailys_jsjd', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        } else if (item.llywmc.indexOf('幢价格会商') != -1) {
-          this.$bit.router.push('/detailys_zjghs', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        } else if (item.llywmc.indexOf('现售许可') != -1) {
-          this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        } else if (item.llywmc.indexOf("房源发布") != -1) {
-          if (item.zl == null) {
-            await this.$loading.hide();
-            this.$bit.router.push('/apply_clf_fb', { ywbh: item.ywbh });
-          } else {
-            this.$bit.router.push('/detail_clf_fb', { ywbh: item.ywbh, ywxh: item.hddyxh });
-          }
-        } else {
-          if (this.$bit.isStaffFn(item, item) === '是') {
-            this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
-          } else if (item.xgrqllb.split(',')[3] == '经纪企业' && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
-            this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
-          } else if (item.llywmc.indexOf('现房') != -1) {
-            this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh });
-          } else if (item.llywmc.indexOf('期房') != -1) {
-            this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh });
-          } else if (item.llywmc.indexOf('存量房') != -1) {
-            this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
-          } else {
-            this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      this.$router.push(`/fund_supervision_detail?ywbh=${item.ywbh}`)
+    },
+    // 划款
+    transferFund(item) {
+      this.$confirm('是否确认划款给卖方？', [
+        {
+          text: '取消'
+        },
+        {
+          text: '确认',
+          onPress: async () => {
+            this.$loading.show()
+            await this.$api.getAdi('clfzjjg-xnzzh-zjhz', {
+              JYLX: '02',
+              YWBH: item.ywbh
+            }).then(async res => {
+              await this.$loading.hide();
+              await this.$confirm('划款成功!', [{ text: '知道了' }]);
+            }).catch(async err => {
+              await this.$loading.hide();
+            })
           }
         }
-      }
+      ])
     },
-    //业务日志
-    goYwrz(item) {
-      this.$router.push(`/ctt/yw/pubyw/process?ywxh=${item.ywxh}&ywbh=${item.ywbh}`)
+    // 退款
+    refund(item) {
+      this.$confirm('是否确认退款给买方？', [
+        {
+          text: '取消'
+        },
+        {
+          text: '确认',
+          onPress: async () => {
+            this.$loading.show()
+            await this.$api.getAdi('clfzjjg-xnzzh-zjhz', {
+              JYLX: '03',
+              YWBH: item.ywbh
+            }).then(async res => {
+              await this.$loading.hide();
+              await this.$confirm('退款成功!', [{ text: '知道了' }]);
+            }).catch(async err => {
+              await this.$loading.hide();
+            })
+          }
+        }
+      ])
     }
   }
 }

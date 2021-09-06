@@ -44,7 +44,7 @@ export let dwgl =   ()=>{
                 zjlb:"居民身份证",
                 grqch:ss.grqch,
                 lxdh:ss.lxdh,
-                zjhm:ss.lxdh,
+                zjhm:ss.zjhm,
                 
             })
             data.jd_gr.push(kfqyInfo)
@@ -208,6 +208,24 @@ export let queryInfo =(data,listdata)=>{
                     fz.ziduanList.forEach(ziduan=>{
                         ziduan.modelVal =  data.jd_f.zhlist[0][ziduan.zdywmc]
                     })
+                    if(fz.fzmc=='价格构成'){
+                        let jiage = 0
+                        fz.ziduanList.forEach(zd=>{
+                            if(zd.zdzwmc!='开盘均价'){
+                                if(isNaN(parseFloat(zd.modelVal))){
+                       
+                                }else{
+                                      jiage = parseFloat(zd.modelVal) + parseFloat(jiage)
+                                }
+                            }
+                        })
+                        fz.ziduanList.forEach(zd=>{
+                            if(zd.zdzwmc=='开盘均价'){
+                                zd.modelVal = jiage 
+                            }
+                        })
+                        
+                    }
                 } 
             })
         }
