@@ -23,7 +23,7 @@
        <v-form ref="form" lazy-validation>
       <template v-for="(tab, index) in tabArr">
         <template>
-          <div class="pa-2" v-if="Step == index" :key="'index' + index">
+          <div class="pa-2" v-show="Step == index" :key="'index' + index">
             <template v-if="tab.yqbt != '附件'&&tab.yqbt != '预售行为承诺'">
              
                 <template v-if="ywdy">
@@ -120,7 +120,7 @@
                                     @input="watchMoneyInput($event,fenzu_index)"
                                     :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
-                                     :required='zd.sm.required'
+                                    :required='zd.sm.required'
                                     :suffix="zd.sm.suffix"
                                     :maxlength="zd.sm.maxlength"
                                     :label="zd.zdzwmc"
@@ -132,6 +132,7 @@
                                     :label="zd.zdzwmc"
                                     :auto-grow="zd.sm.autoGrow"
                                     v-model="zd.modelVal"
+                                     :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
                                     :today="zd.sm.today"
                                     :disabled="zd.sm.disabled"
@@ -143,6 +144,7 @@
                                     :label="zd.zdzwmc"
                                     :auto-grow="zd.sm.autoGrow"
                                     v-model="zd.modelVal"
+                                     :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
                                     :disabled="zd.sm.disabled"
                                     :items="zd.sm.items"
@@ -200,7 +202,7 @@
             </template>
             <template>
               <div class="pa-2 paddingbox" v-if="tab.yqbt=='预售行为承诺'">
-                <v-form ref="form" lazy-validation>
+               
                     <div class="modules-div">
                       <v-card flat>
                       <div class="modules-content">
@@ -234,7 +236,7 @@
                       </div>
                       </v-card>
                     </div>
-                </v-form>
+               
               </div>
             </template>
           </div>
@@ -248,7 +250,7 @@
 </template>
 <script>
 // import Vue from "vue";
-// import { formRules, NOEmpty, mjRulesCanNull } from "@/common/validate-rules.js";
+import { formRules } from "@/common/validate-rules.js";
 import { nameExit } from "@/pages/apply/name";
 import upLoad from "@/components/uploads/zjdata";
 import btn from "@/components/modules/btn";
@@ -279,6 +281,7 @@ export default {
       tabArrCopy:[],
       checkbox:'',
       ymms:'',
+      formRules,
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
       yqcanedit:0,
     };
@@ -341,6 +344,9 @@ export default {
                     }catch(e){
                        console.log(zd)
                     }
+                  if(zd.sm.rules){
+                    zd.sm.rules = formRules[zd.sm.rules]
+                  }
                   //如果items=[],则引入缓存里的数据字典
                   if (zd.sm.items && zd.sm.items.length == 0) {
                   //给所有字典下拉添加一个请选择的空选项
@@ -348,9 +354,7 @@ export default {
                       let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
                       items.unshift({dickey: "请选择",dicvalue:''})
                       zd.sm.items = items
-                    }catch(e){
-                    }
-                   
+                    }catch(e){}
                   }else if(zd.sm.items && zd.sm.items.length > 0){
                     zd.sm.items.unshift({text: "请选择",value:''})
                   }
@@ -577,10 +581,6 @@ export default {
     },
     //保存数据
     async saveFn(callback) {
-      if(!this.$refs.form.validate()){
-        this.$message.error('请将信息填写完整')
-        return false
-      }
       this.$loading.show()
       this.data.ywxh = this.$route.query.ywxh;
       this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
@@ -595,6 +595,10 @@ export default {
     
     //要签字的提交管理部门
     async submitFn() {
+      if(!this.$refs.form.validate()){
+        this.$message.error('请将信息填写完整')
+        return false
+      }
       this.$loading.show()
       await this.saveFn(async () => {
         this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(async res=>{
