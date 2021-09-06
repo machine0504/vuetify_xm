@@ -1391,7 +1391,10 @@ export default {
             this.ywInfo = {...this.ywInfo,...tmpYwInfo}
 
            if(window.baseConfig.versionType.indexOf('盐城') !== -1){
-				if(tmpYwInfo.htlx=='HTMB-MMHT-QFFW-ZX-1629224389057'){//成品住房合同
+			    //成品住房合同装修价格和毛坯价格判断
+			    if(this.wdmc && tmpYwInfo.htlx.indexOf('HTMB-MMHT-QFFW-ZX') !== -1 && this.wdmc.indexOf("成品住房")!==-1 && this.wdmc.indexOf("非")==-1){
+				//if(tmpYwInfo.htlx=='HTMB-MMHT-QFFW-ZX-1630575601555'){//成品住房合同
+					console.log("this.wdmc",this.wdmc);
 					let checkYwInfo = {}
 					//计价方式1按套计算
 					//tmpYwInfo.yi_spfzjk = tmpYwInfo.inputCfg['ht-input-10035358'].value;
@@ -1506,7 +1509,9 @@ export default {
             this.ywInfo = {...this.ywInfo,...tmpYwInfo}
 
             if(window.baseConfig.versionType.indexOf('盐城') !== -1){
-				if(tmpYwInfo.htlx=='HTMB-MMHT-QFFW-ZX-1629224389057'){//成品住房合同
+				//成品住房合同装修价格和毛坯价格判断
+				if(this.wdmc && tmpYwInfo.htlx.indexOf('HTMB-MMHT-QFFW-ZX') !== -1 && this.wdmc.indexOf("成品住房")!==-1 && this.wdmc.indexOf("非")==-1){
+				//if(tmpYwInfo.htlx=='HTMB-MMHT-QFFW-ZX-1630575601555'){
 					let checkYwInfo = {}
 					//计价方式1按套计算
 					//tmpYwInfo.yi_spfzjk = tmpYwInfo.inputCfg['ht-input-10035358'].value;

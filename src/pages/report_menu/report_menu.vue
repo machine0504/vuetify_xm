@@ -41,15 +41,15 @@ export default {
         },
         {
           name: "楼栋信息",
-          param: ""
+          param: "1240"
         },
         {
           name: "楼栋具体入账信息",
-          param: ""
+          param: "52135"
         },
         {
           name: "预售资金记账记录",
-          param: ""
+          param: "52140"
         },
         {
           name: "重点监管资金拨付列表",

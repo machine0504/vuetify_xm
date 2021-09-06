@@ -116,7 +116,8 @@
                                     :disabled="zd.sm.disabled"
                                     :auto-grow="zd.sm.autoGrow"
                                     :append-icon="zd.sm.appendIcon"
-                                     @click:append="query(zd.sm.appendstring,fenzu_index)"
+                                    @click:append="query(zd.sm.appendstring,fenzu_index)"
+                                    @input="watchMoneyInput($event,fenzu_index)"
                                     :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
                                      :required='zd.sm.required'
@@ -342,16 +343,12 @@ export default {
                     }
                   //如果items=[],则引入缓存里的数据字典
                   if (zd.sm.items && zd.sm.items.length == 0) {
-                    let items = JSON.parse(
-                      localStorage.getItem("tempSelectList")
-                    )[zd.sm.zd];
-                    items.unshift({
-                       dickey: "请选择",
-                       dicvalue:''
-                    })
+                  //给所有字典下拉添加一个请选择的空选项
+                    let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd];
+                    items.unshift({dickey: "请选择",dicvalue:''})
                     zd.sm.items = items
                   }else if(zd.sm.items && zd.sm.items.length > 0){
-                     zd.sm.items.unshift({text: "请选择",value:''})
+                    zd.sm.items.unshift({text: "请选择",value:''})
                   }
                 }
                 //是否可编辑
@@ -583,7 +580,8 @@ export default {
         }
       });
     },
-    //提交管理部门
+    
+    //要签字的提交管理部门
     async submitFn() {
       await this.saveFn(async () => {
         this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(async res=>{
@@ -632,12 +630,39 @@ export default {
       })
     },
 
+    //监听输入框数据
+    watchMoneyInput($event, fenzu_index){
+     
+      this.tabArr.forEach(yq=>{
+          if(yq.yqbt=='价格申报'){
+            let jiage = 0
+              yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                  if(zd.zdzwmc!='开盘均价'){
+                    console.log('aaaa')
+                    if(isNaN(parseFloat(zd.modelVal))){
+                       
+                    }else{
+                          jiage = parseFloat(zd.modelVal) + parseFloat(jiage)
+                    }
+                  }
+              })
+              yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                  if(zd.zdzwmc=='开盘均价'){
+                    this.$nextTick(()=>{
+                      zd.modelVal = jiage
+                      this.$forceUpdate();
+                    })
+                  }
+              })
+            }
+      })
+    },
     //查询数据
     query(string,fenzu_index){
       if(string=='jzgcsgxkzh'){
           let jzgcsgxkzh = ''
           this.tabArr.forEach(yq=>{
-            if(yq.yqbt=='进度'){
+            if(yq.yqbt=='幢'){
                yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
                    if(zd.sm.appendstring == 'jzgcsgxkzh'){
                             jzgcsgxkzh = zd.modelVal
@@ -650,15 +675,15 @@ export default {
                  this.$http.post('/adiAllPost/dsj-zj-jzgcsgxkz',{certificatenumber:jzgcsgxkzh}).then(res=>{
                         if(res.jsdw){
                           this.tabArr.forEach(yq=>{
-                            if(yq.yqbt=='进度'){
+                            if(yq.yqbt=='幢'){
                                yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                                 if(zd.zdzwmc=='设计单位'){
+                                 if(zd.zdzwmc=='设计单位名称'){
                                       zd.modelVal = res.sjdw
                                   }
-                                  if(zd.zdzwmc=='施工单位'){
+                                  if(zd.zdzwmc=='施工单位名称'){
                                       zd.modelVal = res.sgdw
                                   }
-                                  if(zd.zdzwmc=='监理单位'){
+                                  if(zd.zdzwmc=='监理单位名称'){
                                     zd.modelVal = res.jldw
                                   }
                                   this.$forceUpdate();
