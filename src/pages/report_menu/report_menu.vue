@@ -65,7 +65,7 @@ export default {
         },
         {
           name: "非重点监管资金拨付列表",
-          param: "1220  "
+          param: "1220"
         },
       ],
       link: "http://yancheng.bit-service.com:8082/ii-ui/export/downloadTableFile?parameter=",
