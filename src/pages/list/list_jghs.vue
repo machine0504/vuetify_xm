@@ -164,9 +164,8 @@ export default {
                         }
                     }
                 })
-                console.log(ywbharr)
                 if(ywbharr.length>0){
-                     this.$loading.show()
+                    this.$loading.show()
                     let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
                     jghsobj.jd_gr  =  zongdiobj.jd_gr
                     jghsobj.jd_f  =  zongdiobj.jd_f
