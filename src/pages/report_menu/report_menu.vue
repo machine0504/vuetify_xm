@@ -1,7 +1,12 @@
 <template>
   <div class="table">
     <div class="ymtable">
-      <table>
+      <div class="flex">
+        <bit-select noDefault label="区划" v-model="qx" :items="qxList" item-text="dickey" item-value="dickey"></bit-select>
+        <bit-date label="开始时间" v-model="startTime" clearable :today="false"></bit-date>
+        <bit-date label="结束时间" v-model="endTime" clearable :today="false"></bit-date>
+      </div>
+      <table style="margin-top:10px;">
         <thead>
           <tr>
             <th>报表名称</th>
@@ -22,8 +27,11 @@
 </template>
 
 <script>
+import { province } from '../../apis/ctt-xzqh'
+import bitSelect from '../../components/ui/bit-select/bit-select.vue'
 
 export default {
+  components: { bitSelect },
   data() {
     return {
       list: [
@@ -57,11 +65,40 @@ export default {
         },
         {
           name: "非重点监管资金拨付列表",
-          param: "1220  "
+          param: "1220"
         },
       ],
-      link: "http://yancheng.bit-service.com:8082/ii-ui/export/downloadTableFile?parameter="
+      link: "http://yancheng.bit-service.com:8082/ii-ui/export/downloadTableFile?parameter=",
+      qxList: [],
+      qx: '',
+      startTime: "",
+      endTime: "",
     }
+  },
+  watch: {
+    startTime(val, oldVal) {
+      if (this.endTime) {
+        if (new Date(val).getTime() > new Date(this.endTime).getTime()) {
+          this.$nextTick(() => {
+            this.startTime = oldVal
+            this.$confirm(`开始时间不能晚于结束时间!`, [{ text: '知道了' }]);
+          })
+        }
+      }
+    },
+    endTime(val, oldVal) {
+      if (this.startTime) {
+        if (new Date(val).getTime() < new Date(this.startTime).getTime()) {
+          this.$nextTick(() => {
+            this.endTime = oldVal
+            this.$confirm(`结束时间不能早于开始时间!`, [{ text: '知道了' }]);
+          })
+        }
+      }
+    }
+  },
+  mounted() {
+    this.qxList = JSON.parse(localStorage.getItem('allXZQH'))[9].shiList[8].qxList
   },
   methods: {
     output(param) {
@@ -70,7 +107,23 @@ export default {
         return
       }
       let a = document.createElement("a")
-      a.setAttribute("href", this.link + param)
+      let str = this.link + param
+      if (this.startTime) {
+        str += `_KSSJ:${this.startTime}`
+      } else {
+        str += `_KSSJ:1970-01-01`
+      }
+      if (this.endTime) {
+        str += `_JSSJ:${this.endTime}`
+      } else {
+        str += `_JSSJ:${this.$bit.bitDateFormat(new Date()).slice(0, 10)}`
+      }
+      if (this.qx) {
+        str += `_XZQH:${this.qx}`
+      } else {
+        str += `_XZQH:`
+      }
+      a.setAttribute("href", str)
       document.body.appendChild(a)
       a.click()
       document.body.removeChild(a)
@@ -177,7 +230,6 @@ export default {
 
 .table .add {
   border-bottom: 1px solid #ccc;
-
   padding: 20px;
 }
 
@@ -235,5 +287,10 @@ export default {
   letter-spacing: 5px;
 
   color: #eee;
+}
+.flex {
+  display: flex;
+  width: 80%;
+  justify-content: space-between;
 }
 </style>

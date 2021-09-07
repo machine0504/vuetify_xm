@@ -60,10 +60,10 @@
                     <template v-if="data.yd_ql.syq[0].fkfs&&data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <template v-if="isStaff==='是'&&$bitconfig.showWY()">
-                          <bit-input-2 :disabled="!canEdit()" :required="canEdit()" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="万元" :rules="canEdit()?sfkRules():[]"></bit-input-2>
+                          <bit-input-2 :disabled="!canEdit()" :required="canEdit()" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="万元"  :rules="canEdit()?sfkRules('万元'):[]"></bit-input-2>
                         </template>
                         <template v-else>
-                          <bit-input :disabled="!canEdit()" :required="canEdit()" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="元" :rules="canEdit()?sfkRules():[]"></bit-input>
+                          <bit-input :disabled="!canEdit()" :required="canEdit()" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="元" :rules="canEdit()?sfkRules('元'):[]"></bit-input>
                         </template>
                       </v-col>
                     </template>
@@ -244,11 +244,16 @@ export default {
       }
     },
     //首付款校验
-    sfkRules() {
+    sfkRules(dw) {
       if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
         return [];
       } else {
-        return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg, 0.2, '成交价格')];
+        if(dw=='元'){
+          return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg, 0.2, '成交价格')];
+        }else if(dw=='万元'){
+           return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg/10000, 0.2, '成交价格')];
+        }
+       
       }
     },
     //拟售单价校验
