@@ -16,12 +16,13 @@
 					<v-tab :value="4">4.幢</v-tab>
 					<v-tab :value="5">5.建设进度情况</v-tab>
 					<v-tab :value="6">6.价格备案情况</v-tab>
-					<v-tab :value="7">7.销售方式</v-tab>
-					<v-tab :value="8">8.抵押情况</v-tab>
-					<v-tab :value="9">9.预售资金监管</v-tab>
-					<v-tab :value="10">10.物业服务</v-tab>
-					<v-tab :value="11">11.预售行为承诺</v-tab>
-					<v-tab :value="12">12.附件</v-tab>
+					<v-tab :value="7">7.自留房源</v-tab>
+					<v-tab :value="8">8.销售方式</v-tab>
+					<v-tab :value="9">9.抵押情况</v-tab>
+					<v-tab :value="10">10.预售资金监管</v-tab>
+					<v-tab :value="11">11.物业服务</v-tab>
+					<v-tab :value="12">12.预售行为承诺</v-tab>
+					<v-tab :value="13">13.附件</v-tab>
 					
 				</v-tabs>
 			</div>
@@ -72,28 +73,32 @@
 			<div class="pa-4 paddingbox" v-show="Step == 6">
                 <jiagebeian ref="jiagebeian" v-if='!ifShow' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit'></jiagebeian>
 			</div>
+
+             <div  class="pa-4 paddingbox" v-show="Step == 7">
+				 <fangyuan :ywbh="ywbh" :canEdit='canEdit' :ywdy="ywdy" :data="ywData"> </fangyuan>
+			 </div>
 			<!-- 6.销售计划 -->
-			<div class="pa-4 paddingbox" v-show="Step == 7">
+			<div class="pa-4 paddingbox" v-show="Step == 8">
 				<cqxsfa ref="xiaoshou" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
 			</div>
 
 			<!-- 7.抵押 -->
-			<div class="pa-2 paddingbox" v-show="Step == 8">
+			<div class="pa-2 paddingbox" v-show="Step == 9">
 				<cqdyqk  ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData" :canEdit='canEdit'></cqdyqk>
 			</div>
           
 			<!-- 8.预售资金监管 -->
-			<div class="pa-4 paddingbox" v-show="Step == 9">
+			<div class="pa-4 paddingbox" v-show="Step == 10">
 				<zijin :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData"></zijin>
 			</div>
 
 			<!-- 9.物业服务 -->
-			<div class="pa-4 paddingbox" v-show="Step == 10">
+			<div class="pa-4 paddingbox" v-show="Step == 11">
 				<wuyefuwu ref='wuyefuwu' :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData" :wyfwqy='wyfwqy' :wybabm='wybabm' :wyxpqy='wyxpqy' ></wuyefuwu>
 			</div>
 
 
-			<div class="pa-2 paddingbox" v-show="Step == 11">
+			<div class="pa-2 paddingbox" v-show="Step == 12">
 				<v-form ref="form" lazy-validation>
 						<div class="modules-div">
 							<v-card flat>
@@ -132,7 +137,7 @@
 				</v-form>
 			</div>
 
-			<div class="pa-2 paddingbox" v-show="Step == 12">
+			<div class="pa-2 paddingbox" v-show="Step == 13">
 				<template v-if='zjlbData.length>0'>
 					<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 				</template>
@@ -166,13 +171,14 @@ import zongdi from '@/components/yushou/zongdi.vue';
 import zhuang from '@/components/yushou/zhuang';
 import jingdu from '@/components/yushou/jingdu';
 import zijin from '@/components/yushou/zijin';
+import fangyuan from '@/components/yushou/fangyuan';
 import wuyefuwu from '@/components/yushou/wuyefuwu';
 //import jieneng from '@/components/yushou/jieneng';
 import jiagebeian from '@/components/yushou/jiagebeian';
 import upLoad from '@/components/uploads/zjdata';
 
 export default {
-	components: { kaifaqiye,xiangmu,zhuang,jingdu,cqxsfa,zijin,wuyefuwu,cqdyqk,jiagebeian,upLoad,zongdi},
+	components: { kaifaqiye,xiangmu,zhuang,jingdu,cqxsfa,zijin,wuyefuwu,cqdyqk,jiagebeian,upLoad,zongdi,fangyuan},
     name:'xiaoshoufangan',
 	data(){
 		return {
