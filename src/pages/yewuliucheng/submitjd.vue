@@ -70,7 +70,6 @@ export default {
     },
     watch:{
         dialog(nval){
-           
             if(this.dialog==true){
                 this.showdio = true
             }
@@ -174,12 +173,13 @@ export default {
                 item.dqgcxxjd = this.dqgcxxjd
               
             })
+            this.$loading.show()
             this.$api.saveData(data).then(async res => {
                 this.$loading.show()
                 this.$api.submitData({hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                     this.$loading.hide()
                     this.$message.success('审核成功')
-                    this.dialog = false
+                    this.showdio = false
                     this.$emit('newInfo')
                 })
             })
@@ -188,8 +188,8 @@ export default {
             if(this.yjnr!=''&&this.yjnr!=null){
                      this.$http.post('/workflow/back',{hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                          this.$loading.show()
-                         this.dialog = false
-                         setTimeout(() => {
+                         this.showdio = false
+                         setTimeout(() => { 
                                  this.$emit('newInfo')
                          }, 500);
                          this.$message.success('回退成功')
