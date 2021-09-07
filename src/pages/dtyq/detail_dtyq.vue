@@ -263,10 +263,6 @@ export default {
                   }catch(e){
                       console.log(zd)
                   }
-                  if(zd.sm.rules){
-                    zd.sm.rules = formRules[zd.sm.rules]
-                    console.log( zd.sm.rules)
-                  }
                   //如果items=[],则引入缓存里的数据字典
                   if (zd.sm.items && zd.sm.items.length == 0) {
                   //给所有字典下拉添加一个请选择的空选项
@@ -312,6 +308,7 @@ export default {
           }
         });
         queryInfo(this.data, this.tabArr);
+        this.rulesInit()
         this.ifShow = false;
         this.$loading.hide();
         if (callback) {
@@ -352,12 +349,33 @@ export default {
         ]);
       }
     },
+     //给所有字段添加验证
+    rulesInit(){
+     this.tabArr.forEach((yq) => {
+          yq.fzxxList.forEach((fenzu) => {
+            if (fenzu.ziduanList.length > 0) {
+              fenzu.ziduanList.forEach((zd) => {
+                if (zd.sm) {
+                  if(zd.sm.rules){
+                      zd.sm.rules = formRules[zd.sm.rules]
+                  }
+                }
+              });
+            }
+          });
+        });
+    },
     //省市区回调
     areaChangeFn(data) {
-      console.log(data)
-      this.data.jd_f.sheng = data.sheng;
-      this.data.jd_f.shi = data.shi;
-      this.data.jd_f.qx = data.qx;
+       if(this.isChongQing){
+        this.data.jd_f.sheng = 500000
+        this.data.jd_f.shi = 500000
+        this.data.jd_f.qx = data.qx;
+      }else{
+        this.data.jd_f.sheng = data.sheng;
+        this.data.jd_f.shi = data.shi;
+        this.data.jd_f.qx = data.qx;
+      }
     },
     //获取ywdy
     async getYwdy(callback) {

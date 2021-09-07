@@ -20,7 +20,7 @@
       </div>
     </div>
     <div>
-       <v-form ref="form" lazy-validation>
+       <v-form ref="form_dtyq" lazy-validation>
       <template v-for="(tab, index) in tabArr">
         <template>
           <div class="pa-2" v-show="Step == index" :key="'index' + index">
@@ -40,7 +40,7 @@
                         <v-card outlined>
                           <v-card-text class="pa-2 pb-3 pt-1">
                             <add-ress
-                              :edit="canEdit"
+                              :edit="ssqcanEdit"
                               @areaChange="areaChangeFn"
                               :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}"
                             ></add-ress>
@@ -274,6 +274,7 @@ export default {
       btnType: {},
       zjlbData: [],
       canEdit: true,
+      ssqcanEdit:false,
       data: {},
       //动态页面页面路由
       dtyqRt:'',
@@ -344,9 +345,6 @@ export default {
                     }catch(e){
                        console.log(zd)
                     }
-                  if(zd.sm.rules){
-                    zd.sm.rules = formRules[zd.sm.rules]
-                  }
                   //如果items=[],则引入缓存里的数据字典
                   if (zd.sm.items && zd.sm.items.length == 0) {
                   //给所有字典下拉添加一个请选择的空选项
@@ -411,15 +409,38 @@ export default {
             });
           }
         });
+        
+        this.ssqcanEdit = !(this.ywdy.hddy.sjywmc=='价格会商')
+        
+
+        //复制一个动态页签值，保存之后刷线页面使用
         this.tabArrCopy = JSON.parse(JSON.stringify(this.tabArr))
         queryInfo(this.data, this.tabArr);
-        
+        //赋值之后再添加rules
+       this.rulesInit()
         this.ifShow = false;
         this.$loading.hide();
         if (callback) {
           callback();
         }
       });
+    },
+
+    //给所有字段添加验证
+    rulesInit(){
+     this.tabArr.forEach((yq) => {
+          yq.fzxxList.forEach((fenzu) => {
+            if (fenzu.ziduanList.length > 0) {
+              fenzu.ziduanList.forEach((zd) => {
+                if (zd.sm) {
+                  if(zd.sm.rules){
+                      zd.sm.rules = formRules[zd.sm.rules]
+                  }
+                }
+              });
+            }
+          });
+        });
     },
     //获取单位详细信息
 		async getDwInfo(callback) {
@@ -523,6 +544,7 @@ export default {
                 this.tabArr  = JSON.parse(JSON.stringify(this.tabArrCopy ))
                 await this.getYwData()
                 queryInfo(this.data,this.tabArr);
+                this.rulesInit()
                 this.$loading.hide()
                 this.ifShow = false
                 this.btnTypeFn()
@@ -535,7 +557,7 @@ export default {
             fn: async () => {
              
               if( this.ymms!='项目管理'){
-                  this.$loading.show()
+                 // this.$loading.show()
                   //await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
                   await this.submitFn();
               }else{
@@ -595,11 +617,12 @@ export default {
     
     //要签字的提交管理部门
     async submitFn() {
-      if(!this.$refs.form.validate()){
+      if(!this.$refs.form_dtyq.validate()){
         this.$message.error('请将信息填写完整')
         return false
       }
       this.$loading.show()
+      await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
       await this.saveFn(async () => {
         this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(async res=>{
           this.$loading.show()
@@ -641,6 +664,10 @@ export default {
       });
     },
     submitFnNoSign(){
+      if(!this.$refs.form_dtyq.validate()){
+        this.$message.error('请将信息填写完整')
+        return false
+      }
       this.saveFn(()=>{
         this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
             await this.$loading.hide();
