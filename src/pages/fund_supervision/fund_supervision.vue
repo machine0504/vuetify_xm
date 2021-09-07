@@ -33,7 +33,7 @@
               <bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
             </v-col>
             <v-col cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="买卖合同号" v-model="item.ssywbh" disabled></bit-input>
+              <bit-input auto-grow label="买卖合同号" v-model="item.jyywzmzshm" disabled></bit-input>
             </v-col>
             <v-col cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
