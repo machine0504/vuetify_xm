@@ -21,33 +21,39 @@
             </v-card>
           </div>
           <div class="bit-title">
-            <bit-title title="项目-宗地信息"></bit-title>
+            <bit-title title="自留房源"></bit-title>
           </div>
           <div >
             <v-card outlined>
-              <v-card-text class="pa-2 pb-3 pt-1">
+              <v-card-text class="pa-2 pb-3 pt-1" v-for="(zhuang, index) in data.jd_f.zhlist" :key="'fangyuan' + index"> 
                 <v-row class="pa-0 ma-0">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="幢号" disabled  clearable auto-grow></bit-input>
+                    <bit-input label="幢号" disabled v-model='zhuang.lh'  clearable auto-grow></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="幢坐落" disabled  clearable auto-grow></bit-input>
+                    <bit-input label="幢坐落" v-model='zhuang.zl' disabled  clearable auto-grow></bit-input>
                   </v-col>
-                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="房号" disabled  clearable auto-grow></bit-input>
-                  </v-col>
-                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="建筑面积" disabled  clearable auto-grow></bit-input>
-                  </v-col>
-                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="规划用途" disabled  clearable auto-grow></bit-input>
-                  </v-col>
-                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="自留期限" disabled  clearable auto-grow></bit-input>
-                  </v-col>
-                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="备注" disabled  clearable auto-grow></bit-input>
-                  </v-col>
+                  <v-card outlined v-for='(fang,index) in zhuang.hlist' :key="'fang' + index">
+                      <v-card-text>
+                          <v-row class="pa-0 ma-0">
+                               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input label="房号" v-model="fang.hh"   clearable auto-grow></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input label="建筑面积" v-model='fang.jzmj'   clearable auto-grow></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input label="规划用途" v-model='fang.ghyt'   clearable auto-grow></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input label="自留期限"   clearable auto-grow></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input label="备注" v-model='fang.shm'  clearable auto-grow></bit-input>
+                                </v-col>
+                          </v-row>
+                      </v-card-text>
+                  </v-card>
                 </v-row>
               </v-card-text>
             </v-card>
@@ -82,6 +88,7 @@ export default {
         return false
       }
     },
+    
     ywbh: {
       type: [String, Number],
       default: ''
