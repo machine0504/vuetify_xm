@@ -1,6 +1,6 @@
 <template>
     <div>
-        <v-dialog v-model="dialog" max-width="90%">
+        <v-dialog v-model="showdio" max-width="90%">
             <v-card>
             <v-card-text style='padding-top:20px'>
                 <v-form ref="submit_form" >
@@ -71,11 +71,18 @@ export default {
     },
     watch:{
         dialog(nval){
-            if(this.dialog==false){
-                 this.$emit("cancel");
+            if(this.dialog==true){
+                this.showdio = this.dialog
             }
            
-        }
+        },
+        showdio(){
+            if(this.showdio == true){
+                 
+            }else{
+                 this.$emit("cancel");
+            }
+        },
     },
     data(){
         return {
@@ -88,6 +95,7 @@ export default {
             validateRules: {
 				...validateRules
 			},
+            showdio:false,
         }
     },
     methods:{
@@ -113,21 +121,24 @@ export default {
                 this.$api.submitData({hdxh:21417,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                     this.$loading.hide()
                     this.$message.success('审核成功')
-                    this.dialog = false
+                    this.showdio = false
                     this.$emit('newInfo')
                 })
             })
         },
         huitui(){
+            //价格会商回退需要一次回退到申请步骤
+           
             if(this.yjnr!=''&&this.yjnr!=null){
-                     this.$http.post('/workflow/back',{hdxh:21417,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
-                         this.$loading.show()
-                         this.dialog = false
-                         setTimeout(() => {
-                               this.$emit('newInfo')
-                         }, 500);
-                         this.$message.success('回退成功')
-                     })
+                this.$loading.show()
+                this.$http.post('/workflow/back',{hdxh:21417,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                    this.$loading.show()
+                    this.showdio = false
+                    setTimeout(() => {
+                        this.$emit('newInfo')
+                    }, 500);
+                    this.$message.success('回退成功')
+                    })
             }else{
                 this.$message.error('意见内容不能为空')
             }

@@ -42,10 +42,9 @@ export let dwgl =   ()=>{
                 grlb:"法定代理人",
                 js:'法定代理人',
                 zjlb:"居民身份证",
-                grqch:ss.grqch+'李',
+                grqch:ss.grqch,
                 lxdh:ss.lxdh,
                 zjhm:ss.zjhm,
-                
             })
             data.jd_gr.push(kfqyInfo)
             
@@ -194,10 +193,7 @@ export let queryInfo =(data,listdata)=>{
                     yq.fzxxList.splice(yq.fzxxList.length-1,0,jinduobj)
                 }
             }
-            let arr = []
-            
             yq.fzxxList.forEach(fz=>{
-                console.log(fz)
                 if(fz.sm.suoshu=='zhlist'){
                     fz.ziduanList.forEach(ziduan=>{
                         ziduan.modelVal = data.jd_f.zhlist[number][ziduan.zdywmc]
