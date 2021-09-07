@@ -112,5 +112,11 @@ export default [{
   path: '/editfr',
   name: 'editfr',
   component: () => import('../pages/editfr/index')
-}
+},
+//不动产证书查询
+{
+  path: '/bdcselect',
+  name: 'bdcselect',
+  component: () => import('../pages/bdcselect/index')
+},
 ]
