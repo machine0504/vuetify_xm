@@ -117,16 +117,8 @@ import government from "./components/government";
 export default {
   data() {
     return {
-      //8.30 新增
-      unitdata: null,
-      rgsdata: null,
-      objData: null,
-      //
       firstVal: "",
       cols: 6,
-      card: "",
-      dwqch: "",
-      terms: false,
       items: JSON.parse(window.localStorage.getItem("tempSelectList")).dwlx,
       grInfo: JSON.parse(window.localStorage.getItem("_userinfo")),
       //消费者
@@ -137,19 +129,10 @@ export default {
       zfitems: [],
       dwlb: "",
       valid: true,
-      typerules: [(v) => !!v || "单位名称不能为空"],
       //开发企业
       company: false,
-      //银行
-      money: false,
       //政府单位
       government: false,
-      //中介机构
-      resouce: false,
-      //非开发企业
-      other: false,
-      //保证企业
-      bz: false,
       //当前选择单位类别
       dqstate: true,
       btnAble: false,
