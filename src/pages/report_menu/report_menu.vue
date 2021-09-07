@@ -3,10 +3,10 @@
     <div class="ymtable">
       <div class="flex">
         <bit-select noDefault label="区划" v-model="qx" :items="qxList" item-text="dickey" item-value="dickey"></bit-select>
-        <bit-date label="开始时间" v-model="startTime" clearable :today="false" style="margin-left:20px;"></bit-date>
-        <bit-date label="结束时间" v-model="endTime" clearable :today="false" style="margin-left:20px;"></bit-date>
+        <bit-date label="开始时间" v-model="startTime" clearable :today="false"></bit-date>
+        <bit-date label="结束时间" v-model="endTime" clearable :today="false"></bit-date>
       </div>
-      <table style="margin-top:10px;">
+      <table>
         <thead>
           <tr>
             <th>报表名称</th>
@@ -230,7 +230,6 @@ export default {
 
 .table .add {
   border-bottom: 1px solid #ccc;
-
   padding: 20px;
 }
 
@@ -291,5 +290,7 @@ export default {
 }
 .flex {
   display: flex;
+  width: 80%;
+  justify-content: space-between;
 }
 </style>
