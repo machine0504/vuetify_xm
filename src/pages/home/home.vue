@@ -489,16 +489,7 @@ export default {
       if(this.versionType.indexOf('马鞍山')!=-1){
         this.xfApply=false
       }else{
-        if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb!='开发企业')){
-          this.xfApply=true
-        }
-        else{
-          if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='开发企业'&&this.versionType.indexOf('连云港')!=-1){
-            this.xfApply=true
-          }else{
-            this.xfApply=false
-          }
-        }
+        this.xfApply=true
       }
       if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='有房家庭'&&this.versionType.indexOf('连云港')!=-1){
         this.lygcqaz=true
