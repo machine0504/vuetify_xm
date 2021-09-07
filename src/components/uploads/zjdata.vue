@@ -5,176 +5,127 @@
       <div class="bit-title" v-if="!notitle">
         <bit-title title="附件资料">
           <template slot="btn" v-if="uploadEdit">
-            <v-btn
-              class="add-btn"
-              depressed
-              text
-              color="primary"
-              @click="getList"
-              v-if="isgetList && $bit.deviceType == 'Mobile'"
-            >
+            <v-btn class="add-btn" depressed text color="primary" @click="getList" v-if="isgetList && $bit.deviceType == 'Mobile'">
               <span style="font-size: 16px">获取电子证照</span>
             </v-btn>
           </template>
           <template slot="btn">
-            <v-btn
-              color="error"
-              @click="carmerShow = false"
-              v-if="
+            <v-btn color="error" @click="carmerShow = false" v-if="
                 (grInfo.dqdwlb.indexOf('资规') != -1 ||
                   grInfo.dqdwlb.indexOf('住建') != -1) &&
                 $bit.deviceType == 'PC' &&
                 carmerShow &&
                 versionType.indexOf('盐城') == -1
-              "
-              >关闭高拍仪</v-btn
-            >
-            <v-btn
-              color="primary"
-              @click="highCarmer"
-              v-if="
+              ">关闭高拍仪</v-btn>
+            <v-btn color="primary" @click="highCarmer" v-if="
                 (grInfo.dqdwlb.indexOf('资规') != -1 ||
                   grInfo.dqdwlb.indexOf('住建') != -1) &&
                 $bit.deviceType == 'PC' &&
                 uploadEdit&&
                 !carmerShow &&
                 versionType.indexOf('盐城') == -1&&versionType.indexOf('北海') == -1
-              "
-              >使用高拍仪</v-btn
-            >
+              ">使用高拍仪</v-btn>
             <!-- <v-btn icon color="primary" @click="refresh">
               <v-icon>mdi-cached</v-icon>
             </v-btn> -->
           </template>
         </bit-title>
       </div>
-    <template v-if="$bit.deviceType != 'PC'&&uploadEdit">
-      <v-btn
-        icon
-        color="primary"
-        @click="refresh"
-        style="position: fixed; top: 140px; right: 30px"
-      >
-        <v-icon>mdi-cached</v-icon>
-      </v-btn>
-    </template>
-    <template v-if="$bit.deviceType == 'PC'&&uploadEdit">
-      <v-tooltip bottom>
-        <template v-slot:activator="{ on, attrs }">
-          <v-icon
-            color="primary"
-            @click="refresh"
-            dark
-            v-bind="attrs"
-            v-on="on"
-            style="position: fixed; top: 140px; right: 70px"
-          >
-            mdi-cached
-          </v-icon>
-        </template>
-        <span>刷新</span>
-      </v-tooltip>
-    </template>
-    <template  v-if="$bit.deviceType == 'PC'&&grInfo.dqdwlb.indexOf('资规')==-1&&grInfo.dqdwlb.indexOf('住建')==-1&&uploadEdit">
-      <v-tooltip bottom>
-        <template v-slot:activator="{ on, attrs }">
-          <v-icon
-            color="primary"
-            @click="scanUpload"
-            v-bind="attrs"
-            v-on="on"
-            dark
-            style="position: fixed; top: 140px; right: 30px"
-          >
-            mdi-cellphone-android
-          </v-icon>
-        </template>
-        <span>扫码上传</span>
-      </v-tooltip>
-    </template>
-      <div
-        class="modules-content pt-3"
-        v-for="(up, index) in zjlistData"
-        :key="index"
-      >
+      <template v-if="$bit.deviceType != 'PC'&&uploadEdit">
+        <v-btn icon color="primary" @click="refresh" style="position: fixed; top: 140px; right: 30px">
+          <v-icon>mdi-cached</v-icon>
+        </v-btn>
+      </template>
+      <template v-if="$bit.deviceType == 'PC'&&uploadEdit">
+        <v-tooltip bottom>
+          <template v-slot:activator="{ on, attrs }">
+            <v-icon color="primary" @click="refresh" dark v-bind="attrs" v-on="on" style="position: fixed; top: 140px; right: 70px">
+              mdi-cached
+            </v-icon>
+          </template>
+          <span>刷新</span>
+        </v-tooltip>
+      </template>
+      <template>
+      </template>
+      <template v-if="$bit.deviceType == 'PC'&&grInfo.dqdwlb.indexOf('资规')==-1&&grInfo.dqdwlb.indexOf('住建')==-1&&uploadEdit">
+        <v-tooltip bottom>
+          <template v-slot:activator="{ on, attrs }">
+            <v-icon color="primary" @click="scanUpload" v-bind="attrs" v-on="on" dark style="position: fixed; top: 140px; right: 30px">
+              mdi-cellphone-android
+            </v-icon>
+          </template>
+          <span>扫码上传</span>
+        </v-tooltip>
+      </template>
+      <div class="modules-content pt-3" v-for="(up, index) in zjlistData" :key="index">
         <template v-if="up.wjmc !== '电子签名'">
-          <span
-            style="
+          <span style="
               color: #f0ad4e;
               font-size: 14px;
               display: block;
               margin-left: 10px;
-            "
-            v-if="
+            " v-if="
               (confirm.isJJr == '是' ||
                 grInfo.dqdwlb.indexOf('资规') != -1 ||
                 grInfo.dqdwlb.indexOf('住建') != -1) &&
               zjSet(up.wjmc) &&
               versionType.indexOf('盐城') !== -1
-            "
-            >请转出方、转入方都授权/录入完毕以后再拉取</span
-          >
+            ">请转出方、转入方都授权/录入完毕以后再拉取</span>
           <div class="zj-title" style="display: flex; align-items: center">
             <span>{{ up.wjmc }}:</span>
-            <v-btn
-              class="add-btn"
-              color="primary"
-              depressed
-              text
-              @click="getYCmarry(up.wjmc, up.wjxh, index)"
-              v-if="
+            <v-btn class="add-btn" color="primary" depressed text @click="getYCmarry(up.wjmc, up.wjxh, index)" v-if="
               versionType.indexOf('盐城') !== -1 &&
                 zjSet(up.wjmc) &&
                 uploadEdit&&zjEdit(up.wjmc)
-              "
-              ><span style="font-size: 16px">获取电子证照</span>
+              "><span style="font-size: 16px">获取电子证照</span>
+            </v-btn>
+            <v-btn class="add-btn" color="primary" depressed text @click="openTLDialog(up.wjmc, up.wjxh, index)" v-if="
+              versionType.indexOf('铜陵') !== -1  &&
+                zjSet(up.wjmc) &&
+                uploadEdit&&zjEdit(up.wjmc)
+              "><span style="font-size: 16px">获取电子证照</span>
             </v-btn>
           </div>
-          <up-load
-            :uploadAble="uploadEdit"
-            :ywbh="ywbh"
-            :wjxh="up.wjxh"
-            :wjmc="up.wjmc"
-            :imgdata="up.uploadList"
-            :carmerShow="carmerShow"
-            :modulesData="modulesData"
-          ></up-load>
+          <up-load :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData"></up-load>
         </template>
       </div>
       <template v-if="captureDeviceTlShow">
-        <capture-device-tl
-          :data="zjlistData"
-          :ywbh="ywbh"
-          @upload="captureUploadFn"
-          @hide="hideFn"
-        ></capture-device-tl>
+        <capture-device-tl :data="zjlistData" :ywbh="ywbh" @upload="captureUploadFn" @hide="hideFn"></capture-device-tl>
       </template>
       <!-- 高拍仪 -->
       <template v-if="carmerShow">
-        <div
-          style="
+        <div style="
             position: absolute;
             top: 110px;
             right: 100px;
             cursor: pointer;
             z-index: 99;
-          "
-          v-drag
-        >
-          <img
-            style="width: 800px; height: 600px"
-            class="xform"
-            src="http://127.0.0.1:38088/video=stream&camidx=0"
-          />
+          " v-drag>
+          <img style="width: 800px; height: 600px" class="xform" src="http://127.0.0.1:38088/video=stream&camidx=0" />
           <br />
         </div>
       </template>
     </div>
-    <zjupload
-      :ywbh="ywbh"
-      v-if="uploadState && uploadEdit"
-      @ZJdetail="editZj"
-    ></zjupload>
+    <zjupload :ywbh="ywbh" v-if="uploadState && uploadEdit" @ZJdetail="editZj"></zjupload>
+    <!-- 铜陵电子证照token输入 -->
+    <v-dialog v-model="TLDialog" max-width="290">
+      <v-card>
+        <v-card-text>
+          <bit-input v-model="authToken" placeholder="请使用扫码枪扫描获取token"></bit-input>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="green darken-1" text @click="()=>{this.TLDialog = false;this.authToken = ''}">
+            取消
+          </v-btn>
+          <v-btn color="green darken-1" text @click="getTLmarry">
+            确认
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+
+    </v-dialog>
   </div>
 </template>
 <script>
@@ -214,7 +165,11 @@ export default {
       modulesData: {},
       //非代理业务 身份证不在上传资料中上传
       disSfz: true,
-      lb:window.baseConfig.lb,
+      lb: window.baseConfig.lb,
+      //铜陵电子证照token
+      authToken: '',
+      TLDialog: false,
+      currentItem: {}
     };
   },
   props: {
@@ -378,8 +333,8 @@ export default {
   methods: {
     /*eslint-disable*/
     //扫码上传
-    scanUpload(){
-      this.uploadState=true
+    scanUpload() {
+      this.uploadState = true
     },
     //使用高拍仪
     async highCarmer() {
@@ -492,7 +447,7 @@ export default {
                         ywbh: this.ywbh,
                         zjmc: wjmc,
                         imgdata: dataurl,
-                        sjly:"大数据中心"
+                        sjly: "大数据中心"
                       })
                       .then((res) => {
                         this.zjlistData[index].uploadList.push(res);
@@ -531,7 +486,7 @@ export default {
                       ywbh: this.ywbh,
                       zjmc: wjmc,
                       imgdata: dataurl,
-                      sjly:"大数据中心"
+                      sjly: "大数据中心"
                     })
                     .then((res) => {
                       this.zjlistData[index].uploadList.push(res);
@@ -548,6 +503,60 @@ export default {
           });
       }
     },
+    openTLDialog(wjmc, wjxh, index) {
+      this.currentItem = {
+        wjmc,
+        wjxh,
+        index
+      }
+      this.TLDialog = true
+    },
+    //铜陵电子证照
+    getTLmarry() {
+      let token = ''
+      if (this.authToken.indexOf('/wst/') != -1) {
+        token = this.authToken.split('/wst/')[1]
+      } else {
+        token = this.authToken
+      }
+      this.$api.getAdi('dsj-dzzz-zzxz', {
+        CertificateType: this.zjName(this.currentItem.wjmc),
+        authToken: token
+      }).then(async res => {
+        if (res.dataList) {
+          //证件压缩
+          this.$bit.dealImage(
+            "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+            1400,
+            (dataurl) => {
+              this.$http
+                .post("/file/upload", {
+                  zjxh: this.currentItem.wjxh,
+                  ywbh: this.ywbh,
+                  zjmc: this.currentItem.wjmc,
+                  imgdata: dataurl,
+                  sjly: "大数据中心"
+                })
+                .then((res) => {
+                  this.zjlistData[this.currentItem.index].uploadList.push(res);
+                  this.currentItem = {}
+                  this.authToken = ''
+                  this.TLDialog = false
+                });
+            }
+          );
+        } else {
+          this.currentItem = {}
+          this.authToken = ''
+          this.TLDialog = false
+          this.$confirm("未找到,请手动上传.014MDX", [
+            {
+              text: "知道啦",
+            },
+          ]);
+        }
+      })
+    },
     //拉取电子证照配置
     zjSet(wjmc) {
       //上传清单所需材料名称
@@ -558,6 +567,7 @@ export default {
         "开发企业资质证书",
         "建设工程施工许可证",
         "土地使用权证书",
+        "不动产权证",
         "身份证",
         "户口簿"
       ];
@@ -582,6 +592,8 @@ export default {
           return "中华人民共和国建筑工程施工许可证";
         case "土地使用权证书":
           return "不动产权证书";
+        case "不动产权证":
+          return "不动产权证书";
         case "身份证":
           return "中华人民共和国居民身份证";
         case "户口簿":
@@ -599,8 +611,8 @@ export default {
         } else {
           this.disSfz = true;
         }
-          return this.disSfz
-      }else{
+        return this.disSfz
+      } else {
         return true
       }
     },

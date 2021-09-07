@@ -42,7 +42,7 @@ export let dwgl =   ()=>{
                 grlb:"法定代理人",
                 js:'法定代理人',
                 zjlb:"居民身份证",
-                grqch:ss.grqch,
+                grqch:ss.grqch+'李',
                 lxdh:ss.lxdh,
                 zjhm:ss.zjhm,
                 

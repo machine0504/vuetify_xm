@@ -20,11 +20,12 @@
       </div>
     </div>
     <div>
+      <v-form ref="form_dtbd" lazy-validation>
       <template v-for="(tab, index) in tabArr">
         <template>
-          <div class="pa-2" v-if="Step == index" :key="'index' + index">
+          <div class="pa-2" v-show="Step == index" :key="'index' + index">
             <template v-if="tab.yqbt != '附件'">
-              <v-form ref="form" lazy-validation>
+           
                 <template v-if="ywdy">
                   <!-- 页签下的省市区存在不 -->
                   <div class="modules-div" v-if="tab.sm.shengshiqu">
@@ -38,7 +39,7 @@
                             <add-ress
                               :edit="canEdit"
                               @areaChange="areaChangeFn"
-                               :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}"
+                              :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}"
                             ></add-ress>
                           </v-card-text>
                         </v-card>
@@ -121,6 +122,7 @@
                                     :auto-grow="zd.sm.autoGrow"
                                     v-model="zd.modelVal"
                                     :clearable="zd.sm.clearable"
+                                     :rules="zd.sm.rules"
                                     :today="zd.sm.today"
                                     :disabled="zd.sm.disabled"
                                   ></bit-date>
@@ -132,6 +134,7 @@
                                     v-model="zd.modelVal"
                                     :clearable="zd.sm.clearable"
                                     :disabled="zd.sm.disabled"
+                                     :rules="zd.sm.rules"
                                     :items="zd.sm.items"
                                     :itemText="zd.sm.itemText"
                                     :itemValue="zd.sm.itemValue"
@@ -162,7 +165,7 @@
                     </v-card-text>
                   </div>
                 </template>
-              </v-form>
+             
             </template>
             <template v-if="tab.yqbt == '附件'">
               <template v-if="zjlbData.length == 0">
@@ -177,6 +180,7 @@
           </div>
         </template>
       </template>
+      </v-form>
     </div>
     <!-- 按钮 -->
     <btn v-if="canEdit" ref="btn" :btnType="btnType"></btn>
@@ -184,7 +188,7 @@
 </template>
 <script>
 // import Vue from "vue";
-// import { formRules, NOEmpty, mjRulesCanNull } from "@/common/validate-rules.js";
+import { formRules } from "@/common/validate-rules.js";
 import { nameExit } from "@/pages/apply/name";
 import upLoad from "@/components/uploads/zjdata";
 import btn from "@/components/modules/btn";
@@ -200,6 +204,7 @@ export default {
       ywdy: null,
       ywbh: null,
       ywxh: null,
+      formRules,
       ifShow: true,
       nameExit,
       grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
@@ -258,12 +263,20 @@ export default {
                   }catch(e){
                       console.log(zd)
                   }
+                  if(zd.sm.rules){
+                    zd.sm.rules = formRules[zd.sm.rules]
+                    console.log( zd.sm.rules)
+                  }
                   //如果items=[],则引入缓存里的数据字典
                   if (zd.sm.items && zd.sm.items.length == 0) {
                   //给所有字典下拉添加一个请选择的空选项
-                    let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd];
-                    items.unshift({dickey: "请选择",dicvalue:''})
-                    zd.sm.items = items
+                    try{
+                      let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
+                      items.unshift({dickey: "请选择",dicvalue:''})
+                      zd.sm.items = items
+                    }catch(e){
+                      console.log(zd)
+                    }
                   }else if(zd.sm.items && zd.sm.items.length > 0){
                     zd.sm.items.unshift({text: "请选择",value:''})
                   }
@@ -438,6 +451,7 @@ export default {
     },
     //保存数据
     async saveFn(callback) {
+      
       this.$loading.show()
       this.data.ywxh = this.$route.query.ywxh;
       this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
@@ -453,6 +467,10 @@ export default {
     },
     //提交管理部门
     async submitFn() {
+      if(!this.$refs.form_dtbd.validate()){
+        this.$message.error('请将信息填写完整后再提交')
+        return false
+      }
       this.$loading.show()
       this.saveFn(async () => {
         await this.$api
