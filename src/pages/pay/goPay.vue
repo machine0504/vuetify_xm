@@ -309,8 +309,7 @@ watch: {
         let token = this.$bit.storage.getItem("isToken");
         let url = "";
         if(this.ywdy.hddy.sfsmrz == 1){//正式环境
-            // url = "https://etax.shaanxi.chinatax.gov.cn/app/redirect.do?FxAppId=d16b82ffb98e4d48b83bf884ac09a29a&redirectUrl=https%3A%2F%2Fetax.shaanxi.chinatax.gov.cn%2Fstatic%2Fpages%2Fsxgs%2Ffcjysb.html%3Fgdslxdm%3D1%26zwbz%3DY" + "&token=" + token;
-            url = "http://dzswj.shaanxi.chinatax.gov.cn:8002/app/redirect.do?FxAppId=6a996d4f6bf841908956da18640fa1c3&redirectUrl=http%3A%2F%2Fdzswj.shaanxi.chinatax.gov.cn%3A8002%2Fstatic%2Fpages%2Fsxgs%2Ffcjysb.html%3Fgdslxdm%3D1%26zwbz%3DY" + "&token=" + token;
+            url = "https://etax.shaanxi.chinatax.gov.cn/app/redirect.do?FxAppId=d16b82ffb98e4d48b83bf884ac09a29a&redirectUrl=https%3A%2F%2Fetax.shaanxi.chinatax.gov.cn%2Fstatic%2Fpages%2Fsxgs%2Ffcjysb.html%3Fgdslxdm%3D1%26zwbz%3DY" + "&token=" + token;
         }
         if(this.ywdy.hddy.sfsmrz == 0){//测试环境
             url = "http://dzswj.shaanxi.chinatax.gov.cn:8002/app/redirect.do?FxAppId=6a996d4f6bf841908956da18640fa1c3&redirectUrl=http%3A%2F%2Fdzswj.shaanxi.chinatax.gov.cn%3A8002%2Fstatic%2Fpages%2Fsxgs%2Ffcjysb.html%3Fgdslxdm%3D1%26zwbz%3DY" + "&token=" + token;
