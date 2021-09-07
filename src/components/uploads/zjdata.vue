@@ -112,7 +112,7 @@
     <v-dialog v-model="TLDialog" max-width="290">
       <v-card>
         <v-card-text>
-          <bit-input v-model="authToken" placeholder="请输入token"></bit-input>
+          <bit-input v-model="authToken" placeholder="请使用扫码枪扫描获取token"></bit-input>
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
