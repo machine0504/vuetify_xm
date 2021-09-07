@@ -6,7 +6,7 @@
         <bit-date label="开始时间" v-model="startTime" clearable :today="false"></bit-date>
         <bit-date label="结束时间" v-model="endTime" clearable :today="false"></bit-date>
       </div>
-      <table>
+      <table style="margin-top:10px;">
         <thead>
           <tr>
             <th>报表名称</th>
