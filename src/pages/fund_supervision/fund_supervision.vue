@@ -33,7 +33,7 @@
               <bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
             </v-col>
             <v-col cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="买卖合同号" v-model="item.jyywzmzshm" disabled></bit-input>
+              <bit-input auto-grow label="买卖合同号" v-model="item.htbh" disabled></bit-input>
             </v-col>
             <v-col cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
@@ -103,9 +103,6 @@ export default {
       }
       this.$http.post('/bms/search/pageSearch', esobj).then(res => {
         this.$loading.hide()
-        // res.rows.forEach(item => {
-        //   item.zt = item.zt == 1 ? '已完成' : '进行中'
-        // })
         this.yewuItems = res.rows
       })
     },
@@ -118,9 +115,6 @@ export default {
       }
       this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, zjjgzt: this.zt == 1 ? '已完成' : '进行中', xtmc: "交易", }).then(res => {
         this.$loading.hide()
-        // res.rows.forEach(item => {
-        //   item.zt = item.zt == 1 ? '已完成' : '进行中'
-        // })
         if (this.pageInfo.currPageNo == 1) {
           this.yewuItems = res.rows
         } else {
@@ -136,9 +130,6 @@ export default {
         this.pageInfo.currPageNo = this.pageInfo.currPageNo + 1
         this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, zjjgzt: this.zt == 1 ? '已完成' : '进行中', xtmc: "交易", }).then(res => {
           this.$loading.hide()
-          // res.rows.forEach(item => {
-          //   item.zt = item.zt == 1 ? '已完成' : '进行中'
-          // })F
           this.listLoad = false
           if (res.rows.length < 20) {
             this.$message.error('已无更多数据')
