@@ -2,7 +2,7 @@
   <div class="table">
     <div class="ymtable">
       <div class="flex">
-        <bit-select noDefault label="区划" v-model="qx" :items="qxList" item-text="dickey" item-value="dickey"></bit-select>
+        <bit-select noDefault label="区划" v-model="qx" :items="qxList" item-text="dickey" item-value="dickey" clearable></bit-select>
         <bit-date label="开始时间" v-model="startTime" clearable :today="false"></bit-date>
         <bit-date label="结束时间" v-model="endTime" clearable :today="false"></bit-date>
       </div>
