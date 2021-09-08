@@ -409,11 +409,20 @@ export default {
 				 this.ywData.jd_gr.push(this.wyxpqy)
 			 }
 			
-			// //先修改价格备案情况数据格式
-            // if(this.$refs.jiagebeian){
-			// 	 this.$refs.jiagebeian.savezhuang()
-			// }
-             this.$refs.xiaoshou.savexiaoshou()
+			if(!this.$refs.dyqk.validate()){
+                this.$message.error('请将抵押情况填写完成')
+				this.$loading.hide()
+				this.Step = 9
+				return false
+			}
+			if(!this.$refs.wuyefuwu.validate()){
+                this.$message.error('请将物业服务相关信息填写完成')
+				this.$loading.hide()
+				this.Step = 11
+				return false
+			}
+
+            this.$refs.xiaoshou.savexiaoshou()
 			this.$refs.wuyefuwu.savewuye()
 
 			//修改物业费用
@@ -425,10 +434,7 @@ export default {
 					}
 					else{
 						this.ifShow = true
-						
 						this.init()
-						
-						
 					}
 				})
 			})
