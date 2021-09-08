@@ -1,5 +1,5 @@
 <template>
-  <v-form ref="form" lazy-validation>
+  <v-form ref="wy_form" lazy-validation>
         <div class="modules-div">
             <v-card flat>
             <div class="bit-title"><bit-title title="业务"></bit-title></div>
@@ -29,14 +29,14 @@
                 <v-card outlined >
                     <v-card-text class="pa-2 pb-3 pt-1">
                         <v-row class="pa-0 ma-0">
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否实行前期物业管理" :disabled="!canEdit" v-model="qqwygl" :items="iswuye" item-text="text" item-value="value"></bit-select></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业全称"  :disabled="!canEdit" v-model="wyfwqy.dwqch" auto-grow clearable></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业信用代码" :disabled="!canEdit"   v-model="wyfwqy.zjhm" auto-grow clearable></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否实行前期物业管理" :disabled="!canEdit" :rules="formRules.NOEmpty" v-model="qqwygl" :items="iswuye" item-text="text" item-value="value"></bit-select></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业全称"  :disabled="!canEdit" :rules="formRules.NOEmpty" v-model="wyfwqy.dwqch" auto-grow clearable></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业信用代码" :rules="formRules.NOEmpty"   :append-icon="'mdi-magnify'" @click:append="query" :disabled="!canEdit"   v-model="wyfwqy.zjhm"></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="物业服务企业信用等级" :disabled="!canEdit" v-model="wyfwqy.zzzjhm" :items="$selectList.wyfwqyxydj" item-text="dickey" item-value="dickey"   auto-grow clearable></bit-select></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅物业费" v-model="zhuzhai" suffix="元/平米" :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="商业物业费" v-model="shangye" suffix="元/平米" :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="办公物业费" v-model="bangong" suffix="元/平米" :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="车位物业费" v-model="chewei" suffix="元/个" :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅物业费" v-model="zhuzhai" :rules="formRules.NOEmpty" suffix="元/平米" :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="商业物业费" v-model="shangye" :rules="formRules.NOEmpty" suffix="元/平米" :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="办公物业费" v-model="bangong" :rules="formRules.NOEmpty" suffix="元/平米" :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="车位物业费" v-model="chewei" :rules="formRules.NOEmpty" suffix="元/个" :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
                             <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业选聘单位" :disabled="!canEdit"  v-model="wyxpqy.dwqch" auto-grow clearable></bit-input></v-col> -->
                             <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案部门" :disabled="!canEdit"  v-model="wybabm.dwqch" auto-grow clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业备案编号"  :disabled="!canEdit" v-model="wyfwqy.wyfwqybabh" @change="wybabmChangeFn($event,wyfwqy.wyfwqybabh)" auto-grow clearable></bit-input></v-col> -->
@@ -159,6 +159,9 @@ export default {
 		};
 	},  
     methods:{
+        validate() {
+			return this.$refs.wy_form.validate();
+		},
         wybabmChangeFn(e, param){
 			if(param){
 				this.qqwygl='是';
@@ -170,6 +173,17 @@ export default {
             let feiyong = this.zhuzhai + '/'+this.shangye + "/" +this.bangong + '/' + this.chewei
             this.data.jd_f.zhlist.forEach(item=>{
                  item.wyf = feiyong
+            })
+        },
+        query(){
+            this.$loading.show()
+            this.$http.post("/adimsg/getEnterpriseInfo", {name: '',tyshxydm: this.wyfwqy.zjhm,}).then(res=>{
+                this.$loading.hide()
+                if(res.type == "success" && JSON.stringify(res.data) == "{}"){
+                    this.$message.error('该信用代码未搜索到相关企业')
+                }else{
+                    this.wyfwqy.dwqch = res.data.YWXX.QYMC;
+                }
             })
         },
     }
