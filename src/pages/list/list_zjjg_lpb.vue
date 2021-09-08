@@ -562,17 +562,19 @@ export default {
 						zh.zhDXHJZMJ = +zh.zhDXHJZMJ + (h.jzmj?(+h.jzmj):0);
 						if(h.sfyx != '1'){
 							//未选择户
-							zh.zhDXwxzHJZMJ = +zh.zhDXHJZMJ + (h.jzmj?(+h.jzmj):0);
+							zh.zhDXwxzHJZMJ = +zh.zhDXwxzHJZMJ + (h.jzmj?(+h.jzmj):0);
 						}
 					}else{
 						//地上户：是指非地下户。
-						zh.zhDSHJZMJ = +zh.zhDXHJZMJ + (h.jzmj?(+h.jzmj):0);
+						zh.zhDSHJZMJ = +zh.zhDSHJZMJ + (h.jzmj?(+h.jzmj):0);
 						if(h.sfyx != '1'){
 							//未选择户
-							zh.zhDSwxzHJZMJ = +zh.zhDXHJZMJ + (h.jzmj?(+h.jzmj):0);
+							zh.zhDSwxzHJZMJ = +zh.zhDSwxzHJZMJ + (h.jzmj?(+h.jzmj):0);
 						}
 					}
 				})
+				// console.log(+zh.zhDSHJZMJ,+zh.zhDSwxzHJZMJ);
+				// console.log(+zh.zhDXHJZMJ,+zh.zhDXwxzHJZMJ);
 				zh.dsmj = (+zh.zhDSHJZMJ) - (+zh.zhDSwxzHJZMJ);
 				zh.dxmj = (+zh.zhDXHJZMJ) - (+zh.zhDXwxzHJZMJ);
 			})
