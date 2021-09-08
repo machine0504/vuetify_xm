@@ -373,7 +373,6 @@ export const intNullRules = [
 export const aGEbn = ( a,n,aLabel ) => {
 	return [
 		v => {
-			console.log(v)
 			console.log(a)
 			a = a?a:0;
 			return v>=a*n||`不能低于${aLabel}的${n*100}%`
