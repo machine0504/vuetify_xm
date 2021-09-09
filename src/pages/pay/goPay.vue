@@ -1,5 +1,16 @@
 <template>
   <v-container class="gopay">
+    <div class="timeWrap" v-if="autoTj">
+        <div>
+            <h5 style="color:rgb(240, 173, 78);dispaly:block">请在规定时间内支付,逾期将自动退件</h5>
+        </div>
+        <div>
+            <span style="color:gray;dispaly:block;font-size:14px">剩余支付时间</span>
+        </div>
+        <div>
+            <span style="font-weight:bold;dispaly:block;font-size:18px">{{day}}天:{{hour}}时:{{min}}分:{{miao}}秒</span>
+        </div>
+    </div>
     <v-card class="pa-3" v-if="allList.fei||allList.fksfk||allList.ldgh||allList.shui||allList.wxzj">
         <v-alert text color="info" v-if="chenShouData.length > 0">
             <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-account-arrow-left</v-icon>买方({{chenShouNames}})</h4>
@@ -220,10 +231,15 @@ export default {
         chenShouNames:"",//买方姓名
         zhuanRangNames:"",//卖方姓名,
         //税款申报避免重复点击
-        skClick:true
-
-
-        
+        skClick:true,
+        //9.7
+        timeData:0,//时间差,
+        day:0,
+        hour:0,
+        min:0,
+        miao:0,
+        //是否自动退件
+        autoTj:false
     };
   },
   filters:{
@@ -252,12 +268,6 @@ watch: {
     }
 },
   async created() {
-    //   this.$http.post('/v2/business/redis/opt',{
-    //       type:'get',
-    //       ywbh:this.ywbh
-    //   }).then(res=>{
-    //       console.log(1542,res)
-    //   })
       this.nongshangZffs=this.zfyhTlzffs[0].dickey
       if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
           this.zfyhData = JSON.parse(window.localStorage.getItem('tempSelectList')).zfyh;
@@ -277,6 +287,55 @@ watch: {
   async mounted() { 
     await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
             this.ywdy = res;
+            //盐城存量房自动退件
+            if(this.isyancheng&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+                await this.$http.post('/v2/business/redis/opt',{
+                    type:'get',
+                    ywbh:this.$route.query.ywbh
+                }).then(res=>{
+                    //存在才有倒计时
+                    if(res){
+                        this.autoTj=true
+                        let time=new Date().getTime()-res.split(':')[0]
+                        this.timeData=res.split(':')[1]*1000-time
+                        if(this.timeData<0){
+                            this.$confirm('支付超时,已自动退件!',[{
+                                text:'知道了',
+                                onPress:()=>{
+                                    this.$router.push('/index')
+                                }
+                            }])
+                        }
+                        let timer=setInterval(()=>{
+                            if(this.timeData<0){
+                                clearInterval(timer)
+                                this.autoTj=false
+                                this.$confirm('支付超时,将自动退件!',[{
+                                    text:'知道了',
+                                    onPress:()=>{
+                                        this.$router.push('/index')
+                                    }
+                                }])
+                            }else{
+                                this.timeData=this.timeData-1000
+                                this.miao=parseInt(this.timeData/1000)
+                                if(this.miao>60){
+                                    this.min=parseInt(this.miao/60)>9?parseInt(this.miao/60):'0'+parseInt(this.miao/60)
+                                    this.miao=parseInt(this.miao%60)>9?parseInt(this.miao%60):'0'+parseInt(this.miao%60)
+                                }
+                                if(this.min>60){
+                                    this.hour=parseInt(this.min/60)>9?parseInt(this.min/60):'0'+parseInt(this.min/60)
+                                    this.min=parseInt(this.min%60)>9?parseInt(this.min%60):'0'+parseInt(this.min%60)
+                                }
+                                if(this.hour>24){
+                                    this.day=parseInt(this.hour/24)>9?parseInt(this.hour/24):'0'+parseInt(this.hour/24)
+                                    this.hour=parseInt(this.hour%24)>9?parseInt(this.hour%24):'0'+parseInt(this.hour%24)
+                                }
+                            }
+                        },1000)
+                    }
+                })
+            }
             if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
                 let zfyhTlData=[            {
                 dickey:"jianhang",
@@ -715,6 +774,16 @@ watch: {
     }
     .v-chip.v-size--small{
         margin-top: -5px!important;
+    }
+}
+.timeWrap{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    div{
+        display: flex;
+        justify-content: center;
+        margin: 4px 0;
     }
 }
 </style>

@@ -51,10 +51,10 @@
                                     <bit-input label="房号" v-model="fang.fh"   clearable auto-grow></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input label="建筑面积" v-model='fang.jzmj' suffix ="米"   clearable auto-grow></bit-input>
+                                    <bit-input label="建筑面积" v-model='fang.jzmj' suffix ="㎡"   clearable auto-grow></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input label="规划用途" v-model='fang.ghyt'   clearable auto-grow></bit-input>
+                                    <bit-input label="房屋用途" v-model='fang.ghyt'   clearable auto-grow></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-date label="自留期限" v-model="fang.bksqx"  clearable auto-grow :today="false"> </bit-date>
@@ -123,10 +123,18 @@ export default {
      
     };
   },
+  
+
   methods: {
       appendHilst(index){
+        let hindex = this.data.jd_f.zhlist[index].hlist.length
         this.data.jd_f.zhlist[index].hlist.push({
-                hdjdydm :  this.$bit.uuid()
+                hdjdydm :  this.$bit.uuid(),
+                bkslb:'自留',
+                jzmj:this.data.jd_f.zhlist[index].hlist[hindex-1].jzmj,
+                shm:this.data.jd_f.zhlist[index].hlist[hindex-1].shm,
+                bksqx :this.data.jd_f.zhlist[index].hlist[hindex-1].bksqx,
+                ghyt:this.data.jd_f.zhlist[index].hlist[hindex-1].ghyt,
         })
         this.$forceUpdate();
       },

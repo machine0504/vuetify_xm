@@ -254,7 +254,7 @@ export default {
                   });
               });
             } else {
-              this.$confirm("您不是该单位下的法人!", [
+              this.$confirm("您不是该单位下的法定代表人!", [
                 {
                   text: "知道了",
                   onPress: () => {
@@ -287,7 +287,7 @@ export default {
                   });
               });
             } else {
-              this.$confirm("您不是该单位下的法人!", [
+              this.$confirm("您不是该单位下的法定代表人!", [
                 {
                   text: "知道了",
                   onPress: () => {
