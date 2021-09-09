@@ -43,7 +43,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date  label="开盘日期" date auto-grow placeholder="请选择日期" v-model="zh.kprq"></bit-date></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘地点" clearable v-model="zh.kpdd"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="选房方式" :items="$selectList.xffs" item-text="dickey" item-value="dickey"></bit-select>
+									<bit-select label="选房方式" :items="$selectList.xffs" v-model="zh.xffs" item-text="dickey" item-value="dickey"></bit-select>
 								</v-col>
 							</v-row>
 							<!-- 销售企业 -->
