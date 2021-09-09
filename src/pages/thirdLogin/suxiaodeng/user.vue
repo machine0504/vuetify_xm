@@ -274,6 +274,8 @@ export default {
 			routerArr: [
 				{ text: '预告预抵押合并登记', router: '/list_qf', query: { ywxh: 17554 }, img: img5 },//期房买卖抵(买卖)
 				{ text: '不动产登记资料查询', router: '/user/myhouses', query: { isSuxiaodeng: true }, img: img1 },
+				{ text: '未成年人不动产查询', router: '/user/wcnselect', query: { isSuxiaodeng: true }, img: img1 },
+				{ text: '不动产证书状态查询', router: '/bdcselect', query: { isSuxiaodeng: true }, img: img1 },
 				{ text: '预购商品房预告登记', router: '/list_qf', query: { ywxh: 15791 }, img: img5 },//期房买卖
 				{ text: '存量房转移、抵押组合登记', router: '/list_clf', query: { ywxh: 17869 }, img: img6 },//存量房买卖抵(买卖)
 				{ text: '存量房买卖转移登记', router: '/list_clf', query: { ywxh: 15991 }, img: img6 },//存量房转移（买卖）
@@ -373,7 +375,7 @@ export default {
 			}
 			if (res.dqdwlb == '有房家庭') {
 				this.Maxright = 540;
-				pushData = ['不动产登记资料查询', '存量房转移、抵押组合登记', '存量房买卖转移登记', '预告商品房期转现(所有权、抵押权)', '新建商品房转移登记', '房屋抵押权首次登记'];
+				pushData = ['不动产登记资料查询','未成年人不动产查询','不动产证书状态查询', '存量房转移、抵押组合登记', '存量房买卖转移登记', '预告商品房期转现(所有权、抵押权)', '新建商品房转移登记', '房屋抵押权首次登记'];
 			}
 			if (res.dqdwlb == '银行') {
 				this.Maxright = 0;
