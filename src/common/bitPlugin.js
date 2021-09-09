@@ -255,7 +255,7 @@ const pluginsFn = (versionType) => {
 									res.msg = '活体核验成功';
 									resolve(res)
 								} else {
-									res.msg = '活体核验失败,人员信息不一致!';
+									res.msg = `活体核验失败,人员信息不一致!需要认证人员信息:${kycObj.grqch} ${kycObj.zjhm},已认证人员信息:${res.data.card_name} ${res.data.card_id}`;
 									reject(res)
 								}
 							} else {

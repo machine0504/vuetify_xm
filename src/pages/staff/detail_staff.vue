@@ -919,18 +919,18 @@ export default {
 						verifyJD.push(Object.assign({sfqm:'否'},zjr));
 					}
 				})
-				//获取已登 权利人 有代理人就不加了
+				//获取已登 权利人 有代理人或者是单位就不加了
 				if(!hasYDdlr){
 					this.modulesData.yd_gr.forEach(yd=>{
-						if(yd.qllb==this.ywdy.hddy.hdczqllb){
+						if(yd.qllb==this.ywdy.hddy.hdczqllb&&this.$bit.isGRFn(yd.zjlb)){
 							verifyYD.push(Object.assign({sfqm:'否'},yd));
 						}
 					})
 				}
-				//获取将登 权利人 有代理人就不加了
+				//获取将登 权利人 有代理人或者是单位就不加了
 				if(!hasJDdlr){
 					this.modulesData.jd_gr.forEach(jd=>{
-						if(jd.qllb==this.ywdy.hddy.hdczqllb){
+						if(jd.qllb==this.ywdy.hddy.hdczqllb&&this.$bit.isGRFn(jd.zjlb)){
 							verifyYD.push(Object.assign({sfqm:'否'},jd));
 						}
 					})
