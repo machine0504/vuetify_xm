@@ -118,6 +118,7 @@ export default {
   data() {
     return {
       isBaoJi: window.baseConfig.versionType.indexOf("宝鸡") != -1,
+      isChongQing: window.baseConfig.versionType.indexOf("重庆") != -1,
       hasCordova: false,
       dialog: false,
       valid: true,

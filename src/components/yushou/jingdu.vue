@@ -55,7 +55,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="已建层数" v-model='jd.yjcs' disabled  auto-grow clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="现场情况说明" v-model='jd.xcqksm' disabled  auto-grow clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="是否达到工程形象进度" v-model='jd.dqgcxxjd' disabled ></bit-input></v-col>
-                            <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="申请勘察时间" v-model='jd.kcsj' disabled  :today="false"></bit-date></v-col> -->
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="申请勘察时间" v-model='jd.kcsj' disabled  :today="false"></bit-date></v-col>
                         </v-row>
                     </v-card-text>
                 </v-card>

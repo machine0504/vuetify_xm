@@ -30,7 +30,7 @@
                     <v-card-text class="pa-2 pb-3 pt-1">
                         <v-row class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否实行前期物业管理" :disabled="!canEdit" :rules="formRules.NOEmpty" v-model="qqwygl" :items="iswuye" item-text="text" item-value="value"></bit-select></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业全称"  :disabled="!canEdit" :rules="formRules.NOEmpty" v-model="wyfwqy.dwqch" auto-grow clearable></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业全称"  :disabled="!canEdit" :append-icon="'mdi-magnify'" @click:append="query" :rules="formRules.NOEmpty" v-model="wyfwqy.dwqch" ></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="物业服务企业信用代码" :rules="formRules.NOEmpty"   :append-icon="'mdi-magnify'" @click:append="query" :disabled="!canEdit"   v-model="wyfwqy.zjhm"></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="物业服务企业信用等级" :disabled="!canEdit" v-model="wyfwqy.zzzjhm" :items="$selectList.wyfwqyxydj" item-text="dickey" item-value="dickey"   auto-grow clearable></bit-select></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅物业费" v-model="zhuzhai" :rules="formRules.NOEmpty" suffix="元/平米" :disabled="!canEdit"  auto-grow clearable></bit-input></v-col>
@@ -175,14 +175,15 @@ export default {
                  item.wyf = feiyong
             })
         },
-        query(){
+        query(text){
             this.$loading.show()
-            this.$http.post("/adimsg/getEnterpriseInfo", {name: '',tyshxydm: this.wyfwqy.zjhm,}).then(res=>{
+            this.$http.post("/adimsg/getEnterpriseInfo", {name:this.wyfwqy.dwqch,tyshxydm: this.wyfwqy.zjhm,}).then(res=>{
                 this.$loading.hide()
                 if(res.type == "success" && JSON.stringify(res.data) == "{}"){
                     this.$message.error('该信用代码未搜索到相关企业')
                 }else{
                     this.wyfwqy.dwqch = res.data.YWXX.QYMC;
+                    this.wyfwqy.zjhm = res.data.YWXX.TYSHXYDM;
                 }
             })
         },
