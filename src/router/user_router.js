@@ -107,6 +107,12 @@ export default [{
   name: 'array',
   component: () => import('../pages/test/array')
 },
+//未成年人有房无房查询
+{
+  path: '/user/wcnselect',
+  name: 'wcnselect',
+  component: () => import('../pages/user/tranfer/wcnselect')
+},
 //更改法人
 {
   path: '/editfr',
