@@ -112,6 +112,7 @@
 		<!-- 特殊提交方式 -->
 		<submit :dialog='showsubmitbox' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitbox=false'></submit>
 		<submitjd :dialog='showsubmitJD' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitJD=false'></submitjd>
+		<submitjdtwo :dialog='showsubmitJDtwo' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitJDtwo=false'></submitjdtwo>
 	</div>
 </template>
 
@@ -121,12 +122,14 @@
 	import TextAreaAutoComplete from '@/components/history/TextAreaAutoComplete'
     import submit from './submit.vue'
 	import submitjd from './submitjd.vue'
+  import submitjdtwo from './submitjdtwo.vue'
 	export default {
         name:'yewuliucheng',
 		components: {
 			TextAreaAutoComplete,
 			submit,
-			submitjd
+			submitjd,
+			submitjdtwo
 		},
 		data: () => ({
 			versionType:window.baseConfig.versionType,
@@ -162,6 +165,7 @@
 			//特殊提交判断符
 			showsubmitbox:false,
 			showsubmitJD:false,
+			showsubmitJDtwo:false,
 			submitywbh:"",
 
             ysxkzh:"",
@@ -359,22 +363,25 @@
 
     //打开审批对话框，数据预处理
     shenpi(item) {
+		this.submitywbh = item.ywbh
 		if(this.ywxh=='21417'){
-			this.submitywbh = item.ywbh
 			this.showsubmitbox = true
 			return false
 		}
 		if(this.ywxh=='21517'){
 			this.showsubmitJD = true
-			this.submitywbh = item.ywbh
+			return false
+		}
+		if(this.ywxh=='21518'){
+			this.showsubmitJDtwo = true
 			return false
 		}
         this.yjnr = null;
         this.click_item = item;
         this.dialog = true;
     }
-	}
-	}
+    }
+}
 </script>
 
 <style lang="scss" scoped>
