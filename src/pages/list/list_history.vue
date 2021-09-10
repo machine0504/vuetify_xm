@@ -231,7 +231,8 @@ export default {
 				}
 			]);
 		},
-		//撤件 预售许可/现售许可暂无撤件
+		//撤件
+		//20210910 预售许可 资金监管 直接撤件
 		async revokeFn2(item) {
 			if (item.llywmc.indexOf('现房') != -1) {
 				this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
@@ -239,6 +240,8 @@ export default {
 				this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
 			} else if (item.llywmc.indexOf('存量房') != -1) {
 				this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
+			}else {
+				this.revokeFn(item)
 			}
 		},
 		//流程进度
