@@ -415,12 +415,12 @@ export default {
 				this.Step = 9
 				return false
 			}
-			if(!this.$refs.wuyefuwu.validate()){
-                this.$message.error('请将物业服务相关信息填写完成')
-				this.$loading.hide()
-				this.Step = 11
-				return false
-			}
+			// if(!this.$refs.wuyefuwu.validate()){
+            //     this.$message.error('请将物业服务相关信息填写完成')
+			// 	this.$loading.hide()
+			// 	this.Step = 11
+			// 	return false
+			// }
 
             this.$refs.xiaoshou.savexiaoshou()
 			this.$refs.wuyefuwu.savewuye()

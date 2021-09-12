@@ -29,7 +29,7 @@
                 <add-ress key="" :edit="false" :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}" @areaChange="areaChangeFn"></add-ress>
                 <v-row class="pa-0 ma-0">
                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="开发处项目建档编号" disabled v-model='data.jd_f.xmbh' clearable auto-grow></bit-input>
+                    <bit-input label="预售项目建档通知书项目编号" disabled v-model='data.jd_f.xmbh' clearable auto-grow></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="用地规划许可证号码" disabled v-model='data.jd_f.jsydghxkzh'  clearable auto-grow></bit-input>
