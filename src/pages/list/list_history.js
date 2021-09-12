@@ -95,6 +95,7 @@ export default {
 		console.log(esObj)
 		await _this.$http.post('/bms/search/pageSearch',esObj).then(async res=>{
 			if(_this.tablePageData.currPageNo==1){
+				_this.tablePageData.currPageNo = 1;
 				_this.listData = [];
 				_this.listData = res.rows.filter(val=>{val.uuid = _this.$bit.uuid();val.isFQR = this.isFQRFn(val); return val});
 			}else{
