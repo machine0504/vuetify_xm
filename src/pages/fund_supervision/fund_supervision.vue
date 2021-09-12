@@ -51,8 +51,8 @@
         </v-card-text>
         <v-card-actions class="d-flex justify-space-around">
           <v-btn color="primary" @click="detail(item)">进出账明细</v-btn>
-          <v-btn color="primary" @click="refund(item)" v-if="zt!=1">退款给买方</v-btn>
-          <v-btn color="primary" @click="transferFund(item)" v-if="zt!=1">划款给卖方</v-btn>
+          <v-btn color="primary" @click="refund(item)" v-if="zt!=1&&versionType.indexOf('盐城') == -1">退款给买方</v-btn>
+          <v-btn color="primary" @click="transferFund(item)" v-if="zt!=1&&versionType.indexOf('盐城') == -1">划款给卖方</v-btn>
         </v-card-actions>
       </v-card>
 
@@ -76,6 +76,7 @@
 export default {
   name: 'fund_supervision',
   data: () => ({
+    versionType: window.baseConfig.versionType,
     zt: 1,
     yewuItems: [],
     searchData: "",

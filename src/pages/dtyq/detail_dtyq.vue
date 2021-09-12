@@ -268,13 +268,13 @@ export default {
                   //给所有字典下拉添加一个请选择的空选项
                     try{
                       let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
-                      items.unshift({dickey: "请选择",dicvalue:''})
+                      items.unshift({dickey: "无",dicvalue:'无'})
                       zd.sm.items = items
                     }catch(e){
                       console.log(zd)
                     }
                   }else if(zd.sm.items && zd.sm.items.length > 0){
-                    zd.sm.items.unshift({text: "请选择",value:''})
+                    zd.sm.items.unshift({text: "无",value:'无'})
                   }
                 }
                 if (zd.sm.disabled == "!canEdit") {

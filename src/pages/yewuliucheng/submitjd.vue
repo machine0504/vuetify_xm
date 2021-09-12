@@ -100,6 +100,8 @@ export default {
             imgSrcArr:[],
 
             showdio:false,
+
+            grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
         }
     },
     
@@ -174,14 +176,27 @@ export default {
               
             })
             this.$loading.show()
+            //这里
+            await this.$api.queryhtpage({ywbh:this.ywbh})
             this.$api.saveData(data).then(async res => {
                 this.$loading.show()
-                this.$api.submitData({hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
-                    this.$loading.hide()
-                    this.$message.success('审核成功')
-                    this.showdio = false
-                    this.$emit('newInfo')
-                })
+                this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
+                    {ywbh:this.ywbh,fjwjbm:'5643',keyWord:'现场勘察人01',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
+                    .then(async res=>{
+                        this.$loading.show()
+                        await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})
+                        if(res.isFinish){
+                            await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh,},{bitload:false})
+                            this.$api.submitData({hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                                this.$loading.hide()
+                                this.$message.success('审核成功')
+                                this.showdio = false
+                                this.$emit('newInfo')
+                            })
+                        }else{
+                            this.$router.push({path:'/qianziiframe',query:{ywbh:this.ywbh}})
+                        }
+                    })
             })
         },
         huitui(){

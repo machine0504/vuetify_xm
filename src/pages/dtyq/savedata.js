@@ -86,11 +86,11 @@ export let dwgl =   ()=>{
                 }
 
                 data.jd_f = {}
-                data.jd_f.zl = '宗地拟坐落'
+                data.jd_f.zl = ''
                 data.jd_f.zddjdydm = '999999'
                 data.jd_f.zhlist = []
                 data.jd_f.zhlist.push({
-                    zl:'幢虚拟坐落',
+                    zl:'',
                     zhdjdydm:'999999'
                 })
                 data.jd_f.zhlist[0].hlist= []
