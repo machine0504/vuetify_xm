@@ -256,7 +256,7 @@ export default {
 		//列表头部
 		headersFn(){
 			this.headers = [
-				{ text: '坐落', align: 'center', value: 'zl' },
+				{ text: '幢坐落', align: 'center', value: 'zl' },
 				{ text: '操作', align: 'center nowrap', value: 'btns' }
 			];
 		},

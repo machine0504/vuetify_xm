@@ -68,6 +68,12 @@
 					<span style="width: 0 !important;"></span>
 					<!-- 撤件 -->
 					<template v-if="versionType.indexOf('盐城')!=-1">
+						<template v-if="item.hdmc=='申请'&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))">
+							<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="cancelFn(item)">
+								删除
+								<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+							</v-btn>
+						</template>
 						<template v-if="lcArr.indexOf(item.hdmc)!=-1&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))">
 							<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="revokeFn2(item)">
 								撤件
@@ -78,7 +84,7 @@
 					<template v-else>
 						<template v-if="item.isFQR=='是'&&item.hdmc == '申请'">
 							<v-btn class="ml-1 l0" color="error" @click="cancelFn(item)" >
-								取消
+								删除
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
 						</template>
@@ -150,7 +156,7 @@ export default {
 	data() {
 		return {
 			nameExit,
-			lcArr:['申请','受理','交款','审批'],//1申请-2受理-3支付-4审批-5簿记-6出证-7归档-8办结
+			lcArr:['受理','交款','审批'],//1申请-2受理-3支付-4审批-5簿记-6出证-7归档-8办结
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad:true,
@@ -202,7 +208,9 @@ export default {
 					onPress: async () => {
 						await this.$loading.show();
 						await this.$api.ywCancel({ ywbh: item.ywbh, hddyxh: item.hddyxh }).then(async res => {
-							listHistoryFn.init(this);
+							this.tablePageData.currPageNo = 1;
+							this.listData = [];
+							listHistoryFn.getListDataFn();
 						});
 					}
 				}
