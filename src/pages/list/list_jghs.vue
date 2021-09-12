@@ -14,7 +14,7 @@
             <div class='scroll-xiangmu' v-if='!showtable' ref='scroll'>
                 <div class='xiangmu-box'>
                     <div class='card-box'  v-for='(item,index) in listData' :key="'index_zongdi' + index">
-                        <div class='title-ttt'>建设项目名称: {{item.jsydghxmmc}}</div>
+                        <div class='title-ttt'>建设项目名称: {{item.jsydghxmmc}}({{item.jsydghxkzh}})</div>
                         <div class='content-text'>现有宗地数:<span style='margin-right:5px'></span>{{item.zd.length}}</div>
                         <div class='content-button'>
                             <v-btn class=" mt-1" color="primary" @click.stop='jiagehuishang(item)'>
@@ -273,14 +273,14 @@ export default {
                         box-sizing: border-box;
                         padding: 16px;
                         color:#fff;
-                        font-size: 20px;
+                        font-size: 18px;
                         span{
                             float: right;
                             font-size: 12px;
                         }
                     }
                     .content-text{
-                        padding-left: 16px;
+                        padding-left: 14px;
                         color:#fff;
                         height: 40px;
                         font-size: 16px;

@@ -14,8 +14,11 @@
             <div class='scroll-xiangmu' v-if='!showtable' ref='scroll'>
                 <div class='xiangmu-box'>
                     <div class='card-box'  v-for='(item,index) in listData' :key="'index_zongdi' + index">
-                        <div class='title-ttt'>建设项目名称: {{item.jsydghxmmc}}</div>
-                        <div class='content-text'>现有宗地数:<span style='margin-right:5px'></span>{{item.zd.length}}</div>
+                        <div class='title-ttt'>建设项目名称: {{item.jsydghxmmc}}({{item.jsydghxkzh}})</div>
+                        <div class='content-text'>
+                            现有宗地数:<span style='margin-right:5px'>{{item.zd.length}}</span>
+
+                        </div>
                         <div class='content-button'>
                             <v-btn class=" mt-1" color="primary" @click.stop='addzongdi(item)'>
                                 <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px" > mdi-plus</v-icon>
@@ -249,7 +252,7 @@ export default {
                         box-sizing: border-box;
                         padding: 16px;
                         color:#fff;
-                        font-size: 20px;
+                        font-size: 18px;
                         span{
                             float: right;
                             font-size: 12px;
@@ -259,7 +262,7 @@ export default {
                         padding-left: 16px;
                         color:#fff;
                         height: 50px;
-                        font-size: 16px;
+                        font-size: 14px;
                         line-height: 50px;
                     }
                     .content-button{
