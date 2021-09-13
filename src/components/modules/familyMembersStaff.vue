@@ -274,6 +274,14 @@ export default {
 			await this.$loading.show();
 			spouse.sfyx = '0';
 			this.spouseData.splice(this.spouseData.findIndex(val => val.sfyx == '0'), 1);
+			//移除配偶信息 从数据库中
+			if(spouse.grxh){
+				await this.$http.post("/family/deleteUnderAgeChild", {
+					   grxh: spouse.grxh,
+					}).then((res) => {
+					console.log(res)
+				});
+			}
 			await this.$loading.hide();
 		},
 		//删除子女
@@ -281,6 +289,14 @@ export default {
 			await this.$loading.show();
 			children.sfyx = '0';
 			this.childrenData.splice(this.childrenData.findIndex(val => val.sfyx == '0'), 1);
+			//移除未成年子女数据 从数据库
+			if(children.grxh){
+				await this.$http.post("/family/deleteUnderAgeChild", {
+					   grxh: children.grxh,
+					}).then((res) => {
+					   console.log(res)
+					});
+			}
 			await this.$loading.hide();
 		},
 		//将配偶 子女 保存到gr jtcy中
