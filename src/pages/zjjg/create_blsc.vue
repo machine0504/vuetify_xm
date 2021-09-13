@@ -810,11 +810,11 @@ export default {
 						grxx: [
 							{
 								grlb: '法定代表人',
-								grqch: this.dwinfoData.fddbr.grqch,
-								zjhm: this.dwinfoData.fddbr.zjhm,
-								zjlb: this.dwinfoData.fddbr.zjlb,
-								lxdh: this.dwinfoData.fddbr.lxdh,
-								wxno: this.dwinfoData.fddbr.wxno
+								grqch: this.dwinfoData.fddbr?this.dwinfoData.fddbr.grqch:'',
+								zjhm: this.dwinfoData.fddbr?this.dwinfoData.fddbr.zjhm:'',
+								zjlb: this.dwinfoData.fddbr?this.dwinfoData.fddbr.zjlb:'',
+								lxdh: this.dwinfoData.fddbr?this.dwinfoData.fddbr.lxdh:'',
+								wxno: this.dwinfoData.fddbr?this.dwinfoData.fddbr.wxno:'',
 							},
 							{
 								grlb: '代理人',

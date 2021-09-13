@@ -556,10 +556,11 @@ export default {
             color: "#FF9652",
             fn: async () => {
              
-              if( this.ymms!='项目管理'){
+              if( this.ymms!='项目管理'&&this.ymms!='单位管理'){
                  // this.$loading.show()
                   //await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
                   await this.submitFn();
+                 //this.submitFnNoSign();
               }else{
                 this.submitFnNoSign();
               }
