@@ -362,7 +362,8 @@ export default {
 				for(let i = 0; choosedArr2.length > i; i++){
 					for(let j = 0; choosedArr2[i].hlist.length > j; j++){
 						let aaa = {};
-						aaa.fbm = choosedArr2[i].hlist[j].fbm;
+						//2021-9-14 盐城 张老师指示预售许可申请前需验证是否在办预售许可业务
+						aaa.bdcdyh = choosedArr2[i].hlist[j].hdjdydm;
 						data.fwxx.push(aaa);
 					}
 				}	
