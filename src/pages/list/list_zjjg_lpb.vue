@@ -487,11 +487,11 @@ export default {
 				return false;
 			}
 			//申请
-			await this.$loading.hide();
+			//await this.$loading.hide();
 			console.log('申请的数据:',applyData)
-			// await this.$api.saveData(applyData).then(async res=>{
-			// 	await this.$bit.router.replace('/zjjg_create', { ywbh: res,ywxh: this.ywxh });
-			// })
+			await this.$api.saveData(applyData).then(async res=>{
+				await this.$bit.router.replace('/zjjg_create', { ywbh: res,ywxh: this.ywxh });
+			})
 		},
 		//处理选择的房屋信息
 		dealHDataFn(){
@@ -573,8 +573,8 @@ export default {
 						}
 					}
 				})
-				console.log(+zh.zhDSHJZMJ,+zh.zhDSwxzHJZMJ);
-				console.log(+zh.zhDXHJZMJ,+zh.zhDXwxzHJZMJ);
+				// console.log(+zh.zhDSHJZMJ,+zh.zhDSwxzHJZMJ);
+				// console.log(+zh.zhDXHJZMJ,+zh.zhDXwxzHJZMJ);
 				zh.dsmj = (+zh.zhDSHJZMJ) - (+zh.zhDSwxzHJZMJ);
 				zh.dxmj = (+zh.zhDXHJZMJ) - (+zh.zhDXwxzHJZMJ);
 			})
