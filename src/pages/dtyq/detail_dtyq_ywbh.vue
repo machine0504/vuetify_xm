@@ -287,16 +287,22 @@ export default {
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
       yqcanedit:0,
       pianqu:[],
-      zipianqu:[]
+      zipianqu:[],
+      jiedaoArr:[],
     };
   },
   async created() {
       
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
+        //获取片区
         await this.$http.get('/v2/business/redis/getAreaInfo').then(res=>{
           this.pianqu = res.data
           this.pianqu.unshift({key: "无",value:'无'})
+        })
+        //获取街道
+        await this.$http.get('/v2/business/redis/getStreetInfo').then(res=>{
+        this.jiedaoArr = res
         })
         await this.getYwData()
         await this.getYwdy(async ()=>{
@@ -361,6 +367,12 @@ export default {
                         this.pianqu.forEach(item=>{
                           if(item.key == zipq){
                                zd.sm.items = item.children
+                          }
+                        })
+                      }else if(zd.sm.zd=='jiedao'){
+                        this.jiedaoArr(item=>{
+                          if(item.value==this.data.jd_f.qx){
+                             zd.sm.items = item.children
                           }
                         })
                       }
@@ -507,6 +519,20 @@ export default {
         this.data.jd_f.sheng = 500000
         this.data.jd_f.shi = 500000
         this.data.jd_f.qx = data.qx;
+        this.jiedaoArr.forEach(item=>{
+            if(item.value==data.qx){
+                this.tabArr.forEach((yq)=>{
+                  yq.fzxxList.forEach(fz=>{
+                    fz.ziduanList.forEach(zd=>{
+                      if(zd.sm.zd=='jiedao'){
+                        console.log(zd)
+                        zd.sm.items = item.children
+                      }
+                    })
+                  })
+                })
+            }
+          })
       }else{
         this.data.jd_f.sheng = data.sheng;
         this.data.jd_f.shi = data.shi;
