@@ -59,7 +59,7 @@
 						<v-card-text class="pa-2 pb-3 pt-1">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled auto-grow clearable v-model="zh.lh"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="交付样板房坐落" :disabled="!canEdit" clearable v-model="zh.jfybfzl" ></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="精装修交付样板房坐落" :disabled="!canEdit" clearable v-model="zh.jfybfzl" ></bit-input></v-col>
 							</v-row>
 							<!-- 销售企业 -->
 							<div class="modules-div">
