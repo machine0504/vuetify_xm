@@ -602,7 +602,9 @@ export default {
 							that.$router.replace((decodeURIComponent(res.decodeStr)).split('bitscan')[1])
 						});
 					}
+					e.target.value = '';
 			} else {
+				e.target.value = '';
 				this.$message.error("上传了非图片.014MDX");
 			}
 		},
