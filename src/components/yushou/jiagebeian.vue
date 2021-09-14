@@ -30,6 +30,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="应缴税费" suffix="元/平米" disabled v-model="jiage.yjsf"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="装修费用" suffix="元/平米" disabled v-model="jiage.zxfy"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其他费用" suffix="元/平米" disabled v-model="jiage.qtfy"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="开盘均价" suffix="元/平米" disabled v-model="kpjj"  auto-grow clearable></bit-input></v-col>
 									</v-row>
 								</v-card-text>
 							</v-card>
@@ -42,8 +43,8 @@
 									<v-row class="pa-0 ma-0" v-for="(item,i) in data.jd_f.zhlist" :key="'item'+i">
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="申报建面单价(元/平米)"    auto-grow clearable></bit-input></v-col> -->
 									    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号"  disabled v-model="item.lh"  auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅建筑面积" suffix="㎡" disabled v-model="item.zzmj"  auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住建建面均价" suffix="元" disabled v-model="item.pzzzjj	"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅面积" suffix="㎡" disabled v-model="item.zzmj"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅建面均价" suffix="元" disabled v-model="item.pzzzjj	"  auto-grow clearable></bit-input></v-col>
 									
 									</v-row>
 								</v-card-text>
@@ -122,7 +123,7 @@ export default {
 		for(let i in this.jiage){
 			this.jiage[i] = this.data.jd_f.zhlist[0][i]
 		}
-		
+			this.kpjj = this.jiage.qtfy + this.jiage.zxfy + this.jiage.yjsf  + this.jiage.yycb   + this.jiage.jacb + this.jiage.tdcb 
 
     },
     data() {
@@ -192,7 +193,8 @@ export default {
 				ypysmj:'',
 				kgjgwyqk:'',
 				
-			}
+			},
+			kpjj:'',
 		};
 	},  
     methods:{

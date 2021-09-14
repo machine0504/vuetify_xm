@@ -400,6 +400,7 @@ export default {
     return {
 			versionType:window.baseConfig.versionType,
       isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
+      isChongQing: window.baseConfig.versionType.indexOf('重庆')!=-1,
 			grInfo: {},
       height: 150,
       listshow: true,
@@ -1084,6 +1085,17 @@ export default {
                 }
               })
               console.log(homedata);
+              //2021/09/14 重庆用户让将开发企业菜单只保留其他
+              if(this.isChongQing){
+                let chongqingarr = []
+                  testdata.forEach(item=>{
+                    if(item.name =='其它') {
+                      chongqingarr.push(item)
+                    }
+                  })
+                testdata = chongqingarr
+              }
+            
               this.$emit("homedata", testdata);
               //this.inite();
             });
