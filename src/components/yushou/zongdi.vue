@@ -121,9 +121,9 @@
                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="公共服务设施说明" disabled v-model="data.jd_f.sm"  :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
                   </v-col>
-                  <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="容积率" disabled v-model="data.jd_f.rjl"  :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
-                  </v-col> -->
+                  </v-col>
                  
                 </v-row>
               </v-card-text>
