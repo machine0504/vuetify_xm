@@ -487,11 +487,11 @@ export default {
 				return false;
 			}
 			//申请
-			//await this.$loading.hide();
+			await this.$loading.hide();
 			console.log('申请的数据:',applyData)
-			await this.$api.saveData(applyData).then(async res=>{
-				await this.$bit.router.replace('/zjjg_create', { ywbh: res,ywxh: this.ywxh });
-			})
+			// await this.$api.saveData(applyData).then(async res=>{
+			// 	await this.$bit.router.replace('/zjjg_create', { ywbh: res,ywxh: this.ywxh });
+			// })
 		},
 		//处理选择的房屋信息
 		dealHDataFn(){
@@ -549,7 +549,7 @@ export default {
 			//幢地下监管资金=（幢的地下户建筑面积之和-禁销地下户建筑面积之和（楼盘表未选的地下户））*地上监管资金单价。
 			//地下户：是指自然起始层且自然终止层<1的户。
 			//地上户：是指非地下户
-			
+			let coefficient  = 10000; //放置丢失精度设置系数
 			//计算幢的有效地上地下面积
 			returnData.forEach(zh=>{
 				zh.zhDSHJZMJ = 0;
@@ -559,22 +559,22 @@ export default {
 				zh.hlist.forEach(h=>{
 					if(((h.qsc&&+h.qsc<1)||(+h.qsc==0))&&((h.zhzhc&&+h.zhzhc<1)||(+h.zhzhc==0))){
 						//地下户：是指自然起始层且自然终止层<1的户。
-						zh.zhDXHJZMJ = +zh.zhDXHJZMJ + (h.jzmj?(+h.jzmj):0);
+						zh.zhDXHJZMJ = (+zh.zhDXHJZMJ*coefficient + (h.jzmj?(+h.jzmj):0)*coefficient)/coefficient;
 						if(h.sfyx != '1'){
 							//未选择户
-							zh.zhDXwxzHJZMJ = +zh.zhDXwxzHJZMJ + (h.jzmj?(+h.jzmj):0);
+							zh.zhDXwxzHJZMJ = (+zh.zhDXwxzHJZMJ*coefficient+ (h.jzmj?(+h.jzmj):0)*coefficient)/coefficient;
 						}
 					}else{
 						//地上户：是指非地下户。
-						zh.zhDSHJZMJ = +zh.zhDSHJZMJ + (h.jzmj?(+h.jzmj):0);
+						zh.zhDSHJZMJ = (+zh.zhDSHJZMJ*coefficient + (h.jzmj?(+h.jzmj):0)*coefficient)/coefficient;
 						if(h.sfyx != '1'){
 							//未选择户
-							zh.zhDSwxzHJZMJ = +zh.zhDSwxzHJZMJ + (h.jzmj?(+h.jzmj):0);
+							zh.zhDSwxzHJZMJ = (+zh.zhDSwxzHJZMJ*coefficient + (h.jzmj?(+h.jzmj):0)*coefficient)/coefficient;
 						}
 					}
 				})
-				// console.log(+zh.zhDSHJZMJ,+zh.zhDSwxzHJZMJ);
-				// console.log(+zh.zhDXHJZMJ,+zh.zhDXwxzHJZMJ);
+				console.log(+zh.zhDSHJZMJ,+zh.zhDSwxzHJZMJ);
+				console.log(+zh.zhDXHJZMJ,+zh.zhDXwxzHJZMJ);
 				zh.dsmj = (+zh.zhDSHJZMJ) - (+zh.zhDSwxzHJZMJ);
 				zh.dxmj = (+zh.zhDXHJZMJ) - (+zh.zhDXwxzHJZMJ);
 			})
