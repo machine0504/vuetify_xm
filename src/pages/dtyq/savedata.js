@@ -123,6 +123,13 @@ export let queryInfo =(data,listdata)=>{
             })
         }
         if(yq.sm.suoshu=='jd_f'){
+            if(data.jd_f.pq!=''&&data.jd_f.pq!=undefined){
+                if(data.jd_f.pq.indexOf('/')>-1){
+                    data.jd_f.fpq = data.jd_f.pq.split('/')[0]
+                    data.jd_f.zpq = data.jd_f.pq.split('/')[1]
+                }
+            }
+           
             yq.fzxxList.forEach(fz=>{
                 fz.ziduanList.forEach(ziduan=>{
                     ziduan.modelVal = data.jd_f[ziduan.zdywmc]
@@ -249,11 +256,19 @@ export let saveInfo = (data,listdata)=>{
             })
         }
         if(yq.sm.suoshu=='jd_f'){
+           
             yq.fzxxList.forEach(fz=>{
                 fz.ziduanList.forEach(ziduan=>{
+                    if(ziduan.zdzwmc=='片区'){
+                        data.jd_f.pq = ziduan.modelVal
+                    }
+                    if(ziduan.zdzwmc=='子片区'){
+                        data.jd_f.pq =   data.jd_f.pq +'/'+ziduan.modelVal
+                    }
                     data.jd_f[ziduan.zdywmc] = ziduan.modelVal 
                 })
             })
+       
         }
         //页面上面分组需要删除或新增的进行一个判断
         if(yq.sm.suoshu=='zhlist_xiugai'){

@@ -135,6 +135,7 @@
                                     :clearable="zd.sm.clearable"
                                     :disabled="zd.sm.disabled"
                                      :rules="zd.sm.rules"
+                                     @change="selectchange(zd,fenzu_index)"
                                     :items="zd.sm.items"
                                     :itemText="zd.sm.itemText"
                                     :itemValue="zd.sm.itemValue"
@@ -214,9 +215,16 @@ export default {
       data: { jd_gr: [], jd_f: {}, hd: {} },
       //动态页面页面路由
       dtyqRt:'',
+
+      pianqu:[],
+      zipianqu:[]
     };
   },
   async created() {
+    this.$http.get('/v2/business/redis/getAreaInfo').then(res=>{
+        this.pianqu = res.data
+        this.pianqu.unshift({key: "无",value:'无'})
+    })
     this.init();
   },
   methods: {
@@ -267,9 +275,13 @@ export default {
                   if (zd.sm.items && zd.sm.items.length == 0) {
                   //给所有字典下拉添加一个请选择的空选项
                     try{
-                      let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
-                      items.unshift({dickey: "无",dicvalue:'无'})
-                      zd.sm.items = items
+                      if(zd.sm.zd=='pianqu'){
+                         zd.sm.items = this.pianqu
+                      }else{
+                          let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
+                          items.unshift({dickey: "无",dicvalue:'无'})
+                          zd.sm.items = items
+                      }
                     }catch(e){
                       console.log(zd)
                     }
@@ -501,7 +513,25 @@ export default {
       });
     },
 
-    //价格会商监听输入金额方法
+    //监听片区点击事件
+    selectchange(zd,fenzu_index){
+         if(zd.zdzwmc=='片区'){
+             this.pianqu.forEach(item=>{
+               if(item.key==zd.modelVal){
+                 this.zipianqu = item.children
+               }
+             })
+              this.tabArr.forEach(yq=>{
+                if(yq.yqbt=='项目'){
+                  yq.fzxxList[fenzu_index].ziduanList.forEach(item=>{
+                    if(item.zdzwmc=='子片区'){
+                      item.sm.items = this.zipianqu
+                    }
+                  })
+                }
+              })
+         }
+    },
   
     query(string,fenzu_index){
       if(string=='jzgcsgxkzh'){
