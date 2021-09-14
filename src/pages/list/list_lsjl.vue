@@ -247,7 +247,7 @@ export default {
 		//20200928 现在是发起人 可取消 判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
 		isFQRFn(item) {
 			let isFQR = false;
-			let lsArr = item.xgrqllb.split(',');
+			let lsArr = item.xgrqllb?(item.xgrqllb.split(',')):['','','','',''];
 			let grqch = lsArr[0];
 			let zjhm = lsArr[1];
 			let qllb = lsArr[2];
@@ -275,6 +275,7 @@ export default {
 					isFQR = true;
 				}
 			}
+			console.log(isFQR)
 			return isFQR;
 		},
 		//取消
