@@ -217,13 +217,18 @@ export default {
       dtyqRt:'',
 
       pianqu:[],
-      zipianqu:[]
+      zipianqu:[],
+      jiedaoArr:[],
+      isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
     };
   },
   async created() {
-    this.$http.get('/v2/business/redis/getAreaInfo').then(res=>{
+    await this.$http.get('/v2/business/redis/getAreaInfo').then(res=>{
         this.pianqu = res.data
         this.pianqu.unshift({key: "无",value:'无'})
+    })
+    await this.$http.get('/v2/business/redis/getStreetInfo').then(res=>{
+        this.jiedaoArr = res
     })
     this.init();
   },
@@ -277,7 +282,10 @@ export default {
                     try{
                       if(zd.sm.zd=='pianqu'){
                          zd.sm.items = this.pianqu
-                      }else{
+                      }else if(zd.sm.zd=='jiedao'){
+
+                      }
+                      else{
                           let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
                           items.unshift({dickey: "无",dicvalue:'无'})
                           zd.sm.items = items
@@ -382,7 +390,23 @@ export default {
        if(this.isChongQing){
         this.data.jd_f.sheng = 500000
         this.data.jd_f.shi = 500000
-        this.data.jd_f.qx = data.qx;
+        this.data.jd_f.qx = data.qx
+        console.log(data)
+        this.jiedaoArr.forEach(item=>{
+            if(item.value==data.qx){
+                this.tabArr.forEach((yq)=>{
+                  yq.fzxxList.forEach(fz=>{
+                    fz.ziduanList.forEach(zd=>{
+                      if(zd.sm.zd=='jiedao'){
+                        console.log(zd)
+                        zd.sm.items = item.children
+                      }
+                    })
+                  })
+                })
+            }
+          })
+        
       }else{
         this.data.jd_f.sheng = data.sheng;
         this.data.jd_f.shi = data.shi;
