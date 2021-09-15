@@ -114,7 +114,8 @@ export default {
             ywdy:null,
             xmmc:'',
 
-            jghs:['tdcb','jacb','yycb','yjsf','zxfy','qtfy','zzmj','pzzzjj','sqbajmdj','sqwqjmdj','sqdjsj','ypysmj','twyxtpqzgj','twyxtpqzgjxmmc','twyxtpqzgjdjsj','kgjgwyqk'],
+            jghs:['tdcb','jacb','yycb','yjsf','zxfy','qtfy','zzmj','pzzzjj','sqbajmdj','sqwqjmdj',
+            'sqdjsj','ypysmj','twyxtpqzgj','twyxtpqzgjxmmc','twyxtpqzgjdjsj','kgjgwyqk','zzjgzkyhqk','syjgzkyhqk','bgjgzkyhqk','cwjgzkyhqk','gyjgzkyhqk','ccjgzkyhqk','qtjgzkyhqk'],
 
             jdck:['sgxkzh','sgxkzh','yjcs','sjdw','sgdw','jldw','zl','ssxmqs','yjcs','xcqksm','dqgcxxjd',],
 
