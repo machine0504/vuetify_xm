@@ -549,7 +549,6 @@ export default {
 			//幢地下监管资金=（幢的地下户建筑面积之和-禁销地下户建筑面积之和（楼盘表未选的地下户））*地上监管资金单价。
 			//地下户：是指自然起始层且自然终止层<1的户。
 			//地上户：是指非地下户
-			let coefficient  = 10000; //放置丢失精度设置系数
 			//计算幢的有效地上地下面积
 			returnData.forEach(zh=>{
 				zh.zhDSHJZMJ = 0;
@@ -559,24 +558,23 @@ export default {
 				zh.hlist.forEach(h=>{
 					if(((h.qsc&&+h.qsc<1)||(+h.qsc==0))&&((h.zhzhc&&+h.zhzhc<1)||(+h.zhzhc==0))){
 						//地下户：是指自然起始层且自然终止层<1的户。
-						zh.zhDXHJZMJ = (+zh.zhDXHJZMJ*coefficient + (h.jzmj?(+h.jzmj):0)*coefficient)/coefficient;
+						zh.zhDXHJZMJ = this.$bit.bitMath.addFn(zh.zhDXHJZMJ,h.jzmj?(+h.jzmj):0);
 						if(h.sfyx != '1'){
 							//未选择户
-							zh.zhDXwxzHJZMJ = (+zh.zhDXwxzHJZMJ*coefficient+ (h.jzmj?(+h.jzmj):0)*coefficient)/coefficient;
+							zh.zhDXwxzHJZMJ = this.$bit.bitMath.addFn(zh.zhDXwxzHJZMJ,h.jzmj?(+h.jzmj):0);
 						}
 					}else{
 						//地上户：是指非地下户。
-						zh.zhDSHJZMJ = (+zh.zhDSHJZMJ*coefficient + (h.jzmj?(+h.jzmj):0)*coefficient)/coefficient;
+						zh.zhDSHJZMJ = this.$bit.bitMath.addFn(zh.zhDSHJZMJ,h.jzmj?(+h.jzmj):0);
 						if(h.sfyx != '1'){
 							//未选择户
-							zh.zhDSwxzHJZMJ = (+zh.zhDSwxzHJZMJ*coefficient + (h.jzmj?(+h.jzmj):0)*coefficient)/coefficient;
+							zh.zhDSwxzHJZMJ = this.$bit.bitMath.addFn(zh.zhDSwxzHJZMJ,h.jzmj?(+h.jzmj):0);
 						}
 					}
 				})
-				// console.log(+zh.zhDSHJZMJ,+zh.zhDSwxzHJZMJ);
-				// console.log(+zh.zhDXHJZMJ,+zh.zhDXwxzHJZMJ);
-				zh.dsmj = (+zh.zhDSHJZMJ) - (+zh.zhDSwxzHJZMJ);
-				zh.dxmj = (+zh.zhDXHJZMJ) - (+zh.zhDXwxzHJZMJ);
+				zh.dsmj = this.$bit.bitMath.subFn(zh.zhDSHJZMJ,zh.zhDSwxzHJZMJ);
+				zh.dxmj = this.$bit.bitMath.subFn(zh.zhDXHJZMJ,zh.zhDXwxzHJZMJ);
+				console.log(zh.dsmj,zh.dxmj)
 			})
 			
 			//删除无效户
