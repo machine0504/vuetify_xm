@@ -431,18 +431,37 @@ export default {
 			this.$refs.wuyefuwu.savewuye()
 
 			//修改物业费用
-            
-			await this.$refs.dyqk.saveYsxkdyxxFn().then(async res=>{
-				await this.$api.saveData(this.ywData).then(async res => {
-					if(typeof callback === "function"){
-						callback()
-					}
-					else{
-						this.ifShow = true
-						this.init()
-					}
-				})
-			})
+      await this.$api.saveData(this.ywData).then(async res => {
+      	let httpArr = [];
+      	if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxHttp){
+      		httpArr.push(this.$refs.dyqk.saveYsxkdyxxHttp())
+      	}
+      	if(this.$refs.zjjg&&this.$refs.zjjg.saveYsxkzjjgHttp){
+      		httpArr.push(this.$refs.zjjg.saveYsxkzjjgHttp())
+      	}
+      	if(httpArr.length>0){
+      		this.$http.all(httpArr).then(async resArr=>{
+      			if(typeof callback === "function"){
+      				callback()
+      			}else{
+      				this.ifShow = true
+      				this.init()
+      			}
+      		}).catch(async err=>{
+      			await this.$loading.hide();
+      		})
+      	}else{
+      		if(typeof callback === "function"){
+      			callback()
+      		}else{
+      			this.ifShow = true
+      			this.init()
+      		}
+      	}				
+      })
+			
+			
+			
 			
 			 
 		},
