@@ -398,8 +398,8 @@
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled  v-model="item.lh" auto-grow clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="item.zl" auto-grow clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否实行价格备案" :disabled="!canEdit" v-model="sfsxjgba" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案文件号" :disabled="!canEdit" v-model="item.jgbawh" @change="jgbawhChangeFn($event,item.jgbawh)" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否实行价格备案" :disabled="!canEdit" v-model="item.sfsxjgba" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案文件号" :disabled="!canEdit" v-model="item.jgbawh" @change="jgbawhChangeFn($event,i,item.jgbawh)" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案批准部门" :disabled="!canEdit" v-model="item.jgpzbm" clearable></bit-input></v-col>
 											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案特别说明" :disabled="!canEdit" v-model="item.tbsm" clearable></bit-input></v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的住宅均价" :disabled="!canEdit" v-model="item.pzzzjj" clearable></bit-input></v-col>
@@ -1147,7 +1147,7 @@ export default {
 			xmfzr:{
 				grlb:"项目负责人",
 			},
-			sfsxjgba:'是',
+			//sfsxjgba:'是',
 			qqwygl:'是',
 			wybabm:{
 				dwlb:"住建/房管",
@@ -1286,6 +1286,7 @@ export default {
 		async in_Param() {
 			this.lh=null; 
 			this.zl=null;
+			
 		},
 		//初始化
 		async init() {
@@ -1351,13 +1352,13 @@ export default {
 				this.qqwygl='否';
 			}
 		},
-		async jgbawhChangeFn(e, param){
-			console.log(param)
-			if(param){
-				this.sfsxjgba='是';
+		async jgbawhChangeFn(e,index,param){
+			console.log("价格备案选择变化参数",index)
+			if(param==null || param==""){
+				this.zhlist[index].sfsxjgba='否';
 			}else{
-				this.sfsxjgba='否';
-			}
+				this.zhlist[index].sfsxjgba='是';
+			}	
 		},
 		
 		async query_detail(ywbh){
@@ -1421,6 +1422,11 @@ export default {
 						a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
 						console.log('aaa',a)
 						this.zhlist[i].hlist = a
+						if(this.zhlist[i].jgbawh==null || this.zhlist[i].jgbawh==""){
+							this.zhlist[i].sfsxjgba='否';
+						}else{
+							this.zhlist[i].sfsxjgba='是';
+						}
 						this.zxhItems=this.zhlist;
 						console.log('bbbb',this.zxhItems)
 						//this.getZjjgInfo(this.zhlist[i].zxh,this.zhlist[i]);
