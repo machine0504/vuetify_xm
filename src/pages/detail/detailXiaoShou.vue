@@ -255,6 +255,11 @@ export default {
 					this.ywxh = res.ywxh;
 					this.ywbh = res.ywbh;
 					this.ywData  =  res
+					try{
+                        this.ywData.jd_f.fpq = this.ywData.jd_f.pq.split('/')[0]
+					    this.ywData.jd_f.zpq = this.ywData.jd_f.pq.split('/')[1]
+					}catch(e){}
+					
                     console.log('aaaaa')
 					//开发企业页签数据处理
 					let showfzr = false

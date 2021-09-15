@@ -76,7 +76,10 @@
               <v-card-text class="pa-2 pb-3 pt-1">
                 <v-row class="pa-0 ma-0">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="片区" disabled v-model="data.jd_f.pq" clearable></bit-input>
+                    <bit-input label="片区" disabled v-model="data.jd_f.fpq" clearable></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input label="子片区" disabled v-model="data.jd_f.zpq" clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="商圈" disabled :items="cqsq" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.sq"></bit-input>
