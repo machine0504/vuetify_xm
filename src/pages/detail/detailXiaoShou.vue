@@ -364,6 +364,10 @@ export default {
 
 			//先生成需要签名的文件
 			await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+
+			
+			//将要签字的业务显示在印章管理员的页面
+			await  this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.$route.query.ywbh,ywsfxyqz:'是'})
 			this.saveFn(()=>{
 				this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(async res=>{
 					this.$loading.show()
