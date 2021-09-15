@@ -642,8 +642,9 @@
 			</div>
 
 			<!-- 13.资金监管情况 -->
-			<div class="pa-2" v-if="Step == 8">
-				<v-form ref="form" lazy-validation>
+			<div class="pa-2" v-show="Step == 8">
+				<zjjg ref="zjjg" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></zjjg>
+				<!-- <v-form ref="form" lazy-validation>
 					<div class="modules-div">
 						<v-card flat>
 						<div class="bit-title"><bit-title title="业务"></bit-title></div>
@@ -696,7 +697,7 @@
 						</div>
 						</v-card>
 					</div>
-				</v-form>
+				</v-form> -->
 			</div>
 		<!-- 11.预售物业管理 -->
 		<div class="pa-2" v-if="Step == 9">
@@ -1034,12 +1035,13 @@ import { nameExit } from '@/pages/apply/name';
 import addRess from '@/components/address/index.vue';
 import xsfa from '@/components/yushou/xsfa.vue';
 import dyqk from '@/components/yushou/dyqk.vue';
+import zjjg from '@/components/yushou/zjjg.vue';
 // import ysjn from '@/components/yushou/ysjn.vue';
 // import yszldb from '@/components/yushou/yszldb.vue';
 import upLoad from '@/components/uploads/zjdata';
 import axios from 'axios';
 export default {
-	components: {addRess,upLoad,xsfa,dyqk},
+	components: {addRess,upLoad,xsfa,dyqk,zjjg},
 	data() {
 		return {
 			nameExit,
@@ -1625,34 +1627,36 @@ export default {
 			}
 			this.ywData.jd_f.zhlist = this.zhlist
 			
-			// this.ywData.jd_gr.shift()
-			//先保存抵押情况
-			if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxFn){
-				await this.$refs.dyqk.saveYsxkdyxxFn().then(async res=>{
-					await this.$api.saveData(this.ywData).then(async res => {
+			//保存抵押情况和资金监管
+			//1.保存数据
+			//2.保存 抵押情况
+			//3.保存资金监管
+			await this.$api.saveData(this.ywData).then(async res => {
+				let httpArr = [];
+				if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxHttp){
+					httpArr.push(this.$refs.dyqk.saveYsxkdyxxHttp())
+				}
+				if(this.$refs.zjjg&&this.$refs.zjjg.saveYsxkzjjgHttp){
+					httpArr.push(this.$refs.zjjg.saveYsxkzjjgHttp())
+				}
+				if(httpArr.length>0){
+					this.$http.all(httpArr).then(async resArr=>{
 						await this.$message.success('保存成功!');
 						await this.query_detail(res)
-					}).catch(async err => {
-						for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
-							var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
-							this.ywData.jd_f.zhlist[i].hlist = a
-						}
+					}).catch(async err=>{
 						await this.$loading.hide();
-					});
-				})
-			}else{
-				await this.$api.saveData(this.ywData).then(async res => {
+					})
+				}else{
 					await this.$message.success('保存成功!');
 					await this.query_detail(res)
-				}).catch(async err => {
-					for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
-						var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
-						this.ywData.jd_f.zhlist[i].hlist = a
-					}
-					await this.$loading.hide();
-				});
-			}
-			
+				}
+			}).catch(async err => {
+				for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
+					var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
+					this.ywData.jd_f.zhlist[i].hlist = a
+				}
+				await this.$loading.hide();
+			});
 			//this.baocunInfo(callback,1) 
 		},
 		//提交业务
@@ -1757,33 +1761,34 @@ export default {
 			this.ywData.jd_f.zhlist = this.zhlist
 			
 			// this.ywData.jd_gr.shift()
-			//先保存抵押情况
-			if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxFn){
-				await this.$refs.dyqk.saveYsxkdyxxFn().then(async res=>{
-					await this.$api.saveData(this.ywData).then(async res => {
-						//await this.query_detail(res)
+			//保存抵押情况和资金监管
+			//1.保存数据
+			//2.保存 抵押情况
+			//3.保存资金监管
+			await this.$api.saveData(this.ywData).then(async res => {
+				let httpArr = [];
+				if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxHttp){
+					httpArr.push(this.$refs.dyqk.saveYsxkdyxxHttp())
+				}
+				if(this.$refs.zjjg&&this.$refs.zjjg.saveYsxkzjjgHttp){
+					httpArr.push(this.$refs.zjjg.saveYsxkzjjgHttp())
+				}
+				if(httpArr.length>0){
+					this.$http.all(httpArr).then(async resArr=>{
 						this.tiTiaoData();
-					}).catch(async err => {
-						for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
-							var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
-							this.ywData.jd_f.zhlist[i].hlist = a
-						}
+					}).catch(async err=>{
 						await this.$loading.hide();
-					});
-				})
-			}else{
-				await this.$api.saveData(this.ywData).then(async res => {
-					//await this.query_detail(res)
+					})
+				}else{
 					this.tiTiaoData();
-				}).catch(async err => {
-					for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
-						var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
-						this.ywData.jd_f.zhlist[i].hlist = a
-					}
-					await this.$loading.hide();
-				});
-			}
-				
+				}
+			}).catch(async err => {
+				for(let i = 0; this.ywData.jd_f.zhlist.length > i; i++){
+					var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
+					this.ywData.jd_f.zhlist[i].hlist = a
+				}
+				await this.$loading.hide();
+			});	
 		},
 		 
 		//查询详细参数
