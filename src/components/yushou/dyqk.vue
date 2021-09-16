@@ -156,7 +156,7 @@ export default {
 		//获取预售许可的抵押情况
 		async getYsxkdyxxFn(callback){
 			await this.$http.post('/v2/business/ysxk/queryYsxkdyxx',{ywbh:this.ywbh},{bitload:false}).then(async res=>{
-				this.dyxxData = res;
+				this.dyxxData = res.ysxkdyxx;
 				if(callback){
 					callback();
 				}
@@ -174,6 +174,9 @@ export default {
 					reject(err)
 				})
 			})
+		},
+		saveYsxkdyxxHttp(){
+			return this.$http.post('/v2/business/ysxk/saveYsxkdyxx',{ywbh:this.ywbh,ysxkdyxx:this.dyxxData},{bitload:false});
 		},
 		//抵押情况添加
 		dyqkAddFn(zh){

@@ -22,14 +22,15 @@ export default {
         this.$loading.show()
         let isshow = false
         this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh}).then(res=>{
-           let obj = res.signUrlData
-           for(let key in obj){
-               if( key==this.grInfo.zjhm){
-                   this.href  =  obj[key]
+           let qianziArr = res.signUrlData
+           qianziArr.forEach(item=>{
+               if(item.userNumber == this.grInfo.zjhm){
+                   this.href  =  item.signUrl
                    this.isLoad = false
                    isshow =true
                }
-           }
+           })
+         
            if(!isshow){
                this.$message.error('您没有相关业务信息')
                this.$router.repalce('/index')

@@ -383,7 +383,7 @@ export default {
                       }
                     }catch(e){}
                   }else if(zd.sm.items && zd.sm.items.length > 0){
-                    zd.sm.items.unshift({text: "请选择",value:''})
+                    zd.sm.items.unshift({text: "无",value:'无'})
                   }
                 }
                 //是否可编辑
@@ -666,7 +666,11 @@ export default {
         return false
       }
       this.$loading.show()
+      
       await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+
+      //将要签字的业务显示在印章管理员的页面
+      await  this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
       await this.saveFn(async () => {
         this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(async res=>{
           this.$loading.show()
@@ -723,13 +727,12 @@ export default {
 
     //监听输入框数据
     watchMoneyInput($event, fenzu_index){
-     
       this.tabArr.forEach(yq=>{
           if(yq.yqbt=='价格申报'){
             let jiage = 0
               yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
                   if(zd.zdzwmc!='开盘均价'){
-                    console.log('aaaa')
+                 
                     if(isNaN(parseFloat(zd.modelVal))){
                        
                     }else{
@@ -745,7 +748,7 @@ export default {
                     })
                   }
               })
-            }
+          }
       })
     },
      //监听片区点击事件

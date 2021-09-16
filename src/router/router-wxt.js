@@ -501,14 +501,6 @@ export default [ {
 		}
 	},
 	{
-		path: '/detailYuShou_wxt',
-		name: 'detailYuShou_wxt',
-		component: ( ) => import( '@/pages/detail/detailYuShou_wxt' ),
-		meta: {
-			auth: true
-		}
-	},
-	{
 		path: '/detail_dwgl',
 		name: 'detail_dwgl',
 		component: ( ) => import( '@/pages/detail/detail_dwgl' ),

@@ -45,7 +45,8 @@
 									    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号"  disabled v-model="item.lh"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅面积" suffix="㎡" disabled v-model="item.zzmj"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅建面均价" suffix="元" disabled v-model="item.pzzzjj	"  auto-grow clearable></bit-input></v-col>
-									
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="住宅价格最大折扣" v-model='item.zzjgzkyhqk' :items="youhui" item-text="text" item-value="value" :disabled="!canEdit"  clearable></bit-select></v-col>
+										
 									</v-row>
 								</v-card-text>
 							</v-card>
