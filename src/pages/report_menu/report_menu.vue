@@ -68,7 +68,8 @@ export default {
           param: "1220"
         },
       ],
-      link: "http://yancheng.bit-service.com:8082/ii-ui/export/downloadTableFile?parameter=",
+      // link: "http://yancheng.bit-service.com:8082/ii-ui/export/downloadTableFile?parameter=",
+      link:`${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`,
       qxList: [],
       qx: '',
       startTime: "",
