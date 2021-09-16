@@ -77,7 +77,7 @@ export default {
   name: 'fund_supervision',
   data: () => ({
     versionType: window.baseConfig.versionType,
-    zt: 1,
+    zt: 0,
     yewuItems: [],
     searchData: "",
     pageInfo: {
