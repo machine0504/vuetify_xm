@@ -88,7 +88,7 @@
 								<div class="bit-title">
 									<bit-title title="销售企业">
 										<template slot="btn">
-											<v-btn title="添加" v-if='canEdit' class="add-btn px-0 " depressed text color="primary" @click="xsqyAddFn(zh)"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+											<v-btn title="添加" v-if='canEdit' class="add-btn px-0 " depressed text color="primary" @click="xsqyAddFn(zh,index)"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 										</template>
 									</bit-title>
 								</div>
@@ -254,10 +254,10 @@ export default {
 			this.$forceUpdate();
 		},
 		//销售企业添加
-		xsqyAddFn(zh){
-			if(zh.zhdjdydm==''||zh.zhdjdydm==null){
-                zh.zhdjdydm =  this.$bit.uuid()
-			}
+		xsqyAddFn(zh,index){
+			
+			this.$emit('zhdjdydm',index)
+			
 			this.data.jd_gr.push({
 			xsfs:'自销',
 			dwqch:'',

@@ -667,28 +667,30 @@ export default {
       }
 
       //价格会商需要计算开盘均价
-      if(this.ymms=='价格会商'){
-        let jiage = 0
-        let zzmj = 0
-        this.data.jd_f.zhlist.forEach(item=>{
-           zzmj = zzmj + item.zzmj
-           jiage = item.zzmj * item.pzzzjj +jiage
-        })
-        jiage = jiage/zzmj
-        if(this.data.jd_f.zhlist[0].sumkaipanjia != jiage){
-            this.$message.error('根据填写的信息开盘均价应为'+jiage)
-           return false
-        }
-      }
+      // if(this.ymms=='价格会商'){
+      //   let jiage = 0
+      //   let zzmj = 0
+      //   this.data.jd_f.zhlist.forEach(item=>{
+      //      zzmj = zzmj + item.zzmj
+      //      jiage = item.zzmj * item.pzzzjj +jiage
+      //   })
+      //   jiage = jiage/zzmj
+      //   if(this.data.jd_f.zhlist[0].sumkaipanjia != jiage){
+      //       this.$message.error('根据填写的信息开盘均价应为'+jiage)
+      //      return false
+      //   }
+      // }
       this.$loading.show()
       
       await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
 
       //将要签字的业务显示在印章管理员的页面
-     
+      this.$loading.show()
       await this.saveFn(async () => {
+
         await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
         await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}).then(async qianzhang=>{
+          this.$loading.show()
           if(qianzhang.isExist){
              if(qianzhang.signData.isFinish){
                await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
@@ -713,6 +715,7 @@ export default {
             // }
 				  }
           await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
+            this.$loading.show()
             if(res.type=='fail'){
                 this.$message.error(res.data)
             }else{
