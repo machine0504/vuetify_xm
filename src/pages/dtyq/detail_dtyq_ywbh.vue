@@ -148,6 +148,7 @@
                                     :clearable="zd.sm.clearable"
                                     :disabled="zd.sm.disabled"
                                     :items="zd.sm.items"
+                                    @change="selectchange(zd,fenzu_index)"
                                     :itemText="zd.sm.itemText"
                                     :itemValue="zd.sm.itemValue"
                                     :required='zd.sm.required'
@@ -285,13 +286,24 @@ export default {
       formRules,
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
       yqcanedit:0,
+      pianqu:[],
+      zipianqu:[],
+      jiedaoArr:[],
     };
   },
   async created() {
       
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
-        
+        //获取片区
+        await this.$http.get('/v2/business/redis/getAreaInfo').then(res=>{
+          this.pianqu = res.data
+          this.pianqu.unshift({key: "无",value:'无'})
+        })
+        //获取街道
+        await this.$http.get('/v2/business/redis/getStreetInfo').then(res=>{
+        this.jiedaoArr = res
+        })
         await this.getYwData()
         await this.getYwdy(async ()=>{
          await this.getdayq(async ()=>{
@@ -315,7 +327,6 @@ export default {
 					reslove()
 				})
 			})
-			
 		},
     //获取动态页签
     getdayq(callback) {
@@ -349,12 +360,30 @@ export default {
                   if (zd.sm.items && zd.sm.items.length == 0) {
                   //给所有字典下拉添加一个请选择的空选项
                     try{
-                      let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
-                      items.unshift({dickey: "请选择",dicvalue:''})
-                      zd.sm.items = items
+                      if(zd.sm.zd=='pianqu'){
+                        zd.sm.items = this.pianqu
+                      }else if(zd.sm.zd=='zipianqu'){
+                        let zipq = this.data.pq.split('/')[0] 
+                        this.pianqu.forEach(item=>{
+                          if(item.key == zipq){
+                               zd.sm.items = item.children
+                          }
+                        })
+                      }else if(zd.sm.zd=='jiedao'){
+                        this.jiedaoArr(item=>{
+                          if(item.value==this.data.jd_f.qx){
+                             zd.sm.items = item.children
+                          }
+                        })
+                      }
+                      else{
+                          let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
+                          items.unshift({dickey: "无",dicvalue:'无'})
+                          zd.sm.items = items
+                      }
                     }catch(e){}
                   }else if(zd.sm.items && zd.sm.items.length > 0){
-                    zd.sm.items.unshift({text: "请选择",value:''})
+                    zd.sm.items.unshift({text: "无",value:'无'})
                   }
                 }
                 //是否可编辑
@@ -417,7 +446,7 @@ export default {
         this.tabArrCopy = JSON.parse(JSON.stringify(this.tabArr))
         queryInfo(this.data, this.tabArr);
         //赋值之后再添加rules
-       this.rulesInit()
+        this.rulesInit()
         this.ifShow = false;
         this.$loading.hide();
         if (callback) {
@@ -490,6 +519,20 @@ export default {
         this.data.jd_f.sheng = 500000
         this.data.jd_f.shi = 500000
         this.data.jd_f.qx = data.qx;
+        this.jiedaoArr.forEach(item=>{
+            if(item.value==data.qx){
+                this.tabArr.forEach((yq)=>{
+                  yq.fzxxList.forEach(fz=>{
+                    fz.ziduanList.forEach(zd=>{
+                      if(zd.sm.zd=='jiedao'){
+                        console.log(zd)
+                        zd.sm.items = item.children
+                      }
+                    })
+                  })
+                })
+            }
+          })
       }else{
         this.data.jd_f.sheng = data.sheng;
         this.data.jd_f.shi = data.shi;
@@ -623,7 +666,11 @@ export default {
         return false
       }
       this.$loading.show()
+      
       await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+
+      //将要签字的业务显示在印章管理员的页面
+      await  this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
       await this.saveFn(async () => {
         this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(async res=>{
           this.$loading.show()
@@ -680,13 +727,12 @@ export default {
 
     //监听输入框数据
     watchMoneyInput($event, fenzu_index){
-     
       this.tabArr.forEach(yq=>{
           if(yq.yqbt=='价格申报'){
             let jiage = 0
               yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
                   if(zd.zdzwmc!='开盘均价'){
-                    console.log('aaaa')
+                 
                     if(isNaN(parseFloat(zd.modelVal))){
                        
                     }else{
@@ -702,8 +748,27 @@ export default {
                     })
                   }
               })
-            }
+          }
       })
+    },
+     //监听片区点击事件
+    selectchange(zd,fenzu_index){
+         if(zd.zdzwmc=='片区'){
+             this.pianqu.forEach(item=>{
+               if(item.key==zd.modelVal){
+                 this.zipianqu = item.children
+               }
+             })
+              this.tabArr.forEach(yq=>{
+                if(yq.yqbt=='项目'){
+                  yq.fzxxList[fenzu_index].ziduanList.forEach(item=>{
+                    if(item.zdzwmc=='子片区'){
+                      item.sm.items = this.zipianqu
+                    }
+                  })
+                }
+              })
+         }
     },
     //查询数据
     query(string,fenzu_index){

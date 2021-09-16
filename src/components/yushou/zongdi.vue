@@ -98,9 +98,9 @@
                     <bit-input label="其中住宅面积" disabled v-model="data.jd_f.zzmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input>
                   </v-col>
                  
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="其中住宅套数" disabled suffix="套数" v-model="data.jd_f.zzts" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
-                  </v-col>
+                  </v-col> -->
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="其中停车位面积" disabled v-model="data.jd_f.tcwmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input>
                   </v-col>
@@ -109,10 +109,10 @@
                     <bit-input label="其中停车位数量" disabled suffix="个" v-model="data.jd_f.tcwts" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="机动车停车位地面个数" suffix="个" disabled v-model="data.jd_f.jdctcwdmgs" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
+                    <bit-input label="机动车停车位室外不小于" suffix="个" disabled v-model="data.jd_f.jdctcwdmgs" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="机动车停车位地下个数" suffix="个" disabled v-model="data.jd_f.jdctcwdxgs" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
+                    <bit-input label="机动车停车位室内不小于" suffix="个" disabled v-model="data.jd_f.jdctcwdxgs" :rules="validateRules.mjRulesCanNull" maxlength="10" clearable></bit-input>
                   </v-col>
 <!--                 
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

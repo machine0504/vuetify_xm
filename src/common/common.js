@@ -2689,6 +2689,61 @@ const analyzeIDCard = (IDCard)=>{
 	return returnData;
 }
 
+//加减乘除 20210915
+const bitMath = {
+  //加法
+	addFn(a, b) {
+    let m, n, x;
+    try {
+      m = a.toString().split(".")[1].length;
+    } catch (e) {
+      m = 0;
+    }
+    try {
+      n = b.toString().split(".")[1].length;
+    } catch (e) {
+      n = 0;
+    }
+    x = Math.max(m, n);
+    const transform = (num) => +num.toFixed(x).toString().replace(".", "");
+    return (transform(+a) + transform(+b)) / 10 ** x;
+  },
+	// 减法
+  subFn(a, b) {
+    return this.addFn(a, -b);
+  },
+	// 乘法
+  mulFn(a, b) {
+    let x = 0,
+      a_str = a.toString(),
+      b_str = b.toString();
+    try {
+      x += a_str.split(".")[1].length;
+    } catch (e) {}
+    try {
+      x += b_str.split(".")[1].length;
+    } catch (e) {}
+
+    return (+a_str.replace(".", "") * +b_str.replace(".", "")) / 10 ** x;
+  },
+	// 除法
+  divFn(a, b) {
+    let x = 0,
+      y = 0,
+      a_str = a.toString(),
+      b_str = b.toString(),
+      a_mul = +a_str.replace(".", ""),
+      b_mul = +b_str.replace(".", "");
+    try {
+      x = a_str.split(".")[1].length;
+    } catch (e) {}
+    try {
+      y = b_str.split(".")[1].length;
+    } catch (e) {}
+    return (a_mul / b_mul) * 10 ** (y - x);
+  },
+}
+
 //修改的算法 20210602
 const canEditFn2 = (data,confirm,ywdy,modules,zd)=>{
 	//modules 取值：'hd','yd_f','jd_f','yd_ql','jd_ql','yd_gr','jd_gr','gh','ems','zjjg','yd_add_del','jd_add_del'
@@ -2869,6 +2924,7 @@ export default {
 	sfzable,
 	revokeFn,
 	analyzeIDCard,
+	bitMath,
 	canEditFn2,
 	bitDateFormat,
 	scanValidateFn

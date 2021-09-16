@@ -135,6 +135,7 @@
                                     :clearable="zd.sm.clearable"
                                     :disabled="zd.sm.disabled"
                                      :rules="zd.sm.rules"
+                                     @change="selectchange(zd,fenzu_index)"
                                     :items="zd.sm.items"
                                     :itemText="zd.sm.itemText"
                                     :itemValue="zd.sm.itemValue"
@@ -214,9 +215,21 @@ export default {
       data: { jd_gr: [], jd_f: {}, hd: {} },
       //动态页面页面路由
       dtyqRt:'',
+
+      pianqu:[],
+      zipianqu:[],
+      jiedaoArr:[],
+      isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
     };
   },
   async created() {
+    await this.$http.get('/v2/business/redis/getAreaInfo').then(res=>{
+        this.pianqu = res.data
+        this.pianqu.unshift({key: "无",value:'无'})
+    })
+    await this.$http.get('/v2/business/redis/getStreetInfo').then(res=>{
+        this.jiedaoArr = res
+    })
     this.init();
   },
   methods: {
@@ -267,14 +280,21 @@ export default {
                   if (zd.sm.items && zd.sm.items.length == 0) {
                   //给所有字典下拉添加一个请选择的空选项
                     try{
-                      let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
-                      items.unshift({dickey: "请选择",dicvalue:''})
-                      zd.sm.items = items
+                      if(zd.sm.zd=='pianqu'){
+                         zd.sm.items = this.pianqu
+                      }else if(zd.sm.zd=='jiedao'){
+
+                      }
+                      else{
+                          let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
+                          items.unshift({dickey: "无",dicvalue:'无'})
+                          zd.sm.items = items
+                      }
                     }catch(e){
                       console.log(zd)
                     }
                   }else if(zd.sm.items && zd.sm.items.length > 0){
-                    zd.sm.items.unshift({text: "请选择",value:''})
+                    zd.sm.items.unshift({text: "无",value:'无'})
                   }
                 }
                 if (zd.sm.disabled == "!canEdit") {
@@ -370,7 +390,23 @@ export default {
        if(this.isChongQing){
         this.data.jd_f.sheng = 500000
         this.data.jd_f.shi = 500000
-        this.data.jd_f.qx = data.qx;
+        this.data.jd_f.qx = data.qx
+        console.log(data)
+        this.jiedaoArr.forEach(item=>{
+            if(item.value==data.qx){
+                this.tabArr.forEach((yq)=>{
+                  yq.fzxxList.forEach(fz=>{
+                    fz.ziduanList.forEach(zd=>{
+                      if(zd.sm.zd=='jiedao'){
+                        console.log(zd)
+                        zd.sm.items = item.children
+                      }
+                    })
+                  })
+                })
+            }
+          })
+        
       }else{
         this.data.jd_f.sheng = data.sheng;
         this.data.jd_f.shi = data.shi;
@@ -501,7 +537,25 @@ export default {
       });
     },
 
-    //价格会商监听输入金额方法
+    //监听片区点击事件
+    selectchange(zd,fenzu_index){
+         if(zd.zdzwmc=='片区'){
+             this.pianqu.forEach(item=>{
+               if(item.key==zd.modelVal){
+                 this.zipianqu = item.children
+               }
+             })
+              this.tabArr.forEach(yq=>{
+                if(yq.yqbt=='项目'){
+                  yq.fzxxList[fenzu_index].ziduanList.forEach(item=>{
+                    if(item.zdzwmc=='子片区'){
+                      item.sm.items = this.zipianqu
+                    }
+                  })
+                }
+              })
+         }
+    },
   
     query(string,fenzu_index){
       if(string=='jzgcsgxkzh'){

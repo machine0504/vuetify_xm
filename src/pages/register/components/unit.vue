@@ -71,7 +71,7 @@
             @click="sendCode"
           >{{noteCodeText}}</v-btn>
         </v-col>
-        <v-col cols="12" sm="6" v-if="!baoji">
+        <v-col cols="12" sm="6" v-if="!baoji&&chongqing">
           <v-text-field
             dense
             prepend-icon="mdi-wechat"
@@ -198,7 +198,8 @@ export default {
       smrz_uuid:"",
       smrz_auth:"",
       //宝鸡 不需要注册微信号
-      baoji:false
+      baoji:false,
+      chongqing:false,
     };
   },
   computed: {
@@ -230,6 +231,11 @@ export default {
           this.baoji=true
         }else{
           this.baoji=false
+        }
+         if(window.baseConfig.versionType.indexOf('重庆')!==-1){
+          this.chongqing=false
+        }else{
+          this.chongqing=true
         }
   },
   methods: {

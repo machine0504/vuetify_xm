@@ -388,7 +388,7 @@
 									<v-card outlined>
 										<v-card-text class="pa-1 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="幢号" v-model="zh.lh"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEditFn()" auto-grow label="幢号" v-model="zh.lh"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="幢坐落" v-model="zh.zl"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled uppercase auto-grow label="幢监管资金" suffix="元" v-model="zh.jgzjzje"></bit-input>
@@ -774,11 +774,11 @@ export default {
 						grxx: [
 							{
 								grlb: '法定代表人',
-								grqch: this.dwinfoData.fddbr.grqch,
-								zjhm: this.dwinfoData.fddbr.zjhm,
-								zjlb: this.dwinfoData.fddbr.zjlb,
-								lxdh: this.dwinfoData.fddbr.lxdh,
-								wxno: this.dwinfoData.fddbr.wxno
+								grqch: this.dwinfoData.fddbr?this.dwinfoData.fddbr.grqch:'',
+								zjhm: this.dwinfoData.fddbr?this.dwinfoData.fddbr.zjhm:'',
+								zjlb: this.dwinfoData.fddbr?this.dwinfoData.fddbr.zjlb:'',
+								lxdh: this.dwinfoData.fddbr?this.dwinfoData.fddbr.lxdh:'',
+								wxno: this.dwinfoData.fddbr?this.dwinfoData.fddbr.wxno:'',
 							},
 							{
 								grlb: '代理人',

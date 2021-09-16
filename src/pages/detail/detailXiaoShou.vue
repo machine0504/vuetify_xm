@@ -255,6 +255,11 @@ export default {
 					this.ywxh = res.ywxh;
 					this.ywbh = res.ywbh;
 					this.ywData  =  res
+					try{
+                        this.ywData.jd_f.fpq = this.ywData.jd_f.pq.split('/')[0]
+					    this.ywData.jd_f.zpq = this.ywData.jd_f.pq.split('/')[1]
+					}catch(e){}
+					
                     console.log('aaaaa')
 					//开发企业页签数据处理
 					let showfzr = false
@@ -359,6 +364,10 @@ export default {
 
 			//先生成需要签名的文件
 			await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+
+			
+			//将要签字的业务显示在印章管理员的页面
+			await  this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.$route.query.ywbh,ywsfxyqz:'是'})
 			this.saveFn(()=>{
 				this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(async res=>{
 					this.$loading.show()
@@ -415,29 +424,48 @@ export default {
 				this.Step = 9
 				return false
 			}
-			if(!this.$refs.wuyefuwu.validate()){
-                this.$message.error('请将物业服务相关信息填写完成')
-				this.$loading.hide()
-				this.Step = 11
-				return false
-			}
+			// if(!this.$refs.wuyefuwu.validate()){
+            //     this.$message.error('请将物业服务相关信息填写完成')
+			// 	this.$loading.hide()
+			// 	this.Step = 11
+			// 	return false
+			// }
 
             this.$refs.xiaoshou.savexiaoshou()
 			this.$refs.wuyefuwu.savewuye()
 
 			//修改物业费用
-            
-			await this.$refs.dyqk.saveYsxkdyxxFn().then(async res=>{
-				await this.$api.saveData(this.ywData).then(async res => {
-					if(typeof callback === "function"){
-						callback()
-					}
-					else{
-						this.ifShow = true
-						this.init()
-					}
-				})
-			})
+      await this.$api.saveData(this.ywData).then(async res => {
+      	let httpArr = [];
+      	if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxHttp){
+      		httpArr.push(this.$refs.dyqk.saveYsxkdyxxHttp())
+      	}
+      	if(this.$refs.zjjg&&this.$refs.zjjg.saveYsxkzjjgHttp){
+      		httpArr.push(this.$refs.zjjg.saveYsxkzjjgHttp())
+      	}
+      	if(httpArr.length>0){
+      		this.$http.all(httpArr).then(async resArr=>{
+      			if(typeof callback === "function"){
+      				callback()
+      			}else{
+      				this.ifShow = true
+      				this.init()
+      			}
+      		}).catch(async err=>{
+      			await this.$loading.hide();
+      		})
+      	}else{
+      		if(typeof callback === "function"){
+      			callback()
+      		}else{
+      			this.ifShow = true
+      			this.init()
+      		}
+      	}				
+      })
+			
+			
+			
 			
 			 
 		},

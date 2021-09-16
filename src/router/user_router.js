@@ -125,4 +125,10 @@ export default [{
   name: 'bdcselect',
   component: () => import('../pages/bdcselect/index')
 },
+//重庆人脸识别
+{
+  path: '/faceiframe',
+  name: 'faceiframe',
+  component: () => import('../pages/qzsign/faceiframe')
+},
 ]

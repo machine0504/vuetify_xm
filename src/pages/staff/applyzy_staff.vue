@@ -1062,68 +1062,71 @@ export default {
 		//2.与获取签名附件的对比
 		//现在 签名无法区分将登已登……
 		async verifySignatureFn(callback){
-			//先获取最新的附件
-			await this.$api.getZjList({ywbh: `${this.ywbh}`}).then(async res=>{
-				let index = res.total.findIndex(val=>{return val.wjmc=='电子签名'})
-				let fjList = index!=-1?res.total[index].uploadList:[]
-				let verifyYD = [];
-				let verifyJD = [];
-				let hasYDdlr = false;
-				let hasJDdlr = false;
-				//代理人的判断
-				this.modulesData.zjr.forEach(zjr=>{
-					if(zjr.zjrlb.indexOf('已登')!=-1&&zjr.zjrlb.indexOf('代理人')!=-1){
-						hasYDdlr = true;
-						verifyYD.push(Object.assign({sfqm:'否'},zjr));
-					}
-					if(zjr.zjrlb.indexOf('将登')!=-1&&zjr.zjrlb.indexOf('代理人')!=-1){
-						hasJDdlr = true;
-						verifyJD.push(Object.assign({sfqm:'否'},zjr));
-					}
-				})
-				//获取已登 权利人 有代理人或者是单位就不加了
-				if(!hasYDdlr){
-					this.modulesData.yd_gr.forEach(yd=>{
-						if(yd.qllb==this.ywdy.hddy.hdczqllb&&this.$bit.isGRFn(yd.zjlb)){
-							verifyYD.push(Object.assign({sfqm:'否'},yd));
-						}
-					})
-				}
-				//获取将登 权利人 有代理人或者是单位就不加了
-				if(!hasJDdlr){
-					this.modulesData.jd_gr.forEach(jd=>{
-						if(jd.qllb==this.ywdy.hddy.hdczqllb&&this.$bit.isGRFn(jd.zjlb)){
-							verifyYD.push(Object.assign({sfqm:'否'},jd));
-						}
-					})
-				}
-				//判断是否签名
-				verifyYD.forEach(yd=>{
-					for (let qm of fjList) {
-						if(yd.grqch==qm.czzt&&yd.zjhm==qm.czztdm){
-							yd.sfqm = '是';
-							break;
-						}
-					}
-				})
-				verifyJD.forEach(jd=>{
-					for (let qm of fjList) {
-						if(jd.grqch==qm.czzt&&jd.zjhm==qm.czztdm){
-							jd.sfqm = '是';
-							break;
-						}
-					}
-				})
-				if(verifyYD.findIndex(val=>{return val.sfqm!='是'})!=-1||verifyJD.findIndex(val=>{return val.sfqm!='是'})!=-1){
-					console.log(fjList,verifyYD,verifyJD)
-					await this.$loading.hide();
-					await this.$confirm('还有人员没有签字!', [{text: '知道了'}]);
-				}else{
-					if(callback){
-						callback();
-					}
-				}
-			})
+			if(callback){
+				callback();
+			}
+			// //先获取最新的附件
+			// await this.$api.getZjList({ywbh: `${this.ywbh}`}).then(async res=>{
+			// 	let index = res.total.findIndex(val=>{return val.wjmc=='电子签名'})
+			// 	let fjList = index!=-1?res.total[index].uploadList:[]
+			// 	let verifyYD = [];
+			// 	let verifyJD = [];
+			// 	let hasYDdlr = false;
+			// 	let hasJDdlr = false;
+			// 	//代理人的判断
+			// 	this.modulesData.zjr.forEach(zjr=>{
+			// 		if(zjr.zjrlb.indexOf('已登')!=-1&&zjr.zjrlb.indexOf('代理人')!=-1){
+			// 			hasYDdlr = true;
+			// 			verifyYD.push(Object.assign({sfqm:'否'},zjr));
+			// 		}
+			// 		if(zjr.zjrlb.indexOf('将登')!=-1&&zjr.zjrlb.indexOf('代理人')!=-1){
+			// 			hasJDdlr = true;
+			// 			verifyJD.push(Object.assign({sfqm:'否'},zjr));
+			// 		}
+			// 	})
+			// 	//获取已登 权利人 有代理人或者是单位就不加了
+			// 	if(!hasYDdlr){
+			// 		this.modulesData.yd_gr.forEach(yd=>{
+			// 			if(yd.qllb==this.ywdy.hddy.hdczqllb&&this.$bit.isGRFn(yd.zjlb)){
+			// 				verifyYD.push(Object.assign({sfqm:'否'},yd));
+			// 			}
+			// 		})
+			// 	}
+			// 	//获取将登 权利人 有代理人或者是单位就不加了
+			// 	if(!hasJDdlr){
+			// 		this.modulesData.jd_gr.forEach(jd=>{
+			// 			if(jd.qllb==this.ywdy.hddy.hdczqllb&&this.$bit.isGRFn(jd.zjlb)){
+			// 				verifyYD.push(Object.assign({sfqm:'否'},jd));
+			// 			}
+			// 		})
+			// 	}
+			// 	//判断是否签名
+			// 	verifyYD.forEach(yd=>{
+			// 		for (let qm of fjList) {
+			// 			if(yd.grqch==qm.czzt&&yd.zjhm==qm.czztdm){
+			// 				yd.sfqm = '是';
+			// 				break;
+			// 			}
+			// 		}
+			// 	})
+			// 	verifyJD.forEach(jd=>{
+			// 		for (let qm of fjList) {
+			// 			if(jd.grqch==qm.czzt&&jd.zjhm==qm.czztdm){
+			// 				jd.sfqm = '是';
+			// 				break;
+			// 			}
+			// 		}
+			// 	})
+			// 	if(verifyYD.findIndex(val=>{return val.sfqm!='是'})!=-1||verifyJD.findIndex(val=>{return val.sfqm!='是'})!=-1){
+			// 		console.log(fjList,verifyYD,verifyJD)
+			// 		await this.$loading.hide();
+			// 		await this.$confirm('还有人员没有签字!', [{text: '知道了'}]);
+			// 	}else{
+			// 		if(callback){
+			// 			callback();
+			// 		}
+			// 	}
+			// })
 		}
 	}
 };

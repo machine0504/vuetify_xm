@@ -29,7 +29,7 @@
                 <add-ress key="" :edit="false" :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}" @areaChange="areaChangeFn"></add-ress>
                 <v-row class="pa-0 ma-0">
                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="开发处项目建档编号" disabled v-model='data.jd_f.xmbh' clearable auto-grow></bit-input>
+                    <bit-input label="预售项目建档通知书项目编号" disabled v-model='data.jd_f.xmbh' clearable auto-grow></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="用地规划许可证号码" disabled v-model='data.jd_f.jsydghxkzh'  clearable auto-grow></bit-input>
@@ -76,7 +76,10 @@
               <v-card-text class="pa-2 pb-3 pt-1">
                 <v-row class="pa-0 ma-0">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="片区" disabled v-model="data.jd_f.pq" clearable></bit-input>
+                    <bit-input label="片区" disabled v-model="data.jd_f.fpq" clearable></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input label="子片区" disabled v-model="data.jd_f.zpq" clearable></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="商圈" disabled :items="cqsq" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.sq"></bit-input>
@@ -96,10 +99,10 @@
                   </v-col>
                   <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="绿地率" disabled suffix="%" v-model="data.jd_f.ldl" clearable></bit-input>
-                  </v-col>
+                  </v-col>-->
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="海绵城市规划条件" disabled v-model='data.jd_f.hmcsghtj'  clearable></bit-input>
-                  </v-col> -->
+                  </v-col> 
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="是否数字化建造试点" disabled  v-model='data.jd_f.sfszhjzsd'  :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"   clearable></bit-input>
                   </v-col>
@@ -111,6 +114,9 @@
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="装配式建筑比例" disabled suffix="%" v-model="data.jd_f.zpsjzbl" clearable></bit-input>
+                  </v-col>
+                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input label="是否为绿色生态小区" disabled    :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"   clearable></bit-input>
                   </v-col>
                 </v-row>
               </v-card-text>
