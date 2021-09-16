@@ -118,7 +118,7 @@ export default {
             })
             this.$api.saveData(data).then(async res => {
                 this.$loading.show()
-                this.$api.submitData({hdxh:21417,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                this.$api.submitData({hdxh:21416,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                     this.$loading.hide()
                     this.$message.success('审核成功')
                     this.showdio = false

@@ -60,6 +60,7 @@ export default {
             ],
 			listData:[],
 			isChongQing: window.baseConfig.versionType.indexOf('重庆')!=-1,
+		    grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 		};
 	},
 	created() {
@@ -77,8 +78,83 @@ export default {
 		pullLoadingFn(){
             console.log(1)
 		},
-		qianzi(item){
-
+		async isfinsh(callback,ywbh){
+            
+		},
+		async qianzi(item){
+			
+			
+			//获取电子签章状态
+			await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh}).then(async qianzhang=>{
+                if(qianzhang.isExist){
+					//如果签章状态是完成，就调取签章文件下载接口，签章文件电子调取企业key接口
+                    if(qianzhang.signData.isFinish){
+						await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:item.ywbh},{bitload:false})
+                        await this.$http.post('/jgdzqz/update/data',{ywbh:item.ywbh})
+						
+					}
+				
+				}
+				this.$http.post('adiAllPost/dsj-dzyq-ckqyKey',{ywbh:item.ywbh,tyshxydm:this.grInfo.dwinfo.zjhm}).then(qiyekey=>{
+					if(qiyekey.isExist=='true'){
+                        if(qiyekey.sealKey.sfbz=='是'){
+                           this.$message.success('该业务已经签章完毕')
+						}else{
+							//获取签章任务的地址
+							this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:item.ywbh,signusertype:2,zjhmList:this.grInfo.zjhm}).then(async people=>{
+                                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:item.ywbh,flowId:people.flowId})
+								let isshow = false
+								people.signUrlData.forEach(item=>{
+									if(item.userNumber == this.grInfo.zjhm){
+										isshow =true
+									}
+								})
+								if(isshow){
+									this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+								}else{
+									this.$message.success('该业务已被其他签章管理员受理')
+								}
+							})
+						}
+					}else{
+						if(qianzhang.isExist){
+							this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:item.ywbh,signusertype:2,zjhmList:this.grInfo.zjhm}).then(async people=>{
+                                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:item.ywbh,flowId:people.flowId})
+								let isshow = false
+								people.signUrlData.forEach(item=>{
+									if(item.userNumber == this.grInfo.zjhm){
+										isshow =true
+									}
+								})
+								if(isshow){
+									this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+								}else{
+									this.$message.success('该业务已被其他签章管理员受理')
+								}
+							})
+						}else{
+							this.$http.post('/jgdzqz/tlbcdzqzQyKey',{ywbh:item.ywbh,tyshxydm:this.grInfo.dwinfo.zjhm,certinfo:this.grInfo.zjhm}).then(baocunkey=>{
+								this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:item.ywbh,signusertype:2,zjhmList:this.grInfo.zjhm}).then(async people=>{
+									await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:item.ywbh,flowId:people.flowId})
+									let isshow = false
+									people.signUrlData.forEach(item=>{
+										if(item.userNumber == this.grInfo.zjhm){
+											isshow =true
+										}
+									})
+									if(isshow){
+										this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+									}else{
+										this.$message.success('该业务已被其他签章管理员受理')
+									}
+							    })
+							})
+						}
+					}
+				})
+					
+			})
+		   
 		},
 
 	}

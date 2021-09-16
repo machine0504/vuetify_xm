@@ -58,7 +58,7 @@
                     <td :colspan="headers.length">
                         <div class='zhuang-box'>
                             <v-btn v-for="(i,index) in item.zh1" :key="index+'ceshi'" class="mb-1 ml-2 mt-1 bit-table-2-btn" @click='checkitem(item,index)' color="primary">
-                                {{i.lh}}<v-icon v-if='i.check==2' style="width: 10px; margin-left:5px">mdi-check</v-icon>
+                                {{i.lh}}({{i.wylx}})<v-icon v-if='i.check==2' style="width: 10px; margin-left:5px">mdi-check</v-icon>
                         </v-btn>
                         </div>
                     </td>
@@ -113,6 +113,8 @@ export default {
 
             ywdy:null,
             xmmc:'',
+
+            wylx:"",
            
         }
     },
@@ -139,6 +141,7 @@ export default {
                 this.listDatatwo = item.zd
                 this.showtable = true
                 this.xmmc = item.jsydghxmmc
+                this.expanded = []
                 this.listDatatwo = this.listDatatwo.filter(val=>{val.uuid = this.$bit.uuid();val.checkselect=false;val.xmmc=this.xmmc; return val});
             }else{
                 this.$message.error('该项目下无宗地')
@@ -195,29 +198,45 @@ export default {
             }
         },
         showzhuang(item){
+           
             let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
             let i = this.listDatatwo.indexOf(item)
+            
             this.listDatatwo.forEach(item=>{
                     item.checkselect = false
             })
             this.listDatatwo[i].checkselect = true
+
             if(index!=-1){
-					this.expanded.splice(index,index>-1?1:0);
+				this.expanded.splice(index,index>-1?1:0);
             }else{
-                if(this.singleExpand){
-                    this.expanded = [];
-                    this.expanded.push(item);
-                
-                }else{
-                    this.expanded.push(item)
-                }	
+                this.expanded = []
+                this.expanded.push(item);
             }
         },
         checkitem(item,index){
-            console.log(index)
+           
             let i = this.listDatatwo.indexOf(item)
+             if(this.wylx==''){
+               this.wylx = this.listDatatwo[i].zh1[index].wylx
+            }
+            if(this.wylx!=this.listDatatwo[i].zh1[index].wylx){
+               this.$message.error('不同物业类型不能一起申请价格会商')
+               return false
+            }
             if(this.listDatatwo[i].zh1[index].check==2){
                 Vue.set(this.listDatatwo[i].zh1[index],"check",1);
+
+                //检测是否还有幢被选中
+                let show = true
+                this.listDatatwo[i].zh1.forEach(item=>{
+                    if(item.check==2){
+                        show = false
+                    }
+                })
+                if(show){
+                    this.wylx = ''
+                }
             }else{
                 Vue.set(this.listDatatwo[i].zh1[index],"check",2);
             }
