@@ -71,7 +71,7 @@
 							    src="../../assets/iconYanCheng.png"
 							    lazy-src="../../assets/loading.gif"
 							  ></v-img>
-							  <span class="icon-text">预购商品房预告转商品房所有权登记</span>
+							  <span class="icon-text">新购商品房办证(已预告)</span>
 							</v-col>
 						</template>
 						<template v-else>
