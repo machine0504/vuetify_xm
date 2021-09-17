@@ -42,7 +42,7 @@
               <bit-input auto-grow label="监管金额" v-model="item.jgje" disabled></bit-input>
             </v-col>
             <v-col cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="子账号余额" v-model="item.zzhye" disabled></bit-input>
+              <bit-input auto-grow label="子账号余额" v-model="item.zzhye" disabled suffix="元"></bit-input>
             </v-col>
             <v-col cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="合同状态" v-model="item.htzt" disabled></bit-input>
