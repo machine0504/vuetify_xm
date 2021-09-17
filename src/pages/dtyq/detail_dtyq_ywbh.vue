@@ -682,12 +682,12 @@ export default {
       // }
       this.$loading.show()
       
-      await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+    
 
       //将要签字的业务显示在印章管理员的页面
       this.$loading.show()
       await this.saveFn(async () => {
-
+        await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
         await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
         await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}).then(async qianzhang=>{
           this.$loading.show()
@@ -696,23 +696,6 @@ export default {
                await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
                await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
              }
-            //  this.$loading.show()
-            //    	await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh,},{bitload:false})
-            //     this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-            //       await this.$loading.hide();
-            //       await this.$message.success("提交成功!");
-            //       this.$bit.router.replace("/index");
-            //     })
-					  // }else{
-            //     let shareConfig={
-						// 							config1: `前往签字确认页面:`,
-						// 							config2: this.ymms,
-						// 							config11: '业务编号:',
-						// 							config22: this.$route.query.ywbh,
-						// 							config3: `请代理人使用APP应用扫描此二维码`
-						// 							}
-            //     this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.$route.query.ywbh}`,false)
-            // }
 				  }
           await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
             this.$loading.show()
