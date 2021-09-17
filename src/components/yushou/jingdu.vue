@@ -51,7 +51,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="施工单位" disabled v-model="jd.sgdw"   clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监理单位" disabled v-model="jd.jldw"   clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled  v-model="jd.zl" auto-grow clearable></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="所属项目期数" disabled v-model="jd.ssxmqs" :items="qishu" item-text="text" item-value="value"  clearable></bit-select></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所属项目期数" disabled v-model="jd.ssxmqs" :items="qishu" item-text="text" item-value="value"  clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="已建层数" v-model='jd.yjcs' disabled  auto-grow clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="现场情况说明" v-model='jd.xcqksm' disabled  auto-grow clearable></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="是否达到工程形象进度" v-model='jd.dqgcxxjd' disabled ></bit-input></v-col>

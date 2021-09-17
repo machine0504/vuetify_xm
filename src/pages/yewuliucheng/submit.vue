@@ -70,9 +70,19 @@ export default {
         },
     },
     watch:{
-        dialog(nval){
+        async dialog(nval){
             if(this.dialog==true){
                 this.showdio = this.dialog
+                this.$loading.show()
+                // await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
+                //     this.$loading.hide()
+                //     res.jd_f.zhlist.forEach(item=>{
+                //         this.twyxtpqzgj = item.twyxtpqzgj 
+                //         this.twyxtpqzgjdjsj =  item.twyxtpqzgjdjsj 
+                //         this.twyxtpqzgjxmmc=  item.twyxtpqzgjxmmc 
+                //         this.kgjgwyqk = item.kgjgwyqk 
+                //     })
+			    // })
             }
            
         },
