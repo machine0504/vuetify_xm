@@ -23,26 +23,25 @@ const pluginsFn = (versionType) => {
 					}).then((res) => {
 							return res.json();
 					}).then((res) => {
-						alert(res.data.access_token)
-							new window.axLib.AosFace({
-								token: res.data.access_token, // 获取paas token
-								realName: kycObj.grqch, // 用户真实姓名
-								idCardNo: kycObj.zjhm, // 身份证号码
-								callback: ({ description, openId, rncResult, serialNo }) => {
-									//人脸识别通过
-									if(rncResult==2){
-										let resobj = {
-											msg: '活体核验成功'
-										}
-										resolve(resobj)
-									}else{
-										let resobj = {
-											msg: description
-										}
-										reject(resobj)
+						new window.axLib.AosFace({
+							token: res.data.access_token, // 获取paas token
+							realName: kycObj.grqch, // 用户真实姓名
+							idCardNo: kycObj.zjhm, // 身份证号码
+							callback: ({ description, openId, rncResult, serialNo }) => {
+								//人脸识别通过
+								if(rncResult==2){
+									let resobj = {
+										msg: '活体核验成功'
 									}
-								}, // 回调函数
-							});
+									resolve(resobj)
+								}else{
+									let resobj = {
+										msg: description
+									}
+									reject(resobj)
+								}
+							}, // 回调函数
+						});
 					});
 				})
 			};
@@ -119,20 +118,20 @@ const pluginsFn = (versionType) => {
 				Vue.prototype.$message.error('请在app中分享')
 			}
 		},
-			//清除缓存
-			plugins.bitCacheClear = async () => {
-				return new Promise((resolve, reject) => {
-					if (window.CacheClear) {
-						window.CacheClear(res => {
-							resolve(res);
-						}, err => {
-							reject(err);
-						})
-					} else {
-						reject('window.CacheClear 不存在');
-					}
-				})
-			}
+		//清除缓存
+		plugins.bitCacheClear = async () => {
+			return new Promise((resolve, reject) => {
+				if (window.CacheClear) {
+					window.CacheClear(res => {
+						resolve(res);
+					}, err => {
+						reject(err);
+					})
+				} else {
+					reject('window.CacheClear 不存在');
+				}
+			})
+		}
 
 	}
 
@@ -661,43 +660,6 @@ const pluginsFn = (versionType) => {
 			})
 		}
 
-	}
-	//重庆
-	if(versionType.indexOf('重庆') != -1){
-		plugins.bitKyc = async (kycObj) => {
-			return new Promise((resolve, reject) => {
-				fetch("https://paasstandard.isigning.cn/gateway/paas-auth/oauth/token", {
-					method: "POST",
-					headers: {
-						"Content-Type": "application/x-www-form-urlencoded",
-						Authorization: "Basic Yml0LXNlcnZlcjoxMjM0NTY=",
-					},
-					body: "grant_type=aos_client_credentials",
-				}).then((res) => {
-						return res.json();
-				}).then((res) => {
-						new window.axLib.AosFace({
-							token: res.data.access_token, // 获取paas token
-							realName: kycObj.grqch, // 用户真实姓名
-							idCardNo: kycObj.zjhm, // 身份证号码
-							callback: ({ description, openId, rncResult, serialNo }) => {
-								//人脸识别通过
-								if(rncResult==2){
-									let resobj = {
-										msg: '活体核验成功'
-									}
-									resolve(resobj)
-								}else{
-									let resobj = {
-										msg: description
-									}
-									reject(resobj)
-								}
-							}, // 回调函数
-						});
-				});
-			})
-		};
 	}
 
 	//清除缓存

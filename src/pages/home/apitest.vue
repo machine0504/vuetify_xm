@@ -316,8 +316,7 @@ export default {
       }
     },
     test1() {
-      try {
-          window.bitPlugins.bitKyc({
+      window.bitPlugins.bitKyc({
           grqch: this.grqch, //姓名
           zjhm: this.Idcard, //身份证号
 		      options:this.options
@@ -334,13 +333,6 @@ export default {
         .catch((err) => {
           this.$message.error(err);
         });
-      } catch (error) {
-        alert(error)
-        alert(JSON.stringify(error))
-      }
-      // try{
-        
-      // }
     },
     test2() {
       window.bitPlugins
