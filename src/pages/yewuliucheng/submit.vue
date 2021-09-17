@@ -73,7 +73,7 @@ export default {
         async dialog(nval){
             if(this.dialog==true){
                 this.showdio = this.dialog
-                this.$loading.show()
+                
                 // await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 //     this.$loading.hide()
                 //     res.jd_f.zhlist.forEach(item=>{
