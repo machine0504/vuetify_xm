@@ -18,25 +18,25 @@
                       <bit-input disabled auto-grow label="交易时间" v-model="item.jysj"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="交易金额" v-model="item.jyje"></bit-input>
+                      <bit-input disabled auto-grow label="交易金额" suffix="元" v-model="item.jyje"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="利息金额" v-model="item.lxje"></bit-input>
+                      <bit-input disabled auto-grow label="利息金额" suffix="元" v-model="item.lxje"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input disabled auto-grow label="利息归属" v-model="item.lxgs"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="划转手续费" v-model="item.hzsxf"></bit-input>
+                      <bit-input disabled auto-grow label="划转手续费" suffix="元" v-model="item.hzsxf"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="实际交易金额" v-model="item.sjjyje"></bit-input>
+                      <bit-input disabled auto-grow label="实际交易金额" suffix="元" v-model="item.sjjyje"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input disabled auto-grow label="交易类型" v-model="item.jylx"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="子账号余额" v-model="item.zhye"></bit-input>
+                      <bit-input disabled auto-grow label="子账号余额" suffix="元" v-model="item.zhye"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input disabled auto-grow label="资金性质" v-model="item.sm"></bit-input>
