@@ -78,7 +78,7 @@
                                     <bit-input label="自留车位房号" v-model="zhuang.zlcwfh"   clearable auto-grow></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input label="自留车位建筑面积" v-model="zhuang.zlcwjzmj"   suffix ="㎡"   clearable auto-grow></bit-input>
+                                    <bit-input label="自留车位个数"   v-model="zhuang.zlcwgs"   suffix ="个"   clearable auto-grow></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-date label="自留车位期限" v-model="zhuang.zlcwqx"   clearable auto-grow :today="false"> </bit-date>

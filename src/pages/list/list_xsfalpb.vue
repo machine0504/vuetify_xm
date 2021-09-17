@@ -117,9 +117,12 @@ export default {
             jghs:['tdcb','jacb','yycb','yjsf','zxfy','qtfy','zzmj','pzzzjj','sqbajmdj','sqwqjmdj',
             'sqdjsj','ypysmj','twyxtpqzgj','twyxtpqzgjxmmc','twyxtpqzgjdjsj','kgjgwyqk','zzjgzkyhqk','syjgzkyhqk','bgjgzkyhqk','cwjgzkyhqk','gyjgzkyhqk','ccjgzkyhqk','qtjgzkyhqk'],
 
-            jdck:['sgxkzh','sgxkzh','yjcs','sjdw','sgdw','jldw','zl','ssxmqs','yjcs','xcqksm','dqgcxxjd',],
+            jdck:['sgxkzh','ghxkzh','yjcs','sjdw','sgdw','jldw','zl','ssxmqs','yjcs','xcqksm','dqgcxxjd',
+            'zpsjzbl','sfcpzfjf','jzjg1','kgrq','kprq','jgrq','jfsj'],
+            
+            jghsjsxm:['hmcsghtj','sfszhjzsd','zhxqdj','zpsjzbl',''],
 
-            jsxm:['kgrq','mqzjqs','jgrq']
+            jsxm:['kgrq','mqzjqs','jgrq'],
            
         }
     },
@@ -195,6 +198,9 @@ export default {
                         })
                         this.jghs.forEach(item=>{
                             zhuangobj[item] = objzhuang1[item]
+                        })
+                        this.jghsjsxm.forEach(item=>{
+                            data.jd_f[item] = obj1.jsxm[0][item]
                         })
 
                         let obj2 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jdkczxh,ywmcxh:21519})

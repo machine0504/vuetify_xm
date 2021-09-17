@@ -18,12 +18,12 @@
 							</v-card>
 						</div>
 						
-                        <div class='modules-div'>
+                        <!-- <div class='modules-div'>
                             <div class="bit-title"><bit-title title="价格"></bit-title></div>
 							<v-card outlined>
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
-										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="申报建面单价(元/平米)"    auto-grow clearable></bit-input></v-col> -->
+										
 									    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="土地成本" suffix="元/平米" disabled v-model="jiage.tdcb"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建安成本" suffix="元/平米" disabled v-model="jiage.jacb"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="运营成本" suffix="元/平米" disabled v-model="jiage.yycb"  auto-grow clearable></bit-input></v-col>
@@ -34,7 +34,7 @@
 									</v-row>
 								</v-card-text>
 							</v-card>
-						</div>
+						</div> -->
 
 						<div class='modules-div'>
                             <div class="bit-title"><bit-title title="幢-价格"></bit-title></div>

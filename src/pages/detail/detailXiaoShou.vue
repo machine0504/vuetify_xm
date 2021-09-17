@@ -79,12 +79,12 @@
 			 </div>
 			<!-- 6.销售计划 -->
 			<div class="pa-4 paddingbox" v-show="Step == 8">
-				<cqxsfa ref="xiaoshou" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
+				<cqxsfa ref="xiaoshou" @zhdjdydm='zhuangadd' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
 			</div>
 
 			<!-- 7.抵押 -->
 			<div class="pa-2 paddingbox" v-show="Step == 9">
-				<cqdyqk  ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData" :canEdit='canEdit'></cqdyqk>
+				<cqdyqk  ref="dyqk" @zhdjdydm='zhuangadd' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData" :canEdit='canEdit'></cqdyqk>
 			</div>
           
 			<!-- 8.预售资金监管 -->
@@ -362,39 +362,37 @@ export default {
 			// })
 			this.$loading.show()
 
-			//先生成需要签名的文件
-			await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+			
 
 			
 			//将要签字的业务显示在印章管理员的页面
-			await  this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.$route.query.ywbh,ywsfxyqz:'是'})
-			this.saveFn(()=>{
-				this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(async res=>{
-					this.$loading.show()
-					await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.$route.query.ywbh,flowId:res.flowId})
-					if(res.isJumpOther){
-                        if(res.isFinish){
-							this.$loading.show()
-							await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh,},{bitload:false})
-							this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
-								await this.$loading.hide();
-								await this.$message.success('提交成功!');
-								this.$bit.router.replace('/index');
-						    })
-						}else{
-							let shareConfig={
-								config1: `前往签字确认页面:`,
-								config2: '销售方案',
-								config11: '业务编号:',
-								config22: this.$route.query.ywbh,
-								config3: `请代理人使用APP应用扫描此二维码`
-								}
-							this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.$route.query.ywbh}`,false)
+			
+			this.saveFn(async ()=>{
+				//先生成需要签名的文件
+			    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+				await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+                
+				await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}).then(async qianzhang=>{
+					if(qianzhang.isExist){
+						if(qianzhang.signData.isFinish){
+							await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+							await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
 						}
-					}else{
 					}
 				})
-                
+
+				await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
+					if(res.type=='fail'){
+						this.$message.error(res.data)
+					}else{
+						this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+						await this.$loading.hide();
+						await this.$message.success("提交成功!");
+						this.$bit.router.replace("/index");
+						})
+					}
+				})
+				
 			})
 		},
 
@@ -463,11 +461,13 @@ export default {
       		}
       	}				
       })
-			
-			
-			
-			
-			 
+		},
+
+		zhuangadd(index){
+			if(this.ywData.jd_f.zhlist[index].zhdjdydm==''||this.ywData.jd_f.zhlist[index].zhdjdydm==null){
+				 	this.ywData.jd_f.zhlist[index].zhdjdydm =  this.$bit.uuid()
+			}
+		
 		},
 	}
 }
