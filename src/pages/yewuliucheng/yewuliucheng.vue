@@ -113,6 +113,7 @@
 		<submit :dialog='showsubmitbox' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitbox=false'></submit>
 		<submitjd :dialog='showsubmitJD' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitJD=false'></submitjd>
 		<submitjdtwo :dialog='showsubmitJDtwo' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitJDtwo=false'></submitjdtwo>
+		<submitjdthree :dialog='showsubmitJDthree' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitJDtwo=false'></submitjdthree>
 	</div>
 </template>
 
@@ -122,14 +123,16 @@
 	import TextAreaAutoComplete from '@/components/history/TextAreaAutoComplete'
     import submit from './submit.vue'
 	import submitjd from './submitjd.vue'
-  import submitjdtwo from './submitjdtwo.vue'
+    import submitjdtwo from './submitjdtwo.vue'
+	import submitjdthree from './submitjdthree.vue'
 	export default {
         name:'yewuliucheng',
 		components: {
 			TextAreaAutoComplete,
 			submit,
 			submitjd,
-			submitjdtwo
+			submitjdtwo,
+			submitjdthree
 		},
 		data: () => ({
 			versionType:window.baseConfig.versionType,
@@ -166,6 +169,7 @@
 			showsubmitbox:false,
 			showsubmitJD:false,
 			showsubmitJDtwo:false,
+			showsubmitJDthree:false,
 			submitywbh:"",
 
             ysxkzh:"",
@@ -364,7 +368,7 @@
     //打开审批对话框，数据预处理
     shenpi(item) {
 		this.submitywbh = item.ywbh
-		if(this.ywxh=='21417'){
+		if(this.ywxh=='21416'){
 			this.showsubmitbox = true
 			return false
 		}
@@ -374,6 +378,10 @@
 		}
 		if(this.ywxh=='21518'){
 			this.showsubmitJDtwo = true
+			return false
+		}
+		if(this.ywxh=='21519'){
+			this.showsubmitJDthree = true
 			return false
 		}
         this.yjnr = null;
