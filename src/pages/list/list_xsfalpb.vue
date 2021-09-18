@@ -114,11 +114,16 @@ export default {
             ywdy:null,
             xmmc:'',
 
-            jghs:['tdcb','jacb','yycb','yjsf','zxfy','qtfy','zzmj','pzzzjj','sqbajmdj','sqwqjmdj','sqdjsj','ypysmj','twyxtpqzgj','twyxtpqzgjxmmc','twyxtpqzgjdjsj','kgjgwyqk'],
+            jghs:['tdcb','jacb','yycb','yjsf','zxfy','qtfy','zzmj','pzzzjj','sqbajmdj','sqwqjmdj',
+            'sqdjsj','ypysmj','twyxtpqzgj','sfcpzfjf', 'twyxtpqzgjxmmc','twyxtpqzgjdjsj','kgjgwyqk', 'zpsjzbl',
+            'zzjgzkyhqk','syjgzkyhqk','bgjgzkyhqk','cwjgzkyhqk','gyjgzkyhqk','ccjgzkyhqk','qtjgzkyhqk'],
 
-            jdck:['sgxkzh','sgxkzh','yjcs','sjdw','sgdw','jldw','zl','ssxmqs','yjcs','xcqksm','dqgcxxjd',],
+            jdck:['sgxkzh','ghxkzh','yjcs','sjdw','sgdw','jldw','zl','ssxmqs','yjcs','xcqksm','dqgcxxjd',
+            'jzjg1','kgrq','kprq','jgrq','jfsj','kcsj'],
+            
+            jghsjsxm:['hmcsghtj','sfszhjzsd','zhxqdj','zpsjzbl',''],
 
-            jsxm:['kgrq','mqzjqs','jgrq']
+            jsxm:['kgrq','mqzjqs','jgrq'],
            
         }
     },
@@ -183,7 +188,7 @@ export default {
                                 zhuangobj = JSON.parse(JSON.stringify(item))
                             }
                         })
-                        let obj1 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jgshzxh,ywmcxh:21419})
+                        let obj1 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jgshzxh,ywmcxh:21410})
                         let objzhuang1 = {}
                         obj1.jsxm[0].zd.forEach(zd=>{
                             zd.zh1.forEach(zh=>{
@@ -195,8 +200,11 @@ export default {
                         this.jghs.forEach(item=>{
                             zhuangobj[item] = objzhuang1[item]
                         })
+                        this.jghsjsxm.forEach(item=>{
+                            data.jd_f[item] = obj1.jsxm[0][item]
+                        })
 
-                        let obj2 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jdkczxh,ywmcxh:21519})
+                        let obj2 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jdkczxh,ywmcxh:21510})
                         let objzhuang2 = {}
                         obj2.jsxm[0].zd.forEach(zd=>{
                             zd.zh1.forEach(zh=>{

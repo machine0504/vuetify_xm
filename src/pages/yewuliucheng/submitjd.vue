@@ -106,12 +106,19 @@ export default {
     },
     
     methods:{
-        refresh() {
+        async refresh() {
             this.$loading.show()
+             await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
+                    this.$loading.hide()
+                    res.jd_f.zhlist.forEach(item=>{
+                        this.xcqksm = item.xcqksm 
+                        this.dqgcxxjd = item.dqgcxxjd 
+                    })
+			    })
             this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
                 this.$loading.hide()
                 res.total.forEach(item=>{
-                    if(item.wjmc=='现场勘察照片'){
+                    if(item.wjmc=='楼栋图片'){
                          this.imgSrcArr = item.uploadList
                     }
                 })
@@ -177,15 +184,17 @@ export default {
             })
             this.$loading.show()
             //这里
-            await this.$api.queryhtpage({ywbh:this.ywbh})
+          
             this.$api.saveData(data).then(async res => {
+                await this.$api.queryhtpage({ywbh:this.ywbh})
                 this.$loading.show()
                 this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-                    {ywbh:this.ywbh,fjwjbm:'5643',keyWord:'现场勘察人01',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
+                    {ywbh:this.ywbh,addParentFileNum:['5643'],keyWord:'5643_现场勘察人01',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
                     .then(async res=>{
                         this.$loading.show()
                         await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})
                         if(res.isFinish){
+                            this.$loading.show()
                             await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh,},{bitload:false})
                             this.$api.submitData({hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                                 this.$loading.hide()

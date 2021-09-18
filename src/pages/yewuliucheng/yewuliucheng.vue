@@ -112,7 +112,7 @@
 		<!-- 特殊提交方式 -->
 		<submit :dialog='showsubmitbox' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitbox=false'></submit>
 		<submitjd :dialog='showsubmitJD' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitJD=false'></submitjd>
-		<submitjdtwo :dialog='showsubmitJDtwo' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitJDtwo=false'></submitjdtwo>
+	
 	</div>
 </template>
 
@@ -122,14 +122,15 @@
 	import TextAreaAutoComplete from '@/components/history/TextAreaAutoComplete'
     import submit from './submit.vue'
 	import submitjd from './submitjd.vue'
-  import submitjdtwo from './submitjdtwo.vue'
+	import qianziqianzhang from './qianzhang.js'
+    
 	export default {
         name:'yewuliucheng',
 		components: {
 			TextAreaAutoComplete,
 			submit,
 			submitjd,
-			submitjdtwo
+		
 		},
 		data: () => ({
 			versionType:window.baseConfig.versionType,
@@ -165,11 +166,37 @@
 			//特殊提交判断符
 			showsubmitbox:false,
 			showsubmitJD:false,
-			showsubmitJDtwo:false,
+			
 			submitywbh:"",
 
             ysxkzh:"",
 			ysxkzbz:'',
+
+            //重庆签字签章配置数据
+			qianzhangkeywordArr:[
+
+				//价格会商
+				{ywxh:21418,
+				addParentFileNum:['5642'],
+				keyWord:'5642_重庆市房地产交易中心价格备案表单位盖章'},
+				//进度查勘
+				{ywxh:21518,
+				addParentFileNum:['5643'],
+				keyWord:'5643_现场勘察人02'},
+				{ywxh:21519,
+				addParentFileNum:['5643'],
+				keyWord:'5643_勘察记录表单位盖章'},
+                //预售方案
+				{ywxh:21132,
+				addParentFileNum:['3483'],
+				keyWord:'3483_审查人'},
+				{ywxh:21133,
+				addParentFileNum:['3483'],
+				keyWord:'3483_审核人'},
+				{ywxh:21134,
+				addParentFileNum:['3483','5638'],
+				keyWord:'3483_批准人,5638_预售方案监管部门盖章'},
+			]
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -235,8 +262,11 @@
                 })
 			},
 			//提交  
-			tijiao(item) {
+			async tijiao(item) {
 				//这里加一个预售许可受理步骤的特殊提交
+				  if(this.ywxh==21417){
+                       await this.$api.queryhtpage({ywbh:item.ywbh})
+				  }
 				  if(this.ywxh==15782){
                     if(this.$refs.form.validate()){
 						this.$loading.show()
@@ -252,7 +282,28 @@
 					}else{
 					    this.$message.error('意见内容和预售许可证号不能为空')
 					}
-				  }else{
+				  }else if(this.ywxh=='21418'||this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21132'||this.ywxh=='21133'||this.ywxh=='21134'){
+					  this.$loading.show()
+					  let qianzhangobj = {}
+					  this.qianzhangkeywordArr.forEach(item=>{
+						  if(item.ywxh==this.ywxh){
+							  qianzhangobj = item
+						  }
+					  })
+					  qianziqianzhang(item.ywbh,qianzhangobj.addParentFileNum,qianzhangobj.keyWord,()=>{
+						  this.$loading.show()
+						  this.$api.submitData({hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
+							this.$loading.show()
+							this.dialog = false
+							//这里等待0.5秒  让后台流程代码走完再刷新列表
+							setTimeout(() => {
+								this.searchFn()
+							}, 500);
+							this.$message.success('审核成功')
+						})
+					  })
+				  }
+				  else{
 					if(this.yjnr!=''&&this.yjnr!=null){
 						    this.$loading.show()
 						this.$api.submitData({hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
@@ -364,7 +415,7 @@
     //打开审批对话框，数据预处理
     shenpi(item) {
 		this.submitywbh = item.ywbh
-		if(this.ywxh=='21417'){
+		if(this.ywxh=='21416'){
 			this.showsubmitbox = true
 			return false
 		}
@@ -372,10 +423,7 @@
 			this.showsubmitJD = true
 			return false
 		}
-		if(this.ywxh=='21518'){
-			this.showsubmitJDtwo = true
-			return false
-		}
+	
         this.yjnr = null;
         this.click_item = item;
         this.dialog = true;

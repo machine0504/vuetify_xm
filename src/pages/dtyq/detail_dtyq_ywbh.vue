@@ -383,7 +383,7 @@ export default {
                       }
                     }catch(e){}
                   }else if(zd.sm.items && zd.sm.items.length > 0){
-                    zd.sm.items.unshift({text: "请选择",value:''})
+                    zd.sm.items.unshift({text: "无",value:'无'})
                   }
                 }
                 //是否可编辑
@@ -580,6 +580,7 @@ export default {
             str: `保存`,
             color: "#FF9652",
             fn: async () => {
+              saveInfo(this.data, this.tabArr);
               await this.saveFn(async ()=>{
                 this.$loading.show()
                 this.ifShow = true
@@ -598,7 +599,7 @@ export default {
             str: `提交管理部门`,
             color: "#FF9652",
             fn: async () => {
-             
+              saveInfo(this.data, this.tabArr);
               if( this.ymms!='项目管理'&&this.ymms!='单位管理'){
                  // this.$loading.show()
                   //await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
@@ -650,7 +651,6 @@ export default {
       this.$loading.show()
       this.data.ywxh = this.$route.query.ywxh;
       this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
-      saveInfo(this.data, this.tabArr);
       await this.$api.saveData(this.data).then((res) => {
         this.$message.success('保存成功')
          if (callback) {
@@ -665,46 +665,56 @@ export default {
         this.$message.error('请将信息填写完整')
         return false
       }
+
+      //价格会商需要计算开盘均价
+      // if(this.ymms=='价格会商'){
+      //   let jiage = 0
+      //   let zzmj = 0
+      //   this.data.jd_f.zhlist.forEach(item=>{
+      //      zzmj = zzmj + item.zzmj
+      //      jiage = item.zzmj * item.pzzzjj +jiage
+      //   })
+      //   jiage = jiage/zzmj
+      //   if(this.data.jd_f.zhlist[0].sumkaipanjia != jiage){
+      //       this.$message.error('根据填写的信息开盘均价应为'+jiage)
+      //      return false
+      //   }
+      // }
       this.$loading.show()
-      await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+      
+    
+
+      //将要签字的业务显示在印章管理员的页面
+      this.$loading.show()
       await this.saveFn(async () => {
-        this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(async res=>{
+        await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+        await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+        await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}).then(async qianzhang=>{
           this.$loading.show()
-          await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.$route.query.ywbh,flowId:res.flowId})
-          if(res.isJumpOther){
-             if(res.isFinish){
-               this.$loading.show()
-               	await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh,},{bitload:false})
+          if(qianzhang.isExist){
+             if(qianzhang.signData.isFinish){
+               await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+               await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+             }
+				  }
+          await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
+            this.$loading.show()
+            if(res.type=='fail'){
+                this.$message.error(res.data)
+            }else{
                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                   await this.$loading.hide();
                   await this.$message.success("提交成功!");
                   this.$bit.router.replace("/index");
                 })
-             }else{
-                // this.$router.push({
-                //   path:'/qianziiframe',
-                //   query:{
-                //     ywbh:this.ywbh
-                //   }
-                // })
-                let shareConfig={
-													config1: `前往签字确认页面:`,
-													config2: this.ymms,
-													config11: '业务编号:',
-													config22: this.$route.query.ywbh,
-													config3: `请代理人使用APP应用扫描此二维码`
-													}
-                this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.$route.query.ywbh}`,false)
-             }
-          }else{
-            this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-              await this.$loading.hide();
-              await this.$message.success("提交成功!");
-              this.$bit.router.replace("/index");
-            })    
-          }
+            }
+          })
+                    
+
+
+
         })
-        
+       
       });
     },
     submitFnNoSign(){
@@ -723,13 +733,12 @@ export default {
 
     //监听输入框数据
     watchMoneyInput($event, fenzu_index){
-     
       this.tabArr.forEach(yq=>{
           if(yq.yqbt=='价格申报'){
             let jiage = 0
               yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
                   if(zd.zdzwmc!='开盘均价'){
-                    console.log('aaaa')
+                 
                     if(isNaN(parseFloat(zd.modelVal))){
                        
                     }else{
@@ -745,7 +754,7 @@ export default {
                     })
                   }
               })
-            }
+          }
       })
     },
      //监听片区点击事件

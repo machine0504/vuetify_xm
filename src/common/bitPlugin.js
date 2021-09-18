@@ -9,27 +9,65 @@ const pluginsFn = (versionType) => {
 	//亚马逊 cordova
 	if (versionType.indexOf('体验区') != -1) {
 		//人脸识别 
-		plugins.bitKyc = async (kycObj) => {
-			let kycObjData = { url: window.baseConfig.baseUrl+'/', ...kycObj }
-			return new Promise((resolve, reject) => {
-				if (window.cordova) {
-					window.cordova.plugins.KYCPlugin.kyc(kycObjData, function (res) {
-						let resobj=JSON.parse(res)
-						if(resobj.type&&resobj.type=='success'){
-							resobj.cameraImage=''
-							resobj.cameraImage = resobj.data.image.image_best
-							resolve(resobj)
-						}else{
-							reject(resobj);
-						}
-					}, function (err) {
-						reject(err);
-					})
-				} else {
-					reject('cordova 不存在');
-				}
-			})
-		};
+		//重庆使用一体化app 但是人脸识别采用傲雄
+		if (window.baseConfig.versionType.indexOf('重庆') != -1) {
+			plugins.bitKyc = async (kycObj) => {
+				return new Promise((resolve, reject) => {
+					fetch("https://paasstandard.isigning.cn/gateway/paas-auth/oauth/token", {
+						method: "POST",
+						headers: {
+							"Content-Type": "application/x-www-form-urlencoded",
+							Authorization: "Basic Yml0LXNlcnZlcjoxMjM0NTY=",
+						},
+						body: "grant_type=aos_client_credentials",
+					}).then((res) => {
+							return res.json();
+					}).then((res) => {
+						new window.axLib.AosFace({
+							token: res.data.access_token, // 获取paas token
+							realName: kycObj.grqch, // 用户真实姓名
+							idCardNo: kycObj.zjhm, // 身份证号码
+							callback: ({ description, openId, rncResult, serialNo }) => {
+								//人脸识别通过
+								if(rncResult==2){
+									let resobj = {
+										msg: '活体核验成功'
+									}
+									resolve(resobj)
+								}else{
+									let resobj = {
+										msg: description
+									}
+									reject(resobj)
+								}
+							}, // 回调函数
+						});
+					});
+				})
+			};
+		} else {
+			plugins.bitKyc = async (kycObj) => {
+				let kycObjData = { url: window.baseConfig.baseUrl + '/', ...kycObj }
+				return new Promise((resolve, reject) => {
+					if (window.cordova) {
+						window.cordova.plugins.KYCPlugin.kyc(kycObjData, function (res) {
+							let resobj = JSON.parse(res)
+							if (resobj.type && resobj.type == 'success') {
+								resobj.cameraImage = ''
+								resobj.cameraImage = resobj.data.image.image_best
+								resolve(resobj)
+							} else {
+								reject(resobj);
+							}
+						}, function (err) {
+							reject(err);
+						})
+					} else {
+						reject('cordova 不存在');
+					}
+				})
+			};
+		}
 		//扫描
 		plugins.bitScan = async () => {
 			return new Promise((resolve, reject) => {
@@ -127,10 +165,10 @@ const pluginsFn = (versionType) => {
 		//人脸识别-改为发送验证码 2021.08.06 缪代旭 皖事通人脸识别调用不起 改为发送验证码
 		plugins.bitKyc = async (kycObj) => {
 			return new Promise((resolve, reject) => {
-				Vue.prototype.$sendCode().then(res=>{
-					if(res){
-						let resobj={
-							msg:'活体核验成功'
+				Vue.prototype.$sendCode().then(res => {
+					if (res) {
+						let resobj = {
+							msg: '活体核验成功'
 						}
 						resolve(resobj)
 					}
@@ -387,71 +425,71 @@ const pluginsFn = (versionType) => {
 							}
 							if (res.code === CODE.SUCCESS) {// ⼈脸核验成功
 								//获取人脸认证图片
-								if(data.mobileNo){
+								if (data.mobileNo) {
 									axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
-									.then((res2) => {
-										res.cameraImage = "";
-										res.msg = '活体核验成功';
-										if (res2.data) {
-											//响应成功
-											if(res2.data.code=='200'){
-												if(res2.data.data){
-													if(res2.data.data.base64Image){
-														res.cameraImage = res2.data.data.base64Image;
-														resolve(res)
-													}else{
-														reject('4.4.base64Image不存在!请重试')
+										.then((res2) => {
+											res.cameraImage = "";
+											res.msg = '活体核验成功';
+											if (res2.data) {
+												//响应成功
+												if (res2.data.code == '200') {
+													if (res2.data.data) {
+														if (res2.data.data.base64Image) {
+															res.cameraImage = res2.data.data.base64Image;
+															resolve(res)
+														} else {
+															reject('4.4.base64Image不存在!请重试')
+														}
+													} else {
+														reject('3.3.data不能为null!请重试')
 													}
-												}else{
-													reject('3.3.data不能为null!请重试')
 												}
+												else {
+													reject('2.2.' + res2.data.msg + '/' + data.mobileNo)
+												}
+											} else {
+												reject('1.1.实名认证截图调用失败!请重试')
 											}
-											else{
-												reject('2.2.'+res2.data.msg+'/'+data.mobileNo)
-											}
-										}else{
-											reject('1.1.实名认证截图调用失败!请重试')
-										}
-									})
-									.catch((error) => {
-										reject(error)
-									});
-								}else{
-									reject('1.0.手机号获取失败'+'/'+data.mobileNo)
+										})
+										.catch((error) => {
+											reject(error)
+										});
+								} else {
+									reject('1.0.手机号获取失败' + '/' + data.mobileNo)
 								}
 							} else if (res.code === CODE.VALID_TIME) {// 已⼈脸核验，且在有效期内
-								if(data.mobileNo){
+								if (data.mobileNo) {
 									//获取人脸认证图片
 									axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
-									.then((res2) => {
-										res.cameraImage = "";
-										res.msg = '活体核验成功';
-										if (res2.data) {
-											//响应成功
-											if(res2.data.code=='200'){
-												if(res2.data.data){
-													if(res2.data.data.base64Image){
-														res.cameraImage = res2.data.data.base64Image;
-														resolve(res)
-													}else{
-														reject('4-4.base64Image不存在!请重试')
+										.then((res2) => {
+											res.cameraImage = "";
+											res.msg = '活体核验成功';
+											if (res2.data) {
+												//响应成功
+												if (res2.data.code == '200') {
+													if (res2.data.data) {
+														if (res2.data.data.base64Image) {
+															res.cameraImage = res2.data.data.base64Image;
+															resolve(res)
+														} else {
+															reject('4-4.base64Image不存在!请重试')
+														}
+													} else {
+														reject('3-3.data不能为null!请重试')
 													}
-												}else{
-													reject('3-3.data不能为null!请重试')
 												}
+												else {
+													reject('2-2.' + res2.data.msg + '/' + data.mobileNo)
+												}
+											} else {
+												reject('1-1.实名认证截图调用失败!请重试')
 											}
-											else{
-												reject('2-2.'+res2.data.msg+'/'+data.mobileNo)
-											}
-										}else{
-											reject('1-1.实名认证截图调用失败!请重试')
-										}
-									})
-									.catch((error) => {
-										reject(error)
-									});
-								}else{
-									reject('1-0.手机号获取失败'+'/'+data.mobileNo)
+										})
+										.catch((error) => {
+											reject(error)
+										});
+								} else {
+									reject('1-0.手机号获取失败' + '/' + data.mobileNo)
 								}
 							} else {
 								// 其他情况
@@ -549,8 +587,8 @@ const pluginsFn = (versionType) => {
 		plugins.bitScan = async () => {
 			return new Promise(async (resolve, reject) => {
 				window.qrCodeScanCallBack = function (result) {
-					let url={
-						result:result
+					let url = {
+						result: result
 					}
 					resolve(url)
 				}
@@ -595,29 +633,29 @@ const pluginsFn = (versionType) => {
 			})
 		}
 		//人脸识别
-		plugins.bitKyc=async (kycObj)=>{
-			let certName=kycObj.grqch
-			let certNo=kycObj.zjhm
-			let AuthStyleTips='网签备案'
-			return new Promise((resolve,reject)=>{
-				window.openZFBCreditCallback=function(result){
+		plugins.bitKyc = async (kycObj) => {
+			let certName = kycObj.grqch
+			let certNo = kycObj.zjhm
+			let AuthStyleTips = '网签备案'
+			return new Promise((resolve, reject) => {
+				window.openZFBCreditCallback = function (result) {
 					//1识别成功 0识别失败
-					let resobj=JSON.parse(result)
-					if(resobj.StateCode==1){
-						resobj.msg='活体核验成功'
+					let resobj = JSON.parse(result)
+					if (resobj.StateCode == 1) {
+						resobj.msg = '活体核验成功'
 						resolve(resobj)
 					}
-					else if(resobj.StateCode==0){
+					else if (resobj.StateCode == 0) {
 						// Vue.prototype.$message.error(resobj.Message)
-						resobj.msg='活体核验失败'
+						resobj.msg = '活体核验失败'
 						reject(resobj.msg)
 					}
 				}
-				if(typeof openZFBCredit !=='undefined'){
-					return openZFBCredit(certName,certNo,AuthStyleTips)
+				if (typeof openZFBCredit !== 'undefined') {
+					return openZFBCredit(certName, certNo, AuthStyleTips)
 				}
-				else if(typeof androidjs !== "undefined"){
-					return androidjs.openZFBCredit(certName,certNo,AuthStyleTips)
+				else if (typeof androidjs !== "undefined") {
+					return androidjs.openZFBCredit(certName, certNo, AuthStyleTips)
 				}
 			})
 		}

@@ -70,9 +70,19 @@ export default {
         },
     },
     watch:{
-        dialog(nval){
+        async dialog(nval){
             if(this.dialog==true){
                 this.showdio = this.dialog
+                
+                // await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
+                //     this.$loading.hide()
+                //     res.jd_f.zhlist.forEach(item=>{
+                //         this.twyxtpqzgj = item.twyxtpqzgj 
+                //         this.twyxtpqzgjdjsj =  item.twyxtpqzgjdjsj 
+                //         this.twyxtpqzgjxmmc=  item.twyxtpqzgjxmmc 
+                //         this.kgjgwyqk = item.kgjgwyqk 
+                //     })
+			    // })
             }
            
         },
@@ -118,7 +128,7 @@ export default {
             })
             this.$api.saveData(data).then(async res => {
                 this.$loading.show()
-                this.$api.submitData({hdxh:21417,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                this.$api.submitData({hdxh:21416,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                     this.$loading.hide()
                     this.$message.success('审核成功')
                     this.showdio = false
