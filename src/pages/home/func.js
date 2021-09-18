@@ -236,6 +236,7 @@ function menuRouter3(res, typeArray, shzt) {
                 typeArray.push({
                     //资规展示
                     name: grInfo.dwinfo.dwlb.indexOf('资规') != -1?staffEdit(sunItem.sjywmc):sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
+                    // name: sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
                     fn: () => {
                         if (shzt === '已审核') {
                             if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
