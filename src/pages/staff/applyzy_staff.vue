@@ -102,6 +102,19 @@
 				</template>
 			</template>
 			
+			<!-- 债务人 -->
+			<!-- <template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="ywdy.hddy.hdczqllb=='抵押权'">
+					<v-tab :href="`#tab_zwr_0`">
+						<span>债务人</span>
+						<span class="bit-hidden">{{initTabFn(`tab_zwr_0`)}}</span>
+					</v-tab>
+					<v-tab-item :value="`tab_zwr_0`">
+						<zwr :ref="`tab_zwr_0`" title="债务人" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></zwr>
+					</v-tab-item>
+				</template>
+			</template> -->
+			
 			<!-- 将登人 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">

@@ -89,21 +89,21 @@
 							<span class="bit-hidden">{{initTabFn(`tab_yd_gr_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
-							<ydGr2 notitle :ref="`tab_yd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydGr2>
+							<ydGr2 :ref="`tab_yd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydGr2>
 						</v-tab-item>
 					</template>
 				</template>
 			</template>
 			
-			<!-- 家庭详情 -->
+			<!-- 债务人 -->
 			<!-- <template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
-					<v-tab :href="`#tab_jtcy_0`">
-						<span>家庭成员</span>
-						<span class="bit-hidden">{{initTabFn(`tab_jtcy_0`)}}</span>
+				<template v-if="ywdy.hddy.hdczqllb=='抵押权'">
+					<v-tab :href="`#tab_zwr_0`">
+						<span>债务人</span>
+						<span class="bit-hidden">{{initTabFn(`tab_zwr_0`)}}</span>
 					</v-tab>
-					<v-tab-item :value="`tab_jtcy_0`">
-						<homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`"></homedataxf>
+					<v-tab-item :value="`tab_zwr_0`">
+						<zwr :ref="`tab_zwr_0`" title="债务人" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></zwr>
 					</v-tab-item>
 				</template>
 			</template> -->
@@ -995,7 +995,13 @@ export default {
 										str: `分享二维码给${this.configName.jdStr}`,
 										color: '#FF9652',
 										fn: async () => {
-											this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
+											await this.$loading.show();
+											await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+												await this.$loading.hide();
+												this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
+											}).catch(async err=>{
+												await this.$loading.hide();
+											})
 										}
 									}
 								]
