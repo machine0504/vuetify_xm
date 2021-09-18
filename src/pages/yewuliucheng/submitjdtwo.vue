@@ -99,7 +99,7 @@ export default {
             await this.$api.queryhtpage({ywbh:this.ywbh})
             this.$loading.show()
                 this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-                    {ywbh:this.ywbh,addParentFileNum:'5643',keyWord:'现场勘察人02',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
+                    {ywbh:this.ywbh,addParentFileNum:['5643'],keyWord:'5643_现场勘察人02',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
                     .then(async res=>{
                         this.$loading.show()
                         await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})
