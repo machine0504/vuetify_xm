@@ -1975,6 +1975,39 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			//限售
 			if ( !ywbh || ywbh == '' || ywbh == undefined || ywbh == null ) {
 				xszcFn( modulesData, hddy, async ( ) => {
+					//业务编号不存在时 为生成业务
+					//抵押 生成债务人
+					if(hddy.llywmc.indexOf('存量房') != -1&&hddy.hdczqllb=='抵押权'){
+						let hasZwr = false;
+						modulesData.yd_gr.forEach(yd=>{
+							if(yd.grlb.indexOf('债务人') != -1){
+								hasZwr = true;
+							}
+						})
+						if(!hasZwr){
+							console.log('抵押 生成债务人')
+							modulesData.yd_gr.forEach(yd=>{
+								if(yd.qllb=='抵押权'&&yd.grlb.indexOf('抵押人') != -1){
+									modulesData.yd_gr.push({
+										qllb: '',
+										grlb: '债务人',
+										js: '债务人',
+										grqch: yd.grqch,
+										zjlb: yd.zjlb,
+										zjhm: yd.zjhm,
+										lxdh: yd.lxdh,
+										hj: yd.hj,
+										wxno: yd.wxno,
+										dz: yd.dz,
+										mz: yd.mz,
+										gj: yd.gj,
+										sshy: yd.sshy,
+										fzjg: yd.fzjg,
+									});
+								}
+							})
+						}
+					}
 					//保存
 					await Vue.prototype.$api.saveData( modulesData ).then( res => {
 						resolve( res );
