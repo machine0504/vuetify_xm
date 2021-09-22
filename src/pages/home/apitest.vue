@@ -421,7 +421,7 @@ export default {
 			})
 		},
 		async test9(){
-			await this.$bitFaceSignUpload( '2021092200029',{sfsmrz:1},{grqch:'缪代旭',zjhm:'510311199505042334'})
+			await this.$bit.bitFaceSignUpload( '2021092200029',{sfsmrz:1},{grqch:'缪代旭',zjhm:'510311199505042334'})
 		}
   },
 };
