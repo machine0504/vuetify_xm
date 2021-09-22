@@ -1633,7 +1633,28 @@ const signature = async ( ywbh, grData ) => {
 	} )
 }
 /*324-新增人脸签名上传*/
+//20210922 人脸识别后无论成功还是失败也可继续
 
+const bitFaceFn = async(grInfo,opts,callBack)=>{
+	window.bitPlugins.bitKyc( {
+		grqch: grInfo.grqch,
+		zjhm: grInfo.zjhm,
+		...opts
+	} ).then(res=>{
+		if ( res.msg == '活体核验成功' ){
+			Vue.prototype.$message.success( '人体核验通过!' );
+			if(callBack){
+				callBack(res);
+			}
+		}
+	}).catch(async err=>{
+		await Vue.prototype.$popPanel( '人脸识别未通过,补录现场照后可继续！', ( res) => {
+			if(callBack){
+				callBack({msg:'',cameraImage:res[0]});
+			}
+		} )
+	})
+}
 const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 	await document.activeElement.blur( );
 	return new Promise( ( resolve, reject ) => {
@@ -1653,54 +1674,35 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 					} else {
 						opts = options;
 					}
-					window.bitPlugins.bitKyc( {
-						grqch: grInfo.grqch,
-						zjhm: grInfo.zjhm,
-						...opts
-					} ).then( async res1 => {
-						if ( res1.msg == '活体核验成功' ) {
-							// resolve(res1)
-							Vue.prototype.$message.success( '人体核验通过!' );
-							Vue.prototype.$signature( {
-								ywbh: ywbh,
-								hddy: hddy
-							} ).then( async base64 => {
-								await Vue.prototype.$loading.show( );
-								let arr = [ {
-									zjmc: '电子签名',
+					bitFaceFn(grInfo,opts,async(res1)=>{
+						Vue.prototype.$signature( {
+							ywbh: ywbh,
+							hddy: hddy
+						} ).then( async base64 => {
+							await Vue.prototype.$loading.show( );
+							let arr = [ {
+								zjmc: '电子签名',
+								czzt: grInfo.grqch,
+								czztdm: grInfo.zjhm,
+								suffix: 'png',
+								imgdata: base64.split( ',' )[ 1 ]
+							} ]
+							if ( res1.cameraImage ) {
+								arr.unshift( {
+									zjmc: '现场照',
 									czzt: grInfo.grqch,
 									czztdm: grInfo.zjhm,
-									suffix: 'png',
-									imgdata: base64.split( ',' )[ 1 ]
-								} ]
-								if ( res1.cameraImage ) {
-									arr.unshift( {
-										zjmc: '现场照',
-										czzt: grInfo.grqch,
-										czztdm: grInfo.zjhm,
-										imgdata: res1.cameraImage
-									} )
-								}
-								await autoUpLoadFn( arr, ywbh ).then( res2 => {
-									resolve( res2 );
+									imgdata: res1.cameraImage
 								} )
-							} ).catch( err => {
-								Vue.prototype.$loading.hide( );
-								reject( err );
-							} );
-
-						} else {
-							//20210922 人脸识别后也可继续
-							await Vue.prototype.$popPanel( '人脸识别未通过,补录现场照后可继续！', ( ) => {
-								resolve( );
+							}
+							await autoUpLoadFn( arr, ywbh ).then( res2 => {
+								resolve( res2 );
 							} )
-						}
-					} ).catch( async err => {
-						//20210922 人脸识别后也可继续
-						await Vue.prototype.$popPanel( '人脸识别未通过,补录现场照后可继续！', ( ) => {
-							resolve( );
-						} )
-					} );
+						} ).catch( err => {
+							Vue.prototype.$loading.hide( );
+							reject( err );
+						} );
+					})
 				} else {
 					Vue.prototype.$loading.hide( );
 					Vue.prototype.$confirm( '请在移动设备上完成人脸识别!004WXT', [ {
@@ -1771,54 +1773,35 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 									} else {
 										opts = options;
 									}
-									window.bitPlugins.bitKyc( {
-										grqch: grInfo.grqch,
-										zjhm: grInfo.zjhm,
-										...opts
-									} ).then( async res1 => {
-										if ( res1.msg == '活体核验成功' ) {
-											// resolve(res1)
-											Vue.prototype.$message.success( '人体核验通过!' );
-											Vue.prototype.$signature( {
-												ywbh: ywbh,
-												hddy: hddy
-											} ).then( async base64 => {
-												await Vue.prototype.$loading.show( );
-												let arr = [ {
-													zjmc: '电子签名',
+									bitFaceFn(grInfo,opts,async(res1)=>{
+										Vue.prototype.$signature( {
+											ywbh: ywbh,
+											hddy: hddy
+										} ).then( async base64 => {
+											await Vue.prototype.$loading.show( );
+											let arr = [ {
+												zjmc: '电子签名',
+												czzt: grInfo.grqch,
+												czztdm: grInfo.zjhm,
+												suffix: 'png',
+												imgdata: base64.split( ',' )[ 1 ]
+											} ]
+											if ( res1.cameraImage ) {
+												arr.unshift( {
+													zjmc: '现场照',
 													czzt: grInfo.grqch,
 													czztdm: grInfo.zjhm,
-													suffix: 'png',
-													imgdata: base64.split( ',' )[ 1 ]
-												} ]
-												if ( res1.cameraImage ) {
-													arr.unshift( {
-														zjmc: '现场照',
-														czzt: grInfo.grqch,
-														czztdm: grInfo.zjhm,
-														imgdata: res1.cameraImage
-													} )
-												}
-												await autoUpLoadFn( arr, ywbh ).then( res2 => {
-													resolve( res2 );
+													imgdata: res1.cameraImage
 												} )
-											} ).catch( err => {
-												Vue.prototype.$loading.hide( );
-												reject( err );
-											} );
-
-										} else {
-											//20210922 人脸识别后也可继续
-											await Vue.prototype.$popPanel('人脸识别未通过,补录现场照后可继续！',()=>{
-												resolve();
-											})
-										}
-									} ).catch( async err => {
-										//20210922 人脸识别后也可继续
-										await Vue.prototype.$popPanel('人脸识别未通过,补录现场照后可继续！',()=>{
-											resolve();
-										})
-									} );
+											}
+											await autoUpLoadFn( arr, ywbh ).then( res2 => {
+												resolve( res2 );
+											} )
+										} ).catch( err => {
+											Vue.prototype.$loading.hide( );
+											reject( err );
+										} );
+									})
 								} else {
 									Vue.prototype.$loading.hide( );
 									Vue.prototype.$confirm( '请在移动设备上完成人脸识别!004WXT', [ {
@@ -1862,54 +1845,35 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 							} else {
 								opts = options;
 							}
-							window.bitPlugins.bitKyc( {
-								grqch: grInfo.grqch,
-								zjhm: grInfo.zjhm,
-								...opts
-							} ).then( async res1 => {
-								if ( res1.msg == '活体核验成功' ) {
-									// resolve(res1)
-									Vue.prototype.$message.success( '人体核验通过!' );
-									Vue.prototype.$signature( {
-										ywbh: ywbh,
-										hddy: hddy
-									} ).then( async base64 => {
-										await Vue.prototype.$loading.show( );
-										let arr = [ {
-											zjmc: '电子签名',
+							bitFaceFn(grInfo,opts,async(res1)=>{
+								Vue.prototype.$signature( {
+									ywbh: ywbh,
+									hddy: hddy
+								} ).then( async base64 => {
+									await Vue.prototype.$loading.show( );
+									let arr = [ {
+										zjmc: '电子签名',
+										czzt: grInfo.grqch,
+										czztdm: grInfo.zjhm,
+										suffix: 'png',
+										imgdata: base64.split( ',' )[ 1 ]
+									} ]
+									if ( res1.cameraImage ) {
+										arr.unshift( {
+											zjmc: '现场照',
 											czzt: grInfo.grqch,
 											czztdm: grInfo.zjhm,
-											suffix: 'png',
-											imgdata: base64.split( ',' )[ 1 ]
-										} ]
-										if ( res1.cameraImage ) {
-											arr.unshift( {
-												zjmc: '现场照',
-												czzt: grInfo.grqch,
-												czztdm: grInfo.zjhm,
-												imgdata: res1.cameraImage
-											} )
-										}
-										await autoUpLoadFn( arr, ywbh ).then( res2 => {
-											resolve( res2 );
+											imgdata: res1.cameraImage
 										} )
-									} ).catch( err => {
-										Vue.prototype.$loading.hide( );
-										reject( err );
-									} );
-
-								} else {
-									//20210922 人脸识别后也可继续
-									await Vue.prototype.$popPanel('人脸识别未通过,补录现场照后可继续！',()=>{
-										resolve();
-									})
-								}
-							} ).catch( async err => {
-								//20210922 人脸识别后也可继续
-								await Vue.prototype.$popPanel('人脸识别未通过,补录现场照后可继续！',()=>{
-									resolve();
-								})
-							} );
+									}
+									await autoUpLoadFn( arr, ywbh ).then( res2 => {
+										resolve( res2 );
+									} )
+								} ).catch( err => {
+									Vue.prototype.$loading.hide( );
+									reject( err );
+								} );
+							})
 						} else {
 							Vue.prototype.$loading.hide( );
 							Vue.prototype.$confirm( '请在移动设备上完成人脸识别!004WXT', [ {

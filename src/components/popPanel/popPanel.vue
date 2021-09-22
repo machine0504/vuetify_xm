@@ -129,6 +129,7 @@ export default {
     //上传图片、pdf
     uploadFile1(e) {
       this.dialog = false;
+			let imgArr = [];
       let file = e.target.files;
       file.forEach((v) => {
         let reader = new FileReader();

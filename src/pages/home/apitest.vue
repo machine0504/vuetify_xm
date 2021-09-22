@@ -421,9 +421,7 @@ export default {
 			})
 		},
 		async test9(){
-			await this.$popPanel( '人脸识别未通过,补录现场照后可继续！', ( ) => {
-				
-			} )
+			await this.$bitFaceSignUpload( '2021092200029',{sfsmrz:1},{grqch:'缪代旭',zjhm:'510311199505042334'})
 		}
   },
 };
