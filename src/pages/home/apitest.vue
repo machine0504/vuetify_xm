@@ -421,11 +421,9 @@ export default {
 			})
 		},
 		async test9(){
-			this.$bit.bitFaceSignUpload('123',{sfsmrz:1},{grqch: this.grqch,zjhm: this.Idcard}).then(res=>{
+			await this.$popPanel( '人脸识别未通过,补录现场照后可继续！', ( ) => {
 				
-			}).catch(err=>{
-				
-			})
+			} )
 		}
   },
 };
