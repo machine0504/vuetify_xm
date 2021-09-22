@@ -241,11 +241,11 @@
 													<bit-input auto-grow uppercase label="幢监管金额" v-model="zh.jgzjzje" disabled suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input required uppercase auto-grow label="本次可支付的重点监管资金额" v-model="zh.zdsqzcjy" disabled suffix="万元"></bit-input>
+													<bit-input required uppercase auto-grow label="本次可支付的重点监管资金额" v-model="zh.zdSqzcjy" disabled suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
-														v-model="zh.zdbqzcfs"
+														v-model="zh.zdBqzcfs"
 														:rules="formRules.moneyRules"
 														auto-grow
 														required
@@ -256,7 +256,7 @@
 														suffix="万元"
 													></bit-input>
 													<bit-input
-														v-model="zh.zdbqzcfs"
+														v-model="zh.zdBqzcfs"
 														:rules="formRules.moneyRules"
 														auto-grow
 														required
@@ -269,15 +269,15 @@
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled required uppercase v-model="zh.zdbqzcjy" auto-grow label="本次剩余重点监管资金额" suffix="万元"></bit-input>
+													<bit-input disabled required uppercase v-model="zh.zdBqzcjy" auto-grow label="本次剩余重点监管资金额" suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  required uppercase auto-grow label="本次可支付的非重点监管资金额" v-model="zh.fzsqzcjy" suffix="万元" disabled></bit-input>
+													<bit-input  required uppercase auto-grow label="本次可支付的非重点监管资金额" v-model="zh.fzdSqzcjy" suffix="万元" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
 														:rules="formRules.moneyRules"
-														v-model="zh.fzbqzcfs"
+														v-model="zh.fzdBqzcfs"
 														disabled
 														required
 														uppercase
@@ -290,7 +290,7 @@
 													<bit-input
 													    v-else
 														:rules="formRules.moneyRules"
-														v-model="zh.fzbqzcfs"
+														v-model="zh.fzdBqzcfs"
 														:disabled="zh.zjlb!='非重点'"
 														required
 														uppercase
@@ -301,7 +301,7 @@
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled required uppercase v-model="zh.fzbqzcjy" auto-grow suffix="万元" label="本次剩余非重点监管资金额"></bit-input>
+													<bit-input disabled required uppercase v-model="zh.fzdBqzcjy" auto-grow suffix="万元" label="本次剩余非重点监管资金额"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="收款企业全称"  v-model="zh.skdw[0].dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
@@ -401,7 +401,7 @@ export default {
 			//重点资金监管数组
 			zdzj: [],
 			//非重点资金监管数组
-			fzdzj: [],
+			fzzj: [],
 
 			//付款节点数组
 			fkjdArr: [],
@@ -470,10 +470,10 @@ export default {
 			this.ywData.yd_f.zhlist.forEach(item=>{
 				if(item.lh!=v){
 					this.$nextTick(()=>{
-						item.zdbqzcfs = 0
-						item.zdbqzcjy = parseFloat(item.zdsqzcjy) - 0
-						item.fzbqzcfs = 0
-						item.fzbqzcjy = parseFloat(item.fzsqzcjy) - 0
+						item.zdBqzcfs = 0
+						item.zdBqzcjy = parseFloat(item.zdSqzcjy) - 0
+						item.fzdBqzcfs = 0
+						item.fzdBqzcjy = parseFloat(item.fzdSqzcjy) - 0
 					})
 				}
 			})
@@ -482,12 +482,12 @@ export default {
 		selectchange(v,index) {
 			this.$nextTick(()=>{
 				if(v=='非重点'){
-					this.ywData.yd_f.zhlist[index].zdbqzcfs = 0
-					this.ywData.yd_f.zhlist[index].zdbqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].zdsqzcjy) - 0
+					this.ywData.yd_f.zhlist[index].zdBqzcfs = 0
+					this.ywData.yd_f.zhlist[index].zdBqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].zdSqzcjy) - 0
 					this.$forceUpdate();
 				}else{
-					this.ywData.yd_f.zhlist[index].fzbqzcfs = 0
-					this.ywData.yd_f.zhlist[index].fzbqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].fzsqzcjy) - 0 
+					this.ywData.yd_f.zhlist[index].fzdBqzcfs = 0
+					this.ywData.yd_f.zhlist[index].fzdBqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].fzdSqzcjy) - 0 
                     this.$forceUpdate();
 				} 
 			})
@@ -519,9 +519,9 @@ export default {
 		//监听付款重点付款金额是否超过上限制 如果付款用途无重点将值改成0
 		watchMoneyInput(v, index) {
 			this.$nextTick(() => {
-				this.ywData.yd_f.zhlist[index].zdbqzcjy = (parseFloat(this.ywData.yd_f.zhlist[index].zdsqzcjy)*10000000 - parseFloat(this.ywData.yd_f.zhlist[index].zdbqzcfs)*10000000)/10000000;
-				if (isNaN(this.ywData.yd_f.zhlist[index].bqzcjy)) {
-					this.ywData.yd_f.zhlist[index].zdbqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].zdsqzcjy) - 0;
+				this.ywData.yd_f.zhlist[index].zdBqzcjy = (parseFloat(this.ywData.yd_f.zhlist[index].zdSqzcjy)*10000000 - parseFloat(this.ywData.yd_f.zhlist[index].zdBqzcfs)*10000000)/10000000;
+				if (isNaN(this.ywData.yd_f.zhlist[index].zdBqzcjy)) {
+					this.ywData.yd_f.zhlist[index].zdBqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].zdSqzcjy) - 0;
 				}
 			});
 		},
@@ -529,9 +529,9 @@ export default {
 		//监听非重点付款金额是否超过上线 如果付款用途无非重点将值改成0
 		watchfeiMoneyInput(v, index) {
 			this.$nextTick(() => {
-				this.ywData.yd_f.zhlist[index].fzbqzcjy = (parseFloat(this.ywData.yd_f.zhlist[index].fzsqzcjy)*10000000 - parseFloat(this.ywData.yd_f.zhlist[index].fzbqzcfs)*10000000)/10000000;
-				if (isNaN(this.ywData.yd_f.zhlist[index].fzbqzcjy)) {
-					this.ywData.yd_f.zhlist[index].fzbqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].fzsqzcjy) - 0;
+				this.ywData.yd_f.zhlist[index].fzdBqzcjy = (parseFloat(this.ywData.yd_f.zhlist[index].fzdSqzcjy)*10000000 - parseFloat(this.ywData.yd_f.zhlist[index].fzdBqzcfs)*10000000)/10000000;
+				if (isNaN(this.ywData.yd_f.zhlist[index].fzdBqzcjy)) {
+					this.ywData.yd_f.zhlist[index].fzdBqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].fzdSqzcjy) - 0;
 				}
 			});
 		},
@@ -588,13 +588,15 @@ export default {
 									dwqch:''
 								})
 								}
-								if(item.zdbqzcfs!=null&item.zdbqzcfs!=0){
+								if(item.zdBqzcfs!=null&item.zdBqzcfs!=0){
+									item.fkyt = item.zdFkyt
 									item.zjlb = '重点'
 								    this.showzhuang = item .lh
 									ismoney = '幢上产生付款金额'
 								}
 
-								if(item.fzbqzcfs!=null&item.fzbqzcfs!=0){
+								if(item.fzdBqzcfs!=null&item.fzdBqzcfs!=0){
+									item.fkyt = item.fzdFkyt
 									item.zjlb = '非重点'
 									this.showzhuang = item .lh
 									ismoney = '幢上产生付款金额'
@@ -603,6 +605,7 @@ export default {
 							})
 							if(ismoney=='幢上付款金额全未空'){
 								 this.showzhuang =  this.ywData.yd_f.zhlist[0].lh
+								 
 							}
 							reslove();
 						} catch (e) {
@@ -721,11 +724,11 @@ export default {
 		  if (this.$refs.form_hd_1.validate()) {
 			this.ywData.yd_f.zhlist.forEach(item=>{
 				item.jgzjzje = item.jgzjzje*10000
-				if(item.zdbqzcfs!=null&&item.zdbqzcfs!=''&&item.zdbqzcfs!=0){
-					item.zdfkyt = item.fkyt
+				if(item.zdBqzcfs!=null&&item.zdBqzcfs!=''&&item.zdBqzcfs!=0){
+					item.zdFkyt = item.fkyt
 				}
-				if(item.fzbqzcfs!=null&&item.fzbqzcfs!=''&&item.fzbqzcfs!=0){
-					item.fzfkyt = item.fkyt
+				if(item.fzdBqzcfs!=null&&item.fzbqzcfs!=''&&item.fzdBqzcfs!=0){
+					item.fzdFkyt = item.fkyt
 				}
 			})
 			this.$http.post('/v2/business/saveFkData', this.ywData).then(async res => {
@@ -749,11 +752,11 @@ export default {
 		zhuanginfotwo(callback){
 			this.ywData.yd_f.zhlist.forEach(item=>{
 				item.jgzjzje = item.jgzjzje*10000
-				if(item.zdbqzcfs!=null&&item.zdbqzcfs!=''&&item.zdbqzcfs!=0){
-					item.zdfkyt = item.fkyt
+				if(item.zdBqzcfs!=null&&item.zdBqzcfs!=''&&item.zdBqzcfs!=0){
+					item.zdFkyt = item.fkyt
 				}
-				if(item.fzbqzcfs!=null&item.fzbqzcfs!=''&&item.fzbqzcfs!=0){
-					item.fzfkyt = item.fkyt
+				if(item.fzdBqzcfs!=null&item.fzdBqzcfs!=''&&item.fzdBqzcfs!=0){
+					item.fzdFkyt = item.fkyt
 				}
 			})
 			this.$http.post('/v2/business/saveFkData', this.ywData).then(async res => {
