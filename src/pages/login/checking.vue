@@ -47,8 +47,11 @@
         <v-btn text @click="goPage">密码登录</v-btn>
         <!-- <v-btn text dark @click="dialog=true">其它登录</v-btn> -->
       </v-row>
+      <v-row justify="center" v-if="versionType.indexOf('重庆')!=-1">
+          <vue-simple-verify ref="verify" @success="success" />
+      </v-row>
       <v-row justify="center">
-        <v-btn class="ma-2" dark ripple large min-width="250" color="#64B5F6" @click="testapi">
+        <v-btn class="ma-2" ripple large min-width="250" color="#64B5F6" @click="testapi" style="color:#fff" :disabled="hdyz">
           登录
         </v-btn>
       </v-row>
@@ -84,7 +87,10 @@ export default {
       ],
       Cardrules: [v => !!v || "验证码不能为空"],
       code: "",
-      uuid: ""
+      uuid: "",
+      //
+      hdyz:true,
+      versionType:window.baseConfig.versionType
     };
   },
   computed: {
@@ -97,7 +103,18 @@ export default {
       return this.noteCodeText == "重新获取" || this.noteCodeText == "点击获取";
     }
   },
+  created(){
+    if(this.versionType.indexOf('重庆')!=-1){
+      this.hdyz=true
+    }else{
+      this.hdyz=false
+    }
+  },
   methods: {
+            //滑动验证
+    success(){
+      this.hdyz=false
+    },
     async testapi() {
       if (this.$refs.form.validate()) {
           this.$http.post('/sys/login/loginWithSMSCode',{
