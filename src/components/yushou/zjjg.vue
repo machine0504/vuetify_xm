@@ -15,32 +15,54 @@
 			</v-card>
 		</div>
 		<!-- 资金监管 -->
-		<div class="modules-div">
-			<div class="bit-title">
-				<bit-title title="资金监管">
-					<template slot="btn">
-						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="zjjgAddFn()"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
-					</template>
-				</bit-title>
+		<template v-if="data.hd.hdmc=='申请'">
+			<div class="modules-div">
+				<div class="bit-title">
+					<bit-title title="资金监管">
+						<template slot="btn">
+							<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="zjjgAddFn()"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+						</template>
+					</bit-title>
+				</div>
+				<div v-for="(jg, index) in zjjgxxData" :key="'indexzjjg_' + index">
+					<v-card outlined>
+						<div class="del-btn-div">
+							<v-btn title="移除" class="del-btn" depressed text color="error" @click="zjjgDelFn(jg)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+						</div>
+						<v-card-text class="pa-2 pb-3 pt-1">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-select label="监管协议编号" returnItem :items="zjjgxxList" item-text="jgxybh" item-value="jgxybh" v-model="jg.jgxybh" @change="jgxybhChangeFn(arguments,jg)"></bit-select>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行名称" auto-grow v-model="jg.jgyhdwqch"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行帐号" auto-grow v-model="jg.jgzjzh"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管协议项目" auto-grow v-model="jg.xyxm"></bit-input></v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
 			</div>
-			<div v-for="(jg, index) in zjjgxxData" :key="'indexzjjg_' + index">
-				<v-card outlined>
-					<div class="del-btn-div">
-						<v-btn title="移除" class="del-btn" depressed text color="error" @click="zjjgDelFn(jg)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-					</div>
-					<v-card-text class="pa-2 pb-3 pt-1">
-						<v-row class="pa-0 ma-0">
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-select label="监管协议编号" returnItem :items="zjjgxxList" item-text="jgxybh" item-value="jgxybh" v-model="jg.jgxybh" @change="jgxybhChangeFn(arguments,jg)"></bit-select>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行名称" auto-grow v-model="jg.jgyhdwqch"></bit-input></v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行帐号" auto-grow v-model="jg.jgzjzh"></bit-input></v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管协议项目" auto-grow v-model="jg.xyxm"></bit-input></v-col>
-						</v-row>
-					</v-card-text>
-				</v-card>
+		</template>
+		<template>
+			<div class="modules-div">
+				<div class="bit-title">
+					<bit-title title="资金监管">
+					</bit-title>
+				</div>
+				<div v-for="(jg, index) in zjjgxxData" :key="'indexzjjg_' + index">
+					<v-card outlined>
+						<v-card-text class="pa-2 pb-3 pt-1">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管协议编号" auto-grow v-model="jg.jgxybh"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行名称" auto-grow v-model="jg.jgyhdwqch"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行帐号" auto-grow v-model="jg.jgzjzh"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管协议项目" auto-grow :value="jg.xmmc + jg.xmzl + jg.lhStr"></bit-input></v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
 			</div>
-		</div>
+		</template>
 	</v-form>
 </template>
 <script>
@@ -110,14 +132,21 @@ export default {
 		},
 		//获取当前单位资金监管业务下拉列表
 		async getZjjgxxListByDwqchFn(callback){
-			await this.$http.post('/getZjjgxxListByDwqch',{kfqydwqch:this.grInfo.dwinfo.dwqch},{bitload:false}).then(async res=>{
-				this.zjjgxxList = res;
+			if(this.data.hd.hdmc=='申请'){
+				let kfqy = this.data.jd_gr.filter(val=>{return val.dwlb=='开发企业'})
+				await this.$http.post('/getZjjgxxListByDwqch',{kfqydwqch:kfqy[0].dwqch},{bitload:false}).then(async res=>{
+					this.zjjgxxList = res;
+					if(callback){
+						callback();
+					}
+				}).catch(async err=>{
+					await this.$loading.show();
+				})
+			}else{
 				if(callback){
 					callback();
 				}
-			}).catch(async err=>{
-				await this.$loading.show();
-			})
+			}		
 		},
 		//获取预售许可的资金监管
 		async getYsxkdyxxFn(callback){
@@ -167,6 +196,7 @@ export default {
 		},
 		//jgxybhChangeFn
 		jgxybhChangeFn(arg,jg){
+			jg.jgxybh = arg[0];
 			jg.jgyhdwqch = arg[1].jgyhdwqch;
 			jg.jgyhzjhm = arg[1].jgyhzjhm;
 			jg.jgyhzjlb = arg[1].jgyhzjlb;
