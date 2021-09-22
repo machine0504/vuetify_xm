@@ -11,6 +11,8 @@ Vue.use(VueLazyload, {
   error: require('./assets/imgerr.jpg'),
   loading: require('./assets/loading.gif')
 })
+import element from './element/index'
+Vue.use(element)
 //注册全局组件
 import plugins from './components/index'
 Vue.use(plugins);

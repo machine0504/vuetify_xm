@@ -322,7 +322,7 @@ export default {
       dialogm1: '',
       dialogFWXX: false,
       fwqyxxData: {
-        syqjd: [],
+        syqjd: [], 
         ywxl: "",
         xzqqjd: []
       },
