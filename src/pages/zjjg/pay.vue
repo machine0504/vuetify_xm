@@ -163,7 +163,7 @@
                                                     <bit-select
                                                         :disabled="!canEditFn()"
                                                         label="付款幢"
-                                                        :items="zhuang"
+                                                        :items="ywData.yd_f.zhlist"
                                                         itemText="lh"
                                                         itemValue="lh"
                                                         returnItem
@@ -178,7 +178,7 @@
 								</v-card>
 							</div>
 							<!-- 幢数据 -->
-							<template v-for="(zh, indext) in zhuang" >
+							<template v-for="(zh, indext) in ywData.yd_f.zhlist" >
 								<div class="select-title" :key="'indext1_'+indext" v-if='zh.lh==showzhuang'>
 									<div class="select-icon"></div>
 									<div class="select-text">
@@ -241,11 +241,11 @@
 													<bit-input auto-grow uppercase label="幢监管金额" v-model="zh.jgzjzje" disabled suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input required uppercase auto-grow label="本次可支付的重点监管资金额" v-model="zh.sqzcjy" disabled suffix="万元"></bit-input>
+													<bit-input required uppercase auto-grow label="本次可支付的重点监管资金额" v-model="zh.zdSqzcjy" disabled suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
-														v-model="zh.bqzcfs"
+														v-model="zh.zdBqzcfs"
 														:rules="formRules.moneyRules"
 														auto-grow
 														required
@@ -256,7 +256,7 @@
 														suffix="万元"
 													></bit-input>
 													<bit-input
-														v-model="zh.bqzcfs"
+														v-model="zh.zdBqzcfs"
 														:rules="formRules.moneyRules"
 														auto-grow
 														required
@@ -269,15 +269,15 @@
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled required uppercase v-model="zh.bqzcjy" auto-grow label="本次剩余重点监管资金额" suffix="万元"></bit-input>
+													<bit-input disabled required uppercase v-model="zh.zdBqzcjy" auto-grow label="本次剩余重点监管资金额" suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  required uppercase auto-grow label="本次可支付的非重点监管资金额" v-model="zh.feisqzcjy" suffix="万元" disabled></bit-input>
+													<bit-input  required uppercase auto-grow label="本次可支付的非重点监管资金额" v-model="zh.fzdSqzcjy" suffix="万元" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
 														:rules="formRules.moneyRules"
-														v-model="zh.feibqzcfs"
+														v-model="zh.fzdBqzcfs"
 														disabled
 														required
 														uppercase
@@ -290,7 +290,7 @@
 													<bit-input
 													    v-else
 														:rules="formRules.moneyRules"
-														v-model="zh.feibqzcfs"
+														v-model="zh.fzdBqzcfs"
 														:disabled="zh.zjlb!='非重点'"
 														required
 														uppercase
@@ -301,7 +301,7 @@
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled required uppercase v-model="zh.feibqzcjy" auto-grow suffix="万元" label="本次剩余非重点监管资金额"></bit-input>
+													<bit-input disabled required uppercase v-model="zh.fzdBqzcjy" auto-grow suffix="万元" label="本次剩余非重点监管资金额"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="收款企业全称"  v-model="zh.skdw[0].dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
@@ -401,7 +401,7 @@ export default {
 			//重点资金监管数组
 			zdzj: [],
 			//非重点资金监管数组
-			fzdzj: [],
+			fzzj: [],
 
 			//付款节点数组
 			fkjdArr: [],
@@ -467,27 +467,29 @@ export default {
 		},
 		//改变幢的方法
 		selectchangezhuang(v){
-			this.zhuang.forEach(item=>{
+			this.ywData.yd_f.zhlist.forEach(item=>{
 				if(item.lh!=v){
 					this.$nextTick(()=>{
-						item.bqzcfs = 0
-						item.bqzcjy = parseFloat(item.sqzcjy) - parseFloat(item.bqzcfs);
-						item.feibqzcfs = 0
-						item.feibqzcjy = parseFloat(item.feisqzcjy) - parseFloat(item.feibqzcfs);
+						item.zdBqzcfs = 0
+						item.zdBqzcjy = parseFloat(item.zdSqzcjy) - 0
+						item.fzdBqzcfs = 0
+						item.fzdBqzcjy = parseFloat(item.fzdSqzcjy) - 0
 					})
 				}
 			})
 		},
+
 		selectchange(v,index) {
 			this.$nextTick(()=>{
 				if(v=='非重点'){
-					this.zhuang[index].bqzcfs = 0
-					this.zhuang[index].bqzcjy = parseFloat(this.zhuang[index].sqzcjy) - parseFloat(this.zhuang[index].bqzcfs);
+					this.ywData.yd_f.zhlist[index].zdBqzcfs = 0
+					this.ywData.yd_f.zhlist[index].zdBqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].zdSqzcjy) - 0
+					this.$forceUpdate();
 				}else{
-					this.zhuang[index].feibqzcfs = 0
-					this.zhuang[index].feibqzcjy = parseFloat(this.zhuang[index].feisqzcjy) - parseFloat(this.zhuang[index].feibqzcfs);
-				    
-				}
+					this.ywData.yd_f.zhlist[index].fzdBqzcfs = 0
+					this.ywData.yd_f.zhlist[index].fzdBqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].fzdSqzcjy) - 0 
+                    this.$forceUpdate();
+				} 
 			})
 		},
 		//初始化
@@ -497,7 +499,6 @@ export default {
 			this.fkjdArr = JSON.parse(localStorage.getItem('tempSelectList')).fkjd;
 			this.fkytArr = JSON.parse(localStorage.getItem('tempSelectList')).fkyt;
 
-			
 			//获取银行信息
 			this.yinhang = await this.initYinhang();
 			//获取付款相关信息
@@ -517,95 +518,20 @@ export default {
 		},
 		//监听付款重点付款金额是否超过上限制 如果付款用途无重点将值改成0
 		watchMoneyInput(v, index) {
-			// let arr = [33927, 33934, 33941, 33948];
-			// let iszhongdian = false;
-			// if (this.zhuang[index].fkyt == null || this.zhuang[index].fkyt == '') {
-			// 	this.$message.error('请先选择付款用途');
-			// 	//this.zhuang[index].bqzcfs = 0
-			// 	this.$nextTick(() => {
-			// 		this.zhuang[index].bqzcfs = 0;
-			// 	});
-			// 	return false;
-			// } else {
-			// 	arr.forEach(item => {
-			// 		this.zhuang[index].fkyt.forEach(itemt => {
-			// 			if (item == itemt) {
-			// 				iszhongdian = true;
-			// 			}
-			// 		});
-			// 	});
-			// }
-			// if (!iszhongdian) {
-			// 	this.$message.error('请先选择其中一种重点付款用途,1建筑材料,2设备,3进度款,4法定税费');
-			// 	this.$nextTick(() => {
-			// 		this.zhuang[index].bqzcfs = 0;
-			// 	});
-			// 	return false;
-			// }
-			// if(this.zhuang[index].sqzcjy<=0){
-			// 	this.$message.error('输入的金额超过最大值')
-			// 	 this.$nextTick(()=>{
-			// 		this.zhuang[index].bqzcfs = 0
-			// 	})
-			// 	return false
-			// }
-			// if(this.zhuang[index].sqzcjy<v){
-			// 	this.$message.error('输入的金额超过最大值')
-			// 	this.$nextTick(()=>{
-			// 		 this.zhuang[index].bqzcfs = this.zhuang[index].sqzcjy
-			// 	})
-			// }
 			this.$nextTick(() => {
-				this.zhuang[index].bqzcjy = (parseFloat(this.zhuang[index].sqzcjy)*10000000 - parseFloat(this.zhuang[index].bqzcfs)*10000000)/10000000;
-				if (isNaN(this.zhuang[index].bqzcjy)) {
-					this.zhuang[index].bqzcjy = parseFloat(this.zhuang[index].sqzcjy) - 0;
+				this.ywData.yd_f.zhlist[index].zdBqzcjy = (parseFloat(this.ywData.yd_f.zhlist[index].zdSqzcjy)*10000000 - parseFloat(this.ywData.yd_f.zhlist[index].zdBqzcfs)*10000000)/10000000;
+				if (isNaN(this.ywData.yd_f.zhlist[index].zdBqzcjy)) {
+					this.ywData.yd_f.zhlist[index].zdBqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].zdSqzcjy) - 0;
 				}
 			});
 		},
+
 		//监听非重点付款金额是否超过上线 如果付款用途无非重点将值改成0
 		watchfeiMoneyInput(v, index) {
-			// let arr = [33955, 33962];
-			// let isfeizhongdian = false;
-			// if (this.zhuang[index].fkyt == null || this.zhuang[index].fkyt == '') {
-			// 	this.$message.error('请先选择付款用途');
-			// 	this.$nextTick(() => {
-			// 		this.zhuang[index].feibqzcfs = 0;
-			// 	});
-			// 	return false;
-			// } else {
-			// 	//判断选中的付款用途有没有非重点
-			// 	arr.forEach(item => {
-			// 		this.zhuang[index].fkyt.forEach(itemt => {
-			// 			if (item == itemt) {
-			// 				isfeizhongdian = true;
-			// 			}
-			// 		});
-			// 	});
-			// }
-			// if (!isfeizhongdian) {
-			// 	this.$message.error('请先选择其中一种非重点付款用途,1还贷,2其他');
-			// 	this.$nextTick(() => {
-			// 		this.zhuang[index].feibqzcfs = 0;
-			// 	});
-			// 	return false;
-			// }
-			// if(this.zhuang[index].feisqzcjy<=0){
-			// 	this.$message.error('输入的金额超过最大值')
-			// 	 this.$nextTick(()=>{
-			// 		this.zhuang[index].feibqzcfs = 0
-			// 	})
-			// 	return false
-			// }
-			// if(this.zhuang[index].feisqzcjy<v){
-			// 	this.$message.error('输入的金额超过最大值')
-			// 	 this.$nextTick(()=>{
-			// 		this.zhuang[index].feibqzcfs = this.zhuang[index].feisqzcjy
-			// 	})
-			// }
 			this.$nextTick(() => {
-				this.zhuang[index].feibqzcjy = (parseFloat(this.zhuang[index].feisqzcjy)*10000000 - parseFloat(this.zhuang[index].feibqzcfs)*10000000)/10000000;
-				if (isNaN(this.zhuang[index].bqzcjy)) {
-					this.zhuang[index].feibqzcjy = parseFloat(this.zhuang[index].feisqzcjy) - 0;
+				this.ywData.yd_f.zhlist[index].fzdBqzcjy = (parseFloat(this.ywData.yd_f.zhlist[index].fzdSqzcjy)*10000000 - parseFloat(this.ywData.yd_f.zhlist[index].fzdBqzcfs)*10000000)/10000000;
+				if (isNaN(this.ywData.yd_f.zhlist[index].fzdBqzcjy)) {
+					this.ywData.yd_f.zhlist[index].fzdBqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].fzdSqzcjy) - 0;
 				}
 			});
 		},
@@ -643,40 +569,18 @@ export default {
 		},
 		//获取业务详情
 		getDetailDataFn(callback) {
-			this.zhuang = [];
 			return new Promise((reslove, rej) => {
 				this.$http
 					.get('/v2/business/queryDetailData?ywbh=' + this.ywbh)
 					.then(res => {
 						this.ywData = res;
 						this.ywxh = res.ywxh;
-						this.zhuang = [];
 						//将项目/个人信息取出来进行展示 防止因为缺失信息导致页面不显示或报错
 						try {
-							//传值过来为两个数组，现在合并到一个数组上面去
-							this.ywData.yd_f.zhlist.forEach((item, index) => {
-								if (item.zjlb == '重点') {
-									this.zhuang.push({ ...item, feisqzcjy: '', feibqzcfs: '', feibqzcjy: '' });
-								}
-							});
-							
-							this.zhuang.forEach((item, index) => {
-								//为幢显示数组赋值
-								item.jgzjzje = item.jgzjzje/10000
-								this.zhuang[index].sqzcjy = this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
-								this.zhuang[index].bqzcjy = this.zhuang[index].bqzcjy==0||this.zhuang[index].bqzcjy ? this.zhuang[index].bqzcjy : this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
-								this.ywData.yd_f.zhlist.forEach(itemt => {
-									if (item.zl == itemt.zl && itemt.zjlb == '非重点') {
-										this.zhuang[index].feisqzcjy = itemt.sqzcjy ? itemt.sqzcjy : 0;
-										this.zhuang[index].feibqzcfs = itemt.bqzcfs;
-										this.zhuang[index].feibqzcjy = itemt.bqzcjy==0||itemt.bqzcjy? itemt.bqzcjy : itemt.sqzcjy ? itemt.sqzcjy : 0;
-									}
-								});
-							});
-
 							//根据支出发生的金额来判断是否为重点资金 或非重点资金
-							let ismoney = 2
-                            this.zhuang.forEach((item,index)=>{
+							let ismoney = '幢上付款金额全未空'
+                            this.ywData.yd_f.zhlist.forEach((item,index)=>{
+								item.jgzjzje = item.jgzjzje/10000
 								if(item.skdw.length<1){
                                    item.skdw.push({
 									khh:null,
@@ -684,27 +588,31 @@ export default {
 									dwqch:''
 								})
 								}
-								if(item.bqzcfs!=null&item.bqzcfs!=0){
-									this.zhuang[index].zjlb = '重点'
-									this.showzhuang = item.lh
-									ismoney =1
-								}else if(item.feibqzcfs!=null&item.feibqzcfs!=0){
-									this.zhuang[index].zjlb = '非重点'
-									this.showzhuang = item.lh
-									ismoney =1
-								}else{
-									this.zhuang[index].zjlb = ''
+								if(item.zdBqzcfs!=null&item.zdBqzcfs!=0){
+									item.fkyt = item.zdFkyt
+									item.zjlb = '重点'
+								    this.showzhuang = item .lh
+									ismoney = '幢上产生付款金额'
 								}
-                               
+
+								if(item.fzdBqzcfs!=null&item.fzdBqzcfs!=0){
+									item.fkyt = item.fzdFkyt
+									item.zjlb = '非重点'
+									this.showzhuang = item .lh
+									ismoney = '幢上产生付款金额'
+								}
+                                
 							})
-							if(ismoney==2){
-								this.showzhuang = this.zhuang[0].lh
+							if(ismoney=='幢上付款金额全未空'){
+								 this.showzhuang =  this.ywData.yd_f.zhlist[0].lh
+								 
 							}
 							reslove();
 						} catch (e) {
-                         
+                            this.$confirm('数据获取格式失败',[{text:'知道了'}])
+							console.log(e)
 						}
-						//上面执行完毕  执行promise reslove方法
+						
 						
 					})
 					.catch(() => {
@@ -712,7 +620,7 @@ export default {
 					});
 			});
 		},
-		//获取同意状态
+		//获取同意状态  添加银行代理人
 		async getRightHolderConfirmData() {
 			return new Promise((resolve, reject)=>{
 				if (this.ywbh) {
@@ -738,11 +646,8 @@ export default {
 											})
 										}
 										
-
 										if(this.grInfo.dwinfo.dwqch==val.dwqch){
 											this.confirmData.isJGYH = '是';
-											
-
 											if (val.grxx && val.grxx.length > 0) {
 												let isgr = false
 												val.grxx.forEach(gr => {
@@ -817,39 +722,19 @@ export default {
 		//视图幢转换成为逻辑幢
 		zhuanginfo(callback){
 		  if (this.$refs.form_hd_1.validate()) {
-			  this.zhuang.forEach(item=>{
+			this.ywData.yd_f.zhlist.forEach(item=>{
 				item.jgzjzje = item.jgzjzje*10000
-				if(item.lh!=this.showzhuang){
-						item.bqzcfs = 0
-						item.bqzcjy = parseFloat(item.sqzcjy) - parseFloat(item.bqzcfs);
-						item.feibqzcfs = 0
-						item.feibqzcjy = parseFloat(item.feisqzcjy) - parseFloat(item.feibqzcfs);
+				if(item.zdBqzcfs!=null&&item.zdBqzcfs!=''&&item.zdBqzcfs!=0){
+					item.zdFkyt = item.fkyt
+				}
+				if(item.fzdBqzcfs!=null&&item.fzbqzcfs!=''&&item.fzdBqzcfs!=0){
+					item.fzdFkyt = item.fkyt
 				}
 			})
-			  this.ywData.yd_f.zhlist.forEach((item, index) => {
-				this.zhuang.forEach(itemt => {
-					if (item.zl == itemt.zl) {
-						this.ywData.yd_f.zhlist[index].skdw = itemt.skdw;
-						this.ywData.yd_f.zhlist[index].fkjdbl = itemt.fkjdbl
-						this.ywData.yd_f.zhlist[index].fkyt = itemt.fkyt;
-						this.ywData.yd_f.zhlist[index].fkjd = itemt.fkjd;
-						if (item.zjlb == '重点') {
-							this.ywData.yd_f.zhlist[index].sqzcjy = itemt.sqzcjy;
-							this.ywData.yd_f.zhlist[index].bqzcfs = itemt.bqzcfs;
-							this.ywData.yd_f.zhlist[index].bqzcjy = itemt.bqzcjy;
-						} else {
-							this.ywData.yd_f.zhlist[index].sqzcjy = itemt.feisqzcjy;
-							this.ywData.yd_f.zhlist[index].bqzcfs = itemt.feibqzcfs;
-							this.ywData.yd_f.zhlist[index].bqzcjy = itemt.feibqzcjy;
-						}
-					}
-				});
-			});
 			this.$http.post('/v2/business/saveFkData', this.ywData).then(async res => {
 				this.ywbh = res;
 				this.$message.success('保存成功');
 				await this.getDetailDataFn().then(async ()=>{
-					
 					if(callback){
 						callback()
 					}
@@ -857,49 +742,28 @@ export default {
 			
 			});
 		  }else{
-			  this.tab = 'tab_xm_1';
+			this.tab = 'tab_xm_1';
 			this.$message.error('必填信息未填写完整，或格式错误');
 		  }
           
 		},
+
+		//保存银行代理人进七大段
 		zhuanginfotwo(callback){
-		  
-			this.zhuang.forEach(item=>{
+			this.ywData.yd_f.zhlist.forEach(item=>{
 				item.jgzjzje = item.jgzjzje*10000
-				if(item.lh!=this.showzhuang){
-						item.bqzcfs = 0
-						item.bqzcjy = parseFloat(item.sqzcjy) - parseFloat(item.bqzcfs);
-						item.feibqzcfs = 0
-						item.feibqzcjy = parseFloat(item.feisqzcjy) - parseFloat(item.feibqzcfs);
+				if(item.zdBqzcfs!=null&&item.zdBqzcfs!=''&&item.zdBqzcfs!=0){
+					item.zdFkyt = item.fkyt
+				}
+				if(item.fzdBqzcfs!=null&item.fzdBqzcfs!=''&&item.fzdBqzcfs!=0){
+					item.fzdFkyt = item.fkyt
 				}
 			})
-			
-			this.ywData.yd_f.zhlist.forEach((item, index) => {
-				this.zhuang.forEach(itemt => {
-					if (item.zl == itemt.zl) {
-						this.ywData.yd_f.zhlist[index].skdw = itemt.skdw;
-						this.ywData.yd_f.zhlist[index].fkjdbl = itemt.fkjdbl
-						this.ywData.yd_f.zhlist[index].fkyt = itemt.fkyt;
-						this.ywData.yd_f.zhlist[index].fkjd = itemt.fkjd;
-						if (item.zjlb == '重点') {
-							this.ywData.yd_f.zhlist[index].sqzcjy = itemt.sqzcjy;
-							this.ywData.yd_f.zhlist[index].bqzcfs = itemt.bqzcfs;
-							this.ywData.yd_f.zhlist[index].bqzcjy = itemt.bqzcjy;
-						} else {
-							this.ywData.yd_f.zhlist[index].sqzcjy = itemt.feisqzcjy;
-							this.ywData.yd_f.zhlist[index].bqzcfs = itemt.feibqzcfs;
-							this.ywData.yd_f.zhlist[index].bqzcjy = itemt.feibqzcjy;
-						}
-					}
-				});
-			});
-				
 			this.$http.post('/v2/business/saveFkData', this.ywData).then(async res => {
 				this.ywbh = res;
-				this.$message.success('保存成功');
 				if(callback){
 						callback()
-					}
+				}
 			});
 		},
 		//获取资料上传列表
@@ -917,6 +781,7 @@ export default {
 					.catch(async err => {});
 			});
 		},
+		
 		//按钮判断
 		btnTypeFn() {
 			console.log('确认:', this.confirmData);
@@ -954,9 +819,7 @@ export default {
 														}
 												   }
 											   ])
-												
 											});
-									
 								}
 							}
 						]
