@@ -115,10 +115,11 @@ export default {
             xmmc:'',
 
             jghs:['tdcb','jacb','yycb','yjsf','zxfy','qtfy','zzmj','pzzzjj','sqbajmdj','sqwqjmdj',
-            'sqdjsj','ypysmj','twyxtpqzgj','twyxtpqzgjxmmc','twyxtpqzgjdjsj','kgjgwyqk','zzjgzkyhqk','syjgzkyhqk','bgjgzkyhqk','cwjgzkyhqk','gyjgzkyhqk','ccjgzkyhqk','qtjgzkyhqk'],
+            'sqdjsj','ypysmj','twyxtpqzgj','sfcpzfjf', 'twyxtpqzgjxmmc','twyxtpqzgjdjsj','kgjgwyqk', 'zpsjzbl',
+            'zzjgzkyhqk','syjgzkyhqk','bgjgzkyhqk','cwjgzkyhqk','gyjgzkyhqk','ccjgzkyhqk','qtjgzkyhqk'],
 
             jdck:['sgxkzh','ghxkzh','yjcs','sjdw','sgdw','jldw','zl','ssxmqs','yjcs','xcqksm','dqgcxxjd',
-            'zpsjzbl','sfcpzfjf','jzjg1','kgrq','kprq','jgrq','jfsj'],
+            'jzjg1','kgrq','kprq','jgrq','jfsj','kcsj'],
             
             jghsjsxm:['hmcsghtj','sfszhjzsd','zhxqdj','zpsjzbl',''],
 
@@ -187,7 +188,7 @@ export default {
                                 zhuangobj = JSON.parse(JSON.stringify(item))
                             }
                         })
-                        let obj1 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jgshzxh,ywmcxh:21419})
+                        let obj1 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jgshzxh,ywmcxh:21410})
                         let objzhuang1 = {}
                         obj1.jsxm[0].zd.forEach(zd=>{
                             zd.zh1.forEach(zh=>{
@@ -203,7 +204,7 @@ export default {
                             data.jd_f[item] = obj1.jsxm[0][item]
                         })
 
-                        let obj2 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jdkczxh,ywmcxh:21519})
+                        let obj2 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jdkczxh,ywmcxh:21510})
                         let objzhuang2 = {}
                         obj2.jsxm[0].zd.forEach(zd=>{
                             zd.zh1.forEach(zh=>{

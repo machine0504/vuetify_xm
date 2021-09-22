@@ -379,19 +379,21 @@ export default {
 							await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
 						}
 					}
+
+					await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
+						if(res.type=='fail'){
+							this.$message.error(res.data)
+						}else{
+							this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+							await this.$loading.hide();
+							await this.$message.success("提交成功!");
+							this.$bit.router.replace("/index");
+							})
+						}
+				    })
 				})
 
-				await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
-					if(res.type=='fail'){
-						this.$message.error(res.data)
-					}else{
-						this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-						await this.$loading.hide();
-						await this.$message.success("提交成功!");
-						this.$bit.router.replace("/index");
-						})
-					}
-				})
+				
 				
 			})
 		},
@@ -401,6 +403,9 @@ export default {
 			//传回调是为了提交管理部门时先执行保存方法
 			 this.$loading.show()
 			 
+			 this.ywData.jd_f.zhlist.forEach(item=>{
+				item.hlist[0].hdjdydm = this.ywData.jd_f.qx
+			})
 			 //判断是否存在以下三中企业
 			 let dw = ''
 			 this.ywData.jd_gr.forEach(item=>{

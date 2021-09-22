@@ -327,6 +327,9 @@ export let saveInfo = (data,listdata)=>{
                 
             })
         }
+        data.jd_f.zhlist.forEach(item=>{
+            item.hlist[0].hdjdydm = data.jd_f.qx
+        })
     })
 }
 

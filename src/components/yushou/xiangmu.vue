@@ -115,9 +115,9 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="装配式建筑比例" disabled suffix="%" v-model="data.jd_f.zpsjzbl" clearable></bit-input>
                   </v-col>
-                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                   <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="是否为绿色生态小区" disabled    :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"   clearable></bit-input>
-                  </v-col>
+                  </v-col> -->
                 </v-row>
               </v-card-text>
             </v-card>
