@@ -5,7 +5,7 @@
             <div class='search' v-if='!showtable' ref='search'>
                 <div class="r">
                     <bit-input  class="search-input"  auto-grow  ></bit-input>
-                    <v-btn class="mb-1 ml-2 mt-1" color="primary">
+                    <v-btn class="mb-1 ml-2 mt-1" color="primary"  @click='showprogress'>
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
                     </v-btn>
@@ -211,8 +211,13 @@ export default {
                     this.listLoad = false;
                     this.isLoad = false
                     this.$loading.hide()
+        
+                   
                 })
 		    },
+        showprogress(){
+            
+        }    
     }
 }
 </script>
