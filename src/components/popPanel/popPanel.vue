@@ -58,7 +58,7 @@ export default {
         let imgArr = [];
         //判断是否是盐城app
         if (
-          window.baseConfig.versionType.indexOf("盐城") == -1 &&
+          window.baseConfig.versionType.indexOf("盐城") != -1 &&
           !this.cordovash
         ) {
           window.bitPlugins.uploadFile().then((data) => {
