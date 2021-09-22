@@ -50,10 +50,6 @@ export default {
     this.cordovash = this.$app();
   },
   methods: {
-    callBackFn() {
-      this.isShow = false;
-      this.callBack("cs");
-    },
     //拍照上传
     //暂不考虑线下
 
@@ -62,7 +58,7 @@ export default {
         let imgArr = [];
         //判断是否是盐城app
         if (
-          window.baseConfig.versionType.indexOf("盐城") != -1 &&
+          window.baseConfig.versionType.indexOf("盐城") == -1 &&
           !this.cordovash
         ) {
           window.bitPlugins.uploadFile().then((data) => {
@@ -75,6 +71,9 @@ export default {
                 }
               );
             });
+						//返回图片数组
+						this.isShow = false;
+						this.callBack(imgArr);
           });
         } else if (
           window.baseConfig.versionType.indexOf("北海") != -1 &&
@@ -85,6 +84,9 @@ export default {
             await this.$bit.dealImage(res, 1400, (dataurl) => {
               imgArr.push(dataurl);
             });
+						//返回图片数组
+						this.isShow = false;
+						this.callBack(imgArr);
           });
         } else {
           if (this.cordovash) {
@@ -93,8 +95,6 @@ export default {
             this.dialog = true;
           }
         }
-        //返回图片数组
-        this.callBack(imgArr);
       } else {
         this.isShow = false;
         this.$message.error("请在app中进行操作.014MDX");
@@ -117,6 +117,9 @@ export default {
               imgArr.push(dataurl);
             }
           );
+					//返回图片数组
+					this.isShow = false;
+					this.callBack(imgArr);
         }
         //失败回调
         function onFail(message) {
@@ -139,8 +142,10 @@ export default {
           let valueUrl = this.result;
           that.$bit.dealImage(valueUrl, 1400, (dataurl) => {
             imgArr.push(dataurl);
-			that.callBack(imgArr)
           });
+					//返回图片数组
+					that.isShow = false;
+					that.callBack(imgArr);
         };
       });
     },

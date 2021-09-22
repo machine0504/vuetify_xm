@@ -421,7 +421,11 @@ export default {
 			})
 		},
 		async test9(){
-			await this.$bit.bitFaceSignUpload( '2021092200029',{sfsmrz:1},{grqch:'缪代旭',zjhm:'510311199505042334'})
+			//await this.$bit.bitFaceSignUpload( '2021092200029',{sfsmrz:1},{grqch:'缪代旭',zjhm:'510311199505042334'})
+			await this.$popPanel( '人脸识别未通过,补录现场照后可继续！', (res) => {
+				alert(1111)
+				alert(JSON.stringify(res))
+			} )
 		}
   },
 };
