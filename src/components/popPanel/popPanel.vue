@@ -65,17 +65,18 @@ export default {
           window.baseConfig.versionType.indexOf("盐城") != -1 &&
           !this.cordovash
         ) {
-          window.bitPlugins.uploadFile().then((data) => {
-            data.forEach(async (v) => {
-              await this.$bit.dealImage(
-                "data:image/jpeg;base64," + v,
-                1400,
-                (dataurl) => {
-                  imgArr.push(dataurl);
-                }
-              );
-            });
-          });
+        //   window.bitPlugins.uploadFile().then((data) => {
+        //     data.forEach(async (v) => {
+        //       await this.$bit.dealImage(
+        //         "data:image/jpeg;base64," + v,
+        //         1400,
+        //         (dataurl) => {
+        //           imgArr.push(dataurl);
+        //         }
+        //       );
+        //     });
+        //   });
+		this.dialog=true
         } else if (
           window.baseConfig.versionType.indexOf("北海") != -1 &&
           !this.cordovash
