@@ -10,7 +10,7 @@ import VueLazyload from 'vue-lazyload'
 Vue.use(VueLazyload, {
   error: require('./assets/imgerr.jpg'),
   loading: require('./assets/loading.gif')
-  })
+})
 //注册全局组件
 import plugins from './components/index'
 Vue.use(plugins);
@@ -21,7 +21,8 @@ import VueSimpleVerify from 'vue-simple-verify'
 import '../node_modules/vue-simple-verify/dist/vue-simple-verify.css'
 
 Vue.component('vue-simple-verify', VueSimpleVerify)
-
+import ElementUI from 'element-ui'
+Vue.use(ElementUI)
 //引入loading组件
 import Loading from './components/Loading'
 Vue.use(Loading)
@@ -41,18 +42,18 @@ Vue.prototype.$bit = Bit;
 
 //http请求挂载
 import http from './common/http'
-Vue.prototype.$http=http
+Vue.prototype.$http = http
 
 Vue.config.productionTip = false
 
 
 //终端判断挂载
 import isSystem from './common/system'
-Vue.prototype.$system=isSystem
+Vue.prototype.$system = isSystem
 
 //是否app
 import isapp from './common/isapp'
-Vue.prototype.$app=isapp
+Vue.prototype.$app = isapp
 
 //引入confirm组件
 import confirm from './components/confirm/index'
@@ -208,7 +209,7 @@ import ScrollBar from '@/common/scrollbar'
 import "perfect-scrollbar/css/perfect-scrollbar.css";
 Vue.directive('fixed-scroll', ScrollBar)
 //xtmc
-Vue.prototype.$xtmc=''
+Vue.prototype.$xtmc = ''
 
 
 new Vue({

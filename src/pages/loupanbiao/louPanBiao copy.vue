@@ -1,0 +1,1151 @@
+<template>
+  <div class="page-loupanbiao" ref="loupanbiaoDiv" v-if="!isLoad">
+    <!-- 提示信息 -->
+    <template>
+      <div class="tip-div" ref="tipDiv">
+        <template v-if="isMiddleman&&zjrData.userinfo">
+          <span>{{zjrData.userinfo.grqch}}({{zjrData.dwinfo.dwqch}})邀请您授权!</span>
+          <span>{{nameExit(hddyData.sjywmc)}}</span>
+        </template>
+      </div>
+    </template>
+    <!-- 颜色表 -->
+    <div class="color-div" ref="colorDiv">
+      <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+        <v-row align="center" justify="center" cols="4">
+          <div class="pa-1" style="display:inline-block;padding:0;">用益权</div>
+          <v-card style="display:inline-block;background-color: #7BB3F7;width:54px;height:26px;"></v-card>
+        </v-row>
+        <v-row align="center" justify="center" cols="4">
+          <div class="pa-1" style="display:inline-block;padding:0;">抵押权</div>
+          <v-card style="display:inline-block;background-color: #FFE67B;width:54px;height:26px;"></v-card>
+        </v-row>
+        <v-row align="center" justify="center" cols="4">
+          <div class="pa-1" style="display:inline-block;padding:0;">限制权</div>
+          <v-card style="display:inline-block;background-color: #FE9680;width:54px;height:26px;"></v-card>
+        </v-row>
+      </v-row>
+      <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+        <v-row align="center" justify="center" cols="4">
+          <div class="pa-1" style="display:inline-block;padding:0;">所有权</div>
+          <v-card style="display:inline-block;background-color: #ABF1CA;width:54px;height:26px;"></v-card>
+        </v-row>
+        <v-row align="center" justify="center" cols="4">
+          <div class="pa-1" style="display:inline-block;padding:0;">无权利</div>
+          <v-card style="display:inline-block;background-color: #EAE9E8;border: dashed 1px #ABF1CA;width:54px;height:26px;"></v-card>
+        </v-row>
+        <v-row align="center" justify="center" cols="4">
+          <div class="pa-1" style="display:inline-block;padding:0;width:50px;"></div>
+          <div style="display:inline-block;width:60px;height:26px;"></div>
+        </v-row>
+      </v-row>
+    </div>
+    <v-container style="text-align: center;padding:0px;">
+      <v-container ref="topDiv">
+        <v-card>
+          <v-row no-gutters class="pa-2" align="center" justify="center" cols="12" style="">
+            <!-- {{ZXH}}幢 -->{{zlName}}
+          </v-row>
+          <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
+            <v-row cols="12" align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
+              <v-col @click="chooseFangBt('all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
+                楼层
+                <!-- <v-icon v-if="allChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
+                <v-icon v-if="!allChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon> -->
+              </v-col>
+              <!-- 左右滑動事件 -->
+              <!-- <v-col class="pa-3" cols="2">
+                  <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
+                    <v-icon color="#fff">mdi-chevron-left</v-icon>
+                  </v-btn>
+                </v-col>  -->
+              <v-col>
+                <v-btn fab @click="moveLeft" x-small color="#77b5e9">
+                  <v-icon color="#fff">mdi-chevron-left</v-icon>
+                </v-btn>
+                <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
+                  <v-icon color="#fff">mdi-chevron-double-left</v-icon>
+                </v-btn>
+              </v-col>
+              <v-col @click="chooseFangBt('danyuan')" class="pa-3" cols="4">
+                {{danYuanHao}}
+                <!-- <transition 
+                    enter-active-class="animate__animated animate__bounceOut" 
+                    leave-active-class=""
+                  >
+                    <span v-if="visible">{{danYuanHao}}</span>
+                  </transition> -->
+                单元
+                <!-- <v-icon v-if="listData[danyuanIndex].chooseDanYuan" color="#77b5df">mdi-check-circle-outline</v-icon>
+                  <v-icon v-if="!listData[danyuanIndex].chooseDanYuan" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon> -->
+              </v-col>
+              <v-col>
+                <v-btn fab @click="moveRight" x-small color="#77b5e9">
+                  <v-icon color="#fff">mdi-chevron-right</v-icon>
+                </v-btn>
+                <v-btn fab @click="add" x-small color="#77b5e9" v-if="listData.length > 1">
+                  <v-icon color="#fff">mdi-chevron-double-right</v-icon>
+                </v-btn>
+              </v-col>
+            </v-row>
+          </v-touch>
+        </v-card>
+      </v-container>
+
+      <v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false" :height="carouselHeight">
+        <v-carousel-item v-for="(items1,index1) in listData" :key="index1">
+          <v-container v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
+            <v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
+              <el-table ref="lpbTable" :data="listData[danyuanIndex].c" :span-method="objectSpanMethod" :show-header="false" border style="width: 100%; margin-top: 5px">
+                <el-table-column prop="qsc" align="center" :width="width">
+                </el-table-column>
+                <el-table-column v-for="(item,index) in itemArr" :key="index" :prop="item" width="120" align="center">
+                  <template slot-scope="scope">
+                    <template v-if="scope.row[item]">
+                      <div class="table-card">
+                        <v-card class="classCardWu2" v-if="!scope.row[item].choose" justify="center" align="center">
+                        </v-card>
+                        <v-card class="classCardWu" v-if="scope.row[item].choose && (scope.row[item].syq != 'true')" justify="center" align="center" @click="clickFWXX(scope.row[item],index1,index2)">
+                          <span class="spanZi">{{scope.row[item].fh}}</span>
+                        </v-card>
+                        <v-card :color="syqColor(scope.row[item])" class="classCard" v-if="scope.row[item].choose && ((scope.row[item].syq == 'true'))" justify="center" align="center" @click="clickFWXX(scope.row[item],index1,index2)">
+                          <span class="spanZi">{{scope.row[item].fh}}</span>
+                          <!-- syq -->
+                          <!-- <span v-if="scope.row[item].syq == 'true'" class="spanZuoShang"></span> -->
+                          <!-- xzq -->
+                          <span v-if="scope.row[item].ywxl.indexOf('行政限制')!=-1" class="spanZuoXia2"></span>
+                          <!-- xzq -->
+                          <span v-if="scope.row[item].ywxl.indexOf('司法限制')!=-1" class="spanZuoXia"></span>
+                          <!-- dyq -->
+                          <span v-if="scope.row[item].ywxl.indexOf('在建工程抵押')!=-1" class="spanYouShang"></span>
+                          <!-- yyq -->
+                          <!-- <span v-if="scope.row[item].yyq != 'true'" class="spanYouXia"></span> -->
+                          <!-- <span v-if="scope.row[item].chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span> -->
+                        </v-card>
+                      </div>
+                    </template>
+                  </template>
+                </el-table-column>
+              </el-table>
+            </v-row>
+          </v-container>
+        </v-carousel-item>
+      </v-carousel>
+
+      <v-row justify="center">
+        <v-dialog v-model="dialogFWXX" scrollable max-width="90%">
+          <v-card>
+            <v-card-title>房屋信息</v-card-title>
+            <v-divider></v-divider>
+            <v-card-text style="height: 300px;">
+              <v-radio-group v-model="dialogm1" column>
+                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left">
+                    房屋状态：
+                  </v-col>
+                  <v-col cols="7" class="text-right">
+                    {{itemsFWXX.ywxl}}
+                  </v-col>
+                </v-row>
+                <v-row v-if="(fwqyxxData.syqjd.length > 0) && (fwqyxxData.ywxl.indexOf('已备案')!=-1 || fwqyxxData.ywxl.indexOf('已认购议定')!=-1)" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left">
+                    合同备案编码：
+                  </v-col>
+                  <v-col cols="7" class="text-right">
+                    <v-btn style="padding: 0 0px!important;" color="blue darken-1" text @click="clickHt(fwqyxxData.syqjd[0].jyywzmhm,fwqyxxData)">{{fwqyxxData.syqjd[0].jyywzmhm}}</v-btn>
+                  </v-col>
+                </v-row>
+                <v-row v-if="(fwqyxxData.syqjd.length > 0) && (fwqyxxData.ywxl.indexOf('已备案')!=-1 || fwqyxxData.ywxl.indexOf('已网签')!=-1)" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left">
+                    买方：
+                  </v-col>
+                  <v-col cols="7" class="text-right">
+                    <span v-for="(syqjdItme,index) in fwqyxxData.syqjd" :key="index"> {{syqjdItme.jyzqc}}</span>
+                  </v-col>
+                </v-row>
+                <v-row v-if="(fwqyxxData.syqjd.length > 0) && (fwqyxxData.ywxl.indexOf('已备案')!=-1 || fwqyxxData.ywxl.indexOf('已网签')!=-1)" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left">
+                    备案时间：
+                  </v-col>
+                  <v-col cols="7" class="text-right">
+                    {{fwqyxxData.syqjd[0].htsxrq}}
+                  </v-col>
+                </v-row>
+                <v-row v-if="fwqyxxData.xzqqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left">
+                    查封类型：
+                  </v-col>
+                  <v-col cols="7" class="text-right">
+                    {{fwqyxxData.xzqqjd[0].ywxl}}
+                  </v-col>
+                </v-row>
+                <v-row v-if="fwqyxxData.xzqqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left">
+                    查封原因：
+                  </v-col>
+                  <v-col cols="7" class="text-right">
+                    {{fwqyxxData.xzqqjd[0].jyywzmhm}}
+                  </v-col>
+                </v-row>
+                <v-row v-if="fwqyxxData.xzqqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left">
+                    查封时间：
+                  </v-col>
+                  <v-col cols="7" class="text-right">
+                    {{fwqyxxData.xzqqjd[0].htsxrq}}
+                  </v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left">
+                    建筑面积：
+                  </v-col>
+                  <v-col cols="7" class="text-right">
+                    {{itemsFWXX.jzmj}}㎡
+                  </v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left">
+                    规划用途：
+                  </v-col>
+                  <v-col cols="7" class="text-right">
+                    {{itemsFWXX.ghyt}}
+                  </v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left">
+                    建筑结构：
+                  </v-col>
+                  <v-col cols="7" class="text-right">
+                    {{itemsFWXX.jzjg}}
+                  </v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left">
+                    不动产单元号：
+                  </v-col>
+                  <v-col cols="7" class="text-right">
+                    {{itemsFWXX.hdjdydm}}
+                  </v-col>
+                </v-row>
+                <v-row v-if="nsdjIsappear" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left">
+                    拟售单价：
+                  </v-col>
+                  <v-col cols="7" class="text-right">
+                    {{itemsFWXX.nsdj}}元/㎡
+                  </v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left">
+                    房屋坐落：
+                  </v-col>
+                  <v-col cols="7" class="text-right">
+                    {{itemsFWXX.zl}}
+                  </v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left">
+                    名义层：
+                  </v-col>
+                  <v-col cols="7" class="text-right">
+                    {{itemsFWXX.mylc}}
+                  </v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left">
+                    房屋性质：
+                  </v-col>
+                  <v-col cols="7" class="text-right">
+                    {{itemsFWXX.fwxz}}
+                  </v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="6" class="text-left">
+                    套内建筑面积：
+                  </v-col>
+                  <v-col cols="6" class="text-right">
+                    {{itemsFWXX.tnjzmj}}㎡
+                  </v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                  <v-col cols="6" class="text-left">
+                    分摊建筑面积：
+                  </v-col>
+                  <v-col cols="6" class="text-right">
+                    {{itemsFWXX.ftjzmj}}㎡
+                  </v-col>
+                </v-row>
+              </v-radio-group>
+            </v-card-text>
+            <v-divider></v-divider>
+            <v-card-actions>
+              <v-btn v-if="btApply()" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
+              <v-btn color="blue darken-1" text @click="dialogFWXX = false">取消</v-btn>
+            </v-card-actions>
+          </v-card>
+        </v-dialog>
+      </v-row>
+
+    </v-container>
+
+    <!-- 按钮 -->
+    <btn v-if="isMiddleman" ref="btn" :btnType="btnType"></btn>
+  </div>
+
+</template>
+
+<script>
+
+import Vue from 'vue';
+import btn from '@/components/modules/btn';
+import { nameExit } from '@/pages/apply/name';
+//VueTouch鼠標滑動
+import VueTouch from 'vue-touch'
+Vue.use(VueTouch, { name: 'v-touch' })
+
+//animate动画
+import animate from 'animate.css'
+import { inherits } from 'util';
+Vue.use(animate)
+export default {
+  components: { btn },
+  data() {
+    return {
+      itemArr: [],
+      itemsFWXX: {
+        ywxl: "",
+        syq: null,
+        xzq: null,
+        nsdj: null,
+      },
+      nsdjIsappear: false,
+      dialogm1: '',
+      dialogFWXX: false,
+      fwqyxxData: {
+        syqjd: [],
+        ywxl: "",
+        xzqqjd: []
+      },
+      width: this.$bit.deviceType == 'PC' ? 290 : 100,
+      nameExit,
+      grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+      isLoad: true,
+      checkboxLouCeng: false,
+      colors: [
+        'primary',
+        'secondary',
+        'yellow darken-2',
+        'red',
+        'orange',
+      ],
+      carouselModel: 0,
+      zlName: '',
+      animateIn: '',
+      animateOut: '',
+      visible: true,
+      danyuanIndex: 0,
+      danYuanHao: 0,
+      chooseHdjdydm: '',
+      listData: [
+        {
+          c: [
+            {
+              "qsc": 0,
+              "h": [
+              ],
+            },
+          ],
+          dy: "0"
+        }
+      ],
+      ifChangeDanyuan: true,
+      rippleColor: 'primary',
+      value: '',
+      ZXH: null,
+      ywxh: null,
+      startPos: {
+        x: null,
+        y: null,
+        time: null
+      },
+      endPos: {
+        x: null,
+        y: null,
+        timeStemp: null
+      },
+      allChoose: true,
+      queryData: {},
+      hddyData: {},
+      paramId: '',
+      paramData: {},
+      toRouter: '',
+      ywdy: {},
+      carouselHeight: '',
+      btnType: {},
+      zjrData: {},
+      isMiddleman: false,
+      dqCity: ''
+    };
+  },
+  created() {
+    this.dqCity = window.baseConfig.versionType
+    Vue.prototype.$loading.show();
+    console.log("query=====");
+    console.log(this.$route.query);
+    if (this.$route.query.paramId) {
+      this.paramId = this.$route.query.paramId;
+      this.paramData = JSON.parse(this.$bit.session.getItem(`${this.paramId}`));
+
+      this.zlName = this.paramData.zl;
+      this.ZXH = this.paramData.zxh;
+      this.ywxh = this.paramData.ywxh;
+      this.toRouter = this.paramData.toRouter;
+      this.queryData = this.paramData;
+    } else {
+      this.zlName = decodeURIComponent(this.$route.query.zl);
+      this.ZXH = this.$route.query.zxh;
+      this.ywxh = this.$route.query.ywxh;
+      this.queryData = this.$route.query;
+    }
+    let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
+    console.log("dwInfo=====");
+    console.log(dwInfo);
+    if (dwInfo) {
+      this.queryData.dwxh = dwInfo.dwxh;
+    } else {
+      this.queryData.dwxh = "000";
+    }
+    // this.ZXH = 78166;
+    // this.ywxh = 2211;
+    //中介判断
+    if (this.paramData) {
+      if (this.paramData.type == 'middleman') {
+        this.isMiddleman = true;
+      }
+    }
+    if (this.isMiddleman) {
+      this.getZJRDataFn(() => {
+        this.getYwdy();
+      })
+    } else {
+      this.getYwdy();
+    }
+
+  },
+  async mounted() {
+
+  },
+  methods: {
+    objectSpanMethod({ row, column, rowIndex, columnIndex }) {
+      console.log(row['h' + (columnIndex - 1)])
+      if (columnIndex > 0) {
+        if (row['h' + (columnIndex - 1)]) {
+          //和下一行的房号相同占两行
+          if (this.$refs.lpbTable[0].data[rowIndex + 1] && this.$refs.lpbTable[0].data[rowIndex + 1]['h' + (columnIndex - 1)]) {
+            if (row['h' + (columnIndex - 1)].fh === this.$refs.lpbTable[0].data[rowIndex + 1]['h' + (columnIndex - 1)].fh) {
+              return {
+                rowspan: 2,
+                colspan: 1
+              };
+            }
+          }
+          //和上一行的房号相同去掉
+          if (this.$refs.lpbTable[0].data[rowIndex - 1] && this.$refs.lpbTable[0].data[rowIndex - 1]['h' + (columnIndex - 1)]) {
+            if (row['h' + (columnIndex - 1)].fh === this.$refs.lpbTable[0].data[rowIndex - 1]['h' + (columnIndex - 1)].fh) {
+              return {
+                rowspan: 0,
+                colspan: 0
+              };
+            }
+          }
+        }
+      }
+    },
+    btApply() {
+      if (this.hddyData.hdczqllb == '所有权' || this.hddyData.hdczqllb == '抵押权' || this.hddyData.hdczqllb == '用益权') {
+        if (this.hddyData.sjywmc.indexOf('更内容') != -1) {
+          if ((this.fwqyxxData.ywxl.indexOf('已备案') != -1)) {
+            return true;
+          } else {
+            return false;
+          }
+        }
+        if ((this.hddyData.sjywmc.indexOf('期房买卖') != -1) && (this.hddyData.sjywmc.indexOf('注销') != -1)) {
+          if (this.fwqyxxData.ywxl.indexOf('已备案') != -1) {
+            return true;
+          } else {
+            return false;
+          }
+        }
+        if ((this.itemsFWXX.ywxl.indexOf('可售') != -1) && (this.itemsFWXX.syq != "true")) {
+          this.$message.error("房屋无权利无法申请。015HZJ");
+          return false;
+        }
+        if ((this.itemsFWXX.ywxl.indexOf('可售') != -1) && (this.itemsFWXX.xzq != "true")) {
+          this.$message.error("房屋被限制无法申请。015HZJ");
+          return false;
+        }
+        if (this.dqCity.indexOf('铜陵') != -1 || this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('宝鸡') != -1 || this.dqCity.indexOf('盐城') != -1) {
+          if (this.fwqyxxData.ywxl.indexOf('已备案') != -1 || this.fwqyxxData.ywxl.indexOf('已网签') != -1) {
+            return true;
+          }
+        }
+        if (this.fwqyxxData.ywxl.indexOf('已认购') != -1 || this.fwqyxxData.ywxl.indexOf('可售') != -1) {
+          return true;
+        }
+        return false;
+      } else if (this.hddyData.hdczqllb == '限制权') {
+        if (this.grInfo.dwinfo.dwlb.indexOf('资规') != -1 || this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('法院') != -1) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+    },
+    clickHt(htbabm, fwqyxxData) {
+      let htbh = htbabm;
+      let htzt = "";
+      let htbb = "l";
+      if (fwqyxxData.ywxl.indexOf("已备案") != -1) {
+        htzt = "ba";
+      }
+      if (fwqyxxData.ywxl.indexOf("已认购议定") != -1) {
+        htzt = "yd";
+      }
+      if (fwqyxxData.ywxl.indexOf("已认购草签") != -1) {
+        htzt = "cq";
+      }
+
+      if (htbabm.indexOf("HTBA2019") != -1 || htbabm.indexOf("HTBA2020") != -1 || htbabm.indexOf("HTBA2021") != -1) {
+        htbb = "n";
+      }
+
+      let url = "/ctt/ht/editContract?canedit=false&canbasedata=true&jcqf=zj-sb2020-get-htxx&wdlb=HTMB-MMHT-QFQF-ZX&htbh=" + htbh + "&htzt=" + htzt + "&htbb=" + htbb;
+
+      this.$bit.router.push(url);
+    },
+    syqColor(items2) {
+      if (items2.ywxl.indexOf("配套") != -1) {//不可网签-配套
+        return "#C1CDC2";
+      }
+      if (items2.ywxl.indexOf("物管") != -1) {//不可网签-物管
+        return "#DADBC4";
+      }
+      if (items2.ywxl.indexOf("自用") != -1) {//不可网签-自用
+        return "#D8DBD3";
+      }
+      if (items2.ywxl.indexOf("已备案") != -1) {//不可网签-已备案
+        return "#E6E9E4";
+      }
+      if (items2.ywxl.indexOf("已认购议定") != -1) {//不可网签-已网签
+        return "#C6F5B3";
+      }
+      if (items2.ywxl.indexOf("已认购草签") != -1) {//可网签-已认购
+        return "#85EEA0";
+      }
+      if (items2.ywxl.indexOf("可售") != -1) {//可网签-未认购
+        return "#ABF1CA";
+      }
+      return "#ABF1CA";
+    },
+    chooseWu() {
+      this.$message.error("无效房或无权利房。015HZJ");
+    },
+    getYwdy() {
+      this.$http.get("/ywdy/getYwdy?ywmcxh=" + this.queryData.ywxh).then(res => {
+        console.log("getYwdy=====");//hdbgdnr  hdczqllb
+        console.log(res);
+        this.ywdy = res;
+        this.hddyData = res.hddy;
+        this.getlpb();
+      });
+    },
+    getlpb() {
+      console.log(this.queryData)
+      this.$http.post("/businesslpb/getlpb", this.queryData).then(res => {
+        console.log("getlpb=====");
+        console.log(res);
+        let data = this.$bit.housesGroupFn(res.lpb).dy
+        data.forEach(dy => {
+          dy.c.forEach((c, index_c) => {
+            if (index_c == 0) {
+              c.h.forEach((h, index) => {
+                c['h' + index] = h
+                this.itemArr.push('h' + index)
+              })
+            } else {
+              c.h.forEach((h, index) => {
+                c['h' + index] = h
+              })
+            }
+          })
+        })
+        this.listData = data;
+        console.log("listData=====");
+        console.log(this.listData);
+        // for(let i = 0;this.listData.length > i; i++){
+        //       this.listData[i].c = this.listData[i].c.reverse();//倒序
+        // }
+        this.danYuanHao = this.listData[this.danyuanIndex].dy;
+        this.isLoad = false;
+        Vue.prototype.$loading.hide();
+        this.btnTypeFn();
+      });
+    },
+    chooseFangHao(index0, index1, index2) {//多選
+      this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
+    },
+    clickFWXX(items2, index1, index2) {
+      console.log(items2)
+      this.$http.post("/businesslpb/getfwqyxx", { fbm: items2.fbm, hxh: items2.hxh, ...this.queryData }).then(async res => {
+        await this.$loading.hide();
+        this.fwqyxxData = res;
+        this.dialogFWXX = true;
+        this.itemsFWXX = items2;
+        if (res.nsdj) {
+          this.nsdjIsappear = true;
+          this.itemsFWXX.nsdj = res.nsdj;
+          console.log("拟售单价2", this.itemsFWXX.nsdj);
+        }
+
+      });
+
+    },
+    async chooseFangHao2(item) {//單選
+      this.dialogFWXX = false;
+      if (this.hddyData.sjywmc.indexOf('抵(买卖)') != -1) {
+        item.sfcjdyyw = '是';
+      }
+      let Hdjdydm = item.hdjdydm;
+      let Fbm = item.fbm;
+      let data = {};
+      data.ywxh = this.ywxh;
+      data.fwxx = [{ ...item }];
+
+      let url = "";
+      if (this.hddyData.hdbgdnr.indexOf("转移") != -1) {
+        //url = "/applyzy_self";
+        if (this.hddyData.llywmc.indexOf('期房') != -1) {
+          url = "/applyzy_qf";
+        } else {
+          url = "/applyzy_self";//转移 自行成交
+        }
+      }
+      if (this.hddyData.hdbgdnr.indexOf("更名") != -1) {
+        url = `/applygrm?ywxh=${this.ywxh}`;//更名
+      }
+      if (this.hddyData.hdbgdnr.indexOf("更物") != -1) {
+        url = `/applygw?ywxh=${this.ywxh}`;//更物
+      }
+      if (this.hddyData.hdbgdnr.indexOf("更内容") != -1) {
+        url = `/applygnr?ywxh=${this.ywxh}`;//更内容
+      }
+      url = this.toRouter || url;
+      let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
+      await this.$loading.show();
+      this.$http.post("/v2/business/validateCanDone", data).then(res => {//先校验是否可点
+        // this.$router.push({
+        //  path: url,
+        //  query:{ fbm:Fbm,hxh:item.hxh,...this.queryData}
+        // });
+        if (this.hddyData.llywmc.indexOf('期房') != 1) {
+          if (this.isMiddleman) {
+            this.$confirm(`确定授权此套房屋?`, [
+              {
+                text: '取消'
+              },
+              {
+                text: '授权',
+                onPress: () => {
+                  this.$loading.show();
+                  this.middlemanCreateYWBBHFn([{ ywxh: this.ywxh, ...this.paramData, ...item }]);
+                }
+              }
+            ])
+          } else {
+            this.$bit.router.push(url, { ywxh: this.ywxh, ...this.paramData, ...item, houseArr: [item] }, true);
+          }
+        } else {
+          this.$router.push({
+            path: url,
+            query: { fbm: Fbm, hxh: item.hxh, ...this.queryData }
+          });
+        }
+
+      });
+    },
+    chooseFangBt(type, louCengIndex, fangIndex) {
+
+      if (type == "all") {
+        console.log(this.allChoose)
+        console.log(this.listData)
+        if (this.allChoose) {
+          for (let i = 0; this.listData.length > i; i++) {
+            for (let j = 0; this.listData[i].c.length > j; j++) {
+              for (let k = 0; this.listData[i].c[j].h.length > k; k++) {
+                Vue.set(this.listData[i].c[j].h[k], "chooseFang", false);
+              }
+              Vue.set(this.listData[i].c[j], "chooseLouCeng", false);
+            }
+          }
+          this.allChoose = false;
+        } else {
+          for (let i = 0; this.listData.length > i; i++) {
+            for (let j = 0; this.listData[i].c.length > j; j++) {
+              for (let k = 0; this.listData[i].c[j].h.length > k; k++) {
+                Vue.set(this.listData[i].c[j].h[k], "chooseFang", true);
+              }
+              Vue.set(this.listData[i].c[j], "chooseLouCeng", true);
+            }
+          }
+          this.allChoose = true;
+        }
+      }
+      if (type == "danyuan") {
+        if (this.listData[this.danyuanIndex].chooseDanYuan) {
+          for (let i = 0; this.listData[this.danyuanIndex].c.length > i; i++) {
+            for (let j = 0; this.listData[this.danyuanIndex].c[i].h.length > j; j++) {
+              Vue.set(this.listData[this.danyuanIndex].c[i].h[j], "chooseFang", false);
+            }
+            Vue.set(this.listData[this.danyuanIndex].c[i], "chooseLouCeng", false);
+          }
+          Vue.set(this.listData[this.danyuanIndex], "chooseDanYuan", false);
+        } else {
+          for (let i = 0; this.listData[this.danyuanIndex].c.length > i; i++) {
+            for (let j = 0; this.listData[this.danyuanIndex].c[i].h.length > j; j++) {
+              Vue.set(this.listData[this.danyuanIndex].c[i].h[j], "chooseFang", true);
+            }
+            Vue.set(this.listData[this.danyuanIndex].c[i], "chooseLouCeng", true);
+          }
+          Vue.set(this.listData[this.danyuanIndex], "chooseDanYuan", true);
+        }
+      }
+      if (type == "ceng") {
+        if (this.listData[this.danyuanIndex].c[louCengIndex].chooseLouCeng) {
+          for (let i = 0; this.listData[this.danyuanIndex].c[louCengIndex].h.length > i; i++) {
+            Vue.set(this.listData[this.danyuanIndex].c[louCengIndex].h[i], "chooseFang", false);
+          }
+          Vue.set(this.listData[this.danyuanIndex].c[louCengIndex], "chooseLouCeng", false);
+        } else {
+          for (let i = 0; this.listData[this.danyuanIndex].c[louCengIndex].h.length > i; i++) {
+            Vue.set(this.listData[this.danyuanIndex].c[louCengIndex].h[i], "chooseFang", true);
+          }
+          Vue.set(this.listData[this.danyuanIndex].c[louCengIndex], "chooseLouCeng", true);
+        }
+      }
+      if (type == "fang") {
+        if (this.listData[this.danyuanIndex].c[louCengIndex].h[fangIndex].chooseFang) {
+          Vue.set(this.listData[this.danyuanIndex].c[louCengIndex].h[fangIndex], "chooseFang", false);
+        } else {
+          Vue.set(this.listData[this.danyuanIndex].c[louCengIndex].h[fangIndex], "chooseFang", true);
+        }
+      }
+    },
+    moveLeft() {
+      this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft - 88;
+    },
+    moveRight() {
+      this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft + 88;
+    },
+    test() {
+      // console.log(`scroll bar update`);
+    },
+    getAngle(angx, angy) {
+      return Math.atan2(angy, angx) * 180 / Math.PI;
+    },
+    getDirection(startx, starty, endx, endy) {
+      var angx = endx - startx;
+      var angy = endy - starty;
+      var result = 0; //默认标记没有滑动
+      //如果滑动距离太短
+      if (Math.abs(angx) < 2 && Math.abs(angy) < 2) {
+        return result;
+      }
+      var angle = this.getAngle(angx, angy);
+      if (angle >= -135 && angle <= -45) {
+        console.log("向上");
+        result = 1; //向上
+      } else if (angle > 45 && angle < 135) {
+        console.log("向下");
+        result = 2; //向下
+      } else if ((angle >= 135 && angle <= 180) || (angle >= -180 && angle < -135)) {
+        console.log("向左");
+        // if(this.ifChangeDanyuan == true){//向左滑到底切换单元
+        //   this.add();
+        // }
+      } else if (angle >= -45 && angle <= 45) {
+        console.log("向右");
+        // if(this.ifChangeDanyuan == true){//向右滑到底切换单元
+        //   this.reduce();
+        // }
+      }
+      return result;
+    },
+    start(event) {
+      let tabbarRef = this.$refs.tabbarRef;
+      let touchS = event.targetTouches[0]; //touches数组对象获得屏幕上所有的touch，取第一个touch
+      this.startPos.x = touchS.pageX;//取第一个touch的坐标值  
+      this.startPos.y = touchS.pageY;//取第一个touch的坐标值  
+      this.startPos.time = new Date();//取第一个touch的坐标值  
+    },
+    move(event) {
+      //当屏幕有多个touch或者页面被缩放过，就不执行move操作
+      if (event.targetTouches.length > 1 || event.scale && event.scale !== 1) return;
+    },
+    end(event) {
+      let touchE = event.changedTouches[0];
+      this.endPos.x = touchE.pageX;
+      this.endPos.y = touchE.pageY;
+      this.endPos.timeStemp = new Date();
+      let direction = this.getDirection(this.startPos.x, this.startPos.y, this.endPos.x, this.endPos.y);
+    },
+
+
+
+    listScroll($event) {
+      var _this = this
+      this.ifChangeDanyuan = false;
+      if ((parseInt($event.target.clientWidth) + parseInt($event.target.scrollLeft)) === parseInt($event.target.scrollWidth)) {
+        this.ifChangeDanyuan = true;
+        console.log("dao1111");
+        // this.add();              
+      }
+      if (parseInt($event.target.scrollLeft) === 0) {
+        console.log("dao1111");
+        this.ifChangeDanyuan = true;
+        // this.reduce();              
+      }
+    },
+    changeDanyuan($event) {//按住滑动
+      // console.log($event.changedTouches[0].screenX - $event.changedTouches[0].screenY)
+      let num = $event.changedTouches[0].screenX - $event.changedTouches[0].screenY;
+      if (num > 0 && this.ifChangeDanyuan == true) {
+        this.reduce();
+      }
+      if (num < 0 && this.ifChangeDanyuan == true) {
+        this.add();
+      }
+      this.ifChangeDanyuan = true;
+    },
+    add2($event) {
+
+    },
+    reduce2() {
+      console.log("reduce2")
+    },
+    add() {
+      if (this.listData.length < 2) {//单元数量少于2时，不切换
+        return;
+      }
+      this.carouselModel++;
+
+      this.animateIn = '';
+      this.animateOut = '';
+      if ((this.danyuanIndex + 1) == this.listData.length) {
+        this.danyuanIndex = 0;
+      } else {
+        this.danyuanIndex++;
+      }
+      this.danYuanHao = this.listData[this.danyuanIndex].dy;
+
+      this.animateIn = 'animate__animated animate__rotateInDownRight';
+      this.animateOut = 'animate__animated animate__rotateOutDownRight';
+      this.visible = !this.visible;
+      // this.visible = false;
+      // await setTimeout(function(){
+      //   this.visible = true;
+      //   console.log("setTimeout")
+      // },100);
+
+    },
+    reduce() {
+      if (this.listData.length < 2) {//单元数量少于2时，不切换
+        return;
+      }
+
+      if (this.carouselModel == 0) {
+        this.carouselModel = this.listData.length - 1;
+      } else {
+        this.carouselModel--;
+      }
+
+
+      this.animateIn = '';
+      this.animateOut = '';
+      if (this.danyuanIndex == 0) {
+        this.danyuanIndex = this.listData.length - 1;
+      } else {
+        this.danyuanIndex--;
+      }
+      this.danYuanHao = this.listData[this.danyuanIndex].dy;
+
+      this.animateIn = 'animate__animated animate__rotateInDownLeft';
+      this.animateOut = 'animate__animated animate__rotateOutDownLeft';
+      this.visible = !this.visible;
+    },
+    submit() {
+      let chooseArry = [];
+      for (let i = 0; this.listData.length > i; i++) {
+        for (let j = 0; this.listData[i].c.length > j; j++) {
+          for (let k = 0; this.listData[i].c[j].h.length > k; k++) {
+            if (this.listData[i].c[j].h[k].chooseFang) {
+              chooseArry.push(this.listData[i].c[j].h[k].hdjdydm);
+            }
+          }
+        }
+      }
+      console.log("chooseArry")
+      console.log(chooseArry)
+      this.$message.success("提交成功!");
+      this.$bit.router.push('/index');
+    },
+    //按钮判断
+    btnTypeFn() {
+      if (this.isMiddleman) {
+        this.btnType = {
+          backFn: '否',
+          tip: '选择房屋直接授权',
+        }
+      }
+      //动态设置高度
+      let timer = setTimeout(() => {
+        clearTimeout(timer);
+        this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight - this.$refs.colorDiv.offsetHeight - this.$refs.tipDiv.offsetHeight - this.$refs.topDiv.offsetHeight - 12;
+        console.log(this.carouselHeight)
+      }, 0)
+
+    },
+    //获取经纪人信息
+    async getZJRDataFn(callback) {
+      if (this.isMiddleman) {
+        await this.$http.post('/v2/business/getInfoByToken', { tokenInfo: this.paramData.tokenInfo }, { bitload: false }).then(async res => {
+          this.zjrData = res;
+          if (callback) {
+            callback();
+          }
+        })
+      } else {
+        if (callback) {
+          callback();
+        }
+      }
+    },
+    //中介生成业务
+    async middlemanCreateYWBBHFn(selected) {
+      let zjrObj = {
+        dwlb: this.zjrData.dwinfo.dwlb,
+        dwqch: this.zjrData.dwinfo.dwqch,
+        dwxh: this.zjrData.dwinfo.dwxh,
+        grqch: this.zjrData.userinfo.grqch,
+        grxh: this.zjrData.userinfo.grxh,
+        zjhm: this.zjrData.userinfo.zjhm,
+        zjlb: this.zjrData.userinfo.zjlb,
+        zjrlb: '经纪企业'
+      }
+      for (var index = 0; index < selected.length; index++) {
+        let val = selected[index];
+        let data = { ywxh: this.ywxh, ...val };
+        await this.$http.post('/spxf/business/house/info', data, { bitload: false }).then(async res => {
+          let indexModulesData = await this.$bit.modulesDataFn(res);
+          indexModulesData.ywxh = this.ywxh;
+          if (this.$route.query.ywxlxh) {
+            indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+            indexModulesData.hd.ywxlxhAbled = false;
+          } else {
+            indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+          }
+          indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+          indexModulesData.sfcjdyyw = val.sfcjdyyw;
+          //获取联系信息
+          console.log(111231323, indexModulesData)
+          await this.$bit.getLxxxFn(indexModulesData, this.ywdy.hddy).then(async (resModulesData) => {
+            indexModulesData = resModulesData;
+            //添加当前人为中间人...
+            indexModulesData.zjr.push(zjrObj);
+            //添加代理人
+            if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
+              indexModulesData = this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'yd');
+            }
+            //初始化快递信息
+            indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+            //获取房屋信息之后先保存一次,即先生成业务编号
+            console.log('初次保存的数据:', indexModulesData)
+            if (index == 0) {
+              this.modulesData = indexModulesData;
+            } else {
+              indexModulesData.glywbh = this.ywbh;
+            }
+            await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
+              if (index == 0) { this.ywbh = res1; }
+              if (index == selected.length - 1) {
+                await this.$loading.hide();
+                await this.$confirm('授权成功', [{
+                  text: '知道了', onPress: async () => {
+                    await this.$bit.router.replace('/list_lsjl');
+                  }
+                }])
+              }
+            })
+          });
+        })
+          .catch(async err => {
+            await this.$loading.hide();
+          });
+      }
+    }
+  }
+};
+</script>
+<style lang="scss"  scoped>
+.ps__rail-x {
+  display: block;
+  z-index: 99 !important; /*大于fixed table 的z-index*/
+}
+.aaa {
+  color: #3b8347;
+  border: solid 1px #d1d4d6;
+  text-align: center;
+  background-color: #f56839;
+  overflow-x: hidden;
+}
+.chaoChu {
+  white-space: nowrap;
+  overflow-x: scroll;
+}
+.chaoChu_col {
+  display: inline-block;
+  width: 100px;
+  margin-right: 10px;
+  margin-top: 12px;
+}
+.topClass {
+  margin-top: -15px;
+}
+.choosedFang {
+  background-color: #f1f2f3;
+}
+.neibu_col {
+  position: relative;
+  top: 0;
+  height: 100%;
+  overflow-x: scroll;
+  white-space: nowrap;
+  padding: 0;
+}
+
+.classCard {
+  /* background-color: #007ae1!important;
+  color: #000; */
+  width: 100px;
+  height: 26px;
+}
+.classCardWu {
+  width: 100px;
+  height: 26px;
+  background-color: #eae9e8 !important;
+  border: dashed 1px #abf1ca;
+}
+.classCardWu2 {
+  width: 100px;
+  height: 26px;
+}
+.spanZi {
+  position: absolute;
+  top: 0;
+  bottom: 0%;
+  left: 0;
+  right: 0%;
+  z-index: 4;
+  font-weight: bold;
+  color: #313131;
+}
+.spanZuoShang {
+  position: absolute;
+  top: 0;
+  bottom: 50%;
+  left: 0;
+  right: 50%;
+  background-color: #ffe7cd !important;
+  z-index: 1;
+  /* opacity:0.8; */
+}
+.spanZuoXia {
+  position: absolute;
+  top: 50%;
+  bottom: 0;
+  left: 0;
+  right: 50%;
+  background-color: #f67b74 !important;
+  z-index: 1;
+  /* opacity:0.8; */
+}
+.spanZuoXia2 {
+  position: absolute;
+  top: 50%;
+  bottom: 0;
+  left: 0;
+  right: 50%;
+  background-color: #fe9680 !important;
+  z-index: 1;
+  /* opacity:0.8; */
+}
+.spanYouShang {
+  position: absolute;
+  top: 0;
+  bottom: 50%;
+  left: 50%;
+  right: 0;
+  background-color: #ffe67b !important;
+  z-index: 1;
+  /* opacity:0.8; */
+}
+.spanYouXia {
+  position: absolute;
+  top: 50%;
+  bottom: 0%;
+  left: 50%;
+  right: 0;
+  background-color: #7bb3f7 !important;
+  z-index: 1;
+  /* opacity:0.8; */
+}
+.spanIcon {
+  position: absolute;
+  left: 0%;
+  z-index: 5;
+}
+#bbb {
+  padding: 0;
+  /* margin-top: 15.9px; */
+  margin-left: 10px;
+  /*  */
+  height: 50px;
+}
+.v-input__control {
+  display: inline;
+}
+.v-input__slot {
+  display: inline;
+}
+.checkBox {
+  display: inline;
+}
+
+.page-loupanbiao {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+.tip-div {
+  padding: 0 16px;
+  padding-bottom: 12px;
+  text-align: center;
+  line-height: 20px;
+  span {
+    display: block;
+  }
+}
+.table-card {
+  padding: 10px;
+}
+</style>
