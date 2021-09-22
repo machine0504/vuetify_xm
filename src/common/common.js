@@ -1762,6 +1762,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 				//为false则需要上传身份证
 				if ( !uploadState ) {
 					//唤起
+					alert(wjxh)
 					Vue.prototype.$idcardUpload( ywbh, res.total, grInfo, wjxh, wjmc ).then( res0 => {
 						if ( res0 ) {
 							if ( hddy.sfsmrz == 1 ) {
