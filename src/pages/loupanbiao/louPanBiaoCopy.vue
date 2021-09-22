@@ -293,11 +293,11 @@
   </div>
 
 </template>
-
 <script>
 
 import Vue from 'vue';
 import btn from '@/components/modules/btn';
+// import { Table, TableColumn } from 'element-ui'
 import { nameExit } from '@/pages/apply/name';
 //VueTouch鼠標滑動
 import VueTouch from 'vue-touch'

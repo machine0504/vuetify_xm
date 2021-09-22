@@ -6,7 +6,7 @@ import 'url-search-params-polyfill';//让IE兼容new URLSearchParams()
 import store from './store/index';
 import '@/directives/index';
 //图片懒加载
-import VueLazyload from 'vue-lazyload'
+import VueLazyload from 'vue-lazyload' 
 Vue.use(VueLazyload, {
   error: require('./assets/imgerr.jpg'),
   loading: require('./assets/loading.gif')
@@ -21,8 +21,6 @@ import VueSimpleVerify from 'vue-simple-verify'
 import '../node_modules/vue-simple-verify/dist/vue-simple-verify.css'
 
 Vue.component('vue-simple-verify', VueSimpleVerify)
-import ElementUI from 'element-ui'
-Vue.use(ElementUI)
 //引入loading组件
 import Loading from './components/Loading'
 Vue.use(Loading)
