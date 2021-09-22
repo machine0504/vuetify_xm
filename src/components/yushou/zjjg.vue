@@ -43,7 +43,7 @@
 				</div>
 			</div>
 		</template>
-		<template>
+		<template v-else>
 			<div class="modules-div">
 				<div class="bit-title">
 					<bit-title title="资金监管">
