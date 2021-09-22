@@ -159,7 +159,7 @@
 								</v-card>
 							</div>
 							<!-- 幢数据 -->
-							<template v-for="(zh, indext) in zhuang">
+							<template v-for="(zh, indext) in ywData.yd_f.zhlist">
 								<div class="select-title" :key="'indext1_'+indext">
 									<div class="select-icon"></div>
 									<div class="select-text">
@@ -217,7 +217,6 @@
 														auto-grow
 														required
 														uppercase
-														@input="watchMoneyInput($event, indext)"
 														label="本次支付的重点监管资金额"
 														:disabled="!canEditFn()"
 														suffix="万元"
@@ -413,17 +412,16 @@ export default {
 						//将项目/个人信息取出来进行展示 防止因为缺失信息导致页面不显示或报错
 						try {
 							
-							this.ywData.yd_f.zhlist.forEach((item, index) => {
-								if (item.zjlb == '重点') {
-									this.zhuang.push(item);
-								}
-							});
-                            this.zhuang.forEach((item, index) => {
-                                this.zhuang[index].fkjdbl = item.fkjdbl || item.fkjdbl==0?item.fkjdbl:100
-                                this.sqzhjyArr.push(this.zhuang[index].sqzcjy)
-								// this.zhuang[index].sqzcjy = this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
-								// this.zhuang[index].bqzcjy = this.zhuang[index].bqzcjy==0||this.zhuang[index].bqzcjy ? this.zhuang[index].bqzcjy : this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
-							});
+							// this.ywData.yd_f.zhlist.forEach((item, index) => {
+							// 	if (item.zjlb == '重点') {
+							// 		this.zhuang.push(item);
+							// 	}
+							// });
+                            // this.zhuang.forEach((item, index) => {
+                            //     this.zhuang[index].fkjdbl = item.fkjdbl || item.fkjdbl==0?item.fkjdbl:100
+                            //     this.sqzhjyArr.push(this.zhuang[index].sqzcjy)
+								
+							// });
                             
 							
 						} catch (e) {}
@@ -496,19 +494,14 @@ export default {
 		zhuanginfo(callback){
          
 		  if (this.$refs.form_hd_1.validate()) {
-			  this.ywData.yd_f.zhlist.forEach((item, index) => {
-				this.zhuang.forEach(itemt => {
-					if (item.zl == itemt.zl) {
-						this.ywData.yd_f.zhlist[index].fkjd = itemt.fkjd;
-                        this.ywData.yd_f.zhlist[index].fkjdbl = itemt.fkjdbl
-						if (item.zjlb == '重点') {
-							// this.ywData.yd_f.zhlist[index].sqzcjy = itemt.sqzcjy;
-							// this.ywData.yd_f.zhlist[index].bqzcfs = itemt.bqzcfs;
-							// this.ywData.yd_f.zhlist[index].bqzcjy = itemt.bqzcjy;
-						}
-					}
-				});
-			});
+			//   this.ywData.yd_f.zhlist.forEach((item, index) => {
+			// 	this.zhuang.forEach(itemt => {
+			// 		if (item.zl == itemt.zl) {
+			// 			this.ywData.yd_f.zhlist[index].fkjd = itemt.fkjd;
+            //             this.ywData.yd_f.zhlist[index].fkjdbl = itemt.fkjdbl
+			// 		}
+			// 	});
+			// });
 			this.$http.post('/v2/business/saveFkData', this.ywData).then(async res => {
 				this.ywbh = res;
 				this.$message.success('保存成功');
