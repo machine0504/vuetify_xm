@@ -422,21 +422,21 @@ export default {
   methods: {
     //初始化函数
     async init(){
-      //单点登录获取信息
-      if (
-        this.$bit.storage.getItem("isToken") &&
-        this.$bit.storage.getItem("isLogin") &&
-        sessionStorage.getItem("thirdLogin")
-      ) {
-        await this.$api
-          .getGrInfo()
-          .then(async (res) => {
-            res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-            //存到vuex
-            await this.$store.commit("userInfo/set", res);
-          })
-          .catch((err) => {});
-      }
+      // //单点登录获取信息
+      // if (
+      //   this.$bit.storage.getItem("isToken") &&
+      //   this.$bit.storage.getItem("isLogin") &&
+      //   sessionStorage.getItem("thirdLogin")
+      // ) {
+      //   await this.$api
+      //     .getGrInfo()
+      //     .then(async (res) => {
+      //       res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+      //       //存到vuex
+      //       await this.$store.commit("userInfo/set", res);
+      //     })
+      //     .catch((err) => {});
+      // }
       this.grInfo=JSON.parse(localStorage.getItem('_userinfo'))
       await this.$http
         .get(`/v1/user/getGrByGrxh?grxh=${this.grInfo.grxh}`)
@@ -502,28 +502,28 @@ export default {
           });
       }
       if (localStorage["isLogin"] !== undefined) {
-        await this.$http.get("/v1/user/getSession").then((res) => {
-          console.log(res);
-          if (res.dwinfo !== undefined) {
+        // await this.$http.get("/v1/user/getSession").then((res) => {
+          //9.22
+          if (this.grInfo.dwinfo !== undefined) {
             this.dwqch =
-              res.dwinfo.dwqch.indexOf("有房家庭") !== -1
-                ? res.dwinfo.dwqch.replace("有房家庭", "购房家庭和有房家庭")
-                : res.dwinfo.dwqch.indexOf("有房单位") !== -1
-                ? res.dwinfo.dwqch.replace("有房家庭", "购房企业和有房企业")
-                : res.dwinfo.dwqch;
-            this.zjhm = res.dwinfo.zjhm;
+              this.grInfo.dwinfo.dwqch.indexOf("有房家庭") !== -1
+                ? this.grInfo.dwinfo.dwqch.replace("有房家庭", "购房家庭和有房家庭")
+                : this.grInfo.dwinfo.dwqch.indexOf("有房单位") !== -1
+                ? this.grInfo.dwinfo.dwqch.replace("有房家庭", "购房企业和有房企业")
+                : this.grInfo.dwinfo.dwqch;
+            this.zjhm = this.grInfo.dwinfo.zjhm;
             this.dwlb =
-              res.dwinfo.dwlb.indexOf("有房家庭") !== -1
+              this.grInfo.dwinfo.dwlb.indexOf("有房家庭") !== -1
                 ? "购房家庭和有房家庭"
-                : res.dwinfo.dwlb.indexOf("有房单位") !== -1
+                : this.grInfo.dwinfo.dwlb.indexOf("有房单位") !== -1
                 ? "购房企业和有房企业"
-                : res.dwinfo.dwlb.indexOf("住建/房管") !== -1
+                : this.grInfo.dwinfo.dwlb.indexOf("住建/房管") !== -1
                 ? "住建/房管局"
-                : res.dwinfo.dwlb.indexOf("权籍调查企业") !== -1
+                : this.grInfo.dwinfo.dwlb.indexOf("权籍调查企业") !== -1
                 ? "权调企业"
-                : res.dwinfo.dwlb;
-            this.sshy = res.dwinfo.sshy;
-            this.dwxh = res.dwinfo.dwxh;
+                : this.grInfo.dwinfo.dwlb;
+            this.sshy = this.grInfo.dwinfo.sshy;
+            this.dwxh = this.grInfo.dwinfo.dwxh;
             this.$http
               .post("/organization/management/getAllPerson", {
                 currPageNo: this.currPageNo,
@@ -531,9 +531,9 @@ export default {
               .then((res) => {
                 this.memberData = res.rows;
                 this.pageTotal = res.pageTotal;
-                let zjhm = this.grInfo.zjhm;
+                let grxh = this.grInfo.grxh;
                 this.memberData.forEach((v) => {
-                  if (v.zjhm === zjhm) {
+                  if (v.grxh === grxh) {
                     this.dqidArr.push({
                       roleid: v.roleid,
                       grdwj: v.grdwj,
@@ -555,10 +555,10 @@ export default {
                     }
                   }
                   if (v.roleid == 51) {
-                    this.fddbrzjhm = v.zjhm;
+                    this.fddbrzjhm = v.grxh;
                   }
                   if (v.roleid == 52) {
-                    this.yhdwfzr = v.zjhm;
+                    this.yhdwfzr = v.grxh;
                   }
                 });
                 //判断当前登陆人是不是在这一页 若不是 继续循环 直到找到当前登陆人为止
@@ -569,9 +569,9 @@ export default {
                       currPageNo: i,
                     }).then(res=>{
                       let memberData=res.rows
-                      let zjhm = this.grInfo.zjhm;
+                      let grxh = this.grInfo.grxh;
                         memberData.forEach((v) => {
-                        if (v.zjhm === zjhm) {
+                        if (v.grxh === grxh) {
                           this.dqidArr.push({
                             roleid: v.roleid,
                             grdwj: v.grdwj,
@@ -593,10 +593,10 @@ export default {
                           }
                         }
                         if (v.roleid == 51) {
-                          this.fddbrzjhm = v.zjhm;
+                          this.fddbrzjhm = v.grxh;
                         }
                         if (v.roleid == 52) {
-                          this.yhdwfzr = v.zjhm;
+                          this.yhdwfzr = v.grxh;
                         }
                       });
                     })
@@ -617,7 +617,7 @@ export default {
               },
             ]);
           }
-        });
+        // });
         let dqjs = this.grInfo.dwinfo
           ? this.grInfo.dwinfo.dwlb.indexOf("有房家庭") !== -1
             ? "购房家庭和有房家庭"

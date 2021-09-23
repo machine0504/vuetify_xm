@@ -28,6 +28,10 @@ import Loading from './components/Loading'
 Vue.use(Loading)
 Vue.prototype.$loading.show();
 
+//引入百分比loading组件
+import Progress from './components/Progress'
+Vue.use(Progress)
+
 //引入返回组件
 import goBack from './components/goback'
 Vue.use(goBack)
@@ -58,6 +62,10 @@ Vue.prototype.$app = isapp
 //引入confirm组件
 import confirm from './components/confirm/index'
 Vue.use(confirm)
+
+//引入popPanel组件
+import popPanel from './components/popPanel/index'
+Vue.use(popPanel)
 
 //引入身份证上传组件
 import idcardUpload from './components/idcardupload/index'

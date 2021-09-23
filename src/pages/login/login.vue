@@ -46,15 +46,19 @@
         >
         <v-btn text @click="forgetPassworld">忘记密码</v-btn>
       </v-row>
+      <v-row justify="center" v-if="versionType.indexOf('重庆')!=-1">
+          <vue-simple-verify ref="verify" @success="success" />
+      </v-row>
       <v-row class="mt-6" justify="center">
         <v-btn
           class="ma-2"
-          dark
           ripple
           large
           min-width="250"
           color="#64B5F6"
+          style="color:#fff"
           @click="testapi"
+          :disabled="hdyz"
         >
           登录
         </v-btn>
@@ -133,6 +137,9 @@ export default {
       downUrl: "",
       //点击次数
       clickNum: 0,
+      //
+      hdyz:true,
+      versionType:window.baseConfig.versionType
     };
   },
   created() {
@@ -143,6 +150,11 @@ export default {
       });
     } else {
       this.$loading.hide();
+    }
+    if(this.versionType.indexOf('重庆')!=-1){
+      this.hdyz=true
+    }else{
+      this.hdyz=false
     }
     this.ifLogined();
     this.cordovash = this.$app();
@@ -158,6 +170,10 @@ export default {
     }
   },
   methods: {
+        //滑动验证
+    success(){
+      this.hdyz=false
+    },
     websocketFn() {
       this.clickNum++;
       if (this.clickNum < 3) {
