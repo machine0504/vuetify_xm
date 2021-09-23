@@ -35,6 +35,14 @@ export default [{
     name: 'qianziiframe',
     component: () => import('../pages/qzsign/qianziiframe'), 
 },
+
+//测试北京ca公司签字
+//跳转外部签字框
+{
+    path: '/qianzitest',
+    name: 'qianzitest',
+    component: () => import('../pages/qzsign/qianzitest'), 
+},
 //资源管理
 {
     path: '/resource/identify',
