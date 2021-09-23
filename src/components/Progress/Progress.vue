@@ -1,5 +1,5 @@
 <template>
-    <div class='progress-show' v-if="active" @click="active=false">
+    <div class='progress-show' v-if="active">
         <div class='progress-position' style=" z-index: 9999;">
             <div class='progress-position-box'>
                 <svg width="120px" height="120px" class="svg">
@@ -43,9 +43,9 @@ export default {
                },10)
            }else{
                 let pie = document.querySelector('.progresstwo')
-                 pie.style.strokeDasharray = 0 +'px'
+                pie.style.strokeDasharray = 0 +'px'
            }
-       }, 
+        }, 
     },
     methods:{
         progresslength(){

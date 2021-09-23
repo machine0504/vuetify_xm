@@ -299,6 +299,8 @@ export default {
 	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,ems,gh,upLoad,zjjg },
 	data() {
 		return {
+			tabTimer: null,
+			firstLoad: true,
 			tabArr:[],
 			tab:'',
 			updateExportYb,
@@ -352,6 +354,23 @@ export default {
 	watch:{
 		'modulesData.hd.ywxlxh'(nVal,oVal){
 			this.ywxlChangeFn(nVal);
+		},
+		tab(nVal, oVal) {
+			//modulesData, hddy, ywxh, ywbh
+			if (!this.firstLoad && this.ywdy.hddy.hdmc == '申请') {
+				this.tabTimer = setTimeout(async () => {
+					if (this.tabTimer) {
+						clearTimeout(this.tabTimer);
+					}
+					await this.$loading.show();
+					await this.saveDataFn();
+					//处理将登人与将登权
+					this.modulesData = this.dealJDRQFn();
+					await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+						await this.$loading.hide();
+					});
+				}, 0);
+			}
 		}
 	},
 	methods: {
@@ -956,10 +975,12 @@ export default {
 						clearInterval(timer);
 						this.hiddenLoadFn(false);
 						await this.$loading.hide();
+						this.firstLoad = false;
 					}
 				},150)
 			}else{
 				this.hiddenLoadFn(false);
+				this.firstLoad = false;
 			}
 		},
 		//将录入的家庭成员保存到 modulesData 并保存合同
