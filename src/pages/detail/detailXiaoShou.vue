@@ -157,7 +157,12 @@
 				</v-row>
 			</div>
 		</div>
+	<!-- 附件悬浮框 -->
+    <xuanfukuang v-if='false' :imgArr='zjlbData'></xuanfukuang>
 </div>
+
+
+
 </template>
 
 <script>
@@ -177,8 +182,10 @@ import wuyefuwu from '@/components/yushou/wuyefuwu';
 import jiagebeian from '@/components/yushou/jiagebeian';
 import upLoad from '@/components/uploads/zjdata';
 
+import xuanfukuang from '@/components/XuanFuKuang/index.vue';
+
 export default {
-	components: { kaifaqiye,xiangmu,zhuang,jingdu,cqxsfa,zijin,wuyefuwu,cqdyqk,jiagebeian,upLoad,zongdi,fangyuan},
+	components: { kaifaqiye,xiangmu,zhuang,jingdu,cqxsfa,zijin,wuyefuwu,cqdyqk,jiagebeian,upLoad,zongdi,fangyuan,xuanfukuang},
     name:'xiaoshoufangan',
 	data(){
 		return {
