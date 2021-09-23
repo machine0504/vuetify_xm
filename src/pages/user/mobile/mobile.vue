@@ -80,16 +80,6 @@ export default {
       ywdy: null,
     };
   },
-  computed: {
-    //检查手机号是否输入正确或后台验证手机号是否能够注册
-    check_phone() {
-      return /^1[3456789]\d{9}$/.test(this.lxdh);
-    },
-    //检查能否发送短信验证码
-    canSendCode() {
-      return this.noteCodeText == "重新获取" || this.noteCodeText == "点击获取";
-    },
-  },
   async created() {
     await this.$api
       .getYwdy({

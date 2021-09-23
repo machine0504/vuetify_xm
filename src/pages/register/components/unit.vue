@@ -237,6 +237,8 @@ export default {
         }else{
           this.chongqing=true
         }
+        // ////////
+        // this.sfsmrz=1
   },
   methods: {
     seeAgreement() {
