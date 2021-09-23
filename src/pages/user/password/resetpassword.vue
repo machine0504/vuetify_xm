@@ -26,7 +26,7 @@
               @click:append="pasShow = !pasShow"
             ></v-text-field>
           </v-col>
-          <v-col cols="12" sm="6" style="display: flex">
+          <!-- <v-col cols="12" sm="6" style="display: flex">
             <v-text-field
               dense
               prepend-icon="mdi-whatsapp"
@@ -44,7 +44,7 @@
               @click="sendCode"
               >{{ noteCodeText }}</v-btn
             >
-          </v-col>
+          </v-col> -->
         </v-row>
       </v-form>
       <v-row justify="center">
