@@ -51,11 +51,11 @@ const storageXzqhVersion  = storage.getItem('xzqhVersion')?storage.getItem('xzqh
 //路由拦截 跳转之前
 router.beforeEach(async (to, from, next)=>{
 	//sm2 公钥获取
-	if(!storage.getItem('sm2Pubkey')){
-		await Vue.prototype.$http.post('/sys/login/getSm2PublicKey',{}, {errorHandle:false}).then(async res => {
-			Vue.prototype.$bit.session.setItem('sm2Pubkey', res);
-		})
-	}
+	// if(!storage.getItem('sm2Pubkey')){
+	// 	await Vue.prototype.$http.post('/sys/login/getSm2PublicKey',{}, {errorHandle:false}).then(async res => {
+	// 		Vue.prototype.$bit.session.setItem('sm2Pubkey', res);
+	// 	})
+	// }
 	//字典获取
 	if(!storage.getItem('tempSelectList')||storageZdVersion!=zdVersion){
 		await Vue.prototype.$http.get('/dictionary/all', { errorHandle:false}).then(async res => {
