@@ -66,6 +66,17 @@ const storage = {
 	}
 }
 
+const sm2EncryptionFn = (str)=>{
+	/*eslint-disable*/
+	let sm2Pubkey = session.getItem('sm2Pubkey');
+	if(sm2Encrypt){
+		return sm2Encrypt(str, sm2Pubkey, 1);
+	}else{
+		return str;
+	}	
+}
+window.sm2EncryptionFn = sm2EncryptionFn;
+
 //PC还是移动端
 let userAgentInfo = navigator.userAgent;
 let Agents = [ "Android", "webOS", "iPhone", "iPod", "iPad", "BlackBerry", "SymbianOS", "Windows Phone" ];
@@ -3212,6 +3223,7 @@ const scanValidateFn = async ( hddy, autofill ) => {
 
 
 export default {
+	sm2EncryptionFn,
 	session,
 	storage,
 	deviceType,
