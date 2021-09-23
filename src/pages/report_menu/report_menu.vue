@@ -1,11 +1,11 @@
 <template>
   <div class="table">
     <div class="ymtable">
-      <div class="flex">
+     <!-- <div class="flex">
         <bit-select noDefault label="区划" v-model="qx" :items="qxList" item-text="dickey" item-value="dickey" clearable></bit-select>
         <bit-date label="开始时间" v-model="startTime" clearable :today="false"></bit-date>
         <bit-date label="结束时间" v-model="endTime" clearable :today="false"></bit-date>
-      </div>
+      </div> -->
       <table style="margin-top:10px;">
         <thead>
           <tr>
@@ -17,7 +17,7 @@
           <tr v-for="(item,index) in list" :key="index">
             <td>{{item.name}}</td>
             <td style="width:150px;">
-              <input type="button" @click="output(item.param)" value="输出" />
+              <input type="button" @click="output(item.path)" value="查询" />
             </td>
           </tr>
         </tbody>
@@ -28,45 +28,54 @@
 
 <script>
 import { province } from '../../apis/ctt-xzqh'
-import bitSelect from '../../components/ui/bit-select/bit-select.vue'
+// import bitSelect from '../../components/ui/bit-select/bit-select.vue'
 
 export default {
-  components: { bitSelect },
+  // components: { bitSelect },
   data() {
     return {
       list: [
         {
-          name: "预售许可查询",
+			name: "监管协议下全部楼栋信息",
+			path: "1.监管协议下楼栋信息",
+			param: "52133"
+        },
+		{
+			name: "楼栋信息",
+			path: "2.楼栋信息",
+			param: "1240"
+		},
+		{
+		  name: "楼栋具体入账信息",
+		  path: "3.楼栋具体入账信息",
+		  param: "52135"
+		},
+		{
+		  name: "预售资金记账记录",
+		  path: "4.预售资金记账记录",
+		  param: "52140"
+		},
+		{
+		  name: "重点监管资金拨付列表",
+		  path: "5.重点监管资金拨付列表",
+		  param: "1230"
+		},
+		{
+		  name: "非重点监管资金拨付列表",
+		  path: "6.非重点监管资金拨付列表",
+		  param: "1220"
+		},
+		{
+          name: "商品房预售许可列表",
+		  path: "7.商品房预售许可列表",
           param: "1210"
         },
         {
           name: "商品房合同管理列表",
+		  path: "8.商品房合同管理列表",
           param: "52131"
-        },
-        {
-          name: "监管协议下全部楼栋信息",
-          param: "52133"
-        },
-        {
-          name: "楼栋信息",
-          param: "1240"
-        },
-        {
-          name: "楼栋具体入账信息",
-          param: "52135"
-        },
-        {
-          name: "预售资金记账记录",
-          param: "52140"
-        },
-        {
-          name: "重点监管资金拨付列表",
-          param: "1230"
-        },
-        {
-          name: "非重点监管资金拨付列表",
-          param: "1220"
-        },
+        }
+		
       ],
       // link: "http://yancheng.bit-service.com:8082/ii-ui/export/downloadTableFile?parameter=",
       link:`${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`,
@@ -108,7 +117,10 @@ export default {
         return
       }
       let a = document.createElement("a")
-      let str = this.link + param
+      let start = 'http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3A';
+	  let end = '.prpt/viewer?userid=admin&password=bitservice';
+	  let str;
+	  let pentaho;
       if (this.startTime) {
         str += `_KSSJ:${this.startTime}`
       } else {
@@ -124,7 +136,8 @@ export default {
       } else {
         str += `_XZQH:`
       }
-      a.setAttribute("href", str)
+	  pentaho = start + param + end
+      a.setAttribute("href", pentaho)
       document.body.appendChild(a)
       a.click()
       document.body.removeChild(a)
