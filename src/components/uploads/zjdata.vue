@@ -86,6 +86,9 @@
                 uploadEdit&&zjEdit(up.wjmc)
               "><span style="font-size: 16px">获取电子证照</span>
             </v-btn>
+            <v-btn class="add-btn" depressed text color="primary" @click="getDataList(up.wjmc, up.wjxh, index)" v-if="up.wjmc=='其他涉税资料'&&versionType.indexOf('铜陵') !== -1">
+              <span style="font-size: 16px">拉取资料</span>
+            </v-btn>
           </div>
           <up-load :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData"></up-load>
         </template>
@@ -124,7 +127,59 @@
           </v-btn>
         </v-card-actions>
       </v-card>
-
+    </v-dialog>
+    <!-- 铜陵拉取资料 -->
+    <v-dialog v-model="TLDialog1" max-width="500">
+      <v-card>
+        <v-card-text class="pa-2 pb-3 pt-1">
+          <template v-if="isShowList==1">
+            <v-btn class="add-btn" depressed text color="primary" v-for="(dataItem,index) in dataList" :key="index" @click="setParams(dataItem)">
+              <span style="font-size: 16px">{{dataItem.certificateType}}</span>
+            </v-btn>
+          </template>
+          <template v-if="isShowList==2">
+            <template v-for="(value,key,index) in selectItem">
+              <bit-input v-if="key=='certificateType'" :key="index" v-model="paramData[key]" disabled></bit-input>
+            </template>
+            <template v-for="(value,key,index) in selectItem">
+              <bit-input v-if="key!='jgbmArr'&&key!='jgbm'&&key!='certificateType'" :key="index" v-model="paramData[key]" :placeholder="'请输入' + value"></bit-input>
+              <v-select v-if="key=='jgbm'" :key="index" :items="selectItem.jgbmArr" noDefault item-text="gzjgmc" item-value="gzjgbm" v-model="paramData[key]" label="请选择公证机构"></v-select>
+            </template>
+          </template>
+          <template v-if="isShowList==3">
+            <template v-for="(item,index) in dataInfoList">
+              <bit-input v-for="(value,key,index1) in item" :key="'input_' + index1 + 'aa' + index" :value="value" :label="key" disabled></bit-input>
+              <br :key="'br_' + index">
+            </template>
+          </template>
+        </v-card-text>
+        <v-card-actions>
+          <template v-if="isShowList==1">
+            <v-spacer></v-spacer>
+            <v-btn color="green darken-1" text @click="()=>{this.TLDialog1 = false;this.dataList = []}">
+              取消
+            </v-btn>
+          </template>
+          <template v-if="isShowList==2">
+            <v-spacer></v-spacer>
+            <v-btn color="green darken-1" text @click="()=>{this.selectItem = [];this.paramData = {};this.isShowList = 1}">
+              返回
+            </v-btn>
+            <v-btn color="green darken-1" text @click="getDataDetali">
+              确认
+            </v-btn>
+          </template>
+          <template v-if="isShowList==3">
+            <v-spacer></v-spacer>
+            <v-btn color="green darken-1" text @click="()=>{this.dataInfoList = [];this.setDataList = [];this.isShowList = 2}">
+              返回
+            </v-btn>
+            <v-btn color="green darken-1" text @click="setDataDetail">
+              确认
+            </v-btn>
+          </template>
+        </v-card-actions>
+      </v-card>
     </v-dialog>
   </div>
 </template>
@@ -137,7 +192,7 @@ export default {
     upLoad: () => import("@/components/uploads/index"),
     captureDeviceTl: () =>
       import("@/components/captureDeviceTl/captureDeviceTl"),
-    zjupload: () => import("@/pages/staff/components/zjupload"),
+    zjupload: () => import("@/pages/staff/components/zjupload")
   },
   data() {
     return {
@@ -169,7 +224,16 @@ export default {
       //铜陵电子证照token
       authToken: '',
       TLDialog: false,
-      currentItem: {}
+      currentItem: {},
+      //铜陵拉取资料
+      TLDialog1: false,
+      dataList: [],
+      isShowList: 1,
+      selectItem: {},
+      paramData: {},
+      currentDataItem: {},
+      dataInfoList: [],
+      setDataList: []
     };
   },
   props: {
@@ -556,6 +620,105 @@ export default {
           ]);
         }
       })
+    },
+    // 铜陵获取资料列表
+    getDataList(wjmc, wjxh, index) {
+      this.currentDataItem = {
+        wjmc,
+        wjxh,
+        index
+      }
+      this.$api.getAdi('dsj-dzzz-hqsyjkxx').then(res => {
+        this.dataList = res.data
+        this.TLDialog1 = true
+      })
+    },
+    // 铜陵拉取资料列表选择后输入对应参数
+    setParams(item) {
+      for (let key in item) {
+        if (key == 'certificateType') {
+          this.paramData[key] = item[key]
+        } else {
+          this.paramData[key] = ''
+        }
+      }
+      this.selectItem = item
+      this.isShowList = 2
+    },
+    getDataDetali() {
+      this.$api.getAdi('dsj-dzzz-hqdzzz', this.paramData).then(res => {
+        if (res.dataList) {
+          this.dataInfoList = res.dataInfoList
+          this.setDataList = res.dataList
+          this.isShowList = 3
+        } else {
+          this.TLDialog1 = false
+          this.currentDataItem = {}
+          this.dataList = []
+          this.isShowList = 1
+          this.selectItem = {}
+          this.paramData = {}
+          this.$confirm("未找到,请手动上传.014MDX", [
+            {
+              text: "知道啦",
+            },
+          ]);
+        }
+      })
+    },
+    setDataDetail() {
+      if (this.setDataList) {
+        let curIndex = 0
+        this.setDataList.forEach((item, index) => {
+          if (item.format == 'pdf') {
+            this.$http
+              .post("/file/upload", {
+                zjxh: this.currentDataItem.wjxh,
+                ywbh: this.ywbh,
+                zjmc: this.currentDataItem.wjmc,
+                imgdata: item.fileBase64,
+                sjly: "大数据中心",
+                suffix: "pdf"
+              })
+              .then((res) => {
+                curIndex = index
+                this.zjlistData[this.currentDataItem.index].uploadList.push(res);
+                if (curIndex == this.setDataList.length - 1) {
+                  this.TLDialog1 = false
+                  this.currentDataItem = {}
+                  this.dataList = []
+                  this.isShowList = 1
+                  this.selectItem = {}
+                  this.paramData = {}
+                  this.setDataList = []
+                }
+              });
+          } else {
+            this.$http
+              .post("/file/upload", {
+                zjxh: this.currentDataItem.wjxh,
+                ywbh: this.ywbh,
+                zjmc: this.currentDataItem.wjmc,
+                imgdata: item.fileBase64,
+                sjly: "大数据中心"
+              })
+              .then((res) => {
+                curIndex = index
+                this.zjlistData[this.currentDataItem.index].uploadList.push(res);
+                if (curIndex == this.setDataList.length - 1) {
+                  this.TLDialog1 = false
+                  this.currentDataItem = {}
+                  this.dataList = []
+                  this.isShowList = 1
+                  this.selectItem = {}
+                  this.paramData = {}
+                  this.setDataList = []
+                }
+              });
+          }
+
+        })
+      }
     },
     //拉取电子证照配置
     zjSet(wjmc) {

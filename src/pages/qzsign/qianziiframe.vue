@@ -18,6 +18,7 @@ export default {
         }
     },
     mounted(){
+        //  document.cookie = "key=value; SameSite=None; Secure"
         this.ywbh = this.$route.query.ywbh
         this.$loading.show()
         let isshow = false
