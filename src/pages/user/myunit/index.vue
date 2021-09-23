@@ -531,9 +531,9 @@ export default {
               .then((res) => {
                 this.memberData = res.rows;
                 this.pageTotal = res.pageTotal;
-                let zjhm = this.grInfo.zjhm;
+                let grxh = this.grInfo.grxh;
                 this.memberData.forEach((v) => {
-                  if (v.zjhm === zjhm) {
+                  if (v.grxh === grxh) {
                     this.dqidArr.push({
                       roleid: v.roleid,
                       grdwj: v.grdwj,
@@ -555,10 +555,10 @@ export default {
                     }
                   }
                   if (v.roleid == 51) {
-                    this.fddbrzjhm = v.zjhm;
+                    this.fddbrzjhm = v.grxh;
                   }
                   if (v.roleid == 52) {
-                    this.yhdwfzr = v.zjhm;
+                    this.yhdwfzr = v.grxh;
                   }
                 });
                 //判断当前登陆人是不是在这一页 若不是 继续循环 直到找到当前登陆人为止
@@ -569,9 +569,9 @@ export default {
                       currPageNo: i,
                     }).then(res=>{
                       let memberData=res.rows
-                      let zjhm = this.grInfo.zjhm;
+                      let grxh = this.grInfo.grxh;
                         memberData.forEach((v) => {
-                        if (v.zjhm === zjhm) {
+                        if (v.grxh === grxh) {
                           this.dqidArr.push({
                             roleid: v.roleid,
                             grdwj: v.grdwj,
@@ -593,10 +593,10 @@ export default {
                           }
                         }
                         if (v.roleid == 51) {
-                          this.fddbrzjhm = v.zjhm;
+                          this.fddbrzjhm = v.grxh;
                         }
                         if (v.roleid == 52) {
-                          this.yhdwfzr = v.zjhm;
+                          this.yhdwfzr = v.grxh;
                         }
                       });
                     })
