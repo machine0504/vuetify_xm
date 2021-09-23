@@ -1,0 +1,241 @@
+<template>
+    <div class='xuanfu'>
+        <div class='xuanfu-title'  @mousedown="move">
+            <div class='left'>附件预览</div>
+            <div class='right'>
+                 <v-icon class="hover" color="darken-2">mdi-close</v-icon>
+            </div>
+        </div>
+        <div class='xuanfu-content'>
+            <div class='xuanfu-content-left'>
+                <div class='img-arr' v-for='(img,index) in imgArr' :key="index+'img'" >
+                    <template v-if='img.uploadList.length>0'>
+                        <div class='img-title' :class="{background_none:index!=showactive}" @click='showImgArr(index)'>{{img.wjmc}}</div>
+                        <div class='imgsrc-box' :class="{height_none:index!=showactive}">
+                            <div class='img-contnet' v-for='(imgsrc,indext) in img.uploadList' :key="indext+'imgsrc'">
+                                <img  :class="{border_light:imgsrc.zjlj==showImgObj.zjlj}"  @click='showImgItem(imgsrc)' :src='imgsrc.zjlj' />
+                            </div>
+                        </div>
+                           
+                    </template>
+                    
+                </div>
+            </div>
+            <div  @mousedown="move" class='xuanfu-content-right'>
+                <div id='showimg' @mousedown.stop="moveimg" class='right-img-box'>
+                     <img    :src='showImgObj.zjlj' />
+                </div>
+               
+            </div>
+        </div>
+    </div>
+</template>
+
+
+<script>
+export default {
+    name:'xuanfukuang',
+    props:{
+        imgArr:{
+            type:Array,
+            default(){
+                return []
+            },
+        }
+    },
+    data(){
+        return {
+            showactive:0,
+            showImgObj:{},
+        }
+    },
+    methods:{
+        move(e){
+            let odiv = document.querySelector('.xuanfu')
+             //算出鼠标相对元素的位置
+            let disX = e.clientX - odiv.offsetLeft;
+            let disY = e.clientY - odiv.offsetTop;
+            document.onmousemove = (e)=>{       //鼠标按下并移动的事件
+                //用鼠标的位置减去鼠标相对元素的位置，得到元素的位置
+                let left = e.clientX - disX;    
+                let top = e.clientY - disY;
+                
+                //绑定元素位置到positionX和positionY上面
+                this.positionX = top;
+                this.positionY = left;
+                
+                //移动当前元素
+                
+                odiv.style.left = left + 'px';
+                odiv.style.top = top + 'px';
+            };
+            document.onmouseup = (e) => {
+                document.onmousemove = null;
+                document.onmouseup = null;
+            };
+        },
+        
+        moveimg(e){
+            let odiv = document.querySelector('#showimg')
+             //算出鼠标相对元素的位置
+            let disX = e.clientX - odiv.offsetLeft;
+            let disY = e.clientY - odiv.offsetTop;
+            document.onmousemove = (e)=>{       //鼠标按下并移动的事件
+                //用鼠标的位置减去鼠标相对元素的位置，得到元素的位置
+                let left = e.clientX - disX;    
+                let top = e.clientY - disY;
+                
+                //绑定元素位置到positionX和positionY上面
+                this.positionX = top;
+                this.positionY = left;
+                
+                //移动当前元素
+                
+                odiv.style.left = left + 'px';
+                odiv.style.top = top + 'px';
+            };
+            document.onmouseup = (e) => {
+                document.onmousemove = null;
+                document.onmouseup = null;
+            };
+        },
+
+        showImgArr(index){
+            if(this.showactive == index){
+                this.showactive = -1
+            }else{
+                this.showactive = index
+            }
+        },
+
+        showImgItem(item){
+            this.showImgObj = item
+        },
+    }
+}
+</script>
+
+<style lang="scss" scoped>
+    .xuanfu{
+        z-index:9999;
+        position: absolute;
+        width: 700px;
+        height: 700px;
+        top: 100px;
+        left: 100px;
+        border-width: 1px;
+        border-style: solid;
+        border-radius: 2px;
+        background-color: #fff;
+        color: #666;
+        border-color: #eee;
+        box-shadow: 1px 1px 4px rgb(0 0 0 / 8%);
+        background-color: #FAFAFA;
+    }
+
+    .xuanfu-title{
+        width: 100%;
+        height: 40px;
+        border-bottom: 1px solid #eee;
+        cursor: pointer;
+        .left{
+            padding-left: 20px;
+            line-height: 40px;
+            float: left;
+            
+        }
+        .right{
+            width: 60px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            float: right;
+            margin-top:-1px;
+            margin-right: -1px;
+
+        }
+        .right:hover{
+            background: #e91e63;
+           
+            ::v-deep .hover{
+                  color:#fff !important;
+            }
+        }
+    }
+    .xuanfu-content-left::-webkit-scrollbar { width: 0 !important }
+   
+    .xuanfu-content-left{
+         -ms-overflow-style: none;
+         overflow: -moz-scrollbars-none;
+        height: 659px;
+        width: 110px;
+        border-right:  1px solid #eee ;
+        float: left;
+        overflow-y: scroll;
+      
+        .img-arr{
+           
+           
+                .img-title{
+                    width: 110px;
+                    padding-left: 5px;
+                    padding-right: 5px;
+                    line-height: 20px;
+                    text-align: center;
+                    font-size: 12px;
+                    cursor: pointer;
+                    background: #009688;
+                    color:#fff;
+                }
+                .imgsrc-box{
+                      border-bottom: 2px solid #009688;
+                      transition: height 2s;
+                      
+                      .img-contnet{
+                        padding: 10px;
+                        width: 110px;
+                        cursor: pointer;
+                        img{
+                            width: 100%;
+                        }
+                    }
+                }
+                
+            }
+    }
+     .xuanfu-content-right{
+        height: 659px;
+        width:588px;
+        float: left;
+       position: relative;
+       overflow: hidden;
+       .right-img-box{
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 300px;
+            height: 300px;
+            transform: translate(-50%,-50%);
+            img{
+             width: 100%;
+             height: 100%;
+             pointer-events:none;
+            }
+       }
+        
+        
+    }
+
+    .height_none{
+        height: 0px !important;
+        overflow: hidden !important;
+      
+    }
+    .background_none{
+        background: none !important;
+         color: #666 !important;
+    }
+    .border_light{
+          border: 2px solid #009688 !important;
+    }
+</style>

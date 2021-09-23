@@ -238,7 +238,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.wqhtzje' auto-grow label="网签合同总金额" suffix="万元"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.bqsrjy' auto-grow label="网签合同到账总金额" suffix="万元"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow uppercase label="幢监管金额" v-model="zh.jgzjzje" disabled suffix="万元"></bit-input>
+													<bit-input auto-grow uppercase label="幢监管金额" v-model="jianguanzi[indext].zijin" disabled suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input required uppercase auto-grow label="本次可支付的重点监管资金额" v-model="zh.zdSqzcjy" disabled suffix="万元"></bit-input>
@@ -437,7 +437,9 @@ export default {
 			}],
 
 			showzhuang:'',
-			sfty_JGYH:''
+			sfty_JGYH:'',
+
+			jianguanzi:[],
 	
 		};
 	},
@@ -577,10 +579,12 @@ export default {
 						this.ywxh = res.ywxh;
 						//将项目/个人信息取出来进行展示 防止因为缺失信息导致页面不显示或报错
 						try {
+							this.jianguanzi = []
 							//根据支出发生的金额来判断是否为重点资金 或非重点资金
 							let ismoney = '幢上付款金额全未空'
                             this.ywData.yd_f.zhlist.forEach((item,index)=>{
-								item.jgzjzje = item.jgzjzje/10000
+								this.jianguanzi.push({zijin:item.jgzjzje/10000})
+								//item.jgzjzje = item.jgzjzje/10000
 								if(item.skdw.length<1){
                                    item.skdw.push({
 									khh:null,
@@ -723,7 +727,7 @@ export default {
 		zhuanginfo(callback){
 		  if (this.$refs.form_hd_1.validate()) {
 			this.ywData.yd_f.zhlist.forEach(item=>{
-				item.jgzjzje = item.jgzjzje*10000
+				//item.jgzjzje = item.jgzjzje*10000
 				if(item.zdBqzcfs!=null&&item.zdBqzcfs!=''&&item.zdBqzcfs!=0){
 					item.zdFkyt = item.fkyt
 				}
@@ -751,7 +755,7 @@ export default {
 		//保存银行代理人进七大段
 		zhuanginfotwo(callback){
 			this.ywData.yd_f.zhlist.forEach(item=>{
-				item.jgzjzje = item.jgzjzje*10000
+				//item.jgzjzje = item.jgzjzje*10000
 				if(item.zdBqzcfs!=null&&item.zdBqzcfs!=''&&item.zdBqzcfs!=0){
 					item.zdFkyt = item.fkyt
 				}
