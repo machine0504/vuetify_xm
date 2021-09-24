@@ -90,7 +90,7 @@ service.interceptors.request.use(async config => {
 		timeout: 1800000
 	}, config);
 	config.headers = { ...config.headers,
-		...{ 'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : '',_from:flag ? "PC" : "Mobile" }
+		...{ 'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : '',bitfrom:flag ? "PC" : "Mobile" }
 	}
 	//console.log(998,config)
 	//是否使用loading

@@ -135,7 +135,7 @@
           color="blue darken-1"
           dark
           @click="visitMember"
-          v-if="memberShow && hdzt === '已审核' && dqidArr.length === 1"
+          v-if="(memberShow||adminshow) && hdzt === '已审核' && dqidArr.length === 1"
           >邀请成员</v-btn
         >
         <v-btn
@@ -516,7 +516,7 @@ export default {
               .then((res) => {
                 this.memberData = res.rows;
                 this.pageTotal = res.pageTotal;
-                let zjhm = this.grInfo.zjhm;
+                let zjhm = this.grInfo.encryption;
                 this.memberData.forEach((v) => {
                   if (v.zjhm === zjhm) {
                     this.dqidArr.push({
@@ -555,7 +555,7 @@ export default {
                       currPageNo: i,
                     }).then(res=>{
                       let memberData=res.rows
-                      let zjhm = this.grInfo.zjhm;
+                      let zjhm = this.grInfo.encryption;
                         memberData.forEach((v) => {
                         if (v.zjhm === zjhm) {
                           this.dqidArr.push({

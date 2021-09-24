@@ -47,9 +47,13 @@
         <v-btn text @click="goPage">密码登录</v-btn>
         <!-- <v-btn text dark @click="dialog=true">其它登录</v-btn> -->
       </v-row>
-      <v-row justify="center" v-if="versionType.indexOf('重庆')!=-1">
-          <vue-simple-verify ref="verify" @success="success" />
-      </v-row>
+      <v-dialog v-model="hdyz" width="95%" style="height:200px">
+        <v-container fluid>
+          <v-row justify="center">
+              <vue-simple-verify ref="verify" @success="success"/>
+          </v-row>
+        </v-container>
+      </v-dialog>
       <v-row justify="center">
         <v-btn class="ma-2" ripple large min-width="250" color="#64B5F6" @click="testapi" style="color:#fff" :disabled="hdyz">
           登录
@@ -89,7 +93,7 @@ export default {
       code: "",
       uuid: "",
       //
-      hdyz:true,
+      hdyz:false,
       versionType:window.baseConfig.versionType
     };
   },
@@ -103,20 +107,38 @@ export default {
       return this.noteCodeText == "重新获取" || this.noteCodeText == "点击获取";
     }
   },
-  created(){
-    if(this.versionType.indexOf('重庆')!=-1){
-      this.hdyz=true
-    }else{
-      this.hdyz=false
-    }
-  },
   methods: {
             //滑动验证
-    success(){
-      this.hdyz=false
+    async success(){
+      this.$refs.verify.reset()
+          await this.$http.post('/sys/login/loginWithSMSCode',{
+            	"uuid":this.uuid,
+              "code":this.code,
+              "phone":this.mobile,
+          }).then(res => {
+            localStorage["isLogin"] = true;
+            localStorage["isToken"] = res;
+            let isLogin = Boolean(localStorage["isLogin"]);
+            this.$store.commit("isLogin", isLogin);
+            this.$store.commit("isToken", res);
+            //依据本地配置参数，跳转不同首页
+            if (this.$route.query.id === "1") {
+              this.$http.get("/v1/user/getSession").then(res => {
+                this.userid = res.userid;
+              });
+              this.$router.replace(
+                `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}`
+              );
+            } else {
+              this.$router.replace("/index");
+            }
+          })
     },
     async testapi() {
       if (this.$refs.form.validate()) {
+        if(this.versionType.indexOf('重庆')!=-1){
+          this.hdyz=true
+        }else{
           this.$http.post('/sys/login/loginWithSMSCode',{
             	"uuid":this.uuid,
               "code":this.code,
@@ -139,6 +161,7 @@ export default {
               this.$router.replace("/index");
             }
           })
+        }
       }
     },
     goPage() {
