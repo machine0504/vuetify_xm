@@ -171,7 +171,9 @@ export default {
         //滑动验证
     async success(){
       this.$refs.verify.reset()
-        await loginApi({
+      try{
+      
+         await loginApi({
           account: this.username,
           password: this.password,
         }).then(async (res) => {
@@ -237,6 +239,10 @@ export default {
             });
           }
         });
+      }catch(e){
+        alert(e)
+      }
+       
     },
     websocketFn() {
       if(this.versionType.indexOf('重庆')==-1){
