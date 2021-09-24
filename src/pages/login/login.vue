@@ -46,9 +46,13 @@
         >
         <v-btn text @click="forgetPassworld">忘记密码</v-btn>
       </v-row>
-      <v-row justify="center" v-if="versionType.indexOf('重庆')!=-1">
-          <vue-simple-verify ref="verify" @success="success" />
-      </v-row>
+      <v-dialog v-model="hdyz" width="95%" style="height:200px">
+        <v-container fluid>
+          <v-row justify="center">
+              <vue-simple-verify ref="verify" @success="success"/>
+          </v-row>
+        </v-container>
+      </v-dialog>
       <v-row class="mt-6" justify="center">
         <v-btn
           class="ma-2"
@@ -58,7 +62,6 @@
           color="#64B5F6"
           style="color:#fff"
           @click="testapi"
-          :disabled="hdyz"
         >
           登录
         </v-btn>
@@ -138,7 +141,7 @@ export default {
       //点击次数
       clickNum: 0,
       //
-      hdyz:true,
+      hdyz:false,
       versionType:window.baseConfig.versionType
     };
   },
@@ -150,11 +153,6 @@ export default {
       });
     } else {
       this.$loading.hide();
-    }
-    if(this.versionType.indexOf('重庆')!=-1){
-      this.hdyz=true
-    }else{
-      this.hdyz=false
     }
     this.ifLogined();
     this.cordovash = this.$app();
@@ -171,48 +169,8 @@ export default {
   },
   methods: {
         //滑动验证
-    success(){
-      this.hdyz=false
-    },
-    websocketFn() {
-      if(this.versionType.indexOf('重庆')==-1){
-        this.clickNum++;
-        if (this.clickNum < 3) {
-          return;
-        }
-        this.$router.replace("/websocket");
-        }
-    },
-    async ifLogined() {
-      let Cordova = window.cordova;
-      if (Cordova) {
-        //只在自己的APP上进行记住密码
-        let isToken = this.$bit.storage.getItem("isToken");
-        if (isToken) {
-          await this.$api
-            .getGrInfo()
-            .then(async (res) => {
-              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-              await this.$store.commit("userInfo/set", res);
-              await this.$router.replace("/index");
-            })
-            .catch((err) => {
-              console.log(err);
-            });
-        } else {
-          await this.$bit.storage.clear();
-          await this.$bit.session.clear();
-        }
-      }
-    },
-    yanzhen() {
-      this.$router.push("checking");
-    },
-    finger() {
-      this.$router.push("finger");
-    },
-    async testapi() {
-      if (this.$refs.form.validate()) {
+    async success(){
+      this.$refs.verify.reset()
         await loginApi({
           account: this.username,
           password: this.password,
@@ -279,6 +237,116 @@ export default {
             });
           }
         });
+    },
+    websocketFn() {
+      if(this.versionType.indexOf('重庆')==-1){
+        this.clickNum++;
+        if (this.clickNum < 3) {
+          return;
+        }
+        this.$router.replace("/websocket");
+        }
+    },
+    async ifLogined() {
+      let Cordova = window.cordova;
+      if (Cordova) {
+        //只在自己的APP上进行记住密码
+        let isToken = this.$bit.storage.getItem("isToken");
+        if (isToken) {
+          await this.$api
+            .getGrInfo()
+            .then(async (res) => {
+              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+              await this.$store.commit("userInfo/set", res);
+              await this.$router.replace("/index");
+            })
+            .catch((err) => {
+              console.log(err);
+            });
+        } else {
+          await this.$bit.storage.clear();
+          await this.$bit.session.clear();
+        }
+      }
+    },
+    yanzhen() {
+      this.$router.push("checking");
+    },
+    finger() {
+      this.$router.push("finger");
+    },
+    async testapi() {
+      if (this.$refs.form.validate()) {
+        if(this.versionType.indexOf('重庆')!=-1){
+          this.hdyz=true
+        }else{
+         await loginApi({
+          account: this.username,
+          password: this.password,
+        }).then(async (res) => {
+          //密码过期
+          if (JSON.parse(res).mes) {
+            await this.$confirm(JSON.parse(res).mes, [
+              {
+                text: "知道了",
+                onPress: async () => {
+                  let deviceNo = localStorage.getItem("deviceNo");
+                  let deviceType = localStorage.getItem("deviceType");
+                  await this.$bit.storage.clear();
+                  await this.$bit.session.clear();
+                  await this.$bit.storage.setItem("deviceNo", deviceNo);
+                  await this.$bit.storage.setItem("deviceType", deviceType);
+                  await this.$bit.storage.setItem("isLogin", true);
+                  await this.$bit.storage.setItem(
+                    "isToken",
+                    JSON.parse(res).token
+                  );
+                  let isLogin = Boolean(localStorage["isLogin"]);
+                  this.$store.commit("isLogin", isLogin);
+                  this.$store.commit("isToken", JSON.parse(res).token);
+                  //依据本地配置参数，跳转不同首页
+                  //登陆之后 有目标路由就跳往目标路由
+                  //获取用户信息
+                  await this.$api.getGrInfo().then(async (res) => {
+                    //存到vuex
+                    res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                    await this.$store.commit("userInfo/set", res);
+                    this.$router.push("/user/resetpassword");
+                  });
+                },
+              },
+            ]);
+          } else {
+            let deviceNo = localStorage.getItem("deviceNo");
+            let deviceType = localStorage.getItem("deviceType");
+            await this.$bit.storage.clear();
+            await this.$bit.session.clear();
+            await this.$bit.storage.setItem("deviceNo", deviceNo);
+            await this.$bit.storage.setItem("deviceType", deviceType);
+            await this.$bit.storage.setItem("isLogin", true);
+            await this.$bit.storage.setItem("isToken", JSON.parse(res).token);
+            let isLogin = Boolean(localStorage["isLogin"]);
+            this.$store.commit("isLogin", isLogin);
+            this.$store.commit("isToken", JSON.parse(res).token);
+            //依据本地配置参数，跳转不同首页
+            //登陆之后 有目标路由就跳往目标路由
+            //获取用户信息
+            await this.$api.getGrInfo().then(async (res) => {
+              //存到vuex
+              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+              await this.$store.commit("userInfo/set", res);
+              if (this.$route.query._id) {
+                this.userid = res.userid;
+                this.$router.replace(
+                  `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`
+                );
+              } else {
+                this.$router.replace("/index");
+              }
+            });
+          }
+        });
+        }
       }
     },
     goPage() {
