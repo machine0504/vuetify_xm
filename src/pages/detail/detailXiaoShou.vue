@@ -139,6 +139,7 @@
 
 			<div class="pa-2 paddingbox" v-show="Step == 13">
 				<template v-if='zjlbData.length>0'>
+					<div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
 					<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 				</template>
 			</div>
@@ -158,7 +159,7 @@
 			</div>
 		</div>
 	<!-- 附件悬浮框 -->
-    <xuanfukuang v-if='false' :imgArr='zjlbData'></xuanfukuang>
+    <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
 </div>
 
 
@@ -239,6 +240,8 @@ export default {
 
 			zjlbData:[],
 			canEdit:true,
+
+			fujianshowbox:'false'
 		}
 	},
 	async mounted(){
