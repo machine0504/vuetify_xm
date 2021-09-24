@@ -28,7 +28,7 @@
 					@click:clear="clearSearch"
 				></v-textarea>
 			</template>
-			<v-list>
+			<v-list :height='listheight'>
 				<v-list-item v-if="!filterItems || !(filterItems instanceof Array) || filterItems.length < 1">
 					<v-list-item-title>{{ tipText }}</v-list-item-title>
 				</v-list-item>
@@ -127,7 +127,13 @@ export default {
 		multiple:{
 			type: Boolean,
 			default: false
-		}
+		},
+		listheight:{
+			type:Number,
+			default(){
+				return 304
+			},
+		},
 	},
 	data() {
 		return {
