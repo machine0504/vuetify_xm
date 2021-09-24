@@ -168,11 +168,11 @@ export default {
     }
   },
   methods: {
+   
         //滑动验证
     async success(){
       this.$refs.verify.reset()
       try{
-      
          await loginApi({
           account: this.username,
           password: this.password,
