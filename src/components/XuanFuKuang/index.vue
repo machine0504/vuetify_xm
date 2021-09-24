@@ -51,9 +51,9 @@ export default {
     },
     watch:{
         showbox:function(){
-            if(this.showbox){
+           
                 this.activecontent = this.showbox
-            }
+            
         },
     },
     data(){
