@@ -22,7 +22,7 @@
                 </div>
             </div>
             <div  @mousedown="move" class='xuanfu-content-right'>
-                <div id='showimg' @mousedown.stop="moveimg" class='right-img-box'>
+                <div id='showimg' @mousewheel="imgfangda" @mousedown.stop="moveimg" class='right-img-box'>
                      <img    :src='showImgObj.zjlj' />
                 </div>
                
@@ -60,7 +60,10 @@ export default {
         return {
             showactive:0,
             showImgObj:{},
-            activecontent:false
+            activecontent:false,
+
+            showHeight:300,
+            showwidth:300,
         }
     },
     methods:{
@@ -115,17 +118,46 @@ export default {
         },
 
         showImgArr(index){
-            if(this.showactive == index){
-                this.showactive = -1
-            }else{
+           
                 this.showactive = index
-            }
+            
         },
 
         showImgItem(item){
-            this.showImgObj = item
-        },
+            if( this.showImgObj.zjlj==item.zjlj ){
 
+            }else{
+                this.showImgObj = item
+                this.showHeight = 300
+                 this.showwidth =300
+            }
+            
+        },
+        imgfangda(e){
+        
+            let y =  e.deltaY>0 ? '向下' : '向上'
+            let odiv = document.querySelector('#showimg')
+            if(y=='向上'){
+                if(this.showHeight>=900){
+                    this.$message.error('已经达到最大缩放比例')
+                    return false
+                }
+                odiv.style.height = this.showHeight + 30 +'px'
+                 odiv.style.width = this.showwidth + 30 +'px'
+                 this.showHeight = this.showHeight +30
+                 this.showwidth = this.showwidth +30
+            }else{
+                console.log('向下')
+                if(this.showHeight<=300){
+                    this.$message.error('已经达到最小缩放比例')
+                    return false
+                }
+                odiv.style.height = this.showHeight - 30 +'px'
+                odiv.style.width = this.showwidth - 30 +'px'
+                this.showHeight = this.showHeight -30
+                this.showwidth = this.showwidth - 30
+            }
+        },
         emitclick(){
             this.$emit('cancelShowfujian')
         },
@@ -135,7 +167,7 @@ export default {
 
 <style lang="scss" scoped>
     .xuanfu{
-        z-index:99999;
+        z-index:20;
         position: absolute;
         width: 700px;
         height: 700px;
