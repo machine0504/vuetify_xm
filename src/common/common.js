@@ -68,12 +68,19 @@ const storage = {
 
 const sm2EncryptionFn = (str)=>{
 	/*eslint-disable*/
-	let sm2Pubkey = session.getItem('sm2Pubkey');
-	if(sm2Encrypt){
-		return sm2Encrypt(str, sm2Pubkey, 1);
-	}else{
-		return str;
-	}	
+	
+	try{
+		let sm2Pubkey = session.getItem('sm2Pubkey');
+        if(sm2Encrypt){
+			return sm2Encrypt(str, sm2Pubkey, 1);
+		}else{
+			return str;
+		}	
+	}catch(e){
+		alert(e)
+        return str
+	}
+	
 }
 window.sm2EncryptionFn = sm2EncryptionFn;
 
