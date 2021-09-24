@@ -70,7 +70,8 @@ const sm2EncryptionFn = (str)=>{
 	/*eslint-disable*/
 	
 	try{
-		let sm2Pubkey = session.getItem('sm2Pubkey');
+		//let sm2Pubkey = session.getItem('sm2Pubkey');
+		let sm2Pubkey = '04a5262e6b8e3fea3ce47da10133c435b40087f56fdd77ebea9e97912643095d941ae91dea6d2c057a92c513fdc3ed12c0fe42d2d73702494be34dcfd0f2ed3cc0';
         if(sm2Encrypt){
 			return sm2Encrypt(str, sm2Pubkey, 1);
 		}else{
