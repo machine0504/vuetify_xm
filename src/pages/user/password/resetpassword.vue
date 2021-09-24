@@ -26,7 +26,7 @@
               @click:append="pasShow = !pasShow"
             ></v-text-field>
           </v-col>
-          <!-- <v-col cols="12" sm="6" style="display: flex">
+          <v-col cols="12" sm="6" style="display: flex">
             <v-text-field
               dense
               prepend-icon="mdi-whatsapp"
@@ -44,7 +44,7 @@
               @click="sendCode"
               >{{ noteCodeText }}</v-btn
             >
-          </v-col> -->
+          </v-col>
         </v-row>
       </v-form>
       <v-row justify="center">
@@ -81,19 +81,23 @@ export default {
     reset() {
       this.$refs.form.validate();
       if (this.$refs.form.validate()) {
-        this.$http.post('/v1/user/account/changePassword',{   
-          "passwordold":this.oldpas,
-          "passwordnew":this.newpas
+        this.$http.post('/v1/user/account/update/check',{
+          userCode:this.code,
+          type:'update'
         }).then(res=>{
-          console.log(res)
-          this.$router.push('/login')
+          this.$http.post('/v1/user/account/changePassword',{   
+            "passwordold":this.oldpas,
+            "passwordnew":this.newpas
+          }).then(res1=>{
+            this.$router.push('/login')
+          })
         })
       }
     },
     sendCode() {
       if (this.noteCodeText == "重新获取" || this.noteCodeText == "点击获取") {
         //倒计时
-        let num = 60;
+        let num = 120;
         this.noteCodeText = num + "秒";
         this.timer = setInterval(() => {
           --num;
@@ -105,16 +109,19 @@ export default {
             this.noteCodeText = "重新获取";
           }
         }, 1000);
-        this.$http
-          .post("/v1/user/updatePhone/sendCode", {
-            type: "phone", //验证方式：idcard
-            lxdh: this.olxdh, //旧手机号
-            target: this.nlxdh, //用于接收短信的手机号码（需要绑定的手机号），
-            token: localStorage["isToken"],
-          })
-          .then((res) => {
-            this.uuid = res;
-          });
+        // this.$http
+        //   .post("/v1/user/updatePhone/sendCode", {
+        //     type: "phone", //验证方式：idcard
+        //     lxdh: this.olxdh, //旧手机号
+        //     target: this.nlxdh, //用于接收短信的手机号码（需要绑定的手机号），
+        //     token: localStorage["isToken"],
+        //   })
+        //   .then((res) => {
+        //     this.uuid = res;
+        //   });
+        this.$http.get('/v1/user/account/update/send').then(res=>{
+          console.log(res)
+        })
       }
     },
   }

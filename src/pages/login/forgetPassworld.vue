@@ -160,11 +160,10 @@ export default {
       this.hdyz=true
     },
     getNoteCode1() {
-      getNoteCode({ phone: this.mobilePhone,type:'wjmm' }).then((resp) => {
+      this.$http.get(`/v1/user/account/forget/register?userPhone=${this.mobilePhone}&type=forget`).then(res=>{
         this.$message.success("发送成功");
-        this.uuid = resp;
         //倒计时
-        let num = 60;
+        let num = 120;
         let timer = setInterval(() => {
           --num;
           if (num > 0) {
@@ -175,19 +174,18 @@ export default {
             this.noteCodeText = "重新获取";
           }
         }, 1000);
-      });
+      })
     },
     async goPage() {
       if (this.$refs.form.validate()) {
         if (this.passworld == this.passworldSet) {
-          await checkNoteCode({
-            phone: this.mobilePhone,
-            uuid: this.uuid,
-            code: this.noteCode,
-            type:'wjmm'
-          }).then(async (res) => {
+          await this.$http.post('/v1/user/account/forget/register/check',{
+            phoneNumByToken:this.mobilePhone,
+            userCode:this.noteCode,
+            type:'forget'
+          }).then(async res=>{
             await changePassworldApi({
-              uuid: res,
+              lxdh: this.mobilePhone,
               password: this.passworld,
             }).then(async (res1) => {
               this.$message.success("修改成功");
@@ -220,7 +218,7 @@ export default {
                 });
               });
             });
-          });
+          })
         } else {
           this.$confirm("密码不一致,请检查!", [
             {

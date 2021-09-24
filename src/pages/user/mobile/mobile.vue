@@ -93,7 +93,7 @@ export default {
     sendCode() {
       if (this.noteCodeText == "重新获取" || this.noteCodeText == "点击获取") {
         //倒计时
-        let num = 60;
+        let num = 120;
         this.noteCodeText = num + "秒";
         this.timer = setInterval(() => {
           --num;
