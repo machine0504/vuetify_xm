@@ -5,6 +5,15 @@ import Router from '@/router/router.js';
 const sessionVar = window.sessionStorage || sessionStorage;
 const storageVar = window.localStorage || localStorage;
 
+//PC还是移动端
+let userAgentInfo = navigator.userAgent;
+let Agents = [ "Android", "webOS", "iPhone", "iPod", "iPad", "BlackBerry", "SymbianOS", "Windows Phone" ];
+let flag = true;
+Agents.forEach( val => {
+	if ( userAgentInfo.indexOf( val ) != -1 ) {
+		flag = false;
+	}
+} )
 
 const session = {
 	clear:()=>{
@@ -81,7 +90,7 @@ service.interceptors.request.use(async config => {
 		timeout: 1800000
 	}, config);
 	config.headers = { ...config.headers,
-		...{ 'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : '' }
+		...{ 'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : '',_from:flag ? "PC" : "Mobile" }
 	}
 	//console.log(998,config)
 	//是否使用loading
