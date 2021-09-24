@@ -1663,7 +1663,7 @@ const bitFaceFn = async(grInfo,opts,callBack)=>{
 			if(callBack){
 				callBack({msg:'',cameraImage:res[0]});
 			}
-		} )
+		})
 	})
 }
 const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {

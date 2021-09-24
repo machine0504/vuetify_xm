@@ -1,5 +1,5 @@
 <template>
-  <div class="mask" v-if="isShow">
+  <div class="mask bit-popPanel" v-if="isShow">
     <div class="confirm-wrap">
       <div class="message">{{ msg }}</div>
       <div class="handle">
@@ -61,19 +61,23 @@ export default {
           window.baseConfig.versionType.indexOf("盐城") != -1 &&
           !this.cordovash
         ) {
-          window.bitPlugins.uploadFile().then((data) => {
-            data.forEach(async (v) => {
+          window.bitPlugins.uploadFile().then(async (data) => {
+						await this.$loading.show();
+            data.forEach(async (v,index) => {
               await this.$bit.dealImage(
                 "data:image/jpeg;base64," + v,
                 1400,
-                (dataurl) => {
+                async (dataurl) => {
                   imgArr.push(dataurl);
+									if(index===data.length-1){
+										//返回图片数组
+										await this.$loading.hide();
+										this.callBack(imgArr);
+										this.isShow = false;
+									}
                 }
               );
             });
-						//返回图片数组
-						this.isShow = false;
-						this.callBack(imgArr);
           });
         } else if (
           window.baseConfig.versionType.indexOf("北海") != -1 &&
@@ -81,12 +85,15 @@ export default {
         ) {
           //调用北海app原生相机方法
           window.bitPlugins.camera().then(async (res) => {
-            await this.$bit.dealImage(res, 1400, (dataurl) => {
+						await this.$loading.show();
+            await this.$bit.dealImage(res, 1400, async (dataurl) => {
               imgArr.push(dataurl);
+							//返回图片数组
+							await this.$loading.hide();
+							this.callBack(imgArr);
+							this.isShow = false;
             });
-						//返回图片数组
-						this.isShow = false;
-						this.callBack(imgArr);
+						
           });
         } else {
           if (this.cordovash) {
@@ -110,16 +117,19 @@ export default {
         });
         //成功回调
         async function takeSuccess(imageData) {
+					await this.$loading.show();
           await that.$bit.dealImage(
             "data:image/jpeg;base64," + imageData,
             1400,
-            (dataurl) => {
+            async (dataurl) => {
               imgArr.push(dataurl);
+							//返回图片数组
+							this.callBack(imgArr);
+							await this.$loading.hide();
+							this.isShow = false;
             }
           );
-					//返回图片数组
-					this.isShow = false;
-					this.callBack(imgArr);
+					
         }
         //失败回调
         function onFail(message) {
@@ -142,10 +152,11 @@ export default {
           let valueUrl = this.result;
           that.$bit.dealImage(valueUrl, 1400, (dataurl) => {
             imgArr.push(dataurl);
+						//返回图片数组
+						that.isShow = false;
+						that.callBack(imgArr);
           });
-					//返回图片数组
-					that.isShow = false;
-					that.callBack(imgArr);
+					
         };
       });
     },
