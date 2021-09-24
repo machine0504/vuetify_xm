@@ -362,13 +362,13 @@ export default {
 					if (this.tabTimer) {
 						clearTimeout(this.tabTimer);
 					}
-					await this.$loading.show();
-					await this.saveDataFn();
-					//处理将登人与将登权
-					this.modulesData = this.dealJDRQFn();
-					await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
-						await this.$loading.hide();
-					});
+					// await this.$loading.show();
+					// await this.saveDataFn();
+					// //处理将登人与将登权
+					// this.modulesData = this.dealJDRQFn();
+					// await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+					// 	await this.$loading.hide();
+					// });
 				}, 0);
 			}
 		}
