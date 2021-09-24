@@ -328,6 +328,7 @@
 					<span class="bit-hidden">{{ initTabFn(`tab_fj_1`) }}</span>
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
+					
 					<div class="modules-div">
 						<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动' && ywData.hd.hdwzh == '首活动'"></up-load>
 					</div>
@@ -337,6 +338,7 @@
 
 		<!-- 按钮 -->
 		<btn ref="btn" :btnType="btnType"></btn>
+	
 	</div>
 </template>
 
@@ -346,6 +348,7 @@ import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 
 import upLoad from '@/components/uploads/zjdata';
+
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
 	components: { btn, upLoad },
