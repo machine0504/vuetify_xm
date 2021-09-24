@@ -310,8 +310,8 @@
 													<!-- <bit-select :rules="formRules.NOEmpty" v-model="zh.skdw[0].khh" :items="yinhang" :disabled="!canEditFn()" itemText="dwqch" itemValue="dwxh" label="收款企业开户行"></bit-select> -->
 												    	<bit-autocomplete
 														:disabled="!canEditFn()"
-														label="开发贷款银行全称"
-														placeholder='请输入开发贷款银行全称'
+														label="收款企业开户行"
+														placeholder='请输入收款企业开户行'
 														auto-grow
 														v-model="zh.skdw[0].khh"
 														:items="yinhang"
