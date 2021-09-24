@@ -221,7 +221,7 @@ export default {
                         })
                         data.jd_f.zhlist.push(zhuangobj)
                     }
-                    
+                     this.$loading.show()
                      this.$api.saveData(data).then(async res => {
                             this.ywbh = res;
                             this.$loading.show();
