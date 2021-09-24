@@ -37,7 +37,7 @@
 							/>
 							<v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon>
 						</v-btn>
-						<v-btn icon v-if="helpDoc" style="margin: 0 1px;" @click="()=>$router.push('/help/list')"><v-icon style="color: #fff;">mdi-help</v-icon></v-btn>
+						<v-btn icon style="margin: 0 1px;" @click="()=>$router.push('/help/list')"><v-icon style="color: #fff;">mdi-help</v-icon></v-btn>
 						<!-- <v-btn icon color="pink" style="margin: 0 1px;"><v-icon style="color: #fff;"></v-icon></v-btn> -->
 					</template>
 					<template v-if="+appBar.logoType > 1">
