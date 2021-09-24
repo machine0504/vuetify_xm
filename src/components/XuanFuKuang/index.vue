@@ -1,9 +1,9 @@
 <template>
-    <div class='xuanfu'>
+    <div class='xuanfu' v-if='activecontent'>
         <div class='xuanfu-title'  @mousedown="move">
             <div class='left'>附件预览</div>
             <div class='right'>
-                 <v-icon class="hover" color="darken-2">mdi-close</v-icon>
+                 <v-icon class="hover" @click='emitclick' color="darken-2">mdi-close</v-icon>
             </div>
         </div>
         <div class='xuanfu-content'>
@@ -41,12 +41,26 @@ export default {
             default(){
                 return []
             },
+        },
+        showbox:{
+            type:Boolean,
+            default(){
+                return false
+            },
         }
+    },
+    watch:{
+        showbox:function(){
+           
+                this.activecontent = this.showbox
+            
+        },
     },
     data(){
         return {
             showactive:0,
             showImgObj:{},
+            activecontent:false
         }
     },
     methods:{
@@ -111,13 +125,17 @@ export default {
         showImgItem(item){
             this.showImgObj = item
         },
+
+        emitclick(){
+            this.$emit('cancelShowfujian')
+        },
     }
 }
 </script>
 
 <style lang="scss" scoped>
     .xuanfu{
-        z-index:9999;
+        z-index:99999;
         position: absolute;
         width: 700px;
         height: 700px;

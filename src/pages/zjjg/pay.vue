@@ -133,7 +133,7 @@
 					<span>项目</span>
 					<span class="bit-hidden">{{ initTabFn(`tab_xm_1`) }}</span>
 				</v-tab>
-				<v-tab-item value="tab_xm_1" key="tab_xm_1">
+				<v-tab-item value="tab_xm_1" key="tab_xm_1" >
 					<div class="modules-div">
 						<v-form ref="form_hd_1" lazy-validation>
 							<!-- 项目数据 -->
@@ -144,7 +144,7 @@
 									<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 								</div>
 							</div>
-							<div class="modules-content" v-if="showXiangMu">
+							<div class="modules-content"  v-if="showXiangMu">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
@@ -186,7 +186,7 @@
 										<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 									</div>
 								</div>
-								<div class="modules-content mt-2" v-if='zh.lh==showzhuang' :key="'indext2_'+indext" >
+								<div class="modules-content mt-2" style='padding-bottom:100px' v-if='zh.lh==showzhuang' :key="'indext2_'+indext" >
 									<v-card outlined>
 										<v-card-text class="pa-1 pb-1 pt-1">
 											<v-row class="pa-0 ma-0">
@@ -307,7 +307,19 @@
 													<bit-input auto-grow label="收款企业全称"  v-model="zh.skdw[0].dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select :rules="formRules.NOEmpty" v-model="zh.skdw[0].khh" :items="yinhang" :disabled="!canEditFn()" itemText="dwqch" itemValue="dwxh" label="收款企业开户行"></bit-select>
+													<!-- <bit-select :rules="formRules.NOEmpty" v-model="zh.skdw[0].khh" :items="yinhang" :disabled="!canEditFn()" itemText="dwqch" itemValue="dwxh" label="收款企业开户行"></bit-select> -->
+												    	<bit-autocomplete
+														:disabled="!canEditFn()"
+														label="收款企业开户行"
+														placeholder='请输入收款企业开户行'
+														auto-grow
+														v-model="zh.skdw[0].khh"
+														:items="yinhang"
+														itemText="dwqch"
+														itemValue="dwqch"
+														:allowOverflow='false'
+														listheight='150'
+														></bit-autocomplete>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
@@ -328,6 +340,7 @@
 					<span class="bit-hidden">{{ initTabFn(`tab_fj_1`) }}</span>
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
+					
 					<div class="modules-div">
 						<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动' && ywData.hd.hdwzh == '首活动'"></up-load>
 					</div>
@@ -337,6 +350,7 @@
 
 		<!-- 按钮 -->
 		<btn ref="btn" :btnType="btnType"></btn>
+	
 	</div>
 </template>
 
@@ -346,6 +360,7 @@ import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 
 import upLoad from '@/components/uploads/zjdata';
+
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
 	components: { btn, upLoad },
@@ -986,5 +1001,8 @@ export default {
 }
 ::v-deep .v-list-item__action {
 	display: none !important;
+}
+::v-deep .v-menu__content--fixed{
+	height: 150px !important;
 }
 </style>
