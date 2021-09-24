@@ -317,7 +317,6 @@
 														:items="yinhang"
 														itemText="dwqch"
 														itemValue="dwqch"
-														:allowOverflow='false'
 														listheight='150'
 														></bit-autocomplete>
 												</v-col>

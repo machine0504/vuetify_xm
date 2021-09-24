@@ -291,10 +291,10 @@ export default {
     goPage() {//需要短信验证和实名认证
       if (this.$refs.form.validate()) {
         this.$http
-          .post("/v1/user/register/validateCode", {
-            uuid: this.uuid,
-            phone: this.lxdh,
-            code: this.code
+          .post("/v1/user/account/forget/register/check", {
+            phoneNumByToken: this.lxdh,
+            type: 'register',
+            userCode:this.code
           })
           .then(res => {
             console.log(res);
@@ -410,48 +410,24 @@ export default {
     //发生验证码
     sendCode() {
       if (this.noteCodeText == "重新获取" || this.noteCodeText == "点击获取") {
-        //倒计时
-        let num = 60;
-        this.noteCodeText = num + "秒";
-        this.timer = setInterval(() => {
-          --num;
-          if (num > 0) {
-            let numStr = num > 9 ? num + "" : "0" + num;
-            this.noteCodeText = numStr + "秒";
-          } else {
-            clearInterval(this.timer);
-            this.noteCodeText = "重新获取";
-          }
-        }, 1000);
-        this.$http
-          .post("/v1/user/register/sendCode", {
-            phone: this.lxdh
-          })
-          .then(res => {
-            console.log(res);
-            this.uuid = res;
-          });
+        this.$http.get(`/v1/user/account/forget/register?userPhone=${this.lxdh}&type=register`).then(res=>{
+          this.$message.success("发送成功");
+          //倒计时
+            let num = 120;
+            this.noteCodeText = num + "秒";
+            this.timer = setInterval(() => {
+              --num;
+              if (num > 0) {
+                let numStr = num > 9 ? num + "" : "0" + num;
+                this.noteCodeText = numStr + "秒";
+              } else {
+                clearInterval(this.timer);
+                this.noteCodeText = "重新获取";
+              }
+            }, 1000);
+        })
       }
     },
-    //测试验证码
-    testCode() {
-      if (!this.code || this.code.length < 6) {
-        return;
-      }
-      this.$http
-        .post("/v1/user/register/validateCode", {
-          uuid: this.uuid,
-          phone: this.lxdh,
-          code: this.code
-        })
-        .then(res => {
-          this.validate.codeValidate = true;
-          console.log(res);
-        })
-        .catch(e => {
-          this.validate.codeValidate = false;
-        });
-    }
   }
 };
 </script>

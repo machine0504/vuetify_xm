@@ -4,8 +4,8 @@ import http from '../common/http'
 import Vue from 'vue'
 
 // 登录
-//export const loginApi = (data) => http.post('/sys/login/login',{...data,...{account:Vue.prototype.$bit.sm2EncryptionFn(data.account),password:Vue.prototype.$bit.sm2EncryptionFn(data.password)},...{DLSHI:window.dlshi?window.dlshi:'',DLQX:window.dlqx?window.dlqx:''}})
-export const loginApi = (data) => http.post('/sys/login/login',{...data,...{DLSHI:window.dlshi?window.dlshi:'',DLQX:window.dlqx?window.dlqx:''}})
+export const loginApi = (data) => http.post('/sys/login/login',{...data,...{account:Vue.prototype.$bit.sm2EncryptionFn(data.account),password:Vue.prototype.$bit.sm2EncryptionFn(data.password)},...{DLSHI:window.dlshi?window.dlshi:'',DLQX:window.dlqx?window.dlqx:''}})
+//export const loginApi = (data) => http.post('/sys/login/login',{...data,...{DLSHI:window.dlshi?window.dlshi:'',DLQX:window.dlqx?window.dlqx:''}})
 //修改密码发送验证码
 export const getNoteCode = (data) => http.post('/v1/user/sendVerificationCode',data)
 //验证短信验证码
