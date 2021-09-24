@@ -422,21 +422,6 @@ export default {
   methods: {
     //初始化函数
     async init(){
-      // //单点登录获取信息
-      // if (
-      //   this.$bit.storage.getItem("isToken") &&
-      //   this.$bit.storage.getItem("isLogin") &&
-      //   sessionStorage.getItem("thirdLogin")
-      // ) {
-      //   await this.$api
-      //     .getGrInfo()
-      //     .then(async (res) => {
-      //       res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-      //       //存到vuex
-      //       await this.$store.commit("userInfo/set", res);
-      //     })
-      //     .catch((err) => {});
-      // }
       this.grInfo=JSON.parse(localStorage.getItem('_userinfo'))
       await this.$http
         .get(`/v1/user/getGrByGrxh?grxh=${this.grInfo.grxh}`)
@@ -531,9 +516,9 @@ export default {
               .then((res) => {
                 this.memberData = res.rows;
                 this.pageTotal = res.pageTotal;
-                let grxh = this.grInfo.grxh;
+                let zjhm = this.grInfo.zjhm;
                 this.memberData.forEach((v) => {
-                  if (v.grxh === grxh) {
+                  if (v.zjhm === zjhm) {
                     this.dqidArr.push({
                       roleid: v.roleid,
                       grdwj: v.grdwj,
@@ -561,6 +546,7 @@ export default {
                     this.yhdwfzr = v.grxh;
                   }
                 });
+                console.log(5122,this.dqidArr)
                 //判断当前登陆人是不是在这一页 若不是 继续循环 直到找到当前登陆人为止
                 if(this.dqidArr.length==0){
                   for(let i=2;i<this.pageTotal+1;i++){
@@ -569,9 +555,9 @@ export default {
                       currPageNo: i,
                     }).then(res=>{
                       let memberData=res.rows
-                      let grxh = this.grInfo.grxh;
+                      let zjhm = this.grInfo.zjhm;
                         memberData.forEach((v) => {
-                        if (v.grxh === grxh) {
+                        if (v.zjhm === zjhm) {
                           this.dqidArr.push({
                             roleid: v.roleid,
                             grdwj: v.grdwj,

@@ -175,11 +175,13 @@ export default {
       this.hdyz=false
     },
     websocketFn() {
-      this.clickNum++;
-      if (this.clickNum < 3) {
-        return;
-      }
-      this.$router.replace("/websocket");
+      if(this.versionType.indexOf('重庆')==-1){
+        this.clickNum++;
+        if (this.clickNum < 3) {
+          return;
+        }
+        this.$router.replace("/websocket");
+        }
     },
     async ifLogined() {
       let Cordova = window.cordova;
