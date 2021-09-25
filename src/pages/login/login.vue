@@ -34,6 +34,27 @@
             ></v-text-field>
           </v-col>
         </v-row>
+				<v-row>
+				  <v-col cols="12">
+				    <v-text-field
+				      prepend-icon="mdi-barcode-scan"
+				      v-model="imgcode"
+				      :rules="imgcodeRules"
+				      label="验证码"
+				      color="#9575cd"
+				    >
+						<template v-slot:append>
+							<v-img
+								class="bit-code-img"
+							  height="40"
+							  width="140"
+								@click="getCodeFn"
+							  :src="codeUrl"
+							></v-img>
+						</template>
+						</v-text-field>
+				  </v-col>
+				</v-row>
       </v-form>
       <v-row justify="space-between">
         <v-btn text @click="goPage">注册账号</v-btn>
@@ -46,13 +67,6 @@
         >
         <v-btn text @click="forgetPassworld">忘记密码</v-btn>
       </v-row>
-      <v-dialog v-model="hdyz" width="95%" style="height:200px">
-        <v-container fluid>
-          <v-row justify="center">
-              <vue-simple-verify ref="verify" @success="success"/>
-          </v-row>
-        </v-container>
-      </v-dialog>
       <v-row class="mt-6" justify="center">
         <v-btn
           class="ma-2"
@@ -134,6 +148,8 @@ export default {
       usernameRules: [(v) => !!v || "账号不能为空"],
       password: "",
       passwordRules: [(v) => !!v || "密码不能为空"],
+			imgcode:"",
+      imgcodeRules: [(v) => !!v || "验证码不能为空"],
       //接口返回参数
       userid: 0,
       cordovash: true,
@@ -142,10 +158,12 @@ export default {
       clickNum: 0,
       //
       hdyz:false,
-      versionType:window.baseConfig.versionType
+      versionType:window.baseConfig.versionType,
+			codeUrl:''
     };
   },
   created() {
+		this.getCodeFn();
     if (window.baseConfig.versionUrl) {
       this.$http.get(window.baseConfig.versionUrl).then((res) => {
         this.downUrl = res.downUrl;
@@ -176,7 +194,9 @@ export default {
          await loginApi({
           account: this.username,
           password: this.password,
+					imgcode:this.imgcode
         }).then(async (res) => {
+					this.getCodeFn();
           //密码过期
           if (JSON.parse(res).mes) {
             await this.$confirm(JSON.parse(res).mes, [
@@ -238,7 +258,9 @@ export default {
               }
             });
           }
-        });
+        }).catch(err=>{
+					this.getCodeFn();
+				});
       }catch(e){
         alert(e)
       }
@@ -289,7 +311,9 @@ export default {
          await loginApi({
           account: this.username,
           password: this.password,
+					imgcode:this.imgcode
         }).then(async (res) => {
+					this.getCodeFn();
           //密码过期
           if (JSON.parse(res).mes) {
             await this.$confirm(JSON.parse(res).mes, [
@@ -351,7 +375,9 @@ export default {
               }
             });
           }
-        });
+        }).catch(er=>{
+					this.getCodeFn();
+				});
         }
       }
     },
@@ -362,6 +388,9 @@ export default {
     forgetPassworld() {
       this.$router.push("/forgetPassworld");
     },
+		getCodeFn(){
+			this.codeUrl = window.baseConfig.baseUrl + '/sys/login/getvalicode?uuid='+this.$bit.uuid();
+		}
   },
 };
 </script>
@@ -389,5 +418,10 @@ export default {
   align-items: center;
   flex-wrap: nowrap;
   margin-bottom: 10vh;
+}
+.bit-code-img{
+	position: absolute;
+	right: 1px;
+	bottom: 3px;
 }
 </style>
