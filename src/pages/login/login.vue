@@ -25,7 +25,7 @@
 						></v-text-field>
 					</v-col>
 				</v-row>
-				<v-row>
+				<!-- <v-row>
 					<v-col cols="12">
 						<v-text-field prepend-icon="mdi-barcode-scan" v-model="imgcode" :rules="imgcodeRules" label="验证码" color="#9575cd">
 							<template v-slot:append>
@@ -33,7 +33,7 @@
 							</template>
 						</v-text-field>
 					</v-col>
-				</v-row>
+				</v-row> -->
 			</v-form>
 			<v-row justify="space-between">
 				<v-btn text @click="goPage">注册账号</v-btn>
@@ -113,7 +113,6 @@ export default {
 		};
 	},
 	created() {
-		this.getCodeFn();
 		if (window.baseConfig.versionUrl) {
 			this.$http.get(window.baseConfig.versionUrl).then(res => {
 				this.downUrl = res.downUrl;
@@ -142,12 +141,9 @@ export default {
 			try {
 				await loginApi({
 					account: this.username,
-					password: this.password,
-					imgcode: this.imgcode,
-					imgcodeuuid:this.imgcodeuuid
+					password: this.password
 				})
 					.then(async res => {
-						this.getCodeFn();
 						//密码过期
 						if (JSON.parse(res).mes) {
 							await this.$confirm(JSON.parse(res).mes, [
@@ -206,7 +202,7 @@ export default {
 						}
 					})
 					.catch(err => {
-						this.getCodeFn();
+						
 					});
 			} catch (e) {
 				alert(e);
@@ -253,12 +249,10 @@ export default {
 			if (this.$refs.form.validate()) {
 				await loginApi({
 					account: this.username,
-					password: this.password,
-					imgcode: this.imgcode,
-					imgcodeuuid:this.imgcodeuuid
+					password: this.password
 				})
 					.then(async res => {
-						this.getCodeFn();
+						
 						//密码过期
 						if (JSON.parse(res).mes) {
 							await this.$confirm(JSON.parse(res).mes, [
@@ -317,7 +311,7 @@ export default {
 						}
 					})
 					.catch(er => {
-						this.getCodeFn();
+						
 					});
 			}
 		},
