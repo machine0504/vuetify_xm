@@ -71,7 +71,7 @@ const sm2EncryptionFn = (str)=>{
 	
 	try{
 		//let sm2Pubkey = session.getItem('sm2Pubkey');
-		let sm2Pubkey = '04a5262e6b8e3fea3ce47da10133c435b40087f56fdd77ebea9e97912643095d941ae91dea6d2c057a92c513fdc3ed12c0fe42d2d73702494be34dcfd0f2ed3cc0';
+		let sm2Pubkey = '04d91a24a5239d6bd78068f8876f94153f64751d79c5135bca90da451bd425e23520a6e2ed9392b55c2fd0597820fae8e577c8f9cad79230cc92088c899342bc9f';
         if(sm2Encrypt){
 			return sm2Encrypt(str, sm2Pubkey, 1);
 		}else{
