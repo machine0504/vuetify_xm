@@ -108,6 +108,7 @@ export default {
 			clickNum: 0,
 			//
 			versionType: window.baseConfig.versionType,
+			imgcodeuuid:'',
 			codeUrl: ''
 		};
 	},
@@ -142,7 +143,8 @@ export default {
 				await loginApi({
 					account: this.username,
 					password: this.password,
-					imgcode: this.imgcode
+					imgcode: this.imgcode,
+					imgcodeuuid:this.imgcodeuuid
 				})
 					.then(async res => {
 						this.getCodeFn();
@@ -252,7 +254,8 @@ export default {
 				await loginApi({
 					account: this.username,
 					password: this.password,
-					imgcode: this.imgcode
+					imgcode: this.imgcode,
+					imgcodeuuid:this.imgcodeuuid
 				})
 					.then(async res => {
 						this.getCodeFn();
@@ -326,7 +329,8 @@ export default {
 			this.$router.push('/forgetPassworld');
 		},
 		getCodeFn() {
-			this.codeUrl = window.baseConfig.baseUrl + '/sys/login/getvalicode?uuid=' + this.$bit.uuid();
+			this.imgcodeuuid = this.$bit.uuid();
+			this.codeUrl = window.baseConfig.baseUrl + '/sys/login/getvalicode?imgcodeuuid=' + this.imgcodeuuid;
 		}
 	}
 };
