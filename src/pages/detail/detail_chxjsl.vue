@@ -214,7 +214,7 @@ export default {
        zhlist:[],
 
        tipzd:[{
-				zd:'fbm',
+				zd:'hdjdydm',
 				text:'登记单元代码'
 			},{
 				zd:'zl',
