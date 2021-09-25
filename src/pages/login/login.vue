@@ -150,9 +150,8 @@ export default {
     },
     async testapi() {
       if (this.$refs.form.validate()) {
-        if(this.versionType.indexOf('重庆')!=-1){
-          this.hdyz=true
-        }else{
+        
+    
           this.$http.post('/sys/login/loginWithSMSCode',{
             	"uuid":this.uuid,
               "code":this.code,
@@ -175,7 +174,7 @@ export default {
               this.$router.replace("/index");
             }
           })
-        }
+        
       }
     },
     goPage() {
