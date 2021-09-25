@@ -116,15 +116,16 @@
            </div>
 
           <div class='content' v-if="tab==3">
-						 <div class='info-box-item'>
-							<div class='info-title'><span></span>测绘数据上传</div>
-							<div class='info-file'>
-								<div class='upload-file' >
-									<img src="../../assets/excel.jpg" alt @click='exportExclefILE' />
-									<div class='file-title' >{{wjxh.wjmc}}</div>
-								</div>
-							</div>
+						 <div class='info-box-item' v-for='(scwj,index) in wjxh' :key="index+'scwj'">
+							<div class='info-title'><span></span>已上传测绘数据</div>
+                <div class='info-file'>
+                  <div class='upload-file' >
+                    <img src="../../assets/excel.jpg" alt @click='exportExclefILE' />
+                    <div class='file-title' >{{scwj.wjmc}}</div>
+                  </div>
+                </div>
               </div>
+              <up-load :ywbh="ywbht" :zjlbData="zjlbData"></up-load>
 					</div>	
         </div>
         <div class='bottom-button'>
@@ -156,10 +157,12 @@ Vue.use(animate)
 import { getZjList } from "@/common/getZjList";
 import { formRules } from '@/common/validate-rules.js';
 import lpb from '@/components/modules/lpb.vue'
+import upLoad from '@/components/uploads/zjdata';
 export default {
     name:"detail_chxjsl",
     components: {
-        lpb
+        lpb,
+        upLoad
 			},
     data(){
         return{
@@ -206,12 +209,13 @@ export default {
             },
       hdxh:'',
       showSubmitBtn:false,
-      wjxh:{},
+      wjxh:[],
        
       submitInfo:{},
       isTongLing: window.baseConfig.versionType.indexOf('铜陵')!=-1,
        ywxh:'',
        zhlist:[],
+       zjlbData:[],
 
        tipzd:[{
 				zd:'hdjdydm',
@@ -246,8 +250,9 @@ export default {
       
     },
 	
-	 mounted(){
+	 async mounted(){
     this.$loading.show()
+    await this.getfujian()
 	  this.ywbht = this.$route.query.ywbh
     this.ywxh = this.$route.query.ywxh
     
@@ -255,14 +260,20 @@ export default {
     this.initExcel(this.ywbht)
 	},
     methods:{
-
+    getfujian(){
+      return new Promise((reslove,rej)=>{
+        this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async res => {
+					this.zjlbData = res.total;
+          reslove()
+				})
+      })
+			
+		},
     initExcel(ywbh){
       this.$http.post('/chcgba/ywsjwjhx',{
         ywbh:ywbh
       }).then(res=>{
-        console.log(res)
-         this.wjxh = res[0]
-         
+        this.wjxh = res
       })
     },
     //将数据提交给管理部门
@@ -551,7 +562,7 @@ export default {
         .info-box-item{
             height: 172px;
             width: 100%;
-            padding-left: 20px;
+      
             box-sizing: border-box;
             .info-title{
                 width: 100%;
