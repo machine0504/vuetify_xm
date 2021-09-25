@@ -141,7 +141,7 @@ export default {
            
             if(this.yjnr!=''&&this.yjnr!=null){
                 this.$loading.show()
-                this.$http.post('/workflow/back',{hdxh:21417,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                this.$http.post('/workflow/back',{hdxh:21416,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                     this.$loading.show()
                     this.showdio = false
                     setTimeout(() => {

@@ -749,7 +749,7 @@ export default {
       if(string=='jzgcsgxkzh'){
           let jzgcsgxkzh = ''
           this.tabArr.forEach(yq=>{
-            if(yq.yqbt=='幢'){
+            if(yq.yqbt=='进度'){
                yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
                    if(zd.sm.appendstring == 'jzgcsgxkzh'){
                             jzgcsgxkzh = zd.modelVal
@@ -762,15 +762,15 @@ export default {
                  this.$http.post('/adiAllPost/dsj-zj-jzgcsgxkz',{certificatenumber:jzgcsgxkzh}).then(res=>{
                         if(res.jsdw){
                           this.tabArr.forEach(yq=>{
-                            if(yq.yqbt=='幢'){
+                            if(yq.yqbt=='进度'){
                                yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                                 if(zd.zdzwmc=='设计单位名称'){
+                                 if(zd.zdzwmc=='设计单位'){
                                       zd.modelVal = res.sjdw
                                   }
-                                  if(zd.zdzwmc=='施工单位名称'){
+                                  if(zd.zdzwmc=='施工单位'){
                                       zd.modelVal = res.sgdw
                                   }
-                                  if(zd.zdzwmc=='监理单位名称'){
+                                  if(zd.zdzwmc=='监理单位'){
                                     zd.modelVal = res.jldw
                                   }
                                   this.$forceUpdate();
