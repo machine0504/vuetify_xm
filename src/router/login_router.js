@@ -2,7 +2,7 @@ export default [
     {
         path: '/login',
         name: 'login',
-        component: () => import('../pages/login/login_beifen'),
+        component: () => import('../pages/login/login'),
     },
     {
 		path: '/govlogin',
