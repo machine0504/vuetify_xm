@@ -6,7 +6,13 @@ html,body{
 	box-sizing: border-box;
 	-webkit-overflow-scrolling:auto;
 }
-
+#YSF-BTN-HOLDER{
+	bottom: initial !important;
+	top:60px !important;
+}
+#YSF-BTN-HOLDER img{
+	width: 50px;
+}
 /* primary: '#1976d2',secondary: '#424242',accent: '#82b1ff',error: '#ff5252',bitwait:'#4c9ed9' */
 .bit-hidden{
 	width: 0 !important;

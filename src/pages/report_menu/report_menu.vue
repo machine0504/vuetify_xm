@@ -83,6 +83,7 @@ export default {
       qx: '',
       startTime: "",
       endTime: "",
+	  grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo'))
     }
   },
   watch: {
@@ -121,6 +122,35 @@ export default {
 	  let end = '.prpt/viewer?userid=admin&password=bitservice';
 	  let str;
 	  let pentaho;
+	  let xzqh;
+	  let userXzqh = this.grInfo.dwinfo.xzqhxh;
+	  if(userXzqh){
+		  if(userXzqh == '320900'){
+		  	  xzqh = null
+		  }else if(userXzqh == '320902'){
+			  xzqh = "亭湖区"
+		  }else if(userXzqh == '320903'){
+			  xzqh = "盐都区"
+		  }else if(userXzqh == '320904'){
+		  	  xzqh = "大丰区"
+		  }else if(userXzqh == '320913'){
+		  	  xzqh = "开发区"
+		  }else if(userXzqh == '320921'){
+		  	  xzqh = "响水县"
+		  }else if(userXzqh == '320922'){
+		  	  xzqh = "滨海县"
+		  }else if(userXzqh == '320923'){
+		  	  xzqh = "阜宁县"
+		  }else if(userXzqh == '320924'){
+		  	  xzqh = "射阳县"
+		  }else if(userXzqh == '320925'){
+		  	  xzqh = "建湖县"
+		  }else if(userXzqh == '320981'){
+		  	  xzqh = "东台市"
+		  }else if(userXzqh == '320982'){
+		  	  xzqh = "盐南新区"
+		  }
+	  }
       if (this.startTime) {
         str += `_KSSJ:${this.startTime}`
       } else {
@@ -136,11 +166,12 @@ export default {
       } else {
         str += `_XZQH:`
       }
-	  pentaho = start + param + end
-      a.setAttribute("href", pentaho)
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
+	  pentaho = start + param + end + "&qxmc="+xzqh + "&sjly=盐城-一体化"
+      // a.setAttribute("href", pentaho)
+      // document.body.appendChild(a)
+      // a.click()
+      // document.body.removeChild(a)
+	  window.open(pentaho,'_blank');
     }
   }
 }

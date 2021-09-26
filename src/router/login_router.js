@@ -5,6 +5,11 @@ export default [
         component: () => import('../pages/login/login'),
     },
     {
+        path: '/mobilelogin',
+        name: 'mobilelogin',
+        component: () => import('../pages/login/moblieLogin'),
+    },
+    {
 		path: '/govlogin',
 		name: 'govlogin',
 		component: () => import('@/pages/thirdLogin/third-login-gov-pc')
