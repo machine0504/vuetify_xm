@@ -16,7 +16,6 @@
             outlined
             dense
             v-model="hdjdydm"
-            :rules="rules"
           ></v-text-field>
         </v-col>
         <v-col cols="12" sm="6" md="4">
@@ -142,6 +141,8 @@ export default {
         this.$http
           .post("/query/business/bdc/fwqsxx", {
             bdcdyh: this.hdjdydm,
+            zl:this.zl,
+            bdcqzh:this.qzh
           },{ errorHandle: false })
           .then((res) => {
             if (res) {
