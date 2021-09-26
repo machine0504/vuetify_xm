@@ -45,10 +45,10 @@
                 <template v-if="ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1||ywdy.hddy.hdbgdnr.indexOf('更内容') != -1)">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <template v-if="isStaff==='是'&&$bitconfig.showWY()">
-                      <bit-input-2 ref="cjjg" :disabled="!canEdit()" :required="canEdit()" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="万元" :rules="canEdit()?nsdjRules():[]"></bit-input-2>
+                      <bit-input-2 :disabled="!canEdit()" :required="canEdit()" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="万元" :rules="canEdit()?nsdjRules():[]"></bit-input-2>
                     </template>
                     <template v-else>
-                      <bit-input ref="cjjg" :disabled="!canEdit()" :required="canEdit()" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="元" :rules="canEdit()?nsdjRules():[]"></bit-input>
+                      <bit-input :disabled="!canEdit()" :required="canEdit()" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="元" :rules="canEdit()?nsdjRules():[]"></bit-input>
                     </template>
                   </v-col>
                   <template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
