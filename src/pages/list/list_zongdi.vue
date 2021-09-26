@@ -1,0 +1,382 @@
+<template>
+    <div class='page_list'>
+        <div class='flex-box'>
+            <div class='top-box' v-if='!showtable'></div>
+            <div class='search' v-if='!showtable' ref='search'>
+                <div class="r">
+                    <bit-input  class="search-input"  auto-grow  ></bit-input>
+                    <v-btn class="mb-1 ml-2 mt-1" color="primary"  @click='showprogress'>
+                        <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+                        搜索
+                    </v-btn>
+                </div>    
+            </div>
+            <div class='scroll-xiangmu' v-if='!showtable' ref='scroll'>
+                <div class='xiangmu-box'>
+                    <div class='card-box'  v-for='(item,index) in listData' :key="'index_zongdi' + index">
+                        <div class='title-ttt'>建设项目名称: {{item.jsydghxmmc}}({{item.jsydghxkzh}})</div>
+                        <div class='content-text'>
+                            现有宗地数:<span style='margin-right:5px'>{{item.zd.length}}</span>
+
+                        </div>
+                        <div class='content-button'>
+                            <v-btn class=" mt-1" color="primary" @click.stop='addzongdi(item)'>
+                                <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px" > mdi-plus</v-icon>
+                                    新增宗地
+                             </v-btn>
+                             <v-btn @click.stop='addZhuang(index)' class=" mt-1" style="margin-left:10px" color="primary">
+                                <v-icon  size="20" style="width: 10px; margin-top: 4px; margin-right: 6px"> mdi-plus</v-icon>
+                                    新增幢
+                             </v-btn>
+                        </div>
+                        <div class='zhuang-box'  :class="{activezhuang:(active.indexOf(index)>-1)}">
+                            <div class='title-twp'>请点击要新增幢的宗地 
+                                <div class='right'  @click.stop='shoujianshe(index)'>返回  <v-icon  size="14" style="  color:hsla(0,0%,100%,.7);width: 10px">mdi-arrow-right</v-icon>  </div>
+                            </div>
+                            <div class='button-box'>
+                                <v-btn @click='newzhuang(zd)'  color="primary" v-for="(zd,index) in item.zd" :key="'index_zongdicc' + index">
+                                    {{zd.dkmc}}
+                                </v-btn>
+                            </div>
+                        </div>
+                    </div>
+                    <div class='card-box-ding' v-for='(item,index) in 5' :key="'index' + index"></div>
+                </div>
+            </div>
+            <div class='table-box' v-if='showtable'>
+                <v-data-table
+					class="bit-table"
+					:headers="headers"
+					:items="listData"
+					item-key="uuid"
+					:mobile-breakpoint="959"
+					hide-default-footer
+					fixed-header
+					disable-pagination
+					disable-filtering
+					disable-sort
+					:expanded.sync="expanded"
+					:single-select="false"
+					v-model="selected"
+				>
+                <template v-slot:item.select="{  }">
+                    <template >
+                        <v-btn  class="mb-1 ml-2 mt-1 " color="primary" >
+                            幢列表
+                            <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+                        </v-btn>
+                        <v-btn  class="mb-1 ml-2 mt-1 " color="primary" >
+                            幢新增
+                        </v-btn>
+                    </template>
+                </template>
+
+                <!-- 未获取到或匹配到数据 -->
+                <template v-slot:no-data>
+                    <bit-empty tip=""></bit-empty>
+                </template>
+                <template v-slot:no-results>
+                    <bit-empty tip=""></bit-empty>
+                </template>
+                </v-data-table>
+            </div>
+            <div class='bottom-button' v-if='!showtable'>
+                <v-btn @click='addnew' class="mb-1 ml-2 mt-1" color="primary">
+                    新增建设项目
+                </v-btn>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script>
+export default {
+    name:"list_zongdi",
+    data(){
+        return{
+              headers : [
+				{ text: '项目名称', align: 'center', value: 'xmmc' },
+                { text: '宗地名称', align: 'center', value: 'zdmc' },
+				{ text: '宗地坐落', align: 'center', value: 'xmzl' },
+				{ text: '幢操作', align: 'center nowrap', value: 'select', width: '25%', }
+			],
+            expanded:[],
+            listData:[],
+            showtable:false,
+            active:[],
+             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+               tablePageData: {
+				currPageNo: 1, //当前页
+				pageSize: 20, //每页显示多少
+				pageTotal: 0, //总页数
+				total: 0 //总数
+			},
+            zongdiobj:['xmbh','jsydghxkzh','jsydghxmmc','xmtgm','xmzl','xmzl1','tdhtgphtbh','crhtydkgrq',
+            'crhtydjgrq','xmzqs','jzmj','lmdj','pq','sq','jj','gdjt','gy','cbd','sfszhjzsd','lsjndj','zhxqdj','zpsjzbl','sheng','shi','qx'],
+            zhuangobjg:['xmbh','jsydghxkzh','jsydghxmmc','xmtgm','xmzl','xmzl1','tdhtgphtbh','crhtydkgrq',
+            'crhtydjgrq','xmzqs','jzmj','lmdj','pq','sq','jj','gdjt','gy','cbd','sfszhjzsd','lsjndj','zhxqdj','zpsjzbl',
+            'tdsyzh','zddm','zl','jdb','ljx','sq1','dz','xz','nz','bz','tdsyqqdfs','zdmj','tdyt','qsrq','zzrq',
+            'zzs','dkmc','jzzmj','zzmj','zzts','tcwmj','tcwts','jdctcwdmgs','jdctcwdxgs','sm','rjl','sheng','shi','qx'],
+        }
+    },
+    mounted(){
+        this.getListDataFn()
+    },
+    methods:{
+        addZhuang(index){
+            this.active.push(index)  
+        },
+        shoujianshe(index){
+              this.active.splice(this.active.indexOf(index),1)
+        },
+        //新增宗地
+        async addzongdi(item){
+            this.$loading.show()
+            let data = {
+                jd_f:{}
+            }
+            let datajd_f = {}
+            await this.$api.queryDetailData({ywbh:item.ywbh}).then(res=>{
+                datajd_f = res.jd_f
+                data.jd_ql = res.jd_ql
+                data.jd_gr = res.jd_gr
+			})
+            data.jd_f.zhlist = []
+            data.jd_f.zhlist.push({
+                zl:'幢虚拟坐落',
+                zhdjdydm:'999999'
+            })
+             data.jd_f.zhlist[0].hlist = [{zl:'房屋虚拟坐落',hdjdydm:'999999'}]
+            this.zongdiobj.forEach(item=>{
+                 data.jd_f[item] = datajd_f[item]
+            })
+           
+            data.hd = {}
+            data.hd.ywxlxh = 31157
+            data.ywxh = 31157;
+            this.$api.saveData(data).then(async res => {
+                this.$loading.show();
+                this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: res,ywxh:31157});
+            }).catch(async err => {
+                this.$loading.hide();
+            });
+        },
+
+        //新增幢
+        async newzhuang(zd){
+            console.log(zd)
+            this.$loading.show()
+            let data = {
+                jd_f:{}
+            }
+            let datajd_f = {}
+            await this.$api.queryDetailData({ywbh:zd.zdywbh}).then(res=>{
+                datajd_f = res.jd_f
+                data.jd_ql = res.jd_ql
+                data.jd_gr = res.jd_gr
+			})
+           
+            this.zhuangobjg.forEach(item=>{
+                data.jd_f[item] = datajd_f[item]
+            })
+            data.jd_f.zhlist = []
+            data.jd_f.zhlist.push({
+                zl:'幢虚拟坐落',
+                zhdjdydm:'999999'
+            })
+            data.jd_f.zhlist[0].hlist = [{zl:'房屋虚拟坐落',hdjdydm:'999999'}]
+            data.hd = {}
+            data.hd.ywxlxh =  41136
+            data.ywxh =  41136;
+            this.$api.saveData(data).then(async res => {
+                this.$loading.show();
+                this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: res,ywxh: 41136});
+            }).catch(async err => {
+                this.$loading.hide();
+            });
+        },
+        addnew(){
+             this.$router.push('/detail_dtyq?ywxh='+this.$route.query.ywxh)
+        },
+        addzhuang(){
+
+        },
+         getListDataFn(){
+                this.$http.post('/adiAllPost/jghs-ldxx-get',{dwqch:this.grInfo.dwinfo.dwqch}).then(res=>{
+                    if(this.tablePageData.currPageNo==1){
+                        this.listData = res.jsxm.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val});
+                    }else{
+                        this.listData = [...this.listData,...res.jsxm.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val})];
+                    }
+                    this.listLoad = false;
+                    this.isLoad = false
+                    this.$loading.hide()
+        
+                   
+                })
+		    },
+        showprogress(){
+            
+        }    
+    }
+}
+</script>
+
+<style lang="scss" scoped>
+.page_list{
+    width: 100%;
+	background: white;
+	height: 100%;
+	
+    .flex-box{
+        display: flex;
+	    flex-direction:column;
+        .scroll-xiangmu{
+           padding-bottom:60px ;
+            width: 100%;
+            
+            .xiangmu-box{
+                display: flex;
+              
+                flex-wrap: wrap;
+                justify-content:  space-evenly;
+                .card-box{
+                    cursor: pointer;
+                    height: 168px;
+                    width: 360px;
+                    position: relative;
+                    background: rgb(31, 112, 135);
+                    margin-bottom: 10px;
+                    border-radius: 5px !important;
+                    overflow: hidden;
+                    box-shadow: 0 3px 1px -2px rgb(0 0 0 / 20%), 0 2px 2px 0 rgb(0 0 0 / 14%), 0 1px 5px 0 rgb(0 0 0 / 12%);
+                    .title-ttt{
+                        height: 60px;
+                        line-height: 30px;
+                        width: 100%;
+                        box-sizing: border-box;
+                        padding: 16px;
+                        color:#fff;
+                        font-size: 18px;
+                        span{
+                            float: right;
+                            font-size: 12px;
+                        }
+                    }
+                    .content-text{
+                        padding-left: 16px;
+                        color:#fff;
+                        height: 50px;
+                        font-size: 14px;
+                        line-height: 50px;
+                    }
+                    .content-button{
+                        padding-left: 16px;
+                        height: 56px;
+                    }
+                   
+                    .zhuang-box{
+                        position: absolute;
+                        width: 360px;
+                        height: 168px;
+                        top: 168px;
+                        left: 0px;
+                        transition: all 0.5s;
+                        
+                        background-color: rgb(56, 95, 115);
+                        .title-twp{
+                            width: 360px;
+                            height: 40px;
+                            line-height: 40px;
+                            color: #fff;
+                            font-size: 16px;
+                            text-align: center;
+                            position: relative;
+                            .right{
+                                height: 40px;
+                                position: absolute;
+                                top: 0px;
+                                right: 10px;
+                                color:hsla(0,0%,100%,.7);
+                                line-height: 40px;
+                                font-size: 14px;
+                                
+                            }
+                        }
+                        .button-box{
+                            height: 128px;
+                            width: 360px;
+                            display: flex;
+                             flex-wrap: wrap;
+                            justify-content:  space-evenly;
+                        }
+                    }
+                     .activezhuang{
+                        top:0px
+                    }
+                }
+                .card-box-ding{
+                    width: 360px;
+                    height: 0px;
+                    
+                }
+            }
+           
+        }
+        .table-box{
+            margin-top: 20px;
+            padding-left: 20px;
+            padding-right: 20px;
+            width: 100%;
+            padding-bottom: 60px;
+        }
+    }
+}
+.bottom-button{
+    height: 60px;
+    width: 100%;
+    display: flex;
+    position: fixed;
+    bottom: 0px;
+    left: 0px;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+}
+.top-box{
+    height: 61px;
+    width: 100%;
+   
+}
+.search {
+    z-index: 50;
+    padding-top: 6px;
+    position: fixed;
+    background: white;
+    top: 60px;
+    left: 0px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-direction: column;
+  
+   
+    .r {
+        width: 80%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: nowrap;
+        padding: 0 8px;
+        margin-bottom: 10px;
+        .search-input {
+            flex: 2;
+            margin-right: 20px;
+        }
+    }
+}
+
+
+</style>

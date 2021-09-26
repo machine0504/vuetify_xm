@@ -21,6 +21,11 @@ export default [
 		component: () => import('@/pages/loupanbiao/louPanBiao')
 	},
 	{
+		path: '/louPanBiao1',
+		name: 'louPanBiao1',
+		component: () => import('@/pages/loupanbiao/louPanBiaoCopy')
+	},
+	{
 		path: '/pay',
 		name: 'pay',
 		component: () => import('@/pages/pay/pay')
@@ -79,6 +84,7 @@ export default [
 			auth: true
 		}
 	},
+	
 	{
 		path: '/applyys_jsjd',
 		name: 'applyys_jsjd',
@@ -116,6 +122,24 @@ export default [
 		}
 	},
 	{
+		path: '/detailXiaoShou',
+		name: 'detailXiaoShou',
+		component: () => import('@/pages/detail/detailXiaoShou'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/detailYuShou_zyx',
+		name: 'detailYuShou_zyx',
+		component: () => import('@/pages/detail/detailYuShou_zyx'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
 		path: '/detailys_jsjd',
 		name: 'detailys_jsjd',
 		component: () => import('@/pages/detail/detailys_jsjd'),
@@ -143,6 +167,31 @@ export default [
 		}
 	},
 	{
+		path: '/detail_xmgl',
+		name: 'detail_xmgl',
+		component: () => import('@/pages/detail/detail_xmgl'),
+		meta: {
+			
+			auth: true
+		}
+	},
+	{
+		path: '/list_xmgl',
+		name: 'list_xmgl',
+		component: ( ) => import( '@/pages/list/list_xmgl.vue' ),
+		meta: {
+			auth: true
+		}
+	},
+	{
+		path: '/list_dwgl',
+		name: 'list_dwgl',
+		component: ( ) => import( '@/pages/list/list_dwgl.vue' ),
+		meta: {
+			auth: true
+		}
+	},
+	{
 		path: '/goThreePage',
 		name: 'goThreePage',
 		component: () => import('@/pages/pay/goThreePage')
@@ -150,7 +199,7 @@ export default [
 	{
 		path: '/housesDetail',
 		name: 'housesDetail',
-		component: () => import('../pages/user/tranfer/housesDetail'),
+		component: () => import('../pages/user/tranfer/housesDetail3'),
 		// meta: {
 		// 	keepAlive: true,
 		// 	auth: true
@@ -205,6 +254,26 @@ export default [
 		path: '/apply_clf_fb',
 		name: 'apply_clf_fb',
 		component: ( ) => import( '@/pages/apply/apply_clf_fb.vue' ),
+	},
+	{
+		path: '/list_jghs',
+		name: 'list_jghs',
+		component: ( ) => import( '@/pages/list/list_jghs.vue' ),
+	},
+	{
+		path: '/list_jdck',
+		name: 'list_jdck',
+		component: ( ) => import( '@/pages/list/list_jdck.vue' ),
+	},
+	{
+		path: '/list_zongdi',
+		name: 'list_zongdi',
+		component: ( ) => import( '@/pages/list/list_zongdi.vue' ),
+	},
+	{
+		path: '/yewuliucheng',
+		name: 'yewuliucheng',
+		component: ( ) => import( '@/pages/yewuliucheng/yewuliucheng.vue' ),
 	}
 	
 ] 

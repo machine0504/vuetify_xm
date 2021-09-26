@@ -1,0 +1,283 @@
+<template>
+    <div>
+        <v-dialog v-model="showdio" max-width="90%">
+            <v-card>
+            <v-card-text style='padding-top:20px'>
+                <v-form ref="submit_form" >
+                    <bit-input
+                            auto-grow
+                            :rules="validateRules.NOEmpty"
+                            label="请输入意见内容"
+                            v-model="yjnr"
+                        ></bit-input>
+                        <bit-select label="是否达到工程形象进度"  :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" item-text="dickey" item-value="dickey" v-model="dqgcxxjd"></bit-select>
+                        <bit-input
+                            auto-grow
+                            :rules="validateRules.NOEmpty"
+                            
+                            label="现场情况说明"
+                            v-model="xcqksm"
+                        ></bit-input>
+                        <div class='info-file'>
+                            <div class='img-show' v-for="(item,index) in imgSrcArr" :key="'img'+index">
+                                <img class='delete-img' src='../../assets/delete.png' @click='deleteImg($event,item)' />
+                                <img class='show-img-item'   :src='item.zjlj' />
+                            </div>
+                            <div class='input' >
+                                <label for='shuju'></label>
+                                <input  @change="uploadFile1($event)" type="file" id="shuju"
+                                    accept="image/*" 
+                                    />
+                            </div>
+                           
+                        </div>
+                </v-form>
+            </v-card-text>
+            <v-card-actions>
+					<v-spacer></v-spacer>
+					<v-btn  color="red lighten-4" rounded
+					 @click="huitui">
+						回退
+					</v-btn>
+					<v-btn  color="blue lighten-4" rounded @click="tijiao">
+						提交
+					</v-btn>
+			</v-card-actions>
+            </v-card>
+        </v-dialog>
+    </div>
+</template>
+
+<script>
+
+import validateRules from '@/common/validate-rules'
+
+export default {
+
+    props:{
+        dialog:{
+			type:Boolean,
+			default:()=>{
+				return false
+			}
+		},
+        ywbh:{
+            type:String,
+            default:()=>{
+				return ''
+			}
+        },
+    },
+    watch:{
+        dialog(nval){
+            if(this.dialog==true){
+                this.showdio = true
+            }
+           
+        },
+        showdio(){
+            if(this.showdio == true){
+                 if(this.ywbh!=''){
+                     this.refresh()
+                }
+            }else{
+                 this.$emit("cancel");
+            }
+        },
+    },
+    data(){
+        return {
+           
+            yjnr:'',
+         
+            xcqksm:"",
+            
+            dqgcxxjd:'',
+            
+            validateRules: {
+				...validateRules
+			},
+            imgSrcArr:[],
+
+            showdio:false,
+
+            grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
+        }
+    },
+    
+    methods:{
+        async refresh() {
+            this.$loading.show()
+             await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
+                    this.$loading.hide()
+                    res.jd_f.zhlist.forEach(item=>{
+                        this.xcqksm = item.xcqksm 
+                        this.dqgcxxjd = item.dqgcxxjd 
+                    })
+			    })
+            this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
+                this.$loading.hide()
+                res.total.forEach(item=>{
+                    if(item.wjmc=='楼栋图片'){
+                         this.imgSrcArr = item.uploadList
+                    }
+                })
+               
+                this.$forceUpdate();
+            });
+        },
+        compressImg(item, id) {
+            if (item.zjlj && id == 0) {
+                let a = item.zjlj;
+                a = a.split(".jpg")[0];
+                return a + "_slt.jpg";
+            } else {
+                return item.zjlj;
+            }
+        },
+        //删除上传的照片
+        deleteImg(e,item){
+            e.stopPropagation();
+            this.$http.get(`/file/delete?id=${item.wjxh}`).then((res) => {
+                 this.refresh()
+            });
+        },
+
+        //上传现场照片
+        uploadFile1(e){
+            console.log('aaa')
+            let file = e.target.files;
+            file.forEach(file=>{
+                let reader = new FileReader();
+                reader.readAsDataURL(file);
+                const that = this;
+                reader.onload =  function (){
+                    let valueUrl = this.result;
+                    that.$http
+                    .post("/file/upload", {
+                    imgdata:valueUrl.split('base64,')[1],
+                    sjly: "现场拍摄",
+                    ywbh: that.ywbh,
+                    zjmc: "现场勘察照片",
+                    zjxh: 5647
+                    }).then(res=>{
+                        that.refresh()
+                    })
+                }
+            })
+        },
+        async tijiao(){
+           
+            if(!this.$refs.submit_form.validate()){
+                this.$message.error('请填写完整内容')
+                return false
+            }
+            let data = {}
+            this.$loading.show()
+             await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
+                data = res
+			})
+            data.jd_f.zhlist.forEach(item=>{
+                item.xcqksm = this.xcqksm
+                item.dqgcxxjd = this.dqgcxxjd
+              
+            })
+            this.$loading.show()
+            //这里
+          
+            this.$api.saveData(data).then(async res => {
+                await this.$api.queryhtpage({ywbh:this.ywbh})
+                this.$loading.show()
+                this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
+                    {ywbh:this.ywbh,addParentFileNum:['5643'],keyWord:'5643_现场勘察人01',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
+                    .then(async res=>{
+                        this.$loading.show()
+                        await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})
+                        if(res.isFinish){
+                            this.$loading.show()
+                            await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh,},{bitload:false})
+                            this.$api.submitData({hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                                this.$loading.hide()
+                                this.$message.success('审核成功')
+                                this.showdio = false
+                                this.$emit('newInfo')
+                            })
+                        }else{
+                            this.$router.push({path:'/qianziiframe',query:{ywbh:this.ywbh}})
+                        }
+                    })
+            })
+        },
+        huitui(){
+            if(this.yjnr!=''&&this.yjnr!=null){
+                     this.$http.post('/workflow/back',{hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                         this.$loading.show()
+                         this.showdio = false
+                         setTimeout(() => { 
+                                 this.$emit('newInfo')
+                         }, 500);
+                         this.$message.success('回退成功')
+                     })
+            }else{
+                this.$message.error('意见内容不能为空')
+            }
+        },
+
+        //文件上传获取接口
+        getfile(){
+
+        },
+    }
+}
+</script>
+
+<style lang="scss" scoped>
+  .info-file{
+                padding: 12px;
+                height: 126px;
+                box-sizing: border-box;
+                position: relative;
+                display: flex;
+                .img-show{
+                    width: 102px;
+                    height: 102px;
+                    margin-right: 10px;
+                    position: relative;
+                    .show-img-item{
+                        width: 100%;
+                        height: 100%;
+                    }
+                  
+                }
+                .input{
+            
+                    width: 102px;
+                    height: 102px;
+                    background: none;
+                    cursor: pointer;
+                    background: url('../../assets/add.png');
+                    background-size:100% 100% ;
+                    border: 1px dashed #8a8a8a;
+                    box-sizing: border-box;
+                    border-radius: 10px;
+                    input{
+                        display: none;
+                    }
+                    label{
+                        display: inline-block;
+                        width: 100%;
+                        height: 100%;
+                        cursor: pointer;
+                    }
+                }
+              
+            }
+.delete-img{
+    position: absolute;
+    top:0px;
+    right: 0px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+</style>

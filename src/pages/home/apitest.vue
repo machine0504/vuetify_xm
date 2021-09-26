@@ -9,8 +9,10 @@
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test3">分享测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test4">app更新及定位测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test5">commjs测试</v-btn>
-    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test6">alert定位1</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test6">alert定位111</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test7">alert定位2</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test8">人脸测试2</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test9">人脸测试3</v-btn>
   </v-container>
 </template>
 <script>
@@ -314,8 +316,7 @@ export default {
       }
     },
     test1() {
-      window.bitPlugins
-        .bitKyc({
+      window.bitPlugins.bitKyc({
           grqch: this.grqch, //姓名
           zjhm: this.Idcard, //身份证号
 		      options:this.options
@@ -326,7 +327,8 @@ export default {
           // } else {
           //   this.$message.error(res.msg);
           // }
-            this.$message.success("核验成功");
+          alert(JSON.stringify(res))
+          this.$message.success("核验成功");
         })
         .catch((err) => {
           this.$message.error(err);
@@ -410,6 +412,19 @@ export default {
 			await window.AmapLocation.getCurrentPosition(config,res=>{
 				alert(res.adCode+'');
 			})
+		},
+		async test8(){
+			this.$bit.bitKycFn({sfsmrz:1},{grqch: this.grqch,zjhm: this.Idcard}).then(res=>{
+				
+			}).catch(err=>{
+				
+			})
+		},
+		async test9(){
+			await this.$bit.bitFaceSignUpload( '2021091300015',{sfsmrz:1},{grqch:'缪代旭',zjhm:'510311199505042334'})
+			// await this.$popPanel( '人脸识别未通过,补录现场照后可继续！', (res) => {
+			// 	alert(15555+JSON.stringify(res))
+			// } )
 		}
   },
 };

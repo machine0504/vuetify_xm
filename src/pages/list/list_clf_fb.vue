@@ -281,6 +281,22 @@ export default {
 				 this.$api.queryDetailData({ywbh:this.$route.query.ywbh}).then(rest=>{
                      let objt = rest
 					 objt.yd_f = res.yd_f
+					//多个房屋共有人
+					let weituo  = {
+							grlb: '委托人',
+							grqch: this.grInfo.grqch,
+							zjlb:  this.grInfo.zjlb,
+							zjhm: this.grInfo.zjhm,
+							dwlb:'有房家庭',
+							js:'委托人',
+							grxx:[{
+								dwlb:'有房家庭',
+								grlb: '委托人',
+								grqch: this.grInfo.grqch,
+								zjlb:  this.grInfo.zjlb,
+								zjhm: this.grInfo.zjhm,
+								},
+							]}
 					 if(item.zjhm.indexOf('/')!=-1){
 						 let idArr = item.zjhm.split('/')
 					     let nameArr = item.grqch.split('/')
@@ -300,36 +316,32 @@ export default {
 								zjhm: idArr[index],}
 							]
 						 }
-						 objt.yd_gr.push(geren)
+						objt.yd_gr.push(geren)
+						
 					    })
+						objt.yd_gr.push(weituo)
+						
 					 }else{
                        let geren  = {
-										qllb: '',
-										grlb: '出让方',
-										grqch: this.grInfo.dwinfo.dwqch,
-										zjlb: this.grInfo.dwinfo.zjlb,
-										zjhm: this.grInfo.dwinfo.zjhm,
-										lxdh:  this.grInfo.dwinfo.lxdh ?  this.grInfo.dwinfo.lxdh : '',
-										dz:  this.grInfo.dwinfo.dz ?  this.grInfo.dwinfo.dz : '',
-										dwxh: this.grInfo.dwinfo.dwxh,
-										dwlb:'有房家庭',
-										js:'出让方',
-										grxx:[{
-											dwxh: this.grInfo.dwxh,
-											qllb: '',
-											grlb: '出让方',
-											dwlb:'有房家庭',
-											grqch: this.grInfo.grqch,
-											zjlb:  this.grInfo.zjlb,
-											zjhm: this.grInfo.zjhm,
-											lxdh: this.grInfo.lxdh ? this.grInfo.lxdh : '',
-											grxh:this.grInfo.grxh,
-											dz: this.grInfo.dz ? this.grInfo.dz : '',},
-										]
-                                    }
-									objt.yd_gr.push(geren)
+							grlb: '出让方',
+							grqch: this.grInfo.grqch,
+							zjlb: this.grInfo.dwinfo.zjlb,
+							zjhm: this.grInfo.dwinfo.zjhm,
+							dwlb:'有房家庭',
+							js:'出让方',
+							grxx:[{
+								dwlb:'有房家庭',
+								grlb: '出让方',
+								grqch: this.grInfo.grqch,
+								zjlb:  this.grInfo.zjlb,
+								zjhm: this.grInfo.zjhm,
+								},
+							]}
+						 
+						objt.yd_gr.push(geren)
+						objt.yd_gr.push(weituo)
 					 }
-					
+					console.log(objt)
 					//先保存数据
 					this.$http.post('/v2/business/cq/saveData',{ywbh:this.ywbh,businessV2VO:objt,ywxh:18705,ywxlxh:18701}).then(res=>{
                         this.$loading.hide()

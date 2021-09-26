@@ -9,6 +9,7 @@ export default{
 						document.body.appendChild(SignatureInit.$el)
 						SignatureInit.name=data.name
 						SignatureInit.ywbh=data.ywbh
+						SignatureInit.hddy=data.hddy
 						return new Promise((resolve, reject)=>{
 							window.addEventListener('signatureBack',function(e){
 								if(e.data.imgdata){

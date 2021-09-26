@@ -106,5 +106,29 @@ export default [{
   path: '/test/array',
   name: 'array',
   component: () => import('../pages/test/array')
-}
+},
+//未成年人有房无房查询
+{
+  path: '/user/wcnselect',
+  name: 'wcnselect',
+  component: () => import('../pages/user/tranfer/wcnselect')
+},
+//更改法人
+{
+  path: '/editfr',
+  name: 'editfr',
+  component: () => import('../pages/editfr/index')
+},
+//不动产证书查询
+{
+  path: '/bdcselect',
+  name: 'bdcselect',
+  component: () => import('../pages/bdcselect/index')
+},
+//重庆人脸识别
+{
+  path: '/faceiframe',
+  name: 'faceiframe',
+  component: () => import('../pages/qzsign/faceiframe')
+},
 ]

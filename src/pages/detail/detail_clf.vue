@@ -1,10 +1,10 @@
 <template>
 	<div class="page-detail" ref="pageDetail" v-if="!isLoad">
 		<!-- 滚动提示 -->
-		<template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+		<!-- <template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
 			<div style="width:0;height: 21px;"></div>
-		</template>
+		</template> -->
 		<v-tabs
 			ref="bitTabs"
 			v-model="tab"
@@ -89,21 +89,21 @@
 							<span class="bit-hidden">{{initTabFn(`tab_yd_gr_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
-							<ydGr2 notitle :ref="`tab_yd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydGr2>
+							<ydGr2 :ref="`tab_yd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydGr2>
 						</v-tab-item>
 					</template>
 				</template>
 			</template>
 			
-			<!-- 家庭详情 -->
+			<!-- 债务人 -->
 			<!-- <template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1">
-					<v-tab :href="`#tab_jtcy_0`">
-						<span>家庭成员</span>
-						<span class="bit-hidden">{{initTabFn(`tab_jtcy_0`)}}</span>
+				<template v-if="ywdy.hddy.hdczqllb=='抵押权'">
+					<v-tab :href="`#tab_zwr_0`">
+						<span>债务人</span>
+						<span class="bit-hidden">{{initTabFn(`tab_zwr_0`)}}</span>
 					</v-tab>
-					<v-tab-item :value="`tab_jtcy_0`">
-						<homedataxf :addmember="ywdy.hddy.hdwzh == '首活动'" :ref="`tab_jtcy_0`"></homedataxf>
+					<v-tab-item :value="`tab_zwr_0`">
+						<zwr :ref="`tab_zwr_0`" title="债务人" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></zwr>
 					</v-tab-item>
 				</template>
 			</template> -->
@@ -277,7 +277,7 @@ import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contr
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { notice,hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan },
 	data() {
 		return {
 			tabArr:[],
@@ -768,13 +768,10 @@ export default {
 													fn: async () => {
 														await this.$loading.show();
 														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-															await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
-																console.log('下手信息:',res);
-																await this.$loading.hide();
-																await this.$confirm(`提交成功!买卖注销业务:${res.ywbh}已生成!`,[{text:'知道了',onPress:async()=>{
-																	await this.$bit.router.replace('/list_lsjl');
-																}}])
-															});
+															await this.$loading.hide();
+															await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
+																await this.$bit.router.replace('/list_lsjl');
+															}}])
 														})
 													}
 												}
@@ -880,7 +877,13 @@ export default {
 										str: `分享二维码给${this.configName.jdStr}`,
 										color: '#FF9652',
 										fn: async () => {
-											this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
+											await this.$loading.show();
+											await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+												await this.$loading.hide();
+												this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
+											}).catch(async err=>{
+												await this.$loading.hide();
+											})
 										}
 									}
 								]

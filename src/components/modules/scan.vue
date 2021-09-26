@@ -1,7 +1,7 @@
 <template>
   <v-container
     class="pa-5 pa-md-6 pa-lg-10"
-    style="display: flex; justify-content: center; align-items: center"
+    style="display: flex; justify-content: center; align-items: center;"
   >
     <v-card
       max-width="375"

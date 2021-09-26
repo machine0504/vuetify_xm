@@ -1,5 +1,5 @@
 <template>
-  <v-container fluid>
+  <!-- <v-container fluid>
     <v-card class="mx-auto">
       <v-list>
         <v-list-item-group
@@ -14,7 +14,44 @@
                 <v-list-item-title>帮助文档</v-list-item-title>
               </v-list-item-content>
             </template>
-            <v-list-group no-action sub-group >
+            <v-list-group no-action sub-group v-if="itemstwo.length>0">
+                <template v-slot:activator>
+                    <v-list-item-content>
+                        <v-list-item-title>期房文档</v-list-item-title>
+                    </v-list-item-content>
+                </template>
+                <v-list-item   
+                    style="padding-left: 52px !important"
+                    @click="seeHelp(i, item.imgurl)"
+                    v-for="(item, i) in itemstwo"
+                    :key="i"
+                    link
+                >  
+                    <v-list-item-icon>
+                        <v-icon v-text="item.icon"></v-icon>
+                    </v-list-item-icon>
+                    <v-list-item-title v-text="item.text"></v-list-item-title></v-list-item>
+            </v-list-group>
+            <v-list-group no-action sub-group v-if="itemsone.length>0">
+                <template v-slot:activator>
+                  <v-list-item-content>
+                      <v-list-item-title>现房文档</v-list-item-title>
+                  </v-list-item-content>
+                </template>
+                <v-list-item
+                  style="padding-left: 52px !important"
+                  @click="seeHelp(i, item.imgurl)"
+                  v-for="(item, i) in itemsone"
+                 :key="i"
+                  link
+                 >  
+                  <v-list-item-icon>
+                      <v-icon v-text="item.icon"></v-icon>
+                  </v-list-item-icon>
+                  <v-list-item-title v-text="item.text"></v-list-item-title>
+                </v-list-item>
+            </v-list-group>
+            <v-list-group no-action sub-group v-if="items.length>0">
                 <template v-slot:activator>
                   <v-list-item-content>
                       <v-list-item-title>存量房文档</v-list-item-title>
@@ -32,24 +69,6 @@
                   </v-list-item-icon>
                   <v-list-item-title v-text="item.text"></v-list-item-title>
                 </v-list-item>
-            </v-list-group>
-            <v-list-group no-action sub-group >
-                <template v-slot:activator>
-                    <v-list-item-content>
-                        <v-list-item-title>期房文档</v-list-item-title>
-                    </v-list-item-content>
-                </template>
-                <v-list-item   
-                    style="padding-left: 52px !important"
-                    @click="seeHelp(i, item.imgurl)"
-                    v-for="(item, i) in itemmstwo"
-                    :key="i"
-                    link
-                >  
-                    <v-list-item-icon>
-                        <v-icon v-text="item.icon"></v-icon>
-                    </v-list-item-icon>
-                    <v-list-item-title v-text="item.text"></v-list-item-title></v-list-item>
             </v-list-group>
           </v-list-group>
           <v-list-group
@@ -125,9 +144,12 @@
         </v-list-item-group>
       </v-list>
     </v-card>
-    
-    
-  </v-container>
+  </v-container> -->
+      <div class='iframe'>
+        <iframe width="100%" :src='this.href' height="100%">
+
+        </iframe>
+    </div>
 </template>
 
 <script>
@@ -135,92 +157,112 @@ export default {
   data: () => ({
     selectedItem: 0,
     items: [],
-    test:false,
-    itemmstwo:[],
+    itemsone:[],
+    itemstwo:[],
     grInfo: JSON.parse(localStorage.getItem("_userinfo")),
+    href:'http://52.81.9.94:7080/%E9%97%AE%E9%A2%98/'
 
     
   }),
   created() {
-    if (window.baseConfig.versionType.indexOf("盐城") !== -1) {
-      let items = [
-        {
-          text: "存量房买卖(无经纪无资金监管)",
-          icon: "mdi-folder-account",
-          imgurl: "存量房买卖（无经纪无资金监管）操作指南1.jpg",
-        },
-        {
-          text: "存量房买卖(无经纪有资金监管)",
-          icon: "mdi-folder-account",
-          imgurl: "存量房买卖（无经纪有资金监管)操作指南2.jpg",
-        },
-        {
-          text: "存量房买卖(有经纪无资金监管)",
-          icon: "mdi-folder-account",
-          imgurl: "存量房买卖（有经纪无资金监管）操作指南3.jpg",
-        },
-        {
-          text: "存量房买卖(有经纪有资金监管)",
-          icon: "mdi-folder-account",
-          imgurl: "存量房买卖（有经纪有资金监管）操作指南4.jpg",
-        },
-        {
-          text: "存量房买卖抵(有经纪无资金监管)",
-          icon: "mdi-folder-account",
-          imgurl: "存量房买卖抵含经纪无资金监管5.jpg",
-        },
-        {
-          text: "存量房买卖抵(有经纪有资金监管)",
-          icon: "mdi-folder-account",
-          imgurl: "存量房买卖抵含经纪有资金监管6.jpg",
-        },
-        {
-          text: "存量房买卖抵(无经纪无资金监管)",
-          icon: "mdi-folder-account",
-          imgurl: "存量房买卖抵无经纪无资金监管7.jpg",
-        },
-        {
-          text: "存量房买卖抵(无经纪有资金监管)",
-          icon: "mdi-folder-account",
-          imgurl: "存量房买卖抵无经纪有资金监管8.jpg",
-        },
+    // window.location.href="http://52.81.9.94:7080/%E9%97%AE%E9%A2%98/"
+    // if (window.baseConfig.versionType.indexOf("盐城") !== -1) {
+    //   let items = [
+    //     // {
+    //     //   text: "存量房买卖(无经纪无资金监管)",
+    //     //   icon: "mdi-folder-account",
+    //     //   imgurl: "存量房买卖（无经纪无资金监管）操作指南1.jpg",
+    //     // },
+    //     // {
+    //     //   text: "存量房买卖(无经纪有资金监管)",
+    //     //   icon: "mdi-folder-account",
+    //     //   imgurl: "存量房买卖（无经纪有资金监管)操作指南2.jpg",
+    //     // },
+    //     // {
+    //     //   text: "存量房买卖(有经纪无资金监管)",
+    //     //   icon: "mdi-folder-account",
+    //     //   imgurl: "存量房买卖（有经纪无资金监管）操作指南3.jpg",
+    //     // },
+    //     // {
+    //     //   text: "存量房买卖(有经纪有资金监管)",
+    //     //   icon: "mdi-folder-account",
+    //     //   imgurl: "存量房买卖（有经纪有资金监管）操作指南4.jpg",
+    //     // },
+    //     // {
+    //     //   text: "存量房买卖抵(有经纪无资金监管)",
+    //     //   icon: "mdi-folder-account",
+    //     //   imgurl: "存量房买卖抵含经纪无资金监管5.jpg",
+    //     // },
+    //     // {
+    //     //   text: "存量房买卖抵(有经纪有资金监管)",
+    //     //   icon: "mdi-folder-account",
+    //     //   imgurl: "存量房买卖抵含经纪有资金监管6.jpg",
+    //     // },
+    //     // {
+    //     //   text: "存量房买卖抵(无经纪无资金监管)",
+    //     //   icon: "mdi-folder-account",
+    //     //   imgurl: "存量房买卖抵无经纪无资金监管7.jpg",
+    //     // },
+    //     // {
+    //     //   text: "存量房买卖抵(无经纪有资金监管)",
+    //     //   icon: "mdi-folder-account",
+    //     //   imgurl: "存量房买卖抵无经纪有资金监管8.jpg",
+    //     // },
+    //     {
+    //       text: "存量房买卖抵",
+    //       icon: "mdi-folder-account",
+    //       imgurl: "jpg/存量房买卖抵_长图-01.jpg",
+    //     },
         
-      ];
-      let itemstwo = [
-        { 
-          text: "期房买卖抵(无经纪无资金监管)",
-          icon: "mdi-folder-account",
-          imgurl: "05期房买卖抵(无经纪无资金监管）操作指南(1).jpg",
-        },
-        { 
-          text: "期房买卖抵(无经纪有资金监管)",
-          icon: "mdi-folder-account",
-          imgurl: "06期房买卖抵(无经纪有资金监管）操作指南(1).jpg",
-        },
-        { 
-          text: "期房买卖抵(有经纪无资金监管)",
-          icon: "mdi-folder-account",
-          imgurl: "07期房买卖抵(有经纪无资金监管）操作指南(1).jpg",
-        },
-        { 
-          text: "期房买卖抵(无经纪无资金监管)",
-          icon: "mdi-folder-account",
-          imgurl: "08期房买卖抵(无经纪无资金监管）操作指南(1).jpg",
-        },
+    //   ];
+    //   let itemsone=[
+    //     { 
+    //       text: "现房买卖抵",
+    //       icon: "mdi-folder-account",
+    //       imgurl: "jpg/现房买卖抵_长图-02.jpg",
+    //     },
+    //   ]
+    //   let itemstwo = [
+    //     // { 
+    //     //   text: "期房买卖抵(无经纪无资金监管)",
+    //     //   icon: "mdi-folder-account",
+    //     //   imgurl: "05期房买卖抵(无经纪无资金监管）操作指南(1).jpg",
+    //     // },
+    //     // { 
+    //     //   text: "期房买卖抵(无经纪有资金监管)",
+    //     //   icon: "mdi-folder-account",
+    //     //   imgurl: "06期房买卖抵(无经纪有资金监管）操作指南(1).jpg",
+    //     // },
+    //     // { 
+    //     //   text: "期房买卖抵(有经纪无资金监管)",
+    //     //   icon: "mdi-folder-account",
+    //     //   imgurl: "07期房买卖抵(有经纪无资金监管）操作指南(1).jpg",
+    //     // },
+    //     // { 
+    //     //   text: "期房买卖抵(无经纪无资金监管)",
+    //     //   icon: "mdi-folder-account",
+    //     //   imgurl: "08期房买卖抵(无经纪无资金监管）操作指南(1).jpg",
+    //     // },
+    //     { 
+    //       text: "期房买卖抵",
+    //       icon: "mdi-folder-account",
+    //       imgurl: "jpg/期房买卖抵_长图-01.jpg",
+    //     },
         
-      ]
-      this.items = items;
-      this.itemmstwo = itemstwo
-    } else if (window.baseConfig.versionType.indexOf("铜陵") !== -1) {
-      let items = [
-        {
-          text: "拆迁安置房操作指南",
-          icon: "mdi-folder-account",
-          imgurl: "download/1.jpg",
-        },
-      ];
-      this.items = items;
-    }
+    //   ]
+    //   this.items = items;
+    //   this.itemsone = itemsone;
+    //   this.itemstwo = itemstwo
+    // } else if (window.baseConfig.versionType.indexOf("铜陵") !== -1) {
+    //   let items = [
+    //     {
+    //       text: "拆迁安置房操作指南",
+    //       icon: "mdi-folder-account",
+    //       imgurl: "download/1.jpg",
+    //     },
+    //   ];
+    //   this.items = items;
+    // }
   },
   methods: {
     seeHelp(i, imgurl) {
@@ -244,3 +286,8 @@ export default {
   },
 };
 </script>
+<style scoped>
+ .iframe{
+     height:100%;
+ }
+</style>

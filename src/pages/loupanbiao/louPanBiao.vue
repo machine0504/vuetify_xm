@@ -455,7 +455,7 @@ export default {
 				  this.$message.error("房屋被限制无法申请。015HZJ");
 				  return false;
 				} 
-				if(this.dqCity.indexOf('铜陵')!=-1||this.dqCity.indexOf('连云港')!=-1||this.dqCity.indexOf('宝鸡')!=-1){
+				if(this.dqCity.indexOf('铜陵')!=-1||this.dqCity.indexOf('连云港')!=-1||this.dqCity.indexOf('宝鸡')!=-1||this.dqCity.indexOf('盐城')!=-1){
 					if(this.fwqyxxData.ywxl.indexOf('已备案')!=-1||this.fwqyxxData.ywxl.indexOf('已网签')!=-1){
 						return true;
 					}
@@ -575,12 +575,7 @@ export default {
         let Fbm = item.fbm;
         let data = {};
         data.ywxh = this.ywxh;
-        data.fwxx = [];
-				let aaa = {};
-				aaa.hxh = item.hxh;
-				aaa.fbm = item.fbm;
-				aaa.bdcdyh = item.hdjdydm;
-        data.fwxx.push(aaa);
+        data.fwxx = [{...item}];
 
         let url = "";
         if(this.hddyData.hdbgdnr.indexOf("转移") != -1){
@@ -592,13 +587,13 @@ export default {
 					} 
         }
         if(this.hddyData.hdbgdnr.indexOf("更名") != -1){
-            url = "/applygrm";//更名
+            url = `/applygrm?ywxh=${this.ywxh}`;//更名
         }
         if(this.hddyData.hdbgdnr.indexOf("更物") != -1){
-            url = "/applygw";//更物
+            url = `/applygw?ywxh=${this.ywxh}`;//更物
         }
         if(this.hddyData.hdbgdnr.indexOf("更内容") != -1){
-            url = "/applygnr";//更内容
+            url = `/applygnr?ywxh=${this.ywxh}`;//更内容
         }
 				url = this.toRouter||url;
         let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;

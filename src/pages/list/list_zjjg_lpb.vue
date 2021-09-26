@@ -256,8 +256,7 @@ export default {
 		//列表头部
 		headersFn(){
 			this.headers = [
-				{ text: '小区/院号', align: 'center', value: 'xqyh' },
-				{ text: '坐落', align: 'center', value: 'zl' },
+				{ text: '幢坐落', align: 'center', value: 'zl' },
 				{ text: '操作', align: 'center nowrap', value: 'btns' }
 			];
 		},
@@ -333,7 +332,7 @@ export default {
 			await this.$loading.show();
 			//组装数据 目前开发企业发起
 			let applyData = {};
-			let zhlist = this.dealHDataFn();
+			let zhlist =  this.dealHDataFn();
 			if(zhlist.length>0){
 				applyData = {
 					businessinfo:{},
@@ -488,7 +487,7 @@ export default {
 				return false;
 			}
 			//申请
-			// await this.$loading.hide();
+			//await this.$loading.hide();
 			console.log('申请的数据:',applyData)
 			await this.$api.saveData(applyData).then(async res=>{
 				await this.$bit.router.replace('/zjjg_create', { ywbh: res,ywxh: this.ywxh });
@@ -502,18 +501,29 @@ export default {
 					let ysZh = Object.assign({},zh);
 					delete ysZh.hList;
 					delete ysZh.lpb;
-					delete ysZh.sfyx;
 					zh.lpb.dy.forEach(dy=>{
 						dy.c.forEach(c=>{
 							c.h.forEach(h=>{
 								let ysH = Object.assign({},h);
-								delete ysH.sfyx;
+								let zhIndex = returnData.findIndex(val=>{return val.zxh==zh.zxh});
+								let hObj = {
+									...ysH
+								}
 								if(h.sfyx=='1'){
-									let zhIndex = returnData.findIndex(val=>{return val.zxh==zh.zxh});
-									console.log(zhIndex)
-									let hObj = {
-										...ysH
+									if(zhIndex>-1){
+										let hIndex = returnData[zhIndex].hlist.findIndex(val=>{return val.hdjdydm==zh.hdjdydm});
+										if(hIndex>-1){
+											returnData[zhIndex].hlist[hIndex] = hObj;
+										}else{
+											returnData[zhIndex].hlist.push(hObj);
+										}	
+									}else{
+										returnData.push({
+											hlist:[hObj],
+											...ysZh
+										})
 									}
+								}else{
 									if(zhIndex>-1){
 										let hIndex = returnData[zhIndex].hlist.findIndex(val=>{return val.hdjdydm==zh.hdjdydm});
 										if(hIndex>-1){
@@ -532,6 +542,51 @@ export default {
 						})
 					})
 				}
+			})
+			
+			//20200907
+			//幢地上监管资金=（幢的地上户建筑面积之和-禁销地上户建筑面积之和（楼盘表未选的地上户））*地上监管资金单价。
+			//幢地下监管资金=（幢的地下户建筑面积之和-禁销地下户建筑面积之和（楼盘表未选的地下户））*地上监管资金单价。
+			//地下户：是指自然起始层且自然终止层<1的户。
+			//地上户：是指非地下户
+			//计算幢的有效地上地下面积
+			returnData.forEach(zh=>{
+				zh.zhDSHJZMJ = 0;
+				zh.zhDXHJZMJ = 0;
+				zh.zhDSwxzHJZMJ = 0;
+				zh.zhDXwxzHJZMJ = 0;
+				zh.hlist.forEach(h=>{
+					if(((h.qsc&&+h.qsc<1)||(+h.qsc==0))&&((h.zhzhc&&+h.zhzhc<1)||(+h.zhzhc==0))){
+						//地下户：是指自然起始层且自然终止层<1的户。
+						zh.zhDXHJZMJ = this.$bit.bitMath.addFn(zh.zhDXHJZMJ,h.jzmj?(+h.jzmj):0);
+						if(h.sfyx != '1'){
+							//未选择户
+							zh.zhDXwxzHJZMJ = this.$bit.bitMath.addFn(zh.zhDXwxzHJZMJ,h.jzmj?(+h.jzmj):0);
+						}
+					}else{
+						//地上户：是指非地下户。
+						zh.zhDSHJZMJ = this.$bit.bitMath.addFn(zh.zhDSHJZMJ,h.jzmj?(+h.jzmj):0);
+						if(h.sfyx != '1'){
+							//未选择户
+							zh.zhDSwxzHJZMJ = this.$bit.bitMath.addFn(zh.zhDSwxzHJZMJ,h.jzmj?(+h.jzmj):0);
+						}
+					}
+				})
+				zh.dsmj = this.$bit.bitMath.subFn(zh.zhDSHJZMJ,zh.zhDSwxzHJZMJ);
+				zh.dxmj = this.$bit.bitMath.subFn(zh.zhDXHJZMJ,zh.zhDXwxzHJZMJ);
+				console.log(zh.dsmj,zh.dxmj)
+			})
+			
+			//删除无效户
+			returnData.forEach(zh=>{
+				let hList = [];
+				zh.hlist.forEach(h=>{
+					if(h.sfyx=='1'){
+						hList.push(h)
+					}
+					delete h.sfyx;
+				})
+				zh.hlist = hList;
 			})
 			return returnData;
 		},

@@ -285,7 +285,12 @@
 					console.log(this.processData);
 
 					this.ywbh = res.jbxx.ywbh;
-					this.ywmc = res.jbxx.llywmc;
+					
+					if(res.jbxx.llywmc=='预售许可新建'){
+                        this.ywmc = res.jbxx.sjywmc;
+					}else{
+                        this.ywmc = res.jbxx.llywmc;
+					}
 					//业务基本信息
 					this.yw_obj = res.jbxx;
 					this.isLoad = false;

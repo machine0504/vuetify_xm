@@ -93,7 +93,6 @@
 							<v-data-table
 								:headers="headers"
 								:items="listData"
-								:mobile-breakpoint="959"
 								hide-default-footer
 								fixed-header
 								disable-pagination
@@ -115,9 +114,7 @@
 										<!-- <button class='button-s button-cancel' v-if="item.hdmc == '申请'&&isFQR(item)"  @click="cancelFn(item)">取消</button> -->
 										<button
 											class="button-s button-cancel"
-											v-if="
-												lcArr.indexOf(item.hdmc) != -1 && isFQR(item) && (item.sjywmc.indexOf('抵(买卖)') == -1 || (item.sjywmc.indexOf('抵(买卖)') != -1 && item.sfcjdyyw != '是'))
-											"
+											v-if="lcArr.indexOf(item.hdmc)!=-1&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))"
 											@click="revokeFn(item)"
 										>
 											撤件
@@ -158,6 +155,14 @@
 							class="elevation-1"
 							no-data-text="无电子证照"
 						>
+							<template v-slot:item.zjhm="{ item }">
+								<template v-if="item.type&&item.type=='中华人民共和国居民身份证'">
+									<span>{{item.zjhm}}</span>
+								</template>
+								<template v-else>
+									<span>{{item.bdcdjdydm}}</span>
+								</template>
+							</template>
 							<template v-slot:item.btns="{ item }">
 								<button class="button-s" style="margin-left: 5px;" @click="showCardImg(item)">查看</button>
 							</template>
@@ -226,7 +231,7 @@ export default {
 				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '200px', value: 'btns' }
 			],
 			imgHeaders: [
-				{ text: '证件号码', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'bdcdjdydm' },
+				{ text: '电子证照编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zjhm' },
 				{ text: '证件类型', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'certificateType' },
 				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '100px', value: 'btns' }
 			],
@@ -265,14 +270,16 @@ export default {
 			Maxright: 0,
 			DwItems: [],
 			routerArr: [
-				{ text: '预告预抵押合并登记', router: '/list_qf', query: { ywxh: 17554 }, img: img5 },
+				{ text: '预告预抵押合并登记', router: '/list_qf', query: { ywxh: 17554 }, img: img5 },//期房买卖抵(买卖)
 				{ text: '不动产登记资料查询', router: '/user/myhouses', query: { isSuxiaodeng: true }, img: img1 },
-				{ text: '预购商品房预告登记', router: '/list_qf', query: { ywxh: 15791 }, img: img5 },
-				{ text: '存量房转移、抵押组合登记', router: '/list_clf', query: { ywxh: 17869 }, img: img6 },
-				{ text: '存量房买卖转移登记', router: '/list_clf', query: { ywxh: 15991 }, img: img6 },
-				{ text: '新建商品房转移登记', router: '/list_xf', query: { ywxh: 15951, jfjfz: 1, type: 'agent' }, img: img2 },
-				{ text: '预告商品房期转现(所有权、抵押权)', router: '/list_xf', query: { ywxh: 17709, jfjfz: 1, type: 'agent' }, img: img2 },
-				{ text: '房屋抵押权首次登记', router: '/list_clf', query: { ywxh: 16071 }, img: img6 },
+				{ text: '未成年人不动产查询', router: '/user/wcnselect', query: { isSuxiaodeng: true }, img: img1 },
+				{ text: '不动产证书状态查询', router: '/bdcselect', query: { isSuxiaodeng: true }, img: img1 },
+				{ text: '预购商品房预告登记', router: '/list_qf', query: { ywxh: 15791 }, img: img5 },//期房买卖
+				{ text: '存量房转移、抵押组合登记', router: '/list_clf', query: { ywxh: 17869 }, img: img6 },//存量房买卖抵(买卖)
+				{ text: '存量房买卖转移登记', router: '/list_clf', query: { ywxh: 15991 }, img: img6 },//存量房转移（买卖）
+				{ text: '新建商品房转移登记', router: '/list_xf', query: { ywxh: 15951, jfjfz: 1, type: 'agent' }, img: img2 },//现房买卖
+				{ text: '预告商品房期转现(所有权、抵押权)', router: '/list_xf', query: { ywxh: 17709, jfjfz: 1, type: 'agent' }, img: img2 },//现房买卖抵(买卖)
+				{ text: '房屋抵押权首次登记', router: '/list_clf', query: { ywxh: 16071 }, img: img6 },//存量房抵押
 				{ text: '预抵押注销登记', router: '/list_qf', query: { ywxh: 15856 }, img: img6 },
 				{ text: '抵押权注销登记', router: '/list_clf', query: { ywxh: 16076 }, img: img6 }
 			],
@@ -366,11 +373,15 @@ export default {
 			}
 			if (res.dqdwlb == '有房家庭') {
 				this.Maxright = 540;
-				pushData = ['不动产登记资料查询', '存量房转移、抵押组合登记', '存量房买卖转移登记', '预告商品房期转现(所有权、抵押权)', '新建商品房转移登记', '房屋抵押权首次登记'];
+				pushData = ['不动产登记资料查询','未成年人不动产查询','不动产证书状态查询', '存量房转移、抵押组合登记', '存量房买卖转移登记', '预告商品房期转现(所有权、抵押权)', '新建商品房转移登记', '房屋抵押权首次登记'];
 			}
 			if (res.dqdwlb == '银行') {
 				this.Maxright = 0;
 				pushData = ['不动产登记资料查询', '抵押权注销登记', '预抵押注销登记'];
+			}
+			if(res.dqdwlb == '有房单位'){
+				this.Maxright = 540;
+				pushData = ['不动产登记资料查询','不动产证书状态查询', '存量房转移、抵押组合登记', '存量房买卖转移登记', '预告商品房期转现(所有权、抵押权)', '新建商品房转移登记', '房屋抵押权首次登记'];
 			}
 			// if(res.dqdwlb=='经纪企业'){
 			//    pushData = ['存量房转移、抵押组合登记','存量房买卖转移登记','预告商品房期转现(所有权、抵押权)','新建商品房转移登记','预告预抵押合并登记','预购商品房预告登记',]
@@ -466,7 +477,10 @@ export default {
 			await http_noLoadingAndErrorMsg
 				.post('/adiAllPost/bdc-dzzz-zzxx', obj)
 				.then(res => {
-					this.cardImgArr = res.data;
+					if(res.data){
+            this.cardImgArr = res.data;
+					}
+					
 				})
 				.catch(err => {
 					if (err.indexOf('未查询到相关的zs信息') > 0) {
@@ -501,27 +515,35 @@ export default {
 		//系统内部电子证照
 		async getimg() {
 			let numberIndex = 0;
-			this.cardList.forEach((item, index) => {
+			let that = this
+			let imgarr = ['婚姻登记电子证照','中华人民共和国居民身份证',]
+			let imgarrtwo =  [ '营业执照', '中华人民共和国房地产开发企业资质证书', '中华人民共和国建筑工程施工许可证',  '建设工程规划许可证']
+			if(this.userdwlb=='有房家庭'){
+              imgarr.forEach((item, index) => {
 				setTimeout(() => {
 					this.$http
 						.post('/adiAllPost/dsj-dzzz-zzxz', {
-							CertificateHolderCode: this.grInfo.dwinfo.zjhm,
+							CertificateHolderCode: this.grInfo.zjhm,
 							CertificateNumber: '', //证照编号
 							CertificateType: item
 						})
 						.then(res => {
 							if (res.dataList) {
+								
 								let obj = {
+									type: item,
+									zjhm:this.grInfo.zjhm,
 									imgSrc: res.dataList[0].imgBase64,
 									name: res.dataList[0].certificateType,
 									certificateType: res.dataList[0].certificateType,
 									bdcdjdydm: res.dataList[0].certificateNumber,
 									fileFormat: 'img'
 								};
-								this.cardImgArr.push(obj);
+								that.cardImgArr.push(obj);
+								console.log(8889999,that.cardImgArr)
 							}
 							numberIndex = numberIndex + 1;
-							if (numberIndex == 6) {
+							if (numberIndex == 2) {
 								this.$loading.hide();
 							} else {
 								this.$loading.show();
@@ -529,7 +551,7 @@ export default {
 						})
 						.catch(err => {
 							numberIndex = numberIndex + 1;
-							if (numberIndex == 6) {
+							if (numberIndex == 2) {
 								this.$loading.hide();
 							} else {
 								this.$loading.show();
@@ -537,8 +559,79 @@ export default {
 						});
 				}, index * 100);
 			});
+			}else{
+				imgarrtwo.forEach((item, index) => {
+						this.$http
+							.post('/adiAllPost/dsj-dzzz-zzxz', {
+								CertificateHolderCode: this.grInfo.dwinfo.zjhm,
+								CertificateNumber: '', //证照编号
+								CertificateType: item
+							})
+							.then(res => {
+								
+								if (res.dataList) {
+									let obj = {
+										imgSrc: res.dataList[0].imgBase64,
+										name: res.dataList[0].certificateType,
+										certificateType: res.dataList[0].certificateType,
+										bdcdjdydm: res.dataList[0].certificateNumber,
+										fileFormat: 'img'
+									};
+									that.cardImgArr.push(obj);
+									
+								}
+								numberIndex = numberIndex + 1;
+								if (numberIndex == 6) {
+									this.$loading.hide();
+								} else {
+									this.$loading.show();
+								}
+							})
+							.catch(err => {
+								numberIndex = numberIndex + 1;
+							});
+				});
+			    imgarr.forEach((item, index) => {
+				
+						this.$http
+							.post('/adiAllPost/dsj-dzzz-zzxz', {
+								CertificateHolderCode: this.grInfo.zjhm,
+								CertificateNumber: '', //证照编号
+								CertificateType: item
+							})
+							.then(res => {
+								if (res.dataList) {
+									console.log('a')
+									let obj = {
+										imgSrc: res.dataList[0].imgBase64,
+										name: res.dataList[0].certificateType,
+										certificateType: res.dataList[0].certificateType,
+										bdcdjdydm: res.dataList[0].certificateNumber,
+										fileFormat: 'img'
+									};
+									that.cardImgArr.push(obj);
+									
+								}
+								numberIndex = numberIndex + 1;
+							
+								if (numberIndex == 6) {
+									this.$loading.hide();
+								} else {
+									this.$loading.show();
+								}
+								
+							})
+							.catch(err => {
+								numberIndex = numberIndex + 1;
+								
+							});
+					}
+				);
+				
+			}
+				
 		},
-
+         
 		//将base64转换成可以查看的pdf流
 		base64ToArrayBuffer(base64) {
 			let binary_string = window.atob(base64);
@@ -614,7 +707,7 @@ export default {
 			await this.$http
 				.post('/bms/search/pageSearch', getData)
 				.then(async res => {
-					this.listData = res.rows;
+					this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn(val); return val});
 					this.pageData.total = res.total;
 					this.pageData.pageTotal = res.pageTotal;
 					this.pageNo = this.pageData.currPageNo;
@@ -625,40 +718,52 @@ export default {
 					await this.$loading.hide();
 				});
 		},
-		isFQR(item) {
-			let isFQR = false;
-			if (this.lcArr.indexOf(item.hdmc) != -1 && (item.hddyxh == '15781' || item.hddyxh == '15931')) {
-				//预售\现售许可业务单独判断
-				let grqch = item.jd_grqch;
-				let zjhm = item.jd_zjhm;
-				if (this.grInfo.dqdwlb == '开发企业' && grqch && grqch != null && zjhm && zjhm != null) {
-					if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm) {
-						isFQR = true;
-					}
+	isFQRFn(item) {
+		let isFQR = false;
+		if (this.lcArr.indexOf(item.hdmc)!=-1 && (item.hddyxh == '15781' || item.hddyxh == '15931')) {
+			//预售\现售许可业务单独判断
+			let grqch = item.jd_grqch;
+			let zjhm = item.jd_zjhm;
+			if (this.grInfo.dqdwlb == '开发企业' && grqch && grqch != null && zjhm && zjhm != null) {
+				if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm) {
+					isFQR = true;
 				}
-			} else if (item.xgrdwqc && item.xgrqc && item.xgrzjhm && item.xgrdwjs) {
-				let grqch = item.xgrqc;
-				let zjhm = item.xgrzjhm;
-				let qllb = item.hdczqllb;
-				let dwlb = item.xgrdwjs;
-				let dwqch = item.xgrdwqc;
-				if (qllb != '限制权') {
-					if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm && dwlb == this.grInfo.dwinfo.dwlb && dwqch == this.grInfo.dwinfo.dwqch) {
-						isFQR = true;
+			}
+		} else if (item.xgrdwqc&&item.xgrqc&&item.xgrzjhm&&item.xgrdwjs) {
+			let grqch = item.xgrqc;
+			let zjhm = item.xgrzjhm;
+			let qllb = item.hdczqllb;
+			let dwlb = item.xgrdwjs;
+			let dwqch = item.xgrdwqc;
+			if (qllb != '限制权') {
+				if(qllb == '抵押权'&&item.xgr&&item.sjywmc.indexOf('注销')==-1){
+					if(item.xgr.jd_xgr){
+						dwlb = item.xgr.jd_xgr.dwlb;
+						dwqch = item.xgr.jd_xgr.dwqch;
+						grqch = item.xgr.jd_xgr.grqch;
+						zjhm = item.xgr.jd_xgr.zjhm;
+					}else if(item.xgr.yd_xgr){
+						dwlb = item.xgr.yd_xgr.dwlb;
+						dwqch = item.xgr.yd_xgr.dwqch;
+						grqch = item.xgr.yd_xgr.grqch;
+						zjhm = item.xgr.yd_xgr.zjhm;
 					}
-				} else {
-					if (
-						this.grInfo.dwinfo &&
-						(this.grInfo.dwinfo.dwlb.indexOf('法院') != -1 || this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('资规') != -1)
-					) {
-						isFQR = true;
-					}
+					
+				}
+				if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm && dwlb == this.grInfo.dwinfo.dwlb && dwqch == this.grInfo.dwinfo.dwqch) {
+					isFQR = true;
 				}
 			} else {
-				isFQR = false;
+				if (this.grInfo.dwinfo && (this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
+					isFQR = true;
+				}
 			}
-			return isFQR;
-		},
+		} else {
+			isFQR = false;
+		}
+		return isFQR?'是':'否';
+	},
+
 
 		//撤回方法
 		async revokeFn(item) {
@@ -762,7 +867,9 @@ export default {
 							this.initUserDw();
 							this.showButtonUserFn();
 							this.init();
+							this.isActive  ='我的申请'
 							this.isshowTabdw = false;
+							this.isFirstImg = true
 							this.$refs.listScrollRef.style.left = 0;
 						});
 					}, 1000);
@@ -793,6 +900,7 @@ export default {
 	width: 100%;
 	padding-bottom: 20px;
 	background: #eaf4fe;
+	overflow-x:scroll ;
 	.content-body {
 		width: 1200px;
 		margin-left: auto;
@@ -1287,4 +1395,10 @@ export default {
 ::v-deep .v-btn--fab.v-btn--contained {
 	box-shadow: none;
 }
+ @media screen and (max-width: 1200px){
+     	.headerd{
+			 	width: 1200px;
+		 }
+  }
+
 </style>

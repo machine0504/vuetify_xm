@@ -7,7 +7,7 @@
 					<bit-title :title="title">
 						<template slot="btn">
 							<!-- 代理人模式 所有权-->
-							<template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='所有权'&&canEdit()">
+							<template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='所有权'&&canEdit()&&data.hd.jfjfz!='是'">
 								<v-switch class="bit-list-switch" v-model="zjrModel" label="代理人模式" @change="zjrModelChangeFn"></v-switch>
 							</template>
 							<template v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
@@ -243,7 +243,7 @@
 												></bit-radio>
 											</v-col>
 											<!-- 家庭成员 -->
-											<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||zjrModel||confirm.jddlr=='是')">
+											<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||zjrModel||confirm.jddlr=='是'||(confirm.haszjr=='是'&&$bit.isBRFn(gr)))">
 												<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)||jtcyCanEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembersStaff>
 											</template>
 											<template v-else-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isBRFn(gr)&& $bit.isGRFn(gr.zjlb)">
@@ -570,9 +570,17 @@ export default {
 		},
 		dealJtcyFn(){
 			if(this.$refs.form_family_members_staff){
-				this.$refs.form_family_members_staff[0].dealJtcyFn();
+				if(this.$refs.form_family_members_staff.length>0){
+					this.$refs.form_family_members_staff.forEach(val=>{
+						val.dealJtcyFn();
+					})
+				}
 			}else if(this.$refs.form_family_members){
-				this.$refs.form_family_members[0].dealJtcyFn();
+				if(this.$refs.form_family_members.length>0){
+					this.$refs.form_family_members.forEach(val=>{
+						val.dealJtcyFn();
+					})
+				}
 			}
 		},
 		//贷款方式判断
@@ -1003,8 +1011,8 @@ export default {
 			if(this.data.hd.type=='revoke'){
 				return false;
 			}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
-				if(this.confirm.dlr=='是'){
-					return false;
+				if(this.confirm.dlr=='是'&&this.data.hd.hdwzh=='首活动'&&this.ywdy.hddy.hdczqllb=='所有权'){
+					return true;
 				}else{
 					return false;
 				}	
@@ -1071,7 +1079,11 @@ export default {
 					}else{
 						return false;
 					}
-				}else{
+				
+				}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
+                       return true
+				}
+				else{
 					return false;
 				}
 			}else{

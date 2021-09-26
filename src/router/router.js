@@ -42,14 +42,20 @@ let router = new Router({
 const storage = window.localStorage || localStorage;
 
 //字典版本 格式 '日期-版本';
-const zdVersion = '20210717-002';
+const zdVersion = '20210728-001';
 //行政区划版本 格式 '日期-版本';
-const xzqhVersion = '20210717-002';
-const storageZdVersion  = storage.getItem('zdVersion')?storage.getItem('zdVersion'):'';
-const storageXzqhVersion  = storage.getItem('xzqhVersion')?storage.getItem('xzqhVersion'):'';
+const xzqhVersion = '20210728-001';
+let storageZdVersion  = storage.getItem('zdVersion')?storage.getItem('zdVersion'):'';
+let storageXzqhVersion  = storage.getItem('xzqhVersion')?storage.getItem('xzqhVersion'):'';
 
 //路由拦截 跳转之前
 router.beforeEach(async (to, from, next)=>{
+	//sm2 公钥获取
+	if(!storage.getItem('sm2Pubkey')){
+		await Vue.prototype.$http.post('/sys/login/getSm2PublicKey',{}, {errorHandle:false}).then(async res => {
+			Vue.prototype.$bit.session.setItem('sm2Pubkey', res);
+		})
+	}
 	//字典获取
 	if(!storage.getItem('tempSelectList')||storageZdVersion!=zdVersion){
 		await Vue.prototype.$http.get('/dictionary/all', { errorHandle:false}).then(async res => {
@@ -64,62 +70,78 @@ router.beforeEach(async (to, from, next)=>{
 			}
 			Vue.prototype.$bit.storage.setItem('tempSelectList', JSON.stringify(tempSelectList));
 			Vue.prototype.$bit.storage.setItem('zdVersion', zdVersion);
+			storageZdVersion = zdVersion;
 			//将数据字典挂载到vue上
 			Vue.prototype.$selectList = tempSelectList;
 			console.log('字典获取')
 		})
 	}
 	//标准字段值
-	await Vue.prototype.$http.get('/dictionary/bzzdzAll', { bitload: false ,errorHandle:false}).then(async res => {
-		let bzzdzObj = {};
-		res.forEach(val=>{
-			if(bzzdzObj[val.zdlb]){
-				bzzdzObj[val.zdlb].push(val);
-			}else{
-				bzzdzObj[val.zdlb] = [];
-				bzzdzObj[val.zdlb].push(val);
-			}
-		})
-		//将标准字段值挂载到VUE上
-		console.log('标准字段值',bzzdzObj)
-	})
+	// await Vue.prototype.$http.get('/dictionary/bzzdzAll', { bitload: false ,errorHandle:false}).then(async res => {
+	// 	let bzzdzObj = {};
+	// 	res.forEach(val=>{
+	// 		if(bzzdzObj[val.zdlb]){
+	// 			bzzdzObj[val.zdlb].push(val);
+	// 		}else{
+	// 			bzzdzObj[val.zdlb] = [];
+	// 			bzzdzObj[val.zdlb].push(val);
+	// 		}
+	// 	})
+	// 	//将标准字段值挂载到VUE上
+	// 	console.log('标准字段值',bzzdzObj)
+	// })
 	
 	//行政区划
 	if((!storage.getItem('allXZQH')||storageXzqhVersion!=xzqhVersion)&&storage.getItem('isToken')&&storage.getItem('isLogin')){
 		await Vue.prototype.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(async res => {
 			let provinceData = [];
-			res.forEach(val => {
-				if ((val.dicvalue + '').indexOf('0000') == 2) {
+			//重庆特殊处理
+		    let sheng = []
+			let shi = []
+			let qxList = []
+            res.forEach(val => {
+				if ((val.dicvalue + '').indexOf('0000')>0) {
 					val.shiList = [];
-					provinceData.push(val);
+					sheng.push(val);
+				}else if((val.dicvalue+'').substring(4, 6)!='00'){
+					qxList.push(val)
+				}else {
+					val.qxList = []
+                    shi.push(val)
+				}
+
+				if((val.dicvalue+'') =='500000'){
+                    shi.push({dickey: "重庆市",
+								dicvalue: 500000,
+								qxList:[]
+					})
 				}
 			});
-			res.forEach(val => {
-				if ((val.dicvalue + '').indexOf('00') == 4) {
-					for (var i = 0; i < provinceData.length; i++) {
-						if (provinceData[i].dicvalue + '' == (val.dicvalue + '').substring(0, 2) + '0000') {
-							val.qxList = [];
-							provinceData[i].shiList.push(val);
+			
+			qxList.forEach(item=>{
+				for(let i =0;i<shi.length;i++){
+					if((item.dicvalue + '').substring(0, 4)==(shi[i].dicvalue + '').substring(0, 4)){
+						shi[i].qxList.push(item)
+						break;
+					}
+					if((item.dicvalue + '').substring(0, 2)=='50'){
+						if((item.dicvalue + '').substring(0, 3)==(shi[i].dicvalue + '').substring(0, 3)){
+							shi[i].qxList.push(item)
 							break;
 						}
 					}
 				}
-			});
-			res.forEach(val => {
-				if ((val.dicvalue + '').indexOf('0000') != 2 && (val.dicvalue + '').indexOf('00') != 4) {
-					for (var i = 0; i < provinceData.length; i++) {
-						if (provinceData[i].dicvalue + '' == (val.dicvalue + '').substring(0, 2) + '0000') {
-							for (var j = 0; j < provinceData[i].shiList.length; j++) {
-								if (provinceData[i].shiList[j].dicvalue + '' == (val.dicvalue + '').substring(0, 4) + '00') {
-									provinceData[i].shiList[j].qxList.push(val);
-									break;
-								}
-							}
-						}
+			})
+			shi.forEach(item=>{
+                for(let i =0;i<sheng.length;i++){
+					if((item.dicvalue + '').substring(0, 2)==(sheng[i].dicvalue + '').substring(0, 2)){
+						sheng[i].shiList.push(item)
+						break;
 					}
 				}
-			});	
-			Vue.prototype.$bit.storage.setItem('allXZQH', JSON.stringify(provinceData));
+			})
+			
+			Vue.prototype.$bit.storage.setItem('allXZQH', JSON.stringify(sheng));
 			Vue.prototype.$bit.storage.setItem('xzqhVersion', xzqhVersion);
 			console.log('行政区划')
 		});
@@ -130,6 +152,10 @@ router.beforeEach(async (to, from, next)=>{
 	//删除签名UI
 	if(document.querySelector('.bit-signature')&&document.querySelector('.bit-signature').remove){
 		document.querySelector('.bit-signature').remove();
+	}
+	//关闭弹窗
+	if(document.querySelector('.bit-popPanel')&&document.querySelector('.bit-popPanel').remove){
+		document.querySelector('.bit-popPanel').remove();
 	}
 	//index 一级页面 其他二级
 	if(to.path.indexOf('/index') ==0){

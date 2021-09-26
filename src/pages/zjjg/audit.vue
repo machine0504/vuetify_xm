@@ -159,7 +159,7 @@
 								</v-card>
 							</div>
 							<!-- 幢数据 -->
-							<template v-for="(zh, indext) in zhuang">
+							<template v-for="(zh, indext) in ywData.yd_f.zhlist">
 								<div class="select-title" :key="'indext1_'+indext">
 									<div class="select-icon"></div>
 									<div class="select-text">
@@ -187,9 +187,9 @@
                                                     ></bit-select>
 												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input  v-model='zh.fkjdbl'   :rules="formRules.NOEmpty"  auto-grow label="节点比例" suffix="%"></bit-input>
+                                                    <bit-input  v-model='zh.fkjdbl' :disabled="!canEditFn()"  :rules="formRules.NOEmpty"  auto-grow label="节点比例" suffix="%"></bit-input>
 												</v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select
                                                         :disabled="!canEditFn()"
                                                         label="付款用途"
@@ -217,7 +217,6 @@
 														auto-grow
 														required
 														uppercase
-														@input="watchMoneyInput($event, indext)"
 														label="本次支付的重点监管资金额"
 														:disabled="!canEditFn()"
 														suffix="万元"
@@ -225,7 +224,7 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled required uppercase v-model="zh.bqzcjy" auto-grow label="本次剩余重点监管资金额" suffix="万元"></bit-input>
-												</v-col>
+												</v-col> -->
 											</v-row>
 										</v-card-text>
 									</v-card>
@@ -388,15 +387,17 @@ export default {
 		//是否可编辑
 		canEditFn() {
 			if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
-				if (this.confirmData.isFQR === '是' && this.confirmData.sfty_JGYH != '同意') {
-					return true;
-				} else {
-					return false;
-				}
+				// if (this.confirmData.isFQR === '是' && this.confirmData.sfty_JGYH != '同意') {
+				// 	return true;
+				// } else {
+				// 	return false;
+				// }
+				return true;
 			} else {
 				return false;
 			}
 		},
+
 		//获取业务详情
 		getDetailDataFn(callback) {
 			this.zhuang = [];
@@ -410,20 +411,18 @@ export default {
 
 						//将项目/个人信息取出来进行展示 防止因为缺失信息导致页面不显示或报错
 						try {
-							//传值过来为两个数组，现在合并到一个数组上面去
-							this.ywData.yd_f.zhlist.forEach((item, index) => {
-								if (item.zjlb == '重点') {
-									this.zhuang.push(item);
-								}
-							});
-                            this.zhuang.forEach((item, index) => {
-                                this.zhuang[index].fkjdbl = item.fkjdbl || item.fkjdbl==0?parseFloat(item.fkjdbl)*100:100
-								this.zhuang[index].sqzcjy = this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
-                                this.sqzhjyArr.push(this.zhuang[index].sqzcjy)
-								this.zhuang[index].bqzcjy = this.zhuang[index].bqzcjy==0||this.zhuang[index].bqzcjy ? this.zhuang[index].bqzcjy : this.zhuang[index].sqzcjy ? this.zhuang[index].sqzcjy : 0;
-
-							});
-                            console.log(this.zhuang)
+							
+							// this.ywData.yd_f.zhlist.forEach((item, index) => {
+							// 	if (item.zjlb == '重点') {
+							// 		this.zhuang.push(item);
+							// 	}
+							// });
+                            // this.zhuang.forEach((item, index) => {
+                            //     this.zhuang[index].fkjdbl = item.fkjdbl || item.fkjdbl==0?item.fkjdbl:100
+                            //     this.sqzhjyArr.push(this.zhuang[index].sqzcjy)
+								
+							// });
+                            
 							
 						} catch (e) {}
 						//上面执行完毕  执行promise reslove方法
@@ -441,13 +440,16 @@ export default {
 					this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
 							this.confirmDataResItems = res.items ? res.items : [];
 							if (this.ywData.jd_gr && this.ywData.jd_gr.length > 0) {
+								
 								this.ywData.jd_gr.forEach(val => {
 									if (val.js === '开发企业') {
 										if (val.grxx && val.grxx.length > 0) {
 											val.grxx.forEach(gr => {
 												if (gr.grlb == '代理人') {
-													if (val.dwqch == this.grInfo.dwinfo.dwqch && gr.grqch == this.grInfo.grqch && gr.zjhm == this.grInfo.zjhm) {
+													console.log('bbb')
+													if ( gr.grqch == this.grInfo.grqch) {
 														this.confirmData.isFQR = '是';
+													     
 													}
 												}
 											});
@@ -492,20 +494,14 @@ export default {
 		zhuanginfo(callback){
          
 		  if (this.$refs.form_hd_1.validate()) {
-			  this.ywData.yd_f.zhlist.forEach((item, index) => {
-				this.zhuang.forEach(itemt => {
-					if (item.zl == itemt.zl) {
-						this.ywData.yd_f.zhlist[index].fkyt = itemt.fkyt;
-						this.ywData.yd_f.zhlist[index].fkjd = itemt.fkjd;
-                        this.ywData.yd_f.zhlist[index].fkjdbl = parseFloat(itemt.fkjdbl)/100
-						if (item.zjlb == '重点') {
-							this.ywData.yd_f.zhlist[index].sqzcjy = itemt.sqzcjy;
-							this.ywData.yd_f.zhlist[index].bqzcfs = itemt.bqzcfs;
-							this.ywData.yd_f.zhlist[index].bqzcjy = itemt.bqzcjy;
-						}
-					}
-				});
-			});
+			//   this.ywData.yd_f.zhlist.forEach((item, index) => {
+			// 	this.zhuang.forEach(itemt => {
+			// 		if (item.zl == itemt.zl) {
+			// 			this.ywData.yd_f.zhlist[index].fkjd = itemt.fkjd;
+            //             this.ywData.yd_f.zhlist[index].fkjdbl = itemt.fkjdbl
+			// 		}
+			// 	});
+			// });
 			this.$http.post('/v2/business/saveFkData', this.ywData).then(async res => {
 				this.ywbh = res;
 				this.$message.success('保存成功');
@@ -540,9 +536,7 @@ export default {
 		},
 		//按钮判断
 		btnTypeFn() {
-			console.log('确认:', this.confirmData);
 			if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
-				if (this.confirmData.isFQR === '是') {
 					this.btnType ={
                         tip: '请确认以上信息,如实无误!',
                         btns: [
@@ -568,7 +562,7 @@ export default {
                                                 yijian: '同意'
                                             })
                                             .then(res => {
-                                                this.$message.success('提交付款成功');
+                                                this.$message.success('提交管理部门成功');
                                                 this.$loading.hide()
                                                 this.$router.push('/index');
                                             })
@@ -580,7 +574,7 @@ export default {
 
                         ]
                     }
-				}
+				
 			}
 			//动态设置高度
 			this.isLoad = false;

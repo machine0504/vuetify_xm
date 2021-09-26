@@ -23,7 +23,9 @@
 				<div class="lc-div" :style="{ minHeight: +hei - 57 + 'px' }">
 					<div class="l">
 						<template v-for="(c, index) in data.dy[dyIndex].c">
-							<span :key="index" class="lc-span" :class="{ cselect: c.sfyx == '1' }" @click="cClickFn(c)">{{ c.qsc }}</span>
+							<span :key="index" class="lc-span" :class="{ cselect: c.sfyx == '1' }" @click="cClickFn(c)">
+								{{ c.qsc }}
+							</span>
 						</template>
 					</div>
 				</div>
@@ -303,11 +305,10 @@ export default {
 			this.tipzd.forEach(val => {
 				let lsObj = { ...val };
 				switch (val.dw) {
-					case '万元':
+					case '元':
 						if(+h[val.zd]==0){
 							lsObj.value = 0
 						}else{
-							// lsObj.value = h[val.zd]?+((+h[val.zd]*100)/1000000)+'' : '';
 							lsObj.value = h[val.zd]?h[val.zd]+'' : '';
 						}	
 						break;
@@ -450,9 +451,10 @@ export default {
 		flex-wrap: nowrap;
 		justify-content: center;
 		align-items: center;
-		min-width: 80px;
+		white-space: nowrap;
+		letter-spacing: 1px;
 		height: 40px;
-		padding: 0 20px;
+		padding: 0 22px;
 		border-radius: 10px;
 		background-color: #eae9e8;
 		color: #313131;

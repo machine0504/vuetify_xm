@@ -29,6 +29,20 @@ export default [{
     name: 'qzsign',
     component: () => import('../pages/qzsign/index'), 
 },
+//跳转外部签字框
+{
+    path: '/qianziiframe',
+    name: 'qianziiframe',
+    component: () => import('../pages/qzsign/qianziiframe'), 
+},
+
+//测试北京ca公司签字
+//跳转外部签字框
+{
+    path: '/qianzitest',
+    name: 'qianzitest',
+    component: () => import('../pages/qzsign/qianzitest'), 
+},
 //资源管理
 {
     path: '/resource/identify',
@@ -143,6 +157,22 @@ export default [{
         path: '/dtyq/ziduan',
         name: 'dtyq/ziduan',
         component: () => import('@/pages/dtyq/ziDuan')
+    },
+    {
+        path: '/dtyq/fzxx',
+        name: 'dtyq/fzxx',
+        component: () => import('@/pages/dtyq/fzxx')
+    },
+    //印章管理员获取待签章列表
+    {
+        path:'/hqqzywlb',
+        name:'hqqzywlb',
+        component:()=>import('@/pages/qzsign/qzgl')
+    },
+    {
+        path:'/detail_qf_qz',
+        name:'detail_qf_qz',
+        component:()=>import('@/pages/qzsign/detail_qf_qz')
     }
 
 ]

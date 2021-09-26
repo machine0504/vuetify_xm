@@ -23,7 +23,7 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                                 } else if (sunItem.llywmc.indexOf('存量房') != -1) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
                                 }
-
+                            
                                 Vue.prototype.$bit.router.push(
                                     sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
                                     true
@@ -236,6 +236,7 @@ function menuRouter3(res, typeArray, shzt) {
                 typeArray.push({
                     //资规展示
                     name: grInfo.dwinfo.dwlb.indexOf('资规') != -1?staffEdit(sunItem.sjywmc):sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
+                    // name: sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
                     fn: () => {
                         if (shzt === '已审核') {
                             if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
@@ -327,6 +328,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                                 }
                             } else if (sunItem.llywmc.indexOf('房源发布')!=-1){
                                 //由于房源发布点击按钮就要生成ywbh
+                               
                                     Vue.prototype.$http.post('/v2/business/cq/getYwbh',{ywdyxh:'18705',ywxlxh:'18701'}).then(async res=>{
                                         //Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh='+res)
                                         let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})

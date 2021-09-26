@@ -280,7 +280,7 @@ export default [ {
 		meta: {
 			auth: true
 		}
-	}, {
+	},{
 		path: '/listYuShou',
 		name: 'listYuShou',
 		component: ( ) => import( '@/pages/list/listYuShou' ),
@@ -295,13 +295,22 @@ export default [ {
 			auth: true
 		}
 	}, {
+		path: '/list_xsfa',
+		name: 'list_xsfalpb',
+		component: ( ) => import( '@/pages/list/list_xsfalpb' ),
+		meta: {
+			auth: true
+		}
+	}, {
 		path: '/list_yslpb',
 		name: 'list_yslpb',
 		component: ( ) => import( '@/pages/list/list_yslpb' ),
 		meta: {
 			auth: true
 		}
-	},{
+	},
+	
+	{
 		path: '/ysxk_louPanBiao',
 		name: 'ysxk_louPanBiao',
 		component: ( ) => import( '@/pages/loupanbiao/ysxk_louPanBiao' ),
@@ -378,6 +387,33 @@ export default [ {
 		}
 	},
 	{
+		path: '/detail_jghs',
+		name: 'detail_jghs',
+		component: ( ) => import( '@/pages/detail/detail_jghs' ),
+		meta: {
+			
+			auth: true
+		}
+	},
+	{
+		path: '/detail_jghs',
+		name: 'detail_jghs',
+		component: ( ) => import( '@/pages/detail/detail_jghs' ),
+		meta: {
+			
+			auth: true
+		}
+	},
+	{
+		path: '/detail_jdck',
+		name: 'detail_jdck',
+		component: ( ) => import( '@/pages/detail/detail_jdck' ),
+		meta: {
+			
+			auth: true
+		}
+	},
+	{
 		path: '/detail_chxjsl',
 		name: 'detail_chxjsl',
 		component: ( ) => import( '@/pages/detail/detail_chxjsl' ),
@@ -447,5 +483,100 @@ export default [ {
 		meta: {
 			auth: true
 		}
-	}
+	},
+	{
+		path: '/detail_dtcs',
+		name: 'detail_dtcs',
+		component: ( ) => import( '@/pages/dtyqcs/detail_dtcs1' ),
+		meta: {
+			keepAlive: true,
+		}
+	},
+	{
+		path: '/detailYuShou_dtcs',
+		name: 'detailYuShou_dtcs',
+		component: ( ) => import( '@/pages/detail/detailYuShou_dtcs' ),
+		meta: {
+			keepAlive: true,
+		}
+	},
+	{
+		path: '/detail_dwgl',
+		name: 'detail_dwgl',
+		component: ( ) => import( '@/pages/detail/detail_dwgl' ),
+		meta: {
+			auth: true
+		}
+	},
+	//数据展示
+	{
+		path: '/data_view',
+		name: 'data_view',
+		component: ( ) => import( '@/pages/dataView/index' ),
+		meta: {
+			auth: true
+		}
+	},
+	//动态页面
+	{
+		path: '/detail_dtyq',
+		name: 'detail_dtyq',
+		component: ( ) => import( '@/pages/dtyq/detail_dtyq' ),
+		meta: {
+			auth: true
+		}
+	},
+	//带业务编号的动态表单
+	{
+		path: '/detail_dtyq_ywbh',
+		name: 'detail_dtyq_ywbh',
+		component: ( ) => import( '@/pages/dtyq/detail_dtyq_ywbh' ),
+		meta: {
+			auth: true
+		}
+	},
+	//资金监管半路上车
+	{
+		path: '/list_zjjg_blsc',
+		name: 'list_zjjg_blsc',
+		component: ( ) => import( '@/pages/list/list_zjjg_blsc' ),
+		meta: {
+			auth: true
+		}
+	},
+	{
+		path: '/zjjg_create_blsc',
+		name: 'zjjg_create_blsc',
+		component: ( ) => import( '@/pages/zjjg/create_blsc' ),
+		meta: {
+			auth: true
+		}
+	},
+	//报表菜单
+	{
+		path: '/report_menu',
+		name: 'report_menu',
+		component: ( ) => import( '@/pages/report_menu/report_menu' ),
+		meta: {
+			auth: true
+		}
+	},
+	//存量房资金监管买卖合同
+	{
+		path: '/fund_supervision',
+		name: 'fund_supervision',
+		component: ( ) => import( '@/pages/fund_supervision/fund_supervision' ),
+		meta: {
+			auth: true
+		}
+	},
+	//交易明细
+	{
+		path: '/fund_supervision_detail',
+		name: 'fund_supervision_detail',
+		component: ( ) => import( '@/pages/fund_supervision/fund_supervision_detail' ),
+		meta: {
+			auth: true
+		}
+	},
 ]

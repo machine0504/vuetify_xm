@@ -11,8 +11,8 @@ export default {
             shareCodeInit = ShareCodeObj.$mount();
             document.body.appendChild(shareCodeInit.$el);
             shareCodeInit.shareConfig = shareConfig;
-            shareCodeInit.shareContent = 'bitscan'+shareContent;
-            shareCodeInit.shareUrl = shareUrl;
+            shareCodeInit.shareContent = 'bitscan'+shareContent+'?'+shareUrl;
+            // shareCodeInit.shareUrl = shareUrl;
         }
         Vue.prototype.$shareCode = {
             show

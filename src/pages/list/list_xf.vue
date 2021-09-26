@@ -22,9 +22,9 @@
 						<bit-input class="search-input" v-model="searchData.jyywzmzsh" auto-grow label="网签合同编号" placeholder="请输入网签合同编号"></bit-input>
 					</template>
 					<template v-else-if="jfjfz">
-						<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入开发企业全称"></bit-input>
+						<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入购房人全称"></bit-input>
 						<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					<template v-else>
 						<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
@@ -36,6 +36,17 @@
 							<bit-input class="search-input" v-model="searchData.dwqch" auto-grow label="开发企业全称" placeholder="请输入开发企业全称"></bit-input>
 							<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 						</template>
+					</template>
+					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+						搜索
+					</v-btn>
+				</div>
+				<div class="r" v-if="$bit.isKFQYFn()=='是'">
+					<template v-if="jfjfz">
+						<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入购房人全称"></bit-input>
+						<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
@@ -225,7 +236,14 @@ export default {
 				await this.$loading.show();
 				this.pageData.currPageNo++;
 				this.listLoad = true;
-				await this.$http.post('/spxf/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+				let url,dqdwlb;
+				url = '/spxf/business/house/list';
+				if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
+					dqdwlb = '有房家庭';
+				}else{
+					dqdwlb = this.grInfo.dqdwlb;
+				}
+				await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 					this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 					await this.$loading.hide();
 					this.listLoad = false;
@@ -344,11 +362,16 @@ export default {
 				}
 			});
 		},
-		//获取数据
+		//获取数据 
 		async getListDataFn(btnFn){
-			let url;
+			let url,dqdwlb;
 			url = '/spxf/business/house/list';
-			await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+			if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
+				dqdwlb = '有房家庭';
+			}else{
+				dqdwlb = this.grInfo.dqdwlb;
+			}
+			await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				this.listLoad = false;
 				if(btnFn){
@@ -417,6 +440,7 @@ export default {
 			}
 			await this.$loading.show()
 			this.pageData.currPageNo = 1;
+			this.selected = [];
 			await this.getListDataFn()
 		},
 		//申请业务
@@ -428,9 +452,7 @@ export default {
 			yzData.ywxh = this.ywxh;
 			yzData.fwxx = [
 				{
-					hxh: item.hxh ? item.hxh : '',
-					fbm: item.fbm?item.fbm:'',
-					bdcdyh: item.hdjdydm?item.hdjdydm:''
+					...item
 				}
 			];
 			//判断能否做业务
@@ -630,8 +652,14 @@ export default {
 				zjrlb:'经纪企业'
 			}
 			for (var index = 0; index < this.selected.length; index++) {
-				let val = this.selected[index];	
-				let data = {ywxh: this.ywxh,...val,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
+				let val = this.selected[index];
+				let dqdwlb;
+				if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
+					dqdwlb = '有房家庭';
+				}else{
+					dqdwlb = this.grInfo.dqdwlb;
+				}
+				let data = {ywxh: this.ywxh,...val,...{dqdwlb:dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
 				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;
@@ -696,7 +724,13 @@ export default {
 			}
 			for (var index = 0; index < this.selected.length; index++) {
 				let val = this.selected[index];	
-				let data = {ywxh: this.ywxh,...val,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc},xfcxtj:this.searchData};
+				let dqdwlb;
+				if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
+					dqdwlb = '有房家庭';
+				}else{
+					dqdwlb = this.grInfo.dqdwlb;
+				}
+				let data = {ywxh: this.ywxh,...val,...{dqdwlb:dqdwlb,llywmc:this.ywdy.hddy.llywmc},xfcxtj:this.searchData};
 				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;

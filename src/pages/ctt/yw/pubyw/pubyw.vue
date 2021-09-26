@@ -97,7 +97,7 @@
 						<v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
 						</v-col>
-						<v-col v-if="(item.llywmc.indexOf('预售许可') > -1) || (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1)" cols="12" sm="12" md="6" lg="4">
+						<v-col v-if="(item.llywmc.indexOf('预售许可') > -1) || (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="项目坐落" v-model="item.zl" disabled></bit-input>
 						</v-col>
 					</v-row>
@@ -138,9 +138,9 @@
 						<text-area-auto-complete  :rules="validateRules.NOEmpty" label="请输入预售许可证号:盐市房预字()第X号" v-model="ysxkzh" />
 					</v-form>
 				</v-card-text>
-				<v-card-text v-if="(this.llywmc.indexOf('预售许可')) > -1 && (click_item.hdwzh == '尾活动') && versionType.indexOf('盐城')!=-1">
+				<v-card-text v-if="(this.llywmc.indexOf('预售许可')) > -1 && (click_item.hdwzh == '首活动') && versionType.indexOf('盐城')!=-1">
 					<v-form ref="form" >
-						<text-area-auto-complete  label="请输入备注" v-model="bzsm" />
+						<text-area-auto-complete  label="请输入预售许可证备注项" v-model="bzsm" />
 					</v-form>
 				</v-card-text>
 				<v-card-text>
@@ -206,11 +206,11 @@
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			this.ywxh = this.$route.query.ywxh;
 			this.llywmc = this.$route.query.llywmc ? this.$route.query.llywmc : "";
-			if(this.llywmc.indexOf('测绘') == -1 && this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('监管协议') == -1   && this.llywmc.indexOf('监管付款') == -1  && this.llywmc.indexOf('限制') == -1 ){
+			if(this.llywmc.indexOf('测绘') == -1 && this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('监管协议') == -1   && this.llywmc.indexOf('监管付款') == -1 && this.llywmc.indexOf('监管节点核定') == -1  && this.llywmc.indexOf('限制') == -1 ){
 				this.isShowHtbh = true
 				this.isYSShowHtbh = true
 			}
-			if( this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('监管协议') == -1 && this.llywmc.indexOf('监管付款') ){
+			if( this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('监管协议') == -1 && this.llywmc.indexOf('监管付款')  && this.llywmc.indexOf('监管节点核定') ){
 				this.isXmmcShow = false
 			}
 			/* if(this.llywmc.indexOf('建设进度') != -1 || this.llywmc.indexOf('幢价格') != -1 || this.llywmc.indexOf('许可') == -1){
@@ -305,7 +305,8 @@
 						if(this.llywmc.indexOf('预售许可') > -1){
 							if(this.click_item.hdwzh == '首活动'){
 								if(this.ysxkzh){
-									this.$http.post("/saveYsxkzh",{ywbh:item.ywbh,ysxkzh:this.ysxkzh,bclx:this.click_item.hdwzh}).then(async res => {
+									let sm=this.bzsm==null?"":this.bzsm;
+									this.$http.post("/saveYsxkzh",{ywbh:item.ywbh,ysxkzh:this.ysxkzh,bzsm:sm}).then(async res => {
 										this.tiTiaoData(item);
 									}).catch(async error => {
 										 await this.$loading.hide();
@@ -313,14 +314,6 @@
 								}else{
 									this.$message.error("请输入预售许可证号！008ZYX");
 								}
-							}else if(this.click_item.hdwzh == '尾活动'){
-								let sm=this.bzsm==null?"":this.bzsm;
-								console.log("备注说明项",sm)
-								this.$http.post("/saveYsxkzh",{ywbh:item.ywbh,bzsm:sm,bclx:this.click_item.hdwzh}).then(async res => {
-									this.tiTiaoData(item);
-								}).catch(async error => {
-									 await this.$loading.hide();
-								});
 							}else{
 								this.tiTiaoData(item);
 							}
@@ -392,6 +385,11 @@
 					})
 				}else if(this.llywmc.indexOf("幢价格会商") > -1){
 					this.$bit.router.push('/detailys_zjghs', {
+						ywxh: item.ywxh,
+						ywbh: item.ywbh
+					})
+				}else if(this.llywmc.indexOf("资金监管节点核定") > -1){
+					this.$bit.router.push('/zjjg_audit', {
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
 					})

@@ -1,10 +1,10 @@
 <template>
 	<div class="page-applyzy" ref="pageApplyzy" v-if="!isLoad">
 		<!-- 滚动提示 -->
-		<template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+		<!-- <template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
 			<div style="width:0;height: 21px;"></div>
-		</template>
+		</template> -->
 		<v-tabs
 			ref="bitTabs"
 			v-model="tab"
@@ -245,7 +245,7 @@ import { updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-con
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { notice,hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan },
 	data() {
 		return {
 			tabTimer:null,
@@ -667,23 +667,43 @@ export default {
 											str: `下一步`,
 											color: '#FF9652',
 											fn: async () => {
-												if(this.formValidateFn()){
-													await this.$loading.show();
-													await updateContractContentTb(this.ywbh);//更新輸出
-													await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4=>{
-														await this.$api.getXSYWBH({ywbh: this.ywbh}).then(async res => {
-															console.log('下手信息:', res);
+												if (this.formValidateFn()) {
+													if (this.$bit.deviceType == 'PC') {
+														await this.$loading.show();
+														await this.saveDataFn();
+														await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 															await this.$loading.hide();
-															if(res.ywbh&&res.ywxh){
-																await this.$bit.router.replace('/detail_xf', { ywbh: res.ywbh, ywxh: res.ywxh });
-															}else{
-																await this.$confirm(`抵押业务获取失败!`,[{text:'知道了',onPress:async()=>{
-																	await this.$bit.router.replace('/list_lsjl');
-																}}])
-															}	
+															this.qianZiScan = true;
+															this.signType = 1;
 														});
-													})
-												}	
+													}else{
+														await this.$loading.show();
+														await this.saveDataFn();
+														await this.$loading.hide();
+														await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+															await this.$loading.show();
+															await updateContractContentTb(this.ywbh); //更新輸出
+															await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+																await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
+																	console.log('下手信息:', res);
+																	await this.$loading.hide();
+																	if (res.ywbh && res.ywxh) {
+																		await this.$bit.router.replace('/detail_xf', { ywbh: res.ywbh, ywxh: res.ywxh });
+																	} else {
+																		await this.$confirm(`抵押业务获取失败!`, [
+																			{
+																				text: '知道了',
+																				onPress: async () => {
+																					await this.$bit.router.replace('/list_lsjl');
+																				}
+																			}
+																		]);
+																	}
+																});
+															});
+														});
+													}	
+												}
 											}
 										}
 									]
@@ -698,10 +718,12 @@ export default {
 											fn: async () => {
 												if(this.formValidateFn()){
 													if(this.$bit.deviceType=='PC'){
+														await this.$loading.show();
+														await this.saveDataFn();
 														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+															await this.$loading.hide();
 															this.qianZiScan=true
-															this.signType=0
-															//this.grType={sfyd:'将登', qllb:'所有权', grlb:'受让方'}
+															this.signType=1
 														})
 													}else {
 														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{

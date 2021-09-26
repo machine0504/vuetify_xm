@@ -261,6 +261,7 @@
               ripple
               large
               min-width="250"
+              :disabled="sendSaleBtn"
               @click="send_sale"
               v-if="successPay == false"
           >
@@ -312,6 +313,9 @@ export default {
       successPay:false,
       //POS机调用返回
       posdata:{},
+
+      //支付按钮是否可以使用
+      sendSaleBtn:false,
     }
   },
   watch: {
@@ -497,6 +501,9 @@ export default {
     //刷卡缴费
     async send_sale(){
 
+      //刷卡支付时在POS机返回前将按钮设置未不可用
+      this.sendSaleBtn=true;
+
       let amount = this.djje;//待交金额
       let trantp = "01";//交易指令 银行卡消费交易为1
       let merord = this.ddh;//政融订单号(merord)  政融平台下单交易返回的订单号定长30位
@@ -589,7 +596,7 @@ export default {
         }
 
         this.updateOrSaveOneLog({logdata:logdata});
-
+        setTimeout(()=>{this.sendSaleBtn=false;},1000)
 
       });
 
@@ -716,6 +723,7 @@ export default {
       this.yzflist=[];
       this.successPay=false;
       this.posdata={};
+      this.sendSaleBtn=false;
 
       this.$emit('returnPage');
     },

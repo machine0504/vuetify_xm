@@ -140,6 +140,39 @@
         >注册</v-btn
       >
     </v-row>
+    <v-dialog
+      v-model="dialog"
+      width="500"
+    >
+      <v-card>
+        <v-card-title class="text-h5 grey lighten-2">
+          请选择审核方式
+        </v-card-title>
+        <v-card-text>
+          <v-radio-group v-model="radioGroup">
+            <v-radio
+              label="法人审核"
+              value="1"
+            ></v-radio>
+            <v-radio
+              label="政府审核"
+              value="2"
+            ></v-radio>
+          </v-radio-group>
+        </v-card-text>
+        <v-divider></v-divider>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            color="primary"
+            text
+            @click="xzshfs"
+          >
+            确定
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-container>
 </template>
 <script>
@@ -153,6 +186,13 @@ import bz from "./components/bz";
 export default {
   data() {
     return {
+      //8.30 新增
+      dialog:false,
+      radioGroup:'1',
+      unitdata:null,
+      rgsdata:null,
+      objData:null,
+      //
       firstVal: "",
       cols: 6,
       card: "",
@@ -280,6 +320,19 @@ export default {
     clickBtn(data){
       this.btnAble=data
     },
+    //选择审核方式
+    xzshfs(){
+      this.dialog=false
+      //法人审核
+      if(this.radioGroup=='1'){
+        this.share1(this.unitdata,this.rgsdata);
+      }
+      //政府审核
+      else if(this.radioGroup=='2'){
+        this.objData.ywxh='21215'
+        this.$router.push({path:'list_dwgl',query:{params:this.objData}})
+      }
+    },
     async goPage() {
       // if(this.government){
       //   this.btnAble=true
@@ -288,8 +341,7 @@ export default {
         if (this.$refs.form.validate()) {
         //开发企业
         if (this.company) {
-          await this.$http
-            .post("/organization/register", {
+          this.objData={
               dwlb: this.dwlb,
               dwqch: this.$refs.company.name,
               zjlb: this.$refs.company.zjlb,
@@ -306,7 +358,9 @@ export default {
               fzrzjhm: this.$refs.company.wtdlrzjhm,
               fzrlxdh: this.$refs.company.wtdlrlxdh,
               dwlxdh:this.$refs.company.dwlxdh
-            })
+            }
+          await this.$http
+            .post("/organization/register", this.objData)
             .then((res) => {
               if (res.newUserID) {
                 this.func(res.newUserID);
@@ -320,7 +374,14 @@ export default {
                   dwlb: this.dwlb,
                   dwqch: this.$refs.company.name,
                 }
-                this.share1(unitdata,rgsdata);
+                //8.30 祥哥要求 重庆开发企业可以政府审核和法人审核
+                if(window.baseConfig.versionType.indexOf('重庆')!=-1&&this.dwlb=='开发企业'){
+                  this.dialog=true
+                  this.unitdata=unitdata
+                  this.rgsdata=rgsdata
+                }else{
+                  this.share1(unitdata,rgsdata);
+                }
               } else {
                 this.$confirm("注册失败.014MDX", [
                   {
@@ -377,7 +438,8 @@ export default {
         }
         //政府单位
         else if (this.government) {
-          await this.$http
+          if(this.$refs.government.xzqhxh){
+            await this.$http
             .post("/organization/register", {
               dwlb: this.dwlb,
               dwqch: this.$refs.government.name,
@@ -391,7 +453,8 @@ export default {
               fzrqch: this.$refs.government.wtdlrqc,
               fzrzjhm: this.$refs.government.wtdlrzjhm,
               fzrlxdh: this.$refs.government.wtdlrlxdh,
-              dwlxdh:this.$refs.government.dwlxdh
+              dwlxdh:this.$refs.government.dwlxdh,
+              xzqhxh:this.$refs.government.xzqhxh
             })
             .then((res) => {
               if (res.newUserID) {
@@ -417,6 +480,11 @@ export default {
                 ]);
               }
             });
+          }else{
+            this.$confirm('行政区划-区县不能为空!',[{
+              text:'知道了'
+            }])
+          }
         }
         //中介机构
         else if (this.resouce) {

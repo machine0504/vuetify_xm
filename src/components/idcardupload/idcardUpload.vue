@@ -169,6 +169,8 @@ export default {
       valueUrl: "",
       submitBtn: false,
       carmerShow: false,
+      //
+      lb:window.baseConfig.lb,
     };
   },
   components: { externalDevices },

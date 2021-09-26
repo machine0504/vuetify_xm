@@ -8,9 +8,13 @@ Vue.directive('pullLoading', {
 				//console.log('下滚')
 			}else{
 				//console.log('上滚')
+			
 				let distance  = e.target.scrollHeight - e.target.clientHeight-e.target.scrollTop;
+				
 				if(distance<=50*2||(distance>50*2&&distance<=e.target.clientHeight*0.01)){
+					console.log(binding.arg)
 					if(binding.arg==false){
+						console.log(distance)
 						binding.value();
 					}
 				}

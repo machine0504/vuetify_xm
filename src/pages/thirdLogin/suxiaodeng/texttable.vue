@@ -38,90 +38,7 @@ export default {
               listInfotwo:[
                 ],
                 listInfoThree:[
-                    {
-                    title: "存量房买卖(无经纪无资金监管)01",
-                    icon: "mdi-folder-account",
-                    imgurl: "存量房买卖（无经纪无资金监管）操作指南1.jpg",
-                    date:"2021-06-15",
-                    type:3
-                    },
-                    {
-                    title: "存量房买卖(无经纪有资金监管)02",
-                    icon: "mdi-folder-account",
-                    imgurl: "存量房买卖（无经纪有资金监管)操作指南2.jpg",
-                    date:"2021-06-15",
-                    type:3
-                    },
-                    {
-                    title: "存量房买卖(有经纪无资金监管)03",
-                    icon: "mdi-folder-account",
-                    imgurl: "存量房买卖（有经纪无资金监管）操作指南3.jpg",
-                    date:"2021-06-15",
-                    type:3
-                    },
-                    {
-                    title: "存量房买卖(有经纪有资金监管)04",
-                    icon: "mdi-folder-account",
-                    imgurl: "存量房买卖（有经纪有资金监管）操作指南4.jpg",
-                    date:"2021-06-15",
-                    type:3
-                    },
-                    {
-                    title: "存量房买卖抵(有经纪无资金监管)05",
-                    icon: "mdi-folder-account",
-                    imgurl: "存量房买卖抵含经纪无资金监管5.jpg",
-                    date:"2021-06-15",
-                    type:3
-                    },
-                    {
-                    title: "存量房买卖抵(有经纪有资金监管)06",
-                    icon: "mdi-folder-account",
-                    imgurl: "存量房买卖抵含经纪有资金监管6.jpg",
-                    date:"2021-06-15",
-                    type:3
-                    },
-                    {
-                    title: "存量房买卖抵(无经纪无资金监管)07",
-                    icon: "mdi-folder-account",
-                    imgurl: "存量房买卖抵无经纪无资金监管7.jpg",
-                    date:"2021-06-15",
-                    type:3
-                    },
-                    {
-                    title: "存量房买卖抵(无经纪有资金监管)08",
-                    icon: "mdi-folder-account",
-                    imgurl: "存量房买卖抵无经纪有资金监管8.jpg",
-                    date:"2021-06-15",
-                    type:3
-                    },
-                    { 
-                    title: "期房买卖抵(无经纪无资金监管)05",
-                    icon: "mdi-folder-account",
-                    imgurl: "05期房买卖抵(无经纪无资金监管）操作指南(1).jpg",
-                    date:"2021-06-15",
-                    type:3
-                    },
-                    { 
-                    title: "期房买卖抵(无经纪有资金监管)06",
-                    icon: "mdi-folder-account",
-                    imgurl: "06期房买卖抵(无经纪有资金监管）操作指南(1).jpg",
-                    date:"2021-06-15",
-                    type:3
-                    },
-                    { 
-                    title: "期房买卖抵(有经纪无资金监管)07",
-                    icon: "mdi-folder-account",
-                    imgurl: "07期房买卖抵(有经纪无资金监管）操作指南(1).jpg",
-                    date:"2021-06-15",
-                    type:3
-                    },
-                    { 
-                    title: "期房买卖抵(无经纪无资金监管)08",
-                    icon: "mdi-folder-account",
-                    imgurl: "08期房买卖抵(无经纪无资金监管）操作指南(1).jpg",
-                    date:"2021-06-15",
-                    type:3
-                    },
+                   
                 ]
         }
     },
@@ -138,32 +55,23 @@ export default {
         }else {
             this.textArr[1] = '操作指南'
             this.infoarr = this.listInfoThree
+             this.initinfo()
         }
         
     },
     methods:{
         openInfo(item){
-            if(item.type==3){
-                 this.$router.push({path:'/govlogintext/textcontent',
-                query:{
-                    type: item.type,
-                    date:item.date,
-                    title:item.title,
-                    url: `https://yancheng.bit-service.com:30004/ii/盐城一体化操作指南/${item.imgurl}`,
-                }
-                })
-            }else{
+         let type =this.$route.query.type
+         console.log(item)
                 this.$router.push({path:'/govlogintext/textcontent',
                 query:{
-                    type: item.type,
+                    type: type,
                     date:item.date,
                     title:item.title,
-                    cc:item.cc,
-                    pdfid:item.pdfId||''
+                    pdfid:item.pdfId||'',
+                    uploadUnit:item.uploadUnit
                 }
                 })
-           }
-       
     },
     initinfo(){
         let type =this.$route.query.type
@@ -172,10 +80,11 @@ export default {
                     this.infoarr = []
                      res.forEach(item=>{
                         let obj = {
-                             title : item.title,
+                            title : item.title,
                             date:item.yybh.slice(0,4)+'-'+item.yybh.slice(4,6)+'-'+item.yybh.slice(6,8),
                             type:1,
-                            pdfId:item.pdfId||''
+                            pdfId:item.pdfId||'',
+                            uploadUnit:item.uploadUnit
                         }
                          this.infoarr.push(obj)
                     })

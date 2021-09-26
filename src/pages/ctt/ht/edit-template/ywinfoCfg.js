@@ -5,7 +5,6 @@ import {
 import {
     htcolItems_ycclf
 } from '@/pages/ctt/ht/edit-template/ywinfoCfg-clfhtzd_yc'
-
 import {
     oldqfhtzdItems_yc_httk,
     oldqfhtzdItems_yc_httk1_1,
@@ -26,7 +25,6 @@ import {
     oldqfhtzdItems_yc_httk2_6,
     oldqfhtzdItems_yc_httk_fj
 } from '@/pages/ctt/ht/edit-template/ywinfoCfg-oldqfhtzd_yc'
-
 
 let jdrItems = [
     {name: '全称', id: 'jdr#jdrqch'},
@@ -247,21 +245,27 @@ let xsxxItems = [
 let ysxxItems = [
     {name: '项目坐落', id: 'ysxx#xmzl'},
     {name: '土地用途', id: 'ysxx#tdyt'},
-    {name: '土地使用权取得方式', id: 'ysxx#tdsyqqdfs'},
+    {name: '土地使用权取得方式', id: 'ysxx#qdfs'},
     {name: '土地使用权面积', id: 'ysxx#jzmj'},
     {name: '预售资金监管账号', id: 'ysxx#jgzjzh'},
     {name: '预售资金监管协议号', id: 'ysxx#jgxybh'},
     {name: '规划许可证号', id: 'ysxx#ghxkzh'},
     {name: '施工许可证号', id: 'ysxx#sgxkzh'},
-    {name: '价格备案批准部门', id: 'ysxx#jgpzbm'},
+    {name: '批准预售部门', id: 'ysxx#pzysbm'},
     {name: '测绘公司全称', id: 'ysxx#chdwmc'},
-    {name: '抵押类型', id: 'ysxx#qllx'},
-    {name: '抵押人', id: 'ysxx#wqqk'},
-    {name: '抵押权人', id: 'ysxx#sm'},
-    {name: '抵押登记机构', id: 'ysxx#fkfs'},
-    {name: '抵押登记日期', id: 'ysxx#htsxrq'},
-    {name: '债务履行期限', id: 'ysxx#zwlxqx'},
-    {name: '监管银行', id: 'ysxx#jgyhqc'},
+	{name: '抵押类型-土地', id: 'ysxx#tddywfl'},
+    {name: '土地抵押人', id: 'ysxx#tddyrqc'},
+    {name: '土地抵押权人', id: 'ysxx#tddyqr'},
+    {name: '土地抵押登记机构', id: 'ysxx#tddydjjgqc'},
+    {name: '土地抵押登记日期', id: 'ysxx#tddydjrq'},
+    {name: '土地抵押债务履行期限', id: 'ysxx#tdzwlxqx'},
+	{name: '抵押类型-在建工程', id: 'ysxx#zjgcdywfl'},
+	{name: '在建工程抵押人', id: 'ysxx#zjgcdyrqc'},
+	{name: '在建工程抵押权人', id: 'ysxx#zjgcdyqr'},
+	{name: '在建工程抵押登记机构', id: 'ysxx#zjgcdydjjgqc'},
+	{name: '在建工程抵押登记日期', id: 'ysxx#zjgcdydjrq'},
+	{name: '在建工程抵押债务履行期限', id: 'ysxx#zjgczwlxqx'},
+    {name: '资金监管银行', id: 'ysxx#zjjgyhqch'},
 	{name: '前期物业服务单位', id: 'ysxx#wyfwqy'},
 	{name: '委托销售经纪机构', id: 'ysxx#wtxsjgqc'},
 	{name: '委托销售经纪机构证件号码', id: 'ysxx#wtxsjgzjhm'},
@@ -346,6 +350,64 @@ let htcolItems_lygclf= [
     {name:'违约的其他约定',id:'htcol#wyqtyd'},
     {name:'争议解决方式',id:'htcol#zyjjfs'},
     {name:'双方约定其他事项',id:'htcol#ydqtsx'}
+]
+
+let htcolItems_cqclf=[
+    {name:'成交方式',id:'htcol#cjfs'},
+    {name:'居间服务合同编号',id:'htcol#jjfwhtbh'},
+    {name:'抵押情况',id:'htcol#dyqk'},
+    {name:'抵押注销日期',id:'htcol#dyzxrq'},
+    {name:'租赁情况',id:'htcol#zlqk'},
+    {name:'户籍情况',id:'htcol#hjqk'},
+    {name:'户籍迁出日期',id:'htcol#hjqcrq'},
+    {name:'户籍违约金额',id:'htcol#hjwyje'},
+    {name:'定金',id:'htcol#dj'},
+    {name:'定金大写',id:'htcol#djdx'},
+    {name:'定金付款时间',id:'htcol#djfksj'},
+    {name:'付款方式',id:'htcol#fkfs'},
+    {name:'一次性付款日期',id:'htcol#ycxfkrq'},
+    {name:'一次性付款金额',id:'htcol#ycxfkje'},
+    {name:'一次性付款金额大写',id:'htcol#ycxfkjedx'},
+    {name:'分期款支付时间1',id:'htcol#fqkzfsj1'},
+    {name:'分期款支付金额1',id:'htcol#fqkzfje1'},
+    {name:'分期款支付金额1大写',id:'htcol#fqkzfje1dx'},
+    {name:'分期款支付时间2',id:'htcol#fqkzfsj2'},
+    {name:'分期款支付金额2',id:'htcol#fqkzfje2'},
+    {name:'分期款支付金额2大写',id:'htcol#fqkzfje2dx'},
+    {name:'首付款日期',id:'htcol#sfkrq'},
+    {name:'首付款金额',id:'htcol#sfkje'},
+    {name:'首付款金额大写',id:'htcol#sfkjedx'},
+    {name:'贷款金额',id:'htcol#dkje'},
+    {name:'贷款金额大写',id:'htcol#dkjedx'},
+    {name:'贷款违约方案',id:'htcol#dkwyfa'},
+    {name:'转移登记日期',id:'htcol#zydjrq'},
+    {name:'税费承担方式',id:'htcol#sfcdfs'},
+    {name:'房屋交付日期',id:'htcol#fwjfrq'},
+    {name:'房屋履行手续',id:'htcol#fwlxsx'},
+    {name:'甲方违约责任',id:'htcol#jfwyzr'},
+    {name:'甲方违约日期',id:'htcol#jfwyrq'},
+    {name:'甲方违约金比例',id:'htcol#jfwyjbl'},
+    {name:'甲方退房日期',id:'htcol#jftfrq'},
+    {name:'甲方退房违约金',id:'htcol#jftfwyj'},
+    {name:'甲方退房违约金比例',id:'htcol#jftfwyjbl'},
+    {name:'甲方违约责任第二种',id:'htcol#jfwyzrdez'},
+    {name:'乙方违约责任',id:'htcol#yfwyzr'},
+    {name:'乙方违约日期',id:'htcol#yfwyrq'},
+    {name:'乙方违约金比例',id:'htcol#yfwyjbl'},
+    {name:'乙方退房日期',id:'htcol#yftfrq'},
+    {name:'乙方退房违约金',id:'htcol#yftfwyj'},
+    {name:'乙方退房违约金比例',id:'htcol#yftfwyjbl'},
+    {name:'乙方违约责任第二种',id:'htcol#yfwyzrdez'},
+    {name:'转移登记违约情况',id:'htcol#zydjwyqk'},
+    {name:'转移登记违约情况其它',id:'htcol#zydjwyqkqt'},
+    {name:'甲方退房通知书日期',id:'htcol#jftftzsrq'},
+    {name:'甲方支付房款违约金',id:'htcol#jfzffkwyj'},
+    {name:'甲方支付房款比例',id:'htcol#jfzffkbl'},
+    {name:'乙方退房通知书日期',id:'htcol#yftftzsrq'},
+    {name:'乙方支付房款违约金',id:'htcol#yfzffkwyj'},
+    {name:'乙方支付房款比例',id:'htcol#yfzffkbl'},
+    {name:'争议解决方式',id:'htcol#zyjjfs'},
+    {name:'争议解决方式其它',id:'htcol#zyjjfsqt'}
 ]
 
 
@@ -570,6 +632,15 @@ let htcol_ycclf = [
     },
 ]
 
+let htcol_cqclf = [
+    {
+        name: '合同字段',
+        id: 'htcol',
+        children: htcolItems_cqclf,
+    },
+]
+
+
 let oldqfhtzd_tl = [
     {
         name: '老期房合同字段',
@@ -735,6 +806,10 @@ export const applyItems = (keyword) => {
                 && syq[syq.length-1].name!="合同字段"){
                 syq.push(...htcol_ycclf,)
             }
+            if(keyword.indexOf('存量房') !== -1 && window.baseConfig.versionType.indexOf('重庆') !== -1
+                && syq[syq.length-1].name!="合同字段"){
+                syq.push(...htcol_cqclf,)
+            }
             if(keyword.indexOf('商品现房买卖合同(已期房备案)') !== -1 && window.baseConfig.versionType.indexOf('铜陵') !== -1
                 && syq[syq.length-1].name!="老期房合同字段"){
                 syq.push(...oldqfhtzd_tl,)
@@ -817,18 +892,23 @@ let translateBaseData = (data,htlx) => {
     //将登人
     let jdrResult = {}
     let sourceData = data.jdr || []
-	/* if(window.baseConfig.versionType.indexOf('盐城') !== -1) {
-	    jdrResult.qm = 'data:image/jpg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABkAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//2Q=='
+	
+	//判断将登人如果为盐城-业务是否需要电子签章 电子签名显示为空白图片
+	if(window.baseConfig.versionType.indexOf('盐城') !== -1) {
+        if(hdResult.ywsfxyqz=='是'){
+            jdrResult.qm = 'data:image/jpg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABkAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//2Q=='
+            jdrResult.dlrqm = 'data:image/jpg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABkAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//2Q=='
+        }else{
+            jdrResult.qm = arrayObjProp(sourceData, 'qm')
+            jdrResult.dlrqm = joinArrayObjPropNoRepeat(sourceData, 'dlrqm')
+        }
 	}else{
 	    jdrResult.qm = arrayObjProp(sourceData, 'qm')
+        jdrResult.dlrqm = joinArrayObjPropNoRepeat(sourceData, 'dlrqm')
 	}
-	if(window.baseConfig.versionType.indexOf('盐城') !== -1) {
-	    jdrResult.dlrqm = 'data:image/jpg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABkAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//2Q=='
-	}else{
-	    jdrResult.dlrqm = joinArrayObjPropNoRepeat(sourceData, 'dlrqm')
-	} */
-    jdrResult.qm = arrayObjProp(sourceData, 'qm')
-    jdrResult.dlrqm = joinArrayObjPropNoRepeat(sourceData, 'dlrqm')
+	
+   /* jdrResult.qm = arrayObjProp(sourceData, 'qm')
+    jdrResult.dlrqm = joinArrayObjPropNoRepeat(sourceData, 'dlrqm') */
 	
     jdrResult.jdrqch = joinArrayObjProp(sourceData, 'jdrqch')
     jdrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
@@ -859,20 +939,22 @@ let translateBaseData = (data,htlx) => {
     let ydrResult = {}
     sourceData = data.ydr || []
 	
-	//判断如果为盐城环境电子签名显示为空白图片
-	/* if(window.baseConfig.versionType.indexOf('盐城') !== -1) {
-	    ydrResult.qm = 'data:image/jpg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABkAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//2Q=='
+	//判断已登人如果为盐城-业务是否需要电子签章 电子签名显示为空白图片
+	if(window.baseConfig.versionType.indexOf('盐城') !== -1) {
+        if(hdResult.ywsfxyqz=='是'){
+            ydrResult.qm = 'data:image/jpg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABkAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//2Q=='	
+            ydrResult.dlrqm = 'data:image/jpg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABkAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//2Q=='
+        }else{
+            ydrResult.qm = arrayObjProp(sourceData, 'qm')
+            ydrResult.dlrqm = joinArrayObjPropNoRepeat(sourceData, 'dlrqm')
+        }
 	}else{
 	    ydrResult.qm = arrayObjProp(sourceData, 'qm')
+        ydrResult.dlrqm = joinArrayObjPropNoRepeat(sourceData, 'dlrqm')
 	}
-	if(window.baseConfig.versionType.indexOf('盐城') !== -1) {
-	    ydrResult.dlrqm = 'data:image/jpg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABkAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//2Q=='
-	}else{
-	    ydrResult.dlrqm = joinArrayObjPropNoRepeat(sourceData, 'dlrqm')
-	} */
 	
-    ydrResult.qm = arrayObjProp(sourceData, 'qm')
-    ydrResult.dlrqm = joinArrayObjPropNoRepeat(sourceData, 'dlrqm')
+    /* ydrResult.qm = arrayObjProp(sourceData, 'qm')
+    ydrResult.dlrqm = joinArrayObjPropNoRepeat(sourceData, 'dlrqm') */
 	
     ydrResult.ydrqch = joinArrayObjProp(sourceData, 'ydrqch')
     ydrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
@@ -1257,6 +1339,96 @@ let translateBaseData = (data,htlx) => {
         if(htcolResult.dkje!=""){
             htcolResult.dkjedx=digitUppercase(htcolResult.dkje)
         }
+    }else  if(window.baseConfig.versionType.indexOf('重庆') !== -1){
+        if(htcolResult.cjfs!=""){
+            if(htcolResult.cjfs=='自行成交'){
+                htcolResult.cjfs='（1）'
+            }else{
+                htcolResult.cjfs='（2）'
+            }
+        }
+        if(htcolResult.dyqk!=""){
+            if(htcolResult.dyqk=='该房屋未设定抵押权'){
+                htcolResult.dyqk='1'
+            }else{
+                htcolResult.dyqk='2'
+            }
+        }
+        if(htcolResult.zlqk!=""){
+            if(htcolResult.zlqk=='甲方未将该房屋出租'){
+                htcolResult.zlqk='1'
+            }else{
+                htcolResult.zlqk='2'
+            }
+        }
+        if(htcolResult.hjqk!=""){
+            if(htcolResult.hjqk=='该房屋未附着户籍'){
+                htcolResult.hjqk='1'
+            }else{
+                htcolResult.hjqk='2'
+            }
+        }
+        if(htcolResult.dkwyfa!=""){
+            if(htcolResult.dkwyfa=='乙方自行筹齐剩余房价款，以现金形式支付给甲方'){
+                htcolResult.dkwyfa='（1）'
+            }else{
+                htcolResult.dkwyfa='（2）'
+            }
+        }
+        if(htcolResult.sfcdfs=="由甲方一并承担"){
+            htcolResult.sfcdfs="（一）"
+        }else if(htcolResult.sfcdfs=="由乙方一并承担"){
+            htcolResult.sfcdfs="（二）"
+        }else if(htcolResult.sfcdfs=="由甲乙双方按规定各自承担"){
+            htcolResult.sfcdfs="（三）"
+        }
+        if(htcolResult.jfwyzr!=""){
+            if(htcolResult.jfwyzr=='其它'){
+                htcolResult.jfwyzr='2'
+            }else{
+                htcolResult.jfwyzr='1'
+            }
+        }
+        if(htcolResult.yfwyzr!=""){
+            if(htcolResult.yfwyzr=='其它'){
+                htcolResult.yfwyzr='2'
+            }else{
+                htcolResult.yfwyzr='1'
+            }
+        }
+        if(htcolResult.zyjjfs=="向人民法院起诉"){
+            htcolResult.zyjjfs="1"
+        }else if(htcolResult.zyjjfs=="向重庆仲裁委员会申请仲裁"){
+            htcolResult.zyjjfs="2"
+        }else{
+            htcolResult.zyjjfs="3"
+        }
+        if(htcolResult.dj!=""){
+            htcolResult.djdx=digitUppercase(htcolResult.dj)
+        }
+        if(htcolResult.fkfs=="一次性付款"){
+            htcolResult.fkfs="（1）"
+        }else if(htcolResult.fkfs=="分期付款"){
+            htcolResult.fkfs="（2）"
+        }else if(htcolResult.fkfs=="按揭付款"){
+            htcolResult.fkfs="（3）"
+        }
+        if(htcolResult.ycxfkje!=""){
+            htcolResult.ycxfkjedx=digitUppercase(htcolResult.ycxfkje)
+        }
+        if(htcolResult.fqkzfje1!=""){
+            htcolResult.fqkzfje1dx=digitUppercase(htcolResult.fqkzfje1)
+        }
+        if(htcolResult.fqkzfje2!=""){
+            htcolResult.fqkzfje2dx=digitUppercase(htcolResult.fqkzfje2)
+        }
+        if(htcolResult.sfkje!=""){
+            htcolResult.sfkjedx=digitUppercase(htcolResult.sfkje)
+        }
+        if(htcolResult.dkje!=""){
+            htcolResult.dkjedx=digitUppercase(htcolResult.dkje)
+        }
+        
     }
     //console.info('htcolResult',htcolResult)
 

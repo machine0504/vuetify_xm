@@ -44,6 +44,7 @@
                     <div class='header'>
                         <div class='item' :class="{'item-active':isactive=='政策法规'}" @click="tabClick('政策法规')">政策法规</div>
                         <div class='item' :class="{'item-active':isactive=='通知公告'}" @click="tabClick('通知公告')">通知公告</div>
+                         <div class='item' :class="{'item-active':isactive=='操作指南'}" @click="tabClick('操作指南')">操作指南</div>
                     </div>
                     <div class='item-two' v-for='(item,index) in infoarr' 
                     :class="{'isactive':index==(infoarr.length-1)}" :key='index' > 
@@ -66,7 +67,7 @@ export default {
     name:'pdfload',
     data(){
         return{
-            items: [{text:'政策法规',value:2},{text:'通知公告',value:1}],
+            items: [{text:'操作指南',value:3},{text:'政策法规',value:2},{text:'通知公告',value:1}],
             notBlank:'',
             select:null,
             base645:"",
@@ -77,7 +78,8 @@ export default {
              isactive:"政策法规",
 
              infoarrTypeOne:[],
-             infoarrTypenTwo:[]
+             infoarrTypenTwo:[],
+             infoarrTypenThree:[]
         }
         
     },
@@ -86,6 +88,7 @@ export default {
     },
     methods:{
       uploadFile1(e) {
+          console.log('aaaa')
       let v = e.target.files[0];
       let type = v.type.split("/")[1];
       let that = this
@@ -105,6 +108,7 @@ export default {
            
             reader.onload = async function () {
             let valueUrl = this.result.split(',')[1];
+            console.log(valueUrl)
               that.$http
                 .post("/file/pdfUpload", {
                 type:that.select,
@@ -122,11 +126,15 @@ export default {
         this.isactive = str
         if(str=='政策法规'){
             this.infoarr = this.infoarrTypeOne
-        }else{
+        }else if(str=='通知公告'){
             this.infoarr = this.infoarrTypenTwo
+        }else{
+            this.infoarr = this.infoarrTypenThree
         }
     },
-
+    test(fn,delay){
+        
+    },
     initPdfList(){
         this.$http.get(`/file/getAllPdf?type=${2}&pageSize=${10}&pageNumber=${1}`
                 ).then(res=>{
@@ -151,6 +159,18 @@ export default {
                             pdfId:item.pdfId||''
                         }
                          this.infoarrTypenTwo.push(obj)
+                    })
+                })
+         this.$http.get(`/file/getAllPdf?type=${3}&pageSize=${10}&pageNumber=${1}`
+                ).then(res=>{
+                     res.forEach(item=>{
+                        let obj = {
+                            title : item.title,
+                            date:item.yybh.slice(0,4)+'-'+item.yybh.slice(4,6)+'-'+item.yybh.slice(6,8),
+                            type:1,
+                            pdfId:item.pdfId||''
+                        }
+                         this.infoarrTypenThree.push(obj)
                     })
                 })
     },

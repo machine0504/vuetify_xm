@@ -62,6 +62,7 @@ export default {
       src: "",
       name: "",
       ywbh: "",
+      hddy:null
     };
   },
   async mounted() {
@@ -194,48 +195,55 @@ export default {
       this.src = "";
     },
     //保存
-    async saveImg() {
+    saveImg() {
       /*eslint-disable*/
-      //盐城-单位读取钥匙盘
-      // if (
-      //   window.baseConfig.versionType.indexOf("盐城") !== -1 &&
-      //   JSON.parse(localStorage.getItem("_userinfo")).dqdwlb != "有房家庭"
-      // ) {
-      //   var tyshxydm = JSON.parse(localStorage.getItem("_userinfo")).dwinfo
-      //     .zjhm;
-      //   var ret = gxcaPKI.signPkcs1("jsgxca", 1);
-      //   if (ret.code == "0") {
-      //     var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1");
-      //     if (retval.code == "0") {
-      //       var certinfo = retval.certinfo;
-      //       await this.$http
-      //         .post("/jgdzqz/tlbcdzqzQyKey", {
-      //           tyshxydm: tyshxydm,
-      //           ywbh: this.ywbh,
-      //           certinfo: certinfo,
-      //         })
-      //         .then((res) => {
-      //           this.src = this.$refs.canvasF.toDataURL("image/png");
-      //           this.closeFn(null, this.src);
-      //         });
-      //     } else {
-      //       this.$confirm(retval.errMsg + ",code[" + retval.code + "].014MDX", [
-      //         {
-      //           text: "知道啦",
-      //         },
-      //       ]);
-      //     }
-      //   } else {
-      //     this.$confirm("err=" + ret.errMsg + " code=" + ret.code, [
-      //       {
-      //         text: "知道啦",
-      //       },
-      //     ]);
-      //   }
-      // } else {
+      //盐城-(开发企业)单位读取钥匙盘
+      if (
+        window.baseConfig.versionType.indexOf("盐城") !== -1 &&
+        JSON.parse(localStorage.getItem("_userinfo")).dqdwlb == "开发企业"&&this.hddy&&this.hddy.llywmc.indexOf('商品期房转移')!=-1
+      ) {
+        //先判断是否已经做过选择，做过选择则不弹出提示是否启用电子签章
+        this.$http.post('/jgdzqz/hqywqzzt',{
+          ywbh:this.ywbh
+        }).then(res=>{
+          //存在则不再弹窗
+          if(res.ywsfxyqz&&res.ywsfyjqz){
+                this.src = this.$refs.canvasF.toDataURL("image/png");
+                this.closeFn(null, this.src);
+          }else{
+            this.$confirm('是否启用电子签章?',[
+              {
+                text:'否',
+                onPress:()=>{
+                  //调用张永胜记录是否签章状态-8.24
+                  this.$http.post('/jgdzqz/bcywsfxyqz',{
+                    ywbh:this.ywbh,
+                    ywsfxyqz:'否'
+                  }).then(res1=>{
+                    this.src = this.$refs.canvasF.toDataURL("image/png");
+                    this.closeFn(null, this.src);
+                  })
+                }
+              },
+              {
+                text:'是',
+                onPress:async ()=>{
+                  this.$http.post('/jgdzqz/bcywsfxyqz',{
+                    ywbh:this.ywbh,
+                    ywsfxyqz:'是'
+                  }).then(res1=>{
+                    this.src = this.$refs.canvasF.toDataURL("image/png");
+                    this.closeFn(null, this.src);
+                  })
+                }
+              }
+            ])
+          }
+        })
+      } else {
         this.src = this.$refs.canvasF.toDataURL("image/png");
         this.closeFn(null, this.src);
-      // }
+      }
     },
     //返回
     closeFn(e, res) {

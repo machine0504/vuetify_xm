@@ -189,8 +189,8 @@ export default {
 			await this.$loading.show();
 			//存量房
 			if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-				this.searchData.grqch = this.grInfo.grqch;
-				this.searchData.zjhm = this.grInfo.zjhm;
+				this.searchData.grqch = this.$route.query.name?this.$route.query.name:this.grInfo.grqch;
+				this.searchData.zjhm = this.$route.query.zjhm?this.$route.query.zjhm:this.grInfo.zjhm;
 			}else{
 				this.searchData.grqch = this.grInfo.dwinfo.dwqch;
 				this.searchData.zjhm = this.grInfo.dwinfo.zjhm;

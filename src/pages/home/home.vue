@@ -3,7 +3,7 @@
 		<v-row no-gutters>
       <v-col cols="12">
         <v-form>
-          <v-img v-if="isYancheng" @click="test" src="../../assets/bannerYanCheng.png" width="100%" :height="height"></v-img>
+          <v-img v-if="isYancheng" @click="test" src="../../assets/bannerYanCheng7.png" width="100%" :height="height"></v-img>
           <v-img v-else @click="test" src="../../assets/banner.png" width="100%" :height="height"></v-img>
           <v-row>
             <v-col
@@ -71,7 +71,7 @@
 							    src="../../assets/iconYanCheng.png"
 							    lazy-src="../../assets/loading.gif"
 							  ></v-img>
-							  <span class="icon-text">预购商品房预告转商品房所有权登记</span>
+							  <span class="icon-text">新购商品房办证(已预告)</span>
 							</v-col>
 						</template>
 						<template v-else>
@@ -110,7 +110,7 @@
               <span class="icon-text">拆迁安置房办证</span>
             </v-col>
             <!-- 查询图标 -->
-						<template v-if="versionType.indexOf('铜陵')!=-1||versionType.indexOf('盐城')!=-1||versionType.indexOf('北海')!=-1||versionType.indexOf('宝鸡')!=-1||versionType.indexOf('连云港')!=-1">
+						<template v-if="$bitconfig.showES()">
 							<v-col
 							  :cols="cols"
 							  align="center"
@@ -164,7 +164,7 @@
 			  <span class="icon-text">{{versionType.indexOf('重庆')!=-1?'销售计划反馈':'预售许可反馈'}}</span>
 			</v-col>
             <!-- 住建房管的交易类查询图标 -->
-            <v-col
+            <!-- <v-col
               :cols="cols"
               align="center"
               justify="center"
@@ -178,8 +178,8 @@
                 src="../../assets/worklist.svg"
                 lazy-src="../../assets/loading.gif"
               ></v-img>
-              <span class="icon-text">查询</span>
-            </v-col>
+              <span class="icon-text">查询1</span>
+            </v-col> -->
             <v-col
               :cols="cols"
               align="center"
@@ -212,22 +212,6 @@
 						  ></v-img>
 						  <span class="icon-text">存量房买卖(中介)</span>
 						</v-col> -->
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
-              v-if="signshow"
-              @click=" () => { $router.push('/qzsign'); } "
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/sign1.svg"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">签章制作</span>
-            </v-col>
             <v-col
               :cols="cols"
               align="center"
@@ -416,6 +400,7 @@ export default {
     return {
 			versionType:window.baseConfig.versionType,
       isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
+      isChongQing: window.baseConfig.versionType.indexOf('重庆')!=-1,
 			grInfo: {},
       height: 150,
       listshow: true,
@@ -435,8 +420,6 @@ export default {
       wfqtest: "",
       //当前单位审核状态
       shzt:"",
-      //是否显示签章
-      signshow:false,
       //
       versionType: window.baseConfig.versionType,
       //交房即发证
@@ -503,26 +486,11 @@ export default {
       ?'权调企业-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb+'-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:'游客'
       let dqgr=JSON.parse(localStorage.getItem('_userinfo')).grqch
       this.$emit('dqdata',dqjs,dqgr)
-      if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='开发企业'||JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='银行'||JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='担保企业')){
-        this.signshow=true
-      }
-      else{
-        this.signshow=false
-      }
       //马鞍山没有交房即办证 20210703 张永胜
       if(this.versionType.indexOf('马鞍山')!=-1){
         this.xfApply=false
       }else{
-        if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb!='开发企业')){
-          this.xfApply=true
-        }
-        else{
-          if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='开发企业'&&this.versionType.indexOf('连云港')!=-1){
-            this.xfApply=true
-          }else{
-            this.xfApply=false
-          }
-        }
+        this.xfApply=true
       }
       if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo&&JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='有房家庭'&&this.versionType.indexOf('连云港')!=-1){
         this.lygcqaz=true
@@ -686,7 +654,7 @@ export default {
         this.shzt=res[0].zt
     });
       if (e.dwinfo !== undefined) {
-        if (e.dwinfo.dwlb === "住建/房管") {
+        if (e.dwinfo.dwlb === "住建/房管"||e.dwinfo.dwlb === "行政审批局") {
           await this.$http
             .post("/qx/tree/getGrantMenus", {
               xtmc: this.$xtmc,
@@ -823,7 +791,8 @@ export default {
                 else if(v.name.indexOf('填写')!==-1){
                   homedata[7].data.push(v);
                 }
-                else if(v.name.indexOf('审核')!==-1){
+                //预售方案审核应放在其它里面
+                else if(v.name.indexOf('审核')!==-1&&v.name.indexOf('预售方案')==-1){
                   homedata[8].data.push(v);
                 }
                 else if(v.name.indexOf('反馈')!==-1){
@@ -1002,7 +971,20 @@ export default {
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
               //临时显示图标
-              let menuarr = [
+            let menuarr;
+            if(this.versionType.indexOf('连云港')!==-1){
+              //7.26 李祥要求开发企业只保留交房及办证
+              menuarr = [
+                "期房买卖抵(买卖)",
+                "期房买卖",
+                // "现房买卖",
+                // "现房买卖抵(买卖)",
+                "在建工程抵押",
+                "文档新建-填写",
+                "文档新建-审核"
+              ];
+            }else{
+               menuarr = [
                 "期房买卖抵(买卖)",
                 "期房买卖",
                 "现房买卖",
@@ -1011,6 +993,7 @@ export default {
                 "文档新建-填写",
                 "文档新建-审核"
               ];
+            }
               this.typeArray = showMenu(
                 menuarr,
                 this.typeArray,
@@ -1027,6 +1010,16 @@ export default {
               arrdata=setting(e.dwinfo.dwlb,arrdata)
               //this.expanArray = spellRow(this.expanArray);
               arrdata=spellRow(arrdata)
+              if(this.versionType.indexOf('盐城')!=-1){
+                // 盐城资金监管半路上车 8.20 
+                arrdata.push({
+                  fn:()=>{
+                    this.$bit.router.push('/list_zjjg_blsc',true)
+                  },
+                  name:'商品房资金监管协议(半路上车)',
+                  show:true
+                })
+              }
               let homedata=indexdata().kfqy
               //页面分组
                 arrdata.forEach((v) => {
@@ -1042,7 +1035,8 @@ export default {
                     v.name === "期房租赁" ||
                     v.name === "期房解抵买卖" ||
                     v.name === "期房解抵买卖抵"||
-                    v.name === "在建工程最高额抵押"
+                    v.name === "在建工程最高额抵押"||
+                     v.name === "销售方案"
                   ) {
                     homedata[0].data.push(v);
                   } else if (
@@ -1091,6 +1085,17 @@ export default {
                 }
               })
               console.log(homedata);
+              //2021/09/14 重庆用户让将开发企业菜单只保留其他
+              if(this.isChongQing){
+                let chongqingarr = []
+                  testdata.forEach(item=>{
+                    if(item.name =='其它') {
+                      chongqingarr.push(item)
+                    }
+                  })
+                testdata = chongqingarr
+              }
+            
               this.$emit("homedata", testdata);
               //this.inite();
             });
@@ -1213,13 +1218,11 @@ export default {
               xtmc: this.$xtmc,
             })
             .then((res) => {
-              console.log('aaa')
-              console.log(console.log(res))
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
-              let arrdata=this.typeArray
               this.typeArray = showMenu4(this.typeArray)
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
+              let arrdata=this.typeArray
               arrdata=spellRow(arrdata)
               let homedata=indexdata().ch
               arrdata.forEach((v) => {

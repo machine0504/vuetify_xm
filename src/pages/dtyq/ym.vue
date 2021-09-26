@@ -4,8 +4,6 @@
                 <div class="content">
                     <p>页面路由：<input type="text" v-model="editDetail.ymly"></p>
                     <p>说明：<input type="text" v-model="editDetail.sm"></p>
-                    <p>注销记录：<input type="text" v-model="editDetail.zxjl"></p>
-                    <p>被注销记录：<input type="text" v-model="editDetail.bzxjl"></p>
                     <p>页面标题：<input type="text" v-model="editDetail.ymbt"></p>
                     <p>页面描述：<input type="text" v-model="editDetail.ymms"></p>
                     <input type="button" @click="editYm()" value="编辑"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -15,8 +13,6 @@
         <div class="add">
             <label>页面路由：<input type="text" v-model="ymly"></label>
             <label>说明：<input type="text" v-model="sm"></label>
-            <label>注销记录：<input type="text" v-model="zxjl"></label>
-            <label>被注销记录：<input type="text" v-model="bzxjl"></label>
             <label>页面标题：<input type="text" v-model="ymbt"></label>
             <label>页面描述：<input type="text" v-model="ymms"></label>
             <input type="button" @click="add()" value="新增"/>
@@ -25,29 +21,31 @@
             <table >
                 <thead>
                 <tr>
-                    <th>页面序号</th>
+                    <th >页面序号</th>
                     <th>页面路由</th>
                     <th>说明</th>
-                    <th>注销记录</th>
-                    <th>被注销记录</th>
                     <th>页面标题</th>
                     <th>页面描述</th>
+                    <th>注销记录</th>
+                    <th>被注销记录</th>
                     <th>操作</th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr v-for="ym in this.lists" :key="ym">
-                    <td v-text="ym.ymxh"></td>
+                <tr v-for="(ym,index) in this.lists" :key="index">
+                    <td v-text="ym.ymxh" @click="jinru(ym.ymxh)"></td>
                     <td v-text="ym.ymly"></td>
                     <td v-text="ym.sm"></td>
-                    <td v-text="ym.zxjl"></td>
-                    <td v-text="ym.bzxjl"></td>
                     <td v-text="ym.ymbt"></td>
                     <td v-text="ym.ymms"></td>
+                    <td v-text="ym.zxjl"></td>
+                    <td v-text="ym.bzxjl"></td>
                     <td>
                         <input type="button" @click="updateYm(ym)" value="编辑"/>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         <input type="button" @click="deleteYm(ym.ymxh)" value="删除"/>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <input type="button" @click="copyYm(ym)" value="复制"/>
                     </td>
                 </tr>
                 </tbody>
@@ -72,8 +70,6 @@
                 lists: [],
                 ymly: '',
                 sm: '',
-                zxjl: '',
-                bzxjl: '',
                 ymbt: '',
                 ymms: '',
                 flag: false,
@@ -90,6 +86,14 @@
 
         },
         methods: {
+            jinru(yq){
+                this.$router.push({
+                    path:"/dtyq/yq",
+                    query:{
+                        query:yq
+                    }
+                })
+            },
             getAll() {
                 // 查询数据库
                 let  data={
@@ -113,16 +117,12 @@
                 let param = {
                     ymly: this.ymly,
                     sm: this.sm,
-                    zxjl: this.zxjl,
-                    bzxjl: this.bzxjl,
                     ymbt: this.ymbt,
                     ymms: this.ymms
                 };
                 // 将数据置为空
                 this.ymly = "";
                 this.sm = "";
-                this.zxjl = "";
-                this.bzxjl = "";
                 this.ymbt = "";
                 this.ymms = "";
                 this.$http.post("/dtyq/ym/save", param).then((res) => {
@@ -135,6 +135,15 @@
                     }
                 })
 
+            },
+            copyYm(ym) {
+                this.$http.post("/dtyq/ym/copy",ym).then((res) => {
+                    if (res != null) {
+                        // 重新请求
+                        this.getAll();
+                        alert(res.msg)
+                    }
+                });
             },
             deleteYm(ymxh) {
                 this.$http.delete("/dtyq/ym/delete/" + ymxh).then((res) => {
@@ -152,8 +161,6 @@
                     ymxh: ym.ymxh,
                     ymly: ym.ymly,
                     sm: ym.sm,
-                    zxjl: ym.zxjl,
-                    bzxjl: ym.bzxjl,
                     ymbt: ym.ymbt,
                     ymms: ym.ymms,
                 };

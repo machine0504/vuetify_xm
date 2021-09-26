@@ -1,10 +1,10 @@
 <template>
 	<div class="page-applyzy" ref="pageApplyzy" v-if="!isLoad">
 		<!-- 滚动提示 -->
-		<template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+		<!-- <template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
 			<div style="width:0;height: 21px;"></div>
-		</template>
+		</template> -->
 		<v-tabs
 			v-model="tab"
 			class="bit-tabs"
@@ -101,6 +101,19 @@
 					</template>
 				</template>
 			</template>
+			
+			<!-- 债务人 -->
+			<!-- <template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="ywdy.hddy.hdczqllb=='抵押权'">
+					<v-tab :href="`#tab_zwr_0`">
+						<span>债务人</span>
+						<span class="bit-hidden">{{initTabFn(`tab_zwr_0`)}}</span>
+					</v-tab>
+					<v-tab-item :value="`tab_zwr_0`">
+						<zwr :ref="`tab_zwr_0`" title="债务人" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></zwr>
+					</v-tab-item>
+				</template>
+			</template> -->
 			
 			<!-- 将登人 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
@@ -283,9 +296,11 @@ import { updateExportYb,updateContractContentTb } from '@/pages/ctt/ht/edit-cont
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { notice,hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,ems,gh,upLoad,zjjg },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,ems,gh,upLoad,zjjg },
 	data() {
 		return {
+			tabTimer: null,
+			firstLoad: true,
 			tabArr:[],
 			tab:'',
 			updateExportYb,
@@ -339,6 +354,23 @@ export default {
 	watch:{
 		'modulesData.hd.ywxlxh'(nVal,oVal){
 			this.ywxlChangeFn(nVal);
+		},
+		tab(nVal, oVal) {
+			//modulesData, hddy, ywxh, ywbh
+			if (!this.firstLoad && this.ywdy.hddy.hdmc == '申请') {
+				this.tabTimer = setTimeout(async () => {
+					if (this.tabTimer) {
+						clearTimeout(this.tabTimer);
+					}
+					// await this.$loading.show();
+					// await this.saveDataFn();
+					// //处理将登人与将登权
+					// this.modulesData = this.dealJDRQFn();
+					// await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+					// 	await this.$loading.hide();
+					// });
+				}, 0);
+			}
 		}
 	},
 	methods: {
@@ -754,20 +786,42 @@ export default {
 									str: `下一步`,
 									color: '#FF9652',
 									fn: async () => {
-										if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-											await this.$loading.show();
-											await this.saveDataFn();
-											await updateContractContentTb(this.ywbh,'justsqb');//更新輸出
-											await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-												await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
-													console.log('下手信息:',res);
-													await this.$loading.hide();
-													await this.$confirm(`买卖业务提交成功,请继续完成抵押业务!`,[{text:'好的',onPress:async()=>{
-														await this.$bit.router.replace('/detail_staff', { ywbh: res.ywbh,ywxh:res.ywxh});
-													}}])
-												});
-											})
-										}	
+										await this.$confirm('合同、询问笔录信息是否已经准确无误?',[
+											{
+												text:'否'
+											},{
+												text:'是',
+												onPress:async ()=>{
+													if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
+														await this.$loading.show();
+														await this.saveDataFn();
+														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+														//更新输出
+														await this.reloadHtFn()
+														//更新合同
+														this.tabArr.forEach(val=>{
+															if(val.indexOf('tab_htwh')!=-1){
+																if(this.$refs[val][0].init){
+																	this.$refs[val][0].init()
+																}
+															}
+														});
+														//签名判断
+														await this.verifySignatureFn(async ()=>{
+															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																await this.$loading.hide();
+																await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																			await this.$bit.router.replace('/list_lsjl');
+																		}
+																	}
+																]);
+															})
+														})	
+													})
+													}	
+												}
+											}
+										])
 									}
 								}
 							]
@@ -807,20 +861,44 @@ export default {
 									str: `提交管理部门审核`,
 									color: '#FF9652',
 									fn: async () => {
-										console.log('提交的数据:',this.modulesData,this.formValidateFn())
-										if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-											await this.$loading.show();
-											await this.saveDataFn();
-											await updateContractContentTb(this.ywbh,'justsqb');//更新輸出
-											await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-												await this.$loading.hide();
-												await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-															await this.$bit.router.replace('/list_lsjl');
-														}
+										await this.$confirm('合同、询问笔录信息是否已经准确无误?',[
+											{
+												text:'否'
+										    },
+											{
+												text:'是',
+												onPress:async ()=>{
+													if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
+														await this.$loading.show();
+														await this.saveDataFn();
+														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+														//更新输出
+														await this.reloadHtFn()
+														//更新合同
+														this.tabArr.forEach(val=>{
+															if(val.indexOf('tab_htwh')!=-1){
+																if(this.$refs[val][0].init){
+																	this.$refs[val][0].init()
+																}
+															}
+														});
+														//签名判断
+														await this.verifySignatureFn(async ()=>{
+															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																await this.$loading.hide();
+																await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																			await this.$bit.router.replace('/list_lsjl');
+																		}
+																	}
+																]);
+															})
+														})	
+													})
+														// await updateContractContentTb(this.ywbh,'justsqb');//更新輸出
 													}
-												]);
-											})
-										}
+												}
+											}
+										])
 									}
 								}
 							]
@@ -897,10 +975,12 @@ export default {
 						clearInterval(timer);
 						this.hiddenLoadFn(false);
 						await this.$loading.hide();
+						this.firstLoad = false;
 					}
 				},150)
 			}else{
 				this.hiddenLoadFn(false);
+				this.firstLoad = false;
 			}
 		},
 		//将录入的家庭成员保存到 modulesData 并保存合同
@@ -1008,6 +1088,79 @@ export default {
 				}
 			})
 			return modulesData;
+		},
+		//20210902 提交的验证是否都已签名
+		//面对面逻辑
+		//1.判断需要验证的人名+证件号码
+		//1.1权利人 或则 代理人 有代理人时取代理人
+		//2.与获取签名附件的对比
+		//现在 签名无法区分将登已登……
+		async verifySignatureFn(callback){
+			if(callback){
+				callback();
+			}
+			// //先获取最新的附件
+			// await this.$api.getZjList({ywbh: `${this.ywbh}`}).then(async res=>{
+			// 	let index = res.total.findIndex(val=>{return val.wjmc=='电子签名'})
+			// 	let fjList = index!=-1?res.total[index].uploadList:[]
+			// 	let verifyYD = [];
+			// 	let verifyJD = [];
+			// 	let hasYDdlr = false;
+			// 	let hasJDdlr = false;
+			// 	//代理人的判断
+			// 	this.modulesData.zjr.forEach(zjr=>{
+			// 		if(zjr.zjrlb.indexOf('已登')!=-1&&zjr.zjrlb.indexOf('代理人')!=-1){
+			// 			hasYDdlr = true;
+			// 			verifyYD.push(Object.assign({sfqm:'否'},zjr));
+			// 		}
+			// 		if(zjr.zjrlb.indexOf('将登')!=-1&&zjr.zjrlb.indexOf('代理人')!=-1){
+			// 			hasJDdlr = true;
+			// 			verifyJD.push(Object.assign({sfqm:'否'},zjr));
+			// 		}
+			// 	})
+			// 	//获取已登 权利人 有代理人或者是单位就不加了
+			// 	if(!hasYDdlr){
+			// 		this.modulesData.yd_gr.forEach(yd=>{
+			// 			if(yd.qllb==this.ywdy.hddy.hdczqllb&&this.$bit.isGRFn(yd.zjlb)){
+			// 				verifyYD.push(Object.assign({sfqm:'否'},yd));
+			// 			}
+			// 		})
+			// 	}
+			// 	//获取将登 权利人 有代理人或者是单位就不加了
+			// 	if(!hasJDdlr){
+			// 		this.modulesData.jd_gr.forEach(jd=>{
+			// 			if(jd.qllb==this.ywdy.hddy.hdczqllb&&this.$bit.isGRFn(jd.zjlb)){
+			// 				verifyYD.push(Object.assign({sfqm:'否'},jd));
+			// 			}
+			// 		})
+			// 	}
+			// 	//判断是否签名
+			// 	verifyYD.forEach(yd=>{
+			// 		for (let qm of fjList) {
+			// 			if(yd.grqch==qm.czzt&&yd.zjhm==qm.czztdm){
+			// 				yd.sfqm = '是';
+			// 				break;
+			// 			}
+			// 		}
+			// 	})
+			// 	verifyJD.forEach(jd=>{
+			// 		for (let qm of fjList) {
+			// 			if(jd.grqch==qm.czzt&&jd.zjhm==qm.czztdm){
+			// 				jd.sfqm = '是';
+			// 				break;
+			// 			}
+			// 		}
+			// 	})
+			// 	if(verifyYD.findIndex(val=>{return val.sfqm!='是'})!=-1||verifyJD.findIndex(val=>{return val.sfqm!='是'})!=-1){
+			// 		console.log(fjList,verifyYD,verifyJD)
+			// 		await this.$loading.hide();
+			// 		await this.$confirm('还有人员没有签字!', [{text: '知道了'}]);
+			// 	}else{
+			// 		if(callback){
+			// 			callback();
+			// 		}
+			// 	}
+			// })
 		}
 	}
 };

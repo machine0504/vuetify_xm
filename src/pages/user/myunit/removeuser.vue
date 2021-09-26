@@ -58,8 +58,8 @@ export default {
       this.dqgrqch = this.$route.query.dqgrqch;
       this.grqch = this.$route.query.grqch;
       this.fddbrzjhm = this.$route.query.fddbrzjhm;
-      let zjhm = JSON.parse(localStorage.getItem("_userinfo")).zjhm;
-      if (zjhm != this.fddbrzjhm) {
+      let grxh = JSON.parse(localStorage.getItem("_userinfo")).grxh;
+      if (grxh != this.fddbrzjhm) {
         this.$confirm("请法定代表人审核.014MDX", [
           {
             text: "知道了",

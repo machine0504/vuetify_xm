@@ -112,7 +112,8 @@ let initHtContentInputText = async (htnrHtml, ywInfo, wdbm, ywbh, onlyYwInfo = f
         history.publicData = history.publicData || {}
     }
 
-    let baseUrl = window.location.href.split('#')[0]
+    // let baseUrl = window.location.href.split('#')[0]
+    let baseUrl = window.baseConfig.baseUrl
     //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
     let htInputIds = []
     if (htnrHtml) {
@@ -200,16 +201,16 @@ let initHtContentInputText = async (htnrHtml, ywInfo, wdbm, ywbh, onlyYwInfo = f
                                 inputDom.innerHTML = html
                             } else {
                                 // inputDom.innerHTML = `<span class="sign-tip" ></span>`
-                                inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
+                                inputDom.innerHTML = `<img class="sign-img print-display-none" src="${baseUrl + '/img/signArea-holder.png'}"/>`
                             }
                         } else if(inputDomCfg.value.indexOf('#') === -1){
                             inputDom.innerHTML = `<img class="sign-img" src="${inputDomCfg.value}" />`
                         } else {
-                            inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
+                            inputDom.innerHTML = `<img class="sign-img print-display-none" src="${baseUrl + '/img/signArea-holder.png'}"/>`
                         }
                     } else {
                         //签名都从后台操作
-                        inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
+                        inputDom.innerHTML = `<img class="sign-img print-display-none" src="${baseUrl + '/img/signArea-holder.png'}"/>`
                     }
                     inputDom.innerHTML =qzdwidHtml+ inputDom.innerHTML
                 } else if (isQRCodeInput(inputDomCfg)) {

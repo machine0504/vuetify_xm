@@ -1,10 +1,10 @@
 <template>
 	<div class="page-applyzy" ref="pageApplyzy" v-if="!isLoad">
 		<!-- 滚动提示 -->
-		<template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+		<!-- <template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
 			<div style="width:0;height: 21px;"></div>
-		</template>
+		</template> -->
 		<v-tabs
 			ref="bitTabs"
 			v-model="tab"
@@ -261,7 +261,7 @@ import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contr
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { notice,hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan },
 	data() {
 		return {
 			tabTimer:null,
@@ -455,9 +455,10 @@ export default {
 						url = '/zxyw/business/house/info'; 
 					}
 				}else if(val.ywxl&&(val.ywxl.indexOf('已认购')!=-1||val.ywxl.indexOf('已网签')!=-1||val.ywxl.indexOf('已备案')!=-1)){
+					//半路上车
 					url = '/businesslpb/getblscqyxx';
 				}else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-					//中途上车
+					//中途上车 购房人发起
 					url = '/businesslpb/getblscqyxx';
 				}else if(this.ywdy.hddy.llywmc.indexOf('更内容')!=-1){
 					url = '/businesswqba/getwqba';
@@ -1020,13 +1021,10 @@ export default {
 													fn: async () => {
 														await this.$loading.show();
 														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-															await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
-																console.log('下手信息:',res);
-																await this.$loading.hide();
-																await this.$confirm(`提交成功!买卖注销业务:${res.ywbh}已生成!`,[{text:'知道了',onPress:async()=>{
-																	await this.$bit.router.replace('/list_lsjl');
-																}}])
-															});
+															await this.$loading.hide();
+															await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
+																await this.$bit.router.replace('/list_lsjl');
+															}}])
 														})
 													}
 												}
