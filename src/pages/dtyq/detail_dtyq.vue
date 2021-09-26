@@ -114,6 +114,7 @@
                                     :maxlength="zd.sm.maxlength"
                                     :label="zd.zdzwmc"
                                     v-model="zd.modelVal"
+                                    :required='zd.sm.required'
                                   ></bit-input>
                                 </template>
                                 <template v-if="zd.xslx == 'date'">
@@ -125,6 +126,7 @@
                                      :rules="zd.sm.rules"
                                     :today="zd.sm.today"
                                     :disabled="zd.sm.disabled"
+                                    :required='zd.sm.required'
                                   ></bit-date>
                                 </template>
                                 <template v-if="zd.xslx == 'select'">
@@ -139,6 +141,7 @@
                                     :items="zd.sm.items"
                                     :itemText="zd.sm.itemText"
                                     :itemValue="zd.sm.itemValue"
+                                    :required='zd.sm.required'
                                   ></bit-select>
                                 </template>
                               </v-col>

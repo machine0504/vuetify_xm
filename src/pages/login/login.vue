@@ -25,6 +25,29 @@
 						></v-text-field>
 					</v-col>
 				</v-row>
+				<v-row v-if='isChongQing'>
+					<v-col cols="12" style="display:flex">
+						<v-text-field
+						dense
+						prepend-icon="mdi-whatsapp"
+						placeholder="请输入验证码"
+						color="#9575cd"
+						v-model="code"
+						:rules="Cardrules"
+						:maxlength="6"
+						:counter="6"
+						style="width:60%"
+						></v-text-field>
+						<v-btn
+						depressed
+						style="color:#fff"
+						:disabled="!check_phone || !canSendCode"
+						color="#64B5F6"
+						ripple
+						@click="sendCode"
+						>{{noteCodeText}}</v-btn>
+					</v-col>
+				</v-row>
 				<!-- <v-row>
 					<v-col cols="12">
 						<v-text-field prepend-icon="mdi-barcode-scan" v-model="imgcode" :rules="imgcodeRules" label="验证码" color="#9575cd">
@@ -40,8 +63,8 @@
 				<a :href="downUrl" download style="text-decoration: none; display: flex; align-items: center" v-if="!cordovash && downUrl">安卓app下载</a>
 				<v-btn text @click="forgetPassworld">忘记密码</v-btn>
 			</v-row>
-			<v-row class="mt-6" justify="center"><v-btn class="ma-2" ripple large min-width="250" color="#64B5F6" style="color:#fff" @click="testapi">登录</v-btn></v-row>
-			<v-row justify="center"><v-btn outlined color="#0099e1" ripple large min-width="250" center @click="dialog = true">其它登录方式</v-btn></v-row>
+			<v-row class="mt-6" justify="center"><v-btn class="ma-2" ripple large min-width="250" color="#64B5F6" style="color:#fff" @click="loginTab">登录</v-btn></v-row>
+			<v-row justify="center"  v-if='!isChongQing'><v-btn outlined color="#0099e1" ripple large min-width="250" center @click="dialog = true">其它登录方式</v-btn></v-row>
 			<v-dialog v-model="dialog" width="70%">
 				<v-card>
 					<!-- <v-card-actions>
@@ -67,11 +90,11 @@
 				<span>当前城市：</span>
 				<a
 					style="
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            color: #1976d2;
-          "
+						text-decoration: none;
+						display: flex;
+						align-items: center;
+						color: #1976d2;
+					"
 					@click="showOverlayCity"
 				>
 					{{ dqCity }}
@@ -83,7 +106,7 @@
 </template>
 <script>
 // import {http} from '@/common/http'
-import { loginApi } from '../../apis/login-login';
+import { loginApi,ChongQingLogin } from '../../apis/login-login';
 export default {
 	inject: ['showOverlayCity', 'hideOverlayCity'],
 	data() {
@@ -100,6 +123,8 @@ export default {
 			passwordRules: [v => !!v || '密码不能为空'],
 			imgcode: '',
 			imgcodeRules: [v => !!v || '验证码不能为空'],
+			Cardrules: [v => !!v || "验证码不能为空"],
+            code: "",
 			//接口返回参数
 			userid: 0,
 			cordovash: true,
@@ -109,7 +134,9 @@ export default {
 			//
 			versionType: window.baseConfig.versionType,
 			imgcodeuuid:'',
-			codeUrl: ''
+			codeUrl: '',
+            uuid:'',
+			noteCodeText: "点击获取", //获取验证码按钮的文字
 		};
 	},
 	created() {
@@ -127,7 +154,15 @@ export default {
 	computed: {
 		dqCity() {
 			return window.baseConfig.versionType;
-		}
+		},
+		//检查能否发送短信验证码
+		canSendCode() {
+		    return this.noteCodeText == "重新获取" || this.noteCodeText == "点击获取";
+		},
+		 //检查手机号是否输入正确或后台验证手机号是否能够注册
+		check_phone() {
+		     return /^1[3456789]\d{9}$/.test(this.username);
+        },
 	},
 	mounted() {
 		if (window.cordova) {
@@ -245,6 +280,80 @@ export default {
 		finger() {
 			this.$router.push('finger');
 		},
+		async loginTab(){
+			if( this.isChongQing){
+                this.chongQingLogin()
+			}else{
+                this.testapi()
+			}
+		},
+		async chongQingLogin(){
+			if (this.$refs.form.validate()){
+				await ChongQingLogin({
+					account: this.username,
+					password: this.password,
+					code:this.code,
+					uuid:this.uuid
+				}).then(async res=>{
+				   	//密码过期
+						if (JSON.parse(res).mes) {
+							await this.$confirm(JSON.parse(res).mes, [
+								{
+									text: '知道了',
+									onPress: async () => {
+										let deviceNo = localStorage.getItem('deviceNo');
+										let deviceType = localStorage.getItem('deviceType');
+										await this.$bit.storage.clear();
+										await this.$bit.session.clear();
+										await this.$bit.storage.setItem('deviceNo', deviceNo);
+										await this.$bit.storage.setItem('deviceType', deviceType);
+										await this.$bit.storage.setItem('isLogin', true);
+										await this.$bit.storage.setItem('isToken', JSON.parse(res).token);
+										let isLogin = Boolean(localStorage['isLogin']);
+										this.$store.commit('isLogin', isLogin);
+										this.$store.commit('isToken', JSON.parse(res).token);
+										//依据本地配置参数，跳转不同首页
+										//登陆之后 有目标路由就跳往目标路由
+										//获取用户信息
+										await this.$api.getGrInfo().then(async res => {
+											//存到vuex
+											res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+											await this.$store.commit('userInfo/set', res);
+											this.$router.push('/user/resetpassword');
+										});
+									}
+								}
+							]);
+						} else {
+							let deviceNo = localStorage.getItem('deviceNo');
+							let deviceType = localStorage.getItem('deviceType');
+							await this.$bit.storage.clear();
+							await this.$bit.session.clear();
+							await this.$bit.storage.setItem('deviceNo', deviceNo);
+							await this.$bit.storage.setItem('deviceType', deviceType);
+							await this.$bit.storage.setItem('isLogin', true);
+							await this.$bit.storage.setItem('isToken', JSON.parse(res).token);
+							let isLogin = Boolean(localStorage['isLogin']);
+							this.$store.commit('isLogin', isLogin);
+							this.$store.commit('isToken', JSON.parse(res).token);
+							//依据本地配置参数，跳转不同首页
+							//登陆之后 有目标路由就跳往目标路由
+							//获取用户信息
+							await this.$api.getGrInfo().then(async res => {
+								//存到vuex
+								res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+								await this.$store.commit('userInfo/set', res);
+								if (this.$route.query._id) {
+									this.userid = res.userid;
+									this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
+								} else {
+									this.$router.replace('/index');
+								}
+							});
+						}
+				})
+			}
+		},
 		async testapi() {
 			if (this.$refs.form.validate()) {
 				await loginApi({
@@ -325,7 +434,34 @@ export default {
 		getCodeFn() {
 			this.imgcodeuuid = this.$bit.uuid();
 			this.codeUrl = window.baseConfig.baseUrl + '/sys/login/getvalicode?imgcodeuuid=' + this.imgcodeuuid;
-		}
+		},
+		//重庆获取短信验证码
+		sendCode() {
+			if (this.noteCodeText == "重新获取" || this.noteCodeText == "点击获取") {
+				//倒计时
+				let num = 120;
+				this.noteCodeText = num + "秒";
+				this.timer = setInterval(() => {
+				--num;
+				if (num > 0) {
+					let numStr = num > 9 ? num + "" : "0" + num;
+					this.noteCodeText = numStr + "秒";
+				} else {
+					clearInterval(this.timer);
+					this.noteCodeText = "重新获取";
+				}
+				}, 1000);
+				this.$http
+				.post("/v1/user/sendVerificationCode", {
+					phone: this.username,
+					type:"wjmm"
+				})
+				.then(res => {
+					console.log(res);
+					this.uuid = res;
+				});
+		    }
+        },
 	}
 };
 </script>

@@ -12,3 +12,5 @@ export const getNoteCode = (data) => http.post('/v1/user/sendVerificationCode',d
 export const checkNoteCode = (data) => http.post('/v1/user/validateVerificationCode',data)
 //修改密码
 export const changePassworldApi = (data) => http.post('/v1/user/account/resetPasswordByPhone',data)
+
+export const ChongQingLogin = (data) => http.post('/sys/login/loginWithSMSCodeAndUsernameAndPass',{uuid:data.uuid,code:data.code,...{account:Vue.prototype.$bit.sm2EncryptionFn(data.account),password:Vue.prototype.$bit.sm2EncryptionFn(data.password)},...{DLSHI:window.dlshi?window.dlshi:'',DLQX:window.dlqx?window.dlqx:''}})
