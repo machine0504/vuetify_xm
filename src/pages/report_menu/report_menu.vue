@@ -9,12 +9,14 @@
       <table style="margin-top:10px;">
         <thead>
           <tr>
+			<th>序号</th>
             <th>报表名称</th>
             <th>操作</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="(item,index) in list" :key="index">
+			<td>{{item.xh}}</td>
             <td>{{item.name}}</td>
             <td style="width:150px;">
               <input type="button" @click="output(item.path)" value="查询" />
@@ -36,6 +38,7 @@ export default {
     return {
       list: [
         {
+			xh: 1,
 			name: "监管协议下全部楼栋信息",
 			path: "1.监管协议下楼栋信息",
 			param: "52133"
@@ -66,39 +69,46 @@ export default {
 		//   param: "1220"
 		// },
 		{
-          name: "商品房预售许可列表",
-		  path: "7.商品房预售许可列表",
-          param: "1210"
+			xh: 2,
+			name: "商品房预售许可列表",
+			path: "7.商品房预售许可列表",
+			param: "1210"
         },
         {
-          name: "商品房合同管理列表",
-		  path: "8.商品房合同管理列表",
-          param: "52131"
+			xh: 3,
+			name: "商品房合同管理列表",
+			path: "8.商品房合同管理列表",
+			param: "52131"
         },
 		{
-		  name: "单位汇总",
-		  path: "单位汇总",
-		  param: ""
+			xh: 4,
+			name: "单位汇总",
+			path: "单位汇总",
+			param: ""
 		},
 		{
-		  name: "项目汇总",
-		  path: "项目汇总",
-		  param: ""
+			xh: 5,
+			name: "项目汇总",
+			path: "项目汇总",
+			param: ""
 		},
 		{
-		  name: "业务统计",
-		  path: "业务统计",
-		  param: ""
+			xh: 6,
+			name: "业务统计",
+			path: "业务统计",
+			param: ""
 		},
 		{
-		  name: "住建部报表",
-		  path: "住建部报表",
-		  param: ""
+			xh: 7,
+			name: "住建部报表",
+			path: "住建部报表",
+			param: ""
 		},
 		{
-		  name: "任意查询",
-		  path: "任意查询",
-		  param: ""
+			xh: 8,
+			name: "任意查询",
+			path: "任意查询",
+			param: ""
 		}
       ],
       // link: "http://yancheng.bit-service.com:8082/ii-ui/export/downloadTableFile?parameter=",
