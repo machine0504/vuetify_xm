@@ -74,8 +74,32 @@ export default {
           name: "商品房合同管理列表",
 		  path: "8.商品房合同管理列表",
           param: "52131"
-        }
-		
+        },
+		{
+		  name: "单位汇总",
+		  path: "单位汇总",
+		  param: ""
+		},
+		{
+		  name: "项目汇总",
+		  path: "项目汇总",
+		  param: ""
+		},
+		{
+		  name: "业务统计",
+		  path: "业务统计",
+		  param: ""
+		},
+		{
+		  name: "住建部报表",
+		  path: "住建部报表",
+		  param: ""
+		},
+		{
+		  name: "任意查询",
+		  path: "任意查询",
+		  param: ""
+		}
       ],
       // link: "http://yancheng.bit-service.com:8082/ii-ui/export/downloadTableFile?parameter=",
       link:`${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`,
