@@ -4,9 +4,21 @@
 		<v-form ref="form_zjjg" lazy-validation>
 			<div class="bit-title">
 				<bit-title v-if="!notitle" :title="title"></bit-title>
-				<span class="tip-span">主动放弃资金监管,产生的资金纠纷,需要自行承担。为了您的资金安全,请进行资金监管。</span>
+				<span class="tip-span" style="color:#B71C1C">主动放弃资金监管,产生的资金纠纷,需要自行承担。为了您的资金安全,请进行资金监管。</span>
 			</div>
-			<template>
+			<bit-select
+				:items="zyzjjg"
+				itemText="text"
+				itemValue="value"
+				label="是否自愿接受资金监管"
+				@change="zjjgChange"
+				:required="true"
+				noDefault
+				:disabled="!canEdit()"
+				:rules="formRules.NOEmpty"
+				v-model="zjjgxzData"
+			></bit-select>
+			<template v-if="zjjgxz">
 				<div class="modules-content">
 					<v-card outlined>
 						<v-card-text class="pa-1 pb-3 pt-1">
@@ -37,6 +49,7 @@
 												suffix="万元"
 												v-model="data.zjjg.jgxx.cjjg"
 												:rules="required?formRules.NOEmpty:[]"
+												@blur="jgpd"
 											></bit-input-2>
 										</template>
 										<template v-else>
@@ -49,6 +62,7 @@
 												suffix="元"
 												v-model="data.zjjg.jgxx.cjjg"
 												:rules="required?formRules.NOEmpty:[]"
+												@blur="jgpd"
 											></bit-input>
 										</template>
 									</v-col>
@@ -189,6 +203,10 @@ export default {
 	components: {},
 	data() {
 		return {
+			//北海资金监管默认要选择方式
+			zjjgxz:false,
+			zjjgxzData:'',
+			//
 			show:false,
 			formRules,
 			nameExit,
@@ -198,10 +216,21 @@ export default {
 			required:false,
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
-			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
+			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy),
+			// 9.26
+			zyzjjg:[{ text: '自愿接受资金监管', value: '自愿接受资金监管' }, { text: '自愿放弃资金监管', value: '自愿放弃资金监管' }],
 		};
 	},
 	async created() {
+		if(this.data.zjjg.jgxx.cjjg){//判断用户是否已经填了监管信息 如若填了 则不展示下拉框选项 9.26 李祥 北海需求
+			this.zjjgxz=true
+			this.zjjgxzData='自愿接受资金监管'
+		}else{
+			this.zjjgxz=false
+			if(!this.canEdit()){
+				this.zjjgxzData='自愿放弃资金监管'
+			}
+		}
 		await this.getDwListByDwlb();
 		//await this.yhDataFn();
 		await this.ydDataFn();
@@ -211,6 +240,26 @@ export default {
 	watch: {},
 	mounted() {},
 	methods: {
+		//9.26 zjjg选择
+		jgpd(){
+			if(this.data.zjjg.jgxx.cjjg>this.data.yd_ql.syq[0].cjjg){
+				this.$confirm('监管金额不能大于成交价格!',[
+					{
+						text:'知道了',
+						onPress:()=>{
+							this.data.zjjg.jgxx.cjjg=''
+						}
+					}
+				])
+			}
+		},
+		zjjgChange(e){
+			if(e=='自愿接受资金监管'){
+				this.zjjgxz=true
+			}else{
+				this.zjjgxz=false
+			}
+		},
 		//获取资金监管银行
 		async getDwListByDwlb(){
 			await this.$loading.show();
