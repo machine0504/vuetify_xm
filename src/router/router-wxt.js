@@ -561,6 +561,15 @@ export default [ {
 			auth: true
 		}
 	},
+	//存量房资金监管报表
+	{
+		path: '/report_menu_clf',
+		name: 'report_menu_clf',
+		component: ( ) => import( '@/pages/report_menu/report_menu_clf' ),
+		meta: {
+			auth: true
+		}
+	},
 	//存量房资金监管买卖合同
 	{
 		path: '/fund_supervision',
