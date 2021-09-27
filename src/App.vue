@@ -37,7 +37,7 @@
 							/>
 							<v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon>
 						</v-btn>
-						<v-btn icon style="margin: 0 1px;" @click="()=>$router.push('/help/list')"><v-icon style="color: #fff;">mdi-help</v-icon></v-btn>
+						<v-btn icon style="margin: 0 1px;" @click="openqy"><v-icon style="color: #fff;">mdi-help</v-icon></v-btn>
 					<!--	<v-btn icon style="margin: 0 1px;" @click="window.openSdk()"><v-icon style="color: #fff;">客服系统</v-icon></v-btn>-->
 						<!-- <v-btn icon color="pink" style="margin: 0 1px;"><v-icon style="color: #fff;"></v-icon></v-btn> -->
 					</template>
@@ -268,7 +268,10 @@ export default {
 	},
 	methods: {
        
-
+		//打开七鱼
+		openqy(){
+			window.openSdk()
+		},
 		homeselect(data){
 			this.homedata=data
 			console.log(this.homedata)
