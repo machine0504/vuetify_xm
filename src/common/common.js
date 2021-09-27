@@ -66,20 +66,20 @@ const storage = {
 	}
 }
 
-const sm2EncryptionFn = (str)=>{
+const sm2EncryptionFn = ( str ) => {
 	/*eslint-disable*/
-	try{
+	try {
 		//let sm2Pubkey = session.getItem('sm2Pubkey');
 		let sm2Pubkey = '04d91a24a5239d6bd78068f8876f94153f64751d79c5135bca90da451bd425e23520a6e2ed9392b55c2fd0597820fae8e577c8f9cad79230cc92088c899342bc9f';
-    if(sm2Encrypt&&window.baseConfig.versionType.indexOf('重庆')!=-1){
-			return sm2Encrypt(str, sm2Pubkey, 1);
-		}else{
+		if ( sm2Encrypt && window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
+			return sm2Encrypt( str, sm2Pubkey, 1 );
+		} else {
 			return str;
-		}	
-	}catch(e){
-    return str
+		}
+	} catch ( e ) {
+		return str
 	}
-	
+
 }
 window.sm2EncryptionFn = sm2EncryptionFn;
 
@@ -1652,25 +1652,28 @@ const signature = async ( ywbh, grData ) => {
 /*324-新增人脸签名上传*/
 //20210922 人脸识别后无论成功还是失败也可继续
 
-const bitFaceFn = async(grInfo,opts,callBack)=>{
+const bitFaceFn = async ( grInfo, opts, callBack ) => {
 	window.bitPlugins.bitKyc( {
 		grqch: grInfo.grqch,
 		zjhm: grInfo.zjhm,
 		...opts
-	} ).then(res=>{
-		if ( res.msg == '活体核验成功' ){
+	} ).then( res => {
+		if ( res.msg == '活体核验成功' ) {
 			Vue.prototype.$message.success( '人体核验通过!' );
-			if(callBack){
-				callBack(res);
+			if ( callBack ) {
+				callBack( res );
 			}
 		}
-	}).catch(async err=>{
-		await Vue.prototype.$popPanel( '人脸识别未通过,补录现场照后可继续！', ( res) => {
-			if(callBack){
-				callBack({msg:'',cameraImage:res[0]});
+	} ).catch( async err => {
+		await Vue.prototype.$popPanel( '人脸识别未通过,补录现场照后可继续！', ( res ) => {
+			if ( callBack ) {
+				callBack( {
+					msg: '',
+					cameraImage: res[ 0 ]
+				} );
 			}
-		})
-	})
+		} )
+	} )
 }
 const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 	await document.activeElement.blur( );
@@ -1691,7 +1694,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 					} else {
 						opts = options;
 					}
-					bitFaceFn(grInfo,opts,async(res1)=>{
+					bitFaceFn( grInfo, opts, async ( res1 ) => {
 						Vue.prototype.$signature( {
 							ywbh: ywbh,
 							hddy: hddy
@@ -1719,7 +1722,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 							Vue.prototype.$loading.hide( );
 							reject( err );
 						} );
-					})
+					} )
 				} else {
 					Vue.prototype.$loading.hide( );
 					Vue.prototype.$confirm( '请在移动设备上完成人脸识别!004WXT', [ {
@@ -1789,7 +1792,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 									} else {
 										opts = options;
 									}
-									bitFaceFn(grInfo,opts,async(res1)=>{
+									bitFaceFn( grInfo, opts, async ( res1 ) => {
 										Vue.prototype.$signature( {
 											ywbh: ywbh,
 											hddy: hddy
@@ -1817,7 +1820,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 											Vue.prototype.$loading.hide( );
 											reject( err );
 										} );
-									})
+									} )
 								} else {
 									Vue.prototype.$loading.hide( );
 									Vue.prototype.$confirm( '请在移动设备上完成人脸识别!004WXT', [ {
@@ -1861,7 +1864,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 							} else {
 								opts = options;
 							}
-							bitFaceFn(grInfo,opts,async(res1)=>{
+							bitFaceFn( grInfo, opts, async ( res1 ) => {
 								Vue.prototype.$signature( {
 									ywbh: ywbh,
 									hddy: hddy
@@ -1889,7 +1892,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 									Vue.prototype.$loading.hide( );
 									reject( err );
 								} );
-							})
+							} )
 						} else {
 							Vue.prototype.$loading.hide( );
 							Vue.prototype.$confirm( '请在移动设备上完成人脸识别!004WXT', [ {
@@ -2236,7 +2239,6 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			//组装数据
 			modulesData.ywxh = ywxh;
 			modulesData.ywbh = ywbh;
-
 			if ( modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' ) {
 				modulesData.jd_ql.syq.forEach( val => {
 					val.cjjg = val.cjjg ? val.cjjg : modulesData.yd_ql.syq[ 0 ].cjjg;
@@ -2274,46 +2276,48 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			//限售
 			if ( !ywbh || ywbh == '' || ywbh == undefined || ywbh == null ) {
 				xszcFn( modulesData, hddy, async ( ) => {
-					//业务编号不存在时 为生成业务
-					//抵押 生成债务人
-					if ( hddy.llywmc.indexOf( '存量房' ) != -1 && hddy.hdczqllb == '抵押权' ) {
-						let hasZwr = false;
-						modulesData.yd_gr.forEach( yd => {
-							if ( yd.grlb.indexOf( '债务人' ) != -1 ) {
-								hasZwr = true;
-							}
-						} )
-						if ( !hasZwr ) {
-							console.log( '抵押 生成债务人' )
+					tdhzjgcfFn(modulesData, hddy,async()=>{
+						//业务编号不存在时 未生成业务
+						//抵押 生成债务人
+						if ( hddy.llywmc.indexOf( '存量房' ) != -1 && hddy.hdczqllb == '抵押权' ) {
+							let hasZwr = false;
 							modulesData.yd_gr.forEach( yd => {
-								if ( yd.qllb == '抵押权' && yd.grlb.indexOf( '抵押人' ) != -1 ) {
-									modulesData.yd_gr.push( {
-										qllb: '',
-										grlb: '债务人',
-										js: '债务人',
-										grqch: yd.grqch,
-										zjlb: yd.zjlb,
-										zjhm: yd.zjhm,
-										lxdh: yd.lxdh,
-										hj: yd.hj,
-										wxno: yd.wxno,
-										dz: yd.dz,
-										mz: yd.mz,
-										gj: yd.gj,
-										sshy: yd.sshy,
-										fzjg: yd.fzjg,
-									} );
+								if ( yd.grlb.indexOf( '债务人' ) != -1 ) {
+									hasZwr = true;
 								}
 							} )
+							if ( !hasZwr ) {
+								console.log( '抵押 生成债务人' )
+								modulesData.yd_gr.forEach( yd => {
+									if ( yd.qllb == '抵押权' && yd.grlb.indexOf( '抵押人' ) != -1 ) {
+										modulesData.yd_gr.push( {
+											qllb: '',
+											grlb: '债务人',
+											js: '债务人',
+											grqch: yd.grqch,
+											zjlb: yd.zjlb,
+											zjhm: yd.zjhm,
+											lxdh: yd.lxdh,
+											hj: yd.hj,
+											wxno: yd.wxno,
+											dz: yd.dz,
+											mz: yd.mz,
+											gj: yd.gj,
+											sshy: yd.sshy,
+											fzjg: yd.fzjg,
+										} );
+									}
+								} )
+							}
 						}
-					}
-					//保存
-					await Vue.prototype.$api.saveData( modulesData ).then( res => {
-						resolve( res );
-					} ).catch( err => {
-						Vue.prototype.$loading.hide( );
-						reject( err );
-					} );
+						//保存
+						await Vue.prototype.$api.saveData( modulesData ).then( res => {
+							resolve( res );
+						} ).catch( err => {
+							Vue.prototype.$loading.hide( );
+							reject( err );
+						} );
+					})	
 				} )
 			} else {
 				//保存
@@ -2449,6 +2453,96 @@ const gzfzcFn = ( grList, hddy, callback ) => {
 	}
 }
 
+//20210927 盐城的资金监管，预售许可，期房买卖，要加校验接口，查抵押和查封
+//资金监管：资金监管协议备案
+//预售许可：预售许可新建
+//期房买卖：期房买卖  期房买卖抵
+const tdhzjgcfFn = async ( modulesData, hddy, callback ) => {
+	if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+		let sfInterface = false;
+		let postData = {
+			dwqch:'',
+			zjlb:'',
+			zjhm:'',
+			bdcdyh:'',
+			zddm:''
+		};
+		let postHttpArr = [];
+		if(hddy.sjywmc.indexOf('资金监管协议备案')!=-1&&hddy.llywmc.indexOf('注销')==-1){
+			sfInterface = true;
+			for (let val of modulesData.jd_gr) {
+				if(val.js=='开发企业'){
+					postData.dwqch = val.dwqch;
+					postData.zjhm = val.zjhm;
+					postData.zjlb = val.zjlb;
+					break;
+				}
+			}
+			postData.zddm = modulesData.yd_f.zddm;
+			postHttpArr = modulesData.yd_f.zhlist.map(val=>{
+				return Vue.prototype.$api.tdhzjgc({...postData,...{bdcdyh:val.hlist[0].hdjdydm}}) 
+			})
+		}else if(hddy.sjywmc.indexOf('预售许可新建')!=-1&&hddy.llywmc.indexOf('注销')==-1){
+			sfInterface = true;
+			for (let val of modulesData.jd_gr) {
+				if(val.js=='开发企业'){
+					postData.dwqch = val.dwqch;
+					postData.zjhm = val.zjhm;
+					postData.zjlb = val.zjlb;
+					break;
+				}
+			}
+			postData.zddm = modulesData.jd_f.zddm;
+			postHttpArr = modulesData.jd_f.zhlist.map(val=>{
+				return Vue.prototype.$api.tdhzjgc({...postData,...{bdcdyh:val.hlist[0].hdjdydm}}) 
+			})
+		}else if(hddy.sjywmc.indexOf('期房买卖')!=-1&&hddy.llywmc.indexOf('注销')==-1){
+			sfInterface = true;
+			for (let val of modulesData.yd_gr) {
+				if(val.qllb==hddy.hdczqllb&&val.grlb == '出让方'){
+					postData.dwqch = val.dwqch;
+					postData.zjhm = val.zjhm;
+					postData.zjlb = val.zjlb;
+					break;
+				}
+			}
+			postData.zddm = modulesData.yd_f.zddm;
+			postHttpArr = modulesData.yd_f.zhlist.map(val=>{
+				return Vue.prototype.$api.tdhzjgc({...postData,...{bdcdyh:val.hlist[0].hdjdydm}}) 
+			})
+		}
+		if(sfInterface&&postHttpArr.length>0){
+			await Vue.prototype.$http.all(postHttpArr).then(res=>{
+				let canNext = true;
+				res.forEach(val=>{
+					if(!val.sfcf||val.sfcf!='否'||!val.sfdy||val.sfdy!='否'){
+						canNext = false;
+					}
+				})
+				if(canNext){
+					if(callback){
+						callback()
+					}
+				}else{
+					Vue.prototype.$loading.hide( );
+					Vue.prototype.$confirm( '存在查封或抵押,暂不能办理业务!', [ {
+						text: '知道了'
+					} ] );
+				}
+			}).catch(async err=>{
+				Vue.prototype.$loading.hide( );
+			})
+		}else{
+			if(callback){
+				callback()
+			}
+		}
+	}else{
+		if(callback){
+			callback()
+		}
+	}
+}
 
 //业务提交流程
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
@@ -3274,6 +3368,7 @@ export default {
 	signature,
 	bitFaceSignUpload,
 	ywConfirm,
+	tdhzjgcfFn,
 	saveFn,
 	submitFn,
 	dataValidateFn,
