@@ -81,17 +81,16 @@ export default {
     reset() {
       this.$refs.form.validate();
       if (this.$refs.form.validate()) {
-        this.$http.post('/v1/user/account/update/check',{
-          userCode:this.code,
-          type:'update'
-        }).then(res=>{
           this.$http.post('/v1/user/account/changePassword',{   
             "passwordold":this.oldpas,
-            "passwordnew":this.newpas
+            "passwordnew":this.newpas,
+            checkData:{
+              userCode:this.code,
+              type:'update'
+            }
           }).then(res1=>{
             this.$router.push('/login')
           })
-        })
       }
     },
     sendCode() {

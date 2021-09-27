@@ -179,14 +179,14 @@ export default {
     async goPage() {
       if (this.$refs.form.validate()) {
         if (this.passworld == this.passworldSet) {
-          await this.$http.post('/v1/user/account/forget/register/check',{
-            phoneNumByToken:this.mobilePhone,
-            userCode:this.noteCode,
-            type:'forget'
-          }).then(async res=>{
             await changePassworldApi({
               lxdh: this.mobilePhone,
               password: this.passworld,
+              checkData:{
+                phoneNumByToken:this.mobilePhone,
+                userCode:this.noteCode,
+                type:'forget'
+              }
             }).then(async (res1) => {
               this.$message.success("修改成功");
               // await this.$router.replace("/login");
@@ -218,7 +218,6 @@ export default {
                 });
               });
             });
-          })
         } else {
           this.$confirm("密码不一致,请检查!", [
             {
