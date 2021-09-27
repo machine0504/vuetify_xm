@@ -119,6 +119,10 @@ const xzqhByBdcdyh = async (data) => http.post('/v2/business/query/xzqhByBdcdyh'
 //动态页签字段
 const getDtyq = async (data) => http.get('/dtyq/getDtyq', { params: data, bitload: false });
 
+//盐城的资金监管，预售许可，期房买卖，要加校验接口，查抵押和查封
+const tdhzjgc = async (data) => http.post('/query/business/bdc/tdhzjgc', data, { bitload: false });
+
+
 
 export default {
 	getGrInfo,
@@ -159,5 +163,6 @@ export default {
 	getDwInfo,
 	queryDwListInfoByDwlb,
 	xzqhByBdcdyh,
-	getDtyq
+	getDtyq,
+	tdhzjgc
 }

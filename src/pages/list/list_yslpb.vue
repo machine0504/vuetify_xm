@@ -547,17 +547,19 @@ export default {
 				
 				console.log("data---------")
 				console.log(data)
-				 this.$loading.show();
-				 this.$api.saveData(data).then(async res => {
-						this.ywbh = res;
-						 this.$loading.show();
-						 // this.queryDetail(res);
-						// callback(); 
-						
-						this.$bit.router.push('/detailYuShou', { ywbh: res, ywxh: this.ywxh });
-					}).catch(async err => {
-						 this.$loading.hide();
-					});
+				this.$loading.show();
+				
+				console.log('申请的数据:',data)
+				await this.$bit.tdhzjgcfFn(data,this.ywdy.hddy,async ()=>{
+					await this.$api.saveData(data).then(async res => {
+							this.ywbh = res;
+							this.$loading.show();
+							this.$bit.router.push('/detailYuShou', { ywbh: res, ywxh: this.ywxh });
+						}).catch(async err => {
+							 this.$loading.hide();
+						});
+				})
+				
 			
 		},
 		

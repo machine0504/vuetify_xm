@@ -289,6 +289,7 @@ export default {
 		},
 		async chongQingLogin(){
 			if (this.$refs.form.validate()){
+				this.$loading.show()
 				await ChongQingLogin({
 					account: this.username,
 					password: this.password,
@@ -315,6 +316,7 @@ export default {
 										//依据本地配置参数，跳转不同首页
 										//登陆之后 有目标路由就跳往目标路由
 										//获取用户信息
+										this.$loading.show()
 										await this.$api.getGrInfo().then(async res => {
 											//存到vuex
 											res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
@@ -339,6 +341,7 @@ export default {
 							//依据本地配置参数，跳转不同首页
 							//登陆之后 有目标路由就跳往目标路由
 							//获取用户信息
+							this.$loading.show()
 							await this.$api.getGrInfo().then(async res => {
 								//存到vuex
 								res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
