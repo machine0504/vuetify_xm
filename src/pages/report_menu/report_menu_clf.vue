@@ -1,0 +1,285 @@
+<template>
+  <div class="table">
+    <div class="ymtable">
+      <div class="flex">
+        <bit-select noDefault label="监管银行" v-model="yh" :items="yhList" item-text="dickey" item-value="dickey" clearable></bit-select>
+        <bit-date label="开始时间" v-model="startTime" clearable :today="false"></bit-date>
+        <bit-date label="结束时间" v-model="endTime" clearable :today="false"></bit-date>
+      </div>
+      <table style="margin-top:10px;">
+        <thead>
+          <tr>
+            <th>报表名称</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(item,index) in list" :key="index">
+            <td>{{item.name}}</td>
+            <td style="width:150px;">
+              <input type="button" @click="output(item.param)" value="查询" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</template>
+
+<script>
+import bitSelect from '../../components/ui/bit-select/bit-select.vue'
+
+export default {
+  components: { bitSelect },
+  data() {
+    return {
+      list: [
+        {
+          name: "托管资金汇总表",
+          param: "52160"
+        },
+        {
+          name: "托管资金明细表",
+          param: ""
+        },
+
+        {
+          name: "托管子账号明细表（无余额）",
+          param: "52154"
+        },
+        {
+          name: "托管子账号明细表（有余额）",
+          param: "52159"
+        }
+
+      ],
+      link: `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`,
+      yhList: [
+        {
+          dickey: '江苏银行'
+        }
+      ],
+      yh: '',
+      startTime: "",
+      endTime: "",
+    }
+  },
+  watch: {
+    startTime(val, oldVal) {
+      if (this.endTime) {
+        if (new Date(val).getTime() > new Date(this.endTime).getTime()) {
+          this.$nextTick(() => {
+            this.startTime = oldVal
+            this.$confirm(`开始时间不能晚于结束时间!`, [{ text: '知道了' }]);
+          })
+        }
+      }
+    },
+    endTime(val, oldVal) {
+      if (this.startTime) {
+        if (new Date(val).getTime() < new Date(this.startTime).getTime()) {
+          this.$nextTick(() => {
+            this.endTime = oldVal
+            this.$confirm(`结束时间不能早于开始时间!`, [{ text: '知道了' }]);
+          })
+        }
+      }
+    }
+  },
+  mounted() {
+
+  },
+  methods: {
+    output(param) {
+      if (!param) {
+        this.$message.error("功能开发中!")
+        return
+      }
+      let a = document.createElement("a")
+      let str = this.link + param
+      if (this.startTime) {
+        str += `_kssj:${this.startTime}`
+      } else {
+        str += `_kssj:1970-01-01`
+      }
+      if (this.endTime) {
+        str += `_jssj:${this.endTime}`
+      } else {
+        str += `_jssj:${this.$bit.bitDateFormat(new Date()).slice(0, 10)}`
+      }
+      if (this.yh) {
+        str += `_jdyh:${this.yh}`
+      } else {
+        str += `_jdyh:`
+      }
+      a.setAttribute("href", str)
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+    }
+  }
+}
+</script>
+
+<style scoped>
+.page {
+  position: relative;
+}
+.content {
+  background-color: beige;
+  left: 40%;
+  position: fixed;
+  top: 30%;
+  width: 500px;
+  height: 450px;
+  z-index: 25;
+}
+.content input[type="button"] {
+  width: 70px;
+
+  background-color: rgb(50, 120, 180);
+
+  padding: 5px 20px;
+
+  letter-spacing: 5px;
+
+  color: #eee;
+}
+
+.content p {
+  margin-right: 20px;
+}
+
+.content input {
+  width: 150px;
+
+  padding: 5px 10px;
+
+  font-size: 14px;
+
+  border-radius: 4px;
+
+  outline: none;
+
+  border: 1px solid #aaa;
+}
+.add {
+  text-align: center;
+}
+
+.ymtable {
+  text-align: center;
+  width: 80%;
+}
+.table.ymtable table tr td a {
+  color: #369;
+  text-decoration: none;
+}
+.table .ymtable {
+  padding: 20px;
+}
+
+.table .ymtable table {
+  width: 80%;
+
+  border: 1px solid #ccc;
+
+  border-collapse: collapse;
+}
+
+.table .ymtable table tr td,
+.table .ymtable table tr th {
+  padding: 10px;
+
+  border: 1px solid #ccc;
+
+  text-align: center;
+
+  font-size: 14px;
+
+  line-height: 14px;
+}
+
+.table .ymtable table tr td a {
+  color: #369;
+
+  text-decoration: none;
+}
+
+.table .ymtable table .firstCol {
+  width: 50px;
+}
+.table {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 50px auto;
+  border-radius: 5px;
+}
+
+.table .add {
+  border-bottom: 1px solid #ccc;
+  padding: 20px;
+}
+
+.table .add label {
+  margin-right: 20px;
+}
+
+.table .add input {
+  width: 150px;
+
+  padding: 5px 10px;
+
+  font-size: 14px;
+
+  border-radius: 4px;
+
+  outline: none;
+
+  border: 1px solid #aaa;
+}
+
+.table .add input[type="button"] {
+  width: 70px;
+
+  background-color: rgb(50, 120, 180);
+
+  padding: 5px 20px;
+
+  letter-spacing: 5px;
+
+  color: #eee;
+}
+
+.table .add .xz {
+  margin-left: 50px;
+}
+.table .ymtable input[type="button"] {
+  width: 70px;
+
+  background-color: rgb(50, 120, 180);
+
+  padding: 5px 20px;
+
+  letter-spacing: 5px;
+
+  color: #eee;
+}
+.ymtable.page input[type="button"] {
+  width: 80px;
+
+  background-color: rgb(50, 120, 180);
+
+  padding: 5px 20px;
+
+  letter-spacing: 5px;
+
+  color: #eee;
+}
+.flex {
+  display: flex;
+  width: 80%;
+  justify-content: space-between;
+}
+</style>

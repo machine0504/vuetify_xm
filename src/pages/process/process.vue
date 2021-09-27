@@ -700,7 +700,7 @@ export default {
 				});
 				console.log(res.ywrz);
 				res.ywrz.forEach(val=>{
-					if(+val.zt == 1){
+					if(+val.zt == 1&&this.processData[this.getIndex(val.hdmc)]){
 						this.processData[this.getIndex(val.hdmc)].yjnr = val.yjnr+'';
 					}
 				})
