@@ -392,7 +392,7 @@ export default {
 
 					await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
 						if(res.type=='fail'){
-							this.$message.error(res.data)
+							this.$message.error(res.message)
 						}else{
 							this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
 							await this.$loading.hide();

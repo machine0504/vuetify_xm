@@ -3256,7 +3256,81 @@ const bitDateFormat = ( timestamp ) => {
 		return timestamp + '';
 	}
 }
+//参数列表  参数1 业务编号  参数2 该业务是否需要签字  参数3：调用电子签章签字之后的执行方法
+const  DianZiQianZi = async (qianziywbh,shifouqianzi,callback)=>{
+	//生成签字文件
+	await Vue.prototype.$api.queryhtpage({ ywbh:qianziywbh})
 
+	//需要签章的文件注入签章列表
+	await Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:qianziywbh,ywsfxyqz:'是'})
+
+	//查询是否有签章文件
+	await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:qianziywbh}).then(async qianzhang=>{
+		Vue.prototype.$loading.show()
+		let qianzhangdata = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:qianziywbh})
+		if(qianzhang.isExist&&qianzhangdata.type=='fail'){
+			//判断是否签章成果
+			if(qianzhang.signData.isFinish){
+				//如果签章成果下载签章文件
+				await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{ywbh:qianziywbh},{bitload:false})
+
+				//更新企业key的状态
+				await Vue.prototype.$http.post('/jgdzqz/update/data',{ywbh:qianziywbh})
+			}
+		}
+		
+		//判断是否签章成功
+		await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:qianziywbh}).then(rest=>{
+			Vue.prototype.$loading.show()
+			if(rest.type=='fail'){
+				Vue.prototype.$message.error(rest.message)
+			}else{
+				//判断是否签字  
+				if(shifouqianzi){
+					//上传需要电子签字的文件
+					Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:qianziywbh,signusertype:1}).then(async res=>{
+						//保存需要签字文件的id
+						await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:qianziywbh,flowId:res.flowId})
+						//判断是否需要第三方的签字
+						if(res.isJumpOther){
+							//在需要第三方签字的情况下  先判断是否签字完成  
+							if(res.isFinish){
+								Vue.prototype.$loading.show()
+								await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{ywbh:qianziywbh},{bitload:false})
+								Vue.prototype.$loading.show()
+								if(callback){
+									callback()
+								}
+							}else{
+								let shareConfig={
+									config1: `前往签字确认页面:`,
+									config2: '有待签署的文件',
+									config11: '业务编号:',
+									config22: qianziywbh,
+									config3: `请所有相关参与人员扫码签字`
+									}
+								Vue.prototype.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${qianziywbh}`,false)
+							}
+						}else{
+							Vue.prototype.$loading.show()
+							await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{ywbh:qianziywbh},{bitload:false})
+							Vue.prototype.$loading.show()
+							if(callback){
+								callback()
+							}
+						}
+						
+					})
+				}else{
+					if(callback){
+						callback()
+					}
+				}
+				
+			}
+		})
+	})
+}
 //扫码验证扫码人信息，并提示
 const scanValidateFn = async ( hddy, autofill ) => {
 	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
@@ -3386,5 +3460,6 @@ export default {
 	bitMath,
 	canEditFn2,
 	bitDateFormat,
-	scanValidateFn
+	scanValidateFn,
+	DianZiQianZi
 }
