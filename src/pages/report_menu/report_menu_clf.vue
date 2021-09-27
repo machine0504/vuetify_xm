@@ -54,6 +54,7 @@ export default {
 
       ],
       link: `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`,
+      // link: `http://gznftz.natappfree.cc/ii-ui/export/downloadTableFile?parameter=`,
       yhList: [
         {
           dickey: '江苏银行'
