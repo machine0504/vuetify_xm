@@ -165,6 +165,7 @@ export default {
     
   }),
   created() {
+    console.log(window)
     if (window.baseConfig.versionType.indexOf("盐城") !== -1) {
       let items = [
         // {
