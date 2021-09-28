@@ -13,16 +13,16 @@
 					<v-tab :value="1">2.开发企业</v-tab>
 					<v-tab :value="2">3.项目</v-tab>
 					<v-tab :value="3">4.宗地</v-tab>
-					<v-tab :value="4">4.幢</v-tab>
-					<v-tab :value="5">5.建设进度情况</v-tab>
-					<v-tab :value="6">6.价格备案情况</v-tab>
-					<v-tab :value="7">7.自留房源</v-tab>
-					<v-tab :value="8">8.销售方式</v-tab>
-					<v-tab :value="9">9.抵押情况</v-tab>
-					<v-tab :value="10">10.预售资金监管</v-tab>
-					<v-tab :value="11">11.物业服务</v-tab>
-					<v-tab :value="12">12.预售行为承诺</v-tab>
-					<v-tab :value="13">13.附件</v-tab>
+					<v-tab :value="4">5.幢</v-tab>
+					<v-tab :value="5">6.建设进度情况</v-tab>
+					<v-tab :value="6">7.价格备案情况</v-tab>
+					<v-tab :value="7">8.自留房源</v-tab>
+					<v-tab :value="8">9.销售方式</v-tab>
+					<v-tab :value="9">10.抵押情况</v-tab>
+					<v-tab :value="10">11.预售资金监管</v-tab>
+					<v-tab :value="11">12.物业服务</v-tab>
+					<v-tab :value="12">13.预售行为承诺</v-tab>
+					<v-tab :value="13">14.附件</v-tab>
 					
 				</v-tabs>
 			</div>
@@ -241,7 +241,7 @@ export default {
 			zjlbData:[],
 			canEdit:true,
 
-			fujianshowbox:'false'
+			fujianshowbox:false
 		}
 	},
 	async mounted(){
@@ -392,7 +392,8 @@ export default {
 
 					await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
 						if(res.type=='fail'){
-							this.$message.error(res.message)
+							this.$loading.hide()
+							this.$confirm(res.message,[{text:'知道了'}]);
 						}else{
 							this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
 							await this.$loading.hide();

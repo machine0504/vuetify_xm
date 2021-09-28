@@ -26,7 +26,7 @@
 						详情
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
-					<v-btn v-else class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="qianzi(item)">
+					<v-btn v-else  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="qianzi(item)">
 						签章
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>

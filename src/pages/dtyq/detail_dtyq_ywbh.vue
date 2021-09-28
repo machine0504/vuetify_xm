@@ -345,9 +345,16 @@ export default {
                         })
                       }
                       else{
+                          
                           let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
-                          items.unshift({dickey: "无",dicvalue:'无'})
-                          zd.sm.items = items
+                          if(zd.sm.zd!='boolean'){
+                               items.unshift({dickey: "无",dicvalue:'无'})
+                               zd.sm.items = items
+                          }else{
+                              
+                               zd.sm.items = items
+                          }
+                         
                       }
                     }catch(e){}
                   }else if(zd.sm.items && zd.sm.items.length > 0){
@@ -668,7 +675,8 @@ export default {
           await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
             this.$loading.show()
             if(res.type=='fail'){
-                this.$message.error(res.message)
+                this.$loading.hide()
+                this.$confirm(res.message,[{text:'知道了'}]);
             }else{
                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                   await this.$loading.hide();
