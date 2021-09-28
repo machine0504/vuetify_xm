@@ -201,7 +201,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import './pdfh5.css';
+@import '../../pages/pdfView/pdfh5.css';
     .xuanfu{
         z-index:20;
         position: absolute;
