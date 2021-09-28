@@ -184,6 +184,7 @@ export default {
                 }else{
                     this.wyfwqy.dwqch = res.data.YWXX.QYMC;
                     this.wyfwqy.zjhm = res.data.YWXX.TYSHXYDM;
+                    this.$forceUpdate();
                 }
             })
         },

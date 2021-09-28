@@ -13,7 +13,16 @@
                         <div class='img-title' :class="{background_none:index!=showactive}" @click='showImgArr(index)'>{{img.wjmc}}</div>
                         <div class='imgsrc-box' :class="{height_none:index!=showactive}">
                             <div class='img-contnet' v-for='(imgsrc,indext) in img.uploadList' :key="indext+'imgsrc'">
-                                <img  :class="{border_light:imgsrc.zjlj==showImgObj.zjlj}"  @click='showImgItem(imgsrc)' :src='imgsrc.zjlj' />
+                                <img  v-if="
+                                      $bit
+                                        .returnImgUrl(imgsrc)
+                                        .substring($bit.returnImgUrl(imgsrc).length - 3) == 'pdf'
+                                    "
+                                     src="../../assets/Pdf.png"
+                                     :class="{border_light:imgsrc.zjlj==showImgObj.zjlj}"
+                                     @click="showImgItem(imgsrc,'pdf')"
+                                    >
+                                <img v-else  :class="{border_light:imgsrc.zjlj==showImgObj.zjlj}"  @click="showImgItem(imgsrc,'img')" :src='imgsrc.zjlj' />
                             </div>
                         </div>
                            
@@ -22,10 +31,15 @@
                 </div>
             </div>
             <div  @mousedown="move" class='xuanfu-content-right'>
-                <div id='showimg' @mousewheel="imgfangda" @mousedown.stop="moveimg" class='right-img-box'>
+                <div v-if="showimgOrPDF=='img'" id='showimg' @mousewheel="imgfangda" @mousedown.stop="moveimg" class='right-img-box'>
                      <img    :src='showImgObj.zjlj' />
                 </div>
-               
+                <div v-if="showimgOrPDF=='pdf'" >
+                    <div class="dialog-img" ref="pdfbox">
+                        <div v-show='showpdf'>PDF正在加载当中</div>
+                        <div v-show='!showpdf' :id="`demo_${uuid}`"></div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -33,6 +47,8 @@
 
 
 <script>
+import Pdfh5 from 'pdfh5';
+import axios from 'axios';
 export default {
     name:'xuanfukuang',
     props:{
@@ -51,9 +67,7 @@ export default {
     },
     watch:{
         showbox:function(){
-           
                 this.activecontent = this.showbox
-            
         },
     },
     data(){
@@ -64,6 +78,10 @@ export default {
 
             showHeight:300,
             showwidth:300,
+            showimgOrPDF:'img',
+            uuid:this.$bit.uuid(),
+
+            showpdf:true,
         }
     },
     methods:{
@@ -123,16 +141,31 @@ export default {
             
         },
 
-        showImgItem(item){
+        showImgItem(item,str){
             if( this.showImgObj.zjlj==item.zjlj ){
 
             }else{
+                this.showimgOrPDF = str
+                if(str=='pdf'){
+                    this.showpdf = true
+                    axios.get(  window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`, {
+                        responseType: 'arraybuffer'
+                    }).then(res => {
+                        this.showpdf = false
+                        this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+                            data: res.data
+                        });
+                    });
+                }
                 this.showImgObj = item
                 this.showHeight = 300
-                 this.showwidth =300
+                this.showwidth =300
             }
             
         },
+        
+        
+
         imgfangda(e){
         
             let y =  e.deltaY>0 ? '向下' : '向上'
@@ -159,6 +192,8 @@ export default {
             }
         },
         emitclick(){
+            this.showactive = 0
+            this.showImgObj = {}
             this.$emit('cancelShowfujian')
         },
     }
@@ -166,6 +201,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+@import './pdfh5.css';
     .xuanfu{
         z-index:20;
         position: absolute;
@@ -287,5 +323,10 @@ export default {
     }
     .border_light{
           border: 2px solid #009688 !important;
+    }
+    .dialog-img{
+     ::v-deep img{
+             pointer-events:none;
+        }
     }
 </style>
