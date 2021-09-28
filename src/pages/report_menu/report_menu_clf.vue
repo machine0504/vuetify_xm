@@ -9,7 +9,8 @@
         </div>
         <div class="flex">
           <bit-input label="坐落" v-model="zl"></bit-input>
-          <bit-input label="姓名" v-model="xm"></bit-input>
+          <bit-input label="出卖方" v-model="zmf"></bit-input>
+          <bit-input label="买受方" v-model="msf"></bit-input>
           <bit-input label="托管协议编号" v-model="xybh"></bit-input>
         </div>
       </div>
@@ -72,7 +73,8 @@ export default {
       startTime: "",
       endTime: "",
       zl: '',
-      xm: '',
+      zmf: '',
+      msf: '',
       xybh: ''
     }
   },
@@ -133,10 +135,15 @@ export default {
       } else {
         str += `_zl:`
       }
-      if (this.xm) {
-        str += `_xm:${this.xm}`
+      if (this.msf) {
+        str += `_msf:${this.msf}`
       } else {
-        str += `_xm:`
+        str += `_msf:`
+      }
+      if (this.zmf) {
+        str += `_zmf:${this.zmf}`
+      } else {
+        str += `_zmf:`
       }
       if (this.xybh) {
         str += `_xybh:${this.xybh}`
