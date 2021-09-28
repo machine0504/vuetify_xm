@@ -290,8 +290,13 @@ export default {
                       }
                       else{
                           let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
-                          items.unshift({dickey: "无",dicvalue:'无'})
-                          zd.sm.items = items
+                          if(zd.sm.zd!='boolean'){
+                               items.unshift({dickey: "无",dicvalue:'无'})
+                               zd.sm.items = items
+                          }else{
+                             
+                               zd.sm.items = items
+                          }
                       }
                     }catch(e){
                       console.log(zd)

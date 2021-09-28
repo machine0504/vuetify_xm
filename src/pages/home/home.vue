@@ -152,7 +152,7 @@
 			  align="center"
 			  justify="center"
 			  md="2"
-			  v-if="listshow && grInfo.dwinfo && grInfo.dwinfo.dwlb=='开发企业'"
+			  v-if="listshow && grInfo.dwinfo && grInfo.dwinfo.dwlb=='开发企业'&&versionType.indexOf('重庆')==-1"
 			  @click="myyslist"
 			>
 			  <v-img
@@ -487,7 +487,7 @@ export default {
       let dqgr=JSON.parse(localStorage.getItem('_userinfo')).grqch
       this.$emit('dqdata',dqjs,dqgr)
       //马鞍山没有交房即办证 20210703 张永胜
-      if(this.versionType.indexOf('马鞍山')!=-1){
+      if(this.versionType.indexOf('马鞍山')!=-1||this.versionType.indexOf('重庆')!=-1){
         this.xfApply=false
       }else{
         this.xfApply=true
@@ -541,7 +541,7 @@ export default {
   methods: {
     confirmFunc(){
       //弹出 提醒用户去查看房屋
-      if(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('有房家庭')!=-1){
+      if(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('有房家庭')!=-1&&this.versionType.indexOf('重庆')==-1){
         if(sessionStorage.getItem('confrimHouse')!='1'||sessionStorage.getItem('confrimHouse')==null){
           sessionStorage.setItem('confrimHouse','1')
           this.$confirm("是否需要查看您的房屋信息?", [
@@ -815,11 +815,21 @@ export default {
               });
               let testdata=[]
               homedata.forEach(v=>{
+                console.log(v)
                 if(v.data.length>0){
                   testdata.push(v)
                 }
               })
-              console.log(homedata);
+              //2021/09/14 重庆用户让将住建菜单只保留其他
+              if(this.isChongQing){
+                let chongqingarr = []
+                  testdata.forEach(item=>{
+                    if(item.name =='其它') {
+                      chongqingarr.push(item)
+                    }
+                  })
+                testdata = chongqingarr
+              }
               this.$emit("homedata", testdata);
               // this.inite();
             });
@@ -984,15 +994,26 @@ export default {
                 "文档新建-审核"
               ];
             }else{
-               menuarr = [
-                "期房买卖抵(买卖)",
-                "期房买卖",
-                "现房买卖",
-                "现房买卖抵(买卖)",
-                "在建工程抵押",
-                "文档新建-填写",
-                "文档新建-审核"
-              ];
+              //9.28 重庆开发企业按照李祥要求展示
+              if(this.versionType.indexOf('重庆')!=-1){
+                menuarr=[
+                  "价格会商",
+                  "进度勘察",
+                  "项目管理",
+                  "业务签章",
+                  "预售方案",
+                ]
+              }else{
+                menuarr = [
+                  "期房买卖抵(买卖)",
+                  "期房买卖",
+                  "现房买卖",
+                  "现房买卖抵(买卖)",
+                  "在建工程抵押",
+                  "文档新建-填写",
+                  "文档新建-审核"
+                ];
+              }
             }
               this.typeArray = showMenu(
                 menuarr,
