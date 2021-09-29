@@ -3,7 +3,7 @@
         <iframe width="100%" :src='this.href' height="100%" v-if='isChongQing'>
 
         </iframe>
-        <div v-if='!isChongQing' class="result-area" ref="resultRef">
+        <div class="result-area" ref="resultRef">
 				<v-data-table
 				class="bit-table-2"
 				ref="bitTable2Ref"
@@ -19,11 +19,11 @@
 		
 				>
 				<!-- 操作 -->
-				<template v-slot:item.signUrl="{ item }">
-					<span style="width: 0 !important;">
-                        <a :href="item.signUrl">点击前往签字页面</a>
+				<template v-slot:item.btns="{ item }">
+					<span style="width: 0 !important;" v-if="$bit.deviceType!='PC'">
+                        <a :href="item.signUrl">点击前往签字/签章页面</a>
                     </span>
-					
+                    <v-btn v-else @click='qianzi(item.signUrl)'>点击前往签字/签章页面</v-btn>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
 				<template v-slot:no-data>
@@ -42,6 +42,7 @@ export default {
     name:'qianziiframe',
     data(){
         return {
+            resultRefH:0,
             ywbh:'',
             isLoad:true,
             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -51,8 +52,9 @@ export default {
             headers:[
                 { text: '姓名', align: 'center', value: 'userName' },
                 { text: '电话号码', align: 'center', value: 'userNumber' },
-                { text: '签字链接', align: 'center', value: 'signUrl' },
-            ]
+                { text: '签字链接', align: 'center', value: 'btns' },
+            ],
+            signusertype:''
         }
     },
     mounted(){
@@ -60,7 +62,10 @@ export default {
         this.ywbh = this.$route.query.ywbh
         this.$loading.show()
         let isshow = false
-        this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh}).then(res=>{
+        if(this.$route.query.signusertype){
+            this.signusertype = this.$route.query.signusertype
+        }
+        this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:this.signusertype}).then(res=>{
            let qianziArr = res.signUrlData
            this.listData = res.signUrlData
            qianziArr.forEach(item=>{
@@ -77,6 +82,11 @@ export default {
            }
         })
     },
+    methods:{
+        qianzi(src){
+            window.open(src)
+        }
+    }
 }
 </script>
 
