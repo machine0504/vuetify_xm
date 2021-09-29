@@ -39,8 +39,16 @@
 					 @click="huitui">
 						回退
 					</v-btn>
-					<v-btn  color="blue lighten-4" rounded @click="tijiao">
+					<v-btn  v-if="ShowTiJiao"    color="blue lighten-4" rounded @click="tijiao">
 						提交
+					</v-btn>
+					<v-btn
+					    v-else
+						color="blue lighten-4" rounded 
+						@click='tijiao'
+                        
+					>
+					   签字/签章
 					</v-btn>
 			</v-card-actions>
             </v-card>
@@ -102,13 +110,23 @@ export default {
             showdio:false,
 
             grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
+
+            ShowTiJiao:true,
         }
     },
     
     methods:{
         async refresh() {
             this.$loading.show()
-             await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
+            await this.$api.queryhtpage({ywbh:this.ywbh})
+            let rest = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
+                    {ywbh:this.ywbh,addParentFileNum:['5643'],keyWord:'5643_现场勘察人01',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
+            
+            if(!rest.isFinish){
+                this.ShowTiJiao = false
+			}
+
+            await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                     this.$loading.hide()
                     res.jd_f.zhlist.forEach(item=>{
                         this.xcqksm = item.xcqksm 

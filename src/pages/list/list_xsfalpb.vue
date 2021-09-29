@@ -162,7 +162,7 @@ export default {
             data.hd={}
             data.ywbh = '';
             data.ywxh = this.$route.query.ywxh;
-            data.hd.ywxlxh =  this.$route.query.ywxh;
+            data.hd.ywxlxh =  41141;
 
          
             let zxharr = []
