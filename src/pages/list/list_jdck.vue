@@ -151,7 +151,7 @@ export default {
             jghsobj.hd={}
             jghsobj.ywbh = '';
             jghsobj.ywxh = this.$route.query.ywxh;
-            jghsobj.hd.ywxlxh =  this.$route.query.ywxh;
+            jghsobj.hd.ywxlxh =  21511;
             let ywbharr = []
             let zhuanghao = []
            

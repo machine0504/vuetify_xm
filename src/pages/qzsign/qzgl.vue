@@ -22,11 +22,11 @@
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
 					<span style="width: 0 !important;"></span>
-					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" v-if='!isChongQing' color="primary" @click="detail(item)">
+					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" v-if='false' color="primary" @click="detail(item)">
 						详情
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
-					<v-btn v-else  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="qianzi(item)">
+					<v-btn   class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="qianzi(item)">
 						签章
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>

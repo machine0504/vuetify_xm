@@ -103,9 +103,18 @@
 					 @click="huitui(click_item)">
 						回退
 					</v-btn>
-					<v-btn  color="blue lighten-4" rounded @click="tijiao(click_item)">
+					<v-btn  v-if="ShowTiJiao"    color="blue lighten-4" rounded @click="tijiao(click_item)">
 						提交
 					</v-btn>
+					<v-btn
+					    v-else
+						color="blue lighten-4" rounded 
+						@click='qianZiQianZhang(click_item)'
+					>
+					   签字/签章
+					</v-btn>
+				
+					
 				</v-card-actions>
 			</v-card>
 		</v-dialog>
@@ -196,7 +205,9 @@
 				{ywxh:21134,
 				addParentFileNum:['3483','5638'],
 				keyWord:'3483_批准人,5638_预售方案监管部门盖章'},
-			]
+			],
+
+			ShowTiJiao:true,
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -263,11 +274,14 @@
 			},
 			//提交  
 			async tijiao(item) {
+				
+				if(this.ywxh==21417){
+					this.$loading.show()
+                    await this.$api.queryhtpage({ywbh:item.ywbh})
+				}
+
 				//这里加一个预售许可受理步骤的特殊提交
-				  if(this.ywxh==21417){
-                       await this.$api.queryhtpage({ywbh:item.ywbh})
-				  }
-				  if(this.ywxh==15782){
+				if(this.ywxh==15782){
                     if(this.$refs.form.validate()){
 						this.$loading.show()
                         this.$api.submitData({hdxh:this.ywxh,bz:this.ysxkzbz,jyywzmzshm:this.ysxkzh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
@@ -282,30 +296,36 @@
 					}else{
 					    this.$message.error('意见内容和预售许可证号不能为空')
 					}
-				  }else if(this.ywxh=='21418'||this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21132'||this.ywxh=='21133'||this.ywxh=='21134'){
-					  this.$loading.show()
-					  let qianzhangobj = {}
-					  this.qianzhangkeywordArr.forEach(item=>{
-						  if(item.ywxh==this.ywxh){
-							  qianzhangobj = item
-						  }
-					  })
-					  qianziqianzhang(item.ywbh,qianzhangobj.addParentFileNum,qianzhangobj.keyWord,()=>{
-						  this.$loading.show()
-						  this.$api.submitData({hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
-							this.$loading.show()
-							this.dialog = false
-							//这里等待0.5秒  让后台流程代码走完再刷新列表
-							setTimeout(() => {
-								this.searchFn()
-							}, 500);
-							this.$message.success('审核成功')
+					//重庆需要签字签章的页面
+				}else if(this.ywxh=='21418'||this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21132'||this.ywxh=='21133'||this.ywxh=='21134'){
+					if(this.yjnr==''||this.yjnr==null){
+						this.$message.error('意见内容不能为空')
+					}else{
+						this.$loading.show()
+						let qianzhangobj = {}
+						this.qianzhangkeywordArr.forEach(item=>{
+							if(item.ywxh==this.ywxh){
+								qianzhangobj = item
+							}
 						})
-					  })
-				  }
-				  else{
+						qianziqianzhang(item.ywbh,qianzhangobj.addParentFileNum,qianzhangobj.keyWord,()=>{
+							this.$loading.show()
+							this.$api.submitData({hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
+								this.$loading.show()
+								this.dialog = false
+								//这里等待0.5秒  让后台流程代码走完再刷新列表
+								setTimeout(() => {
+									this.searchFn()
+								}, 500);
+								this.$message.success('审核成功')
+							})
+						})
+					}
+					
+				} //普通的提交页面
+				else{
 					if(this.yjnr!=''&&this.yjnr!=null){
-						    this.$loading.show()
+						this.$loading.show()
 						this.$api.submitData({hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
 							this.$loading.show()
 							this.dialog = false
@@ -318,11 +338,23 @@
 					}else{
 						this.$message.error('意见内容不能为空')
 					}
-				  }
+				}
                  
                   
             },
 			
+			//签章点击方法
+			qianZiQianZhang(item){
+				this.$loading.show()
+				let qianzhangobj = {}
+				this.qianzhangkeywordArr.forEach(item=>{
+					if(item.ywxh==this.ywxh){
+						qianzhangobj = item
+					}
+				})
+				qianziqianzhang(item.ywbh,qianzhangobj.addParentFileNum,qianzhangobj.keyWord,()=>{
+				})
+			},
 			//回退
 			huitui(item) {
 				if(this.yjnr!=''&&this.yjnr!=null){
@@ -339,7 +371,51 @@
                   }
 			},
       
-			// 详情
+		
+
+    //业务日志
+    goYwrz(item) {
+        this.$router.push(`/ctt/yw/pubyw/process?ywxh=${item.ywxh}&ywbh=${item.ywbh}`)
+    },
+
+    //打开审批对话框，数据预处理
+    async shenpi(item) {
+		this.ShowTiJiao = true
+		this.submitywbh = item.ywbh
+		if(this.ywxh=='21416'){
+			this.showsubmitbox = true
+			return false
+		}
+		if(this.ywxh=='21517'){
+			this.showsubmitJD = true
+			return false
+		}
+
+        //这里是重庆特殊的提交方案  判断签名签字是否完成 没完成则显示签名/签章按钮
+	    if(this.ywxh=='21418'||this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21132'||this.ywxh=='21133'||this.ywxh=='21134'){
+          this.$loading.show()
+		  let grInfo = JSON.parse(localStorage.getItem("_userinfo"))  
+		  let qianzhangobj = {}
+		  this.qianzhangkeywordArr.forEach(item=>{
+				if(item.ywxh==this.ywxh){
+					qianzhangobj = item
+				}
+			})
+		   await this.$api.queryhtpage({ywbh:item.ywbh})
+		   let tongyi = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
+                            {ywbh:item.ywbh,addParentFileNum:qianzhangobj.addParentFileNum,keyWord:qianzhangobj.keyWord,
+                              addUserNum:grInfo.zjhm,addUserName:grInfo.grqch,addUserPhone:grInfo.lxdh})
+			if(!tongyi.isFinish){
+                this.ShowTiJiao = false
+			}
+		} 
+
+        this.yjnr = null;
+        this.click_item = item;
+        this.dialog = true;
+    },
+
+		// 详情
         async detail(item) {
             if(item.llywmc.indexOf('测绘成果备案新建') != -1){
                 this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.hddyxh });
@@ -406,28 +482,6 @@
                 }
             }
         },
-
-    //业务日志
-    goYwrz(item) {
-        this.$router.push(`/ctt/yw/pubyw/process?ywxh=${item.ywxh}&ywbh=${item.ywbh}`)
-    },
-
-    //打开审批对话框，数据预处理
-    shenpi(item) {
-		this.submitywbh = item.ywbh
-		if(this.ywxh=='21416'){
-			this.showsubmitbox = true
-			return false
-		}
-		if(this.ywxh=='21517'){
-			this.showsubmitJD = true
-			return false
-		}
-	
-        this.yjnr = null;
-        this.click_item = item;
-        this.dialog = true;
-    }
     }
 }
 </script>
