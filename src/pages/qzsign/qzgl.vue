@@ -43,7 +43,40 @@
 			</div>
 		</div>
 
-	
+		<v-dialog  v-model="dialog_xiazai" max-width="290">
+			<v-card>
+				<v-card-title class="headline" style="font-size: 30px;color:#929191;">请复制链接使用浏览器打开签章</v-card-title>
+				<v-card-text>
+				<!-- {{allurl}} -->
+				<v-textarea
+					solo
+					name="input-7-4"
+					label="Solo textarea"
+					:value="allurl"
+					id="form_tone"
+				></v-textarea>
+					<!-- <input style="display: none;" type="text" value="form_tone" id="form_tone"> -->
+				</v-card-text>
+				<v-card-actions>
+				<v-spacer></v-spacer>
+				<v-btn
+					color="green darken-1"
+					text
+					@click="copy"
+				>
+					复制
+				</v-btn>
+			
+				<v-btn
+					color="green darken-1"
+					text
+					@click="dialog_xiazai = false"
+				>
+					取消
+				</v-btn>
+				</v-card-actions>
+			</v-card>
+		</v-dialog>
 	</div>
 </template>
 
@@ -66,9 +99,10 @@ export default {
 			isTongLing: window.baseConfig.versionType.indexOf('铜陵')!=-1,
 		    grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 
-
+            allurl:'',
 			QianZiLianJie:'',
 			showQianzhang:true,
+			dialog_xiazai:false
 		};
 	},
 	created() {
@@ -115,13 +149,13 @@ export default {
 								people.signUrlData.forEach(item=>{
 									if(item.userNumber == this.grInfo.zjhm){
 										isshow =true
-										this.QianZiLianJie = item.signUrl
+										this.allurl = item.signUrl
 									}
 								})
 								if(isshow){
 									//铜陵展示签字链接
 									if(this.isTongLing){
-										window.open(this.QianZiLianJie)
+									this.dialog_xiazai = true
 									}else{
                                         this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
 									}
@@ -139,13 +173,13 @@ export default {
 								people.signUrlData.forEach(item=>{
 									if(item.userNumber == this.grInfo.zjhm){
 										isshow =true
-										this.QianZiLianJie = item.signUrl
+										this.allurl = item.signUrl
 									}
 								})
 								if(isshow){
 									if(this.isTongLing){
 										
-										window.open(this.QianZiLianJie)
+									this.dialog_xiazai = true
 									}else{
                                         this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
 									}
@@ -161,12 +195,13 @@ export default {
 									people.signUrlData.forEach(item=>{
 										if(item.userNumber == this.grInfo.zjhm){
 											isshow =true
-											this.QianZiLianJie = item.signUrl
+											this.allurl = item.signUrl
 										}
 									})
 									if(isshow){
 										if(this.isTongLing){
-											window.open(this.QianZiLianJie)
+											this.dialog_xiazai = true
+										
 										}else{
 											this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
 										}
@@ -182,10 +217,13 @@ export default {
 			})
 		   
 		},
-		changeLianjie(){
-			var obj = document.getElementById("lianjie");
-			obj.select();
-			document.execCommand("Copy","false",null)
+		
+
+		copy() {
+			var copycode = document.getElementById("form_tone");
+			copycode.select(); // 选择对象
+			document.execCommand("Copy"); // 执行浏览器复制命令
+			this.$message.success("链接复制成功!");
 		},
 
 	}
