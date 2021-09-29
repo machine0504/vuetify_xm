@@ -20,10 +20,7 @@
 				>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<span style="width: 0 !important;" v-if="$bit.deviceType!='PC'">
-                        <a :href="item.signUrl">点击前往签字/签章页面</a>
-                    </span>
-                    <v-btn v-else @click='qianzi(item.signUrl)'>点击前往签字/签章页面</v-btn>
+                    <v-btn  @click='qianzi(item.signUrl)'>签字/签章</v-btn>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
 				<template v-slot:no-data>
@@ -34,6 +31,41 @@
 				</template>
 				</v-data-table>
         </div>
+
+        <v-dialog  v-model="dialog_xiazai" max-width="290">
+			<v-card>
+				<v-card-title class="headline" style="font-size: 30px;color:#929191;">请复制链接使用浏览器打开签章</v-card-title>
+				<v-card-text>
+				<!-- {{allurl}} -->
+				<v-textarea
+					solo
+					name="input-7-4"
+					label="Solo textarea"
+					:value="allurl"
+					id="form_tone"
+				></v-textarea>
+					<!-- <input style="display: none;" type="text" value="form_tone" id="form_tone"> -->
+				</v-card-text>
+				<v-card-actions>
+				<v-spacer></v-spacer>
+				<v-btn
+					color="green darken-1"
+					text
+					@click="copy"
+				>
+					复制
+				</v-btn>
+			
+				<v-btn
+					color="green darken-1"
+					text
+					@click="dialog_xiazai = false"
+				>
+					取消
+				</v-btn>
+				</v-card-actions>
+			</v-card>
+		</v-dialog>
     </div>
 </template>
 
@@ -54,7 +86,9 @@ export default {
                 { text: '电话号码', align: 'center', value: 'userNumber' },
                 { text: '签字链接', align: 'center', value: 'btns' },
             ],
-            signusertype:''
+            signusertype:'',
+            dialog_xiazai:false,
+            allurl:'',
         }
     },
     mounted(){
@@ -84,8 +118,15 @@ export default {
     },
     methods:{
         qianzi(src){
-            window.open(src)
-        }
+            this.dialog_xiazai = true
+            this.allurl = src
+        },
+        copy() {
+			var copycode = document.getElementById("form_tone");
+			copycode.select(); // 选择对象
+			document.execCommand("Copy"); // 执行浏览器复制命令
+			this.$message.success("链接复制成功!");
+		},
     }
 }
 </script>
