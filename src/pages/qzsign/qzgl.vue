@@ -26,10 +26,11 @@
 						详情
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
-					<v-btn   class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="qianzi(item)">
+					<v-btn    class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="qianzi(item)">
 						签章
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
+					
 				</template>
 				<!-- 未获取到或匹配到数据 -->
 				<template v-slot:no-data>
@@ -41,6 +42,8 @@
 				</v-data-table>
 			</div>
 		</div>
+
+	
 	</div>
 </template>
 
@@ -60,7 +63,12 @@ export default {
             ],
 			listData:[],
 			isChongQing: window.baseConfig.versionType.indexOf('重庆')!=-1,
+			isTongLing: window.baseConfig.versionType.indexOf('铜陵')!=-1,
 		    grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+
+
+			QianZiLianJie:'',
+			showQianzhang:true,
 		};
 	},
 	created() {
@@ -107,10 +115,17 @@ export default {
 								people.signUrlData.forEach(item=>{
 									if(item.userNumber == this.grInfo.zjhm){
 										isshow =true
+										this.QianZiLianJie = item.signUrl
 									}
 								})
 								if(isshow){
-									this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+									//铜陵展示签字链接
+									if(this.isTongLing){
+										window.open(this.QianZiLianJie)
+									}else{
+                                        this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+									}
+									
 								}else{
 									this.$message.success('该业务已被其他签章管理员受理')
 								}
@@ -124,10 +139,16 @@ export default {
 								people.signUrlData.forEach(item=>{
 									if(item.userNumber == this.grInfo.zjhm){
 										isshow =true
+										this.QianZiLianJie = item.signUrl
 									}
 								})
 								if(isshow){
-									this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+									if(this.isTongLing){
+										
+										window.open(this.QianZiLianJie)
+									}else{
+                                        this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+									}
 								}else{
 									this.$message.success('该业务已被其他签章管理员受理')
 								}
@@ -140,10 +161,15 @@ export default {
 									people.signUrlData.forEach(item=>{
 										if(item.userNumber == this.grInfo.zjhm){
 											isshow =true
+											this.QianZiLianJie = item.signUrl
 										}
 									})
 									if(isshow){
-										this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+										if(this.isTongLing){
+											window.open(this.QianZiLianJie)
+										}else{
+											this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+										}
 									}else{
 										this.$message.success('该业务已被其他签章管理员受理')
 									}
@@ -156,9 +182,23 @@ export default {
 			})
 		   
 		},
+		changeLianjie(){
+			var obj = document.getElementById("lianjie");
+			obj.select();
+			document.execCommand("Copy","false",null)
+		},
 
 	}
 };
 </script>
+
+<style lang="scss" scoped>
+ .qianzilianjie{
+	 display: flex;
+	 align-items: center;
+	 justify-content: center;
+	
+ }
+</style>
 
 
