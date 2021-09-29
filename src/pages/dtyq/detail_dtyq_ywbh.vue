@@ -165,29 +165,8 @@
                    <div class="modules-div" v-if="tab.sm.yfyj">
                       <yfyj :data="data" :ywbh="ywbh" :canEdit="canEdit"></yfyj>
                   </div>
-                  <!-- 页签有无特别提示若有请自行添加提示及判断条件，以下为项目管理/幢页签的提示 -->
-                  <div class="modules-content" v-if="tab.sm.title">
-                    <v-card-text class="pa-2 pb-3 pt-1" v-if="tab.sm.title=='zhuang'">
-                      <span style="color: forestgreen" ref="sphtml">
-                        <p>*本公司承诺：</p>
-                        <p>
-                          1.住房为成品交付的，交付样板房装修标准及设备清单在售楼处和交付样板房处同步公示，同时在商品房买卖合同中约定和交付标准一致，如发生纠纷，由我公司按合同约定承担法律责任。
-                        </p>
-                        <p>
-                          2.列入“交房即发证”范围的商品屋，在交房前，该商品房符合办理不动产转移登记条件，即我公司已履行完毕该商品房不动产转移登记应当由我公司履行的义务，买受人可在接收房屋的同时办理申请不动产登记。如我公司在具备不动产登记条件前交付房屋的，买受人可以拒绝接受。
-                        </p>
-                        <p>
-                          我公司已认真阅读并理解，并且严格按上述承诺办事，如有违反承诺，自愿承担相应的法律、经济责任。
-                        </p>
-                      </span>
-                    </v-card-text>
-                    <v-card-text class="pa-2 pb-3 pt-1" v-if="tab.sm.title=='zijin'">
-                        <span style="color: forestgreen;">
-                            <p>*我公司承诺：与公积金中心、商业银行等机构合作按揭贷款业务时，购房人的按揭款由金融机构直接划到预售款缴款账户（托管账户）；承诺将购房人交纳的转为房款的定金、首付款、首期款、分期付款等各阶段购房款全部存入缴款账户（托管账户）；
-                            承诺严格执行商品房预售资金监管各项规定，在本项目相应楼栋撤销预售资金监管前，依法依规使用预售资金。</p>
-                        </span>
-                    </v-card-text>
-                  </div>
+                
+                 
                 </template>
               
             </template>
@@ -624,8 +603,6 @@ export default {
     //保存数据
     async saveFn(callback) {
       this.$loading.show()
-      this.data.ywxh = this.$route.query.ywxh;
-      this.data.hd.ywxlxh = this.ywdy.ywdy.ywdyxh;
       await this.$api.saveData(this.data).then((res) => {
         this.$message.success('保存成功')
          if (callback) {

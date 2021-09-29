@@ -42,7 +42,7 @@ export default {
 			this.data.jd_gr = []
 			this.data.ywxh = this.params.ywxh
 			this.data.hd = {};
-			this.data.hd.ywxlxh = this.params.ywxh
+			this.data.hd.ywxlxh = 21211
 			let kfqyInfo = {
 				grxx:[]
 			}
