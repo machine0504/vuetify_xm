@@ -151,8 +151,10 @@
 					<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 						<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap ></bit-tip>
 						<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-							<v-btn class="px-3" x-large dark color="#FF9652" @click="submitFn">提交管理部门</v-btn>
-							<v-btn class="px-3" x-large dark color="#FF9652" @click="saveFn">保存</v-btn>
+							<v-btn class="px-3" x-large dark color="#FF9652" v-if="qianZhangObj.status=='2'" @click="submitFn">提交管理部门</v-btn>
+							<v-btn class="px-3" x-large dark color="#FF9652"  v-if="qianZhangObj.status=='0'" @click="saveFn">保存</v-btn>
+							<v-btn class="px-3" x-large dark color="#FF9652"  v-if="qianZhangObj.status=='0'" @click="SubmitQianZhang">提交给签章人员</v-btn>
+							<v-btn class="px-3" x-large dark color="#FF9652"  v-if="qianZhangObj.status=='1'" >等待签章完成</v-btn>
 						</div>
 					</v-col>
 				</v-row>
@@ -241,7 +243,9 @@ export default {
 			zjlbData:[],
 			canEdit:true,
 
-			fujianshowbox:false
+			fujianshowbox:false,
+
+			qianZhangObj:{},
 		}
 	},
 	async mounted(){
@@ -249,10 +253,16 @@ export default {
 		this.ifShow = true
 		this.$loading.show();
         this.ywbh = this.$route.query.ywbh
+	
+       
 		this.getfujian()
 		await this.getYwdy()
 		await this.getDanwei()
-		await this.init()
+
+		await this.newQianZi(async ()=>{
+            await this.init()
+		})
+		
 		
 	},
 	methods:{
@@ -359,42 +369,51 @@ export default {
 					this.zjlbData = res.total;
 				})
 		},
+        //更新签章状态
+		
+		async newQianZi(callback){
+			let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+			if(qianzhang.isExistt&&qianzhangdata.type=='fail'){
+				if(qianzhang.signData.isFinish){
+				await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+				await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+				}
+					}
+			this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+			if(callback){
+			callback()
+			}
+		},
 
-      
+        //提交给签章人员
+		async SubmitQianZhang(){
+			this.$loading.show()
+			this.saveFn(()=>{
+				this.submitFn()
+			})
+		},
+
 		//提交管理部门
 		async submitFn(){
-			// this.saveFn(()=>{
-			// 	this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
-			// 		await this.$loading.hide();
-			// 		await this.$message.success('提交成功!');
-			// 		this.$bit.router.replace('/index');
-			// 	})
-			// })
 			this.$loading.show()
-
-			
-
-			
-			//将要签字的业务显示在印章管理员的页面
-			
-			this.saveFn(async ()=>{
 				//先生成需要签名的文件
 			    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
 				await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
-                
+                let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
 				await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}).then(async qianzhang=>{
-					if(qianzhang.isExist){
+					if(qianzhang.isExist&&qianzhangdata.type=='fail'){
 						if(qianzhang.signData.isFinish){
 							await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
 							await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
 						}
 					}
-
 					await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
 						if(res.type=='fail'){
-							this.$loading.hide()
-							this.$confirm(res.message,[{text:'知道了'}]);
+							this.$loading.show()
+							this.$confirm(res.message, [{ text: '不切换' ,onPress:()=>{this.$router.replace('/index');}},]);
 						}else{
+							this.$loading.show()
 							this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
 							await this.$loading.hide();
 							await this.$message.success("提交成功!");
@@ -403,10 +422,7 @@ export default {
 						}
 				    })
 				})
-
-				
-				
-			})
+			
 		},
 
 		async saveFn(callback){

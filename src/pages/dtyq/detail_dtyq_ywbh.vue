@@ -161,23 +161,13 @@
                       </div>
                     </v-card>
                   </div>
-                  <!-- 页签下的一房一价存在不 -->
-                   <div class="modules-div" v-if="tab.sm.yfyj">
-                      <yfyj :data="data" :ywbh="ywbh" :canEdit="canEdit"></yfyj>
-                  </div>
-                
                  
                 </template>
               
             </template>
             <template v-if="tab.yqbt == '附件'">
-              <template v-if="zjlbData.length == 0">
-                <div style="margin-top: 24px; font-size: 16px">
-                  生成业务编号之后显示上传附件列表
-                </div>
-              </template>
-              <template v-else>
-                	<div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
+              <template>
+                <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
                 <up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
               </template>
             </template>
@@ -201,12 +191,12 @@ import upLoad from "@/components/uploads/zjdata";
 import btn from "@/components/modules/btn";
 import addRess from "@/components/address/index.vue";
 import xsqy from "./components/xsqy.vue";
-import yfyj from "./components/yfyj.vue";
+
 import { dwgl, saveInfo, queryInfo } from "./savedata.js";
 import { peizhi} from "./route.js";
 import xuanfukuang from '@/components/XuanFuKuang/index.vue';
 export default {
-  components: { upLoad, btn, addRess,xsqy,yfyj ,xuanfukuang},
+  components: { upLoad, btn, addRess,xsqy ,xuanfukuang},
   data() {
     return {
       tabArr: [],
@@ -236,12 +226,15 @@ export default {
       jiedaoArr:[],
 
       fujianshowbox:false,
+
+      qianZhangObj:{}
     };
   },
   async created() {
       
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
+        
         //获取片区
         await this.$http.get('/v2/business/redis/getAreaInfo').then(res=>{
           this.pianqu = res.data
@@ -251,16 +244,25 @@ export default {
         await this.$http.get('/v2/business/redis/getStreetInfo').then(res=>{
         this.jiedaoArr = res
         })
+       
+        
+       
+
         await this.getYwData()
-        await this.getYwdy(async ()=>{
-         await this.getdayq(async ()=>{
-           await this.getfujian(async()=>{
-             await this.getDwInfo(async ()=>{
-               this.btnTypeFn()
-             })
-           })
-         })
-    })
+
+        //先获取签章状态
+        await this.newQianZi(async ()=>{
+          await this.getYwdy(async ()=>{
+            await this.getdayq(async ()=>{
+              await this.getfujian(async()=>{
+                await this.getDwInfo(async ()=>{
+                  this.btnTypeFn()
+                })
+              })
+            })
+          })
+        })
+        
   },
   methods: {
     //获取已经保存的页面数据
@@ -271,6 +273,7 @@ export default {
 				//再获取详情
 				this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
 					this.data  =  res
+          console.log(JSON.stringify(res))
 					reslove()
 				})
 			})
@@ -527,54 +530,90 @@ export default {
     //按钮判断
     btnTypeFn() {
       //动态设置高度
-      this.btnType = {
-        tip: "请确认以上信息,如实无误!",
-        btns: [
-          {
-            str: `保存`,
-            color: "#FF9652",
-            fn: async () => {
-              saveInfo(this.data, this.tabArr);
-              await this.saveFn(async ()=>{
-                this.$loading.show()
-                this.ifShow = true
-                this.data = {}
-                this.tabArr  = JSON.parse(JSON.stringify(this.tabArrCopy ))
-                await this.getYwData()
-                queryInfo(this.data,this.tabArr);
-                this.rulesInit()
-                this.$loading.hide()
-                this.ifShow = false
-                this.btnTypeFn()
-              });
+      
+      if(this.ymms=='项目管理'||this.ymms=='单位管理'){
+        this.btnType = {
+          tip: "请确认以上信息,如实无误!",
+          btns:[
+            {
+              str: `保存`,
+              color: "#FF9652",
+              fn: async () => {
+                this.saveFnTwo()
+              },
             },
-          },
-          {
-            str: `提交管理部门`,
-            color: "#FF9652",
-            fn: async () => {
-              saveInfo(this.data, this.tabArr);
-              if( this.ymms!='项目管理'&&this.ymms!='单位管理'){
-                 // this.$loading.show()
-                  //await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
-                  await this.submitFn();
-                 //this.submitFnNoSign();
-              }else{
+            {
+              str: `提交管理部门`,
+              color: "#FF9652",
+              fn: async () => {
+                saveInfo(this.data, this.tabArr);
                 this.submitFnNoSign();
-              }
-         
-              
+              },
             },
-          },
-        ],
-      };
+          ]
+        }
+      }else{
+        if(this.qianZhangObj.status=='0'){
+          this.btnType = {
+            tip: "请确认以上信息,如实无误!",
+            btns:[
+              {
+                str: `保存`,
+                color: "#FF9652",
+                fn: async () => {
+                  this.saveFnTwo()
+                },
+              },
+              {
+                str: `提交业务给签章人员`,
+                color: "#FF9652",
+                fn: async () => {
+                  saveInfo(this.data, this.tabArr);
+                    if(!this.$refs.form_dtyq.validate()){
+                      this.$message.error('请将信息填写完整')
+                      return false
+                    }
+                    this.saveFn(async ()=>{
+                        this.$loading.show()
+                        await this.submitFn();
+                    })
+                   
+                },
+              },
+            ]
+          }
+        }else if(this.qianZhangObj.status=='1'){
+          this.btnType = {
+            tip: "请确认以上信息,如实无误!",
+            btns:[
+              {
+                str: `请等待文件签署完成`,
+                color: "#FF9652",
+                fn: async () => {
+                },
+              },
+            ]
+          }
+        }else if(this.qianZhangObj.status=='2'){
+          this.btnType = {
+            tip: "请确认以上信息,如实无误!",
+            btns:[
+              {
+                str: `提交管理部门`,
+                color: "#FF9652",
+                fn: async () => {
+                  await this.submitFn();
+                },
+              },
+            ]
+          }
+        }
+      }
       this.isLoad = false;
       setTimeout(() => {
         let btnHeight = 0;
         if (this.$refs.btn) {
-          btnHeight = this.$refs.btn.$el.offsetHeight
-            ? this.$refs.btn.$el.offsetHeight
-            : 0;
+          btnHeight = this.$refs.btn.$el.offsetHeight? this.$refs.btn.$el.offsetHeight: 0;
         }
         this.$refs.pageZjjg.style.height = `calc(100% - ${btnHeight + 60}px)`;
         this.loadOnceFn();
@@ -611,39 +650,53 @@ export default {
       });
     },
     
+    //保存与回显数据
+    async saveFnTwo(){
+     saveInfo(this.data, this.tabArr);
+      await this.saveFn(async ()=>{
+        this.$loading.show()
+        this.ifShow = true
+        this.data = {}
+        this.tabArr  = JSON.parse(JSON.stringify(this.tabArrCopy ))
+        await this.getYwData()
+        queryInfo(this.data,this.tabArr);
+        this.rulesInit()
+        this.$loading.hide()
+        this.ifShow = false
+        this.btnTypeFn()
+      });
+    },
+    
+
+    //更新签字状态
+    async newQianZi(callback){
+        let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+        let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+        if(qianzhang.isExist&&qianzhangdata.type=='fail'){
+             if(qianzhang.signData.isFinish){
+               await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+               await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+             }
+				}
+        this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+        if(callback){
+          callback()
+        }
+    },
     //要签字的提交管理部门
     async submitFn() {
       if(!this.$refs.form_dtyq.validate()){
         this.$message.error('请将信息填写完整')
         return false
       }
-
-      //价格会商需要计算开盘均价
-      // if(this.ymms=='价格会商'){
-      //   let jiage = 0
-      //   let zzmj = 0
-      //   this.data.jd_f.zhlist.forEach(item=>{
-      //      zzmj = zzmj + item.zzmj
-      //      jiage = item.zzmj * item.pzzzjj +jiage
-      //   })
-      //   jiage = jiage/zzmj
-      //   if(this.data.jd_f.zhlist[0].sumkaipanjia != jiage){
-      //       this.$message.error('根据填写的信息开盘均价应为'+jiage)
-      //      return false
-      //   }
-      // }
-      this.$loading.show()
-      
-    
-
       //将要签字的业务显示在印章管理员的页面
-      this.$loading.show()
-      await this.saveFn(async () => {
+      
         await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
         await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+        let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
         await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}).then(async qianzhang=>{
           this.$loading.show()
-          if(qianzhang.isExist){
+          if(qianzhang.isExist&&qianzhangdata.type=='fail'){
              if(qianzhang.signData.isFinish){
                await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
                await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
@@ -652,8 +705,8 @@ export default {
           await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
             this.$loading.show()
             if(res.type=='fail'){
-                this.$loading.hide()
-                this.$confirm(res.message,[{text:'知道了'}]);
+               	this.$loading.hide()
+							this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
             }else{
                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                   await this.$loading.hide();
@@ -662,13 +715,9 @@ export default {
                 })
             }
           })
-                    
-
-
-
         })
        
-      });
+      
     },
     submitFnNoSign(){
       if(!this.$refs.form_dtyq.validate()){

@@ -73,7 +73,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售办公套内面积" v-model='zh.bcxsbgtnmj'   suffix ="㎡" :disabled="!canEdit" clearable  ></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售办公间数" v-model='zh.bcxsbgjs'    :disabled="!canEdit" clearable  ></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="本次销售办公价格折扣" v-model='zh.bcxsbgjgzkyhqk'  :items="youhui" item-text="text" item-value="value" :disabled="!canEdit"  clearable></bit-select></v-col>
-								 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售车位面积" v-model='zh.bcxscwmj'   suffix ="㎡" :disabled="!canEdit" clearable  ></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售车位面积" v-model='zh.bcxscwmj'   suffix ="㎡" :disabled="!canEdit" clearable  ></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售车位套内面积" v-model='zh.bcxscwtnmj'   suffix ="㎡" :disabled="!canEdit" clearable  ></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售车位个数" v-model='zh.bcxsptcwgs'    :disabled="!canEdit" clearable  ></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售人防车位个数" v-model='zh.bcxsrfcwgs'    :disabled="!canEdit" clearable  ></bit-input></v-col>
@@ -205,7 +205,12 @@ export default {
 				kpddwd :'',
 				xffs:'',
 			},
-			youhui:[{text:'0.95',value:'0.95'},
+				youhui:[{text:'0.90',value:'0.90'},
+			        {text:'0.91',value:'0.91'},
+					{text:'0.92',value:'0.92'},
+					{text:'0.93',value:'0.93'},
+					{text:'0.94',value:'0.94'},
+				    {text:'0.95',value:'0.95'},
 			        {text:'0.96',value:'0.96'},
 					{text:'0.97',value:'0.97'},
 					{text:'0.98',value:'0.98'},
