@@ -152,7 +152,7 @@ export default {
             })
            
             data.hd = {}
-            data.hd.ywxlxh = 31157
+            data.hd.ywxlxh = 31150
             data.ywxh = 31157;
             this.$api.saveData(data).then(async res => {
                 this.$loading.show();
@@ -186,7 +186,7 @@ export default {
             })
             data.jd_f.zhlist[0].hlist = [{zl:'房屋虚拟坐落',hdjdydm:'999999'}]
             data.hd = {}
-            data.hd.ywxlxh =  41136
+            data.hd.ywxlxh =  41135
             data.ywxh =  41136;
             this.$api.saveData(data).then(async res => {
                 this.$loading.show();
@@ -201,7 +201,7 @@ export default {
         addzhuang(){
 
         },
-         getListDataFn(){
+        getListDataFn(){
                 this.$http.post('/adiAllPost/jghs-ldxx-get',{dwqch:this.grInfo.dwinfo.dwqch}).then(res=>{
                     if(this.tablePageData.currPageNo==1){
                         this.listData = res.jsxm.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val});

@@ -119,7 +119,7 @@ export default {
             'zzjgzkyhqk','syjgzkyhqk','bgjgzkyhqk','cwjgzkyhqk','gyjgzkyhqk','ccjgzkyhqk','qtjgzkyhqk'],
 
             jdck:['sgxkzh','ghxkzh','yjcs','sjdw','sgdw','jldw','zl','ssxmqs','yjcs','xcqksm','dqgcxxjd',
-            'jzjg1','kgrq','kprq','jgrq','jfsj','kcsj'],
+            'jzwjbjg','kgrq','kprq','jgrq','jfsj','kcsj'],
             
             jghsjsxm:['hmcsghtj','sfszhjzsd','zhxqdj','zpsjzbl',''],
 
@@ -162,7 +162,7 @@ export default {
             data.hd={}
             data.ywbh = '';
             data.ywxh = this.$route.query.ywxh;
-            data.hd.ywxlxh =  this.$route.query.ywxh;
+            data.hd.ywxlxh =  41141;
 
          
             let zxharr = []

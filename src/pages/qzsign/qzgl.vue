@@ -22,14 +22,15 @@
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
 					<span style="width: 0 !important;"></span>
-					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" v-if='!isChongQing' color="primary" @click="detail(item)">
+					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" v-if='false' color="primary" @click="detail(item)">
 						详情
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
-					<v-btn v-else class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="qianzi(item)">
+					<v-btn    class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="qianzi(item)">
 						签章
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
+					
 				</template>
 				<!-- 未获取到或匹配到数据 -->
 				<template v-slot:no-data>
@@ -41,6 +42,41 @@
 				</v-data-table>
 			</div>
 		</div>
+
+		<v-dialog  v-model="dialog_xiazai" max-width="290">
+			<v-card>
+				<v-card-title class="headline" style="font-size: 30px;color:#929191;">请复制链接使用浏览器打开签章</v-card-title>
+				<v-card-text>
+				<!-- {{allurl}} -->
+				<v-textarea
+					solo
+					name="input-7-4"
+					label="Solo textarea"
+					:value="allurl"
+					id="form_tone"
+				></v-textarea>
+					<!-- <input style="display: none;" type="text" value="form_tone" id="form_tone"> -->
+				</v-card-text>
+				<v-card-actions>
+				<v-spacer></v-spacer>
+				<v-btn
+					color="green darken-1"
+					text
+					@click="copy"
+				>
+					复制
+				</v-btn>
+			
+				<v-btn
+					color="green darken-1"
+					text
+					@click="dialog_xiazai = false"
+				>
+					取消
+				</v-btn>
+				</v-card-actions>
+			</v-card>
+		</v-dialog>
 	</div>
 </template>
 
@@ -60,7 +96,13 @@ export default {
             ],
 			listData:[],
 			isChongQing: window.baseConfig.versionType.indexOf('重庆')!=-1,
+			isTongLing: window.baseConfig.versionType.indexOf('铜陵')!=-1,
 		    grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+
+            allurl:'',
+			QianZiLianJie:'',
+			showQianzhang:true,
+			dialog_xiazai:false
 		};
 	},
 	created() {
@@ -83,15 +125,15 @@ export default {
 		},
 		async qianzi(item){
 			
-			
+			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:item.ywbh})
 			//获取电子签章状态
 			await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh}).then(async qianzhang=>{
-                if(qianzhang.isExist){
+			  
+                if(qianzhang.isExist&&qianzhangdata.type=='fail'){
 					//如果签章状态是完成，就调取签章文件下载接口，签章文件电子调取企业key接口
                     if(qianzhang.signData.isFinish){
 						await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:item.ywbh},{bitload:false})
                         await this.$http.post('/jgdzqz/update/data',{ywbh:item.ywbh})
-						
 					}
 				
 				}
@@ -107,10 +149,17 @@ export default {
 								people.signUrlData.forEach(item=>{
 									if(item.userNumber == this.grInfo.zjhm){
 										isshow =true
+										this.allurl = item.signUrl
 									}
 								})
 								if(isshow){
-									this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+									//铜陵展示签字链接
+									if(this.isTongLing){
+									this.dialog_xiazai = true
+									}else{
+                                        this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+									}
+									
 								}else{
 									this.$message.success('该业务已被其他签章管理员受理')
 								}
@@ -124,10 +173,16 @@ export default {
 								people.signUrlData.forEach(item=>{
 									if(item.userNumber == this.grInfo.zjhm){
 										isshow =true
+										this.allurl = item.signUrl
 									}
 								})
 								if(isshow){
-									this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+									if(this.isTongLing){
+										
+									this.dialog_xiazai = true
+									}else{
+                                        this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+									}
 								}else{
 									this.$message.success('该业务已被其他签章管理员受理')
 								}
@@ -140,10 +195,16 @@ export default {
 									people.signUrlData.forEach(item=>{
 										if(item.userNumber == this.grInfo.zjhm){
 											isshow =true
+											this.allurl = item.signUrl
 										}
 									})
 									if(isshow){
-										this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+										if(this.isTongLing){
+											this.dialog_xiazai = true
+										
+										}else{
+											this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+										}
 									}else{
 										this.$message.success('该业务已被其他签章管理员受理')
 									}
@@ -156,9 +217,26 @@ export default {
 			})
 		   
 		},
+		
+
+		copy() {
+			var copycode = document.getElementById("form_tone");
+			copycode.select(); // 选择对象
+			document.execCommand("Copy"); // 执行浏览器复制命令
+			this.$message.success("链接复制成功!");
+		},
 
 	}
 };
 </script>
+
+<style lang="scss" scoped>
+ .qianzilianjie{
+	 display: flex;
+	 align-items: center;
+	 justify-content: center;
+	
+ }
+</style>
 
 

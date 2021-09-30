@@ -60,7 +60,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期备案建面单价" suffix="元/平米" disabled v-model="jiage.sqbajmdj"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期网签建面单价" suffix="元/平米" disabled v-model="jiage.sqwqjmdj"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="上期定价时间" disabled v-model="jiage.sqdjsj"  :today="false"  auto-grow clearable></bit-date></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="已批预售面积" suffix="㎡" disabled v-model="jiage.ypysmj"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期已批预售面积" suffix="㎡" disabled v-model="jiage.ypysmj"  auto-grow clearable></bit-input></v-col>
 									</v-row>
 								</v-card-text>
 							</v-card>
@@ -169,7 +169,12 @@ export default {
             danyuanIndex:[],
 			allChoose:[],
 
-			youhui:[{text:'0.95',value:'0.95'},
+			youhui:[{text:'0.90',value:'0.90'},
+			        {text:'0.91',value:'0.91'},
+					{text:'0.92',value:'0.92'},
+					{text:'0.93',value:'0.93'},
+					{text:'0.94',value:'0.94'},
+				    {text:'0.95',value:'0.95'},
 			        {text:'0.96',value:'0.96'},
 					{text:'0.97',value:'0.97'},
 					{text:'0.98',value:'0.98'},

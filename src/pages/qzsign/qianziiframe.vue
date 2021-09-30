@@ -1,8 +1,71 @@
 <template>
     <div class='iframe' v-if='!isLoad'>
-        <iframe width="100%" :src='this.href' height="100%">
+        <iframe width="100%" :src='this.href' height="100%" v-if='isChongQing'>
 
         </iframe>
+        <div  v-if='!isChongQing' class="result-area" ref="resultRef">
+				<v-data-table
+				class="bit-table-2"
+				ref="bitTable2Ref"
+				:headers="headers"
+				:items="listData"
+				:height="resultRefH-1"
+				:mobile-breakpoint="959"
+				hide-default-footer
+				fixed-header
+				disable-pagination
+				disable-filtering
+				disable-sort
+		
+				>
+				<!-- 操作 -->
+				<template v-slot:item.btns="{ item }">
+                    <v-btn  @click='qianzi(item.signUrl)'>签字/签章</v-btn>
+				</template>
+				<!-- 未获取到或匹配到数据 -->
+				<template v-slot:no-data>
+					<bit-empty tip=""></bit-empty>
+				</template>
+				<template v-slot:no-results>
+					<bit-empty tip=""></bit-empty>
+				</template>
+				</v-data-table>
+        </div>
+
+        <v-dialog  v-model="dialog_xiazai" max-width="290">
+			<v-card>
+				<v-card-title class="headline" style="font-size: 30px;color:#929191;">请复制链接使用浏览器打开签章</v-card-title>
+				<v-card-text>
+				<!-- {{allurl}} -->
+				<v-textarea
+					solo
+					name="input-7-4"
+					label="Solo textarea"
+					:value="allurl"
+					id="form_tone"
+				></v-textarea>
+					<!-- <input style="display: none;" type="text" value="form_tone" id="form_tone"> -->
+				</v-card-text>
+				<v-card-actions>
+				<v-spacer></v-spacer>
+				<v-btn
+					color="green darken-1"
+					text
+					@click="copy"
+				>
+					复制
+				</v-btn>
+			
+				<v-btn
+					color="green darken-1"
+					text
+					@click="dialog_xiazai = false"
+				>
+					取消
+				</v-btn>
+				</v-card-actions>
+			</v-card>
+		</v-dialog>
     </div>
 </template>
 
@@ -11,10 +74,21 @@ export default {
     name:'qianziiframe',
     data(){
         return {
+            resultRefH:0,
             ywbh:'',
             isLoad:true,
             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
-            href:''
+            isChongQing: window.baseConfig.versionType.indexOf('重庆')!=-1,
+            href:'',
+            listData:[],
+            headers:[
+                { text: '姓名', align: 'center', value: 'userName' },
+                { text: '电话号码', align: 'center', value: 'userNumber' },
+                { text: '签字链接', align: 'center', value: 'btns' },
+            ],
+            signusertype:'',
+            dialog_xiazai:false,
+            allurl:'',
         }
     },
     mounted(){
@@ -22,8 +96,12 @@ export default {
         this.ywbh = this.$route.query.ywbh
         this.$loading.show()
         let isshow = false
-        this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh}).then(res=>{
+        if(this.$route.query.signusertype){
+            this.signusertype = this.$route.query.signusertype
+        }
+        this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:this.signusertype}).then(res=>{
            let qianziArr = res.signUrlData
+           this.listData = res.signUrlData
            qianziArr.forEach(item=>{
                if(item.userNumber == this.grInfo.zjhm){
                    this.href  =  item.signUrl
@@ -38,6 +116,18 @@ export default {
            }
         })
     },
+    methods:{
+        qianzi(src){
+            this.dialog_xiazai = true
+            this.allurl = src
+        },
+        copy() {
+			var copycode = document.getElementById("form_tone");
+			copycode.select(); // 选择对象
+			document.execCommand("Copy"); // 执行浏览器复制命令
+			this.$message.success("链接复制成功!");
+		},
+    }
 }
 </script>
 

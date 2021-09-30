@@ -11,6 +11,9 @@
               <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
               搜索
             </v-btn>
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click='toReport'>
+              报表统计
+            </v-btn>
           </div>
         </div>
       </div>
@@ -122,6 +125,9 @@ export default {
           this.yewuItems = [...this.yewuItems, res.rows]
         }
       })
+    },
+    toReport(){
+      this.$router.push('/report_menu_clf')
     },
     // 滚动时列表查询
     pullLoadingFn() {

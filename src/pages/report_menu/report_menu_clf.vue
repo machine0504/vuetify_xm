@@ -1,10 +1,18 @@
 <template>
   <div class="table">
     <div class="ymtable">
-      <div class="flex">
-        <bit-select noDefault label="监管银行" v-model="yh" :items="yhList" item-text="dickey" item-value="dickey" clearable></bit-select>
-        <bit-date label="开始时间" v-model="startTime" clearable :today="false"></bit-date>
-        <bit-date label="结束时间" v-model="endTime" clearable :today="false"></bit-date>
+      <div class="box">
+        <div class="flex">
+          <bit-select noDefault label="监管银行" v-model="yh" :items="yhList" item-text="dickey" item-value="dickey" clearable></bit-select>
+          <bit-date label="开始时间" v-model="startTime" clearable :today="false"></bit-date>
+          <bit-date label="结束时间" v-model="endTime" clearable :today="false"></bit-date>
+        </div>
+        <div class="flex">
+          <bit-input label="坐落" v-model="zl"></bit-input>
+          <bit-input label="出卖方" v-model="zmf"></bit-input>
+          <bit-input label="买受方" v-model="msf"></bit-input>
+          <bit-input label="托管协议编号" v-model="xybh"></bit-input>
+        </div>
       </div>
       <table style="margin-top:10px;">
         <thead>
@@ -40,7 +48,7 @@ export default {
         },
         {
           name: "托管资金明细表",
-          param: ""
+          param: "52163"
         },
 
         {
@@ -50,19 +58,24 @@ export default {
         {
           name: "托管子账号明细表（有余额）",
           param: "52159"
+        },
+        {
+          name: "存量房托管资金查询表",
+          param: "52166"
         }
-
       ],
       link: `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`,
       // link: `http://gznftz.natappfree.cc/ii-ui/export/downloadTableFile?parameter=`,
       yhList: [
-        {
-          dickey: '江苏银行'
-        }
+        { dickey: '建设银行' }, { dickey: '大丰农商行' }, { dickey: '江苏银行' }, { dickey: '中国银行' }, { dickey: '交通银行' }, { dickey: '光大银行' }, { dickey: '上海银行' }, { dickey: '苏州银行' }, { dickey: '长江银行' }, { dickey: '射阳农商行' }, { dickey: '盐城农商行' }, { dickey: '浦发银行' }, { dickey: '滨海农商行' }, { dickey: '民生银行' }
       ],
       yh: '',
       startTime: "",
       endTime: "",
+      zl: '',
+      zmf: '',
+      msf: '',
+      xybh: ''
     }
   },
   watch: {
@@ -109,9 +122,33 @@ export default {
         str += `_jssj:${this.$bit.bitDateFormat(new Date()).slice(0, 10)}`
       }
       if (this.yh) {
-        str += `_jdyh:${this.yh}`
+        if (param == 52160 || param == 52163) {
+          str += `_dwqc:${this.yh}`
+        } else {
+          str += `_jdyh:${this.yh}`
+        }
       } else {
         str += `_jdyh:`
+      }
+      if (this.zl) {
+        str += `_zl:${this.zl}`
+      } else {
+        str += `_zl:`
+      }
+      if (this.msf) {
+        str += `_msf:${this.msf}`
+      } else {
+        str += `_msf:`
+      }
+      if (this.zmf) {
+        str += `_zmf:${this.zmf}`
+      } else {
+        str += `_zmf:`
+      }
+      if (this.xybh) {
+        str += `_xybh:${this.xybh}`
+      } else {
+        str += `_xybh:`
       }
       a.setAttribute("href", str)
       document.body.appendChild(a)
@@ -278,9 +315,12 @@ export default {
 
   color: #eee;
 }
+.box {
+  width: 80%;
+}
 .flex {
   display: flex;
-  width: 80%;
+  width: 100%;
   justify-content: space-between;
 }
 </style>
