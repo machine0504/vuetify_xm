@@ -170,79 +170,6 @@ export default {
 		}
 	},
 	methods: {
-		//滑动验证
-		async success() {
-			this.$refs.verify.reset();
-			try {
-				await loginApi({
-					account: this.username,
-					password: this.password
-				})
-					.then(async res => {
-						//密码过期
-						if (JSON.parse(res).mes) {
-							await this.$confirm(JSON.parse(res).mes, [
-								{
-									text: '知道了',
-									onPress: async () => {
-										let deviceNo = localStorage.getItem('deviceNo');
-										let deviceType = localStorage.getItem('deviceType');
-										await this.$bit.storage.clear();
-										await this.$bit.session.clear();
-										await this.$bit.storage.setItem('deviceNo', deviceNo);
-										await this.$bit.storage.setItem('deviceType', deviceType);
-										await this.$bit.storage.setItem('isLogin', true);
-										await this.$bit.storage.setItem('isToken', JSON.parse(res).token);
-										let isLogin = Boolean(localStorage['isLogin']);
-										this.$store.commit('isLogin', isLogin);
-										this.$store.commit('isToken', JSON.parse(res).token);
-										//依据本地配置参数，跳转不同首页
-										//登陆之后 有目标路由就跳往目标路由
-										//获取用户信息
-										await this.$api.getGrInfo().then(async res => {
-											//存到vuex
-											res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-											await this.$store.commit('userInfo/set', res);
-											this.$router.push('/user/resetpassword');
-										});
-									}
-								}
-							]);
-						} else {
-							let deviceNo = localStorage.getItem('deviceNo');
-							let deviceType = localStorage.getItem('deviceType');
-							await this.$bit.storage.clear();
-							await this.$bit.session.clear();
-							await this.$bit.storage.setItem('deviceNo', deviceNo);
-							await this.$bit.storage.setItem('deviceType', deviceType);
-							await this.$bit.storage.setItem('isLogin', true);
-							await this.$bit.storage.setItem('isToken', JSON.parse(res).token);
-							let isLogin = Boolean(localStorage['isLogin']);
-							this.$store.commit('isLogin', isLogin);
-							this.$store.commit('isToken', JSON.parse(res).token);
-							//依据本地配置参数，跳转不同首页
-							//登陆之后 有目标路由就跳往目标路由
-							//获取用户信息
-							await this.$api.getGrInfo().then(async res => {
-								//存到vuex
-								res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-								await this.$store.commit('userInfo/set', res);
-								if (this.$route.query._id) {
-									this.userid = res.userid;
-									this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
-								} else {
-									this.$router.replace('/index');
-								}
-							});
-						}
-					})
-					.catch(err => {
-						
-					});
-			} catch (e) {
-				alert(e);
-			}
-		},
 		websocketFn() {
 			if (this.versionType.indexOf('重庆') == -1) {
 				this.clickNum++;
@@ -362,39 +289,8 @@ export default {
 				await loginApi({
 					account: this.username,
 					password: this.password
-				})
-					.then(async res => {
-						
+				}).then(async res => {
 						//密码过期
-						if (JSON.parse(res).mes) {
-							await this.$confirm(JSON.parse(res).mes, [
-								{
-									text: '知道了',
-									onPress: async () => {
-										let deviceNo = localStorage.getItem('deviceNo');
-										let deviceType = localStorage.getItem('deviceType');
-										await this.$bit.storage.clear();
-										await this.$bit.session.clear();
-										await this.$bit.storage.setItem('deviceNo', deviceNo);
-										await this.$bit.storage.setItem('deviceType', deviceType);
-										await this.$bit.storage.setItem('isLogin', true);
-										await this.$bit.storage.setItem('isToken', JSON.parse(res).token);
-										let isLogin = Boolean(localStorage['isLogin']);
-										this.$store.commit('isLogin', isLogin);
-										this.$store.commit('isToken', JSON.parse(res).token);
-										//依据本地配置参数，跳转不同首页
-										//登陆之后 有目标路由就跳往目标路由
-										//获取用户信息
-										await this.$api.getGrInfo().then(async res => {
-											//存到vuex
-											res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-											await this.$store.commit('userInfo/set', res);
-											this.$router.push('/user/resetpassword');
-										});
-									}
-								}
-							]);
-						} else {
 							let deviceNo = localStorage.getItem('deviceNo');
 							let deviceType = localStorage.getItem('deviceType');
 							await this.$bit.storage.clear();
@@ -420,10 +316,11 @@ export default {
 									this.$router.replace('/index');
 								}
 							});
-						}
 					})
-					.catch(er => {
-						
+					.catch(err => {
+						if(err=='密码已失效请修改您的密码'){
+							this.$router.push('/forgetPassworld')
+						}
 					});
 			}
 		},

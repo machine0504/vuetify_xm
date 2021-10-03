@@ -116,16 +116,16 @@ export default {
 				NOEmpty,
 				mjRulesCanNull,
 			},
-            qishu:[{text:'一期',value:1},
-                   {text:'二期',value:2},
-                   {text:'三期',value:3},
-                   {text:'四期',value:4},
-                   {text:'五期',value:5},
-                   {text:'六期',value:6},
-                   {text:'七期',value:7},
-                   {text:'八期',value:8},
-                   {text:'九期',value:9},
-                   {text:'十期',value:10},]
+            qishu:[{text:'第一期',value:1},
+                   {text:'第二期',value:2},
+                   {text:'第三期',value:3},
+                   {text:'第四期',value:4},
+                   {text:'第五期',value:5},
+                   {text:'第六期',value:6},
+                   {text:'第七期',value:7},
+                   {text:'第八期',value:8},
+                   {text:'第九期',value:9},
+                   {text:'第十期',value:10},]
 		};
 	},
      methods:{

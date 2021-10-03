@@ -3,7 +3,7 @@
         <iframe width="100%" :src='this.href' height="100%" v-if='isChongQing'>
 
         </iframe>
-        <div class="result-area" ref="resultRef">
+        <div  v-if='!isChongQing' class="result-area" ref="resultRef">
 				<v-data-table
 				class="bit-table-2"
 				ref="bitTable2Ref"

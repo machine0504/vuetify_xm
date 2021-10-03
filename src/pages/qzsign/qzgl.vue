@@ -125,15 +125,15 @@ export default {
 		},
 		async qianzi(item){
 			
-			
+			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:item.ywbh})
 			//获取电子签章状态
 			await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh}).then(async qianzhang=>{
-                if(qianzhang.isExist){
+			  
+                if(qianzhang.isExist&&qianzhangdata.type=='fail'){
 					//如果签章状态是完成，就调取签章文件下载接口，签章文件电子调取企业key接口
                     if(qianzhang.signData.isFinish){
 						await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:item.ywbh},{bitload:false})
                         await this.$http.post('/jgdzqz/update/data',{ywbh:item.ywbh})
-						
 					}
 				
 				}
