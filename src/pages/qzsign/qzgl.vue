@@ -22,14 +22,15 @@
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
 					<span style="width: 0 !important;"></span>
-					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" v-if='false' color="primary" @click="detail(item)">
+					<v-btn v-if='isChongQing||isTongLing'    class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="qianzi(item)">
+					签章
+					<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+					</v-btn>
+					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" v-else color="primary" @click="detail(item)">
 						详情
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
-					<v-btn    class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="qianzi(item)">
-						签章
-						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-					</v-btn>
+				
 					
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -109,6 +110,7 @@ export default {
         this.$http.post('/jgdzqz/hqddqzywlb',{}).then(res=>{
             console.log(res)
             this.listData=res
+		
         })
     },
 	methods: {
