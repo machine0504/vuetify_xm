@@ -11,7 +11,7 @@
           <bit-input label="坐落" v-model="zl"></bit-input>
           <bit-input label="出卖方" v-model="zmf"></bit-input>
           <bit-input label="买受方" v-model="msf"></bit-input>
-          <bit-input label="托管协议编号" v-model="xybh"></bit-input>
+          <bit-input label="托管协议编号" v-model="ywbh"></bit-input>
         </div>
       </div>
       <table style="margin-top:10px;">
@@ -75,7 +75,7 @@ export default {
       zl: '',
       zmf: '',
       msf: '',
-      xybh: ''
+      ywbh: ''
     }
   },
   watch: {
@@ -108,6 +108,12 @@ export default {
       if (!param) {
         this.$message.error("功能开发中!")
         return
+      }
+      if (param == 52166) {
+        if (!this.zl && !this.zmf && !this.msf && !this.ywbh) {
+          this.$message.error("存量房托管资金查询表必须输入坐落、出卖方、买受方、托管协议编号其中之一!")
+          return
+        }
       }
       let a = document.createElement("a")
       let str = this.link + param
@@ -145,10 +151,10 @@ export default {
       } else {
         str += `_zmf:`
       }
-      if (this.xybh) {
-        str += `_xybh:${this.xybh}`
+      if (this.ywbh) {
+        str += `_ywbh:${this.ywbh}`
       } else {
-        str += `_xybh:`
+        str += `_ywbh:`
       }
       a.setAttribute("href", str)
       document.body.appendChild(a)
