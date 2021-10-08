@@ -87,7 +87,6 @@ export let dwgl =   ()=>{
 
                 data.jd_f = {}
                 data.jd_f.zl = ''
-                data.jd_f.zddjdydm = '999999'
                 data.jd_f.zhlist = []
                 data.jd_f.zhlist.push({
                     zl:'',
