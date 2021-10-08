@@ -142,6 +142,7 @@
                                     :itemText="zd.sm.itemText"
                                     :itemValue="zd.sm.itemValue"
                                     :required='zd.sm.required'
+                                    :noDefault='true'
                                   ></bit-select>
                                 </template>
                               </v-col>
