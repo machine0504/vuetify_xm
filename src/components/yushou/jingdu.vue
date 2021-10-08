@@ -16,16 +16,8 @@
             </v-card>
         </div>
         <div class="modules-div">
-            <!-- <div class="bit-title"><bit-title title="项目"></bit-title></div>
-                <v-card outlined >
-                    <v-card-text class="pa-2 pb-3 pt-1">
-                        <add-ress :edit="canEdit" :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}"></add-ress>
-                        <v-row class="pa-0 ma-0">
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" disabled v-model="data.jd_f.xmmc" clearable auto-grow></bit-input></v-col>
-                        </v-row>
-                    </v-card-text>
-                </v-card> -->
-            <div class="bit-title"><bit-title title="项目-进度"></bit-title></div>
+          
+            <!-- <div class="bit-title"><bit-title title="项目-进度"></bit-title></div>
                 <v-card outlined >
                     <v-card-text class="pa-2 pb-3 pt-1">
                         <v-row class="pa-0 ma-0">
@@ -34,7 +26,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="拟竣工日期" disabled v-model="data.jd_f.jgrq" :today="false"></bit-date></v-col>
                         </v-row>
                     </v-card-text>
-                </v-card>
+                </v-card> -->
         </div>
         <div class="modules-div">
             <div class="bit-title"><bit-title title="幢-进度"></bit-title></div>
