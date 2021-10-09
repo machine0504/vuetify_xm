@@ -103,16 +103,17 @@
 					 @click="huitui(click_item)">
 						回退
 					</v-btn>
-					<v-btn  v-if="ShowTiJiao"    color="blue lighten-4" rounded @click="tijiao(click_item)">
-						提交
-					</v-btn>
 					<v-btn
-					    v-else
+					    v-if="!ShowTiJiao"
 						color="blue lighten-4" rounded 
 						@click='qianZiQianZhang(click_item)'
 					>
 					   签字/签章
 					</v-btn>
+					<v-btn   :disabled='!ShowTiJiao'   color="blue lighten-4" rounded @click="tijiao(click_item)">
+						提交
+					</v-btn>
+					
 				
 					
 				</v-card-actions>
