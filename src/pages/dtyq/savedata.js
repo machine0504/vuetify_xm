@@ -87,7 +87,6 @@ export let dwgl =   ()=>{
 
                 data.jd_f = {}
                 data.jd_f.zl = ''
-                data.jd_f.zddjdydm = '999999'
                 data.jd_f.zhlist = []
                 data.jd_f.zhlist.push({
                     zl:'',
@@ -101,6 +100,11 @@ export let dwgl =   ()=>{
     })
 }
 export let queryInfo =(data,listdata)=>{
+     //土地成本自动从楼面单价取值
+     if(  data.jd_f.zhlist[0].tdcb==''||data.jd_f.zhlist[0].tdcb==null||data.jd_f.zhlist[0].tdcb==undefined){
+        data.jd_f.zhlist[0].tdcb = data.jd_f.lmdj
+     }
+    
      //分别从那里取值
      listdata.forEach(yq => {
         if(yq.sm.suoshu=='jd_gr'){

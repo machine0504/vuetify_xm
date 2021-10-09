@@ -113,14 +113,15 @@ export default {
 			},
             zongdiobj:['xmbh','jsydghxkzh','jsydghxmmc','xmtgm','xmzl','xmzl1','tdhtgphtbh','crhtydkgrq',
             'crhtydjgrq','xmzqs','jzmj','lmdj','pq','sq','jj','gdjt','gy','cbd','sfszhjzsd','lsjndj','zhxqdj','zpsjzbl','sheng','shi','qx'],
-            zhuangobjg:['xmbh','jsydghxkzh','jsydghxmmc','xmtgm','xmzl','xmzl1','tdhtgphtbh','crhtydkgrq',
+            zhuangobjg:['zdxh','xmbh','jsydghxkzh','jsydghxmmc','xmtgm','xmzl','xmzl1','tdhtgphtbh','crhtydkgrq',
             'crhtydjgrq','xmzqs','jzmj','lmdj','pq','sq','jj','gdjt','gy','cbd','sfszhjzsd','lsjndj','zhxqdj','zpsjzbl',
-            'tdsyzh','zddm','zl','jdb','ljx','sq1','dz','xz','nz','bz','tdsyqqdfs','zdmj','tdyt','qsrq','zzrq',
+            'tdsyzh','zddjdydm','zl','jdb','ljx','sq1','dz','xz','nz','bz','tdsyqqdfs','zdmj','tdyt','qsrq','zzrq',
             'zzs','dkmc','jzzmj','zzmj','zzts','tcwmj','tcwts','jdctcwdmgs','jdctcwdxgs','sm','rjl','sheng','shi','qx'],
         }
     },
     mounted(){
         this.getListDataFn()
+        console.log('这是重庆版本10/8 发版')
     },
     methods:{
         addZhuang(index){

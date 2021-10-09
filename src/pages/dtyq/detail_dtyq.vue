@@ -142,6 +142,7 @@
                                     :itemText="zd.sm.itemText"
                                     :itemValue="zd.sm.itemValue"
                                     :required='zd.sm.required'
+                                    :noDefault='true'
                                   ></bit-select>
                                 </template>
                               </v-col>
@@ -275,19 +276,20 @@ export default {
                       }
                       else{
                           let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
-                          if(zd.sm.zd!='boolean'){
-                               items.unshift({dickey: "无",dicvalue:'无'})
-                               zd.sm.items = items
+                          if(zd.sm.zd=='boolean'||zd.zdzwmc=='土地用途'||zd.zdzwmc=='楼幢类型'||zd.zdzwmc=='建筑结构'){
+                              zd.sm.items = items
                           }else{
-                             
-                               zd.sm.items = items
+                              items.unshift({dickey: "无",dicvalue:'无'})
+                              zd.sm.items = items
                           }
                       }
                     }catch(e){
                       console.log(zd)
                     }
                   }else if(zd.sm.items && zd.sm.items.length > 0){
-                    zd.sm.items.unshift({text: "无",value:'无'})
+                    if(zd.zdzwmc!='土地使用权取得方式'||zd.zdzwmc!='所属项目期数'){
+                        zd.sm.items.unshift({text: "无",value:'无'})
+                    }
                   }
                 }
                 if (zd.sm.disabled == "!canEdit") {
