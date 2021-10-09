@@ -175,6 +175,7 @@ export default {
                 })
                 if(zxharr.length>0){
                     this.$loading.show()
+                    //拿项目管理的宗地的ywbh
                     let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
                     data.jd_gr  =  zongdiobj.jd_gr
                     data.jd_f  =  zongdiobj.jd_f
