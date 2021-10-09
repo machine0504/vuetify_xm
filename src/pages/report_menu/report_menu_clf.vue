@@ -8,7 +8,7 @@
           <bit-date label="结束时间" v-model="endTime" clearable :today="false"></bit-date>
         </div>
         <div class="flex">
-          <bit-input label="坐落" v-model="zl"></bit-input>
+          <bit-input label="坐落" v-model="fwzl"></bit-input>
           <bit-input label="出卖方" v-model="zmf"></bit-input>
           <bit-input label="买受方" v-model="msf"></bit-input>
           <bit-input label="托管协议编号" v-model="ywbh"></bit-input>
@@ -72,7 +72,7 @@ export default {
       yh: '',
       startTime: "",
       endTime: "",
-      zl: '',
+      fwzl: '',
       zmf: '',
       msf: '',
       ywbh: ''
@@ -110,7 +110,7 @@ export default {
         return
       }
       if (param == 52166) {
-        if (!this.zl && !this.zmf && !this.msf && !this.ywbh) {
+        if (!this.fwzl && !this.zmf && !this.msf && !this.ywbh) {
           this.$message.error("存量房托管资金查询表必须输入坐落、出卖方、买受方、托管协议编号其中之一!")
           return
         }
@@ -136,10 +136,10 @@ export default {
       } else {
         str += `_jdyh:`
       }
-      if (this.zl) {
-        str += `_zl:${this.zl}`
+      if (this.fwzl) {
+        str += `_fwzl:${this.fwzl}`
       } else {
-        str += `_zl:`
+        str += `_fwzl:`
       }
       if (this.msf) {
         str += `_msf:${this.msf}`
