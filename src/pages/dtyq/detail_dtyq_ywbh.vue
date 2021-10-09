@@ -330,18 +330,19 @@ export default {
                       else{
                           
                           let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
-                          if(zd.sm.zd!='boolean'){
-                               items.unshift({dickey: "无",dicvalue:'无'})
-                               zd.sm.items = items
+                        if(zd.sm.zd=='boolean'||zd.zdzwmc=='土地用途'||zd.zdzwmc=='楼幢类型'||zd.zdzwmc=='建筑结构'){
+                              zd.sm.items = items
                           }else{
-                              
-                               zd.sm.items = items
+                              items.unshift({dickey: "无",dicvalue:'无'})
+                              zd.sm.items = items
                           }
                          
                       }
                     }catch(e){}
                   }else if(zd.sm.items && zd.sm.items.length > 0){
-                    zd.sm.items.unshift({text: "无",value:'无'})
+                      if(zd.zdzwmc!='土地使用权取得方式'||zd.zdzwmc!='所属项目期数'){
+                        zd.sm.items.unshift({text: "无",value:'无'})
+                    }
                   }
                 }
                 //是否可编辑
@@ -397,7 +398,7 @@ export default {
           }
         });
         
-        this.ssqcanEdit = !(this.ywdy.hddy.sjywmc=='价格会商')
+       
         
 
         //复制一个动态页签值，保存之后刷线页面使用
@@ -508,8 +509,11 @@ export default {
           this.selectYwxl = this.ywdy.ywdy.ywdyxh;
           if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
             this.canEdit = true;
+           
+            this.ssqcanEdit = !(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察')
           } else {
             this.canEdit = false;
+             this.ssqcanEdit = false
           }
           
 
@@ -521,12 +525,25 @@ export default {
     },
     //获取附件列表
     async getfujian(callback) {
-      await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
+      if(this.ywdy.hddy.hdwzh == "首活动"){
+        await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
           this.zjlbData = res.total;
           if (callback) {
             callback();
           }
-        });
+      });
+      }else{
+        let Zxharr = []
+        this.data.jd_f.zhlist.forEach(item=>{
+          Zxharr.push(item.zxh)
+        })
+        this.$http.post('/file/get/picture/list',[...Zxharr]).then(res=>{
+          this.zjlbData = res.total;
+          if (callback) {
+            callback();
+          }
+        })
+      }
     },
     //按钮判断
     btnTypeFn() {
@@ -733,7 +750,6 @@ export default {
         })
       })
     },
-
     //监听输入框数据
     watchMoneyInput($event, fenzu_index){
       this.tabArr.forEach(yq=>{
@@ -784,7 +800,7 @@ export default {
       if(string=='jzgcsgxkzh'){
           let jzgcsgxkzh = ''
           this.tabArr.forEach(yq=>{
-            if(yq.yqbt=='进度'){
+            if(yq.yqbt=='幢'){
                yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
                    if(zd.sm.appendstring == 'jzgcsgxkzh'){
                             jzgcsgxkzh = zd.modelVal
@@ -797,7 +813,7 @@ export default {
                  this.$http.post('/adiAllPost/dsj-zj-jzgcsgxkz',{certificatenumber:jzgcsgxkzh}).then(res=>{
                         if(res.jsdw){
                           this.tabArr.forEach(yq=>{
-                            if(yq.yqbt=='进度'){
+                            if(yq.yqbt=='幢'){
                                yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
                                  if(zd.zdzwmc=='设计单位'){
                                       zd.modelVal = res.sjdw

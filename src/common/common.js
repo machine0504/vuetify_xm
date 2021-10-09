@@ -3362,11 +3362,11 @@ const scanValidateFn = async ( hddy, autofill ) => {
 				}
 			} else if ( hddy.hdczqllb == '抵押权' ) {
 				if ( autofill.indexOf( 'jd_dyq' ) != -1 ) {
-					if ( grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 ) {
+					if ( grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '公积金中心' ) != -1) {
 						resolve( );
 					} else {
 						Vue.prototype.$loading.hide( );
-						Vue.prototype.$confirm( '您当前登录单位不是银行!', [ {
+						Vue.prototype.$confirm( '您当前登录单位不是银行或公积金中心!', [ {
 							text: '返回',
 							onPress: ( ) => {
 								router.back( );
