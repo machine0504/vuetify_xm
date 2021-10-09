@@ -211,6 +211,7 @@ export default {
                   await this.$store.commit("userInfo/set", res3);
                   //判断是否是苏小登忘记密码
                   if(this.$route.query.sxd){
+                    await this.$bit.storage.setItem('_fromLogin', '/govlogin?suxiaodeng=1')
                     await this.$router.replace("/govlogintuser");
                   }else{
                     await this.$router.replace("/index");

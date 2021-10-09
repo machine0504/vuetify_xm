@@ -121,6 +121,7 @@ export default {
     },
     mounted(){
         this.getListDataFn()
+        console.log('这是重庆版本10/8 发版')
     },
     methods:{
         addZhuang(index){
