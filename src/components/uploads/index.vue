@@ -334,7 +334,10 @@ export default {
     //2021016 张老师指示 铜陵线下放开身份证上传 不做人证固化
     if (window.baseConfig.versionType.indexOf("北海") != -1) {
       this.disSfz = false;
-    } else {
+    }else if(window.baseConfig.versionType.indexOf("重庆") != -1){
+      this.disSfz = false;
+    } 
+    else {
       if (
         window.baseConfig.versionType.indexOf("铜陵") != -1 &&
         this.grInfo.dqdwlb.indexOf("资规") != -1
