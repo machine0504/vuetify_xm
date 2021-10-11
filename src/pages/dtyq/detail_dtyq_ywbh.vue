@@ -169,7 +169,7 @@
             <template v-if="tab.yqbt == '附件'">
               <template>
                 <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-                <up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+                <up-load :ywbh="ywbh" :uploadAble="canEdit" :zjlbData="zjlbData"></up-load>
               </template>
             </template>
            
@@ -539,25 +539,43 @@ export default {
     },
     //获取附件列表
     async getfujian(callback) {
-      // if(this.ywdy.hddy.hdwzh == "首活动"){
+      if(this.ywdy.hddy.hdwzh == "首活动"){
         await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
           this.zjlbData = res.total;
           if (callback) {
             callback();
           }
       });
-      // }else{
-      //   let Zxharr = []
-      //   this.data.jd_f.zhlist.forEach(item=>{
-      //     Zxharr.push(item.zxh)
-      //   })
-      //   this.$http.post('/file/get/picture/list',[...Zxharr]).then(res=>{
-      //     this.zjlbData = res.total;
-      //     if (callback) {
-      //       callback();
-      //     }
-      //   })
-      // }
+      }else{
+        let Zxharr = []
+        this.data.jd_f.zhlist.forEach(item=>{
+          Zxharr.push(item.zxh)
+        })
+        this.$http.post('/file/get/picture/list',[...Zxharr]).then(res=>{
+          this.zjlbData = []
+
+          //将相同文件类型的文件链接进行合并展示
+          res.total.forEach(item=>{
+            let tianjia = true
+            if(this.zjlbData.length>0){
+              this.zjlbData.forEach(img=>{
+                if(img.wjmc==item.wjmc){
+                  img.uploadList = [...img.uploadList,...item.uploadList]
+                  tianjia = false
+                }
+              })
+              if(tianjia){
+                this.zjlbData.push(JSON.parse(JSON.stringify(item)))
+              }
+            }else{
+               this.zjlbData.push(item)
+            }
+          })
+          if (callback) {
+            callback();
+          }
+        })
+      }
     },
     //按钮判断
     btnTypeFn() {
