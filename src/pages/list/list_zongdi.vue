@@ -90,6 +90,7 @@
 </template>
 
 <script>
+import {dwgl} from "../dtyq/savedata.js"
 export default {
     name:"list_zongdi",
     data(){
@@ -196,8 +197,19 @@ export default {
                 this.$loading.hide();
             });
         },
-        addnew(){
-             this.$router.push('/detail_dtyq?ywxh='+this.$route.query.ywxh)
+        //新增建设项目
+        async addnew(){
+            this.$loading.show()
+            let data = {}
+            data = await dwgl();
+            data.hd = {ywxlxh:21311}
+            data.ywxh = 21315
+             this.$api.saveData(data).then(async res => {
+                this.$loading.show();
+                this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: res,ywxh: 21315});
+            }).catch(async err => {
+                this.$loading.hide();
+            });
         },
         addzhuang(){
 
