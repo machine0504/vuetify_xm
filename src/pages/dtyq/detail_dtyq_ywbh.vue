@@ -525,25 +525,25 @@ export default {
     },
     //获取附件列表
     async getfujian(callback) {
-      if(this.ywdy.hddy.hdwzh == "首活动"){
+      // if(this.ywdy.hddy.hdwzh == "首活动"){
         await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
           this.zjlbData = res.total;
           if (callback) {
             callback();
           }
       });
-      }else{
-        let Zxharr = []
-        this.data.jd_f.zhlist.forEach(item=>{
-          Zxharr.push(item.zxh)
-        })
-        this.$http.post('/file/get/picture/list',[...Zxharr]).then(res=>{
-          this.zjlbData = res.total;
-          if (callback) {
-            callback();
-          }
-        })
-      }
+      // }else{
+      //   let Zxharr = []
+      //   this.data.jd_f.zhlist.forEach(item=>{
+      //     Zxharr.push(item.zxh)
+      //   })
+      //   this.$http.post('/file/get/picture/list',[...Zxharr]).then(res=>{
+      //     this.zjlbData = res.total;
+      //     if (callback) {
+      //       callback();
+      //     }
+      //   })
+      // }
     },
     //按钮判断
     btnTypeFn() {
