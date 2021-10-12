@@ -276,7 +276,7 @@ export default {
 				//再获取详情
 				this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
 					this.data  =  res
-          console.log(JSON.stringify(res))
+          
 					reslove()
 				})
 			})
@@ -330,20 +330,18 @@ export default {
                         })
                       }
                       else{
-                          
-                          let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
+                        let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
                         if(zd.sm.zd=='boolean'||zd.zdzwmc=='土地用途'||zd.zdzwmc=='楼幢类型'||zd.zdzwmc=='建筑结构'){
-                              zd.sm.items = items
-                          }else{
-                              items.unshift({dickey: "无",dicvalue:'无'})
-                              zd.sm.items = items
-                          }
-                         
+                          zd.sm.items = items
+                        }else{
+                          items.unshift({dickey: "无",dicvalue:'无'})
+                          zd.sm.items = items
+                        }
                       }
                     }catch(e){}
                   }else if(zd.sm.items && zd.sm.items.length > 0){
-                      if(zd.zdzwmc!='土地使用权取得方式'||zd.zdzwmc!='所属项目期数'){
-                        zd.sm.items.unshift({text: "无",value:'无'})
+                    if(zd.zdzwmc!='土地使用权取得方式'&&zd.zdzwmc!='所属项目期数'&&zd.zdzwmc!='项目总期数'&&zd.zdzwmc!='是否为首次申报价格会商'){
+                      zd.sm.items.unshift({text: "无",value:'无'})
                     }
                   }
                 }
