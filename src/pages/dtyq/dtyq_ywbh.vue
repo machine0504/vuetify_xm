@@ -1,7 +1,6 @@
 <template>
- <v-form ref="form_dtyq" lazy-validation >
+<v-form ref="form_dtyq" lazy-validation >
 	<div class="page-zjjg" ref="pageZjjg" v-if="!ifShow">
-       
 		<v-tabs
 			v-model="tab"
 			class="bit-tabs"
@@ -16,7 +15,6 @@
             v-if='tabArr.length>0'
 		>
 		    <!-- 所有业务 -->
-           
 			<template v-for='yq in tabArr'>
 				<v-tab :href="'#'+yq.yqbt +'tab'"  :key="yq.yqbt+'tab'" :title="yq.yqbt">
 					<span>{{yq.yqbt}}</span>
@@ -71,7 +69,6 @@
                                 </v-btn>
                             </div>
                              <v-card outlined>
-                                
                                 <v-card-text class="pa-2 pb-3 pt-1">
                                     <v-row class="pa-0 ma-0">
                                         <v-col
@@ -109,7 +106,6 @@
                                                 :today="zd.sm.today"
                                                 :disabled="zd.sm.disabled"
                                                 :required='zd.sm.required'
-                                                
                                             ></bit-date>
                                             </template>
                                             <template v-if="zd.xslx == 'select'">
@@ -141,10 +137,8 @@
                     </div>
 				</v-tab-item>
 			</template>
-      
-			
 		</v-tabs>
-        
+
 		<!-- 按钮 -->
         <div v-if='canEdit'>
             <bit-tip :tip="btnType.tip" center></bit-tip>
@@ -158,8 +152,7 @@
                 </v-btn>
             </div>
         </div>
-	  <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
-  
+	    <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
 	</div>
 </v-form>
 </template>
@@ -416,7 +409,6 @@ export default {
                 }
             });
         },
-        
         //按钮判断
         btnTypeFn() {
             if(this.ymms=='项目管理'||this.ymms=='单位管理'){
@@ -539,7 +531,6 @@ export default {
                 this.hiddenLoadFn(false);
             }
         },
-
         //页签排序
         arrSort(key) {
             return function (value1, value2) {
@@ -548,8 +539,6 @@ export default {
                 return val1 - val2;
             };
         },
-       
-		
         //查询数据
         query(string,fenzu_index){
             if(string=='jzgcsgxkzh'){
@@ -721,7 +710,6 @@ export default {
                 }
             }
         },
-		
         //更新签字状态
         async newQianZi(callback){
             let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
@@ -737,7 +725,6 @@ export default {
             callback()
             }
         },
-
         //获取附件列表
         async getfujian(callback) {
             if(this.ywdy.hddy.hdwzh == "首活动"||this.ywdy.hddy.sjywmc=='单位管理'){
@@ -777,7 +764,6 @@ export default {
                 })
             }
         },
-
         //保存与回显数据
         async saveFnTwo(){
             saveInfo(this.data, this.tabArr);
@@ -792,7 +778,6 @@ export default {
                 this.btnTypeFn()
             });
         },
-
         //保存数据
         async saveFn(callback) {
             this.$loading.show()
@@ -803,7 +788,6 @@ export default {
                 }
             });
         },
-
         //要签字的提交管理部门
         async submitFn() {
             if(!this.$refs.form_dtyq.validate()){
@@ -852,7 +836,6 @@ export default {
                 })
             })
         },
-
         //添加分组
         addFenzu(fenzu, fzxx) {
             let arr = JSON.parse(JSON.stringify(fenzu));
@@ -904,7 +887,7 @@ export default {
                 this.data.jd_f.qx = data.qx;
             }
         },
-
+        //按钮点击事件
         btnClick(index){
             this.btnType.btns[index].fn();
         }
