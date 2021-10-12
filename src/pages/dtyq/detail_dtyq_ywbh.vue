@@ -114,7 +114,7 @@
                                 <template v-if="zd.xslx == 'input'">
                                   <bit-input
                                     :disabled="zd.sm.disabled"
-                                    :auto-grow="zd.sm.autoGrow"
+                                    auto-grow
                                     :append-icon="zd.sm.appendIcon"
                                     @click:append="query(zd.sm.appendstring,fenzu_index)"
                                     @input="watchMoneyInput($event,fenzu_index)"
@@ -130,7 +130,7 @@
                                 <template v-if="zd.xslx == 'date'">
                                   <bit-date
                                     :label="zd.zdzwmc"
-                                    :auto-grow="zd.sm.autoGrow"
+                                    auto-grow
                                     v-model="zd.modelVal"
                                      :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
@@ -142,7 +142,7 @@
                                 <template v-if="zd.xslx == 'select'">
                                   <bit-select
                                     :label="zd.zdzwmc"
-                                    :auto-grow="zd.sm.autoGrow"
+                                    auto-grow
                                     v-model="zd.modelVal"
                                      :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
