@@ -64,36 +64,32 @@ export default {
 			}
 			kfqyInfo.grxx.push(fzren)
 			kfqyInfo.grxx.push(faren)
-			await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
-					kfqyInfo.dwlb = res.dwlb
-					kfqyInfo.dwxh = null
-					kfqyInfo.dwqch = res.dwqch
-					kfqyInfo.grlb = '出让方'
-					kfqyInfo.qllb = '所有权'
-					kfqyInfo.zjlb = res.zjlb
-					kfqyInfo.dz = res.dz
-					kfqyInfo.zjhm = res.zjhm
-					kfqyInfo.zzjgdm = this.params.zzjgdm
-					kfqyInfo.sshy = this.params.sshy
-					kfqyInfo.yyzz = this.params.yyzz
-					kfqyInfo.lxdh = this.params.dwlxdh
-					kfqyInfo.zzzjhm = this.params.qyzzzsh
-				});	
+			
+			kfqyInfo.dwlb = '开发企业'
+			kfqyInfo.dwxh = null
+			kfqyInfo.dwqch = this.params.dwqch
+			kfqyInfo.grlb = '出让方'
+			kfqyInfo.qllb = '所有权'
+			kfqyInfo.zjlb = '统一社会信用代码'
+			kfqyInfo.dz = this.params.dz
+			kfqyInfo.zjhm = this.params.zjhm
+			kfqyInfo.zzjgdm = this.params.zzjgdm
+			kfqyInfo.sshy = this.params.sshy
+			kfqyInfo.yyzz = this.params.yyzz
+			kfqyInfo.lxdh = this.params.dwlxdh
+			kfqyInfo.zzzjhm = this.params.qyzzzsh
+				
 				this.data.jd_gr.push(kfqyInfo)
-				if(this.jdrData.length == 0){
-				 await this.$http.get("/v1/user/getSession").then(res => {
-						let aaa = {};
-							aaa.grlb = "出让方";
-							aaa.grqch = res.dwinfo.dwqch;
-							aaa.zjhm = res.dwinfo.zjhm;
-							aaa.zjlb = res.dwinfo.zjlb;
-							aaa.lxdh = res.dwinfo.lxdh;
-						this.jdrData.push(aaa);
+				
+				let aaa = {};
+				aaa.grlb = "出让方";
+				aaa.grqch = this.params.dwqch;
+				aaa.zjhm = this.params.zjhm;
+				aaa.zjlb = '统一社会信用代码';
+				aaa.lxdh = this.params.lxdh;
+				this.jdrData.push(aaa);
 						
-					}).catch(err=>{
-						
-					});
-				}
+					
 				this.data.jd_ql = {};
 				this.data.jd_ql.syq = [];
 				this.data.jd_ql.dyq = [];
@@ -125,7 +121,13 @@ export default {
 				this.$loading.show()
 			    this.$api.saveData(this.data).then(res=>{
 					this.$loading.show()
-					this.$router.replace({path:'/detail_dtyq_ywbh',query:{ywbh:res,ywxh:this.params.ywxh}})
+					this.$api.queryDetailData({ywbh:res}).then(yxh=>{
+						this.$loading.show()
+						this.$http.post('/organization/create/relation',{ywbh:res,dwxh:yxh.jd_gr[0].dwxh}).then(resm=>{
+							this.$loading.show()
+							this.$router.replace({path:'/detail_dtyq_ywbh',query:{ywbh:res,ywxh:this.params.ywxh}})
+						})
+					})
 				})
    		},
         
