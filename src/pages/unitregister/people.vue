@@ -325,7 +325,32 @@ export default {
       this.dialog=false
       //法人审核
       if(this.radioGroup=='1'){
-        this.share1(this.unitdata,this.rgsdata);
+         this.$http
+            .post("/organization/register", this.objData)
+            .then(res=>{
+               if (res.newUserID) {
+                this.func(res.newUserID);
+                let unitdata = {
+                  ywbh: res.ywbh,
+                  hdxh: res.hdxh,
+                  fddbrqc: this.$refs.company.person,
+                };
+                let rgsdata={
+                  fzrqch: this.$refs.company.wtdlrqc,
+                  dwlb: this.dwlb,
+                  dwqch: this.$refs.company.name,
+                }
+               
+                this.share1(unitdata,rgsdata);
+            
+              } else {
+                this.$confirm("注册失败.014MDX", [
+                  {
+                    text: "知道了",
+                  },
+                ]);
+              }
+        })
       }
       //政府审核
       else if(this.radioGroup=='2'){
@@ -359,7 +384,10 @@ export default {
               fzrlxdh: this.$refs.company.wtdlrlxdh,
               dwlxdh:this.$refs.company.dwlxdh
             }
-          await this.$http
+          if(window.baseConfig.versionType.indexOf('重庆')!=-1&&this.dwlb=='开发企业'){
+                  this.dialog=true
+          }else{
+           await this.$http
             .post("/organization/register", this.objData)
             .then((res) => {
               if (res.newUserID) {
@@ -374,14 +402,9 @@ export default {
                   dwlb: this.dwlb,
                   dwqch: this.$refs.company.name,
                 }
-                //8.30 祥哥要求 重庆开发企业可以政府审核和法人审核
-                if(window.baseConfig.versionType.indexOf('重庆')!=-1&&this.dwlb=='开发企业'){
-                  this.dialog=true
-                  this.unitdata=unitdata
-                  this.rgsdata=rgsdata
-                }else{
-                  this.share1(unitdata,rgsdata);
-                }
+                
+                this.share1(unitdata,rgsdata);
+            
               } else {
                 this.$confirm("注册失败.014MDX", [
                   {
@@ -390,6 +413,9 @@ export default {
                 ]);
               }
             });
+         //10月12日据文鑫新接口需求需要修改注册方式
+          }
+         
         }
         //银行
         else if (this.money) {

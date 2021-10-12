@@ -529,8 +529,8 @@ export default [ {
 	//带业务编号的动态表单
 	{
 		path: '/detail_dtyq_ywbh',
-		name: 'dtyq_ywbh',
-		component: ( ) => import( '@/pages/dtyq/dtyq_ywbh' ),
+		name: 'detail_dtyq_ywbh',
+		component: ( ) => import( '@/pages/dtyq/detail_dtyq_ywbh' ),
 		meta: {
 			auth: true
 		}

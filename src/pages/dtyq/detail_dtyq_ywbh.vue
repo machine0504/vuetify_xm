@@ -248,9 +248,6 @@ export default {
         this.jiedaoArr = res
         })
        
-        
-       
-
         await this.getYwData()
 
         //先获取签章状态
@@ -537,7 +534,7 @@ export default {
     },
     //获取附件列表
     async getfujian(callback) {
-      if(this.ywdy.hddy.hdwzh == "首活动"){
+      if(this.ywdy.hddy.hdwzh == "首活动"||this.ywdy.hddy.sjywmc=='单位管理'){
         await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
           this.zjlbData = res.total;
           if (callback) {
@@ -738,10 +735,11 @@ export default {
         return false
       }
       //将要签字的业务显示在印章管理员的页面
-      
+        this.$loading.show()
         await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
         await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
         let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+        this.$loading.show()
         await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}).then(async qianzhang=>{
           this.$loading.show()
           if(qianzhang.isExist&&qianzhangdata.type=='fail'){
@@ -750,6 +748,7 @@ export default {
                await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
              }
 				  }
+           this.$loading.show()
           await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
             this.$loading.show()
             if(res.type=='fail'){
