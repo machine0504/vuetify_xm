@@ -114,7 +114,7 @@
                                 <template v-if="zd.xslx == 'input'">
                                   <bit-input
                                     :disabled="zd.sm.disabled"
-                                    :auto-grow="zd.sm.autoGrow"
+                                    auto-grow
                                     :append-icon="zd.sm.appendIcon"
                                     @click:append="query(zd.sm.appendstring,fenzu_index)"
                                     @input="watchMoneyInput($event,fenzu_index)"
@@ -130,7 +130,7 @@
                                 <template v-if="zd.xslx == 'date'">
                                   <bit-date
                                     :label="zd.zdzwmc"
-                                    :auto-grow="zd.sm.autoGrow"
+                                    auto-grow
                                     v-model="zd.modelVal"
                                      :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
@@ -142,7 +142,7 @@
                                 <template v-if="zd.xslx == 'select'">
                                   <bit-select
                                     :label="zd.zdzwmc"
-                                    :auto-grow="zd.sm.autoGrow"
+                                    auto-grow
                                     v-model="zd.modelVal"
                                      :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
@@ -169,7 +169,7 @@
             <template v-if="tab.yqbt == '附件'">
               <template>
                 <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-                <up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+                <up-load :ywbh="ywbh" :uploadAble="canEdit" :zjlbData="zjlbData"></up-load>
               </template>
             </template>
            
@@ -228,7 +228,9 @@ export default {
 
       fujianshowbox:false,
 
-      qianZhangObj:{}
+      qianZhangObj:{},
+
+      shifoushouci:[],
     };
   },
   async created() {
@@ -274,7 +276,7 @@ export default {
 				//再获取详情
 				this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
 					this.data  =  res
-          console.log(JSON.stringify(res))
+          
 					reslove()
 				})
 			})
@@ -328,20 +330,19 @@ export default {
                         })
                       }
                       else{
-                          
-                          let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
-                          if(zd.sm.zd!='boolean'){
-                               items.unshift({dickey: "无",dicvalue:'无'})
-                               zd.sm.items = items
-                          }else{
-                              
-                               zd.sm.items = items
-                          }
-                         
+                        let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
+                        if(zd.sm.zd=='boolean'||zd.zdzwmc=='土地用途'||zd.zdzwmc=='楼幢类型'||zd.zdzwmc=='建筑结构'){
+                          zd.sm.items = items
+                        }else{
+                          items.unshift({dickey: "无",dicvalue:'无'})
+                          zd.sm.items = items
+                        }
                       }
                     }catch(e){}
                   }else if(zd.sm.items && zd.sm.items.length > 0){
-                    zd.sm.items.unshift({text: "无",value:'无'})
+                    if(zd.zdzwmc!='土地使用权取得方式'&&zd.zdzwmc!='所属项目期数'&&zd.zdzwmc!='项目总期数'&&zd.zdzwmc!='是否为首次申报价格会商'){
+                      zd.sm.items.unshift({text: "无",value:'无'})
+                    }
                   }
                 }
                 //是否可编辑
@@ -370,6 +371,18 @@ export default {
                 }
               });
             }
+
+            //将整个分组进行保存
+            if(fenzu.fzmc=='同业态信息-企业填写'){
+              this.shifoushouci = JSON.parse(JSON.stringify(fenzu))
+              if(this.data.hd.sjly==1){
+
+              }else{
+               fenzu.ziduanList =  fenzu.ziduanList.filter((element)=>{
+                     return element.zdzwmc == '是否为首次申报价格会商'
+                })
+              }
+            }
          
           });
         });
@@ -397,7 +410,7 @@ export default {
           }
         });
         
-        this.ssqcanEdit = !(this.ywdy.hddy.sjywmc=='价格会商')
+       
         
 
         //复制一个动态页签值，保存之后刷线页面使用
@@ -508,8 +521,11 @@ export default {
           this.selectYwxl = this.ywdy.ywdy.ywdyxh;
           if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
             this.canEdit = true;
+           
+            this.ssqcanEdit = !(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察')
           } else {
             this.canEdit = false;
+             this.ssqcanEdit = false
           }
           
 
@@ -521,12 +537,43 @@ export default {
     },
     //获取附件列表
     async getfujian(callback) {
-      await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
+      if(this.ywdy.hddy.hdwzh == "首活动"){
+        await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
           this.zjlbData = res.total;
           if (callback) {
             callback();
           }
-        });
+      });
+      }else{
+        let Zxharr = []
+        this.data.jd_f.zhlist.forEach(item=>{
+          Zxharr.push(item.zxh)
+        })
+        this.$http.post('/file/get/picture/list',[...Zxharr]).then(res=>{
+          this.zjlbData = []
+
+          //将相同文件类型的文件链接进行合并展示
+          res.total.forEach(item=>{
+            let tianjia = true
+            if(this.zjlbData.length>0){
+              this.zjlbData.forEach(img=>{
+                if(img.wjmc==item.wjmc){
+                  img.uploadList = [...img.uploadList,...item.uploadList]
+                  tianjia = false
+                }
+              })
+              if(tianjia){
+                this.zjlbData.push(JSON.parse(JSON.stringify(item)))
+              }
+            }else{
+               this.zjlbData.push(item)
+            }
+          })
+          if (callback) {
+            callback();
+          }
+        })
+      }
     },
     //按钮判断
     btnTypeFn() {
@@ -733,7 +780,6 @@ export default {
         })
       })
     },
-
     //监听输入框数据
     watchMoneyInput($event, fenzu_index){
       this.tabArr.forEach(yq=>{
@@ -762,29 +808,67 @@ export default {
     },
      //监听片区点击事件
     selectchange(zd,fenzu_index){
-         if(zd.zdzwmc=='片区'){
-             this.pianqu.forEach(item=>{
-               if(item.key==zd.modelVal){
-                 this.zipianqu = item.children
-               }
-             })
-              this.tabArr.forEach(yq=>{
-                if(yq.yqbt=='项目'){
-                  yq.fzxxList[fenzu_index].ziduanList.forEach(item=>{
-                    if(item.zdzwmc=='子片区'){
-                      item.sm.items = this.zipianqu
+        if(zd.zdzwmc=='片区'){
+            this.pianqu.forEach(item=>{
+              if(item.key==zd.modelVal){
+                this.zipianqu = item.children
+              }
+            })
+            this.tabArr.forEach(yq=>{
+              if(yq.yqbt=='项目'){
+                yq.fzxxList[fenzu_index].ziduanList.forEach(item=>{
+                  if(item.zdzwmc=='子片区'){
+                    item.sm.items = this.zipianqu
+                  }
+                })
+              }
+            })
+        }
+
+        if(zd.zdzwmc=='是否为首次申报价格会商'){
+            if(zd.modelVal=='1'){
+                this.tabArr.forEach((yq,index)=>{
+                  if(yq.yqbt=='价格申报'){
+                    if(yq.fzxxList[fenzu_index].ziduanList.length==1){
+                      this.shifoushouci.ziduanList.forEach(item=>{
+                        if(item.zdzwmc!='是否为首次申报价格会商'){
+                            let zd =  JSON.parse(JSON.stringify(item))
+                            if(zd.sm.rules){
+                              zd.sm.rules = formRules[zd.sm.rules]
+                            }
+                            yq.fzxxList[fenzu_index].ziduanList.push(zd)
+                            this.tabArrCopy[index].fzxxList[fenzu_index].ziduanList.push(zd)
+                        }
+                      })
                     }
+                  }
+                })
+            }else{
+              this.tabArr.forEach((yq,index)=>{
+                if(yq.yqbt=='价格申报'){
+                  this.data.jd_f.zhlist.forEach(item=>{
+                    item.sqbajmdj =''
+                    item.sqwqjmdj	 =''
+                    item.sqdjsj	 =''
+                    item.ypysmj	 =''
+                  })
+                  yq.fzxxList[fenzu_index].ziduanList =  yq.fzxxList[fenzu_index].ziduanList.filter((element)=>{
+                     return element.zdzwmc == '是否为首次申报价格会商'
+                  })
+                  this.tabArrCopy[index].fzxxList[fenzu_index].ziduanList = this.tabArrCopy[index].fzxxList[fenzu_index].ziduanList.filter((element)=>{
+                     return element.zdzwmc == '是否为首次申报价格会商'
                   })
                 }
               })
-         }
+            }
+        }
     },
     //查询数据
     query(string,fenzu_index){
       if(string=='jzgcsgxkzh'){
           let jzgcsgxkzh = ''
           this.tabArr.forEach(yq=>{
-            if(yq.yqbt=='进度'){
+            if(yq.yqbt=='幢'){
                yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
                    if(zd.sm.appendstring == 'jzgcsgxkzh'){
                             jzgcsgxkzh = zd.modelVal
@@ -797,7 +881,7 @@ export default {
                  this.$http.post('/adiAllPost/dsj-zj-jzgcsgxkz',{certificatenumber:jzgcsgxkzh}).then(res=>{
                         if(res.jsdw){
                           this.tabArr.forEach(yq=>{
-                            if(yq.yqbt=='进度'){
+                            if(yq.yqbt=='幢'){
                                yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
                                  if(zd.zdzwmc=='设计单位'){
                                       zd.modelVal = res.sjdw

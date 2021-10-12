@@ -1,0 +1,995 @@
+<template>
+ <v-form ref="form_dtyq" lazy-validation >
+	<div class="page-zjjg" ref="pageZjjg" v-if="!ifShow">
+       
+		<v-tabs
+			v-model="tab"
+			class="bit-tabs"
+			:class="{ vertical: $bit.deviceType == 'PC' }"
+			dark
+			center-active
+			:centered="false"
+			:vertical="$bit.deviceType == 'PC' ? true : false"
+			:grow="$bit.deviceType == 'PC' ? false : true"
+			:prev-icon="undefined"
+			:next-icon="undefined"
+            v-if='tabArr.length>0'
+		>
+		    <!-- 所有业务 -->
+           
+			<template v-for='yq in tabArr'>
+				<v-tab :href="'#'+yq.yqbt +'tab'"  :key="yq.yqbt+'tab'" :title="yq.yqbt">
+					<span>{{yq.yqbt}}</span>
+				</v-tab>
+				<v-tab-item :value="yq.yqbt+'tab'" :key="yq.yqbt+'tab'">
+					<div class="modules-div" v-if="yq.yqbt!='附件'">
+                        <!-- 以下为省市区组件 -->
+                        <div class="modules-div" v-if="yq.sm.shengshiqu">
+                            <v-card flat>
+                            <div class="bit-title" v-if='isChongQing'>
+                                <bit-title title="市、区"></bit-title>
+                            </div>
+                            <div class="bit-title" v-else>
+                                <bit-title title="省、市、区"></bit-title>
+                            </div>
+                            <div class="modules-content" style="margin-top: 20px">
+                                <v-card outlined>
+                                <v-card-text class="pa-2 pb-3 pt-1">
+                                    <add-ress
+                                    :edit="ssqcanEdit"
+                                    @areaChange="areaChangeFn"
+                                    :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}"
+                                    ></add-ress>
+                                </v-card-text>
+                                </v-card>
+                            </div>
+                            </v-card>
+                        </div>
+
+                        <div class="modules-content" v-for='(fenzu,fenzu_index) in yq.fzxxList' :key="fenzu.fzmc+fenzu_index">
+                            <div class="modules-content">
+                                <div class="bit-title"><bit-title :title="fenzu.fzmc"></bit-title></div>
+                            </div>
+                            <div class="add-btn-div" v-if="fenzu.sm.add&&ymms=='项目管理'">
+                                <v-btn
+                                    title="添加"
+                                    class="add-btn px-0"
+                                    depressed
+                                    text
+                                    color="primary"
+                                    ><v-icon size="36"
+                                    @click="addFenzu(fenzu, yq.fzxxList)"
+                                    >mdi-plus-circle</v-icon></v-btn>
+                                <v-btn
+                                    title="移除"
+                                    class="add-btn px-0"
+                                    depressed
+                                    text
+                                    color="error"
+                                    >
+                                    <v-icon size="36" @click="deleteFenzu(fenzu_index, yq.fzxxList)">mdi-minus-circle</v-icon>
+                                </v-btn>
+                            </div>
+                             <v-card outlined>
+                                
+                                <v-card-text class="pa-2 pb-3 pt-1">
+                                    <v-row class="pa-0 ma-0">
+                                        <v-col
+                                            v-for="zd in fenzu.ziduanList"
+                                            :key="'zd' + zd.zdzwmc"
+                                            class="pa-0 px-2"
+                                            cols="12"
+                                            sm="12"
+                                            md="6"
+                                            lg="4"
+                                        >
+                                            <template v-if="zd.xslx == 'input'">
+                                            <bit-input
+                                                :disabled="zd.sm.disabled"
+                                                auto-grow
+                                                :append-icon="zd.sm.appendIcon"
+                                                @click:append="query(zd.sm.appendstring,fenzu_index)"
+                                                @input="watchMoneyInput($event,fenzu_index)"
+                                                :rules="formRules[zd.sm.rules]"
+                                                :clearable="zd.sm.clearable"
+                                                :required='zd.sm.required'
+                                                :suffix="zd.sm.suffix"
+                                                :maxlength="zd.sm.maxlength"
+                                                :label="zd.zdzwmc"
+                                                v-model="zd.modelVal"
+                                            ></bit-input>
+                                            </template>
+                                            <template v-if="zd.xslx == 'date'">
+                                            <bit-date
+                                                :label="zd.zdzwmc"
+                                                auto-grow
+                                                v-model="zd.modelVal"
+                                                :rules="formRules[zd.sm.rules]"
+                                                :clearable="zd.sm.clearable"
+                                                :today="zd.sm.today"
+                                                :disabled="zd.sm.disabled"
+                                                :required='zd.sm.required'
+                                                
+                                            ></bit-date>
+                                            </template>
+                                            <template v-if="zd.xslx == 'select'">
+                                            <bit-select
+                                                :label="zd.zdzwmc"
+                                                auto-grow
+                                                v-model="zd.modelVal"
+                                                :rules="formRules[zd.sm.rules]"
+                                                :clearable="zd.sm.clearable"
+                                                :disabled="zd.sm.disabled"
+                                                :items="zd.sm.items"
+                                                @change="selectchange(zd,fenzu_index)"
+                                                :itemText="zd.sm.itemText"
+                                                :itemValue="zd.sm.itemValue"
+                                                :required='zd.sm.required'
+                                                :noDefault='true'
+                                            ></bit-select>
+                                            </template>
+                                        </v-col>
+                                    </v-row>
+                                </v-card-text>
+                             </v-card>
+                        </div>
+					</div>
+                    <!-- 附件展示框 -->
+                     <div v-if="zjlbData.length>0&&yq.yqbt=='附件'" class="modules-content" >
+                        <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
+                        <up-load :ywbh="ywbh" :uploadAble="canEdit" :zjlbData="zjlbData"></up-load>
+                    </div>
+				</v-tab-item>
+			</template>
+      
+			
+		</v-tabs>
+        
+		<!-- 按钮 -->
+        <div v-if='canEdit'>
+            <bit-tip :tip="btnType.tip" center></bit-tip>
+            <div class='btn-box'>
+                <v-btn v-for="(btn, index) in btnType.btns"  
+                :key="'index_btn'+index"
+                class="bit-button mx-2" 
+                x-large min-width="90" 
+                dark :color="btn.color ? btn.color : '#FF9652'" @click="btnClick(index)">
+                    {{ btn.str }}
+                </v-btn>
+            </div>
+        </div>
+	  <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
+  
+	</div>
+</v-form>
+</template>
+
+<script>
+import upLoad from '@/components/uploads/zjdata';
+import xuanfukuang from '@/components/XuanFuKuang/index.vue';
+import { nameExit } from '@/pages/apply/name';
+import { formRules } from "@/common/validate-rules.js";
+
+import { peizhi} from "./route.js";
+import { saveInfo, queryInfo } from "./savedata.js";
+import addRess from "@/components/address/index.vue";
+export default {
+	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
+	components: {upLoad,addRess,xuanfukuang},
+	name:'dtyq_ywbh',
+	data() {
+		return {
+            tabArr: [],
+            tab:{},
+            ywdy: null,
+            ywbh: null,
+            ywxh: null,
+            ifShow: true,
+            nameExit,
+            grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
+            btnType: {},
+            zjlbData: [],
+            canEdit: true,
+            ssqcanEdit:false,
+            data: {},
+           
+            dtyqRt:'',
+            dwinfoData:{},
+            tabArrCopy:[],
+            checkbox:'',
+            ymms:'',
+            formRules,
+            isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+            yqcanedit:0,
+            pianqu:[],
+            zipianqu:[],
+            jiedaoArr:[],
+
+            fujianshowbox:false,
+
+            qianZhangObj:{},
+
+            shifoushouci:[],
+
+            jilutab:''
+        };
+	},
+	async mounted() {
+		this.ywbh = this.$route.query.ywbh
+		this.ywxh = this.$route.query.ywxh
+		 //获取片区
+        await this.$http.get('/v2/business/redis/getAreaInfo').then(res=>{
+            this.pianqu = res.data
+            this.pianqu.unshift({key: "无",value:'无'})
+        })
+        //获取街道
+        await this.$http.get('/v2/business/redis/getStreetInfo').then(res=>{
+            this.jiedaoArr = res
+        })
+        await this.getYwData()
+        await this.newQianZi(async ()=>{
+            await this.getYwdy(async ()=>{
+                await this.getdayq(async ()=>{
+                    await this.getfujian(()=>{
+                        this.btnTypeFn()
+                    })
+                })
+            })
+        })
+        
+		
+		
+	},
+	watch: {},
+	methods: {
+        //获取已经保存的页面数据
+        getYwData(){
+			return new Promise((reslove,reject)=>{
+				this.$loading.show()
+				this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
+					this.data  = res
+					reslove()
+				})
+			})
+		},
+        //获取ywdy
+        async getYwdy(callback) {
+            await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async (res) => {
+                this.ywdy = res;
+                if (this.ywdy.ywxl.length == 0) {
+                    this.ywdy.ywxl.push(this.ywdy.ywdy);
+                }
+                this.selectYwxl = this.ywdy.ywdy.ywdyxh;
+                if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
+                    this.canEdit = true;
+                
+                    this.ssqcanEdit = !(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察')
+                } else {
+                    this.canEdit = false;
+                    this.ssqcanEdit = false
+                }
+                this.dtyqRt=await peizhi(res.ywdy.sjywmc)
+                if (callback) {
+                    callback();
+                }
+            });
+        },
+        //获取动态页签
+        getdayq(callback) {
+            this.ifShow = true;
+            this.$loading.show();
+            this.$api.getDtyq({ ymly: this.dtyqRt }).then((res) => {
+                this.ymms = res.ymms
+                this.tabArr = res.yqList;
+                this.tabArr = this.tabArr.sort(this.arrSort("yqsx"));
+                this.tabArr.forEach((yq) => {
+                //页签sm转json
+                if (yq.sm) {
+                    yq.sm = JSON.parse(yq.sm);
+                }
+                yq.fzxxList.forEach((fenzu) => {
+                    //分组sm转json
+                    if (fenzu.sm) {
+                    fenzu.sm = JSON.parse(fenzu.sm);
+                    }
+                    if (fenzu.ziduanList.length > 0) {
+                    fenzu.ziduanList = fenzu.ziduanList.sort(this.arrSort("zdsx"))
+                    fenzu.ziduanList.forEach((zd) => {
+                        if (zd.sm) {
+                            //说明配置错误打印对应字段
+                            try{
+                            zd.sm = JSON.parse(zd.sm);
+                            }catch(e){
+                            console.log(zd)
+                            }
+                        //如果items=[],则引入缓存里的数据字典
+                        if (zd.sm.items && zd.sm.items.length == 0) {
+                        //给所有字典下拉添加一个请选择的空选项
+                            try{
+                            if(zd.sm.zd=='pianqu'){
+                                zd.sm.items = this.pianqu
+                            }else if(zd.sm.zd=='zipianqu'){
+                                let zipq = this.data.pq.split('/')[0] 
+                                this.pianqu.forEach(item=>{
+                                if(item.key == zipq){
+                                    zd.sm.items = item.children
+                                }
+                                })
+                            }else if(zd.sm.zd=='jiedao'){
+                                this.jiedaoArr(item=>{
+                                if(item.value==this.data.jd_f.qx){
+                                    zd.sm.items = item.children
+                                }
+                                })
+                            }
+                            else{
+                                let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
+                                if(zd.sm.zd=='boolean'||zd.zdzwmc=='土地用途'||zd.zdzwmc=='楼幢类型'||zd.zdzwmc=='建筑结构'){
+                                zd.sm.items = items
+                                }else{
+                                items.unshift({dickey: "无",dicvalue:'无'})
+                                zd.sm.items = items
+                                }
+                            }
+                            }catch(e){}
+                        }else if(zd.sm.items && zd.sm.items.length > 0){
+                            if(zd.zdzwmc!='土地使用权取得方式'&&zd.zdzwmc!='所属项目期数'&&zd.zdzwmc!='项目总期数'&&zd.zdzwmc!='是否为首次申报价格会商'){
+                            zd.sm.items.unshift({text: "无",value:'无'})
+                            }
+                        }
+                        }
+                        //是否可编辑
+                        try{
+                            if(yq.sm.yqcanedit=='否'){
+                                zd.sm.disabled = true;
+                            }else{
+                            if(zd.sm.disabled == "!canEdit"){
+                                zd.sm.disabled = !this.canEdit;
+                            }else{
+                                zd.sm.disabled = true;
+                            }
+                            }
+                            if(this.ywdy.hddy.sjywmc=='项目管理|宗地新建'){
+                            if(yq.yqbt=='开发企业'||yq.yqbt=='项目'){
+                                zd.sm.disabled = true;
+                            }
+                            }
+                            if(this.ywdy.hddy.sjywmc=='项目管理|幢新建'){
+                            if(yq.yqbt=='开发企业'||yq.yqbt=='项目'||yq.yqbt=='宗地'){
+                                zd.sm.disabled = true;
+                            }
+                            }
+                        }catch(e){
+                        console.log(zd)
+                        }
+                    });
+                    }
+
+                    //将整个分组进行保存
+                    if(fenzu.fzmc=='同业态信息-企业填写'){
+                    this.shifoushouci = JSON.parse(JSON.stringify(fenzu))
+                    if(this.data.hd.sjly==1){
+
+                    }else{
+                    fenzu.ziduanList =  fenzu.ziduanList.filter((element)=>{
+                            return element.zdzwmc == '是否为首次申报价格会商'
+                        })
+                    }
+                    }
+                
+                });
+                });
+                
+                this.tabArr.forEach((yq) => {
+                    if (yq.yqbt == "业务") {
+                        yq.fzxxList.forEach((fenzu) => {
+                            fenzu.ziduanList.forEach((zd) => {
+                                if (zd.zdywmc == "ywmc") {
+                                    zd.sm.disabled = true;
+                                zd.modelVal = nameExit(this.ywdy.ywdy.hdmc);
+                                } else {
+                                if (zd.zdywmc == "ywbh") {
+                                    if (this.$route.query.ywbh) {
+                                        zd.sm.disabled = true;
+                                    zd.modelVal = this.$route.query.ywbh;
+                                    } else {
+                                    zd.modelVal = "保存业务后自动回显";
+                                    }
+                                } else {
+                                    zd.modelVal = this[zd.zdywmc];
+                                }
+                                }
+                            });
+                        });
+                    }
+                });
+                
+            
+                //复制一个动态页签值，保存之后刷新页面使用
+                this.tabArrCopy = JSON.parse(JSON.stringify(this.tabArr))
+                queryInfo(this.data, this.tabArr);
+              
+               
+                this.$loading.hide();
+                if (callback) {
+                callback();
+                }
+            });
+        },
+        
+        //按钮判断
+        btnTypeFn() {
+            if(this.ymms=='项目管理'||this.ymms=='单位管理'){
+                this.btnType = {
+                tip: "请确认以上信息,如实无误!",
+                btns:[
+                    {
+                        str: `保存`,
+                        color: "#FF9652",
+                        fn: async () => {
+                            this.saveFnTwo()
+                        },
+                    },
+                    {
+                        str: `提交管理部门`,
+                        color: "#FF9652",
+                        fn: async () => {
+                            saveInfo(this.data, this.tabArr);
+                            this.submitFnNoSign();
+                        },
+                    },
+                ]
+                }
+            }else{
+                if(this.qianZhangObj.status=='0'){
+                this.btnType = {
+                    tip: "请确认以上信息,如实无误!",
+                    btns:[
+                    {
+                        str: `保存`,
+                        color: "#FF9652",
+                        fn: async () => {
+                        this.saveFnTwo()
+                        },
+                    },
+                    {
+                        str: `提交业务给签章人员`,
+                        color: "#FF9652",
+                        fn: async () => {
+                        saveInfo(this.data, this.tabArr);
+                            if(!this.$refs.form_dtyq.validate()){
+                            this.$message.error('请将信息填写完整')
+                            return false
+                            }
+                            this.saveFn(async ()=>{
+                                this.$loading.show()
+                                await this.submitFn();
+                            })
+                        },
+                    },
+                    ]
+          }
+                }else if(this.qianZhangObj.status=='1'){
+                    this.btnType = {
+                        tip: "请确认以上信息,如实无误!",
+                        btns:[
+                        {
+                            str: `请等待文件签署完成`,
+                            color: "#FF9652",
+                            fn: async () => {
+                            },
+                        },
+                        ]
+                    }
+                }else if(this.qianZhangObj.status=='2'){
+                    this.btnType = {
+                        tip: "请确认以上信息,如实无误!",
+                        btns:[
+                        {
+                            str: `提交管理部门`,
+                            color: "#FF9652",
+                            fn: async () => {
+                            await this.submitFn();
+                            },
+                        },
+                        ]
+                    }
+                }
+            }
+            this.ifShow = false;
+            setTimeout(() => {
+                let btnHeight = 0
+                if(this.$refs.btn){
+                    btnHeight = this.$refs.btn.$el.offsetHeight ? this.$refs.btn.$el.offsetHeight : 0;
+                }
+               
+                this.$refs.pageZjjg.style.height = `calc(100% - ${140}px)`;
+                this.loadOnceFn();
+            }, 0);
+            
+        },
+        //初始化将tab标签展示一遍防止元素未渲染
+        async loadOnceFn() {
+            this.jilutab =  this.tab
+            if (this.tabArr.length > 0) {
+                let count = this.tabArr.length;
+                let timertttt = setInterval(async () => {
+                    await this.$loading.show();
+                    count--;
+                    try{
+                        this.tab = this.tabArr[count].yqbt+'tab';
+                    }catch(e){
+                        console.log(count)
+                        console.log(this.tabArr[count])
+                        console.log(e)
+                        clearInterval(timertttt);
+                        await this.$loading.hide();
+                        this.hiddenLoadFn(false);
+                    }
+                   
+                    if (count <=0) {
+                        clearInterval(timertttt);
+                        this.tab = this.jilutab
+                        await this.$loading.hide();
+                        this.hiddenLoadFn(false);
+                        
+                    }
+                }, 150);
+            } else {
+                this.hiddenLoadFn(false);
+            }
+        },
+
+        //页签排序
+        arrSort(key) {
+            return function (value1, value2) {
+                var val1 = value1[key];
+                var val2 = value2[key];
+                return val1 - val2;
+            };
+        },
+       
+		
+        //查询数据
+        query(string,fenzu_index){
+            if(string=='jzgcsgxkzh'){
+                let jzgcsgxkzh = ''
+                this.tabArr.forEach(yq=>{
+                    if(yq.yqbt=='幢'){
+                    yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                        if(zd.sm.appendstring == 'jzgcsgxkzh'){
+                                    jzgcsgxkzh = zd.modelVal
+                                }
+                    })
+                    }
+                    
+                })
+                if(jzgcsgxkzh!=''&&jzgcsgxkzh!=null){
+                        this.$http.post('/adiAllPost/dsj-zj-jzgcsgxkz',{certificatenumber:jzgcsgxkzh}).then(res=>{
+                                if(res.jsdw){
+                                this.tabArr.forEach(yq=>{
+                                    if(yq.yqbt=='幢'){
+                                    yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                                        if(zd.zdzwmc=='设计单位'){
+                                            zd.modelVal = res.sjdw
+                                        }
+                                        if(zd.zdzwmc=='施工单位'){
+                                            zd.modelVal = res.sgdw
+                                        }
+                                        if(zd.zdzwmc=='监理单位'){
+                                            zd.modelVal = res.jldw
+                                        }
+                                        this.$forceUpdate();
+                                    })
+                                    }
+                                })
+                    
+                                }else{
+                                    this.$message.error('该建设工程施工许可证号未查询到数据')
+                                }
+                                this.$forceUpdate();
+                        })
+                    }else{
+                        this.$message.error('请先输入建设工程施工许可证号')
+                    }
+            }
+            if(string=='zzzjhm'){
+                let zzzjhm = ''
+                this.tabArr.forEach(yq=>{
+                    yq.fzxxList.forEach(fenzu=>{
+                        if(fenzu.ziduanList.length>0){
+                            fenzu.ziduanList.forEach(zd=>{
+                            console.log(zd)
+                                if(zd.sm.appendstring == 'zzzjhm'){
+                                
+                                    zzzjhm = zd.modelVal
+                                }
+                            })
+                        }
+                    })
+                })
+            
+                if(zzzjhm!=''&&zzzjhm!=null){
+                        this.$http.post('/adiAllPost/dsj-zj-qyzzdjzs',{zsbh:zzzjhm}).then(res=>{
+                            if(res.JCXX){
+                                this.tabArr.forEach(yq=>{
+                                    yq.fzxxList.forEach(fenzu=>{
+                                        if(fenzu.ziduanList.length>0){
+                                            
+                                            fenzu.ziduanList.forEach(zd=>{
+                                                if(zd.zdzwmc=='开发资质等级'){
+                                                    zd.modelVal = res.YWXX.ZZDJ
+                                                }
+                                                if(zd.zdzwmc=='资质有效开始日期'){
+                                                    zd.modelVal = res.JCXX.FZRQ
+                                                }
+                                                if(zd.zdzwmc=='资质有效结束日期'){
+                                                    zd.modelVal = res.JCXX.YXJZRQ
+                                                }
+                                                this.$forceUpdate();
+                                            })
+                                        }
+                                    })
+                                })
+                            }else{
+                                    this.$message.error('该资质登记证书编号未查询到数据')
+                            }
+                        })
+                }else{
+                    this.$message.error('请先输入开发企业资质登记证书编号')
+                }
+            }
+        },
+        //监听输入框数据
+        watchMoneyInput($event, fenzu_index){
+        this.tabArr.forEach(yq=>{
+            if(yq.yqbt=='价格申报'){
+                let jiage = 0
+                    yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                    if(zd.zdzwmc!='开盘均价'){
+                    
+                        if(isNaN(parseFloat(zd.modelVal))){
+                        
+                        }else{
+                            jiage = parseFloat(zd.modelVal) + parseFloat(jiage)
+                        }
+                    }
+                    })
+                yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                    if(zd.zdzwmc=='开盘均价'){
+                        this.$nextTick(()=>{
+                        zd.modelVal = jiage
+                        this.$forceUpdate();
+                        })
+                    }
+                })
+            }
+        })
+        },
+        //监听片区点击事件
+        selectchange(zd,fenzu_index){
+            if(zd.zdzwmc=='片区'){
+                this.pianqu.forEach(item=>{
+                if(item.key==zd.modelVal){
+                    this.zipianqu = item.children
+                }
+                })
+                this.tabArr.forEach(yq=>{
+                if(yq.yqbt=='项目'){
+                    yq.fzxxList[fenzu_index].ziduanList.forEach(item=>{
+                    if(item.zdzwmc=='子片区'){
+                        item.sm.items = this.zipianqu
+                    }
+                    })
+                }
+                })
+            }
+
+            if(zd.zdzwmc=='是否为首次申报价格会商'){
+                if(zd.modelVal=='1'){
+                    this.tabArr.forEach((yq,index)=>{
+                    if(yq.yqbt=='价格申报'){
+                        if(yq.fzxxList[fenzu_index].ziduanList.length==1){
+                        this.shifoushouci.ziduanList.forEach(item=>{
+                            if(item.zdzwmc!='是否为首次申报价格会商'){
+                                let zd =  JSON.parse(JSON.stringify(item))
+                               
+                                yq.fzxxList[fenzu_index].ziduanList.push(zd)
+                                this.tabArrCopy[index].fzxxList[fenzu_index].ziduanList.push(zd)
+                            }
+                        })
+                        }
+                    }
+                    })
+                }else{
+                this.tabArr.forEach((yq,index)=>{
+                    if(yq.yqbt=='价格申报'){
+                    this.data.jd_f.zhlist.forEach(item=>{
+                        item.sqbajmdj =''
+                        item.sqwqjmdj	 =''
+                        item.sqdjsj	 =''
+                        item.ypysmj	 =''
+                    })
+                    yq.fzxxList[fenzu_index].ziduanList =  yq.fzxxList[fenzu_index].ziduanList.filter((element)=>{
+                        return element.zdzwmc == '是否为首次申报价格会商'
+                    })
+                    this.tabArrCopy[index].fzxxList[fenzu_index].ziduanList = this.tabArrCopy[index].fzxxList[fenzu_index].ziduanList.filter((element)=>{
+                        return element.zdzwmc == '是否为首次申报价格会商'
+                    })
+                    }
+                })
+                }
+            }
+        },
+		
+        //更新签字状态
+        async newQianZi(callback){
+            let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+            let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+            if(qianzhang.isExist&&qianzhangdata.type=='fail'){
+                if(qianzhang.signData.isFinish){
+                await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+                await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+                }
+                    }
+            this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+            if(callback){
+            callback()
+            }
+        },
+
+        //获取附件列表
+        async getfujian(callback) {
+            if(this.ywdy.hddy.hdwzh == "首活动"||this.ywdy.hddy.sjywmc=='单位管理'){
+                await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
+                this.zjlbData = res.total;
+                if (callback) {
+                    callback();
+                }
+            });
+            }else{
+                let Zxharr = []
+                this.data.jd_f.zhlist.forEach(item=>{
+                Zxharr.push(item.zxh)
+                })
+                this.$http.post('/file/get/picture/list',[...Zxharr]).then(res=>{
+                this.zjlbData = []
+                //将相同文件类型的文件链接进行合并展示
+                res.total.forEach(item=>{
+                    let tianjia = true
+                    if(this.zjlbData.length>0){
+                    this.zjlbData.forEach(img=>{
+                        if(img.wjmc==item.wjmc){
+                        img.uploadList = [...img.uploadList,...item.uploadList]
+                        tianjia = false
+                        }
+                    })
+                    if(tianjia){
+                        this.zjlbData.push(JSON.parse(JSON.stringify(item)))
+                    }
+                    }else{
+                    this.zjlbData.push(item)
+                    }
+                })
+                if (callback) {
+                    callback();
+                }
+                })
+            }
+        },
+
+        //保存与回显数据
+        async saveFnTwo(){
+            saveInfo(this.data, this.tabArr);
+            await this.saveFn(async ()=>{
+                this.$loading.show()
+                this.ifShow = true
+                this.data = {}
+                this.tabArr  = JSON.parse(JSON.stringify(this.tabArrCopy ))
+                await this.getYwData()
+                queryInfo(this.data,this.tabArr);
+                this.$loading.hide()
+                this.btnTypeFn()
+            });
+        },
+
+        //保存数据
+        async saveFn(callback) {
+            this.$loading.show()
+            await this.$api.saveData(this.data).then((res) => {
+                this.$message.success('保存成功')
+                if (callback) {
+                    callback();
+                }
+            });
+        },
+
+        //要签字的提交管理部门
+        async submitFn() {
+            if(!this.$refs.form_dtyq.validate()){
+                this.$message.error('请将信息填写完整')
+                return false
+            }
+            //将要签字的业务显示在印章管理员的页面
+            
+            await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+            await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+            let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+            await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}).then(async qianzhang=>{
+                this.$loading.show()
+                if(qianzhang.isExist&&qianzhangdata.type=='fail'){
+                    if(qianzhang.signData.isFinish){
+                        await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+                        await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+                    }
+                }
+                await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
+                    this.$loading.show()
+                    if(res.type=='fail'){
+                        this.$loading.hide()
+                                    this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
+                    }else{
+                        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                        await this.$loading.hide();
+                        await this.$message.success("提交成功!");
+                        this.$bit.router.replace("/index");
+                        })
+                    }
+                })
+            })
+        },
+        //不需要签字的提交管理部门
+        submitFnNoSign(){
+            if(!this.$refs.form_dtyq.validate()){
+                this.$message.error('请将信息填写完整')
+                return false
+            }
+            this.saveFn(()=>{
+                this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                    await this.$loading.hide();
+                    await this.$message.success("提交成功!");
+                    this.$bit.router.replace("/index");
+                })
+            })
+        },
+
+        //添加分组
+        addFenzu(fenzu, fzxx) {
+            let arr = JSON.parse(JSON.stringify(fenzu));
+            fzxx.push(arr);
+            this.$forceUpdate();
+        },
+        //减少分组
+        deleteFenzu(index, fzxx) {
+            let len=0
+            fzxx.forEach(v=>{
+                if(v.sm.delete){
+                len++
+                }
+            })
+            if (len > 1) {
+                fzxx.splice(index, 1);
+                this.$forceUpdate();
+            } else {
+                this.$confirm("不能再少了!", [
+                {
+                    text: "知道了",
+                },
+                ]);
+            }
+        },
+        //省市区回调
+        areaChangeFn(data) {
+            if(this.isChongQing){
+                this.data.jd_f.sheng = 500000
+                this.data.jd_f.shi = 500000
+                this.data.jd_f.qx = data.qx;
+                this.jiedaoArr.forEach(item=>{
+                    if(item.value==data.qx){
+                        this.tabArr.forEach((yq)=>{
+                        yq.fzxxList.forEach(fz=>{
+                            fz.ziduanList.forEach(zd=>{
+                            if(zd.sm.zd=='jiedao'){
+                                console.log(zd)
+                                zd.sm.items = item.children
+                            }
+                            })
+                        })
+                        })
+                    }
+                })
+            }else{
+                this.data.jd_f.sheng = data.sheng;
+                this.data.jd_f.shi = data.shi;
+                this.data.jd_f.qx = data.qx;
+            }
+        },
+
+        btnClick(index){
+            this.btnType.btns[index].fn();
+        }
+	}
+};
+</script>
+<style lang="scss" scoped>
+::v-deep .v-window__container{
+	overflow-y: auto;
+}
+.page-zjjg {
+	box-sizing: border-box;
+	width: 100%;
+	position: fixed;
+	z-index: 4;
+	top: 60px;
+	left: 0;
+}
+.modules-content {
+	width: 100%;
+	margin-top: 4px;
+	margin-bottom: 8px;
+	position: relative;
+	overflow-y: auto;
+    overflow-x: hidden;
+}
+.add-btn {
+	min-width: initial !important;
+	padding: 0 !important;
+	margin-right: 4px;
+}
+.del-btn-div {
+	width: 100%;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	margin-bottom: -12px;
+}
+.del-btn {
+	position: relative;
+	right: 9px;
+	top: 2px;
+	z-index: 1;
+	min-width: initial !important;
+	padding: 0 !important;
+}
+.select-title {
+	height: 44px;
+	width: 100%;
+	padding-left: 13px;
+	box-sizing: border-box;
+	position: relative;
+	.select-text {
+		font-size: 17px;
+		letter-spacing: 1px;
+		line-height: 44px;
+		text-align: left;
+	}
+	.select-icon {
+		width: 6px;
+		height: 13px;
+		background-color: #ffb25a;
+		position: absolute;
+		top: 50%;
+		left: 0px;
+		transform: translate(0, -50%);
+	}
+}
+::v-deep .v-list-item__action {
+	display: none !important;
+}
+.add-btn-div {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 16px;
+  
+}
+.btn-box{
+    height: 60px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid rgba(0, 0, 0, 0.02);
+}
+</style>

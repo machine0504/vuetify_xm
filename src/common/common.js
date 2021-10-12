@@ -2548,14 +2548,13 @@ const tdhzjgcfFn = async ( modulesData, hddy, callback ) => {
 //业务提交流程
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	await document.activeElement.blur( );
-	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb=='II测试服务器'){
-		if(hddy.sjywmc.indexOf('现房买卖')!=-1||hddy.sjywmc.indexOf('期房买卖')!=-1){
+	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+		if(hddy.sjywmc.indexOf('现房买卖')!=-1||hddy.sjywmc.indexOf('期房买卖')!=-1||hddy.sjywmc.indexOf('存量房')!=-1){
 			await DianZiQianZi(ywbh)
 		}
 	}
 	return new Promise( ( resolve, reject ) => {
 		//20210623提交前查询子账户  存量房
-		
 		getXnzzh( ywbh, hddy, async ( ) => {
 			xgzcFn( ywbh, hddy, async ( ) => {
 				if ( modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' && hddy.sjywmc.indexOf( '注销' ) == -1 ) {
@@ -2635,6 +2634,11 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 						} ).then( res4 => {
 							resolve( res4 );
 						} ).catch( err => {
+							// if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb=='II测试服务器'){
+							// 	if(hddy.sjywmc.indexOf('现房买卖')!=-1||hddy.sjywmc.indexOf('期房买卖')!=-1){
+							// 		Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
+							// 	}
+							// }
 							Vue.prototype.$loading.hide( );
 							reject( err );
 						} );
@@ -3362,11 +3366,11 @@ const scanValidateFn = async ( hddy, autofill ) => {
 				}
 			} else if ( hddy.hdczqllb == '抵押权' ) {
 				if ( autofill.indexOf( 'jd_dyq' ) != -1 ) {
-					if ( grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 ) {
+					if ( grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '公积金中心' ) != -1) {
 						resolve( );
 					} else {
 						Vue.prototype.$loading.hide( );
-						Vue.prototype.$confirm( '您当前登录单位不是银行!', [ {
+						Vue.prototype.$confirm( '您当前登录单位不是银行或公积金中心!', [ {
 							text: '返回',
 							onPress: ( ) => {
 								router.back( );
