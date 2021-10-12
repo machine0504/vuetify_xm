@@ -439,7 +439,7 @@ export default {
 					}
 					await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
 						if(res.type=='fail'){
-							this.$loading.show()
+							this.$loading.hide()
 							this.$confirm(res.message, [{ text: '不切换' ,onPress:()=>{this.$router.replace('/index');}},]);
 						}else{
 							this.$loading.show()

@@ -715,14 +715,17 @@ export default {
 
     //更新签字状态
     async newQianZi(callback){
+        this.$loading.show()
         let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
         let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
         if(qianzhang.isExist&&qianzhangdata.type=='fail'){
              if(qianzhang.signData.isFinish){
+               this.$loading.show()
                await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
                await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
              }
 				}
+        this.$loading.show()
         this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
         if(callback){
           callback()
