@@ -2548,8 +2548,8 @@ const tdhzjgcfFn = async ( modulesData, hddy, callback ) => {
 //业务提交流程
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	await document.activeElement.blur( );
-	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb=='II测试服务器'){
-		if(hddy.sjywmc.indexOf('现房买卖')!=-1||hddy.sjywmc.indexOf('期房买卖')!=-1){
+	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+		if(hddy.sjywmc.indexOf('现房买卖')!=-1||hddy.sjywmc.indexOf('期房买卖')!=-1||hddy.sjywmc.indexOf('存量房')!=-1){
 			await DianZiQianZi(ywbh)
 		}
 	}
