@@ -1,5 +1,7 @@
 <template>
+ <v-form ref="form_dtyq" lazy-validation >
 	<div class="page-zjjg" ref="pageZjjg" v-if="!ifShow">
+       
 		<v-tabs
 			v-model="tab"
 			class="bit-tabs"
@@ -11,25 +13,70 @@
 			:grow="$bit.deviceType == 'PC' ? false : true"
 			:prev-icon="undefined"
 			:next-icon="undefined"
+            v-if='tabArr.length>0'
 		>
 		    <!-- 所有业务 -->
-			<template v-for='(yq,yq_index) in tabArr'>
-				<v-tab :href="'#'+yq_index +'1'"  :key="yq_index+'1'" :title="yq_index">
+           
+			<template v-for='yq in tabArr'>
+				<v-tab :href="'#'+yq.yqbt +'tab'"  :key="yq.yqbt+'tab'" :title="yq.yqbt">
 					<span>{{yq.yqbt}}</span>
-					<span class="bit-hidden">{{ initTabFn(yq_index + '1') }}</span>
 				</v-tab>
-				<v-tab-item :value="yq_index + '1'" :key="yq_index+'1'">
-					<div class="modules-div">
-                        <div class="modules-content" v-for='(fenzu,fenzu_index) in yq.fzxxList' :key="fenzu.fzmc+'1'">
+				<v-tab-item :value="yq.yqbt+'tab'" :key="yq.yqbt+'tab'">
+					<div class="modules-div" v-if="yq.yqbt!='附件'">
+                        <!-- 以下为省市区组件 -->
+                        <div class="modules-div" v-if="yq.sm.shengshiqu">
+                            <v-card flat>
+                            <div class="bit-title" v-if='isChongQing'>
+                                <bit-title title="市、区"></bit-title>
+                            </div>
+                            <div class="bit-title" v-else>
+                                <bit-title title="省、市、区"></bit-title>
+                            </div>
+                            <div class="modules-content" style="margin-top: 20px">
+                                <v-card outlined>
+                                <v-card-text class="pa-2 pb-3 pt-1">
+                                    <add-ress
+                                    :edit="ssqcanEdit"
+                                    @areaChange="areaChangeFn"
+                                    :area="{sheng:data.jd_f.sheng,shi:data.jd_f.shi,qx:data.jd_f.qx}"
+                                    ></add-ress>
+                                </v-card-text>
+                                </v-card>
+                            </div>
+                            </v-card>
+                        </div>
+
+                        <div class="modules-content" v-for='(fenzu,fenzu_index) in yq.fzxxList' :key="fenzu.fzmc+fenzu_index">
                             <div class="modules-content">
                                 <div class="bit-title"><bit-title :title="fenzu.fzmc"></bit-title></div>
                             </div>
+                            <div class="add-btn-div" v-if="fenzu.sm.add&&ymms=='项目管理'">
+                                <v-btn
+                                    title="添加"
+                                    class="add-btn px-0"
+                                    depressed
+                                    text
+                                    color="primary"
+                                    ><v-icon size="36"
+                                    @click="addFenzu(fenzu, yq.fzxxList)"
+                                    >mdi-plus-circle</v-icon></v-btn>
+                                <v-btn
+                                    title="移除"
+                                    class="add-btn px-0"
+                                    depressed
+                                    text
+                                    color="error"
+                                    >
+                                    <v-icon size="36" @click="deleteFenzu(fenzu_index, yq.fzxxList)">mdi-minus-circle</v-icon>
+                                </v-btn>
+                            </div>
                              <v-card outlined>
+                                
                                 <v-card-text class="pa-2 pb-3 pt-1">
                                     <v-row class="pa-0 ma-0">
                                         <v-col
-                                            v-for="(zd, zd_index) in fenzu.ziduanList"
-                                            :key="'zd' + zd_index"
+                                            v-for="zd in fenzu.ziduanList"
+                                            :key="'zd' + zd.zdzwmc"
                                             class="pa-0 px-2"
                                             cols="12"
                                             sm="12"
@@ -39,11 +86,11 @@
                                             <template v-if="zd.xslx == 'input'">
                                             <bit-input
                                                 :disabled="zd.sm.disabled"
-                                                :auto-grow="zd.sm.autoGrow"
+                                                auto-grow
                                                 :append-icon="zd.sm.appendIcon"
                                                 @click:append="query(zd.sm.appendstring,fenzu_index)"
                                                 @input="watchMoneyInput($event,fenzu_index)"
-                                                :rules="zd.sm.rules"
+                                                :rules="formRules[zd.sm.rules]"
                                                 :clearable="zd.sm.clearable"
                                                 :required='zd.sm.required'
                                                 :suffix="zd.sm.suffix"
@@ -55,21 +102,22 @@
                                             <template v-if="zd.xslx == 'date'">
                                             <bit-date
                                                 :label="zd.zdzwmc"
-                                                :auto-grow="zd.sm.autoGrow"
+                                                auto-grow
                                                 v-model="zd.modelVal"
-                                                :rules="zd.sm.rules"
+                                                :rules="formRules[zd.sm.rules]"
                                                 :clearable="zd.sm.clearable"
                                                 :today="zd.sm.today"
                                                 :disabled="zd.sm.disabled"
                                                 :required='zd.sm.required'
+                                                
                                             ></bit-date>
                                             </template>
                                             <template v-if="zd.xslx == 'select'">
                                             <bit-select
                                                 :label="zd.zdzwmc"
-                                                :auto-grow="zd.sm.autoGrow"
+                                                auto-grow
                                                 v-model="zd.modelVal"
-                                                :rules="zd.sm.rules"
+                                                :rules="formRules[zd.sm.rules]"
                                                 :clearable="zd.sm.clearable"
                                                 :disabled="zd.sm.disabled"
                                                 :items="zd.sm.items"
@@ -86,30 +134,48 @@
                              </v-card>
                         </div>
 					</div>
+                    <!-- 附件展示框 -->
+                     <div v-if="zjlbData.length>0&&yq.yqbt=='附件'" class="modules-content" >
+                        <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
+                        <up-load :ywbh="ywbh" :uploadAble="canEdit" :zjlbData="zjlbData"></up-load>
+                    </div>
 				</v-tab-item>
 			</template>
-            <!-- <div class="modules-content" v-if='zjlbData.length>0'>
-				<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
-			</div> -->
+      
 			
 		</v-tabs>
-
-	
+        
 		<!-- 按钮 -->
-		<btn v-if='canEdit' ref="btn" :btnType="btnType"></btn>
+        <div v-if='canEdit'>
+            <bit-tip :tip="btnType.tip" center></bit-tip>
+            <div class='btn-box'>
+                <v-btn v-for="(btn, index) in btnType.btns"  
+                :key="'index_btn'+index"
+                class="bit-button mx-2" 
+                x-large min-width="90" 
+                dark :color="btn.color ? btn.color : '#FF9652'" @click="btnClick(index)">
+                    {{ btn.str }}
+                </v-btn>
+            </div>
+        </div>
+	  <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
+  
 	</div>
+</v-form>
 </template>
 
 <script>
-//import upLoad from '@/components/uploads/zjdata';
+import upLoad from '@/components/uploads/zjdata';
+import xuanfukuang from '@/components/XuanFuKuang/index.vue';
 import { nameExit } from '@/pages/apply/name';
 import { formRules } from "@/common/validate-rules.js";
-import btn from '@/components/modules/btn';
+
 import { peizhi} from "./route.js";
-import { dwgl, saveInfo, queryInfo } from "./savedata.js";
+import { saveInfo, queryInfo } from "./savedata.js";
+import addRess from "@/components/address/index.vue";
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-	components: { btn},
+	components: {upLoad,addRess,xuanfukuang},
 	name:'dtyq_ywbh',
 	data() {
 		return {
@@ -144,6 +210,8 @@ export default {
             qianZhangObj:{},
 
             shifoushouci:[],
+
+            jilutab:''
         };
 	},
 	async mounted() {
@@ -159,23 +227,27 @@ export default {
             this.jiedaoArr = res
         })
         await this.getYwData()
-        await this.getYwdy(async ()=>{
-            await this.getdayq(async ()=>{
-                this.btnTypeFn()
+        await this.newQianZi(async ()=>{
+            await this.getYwdy(async ()=>{
+                await this.getdayq(async ()=>{
+                    await this.getfujian(()=>{
+                        this.btnTypeFn()
+                    })
+                })
             })
         })
+        
 		
 		
 	},
 	watch: {},
 	methods: {
-       
         //获取已经保存的页面数据
         getYwData(){
 			return new Promise((reslove,reject)=>{
 				this.$loading.show()
 				this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
-					this.data  =  res
+					this.data  = res
 					reslove()
 				})
 			})
@@ -336,55 +408,135 @@ export default {
                 //复制一个动态页签值，保存之后刷新页面使用
                 this.tabArrCopy = JSON.parse(JSON.stringify(this.tabArr))
                 queryInfo(this.data, this.tabArr);
-                //赋值之后再添加rules
-                this.rulesInit()
+              
+               
                 this.$loading.hide();
                 if (callback) {
                 callback();
                 }
             });
         },
-		
         
-        //初始化tab
-        initTabFn(refTab) {
-            if (this.tabArr.indexOf(refTab) == -1) {
-                this.tabArr.push(refTab);
-            }
-            return '';
-        },
-            
         //按钮判断
         btnTypeFn() {
+            if(this.ymms=='项目管理'||this.ymms=='单位管理'){
+                this.btnType = {
+                tip: "请确认以上信息,如实无误!",
+                btns:[
+                    {
+                        str: `保存`,
+                        color: "#FF9652",
+                        fn: async () => {
+                            this.saveFnTwo()
+                        },
+                    },
+                    {
+                        str: `提交管理部门`,
+                        color: "#FF9652",
+                        fn: async () => {
+                            saveInfo(this.data, this.tabArr);
+                            this.submitFnNoSign();
+                        },
+                    },
+                ]
+                }
+            }else{
+                if(this.qianZhangObj.status=='0'){
+                this.btnType = {
+                    tip: "请确认以上信息,如实无误!",
+                    btns:[
+                    {
+                        str: `保存`,
+                        color: "#FF9652",
+                        fn: async () => {
+                        this.saveFnTwo()
+                        },
+                    },
+                    {
+                        str: `提交业务给签章人员`,
+                        color: "#FF9652",
+                        fn: async () => {
+                        saveInfo(this.data, this.tabArr);
+                            if(!this.$refs.form_dtyq.validate()){
+                            this.$message.error('请将信息填写完整')
+                            return false
+                            }
+                            this.saveFn(async ()=>{
+                                this.$loading.show()
+                                await this.submitFn();
+                            })
+                        },
+                    },
+                    ]
+          }
+                }else if(this.qianZhangObj.status=='1'){
+                    this.btnType = {
+                        tip: "请确认以上信息,如实无误!",
+                        btns:[
+                        {
+                            str: `请等待文件签署完成`,
+                            color: "#FF9652",
+                            fn: async () => {
+                            },
+                        },
+                        ]
+                    }
+                }else if(this.qianZhangObj.status=='2'){
+                    this.btnType = {
+                        tip: "请确认以上信息,如实无误!",
+                        btns:[
+                        {
+                            str: `提交管理部门`,
+                            color: "#FF9652",
+                            fn: async () => {
+                            await this.submitFn();
+                            },
+                        },
+                        ]
+                    }
+                }
+            }
             this.ifShow = false;
             setTimeout(() => {
                 let btnHeight = 0
                 if(this.$refs.btn){
-                        btnHeight = this.$refs.btn.$el.offsetHeight ? this.$refs.btn.$el.offsetHeight : 0;
+                    btnHeight = this.$refs.btn.$el.offsetHeight ? this.$refs.btn.$el.offsetHeight : 0;
                 }
-                this.$refs.pageZjjg.style.height = `calc(100% - ${btnHeight + 60}px)`;
+               
+                this.$refs.pageZjjg.style.height = `calc(100% - ${140}px)`;
                 this.loadOnceFn();
             }, 0);
             
         },
         //初始化将tab标签展示一遍防止元素未渲染
         async loadOnceFn() {
+            this.jilutab =  this.tab
             if (this.tabArr.length > 0) {
-                let count = 1;
-                let timer = setInterval(async () => {
+                let count = this.tabArr.length;
+                let timertttt = setInterval(async () => {
                     await this.$loading.show();
-                    count++;
-                    this.tab = `${this.tabArr[count - 1]}`;
-                    if (count == this.tabArr.length) {
-                        this.tab = `${this.tabArr[0]}`;
-                    }
-                    if (count > this.tabArr.length + 2) {
-                        clearInterval(timer);
+                    count--;
+                    try{
+                        this.tab = this.tabArr[count].yqbt+'tab';
+                    }catch(e){
+                        console.log(count)
+                        console.log(this.tabArr[count])
+                        console.log(e)
+                        clearInterval(timertttt);
                         await this.$loading.hide();
+                        this.hiddenLoadFn(false);
                     }
-                    this.$nextTick(() => {});
+                   
+                    if (count <=0) {
+                        clearInterval(timertttt);
+                        this.tab = this.jilutab
+                        await this.$loading.hide();
+                        this.hiddenLoadFn(false);
+                        
+                    }
                 }, 150);
             } else {
+                this.hiddenLoadFn(false);
             }
         },
 
@@ -396,22 +548,7 @@ export default {
                 return val1 - val2;
             };
         },
-         //给所有字段添加验证
-        rulesInit(){
-            this.tabArr.forEach((yq) => {
-                yq.fzxxList.forEach((fenzu) => {
-                    if (fenzu.ziduanList.length > 0) {
-                    fenzu.ziduanList.forEach((zd) => {
-                        if (zd.sm) {
-                        if(zd.sm.rules){
-                            zd.sm.rules = formRules[zd.sm.rules]
-                        }
-                        }
-                    });
-                    }
-                });
-            });
-        },
+       
 		
         //查询数据
         query(string,fenzu_index){
@@ -556,9 +693,7 @@ export default {
                         this.shifoushouci.ziduanList.forEach(item=>{
                             if(item.zdzwmc!='是否为首次申报价格会商'){
                                 let zd =  JSON.parse(JSON.stringify(item))
-                                if(zd.sm.rules){
-                                zd.sm.rules = formRules[zd.sm.rules]
-                                }
+                               
                                 yq.fzxxList[fenzu_index].ziduanList.push(zd)
                                 this.tabArrCopy[index].fzxxList[fenzu_index].ziduanList.push(zd)
                             }
@@ -587,10 +722,192 @@ export default {
             }
         },
 		
+        //更新签字状态
+        async newQianZi(callback){
+            let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+            let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+            if(qianzhang.isExist&&qianzhangdata.type=='fail'){
+                if(qianzhang.signData.isFinish){
+                await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+                await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+                }
+                    }
+            this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+            if(callback){
+            callback()
+            }
+        },
 
-	
+        //获取附件列表
+        async getfujian(callback) {
+            if(this.ywdy.hddy.hdwzh == "首活动"||this.ywdy.hddy.sjywmc=='单位管理'){
+                await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
+                this.zjlbData = res.total;
+                if (callback) {
+                    callback();
+                }
+            });
+            }else{
+                let Zxharr = []
+                this.data.jd_f.zhlist.forEach(item=>{
+                Zxharr.push(item.zxh)
+                })
+                this.$http.post('/file/get/picture/list',[...Zxharr]).then(res=>{
+                this.zjlbData = []
+                //将相同文件类型的文件链接进行合并展示
+                res.total.forEach(item=>{
+                    let tianjia = true
+                    if(this.zjlbData.length>0){
+                    this.zjlbData.forEach(img=>{
+                        if(img.wjmc==item.wjmc){
+                        img.uploadList = [...img.uploadList,...item.uploadList]
+                        tianjia = false
+                        }
+                    })
+                    if(tianjia){
+                        this.zjlbData.push(JSON.parse(JSON.stringify(item)))
+                    }
+                    }else{
+                    this.zjlbData.push(item)
+                    }
+                })
+                if (callback) {
+                    callback();
+                }
+                })
+            }
+        },
 
-		
+        //保存与回显数据
+        async saveFnTwo(){
+            saveInfo(this.data, this.tabArr);
+            await this.saveFn(async ()=>{
+                this.$loading.show()
+                this.ifShow = true
+                this.data = {}
+                this.tabArr  = JSON.parse(JSON.stringify(this.tabArrCopy ))
+                await this.getYwData()
+                queryInfo(this.data,this.tabArr);
+                this.$loading.hide()
+                this.btnTypeFn()
+            });
+        },
+
+        //保存数据
+        async saveFn(callback) {
+            this.$loading.show()
+            await this.$api.saveData(this.data).then((res) => {
+                this.$message.success('保存成功')
+                if (callback) {
+                    callback();
+                }
+            });
+        },
+
+        //要签字的提交管理部门
+        async submitFn() {
+            if(!this.$refs.form_dtyq.validate()){
+                this.$message.error('请将信息填写完整')
+                return false
+            }
+            //将要签字的业务显示在印章管理员的页面
+            
+            await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+            await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+            let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+            await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}).then(async qianzhang=>{
+                this.$loading.show()
+                if(qianzhang.isExist&&qianzhangdata.type=='fail'){
+                    if(qianzhang.signData.isFinish){
+                        await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+                        await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+                    }
+                }
+                await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
+                    this.$loading.show()
+                    if(res.type=='fail'){
+                        this.$loading.hide()
+                                    this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
+                    }else{
+                        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                        await this.$loading.hide();
+                        await this.$message.success("提交成功!");
+                        this.$bit.router.replace("/index");
+                        })
+                    }
+                })
+            })
+        },
+        //不需要签字的提交管理部门
+        submitFnNoSign(){
+            if(!this.$refs.form_dtyq.validate()){
+                this.$message.error('请将信息填写完整')
+                return false
+            }
+            this.saveFn(()=>{
+                this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                    await this.$loading.hide();
+                    await this.$message.success("提交成功!");
+                    this.$bit.router.replace("/index");
+                })
+            })
+        },
+
+        //添加分组
+        addFenzu(fenzu, fzxx) {
+            let arr = JSON.parse(JSON.stringify(fenzu));
+            fzxx.push(arr);
+            this.$forceUpdate();
+        },
+        //减少分组
+        deleteFenzu(index, fzxx) {
+            let len=0
+            fzxx.forEach(v=>{
+                if(v.sm.delete){
+                len++
+                }
+            })
+            if (len > 1) {
+                fzxx.splice(index, 1);
+                this.$forceUpdate();
+            } else {
+                this.$confirm("不能再少了!", [
+                {
+                    text: "知道了",
+                },
+                ]);
+            }
+        },
+        //省市区回调
+        areaChangeFn(data) {
+            if(this.isChongQing){
+                this.data.jd_f.sheng = 500000
+                this.data.jd_f.shi = 500000
+                this.data.jd_f.qx = data.qx;
+                this.jiedaoArr.forEach(item=>{
+                    if(item.value==data.qx){
+                        this.tabArr.forEach((yq)=>{
+                        yq.fzxxList.forEach(fz=>{
+                            fz.ziduanList.forEach(zd=>{
+                            if(zd.sm.zd=='jiedao'){
+                                console.log(zd)
+                                zd.sm.items = item.children
+                            }
+                            })
+                        })
+                        })
+                    }
+                })
+            }else{
+                this.data.jd_f.sheng = data.sheng;
+                this.data.jd_f.shi = data.shi;
+                this.data.jd_f.qx = data.qx;
+            }
+        },
+
+        btnClick(index){
+            this.btnType.btns[index].fn();
+        }
 	}
 };
 </script>
@@ -612,6 +929,7 @@ export default {
 	margin-bottom: 8px;
 	position: relative;
 	overflow-y: auto;
+    overflow-x: hidden;
 }
 .add-btn {
 	min-width: initial !important;
@@ -657,5 +975,21 @@ export default {
 }
 ::v-deep .v-list-item__action {
 	display: none !important;
+}
+.add-btn-div {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 16px;
+  
+}
+.btn-box{
+    height: 60px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid rgba(0, 0, 0, 0.02);
 }
 </style>
