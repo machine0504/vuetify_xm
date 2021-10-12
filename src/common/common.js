@@ -2555,7 +2555,6 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	}
 	return new Promise( ( resolve, reject ) => {
 		//20210623提交前查询子账户  存量房
-		
 		getXnzzh( ywbh, hddy, async ( ) => {
 			xgzcFn( ywbh, hddy, async ( ) => {
 				if ( modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' && hddy.sjywmc.indexOf( '注销' ) == -1 ) {
@@ -2635,6 +2634,11 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 						} ).then( res4 => {
 							resolve( res4 );
 						} ).catch( err => {
+							// if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb=='II测试服务器'){
+							// 	if(hddy.sjywmc.indexOf('现房买卖')!=-1||hddy.sjywmc.indexOf('期房买卖')!=-1){
+							// 		Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
+							// 	}
+							// }
 							Vue.prototype.$loading.hide( );
 							reject( err );
 						} );
