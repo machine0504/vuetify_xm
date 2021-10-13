@@ -712,7 +712,6 @@ export default {
 									str: `保存`,
 									color: '#FF9652',
 									fn: async () => {
-										console.log(this.modulesData);
 										await this.saveDataFn();
 										//处理将登人与将登权
 										this.modulesData = this.dealJDRQFn();

@@ -529,8 +529,8 @@ export default [ {
 	//带业务编号的动态表单
 	{
 		path: '/detail_dtyq_ywbh',
-		name: 'detail_dtyq_ywbh',
-		component: ( ) => import( '@/pages/dtyq/detail_dtyq_ywbh' ),
+		name: 'dtyq_ywbh',
+		component: ( ) => import( '@/pages/dtyq/dtyq_ywbh' ),
 		meta: {
 			auth: true
 		}
@@ -584,6 +584,33 @@ export default [ {
 		path: '/fund_supervision_detail',
 		name: 'fund_supervision_detail',
 		component: ( ) => import( '@/pages/fund_supervision/fund_supervision_detail' ),
+		meta: {
+			auth: true
+		}
+	},
+	//业务流程详情查询
+	{
+		path: '/business_process_search',
+		name: 'business_process_search',
+		component: ( ) => import( '@/pages/businessSearch/business_process.vue' ),
+		meta: {
+			auth: true
+		}
+	},
+	//窗口人员业务查询
+	{
+		path: '/window_service_search',
+		name: 'window_service_search',
+		component: ( ) => import( '@/pages/businessSearch/window_service.vue' ),
+		meta: {
+			auth: true
+		}
+	},
+	//业务办理统计
+	{
+		path: '/business_statistics',
+		name: 'business_statistics',
+		component: ( ) => import( '@/pages/businessSearch/business_statistics.vue' ),
 		meta: {
 			auth: true
 		}

@@ -272,6 +272,7 @@ export default {
 				let outtime=0;
 				//以组件形式调用
 				if(this.isComponent){
+					console.log('传值合同路径=======',this.urlStr)
 				    let urlObj = this.$bit.transformUrlToObj(this.urlStr)
 				    this.htlx = urlObj.wdbm;
 				    this.ywbh = urlObj.ywbh;
@@ -315,7 +316,7 @@ export default {
 				        this.wdlb.indexOf("BBSC-XWBL-QBDY-YD")!=-1){
 				        outtime=3000;
 				    }
-				
+					console.log('传值文档类别1=======',this.wdlb)
 				}else{
 					//路由获取参数信息
 					this.htlx = this.$route.query.wdbm
@@ -357,6 +358,13 @@ export default {
 				setTimeout(() => {
 				   if (!this.templateId && this.ywbh && this.wdlb) {
 				        //查询合同模版列表
+						console.log('进入getWdListByWdlbforYw方法前传值=======',this.wdlb)
+						if(this.wdlb=='询问笔录(已登)'){
+							this.wdlb='BBSC-XWBL-QBMM-YD';
+						}
+						if(this.wdlb=='询问笔录(将登)'){
+							this.wdlb='BBSC-XWBL-QBMM-JD';
+						}
 				        getWdListByWdlbforYw(this.wdlb, this.ywbh,this.jcqf,this.htbh).then(data => {
 				            console.log(data)
 				
