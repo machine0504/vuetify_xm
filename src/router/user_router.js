@@ -113,6 +113,12 @@ export default [{
   name: 'wcnselect',
   component: () => import('../pages/user/tranfer/wcnselect')
 },
+//有房无房查询
+{
+  path: '/user/yfwfcx',
+  name: 'yfwfcx',
+  component: () => import('../pages/user/tranfer/yfwfcx')
+},
 //更改法人
 {
   path: '/editfr',

@@ -213,16 +213,20 @@ export let queryInfo =(data,listdata)=>{
                     
                 }else{
                     fz.ziduanList.forEach(ziduan=>{
-                        ziduan.modelVal =  data.jd_f.zhlist[0][ziduan.zdywmc]
+                        if(ziduan.zdzwmc=='是否为首次申报价格会商'){
+                            ziduan.modelVal =  data.hd.sjly
+                        }else{
+                            ziduan.modelVal =  data.jd_f.zhlist[0][ziduan.zdywmc]
+                        }
+                        
                     })
                     if(fz.fzmc=='价格构成'){
                         let jiage = 0
                         fz.ziduanList.forEach(zd=>{
                             if(zd.zdzwmc!='开盘均价'){
                                 if(isNaN(parseFloat(zd.modelVal))){
-                       
                                 }else{
-                                      jiage = parseFloat(zd.modelVal) + parseFloat(jiage)
+                                    jiage = parseFloat(zd.modelVal) + parseFloat(jiage)
                                 }
                             }
                         })
@@ -308,7 +312,11 @@ export let saveInfo = (data,listdata)=>{
                 }else{
                     fz.ziduanList.forEach(ziduan=>{
                         data.jd_f.zhlist.forEach(zhuang=>{
-                            zhuang[ziduan.zdywmc] = ziduan.modelVal
+                            if(ziduan.zdzwmc=='是否为首次申报价格会商'){
+                                data.hd.sjly =   ziduan.modelVal
+                            }else{
+                                zhuang[ziduan.zdywmc] = ziduan.modelVal
+                            }
                         })
                     })
                 }

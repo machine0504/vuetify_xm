@@ -255,12 +255,13 @@ export default {
         this.ywbh = this.$route.query.ywbh
 	
        
-		this.getfujian()
+		
 		await this.getYwdy()
 		await this.getDanwei()
 
 		await this.newQianZi(async ()=>{
             await this.init()
+			this.getfujian()
 		})
 		
 		
@@ -365,9 +366,37 @@ export default {
 		},
 		//获取附件列表
 		getfujian(){
-			this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async res => {
-					this.zjlbData = res.total;
+			
+			if(this.ywdy.hddy.hdwzh == "首活动"){
+				this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
+					this.zjlbData = res.total; 
+				});
+			}else{
+				let Zxharr = []
+				this.ywData.jd_f.zhlist.forEach(item=>{
+					Zxharr.push(item.zxh)
 				})
+				this.$http.post('/file/get/picture/list',[...Zxharr]).then(res=>{
+					this.zjlbData = []
+					//将相同文件类型的文件链接进行合并展示
+					res.total.forEach(item=>{
+						let tianjia = true
+						if(this.zjlbData.length>0){
+						this.zjlbData.forEach(img=>{
+							if(img.wjmc==item.wjmc){
+								img.uploadList = [...img.uploadList,...item.uploadList]
+								tianjia = false
+							}
+						})
+						if(tianjia){
+							this.zjlbData.push(JSON.parse(JSON.stringify(item)))
+						}
+						}else{
+							this.zjlbData.push(item)
+						}
+					})
+				})
+			}
 		},
         //更新签章状态
 		
@@ -410,8 +439,8 @@ export default {
 					}
 					await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
 						if(res.type=='fail'){
-							this.$loading.show()
-							this.$confirm(res.message, [{ text: '不切换' ,onPress:()=>{this.$router.replace('/index');}},]);
+							this.$loading.hide()
+							this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
 						}else{
 							this.$loading.show()
 							this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
