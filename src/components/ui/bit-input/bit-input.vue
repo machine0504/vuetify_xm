@@ -23,6 +23,7 @@
 			:clearable="clearable"
 			:uppercase = "uppercase"
 			:append-outer-icon = "appendOuterIcon"
+			:append-icon="appendIcon"
 			v-model="inputVal"
 			:placeholder="!disabled?(placeholder?placeholder:'请输入'+label):''"
 			@input="inputFn"
