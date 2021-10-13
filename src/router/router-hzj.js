@@ -126,7 +126,6 @@ export default [
 		name: 'detailXiaoShou',
 		component: () => import('@/pages/detail/detailXiaoShou'),
 		meta: {
-			keepAlive: true,
 			auth: true
 		}
 	},
@@ -264,6 +263,11 @@ export default [
 		path: '/list_jdck',
 		name: 'list_jdck',
 		component: ( ) => import( '@/pages/list/list_jdck.vue' ),
+	},
+	{
+		path: '/list_banjie',
+		name: 'list_banjie',
+		component: ( ) => import( '@/pages/list/list_banjie.vue' ),
 	},
 	{
 		path: '/list_zongdi',

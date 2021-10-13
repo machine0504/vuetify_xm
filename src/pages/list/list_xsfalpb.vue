@@ -121,7 +121,7 @@ export default {
             jdck:['sgxkzh','ghxkzh','yjcs','sjdw','sgdw','jldw','zl','ssxmqs','yjcs','xcqksm','dqgcxxjd',
             'jzwjbjg','kgrq','kprq','jgrq','jfsj','kcsj'],
             
-            jghsjsxm:['hmcsghtj','sfszhjzsd','zhxqdj','zpsjzbl',''],
+            jghsjsxm:['hmcsghtj','sfszhjzsd','zhxqdj','zpsjzbl','sjly'],
 
             jsxm:['kgrq','mqzjqs','jgrq'],
            
@@ -202,7 +202,12 @@ export default {
                             zhuangobj[item] = objzhuang1[item]
                         })
                         this.jghsjsxm.forEach(item=>{
-                            data.jd_f[item] = obj1.jsxm[0][item]
+                            if(item=='sjly'){
+                                 data.hd.sjly = obj1.jsxm[0][item]
+                            }else{
+                                data.jd_f[item] = obj1.jsxm[0][item]
+                            }
+                            
                         })
 
                         let obj2 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jdkczxh,ywmcxh:21510})

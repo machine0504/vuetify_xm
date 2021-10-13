@@ -114,7 +114,6 @@
                                 <template v-if="zd.xslx == 'input'">
                                   <bit-input
                                     :disabled="zd.sm.disabled"
-                                    :auto-grow="zd.sm.autoGrow"
                                     :append-icon="zd.sm.appendIcon"
                                     @click:append="query(zd.sm.appendstring,fenzu_index)"
                                     @input="watchMoneyInput($event,fenzu_index)"
@@ -130,7 +129,6 @@
                                 <template v-if="zd.xslx == 'date'">
                                   <bit-date
                                     :label="zd.zdzwmc"
-                                    :auto-grow="zd.sm.autoGrow"
                                     v-model="zd.modelVal"
                                      :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
@@ -142,7 +140,6 @@
                                 <template v-if="zd.xslx == 'select'">
                                   <bit-select
                                     :label="zd.zdzwmc"
-                                    :auto-grow="zd.sm.autoGrow"
                                     v-model="zd.modelVal"
                                      :rules="zd.sm.rules"
                                     :clearable="zd.sm.clearable"
@@ -248,9 +245,6 @@ export default {
         this.jiedaoArr = res
         })
        
-        
-       
-
         await this.getYwData()
 
         //先获取签章状态
@@ -276,7 +270,7 @@ export default {
 				//再获取详情
 				this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
 					this.data  =  res
-          console.log(JSON.stringify(res))
+          
 					reslove()
 				})
 			})
@@ -330,20 +324,18 @@ export default {
                         })
                       }
                       else{
-                          
-                          let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
+                        let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
                         if(zd.sm.zd=='boolean'||zd.zdzwmc=='土地用途'||zd.zdzwmc=='楼幢类型'||zd.zdzwmc=='建筑结构'){
-                              zd.sm.items = items
-                          }else{
-                              items.unshift({dickey: "无",dicvalue:'无'})
-                              zd.sm.items = items
-                          }
-                         
+                          zd.sm.items = items
+                        }else{
+                          items.unshift({dickey: "无",dicvalue:'无'})
+                          zd.sm.items = items
+                        }
                       }
                     }catch(e){}
                   }else if(zd.sm.items && zd.sm.items.length > 0){
-                      if(zd.zdzwmc!='土地使用权取得方式'||zd.zdzwmc!='所属项目期数'){
-                        zd.sm.items.unshift({text: "无",value:'无'})
+                    if(zd.zdzwmc!='土地使用权取得方式'&&zd.zdzwmc!='所属项目期数'&&zd.zdzwmc!='项目总期数'&&zd.zdzwmc!='是否为首次申报价格会商'){
+                      zd.sm.items.unshift({text: "无",value:'无'})
                     }
                   }
                 }
@@ -539,7 +531,7 @@ export default {
     },
     //获取附件列表
     async getfujian(callback) {
-      if(this.ywdy.hddy.hdwzh == "首活动"){
+      if(this.ywdy.hddy.hdwzh == "首活动"||this.ywdy.hddy.sjywmc=='单位管理'){
         await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
           this.zjlbData = res.total;
           if (callback) {
@@ -720,14 +712,17 @@ export default {
 
     //更新签字状态
     async newQianZi(callback){
+        this.$loading.show()
         let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
         let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
         if(qianzhang.isExist&&qianzhangdata.type=='fail'){
              if(qianzhang.signData.isFinish){
+               this.$loading.show()
                await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
                await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
              }
 				}
+        this.$loading.show()
         this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
         if(callback){
           callback()
@@ -740,10 +735,11 @@ export default {
         return false
       }
       //将要签字的业务显示在印章管理员的页面
-      
+        this.$loading.show()
         await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
         await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
         let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+        this.$loading.show()
         await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}).then(async qianzhang=>{
           this.$loading.show()
           if(qianzhang.isExist&&qianzhangdata.type=='fail'){
@@ -752,6 +748,7 @@ export default {
                await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
              }
 				  }
+           this.$loading.show()
           await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
             this.$loading.show()
             if(res.type=='fail'){

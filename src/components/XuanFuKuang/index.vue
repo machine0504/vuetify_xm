@@ -31,13 +31,30 @@
                 </div>
             </div>
             <div  @mousedown="move" class='xuanfu-content-right'>
-                <div v-if="showimgOrPDF=='img'" id='showimg' @mousewheel="imgfangda" @mousedown.stop="moveimg" class='right-img-box'>
-                     <img    :src='showImgObj.zjlj' />
+                <div v-if="showimgOrPDF=='pdf'" class='plus-button-tt' @click="pdfssuofang('add')">
+                    <v-btn class="mx-2" fab dark small color="primary">
+                        <v-icon dark>
+                            mdi-plus
+                        </v-icon>
+                    </v-btn>
                 </div>
-                <div v-if="showimgOrPDF=='pdf'" >
-                    <div class="dialog-img" ref="pdfbox">
+                
+                
+                <div v-if="showimgOrPDF=='pdf'" class='mdi-button' @click="pdfssuofang('mdi')">
+                    <v-btn class="mx-2" fab dark small color="primary">
+                        <v-icon dark>
+                           mdi-minus
+                        </v-icon>
+                    </v-btn>
+                </div>
+                 
+                <div v-if="showimgOrPDF=='img'" id='showimg' @mousewheel="imgfangda" @mousedown.stop="moveimg" class='right-img-box'>
+                     <img   :src='showImgObj.zjlj' />
+                </div>
+                <div v-if="showimgOrPDF=='pdf'"   class='pdf-content' >
+                    <div class="dialog-img" ref="pdfbox" >
                         <div v-show='showpdf'>PDF正在加载当中</div>
-                        <div v-show='!showpdf' :id="`demo_${uuid}`"></div>
+                        <div class='pdfbox-item' @mousedown.stop="movepddf" v-show='!showpdf' :id="`demo_${uuid}`"></div>
                     </div>
                 </div>
             </div>
@@ -78,10 +95,13 @@ export default {
 
             showHeight:300,
             showwidth:300,
+            showpdfwidth:560,
             showimgOrPDF:'img',
             uuid:this.$bit.uuid(),
 
             showpdf:true,
+
+            pdfdata:{},
         }
     },
     methods:{
@@ -134,6 +154,31 @@ export default {
                 document.onmouseup = null;
             };
         },
+        
+        movepddf(e){
+            let odiv = document.querySelector('.pdfbox-item')
+             //算出鼠标相对元素的位置
+            let disX = e.clientX - odiv.offsetLeft;
+            let disY = e.clientY - odiv.offsetTop;
+            document.onmousemove = (e)=>{       //鼠标按下并移动的事件
+                //用鼠标的位置减去鼠标相对元素的位置，得到元素的位置
+                let left = e.clientX - disX;    
+                let top = e.clientY - disY;
+                
+                //绑定元素位置到positionX和positionY上面
+                this.positionX = top;
+                this.positionY = left;
+                
+                //移动当前元素
+                
+                odiv.style.left = left + 'px';
+                odiv.style.top = top + 'px';
+            };
+            document.onmouseup = (e) => {
+                document.onmousemove = null;
+                document.onmouseup = null;
+            };
+        },
 
         showImgArr(index){
            
@@ -147,13 +192,15 @@ export default {
             }else{
                 this.showimgOrPDF = str
                 if(str=='pdf'){
+                    this.showpdfwidth = 560
                     this.showpdf = true
                     axios.get(  window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`, {
                         responseType: 'arraybuffer'
                     }).then(res => {
+                        this.pdfdata = res.data
                         this.showpdf = false
                         this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
-                            data: res.data
+                            data:   this.pdfdata,
                         });
                     });
                 }
@@ -164,7 +211,18 @@ export default {
             
         },
         
-        
+        pdfssuofang(str){
+            if(str=='add'){
+                let odiv = document.querySelector('.pdfbox-item')
+                odiv.style.width = this.showpdfwidth + 56 +'px'
+                this.showpdfwidth = this.showpdfwidth + 56
+            }else{
+                let odiv = document.querySelector('.pdfbox-item')
+                odiv.style.width = this.showpdfwidth - 56 +'px'
+                this.showpdfwidth = this.showpdfwidth - 56
+            }
+           
+        },
 
         imgfangda(e){
         
@@ -196,6 +254,7 @@ export default {
             this.showImgObj = {}
             this.$emit('cancelShowfujian')
         },
+        
     }
 }
 </script>
@@ -251,8 +310,8 @@ export default {
     .xuanfu-content-left::-webkit-scrollbar { width: 0 !important }
    
     .xuanfu-content-left{
-         -ms-overflow-style: none;
-         overflow: -moz-scrollbars-none;
+        -ms-overflow-style: none;
+        overflow: -moz-scrollbars-none;
         height: 659px;
         width: 110px;
         border-right:  1px solid #eee ;
@@ -290,9 +349,9 @@ export default {
             }
     }
      .xuanfu-content-right{
-        height: 659px;
-        width:588px;
-        float: left;
+       height: 659px;
+       width:588px;
+       float: left;
        position: relative;
        overflow: hidden;
        .right-img-box{
@@ -329,4 +388,31 @@ export default {
              pointer-events:none;
         }
     }
+    .pdfbox-item{
+        width: 560px;
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        border:  2px solid #009688 !important;
+    }
+    .pdf-content{
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        position: absolute;
+       
+    }
+    .mdi-button{
+        position: absolute;
+        right: 80px;
+        top: 10px;
+        z-index:2000;
+    }
+    .plus-button-tt{
+        position: absolute;
+        left: 80px !important;
+        top: 10px !important;
+        z-index:2000;
+    }
+    
 </style>

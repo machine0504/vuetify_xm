@@ -107,10 +107,10 @@
 				
 					<!-- 未获取到或匹配到数据 -->
 					<template v-slot:no-data>
-						<bit-empty tip=""></bit-empty>
+						<bit-empty tip="无"></bit-empty>
 					</template>
 					<template v-slot:no-results>
-						<bit-empty tip=""></bit-empty>
+						<bit-empty tip="无"></bit-empty>
 					</template>
 				</v-data-table>
 			</div>
@@ -217,6 +217,8 @@ export default {
 		},
 		//获取数据
 		async getListDataFn(btnFn){
+			console.log(1,this.searchData)
+			console.log(2,this.pageData)
 			await this.$http.post('/myhouse/business/house/list', { ...this.searchData,...this.pageData},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				this.listLoad = false;
