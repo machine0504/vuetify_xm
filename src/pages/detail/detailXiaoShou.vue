@@ -440,7 +440,7 @@ export default {
 					await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
 						if(res.type=='fail'){
 							this.$loading.hide()
-							this.$confirm(res.message, [{ text: '不切换' ,onPress:()=>{this.$router.replace('/index');}},]);
+							this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
 						}else{
 							this.$loading.show()
 							this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
