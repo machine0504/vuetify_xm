@@ -588,4 +588,31 @@ export default [ {
 			auth: true
 		}
 	},
+	//业务流程详情查询
+	{
+		path: '/business_process_search',
+		name: 'business_process_search',
+		component: ( ) => import( '@/pages/businessSearch/business_process.vue' ),
+		meta: {
+			auth: true
+		}
+	},
+	//窗口人员业务查询
+	{
+		path: '/window_service_search',
+		name: 'window_service_search',
+		component: ( ) => import( '@/pages/businessSearch/window_service.vue' ),
+		meta: {
+			auth: true
+		}
+	},
+	//业务办理统计
+	{
+		path: '/business_statistics',
+		name: 'business_statistics',
+		component: ( ) => import( '@/pages/businessSearch/business_statistics.vue' ),
+		meta: {
+			auth: true
+		}
+	},
 ]
