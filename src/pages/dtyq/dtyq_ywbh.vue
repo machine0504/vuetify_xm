@@ -1,5 +1,5 @@
 <template>
-<v-form ref="form_dtyq" lazy-validation >
+<v-form ref="form_dtyq" lazy-validation v-show='showContentBox'>
 	<div class="page-zjjg" ref="pageZjjg" v-if="!ifShow">
 		<v-tabs
 			v-model="tab"
@@ -83,8 +83,8 @@
                                             <template v-if="zd.xslx == 'input'">
                                             <bit-input
                                                 :disabled="zd.sm.disabled"
-                                                auto-grow
                                                 :append-icon="zd.sm.appendIcon"
+                                                auto-grow
                                                 @click:append="query(zd.sm.appendstring,fenzu_index)"
                                                 @input="watchMoneyInput($event,fenzu_index)"
                                                 :rules="formRules[zd.sm.rules]"
@@ -94,7 +94,8 @@
                                                 :maxlength="zd.sm.maxlength"
                                                 :label="zd.zdzwmc"
                                                 v-model="zd.modelVal"
-                                            ></bit-input>
+                                            >
+                                            </bit-input>
                                             </template>
                                             <template v-if="zd.xslx == 'date'">
                                             <bit-date
@@ -204,7 +205,11 @@ export default {
 
             shifoushouci:[],
 
-            jilutab:''
+            jilutab:'',
+
+            showContentBox:true,
+
+            
         };
 	},
 	async mounted() {
@@ -219,6 +224,8 @@ export default {
         await this.$http.get('/v2/business/redis/getStreetInfo').then(res=>{
             this.jiedaoArr = res
         })
+        //隐藏动态页签加载动画
+        
         await this.getYwData()
         await this.newQianZi(async ()=>{
             await this.getYwdy(async ()=>{
@@ -494,7 +501,6 @@ export default {
                 if(this.$refs.btn){
                     btnHeight = this.$refs.btn.$el.offsetHeight ? this.$refs.btn.$el.offsetHeight : 0;
                 }
-               
                 this.$refs.pageZjjg.style.height = `calc(100% - ${140}px)`;
                 this.loadOnceFn();
             }, 0);
@@ -511,20 +517,17 @@ export default {
                     try{
                         this.tab = this.tabArr[count].yqbt+'tab';
                     }catch(e){
-                        console.log(count)
-                        console.log(this.tabArr[count])
-                        console.log(e)
                         clearInterval(timertttt);
+                        this.showContentBox = true
                         await this.$loading.hide();
                         this.hiddenLoadFn(false);
                     }
-                   
                     if (count <=0) {
                         clearInterval(timertttt);
                         this.tab = this.jilutab
+                        this.showContentBox = true
                         await this.$loading.hide();
                         this.hiddenLoadFn(false);
-                        
                     }
                 }, 150);
             } else {
@@ -678,35 +681,36 @@ export default {
                 if(zd.modelVal=='1'){
                     this.tabArr.forEach((yq,index)=>{
                     if(yq.yqbt=='价格申报'){
+                        console.log(this.shifoushouci)
                         if(yq.fzxxList[fenzu_index].ziduanList.length==1){
-                        this.shifoushouci.ziduanList.forEach(item=>{
-                            if(item.zdzwmc!='是否为首次申报价格会商'){
-                                let zd =  JSON.parse(JSON.stringify(item))
-                               
-                                yq.fzxxList[fenzu_index].ziduanList.push(zd)
-                                this.tabArrCopy[index].fzxxList[fenzu_index].ziduanList.push(zd)
-                            }
-                        })
+                            this.shifoushouci.ziduanList.forEach(item=>{
+                                if(item.zdzwmc!='是否为首次申报价格会商'){
+                                    let zd =  JSON.parse(JSON.stringify(item))
+                                    yq.fzxxList[fenzu_index].ziduanList.push(zd)
+                                    this.tabArrCopy[index].fzxxList[2].ziduanList.push(zd)
+                                }
+                            })
                         }
                     }
                     })
                 }else{
-                this.tabArr.forEach((yq,index)=>{
-                    if(yq.yqbt=='价格申报'){
-                    this.data.jd_f.zhlist.forEach(item=>{
-                        item.sqbajmdj =''
-                        item.sqwqjmdj	 =''
-                        item.sqdjsj	 =''
-                        item.ypysmj	 =''
+                    this.tabArr.forEach((yq,index)=>{
+                        if(yq.yqbt=='价格申报'){
+                            this.data.jd_f.zhlist.forEach(item=>{
+                                item.sqbajmdj =''
+                                item.sqwqjmdj	 =''
+                                item.sqdjsj	 =''
+                                item.ypysmj	 =''
+                            })
+                            
+                            yq.fzxxList[fenzu_index].ziduanList =  yq.fzxxList[fenzu_index].ziduanList.filter((element)=>{
+                                return element.zdzwmc == '是否为首次申报价格会商'
+                            })
+                            this.tabArrCopy[index].fzxxList[2].ziduanList = this.tabArrCopy[index].fzxxList[2].ziduanList.filter((element)=>{
+                                return element.zdzwmc == '是否为首次申报价格会商'
+                            })
+                        }
                     })
-                    yq.fzxxList[fenzu_index].ziduanList =  yq.fzxxList[fenzu_index].ziduanList.filter((element)=>{
-                        return element.zdzwmc == '是否为首次申报价格会商'
-                    })
-                    this.tabArrCopy[index].fzxxList[fenzu_index].ziduanList = this.tabArrCopy[index].fzxxList[fenzu_index].ziduanList.filter((element)=>{
-                        return element.zdzwmc == '是否为首次申报价格会商'
-                    })
-                    }
-                })
                 }
             }
         },
@@ -714,13 +718,18 @@ export default {
         async newQianZi(callback){
             let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
             let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+            this.$loading.show()
             if(qianzhang.isExist&&qianzhangdata.type=='fail'){
                 if(qianzhang.signData.isFinish){
+                this.$loading.show()
                 await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+                this.$loading.show()
                 await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
                 }
                     }
+            this.$loading.show()
             this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+            this.$loading.show()
             if(callback){
             callback()
             }
@@ -769,6 +778,8 @@ export default {
             saveInfo(this.data, this.tabArr);
             await this.saveFn(async ()=>{
                 this.$loading.show()
+                this.showContentBox = false
+                //这里是让页面先进行渲染出来
                 this.ifShow = true
                 this.data = {}
                 this.tabArr  = JSON.parse(JSON.stringify(this.tabArrCopy ))
@@ -964,7 +975,7 @@ export default {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  margin-top: 16px;
+  
   
 }
 .btn-box{
