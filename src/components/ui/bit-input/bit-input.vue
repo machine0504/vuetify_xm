@@ -176,18 +176,18 @@ export default {
 	},
 	created() {
 		this.inputVal = this.date?(this.value?this.value+'':'').split(' ')[0]:this.value;
-		if(this.value+''=='0'){this.inputVal = '0'}
+		if(this.value+''=='0'|| this.value+''==='0.0'||this.value+'' ==='0.00'){this.inputVal = '0'}
 		if(this.mathRound+''&&+this.mathRound>=0){
 			this.inputVal = ((Math.round(this.inputVal*10*(+this.mathRound>0?+this.mathRound:0.1)))/(10*(+this.mathRound>0?+this.mathRound:0.1)))+'';
 		}
-		if(this.uppercase){
+		if(this.uppercase&&this.inputVal){
 			if(this.suffix.indexOf('万元')!=-1){
 				this.tip = this.$bit.digitUppercase((+this.inputVal*10000)+'');
 			}else{
 				this.tip = this.$bit.digitUppercase(this.inputVal+'');
 			}
 		}
-		if(this.uppercasenum){
+		if(this.uppercasenum&&this.inputVal){
 			if(this.suffix.indexOf('万元')!=-1){
 				this.tip = this.$bit.numUppercase((+this.inputVal*10000)+'');
 			}else{
@@ -201,18 +201,17 @@ export default {
 			if(nVal+''=='0'){this.inputVal = '0'}
 			if(this.mathRound+''&&+this.mathRound>=0){
 				this.inputVal = ((Math.round(nVal*10*(+this.mathRound>0?+this.mathRound:0.1)))/(10*(+this.mathRound>0?+this.mathRound:0.1)))+'';
-				this.$emit('input', nVal);
 			}else{
-				this.$emit('input', this.inputVal);
+				this.inputVal = nVal;
 			}
-			if(this.uppercase){
+			if(this.uppercase&&this.inputVal){
 				if(this.suffix.indexOf('万元')!=-1){
 					this.tip = this.$bit.digitUppercase((+this.inputVal*10000)+'');
 				}else{
 					this.tip = this.$bit.digitUppercase(this.inputVal+'');
 				}
 			}
-			if(this.uppercasenum){
+			if(this.uppercasenum&&this.inputVal){
 				if(this.suffix.indexOf('万元')!=-1){
 					this.tip = this.$bit.numUppercase((+this.inputVal*10000)+'');
 				}else{
@@ -235,11 +234,11 @@ export default {
 		},
 		//focus
 		focusFn(e){
-			this.$emit('focus', '');
+			this.$emit('focus', e);
 		},
 		//blur
 		blurFn(e){
-			this.$emit('blur', '');
+			this.$emit('blur', e);
 		}
 	}
 };
