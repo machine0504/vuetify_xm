@@ -46,6 +46,9 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="公安机关项目坐落" disabled v-model="data.jd_f.xmzl1" clearable auto-grow></bit-input>
                   </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input label="土地出让合同编号" disabled v-model="data.jd_f.tdhtgphtbh" clearable auto-grow></bit-input>
+                  </v-col>
                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-date label="出让合同约定开工日期" disabled v-model="data.jd_f.crhtydkgrq" clearable auto-grow :today='false'></bit-date>
                   </v-col>

@@ -252,6 +252,24 @@ export default {
 			    xsqy.zjhm=''
 			    xsqy.lxdh=''
 			    xsqy.dz=''
+				xsqy.grxx=[
+				{
+					grlb: '法定代表人',
+					js: '法定代表人',
+					grqch: '',
+					zjhm: '',
+					zjlb: '居民身份证',
+					lxdh: '',
+				
+				},{
+					grlb:'销售负责人',
+					js:'销售负责人',
+					grqch:'',
+					zjlb:'居民身份证',
+					zjhm:'',
+					lxdh:'',
+				}
+			]
 			}else if(e==='自销'){
 				xsqy.dwlb = '自销企业';
 				xsqy.js = '自销企业';
@@ -260,6 +278,23 @@ export default {
 			    xsqy.zjhm=this.dwinfoData.zjhm
 			    xsqy.lxdh=this.dwinfoData.lxdh
 			    xsqy.dz=this.dwinfoData.dz
+				xsqy.grxx=[
+				{
+					grlb: '法定代表人',
+					js: '法定代表人',
+					grqch: this.dwinfoData.fddbr.grqch,
+					zjhm: this.dwinfoData.fddbr.zjhm,
+					zjlb: '居民身份证',
+					lxdh: this.dwinfoData.fddbr.lxdh,
+				
+				},{
+					grlb:'销售负责人',
+					js:'销售负责人',
+					grqch:'',
+					zjlb:'居民身份证',
+					zjhm:'',
+					lxdh:'',
+				}]
 			}
 			this.$forceUpdate();
 		},
@@ -292,10 +327,10 @@ export default {
 				{
 					grlb: '法定代表人',
 					js: '法定代表人',
-					grqch: '',
-					zjhm: '',
+					grqch: this.dwinfoData.fddbr.grqch,
+					zjhm: this.dwinfoData.fddbr.zjhm,
 					zjlb: '居民身份证',
-					lxdh: '',
+					lxdh: this.dwinfoData.fddbr.lxdh,
 				
 				},{
 					grlb:'销售负责人',
