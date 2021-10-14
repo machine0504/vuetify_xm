@@ -202,8 +202,6 @@ export default {
 			if(nVal+''=='0'){this.inputVal = '0'}
 			if(this.mathRound+''&&+this.mathRound>=0){
 				this.inputVal = ((Math.round(nVal*10*(+this.mathRound>0?+this.mathRound:0.1)))/(10*(+this.mathRound>0?+this.mathRound:0.1)))+'';
-			}else{
-				this.inputVal = nVal;
 			}
 			if(this.uppercase&&this.inputVal){
 				if(this.suffix.indexOf('万元')!=-1){
