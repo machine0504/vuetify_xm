@@ -171,6 +171,7 @@ export default {
 		};
 	},
 	created() {
+		this.inputVal = +this.value/10000;
 		if(this.value+''=='0'|| this.value+''==='0.0'||this.value+'' ==='0.00'){this.inputVal = '0'}
 		if(this.mathRound+''&&+this.mathRound>=0){
 			this.inputVal = ((Math.round(this.inputVal*10*(+this.mathRound>0?+this.mathRound:0.1)))/(10*(+this.mathRound>0?+this.mathRound:0.1)))+'';
@@ -192,11 +193,10 @@ export default {
 	},
 	watch: {
 		value(nVal, oVal) {
+			this.inputVal = +nVal/10000;
 			if(nVal+''=='0'){this.inputVal = '0'}
 			if(this.mathRound+''&&+this.mathRound>=0){
 				this.inputVal = ((Math.round(nVal*10*(+this.mathRound>0?+this.mathRound:0.1)))/(10*(+this.mathRound>0?+this.mathRound:0.1)))+'';
-			}else{
-				this.inputVal = +nVal/10000;
 			}
 			if(this.uppercase&&this.inputVal){
 				if(this.suffix.indexOf('万元')!=-1){
