@@ -204,6 +204,7 @@ export default {
             data = await dwgl();
             data.hd = {ywxlxh:21311}
             data.ywxh = 21315
+            this.$loading.show();
              this.$api.saveData(data).then(async res => {
                 this.$loading.show();
                 this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: res,ywxh: 21315});

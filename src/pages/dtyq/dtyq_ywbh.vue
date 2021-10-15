@@ -86,7 +86,7 @@
                                                 :append-icon="zd.sm.appendIcon"
                                                 auto-grow
                                                 @click:append="query(zd.sm.appendstring,fenzu_index)"
-                                                @input="watchMoneyInput($event,fenzu_index)"
+                                                @input="watchMoneyInput($event,fenzu_index,zd)"
                                                 :rules="formRules[zd.sm.rules]"
                                                 :clearable="zd.sm.clearable"
                                                 :required='zd.sm.required'
@@ -456,16 +456,23 @@ export default {
                         str: `提交业务给签章人员`,
                         color: "#FF9652",
                         fn: async () => {
-                        saveInfo(this.data, this.tabArr);
                             if(!this.$refs.form_dtyq.validate()){
-                            this.$message.error('请将信息填写完整')
-                            return false
+                                this.$message.error('请将信息填写完整')
+                                return false
                             }
-                            this.saveFn(async ()=>{
-                                this.$loading.show()
-                                await this.submitFn();
-                            })
-                        },
+                            let fujianBoolean = await this.validatefile()
+                            if(!fujianBoolean){
+                                this.$message.error('附件未上传完成')
+                                return false
+                            }
+                            
+                            saveInfo(this.data, this.tabArr);
+                                this.saveFn(async ()=>{
+                                    
+                                    this.$loading.show()
+                                    await this.submitFn();
+                                })
+                            },
                     },
                     ]
           }
@@ -477,6 +484,7 @@ export default {
                             str: `请等待文件签署完成`,
                             color: "#FF9652",
                             fn: async () => {
+                                
                             },
                         },
                         ]
@@ -634,31 +642,84 @@ export default {
             }
         },
         //监听输入框数据
-        watchMoneyInput($event, fenzu_index){
-        this.tabArr.forEach(yq=>{
-            if(yq.yqbt=='价格申报'){
-                let jiage = 0
-                    yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                    if(zd.zdzwmc!='开盘均价'){
-                    
-                        if(isNaN(parseFloat(zd.modelVal))){
-                        
-                        }else{
-                            jiage = parseFloat(zd.modelVal) + parseFloat(jiage)
+        watchMoneyInput($event, fenzu_index,zd){
+            
+            //监听装配率
+            if(zd.zdzwmc=='装配率'&&this.ywdy.hddy.sjywmc=='价格会商'){
+                if($event>0){
+                    this.addfujianFile('装配式建筑商品房项目证明材料')
+                    this.addfujianFile('装配式建筑投资额证明材料（监理、开发企业、供应商三方盖章）')
+                }else{
+                    let splice = true
+                    this.tabArr.forEach(yq=>{
+                        if(yq.yqbt=='幢'){
+                            yq.fzxxList.forEach(fz=>{
+                               fz.ziduanList.forEach(zd=>{
+                                   if(zd.zdzwmc=='装配率'&&zd.modelVal>0){
+                                      splice = false 
+                                   }
+                               })
+                            })
                         }
-                    }
                     })
-                yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                    if(zd.zdzwmc=='开盘均价'){
-                        this.$nextTick(()=>{
-                        zd.modelVal = jiage
-                        this.$forceUpdate();
+                    if(splice){
+                        this.zjlbData = this.zjlbData.filter(file=>{
+                            return file.wjmc!='装配式建筑投资额证明材料（监理、开发企业、供应商三方盖章）'
+                            &&file.wjmc!='装配式建筑商品房项目证明材料'
+                        })
+                    }
+                }
+            }else if(zd.zdzwmc=='海绵城市规划条件'&&this.ywdy.hddy.sjywmc=='价格会商'){
+                if(zd.modelVal!='无'&&zd.modelVal!=''){
+                    this.addfujianFile('海绵城市、智慧小区、绿色生态小区等证明材料')
+                }else{
+                    let splice = true
+                    this.tabArr.forEach(yq=>{
+                        if(yq.yqbt=='项目'){
+                            yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                                if(zd.zdzwmc=='绿色节能等级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+                                    splice = false 
+                                }
+                                if(zd.zdzwmc=='智慧小区等级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+                                    splice = false 
+                                }
+                                if(zd.zdzwmc=='海绵城市规划条件'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+                                    splice = false 
+                                }
+                            })
+                        }
+                    })
+                    if(splice){
+                        this.zjlbData = this.zjlbData.filter(file=>{
+                            return file.wjmc!='海绵城市、智慧小区、绿色生态小区等证明材料'
+                        })
+                    }
+                }
+            }
+            else{
+                this.tabArr.forEach(yq=>{
+                    if(yq.yqbt=='价格申报'){
+                        let jiage = 0
+                            yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                            if(zd.zdzwmc!='开盘均价'){
+                                if(isNaN(parseFloat(zd.modelVal))){}else{
+                                    jiage = parseFloat(zd.modelVal) + parseFloat(jiage)
+                                }
+                            }
+                            })
+                        yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                            if(zd.zdzwmc=='开盘均价'){
+                                this.$nextTick(()=>{
+                                zd.modelVal = jiage
+                                this.$forceUpdate();
+                                })
+                            }
                         })
                     }
                 })
-            }
-        })
-        },
+       
+            }    
+         },
         //监听片区点击事件
         selectchange(zd,fenzu_index){
             if(zd.zdzwmc=='片区'){
@@ -714,6 +775,83 @@ export default {
                     })
                 }
             }
+
+            if(zd.zdzwmc=='是否数字化建造试点'&&this.ywdy.hddy.sjywmc=='进度勘察'){
+                if(zd.modelVal=='1'){
+                    this.addfujianFile('数字化建造试点项目证明材料及试点楼栋清单')
+                }else{
+                    let splice = true
+                    this.tabArr.forEach(yq=>{
+                        if(yq.yqbt=='幢'){
+                            yq.fzxxList.forEach(fz=>{
+                               fz.ziduanList.forEach(zd=>{
+                                   if(zd.zdzwmc=='是否数字化建造试点'&&zd.modelVal=='1'){
+                                      splice = false 
+                                   }
+                               })
+                            })
+                        }
+                    })
+                    if(splice){
+                        this.zjlbData = this.zjlbData.filter(file=>{
+                            return file.wjmc!='数字化建造试点项目证明材料及试点楼栋清单'
+                        })
+                    }
+                }
+            }
+
+            if(zd.zdzwmc=='智慧工地星级'&&this.ywdy.hddy.sjywmc=='进度勘察'){
+                console.log(zd.modelVal)
+                if(zd.modelVal!='无'){
+                    this.addfujianFile('三星级智慧工地证明材料及楼栋清单')
+                }else{
+                    let splice = true
+                    this.tabArr.forEach(yq=>{
+                        if(yq.yqbt=='幢'){
+                            yq.fzxxList.forEach(fz=>{
+                               fz.ziduanList.forEach(zd=>{
+                                    if(zd.zdzwmc=='智慧工地星级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+                                      splice = false 
+                                    }
+                               })
+                            })
+                        }
+                    })
+                    if(splice){
+                        this.zjlbData = this.zjlbData.filter(file=>{
+                            return file.wjmc!='三星级智慧工地证明材料及楼栋清单'
+                        })
+                    }
+                }
+            }
+
+            if(zd.zdzwmc=='智慧小区等级'&&this.ywdy.hddy.sjywmc=='价格会商'){
+                if(zd.modelVal!='无'){
+                    this.addfujianFile('海绵城市、智慧小区、绿色生态小区等证明材料')
+                }else{
+                    let splice = true
+                    this.tabArr.forEach(yq=>{
+                        if(yq.yqbt=='项目'){
+                            yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                                if(zd.zdzwmc=='绿色节能等级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+                                    splice = false 
+                                }
+                                if(zd.zdzwmc=='智慧小区等级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+                                    splice = false 
+                                }
+                                if(zd.zdzwmc=='海绵城市规划条件'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+                                    splice = false 
+                                }
+                            })
+                        }
+                    })
+                    if(splice){
+                        this.zjlbData = this.zjlbData.filter(file=>{
+                            return file.wjmc!='海绵城市、智慧小区、绿色生态小区等证明材料'
+                        })
+                    }
+                }
+            }
         },
         //更新签字状态
         async newQianZi(callback){
@@ -738,20 +876,92 @@ export default {
         //获取附件列表
         async getfujian(callback) {
             if(this.ywdy.hddy.hdwzh == "首活动"||this.ywdy.hddy.sjywmc=='单位管理'){
-                await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
-                this.zjlbData = res.total;
-                this.fujianlist = JSON.parse(JSON.stringify(res.total))
-               
-                if (callback) {
-                    callback();
+                //如果是进度勘察或者价格会商需要先调用接口查询是否在其他业务上传过相同数据
+                let fujian = []
+                if(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察'){
+                    let Zxharr = []
+                    await this.data.jd_f.zhlist.forEach(item=>{
+                        Zxharr.push(item.zxh+'')
+                    })
+                    let fielarr = await this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:this.$route.query.ywbh})
+                    fielarr.total.forEach(item=>{
+                        let tianjia = true
+                        if(fujian.length>0){
+                            fujian.forEach(img=>{
+                                if(img.wjmc==item.wjmc){
+                                    img.uploadList = [...img.uploadList,...item.uploadList]
+                                    tianjia = false
+                                }
+                            })
+                            if(tianjia){
+                                fujian.push(JSON.parse(JSON.stringify(item)))
+                            }
+                        }else{
+                            fujian.push(JSON.parse(JSON.stringify(item)))
+                        }
+                    })
+                    
                 }
-            });
+                await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
+                    //添加一个附件筛选数组
+                    let shaixuan = []
+                    fujian.forEach(file=>{
+                       if(file.wjmc=='装配式建筑商品房项目证明材料'||
+                          file.wjmc=='数字化建造试点项目证明材料及试点楼栋清单'||
+                          file.wjmc=='三星级智慧工地证明材料及楼栋清单'){
+                            if(file.uploadList.length>0){
+                                shaixuan.push(file.wjmc)
+                            }
+                        }
+                    })
+                    this.zjlbData = res.total;
+                    // 将其他业务上传过的附件进行一次筛选
+                    this.zjlbData =  this.zjlbData.filter(filelist=>{
+                        return shaixuan.indexOf(filelist.wjmc)<0
+                    })
+                    //将筛选过后的附件文件缓存住   
+                    this.fujianlist = JSON.parse(JSON.stringify(this.zjlbData))
+                    let ywshFilename = ['装配式建筑商品房项目证明材料',
+                                        '装配式建筑投资额证明材料（监理、开发企业、供应商三方盖章）',
+                                        '数字化建造试点项目证明材料及试点楼栋清单',
+                                        '三星级智慧工地证明材料及楼栋清单',
+                                        '海绵城市、智慧小区、绿色生态小区等证明材料'
+                                       ]
+                    if(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察'){
+                        //再根据业务数据来进行一次筛选
+                        if(this.data.jd_f.lsjndj!='无'||this.data.jd_f.zhxqdj>0||this.data.jd_f.hmcsghtj!=''){
+                            ywshFilename.splice( ywshFilename.indexOf( '海绵城市、智慧小区、绿色生态小区等证明材料' ), 1 )
+                        }
+
+                        this.data.jd_f.zhlist.forEach(zh=>{
+                            //任何一幢的装配式建筑比例大于0就要上传
+                            if(zh.zpsjzbl>0){
+                                  ywshFilename.splice( ywshFilename.indexOf( '装配式建筑商品房项目证明材料' ), 1 );
+                                  ywshFilename.splice( ywshFilename.indexOf( '装配式建筑投资额证明材料（监理、开发企业、供应商三方盖章）' ), 1 );
+                            } 
+                            if(zh.sfszhjzsd==1){
+                                   ywshFilename.splice( ywshFilename.indexOf( '数字化建造试点项目证明材料及试点楼栋清单' ), 1 );
+                            }
+                            if(zh.zhgdxj!='无'&&zh.zhgdxj!=''&&zh.zhgdxj!=null){
+                                   ywshFilename.splice( ywshFilename.indexOf( '三星级智慧工地证明材料及楼栋清单' ), 1 );
+                            }
+                        })
+         
+                        this.zjlbData =  this.zjlbData.filter(filelist=>{
+                            return ywshFilename.indexOf(filelist.wjmc)<0
+                        })
+                    }
+                   
+                    if (callback) {
+                        callback();
+                    }
+                });
             }else{
                 let Zxharr = []
                 this.data.jd_f.zhlist.forEach(item=>{
-                Zxharr.push(item.zxh)
+                    Zxharr.push(item.zxh+'')
                 })
-                this.$http.post('/file/get/picture/list',[...Zxharr]).then(res=>{
+                this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:''}).then(res=>{
                 this.zjlbData = []
                 //将相同文件类型的文件链接进行合并展示
                 res.total.forEach(item=>{
@@ -767,7 +977,7 @@ export default {
                         this.zjlbData.push(JSON.parse(JSON.stringify(item)))
                     }
                     }else{
-                    this.zjlbData.push(item)
+                        this.zjlbData.push(item)
                     }
                 })
                 if (callback) {
@@ -808,6 +1018,11 @@ export default {
                 this.$message.error('请将信息填写完整')
                 return false
             }
+            let fujianBoolean = await this.validatefile()
+            if(!fujianBoolean){
+                this.$message.error('附件未上传完成')
+                return false
+            }
             //将要签字的业务显示在印章管理员的页面
             
             await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
@@ -843,11 +1058,10 @@ export default {
                 this.$message.error('请将信息填写完整')
                 return false
             }
-            
              //验证附件是否上传完毕
             let fujianBoolean = await this.validatefile()
             if(!fujianBoolean){
-                 this.$message.error('附件未上传完成')
+                this.$message.error('附件未上传完成')
                 return false
             }
            
@@ -917,41 +1131,34 @@ export default {
         //附件验证
         async validatefile(){
             return new Promise((resolve,reject)=>{
-                this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
-                    let fujianArr =  res.total 
-                    let fujianvalidate = true
-                    if(this.ywdy.hddy.sjywmc=='进度勘察'){
-                        let shifouzpsjzbl = false
-                        let shifousfszhjzsd = false
-                        let zhgdxj = false
-                        this.data.jd_f.zhlist.forEach(item=>{
-                            if(item.zpsjzbl!=''&&item.zpsjzbl!=null&&item.zpsjzbl!=0){
-                                shifouzpsjzbl = true
-                            }
-                            if(item.sfszhjzsd!=''&&item.sfszhjzsd!=null&&item.sfszhjzsd!='0'){
-                                shifousfszhjzsd = true
-                            }
-                            if(item.zhgdxj!=''&&item.zhgdxj!=null&&item.zhgdxj!='无'){
-                                zhgdxj = true
-                            }
-                        })
-                        if(!shifouzpsjzbl){
-                         
-                        }
-                        
-                    }
-                   
-                    fujianArr.forEach(item=>{
+                console.log( this.zjlbData)
+                let  fujianvalidate = true
+                     this.zjlbData.forEach(item=>{
                         if(item.uploadList.length<1&&item.wjmc!='电子签名'){
                             fujianvalidate = false
                         }
                     })
-                    resolve(fujianvalidate)
-                })
+                resolve(fujianvalidate)
             })
-            
-           
-        }
+        },
+        //监听值时添加附件
+        addfujianFile(filename){
+            this.fujianlist.forEach(file=>{
+                if(file.wjmc==filename){
+                    let addfile = true
+                    this.zjlbData.forEach(itemfile=>{
+                        if(itemfile.wjmc==filename){
+                            addfile = false
+                        }
+                    })
+                    if(addfile){
+                        this.zjlbData.push(file)
+                    }
+                }
+            })
+        },
+       
+        
 	}
 };
 </script>

@@ -94,7 +94,7 @@
 								<div v-for="(xsqy,index1) in data.jd_gr" :key="'indexxsqy_' + index1" :style="{marginTop:index1>0?'12px':''}">
 									<v-card outlined v-if="(xsqy.dwlb=='自销企业'||xsqy.dwlb=='代销企业')&&xsqy.xsxx[0]&&xsqy.xsxx[0].zhdjdydm==zh.zhdjdydm">
 										<div class="del-btn-div">
-											<v-btn title="移除" v-if='canEdit' class="del-btn" depressed text color="error" @click="xsqyDelFn(xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+											<v-btn title="移除" v-if='canEdit' class="del-btn" depressed text color="error" @click="xsqyDelFn(xsqy,zh)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 										</div>
 										<v-card-text class="pa-2 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
@@ -225,6 +225,7 @@ export default {
 		}
 		this.show = true;
 		setTimeout(()=>{
+			this.Newxiaoshou()
 			this.$forceUpdate();
 		},50)
 	},
@@ -236,6 +237,7 @@ export default {
 					item[key] = this.zhuang[key]
 				}
 			})
+			
         },
 		reset() {
 			this.$refs.form_xsfa.reset();
@@ -304,6 +306,7 @@ export default {
 					lxdh:'',
 				}]
 			}
+			this.$emit('changexiaoshou')
 			this.$forceUpdate();
 		},
 		//选房方式改变
@@ -352,6 +355,20 @@ export default {
 		},
 		//销售企业删除
 		xsqyDelFn(xsqy,zh){
+			
+			let xiaoshouqiye = 0
+			
+			 this.data.jd_gr.forEach(item=>{
+				 if(item.dwlb=='自销企业'||item.dwlb=='代销企业'){
+					 if(xsqy.xsxx[0].zhdjdydm==zh.zhdjdydm){
+						 xiaoshouqiye = xiaoshouqiye + 1
+					 }
+				 }
+			 })
+			if(xiaoshouqiye<2){
+				this.$message.error('每一幢下面至少需要一个销售企业')
+				return false
+			}
 			xsqy.sfyx = '0';
 			let delIndex = this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx == '0');
 			this.data.jd_gr.splice(delIndex, delIndex>-1?1:0);
@@ -376,6 +393,23 @@ export default {
 			xsqy.grxx.splice(delIndex, delIndex>-1?1:0);
 			this.$forceUpdate();
 		},
+
+		//默认添加销售企业
+		Newxiaoshou(){
+		    let xiaoshou = 0
+            this.data.jd_gr.forEach(item=>{
+               if(item.dwlb=='代销企业'||item.dwlb=='自销企业'){
+                   xiaoshou = xiaoshou + 1
+               }
+            })
+			if(xiaoshou==0){
+				  this.data.jd_f.zhlist.forEach((item,index)=>{
+					  this.xsqyAddFn(item,index)
+				  })
+			}
+		    
+           
+		}
 	}
 };
 </script>
