@@ -167,6 +167,7 @@ import { formRules } from "@/common/validate-rules.js";
 import { peizhi} from "./route.js";
 import { saveInfo, queryInfo } from "./savedata.js";
 import addRess from "@/components/address/index.vue";
+import validateRules from '../../common/validate-rules.js';
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
 	components: {upLoad,addRess,xuanfukuang},
@@ -209,7 +210,7 @@ export default {
 
             showContentBox:true,
 
-            
+            fujianlist:[],
         };
 	},
 	async mounted() {
@@ -702,7 +703,7 @@ export default {
                                 item.sqdjsj	 =''
                                 item.ypysmj	 =''
                             })
-                            
+
                             yq.fzxxList[fenzu_index].ziduanList =  yq.fzxxList[fenzu_index].ziduanList.filter((element)=>{
                                 return element.zdzwmc == '是否为首次申报价格会商'
                             })
@@ -739,6 +740,8 @@ export default {
             if(this.ywdy.hddy.hdwzh == "首活动"||this.ywdy.hddy.sjywmc=='单位管理'){
                 await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
                 this.zjlbData = res.total;
+                this.fujianlist = JSON.parse(JSON.stringify(res.total))
+               
                 if (callback) {
                     callback();
                 }
@@ -834,11 +837,20 @@ export default {
             })
         },
         //不需要签字的提交管理部门
-        submitFnNoSign(){
+        async submitFnNoSign(){
+            
             if(!this.$refs.form_dtyq.validate()){
                 this.$message.error('请将信息填写完整')
                 return false
             }
+            
+             //验证附件是否上传完毕
+            let fujianBoolean = await this.validatefile()
+            if(!fujianBoolean){
+                 this.$message.error('附件未上传完成')
+                return false
+            }
+           
             this.saveFn(()=>{
                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                     await this.$loading.hide();
@@ -901,6 +913,44 @@ export default {
         //按钮点击事件
         btnClick(index){
             this.btnType.btns[index].fn();
+        },
+        //附件验证
+        async validatefile(){
+            return new Promise((resolve,reject)=>{
+                this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
+                    let fujianArr =  res.total 
+                    let fujianvalidate = true
+                    if(this.ywdy.hddy.sjywmc=='进度勘察'){
+                        let shifouzpsjzbl = false
+                        let shifousfszhjzsd = false
+                        let zhgdxj = false
+                        this.data.jd_f.zhlist.forEach(item=>{
+                            if(item.zpsjzbl!=''&&item.zpsjzbl!=null&&item.zpsjzbl!=0){
+                                shifouzpsjzbl = true
+                            }
+                            if(item.sfszhjzsd!=''&&item.sfszhjzsd!=null&&item.sfszhjzsd!='0'){
+                                shifousfszhjzsd = true
+                            }
+                            if(item.zhgdxj!=''&&item.zhgdxj!=null&&item.zhgdxj!='无'){
+                                zhgdxj = true
+                            }
+                        })
+                        if(!shifouzpsjzbl){
+                         
+                        }
+                        
+                    }
+                   
+                    fujianArr.forEach(item=>{
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'){
+                            fujianvalidate = false
+                        }
+                    })
+                    resolve(fujianvalidate)
+                })
+            })
+            
+           
         }
 	}
 };

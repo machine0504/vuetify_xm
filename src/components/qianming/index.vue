@@ -240,7 +240,46 @@ export default {
             ])
           }
         })
-      } else {
+      }else if( window.baseConfig.versionType.indexOf("铜陵") !== -1&&window.baseConfig.lb=='II测试服务器'){
+         this.$http.post('/jgdzqz/hqywqzzt',{
+          ywbh:this.ywbh
+        }).then(res=>{
+          //存在则不再弹窗
+          if(res.ywsfxyqz&&res.ywsfyjqz){
+                this.src = this.$refs.canvasF.toDataURL("image/png");
+                this.closeFn(null, this.src);
+          }else{
+            this.$confirm('是否启用电子签章/签名',[
+              {
+                text:'否',
+                onPress:()=>{
+                  //调用张永胜记录是否签章状态-8.24
+                  this.$http.post('/jgdzqz/bcywsfxyqz',{
+                    ywbh:this.ywbh,
+                    ywsfxyqz:'否'
+                  }).then(res1=>{
+                    this.src = this.$refs.canvasF.toDataURL("image/png");
+                    this.closeFn(null, this.src);
+                  })
+                }
+              },
+              {
+                text:'是',
+                onPress:async ()=>{
+                  this.$http.post('/jgdzqz/bcywsfxyqz',{
+                    ywbh:this.ywbh,
+                    ywsfxyqz:'是'
+                  }).then(res1=>{
+                    this.src = this.$refs.canvasF.toDataURL("image/png");
+                    this.closeFn(null, this.src);
+                  })
+                }
+              }
+            ])
+          }
+        })
+      }
+       else {
         this.src = this.$refs.canvasF.toDataURL("image/png");
         this.closeFn(null, this.src);
       }

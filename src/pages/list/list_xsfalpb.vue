@@ -189,7 +189,7 @@ export default {
                                 zhuangobj = JSON.parse(JSON.stringify(item))
                             }
                         })
-                        let obj1 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jgshzxh,ywmcxh:21410})
+                        let obj1 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jgshzxh,ywmcxh:21411})
                         let objzhuang1 = {}
                         obj1.jsxm[0].zd.forEach(zd=>{
                             zd.zh1.forEach(zh=>{
@@ -210,7 +210,7 @@ export default {
                             
                         })
 
-                        let obj2 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jdkczxh,ywmcxh:21510})
+                        let obj2 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jdkczxh,ywmcxh:21511})
                         let objzhuang2 = {}
                         obj2.jsxm[0].zd.forEach(zd=>{
                             zd.zh1.forEach(zh=>{
