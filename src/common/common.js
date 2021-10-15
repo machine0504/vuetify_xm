@@ -2547,10 +2547,12 @@ const tdhzjgcfFn = async ( modulesData, hddy, callback ) => {
 
 //业务提交流程
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
+	
 	await document.activeElement.blur( );
 	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb=='II测试服务器'){
 		if(hddy.sjywmc.indexOf('现房买卖')!=-1||hddy.sjywmc.indexOf('期房买卖')!=-1||hddy.sjywmc.indexOf('存量房')!=-1){
 			await DianZiQianZi(ywbh)
+			this.$loading.show()
 		}
 	}
 	return new Promise( ( resolve, reject ) => {
@@ -3268,37 +3270,37 @@ const bitDateFormat = ( timestamp ) => {
 		return timestamp + '';
 	}
 }
+
 //参数列表  参数1 业务编号  参数2 该业务是否需要签字  参数3：调用电子签章签字之后的执行方法
 const  DianZiQianZi =  (ywbh,callback)=>{
     return new Promise(async (resolve,reject)=>{
 		let qianziywbh = ywbh
-		let shifouqianzi = true
-		await Vue.prototype.$api.queryhtpage({ ywbh:qianziywbh})
-
-		//需要签章的文件注入签章列表
-		await Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:qianziywbh,ywsfxyqz:'是'})
-	
-		//查询是否有签章文件
-		let qianzhang =  await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:qianziywbh})
-		let qianzhangdata = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:qianziywbh})
-		if(qianzhang.isExist&&qianzhangdata.type=='fail'){
-			//判断是否签章成果
-			if(qianzhang.signData.isFinish){
-				//如果签章成果下载签章文件
-				await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{ywbh:qianziywbh},{bitload:false})
-	
-				//更新企业key的状态
-				await Vue.prototype.$http.post('/jgdzqz/update/data',{ywbh:qianziywbh})
+		let shifouqianziqianzhang = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-queryUseSign',{ywbh:qianziywbh})
+		if(shifouqianziqianzhang.sfbz=='否'){
+            resolve()
+		}else{
+			await Vue.prototype.$api.queryhtpage({ ywbh:qianziywbh})
+			//需要签章的文件注入签章列表
+			//await Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:qianziywbh,ywsfxyqz:'是'})
+			//查询是否有签章文件
+			let qianzhang =  await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:qianziywbh})
+			let qianzhangdata = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:qianziywbh})
+			if(qianzhang.isExist&&qianzhangdata.type=='fail'){
+				//判断是否签章成果
+				if(qianzhang.signData.isFinish){
+					//如果签章成果下载签章文件
+					await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{ywbh:qianziywbh},{bitload:false})
+		
+					//更新企业key的状态
+					await Vue.prototype.$http.post('/jgdzqz/update/data',{ywbh:qianziywbh})
+				}
 			}
-		}
-	
-		let rest = 	await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:qianziywbh})
-			if(rest.type=='fail'){
-				Vue.prototype.$confirm(rest.message,[{text:'知道了'}]);
-				return false
-			}else{
-				//判断是否签字  
-				if(shifouqianzi){
+		
+			let rest = 	await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:qianziywbh})
+				if(rest.type=='fail'){
+					Vue.prototype.$confirm(rest.message,[{text:'知道了'}]);
+					return false
+				}else{
 					//上传需要电子签字的文件
 					let res = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:qianziywbh,signusertype:1})
 					await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:qianziywbh,flowId:res.flowId})
@@ -3329,19 +3331,10 @@ const  DianZiQianZi =  (ywbh,callback)=>{
 						//不需要第三方签字的情况
 						resolve()
 					}
-				}else{
-					//不需要签字的情况
-					resolve()
 				}
-				
-			}
-	
+		}
 	})
     
-
-
-
-	
 }
 //扫码验证扫码人信息，并提示
 const scanValidateFn = async ( hddy, autofill ) => {
