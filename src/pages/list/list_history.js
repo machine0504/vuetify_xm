@@ -90,7 +90,8 @@ export default {
 		let esObj = {
 			query: _this.searchData.keyword,
 			currPageNo : _this.tablePageData.currPageNo,
-			pageSize : _this.tablePageData.pageSize
+			pageSize : _this.tablePageData.pageSize,
+			..._this.$route.query
 		}
 		console.log(esObj)
 		await _this.$http.post('/bms/search/pageSearch',esObj).then(async res=>{

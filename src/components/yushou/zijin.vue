@@ -42,11 +42,11 @@
 					</div>
                     <v-card-text class="pa-2 pb-3 pt-1">
                         <v-row class="pa-0 ma-0">
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称" :disabled="!canEdit" v-model="juyh.dwqch" auto-grow clearable ></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" :disabled="!canEdit" v-model="juyh.yhzh" auto-grow clearable ></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称" :rules="formRules.NOEmpty" :disabled="!canEdit" v-model="juyh.dwqch" auto-grow clearable ></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" :rules="formRules.NOEmpty" :disabled="!canEdit" v-model="juyh.yhzh" auto-grow clearable ></bit-input></v-col>
                             <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管协议编号"  auto-grow clearable ></bit-input></v-col> -->
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系人" :disabled="!canEdit" v-model="juyh.grxx[0].grqch" auto-grow clearable ></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系方式" :disabled="!canEdit" v-model="juyh.lxdh" auto-grow clearable ></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系人" :rules="formRules.NOEmpty" :disabled="!canEdit" v-model="juyh.grxx[0].grqch" auto-grow clearable ></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系方式" :rules="formRules.NOEmpty" :disabled="!canEdit" v-model="juyh.lxdh" auto-grow clearable ></bit-input></v-col>
                         </v-row>
                     </v-card-text>
                 </v-card>
@@ -121,6 +121,9 @@ export default {
         this.watchjianguan()
     },
     methods:{
+        validate() {
+			return this.$refs.form.validate();
+		},
         jgyAddFn(){
 			this.data.jd_gr.push({
 			dwqch:'',
@@ -138,7 +141,7 @@ export default {
 				}
 			]
 		})
-         this.watchjianguan()
+        this.watchjianguan()
         this.$forceUpdate();
         },
         jgyhDelFn(jgyh){
@@ -166,6 +169,9 @@ export default {
                this.showde = false
            }else{
                this.showde = true
+           }
+           if(yinhangshu==0){
+               this.jgyAddFn()
            }
         },
         

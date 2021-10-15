@@ -152,7 +152,12 @@ export let queryInfo =(data,listdata)=>{
             yq.fzxxList.forEach((fz,index)=>{
                 let obj = data.jd_f.zhlist[index]
                 fz.ziduanList.forEach(ziduan=>{
-                    ziduan.modelVal = obj[ziduan.zdywmc]
+                    if(obj[ziduan.zdywmc]=='幢虚拟坐落'){
+                        ziduan.modelVal =''
+                    }else{
+                        ziduan.modelVal = obj[ziduan.zdywmc]
+                    }
+                   
                 })
             })
         }

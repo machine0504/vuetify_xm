@@ -79,7 +79,7 @@
 			 </div>
 			<!-- 6.销售计划 -->
 			<div class="pa-4 paddingbox" v-show="Step == 8">
-				<cqxsfa ref="xiaoshou"  @zhdjdydm='zhuangadd' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
+				<cqxsfa ref="xiaoshou"  @zhdjdydm='zhuangadd' @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
 			</div>
 
 			<!-- 7.抵押 -->
@@ -89,7 +89,7 @@
           
 			<!-- 8.预售资金监管 -->
 			<div class="pa-4 paddingbox" v-show="Step == 10">
-				<zijin :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData"></zijin>
+				<zijin  ref="zijin" :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData"></zijin>
 			</div>
 
 			<!-- 9.物业服务 -->
@@ -246,6 +246,8 @@ export default {
 			fujianshowbox:false,
 
 			qianZhangObj:{},
+
+			daixiaofujian:{},
 		}
 	},
 	async mounted(){
@@ -366,17 +368,40 @@ export default {
 		},
 		//获取附件列表
 		getfujian(){
-			
 			if(this.ywdy.hddy.hdwzh == "首活动"){
 				this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
 					this.zjlbData = res.total; 
+					this.zjlbData.forEach(item=>{
+						if(item.wjmc=='代理销售资料（经纪机构备案证明、委托代理合同、营业执照）'){
+							this.daixiaofujian = JSON.parse(JSON.stringify(item))
+						}
+					})
+					let filearr = []
+					let daixiao = true
+					this.ywData.jd_gr.forEach(item=>{
+						if(item.dwlb=='开发企业'){
+							if(item.jslb!='联建'){
+                                filearr.push('属联合开发项目的收取各方签订《联建房屋分配协议》')
+							}
+						}
+						if(item.dwlb=='代销企业'){
+							daixiao = false
+						}
+
+					})
+					if(daixiao){
+						filearr.push('代理销售资料（经纪机构备案证明、委托代理合同、营业执照）')
+					}
+					
+					this.zjlbData = this.zjlbData.filter(file=>{return filearr.indexOf(file.wjmc)<0})
+				
 				});
 			}else{
 				let Zxharr = []
 				this.ywData.jd_f.zhlist.forEach(item=>{
-					Zxharr.push(item.zxh)
+					Zxharr.push(item.zxh+'')
 				})
-				this.$http.post('/file/get/picture/list',[...Zxharr]).then(res=>{
+				this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:''}).then(res=>{
 					this.zjlbData = []
 					//将相同文件类型的文件链接进行合并展示
 					res.total.forEach(item=>{
@@ -417,6 +442,29 @@ export default {
 
         //提交给签章人员
 		async SubmitQianZhang(){
+			if(!this.$refs.wuyefuwu.validate()){
+                this.$message.error('请将物业服务相关信息填写完成')
+				this.$loading.hide()
+				this.Step = 11
+				return false
+			}
+			if(!this.$refs.xiaoshou.validate()){
+                this.$message.error('请将销售方式相关信息填写完成')
+				this.$loading.hide()
+				this.Step = 8
+				return false
+			}
+			if(!this.$refs.zijin.validate()){
+				this.$message.error('请将监管银行信息填写完成')
+				this.$loading.hide()
+				this.Step = 10
+				return false
+			}
+			 let fujianBoolean = await this.validatefile()
+            if(!fujianBoolean){
+                this.$message.error('附件未上传完成')
+                return false
+            }
 			this.$loading.show()
 			this.saveFn(()=>{
 				this.submitFn()
@@ -437,7 +485,17 @@ export default {
 				this.Step = 8
 				return false
 			}
-			
+			if(!this.$refs.zijin.validate()){
+				this.$message.error('请将监管银行信息填写完成')
+				this.$loading.hide()
+				this.Step = 10
+				return false
+			}
+			 let fujianBoolean = await this.validatefile()
+            if(!fujianBoolean){
+                this.$message.error('附件未上传完成')
+                return false
+            }
 			this.$loading.show()
 				//先生成需要签名的文件
 			    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
@@ -537,6 +595,41 @@ export default {
 				 	this.ywData.jd_f.zhlist[index].zhdjdydm =  this.$bit.uuid()
 			}
 		
+		},
+
+		async validatefile(){
+            return new Promise((resolve,reject)=>{
+                let  fujianvalidate = true
+                     this.zjlbData.forEach(item=>{
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'){
+                            fujianvalidate = false
+                        }
+                    })
+                resolve(fujianvalidate)
+            })
+        },
+
+		changefujian(){
+			let addfujian = false
+					console.log('bbb')
+			this.ywData.jd_gr.forEach(item=>{
+				if(item.dwlb=='代销企业'){
+                    addfujian = true
+				}
+			})
+			if(addfujian){
+				let daixiao = true
+                this.zjlbData.forEach(item=>{
+                    if(item.wjmc=='代理销售资料（经纪机构备案证明、委托代理合同、营业执照）'){
+						daixiao = false
+					}
+				})
+				if(daixiao){
+					 this.zjlbData.push(this.daixiaofujian)
+				}
+			}else{
+				this.zjlbData = this.zjlbData.filter(file=>{return file.wjmc!='代理销售资料（经纪机构备案证明、委托代理合同、营业执照）'})
+			}
 		},
 	}
 }
