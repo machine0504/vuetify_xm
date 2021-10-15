@@ -79,7 +79,7 @@
 			 </div>
 			<!-- 6.销售计划 -->
 			<div class="pa-4 paddingbox" v-show="Step == 8">
-				<cqxsfa ref="xiaoshou" @zhdjdydm='zhuangadd' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
+				<cqxsfa ref="xiaoshou"  @zhdjdydm='zhuangadd' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
 			</div>
 
 			<!-- 7.抵押 -->
@@ -411,7 +411,7 @@ export default {
 					}
 			this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
 			if(callback){
-			callback()
+			    callback()
 			}
 		},
 
@@ -425,6 +425,19 @@ export default {
 
 		//提交管理部门
 		async submitFn(){
+			if(!this.$refs.wuyefuwu.validate()){
+                this.$message.error('请将物业服务相关信息填写完成')
+				this.$loading.hide()
+				this.Step = 11
+				return false
+			}
+			if(!this.$refs.xiaoshou.validate()){
+                this.$message.error('请将销售方式相关信息填写完成')
+				this.$loading.hide()
+				this.Step = 8
+				return false
+			}
+			
 			this.$loading.show()
 				//先生成需要签名的文件
 			    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
@@ -483,12 +496,7 @@ export default {
 				this.Step = 9
 				return false
 			}
-			// if(!this.$refs.wuyefuwu.validate()){
-            //     this.$message.error('请将物业服务相关信息填写完成')
-			// 	this.$loading.hide()
-			// 	this.Step = 11
-			// 	return false
-			// }
+			
 
             this.$refs.xiaoshou.savexiaoshou()
 			this.$refs.wuyefuwu.savewuye()
