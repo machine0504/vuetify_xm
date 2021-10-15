@@ -114,7 +114,7 @@ export default {
             ywdy:null,
             xmmc:'',
 
-            jghs:['tdcb','jacb','yycb','yjsf','zxfy','qtfy','zzmj','pzzzjj','sqbajmdj','sqwqjmdj',
+            jghs:['tdcb','jacb','yycb','yjsf','zxfy','qtfy','pzzzjj','sqbajmdj','sqwqjmdj',
             'sqdjsj','ypysmj','twyxtpqzgj','sfcpzfjf', 'twyxtpqzgjxmmc','twyxtpqzgjdjsj','kgjgwyqk', 'zpsjzbl',
             'zzjgzkyhqk','syjgzkyhqk','bgjgzkyhqk','cwjgzkyhqk','gyjgzkyhqk','ccjgzkyhqk','qtjgzkyhqk'],
 
@@ -191,24 +191,27 @@ export default {
                         })
                         let obj1 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jgshzxh,ywmcxh:21411})
                         let objzhuang1 = {}
-                        obj1.jsxm[0].zd.forEach(zd=>{
-                            zd.zh1.forEach(zh=>{
-                                if(zh.lh==zxharr[i].lh){
-                                    objzhuang1 = zh
-                                }
+                        if(obj1.jsxm.length>0){
+                            obj1.jsxm[0].zd.forEach(zd=>{
+                                zd.zh1.forEach(zh=>{
+                                    if(zh.lh==zxharr[i].lh){
+                                        objzhuang1 = zh
+                                    }
+                                })
                             })
-                        })
-                        this.jghs.forEach(item=>{
-                            zhuangobj[item] = objzhuang1[item]
-                        })
-                        this.jghsjsxm.forEach(item=>{
-                            if(item=='sjly'){
-                                 data.hd.sjly = obj1.jsxm[0][item]
-                            }else{
-                                data.jd_f[item] = obj1.jsxm[0][item]
-                            }
-                            
-                        })
+                            this.jghs.forEach(item=>{
+                                zhuangobj[item] = objzhuang1[item]
+                            })
+                            this.jghsjsxm.forEach(item=>{
+                                if(item=='sjly'){
+                                    data.hd.sjly = obj1.jsxm[0][item]
+                                }else{
+                                    data.jd_f[item] = obj1.jsxm[0][item]
+                                }
+                                
+                            })
+                        }
+                        
 
                         let obj2 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jdkczxh,ywmcxh:21511})
                         let objzhuang2 = {}
