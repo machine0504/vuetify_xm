@@ -100,7 +100,7 @@
 											<v-row class="pa-0 ma-0">
 													
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select label="销售方式" :disabled="!canEdit" noDefault :items="cqxsfs" item-text="text" item-value="value" v-model="xsqy.xsfs" @select="xsfsChangeFn($event,xsqy)"></bit-select>
+													<bit-select label="销售方式" :disabled="!canEdit" noDefault :items="cqxsfs" item-text="text" item-value="value" v-model="xsqy.xsfs" @change="xsfsChangeFn($event,xsqy)"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" :rules="formRules.NOEmpty" auto-grow :disabled="!canEdit"  v-model="xsqy.dwqch"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业信用代码" :rules="formRules.NOEmpty" :disabled="!canEdit" auto-grow  v-model="xsqy.zjhm"></bit-input></v-col>
