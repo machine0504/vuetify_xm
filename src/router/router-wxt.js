@@ -202,6 +202,13 @@ export default [ {
 			auth: true
 		}
 	},  {
+		path: '/view_history',
+		name: 'view_history',
+		component: ( ) => import( '@/pages/list/view_history.vue' ),
+		meta: {
+			auth: true
+		}
+	},  {
 		path: '/list_zjjg_lpb',
 		name: 'list_zjjg_lpb',
 		component: ( ) => import( '@/pages/list/list_zjjg_lpb.vue' ),
