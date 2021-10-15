@@ -115,10 +115,10 @@ export default {
             xmmc:'',
 
             jghs:['tdcb','jacb','yycb','yjsf','zxfy','qtfy','pzzzjj','sqbajmdj','sqwqjmdj',
-            'sqdjsj','ypysmj','twyxtpqzgj','sfcpzfjf', 'twyxtpqzgjxmmc','twyxtpqzgjdjsj','kgjgwyqk', 'zpsjzbl',
+            'sqdjsj','ypysmj','twyxtpqzgj', 'twyxtpqzgjxmmc','twyxtpqzgjdjsj','kgjgwyqk', 'zpsjzbl',
             'zzjgzkyhqk','syjgzkyhqk','bgjgzkyhqk','cwjgzkyhqk','gyjgzkyhqk','ccjgzkyhqk','qtjgzkyhqk'],
 
-            jdck:['sgxkzh','ghxkzh','yjcs','sjdw','sgdw','jldw','zl','ssxmqs','yjcs','xcqksm','dqgcxxjd',
+            jdck:['sgxkzh','ghxkzh','yjcs','sjdw','sfcpzfjf','sgdw','jldw','zl','ssxmqs','yjcs','xcqksm','dqgcxxjd',
             'jzwjbjg','kgrq','kprq','jgrq','jfsj','kcsj'],
             
             jghsjsxm:['hmcsghtj','sfszhjzsd','zhxqdj','zpsjzbl','sjly'],
