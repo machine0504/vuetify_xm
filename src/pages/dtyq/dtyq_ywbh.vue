@@ -645,7 +645,7 @@ export default {
         watchMoneyInput($event, fenzu_index,zd){
             
             //监听装配率
-            if(zd.zdzwmc=='装配率'&&this.ywdy.hddy.sjywmc=='价格会商'){
+            if(zd.zdzwmc=='装配率'&&this.ywdy.hddy.sjywmc=='进度勘察'){
                 if($event>0){
                     this.addfujianFile('装配式建筑商品房项目证明材料')
                     this.addfujianFile('装配式建筑投资额证明材料（监理、开发企业、供应商三方盖章）')
