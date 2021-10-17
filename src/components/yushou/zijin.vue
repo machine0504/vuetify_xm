@@ -42,6 +42,9 @@
 					</div>
                     <v-card-text class="pa-2 pb-3 pt-1">
                         <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-select label="是否为本次监管银行"   v-model='juyh.js'  :items="jslbOpts" item-text="text" item-value="value"   clearable></bit-select>
+                                </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称" :rules="formRules.NOEmpty" :disabled="!canEdit" v-model="juyh.dwqch" auto-grow clearable ></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" :rules="formRules.NOEmpty" :disabled="!canEdit" v-model="juyh.yhzh" auto-grow clearable ></bit-input></v-col>
                             <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管协议编号"  auto-grow clearable ></bit-input></v-col> -->
@@ -52,12 +55,12 @@
                 </v-card>
             
         </div>
-        <v-card-text class="pa-2 pb-3 pt-1">
+        <!-- <v-card-text class="pa-2 pb-3 pt-1">
                 <span style="color: forestgreen;">
                     <p>*我公司承诺：与公积金中心、商业银行等机构合作按揭贷款业务时，购房人的按揭款由金融机构直接划到预售款缴款账户（托管账户）；承诺将购房人交纳的转为房款的定金、首付款、首期款、分期付款等各阶段购房款全部存入缴款账户（托管账户）；
                     承诺严格执行商品房预售资金监管各项规定，在本项目相应楼栋撤销预售资金监管前，依法依规使用预售资金。</p>
                 </span>
-            </v-card-text>
+            </v-card-text> -->
         </v-card>
     </div>
 </v-form>
@@ -103,10 +106,9 @@ export default {
 			nameExit,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             jslbOpts:[
-				{ text:'独建',value:'独建' },
-				{ text:'联建',value:'联建' },
-				{ text:'主建',value:'主建' },
-				{ text:'从建',value:'从建' },
+				{ text:'是',value:'本次监管银行' },
+				{ text:'否',value:'监管银行' },
+			
 			],
             validateRules: {
 				NOEmpty,
