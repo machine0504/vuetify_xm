@@ -82,7 +82,7 @@
 						</template>
 					</template>
 					<template v-else>
-						<template v-if="item.hdmc == '申请'">
+						<template v-if="item.isFQR=='是'&&item.hdmc == '申请'">
 							<v-btn class="ml-1 l0" color="error" @click="cancelFn(item)" >
 								删除
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
