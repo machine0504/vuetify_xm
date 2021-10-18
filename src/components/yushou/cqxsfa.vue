@@ -355,16 +355,16 @@ export default {
 		},
 		//销售企业删除
 		xsqyDelFn(xsqy,zh){
-			
 			let xiaoshouqiye = 0
 			
 			 this.data.jd_gr.forEach(item=>{
 				 if(item.dwlb=='自销企业'||item.dwlb=='代销企业'){
-					 if(xsqy.xsxx[0].zhdjdydm==zh.zhdjdydm){
+					 if(item.xsxx[0].zhdjdydm==zh.zhdjdydm){
 						 xiaoshouqiye = xiaoshouqiye + 1
 					 }
 				 }
 			 })
+			
 			if(xiaoshouqiye<2){
 				this.$message.error('每一幢下面至少需要一个销售企业')
 				return false
