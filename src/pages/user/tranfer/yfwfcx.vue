@@ -338,19 +338,18 @@ export default {
     this.pageData.pageSize = size > 5 ? size : 5;
     this.searchData.grqch = this.grInfo.grqch;
     this.searchData.zjhm = this.grInfo.zjhm;
-    await this.$http
-      .post(
-        "/v2/business/bdc/house/list",
-        { ...this.searchData, ...this.pageData },
-        { bitload: false }
-      )
-      .then(async (res) => {
-        this.sqrData = res;
-      });
   },
   methods: {
-    bdcSelect() {
-      this.dialog = false;
+    async bdcSelect() {
+      await this.$http
+        .post(
+          "/v2/business/bdc/house/list",
+          { ...this.searchData, ...this.pageData }
+        )
+        .then(async (res) => {
+          this.sqrData = res;
+          this.dialog = false;
+        });
     },
     //获取像素比
     // dpr() {
