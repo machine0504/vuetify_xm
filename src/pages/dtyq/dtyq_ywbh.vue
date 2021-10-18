@@ -214,6 +214,7 @@ export default {
         };
 	},
 	async mounted() {
+        console.log('这是10-18版本')
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
 		 //获取片区
