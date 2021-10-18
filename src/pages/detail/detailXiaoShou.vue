@@ -393,6 +393,21 @@ export default {
 					if(daixiao){
 						filearr.push('代理销售资料（经纪机构备案证明、委托代理合同、营业执照）')
 					}
+
+					let zhuzhai = false
+					this.ywData.jd_f.zhlist.forEach(item=>{
+						if(item.zzmj>0){
+
+						}else{
+							//住宅面积小于0  判断为幢不是住宅
+							zhuzhai = true
+						}
+						
+					})
+					if(!zhuzhai){
+						filearr.push('经规划部门盖章的分层平面图（非住宅）')
+					}
+					
 					
 					this.zjlbData = this.zjlbData.filter(file=>{return filearr.indexOf(file.wjmc)<0})
 				
@@ -662,7 +677,6 @@ export default {
 						fileimg.push(item)
 					}
 				})
-				console.log(fileimg)
 				fileimg.forEach(file=>{
 					if(file.wjmc=='重庆市房地产交易中心价格备案表'){
                        if(file.uploadList.length>0){

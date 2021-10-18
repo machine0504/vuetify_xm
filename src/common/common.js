@@ -2547,12 +2547,11 @@ const tdhzjgcfFn = async ( modulesData, hddy, callback ) => {
 
 //业务提交流程
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
-	
 	await document.activeElement.blur( );
 	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb=='II测试服务器'){
 		if(hddy.sjywmc.indexOf('现房买卖')!=-1||hddy.sjywmc.indexOf('期房买卖')!=-1||hddy.sjywmc.indexOf('存量房')!=-1){
 			await DianZiQianZi(ywbh)
-			this.$loading.show()
+			Vue.prototype.$loading.show()
 		}
 	}
 	return new Promise( ( resolve, reject ) => {
@@ -3324,6 +3323,7 @@ const  DianZiQianZi =  (ywbh,callback)=>{
 		let shifoubaocun = await Vue.prototype.$http.post('/jgdzqz/hqywqzzt',{ywbh:qianziywbh})
 		let shifouqianziqianzhang = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-queryUseSign',{ywbh:qianziywbh})
 		if(!(shifoubaocun.ywsfxyqz&&shifoubaocun.ywsfyjqz)){
+			
 			resolve()
 		}
 		else if(shifouqianziqianzhang.sfbz=='否'){
