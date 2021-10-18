@@ -44,7 +44,7 @@
                             <v-row class="pa-0 ma-0">
                               
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划幢号" disabled  v-model="zmx.lh" auto-grow clearable></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled v-model="zmx.zl" auto-grow clearable></bit-input></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢规划坐落" disabled v-model="zmx.zl" auto-grow clearable></bit-input></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设工程规划许可证号" disabled  v-model="zmx.ghxkzh" clearable></bit-input></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建筑工程施工许可证号" disabled  v-model="zmx.sgxkzh"  clearable></bit-input></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="设计单位名称" disabled v-model="zmx.sjdw"  clearable></bit-input></v-col>

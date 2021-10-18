@@ -101,9 +101,12 @@ export let dwgl =   ()=>{
 }
 export let queryInfo =(data,listdata)=>{
      //土地成本自动从楼面单价取值
-     if(  data.jd_f.zhlist[0].tdcb==''||data.jd_f.zhlist[0].tdcb==null||data.jd_f.zhlist[0].tdcb==undefined){
-        data.jd_f.zhlist[0].tdcb = data.jd_f.lmdj
+     if(data.jd_f!=null){
+        if(  data.jd_f.zhlist[0].tdcb==''||data.jd_f.zhlist[0].tdcb==null||data.jd_f.zhlist[0].tdcb==undefined){
+            data.jd_f.zhlist[0].tdcb = data.jd_f.lmdj
+        }
      }
+     
     
      //分别从那里取值
      listdata.forEach(yq => {
@@ -127,13 +130,14 @@ export let queryInfo =(data,listdata)=>{
             })
         }
         if(yq.sm.suoshu=='jd_f'){
-            if(data.jd_f.pq!=''&&data.jd_f.pq!=undefined){
-                if(data.jd_f.pq.indexOf('/')>-1){
-                    data.jd_f.fpq = data.jd_f.pq.split('/')[0]
-                    data.jd_f.zpq = data.jd_f.pq.split('/')[1]
+            if(data.jd_f){
+                if(data.jd_f.pq!=''&&data.jd_f.pq!=undefined){
+                    if(data.jd_f.pq.indexOf('/')>-1){
+                        data.jd_f.fpq = data.jd_f.pq.split('/')[0]
+                        data.jd_f.zpq = data.jd_f.pq.split('/')[1]
+                    }
                 }
             }
-           
             yq.fzxxList.forEach(fz=>{
                 fz.ziduanList.forEach(ziduan=>{
                     ziduan.modelVal = data.jd_f[ziduan.zdywmc]
@@ -153,7 +157,7 @@ export let queryInfo =(data,listdata)=>{
                 let obj = data.jd_f.zhlist[index]
                 fz.ziduanList.forEach(ziduan=>{
                     if(obj[ziduan.zdywmc]=='幢虚拟坐落'){
-                        ziduan.modelVal =''
+                        ziduan.modelVal = ''
                     }else{
                         ziduan.modelVal = obj[ziduan.zdywmc]
                     }
@@ -248,6 +252,27 @@ export let queryInfo =(data,listdata)=>{
    })
 }
 export let saveInfo = (data,listdata)=>{
+    // let adddailiren = true
+    // data.jd_gr.forEach(item=>{
+    //     if(item.dwlb=='开发企业'){
+    //         item.grxx.forEach(gr=>{
+    //             if(gr.grlb=='项目负责人'){
+    //                 adddailiren = false
+    //             }
+    //         })
+    //     }
+    // })
+    // if(adddailiren){
+    //     data.jd_gr.forEach(item=>{
+    //         if(item.dwlb=='开发企业'){
+    //             item.grxx.push({
+    //                 grlb:"项目负责人",
+    //                 js:'项目负责人',
+    //                 zjlb:"居民身份证"
+    //             })
+    //         }
+    //     })
+    // }
     listdata.forEach(yq=>{
         if(yq.sm.suoshu=='jd_gr'){
             yq.fzxxList.forEach(fz=>{
