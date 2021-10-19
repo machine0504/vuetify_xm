@@ -3270,49 +3270,59 @@ const bitDateFormat = ( timestamp ) => {
 	}
 }
 const kaiqiDianZi = (ywbha,callback)=>{
+	console.log('aaaa')
 	Vue.prototype.$loading.show()
-	Vue.prototype.$http.post('/jgdzqz/hqywqzzt',{ywbh:ywbha}).then(res=>{
-		Vue.prototype.$loading.hide()
-		if(res.ywsfxyqz&&res.ywsfyjqz){
-			if(callback){
-				callback()
-			}
-	    }else{
-			Vue.prototype.$confirm('是否启用电子签名/签章?',[
-				{
-				  text:'否',
-				  onPress:()=>{
-					//调用张永胜记录是否签章状态-8.24
-					Vue.prototype.$loading.show()
-					Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
-					    ywbh:ywbha,
-					    ywsfxyqz:'否'
-					}).then(res1=>{
-						Vue.prototype.$loading.hide()
-						if(callback){
-							callback()
-						}
-					})
-				  }
-				},
-				{
-				  text:'是',
-				  onPress:async ()=>{
-					Vue.prototype.$loading.show()
-					Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
-					    ywbh:ywbha,
-					    ywsfxyqz:'是'
-					}).then(res1=>{
-					    Vue.prototype.$loading.hide()
-						if(callback){
-							callback()
-						}
-					})
-				  }
+	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb=='II测试服务器'){
+		Vue.prototype.$http.post('/jgdzqz/hqywqzzt',{ywbh:ywbha}).then(res=>{
+			Vue.prototype.$loading.hide()
+			if(res.ywsfxyqz&&res.ywsfyjqz){
+				if(callback){
+					Vue.prototype.$loading.hide()
+					callback()
 				}
-			])
-		}
-	})
+			}else{
+				Vue.prototype.$loading.hide()
+				Vue.prototype.$confirm('是否启用电子签名/签章?',[
+					{
+					  text:'否',
+					  onPress:()=>{
+						//调用张永胜记录是否签章状态-8.24
+						Vue.prototype.$loading.show()
+						Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
+							ywbh:ywbha,
+							ywsfxyqz:'否'
+						}).then(res1=>{
+							Vue.prototype.$loading.hide()
+							Vue.prototype.$message.success('启用电子签名/签章成功')
+							if(callback){
+								callback()
+							}
+						})
+					  }
+					},
+					{
+					  text:'是',
+					  onPress:async ()=>{
+						Vue.prototype.$loading.show()
+						Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
+							ywbh:ywbha,
+							ywsfxyqz:'是'
+						}).then(res1=>{
+							Vue.prototype.$loading.hide()
+						
+							if(callback){
+								callback()
+							}
+						})
+					  }
+					}
+				])
+			}
+		})
+	}else{
+		Vue.prototype.$loading.hide()
+	}
+	
 }
 
 
@@ -3323,7 +3333,6 @@ const  DianZiQianZi =  (ywbh,callback)=>{
 		let shifoubaocun = await Vue.prototype.$http.post('/jgdzqz/hqywqzzt',{ywbh:qianziywbh})
 		let shifouqianziqianzhang = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-queryUseSign',{ywbh:qianziywbh})
 		if(!(shifoubaocun.ywsfxyqz&&shifoubaocun.ywsfyjqz)){
-			
 			resolve()
 		}
 		else if(shifouqianziqianzhang.sfbz=='否'){
