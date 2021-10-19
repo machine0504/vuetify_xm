@@ -1406,6 +1406,8 @@ export default {
 					if(count>this.tabArr.length+2){
 						clearInterval(timer);
 						this.hiddenLoadFn(false);
+						//10-19电子签名签章调用
+						this.$bit.kaiqiDianZi(this.ywbh)
 						await this.$loading.hide();
 						this.firstLoad = false;
 					}
