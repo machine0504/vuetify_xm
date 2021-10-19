@@ -369,19 +369,15 @@ export default {
 			this.imgdata = [{ img: img3, text: '预约' }];
 			let pushData = [];
 			if (res.dqdwlb == '开发企业') {
-				this.Maxright = 540;
 				pushData = ['不动产登记资料查询', '预告预抵押合并登记', '预购商品房预告登记', '预告商品房期转现(所有权、抵押权)', '新建商品房转移登记'];
 			}
 			if (res.dqdwlb == '有房家庭') {
-				this.Maxright = 720;
 				pushData = ['不动产登记资料查询','有房无房查询','未成年人不动产查询','不动产证书状态查询', '存量房转移、抵押组合登记', '存量房买卖转移登记', '预告商品房期转现(所有权、抵押权)', '新建商品房转移登记', '房屋抵押权首次登记'];
 			}
 			if (res.dqdwlb == '银行') {
-				this.Maxright = 0;
 				pushData = ['不动产登记资料查询', '抵押权注销登记', '预抵押注销登记'];
 			}
 			if(res.dqdwlb == '有房单位'){
-				this.Maxright = 540;
 				pushData = ['不动产登记资料查询','有房无房查询','不动产证书状态查询', '存量房转移、抵押组合登记', '存量房买卖转移登记', '预告商品房期转现(所有权、抵押权)', '新建商品房转移登记', '房屋抵押权首次登记'];
 			}
 			// if(res.dqdwlb=='经纪企业'){
@@ -461,10 +457,16 @@ export default {
 			}
 		},
 		moveRight() {
+			if(this.imgdata.length>5){
+                 this.Maxright =  (this.imgdata.length - 5)*180
+			}else{
+				 this.Maxright  = 0
+			}
 			if (this.positionNumber > -this.Maxright) {
 				this.$refs.listScrollRef.style.left = this.positionNumber - 180 + 'px';
 				this.positionNumber = this.positionNumber - 180;
 			}
+			
 		},
 
 		//国图电子证照查询
@@ -965,7 +967,7 @@ export default {
 		box-sizing: border-box;
 		.carouselView-content {
 			height: 140px;
-			width: 2680px;
+			width: 5000px;
 			position: absolute;
 			top: 0px;
 			left: 0px;

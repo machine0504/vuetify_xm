@@ -264,6 +264,7 @@ export default {
 		await this.newQianZi(async ()=>{
             await this.init()
 			this.getfujian()
+			this.getjghsfujian()
 		})
 		
 		
@@ -392,6 +393,21 @@ export default {
 					if(daixiao){
 						filearr.push('代理销售资料（经纪机构备案证明、委托代理合同、营业执照）')
 					}
+
+					let zhuzhai = false
+					this.ywData.jd_f.zhlist.forEach(item=>{
+						if(item.zzmj>0){
+
+						}else{
+							//住宅面积小于0  判断为幢不是住宅
+							zhuzhai = true
+						}
+						
+					})
+					if(!zhuzhai){
+						filearr.push('经规划部门盖章的分层平面图（非住宅）')
+					}
+					
 					
 					this.zjlbData = this.zjlbData.filter(file=>{return filearr.indexOf(file.wjmc)<0})
 				
@@ -631,6 +647,66 @@ export default {
 				this.zjlbData = this.zjlbData.filter(file=>{return file.wjmc!='代理销售资料（经纪机构备案证明、委托代理合同、营业执照）'})
 			}
 		},
+		//获取是否需要上传价格会商状态接口
+		async getjghsfujian(){
+            let zhxarr = []
+			//如果有幢的价格会商没有做则不筛掉附件
+			let shifoujiagehuishang = false
+			this.ywData.jd_f.zhlist.forEach(item=>{
+				zhxarr.push(item.zxh+'')
+			})
+			for(let i = 0;i<zhxarr.length;i++){
+                let zhuanghao = []
+				zhuanghao.push(zhxarr[i])
+				let filearr =  await this.jghsfujian(zhuanghao)
+                let fileimg = []
+				let wenjianxianshi = false
+				filearr.total.forEach(item=>{
+					let tianjia = true
+					if(fileimg.length>0){
+					fileimg.forEach(img=>{
+						if(img.wjmc==item.wjmc){
+							img.uploadList = [...img.uploadList,...item.uploadList]
+							tianjia = false
+						}
+					})
+					if(tianjia){
+						fileimg.push(JSON.parse(JSON.stringify(item)))
+					}
+					}else{
+						fileimg.push(item)
+					}
+				})
+				fileimg.forEach(file=>{
+					if(file.wjmc=='重庆市房地产交易中心价格备案表'){
+                       if(file.uploadList.length>0){
+						   //有价格会商的证明材料
+						   wenjianxianshi = true
+					   }
+					}
+				})
+				//当有幢没有价格会商材料时
+				if(!wenjianxianshi){
+					shifoujiagehuishang = true
+					
+				}
+			}
+			if(!shifoujiagehuishang){
+				this.zjlbData = this.zjlbData.filter(file=>{return file.wjmc!='价格会商结果证明材料'})
+					
+			}
+			
+		},
+        
+		async jghsfujian(zxh){
+			return new Promise((reslove,reject)=>{
+                 this.$http.post('/file/get/picture/list',{zxhList:[...zxh],ywbh:''}).then(res=>{
+					 reslove(res)
+				 })
+			})
+		},
+		
+
 	}
 }
 </script>

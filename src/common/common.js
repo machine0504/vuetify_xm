@@ -2547,12 +2547,11 @@ const tdhzjgcfFn = async ( modulesData, hddy, callback ) => {
 
 //业务提交流程
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
-	
 	await document.activeElement.blur( );
 	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb=='II测试服务器'){
 		if(hddy.sjywmc.indexOf('现房买卖')!=-1||hddy.sjywmc.indexOf('期房买卖')!=-1||hddy.sjywmc.indexOf('存量房')!=-1){
 			await DianZiQianZi(ywbh)
-			this.$loading.show()
+			Vue.prototype.$loading.show()
 		}
 	}
 	return new Promise( ( resolve, reject ) => {
@@ -3270,13 +3269,73 @@ const bitDateFormat = ( timestamp ) => {
 		return timestamp + '';
 	}
 }
+const kaiqiDianZi = (ywbha,callback)=>{
+	console.log('aaaa')
+	Vue.prototype.$loading.show()
+	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb=='II测试服务器'){
+		Vue.prototype.$http.post('/jgdzqz/hqywqzzt',{ywbh:ywbha}).then(res=>{
+			Vue.prototype.$loading.hide()
+			if(res.ywsfxyqz&&res.ywsfyjqz){
+				if(callback){
+					Vue.prototype.$loading.hide()
+					callback()
+				}
+			}else{
+				Vue.prototype.$loading.hide()
+				Vue.prototype.$confirm('是否启用电子签名/签章?',[
+					{
+					  text:'否',
+					  onPress:()=>{
+						//调用张永胜记录是否签章状态-8.24
+						Vue.prototype.$loading.show()
+						Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
+							ywbh:ywbha,
+							ywsfxyqz:'否'
+						}).then(res1=>{
+							Vue.prototype.$loading.hide()
+							Vue.prototype.$message.success('启用电子签名/签章成功')
+							if(callback){
+								callback()
+							}
+						})
+					  }
+					},
+					{
+					  text:'是',
+					  onPress:async ()=>{
+						Vue.prototype.$loading.show()
+						Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
+							ywbh:ywbha,
+							ywsfxyqz:'是'
+						}).then(res1=>{
+							Vue.prototype.$loading.hide()
+						
+							if(callback){
+								callback()
+							}
+						})
+					  }
+					}
+				])
+			}
+		})
+	}else{
+		Vue.prototype.$loading.hide()
+	}
+	
+}
+
 
 //参数列表  参数1 业务编号  参数2 该业务是否需要签字  参数3：调用电子签章签字之后的执行方法
 const  DianZiQianZi =  (ywbh,callback)=>{
     return new Promise(async (resolve,reject)=>{
 		let qianziywbh = ywbh
+		let shifoubaocun = await Vue.prototype.$http.post('/jgdzqz/hqywqzzt',{ywbh:qianziywbh})
 		let shifouqianziqianzhang = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-queryUseSign',{ywbh:qianziywbh})
-		if(shifouqianziqianzhang.sfbz=='否'){
+		if(!(shifoubaocun.ywsfxyqz&&shifoubaocun.ywsfyjqz)){
+			resolve()
+		}
+		else if(shifouqianziqianzhang.sfbz=='否'){
             resolve()
 		}else{
 			await Vue.prototype.$api.queryhtpage({ ywbh:qianziywbh})
@@ -3466,5 +3525,6 @@ export default {
 	canEditFn2,
 	bitDateFormat,
 	scanValidateFn,
-	DianZiQianZi
+	DianZiQianZi,
+	kaiqiDianZi
 }
