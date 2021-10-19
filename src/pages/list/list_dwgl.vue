@@ -71,7 +71,7 @@ export default {
 			kfqyInfo.grlb = '出让方'
 			kfqyInfo.qllb = '所有权'
 			kfqyInfo.zjlb = '统一社会信用代码'
-			kfqyInfo.dz = this.params.dz
+			kfqyInfo.dz = this.params.txdz
 			kfqyInfo.zjhm = this.params.zjhm
 			kfqyInfo.zzjgdm = this.params.zzjgdm
 			kfqyInfo.sshy = this.params.sshy
