@@ -3293,7 +3293,7 @@ const kaiqiDianZi = (ywbha,callback)=>{
 							ywsfxyqz:'否'
 						}).then(res1=>{
 							Vue.prototype.$loading.hide()
-							Vue.prototype.$message.success('启用电子签名/签章成功')
+							
 							if(callback){
 								callback()
 							}
@@ -3309,7 +3309,7 @@ const kaiqiDianZi = (ywbha,callback)=>{
 							ywsfxyqz:'是'
 						}).then(res1=>{
 							Vue.prototype.$loading.hide()
-						
+						    Vue.prototype.$message.success('启用电子签名/签章成功')
 							if(callback){
 								callback()
 							}
