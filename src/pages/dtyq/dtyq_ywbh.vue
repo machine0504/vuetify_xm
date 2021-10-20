@@ -717,7 +717,7 @@ export default {
                                 fz.ziduanList.forEach(zd=>{
                                     if(zd.zdzwmc=='幢规划坐落'){
                                         if(zhuangmingc[index]){
-                                             zd.modelVal = zhuangmingc[index]+zongdi
+                                             zd.modelVal =  zongdi + zhuangmingc[index]
                                                this.$forceUpdate();
                                         }else{
                                             zd.modelVal = zongdi
@@ -1060,6 +1060,32 @@ export default {
         //保存与回显数据
         async saveFnTwo(){
             saveInfo(this.data, this.tabArr);
+            console.log(this.data)
+            if(this.ywdy.hddy.sjywmc.indexOf('项目管理')>=0){
+                if(this.data.jd_f.zddjdydm==''||this.data.jd_f.zdmj==''||this.data.jd_f.tdyt==''||this.data.jd_f.jdb==''
+                   ||this.data.jd_f.zddjdydm==null||this.data.jd_f.zdmj==null||this.data.jd_f.tdyt==null||this.data.jd_f.jdb==null
+                ){
+                    this.$confirm('宗地页签下,宗地不动产单元号码,街道办,土地用途,宗地面积不能为空',[
+                        {
+                        text:'知道了',
+                        onPress:async ()=>{}
+                        }
+				    ])
+                    return false
+                }
+
+                 if(this.data.jd_f.jsydghxmmc==''||this.data.jd_f.qx!=''||this.data.jd_f.xmzl==''||this.data.jd_f.jsydghxkzh==''||
+                    this.data.jd_f.jsydghxmmc==null||this.data.jd_f.qx!=null||this.data.jd_f.xmzl==null||this.data.jd_f.jsydghxkzh==null
+                 ){
+                    this.$confirm('项目页签下,用地规划项目名称,区县,用地规划许可证号码，不能为空',[
+                        {
+                        text:'知道了',
+                        onPress:async ()=>{}
+                        }
+				    ])
+                    return false
+                }
+            }
             await this.saveFn(async ()=>{
                 this.$loading.show()
                 this.showContentBox = false
