@@ -34,7 +34,7 @@
               </div>
               <div
                 style="
-                  width: 30%;
+                  width: 35%;
                   border-right: 1px solid #000;
                   border-bottom: 1px solid #000;
                 "
@@ -43,7 +43,7 @@
               </div>
               <div
                 style="
-                  width: 20%;
+                  width: 15%;
                   font-weight: bold;
                   border-right: 1px solid #000;
                   border-bottom: 1px solid #000;
@@ -63,7 +63,7 @@
             <div class="head2_item">
               <div
                 style="
-                  width: 10%;
+                  width: 5%;
                   font-weight: bold;
                   border-right: 1px solid #000;
                   border-bottom: 1px solid #000;
@@ -73,7 +73,7 @@
               </div>
               <div
                 style="
-                  width: 10%;
+                  width: 15%;
                   font-weight: bold;
                   border-right: 1px solid #000;
                   border-bottom: 1px solid #000;
@@ -83,7 +83,7 @@
               </div>
               <div
                 style="
-                  width: 30%;
+                  width: 35%;
                   font-weight: bold;
                   border-right: 1px solid #000;
                   border-bottom: 1px solid #000;
@@ -93,7 +93,7 @@
               </div>
               <div
                 style="
-                  width: 10%;
+                  width: 7.5%;
                   font-weight: bold;
                   border-right: 1px solid #000;
                   border-bottom: 1px solid #000;
@@ -103,7 +103,7 @@
               </div>
               <div
                 style="
-                  width: 10%;
+                  width: 7.5%;
                   font-weight: bold;
                   border-right: 1px solid #000;
                   border-bottom: 1px solid #000;
@@ -129,7 +129,7 @@
               >
                 <div
                   style="
-                    width: 10%;
+                    width: 5%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -138,7 +138,7 @@
                 </div>
                 <div
                   style="
-                    width: 10%;
+                    width: 15%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -147,7 +147,7 @@
                 </div>
                 <div
                   style="
-                    width: 30%;
+                    width: 35%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -156,7 +156,7 @@
                 </div>
                 <div
                   style="
-                    width: 10%;
+                    width: 7.5%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -165,7 +165,7 @@
                 </div>
                 <div
                   style="
-                    width: 10%;
+                    width: 7.5%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -181,7 +181,7 @@
               <div class="head3_item">
                 <div
                   style="
-                    width: 10%;
+                    width: 5%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -190,7 +190,7 @@
                 </div>
                 <div
                   style="
-                    width: 10%;
+                    width: 15%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -199,7 +199,7 @@
                 </div>
                 <div
                   style="
-                    width: 30%;
+                    width: 35%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -208,7 +208,7 @@
                 </div>
                 <div
                   style="
-                    width: 10%;
+                    width: 7.5%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -217,7 +217,7 @@
                 </div>
                 <div
                   style="
-                    width: 10%;
+                    width: 7.5%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "

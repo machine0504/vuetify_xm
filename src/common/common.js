@@ -2545,10 +2545,10 @@ const tdhzjgcfFn = async ( modulesData, hddy, callback ) => {
 	}
 }
 
-//业务提交流程
+//业务提交流程  &&window.baseConfig.lb=='II测试服务器'
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	await document.activeElement.blur( );
-	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb=='II测试服务器'){
+	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
 		if(hddy.sjywmc.indexOf('现房买卖')!=-1||hddy.sjywmc.indexOf('期房买卖')!=-1||hddy.sjywmc.indexOf('存量房')!=-1){
 			await DianZiQianZi(ywbh)
 			Vue.prototype.$loading.show()
@@ -3272,7 +3272,7 @@ const bitDateFormat = ( timestamp ) => {
 const kaiqiDianZi = (ywbha,callback)=>{
 	console.log('aaaa')
 	Vue.prototype.$loading.show()
-	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb=='II测试服务器'){
+	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
 		Vue.prototype.$http.post('/jgdzqz/hqywqzzt',{ywbh:ywbha}).then(res=>{
 			Vue.prototype.$loading.hide()
 			if(res.ywsfxyqz&&res.ywsfyjqz){
@@ -3293,7 +3293,7 @@ const kaiqiDianZi = (ywbha,callback)=>{
 							ywsfxyqz:'否'
 						}).then(res1=>{
 							Vue.prototype.$loading.hide()
-							Vue.prototype.$message.success('启用电子签名/签章成功')
+							
 							if(callback){
 								callback()
 							}
@@ -3309,7 +3309,7 @@ const kaiqiDianZi = (ywbha,callback)=>{
 							ywsfxyqz:'是'
 						}).then(res1=>{
 							Vue.prototype.$loading.hide()
-						
+						    Vue.prototype.$message.success('启用电子签名/签章成功')
 							if(callback){
 								callback()
 							}
