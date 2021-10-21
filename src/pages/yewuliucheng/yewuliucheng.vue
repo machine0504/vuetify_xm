@@ -7,8 +7,8 @@
 						<template>
 							<bit-input class="search-input" v-model="searchData" auto-grow  placeholder="请输入..." clearable></bit-input>
 						</template>
-                            <v-btn class="mb-1 ml-2 mt-1" color="primary">
-                                <v-icon @click='searchDataFn' size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+                            <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
+                                <v-icon  size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                                 搜索
                             </v-btn>
 					</div>
