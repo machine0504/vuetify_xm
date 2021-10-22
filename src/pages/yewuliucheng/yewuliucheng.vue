@@ -251,6 +251,7 @@
                         this.listLoad= false
                         if(res.rows.length<20){
                             this.$message.error('已无更多数据')
+							this.yewuItems = [...this.yewuItems,...res.rows]
                         }
                         if(this.pageInfo.currPageNo==1){
                             this.yewuItems = res.rows

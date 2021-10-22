@@ -873,26 +873,26 @@ export default {
 
             if(zd.zdzwmc=='智慧工地星级'&&this.ywdy.hddy.sjywmc=='进度勘察'){
                 console.log(zd.modelVal)
-                if(zd.modelVal!='无'){
+                if(zd.modelVal=='三星'){
                     this.addfujianFile('三星级智慧工地证明材料及楼栋清单')
                 }else{
-                    let splice = true
-                    this.tabArr.forEach(yq=>{
-                        if(yq.yqbt=='幢'){
-                            yq.fzxxList.forEach(fz=>{
-                               fz.ziduanList.forEach(zd=>{
-                                    if(zd.zdzwmc=='智慧工地星级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
-                                      splice = false 
-                                    }
-                               })
-                            })
-                        }
-                    })
-                    if(splice){
+                    // let splice = true
+                    // this.tabArr.forEach(yq=>{
+                    //     if(yq.yqbt=='幢'){
+                    //         yq.fzxxList.forEach(fz=>{
+                    //            fz.ziduanList.forEach(zd=>{
+                    //                 if(zd.zdzwmc=='智慧工地星级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+                    //                   splice = false 
+                    //                 }
+                    //            })
+                    //         })
+                    //     }
+                    // })
+                    // if(splice){
                         this.zjlbData = this.zjlbData.filter(file=>{
                             return file.wjmc!='三星级智慧工地证明材料及楼栋清单'
                         })
-                    }
+                    //}
                 }
             }
 
@@ -986,7 +986,7 @@ export default {
                         }
                     })
                     this.zjlbData = res.total;
-                    // 将其他业务上传过的附件进行一次筛选
+                    //将其他业务上传过的附件进行一次筛选
                     this.zjlbData =  this.zjlbData.filter(filelist=>{
                         return shaixuan.indexOf(filelist.wjmc)<0
                     })
@@ -1013,7 +1013,7 @@ export default {
                             if(zh.sfszhjzsd==1){
                                    ywshFilename.splice( ywshFilename.indexOf( '数字化建造试点项目证明材料及试点楼栋清单' ), 1 );
                             }
-                            if(zh.zhgdxj!='无'&&zh.zhgdxj!=''&&zh.zhgdxj!=null){
+                            if(zh.zhgdxj=='三星'){
                                    ywshFilename.splice( ywshFilename.indexOf( '三星级智慧工地证明材料及楼栋清单' ), 1 );
                             }
                         })
@@ -1033,27 +1033,27 @@ export default {
                     Zxharr.push(item.zxh+'')
                 })
                 this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:''}).then(res=>{
-                this.zjlbData = []
-                //将相同文件类型的文件链接进行合并展示
-                res.total.forEach(item=>{
-                    let tianjia = true
-                    if(this.zjlbData.length>0){
-                    this.zjlbData.forEach(img=>{
-                        if(img.wjmc==item.wjmc){
-                        img.uploadList = [...img.uploadList,...item.uploadList]
-                        tianjia = false
+                    this.zjlbData = []
+                    //将相同文件类型的文件链接进行合并展示
+                    res.total.forEach(item=>{
+                        let tianjia = true
+                        if(this.zjlbData.length>0){
+                        this.zjlbData.forEach(img=>{
+                            if(img.wjmc==item.wjmc){
+                            img.uploadList = [...img.uploadList,...item.uploadList]
+                            tianjia = false
+                            }
+                        })
+                        if(tianjia){
+                            this.zjlbData.push(JSON.parse(JSON.stringify(item)))
+                        }
+                        }else{
+                            this.zjlbData.push(item)
                         }
                     })
-                    if(tianjia){
-                        this.zjlbData.push(JSON.parse(JSON.stringify(item)))
+                    if (callback) {
+                        callback();
                     }
-                    }else{
-                        this.zjlbData.push(item)
-                    }
-                })
-                if (callback) {
-                    callback();
-                }
                 })
             }
         },
