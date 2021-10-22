@@ -6,7 +6,7 @@
         fab
         dark
         color="primary"
-        style="position: fixed; top: 120px; right: 150px"
+        style="position: fixed; top: 70px; right: 100px"
         @click="download"
       >
         <v-icon> mdi-download </v-icon>
@@ -15,11 +15,7 @@
         <div class="head">
           <div class="cont">盐城市不动产登记（房屋）信息查询结果</div>
         </div>
-        <div class="scan">
-          <img src="../../../assets/scan.png" alt="" class="img" />
-        </div>
         <div class="foot">
-          <span style="font-size: 16px; font-weight: bold">受理编号:</span>
           <div class="tab">
             <div class="head_item">
               <div
@@ -410,7 +406,7 @@ export default {
 }
 .cont {
   font-weight: bold;
-  font-size: 14px;
+  font-size: 16px;
 }
 .scan {
   display: flex;
