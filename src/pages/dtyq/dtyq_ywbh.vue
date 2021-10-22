@@ -48,7 +48,7 @@
                             <div class="modules-content">
                                 <div class="bit-title"><bit-title :title="fenzu.fzmc"></bit-title></div>
                             </div>
-                            <div class="add-btn-div" v-if="fenzu.sm.add&&ymms=='项目管理'">
+                            <div class="add-btn-div" v-if="fenzu.sm.add&&ymms=='项目管理'&&ywdy.hddy.hdwzh == '首活动'">
                                 <v-btn
                                     title="添加"
                                     class="add-btn px-0"
