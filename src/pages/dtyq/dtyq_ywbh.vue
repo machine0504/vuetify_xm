@@ -717,7 +717,7 @@ export default {
                                 fz.ziduanList.forEach(zd=>{
                                     if(zd.zdzwmc=='幢规划坐落'){
                                         if(zhuangmingc[index]){
-                                             zd.modelVal = zhuangmingc[index]+zongdi
+                                             zd.modelVal =  zongdi + zhuangmingc[index]
                                                this.$forceUpdate();
                                         }else{
                                             zd.modelVal = zongdi
@@ -873,26 +873,26 @@ export default {
 
             if(zd.zdzwmc=='智慧工地星级'&&this.ywdy.hddy.sjywmc=='进度勘察'){
                 console.log(zd.modelVal)
-                if(zd.modelVal!='无'){
+                if(zd.modelVal=='三星'){
                     this.addfujianFile('三星级智慧工地证明材料及楼栋清单')
                 }else{
-                    let splice = true
-                    this.tabArr.forEach(yq=>{
-                        if(yq.yqbt=='幢'){
-                            yq.fzxxList.forEach(fz=>{
-                               fz.ziduanList.forEach(zd=>{
-                                    if(zd.zdzwmc=='智慧工地星级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
-                                      splice = false 
-                                    }
-                               })
-                            })
-                        }
-                    })
-                    if(splice){
+                    // let splice = true
+                    // this.tabArr.forEach(yq=>{
+                    //     if(yq.yqbt=='幢'){
+                    //         yq.fzxxList.forEach(fz=>{
+                    //            fz.ziduanList.forEach(zd=>{
+                    //                 if(zd.zdzwmc=='智慧工地星级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+                    //                   splice = false 
+                    //                 }
+                    //            })
+                    //         })
+                    //     }
+                    // })
+                    // if(splice){
                         this.zjlbData = this.zjlbData.filter(file=>{
                             return file.wjmc!='三星级智慧工地证明材料及楼栋清单'
                         })
-                    }
+                    //}
                 }
             }
 
@@ -986,7 +986,7 @@ export default {
                         }
                     })
                     this.zjlbData = res.total;
-                    // 将其他业务上传过的附件进行一次筛选
+                    //将其他业务上传过的附件进行一次筛选
                     this.zjlbData =  this.zjlbData.filter(filelist=>{
                         return shaixuan.indexOf(filelist.wjmc)<0
                     })
@@ -1013,7 +1013,7 @@ export default {
                             if(zh.sfszhjzsd==1){
                                    ywshFilename.splice( ywshFilename.indexOf( '数字化建造试点项目证明材料及试点楼栋清单' ), 1 );
                             }
-                            if(zh.zhgdxj!='无'&&zh.zhgdxj!=''&&zh.zhgdxj!=null){
+                            if(zh.zhgdxj=='三星'){
                                    ywshFilename.splice( ywshFilename.indexOf( '三星级智慧工地证明材料及楼栋清单' ), 1 );
                             }
                         })
@@ -1033,33 +1033,59 @@ export default {
                     Zxharr.push(item.zxh+'')
                 })
                 this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:''}).then(res=>{
-                this.zjlbData = []
-                //将相同文件类型的文件链接进行合并展示
-                res.total.forEach(item=>{
-                    let tianjia = true
-                    if(this.zjlbData.length>0){
-                    this.zjlbData.forEach(img=>{
-                        if(img.wjmc==item.wjmc){
-                        img.uploadList = [...img.uploadList,...item.uploadList]
-                        tianjia = false
+                    this.zjlbData = []
+                    //将相同文件类型的文件链接进行合并展示
+                    res.total.forEach(item=>{
+                        let tianjia = true
+                        if(this.zjlbData.length>0){
+                        this.zjlbData.forEach(img=>{
+                            if(img.wjmc==item.wjmc){
+                            img.uploadList = [...img.uploadList,...item.uploadList]
+                            tianjia = false
+                            }
+                        })
+                        if(tianjia){
+                            this.zjlbData.push(JSON.parse(JSON.stringify(item)))
+                        }
+                        }else{
+                            this.zjlbData.push(item)
                         }
                     })
-                    if(tianjia){
-                        this.zjlbData.push(JSON.parse(JSON.stringify(item)))
+                    if (callback) {
+                        callback();
                     }
-                    }else{
-                        this.zjlbData.push(item)
-                    }
-                })
-                if (callback) {
-                    callback();
-                }
                 })
             }
         },
         //保存与回显数据
         async saveFnTwo(){
             saveInfo(this.data, this.tabArr);
+            console.log(this.data)
+            if(this.ywdy.hddy.sjywmc.indexOf('项目管理')>=0){
+                if(this.data.jd_f.zddjdydm==''||this.data.jd_f.zdmj==''||this.data.jd_f.tdyt==''||this.data.jd_f.jdb==''
+                   ||this.data.jd_f.zddjdydm==null||this.data.jd_f.zdmj==null||this.data.jd_f.tdyt==null||this.data.jd_f.jdb==null
+                ){
+                    this.$confirm('宗地页签下,宗地不动产单元号码,街道办,土地用途,宗地面积不能为空',[
+                        {
+                        text:'知道了',
+                        onPress:async ()=>{}
+                        }
+				    ])
+                    return false
+                }
+
+                if(this.data.jd_f.jsydghxmmc==''||this.data.jd_f.qx==''||this.data.jd_f.xmzl==''||this.data.jd_f.jsydghxkzh==''
+                   ||this.data.jd_f.jsydghxmmc==null||this.data.jd_f.qx==null||this.data.jd_f.xmzl==null||this.data.jd_f.jsydghxkzh==null
+                 ){
+                    this.$confirm('项目页签下,用地规划项目坐落,用地规划项目名称,区县,用地规划许可证号码，不能为空',[
+                        {
+                        text:'知道了',
+                        onPress:async ()=>{}
+                        }
+				    ])
+                    return false
+                }
+            }
             await this.saveFn(async ()=>{
                 this.$loading.show()
                 this.showContentBox = false

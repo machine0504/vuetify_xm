@@ -4,7 +4,7 @@
 		<template>
 			<div class="tip-div" ref="tipDiv">
 				<template >
-					<span>{{zjrData.userinfo.grqch}}({{zjrData.dwinfo.dwqch}})邀请您授权!</span>
+					<span>{{zjrData.grqch}}({{zjrData.dwqch}})邀请您授权!</span>
 					<span>房源发布</span>
 				</template>
 			</div>
@@ -209,8 +209,7 @@ export default {
 					{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
 					{ text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' },
 					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
-				];
-
+				]
 		},
 		//根据ywxh获取业务定义
 		async getYwdyFn(callback) {
@@ -352,29 +351,27 @@ export default {
 			})
 			
 		},
-		//申请多套
+		
 	
 	
-	    //获取用户信息
-		initUserInfo(item){
-			// let arr = []
-			// let arr
-			// if(item.zjhm.indexOf('/')){
-            //   arr = item.zjhm.split('/')
-			// }
-			this.$http.post('/v2/business/cq/getUserInfo',{userName:'钟毅',idCard:'450502198610030494'})
-		},
 		//获取经纪人信息
 		async getZJRDataFn(callback){
-				await this.$http.post('/v2/business/getInfoByToken', { tokenInfo:this.$route.query.tokenInfo},{bitload:false}).then(async res=>{
-					this.zjrData = res;
-					if (callback) {
-						callback();
-					}
-				})
+			let info =  	await  this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
+			info.yd_gr.forEach(item=>{
+				if(item.js=='经纪企业'){
+                    this.zjrData.dwqch = item.dwqch
+					item.grxx.forEach(gr=>{
+                        if(gr.grlb=='代理人'){
+							this.zjrData.grqch = gr.grqch
+						}
+					})
+				}
+				
+			})
 				if (callback) {
 					callback();
 				}
+			
 			
 		},
 		
