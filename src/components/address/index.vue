@@ -16,8 +16,11 @@
 		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 			<bit-select noDefault label="市" :disabled="!edit" v-model="shi" @change="selectCity" auto-grow :items="cityData" item-text="dickey" item-value="dicvalue"></bit-select>
 		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-			<bit-select noDefault label="区县" :disabled="!edit" v-model="qx" @change="selectLxqx" auto-grow :items="areaData" item-text="dickey" item-value="dicvalue"></bit-select>
+		<v-col class="pa-0 px-2" v-if='!isChongQing' cols="12" sm="12" md="6" lg="4">
+			<bit-select noDefault label="区县"   :disabled="!edit" v-model="qx" @change="selectLxqx" auto-grow :items="areaData" item-text="dickey" item-value="dicvalue"></bit-select>
+		</v-col>
+		<v-col class="pa-0 px-2" v-else cols="12" sm="12" md="6" lg="4">
+			<bit-select noDefault  label="区县"   :rules="formRules.NOEmpty"  required :disabled="!edit" v-model="qx" @change="selectLxqx" auto-grow :items="areaData" item-text="dickey" item-value="dicvalue"></bit-select>
 		</v-col>
 	</v-row>
 </template>
