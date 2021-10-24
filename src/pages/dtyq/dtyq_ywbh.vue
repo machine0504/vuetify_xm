@@ -218,6 +218,7 @@ export default {
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
            this.$bit.kaiqiDianZi(this.ywbh)
+           
 		 //获取片区
         await this.$http.get('/v2/business/redis/getAreaInfo').then(res=>{
             this.pianqu = res.data
@@ -670,33 +671,35 @@ export default {
                         })
                     }
                 }
-            }else if(zd.zdzwmc=='海绵城市规划条件'&&this.ywdy.hddy.sjywmc=='价格会商'){
-                if(zd.modelVal!='无'&&zd.modelVal!=''){
-                    this.addfujianFile('海绵城市、智慧小区、绿色生态小区等证明材料')
-                }else{
-                    let splice = true
-                    this.tabArr.forEach(yq=>{
-                        if(yq.yqbt=='项目'){
-                            yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                                if(zd.zdzwmc=='绿色节能等级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
-                                    splice = false 
-                                }
-                                if(zd.zdzwmc=='智慧小区等级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
-                                    splice = false 
-                                }
-                                if(zd.zdzwmc=='海绵城市规划条件'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
-                                    splice = false 
-                                }
-                            })
-                        }
-                    })
-                    if(splice){
-                        this.zjlbData = this.zjlbData.filter(file=>{
-                            return file.wjmc!='海绵城市、智慧小区、绿色生态小区等证明材料'
-                        })
-                    }
-                }
-            }else if(zd.zdzwmc=='宗地不动产登记坐落'||zd.zdzwmc=='规划幢号'){
+            }
+            // else if(zd.zdzwmc=='海绵城市规划条件'&&this.ywdy.hddy.sjywmc=='价格会商'){
+            //     if(zd.modelVal!='无'&&zd.modelVal!=''){
+            //         this.addfujianFile('海绵城市、智慧小区、绿色生态小区等证明材料')
+            //     }else{
+            //         let splice = true
+            //         this.tabArr.forEach(yq=>{
+            //             if(yq.yqbt=='项目'){
+            //                 yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+            //                     if(zd.zdzwmc=='绿色节能等级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+            //                         splice = false 
+            //                     }
+            //                     if(zd.zdzwmc=='智慧小区等级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+            //                         splice = false 
+            //                     }
+            //                     if(zd.zdzwmc=='海绵城市规划条件'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+            //                         splice = false 
+            //                     }
+            //                 })
+            //             }
+            //         })
+            //         if(splice){
+            //             this.zjlbData = this.zjlbData.filter(file=>{
+            //                 return file.wjmc!='海绵城市、智慧小区、绿色生态小区等证明材料'
+            //             })
+            //         }
+            //     }
+            // }
+            else if(zd.zdzwmc=='宗地不动产登记坐落'||zd.zdzwmc=='规划幢号'){
                 if(zd.zdzwmc=='宗地不动产登记坐落'){
                     let zongdi = $event
                     let zhuangmingc = []
@@ -896,6 +899,30 @@ export default {
                 }
             }
 
+            if(zd.zdzwmc=='海绵城市规划条件'&&this.ywdy.hddy.sjywmc=='价格会商'){
+                if(zd.modelVal!='是'){
+                    this.addfujianFile('海绵城市、智慧小区、绿色生态小区等证明材料')
+                }else{
+                    let splice = true
+                    this.tabArr.forEach(yq=>{
+                        if(yq.yqbt=='项目'){
+                            yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                                if(zd.zdzwmc=='绿色节能等级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+                                    splice = false 
+                                }
+                                if(zd.zdzwmc=='智慧小区等级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+                                    splice = false 
+                                }
+                            })
+                        }
+                    })
+                    if(splice){
+                        this.zjlbData = this.zjlbData.filter(file=>{
+                            return file.wjmc!='海绵城市、智慧小区、绿色生态小区等证明材料'
+                        })
+                    }
+                }
+            }
             if(zd.zdzwmc=='智慧小区等级'&&this.ywdy.hddy.sjywmc=='价格会商'){
                 if(zd.modelVal!='无'){
                     this.addfujianFile('海绵城市、智慧小区、绿色生态小区等证明材料')
@@ -1000,7 +1027,7 @@ export default {
                                        ]
                     if(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察'){
                         //再根据业务数据来进行一次筛选
-                        if(this.data.jd_f.lsjndj!='无'||this.data.jd_f.zhxqdj>0||this.data.jd_f.hmcsghtj!=''){
+                        if(this.data.jd_f.lsjndj!='无'||this.data.jd_f.zhxqdj>0||this.data.jd_f.hmcsghtj=='是'){
                             ywshFilename.splice( ywshFilename.indexOf( '海绵城市、智慧小区、绿色生态小区等证明材料' ), 1 )
                         }
 
@@ -1231,7 +1258,7 @@ export default {
                 console.log( this.zjlbData)
                 let  fujianvalidate = true
                      this.zjlbData.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'){
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他'){
                             fujianvalidate = false
                         }
                     })

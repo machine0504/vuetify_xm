@@ -40,6 +40,16 @@
 						<v-col v-if="zt == 1" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务状态" v-model="item.hdmc" disabled></bit-input>
 						</v-col>
+						<v-col  cols="12" v-if='isChongQing' sm="12" md="6" lg="4">
+							<bit-input auto-grow label="企业名称" v-model="item.dwqch" disabled></bit-input>
+						</v-col>
+						<v-col   v-if='isChongQing' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="项目名称" v-model="item.jsydghxmmc" disabled></bit-input>
+						</v-col>
+						<v-col   v-if='isChongQing' cols="12" sm="12" md="6" lg="4">
+							  <bit-select label="所属区域" disabled  v-model='item.hdjdydm' :items="chongqingqx" item-text="dickey" item-value="dicvalue"  clearable></bit-select>
+						</v-col>
+						
 						<!-- <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="权利人" v-model="item.qlr" disabled></bit-input>
 						</v-col> -->
@@ -52,6 +62,7 @@
 						<v-col v-if="(item.llywmc.indexOf('预售许可') > -1)|| (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="项目坐落" v-model="item.xmzl" disabled></bit-input>
 						</v-col>
+
 					
 					</v-row>
 				</v-card-text>
@@ -211,11 +222,24 @@
 				addParentFileNum:['3483','5638'],
 				keyWord:'3483_批准人,5638_预售方案监管部门盖章'},
 			],
-
+            isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+			chongqingqx:[],
 			ShowTiJiao:true,
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			try{
+                let allxzqh = JSON.parse(localStorage.getItem('allXZQH'))
+				allxzqh.forEach(item=>{
+					if(item.dicvalue == '500000'){
+						this.chongqingqx = item.shiList[0].qxList
+					}
+				})
+			}catch(e){
+				this.chongqingqx = []
+				console.log(e)
+			}
+		
 			this.ywxh = this.$route.query.ywxh;
 		    this.searchFn()
 		},
