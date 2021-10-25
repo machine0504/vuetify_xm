@@ -67,12 +67,14 @@ const storage = {
 }
 
 const sm2EncryptionFn = ( str ) => {
+	
 	/*eslint-disable*/
 	try {
 		//let sm2Pubkey = session.getItem('sm2Pubkey');
 		let sm2Pubkey = '04d91a24a5239d6bd78068f8876f94153f64751d79c5135bca90da451bd425e23520a6e2ed9392b55c2fd0597820fae8e577c8f9cad79230cc92088c899342bc9f';
 		if (sm2Encrypt) {
 			return sm2Encrypt( str, sm2Pubkey, 1 );
+			//return str;
 		} else {
 			return str;
 		}

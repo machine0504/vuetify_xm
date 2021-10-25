@@ -176,7 +176,7 @@ export default {
 				await this.$loading.show();
 				this.pageData.currPageNo++;
 				this.listLoad = true;
-				await this.$http.post('/v2/business/bdc/house/list', { ...this.searchData,...this.pageData},{bitload:false}).then(async res=>{
+				await this.$http.post('/v2/business/bdc/house/list', { ...this.searchData,...this.pageData,dqdwlb:this.grInfo.dqdwlb},{bitload:false}).then(async res=>{
 					this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 					await this.$loading.hide();
 					this.listLoad = false;
@@ -219,7 +219,7 @@ export default {
 		async getListDataFn(btnFn){
 			console.log(1,this.searchData)
 			console.log(2,this.pageData)
-			await this.$http.post('/myhouse/business/house/list', { ...this.searchData,...this.pageData},{bitload:false}).then(async res=>{
+			await this.$http.post('/myhouse/business/house/list', { ...this.searchData,...this.pageData,dqdwlb:this.grInfo.dqdwlb},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				this.listLoad = false;
 				if(btnFn){
