@@ -33,6 +33,34 @@
                             date 
                             :today="false"
                         ></bit-date>
+                        <bit-input
+                            auto-grow
+                            :rules="validateRules.NOEmpty"
+                            label="上期备案建面单价"
+                            v-model="sqbajmdj"
+                        ></bit-input>
+                        <bit-input
+                            auto-grow
+                            :rules="validateRules.NOEmpty"
+                            label="上期网签建面单价"
+                            v-model="sqwqjmdj"
+                        ></bit-input>
+                          <bit-date
+                            auto-grow
+                            :rules="validateRules.NOEmpty"
+                            label="上期定价时间"
+                            v-model="sqdjsj"
+                            
+                            date 
+                            :today="false"
+                        ></bit-date>
+                         <bit-input
+                            auto-grow
+                            :rules="validateRules.NOEmpty"
+                            label="已批预售面积"
+                            v-model="ypysmj"
+                            suffix="㎡"
+                        ></bit-input>
                 </v-form>
             </v-card-text>
             <v-card-actions>
@@ -102,6 +130,10 @@ export default {
             twyxtpqzgjdjsj:'',
             twyxtpqzgjxmmc:"",
             kgjgwyqk:'',
+            sqbajmdj:"",
+            sqwqjmdj :"",
+            sqdjsj :'',
+            ypysmj:'',
             validateRules: {
 				...validateRules
 			},
@@ -125,6 +157,10 @@ export default {
                 item.twyxtpqzgjdjsj = this.twyxtpqzgjdjsj
                 item.twyxtpqzgjxmmc = this.twyxtpqzgjxmmc
                 item.kgjgwyqk = this.kgjgwyqk
+                item.sqbajmdj = this.sqbajmdj
+                item.sqwqjmdj  = this.sqwqjmdj  
+                item.sqdjsj  = this.sqdjsj 
+                item.ypysmj = this.ypysmj
             })
             this.$api.saveData(data).then(async res => {
                 this.$loading.show()

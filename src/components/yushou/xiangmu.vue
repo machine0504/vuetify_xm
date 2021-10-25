@@ -103,12 +103,14 @@
                   <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="绿地率" disabled suffix="%" v-model="data.jd_f.ldl" clearable></bit-input>
                   </v-col>-->
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="海绵城市规划条件" disabled v-model='data.jd_f.hmcsghtj'  clearable></bit-input>
-                  </v-col> 
-                
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="绿色节能等级" disabled :items="lsjndj" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.lsjndj" clearable></bit-input>
+                  </v-col> -->
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-select label="是否为绿色生态小区"  :noDefault='true' disabled  :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"  clearable></bit-select>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-select label="海绵城市规划条件" disabled v-model='data.jd_f.hmcsghtj' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"  clearable></bit-select>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="智慧小区等级" disabled :items="zhxqdj" itemText="dickey" itemValue="dicvalue" v-model="data.jd_f.zhxqdj" clearable></bit-input>
@@ -182,7 +184,6 @@ export default {
     
    if(this.isChongQing){
      this.data.jd_f.sheng = '500000'
-   
    }
 
     //暂时兼容其他城市

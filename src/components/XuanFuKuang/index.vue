@@ -2,8 +2,8 @@
     <div class='xuanfu' v-if='activecontent'>
         <div class='xuanfu-title'  @mousedown="move">
             <div class='left'>附件预览</div>
-            <div class='right'>
-                 <v-icon class="hover" @click='emitclick' color="darken-2">mdi-close</v-icon>
+            <div class='right'  @click='emitclick' color="darken-2">
+                 <v-icon class="hover">mdi-close</v-icon>
             </div>
         </div>
         <div class='xuanfu-content'>

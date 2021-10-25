@@ -23,7 +23,7 @@
 					<v-tab :value="11">12.物业服务</v-tab>
 					<v-tab :value="12">13.预售行为承诺</v-tab>
 					<v-tab :value="13">14.附件</v-tab>
-					
+					<v-tab v-if="ywdy.hddy.hdwzh != '首活动'" :value="14">15.相关附件</v-tab>
 				</v-tabs>
 			</div>
 		</div>
@@ -144,6 +144,13 @@
 				</template>
 			</div>
 
+			<div class="pa-2 paddingbox" v-show="Step == 14">
+				<template v-if='zjlbData.length>0'>
+					<div style='padding-top:10px'><v-btn @click='xiangguanshow=true'>相关文件拖曳预览</v-btn></div>
+					<up-load :ywbh="ywbh" :zjlbData="xiangguanfile"></up-load>
+				</template>
+			</div>
+
 
 		<div class="classbts" v-if='canEdit'>
 			<div class="btn-div">
@@ -162,6 +169,7 @@
 		</div>
 	<!-- 附件悬浮框 -->
     <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
+	<xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='xiangguanshow=false'  :imgArr='xiangguanfile'></xuanfukuang>
 </div>
 
 
@@ -244,6 +252,8 @@ export default {
 			canEdit:true,
 
 			fujianshowbox:false,
+			xiangguanshow:false,
+			xiangguanfile:[],
 
 			qianZhangObj:{},
 
@@ -368,7 +378,7 @@ export default {
 			})
 		},
 		//获取附件列表
-		getfujian(){
+		async getfujian(){
 			if(this.ywdy.hddy.hdwzh == "首活动"){
 				this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
 					this.zjlbData = res.total; 
@@ -413,27 +423,30 @@ export default {
 				
 				});
 			}else{
+				let fujiancesh= []
+                fujiancesh = await this.$api.getZjList({ ywbh: this.$route.query.ywbh })
+                this.zjlbData = fujiancesh.total
 				let Zxharr = []
 				this.ywData.jd_f.zhlist.forEach(item=>{
 					Zxharr.push(item.zxh+'')
 				})
 				this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:''}).then(res=>{
-					this.zjlbData = []
+					this.xiangguanfile = []
 					//将相同文件类型的文件链接进行合并展示
 					res.total.forEach(item=>{
 						let tianjia = true
-						if(this.zjlbData.length>0){
-						this.zjlbData.forEach(img=>{
+						if(this.xiangguanfile.length>0){
+						this.xiangguanfile.forEach(img=>{
 							if(img.wjmc==item.wjmc){
 								img.uploadList = [...img.uploadList,...item.uploadList]
 								tianjia = false
 							}
 						})
 						if(tianjia){
-							this.zjlbData.push(JSON.parse(JSON.stringify(item)))
+							this.xiangguanfile.push(JSON.parse(JSON.stringify(item)))
 						}
 						}else{
-							this.zjlbData.push(item)
+							this.xiangguanfile.push(item)
 						}
 					})
 				})
@@ -617,7 +630,7 @@ export default {
             return new Promise((resolve,reject)=>{
                 let  fujianvalidate = true
                      this.zjlbData.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'){
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他'){
                             fujianvalidate = false
                         }
                     })
@@ -693,7 +706,6 @@ export default {
 			}
 			if(!shifoujiagehuishang){
 				this.zjlbData = this.zjlbData.filter(file=>{return file.wjmc!='价格会商结果证明材料'})
-					
 			}
 			
 		},
