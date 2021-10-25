@@ -39,16 +39,16 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
-											:disabled="!canEdit(ql)&&+ql.sfyx!=1&&!gyqkCanEdit()"
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1&&!gyqkCanEdit(ql)"
 											noDefault
-											:required="canEdit(ql)||gyqkCanEdit()"
+											:required="canEdit(ql)||gyqkCanEdit(ql)"
 											auto-grow
 											label="共有情况"
 											v-model="ql.gyqk"
 											:items="tempSelectList.gyqk"
 											itemValue="dicvalue"
 											itemText="dickey"
-											:rules="(canEdit(ql)||gyqkCanEdit())?formRules.NOEmpty:[]"
+											:rules="(canEdit(ql)||gyqkCanEdit(ql))?formRules.NOEmpty:[]"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ql.gyqk == '按份共有'">
@@ -921,7 +921,7 @@ export default {
 			
 		},
 		//20210424 对于只有备案、没有预告、没有预抵的情况:请把共有情况放开，可以由经纪人录入
-		gyqkCanEdit(){
+		gyqkCanEdit(ql){
 			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'&&this.data.hd.sfjyba=='是'&&this.data.hd.sfygdj!='是'&&this.ywdy.hddy.sjywmc=='现房买卖'){
@@ -930,7 +930,11 @@ export default {
 						return false;
 					}
 				}else{
-					return false;
+					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.confirm.isValidatecode&&this.confirm,this.isLoginQlFn(ql)){
+						return true;
+					}else{
+						return false;
+					}
 				}
 			}else{
 				return false;
