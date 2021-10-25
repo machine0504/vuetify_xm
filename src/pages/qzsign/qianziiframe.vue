@@ -83,7 +83,7 @@ export default {
             listData:[],
             headers:[
                 { text: '姓名', align: 'center', value: 'userName' },
-                { text: '电话号码', align: 'center', value: 'userNumber' },
+                { text: '电话号码', align: 'center', value: 'userPhone' },
                 { text: '签字链接', align: 'center', value: 'btns' },
             ],
             signusertype:'',

@@ -6,7 +6,7 @@
         fab
         dark
         color="primary"
-        style="position: fixed; top: 120px; right: 150px"
+        style="position: fixed; top: 70px; right: 100px"
         @click="download"
       >
         <v-icon> mdi-download </v-icon>
@@ -15,11 +15,7 @@
         <div class="head">
           <div class="cont">盐城市不动产登记（房屋）信息查询结果</div>
         </div>
-        <div class="scan">
-          <img src="../../../assets/scan.png" alt="" class="img" />
-        </div>
         <div class="foot">
-          <span style="font-size: 16px; font-weight: bold">受理编号:</span>
           <div class="tab">
             <div class="head_item">
               <div
@@ -34,7 +30,7 @@
               </div>
               <div
                 style="
-                  width: 30%;
+                  width: 35%;
                   border-right: 1px solid #000;
                   border-bottom: 1px solid #000;
                 "
@@ -43,7 +39,7 @@
               </div>
               <div
                 style="
-                  width: 20%;
+                  width: 15%;
                   font-weight: bold;
                   border-right: 1px solid #000;
                   border-bottom: 1px solid #000;
@@ -63,7 +59,7 @@
             <div class="head2_item">
               <div
                 style="
-                  width: 10%;
+                  width: 5%;
                   font-weight: bold;
                   border-right: 1px solid #000;
                   border-bottom: 1px solid #000;
@@ -73,7 +69,7 @@
               </div>
               <div
                 style="
-                  width: 10%;
+                  width: 15%;
                   font-weight: bold;
                   border-right: 1px solid #000;
                   border-bottom: 1px solid #000;
@@ -83,7 +79,7 @@
               </div>
               <div
                 style="
-                  width: 30%;
+                  width: 35%;
                   font-weight: bold;
                   border-right: 1px solid #000;
                   border-bottom: 1px solid #000;
@@ -93,7 +89,7 @@
               </div>
               <div
                 style="
-                  width: 10%;
+                  width: 7.5%;
                   font-weight: bold;
                   border-right: 1px solid #000;
                   border-bottom: 1px solid #000;
@@ -103,7 +99,7 @@
               </div>
               <div
                 style="
-                  width: 10%;
+                  width: 7.5%;
                   font-weight: bold;
                   border-right: 1px solid #000;
                   border-bottom: 1px solid #000;
@@ -129,7 +125,7 @@
               >
                 <div
                   style="
-                    width: 10%;
+                    width: 5%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -138,7 +134,7 @@
                 </div>
                 <div
                   style="
-                    width: 10%;
+                    width: 15%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -147,7 +143,7 @@
                 </div>
                 <div
                   style="
-                    width: 30%;
+                    width: 35%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -156,7 +152,7 @@
                 </div>
                 <div
                   style="
-                    width: 10%;
+                    width: 7.5%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -165,7 +161,7 @@
                 </div>
                 <div
                   style="
-                    width: 10%;
+                    width: 7.5%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -181,7 +177,7 @@
               <div class="head3_item">
                 <div
                   style="
-                    width: 10%;
+                    width: 5%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -190,7 +186,7 @@
                 </div>
                 <div
                   style="
-                    width: 10%;
+                    width: 15%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -199,7 +195,7 @@
                 </div>
                 <div
                   style="
-                    width: 30%;
+                    width: 35%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -208,7 +204,7 @@
                 </div>
                 <div
                   style="
-                    width: 10%;
+                    width: 7.5%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -217,7 +213,7 @@
                 </div>
                 <div
                   style="
-                    width: 10%;
+                    width: 7.5%;
                     border-right: 1px solid #000;
                     border-bottom: 1px solid #000;
                   "
@@ -410,7 +406,7 @@ export default {
 }
 .cont {
   font-weight: bold;
-  font-size: 14px;
+  font-size: 16px;
 }
 .scan {
   display: flex;

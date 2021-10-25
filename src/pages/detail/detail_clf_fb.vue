@@ -627,7 +627,7 @@ export default {
 													config22: this.$route.query.ywbh,
 													config3: `请权利人使用APP应用扫描此二维码`
 													}
-												this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.$route.query.ywbh}`,false)
+											this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.$route.query.ywbh}`,false)
 										})
 									}
                                     
