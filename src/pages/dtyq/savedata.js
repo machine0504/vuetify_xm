@@ -251,6 +251,7 @@ export let queryInfo =(data,listdata)=>{
         }
    })
 }
+
 export let saveInfo = (data,listdata)=>{
     // let adddailiren = true
     // data.jd_gr.forEach(item=>{
@@ -375,6 +376,30 @@ export let saveInfo = (data,listdata)=>{
     })
 }
 
+export let dateObj ={
+    alloweddate :val=>{
+        let dateTime =  new Date();
+          let dataValue = new Date(val)
+          
+          if(dateTime.getDay()==6){
+              if((dataValue-dateTime)>172800000){
+                if(dataValue.getDay()==6||dataValue.getDay()==0){
+                    return false
+                }else{
+                    return true
+                }
+              }
+          }else{
+            if((dataValue-dateTime)>86400000) {
+              if(dataValue.getDay()==6||dataValue.getDay()==0){
+                  return false
+              }else{
+                  return true
+              }
+            }
+          }
+    }
+}
 
 
 

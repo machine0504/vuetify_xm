@@ -79,7 +79,7 @@
 			 </div>
 			<!-- 6.销售计划 -->
 			<div class="pa-4 paddingbox" v-show="Step == 8">
-				<cqxsfa ref="xiaoshou"  @zhdjdydm='zhuangadd' @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
+				<cqxsfa ref="xiaoshou" :jiagehuishangzhuang='jiagehuishangzhuang'  @zhdjdydm='zhuangadd' @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
 			</div>
 
 			<!-- 7.抵押 -->
@@ -258,6 +258,8 @@ export default {
 			qianZhangObj:{},
 
 			daixiaofujian:{},
+
+			jiagehuishangzhuang:[],
 		}
 	},
 	async mounted(){
@@ -663,6 +665,7 @@ export default {
 		//获取是否需要上传价格会商状态接口
 		async getjghsfujian(){
             let zhxarr = []
+			 this.jiagehuishangzhuang = []
 			//如果有幢的价格会商没有做则不筛掉附件
 			let shifoujiagehuishang = false
 			this.ywData.jd_f.zhlist.forEach(item=>{
@@ -695,18 +698,19 @@ export default {
                        if(file.uploadList.length>0){
 						   //有价格会商的证明材料
 						   wenjianxianshi = true
+						   this.jiagehuishangzhuang.push(zhxarr[i])
 					   }
 					}
 				})
 				//当有幢没有价格会商材料时
 				if(!wenjianxianshi){
 					shifoujiagehuishang = true
-					
 				}
 			}
 			if(!shifoujiagehuishang){
 				this.zjlbData = this.zjlbData.filter(file=>{return file.wjmc!='价格会商结果证明材料'})
 			}
+			
 			
 		},
         
