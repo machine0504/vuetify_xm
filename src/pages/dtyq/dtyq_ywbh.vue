@@ -109,7 +109,7 @@
                                                 :today="zd.sm.today"
                                                 :disabled="zd.sm.disabled"
                                                 :required='zd.sm.required'
-                                                :allowed-dates="zd.sm.alloweddate"
+                                                :allowed-dates="datetestobj[zd.sm.alloweddate]"
                                             ></bit-date>
                                             </template>
                                             <template v-if="zd.xslx == 'select'">
@@ -180,7 +180,7 @@ import { nameExit } from '@/pages/apply/name';
 import { formRules } from "@/common/validate-rules.js";
 
 import { peizhi} from "./route.js";
-import { saveInfo, queryInfo } from "./savedata.js";
+import { saveInfo, queryInfo ,dateObj} from "./savedata.js";
 import addRess from "@/components/address/index.vue";
 import validateRules from '../../common/validate-rules.js';
 export default {
@@ -228,10 +228,12 @@ export default {
 
             xiangguanfujian:[],
             xiangguanshow:false,
+
+            datetestobj:dateObj,
         };
 	},
 	async mounted() {
-        console.log('这是10-19版本')
+        console.log('这是10-26版本')
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
            this.$bit.kaiqiDianZi(this.ywbh)
@@ -323,9 +325,9 @@ export default {
                             }catch(e){
                             console.log(zd)
                             }
-                        if(zd.sm.alloweddate=='alloweddate'){
-                            zd.sm.alloweddate = this.alloweddate
-                        }
+                        // if(zd.sm.alloweddate=='alloweddate'){
+                        //     zd.sm.alloweddate = this.alloweddate
+                        // }
                         //如果items=[],则引入缓存里的数据字典
                         if (zd.sm.items && zd.sm.items.length == 0) {
                         //给所有字典下拉添加一个请选择的空选项
@@ -822,23 +824,11 @@ export default {
                 if(zd.modelVal=='三星'){
                     this.addfujianFile('三星级智慧工地证明材料及楼栋清单')
                 }else{
-                    // let splice = true
-                    // this.tabArr.forEach(yq=>{
-                    //     if(yq.yqbt=='幢'){
-                    //         yq.fzxxList.forEach(fz=>{
-                    //            fz.ziduanList.forEach(zd=>{
-                    //                 if(zd.zdzwmc=='智慧工地星级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
-                    //                   splice = false 
-                    //                 }
-                    //            })
-                    //         })
-                    //     }
-                    // })
-                    // if(splice){
-                        this.zjlbData = this.zjlbData.filter(file=>{
-                            return file.wjmc!='三星级智慧工地证明材料及楼栋清单'
-                        })
-                    //}
+                    
+                    this.zjlbData = this.zjlbData.filter(file=>{
+                        return file.wjmc!='三星级智慧工地证明材料及楼栋清单'
+                    })
+                    
                 }
             }
             if(zd.zdzwmc=='海绵城市规划条件'&&this.ywdy.hddy.sjywmc=='价格会商'){
@@ -1001,17 +991,32 @@ export default {
                         this.data.jd_f.zhlist.forEach(zh=>{
                             //任何一幢的装配式建筑比例大于0就要上传
                             if(zh.zpsjzbl>0){
-                                  ywshFilename.splice( ywshFilename.indexOf( '装配式建筑商品房项目证明材料' ), 1 );
-                                  ywshFilename.splice( ywshFilename.indexOf( '装配式建筑投资额证明材料（监理、开发企业、供应商三方盖章）' ), 1 );
+                                let indexone = ywshFilename.indexOf( '装配式建筑商品房项目证明材料' )
+                                if(indexone>=0){
+                                    ywshFilename.splice( indexone, 1 );
+                                }
+                                let indextwo =  ywshFilename.indexOf( '装配式建筑投资额证明材料（监理、开发企业、供应商三方盖章）' )
+                                if(indextwo>=0){
+                                    ywshFilename.splice(indextwo , 1 );
+                                }
                             } 
                             if(zh.sfszhjzsd==1){
-                                   ywshFilename.splice( ywshFilename.indexOf( '数字化建造试点项目证明材料及试点楼栋清单' ), 1 );
+                                let indexone =  ywshFilename.indexOf( '数字化建造试点项目证明材料及试点楼栋清单' )
+                                
+                                if(indexone>=0){
+                                    ywshFilename.splice( indexone, 1 );
+                                }
                             }
                             if(zh.zhgdxj=='三星'){
-                                   ywshFilename.splice( ywshFilename.indexOf( '三星级智慧工地证明材料及楼栋清单' ), 1 );
+                                let indexone =  ywshFilename.indexOf( '三星级智慧工地证明材料及楼栋清单' )
+                                if(indexone>=0){
+                                    ywshFilename.splice( indexone, 1 );
+                                }
+                            
+                                
                             }
                         })
-         
+                      
                         this.zjlbData =  this.zjlbData.filter(filelist=>{
                             return ywshFilename.indexOf(filelist.wjmc)<0
                         })
@@ -1023,13 +1028,13 @@ export default {
                 });
             }else{
                 let fujiancesh= []
-                 fujiancesh = await this.$api.getZjList({ ywbh: this.$route.query.ywbh })
-                 this.zjlbData = fujiancesh.total
+                fujiancesh = await this.$api.getZjList({ ywbh: this.$route.query.ywbh })
+                this.zjlbData = fujiancesh.total
                 let Zxharr = []
                 this.data.jd_f.zhlist.forEach(item=>{
                     Zxharr.push(item.zxh+'')
                 })
-                this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:''}).then(res=>{
+                this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
                     console.log(JSON.stringify(res))
                     this.xiangguanfujian = []
                     //将相同文件类型的文件链接进行合并展示
@@ -1119,7 +1124,7 @@ export default {
                 return false
             }
             //将要签字的业务显示在印章管理员的页面
-            
+            this.$loading.show()
             await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
             await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
             let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
@@ -1257,6 +1262,7 @@ export default {
         alloweddate : val => {
           let dateTime =  new Date();
           let dataValue = new Date(val)
+          
           if(dateTime.getDay()==6){
               if((dataValue-dateTime)>172800000){
                 if(dataValue.getDay()==6||dataValue.getDay()==0){

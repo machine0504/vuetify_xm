@@ -34,7 +34,7 @@
                             :today="false"
                         ></bit-date>
                         <bit-select 
-                        label="是否首次价格会商"  
+                        label="是否为首次申报价格会商"  
                           :noDefault='true'
                           :items="$selectList.boolean"  
                           item-text="dickey" 
@@ -167,7 +167,9 @@ export default {
                 this.$message.error('请填写完整内容')
                 return false
             }
-            let data = {}
+            let data = {
+                hd:{}
+            }
             this.$loading.show()
              await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 data = res
