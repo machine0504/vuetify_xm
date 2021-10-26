@@ -100,6 +100,7 @@
                                             </template>
                                             <template v-if="zd.xslx == 'date'">
                                             <bit-date
+                                               
                                                 :label="zd.zdzwmc"
                                                 auto-grow
                                                 v-model="zd.modelVal"
@@ -108,6 +109,7 @@
                                                 :today="zd.sm.today"
                                                 :disabled="zd.sm.disabled"
                                                 :required='zd.sm.required'
+                                                :allowed-dates="zd.sm.alloweddate"
                                             ></bit-date>
                                             </template>
                                             <template v-if="zd.xslx == 'select'">
@@ -321,6 +323,9 @@ export default {
                             }catch(e){
                             console.log(zd)
                             }
+                        if(zd.sm.alloweddate=='alloweddate'){
+                            zd.sm.alloweddate = this.alloweddate
+                        }
                         //如果items=[],则引入缓存里的数据字典
                         if (zd.sm.items && zd.sm.items.length == 0) {
                         //给所有字典下拉添加一个请选择的空选项
@@ -1246,6 +1251,29 @@ export default {
                     }
                 }
             })
+        },
+
+        //允许的日期
+        alloweddate : val => {
+          let dateTime =  new Date();
+          let dataValue = new Date(val)
+          if(dateTime.getDay()==6){
+              if((dataValue-dateTime)>172800000){
+                if(dataValue.getDay()==6||dataValue.getDay()==0){
+                    return false
+                }else{
+                    return true
+                }
+              }
+          }else{
+            if((dataValue-dateTime)>86400000) {
+              if(dataValue.getDay()==6||dataValue.getDay()==0){
+                  return false
+              }else{
+                  return true
+              }
+            }
+          }
         },
        
         

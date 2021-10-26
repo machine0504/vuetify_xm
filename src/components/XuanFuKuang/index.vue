@@ -43,10 +43,28 @@
                 <div v-if="showimgOrPDF=='pdf'" class='mdi-button' @click="pdfssuofang('mdi')">
                     <v-btn class="mx-2" fab dark small color="primary">
                         <v-icon dark>
-                           mdi-minus
+                           mdi-minus 
                         </v-icon>
                     </v-btn>
                 </div>
+
+                 <div v-if="showimgOrPDF=='img'" class='mdi-button' >
+                    <v-btn class="mx-2" fab dark small color="primary" @click='rightimg'>
+                        <v-icon dark>
+                         mdi-arrow-right
+                        </v-icon>
+                    </v-btn>
+                </div>
+
+                 <div v-if="showimgOrPDF=='img'" class='plus-button-tt' @click='leftimg'>
+                    <v-btn class="mx-2" fab dark small color="primary">
+                        <v-icon dark>
+                            mdi-arrow-left
+                        </v-icon>
+                    </v-btn>
+                </div>
+
+                
                  
                 <div v-if="showimgOrPDF=='img'" id='showimg' @mousewheel="imgfangda" @mousedown.stop="moveimg" class='right-img-box'>
                      <img   :src='showImgObj.zjlj' />
@@ -102,6 +120,7 @@ export default {
             showpdf:true,
 
             pdfdata:{},
+            xuanzhuang:0
         }
     },
     methods:{
@@ -203,7 +222,12 @@ export default {
                             data:   this.pdfdata,
                         });
                     });
+                }else{
+                    this.xuanzhuang = 0
+                    let odiv = document.querySelector('.right-img-box')
+                    odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
                 }
+                
                 this.showImgObj = item
                 this.showHeight = 300
                 this.showwidth =300
@@ -253,6 +277,17 @@ export default {
             this.showactive = 0
             this.showImgObj = {}
             this.$emit('cancelShowfujian')
+        },
+
+        rightimg(){
+            this.xuanzhuang = this.xuanzhuang + 30
+            let odiv = document.querySelector('.right-img-box')
+            odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
+        },
+        leftimg(){
+            this.xuanzhuang = this.xuanzhuang - 30
+            let odiv = document.querySelector('.right-img-box')
+            odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
         },
         
     }
@@ -356,11 +391,11 @@ export default {
        overflow: hidden;
        .right-img-box{
             position: absolute;
-            left: 50%;
-            top: 50%;
+            left: calc(50% - 150px);
+            top:calc(50% - 150px)  ;
             width: 300px;
             height: 300px;
-            transform: translate(-50%,-50%);
+            transform:   rotate(0deg);
             img{
              width: 100%;
              height: 100%;
