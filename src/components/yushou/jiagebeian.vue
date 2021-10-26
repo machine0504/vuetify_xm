@@ -57,11 +57,11 @@
 							<v-card outlined>
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
-									
-										<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期备案建面单价" suffix="元/平米" disabled v-model="jiage.sqbajmdj"  auto-grow clearable></bit-input></v-col>
-										<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期网签建面单价" suffix="元/平米" disabled v-model="jiage.sqwqjmdj"  auto-grow clearable></bit-input></v-col>
-										<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="上期定价时间" disabled v-model="jiage.sqdjsj"  :today="false"  auto-grow clearable></bit-date></v-col>
-										<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期已批预售面积" suffix="㎡" disabled v-model="jiage.ypysmj"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="是否为首次申报价格会商" v-model='data.hd.sjly' :items="shifoujiage" item-text="text" item-value="value" disabled  clearable></bit-select></v-col>
+										<v-col v-if="data.hd.sjly=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期备案建面单价" suffix="元/平米" disabled v-model="jiage.sqbajmdj"  auto-grow clearable></bit-input></v-col>
+										<v-col v-if="data.hd.sjly=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期网签建面单价" suffix="元/平米" disabled v-model="jiage.sqwqjmdj"  auto-grow clearable></bit-input></v-col>
+										<v-col v-if="data.hd.sjly=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="上期定价时间" disabled v-model="jiage.sqdjsj"  :today="false"  auto-grow clearable></bit-date></v-col>
+										<v-col v-if="data.hd.sjly=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期已批预售面积" suffix="㎡" disabled v-model="jiage.ypysmj"  auto-grow clearable></bit-input></v-col>
 									</v-row>
 								</v-card-text>
 							</v-card>
