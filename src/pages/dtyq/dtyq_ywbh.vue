@@ -233,7 +233,7 @@ export default {
         };
 	},
 	async mounted() {
-        console.log('这是10-19版本')
+        console.log('这是10-26版本')
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
            this.$bit.kaiqiDianZi(this.ywbh)
