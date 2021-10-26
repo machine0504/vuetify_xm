@@ -10,7 +10,7 @@
                             label="请输入意见内容"
                             v-model="yjnr"
                         ></bit-input>
-                        <bit-select label="开工、竣工是否违约情况"  :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" item-text="dickey" item-value="dickey" v-model="kgjgwyqk"></bit-select>
+                        <bit-select label="开工、竣工是否违约情况"  :noDefault='true' :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" item-text="dickey" item-value="dickey" v-model="kgjgwyqk"></bit-select>
                         <bit-input
                             auto-grow
                             :rules="validateRules.NOEmpty"
@@ -33,28 +33,38 @@
                             date 
                             :today="false"
                         ></bit-date>
+                        <bit-select 
+                        label="是否为首次申报价格会商"  
+                          :noDefault='true'
+                          :items="$selectList.boolean"  
+                          item-text="dickey" 
+                           item-value="dicvalue" 
+                           v-model="sjly"></bit-select>
                         <bit-input
+                            v-if='sjly==1'
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="上期备案建面单价"
                             v-model="sqbajmdj"
                         ></bit-input>
                         <bit-input
+                            v-if='sjly==1'
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="上期网签建面单价"
                             v-model="sqwqjmdj"
                         ></bit-input>
                           <bit-date
+                            v-if='sjly==1'
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="上期定价时间"
                             v-model="sqdjsj"
-                            
                             date 
                             :today="false"
                         ></bit-date>
                          <bit-input
+                             v-if='sjly==1'
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="已批预售面积"
@@ -101,7 +111,16 @@ export default {
         async dialog(nval){
             if(this.dialog==true){
                 this.showdio = this.dialog
-                
+                this.yjnr = ''
+                this.twyxtpqzgj=''
+                this.twyxtpqzgjdjsj=''
+                this.twyxtpqzgjxmmc=""
+                this.kgjgwyqk=''
+                this.sqbajmdj=""
+                this.sqwqjmdj =""
+                this.sqdjsj =''
+                this.ypysmj=''
+                this.sjly=null
                 // await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 //     this.$loading.hide()
                 //     res.jd_f.zhlist.forEach(item=>{
@@ -134,6 +153,7 @@ export default {
             sqwqjmdj :"",
             sqdjsj :'',
             ypysmj:'',
+            sjly:'',
             validateRules: {
 				...validateRules
 			},
@@ -147,11 +167,14 @@ export default {
                 this.$message.error('请填写完整内容')
                 return false
             }
-            let data = {}
+            let data = {
+                hd:{}
+            }
             this.$loading.show()
              await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 data = res
 			})
+            data.hd.sjly = this.sjly
             data.jd_f.zhlist.forEach(item=>{
                 item.twyxtpqzgj = this.twyxtpqzgj
                 item.twyxtpqzgjdjsj = this.twyxtpqzgjdjsj
