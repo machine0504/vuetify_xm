@@ -451,7 +451,7 @@ export default {
 				    (!isNaN(this.data.jd_f.zhlist[index].pzzzjj))
 				){
                        this.data.jd_f.zhlist[index].zhuzhaitaonei = 
-					   this.data.jd_f.zhlist[index].bcxszztnmj/this.data.jd_f.zhlist[index].bcxszzmj*this.data.jd_f.zhlist[index].pzzzjj
+					   this.data.jd_f.zhlist[index].bcxszzmj*this.data.jd_f.zhlist[index].pzzzjj/this.data.jd_f.zhlist[index].bcxszztnmj
 					   if(isNaN(this.data.jd_f.zhlist[index].zhuzhaitaonei)){
 						   this.data.jd_f.zhlist[index].zhuzhaitaonei = 0
 					   }
@@ -469,7 +469,7 @@ export default {
 				    (!isNaN(this.data.jd_f.zhlist[index].bcxssymj))
 				){
                        this.data.jd_f.zhlist[index].shangyetaonei = 
-					   this.data.jd_f.zhlist[index].bcxssytnmj/this.data.jd_f.zhlist[index].bcxssymj*this.data.jd_f.zhlist[index].pzsyjj
+					   this.data.jd_f.zhlist[index].bcxssymj*this.data.jd_f.zhlist[index].pzsyjj/this.data.jd_f.zhlist[index].bcxssytnmj
 					   if(isNaN(this.data.jd_f.zhlist[index].shangyetaonei)){
 						   this.data.jd_f.zhlist[index].shangyetaonei = 0
 					   }
@@ -486,7 +486,7 @@ export default {
 				    (!isNaN(this.data.jd_f.zhlist[index].pzbgjj))
 				){
                        this.data.jd_f.zhlist[index].bangongtaonei = 
-					   this.data.jd_f.zhlist[index].bcxsbgtnmj/this.data.jd_f.zhlist[index].bcxsbgmj*this.data.jd_f.zhlist[index].pzbgjj
+					   this.data.jd_f.zhlist[index].bcxsbgmj*this.data.jd_f.zhlist[index].pzbgjj/this.data.jd_f.zhlist[index].bcxsbgtnmj
 					   if(isNaN(this.data.jd_f.zhlist[index].bangongtaonei)){
 						   this.data.jd_f.zhlist[index].bangongtaonei = 0
 					   }
