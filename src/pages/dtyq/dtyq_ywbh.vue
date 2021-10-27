@@ -582,17 +582,18 @@ export default {
                 })
                 if(jzgcsgxkzh!=''&&jzgcsgxkzh!=null){
                         this.$http.post('/adiAllPost/dsj-zj-jzgcsgxkz',{certificatenumber:jzgcsgxkzh}).then(res=>{
+                            console.log(res)
                                 if(res.jsdw){
                                 this.tabArr.forEach(yq=>{
                                     if(yq.yqbt=='幢'){
                                     yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                                        if(zd.zdzwmc=='设计单位'){
+                                        if(zd.zdzwmc=='设计单位名称'){
                                             zd.modelVal = res.sjdw
                                         }
-                                        if(zd.zdzwmc=='施工单位'){
+                                        if(zd.zdzwmc=='施工单位名称'){
                                             zd.modelVal = res.sgdw
                                         }
-                                        if(zd.zdzwmc=='监理单位'){
+                                        if(zd.zdzwmc=='监理单位名称'){
                                             zd.modelVal = res.jldw
                                         }
                                         this.$forceUpdate();
