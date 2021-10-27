@@ -52,8 +52,9 @@
 							</v-card>
 						</div>
 
+					
 						<div class='modules-div'>
-                            <div class="bit-title"><bit-title title="同业态信息-企业填写"></bit-title></div>
+                            <div class="bit-title"><bit-title title="同业态信息-政府填写"></bit-title></div>
 							<v-card outlined>
 								<v-card-text class="pa-2 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
@@ -62,15 +63,6 @@
 										<v-col v-if="data.hd.sjly=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期网签建面单价" suffix="元/平米" disabled v-model="jiage.sqwqjmdj"  auto-grow clearable></bit-input></v-col>
 										<v-col v-if="data.hd.sjly=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="上期定价时间" disabled v-model="jiage.sqdjsj"  :today="false"  auto-grow clearable></bit-date></v-col>
 										<v-col v-if="data.hd.sjly=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="上期已批预售面积" suffix="㎡" disabled v-model="jiage.ypysmj"  auto-grow clearable></bit-input></v-col>
-									</v-row>
-								</v-card-text>
-							</v-card>
-						</div>
-						<div class='modules-div'>
-                            <div class="bit-title"><bit-title title="同业态信息-政府填写"></bit-title></div>
-							<v-card outlined>
-								<v-card-text class="pa-2 pb-3 pt-1">
-									<v-row class="pa-0 ma-0">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="同物业形态片区最高价" suffix="元/平米" disabled v-model="jiage.twyxtpqzgj"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="同物业形态片区最高价的项目名称" disabled v-model="jiage.twyxtpqzgjxmmc"  auto-grow clearable></bit-input></v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="同物业形态片区最高价的定价时间" disabled v-model="jiage.twyxtpqzgjdjsj" TWYXTPQZGJDJSJ :today="false"  ></bit-date></v-col>

@@ -30,7 +30,7 @@
 		</template>
 		<!-- 业务流程进度 -->
 		<template>
-			<div class="bit-title"><bit-title :title="'业务流程进度' + '(共用时:' + zongYongShi + ')'"></bit-title></div>
+			<div class="bit-title"><bit-title  :title="'业务流程进度' + '(共用时:' + zongYongShi + ')'"></bit-title></div>
 			<div class="process-content">
 				<template v-if="ifLYG">
 					<div style="display: flex;justify-content: flex-end;flex-wrap: nowrap;">
@@ -48,9 +48,9 @@
 										<template v-if="lc.zt + '' == '1'">
 											<!-- 已完成的业务 -->
 											<v-stepper-step complete step="">
-												<span class="bz">
+												<span class="bz" >
 													{{ index + 1 }}.{{ lc.hdmc }}
-													<span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')">(用时{{ lc.yongShi }})</span>
+													<span  v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
 												</span>
 												<v-btn :disabled="lc.zt != '1'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
 													查明细
@@ -368,7 +368,8 @@ export default {
 			//602新增
 			versionType: window.baseConfig.versionType,
 			lb:window.baseConfig.lb,
-			grInfo: JSON.parse(localStorage.getItem('_userinfo'))
+			grInfo: JSON.parse(localStorage.getItem('_userinfo')),
+			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 		};
 	},
 	async mounted() {
