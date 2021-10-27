@@ -35,7 +35,7 @@
                             </div>
                             <div class='button-box'>
                                 <v-btn @click='newzhuang(zd)'  color="primary" v-for="(zd,index) in item.zd" :key="'index_zongdicc' + index">
-                                    {{zd.dkmc}}
+                                    {{zd.zl}}
                                 </v-btn>
                             </div>
                         </div>
