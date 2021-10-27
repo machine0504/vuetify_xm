@@ -464,7 +464,7 @@ export default {
                         str: `保存`,
                         color: "#FF9652",
                         fn: async () => {
-                        this.saveFnTwo()
+                            this.saveFnTwo()
                         },
                     },
                     {
@@ -483,7 +483,6 @@ export default {
                             
                             saveInfo(this.data, this.tabArr);
                                 this.saveFn(async ()=>{
-                                    
                                     this.$loading.show()
                                     await this.submitFn();
                                 })
@@ -512,7 +511,37 @@ export default {
                             str: `提交管理部门`,
                             color: "#FF9652",
                             fn: async () => {
-                            await this.submitFn();
+                                if(this.ywdy.hddy.sjywmc=='进度勘察'){
+                                    let kancha = ''
+                                    this.tabArr.forEach(yq=>{
+                                        if(yq.yqbt=='进度'){
+                                            yq.fzxxList.forEach(fz=>{
+                                                fz.ziduanList.forEach(ziduan=>{
+                                                    if(ziduan.zdzwmc=='申请勘察时间'){
+                                                        kancha = ziduan.modelVal
+                                                    }
+                                                })
+                                            })
+                                        }
+                                    })
+                                    let dateTime =  new Date('2021-10-28');
+                                    let dataValue = new Date(kancha)
+                                    if((dataValue-dateTime)>86400000){
+                                        this.data.jd_f.zhlist.forEach(zh=>{
+                                            zh.kcsj	 = kancha
+                                        })
+                                        this.$loading.show()
+                                        this.saveFn(async ()=>{
+                                            this.$loading.show()
+                                            await this.submitFn();
+                                        })
+                                    }else{
+                                        this.$message.error('申请勘察时间要间隔一个工作日')
+                                    }
+                                }else{
+                                    await this.submitFn();
+                                }
+                            
                             },
                         },
                         ]
