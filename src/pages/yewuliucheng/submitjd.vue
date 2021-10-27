@@ -31,6 +31,7 @@
                             </div>
                            
                         </div>
+                         <div class='loudong-title'>楼栋图片</div>
                 </v-form>
             </v-card-text>
             <v-card-actions>
@@ -191,6 +192,10 @@ export default {
                 this.$message.error('请填写完整内容')
                 return false
             }
+            if(this.imgSrcArr.length<=0){
+                 this.$message.error('请上传楼栋图片')
+                return false
+            }
             let data = {}
             this.$loading.show()
              await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
@@ -298,5 +303,9 @@ export default {
     width: 30px;
     height: 30px;
     cursor: pointer;
+}
+.loudong-title{
+    margin-left: 30px;
+    font-size: 18px;
 }
 </style>

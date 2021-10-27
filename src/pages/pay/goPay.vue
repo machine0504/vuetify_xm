@@ -1,790 +1,864 @@
 <template>
-  <v-container class="gopay">
-    <div class="timeWrap" v-if="autoTj">
-        <div>
-            <h5 style="color:rgb(240, 173, 78);dispaly:block">请在规定时间内支付,逾期将自动退件</h5>
-        </div>
-        <div>
-            <span style="color:gray;dispaly:block;font-size:14px">剩余支付时间</span>
-        </div>
-        <div>
-            <span style="font-weight:bold;dispaly:block;font-size:18px">{{day}}天:{{hour}}时:{{min}}分:{{miao}}秒</span>
-        </div>
-    </div>
-    <v-card class="pa-3" v-if="allList.fei||allList.fksfk||allList.ldgh||allList.shui||allList.wxzj">
-        <v-alert text color="info" v-if="chenShouData.length > 0">
-            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-account-arrow-left</v-icon>买方({{chenShouNames}})</h4>
-            <template v-if="chenShouData.length > 0">
-                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in chenShouData" :key="index">
-                    <v-col cols="7" class="text-left">
-                    {{ item.sfzjlb }}：
-                    </v-col>
-                    <v-col cols="5" class="text-right">
-                    {{ item.xzhbqfs }}元
-                    </v-col>
-                </v-row>
-                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                    <v-col cols="5" class="text-left" style="color:#c0c0c0;">
-                    合计：
-                    </v-col>
-                    <v-col cols="7" class="text-right" style="color:#c0c0c0;">
-                    {{ chenShouZongJi }}元
-                    </v-col>
-                </v-row>
+	<v-container class="gopay" v-if="isShow">
+		<div class="timeWrap" v-if="autoTj">
+			<div><h5 style="color:rgb(240, 173, 78);dispaly:block">请在规定时间内支付,逾期将自动退件</h5></div>
+			<div><span style="color:gray;dispaly:block;font-size:14px">剩余支付时间</span></div>
+			<div>
+				<span style="font-weight:bold;dispaly:block;font-size:18px">{{ day }}天:{{ hour }}时:{{ min }}分:{{ miao }}秒</span>
+			</div>
+		</div>
+		<v-card class="pa-3" v-if="allList.fei || allList.fksfk || allList.ldgh || allList.shui || allList.wxzj">
+			<v-alert text color="info" v-if="chenShouData.length > 0">
+				<h4 style="margin-bottom:20px;" class="headline">
+					<v-icon color="info">mdi-account-arrow-left</v-icon>
+					买方({{ chenShouNames }})
+				</h4>
+				<template v-if="chenShouData.length > 0">
+					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in chenShouData" :key="index">
+						<v-col cols="7" class="text-left">{{ item.sfzjlb }}：</v-col>
+						<v-col cols="5" class="text-right">{{ item.xzhbqfs }}元</v-col>
+					</v-row>
+					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+						<v-col cols="5" class="text-left" style="color:#c0c0c0;">合计：</v-col>
+						<v-col cols="7" class="text-right" style="color:#c0c0c0;">{{ chenShouZongJi }}元</v-col>
+					</v-row>
 
-                <v-col class="pa-8" cols="12" align="center" justify="center">
-                    <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" style="width:100%" outlined color="#3198df">税款申报</v-btn>
-                    <v-btn v-else-if="keZhiFuCS" @click="submit1('chengShouFang')"  style="width:100%" outlined color="#3198df">支付{{zhiFuJinErCSF}}元</v-btn>
-                </v-col>
-            </template>
-        </v-alert>
+					<v-col class="pa-8" cols="12" align="center" justify="center">
+						<v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" style="width:100%" outlined color="#3198df">税款申报</v-btn>
+						<v-btn v-else-if="keZhiFuCS" @click="submit1('chengShouFang')" style="width:100%" outlined color="#3198df">支付{{ zhiFuJinErCSF }}元</v-btn>
+					</v-col>
+				</template>
+			</v-alert>
 
-        <v-alert text color="green" v-if="zhuanRangData.length > 0">
-            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="green">mdi-account-arrow-right</v-icon>卖方({{zhuanRangNames}})</h4>
-            <template v-if="zhuanRangData.length > 0">
-                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in zhuanRangData" :key="index">
-                    <v-col cols="7" class="text-left">
-                    {{ item.sfzjlb }}：
-                    </v-col>
-                    <v-col cols="5" class="text-right">
-                    {{ item.xzhbqfs }}元
-                    </v-col>
-                </v-row>
-                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                    <v-col cols="7" class="text-left" style="color:#c0c0c0;">
-                    合计：
-                    </v-col>
-                    <v-col cols="5" class="text-right" style="color:#c0c0c0;">
-                    {{ zhuanRangZongJi }}元
-                    </v-col>
-                </v-row>
+			<v-alert text color="green" v-if="zhuanRangData.length > 0">
+				<h4 style="margin-bottom:20px;" class="headline">
+					<v-icon color="green">mdi-account-arrow-right</v-icon>
+					卖方({{ zhuanRangNames }})
+				</h4>
+				<template v-if="zhuanRangData.length > 0">
+					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in zhuanRangData" :key="index">
+						<v-col cols="7" class="text-left">{{ item.sfzjlb }}：</v-col>
+						<v-col cols="5" class="text-right">{{ item.xzhbqfs }}元</v-col>
+					</v-row>
+					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+						<v-col cols="7" class="text-left" style="color:#c0c0c0;">合计：</v-col>
+						<v-col cols="5" class="text-right" style="color:#c0c0c0;">{{ zhuanRangZongJi }}元</v-col>
+					</v-row>
 
-                <v-col style="width:100%" cols="12" align="center" justify="center">
-                    <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" style="width:100%" outlined color="#3198df">税款申报</v-btn>
-                    <v-btn style="width:100%" v-else-if="keZhiFuZR" @click="submit1('zhuanRangFang')" outlined color="#3198df">支付{{zhiFuJinErZRF}}元</v-btn>
-                </v-col>
-            </template>
-        </v-alert>
-        <v-row v-if="isBaoJi" cols="12" align="center" justify="center">
-            <v-btn style="width:70%" @click="BJBanShui()" outlined color="#F0AD4E">在线办税</v-btn>
-        </v-row>
-        <v-row cols="12">
-            <v-col style="color:#c0c0c0;" cols="6">总金额</v-col>
-            <!-- <v-col cols="6" align="end">{{zje}}元</v-col> -->
-            <v-col cols="6" align="end">{{allList.zfzje}}元</v-col>
-        </v-row>
-        <v-row cols="12">
-            <v-col style="color:#F0AD4E;font-size: 14px;" align="left">{{allList.zjjgxx}}</v-col>
-        </v-row>
+					<v-col style="width:100%" cols="12" align="center" justify="center">
+						<v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" style="width:100%" outlined color="#3198df">税款申报</v-btn>
+						<v-btn style="width:100%" v-else-if="keZhiFuZR" @click="submit1('zhuanRangFang')" outlined color="#3198df">支付{{ zhiFuJinErZRF }}元</v-btn>
+					</v-col>
+				</template>
+			</v-alert>
+			<v-row v-if="isBaoJi" cols="12" align="center" justify="center"><v-btn style="width:70%" @click="BJBanShui()" outlined color="#F0AD4E">在线办税</v-btn></v-row>
+			<v-row cols="12">
+				<v-col style="color:#c0c0c0;" cols="6">总金额</v-col>
+				<!-- <v-col cols="6" align="end">{{zje}}元</v-col> -->
+				<v-col cols="6" align="end">{{ allList.zfzje }}元</v-col>
+			</v-row>
+			<v-row cols="12">
+				<v-col style="color:#F0AD4E;font-size: 14px;" align="left">{{ allList.zjjgxx }}</v-col>
+			</v-row>
 
-        <v-row cols="12">
-            <v-spacer></v-spacer>
-            <v-col cols="6" align="end" style="color: #F0AD4E;font-size: 14px;margin-top:-20px;">{{zjeCN}}</v-col>
-        </v-row>
-    </v-card>
+			<v-row cols="12">
+				<v-spacer></v-spacer>
+				<v-col cols="6" align="end" style="color: #F0AD4E;font-size: 14px;margin-top:-20px;">{{ zjeCN }}</v-col>
+			</v-row>
+		</v-card>
 
+		<!-- 未获取到或匹配到数据 start -->
+		<template v-else>
+			<bit-empty tip="未获取到数据">
+				<template v-slot:btn>
+					<v-btn depressed small @click="getPayList" color="primary">
+						<v-icon size="18">mdi-refresh</v-icon>
+						<span style="line-height: 20px;">刷新</span>
+					</v-btn>
+				</template>
+			</bit-empty>
+		</template>
+		<!-- 未获取到或匹配到数据 end -->
 
-    <!-- 未获取到或匹配到数据 start -->
-    <template v-else>
-        <bit-empty tip="未获取到数据">
-            <template v-slot:btn>
-                <v-btn depressed small @click="getPayList" color="primary">
-                    <v-icon size="18">mdi-refresh</v-icon>
-                    <span style="line-height: 20px;">刷新</span>
-                </v-btn>
-            </template>
-        </bit-empty>
-    </template>
-    <!-- 未获取到或匹配到数据 end -->
+		<div class="text-center">
+			<v-bottom-sheet v-model="sheet">
+				<v-sheet class="text-center pa-4" height="330px">
+					<v-row cols="12" align="center" justify="center">
+						<v-col style="color:#c0c0c0;text-align: left;" cols="6">收款银行</v-col>
+						<v-col cols="6" align="end"><v-select :items="zfyhData" v-model="selectModel" item-text="dickey" item-value="dicvalue"></v-select></v-col>
+					</v-row>
 
+					<v-row cols="12">
+						<v-col style="color:#c0c0c0;text-align: left;" cols="6">订单信息</v-col>
+						<v-col cols="6" align="end">一体化平台-消费</v-col>
+					</v-row>
 
-  <div class="text-center">
-    <v-bottom-sheet v-model="sheet">
-      <v-sheet class="text-center pa-4" height="330px">
-        <v-row cols="12" align="center" justify="center">
-            <v-col style="color:#c0c0c0;text-align: left;" cols="6">收款银行</v-col>
-            <v-col cols="6" align="end">
-                <v-select :items="zfyhData" v-model="selectModel" item-text="dickey" item-value="dicvalue"></v-select>
-            </v-col>
-        </v-row>
+					<v-row cols="12">
+						<v-col style="color:#c0c0c0;text-align: left;" cols="6">付款金额</v-col>
+						<v-col cols="6" align="end">{{ zhiFuJinEr }}元</v-col>
+					</v-row>
 
-        <v-row cols="12">
-            <v-col style="color:#c0c0c0;text-align: left;" cols="6">订单信息</v-col>
-            <v-col cols="6" align="end">一体化平台-消费</v-col>
-        </v-row>
+					<v-col style="margin-top:10px;" class="pa-10" cols="12" align="center" justify="center"><v-btn @click="submit" width="250" dark color="#3198df">立即支付</v-btn></v-col>
+				</v-sheet>
+			</v-bottom-sheet>
+		</div>
 
-        <v-row cols="12">
-            <v-col style="color:#c0c0c0;text-align: left;" cols="6">付款金额</v-col>
-            <v-col cols="6" align="end">{{zhiFuJinEr}}元</v-col>
-        </v-row>
+		<div class="text-center">
+			<v-bottom-sheet v-model="sheet_tl">
+				<v-sheet class="text-center pa-4" height="330px">
+					<v-row cols="12" align="center" justify="center">
+						<v-col style="color:#c0c0c0;text-align: left;" cols="6">收款银行</v-col>
+						<v-col cols="6" align="end"><v-select :items="zfyhTlData" v-model="selectModel" item-text="dicvalue" item-value="dickey" dense></v-select></v-col>
+					</v-row>
+					<v-row cols="12" align="center" justify="center" v-if="selectModel == 'nongshang'">
+						<v-col style="color:#c0c0c0;text-align: left;" cols="6">支付方式</v-col>
+						<v-col cols="6" align="end"><v-select :items="zfyhTlzffs" v-model="nongshangZffs" item-text="dicvalue" item-value="dickey" dense></v-select></v-col>
+					</v-row>
+					<v-row cols="12">
+						<v-col style="color:#c0c0c0;text-align: left;" cols="6">订单信息</v-col>
+						<v-col cols="6" align="end">一体化平台-消费</v-col>
+					</v-row>
 
-        <v-col style="margin-top:10px;" class="pa-10" cols="12" align="center" justify="center">
-            <v-btn @click="submit" width="250" dark color="#3198df">立即支付</v-btn>
-        </v-col>
-      </v-sheet>
-    </v-bottom-sheet>
-  </div>
+					<v-row cols="12">
+						<v-col style="color:#c0c0c0;text-align: left;" cols="6">付款金额</v-col>
+						<v-col cols="6" align="end">{{ zhiFuJinEr }}元</v-col>
+					</v-row>
 
-  <div class="text-center">
-    <v-bottom-sheet v-model="sheet_tl">
-      <v-sheet class="text-center pa-4" height="330px">
-        <v-row cols="12" align="center" justify="center">
-            <v-col style="color:#c0c0c0;text-align: left;" cols="6">收款银行</v-col>
-            <v-col cols="6" align="end">
-                <v-select :items="zfyhTlData" v-model="selectModel" item-text="dicvalue" item-value="dickey" dense></v-select>
-            </v-col>
-        </v-row>
-        <v-row cols="12" align="center" justify="center" v-if="selectModel=='nongshang'">
-            <v-col style="color:#c0c0c0;text-align: left;" cols="6">支付方式</v-col>
-            <v-col cols="6" align="end">
-                <v-select :items="zfyhTlzffs" v-model="nongshangZffs" item-text="dicvalue" item-value="dickey" dense></v-select>
-            </v-col>
-        </v-row>
-        <v-row cols="12">
-            <v-col style="color:#c0c0c0;text-align: left;" cols="6">订单信息</v-col>
-            <v-col cols="6" align="end">一体化平台-消费</v-col>
-        </v-row>
-
-        <v-row cols="12">
-            <v-col style="color:#c0c0c0;text-align: left;" cols="6">付款金额</v-col>
-            <v-col cols="6" align="end">{{zhiFuJinEr}}元</v-col>
-        </v-row>
-
-        <v-col style="margin-top:10px;" cols="12" align="center" justify="center">
-            <v-btn @click="pay1('all')" width="250" dark color="#3198df">立即支付</v-btn>
-        </v-col>
-      </v-sheet>
-    </v-bottom-sheet>
-  </div>
-  <div class='reload'>
-      <v-btn
-          color="blue darken-1"
-          dark
-         @click='showmoney'
-         v-if='isyancheng'
-         style='margin-right:10px'
-          >银行支付额度查询</v-btn
-        >
-      <v-btn
-          color="blue darken-1"
-          dark
-         @click='payReload'
-          >支付结果查询</v-btn
-        >
-  </div>
-  
-  </v-container>
-
+					<v-col style="margin-top:10px;" cols="12" align="center" justify="center"><v-btn @click="pay1('all')" width="250" dark color="#3198df">立即支付</v-btn></v-col>
+				</v-sheet>
+			</v-bottom-sheet>
+		</div>
+		<div class="reload">
+			<template v-if="isyancheng&&ywdy.hddy.llywmc.indexOf('期房')!=-1&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+				<v-btn color="blue darken-1" dark @click="posShow = true" style="margin-right:10px">POS刷卡支付</v-btn>
+			</template>
+			<template v-else>
+				<v-btn color="blue darken-1" dark @click="showmoney" v-if="isyancheng" style="margin-right:10px">银行支付额度查询</v-btn>
+				<v-btn color="blue darken-1" dark @click="payReload">支付结果查询</v-btn>
+			</template>
+		</div>
+		<!-- POS -->
+		<template>
+			<v-dialog v-model="posShow" persistent max-width="500px">
+				<v-card>
+					<v-card-title><span class="text-h4">请输入本次要支付的金额</span></v-card-title>
+					<v-card-text>
+						<v-container>
+							<v-form ref="pos" lazy-validation>
+								<v-row>
+									<v-col cols="12" sm="12" md="12">
+										<bit-input uppercase auto-grow label="" v-model="zfje" suffix="元" :rules="formRules.moneyRules"></bit-input>
+									</v-col>
+								</v-row>
+							</v-form>
+						</v-container>
+					</v-card-text>
+					<v-card-actions>
+						<v-spacer></v-spacer>
+						<v-btn color="red darken-1" dark @click="posShow = false">关闭</v-btn>
+						<v-btn color="blue darken-1" dark @click="posOKBtnFn">立即刷卡</v-btn>
+					</v-card-actions>
+				</v-card>
+			</v-dialog>
+		</template>
+		<!-- pos二维码 -->
+		<template>
+			<v-dialog v-model="posCodeShow" persistent max-width="500px">
+				<v-card>
+					<v-card-title style="display: flex;justify-content: center;"><span class="text-h4">请使用pos机扫描该二维码完成刷卡支付</span></v-card-title>
+					<v-card-text style="display: flex;justify-content: center;padding: 0;">
+						<v-img class="white--text align-end" :src="posCodeUrl" max-width="300" max-height="300"></v-img>
+					</v-card-text>
+					<v-card-actions style="display: flex;justify-content: center;">
+						<v-btn color="red darken-1" large dark @click="posCodeFn"> 关 闭 </v-btn>
+					</v-card-actions>
+				</v-card>
+			</v-dialog>
+		</template>
+	</v-container>
 </template>
 <script>
-import Vue from 'vue'
+import { formRules } from '@/common/validate-rules.js';
+import Vue from 'vue';
 // 忽略代码语法检查
 /*eslint-disable*/
 export default {
-  components: {
-     
-  },
-  data() {
-    return {
-        isyancheng:window.baseConfig.versionType.indexOf('盐城')!=-1,
-        isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
-        zjeCN:'',
-        sheet: false,
-        sheet_tl: false,
-        allList:[],
-        zhuanRangZongJi: 0,
-        zhuanRangData: [],
-        chenShouZongJi: 0,
-        chenShouData: [],
-        ifNeedConfirm: false,
-        selectModel:'',
-        items: ['建设银行', '中国银行', '招商银行', '工商银行'],
-        zfyhData:[],
-        zfyhTlData:[],
-        //仅在支付平台名称为“农商银行”时有效，不传时默认为 noCard
-        zfyhTlzffs:[
-            {
-                dickey:'noCard',
-                dicvalue:'银联在线无卡'
-            },{
-                dickey:'alipay',
-                dicvalue:'支付宝支付'
-            }
-        ],
-        nongshangZffs:'',
-        //仅在支付平台名称为“农商银行”时有效，不传时默认为 noCard
-        realMoney:null,
-        zje:0,
-        zhiFuJinEr:0,
-        zhiFuJinErZRF:0,
-        zhiFuJinErCSF:0,
-        ywxh:"",
-        ywbh:"",
-        payOrderNo:"",
-        orderNo:"",
-        ifAmazon:false,
-        payItemsId:[],
-        keZhiFuZR:false,
-        keZhiFuCS:false,
-        shengBaoYwbh:null,
-        ywdy:{},
-        chenShouNames:"",//买方姓名
-        zhuanRangNames:"",//卖方姓名,
-        //税款申报避免重复点击
-        skClick:true,
-        //9.7
-        timeData:0,//时间差,
-        day:0,
-        hour:0,
-        min:0,
-        miao:0,
-        //是否自动退件
-        autoTj:false
-    };
-  },
-  filters:{
-      getSfzztName(sfzzt){
-          if(sfzzt == -1){//未申报，可发起申报
-              return "未支付";
-          }
-          if(sfzzt == 0){//已申报
-              return "已申报";
-          }
-          if(sfzzt == 1){//已支付成功
-              return "已支付";
-          }
-          if(sfzzt == 2){//已支付、待确认
-              return "待确认";
-          }
-          if(sfzzt == 3){//支付失败
-              return "支付失败";
-          }
-          return "核实中";
-      }
-  },
-watch: {
-    zje(nVal, oVal) {
-        this.zjeCN = this.$bit.digitUppercase(this.zje)
-    }
-},
-  async created() {
-      this.nongshangZffs=this.zfyhTlzffs[0].dickey
-      if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
-          this.zfyhData = JSON.parse(window.localStorage.getItem('tempSelectList')).zfyh;
-      }
-      if(this.zfyhData.length > 0){
-          this.selectModel = this.zfyhData[0].dicvalue;
-      }
-    if(window.baseConfig.versionType.indexOf('体验区')!=-1){//是亚马逊就不需要申报，也不需要拉取建行
-        this.ifAmazon = true;
-    }else{
-        this.ifAmazon = false;
-    }
-    this.ywxh = this.$route.query.ywxh;
-    this.ywbh = this.$route.query.ywbh;
-    this.getPayList();
-  },
-  async mounted() { 
-    await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
-            this.ywdy = res;
-            //盐城存量房自动退件
-            if(this.isyancheng&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-                await this.$http.post('/v2/business/redis/opt',{
-                    type:'get',
-                    ywbh:this.$route.query.ywbh
-                }).then(res=>{
-                    //存在才有倒计时
-                    if(res){
-                        this.autoTj=true
-                        let time=new Date().getTime()-res.split(':')[0]
-                        this.timeData=res.split(':')[1]*1000-time
-                        if(this.timeData<0){
-                            this.$confirm('支付超时,已自动退件!',[{
-                                text:'知道了',
-                                onPress:()=>{
-                                    this.$router.push('/index')
-                                }
-                            }])
-                        }
-                        let timer=setInterval(()=>{
-                            if(this.timeData<0){
-                                clearInterval(timer)
-                                this.autoTj=false
-                                this.$confirm('支付超时,将自动退件!',[{
-                                    text:'知道了',
-                                    onPress:()=>{
-                                        this.$router.push('/index')
-                                    }
-                                }])
-                            }else{
-                                this.timeData=this.timeData-1000
-                                this.miao=parseInt(this.timeData/1000)
-                                if(this.miao>60){
-                                    this.min=parseInt(this.miao/60)>9?parseInt(this.miao/60):'0'+parseInt(this.miao/60)
-                                    this.miao=parseInt(this.miao%60)>9?parseInt(this.miao%60):'0'+parseInt(this.miao%60)
-                                }
-                                if(this.min>60){
-                                    this.hour=parseInt(this.min/60)>9?parseInt(this.min/60):'0'+parseInt(this.min/60)
-                                    this.min=parseInt(this.min%60)>9?parseInt(this.min%60):'0'+parseInt(this.min%60)
-                                }
-                                if(this.hour>24){
-                                    this.day=parseInt(this.hour/24)>9?parseInt(this.hour/24):'0'+parseInt(this.hour/24)
-                                    this.hour=parseInt(this.hour%24)>9?parseInt(this.hour%24):'0'+parseInt(this.hour%24)
-                                }
-                            }
-                        },1000)
-                    }
-                })
-            }
-            if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
-                let zfyhTlData=[            {
-                dickey:"jianhang",
-                dicvalue:"建设银行"
-            },
-            {
-                dickey:"gongshang",
-                dicvalue:"工商银行"
-            },{
-                dickey:"nongshang",
-                dicvalue:"农商银行"
-            }]
-                this.zfyhTlData=zfyhTlData
-            }else{
-                let zfyhTlData=[
-            {
-                dickey:"jianhang",
-                dicvalue:"建设银行"
-            },
-            {
-                dickey:"huishang",
-                dicvalue:"徽商银行"
-            }]
-               this.zfyhTlData=zfyhTlData
-            }
-    })
-  },
-  methods: {
-    BJBanShui(){//宝鸡办税
-        let token = this.$bit.storage.getItem("isToken");
-        let url = "";
-        if(this.ywdy.hddy.sfsmrz == 1){//正式环境
-            url = "https://etax.shaanxi.chinatax.gov.cn/app/redirect.do?FxAppId=d16b82ffb98e4d48b83bf884ac09a29a&redirectUrl=https%3A%2F%2Fetax.shaanxi.chinatax.gov.cn%2Fstatic%2Fpages%2Fsxgs%2Ffcjysb.html%3Fgdslxdm%3D1%26zwbz%3DY" + "&token=" + token;
-        }
-        if(this.ywdy.hddy.sfsmrz == 0){//测试环境
-            url = "http://dzswj.shaanxi.chinatax.gov.cn:8002/app/redirect.do?FxAppId=6a996d4f6bf841908956da18640fa1c3&redirectUrl=http%3A%2F%2Fdzswj.shaanxi.chinatax.gov.cn%3A8002%2Fstatic%2Fpages%2Fsxgs%2Ffcjysb.html%3Fgdslxdm%3D1%26zwbz%3DY" + "&token=" + token;
-        }
-        this.$bit.router.push('/goThreePage',{payUrl: url});
-    },
-    goTaxDeclaration(){
-        if(this.skClick){
-            this.skClick=false
-            Vue.prototype.$loading.show();
-            this.$http.post('/sfzj/taxDeclaration', { ywbh: this.shengBaoYwbh }).then(res => {
-                console.log('Confirm');
-                console.log(res);
-                Vue.prototype.$loading.hide();
-                this.getPayList();
-                this.skClick=true
-            });
-        }else{
-            this.$confirm('请不要重复点击!',[{
-                text:'知道了'
-            }])
-        }
-    },
-    async getPayList() {
-        Vue.prototype.$loading.show();
-        this.$http.post('/sfzj/list', { ywbh: this.ywbh }).then(res => {
-            Vue.prototype.$loading.hide();
-            console.log('获取税费列表');
-            console.log(res);
-            this.allList = res;
-            this.shengBaoYwbh = null;
-            this.zhuanRangZongJi = 0;
-            this.zhuanRangData = [];
-            this.chenShouZongJi = 0;
-            this.chenShouData = [];
-            this.zje = 0;
-            this.zhiFuJinEr = 0;
-            this.zhiFuJinErZRF = 0;
-            this.zhiFuJinErCSF = 0;
-            this.ifNeedConfirm = false;
-            this.keZhiFuZR = false;
-            this.keZhiFuCS = false;
-            this.chenShouNames = "";
-            this.zhuanRangNames = "";
-            let chenShouNamesA = [];//买方姓名
-            let zhuanRangNamesA = [];//卖方姓名
-            //税---
-            for (let i = 0; this.allList.shui.length > i; i++) {
-                if ((this.allList.shui[i].sfzzt == '-1') && (this.allList.shui[i].sm == '税务系统')) {//是否需要申报
-                    this.shengBaoYwbh = this.allList.shui[i].ywbh;
-                    this.ifNeedConfirm = true;
-                }
-                if (this.allList.shui[i].sfzjs == '转让方') {
-                    this.zhuanRangData.push(this.allList.shui[i]);
-                    this.zhuanRangZongJi = (this.zhuanRangZongJi*100 + this.allList.shui[i].xzhbqfs*100)/100;//包括已支付
-                    if(this.allList.shui[i].sfzzt != 1){//除了已支付的都勾上
-                        this.zhiFuJinErZRF = (this.zhiFuJinErZRF*100 + this.allList.shui[i].xzhbqfs*100)/100;
-                    }
-                }
-                if (this.allList.shui[i].sfzjs == '承受方') {
-                    this.chenShouData.push(this.allList.shui[i]);
-                    this.chenShouZongJi = (this.chenShouZongJi*100 + this.allList.shui[i].xzhbqfs*100)/100;//包括已支付
-                    if(this.allList.shui[i].sfzzt != 1){//除了已支付的都勾上
-                        this.zhiFuJinErCSF = (this.zhiFuJinErCSF*100 + this.allList.shui[i].xzhbqfs*100)/100;
-                    }
-                }
+	components: {},
+	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
+	data() {
+		return {
+			isShow:false,
+			posCodeUrl:'',
+			zfje:'',
+			formRules,
+			posShow: false,
+			posCodeShow:false,
+			isyancheng: window.baseConfig.versionType.indexOf('盐城') != -1,
+			isBaoJi: window.baseConfig.versionType.indexOf('宝鸡') != -1,
+			zjeCN: '',
+			sheet: false,
+			sheet_tl: false,
+			allList: [],
+			zhuanRangZongJi: 0,
+			zhuanRangData: [],
+			chenShouZongJi: 0,
+			chenShouData: [],
+			ifNeedConfirm: false,
+			selectModel: '',
+			items: ['建设银行', '中国银行', '招商银行', '工商银行'],
+			zfyhData: [],
+			zfyhTlData: [],
+			//仅在支付平台名称为“农商银行”时有效，不传时默认为 noCard
+			zfyhTlzffs: [
+				{
+					dickey: 'noCard',
+					dicvalue: '银联在线无卡'
+				},
+				{
+					dickey: 'alipay',
+					dicvalue: '支付宝支付'
+				}
+			],
+			nongshangZffs: '',
+			//仅在支付平台名称为“农商银行”时有效，不传时默认为 noCard
+			realMoney: null,
+			zje: 0,
+			zhiFuJinEr: 0,
+			zhiFuJinErZRF: 0,
+			zhiFuJinErCSF: 0,
+			ywxh: '',
+			ywbh: '',
+			payOrderNo: '',
+			orderNo: '',
+			ifAmazon: false,
+			payItemsId: [],
+			keZhiFuZR: false,
+			keZhiFuCS: false,
+			shengBaoYwbh: null,
+			ywdy: {},
+			chenShouNames: '', //买方姓名
+			zhuanRangNames: '', //卖方姓名,
+			//税款申报避免重复点击
+			skClick: true,
+			//9.7
+			timeData: 0, //时间差,
+			day: 0,
+			hour: 0,
+			min: 0,
+			miao: 0,
+			//是否自动退件
+			autoTj: false
+		};
+	},
+	filters: {
+		getSfzztName(sfzzt) {
+			if (sfzzt == -1) {
+				//未申报，可发起申报
+				return '未支付';
+			}
+			if (sfzzt == 0) {
+				//已申报
+				return '已申报';
+			}
+			if (sfzzt == 1) {
+				//已支付成功
+				return '已支付';
+			}
+			if (sfzzt == 2) {
+				//已支付、待确认
+				return '待确认';
+			}
+			if (sfzzt == 3) {
+				//支付失败
+				return '支付失败';
+			}
+			return '核实中';
+		}
+	},
+	watch: {
+		zje(nVal, oVal) {
+			this.zjeCN = this.$bit.digitUppercase(this.zje);
+		}
+	},
+	async created() {
+		this.nongshangZffs = this.zfyhTlzffs[0].dickey;
+		if (JSON.parse(window.localStorage.getItem('tempSelectList'))) {
+			this.zfyhData = JSON.parse(window.localStorage.getItem('tempSelectList')).zfyh;
+		}
+		if (this.zfyhData.length > 0) {
+			this.selectModel = this.zfyhData[0].dicvalue;
+		}
+		if (window.baseConfig.versionType.indexOf('体验区') != -1) {
+			//是亚马逊就不需要申报，也不需要拉取建行
+			this.ifAmazon = true;
+		} else {
+			this.ifAmazon = false;
+		}
+		this.ywxh = this.$route.query.ywxh;
+		this.ywbh = this.$route.query.ywbh;
+	},
+	async mounted() {
+		await this.$loading.show();
+		await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
+			this.ywdy = res;
+			//盐城存量房自动退件
+			if (this.isyancheng && this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
+				await this.$http
+					.post('/v2/business/redis/opt', {
+						type: 'get',
+						ywbh: this.$route.query.ywbh
+					})
+					.then(res => {
+						//存在才有倒计时
+						if (res) {
+							this.autoTj = true;
+							let time = new Date().getTime() - res.split(':')[0];
+							this.timeData = res.split(':')[1] * 1000 - time;
+							if (this.timeData < 0) {
+								this.$confirm('支付超时,已自动退件!', [
+									{
+										text: '知道了',
+										onPress: () => {
+											this.$router.push('/index');
+										}
+									}
+								]);
+							}
+							let timer = setInterval(() => {
+								if (this.timeData < 0) {
+									clearInterval(timer);
+									this.autoTj = false;
+									this.$confirm('支付超时,将自动退件!', [
+										{
+											text: '知道了',
+											onPress: () => {
+												this.$router.push('/index');
+											}
+										}
+									]);
+								} else {
+									this.timeData = this.timeData - 1000;
+									this.miao = parseInt(this.timeData / 1000);
+									if (this.miao > 60) {
+										this.min = parseInt(this.miao / 60) > 9 ? parseInt(this.miao / 60) : '0' + parseInt(this.miao / 60);
+										this.miao = parseInt(this.miao % 60) > 9 ? parseInt(this.miao % 60) : '0' + parseInt(this.miao % 60);
+									}
+									if (this.min > 60) {
+										this.hour = parseInt(this.min / 60) > 9 ? parseInt(this.min / 60) : '0' + parseInt(this.min / 60);
+										this.min = parseInt(this.min % 60) > 9 ? parseInt(this.min % 60) : '0' + parseInt(this.min % 60);
+									}
+									if (this.hour > 24) {
+										this.day = parseInt(this.hour / 24) > 9 ? parseInt(this.hour / 24) : '0' + parseInt(this.hour / 24);
+										this.hour = parseInt(this.hour % 24) > 9 ? parseInt(this.hour % 24) : '0' + parseInt(this.hour % 24);
+									}
+								}
+							}, 1000);
+						}
+					});
+			}
+			if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
+				let zfyhTlData = [
+					{
+						dickey: 'jianhang',
+						dicvalue: '建设银行'
+					},
+					{
+						dickey: 'gongshang',
+						dicvalue: '工商银行'
+					},
+					{
+						dickey: 'nongshang',
+						dicvalue: '农商银行'
+					}
+				];
+				this.zfyhTlData = zfyhTlData;
+			} else {
+				let zfyhTlData = [
+					{
+						dickey: 'jianhang',
+						dicvalue: '建设银行'
+					},
+					{
+						dickey: 'huishang',
+						dicvalue: '徽商银行'
+					}
+				];
+				this.zfyhTlData = zfyhTlData;
+			}
+			this.getPayList();
+		});
+	},
+	methods: {
+		BJBanShui() {
+			//宝鸡办税
+			let token = this.$bit.storage.getItem('isToken');
+			let url = '';
+			if (this.ywdy.hddy.sfsmrz == 1) {
+				//正式环境
+				url =
+					'https://etax.shaanxi.chinatax.gov.cn/app/redirect.do?FxAppId=d16b82ffb98e4d48b83bf884ac09a29a&redirectUrl=https%3A%2F%2Fetax.shaanxi.chinatax.gov.cn%2Fstatic%2Fpages%2Fsxgs%2Ffcjysb.html%3Fgdslxdm%3D1%26zwbz%3DY' +
+					'&token=' +
+					token;
+			}
+			if (this.ywdy.hddy.sfsmrz == 0) {
+				//测试环境
+				url =
+					'http://dzswj.shaanxi.chinatax.gov.cn:8002/app/redirect.do?FxAppId=6a996d4f6bf841908956da18640fa1c3&redirectUrl=http%3A%2F%2Fdzswj.shaanxi.chinatax.gov.cn%3A8002%2Fstatic%2Fpages%2Fsxgs%2Ffcjysb.html%3Fgdslxdm%3D1%26zwbz%3DY' +
+					'&token=' +
+					token;
+			}
+			this.$bit.router.push('/goThreePage', { payUrl: url });
+		},
+		goTaxDeclaration() {
+			if (this.skClick) {
+				this.skClick = false;
+				Vue.prototype.$loading.show();
+				this.$http.post('/sfzj/taxDeclaration', { ywbh: this.shengBaoYwbh }).then(res => {
+					console.log('Confirm');
+					console.log(res);
+					Vue.prototype.$loading.hide();
+					this.getPayList();
+					this.skClick = true;
+				});
+			} else {
+				this.$confirm('请不要重复点击!', [
+					{
+						text: '知道了'
+					}
+				]);
+			}
+		},
+		async getPayList() {
+			Vue.prototype.$loading.show();
+			this.$http.post('/sfzj/list', { ywbh: this.ywbh }).then(res => {
+				Vue.prototype.$loading.hide();
+				console.log('获取税费列表');
+				console.log(res);
+				this.allList = res;
+				this.shengBaoYwbh = null;
+				this.zhuanRangZongJi = 0;
+				this.zhuanRangData = [];
+				this.chenShouZongJi = 0;
+				this.chenShouData = [];
+				this.zje = 0;
+				this.zhiFuJinEr = 0;
+				this.zhiFuJinErZRF = 0;
+				this.zhiFuJinErCSF = 0;
+				this.ifNeedConfirm = false;
+				this.keZhiFuZR = false;
+				this.keZhiFuCS = false;
+				this.chenShouNames = '';
+				this.zhuanRangNames = '';
+				let chenShouNamesA = []; //买方姓名
+				let zhuanRangNamesA = []; //卖方姓名
+				//税---
+				for (let i = 0; this.allList.shui.length > i; i++) {
+					if (this.allList.shui[i].sfzzt == '-1' && this.allList.shui[i].sm == '税务系统') {
+						//是否需要申报
+						this.shengBaoYwbh = this.allList.shui[i].ywbh;
+						this.ifNeedConfirm = true;
+					}
+					if (this.allList.shui[i].sfzjs == '转让方') {
+						this.zhuanRangData.push(this.allList.shui[i]);
+						this.zhuanRangZongJi = (this.zhuanRangZongJi * 100 + this.allList.shui[i].xzhbqfs * 100) / 100; //包括已支付
+						if (this.allList.shui[i].sfzzt != 1) {
+							//除了已支付的都勾上
+							this.zhiFuJinErZRF = (this.zhiFuJinErZRF * 100 + this.allList.shui[i].xzhbqfs * 100) / 100;
+						}
+					}
+					if (this.allList.shui[i].sfzjs == '承受方') {
+						this.chenShouData.push(this.allList.shui[i]);
+						this.chenShouZongJi = (this.chenShouZongJi * 100 + this.allList.shui[i].xzhbqfs * 100) / 100; //包括已支付
+						if (this.allList.shui[i].sfzzt != 1) {
+							//除了已支付的都勾上
+							this.zhiFuJinErCSF = (this.zhiFuJinErCSF * 100 + this.allList.shui[i].xzhbqfs * 100) / 100;
+						}
+					}
 
-                if(this.allList.shui[i].sfzzt != 1){//除了已支付的都勾上
-                    this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.shui[i].xzhbqfs*100)/100;//包括承受+转让方
-                }
-                this.zje = (this.zje*100 + this.allList.shui[i].xzhbqfs*100)/100;//包括承受+转让方+已支付
+					if (this.allList.shui[i].sfzzt != 1) {
+						//除了已支付的都勾上
+						this.zhiFuJinEr = (this.zhiFuJinEr * 100 + this.allList.shui[i].xzhbqfs * 100) / 100; //包括承受+转让方
+					}
+					this.zje = (this.zje * 100 + this.allList.shui[i].xzhbqfs * 100) / 100; //包括承受+转让方+已支付
 
-                if(this.allList.shui[i].sfzjs == "承受方"){
-                    chenShouNamesA.push(this.allList.shui[i].grqc);
-                    if(this.allList.shui[i].sfzzt == "-1" || this.allList.shui[i].sfzzt == "0"){
-                        this.keZhiFuCS = true;
-                    }
-                }
-                if(this.allList.shui[i].sfzjs == "转让方"){
-                    zhuanRangNamesA.push(this.allList.shui[i].grqc);
-                    if(this.allList.shui[i].sfzzt == "-1" || this.allList.shui[i].sfzzt == "0"){
-                        this.keZhiFuZR = true;
-                    }
-                }
-            }
-            //房款/首付款---
-            for (let i = 0; this.allList.fksfk.length > i; i++) {
-                if (this.allList.fksfk[i].sfzjs == '转让方') {
-                    this.zhuanRangData.push(this.allList.fksfk[i]);
-                    this.zhuanRangZongJi = (this.zhuanRangZongJi*100 + this.allList.fksfk[i].xzhbqfs*100)/100;
-                    if(this.allList.fksfk[i].sfzzt != 1){//除了已支付的都勾上
-                        this.zhiFuJinErZRF = (this.zhiFuJinErZRF*100 + this.allList.fksfk[i].xzhbqfs*100)/100;
-                    }
-                }
-                if (this.allList.fksfk[i].sfzjs == '承受方') {
-                    this.chenShouData.push(this.allList.fksfk[i]);
-                    this.chenShouZongJi = (this.chenShouZongJi*100 + this.allList.fksfk[i].xzhbqfs*100)/100;
-                    if(this.allList.fksfk[i].sfzzt != 1){//除了已支付的都勾上
-                        this.zhiFuJinErCSF = (this.zhiFuJinErCSF*100 + this.allList.fksfk[i].xzhbqfs*100)/100;
-                    }
-                }
+					if (this.allList.shui[i].sfzjs == '承受方') {
+						chenShouNamesA.push(this.allList.shui[i].grqc);
+						if (this.allList.shui[i].sfzzt == '-1' || this.allList.shui[i].sfzzt == '0') {
+							this.keZhiFuCS = true;
+						}
+					}
+					if (this.allList.shui[i].sfzjs == '转让方') {
+						zhuanRangNamesA.push(this.allList.shui[i].grqc);
+						if (this.allList.shui[i].sfzzt == '-1' || this.allList.shui[i].sfzzt == '0') {
+							this.keZhiFuZR = true;
+						}
+					}
+				}
+				//房款/首付款---
+				for (let i = 0; this.allList.fksfk.length > i; i++) {
+					if (this.allList.fksfk[i].sfzjs == '转让方') {
+						this.zhuanRangData.push(this.allList.fksfk[i]);
+						this.zhuanRangZongJi = (this.zhuanRangZongJi * 100 + this.allList.fksfk[i].xzhbqfs * 100) / 100;
+						if (this.allList.fksfk[i].sfzzt != 1) {
+							//除了已支付的都勾上
+							this.zhiFuJinErZRF = (this.zhiFuJinErZRF * 100 + this.allList.fksfk[i].xzhbqfs * 100) / 100;
+						}
+					}
+					if (this.allList.fksfk[i].sfzjs == '承受方') {
+						this.chenShouData.push(this.allList.fksfk[i]);
+						this.chenShouZongJi = (this.chenShouZongJi * 100 + this.allList.fksfk[i].xzhbqfs * 100) / 100;
+						if (this.allList.fksfk[i].sfzzt != 1) {
+							//除了已支付的都勾上
+							this.zhiFuJinErCSF = (this.zhiFuJinErCSF * 100 + this.allList.fksfk[i].xzhbqfs * 100) / 100;
+						}
+					}
 
-                if(this.allList.fksfk[i].sfzzt != 1){//除了已支付的都勾上
-                    this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.fksfk[i].xzhbqfs*100)/100;
-                }
-                this.zje = (this.zje*100 + this.allList.fksfk[i].xzhbqfs*100)/100;
+					if (this.allList.fksfk[i].sfzzt != 1) {
+						//除了已支付的都勾上
+						this.zhiFuJinEr = (this.zhiFuJinEr * 100 + this.allList.fksfk[i].xzhbqfs * 100) / 100;
+					}
+					this.zje = (this.zje * 100 + this.allList.fksfk[i].xzhbqfs * 100) / 100;
 
-                if(this.allList.fksfk[i].sfzjs == "承受方"){
-                    chenShouNamesA.push(this.allList.fksfk[i].grqc);
-                    if(this.allList.fksfk[i].sfzzt == "-1" || this.allList.fksfk[i].sfzzt == "0"){
-                        this.keZhiFuCS = true;
-                    }
-                }
-                if(this.allList.fksfk[i].sfzjs == "转让方"){
-                    zhuanRangNamesA.push(this.allList.fksfk[i].grqc);
-                    if(this.allList.fksfk[i].sfzzt == "-1" || this.allList.fksfk[i].sfzzt == "0"){
-                        this.keZhiFuZR = true;
-                    }
-                }
-            }
-            //水电气---
-            for (let i = 0; this.allList.ldgh.length > i; i++) {
-                if (this.allList.ldgh[i].sfzjs == '转让方') {
-                    this.zhuanRangData.push(this.allList.ldgh[i]);
-                    this.zhuanRangZongJi = (this.zhuanRangZongJi*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
-                    if(this.allList.ldgh[i].sfzzt != 1){//除了已支付的都勾上
-                        this.zhiFuJinErZRF = (this.zhiFuJinErZRF*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
-                    }
-                }
-                if (this.allList.ldgh[i].sfzjs == '承受方') {
-                    this.chenShouData.push(this.allList.ldgh[i]);
-                    this.chenShouZongJi = (this.chenShouZongJi*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
-                    if(this.allList.ldgh[i].sfzzt != 1){//除了已支付的都勾上
-                        this.zhiFuJinErCSF = (this.zhiFuJinErCSF*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
-                    }
-                }
+					if (this.allList.fksfk[i].sfzjs == '承受方') {
+						chenShouNamesA.push(this.allList.fksfk[i].grqc);
+						if (this.allList.fksfk[i].sfzzt == '-1' || this.allList.fksfk[i].sfzzt == '0') {
+							this.keZhiFuCS = true;
+						}
+					}
+					if (this.allList.fksfk[i].sfzjs == '转让方') {
+						zhuanRangNamesA.push(this.allList.fksfk[i].grqc);
+						if (this.allList.fksfk[i].sfzzt == '-1' || this.allList.fksfk[i].sfzzt == '0') {
+							this.keZhiFuZR = true;
+						}
+					}
+				}
+				//水电气---
+				for (let i = 0; this.allList.ldgh.length > i; i++) {
+					if (this.allList.ldgh[i].sfzjs == '转让方') {
+						this.zhuanRangData.push(this.allList.ldgh[i]);
+						this.zhuanRangZongJi = (this.zhuanRangZongJi * 100 + this.allList.ldgh[i].xzhbqfs * 100) / 100;
+						if (this.allList.ldgh[i].sfzzt != 1) {
+							//除了已支付的都勾上
+							this.zhiFuJinErZRF = (this.zhiFuJinErZRF * 100 + this.allList.ldgh[i].xzhbqfs * 100) / 100;
+						}
+					}
+					if (this.allList.ldgh[i].sfzjs == '承受方') {
+						this.chenShouData.push(this.allList.ldgh[i]);
+						this.chenShouZongJi = (this.chenShouZongJi * 100 + this.allList.ldgh[i].xzhbqfs * 100) / 100;
+						if (this.allList.ldgh[i].sfzzt != 1) {
+							//除了已支付的都勾上
+							this.zhiFuJinErCSF = (this.zhiFuJinErCSF * 100 + this.allList.ldgh[i].xzhbqfs * 100) / 100;
+						}
+					}
 
-                if(this.allList.ldgh[i].sfzzt != 1){//除了已支付的都勾上
-                    this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
-                }
-                this.zje = (this.zje*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
+					if (this.allList.ldgh[i].sfzzt != 1) {
+						//除了已支付的都勾上
+						this.zhiFuJinEr = (this.zhiFuJinEr * 100 + this.allList.ldgh[i].xzhbqfs * 100) / 100;
+					}
+					this.zje = (this.zje * 100 + this.allList.ldgh[i].xzhbqfs * 100) / 100;
 
-                if(this.allList.ldgh[i].sfzjs == "承受方"){
-                    chenShouNamesA.push(this.allList.ldgh[i].grqc);
-                    if(this.allList.ldgh[i].sfzzt == "-1" || this.allList.ldgh[i].sfzzt == "0"){
-                        this.keZhiFuCS = true;
-                    }
-                }
-                if(this.allList.ldgh[i].sfzjs == "转让方"){
-                    zhuanRangNamesA.push(this.allList.ldgh[i].grqc);
-                    if(this.allList.ldgh[i].sfzzt == "-1" || this.allList.ldgh[i].sfzzt == "0"){
-                        this.keZhiFuZR = true;
-                    }
-                }
-            }
-            //维修资金---
-            for (let i = 0; this.allList.wxzj.length > i; i++) {
-                if (this.allList.wxzj[i].sfzjs == '转让方') {
-                    this.zhuanRangData.push(this.allList.wxzj[i]);
-                    this.zhuanRangZongJi = (this.zhuanRangZongJi*100 + this.allList.wxzj[i].xzhbqfs*100)/100;
-                    if(this.allList.wxzj[i].sfzzt != 1){//除了已支付的都勾上
-                        this.zhiFuJinErZRF = (this.zhiFuJinErZRF*100 + this.allList.wxzj[i].xzhbqfs*100)/100;
-                    }
-                }
-                if (this.allList.wxzj[i].sfzjs == '承受方') {
-                    this.chenShouData.push(this.allList.wxzj[i]);
-                    this.chenShouZongJi = (this.chenShouZongJi*100 + this.allList.wxzj[i].xzhbqfs*100)/100;
-                    if(this.allList.wxzj[i].sfzzt != 1){//除了已支付的都勾上
-                        this.zhiFuJinErCSF = (this.zhiFuJinErCSF*100 + this.allList.wxzj[i].xzhbqfs*100)/100;
-                    }
-                }
+					if (this.allList.ldgh[i].sfzjs == '承受方') {
+						chenShouNamesA.push(this.allList.ldgh[i].grqc);
+						if (this.allList.ldgh[i].sfzzt == '-1' || this.allList.ldgh[i].sfzzt == '0') {
+							this.keZhiFuCS = true;
+						}
+					}
+					if (this.allList.ldgh[i].sfzjs == '转让方') {
+						zhuanRangNamesA.push(this.allList.ldgh[i].grqc);
+						if (this.allList.ldgh[i].sfzzt == '-1' || this.allList.ldgh[i].sfzzt == '0') {
+							this.keZhiFuZR = true;
+						}
+					}
+				}
+				//维修资金---
+				for (let i = 0; this.allList.wxzj.length > i; i++) {
+					if (this.allList.wxzj[i].sfzjs == '转让方') {
+						this.zhuanRangData.push(this.allList.wxzj[i]);
+						this.zhuanRangZongJi = (this.zhuanRangZongJi * 100 + this.allList.wxzj[i].xzhbqfs * 100) / 100;
+						if (this.allList.wxzj[i].sfzzt != 1) {
+							//除了已支付的都勾上
+							this.zhiFuJinErZRF = (this.zhiFuJinErZRF * 100 + this.allList.wxzj[i].xzhbqfs * 100) / 100;
+						}
+					}
+					if (this.allList.wxzj[i].sfzjs == '承受方') {
+						this.chenShouData.push(this.allList.wxzj[i]);
+						this.chenShouZongJi = (this.chenShouZongJi * 100 + this.allList.wxzj[i].xzhbqfs * 100) / 100;
+						if (this.allList.wxzj[i].sfzzt != 1) {
+							//除了已支付的都勾上
+							this.zhiFuJinErCSF = (this.zhiFuJinErCSF * 100 + this.allList.wxzj[i].xzhbqfs * 100) / 100;
+						}
+					}
 
-                if(this.allList.wxzj[i].sfzzt != 1){//除了已支付的都勾上
-                    this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.wxzj[i].xzhbqfs*100)/100;
-                }
-                this.zje = (this.zje*100 + this.allList.wxzj[i].xzhbqfs*100)/100;
+					if (this.allList.wxzj[i].sfzzt != 1) {
+						//除了已支付的都勾上
+						this.zhiFuJinEr = (this.zhiFuJinEr * 100 + this.allList.wxzj[i].xzhbqfs * 100) / 100;
+					}
+					this.zje = (this.zje * 100 + this.allList.wxzj[i].xzhbqfs * 100) / 100;
 
-                if(this.allList.wxzj[i].sfzjs == "承受方"){
-                    chenShouNamesA.push(this.allList.wxzj[i].grqc);
-                    if(this.allList.wxzj[i].sfzzt == "-1" || this.allList.wxzj[i].sfzzt == "0"){
-                        this.keZhiFuCS = true;
-                    }
-                }
-                if(this.allList.wxzj[i].sfzjs == "转让方"){
-                    zhuanRangNamesA.push(this.allList.wxzj[i].grqc);
-                    if(this.allList.wxzj[i].sfzzt == "-1" || this.allList.wxzj[i].sfzzt == "0"){
-                        this.keZhiFuZR = true;
-                    }
-                }
-            }
+					if (this.allList.wxzj[i].sfzjs == '承受方') {
+						chenShouNamesA.push(this.allList.wxzj[i].grqc);
+						if (this.allList.wxzj[i].sfzzt == '-1' || this.allList.wxzj[i].sfzzt == '0') {
+							this.keZhiFuCS = true;
+						}
+					}
+					if (this.allList.wxzj[i].sfzjs == '转让方') {
+						zhuanRangNamesA.push(this.allList.wxzj[i].grqc);
+						if (this.allList.wxzj[i].sfzzt == '-1' || this.allList.wxzj[i].sfzzt == '0') {
+							this.keZhiFuZR = true;
+						}
+					}
+				}
 
-            let chenShouNamesB = Array.from(new Set(chenShouNamesA));//去重
-            let zhuanRangNamesB = Array.from(new Set(zhuanRangNamesA));//去重
-            for(let i = 0;chenShouNamesB.length > i; i++){
-                if(chenShouNamesB[i]&&chenShouNamesB[i]!="/"){
-                    if(!this.chenShouNames){
-                        this.chenShouNames = chenShouNamesB[i];
-                    }else{
-                        this.chenShouNames = this.chenShouNames + "," + chenShouNamesB[i];
-                    }
-                } 
-            }
-            for(let i = 0;zhuanRangNamesB.length > i; i++){
-                if(zhuanRangNamesB[i]&&zhuanRangNamesB[i]!="/"){
-                    if(!this.zhuanRangNames){
-                        this.zhuanRangNames = zhuanRangNamesB[i];
-                    }else{
-                        this.zhuanRangNames = this.zhuanRangNames + "," + zhuanRangNamesB[i];
-                    }
-                } 
-            }
-            this.chenShouZongJi = this.chenShouZongJi.toFixed(2)//保留两位小数
-            this.zhuanRangZongJi = this.zhuanRangZongJi.toFixed(2)//保留两位小数
-        });
-    },
-    async submit1(peopleType){
+				let chenShouNamesB = Array.from(new Set(chenShouNamesA)); //去重
+				let zhuanRangNamesB = Array.from(new Set(zhuanRangNamesA)); //去重
+				for (let i = 0; chenShouNamesB.length > i; i++) {
+					if (chenShouNamesB[i] && chenShouNamesB[i] != '/') {
+						if (!this.chenShouNames) {
+							this.chenShouNames = chenShouNamesB[i];
+						} else {
+							this.chenShouNames = this.chenShouNames + ',' + chenShouNamesB[i];
+						}
+					}
+				}
+				for (let i = 0; zhuanRangNamesB.length > i; i++) {
+					if (zhuanRangNamesB[i] && zhuanRangNamesB[i] != '/') {
+						if (!this.zhuanRangNames) {
+							this.zhuanRangNames = zhuanRangNamesB[i];
+						} else {
+							this.zhuanRangNames = this.zhuanRangNames + ',' + zhuanRangNamesB[i];
+						}
+					}
+				}
+				this.chenShouZongJi = this.chenShouZongJi.toFixed(2); //保留两位小数
+				this.zhuanRangZongJi = this.zhuanRangZongJi.toFixed(2); //保留两位小数
+				this.isShow = true;
+			}).catch(err=>{
+				this.isShow = true;
+			});
+		},
+		async submit1(peopleType) {
+			if (this.ifAmazon == true) {
+				this.sheet = !this.sheet;
+			} else if (window.baseConfig.versionType.indexOf('铜陵') != -1) {
+				//铜陵环境
+				this.selectModel = 'jianhang'; //默认选中一个银行
+				this.sheet_tl = !this.sheet_tl;
+			} else {
+				this.pay1(peopleType);
+			}
+		},
+		async pay1(peopleType) {
+			let data = {};
+			data.ywbh = this.ywbh;
+			data.payItems = [];
+			data.amount = 0;
+			if (peopleType == 'all') {
+				data.amount = this.zhiFuJinEr; //支付金额
+				for (let i = 0; this.zhuanRangData.length > i; i++) {
+					if (this.zhuanRangData[i].sfzzt != '1') {
+						//除了已支付的都勾上
+						data.payItems.push(this.zhuanRangData[i].sfzjxh);
+					}
+				}
+				for (let i = 0; this.chenShouData.length > i; i++) {
+					if (this.chenShouData[i].sfzzt != '1') {
+						//除了已支付的都勾上
+						data.payItems.push(this.chenShouData[i].sfzjxh);
+					}
+				}
+			}
+			if (peopleType == 'chengShouFang') {
+				data.amount = this.zhiFuJinErCSF;
+				for (let i = 0; this.chenShouData.length > i; i++) {
+					if (this.chenShouData[i].sfzzt != '1') {
+						//除了已支付的都勾上
+						data.payItems.push(this.chenShouData[i].sfzjxh);
+					}
+				}
+			}
+			if (peopleType == 'zhuanRangFang') {
+				data.amount = this.zhiFuJinErZRF;
+				for (let i = 0; this.zhuanRangData.length > i; i++) {
+					if (this.zhuanRangData[i].sfzzt != '1') {
+						//除了已支付的都勾上
+						data.payItems.push(this.zhuanRangData[i].sfzjxh);
+					}
+				}
+			}
 
-        if(this.ifAmazon == true){
-            this.sheet = !this.sheet;
-        }else if(window.baseConfig.versionType.indexOf('铜陵')!=-1){//铜陵环境
-            this.selectModel = "jianhang";//默认选中一个银行
-            this.sheet_tl = !this.sheet_tl;
-        }else{
-            this.pay1(peopleType);
-        }
+			if (window.baseConfig.versionType.indexOf('铜陵') != -1) {
+				//铜陵环境要传银行
+				data.bankType = this.selectModel;
+				if (this.selectModel == 'nongshang') {
+					data.zffs = this.nongshangZffs;
+				}
+			}
 
-        
-    },
-    async pay1(peopleType){
+			if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+				//盐城环境可能走APP拉取sdk
+				if (sc.isYCSMT()) {
+					//我的盐城平台  走APP支付
+					data.source = 'yanChengApp';
+				} else {
+					//其他平台 走H5支付
+					data.source = 'yanChengH5';
+				}
+			}
+			await this.$http.post('/pay/createOrder', data).then(res => {
+				// console.log('发起下单');
+				// console.log(res);
+				// window.open(res.payUrl, '_blank');
+				if (window.baseConfig.versionType.indexOf('铜陵') != -1) {
+					//铜陵生成二维码识别
+					if (data.bankType == 'nongshang') {
+						window.location.href = res.payUrl;
+					} else {
+						if (data.bankType == 'gongshang') {
+							//张轩凯提供的方法
+							console.log(res.payUrl);
+							// let url = res.payUrl.split('action="')[1].split('"')[0];
+							// let value=res.payUrl.split('biz_content')[1].substring(9).split('\"')[0]
+							//  window.location.href=url+'?biz_content='+value
+							// this.$http.post('/payConvert/icbcUrlConvert',res.payUrl).then(res1=>{
+							//     console.log(res1)
+							// })
+							document.write(res.payUrl);
+							document.forms[0].submit();
+						} else {
+							this.$bit.router.replace('/shareZf', {
+								share: encodeURIComponent(res.payUrl),
+								shareType: ''
+							});
+						}
+					}
+				} else if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+					//盐城环境可能走sdk)
+					if (!res.payUrl && data.amount == 0) {
+						//当支付金额为0且返回的支付链接为空，则直接提示支付成功并重新获取列表
+						this.$message.success('支付成功!');
+						this.getPayList();
+						return;
+					}
+					if (sc.isYCSMT()) {
+						//我的盐城平台  走APP支付 拉取sdk
+						//移动端------
+						let u = navigator.userAgent;
+						let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+						let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+						if (isAndroid) {
+							//这个是安卓操作系统
+							//调用我的盐城APP  sdk
+							this.callAndroidnative(res.payUrl);
+						}
+						if (isIOS) {
+							//这个是ios操作系统
+							//调用我的盐城APP  sdk
+							this.calliosnative(res.payUrl);
+						}
+					} else {
+						//其他平台 走H5支付
+						this.$bit.router.push('/goThreePage', { payUrl: res.payUrl });
+					}
+				} else {
+					this.$bit.router.push('/goThreePage', { payUrl: res.payUrl });
+				}
+				this.getPayList();
+				// this.$bit.router.back();
+			});
+		},
+		calliosnative(payUrl) {
+			//调用我的盐城APP  sdk
+			window.webkit.messageHandlers.calliosnative.postMessage({ url: payUrl });
+		},
+		callAndroidnative(payUrl) {
+			//调用我的盐城APP  sdk
+			window.android.callAndroidnative(payUrl);
+		},
+		async submit() {
+			let data = {};
+			data.hdxh = this.ywxh;
+			data.ywbh = this.ywbh;
+			data.yijian = '同意';
 
-        let data = {};
-        data.ywbh = this.ywbh;
-        data.payItems = [];
-        data.amount = 0
-        if(peopleType == "all"){
-            data.amount = this.zhiFuJinEr;//支付金额
-            for(let i = 0;this.zhuanRangData.length > i; i++){
-                if(this.zhuanRangData[i].sfzzt != "1"){//除了已支付的都勾上
-                    data.payItems.push(this.zhuanRangData[i].sfzjxh);
-                }
-            }
-            for(let i = 0;this.chenShouData.length > i; i++){
-                if(this.chenShouData[i].sfzzt != "1"){//除了已支付的都勾上
-                    data.payItems.push(this.chenShouData[i].sfzjxh);
-                }
-            }
-        }
-        if(peopleType == "chengShouFang"){
-            data.amount = this.zhiFuJinErCSF;
-            for(let i = 0;this.chenShouData.length > i; i++){
-                if(this.chenShouData[i].sfzzt != "1"){//除了已支付的都勾上
-                    data.payItems.push(this.chenShouData[i].sfzjxh);
-                }
-            }
-        }
-        if(peopleType == "zhuanRangFang"){
-            data.amount = this.zhiFuJinErZRF;
-            for(let i = 0;this.zhuanRangData.length > i; i++){
-                if(this.zhuanRangData[i].sfzzt != "1"){//除了已支付的都勾上
-                    data.payItems.push(this.zhuanRangData[i].sfzjxh);
-                }
-            }
-        }
-        
-        if(window.baseConfig.versionType.indexOf('铜陵')!=-1){//铜陵环境要传银行
-            data.bankType = this.selectModel;
-            if(this.selectModel=='nongshang'){
-                data.zffs=this.nongshangZffs
-            }
-        }
-
-        if(window.baseConfig.versionType.indexOf('盐城')!=-1){//盐城环境可能走APP拉取sdk
-            if (sc.isYCSMT()) {
-                //我的盐城平台  走APP支付
-                data.source='yanChengApp';
-            }
-            else {
-                //其他平台 走H5支付
-                data.source='yanChengH5'
-            }
-        }
-        await this.$http.post('/pay/createOrder', data).then(res => {
-            // console.log('发起下单');
-            // console.log(res);
-            // window.open(res.payUrl, '_blank');
-            if(window.baseConfig.versionType.indexOf('铜陵')!=-1){//铜陵生成二维码识别
-                if(data.bankType=='nongshang'){
-                    window.location.href=res.payUrl
-                }else{
-                    if(data.bankType=='gongshang'){
-                        //张轩凯提供的方法
-                        console.log(res.payUrl)
-                        // let url = res.payUrl.split('action="')[1].split('"')[0];
-                        // let value=res.payUrl.split('biz_content')[1].substring(9).split('\"')[0]
-                        //  window.location.href=url+'?biz_content='+value
-                        // this.$http.post('/payConvert/icbcUrlConvert',res.payUrl).then(res1=>{
-                        //     console.log(res1)
-                        // })
-                        document.write(res.payUrl)
-                        document.forms[0].submit()
-                    }else{
-                        this.$bit.router.replace('/shareZf', {
-                            share: encodeURIComponent(res.payUrl),
-                            shareType: ''
-                        });
-                    }
-                }
-            }else if(window.baseConfig.versionType.indexOf('盐城')!=-1){//盐城环境可能走sdk)
-                if(!res.payUrl && data.amount == 0){//当支付金额为0且返回的支付链接为空，则直接提示支付成功并重新获取列表
-                    this.$message.success("支付成功!");
-                    this.getPayList();
-                    return;
-                }
-                if (sc.isYCSMT()) {
-                    //我的盐城平台  走APP支付 拉取sdk
-                    //移动端------
-                    let u = navigator.userAgent;
-                    let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
-                    let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-                    if(isAndroid){//这个是安卓操作系统
-                        //调用我的盐城APP  sdk
-                        this.callAndroidnative(res.payUrl);
-                    }
-                    if(isIOS){//这个是ios操作系统
-                        //调用我的盐城APP  sdk
-                        this.calliosnative(res.payUrl);
-                    }
-                }
-                else {
-                    //其他平台 走H5支付
-                    this.$bit.router.push('/goThreePage',{payUrl: res.payUrl});
-                }
-
-            }else{
-                this.$bit.router.push('/goThreePage',{payUrl: res.payUrl});
-            }
-            this.getPayList();
-            // this.$bit.router.back();
-        });
-    },
-    calliosnative(payUrl){//调用我的盐城APP  sdk
-        window.webkit.messageHandlers.calliosnative.postMessage({url:payUrl})
-    },
-    callAndroidnative(payUrl){//调用我的盐城APP  sdk
-        window.android.callAndroidnative(payUrl);
-    },
-    async submit(){
-        let data = {};
-        data.hdxh = this.ywxh;
-        data.ywbh = this.ywbh;
-        data.yijian = "同意";
-
-        this.$http.post('/workflow/submit', data).then(res => {
-            console.log('立即支付');
-            console.log(res);
-            this.$message.success("支付成功!");
-            this.$bit.router.back();
-        });
-    },
-    //支付结果状态查询
-    payReload(){
-        let data = {ywbh:this.ywbh}
-        this.$http.post('/pay/queryPayResultYwbh',data).then(res=>{
-             this.$confirm(res.msg, [
-                  {
-                    text: "确定",
-                    onPress: () => {
-                    },
-                  },
-                ]);
-        })
-    },
-    showmoney(){
-        this.$router.push('/moneybank')
-    }
-  }
+			this.$http.post('/workflow/submit', data).then(res => {
+				console.log('立即支付');
+				console.log(res);
+				this.$message.success('支付成功!');
+				this.$bit.router.back();
+			});
+		},
+		//支付结果状态查询
+		payReload() {
+			let data = { ywbh: this.ywbh };
+			this.$http.post('/pay/queryPayResultYwbh', data).then(res => {
+				this.$confirm(res.msg, [
+					{
+						text: '确定',
+						onPress: () => {}
+					}
+				]);
+			});
+		},
+		showmoney() {
+			this.$router.push('/moneybank');
+		},
+		//pos支付
+		async posOKBtnFn() {
+			if(this.$refs.pos.validate()){
+				await this.$http.post('/pay/createOrder4thirdPartyGet',{bcdzfje:this.zfje,ywbh:this.ywbh}).then(async res=>{
+					//返回的zfddh 生成pos机的二维码
+					let zfddh = res.zfddh;
+					this.posCodeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${zfddh}`;
+					this.posShow = false;
+					this.posCodeShow = true;
+				})
+			}
+		},
+		async posCodeFn(){
+			this.posCodeShow = false;
+			await this.$loading.show();
+			await this.refreshCurrentPageFn();
+		}
+	}
 };
 </script>
 <style lang="scss">
-.reload{
-    margin-top:15px;
-    text-align: right;
+.reload {
+	margin-top: 15px;
+	text-align: right;
 }
-.aaa{
-    color: #c0c0c0;
-    font-weight: bolder;
+.aaa {
+	color: #c0c0c0;
+	font-weight: bolder;
 }
-.gopay{
-    .v-alert__content{
-        width: 100%!important;
-    }
-    .v-icon.v-icon{
-        display: inline!important;
-    }
-    .v-input__control {
-        display: inline!important;
-    }
-    .v-input__slot{
-        display: inline!important;
-    }
-    .theme--light.v-messages{
-        display: none!important;
-    }
-    .v-chip.v-size--small{
-        margin-top: -5px!important;
-    }
+.gopay {
+	.v-alert__content {
+		width: 100% !important;
+	}
+	.v-icon.v-icon {
+		display: inline !important;
+	}
+	.v-input__control {
+		display: inline !important;
+	}
+	.v-input__slot {
+		display: inline !important;
+	}
+	.theme--light.v-messages {
+		display: none !important;
+	}
+	.v-chip.v-size--small {
+		margin-top: -5px !important;
+	}
 }
-.timeWrap{
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    div{
-        display: flex;
-        justify-content: center;
-        margin: 4px 0;
-    }
+.timeWrap {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	div {
+		display: flex;
+		justify-content: center;
+		margin: 4px 0;
+	}
 }
 </style>
- 
