@@ -89,6 +89,7 @@ export default {
             signusertype:'',
             dialog_xiazai:false,
             allurl:'',
+			canyuren:''
         }
     },
     mounted(){
@@ -103,6 +104,7 @@ export default {
            let qianziArr = res.signUrlData
            this.listData = res.signUrlData
            qianziArr.forEach(item=>{
+			   this.canyuren = this.canyuren + ',' + item.userName
                if(item.userNumber == this.grInfo.zjhm){
                    this.href  =  item.signUrl
                    this.isLoad = false
@@ -111,8 +113,15 @@ export default {
            })
          
            if(!isshow){
-               this.$message.error('您没有相关业务信息')
-               this.$router.repalce('/index')
+			   this.$confirm('您没有相关业务信息,该业务的参与人为:'+ this.canyuren,[
+                        {
+                        text:'知道了',
+                        onPress:async ()=>{
+							this.$router.push('/index')
+						}
+                        }
+				    ])
+         
            }
         })
     },

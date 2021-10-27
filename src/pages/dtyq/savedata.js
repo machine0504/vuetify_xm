@@ -90,7 +90,8 @@ export let dwgl =   ()=>{
                 data.jd_f.zhlist = []
                 data.jd_f.zhlist.push({
                     zl:'',
-                    zhdjdydm:'999999'
+                    zhdjdydm:'999999',
+                    wylx:null
                 })
                 data.jd_f.zhlist[0].hlist= []
                 data.jd_f.zhlist[0].hlist.push({zl:'房屋虚拟坐落',hdjdydm:'999999'})
@@ -178,13 +179,25 @@ export let queryInfo =(data,listdata)=>{
                 for(let i =0;i<len-1;i++){
                     let jinduobj = {}
                     jinduobj = JSON.parse(JSON.stringify(obj))
-                    yq.fzxxList.push(jinduobj)
+                    yq.fzxxList.unshift(jinduobj)
                 }
             }
             yq.fzxxList.forEach((fz,index)=>{
                 if(fz.sm.suoshu=='jd_f'){
                     fz.ziduanList.forEach(ziduan=>{
-                        ziduan.modelVal =  data.jd_f[ziduan.zdywmc]
+                        if(ziduan.zdzwmc=='申请勘察时间'){
+                            ziduan.modelVal = data.jd_f.zhlist[0][ziduan.zdywmc]
+                        }else{
+                            data.jd_gr.forEach(item=>{
+                               if(item.dwlb=='开发企业') {
+                                    item.grxx.forEach(gr=>{
+                                        if(gr.grlb=='勘察联系人'){
+                                            ziduan.modelVal = gr[ziduan.zdywmc]
+                                        }
+                                    })
+                               }
+                            })
+                       }
                     })
                 }
                 if(fz.sm.suoshu=='zhlist'){
@@ -253,27 +266,27 @@ export let queryInfo =(data,listdata)=>{
 }
 
 export let saveInfo = (data,listdata)=>{
-    // let adddailiren = true
-    // data.jd_gr.forEach(item=>{
-    //     if(item.dwlb=='开发企业'){
-    //         item.grxx.forEach(gr=>{
-    //             if(gr.grlb=='项目负责人'){
-    //                 adddailiren = false
-    //             }
-    //         })
-    //     }
-    // })
-    // if(adddailiren){
-    //     data.jd_gr.forEach(item=>{
-    //         if(item.dwlb=='开发企业'){
-    //             item.grxx.push({
-    //                 grlb:"项目负责人",
-    //                 js:'项目负责人',
-    //                 zjlb:"居民身份证"
-    //             })
-    //         }
-    //     })
-    // }
+    let adddailiren = true
+    data.jd_gr.forEach(item=>{
+        if(item.dwlb=='开发企业'){
+            item.grxx.forEach(gr=>{
+                if(gr.grlb=='勘察联系人'){
+                    adddailiren = false
+                }
+            })
+        }
+    })
+    if(adddailiren){
+        data.jd_gr.forEach(item=>{
+            if(item.dwlb=='开发企业'){
+                item.grxx.push({
+                    grlb:"勘察联系人",
+                    js:'勘察联系人',
+                    zjlb:"居民身份证"
+                })
+            }
+        })
+    }
     listdata.forEach(yq=>{
         if(yq.sm.suoshu=='jd_gr'){
             yq.fzxxList.forEach(fz=>{
@@ -358,7 +371,21 @@ export let saveInfo = (data,listdata)=>{
             yq.fzxxList.forEach(fz=>{
                 if(fz.sm.suoshu=='jd_f'){
                     fz.ziduanList.forEach(ziduan=>{
-                        data.jd_f[ziduan.zdywmc] = ziduan.modelVal   
+                        if(ziduan.zdzwmc=='申请勘察时间'){
+                            data.jd_f.zhlist.forEach(zh=>{
+                                zh[ziduan.zdywmc] =  ziduan.modelVal
+                            })
+                        }else{
+                            data.jd_gr.forEach(item=>{
+                               if(item.dwlb=='开发企业') {
+                                    item.grxx.forEach(gr=>{
+                                        if(gr.grlb=='勘察联系人'){
+                                            gr[ziduan.zdywmc] =  ziduan.modelVal
+                                        }   
+                                    })
+                               }
+                            })
+                       }
                     })
                 }
                 if(fz.sm.suoshu=='zhlist'){
