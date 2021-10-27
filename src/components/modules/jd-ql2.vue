@@ -17,7 +17,7 @@
 				<template v-if="data.jd_ql.syq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.syq" :key="'index_jd_ql_syq' + index">
 						<v-card outlined>
-							<div class="del-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
+							<div class="del-btn-div" v-if="canEdit(ql)&&(isStaff=='是'||isAgent=='是'||zjrModel)">
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 							</div>
 							<v-card-text class="pa-1 pb-3 pt-1">
@@ -53,13 +53,13 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ql.gyqk == '按份共有'">
 										<bit-input
-											:disabled="!canEdit(ql)&&+ql.sfyx!=1&&!gyqkCanEdit()"
-											:required="canEdit(ql)||gyqkCanEdit()"
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1&&!gyqkCanEdit(ql)"
+											:required="canEdit(ql)||gyqkCanEdit(ql)"
 											auto-grow 
 											label="共有份额" 
 											v-model="ql.gyfe"
 											suffix="%"
-											:rules="(canEdit(ql)||gyqkCanEdit())?formRules.NOEmpty:[]"
+											:rules="(canEdit(ql)||gyqkCanEdit(ql))?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -942,14 +942,14 @@ export default {
 		},
 		//当前登录人是否是jd权利人
 		isLoginQlFn(ql){
-			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			let returnBoolean = false;
-			if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-				if(ql.grqch == grInfo.grqch&&ql.zjhm==grInfo.zjhm){
+			console.log(753753753,ql,this.grInfo)
+			if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+				if(ql.grqch == this.grInfo.grqch&&ql.zjhm==this.grInfo.zjhm){
 					returnBoolean = true;
 				}
 			}else{
-				if(ql.grqch == grInfo.dwinfo.dwqch){
+				if(ql.grqch == this.grInfo.dwinfo.dwqch){
 					returnBoolean = true;
 				}
 			}
