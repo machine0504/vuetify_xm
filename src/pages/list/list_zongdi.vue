@@ -256,7 +256,7 @@ export default {
                 justify-content:  space-evenly;
                 .card-box{
                     cursor: pointer;
-                    height: 168px;
+                    height: 208px;
                     width: 360px;
                     position: relative;
                     background: rgb(31, 112, 135);
@@ -265,7 +265,7 @@ export default {
                     overflow: hidden;
                     box-shadow: 0 3px 1px -2px rgb(0 0 0 / 20%), 0 2px 2px 0 rgb(0 0 0 / 14%), 0 1px 5px 0 rgb(0 0 0 / 12%);
                     .title-ttt{
-                        height: 60px;
+                        max-height: 100px;
                         line-height: 30px;
                         width: 100%;
                         box-sizing: border-box;
@@ -292,8 +292,8 @@ export default {
                     .zhuang-box{
                         position: absolute;
                         width: 360px;
-                        height: 168px;
-                        top: 168px;
+                        height: 208px;
+                        top: 208px;
                         left: 0px;
                         transition: all 0.5s;
                         
