@@ -46,6 +46,22 @@
                 </v-card>
             </div>
         </div>
+        <div class="modules-div">
+            <div class="bit-title"><bit-title title="幢-勘察申请"></bit-title></div>
+            <div style="margin-top: 10px;"  data.jd_f.zhlist :key="'indexjd_' + index">
+                <v-card outlined >
+                    <v-card-text class="pa-2 pb-3 pt-1">
+                        <v-row class="pa-0 ma-0">
+                            
+                           
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="申请勘察时间" v-model='data.jd_f.zhlist[0].kcsj' disabled  :today="false"></bit-date></v-col>
+                            <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="勘察联系人姓名" disabled  v-model="kcr.lh" auto-grow clearable></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" disabled  v-model="kcr.grqch" auto-grow clearable></bit-input></v-col> -->
+                     </v-row>
+                    </v-card-text>
+                </v-card>
+            </div>
+        </div>
 </v-form>
 </template>
 
@@ -79,7 +95,13 @@ export default {
 			default: () => {
 				return {};
 			}
-		}
+		},
+        kcr: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
 	},
     mounted(){
         let a  = document.querySelector('.v-input__icon--append')
