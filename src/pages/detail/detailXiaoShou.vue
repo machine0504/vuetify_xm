@@ -436,7 +436,7 @@ export default {
 				this.ywData.jd_f.zhlist.forEach(item=>{
 					Zxharr.push(item.zxh+'')
 				})
-				this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:''}).then(res=>{
+				this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
 					this.xiangguanfile = []
 					//将相同文件类型的文件链接进行合并展示
 					res.total.forEach(item=>{
@@ -675,6 +675,7 @@ export default {
 			this.ywData.jd_f.zhlist.forEach(item=>{
 				zhxarr.push(item.zxh+'')
 			})
+
 			for(let i = 0;i<zhxarr.length;i++){
                 let zhuanghao = []
 				zhuanghao.push(zhxarr[i])
@@ -711,16 +712,15 @@ export default {
 					shifoujiagehuishang = true
 				}
 			}
+
 			if(!shifoujiagehuishang){
 				this.zjlbData = this.zjlbData.filter(file=>{return file.wjmc!='价格会商结果证明材料'})
 			}
-			
-			
 		},
         
 		async jghsfujian(zxh){
 			return new Promise((reslove,reject)=>{
-                 this.$http.post('/file/get/picture/list',{zxhList:[...zxh],ywbh:''}).then(res=>{
+                 this.$http.post('/file/get/picture/list',{zxhList:[...zxh],ywbh:this.$route.query.ywbh}).then(res=>{
 					 reslove(res)
 				 })
 			})
