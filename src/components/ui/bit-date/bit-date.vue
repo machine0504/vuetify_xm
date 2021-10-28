@@ -34,6 +34,7 @@
 				locale="zh-cn"
 				:min="min"
 				:max="max"
+				:allowed-dates='allowedDates'
 				:day-format="val => {return val.split('-')[2]}"
 				@change="menu = false"
 			></v-date-picker>
@@ -108,6 +109,12 @@ export default {
 		required: {
 			type: Boolean,
 			default: false
+		},
+		allowedDates:{
+            type:Function,
+			default:(val)=>{
+				return true
+			}
 		},
 	},
 	data() {

@@ -45,10 +45,11 @@
                         </div>
 
                         <div class="modules-content" v-for='(fenzu,fenzu_index) in yq.fzxxList' :key="fenzu.fzmc+fenzu_index">
+                            <div v-if="fenzu.fzmc!=' 宗地规划方案'">
                             <div class="modules-content">
                                 <div class="bit-title"><bit-title :title="fenzu.fzmc"></bit-title></div>
                             </div>
-                            <div class="add-btn-div" v-if="fenzu.sm.add&&ymms=='项目管理'">
+                            <div class="add-btn-div" v-if="fenzu.sm.add&&ymms=='项目管理'&&ywdy.hddy.hdwzh == '首活动'">
                                 <v-btn
                                     title="添加"
                                     class="add-btn px-0"
@@ -99,6 +100,7 @@
                                             </template>
                                             <template v-if="zd.xslx == 'date'">
                                             <bit-date
+                                               
                                                 :label="zd.zdzwmc"
                                                 auto-grow
                                                 v-model="zd.modelVal"
@@ -107,6 +109,7 @@
                                                 :today="zd.sm.today"
                                                 :disabled="zd.sm.disabled"
                                                 :required='zd.sm.required'
+                                                :allowed-dates="datetestobj[zd.sm.alloweddate]"
                                             ></bit-date>
                                             </template>
                                             <template v-if="zd.xslx == 'select'">
@@ -129,6 +132,7 @@
                                     </v-row>
                                 </v-card-text>
                              </v-card>
+                             </div>
                         </div>
 					</div>
                     <!-- 附件展示框 -->
@@ -138,6 +142,16 @@
                     </div>
 				</v-tab-item>
 			</template>
+            <template v-if="ywdy.hddy.hdwzh != '首活动'&&ywdy.hddy.sjywmc!='单位管理'">
+                <v-tab href="#xiangguan"   title="相关附件">
+					<span>相关附件</span>
+			    </v-tab>
+                <v-tab-item value="xiangguan" key="xiangguan'">
+                    <div style='padding-top:10px'><v-btn @click='xiangguanshow=true'>相关文件拖曳预览</v-btn></div>
+                    <up-load :ywbh="ywbh" :uploadAble="canEdit" :zjlbData="xiangguanfujian"></up-load>
+                </v-tab-item>
+            </template>
+            
 		</v-tabs>
 
 		<!-- 按钮 -->
@@ -154,6 +168,7 @@
             </div>
         </div>
 	    <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
+        <xuanfukuang :showbox='xiangguanshow' @cancelShowfujian='xiangguanshow=false'  :imgArr='xiangguanfujian'></xuanfukuang>
 	</div>
 </v-form>
 </template>
@@ -165,7 +180,7 @@ import { nameExit } from '@/pages/apply/name';
 import { formRules } from "@/common/validate-rules.js";
 
 import { peizhi} from "./route.js";
-import { saveInfo, queryInfo } from "./savedata.js";
+import { saveInfo, queryInfo ,dateObj} from "./savedata.js";
 import addRess from "@/components/address/index.vue";
 import validateRules from '../../common/validate-rules.js';
 export default {
@@ -204,20 +219,25 @@ export default {
 
             qianZhangObj:{},
 
-            shifoushouci:[],
-
+        
             jilutab:'',
 
             showContentBox:true,
 
             fujianlist:[],
+
+            xiangguanfujian:[],
+            xiangguanshow:false,
+
+            datetestobj:dateObj,
         };
 	},
 	async mounted() {
-        console.log('这是10-19版本')
+        console.log('这是10-26版本')
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
            this.$bit.kaiqiDianZi(this.ywbh)
+           
 		 //获取片区
         await this.$http.get('/v2/business/redis/getAreaInfo').then(res=>{
             this.pianqu = res.data
@@ -305,6 +325,9 @@ export default {
                             }catch(e){
                             console.log(zd)
                             }
+                        // if(zd.sm.alloweddate=='alloweddate'){
+                        //     zd.sm.alloweddate = this.alloweddate
+                        // }
                         //如果items=[],则引入缓存里的数据字典
                         if (zd.sm.items && zd.sm.items.length == 0) {
                         //给所有字典下拉添加一个请选择的空选项
@@ -368,17 +391,7 @@ export default {
                     });
                     }
 
-                    //将整个分组进行保存
-                    if(fenzu.fzmc=='同业态信息-企业填写'){
-                    this.shifoushouci = JSON.parse(JSON.stringify(fenzu))
-                    if(this.data.hd.sjly==1){
-
-                    }else{
-                    fenzu.ziduanList =  fenzu.ziduanList.filter((element)=>{
-                            return element.zdzwmc == '是否为首次申报价格会商'
-                        })
-                    }
-                    }
+                  
                 
                 });
                 });
@@ -451,7 +464,7 @@ export default {
                         str: `保存`,
                         color: "#FF9652",
                         fn: async () => {
-                        this.saveFnTwo()
+                            this.saveFnTwo()
                         },
                     },
                     {
@@ -470,7 +483,6 @@ export default {
                             
                             saveInfo(this.data, this.tabArr);
                                 this.saveFn(async ()=>{
-                                    
                                     this.$loading.show()
                                     await this.submitFn();
                                 })
@@ -499,7 +511,37 @@ export default {
                             str: `提交管理部门`,
                             color: "#FF9652",
                             fn: async () => {
-                            await this.submitFn();
+                                if(this.ywdy.hddy.sjywmc=='进度勘察'){
+                                    let kancha = ''
+                                    this.tabArr.forEach(yq=>{
+                                        if(yq.yqbt=='进度'){
+                                            yq.fzxxList.forEach(fz=>{
+                                                fz.ziduanList.forEach(ziduan=>{
+                                                    if(ziduan.zdzwmc=='申请勘察时间'){
+                                                        kancha = ziduan.modelVal
+                                                    }
+                                                })
+                                            })
+                                        }
+                                    })
+                                    let dateTime =  new Date('2021-10-28');
+                                    let dataValue = new Date(kancha)
+                                    if((dataValue-dateTime)>86400000){
+                                        this.data.jd_f.zhlist.forEach(zh=>{
+                                            zh.kcsj	 = kancha
+                                        })
+                                        this.$loading.show()
+                                        this.saveFn(async ()=>{
+                                            this.$loading.show()
+                                            await this.submitFn();
+                                        })
+                                    }else{
+                                        this.$message.error('申请勘察时间要间隔一个工作日')
+                                    }
+                                }else{
+                                    await this.submitFn();
+                                }
+                            
                             },
                         },
                         ]
@@ -569,17 +611,18 @@ export default {
                 })
                 if(jzgcsgxkzh!=''&&jzgcsgxkzh!=null){
                         this.$http.post('/adiAllPost/dsj-zj-jzgcsgxkz',{certificatenumber:jzgcsgxkzh}).then(res=>{
+                            console.log(res)
                                 if(res.jsdw){
                                 this.tabArr.forEach(yq=>{
                                     if(yq.yqbt=='幢'){
                                     yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                                        if(zd.zdzwmc=='设计单位'){
+                                        if(zd.zdzwmc=='设计单位名称'){
                                             zd.modelVal = res.sjdw
                                         }
-                                        if(zd.zdzwmc=='施工单位'){
+                                        if(zd.zdzwmc=='施工单位名称'){
                                             zd.modelVal = res.sgdw
                                         }
-                                        if(zd.zdzwmc=='监理单位'){
+                                        if(zd.zdzwmc=='监理单位名称'){
                                             zd.modelVal = res.jldw
                                         }
                                         this.$forceUpdate();
@@ -670,32 +713,6 @@ export default {
                         })
                     }
                 }
-            }else if(zd.zdzwmc=='海绵城市规划条件'&&this.ywdy.hddy.sjywmc=='价格会商'){
-                if(zd.modelVal!='无'&&zd.modelVal!=''){
-                    this.addfujianFile('海绵城市、智慧小区、绿色生态小区等证明材料')
-                }else{
-                    let splice = true
-                    this.tabArr.forEach(yq=>{
-                        if(yq.yqbt=='项目'){
-                            yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                                if(zd.zdzwmc=='绿色节能等级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
-                                    splice = false 
-                                }
-                                if(zd.zdzwmc=='智慧小区等级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
-                                    splice = false 
-                                }
-                                if(zd.zdzwmc=='海绵城市规划条件'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
-                                    splice = false 
-                                }
-                            })
-                        }
-                    })
-                    if(splice){
-                        this.zjlbData = this.zjlbData.filter(file=>{
-                            return file.wjmc!='海绵城市、智慧小区、绿色生态小区等证明材料'
-                        })
-                    }
-                }
             }else if(zd.zdzwmc=='宗地不动产登记坐落'||zd.zdzwmc=='规划幢号'){
                 if(zd.zdzwmc=='宗地不动产登记坐落'){
                     let zongdi = $event
@@ -766,6 +783,53 @@ export default {
                     })
                 }
                 
+            }else if(zd.zdzwmc=='土地出让金'||zd.zdzwmc=='总计容建筑面积'){
+                let churangjin = ''
+                let jirong = ''
+                this.tabArr.forEach(yq=>{
+                   
+                    if(yq.yqbt=='项目'){
+                        yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                            if(zd.zdzwmc=='土地出让金'){
+                                churangjin = zd.modelVal
+                                console.log(churangjin)
+                            }
+                            if(zd.zdzwmc=='总计容建筑面积'){
+                                jirong = zd.modelVal
+                            }
+                        })
+                    }
+                   
+                })
+                if( (!isNaN(churangjin))&&(!isNaN(jirong)) ){
+                     
+                    this.tabArr.forEach(yq=>{
+                        if(yq.yqbt=='项目'){
+                            yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                                if(zd.zdzwmc=='楼面单价'){
+                                    zd.modelVal = churangjin/jirong
+                                    if(zd.modelVal==Infinity|| zd.modelVal==undefined||zd.modelVal==null){
+                                    zd.modelVal  = 0
+                                    }
+                                    this.$forceUpdate();
+                                }
+                            })
+                        }
+                       
+                    })
+                }else{
+                     this.tabArr.forEach(yq=>{
+                        if(yq.yqbt=='项目'){
+                            yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                                if(zd.zdzwmc=='楼面单价'){
+                                    zd.modelVal =0
+                                    this.$forceUpdate();
+                                }
+                            })
+                        }
+                        
+                    })
+                }
             }
             else{
                 this.tabArr.forEach(yq=>{
@@ -809,44 +873,6 @@ export default {
                 }
                 })
             }
-
-            if(zd.zdzwmc=='是否为首次申报价格会商'){
-                if(zd.modelVal=='1'){
-                    this.tabArr.forEach((yq,index)=>{
-                    if(yq.yqbt=='价格申报'){
-                        console.log(this.shifoushouci)
-                        if(yq.fzxxList[fenzu_index].ziduanList.length==1){
-                            this.shifoushouci.ziduanList.forEach(item=>{
-                                if(item.zdzwmc!='是否为首次申报价格会商'){
-                                    let zd =  JSON.parse(JSON.stringify(item))
-                                    yq.fzxxList[fenzu_index].ziduanList.push(zd)
-                                    this.tabArrCopy[index].fzxxList[2].ziduanList.push(zd)
-                                }
-                            })
-                        }
-                    }
-                    })
-                }else{
-                    this.tabArr.forEach((yq,index)=>{
-                        if(yq.yqbt=='价格申报'){
-                            this.data.jd_f.zhlist.forEach(item=>{
-                                item.sqbajmdj =''
-                                item.sqwqjmdj	 =''
-                                item.sqdjsj	 =''
-                                item.ypysmj	 =''
-                            })
-
-                            yq.fzxxList[fenzu_index].ziduanList =  yq.fzxxList[fenzu_index].ziduanList.filter((element)=>{
-                                return element.zdzwmc == '是否为首次申报价格会商'
-                            })
-                            this.tabArrCopy[index].fzxxList[2].ziduanList = this.tabArrCopy[index].fzxxList[2].ziduanList.filter((element)=>{
-                                return element.zdzwmc == '是否为首次申报价格会商'
-                            })
-                        }
-                    })
-                }
-            }
-
             if(zd.zdzwmc=='是否数字化建造试点'&&this.ywdy.hddy.sjywmc=='进度勘察'){
                 if(zd.modelVal=='1'){
                     this.addfujianFile('数字化建造试点项目证明材料及试点楼栋清单')
@@ -870,32 +896,45 @@ export default {
                     }
                 }
             }
-
             if(zd.zdzwmc=='智慧工地星级'&&this.ywdy.hddy.sjywmc=='进度勘察'){
                 console.log(zd.modelVal)
                 if(zd.modelVal=='三星'){
                     this.addfujianFile('三星级智慧工地证明材料及楼栋清单')
                 }else{
-                    // let splice = true
-                    // this.tabArr.forEach(yq=>{
-                    //     if(yq.yqbt=='幢'){
-                    //         yq.fzxxList.forEach(fz=>{
-                    //            fz.ziduanList.forEach(zd=>{
-                    //                 if(zd.zdzwmc=='智慧工地星级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
-                    //                   splice = false 
-                    //                 }
-                    //            })
-                    //         })
-                    //     }
-                    // })
-                    // if(splice){
-                        this.zjlbData = this.zjlbData.filter(file=>{
-                            return file.wjmc!='三星级智慧工地证明材料及楼栋清单'
-                        })
-                    //}
+                    
+                    this.zjlbData = this.zjlbData.filter(file=>{
+                        return file.wjmc!='三星级智慧工地证明材料及楼栋清单'
+                    })
+                    
                 }
             }
-
+            if(zd.zdzwmc=='海绵城市规划条件'&&this.ywdy.hddy.sjywmc=='价格会商'){
+                if(zd.modelVal=='1'){
+                    this.addfujianFile('海绵城市、智慧小区、绿色生态小区等证明材料')
+                }else{
+                    let splice = true
+                    this.tabArr.forEach(yq=>{
+                        if(yq.yqbt=='项目'){
+                            yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                                if(zd.zdzwmc=='智慧小区等级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+                                    splice = false 
+                                }
+                                if(zd.zdzwmc=='是否为绿色生态小区'){
+                                    console.log(zd.modelVal)
+                                }
+                                if(zd.zdzwmc=='是否为绿色生态小区'&&zd.modelVal=='1'){
+                                    splice = false 
+                                }
+                            })
+                        }
+                    })
+                    if(splice){
+                        this.zjlbData = this.zjlbData.filter(file=>{
+                            return file.wjmc!='海绵城市、智慧小区、绿色生态小区等证明材料'
+                        })
+                    }
+                }
+            }
             if(zd.zdzwmc=='智慧小区等级'&&this.ywdy.hddy.sjywmc=='价格会商'){
                 if(zd.modelVal!='无'){
                     this.addfujianFile('海绵城市、智慧小区、绿色生态小区等证明材料')
@@ -904,13 +943,35 @@ export default {
                     this.tabArr.forEach(yq=>{
                         if(yq.yqbt=='项目'){
                             yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                                if(zd.zdzwmc=='绿色节能等级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+                              
+                                if(zd.zdzwmc=='是否为绿色生态小区'&&zd.modelVal=='1'){
                                     splice = false 
                                 }
+                                if(zd.zdzwmc=='海绵城市规划条件'&&zd.modelVal=='1'){
+                                    splice = false 
+                                }
+                            })
+                        }
+                    })
+                    if(splice){
+                        this.zjlbData = this.zjlbData.filter(file=>{
+                            return file.wjmc!='海绵城市、智慧小区、绿色生态小区等证明材料'
+                        })
+                    }
+                }
+            }
+            if(zd.zdzwmc=='是否为绿色生态小区'&&this.ywdy.hddy.sjywmc=='价格会商'){
+                if(zd.modelVal=='1'){
+                    this.addfujianFile('海绵城市、智慧小区、绿色生态小区等证明材料')
+                }else{
+                    let splice = true
+                    this.tabArr.forEach(yq=>{
+                        if(yq.yqbt=='项目'){
+                            yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
                                 if(zd.zdzwmc=='智慧小区等级'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
                                     splice = false 
                                 }
-                                if(zd.zdzwmc=='海绵城市规划条件'&&zd.modelVal!='无'&&zd.modelVal!=''&&zd.modelVal!=null){
+                                if(zd.zdzwmc=='海绵城市规划条件'&&zd.modelVal=='1'){
                                     splice = false 
                                 }
                             })
@@ -996,28 +1057,44 @@ export default {
                                         '装配式建筑投资额证明材料（监理、开发企业、供应商三方盖章）',
                                         '数字化建造试点项目证明材料及试点楼栋清单',
                                         '三星级智慧工地证明材料及楼栋清单',
-                                        '海绵城市、智慧小区、绿色生态小区等证明材料'
+                                        '海绵城市、智慧小区、绿色生态小区等证明材料',
+                                        '楼栋图片'
                                        ]
                     if(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察'){
                         //再根据业务数据来进行一次筛选
-                        if(this.data.jd_f.lsjndj!='无'||this.data.jd_f.zhxqdj>0||this.data.jd_f.hmcsghtj!=''){
+                        if(this.data.jd_f.zhxqdj>0||this.data.jd_f.hmcsghtj=='是'||this.data.jd_f.xmsflsstxq=='是'){
                             ywshFilename.splice( ywshFilename.indexOf( '海绵城市、智慧小区、绿色生态小区等证明材料' ), 1 )
                         }
 
                         this.data.jd_f.zhlist.forEach(zh=>{
                             //任何一幢的装配式建筑比例大于0就要上传
                             if(zh.zpsjzbl>0){
-                                  ywshFilename.splice( ywshFilename.indexOf( '装配式建筑商品房项目证明材料' ), 1 );
-                                  ywshFilename.splice( ywshFilename.indexOf( '装配式建筑投资额证明材料（监理、开发企业、供应商三方盖章）' ), 1 );
+                                let indexone = ywshFilename.indexOf( '装配式建筑商品房项目证明材料' )
+                                if(indexone>=0){
+                                    ywshFilename.splice( indexone, 1 );
+                                }
+                                let indextwo =  ywshFilename.indexOf( '装配式建筑投资额证明材料（监理、开发企业、供应商三方盖章）' )
+                                if(indextwo>=0){
+                                    ywshFilename.splice(indextwo , 1 );
+                                }
                             } 
                             if(zh.sfszhjzsd==1){
-                                   ywshFilename.splice( ywshFilename.indexOf( '数字化建造试点项目证明材料及试点楼栋清单' ), 1 );
+                                let indexone =  ywshFilename.indexOf( '数字化建造试点项目证明材料及试点楼栋清单' )
+                                
+                                if(indexone>=0){
+                                    ywshFilename.splice( indexone, 1 );
+                                }
                             }
                             if(zh.zhgdxj=='三星'){
-                                   ywshFilename.splice( ywshFilename.indexOf( '三星级智慧工地证明材料及楼栋清单' ), 1 );
+                                let indexone =  ywshFilename.indexOf( '三星级智慧工地证明材料及楼栋清单' )
+                                if(indexone>=0){
+                                    ywshFilename.splice( indexone, 1 );
+                                }
+                            
+                                
                             }
                         })
-         
+                      
                         this.zjlbData =  this.zjlbData.filter(filelist=>{
                             return ywshFilename.indexOf(filelist.wjmc)<0
                         })
@@ -1028,27 +1105,31 @@ export default {
                     }
                 });
             }else{
+                let fujiancesh= []
+                fujiancesh = await this.$api.getZjList({ ywbh: this.$route.query.ywbh })
+                this.zjlbData = fujiancesh.total
                 let Zxharr = []
                 this.data.jd_f.zhlist.forEach(item=>{
                     Zxharr.push(item.zxh+'')
                 })
-                this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:''}).then(res=>{
-                    this.zjlbData = []
+                this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
+                    console.log(JSON.stringify(res))
+                    this.xiangguanfujian = []
                     //将相同文件类型的文件链接进行合并展示
                     res.total.forEach(item=>{
                         let tianjia = true
-                        if(this.zjlbData.length>0){
-                        this.zjlbData.forEach(img=>{
+                        if(this.xiangguanfujian.length>0){
+                        this.xiangguanfujian.forEach(img=>{
                             if(img.wjmc==item.wjmc){
                             img.uploadList = [...img.uploadList,...item.uploadList]
                             tianjia = false
                             }
                         })
                         if(tianjia){
-                            this.zjlbData.push(JSON.parse(JSON.stringify(item)))
+                            this.xiangguanfujian.push(JSON.parse(JSON.stringify(item)))
                         }
                         }else{
-                            this.zjlbData.push(item)
+                            this.xiangguanfujian.push(item)
                         }
                     })
                     if (callback) {
@@ -1121,7 +1202,7 @@ export default {
                 return false
             }
             //将要签字的业务显示在印章管理员的页面
-            
+            this.$loading.show()
             await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
             await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
             let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
@@ -1231,7 +1312,7 @@ export default {
                 console.log( this.zjlbData)
                 let  fujianvalidate = true
                      this.zjlbData.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'){
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他'){
                             fujianvalidate = false
                         }
                     })
@@ -1253,6 +1334,30 @@ export default {
                     }
                 }
             })
+        },
+
+        //允许的日期
+        alloweddate : val => {
+          let dateTime =  new Date();
+          let dataValue = new Date(val)
+          
+          if(dateTime.getDay()==6){
+              if((dataValue-dateTime)>172800000){
+                if(dataValue.getDay()==6||dataValue.getDay()==0){
+                    return false
+                }else{
+                    return true
+                }
+              }
+          }else{
+            if((dataValue-dateTime)>86400000) {
+              if(dataValue.getDay()==6||dataValue.getDay()==0){
+                  return false
+              }else{
+                  return true
+              }
+            }
+          }
         },
        
         

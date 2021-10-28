@@ -23,7 +23,7 @@
 					<v-tab :value="11">12.物业服务</v-tab>
 					<v-tab :value="12">13.预售行为承诺</v-tab>
 					<v-tab :value="13">14.附件</v-tab>
-					
+					<v-tab v-if="ywdy.hddy.hdwzh != '首活动'" :value="14">15.相关附件</v-tab>
 				</v-tabs>
 			</div>
 		</div>
@@ -67,7 +67,7 @@
 			</div>
 			<!-- 进度 -->
 			<div class="pa-2 paddingbox" v-show="Step == 5">
-				<jingdu :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit'></jingdu>
+				<jingdu :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :kcr='kcr' :canEdit='canEdit'></jingdu>
 			</div>
 		      <!-- 价格备案情况 -->
 			<div class="pa-4 paddingbox" v-show="Step == 6">
@@ -79,7 +79,7 @@
 			 </div>
 			<!-- 6.销售计划 -->
 			<div class="pa-4 paddingbox" v-show="Step == 8">
-				<cqxsfa ref="xiaoshou"  @zhdjdydm='zhuangadd' @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
+				<cqxsfa ref="xiaoshou" :jiagehuishangzhuang='jiagehuishangzhuang'  @zhdjdydm='zhuangadd' @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
 			</div>
 
 			<!-- 7.抵押 -->
@@ -144,6 +144,13 @@
 				</template>
 			</div>
 
+			<div class="pa-2 paddingbox" v-show="Step == 14">
+				<template v-if='zjlbData.length>0'>
+					<div style='padding-top:10px'><v-btn @click='xiangguanshow=true'>相关文件拖曳预览</v-btn></div>
+					<up-load :ywbh="ywbh" :zjlbData="xiangguanfile"></up-load>
+				</template>
+			</div>
+
 
 		<div class="classbts" v-if='canEdit'>
 			<div class="btn-div">
@@ -162,6 +169,7 @@
 		</div>
 	<!-- 附件悬浮框 -->
     <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
+	<xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='xiangguanshow=false'  :imgArr='xiangguanfile'></xuanfukuang>
 </div>
 
 
@@ -213,6 +221,7 @@ export default {
 			fzr:{
 				grlb:"项目负责人",
 			},
+			kcr:{},
 			kaifaqiye:{},
 
 			//销售方案需要的对象
@@ -244,10 +253,14 @@ export default {
 			canEdit:true,
 
 			fujianshowbox:false,
+			xiangguanshow:false,
+			xiangguanfile:[],
 
 			qianZhangObj:{},
 
 			daixiaofujian:{},
+
+			jiagehuishangzhuang:[],
 		}
 	},
 	async mounted(){
@@ -304,6 +317,9 @@ export default {
 									if(itemt.grlb == '项目负责人'){
 										showfzr = true
 										this.fzr = itemt}
+									if(itemt.grlb == '勘察联系人'){
+                                        this.kcr = itemt
+									}
 								})
 							}else{
 								this.kaifaqiye.grxx = []
@@ -368,7 +384,7 @@ export default {
 			})
 		},
 		//获取附件列表
-		getfujian(){
+		async getfujian(){
 			if(this.ywdy.hddy.hdwzh == "首活动"){
 				this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
 					this.zjlbData = res.total; 
@@ -413,27 +429,30 @@ export default {
 				
 				});
 			}else{
+				let fujiancesh= []
+                fujiancesh = await this.$api.getZjList({ ywbh: this.$route.query.ywbh })
+                this.zjlbData = fujiancesh.total
 				let Zxharr = []
 				this.ywData.jd_f.zhlist.forEach(item=>{
 					Zxharr.push(item.zxh+'')
 				})
 				this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:''}).then(res=>{
-					this.zjlbData = []
+					this.xiangguanfile = []
 					//将相同文件类型的文件链接进行合并展示
 					res.total.forEach(item=>{
 						let tianjia = true
-						if(this.zjlbData.length>0){
-						this.zjlbData.forEach(img=>{
+						if(this.xiangguanfile.length>0){
+						this.xiangguanfile.forEach(img=>{
 							if(img.wjmc==item.wjmc){
 								img.uploadList = [...img.uploadList,...item.uploadList]
 								tianjia = false
 							}
 						})
 						if(tianjia){
-							this.zjlbData.push(JSON.parse(JSON.stringify(item)))
+							this.xiangguanfile.push(JSON.parse(JSON.stringify(item)))
 						}
 						}else{
-							this.zjlbData.push(item)
+							this.xiangguanfile.push(item)
 						}
 					})
 				})
@@ -617,7 +636,7 @@ export default {
             return new Promise((resolve,reject)=>{
                 let  fujianvalidate = true
                      this.zjlbData.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'){
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他'){
                             fujianvalidate = false
                         }
                     })
@@ -650,6 +669,7 @@ export default {
 		//获取是否需要上传价格会商状态接口
 		async getjghsfujian(){
             let zhxarr = []
+			 this.jiagehuishangzhuang = []
 			//如果有幢的价格会商没有做则不筛掉附件
 			let shifoujiagehuishang = false
 			this.ywData.jd_f.zhlist.forEach(item=>{
@@ -682,19 +702,19 @@ export default {
                        if(file.uploadList.length>0){
 						   //有价格会商的证明材料
 						   wenjianxianshi = true
+						   this.jiagehuishangzhuang.push(zhxarr[i])
 					   }
 					}
 				})
 				//当有幢没有价格会商材料时
 				if(!wenjianxianshi){
 					shifoujiagehuishang = true
-					
 				}
 			}
 			if(!shifoujiagehuishang){
 				this.zjlbData = this.zjlbData.filter(file=>{return file.wjmc!='价格会商结果证明材料'})
-					
 			}
+			
 			
 		},
         

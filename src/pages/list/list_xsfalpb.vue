@@ -92,7 +92,7 @@ export default {
         return{
               headers : [
 				{ text: '项目名称', align: 'center', value: 'xmmc' },
-                { text: '宗地名称', align: 'center', value: 'dkmc' },
+                { text: '宗地不动产权证号码', align: 'center', value: 'tdsyzh' },
 				{ text: '宗地坐落', align: 'center', value: 'xmzl' },
 				{ text: '幢操作', align: 'center nowrap', value: 'select', width: '25%', }
 			],
@@ -121,7 +121,7 @@ export default {
             jdck:['sgxkzh','ghxkzh','yjcs','sjdw','sfcpzfjf','zpsjzbl','sgdw','jldw','zl','ssxmqs','yjcs','xcqksm','dqgcxxjd',
             'jzwjbjg','kgrq','kprq','jgrq','jfsj','kcsj'],
             
-            jghsjsxm:['hmcsghtj','sfszhjzsd','zhxqdj','zpsjzbl','sjly'],
+            jghsjsxm:['hmcsghtj','sfszhjzsd','zhxqdj','zpsjzbl','sjly','xmsflsstxq'],
 
             jsxm:['kgrq','mqzjqs','jgrq'],
            
