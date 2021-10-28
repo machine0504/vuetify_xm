@@ -17,7 +17,7 @@
 				        <bit-input
 				          auto-grow
 				          label="自来水用户号"
-				          :disabled="canEdit()"
+				          :disabled="!canEdit()"
 				          v-model="water.accountNo"
 									@change="changeFn(water)"
 									@blur="blurFn(water)"
@@ -48,7 +48,7 @@
 				        <bit-input
 				          auto-grow
 				          label="供电用户号"
-				          :disabled="canEdit()"
+				          :disabled="!canEdit()"
 				          v-model="electricity.accountNo"
 				    			@change="changeFn(electricity)"
 									@blur="blurFn(electricity)"
