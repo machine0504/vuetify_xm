@@ -46,7 +46,7 @@
                 </v-card>
             </div>
         </div>
-        <div class="modules-div">
+        <div class="modules-div" v-if='false'>
             <div class="bit-title"><bit-title title="幢-勘察申请"></bit-title></div>
             <div style="margin-top: 10px;"  data.jd_f.zhlist :key="'indexjd_' + index">
                 <v-card outlined >
