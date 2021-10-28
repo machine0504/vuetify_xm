@@ -67,7 +67,7 @@
 			</div>
 			<!-- 进度 -->
 			<div class="pa-2 paddingbox" v-show="Step == 5">
-				<jingdu :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit'></jingdu>
+				<jingdu :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :kcr='kcr' :canEdit='canEdit'></jingdu>
 			</div>
 		      <!-- 价格备案情况 -->
 			<div class="pa-4 paddingbox" v-show="Step == 6">
@@ -221,6 +221,7 @@ export default {
 			fzr:{
 				grlb:"项目负责人",
 			},
+			kcr:{},
 			kaifaqiye:{},
 
 			//销售方案需要的对象
@@ -316,6 +317,9 @@ export default {
 									if(itemt.grlb == '项目负责人'){
 										showfzr = true
 										this.fzr = itemt}
+									if(itemt.grlb == '勘察联系人'){
+                                        this.kcr = itemt
+									}
 								})
 							}else{
 								this.kaifaqiye.grxx = []

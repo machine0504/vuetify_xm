@@ -783,6 +783,53 @@ export default {
                     })
                 }
                 
+            }else if(zd.zdzwmc=='土地出让金'||zd.zdzwmc=='总计容建筑面积'){
+                let churangjin = ''
+                let jirong = ''
+                this.tabArr.forEach(yq=>{
+                   
+                    if(yq.yqbt=='项目'){
+                        yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                            if(zd.zdzwmc=='土地出让金'){
+                                churangjin = zd.modelVal
+                                console.log(churangjin)
+                            }
+                            if(zd.zdzwmc=='总计容建筑面积'){
+                                jirong = zd.modelVal
+                            }
+                        })
+                    }
+                   
+                })
+                if( (!isNaN(churangjin))&&(!isNaN(jirong)) ){
+                     
+                    this.tabArr.forEach(yq=>{
+                        if(yq.yqbt=='项目'){
+                            yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                                if(zd.zdzwmc=='楼面单价'){
+                                    zd.modelVal = churangjin/jirong
+                                    if(zd.modelVal==Infinity|| zd.modelVal==undefined||zd.modelVal==null){
+                                    zd.modelVal  = 0
+                                    }
+                                    this.$forceUpdate();
+                                }
+                            })
+                        }
+                       
+                    })
+                }else{
+                     this.tabArr.forEach(yq=>{
+                        if(yq.yqbt=='项目'){
+                            yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                                if(zd.zdzwmc=='楼面单价'){
+                                    zd.modelVal =0
+                                    this.$forceUpdate();
+                                }
+                            })
+                        }
+                        
+                    })
+                }
             }
             else{
                 this.tabArr.forEach(yq=>{
@@ -1015,7 +1062,7 @@ export default {
                                        ]
                     if(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察'){
                         //再根据业务数据来进行一次筛选
-                        if(this.data.jd_f.zhxqdj>0||this.data.jd_f.hmcsghtj=='是'||this.data.jd_f.sflsstxq=='是'){
+                        if(this.data.jd_f.zhxqdj>0||this.data.jd_f.hmcsghtj=='是'||this.data.jd_f.xmsflsstxq=='是'){
                             ywshFilename.splice( ywshFilename.indexOf( '海绵城市、智慧小区、绿色生态小区等证明材料' ), 1 )
                         }
 

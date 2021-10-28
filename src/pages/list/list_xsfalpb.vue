@@ -121,7 +121,7 @@ export default {
             jdck:['sgxkzh','ghxkzh','yjcs','sjdw','sfcpzfjf','zpsjzbl','sgdw','jldw','zl','ssxmqs','yjcs','xcqksm','dqgcxxjd',
             'jzwjbjg','kgrq','kprq','jgrq','jfsj','kcsj'],
             
-            jghsjsxm:['hmcsghtj','sfszhjzsd','zhxqdj','zpsjzbl','sjly'],
+            jghsjsxm:['hmcsghtj','sfszhjzsd','zhxqdj','zpsjzbl','sjly','xmsflsstxq'],
 
             jsxm:['kgrq','mqzjqs','jgrq'],
            
