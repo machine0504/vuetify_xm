@@ -8,6 +8,8 @@
             outlined
             dense
             v-model="qzh"
+            hint="例如:苏(2021)盐城市不动产权第00001号"
+            persistent-hint
           ></v-text-field>
         </v-col>
         <v-col cols="12" sm="6" md="4">

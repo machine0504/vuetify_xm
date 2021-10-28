@@ -10,6 +10,7 @@
             color="#9575cd"
             :rules="Namerules"
             v-model="grqch"
+            data-cy="grqch"
           ></v-text-field>
         </v-col>
         <!-- <v-col cols="12" sm="6">
@@ -35,6 +36,7 @@
             :rules="Idrules"
             @change="IdcardTest"
             v-model="Idcard"
+            data-cy="Idcard"
           ></v-text-field>
         </v-col>
         <v-col cols="12" sm="6">
@@ -47,6 +49,7 @@
             :counter="11"
             :rules="Mobilerules"
             v-model="lxdh"
+            data-cy="lxdh"
           ></v-text-field>
         </v-col>
         <v-col cols="12" sm="6" style="display:flex" v-if="sfsmrz!=0">
@@ -79,6 +82,7 @@
             color="#9575cd"
             :rules="Wxnorules"
             v-model="wxno"
+            data-cy="wxno"
           ></v-text-field>
         </v-col>
         <v-col cols="12" sm="6">
@@ -91,6 +95,7 @@
             :rules="Lxdzrules"
             auto-grow
             rows="1"
+            data-cy="dz"
           ></v-textarea>
         </v-col>
         <v-col cols="12" sm="6">
@@ -105,12 +110,13 @@
             :type="pasShow ? 'text' : 'password'"
             @click:append="pasShow = !pasShow"
             v-model="dlmm"
+            data-cy="dlmm"
           ></v-text-field>
         </v-col>
       </v-row>
 
       <v-row justify="center" align="center">
-        <v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意注册相关协议']" required color="green">
+        <v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意注册相关协议']" required color="green" data-cy="check">
           <template v-slot:label>
             <div @click.stop>
               是否同意?
@@ -121,7 +127,7 @@
       </v-row>
     </v-form>
     <v-row justify="center">
-      <v-btn v-if="sfsmrz==0" class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage2">
+      <v-btn v-if="sfsmrz==0" class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage2" data-cy="register">
         注册
       </v-btn>
       <v-btn v-else class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">
