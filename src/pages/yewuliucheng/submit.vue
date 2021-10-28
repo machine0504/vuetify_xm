@@ -41,21 +41,21 @@
                            item-value="dicvalue" 
                            v-model="sjly"></bit-select>
                         <bit-input
-                            v-if='sjly==1'
+                            v-if='sjly==0'
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="上期备案建面单价"
                             v-model="sqbajmdj"
                         ></bit-input>
                         <bit-input
-                            v-if='sjly==1'
+                            v-if='sjly==0'
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="上期网签建面单价"
                             v-model="sqwqjmdj"
                         ></bit-input>
                           <bit-date
-                            v-if='sjly==1'
+                            v-if='sjly==0'
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="上期定价时间"
@@ -64,7 +64,7 @@
                             :today="false"
                         ></bit-date>
                          <bit-input
-                             v-if='sjly==1'
+                             v-if='sjly==0'
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="已批预售面积"
