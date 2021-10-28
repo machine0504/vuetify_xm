@@ -51,7 +51,7 @@ let storageXzqhVersion  = storage.getItem('xzqhVersion')?storage.getItem('xzqhVe
 //路由拦截 跳转之前
 router.beforeEach(async (to, from, next)=>{
 	//sm2 公钥获取 只有重庆
-	if(!storage.getItem('sm2Pubkey')&&window.baseConfig.versionType.indexOf('重庆')!=-1){
+	if(!sessionStorage.getItem('sm2Pubkey')&&window.baseConfig.versionType.indexOf('重庆')!=-1){
 		await Vue.prototype.$http.post('/sys/login/getSm2PublicKey',{}, {errorHandle:false}).then(async res => {
 			Vue.prototype.$bit.session.setItem('sm2Pubkey', res);
 		})
