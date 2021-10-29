@@ -22,6 +22,10 @@
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
 					<span style="width: 0 !important;"></span>
+					<!-- <v-btn v-if='isChongQing'    class="ml-1 l0" color="error" @click="deleteyw(item)">
+					退回
+					<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+					</v-btn> -->
 					<v-btn v-if='isChongQing||isTongLing'    class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="qianzi(item)">
 					签章
 					<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
@@ -125,6 +129,13 @@ export default {
 		async isfinsh(callback,ywbh){
             
 		},
+		//删除所有的签名签章业务
+		deleteyw(item){
+			 this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:item.ywbh}).then(res=>{
+				 this.$message.success('退回成功')
+			 })
+		},
+		//开始发起签章任务
 		async qianzi(item){
 			
 			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:item.ywbh})
