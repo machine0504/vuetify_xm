@@ -1,5 +1,8 @@
 <template>
-<v-form ref="form_dtyq" lazy-validation v-show='showContentBox'>
+<v-form ref="form_dtyq" lazy-validation >
+    <!-- 渲染时隐藏tabs跳转循环动画 -->
+    <div class='dingge' v-if="dingge"></div>
+
 	<div class="page-zjjg" ref="pageZjjg" v-if="!ifShow">
 		<v-tabs
 			v-model="tab"
@@ -155,7 +158,7 @@
 		</v-tabs>
 
 		<!-- 按钮 -->
-        <div v-if='canEdit'>
+        <div v-if="ywdy.hddy.hdwzh == '首活动'">
             <bit-tip :tip="btnType.tip" center></bit-tip>
             <div class='btn-box'>
                 <v-btn v-for="(btn, index) in btnType.btns"  
@@ -222,7 +225,7 @@ export default {
         
             jilutab:'',
 
-            showContentBox:true,
+           
 
             fujianlist:[],
 
@@ -230,6 +233,8 @@ export default {
             xiangguanshow:false,
 
             datetestobj:dateObj,
+
+            dingge:true,
         };
 	},
 	async mounted() {
@@ -285,7 +290,9 @@ export default {
                 this.selectYwxl = this.ywdy.ywdy.ywdyxh;
                 if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
                     this.canEdit = true;
-                
+                    if(this.qianZhangObj.status=='1'||this.qianZhangObj.status=='2'){
+                        this.canEdit = false;
+                    }
                     this.ssqcanEdit = !(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察')
                 } else {
                     this.canEdit = false;
@@ -299,7 +306,7 @@ export default {
         },
         //获取动态页签
         getdayq(callback) {
-            this.ifShow = true;
+            
             this.$loading.show();
             this.$api.getDtyq({ ymly: this.dtyqRt }).then((res) => {
                 this.ymms = res.ymms
@@ -371,22 +378,25 @@ export default {
                             }else{
                             if(zd.sm.disabled == "!canEdit"){
                                 zd.sm.disabled = !this.canEdit;
+                                if(zd.zdzwmc=='申请勘察时间'&&this.ywdy.hddy.hdwzh == "首活动"){
+                                    zd.sm.disabled = false
+                                }
                             }else{
                                 zd.sm.disabled = true;
                             }
                             }
                             if(this.ywdy.hddy.sjywmc=='项目管理|宗地新建'){
-                            if(yq.yqbt=='开发企业'||yq.yqbt=='项目'){
-                                zd.sm.disabled = true;
-                            }
+                                if(yq.yqbt=='开发企业'||yq.yqbt=='项目'){
+                                    zd.sm.disabled = true;
+                                }
                             }
                             if(this.ywdy.hddy.sjywmc=='项目管理|幢新建'){
-                            if(yq.yqbt=='开发企业'||yq.yqbt=='项目'||yq.yqbt=='宗地'){
-                                zd.sm.disabled = true;
-                            }
+                                if(yq.yqbt=='开发企业'||yq.yqbt=='项目'||yq.yqbt=='宗地'){
+                                    zd.sm.disabled = true;
+                                }
                             }
                         }catch(e){
-                        console.log(zd)
+                            console.log(zd)
                         }
                     });
                     }
@@ -571,14 +581,16 @@ export default {
                         this.tab = this.tabArr[count].yqbt+'tab';
                     }catch(e){
                         clearInterval(timertttt);
-                        this.showContentBox = true
+                       
+                        this.dingge = false
                         await this.$loading.hide();
                         this.hiddenLoadFn(false);
                     }
                     if (count <=0) {
                         clearInterval(timertttt);
                         this.tab = this.jilutab
-                        this.showContentBox = true
+                        this.dingge = false
+                       
                         await this.$loading.hide();
                         this.hiddenLoadFn(false);
                     }
@@ -1007,6 +1019,7 @@ export default {
         },
         //获取附件列表
         async getfujian(callback) {
+          
             if(this.ywdy.hddy.hdwzh == "首活动"||this.ywdy.hddy.sjywmc=='单位管理'){
                 //如果是进度勘察或者价格会商需要先调用接口查询是否在其他业务上传过相同数据
                 let fujian = []
@@ -1034,6 +1047,7 @@ export default {
                     })
                     
                 }
+                this.$loading.show()
                 await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
                     //添加一个附件筛选数组
                     let shaixuan = []
@@ -1099,19 +1113,21 @@ export default {
                             return ywshFilename.indexOf(filelist.wjmc)<0
                         })
                     }
-                   
+                    this.$loading.show()
                     if (callback) {
                         callback();
                     }
                 });
             }else{
                 let fujiancesh= []
+                 this.$loading.show()
                 fujiancesh = await this.$api.getZjList({ ywbh: this.$route.query.ywbh })
                 this.zjlbData = fujiancesh.total
                 let Zxharr = []
                 this.data.jd_f.zhlist.forEach(item=>{
                     Zxharr.push(item.zxh+'')
                 })
+                 this.$loading.show()
                 this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
                     console.log(JSON.stringify(res))
                     this.xiangguanfujian = []
@@ -1169,8 +1185,7 @@ export default {
             }
             await this.saveFn(async ()=>{
                 this.$loading.show()
-                this.showContentBox = false
-                //这里是让页面先进行渲染出来
+               
                 this.ifShow = true
                 this.data = {}
                 this.tabArr  = JSON.parse(JSON.stringify(this.tabArrCopy ))
@@ -1182,6 +1197,7 @@ export default {
         },
         //保存数据
         async saveFn(callback) {
+            this.dingge = true
             this.$loading.show()
             await this.$api.saveData(this.data).then((res) => {
                 this.$message.success('保存成功')
@@ -1192,6 +1208,7 @@ export default {
         },
         //要签字的提交管理部门
         async submitFn() {
+            this.dingge = false
             if(!this.$refs.form_dtyq.validate()){
                 this.$message.error('请将信息填写完整')
                 return false
@@ -1231,7 +1248,7 @@ export default {
         },
         //不需要签字的提交管理部门
         async submitFnNoSign(){
-            
+            this.dingge = false
             if(!this.$refs.form_dtyq.validate()){
                 this.$message.error('请将信息填写完整')
                 return false
@@ -1444,5 +1461,14 @@ export default {
     justify-content: center;
     align-items: center;
     border-top: 1px solid rgba(0, 0, 0, 0.02);
+}
+.dingge{
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    left: 0px;
+    top:0px;
+    background: #fff;
+    z-index:1000;
 }
 </style>
