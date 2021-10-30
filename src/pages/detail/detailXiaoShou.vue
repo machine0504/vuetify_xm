@@ -67,7 +67,7 @@
 			</div>
 			<!-- 进度 -->
 			<div class="pa-2 paddingbox" v-show="Step == 5">
-				<jingdu :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit'></jingdu>
+				<jingdu :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :kcr='kcr' :canEdit='canEdit'></jingdu>
 			</div>
 		      <!-- 价格备案情况 -->
 			<div class="pa-4 paddingbox" v-show="Step == 6">
@@ -221,6 +221,7 @@ export default {
 			fzr:{
 				grlb:"项目负责人",
 			},
+			kcr:{},
 			kaifaqiye:{},
 
 			//销售方案需要的对象
@@ -316,6 +317,9 @@ export default {
 									if(itemt.grlb == '项目负责人'){
 										showfzr = true
 										this.fzr = itemt}
+									if(itemt.grlb == '勘察联系人'){
+                                        this.kcr = itemt
+									}
 								})
 							}else{
 								this.kaifaqiye.grxx = []
@@ -432,7 +436,7 @@ export default {
 				this.ywData.jd_f.zhlist.forEach(item=>{
 					Zxharr.push(item.zxh+'')
 				})
-				this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:''}).then(res=>{
+				this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
 					this.xiangguanfile = []
 					//将相同文件类型的文件链接进行合并展示
 					res.total.forEach(item=>{
@@ -671,6 +675,7 @@ export default {
 			this.ywData.jd_f.zhlist.forEach(item=>{
 				zhxarr.push(item.zxh+'')
 			})
+
 			for(let i = 0;i<zhxarr.length;i++){
                 let zhuanghao = []
 				zhuanghao.push(zhxarr[i])
@@ -707,16 +712,15 @@ export default {
 					shifoujiagehuishang = true
 				}
 			}
+
 			if(!shifoujiagehuishang){
 				this.zjlbData = this.zjlbData.filter(file=>{return file.wjmc!='价格会商结果证明材料'})
 			}
-			
-			
 		},
         
 		async jghsfujian(zxh){
 			return new Promise((reslove,reject)=>{
-                 this.$http.post('/file/get/picture/list',{zxhList:[...zxh],ywbh:''}).then(res=>{
+                 this.$http.post('/file/get/picture/list',{zxhList:[...zxh],ywbh:this.$route.query.ywbh}).then(res=>{
 					 reslove(res)
 				 })
 			})

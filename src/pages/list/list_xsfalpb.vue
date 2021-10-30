@@ -14,7 +14,7 @@
             <div class='scroll-xiangmu' v-if='!showtable' ref='scroll'>
                 <div class='xiangmu-box'>
                     <div class='card-box'  v-for='(item,index) in listData' :key="'index_zongdi' + index">
-                        <div class='title-ttt'>建设项目名称: {{item.jsydghxmmc}}({{item.jsydghxkzh}})</div>
+                        <div class='title-ttt'>建设项目名称: <span style="font-size:16px">{{item.jsydghxmmc}}({{item.jsydghxkzh}})</span></div>
                         <div class='content-text'>现有宗地数:<span style='margin-right:5px'></span>{{item.zd.length}}</div>
                         <div class='content-button'>
                             <v-btn class=" mt-1" color="primary" @click.stop='jiagehuishang(item)'>
@@ -121,7 +121,7 @@ export default {
             jdck:['sgxkzh','ghxkzh','yjcs','sjdw','sfcpzfjf','zpsjzbl','sgdw','jldw','zl','ssxmqs','yjcs','xcqksm','dqgcxxjd',
             'jzwjbjg','kgrq','kprq','jgrq','jfsj','kcsj'],
             
-            jghsjsxm:['hmcsghtj','sfszhjzsd','zhxqdj','zpsjzbl','sjly'],
+            jghsjsxm:['hmcsghtj','sfszhjzsd','zhxqdj','zpsjzbl','sjly','xmsflsstxq'],
 
             jsxm:['kgrq','mqzjqs','jgrq'],
            
@@ -318,28 +318,25 @@ export default {
                     overflow: hidden;
                     box-shadow: 0 3px 1px -2px rgb(0 0 0 / 20%), 0 2px 2px 0 rgb(0 0 0 / 14%), 0 1px 5px 0 rgb(0 0 0 / 12%);
                     .title-ttt{
-                        height: 66px;
+                        height: 99px;
                         line-height: 26px;
                         width: 100%;
                         box-sizing: border-box;
                         padding: 16px;
                         color:#fff;
                         font-size: 18px;
-                        span{
-                            float: right;
-                            font-size: 12px;
-                        }
+                      
                     }
-                    .content-text{
-                        padding-left: 16px;
+                   .content-text{
+                        padding-left: 20px;
                         color:#fff;
-                        height: 40px;
+                        height: 20px;
                         font-size: 14px;
                     }
                     .content-button{
                         padding-left: 16px;
-                        height: 56px;
-                    }
+                        height: 40px;
+                    }     
                    
                     .zhuang-box{
                         position: absolute;
