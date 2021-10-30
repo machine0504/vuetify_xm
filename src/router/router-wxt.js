@@ -215,6 +215,13 @@ export default [ {
 		meta: {
 			auth: true
 		}
+	},  {
+		path: '/view_lpb',
+		name: 'view_lpb',
+		component: ( ) => import( '@/pages/viewLpb/view_lpb.vue' ),
+		meta: {
+			auth: true
+		}
 	}, {
 		path: '/list_zjjg_xm',
 		name: 'list_zjjg_xm',
