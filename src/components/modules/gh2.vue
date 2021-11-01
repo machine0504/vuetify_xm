@@ -13,14 +13,16 @@
 				  </span>
 				  <v-card-text class="pa-1 pb-3">
 				    <v-row class="pa-0 ma-0">
-				      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+				      <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
 				        <bit-input
 				          auto-grow
 				          label="自来水用户号"
 				          :disabled="!canEdit()"
 				          v-model="water.accountNo"
 									@change="changeFn(water)"
+									@blur="blurFn(water)"
 				        ></bit-input>
+								<span class="ye" v-if="water.showYe">余额：{{water.ye}}</span>
 				      </v-col>
 							
 				      <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
@@ -42,14 +44,16 @@
 				  </span>
 				  <v-card-text class="pa-1 pb-3">
 				    <v-row class="pa-0 ma-0">
-				      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+				      <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
 				        <bit-input
 				          auto-grow
 				          label="供电用户号"
 				          :disabled="!canEdit()"
 				          v-model="electricity.accountNo"
 				    			@change="changeFn(electricity)"
+									@blur="blurFn(electricity)"
 				        ></bit-input>
+								<span class="ye" v-if="electricity.showYe">余额：{{electricity.ye}}</span>
 				      </v-col>
 				    	
 				      <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
@@ -78,7 +82,9 @@
 				          :disabled="!canEdit()"
 				          v-model="gas.accountNo"
 				    			@change="changeFn(gas)"
+				   				@blur="blurFn(gas)"
 				        ></bit-input>
+								<span class="ye" v-if="gas.showYe">余额：{{gas.ye}}</span>
 				      </v-col>
 				    	
 				      <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
@@ -185,28 +191,35 @@ export default {
 				accountNoNo:'',
 				zl: "",
 				ye:'',
-				sfyx: "0"
+				sfyx: "0",
+				yeApi:'yth-zls-qfxx',
+				showYe:false
 			},
 			electricity:{
 				type:'electricity',
 				accountNo:'',
 				zl: "",
 				ye:'',
-				sfyx: "0"
+				sfyx: "0",
+				yeApi:'yth-gdgs-qfxx',
+				showYe:false
 			},
 			gas:{
 				type:'gas',
 				accountNo:'',
 				zl: "",
 				ye:'',
-				sfyx: "0"
+				sfyx: "0",
+				yeApi:'yth-trq-qfxx',
+				showYe:false
 			},
 			tv:{
 				type:'tv',
 				accountNo:'',
 				zl: "",
 				ye:'',
-				sfyx: "0"
+				sfyx: "0",
+				showYe:false
 			}
     };
   },
@@ -270,6 +283,23 @@ export default {
 				ldgh.sfyx = '0';
 			}
 		},
+		blurFn(ldgh){
+			if(!ldgh.accountNo){
+				return false
+			}
+			this.$http.post(`/adiAllPost/${ldgh.yeApi}`,{account:ldgh.accountNo}).then(res=>{
+				if(res.LZH == ldgh.accountNo){
+					ldgh.ye = res.LZHYE
+					ldgh.showYe = true
+				}else{
+					ldgh.ye = '查询失败'
+					ldgh.showYe = true
+				}
+				}).catch(()=>{
+					ldgh.ye = '查询失败'
+					ldgh.showYe = true
+				})
+		},
 		canEdit() {
 			if(this.data.hd.type=='revoke'){
 				return false;
@@ -325,5 +355,15 @@ export default {
   z-index: 1;
   min-width: initial !important;
   padding: 0 !important;
+}
+.re{
+	position: relative;
+}
+.ye{
+	position: absolute;
+	right: 0;
+	color: red;
+	font-size: 16px;
+	top: 17px;
 }
 </style>

@@ -8,7 +8,6 @@
                  show-arrows
 				 center-active
 				 left>
-				
 					<v-tab :value="0">1.业务</v-tab>
 					<v-tab :value="1">2.开发企业</v-tab>
 					<v-tab :value="2">3.项目</v-tab>
@@ -436,7 +435,7 @@ export default {
 				this.ywData.jd_f.zhlist.forEach(item=>{
 					Zxharr.push(item.zxh+'')
 				})
-				this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:''}).then(res=>{
+				this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
 					this.xiangguanfile = []
 					//将相同文件类型的文件链接进行合并展示
 					res.total.forEach(item=>{
@@ -675,6 +674,7 @@ export default {
 			this.ywData.jd_f.zhlist.forEach(item=>{
 				zhxarr.push(item.zxh+'')
 			})
+
 			for(let i = 0;i<zhxarr.length;i++){
                 let zhuanghao = []
 				zhuanghao.push(zhxarr[i])
@@ -711,22 +711,30 @@ export default {
 					shifoujiagehuishang = true
 				}
 			}
+
 			if(!shifoujiagehuishang){
 				this.zjlbData = this.zjlbData.filter(file=>{return file.wjmc!='价格会商结果证明材料'})
 			}
-			
-			
 		},
         
 		async jghsfujian(zxh){
 			return new Promise((reslove,reject)=>{
-                 this.$http.post('/file/get/picture/list',{zxhList:[...zxh],ywbh:''}).then(res=>{
+                 this.$http.post('/file/get/picture/list',{zxhList:[...zxh],ywbh:this.$route.query.ywbh}).then(res=>{
 					 reslove(res)
 				 })
 			})
 		},
 		
-
+        //获取同物业形态  和 同宗地附件判断
+		async getfileUnique(){
+			return new Promise((reslove,reject)=>{
+				 let jsonpostobj = [{type:"市场监督管理局买卖合同附件",pendingList:[],allZh1List:[],ywbh:this.ywbh},
+				                    {type:"前期物业服务合同附件",ywbh:this.ywbh,zdxh:"231"}]
+                 this.$http.post('/file/hand/type',jsonpostobj).then(res=>{
+					 reslove(res)
+				 })
+			})
+		},
 	}
 }
 </script>

@@ -43,7 +43,7 @@
 
             <!-- 盐城多选 -->
              <div ref="selectDiv" class="select-div">
-					<v-switch v-if="versionType.indexOf('盐城') != -1" :disabled="listData.length<2" class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)"></v-switch>
+					<v-switch v-if="versionType.indexOf('盐城') != -1&&ywdy.hddy.llywmc.indexOf('存量房')==-1" :disabled="listData.length<2" class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)"></v-switch>
 			</div>
 
                 <!-- 表格数据区域 -->

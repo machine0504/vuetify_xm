@@ -53,7 +53,7 @@
 						</div>
 
 					
-						<div class='modules-div'>
+						<!-- <div class='modules-div' >
                             <div class="bit-title"><bit-title title="同业态信息-政府填写"></bit-title></div>
 							<v-card outlined>
 								<v-card-text class="pa-2 pb-3 pt-1">
@@ -70,7 +70,7 @@
 									</v-row>
 								</v-card-text>
 							</v-card>
-						</div>
+						</div> -->
 	</template>	
 </v-form>
    

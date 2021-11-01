@@ -72,7 +72,7 @@
 					v-model="selected"
 				>
 					<!-- 多选 -->
-					<template v-slot:top v-if="ifYC && listType == 'YWBLF' && listData.length > 0">
+					<template v-slot:top v-if="ifYC && listType == 'YWBLF' && listData.length > 0&&ywdy.hddy.llywmc.indexOf('存量房')==-1">
 						<div style="width: 100%;line-height: 40px;padding: 0 14px;display: flex;justify-content: flex-end;align-items: center;">
 							<v-switch v-model="showSelect" label="住宅+车库(车位)"></v-switch>
 						</div>
