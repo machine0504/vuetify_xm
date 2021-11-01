@@ -166,10 +166,16 @@ export default {
 
          
             let zxharr = []
-            
+
+            //用来关联其他业务的对象
+            let jsonpostobj = [{type:"市场监督管理局买卖合同附件",pendingList:[],allZh1List:[],ywbh:''},
+				                               {type:"前期物业服务合同附件",ywbh:'',zdxh:""}]
             if(this.expanded.length>0){
+                 jsonpostobj[1].zdxh =  this.expanded[0].zdxh+''
                 this.expanded[0].zh1.forEach(item=>{
+                    jsonpostobj[0].allZh1List.push(item.zxh+'')
                         if(item.check==2){
+                              jsonpostobj[0].pendingList.push(item.zxh+'')
                             zxharr.push(item)
                         }
                 })
@@ -233,12 +239,20 @@ export default {
                      this.$loading.show()
                      this.$api.saveData(data).then(async res => {
                             this.ywbh = res;
+                         
+                            jsonpostobj[0].ywbh = res
+                            jsonpostobj[1].ywbh = res
+                            //先关联其他业务的文件
                             this.$loading.show();
-                            this.$bit.router.push('/detailXiaoShou',{ ywbh: res, ywxh: this.$route.query.ywxh });
+                            this.$http.post('/file/hand/type',jsonpostobj).then(file=>{
+                                this.$bit.router.push('/detailXiaoShou',{ ywbh:  this.ywbh, ywxh: this.$route.query.ywxh });
+                            })
+                            
                         }).catch(async err => {
                             this.$loading.hide();
                         });
                 }else{
+                    console.log(this.expanded)
                     this.$message.error('请先选择对应宗地和幢')
                 }
             }else{

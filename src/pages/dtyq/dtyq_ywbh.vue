@@ -141,7 +141,7 @@
                     <!-- 附件展示框 -->
                      <div v-if="zjlbData.length>0&&yq.yqbt=='附件'" class="modules-content" >
                         <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-                        <up-load :ywbh="ywbh" :uploadAble="canEdit" :zjlbData="zjlbData"></up-load>
+                        <up-load :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
                     </div>
 				</v-tab-item>
 			</template>
@@ -252,9 +252,10 @@ export default {
         await this.$http.get('/v2/business/redis/getStreetInfo').then(res=>{
             this.jiedaoArr = res
         })
-        //隐藏动态页签加载动画
         
+        //先获取业务数据
         await this.getYwData()
+        //先获取签章/签字状态
         await this.newQianZi(async ()=>{
             await this.getYwdy(async ()=>{
                 await this.getdayq(async ()=>{
@@ -1469,6 +1470,6 @@ export default {
     left: 0px;
     top:0px;
     background: #fff;
-    z-index:1000;
+    z-index:500;
 }
 </style>
