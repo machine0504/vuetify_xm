@@ -11,6 +11,7 @@
         color="#9575cd"
         v-model="name"
         :rules="rules"
+        data-cy="qy-name"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -21,6 +22,7 @@
         color="#9575cd"
         v-model="card"
         :rules="rules"
+        data-cy="qy-card"
       ></v-text-field>
     </v-col>
     <v-col cols="12" style="display: flex; justify-content: flex-end">
@@ -29,6 +31,7 @@
         large
         color="primary"
         @click="selectCont"
+        data-cy="search"
       >
         <v-icon
           size="20"
@@ -47,6 +50,7 @@
           color="#9575cd"
           v-model="yyzz"
           :rules="rules"
+          data-cy="yyzz"
         ></v-text-field>
       </v-col>
       <v-col cols="12" sm="6">
@@ -57,6 +61,7 @@
           color="#9575cd"
           v-model="zzjgdm"
           :rules="rules"
+          data-cy="zzjgdm"
         ></v-text-field>
       </v-col>
       <v-col cols="12" sm="6">
@@ -67,6 +72,7 @@
           color="#9575cd"
           v-model="sshy"
           :rules="rules"
+          data-cy="sshy"
         ></v-text-field>
       </v-col>
       <v-col cols="12" sm="6">
@@ -79,6 +85,7 @@
           :rules="rules"
           auto-grow
           rows="1"
+          data-cy="txdz"
         ></v-textarea>
       </v-col>
       <v-col cols="12" sm="6">
@@ -89,6 +96,7 @@
           color="#9575cd"
           v-model="dwlxdh"
           :rules="rules"
+          data-cy="dwlxdh"
         ></v-text-field>
       </v-col>
       <v-col cols="12" sm="6">
@@ -99,6 +107,7 @@
           color="#9575cd"
           v-model="qyzzzsh"
           :rules="rules"
+          data-cy="qyzzzsh"
         ></v-text-field>
       </v-col>
       <v-col cols="12" sm="6">
@@ -109,6 +118,7 @@
           color="#9575cd"
           v-model="person"
           :rules="rules"
+          data-cy="person"
         ></v-text-field>
       </v-col>
       <v-col cols="12" sm="6">
