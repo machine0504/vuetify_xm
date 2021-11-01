@@ -19,7 +19,7 @@
 			<div class="search-area" ref="searchRef">
 				<div class="search-div">
 					<div class="r" v-if="pageSetData.searchArea.show">
-						<!-- <template>
+						<template>
 							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
 						</template>
 						<template>
@@ -27,7 +27,7 @@
 								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 								搜索
 							</v-btn>
-						</template> -->
+						</template>
 					</div>
 				</div>
 			</div>
@@ -114,8 +114,7 @@ export default {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad:true,
-			paramId:null,
-			paramData:null,
+			urlObj:{},
 			searchData:{},
 			pageSetData:{},
 			tablePageData: {
@@ -138,22 +137,9 @@ export default {
 		};
 	},
 	async mounted() {
-		if(this.$route.query.ywxh){
-			this.ywxh = this.$route.query.ywxh;
-		}else if (this.$route.query.paramId){
-			this.paramId = this.$route.query.paramId;
-			this.paramData = JSON.parse(this.$bit.session.getItem(`${this.paramId}`));
-			this.ywxh = this.paramData.ywxh;
-		}
-		if (this.ywxh) {
-			await this.init();
-		}else{
-			await this.$confirm('参数错误!', [
-				{
-					text: '知道了'
-				}
-			]);
-		}
+		this.urlObj = this.$route.query;
+		console.log(this.urlObj);
+		await this.init()
 	},
 	methods: {
 		//上拉加载
@@ -207,23 +193,14 @@ export default {
 					text2:'',
 				},
 				searchArea:{
-					show:false,
+					show:true,
 					keywordArr:[]
 				},
 				switchArea:{
 					show:false
 				},
 				btnArea:{
-					show:true,
-					tip:'请先选择需要做资金监管协议的房屋',
-					btns:[
-						{
-							text:'申请',
-							fn:async ()=>{
-								await this.applyFn();
-							}
-						}
-					]
+					show:false
 				}
 			}
 		},
@@ -293,27 +270,16 @@ export default {
 		},
 		//根据ywxh获取业务定义
 		async getYwdyFn(callback) {
-			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
-				this.ywdy = res;
-				if (this.ywdy.ywxl.length == 0) {
-					this.ywdy.ywxl.push(this.ywdy.hddy);
-				}
-				if (callback) {
-					callback();
-				}
-			});
+			if (callback) {
+				callback();
+			}
 		}, 
 		//获取列表数据
 		async getListDataFn(btnFn){
 			let url = '';
 			let getListData = {};
-			if(this.$route.query.ywxh){
-				url = '/getZhListByLoginUser';
-				getListData={grqch:this.grInfo.dwinfo.dwqch ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}}
-			}else if(this.paramData){
-				url = '/getZhListByJsxmxh';
-				getListData={...this.paramData,jsxmxh:this.paramData.xmData.xh ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}
-			}
+			url = '/getZhViewList';
+			getListData={...this.tablePageData,...this.urlObj}
 			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){
 					this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
