@@ -114,6 +114,7 @@ export default {
             grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
 
             ShowTiJiao:true,
+
         }
     },
     
@@ -123,7 +124,7 @@ export default {
             await this.$api.queryhtpage({ywbh:this.ywbh})
             let rest = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
                     {ywbh:this.ywbh,addParentFileNum:['5643'],keyWord:'5643_现场勘察人01',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
-            
+
             if(!rest.isFinish){
                 this.ShowTiJiao = false
 			}
@@ -181,7 +182,17 @@ export default {
                     zjmc: "现场勘察照片",
                     zjxh: 5647
                     }).then(res=>{
-                        that.refresh()
+                         that.$loading.show()
+                        that.$api.getZjList({ ywbh: that.ywbh }).then((res) => {
+                            that.$loading.hide()
+                            res.total.forEach(item=>{
+                                if(item.wjmc=='楼栋图片'){
+                                    that.imgSrcArr = item.uploadList
+                                }
+                            })
+               
+                that.$forceUpdate();
+            });
                     })
                 }
             })
