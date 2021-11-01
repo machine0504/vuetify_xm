@@ -5,6 +5,7 @@
       <div class="handle">
         <div
           class="btn"
+          :data-cy="'close'+index"
           v-for="(item,index) in btns"
           :key="index"
           @click="handleBtn(index)"
