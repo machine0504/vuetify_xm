@@ -8,7 +8,6 @@
                  show-arrows
 				 center-active
 				 left>
-				
 					<v-tab :value="0">1.业务</v-tab>
 					<v-tab :value="1">2.开发企业</v-tab>
 					<v-tab :value="2">3.项目</v-tab>
@@ -726,7 +725,16 @@ export default {
 			})
 		},
 		
-
+        //获取同物业形态  和 同宗地附件判断
+		async getfileUnique(){
+			return new Promise((reslove,reject)=>{
+				 let jsonpostobj = [{type:"市场监督管理局买卖合同附件",pendingList:[],allZh1List:[],ywbh:this.ywbh},
+				                    {type:"前期物业服务合同附件",ywbh:this.ywbh,zdxh:"231"}]
+                 this.$http.post('/file/hand/type',jsonpostobj).then(res=>{
+					 reslove(res)
+				 })
+			})
+		},
 	}
 }
 </script>

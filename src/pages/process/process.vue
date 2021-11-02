@@ -85,7 +85,7 @@
 											<v-stepper-step complete complete-icon="" step="">
 												<span class="bz">
 													{{ index + 1 }}.{{ lc.hdmc }}
-													<span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')">(用时{{ lc.yongShi }})</span>
+													<span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
 													<span v-if="lc.hdmc == '交款'" @click="payReload" class="payReload">(支付结果状态查询)</span>
 												</span>
 												<v-btn
@@ -130,7 +130,7 @@
 											<v-stepper-step step="">
 												<span class="bz">
 													{{ index + 1 }}.{{ lc.hdmc }}
-													<span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')">(用时{{ lc.yongShi }})</span>
+													<span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
 												</span>
 											</v-stepper-step>
 											<v-stepper-content step="" class="py-0">

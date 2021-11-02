@@ -280,12 +280,12 @@ export default {
         },
 
         rightimg(){
-            this.xuanzhuang = this.xuanzhuang + 30
+            this.xuanzhuang = this.xuanzhuang + 90
             let odiv = document.querySelector('.right-img-box')
             odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
         },
         leftimg(){
-            this.xuanzhuang = this.xuanzhuang - 30
+            this.xuanzhuang = this.xuanzhuang - 90
             let odiv = document.querySelector('.right-img-box')
             odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
         },

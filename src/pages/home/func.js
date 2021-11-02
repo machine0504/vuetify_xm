@@ -908,8 +908,49 @@ function setting(dwlb, typeArray) {
             })
         }
     }
+    else if(window.baseConfig.versionType.indexOf('盐城') !== -1){
+        if(dwlb.indexOf('资规') !== -1){
+            typeArray.forEach((v,i) => {
+                if (v.name.indexOf('存量房买卖抵') !== -1) {
+                    v.name = '二手房办证(转移+抵押)'
+                }
+                else if (v.name.indexOf('存量房买卖') !== -1) {
+                    v.name = '二手房办证(转移登记)'
+                }
+                else if (v.name.indexOf('现房买卖抵') !== -1) {
+                    typeArray.splice(i,1)
+                }
+                else if (v.name === '现房买卖') {
+                    v.name = '商品房办证(转移登记)'
+                }
+            })
+        }else{
+            typeArray.forEach((v,i) => {
+                if (v.name.indexOf('存量房买卖抵') !== -1) {
+                    v.name = '二手房办证(转移+抵押)'
+                }
+                else if (v.name.indexOf('存量房转移') !== -1) {
+                    v.name = '二手房办证(转移登记)'
+                }
+                else if (v.name.indexOf('现房买卖抵') !== -1) {
+                    typeArray.splice(i,1)
+                }
+                else if (v.name === '现房买卖') {
+                    v.name = '商品房办证(转移登记)'
+                }
+            })
+        }
+    }
     return typeArray
 }
+//菜单名称重新定义名称
+function menuNameReadfine(menuNameArr){
+    if(window.baseConfig.versionType.indexOf('盐城') !== -1){
+        if(menuNameArr.length>0){
+            console.log(2354,menuNameArr)
+        }
+    }
+}
 export {
-    menuRouter, menuRouter1, menuRouter2, menuRouter3, deleteName, spellRow, userRouter, showMenu, expandArr, indexdata, showMenu1, showMenu2, showMenu3, showMenu4, setting
+    menuRouter, menuRouter1, menuRouter2, menuRouter3, deleteName, spellRow, userRouter, showMenu, expandArr, indexdata, showMenu1, showMenu2, showMenu3, showMenu4, setting,menuNameReadfine
 }
