@@ -46,6 +46,20 @@
             height="25"
             @click="deleteImg($event, item1.wjxh)"
           />
+          <div
+            v-if="!uploadAble&&isChongQing"
+            style="
+              cursor: pointer;
+              position: absolute;
+              top: 15px;
+              left: 85px;
+              z-index: 2;
+              background:#fff
+            "
+            width="25"
+            height="25"
+            @click="download(item1)"
+          > <v-icon  size="25" style="width: 22px;height: 20px;color:#3e3e3e">mdi-arrow-down-bold-outline</v-icon></div>
         </v-col>
         <v-col cols="4" lg="2" xl="1" v-if="uploadAble && !disXcz && !disSfz">
           <div class="upload" @click="takePhoto">
@@ -271,6 +285,8 @@ export default {
       //不用在附件资料那里在单独上传身份证、现场照
       disSfz: false,
       disXcz: false,
+
+      isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
     };
   },
   props: {
@@ -402,6 +418,17 @@ export default {
     this.$previewRefresh();
   },
   methods: {
+    download(item){
+      var strFilter=".jpeg|.gif|.jpg|.png|.bmp|.pic|.svg|"
+      let filanme = item.zjlj.substring(item.zjlj.length-7,item.zjlj.length)
+      filanme = filanme.split('.')[1]
+      if(strFilter.indexOf(filanme)>=0){
+        this.$message.error('暂时不支持图片下载')
+      }else{
+        window.open(item.zjlj)
+      }
+
+    },
     async goCameraPage() {
       if (this.ip && this.machineCode) {
         this.http
