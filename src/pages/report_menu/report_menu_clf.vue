@@ -14,22 +14,14 @@
           <bit-input label="托管协议编号" v-model="ywbh"></bit-input>
         </div>
       </div>
-      <table style="margin-top:10px;">
-        <thead>
-          <tr>
-            <th>报表名称</th>
-            <th>操作</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(item,index) in list" :key="index">
-            <td>{{item.name}}</td>
-            <td style="width:150px;">
-              <input type="button" @click="output(item.param)" value="查询" />
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <el-table ref="lpbTable" :data="list" border style="width:100%;margin-top: 10px">
+        <el-table-column label="报表名称" prop="name" align="center"></el-table-column>
+        <el-table-column label="操作" width="120" align="center">
+          <template slot-scope="scope">
+            <input type="button" @click="output(scope.row.param)" value="查询" />
+          </template>
+        </el-table-column>
+      </el-table>
     </div>
   </div>
 </template>
@@ -322,11 +314,12 @@ export default {
   color: #eee;
 }
 .box {
-  width: 80%;
+  width: 100%;
 }
 .flex {
   display: flex;
   width: 100%;
   justify-content: space-between;
+  flex-wrap: wrap;
 }
 </style>

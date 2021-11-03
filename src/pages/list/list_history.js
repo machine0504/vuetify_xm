@@ -118,18 +118,17 @@ export default {
 		let dwqch = item.xgrdwqc;
 		if (qllb != '限制权') {
 			if((qllb == '抵押权'&&item.xgr&&item.sjywmc.indexOf('注销')==-1)||(!grqch||!zjhm)){
-				if(item.xgr.jd_xgr){
+				if(item.xgr&&item.xgr.jd_xgr){
 					dwlb = item.xgr.jd_xgr.dwlb;
 					dwqch = item.xgr.jd_xgr.dwqch;
 					grqch = item.xgr.jd_xgr.grqch;
 					zjhm = item.xgr.jd_xgr.zjhm;
-				}else if(item.xgr.yd_xgr){
+				}else if(item.xgr&&item.xgr.yd_xgr){
 					dwlb = item.xgr.yd_xgr.dwlb;
 					dwqch = item.xgr.yd_xgr.dwqch;
 					grqch = item.xgr.yd_xgr.grqch;
 					zjhm = item.xgr.yd_xgr.zjhm;
-				}
-				
+				}		
 			}
 			if (grqch == _this.grInfo.grqch && zjhm == _this.grInfo.zjhm && dwlb == _this.grInfo.dwinfo.dwlb && dwqch == _this.grInfo.dwinfo.dwqch) {
 				isFQR = true;

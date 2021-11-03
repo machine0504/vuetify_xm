@@ -72,7 +72,7 @@
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers, item }">
 					<td :colspan="headers.length">
-						<lpb type="select" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-64"></lpb>
+						<lpb type="read" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-64" :tipzd="[{text:'房号',zd:'fh'},{text:'建筑面积',zd:'jzmj',dwzd:'mjdw'},{text:'规划用途',zd:'ghyt'},{text:'坐落',zd:'zl'}]"></lpb>
 					</td>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -193,8 +193,20 @@ export default {
 					text2:'',
 				},
 				searchArea:{
-					show:true,
-					keywordArr:[]
+					show:false,
+					keywordArr:[
+						{
+							label:'地区',
+							value:'dq',
+							type:'select',
+							items:[{}]
+						},
+						{
+							label:'坐落',
+							value:'zl',
+							type:'input'
+						}
+					]
 				},
 				switchArea:{
 					show:false
