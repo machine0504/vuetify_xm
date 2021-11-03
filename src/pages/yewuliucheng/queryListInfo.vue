@@ -5,13 +5,24 @@
 				<div class="search-div">
 					<div class="r" >
 						<template>
-							<bit-input class="search-input" v-model="searchData" auto-grow  placeholder="请输入..." clearable></bit-input>
+							<v-row>
+								<v-col cols="12" sm="12" md="6" lg="4">
+									<bit-input auto-grow label="业务名称" v-model="searchData" ></bit-input>
+								</v-col>
+								<v-col cols="12" sm="12" md="6" lg="4">
+									<bit-select auto-grow :noDefault='true' :items='chongqingqx' :clearable="true" item-text="dickey" item-value="dicvalue" label="所属区域" v-model="ssqx" ></bit-select>
+								</v-col>
+								<v-col cols="12" sm="12" md="6" lg="4">
+									<bit-select auto-grow :noDefault='true' :items='yewuleibie'   :clearable="true"  item-text="text" item-value="key" label="业务类型" v-model="hddyxh" ></bit-select>
+								</v-col>
+							</v-row>
 						</template>
-                            <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
+                               <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
                                 <v-icon  size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                                 搜索
                             </v-btn>
 					</div>
+					
 				</div>
 			</div>
 			
@@ -98,21 +109,16 @@
 			
 			yewuItems: [],
 			searchData:"",
-			dialog: false,
-			click_item: {}, //选中某行进行处理
+	
+			
 			yjnr: "", //意见内容
 			
-			yjnrList: [],
-			valid: false,
+
+		
 			validateRules: {
 				...validateRules
 			},
 			grInfo: {},
-	
-			
-		
-
-         
             pageInfo:{
                 currPageNo : 1,
 				pageSize : 20,
@@ -120,43 +126,29 @@
 
             titletext:'业务处理',
             listLoad:false,
-
-			
-			
-			submitywbh:"",
-
-            ysxkzh:"",
-			ysxkzbz:'',
-
-            //重庆签字签章配置数据
-			qianzhangkeywordArr:[
-
-				//价格会商
-				{ywxh:21418,
-				addParentFileNum:['5642'],
-				keyWord:'5642_重庆市房地产交易中心价格备案表单位盖章'},
-				//进度查勘
-				{ywxh:21518,
-				addParentFileNum:['5643'],
-				keyWord:'5643_现场勘察人02'},
-				{ywxh:21519,
-				addParentFileNum:['5643'],
-				keyWord:'5643_勘察记录表单位盖章'},
-                //预售方案
-				{ywxh:21132,
-				addParentFileNum:['3483'],
-				keyWord:'3483_审查人'},
-				{ywxh:21133,
-				addParentFileNum:['3483'],
-				keyWord:'3483_审核人'},
-				{ywxh:21134,
-				addParentFileNum:['3483','5638'],
-				keyWord:'3483_批准人,5638_预售方案监管部门盖章'},
-			],
-			
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 			chongqingqx:[],
-			ShowTiJiao:true,
+
+			yewuleibie:[
+				{key:'21216',text:'单位管理一审'},
+				{key:'21316',text:'项目管理一审'},
+				{key:'31164',text:'项目管理|宗地新建一审'},
+				{key:'41137',text:'项目管理|幢新建一审'},
+				{key:'21316',text:'项目管理一审'},
+				{key:'21416',text:'价格会商一审'},
+				{key:'21417',text:'价格会商二审'},
+				{key:'21418',text:'价格会商归档'},
+				{key:'21516',text:'进度勘察受理'},
+				{key:'21517',text:'进度勘察现场签字01'},
+				{key:'21518',text:'进度勘察现场签字02'},
+				{key:'21519',text:'进度勘察归档'},
+				{key:'21132',text:'预售方案一审'},
+				{key:'21133',text:'预售方案二审'},
+				{key:'21134',text:'预售方案三审'},
+			],
+			hddyxh:"",
+			ssqx:""
+
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -184,9 +176,9 @@
 			    this.pageInfo={
                     currPageNo : 1,
 				    pageSize : 20,
-                    hddyxh:this.ywxh,
+                   
                 }
-                this.$http.post('/bms/search/pageSearchYwStatus',{...this.pageInfo,query:this.searchData}).then(res=>{
+                this.$http.post('/bms/search/pageSearchYwStatus',{ hddyxh:this.hddyxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData}).then(res=>{
                     this.$loading.hide()
                     if(this.pageInfo.currPageNo==1){
                         this.yewuItems = res.rows
@@ -201,7 +193,7 @@
                 if(!this.listLoad){
                     this.listLoad= true
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-                    this.$http.post('/bms/search/pageSearchYwStatus',{...this.pageInfo,query:this.searchData, hddyxh:this.ywxh}).then(res=>{
+                    this.$http.post('/bms/search/pageSearchYwStatus',{hddyxh:this.hddyxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData}).then(res=>{
                         this.$loading.hide()
                         this.listLoad= false
                         if(res.rows.length<20){

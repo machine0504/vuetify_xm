@@ -32,20 +32,19 @@
 				<div class="f-div" :style="{ minHeight: +hei - 57 + 'px' }">
 					<div class="f-div-scroll" :style="{ minHeight: +hei - 57 + 'px' }" ref="fDivScrollRef">
 						<template v-for="(c, index1) in data.dy[dyIndex].c">
-							<span :key="'rWidth_' + index1" class="hidden">{{ rWidthFn(c.h.length) }}</span>
-							<div :key="index1" class="r" :style="{ width: rWidth + 'px' }">
+							<div :key="index1" class="r" :style="{ width: c.h.length*hMaxW + 'px' }">
 								<template v-for="(h, index2) in c.h">
 									<template v-if="$bit.deviceType != 'PC' || type === 'select'">
-										<span :key="index2" class="f-span" :class="{ hselect: h.sfyx == '1' }" @click="hClickFn(h)">{{ h.fh }}</span>
+										<span :key="index2" ref="hSpan" class="f-span" :class="{ hselect: h.sfyx == '1' }" @click="hClickFn(h)">{{ h.fh }}</span>
 									</template>
-									<template v-if="$bit.deviceType == 'PC' && type === 'read' && tipzd">
+									<template v-if="$bit.deviceType == 'PC' && type === 'read'">
 										<v-tooltip top :key="index2">
 											<template v-slot:activator="{ on, attrs }">
-												<span v-bind="attrs" v-on="on" :key="index2" class="f-span" :class="{ hselect: h.sfyx == '1' }" @click="hClickFn(h)">{{ h.fh }}</span>
+												<span v-bind="attrs" ref="hSpan" v-on="on" :key="index2" class="f-span" :class="{ hselect: h.sfyx == '1' }" @click="hClickFn(h)">{{ h.fh }}</span>
 											</template>
 											<div class="tooltip-div">
 												<template v-for="(tip, index3) in tipzdArrFn(h)">
-													<div class="item-div" style="display: flex;justify-content: flex-start;align-items: flex-start;font-size: 16px;" :key="index3">
+													<div class="item-div" style="display: flex;justify-content: space-between;align-items: flex-start;font-size: 16px;" :key="index3">
 														<span class="l" style="display: flex;">
 															<span style="display: inline-block;white-space: nowrap;">{{ tip.text }}</span>
 															<span style="display: inline-block;margin-right: 6px;">:</span>
@@ -67,12 +66,12 @@
 			</div>
 		</div>
 		<!-- 弹出框 -->
-		<v-dialog v-model="dialogData.show" persistent max-width="600px">
+		<v-dialog v-model="dialogData.show" persistent max-width="500px">
 			<v-card>
 				<v-card-text class="py-3 px-4 pb-2">
 					<div class="tooltip-div">
 						<template v-for="(tip, index3) in dialogData.data">
-							<div class="item-div" style="display: flex;justify-content: flex-start;align-items: flex-start;font-size: 16px;" :key="index3">
+							<div class="item-div" style="display: flex;justify-content: space-between;align-items: flex-start;font-size: 16px;margin:4px 1px;" :key="index3">
 								<span class="l" style="display: flex;">
 									<span style="display: inline-block;white-space: nowrap;color: #333;">{{ tip.text }}</span>
 									<span style="display: inline-block;margin-right: 6px;">:</span>
@@ -131,6 +130,7 @@ export default {
 		return {
 			dyIndex: 0,
 			rWidth: 0,
+			hMaxW:0,
 			show: false,
 			dialogData: {
 				show: false,
@@ -147,16 +147,17 @@ export default {
 		let timer = setTimeout(async () => {
 			clearTimeout(timer);
 			this.rWidth = this.$refs.fDivScrollRef.offsetWidth;
+			this.$refs.hSpan.forEach(h=>{
+				if(h.offsetWidth>this.hMaxW){
+					this.hMaxW  = h.offsetWidth+20;
+				}
+			})
 		}, 0);
 	},
 	methods: {
 		swipeFn(e) {
 			e.stopPropagation();
 			//e.preventDefault();
-		},
-		//计算宽度
-		rWidthFn(len) {
-			this.rWidth = +this.rWidth < 100 * len ? 100 * len : this.rWidth;
 		},
 		//单元的切换
 		dyIndexFn(type) {
@@ -304,6 +305,9 @@ export default {
 			let tipzdArr = [];
 			this.tipzd.forEach(val => {
 				let lsObj = { ...val };
+				if(val.dwzd&&val.dwzd!=''){
+					val.dw = h[val.dwzd];
+				}
 				switch (val.dw) {
 					case '元':
 						if(+h[val.zd]==0){
