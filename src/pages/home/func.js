@@ -908,8 +908,103 @@ function setting(dwlb, typeArray) {
             })
         }
     }
+    else if(window.baseConfig.versionType.indexOf('盐城') !== -1){
+        if(dwlb.indexOf('资规') !== -1){
+            typeArray.forEach((v,i) => {
+                if (v.name.indexOf('存量房买卖抵') !== -1) {
+                    v.name = '二手房办证(转移+抵押)'
+                }
+                else if (v.name.indexOf('存量房买卖') !== -1) {
+                    v.name = '二手房办证(转移登记)'
+                }
+                else if (v.name.indexOf('现房买卖抵') !== -1) {
+                    typeArray.splice(i,1)
+                }
+                else if (v.name === '现房买卖') {
+                    v.name = '商品房办证(转移登记)'
+                }
+            })
+        }else{
+            typeArray.forEach((v,i) => {
+                if (v.name.indexOf('存量房买卖抵') !== -1) {
+                    v.name = '二手房办证(转移+抵押)'
+                }
+                else if (v.name.indexOf('存量房转移') !== -1) {
+                    v.name = '二手房办证(转移登记)'
+                }
+                else if (v.name.indexOf('现房买卖抵') !== -1) {
+                    typeArray.splice(i,1)
+                }
+                else if (v.name === '现房买卖') {
+                    v.name = '商品房办证(转移登记)'
+                }
+            })
+        }
+    }
     return typeArray
 }
+//盐城菜单名称排序 20211102
+function menuSorting(menuArr){
+    let newArr=[]
+    let oldArr=menuArr
+    if(window.baseConfig.versionType.indexOf('盐城') !== -1){
+        if(menuArr.length>0){
+            menuArr.some((v,i)=>{
+                if(v.name=='商品房办证(转移登记)'){
+                    newArr.push(v)
+                    oldArr.splice(i,1)
+                    return;
+                }
+            })
+            menuArr.some((v,i)=>{
+                if(v.name=='二手房办证(转移登记)'){
+                    newArr.push(v)
+                    oldArr.splice(i,1)
+                    return;
+                }
+            })
+            menuArr.some((v,i)=>{
+                if(v.name=='二手房办证(转移+抵押)'){
+                    newArr.push(v)
+                    oldArr.splice(i,1)
+                    return;
+                }
+            })
+            newArr=newArr.concat(oldArr)
+            let newArr1=newArr
+            let data={
+                fn:()=>{
+                    if(Vue.prototype.$bit.isStaffFn()==='是'){
+                        Vue.prototype.$bit.router.push(`/list_staff?ywxh=17709&jfjfz=1`);
+                    }else{
+                        Vue.prototype.$bit.router.push(`/list_xf?ywxh=17709&jfjfz=1&type=agent`);
+                    }
+                },
+                name:'商品房办证(转移+抵押)',
+                show:true,
+                src:(function () {
+                    return require("../../assets/iconYanCheng.png")
+                }())
+            }
+            let isExist=false
+            newArr.some((v,i)=>{
+                //如果现房买卖存在 往后面插入现房买卖抵菜单
+                if(v.name=='商品房办证(转移登记)'){
+                    newArr1.splice(i+1,0,data)
+                    isExist=true
+                    return;
+                }
+            })
+            ////现房买卖不存在 往最前面插入现房买卖抵菜单
+            if(!isExist){
+                newArr1.unshift(data)
+            }
+            return newArr1
+        }
+    }else{
+        return oldArr
+    }
+}
 export {
-    menuRouter, menuRouter1, menuRouter2, menuRouter3, deleteName, spellRow, userRouter, showMenu, expandArr, indexdata, showMenu1, showMenu2, showMenu3, showMenu4, setting
+    menuRouter, menuRouter1, menuRouter2, menuRouter3, deleteName, spellRow, userRouter, showMenu, expandArr, indexdata, showMenu1, showMenu2, showMenu3, showMenu4, setting,menuSorting
 }

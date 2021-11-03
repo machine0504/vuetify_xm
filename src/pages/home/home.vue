@@ -37,7 +37,7 @@
 							  <span class="icon-text">预购商品房预告预抵转商品房所有权抵押权登记</span>
 							</v-col>
 						</template>
-						<template v-else>
+						<template v-else-if="versionType.indexOf('盐城')==-1">
 							<v-col
 							  :cols="cols"
 							  align="center"
@@ -74,7 +74,7 @@
 							  <span class="icon-text">新购商品房办证(已预告)</span>
 							</v-col>
 						</template>
-						<template v-else>
+						<template v-else-if="versionType.indexOf('盐城')==-1">
 							<v-col
 							  :cols="cols"
 							  align="center"
@@ -90,6 +90,24 @@
 							    lazy-src="../../assets/loading.gif"
 							  ></v-img>
 							  <span class="icon-text">交房即发证(全款)</span>
+							</v-col>
+						</template>
+            <template>
+							<v-col
+							  :cols="cols"
+							  align="center"
+							  justify="center"
+							  md="2"
+							  v-if="gjjtq"
+                @click="ycGjj"
+							>
+							  <v-img
+							    width="40"
+							    height="40"
+							    src="../../assets/iconYanCheng.png"
+							    lazy-src="../../assets/loading.gif"
+							  ></v-img>
+							  <span class="icon-text">公积金提取</span>
 							</v-col>
 						</template>
             <!-- 拆迁安置房办证 -->
@@ -125,7 +143,7 @@
 							    src="../../assets/worklist.svg"
 							    lazy-src="../../assets/loading.gif"
 							  ></v-img>
-							  <span class="icon-text">办件查询</span>
+							  <span class="icon-text banjian">{{versionType.indexOf('盐城')!=-1?'办件进度查询':'办件查询'}}</span>
 							</v-col>
 						</template>
 						<template v-else>
@@ -143,7 +161,7 @@
 							    src="../../assets/worklist.svg"
 							    lazy-src="../../assets/loading.gif"
 							  ></v-img>
-							  <span class="icon-text">办件查询</span>
+							  <span class="icon-text banjian">{{versionType.indexOf('盐城')!=-1?'办件进度查询':'办件查询'}}</span>
 							</v-col>
 						</template>
            
@@ -392,7 +410,8 @@ import {
   showMenu2,
   showMenu3,
   showMenu4,
-  setting
+  setting,
+  menuSorting
 } from "./func";
 export default {
   components: {},
@@ -426,6 +445,9 @@ export default {
       xfApply:false,
       //连云港拆迁安置
       lygcqaz:false,
+      //盐城公积金提取
+      gjjtq:false,
+      cordova:""
     };
   },
   async created() {
@@ -498,6 +520,12 @@ export default {
       else{
         this.lygcqaz=false
       }
+      if(this.versionType.indexOf('盐城')!=-1&&this.$bit.deviceType == "Mobile"&&JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb==='有房家庭'){
+        this.cordova=window.cordova
+        if(!this.cordova){
+          this.gjjtq=true
+        }
+      }
     }
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
@@ -541,7 +569,7 @@ export default {
   methods: {
     confirmFunc(){
       //弹出 提醒用户去查看房屋
-      if(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('有房家庭')!=-1&&this.versionType.indexOf('重庆')==-1){
+      if(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('有房家庭')!=-1&&(this.versionType.indexOf('重庆')==-1||this.versionType.indexOf('铜陵')==-1)){
         if(sessionStorage.getItem('confrimHouse')!='1'||sessionStorage.getItem('confrimHouse')==null){
           sessionStorage.setItem('confrimHouse','1')
           this.$confirm("是否需要查看您的房屋信息?", [
@@ -670,7 +698,9 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               // this.expanArray = spellRow(this.expanArray);
               //菜单名称修改
-              arrdata=setting(e.dwinfo.dwlb,arrdata)
+              this.typeArray=setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
               let homedata=indexdata().zj
               arrdata.forEach((v) => {
@@ -849,6 +879,10 @@ export default {
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               // this.expanArray = spellRow(this.expanArray);
+              //菜单名称修改
+              this.typeArray=setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
               let homedata=indexdata().zg
               console.log(homedata)
@@ -1028,8 +1062,9 @@ export default {
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
-              arrdata=setting(e.dwinfo.dwlb,arrdata)
-              //this.expanArray = spellRow(this.expanArray);
+              this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
               if(this.versionType.indexOf('盐城')!=-1){
                 // 盐城资金监管半路上车 8.20 
@@ -1116,7 +1151,7 @@ export default {
                   })
                 testdata = chongqingarr
               }
-            
+
               this.$emit("homedata", testdata);
               //this.inite();
             });
@@ -1155,6 +1190,10 @@ export default {
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               // this.expanArray = spellRow(this.expanArray);
+              //菜单名称修改
+              this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
               let homedata=indexdata().yh
               arrdata.forEach((v) => {
@@ -1218,6 +1257,10 @@ export default {
               this.typeArray = showMenu3(this.typeArray)
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
+              //菜单名称修改
+              this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
               let homedata=indexdata().qjdc
               arrdata.forEach((v) => {
@@ -1243,6 +1286,10 @@ export default {
               this.typeArray = showMenu4(this.typeArray)
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
+              //菜单名称修改
+              this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               let arrdata=this.typeArray
               arrdata=spellRow(arrdata)
               let homedata=indexdata().ch
@@ -1287,6 +1334,10 @@ export default {
               // ).expanArray;
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
+              //菜单名称修改
+              this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               // this.typeArray = spellRow(this.typeArray);
               arrdata=spellRow(arrdata)
               let homedata=indexdata().fkfqy
@@ -1344,6 +1395,7 @@ export default {
             this.typeArray = spellRow(this.typeArray);
             //菜单名称修改
             this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+            this.typeArray = menuSorting(this.typeArray)
             // this.typeArray=this.typeArray.slice(2,3)
             //连云港-将现房买卖移到现房买卖抵后面
             if(this.versionType.indexOf('连云港')!=-1){
@@ -1394,6 +1446,7 @@ export default {
                 testdata.push(v)
               }
             })
+            menuNameReadfine(testdata)
             this.$emit("homedata", testdata);
             //this.inite();
           });
@@ -1440,6 +1493,8 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               // this.expanArray = spellRow(this.expanArray);
               arrdata=spellRow(arrdata)
               let homedata=indexdata().fkfqy
@@ -1503,6 +1558,10 @@ export default {
               // //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               // this.expanArray = spellRow(this.expanArray);
+              //菜单名称修改
+              this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
               let homedata=indexdata().fkfqy
               arrdata.forEach((v) => {
@@ -1541,6 +1600,10 @@ export default {
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               // this.expanArray = spellRow(this.expanArray);
+              //菜单名称修改
+              this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
               let homedata=indexdata().fkfqy
               arrdata.forEach((v) => {
@@ -1677,9 +1740,9 @@ export default {
 		eslist(){
 			this.$router.push("list_history");
 		},
-	myyslist() {
-		this.$router.push("list_yslsjl");
-	},
+    myyslist() {
+      this.$router.push("list_yslsjl");
+    },
     //交易类业务查询
     transactionQuerylist() {
       this.$router.push("/ctt/yw/pubyw/queryList");
@@ -1792,7 +1855,12 @@ export default {
 			}else{
 				this.$bit.router.push(`/list_xf?ywxh=${ywxh}&jfjfz=1&type=agent`);
 			}
-		}
+		},
+    //盐城-公积金提取
+    ycGjj(){
+      let url='http://61.177.252.162:80/myycfund.jsp'
+      this.$bit.router.push('/goThreePage', { payUrl: url });
+    }
   },
 };
 </script>
@@ -1815,5 +1883,10 @@ export default {
   .col {
     padding: 0;
   }
+}
+.banjian{
+  padding: 0 8px;
+  text-align: center;
+  display: block;
 }
 </style>

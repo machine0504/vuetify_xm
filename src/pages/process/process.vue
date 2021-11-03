@@ -30,7 +30,8 @@
 		</template>
 		<!-- 业务流程进度 -->
 		<template>
-			<div class="bit-title"><bit-title  :title="'业务流程进度' + '(共用时:' + zongYongShi + ')'"></bit-title></div>
+			<div class="bit-title" v-if='!isChongQing' ><bit-title  :title="'业务流程进度' + '(共用时:' + zongYongShi + ')'"></bit-title></div>
+			<div class="bit-title" v-else><bit-title   title="业务流程进度"></bit-title></div>
 			<div class="process-content">
 				<template v-if="ifLYG">
 					<div style="display: flex;justify-content: flex-end;flex-wrap: nowrap;">
@@ -84,7 +85,7 @@
 											<v-stepper-step complete complete-icon="" step="">
 												<span class="bz">
 													{{ index + 1 }}.{{ lc.hdmc }}
-													<span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')">(用时{{ lc.yongShi }})</span>
+													<span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
 													<span v-if="lc.hdmc == '交款'" @click="payReload" class="payReload">(支付结果状态查询)</span>
 												</span>
 												<v-btn
@@ -129,7 +130,7 @@
 											<v-stepper-step step="">
 												<span class="bz">
 													{{ index + 1 }}.{{ lc.hdmc }}
-													<span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')">(用时{{ lc.yongShi }})</span>
+													<span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
 												</span>
 											</v-stepper-step>
 											<v-stepper-content step="" class="py-0">

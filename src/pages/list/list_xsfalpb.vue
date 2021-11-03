@@ -14,7 +14,7 @@
             <div class='scroll-xiangmu' v-if='!showtable' ref='scroll'>
                 <div class='xiangmu-box'>
                     <div class='card-box'  v-for='(item,index) in listData' :key="'index_zongdi' + index">
-                        <div class='title-ttt'>建设项目名称: {{item.jsydghxmmc}}({{item.jsydghxkzh}})</div>
+                        <div class='title-ttt'>建设项目名称: <span style="font-size:16px">{{item.jsydghxmmc}}({{item.jsydghxkzh}})</span></div>
                         <div class='content-text'>现有宗地数:<span style='margin-right:5px'></span>{{item.zd.length}}</div>
                         <div class='content-button'>
                             <v-btn class=" mt-1" color="primary" @click.stop='jiagehuishang(item)'>
@@ -166,10 +166,16 @@ export default {
 
          
             let zxharr = []
-            
+
+            //用来关联其他业务的对象
+            let jsonpostobj = [{type:"市场监督管理局买卖合同附件",pendingList:[],allZh1List:[],ywbh:''},
+				                               {type:"前期物业服务合同附件",ywbh:'',zdxh:""}]
             if(this.expanded.length>0){
+                 jsonpostobj[1].zdxh =  this.expanded[0].zdxh+''
                 this.expanded[0].zh1.forEach(item=>{
+                    jsonpostobj[0].allZh1List.push(item.zxh+'')
                         if(item.check==2){
+                              jsonpostobj[0].pendingList.push(item.zxh+'')
                             zxharr.push(item)
                         }
                 })
@@ -233,12 +239,20 @@ export default {
                      this.$loading.show()
                      this.$api.saveData(data).then(async res => {
                             this.ywbh = res;
+                         
+                            jsonpostobj[0].ywbh = res
+                            jsonpostobj[1].ywbh = res
+                            //先关联其他业务的文件
                             this.$loading.show();
-                            this.$bit.router.push('/detailXiaoShou',{ ywbh: res, ywxh: this.$route.query.ywxh });
+                            this.$http.post('/file/hand/type',jsonpostobj).then(file=>{
+                                this.$bit.router.push('/detailXiaoShou',{ ywbh:  this.ywbh, ywxh: this.$route.query.ywxh });
+                            })
+                            
                         }).catch(async err => {
                             this.$loading.hide();
                         });
                 }else{
+                    console.log(this.expanded)
                     this.$message.error('请先选择对应宗地和幢')
                 }
             }else{
@@ -318,28 +332,25 @@ export default {
                     overflow: hidden;
                     box-shadow: 0 3px 1px -2px rgb(0 0 0 / 20%), 0 2px 2px 0 rgb(0 0 0 / 14%), 0 1px 5px 0 rgb(0 0 0 / 12%);
                     .title-ttt{
-                        height: 66px;
+                        height: 99px;
                         line-height: 26px;
                         width: 100%;
                         box-sizing: border-box;
                         padding: 16px;
                         color:#fff;
                         font-size: 18px;
-                        span{
-                            float: right;
-                            font-size: 12px;
-                        }
+                      
                     }
-                    .content-text{
-                        padding-left: 16px;
+                   .content-text{
+                        padding-left: 20px;
                         color:#fff;
-                        height: 40px;
+                        height: 20px;
                         font-size: 14px;
                     }
                     .content-button{
                         padding-left: 16px;
-                        height: 56px;
-                    }
+                        height: 40px;
+                    }     
                    
                     .zhuang-box{
                         position: absolute;

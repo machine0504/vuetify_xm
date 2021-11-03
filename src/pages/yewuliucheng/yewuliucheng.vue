@@ -134,7 +134,7 @@
 		<submit :dialog='showsubmitbox' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitbox=false'></submit>
 		<submitjd :dialog='showsubmitJD' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitJD=false'></submitjd>
 		<yushoufangan :dialog='showyushoufangan' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showyushoufangan=false'></yushoufangan>
-	
+	    <submitjghsgd :dialog='showsubmitjghsgd' :qianzhangArray='qianzhangkeywordArr' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitjghsgd=false'></submitjghsgd>
 	</div>
 </template>
 
@@ -145,6 +145,7 @@
     import submit from './submit.vue'
 	import submitjd from './submitjd.vue'
 	import yushoufangan from './yushoufangan.vue'
+	import submitjghsgd from './submitjghsgd.vue'
 	import qianziqianzhang from './qianzhang.js'
     
 	export default {
@@ -153,7 +154,8 @@
 			TextAreaAutoComplete,
 			submit,
 			submitjd,
-			yushoufangan
+			yushoufangan,
+			submitjghsgd
 		
 		},
 		data: () => ({
@@ -191,6 +193,7 @@
 			showsubmitbox:false,
 			showsubmitJD:false,
 			showyushoufangan:false,
+			showsubmitjghsgd:false,
 			
 			submitywbh:"",
 
@@ -222,6 +225,7 @@
 				addParentFileNum:['3483','5638'],
 				keyWord:'3483_批准人,5638_预售方案监管部门盖章'},
 			],
+			
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 			chongqingqx:[],
 			ShowTiJiao:true,
@@ -327,7 +331,7 @@
 					    this.$message.error('意见内容和预售许可证号不能为空')
 					}
 					//重庆需要签字签章的页面
-				}else if(this.ywxh=='21418'||this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'){
+				}else if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'){
 					if(this.yjnr==''||this.yjnr==null){
 						this.$message.error('意见内容不能为空')
 					}else{
@@ -405,7 +409,6 @@
 
     //业务日志
     goYwrz(item) {
-		
         this.$router.push(`/ctt/yw/pubyw/process?ywxh=${item.ywxh}&ywbh=${item.ywbh}`)
     },
 
@@ -425,9 +428,13 @@
 			this.showyushoufangan = true
 			return false
 		}
+		if(this.ywxh=='21418'){
+			this.showsubmitjghsgd = true
+			return false
+		}
 
         //这里是重庆特殊的提交方案  判断签名签字是否完成 没完成则显示签名/签章按钮
-	    if(this.ywxh=='21418'||this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'){
+	    if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'){
           this.$loading.show()
 		  let grInfo = JSON.parse(localStorage.getItem("_userinfo"))  
 		  let qianzhangobj = {}

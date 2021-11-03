@@ -278,6 +278,11 @@ export default [
 		path: '/yewuliucheng',
 		name: 'yewuliucheng',
 		component: ( ) => import( '@/pages/yewuliucheng/yewuliucheng.vue' ),
-	}
+	},
+	{
+		path: '/queryListInfo',
+		name: 'queryListInfo',
+		component: ( ) => import( '@/pages/yewuliucheng/queryListInfo.vue' ),
+	},
 	
 ] 

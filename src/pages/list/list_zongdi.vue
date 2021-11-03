@@ -14,9 +14,10 @@
             <div class='scroll-xiangmu' v-if='!showtable' ref='scroll'>
                 <div class='xiangmu-box'>
                     <div class='card-box'  v-for='(item,index) in listData' :key="'index_zongdi' + index">
-                        <div class='title-ttt'>建设项目名称: {{item.jsydghxmmc}}({{item.jsydghxkzh}})</div>
+                        <div class='title-ttt'>建设项目名称: <span style="font-size:16px">{{item.jsydghxmmc}}({{item.jsydghxkzh}})</span></div>
+                        
                         <div class='content-text'>
-                            现有宗地数:<span style='margin-right:5px'>{{item.zd.length}}</span>
+                            现有宗地数:<span>{{item.zd.length}}</span>
 
                         </div>
                         <div class='content-button'>
@@ -47,7 +48,7 @@
                 <v-data-table
 					class="bit-table"
 					:headers="headers"
-					:items="listData"
+					:items="datalist"
 					item-key="uuid"
 					:mobile-breakpoint="959"
 					hide-default-footer
@@ -59,13 +60,9 @@
 					:single-select="false"
 					v-model="selected"
 				>
-                <template v-slot:item.select="{  }">
+                <template v-slot:item.select="{item  }">
                     <template >
-                        <v-btn  class="mb-1 ml-2 mt-1 " color="primary" >
-                            幢列表
-                            <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-                        </v-btn>
-                        <v-btn  class="mb-1 ml-2 mt-1 " color="primary" >
+                        <v-btn @click='newzhuang(item)'  class="mb-1 ml-2 mt-1 " color="primary" >
                             幢新增
                         </v-btn>
                     </template>
@@ -85,6 +82,11 @@
                     新增建设项目
                 </v-btn>
             </div>
+            <div class='bottom-button' v-if='showtable'>
+                <v-btn @click='showtable = false' class="mb-1 ml-2 mt-1" color="primary">
+                    返回建设项目
+                </v-btn>
+            </div>
         </div>
     </div>
 </template>
@@ -97,7 +99,7 @@ export default {
         return{
               headers : [
 				{ text: '项目名称', align: 'center', value: 'xmmc' },
-                { text: '宗地名称', align: 'center', value: 'zdmc' },
+                { text: '宗地不动产权证号码', align: 'center', value: 'tdsyzh' },
 				{ text: '宗地坐落', align: 'center', value: 'xmzl' },
 				{ text: '幢操作', align: 'center nowrap', value: 'select', width: '25%', }
 			],
@@ -118,6 +120,9 @@ export default {
             'crhtydjgrq','xmzqs','jzmj','lmdj','pq','sq','jj','gdjt','gy','cbd','sfszhjzsd','lsjndj','zhxqdj','zpsjzbl',
             'tdsyzh','zddjdydm','zl','jdb','ljx','sq1','dz','xz','nz','bz','tdsyqqdfs','zdmj','tdyt','qsrq','zzrq',
             'zzs','dkmc','jzzmj','zzmj','zzts','tcwmj','tcwts','jdctcwdmgs','jdctcwdxgs','sm','rjl','sheng','shi','qx'],
+
+            datalist:[],
+            xmmc:'',
         }
     },
     mounted(){
@@ -126,7 +131,11 @@ export default {
     },
     methods:{
         addZhuang(index){
-            this.active.push(index)  
+            //this.active.push(index)  
+            this.datalist = this.listData[index].zd
+            this.xmmc = this.listData[index].jsydghxmmc
+            this.datalist = this.datalist.filter(val=>{val.uuid = this.$bit.uuid();val.checkselect=false;val.xmmc=this.xmmc; return val});
+            this.showtable = true
         },
         shoujianshe(index){
               this.active.splice(this.active.indexOf(index),1)
@@ -166,7 +175,7 @@ export default {
 
         //新增幢
         async newzhuang(zd){
-            console.log(zd)
+            
             this.$loading.show()
             let data = {
                 jd_f:{}
@@ -219,6 +228,7 @@ export default {
                 this.$http.post('/adiAllPost/jghs-ldxx-get',{dwqch:this.grInfo.dwinfo.dwqch}).then(res=>{
                     if(this.tablePageData.currPageNo==1){
                         this.listData = res.jsxm.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val});
+                      
                     }else{
                         this.listData = [...this.listData,...res.jsxm.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val})];
                     }
@@ -251,12 +261,11 @@ export default {
             
             .xiangmu-box{
                 display: flex;
-              
                 flex-wrap: wrap;
                 justify-content:  space-evenly;
                 .card-box{
                     cursor: pointer;
-                    height: 168px;
+                   height: 168px;
                     width: 360px;
                     position: relative;
                     background: rgb(31, 112, 135);
@@ -265,36 +274,32 @@ export default {
                     overflow: hidden;
                     box-shadow: 0 3px 1px -2px rgb(0 0 0 / 20%), 0 2px 2px 0 rgb(0 0 0 / 14%), 0 1px 5px 0 rgb(0 0 0 / 12%);
                     .title-ttt{
-                        height: 60px;
-                        line-height: 30px;
+                        height: 99px;
+                        line-height: 26px;
                         width: 100%;
                         box-sizing: border-box;
                         padding: 16px;
                         color:#fff;
                         font-size: 18px;
-                        span{
-                            float: right;
-                            font-size: 12px;
-                        }
+                      
                     }
-                    .content-text{
-                        padding-left: 16px;
+                   .content-text{
+                        padding-left: 20px;
                         color:#fff;
-                        height: 50px;
+                        height: 20px;
                         font-size: 14px;
-                        line-height: 50px;
                     }
                     .content-button{
                         padding-left: 16px;
-                        height: 56px;
-                    }
+                        height: 40px;
+                    }     
                    
                     .zhuang-box{
                         position: absolute;
                         width: 360px;
-                        height: 168px;
-                        top: 168px;
-                        left: 0px;
+                        height: 100%;
+                        top: 0px;
+                        left: -360px;
                         transition: all 0.5s;
                         
                         background-color: rgb(56, 95, 115);
@@ -326,7 +331,7 @@ export default {
                         }
                     }
                      .activezhuang{
-                        top:0px
+                        left:0px
                     }
                 }
                 .card-box-ding{

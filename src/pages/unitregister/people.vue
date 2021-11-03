@@ -44,6 +44,7 @@
               <v-row>
                 <v-col :cols="cols" v-for="(item, i) in qyitems" :key="i">
                   <v-radio
+                    :data-cy="'qy'+i"
                     :label="
                       item.dickey.indexOf('权籍调查企业') !== -1
                         ? '权调企业'
@@ -99,7 +100,7 @@
       <other v-else-if="other" ref="other" @alldata="clickBtn"></other>
       <bz v-else-if="bz" ref="bz" @alldata="clickBtn"></bz>
       <v-row justify="center" align="center">
-        <v-checkbox
+        <v-checkbox data-cy="unitagree"
           v-model="checkbox"
           :rules="[(v) => !!v || '请同意注册相关协议']"
           required
@@ -137,6 +138,7 @@
         large
         min-width="250"
         @click="goPage"
+        data-cy="unitregister"
         >注册</v-btn
       >
     </v-row>

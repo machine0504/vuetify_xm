@@ -1,5 +1,8 @@
 <template>
-<v-form ref="form_dtyq" lazy-validation v-show='showContentBox'>
+<v-form ref="form_dtyq" lazy-validation >
+    <!-- 渲染时隐藏tabs跳转循环动画 -->
+    <div class='dingge' v-if="dingge"></div>
+
 	<div class="page-zjjg" ref="pageZjjg" v-if="!ifShow">
 		<v-tabs
 			v-model="tab"
@@ -138,7 +141,7 @@
                     <!-- 附件展示框 -->
                      <div v-if="zjlbData.length>0&&yq.yqbt=='附件'" class="modules-content" >
                         <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-                        <up-load :ywbh="ywbh" :uploadAble="canEdit" :zjlbData="zjlbData"></up-load>
+                        <up-load :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
                     </div>
 				</v-tab-item>
 			</template>
@@ -155,7 +158,7 @@
 		</v-tabs>
 
 		<!-- 按钮 -->
-        <div v-if='canEdit'>
+        <div v-if="ywdy.hddy.hdwzh == '首活动'">
             <bit-tip :tip="btnType.tip" center></bit-tip>
             <div class='btn-box'>
                 <v-btn v-for="(btn, index) in btnType.btns"  
@@ -222,7 +225,7 @@ export default {
         
             jilutab:'',
 
-            showContentBox:true,
+           
 
             fujianlist:[],
 
@@ -230,6 +233,8 @@ export default {
             xiangguanshow:false,
 
             datetestobj:dateObj,
+
+            dingge:true,
         };
 	},
 	async mounted() {
@@ -247,9 +252,10 @@ export default {
         await this.$http.get('/v2/business/redis/getStreetInfo').then(res=>{
             this.jiedaoArr = res
         })
-        //隐藏动态页签加载动画
         
+        //先获取业务数据
         await this.getYwData()
+        //先获取签章/签字状态
         await this.newQianZi(async ()=>{
             await this.getYwdy(async ()=>{
                 await this.getdayq(async ()=>{
@@ -285,7 +291,9 @@ export default {
                 this.selectYwxl = this.ywdy.ywdy.ywdyxh;
                 if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
                     this.canEdit = true;
-                
+                    if(this.qianZhangObj.status=='1'||this.qianZhangObj.status=='2'){
+                        this.canEdit = false;
+                    }
                     this.ssqcanEdit = !(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察')
                 } else {
                     this.canEdit = false;
@@ -299,7 +307,7 @@ export default {
         },
         //获取动态页签
         getdayq(callback) {
-            this.ifShow = true;
+            
             this.$loading.show();
             this.$api.getDtyq({ ymly: this.dtyqRt }).then((res) => {
                 this.ymms = res.ymms
@@ -371,22 +379,25 @@ export default {
                             }else{
                             if(zd.sm.disabled == "!canEdit"){
                                 zd.sm.disabled = !this.canEdit;
+                                if(zd.zdzwmc=='申请勘察时间'&&this.ywdy.hddy.hdwzh == "首活动"){
+                                    zd.sm.disabled = false
+                                }
                             }else{
                                 zd.sm.disabled = true;
                             }
                             }
                             if(this.ywdy.hddy.sjywmc=='项目管理|宗地新建'){
-                            if(yq.yqbt=='开发企业'||yq.yqbt=='项目'){
-                                zd.sm.disabled = true;
-                            }
+                                if(yq.yqbt=='开发企业'||yq.yqbt=='项目'){
+                                    zd.sm.disabled = true;
+                                }
                             }
                             if(this.ywdy.hddy.sjywmc=='项目管理|幢新建'){
-                            if(yq.yqbt=='开发企业'||yq.yqbt=='项目'||yq.yqbt=='宗地'){
-                                zd.sm.disabled = true;
-                            }
+                                if(yq.yqbt=='开发企业'||yq.yqbt=='项目'||yq.yqbt=='宗地'){
+                                    zd.sm.disabled = true;
+                                }
                             }
                         }catch(e){
-                        console.log(zd)
+                            console.log(zd)
                         }
                     });
                     }
@@ -571,14 +582,16 @@ export default {
                         this.tab = this.tabArr[count].yqbt+'tab';
                     }catch(e){
                         clearInterval(timertttt);
-                        this.showContentBox = true
+                       
+                        this.dingge = false
                         await this.$loading.hide();
                         this.hiddenLoadFn(false);
                     }
                     if (count <=0) {
                         clearInterval(timertttt);
                         this.tab = this.jilutab
-                        this.showContentBox = true
+                        this.dingge = false
+                       
                         await this.$loading.hide();
                         this.hiddenLoadFn(false);
                     }
@@ -692,7 +705,7 @@ export default {
             if(zd.zdzwmc=='装配率'&&this.ywdy.hddy.sjywmc=='进度勘察'){
                 if($event>0){
                     this.addfujianFile('装配式建筑商品房项目证明材料')
-                    this.addfujianFile('装配式建筑投资额证明材料（监理、开发企业、供应商三方盖章）')
+                    this.addfujianFile('装配式建筑投资额证明材料（由企业及相关公司出具）')
                 }else{
                     let splice = true
                     this.tabArr.forEach(yq=>{
@@ -708,7 +721,7 @@ export default {
                     })
                     if(splice){
                         this.zjlbData = this.zjlbData.filter(file=>{
-                            return file.wjmc!='装配式建筑投资额证明材料（监理、开发企业、供应商三方盖章）'
+                            return file.wjmc!='装配式建筑投资额证明材料（由企业及相关公司出具）'
                             &&file.wjmc!='装配式建筑商品房项目证明材料'
                         })
                     }
@@ -1007,6 +1020,7 @@ export default {
         },
         //获取附件列表
         async getfujian(callback) {
+          
             if(this.ywdy.hddy.hdwzh == "首活动"||this.ywdy.hddy.sjywmc=='单位管理'){
                 //如果是进度勘察或者价格会商需要先调用接口查询是否在其他业务上传过相同数据
                 let fujian = []
@@ -1034,6 +1048,7 @@ export default {
                     })
                     
                 }
+                this.$loading.show()
                 await this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
                     //添加一个附件筛选数组
                     let shaixuan = []
@@ -1054,7 +1069,7 @@ export default {
                     //将筛选过后的附件文件缓存住   
                     this.fujianlist = JSON.parse(JSON.stringify(this.zjlbData))
                     let ywshFilename = ['装配式建筑商品房项目证明材料',
-                                        '装配式建筑投资额证明材料（监理、开发企业、供应商三方盖章）',
+                                        '装配式建筑投资额证明材料（由企业及相关公司出具）',
                                         '数字化建造试点项目证明材料及试点楼栋清单',
                                         '三星级智慧工地证明材料及楼栋清单',
                                         '海绵城市、智慧小区、绿色生态小区等证明材料',
@@ -1073,7 +1088,7 @@ export default {
                                 if(indexone>=0){
                                     ywshFilename.splice( indexone, 1 );
                                 }
-                                let indextwo =  ywshFilename.indexOf( '装配式建筑投资额证明材料（监理、开发企业、供应商三方盖章）' )
+                                let indextwo =  ywshFilename.indexOf( '装配式建筑投资额证明材料（由企业及相关公司出具）' )
                                 if(indextwo>=0){
                                     ywshFilename.splice(indextwo , 1 );
                                 }
@@ -1099,19 +1114,21 @@ export default {
                             return ywshFilename.indexOf(filelist.wjmc)<0
                         })
                     }
-                   
+                    this.$loading.show()
                     if (callback) {
                         callback();
                     }
                 });
             }else{
                 let fujiancesh= []
+                 this.$loading.show()
                 fujiancesh = await this.$api.getZjList({ ywbh: this.$route.query.ywbh })
                 this.zjlbData = fujiancesh.total
                 let Zxharr = []
                 this.data.jd_f.zhlist.forEach(item=>{
                     Zxharr.push(item.zxh+'')
                 })
+                 this.$loading.show()
                 this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
                     console.log(JSON.stringify(res))
                     this.xiangguanfujian = []
@@ -1169,8 +1186,7 @@ export default {
             }
             await this.saveFn(async ()=>{
                 this.$loading.show()
-                this.showContentBox = false
-                //这里是让页面先进行渲染出来
+               
                 this.ifShow = true
                 this.data = {}
                 this.tabArr  = JSON.parse(JSON.stringify(this.tabArrCopy ))
@@ -1182,6 +1198,7 @@ export default {
         },
         //保存数据
         async saveFn(callback) {
+            this.dingge = true
             this.$loading.show()
             await this.$api.saveData(this.data).then((res) => {
                 this.$message.success('保存成功')
@@ -1192,6 +1209,7 @@ export default {
         },
         //要签字的提交管理部门
         async submitFn() {
+            this.dingge = false
             if(!this.$refs.form_dtyq.validate()){
                 this.$message.error('请将信息填写完整')
                 return false
@@ -1231,7 +1249,7 @@ export default {
         },
         //不需要签字的提交管理部门
         async submitFnNoSign(){
-            
+            this.dingge = false
             if(!this.$refs.form_dtyq.validate()){
                 this.$message.error('请将信息填写完整')
                 return false
@@ -1444,5 +1462,14 @@ export default {
     justify-content: center;
     align-items: center;
     border-top: 1px solid rgba(0, 0, 0, 0.02);
+}
+.dingge{
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    left: 0px;
+    top:0px;
+    background: #fff;
+    z-index:500;
 }
 </style>
