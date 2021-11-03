@@ -37,7 +37,7 @@
 							  <span class="icon-text">预购商品房预告预抵转商品房所有权抵押权登记</span>
 							</v-col>
 						</template>
-						<template v-else>
+						<template v-else-if="versionType.indexOf('盐城')==-1">
 							<v-col
 							  :cols="cols"
 							  align="center"
@@ -52,7 +52,7 @@
 							    src="../../assets/iconYanCheng.png"
 							    lazy-src="../../assets/loading.gif"
 							  ></v-img>
-							  <span class="icon-text">{{versionType.indexOf('盐城')!=-1?'商品房办证(转移+抵押)':'交房即发证(贷款)'}}</span>
+							  <span class="icon-text">交房即发证(贷款)</span>
 							</v-col>
 						</template>
             <!-- 交房即办证 -->
@@ -143,7 +143,7 @@
 							    src="../../assets/worklist.svg"
 							    lazy-src="../../assets/loading.gif"
 							  ></v-img>
-							  <span class="icon-text">{{versionType.indexOf('盐城')!=-1?'办件进度查询':'办件查询'}}</span>
+							  <span class="icon-text banjian">{{versionType.indexOf('盐城')!=-1?'办件进度查询':'办件查询'}}</span>
 							</v-col>
 						</template>
 						<template v-else>
@@ -161,7 +161,7 @@
 							    src="../../assets/worklist.svg"
 							    lazy-src="../../assets/loading.gif"
 							  ></v-img>
-							  <span class="icon-text">{{versionType.indexOf('盐城')!=-1?'办件进度查询':'办件查询'}}</span>
+							  <span class="icon-text banjian">{{versionType.indexOf('盐城')!=-1?'办件进度查询':'办件查询'}}</span>
 							</v-col>
 						</template>
            
@@ -411,7 +411,7 @@ import {
   showMenu3,
   showMenu4,
   setting,
-  menuNameReadfine
+  menuSorting
 } from "./func";
 export default {
   components: {},
@@ -699,6 +699,8 @@ export default {
               // this.expanArray = spellRow(this.expanArray);
               //菜单名称修改
               this.typeArray=setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
               let homedata=indexdata().zj
               arrdata.forEach((v) => {
@@ -879,6 +881,8 @@ export default {
               // this.expanArray = spellRow(this.expanArray);
               //菜单名称修改
               this.typeArray=setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
               let homedata=indexdata().zg
               console.log(homedata)
@@ -1059,6 +1063,8 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
               if(this.versionType.indexOf('盐城')!=-1){
                 // 盐城资金监管半路上车 8.20 
@@ -1186,6 +1192,8 @@ export default {
               // this.expanArray = spellRow(this.expanArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
               let homedata=indexdata().yh
               arrdata.forEach((v) => {
@@ -1251,6 +1259,8 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
               let homedata=indexdata().qjdc
               arrdata.forEach((v) => {
@@ -1278,6 +1288,8 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               let arrdata=this.typeArray
               arrdata=spellRow(arrdata)
               let homedata=indexdata().ch
@@ -1324,6 +1336,8 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               // this.typeArray = spellRow(this.typeArray);
               arrdata=spellRow(arrdata)
               let homedata=indexdata().fkfqy
@@ -1381,6 +1395,7 @@ export default {
             this.typeArray = spellRow(this.typeArray);
             //菜单名称修改
             this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+            this.typeArray = menuSorting(this.typeArray)
             // this.typeArray=this.typeArray.slice(2,3)
             //连云港-将现房买卖移到现房买卖抵后面
             if(this.versionType.indexOf('连云港')!=-1){
@@ -1478,6 +1493,8 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               // this.expanArray = spellRow(this.expanArray);
               arrdata=spellRow(arrdata)
               let homedata=indexdata().fkfqy
@@ -1543,6 +1560,8 @@ export default {
               // this.expanArray = spellRow(this.expanArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
               let homedata=indexdata().fkfqy
               arrdata.forEach((v) => {
@@ -1583,6 +1602,8 @@ export default {
               // this.expanArray = spellRow(this.expanArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              //盐城菜单名称重排序
+              this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
               let homedata=indexdata().fkfqy
               arrdata.forEach((v) => {
@@ -1862,5 +1883,10 @@ export default {
   .col {
     padding: 0;
   }
+}
+.banjian{
+  padding: 0 8px;
+  text-align: center;
+  display: block;
 }
 </style>

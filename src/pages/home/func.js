@@ -943,14 +943,68 @@ function setting(dwlb, typeArray) {
     }
     return typeArray
 }
-//菜单名称重新定义名称
-function menuNameReadfine(menuNameArr){
+//盐城菜单名称排序 20211102
+function menuSorting(menuArr){
+    let newArr=[]
+    let oldArr=menuArr
     if(window.baseConfig.versionType.indexOf('盐城') !== -1){
-        if(menuNameArr.length>0){
-            console.log(2354,menuNameArr)
+        if(menuArr.length>0){
+            menuArr.some((v,i)=>{
+                if(v.name=='商品房办证(转移登记)'){
+                    newArr.push(v)
+                    oldArr.splice(i,1)
+                    return;
+                }
+            })
+            menuArr.some((v,i)=>{
+                if(v.name=='二手房办证(转移登记)'){
+                    newArr.push(v)
+                    oldArr.splice(i,1)
+                    return;
+                }
+            })
+            menuArr.some((v,i)=>{
+                if(v.name=='二手房办证(转移+抵押)'){
+                    newArr.push(v)
+                    oldArr.splice(i,1)
+                    return;
+                }
+            })
+            newArr=newArr.concat(oldArr)
+            let newArr1=newArr
+            let data={
+                fn:()=>{
+                    if(Vue.prototype.$bit.isStaffFn()==='是'){
+                        Vue.prototype.$bit.router.push(`/list_staff?ywxh=17709&jfjfz=1`);
+                    }else{
+                        Vue.prototype.$bit.router.push(`/list_xf?ywxh=17709&jfjfz=1&type=agent`);
+                    }
+                },
+                name:'商品房办证(转移+抵押)',
+                show:true,
+                src:(function () {
+                    return require("../../assets/iconYanCheng.png")
+                }())
+            }
+            let isExist=false
+            newArr.some((v,i)=>{
+                //如果现房买卖存在 往后面插入现房买卖抵菜单
+                if(v.name=='商品房办证(转移登记)'){
+                    newArr1.splice(i+1,0,data)
+                    isExist=true
+                    return;
+                }
+            })
+            ////现房买卖不存在 往最前面插入现房买卖抵菜单
+            if(!isExist){
+                newArr1.unshift(data)
+            }
+            return newArr1
         }
+    }else{
+        return oldArr
     }
 }
 export {
-    menuRouter, menuRouter1, menuRouter2, menuRouter3, deleteName, spellRow, userRouter, showMenu, expandArr, indexdata, showMenu1, showMenu2, showMenu3, showMenu4, setting,menuNameReadfine
+    menuRouter, menuRouter1, menuRouter2, menuRouter3, deleteName, spellRow, userRouter, showMenu, expandArr, indexdata, showMenu1, showMenu2, showMenu3, showMenu4, setting,menuSorting
 }
