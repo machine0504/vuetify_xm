@@ -43,6 +43,7 @@
 				<v-spacer></v-spacer>
 				<v-btn
 					color="blue darken-1"
+          data-cy="addunit"
 					dark
 					@click="
 						() => {

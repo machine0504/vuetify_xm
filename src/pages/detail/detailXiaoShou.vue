@@ -139,14 +139,14 @@
 			<div class="pa-2 paddingbox" v-show="Step == 13">
 				<template v-if='zjlbData.length>0'>
 					<div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-					<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+					<up-load :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
 				</template>
 			</div>
 
 			<div class="pa-2 paddingbox" v-show="Step == 14">
 				<template v-if='zjlbData.length>0'>
 					<div style='padding-top:10px'><v-btn @click='xiangguanshow=true'>相关文件拖曳预览</v-btn></div>
-					<up-load :ywbh="ywbh" :zjlbData="xiangguanfile"></up-load>
+					<up-load :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="xiangguanfile"></up-load>
 				</template>
 			</div>
 
@@ -168,7 +168,7 @@
 		</div>
 	<!-- 附件悬浮框 -->
     <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
-	<xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='xiangguanshow=false'  :imgArr='xiangguanfile'></xuanfukuang>
+	<xuanfukuang :showbox='xiangguanshow' @cancelShowfujian='xiangguanshow=false'  :imgArr='xiangguanfile'></xuanfukuang>
 </div>
 
 
@@ -275,6 +275,7 @@ export default {
 
 		await this.newQianZi(async ()=>{
             await this.init()
+			
 			this.getfujian()
 			this.getjghsfujian()
 		})
@@ -347,7 +348,10 @@ export default {
 						this.kaifaqiye.grxx.push(this.dlr)
 					}
 					
-					
+					//防止有些项目土地出让金没有填写
+					if(this.ywData.jd_f.xmtdcrj==''||this.ywData.jd_f.xmtdcrj==null||this.ywData.jd_f.xmtdcrj==undefined){
+						this.ywData.jd_f.xmtdcrj = (this.ywData.jd_f.lmdj *10000) * (this.ywData.jd_f.jzmj*10000)/10000/10000
+					}
 				    this.ifShow = false
 					this.$loading.hide()
 					reslove()
