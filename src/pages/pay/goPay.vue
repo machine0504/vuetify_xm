@@ -901,6 +901,8 @@ export default {
 					let timerLs = setTimeout(async()=>{
 						console.log(this.$refs.lsDialog)
 					},0)
+				}else{
+					await this.$message.warning('未查到进出账流水信息!')
 				}
 			})
 		}
