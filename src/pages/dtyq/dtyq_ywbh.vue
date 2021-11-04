@@ -240,7 +240,7 @@ export default {
         };
 	},
 	async mounted() {
-       console.log('这是11-04版本')
+       console.log('这是11-04-02版本')
 	   this.ywbh = this.$route.query.ywbh
 	   this.ywxh = this.$route.query.ywxh
        
