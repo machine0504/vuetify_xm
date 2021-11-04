@@ -263,9 +263,8 @@ export default {
        
        //防止有些项目土地出让金没有填写
        if(this.data.jd_f.xmtdcrj==''||this.data.jd_f.xmtdcrj==null||this.data.jd_f.xmtdcrj==undefined){
-           this.data.jd_f.xmtdcrj = this.data.jd_f.lmdj * this.data.jd_f.jzmj
-       }
-  
+			this.data.jd_f.xmtdcrj = (this.data.jd_f.lmdj *10000) * (this.data.jd_f.jzmj*10000)/10000/10000
+		}
         //先获取签章/签字状态
         await this.newQianZi(async ()=>{
             await this.getYwdy(async ()=>{
@@ -834,7 +833,7 @@ export default {
                         if(yq.yqbt=='项目'){
                             yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
                                 if(zd.zdzwmc=='楼面单价'){
-                                    zd.modelVal = churangjin/jirong
+                                    zd.modelVal = ((churangjin*10000)/(jirong*10000))*10000/10000
                                     if(zd.modelVal==Infinity|| zd.modelVal==undefined||zd.modelVal==null){
                                     zd.modelVal  = 0
                                     }

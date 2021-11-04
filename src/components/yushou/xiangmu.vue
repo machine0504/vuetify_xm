@@ -59,13 +59,13 @@
                      <bit-select label="项目总期数" disabled v-model="data.jd_f.xmzqs" :items="qishu" item-text="text" item-value="value"  clearable></bit-select>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="土地出让金" disabled v-model="data.jd_f.xmtdcrj" clearable auto-grow :rules="formRules.moneyRules" suffix="万元"></bit-input>
+                    <bit-input label="土地出让金" disabled v-model="data.jd_f.xmtdcrj" clearable auto-grow :rules="formRules.moneyRules" suffix="元"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="计容总建筑面积" v-model="data.jd_f.jzmj" disabled  clearable auto-grow suffix="㎡"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="楼面单价" disabled v-model="data.jd_f.lmdj" clearable auto-grow :rules="formRules.moneyRules" suffix="万元"></bit-input>
+                    <bit-input label="楼面单价" disabled v-model="data.jd_f.lmdj" clearable auto-grow :rules="formRules.moneyRules" suffix="元/㎡"></bit-input>
                   </v-col>
                   
                 </v-row>

@@ -48,49 +48,49 @@
                       <v-card-text >
                           <v-row class="pa-0 ma-0" >
                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input label="自留住宅房号" v-model="zhuang.zlzzfh"   clearable auto-grow></bit-input>
+                                    <bit-input label="自留住宅房号" v-model="zhuang.zlzzfh"  :disabled="!canEdit"  clearable auto-grow></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input label="自留住宅建筑面积" v-model="zhuang.zlzzjzmj"  suffix ="㎡"   clearable auto-grow></bit-input>
+                                    <bit-input label="自留住宅建筑面积" v-model="zhuang.zlzzjzmj"  :disabled="!canEdit" suffix ="㎡"   clearable auto-grow></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-date label="自留住宅期限" v-model="zhuang.zlzzqx"   clearable auto-grow :today="false"> </bit-date>
+                                    <bit-date label="自留住宅期限" v-model="zhuang.zlzzqx"  :disabled="!canEdit"  clearable auto-grow :today="false"> </bit-date>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input label="自留商业房号" v-model="zhuang.zlsyfh"   clearable auto-grow></bit-input>
+                                    <bit-input label="自留商业房号" v-model="zhuang.zlsyfh"   :disabled="!canEdit" clearable auto-grow></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input label="自留商业建筑面积" v-model="zhuang.zlsyjzmj"   suffix ="㎡"   clearable auto-grow></bit-input>
+                                    <bit-input label="自留商业建筑面积" v-model="zhuang.zlsyjzmj"  :disabled="!canEdit"  suffix ="㎡"   clearable auto-grow></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-date label="自留商业期限" v-model="zhuang.zlsyqx"   clearable auto-grow :today="false"> </bit-date>
+                                    <bit-date label="自留商业期限" v-model="zhuang.zlsyqx"  :disabled="!canEdit"  clearable auto-grow :today="false"> </bit-date>
                                 </v-col>
                                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input label="自留办公房号" v-model="zhuang.zlbgfh"   clearable auto-grow></bit-input>
+                                    <bit-input label="自留办公房号" v-model="zhuang.zlbgfh"  :disabled="!canEdit"  clearable auto-grow></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input label="自留办公建筑面积" v-model="zhuang.zlbgjzmj"  suffix ="㎡"   clearable auto-grow></bit-input>
+                                    <bit-input label="自留办公建筑面积" v-model="zhuang.zlbgjzmj"  :disabled="!canEdit"  suffix ="㎡"   clearable auto-grow></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-date label="自留办公期限" v-model="zhuang.zlbgqx"   clearable auto-grow :today="false"> </bit-date>
+                                    <bit-date label="自留办公期限" v-model="zhuang.zlbgqx"   :disabled="!canEdit" clearable auto-grow :today="false"> </bit-date>
                                 </v-col>
                                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input label="自留车位房号" v-model="zhuang.zlcwfh"   clearable auto-grow></bit-input>
+                                    <bit-input label="自留车位房号" v-model="zhuang.zlcwfh"   :disabled="!canEdit" clearable auto-grow></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input label="自留车位个数"   v-model="zhuang.zlcwgs"   suffix ="个"   clearable auto-grow></bit-input>
+                                    <bit-input label="自留车位个数"   v-model="zhuang.zlcwgs"  :disabled="!canEdit"  suffix ="个"   clearable auto-grow></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-date label="自留车位期限" v-model="zhuang.zlcwqx"   clearable auto-grow :today="false"> </bit-date>
+                                    <bit-date label="自留车位期限" v-model="zhuang.zlcwqx"   :disabled="!canEdit" clearable auto-grow :today="false"> </bit-date>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input label="自留其他房号" v-model="zhuang.zlqtfh"    clearable auto-grow></bit-input>
+                                    <bit-input label="自留其他房号" v-model="zhuang.zlqtfh"  :disabled="!canEdit"   clearable auto-grow></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input label="自留其他建筑面积" v-model="zhuang.zlqtjzmj" ZLQTJZMJ   suffix ="㎡"   clearable auto-grow></bit-input>
+                                    <bit-input label="自留其他建筑面积" v-model="zhuang.zlqtjzmj"   :disabled="!canEdit"  suffix ="㎡"   clearable auto-grow></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-date label="自留其他期限" v-model="zhuang.zlqtqx"   clearable auto-grow :today="false"> </bit-date>
+                                    <bit-date label="自留其他期限" v-model="zhuang.zlqtqx"   :disabled="!canEdit" clearable auto-grow :today="false"> </bit-date>
                                 </v-col>
                                
                           </v-row>
