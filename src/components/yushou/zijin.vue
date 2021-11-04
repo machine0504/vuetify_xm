@@ -43,7 +43,7 @@
                     <v-card-text class="pa-2 pb-3 pt-1">
                         <v-row class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-select label="是否为本次监管银行"   v-model='juyh.js'  :items="jslbOpts" item-text="text" item-value="value"   clearable></bit-select>
+                                    <bit-select label="是否为本次监管银行" :disabled="!canEdit"   v-model='juyh.js'  :items="jslbOpts" item-text="text" item-value="value"   clearable></bit-select>
                                 </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称" :rules="formRules.NOEmpty" :disabled="!canEdit" v-model="juyh.dwqch" auto-grow clearable ></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" :rules="formRules.NOEmpty" :disabled="!canEdit" v-model="juyh.yhzh" auto-grow clearable ></bit-input></v-col>
