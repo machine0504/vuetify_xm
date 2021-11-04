@@ -229,10 +229,10 @@ export default {
                     });
                 }else{
                     this.xuanzhuang = 0
-                    let odiv = document.querySelector('.right-img-box')
-                    odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
+                   
                 }
-                
+                 let odiv = document.querySelector('.right-img-box')
+                    odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
                 this.showImgObj = item
                 this.showHeight = 300
                 this.showwidth =300
