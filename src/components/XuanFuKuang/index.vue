@@ -17,6 +17,11 @@
                                       $bit
                                         .returnImgUrl(imgsrc)
                                         .substring($bit.returnImgUrl(imgsrc).length - 3) == 'pdf'
+                                        ||
+                                      $bit
+                                        .returnImgUrl(imgsrc)
+                                        .substring($bit.returnImgUrl(imgsrc).length - 3) == 'PDF'
+
                                     "
                                      src="../../assets/Pdf.png"
                                      :class="{border_light:imgsrc.zjlj==showImgObj.zjlj}"
