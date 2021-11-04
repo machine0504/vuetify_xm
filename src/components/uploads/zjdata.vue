@@ -80,6 +80,12 @@
                 uploadEdit&&zjEdit(up.wjmc)
               "><span style="font-size: 16px">获取电子证照</span>
             </v-btn>
+            <v-btn class="add-btn" color="primary" depressed text @click="getLYGmarry(up.wjmc, up.wjxh, index)" v-if="
+              versionType.indexOf('连云港') !== -1 &&
+                zjSet(up.wjmc) &&
+                uploadEdit&&zjEdit(up.wjmc)
+              "><span style="font-size: 16px">获取电子证照</span>
+            </v-btn>
             <v-btn class="add-btn" color="primary" depressed text @click="openTLDialog(up.wjmc, up.wjxh, index)" v-if="
               versionType.indexOf('铜陵') !== -1  &&
                 zjSet(up.wjmc) &&
@@ -475,6 +481,100 @@ export default {
     },
     //盐城电子证照
     getYCmarry(wjmc, wjxh, index, CertificateNumber = "") {
+      //中介操作
+      if (
+        this.confirm.isJJr == "是" ||
+        this.grInfo.dqdwlb.indexOf("资规") != -1 ||
+        this.grInfo.dqdwlb.indexOf("住建") != -1
+      ) {
+        let sqr_zj = this.data.yd_ql.syq.concat(this.data.jd_ql.syq);
+        //传入中介的证件号码
+        // if(this.confirm.isJJr == "是"){
+        //   if(wjmc.indexOf('身份证')!=-1){
+        //     sqr_zj.push({
+        //       zjhm:this.grInfo.zjhm,
+        //       grqch:this.grInfo.grqch
+        //     })
+        //   }
+        // }
+        sqr_zj.forEach(async (v) => {
+          await this.$http
+            .post("/adiAllPost/dsj-dzzz-zzxz", {
+              CertificateHolderCode: v.zjhm,
+              CertificateNumber: CertificateNumber, //证照编号
+              CertificateType: this.zjName(wjmc),
+            })
+            .then((res) => {
+              if (res.dataList) {
+                //证件压缩
+                this.$bit.dealImage(
+                  "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+                  1400,
+                  (dataurl) => {
+                    this.$http
+                      .post("/file/upload", {
+                        zjxh: wjxh,
+                        ywbh: this.ywbh,
+                        zjmc: wjmc,
+                        imgdata: dataurl,
+                        sjly: "大数据中心"
+                      })
+                      .then((res) => {
+                        this.zjlistData[index].uploadList.push(res);
+                      });
+                  }
+                );
+              } else {
+                this.$confirm(
+                  `未找到尾号${v.zjhm.substr(-4)}的证件,请手动上传.014MDX`,
+                  [
+                    {
+                      text: "知道啦",
+                    },
+                  ]
+                );
+              }
+            });
+        });
+      } else {
+        this.$http
+          .post("/adiAllPost/dsj-dzzz-zzxz", {
+            CertificateHolderCode: this.grInfo.dwinfo.zjhm,
+            CertificateNumber: CertificateNumber, //证照编号
+            CertificateType: this.zjName(wjmc),
+          })
+          .then((res) => {
+            if (res.dataList) {
+              //证件压缩
+              this.$bit.dealImage(
+                "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+                1400,
+                (dataurl) => {
+                  this.$http
+                    .post("/file/upload", {
+                      zjxh: wjxh,
+                      ywbh: this.ywbh,
+                      zjmc: wjmc,
+                      imgdata: dataurl,
+                      sjly: "大数据中心"
+                    })
+                    .then((res) => {
+                      this.zjlistData[index].uploadList.push(res);
+                    });
+                }
+              );
+            } else {
+              this.$confirm("未找到,请手动上传.014MDX", [
+                {
+                  text: "知道啦",
+                },
+              ]);
+            }
+          });
+      }
+    },
+    //连云港电子证照
+    getLYGmarry(wjmc, wjxh, index, CertificateNumber = "") {
       //中介操作
       if (
         this.confirm.isJJr == "是" ||
