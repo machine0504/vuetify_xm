@@ -240,7 +240,7 @@ export default {
         };
 	},
 	async mounted() {
-       console.log('这是11-03版本')
+       console.log('这是11-04版本')
 	   this.ywbh = this.$route.query.ywbh
 	   this.ywxh = this.$route.query.ywxh
        
@@ -260,6 +260,11 @@ export default {
 
        this.qianzhangyi = httpinfo[3]
        this.qianzhanger = httpinfo[4]
+       
+       //防止有些项目土地出让金没有填写
+       if(this.data.jd_f.xmtdcrj==''||this.data.jd_f.xmtdcrj==null||this.data.jd_f.xmtdcrj==undefined){
+           this.data.jd_f.xmtdcrj = this.data.jd_f.lmdj * this.data.jd_f.jzmj
+       }
   
         //先获取签章/签字状态
         await this.newQianZi(async ()=>{
@@ -307,6 +312,8 @@ export default {
                     this.ssqcanEdit = false
                 }
                 this.dtyqRt=await peizhi(res.ywdy.sjywmc)
+
+               
                 if (callback) {
                     callback();
                 }
