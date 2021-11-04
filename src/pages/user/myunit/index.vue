@@ -202,7 +202,7 @@ export default {
 	},
 	async created() {
 		this.grInfo = JSON.parse(localStorage.getItem('_userinfo'));
-		if(JSON.stringify(this.grInfo)!='{}'){
+		if(this.grInfo&&this.grInfo.grqch&&this.grInfo.zjhm){
 			await this.init();
 		}else{
 			await this.getGrInfoFn(async ()=>{
@@ -434,7 +434,7 @@ export default {
 					}
 				}).catch(async err => {
 					await this.$loading.hide();
-					await this.$confirm('获取登录信息失败,请退出重新进入!')
+					await this.$confirm('获取登录信息失败,请退出重新进入!',[{text:'知道了'}])
 				});
 		},
 		//更改法定代表人

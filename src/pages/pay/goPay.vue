@@ -7,7 +7,34 @@
 				<span style="font-weight:bold;dispaly:block;font-size:18px">{{ day }}天:{{ hour }}时:{{ min }}分:{{ miao }}秒</span>
 			</div>
 		</div>
-		<v-card class="pa-3" v-if="allList.fei || allList.fksfk || allList.ldgh || allList.shui || allList.wxzj">
+		<v-card class="pa-3" v-if="allList.fei || allList.fksfk || allList.ldgh || allList.shui || allList.wxzj||allList.jyzj">
+			<!-- 交易资金 -->
+			<v-alert text color="info" v-if="allList.jyzj">
+				<h4 style="margin-bottom:20px;" class="headline">
+					<v-icon color="info">mdi-account-arrow-left</v-icon>
+					买方(交易资金)
+				</h4>
+				<template >
+					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+						<v-col cols="7" class="text-left">应缴监管资金金额：</v-col>
+						<v-col cols="5" class="text-right">{{allList.jyzj.jgje}}元</v-col>
+					</v-row>
+					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+						<v-col cols="7" class="text-left">已到账金额：</v-col>
+						<v-col cols="5" class="text-right">{{allList.jyzj.dzzje}}元</v-col>
+					</v-row>
+					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+						<v-col cols="5" class="text-left" style="color:#c0c0c0;">合计：</v-col>
+						<v-col cols="7" class="text-right" style="color:#c0c0c0;">{{zfje}}元</v-col>
+					</v-row>
+			
+					<v-col class="pa-8" cols="12" align="center" justify="center">		
+						<v-btn  @click="queryJyzjlsFn" style="width:100%;margin-bottom: 5px;" outlined color="#3198df">进出账流水</v-btn>
+						<v-btn  @click="posShow = true" style="width:100%" outlined color="#3198df">POS刷卡支付</v-btn>
+					</v-col>
+				</template>
+			</v-alert>
+			
 			<v-alert text color="info" v-if="chenShouData.length > 0">
 				<h4 style="margin-bottom:20px;" class="headline">
 					<v-icon color="info">mdi-account-arrow-left</v-icon>
@@ -129,13 +156,8 @@
 			</v-bottom-sheet>
 		</div>
 		<div class="reload">
-			<template v-if="isyancheng&&ywdy.hddy.llywmc.indexOf('期房')!=-1&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
-				<v-btn color="blue darken-1" dark @click="posShow = true" style="margin-right:10px">POS刷卡支付</v-btn>
-			</template>
-			<template v-else>
-				<v-btn color="blue darken-1" dark @click="showmoney" v-if="isyancheng" style="margin-right:10px">银行支付额度查询</v-btn>
-				<v-btn color="blue darken-1" dark @click="payReload">支付结果查询</v-btn>
-			</template>
+			<v-btn color="blue darken-1" dark @click="showmoney" v-if="isyancheng" style="margin-right:10px">银行支付额度查询</v-btn>
+			<v-btn color="blue darken-1" dark @click="payReload">支付结果查询</v-btn>
 		</div>
 		<!-- POS -->
 		<template>
@@ -608,7 +630,11 @@ export default {
 						}
 					}
 				}
-
+				//交易资金
+				if(JSON.stringify(this.allList.jyzj)!='{}'&&this.allList.jyzj){
+					this.zfje = ((+this.allList.jyzj.jgje)?(+this.allList.jyzj.jgje):0) - ((+this.allList.jyzj.dzzje)?(+this.allList.jyzj.dzzje):0);
+				}
+				
 				let chenShouNamesB = Array.from(new Set(chenShouNamesA)); //去重
 				let zhuanRangNamesB = Array.from(new Set(zhuanRangNamesA)); //去重
 				for (let i = 0; chenShouNamesB.length > i; i++) {
@@ -818,6 +844,12 @@ export default {
 			this.posCodeShow = false;
 			await this.$loading.show();
 			await this.refreshCurrentPageFn();
+		},
+		//进出账流水
+		async queryJyzjlsFn(){
+			await this.$http.post('/pay/queryJyzjls',{ywbh:this.ywbh}).then(async res=>{
+				
+			})
 		}
 	}
 };
