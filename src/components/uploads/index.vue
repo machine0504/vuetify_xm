@@ -15,6 +15,10 @@
               $bit
                 .returnImgUrl(item1)
                 .substring($bit.returnImgUrl(item1).length - 3) != 'pdf'
+              &&
+              $bit
+                .returnImgUrl(item1)
+                .substring($bit.returnImgUrl(item1).length - 3) != 'PDF'
             "
             v-lazy="compressImg(item1, 0)"
             width="100"

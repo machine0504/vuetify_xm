@@ -7,7 +7,7 @@
 						<template>
 							<v-row>
 								<v-col cols="12" sm="12" md="6" lg="4">
-									<bit-input auto-grow label="业务名称" v-model="searchData" ></bit-input>
+									<bit-input auto-grow label="业务关键字" v-model="searchData" ></bit-input>
 								</v-col>
 								<v-col cols="12" sm="12" md="6" lg="4">
 									<bit-select auto-grow :noDefault='true' :items='chongqingqx' :clearable="true" item-text="dickey" item-value="dicvalue" label="所属区域" v-model="ssqx" ></bit-select>
