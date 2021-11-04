@@ -70,7 +70,7 @@
 													<bit-input label="抵押物分类" disabled :items="$selectList.dywfl" item-text="dickey" item-value="dicvalue" v-model="ql.dywfl"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="不动产登记证明号" auto-grow clearable v-model="ql.bdcdjzmh"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="不动产登记单元代码" auto-grow clearable v-model="ql.bdcdjdydm"></bit-input></v-col>
+												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-if='false' disabled label="不动产登记单元代码" auto-grow clearable v-model="ql.bdcdjdydm"></bit-input></v-col> -->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="抵押面积" auto-grow clearable v-model="ql.dymj" suffix="平米"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="抵押金额" auto-grow clearable v-model="ql.dyje" suffix="元"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit" label="抵押人全称" auto-grow clearable v-model="ql.dyrqc"></bit-input></v-col>

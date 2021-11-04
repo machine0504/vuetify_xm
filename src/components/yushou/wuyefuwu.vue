@@ -127,6 +127,7 @@ export default {
              arr = this.data.jd_f.zhlist[0].wyf.split('/')
         }
         if(arr.length>0){
+            
             this.lianpai   = arr[0]
             this.deiping   = arr[1]
             this.duoceng   = arr[2]
@@ -135,12 +136,42 @@ export default {
             this.chaogaoceng   = arr[5]
             this.dapingceng   = arr[6]
 
-            this.shangye   = arr[7]
+            this.shangye   = arr[7] 
             this.bangong   = arr[8]
             this.chewei    = arr[9]
 
-       
+            if( this.lianpai=='undefined'){
+                 this.lianpai = 0
+            }
+            if( this.deiping=='undefined'){
+                 this.deiping = 0
+            }
+            if( this.duoceng=='undefined'){
+                 this.duoceng = 0
+            }
+            if( this.xiaogaoceng=='undefined'){
+                 this.xiaogaoceng = 0
+            }
+            if( this.gaoceng=='undefined'){
+                 this.gaoceng = 0
+            }
+            if( this.chaogaoceng=='undefined'){
+                 this.chaogaoceng = 0
+            }
+            if( this.dapingceng=='undefined'){
+                 this.dapingceng = 0
+            }
+            if( this.shangye=='undefined'){
+                 this.shangye = 0
+            }
+            if( this.bangong=='undefined'){
+                 this.bangong = 0
+            }
+            if( this.chewei=='undefined'){
+                 this.chewei = 0
+            }
         }
+        
        
         
 
