@@ -246,7 +246,7 @@ export default {
 				zjlb:"统一社会信用代码",
 				js:"住建/房管"
 			},
-			checkbox:'',
+			checkbox:false,
 
 			zjlbData:[],
 			canEdit:true,
@@ -278,6 +278,7 @@ export default {
 			
 			this.getfujian()
 			this.getjghsfujian()
+			this.fileSort()
 		})
 		
 		
@@ -296,8 +297,7 @@ export default {
                         this.ywData.jd_f.fpq = this.ywData.jd_f.pq.split('/')[0]
 					    this.ywData.jd_f.zpq = this.ywData.jd_f.pq.split('/')[1]
 					}catch(e){}
-					
-                    console.log('aaaaa')
+				
 					//开发企业页签数据处理
 					let showfzr = false
 					let showfr = false
@@ -371,6 +371,7 @@ export default {
 						if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.hddy.xtmc == '一体化' ){
 							this.canEdit = true;
 						}else{
+							this.checkbox = true
 							this.canEdit = false;
 						}
 						reslove()
@@ -467,7 +468,7 @@ export default {
 			let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
 			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
 			if(qianzhang.isExistt&&qianzhangdata.type=='fail'){
-				if(qianzhang.signData.isFinish){
+				if(qianzhang.signData.isFinish){ 
 				await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
 				await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
 				}
@@ -480,6 +481,11 @@ export default {
 
         //提交给签章人员
 		async SubmitQianZhang(){
+			if(this.checkbox==false){
+				this.Step = 12
+				this.$message.error('请先同意预售行为承诺')
+                return false
+			}
 			if(!this.$refs.wuyefuwu.validate()){
                 this.$message.error('请将物业服务相关信息填写完成')
 				this.$loading.hide()
@@ -498,11 +504,13 @@ export default {
 				this.Step = 10
 				return false
 			}
+			
 			 let fujianBoolean = await this.validatefile()
             if(!fujianBoolean){
                 this.$message.error('附件未上传完成')
                 return false
             }
+			
 			this.$loading.show()
 			this.saveFn(()=>{
 				this.submitFn()
@@ -639,7 +647,7 @@ export default {
             return new Promise((resolve,reject)=>{
                 let  fujianvalidate = true
                      this.zjlbData.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他'){
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他资料（非必传资料）'&&item.wjmc!='拟预售楼盘土地及建筑物未抵押证明（非必传资料）'){
                             fujianvalidate = false
                         }
                     })
@@ -729,16 +737,21 @@ export default {
 			})
 		},
 		
-        //获取同物业形态  和 同宗地附件判断
-		async getfileUnique(){
-			return new Promise((reslove,reject)=>{
-				 let jsonpostobj = [{type:"市场监督管理局买卖合同附件",pendingList:[],allZh1List:[],ywbh:this.ywbh},
-				                    {type:"前期物业服务合同附件",ywbh:this.ywbh,zdxh:"231"}]
-                 this.$http.post('/file/hand/type',jsonpostobj).then(res=>{
-					 reslove(res)
-				 })
-			})
-		},
+         //将其他资料 排序到最后
+		 fileSort(){
+            let qitafile = {}
+            this.zjlbData.forEach(file=>{
+                if(file.wjmc=='其他资料（非必传资料）'){
+                    qitafile = JSON.parse(JSON.stringify(file)) 
+                }
+                
+            })
+            this.zjlbData =this.zjlbData.filter(file=>{
+                return file.wjmc!='其他资料（非必传资料）'
+            })
+             this.zjlbData.push(qitafile)
+
+        },
 	}
 }
 </script>

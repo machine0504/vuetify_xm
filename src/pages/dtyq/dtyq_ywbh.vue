@@ -264,13 +264,14 @@ export default {
        //防止有些项目土地出让金没有填写
        if(this.data.jd_f.xmtdcrj==''||this.data.jd_f.xmtdcrj==null||this.data.jd_f.xmtdcrj==undefined){
 			this.data.jd_f.xmtdcrj = (this.data.jd_f.lmdj *10000) * (this.data.jd_f.jzmj*10000)/10000/10000
-		}
+	   }
         //先获取签章/签字状态
         await this.newQianZi(async ()=>{
             await this.getYwdy(async ()=>{
                 await this.getdayq(async ()=>{
                     await this.getfujian(()=>{
                         this.btnTypeFn()
+                        this.fileSort()
                     })
                 })
             })
@@ -279,7 +280,9 @@ export default {
 		
 		
 	},
-	watch: {},
+	watch: {
+        
+    },
 	methods: {
         //获取已经保存的页面数据
         getYwData(){
@@ -1125,6 +1128,7 @@ export default {
                             return ywshFilename.indexOf(filelist.wjmc)<0
                         })
                     }
+                 
                     this.$loading.show()
                     if (callback) {
                         callback();
@@ -1341,7 +1345,7 @@ export default {
                 console.log( this.zjlbData)
                 let  fujianvalidate = true
                      this.zjlbData.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他'){
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他资料（非必传资料）'){
                             fujianvalidate = false
                         }
                     })
@@ -1359,7 +1363,7 @@ export default {
                         }
                     })
                     if(addfile){
-                        this.zjlbData.push(file)
+                        this.zjlbData.unshift(file)
                     }
                 }
             })
@@ -1388,6 +1392,23 @@ export default {
             }
           }
         },
+
+        fileSort(){
+            let qitafile = {}
+            this.zjlbData.forEach(file=>{
+                if(file.wjmc=='其他资料（非必传资料）'){
+                    qitafile = JSON.parse(JSON.stringify(file)) 
+                }
+                
+            })
+            this.zjlbData =this.zjlbData.filter(file=>{
+                return file.wjmc!='其他资料（非必传资料）'
+            })
+             this.zjlbData.push(qitafile)
+
+        },
+
+        
        
         
 	}
