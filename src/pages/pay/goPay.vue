@@ -9,7 +9,7 @@
 		</div>
 		<v-card class="pa-3" v-if="allList.fei || allList.fksfk || allList.ldgh || allList.shui || allList.wxzj||allList.jyzj">
 			<!-- 交易资金 -->
-			<v-alert text color="info" v-if="allList.jyzj">
+			<v-alert text color="info" v-if="JSON.stringify(allList.jyzj)!='{}'&&allList.jyzj">
 				<h4 style="margin-bottom:20px;" class="headline">
 					<v-icon color="info">mdi-account-arrow-left</v-icon>
 					买方(交易资金)
@@ -197,6 +197,50 @@
 				</v-card>
 			</v-dialog>
 		</template>
+		<!-- 进出账流水 -->
+		<template>
+			<v-dialog v-model="lsShow" persistent max-width="800px" ref="lsDialog">
+				<v-card>
+					<v-card-title></v-card-title>
+					<v-card-text style="padding: 0 10px;">
+						<div v-for="(ls,index) in jyzjls" :key="index" style="background-color: #e5f3fe !important;color: #2196f3 !important;font-size: 16px;padding: 10px;margin-bottom: 16px;border-radius: 4px;">
+								<v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+									<v-col cols="5" class="text-left">交易金额：</v-col>
+									<v-col cols="7" class="text-right">{{ls.xzhbqfs}}元</v-col>
+								</v-row>
+								<v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+									<v-col cols="5" class="text-left">交易时间：</v-col>
+									<v-col cols="7" class="text-right">{{ls.jyfqsj}}</v-col>
+								</v-row>
+								<v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+									<v-col cols="5" class="text-left">交易类型：</v-col>
+									<v-col cols="7" class="text-right">{{ls.jylx}}</v-col>
+								</v-row>
+								<v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+									<v-col cols="5" class="text-left">交易状态：</v-col>
+									<v-col cols="7" class="text-right">{{ls.jyzt}}</v-col>
+								</v-row>
+								<v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+									<v-col cols="5" class="text-left">银行流水号：</v-col>
+									<v-col cols="7" class="text-right">{{ls.jylsh}}</v-col>
+								</v-row>
+								<v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+									<v-col cols="5" class="text-left">资金性质：</v-col>
+									<v-col cols="7" class="text-right">{{ls.sfzjlb}}</v-col>
+								</v-row>
+								<v-row cols="12" align="start" justify="end" no-gutters>
+									<v-col cols="5" class="text-left">交易渠道：</v-col>
+									<v-col cols="7" class="text-right">{{ls.zjly}}</v-col>
+								</v-row>
+						</div>
+					</v-card-text>
+					<v-divider></v-divider>
+					<v-card-actions style="display: flex;justify-content: center;">
+						<v-btn color="red darken-1" large dark @click="lsShow = false" style="min-width: 40%;"> 关 闭 </v-btn>
+					</v-card-actions>
+				</v-card>
+			</v-dialog>
+		</template>
 	</v-container>
 </template>
 <script>
@@ -213,8 +257,10 @@ export default {
 			posCodeUrl:'',
 			zfje:'',
 			formRules,
+			lsShow:false,
 			posShow: false,
 			posCodeShow:false,
+			jyzjls:[],
 			isyancheng: window.baseConfig.versionType.indexOf('盐城') != -1,
 			isBaoJi: window.baseConfig.versionType.indexOf('宝鸡') != -1,
 			zjeCN: '',
@@ -847,8 +893,17 @@ export default {
 		},
 		//进出账流水
 		async queryJyzjlsFn(){
-			await this.$http.post('/pay/queryJyzjls',{ywbh:this.ywbh}).then(async res=>{
-				
+			await this.$loading.show();
+			await this.$http.post('/pay/queryJyzjls',{bitload:false,ywbh:this.ywbh}).then(async res=>{
+				if(res&&res.ls&&res.ls.length>0){
+					this.jyzjls = res.ls;
+					this.lsShow = true;
+					let timerLs = setTimeout(async()=>{
+						console.log(this.$refs.lsDialog)
+					},0)
+				}else{
+					await this.$message.warning('未查到进出账流水信息!')
+				}
 			})
 		}
 	}
