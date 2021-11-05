@@ -1093,7 +1093,7 @@ export default {
 		async getSSYWBH(callback) {
 			await this.$api.getSSYWBH({ ywbh: this.ywbh }).then(res => {
 				if(res){
-					this.ssywbhData = res;
+					this.ssywbhData = res?res:{};
 					this.ssywbhData.ywbh = res.ssywbh;
 				}
 				if (callback) {
@@ -1104,7 +1104,7 @@ export default {
 		//获取下手业务编号
 		async getXSYWBH(callback) {
 			await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(res => {
-				this.xsywbhData = res;
+				this.xsywbhData = res?res:{};
 				if (callback) {
 					callback();
 				}
@@ -1883,7 +1883,7 @@ export default {
 								//根据ywdy.hddy.hdjgx=='串案'来判断是否还有下一手
 								if (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案') {
 									await this.getXSYWBH(async () => {
-										if (this.xsywbhData) {
+										if (this.xsywbhData&&this.xsywbhData.ywbh) {
 											await this.$loading.hide();
 											await this.$confirm(`提交成功！请${this.jdStr}继续完成抵押业务`, [
 												{
