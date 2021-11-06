@@ -201,7 +201,6 @@ export default {
 		};
 	},
 	async mounted() {
-		alert(JSON.stringify(this.grInfo));
 		await this.getGrInfoFn(async ()=>{
 			await this.init();
 		})
@@ -427,11 +426,9 @@ export default {
 		//获取个人信息
 		async getGrInfoFn(callback) {
 			await this.$loading.show();
-			alert(JSON.stringify(this.$bit.storage.getItem('isToken')));
 			await this.$api.getGrInfo().then(async res => {
-					alert(JSON.stringify(res));
 					res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-					this.grInfo = res;
+					this.grInfo = res.userinfo;
 					if (callback) {
 						callback();
 					}
