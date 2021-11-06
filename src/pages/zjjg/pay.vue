@@ -317,7 +317,7 @@
 														:items="yinhang"
 														itemText="dwqch"
 														itemValue="dwqch"
-														listheight='150'
+														:listheight='150'
 														></bit-autocomplete>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
