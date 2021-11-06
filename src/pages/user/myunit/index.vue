@@ -153,7 +153,7 @@ export default {
 	data: () => {
 		return {
 			//登录人个人序号
-			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			grInfo: {},
 			dwqch: '',
 			zjhm: '',
 			lxdh: '',
