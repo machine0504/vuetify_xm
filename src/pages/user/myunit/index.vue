@@ -201,14 +201,10 @@ export default {
 		};
 	},
 	async mounted() {
-		alert(this.grInfo&&this.grInfo.grqch&&this.grInfo.zjhm);
-		if(this.grInfo&&this.grInfo.grqch&&this.grInfo.zjhm){
+		alert(JSON.stringify(this.grInfo));
+		await this.getGrInfoFn(async ()=>{
 			await this.init();
-		}else{
-			await this.getGrInfoFn(async ()=>{
-				await this.init();
-			})
-		}	
+		})
 	},
 	methods: {
 		//初始化函数
