@@ -428,6 +428,8 @@ export default {
 			await this.$loading.show();
 			await this.$api.getGrInfo().then(async res => {
 					res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+					//存到vuex
+					await this.$store.commit("userInfo/set", res);
 					this.grInfo = res.userinfo;
 					if (callback) {
 						callback();
