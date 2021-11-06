@@ -153,7 +153,7 @@ export default {
 	data: () => {
 		return {
 			//登录人个人序号
-			grInfo: {},
+			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			dwqch: '',
 			zjhm: '',
 			lxdh: '',
@@ -200,8 +200,8 @@ export default {
 			pageTotal: 1
 		};
 	},
-	async created() {
-		this.grInfo = JSON.parse(localStorage.getItem('_userinfo'));
+	async mounted() {
+		alert(this.grInfo&&this.grInfo.grqch&&this.grInfo.zjhm);
 		if(this.grInfo&&this.grInfo.grqch&&this.grInfo.zjhm){
 			await this.init();
 		}else{
@@ -438,7 +438,7 @@ export default {
 					}
 				}).catch(async err => {
 					await this.$loading.hide();
-					await this.$confirm('获取登录信息失败,请退出重新进入!',[{text:'知道了'}])
+					await this.$confirm('获取个人信息失败,请退出重新进入!',[{text:'知道了'}])
 				});
 		},
 		//更改法定代表人
