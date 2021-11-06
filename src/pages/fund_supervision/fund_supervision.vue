@@ -126,7 +126,7 @@ export default {
         }
       })
     },
-    toReport(){
+    toReport() {
       this.$router.push('/report_menu_clf')
     },
     // 滚动时列表查询
@@ -165,7 +165,8 @@ export default {
             this.$loading.show()
             await this.$api.getAdi('clfzjjg-xnzzh-zjhz', {
               JYLX: '02',
-              YWBH: item.ywbh
+              YWBH: item.ywbh,
+              hjVersion:this.versionType
             }).then(async res => {
               await this.$loading.hide();
               await this.$confirm('划款成功!', [{ text: '知道了' }]);
@@ -188,7 +189,8 @@ export default {
             this.$loading.show()
             await this.$api.getAdi('clfzjjg-xnzzh-zjhz', {
               JYLX: '03',
-              YWBH: item.ywbh
+              YWBH: item.ywbh,
+              hjVersion:this.versionType
             }).then(async res => {
               await this.$loading.hide();
               await this.$confirm('退款成功!', [{ text: '知道了' }]);
