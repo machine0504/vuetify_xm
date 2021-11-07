@@ -27,10 +27,12 @@
 						<v-col cols="5" class="text-left" style="color:#c0c0c0;">合计：</v-col>
 						<v-col cols="7" class="text-right" style="color:#c0c0c0;">{{zfje}}元</v-col>
 					</v-row>
-			
+					<v-row cols="12">
+						<v-col style="color:#F0AD4E;font-size: 14px;" align="left">{{ allList.zjjgxx }}</v-col>
+					</v-row>
 					<v-col class="pa-8" cols="12" align="center" justify="center">		
-						<v-btn  @click="queryJyzjlsFn" style="width:100%;margin-bottom: 5px;" outlined color="#3198df">进出账流水</v-btn>
-						<v-btn  @click="posShow = true" style="width:100%" outlined color="#3198df">POS刷卡支付</v-btn>
+						<v-btn  @click="posShow = true" style="width:100%;margin-bottom: 5px;" outlined color="#3198df">POS刷卡支付</v-btn>
+						<v-btn  @click="queryJyzjlsFn" style="width:100%;" outlined color="#3198df">进出账流水</v-btn>	
 					</v-col>
 				</template>
 			</v-alert>
@@ -84,10 +86,6 @@
 				<!-- <v-col cols="6" align="end">{{zje}}元</v-col> -->
 				<v-col cols="6" align="end">{{ allList.zfzje }}元</v-col>
 			</v-row>
-			<v-row cols="12">
-				<v-col style="color:#F0AD4E;font-size: 14px;" align="left">{{ allList.zjjgxx }}</v-col>
-			</v-row>
-
 			<v-row cols="12">
 				<v-spacer></v-spacer>
 				<v-col cols="6" align="end" style="color: #F0AD4E;font-size: 14px;margin-top:-20px;">{{ zjeCN }}</v-col>
