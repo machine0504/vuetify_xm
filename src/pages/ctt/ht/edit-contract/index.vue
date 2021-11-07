@@ -1440,9 +1440,7 @@ export default {
 		async jiaoyanHTInfo(ywInfo,tmpYwInfo,isMsg) {
 			await this.$http.post("validateContractData", ywInfo).then(async res => {
 				console.log("检验合同数据=====res",res);
-				if(res.type=="success"){
-					this.baocunHTData(tmpYwInfo,isMsg);
-				}
+				this.baocunHTData(tmpYwInfo,isMsg);
 			})
 		},
 		
@@ -1453,7 +1451,7 @@ export default {
 			//处理历史数据
 			let saveHistoryRes =await this.dealHistoryData(this.getEditDom().innerHTML);
 			
-			if (saveContactDataResp && saveHistoryRes && isMsg) {
+			if (saveContactDataResp && isMsg) {
 			    this.$message.success('保存成功'+" 006ZX")
 			}
 			//调用pdf生成
@@ -1545,9 +1543,7 @@ export default {
 					checkYwInfo.htlx = this.templateId;
 					await this.$http.post("validateContractData", checkYwInfo).then(async res => {
 						console.log("检验合同数据=====res",res);
-						if(res.type=="success"){
-							let saveContactDataResp = await saveContractData(tmpYwInfo)
-						}
+						let saveContactDataResp = await saveContractData(tmpYwInfo);
 					})
 				}else{
 					let saveContactDataResp = await saveContractData(tmpYwInfo)
