@@ -297,7 +297,6 @@ export default {
 				})
 			})
 		},
-       
         //获取ywdy
         async getYwdy(callback) {
             await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async (res) => {
@@ -554,7 +553,7 @@ export default {
                                             })
                                         }
                                     })
-                                    let dateTime =  new Date('2021-10-28');
+                                    let dateTime =  new Date();
                                     let dataValue = new Date(kancha)
                                     if((dataValue-dateTime)>86400000){
                                         this.data.jd_f.zhlist.forEach(zh=>{
@@ -1139,16 +1138,19 @@ export default {
                 });
             }else{
                 let fujiancesh= []
-                 this.$loading.show()
+                this.$loading.show()
                 fujiancesh = await this.$api.getZjList({ ywbh: this.$route.query.ywbh })
                 this.zjlbData = fujiancesh.total
+                this.zjlbData = this.zjlbData.filter(file=>{
+                    return  file.uploadList.length && file.uploadList.length>0
+                })
+
                 let Zxharr = []
                 this.data.jd_f.zhlist.forEach(item=>{
                     Zxharr.push(item.zxh+'')
                 })
-                 this.$loading.show()
+                this.$loading.show()
                 this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
-                    console.log(JSON.stringify(res))
                     this.xiangguanfujian = []
                     //将相同文件类型的文件链接进行合并展示
                     res.total.forEach(item=>{
@@ -1166,6 +1168,9 @@ export default {
                         }else{
                             this.xiangguanfujian.push(item)
                         }
+                    })
+                    this.xiangguanfujian =  this.xiangguanfujian.filter(file=>{
+                        return  file.uploadList.length && file.uploadList.length>0
                     })
                     if (callback) {
                         callback();
@@ -1407,7 +1412,7 @@ export default {
             this.zjlbData =this.zjlbData.filter(file=>{
                 return file.wjmc!='其他资料（非必传资料）'
             })
-             this.zjlbData.push(qitafile)
+            this.zjlbData.push(qitafile)
 
         },
 
