@@ -141,7 +141,7 @@
                     <!-- 附件展示框 -->
                      <div v-if="zjlbData.length>0&&yq.yqbt=='附件'" class="modules-content" >
                         <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-                        <up-load :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
+                        <up-load  :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
                     </div>
 				</v-tab-item>
 			</template>
@@ -151,7 +151,7 @@
 			    </v-tab>
                 <v-tab-item value="xiangguan" key="xiangguan'">
                     <div style='padding-top:10px'><v-btn @click='xiangguanshow=true'>相关文件拖曳预览</v-btn></div>
-                    <up-load :ywbh="ywbh" :uploadAble="canEdit" :zjlbData="xiangguanfujian"></up-load>
+                    <up-load :ywbh="ywbh"  :uploadAble="canEdit" :zjlbData="xiangguanfujian"></up-load>
                 </v-tab-item>
             </template>
             
@@ -248,9 +248,9 @@ export default {
        let httpinfo = await Promise.all([this.$http.get('/v2/business/redis/getAreaInfo'), 
                                          this.$http.get('/v2/business/redis/getStreetInfo'),
                                          this.$api.queryDetailData({ywbh:this.ywbh}),
-                                         this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh},
+                                         this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}),
                                          this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
-                                         )])
+                                         ])
        this.pianqu = httpinfo[0].data
        this.pianqu.unshift({key: "无",value:'无'})
 
@@ -265,7 +265,8 @@ export default {
        if(this.data.jd_f.xmtdcrj==''||this.data.jd_f.xmtdcrj==null||this.data.jd_f.xmtdcrj==undefined){
 			this.data.jd_f.xmtdcrj = (this.data.jd_f.lmdj *10000) * (this.data.jd_f.jzmj*10000)/10000/10000
 	   }
-        //先获取签章/签字状态
+       
+         //先获取签章/签字状态
         await this.newQianZi(async ()=>{
             await this.getYwdy(async ()=>{
                 await this.getdayq(async ()=>{
@@ -276,6 +277,8 @@ export default {
                 })
             })
         })
+       
+       
         
 		
 		
@@ -1128,7 +1131,7 @@ export default {
                             return ywshFilename.indexOf(filelist.wjmc)<0
                         })
                     }
-                 
+                    console.log(this.zjlbData)
                     this.$loading.show()
                     if (callback) {
                         callback();
