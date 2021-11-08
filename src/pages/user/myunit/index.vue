@@ -153,7 +153,7 @@ export default {
 	data: () => {
 		return {
 			//登录人个人序号
-			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			grInfo: {},
 			dwqch: '',
 			zjhm: '',
 			lxdh: '',
@@ -201,14 +201,9 @@ export default {
 		};
 	},
 	async mounted() {
-		alert(this.grInfo&&this.grInfo.grqch&&this.grInfo.zjhm);
-		if(this.grInfo&&this.grInfo.grqch&&this.grInfo.zjhm){
+		await this.getGrInfoFn(async ()=>{
 			await this.init();
-		}else{
-			await this.getGrInfoFn(async ()=>{
-				await this.init();
-			})
-		}	
+		})
 	},
 	methods: {
 		//初始化函数
@@ -424,6 +419,7 @@ export default {
 					}
 				});
 			}else{
+				await this.$loading.hide()
 				await this.$confirm('获取登录信息失败,请退出重新进入!',[{text:'知道了'}])
 			}
 		},
@@ -432,7 +428,9 @@ export default {
 			await this.$loading.show();
 			await this.$api.getGrInfo().then(async res => {
 					res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-					this.grInfo = res;
+					//存到vuex
+					await this.$store.commit("userInfo/set", res);
+					this.grInfo = res.userinfo;
 					if (callback) {
 						callback();
 					}
