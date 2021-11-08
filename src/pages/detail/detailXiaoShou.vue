@@ -120,7 +120,7 @@
 											<p>若违背以上承诺，自愿接受暂停网上签约、暂缓后续项目预售许可办理等行政限制措施，并立即整改；若发现公司销售人员有违规行为，将对销售人员进行严厉处罚直至解除劳动合同，若发现代理销售的中介机构及人员有违规收取其他费用等违规行为，将解除代理协议，并与代理机构共同承担相应责任；发现违法行为的，及时移送有关机关查处。</p>
 											</span>
 											<v-row justify="center" align="center">
-											<v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意预售承诺相关协议']" required color="green">
+											<v-checkbox v-model="checkbox"  :rules="[v => !!v || '请同意预售承诺相关协议']" required color="green">
 												<template v-slot:label>
 												<div @click.stop>
 													是否同意该预售行为承诺?
@@ -246,7 +246,7 @@ export default {
 				zjlb:"统一社会信用代码",
 				js:"住建/房管"
 			},
-			checkbox:false,
+			checkbox:true,
 
 			zjlbData:[],
 			canEdit:true,
@@ -436,6 +436,9 @@ export default {
 				let fujiancesh= []
                 fujiancesh = await this.$api.getZjList({ ywbh: this.$route.query.ywbh })
                 this.zjlbData = fujiancesh.total
+				this.zjlbData = this.zjlbData.filter(file=>{
+                    return  file.uploadList.length && file.uploadList.length>0
+                })
 				let Zxharr = []
 				this.ywData.jd_f.zhlist.forEach(item=>{
 					Zxharr.push(item.zxh+'')
@@ -459,6 +462,9 @@ export default {
 							this.xiangguanfile.push(item)
 						}
 					})
+					this.xiangguanfile =  this.xiangguanfile.filter(file=>{
+                        return  file.uploadList.length && file.uploadList.length>0
+                    })
 				})
 			}
 		},
