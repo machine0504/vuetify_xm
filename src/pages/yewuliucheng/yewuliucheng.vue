@@ -37,7 +37,7 @@
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
 						</v-col>
-						<v-col v-if="zt == 1" cols="12" sm="12" md="6" lg="4">
+						<v-col v-if="zt == 1&&(!isChongQing)" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务状态" v-model="item.hdmc" disabled></bit-input>
 						</v-col>
 						<v-col  cols="12" v-if='isChongQing' sm="12" md="6" lg="4">
@@ -538,8 +538,8 @@
 }
 .table-div{
     width: 100%;
-	overflow: hidden;
-	overflow-y: scroll;
+	
+	overflow-y: auto;
     padding-bottom:40px ;
 }
 .table-div::-webkit-scrollbar {
