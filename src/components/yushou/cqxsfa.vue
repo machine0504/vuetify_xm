@@ -218,7 +218,8 @@ export default {
 				kpddwd :'',
 				xffs:'',
 			},
-				youhui:[{text:'0.90',value:'0.90'},
+				youhui:[{text:'无',value:'无'},
+					{text:'0.90',value:'0.90'},
 			        {text:'0.91',value:'0.91'},
 					{text:'0.92',value:'0.92'},
 					{text:'0.93',value:'0.93'},
@@ -228,7 +229,7 @@ export default {
 					{text:'0.97',value:'0.97'},
 					{text:'0.98',value:'0.98'},
 					{text:'0.99',value:'0.99'},
-					{text:'无',value:'无'}],
+					],
 		};
 	},
 	watch: {},
