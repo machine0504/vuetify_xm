@@ -54,8 +54,8 @@
         </v-card-text>
         <v-card-actions class="d-flex justify-space-around">
           <v-btn color="primary" @click="detail(item)">进出账明细</v-btn>
-          <v-btn color="primary" @click="refund(item)" v-if="zt!=1&&versionType.indexOf('盐城') == -1">退款给买方</v-btn>
-          <v-btn color="primary" @click="transferFund(item)" v-if="zt!=1&&versionType.indexOf('盐城') == -1">划款给卖方</v-btn>
+          <v-btn color="primary" @click="refund(item)" v-if="zt!=1&&versionType.indexOf('盐城') != -1">退款给买方</v-btn>
+          <v-btn color="primary" @click="transferFund(item)" v-if="zt!=1&&versionType.indexOf('盐城') != -1">划款给卖方</v-btn>
         </v-card-actions>
       </v-card>
 
@@ -163,7 +163,7 @@ export default {
           text: '确认',
           onPress: async () => {
             this.$loading.show()
-            await this.$api.getAdi('clfzjjg-xnzzh-zjhz', {
+            await this.$http.post('/clfzjjg/doXnzzhZjhz', {
               JYLX: '02',
               YWBH: item.ywbh,
               hjVersion:this.versionType
@@ -187,7 +187,7 @@ export default {
           text: '确认',
           onPress: async () => {
             this.$loading.show()
-            await this.$api.getAdi('clfzjjg-xnzzh-zjhz', {
+            await this.$http.post('/clfzjjg/doXnzzhZjhz', {
               JYLX: '03',
               YWBH: item.ywbh,
               hjVersion:this.versionType
