@@ -30,7 +30,7 @@
 							{{ dqCity }}
 						</v-btn>
 						<v-btn icon v-if="$bit.deviceType == 'Mobile'" style="margin: 0 1px;" @click="fnScan"><v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon></v-btn>
-						<v-btn icon v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
+						<v-btn icon data-cy="fileBtn" v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
 							<input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;"
 								capture="camera"
 								accept=".png, .jpg, .jpeg"
