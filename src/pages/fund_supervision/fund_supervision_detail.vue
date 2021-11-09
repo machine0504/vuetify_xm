@@ -12,34 +12,25 @@
                 <v-card-text class="pa-1 pb-3 pt-1">
                   <v-row class="pa-0 ma-0">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="银行流水号" v-model="item.yhlsh"></bit-input>
+                      <bit-input disabled auto-grow label="交易时间" v-model="item.jyfqsj"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="交易时间" v-model="item.jysj"></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="交易金额" suffix="元" v-model="item.jyje"></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="利息金额" suffix="元" v-model="item.lxje"></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="利息归属" v-model="item.lxgs"></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="划转手续费" suffix="元" v-model="item.hzsxf"></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="实际交易金额" suffix="元" v-model="item.sjjyje"></bit-input>
+                      <bit-input disabled auto-grow label="交易金额" suffix="元" v-model="item.xzhbqfs"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input disabled auto-grow label="交易类型" v-model="item.jylx"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="子账号余额" suffix="元" v-model="item.zhye"></bit-input>
+                      <bit-input disabled auto-grow label="交易状态" v-model="item.jyzt"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="资金性质" v-model="item.sm"></bit-input>
+                      <bit-input disabled auto-grow label="银行流水号" v-model="item.jylsh"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="资金性质" v-model="item.sfzjlb"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="交易渠道" v-model="item.zjly"></bit-input>
                     </v-col>
                   </v-row>
                 </v-card-text>
@@ -78,37 +69,10 @@ export default {
     // 明细
     async detail() {
       this.$loading.show()
-      await this.$api.queryDetailData({ ywbh: this.ywbh }).then(res => {
-        this.yhmc = res.zjjg.jgxx.dwqch
-      })
-      await this.$api.getAdi('clfzjjg-jgzzh-query-jymx', {
-        JGXYH: this.ywbh,
-        YHMC: this.yhmc,
-      }).then(async res => {
+      await this.$http.post('/pay/queryJyzjls', { ywbh: this.ywbh }).then(async res => {
         this.isLoad = false;
         await this.$loading.hide();
-        if (res.jymx) {
-          if (res.jymx.length > 0) {
-            res.jymx.map(item => {
-              if (item.lxgs == '01') {
-                item.lxgs = '利随本金'
-              } else if (item.lxgs == '02') {
-                item.lxgs = '利息归结主账户'
-              }
-              if (item.jylx == '01') {
-                item.jylx = '收款'
-              } else if (item.jylx == '02') {
-                item.jylx = '用款'
-              } else if (item.jylx == '03') {
-                item.jylx = '退款'
-              } else if (item.jylx == '04') {
-                item.jylx = '冲正'
-              }
-              return item
-            })
-          }
-        }
-        this.data = res.jymx
+        this.data = res.ls
       }).catch(async err => {
         this.isLoad = false;
         await this.$loading.hide();
