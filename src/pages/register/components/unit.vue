@@ -276,14 +276,25 @@ export default {
               let isLogin = Boolean(localStorage["isLogin"]);
               this.$store.commit("isLogin", isLogin);
               this.$store.commit("isToken", JSON.parse(res).token);
-              this.$router.push({
-                name:'index',
-                params:{
-                  account: this.lxdh,
-                  password: this.dlmm,
-                  firstlogin: 1
-                }
-              })
+              if(this.$route.query.sxd){
+                this.$bit.storage.setItem('_fromLogin', '/govlogin?suxiaodeng=1')
+                this.$loading.show()
+                this.$api.getGrInfo().then(async info=>{
+                  info.userinfo.dqdwlb = info.dqdwlb[0].dwlb;
+                  await this.$store.commit("userInfo/set", info);
+                  this.$router.push('/govlogin')
+                })
+              }else{
+                this.$router.push({
+                  name:'index',
+                  params:{
+                    account: this.lxdh,
+                    password: this.dlmm,
+                    firstlogin: 1
+                  }
+                })
+              }
+              
             })
             .catch(err => {
               this.$message.error(err);

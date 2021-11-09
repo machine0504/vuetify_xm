@@ -1,5 +1,5 @@
 <template>
-	<div class="contenta">
+	<div class="contenta" >
 		<div class="headerd">
 			<div class="box">
 				<div class="icon" @click="exit"></div>
@@ -289,18 +289,22 @@ export default {
 
 			lcArr: ['申请', '受理', '交款', '审批'],
 
-			isFirstImg: true
+			isFirstImg: true,
+			showPage:false,
 		};
 	},
-	created() {
+	async created() {
+		this.$loading.show()
 		if (!localStorage.getItem('isLogin')) {
 			this.$confirm('请先填写登录信息', [{ text: '确定' }]);
 			this.$router.push('/govlogin');
 		}
+	
 	},
 	async mounted() {
+		
 		this.init();
-
+   
 		this.showButtonUserFn();
 		let res = JSON.parse(localStorage.getItem('_userinfo'));
 		this.userdwlb = res.dqdwlb;

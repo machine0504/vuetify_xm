@@ -286,7 +286,7 @@ export default {
         this.$router.push("/forgetPassworld?sxd=1");
       },
     goPage() {
-		 this.showOverlayCity('/register');
+		 this.showOverlayCity('/register?sxd=1');
     },
     intext(){
             this.$router.push('/govlogintext/text')
