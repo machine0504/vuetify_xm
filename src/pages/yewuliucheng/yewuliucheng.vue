@@ -27,7 +27,7 @@
 		</bit-title>
 	
 		
-		<div class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
+		<div ref='scroll' class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
 			<v-card  class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
 				<v-card-text class="py-0">
 					<v-row>
@@ -229,6 +229,8 @@
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 			chongqingqx:[],
 			ShowTiJiao:true,
+
+			showLIstMore:false,
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -253,23 +255,25 @@
 		methods: {
             //搜索时点击的方法
             searchDataFn(){
+				this.$refs.scroll.scrollTop 
                 this.$loading.show()
 			    this.pageInfo={
                     currPageNo : 1,
 				    pageSize : 20,
-                    hddyxh:this.ywxh,
+                   
                 }
-                this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, zt:this.zt,xtmc:"交易",}).then(res=>{
+                this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, hddyxh:this.ywxh, zt:this.zt,xtmc:"交易",}).then(res=>{
                     this.$loading.hide()
-                    if(this.pageInfo.currPageNo==1){
-                        this.yewuItems = res.rows
-                    }else{
-                        this.yewuItems = [...this.yewuItems,res.rows]
-                    }
+                    this.yewuItems = res.rows
+					this.$refs.scroll.scrollTop  = 0
                 })
             },
             //滚动时列表查询
             pullLoadingFn(){
+				if(this.showLIstMore){
+                    this.$message.error('已无更多数据')
+					return false
+				}
                 this.$loading.show()
                 if(!this.listLoad){
                     this.listLoad= true
@@ -278,7 +282,7 @@
                         this.$loading.hide()
                         this.listLoad= false
                         if(res.rows.length<20){
-                            this.$message.error('已无更多数据')
+							this.showLIstMore = true
 							this.yewuItems = [...this.yewuItems,...res.rows]
                         }
                         if(this.pageInfo.currPageNo==1){
@@ -293,6 +297,12 @@
             //初始化
 			async searchFn(){
                 this.$loading.show()
+				this.showLIstMore = false
+				this.pageInfo = {
+					currPageNo : 1,
+				    pageSize : 20,
+				}
+				this.searchData = ''
                 let esobj = {
                     currPageNo : 1,
 				    pageSize : 20,
@@ -303,7 +313,8 @@
                 }
 				this.$http.post('/bms/search/pageSearch',esobj).then(res=>{
                     this.$loading.hide()
-                        this.yewuItems = res.rows
+                    this.yewuItems = res.rows
+					this.$refs.scroll.scrollTop  = 0
                 })
 			},
 			//提交  
