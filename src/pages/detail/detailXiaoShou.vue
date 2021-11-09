@@ -260,6 +260,8 @@ export default {
 			daixiaofujian:{},
 
 			jiagehuishangzhuang:[],
+
+           
 		}
 	},
 	async mounted(){
@@ -352,6 +354,8 @@ export default {
 					if(this.ywData.jd_f.xmtdcrj==''||this.ywData.jd_f.xmtdcrj==null||this.ywData.jd_f.xmtdcrj==undefined){
 						this.ywData.jd_f.xmtdcrj = (this.ywData.jd_f.lmdj *10000) * (this.ywData.jd_f.jzmj*10000)/10000/10000
 					}
+
+				    
 				    this.ifShow = false
 					this.$loading.hide()
 					reslove()
