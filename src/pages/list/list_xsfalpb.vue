@@ -237,6 +237,12 @@ export default {
                         data.jd_f.zhlist.push(zhuangobj)
                     }
                      this.$loading.show()
+                     
+
+                     //防止有些项目土地出让金没有填写
+                     if(data.jd_f.xmtdcrj==''||data.jd_f.xmtdcrj==null||data.jd_f.xmtdcrj==undefined){
+                        data.jd_f.xmtdcrj = data.jd_f.lmdj * data.jd_f.jzmj
+                     }
                      this.$api.saveData(data).then(async res => {
                             this.ywbh = res;
                          

@@ -30,7 +30,7 @@
                                     新增幢
                              </v-btn>
                         </div>
-                        <div class='zhuang-box'  :class="{activezhuang:(active.indexOf(index)>-1)}">
+                        <!-- <div class='zhuang-box'  :class="{activezhuang:(active.indexOf(index)>-1)}">
                             <div class='title-twp'>请点击要新增幢的宗地 
                                 <div class='right'  @click.stop='shoujianshe(index)'>返回  <v-icon  size="14" style="  color:hsla(0,0%,100%,.7);width: 10px">mdi-arrow-right</v-icon>  </div>
                             </div>
@@ -39,7 +39,7 @@
                                     {{zd.zl}}
                                 </v-btn>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                     <div class='card-box-ding' v-for='(item,index) in 5' :key="'index' + index"></div>
                 </div>

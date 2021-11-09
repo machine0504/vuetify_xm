@@ -17,6 +17,11 @@
                                       $bit
                                         .returnImgUrl(imgsrc)
                                         .substring($bit.returnImgUrl(imgsrc).length - 3) == 'pdf'
+                                        ||
+                                      $bit
+                                        .returnImgUrl(imgsrc)
+                                        .substring($bit.returnImgUrl(imgsrc).length - 3) == 'PDF'
+
                                     "
                                      src="../../assets/Pdf.png"
                                      :class="{border_light:imgsrc.zjlj==showImgObj.zjlj}"
@@ -210,10 +215,11 @@ export default {
 
             }else{
                 this.showimgOrPDF = str
+                this.showImgObj = item
                 if(str=='pdf'){
                     this.showpdfwidth = 560
                     this.showpdf = true
-                    axios.get(  window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`, {
+                    axios.get( window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`, {
                         responseType: 'arraybuffer'
                     }).then(res => {
                         this.pdfdata = res.data
@@ -224,11 +230,10 @@ export default {
                     });
                 }else{
                     this.xuanzhuang = 0
-                    let odiv = document.querySelector('.right-img-box')
-                    odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
                 }
-                
-                this.showImgObj = item
+               // let odiv = document.querySelector('.right-img-box')
+                //odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
+               
                 this.showHeight = 300
                 this.showwidth =300
             }

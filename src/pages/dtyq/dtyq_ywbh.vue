@@ -141,7 +141,7 @@
                     <!-- 附件展示框 -->
                      <div v-if="zjlbData.length>0&&yq.yqbt=='附件'" class="modules-content" >
                         <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-                        <up-load :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
+                        <up-load  :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
                     </div>
 				</v-tab-item>
 			</template>
@@ -151,7 +151,7 @@
 			    </v-tab>
                 <v-tab-item value="xiangguan" key="xiangguan'">
                     <div style='padding-top:10px'><v-btn @click='xiangguanshow=true'>相关文件拖曳预览</v-btn></div>
-                    <up-load :ywbh="ywbh" :uploadAble="canEdit" :zjlbData="xiangguanfujian"></up-load>
+                    <up-load :ywbh="ywbh"  :uploadAble="canEdit" :zjlbData="xiangguanfujian"></up-load>
                 </v-tab-item>
             </template>
             
@@ -225,8 +225,6 @@ export default {
         
             jilutab:'',
 
-           
-
             fujianlist:[],
 
             xiangguanfujian:[],
@@ -235,41 +233,59 @@ export default {
             datetestobj:dateObj,
 
             dingge:true,
+
+            //签章签字对象
+            qianzhangyi:{},
+            qianzhanger:{}
         };
 	},
 	async mounted() {
-        console.log('这是10-26版本')
-		this.ywbh = this.$route.query.ywbh
-		this.ywxh = this.$route.query.ywxh
-           this.$bit.kaiqiDianZi(this.ywbh)
-           
-		 //获取片区
-        await this.$http.get('/v2/business/redis/getAreaInfo').then(res=>{
-            this.pianqu = res.data
-            this.pianqu.unshift({key: "无",value:'无'})
-        })
-        //获取街道
-        await this.$http.get('/v2/business/redis/getStreetInfo').then(res=>{
-            this.jiedaoArr = res
-        })
-        
-        //先获取业务数据
-        await this.getYwData()
-        //先获取签章/签字状态
+       console.log('这是11-04-02版本')
+	   this.ywbh = this.$route.query.ywbh
+	   this.ywxh = this.$route.query.ywxh
+       
+       //第一个请求时片区数据 第二个为街道办数据 第三个为业务数据 第四五个为签章签字数字
+       let httpinfo = await Promise.all([this.$http.get('/v2/business/redis/getAreaInfo'), 
+                                         this.$http.get('/v2/business/redis/getStreetInfo'),
+                                         this.$api.queryDetailData({ywbh:this.ywbh}),
+                                         this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}),
+                                         this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+                                         ])
+       this.pianqu = httpinfo[0].data
+       this.pianqu.unshift({key: "无",value:'无'})
+
+       this.jiedaoArr= httpinfo[1]
+
+       this.data = httpinfo[2]
+
+       this.qianzhangyi = httpinfo[3]
+       this.qianzhanger = httpinfo[4]
+       
+       //防止有些项目土地出让金没有填写
+       if(this.data.jd_f.xmtdcrj==''||this.data.jd_f.xmtdcrj==null||this.data.jd_f.xmtdcrj==undefined){
+			this.data.jd_f.xmtdcrj = (this.data.jd_f.lmdj *10000) * (this.data.jd_f.jzmj*10000)/10000/10000
+	   }
+       
+         //先获取签章/签字状态
         await this.newQianZi(async ()=>{
             await this.getYwdy(async ()=>{
                 await this.getdayq(async ()=>{
                     await this.getfujian(()=>{
                         this.btnTypeFn()
+                        this.fileSort()
                     })
                 })
             })
         })
+       
+       
         
 		
 		
 	},
-	watch: {},
+	watch: {
+        
+    },
 	methods: {
         //获取已经保存的页面数据
         getYwData(){
@@ -300,6 +316,8 @@ export default {
                     this.ssqcanEdit = false
                 }
                 this.dtyqRt=await peizhi(res.ywdy.sjywmc)
+
+               
                 if (callback) {
                     callback();
                 }
@@ -535,7 +553,7 @@ export default {
                                             })
                                         }
                                     })
-                                    let dateTime =  new Date('2021-10-28');
+                                    let dateTime =  new Date();
                                     let dataValue = new Date(kancha)
                                     if((dataValue-dateTime)>86400000){
                                         this.data.jd_f.zhlist.forEach(zh=>{
@@ -820,7 +838,7 @@ export default {
                         if(yq.yqbt=='项目'){
                             yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
                                 if(zd.zdzwmc=='楼面单价'){
-                                    zd.modelVal = churangjin/jirong
+                                    zd.modelVal = ((churangjin*10000)/(jirong*10000))*10000/10000
                                     if(zd.modelVal==Infinity|| zd.modelVal==undefined||zd.modelVal==null){
                                     zd.modelVal  = 0
                                     }
@@ -1000,17 +1018,15 @@ export default {
         },
         //更新签字状态
         async newQianZi(callback){
-            let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
-            let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
             this.$loading.show()
-            if(qianzhang.isExist&&qianzhangdata.type=='fail'){
-                if(qianzhang.signData.isFinish){
+            if( this.qianzhangyi.isExist&& this.qianzhanger.type=='fail'){
+                if( this.qianzhangyi.signData.isFinish){
                 this.$loading.show()
                 await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
                 this.$loading.show()
                 await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
                 }
-                    }
+            }
             this.$loading.show()
             this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
             this.$loading.show()
@@ -1114,6 +1130,7 @@ export default {
                             return ywshFilename.indexOf(filelist.wjmc)<0
                         })
                     }
+                    console.log(this.zjlbData)
                     this.$loading.show()
                     if (callback) {
                         callback();
@@ -1121,16 +1138,19 @@ export default {
                 });
             }else{
                 let fujiancesh= []
-                 this.$loading.show()
+                this.$loading.show()
                 fujiancesh = await this.$api.getZjList({ ywbh: this.$route.query.ywbh })
                 this.zjlbData = fujiancesh.total
+                this.zjlbData = this.zjlbData.filter(file=>{
+                    return  file.uploadList.length && file.uploadList.length>0
+                })
+
                 let Zxharr = []
                 this.data.jd_f.zhlist.forEach(item=>{
                     Zxharr.push(item.zxh+'')
                 })
-                 this.$loading.show()
+                this.$loading.show()
                 this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
-                    console.log(JSON.stringify(res))
                     this.xiangguanfujian = []
                     //将相同文件类型的文件链接进行合并展示
                     res.total.forEach(item=>{
@@ -1148,6 +1168,9 @@ export default {
                         }else{
                             this.xiangguanfujian.push(item)
                         }
+                    })
+                    this.xiangguanfujian =  this.xiangguanfujian.filter(file=>{
+                        return  file.uploadList.length && file.uploadList.length>0
                     })
                     if (callback) {
                         callback();
@@ -1330,7 +1353,7 @@ export default {
                 console.log( this.zjlbData)
                 let  fujianvalidate = true
                      this.zjlbData.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他'){
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他资料（非必传资料）'){
                             fujianvalidate = false
                         }
                     })
@@ -1348,7 +1371,7 @@ export default {
                         }
                     })
                     if(addfile){
-                        this.zjlbData.push(file)
+                        this.zjlbData.unshift(file)
                     }
                 }
             })
@@ -1377,6 +1400,23 @@ export default {
             }
           }
         },
+
+        fileSort(){
+            let qitafile = {}
+            this.zjlbData.forEach(file=>{
+                if(file.wjmc=='其他资料（非必传资料）'){
+                    qitafile = JSON.parse(JSON.stringify(file)) 
+                }
+                
+            })
+            this.zjlbData =this.zjlbData.filter(file=>{
+                return file.wjmc!='其他资料（非必传资料）'
+            })
+            this.zjlbData.push(qitafile)
+
+        },
+
+        
        
         
 	}

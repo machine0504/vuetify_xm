@@ -17,7 +17,7 @@
 			
 		</template>
 		<!-- 业务处理 -->
-		<bit-title  :title="titletext">
+		<bit-title  :title="titletext+'('+ pageInfoIndex+'/'+pagetotel+')'">
 			<template slot="btn">
 				<v-btn depressed text color="primary" @click="searchFn">
 					<v-icon size="18">mdi-refresh</v-icon>
@@ -27,8 +27,8 @@
 		</bit-title>
 	
 		
-		<div class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
-			<v-card  class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
+		<div ref='scroll' @scroll="watchsrcoll" class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
+			<v-card :class='{isactive:index+1==pageInfoIndex}'  class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
 				<v-card-text class="py-0">
 					<v-row>
 						<v-col cols="12" sm="12" md="6" lg="4">
@@ -37,7 +37,7 @@
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
 						</v-col>
-						<v-col v-if="zt == 1" cols="12" sm="12" md="6" lg="4">
+						<v-col v-if="zt == 1&&(!isChongQing)" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务状态" v-model="item.hdmc" disabled></bit-input>
 						</v-col>
 						<v-col  cols="12" v-if='isChongQing' sm="12" md="6" lg="4">
@@ -229,6 +229,11 @@
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 			chongqingqx:[],
 			ShowTiJiao:true,
+
+			showLIstMore:false,
+
+			pagetotel:0,
+			pageInfoIndex:1,
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -241,7 +246,7 @@
 				})
 			}catch(e){
 				this.chongqingqx = []
-				console.log(e)
+				
 			}
 		
 			this.ywxh = this.$route.query.ywxh;
@@ -251,25 +256,37 @@
 
 		},
 		methods: {
+			//滚动时的方法监听
+			watchsrcoll(){
+				let oidv = document.querySelector('.lighten-5')
+				this.pageInfoIndex = Math.round(this.$refs.scroll.scrollTop/oidv.offsetHeight) + 1
+			    if(this.pageInfoIndex>this.pagetotel){
+					this.pageInfoIndex = this.pagetotel
+				}
+			},
             //搜索时点击的方法
             searchDataFn(){
+				this.$refs.scroll.scrollTop 
                 this.$loading.show()
 			    this.pageInfo={
                     currPageNo : 1,
 				    pageSize : 20,
-                    hddyxh:this.ywxh,
+                   
                 }
-                this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, zt:this.zt,xtmc:"交易",}).then(res=>{
+                this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, hddyxh:this.ywxh, zt:this.zt,xtmc:"交易",}).then(res=>{
                     this.$loading.hide()
-                    if(this.pageInfo.currPageNo==1){
-                        this.yewuItems = res.rows
-                    }else{
-                        this.yewuItems = [...this.yewuItems,res.rows]
-                    }
+                    this.yewuItems = res.rows
+					this.$refs.scroll.scrollTop  = 0
+					this.pagetotel  = res.total
+					this.pageInfoIndex = 1
                 })
             },
             //滚动时列表查询
             pullLoadingFn(){
+				if(this.showLIstMore){
+                    this.$message.error('已无更多数据')
+					return false
+				}
                 this.$loading.show()
                 if(!this.listLoad){
                     this.listLoad= true
@@ -277,9 +294,11 @@
                     this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, hddyxh:this.ywxh,zt:this.zt,xtmc:"交易",}).then(res=>{
                         this.$loading.hide()
                         this.listLoad= false
+						this.pagetotel  = res.total
                         if(res.rows.length<20){
-                            this.$message.error('已无更多数据')
+							this.showLIstMore = true
 							this.yewuItems = [...this.yewuItems,...res.rows]
+							return false
                         }
                         if(this.pageInfo.currPageNo==1){
                             this.yewuItems = res.rows
@@ -293,6 +312,12 @@
             //初始化
 			async searchFn(){
                 this.$loading.show()
+				this.showLIstMore = false
+				this.pageInfo = {
+					currPageNo : 1,
+				    pageSize : 20,
+				}
+				this.searchData = ''
                 let esobj = {
                     currPageNo : 1,
 				    pageSize : 20,
@@ -303,7 +328,10 @@
                 }
 				this.$http.post('/bms/search/pageSearch',esobj).then(res=>{
                     this.$loading.hide()
-                        this.yewuItems = res.rows
+                    this.yewuItems = res.rows
+					this.$refs.scroll.scrollTop  = 0
+					this.pagetotel  = res.total
+					this.pageInfoIndex = 1
                 })
 			},
 			//提交  
@@ -409,7 +437,7 @@
 
     //业务日志
     goYwrz(item) {
-        this.$router.push(`/ctt/yw/pubyw/process?ywxh=${item.ywxh}&ywbh=${item.ywbh}`)
+        this.$router.push(`/process?ywxh=${this.$route.query.ywxh}&ywbh=${item.ywbh}`)
     },
 
     //打开审批对话框，数据预处理
@@ -457,73 +485,73 @@
         this.dialog = true;
     },
 
-		// 详情
-        async detail(item) {
-            if(item.llywmc.indexOf('测绘成果备案新建') != -1){
-                this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.hddyxh });
-            }else{
-                await this.$loading.show();
-                if(item.llywmc.indexOf('资金监管节点核定')!=-1){
-                    this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                }else if(item.llywmc.indexOf('资金监管协议')!=-1){
-                    this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                }else if(item.llywmc.indexOf('资金监管收款')!=-1){
-                    this.$bit.router.push('/zjjg_collect', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                }else if(item.llywmc.indexOf('资金监管付款')!=-1){
-                    this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                }else if (item.llywmc.indexOf('预售许可') != -1) {
-                    if(item.sjywmc.indexOf('单位管理')!=-1){
-                            await this.$loading.hide()
-                            this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                    }else if(item.sjywmc.indexOf('价格会商')!=-1){
-                            await this.$loading.hide()
-                            this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                    }else if(item.sjywmc.indexOf('项目管理')!=-1){
-                            await this.$loading.hide()
-                            this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                    }else if(item.sjywmc.indexOf('进度勘察')!=-1){
-                            await this.$loading.hide()
-                            this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                    }
-                    else{
-                            this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                    }
-                }else if (item.llywmc.indexOf('项目管理') != -1) {
-                    await this.$loading.hide()
-                    this.$bit.router.push('/detail_xmgl', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                }else if (item.llywmc.indexOf('预售方案') != -1) {
-                    await this.$loading.hide()
-                    this.$bit.router.push('/detailXiaoShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                }else if (item.llywmc.indexOf('建设进度查勘') != -1) {
-                    this.$bit.router.push('/detailys_jsjd', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                } else if (item.llywmc.indexOf('幢价格会商') != -1) {
-                    this.$bit.router.push('/detailys_zjghs', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                } else if (item.llywmc.indexOf('现售许可') != -1) {
-                    this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                } else if(item.llywmc.indexOf("房源发布")!=-1){
-                    if(item.zl==null){
-                            await this.$loading.hide();
-                        this.$bit.router.push('/apply_clf_fb', { ywbh: item.ywbh});
-                    }else{
-                        this.$bit.router.push('/detail_clf_fb', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                    }
-                }else {
-                    if (this.$bit.isStaffFn(item,item)==='是') {
-                        this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                    } else if (item.xgrqllb.split(',')[3] == '经纪企业' && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
-                        this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                    } else if (item.llywmc.indexOf('现房') != -1) {
-                        this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                    } else if (item.llywmc.indexOf('期房') != -1) {
-                        this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                    } else if (item.llywmc.indexOf('存量房') != -1) {
-                        this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                    } else {
-                        this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.hddyxh });
-                    }
-                }
-            }
-        },
+	// 详情
+	async detail(item) {
+		if(item.llywmc.indexOf('测绘成果备案新建') != -1){
+			this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.hddyxh });
+		}else{
+			await this.$loading.show();
+			if(item.llywmc.indexOf('资金监管节点核定')!=-1){
+				this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: item.hddyxh });
+			}else if(item.llywmc.indexOf('资金监管协议')!=-1){
+				this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.hddyxh });
+			}else if(item.llywmc.indexOf('资金监管收款')!=-1){
+				this.$bit.router.push('/zjjg_collect', { ywbh: item.ywbh, ywxh: item.hddyxh });
+			}else if(item.llywmc.indexOf('资金监管付款')!=-1){
+				this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: item.hddyxh });
+			}else if (item.llywmc.indexOf('预售许可') != -1) {
+				if(item.sjywmc.indexOf('单位管理')!=-1){
+						await this.$loading.hide()
+						this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}else if(item.sjywmc.indexOf('价格会商')!=-1){
+						await this.$loading.hide()
+						this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}else if(item.sjywmc.indexOf('项目管理')!=-1){
+						await this.$loading.hide()
+						this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}else if(item.sjywmc.indexOf('进度勘察')!=-1){
+						await this.$loading.hide()
+						this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}
+				else{
+						this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}
+			}else if (item.llywmc.indexOf('项目管理') != -1) {
+				await this.$loading.hide()
+				this.$bit.router.push('/detail_xmgl', { ywbh: item.ywbh, ywxh: item.hddyxh });
+			}else if (item.llywmc.indexOf('预售方案') != -1) {
+				await this.$loading.hide()
+				this.$bit.router.push('/detailXiaoShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+			}else if (item.llywmc.indexOf('建设进度查勘') != -1) {
+				this.$bit.router.push('/detailys_jsjd', { ywbh: item.ywbh, ywxh: item.hddyxh });
+			} else if (item.llywmc.indexOf('幢价格会商') != -1) {
+				this.$bit.router.push('/detailys_zjghs', { ywbh: item.ywbh, ywxh: item.hddyxh });
+			} else if (item.llywmc.indexOf('现售许可') != -1) {
+				this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+			} else if(item.llywmc.indexOf("房源发布")!=-1){
+				if(item.zl==null){
+						await this.$loading.hide();
+					this.$bit.router.push('/apply_clf_fb', { ywbh: item.ywbh});
+				}else{
+					this.$bit.router.push('/detail_clf_fb', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}
+			}else {
+				if (this.$bit.isStaffFn(item,item)==='是') {
+					this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				} else if (item.xgrqllb.split(',')[3] == '经纪企业' && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
+					this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				} else if (item.llywmc.indexOf('现房') != -1) {
+					this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				} else if (item.llywmc.indexOf('期房') != -1) {
+					this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				} else if (item.llywmc.indexOf('存量房') != -1) {
+					this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				} else {
+					this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}
+			}
+		}
+	},
     }
 }
 </script>
@@ -538,9 +566,10 @@
 }
 .table-div{
     width: 100%;
-	overflow: hidden;
-	overflow-y: scroll;
+	
+	overflow-y: auto;
     padding-bottom:40px ;
+	padding-top:20px ;
 }
 .table-div::-webkit-scrollbar {
   display: none;
@@ -577,4 +606,18 @@
 		}
 	}
 }
+
+
+
+.isactive::before {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 5px;
+  height: 100%;
+  
+  background: #FFB25A;
+  content: "";
+}
+
 </style>

@@ -6,7 +6,7 @@
                 <v-form ref="submit_form" >
                     <bit-input
                             auto-grow
-                            :rules="validateRules.NOEmpty"
+                           
                             label="请输入意见内容"
                             v-model="yjnr"
                         ></bit-input>
@@ -48,7 +48,7 @@
 					>
 					   签字/签章
 					</v-btn>
-					<v-btn   :disabled='!ShowTiJiao'   color="blue lighten-4" rounded @click="tijiao">
+					<v-btn   :disabled='!ShowTiJiao'   color="blue lighten-4" rounded @click="tijiao(2)">
 						提交
 					</v-btn>
 					
@@ -197,8 +197,11 @@ export default {
                 }
             })
         },
-        async tijiao(){
-           
+        async tijiao(index){
+            if(index==2&&this.yjnr==''){
+                this.$message.error('请填写审核意见')
+                return false
+            }
             if(!this.$refs.submit_form.validate()){
                 this.$message.error('请填写完整内容')
                 return false

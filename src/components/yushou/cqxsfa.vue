@@ -218,7 +218,8 @@ export default {
 				kpddwd :'',
 				xffs:'',
 			},
-				youhui:[{text:'0.90',value:'0.90'},
+				youhui:[{text:'无',value:'无'},
+					{text:'0.90',value:'0.90'},
 			        {text:'0.91',value:'0.91'},
 					{text:'0.92',value:'0.92'},
 					{text:'0.93',value:'0.93'},
@@ -228,7 +229,7 @@ export default {
 					{text:'0.97',value:'0.97'},
 					{text:'0.98',value:'0.98'},
 					{text:'0.99',value:'0.99'},
-					{text:'无',value:'无'}],
+					],
 		};
 	},
 	watch: {},
@@ -455,9 +456,12 @@ export default {
 					   if(isNaN(this.data.jd_f.zhlist[index].zhuzhaitaonei)){
 						   this.data.jd_f.zhlist[index].zhuzhaitaonei = 0
 					   }
-					   if(this.data.jd_f.zhlist[index].zhuzhaitaonei==Infinity){
+					   else if(this.data.jd_f.zhlist[index].zhuzhaitaonei==Infinity){
 						   this.data.jd_f.zhlist[index].zhuzhaitaonei = 0
+					   }else{
+						    this.data.jd_f.zhlist[index].zhuzhaitaonei = parseInt(this.data.jd_f.zhlist[index].zhuzhaitaonei)
 					   }
+
 					   this.$forceUpdate();
 				}
 			}
@@ -473,8 +477,11 @@ export default {
 					   if(isNaN(this.data.jd_f.zhlist[index].shangyetaonei)){
 						   this.data.jd_f.zhlist[index].shangyetaonei = 0
 					   }
-					   if(this.data.jd_f.zhlist[index].shangyetaonei==Infinity){
+					   else if(this.data.jd_f.zhlist[index].shangyetaonei==Infinity){
 						   this.data.jd_f.zhlist[index].shangyetaonei = 0
+					   }
+					   else{
+						   this.data.jd_f.zhlist[index].shangyetaonei = parseInt(this.data.jd_f.zhlist[index].shangyetaonei)
 					   }
 					   this.$forceUpdate();
 				}
@@ -490,8 +497,11 @@ export default {
 					   if(isNaN(this.data.jd_f.zhlist[index].bangongtaonei)){
 						   this.data.jd_f.zhlist[index].bangongtaonei = 0
 					   }
-					   if(this.data.jd_f.zhlist[index].bangongtaonei==Infinity){
+					   else if(this.data.jd_f.zhlist[index].bangongtaonei==Infinity){
 						   this.data.jd_f.zhlist[index].bangongtaonei = 0
+					   }
+					   else{
+						    this.data.jd_f.zhlist[index].bangongtaonei = parseInt(this.data.jd_f.zhlist[index].bangongtaonei) 
 					   }
 					   this.$forceUpdate();
 				}

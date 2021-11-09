@@ -7,7 +7,36 @@
 				<span style="font-weight:bold;dispaly:block;font-size:18px">{{ day }}天:{{ hour }}时:{{ min }}分:{{ miao }}秒</span>
 			</div>
 		</div>
-		<v-card class="pa-3" v-if="allList.fei || allList.fksfk || allList.ldgh || allList.shui || allList.wxzj">
+		<v-card class="pa-3" v-if="allList.fei || allList.fksfk || allList.ldgh || allList.shui || allList.wxzj||allList.jyzj">
+			<!-- 交易资金 -->
+			<v-alert text color="info" v-if="JSON.stringify(allList.jyzj)!='{}'&&allList.jyzj">
+				<h4 style="margin-bottom:20px;" class="headline">
+					<v-icon color="info">mdi-account-arrow-left</v-icon>
+					买方(交易资金)
+				</h4>
+				<template >
+					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+						<v-col cols="7" class="text-left">应缴监管资金金额：</v-col>
+						<v-col cols="5" class="text-right">{{allList.jyzj.jgje}}元</v-col>
+					</v-row>
+					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+						<v-col cols="7" class="text-left">已到账金额：</v-col>
+						<v-col cols="5" class="text-right">{{allList.jyzj.dzzje}}元</v-col>
+					</v-row>
+					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+						<v-col cols="5" class="text-left" style="color:#c0c0c0;">合计：</v-col>
+						<v-col cols="7" class="text-right" style="color:#c0c0c0;">{{zfje}}元</v-col>
+					</v-row>
+					<v-row cols="12">
+						<v-col style="color:#F0AD4E;font-size: 14px;" align="left">{{ allList.zjjgxx }}</v-col>
+					</v-row>
+					<v-col class="pa-8" cols="12" align="center" justify="center">		
+						<v-btn  @click="posShow = true" style="width:100%;margin-bottom: 5px;" outlined color="#3198df">POS刷卡支付</v-btn>
+						<v-btn  @click="queryJyzjlsFn" style="width:100%;" outlined color="#3198df">进出账流水</v-btn>	
+					</v-col>
+				</template>
+			</v-alert>
+			
 			<v-alert text color="info" v-if="chenShouData.length > 0">
 				<h4 style="margin-bottom:20px;" class="headline">
 					<v-icon color="info">mdi-account-arrow-left</v-icon>
@@ -57,10 +86,6 @@
 				<!-- <v-col cols="6" align="end">{{zje}}元</v-col> -->
 				<v-col cols="6" align="end">{{ allList.zfzje }}元</v-col>
 			</v-row>
-			<v-row cols="12">
-				<v-col style="color:#F0AD4E;font-size: 14px;" align="left">{{ allList.zjjgxx }}</v-col>
-			</v-row>
-
 			<v-row cols="12">
 				<v-spacer></v-spacer>
 				<v-col cols="6" align="end" style="color: #F0AD4E;font-size: 14px;margin-top:-20px;">{{ zjeCN }}</v-col>
@@ -129,13 +154,8 @@
 			</v-bottom-sheet>
 		</div>
 		<div class="reload">
-			<template v-if="isyancheng&&ywdy.hddy.llywmc.indexOf('期房')!=-1&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
-				<v-btn color="blue darken-1" dark @click="posShow = true" style="margin-right:10px">POS刷卡支付</v-btn>
-			</template>
-			<template v-else>
-				<v-btn color="blue darken-1" dark @click="showmoney" v-if="isyancheng" style="margin-right:10px">银行支付额度查询</v-btn>
-				<v-btn color="blue darken-1" dark @click="payReload">支付结果查询</v-btn>
-			</template>
+			<v-btn color="blue darken-1" dark @click="showmoney" v-if="isyancheng" style="margin-right:10px">银行支付额度查询</v-btn>
+			<v-btn color="blue darken-1" dark @click="payReload">支付结果查询</v-btn>
 		</div>
 		<!-- POS -->
 		<template>
@@ -175,6 +195,50 @@
 				</v-card>
 			</v-dialog>
 		</template>
+		<!-- 进出账流水 -->
+		<template>
+			<v-dialog v-model="lsShow" persistent max-width="800px" ref="lsDialog">
+				<v-card>
+					<v-card-title></v-card-title>
+					<v-card-text style="padding: 0 10px;">
+						<div v-for="(ls,index) in jyzjls" :key="index" style="background-color: #e5f3fe !important;color: #2196f3 !important;font-size: 16px;padding: 10px;margin-bottom: 16px;border-radius: 4px;">
+								<v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+									<v-col cols="5" class="text-left">交易金额：</v-col>
+									<v-col cols="7" class="text-right">{{ls.xzhbqfs}}元</v-col>
+								</v-row>
+								<v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+									<v-col cols="5" class="text-left">交易时间：</v-col>
+									<v-col cols="7" class="text-right">{{ls.jyfqsj}}</v-col>
+								</v-row>
+								<v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+									<v-col cols="5" class="text-left">交易类型：</v-col>
+									<v-col cols="7" class="text-right">{{ls.jylx}}</v-col>
+								</v-row>
+								<v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+									<v-col cols="5" class="text-left">交易状态：</v-col>
+									<v-col cols="7" class="text-right">{{ls.jyzt}}</v-col>
+								</v-row>
+								<v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+									<v-col cols="5" class="text-left">银行流水号：</v-col>
+									<v-col cols="7" class="text-right">{{ls.jylsh}}</v-col>
+								</v-row>
+								<v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+									<v-col cols="5" class="text-left">资金性质：</v-col>
+									<v-col cols="7" class="text-right">{{ls.sfzjlb}}</v-col>
+								</v-row>
+								<v-row cols="12" align="start" justify="end" no-gutters>
+									<v-col cols="5" class="text-left">交易渠道：</v-col>
+									<v-col cols="7" class="text-right">{{ls.zjly}}</v-col>
+								</v-row>
+						</div>
+					</v-card-text>
+					<v-divider></v-divider>
+					<v-card-actions style="display: flex;justify-content: center;">
+						<v-btn color="red darken-1" large dark @click="lsShow = false" style="min-width: 40%;"> 关 闭 </v-btn>
+					</v-card-actions>
+				</v-card>
+			</v-dialog>
+		</template>
 	</v-container>
 </template>
 <script>
@@ -191,8 +255,10 @@ export default {
 			posCodeUrl:'',
 			zfje:'',
 			formRules,
+			lsShow:false,
 			posShow: false,
 			posCodeShow:false,
+			jyzjls:[],
 			isyancheng: window.baseConfig.versionType.indexOf('盐城') != -1,
 			isBaoJi: window.baseConfig.versionType.indexOf('宝鸡') != -1,
 			zjeCN: '',
@@ -608,7 +674,11 @@ export default {
 						}
 					}
 				}
-
+				//交易资金
+				if(JSON.stringify(this.allList.jyzj)!='{}'&&this.allList.jyzj){
+					this.zfje = ((+this.allList.jyzj.jgje)?(+this.allList.jyzj.jgje):0) - ((+this.allList.jyzj.dzzje)?(+this.allList.jyzj.dzzje):0);
+				}
+				
 				let chenShouNamesB = Array.from(new Set(chenShouNamesA)); //去重
 				let zhuanRangNamesB = Array.from(new Set(zhuanRangNamesA)); //去重
 				for (let i = 0; chenShouNamesB.length > i; i++) {
@@ -818,6 +888,21 @@ export default {
 			this.posCodeShow = false;
 			await this.$loading.show();
 			await this.refreshCurrentPageFn();
+		},
+		//进出账流水
+		async queryJyzjlsFn(){
+			await this.$loading.show();
+			await this.$http.post('/pay/queryJyzjls',{bitload:false,ywbh:this.ywbh}).then(async res=>{
+				if(res&&res.ls&&res.ls.length>0){
+					this.jyzjls = res.ls;
+					this.lsShow = true;
+					let timerLs = setTimeout(async()=>{
+						console.log(this.$refs.lsDialog)
+					},0)
+				}else{
+					await this.$message.warning('未查到进出账流水信息!')
+				}
+			})
 		}
 	}
 };

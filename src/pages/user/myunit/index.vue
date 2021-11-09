@@ -200,241 +200,243 @@ export default {
 			pageTotal: 1
 		};
 	},
-	async created() {
-		this.grInfo = JSON.parse(localStorage.getItem('_userinfo'));
-		if(JSON.stringify(this.grInfo)!='{}'){
+	async mounted() {
+		await this.getGrInfoFn(async ()=>{
 			await this.init();
-		}else{
-			await this.getGrInfoFn(async ()=>{
-				await this.init();
-			})
-		}	
+		})
 	},
 	methods: {
 		//初始化函数
 		async init() {
-			await this.$http.get(`/v1/user/getGrByGrxh?grxh=${this.grInfo.grxh}`).then(res => {
-				//单点登录 如果有这些信息则跳回主页
-				if (res.wxno && res.dz && sessionStorage.getItem('thirdLogin')) {
-					sessionStorage.removeItem('thirdLogin');
-					this.$router.replace('/index');
-				} else {
-					this.wxno = res.wxno;
-					this.dz = res.dz;
-				}
-			});
-			await this.$http.get('/v1/user/getSsdwlbByGrxh').then(res => {
-				console.log(res);
-				this.items = res;
-			});
-			await this.$http.get('/v1/user/getDqdwlbByGrxh').then(res => {
-				console.log(res);
-				this.hdzt = res[0].zt;
-				this.isadmin = res[0].isadmin;
-				this.dqdwlb = res[0].dwlb;
-			});
-			if (this.$route.query.dwxh) {
-				let grxh = '';
-				this.items.forEach(v => {
-					console.log('测试一下是否输出信息');
-					if (v.dwxh == this.$route.query.dwxh) {
-						grxh = v.grxh;
+			if(this.grInfo.grxh){
+				await this.$http.get(`/v1/user/getGrByGrxh?grxh=${this.grInfo.grxh}`).then(res => {
+					//单点登录 如果有这些信息则跳回主页
+					if (res.wxno && res.dz && sessionStorage.getItem('thirdLogin')) {
+						sessionStorage.removeItem('thirdLogin');
+						this.$router.replace('/index');
+					} else {
+						this.wxno = res.wxno;
+						this.dz = res.dz;
 					}
 				});
-				await this.$loading.show();
-				await this.$http
-					.get(`/sys/login/changeRoleType?grxh=${grxh}`, { bitload: false })
-					.then(async res1 => {
-						await this.$bit.storage.clear();
-						await this.$bit.session.clear();
-						await this.$bit.storage.setItem('isLogin', true);
-						await this.$bit.storage.setItem('isToken', res1);
-						await this.$store.commit('isLogin', true);
-						await this.$store.commit('isToken', res1);
-						await this.$api.getGrInfo().then(async res => {
-							res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-							//存到vuex
-							await this.$store.commit('userInfo/set', res);
+				await this.$http.get('/v1/user/getSsdwlbByGrxh').then(res => {
+					console.log(res);
+					this.items = res;
+				});
+				await this.$http.get('/v1/user/getDqdwlbByGrxh').then(res => {
+					console.log(res);
+					this.hdzt = res[0].zt;
+					this.isadmin = res[0].isadmin;
+					this.dqdwlb = res[0].dwlb;
+				});
+				if (this.$route.query.dwxh) {
+					let grxh = '';
+					this.items.forEach(v => {
+						console.log('测试一下是否输出信息');
+						if (v.dwxh == this.$route.query.dwxh) {
+							grxh = v.grxh;
+						}
+					});
+					await this.$loading.show();
+					await this.$http
+						.get(`/sys/login/changeRoleType?grxh=${grxh}`, { bitload: false })
+						.then(async res1 => {
+							await this.$bit.storage.clear();
+							await this.$bit.session.clear();
+							await this.$bit.storage.setItem('isLogin', true);
+							await this.$bit.storage.setItem('isToken', res1);
+							await this.$store.commit('isLogin', true);
+							await this.$store.commit('isToken', res1);
+							await this.$api.getGrInfo().then(async res => {
+								res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+								//存到vuex
+								await this.$store.commit('userInfo/set', res);
+								await this.$loading.hide();
+							});
+						})
+						.catch(async err => {
 							await this.$loading.hide();
-						});
-					})
-					.catch(async err => {
-						await this.$loading.hide();
-						await this.$bit.storage.clear();
-						await this.$bit.session.clear();
-						await this.$confirm('角色切换失败,请重新登录.014MDX', [
-							{
-								text: '知道了',
-								onPress: async () => {
-									if (window.baseConfig.versionType == '体验区') {
-										await this.$router.replace('/login');
+							await this.$bit.storage.clear();
+							await this.$bit.session.clear();
+							await this.$confirm('角色切换失败,请重新登录.014MDX', [
+								{
+									text: '知道了',
+									onPress: async () => {
+										if (window.baseConfig.versionType == '体验区') {
+											await this.$router.replace('/login');
+										}
 									}
 								}
+							]);
+						});
+				}
+				if (localStorage['isLogin'] !== undefined) {
+					// await this.$http.get("/v1/user/getSession").then((res) => {
+					//9.22
+					if (this.grInfo.dwinfo !== undefined) {
+						this.dwqch =
+							this.grInfo.dwinfo.dwqch.indexOf('有房家庭') !== -1
+								? this.grInfo.dwinfo.dwqch.replace('有房家庭', '购房家庭和有房家庭')
+								: this.grInfo.dwinfo.dwqch.indexOf('有房单位') !== -1
+								? this.grInfo.dwinfo.dwqch.replace('有房家庭', '购房企业和有房企业')
+								: this.grInfo.dwinfo.dwqch;
+						this.zjhm = this.grInfo.dwinfo.zjhm;
+						this.dwlb =
+							this.grInfo.dwinfo.dwlb.indexOf('有房家庭') !== -1
+								? '购房家庭和有房家庭'
+								: this.grInfo.dwinfo.dwlb.indexOf('有房单位') !== -1
+								? '购房企业和有房企业'
+								: this.grInfo.dwinfo.dwlb.indexOf('住建/房管') !== -1
+								? '住建/房管局'
+								: this.grInfo.dwinfo.dwlb.indexOf('权籍调查企业') !== -1
+								? '权调企业'
+								: this.grInfo.dwinfo.dwlb;
+						this.sshy = this.grInfo.dwinfo.sshy;
+						this.dwxh = this.grInfo.dwinfo.dwxh;
+						this.$http
+							.post('/organization/management/getAllPerson', {
+								currPageNo: this.currPageNo
+							})
+							.then(res => {
+								this.memberData = res.rows;
+								this.pageTotal = res.pageTotal;
+								let zjhm = this.grInfo.encryption;
+								this.memberData.forEach(v => {
+									if (v.zjhm === zjhm) {
+										this.dqidArr.push({
+											roleid: v.roleid,
+											grdwj: v.grdwj,
+											grxh: v.grxh
+										});
+										this.grlb = v.grdwj;
+										if (v.roleid == 50) {
+											this.memberShow = true;
+											this.adminshow = false;
+											this.usershow = false;
+										} else if (v.roleid == 51 || v.roleid == 52) {
+											this.adminshow = true;
+											this.memberShow = false;
+											this.usershow = false;
+										} else {
+											this.adminshow = false;
+											this.memberShow = false;
+											this.usershow = true;
+										}
+									}
+									if (v.roleid == 51) {
+										this.fddbrzjhm = v.grxh;
+									}
+									if (v.roleid == 52) {
+										this.yhdwfzr = v.grxh;
+									}
+								});
+								console.log(5122, this.dqidArr);
+								//判断当前登陆人是不是在这一页 若不是 继续循环 直到找到当前登陆人为止
+								if (this.dqidArr.length == 0) {
+									for (let i = 2; i < this.pageTotal + 1; i++) {
+										this.$http
+											.post('/organization/management/getAllPerson', {
+												currPageNo: i
+											})
+											.then(res => {
+												let memberData = res.rows;
+												let zjhm = this.grInfo.encryption;
+												memberData.forEach(v => {
+													if (v.zjhm === zjhm) {
+														this.dqidArr.push({
+															roleid: v.roleid,
+															grdwj: v.grdwj,
+															grxh: v.grxh
+														});
+														this.grlb = v.grdwj;
+														if (v.roleid == 50) {
+															this.memberShow = true;
+															this.adminshow = false;
+															this.usershow = false;
+														} else if (v.roleid == 51 || v.roleid == 52) {
+															this.adminshow = true;
+															this.memberShow = false;
+															this.usershow = false;
+														} else {
+															this.adminshow = false;
+															this.memberShow = false;
+															this.usershow = true;
+														}
+													}
+													if (v.roleid == 51) {
+														this.fddbrzjhm = v.grxh;
+													}
+													if (v.roleid == 52) {
+														this.yhdwfzr = v.grxh;
+													}
+												});
+											});
+									}
+								}
+							});
+					} else {
+						this.nousershow = false;
+						this.$confirm('游客角色下,可注册/绑定新单位.014MDX', [
+							{
+								text: '前往注册',
+								onPress: () => {
+									this.$router.push({ path: '/unitregister' });
+								}
+							},
+							{
+								text: '暂不需要'
 							}
 						]);
-					});
-			}
-			if (localStorage['isLogin'] !== undefined) {
-				// await this.$http.get("/v1/user/getSession").then((res) => {
-				//9.22
-				if (this.grInfo.dwinfo !== undefined) {
-					this.dwqch =
-						this.grInfo.dwinfo.dwqch.indexOf('有房家庭') !== -1
-							? this.grInfo.dwinfo.dwqch.replace('有房家庭', '购房家庭和有房家庭')
-							: this.grInfo.dwinfo.dwqch.indexOf('有房单位') !== -1
-							? this.grInfo.dwinfo.dwqch.replace('有房家庭', '购房企业和有房企业')
-							: this.grInfo.dwinfo.dwqch;
-					this.zjhm = this.grInfo.dwinfo.zjhm;
-					this.dwlb =
-						this.grInfo.dwinfo.dwlb.indexOf('有房家庭') !== -1
+					}
+					// });
+					let dqjs = this.grInfo.dwinfo
+						? this.grInfo.dwinfo.dwlb.indexOf('有房家庭') !== -1
 							? '购房家庭和有房家庭'
 							: this.grInfo.dwinfo.dwlb.indexOf('有房单位') !== -1
 							? '购房企业和有房企业'
 							: this.grInfo.dwinfo.dwlb.indexOf('住建/房管') !== -1
-							? '住建/房管局'
+							? '住建/房管局-' + this.grInfo.dwinfo.dwqch
 							: this.grInfo.dwinfo.dwlb.indexOf('权籍调查企业') !== -1
-							? '权调企业'
-							: this.grInfo.dwinfo.dwlb;
-					this.sshy = this.grInfo.dwinfo.sshy;
-					this.dwxh = this.grInfo.dwinfo.dwxh;
-					this.$http
-						.post('/organization/management/getAllPerson', {
-							currPageNo: this.currPageNo
-						})
-						.then(res => {
-							this.memberData = res.rows;
-							this.pageTotal = res.pageTotal;
-							let zjhm = this.grInfo.encryption;
-							this.memberData.forEach(v => {
-								if (v.zjhm === zjhm) {
-									this.dqidArr.push({
-										roleid: v.roleid,
-										grdwj: v.grdwj,
-										grxh: v.grxh
-									});
-									this.grlb = v.grdwj;
-									if (v.roleid == 50) {
-										this.memberShow = true;
-										this.adminshow = false;
-										this.usershow = false;
-									} else if (v.roleid == 51 || v.roleid == 52) {
-										this.adminshow = true;
-										this.memberShow = false;
-										this.usershow = false;
-									} else {
-										this.adminshow = false;
-										this.memberShow = false;
-										this.usershow = true;
-									}
-								}
-								if (v.roleid == 51) {
-									this.fddbrzjhm = v.grxh;
-								}
-								if (v.roleid == 52) {
-									this.yhdwfzr = v.grxh;
-								}
-							});
-							console.log(5122, this.dqidArr);
-							//判断当前登陆人是不是在这一页 若不是 继续循环 直到找到当前登陆人为止
-							if (this.dqidArr.length == 0) {
-								for (let i = 2; i < this.pageTotal + 1; i++) {
-									this.$http
-										.post('/organization/management/getAllPerson', {
-											currPageNo: i
-										})
-										.then(res => {
-											let memberData = res.rows;
-											let zjhm = this.grInfo.encryption;
-											memberData.forEach(v => {
-												if (v.zjhm === zjhm) {
-													this.dqidArr.push({
-														roleid: v.roleid,
-														grdwj: v.grdwj,
-														grxh: v.grxh
-													});
-													this.grlb = v.grdwj;
-													if (v.roleid == 50) {
-														this.memberShow = true;
-														this.adminshow = false;
-														this.usershow = false;
-													} else if (v.roleid == 51 || v.roleid == 52) {
-														this.adminshow = true;
-														this.memberShow = false;
-														this.usershow = false;
-													} else {
-														this.adminshow = false;
-														this.memberShow = false;
-														this.usershow = true;
-													}
-												}
-												if (v.roleid == 51) {
-													this.fddbrzjhm = v.grxh;
-												}
-												if (v.roleid == 52) {
-													this.yhdwfzr = v.grxh;
-												}
-											});
-										});
-								}
-							}
-						});
+							? '权调企业-' + this.grInfo.dwinfo.dwqch
+							: this.grInfo.dwinfo.dwlb + '-' + this.grInfo.dwinfo.dwqch
+						: '游客';
+					let dqgr = this.grInfo.grqch;
+					this.$emit('dqdata', dqjs, dqgr);
 				} else {
-					this.nousershow = false;
-					this.$confirm('游客角色下,可注册/绑定新单位.014MDX', [
-						{
-							text: '前往注册',
-							onPress: () => {
-								this.$router.push({ path: '/unitregister' });
-							}
-						},
-						{
-							text: '暂不需要'
-						}
-					]);
+					this.$router.push('login');
 				}
-				// });
-				let dqjs = this.grInfo.dwinfo
-					? this.grInfo.dwinfo.dwlb.indexOf('有房家庭') !== -1
-						? '购房家庭和有房家庭'
-						: this.grInfo.dwinfo.dwlb.indexOf('有房单位') !== -1
-						? '购房企业和有房企业'
-						: this.grInfo.dwinfo.dwlb.indexOf('住建/房管') !== -1
-						? '住建/房管局-' + this.grInfo.dwinfo.dwqch
-						: this.grInfo.dwinfo.dwlb.indexOf('权籍调查企业') !== -1
-						? '权调企业-' + this.grInfo.dwinfo.dwqch
-						: this.grInfo.dwinfo.dwlb + '-' + this.grInfo.dwinfo.dwqch
-					: '游客';
-				let dqgr = this.grInfo.grqch;
-				this.$emit('dqdata', dqjs, dqgr);
-			} else {
-				this.$router.push('login');
+				//单位列表去重
+				let hash = {};
+				this.items = this.items.reduce((preVal, curVal) => {
+					hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
+					return preVal;
+				}, []);
+				//角色切换
+				this.items.map((v, i) => {
+					if (v.dwxh === this.dwxh) {
+						this.item = i;
+						return;
+					}
+				});
+			}else{
+				await this.$loading.hide()
+				await this.$confirm('获取登录信息失败,请退出重新进入!',[{text:'知道了'}])
 			}
-			//单位列表去重
-			let hash = {};
-			this.items = this.items.reduce((preVal, curVal) => {
-				hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
-				return preVal;
-			}, []);
-			//角色切换
-			this.items.map((v, i) => {
-				if (v.dwxh === this.dwxh) {
-					this.item = i;
-					return;
-				}
-			});
 		},
 		//获取个人信息
 		async getGrInfoFn(callback) {
 			await this.$loading.show();
 			await this.$api.getGrInfo().then(async res => {
 					res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-					this.grInfo = res;
+					//存到vuex
+					await this.$store.commit("userInfo/set", res);
+					this.grInfo = res.userinfo;
 					if (callback) {
 						callback();
 					}
 				}).catch(async err => {
 					await this.$loading.hide();
-					await this.$confirm('获取登录信息失败,请退出重新进入!')
+					await this.$confirm('获取个人信息失败,请退出重新进入!',[{text:'知道了'}])
 				});
 		},
 		//更改法定代表人

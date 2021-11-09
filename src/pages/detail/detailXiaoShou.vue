@@ -120,7 +120,7 @@
 											<p>若违背以上承诺，自愿接受暂停网上签约、暂缓后续项目预售许可办理等行政限制措施，并立即整改；若发现公司销售人员有违规行为，将对销售人员进行严厉处罚直至解除劳动合同，若发现代理销售的中介机构及人员有违规收取其他费用等违规行为，将解除代理协议，并与代理机构共同承担相应责任；发现违法行为的，及时移送有关机关查处。</p>
 											</span>
 											<v-row justify="center" align="center">
-											<v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意预售承诺相关协议']" required color="green">
+											<v-checkbox v-model="checkbox"  :rules="[v => !!v || '请同意预售承诺相关协议']" required color="green">
 												<template v-slot:label>
 												<div @click.stop>
 													是否同意该预售行为承诺?
@@ -139,14 +139,14 @@
 			<div class="pa-2 paddingbox" v-show="Step == 13">
 				<template v-if='zjlbData.length>0'>
 					<div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-					<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+					<up-load :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
 				</template>
 			</div>
 
 			<div class="pa-2 paddingbox" v-show="Step == 14">
 				<template v-if='zjlbData.length>0'>
 					<div style='padding-top:10px'><v-btn @click='xiangguanshow=true'>相关文件拖曳预览</v-btn></div>
-					<up-load :ywbh="ywbh" :zjlbData="xiangguanfile"></up-load>
+					<up-load :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="xiangguanfile"></up-load>
 				</template>
 			</div>
 
@@ -168,7 +168,7 @@
 		</div>
 	<!-- 附件悬浮框 -->
     <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
-	<xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='xiangguanshow=false'  :imgArr='xiangguanfile'></xuanfukuang>
+	<xuanfukuang :showbox='xiangguanshow' @cancelShowfujian='xiangguanshow=false'  :imgArr='xiangguanfile'></xuanfukuang>
 </div>
 
 
@@ -246,7 +246,7 @@ export default {
 				zjlb:"统一社会信用代码",
 				js:"住建/房管"
 			},
-			checkbox:'',
+			checkbox:true,
 
 			zjlbData:[],
 			canEdit:true,
@@ -260,6 +260,8 @@ export default {
 			daixiaofujian:{},
 
 			jiagehuishangzhuang:[],
+
+           
 		}
 	},
 	async mounted(){
@@ -275,8 +277,10 @@ export default {
 
 		await this.newQianZi(async ()=>{
             await this.init()
+			
 			this.getfujian()
 			this.getjghsfujian()
+			this.fileSort()
 		})
 		
 		
@@ -295,8 +299,7 @@ export default {
                         this.ywData.jd_f.fpq = this.ywData.jd_f.pq.split('/')[0]
 					    this.ywData.jd_f.zpq = this.ywData.jd_f.pq.split('/')[1]
 					}catch(e){}
-					
-                    console.log('aaaaa')
+				
 					//开发企业页签数据处理
 					let showfzr = false
 					let showfr = false
@@ -347,7 +350,12 @@ export default {
 						this.kaifaqiye.grxx.push(this.dlr)
 					}
 					
-					
+					//防止有些项目土地出让金没有填写
+					if(this.ywData.jd_f.xmtdcrj==''||this.ywData.jd_f.xmtdcrj==null||this.ywData.jd_f.xmtdcrj==undefined){
+						this.ywData.jd_f.xmtdcrj = (this.ywData.jd_f.lmdj *10000) * (this.ywData.jd_f.jzmj*10000)/10000/10000
+					}
+
+				    
 				    this.ifShow = false
 					this.$loading.hide()
 					reslove()
@@ -367,6 +375,7 @@ export default {
 						if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.hddy.xtmc == '一体化' ){
 							this.canEdit = true;
 						}else{
+							this.checkbox = true
 							this.canEdit = false;
 						}
 						reslove()
@@ -431,6 +440,9 @@ export default {
 				let fujiancesh= []
                 fujiancesh = await this.$api.getZjList({ ywbh: this.$route.query.ywbh })
                 this.zjlbData = fujiancesh.total
+				this.zjlbData = this.zjlbData.filter(file=>{
+                    return  file.uploadList.length && file.uploadList.length>0
+                })
 				let Zxharr = []
 				this.ywData.jd_f.zhlist.forEach(item=>{
 					Zxharr.push(item.zxh+'')
@@ -454,6 +466,9 @@ export default {
 							this.xiangguanfile.push(item)
 						}
 					})
+					this.xiangguanfile =  this.xiangguanfile.filter(file=>{
+                        return  file.uploadList.length && file.uploadList.length>0
+                    })
 				})
 			}
 		},
@@ -463,7 +478,7 @@ export default {
 			let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
 			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
 			if(qianzhang.isExistt&&qianzhangdata.type=='fail'){
-				if(qianzhang.signData.isFinish){
+				if(qianzhang.signData.isFinish){ 
 				await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
 				await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
 				}
@@ -476,6 +491,11 @@ export default {
 
         //提交给签章人员
 		async SubmitQianZhang(){
+			if(this.checkbox==false){
+				this.Step = 12
+				this.$message.error('请先同意预售行为承诺')
+                return false
+			}
 			if(!this.$refs.wuyefuwu.validate()){
                 this.$message.error('请将物业服务相关信息填写完成')
 				this.$loading.hide()
@@ -494,11 +514,13 @@ export default {
 				this.Step = 10
 				return false
 			}
+			
 			 let fujianBoolean = await this.validatefile()
             if(!fujianBoolean){
                 this.$message.error('附件未上传完成')
                 return false
             }
+			
 			this.$loading.show()
 			this.saveFn(()=>{
 				this.submitFn()
@@ -635,7 +657,7 @@ export default {
             return new Promise((resolve,reject)=>{
                 let  fujianvalidate = true
                      this.zjlbData.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他'){
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他资料（非必传资料）'&&item.wjmc!='拟预售楼盘土地及建筑物未抵押证明（非必传资料）'){
                             fujianvalidate = false
                         }
                     })
@@ -725,16 +747,21 @@ export default {
 			})
 		},
 		
-        //获取同物业形态  和 同宗地附件判断
-		async getfileUnique(){
-			return new Promise((reslove,reject)=>{
-				 let jsonpostobj = [{type:"市场监督管理局买卖合同附件",pendingList:[],allZh1List:[],ywbh:this.ywbh},
-				                    {type:"前期物业服务合同附件",ywbh:this.ywbh,zdxh:"231"}]
-                 this.$http.post('/file/hand/type',jsonpostobj).then(res=>{
-					 reslove(res)
-				 })
-			})
-		},
+         //将其他资料 排序到最后
+		 fileSort(){
+            let qitafile = {}
+            this.zjlbData.forEach(file=>{
+                if(file.wjmc=='其他资料（非必传资料）'){
+                    qitafile = JSON.parse(JSON.stringify(file)) 
+                }
+                
+            })
+            this.zjlbData =this.zjlbData.filter(file=>{
+                return file.wjmc!='其他资料（非必传资料）'
+            })
+             this.zjlbData.push(qitafile)
+
+        },
 	}
 }
 </script>
