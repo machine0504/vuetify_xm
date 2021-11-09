@@ -92,9 +92,16 @@
                 uploadEdit&&zjEdit(up.wjmc)
               "><span style="font-size: 16px">获取电子证照</span>
             </v-btn>
+						<v-btn class="add-btn" color="primary" depressed text @click="getWsxxFn()" v-if="
+						  versionType.indexOf('连云港') !== -1  &&
+						    up.wjmc=='税票' &&
+						    uploadEdit&&zjEdit(up.wjmc)
+						  "><span style="font-size: 16px">获取电子税票</span>
+						</v-btn>
             <v-btn class="add-btn" depressed text color="primary" @click="getDataList(up.wjmc, up.wjxh, index)" v-if="up.wjmc=='其他涉税资料'&&versionType.indexOf('铜陵') !== -1">
               <span style="font-size: 16px">拉取资料</span>
             </v-btn>
+						
           </div>
           <up-load :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData"></up-load>
         </template>
@@ -879,6 +886,12 @@ export default {
         return true
       }
     },
+		//获取税票
+		async getWsxxFn(){
+			await this.$http.post('/blsc/swWsxxGet',{ywbh:this.ywbh}).then(async res=>{
+				await this.refresh();
+			})
+		}
   },
 };
 </script>

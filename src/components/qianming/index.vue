@@ -31,6 +31,7 @@
           large
           @click="saveImg"
           style="margin-right: 20px; background-color: #1976d2; color: #fff"
+          data-cy="qz_sure"
           >确认</v-btn
         >
       </v-col>
