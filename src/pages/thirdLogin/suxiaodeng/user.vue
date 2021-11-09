@@ -290,7 +290,7 @@ export default {
 			lcArr: ['申请', '受理', '交款', '审批'],
 
 			isFirstImg: true,
-			showPage:false,
+			
 		};
 	},
 	async created() {
