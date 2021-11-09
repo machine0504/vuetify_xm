@@ -106,10 +106,10 @@
 							<v-card-text class="pa-2 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date required auto-grow date :today="false" label="交付日期" v-model="htnr.zsjfrq.ycsjz" :rules="formRules.NOEmpty"></bit-date>
+										<bit-date data-cy="jfrq" required auto-grow date :today="false" label="交付日期" v-model="htnr.zsjfrq.ycsjz" :rules="formRules.NOEmpty"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date required auto-grow date :today="false" label="转移登记日期" v-model="htnr.zydjrq.ycsjz" :rules="formRules.NOEmpty"
+										<bit-date data-cy="zydjrq" required auto-grow date :today="false" label="转移登记日期" v-model="htnr.zydjrq.ycsjz" :rules="formRules.NOEmpty"
 										 hint="过户日期"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
