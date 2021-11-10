@@ -1412,7 +1412,10 @@ export default {
             this.zjlbData =this.zjlbData.filter(file=>{
                 return file.wjmc!='其他资料（非必传资料）'
             })
-            this.zjlbData.push(qitafile)
+            if(qitafile.wjmc=='其他资料（非必传资料）'){
+                this.zjlbData.push(qitafile)
+            }
+            
 
         },
 

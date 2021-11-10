@@ -58,7 +58,7 @@
 					disable-sort
 					:expanded.sync="expanded"
 					:single-select="false"
-					v-model="selected"
+					
 				>
                 <template v-slot:item.select="{item  }">
                     <template >
