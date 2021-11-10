@@ -17,6 +17,7 @@
 				:disabled="!canEdit()"
 				:rules="formRules.NOEmpty"
 				v-model="zjjgxzData"
+				data-cy="zjjg_clf"
 			></bit-select>
 			<template v-if="zjjgxz">
 				<div class="modules-content">

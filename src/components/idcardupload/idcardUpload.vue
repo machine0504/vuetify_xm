@@ -40,7 +40,7 @@
         <img src="../../assets/close.png" alt="" width="30" height="30" style="position:absolute;top:16px;right:16px" @click="closeYW">
       </div>
       <div>
-        <div class="upload" @click="takePhoto(1)" v-if="!imgsrczok">
+        <div class="upload" @click="takePhoto(1)" v-if="!imgsrczok" data-cy="upload_z">
           <img :src="imgsrcz" alt width="200" height="150" />
         </div>
         <div class="upload" v-else style="position: relative">
@@ -63,7 +63,7 @@
         </div>
         <hr />
         <template v-if="!dzzj">
-          <div class="upload" @click="takePhoto(2)" v-if="!imgsrcfok">
+          <div class="upload" @click="takePhoto(2)" v-if="!imgsrcfok" data-cy="upload_f">
             <img :src="imgsrcf" alt width="200" height="150" />
           </div>
           <div class="upload" v-else style="position: relative">
@@ -87,7 +87,7 @@
         </template>
       </div>
       <div class="submit" v-if="submitBtn">
-        <button class="btn" @click="nextStep">下一步</button>
+        <button class="btn" @click="nextStep" data-cy="nextStep">下一步</button>
       </div>
     </div>
     <div class="file-wrap" v-if="dialog">

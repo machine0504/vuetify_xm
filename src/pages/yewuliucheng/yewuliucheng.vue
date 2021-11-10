@@ -17,7 +17,7 @@
 			
 		</template>
 		<!-- 业务处理 -->
-		<bit-title  :title="titletext">
+		<bit-title  :title="titletext+'('+ pageInfoIndex+'/'+pagetotel+')'">
 			<template slot="btn">
 				<v-btn depressed text color="primary" @click="searchFn">
 					<v-icon size="18">mdi-refresh</v-icon>
@@ -27,8 +27,8 @@
 		</bit-title>
 	
 		
-		<div class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
-			<v-card  class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
+		<div ref='scroll' @scroll="watchsrcoll" class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
+			<v-card :class='{isactive:index+1==pageInfoIndex}'  class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
 				<v-card-text class="py-0">
 					<v-row>
 						<v-col cols="12" sm="12" md="6" lg="4">
@@ -229,6 +229,11 @@
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 			chongqingqx:[],
 			ShowTiJiao:true,
+
+			showLIstMore:false,
+
+			pagetotel:0,
+			pageInfoIndex:1,
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -241,7 +246,7 @@
 				})
 			}catch(e){
 				this.chongqingqx = []
-				console.log(e)
+				
 			}
 		
 			this.ywxh = this.$route.query.ywxh;
@@ -251,25 +256,37 @@
 
 		},
 		methods: {
+			//滚动时的方法监听
+			watchsrcoll(){
+				let oidv = document.querySelector('.lighten-5')
+				this.pageInfoIndex = Math.round(this.$refs.scroll.scrollTop/oidv.offsetHeight) + 1
+			    if(this.pageInfoIndex>this.pagetotel){
+					this.pageInfoIndex = this.pagetotel
+				}
+			},
             //搜索时点击的方法
             searchDataFn(){
+				this.$refs.scroll.scrollTop 
                 this.$loading.show()
 			    this.pageInfo={
                     currPageNo : 1,
 				    pageSize : 20,
-                    hddyxh:this.ywxh,
+                   
                 }
-                this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, zt:this.zt,xtmc:"交易",}).then(res=>{
+                this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, hddyxh:this.ywxh, zt:this.zt,xtmc:"交易",}).then(res=>{
                     this.$loading.hide()
-                    if(this.pageInfo.currPageNo==1){
-                        this.yewuItems = res.rows
-                    }else{
-                        this.yewuItems = [...this.yewuItems,res.rows]
-                    }
+                    this.yewuItems = res.rows
+					this.$refs.scroll.scrollTop  = 0
+					this.pagetotel  = res.total
+					this.pageInfoIndex = 1
                 })
             },
             //滚动时列表查询
             pullLoadingFn(){
+				if(this.showLIstMore){
+                    this.$message.error('已无更多数据')
+					return false
+				}
                 this.$loading.show()
                 if(!this.listLoad){
                     this.listLoad= true
@@ -277,9 +294,11 @@
                     this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, hddyxh:this.ywxh,zt:this.zt,xtmc:"交易",}).then(res=>{
                         this.$loading.hide()
                         this.listLoad= false
+						this.pagetotel  = res.total
                         if(res.rows.length<20){
-                            this.$message.error('已无更多数据')
+							this.showLIstMore = true
 							this.yewuItems = [...this.yewuItems,...res.rows]
+							return false
                         }
                         if(this.pageInfo.currPageNo==1){
                             this.yewuItems = res.rows
@@ -293,6 +312,12 @@
             //初始化
 			async searchFn(){
                 this.$loading.show()
+				this.showLIstMore = false
+				this.pageInfo = {
+					currPageNo : 1,
+				    pageSize : 20,
+				}
+				this.searchData = ''
                 let esobj = {
                     currPageNo : 1,
 				    pageSize : 20,
@@ -303,7 +328,10 @@
                 }
 				this.$http.post('/bms/search/pageSearch',esobj).then(res=>{
                     this.$loading.hide()
-                        this.yewuItems = res.rows
+                    this.yewuItems = res.rows
+					this.$refs.scroll.scrollTop  = 0
+					this.pagetotel  = res.total
+					this.pageInfoIndex = 1
                 })
 			},
 			//提交  
@@ -541,6 +569,7 @@
 	
 	overflow-y: auto;
     padding-bottom:40px ;
+	padding-top:20px ;
 }
 .table-div::-webkit-scrollbar {
   display: none;
@@ -577,4 +606,18 @@
 		}
 	}
 }
+
+
+
+.isactive::before {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 5px;
+  height: 100%;
+  
+  background: #FFB25A;
+  content: "";
+}
+
 </style>

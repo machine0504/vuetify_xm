@@ -1413,6 +1413,7 @@ export default {
             }
             // this.expanArray = spellRow(this.expanArray);
             arrdata=spellRow(arrdata)
+            console.log(13,arrdata)
             let homedata=indexdata().xfz
             //页面分组
             arrdata.forEach((v) => {
@@ -1446,7 +1447,6 @@ export default {
                 testdata.push(v)
               }
             })
-            menuNameReadfine(testdata)
             this.$emit("homedata", testdata);
             //this.inite();
           });
@@ -1858,8 +1858,7 @@ export default {
 		},
     //盐城-公积金提取
     ycGjj(){
-      let url='http://61.177.252.162:80/myycfund.jsp'
-      this.$bit.router.push('/goThreePage', { payUrl: url });
+      window.location.href="http://61.177.252.162:80/mobileApp/weixin/clound/myycfund.jsp"
     }
   },
 };
