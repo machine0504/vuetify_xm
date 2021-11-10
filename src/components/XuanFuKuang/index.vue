@@ -7,6 +7,9 @@
             </div>
         </div>
         <div class='xuanfu-content'>
+            <!-- 拖曳放大缩小盒子 -->
+            <div class='move-div-left'  @mousedown.stop="moreContent"></div>
+
             <div class='xuanfu-content-left'>
                 <div class='img-arr' v-for='(img,index) in imgArr' :key="index+'img'" >
                     <template v-if='img.uploadList.length>0'>
@@ -125,10 +128,40 @@ export default {
             showpdf:true,
 
             pdfdata:{},
-            xuanzhuang:0
+            xuanzhuang:0,
+
+            offHight:500,
+            offWidth:500,
         }
     },
     methods:{
+        //放大缩小盒子
+        moreContent(e){
+            let odiv = document.querySelector('.xuanfu')
+            let disX = e.clientX 
+            let disY = e.clientY
+            let height = odiv.offsetHeight 
+            let width = odiv.offsetWidth
+
+            document.onmousemove = (e)=>{
+              
+                let left = e.clientX - disX;    
+                let top = e.clientY - disY;
+                this.offWidth = width + left
+                this.offHight = height + top
+                
+                if( this.offHight>=500){
+                    odiv.style.height = this.offHight + 'px'
+                }
+                if( this.offWidth>=500){
+                    odiv.style.width = this.offWidth + 'px'
+                }
+            }
+            document.onmouseup = (e) => {
+                document.onmousemove = null;
+                document.onmouseup = null;
+            };
+        },
         move(e){
             let odiv = document.querySelector('.xuanfu')
              //算出鼠标相对元素的位置
@@ -211,6 +244,9 @@ export default {
         },
 
         showImgItem(item,str){
+            this.xuanzhuang = 0
+            let odiv = document.querySelector('.right-img-box')
+            odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
             if( this.showImgObj.zjlj==item.zjlj ){
 
             }else{
@@ -227,12 +263,12 @@ export default {
                         this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
                             data:   this.pdfdata,
                         });
+                       
                     });
                 }else{
-                    this.xuanzhuang = 0
+                   
                 }
-               // let odiv = document.querySelector('.right-img-box')
-                //odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
+                
                
                 this.showHeight = 300
                 this.showwidth =300
@@ -281,7 +317,12 @@ export default {
         emitclick(){
             this.showactive = 0
             this.showImgObj = {}
+            let odiv = document.querySelector('.xuanfu')
+            odiv.style.height = 500 + 'px'
+            odiv.style.width =500 + 'px'
             this.$emit('cancelShowfujian')
+           
+                
         },
 
         rightimg(){
@@ -304,8 +345,8 @@ export default {
     .xuanfu{
         z-index:20;
         position: absolute;
-        width: 700px;
-        height: 700px;
+        width: 500px;
+        height: 500px;
         top: 100px;
         left: 100px;
         border-width: 1px;
@@ -316,6 +357,16 @@ export default {
         border-color: #eee;
         box-shadow: 1px 1px 4px rgb(0 0 0 / 8%);
         background-color: #FAFAFA;
+    }
+    .move-div-left{
+        position: absolute;
+        right: -10px;
+        top: calc(50% - 10px);
+        height: 20px;
+        width: 20px;
+        cursor: pointer;
+        background: red;
+        z-index:20;
     }
 
     .xuanfu-title{
@@ -347,12 +398,17 @@ export default {
             }
         }
     }
+    .xuanfu-content{
+        height: calc(100% - 41px);
+        width: 100%;
+        position: relative;
+    }
     .xuanfu-content-left::-webkit-scrollbar { width: 0 !important }
    
     .xuanfu-content-left{
         -ms-overflow-style: none;
         overflow: -moz-scrollbars-none;
-        height: 659px;
+        height: 100%;
         width: 110px;
         border-right:  1px solid #eee ;
         float: left;
@@ -389,8 +445,8 @@ export default {
             }
     }
      .xuanfu-content-right{
-       height: 659px;
-       width:588px;
+       height: 100%;
+       width:calc(100% - 115px);
        float: left;
        position: relative;
        overflow: hidden;
