@@ -164,8 +164,8 @@ export default {
           onPress: async () => {
             this.$loading.show()
             await this.$http.post('/clfzjjg/doXnzzhZjhz', {
-              JYLX: '02',
-              YWBH: item.ywbh,
+              jylx: '02',
+              ywbh: item.ywbh,
               hjVersion:this.versionType
             }).then(async res => {
               await this.$loading.hide();
@@ -188,8 +188,8 @@ export default {
           onPress: async () => {
             this.$loading.show()
             await this.$http.post('/clfzjjg/doXnzzhZjhz', {
-              JYLX: '03',
-              YWBH: item.ywbh,
+              jylx: '03',
+              ywbh: item.ywbh,
               hjVersion:this.versionType
             }).then(async res => {
               await this.$loading.hide();
