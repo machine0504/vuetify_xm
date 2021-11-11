@@ -368,7 +368,7 @@ export default {
                 }
                 else{
                     let url = 'http://222.189.10.17:54879/zrr/templates/csfw/wdlyg/wdlygclf/clfsb.html?';
-                    let parm = `token=sfjklsfdjlsf&fcjycjxxuuid=${this.allList.shui[0].swuuid}&sfzjhm=${userinfo.zjhm}&nsrmc=${userinfo.grqch}`;
+                    let parm = `token=sfjklsfdjlsf&fcjycjxxuuid=${this.allList.shui[0].swuuid.substring(6)}&sfzjhm=${userinfo.zjhm}&nsrmc=${userinfo.grqch}`;
                     console.log("parm");
                     console.log(parm);
                     let p =  encodeURIComponent(`${parm}`);

@@ -238,7 +238,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.wqhtzje' auto-grow label="网签合同总金额" suffix="万元"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.bqsrjy' auto-grow label="网签合同到账总金额" suffix="万元"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow uppercase label="幢监管金额" v-model="jianguanzi[indext].zijin" disabled suffix="万元"></bit-input>
+													<bit-input auto-grow uppercase label="协议确定幢监管金额" v-model="jianguanzi[indext].zijin" disabled suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input required uppercase auto-grow label="本次可支付的重点监管资金额" v-model="zh.zdSqzcjy" disabled suffix="万元"></bit-input>

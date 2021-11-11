@@ -1848,8 +1848,7 @@ export default {
 		},
     //盐城-公积金提取
     ycGjj(){
-      let url='http://61.177.252.162:80/mobileApp/weixin/clound/myycfund.jsp'
-      this.$bit.router.push('/goThreePage', { payUrl: url });
+      window.location.href="http://61.177.252.162:80/mobileApp/weixin/clound/myycfund.jsp"
     }
   },
 };

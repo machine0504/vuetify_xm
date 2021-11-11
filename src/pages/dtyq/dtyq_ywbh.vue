@@ -240,7 +240,7 @@ export default {
         };
 	},
 	async mounted() {
-       console.log('这是11-04-02版本')
+      this.$loading.show()
 	   this.ywbh = this.$route.query.ywbh
 	   this.ywxh = this.$route.query.ywxh
        
@@ -561,7 +561,7 @@ export default {
                                         })
                                         this.$loading.show()
                                         this.saveFn(async ()=>{
-                                            this.$loading.show()
+                                            this.$loading.hide()
                                             await this.submitFn();
                                         })
                                     }else{
@@ -745,74 +745,74 @@ export default {
                     }
                 }
             }else if(zd.zdzwmc=='宗地不动产登记坐落'||zd.zdzwmc=='规划幢号'){
-                if(zd.zdzwmc=='宗地不动产登记坐落'){
-                    let zongdi = $event
-                    let zhuangmingc = []
-                    this.tabArr.forEach(yq=>{
-                        if(yq.yqbt=='幢'){
-                            yq.fzxxList.forEach(fz=>{
-                                fz.ziduanList.forEach(zd=>{
-                                    if(zd.zdzwmc=='规划幢号'){
-                                        zhuangmingc.push(zd.modelVal)
-                                    }
-                                })
-                            })
-                        } 
-                    })
-                    this.tabArr.forEach(yq=>{
-                        if(yq.yqbt=='幢'){
-                            yq.fzxxList.forEach((fz,index)=>{
-                                fz.ziduanList.forEach(zd=>{
-                                    if(zd.zdzwmc=='幢规划坐落'){
-                                        if(zhuangmingc[index]){
-                                             zd.modelVal =  zongdi + zhuangmingc[index]
-                                               this.$forceUpdate();
-                                        }else{
-                                            zd.modelVal = zongdi
-                                              this.$forceUpdate();
-                                        }
+                // if(zd.zdzwmc=='宗地不动产登记坐落'){
+                //     let zongdi = $event
+                //     let zhuangmingc = []
+                //     this.tabArr.forEach(yq=>{
+                //         if(yq.yqbt=='幢'){
+                //             yq.fzxxList.forEach(fz=>{
+                //                 fz.ziduanList.forEach(zd=>{
+                //                     if(zd.zdzwmc=='规划幢号'){
+                //                         zhuangmingc.push(zd.modelVal)
+                //                     }
+                //                 })
+                //             })
+                //         } 
+                //     })
+                //     this.tabArr.forEach(yq=>{
+                //         if(yq.yqbt=='幢'){
+                //             yq.fzxxList.forEach((fz,index)=>{
+                //                 fz.ziduanList.forEach(zd=>{
+                //                     if(zd.zdzwmc=='幢规划坐落'){
+                //                         if(zhuangmingc[index]){
+                //                              zd.modelVal =  zongdi + zhuangmingc[index]
+                //                                this.$forceUpdate();
+                //                         }else{
+                //                             zd.modelVal = zongdi
+                //                               this.$forceUpdate();
+                //                         }
                                        
-                                    }
-                                })
-                            })
-                        } 
-                    })
-                }else{
-                    let zongdi = ''
-                    let zhuanghao = ''
-                    console.log('1')
-                    this.tabArr.forEach(yq=>{
-                        if(yq.yqbt=='宗地'){
-                            yq.fzxxList.forEach(fz=>{
-                                fz.ziduanList.forEach(zd=>{
-                                    if(zd.zdzwmc=='宗地不动产登记坐落'){
-                                       zongdi = zd.modelVal
-                                    }
-                                })
-                            })
-                        } 
-                    })
-                    this.tabArr.forEach(yq=>{
-                        if(yq.yqbt=='幢'){
-                            yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                                if(zd.zdzwmc=='规划幢号'){
-                                    zhuanghao = zd.modelVal
-                                }
-                            })
-                        } 
-                    })
-                     this.tabArr.forEach(yq=>{
-                        if(yq.yqbt=='幢'){
-                            yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                                if(zd.zdzwmc=='幢规划坐落'){
+                //                     }
+                //                 })
+                //             })
+                //         } 
+                //     })
+                // }else{
+                //     let zongdi = ''
+                //     let zhuanghao = ''
+                //     console.log('1')
+                //     this.tabArr.forEach(yq=>{
+                //         if(yq.yqbt=='宗地'){
+                //             yq.fzxxList.forEach(fz=>{
+                //                 fz.ziduanList.forEach(zd=>{
+                //                     if(zd.zdzwmc=='宗地不动产登记坐落'){
+                //                        zongdi = zd.modelVal
+                //                     }
+                //                 })
+                //             })
+                //         } 
+                //     })
+                //     this.tabArr.forEach(yq=>{
+                //         if(yq.yqbt=='幢'){
+                //             yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                //                 if(zd.zdzwmc=='规划幢号'){
+                //                     zhuanghao = zd.modelVal
+                //                 }
+                //             })
+                //         } 
+                //     })
+                //      this.tabArr.forEach(yq=>{
+                //         if(yq.yqbt=='幢'){
+                //             yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
+                //                 if(zd.zdzwmc=='幢规划坐落'){
                                
-                                     zd.modelVal = zongdi + zhuanghao
-                                     this.$forceUpdate();
-                                }
-                            })
-                        } 
-                    })
-                }
+                //                      zd.modelVal = zongdi + zhuanghao
+                //                      this.$forceUpdate();
+                //                 }
+                //             })
+                //         } 
+                //     })
+                // }
                 
             }else if(zd.zdzwmc=='土地出让金'||zd.zdzwmc=='总计容建筑面积'){
                 let churangjin = ''
@@ -1412,7 +1412,10 @@ export default {
             this.zjlbData =this.zjlbData.filter(file=>{
                 return file.wjmc!='其他资料（非必传资料）'
             })
-            this.zjlbData.push(qitafile)
+            if(qitafile.wjmc=='其他资料（非必传资料）'){
+                this.zjlbData.push(qitafile)
+            }
+            
 
         },
 
