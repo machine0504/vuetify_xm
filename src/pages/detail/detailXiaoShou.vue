@@ -681,7 +681,7 @@ export default {
 					}
 				})
 				if(daixiao){
-					 this.zjlbData.push(this.daixiaofujian)
+					 this.zjlbData.unshift(this.daixiaofujian)
 				}
 			}else{
 				this.zjlbData = this.zjlbData.filter(file=>{return file.wjmc!='代理销售资料（经纪机构备案证明、委托代理合同、营业执照）'})
