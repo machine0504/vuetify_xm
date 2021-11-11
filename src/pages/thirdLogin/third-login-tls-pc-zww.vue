@@ -20,6 +20,7 @@ export default {
 			if (queObj.token) {
 				let _wstToken = queObj.token;
 				delete queObj.token;
+				delete queObj.bittype;
 				//单点登录
 				this.$bit.storage.clear();
 				this.$bit.session.clear();
@@ -32,6 +33,14 @@ export default {
 					this.$store.commit('isLogin', true);
 					//存到vuex
 					await this.$store.commit('userInfo/set', res);
+					if(this.$route.query.bittype){
+						if(this.$route.query.bittype==='clf_zy'){
+							this.$bit.storage.setItem('_topath','list_clf%3Fywxh%3D15991')
+						}else if(this.$route.query.bittype==='xf_zy_jfjfz'){
+							this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D15951%26jfjfz%3D1%26type%3Dagent')
+						}
+						
+					}
 					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 					sessionStorage.setItem('thirdLogin',1)
 					await this.$bit.router.replace(replaceUrl);
