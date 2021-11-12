@@ -20,15 +20,7 @@
           <bit-input
             label="单位全称"
             v-model="item.dwqch"
-            :disabled="edit"
-            :rules="validateRules.NOEmpty"
-          ></bit-input>
-        </v-col>
-        <v-col cols="12" sm="6" lg="4">
-          <bit-input
-            label="所属行业"
-            v-model="item.sshy"
-            :disabled="edit"
+            disabled
             :rules="validateRules.NOEmpty"
           ></bit-input>
         </v-col>
@@ -36,6 +28,14 @@
           <bit-input
             label="统一社会信用代码"
             v-model="item.zjhm"
+            disabled
+            :rules="validateRules.NOEmpty"
+          ></bit-input>
+        </v-col>
+        <v-col cols="12" sm="6" lg="4">
+          <bit-input
+            label="所属行业"
+            v-model="item.sshy"
             :disabled="edit"
             :rules="validateRules.NOEmpty"
           ></bit-input>
@@ -100,7 +100,7 @@
           <bit-input
             label="管理员姓名"
             v-model="item.fzrqch"
-            :disabled="edit"
+            disabled
             :rules="validateRules.NOEmpty"
           ></bit-input>
         </v-col>
@@ -108,7 +108,7 @@
           <bit-input
             label="管理员证件号"
             v-model="item.fzrzjhm"
-            :disabled="edit"
+            disabled
             :rules="validateRules.NOEmpty"
           ></bit-input>
         </v-col>
@@ -116,7 +116,7 @@
           <bit-input
             label="管理员联系电话"
             v-model="item.fzrlxdh"
-            :disabled="edit"
+            disabled
             :rules="validateRules.NOEmpty"
           ></bit-input>
         </v-col>
@@ -208,84 +208,85 @@ export default {
           this.inputData.dwlb === "经纪企业"
         ) {
           let json = {
-            dwlb: this.inputData.dwlb,
-            dwqch: this.inputData.dwqch,
-            zjlb: this.inputData.zjlb,
-            zjhm: this.inputData.zjhm,
+            dwxh:this.inputData.dwxh,
+            // dwlb: this.inputData.dwlb,
+            // dwqch: this.inputData.dwqch,
+            // zjlb: this.inputData.zjlb,
+            // zjhm: this.inputData.zjhm,
             yyzz: this.inputData.yyzz,
             zzjgdm: this.inputData.zzjgdm,
             sshy: this.inputData.sshy,
-            fddbrqc: this.inputData.fddbrqc,
-            fddbrzjlb: this.inputData.fddbrzjlb,
-            fddbrzjhm: this.inputData.fddbrzjhm,
-            txdz: this.inputData.txdz,
+            // fddbrqc: this.inputData.fddbrqc,
+            // fddbrzjlb: this.inputData.fddbrzjlb,
+            // fddbrzjhm: this.inputData.fddbrzjhm,
+            // txdz: this.inputData.txdz,
             qyzzzsh: this.inputData.qyzzzsh,
-            fzrqch: this.inputData.fzrqch,
-            fzrzjhm: this.inputData.fzrzjhm,
-            fzrlxdh: this.inputData.fzrlxdh,
-            ywbh: this.inputData.ywbh,
+            // fzrqch: this.inputData.fzrqch,
+            // fzrzjhm: this.inputData.fzrzjhm,
+            // fzrlxdh: this.inputData.fzrlxdh,
+            // ywbh: this.inputData.ywbh,
           };
           this.register(json);
         } else if (this.inputData.dwlb === "保证企业") {
           let json = {
-            dwlb: this.inputData.dwlb,
-            dwqch: this.inputData.dwqch,
-            zjlb: this.inputData.zjlb,
-            zjhm: this.inputData.zjhm,
+            // dwlb: this.inputData.dwlb,
+            // dwqch: this.inputData.dwqch,
+            // zjlb: this.inputData.zjlb,
+            // zjhm: this.inputData.zjhm,
             yyzz: this.inputData.yyzz,
             zzjgdm: this.inputData.zzjgdm,
             sshy: this.inputData.sshy,
             zhlb: this.inputData.zhlb,
             khyh: this.inputData.khyh,
             yhzh: this.inputData.yhzh,
-            fddbrqc: this.inputData.fddbrqc,
-            fddbrzjlb: this.inputData.fddbrzjlb,
-            fddbrzjhm: this.inputData.fddbrzjhm,
-            txdz: this.inputData.txdz,
+            // fddbrqc: this.inputData.fddbrqc,
+            // fddbrzjlb: this.inputData.fddbrzjlb,
+            // fddbrzjhm: this.inputData.fddbrzjhm,
+            // txdz: this.inputData.txdz,
             qyzzzsh: this.inputData.qyzzzsh,
-            fzrqch: this.inputData.fzrqch,
-            fzrzjhm: this.inputData.fzrzjhm,
-            fzrlxdh: this.inputData.fzrlxdh,
-            ywbh: this.inputData.ywbh,
+            // fzrqch: this.inputData.fzrqch,
+            // fzrzjhm: this.inputData.fzrzjhm,
+            // fzrlxdh: this.inputData.fzrlxdh,
+            // ywbh: this.inputData.ywbh,
           };
           this.register(json);
         } else if (this.inputData.dwlb === "银行") {
           let json = {
-            dwlb: this.inputData.dwlb,
-            dwqch: this.inputData.dwqch,
-            zjlb: this.inputData.zjlb,
-            zjhm: this.inputData.zjhm,
+            // dwlb: this.inputData.dwlb,
+            // dwqch: this.inputData.dwqch,
+            // zjlb: this.inputData.zjlb,
+            // zjhm: this.inputData.zjhm,
             yyzz: this.inputData.yyzz,
             zzjgdm: this.inputData.zzjgdm,
             sshy: this.inputData.sshy,
-            fddbrqc: this.inputData.fddbrqc,
-            fddbrzjlb: this.inputData.fddbrzjlb,
-            fddbrzjhm: this.inputData.fddbrzjhm,
-            dwfzrmc: this.inputData.dwdbrmc,
-            txdz: this.inputData.txdz,
-            fzrqch: this.inputData.fzrqch,
-            fzrzjhm: this.inputData.fzrzjhm,
-            fzrlxdh: this.inputData.fzrlxdh,
-            ywbh: this.inputData.ywbh,
+            // fddbrqc: this.inputData.fddbrqc,
+            // fddbrzjlb: this.inputData.fddbrzjlb,
+            // fddbrzjhm: this.inputData.fddbrzjhm,
+            // dwfzrmc: this.inputData.dwdbrmc,
+            // txdz: this.inputData.txdz,
+            // fzrqch: this.inputData.fzrqch,
+            // fzrzjhm: this.inputData.fzrzjhm,
+            // fzrlxdh: this.inputData.fzrlxdh,
+            // ywbh: this.inputData.ywbh,
           };
           this.register1(json);
         } else {
           let json = {
-            dwlb: this.inputData.dwlb,
-            dwqch: this.inputData.dwqch,
-            zjlb: this.inputData.zjlb,
-            zjhm: this.inputData.zjhm,
+            // dwlb: this.inputData.dwlb,
+            // dwqch: this.inputData.dwqch,
+            // zjlb: this.inputData.zjlb,
+            // zjhm: this.inputData.zjhm,
             yyzz: this.inputData.yyzz,
             zzjgdm: this.inputData.zzjgdm,
             sshy: this.inputData.sshy,
-            fddbrqc: this.inputData.fddbrqc,
-            fddbrzjlb: this.inputData.fddbrzjlb,
-            fddbrzjhm: this.inputData.fddbrzjhm,
-            txdz: this.inputData.txdz,
-            fzrqch: this.inputData.fzrqch,
-            fzrzjhm: this.inputData.fzrzjhm,
-            fzrlxdh: this.inputData.fzrlxdh,
-            ywbh: this.inputData.ywbh,
+            // fddbrqc: this.inputData.fddbrqc,
+            // fddbrzjlb: this.inputData.fddbrzjlb,
+            // fddbrzjhm: this.inputData.fddbrzjhm,
+            // txdz: this.inputData.txdz,
+            // fzrqch: this.inputData.fzrqch,
+            // fzrzjhm: this.inputData.fzrzjhm,
+            // fzrlxdh: this.inputData.fzrlxdh,
+            // ywbh: this.inputData.ywbh,
           };
           this.register(json);
         }
@@ -360,32 +361,36 @@ export default {
       });
     },
     async register(json) {
-      await this.$http.post("/organization/register", json).then((res) => {
+      await this.$http.post('/v1/user/updateDw',json).then(res=>{
         let inputData = {
           fzrqch: this.inputData.fzrqch,
           dwlb: this.inputData.dwlb,
           dwqch: this.inputData.dwqch,
-          ywbh: res.ywbh,
-          hdxh: res.hdxh,
+          // ywbh: res.ywbh,
+          // hdxh: res.hdxh,
+          ywbh:this.inputData.ywbh,
+          hdxh:this.inputData.ywmcxh,
           fddbrqc: this.inputData.fddbrqc,
         };
         this.cxshare(inputData);
-      });
+      })
     },
   //银行
     async register1(json) {
-      await this.$http.post("/organization/register", json).then((res) => {
+       await this.$http.post('/v1/user/updateDw',json).then(res=>{
         let inputData = {
           fzrqch: this.inputData.fzrqch,
           dwlb: this.inputData.dwlb,
           dwqch: this.inputData.dwqch,
-          ywbh: res.ywbh,
-          hdxh: res.hdxh,
+          // ywbh: res.ywbh,
+          // hdxh: res.hdxh,
+          ywbh:this.inputData.ywbh,
+          hdxh:this.inputData.ywmcxh,
           fddbrqc: this.inputData.fddbrqc,
           dwfzrmc: this.inputData.dwdbrmc,
         };
         this.cxshare1(inputData);
-      });
+      })
     },
   },
 };

@@ -845,7 +845,6 @@ export default {
               });
               let testdata=[]
               homedata.forEach(v=>{
-                console.log(v)
                 if(v.data.length>0){
                   testdata.push(v)
                 }
@@ -1140,7 +1139,6 @@ export default {
                   testdata.push(v)
                 }
               })
-              console.log(homedata);
               //2021/09/14 重庆用户让将开发企业菜单只保留其他
               if(this.isChongQing){
                 let chongqingarr = []
@@ -1413,7 +1411,6 @@ export default {
             }
             // this.expanArray = spellRow(this.expanArray);
             arrdata=spellRow(arrdata)
-            console.log(13,arrdata)
             let homedata=indexdata().xfz
             //页面分组
             arrdata.forEach((v) => {
