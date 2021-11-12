@@ -38,6 +38,10 @@ export default {
 							this.$bit.storage.setItem('_topath','list_clf%3Fywxh%3D15991')
 						}else if(this.$route.query.bittype==='xf_zy_jfjfz'){
 							this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D15951%26jfjfz%3D1%26type%3Dagent')
+						}else if(this.$route.query.bittype==='xf_zy'){
+							this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D15951')
+						}else if(this.$route.query.bittype==='qf_zy'){
+							this.$bit.storage.setItem('_topath','list_qf%3Fywxh%3D15791')
 						}
 						
 					}
@@ -56,6 +60,10 @@ export default {
 							this.$bit.storage.setItem('_topath','list_clf%3Fywxh%3D15991')
 						}else if(this.$route.query.bittype==='xf_zy_jfjfz'){
 							this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D15951%26jfjfz%3D1%26type%3Dagent')
+						}else if(this.$route.query.bittype==='xf_zy'){
+							this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D15951')
+						}else if(this.$route.query.bittype==='qf_zy'){
+							this.$bit.storage.setItem('_topath','list_qf%3Fywxh%3D15791')
 						}
 						
 					}
