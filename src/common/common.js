@@ -533,6 +533,7 @@ const modulesDataFn = async ( data ) => {
 		returnModulesData.yd_ql.syq[ 0 ].fkfs = returnModulesData.yd_ql.syq[ 0 ].fkfs ? returnModulesData.yd_ql.syq[ 0 ].fkfs : ( returnModulesData.jd_ql.syq[ 0 ].fkfs ? returnModulesData.jd_ql.syq[ 0 ].fkfs : '' );
 		returnModulesData.yd_ql.syq[ 0 ].sfkje = ( ydqlsfkje + '' && ydqlsfkje + '' != 'null' && ydqlsfkje + '' != 'undefined' ) ? ( ydqlsfkje + '' ) : ( ( jdqlsfkje + '' && jdqlsfkje + '' != 'null' && jdqlsfkje + '' != 'undefined' ) ? ( jdqlsfkje + '' ) : '' );
 	}
+	console.log(9999,returnModulesData)
 	return returnModulesData;
 }
 
@@ -865,6 +866,7 @@ const dwqchIndexOfFn = ( qchStr1, qchStr2 ) => {
 const isStaffFn = ( modulesData, hddy ) => {
 	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
 	let isStaffStr = '';
+	if(!grInfo||!grInfo.dwinfo){return '否'}
 	if ( grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '法院' ) != -1 ) {
 		isStaffStr = '是'
 	} else if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 && grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 ) {
