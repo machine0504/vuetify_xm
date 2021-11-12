@@ -565,7 +565,7 @@ export default {
                                             await this.submitFn();
                                         })
                                     }else{
-                                        this.$message.error('申请勘察时间要间隔一个工作日')
+                                        this.$message.error('申请勘察时间与今日至少间隔1个工作日')
                                     }
                                 }else{
                                     await this.submitFn();
