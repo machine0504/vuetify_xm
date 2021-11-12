@@ -245,8 +245,13 @@ export default {
 
         showImgItem(item,str){
             this.xuanzhuang = 0
-            let odiv = document.querySelector('.right-img-box')
-            odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
+            if(this.showimgOrPDF=='img'){
+                let odiv = document.querySelector('.right-img-box')
+                odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
+            }
+               
+            
+           
             if( this.showImgObj.zjlj==item.zjlj ){
 
             }else{

@@ -428,7 +428,23 @@ export default {
       filanme = filanme.split('.')[1]
       if(strFilter.indexOf(filanme)>=0){
         this.$message.error('暂时不支持图片下载')
-      }else{
+      }else if(filanme=='pdf'||filanme=='PDF'){
+        let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
+        this.$loading.show()
+        axios.get(url, {
+          responseType: 'arraybuffer'
+        }).then(res=>{
+          this.$loading.hide()
+          let blob = new Blob([res.data],{type: 'application/pdf;charset=UTF-8'})
+          let fileNamet = item.wjmc+'.pdf'
+          var link = document.createElement('a');
+          link.href = window.URL.createObjectURL(blob);
+          link.download = fileNamet;
+          link.click();               
+          window.URL.revokeObjectURL(link.href) //释放内存
+        })
+      }
+      else{
         window.open(item.zjlj)
       }
 

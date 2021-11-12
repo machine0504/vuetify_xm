@@ -233,7 +233,7 @@
 			showLIstMore:false,
 
 			pagetotel:0,
-			pageInfoIndex:1,
+			pageInfoIndex:0,
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -278,7 +278,10 @@
                     this.yewuItems = res.rows
 					this.$refs.scroll.scrollTop  = 0
 					this.pagetotel  = res.total
-					this.pageInfoIndex = 1
+					if(res.rows.length>0){
+						this.pageInfoIndex = 1
+					}
+					
                 })
             },
             //滚动时列表查询
@@ -331,7 +334,10 @@
                     this.yewuItems = res.rows
 					this.$refs.scroll.scrollTop  = 0
 					this.pagetotel  = res.total
-					this.pageInfoIndex = 1
+					if(res.rows.length>0){
+                        this.pageInfoIndex = 1
+					}
+					
                 })
 			},
 			//提交  
