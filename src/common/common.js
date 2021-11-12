@@ -533,6 +533,7 @@ const modulesDataFn = async ( data ) => {
 		returnModulesData.yd_ql.syq[ 0 ].fkfs = returnModulesData.yd_ql.syq[ 0 ].fkfs ? returnModulesData.yd_ql.syq[ 0 ].fkfs : ( returnModulesData.jd_ql.syq[ 0 ].fkfs ? returnModulesData.jd_ql.syq[ 0 ].fkfs : '' );
 		returnModulesData.yd_ql.syq[ 0 ].sfkje = ( ydqlsfkje + '' && ydqlsfkje + '' != 'null' && ydqlsfkje + '' != 'undefined' ) ? ( ydqlsfkje + '' ) : ( ( jdqlsfkje + '' && jdqlsfkje + '' != 'null' && jdqlsfkje + '' != 'undefined' ) ? ( jdqlsfkje + '' ) : '' );
 	}
+	console.log(9999,returnModulesData)
 	return returnModulesData;
 }
 
