@@ -183,7 +183,7 @@ import { nameExit } from '@/pages/apply/name';
 import { formRules } from "@/common/validate-rules.js";
 
 import { peizhi} from "./route.js";
-import { saveInfo, queryInfo ,dateObj} from "./savedata.js";
+import { saveInfo, queryInfo ,dateObj, dataVa} from "./savedata.js";
 import addRess from "@/components/address/index.vue";
 import validateRules from '../../common/validate-rules.js';
 export default {
@@ -519,7 +519,7 @@ export default {
                     },
                     ]
           }
-                }else if(this.qianZhangObj.status=='1'){
+                }else if(this.qianZhangObj.status=='2'){
                     this.btnType = {
                         tip: "请确认以上信息,如实无误!",
                         btns:[
@@ -532,7 +532,7 @@ export default {
                         },
                         ]
                     }
-                }else if(this.qianZhangObj.status=='2'){
+                }else if(this.qianZhangObj.status=='1'){
                     this.btnType = {
                         tip: "请确认以上信息,如实无误!",
                         btns:[
@@ -553,9 +553,8 @@ export default {
                                             })
                                         }
                                     })
-                                    let dateTime =  new Date();
-                                    let dataValue = new Date(kancha)
-                                    if((dataValue-dateTime)>86400000){
+                                  
+                                    if(dataVa(kancha)){
                                         this.data.jd_f.zhlist.forEach(zh=>{
                                             zh.kcsj	 = kancha
                                         })
