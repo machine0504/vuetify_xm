@@ -100,6 +100,7 @@ export let dwgl =   ()=>{
         });	
     })
 }
+
 export let queryInfo =(data,listdata)=>{
      //土地成本自动从楼面单价取值
      if(data.jd_f!=null){
@@ -454,7 +455,6 @@ export let dateObj ={
 
         //先判断是否为补假日期  如果不是补假日期就判断是否为周六周天或者节假日
         if(bujia.indexOf(newDe(valDa))<0){
-            console.log(valDa.getDay())
             if(valDa.getDay()==6||valDa.getDay()==0||fangjia.indexOf(newDe(valDa))>=0){
                 return false
             }

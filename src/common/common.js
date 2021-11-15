@@ -39,7 +39,7 @@ const session = {
 
 const storage = {
 	clear: ( ) => {
-		let notClearNames = [ 'lastCity', 'tempSelectList', 'amapLocation' ];
+		let notClearNames = [ 'lastCity', 'tempSelectList', 'amapLocation' ,'noSaveInfo'];
 		let notClearKeyValues = [ ];
 		for ( let i = 0; notClearNames.length > i; i++ ) { //取出不清空的对象名和值
 			let keyValue = {};
@@ -2552,7 +2552,7 @@ const tdhzjgcfFn = async ( modulesData, hddy, callback ) => {
 //业务提交流程  &&window.baseConfig.lb=='II测试服务器'
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	await document.activeElement.blur( );
-	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1||window.baseConfig.versionType.indexOf( '重庆' ) != -1){
 		if(hddy.sjywmc.indexOf('现房买卖')!=-1||hddy.sjywmc.indexOf('期房买卖')!=-1||hddy.sjywmc.indexOf('存量房')!=-1){
 			await DianZiQianZi(ywbh)
 			Vue.prototype.$loading.show()
@@ -3274,9 +3274,9 @@ const bitDateFormat = ( timestamp ) => {
 	}
 }
 const kaiqiDianZi = (ywbha,callback)=>{
-	console.log('aaaa')
+	
 	Vue.prototype.$loading.show()
-	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1||window.baseConfig.versionType.indexOf( '重庆' ) != -1){
 		Vue.prototype.$http.post('/jgdzqz/hqywqzzt',{ywbh:ywbha}).then(res=>{
 			Vue.prototype.$loading.hide()
 			if(res.ywsfxyqz&&res.ywsfyjqz){
