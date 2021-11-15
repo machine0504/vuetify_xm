@@ -424,7 +424,7 @@ function newDe(dateobj){
     if(dateobj){
         date  = dateobj
     }else{
-        date  = new Date('2021-11-19')
+        date  = new Date()
     }
    
     let year = date.getFullYear()
