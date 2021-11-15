@@ -44,7 +44,7 @@
 							<bit-input auto-grow label="企业名称" v-model="item.dwqch" disabled></bit-input>
 						</v-col>
 						<v-col   v-if='isChongQing' cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="项目名称" v-model="item.jsydghxmmc" disabled></bit-input>
+							<bit-input auto-grow label="项目名称" v-model="item.xmtgm" disabled></bit-input>
 						</v-col>
 						<v-col   v-if='isChongQing' cols="12" sm="12" md="6" lg="4">
 							  <bit-select label="所属区域" disabled  v-model='item.hdjdydm' :items="chongqingqx" item-text="dickey" item-value="dicvalue"  clearable></bit-select>
