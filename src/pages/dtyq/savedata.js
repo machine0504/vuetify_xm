@@ -403,69 +403,135 @@ export let saveInfo = (data,listdata)=>{
     })
 }
 
+
+const fangjia = [  '2022-01-01','2022-01-02','2022-01-03','2022-01-31',
+                   '2022-02-01','2022-02-02','2022-02-03','2022-02-04','2022-02-05','2022-02-06',
+                   '2022-04-03','2022-04-04','2022-04-05','2022-04-30', 
+                   '2022-05-01','2022-05-02','2022-05-03','2022-05-04',
+                   '2022-06-03','2022-05-04','2022-05-05',
+                   '2022-09-10','2022-09-11','2022-09-12',
+                   '2022-10-01','2022-10-02','2022-10-03','2022-10-04','2022-10-05','2022-10-06','2022-10-07',
+                ]
+const bujia  = [   '2022-01-29','2022-01-30',
+                   '2022-04-02','2022-04-24',
+                   '2022-05-07',
+                   '2022-10-08','2022-10-09'
+      
+] 
+//获取当前日期的方法
+function newDe(dateobj){
+    let date = null
+    if(dateobj){
+        date  = dateobj
+    }else{
+        date  = new Date()
+    }
+   
+    let year = date.getFullYear()
+    let month  = date.getMonth()
+    let dateNow = date.getDate()
+    month =  month  + 1
+    if(month<=9){
+        month =  '0' +  month 
+    }
+    if(dateNow<=9){
+        dateNow = '0' + dateNow
+    }
+    let ri = year + '-' + month + '-' + dateNow
+    return ri
+}
+
+
 export let dateObj ={
-    alloweddate :val=>{
-        let dateTime =  new Date();
-        let dataValue = new Date(val)
-          if(dateTime.getDay()==5){
-                if((dataValue-dateTime)>259200000){
-                    if(dataValue.getDay()==6||dataValue.getDay()==0){
-                        return false
-                    }else{
-                        return true
-                    }
-                }
-          }
-          else if(dateTime.getDay()==6){
-              if((dataValue-dateTime)>172800000){
-                if(dataValue.getDay()==6||dataValue.getDay()==0){
-                    return false
-                }else{
-                    return true
-                }
-              }
-          }else{
-            if((dataValue-dateTime)>86400000) {
-              if(dataValue.getDay()==6||dataValue.getDay()==0){
-                  return false
-              }else{
-                  return true
-              }
+    alloweddate :date=>{
+         //当前的日期
+        let nowDate =  newDe()
+        let newdate = new Date(nowDate)
+        
+        //验证的日期
+        let valDa = new Date(date)
+    
+
+        //先判断是否为补假日期  如果不是补假日期就判断是否为周六周天或者节假日
+        if(bujia.indexOf(newDe(valDa))<0){
+            console.log(valDa.getDay())
+            if(valDa.getDay()==6||valDa.getDay()==0||fangjia.indexOf(newDe(valDa))>=0){
+                return false
             }
-          }
+        }
+        //两个日期之间至少要先间隔一个自然日
+        let riqicha = valDa - newdate 
+        let gongzuori = 0
+        if(riqicha>86400000){
+            //再根据两个日期之间每一个日期去判断
+            for(let i = 1;i<riqicha/86400000;i++){
+                let riqi = new Date(nowDate)
+                riqi.setDate(riqi.getDate()+i);
+                //如果两个日期之间存在一个补假的工作日  则判断可以选择
+                if(bujia.indexOf(valDa)>=0){
+                    gongzuori = gongzuori + 1
+                    break
+                //如果两个日期之间存在一个日期 不是周六周天以及放假日期
+                }else if(riqi.getDay()!=6&&riqi.getDay()!=0&&fangjia.indexOf(newDe(riqi))<0){
+                    gongzuori = gongzuori + 1
+                    break
+                }
+            }
+            if(gongzuori>=1){
+                return true
+            }else{
+                return false
+            }
+        }else{
+            return false
+        }
     }
 }
 
-export function dataVa(date){
-    let dateTime =  new Date();
-        let dataValue = new Date(date)
-          if(dateTime.getDay()==5){
-                if((dataValue-dateTime)>259200000){
-                    if(dataValue.getDay()==6||dataValue.getDay()==0){
-                        return false
-                    }else{
-                        return true
-                    }
-                }
-          }
-          else if(dateTime.getDay()==6){
-              if((dataValue-dateTime)>172800000){
-                if(dataValue.getDay()==6||dataValue.getDay()==0){
-                    return false
-                }else{
-                    return true
-                }
-              }
-          }else{
-            if((dataValue-dateTime)>86400000) {
-              if(dataValue.getDay()==6||dataValue.getDay()==0){
-                  return false
-              }else{
-                  return true
-              }
-            }
-          }
-} 
 
+
+
+export function dataVa(date){
+    //当前的日期
+    let nowDate =  newDe()
+    let newdate = new Date(nowDate)
+    
+    //验证的日期
+    let valDa = new Date(date)
+   
+
+    //先判断是否为补假日期  如果不是补假日期就判断是否为周六周天或者节假日
+    if(bujia.indexOf(newDe(valDa))<0){
+        if(valDa.getDay()==6||valDa.getDay()==0||fangjia.indexOf(newDe(valDa))>=0){
+            return false
+        }
+    }
+    //两个日期之间至少要先间隔一个自然日
+    let riqicha = valDa - newdate 
+    let gongzuori = 0
+    if(riqicha>86400000){
+        //再根据两个日期之间每一个日期去判断
+        for(let i = 1;i<riqicha/86400000;i++){
+            let riqi = new Date(nowDate)
+            riqi.setDate(riqi.getDate()+i);
+            //如果两个日期之间存在一个补假的工作日  则判断可以选择
+            if(bujia.indexOf(valDa)>=0){
+                gongzuori = gongzuori + 1
+                break
+            //如果两个日期之间存在一个日期 不是周六周天以及放假日期
+            }else if(riqi.getDay()!=6&&riqi.getDay()!=0&&fangjia.indexOf(newDe(riqi))<0){
+                gongzuori = gongzuori + 1
+                break
+            }
+        }
+        if(gongzuori>=1){
+            return true
+        }else{
+            return false
+        }
+    }else{
+        return false
+    }
+}
 
 
