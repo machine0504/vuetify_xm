@@ -242,7 +242,7 @@ export default {
         };
 	},
 	async mounted() {
-        console.log('11-16版本')
+       console.log('11-16版本')
        this.$loading.show()
 	   this.ywbh = this.$route.query.ywbh
 	   this.ywxh = this.$route.query.ywxh
@@ -270,33 +270,38 @@ export default {
 			this.data.jd_f.xmtdcrj = (this.data.jd_f.lmdj *10000) * (this.data.jd_f.jzmj*10000)/10000/10000
 	   }
        
-        if(localStorage.getItem('noSaveInfo')){
-            let Testdata =  JSON.parse( localStorage.getItem('noSaveInfo'))
-            if(Testdata&&Testdata.ywbh==this.$route.query.ywbh){
-                this.$confirm('检测到未保存的数据,是否需要恢复',[
-                    {
-                        text:'取消',
-                        onPress:async ()=>{
+        try{
+            if(localStorage.getItem('noSaveInfo')&&this.data.hd.hdmc=='申请'){
+                let Testdata =  JSON.parse( localStorage.getItem('noSaveInfo'))
+                if(Testdata&&Testdata.ywbh==this.$route.query.ywbh){
+                    this.$confirm('检测到未保存的数据,是否需要恢复',[
+                        {
+                            text:'取消',
+                            onPress:async ()=>{
+                                localStorage.removeItem("noSaveInfo");
+                                this.init()
+                            }
+                        },
+                        {
+                            text:'恢复',
+                            onPress:async ()=>{
+                            this.data = Testdata
                             localStorage.removeItem("noSaveInfo");
                             this.init()
+                            }
                         }
-                    },
-                    {
-                        text:'恢复',
-                        onPress:async ()=>{
-                           this.data = Testdata
-                           localStorage.removeItem("noSaveInfo");
-                           this.init()
-                        }
-                    }
-				])
-            }else{
+                    ])
+                }else{
+                    this.init()
+                }
+                
+            }else {
                 this.init()
             }
-            
-        }else {
-            this.init()
+        }catch(e){
+           this.init()
         }
+       
 	},
 	watch: {
         
@@ -922,6 +927,7 @@ export default {
         //监听片区点击事件
         selectchange(zd,fenzu_index){
              if(!this.saveTime){
+                
                 this.saveTime = setTimeout(() => {
                     console.log(1)
                     saveInfo(this.data,this.tabArr);
