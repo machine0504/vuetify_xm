@@ -695,6 +695,7 @@ export default {
 
 		//办件列表查询数据
 		async init() {
+			this.listData = []
 			if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
 				this.searchData.grqch = this.grInfo.grqch;
 				this.searchData.zjhm = this.grInfo.zjhm;
@@ -718,6 +719,7 @@ export default {
 				.post('/bms/search/pageSearch', getData)
 				.then(async res => {
 					this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn(val); return val});
+					console.log(this.listData)
 					this.pageData.total = res.total;
 					this.pageData.pageTotal = res.pageTotal;
 					this.pageNo = this.pageData.currPageNo;
@@ -730,46 +732,33 @@ export default {
 		},
 	isFQRFn(item) {
 		let isFQR = false;
-		if (this.lcArr.indexOf(item.hdmc)!=-1 && (item.hddyxh == '15781' || item.hddyxh == '15931')) {
-			//预售\现售许可业务单独判断
-			let grqch = item.jd_grqch;
-			let zjhm = item.jd_zjhm;
-			if (this.grInfo.dqdwlb == '开发企业' && grqch && grqch != null && zjhm && zjhm != null) {
-				if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm) {
-					isFQR = true;
-				}
+		let grqch = item.xgrqc;
+		let zjhm = item.xgrzjhm;
+		let qllb = item.hdczqllb;
+		let dwlb = item.xgrdwjs;
+		let dwqch = item.xgrdwqc;
+		console.log(this.grInfo)
+		if (qllb != '限制权') {
+			if((qllb == '抵押权'&&item.xgr&&item.sjywmc.indexOf('注销')==-1)||(!grqch||!zjhm)){
+				if(item.xgr&&item.xgr.jd_xgr){
+					dwlb = item.xgr.jd_xgr.dwlb;
+					dwqch = item.xgr.jd_xgr.dwqch;
+					grqch = item.xgr.jd_xgr.grqch;
+					zjhm = item.xgr.jd_xgr.zjhm;
+				}else if(item.xgr&&item.xgr.yd_xgr){
+					dwlb = item.xgr.yd_xgr.dwlb;
+					dwqch = item.xgr.yd_xgr.dwqch;
+					grqch = item.xgr.yd_xgr.grqch;
+					zjhm = item.xgr.yd_xgr.zjhm;
+				}		
 			}
-		} else if (item.xgrdwqc&&item.xgrqc&&item.xgrzjhm&&item.xgrdwjs) {
-			let grqch = item.xgrqc;
-			let zjhm = item.xgrzjhm;
-			let qllb = item.hdczqllb;
-			let dwlb = item.xgrdwjs;
-			let dwqch = item.xgrdwqc;
-			if (qllb != '限制权') {
-				if(qllb == '抵押权'&&item.xgr&&item.sjywmc.indexOf('注销')==-1){
-					if(item.xgr.jd_xgr){
-						dwlb = item.xgr.jd_xgr.dwlb;
-						dwqch = item.xgr.jd_xgr.dwqch;
-						grqch = item.xgr.jd_xgr.grqch;
-						zjhm = item.xgr.jd_xgr.zjhm;
-					}else if(item.xgr.yd_xgr){
-						dwlb = item.xgr.yd_xgr.dwlb;
-						dwqch = item.xgr.yd_xgr.dwqch;
-						grqch = item.xgr.yd_xgr.grqch;
-						zjhm = item.xgr.yd_xgr.zjhm;
-					}
-					
-				}
-				if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm && dwlb == this.grInfo.dwinfo.dwlb && dwqch == this.grInfo.dwinfo.dwqch) {
-					isFQR = true;
-				}
-			} else {
-				if (this.grInfo.dwinfo && (this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
-					isFQR = true;
-				}
+			if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm && dwlb == this.grInfo.dwinfo.dwlb && dwqch == this.grInfo.dwinfo.dwqch) {
+				isFQR = true;
 			}
 		} else {
-			isFQR = false;
+			if (this.grInfo.dwinfo && (this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
+				isFQR = true;
+			}
 		}
 		return isFQR?'是':'否';
 	},
@@ -789,7 +778,9 @@ export default {
 								{
 									text: '知道了',
 									onPress: async () => {
-										listHistoryFn.init(this);
+										this.$loading.show()
+										this.listData = [];
+										this.init();
 									}
 								}
 							]);
@@ -807,9 +798,9 @@ export default {
 					onPress: async () => {
 						await this.$loading.show();
 						await this.$api.ywCancel({ ywbh: item.ywbh, hddyxh: item.hddyxh }).then(async res => {
-							this.tablePageData.currPageNo = 1;
+							this.$loading.show()
 							this.listData = [];
-							listHistoryFn.getListDataFn();
+							this.init();
 						});
 					}
 				}
@@ -882,6 +873,12 @@ export default {
 							res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
 							//存到vuex
 							await this.$store.commit('userInfo/set', res);
+							if(res.dwinfo){
+                                res.userinfo.dwinfo = res.dwinfo;
+				                res.userinfo.dwinfo.dwid = res.dwid;
+							}
+							
+							this.grInfo = res.userinfo
 							await this.$loading.hide();
 							await this.$message.success('账号切换成功!');
 							await this.$router.replace('/govlogintuser');
