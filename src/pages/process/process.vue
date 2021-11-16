@@ -61,7 +61,10 @@
 												<div v-for="(ht, htIndex) in processHtData" :key="htIndex">
 													<div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
 														<template v-for="(htBt, htBtIndex) in ht.wj">
-                                                            <v-btn   :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+                                                            <v-btn v-if="showFileList.indexOf(htBt.mc)<0"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+																<span>{{ htBt.mc }}</span>
+															</v-btn>
+															 <v-btn v-if="showFileList.indexOf(htBt.mc)>=0&&grInfo.dwinfo.dwlb=='住建/房管'"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
 														</template>
@@ -374,6 +377,8 @@ export default {
 			lb:window.baseConfig.lb,
 			grInfo: JSON.parse(localStorage.getItem('_userinfo')),
 			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+
+			showFileList:['商品房预售方案备案申请审批表'],
 		};
 	},
 	async mounted() {
