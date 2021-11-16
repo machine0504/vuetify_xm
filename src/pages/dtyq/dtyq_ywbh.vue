@@ -242,6 +242,7 @@ export default {
         };
 	},
 	async mounted() {
+        console.log('11-16版本')
        this.$loading.show()
 	   this.ywbh = this.$route.query.ywbh
 	   this.ywxh = this.$route.query.ywxh
@@ -271,7 +272,7 @@ export default {
        
         if(localStorage.getItem('noSaveInfo')){
             let Testdata =  JSON.parse( localStorage.getItem('noSaveInfo'))
-            if(Testdata.ywbh==this.$route.query.ywbh){
+            if(Testdata&&Testdata.ywbh==this.$route.query.ywbh){
                 this.$confirm('检测到未保存的数据,是否需要恢复',[
                     {
                         text:'取消',
