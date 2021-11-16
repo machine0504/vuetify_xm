@@ -270,38 +270,38 @@ export default {
 			this.data.jd_f.xmtdcrj = (this.data.jd_f.lmdj *10000) * (this.data.jd_f.jzmj*10000)/10000/10000
 	   }
 
-        try{
-            if(localStorage.getItem('noSaveInfo')&&this.data.hd.hdmc=='申请'){
-                let Testdata =  JSON.parse( localStorage.getItem('noSaveInfo'))
-                if(Testdata&&Testdata.ywbh==this.$route.query.ywbh){
-                    this.$confirm('检测到未保存的数据,是否需要恢复',[
-                        {
-                            text:'取消',
-                            onPress:async ()=>{
-                                localStorage.removeItem("noSaveInfo");
-                                this.init()
-                            }
-                        },
-                        {
-                            text:'恢复',
-                            onPress:async ()=>{
-                            this.data = Testdata
-                            localStorage.removeItem("noSaveInfo");
-                            this.init()
-                            }
-                        }
-                    ])
-                }else{
-                    this.init()
-                }
+        // try{
+        //     if(localStorage.getItem('noSaveInfo')&&this.data.hd.hdmc=='申请'){
+        //         let Testdata =  JSON.parse( localStorage.getItem('noSaveInfo'))
+        //         if(Testdata&&Testdata.ywbh==this.$route.query.ywbh){
+        //             this.$confirm('检测到未保存的数据,是否需要恢复',[
+        //                 {
+        //                     text:'取消',
+        //                     onPress:async ()=>{
+        //                         localStorage.removeItem("noSaveInfo");
+        //                         this.init()
+        //                     }
+        //                 },
+        //                 {
+        //                     text:'恢复',
+        //                     onPress:async ()=>{
+        //                     this.data = Testdata
+        //                     localStorage.removeItem("noSaveInfo");
+        //                     this.init()
+        //                     }
+        //                 }
+        //             ])
+        //         }else{
+        //             this.init()
+        //         }
                 
-            }else {
-                this.init()
-            }
-        }catch(e){
-           this.init()
-        }
-       
+        //     }else {
+        //         this.init()
+        //     }
+        // }catch(e){
+        //    this.init()
+        // }
+        this.init()
 	},
 	watch: {
         
@@ -548,7 +548,7 @@ export default {
                     },
                     ]
           }
-                }else if(this.qianZhangObj.status=='2'){
+                }else if(this.qianZhangObj.status=='1'){
                     this.btnType = {
                         tip: "请确认以上信息,如实无误!",
                         btns:[
@@ -561,7 +561,7 @@ export default {
                         },
                         ]
                     }
-                }else if(this.qianZhangObj.status=='1'){
+                }else if(this.qianZhangObj.status=='2'){
                     this.btnType = {
                         tip: "请确认以上信息,如实无误!",
                         btns:[
@@ -748,7 +748,7 @@ export default {
         //监听输入框数据
         watchMoneyInput($event, fenzu_index,zd){
             if(!this.saveTime){
-               
+               console.log('测试一下刚进来')
                 this.saveTime = setTimeout(() => {
                     console.log(1)
                     saveInfo(this.data,this.tabArr);
@@ -927,7 +927,7 @@ export default {
         //监听片区点击事件
         selectchange(zd,fenzu_index){
              if(!this.saveTime){
-                
+                 console.log('测试一下刚进来2')
                 this.saveTime = setTimeout(() => {
                     console.log(1)
                     saveInfo(this.data,this.tabArr);
@@ -1442,7 +1442,6 @@ export default {
             })
         },
       
-
         fileSort(){
             let qitafile = {}
             this.zjlbData.forEach(file=>{
