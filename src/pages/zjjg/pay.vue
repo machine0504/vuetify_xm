@@ -26,7 +26,7 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="ywData.hd.llywmc"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywData.ywbh"></bit-input></v-col>
+											<v-col class="pa-0 px-2" @click='enterJIndu' cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywData.ywbh"></bit-input></v-col>
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -474,6 +474,9 @@ export default {
 	},
 	watch: {},
 	methods: {
+		enterJIndu(){
+			  this.$router.push(`/process?ywxh=${this.$route.query.ywxh}&ywbh=${this.$route.query.ywbh}`)
+		},
 		//初始化tab
 		initTabFn(refTab) {
 			if (this.tabArr.indexOf(refTab) == -1) {

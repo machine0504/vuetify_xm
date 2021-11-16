@@ -183,9 +183,9 @@ import { nameExit } from '@/pages/apply/name';
 import { formRules } from "@/common/validate-rules.js";
 
 import { peizhi} from "./route.js";
-import { saveInfo, queryInfo ,dateObj} from "./savedata.js";
+import { saveInfo, queryInfo ,dateObj, dataVa} from "./savedata.js";
 import addRess from "@/components/address/index.vue";
-import validateRules from '../../common/validate-rules.js';
+
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
 	components: {upLoad,addRess,xuanfukuang},
@@ -236,11 +236,14 @@ export default {
 
             //签章签字对象
             qianzhangyi:{},
-            qianzhanger:{}
+            qianzhanger:{},
+
+            saveTime:null,
         };
 	},
 	async mounted() {
-      this.$loading.show()
+       console.log('11-16.02版本')
+       this.$loading.show()
 	   this.ywbh = this.$route.query.ywbh
 	   this.ywxh = this.$route.query.ywxh
        
@@ -251,6 +254,7 @@ export default {
                                          this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}),
                                          this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
                                          ])
+       
        this.pianqu = httpinfo[0].data
        this.pianqu.unshift({key: "无",value:'无'})
 
@@ -265,28 +269,57 @@ export default {
        if(this.data.jd_f.xmtdcrj==''||this.data.jd_f.xmtdcrj==null||this.data.jd_f.xmtdcrj==undefined){
 			this.data.jd_f.xmtdcrj = (this.data.jd_f.lmdj *10000) * (this.data.jd_f.jzmj*10000)/10000/10000
 	   }
-       
-         //先获取签章/签字状态
-        await this.newQianZi(async ()=>{
-            await this.getYwdy(async ()=>{
-                await this.getdayq(async ()=>{
-                    await this.getfujian(()=>{
-                        this.btnTypeFn()
-                        this.fileSort()
-                    })
-                })
-            })
-        })
-       
-       
-        
-		
-		
+
+        // try{
+        //     if(localStorage.getItem('noSaveInfo')&&this.data.hd.hdmc=='申请'){
+        //         let Testdata =  JSON.parse( localStorage.getItem('noSaveInfo'))
+        //         if(Testdata&&Testdata.ywbh==this.$route.query.ywbh){
+        //             this.$confirm('检测到未保存的数据,是否需要恢复',[
+        //                 {
+        //                     text:'取消',
+        //                     onPress:async ()=>{
+        //                         localStorage.removeItem("noSaveInfo");
+        //                         this.init()
+        //                     }
+        //                 },
+        //                 {
+        //                     text:'恢复',
+        //                     onPress:async ()=>{
+        //                     this.data = Testdata
+        //                     localStorage.removeItem("noSaveInfo");
+        //                     this.init()
+        //                     }
+        //                 }
+        //             ])
+        //         }else{
+        //             this.init()
+        //         }
+                
+        //     }else {
+        //         this.init()
+        //     }
+        // }catch(e){
+        //    this.init()
+        // }
+        this.init()
 	},
 	watch: {
         
     },
 	methods: {
+        //初始化调用方法
+        init(){
+            this.newQianZi(async ()=>{
+                await this.getYwdy(async ()=>{
+                    await this.getdayq(async ()=>{
+                        await this.getfujian(()=>{
+                            this.btnTypeFn()
+                            this.fileSort()
+                        })
+                    })
+                })
+            })
+        },
         //获取已经保存的页面数据
         getYwData(){
 			return new Promise((reslove,reject)=>{
@@ -316,8 +349,6 @@ export default {
                     this.ssqcanEdit = false
                 }
                 this.dtyqRt=await peizhi(res.ywdy.sjywmc)
-
-               
                 if (callback) {
                     callback();
                 }
@@ -351,9 +382,7 @@ export default {
                             }catch(e){
                             console.log(zd)
                             }
-                        // if(zd.sm.alloweddate=='alloweddate'){
-                        //     zd.sm.alloweddate = this.alloweddate
-                        // }
+                       
                         //如果items=[],则引入缓存里的数据字典
                         if (zd.sm.items && zd.sm.items.length == 0) {
                         //给所有字典下拉添加一个请选择的空选项
@@ -553,9 +582,8 @@ export default {
                                             })
                                         }
                                     })
-                                    let dateTime =  new Date();
-                                    let dataValue = new Date(kancha)
-                                    if((dataValue-dateTime)>86400000){
+                                  
+                                    if(dataVa(kancha)){
                                         this.data.jd_f.zhlist.forEach(zh=>{
                                             zh.kcsj	 = kancha
                                         })
@@ -719,6 +747,16 @@ export default {
         },
         //监听输入框数据
         watchMoneyInput($event, fenzu_index,zd){
+            if(!this.saveTime){
+               console.log('测试一下刚进来')
+                this.saveTime = setTimeout(() => {
+                    console.log(1)
+                    saveInfo(this.data,this.tabArr);
+                    localStorage.setItem('noSaveInfo',JSON.stringify(this.data))
+                    this.saveTime = null
+                }, 30000);
+            }
+            
             //监听装配率
             if(zd.zdzwmc=='装配率'&&this.ywdy.hddy.sjywmc=='进度勘察'){
                 if($event>0){
@@ -888,6 +926,16 @@ export default {
          },
         //监听片区点击事件
         selectchange(zd,fenzu_index){
+             if(!this.saveTime){
+                 console.log('测试一下刚进来2')
+                this.saveTime = setTimeout(() => {
+                    console.log(1)
+                    saveInfo(this.data,this.tabArr);
+                    localStorage.setItem('noSaveInfo',JSON.stringify(this.data))
+                    this.saveTime = null
+                }, 30000);
+            }
+
             if(zd.zdzwmc=='片区'){
                 this.pianqu.forEach(item=>{
                 if(item.key==zd.modelVal){
@@ -1180,8 +1228,16 @@ export default {
         },
         //保存与回显数据
         async saveFnTwo(){
+            //清除缓存数据
+           localStorage.removeItem("noSaveInfo");
+            //清除定时器
+            if(this.saveTime){
+                window.clearTimeout(this.saveTime)
+                this.saveTime= null
+            }
+
             saveInfo(this.data, this.tabArr);
-            console.log(this.data)
+        
             if(this.ywdy.hddy.sjywmc.indexOf('项目管理')>=0){
                 if(this.data.jd_f.zddjdydm==''||this.data.jd_f.zdmj==''||this.data.jd_f.tdyt==''||this.data.jd_f.jdb==''
                    ||this.data.jd_f.zddjdydm==null||this.data.jd_f.zdmj==null||this.data.jd_f.tdyt==null||this.data.jd_f.jdb==null
@@ -1221,6 +1277,15 @@ export default {
         },
         //保存数据
         async saveFn(callback) {
+            //清除缓存数据
+            localStorage.removeItem("noSaveInfo");
+            //清除定时器
+            if(this.saveTime){
+                window.clearTimeout(this.saveTime) 
+                this.saveTime= null
+            }
+            
+
             this.dingge = true
             this.$loading.show()
             await this.$api.saveData(this.data).then((res) => {
@@ -1376,31 +1441,7 @@ export default {
                 }
             })
         },
-
-        //允许的日期
-        alloweddate : val => {
-          let dateTime =  new Date();
-          let dataValue = new Date(val)
-          
-          if(dateTime.getDay()==6){
-              if((dataValue-dateTime)>172800000){
-                if(dataValue.getDay()==6||dataValue.getDay()==0){
-                    return false
-                }else{
-                    return true
-                }
-              }
-          }else{
-            if((dataValue-dateTime)>86400000) {
-              if(dataValue.getDay()==6||dataValue.getDay()==0){
-                  return false
-              }else{
-                  return true
-              }
-            }
-          }
-        },
-
+      
         fileSort(){
             let qitafile = {}
             this.zjlbData.forEach(file=>{
