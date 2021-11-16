@@ -301,7 +301,9 @@ export default {
         // }catch(e){
         //    this.init()
         // }
+
         this.init()
+       
 	},
 	watch: {
         
@@ -1284,8 +1286,6 @@ export default {
                 window.clearTimeout(this.saveTime) 
                 this.saveTime= null
             }
-            
-
             this.dingge = true
             this.$loading.show()
             await this.$api.saveData(this.data).then((res) => {
