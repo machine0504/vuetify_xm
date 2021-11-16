@@ -284,11 +284,9 @@
 
     //业务日志
     goYwrz(item) {
-        this.$router.push(`/ctt/yw/pubyw/process?ywxh=${item.ywxh}&ywbh=${item.ywbh}`)
+      
+        this.$router.push(`/process?ywxh=${item.hddyxh}&ywbh=${item.ywbh}`)
     },
-
-    
-
 		// 详情
         async detail(item) {
             if(item.llywmc.indexOf('测绘成果备案新建') != -1){
