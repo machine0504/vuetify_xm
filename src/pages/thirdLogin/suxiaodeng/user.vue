@@ -111,14 +111,17 @@
 								</template>
 								<template v-slot:item.btns="{ item }">
 									<template>
-										<!-- <button class='button-s button-cancel' v-if="item.hdmc == '申请'&&isFQR(item)"  @click="cancelFn(item)">取消</button> -->
 										<button
 											class="button-s button-cancel"
-											v-if="lcArr.indexOf(item.hdmc)!=-1&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))"
+										    v-if="lcArr.indexOf(item.hdmc)!=-1&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))"
 											@click="revokeFn(item)"
 										>
 											撤件
 										</button>
+										<button  
+										    class="button-s button-cancel"
+										    v-if="item.hdmc=='申请'&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))"
+											@click="cancelFn(item)">删除</button>
 									</template>
 									<button class="button-s" style="margin-left: 5px;" @click="goProcessFn(item)">进度</button>
 									<button class="button-s" style="margin-left: 5px;" @click="goDetailFn(item)">详情</button>
@@ -287,7 +290,7 @@ export default {
 
 			isshowTabdw: false,
 
-			lcArr: ['申请', '受理', '交款', '审批'],
+			 lcArr:['受理','交款','审批'],
 
 			isFirstImg: true,
 			
@@ -774,25 +777,39 @@ export default {
 
 		//撤回方法
 		async revokeFn(item) {
-			if (item.llywmc.indexOf('现房') != -1) {
-				this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
-			} else if (item.llywmc.indexOf('期房') != -1) {
-				this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
-			} else if (item.llywmc.indexOf('存量房') != -1) {
-				this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
-			}
+			await this.$confirm(`业务编号:${item.ywbh},确认撤回此业务?`, [
+				{ text: '暂不撤回' },
+				{
+					text: '确认撤回',
+					onPress: async () => {
+						await this.$loading.show();
+						await this.$api.ywRevoke({ ywbh: item.ywbh, hddyxh: item.hddyxh }).then(async res => {
+							await this.$loading.hide();
+							await this.$confirm('撤回成功!', [
+								{
+									text: '知道了',
+									onPress: async () => {
+										listHistoryFn.init(this);
+									}
+								}
+							]);
+						});
+					}
+				}
+			]);
 		},
 		//取消
-		async cancelFn(item) {
+		async cancelFn(item){
 			await this.$confirm(`业务编号:${item.ywbh},确认取消此业务?`, [
 				{ text: '暂不取消' },
 				{
 					text: '确认取消',
 					onPress: async () => {
 						await this.$loading.show();
-						await this.$api.ywCancel({ ywbh: item.ywbh, ywmcxh: item.ywmcxh }).then(async res => {
-							await this.getListDataFn();
-							await this.$loading.hide();
+						await this.$api.ywCancel({ ywbh: item.ywbh, hddyxh: item.hddyxh }).then(async res => {
+							this.tablePageData.currPageNo = 1;
+							this.listData = [];
+							listHistoryFn.getListDataFn();
 						});
 					}
 				}
