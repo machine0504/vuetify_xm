@@ -106,6 +106,9 @@
     <v-dialog v-model="dialog1" max-width="500">
       <v-card>
         <v-card-text class="pa-2 pb-3 pt-1">
+          <div class="bit-title">
+            <bit-title title="请选择户主"></bit-title>
+          </div>
           <v-radio-group v-model="currentItem.hzIndex">
             <span class="my-1" v-for="(hz,index) in currentItem.hzList" :key="index">
               <v-radio :value="index+1"></v-radio><span>户主全称：{{hz.grqch}} 证件号码：{{hz.zjhm}} 联系电话：{{hz.lxdh}}</span>
@@ -121,6 +124,20 @@
             确认
           </v-btn>
         </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <v-dialog v-model="dialogMes" max-width="500">
+      <v-card>
+        <v-card-text class="pa-2 pb-3 pt-1">
+          <bit-title title="相关信息"></bit-title>
+          <span style="color: forestgreen;">
+            <p>坐落：{{MesData.ZL}}</p>
+            <p>户主姓名：{{MesData.GRQC}}</p>
+            <p>抄表时间：{{MesData.CBSJ}}</p>
+            <p>户号：{{MesData.LZH}}</p>
+            <p>余额：{{MesData.LZHYE}}</p>
+          </span>
+        </v-card-text>
       </v-card>
     </v-dialog>
   </div>
@@ -222,7 +239,9 @@ export default {
         tv: '广电费',
       },
       dialog1: false,
-      currentItem: {}
+      currentItem: {},
+      dialogMes: false,
+      MesData: {}
     };
   },
   created() {
@@ -303,8 +322,10 @@ export default {
       this.$http.post(`/adiAllPost/${ldgh.yeApi}`, { account: ldgh.accountNo }).then(res => {
         console.log(res)
         if (res.LZH == ldgh.accountNo) {
+          this.dialogMes = true
+          this.MesData = res
           ldgh.ye = res.LZHYE
-          ldgh.showYe = true  
+          ldgh.showYe = true
           this.$forceUpdate()
         } else {
           ldgh.ye = '查询失败'
