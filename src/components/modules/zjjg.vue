@@ -68,12 +68,12 @@
 										</template>
 									</v-col>
 								</template>
-								<template v-if="yd_gr_data.length>0&&confirm.isYD=='是'">
+								<template v-if="yd_gr_data.length>0&&confirm.isYD=='是'||isStaff=='是'">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
 											:disabled="!canEdit()"
 											:required="required"
-											label="转让方开户名称" 
+											:label="configName.ydStr+'开户名称'" 
 											v-model="data.zjjg.ydzhxx.grqch"
 											:items="yd_gr_data"
 											itemText="grqch"
@@ -88,7 +88,7 @@
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
-											label="转让方开户银行" 
+											:label="configName.ydStr+'开户银行'"  
 											v-model="data.zjjg.ydzhxx.khyh"
 											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
@@ -98,18 +98,18 @@
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
-											label="转让方银行账号" 
+											:label="configName.ydStr+'银行账号'"  
 											v-model="data.zjjg.ydzhxx.yhzh"
 											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
 								</template>
-								<template v-if="jd_gr_data.length>0&&confirm.isJD=='是'">
+								<template v-if="jd_gr_data.length>0&&confirm.isJD=='是'||isStaff=='是'">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
 											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
-											label="受让方开户名称" 
+											:label="configName.jdStr+'开户名称'"
 											v-model="data.zjjg.jdzhxx.grqch"
 											:items="jd_gr_data"
 											itemText="grqch"
@@ -124,7 +124,7 @@
 											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
 											auto-grow 
-											label="受让方开户银行" 
+											:label="configName.jdStr+'开户银行'"
 											v-model="data.zjjg.jdzhxx.khyh"
 											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
@@ -134,7 +134,7 @@
 											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
 											auto-grow 
-											label="受让方银行账号" 
+											:label="configName.jdStr+'银行账号'"
 											v-model="data.zjjg.jdzhxx.yhzh"
 											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
@@ -223,6 +223,7 @@ export default {
 		};
 	},
 	async created() {
+		console.log(5455111,this.confirm)
 		if(this.data.zjjg.jgxx.cjjg){//判断用户是否已经填了监管信息 如若填了 则不展示下拉框选项 9.26 李祥 北海需求
 			this.zjjgxz=true
 			this.zjjgxzData='自愿接受资金托管'
