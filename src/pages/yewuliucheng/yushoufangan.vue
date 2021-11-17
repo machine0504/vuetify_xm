@@ -196,11 +196,12 @@ export default {
             if(this.yjnr!=''&&this.yjnr!=null){
                      this.$http.post('/workflow/back',{hdxh:21132,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                          this.$loading.show()
-                         this.showdio = false
-                         setTimeout(() => { 
-                                 this.$emit('newInfo')
-                         }, 500);
-                         this.$message.success('回退成功')
+                         this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh}).then(res=>{
+                                this.showdio = false
+								this.$emit('newInfo')
+								this.$message.success('回退成功')
+								  
+						})
                      })
             }else{
                 this.$message.error('意见内容不能为空')
