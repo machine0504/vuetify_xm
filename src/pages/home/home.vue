@@ -478,9 +478,13 @@ export default {
           //存到vuex
           await this.$store.commit("userInfo/set", res);
 					this.grInfo = res;
-          await this.topathFn();
-          await this.useInitFn();
-          await this.confirmFunc();
+					let _topath_ = this.topathFn();
+					if(_topath_){
+						await this.$bit.router.push(decodeURIComponent(_topath_));
+					}else{
+						await this.useInitFn();
+						await this.confirmFunc();
+					} 
         })
         .catch((err) => {});
     }
@@ -569,7 +573,7 @@ export default {
   methods: {
     confirmFunc(){
       //弹出 提醒用户去查看房屋
-      if(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('有房家庭')!=-1&&(this.versionType.indexOf('重庆')==-1||this.versionType.indexOf('铜陵')==-1)){
+      if(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('有房家庭')!=-1&&(this.versionType.indexOf('重庆')==-1&&this.versionType.indexOf('铜陵')==-1)){
         if(sessionStorage.getItem('confrimHouse')!='1'||sessionStorage.getItem('confrimHouse')==null){
           sessionStorage.setItem('confrimHouse','1')
           this.$confirm("是否需要查看您的房屋信息?", [
@@ -845,7 +849,6 @@ export default {
               });
               let testdata=[]
               homedata.forEach(v=>{
-                console.log(v)
                 if(v.data.length>0){
                   testdata.push(v)
                 }
@@ -1140,7 +1143,6 @@ export default {
                   testdata.push(v)
                 }
               })
-              console.log(homedata);
               //2021/09/14 重庆用户让将开发企业菜单只保留其他
               if(this.isChongQing){
                 let chongqingarr = []
@@ -1413,7 +1415,6 @@ export default {
             }
             // this.expanArray = spellRow(this.expanArray);
             arrdata=spellRow(arrdata)
-            console.log(13,arrdata)
             let homedata=indexdata().xfz
             //页面分组
             arrdata.forEach((v) => {
@@ -1765,28 +1766,14 @@ export default {
       }
     },
     //有目标页跳转目标页
-    async topathFn() {
-      let _topath_ = await this.$bit.storage.getItem("_topath");
-      await this.$bit.storage.removeItem("_topath");
-      //console.log('获取跳转目标:', decodeURIComponent(_topath_));
+    topathFn() {
+      let _topath_ = this.$bit.storage.getItem("_topath");
+      this.$bit.storage.removeItem("_topath");
       if (_topath_ && _topath_ != null && _topath_ != "null") {
-        let grInfo = JSON.parse(this.$bit.storage.getItem("_userinfo"));
-        // 扫码人脸识别
-        if (this.$bit.deviceType == "Mobile") {
-          await window.bitPlugins
-            .bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm })
-            .then(async (res2) => {
-              if (res2.msg == "活体核验成功") {
-                await this.$bit.router.push(decodeURIComponent(_topath_));
-              } else {
-                this.$message.error(res2.msg);
-              }
-            })
-            .catch((err) => {});
-        } else {
-          await this.$bit.router.push(decodeURIComponent(_topath_));
-        }
-      }
+        return _topath_;
+      }else{
+				return null;
+			}
     },
     //切换体验师
     async loginFn(logData) {

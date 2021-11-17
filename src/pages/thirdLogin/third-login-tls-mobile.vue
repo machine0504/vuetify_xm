@@ -34,6 +34,18 @@ export default {
 					await this.$store.commit('isLogin', true);
 					//存到vuex
 					await this.$store.commit('userInfo/set', res);
+					if(this.$route.query.bittype){
+						if(this.$route.query.bittype==='clf_zy'){
+							this.$bit.storage.setItem('_topath','list_clf%3Fywxh%3D15991')
+						}else if(this.$route.query.bittype==='xf_zy_jfjfz'){
+							this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D15951%26jfjfz%3D1%26type%3Dagent')
+						}else if(this.$route.query.bittype==='xf_zy'){
+							this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D15951')
+						}else if(this.$route.query.bittype==='qf_zy'){
+							this.$bit.storage.setItem('_topath','list_qf%3Fywxh%3D15791')
+						}
+						
+					}
 					let replaceUrl = '/user/myunit' + this.$bit.transformObjToUrl(queObj);
 					sessionStorage.setItem('thirdLogin',1)
 					await this.$bit.router.replace(replaceUrl);
@@ -44,6 +56,18 @@ export default {
 				//已登录
 				if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
 					console.log('已登录---');
+					if(this.$route.query.bittype){
+						if(this.$route.query.bittype==='clf_zy'){
+							this.$bit.storage.setItem('_topath','list_clf%3Fywxh%3D15991')
+						}else if(this.$route.query.bittype==='xf_zy_jfjfz'){
+							this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D15951%26jfjfz%3D1%26type%3Dagent')
+						}else if(this.$route.query.bittype==='xf_zy'){
+							this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D15951')
+						}else if(this.$route.query.bittype==='qf_zy'){
+							this.$bit.storage.setItem('_topath','list_qf%3Fywxh%3D15791')
+						}
+						
+					}
 					let replaceUrl = '/user/myunit' + this.$bit.transformObjToUrl(queObj);
 					sessionStorage.setItem('thirdLogin',1)
 					await this.$bit.router.replace(replaceUrl);

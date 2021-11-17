@@ -39,7 +39,7 @@ const session = {
 
 const storage = {
 	clear: ( ) => {
-		let notClearNames = [ 'lastCity', 'tempSelectList', 'amapLocation' ];
+		let notClearNames = [ 'lastCity', 'tempSelectList', 'amapLocation' ,'noSaveInfo'];
 		let notClearKeyValues = [ ];
 		for ( let i = 0; notClearNames.length > i; i++ ) { //取出不清空的对象名和值
 			let keyValue = {};
@@ -533,6 +533,7 @@ const modulesDataFn = async ( data ) => {
 		returnModulesData.yd_ql.syq[ 0 ].fkfs = returnModulesData.yd_ql.syq[ 0 ].fkfs ? returnModulesData.yd_ql.syq[ 0 ].fkfs : ( returnModulesData.jd_ql.syq[ 0 ].fkfs ? returnModulesData.jd_ql.syq[ 0 ].fkfs : '' );
 		returnModulesData.yd_ql.syq[ 0 ].sfkje = ( ydqlsfkje + '' && ydqlsfkje + '' != 'null' && ydqlsfkje + '' != 'undefined' ) ? ( ydqlsfkje + '' ) : ( ( jdqlsfkje + '' && jdqlsfkje + '' != 'null' && jdqlsfkje + '' != 'undefined' ) ? ( jdqlsfkje + '' ) : '' );
 	}
+	console.log(9999,returnModulesData)
 	return returnModulesData;
 }
 
@@ -865,6 +866,7 @@ const dwqchIndexOfFn = ( qchStr1, qchStr2 ) => {
 const isStaffFn = ( modulesData, hddy ) => {
 	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
 	let isStaffStr = '';
+	if(!grInfo||!grInfo.dwinfo){return '否'}
 	if ( grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '法院' ) != -1 ) {
 		isStaffStr = '是'
 	} else if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 && grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 ) {
@@ -2550,7 +2552,7 @@ const tdhzjgcfFn = async ( modulesData, hddy, callback ) => {
 //业务提交流程  &&window.baseConfig.lb=='II测试服务器'
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	await document.activeElement.blur( );
-	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1||window.baseConfig.versionType.indexOf( '重庆' ) != -1){
 		if(hddy.sjywmc.indexOf('现房买卖')!=-1||hddy.sjywmc.indexOf('期房买卖')!=-1||hddy.sjywmc.indexOf('存量房')!=-1){
 			await DianZiQianZi(ywbh)
 			Vue.prototype.$loading.show()
@@ -3272,9 +3274,9 @@ const bitDateFormat = ( timestamp ) => {
 	}
 }
 const kaiqiDianZi = (ywbha,callback)=>{
-	console.log('aaaa')
+	
 	Vue.prototype.$loading.show()
-	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1||window.baseConfig.versionType.indexOf( '重庆' ) != -1){
 		Vue.prototype.$http.post('/jgdzqz/hqywqzzt',{ywbh:ywbha}).then(res=>{
 			Vue.prototype.$loading.hide()
 			if(res.ywsfxyqz&&res.ywsfyjqz){
