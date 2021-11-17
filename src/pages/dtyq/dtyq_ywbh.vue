@@ -132,6 +132,17 @@
                                             ></bit-select>
                                             </template>
                                         </v-col>
+                                        <v-col
+                                            class="pa-0 px-2"
+                                            cols="12"
+                                            sm="12"
+                                            md="6"
+                                            lg="4"
+                                        >
+                                             <v-btn style='margin-top:10px'  color="primary" @click='saveinfoData'
+                                              v-if="yq.yqbt=='业务'&&ymms=='项目管理'&&ywdy.hddy.hdwzh == '首活动'&&showSaveInfoButton">恢复缓存数据</v-btn>
+                                        </v-col>
+                                       
                                     </v-row>
                                 </v-card-text>
                              </v-card>
@@ -239,6 +250,8 @@ export default {
             qianzhanger:{},
 
             saveTime:null,
+
+            showSaveInfoButton:false,
         };
 	},
 	async mounted() {
@@ -270,38 +283,19 @@ export default {
 			this.data.jd_f.xmtdcrj = (this.data.jd_f.lmdj *10000) * (this.data.jd_f.jzmj*10000)/10000/10000
 	   }
 
-        // try{
-        //     if(localStorage.getItem('noSaveInfo')&&this.data.hd.hdmc=='申请'){
-        //         let Testdata =  JSON.parse( localStorage.getItem('noSaveInfo'))
-        //         if(Testdata&&Testdata.ywbh==this.$route.query.ywbh){
-        //             this.$confirm('检测到未保存的数据,是否需要恢复',[
-        //                 {
-        //                     text:'取消',
-        //                     onPress:async ()=>{
-        //                         localStorage.removeItem("noSaveInfo");
-        //                         this.init()
-        //                     }
-        //                 },
-        //                 {
-        //                     text:'恢复',
-        //                     onPress:async ()=>{
-        //                     this.data = Testdata
-        //                     localStorage.removeItem("noSaveInfo");
-        //                     this.init()
-        //                     }
-        //                 }
-        //             ])
-        //         }else{
-        //             this.init()
-        //         }
-                
-        //     }else {
-        //         this.init()
-        //     }
-        // }catch(e){
-        //    this.init()
-        // }
+        try{
+            if(localStorage.getItem('noSaveInfo')&&this.data.hd.hdmc=='申请'){
+                let Testdata =  JSON.parse( localStorage.getItem('noSaveInfo'))
+                if(Testdata&&Testdata.ywbh==this.$route.query.ywbh){
+                       this.showSaveInfoButton= true
+                }
+            }
+        }catch(e){
+           
+        }
+
         this.init()
+       
 	},
 	watch: {
         
@@ -748,7 +742,6 @@ export default {
         //监听输入框数据
         watchMoneyInput($event, fenzu_index,zd){
             if(!this.saveTime){
-               console.log('测试一下刚进来')
                 this.saveTime = setTimeout(() => {
                     console.log(1)
                     saveInfo(this.data,this.tabArr);
@@ -926,10 +919,9 @@ export default {
          },
         //监听片区点击事件
         selectchange(zd,fenzu_index){
-             if(!this.saveTime){
-                 console.log('测试一下刚进来2')
+            if(!this.saveTime){
                 this.saveTime = setTimeout(() => {
-                    console.log(1)
+                    console.log(2)
                     saveInfo(this.data,this.tabArr);
                     localStorage.setItem('noSaveInfo',JSON.stringify(this.data))
                     this.saveTime = null
@@ -1230,6 +1222,7 @@ export default {
         async saveFnTwo(){
             //清除缓存数据
            localStorage.removeItem("noSaveInfo");
+           this.showSaveInfoButton = false
             //清除定时器
             if(this.saveTime){
                 window.clearTimeout(this.saveTime)
@@ -1265,7 +1258,6 @@ export default {
             }
             await this.saveFn(async ()=>{
                 this.$loading.show()
-               
                 this.ifShow = true
                 this.data = {}
                 this.tabArr  = JSON.parse(JSON.stringify(this.tabArrCopy ))
@@ -1279,13 +1271,12 @@ export default {
         async saveFn(callback) {
             //清除缓存数据
             localStorage.removeItem("noSaveInfo");
+             this.showSaveInfoButton = false
             //清除定时器
             if(this.saveTime){
                 window.clearTimeout(this.saveTime) 
                 this.saveTime= null
             }
-            
-
             this.dingge = true
             this.$loading.show()
             await this.$api.saveData(this.data).then((res) => {
@@ -1458,6 +1449,31 @@ export default {
             }
             
 
+        },
+
+        //恢复缓存数据
+        saveinfoData(){
+            this.$confirm('将使用缓存数据替换当前页面展示的数据,是否替换',[
+                 {
+                    text:'取消',
+                    onPress:async ()=>{
+                       
+                    }
+                },
+                {
+                    text:'确定',
+                    onPress:async ()=>{
+                        this.$loading.show()
+                        this.ifShow = true
+                        this.data =  JSON.parse(localStorage.getItem('noSaveInfo'))
+                        this.tabArr  = JSON.parse(JSON.stringify(this.tabArrCopy ))
+                        queryInfo(this.data,this.tabArr);
+                        this.$loading.hide()
+                        this.showSaveInfoButton = false
+                        this.btnTypeFn()
+                    }
+                }
+            ])
         },
 
         

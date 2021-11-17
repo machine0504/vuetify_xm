@@ -78,7 +78,7 @@
 			 </div>
 			<!-- 6.销售计划 -->
 			<div class="pa-4 paddingbox" v-show="Step == 8">
-				<cqxsfa ref="xiaoshou" :jiagehuishangzhuang='jiagehuishangzhuang'  @zhdjdydm='zhuangadd' @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
+				<cqxsfa ref="xiaoshou" :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @zhdjdydm='zhuangadd' @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
 			</div>
 
 			<!-- 7.抵押 -->
@@ -193,6 +193,7 @@ import jiagebeian from '@/components/yushou/jiagebeian';
 import upLoad from '@/components/uploads/zjdata';
 
 import xuanfukuang from '@/components/XuanFuKuang/index.vue';
+import familyMembersStaff副本Vue from '../../components/modules/familyMembersStaff - 副本.vue';
 
 export default {
 	components: { kaifaqiye,xiangmu,zhuang,jingdu,cqxsfa,zijin,wuyefuwu,cqdyqk,jiagebeian,upLoad,zongdi,fangyuan,xuanfukuang},
@@ -260,6 +261,9 @@ export default {
 			daixiaofujian:{},
 
 			jiagehuishangzhuang:[],
+
+
+			jiagehuishangcailiao:{},
 
            
 		}
@@ -396,13 +400,18 @@ export default {
 			if(this.ywdy.hddy.hdwzh == "首活动"){
 				this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
 					this.zjlbData = res.total; 
+				
 					this.zjlbData.forEach(item=>{
 						if(item.wjmc=='代理销售资料（经纪机构备案证明、委托代理合同、营业执照）'){
 							this.daixiaofujian = JSON.parse(JSON.stringify(item))
 						}
+						if(item.wjmc=='价格会商结果证明材料'){
+							this.jiagehuishangcailiao = JSON.parse(JSON.stringify(item))
+						}
 					})
 					let filearr = []
 					let daixiao = true
+					
 					this.ywData.jd_gr.forEach(item=>{
 						if(item.dwlb=='开发企业'){
 							if(item.jslb!='联建'){
@@ -419,6 +428,8 @@ export default {
 					}
 
 					let zhuzhai = false
+					let zhuangxiu = false
+					let xszhuzhai = false
 					this.ywData.jd_f.zhlist.forEach(item=>{
 						if(item.zzmj>0){
 
@@ -426,10 +437,24 @@ export default {
 							//住宅面积小于0  判断为幢不是住宅
 							zhuzhai = true
 						}
+                        //判断是否有住宅装修交付
+						if(item.sfcpzfjf==1){
 						
+                            zhuangxiu = true
+						}
+						//判断是否有销售住宅面积
+						if(item.bcxszzmj>0){
+                            xszhuzhai = true
+						}
 					})
 					if(!zhuzhai){
 						filearr.push('经规划部门盖章的分层平面图（非住宅）')
+					}
+					if(!zhuangxiu){
+						filearr.push('装修施工许可证')
+					}
+					if(!xszhuzhai){
+						filearr.push('价格会商结果证明材料')
 					}
 					
 					
@@ -667,7 +692,6 @@ export default {
 
 		changefujian(){
 			let addfujian = false
-					console.log('bbb')
 			this.ywData.jd_gr.forEach(item=>{
 				if(item.dwlb=='代销企业'){
                     addfujian = true
@@ -733,7 +757,7 @@ export default {
 					shifoujiagehuishang = true
 				}
 			}
-
+			
 			if(!shifoujiagehuishang){
 				this.zjlbData = this.zjlbData.filter(file=>{return file.wjmc!='价格会商结果证明材料'})
 			}
@@ -748,7 +772,7 @@ export default {
 		},
 		
          //将其他资料 排序到最后
-		 fileSort(){
+		fileSort(){
             let qitafile = {}
             this.zjlbData.forEach(file=>{
                 if(file.wjmc=='其他资料（非必传资料）'){
@@ -760,10 +784,33 @@ export default {
                 return file.wjmc!='其他资料（非必传资料）'
             })
             if(qitafile.wjmc=='其他资料（非必传资料）'){
-                this.zjlbData.push(qitafile)
+                this.zjlbData.unshift(this.qitafile)
             }
 
         },
+
+		//监听住宅建筑面积
+		fileZhuzhai(){
+			let xszhuzhai = false
+            this.ywData.jd_f.zhlist.forEach(zh=>{
+				if(zh.bcxszzmj>0){
+					xszhuzhai = true
+				}
+			})
+			if(!xszhuzhai){
+				this.zjlbData = this.zjlbData.filter(file=>{return file.wjmc!='价格会商结果证明材料'})
+			}else{
+				let showjiage = false
+				this.zjlbData.forEach(item=>{
+					if(item.wjmc=='价格会商结果证明材料'){
+						showjiage = true
+					}
+				})
+				if(!showjiage){
+					this.zjlbData.unshift(this.jiagehuishangcailiao)
+				}
+			}
+		},
 	}
 }
 </script>

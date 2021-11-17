@@ -111,14 +111,17 @@
 								</template>
 								<template v-slot:item.btns="{ item }">
 									<template>
-										<!-- <button class='button-s button-cancel' v-if="item.hdmc == '申请'&&isFQR(item)"  @click="cancelFn(item)">取消</button> -->
 										<button
 											class="button-s button-cancel"
-											v-if="lcArr.indexOf(item.hdmc)!=-1&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))"
+										    v-if="lcArr.indexOf(item.hdmc)!=-1&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))"
 											@click="revokeFn(item)"
 										>
 											撤件
 										</button>
+										<button  
+										    class="button-s button-cancel"
+										    v-if="item.hdmc=='申请'&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))"
+											@click="cancelFn(item)">删除</button>
 									</template>
 									<button class="button-s" style="margin-left: 5px;" @click="goProcessFn(item)">进度</button>
 									<button class="button-s" style="margin-left: 5px;" @click="goDetailFn(item)">详情</button>
@@ -287,7 +290,7 @@ export default {
 
 			isshowTabdw: false,
 
-			lcArr: ['申请', '受理', '交款', '审批'],
+			 lcArr:['受理','交款','审批'],
 
 			isFirstImg: true,
 			
@@ -692,6 +695,7 @@ export default {
 
 		//办件列表查询数据
 		async init() {
+			this.listData = []
 			if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
 				this.searchData.grqch = this.grInfo.grqch;
 				this.searchData.zjhm = this.grInfo.zjhm;
@@ -715,6 +719,7 @@ export default {
 				.post('/bms/search/pageSearch', getData)
 				.then(async res => {
 					this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn(val); return val});
+					console.log(this.listData)
 					this.pageData.total = res.total;
 					this.pageData.pageTotal = res.pageTotal;
 					this.pageNo = this.pageData.currPageNo;
@@ -727,46 +732,33 @@ export default {
 		},
 	isFQRFn(item) {
 		let isFQR = false;
-		if (this.lcArr.indexOf(item.hdmc)!=-1 && (item.hddyxh == '15781' || item.hddyxh == '15931')) {
-			//预售\现售许可业务单独判断
-			let grqch = item.jd_grqch;
-			let zjhm = item.jd_zjhm;
-			if (this.grInfo.dqdwlb == '开发企业' && grqch && grqch != null && zjhm && zjhm != null) {
-				if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm) {
-					isFQR = true;
-				}
+		let grqch = item.xgrqc;
+		let zjhm = item.xgrzjhm;
+		let qllb = item.hdczqllb;
+		let dwlb = item.xgrdwjs;
+		let dwqch = item.xgrdwqc;
+		console.log(this.grInfo)
+		if (qllb != '限制权') {
+			if((qllb == '抵押权'&&item.xgr&&item.sjywmc.indexOf('注销')==-1)||(!grqch||!zjhm)){
+				if(item.xgr&&item.xgr.jd_xgr){
+					dwlb = item.xgr.jd_xgr.dwlb;
+					dwqch = item.xgr.jd_xgr.dwqch;
+					grqch = item.xgr.jd_xgr.grqch;
+					zjhm = item.xgr.jd_xgr.zjhm;
+				}else if(item.xgr&&item.xgr.yd_xgr){
+					dwlb = item.xgr.yd_xgr.dwlb;
+					dwqch = item.xgr.yd_xgr.dwqch;
+					grqch = item.xgr.yd_xgr.grqch;
+					zjhm = item.xgr.yd_xgr.zjhm;
+				}		
 			}
-		} else if (item.xgrdwqc&&item.xgrqc&&item.xgrzjhm&&item.xgrdwjs) {
-			let grqch = item.xgrqc;
-			let zjhm = item.xgrzjhm;
-			let qllb = item.hdczqllb;
-			let dwlb = item.xgrdwjs;
-			let dwqch = item.xgrdwqc;
-			if (qllb != '限制权') {
-				if(qllb == '抵押权'&&item.xgr&&item.sjywmc.indexOf('注销')==-1){
-					if(item.xgr.jd_xgr){
-						dwlb = item.xgr.jd_xgr.dwlb;
-						dwqch = item.xgr.jd_xgr.dwqch;
-						grqch = item.xgr.jd_xgr.grqch;
-						zjhm = item.xgr.jd_xgr.zjhm;
-					}else if(item.xgr.yd_xgr){
-						dwlb = item.xgr.yd_xgr.dwlb;
-						dwqch = item.xgr.yd_xgr.dwqch;
-						grqch = item.xgr.yd_xgr.grqch;
-						zjhm = item.xgr.yd_xgr.zjhm;
-					}
-					
-				}
-				if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm && dwlb == this.grInfo.dwinfo.dwlb && dwqch == this.grInfo.dwinfo.dwqch) {
-					isFQR = true;
-				}
-			} else {
-				if (this.grInfo.dwinfo && (this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
-					isFQR = true;
-				}
+			if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm && dwlb == this.grInfo.dwinfo.dwlb && dwqch == this.grInfo.dwinfo.dwqch) {
+				isFQR = true;
 			}
 		} else {
-			isFQR = false;
+			if (this.grInfo.dwinfo && (this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
+				isFQR = true;
+			}
 		}
 		return isFQR?'是':'否';
 	},
@@ -774,25 +766,41 @@ export default {
 
 		//撤回方法
 		async revokeFn(item) {
-			if (item.llywmc.indexOf('现房') != -1) {
-				this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
-			} else if (item.llywmc.indexOf('期房') != -1) {
-				this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
-			} else if (item.llywmc.indexOf('存量房') != -1) {
-				this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh, type: 'revoke' });
-			}
+			await this.$confirm(`业务编号:${item.ywbh},确认撤回此业务?`, [
+				{ text: '暂不撤回' },
+				{
+					text: '确认撤回',
+					onPress: async () => {
+						await this.$loading.show();
+						await this.$api.ywRevoke({ ywbh: item.ywbh, hddyxh: item.hddyxh }).then(async res => {
+							await this.$loading.hide();
+							await this.$confirm('撤回成功!', [
+								{
+									text: '知道了',
+									onPress: async () => {
+										this.$loading.show()
+										this.listData = [];
+										this.init();
+									}
+								}
+							]);
+						});
+					}
+				}
+			]);
 		},
 		//取消
-		async cancelFn(item) {
+		async cancelFn(item){
 			await this.$confirm(`业务编号:${item.ywbh},确认取消此业务?`, [
 				{ text: '暂不取消' },
 				{
 					text: '确认取消',
 					onPress: async () => {
 						await this.$loading.show();
-						await this.$api.ywCancel({ ywbh: item.ywbh, ywmcxh: item.ywmcxh }).then(async res => {
-							await this.getListDataFn();
-							await this.$loading.hide();
+						await this.$api.ywCancel({ ywbh: item.ywbh, hddyxh: item.hddyxh }).then(async res => {
+							this.$loading.show()
+							this.listData = [];
+							this.init();
 						});
 					}
 				}
@@ -865,6 +873,12 @@ export default {
 							res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
 							//存到vuex
 							await this.$store.commit('userInfo/set', res);
+							if(res.dwinfo){
+                                res.userinfo.dwinfo = res.dwinfo;
+				                res.userinfo.dwinfo.dwid = res.dwid;
+							}
+							
+							this.grInfo = res.userinfo
 							await this.$loading.hide();
 							await this.$message.success('账号切换成功!');
 							await this.$router.replace('/govlogintuser');

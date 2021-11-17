@@ -13,7 +13,7 @@
 									<bit-select auto-grow :noDefault='true' :items='chongqingqx' :clearable="true" item-text="dickey" item-value="dicvalue" label="所属区域" v-model="ssqx" ></bit-select>
 								</v-col>
 								<v-col cols="12" sm="12" md="6" lg="4">
-									<bit-select auto-grow :noDefault='true' :items='yewuleibie'   :clearable="true"  item-text="text" item-value="key" label="业务类型" v-model="hddyxh" ></bit-select>
+									<bit-select auto-grow :noDefault='true' :items='yewuleibie'   :clearable="true"  item-text="text" item-value="text" label="业务类型" v-model="hddyxh" ></bit-select>
 								</v-col>
 							</v-row>
 						</template>
@@ -28,7 +28,7 @@
 			
 		</template>
 		<!-- 业务处理 -->
-		<bit-title  :title="titletext">
+		<bit-title  :title="titletext+'('+ pageInfoIndex+'/'+pagetotel+')'">
 			<template slot="btn">
 				<v-btn depressed text color="primary" @click="searchFn">
 					<v-icon size="18">mdi-refresh</v-icon>
@@ -38,7 +38,7 @@
 		</bit-title>
 	
 		
-		<div class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
+		<div ref='scroll' @scroll="watchsrcoll" class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
 			<v-card  class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
 				<v-card-text class="py-0">
 					<v-row>
@@ -48,9 +48,9 @@
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
 						</v-col>
-						<v-col v-if="zt == 1" cols="12" sm="12" md="6" lg="4">
+						<!-- <v-col v-if="zt == 1" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务状态" v-model="item.hdmc" disabled></bit-input>
-						</v-col>
+						</v-col> -->
 						<v-col  cols="12" v-if='isChongQing' sm="12" md="6" lg="4">
 							<bit-input auto-grow label="企业名称" v-model="item.dwqch" disabled></bit-input>
 						</v-col>
@@ -124,30 +124,42 @@
 				pageSize : 20,
             },
 
-            titletext:'业务处理',
+            titletext:'业务数据汇总',
             listLoad:false,
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 			chongqingqx:[],
 
 			yewuleibie:[
 				{key:'21216',text:'单位管理一审'},
+				{key:'21216',text:'单位管理办结'},
 				{key:'21316',text:'项目管理一审'},
+				{key:'21316',text:'项目管理办结'},
 				{key:'31164',text:'项目管理|宗地新建一审'},
+				{key:'31164',text:'项目管理|宗地新建办结'},
 				{key:'41137',text:'项目管理|幢新建一审'},
-				{key:'21316',text:'项目管理一审'},
+				{key:'41137',text:'项目管理|幢新建办结'},
 				{key:'21416',text:'价格会商一审'},
 				{key:'21417',text:'价格会商二审'},
 				{key:'21418',text:'价格会商归档'},
+			    {key:'21418',text:'价格会商办结'},
 				{key:'21516',text:'进度勘察受理'},
 				{key:'21517',text:'进度勘察现场签字01'},
 				{key:'21518',text:'进度勘察现场签字02'},
 				{key:'21519',text:'进度勘察归档'},
+				{key:'21519',text:'进度勘察办结'},
 				{key:'21132',text:'预售方案一审'},
 				{key:'21133',text:'预售方案二审'},
 				{key:'21134',text:'预售方案三审'},
+				{key:'21134',text:'预售方案办结'}
 			],
 			hddyxh:"",
-			ssqx:""
+			ssqx:"",
+
+			pagetotel:0,
+			pageInfoIndex:0,
+			showLIstMore:false,
+
+			
 
 		}),
 		created() {
@@ -173,32 +185,60 @@
             //搜索时点击的方法
             searchDataFn(){
                 this.$loading.show()
+				let hdmc = ''
+				let ywxh = ''
+				this.yewuleibie.forEach(item=>{
+					if(item.text==this.hddyxh){
+						hdmc = item.text
+						ywxh = item.key
+					}
+				})
+				
+				if(hdmc.indexOf('办结')>=0){
+					this.zt  = 1
+				}else{
+					this.zt = 0
+				}
 			    this.pageInfo={
                     currPageNo : 1,
 				    pageSize : 20,
-                   
                 }
-                this.$http.post('/bms/search/pageSearchYwStatus',{ hddyxh:this.hddyxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData}).then(res=>{
+                this.$http.post('/bms/search/pageSearchYwStatus',{ hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt}).then(res=>{
                     this.$loading.hide()
-                    if(this.pageInfo.currPageNo==1){
-                        this.yewuItems = res.rows
-                    }else{
-                        this.yewuItems = [...this.yewuItems,res.rows]
-                    }
+					this.yewuItems = res.rows
+                    this.$refs.scroll.scrollTop  = 0
+					this.pagetotel  = res.total
+					if(res.rows.length>0){
+						this.pageInfoIndex = 1
+					}
+					if(res.row.length<20){
+						this.showLIstMore = true
+					}
                 })
             },
             //滚动时列表查询
             pullLoadingFn(){
+				if(this.showLIstMore){
+                    this.$message.error('已无更多数据')
+					return false
+				}
                 this.$loading.show()
                 if(!this.listLoad){
                     this.listLoad= true
+					let ywxh = ''
+					this.yewuleibie.forEach(item=>{
+						if(item.text==this.hddyxh){
+							ywxh = item.key
+						}
+					})
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-                    this.$http.post('/bms/search/pageSearchYwStatus',{hddyxh:this.hddyxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData}).then(res=>{
+                    this.$http.post('/bms/search/pageSearchYwStatus',{hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt}).then(res=>{
                         this.$loading.hide()
                         this.listLoad= false
                         if(res.rows.length<20){
                             this.$message.error('已无更多数据')
 							this.yewuItems = [...this.yewuItems,...res.rows]
+							this.showLIstMore = true
                         }
                         if(this.pageInfo.currPageNo==1){
                             this.yewuItems = res.rows
@@ -212,30 +252,41 @@
             //初始化
 			async searchFn(){
                 this.$loading.show()
+				this.showLIstMore = false
+				this.zt = 0
                 let esobj = {
                     currPageNo : 1,
 				    pageSize : 20,
                     query:''
                 }
 				this.$http.post('/bms/search/pageSearchYwStatus',esobj).then(res=>{
-                    this.$loading.hide()
+                        this.$loading.hide()
                         this.yewuItems = res.rows
+						this.$refs.scroll.scrollTop  = 0
+						this.pagetotel  = res.total
+						if(res.rows.length>0){
+							this.pageInfoIndex = 1
+						}
                 })
 			},
 		
 			
-		
+		    watchsrcoll(){
+				let oidv = document.querySelector('.lighten-5')
+				this.pageInfoIndex = Math.round(this.$refs.scroll.scrollTop/oidv.offsetHeight) + 1
+			    if(this.pageInfoIndex>this.pagetotel){
+					this.pageInfoIndex = this.pagetotel
+				}
+			},
 		
       
 		
 
     //业务日志
     goYwrz(item) {
-        this.$router.push(`/ctt/yw/pubyw/process?ywxh=${item.ywxh}&ywbh=${item.ywbh}`)
+      
+        this.$router.push(`/process?ywxh=${item.hddyxh}&ywbh=${item.ywbh}`)
     },
-
-    
-
 		// 详情
         async detail(item) {
             if(item.llywmc.indexOf('测绘成果备案新建') != -1){
