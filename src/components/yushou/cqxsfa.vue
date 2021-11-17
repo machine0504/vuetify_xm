@@ -446,6 +446,7 @@ export default {
 
 		watchmoney(index,str){
 			if(str=='zhuzhai'){
+				this.$emit('zhuzhai')
 				if(
 				    (!isNaN(this.data.jd_f.zhlist[index].bcxszzmj))&&
 				    (!isNaN(this.data.jd_f.zhlist[index].bcxszztnmj))&&
