@@ -181,7 +181,6 @@ export default {
       isAgent: this.$bit.isAgentFn(this.data, this.ywdy.hddy),
       water: {
         type: 'water',
-        typeCN: "水费",
         accountNo: '',
         zl: "",
         ye: '',
@@ -191,7 +190,6 @@ export default {
       },
       electricity: {
         type: 'electricity',
-        typeCN: "电费",
         accountNo: '',
         zl: "",
         ye: '',
@@ -201,7 +199,6 @@ export default {
       },
       gas: {
         type: 'gas',
-        typeCN: "燃气费",
         accountNo: '',
         zl: "",
         ye: '',
@@ -217,6 +214,12 @@ export default {
         ye: '',
         sfyx: "0",
         showYe: false
+      },
+      typeCN: {
+        water: '水费',
+        electricity: '电费',
+        gas: '燃气费',
+        tv: '广电费',
       },
       dialog1: false,
       currentItem: {}
@@ -286,10 +289,23 @@ export default {
       if (!ldgh.accountNo) {
         return false
       }
+      if (!ldgh.yeApi) {
+        if (ldgh.type == 'water') {
+          ldgh.yeApi = 'yth-zls-qfxx'
+        }
+        if (ldgh.type == 'electricity') {
+          ldgh.yeApi = 'yth-gdgs-qfxx'
+        }
+        if (ldgh.type == 'gas') {
+          ldgh.yeApi = 'yth-trq-qfxx'
+        }
+      }
       this.$http.post(`/adiAllPost/${ldgh.yeApi}`, { account: ldgh.accountNo }).then(res => {
+        console.log(res)
         if (res.LZH == ldgh.accountNo) {
           ldgh.ye = res.LZHYE
-          ldgh.showYe = true
+          ldgh.showYe = true  
+          this.$forceUpdate()
         } else {
           ldgh.ye = '查询失败'
           ldgh.showYe = true
@@ -323,11 +339,12 @@ export default {
         "lxdh": this.currentItem.hzList[this.currentItem.hzIndex - 1].lxdh,
         "lzh": this.currentItem.accountNo,
         "lzhye": this.currentItem.ye,
-        "sfzjlb": this.currentItem.typeCN,
+        "sfzjlb": this.typeCN[this.currentItem.type],
       }).then(res => {
-        this.currentItem.sfyx = 1
+        this.currentItem.sfyx = '1'
         this.currentItem = {}
         this.dialog1 = false
+        this.$message.success('保存成功')
       })
     },
     canEdit() {
