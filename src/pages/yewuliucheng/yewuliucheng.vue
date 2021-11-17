@@ -428,11 +428,20 @@
 				if(this.yjnr!=''&&this.yjnr!=null){
                      this.$http.post('/workflow/back',{hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
                          this.$loading.show()
-                         this.dialog = false
-                         setTimeout(() => {
-                              this.searchFn()
-                         }, 500);
-                         this.$message.success('回退成功')
+						 if(this.ywxh=='21516'){
+                            this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:item.ywbh}).then(res=>{
+								this.searchFn()
+								this.$message.success('回退成功')
+								 this.dialog = false
+							})
+						 }else{
+                            setTimeout(() => {
+								this.searchFn()
+							}, 500);
+							 this.dialog = false
+							this.$message.success('回退成功')
+						 }
+                        
                      })
                   }else{
                       this.$message.error('意见内容不能为空')
