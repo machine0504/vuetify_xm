@@ -1,16 +1,16 @@
 <template>
-	<!-- 资金监管 -->
+	<!-- 资金托管 -->
 	<div class="modules-div" v-if="show">
 		<v-form ref="form_zjjg" lazy-validation>
 			<div class="bit-title">
 				<bit-title v-if="!notitle" :title="title"></bit-title>
-				<span class="tip-span" style="color:#B71C1C">主动放弃资金监管,产生的资金纠纷,需要自行承担。为了您的资金安全,请进行资金监管。</span>
+				<span class="tip-span" style="color:#B71C1C">主动放弃资金托管,产生的资金纠纷,需要自行承担。为了您的资金安全,请进行资金托管。</span>
 			</div>
 			<bit-select
 				:items="zyzjjg"
 				itemText="text"
 				itemValue="value"
-				label="是否自愿接受资金监管"
+				label="是否自愿接受资金托管"
 				@change="zjjgChange"
 				:required="true"
 				noDefault
@@ -68,7 +68,7 @@
 										</template>
 									</v-col>
 								</template>
-								<template v-if="yd_gr_data.length>0">
+								<template v-if="yd_gr_data.length>0&&confirm.isYD=='是'||isStaff=='是'">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
 											:disabled="!canEdit()"
@@ -88,7 +88,7 @@
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
-											:label="configName.ydStr+'开户银行'" 
+											:label="configName.ydStr+'开户银行'"  
 											v-model="data.zjjg.ydzhxx.khyh"
 											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
@@ -98,18 +98,18 @@
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
-											:label="configName.ydStr+'银行账号'" 
+											:label="configName.ydStr+'银行账号'"  
 											v-model="data.zjjg.ydzhxx.yhzh"
 											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
 								</template>
-								<template v-if="jd_gr_data.length>0">
+								<template v-if="jd_gr_data.length>0&&confirm.isJD=='是'||isStaff=='是'">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
 											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
-											:label="configName.jdStr+'开户名称'" 
+											:label="configName.jdStr+'开户名称'"
 											v-model="data.zjjg.jdzhxx.grqch"
 											:items="jd_gr_data"
 											itemText="grqch"
@@ -124,7 +124,7 @@
 											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
 											auto-grow 
-											:label="configName.jdStr+'开户银行'" 
+											:label="configName.jdStr+'开户银行'"
 											v-model="data.zjjg.jdzhxx.khyh"
 											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
@@ -134,7 +134,7 @@
 											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
 											auto-grow 
-											:label="configName.jdStr+'银行账号'" 
+											:label="configName.jdStr+'银行账号'"
 											v-model="data.zjjg.jdzhxx.yhzh"
 											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
@@ -204,7 +204,7 @@ export default {
 	components: {},
 	data() {
 		return {
-			//北海资金监管默认要选择方式
+			//北海资金托管默认要选择方式
 			zjjgxz:false,
 			zjjgxzData:'',
 			//
@@ -219,24 +219,25 @@ export default {
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
 			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy),
 			// 9.26
-			zyzjjg:[{ text: '自愿接受资金监管', value: '自愿接受资金监管' }, { text: '自愿放弃资金监管', value: '自愿放弃资金监管' }],
+			zyzjjg:[{ text: '自愿接受资金托管', value: '自愿接受资金托管' }, { text: '自愿放弃资金托管', value: '自愿放弃资金托管' }],
 		};
 	},
 	async created() {
+		console.log(5455111,this.confirm)
 		if(this.data.zjjg.jgxx.cjjg){//判断用户是否已经填了监管信息 如若填了 则不展示下拉框选项 9.26 李祥 北海需求
 			this.zjjgxz=true
-			this.zjjgxzData='自愿接受资金监管'
+			this.zjjgxzData='自愿接受资金托管'
 		}else{
 			this.zjjgxz=false
 			if(!this.canEdit()){
-				this.zjjgxzData='自愿放弃资金监管'
+				this.zjjgxzData='自愿放弃资金托管'
 			}
 		}
 		await this.getDwListByDwlb();
 		//await this.yhDataFn();
 		await this.ydDataFn();
 		await this.jdDataFn();
-		console.log('资金监管可编辑:',this.canEdit(),this.canEditYD(),this.canEditJD())
+		console.log('资金托管可编辑:',this.canEdit(),this.canEditYD(),this.canEditJD())
 	},
 	watch: {},
 	mounted() {},
@@ -255,13 +256,13 @@ export default {
 			}
 		},
 		zjjgChange(e){
-			if(e=='自愿接受资金监管'){
+			if(e=='自愿接受资金托管'){
 				this.zjjgxz=true
 			}else{
 				this.zjjgxz=false
 			}
 		},
-		//获取资金监管银行
+		//获取资金托管银行
 		async getDwListByDwlb(){
 			await this.$loading.show();
 			await this.$api.getDwListByDwlb({dwlb:'监管银行'}).then(async res=>{

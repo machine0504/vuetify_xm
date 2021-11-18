@@ -32,7 +32,6 @@
 					</template>
 				</template>
 			</template>
-			
 			<!-- 已登房 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
@@ -79,7 +78,6 @@
 					</template>
 				</template>
 			</template>
-			
 			<!-- 已登人 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
@@ -141,21 +139,6 @@
 				</template>
 			</template>
 			
-			<!-- 资金监管 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1">
-					<template>
-						<v-tab :href="`#tab_zjjg_0`" :key="'index_zjjg0'">
-							<span>资金监管</span>
-							<span class="bit-hidden">{{initTabFn(`tab_zjjg_0`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_zjjg_0`" :key="'index_zjjg0'">
-							<zjjg notitle :ref="`tab_zjjg_0`" title="资金监管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName"></zjjg>
-						</v-tab-item>
-					</template>
-				</template>
-			</template>
-			
 			<!-- 合同维护 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template>
@@ -197,6 +180,21 @@
 							<template v-else>
 								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
 							</template>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+
+			<!-- 资金托管 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1">
+					<template>
+						<v-tab :href="`#tab_zjjg_0`" :key="'index_zjjg0'">
+							<span>资金托管</span>
+							<span class="bit-hidden">{{initTabFn(`tab_zjjg_0`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_zjjg_0`" :key="'index_zjjg0'">
+							<zjjg notitle :ref="`tab_zjjg_0`" title="资金托管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName"></zjjg>
 						</v-tab-item>
 					</template>
 				</template>

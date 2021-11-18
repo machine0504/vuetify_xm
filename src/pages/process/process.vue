@@ -60,9 +60,15 @@
 											<v-stepper-content step="" class="py-0">
 												<div v-for="(ht, htIndex) in processHtData" :key="htIndex">
 													<div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
-														<v-btn v-for="(htBt, htBtIndex) in ht.wj" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
-															<span>{{ htBt.mc }}</span>
-														</v-btn>
+														<template v-for="(htBt, htBtIndex) in ht.wj">
+                                                            <v-btn v-if="showFileList.indexOf(htBt.mc)<0"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+																<span>{{ htBt.mc }}</span>
+															</v-btn>
+															 <v-btn v-if="showFileList.indexOf(htBt.mc)>=0&&grInfo.dwinfo.dwlb=='住建/房管'"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+																<span>{{ htBt.mc }}</span>
+															</v-btn>
+														</template>
+														
 														<!-- <v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
 															<span>查询监管账户到款信息</span>
 														</v-btn> -->
@@ -111,9 +117,14 @@
 											<v-stepper-content step="" class="py-0">
 												<div v-for="(ht, htIndex) in processHtData" :key="htIndex">
 													<div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
-														<v-btn v-for="(htBt, htBtIndex) in ht.wj" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
-															<span>{{ htBt.mc }}</span>
-														</v-btn>
+														<template v-for="(htBt, htBtIndex) in ht.wj">
+                                                            <v-btn v-if="showFileList.indexOf(htBt.mc)<0"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+																<span>{{ htBt.mc }}</span>
+															</v-btn>
+															 <v-btn v-if="showFileList.indexOf(htBt.mc)>=0&&grInfo.dwinfo.dwlb=='住建/房管'"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+																<span>{{ htBt.mc }}</span>
+															</v-btn>
+														</template>
 														<!-- <v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
 															<span>查询监管账户到款信息</span>
 														</v-btn> -->
@@ -371,6 +382,8 @@ export default {
 			lb:window.baseConfig.lb,
 			grInfo: JSON.parse(localStorage.getItem('_userinfo')),
 			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+
+			showFileList:['商品房预售方案备案申请审批表'],
 		};
 	},
 	async mounted() {

@@ -132,6 +132,17 @@
                                             ></bit-select>
                                             </template>
                                         </v-col>
+                                        <v-col
+                                            class="pa-0 px-2"
+                                            cols="12"
+                                            sm="12"
+                                            md="6"
+                                            lg="4"
+                                        >
+                                             <v-btn style='margin-top:10px'  color="primary" @click='saveinfoData'
+                                              v-if="yq.yqbt=='业务'&&ymms=='项目管理'&&ywdy.hddy.hdwzh == '首活动'&&showSaveInfoButton">恢复缓存数据</v-btn>
+                                        </v-col>
+                                       
                                     </v-row>
                                 </v-card-text>
                              </v-card>
@@ -183,9 +194,9 @@ import { nameExit } from '@/pages/apply/name';
 import { formRules } from "@/common/validate-rules.js";
 
 import { peizhi} from "./route.js";
-import { saveInfo, queryInfo ,dateObj} from "./savedata.js";
+import { saveInfo, queryInfo ,dateObj, dataVa} from "./savedata.js";
 import addRess from "@/components/address/index.vue";
-import validateRules from '../../common/validate-rules.js';
+
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
 	components: {upLoad,addRess,xuanfukuang},
@@ -236,11 +247,16 @@ export default {
 
             //签章签字对象
             qianzhangyi:{},
-            qianzhanger:{}
+            qianzhanger:{},
+
+            saveTime:null,
+
+            showSaveInfoButton:false,
         };
 	},
 	async mounted() {
-      this.$loading.show()
+       console.log('11-16.02版本')
+       this.$loading.show()
 	   this.ywbh = this.$route.query.ywbh
 	   this.ywxh = this.$route.query.ywxh
        
@@ -251,6 +267,7 @@ export default {
                                          this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}),
                                          this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
                                          ])
+       
        this.pianqu = httpinfo[0].data
        this.pianqu.unshift({key: "无",value:'无'})
 
@@ -265,28 +282,38 @@ export default {
        if(this.data.jd_f.xmtdcrj==''||this.data.jd_f.xmtdcrj==null||this.data.jd_f.xmtdcrj==undefined){
 			this.data.jd_f.xmtdcrj = (this.data.jd_f.lmdj *10000) * (this.data.jd_f.jzmj*10000)/10000/10000
 	   }
+
+        try{
+            if(localStorage.getItem('noSaveInfo')&&this.data.hd.hdmc=='申请'){
+                let Testdata =  JSON.parse( localStorage.getItem('noSaveInfo'))
+                if(Testdata&&Testdata.ywbh==this.$route.query.ywbh){
+                       this.showSaveInfoButton= true
+                }
+            }
+        }catch(e){
+           
+        }
+
+        this.init()
        
-         //先获取签章/签字状态
-        await this.newQianZi(async ()=>{
-            await this.getYwdy(async ()=>{
-                await this.getdayq(async ()=>{
-                    await this.getfujian(()=>{
-                        this.btnTypeFn()
-                        this.fileSort()
-                    })
-                })
-            })
-        })
-       
-       
-        
-		
-		
 	},
 	watch: {
         
     },
 	methods: {
+        //初始化调用方法
+        init(){
+            this.newQianZi(async ()=>{
+                await this.getYwdy(async ()=>{
+                    await this.getdayq(async ()=>{
+                        await this.getfujian(()=>{
+                            this.btnTypeFn()
+                            this.fileSort()
+                        })
+                    })
+                })
+            })
+        },
         //获取已经保存的页面数据
         getYwData(){
 			return new Promise((reslove,reject)=>{
@@ -316,8 +343,6 @@ export default {
                     this.ssqcanEdit = false
                 }
                 this.dtyqRt=await peizhi(res.ywdy.sjywmc)
-
-               
                 if (callback) {
                     callback();
                 }
@@ -351,9 +376,7 @@ export default {
                             }catch(e){
                             console.log(zd)
                             }
-                        // if(zd.sm.alloweddate=='alloweddate'){
-                        //     zd.sm.alloweddate = this.alloweddate
-                        // }
+                       
                         //如果items=[],则引入缓存里的数据字典
                         if (zd.sm.items && zd.sm.items.length == 0) {
                         //给所有字典下拉添加一个请选择的空选项
@@ -376,7 +399,7 @@ export default {
                             }
                             else{
                                 let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
-                                if(zd.sm.zd=='boolean'||zd.zdzwmc=='土地用途'||zd.zdzwmc=='楼幢类型'||zd.zdzwmc=='建筑结构'){
+                                if(zd.sm.zd=='boolean'||zd.zdzwmc=='土地用途'||zd.zdzwmc=='楼幢类型'||zd.zdzwmc=='建筑结构'||zd.zdzwmc=='规划用途'){
                                 zd.sm.items = items
                                 }else{
                                 items.unshift({dickey: "无",dicvalue:'无'})
@@ -553,9 +576,8 @@ export default {
                                             })
                                         }
                                     })
-                                    let dateTime =  new Date();
-                                    let dataValue = new Date(kancha)
-                                    if((dataValue-dateTime)>86400000){
+                                  
+                                    if(dataVa(kancha)){
                                         this.data.jd_f.zhlist.forEach(zh=>{
                                             zh.kcsj	 = kancha
                                         })
@@ -719,6 +741,14 @@ export default {
         },
         //监听输入框数据
         watchMoneyInput($event, fenzu_index,zd){
+            if(!this.saveTime){
+                this.saveTime = setTimeout(() => {
+                    saveInfo(this.data,this.tabArr);
+                    localStorage.setItem('noSaveInfo',JSON.stringify(this.data))
+                    this.saveTime = null
+                }, 60000);
+            }
+            
             //监听装配率
             if(zd.zdzwmc=='装配率'&&this.ywdy.hddy.sjywmc=='进度勘察'){
                 if($event>0){
@@ -888,6 +918,7 @@ export default {
          },
         //监听片区点击事件
         selectchange(zd,fenzu_index){
+            
             if(zd.zdzwmc=='片区'){
                 this.pianqu.forEach(item=>{
                 if(item.key==zd.modelVal){
@@ -1180,8 +1211,17 @@ export default {
         },
         //保存与回显数据
         async saveFnTwo(){
+            //清除缓存数据
+           localStorage.removeItem("noSaveInfo");
+           this.showSaveInfoButton = false
+            //清除定时器
+            if(this.saveTime){
+                window.clearTimeout(this.saveTime)
+                this.saveTime= null
+            }
+
             saveInfo(this.data, this.tabArr);
-            console.log(this.data)
+        
             if(this.ywdy.hddy.sjywmc.indexOf('项目管理')>=0){
                 if(this.data.jd_f.zddjdydm==''||this.data.jd_f.zdmj==''||this.data.jd_f.tdyt==''||this.data.jd_f.jdb==''
                    ||this.data.jd_f.zddjdydm==null||this.data.jd_f.zdmj==null||this.data.jd_f.tdyt==null||this.data.jd_f.jdb==null
@@ -1209,7 +1249,6 @@ export default {
             }
             await this.saveFn(async ()=>{
                 this.$loading.show()
-               
                 this.ifShow = true
                 this.data = {}
                 this.tabArr  = JSON.parse(JSON.stringify(this.tabArrCopy ))
@@ -1221,6 +1260,14 @@ export default {
         },
         //保存数据
         async saveFn(callback) {
+            //清除缓存数据
+            localStorage.removeItem("noSaveInfo");
+             this.showSaveInfoButton = false
+            //清除定时器
+            if(this.saveTime){
+                window.clearTimeout(this.saveTime) 
+                this.saveTime= null
+            }
             this.dingge = true
             this.$loading.show()
             await this.$api.saveData(this.data).then((res) => {
@@ -1376,31 +1423,7 @@ export default {
                 }
             })
         },
-
-        //允许的日期
-        alloweddate : val => {
-          let dateTime =  new Date();
-          let dataValue = new Date(val)
-          
-          if(dateTime.getDay()==6){
-              if((dataValue-dateTime)>172800000){
-                if(dataValue.getDay()==6||dataValue.getDay()==0){
-                    return false
-                }else{
-                    return true
-                }
-              }
-          }else{
-            if((dataValue-dateTime)>86400000) {
-              if(dataValue.getDay()==6||dataValue.getDay()==0){
-                  return false
-              }else{
-                  return true
-              }
-            }
-          }
-        },
-
+      
         fileSort(){
             let qitafile = {}
             this.zjlbData.forEach(file=>{
@@ -1417,6 +1440,31 @@ export default {
             }
             
 
+        },
+
+        //恢复缓存数据
+        saveinfoData(){
+            this.$confirm('将使用缓存数据替换当前页面展示的数据,是否替换',[
+                 {
+                    text:'取消',
+                    onPress:async ()=>{
+                       
+                    }
+                },
+                {
+                    text:'确定',
+                    onPress:async ()=>{
+                        this.$loading.show()
+                        this.ifShow = true
+                        this.data =  JSON.parse(localStorage.getItem('noSaveInfo'))
+                        this.tabArr  = JSON.parse(JSON.stringify(this.tabArrCopy ))
+                        queryInfo(this.data,this.tabArr);
+                        this.$loading.hide()
+                        this.showSaveInfoButton = false
+                        this.btnTypeFn()
+                    }
+                }
+            ])
         },
 
         
