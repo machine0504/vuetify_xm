@@ -143,7 +143,15 @@ export default {
         return
       }
       let a = document.createElement("a")
-      let start = 'http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3A';
+	  let start;
+	  if(window.baseConfig.lb.indexOf('测试')!=-1){
+		  start='http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3Atest%3A'
+		  //start = `${window.baseConfig.baseUrl.replace("ii-ui", "pentaho7/api/repos/%3Ahome%3Aadmin%3A")}`
+	  }else{
+		  start='http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3A'
+		  //start = `${window.baseConfig.baseUrl.replace("ii-ui", "pentaho7/api/repos/%3Ahome%3Aadmin%3A")}`
+	  }
+ 
       let end = '.prpt/viewer?userid=admin&password=bitservice';
       let str;
       let pentaho;
