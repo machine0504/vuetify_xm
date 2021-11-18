@@ -79,7 +79,7 @@
                                     <bit-select label="智慧工地星级" disabled  v-model='zmx.zhgdxj'  :items="$selectList.zhgdxj" item-text="dickey" item-value="dicvalue"   clearable></bit-select>
                                 </v-col>
                                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="交付样板房坐落	" disabled v-model="zmx.jfybfzl"   :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>  -->
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所属项目期数" disabled v-model="zmx.ssxmqs"   clearable></bit-input></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="所属项目期数" :items="suoshuqishu" item-text="dickey" item-value="dicvalue" disabled v-model="zmx.ssxmqs"   clearable></bit-select></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="拟开工日期" v-model='zmx.kgrq'  disabled :today="false"></bit-date></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="拟上市时间" disabled v-model='zmx.kprq' :today="false"></bit-date></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="拟竣工日期" disabled v-model="zmx.jgrq" :today="false"></bit-date></v-col>
@@ -164,7 +164,20 @@ export default {
 				NOEmpty,
 				mjRulesCanNull,
 			},
-            cqwylx:[]
+            cqwylx:[],
+            suoshuqishu:[
+                {dicvalue:'1',dickey:'第一期'},
+                {dicvalue:'2',dickey:'第二期'},
+                {dicvalue:'3',dickey:'第三期'},
+                {dicvalue:'4',dickey:'第四期'},
+                {dicvalue:'5',dickey:'第五期'},
+                {dicvalue:'6',dickey:'第六期'},
+                {dicvalue:'7',dickey:'第七期'},
+                {dicvalue:'8',dickey:'第八期'},
+                {dicvalue:'9',dickey:'第九期'},
+                {dicvalue:'10',dickey:'第十期'},
+             
+                ]
 		};
 	},   
 }

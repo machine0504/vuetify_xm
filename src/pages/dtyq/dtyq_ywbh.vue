@@ -741,6 +741,7 @@ export default {
         },
         //监听输入框数据
         watchMoneyInput($event, fenzu_index,zd){
+             console.log('ceshibbb')
             if(!this.saveTime){
                 this.saveTime = setTimeout(() => {
                     console.log(1)
@@ -919,6 +920,7 @@ export default {
          },
         //监听片区点击事件
         selectchange(zd,fenzu_index){
+            console.log('ceshiaaa')
             if(zd.zdzwmc=='片区'){
                 this.pianqu.forEach(item=>{
                 if(item.key==zd.modelVal){
