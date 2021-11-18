@@ -662,13 +662,12 @@ export default {
 										color: '#FF9652',
 										fn: async () => {
 											// if(this.$bit.deviceType=='PC'){
-												
 											// 	this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
 											// 	this.qianZiScan=true
 											// 	this.signType=1
 											// 	return false
 											// }
-										await this.$bit.bitFaceSignUpload(this.$route.query.ywbh,this.ywdy.hddy)
+										//await this.$bit.bitFaceSignUpload(this.$route.query.ywbh,this.ywdy.hddy)
 										this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'准所有权', grlb:'出让方'}).then(res=>{
 											this.$message.success('授权房源发布成功')
 											this.$router.push('/index')

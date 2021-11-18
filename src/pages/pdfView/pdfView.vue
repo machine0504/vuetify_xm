@@ -4,7 +4,7 @@
       <v-icon>mdi-arrow-down-thick</v-icon>
     </v-btn>
 
-    <div :id="`demo_${uuid}`"></div>
+    <div ref='pdfdiv' :id="`demo_${uuid}`"></div>
 
     <v-dialog
       v-model="dialog"
@@ -172,7 +172,23 @@ export default {
             }
         }else {
             //pc端------------
-            window.open(this.allurl);
+            if(this.$refs.pdfdiv.scrollHeight>100){
+                 axios.get(this.allurl, {
+                    responseType: 'arraybuffer'
+                  }).then(res=>{
+                    this.$loading.hide()
+                    let blob = new Blob([res.data],{type: 'application/pdf;charset=UTF-8'})
+                    let fileNamet ='文件下载预览.pdf'
+                    var link = document.createElement('a');
+                    link.href = window.URL.createObjectURL(blob);
+                    link.download = fileNamet;
+                    link.click();               
+                    window.URL.revokeObjectURL(link.href) //释放内存
+                  })
+            }else{
+                 window.open(this.allurl);
+            }
+           
             // fetch(this.allurl ,{
             //   credentials: 'include',
             // }).then(res => res.blob().then(blob => {
@@ -185,6 +201,7 @@ export default {
             //   a.click();
             //   window.URL.revokeObjectURL(url);
             // }))
+            
         }
     }
   }
