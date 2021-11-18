@@ -42,7 +42,6 @@
 					    </div>
                         <v-card-text class="pa-2 pb-3 pt-1">
                             <v-row class="pa-0 ma-0">
-                              
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划幢号" disabled  v-model="zmx.lh" auto-grow clearable></bit-input></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢规划坐落" disabled v-model="zmx.zl" auto-grow clearable></bit-input></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="建设工程规划许可证号" disabled  v-model="zmx.ghxkzh" clearable></bit-input></v-col>
@@ -57,21 +56,21 @@
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划地上层数" disabled v-model="zmx.dscs"  clearable auto-grow ></bit-input></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划地下层数" disabled v-model="zmx.dxcs" clearable auto-grow ></bit-input></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅物业类型" disabled v-model="zmx.wylx" :items="$selectList.cqwylx" item-text="dickey" item-value="dicvalue" clearable auto-grow ></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划用途" disabled v-model='zmx.jzwjbyt'  ></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本幢总建筑面积" disabled :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" v-model="zmx.jzmj"  clearable auto-grow></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅面积"  disabled v-model="zmx.zzmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="规划用途" clearable :rules="formRules.NOEmpty"  @change="selectchange" :required="true" :items="$selectList.cqfwghyt" item-text="dickey" item-value="dicvalue" :disabled='!canEdit' v-model='zmx.jzwjbyt'  ></bit-select></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本幢总建筑面积"  disabled  suffix="㎡" maxlength="10" v-model="zmx.jzmj"  clearable auto-grow></bit-input></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅面积"  disabled v-model="zmx.zzmj"  suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
                                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅数量" suffix="套数" disabled v-model="zmx.zzts" :rules="validateRules.mjRulesCanNull"  maxlength="10"  clearable></bit-input></v-col> -->
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中商业面积" disabled v-model="zmx.symj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" clearable></bit-input></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中商业面积" disabled v-model="zmx.symj"  suffix="㎡" maxlength="10" clearable></bit-input></v-col>
                                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中商业数量" disabled suffix="套数"  v-model="zmx.syjs" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>  -->
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中办公面积" disabled v-model="zmx.bgmj" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中办公面积" disabled v-model="zmx.bgmj" suffix="㎡"  maxlength="10"  clearable></bit-input></v-col>
                                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中办公数量" suffix="套数" disabled v-model="zmx.bgjs" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col> -->
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中停车位面积" disabled v-model="zmx.cwmj" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中停车位面积" disabled v-model="zmx.cwmj" suffix="㎡"  maxlength="10"  clearable></bit-input></v-col>
                                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中普通停车位(汽车)数量" suffix="个" disabled v-model="zmx.cwgs" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中人防停车位(汽车)数量" suffix="个" disabled v-model="zmx.rfcwgs" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col> -->
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中其他面积" disabled v-model="zmx.qtmj" suffix="㎡" :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中其他面积" disabled v-model="zmx.qtmj" suffix="㎡"  maxlength="10"  clearable></bit-input></v-col>
                                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中其他数量	" disabled v-model="zmx.qtsl" suffix="个"  :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>  -->
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划物业服务用房位置	" disabled v-model="zmx.wyyfzl"   :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col> 
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划物业服务用房面积	" disabled v-model="zmx.wyyfmj" suffix="㎡"   :rules="validateRules.mjRulesCanNull" maxlength="10"  clearable></bit-input></v-col>  
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划物业服务用房位置	" disabled v-model="zmx.wyyfzl"  maxlength="10"  clearable></bit-input></v-col> 
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划物业服务用房面积	" disabled v-model="zmx.wyyfmj" suffix="㎡"    maxlength="10"  clearable></bit-input></v-col>  
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-select label="是否数字化建造试点" disabled  v-model='zmx.sfszhjzsd'  :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"   clearable></bit-select>
                                 </v-col>
@@ -147,7 +146,14 @@ export default {
             console.log(index)
             this.data.jd_f.zhlist.splice(index,1)
             this.$forceUpdate();
-        }
+        },
+        selectchange(){
+            console.log('aaa')
+            this.$emit('changezh')
+        },
+        validate() {
+			return this.$refs.form_xsfa.validate();
+		},
     },
     data() {
 		return {
