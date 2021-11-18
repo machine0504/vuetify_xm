@@ -8,7 +8,12 @@
         </div>
         <div class='xuanfu-content'>
             <!-- 拖曳放大缩小盒子 -->
-            <div class='move-div-left'  @mousedown.stop="moreContent"></div>
+            <div class='move-div-left'  @mousedown.stop="moreContent">
+               
+                 <v-icon dark>
+                           mdi-arrow-all
+                        </v-icon>
+            </div>
 
             <div class='xuanfu-content-left'>
                 <div class='img-arr' v-for='(img,index) in imgArr' :key="index+'img'" >
@@ -56,20 +61,16 @@
                     </v-btn>
                 </div>
 
-                 <div v-if="showimgOrPDF=='img'" class='mdi-button' >
-                    <v-btn class="mx-2" fab dark small color="primary" @click='rightimg'>
-                        <v-icon dark>
-                         mdi-arrow-right
-                        </v-icon>
-                    </v-btn>
+                 <div v-if="showimgOrPDF=='img'" class='mdi-button'  @click='rightimg'>
+                    <div class='button-div'>
+                        <img :src='img[1]' />
+                    </div>
                 </div>
 
                  <div v-if="showimgOrPDF=='img'" class='plus-button-tt' @click='leftimg'>
-                    <v-btn class="mx-2" fab dark small color="primary">
-                        <v-icon dark>
-                            mdi-arrow-left
-                        </v-icon>
-                    </v-btn>
+                    <div class='button-div'>
+                        <img :src='img[0]' />
+                    </div>
                 </div>
 
                 
@@ -92,6 +93,8 @@
 <script>
 import Pdfh5 from 'pdfh5';
 import axios from 'axios';
+import left from '../../assets/leftdown.png'
+import right from '../../assets/rightdown.png'
 export default {
     name:'xuanfukuang',
     props:{
@@ -132,6 +135,8 @@ export default {
 
             offHight:500,
             offWidth:500,
+
+            img:[left,right]
         }
     },
     methods:{
@@ -362,16 +367,22 @@ export default {
         border-color: #eee;
         box-shadow: 1px 1px 4px rgb(0 0 0 / 8%);
         background-color: #FAFAFA;
+     
     }
     .move-div-left{
         position: absolute;
-        right: -10px;
-        top: calc(50% - 10px);
-        height: 20px;
-        width: 20px;
+        right: -15px;
+        top: calc(50% - 15px);
+        height: 30px;
+        width: 30px;
         cursor: pointer;
-        background: red;
+        border-radius: 50%;
         z-index:20;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+         background-color: #1976d2;
+            box-shadow: 0px 3px 5px -1px rgb(0 0 0 / 20%), 0px 6px 10px 0px rgb(0 0 0 / 14%), 0px 1px 18px 0px rgb(0 0 0 / 12%);
     }
 
     .xuanfu-title{
@@ -461,7 +472,8 @@ export default {
             top:calc(50% - 150px)  ;
             width: 300px;
             height: 300px;
-            transform:   rotate(0deg);
+            transform: rotate(0deg);
+            transition: All 0.4s ease-in-out;
             img{
              width: 100%;
              height: 100%;
@@ -508,12 +520,32 @@ export default {
         right: 80px;
         top: 10px;
         z-index:2000;
+          .button-div{
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #1976d2;
+            box-shadow: 0px 3px 5px -1px rgb(0 0 0 / 20%), 0px 6px 10px 0px rgb(0 0 0 / 14%), 0px 1px 18px 0px rgb(0 0 0 / 12%);
+        }
     }
     .plus-button-tt{
         position: absolute;
         left: 80px !important;
         top: 10px !important;
         z-index:2000;
+          .button-div{
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #1976d2;
+            box-shadow: 0px 3px 5px -1px rgb(0 0 0 / 20%), 0px 6px 10px 0px rgb(0 0 0 / 14%), 0px 1px 18px 0px rgb(0 0 0 / 12%);
+        }
     }
     
 </style>
