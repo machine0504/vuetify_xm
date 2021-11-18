@@ -68,7 +68,7 @@
 										</template>
 									</v-col>
 								</template>
-								<template v-if="yd_gr_data.length>0&&confirm.isYD=='是'||isStaff=='是'||isJJr=='是'">
+								<template v-if="yd_gr_data.length>0&&confirm.isYD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
 											:disabled="!canEdit()"
@@ -104,7 +104,7 @@
 										></bit-input>
 									</v-col>
 								</template>
-								<template v-if="jd_gr_data.length>0&&confirm.isJD=='是'||isStaff=='是'||isJJr=='是'">
+								<template v-if="jd_gr_data.length>0&&confirm.isJD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
 											:disabled="!(canEditJD()||canEdit())"
