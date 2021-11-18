@@ -399,7 +399,7 @@ export default {
                             }
                             else{
                                 let items = JSON.parse(localStorage.getItem("tempSelectList"))[zd.sm.zd]
-                                if(zd.sm.zd=='boolean'||zd.zdzwmc=='土地用途'||zd.zdzwmc=='楼幢类型'||zd.zdzwmc=='建筑结构'){
+                                if(zd.sm.zd=='boolean'||zd.zdzwmc=='土地用途'||zd.zdzwmc=='楼幢类型'||zd.zdzwmc=='建筑结构'||zd.zdzwmc=='规划用途'){
                                 zd.sm.items = items
                                 }else{
                                 items.unshift({dickey: "无",dicvalue:'无'})
@@ -741,14 +741,12 @@ export default {
         },
         //监听输入框数据
         watchMoneyInput($event, fenzu_index,zd){
-             console.log('ceshibbb')
             if(!this.saveTime){
                 this.saveTime = setTimeout(() => {
-                    console.log(1)
                     saveInfo(this.data,this.tabArr);
                     localStorage.setItem('noSaveInfo',JSON.stringify(this.data))
                     this.saveTime = null
-                }, 30000);
+                }, 60000);
             }
             
             //监听装配率
@@ -920,7 +918,7 @@ export default {
          },
         //监听片区点击事件
         selectchange(zd,fenzu_index){
-            console.log('ceshiaaa')
+            
             if(zd.zdzwmc=='片区'){
                 this.pianqu.forEach(item=>{
                 if(item.key==zd.modelVal){
