@@ -919,15 +919,6 @@ export default {
          },
         //监听片区点击事件
         selectchange(zd,fenzu_index){
-            if(!this.saveTime){
-                this.saveTime = setTimeout(() => {
-                    console.log(2)
-                    saveInfo(this.data,this.tabArr);
-                    localStorage.setItem('noSaveInfo',JSON.stringify(this.data))
-                    this.saveTime = null
-                }, 30000);
-            }
-
             if(zd.zdzwmc=='片区'){
                 this.pianqu.forEach(item=>{
                 if(item.key==zd.modelVal){
