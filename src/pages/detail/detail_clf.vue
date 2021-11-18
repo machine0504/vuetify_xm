@@ -18,6 +18,20 @@
 			v-if="!qianZiScan"
 		  >
 			<!-- 2020-12-22 最新排序 -->
+			<!-- 业务 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-for="(sort, index) in pageConfig.sort">
+					<template v-if="sort.module == 'hd'">
+						<v-tab :href="`#tab_hd_${index}`" :key="'index_hd' + index">
+							<span>{{configName.group_hd_name}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_hd_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_hd_${index}`" :key="'index_hd' + index">
+							<hd2 notitle :ref="`tab_hd_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></hd2>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
 			<!-- 已登房 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
@@ -60,20 +74,6 @@
 						</v-tab>
 						<v-tab-item :value="`tab_yd_ql_${index}`" :key="'index_yd_ql' + index">
 							<ydQl2 notitle :ref="`tab_yd_ql_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydQl2>
-						</v-tab-item>
-					</template>
-				</template>
-			</template>
-			<!-- 业务 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'hd'">
-						<v-tab :href="`#tab_hd_${index}`" :key="'index_hd' + index">
-							<span>{{configName.group_hd_name}}</span>
-							<span class="bit-hidden">{{initTabFn(`tab_hd_${index}`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_hd_${index}`" :key="'index_hd' + index">
-							<hd2 notitle :ref="`tab_hd_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></hd2>
 						</v-tab-item>
 					</template>
 				</template>
@@ -394,7 +394,9 @@ export default {
 			await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh, ywxlxh).then(async res => {
 				if (res.sort.length > 0) {
 					this.pageConfig = res;
+					console.log(125452,res)
 					this.configName = this.$bit.returnConfigNameFn(this.pageConfig,this.ywdy.hddy);
+					console.log(1111,this.configName)
 					if (callback) {
 						callback();
 					}

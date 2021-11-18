@@ -1,6 +1,6 @@
 <template>
-  <div style="width: 100%;height: 100%;padding: 0px; overflow: hidden;" v-if="allurl">
-    <iframe :src="allurl" frameborder="0" width="100%" height="100%" scrolling="no"></iframe>
+  <div style="height: 100%;padding: 0px;" v-if="allurl">
+    <iframe :src="allurl" frameborder="0" width="100%" height="100%" ></iframe>
   </div>
 </template>
 <script>
