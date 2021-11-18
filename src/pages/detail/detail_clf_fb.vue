@@ -601,9 +601,9 @@ export default {
 							color: '#FF9652',
 							fn: async () => {
 								this.$loading.show()
-								this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(res=>{
-									this.flowId = res.flowId
-									if(res.isFinish||!res.isJumpOther){
+								//this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.$route.query.ywbh}).then(res=>{
+									//this.flowId = res.flowId
+									//if(res.isFinish||!res.isJumpOther){
                                         this.$api.submitData({
 										ywbh: this.$route.query.ywbh,
 										yijian: '同意',
@@ -617,19 +617,19 @@ export default {
 											//this.initqianziPDF()
 											this.$loading.hide()
 											this.tab = 'tab_fj_1'
-									    })
-									}else{
-										this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.$route.query.ywbh,flowId:this.flowId}).then(res=>{
-											let shareConfig={
-													config1: `前往签字确认页面:`,
-													config2: '房源发布',
-													config11: '业务编号:',
-													config22: this.$route.query.ywbh,
-													config3: `请权利人使用APP应用扫描此二维码`
-													}
-											this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.$route.query.ywbh}`,false)
-										})
-									}
+									    //})
+									// }else{
+									// 	this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.$route.query.ywbh,flowId:this.flowId}).then(res=>{
+									// 		let shareConfig={
+									// 				config1: `前往签字确认页面:`,
+									// 				config2: '房源发布',
+									// 				config11: '业务编号:',
+									// 				config22: this.$route.query.ywbh,
+									// 				config3: `请权利人使用APP应用扫描此二维码`
+									// 				}
+									// 		this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.$route.query.ywbh}`,false)
+									// 	})
+									// }
                                     
 								})
 								
@@ -662,7 +662,6 @@ export default {
 										color: '#FF9652',
 										fn: async () => {
 											// if(this.$bit.deviceType=='PC'){
-												
 											// 	this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
 											// 	this.qianZiScan=true
 											// 	this.signType=1
