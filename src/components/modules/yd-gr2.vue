@@ -220,7 +220,7 @@
 					</template>
 				</template>
 				<!-- 债务人 -->
-				<template>
+				<template v-if="data.yd_gr.length > 0 && ywdy.hddy.hdczqllb=='抵押权'">
 					<div class="modules-div" v-show="!scanShow">
 						<div class="bit-title" v-if="!notitle">
 							<bit-title title="债务人">
