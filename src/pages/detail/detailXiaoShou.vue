@@ -268,6 +268,8 @@ export default {
             fwlxArr:[],
 
 			cqfwlx:[],
+
+			cafwlxshow:false,
 		}
 	},
 	async mounted(){
@@ -276,11 +278,14 @@ export default {
 		this.$loading.show();
         this.ywbh = this.$route.query.ywbh
 		try{
+
             let cqfwghyt = JSON.parse(localStorage.getItem('tempSelectList')).cqfwghyt
 			this.cqfwlx = cqfwghyt.map(item=>{
 			    return item.dickey
 			})
-		}catch(e){}
+		}catch(e){
+
+		}
 	   
 	
 		await this.getYwdy()
@@ -376,7 +381,7 @@ export default {
 						this.ywData.jd_f.xmtdcrj = (this.ywData.jd_f.lmdj *10000) * (this.ywData.jd_f.jzmj*10000)/10000/10000
 					}
 
-				    
+				    //以前规划用途没有字典添加兼容模式  如果规划用途全是标准的字典值
 				    this.ifShow = false
 					this.$loading.hide()
 					reslove()
