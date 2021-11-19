@@ -328,10 +328,10 @@ export default {
 				//资规发起 不初始赋值
 				console.log('初始化...');
 				this.pageData.currPageNo = 1;
-				this.searchData.grqch = '俞帅';
-				this.searchData.zjhm = '320704198805101517';
-				this.searchData.hdjdydm = '320703003001GB03086F00040085';
-				this.listData = [];
+				// this.searchData.grqch = '俞帅';
+				// this.searchData.zjhm = '320704198805101517';
+				// this.searchData.hdjdydm = '320703003001GB03086F00040085';
+				// this.listData = [];
 				await this.getYwdyFn(async () => {
 					this.headerFn();
 					this.isLoad = false;
