@@ -62,7 +62,7 @@
 			</div>
 			<!-- 幢 -->
 			<div class="pa-2 paddingbox" v-show="Step == 4">
-				<zhuang ref='zhuangvalue' :ywbh="ywbh" :ywdy="ywdy" @changezh='zhuangchangge' :data="ywData" :canEdit='canEdit'></zhuang>
+				<zhuang ref='zhuangvalue' :ywbh="ywbh" :ywdy="ywdy"  :data="ywData" :canEdit='canEdit'></zhuang>
 			</div>
 			<!-- 进度 -->
 			<div class="pa-2 paddingbox" v-show="Step == 5">
@@ -78,7 +78,7 @@
 			 </div>
 			<!-- 6.销售计划 -->
 			<div class="pa-4 paddingbox" v-show="Step == 8">
-				<cqxsfa ref="xiaoshou" :zhuangfwlxArr='fwlxArr' :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @zhdjdydm='zhuangadd' @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
+				<cqxsfa ref="xiaoshou" :zhuangfwlxObj='cafwlxshow' :zhuangfwlxArr='fwlxArr' :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @zhdjdydm='zhuangadd' @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
 			</div>
 
 			<!-- 7.抵押 -->
@@ -93,7 +93,7 @@
 
 			<!-- 9.物业服务 -->
 			<div class="pa-4 paddingbox" v-show="Step == 11">
-				<wuyefuwu ref='wuyefuwu' :zhuangfwlxArr='fwlxArr' :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData" :wyfwqy='wyfwqy' :wybabm='wybabm' :wyxpqy='wyxpqy' ></wuyefuwu>
+				<wuyefuwu ref='wuyefuwu' :zhuangfwlxObj='cafwlxshow' :zhuangfwlxArr='fwlxArr' :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData" :wyfwqy='wyfwqy' :wybabm='wybabm' :wyxpqy='wyxpqy' ></wuyefuwu>
 			</div>
 
 
@@ -382,6 +382,11 @@ export default {
 					}
 
 				    //以前规划用途没有字典添加兼容模式  如果规划用途全是标准的字典值
+					this.ywData.jd_f.zhlist.forEach(zh=>{
+						if(this.cqfwlx.indexOf(zh.jzwjbyt)<0){
+							this.cafwlxshow = true
+						}
+					})
 				    this.ifShow = false
 					this.$loading.hide()
 					reslove()
@@ -538,19 +543,6 @@ export default {
 
         //提交给签章人员
 		async SubmitQianZhang(){
-			let zhuang = true
-			this.ywData.jd_f.zhlist.forEach(zh=>{
-				console.log(zh.jzwjbyt)
-				if(this.cqfwlx.indexOf(zh.jzwjbyt)<0){
-					zhuang = false
-				}
-			})
-			if(!zhuang){
-				this.$message.error('请先将幢页签下规划用途填写标准')
-				this.$loading.hide()
-				this.Step = 4
-				return false
-			}
 			if(this.checkbox==false){
 				this.Step = 12
 				this.$message.error('请先同意预售行为承诺')
@@ -589,18 +581,6 @@ export default {
 
 		//提交管理部门
 		async submitFn(){
-			let zhuang = true
-			this.ywData.jd_f.zhlist.forEach(zh=>{
-				if(this.cqfwlx.indexOf(zh.jzwjbyt)<0){
-					zhuang = false
-				}
-			})
-			if(zhuang){
-				this.$message.error('请先将幢页签下规划用途填写标准')
-				this.$loading.hide()
-				this.Step = 4
-				return false
-			}
 			if(!this.$refs.wuyefuwu.validate()){
                 this.$message.error('请将物业服务相关信息填写完成')
 				this.$loading.hide()
@@ -859,20 +839,7 @@ export default {
 			}
 		},
 
-		zhuangchangge(){
-			this.fwlxArr = []
-			this.ywData.jd_f.zhlist.forEach(zh=>{
-				if(this.fwlxArr.indexOf(zh.jzwjbyt)<0){
-					if(zh.jzwjbyt=='办公用房'||zh.jzwjbyt=='停车用房'||zh.jzwjbyt=='商业服务用房'||zh.jzwjbyt=='住宅'){
-						this.fwlxArr.push(zh.jzwjbyt=='办公用房')
-					}else{
-						this.fwlxArr.push('其他')
-					}
-				}
-			})
-			console.log(this.fwlxArr)
-			this.$forceUpdate();
-		}
+		
 	}
 }
 </script>
