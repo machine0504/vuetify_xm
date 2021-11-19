@@ -56,7 +56,7 @@
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划地上层数" disabled v-model="zmx.dscs"  clearable auto-grow ></bit-input></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划地下层数" disabled v-model="zmx.dxcs" clearable auto-grow ></bit-input></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅物业类型" disabled v-model="zmx.wylx" :items="$selectList.cqwylx" item-text="dickey" item-value="dicvalue" clearable auto-grow ></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="规划用途" clearable :rules="formRules.NOEmpty"  @change="selectchange" :required="true" :items="$selectList.cqfwghyt" item-text="dickey" item-value="dicvalue" :disabled='!canEdit' v-model='zmx.jzwjbyt'  ></bit-select></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="规划用途"   :items="$selectList.cqfwghyt" item-text="dickey" item-value="dicvalue" disabled v-model='zmx.jzwjbyt'  ></bit-input></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本幢总建筑面积"  disabled  suffix="㎡" maxlength="10" v-model="zmx.jzmj"  clearable auto-grow></bit-input></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅面积"  disabled v-model="zmx.zzmj"  suffix="㎡" maxlength="10"  clearable></bit-input></v-col>
                                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="其中住宅数量" suffix="套数" disabled v-model="zmx.zzts" :rules="validateRules.mjRulesCanNull"  maxlength="10"  clearable></bit-input></v-col> -->
@@ -147,10 +147,7 @@ export default {
             this.data.jd_f.zhlist.splice(index,1)
             this.$forceUpdate();
         },
-        selectchange(){
-            console.log('aaa')
-            this.$emit('changezh')
-        },
+        
         validate() {
 			return this.$refs.form_xsfa.validate();
 		},
