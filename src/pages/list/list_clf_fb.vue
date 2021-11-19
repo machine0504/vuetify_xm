@@ -274,12 +274,14 @@ export default {
 		//申请业务
 		async goApplyFn(item){
 			this.$loading.show()
-			let data = {ywxh: this.ywxh,houseArr: [item],...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}
+
+			//调用张凯的接口    但是不支持房源发布业务  
+			let data = {ywxh: 15991,houseArr: [item],...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:'存量房转移：网签资管备案|收款|登记新建'}}
 			//这里是调取老接口获取数据 拼装
 		    this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(res=>{
 				 this.$api.queryDetailData({ywbh:this.$route.query.ywbh}).then(rest=>{
-                     let objt = rest
-					 objt.yd_f = res.yd_f
+                    let objt = rest
+					objt.yd_f = res.yd_f
 					//多个房屋共有人
 					let weituo  = {
 							grlb: '委托人',
