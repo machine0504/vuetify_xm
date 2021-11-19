@@ -318,7 +318,11 @@ export default {
 
 					this.ywData.jd_f.zhlist.forEach(zh=>{
 						if(this.fwlxArr.indexOf(zh.jzwjbyt)<0){
-							this.fwlxArr.push(zh.jzwjbyt)
+							if(zh.jzwjbyt=='办公用房'||zh.jzwjbyt=='停车用房'||zh.jzwjbyt=='商业服务用房'||zh.jzwjbyt=='住宅'){
+                                this.fwlxArr.push(zh.jzwjbyt=='办公用房')
+							}else{
+                                this.fwlxArr.push('其他')
+							}
 						}
 					})
 					this.ywData.jd_gr.forEach(item=>{
@@ -854,7 +858,11 @@ export default {
 			this.fwlxArr = []
 			this.ywData.jd_f.zhlist.forEach(zh=>{
 				if(this.fwlxArr.indexOf(zh.jzwjbyt)<0){
-					this.fwlxArr.push(zh.jzwjbyt)
+					if(zh.jzwjbyt=='办公用房'||zh.jzwjbyt=='停车用房'||zh.jzwjbyt=='商业服务用房'||zh.jzwjbyt=='住宅'){
+						this.fwlxArr.push(zh.jzwjbyt=='办公用房')
+					}else{
+						this.fwlxArr.push('其他')
+					}
 				}
 			})
 			console.log(this.fwlxArr)
