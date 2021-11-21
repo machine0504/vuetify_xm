@@ -164,22 +164,27 @@ export let queryInfo =(data,listdata)=>{
                     }else if(ziduan.zdywmc=='jzwjbyt'){
                         try{
                             let cqfwyt = JSON.parse(localStorage.getItem('tempSelectList')).cqfwghyt
+                           
                             cqfwyt = cqfwyt.map(item=>{return item.dickey })
-                            let arr = obj[ziduan.zdywmc].split(',')
-
-                            let shifouzidian = true
-                            arr.forEach(item=>{
-                                if(cqfwyt.indexOf(item)<0){
-                                    shifouzidian = false
-                                }
-                            })
-                            if(shifouzidian){
-                                ziduan.modelVal =  arr
-                            }else{
-                                ziduan.xslx = 'input'
+                            console.log(cqfwyt)
+                            if(cqfwyt.indexOf(obj[ziduan.zdywmc])>=0){
                                 ziduan.modelVal = obj[ziduan.zdywmc]
+                            }else{
+                                let arr = obj[ziduan.zdywmc].split(',')
+                                let shifouzidian = true
+                                arr.forEach(item=>{
+                                    if(cqfwyt.indexOf(item)<0){
+                                        shifouzidian = false
+                                    }
+                                })
+                                if(shifouzidian){
+                                    ziduan.modelVal =  arr
+                                }else{
+                                    ziduan.xslx = 'input'
+                                    ziduan.modelVal = obj[ziduan.zdywmc]
+                                }
                             }
-                          
+                        
                         }catch(e){
                             ziduan.xslx = 'input'
                             ziduan.modelVal = obj[ziduan.zdywmc]
