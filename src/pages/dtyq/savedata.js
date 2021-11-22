@@ -163,12 +163,10 @@ export let queryInfo =(data,listdata)=>{
                         ziduan.modelVal = ''
                     }else if(ziduan.zdywmc=='jzwjbyt'){
                         if(obj[ziduan.zdywmc]==''||obj[ziduan.zdywmc]==null){
-                            
+
                         }else{
                             try{
-
                                 let cqfwyt = JSON.parse(localStorage.getItem('tempSelectList')).cqfwghyt
-                               
                                 cqfwyt = cqfwyt.map(item=>{return item.dickey })
                                 console.log(cqfwyt)
                                 if(cqfwyt.indexOf(obj[ziduan.zdywmc])>=0){
@@ -366,7 +364,7 @@ export let saveInfo = (data,listdata)=>{
                 let obj = {}
                 fz.ziduanList.forEach(zd=>{
                     if(zd.zdywmc=='jzwjbyt'){
-                        if(zd.modelVal.length>0&&Array.isArray(zd.modelVal)){
+                        if(zd.modelVal&&zd.modelVal!=''&&zd.modelVal.length>0&&Array.isArray(zd.modelVal)){
                             obj[zd.zdywmc] = ''
                             zd.modelVal.forEach(value=>{
                                 if(obj[zd.zdywmc]==''){
