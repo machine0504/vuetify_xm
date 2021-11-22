@@ -43,10 +43,10 @@
 						<v-col  cols="12" v-if='isChongQing' sm="12" md="6" lg="4">
 							<bit-input auto-grow label="企业名称" v-model="item.dwqch" disabled></bit-input>
 						</v-col>
-						<v-col   v-if='isChongQing' cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="项目名称" v-model="item.xmtgm" disabled></bit-input>
+						<v-col   v-if="isChongQing&&item.sjywmc!='单位管理'" cols="12" sm="12" md="6" lg="4">
+							<bit-input  auto-grow label="项目名称" v-model="item.xmtgm" disabled></bit-input>
 						</v-col>
-						<v-col   v-if='isChongQing' cols="12" sm="12" md="6" lg="4">
+						<v-col   v-if="isChongQing&&item.sjywmc!='单位管理'"  cols="12" sm="12" md="6" lg="4">
 							  <bit-select label="所属区域" disabled  v-model='item.hdjdydm' :items="chongqingqx" item-text="dickey" item-value="dicvalue"  clearable></bit-select>
 						</v-col>
 						
@@ -59,7 +59,7 @@
 						<v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
 						</v-col>
-						<v-col v-if="(item.llywmc.indexOf('预售许可') > -1)|| (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)" cols="12" sm="12" md="6" lg="4">
+						<v-col v-if="item.sjywmc!='单位管理'&&((item.llywmc.indexOf('预售许可') > -1)|| (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)|| (item.llywmc.indexOf('预售方案') > -1))" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="项目坐落" v-model="item.xmzl" disabled></bit-input>
 						</v-col>
 
