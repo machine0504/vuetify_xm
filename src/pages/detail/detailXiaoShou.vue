@@ -78,7 +78,7 @@
 			 </div>
 			<!-- 6.销售计划 -->
 			<div class="pa-4 paddingbox" v-show="Step == 8">
-				<cqxsfa ref="xiaoshou" :zhuangfwlxObj='cafwlxshow' :zhuangfwlxArr='fwlxArr' :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @zhdjdydm='zhuangadd' @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
+				<cqxsfa ref="xiaoshou" :zhuangfwlxObj='cafwlxshow' :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @zhdjdydm='zhuangadd' @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
 			</div>
 
 			<!-- 7.抵押 -->
@@ -93,7 +93,7 @@
 
 			<!-- 9.物业服务 -->
 			<div class="pa-4 paddingbox" v-show="Step == 11">
-				<wuyefuwu ref='wuyefuwu' :zhuangfwlxObj='cafwlxshow' :zhuangfwlxArr='fwlxArr' :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData" :wyfwqy='wyfwqy' :wybabm='wybabm' :wyxpqy='wyxpqy' ></wuyefuwu>
+				<wuyefuwu ref='wuyefuwu' :zhuangfwlxObj='cafwlxshow'  :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData" :wyfwqy='wyfwqy' :wybabm='wybabm' :wyxpqy='wyxpqy' ></wuyefuwu>
 			</div>
 
 
@@ -265,7 +265,7 @@ export default {
 
 			jiagehuishangcailiao:{},
  
-            fwlxArr:[],
+            
 
 			cqfwlx:[],
 
@@ -278,13 +278,12 @@ export default {
 		this.$loading.show();
         this.ywbh = this.$route.query.ywbh
 		try{
-
             let cqfwghyt = JSON.parse(localStorage.getItem('tempSelectList')).cqfwghyt
 			this.cqfwlx = cqfwghyt.map(item=>{
 			    return item.dickey
 			})
 		}catch(e){
-
+            
 		}
 	   
 	
@@ -320,16 +319,33 @@ export default {
 					let showfzr = false
 					let showfr = false
 					let showdlr = false
-
-					this.ywData.jd_f.zhlist.forEach(zh=>{
-						if(this.fwlxArr.indexOf(zh.jzwjbyt)<0){
-							if(zh.jzwjbyt=='办公用房'||zh.jzwjbyt=='停车用房'||zh.jzwjbyt=='商业服务用房'||zh.jzwjbyt=='住宅'){
-                                this.fwlxArr.push(zh.jzwjbyt=='办公用房')
+                    
+					//销售方式添加字典兼容模式
+					this.cafwlxshow = false
+					try{
+                        this.ywData.jd_f.zhlist.forEach(zh=>{
+							if(zh.jzwjbyt.indexOf(',')<0){
+                                if(this.cqfwlx.indexOf(zh.jzwjbyt)<0){
+									throw  "存在不标准的字典值输入"
+								}
 							}else{
-                                this.fwlxArr.push('其他')
+                                let cqfwyt = zh.jzwjbyt
+								cqfwyt = cqfwyt.split(',')
+								cqfwyt.forEach(item=>{
+									if(this.cqfwlx.indexOf(item)<0){
+										throw  "存在不标准的字典值输入"
+									}
+								})
 							}
-						}
-					})
+							
+						})
+					}catch(e){
+						console.log(e)
+						this.cafwlxshow = true
+					}
+					console.log(this.cafwlxshow)
+					
+				
 					this.ywData.jd_gr.forEach(item=>{
 						if(item.qllb=='所有权'&&item.js=='出让方'){
 							this.kaifaqiye = item
@@ -381,12 +397,8 @@ export default {
 						this.ywData.jd_f.xmtdcrj = (this.ywData.jd_f.lmdj *10000) * (this.ywData.jd_f.jzmj*10000)/10000/10000
 					}
 
-				    //以前规划用途没有字典添加兼容模式  如果规划用途全是标准的字典值
-					this.ywData.jd_f.zhlist.forEach(zh=>{
-						if(this.cqfwlx.indexOf(zh.jzwjbyt)<0){
-							this.cafwlxshow = true
-						}
-					})
+				    //以前规划用途没有字典   在这里添加兼容模式  如果规划用途全是标准的字典值就按照字典值筛选页面输入框
+					
 				    this.ifShow = false
 					this.$loading.hide()
 					reslove()

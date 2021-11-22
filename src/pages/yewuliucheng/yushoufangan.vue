@@ -120,7 +120,7 @@ export default {
             this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
                 this.$loading.hide()
                 res.total.forEach(item=>{
-                    if(item.wjmc=='拟预售楼盘土地及建筑物未抵押证明'){
+                    if(item.wjmc=='拟预售楼盘土地及建筑物未抵押证明（非必传资料）'){
                          this.imgSrcArr = item.uploadList
                     }
                 })
@@ -158,7 +158,7 @@ export default {
                     imgdata:valueUrl.split('base64,')[1],
                     sjly: "现场拍摄",
                     ywbh: that.ywbh,
-                    zjmc: "拟预售楼盘土地及建筑物未抵押证明",
+                    zjmc: "拟预售楼盘土地及建筑物未抵押证明（非必传资料）",
                     zjxh: 5572
                     }).then(res=>{
                         that.refresh()
