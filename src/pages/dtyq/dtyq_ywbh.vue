@@ -269,7 +269,7 @@ export default {
         };
 	},
 	async mounted() {
-       console.log('11-16.02版本')
+       console.log('11-22.01版本')
        this.$loading.show()
 	   this.ywbh = this.$route.query.ywbh
 	   this.ywxh = this.$route.query.ywxh
