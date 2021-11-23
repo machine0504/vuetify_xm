@@ -46,7 +46,7 @@ const session = {
 
 const storage = {
 	clear:()=>{
-		let notClearNames = ['lastCity','tempSelectList'];
+		let notClearNames = ['lastCity','tempSelectList','panduandfq'];
 		let notClearKeyValues = [];
 		for(let i = 0; notClearNames.length > i; i++){//取出不清空的对象名和值
 			let keyValue = {};
