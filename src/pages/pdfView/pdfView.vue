@@ -68,6 +68,9 @@ export default {
       pdfh5: null,
       allurl:'',
       dialog:false,
+
+      pdfDownUrl:'',
+      isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
     };
   },
   mounted() {
@@ -90,7 +93,8 @@ export default {
       this.allurl = decodeURIComponent(this.$route.query.pdfUrl);
       console.log(this.allurl)
 			console.log('合同预览123',this.allurl)
-      console.log(window.location.href)
+      this.pdfDownUrl = decodeURIComponent(this.$route.query.downloadurl);
+   
       // this.allurl = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
       axios.get(this.allurl, {
           responseType: 'arraybuffer'
@@ -171,10 +175,14 @@ export default {
               this.dialog = true;//使用复制链接的方法
             }
         }else {
+            let pdfViewer = document.querySelector('.pdfViewer')
+           
+             
             //pc端------------
-            if(this.$refs.pdfdiv.scrollHeight>100){
-                 axios.get(this.allurl, {
-                    responseType: 'arraybuffer'
+            if(pdfViewer.scrollHeight>100){
+              if(this.isChongQing){
+                axios.get(this.allurl, {
+                  responseType: 'arraybuffer'
                   }).then(res=>{
                     this.$loading.hide()
                     let blob = new Blob([res.data],{type: 'application/pdf;charset=UTF-8'})
@@ -185,6 +193,10 @@ export default {
                     link.click();               
                     window.URL.revokeObjectURL(link.href) //释放内存
                   })
+              }else{
+                window.open(this.pdfDownUrl);
+              }
+                 
             }else{
                  window.open(this.allurl);
             }

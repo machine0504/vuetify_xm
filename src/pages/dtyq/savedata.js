@@ -1,6 +1,7 @@
 
 
 import Vue from 'vue'
+import zd from '../../store/modules/ctt-yw/zd'
 export let dwgl =   ()=>{
     return new Promise((resolve,reject)=>{
         let grInfo =  JSON.parse(localStorage.getItem('_userinfo'))
@@ -160,7 +161,40 @@ export let queryInfo =(data,listdata)=>{
                 fz.ziduanList.forEach(ziduan=>{
                     if(obj[ziduan.zdywmc]=='幢虚拟坐落'){
                         ziduan.modelVal = ''
-                    }else{
+                    }else if(ziduan.zdywmc=='jzwjbyt'){
+                        if(obj[ziduan.zdywmc]==''||obj[ziduan.zdywmc]==null){
+
+                        }else{
+                            try{
+                                let cqfwyt = JSON.parse(localStorage.getItem('tempSelectList')).cqfwghyt
+                                cqfwyt = cqfwyt.map(item=>{return item.dickey })
+                                console.log(cqfwyt)
+                                if(cqfwyt.indexOf(obj[ziduan.zdywmc])>=0){
+                                    ziduan.modelVal = obj[ziduan.zdywmc]
+                                }else{
+                                    let arr = obj[ziduan.zdywmc].split(',')
+                                    let shifouzidian = true
+                                    arr.forEach(item=>{
+                                        if(cqfwyt.indexOf(item)<0){
+                                            shifouzidian = false
+                                        }
+                                    })
+                                    if(shifouzidian){
+                                        ziduan.modelVal =  arr
+                                    }else{
+                                        ziduan.xslx = 'input'
+                                        ziduan.modelVal = obj[ziduan.zdywmc]
+                                    }
+                                }
+                            
+                            }catch(e){
+                                ziduan.xslx = 'input'
+                                ziduan.modelVal = obj[ziduan.zdywmc]
+                            }
+                        }
+                        
+                    }
+                    else{
                         ziduan.modelVal = obj[ziduan.zdywmc]
                     }
                    
@@ -329,7 +363,23 @@ export let saveInfo = (data,listdata)=>{
             yq.fzxxList.forEach(fz=>{
                 let obj = {}
                 fz.ziduanList.forEach(zd=>{
-                    obj[zd.zdywmc]=zd.modelVal
+                    if(zd.zdywmc=='jzwjbyt'){
+                        if(zd.modelVal&&zd.modelVal!=''&&zd.modelVal.length>0&&Array.isArray(zd.modelVal)){
+                            obj[zd.zdywmc] = ''
+                            zd.modelVal.forEach(value=>{
+                                if(obj[zd.zdywmc]==''){
+                                    obj[zd.zdywmc]  = value
+                                }else{
+                                    obj[zd.zdywmc] =  obj[zd.zdywmc] + ','+ value
+                                } 
+                               
+                            })
+                        }else{
+                            obj[zd.zdywmc]=zd.modelVal
+                        }
+                    }else{
+                        obj[zd.zdywmc]=zd.modelVal
+                    }
                 })
                 obj.hlist = []
                 obj.hlist.push({zl:'房屋虚拟坐落',hdjdydm:'999999'})

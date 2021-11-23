@@ -104,6 +104,7 @@ export default {
             grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
 
             ShowTiJiao:true,
+            gxwjxh:''
         }
     },
     
@@ -120,8 +121,9 @@ export default {
             this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
                 this.$loading.hide()
                 res.total.forEach(item=>{
-                    if(item.wjmc=='拟预售楼盘土地及建筑物未抵押证明'){
+                    if(item.wjmc=='拟预售楼盘土地及建筑物未抵押证明（高新区必传）'){
                          this.imgSrcArr = item.uploadList
+                         this.gxwjxh = item.wjxh
                     }
                 })
                 this.$forceUpdate();
@@ -158,8 +160,8 @@ export default {
                     imgdata:valueUrl.split('base64,')[1],
                     sjly: "现场拍摄",
                     ywbh: that.ywbh,
-                    zjmc: "拟预售楼盘土地及建筑物未抵押证明",
-                    zjxh: 5572
+                    zjmc: "拟预售楼盘土地及建筑物未抵押证明（高新区必传）",
+                    zjxh: that.gxwjxh
                     }).then(res=>{
                         that.refresh()
                     })

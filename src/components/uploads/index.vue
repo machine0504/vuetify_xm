@@ -820,6 +820,9 @@ export default {
         pdfUrl: encodeURIComponent(
           window.baseConfig.baseUrl + `/file/download?id=${wjxh}`
         ),
+        downloadurl: encodeURIComponent(
+         item.zjlj
+        )
       });
     },
     //处理图片-缩略图
