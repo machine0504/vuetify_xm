@@ -175,8 +175,11 @@ export default {
               this.dialog = true;//使用复制链接的方法
             }
         }else {
+            let pdfViewer = document.querySelector('.pdfViewer')
+           
+             
             //pc端------------
-            if(this.$refs.pdfdiv.scrollHeight>100){
+            if(pdfViewer.scrollHeight>100){
               if(this.isChongQing){
                 axios.get(this.allurl, {
                   responseType: 'arraybuffer'
