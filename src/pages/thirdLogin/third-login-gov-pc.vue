@@ -5,7 +5,7 @@
             <div class='content'>
                 <div class='title-logo'>
                      <div class='logo-box'></div>
-                     <div class='title-boxtwo'></div>
+                     <div class='title-boxtwo' :class="{'dfq':isDFQ}"></div>
                 </div>
                
                 <div class='tab-button'>
@@ -174,7 +174,7 @@ export default {
             noteCodeText:"点击获取",
             uuid:"",
             code:'',
-            
+            isDFQ:false,
             activeindex:1,
             username:'',
             password:'',
@@ -481,6 +481,9 @@ html{
                background: url('../../assets/盐城字标.png')  ;
                float: left;
                margin-left: 5px;
+							 &.dfq{
+								 background: url('../../assets/盐城字标_大丰区.png')  ;
+							 }
           }
           .logo-box{
               width: 60px;
