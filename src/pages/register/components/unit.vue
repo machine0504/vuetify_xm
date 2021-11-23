@@ -282,7 +282,12 @@ export default {
                 this.$api.getGrInfo().then(async info=>{
                   info.userinfo.dqdwlb = info.dqdwlb[0].dwlb;
                   await this.$store.commit("userInfo/set", info);
-                  this.$router.push('/govlogin')
+                  let isdfq = localStorage.getItem('panduandfq')
+                  if(isdfq){
+                    this.$router.push('/govlogin?dfq=true');
+                  }else{
+                    this.$router.push('/govlogin');
+                  }
                 })
               }else{
                 this.$router.push({

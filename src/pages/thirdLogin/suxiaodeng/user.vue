@@ -4,8 +4,12 @@
 			<div class="box">
 				<div class="icon" @click="exit"></div>
 				<div class="title" @click="exit">
-					<div class="two">
+					<div class="two" v-if='!isdfq'>
 						盐城市不动产登记网上“一窗办事”平台
+						<span></span>
+					</div>
+					<div class="two" v-else>
+						大丰区不动产登记网上“一窗办事”平台
 						<span></span>
 					</div>
 				</div>
@@ -293,6 +297,8 @@ export default {
 			 lcArr:['受理','交款','审批'],
 
 			isFirstImg: true,
+
+			isdfq:false
 			
 		};
 	},
@@ -302,6 +308,17 @@ export default {
 			this.$confirm('请先填写登录信息', [{ text: '确定' }]);
 			this.$router.push('/govlogin');
 		}
+		try {
+			console.log(localStorage.getItem('panduandfq'))
+			if(localStorage.getItem('panduandfq')){
+				this.isdfq = true
+			}else{
+				this.isdfq = false
+			}
+		} catch (error) {
+			this.isdfq = false
+		}
+		
 	
 	},
 	async mounted() {
@@ -357,13 +374,20 @@ export default {
 					onPress: () => {
 						//清除后台token
 						this.$http.get('/sys/login/logout').then(res => {
+							
 							let deviceNo = localStorage.getItem('deviceNo');
 							let deviceType = localStorage.getItem('deviceType');
 							this.$bit.storage.clear();
 							this.$bit.session.clear();
 							localStorage.setItem('deviceNo', deviceNo);
 							localStorage.setItem('deviceType', deviceType);
-							this.$router.push('/govlogin');
+							let isdfq = localStorage.getItem('panduandfq')
+							if(isdfq){
+                                this.$router.push('/govlogin?dfq=true');
+							}else{
+                                 this.$router.push('/govlogin');
+							}
+							
 							this.userInfo = null;
 						});
 					}
