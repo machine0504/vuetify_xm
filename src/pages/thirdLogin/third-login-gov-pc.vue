@@ -194,6 +194,17 @@ export default {
     },
     async mounted(){
          this.dqCity = window.baseConfig.versionType
+         //先判断是否通过大丰区的路由进入页面
+         if(this.$route.query.dfq){
+            localStorage.setItem('panduandfq',true)
+            this.isDFQ = true
+        }else{
+            localStorage.setItem('panduandfq',false)
+            this.isDFQ = false
+        }
+       
+        
+        
          if(this.$route.query.suxiaodeng){
              this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
          }

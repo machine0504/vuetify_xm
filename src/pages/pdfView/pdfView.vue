@@ -176,8 +176,6 @@ export default {
             }
         }else {
             let pdfViewer = document.querySelector('.pdfViewer')
-           
-             
             //pc端------------
             if(pdfViewer.scrollHeight>100){
               if(this.isChongQing){
