@@ -236,6 +236,7 @@ export let queryInfo =(data,listdata)=>{
                     })
                 }
                 if(fz.sm.suoshu=='zhlist'){
+                    //11-24 停车用房的情况下字段名称改为已建地下层数
                     // let shifouxiugai = false
                     // if(data.jd_f.zhlist[number].jzwjbyt=='停车用房'){
                     //     shifouxiugai = true
