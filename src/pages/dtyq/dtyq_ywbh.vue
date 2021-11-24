@@ -538,7 +538,7 @@ export default {
                         color: "#FF9652",
                         fn: async () => {
                             if(!this.$refs.form_dtyq.validate()){
-                                this.$message.error('请将信息填写完整')
+                                this.dtyqziduan()
                                 return false
                             }
                             let fujianBoolean = await this.validatefile()
@@ -1295,7 +1295,7 @@ export default {
         async submitFn() {
             this.dingge = false
             if(!this.$refs.form_dtyq.validate()){
-                this.$message.error('请将信息填写完整')
+                this.dtyqziduan()
                 return false
             }
             let fujianBoolean = await this.validatefile()
@@ -1335,7 +1335,7 @@ export default {
         async submitFnNoSign(){
             this.dingge = false
             if(!this.$refs.form_dtyq.validate()){
-                this.$message.error('请将信息填写完整')
+               this.dtyqziduan()
                 return false
             }
              //验证附件是否上传完毕
@@ -1481,6 +1481,23 @@ export default {
             ])
         },
 
+        dtyqziduan(){
+            let weitianxie = ''
+            this.tabArr.forEach(yq=>{
+                yq.fzxxList.forEach(fz=>{
+                    if(fz.fzmc!='宗地规划方案'){
+                        fz.ziduanList.forEach(zd=>{
+                            if(zd.sm.rules!=undefined){
+                                if(zd.modelVal==''||zd.modelVal==null||zd.modelVal==undefined){
+                                    weitianxie = weitianxie + ' ' + zd.zdzwmc
+                                }
+                            }
+                        })
+                    }
+                })
+            })
+            this.$message.error(`请将${weitianxie}信息填写完整`)
+        }
         
        
         

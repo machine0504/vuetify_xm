@@ -236,11 +236,19 @@ export let queryInfo =(data,listdata)=>{
                     })
                 }
                 if(fz.sm.suoshu=='zhlist'){
+                    // let shifouxiugai = false
+                    // if(data.jd_f.zhlist[number].jzwjbyt=='停车用房'){
+                    //     shifouxiugai = true
+                    // }
                     fz.ziduanList.forEach(ziduan=>{
+                        // if(ziduan.zdzwmc=='已建地上层数'){
+                        //     if(shifouxiugai){
+                        //         ziduan.zdzwmc = '已建地下层数'
+                        //     }
+                        // }
                         ziduan.modelVal = data.jd_f.zhlist[number][ziduan.zdywmc]
                     })
                     number= number+1
-                    
                 }
                 
             })
