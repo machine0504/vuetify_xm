@@ -103,7 +103,6 @@
                                             </template>
                                             <template v-if="zd.xslx == 'date'">
                                             <bit-date
-                                               
                                                 :label="zd.zdzwmc"
                                                 auto-grow
                                                 v-model="zd.modelVal"
@@ -130,6 +129,21 @@
                                                 :required='zd.sm.required'
                                                 :noDefault='true'
                                             ></bit-select>
+                                            </template>
+                                            <template  v-if="zd.xslx == 'mselect'">
+                                                 <v-select
+                                                :class="{ 'bit-required-dtyq': zd.sm.required }"
+                                                :label="zd.zdzwmc"
+                                                v-model="zd.modelVal"
+                                                :rules="formRules[zd.sm.rules]"
+                                                :clearable="zd.sm.clearable"
+                                                :disabled="zd.sm.disabled"
+                                                :items="zd.sm.items"
+                                                :itemText="zd.sm.itemText"
+                                                :itemValue="zd.sm.itemValue"
+                                                :noDefault='true'
+                                                :multiple = 'true'
+                                            ></v-select>
                                             </template>
                                         </v-col>
                                         <v-col
@@ -255,7 +269,7 @@ export default {
         };
 	},
 	async mounted() {
-       console.log('11-16.02版本')
+       console.log('11-22.02版本')
        this.$loading.show()
 	   this.ywbh = this.$route.query.ywbh
 	   this.ywxh = this.$route.query.ywxh
@@ -1563,4 +1577,16 @@ export default {
     background: #fff;
     z-index:500;
 }
+.bit-required-dtyq{
+    color: #ff5252 !important;
+    font-weight: 700;
+	label{
+        padding-bottom: 4px;
+    }
+  
+}
+::v-deep.v-text-field .v-label{
+    color: #ff5252 !important;
+}
+
 </style>

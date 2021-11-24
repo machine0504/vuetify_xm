@@ -5,7 +5,7 @@
             <div class='content'>
                 <div class='title-logo'>
                      <div class='logo-box'></div>
-                     <div class='title-boxtwo'></div>
+                     <div class='title-boxtwo' :class="{'dfq':isDFQ}"></div>
                 </div>
                
                 <div class='tab-button'>
@@ -174,7 +174,7 @@ export default {
             noteCodeText:"点击获取",
             uuid:"",
             code:'',
-            
+            isDFQ:false,
             activeindex:1,
             username:'',
             password:'',
@@ -194,6 +194,17 @@ export default {
     },
     async mounted(){
          this.dqCity = window.baseConfig.versionType
+         //先判断是否通过大丰区的路由进入页面
+         if(this.$route.query.dfq){
+            localStorage.setItem('panduandfq',true)
+            this.isDFQ = true
+        }else{
+            localStorage.setItem('panduandfq',false)
+            this.isDFQ = false
+        }
+       
+        
+        
          if(this.$route.query.suxiaodeng){
              this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
          }
@@ -481,6 +492,9 @@ html{
                background: url('../../assets/盐城字标.png')  ;
                float: left;
                margin-left: 5px;
+							 &.dfq{
+								 background: url('../../assets/盐城字标_大丰区.png')  ;
+							 }
           }
           .logo-box{
               width: 60px;

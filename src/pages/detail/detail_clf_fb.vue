@@ -496,6 +496,7 @@ export default {
 					 this.infoObj = res
 					 this.userInfo = []
 					 let churangren =[]
+					 console.log(JSON.stringify(res))
 					 try{
 						 var ishowPage = false
                          this.infoObj.yd_gr.forEach(item=>{

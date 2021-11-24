@@ -12,7 +12,9 @@
                         </div>
                         <div class='text2'>{{titelObj.titelTextOneitemtwo}}</div>
                     </div> -->
-                    <div class='two'>盐城市不动产登记网上“一窗办事”平台
+                    <div class='two' v-if='!dfq'>盐城市不动产登记网上“一窗办事”平台
+                    <span></span></div>
+                      <div class='two' v-else>大丰区不动产登记网上“一窗办事”平台
                     <span></span></div>
                 </div>
                 <div class='back-button' @click='exit'><div class='img'></div>返回网站首页</div>
@@ -28,6 +30,11 @@
 <script>
 export default {
     name:"suxiaodengtab",
+    data(){
+        return {
+            dfq:localStorage.getItem('panduandfq')
+        }
+    },
     methods:{
        
         exit(){
@@ -50,7 +57,12 @@ export default {
         exitLogin(){
         if(!localStorage.getItem('isLogin')){
           this.$confirm('请先填写登录信息', [{ text: '确定' }]);
-          this.$router.push('/govlogin')
+          let isdfq = localStorage.getItem('panduandfq')
+            if(isdfq){
+                this.$router.push('/govlogin?dfq=true');
+            }else{
+                    this.$router.push('/govlogin');
+            }
         }else{
             this.$confirm("确定要退出登录", [
         {
@@ -69,7 +81,12 @@ export default {
               this.$bit.session.clear();
               localStorage.setItem("deviceNo", deviceNo);
               localStorage.setItem("deviceType", deviceType);
-              this.$router.push("/govlogin");
+              let isdfq = localStorage.getItem('panduandfq')
+              if(isdfq){
+                this.$router.push('/govlogin?dfq=true');
+              }else{
+                    this.$router.push('/govlogin');
+              }
             });
           },
         },

@@ -62,7 +62,7 @@
 			</div>
 			<!-- 幢 -->
 			<div class="pa-2 paddingbox" v-show="Step == 4">
-				<zhuang ref='zhuangvalue' :ywbh="ywbh" :ywdy="ywdy" @changezh='zhuangchangge' :data="ywData" :canEdit='canEdit'></zhuang>
+				<zhuang ref='zhuangvalue' :ywbh="ywbh" :ywdy="ywdy"  :data="ywData" :canEdit='canEdit'></zhuang>
 			</div>
 			<!-- 进度 -->
 			<div class="pa-2 paddingbox" v-show="Step == 5">
@@ -78,7 +78,7 @@
 			 </div>
 			<!-- 6.销售计划 -->
 			<div class="pa-4 paddingbox" v-show="Step == 8">
-				<cqxsfa ref="xiaoshou" :zhuangfwlxArr='fwlxArr' :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @zhdjdydm='zhuangadd' @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
+				<cqxsfa ref="xiaoshou" :zhuangfwlxObj='cafwlxshow' :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @zhdjdydm='zhuangadd' @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
 			</div>
 
 			<!-- 7.抵押 -->
@@ -93,7 +93,7 @@
 
 			<!-- 9.物业服务 -->
 			<div class="pa-4 paddingbox" v-show="Step == 11">
-				<wuyefuwu ref='wuyefuwu' :zhuangfwlxArr='fwlxArr' :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData" :wyfwqy='wyfwqy' :wybabm='wybabm' :wyxpqy='wyxpqy' ></wuyefuwu>
+				<wuyefuwu ref='wuyefuwu' :zhuangfwlxObj='cafwlxshow'  :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData" :wyfwqy='wyfwqy' :wybabm='wybabm' :wyxpqy='wyxpqy' ></wuyefuwu>
 			</div>
 
 
@@ -265,9 +265,11 @@ export default {
 
 			jiagehuishangcailiao:{},
  
-            fwlxArr:[],
+            
 
 			cqfwlx:[],
+
+			cafwlxshow:false,
 		}
 	},
 	async mounted(){
@@ -280,7 +282,9 @@ export default {
 			this.cqfwlx = cqfwghyt.map(item=>{
 			    return item.dickey
 			})
-		}catch(e){}
+		}catch(e){
+            
+		}
 	   
 	
 		await this.getYwdy()
@@ -315,12 +319,33 @@ export default {
 					let showfzr = false
 					let showfr = false
 					let showdlr = false
-
-					this.ywData.jd_f.zhlist.forEach(zh=>{
-						if(this.fwlxArr.indexOf(zh.jzwjbyt)<0){
-							this.fwlxArr.push(zh.jzwjbyt)
-						}
-					})
+                    
+					//销售方式添加字典兼容模式
+					this.cafwlxshow = false
+					try{
+                        this.ywData.jd_f.zhlist.forEach(zh=>{
+							if(zh.jzwjbyt.indexOf(',')<0){
+                                if(this.cqfwlx.indexOf(zh.jzwjbyt)<0){
+									throw  "存在不标准的字典值输入"
+								}
+							}else{
+                                let cqfwyt = zh.jzwjbyt
+								cqfwyt = cqfwyt.split(',')
+								cqfwyt.forEach(item=>{
+									if(this.cqfwlx.indexOf(item)<0){
+										throw  "存在不标准的字典值输入"
+									}
+								})
+							}
+							
+						})
+					}catch(e){
+						console.log(e)
+						this.cafwlxshow = true
+					}
+					console.log(this.cafwlxshow)
+					
+				
 					this.ywData.jd_gr.forEach(item=>{
 						if(item.qllb=='所有权'&&item.js=='出让方'){
 							this.kaifaqiye = item
@@ -372,7 +397,8 @@ export default {
 						this.ywData.jd_f.xmtdcrj = (this.ywData.jd_f.lmdj *10000) * (this.ywData.jd_f.jzmj*10000)/10000/10000
 					}
 
-				    
+				    //以前规划用途没有字典   在这里添加兼容模式  如果规划用途全是标准的字典值就按照字典值筛选页面输入框
+					
 				    this.ifShow = false
 					this.$loading.hide()
 					reslove()
@@ -529,19 +555,6 @@ export default {
 
         //提交给签章人员
 		async SubmitQianZhang(){
-			let zhuang = true
-			this.ywData.jd_f.zhlist.forEach(zh=>{
-				console.log(zh.jzwjbyt)
-				if(this.cqfwlx.indexOf(zh.jzwjbyt)<0){
-					zhuang = false
-				}
-			})
-			if(!zhuang){
-				this.$message.error('请先将幢页签下规划用途填写标准')
-				this.$loading.hide()
-				this.Step = 4
-				return false
-			}
 			if(this.checkbox==false){
 				this.Step = 12
 				this.$message.error('请先同意预售行为承诺')
@@ -580,18 +593,6 @@ export default {
 
 		//提交管理部门
 		async submitFn(){
-			let zhuang = true
-			this.ywData.jd_f.zhlist.forEach(zh=>{
-				if(this.cqfwlx.indexOf(zh.jzwjbyt)<0){
-					zhuang = false
-				}
-			})
-			if(zhuang){
-				this.$message.error('请先将幢页签下规划用途填写标准')
-				this.$loading.hide()
-				this.Step = 4
-				return false
-			}
 			if(!this.$refs.wuyefuwu.validate()){
                 this.$message.error('请将物业服务相关信息填写完成')
 				this.$loading.hide()
@@ -720,7 +721,7 @@ export default {
             return new Promise((resolve,reject)=>{
                 let  fujianvalidate = true
                      this.zjlbData.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他资料（非必传资料）'&&item.wjmc!='拟预售楼盘土地及建筑物未抵押证明（非必传资料）'){
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他资料（非必传资料）'&&item.wjmc!='拟预售楼盘土地及建筑物未抵押证明（高新区必传）'){
                             fujianvalidate = false
                         }
                     })
@@ -850,16 +851,7 @@ export default {
 			}
 		},
 
-		zhuangchangge(){
-			this.fwlxArr = []
-			this.ywData.jd_f.zhlist.forEach(zh=>{
-				if(this.fwlxArr.indexOf(zh.jzwjbyt)<0){
-					this.fwlxArr.push(zh.jzwjbyt)
-				}
-			})
-			console.log(this.fwlxArr)
-			this.$forceUpdate();
-		}
+		
 	}
 }
 </script>
