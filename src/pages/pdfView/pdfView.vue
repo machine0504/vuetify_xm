@@ -192,7 +192,7 @@ export default {
                     window.URL.revokeObjectURL(link.href) //释放内存
                   })
               }else{
-                window.open(this.pdfDownUrl);
+                window.open(this.allurl);
               }
                  
             }else{
