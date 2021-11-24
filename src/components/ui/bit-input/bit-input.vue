@@ -35,6 +35,7 @@
 			:counter="counter"
 			:maxlength="maxlength"
 			:type="type"
+			:data-cy="label=='业务编号'?'cy_ywbh':'ywbh'"
 		></v-textarea>
 		<v-text-field
 			v-if="!autoGrow"
@@ -63,6 +64,7 @@
 			:counter="counter"
 			:maxlength="maxlength"
 			:type="type"
+			:data-cy="label=='业务编号'?'cy_ywbh':'ywbh'"
 		></v-text-field>
 	</div>
 </template>
