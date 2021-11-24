@@ -358,7 +358,12 @@ export default {
 			});
 		},
 		exit() {
-			this.$router.push('/govlogin');
+			let isdfq = localStorage.getItem('panduandfq')
+			if(isdfq){
+				this.$router.push('/govlogin?dfq=true');
+			}else{
+					this.$router.push('/govlogin');
+			}
 		},
 		intext() {
 			this.$router.push('/govlogintext/text');
