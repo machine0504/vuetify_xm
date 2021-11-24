@@ -48,7 +48,7 @@
                         </div>
 
                         <div class="modules-content" v-for='(fenzu,fenzu_index) in yq.fzxxList' :key="fenzu.fzmc+fenzu_index">
-                            <div v-if="fenzu.fzmc!=' 宗地规划方案'">
+                            <div v-if="fenzu.fzmc!='宗地规划方案'">
                             <div class="modules-content">
                                 <div class="bit-title"><bit-title :title="fenzu.fzmc"></bit-title></div>
                             </div>
