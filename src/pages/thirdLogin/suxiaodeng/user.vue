@@ -308,9 +308,16 @@ export default {
 			this.$confirm('请先填写登录信息', [{ text: '确定' }]);
 			this.$router.push('/govlogin');
 		}
+		
+		
+	
+	},
+	async mounted() {
 		try {
 			console.log(localStorage.getItem('panduandfq'))
-			if(localStorage.getItem('panduandfq')){
+			let dfq = localStorage.getItem('panduandfq')
+			console.log(dfq)
+			if(dfq=='true'){
 				this.isdfq = true
 			}else{
 				this.isdfq = false
@@ -318,12 +325,8 @@ export default {
 		} catch (error) {
 			this.isdfq = false
 		}
-		
-	
-	},
-	async mounted() {
-		
 		this.init();
+		
    
 		this.showButtonUserFn();
 		let res = JSON.parse(localStorage.getItem('_userinfo'));
@@ -359,7 +362,7 @@ export default {
 		},
 		exit() {
 			let isdfq = localStorage.getItem('panduandfq')
-			if(isdfq){
+			if(isdfq=='true'){
 				this.$router.push('/govlogin?dfq=true');
 			}else{
 					this.$router.push('/govlogin');
@@ -387,7 +390,7 @@ export default {
 							localStorage.setItem('deviceNo', deviceNo);
 							localStorage.setItem('deviceType', deviceType);
 							let isdfq = localStorage.getItem('panduandfq')
-							if(isdfq){
+							if(isdfq==true){
                                 this.$router.push('/govlogin?dfq=true');
 							}else{
                                  this.$router.push('/govlogin');
