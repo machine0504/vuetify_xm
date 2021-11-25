@@ -6,6 +6,9 @@
 				<bit-title v-if="!notitle" :title="title"></bit-title>
 				<span class="tip-span" style="color:#B71C1C">主动放弃资金托管,产生的资金纠纷,需要自行承担。为了您的资金安全,请进行资金托管。</span>
 			</div>
+			<v-btn v-if="zjjgxz" style="float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
+				预览
+			</v-btn>
 			<bit-select
 				:items="zyzjjg"
 				itemText="text"
@@ -261,6 +264,13 @@ export default {
 			}else{
 				this.zjjgxz=false
 			}
+		},
+		//11.25增加资金监管协议预览
+		printHt(){
+			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=52120&ywbh=${this.ywbh}`
+			const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+			console.log(allUrl)
+			this.$router.push(allUrl) 
 		},
 		//获取资金托管银行
 		async getDwListByDwlb(){

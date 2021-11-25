@@ -283,7 +283,7 @@ export default {
                   info.userinfo.dqdwlb = info.dqdwlb[0].dwlb;
                   await this.$store.commit("userInfo/set", info);
                   let isdfq = localStorage.getItem('panduandfq')
-                  if(isdfq){
+                  if(isdfq=='true'){
                     this.$router.push('/govlogin?dfq=true');
                   }else{
                     this.$router.push('/govlogin');
