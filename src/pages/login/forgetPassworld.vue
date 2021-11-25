@@ -212,7 +212,7 @@ export default {
                   //判断是否是苏小登忘记密码
                   if(this.$route.query.sxd){
                      let isdfq = localStorage.getItem('panduandfq')
-                      if(isdfq){
+                      if(isdfq=='true'){
                         this.$router.push('/govlogin?dfq=true');
                       }else{
                         this.$router.push('/govlogin');
