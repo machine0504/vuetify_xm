@@ -29,7 +29,7 @@
 										<bit-select
 											:disabled="!canEdit()"
 											:required="required"
-											label="监管银行" 
+											label="托管银行" 
 											v-model="data.zjjg.jgxx.dwxh"
 											:items="jgyhData"
 											itemText="dwqch"
@@ -46,7 +46,7 @@
 												:required="required"
 												auto-grow 
 												uppercase
-												label="监管金额" 
+												label="托管金额" 
 												suffix="万元"
 												v-model="data.zjjg.jgxx.cjjg"
 												:rules="required?formRules.NOEmpty:[]"
@@ -59,7 +59,7 @@
 												:required="required"
 												auto-grow 
 												uppercase
-												label="监管金额" 
+												label="托管金额" 
 												suffix="元"
 												v-model="data.zjjg.jgxx.cjjg"
 												:rules="required?formRules.NOEmpty:[]"
@@ -245,7 +245,7 @@ export default {
 		//9.26 zjjg选择
 		jgpd(){
 			if(this.data.zjjg.jgxx.cjjg>this.data.yd_ql.syq[0].cjjg){
-				this.$confirm('监管金额不能大于成交价格!',[
+				this.$confirm('托管金额不能大于成交价格!',[
 					{
 						text:'知道了',
 						onPress:()=>{
@@ -266,7 +266,7 @@ export default {
 		async getDwListByDwlb(){
 			await this.$loading.show();
 			await this.$api.getDwListByDwlb({dwlb:'监管银行'}).then(async res=>{
-				this.jgyhData = [{dwqch:'请选择监管银行',khyh:'请选择监管银行',dwxh:''},...res];
+				this.jgyhData = [{dwqch:'请选择托管银行',khyh:'请选择托管银行',dwxh:''},...res];
 				this.show = true;
 				await this.$loading.hide();
 			})

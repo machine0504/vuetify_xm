@@ -49,6 +49,7 @@
 											itemValue="dicvalue"
 											itemText="dickey"
 											:rules="(canEdit(ql)||gyqkCanEdit(ql))?formRules.NOEmpty:[]"
+											data-cy="qf_gyqk"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ql.gyqk == '按份共有'">
