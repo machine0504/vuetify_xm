@@ -196,7 +196,12 @@ export default {
          this.dqCity = window.baseConfig.versionType
     
          if(this.$route.query.suxiaodeng){
-             this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
+            let isdfq = localStorage.getItem('panduandfq')
+			if(isdfq=='true'){
+				this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1&dfq=true')
+			}else{
+				this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
+			}
          }
          if(localStorage.getItem('_userinfo')){
               this.userInfo = JSON.parse(localStorage.getItem('_userinfo'))
@@ -374,7 +379,12 @@ export default {
             await this.$bit.storage.setItem("deviceNo", deviceNo);
             await this.$bit.storage.setItem("deviceType", deviceType);
             await this.$bit.storage.setItem("isLogin", true);
-            await this.$bit.storage.setItem('_fromLogin', '/govlogin?suxiaodeng=1')
+            let isdfq = localStorage.getItem('panduandfq')
+			if(isdfq=='true'){
+				this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1&dfq=true')
+			}else{
+				this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
+			}
             await this.$bit.storage.setItem("isToken", JSON.parse(res).token);
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
