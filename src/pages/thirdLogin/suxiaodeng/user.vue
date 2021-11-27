@@ -113,8 +113,9 @@
 								<template v-slot:item.cjsj="{ item }">
 									<span>{{ $bit.bitDateFormat(item.cjsj) }}</span>
 								</template>
-								<template v-slot:item.btns="{ item }">
-									<template>
+								<template   v-slot:item.btns="{ item }">
+									
+									<template v-if='item.ywbh.length==13'>
 										<button
 											class="button-s button-cancel"
 										    v-if="lcArr.indexOf(item.hdmc)!=-1&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))"
@@ -127,8 +128,8 @@
 										    v-if="item.hdmc=='申请'&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))"
 											@click="cancelFn(item)">删除</button>
 									</template>
-									<button class="button-s" style="margin-left: 5px;" @click="goProcessFn(item)">进度</button>
-									<button class="button-s" style="margin-left: 5px;" @click="goDetailFn(item)">详情</button>
+									<button v-if='item.ywbh.length==13' class="button-s" style="margin-left: 5px;" @click="goProcessFn(item)">进度</button>
+									<button v-if='item.ywbh.length==13' class="button-s" style="margin-left: 5px;" @click="goDetailFn(item)">详情</button>
 								</template>
 							</v-data-table>
 						</div>
