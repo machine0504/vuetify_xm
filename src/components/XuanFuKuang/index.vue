@@ -51,6 +51,11 @@
                         </v-icon>
                     </v-btn>
                 </div>
+                 <div v-if="showimgOrPDF=='pdf'&&showpdfxuanzhun" style="left:40px" class='plus-button-tt' @click="pdfxuanzhuan('left')">
+                     <div class='button-div'>
+                        <img :src='img[0]' />
+                    </div>
+                </div>
                 
                 
                 <div v-if="showimgOrPDF=='pdf'" class='mdi-button' @click="pdfssuofang('mdi')">
@@ -59,6 +64,11 @@
                            mdi-minus 
                         </v-icon>
                     </v-btn>
+                </div>
+                 <div v-if="showimgOrPDF=='pdf'&&showpdfxuanzhun" style="right:40px" class='mdi-button' @click="pdfxuanzhuan('right')">
+                    <div class='button-div'>
+                        <img :src='img[1]' />
+                    </div>
                 </div>
 
                  <div v-if="showimgOrPDF=='img'" class='mdi-button'  @click='rightimg'>
@@ -136,7 +146,11 @@ export default {
             offHight:500,
             offWidth:500,
 
-            img:[left,right]
+            img:[left,right],
+            //pdf旋转判断数据
+            showpdfxuanzhun:false,
+            //pdf旋转数字数据
+            pdfxuanzhuanjiaodu:0,
         }
     },
     methods:{
@@ -243,23 +257,23 @@ export default {
         },
 
         showImgArr(index){
-           
                 this.showactive = index
-            
         },
 
         showImgItem(item,str){
-            this.xuanzhuang = 0
-            if(this.showimgOrPDF=='img'){
-                let odiv = document.querySelector('.right-img-box')
-                odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
-            }
-               
-            
            
             if( this.showImgObj.zjlj==item.zjlj ){
 
             }else{
+                //不管是pdf还是图片先隐藏pdf旋转按钮
+                this.showpdfxuanzhun = false
+                this.pdfxuanzhuanjiaodu = 0
+                if(this.showimgOrPDF=='img'){
+                    this.xuanzhuang = 0
+                    let odiv = document.querySelector('.right-img-box')
+                    odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
+                }
+
                 this.showimgOrPDF = str
                 this.showImgObj = item
                 if(str=='pdf'){
@@ -268,11 +282,15 @@ export default {
                     axios.get( window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`, {
                         responseType: 'arraybuffer'
                     }).then(res => {
+                        let that = this
                         this.pdfdata = res.data
                         this.showpdf = false
                         this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
                             data:   this.pdfdata,
                         });
+                        this.pdfh5.on("success", function () {
+                            that.showpdfxuanzhun = true
+                        })
                        
                     });
                 }else{
@@ -299,12 +317,24 @@ export default {
            
         },
 
+        pdfxuanzhuan(str){
+              let documentArr = document.querySelectorAll('.pageContainer')
+              if(str=='right'){
+                this.pdfxuanzhuanjiaodu = this.pdfxuanzhuanjiaodu + 90
+              }else{
+                  this.pdfxuanzhuanjiaodu =  this.pdfxuanzhuanjiaodu - 90
+              }
+                documentArr.forEach(node=>{
+                    node.style.transform=  `rotate(${this.pdfxuanzhuanjiaodu}deg)`
+            })
+        },
+
         imgfangda(e){
         
             let y =  e.deltaY>0 ? '向下' : '向上'
             let odiv = document.querySelector('#showimg')
             if(y=='向上'){
-                if(this.showHeight>=900){
+                if(this.showHeight>=1500){
                     this.$message.error('已经达到最大缩放比例')
                     return false
                 }
@@ -473,7 +503,7 @@ export default {
             width: 300px;
             height: 300px;
             transform: rotate(0deg);
-            transition: All 0.4s ease-in-out;
+            transition: transform 0.4s ease-in-out;
             img{
              width: 100%;
              height: 100%;
@@ -533,8 +563,8 @@ export default {
     }
     .plus-button-tt{
         position: absolute;
-        left: 80px !important;
-        top: 10px !important;
+        left: 80px;
+        top: 10px ;
         z-index:2000;
           .button-div{
             height: 40px;
@@ -546,6 +576,19 @@ export default {
             background-color: #1976d2;
             box-shadow: 0px 3px 5px -1px rgb(0 0 0 / 20%), 0px 6px 10px 0px rgb(0 0 0 / 14%), 0px 1px 18px 0px rgb(0 0 0 / 12%);
         }
+    }
+
+    .transform90{
+        transform: rotate(9deg);
+    }
+    .transform180{
+         transform: rotate(180deg);
+    }
+    .transform270{
+         transform: rotate(270deg);
+    }
+    .transform0{
+         transform: rotate(0deg);
     }
     
 </style>

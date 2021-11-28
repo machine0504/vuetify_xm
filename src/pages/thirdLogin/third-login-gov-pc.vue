@@ -194,27 +194,30 @@ export default {
     },
     async mounted(){
          this.dqCity = window.baseConfig.versionType
-         //先判断是否通过大丰区的路由进入页面
-         if(this.$route.query.dfq){
-            localStorage.setItem('panduandfq',true)
-            this.isDFQ = true
-        }else{
-            localStorage.setItem('panduandfq',false)
-            this.isDFQ = false
-        }
-       
-        
-        
+    
          if(this.$route.query.suxiaodeng){
-             this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
+            let isdfq = localStorage.getItem('panduandfq')
+			if(isdfq=='true'){
+				this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1&dfq=true')
+			}else{
+				this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
+			}
          }
          if(localStorage.getItem('_userinfo')){
               this.userInfo = JSON.parse(localStorage.getItem('_userinfo'))
          }
          this.infoInit()
          if(this.$route.query.ticket!=''&&this.$route.query.ticket!=undefined){
-             
              await this.govLogin(this.$route.query.ticket)
+         }else{
+            //先判断是否通过大丰区的路由进入页面
+            if(this.$route.query.dfq){
+                localStorage.setItem('panduandfq',true)
+                this.isDFQ = true
+            }else{
+                localStorage.setItem('panduandfq',false)
+                this.isDFQ = false
+            }
          }
          if(window.location.href.indexOf('http://yancheng.bit-service.com:8081/')!=-1){
              this.showJszw = true
@@ -376,7 +379,12 @@ export default {
             await this.$bit.storage.setItem("deviceNo", deviceNo);
             await this.$bit.storage.setItem("deviceType", deviceType);
             await this.$bit.storage.setItem("isLogin", true);
-            await this.$bit.storage.setItem('_fromLogin', '/govlogin?suxiaodeng=1')
+            let isdfq = localStorage.getItem('panduandfq')
+			if(isdfq=='true'){
+				this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1&dfq=true')
+			}else{
+				this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
+			}
             await this.$bit.storage.setItem("isToken", JSON.parse(res).token);
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
