@@ -65,7 +65,7 @@
             @click="download(item1)"
           > <v-icon  size="25" style="width: 22px;height: 20px;color:#3e3e3e">mdi-arrow-down-bold-outline</v-icon></div>
         </v-col>
-        <v-col cols="4" lg="2" xl="1" v-if="uploadAble && !disXcz && !disSfz">
+        <v-col cols="4" lg="2" xl="1" v-if="uploadAble && !disXcz && !disSfz && !disSp">
           <div class="upload" @click="takePhoto">
             <img src="../../assets/add.png" alt />
           </div>
@@ -289,6 +289,7 @@ export default {
       //不用在附件资料那里在单独上传身份证、现场照
       disSfz: false,
       disXcz: false,
+      disSp:false,
 
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
     };
@@ -349,6 +350,11 @@ export default {
       this.disXcz = true;
     } else {
       this.disXcz = false;
+    }
+    if (this.wjmc.indexOf("税票") != -1) {
+      this.disSp = true;
+    } else {
+      this.disSp = false;
     }
     //北海放开身份证上传 因为不做人证固化
     //2021016 张老师指示 铜陵线下放开身份证上传 不做人证固化
