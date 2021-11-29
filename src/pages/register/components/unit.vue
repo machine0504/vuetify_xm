@@ -277,13 +277,18 @@ export default {
               this.$store.commit("isLogin", isLogin);
               this.$store.commit("isToken", JSON.parse(res).token);
               if(this.$route.query.sxd){
-                this.$bit.storage.setItem('_fromLogin', '/govlogin?suxiaodeng=1')
+               let isdfq = localStorage.getItem('panduandfq')
+              if(isdfq=='true'){
+                this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1&dfq=true')
+              }else{
+                this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
+              }
                 this.$loading.show()
                 this.$api.getGrInfo().then(async info=>{
                   info.userinfo.dqdwlb = info.dqdwlb[0].dwlb;
                   await this.$store.commit("userInfo/set", info);
                   let isdfq = localStorage.getItem('panduandfq')
-                  if(isdfq){
+                  if(isdfq=='true'){
                     this.$router.push('/govlogin?dfq=true');
                   }else{
                     this.$router.push('/govlogin');

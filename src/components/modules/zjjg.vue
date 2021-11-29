@@ -6,6 +6,9 @@
 				<bit-title v-if="!notitle" :title="title"></bit-title>
 				<span class="tip-span" style="color:#B71C1C">主动放弃资金托管,产生的资金纠纷,需要自行承担。为了您的资金安全,请进行资金托管。</span>
 			</div>
+			<v-btn v-if="zjjgxz" style="float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
+				预览
+			</v-btn>
 			<bit-select
 				:items="zyzjjg"
 				itemText="text"
@@ -29,7 +32,7 @@
 										<bit-select
 											:disabled="!canEdit()"
 											:required="required"
-											label="监管银行" 
+											label="托管银行" 
 											v-model="data.zjjg.jgxx.dwxh"
 											:items="jgyhData"
 											itemText="dwqch"
@@ -46,7 +49,7 @@
 												:required="required"
 												auto-grow 
 												uppercase
-												label="监管金额" 
+												label="托管金额" 
 												suffix="万元"
 												v-model="data.zjjg.jgxx.cjjg"
 												:rules="required?formRules.NOEmpty:[]"
@@ -59,7 +62,7 @@
 												:required="required"
 												auto-grow 
 												uppercase
-												label="监管金额" 
+												label="托管金额" 
 												suffix="元"
 												v-model="data.zjjg.jgxx.cjjg"
 												:rules="required?formRules.NOEmpty:[]"
@@ -245,7 +248,7 @@ export default {
 		//9.26 zjjg选择
 		jgpd(){
 			if(this.data.zjjg.jgxx.cjjg>this.data.yd_ql.syq[0].cjjg){
-				this.$confirm('监管金额不能大于成交价格!',[
+				this.$confirm('托管金额不能大于成交价格!',[
 					{
 						text:'知道了',
 						onPress:()=>{
@@ -262,11 +265,18 @@ export default {
 				this.zjjgxz=false
 			}
 		},
+		//11.25增加资金监管协议预览
+		printHt(){
+			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=52120&ywbh=${this.ywbh}`
+			const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+			console.log(allUrl)
+			this.$router.push(allUrl) 
+		},
 		//获取资金托管银行
 		async getDwListByDwlb(){
 			await this.$loading.show();
 			await this.$api.getDwListByDwlb({dwlb:'监管银行'}).then(async res=>{
-				this.jgyhData = [{dwqch:'请选择监管银行',khyh:'请选择监管银行',dwxh:''},...res];
+				this.jgyhData = [{dwqch:'请选择托管银行',khyh:'请选择托管银行',dwxh:''},...res];
 				this.show = true;
 				await this.$loading.hide();
 			})

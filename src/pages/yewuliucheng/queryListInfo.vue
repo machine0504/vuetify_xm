@@ -254,6 +254,9 @@
                 this.$loading.show()
 				this.showLIstMore = false
 				this.zt = 0
+				this.hddyxh  = null
+				this.ssqx  = null
+
                 let esobj = {
                     currPageNo : 1,
 				    pageSize : 20,

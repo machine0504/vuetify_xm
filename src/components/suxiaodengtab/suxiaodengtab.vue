@@ -38,7 +38,12 @@ export default {
     methods:{
        
         exit(){
-            this.$router.push('/govlogin')
+           let isdfq = localStorage.getItem('panduandfq')
+            if(isdfq=='true'){
+                this.$router.push('/govlogin?dfq=true');
+            }else{
+                    this.$router.push('/govlogin');
+            }
         },
         intext(){
             this.$router.push('/govlogintext/text')
@@ -58,7 +63,7 @@ export default {
         if(!localStorage.getItem('isLogin')){
           this.$confirm('请先填写登录信息', [{ text: '确定' }]);
           let isdfq = localStorage.getItem('panduandfq')
-            if(isdfq){
+            if(isdfq=='true'){
                 this.$router.push('/govlogin?dfq=true');
             }else{
                     this.$router.push('/govlogin');

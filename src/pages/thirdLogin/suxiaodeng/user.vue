@@ -113,8 +113,9 @@
 								<template v-slot:item.cjsj="{ item }">
 									<span>{{ $bit.bitDateFormat(item.cjsj) }}</span>
 								</template>
-								<template v-slot:item.btns="{ item }">
-									<template>
+								<template   v-slot:item.btns="{ item }">
+									
+									<template v-if='item.ywbh.length==13'>
 										<button
 											class="button-s button-cancel"
 										    v-if="lcArr.indexOf(item.hdmc)!=-1&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))"
@@ -127,8 +128,8 @@
 										    v-if="item.hdmc=='申请'&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))"
 											@click="cancelFn(item)">删除</button>
 									</template>
-									<button class="button-s" style="margin-left: 5px;" @click="goProcessFn(item)">进度</button>
-									<button class="button-s" style="margin-left: 5px;" @click="goDetailFn(item)">详情</button>
+									<button v-if='item.ywbh.length==13' class="button-s" style="margin-left: 5px;" @click="goProcessFn(item)">进度</button>
+									<button v-if='item.ywbh.length==13' class="button-s" style="margin-left: 5px;" @click="goDetailFn(item)">详情</button>
 								</template>
 							</v-data-table>
 						</div>
@@ -308,9 +309,16 @@ export default {
 			this.$confirm('请先填写登录信息', [{ text: '确定' }]);
 			this.$router.push('/govlogin');
 		}
+		
+		
+	
+	},
+	async mounted() {
 		try {
 			console.log(localStorage.getItem('panduandfq'))
-			if(localStorage.getItem('panduandfq')){
+			let dfq = localStorage.getItem('panduandfq')
+			console.log(dfq)
+			if(dfq=='true'){
 				this.isdfq = true
 			}else{
 				this.isdfq = false
@@ -318,12 +326,8 @@ export default {
 		} catch (error) {
 			this.isdfq = false
 		}
-		
-	
-	},
-	async mounted() {
-		
 		this.init();
+		
    
 		this.showButtonUserFn();
 		let res = JSON.parse(localStorage.getItem('_userinfo'));
@@ -358,7 +362,12 @@ export default {
 			});
 		},
 		exit() {
-			this.$router.push('/govlogin');
+			let isdfq = localStorage.getItem('panduandfq')
+			if(isdfq=='true'){
+				this.$router.push('/govlogin?dfq=true');
+			}else{
+					this.$router.push('/govlogin');
+			}
 		},
 		intext() {
 			this.$router.push('/govlogintext/text');
@@ -382,7 +391,7 @@ export default {
 							localStorage.setItem('deviceNo', deviceNo);
 							localStorage.setItem('deviceType', deviceType);
 							let isdfq = localStorage.getItem('panduandfq')
-							if(isdfq){
+							if(isdfq==true){
                                 this.$router.push('/govlogin?dfq=true');
 							}else{
                                  this.$router.push('/govlogin');
