@@ -1335,8 +1335,8 @@ export default {
         async submitFnNoSign(){
             this.dingge = false
             if(!this.$refs.form_dtyq.validate()){
-               this.dtyqziduan()
                 return false
+                this.dtyqziduan()
             }
              //验证附件是否上传完毕
             let fujianBoolean = await this.validatefile()
@@ -1496,7 +1496,7 @@ export default {
                     }
                 })
             })
-            this.$message.error(`请将${weitianxie}信息填写完整`)
+            this.$message.error(`请将${weitianxie} 信息填写完整`)
         }
         
        
