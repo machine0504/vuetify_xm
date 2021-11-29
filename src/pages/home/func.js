@@ -494,7 +494,7 @@ function showMenu1(typeArray) {
     let liarr = [];
     if(window.baseConfig.versionType.indexOf('重庆') !== -1){
         typeArray.forEach((v) => {
-            if (v.name.indexOf('单位管理') !== -1 || v.name.indexOf('价格会商') !== -1 || v.name.indexOf('进度勘察') !== -1 || v.name.indexOf('项目管理') !== -1 || v.name.indexOf('预售方案') !== -1) {
+            if (v.name.indexOf('单位管理') !== -1 || v.name.indexOf('价格会商') !== -1 || v.name.indexOf('进度勘察') !== -1 || v.name.indexOf('项目管理') !== -1 || v.name.indexOf('预售方案') !== -1 || v.name.indexOf('业务数据汇总') !== -1) {
                 liarr.push(v);
             }
         });
@@ -914,7 +914,7 @@ function setting(dwlb, typeArray) {
                 if (v.name.indexOf('存量房买卖抵') !== -1) {
                     v.name = '二手房办证(转移+抵押)'
                 }
-                else if (v.name.indexOf('存量房买卖') !== -1) {
+                else if (v.name.indexOf('存量房买卖') !== -1) {/*这里*/
                     v.name = '二手房办证(转移登记)'
                 }
                 else if (v.name.indexOf('现房买卖抵') !== -1) {
@@ -925,20 +925,37 @@ function setting(dwlb, typeArray) {
                 }
             })
         }else{
-            typeArray.forEach((v,i) => {
-                if (v.name.indexOf('存量房买卖抵') !== -1) {
-                    v.name = '二手房办证(转移+抵押)'
-                }
-                else if (v.name.indexOf('存量房转移') !== -1) {
-                    v.name = '二手房办证(转移登记)'
-                }
-                else if (v.name.indexOf('现房买卖抵') !== -1) {
-                    typeArray.splice(i,1)
-                }
-                else if (v.name === '现房买卖') {
-                    v.name = '商品房办证(转移登记)'
-                }
-            })
+            if(dwlb.indexOf('住建') !== -1){
+                typeArray.forEach((v,i) => {
+                    if (v.name.indexOf('存量房买卖抵') !== -1) {
+                        v.name = '二手房办证(转移+抵押)'+'-'+v.name.split('-')[1]
+                    }
+                    else if (v.name.indexOf('存量房转移') !== -1) {
+                        v.name = '二手房办证(转移登记)'+'-'+v.name.split('-')[1]
+                    }
+                    else if (v.name.indexOf('现房买卖抵') !== -1) {
+                        typeArray.splice(i,1)
+                    }
+                    else if (v.name === '现房买卖') {
+                        v.name = '商品房办证(转移登记)'+'-'+v.name.split('-')[1]
+                    }
+                })
+            }else{
+                typeArray.forEach((v,i) => {
+                    if (v.name.indexOf('存量房买卖抵') !== -1) {
+                        v.name = '二手房办证(转移+抵押)'
+                    }
+                    else if (v.name.indexOf('存量房转移') !== -1) {
+                        v.name = '二手房办证(转移登记)'
+                    }
+                    else if (v.name.indexOf('现房买卖抵') !== -1) {
+                        typeArray.splice(i,1)
+                    }
+                    else if (v.name === '现房买卖') {
+                        v.name = '商品房办证(转移登记)'
+                    }
+                })
+            }
         }
     }
     return typeArray
