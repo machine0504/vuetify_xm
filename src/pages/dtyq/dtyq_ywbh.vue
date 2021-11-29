@@ -1335,8 +1335,8 @@ export default {
         async submitFnNoSign(){
             this.dingge = false
             if(!this.$refs.form_dtyq.validate()){
-                return false
                 this.dtyqziduan()
+                return false
             }
              //验证附件是否上传完毕
             let fujianBoolean = await this.validatefile()
