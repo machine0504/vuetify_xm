@@ -234,9 +234,12 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+ 
   </v-container>
+  
 </template>
 <script>
+
 import axios from "axios";
 import MachineCodeUtil from "@/pages/ext-device/MachineCodeUtil";
 //引入图片预览插件
@@ -428,12 +431,30 @@ export default {
     this.$previewRefresh();
   },
   methods: {
+    
     download(item){
+      console.log(item)
       var strFilter=".jpeg|.gif|.jpg|.png|.bmp|.pic|.svg|"
       let filanme = item.zjlj.substring(item.zjlj.length-7,item.zjlj.length)
       filanme = filanme.split('.')[1]
       if(strFilter.indexOf(filanme)>=0){
-        this.$message.error('暂时不支持图片下载')
+        let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
+        var canvas = document.createElement('canvas');
+        var img = new Image();
+        img.crossOrigin = '';  //图片转canvas
+        img.onload = function () {
+          canvas.height = this.height 
+          canvas.width = this.width 
+          var context = canvas.getContext('2d');
+          context.drawImage(this, 0, 0,this.width, this.height);
+          document.body.appendChild(canvas);
+          const aLink = document.createElement('a')
+          aLink.download = `${item.wjmc}.png`
+          aLink.href = canvas.toDataURL('image/png') 
+          aLink.dispatchEvent(new MouseEvent('click', {}))
+        };
+        img.src = url
+        
       }else if(filanme=='pdf'||filanme=='PDF'){
         let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
         this.$loading.show()
