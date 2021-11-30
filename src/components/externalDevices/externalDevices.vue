@@ -718,6 +718,7 @@ export default {
     返回结果 {name:'zf',value:{result:'操作成功',uuid:xxxx}}
     */
     async tlys(data) {
+      console.log(51222,data)
       return new Promise((resolve, reject) => {
         if (this.deviceType == "pingban") {
           if (!this.connectOk) {
@@ -729,7 +730,7 @@ export default {
                 JSON.stringify({
                   name: data.name, //websocketServer执行事件依据
                   uuid: data.uuid, //序号
-                  gr: data.searchData, //个人信息
+                  gr: data.gr, //个人信息
                 })
               );
               //接收到消息的回调方法

@@ -218,7 +218,7 @@ export default {
     async init() {
       if (this.$route.query.ywxh) {
         await this.$loading.show();
-        this.ywxh = this.$route.query.ywxh;
+        this.ywxh = this.$route.query.gr.ywxh;
         //资规发起 不初始赋值
         console.log("初始化...");
         this.pageData.currPageNo = 1;
@@ -229,7 +229,7 @@ export default {
           this.listLoad = false;
           await this.$loading.hide();
           this.btnTypeFn();
-          let gr = this.$route.query;
+          let gr = this.$route.query.gr;
           this.getDwListByZjhmFn(gr);
         });
       } else {
