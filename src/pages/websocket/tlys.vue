@@ -216,8 +216,6 @@ export default {
     },
     //初始化
     async init() {
-        alert(this.$route.query)
-        alert(JSON.stringify(this.$route.query.gr))
       if (this.$route.query.gr.ywxh) {
         await this.$loading.show();
         this.ywxh = this.$route.query.gr.ywxh;
@@ -667,6 +665,7 @@ export default {
         },
       ]);
     },
+    /*期房不知道咋做*/
     //楼盘表
     goLPBFn(item) {
       this.$bit.router.push(

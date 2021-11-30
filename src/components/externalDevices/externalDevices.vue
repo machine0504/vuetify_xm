@@ -425,6 +425,7 @@ export default {
           case "ht":
           case "zf":
           case "pbcarmer":
+          case "tlys":
             return JSON.parse(data);
           default:
             break;
