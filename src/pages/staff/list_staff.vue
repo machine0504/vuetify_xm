@@ -551,9 +551,8 @@ export default {
 						uuid:this.$bit.uuid(),
 						gr:this.searchData
 					}
-					console.log(params)
 					await this.externalDevices.tlys(params).then(async res=>{
-						console.log(res)
+						this.listData.push(res.value.item)
 					})
 				}
 			}else{
