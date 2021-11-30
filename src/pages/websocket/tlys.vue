@@ -216,7 +216,9 @@ export default {
     },
     //初始化
     async init() {
-      if (this.$route.query.ywxh) {
+        alert(this.$route.query)
+        alert(JSON.stringify(this.$route.query.gr))
+      if (this.$route.query.gr.ywxh) {
         await this.$loading.show();
         this.ywxh = this.$route.query.gr.ywxh;
         //资规发起 不初始赋值

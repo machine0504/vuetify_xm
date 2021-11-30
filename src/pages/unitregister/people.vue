@@ -78,7 +78,7 @@
             <template v-if="mbitems.length > 0">
               <v-chip class="ma-2" color="primary" label>
                 <v-icon left>mdi-account</v-icon>
-                民办
+                社团
               </v-chip>
               <v-row>
                 <v-col :cols="cols" v-for="(item, i) in mbitems" :key="i">
