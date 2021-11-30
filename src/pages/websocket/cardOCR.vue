@@ -88,7 +88,7 @@ export default {
               })
               .then((res) => {
                 that.wsserver.send(
-                  { uuid: that.uuid },
+                  { uuid: this.uuid },
                   JSON.stringify({
                     name: "bankcardOCR",
                     value: {
