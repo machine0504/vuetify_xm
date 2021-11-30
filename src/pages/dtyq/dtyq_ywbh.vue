@@ -1335,7 +1335,7 @@ export default {
         async submitFnNoSign(){
             this.dingge = false
             if(!this.$refs.form_dtyq.validate()){
-               this.dtyqziduan()
+                this.dtyqziduan()
                 return false
             }
              //验证附件是否上传完毕
@@ -1344,7 +1344,6 @@ export default {
                 this.$message.error('附件未上传完成')
                 return false
             }
-           
             this.saveFn(()=>{
                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                     await this.$loading.hide();
@@ -1496,7 +1495,7 @@ export default {
                     }
                 })
             })
-            this.$message.error(`请将${weitianxie}信息填写完整`)
+            this.$message.error(`请将${weitianxie} 信息填写完整`)
         }
         
        
