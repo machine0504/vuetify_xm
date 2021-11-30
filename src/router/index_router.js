@@ -173,6 +173,12 @@ export default [{
         path:'/detail_qf_qz',
         name:'detail_qf_qz',
         component:()=>import('@/pages/qzsign/detail_qf_qz')
-    }
+    },
+    //铜陵登记官隐私保护
+    {
+        path:'/tlys',
+        name:'tlys',
+        component:()=>import('@/pages/websocket/tlys')
+    },
 
 ]
