@@ -511,17 +511,39 @@ export default {
 		//3.查询单位
 		//4.选择身份以人查房
 		async searchFn1() {
-		  let params = {
-				name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
-				uuid:this.$bit.uuid(),
-		  	}
-			await this.externalDevices.cardOCR(params).then(async res=>{
-				console.log(res)
-				this.searchData.grqch = res.value.grqch;
-				this.searchData.zjhm = res.value.zjhm;
-				this.ydgr_dz=res.value.dz;
-				await this.getDwListByZjhmFn(this.searchData);
-			})	
+			if (this.versionType.indexOf('铜陵') != -1) {
+				let params = {
+						name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
+						uuid:this.$bit.uuid(),
+					}
+					await this.externalDevices.cardOCR(params).then(async res=>{
+						console.log(res)
+						this.searchData.grqch = res.value.grqch;
+						this.searchData.zjhm = res.value.zjhm;
+						this.ydgr_dz=res.value.dz;
+						this.searchData.ywxh=this.ywxh
+						let nparams={
+							name:'tlys',//隐私保护所需参数 name=tlys  uuid gr:{grqch: zjhm:}
+							uuid:this.$bit.uuid(),
+							gr:this.searchData
+						}
+						await this.externalDevices.tlys(nparams).then(async res=>{
+							this.listData.push(res.value.item)
+						})
+					})	
+			}else{
+				let params = {
+						name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
+						uuid:this.$bit.uuid(),
+					}
+					await this.externalDevices.cardOCR(params).then(async res=>{
+						console.log(res)
+						this.searchData.grqch = res.value.grqch;
+						this.searchData.zjhm = res.value.zjhm;
+						this.ydgr_dz=res.value.dz;
+						await this.getDwListByZjhmFn(this.searchData);
+					})	
+			}
 		},
 		//搜索2
 		async searchFn2() {
