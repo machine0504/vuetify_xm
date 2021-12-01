@@ -31,7 +31,7 @@
                             </div>
                            
                         </div>
-                         <div class='loudong-title'>楼栋图片</div>
+                         <div class='loudong-title'>楼栋图片(工作人员上传)</div>
                 </v-form>
             </v-card-text>
             <v-card-actions>
@@ -139,7 +139,7 @@ export default {
             this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
                 this.$loading.hide()
                 res.total.forEach(item=>{
-                    if(item.wjmc=='楼栋图片'){
+                    if(item.wjmc=='楼栋图片（工作人员上传）'){
                          this.imgSrcArr = item.uploadList
                     }
                 })
@@ -186,7 +186,7 @@ export default {
                         that.$api.getZjList({ ywbh: that.ywbh }).then((res) => {
                             that.$loading.hide()
                             res.total.forEach(item=>{
-                                if(item.wjmc=='楼栋图片'){
+                                if(item.wjmc=='楼栋图片（工作人员上传）'){
                                     that.imgSrcArr = item.uploadList
                                 }
                             })
