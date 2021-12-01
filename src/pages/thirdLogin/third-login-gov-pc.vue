@@ -197,33 +197,42 @@ export default {
     async mounted(){
          this.dqCity = window.baseConfig.versionType
     
-         if(this.$route.query.suxiaodeng){
+        if(this.$route.query.suxiaodeng){
             let isdfq = localStorage.getItem('panduandfq')
-			if(isdfq=='true'){
-				this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1&dfq=true')
-			}else{
-				this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
-			}
-         }
-         if(localStorage.getItem('_userinfo')){
-              this.userInfo = JSON.parse(localStorage.getItem('_userinfo'))
-         }
-         this.infoInit()
-         if(this.$route.query.ticket!=''&&this.$route.query.ticket!=undefined){
-             await this.govLogin(this.$route.query.ticket)
-         }else{
-            //先判断是否通过大丰区的路由进入页面
-            if(this.$route.query.dfq){
-                localStorage.setItem('panduandfq',true)
-                this.isDFQ = true
+            if(isdfq=='true'){
+                this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1&dfq=true')
             }else{
-                localStorage.setItem('panduandfq',false)
-                this.isDFQ = false
+                this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
             }
-         }
-         if(window.location.href.indexOf('http://yancheng.bit-service.com:8081/')!=-1){
+        }
+
+        if(localStorage.getItem('_userinfo')){
+            this.userInfo = JSON.parse(localStorage.getItem('_userinfo'))
+        }
+         
+        if(this.$route.query.ticket!=''&&this.$route.query.ticket!=undefined){
+            try{
+                this.$loading.show()
+                localStorage.setItem('panduandfq',false)
+                await this.govLogin(this.$route.query.ticket)
+            }catch(e){
+                this.$loading.hide()
+            }
+        
+        }
+
+        if(this.$route.query.dfq){
+            localStorage.setItem('panduandfq',true)
+            this.isDFQ = true
+        }else{
+            localStorage.setItem('panduandfq',false)
+            this.isDFQ = false
+        }
+
+        if(window.location.href.indexOf('http://yancheng.bit-service.com:8081/')!=-1){
              this.showJszw = true
         }
+        this.infoInit()
         
         
     },
@@ -263,7 +272,7 @@ export default {
 
     async govLogin(tiket){
              await this.$loading.show()
-             this.$http.get('/login/yc/sso/'+tiket).then(res=>{
+             this.$http.get('/login/yc/sso/'+tiket+"?type=1").then(res=>{
              this.$loading.show()
              let deviceNo = localStorage.getItem("deviceNo");
              let deviceType = localStorage.getItem("deviceType");
@@ -293,7 +302,7 @@ export default {
             await  this.$loading.hide()
 			this.$confirm('登录失败,请重试!',[{text:'取消'}])
 	     })
-     },
+    },
     enterUser(){
           this.$router.push("/govlogintuser");
       },
