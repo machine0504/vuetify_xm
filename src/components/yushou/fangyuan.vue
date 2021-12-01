@@ -155,9 +155,7 @@ export default {
           (zh.zlqtjzmj!=''&&zh.zlqtjzmj!=null&&zh.zlqtjzmj>0)||
           (zh.zlcwgs!=''&&zh.zlcwgs!=null&&zh.zlcwgs>0)
           ){
-            
             this.zhfangyuan.push('有')
-            console.log(this.zhfangyuan)
           }else{
             this.zhfangyuan.push('无')
           }
