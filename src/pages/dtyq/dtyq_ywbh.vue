@@ -1344,6 +1344,7 @@ export default {
                 this.$message.error('附件未上传完成')
                 return false
             }
+           
             this.saveFn(()=>{
                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                     await this.$loading.hide();
