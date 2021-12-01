@@ -15,6 +15,11 @@ export default [
 		component: () => import('@/pages/thirdLogin/third-login-gov-pc')
 	},
     {
+		path: '/dfqgovlogin',
+		name: 'dfqgovlogin',
+		component: () => import('@/pages/thirdLogin/third-login-gov-dfq')
+	},
+    {
         path: '/govlogintuser',
         name: 'user',
         component: () => import('@/pages/thirdLogin/suxiaodeng/user.vue'),
