@@ -503,6 +503,7 @@ export default {
             if(this.ymms=='项目管理'||this.ymms=='单位管理'){
                 this.btnType = {
                 tip: "请确认以上信息,如实无误!",
+                  backFn:'否',
                 btns:[
                     {
                         str: `保存`,
@@ -525,6 +526,7 @@ export default {
                 if(this.qianZhangObj.status=='0'){
                 this.btnType = {
                     tip: "请确认以上信息,如实无误!",
+                    backFn:'否',
                     btns:[
                     {
                         str: `保存`,
@@ -558,6 +560,7 @@ export default {
           }
                 }else if(this.qianZhangObj.status=='1'){
                     this.btnType = {
+                          backFn:'否',
                         tip: "请确认以上信息,如实无误!",
                         btns:[
                         {
@@ -571,6 +574,7 @@ export default {
                     }
                 }else if(this.qianZhangObj.status=='2'){
                     this.btnType = {
+                          backFn:'否',
                         tip: "请确认以上信息,如实无误!",
                         btns:[
                         {

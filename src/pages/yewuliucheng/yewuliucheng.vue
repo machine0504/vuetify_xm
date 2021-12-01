@@ -95,8 +95,8 @@
 						<v-icon>mdi-close</v-icon>
 					</v-btn>
 				</v-card-title>
-				<v-card-text>
-					<v-form ref="form" v-model="valid">
+				<v-card-text >
+					<v-form v-if='ywxh!=21418' ref="form" v-model="valid">
 						<v-card-text>
 							<text-area-auto-complete v-if='ywxh==15782' :rules="validateRules.NOEmpty" label="请输入预售许可证号:" v-model="ysxkzh"  />
 						</v-card-text>
