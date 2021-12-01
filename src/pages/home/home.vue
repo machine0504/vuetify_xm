@@ -573,7 +573,7 @@ export default {
   methods: {
     confirmFunc(){
       //弹出 提醒用户去查看房屋
-      if(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('有房家庭')!=-1&&(this.versionType.indexOf('重庆')==-1&&this.versionType.indexOf('铜陵')==-1)){
+      if(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('有房家庭')!=-1&&(this.versionType.indexOf('重庆')==-1&&this.versionType.indexOf('铜陵')==-1&&this.versionType.indexOf('连云港')==-1)){
         if(sessionStorage.getItem('confrimHouse')!='1'||sessionStorage.getItem('confrimHouse')==null){
           sessionStorage.setItem('confrimHouse','1')
           this.$confirm("是否需要查看您的房屋信息?", [

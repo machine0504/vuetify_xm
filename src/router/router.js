@@ -188,7 +188,10 @@ router.beforeEach(async (to, from, next)=>{
 	if(to.query.tlxx_previewImg){
 		console.log('铜陵一体机查看合同,放行')
 		next();
-	}else if(to.path == '/govlogin'){
+	}else if(to.path == '/dfqgovlogin'){
+		next();
+	}
+	else if(to.path == '/govlogin'){
         next();
 	}else if(to.path.indexOf('/govlogintext')!=-1||to.path.indexOf('/govlogintuser')!=-1){
         next();
