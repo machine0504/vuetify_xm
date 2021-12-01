@@ -4,7 +4,7 @@
       <v-card flat>
         <div class="modules-content">
           <div>
-            <div class="bit-title">
+            <div v-draggable class="bit-title"  >
               <bit-title title="业务"></bit-title>
             </div>
             <v-card outlined>
