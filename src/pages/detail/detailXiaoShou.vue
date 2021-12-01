@@ -439,7 +439,7 @@ export default {
 			if(this.ywdy.hddy.hdwzh == "首活动"){
 				this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async (res) => {
 					this.zjlbData = res.total; 
-				
+
 					this.zjlbData.forEach(item=>{
 						if(item.wjmc=='代理销售资料（经纪机构备案证明、委托代理合同、营业执照）'){
 							this.daixiaofujian = JSON.parse(JSON.stringify(item))
@@ -495,8 +495,7 @@ export default {
 					if(!xszhuzhai){
 						filearr.push('价格会商结果证明材料')
 					}
-					
-					
+					filearr.push('审核人员上传资料')
 					this.zjlbData = this.zjlbData.filter(file=>{return filearr.indexOf(file.wjmc)<0})
 				
 				});
