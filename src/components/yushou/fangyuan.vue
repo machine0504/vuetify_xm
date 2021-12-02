@@ -149,15 +149,13 @@ export default {
     this.zhfangyuan = []
       this.data.jd_f.zhlist.forEach(zh=>{
         if(
-          (zh.zlzzjzmj!=''||zh.zlzzjzmj!=null||zh.zlzzjzmj>0)||
-          (zh.zlsyjzmj!=''||zh.zlsyjzmj!=null||zh.zlsyjzmj>0)||
-          (zh.zlbgjzmj!=''||zh.zlbgjzmj!=null||zh.zlbgjzmj>0)||
-          (zh.zlqtjzmj!=''||zh.zlqtjzmj!=null||zh.zlqtjzmj>0)||
-          (zh.zlcwgs!=''||zh.zlcwgs!=null||zh.zlcwgs>0)
+          (zh.zlzzjzmj!=''&&zh.zlzzjzmj!=null&&zh.zlzzjzmj>0)||
+          (zh.zlsyjzmj!=''&&zh.zlsyjzmj!=null&&zh.zlsyjzmj>0)||
+          (zh.zlbgjzmj!=''&&zh.zlbgjzmj!=null&&zh.zlbgjzmj>0)||
+          (zh.zlqtjzmj!=''&&zh.zlqtjzmj!=null&&zh.zlqtjzmj>0)||
+          (zh.zlcwgs!=''&&zh.zlcwgs!=null&&zh.zlcwgs>0)
           ){
-            
             this.zhfangyuan.push('有')
-            console.log(this.zhfangyuan)
           }else{
             this.zhfangyuan.push('无')
           }

@@ -503,6 +503,7 @@ export default {
             if(this.ymms=='项目管理'||this.ymms=='单位管理'){
                 this.btnType = {
                 tip: "请确认以上信息,如实无误!",
+                  backFn:'否',
                 btns:[
                     {
                         str: `保存`,
@@ -525,6 +526,7 @@ export default {
                 if(this.qianZhangObj.status=='0'){
                 this.btnType = {
                     tip: "请确认以上信息,如实无误!",
+                    backFn:'否',
                     btns:[
                     {
                         str: `保存`,
@@ -558,6 +560,7 @@ export default {
           }
                 }else if(this.qianZhangObj.status=='1'){
                     this.btnType = {
+                          backFn:'否',
                         tip: "请确认以上信息,如实无误!",
                         btns:[
                         {
@@ -571,6 +574,7 @@ export default {
                     }
                 }else if(this.qianZhangObj.status=='2'){
                     this.btnType = {
+                          backFn:'否',
                         tip: "请确认以上信息,如实无误!",
                         btns:[
                         {
@@ -1134,7 +1138,7 @@ export default {
                                         '数字化建造试点项目证明材料及试点楼栋清单',
                                         '三星级智慧工地证明材料及楼栋清单',
                                         '海绵城市、智慧小区、绿色生态小区等证明材料',
-                                        '楼栋图片'
+                                        '楼栋图片（工作人员上传）'
                                        ]
                     if(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察'){
                         //再根据业务数据来进行一次筛选

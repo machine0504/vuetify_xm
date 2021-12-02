@@ -469,7 +469,11 @@ export default {
     lognJszw(){
         
         if(window.location.href.indexOf('http://yancheng.bit-service.com:8081/')!=-1){
-            window.location.href = 'http://www.jszwfw.gov.cn/jsjis/front/login.do?uuid=WCxhaq4tCjl5'
+            if(this.isDFQ){
+                 window.location.href = 'http://www.jszwfw.gov.cn/jsjis/front/login.do?uuid=rDy8Z7VfR1yQ'
+            }else{
+                window.location.href = 'http://www.jszwfw.gov.cn/jsjis/front/login.do?uuid=WCxhaq4tCjl5'
+            }
         }else{
             if(this.isDFQ){
                  window.location.href = 'http://www.jszwfw.gov.cn/jsjis/front/login.do?uuid=rDy8Z7VfR1yQ'
