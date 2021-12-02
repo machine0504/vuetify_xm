@@ -4,7 +4,7 @@
       <v-card flat>
         <div class="modules-content">
           <div>
-            <div class="bit-title">
+            <div v-draggable class="bit-title"  >
               <bit-title title="业务"></bit-title>
             </div>
             <v-card outlined>
@@ -35,16 +35,16 @@
                     <bit-input label="幢坐落" v-model='zhuang.zl' disabled  clearable auto-grow></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select label="有无自留房源" v-model="zhfangyuan[index]"  :items="booleanlist" item-text="text" item-value="key"  :disabled="!canEdit"   auto-grow></bit-select>
+                    <bit-select label="有无自留房源" v-model="zhfangyuan[index]"  :items="booleanlist" item-text="text" item-value="text"  :disabled="!canEdit"   auto-grow></bit-select>
                   </v-col>
                   </v-row>
-								
-                  <bit-title title="幢-自留房源" v-if="zhfangyuan[index]=='1'">
+
+                  <bit-title title="幢-自留房源" v-if="zhfangyuan[index]=='有'">
 										<!-- <template slot="btn">
 											<v-btn title="添加" v-if='canEdit' class="add-btn px-0 " @click='appendHilst(index)' depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 										</template> -->
 									</bit-title>
-                  <v-card outlined v-if="zhfangyuan[index]=='1'">
+                  <v-card outlined v-if="zhfangyuan[index]=='有'">
                       <!-- <div class="del-btn-div" v-if='fang.hdjdydm!=999999'>
                         <v-btn title="移除" v-if='canEdit' class="del-btn" depressed text color="error" @click="delFangYuan(index,fxh)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
                       </div> -->
@@ -146,6 +146,7 @@ export default {
     }
   },
   async mounted() {
+    this.zhfangyuan = []
       this.data.jd_f.zhlist.forEach(zh=>{
         if(
           (zh.zlzzjzmj!=''&&zh.zlzzjzmj!=null&&zh.zlzzjzmj>0)||
@@ -154,11 +155,9 @@ export default {
           (zh.zlqtjzmj!=''&&zh.zlqtjzmj!=null&&zh.zlqtjzmj>0)||
           (zh.zlcwgs!=''&&zh.zlcwgs!=null&&zh.zlcwgs>0)
           ){
-            console.log(zh.lh)
-            this.zhfangyuan.push('1')
+            this.zhfangyuan.push('有')
           }else{
-            console.log(zh.lh)
-            this.zhfangyuan.push('0')
+            this.zhfangyuan.push('无')
           }
       })
   },
@@ -169,11 +168,11 @@ export default {
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       zhfangyuan:[],
       booleanlist:[{
-        key:'0',
+        key:'无',
         text:'无'
       },
       {
-        key:'1',
+        key:'有',
         text:'有'
       }
       ]

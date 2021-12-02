@@ -10,18 +10,33 @@
                             label="请输入意见内容"
                             v-model="yjnr"
                         ></bit-input>
+                      
                         <div class='info-file'>
-                            <div class='img-show' v-for="(item,index) in imgSrcArr" :key="'img'+index">
+                            <div class='img-show' v-for="(item,index) in imgshenheArr" :key="'img'+index">
                                 <img class='delete-img' src='../../assets/delete.png' @click='deleteImg($event,item)' />
                                 <img class='show-img-item'   :src='item.zjlj' />
                             </div>
                             <div class='input' >
                                 <label for='shuju'></label>
-                                <input  @change="uploadFile1($event)" type="file" id="shuju"
+                                <input  @change="uploadFile1($event,shenhewjxh,'审核人员上传资料')" type="file" id="shuju"
                                     accept="image/*" 
                                     />
                             </div>
                         </div>
+                         <div class='loudong-title'> 审核人员上传资料</div>
+                        <div class='info-file'>
+                        <div class='img-show' v-for="(item,index) in imgSrcArr" :key="'img'+index">
+                            <img class='delete-img' src='../../assets/delete.png' @click='deleteImg($event,item)' />
+                            <img class='show-img-item'   :src='item.zjlj' />
+                        </div>
+                        <div class='input' >
+                            <label for='shuju'></label>
+                            <input  @change="uploadFile1($event,gxwjxh,'拟预售楼盘土地及建筑物未抵押证明（高新区必传）')" type="file" id="shuju"
+                                accept="image/*" 
+                                />
+                        </div>
+                        </div>
+                        <div class='loudong-title'>拟预售楼盘土地及建筑物未抵押证明(高新区必传）</div>
                 </v-form>
             </v-card-text>
             <v-card-actions>
@@ -99,12 +114,15 @@ export default {
 			},
             imgSrcArr:[],
 
+            imgshenheArr:[],
+
             showdio:false,
 
             grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
 
             ShowTiJiao:true,
-            gxwjxh:''
+            gxwjxh:'',
+            shenhewjxh:''
         }
     },
     
@@ -122,8 +140,12 @@ export default {
                 this.$loading.hide()
                 res.total.forEach(item=>{
                     if(item.wjmc=='拟预售楼盘土地及建筑物未抵押证明（高新区必传）'){
-                         this.imgSrcArr = item.uploadList
-                         this.gxwjxh = item.wjxh
+                        this.imgSrcArr = item.uploadList
+                        this.gxwjxh = item.wjxh
+                    }
+                    if(item.wjmc=='审核人员上传资料'){
+                        this.imgshenheArr = item.uploadList
+                        this.shenhewjxh =  item.wjxh
                     }
                 })
                 this.$forceUpdate();
@@ -147,7 +169,7 @@ export default {
         },
 
         //上传现场照片
-        uploadFile1(e){
+        uploadFile1(e,wjxh,wjmc){
             let file = e.target.files;
             file.forEach(file=>{
                 let reader = new FileReader();
@@ -160,8 +182,8 @@ export default {
                     imgdata:valueUrl.split('base64,')[1],
                     sjly: "现场拍摄",
                     ywbh: that.ywbh,
-                    zjmc: "拟预售楼盘土地及建筑物未抵押证明（高新区必传）",
-                    zjxh: that.gxwjxh
+                    zjmc: wjmc,
+                    zjxh: wjxh
                     }).then(res=>{
                         that.refresh()
                     })

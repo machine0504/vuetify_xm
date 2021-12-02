@@ -188,7 +188,10 @@ router.beforeEach(async (to, from, next)=>{
 	if(to.query.tlxx_previewImg){
 		console.log('铜陵一体机查看合同,放行')
 		next();
-	}else if(to.path == '/govlogin'){
+	}else if(to.path == '/dfqgovlogin'){
+		next();
+	}
+	else if(to.path == '/govlogin'){
         next();
 	}else if(to.path.indexOf('/govlogintext')!=-1||to.path.indexOf('/govlogintuser')!=-1){
         next();
@@ -206,7 +209,7 @@ router.beforeEach(async (to, from, next)=>{
 			next();
 		}else{
 			await store.commit('barShow', false);
-			if(to.path.indexOf('/third-login') !=-1||to.path=='/login'|| to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/goPayOffline' || to.path == '/goThreePage' || to.path == '/scanAdvance'|| to.path == '/ctt/ht/prehtview' || to.path == '/bjsInite' || to.path == '/bjsLogin'||to.path=='/xxuploads'||to.path=='/websocket'||to.path=='/cardOCR'||to.path=='/pdf-view'){
+			if(to.path.indexOf('/third-login') !=-1||to.path=='/login'|| to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/goPayOffline' || to.path == '/goThreePage' || to.path == '/scanAdvance'|| to.path == '/ctt/ht/prehtview' || to.path == '/bjsInite' || to.path == '/bjsLogin'||to.path=='/xxuploads'||to.path=='/websocket'||to.path=='/cardOCR'||to.path=='/pdf-view'||to.path=='/tlys'){
 				next();
 			}else{
 				if(storage.getItem('_fromLogin')){

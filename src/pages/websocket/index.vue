@@ -356,6 +356,10 @@ export default {
               let name = JSON.parse(msg).name;
               let uuid = JSON.parse(msg).uuid;
               that.pbcarmer(name, conn, uuid);
+            } else if(JSON.parse(msg).name == "tlys"){
+              let gr = JSON.parse(msg).gr;
+              let uuid = JSON.parse(msg).uuid;
+              that.tlys(conn, gr, uuid);
             } else if (JSON.parse(msg).name == "heartCheck") {
               that.wsserver.send(
                 { uuid: conn.uuid },
@@ -598,6 +602,16 @@ export default {
         );
       }
     },
+    async tlys(conn, gr, uuid){
+          this.$router.push({
+            path: `/tlys`,
+            query: {
+              uuid: conn.uuid,
+              gr:gr,
+              uuid1: uuid,
+            },
+          });
+    }
   },
 };
 </script>

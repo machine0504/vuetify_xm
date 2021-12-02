@@ -391,7 +391,7 @@ export default {
 							localStorage.setItem('deviceNo', deviceNo);
 							localStorage.setItem('deviceType', deviceType);
 							let isdfq = localStorage.getItem('panduandfq')
-							if(isdfq==true){
+							if(isdfq=='true'){
                                 this.$router.push('/govlogin?dfq=true');
 							}else{
                                  this.$router.push('/govlogin');

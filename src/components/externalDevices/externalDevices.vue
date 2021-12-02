@@ -425,6 +425,7 @@ export default {
           case "ht":
           case "zf":
           case "pbcarmer":
+          case "tlys":
             return JSON.parse(data);
           default:
             break;
@@ -709,6 +710,45 @@ export default {
             .catch((err) => {
               reject(err);
             });
+        }
+      });
+    },
+    //铜陵线下隐私保护
+    /*
+    隐私保护所需参数 name=tlys  uuid gr:{grqch: zjhm:}
+    返回结果 {name:'zf',value:{result:'操作成功',uuid:xxxx}}
+    */
+    async tlys(data) {
+      console.log(51222,data)
+      return new Promise((resolve, reject) => {
+        if (this.deviceType == "pingban") {
+          if (!this.connectOk) {
+            this.$message.warning("请先链接设备!");
+            reject("请先链接设备!");
+          } else {
+            if (!window.cordova) {
+              this.websocket.send(
+                JSON.stringify({
+                  name: data.name, //websocketServer执行事件依据
+                  uuid: data.uuid, //序号
+                  gr: data.gr, //个人信息
+                })
+              );
+              //接收到消息的回调方法
+              this.websocket.onmessage = (event) => {
+                this.reset();
+                let res = this.wsAccept(event.data);
+                if (res.name == "heartOk") {
+                  return;
+                }
+                resolve(res);
+              };
+            }
+          }
+        } else {
+          this.$confirm('设备连接错误',[{
+            text:'知道了'
+          }])
         }
       });
     },

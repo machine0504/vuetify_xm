@@ -178,64 +178,64 @@
 		</template>
 		<!-- 人员展示列表 -->
 		<v-dialog v-model="dialog" persistent max-width="600px">
-      <v-card>
-        <v-card-title>
-          <span class="headline">设置页面</span>
-        </v-card-title>
-        <v-card-text>
-          <v-container>
-            <v-row>
-			  <v-col cols="12">
-                <v-file-input
-                  accept="image/*"
-                  placeholder="请选择一张照片作为头像"
-                  prepend-icon="mdi-camera"
-                  label="工作人员照片"
-                  dense
-                  @change="imageFn($event)"
-                ></v-file-input>
-              </v-col>
-              <v-col cols="12">
-                <v-text-field
-                  label="工作人员姓名"
-                  v-model="staff.staffname"
-                  prepend-icon="mdi-account"
-                  color="#9575cd"
-                  dense
-                ></v-text-field>
-              </v-col>
-              <v-col cols="12">
-                <v-text-field
-                  label="工作人员工号"
-                  v-model="staff.staffnumber"
-                  prepend-icon="mdi-smart-card-outline"
-                  color="#9575cd"
-                  dense
-                ></v-text-field>
-              </v-col>
-              <v-col cols="12">
-                <v-text-field
-                  label="窗口号"
-                  v-model="staff.staffmobile"
-                  prepend-icon="mdi-card-account-phone-outline"
-                  color="#9575cd"
-                  dense
-                ></v-text-field>
-              </v-col>
-            </v-row>
-          </v-container>
-        </v-card-text>
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn color="blue darken-1" text @click="dialog = false" x-large>
-            关闭
-          </v-btn>
-          <v-btn color="blue darken-1" text @click="saveFn" x-large>
-            保存
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+			<v-card>
+				<v-card-title>
+				<span class="headline">设置页面</span>
+				</v-card-title>
+				<v-card-text>
+				<v-container>
+					<v-row>
+					<v-col cols="12">
+						<v-file-input
+						accept="image/*"
+						placeholder="请选择一张照片作为头像"
+						prepend-icon="mdi-camera"
+						label="工作人员照片"
+						dense
+						@change="imageFn($event)"
+						></v-file-input>
+					</v-col>
+					<v-col cols="12">
+						<v-text-field
+						label="工作人员姓名"
+						v-model="staff.staffname"
+						prepend-icon="mdi-account"
+						color="#9575cd"
+						dense
+						></v-text-field>
+					</v-col>
+					<v-col cols="12">
+						<v-text-field
+						label="工作人员工号"
+						v-model="staff.staffnumber"
+						prepend-icon="mdi-smart-card-outline"
+						color="#9575cd"
+						dense
+						></v-text-field>
+					</v-col>
+					<v-col cols="12">
+						<v-text-field
+						label="窗口号"
+						v-model="staff.staffmobile"
+						prepend-icon="mdi-card-account-phone-outline"
+						color="#9575cd"
+						dense
+						></v-text-field>
+					</v-col>
+					</v-row>
+				</v-container>
+				</v-card-text>
+				<v-card-actions>
+				<v-spacer></v-spacer>
+				<v-btn color="blue darken-1" text @click="dialog = false" x-large>
+					关闭
+				</v-btn>
+				<v-btn color="blue darken-1" text @click="saveFn" x-large>
+					保存
+				</v-btn>
+				</v-card-actions>
+			</v-card>
+		</v-dialog>
 	</div>
 </template>
 
@@ -511,17 +511,39 @@ export default {
 		//3.查询单位
 		//4.选择身份以人查房
 		async searchFn1() {
-		  let params = {
-				name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
-				uuid:this.$bit.uuid(),
-		  	}
-			await this.externalDevices.cardOCR(params).then(async res=>{
-				console.log(res)
-				this.searchData.grqch = res.value.grqch;
-				this.searchData.zjhm = res.value.zjhm;
-				this.ydgr_dz=res.value.dz;
-				await this.getDwListByZjhmFn(this.searchData);
-			})	
+			if (this.versionType.indexOf('铜陵') != -1) {
+				let params = {
+						name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
+						uuid:this.$bit.uuid(),
+					}
+					await this.externalDevices.cardOCR(params).then(async res=>{
+						console.log(res)
+						this.searchData.grqch = res.value.grqch;
+						this.searchData.zjhm = res.value.zjhm;
+						this.ydgr_dz=res.value.dz;
+						this.searchData.ywxh=this.ywxh
+						let nparams={
+							name:'tlys',//隐私保护所需参数 name=tlys  uuid gr:{grqch: zjhm:}
+							uuid:this.$bit.uuid(),
+							gr:this.searchData
+						}
+						await this.externalDevices.tlys(nparams).then(async res=>{
+							this.listData.push(res.value.item)
+						})
+					})	
+			}else{
+				let params = {
+						name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
+						uuid:this.$bit.uuid(),
+					}
+					await this.externalDevices.cardOCR(params).then(async res=>{
+						console.log(res)
+						this.searchData.grqch = res.value.grqch;
+						this.searchData.zjhm = res.value.zjhm;
+						this.ydgr_dz=res.value.dz;
+						await this.getDwListByZjhmFn(this.searchData);
+					})	
+			}
 		},
 		//搜索2
 		async searchFn2() {
@@ -533,11 +555,35 @@ export default {
 			// 	await this.$message.warning('请输入证件号码!');
 			// 	return false;
 			// }
-			if(!this.searchData.grqch||!this.searchData.zjhm){
-				this.pageData.currPageNo = 1;
-				await this.searchFn({grqch:'',zjhm:''})
+
+			/*铜陵 2021-11-29
+			花主任需求:大厅窗口和银行端使用一体化平台，二手买卖和抵押业务界面上使用申请人名字和身份证号查出所有房屋信息，
+			对个人信息存在泄漏的风险；应该增加条件查询申请人要办理的房屋进行申请，而不是查出所有房屋信息
+			*/
+			if (this.versionType.indexOf('铜陵') != -1) {
+				if(!this.searchData.grqch||!this.searchData.zjhm){
+					this.pageData.currPageNo = 1;
+					await this.searchFn({grqch:'',zjhm:''})
+				}else{
+					// await this.getDwListByZjhmFn(this.searchData);
+					/*调用websocket传递个人信息*/
+					this.searchData.ywxh=this.ywxh
+					let params={
+						name:'tlys',//隐私保护所需参数 name=tlys  uuid gr:{grqch: zjhm:}
+						uuid:this.$bit.uuid(),
+						gr:this.searchData
+					}
+					await this.externalDevices.tlys(params).then(async res=>{
+						this.listData.push(res.value.item)
+					})
+				}
 			}else{
-				await this.getDwListByZjhmFn(this.searchData);
+				if(!this.searchData.grqch||!this.searchData.zjhm){
+					this.pageData.currPageNo = 1;
+					await this.searchFn({grqch:'',zjhm:''})
+				}else{
+					await this.getDwListByZjhmFn(this.searchData);
+				}
 			}
 		},
 		//申请业务

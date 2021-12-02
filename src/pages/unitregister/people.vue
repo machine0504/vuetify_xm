@@ -75,6 +75,22 @@
                 </v-col>
               </v-row>
             </template>
+            <template v-if="mbitems.length > 0">
+              <v-chip class="ma-2" color="primary" label>
+                <v-icon left>mdi-account</v-icon>
+                社团
+              </v-chip>
+              <v-row>
+                <v-col :cols="cols" v-for="(item, i) in mbitems" :key="i">
+                  <v-radio
+                    :label="item.dickey
+                    "
+                    color="red"
+                    :value="item.dickey"
+                  ></v-radio>
+                </v-col>
+              </v-row>
+            </template>
             <template v-if="yhitems.length > 0">
               <v-chip class="ma-2" color="primary" label>
                 <v-icon left>mdi-account-supervisor-outline</v-icon>
@@ -208,6 +224,8 @@ export default {
       qyitems: [],
       //政府
       zfitems: [],
+      //民办
+      mbitems:[],
       //用户体验
       yhitems: [],
       dwlb: "",
@@ -278,6 +296,8 @@ export default {
         v.dickey.indexOf("公积金中心")!==-1
       ) {
         this.zfitems.push(v);
+      } else if( v.dickey.indexOf("房地产协会") !== -1){
+        this.mbitems.push(v)
       } else if (
         v.dickey.indexOf("研发人员") !== -1 ||
         v.dickey.indexOf("体验用户") !== -1
@@ -739,6 +759,7 @@ export default {
         case "勘查企业":
         case "勘测企业":
         case "租赁企业":
+        case "房地产协会":
           this.government = false;
           this.company = false;
           this.money = false;
