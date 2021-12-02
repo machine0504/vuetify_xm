@@ -693,6 +693,7 @@ export default {
             })
             .then((res) => {
               console.log(res);
+              console.log(123)
               this.typeArray = menuRouter3(res, this.typeArray,this.shzt);
               let arrdata=this.typeArray
               //去除重复名称
