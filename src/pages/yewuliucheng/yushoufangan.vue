@@ -18,7 +18,7 @@
                             </div>
                             <div class='input' >
                                 <label for='shuju'></label>
-                                <input  @change="uploadFile1($event,shenhewjxh,'审核人员上传资料')" type="file" id="shuju"
+                                <input  @change="uploadFile1($event,'审核人员上传资料')" type="file" id="shuju"
                                     accept="image/*" 
                                     />
                             </div>
@@ -30,8 +30,8 @@
                             <img class='show-img-item'   :src='item.zjlj' />
                         </div>
                         <div class='input' >
-                            <label for='shuju'></label>
-                            <input  @change="uploadFile1($event,gxwjxh,'拟预售楼盘土地及建筑物未抵押证明（高新区必传）')" type="file" id="shuju"
+                            <label for='shujut'></label>
+                            <input  @change="uploadFile1($event,'拟预售楼盘土地及建筑物未抵押证明（高新区必传）')" type="file" id="shujut"
                                 accept="image/*" 
                                 />
                         </div>
@@ -142,6 +142,7 @@ export default {
                     if(item.wjmc=='拟预售楼盘土地及建筑物未抵押证明（高新区必传）'){
                         this.imgSrcArr = item.uploadList
                         this.gxwjxh = item.wjxh
+                        console.log(this.gxwjxh)
                     }
                     if(item.wjmc=='审核人员上传资料'){
                         this.imgshenheArr = item.uploadList
@@ -169,7 +170,15 @@ export default {
         },
 
         //上传现场照片
-        uploadFile1(e,wjxh,wjmc){
+        uploadFile1(e,wjmc){
+            let xh = ''
+            console.log(wjmc)
+            if(wjmc=='审核人员上传资料'){
+                xh = this.shenhewjxh
+            }else{
+                console.log('cccc')
+                xh = this.gxwjxh
+            }
             let file = e.target.files;
             file.forEach(file=>{
                 let reader = new FileReader();
@@ -183,7 +192,7 @@ export default {
                     sjly: "现场拍摄",
                     ywbh: that.ywbh,
                     zjmc: wjmc,
-                    zjxh: wjxh
+                    zjxh:xh
                     }).then(res=>{
                         that.refresh()
                     })
