@@ -380,15 +380,6 @@ export default {
 		//获取定位
 		async geolocationFn() {
 			await this.$loading.hide();
-			try{
-                let lastcitytest = this.$bit.storage.getItem('lastCity')
-				if( lastcitytest){
-				this.changeBaseUrl(null,lastcitytest)
-				}
-			}catch(e){
-
-			}
-			
 			if(window.AmapLocation){
 				console.log('开始定位...');
 				// 进行定位
@@ -428,8 +419,15 @@ export default {
 						}else if (geolocationVersionType != window.baseConfig.versionType) {
 				    	this.$confirm(`定位显示您在:${res.city}!`, [
 				    		{ text: '不切换' ,onPress:()=>{
-									this.$bit.storage.setItem('lastCity',window.baseConfig.versionType);
+								try{
+									let lastcitytest = this.$bit.storage.getItem('lastCity')
+									if( lastcitytest){
+									this.changeBaseUrl(null,lastcitytest)
+									}
+								}catch(e){
+                                    this.$bit.storage.setItem('lastCity',window.baseConfig.versionType);
 									this.$loading.hide();
+								}
 								}},
 				    		{
 				    			text: `切换到${res.city}`,
@@ -447,6 +445,15 @@ export default {
 						this.$loading.hide();
 				});
 			}else{
+				//如果没有用定位切换当前城市 则用
+				try{
+					let lastcitytest = this.$bit.storage.getItem('lastCity')
+					if( lastcitytest){
+					    this.changeBaseUrl(null,lastcitytest)
+					}
+				}catch(e){
+
+				}
 				this.$loading.hide();
 				if(callback){callback()}
 			}
@@ -717,7 +724,6 @@ export default {
 				if (/(Android)/i.test(navigator.userAgent)) {
 					console.log('进入cordova');
 					document.addEventListener( 'deviceready', () => {
-						 
 							console.log('cordova初始化完成');
 							cordova.getAppVersion.getVersionNumber().then(async version => {
 									//当前版本
