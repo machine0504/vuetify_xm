@@ -367,9 +367,9 @@ export default {
 						this.cityOpts.push(configObj);
 					}
 				})
-				if(this.cityOpts.length>0){
-                    this.changeBaseUrl(null,lastCity)
-				}
+				// if(this.cityOpts.length>0){
+                //     this.changeBaseUrl(null,lastCity)
+				// }
 				await this.$loading.hide();
 				if(callback){callback()}
 			}).catch(async err=>{
@@ -380,6 +380,15 @@ export default {
 		//获取定位
 		async geolocationFn() {
 			await this.$loading.hide();
+			try{
+                let lastcitytest = this.$bit.storage.getItem('lastCity')
+				if( lastcitytest){
+				this.changeBaseUrl(null,lastcitytest)
+				}
+			}catch(e){
+
+			}
+			
 			if(window.AmapLocation){
 				console.log('开始定位...');
 				// 进行定位
