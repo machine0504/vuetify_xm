@@ -1,9 +1,9 @@
 <template>
-  <v-container>
+  <v-container fluid>
     <v-card elevation="12">
       <v-toolbar color="primary" dark flat>
         <v-icon>mdi-silverware</v-icon>
-        <v-toolbar-title>权限管控</v-toolbar-title>
+        <v-toolbar-title>权限管理</v-toolbar-title>
       </v-toolbar>
       <v-treeview
         selectable
@@ -14,11 +14,17 @@
         rounded
         v-model="itemKey"
       ></v-treeview>
-      <v-card-actions>
+      <!-- <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn color="success" @click="saveData">保存</v-btn>
-      </v-card-actions>
+      </v-card-actions> -->
     </v-card>
+    <v-btn color="success" fab class="fab_btn" @click="saveData" small>
+      保存
+    </v-btn>
+    <v-btn color="error" fab class="fab_btn_all" @click="allSelect" small>
+      全选
+    </v-btn>
   </v-container>
 </template>
 
@@ -27,44 +33,50 @@ export default {
   data: () => ({
     items: [],
     newarr: [],
-    itemKey:[]
+    itemKey: [],
+    //
+    size_item: [],
   }),
   async created() {
     //获取用户所有菜单
-    await this.$http.post("/qx/management/menus/tree",{
-      xtmc:this.$xtmc
-    }).then(res => {
-      this.items = res;
-      this.items.forEach(value => {
-        value.id = value.ywdyxh;
-        value.name = value.hdmc;
-        delete value.ywdyxh;
-        delete value.hdmc;
-        value.children.forEach(val => {
-          val.id = val.ywdyxh;
-          val.name = val.hdmc;
-          delete val.ywdyxh;
-          delete val.hdmc;
+    await this.$http
+      .post("/qx/management/menus/tree", {
+        xtmc: this.$xtmc,
+      })
+      .then((res) => {
+        this.items = res;
+        this.items.forEach((value) => {
+          value.id = value.ywdyxh;
+          value.name = value.hdmc;
+          delete value.ywdyxh;
+          delete value.hdmc;
+          value.children.forEach((val) => {
+            val.id = val.ywdyxh;
+            val.name = val.hdmc;
+            delete val.ywdyxh;
+            delete val.hdmc;
+          });
         });
       });
-    });
     //获取当前用户权限
-    await this.$http.post('/qx/getGrantMenuIDsByGrxh',{
-      xtmc:this.$xtmc,
-      grxh:this.$route.query.grxh
-    }).then(res=>{
-      res=res.filter(item=>{
-        let list=this.items.map(v=>v.id)
-        return !list.includes(item)
+    await this.$http
+      .post("/qx/getGrantMenuIDsByGrxh", {
+        xtmc: this.$xtmc,
+        grxh: this.$route.query.grxh,
       })
-      this.itemKey=[...new Set(res)]
-    })
+      .then((res) => {
+        res = res.filter((item) => {
+          let list = this.items.map((v) => v.id);
+          return !list.includes(item);
+        });
+        this.itemKey = [...new Set(res)];
+      });
   },
   methods: {
     selectData(e) {
       let newarr = [];
-      this.items.forEach(item => {
-        item.children.forEach(val => {
+      this.items.forEach((item) => {
+        item.children.forEach((val) => {
           if (e.includes(val.id)) {
             newarr.push(item.id);
           }
@@ -80,12 +92,56 @@ export default {
         .post("/qx/grant2user", {
           targetUserIds: [this.$route.query.grxh],
           authList: this.newarr,
-          xtmc:this.$xtmc
+          xtmc: this.$xtmc,
         })
-        .then(res => {
-          this.$router.replace('/user/myunit')
+        .then((res) => {
+          this.$message.success("授权成功");
+          this.$router.replace("/user/myunit");
         });
-    }
-  }
+    },
+    //全选
+    allSelect() {
+      this.$confirm("确认全部选中?", [
+        {
+          text: "否",
+        },
+        {
+          text: "是",
+          onPress: () => {
+            let allArr = [];
+            this.items.forEach((v) => {
+              allArr.push(v.id);
+              v.children.forEach((m) => {
+                allArr.push(m.id);
+              });
+            });
+            allArr = [...new Set(allArr)];
+            this.$http
+              .post("/qx/grant2user", {
+                targetUserIds: [this.$route.query.grxh],
+                authList: allArr,
+                xtmc: this.$xtmc,
+              })
+              .then((res) => {
+                this.$message.success("授权成功");
+                this.$router.replace("/user/myunit");
+              });
+          },
+        },
+      ]);
+    },
+  },
 };
 </script>
+<style scoped>
+.fab_btn {
+  position: fixed;
+  top: 160px;
+  right: 100px;
+}
+.fab_btn_all {
+  position: fixed;
+  top: 160px;
+  right: 50px;
+}
+</style>
