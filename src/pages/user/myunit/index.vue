@@ -191,6 +191,8 @@ export default {
 			grqch: '',
 			//法定代表人
 			fddbrzjhm: '',
+			//法定代表人和单位管理员为同一种的情况
+			fddwtogether:'',
 			//单位负责人
 			yhdwfzr: '',
 			//拥有角色
@@ -325,6 +327,10 @@ export default {
 									}
 									if (v.roleid == 51) {
 										this.fddbrzjhm = v.grxh;
+										//2021-12-05
+										if(v.lxdh==JSON.parse(localStorage.getItem('_userinfo')).lxdh){
+											this.fddwtogether=JSON.parse(localStorage.getItem('_userinfo')).grxh
+										}
 									}
 									if (v.roleid == 52) {
 										this.yhdwfzr = v.grxh;
@@ -365,6 +371,10 @@ export default {
 													}
 													if (v.roleid == 51) {
 														this.fddbrzjhm = v.grxh;
+														//2021-12-05
+														if(v.lxdh==JSON.parse(localStorage.getItem('_userinfo')).lxdh){
+															this.fddwtogether=JSON.parse(localStorage.getItem('_userinfo')).grxh
+														}
 													}
 													if (v.roleid == 52) {
 														this.yhdwfzr = v.grxh;
@@ -661,7 +671,7 @@ export default {
 					share:
 						this.yhdwfzr !== ''
 							? `bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&yhdwfzr=${this.yhdwfzr}`
-							: `bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&fddbrzjhm=${this.fddbrzjhm}`,
+							: `bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&fddbrzjhm=${this.fddbrzjhm}&fddwtogether=${this.fddwtogether}`,
 					shareType: sessionId
 				});
 			}
