@@ -3,37 +3,24 @@
     <div class="idcard-wrap">
       <div class="message" style="position:relative">
         <span class="title">本人身份证:</span>
-        <button
-          type="text"
-          class="btn"
-          @click="getdzzj"
-          v-if="versionType.indexOf('盐城') !== -1||versionType.indexOf('连云港') !== -1"
-        >
+        <button type="text" class="btn" @click="getdzzj" v-if="versionType.indexOf('盐城') !== -1||versionType.indexOf('连云港') !== -1">
           获取电子证照
         </button>
         <template>
-          <button
-            @click="carmerShow = false"
-            v-if="
+          <button @click="carmerShow = false" v-if="
               (dqgrInfo.dqdwlb.indexOf('资规') != -1 ||
                 dqgrInfo.dqdwlb.indexOf('住建') != -1) &&
               $bit.deviceType == 'PC' &&
               carmerShow&&versionType.indexOf('盐城') == -1
-            "
-            class="closegpy"
-          >
+            " class="closegpy">
             关闭高拍仪
           </button>
-          <button
-            @click="highCarmer"
-            v-if="
+          <button @click="highCarmer" v-if="
               (dqgrInfo.dqdwlb.indexOf('资规') != -1 ||
                 dqgrInfo.dqdwlb.indexOf('住建') != -1) &&
               $bit.deviceType == 'PC' &&
               !carmerShow&&versionType.indexOf('盐城') == -1
-            "
-            class="opengpy"
-          >
+            " class="opengpy">
             使用高拍仪
           </button>
         </template>
@@ -44,22 +31,8 @@
           <img :src="imgsrcz" alt width="200" height="150" />
         </div>
         <div class="upload" v-else style="position: relative">
-          <img
-            v-lazy="compressImg(imgsrczobj, 0)"
-            width="200"
-            height="150"
-            class="content"
-            :large="compressImg(imgsrczobj, 1)"
-            :preview="imgsrczobj.fjwjxh"
-            :preview-text="imgsrczobj.wjmc"
-          />
-          <img
-            src="../../assets/delete.png"
-            class="delete"
-            width="30"
-            height="30"
-            @click="deleteImgz($event, imgsrczobj.wjxh)"
-          />
+          <img v-lazy="compressImg(imgsrczobj, 0)" width="200" height="150" class="content" :large="compressImg(imgsrczobj, 1)" :preview="imgsrczobj.fjwjxh" :preview-text="imgsrczobj.wjmc" />
+          <img src="../../assets/delete.png" class="delete" width="30" height="30" @click="deleteImgz($event, imgsrczobj.wjxh)" />
         </div>
         <hr />
         <template v-if="!dzzj">
@@ -67,22 +40,8 @@
             <img :src="imgsrcf" alt width="200" height="150" />
           </div>
           <div class="upload" v-else style="position: relative">
-            <img
-              v-lazy="compressImg(imgsrcfobj, 0)"
-              width="200"
-              height="150"
-              class="content"
-              :large="compressImg(imgsrcfobj, 1)"
-              :preview="imgsrcfobj.fjwjxh"
-              :preview-text="imgsrcfobj.wjmc"
-            />
-            <img
-              class="delete"
-              src="../../assets/delete.png"
-              width="30"
-              height="30"
-              @click="deleteImgf($event, imgsrcfobj.wjxh)"
-            />
+            <img v-lazy="compressImg(imgsrcfobj, 0)" width="200" height="150" class="content" :large="compressImg(imgsrcfobj, 1)" :preview="imgsrcfobj.fjwjxh" :preview-text="imgsrcfobj.wjmc" />
+            <img class="delete" src="../../assets/delete.png" width="30" height="30" @click="deleteImgf($event, imgsrcfobj.wjxh)" />
           </div>
         </template>
       </div>
@@ -93,15 +52,7 @@
     <div class="file-wrap" v-if="dialog">
       <div class="file">
         <span>相册上传</span>
-        <input
-          type="file"
-          @change="uploadFile1($event)"
-          title
-          class="upload-file"
-          ref="inputer"
-          :capture="platform ? ios : android"
-          accept="image/*"
-        />
+        <input type="file" @change="uploadFile1($event)" title class="upload-file" ref="inputer" :capture="platform ? ios : android" accept="image/*" />
       </div>
       <div class="file" v-if="cordovash" @click="carmerFold">
         <span>拍照上传</span>
@@ -109,21 +60,14 @@
     </div>
     <!-- 高拍仪 -->
     <template v-if="carmerShow">
-      <div
-        style="
+      <div style="
           position: absolute;
           top: 110px;
           right: 100px;
           cursor: pointer;
           z-index: 99;
-        "
-        v-drag
-      >
-        <img
-          style="width: 800px; height: 600px"
-          class="xform"
-          src="http://127.0.0.1:38088/video=stream&camidx=0"
-        />
+        " v-drag>
+        <img style="width: 800px; height: 600px" class="xform" src="http://127.0.0.1:38088/video=stream&camidx=0" />
         <br />
       </div>
     </template>
@@ -170,7 +114,7 @@ export default {
       submitBtn: false,
       carmerShow: false,
       //
-      lb:window.baseConfig.lb,
+      lb: window.baseConfig.lb,
     };
   },
   components: { externalDevices },
@@ -275,8 +219,8 @@ export default {
   methods: {
     /*eslint-disable*/
     //关闭窗口
-    closeYW(){
-       this.isShow=false
+    closeYW() {
+      this.isShow = false
     },
     //使用高拍仪
     async highCarmer() {
@@ -361,7 +305,7 @@ export default {
               this.externalDevices = this.$refs.externalDevices;
               let data = {
                 uuid: this.$bit.uuid(),
-                sysIp:localStorage.getItem('deviceNo')
+                sysIp: localStorage.getItem('deviceNo')
               };
               this.externalDevices
                 .gpyRequest1(data)
@@ -420,7 +364,7 @@ export default {
           czzt: this.grInfo.grqch,
           czztdm: this.grInfo.zjhm,
           imgdata: dataURL,
-          sjly:"现场拍摄"
+          sjly: "现场拍摄"
         })
         .then((res) => {
           if (this.imgzf == 1) {
@@ -450,7 +394,7 @@ export default {
       this.$http.get(`/file/delete?id=${wjxh}`).then((res) => {
         this.imgsrczok = false;
         this.imgsrczobj = null;
-        this.dzzj=false
+        this.dzzj = false
       });
     },
     deleteImgf(e, wjxh) {
@@ -494,6 +438,7 @@ export default {
       await this.$http
         .post("/adiAllPost/dsj-dzzz-zzxz", {
           CertificateHolderCode: this.grInfo.zjhm,
+          CertificateHolderName: this.grInfo.grqch,
           CertificateNumber: CertificateNumber, //证照编号
           CertificateType: "中华人民共和国居民身份证",
         })
@@ -512,7 +457,7 @@ export default {
                     czzt: this.grInfo.grqch,
                     czztdm: this.grInfo.zjhm,
                     imgdata: dataurl,
-                    sjly:'大数据中心'
+                    sjly: '大数据中心'
                   })
                   .then((res) => {
                     this.imgsrczobj = res;
