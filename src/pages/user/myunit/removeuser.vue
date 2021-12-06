@@ -32,7 +32,8 @@ export default {
       dqgrqch: "",
       grqch: "",
       fddbrzjhm: "",
-      yhdwfzr:""
+      fddwtogether: "",
+      yhdwfzr: "",
     };
   },
   created() {
@@ -52,22 +53,24 @@ export default {
           },
         ]);
       }
-    }
-    else{
+    } else {
       this.grxh = this.$route.query.grxh;
       this.dqgrqch = this.$route.query.dqgrqch;
       this.grqch = this.$route.query.grqch;
       this.fddbrzjhm = this.$route.query.fddbrzjhm;
+      this.fddwtogether = this.$route.query.fddwtogether;
       let grxh = JSON.parse(localStorage.getItem("_userinfo")).grxh;
       if (grxh != this.fddbrzjhm) {
-        this.$confirm("请法定代表人审核.014MDX", [
-          {
-            text: "知道了",
-            onPress: () => {
-              this.$router.replace("/index");
+        if (grxh != this.fddwtogether) {
+          this.$confirm("请法定代表人审核.014MDX", [
+            {
+              text: "知道了",
+              onPress: () => {
+                this.$router.replace("/index");
+              },
             },
-          },
-        ]);
+          ]);
+        }
       }
     }
   },
