@@ -179,7 +179,7 @@
                                                         label="付款节点"
                                                         :items="fkjdArr"
                                                         itemText="dickey"
-                                                        itemValue="id"
+                                                        itemValue="dicvalue"
                                                         :rules="formRules.NOEmpty"
                                                         returnItem
                                                         noDefault
