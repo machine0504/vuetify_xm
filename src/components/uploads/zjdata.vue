@@ -879,7 +879,7 @@ export default {
     },
     //非代理业务 身份证不在上传资料中上传
     zjEdit(wjmc) {
-      if (wjmc.indexOf("身份证") != -1) {
+      if (wjmc.indexOf("身份证") != -1&&this.versionType.indexOf('铜陵') == -1) {
         if (
           this.$bit.isAgentFn(this.modulesData) == "否" &&
           this.$bit.isMiddlemanFn(this.modulesData) == "否"
