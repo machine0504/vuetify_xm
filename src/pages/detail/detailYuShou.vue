@@ -410,6 +410,8 @@
 														<v-col  class="" v-if="canEdit">
 															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
 															 rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
+															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
+															 rounded dark @click.stop="openQuick_zdxj(i)">最低限价</v-btn>
 														</v-col>
 													</v-col>
 											    </v-row>
@@ -421,7 +423,8 @@
 												<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
 												  <v-row align="center" justify="center" cols="4" >
 													  <div class='a-upload'>
-														  <v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel(item.zxh)"><span style="margin-bottom: 3px;">导出拟售单价表</span></v-btn>
+														  <v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel(item.zxh)"><span style="margin-bottom: 3px;">
+														  导出拟售单价表</span></v-btn>
 													  </div>
 												  </v-row>
 												  <v-row align="center" justify="center" cols="4">
@@ -431,6 +434,24 @@
 												             accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
 												              />拟售单价表单上传
 												      </div>
+												  </v-row>
+												</v-row>
+											</div>
+											<div  class="color-div" ref="colorDiv" >
+												<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+												  <v-row align="center" justify="center" cols="4" >							  
+													  <div class='a-upload' style="background: aliceblue;">
+														  <v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel_zdxj(item.zxh)"><span style="margin-bottom: 3px;">
+														  导出最低限价表</span></v-btn>
+													  </div>
+												  </v-row>
+												  <v-row align="center" justify="center" cols="4">
+													  <div class='a-upload' style="background: aliceblue;">
+														  <label for='shuju'></label>
+														  <input  type="file" id="shuju" @change="uploadFile_zjxj($event,listData)"
+															 accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
+															  />最低限价表单上传
+													  </div>
 												  </v-row>
 												</v-row>
 											</div>
@@ -575,6 +596,14 @@
 													      {{itemsFWXX.tmdj}}元/㎡
 													      </v-col>
 													  </v-row>
+													  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+													      <v-col cols="6" class="text-left">
+													      最低限价(元/㎡)：
+													      </v-col>
+													      <v-col cols="6" class="text-right">
+													      {{itemsFWXX.zdxj}}元/㎡
+													      </v-col>
+													  </v-row>
 											        </v-radio-group>
 											      </v-card-text>
 											      <v-divider></v-divider>
@@ -619,66 +648,33 @@
 							</v-card>
 						</v-dialog>
 					</v-row>
+					<v-row justify="center">
+						<v-dialog v-model="zdxj_dialog" max-width="600px">
+							<v-card>
+								<v-form ref="form_piliang" v-model="valid_piliang">
+									<v-card-text class="pb-0">
+										<v-row>
+											<v-col cols="12" class="py-0">
+												<bit-input required auto-grow label="最低限价(元/㎡)" v-model="zdxj" :rules="formRules.float2Rules"
+												 clearable></bit-input>
+											</v-col>
+										</v-row>
+									</v-card-text>
+									<v-card-actions>
+										<v-col class="pt-0 d-flex justify-space-around" cols="12">
+											<v-btn color="primary" @click="save_zdxj()">保存</v-btn>
+										</v-col>
+									</v-card-actions>
+								</v-form>
+							</v-card>
+						</v-dialog>
+					</v-row>
 				</template>
 			</div>
 
 			<!-- 13.资金监管情况 -->
 			<div class="pa-2" v-show="Step == 8">
 				<zjjg ref="zjjg" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></zjjg>
-				<!-- <v-form ref="form" lazy-validation>
-					<div class="modules-div">
-						<v-card flat>
-						<div class="bit-title"><bit-title title="业务"></bit-title></div>
-							<v-card outlined>
-								<v-card-text class="pa-2 pb-3 pt-1">
-									<v-row class="pa-0 ma-0">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
-										</v-col>
-									</v-row>
-								</v-card-text>
-							</v-card>
-						</v-card>
-					</div>
-					<div class="modules-div">
-						<v-card flat>
-							<div class="bit-title"><bit-title title="项目"></bit-title></div>
-								<v-card outlined >
-									<v-card-text class="pa-2 pb-3 pt-1">
-										<add-ress :edit="canEditFn()" :area="{sheng:jsxmData.sheng,shi:jsxmData.shi,qx:jsxmData.qx}" @areaChange="areaChangeFn"></add-ress>
-										<v-row class="pa-0 ma-0">
-											
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" :disabled="!canEdit" v-model="jsxmData.xmmc" clearable auto-grow></bit-input></v-col>
-											
-										</v-row>
-									</v-card-text>
-								</v-card>
-						</v-card>
-					</div>
-					<div class="modules-div">
-						<v-card flat>
-						<div class="bit-title"><bit-title title="资金监管"></bit-title></div>
-						<div class="modules-content" style="margin-bottom: 10px;">
-								<v-card outlined>
-									<v-card-text class="pa-2 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称" v-model="jsxmData.zjjgyhqch" auto-grow clearable disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" v-model="jsxmData.jgzjzh" auto-grow clearable disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管协议编号" v-model="jsxmData.jgxybh" auto-grow clearable disabled></bit-input></v-col>
-										</v-row>
-									</v-card-text>
-								</v-card>
-							<v-card-text class="pa-2 pb-3 pt-1">
-								<span style="color: forestgreen;">
-									<p>*我公司承诺：与公积金中心、商业银行等机构合作按揭贷款业务时，购房人的按揭款由金融机构直接划到预售款缴款账户（托管账户）；承诺将购房人交纳的转为房款的定金、首付款、首期款、分期付款等各阶段购房款全部存入缴款账户（托管账户）；
-									承诺严格执行商品房预售资金监管各项规定，在本项目相应楼栋撤销预售资金监管前，依法依规使用预售资金。</p>
-								</span>
-							</v-card-text>
-						</div>
-						</v-card>
-					</div>
-				</v-form> -->
 			</div>
 		<!-- 11.预售物业管理 -->
 		<div class="pa-2" v-if="Step == 9">
@@ -1044,8 +1040,10 @@ export default {
 			zxsp:null,
 			zxdj:null,
 			nsdj:null,//拟售单价
+			zdxj:null,//最低限价
 			htyl:null,
 			dialog: false,
+			zdxj_dialog:false,
 			valid_piliang: true,
 			Step:0,
 			grlbOpts:[],
@@ -1163,6 +1161,7 @@ export default {
 		this.bcysmj = 0;
 		this.bcysts = 0;
 		this.nsdj = null;
+		this.zdxj = null;
 		this.zxsp =null;
 		this.zxdj =null;
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
@@ -2095,6 +2094,15 @@ export default {
 				this.$message.error("请选择房屋!");
 			}
 		},
+		//最低限价
+		openQuick_zdxj(i){
+			if(this.choosedArr[0].hlist.length != 0){
+				this.zdxj_dialog = !this.zdxj_dialog;
+				this.zh1Ix = i;
+			} else {
+				this.$message.error("请选择房屋!");
+			}
+		},
 		async uploadFile1(e,listData){
 			
 			let file = e.target.files;
@@ -2140,6 +2148,49 @@ export default {
 			  }
 			});
 		},
+		//上传最低限价表单
+		async uploadFile_zjxj(e,listData){
+			let file = e.target.files;
+			file.forEach( (v) => {
+				if (v.type.split("/")[1].indexOf('sheet')!=-1||v.type.split("/")[1].indexOf('excel')!=-1) {
+			      let reader = new FileReader();
+			      reader.readAsDataURL(v);
+			      const that = this;
+			      reader.onload = async function () {
+			        that.valueUrl = this.result;
+			        await that.$http
+			          .post("/saveHuZdxjByBatchImport", {
+			            ywbh: that.ywbh,
+			            fileName: v.name,
+			            fileData: that.valueUrl.split(",")[1]
+			          }).then((res) => {
+						  console.log("res",res);
+						  console.log("this.listData",listData);
+						  let zlist = listData.jd_f.zhlist
+						  if(res.hList){
+							 for(let i = 0; zlist.length > i; i++){
+								for(let j = 0; zlist[i].hlist.length > j; j++){
+									for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
+										for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
+											for(let f = 0; res.hList.length > f; f++){
+												if(zlist[i].hlist[j].c[k].h[l].hdjdydm==res.hList[f].hdjdydm){
+													console.log("===4=====",4);
+													zlist[i].hlist[j].c[k].h[l].zdxj = res.hList[f].zdxj;
+												}
+											}
+										}
+									}
+								}
+							 }
+							 that.$message.success('最低限价导入成功,可点击房号查看!');
+						  }
+			          });
+			      };
+			  } else {
+			    this.$message.error("上传格式不正确.014MDX");
+			  }
+			});
+		},
 		copy() {
 			var copycode = document.getElementById("form_tone");
 			copycode.select(); // 选择对象
@@ -2148,10 +2199,17 @@ export default {
 		},
 		exportExcel(zxh){
 			console.log('zxh',zxh)
-			
 			this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1203_ywbh:${this.ywbh}_zxh:${zxh}`
 			console.log('allurl',this.allurl)
-			
+			this.systemJudge();
+		},
+		//最低限价表单下载地址
+		exportExcel_zdxj(zxh){
+			console.log('zxh',zxh)
+			this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1260_ywbh:${this.ywbh}_zxh:${zxh}`
+			this.systemJudge();
+		},
+		systemJudge(){
 			function checkMobile() {
 				var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
 						"Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
@@ -2227,6 +2285,44 @@ export default {
 				this.removeChoosed()
 				console.log('mm',this.choosedArr)
 				this.dialog = !this.dialog;
+			} else {
+				// this.$message.error(this.$CT.ERR_NOT_NULL);
+			}
+		},
+		//保存最低限价
+		save_zdxj(){
+			this.$refs.form_piliang.validate()
+			if (this.valid_piliang) {
+				let changeData = {
+					hxh:[],
+				}
+				for(let i = 0; this.choosedArr.length > i; i++){
+					for(let j = 0; this.choosedArr[i].hlist.length > j; j++){
+						if(this.choosedArr[i].hlist[j].nsdj){
+							if(this.zdxj<(this.choosedArr[i].hlist[j].nsdj)*0.85){
+								this.$message.error('最低限价('+this.zdxj+')应该大于拟售单价（发改委备案价）('+this.choosedArr[i].hlist[j].nsdj+')的85%！ZYX');
+							}else if(this.zdxj > this.choosedArr[i].hlist[j].nsdj){
+								this.$message.error('最低限价('+this.zdxj+')应该小于拟售单价（发改委备案价）('+this.choosedArr[i].hlist[j].nsdj+')！ZYX');
+							}else{
+								for(let i = 0; this.choosedArr.length > i; i++){
+									for(let j = 0; this.choosedArr[i].hlist.length > j; j++){
+										this.choosedArr[i].hlist[j].zdxj = this.zdxj;
+										changeData.hxh.push(this.choosedArr[i].hlist[j].hxh)
+									}
+									this.choosedArr[i].hlist=[];
+								}
+								changeData.zdxj = this.zdxj
+								console.log(changeData)
+								this.$http.post("/updateYsxkZdxj", changeData)
+								this.removeChoosed()
+								console.log('mm',this.choosedArr)
+								this.zdxj_dialog = !this.zdxj_dialog;
+							}
+						}else{
+							this.$message.error("请先维护拟售单价（发改委备案价）!ZYX");
+						}
+					}
+				}
 			} else {
 				// this.$message.error(this.$CT.ERR_NOT_NULL);
 			}
