@@ -380,6 +380,15 @@ export default {
 		//获取定位
 		async geolocationFn() {
 			await this.$loading.hide();
+			//先自动切换到
+			try{
+				let lastcitytesttab = this.$bit.storage.getItem('lastCity')
+				if( lastcitytesttab){
+					this.changeBaseUrl(null,lastcitytesttab)
+				}
+			}catch(e){
+
+			}
 			if(window.AmapLocation){
 				console.log('开始定位...');
 				// 进行定位
@@ -446,15 +455,7 @@ export default {
 						this.$loading.hide();
 				});
 			    
-				//先自动切换到
-				try{
-					let lastcitytesttab = this.$bit.storage.getItem('lastCity')
-					if( lastcitytesttab){
-					    this.changeBaseUrl(null,lastcitytesttab)
-					}
-				}catch(e){
-
-				}
+				
 			}else{
 				//如果没有用定位切换当前城市 则用
 				try{
