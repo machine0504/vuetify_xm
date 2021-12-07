@@ -31,6 +31,7 @@
 						<v-col style="color:#F0AD4E;font-size: 14px;" align="left">{{ allList.zjjgxx }}</v-col>
 					</v-row>
 					<v-col class="pa-8" cols="12" align="center" justify="center">		
+						<v-btn  @click="zxzfShow = true" style="width:100%;margin-bottom: 5px;" outlined color="#3198df">在线支付</v-btn>
 						<v-btn  @click="posShow = true" style="width:100%;margin-bottom: 5px;" outlined color="#3198df">POS刷卡支付</v-btn>
 						<v-btn  @click="queryJyzjlsFn" style="width:100%;" outlined color="#3198df">进出账流水</v-btn>	
 					</v-col>
@@ -159,7 +160,7 @@
 		</div>
 		<!-- POS -->
 		<template>
-			<v-dialog v-model="posShow" persistent max-width="500px">
+			<v-dialog v-model="posShow" persistent max-width="600px">
 				<v-card>
 					<v-card-title><span class="text-h4">请输入本次要支付的金额</span></v-card-title>
 					<v-card-text>
@@ -181,9 +182,53 @@
 				</v-card>
 			</v-dialog>
 		</template>
+		<!-- 在线支付 -->
+		<template>
+			<v-dialog v-model="zxzfShow" persistent max-width="600px">
+				<v-card>
+					<v-card-title><span class="text-h4">请输入本次要支付的金额</span></v-card-title>
+					<v-card-text style="padding-bottom: 0;">
+						<v-container>
+							<v-form ref="zxzf" lazy-validation>
+								<v-row>
+									<v-col cols="12" sm="12" md="12">
+										<bit-input uppercase auto-grow label="" v-model="zfje" suffix="元" :rules="formRules.moneyRules"></bit-input>
+									</v-col>
+								</v-row>
+							</v-form>
+							<div class="radio-div">
+								<div style="font-size: 18px;"><span>支付方式:</span></div>
+								<v-radio-group v-model="zffs" row class="bit-pay-radio">
+									<v-radio value="zfb" >
+										<template v-slot:label>
+											<div style="display: flex;justify-content: center;align-items: center;"><v-img width="35" src="@/assets/zfb.svg"></v-img><span>支付宝支付</span></div>
+										</template>
+									</v-radio>
+									<v-radio value="ysf" >
+										<template v-slot:label>
+											<div style="display: flex;justify-content: center;align-items: center;"><v-img width="33" src="@/assets/ysf.svg"></v-img><span>云闪付支付</span></div>
+										</template>
+									</v-radio>
+									<v-radio value="wxxcx" >
+										<template v-slot:label>
+											<div style="display: flex;justify-content: center;align-items: center;"><v-img width="28" style="margin-right: 2px;" src="@/assets/wxxcx.svg"></v-img><span>微信小程序支付</span></div>
+										</template>
+									</v-radio>
+								</v-radio-group>
+							</div>
+						</v-container>
+					</v-card-text>
+					<v-card-actions>
+						<v-spacer></v-spacer>
+						<v-btn color="red darken-1" dark @click="zxzfShow = false">关闭</v-btn>
+						<v-btn color="blue darken-1" dark @click="yszxzfFn">去支付</v-btn>
+					</v-card-actions>
+				</v-card>
+			</v-dialog>
+		</template>
 		<!-- pos二维码 -->
 		<template>
-			<v-dialog v-model="posCodeShow" persistent max-width="500px">
+			<v-dialog v-model="posCodeShow" persistent max-width="600px">
 				<v-card>
 					<v-card-title style="display: flex;justify-content: center;"><span class="text-h4">请使用pos机扫描该二维码完成刷卡支付</span></v-card-title>
 					<v-card-text style="display: flex;justify-content: center;padding: 0;">
@@ -257,7 +302,9 @@ export default {
 			formRules,
 			lsShow:false,
 			posShow: false,
+			zxzfShow: false,
 			posCodeShow:false,
+			zffs:'',
 			jyzjls:[],
 			isyancheng: window.baseConfig.versionType.indexOf('盐城') != -1,
 			isBaoJi: window.baseConfig.versionType.indexOf('宝鸡') != -1,
@@ -876,11 +923,23 @@ export default {
 		async posOKBtnFn() {
 			if(this.$refs.pos.validate()){
 				await this.$http.post('/pay/createOrder4thirdPartyGet',{bcdzfje:this.zfje,ywbh:this.ywbh}).then(async res=>{
+					//返回的environment 为test 直接提示支付成功
 					//返回的zfddh 生成pos机的二维码
-					let zfddh = res.zfddh;
-					this.posCodeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${zfddh}`;
-					this.posShow = false;
-					this.posCodeShow = true;
+					if(res.environment&&res.environment==='test'){
+						await this.$confirm('支付成功!', [
+									{
+										text: '知道了',
+										onPress: () => {
+											this.refreshCurrentPageFn();
+										}
+									}
+								]);
+					}else{
+						let zfddh = res.zfddh;
+						this.posCodeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${zfddh}`;
+						this.posShow = false;
+						this.posCodeShow = true;
+					}	
 				})
 			}
 		},
@@ -903,6 +962,49 @@ export default {
 					await this.$message.warning('未查到进出账流水信息!')
 				}
 			})
+		},
+		//银商在线支付
+		async yszxzfFn(){
+			if(this.$refs.zxzf.validate()){
+				if(this.zffs){
+					await this.$http.post('/pay/createOrder4postThirdParty',{bcdzfje:this.zfje,ywbh:this.ywbh,zffs:this.zffs,zfptbm:'yinlian'}).then(async res=>{
+						if(res.environment&&res.environment==='test'){
+							await this.$confirm('支付成功!', [
+										{
+											text: '知道了',
+											onPress: () => {
+												this.refreshCurrentPageFn();
+											}
+										}
+									]);
+						}else{
+							this.zxzfShow = false;
+							if (window.baseConfig.versionType.indexOf('盐城') != -1&&sc&&sc.isYCSMT()) {
+								//我的盐城平台  走APP支付 拉取sdk
+								//移动端------
+								let u = navigator.userAgent;
+								let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+								let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+								if (isAndroid) {
+									//这个是安卓操作系统
+									//调用我的盐城APP  sdk
+									window.android.callAndroidnative(res.payurl);
+								}
+								if (isIOS) {
+									//这个是ios操作系统
+									//调用我的盐城APP  sdk
+									window.webkit.messageHandlers.calliosnative.postMessage({ url: res.payurl });
+								}
+							} else {
+								//其他平台 走H5支付
+								this.$bit.router.push('/goThreePage', { payUrl: res.payurl });
+							}
+						}	
+					})
+				}else{
+					await this.$message.warning('请选择支付方式!')
+				}
+			}
 		}
 	}
 };
