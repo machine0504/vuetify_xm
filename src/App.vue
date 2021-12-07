@@ -429,15 +429,7 @@ export default {
 						if (geolocationVersionType != window.baseConfig.versionType) {
 				    	this.$confirm(`定位显示您在:${res.city}!`, [
 				    		{ text: '不切换' ,onPress:()=>{
-								try{
-									let lastcitytest = this.$bit.storage.getItem('lastCity')
-									if( lastcitytest){
-									this.changeBaseUrl(null,lastcitytest)
-									}
-								}catch(e){
-                                    this.$bit.storage.setItem('lastCity',window.baseConfig.versionType);
 									this.$loading.hide();
-								}
 								}},
 				    		{
 				    			text: `切换到${res.city}`,
