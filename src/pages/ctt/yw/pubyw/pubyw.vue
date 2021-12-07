@@ -402,6 +402,11 @@
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
 					})
+				}else if(this.llywmc.indexOf("存量房转移") > -1){
+					this.$bit.router.push('/detail_clf', {
+						ywxh: item.ywxh,
+						ywbh: item.ywbh
+					})
 				}else{
 					this.$bit.router.push('/detail', {
 						ywxh: item.ywxh,
