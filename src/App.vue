@@ -138,12 +138,31 @@
 		</template>
 		<!-- 环境选择 .filter(item=>{if(item.name!='aws'){return item}})-->
 		<template v-if="cityOpts.length>0">
-			<v-dialog v-model="overlay_city" width="280" >
+			<v-dialog class='city-box-form' v-model="overlay_city" width="280" >
 				<div>
 					<v-card light class="mx-auto pa-4 py-2" width="280">
+						<div class='city-search-box'>
+							<v-icon >mdi-magnify</v-icon>
+							<input v-model="searchCityText" placeholder='输入城市名查询' class='city-search' type="text" />
+						</div>
 						<div >
-							<v-radio-group v-model="dqCity">
-								<span class="my-1" v-for="(city,index) in cityOpts" :key="index" @click="changeBaseUrl($event,city.versionType)">
+							<div  class='dqcity-box'>当前城市:<span>{{dqCity}}</span> </div>
+							<div class='search-list' v-if='searchCiytList.length>0'>
+								<div class='search-list-title'>搜索列表：</div>
+								<div class='search-list-info'  >
+									<div class='search-list-info-item' @click="changeBaseUrl($event,city.dickey,city)"  v-for="city in searchCiytList" :key='city.dicvalue'>
+										{{city.dickey}}
+									</div>
+								</div>
+							</div>
+							<div class='dqcity-box-two' v-if='searchCiytList.length==0'>热门城市:</div>
+							<div class='search-list-info' v-if='searchCiytList.length==0'>
+								<button  @click="changeBaseUrl($event,city.versionType)" v-for="(city,index) in cityOpts" :key="index">
+									{{city.versionType}}
+								</button>
+							</div>
+							<v-radio-group v-if='false'   v-model="dqCity">
+								<span class="my-1"  v-for="(city,index) in cityOpts" :key="index" @click="changeBaseUrl($event,city.versionType)">
 									<v-radio :label="city.versionType" :value="city.versionType"></v-radio>
 								</span>
 							</v-radio-group>
@@ -202,6 +221,14 @@ export default {
 		changeCityToPath:null,
 
 		isShowSuxiaodeng:false,
+
+		searchCityText:'',
+		searchCiytList:[
+				// {dickey:'北海',dicvalue:'450500'}, {dickey:'铜陵',dicvalue:'340700'}, {dickey:'连云港',dicvalue:'320700'}, {dickey:'宝鸡',dicvalue:'610300'},
+                // {dickey:'盐城',dicvalue:'320900'}, {dickey:'马鞍山',dicvalue:'340500'}, {dickey:'邢台',dicvalue:'130500'},{dickey:'重庆',dicvalue:'500100'},
+				// {dickey:'延安',dicvalue:'610600'},
+		],
+		allCityList:[]
 		};
 	},
 	provide () {
@@ -215,7 +242,6 @@ export default {
 	  }
 	},
 	computed: {
-		
 		appBar() {
 			return this.$store.getters['appBar/get'];
 		},
@@ -241,14 +267,24 @@ export default {
 		     }else{
 				 this.isShowSuxiaodeng = false
 			 }
-		}
+		},
+		searchCityText:function(){
+			if(this.searchCityText==''||this.searchCityText==undefined){
+                this.searchCiytList = []
+			}else{
+                this.searchCiytList = this.allCityList.filter(city=>{
+					return city.dickey.indexOf(this.searchCityText)>=0
+				})
+			}
+            
+		},
 		
 	},
 	async mounted() {
 		if(localStorage.getItem('_fromLogin')=='/govlogin?suxiaodeng=1'){
 			this.isShowSuxiaodeng = true
 		}
-		
+		this.allCityList = await this.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false })
 		await this.getConfigFn(async ()=>{
 			if (window.cordova) {
 				this.appShow = false;
@@ -331,6 +367,9 @@ export default {
 						this.cityOpts.push(configObj);
 					}
 				})
+				// if(this.cityOpts.length>0){
+                //     this.changeBaseUrl(null,lastCity)
+				// }
 				await this.$loading.hide();
 				if(callback){callback()}
 			}).catch(async err=>{
@@ -341,6 +380,15 @@ export default {
 		//获取定位
 		async geolocationFn() {
 			await this.$loading.hide();
+			//先自动切换到
+			try{
+				let lastcitytesttab = this.$bit.storage.getItem('lastCity')
+				if( lastcitytesttab){
+					this.changeBaseUrl(null,lastcitytesttab)
+				}
+			}catch(e){
+
+			}
 			if(window.AmapLocation){
 				console.log('开始定位...');
 				// 进行定位
@@ -358,7 +406,7 @@ export default {
 				  needAddress: true // 是否返回地址信息
 				}
 				window.AmapLocation.getCurrentPosition(config,res=>{
-						console.log('定位成功====',res,res.city)
+					console.log('定位成功====',res,res.city)
 				    let hasDQ = false;
 				    let geolocationVersionType = '';
 						let hasLast = false;
@@ -375,12 +423,12 @@ export default {
 								hasLast = true;
 							}
 				    });
-						if(hasLast&&lastCity==geolocationVersionType){
-							this.changeBaseUrl(lastCity)
-						}else if (geolocationVersionType != window.baseConfig.versionType) {
+						// if(hasLast&&lastCity==geolocationVersionType){
+						// 	this.changeBaseUrl(null,lastCity)
+						// } 
+						if (geolocationVersionType != window.baseConfig.versionType) {
 				    	this.$confirm(`定位显示您在:${res.city}!`, [
 				    		{ text: '不切换' ,onPress:()=>{
-									this.$bit.storage.setItem('lastCity',window.baseConfig.versionType);
 									this.$loading.hide();
 								}},
 				    		{
@@ -398,15 +446,43 @@ export default {
 						console.log('定位失败====',JSON.stringify(e));
 						this.$loading.hide();
 				});
+			    
+				
 			}else{
+				//如果没有用定位切换当前城市 则用
+				try{
+					let lastcitytest = this.$bit.storage.getItem('lastCity')
+					if( lastcitytest){
+					    this.changeBaseUrl(null,lastcitytest)
+					}
+				}catch(e){
+
+				}
 				this.$loading.hide();
 				if(callback){callback()}
 			}
 		},
 		//APP环境切换
-		async changeBaseUrl(ev,e){
+		async changeBaseUrl(ev,e,cityobj){
+			let cityname = e
+			if(cityobj!=null||cityobj!=undefined){
+				let xzqhlist =     [ 
+					{city:'北海',key:'4505'}, {city:'铜陵',key:'3407'}, {city:'连云港',key:'3207'}, {city:'宝鸡',key:'6103'},
+					{city:'盐城',key:'3209'}, {city:'马鞍山',key:'3405'}, {city:'邢台',key:'1305'}, {city:'重庆',key:'5002'},
+					{city:'重庆',key:'5001'},{city:'延安',key:'6106'},
+					]    
+				xzqhlist.forEach(cityitem=>{
+					if((cityobj.dicvalue+'').substring(0,4)==cityitem.key){
+					cityname = cityitem.city
+					}
+				})
+			}
+			let cityindexof = false
 			this.cityOpts.forEach(val=>{
-				if(val.versionType == e || val.versionType == (e + '').replace('市', '')){
+				if(val.versionType == cityname || val.versionType == (cityname + '').replace('市', '')){
+					this.searchCityText='',
+		            this.searchCiytList=[],
+					cityindexof = true
 					window.baseConfig = val;
 					this.$bit.storage.setItem('lastCity',window.baseConfig.versionType);
 					this.dqCity = window.baseConfig.versionType;
@@ -432,6 +508,37 @@ export default {
 					return false;
 				}
 			})
+			if(!cityindexof){
+				this.cityOpts.forEach(val=>{
+					if(val.versionType == '体验区' || val.versionType == ('体验区' + '').replace('市', '')){
+						this.searchCityText='',
+						this.searchCiytList=[],
+						window.baseConfig = val;
+						this.$bit.storage.setItem('lastCity',window.baseConfig.versionType);
+						this.dqCity = window.baseConfig.versionType;
+						this.overlay_city = false;
+						this.routerShow = false;
+						this.$message.success(`切换到${this.dqCity}成功`);
+						this.isYancheng = window.baseConfig.versionType.indexOf('盐城')!=-1;
+						this.isBaoJi = window.baseConfig.versionType.indexOf('宝鸡')!=-1;
+						this.$bit.pluginsInit();
+						let timer = setTimeout(() => {
+							clearTimeout(timer);
+							this.routerShow = true;
+							if(this.changeCityToPath){
+								let changeCityToPath = this.changeCityToPath;
+								this.changeCityToPath = null;
+								this.$bit.router.push(changeCityToPath)
+							}else{
+								this.$bit.storage.clear();
+								this.$bit.session.clear();
+								this.$router.push('/login');
+							}
+						}, 0);
+						return false;
+					}
+				})
+			}
 		},
 		//showOverlayCity
 		showOverlayCity(topath){
@@ -621,7 +728,6 @@ export default {
 				if (/(Android)/i.test(navigator.userAgent)) {
 					console.log('进入cordova');
 					document.addEventListener( 'deviceready', () => {
-						 
 							console.log('cordova初始化完成');
 							cordova.getAppVersion.getVersionNumber().then(async version => {
 									//当前版本
@@ -899,4 +1005,86 @@ export default {
 	color: #fff;
 	font-size: 22px;
 }
+.city-search{
+	outline: none;
+	border:1px solid #f0f0f0;
+	width: 100%;
+	background: #ebedf0;
+	height: 32px;
+	padding-left:24px;
+	box-sizing: border-box;
+	font-size: 14px;
+	position: absolute;
+	left:0px;
+	top:0px;
+}
+.city-search-box{
+	height: 32px;
+	width: 100%;
+	position: relative;
+	display: flex;
+	align-items: center;
+	i{
+        z-index:1;
+		color: #000;
+		font-size: 14px;
+	}
+}
+.dqcity-box{
+	font-size: 14px;
+	height: 32px;
+	line-height: 32px;
+	color: #000;
+	span{
+		margin-left: 5px;
+		color: rgb(25, 118, 210);
+		font-size: 14px;
+	}
+}
+.dqcity-box-two{
+	font-size: 14px;
+	height: 32px;
+
+	color: #000;
+	span{
+		margin-left: 5px;
+		color: rgb(25, 118, 210);
+		font-size: 14px;
+	}
+}
+.search-list-info{
+	max-height: 300px;
+	width: 100%;
+	overflow-y: scroll;
+	transition: height 0.5s;
+	button{
+		padding: 0 10px;
+		height: 30px;
+		line-height: 30px;
+		text-align: center;
+		background: #1d87d1;
+		border-radius: 2px;
+		color: #fff;
+		font-size: 14px;
+		position: relative;
+		cursor: pointer;
+		margin-right: 10px;
+		margin-bottom: 10px;
+		border-radius: 5px;
+	}
+}
+.search-list-title{
+	height: 32px;
+	font-size: 14px;
+}
+.search-list-info-item{
+	max-height: 250px;
+	height: 24px;
+	font-size: 14px;
+    border-bottom: 1px solid #ebedf0;
+	box-sizing: border-box;
+	overflow: hidden;
+	cursor: pointer;
+}
+
 </style>

@@ -205,8 +205,8 @@
 
 				//价格会商
 				{ywxh:21418,
-				addParentFileNum:['5642'],
-				keyWord:'5642_重庆市房地产交易中心价格备案表单位盖章'},
+				addParentFileNum:['5679'],
+				keyWord:'5679_重庆市中心城区商品住房销售价格自律会商确认表'},
 				//进度查勘
 				{ywxh:21518,
 				addParentFileNum:['5643'],

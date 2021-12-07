@@ -293,7 +293,6 @@
 						}
 					}
 				}
-
 				this.p_loadMore(this, "yewuItems", "/v1/business/getAllyw/page", postData, ifRefresh, null)
 			},
 			//提交
@@ -400,6 +399,11 @@
 					})
 				}else if(this.llywmc.indexOf("资金监管付款") > -1){
 					this.$bit.router.push('/zjjg_pay', {
+						ywxh: item.ywxh,
+						ywbh: item.ywbh
+					})
+				}else if(this.llywmc.indexOf("存量房转移") > -1){
+					this.$bit.router.push('/detail_clf', {
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
 					})
