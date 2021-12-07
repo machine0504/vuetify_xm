@@ -551,10 +551,10 @@ export default {
       this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
     },
     clickFWXX(items2,index1,index2){
-      console.log(items2)
+		console.log(items2)
         this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData}).then(async res => {
             await this.$loading.hide();
-						this.fwqyxxData = res;
+			this.fwqyxxData = res;
             this.dialogFWXX = true;
 			this.itemsFWXX = items2;
 			if(res.nsdj){
@@ -562,9 +562,16 @@ export default {
 				this.itemsFWXX.nsdj=res.nsdj;
 				console.log("拟售单价2",this.itemsFWXX.nsdj);
 			}
-            
+			//获取房屋最低限价等基本信息
+			await this.$http.post("/getHxxByHxh",{fbm:items2.fbm}).then(async res => {
+			    await this.$loading.hide();
+				//console.log("获取房屋详细信息=========",res.roomInfo)
+				if(res.roomInfo && res.roomInfo.zdxj){
+					this.itemsFWXX.zdxj=res.roomInfo.zdxj;
+					console.log("最低限价=========》》",this.itemsFWXX.zdxj);
+				}
+			});
         });
-
     },
     async chooseFangHao2(item){//單選
         this.dialogFWXX = false;

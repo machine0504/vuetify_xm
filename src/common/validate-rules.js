@@ -380,13 +380,25 @@ export const aGEbn = ( a,n,aLabel ) => {
 	]
 }
 //拟售单价校验
-export const nsdjJYbn = ( zj,dj,mj) => {
+export const nsdjJYbn = ( zj,dj,zdxj,mj) => {
 	return [
 		v => {
 			zj = zj?zj:0;
+			zdxj = zdxj?zdxj:0;
+			return v/mj>=zdxj||`房屋销售均价应大于等于最低限价${zdxj}`
+		},
+		v => {
+			zj = zj?zj:0;
+			dj = dj?dj:0;
+			return v/mj>=dj*0.85||`房屋销售均价不能低于发改委备案单价${dj}的85％`
+		},
+		v => {
+			zj = zj?zj:0;
+			dj = dj?dj:0;
 			return v/mj<=dj||`房屋销售均价应小于等于拟售单价${dj}`
 		},
 	]
+	
 }
 export const formRules = {
 	NOEmpty,
