@@ -397,7 +397,7 @@ export default {
 				  needAddress: true // 是否返回地址信息
 				}
 				window.AmapLocation.getCurrentPosition(config,res=>{
-						console.log('定位成功====',res,res.city)
+					console.log('定位成功====',res,res.city)
 				    let hasDQ = false;
 				    let geolocationVersionType = '';
 						let hasLast = false;
@@ -414,9 +414,10 @@ export default {
 								hasLast = true;
 							}
 				    });
-						if(hasLast&&lastCity==geolocationVersionType){
-							this.changeBaseUrl(null,lastCity)
-						}else if (geolocationVersionType != window.baseConfig.versionType) {
+						// if(hasLast&&lastCity==geolocationVersionType){
+						// 	this.changeBaseUrl(null,lastCity)
+						// } 
+						if (geolocationVersionType != window.baseConfig.versionType) {
 				    	this.$confirm(`定位显示您在:${res.city}!`, [
 				    		{ text: '不切换' ,onPress:()=>{
 								try{
@@ -444,6 +445,16 @@ export default {
 						console.log('定位失败====',JSON.stringify(e));
 						this.$loading.hide();
 				});
+			    
+				//先自动切换到
+				try{
+					let lastcitytesttab = this.$bit.storage.getItem('lastCity')
+					if( lastcitytesttab){
+					    this.changeBaseUrl(null,lastcitytesttab)
+					}
+				}catch(e){
+
+				}
 			}else{
 				//如果没有用定位切换当前城市 则用
 				try{

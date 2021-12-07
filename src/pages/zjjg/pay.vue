@@ -212,7 +212,7 @@
                                                         label="付款节点"
                                                         :items="fkjdArr"
                                                         itemText="dickey"
-                                                        itemValue="id"
+                                                        itemValue="dicvalue"
                                                         returnItem
 														:rules="formRules.NOEmpty"
                                                         noDefault
@@ -228,7 +228,7 @@
                                                         label="付款用途"
                                                         :items="fkytArr"
                                                         itemText="dickey"
-                                                        itemValue="id"
+                                                        itemValue="dicvalue"
                                                         returnItem
                                                         noDefault
 														:rules="formRules.NOEmpty"
