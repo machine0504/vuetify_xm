@@ -114,9 +114,9 @@ export default {
 				pageTotal: 0, //总页数
 				total: 0 //总数
 			},
-            zongdiobj:['xmbh','jsydghxkzh','jsydghxmmc','xmtgm','xmzl','xmzl1','tdhtgphtbh','crhtydkgrq',
+            zongdiobj:['xmbh','jsydghxkzh','jsydghxmmc','xmtgm','xmzl','xmzl1','tdhtgphtbh','crhtydkgrq','xmtdcrj',
             'crhtydjgrq','xmzqs','jzmj','lmdj','pq','sq','jj','gdjt','gy','cbd','sfszhjzsd','lsjndj','zhxqdj','zpsjzbl','sheng','shi','qx'],
-            zhuangobjg:['zdxh','xmbh','jsydghxkzh','jsydghxmmc','xmtgm','xmzl','xmzl1','tdhtgphtbh','crhtydkgrq',
+            zhuangobjg:['zdxh','xmbh','jsydghxkzh','jsydghxmmc','xmtgm','xmzl','xmzl1','tdhtgphtbh','crhtydkgrq','xmtdcrj',
             'crhtydjgrq','xmzqs','jzmj','lmdj','pq','sq','jj','gdjt','gy','cbd','sfszhjzsd','lsjndj','zhxqdj','zpsjzbl',
             'tdsyzh','zddjdydm','zl','jdb','ljx','sq1','dz','xz','nz','bz','tdsyqqdfs','zdmj','tdyt','qsrq','zzrq',
             'zzs','dkmc','jzzmj','zzmj','zzts','tcwmj','tcwts','jdctcwdmgs','jdctcwdxgs','sm','rjl','sheng','shi','qx'],
