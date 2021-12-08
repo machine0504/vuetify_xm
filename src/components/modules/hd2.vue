@@ -261,11 +261,11 @@ export default {
       if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
         return [];
       } else {
-        if (this.data.yd_f.zhlist[0].hlist[0].nsdj || this.data.yd_f.zhlist[0].hlist[0].zdxj) {
+        /* if (this.data.yd_f.zhlist[0].hlist[0].nsdj || this.data.yd_f.zhlist[0].hlist[0].zdxj) { */
+		if (this.data.yd_f.zhlist[0].hlist[0].nsdj) {
           return [...this.formRules.moneyRules, ...this.formRules.nsdjJYbn(this.data.yd_ql.syq[0].cjjg,
             this.data.yd_f.zhlist[0].hlist[0].nsdj,
-			this.data.yd_f.zhlist[0].hlist[0].zdxj,
-			//'7000',
+			//this.data.yd_f.zhlist[0].hlist[0].zdxj,
             this.data.yd_f.zhlist[0].hlist[0].jzmj)];
         } else {
           return [...this.formRules.moneyRules];
