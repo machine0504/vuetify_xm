@@ -14,12 +14,22 @@
                         <div class='info-file'>
                             <div class='img-show' v-for="(item,index) in imgshenheArr" :key="'img'+index">
                                 <img class='delete-img' src='../../assets/delete.png' @click='deleteImg($event,item)' />
-                                <img class='show-img-item'   :src='item.zjlj' />
+                                
+                                <img class='show-img-item'  v-if="
+                                    $bit
+                                        .returnImgUrl(item)
+                                        .substring($bit.returnImgUrl(item).length - 3) != 'pdf'
+                                    &&
+                                    $bit
+                                        .returnImgUrl(item)
+                                        .substring($bit.returnImgUrl(item).length - 3) != 'PDF'
+                                    "   :src='item.zjlj' />
+                                <img src="../../assets/Pdf.png" v-else class='show-img-item'  />
                             </div>
                             <div class='input' >
                                 <label for='shuju'></label>
                                 <input  @change="uploadFile1($event,'审核人员上传资料')" type="file" id="shuju"
-                                    accept="image/*" 
+                                    
                                     />
                             </div>
                         </div>
@@ -32,7 +42,7 @@
                         <div class='input' >
                             <label for='shujut'></label>
                             <input  @change="uploadFile1($event,'拟预售楼盘土地及建筑物未抵押证明（高新区必传）')" type="file" id="shujut"
-                                accept="image/*" 
+                                
                                 />
                         </div>
                         </div>
@@ -172,32 +182,64 @@ export default {
         //上传现场照片
         uploadFile1(e,wjmc){
             let xh = ''
-            console.log(wjmc)
             if(wjmc=='审核人员上传资料'){
                 xh = this.shenhewjxh
             }else{
-                console.log('cccc')
+                
                 xh = this.gxwjxh
             }
+
             let file = e.target.files;
-            file.forEach(file=>{
-                let reader = new FileReader();
-                reader.readAsDataURL(file);
-                const that = this;
-                reader.onload =  function (){
-                    let valueUrl = this.result;
-                    that.$http
-                    .post("/file/upload", {
-                    imgdata:valueUrl.split('base64,')[1],
-                    sjly: "现场拍摄",
-                    ywbh: that.ywbh,
-                    zjmc: wjmc,
-                    zjxh:xh
-                    }).then(res=>{
-                        that.refresh()
-                    })
+            file.forEach((v) => {
+                let type = v.type.split("/")[1];
+                if (
+                    type == "png" ||
+                    type == "jpg" ||
+                    type == "jpeg" ||
+                    type == "gif" ||
+                    type == "pdf"
+                ) {
+                    if (type != "pdf") {
+                        let reader = new FileReader();
+                        reader.readAsDataURL(v);
+                        const that = this;
+                        reader.onload =  function (){
+                            let valueUrl = this.result;
+                            that.$http
+                            .post("/file/upload", {
+                            imgdata:valueUrl.split('base64,')[1],
+                            sjly: "现场拍摄",
+                            ywbh: that.ywbh,
+                            zjmc: wjmc,
+                            zjxh:xh
+                            }).then(res=>{
+                                that.refresh()
+                            })
+                        }
+                    } else {
+                        let reader = new FileReader();
+                        reader.readAsDataURL(v);
+                        const that = this;
+                        reader.onload = async function () {
+                        that.valueUrl = this.result;
+                        await that.$http
+                            .post("/file/upload", {
+                            zjxh: xh,
+                            ywbh: that.ywbh,
+                            zjmc: wjmc,
+                            imgdata: that.valueUrl.split(",")[1],
+                            suffix: "pdf",
+                            sjly: "现场拍摄",
+                            })
+                            .then((res) => {
+                                that.refresh()
+                            });
+                        };
+                    }
+                } else {
+                    this.$message.error("上传格式不正确.014MDX");
                 }
-            })
+            });
         },
         async tijiao(){
             if(!this.$refs.submit_form.validate()){
