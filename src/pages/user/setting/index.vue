@@ -50,7 +50,7 @@
         clear-icon="mdi-close-circle-outline"
       ></v-text-field>
     </v-toolbar> -->
-    <v-card max-height="400" style="overflow: auto">
+    <v-card max-height="500" style="overflow: auto">
       <v-treeview
         selectable
         selected-color="red"
@@ -63,16 +63,6 @@
         :filter="filter"
       ></v-treeview>
     </v-card>
-    <!-- <v-row>
-      <v-col cols="12">
-        <v-card>
-          <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn color="success" @click="sureData" class="fab_btn">确认授权</v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-col>
-    </v-row> -->
     <v-btn color="primary" @click="sureData" class="fab_btn" fab small
       >保存</v-btn
     >
@@ -140,7 +130,7 @@ export default {
       });
     },
     //获取单位菜单
-    async selectMenu(val = "开发企业", itm = "") {
+    async selectMenu(val = "开发企业", itm = "一体化") {
       await this.$http
         .post("/qx/management/getGrantBySsdwlb", {
           ssdwlb: val,
@@ -155,18 +145,20 @@ export default {
         });
     },
     //选择系统名称
-    selectXtmc(e) {
-      if (e === "全部") {
-        this.val1 = "";
-      } else {
-        this.val1 = e;
-      }
-      this.selectSystem(this.val1);
+    async selectXtmc(e) {
+      // if (e === "全部") {
+      //   this.val1 = "";
+      // } else {
+      //   this.val1 = e;
+      // }
+      this.val1=e
+      await this.selectSystem(this.val1);
+      await this.selectMenu(this.val2, this.val1);
     },
     //选择单位类别
-    selectDwlb(e) {
+    async selectDwlb(e) {
       this.val2 = e;
-      this.selectMenu(this.val2, this.val1);
+      await this.selectMenu(this.val2, this.val1);
     },
     //选中数据
     selectData(e) {

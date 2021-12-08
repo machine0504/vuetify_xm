@@ -1491,7 +1491,7 @@ export default {
                 yq.fzxxList.forEach(fz=>{
                     if(fz.fzmc!='宗地规划方案'){
                         fz.ziduanList.forEach(zd=>{
-                            if(zd.sm.rules!=undefined){
+                            if(zd.sm.rules){
                                 if(zd.modelVal==''||zd.modelVal==null||zd.modelVal==undefined){
                                     weitianxie = weitianxie + ' ' + zd.zdzwmc
                                 }

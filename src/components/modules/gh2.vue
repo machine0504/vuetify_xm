@@ -61,7 +61,7 @@
           </span>
           <v-card-text class="pa-1 pb-3">
             <v-row class="pa-0 ma-0">
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+              <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
                 <bit-input auto-grow label="燃气用户号" :disabled="!canEdit()" v-model="gas.accountNo" @change="changeFn(gas)" @blur="blurFn(gas)"></bit-input>
                 <span class="ye" v-if="gas.showYe">余额：{{gas.ye}}</span>
               </v-col>
@@ -85,8 +85,9 @@
           </span>
           <v-card-text class="pa-1 pb-3">
             <v-row class="pa-0 ma-0">
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                <bit-input auto-grow label="有线电视用户号" :disabled="!canEdit()" v-model="tv.accountNo" @change="changeFn(tv)"></bit-input>
+              <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
+                <bit-input auto-grow label="有线电视用户号" :disabled="!canEdit()" v-model="tv.accountNo" @change="changeFn(tv)" @blur="blurFn(tv)"></bit-input>
+                <span class="ye" v-if="tv.showYe">余额：{{tv.ye}}</span>
               </v-col>
 
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
@@ -130,12 +131,19 @@
       <v-card>
         <v-card-text class="pa-2 pb-3 pt-1">
           <bit-title title="相关信息"></bit-title>
-          <span style="color: forestgreen;">
+          <span style="color: forestgreen;" v-if="!MesData.isYXDS">
             <p>坐落：{{MesData.ZL}}</p>
             <p>户主姓名：{{MesData.GRQC}}</p>
             <p>抄表时间：{{MesData.CBSJ}}</p>
             <p>户号：{{MesData.LZH}}</p>
             <p>余额：{{MesData.LZHYE}}</p>
+          </span>
+          <span style="color: forestgreen;" v-if="MesData.isYXDS">
+            <p>坐落：{{MesData.h.ZL}}</p>
+            <p>户主姓名：{{MesData.fy.JKFQC}}</p>
+            <p>抄表时间：{{MesData.fy.YSFCBSJ}}</p>
+            <p>户号：{{MesData.fy.YSFZH}}</p>
+            <p>余额：{{MesData.fy.YSFZHYE}}</p>
           </span>
         </v-card-text>
       </v-card>
@@ -230,6 +238,7 @@ export default {
         zl: "",
         ye: '',
         sfyx: "0",
+        yeApi: 'yth-yxds-qfxx',
         showYe: false
       },
       typeCN: {
@@ -318,12 +327,23 @@ export default {
         if (ldgh.type == 'gas') {
           ldgh.yeApi = 'yth-trq-qfxx'
         }
+        if (ldgh.type == 'tv') {
+          ldgh.yeApi = 'yth-yxds-qfxx'
+        }
       }
       this.$http.post(`/adiAllPost/${ldgh.yeApi}`, { account: ldgh.accountNo }).then(res => {
         console.log(res)
-        if (res.LZH == ldgh.accountNo) {
+        if (res.fy) {
           this.dialogMes = true
           this.MesData = res
+          this.MesData.isYXDS = true
+          ldgh.ye = res.fy.YSFZHYE
+          ldgh.showYe = true
+          this.$forceUpdate()
+        } else if (res.LZH == ldgh.accountNo) {
+          this.dialogMes = true
+          this.MesData = res
+          this.MesData.isYXDS = false
           ldgh.ye = res.LZHYE
           ldgh.showYe = true
           this.$forceUpdate()
