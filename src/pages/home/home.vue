@@ -345,51 +345,6 @@
         </v-form>
       </v-col>
     </v-row>
-    <!-- <v-row justify="center" v-if="expanArray.length > 0">
-      <v-expansion-panels focusable>
-        <v-expansion-panel v-for="(item, i) in 1" :key="i">
-          <v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
-          <v-expansion-panel-content class="expan">
-            <v-row> -->
-              <!-- 若是单位管理员登录，可以进行单位变更-->
-              <!-- <v-col v-if="isdwadmin == 'true'" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6528, 7663)">
-								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
-								<span class="icon-text">单位变更-填写</span>
-							</v-col>
-							<v-col v-if="isfrdb == 'true'" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6528, 7668)">
-								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
-								<span class="icon-text">单位变更-审核</span>
-							</v-col>
-							<v-col v-if="isdwadmin == 'true'" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6523, 7653)">
-								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
-								<span class="icon-text">单位注销-填写</span>
-							</v-col>
-							<v-col v-if="isfrdb == 'true'" :cols="cols" align="center" justify="center" md="2"  @click="orgDeal(6523, 7658)">
-								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
-								<span class="icon-text">单位注销-审核</span>
-              </v-col>-->
-              <!-- <v-col
-                :cols="cols"
-                align="center"
-                justify="center"
-                v-for="(item, k) in expanArray"
-                :key="k"
-                md="2"
-              >
-                <v-img
-                  width="40"
-                  height="40"
-                  :src="item.src"
-                  @click="item.fn"
-                  lazy-src="../../assets/loading.gif"
-                ></v-img>
-                <span class="icon-text">{{ item.name }}</span>
-              </v-col>
-            </v-row>
-          </v-expansion-panel-content>
-        </v-expansion-panel>
-      </v-expansion-panels>
-    </v-row> -->
 
   </v-container>
 </template>
@@ -400,11 +355,9 @@ import {
   menuRouter1,
   menuRouter2,
   menuRouter3,
-  deleteName,
   spellRow,
   userRouter,
   showMenu,
-  expandArr,
   indexdata,
   showMenu1,
   showMenu2,
@@ -428,8 +381,6 @@ export default {
       //用户ID
       dlzh: "",
       cols: 3,
-      //扩展面板数据
-      expanArray: [],
       typeArray: [],
       newarr: [],
       initeTypeArray: [],
@@ -447,7 +398,9 @@ export default {
       lygcqaz:false,
       //盐城公积金提取
       gjjtq:false,
-      cordova:""
+      cordova:"",
+      //根据roleid 判断用户角色
+      roles:null
     };
   },
   async created() {
@@ -474,6 +427,8 @@ export default {
       await this.$api
         .getGrInfo()
         .then(async (res) => {
+          console.log(54555,res)
+          this.roles=res.roles
           res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
           //存到vuex
           await this.$store.commit("userInfo/set", res);
@@ -693,15 +648,11 @@ export default {
             })
             .then((res) => {
               console.log(res);
-              console.log(123)
               this.typeArray = menuRouter3(res, this.typeArray,this.shzt);
               let arrdata=this.typeArray
-              //去除重复名称
-              // this.typeArray = deleteName(this.typeArray);
-              this.typeArray = showMenu1(this.typeArray)
+              this.typeArray = showMenu1(this.typeArray,this.roles)
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
-              // this.expanArray = spellRow(this.expanArray);
               //菜单名称修改
               this.typeArray=setting(e.dwinfo.dwlb,this.typeArray)
               //盐城菜单名称重排序
@@ -865,7 +816,6 @@ export default {
                 testdata = chongqingarr
               }
               this.$emit("homedata", testdata);
-              // this.inite();
             });
         } 
         else if(e.dwinfo.dwlb==='资规局'){
@@ -877,12 +827,9 @@ export default {
               console.log(res);
               this.typeArray = menuRouter3(res, this.typeArray,this.shzt);
               let arrdata=this.typeArray
-              this.typeArray = showMenu2(this.typeArray)
-              //去除重复名称
-              // this.typeArray = deleteName(this.typeArray);
+              this.typeArray = showMenu2(this.typeArray,this.roles)
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
-              // this.expanArray = spellRow(this.expanArray);
               //菜单名称修改
               this.typeArray=setting(e.dwinfo.dwlb,this.typeArray)
               //盐城菜单名称重排序
@@ -1002,7 +949,6 @@ export default {
                 }
               })
               this.$emit("homedata", testdata);
-              // this.inite();
             });
         }
         else if (e.dwinfo.dwlb === "开发企业") {
@@ -1016,8 +962,6 @@ export default {
               console.log(res)
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
-              //去除重复名称
-              // this.typeArray = deleteName(this.typeArray);
               //临时显示图标
             let menuarr;
             if(this.versionType.indexOf('连云港')!==-1){
@@ -1056,13 +1000,8 @@ export default {
               this.typeArray = showMenu(
                 menuarr,
                 this.typeArray,
-                this.expanArray
-              ).typeArray;
-              // this.expanArray = showMenu(
-              //   menuarr,
-              //   this.typeArray,
-              //   this.expanArray
-              // ).expanArray;
+                this.roles
+              )
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
@@ -1156,7 +1095,6 @@ export default {
               }
 
               this.$emit("homedata", testdata);
-              //this.inite();
             });
         } 
         else if (e.dwinfo.dwlb === "银行") {
@@ -1168,8 +1106,6 @@ export default {
             .then((res) => {
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
-              //去除重复名称
-              // this.typeArray = deleteName(this.typeArray);
               //临时显示图标
               let menuarr = [
                 "期房按揭",
@@ -1183,16 +1119,10 @@ export default {
               this.typeArray = showMenu(
                 menuarr,
                 this.typeArray,
-                this.expanArray
-              ).typeArray;
-              // this.expanArray = showMenu(
-              //   menuarr,
-              //   this.typeArray,
-              //   this.expanArray
-              // ).expanArray;
+                this.roles
+              )
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
-              // this.expanArray = spellRow(this.expanArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
               //盐城菜单名称重排序
@@ -1245,7 +1175,6 @@ export default {
               })
               console.log(testdata);
               this.$emit("homedata", testdata);
-              //this.inite();
             });
         }
         else if (e.dwinfo.dwlb === "权籍调查企业") {
@@ -1257,7 +1186,7 @@ export default {
             .then((res) => {
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
-              this.typeArray = showMenu3(this.typeArray)
+              this.typeArray = showMenu3(this.typeArray,this.roles)
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
@@ -1286,7 +1215,7 @@ export default {
             })
             .then((res) => {
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
-              this.typeArray = showMenu4(this.typeArray)
+              this.typeArray = showMenu4(this.typeArray,this.roles)
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
@@ -1318,8 +1247,6 @@ export default {
             .then((res) => {
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
-              //去除重复名称
-              // this.typeArray = deleteName(this.typeArray);
               //中文拼音排序
              let menuarr = [
                 "首次登记",
@@ -1328,13 +1255,8 @@ export default {
               this.typeArray = showMenu(
                 menuarr,
                 this.typeArray,
-                this.expanArray
-              ).typeArray;
-              // this.expanArray = showMenu(
-              //   menuarr,
-              //   this.typeArray,
-              //   this.expanArray
-              // ).expanArray;
+                this.roles
+              )
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
@@ -1362,7 +1284,6 @@ export default {
               })
               console.log(testdata);
               this.$emit("homedata", testdata);
-              //this.inite();
             });
         }
         else if (e.dwinfo.dwlb === "有房单位"||e.dwinfo.dwlb === "有房家庭") {
@@ -1392,14 +1313,13 @@ export default {
             this.typeArray = showMenu(
               menuarr,
               this.typeArray,
-              this.expanArray
-            ).typeArray;
+              this.roles
+            )
             //中文拼音排序
             this.typeArray = spellRow(this.typeArray);
             //菜单名称修改
             this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
             this.typeArray = menuSorting(this.typeArray)
-            // this.typeArray=this.typeArray.slice(2,3)
             //连云港-将现房买卖移到现房买卖抵后面
             if(this.versionType.indexOf('连云港')!=-1){
                 let newobj=null
@@ -1414,7 +1334,6 @@ export default {
                 newarr.push(newobj)
                 this.typeArray=newarr
             }
-            // this.expanArray = spellRow(this.expanArray);
             arrdata=spellRow(arrdata)
             let homedata=indexdata().xfz
             //页面分组
@@ -1450,7 +1369,6 @@ export default {
               }
             })
             this.$emit("homedata", testdata);
-            //this.inite();
           });
         }
         else if (e.dwinfo.dwlb === "经纪企业") {
@@ -1463,8 +1381,6 @@ export default {
               //菜单+路由
               this.typeArray = userRouter(res, e.grlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
-              //去除重复名称
-              // this.typeArray = deleteName(this.typeArray);
               //临时添加
               let menuarr;
             if(this.versionType.indexOf('北海')!==-1){
@@ -1484,20 +1400,14 @@ export default {
               this.typeArray = showMenu(
                 menuarr,
                 this.typeArray,
-                this.expanArray
-              ).typeArray;
-              // this.expanArray = showMenu(
-              //   menuarr,
-              //   this.typeArray,
-              //   this.expanArray
-              // ).expanArray;
+                this.roles
+              )
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
               //盐城菜单名称重排序
               this.typeArray = menuSorting(this.typeArray)
-              // this.expanArray = spellRow(this.expanArray);
               arrdata=spellRow(arrdata)
               let homedata=indexdata().fkfqy
               arrdata.forEach((v) => {
@@ -1518,7 +1428,6 @@ export default {
               })
               console.log(testdata);
               this.$emit("homedata", testdata);
-              //this.inite();
             });
         } 
         else if (e.dwinfo.dwlb === "体验师") {
@@ -1530,8 +1439,6 @@ export default {
             .then((res) => {
               this.typeArray = menuRouter1(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
-              // //去除重复名称
-              // this.typeArray = deleteName(this.typeArray);
               // //临时显示图标
               let menuarr = [
                 "卖抵期房",
@@ -1550,16 +1457,10 @@ export default {
               this.typeArray = showMenu(
                 menuarr,
                 this.typeArray,
-                this.expanArray
-              ).typeArray;
-              // this.expanArray = showMenu(
-              //   menuarr,
-              //   this.typeArray,
-              //   this.expanArray
-              // ).expanArray;
+                this.roles
+              )
               // //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
-              // this.expanArray = spellRow(this.expanArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
               //盐城菜单名称重排序
@@ -1584,7 +1485,6 @@ export default {
               })
               console.log(testdata);
               this.$emit("homedata", testdata);
-              //this.inite();
             });
         } 
         else {
@@ -1597,11 +1497,8 @@ export default {
               //菜单+路由
               this.typeArray = menuRouter2(res, this.typeArray,this.shzt);
               let arrdata=this.typeArray
-              //去除重复名称
-              // this.typeArray = deleteName(this.typeArray);
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
-              // this.expanArray = spellRow(this.expanArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
               //盐城菜单名称重排序
@@ -1626,8 +1523,6 @@ export default {
               })
               console.log(testdata);
               this.$emit("homedata", testdata);
-              // this.expanArray = spellRow(this.expanArray);
-              //this.inite();
             });
         }
       }
@@ -1641,8 +1536,6 @@ export default {
             //菜单+路由
             this.typeArray = userRouter(res, e.grlb, this.typeArray);
             let arrdata=this.typeArray
-            //去除重复名称
-            // this.typeArray = deleteName(this.typeArray);
             //临时添加
             let menuarr = [
               "存量房买卖抵(买卖)",
@@ -1652,16 +1545,10 @@ export default {
             this.typeArray = showMenu(
               menuarr,
               this.typeArray,
-              this.expanArray
-            ).typeArray;
-            // this.expanArray = showMenu(
-            //   menuarr,
-            //   this.typeArray,
-            //   this.expanArray
-            // ).expanArray;
+              this.roles
+            )
             //中文拼音排序
             this.typeArray = spellRow(this.typeArray);
-            this.expanArray = spellRow(this.expanArray);
             arrdata=spellRow(arrdata)
             let homedata=indexdata().xfz
             //页面分组
@@ -1694,7 +1581,6 @@ export default {
             })
             console.log(homedata);
             this.$emit("homedata", testdata);
-            //this.inite();
           });
       }
     },
@@ -1720,21 +1606,6 @@ export default {
           }
         }
       }
-    },
-    inite() {
-      //加载多少图标 然后换行到扩展面板
-      this.expanArray = [];
-      this.initeTypeArray = [];
-      this.expanArray = expandArr(
-        this.typeArray,
-        this.expanArray,
-        this.initeTypeArray
-      ).expanArray;
-      this.initeTypeArray = expandArr(
-        this.typeArray,
-        this.expanArray,
-        this.initeTypeArray
-      ).initeTypeArray;
     },
     mylist() {
 			this.$router.push("list_lsjl");

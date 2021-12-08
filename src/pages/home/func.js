@@ -450,22 +450,6 @@ function userRouter(res, grlb, typeArray, shzt) {
     });
     return typeArray
 }
-//去除重复名称
-function deleteName(typeArray) {
-    let newarr = [];
-    typeArray.forEach((v) => {
-        var flag = true;
-        newarr.forEach((l) => {
-            if (v.name === l.name) {
-                flag = false;
-            }
-        });
-        if (flag) {
-            newarr.push(v);
-        }
-    });
-    return newarr
-}
 //拼音排序
 function spellRow(typeArray) {
     typeArray = typeArray.sort((a, b) => {
@@ -473,98 +457,89 @@ function spellRow(typeArray) {
     });
     return typeArray
 }
-//临时显示图标
-function showMenu(menuarr, typeArray, expanArray) {
+//其余临时显示图标
+function showMenu(menuarr, typeArray,roles) {
     let liarr = [];
-    typeArray.forEach((v) => {
-        if (menuarr.indexOf(v.name) !== -1) {
-            liarr.push(v);
-        } else {
-            expanArray.push(v);
-        }
-    });
-    typeArray = liarr;
-    return {
-        typeArray: typeArray,
-        expanArray: expanArray
-    }
-}
-//住建临时显示图标
-function showMenu1(typeArray) {
-    let liarr = [];
-    if(window.baseConfig.versionType.indexOf('重庆') !== -1){
-        typeArray.forEach((v) => {
-            if (v.name.indexOf('单位管理') !== -1 || v.name.indexOf('价格会商') !== -1 || v.name.indexOf('进度勘察') !== -1 || v.name.indexOf('项目管理') !== -1 || v.name.indexOf('预售方案') !== -1 || v.name.indexOf('业务数据汇总') !== -1) {
-                liarr.push(v);
-            }
-        });
+    //都不是 则为普通成员
+    if(roles&&roles[0].id!=50&&roles[0].id!=51&&roles[0].id!=52){
+        liarr=typeArray
     }else{
         typeArray.forEach((v) => {
-            if ((v.name.indexOf('期房买卖') !== -1 && v.name !== '期房买卖-申请' && v.name !== '期房买卖抵(买卖)-申请') || (v.name.indexOf('在建工程抵押') !== -1 && v.name !== '在建工程抵押-申请') || (v.name.indexOf('存量房抵押') !== -1 && v.name !== '存量房抵押-申请' && v.name.indexOf('存量房抵押注销') === -1) || (v.name.indexOf('存量房租赁') !== -1 && v.name !== '存量房租赁-申请') || (v.name.indexOf('存量房转移') !== -1 && v.name !== '存量房转移（买卖）-申请') || (v.name.indexOf('存量房买卖抵') !== -1 && v.name !== '存量房买卖抵(买卖)-申请')) {
+            if (menuarr.indexOf(v.name) !== -1) {
                 liarr.push(v);
             }
         });
+    }
+    return liarr
+}
+//住建临时显示图标
+function showMenu1(typeArray,roles) {
+    let liarr = [];
+    //都不是 则为普通成员
+    if(roles&&roles[0].id!=50&&roles[0].id!=51&&roles[0].id!=52){
+        liarr=typeArray
+    }else{
+        if(window.baseConfig.versionType.indexOf('重庆') !== -1){
+            typeArray.forEach((v) => {
+                if (v.name.indexOf('单位管理') !== -1 || v.name.indexOf('价格会商') !== -1 || v.name.indexOf('进度勘察') !== -1 || v.name.indexOf('项目管理') !== -1 || v.name.indexOf('预售方案') !== -1 || v.name.indexOf('业务数据汇总') !== -1) {
+                    liarr.push(v);
+                }
+            });
+        }else{
+            typeArray.forEach((v) => {
+                if ((v.name.indexOf('期房买卖') !== -1 && v.name !== '期房买卖-申请' && v.name !== '期房买卖抵(买卖)-申请') || (v.name.indexOf('在建工程抵押') !== -1 && v.name !== '在建工程抵押-申请') || (v.name.indexOf('存量房抵押') !== -1 && v.name !== '存量房抵押-申请' && v.name.indexOf('存量房抵押注销') === -1) || (v.name.indexOf('存量房租赁') !== -1 && v.name !== '存量房租赁-申请') || (v.name.indexOf('存量房转移') !== -1 && v.name !== '存量房转移（买卖）-申请') || (v.name.indexOf('存量房买卖抵') !== -1 && v.name !== '存量房买卖抵(买卖)-申请')) {
+                    liarr.push(v);
+                }
+            });
+        }
     }
     return liarr
 }
 //资规临时显示图标
-function showMenu2(typeArray) {
+function showMenu2(typeArray,roles) {
     let liarr = [];
-    typeArray.forEach((v) => {
-        if (v.name.indexOf('期房买卖') !== -1 || v.name.indexOf('现房买卖') !== -1 || v.name.indexOf('存量房买卖') !== -1) {
-            liarr.push(v);
-        }
-    });
+    //都不是 则为普通成员
+    if(roles&&roles[0].id!=50&&roles[0].id!=51&&roles[0].id!=52){
+        liarr=typeArray
+    }else{
+        typeArray.forEach((v) => {
+            if (v.name.indexOf('期房买卖') !== -1 || v.name.indexOf('现房买卖') !== -1 || v.name.indexOf('存量房买卖') !== -1) {
+                liarr.push(v);
+            }
+        });
+    }
     return liarr
 }
 //权籍调查临时显示图标
-function showMenu3(typeArray) {
+function showMenu3(typeArray,roles) {
     let liarr = [];
-    typeArray.forEach((v) => {
-        if (v.name.indexOf('权调成果备案新建') !== -1 || v.name.indexOf('权调成果备案注销') !== -1 || v.name.indexOf('地籍区新建') !== -1 || v.name.indexOf('地籍子区新建') !== -1 || v.name.indexOf('宗地新建') !== -1) {
-            liarr.push(v);
-        }
-    });
+    //都不是 则为普通成员
+    if(roles&&roles[0].id!=50&&roles[0].id!=51&&roles[0].id!=52){
+        liarr=typeArray
+    }else{
+        typeArray.forEach((v) => {
+            if (v.name.indexOf('权调成果备案新建') !== -1 || v.name.indexOf('权调成果备案注销') !== -1 || v.name.indexOf('地籍区新建') !== -1 || v.name.indexOf('地籍子区新建') !== -1 || v.name.indexOf('宗地新建') !== -1) {
+                liarr.push(v);
+            }
+        });
+    }
     return liarr
 }
 //测绘临时显示图标
-function showMenu4(typeArray) {
+function showMenu4(typeArray,roles) {
     let liarr = [];
-    typeArray.forEach((v) => {
-        if (v.name.indexOf('测绘成果备案新建') !== -1 || v.name.indexOf('测绘成果备案注销') !== -1 || v.name.indexOf('幢新建') !== -1 || v.name.indexOf('户新建') !== -1 || v.name.indexOf('期转现新建') !== -1) {
-
-                liarr.push(v);
-        }
-    });
-    return liarr
-}
-//加载多少图标 然后换行到扩展面板
-function expandArr(typeArray, expanArray, initeTypeArray) {
-    typeArray.forEach((v, i) => {
-        if (document.body.clientWidth > 960) {
-            if (i > 15) {
-                expanArray.push(v)
-            } else {
-                initeTypeArray.push(v)
+    //都不是 则为普通成员
+    if(roles&&roles[0].id!=50&&roles[0].id!=51&&roles[0].id!=52){
+        liarr=typeArray
+    }else{
+        typeArray.forEach((v) => {
+            if (v.name.indexOf('测绘成果备案新建') !== -1 || v.name.indexOf('测绘成果备案注销') !== -1 || v.name.indexOf('幢新建') !== -1 || v.name.indexOf('户新建') !== -1 || v.name.indexOf('期转现新建') !== -1) {
+    
+                    liarr.push(v);
             }
-        } else if (document.body.clientWidth > 320) {
-            if (i > 9) {
-                expanArray.push(v)
-            } else {
-                initeTypeArray.push(v)
-            }
-        } else {
-            if (i > 6) {
-                expanArray.push(v)
-            } else {
-                initeTypeArray.push(v)
-            }
-        }
-    })
-    return {
-        expanArray: expanArray,
-        initeTypeArray: initeTypeArray
+        });
     }
+    return liarr
 }
 //住建-资规-开发企业等
 function indexdata() {
@@ -1023,5 +998,5 @@ function menuSorting(menuArr){
     }
 }
 export {
-    menuRouter, menuRouter1, menuRouter2, menuRouter3, deleteName, spellRow, userRouter, showMenu, expandArr, indexdata, showMenu1, showMenu2, showMenu3, showMenu4, setting,menuSorting
+    menuRouter, menuRouter1, menuRouter2, menuRouter3, spellRow, userRouter, showMenu, indexdata, showMenu1, showMenu2, showMenu3, showMenu4, setting,menuSorting
 }
