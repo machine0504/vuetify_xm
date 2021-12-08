@@ -293,9 +293,9 @@ export default {
        this.qianzhanger = httpinfo[4]
        
        //防止有些项目土地出让金没有填写
-    //    if(this.data.jd_f.xmtdcrj==''||this.data.jd_f.xmtdcrj==null||this.data.jd_f.xmtdcrj==undefined){
-	// 		this.data.jd_f.xmtdcrj = (this.data.jd_f.lmdj *10000) * (this.data.jd_f.jzmj*10000)/10000/10000
-	//    }
+       //    if(this.data.jd_f.xmtdcrj==''||this.data.jd_f.xmtdcrj==null||this.data.jd_f.xmtdcrj==undefined){
+	   // 		this.data.jd_f.xmtdcrj = (this.data.jd_f.lmdj *10000) * (this.data.jd_f.jzmj*10000)/10000/10000
+	   //    }
 
         try{
             if(localStorage.getItem('noSaveInfo')&&this.data.hd.hdmc=='申请'){
