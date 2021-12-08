@@ -264,8 +264,7 @@ export default {
         if (this.data.yd_f.zhlist[0].hlist[0].nsdj || this.data.yd_f.zhlist[0].hlist[0].zdxj) {
           return [...this.formRules.moneyRules, ...this.formRules.nsdjJYbn(this.data.yd_ql.syq[0].cjjg,
             this.data.yd_f.zhlist[0].hlist[0].nsdj,
-			this.data.yd_f.zhlist[0].hlist[0].zdxj,
-			//'7000',
+			//this.data.yd_f.zhlist[0].hlist[0].zdxj,
             this.data.yd_f.zhlist[0].hlist[0].jzmj)];
         } else {
           return [...this.formRules.moneyRules];

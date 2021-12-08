@@ -380,7 +380,7 @@ export const aGEbn = ( a,n,aLabel ) => {
 	]
 }
 //拟售单价校验
-export const nsdjJYbn = ( zj,dj,zdxj,mj) => {
+/* export const nsdjJYbn = ( zj,dj,zdxj,mj) => {
 	return [
 		v => {
 			zj = zj?zj:0;
@@ -399,7 +399,18 @@ export const nsdjJYbn = ( zj,dj,zdxj,mj) => {
 		},
 	]
 	
+} */
+
+export const nsdjJYbn = ( zj,dj,mj) => {
+	return [
+		v => {
+			zj = zj?zj:0;
+			return v/mj<=dj||`房屋销售均价应小于等于拟售单价${dj}`
+		},
+	]
+	
 }
+
 export const formRules = {
 	NOEmpty,
 	IDRules,
