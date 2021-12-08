@@ -393,9 +393,9 @@ export default {
 					}
 					
 					//防止有些项目土地出让金没有填写
-					if(this.ywData.jd_f.xmtdcrj==''||this.ywData.jd_f.xmtdcrj==null||this.ywData.jd_f.xmtdcrj==undefined){
-						this.ywData.jd_f.xmtdcrj = (this.ywData.jd_f.lmdj *10000) * (this.ywData.jd_f.jzmj*10000)/10000/10000
-					}
+					// if(this.ywData.jd_f.xmtdcrj==''||this.ywData.jd_f.xmtdcrj==null||this.ywData.jd_f.xmtdcrj==undefined){
+					// 	this.ywData.jd_f.xmtdcrj = (this.ywData.jd_f.lmdj *10000) * (this.ywData.jd_f.jzmj*10000)/10000/10000
+					// }
 
 				    //以前规划用途没有字典   在这里添加兼容模式  如果规划用途全是标准的字典值就按照字典值筛选页面输入框
 					
