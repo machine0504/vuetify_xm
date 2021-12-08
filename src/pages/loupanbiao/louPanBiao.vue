@@ -563,14 +563,13 @@ export default {
 				console.log("拟售单价2",this.itemsFWXX.nsdj);
 			}
 			//获取房屋最低限价等基本信息
-			await this.$http.post("/getHxxByHxh",{fbm:items2.fbm}).then(async res => {
+			/* await this.$http.post("/getHxxByHxh",{fbm:items2.fbm}).then(async res => {
 			    await this.$loading.hide();
-				//console.log("获取房屋详细信息=========",res.roomInfo)
 				if(res.roomInfo && res.roomInfo.zdxj){
 					this.itemsFWXX.zdxj=res.roomInfo.zdxj;
 					console.log("最低限价=========》》",this.itemsFWXX.zdxj);
 				}
-			});
+			}); */
         });
     },
     async chooseFangHao2(item){//單選
