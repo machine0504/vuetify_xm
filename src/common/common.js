@@ -3010,6 +3010,43 @@ const dealImage = async ( base64, w, callback ) => {
 		};
 	}
 }
+//图片合并方法
+/**
+ * 合并多张图片，返回新的图片
+ * @param {Array} list 图片url数组
+ * @param {Number} cwith 画布宽度 默认500
+ * @param {Number} cheight 画布高度 默认500
+ */
+// const list = [
+// 	'https://img0.baidu.com/it/u=3340111814,1006675052&fm=26&fmt=auto',
+// 	'https://img1.baidu.com/it/u=2409709248,1378023310&fm=26&fmt=auto',
+// ]
+const mergeImgs=(list, cwith = 500, cheight = 500) => {
+	return new Promise((resolve, reject) => {
+        const baseList = []
+        const canvas = document.createElement('canvas')
+        canvas.width = cwith
+        canvas.height = cheight * list.length
+        const context = canvas.getContext('2d')
+        list.map((item, index) => {
+          const img = new Image()
+          img.src = item
+          // 跨域
+          img.crossOrigin = 'Anonymous'
+          img.onload = () => {
+            context.drawImage(img, 0, cheight * index, cwith, cheight)
+            const base64 = canvas.toDataURL('image/png')
+            baseList.push(base64)
+            if (baseList[list.length - 1]) {
+				dealImage(baseList[list.length - 1], 1400, (dataurl) => {
+					// 返回新的图片
+					resolve(dataurl)
+				})
+            }
+          }
+        })
+    })
+}
 
 //对象数组去重 去重字段
 const objArrayUniqueFn = ( objArr, keyArr ) => {
@@ -3521,6 +3558,7 @@ export default {
 	isAequalB,
 	autoUpLoadFn,
 	dealImage,
+	mergeImgs,
 	objArrayUniqueFn,
 	sfzable,
 	revokeFn,
