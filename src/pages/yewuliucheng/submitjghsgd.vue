@@ -6,9 +6,9 @@
                 <v-form ref="submit_form" >
                     <div class='jghs-div'>
                         上述价格已通过
-                        <input ref='inputdivfirst' v-model="inputfirst"  class='input-one' type='text'>第
+                        <input ref='inputdivfirst' v-model="inputfirst"  class='input-one' type='text'>年第
                         <input ref='inputdivsecond' v-model="inputsecond" class='input-two' type='text'>
-                        次重庆市商品住房上市项目行业行业自律会商会议,予与确认
+                        次重庆市商品住房上市项目行业自律会商会议,予与确认
                     </div>
                 </v-form>
             </v-card-text>
@@ -64,7 +64,9 @@ export default {
     watch:{
         async dialog(nval){
             if(this.dialog==true){
-                this.inputfirst = ''
+                let date  = new Date()
+                let year = date.getFullYear()
+                this.inputfirst = year
                 this.inputsecond =''
                 this.showdio = true
                 this.yjnr = ''
@@ -139,7 +141,7 @@ export default {
                 this.$loading.show()
                 qianziqianzhang(this.ywbh,this.qianzhangobj.addParentFileNum,this.qianzhangobj.keyWord,()=>{
 							this.$loading.show()
-                            this.yjnr = `上述价格已通过${this.inputfirst}第${this.inputsecond}次重庆市商品住房上市项目行业行业自律会商会议,予与确认`
+                            this.yjnr = `上述价格已通过${this.inputfirst}年第${this.inputsecond}次重庆市商品住房上市项目行业自律会商会议,予与确认`
 							this.$api.submitData({hdxh:this.$route.query.ywxh,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                                 this.$message.success('审核成功')
 								this.showdio = false
@@ -150,7 +152,7 @@ export default {
         },
         huitui(){
             //价格会商回退需要一次回退到申请步骤
-            if(this.yjnr!=''&&this.yjnr!=null){
+            
                 this.$loading.show()
                 this.$http.post('/workflow/back',{hdxh:21418,ywbh:this.ywbh,yijian:'不同意'}).then(res=>{
                     this.$loading.show()
@@ -160,9 +162,7 @@ export default {
                     }, 500);
                     this.$message.success('回退成功')
                     })
-            }else{
-                this.$message.error('意见内容不能为空')
-            }
+          
         },
         
     }
