@@ -410,6 +410,49 @@ let htcolItems_cqclf=[
     {name:'争议解决方式其它',id:'htcol#zyjjfsqt'}
 ]
 
+let htcolItems_yaclf= [
+   {name:'是否存在抵押',id:'htcol#ywdy'},
+   {name:'其他说明',id:'htcol#qtsm'},
+   {name:'计价方式',id:'htcol#jjfs'},
+   {name:'单价',id:'htcol#jjfsdj'},
+   {name:'单价大写',id:'htcol#jjfsdjdx'},
+   {name:'定金',id:'htcol#dj'},
+   {name:'定金大写',id:'htcol#djdx'},
+   {name:'定金抵做房款说明',id:'htcol#djdzfksm'},
+   {name:'付款方式',id:'htcol#fklx'},
+   {name:'一次性付款时间',id:'htcol#ycxfkrq'},
+   {name:'一次性付款金额',id:'htcol#ycxfkje'},
+   {name:'一次性付款金额大写',id:'htcol#ycxfkjedx'},
+   {name:'分期付款时间',id:'htcol#fqkfkqs'},
+   {name:'分期付款期数',id:'htcol#fqkzfsj1'},
+   {name:'首期款付款金额',id:'htcol#fqkzfje1'},
+   {name:'首期款付款金额大写',id:'htcol#fqkzfje1dx'},
+   {name:'首期款付款时间',id:'htcol#fqkzfsj2'},
+   {name:'贷款方式',id:'htcol#dkfs'},
+   {name:'按揭首付款日期',id:'htcol#sfkrq'},
+   {name:'按揭首付款金额',id:'htcol#sfkje'},
+   {name:'按揭首付款金额大写',id:'htcol#sfkjedx'},
+   {name:'首付款占全部房价款的比例',id:'htcol#sfkll'},
+   {name:'余款',id:'htcol#dkje'},
+   {name:'余款大写',id:'htcol#dkjedx'},
+   {name:'贷款银行',id:'htcol#dkyh'},
+   {name:'是否同意资金监管',id:'htcol#sftyzjjg'},
+   {name:'资金监管机构',id:'htcol#zjjgjg'},
+   {name:'资金监管银行名称',id:'htcol#zjjgyhmc'},
+   {name:'资金监管账户名称',id:'htcol#zjjgzhmc'},
+   {name:'资金监管账号',id:'htcol#zjjgzh'},
+   {name:'房屋交付日期',id:'htcol#fwjfrq'},
+   {name:'欠款费用结清日期',id:'htcol#qkjqrq'},
+   {name:'税费缴纳方式',id:'htcol#sfcdfs'},
+   {name:'税费承担方式的其他约定',id:'htcol#sfcdfsqtyd'},
+   {name:'延期交房违约责任说明',id:'htcol#yqjfwyzrsm'},
+   {name:'逾期付款违约责任说明',id:'htcol#qywyzrsm'},
+   {name:'其他违约责任说明',id:'htcol#yqfkwyzrsm'},
+   {name:'争议解决方式',id:'htcol#zyjjfs'},
+   {name:'仲裁委员会名称',id:'htcol#zcwyhmc'},
+   {name:'其他争议解决方式',id:'htcol#qtzyjjfs'},
+   {name:'双方约定其他事项',id:'htcol#ydqtsx'}
+]
 
 let all = [
     {
@@ -632,6 +675,14 @@ let htcol_ycclf = [
     },
 ]
 
+let htcol_yaclf = [
+    {
+        name: '合同字段',
+        id: 'htcol',
+        children: htcolItems_yaclf,
+    },
+]
+
 let htcol_cqclf = [
     {
         name: '合同字段',
@@ -806,6 +857,10 @@ export const applyItems = (keyword) => {
                 && syq[syq.length-1].name!="合同字段"){
                 syq.push(...htcol_ycclf,)
             }
+			if(keyword.indexOf('存量房') !== -1 && window.baseConfig.versionType.indexOf('延安') !== -1
+			    && syq[syq.length-1].name!="合同字段"){
+			    syq.push(...htcol_yaclf,)
+			}
             if(keyword.indexOf('存量房') !== -1 && window.baseConfig.versionType.indexOf('重庆') !== -1
                 && syq[syq.length-1].name!="合同字段"){
                 syq.push(...htcol_cqclf,)
@@ -1332,6 +1387,51 @@ let translateBaseData = (data,htlx) => {
         }
         if(htcolResult.fqkzfje2!=""){
             htcolResult.fqkzfje2dx=digitUppercase(htcolResult.fqkzfje2)
+        }
+        if(htcolResult.sfkje!=""){
+            htcolResult.sfkjedx=digitUppercase(htcolResult.sfkje)
+        }
+        if(htcolResult.dkje!=""){
+            htcolResult.dkjedx=digitUppercase(htcolResult.dkje)
+        }
+    }else  if(window.baseConfig.versionType.indexOf('延安') !== -1){
+        if(htcolResult.fklx=="一次性付款"){
+            htcolResult.fklx="1"
+        }else if(htcolResult.fklx=="分期付款"){
+            htcolResult.fklx="2"
+        }else if(htcolResult.fklx=="按揭付款"){
+            htcolResult.fklx="3"
+        }
+        if(htcolResult.sfcdfs=="按政府规定各付各税"){
+            htcolResult.sfcdfs="1"
+        }else if(htcolResult.sfcdfs=="卖方承担全部税费"){
+            htcolResult.sfcdfs="2"
+        }else if(htcolResult.sfcdfs=="买方承担全部税费"){
+            htcolResult.sfcdfs="3"
+        }else if(htcolResult.sfcdfs=="其他方式"){
+            htcolResult.sfcdfs="4"
+        }
+        if(htcolResult.jjfs=="按套计价"){
+            htcolResult.jjfs="1"
+        }else if(htcolResult.jjfs=="按建筑面积计价"){
+            htcolResult.jjfs="2"
+        }
+        if(htcolResult.zyjjfs=="向仲裁委员会申请仲裁解决"){
+            htcolResult.zyjjfs="1"
+        }else if(htcolResult.zyjjfs=="其他争议解决方式"){
+            htcolResult.zyjjfs="2"
+        }
+        if(htcolResult.dj!=""){
+            htcolResult.djdx=digitUppercase(htcolResult.dj)
+        }
+        if(htcolResult.jjfsdj!=""){
+            htcolResult.jjfsdjdx=digitUppercase(htcolResult.jjfsdj)
+        }
+        if(htcolResult.ycxfkje!=""){
+            htcolResult.ycxfkjedx=digitUppercase(htcolResult.ycxfkje)
+        }
+        if(htcolResult.fqkzfje1!=""){
+            htcolResult.fqkzfje1dx=digitUppercase(htcolResult.fqkzfje1)
         }
         if(htcolResult.sfkje!=""){
             htcolResult.sfkjedx=digitUppercase(htcolResult.sfkje)
