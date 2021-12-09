@@ -43,7 +43,7 @@
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<template v-if="isStaff==='是'">
+										<template v-if="isStaff==='是'&&$bitconfig.showWY()">
 											<bit-input-2
 												:disabled="!canEdit()"
 												:required="required"
