@@ -768,7 +768,7 @@ export default {
             }
             
             //监听装配率
-            if(zd.zdzwmc=='装配率'&&this.ywdy.hddy.sjywmc=='进度勘察'){
+            if(zd.zdzwmc=='装配率'&&(this.ywdy.hddy.sjywmc=='进度勘察'||this.ywdy.hddy.sjywmc=='价格会商')){
                 if($event>0){
                     this.addfujianFile('装配式建筑商品房项目证明材料')
                     this.addfujianFile('装配式建筑投资额证明材料（由企业及相关公司出具）')
