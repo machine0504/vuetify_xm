@@ -296,7 +296,7 @@ export default {
        //    if(this.data.jd_f.xmtdcrj==''||this.data.jd_f.xmtdcrj==null||this.data.jd_f.xmtdcrj==undefined){
 	   // 		this.data.jd_f.xmtdcrj = (this.data.jd_f.lmdj *10000) * (this.data.jd_f.jzmj*10000)/10000/10000
 	   //    }
-
+       
         try{
             if(localStorage.getItem('noSaveInfo')&&this.data.hd.hdmc=='申请'){
                 let Testdata =  JSON.parse( localStorage.getItem('noSaveInfo'))

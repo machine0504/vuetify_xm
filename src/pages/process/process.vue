@@ -132,7 +132,13 @@
 												</div>
 												<div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
 												<div class="sj" v-if="!lc.tips">业务进行中</div>
-												<div class="sj" v-if="lc.yjnr">意见内容: {{ lc.yjnr }}</div>
+												<div class="sj" v-if="lc.yjnr">
+													<span v-if='processData[index+1]&&processData[index+1].yjnr&&isChongQing'>{{lc.testyjsj}} 回退意见: {{processData[index+1].yjnr }} </span>
+													<span v-else-if='lc.yjnr&&isChongQing'>{{lc.testyjsj}} 意见内容 {{lc.yjnr}}</span>
+													<span v-else-if='lc.yjnr'>意见内容: {{ lc.yjnr }}</span>
+													
+												</div>
+												
 												<bit-tip v-if="lc.tips" :tip="'温馨提示: ' + lc.tips"></bit-tip>
 											</v-stepper-content>
 										</template>
@@ -146,7 +152,10 @@
 											</v-stepper-step>
 											<v-stepper-content step="" class="py-0">
 												<div class="zw">
-													<div class="sj" v-if="lc.yjnr">意见内容: {{ lc.yjnr }}</div>
+													<div class="sj" v-if="lc.yjnr">
+														<span v-if='isChongQing'>{{lc.testyjsj}}回退意见</span>
+														<span v-else>意见内容</span>
+														: {{ lc.yjnr }}</div>
 												</div>
 											</v-stepper-content>
 										</template>
@@ -717,6 +726,10 @@ export default {
 				res.ywrz.forEach(val=>{
 					if(+val.zt == 1&&this.processData[this.getIndex(val.hdmc)]){
 						this.processData[this.getIndex(val.hdmc)].yjnr = val.yjnr+'';
+						if(this.isChongQing){
+							this.processData[this.getIndex(val.hdmc)].testyjsj =  val.wcsj+'';
+						}
+						
 					}
 				})
 				if (window.baseConfig.versionType.indexOf('北海') !== -1 &&this.getIndex('申请')>0&& this.processData[this.getIndex('申请')].zt == 0 && !this.processData[this.getIndex('申请')].tips) {
