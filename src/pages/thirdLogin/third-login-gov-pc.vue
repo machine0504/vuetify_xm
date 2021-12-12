@@ -62,8 +62,7 @@
                 <div class='login-box' v-if='!userInfo'>
                     <div class='form-box'>
                         <div class='form-item-box'>
-                            <!-- 暂时注释掉短信登录 -->
-                            <!-- <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>手机登录</div> -->
+                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>手机登录</div>
                             <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>账号密码</div>
                         </div>
                         <!-- 手机验证码登录 -->
@@ -109,8 +108,7 @@
                 <div class='login-box' v-else>
                     <div class='form-box'>
                         <div class='form-item-box'>
-                            <!-- 暂时注释掉短信登录 -->
-                            <!-- <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>手机登录</div> -->
+                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>手机登录</div>
                             <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>密码登录</div>
                         </div>
                         <div class='logined' style='margin-top:10px'>用户名：{{userInfo.grqch}}</div>
@@ -179,8 +177,7 @@ export default {
             uuid:"",
             code:'',
             isDFQ:false,
-            activeindex:2,
-            // activeindex:1,
+            activeindex:1,
             username:'',
             password:'',
             dqCity:'',
