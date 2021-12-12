@@ -64,8 +64,7 @@
 				<v-btn text @click="forgetPassworld">忘记密码</v-btn>
 			</v-row>
 			<v-row class="mt-6" justify="center"><v-btn class="ma-2" ripple large min-width="250" color="#64B5F6" style="color:#fff" @click="loginTab">登录</v-btn></v-row>
-			<!-- 暂时注释掉短信登录 -->
-			<!-- <v-row justify="center"  v-if='!isChongQing'><v-btn outlined color="#0099e1" ripple large min-width="250" center @click="dialog = true">其它登录方式</v-btn></v-row> -->
+			<v-row justify="center"  v-if='!isChongQing'><v-btn outlined color="#0099e1" ripple large min-width="250" center @click="dialog = true">其它登录方式</v-btn></v-row>
 			<v-dialog v-model="dialog" width="70%">
 				<v-card>
 					<!-- <v-card-actions>
