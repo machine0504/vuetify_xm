@@ -62,7 +62,8 @@
                 <div class='login-box' v-if='!userInfo'>
                     <div class='form-box'>
                         <div class='form-item-box'>
-                            <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>手机登录</div>
+                            <!-- 暂时注释掉短信登录 -->
+                            <!-- <div class='form-item-children-box ' :class="{'active':activeindex==1}" @click='activeindex=1'>手机登录</div> -->
                             <div class='form-item-children-box ' :class="{'active':activeindex==2}" @click='activeindex=2'>账号密码</div>
                         </div>
                         <!-- 手机验证码登录 -->
@@ -177,7 +178,8 @@ export default {
             uuid:"",
             code:'',
             isDFQ:false,
-            activeindex:1,
+            activeindex:2,
+            // activeindex:1,
             username:'',
             password:'',
             dqCity:'',
