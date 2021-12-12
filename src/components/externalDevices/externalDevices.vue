@@ -425,6 +425,7 @@ export default {
           case "ht":
           case "zf":
           case "pbcarmer":
+          case "pnscan":
           case "tlys":
             return JSON.parse(data);
           default:
@@ -485,6 +486,40 @@ export default {
         }
       })
     },
+    /*pc调用平板二维码识别*/
+    /*二维码识别
+    参数示例:{
+      name:pbscan,
+      uuid:xxx
+    }
+    */
+   async pbscan(data){
+      return new Promise((resolve,rejcet)=>{
+        if(this.deviceType == "pingban"){
+          if(!this.connectOk){
+            this.$message.warning("请先链接设备!");
+          }else{
+            //平板
+            if (!window.cordova) {
+              this.websocket.send(
+                JSON.stringify({
+                  name: data.name, //websocketServer执行事件依据
+                  uuid: data.uuid, //序号
+                })
+              );
+              //接收到消息的回调方法
+              this.websocket.onmessage = (event) => {
+                let res = this.wsAccept(event.data);
+                if (res.name == "heartOk") {
+                  return;
+                }
+                resolve(res);
+              };
+            }
+          }
+        }
+      })
+   },
     /*签名
       参数实列:{
         gr:{

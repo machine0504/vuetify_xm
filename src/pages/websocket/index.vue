@@ -356,6 +356,10 @@ export default {
               let name = JSON.parse(msg).name;
               let uuid = JSON.parse(msg).uuid;
               that.pbcarmer(name, conn, uuid);
+            } else if (JSON.parse(msg).name == "pbscan") {
+              let name = JSON.parse(msg).name;
+              let uuid = JSON.parse(msg).uuid;
+              that.pbscan(name, conn, uuid);
             } else if(JSON.parse(msg).name == "tlys"){
               let gr = JSON.parse(msg).gr;
               let uuid = JSON.parse(msg).uuid;
@@ -446,6 +450,12 @@ export default {
           function onFail(message) {
             that.$message.error("拍照失败.014MDX");
           }
+        }
+    },
+    async pbscan(name, conn, uuid) {
+        let cordova = window.cordova;
+        if (cordova) {
+          window.bitPlugins.bitScan().then(url => {})
         }
     },
     async signature(name, conn, uuid, grInfo) {
