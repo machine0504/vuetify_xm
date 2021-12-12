@@ -28,7 +28,7 @@
 	
 		
 		<div ref='scroll' @scroll="watchsrcoll" class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
-			<v-card :class='{isactive:index+1==pageInfoIndex}'  class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
+			<v-card :class='{isactive:index+1==pageInfoIndex}'  class="mb-6 orange lighten-5" v-for="(item,index) in listcomputed" :key="index">
 				<v-card-text class="py-0">
 					<v-row>
 						<v-col cols="12" sm="12" md="6" lg="4">
@@ -42,6 +42,10 @@
 						</v-col>
 						<v-col  cols="12" v-if='isChongQing' sm="12" md="6" lg="4">
 							<bit-input auto-grow label="企业名称" v-model="item.dwqch" disabled></bit-input>
+						</v-col>
+
+						<v-col   v-if="isChongQing&&item.sjywmc=='进度勘察'" cols="12" sm="12" md="6" lg="4">
+							<bit-input  auto-grow label="申请勘察时间" v-model="item.kcsj" disabled></bit-input>
 						</v-col>
 						<v-col   v-if="isChongQing&&item.sjywmc!='单位管理'" cols="12" sm="12" md="6" lg="4">
 							<bit-input  auto-grow label="项目名称" v-model="item.xmtgm" disabled></bit-input>
@@ -158,6 +162,17 @@
 			submitjghsgd
 		
 		},
+		computed: {
+			// 计算属性的 getter
+			listcomputed: function () {
+			// `this` 指向 vm 实例
+			    this.yewuItems.forEach(item=>{
+                   item.kcsj =  this.$bit.bitDateFormat(item.kcsj) + ''
+				   item.kcsj = item.kcsj.substring(0,11)
+			    })
+			    return this.yewuItems
+			}
+		},
 		data: () => ({
 			versionType:window.baseConfig.versionType,
 		
@@ -252,9 +267,7 @@
 			this.ywxh = this.$route.query.ywxh;
 		    this.searchFn()
 		},
-		computed: {
-
-		},
+		
 		methods: {
 			//滚动时的方法监听
 			watchsrcoll(){
