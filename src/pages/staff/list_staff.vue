@@ -17,6 +17,7 @@
 					<template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
 						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					<!-- 现房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('现房') != -1">
@@ -29,6 +30,13 @@
 						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+					</template>
+				</div>
+				<div class="r">
+					<!-- 面对面 -->
+					<template v-if="$bit.isStaffFn()==='是'">
+						<bit-input class="search-input" v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="请输入所有权证号"></bit-input>
+						<bit-input class="search-input" v-model="searchData.fwzl" auto-grow label="坐落" placeholder="请输入坐落"></bit-input>
 					</template>
 					<template>
 						<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1">
