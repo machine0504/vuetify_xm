@@ -997,7 +997,8 @@ export default {
 								}
 							} else {
 								//其他平台 走H5支付
-								this.$bit.router.push('/goThreePage', { payUrl: res.payurl });
+								//this.$bit.router.push('/goThreePage', { payUrl: res.payurl });
+								window.location.href = res.payurl;
 							}
 						}	
 					})

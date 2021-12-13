@@ -57,6 +57,43 @@ let htnr_ycclf= {
 		wyjbl:{ycsjmc:'违约金比例',ycsjz:'一'},
 		ywdy:{ycsjmc:'有无抵押',ycsjz:''},
 }
+let htnr_yaclf= {
+        ywdy:{ycsjmc:'是否存在抵押',ycsjz:''},
+        qtsm:{ycsjmc:'其他说明',ycsjz:''},
+        jjfs:{ycsjmc:'计价方式',ycsjz:''},
+        jjfsdj:{ycsjmc:'单价',ycsjz:''},
+        dj:{ycsjmc:'定金',ycsjz:''},
+        djdzfksm:{ycsjmc:'定金抵做房款说明',ycsjz:''},
+        fklx:{ycsjmc:'付款方式',ycsjz:''},
+        ycxfkrq:{ycsjmc:'一次性付款时间',ycsjz:''},
+        ycxfkje:{ycsjmc:'一次性付款金额',ycsjz:''},
+        fqkzfsj1:{ycsjmc:'分期付款时间',ycsjz:''},
+        fqkfkqs:{ycsjmc:'分期付款期数',ycsjz:''},
+        fqkzfje1:{ycsjmc:'首期款付款金额',ycsjz:''},
+        fqkzfsj2:{ycsjmc:'首期款付款时间',ycsjz:''},
+		dkfs:{ycsjmc:'贷款方式',ycsjz:''},
+		sfkrq:{ycsjmc:'按揭首付款日期',ycsjz:''},
+		sfkje:{ycsjmc:'按揭首付款金额',ycsjz:''},
+		sfkll:{ycsjmc:'首付款占全部房价款的比例',ycsjz:''},
+		dkje:{ycsjmc:'余款',ycsjz:''},
+		dkyh:{ycsjmc:'贷款银行',ycsjz:''},
+		sftyzjjg:{ycsjmc:'是否同意资金监管',ycsjz:''},
+		zjjgjg:{ycsjmc:'资金监管机构',ycsjz:''},
+		zjjgyhmc:{ycsjmc:'资金监管银行名称',ycsjz:''},
+		zjjgzhmc:{ycsjmc:'资金监管账户名称',ycsjz:''},
+		zjjgzh:{ycsjmc:'资金监管账号',ycsjz:''},
+		fwjfrq:{ycsjmc:'房屋交付日期',ycsjz:''},
+		qkjqrq:{ycsjmc:'欠款费用结清日期',ycsjz:''},
+        sfcdfs:{ycsjmc:'税费缴纳方式',ycsjz:'按政府规定各付各税'},
+        sfcdfsqtyd:{ycsjmc:'税费承担方式的其他约定',ycsjz:''},
+		yqjfwyzrsm:{ycsjmc:'延期交房违约责任说明',ycsjz:''},
+		yqfkwyzrsm:{ycsjmc:'逾期付款违约责任说明',ycsjz:''},
+		qywyzrsm:{ycsjmc:'其他违约责任说明',ycsjz:''},
+        zyjjfs:{ycsjmc:'争议解决方式',ycsjz:''},
+		zcwyhmc:{ycsjmc:'仲裁委员会名称',ycsjz:''},
+		qtzyjjfs:{ycsjmc:'其他争议解决方式',ycsjz:''},
+        ydqtsx:{ycsjmc:'双方约定其他事项',ycsjz:''}
+}
 let htnr_cqclf= {
         cjfs:{ycsjmc:'成交方式',ycsjz:'自行成交'},
         jjfwhtbh:{ycsjmc:'居间服务合同编号',ycsjz:''},
@@ -117,6 +154,7 @@ let htnr_cqclf= {
 
 export {
         htnr_lygclf,
-	htnr_ycclf,
+		htnr_ycclf,
+		htnr_yaclf,
         htnr_cqclf
 }
