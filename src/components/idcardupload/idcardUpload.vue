@@ -434,12 +434,12 @@ export default {
       }
     },
     //拉取身份证电子证照
-    async getdzzj(CertificateNumber = "") {
+    async getdzzj() {
       await this.$http
         .post("/adiAllPost/dsj-dzzz-zzxz", {
           CertificateHolderCode: this.grInfo.zjhm,
           CertificateHolderName: this.grInfo.grqch,
-          CertificateNumber: CertificateNumber, //证照编号
+          CertificateNumber: '', //证照编号
           CertificateType: "中华人民共和国居民身份证",
         })
         .then((res) => {
