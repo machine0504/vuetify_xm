@@ -17,38 +17,31 @@
 					<template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
 						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="输入28位不动产单元号,可精确查找"></bit-input>
 					</template>
 					<!-- 现房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('现房') != -1">
 						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="输入28位不动产单元号,可精确查找"></bit-input>
 					</template>
 					<!-- 期房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1">
 						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="输入28位不动产单元号,可精确查找"></bit-input>
 					</template>
 				</div>
 				<div class="r">
 					<!-- 面对面 -->
 					<template v-if="$bit.isStaffFn()==='是'">
-						<bit-input class="search-input" v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="请输入所有权证号"></bit-input>
-						<bit-input class="search-input" v-model="searchData.fwzl" auto-grow label="坐落" placeholder="请输入坐落"></bit-input>
+						<bit-input class="search-input" v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="输入所有权证号,可精确查找"></bit-input>
+						<bit-input class="search-input" v-model="searchData.fwzl" auto-grow label="坐落" placeholder="输入坐落,可精确查找"></bit-input>
 					</template>
 					<template>
 						<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1">
 							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-card-account-details-outline</v-icon>
 							读卡
-						</v-btn>
-					</template>
-					<!-- 登记系统发起人员信息展示 -->
-					<template v-if="userShow">
-						<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="userMes">
-							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-account</v-icon>
-							人员信息展示
 						</v-btn>
 					</template>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn2">
@@ -184,66 +177,6 @@
 				</v-card>
 			</v-dialog>
 		</template>
-		<!-- 人员展示列表 -->
-		<v-dialog v-model="dialog" persistent max-width="600px">
-			<v-card>
-				<v-card-title>
-				<span class="headline">设置页面</span>
-				</v-card-title>
-				<v-card-text>
-				<v-container>
-					<v-row>
-					<v-col cols="12">
-						<v-file-input
-						accept="image/*"
-						placeholder="请选择一张照片作为头像"
-						prepend-icon="mdi-camera"
-						label="工作人员照片"
-						dense
-						@change="imageFn($event)"
-						></v-file-input>
-					</v-col>
-					<v-col cols="12">
-						<v-text-field
-						label="工作人员姓名"
-						v-model="staff.staffname"
-						prepend-icon="mdi-account"
-						color="#9575cd"
-						dense
-						></v-text-field>
-					</v-col>
-					<v-col cols="12">
-						<v-text-field
-						label="工作人员工号"
-						v-model="staff.staffnumber"
-						prepend-icon="mdi-smart-card-outline"
-						color="#9575cd"
-						dense
-						></v-text-field>
-					</v-col>
-					<v-col cols="12">
-						<v-text-field
-						label="窗口号"
-						v-model="staff.staffmobile"
-						prepend-icon="mdi-card-account-phone-outline"
-						color="#9575cd"
-						dense
-						></v-text-field>
-					</v-col>
-					</v-row>
-				</v-container>
-				</v-card-text>
-				<v-card-actions>
-				<v-spacer></v-spacer>
-				<v-btn color="blue darken-1" text @click="dialog = false" x-large>
-					关闭
-				</v-btn>
-				<v-btn color="blue darken-1" text @click="saveFn" x-large>
-					保存
-				</v-btn>
-				</v-card-actions>
-			</v-card>
-		</v-dialog>
 	</div>
 </template>
 
@@ -279,16 +212,6 @@ export default {
 			dwlistData:[],
 			//读卡时带入yd地址
 			ydgr_dz:'',
-			//一体机人员信息展示
-			userShow:false,
-			dialog:false,
-			overlay:false,
-			staff:{
-				staffname:'',
-				staffnumber:'',
-				staffmobile:'',
-				staffimage:''
-			}
 		};
 	},
 	created() {},
@@ -301,11 +224,6 @@ export default {
 		this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
-		}
-		if(this.versionType.indexOf('盐城')!=-1){
-			this.userShow=true
-		}else{
-			this.userShow=false
 		}
 		await this.init();
 	},
@@ -486,53 +404,25 @@ export default {
 				await this.getListDataXFFn(this.searchData);
 			}	
 		},
-		//一体机人员信息展示
-		userMes(){
-			this.dialog=true
-		},
-		//保存人员信息
-		async saveFn(){
-			this.dialog=false
-			await this.externalDevices.sendUserMes(this.staff).then(res=>{
-				console.log(res)
-			})
-		},
-		//选择图片
-		imageFn(e) {
-			let reader = new FileReader();
-			reader.readAsDataURL(e);
-			const that = this;
-			reader.onload = function () {
-				let imgbase64 = this.result;
-				let img = new Image();
-				img.src = imgbase64;
-				img.onload = function () {
-				that.$bit.dealImage(imgbase64, 1400, (dataurl) => {
-					that.staff.staffimage=dataurl
-				});
-				};
-			};
-		},
 		//搜索1
 		//1.输入全称 证件号码
 		//2.实名认证
 		//3.查询单位
 		//4.选择身份以人查房
 		async searchFn1() {
-			if(!this.searchData.grqch||!this.searchData.zjhm){
-				await this.$message.warning('请输入要查询的全称和证件号码!');
-				return false;
-			}
-			if (this.versionType.indexOf('铜陵') != -1) {
+			if (this.versionType.indexOf('铜陵') != -1&&this.ywdy.hddy.llywmc.indexOf('期房') == -1) {
 				let params = {
-						name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
-						uuid:this.$bit.uuid(),
-					}
-					await this.externalDevices.cardOCR(params).then(async res=>{
-						console.log(res)
-						this.searchData.grqch = res.value.grqch;
-						this.searchData.zjhm = res.value.zjhm;
-						this.ydgr_dz=res.value.dz;
+					name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
+					uuid:this.$bit.uuid(),
+				}
+				await this.externalDevices.cardOCR(params).then(async res=>{
+					console.log(res)
+					this.searchData.grqch = res.value.grqch;
+					this.searchData.zjhm = res.value.zjhm;
+					this.ydgr_dz=res.value.dz;
+					if(this.searchData.hdjdydm||this.searchData.djywzmzshm||this.searchData.fwzl){
+						await this.getDwListByZjhmFn(this.searchData);
+					}else{
 						this.searchData.ywxh=this.ywxh
 						let nparams={
 							name:'tlys',//隐私保护所需参数 name=tlys  uuid gr:{grqch: zjhm:}
@@ -542,19 +432,20 @@ export default {
 						await this.externalDevices.tlys(nparams).then(async res=>{
 							this.listData.push(res.value.item)
 						})
-					})	
+					}
+				})	
 			}else{
 				let params = {
-						name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
-						uuid:this.$bit.uuid(),
-					}
-					await this.externalDevices.cardOCR(params).then(async res=>{
-						console.log(res)
-						this.searchData.grqch = res.value.grqch;
-						this.searchData.zjhm = res.value.zjhm;
-						this.ydgr_dz=res.value.dz;
-						await this.getDwListByZjhmFn(this.searchData);
-					})	
+					name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
+					uuid:this.$bit.uuid(),
+				}
+				await this.externalDevices.cardOCR(params).then(async res=>{
+					console.log(res)
+					this.searchData.grqch = res.value.grqch;
+					this.searchData.zjhm = res.value.zjhm;
+					this.ydgr_dz=res.value.dz;
+					await this.getDwListByZjhmFn(this.searchData);
+				})	
 			}
 		},
 		//搜索2
@@ -563,25 +454,15 @@ export default {
 				await this.$message.warning('请输入要查询的全称和证件号码!');
 				return false;
 			}
-			// if(!this.searchData.grqch||this.searchData.grqch ==''||this.searchData.grqch ==' '||this.searchData.grqch ==null||this.searchData.grqch ==undefined){
-			// 	await this.$message.warning('请输入全称!');
-			// 	return false;
-			// }
-			// if(!this.searchData.zjhm||this.searchData.zjhm ==''||this.searchData.zjhm ==' '||this.searchData.zjhm ==null||this.searchData.zjhm ==undefined){
-			// 	await this.$message.warning('请输入证件号码!');
-			// 	return false;
-			// }
-
 			/*铜陵 2021-11-29
 			花主任需求:大厅窗口和银行端使用一体化平台，二手买卖和抵押业务界面上使用申请人名字和身份证号查出所有房屋信息，
 			对个人信息存在泄漏的风险；应该增加条件查询申请人要办理的房屋进行申请，而不是查出所有房屋信息
 			*/
-			if (this.versionType.indexOf('铜陵') != -1) {
-				if(!this.searchData.grqch||!this.searchData.zjhm){
-					this.pageData.currPageNo = 1;
-					await this.searchFn({grqch:'',zjhm:''})
+			if (this.versionType.indexOf('铜陵') != -1&&this.ywdy.hddy.llywmc.indexOf('期房') == -1) {
+				if(this.searchData.hdjdydm||this.searchData.djywzmzshm||this.searchData.fwzl){
+					//精确查找 不用传值给iPad
+					await this.getDwListByZjhmFn(this.searchData);
 				}else{
-					// await this.getDwListByZjhmFn(this.searchData);
 					/*调用websocket传递个人信息*/
 					this.searchData.ywxh=this.ywxh
 					let params={
