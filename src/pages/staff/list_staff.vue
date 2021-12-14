@@ -15,20 +15,20 @@
 				<div class="r">
 					<!-- 存量房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
-						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
-						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="输入28位不动产单元号,可精确查找"></bit-input>
 					</template>
 					<!-- 现房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('现房') != -1">
-						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
-						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="输入28位不动产单元号,可精确查找"></bit-input>
 					</template>
 					<!-- 期房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1">
-						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
-						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="输入28位不动产单元号,可精确查找"></bit-input>
 					</template>
 				</div>
@@ -450,6 +450,10 @@ export default {
 		},
 		//搜索2
 		async searchFn2() {
+			if(!this.searchData.grqch||!this.searchData.zjhm){
+				await this.$message.warning('请输入要查询的全称和证件号码!');
+				return false;
+			}
 			/*铜陵 2021-11-29
 			花主任需求:大厅窗口和银行端使用一体化平台，二手买卖和抵押业务界面上使用申请人名字和身份证号查出所有房屋信息，
 			对个人信息存在泄漏的风险；应该增加条件查询申请人要办理的房屋进行申请，而不是查出所有房屋信息
@@ -457,12 +461,7 @@ export default {
 			if (this.versionType.indexOf('铜陵') != -1&&this.ywdy.hddy.llywmc.indexOf('期房') == -1) {
 				if(this.searchData.hdjdydm||this.searchData.djywzmzshm||this.searchData.fwzl){
 					//精确查找 不用传值给iPad
-					if(!this.searchData.grqch||!this.searchData.zjhm){
-						this.pageData.currPageNo = 1;
-						await this.searchFn({grqch:'',zjhm:''})
-					}else{	
-						await this.getDwListByZjhmFn(this.searchData);
-					}
+					await this.getDwListByZjhmFn(this.searchData);
 				}else{
 					/*调用websocket传递个人信息*/
 					this.searchData.ywxh=this.ywxh
@@ -476,12 +475,7 @@ export default {
 					})
 				}
 			}else{
-				if(!this.searchData.grqch||!this.searchData.zjhm){
-					this.pageData.currPageNo = 1;
-					await this.searchFn({grqch:'',zjhm:''})
-				}else{
-					await this.getDwListByZjhmFn(this.searchData);
-				}
+				await this.getDwListByZjhmFn(this.searchData);
 			}
 		},
 		//申请业务
