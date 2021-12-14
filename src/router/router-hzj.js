@@ -71,6 +71,11 @@ export default [
 		component: () => import('@/pages/pay/jiaoKuan')
 	},
 	{
+		path: '/list_collection_pay',
+		name: 'list_collection_pay',
+		component: () => import('@/pages/pay/list_collection_pay')
+	},
+	{
 		path: '/detailPay',
 		name: 'detailPay',
 		component: () => import('@/pages/pay/detailPay')

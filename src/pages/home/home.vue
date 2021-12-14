@@ -204,7 +204,7 @@
               justify="center"
               md="2"
               v-if="listshow&&versionType.indexOf('北海')==-1"
-              @click=" () => { $router.push('/jiaoKuan'); } "
+              @click=" () => { $router.push('/list_collection_pay'); } "
             >
               <v-img
                 width="40"
