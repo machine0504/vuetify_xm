@@ -15,20 +15,20 @@
 				<div class="r">
 					<!-- 存量房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
-						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
-						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					<!-- 现房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('现房') != -1">
-						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
-						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 					<!-- 期房 -->
 					<template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1">
-						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
-						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 					</template>
 				</div>
@@ -519,6 +519,10 @@ export default {
 		//3.查询单位
 		//4.选择身份以人查房
 		async searchFn1() {
+			if(!this.searchData.grqch||!this.searchData.zjhm){
+				await this.$message.warning('请输入要查询的全称和证件号码!');
+				return false;
+			}
 			if (this.versionType.indexOf('铜陵') != -1) {
 				let params = {
 						name:'cardOCR',//只读取身份证返回 cardbitKycFn读取身份证以后人脸核身才返回 bankcardOCR 读取银行卡信息signbitKycFn
@@ -555,6 +559,10 @@ export default {
 		},
 		//搜索2
 		async searchFn2() {
+			if(!this.searchData.grqch||!this.searchData.zjhm){
+				await this.$message.warning('请输入要查询的全称和证件号码!');
+				return false;
+			}
 			// if(!this.searchData.grqch||this.searchData.grqch ==''||this.searchData.grqch ==' '||this.searchData.grqch ==null||this.searchData.grqch ==undefined){
 			// 	await this.$message.warning('请输入全称!');
 			// 	return false;
@@ -586,12 +594,7 @@ export default {
 					})
 				}
 			}else{
-				if(!this.searchData.grqch||!this.searchData.zjhm){
-					this.pageData.currPageNo = 1;
-					await this.searchFn({grqch:'',zjhm:''})
-				}else{
-					await this.getDwListByZjhmFn(this.searchData);
-				}
+				await this.getDwListByZjhmFn(this.searchData);
 			}
 		},
 		//申请业务
