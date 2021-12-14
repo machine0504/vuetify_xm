@@ -4,7 +4,7 @@
             <div class='top-box' v-if='!showtable'></div>
             <div class='search' v-if='!showtable' ref='search'>
                 <div class="r">
-                    <bit-input  class="search-input"  auto-grow  ></bit-input>
+                    <bit-input v-model='testzidian'  class="search-input"  auto-grow  ></bit-input>
                     <v-btn class="mb-1 ml-2 mt-1" color="primary"  @click='showprogress'>
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
@@ -123,6 +123,7 @@ export default {
 
             datalist:[],
             xmmc:'',
+            testzidian:'',
         }
     },
     mounted(){
@@ -240,7 +241,11 @@ export default {
                 })
 		    },
         showprogress(){
-            
+            if(this.testzidian=='清除缓存'){
+                
+                localStorage.removeItem('tempSelectList') 
+                this.$message.success('清除缓存成功')
+            }
         }    
     }
 }
