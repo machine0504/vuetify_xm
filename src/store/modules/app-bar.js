@@ -6,7 +6,8 @@ const state = {
 	version:{
 		dqversion:'',
 		fwversion:''
-	}
+	},
+	routechange:''
 }
 
 const getters = {
@@ -26,6 +27,9 @@ const mutations = {
 	},
 	setVersion(state,data){
 		state.version.version = data;
+	},
+	setRouteChange(state,data){
+		state.routechange = data;
 	}
 }
 

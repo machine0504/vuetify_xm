@@ -177,6 +177,7 @@
 /*eslint-disable*/
 import Vue from 'vue';
 import externalDevices from '@/components/externalDevices/externalDevices.vue';
+
 //import suxiaodengtab from '@/components/suxiaodengtab/suxiaodengtab.vue';
 export default {
 	name: 'App',
@@ -261,7 +262,9 @@ export default {
 				this.helpDoc=false
 			}
 		},
-		$route:function(){
+		$route:function(to,from){
+			//监听路由事件
+		    this.$store.commit("appBar/setRouteChange", from.path);
 			if(localStorage.getItem('_fromLogin')=='/govlogin?suxiaodeng=1'){
 			this.isShowSuxiaodeng = true
 		     }else{
