@@ -34,7 +34,7 @@
                             </div>
                         </div>
                          <div class='loudong-title'> 审核人员上传资料</div>
-                        <div class='info-file'>
+                        <!-- <div class='info-file'>
                         <div class='img-show' v-for="(item,index) in imgSrcArr" :key="'img'+index">
                             <img class='delete-img' src='../../assets/delete.png' @click='deleteImg($event,item)' />
                             <img class='show-img-item'   :src='item.zjlj' />
@@ -46,7 +46,7 @@
                                 />
                         </div>
                         </div>
-                        <div class='loudong-title'>拟预售楼盘土地及建筑物未抵押证明(高新区必传）</div>
+                        <div class='loudong-title'>拟预售楼盘土地及建筑物未抵押证明(高新区必传）</div> -->
                 </v-form>
             </v-card-text>
             <v-card-actions>
