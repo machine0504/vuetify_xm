@@ -87,8 +87,8 @@ export let dwgl =   ()=>{
                 }
 
                 data.jd_f = {
-                    qlxz:'20211214报错修改',
-                    qllx:'20211214报错修改'
+                    // qlxz:'20211214报错修改',
+                    // qllx:'20211214报错修改'
                 }
                 data.jd_f.zl = ''
                 data.jd_f.zhlist = []
