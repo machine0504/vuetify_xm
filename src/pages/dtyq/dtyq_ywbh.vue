@@ -202,6 +202,7 @@
 </template>
 
 <script>
+import Vue from 'vue'
 import upLoad from '@/components/uploads/zjdata';
 import xuanfukuang from '@/components/XuanFuKuang/index.vue';
 import { nameExit } from '@/pages/apply/name';
@@ -269,7 +270,24 @@ export default {
         };
 	},
 	async mounted() {
-       console.log('12-02.02版本')
+        let itemstttt = JSON.parse(localStorage.getItem("tempSelectList")).zhgdxj
+        if(!itemstttt){
+        localStorage.removeItem('tempSelectList') 
+         let res =    await Vue.prototype.$http.get('/dictionary/all', { errorHandle:false})
+			let tempSelectList = {};
+			for (let dicObj of res) {
+				if (tempSelectList[dicObj.dictype]) {
+					tempSelectList[dicObj.dictype].push(dicObj);
+				} else {
+					tempSelectList[dicObj.dictype] = [];
+					tempSelectList[dicObj.dictype].push(dicObj);
+				}
+			}
+			Vue.prototype.$bit.storage.setItem('tempSelectList', JSON.stringify(tempSelectList));
+			Vue.prototype.$selectList = tempSelectList;
+            console.log('获取一下新的字典')
+        }
+       console.log('12-02.03版本')
        this.$loading.show()
 	   this.ywbh = this.$route.query.ywbh
 	   this.ywxh = this.$route.query.ywxh
@@ -311,7 +329,8 @@ export default {
         this.init()
        
 	},
-	watch: {
+	watch:{
+      
         
     },
 	methods: {
@@ -640,16 +659,20 @@ export default {
                         this.tab = this.tabArr[count].yqbt+'tab';
                     }catch(e){
                         clearInterval(timertttt);
-                       
                         this.dingge = false
                         await this.$loading.hide();
                         this.hiddenLoadFn(false);
                     }
                     if (count <=0) {
                         clearInterval(timertttt);
-                        this.tab = this.jilutab
+                        if( this.$store.state.appBar.routechange=='/pdf-view'){
+                            this.$store.commit("appBar/setRouteChange", '已使用');
+                            this.tab = '附件tab'
+                        }else{
+                            this.tab = this.jilutab
+                        }
+                        
                         this.dingge = false
-                       
                         await this.$loading.hide();
                         this.hiddenLoadFn(false);
                     }

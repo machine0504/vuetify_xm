@@ -1,12 +1,20 @@
 <template>
-    <div class='xuanfu' v-if='activecontent'>
-        <div class='xuanfu-title'  @mousedown="move">
+    <div class='xuanfu'  v-if='activecontent'>
+        <div class='fangda'  @mousedown="move"   v-show='showfangda'>
+             <div class='fangda-text'>拖曳</div>
+             <div  class='fangda-text-two' @click="boxfangda('fangda')">放大</div>
+        </div>
+        <div class='xuanfu-title' v-show='!showfangda'  @mousedown="move">
             <div class='left'>附件预览</div>
+            
             <div class='right'  @click='emitclick' color="darken-2">
                  <v-icon class="hover">mdi-close</v-icon>
             </div>
+            <div class='right-two'  @click="boxfangda('shuoxiao')" color="darken-2">
+                <div class='shuoxiao'></div>
+            </div>
         </div>
-        <div class='xuanfu-content'>
+        <div  class='xuanfu-content' v-show='!showfangda'>
             <!-- 拖曳放大缩小盒子 -->
             <div class='move-div-left'  @mousedown.stop="moreContent">
                
@@ -151,9 +159,28 @@ export default {
             showpdfxuanzhun:false,
             //pdf旋转数字数据
             pdfxuanzhuanjiaodu:0,
+
+            showfangda:false
         }
     },
     methods:{
+        //切换盒子状态
+        boxfangda(str){
+            if(str=='shuoxiao'){
+                this.showfangda = !this.showfangda 
+                let odiv = document.querySelector('.xuanfu')
+                this.offHight = odiv.offsetHeight 
+                this.offWidth = odiv.offsetWidth
+                odiv.style.height = 40 + 'px'
+                odiv.style.width =120 + 'px'
+            }else{
+                this.showfangda = !this.showfangda 
+                let odiv = document.querySelector('.xuanfu')
+               
+                odiv.style.height = this.offHight + 'px'
+                odiv.style.width =  this.offWidth + 'px'
+            }
+        },
         //放大缩小盒子
         moreContent(e){
             let odiv = document.querySelector('.xuanfu')
@@ -399,6 +426,36 @@ export default {
         background-color: #FAFAFA;
      
     }
+   
+    .fangda{
+       
+        height: 40px;
+        width: 120px;
+        color: #eee;
+        line-height:40px;
+        text-align: center;
+        .fangda-text{
+            width: 60px;
+            height: 40px;
+            line-height:40px;
+            text-align: center;
+            color: #eee;
+            background-color: #1976d2;
+            font-size: 14px;
+              float: left;
+        }
+        .fangda-text-two{
+            width: 60px;
+            height: 40px;
+            line-height:40px;
+            text-align: center;
+            color: #1976d2;
+            font-size: 14px;
+            float: left;
+            border: 1px solid #1976d2;
+            box-sizing: border-box;
+        }
+    }
     .move-div-left{
         position: absolute;
         right: -15px;
@@ -435,6 +492,28 @@ export default {
             margin-top:-1px;
             margin-right: -1px;
 
+        }
+        .right-two{
+            width: 60px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            float: right;
+            margin-top:-1px;
+            margin-right: -1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            .shuoxiao{
+                width: 20px;
+                height: 3px;
+                background:  #666;            }
+        }
+        .right-two:hover{
+            background: #1976d2;
+             ::v-deep .shuoxiao{
+                  background:#fff !important;
+            }
         }
         .right:hover{
             background: #e91e63;
