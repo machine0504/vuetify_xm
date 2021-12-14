@@ -86,7 +86,10 @@ export let dwgl =   ()=>{
                     }
                 }
 
-                data.jd_f = {}
+                data.jd_f = {
+                    qlxz:'20211214报错修改',
+                    qllx:'20211214报错修改'
+                }
                 data.jd_f.zl = ''
                 data.jd_f.zhlist = []
                 data.jd_f.zhlist.push({
@@ -168,7 +171,6 @@ export let queryInfo =(data,listdata)=>{
                             try{
                                 let cqfwyt = JSON.parse(localStorage.getItem('tempSelectList')).cqfwghyt
                                 cqfwyt = cqfwyt.map(item=>{return item.dickey })
-                                console.log(cqfwyt)
                                 if(cqfwyt.indexOf(obj[ziduan.zdywmc])>=0){
                                     ziduan.modelVal = obj[ziduan.zdywmc]
                                 }else{
