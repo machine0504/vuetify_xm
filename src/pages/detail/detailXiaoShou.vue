@@ -176,6 +176,7 @@
 </template>
 
 <script>
+import Vue from 'vue'
 import { nameExit } from '@/pages/apply/name';
 import cqxsfa from '@/components/yushou/cqxsfa.vue';
 import cqdyqk from '@/components/yushou/cqdyqk.vue';
@@ -275,7 +276,27 @@ export default {
 	async mounted(){
 	
 		this.ifShow = true
+
+
 		this.$loading.show();
+
+		let itemstttt = JSON.parse(localStorage.getItem("tempSelectList")).zhgdxj
+        if(!itemstttt){
+        localStorage.removeItem('tempSelectList') 
+         let cqres =    await Vue.prototype.$http.get('/dictionary/all', { errorHandle:false})
+			let tempSelectList = {};
+			for (let dicObj of cqres) {
+				if (tempSelectList[dicObj.dictype]) {
+					tempSelectList[dicObj.dictype].push(dicObj);
+				} else {
+					tempSelectList[dicObj.dictype] = [];
+					tempSelectList[dicObj.dictype].push(dicObj);
+				}
+			}
+			Vue.prototype.$bit.storage.setItem('tempSelectList', JSON.stringify(tempSelectList));
+			Vue.prototype.$selectList = tempSelectList;
+        }
+
         this.ywbh = this.$route.query.ywbh
 		try{
             let cqfwghyt = JSON.parse(localStorage.getItem('tempSelectList')).cqfwghyt
