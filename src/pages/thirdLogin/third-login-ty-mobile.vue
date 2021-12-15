@@ -1,0 +1,23 @@
+<template>
+	<span>跳转登录中...</span>
+</template>
+<script>
+export default {
+	components: {},
+	data() {
+		return {
+		};
+	},
+	async created() {
+		await this.tyMobileLogin();
+	},
+	methods: {
+		//太原
+		tyMobileLogin(){
+			window.location.href = 'https://new3.icity24.cn/icity/auth2.0/authorize?app_id=a6272be0-1281-4f5c-8160-67a875e9a40f&redirect_uri=http%3A%2F%2F221.204.12.123%3A30003%2Fii-ui%2Flogin%2Fsxty%2Ficity';
+		}
+		
+	}
+};
+</script>
+<style lang="scss" scoped></style>
