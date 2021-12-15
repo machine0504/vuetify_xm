@@ -39,5 +39,11 @@ export default [
 		path: '/third-login-bh-mobile',
 		name: 'third-login-bh-mobile',
 		component: () => import('@/pages/thirdLogin/third-login-bh-mobile')
+	},
+	//太原市
+	{
+		path: '/third-login-ty-mobile',
+		name: 'third-login-ty-mobile',
+		component: () => import('@/pages/thirdLogin/third-login-ty-mobile')
 	}
 ]
