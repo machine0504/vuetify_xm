@@ -242,7 +242,6 @@ export default {
 		    },
         showprogress(){
             if(this.testzidian=='清除缓存'){
-                
                 localStorage.removeItem('tempSelectList') 
                 this.$message.success('清除缓存成功')
             }
