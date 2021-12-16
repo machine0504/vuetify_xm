@@ -13,26 +13,26 @@ export default {
 	},
 	methods: {
 		//太原
-		tyMobileLogin(){
+		async tyMobileLogin(){
 			let queObj = JSON.parse(JSON.stringify(this.$route.query));
 			if (queObj.loginToken) {
 				delete queObj.loginToken;
 				//单点登录
 				this.$bit.storage.clear();
 				this.$bit.session.clear();
-				this.$bit.storage.setItem('isLogin', true);
-				this.$bit.storage.setItem('isToken', queObj.loginToken);
-				this.$bit.storage.setItem('_fromLogin', '/third-login-ty-mobile'+this.$bit.transformObjToUrl(this.$route.query));
-				this.$store.commit('isLogin', true);
+				await this.$bit.storage.setItem('isLogin', true);
+				await this.$bit.storage.setItem('isToken', queObj.loginToken);
+				await this.$bit.storage.setItem('_fromLogin', '/third-login-ty-mobile'+this.$bit.transformObjToUrl(this.$route.query));
+				await this.$store.commit('isLogin', true);
 				let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
-				sessionStorage.setItem('thirdLogin',1)
+				await sessionStorage.setItem('thirdLogin',1)
 				await this.$bit.router.replace(replaceUrl);
 			} else {
 				//没有token
 				//已登录
 				if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
 					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
-					sessionStorage.setItem('thirdLogin',1)
+					await sessionStorage.setItem('thirdLogin',1)
 					await this.$bit.router.replace(replaceUrl);
 				} else {
 					//未登录
