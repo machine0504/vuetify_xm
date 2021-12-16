@@ -31,7 +31,7 @@
 							  <v-img
 							    width="40"
 							    height="40"
-							    src="../../assets/iconYanCheng.png"
+							    :src="versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png')"
 							    lazy-src="../../assets/loading.gif"
 							  ></v-img>
 							  <span class="icon-text">预购商品房预告预抵转商品房所有权抵押权登记</span>
@@ -49,7 +49,7 @@
 							  <v-img
 							    width="40"
 							    height="40"
-							    src="../../assets/iconYanCheng.png"
+							    :src="versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png')"
 							    lazy-src="../../assets/loading.gif"
 							  ></v-img>
 							  <span class="icon-text">交房即发证(贷款)</span>
@@ -68,7 +68,7 @@
 							  <v-img
 							    width="40"
 							    height="40"
-							    src="../../assets/iconYanCheng.png"
+							    :src="versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png')"
 							    lazy-src="../../assets/loading.gif"
 							  ></v-img>
 							  <span class="icon-text">新购商品房办证(已预告)</span>
@@ -86,7 +86,7 @@
 							  <v-img
 							    width="40"
 							    height="40"
-							    src="../../assets/iconYanCheng.png"
+							    :src="versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png')"
 							    lazy-src="../../assets/loading.gif"
 							  ></v-img>
 							  <span class="icon-text">交房即发证(全款)</span>
@@ -104,7 +104,7 @@
 							  <v-img
 							    width="40"
 							    height="40"
-							    src="../../assets/iconYanCheng.png"
+							    :src="versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png')"
 							    lazy-src="../../assets/loading.gif"
 							  ></v-img>
 							  <span class="icon-text">公积金提取</span>
@@ -122,7 +122,7 @@
               <v-img
                 width="40"
                 height="40"
-                src="../../assets/iconYanCheng.png"
+                :src="versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png')"
                 lazy-src="../../assets/loading.gif"
               ></v-img>
               <span class="icon-text">拆迁安置房办证</span>
@@ -358,13 +358,13 @@ import {
   spellRow,
   userRouter,
   showMenu,
-  indexdata,
   showMenu1,
   showMenu2,
   showMenu3,
   showMenu4,
   setting,
-  menuSorting
+  menuSorting,
+  menuNum
 } from "./func";
 export default {
   components: {},
@@ -655,166 +655,12 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray=setting(e.dwinfo.dwlb,this.typeArray)
+              arrdata = setting(e.dwinfo.dwlb,arrdata)
               //盐城菜单名称重排序
               this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
-              let homedata=indexdata().zj
-              arrdata.forEach((v) => {
-                if (
-                  v.name.indexOf("测绘成果备案新建")!==-1||
-                  v.name.indexOf("测绘成果备案注销")!==-1 
-                ) {
-                  homedata[0].data.push(v);
-                } else if (
-                  v.name.indexOf("预售许可新建")!==-1||
-                  v.name.indexOf("预售许可注销")!==-1
-                ) {
-                  homedata[1].data[0].data.push(v);
-                } else if(
-                  v.name.indexOf("现售许可新建")!==-1||
-                  v.name.indexOf("现售许可注销")!==-1 
-                ){
-                  homedata[1].data[1].data.push(v);
-                }
-                 else if(
-                  (v.name.indexOf("期房买卖")!==-1&&v.name.indexOf("期房买卖抵")===-1)||
-                  v.name.indexOf("期房开发企业更名")!==-1||
-                  v.name.indexOf("期房开发企业更物")!==-1||
-                  v.name.indexOf("期房开发企业更内容")!==-1
-                ){
-                  homedata[2].data[0].data.push(v);
-                }
-                  else if(
-                  (v.name.indexOf("现房买卖")!==-1&&v.name.indexOf("现房买卖抵")===-1)||
-                  v.name.indexOf("现房开发企业更名")!==-1||
-                  v.name.indexOf("现房开发企业更物")!==-1||
-                  v.name.indexOf("现房开发企业更内容")!==-1
-                ){
-                  homedata[2].data[1].data.push(v);
-                }
-                  else if(
-                  v.name.indexOf("存量房转移")!==-1||
-                  v.name.indexOf("存量房主更名")!==-1||
-                  v.name.indexOf("存量房主更物")!==-1||
-                  v.name.indexOf("存量房主更内容")!==-1
-                ){
-                  homedata[2].data[2].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("期房买卖抵")!==-1||
-                  v.name.indexOf("期房解抵买卖")!==-1||
-                  v.name.indexOf("期房解抵买卖抵")!==-1
-                ) {
-                  homedata[3].data[0].data.push(v);
-                }
-                  else if(
-
-                  v.name.indexOf("现房买卖抵")!==-1||
-                  v.name.indexOf("现房解抵买卖")!==-1||
-                  v.name.indexOf("现房解抵买卖抵")!==-1
-                ) {
-                  homedata[3].data[1].data.push(v);
-                }
-                  else if(
-                  v.name.indexOf("存量房买卖抵")!==-1||
-                  v.name.indexOf("存量房解抵买卖")!==-1||
-                  v.name.indexOf("存量房解抵买卖抵")!==-1
-                ) {
-                  homedata[3].data[2].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("在建工程抵押")!==-1||
-                  v.name.indexOf("在建工程最高额抵押")!==-1||
-                  v.name.indexOf("期房按揭")!==-1||
-                  v.name.indexOf("期房银行更名")!==-1||
-                  v.name.indexOf("期房银行更内容")!==-1
-                ){
-                  homedata[4].data[0].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("现房抵押")!==-1||
-                  v.name.indexOf("现房最高额抵押")!==-1||
-                  v.name.indexOf("现房银行更名")!==-1||
-                  v.name.indexOf("现房银行更内容")!==-1
-                ){
-                  homedata[4].data[1].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("存量房抵押")!==-1||
-                  v.name.indexOf("存量房最高额抵押")!==-1||
-                  v.name.indexOf("存量房银行更名")!==-1||
-                  v.name.indexOf("存量房银行更内容")!==-1
-                ){
-                  homedata[4].data[2].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("期房租赁")!==-1||
-                  v.name.indexOf("期房出租人更名")!==-1||
-                  v.name.indexOf("期房出租人更内容")!==-1
-                ){
-                  homedata[5].data[0].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("现房租赁")!==-1||
-                  v.name.indexOf("现房出租人更名")!==-1||
-                  v.name.indexOf("现房出租人更内容")!==-1
-                ){
-                  homedata[5].data[1].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("存量房租赁")!==-1||
-                  v.name.indexOf("存量房出租人更名")!==-1||
-                  v.name.indexOf("存量房出租人更内容")!==-1
-                ){
-                  homedata[5].data[2].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("期房限制备案新建")!==-1||
-                  v.name.indexOf("期房限制备案注销")!==-1
-                ){
-                  homedata[6].data[0].data.push(v);
-                }
-                else if(v.name.indexOf('填写')!==-1){
-                  homedata[7].data.push(v);
-                }
-                //预售方案审核应放在其它里面
-                else if(v.name.indexOf('审核')!==-1&&v.name.indexOf('预售方案')==-1){
-                  homedata[8].data.push(v);
-                }
-                else if(v.name.indexOf('反馈')!==-1){
-                  homedata[9].data.push(v);
-                }
-                else{
-                  if(this.versionType.indexOf('重庆')!=-1){
-                    if (
-                      v.name.indexOf("销售计划新建")!==-1||
-                      v.name.indexOf("销售计划注销")!==-1
-                    ) {
-                      homedata[1].data[0].data.push(v);
-                    } else{
-                      homedata[10].data.push(v);
-                    }
-                  }else{
-                    homedata[10].data.push(v);
-                  }
-                }
-              });
               let testdata=[]
-              homedata.forEach(v=>{
-                if(v.data.length>0){
-                  testdata.push(v)
-                }
-              })
-              //2021/09/14 重庆用户让将住建菜单只保留其他
-              if(this.isChongQing){
-                let chongqingarr = []
-                  testdata.forEach(item=>{
-                    if(item.name =='其它') {
-                      chongqingarr.push(item)
-                    }
-                  })
-                testdata = chongqingarr
-              }
+              testdata=menuNum(arrdata)
               this.$emit("homedata", testdata);
             });
         } 
@@ -832,122 +678,12 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray=setting(e.dwinfo.dwlb,this.typeArray)
+              arrdata = setting(e.dwinfo.dwlb,arrdata)
               //盐城菜单名称重排序
               this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
-              let homedata=indexdata().zg
-              console.log(homedata)
-              arrdata.forEach((v) => {
-                if (
-                  v.name.indexOf("权调成果备案新建")!==-1||
-                  v.name.indexOf("权调成果备案注销")!==-1 
-                ) {
-                  homedata[0].data.push(v);
-                } else if (
-                  v.name.indexOf("首次登记")!==-1||
-                  v.name.indexOf("注销登记")!==-1
-                ) {
-                  homedata[1].data[0].data.push(v);
-                }
-                 else if(
-                  (v.name.indexOf("期房买卖")!==-1&&v.name.indexOf("期房买卖抵")===-1)||
-                  v.name.indexOf("期房开发企业更名")!==-1||
-                  v.name.indexOf("期房开发企业更物")!==-1||
-                  v.name.indexOf("期房开发企业更内容")!==-1
-                ){
-                  homedata[2].data[0].data.push(v);
-                }
-                else if(
-                  (v.name.indexOf("现房买卖")!==-1&&v.name.indexOf("现房买卖抵")===-1)||
-                  v.name.indexOf("现房开发企业更名")!==-1||
-                  v.name.indexOf("现房开发企业更物")!==-1||
-                  v.name.indexOf("现房开发企业更内容")!==-1
-                ){
-                  homedata[2].data[1].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("存量房转移")!==-1||
-                  v.name.indexOf("存量房主更名")!==-1||
-                  v.name.indexOf("存量房主更物")!==-1||
-                  v.name.indexOf("存量房主更内容")!==-1
-                ){
-                  homedata[2].data[2].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("期房买卖抵")!==-1||
-                  v.name.indexOf("期房解抵买卖")!==-1||
-                  v.name.indexOf("期房解抵买卖抵")!==-1
-                ) {
-                  homedata[3].data[0].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("现房买卖抵")!==-1||
-                  v.name.indexOf("现房解抵买卖")!==-1||
-                  v.name.indexOf("现房解抵买卖抵")!==-1
-                ) {
-                  homedata[3].data[1].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("存量房买卖抵")!==-1||
-                  v.name.indexOf("存量房解抵买卖")!==-1||
-                  v.name.indexOf("存量房解抵买卖抵")!==-1
-                ) {
-                  homedata[3].data[2].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("在建工程抵押")!==-1||
-                  v.name.indexOf("在建工程最高额抵押")!==-1||
-                  v.name.indexOf("期房按揭")!==-1||
-                  v.name.indexOf("期房银行更名")!==-1||
-                  v.name.indexOf("期房银行更内容")!==-1
-                ){
-                  homedata[4].data[0].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("现房抵押")!==-1||
-                  v.name.indexOf("现房最高额抵押")!==-1||
-                  v.name.indexOf("现房银行更名")!==-1||
-                  v.name.indexOf("现房银行更内容")!==-1
-                ){
-                  homedata[4].data[1].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("存量房抵押")!==-1||
-                  v.name.indexOf("存量房最高额抵押")!==-1||
-                  v.name.indexOf("存量房银行更名")!==-1||
-                  v.name.indexOf("存量房银行更内容")!==-1
-                ){
-                  homedata[4].data[2].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("期房限制新建")!==-1||
-                  v.name.indexOf("期房限制注销")!==-1
-                ){
-                  homedata[5].data[0].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("现房限制新建")!==-1||
-                  v.name.indexOf("现房限制注销")!==-1
-                ){
-                  homedata[5].data[1].data.push(v);
-                }
-                else if(
-                  v.name.indexOf("存量房限制新建")!==-1||
-                  v.name.indexOf("存量房限制注销")!==-1
-                ){
-                  homedata[5].data[2].data.push(v);
-                }
-                else{
-                  homedata[6].data.push(v);
-                }
-              });
-              //console.log(homedata);
               let testdata=[]
-              homedata.forEach(v=>{
-                if(v.data.length>0){
-                  testdata.push(v)
-                }
-              })
+              testdata=menuNum(arrdata)
               this.$emit("homedata", testdata);
             });
         }
@@ -1006,6 +742,7 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              arrdata = setting(e.dwinfo.dwlb,arrdata)
               //盐城菜单名称重排序
               this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
@@ -1016,84 +753,12 @@ export default {
                     this.$bit.router.push('/list_zjjg_blsc',true)
                   },
                   name:'商品房资金监管协议(半路上车)',
-                  show:true
+                  show:true,
+                  hdczqllb:'准所有权'
                 })
               }
-              let homedata=indexdata().kfqy
-              //页面分组
-                arrdata.forEach((v) => {
-                  if (
-                    v.name === "预售许可新建" ||
-                    v.name === "预售许可注销" ||
-                    v.name === "期房买卖" ||
-                    v.name === "期房买卖抵(买卖)" ||
-                    v.name === "期房开发企业更名" ||
-                    v.name === "期房开发企业更物" ||
-                    v.name === "期房开发企业更内容" ||
-                    v.name === "在建工程抵押" ||
-                    v.name === "期房租赁" ||
-                    v.name === "期房解抵买卖" ||
-                    v.name === "期房解抵买卖抵"||
-                    v.name === "在建工程最高额抵押"||
-                     v.name === "销售方案"
-                  ) {
-                    homedata[0].data.push(v);
-                  } else if (
-                    v.name === "现售许可新建" ||
-                    v.name === "现售许可注销" ||
-                    v.name === "现房买卖" ||
-                    v.name === "现房买卖抵(买卖)" ||
-                    v.name === "首次登记" ||
-                    v.name === "注销登记" ||
-                    v.name === "现房开发企业更名" ||
-                    v.name === "现房开发企业更物" ||
-                    v.name === "现房开发企业更内容" ||
-                    v.name === "现房抵押" ||
-                    v.name === "现房最高额抵押" ||
-                    v.name === "现房租赁" ||
-                    v.name === "现房解抵买卖" ||
-                    v.name === "现房解抵买卖抵"
-                  ) {
-                    homedata[1].data.push(v);
-                  }
-                  else if(v.name.indexOf('填写')!==-1){
-                    homedata[2].data.push(v);
-                  }
-                  else if(v.name.indexOf('审核')!==-1){
-                    homedata[3].data.push(v);
-                  }
-                  else if(v.name.indexOf('反馈')!==-1){
-                    homedata[4].data.push(v);
-                  }
-                  else{
-                    if(this.versionType.indexOf('重庆')!=-1){
-                      if(v.name === "销售计划新建" ||v.name === "销售计划注销" ){
-                        homedata[0].data.push(v);
-                      }else{
-                        homedata[5].data.push(v);
-                      }
-                    }else{
-                      homedata[5].data.push(v);
-                    }
-                  }
-                });
               let testdata=[]
-              homedata.forEach(v=>{
-                if(v.data.length>0){
-                  testdata.push(v)
-                }
-              })
-              //2021/09/14 重庆用户让将开发企业菜单只保留其他
-              if(this.isChongQing){
-                let chongqingarr = []
-                  testdata.forEach(item=>{
-                    if(item.name =='其它') {
-                      chongqingarr.push(item)
-                    }
-                  })
-                testdata = chongqingarr
-              }
-
+              testdata=menuNum(arrdata)
               this.$emit("homedata", testdata);
             });
         } 
@@ -1104,6 +769,7 @@ export default {
               xtmc: this.$xtmc,
             })
             .then((res) => {
+              console.log(res)
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
               let arrdata=this.typeArray
               //临时显示图标
@@ -1125,55 +791,12 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              arrdata = setting(e.dwinfo.dwlb,arrdata)
               //盐城菜单名称重排序
               this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
-              let homedata=indexdata().yh
-              arrdata.forEach((v) => {
-                if (
-                  v.name === "在建工程抵押" ||
-                  v.name === "期房按揭" ||
-                  v.name === "期房银行更名" ||
-                  v.name === "期房银行更内容" ||
-                  v.name === "期房买卖抵(买卖)" ||
-                  v.name === "期房解抵买卖" ||
-                  v.name === "期房解抵买卖抵" ||
-                  v.name === "在建工程最高额抵押" 
-                ) {
-                  homedata[0].data.push(v);
-                } else if (
-                  v.name === "现房抵押" ||
-                  v.name === "现房银行更名" ||
-                  v.name === "现房银行更内容" ||
-                  v.name === "现房买卖抵(买卖)" ||
-                  v.name === "现房解抵买卖" ||
-                  v.name === "现房解抵买卖抵" ||
-                  v.name === "现房最高额抵押" 
-                ) {
-                  homedata[1].data.push(v);
-                } else if(
-                  //v.name === "存量房最高额抵押"||
-                  v.name === "存量房抵押" ||
-                  v.name === "存量房银行更名" ||
-                  v.name === "存量房银行更内容" ||
-                  v.name === "存量房买卖抵(买卖)" ||
-                  v.name === "存量房解抵买卖" ||
-                  v.name === "存量房解抵买卖抵" ||
-                  v.name === "存量房最高额抵押" 
-                ){
-                  homedata[2].data.push(v);
-                }
-                else {
-                  homedata[3].data.push(v);
-                }
-              });
               let testdata=[]
-              homedata.forEach(v=>{
-                if(v.data.length>0){
-                  testdata.push(v)
-                }
-              })
-              console.log(testdata);
+              testdata=menuNum(arrdata)
               this.$emit("homedata", testdata);
             });
         }
@@ -1191,20 +814,12 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              arrdata = setting(e.dwinfo.dwlb,arrdata)
               //盐城菜单名称重排序
               this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
-              let homedata=indexdata().qjdc
-              arrdata.forEach((v) => {
-                homedata[0].data.push(v)
-              });
               let testdata=[]
-              homedata.forEach(v=>{
-                if(v.data.length>0){
-                  testdata.push(v)
-                }
-              })
-              console.log(testdata);
+              testdata=menuNum(arrdata)
               this.$emit("homedata", testdata);
             });
         } 
@@ -1220,21 +835,13 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              arrdata = setting(e.dwinfo.dwlb,arrdata)
               //盐城菜单名称重排序
               this.typeArray = menuSorting(this.typeArray)
               let arrdata=this.typeArray
               arrdata=spellRow(arrdata)
-              let homedata=indexdata().ch
-              arrdata.forEach((v) => {
-                homedata[0].data.push(v)
-              });
               let testdata=[]
-              homedata.forEach(v=>{
-                if(v.data.length>0){
-                  testdata.push(v)
-                }
-              })
-              console.log(testdata);
+              testdata=menuNum(arrdata)
               this.$emit("homedata", testdata);
             });
         } 
@@ -1261,28 +868,12 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              arrdata = setting(e.dwinfo.dwlb,arrdata)
               //盐城菜单名称重排序
               this.typeArray = menuSorting(this.typeArray)
-              // this.typeArray = spellRow(this.typeArray);
               arrdata=spellRow(arrdata)
-              let homedata=indexdata().fkfqy
-              arrdata.forEach((v) => {
-                if (
-                  v.name === "首次登记" ||
-                  v.name === "注销登记" 
-                ) {
-                  homedata[0].data.push(v);
-                }else {
-                  homedata[1].data.push(v);
-                }
-              });
               let testdata=[]
-              homedata.forEach(v=>{
-                if(v.data.length>0){
-                  testdata.push(v)
-                }
-              })
-              console.log(testdata);
+              testdata=menuNum(arrdata)
               this.$emit("homedata", testdata);
             });
         }
@@ -1292,7 +883,6 @@ export default {
             xtmc: this.$xtmc,
           }).then((res) => {
             //菜单+路由
-            // this.typeArray = userRouter(res, e.grlb, this.typeArray);
             this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray,this.shzt);
             let arrdata=this.typeArray
             //临时添加
@@ -1304,7 +894,6 @@ export default {
                 menuarr= [
                 "存量房买卖抵(买卖)",
                 "存量房转移（买卖）",
-                // "现房买卖抵(抵押)",
                 "现房买卖抵(买卖)",
                 "现房买卖",
                 e.dwinfo.dwlb==='有房家庭'?"拆迁安置房办证":''
@@ -1319,6 +908,7 @@ export default {
             this.typeArray = spellRow(this.typeArray);
             //菜单名称修改
             this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+            arrdata = setting(e.dwinfo.dwlb,arrdata)
             this.typeArray = menuSorting(this.typeArray)
             //连云港-将现房买卖移到现房买卖抵后面
             if(this.versionType.indexOf('连云港')!=-1){
@@ -1335,39 +925,8 @@ export default {
                 this.typeArray=newarr
             }
             arrdata=spellRow(arrdata)
-            let homedata=indexdata().xfz
-            //页面分组
-            arrdata.forEach((v) => {
-              if (
-                v.name === "现房抵押" ||
-                v.name === "新购商品房办证(全款)" ||
-                v.name === "现房买卖抵(抵押)" ||
-                v.name === "新购商品房办证(贷款)" ||
-                v.name === "现房最高额抵押" 
-              ) {
-                homedata[0].data.push(v);
-              } else if (
-                v.name === "存量房抵押" ||
-                v.name === "二手房买卖(买家全款)" ||
-                v.name === "存量房主更名" ||
-                v.name === "存量房主更物" ||
-                v.name === "存量房主更内容" ||
-                v.name === "二手房买卖(买家贷款)" ||
-                v.name === "存量房解抵买卖" ||
-                v.name === "存量房解抵买卖抵" ||
-                v.name === "存量房最高额抵押"
-              ) {
-                homedata[1].data.push(v);
-              } else {
-                homedata[2].data.push(v);
-              }
-            });
             let testdata=[]
-            homedata.forEach(v=>{
-              if(v.data.length>0){
-                testdata.push(v)
-              }
-            })
+            testdata=menuNum(arrdata)
             this.$emit("homedata", testdata);
           });
         }
@@ -1406,27 +965,12 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              arrdata = setting(e.dwinfo.dwlb,arrdata)
               //盐城菜单名称重排序
               this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
-              let homedata=indexdata().fkfqy
-              arrdata.forEach((v) => {
-                if (
-                  v.name === "首次登记" ||
-                  v.name === "注销登记" 
-                ) {
-                  homedata[0].data.push(v);
-                }else {
-                  homedata[1].data.push(v);
-                }
-              });
               let testdata=[]
-              homedata.forEach(v=>{
-                if(v.data.length>0){
-                  testdata.push(v)
-                }
-              })
-              console.log(testdata);
+              testdata=menuNum(arrdata)
               this.$emit("homedata", testdata);
             });
         } 
@@ -1463,27 +1007,12 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              arrdata = setting(e.dwinfo.dwlb,arrdata)
               //盐城菜单名称重排序
               this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
-              let homedata=indexdata().fkfqy
-              arrdata.forEach((v) => {
-                if (
-                  v.name === "首次登记" ||
-                  v.name === "注销登记" 
-                ) {
-                  homedata[0].data.push(v);
-                }else {
-                  homedata[1].data.push(v);
-                }
-              });
               let testdata=[]
-              homedata.forEach(v=>{
-                if(v.data.length>0){
-                  testdata.push(v)
-                }
-              })
-              console.log(testdata);
+              testdata=menuNum(arrdata)
               this.$emit("homedata", testdata);
             });
         } 
@@ -1501,87 +1030,15 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb,this.typeArray)
+              arrdata = setting(e.dwinfo.dwlb,arrdata)
               //盐城菜单名称重排序
               this.typeArray = menuSorting(this.typeArray)
               arrdata=spellRow(arrdata)
-              let homedata=indexdata().fkfqy
-              arrdata.forEach((v) => {
-                if (
-                  v.name === "首次登记" ||
-                  v.name === "注销登记" 
-                ) {
-                  homedata[0].data.push(v);
-                }else {
-                  homedata[1].data.push(v);
-                }
-              });
               let testdata=[]
-              homedata.forEach(v=>{
-                if(v.data.length>0){
-                  testdata.push(v)
-                }
-              })
-              console.log(testdata);
+              testdata=menuNum(arrdata)
               this.$emit("homedata", testdata);
             });
         }
-      }
-        //游客
-        else {
-        await this.$http
-          .post("/qx/tree/getGrantMenus", {
-            xtmc: this.$xtmc,
-          })
-          .then((res) => {
-            //菜单+路由
-            this.typeArray = userRouter(res, e.grlb, this.typeArray);
-            let arrdata=this.typeArray
-            //临时添加
-            let menuarr = [
-              "存量房买卖抵(买卖)",
-              "存量房转移（买卖）",
-              "存量房抵押",
-            ];
-            this.typeArray = showMenu(
-              menuarr,
-              this.typeArray,
-              this.roles
-            )
-            //中文拼音排序
-            this.typeArray = spellRow(this.typeArray);
-            arrdata=spellRow(arrdata)
-            let homedata=indexdata().xfz
-            //页面分组
-            arrdata.forEach((v) => {
-              if (
-                v.name === "现房抵押" ||
-                v.name === "存量房抵押" 
-              ) {
-                homedata[0].data.push(v);
-              } else if (
-                v.name === "存量房转移（买卖）" ||
-                v.name === "存量房主更名" ||
-                v.name === "存量房主更物" ||
-                v.name === "存量房主更内容" ||
-                v.name === "存量房买卖抵(买卖)" ||
-                v.name === "存量房解抵买卖" ||
-                v.name === "存量房解抵买卖抵" ||
-                v.name === "存量房最高额抵押"
-              ) {
-                homedata[1].data.push(v);
-              } else {
-                homedata[2].data.push(v);
-              }
-            });
-            let testdata=[]
-            homedata.forEach(v=>{
-              if(v.data.length>0){
-                testdata.push(v)
-              }
-            })
-            console.log(homedata);
-            this.$emit("homedata", testdata);
-          });
       }
     },
     async useInitFn() {
