@@ -43,18 +43,13 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                         },
                         show: true,
                         src: (function () {
-                            try {
-                                return item.sjywmc.indexOf("/") == -1
-                                    ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
-                                    : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
-                            } catch (e) {
-                                if (window.baseConfig.versionType.indexOf('盐城') != -1) {
-                                    return require("../../assets/iconYanCheng.png")
-                                } else {
-                                    return require("../../assets/icon.png")
-                                }
+                            if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                                return require("../../assets/iconYanCheng.png")
+                            } else {
+                                return require("../../assets/icon.png")
                             }
-                        }())
+                        }()),
+                        hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
                     });
                 } catch (e) {
                     console.log(e)
@@ -79,19 +74,13 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                         },
                         show: true,
                         src: (function () {
-                            try {
-                                return item.sjywmc.indexOf("/") == -1
-                                    ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
-                                    : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
-                            } catch (e) {
-                                if (window.baseConfig.versionType.indexOf('盐城') != -1) {
-                                    return require("../../assets/iconYanCheng.png")
-                                } else {
-                                    return require("../../assets/icon.png")
-                                }
-
+                            if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                                return require("../../assets/iconYanCheng.png")
+                            } else {
+                                return require("../../assets/icon.png")
                             }
-                        }())
+                        }()),
+                        hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
                     });
                 } catch (e) {
                     console.log(e)
@@ -109,7 +98,8 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                     Vue.prototype.$bit.router.push('/list_xf?ywxh=15951&ywxlxh=18297')
                 },
                 show: true,
-                src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png')
+                src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png'),
+                hdczqllb:'所有权'
             })
         }
     }
@@ -134,18 +124,13 @@ function menuRouter1(res, grlb, typeArray, shzt) {
                     },
                     show: true,
                     src: (function () {
-                        try {
-                            return sunItem.sjywmc.indexOf("/") == -1
-                                ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
-                                : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
-                        } catch (e) {
-                            if (window.baseConfig.versionType.indexOf('盐城') != -1) {
-                                return require("../../assets/iconYanCheng.png")
-                            } else {
-                                return require("../../assets/icon.png")
-                            }
+                        if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                            return require("../../assets/iconYanCheng.png")
+                        } else {
+                            return require("../../assets/icon.png")
                         }
-                    }())
+                    }()),
+                    hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
                 });
             }
             else {
@@ -163,18 +148,13 @@ function menuRouter1(res, grlb, typeArray, shzt) {
                     },
                     show: true,
                     src: (function () {
-                        try {
-                            return sunItem.sjywmc.indexOf("/") == -1
-                                ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
-                                : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
-                        } catch (e) {
-                            if (window.baseConfig.versionType.indexOf('盐城') != -1) {
-                                return require("../../assets/iconYanCheng.png")
-                            } else {
-                                return require("../../assets/icon.png")
-                            }
+                        if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                            return require("../../assets/iconYanCheng.png")
+                        } else {
+                            return require("../../assets/icon.png")
                         }
-                    }())
+                    }()),
+                    hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
                 });
             }
         }
@@ -202,7 +182,8 @@ function menuRouter2(res, typeArray, shzt) {
                         }
                     },
                     show: true,
-                    src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png')
+                    src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png'),
+                    hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
                 });
             } else {
                 typeArray.push({
@@ -220,7 +201,8 @@ function menuRouter2(res, typeArray, shzt) {
                         }
                     },
                     show: true,
-                    src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png')
+                    src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png'),
+                    hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
                 });
             }
         }
@@ -256,20 +238,13 @@ function menuRouter3(res, typeArray, shzt) {
                     },
                     show: true,
                     src: (function () {
-                        try {
-                            return require(`../../assets/zjfg1/${sunItem.llywmc
-                                .replace(new RegExp(/(：)/g), "")
-                                .replace("|", "")
-                                .replace("+", "")
-                                .replace("/", "")}.svg`);
-                        } catch (e) {
-                            if (window.baseConfig.versionType.indexOf('盐城') != -1) {
-                                return require("../../assets/iconYanCheng.png")
-                            } else {
-                                return require("../../assets/icon.png")
-                            }
+                        if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                            return require("../../assets/iconYanCheng.png")
+                        } else {
+                            return require("../../assets/icon.png")
                         }
                     })(),
+                    hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
                 });
             }
     });
@@ -403,18 +378,13 @@ function userRouter(res, grlb, typeArray, shzt) {
                     },
                     show: true,
                     src: (function () {
-                        try {
-                            return sunItem.sjywmc.indexOf("/") == -1
-                                ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
-                                : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
-                        } catch (e) {
-                            if (window.baseConfig.versionType.indexOf('盐城') != -1) {
-                                return require("../../assets/iconYanCheng.png")
-                            } else {
-                                return require("../../assets/icon.png")
-                            }
+                        if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                            return require("../../assets/iconYanCheng.png")
+                        } else {
+                            return require("../../assets/icon.png")
                         }
-                    }())
+                    }()),
+                    hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
                 });
             }
             else {
@@ -432,18 +402,13 @@ function userRouter(res, grlb, typeArray, shzt) {
                     },
                     show: true,
                     src: (function () {
-                        try {
-                            return sunItem.sjywmc.indexOf("/") == -1
-                                ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
-                                : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
-                        } catch (e) {
-                            if (window.baseConfig.versionType.indexOf('盐城') != -1) {
-                                return require("../../assets/iconYanCheng.png")
-                            } else {
-                                return require("../../assets/icon.png")
-                            }
+                        if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                            return require("../../assets/iconYanCheng.png")
+                        } else {
+                            return require("../../assets/icon.png")
                         }
-                    }())
+                    }()),
+                    hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
                 });
             }
         }
@@ -540,291 +505,6 @@ function showMenu4(typeArray,roles) {
         });
     }
     return liarr
-}
-//住建-资规-开发企业等
-function indexdata() {
-    let homedata = {
-        zj: [
-            {
-                name: "无权利",
-                data: [],
-            },
-            {
-                name: "全部权利",
-                data: [
-                    {
-                        name: '期房',
-                        data: []
-                    },
-                    {
-                        name: '现房',
-                        data: []
-                    }
-                ],
-            },
-            {
-                name: "所有权",
-                data: [
-                    {
-                        name: '期房',
-                        data: []
-                    },
-                    {
-                        name: '现房',
-                        data: []
-                    },
-                    {
-                        name: '存量房',
-                        data: []
-                    }
-                ],
-            },
-            {
-                name: "所有权+抵押权",
-                data: [
-                    {
-                        name: '期房',
-                        data: []
-                    },
-                    {
-                        name: '现房',
-                        data: []
-                    },
-                    {
-                        name: '存量房',
-                        data: []
-                    }
-                ],
-            },
-            {
-                name: "抵押权",
-                data: [
-                    {
-                        name: '期房',
-                        data: []
-                    },
-                    {
-                        name: '现房',
-                        data: []
-                    },
-                    {
-                        name: '存量房',
-                        data: []
-                    }
-                ],
-            },
-            {
-                name: "用益权",
-                data: [
-                    {
-                        name: '期房',
-                        data: []
-                    },
-                    {
-                        name: '现房',
-                        data: []
-                    },
-                    {
-                        name: '存量房',
-                        data: []
-                    }
-                ],
-            },
-            {
-                name: "限制权",
-                data: [
-                    {
-                        name: '期房',
-                        data: []
-                    }
-                ],
-            },
-            {
-                name: "填写",
-                data: [],
-            },
-            {
-                name: "审核",
-                data: [],
-            },
-            {
-                name: "反馈",
-                data: [],
-            },
-            {
-                name: "其它",
-                data: [],
-            },
-        ],
-        zg: [
-            {
-                name: "无权利",
-                data: [],
-            },
-            {
-                name: "全部权利",
-                data: [
-                    {
-                        name: '现房',
-                        data: []
-                    }
-                ],
-            },
-            {
-                name: "所有权",
-                data: [
-                    {
-                        name: '期房',
-                        data: []
-                    },
-                    {
-                        name: '现房',
-                        data: []
-                    },
-                    {
-                        name: '存量房',
-                        data: []
-                    }
-                ],
-            },
-            {
-                name: "所有权+抵押权",
-                data: [
-                    {
-                        name: '期房',
-                        data: []
-                    },
-                    {
-                        name: '现房',
-                        data: []
-                    },
-                    {
-                        name: '存量房',
-                        data: []
-                    }
-                ],
-            },
-            {
-                name: "抵押权",
-                data: [
-                    {
-                        name: '期房',
-                        data: []
-                    },
-                    {
-                        name: '现房',
-                        data: []
-                    },
-                    {
-                        name: '存量房',
-                        data: []
-                    }
-                ],
-            },
-            {
-                name: "限制权",
-                data: [
-                    {
-                        name: '期房',
-                        data: []
-                    },
-                    {
-                        name: '现房',
-                        data: []
-                    },
-                    {
-                        name: '存量房',
-                        data: []
-                    }
-                ],
-            },
-            {
-                name: "其它",
-                data: [],
-            },
-        ],
-        kfqy: [
-            {
-                name: "期房",
-                data: [],
-            },
-            {
-                name: "现房",
-                data: [],
-            },
-            {
-                name: "填写",
-                data: [],
-            },
-            {
-                name: "审核",
-                data: [],
-            },
-            {
-                name: "反馈",
-                data: [],
-            },
-            {
-                name: "其它",
-                data: [],
-            },
-        ],
-        yh: [
-            {
-                name: "期房",
-                data: [],
-            },
-            {
-                name: "现房",
-                data: [],
-            },
-            {
-                name: "存量房",
-                data: [],
-            },
-            {
-                name: "其它",
-                data: [],
-            },
-        ],
-        xfz: [
-            {
-                name: "现房",
-                data: [],
-            },
-            {
-                name: "存量房",
-                data: [],
-            },
-            {
-                name: "其它",
-                data: [],
-            },
-        ],
-        fkfqy: [
-            {
-                name: "现房",
-                data: [],
-            },
-            {
-                name: "其它",
-                data: [],
-            },
-        ],
-        qjdc: [
-            {
-                name: "其它",
-                data: [],
-            },
-        ],
-        ch: [
-            {
-                name: "其它",
-                data: [],
-            },
-        ],
-    }
-    return homedata
 }
 //有房家庭-开发企业-住建/房管菜单名称修改
 function setting(dwlb, typeArray) {
@@ -975,8 +655,13 @@ function menuSorting(menuArr){
                 name:'商品房办证(转移+抵押)',
                 show:true,
                 src:(function () {
-                    return require("../../assets/iconYanCheng.png")
-                }())
+                    if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                        return require("../../assets/iconYanCheng.png")
+                    } else {
+                        return require("../../assets/icon.png")
+                    }
+                }()),
+                hdczqllb:'所有权抵押权'
             }
             let isExist=false
             newArr.some((v,i)=>{
@@ -997,6 +682,61 @@ function menuSorting(menuArr){
         return oldArr
     }
 }
+//首页左上角 菜单归类
+function menuGroup(typeArray){
+  let map = {}, resDest = [];//map为标杆对象（可以理解为归类工具）,resDest为处理后 最终满足需求的数据集合，resDest[i].data即为该大类下的数据
+  for(let i = 0; i < typeArray.length; i++){
+    let ai = typeArray[i];
+    if(!map[ai.hdczqllb]){
+      //此处push插入的数据结构可根据需求，自我定制
+      resDest.push({
+        name: ai.hdczqllb,//按“hdczqllb”属性，将该属性值相同的归为一类
+        data: [ai]//该大类下的数据list 需要什么数据就放入什么
+      });
+      map[ai.hdczqllb] = ai;
+    }else{
+      for(let j = 0; j < resDest.length; j++){
+        let dj = resDest[j];
+        if(dj.name== ai.hdczqllb){
+          dj.data.push(ai);
+          break;
+        }
+      }
+    }
+  }
+  return resDest 
+}
+//首页左上角 分组排序
+function menuNum(typeArray){
+    let arrData=menuGroup(typeArray)
+    let arr=[]
+    arrData.forEach(v=>{
+        if(v.name.indexOf('所有权')!==-1){
+            arr.push(v)
+        }
+    })
+    arrData.forEach(v=>{
+        if(v.name.indexOf('抵押权')!==-1&&v.name.indexOf('所有权')==-1){
+            arr.push(v)
+        }
+    })
+    arrData.forEach(v=>{
+        if(v.name.indexOf('用益权')!==-1){
+            arr.push(v)
+        }
+    })
+    arrData.forEach(v=>{
+        if(v.name.indexOf('限制权')!==-1){
+            arr.push(v)
+        }
+    })
+    arrData.forEach(v=>{
+        if(v.name.indexOf('其它')!==-1){
+            arr.push(v)
+        }
+    })
+    return arr
+}
 export {
-    menuRouter, menuRouter1, menuRouter2, menuRouter3, spellRow, userRouter, showMenu, indexdata, showMenu1, showMenu2, showMenu3, showMenu4, setting,menuSorting
+    menuRouter, menuRouter1, menuRouter2, menuRouter3, spellRow, userRouter, showMenu, showMenu1, showMenu2, showMenu3, showMenu4, setting,menuSorting,menuNum
 }
