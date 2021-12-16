@@ -337,6 +337,22 @@ export default {
                     this.$http.get('v2/business/getBusinessDetailData?ywbh='+item.ywbh+'&ywxh='+'18615').then(res=>{
 						this.$loading.show()
 						let obj = res
+						obj.jd_gr.forEach(qiye=>{
+							if(qiye.js=='开发企业'){
+								qiye.grxx.forEach(item=>{
+									if(item.js=='代理人'){
+                                        item = {
+											grlb:"代理人",
+											js:'代理人',
+											zjlb:"居民身份证",
+											grqch:this.grInfo.grqch,
+											lxdh:this.grInfo.lxdh,
+											zjhm:this.grInfo.zjhm,
+										}
+									}
+								})
+							}
+						})
 						obj.ywxh = '18635'
 						obj.ywbh = itema.ywbh
 						obj.hd.ywxlxh =18631
