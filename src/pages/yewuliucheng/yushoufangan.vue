@@ -51,19 +51,20 @@
             </v-card-text>
             <v-card-actions>
 					<v-spacer></v-spacer>
-					<v-btn  color="red lighten-4" rounded
+					<v-btn  class='huituianniu'   rounded
 					 @click="huitui">
 						回退
 					</v-btn>
                     <v-btn
+                        class='tijiaoanniu'
 					    v-if="!ShowTiJiao"
-						color="blue lighten-4" rounded 
+						rounded 
 						@click='tijiao'
-                        
+                        style='margin-left:30px'
 					>
 					   签字/签章
 					</v-btn>
-					<v-btn   :disabled='!ShowTiJiao'   color="blue lighten-4" rounded @click="tijiao">
+					<v-btn class='tijiaoanniu' style='margin-left:30px'   :disabled='!ShowTiJiao'    rounded @click="tijiao">
 						提交
 					</v-btn>
 					
@@ -339,5 +340,17 @@ export default {
     width: 30px;
     height: 30px;
     cursor: pointer;
+}
+.huituianniu{
+	background:#f54743 !important;
+	border-color: #f54743 !important;
+	color:#fff;
+	border-radius: 3px;
+}
+.tijiaoanniu{
+	background:#1d87d1 !important;
+	border-color: #1d87d1 !important;
+	color:#fff;
+	border-radius: 3px;
 }
 </style>

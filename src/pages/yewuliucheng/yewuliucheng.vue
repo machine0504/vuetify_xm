@@ -114,18 +114,20 @@
 				</v-card-text>
 				<v-card-actions>
 					<v-spacer></v-spacer>
-					<v-btn  color="red lighten-4" rounded
+					<v-btn class='huituianniu'  color="#f54743" rounded
 					 @click="huitui(click_item)">
 						回退
 					</v-btn>
 					<v-btn
 					    v-if="!ShowTiJiao"
-						color="blue lighten-4" rounded 
+						 rounded 
+						class='tijiaoanniu'
 						@click='qianZiQianZhang(click_item)'
+						style='margin-left:30px'
 					>
 					   签字/签章
 					</v-btn>
-					<v-btn   :disabled='!ShowTiJiao'   color="blue lighten-4" rounded @click="tijiao(click_item)">
+					<v-btn class='tijiaoanniu' style='margin-left:30px'   :disabled='!ShowTiJiao'   rounded @click="tijiao(click_item)">
 						提交
 					</v-btn>
 					
@@ -647,5 +649,16 @@
   background: #FFB25A;
   content: "";
 }
-
+.huituianniu{
+	background:#f54743 !important;
+	border-color: #f54743 !important;
+	color:#fff;
+	border-radius: 3px;
+}
+.tijiaoanniu{
+	background:#1d87d1 !important;
+	border-color: #1d87d1 !important;
+	color:#fff;
+	border-radius: 3px;
+}
 </style>

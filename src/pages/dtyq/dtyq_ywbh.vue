@@ -108,7 +108,7 @@
                                                 v-model="zd.modelVal"
                                                 :rules="formRules[zd.sm.rules]"
                                                 :clearable="zd.sm.clearable"
-                                                :today="zd.sm.today"
+                                                :today="false"
                                                 :disabled="zd.sm.disabled"
                                                 :required='zd.sm.required'
                                                 :allowed-dates="datetestobj[zd.sm.alloweddate]"
