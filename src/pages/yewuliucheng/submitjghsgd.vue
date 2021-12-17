@@ -75,13 +75,17 @@ export default {
                 let year = date.getFullYear()
                 this.inputfirst = year
                 this.inputsecond =''
+              
                 this.showdio = true
+                this.$loading.show()
                 this.yjnr = ''
+                await this.$api.queryhtpage({ywbh:this.ywbh})
                 this.qianzhangArray.forEach(item=>{
                 if(item.ywxh==this.$route.query.ywxh){
                         this.qianzhangobj = item
                     }
                 })
+               
                 let rest = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
                         {ywbh:this.ywbh,addParentFileNum: this.qianzhangobj.addParentFileNum,
                         keyWord: this.qianzhangobj.keyWord,
