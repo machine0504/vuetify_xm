@@ -158,7 +158,10 @@ export default {
             if(this.expanded.length>0){
                 this.expanded[0].zh1.forEach(item=>{
                     if(item.check==2){
-                        zhuanghao.push(item.lh)
+                        //保存幢登记单元代码数组
+                        zhuanghao.push(item.zhdjdydm)
+
+                        //保存幢的ywbh
                         if(ywbharr.indexOf(item.ywbh)>-1){
                             
                         }else{
@@ -166,9 +169,9 @@ export default {
                         }
                     }
                 })
-                console.log(ywbharr)
+                
                 if(ywbharr.length>0){
-                     this.$loading.show()
+                    this.$loading.show()
                     let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
                     jghsobj.jd_gr  =  zongdiobj.jd_gr
                     jghsobj.jd_f  =  zongdiobj.jd_f
@@ -177,7 +180,7 @@ export default {
                     for(let i =0;i<ywbharr.length;i++){
                         let zhuangobj =  await this.$api.queryDetailData({ywbh:ywbharr[i]})
                         zhuangobj.jd_f.zhlist.forEach(zhuang=>{
-                            if(zhuanghao.indexOf(zhuang.lh)>-1){
+                            if(zhuanghao.indexOf(zhuang.zhdjdydm)>-1){
                                 jghsobj.jd_f.zhlist.push(JSON.parse(JSON.stringify(zhuang)))
                             }
                         })

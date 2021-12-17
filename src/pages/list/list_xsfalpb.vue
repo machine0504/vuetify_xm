@@ -171,11 +171,11 @@ export default {
             let jsonpostobj = [{type:"市场监督管理局买卖合同附件",pendingList:[],allZh1List:[],ywbh:''},
 				                               {type:"前期物业服务合同附件",ywbh:'',zdxh:""}]
             if(this.expanded.length>0){
-                 jsonpostobj[1].zdxh =  this.expanded[0].zdxh+''
+                jsonpostobj[1].zdxh =  this.expanded[0].zdxh+''
                 this.expanded[0].zh1.forEach(item=>{
                     jsonpostobj[0].allZh1List.push(item.zxh+'')
                         if(item.check==2){
-                              jsonpostobj[0].pendingList.push(item.zxh+'')
+                            jsonpostobj[0].pendingList.push(item.zxh+'')
                             zxharr.push(item)
                         }
                 })
@@ -191,7 +191,7 @@ export default {
                         let zhuangdata =  await this.$api.queryDetailData({ywbh:zxharr[i].ywbh})
                         let zhuangobj = {}
                         zhuangdata.jd_f.zhlist.forEach(item=>{
-                            if(item.lh == zxharr[i].lh){
+                            if(item.zhdjdydm == zxharr[i].zhdjdydm){
                                 zhuangobj = JSON.parse(JSON.stringify(item))
                             }
                         })
@@ -200,7 +200,7 @@ export default {
                         if(obj1.jsxm.length>0){
                             obj1.jsxm[0].zd.forEach(zd=>{
                                 zd.zh1.forEach(zh=>{
-                                    if(zh.lh==zxharr[i].lh){
+                                    if(zh.zhdjdydm==zxharr[i].zhdjdydm){
                                         objzhuang1 = zh
                                     }
                                 })
@@ -223,7 +223,7 @@ export default {
                         let objzhuang2 = {}
                         obj2.jsxm[0].zd.forEach(zd=>{
                             zd.zh1.forEach(zh=>{
-                                if(zh.lh==zxharr[i].lh){
+                                if(zh.zhdjdydm==zxharr[i].zhdjdydm){
                                     objzhuang2 = zh
                                 }
                             })
@@ -239,10 +239,7 @@ export default {
                      this.$loading.show()
                      
 
-                     //防止有些项目土地出让金没有填写
-                     if(data.jd_f.xmtdcrj==''||data.jd_f.xmtdcrj==null||data.jd_f.xmtdcrj==undefined){
-                        data.jd_f.xmtdcrj = data.jd_f.lmdj * data.jd_f.jzmj
-                     }
+                     
                      this.$api.saveData(data).then(async res => {
                             this.ywbh = res;
                          

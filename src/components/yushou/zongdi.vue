@@ -31,7 +31,7 @@
                     <bit-input label="国有土地使用证号码" disabled v-model="data.jd_f.tdsyzh" clearable auto-grow></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="宗地不动产单元号码" disabled v-model="data.jd_f.zddjdydm" clearable auto-grow></bit-input>
+                    <bit-input label="宗地不动产单元号码" disabled v-model="zongdidm" clearable auto-grow></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="宗地不动产登记坐落" disabled v-model="data.jd_f.zl" clearable auto-grow></bit-input>
@@ -185,7 +185,7 @@ export default {
     this.lsjndj = JSON.parse(localStorage.getItem('tempSelectList')).lsjndj;
     this.cqtdyt = JSON.parse(localStorage.getItem('tempSelectList')).cqtdyt;
     this.zhxqdj = JSON.parse(localStorage.getItem('tempSelectList')).zhxqdj;
-    
+    this.zongdidm = this.data.jd_f.zddjdydm.substring(0,19)
    
 
     //暂时兼容其他城市
@@ -247,7 +247,8 @@ export default {
         sheng: '',
         shi: '',
         xian: '',
-      }
+      },
+      zongdidm:''
     };
   },
   methods: {
