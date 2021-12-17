@@ -187,7 +187,8 @@
 
 			<!-- 资金托管 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1">
+				<!-- 存量房抵押业务不展示资金托管页签 李祥 20211217 -->
+				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&ywdy.hddy.llywmc.indexOf('存量房抵押')==-1">
 					<template>
 						<v-tab :href="`#tab_zjjg_0`" :key="'index_zjjg0'">
 							<span>资金托管</span>
