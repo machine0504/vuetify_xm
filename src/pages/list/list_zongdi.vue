@@ -21,7 +21,7 @@
 
                         </div>
                         <div class='content-button'>
-                            <v-btn class=" mt-1" color="primary" @click.stop='addzongdi(item)'>
+                            <v-btn class=" mt-1" color="primary" @click.stop='showzongdi(item)'>
                                 <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px" > mdi-plus</v-icon>
                                     新增宗地
                              </v-btn>
@@ -78,7 +78,7 @@
                 </v-data-table>
             </div>
             <div class='bottom-button' v-if='!showtable'>
-                <v-btn @click='addnew' class="mb-1 ml-2 mt-1" color="primary">
+                <v-btn @click='showinput' class="mb-1 ml-2 mt-1" color="primary">
                     新增建设项目
                 </v-btn>
             </div>
@@ -88,6 +88,30 @@
                 </v-btn>
             </div>
         </div>
+
+        <!-- 宗地登记单元代码 -->
+        <v-dialog class='city-box-form' v-model="zongdidaimabox" width="280" >
+            <div>
+                <v-card light class="mx-auto pa-4 py-2" width="280">
+                    <div class='city-search-box'>
+				        <input v-model="zongdidaima" placeholder='请输入标准宗地登记单元代码' class='city-search' type="text" />
+                    </div>
+                    <div class='button-box-two'>
+                        
+                        <button @click="zongdidaimabox=false;zongdidaima=''" style='margin-right:5px;background:#f54743'>
+							取消新增
+						</button>
+                        <button v-if='shownew' @click='addnew'>
+							新增项目
+						</button>
+                        <button v-if='!shownew' @click='addzongdi'>
+							新增宗地
+						</button>
+                    </div>
+                </v-card>
+            </div>
+        </v-dialog>
+
     </div>
 </template>
 
@@ -124,6 +148,11 @@ export default {
             datalist:[],
             xmmc:'',
             testzidian:'',
+            zongdidaimabox:false,
+            zongdidaima:'',
+            shownew:true,
+
+            zongdiitem:{},
         }
     },
     mounted(){
@@ -142,23 +171,35 @@ export default {
               this.active.splice(this.active.indexOf(index),1)
         },
         //新增宗地
-        async addzongdi(item){
+        async addzongdi(){
+            let msg =  /^[0-9]{12}[a-zA-Z]{2}[0-9]{5}$/
+            if(!msg.test(this.zongdidaima)){
+                this.$message.error('请输入正确的宗地单元号码')
+                return false
+            }
+           
             this.$loading.show()
             let data = {
                 jd_f:{}
             }
             let datajd_f = {}
-            await this.$api.queryDetailData({ywbh:item.ywbh}).then(res=>{
+            await this.$api.queryDetailData({ywbh: this.zongdiitem.ywbh}).then(res=>{
                 datajd_f = res.jd_f
                 data.jd_ql = res.jd_ql
                 data.jd_gr = res.jd_gr
 			})
+
             data.jd_f.zhlist = []
             data.jd_f.zhlist.push({
                 zl:'幢虚拟坐落',
-                zhdjdydm:'999999'
+                zhdjdydm:'',
+                hlist:[{zl:'房屋虚拟坐落',hdjdydm:''}]
             })
-             data.jd_f.zhlist[0].hlist = [{zl:'房屋虚拟坐落',hdjdydm:'999999'}]
+            let zhuanghao =   await this.$http.post('/generate/getIds',{groundId:this.zongdidaima,num:1})
+            this.$loading.show()
+            data.jd_f.zddjdydm = this.zongdidaima
+            data.jd_f.zhlist[0].zhdjdydm = zhuanghao[0].dongId
+            data.jd_f.zhlist[0].hlist[0].hdjdydm = zhuanghao[0].householdId
             this.zongdiobj.forEach(item=>{
                  data.jd_f[item] = datajd_f[item]
             })
@@ -187,16 +228,24 @@ export default {
                 data.jd_ql = res.jd_ql
                 data.jd_gr = res.jd_gr
 			})
-           
+            
             this.zhuangobjg.forEach(item=>{
                 data.jd_f[item] = datajd_f[item]
             })
+            
+            
             data.jd_f.zhlist = []
             data.jd_f.zhlist.push({
                 zl:'幢虚拟坐落',
-                zhdjdydm:'999999'
+                zhdjdydm:''
             })
-            data.jd_f.zhlist[0].hlist = [{zl:'房屋虚拟坐落',hdjdydm:'999999'}]
+            data.jd_f.zhlist[0].hlist = [{zl:'房屋虚拟坐落',hdjdydm:''}]
+
+            let zhuanghao =   await this.$http.post('/generate/getIds',{groundId: data.jd_f.zddjdydm.substring(0,19),num:1})
+            this.$loading.show()
+            data.jd_f.zhlist[0].zhdjdydm = zhuanghao[0].dongId
+            data.jd_f.zhlist[0].hlist[0].hdjdydm = zhuanghao[0].householdId
+
             data.hd = {}
             data.hd.ywxlxh =  41135
             data.ywxh =  41136;
@@ -207,12 +256,34 @@ export default {
                 this.$loading.hide();
             });
         },
+
+        //显示弹出框
+        showinput(){
+            this.shownew = true
+            this.zongdidaimabox = true
+        },
+        //显示宗地新增弹出框
+        showzongdi(item){
+            this.zongdiitem = JSON.parse(JSON.stringify(item))
+             this.shownew = false
+            this.zongdidaimabox = true
+        },
         //新增建设项目
         async addnew(){
+           
+            let msg =  /^[0-9]{12}[a-zA-Z]{2}[0-9]{5}$/
+            if(!msg.test(this.zongdidaima)){
+                this.$message.error('请输入正确的宗地单元号码')
+                return false
+            }
+            let zhuanghao =   await this.$http.post('/generate/getIds',{groundId:this.zongdidaima,num:1})
             this.$loading.show()
             let data = {}
             data = await dwgl();
             data.hd = {ywxlxh:21311}
+            data.jd_f.zddjdydm = this.zongdidaima
+            data.jd_f.zhlist[0].zhdjdydm = zhuanghao[0].dongId
+            data.jd_f.zhlist[0].hlist[0].hdjdydm = zhuanghao[0].householdId
             data.ywxh = 21315
             this.$loading.show();
              this.$api.saveData(data).then(async res => {
@@ -401,5 +472,55 @@ export default {
     }
 }
 
+.city-search-box{
+	height: 32px;
+	width: 100%;
+	position: relative;
+	display: flex;
+	align-items: center;
+	i{
+        z-index:1;
+		color: #000;
+		font-size: 14px;
+	}
+}
+
+.city-search{
+	outline: none;
+	border:1px solid #f0f0f0;
+	width: 100%;
+	background: #ebedf0;
+	height: 32px;
+	padding-left: 5px;
+	box-sizing: border-box;
+	font-size: 14px;
+	position: absolute;
+	left:0px;
+	top:0px;
+    border: 1px solid ;
+    border-color: rgba(122, 106, 14, 0.479);;
+    border-radius: 4px;
+}
+.button-box-two{
+    width: 100%;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 10px;
+    button{
+		padding: 0 10px;
+		height: 30px;
+		line-height: 30px;
+		text-align: center;
+		background: #1d87d1;
+		border-radius: 2px;
+		color: #fff;
+		font-size: 14px;
+		position: relative;
+		cursor: pointer;
+		border-radius: 5px;
+	}
+}
 
 </style>

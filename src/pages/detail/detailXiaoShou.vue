@@ -78,7 +78,7 @@
 			 </div>
 			<!-- 6.销售计划 -->
 			<div class="pa-4 paddingbox" v-show="Step == 8">
-				<cqxsfa ref="xiaoshou" :zhuangfwlxObj='cafwlxshow' :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @zhdjdydm='zhuangadd' @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
+				<cqxsfa ref="xiaoshou" :zhuangfwlxObj='cafwlxshow' :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
 			</div>
 
 			<!-- 7.抵押 -->
@@ -730,12 +730,7 @@ export default {
       })
 		},
 
-		zhuangadd(index){
-			if(this.ywData.jd_f.zhlist[index].zhdjdydm==''||this.ywData.jd_f.zhlist[index].zhdjdydm==null){
-				 	this.ywData.jd_f.zhlist[index].zhdjdydm =  this.$bit.uuid()
-			}
 		
-		},
 
 		async validatefile(){
             return new Promise((resolve,reject)=>{
