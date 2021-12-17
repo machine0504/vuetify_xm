@@ -179,7 +179,8 @@ export let queryInfo =(data,listdata)=>{
                                 let cqfwyt = JSON.parse(localStorage.getItem('tempSelectList')).cqfwghyt
                                 cqfwyt = cqfwyt.map(item=>{return item.dickey })
                                 if(cqfwyt.indexOf(obj[ziduan.zdywmc])>=0){
-                                    ziduan.modelVal = obj[ziduan.zdywmc]
+                                   // ziduan.modelVal = obj[ziduan.zdywmc]
+                                    ziduan.modelVal = [obj[ziduan.zdywmc]]
                                 }else{
                                     let arr = obj[ziduan.zdywmc].split(',')
                                     let shifouzidian = true
