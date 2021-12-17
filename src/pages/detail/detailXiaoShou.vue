@@ -83,7 +83,7 @@
 
 			<!-- 7.抵押 -->
 			<div class="pa-2 paddingbox" v-show="Step == 9">
-				<cqdyqk  ref="dyqk" @zhdjdydm='zhuangadd' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData" :canEdit='canEdit'></cqdyqk>
+				<cqdyqk  ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData" :canEdit='canEdit'></cqdyqk>
 			</div>
           
 			<!-- 8.预售资金监管 -->
@@ -209,7 +209,7 @@ export default {
 			ifShow:true,
 			nameExit,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
-            hdjdydm:'',
+        
 			danyuanIndex:[],
 			allChoose:[],
 			//三个角色
@@ -670,9 +670,7 @@ export default {
 			//传回调是为了提交管理部门时先执行保存方法
 			 this.$loading.show()
 			 
-			 this.ywData.jd_f.zhlist.forEach(item=>{
-				item.hlist[0].hdjdydm = this.ywData.jd_f.qx
-			})
+			
 			 //判断是否存在以下三中企业
 			 let dw = ''
 			 this.ywData.jd_gr.forEach(item=>{
