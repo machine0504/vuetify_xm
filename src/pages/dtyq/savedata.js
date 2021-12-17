@@ -93,12 +93,12 @@ export let dwgl =   ()=>{
                 data.jd_f.zl = ''
                 data.jd_f.zhlist = []
                 data.jd_f.zhlist.push({
-                    zl:'',
-                    zhdjdydm:'999999',
+                    zl:'幢虚拟坐落',
+                    zhdjdydm:'',
                     wylx:null
                 })
                 data.jd_f.zhlist[0].hlist= []
-                data.jd_f.zhlist[0].hlist.push({zl:'房屋虚拟坐落',hdjdydm:'999999'})
+                data.jd_f.zhlist[0].hlist.push({zl:'房屋虚拟坐落',hdjdydm:''})
                 resolve(data)
             })
         });	
@@ -146,7 +146,13 @@ export let queryInfo =(data,listdata)=>{
             }
             yq.fzxxList.forEach(fz=>{
                 fz.ziduanList.forEach(ziduan=>{
-                    ziduan.modelVal = data.jd_f[ziduan.zdywmc]
+                    if(ziduan.zdywmc=='zddjdydm'){
+                        console.log(data.jd_f[ziduan.zdywmc])
+                        ziduan.modelVal = data.jd_f[ziduan.zdywmc].substring(0,19)
+                    }else{
+                        ziduan.modelVal = data.jd_f[ziduan.zdywmc]
+                    }
+                    
                 })
             })
         }
@@ -161,6 +167,7 @@ export let queryInfo =(data,listdata)=>{
             }
             yq.fzxxList.forEach((fz,index)=>{
                 let obj = data.jd_f.zhlist[index]
+                fz.zhdjdydm = obj.zhdjdydm
                 fz.ziduanList.forEach(ziduan=>{
                     if(obj[ziduan.zdywmc]=='幢虚拟坐落'){
                         ziduan.modelVal = ''
@@ -354,54 +361,93 @@ export let saveInfo = (data,listdata)=>{
             })
         }
         if(yq.sm.suoshu=='jd_f'){
-           
             yq.fzxxList.forEach(fz=>{
                 fz.ziduanList.forEach(ziduan=>{
                     if(ziduan.zdzwmc=='片区'){
                         data.jd_f.pq = ziduan.modelVal
                     }
-                    if(ziduan.zdzwmc=='子片区'){
+                    else if(ziduan.zdzwmc=='子片区'){
                         data.jd_f.pq =   data.jd_f.pq +'/'+ziduan.modelVal
                     }
-                    data.jd_f[ziduan.zdywmc] = ziduan.modelVal 
+                    else if(ziduan.zdywmc=='zddjdydm'){
+
+                    }else{
+                        data.jd_f[ziduan.zdywmc] = ziduan.modelVal
+                    }
+                     
                 })
             })
        
         }
         //页面上面分组需要删除或新增的进行一个判断
         if(yq.sm.suoshu=='zhlist_xiugai'){
-            data.jd_f.zhlist = []
+            let zhdjdydmArr = []
             yq.fzxxList.forEach(fz=>{
-                let obj = {}
-                fz.ziduanList.forEach(zd=>{
-                    if(zd.zdywmc=='jzwjbyt'){
-                        if(zd.modelVal&&zd.modelVal!=''&&zd.modelVal.length>0&&Array.isArray(zd.modelVal)){
-                            obj[zd.zdywmc] = ''
-                            zd.modelVal.forEach(value=>{
-                                if(obj[zd.zdywmc]==''){
-                                    obj[zd.zdywmc]  = value
-                                }else{
-                                    obj[zd.zdywmc] =  obj[zd.zdywmc] + ','+ value
-                                } 
-                               
-                            })
-                        }else{
-                            obj[zd.zdywmc]=zd.modelVal
-                        }
-                    }else{
-                        obj[zd.zdywmc]=zd.modelVal
-                    }
-                })
-                obj.hlist = []
-                obj.hlist.push({zl:'房屋虚拟坐落',hdjdydm:'999999'})
-                data.jd_f.zhlist.push(obj)
+                if(fz.zhdjdydm!=''&&fz.zhdjdydm!=undefined&&fz.zhdjdydm!=null){
+                    zhdjdydmArr.push(fz.zhdjdydm)
+                }
             })
+            data.jd_f.zhlist = data.jd_f.zhlist.filter(file=>{
+                return zhdjdydmArr.indexOf(file.zhdjdydm)>=0
+            })
+            yq.fzxxList.forEach((fz)=>{
+                if( zhdjdydmArr.indexOf(fz.zhdjdydm)>=0){
+                    data.jd_f.zhlist.forEach(zh=>{
+                        if(zh.zhdjdydm==fz.zhdjdydm){
+                            fz.ziduanList.forEach(zd=>{
+                                if(zd.zdywmc=='jzwjbyt'){
+                                    if(zd.modelVal&&zd.modelVal!=''&&zd.modelVal.length>0&&Array.isArray(zd.modelVal)){
+                                        zh[zd.zdywmc] = ''
+                                        zd.modelVal.forEach(value=>{
+                                            if(zh[zd.zdywmc]==''){
+                                                zh[zd.zdywmc]  = value
+                                            }else{
+                                                zh[zd.zdywmc] =  zh[zd.zdywmc] + ','+ value
+                                            } 
+                                           
+                                        })
+                                    }else{
+                                        zh[zd.zdywmc]=zd.modelVal
+                                    }
+                                }else{
+                                    zh[zd.zdywmc]=zd.modelVal
+                                }
+                            })
+                        }
+                    })
+                }else{
+                    let addzh = {
+                        zl:'幢虚拟坐落',
+                        zhdjdydm:'',
+                        hlist:[{zl:'房屋虚拟坐落',hdjdydm:''}]
+                    }
+                    fz.ziduanList.forEach(zd=>{
+                        if(zd.zdywmc=='jzwjbyt'){
+                            if(zd.modelVal&&zd.modelVal!=''&&zd.modelVal.length>0&&Array.isArray(zd.modelVal)){
+                                addzh[zd.zdywmc] = ''
+                                zd.modelVal.forEach(value=>{
+                                    if(addzh[zd.zdywmc]==''){
+                                        addzh[zd.zdywmc]  = value
+                                    }else{
+                                        addzh[zd.zdywmc] =  addzh[zd.zdywmc] + ','+ value
+                                    } 
+                                   
+                                })
+                            }else{
+                                addzh[zd.zdywmc]=zd.modelVal
+                            }
+                        }else{
+                            addzh[zd.zdywmc]=zd.modelVal
+                        }
+                    })
+                    data.jd_f.zhlist.push(addzh)
+                }
+            })
+            
         }
         if(yq.sm.suoshu=='zhlist'){
-            
             yq.fzxxList.forEach((fz,index)=>{
                 fz.ziduanList.forEach(zd=>{
-                  
                     data.jd_f.zhlist[index][zd.zdywmc]=zd.modelVal
                 })
                 
@@ -459,9 +505,7 @@ export let saveInfo = (data,listdata)=>{
                 
             })
         }
-        data.jd_f.zhlist.forEach(item=>{
-            item.hlist[0].hdjdydm = data.jd_f.qx
-        })
+        
     })
 }
 
@@ -502,7 +546,6 @@ function newDe(dateobj){
     let ri = year + '-' + month + '-' + dateNow
     return ri
 }
-
 
 export let dateObj ={
     alloweddate :date=>{
@@ -548,9 +591,6 @@ export let dateObj ={
         }
     }
 }
-
-
-
 
 export function dataVa(date){
     //当前的日期

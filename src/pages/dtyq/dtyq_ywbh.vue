@@ -146,7 +146,7 @@
                                             ></v-select>
                                             </template>
                                         </v-col>
-                                        <v-col
+                                        <!-- <v-col
                                             class="pa-0 px-2"
                                             cols="12"
                                             sm="12"
@@ -155,7 +155,7 @@
                                         >
                                              <v-btn style='margin-top:10px'  color="primary" @click='saveinfoData'
                                               v-if="yq.yqbt=='业务'&&ymms=='项目管理'&&ywdy.hddy.hdwzh == '首活动'&&showSaveInfoButton">恢复缓存数据</v-btn>
-                                        </v-col>
+                                        </v-col> -->
                                        
                                     </v-row>
                                 </v-card-text>
@@ -306,6 +306,7 @@ export default {
        this.jiedaoArr= httpinfo[1]
 
        this.data = httpinfo[2]
+       console.log(JSON.stringify( this.data))
 
        this.qianzhangyi = httpinfo[3]
        this.qianzhanger = httpinfo[4]
@@ -567,7 +568,7 @@ export default {
                                 this.$message.error('附件未上传完成')
                                 return false
                             }
-                            
+
                             saveInfo(this.data, this.tabArr);
                                 this.saveFn(async ()=>{
                                     this.$loading.show()
@@ -815,76 +816,6 @@ export default {
                         })
                     }
                 }
-            }else if(zd.zdzwmc=='宗地不动产登记坐落'||zd.zdzwmc=='规划幢号'){
-                // if(zd.zdzwmc=='宗地不动产登记坐落'){
-                //     let zongdi = $event
-                //     let zhuangmingc = []
-                //     this.tabArr.forEach(yq=>{
-                //         if(yq.yqbt=='幢'){
-                //             yq.fzxxList.forEach(fz=>{
-                //                 fz.ziduanList.forEach(zd=>{
-                //                     if(zd.zdzwmc=='规划幢号'){
-                //                         zhuangmingc.push(zd.modelVal)
-                //                     }
-                //                 })
-                //             })
-                //         } 
-                //     })
-                //     this.tabArr.forEach(yq=>{
-                //         if(yq.yqbt=='幢'){
-                //             yq.fzxxList.forEach((fz,index)=>{
-                //                 fz.ziduanList.forEach(zd=>{
-                //                     if(zd.zdzwmc=='幢规划坐落'){
-                //                         if(zhuangmingc[index]){
-                //                              zd.modelVal =  zongdi + zhuangmingc[index]
-                //                                this.$forceUpdate();
-                //                         }else{
-                //                             zd.modelVal = zongdi
-                //                               this.$forceUpdate();
-                //                         }
-                                       
-                //                     }
-                //                 })
-                //             })
-                //         } 
-                //     })
-                // }else{
-                //     let zongdi = ''
-                //     let zhuanghao = ''
-                //     console.log('1')
-                //     this.tabArr.forEach(yq=>{
-                //         if(yq.yqbt=='宗地'){
-                //             yq.fzxxList.forEach(fz=>{
-                //                 fz.ziduanList.forEach(zd=>{
-                //                     if(zd.zdzwmc=='宗地不动产登记坐落'){
-                //                        zongdi = zd.modelVal
-                //                     }
-                //                 })
-                //             })
-                //         } 
-                //     })
-                //     this.tabArr.forEach(yq=>{
-                //         if(yq.yqbt=='幢'){
-                //             yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                //                 if(zd.zdzwmc=='规划幢号'){
-                //                     zhuanghao = zd.modelVal
-                //                 }
-                //             })
-                //         } 
-                //     })
-                //      this.tabArr.forEach(yq=>{
-                //         if(yq.yqbt=='幢'){
-                //             yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                //                 if(zd.zdzwmc=='幢规划坐落'){
-                               
-                //                      zd.modelVal = zongdi + zhuanghao
-                //                      this.$forceUpdate();
-                //                 }
-                //             })
-                //         } 
-                //     })
-                // }
-                
             }else if(zd.zdzwmc=='土地出让金'||zd.zdzwmc=='总计容建筑面积'){
                 let churangjin = ''
                 let jirong = ''
@@ -1252,41 +1183,50 @@ export default {
         },
         //保存与回显数据
         async saveFnTwo(){
-            //清除缓存数据
-           localStorage.removeItem("noSaveInfo");
-           this.showSaveInfoButton = false
-            //清除定时器
-            if(this.saveTime){
-                window.clearTimeout(this.saveTime)
-                this.saveTime= null
-            }
-
             saveInfo(this.data, this.tabArr);
         
             if(this.ywdy.hddy.sjywmc.indexOf('项目管理')>=0){
-                if(this.data.jd_f.zddjdydm==''||this.data.jd_f.zdmj==''||this.data.jd_f.tdyt==''||this.data.jd_f.jdb==''
-                   ||this.data.jd_f.zddjdydm==null||this.data.jd_f.zdmj==null||this.data.jd_f.tdyt==null||this.data.jd_f.jdb==null
-                ){
-                    this.$confirm('宗地页签下,宗地不动产单元号码,街道办,土地用途,宗地面积不能为空',[
-                        {
-                        text:'知道了',
-                        onPress:async ()=>{}
+                let queryNum = 0
+                this.data.jd_f.zhlist.forEach(zh=>{
+                    if(zh.zhdjdydm==''||zh.zhdjdydm==null){
+                        queryNum = queryNum + 1
+                    }
+                })
+                if(queryNum>0){
+                    let zhuanghao =   await this.$http.post('/generate/getIds',{groundId: this.data.jd_f.zddjdydm.substring(0,19),num:queryNum})
+                    let saveNum = 0
+                    this.data.jd_f.zhlist.forEach(zh=>{
+                        if(zh.zhdjdydm==''||zh.zhdjdydm==null){
+                            zh.zhdjdydm = zhuanghao[saveNum].dongId
+                            zh.hlist[0].hdjdydm = zhuanghao[saveNum].householdId
+                            saveNum = saveNum + 1
                         }
-				    ])
-                    return false
+                    })
                 }
+               
+                // if(this.data.jd_f.zddjdydm==''||this.data.jd_f.zdmj==''||this.data.jd_f.tdyt==''||this.data.jd_f.jdb==''
+                //    ||this.data.jd_f.zddjdydm==null||this.data.jd_f.zdmj==null||this.data.jd_f.tdyt==null||this.data.jd_f.jdb==null
+                // ){
+                //     this.$confirm('宗地页签下,宗地不动产单元号码,街道办,土地用途,宗地面积不能为空',[
+                //         {
+                //         text:'知道了',
+                //         onPress:async ()=>{}
+                //         }
+				//     ])
+                //     return false
+                // }
 
-                if(this.data.jd_f.jsydghxmmc==''||this.data.jd_f.qx==''||this.data.jd_f.xmzl==''||this.data.jd_f.jsydghxkzh==''
-                   ||this.data.jd_f.jsydghxmmc==null||this.data.jd_f.qx==null||this.data.jd_f.xmzl==null||this.data.jd_f.jsydghxkzh==null
-                 ){
-                    this.$confirm('项目页签下,用地规划项目坐落,用地规划项目名称,区县,用地规划许可证号码，不能为空',[
-                        {
-                        text:'知道了',
-                        onPress:async ()=>{}
-                        }
-				    ])
-                    return false
-                }
+                // if(this.data.jd_f.jsydghxmmc==''||this.data.jd_f.qx==''||this.data.jd_f.xmzl==''||this.data.jd_f.jsydghxkzh==''
+                //    ||this.data.jd_f.jsydghxmmc==null||this.data.jd_f.qx==null||this.data.jd_f.xmzl==null||this.data.jd_f.jsydghxkzh==null
+                //  ){
+                //     this.$confirm('项目页签下,用地规划项目坐落,用地规划项目名称,区县,用地规划许可证号码，不能为空',[
+                //         {
+                //         text:'知道了',
+                //         onPress:async ()=>{}
+                //         }
+				//     ])
+                //     return false
+                // }
             }
             await this.saveFn(async ()=>{
                 this.$loading.show()
@@ -1371,6 +1311,27 @@ export default {
                 this.$message.error('附件未上传完成')
                 return false
             }
+             //给幢上添加唯一的代码值
+            if(this.ymms=='项目管理'){
+                let queryNum = 0
+                this.data.jd_f.zhlist.forEach(zh=>{
+                    if(zh.zhdjdydm==''||zh.zhdjdydm==null){
+                        queryNum = queryNum + 1
+                    }
+                })
+                if(queryNum>0){
+                    let zhuanghao =   await this.$http.post('/generate/getIds',{groundId: this.data.jd_f.zddjdydm.substring(0,19),num:queryNum})
+                    let saveNum = 0
+                    this.data.jd_f.zhlist.forEach(zh=>{
+                        if(zh.zhdjdydm==''||zh.zhdjdydm==null){
+                            zh.zhdjdydm = zhuanghao[saveNum].dongId
+                            zh.hlist[0].hdjdydm = zhuanghao[saveNum].householdId
+                            saveNum = saveNum + 1
+                        }
+                    })
+                }
+                
+            }
            
             this.saveFn(()=>{
                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
@@ -1383,6 +1344,7 @@ export default {
         //添加分组
         addFenzu(fenzu, fzxx) {
             let arr = JSON.parse(JSON.stringify(fenzu));
+            arr.zhdjdydm = ''
             fzxx.push(arr);
             this.$forceUpdate();
         },
@@ -1515,7 +1477,7 @@ export default {
                     if(fz.fzmc!='宗地规划方案'){
                         fz.ziduanList.forEach(zd=>{
                             if(zd.sm.rules){
-                                if(zd.modelVal==''||zd.modelVal==null||zd.modelVal==undefined){
+                                if((zd.modelVal==''||zd.modelVal==null||zd.modelVal==undefined)&&zd.modelVal!=0){
                                     weitianxie = weitianxie + ' ' + zd.zdzwmc
                                 }
                             }
