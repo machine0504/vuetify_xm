@@ -41,7 +41,7 @@
 
                   <bit-title title="幢-自留房源" v-if="zhfangyuan[index]=='有'">
 										<!-- <template slot="btn">
-											<v-btn title="添加" v-if='canEdit' class="add-btn px-0 " @click='appendHilst(index)' depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+											<v-btn title="添加" v-if='canEdit' class="add-btn px-0 "  depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 										</template> -->
 									</bit-title>
                   <v-card outlined v-if="zhfangyuan[index]=='有'">
@@ -181,18 +181,7 @@ export default {
   
 
   methods: {
-      appendHilst(index){
-        let hindex = this.data.jd_f.zhlist[index].hlist.length
-        this.data.jd_f.zhlist[index].hlist.push({
-                hdjdydm :  this.$bit.uuid(),
-                bkslb:'自留',
-                jzmj:this.data.jd_f.zhlist[index].hlist[hindex-1].jzmj,
-                shm:this.data.jd_f.zhlist[index].hlist[hindex-1].shm,
-                bksqx :this.data.jd_f.zhlist[index].hlist[hindex-1].bksqx,
-                ghyt:this.data.jd_f.zhlist[index].hlist[hindex-1].ghyt,
-        })
-        this.$forceUpdate();
-      },
+      
       delFangYuan(index,fxh){
           this.data.jd_f.zhlist[index].hlist.splice(fxh,1)
           this.$forceUpdate();

@@ -161,7 +161,7 @@ export default {
             if(this.expanded.length>0){
                 this.expanded[0].zh1.forEach(item=>{
                     if(item.check==2){
-                        zhuanghao.push(item.lh)
+                        zhuanghao.push(item.zhdjdydm)
                         if(ywbharr.indexOf(item.ywbh)>-1){}else{
                             ywbharr.push(item.ywbh)
                         }
@@ -178,7 +178,7 @@ export default {
                     for(let i =0;i<ywbharr.length;i++){
                         let zhuangobj =  await this.$api.queryDetailData({ywbh:ywbharr[i]})
                         zhuangobj.jd_f.zhlist.forEach(zhuang=>{
-                            if(zhuanghao.indexOf(zhuang.lh)>-1){
+                            if(zhuanghao.indexOf(zhuang.zhdjdydm)>-1){
                                 jghsobj.jd_f.zhlist.push(JSON.parse(JSON.stringify(zhuang)))
                             }
                         })

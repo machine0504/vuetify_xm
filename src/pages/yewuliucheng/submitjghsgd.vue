@@ -4,6 +4,12 @@
             <v-card>
             <v-card-text style='padding-top:20px'>
                 <v-form ref="submit_form" >
+                    <bit-input
+                            auto-grow
+                            :rules="validateRules.NOEmpty"
+                            label="请输入回退意见内容"
+                            v-model="yjnr"
+                        ></bit-input>
                     <div class='jghs-div'>
                         上述价格已通过
                         <input ref='inputdivfirst' v-model="inputfirst"  class='input-one' type='text'>年第
@@ -14,19 +20,20 @@
             </v-card-text>
             <v-card-actions>
 					<v-spacer></v-spacer>
-					<v-btn  color="red lighten-4" rounded
+					<v-btn  class='huituianniu' rounded
 					 @click="huitui">
 						回退
 					</v-btn>
 					 <v-btn
 					    v-if="!ShowTiJiao"
-						color="blue lighten-4" rounded 
+						class='tijiaoanniu' 
+                        rounded 
 						@click='tijiao'
-                        
+                        style='margin-left:30px'
 					>
 					   签字/签章
 					</v-btn>
-					<v-btn   :disabled='!ShowTiJiao'   color="blue lighten-4" rounded @click="tijiao">
+					<v-btn style='margin-left:30px'   :disabled='!ShowTiJiao'   class='tijiaoanniu' rounded @click="tijiao">
 						提交
 					</v-btn>
 			</v-card-actions>
@@ -68,13 +75,17 @@ export default {
                 let year = date.getFullYear()
                 this.inputfirst = year
                 this.inputsecond =''
+              
                 this.showdio = true
+                this.$loading.show()
                 this.yjnr = ''
+                await this.$api.queryhtpage({ywbh:this.ywbh})
                 this.qianzhangArray.forEach(item=>{
                 if(item.ywxh==this.$route.query.ywxh){
                         this.qianzhangobj = item
                     }
                 })
+               
                 let rest = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
                         {ywbh:this.ywbh,addParentFileNum: this.qianzhangobj.addParentFileNum,
                         keyWord: this.qianzhangobj.keyWord,
@@ -152,9 +163,12 @@ export default {
         },
         huitui(){
             //价格会商回退需要一次回退到申请步骤
-            
+                if(this.yjnr==''||this.yjnr==null||this.yjnr==undefined){
+                     this.$message.error('回退意见不能为空')
+                     return false
+                }
                 this.$loading.show()
-                this.$http.post('/workflow/back',{hdxh:21418,ywbh:this.ywbh,yijian:'不同意'}).then(res=>{
+                this.$http.post('/workflow/back',{hdxh:21418,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                     this.$loading.show()
                     this.showdio = false
                     setTimeout(() => {
@@ -175,6 +189,7 @@ export default {
     align-items: center;
     font-size: 16px;
     color:#3e3e3e;
+    margin-top:20px;
     input{
         outline: none;
         border-bottom: 1px solid #3e3e3e;
@@ -189,5 +204,17 @@ export default {
 .input-two{
     width: 60px;
     
+}
+.huituianniu{
+	background:#f54743 !important;
+	border-color: #f54743 !important;
+	color:#fff;
+	border-radius: 3px;
+}
+.tijiaoanniu{
+	background:#1d87d1 !important;
+	border-color: #1d87d1 !important;
+	color:#fff;
+	border-radius: 3px;
 }
 </style>

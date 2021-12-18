@@ -365,7 +365,7 @@ export default {
 		},
 		//销售企业添加
 		xsqyAddFn(zh,index){
-			this.$emit('zhdjdydm',index)
+			
 			this.data.jd_gr.push({
 			xsfs:'自销',
 			dwqch:this.dwinfoData.dwqch,
