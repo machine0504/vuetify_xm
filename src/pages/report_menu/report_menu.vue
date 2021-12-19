@@ -6,15 +6,26 @@
         <bit-date label="开始时间" v-model="startTime" clearable :today="false"></bit-date>
         <bit-date label="结束时间" v-model="endTime" clearable :today="false"></bit-date>
       </div> -->
-     <el-table ref="lpbTable" :data="list" border style="width:100%;margin-top: 10px">
-        <el-table-column label="序号" prop="xh" width="50" align="center"></el-table-column>
-        <el-table-column label="报表名称" prop="name" align="center"></el-table-column>
-        <el-table-column label="操作" width="120" align="center">
-          <template slot-scope="scope">
-            <input type="button" @click="output(scope.row.path)" value="查询" />
-          </template>
-        </el-table-column>
-      </el-table>
+     <table border style="width:100%;margin-top: 10px">
+        <thead>
+          <tr>
+			<th>序号</th>
+            <th>报表名称</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(item,index) in list" :key="index">
+			<template v-if="item.show.indexOf(grInfo.dwinfo.dwlb) != -1">
+				<td>{{index+1}}</td>
+				<td>{{item.name}}</td>
+				<td style="width:150px;">
+				  <input type="button" @click="output(item.path)" value="查询" />
+				</td>
+			</template>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </template>
@@ -28,79 +39,79 @@ export default {
   data() {
     return {
       list: [
-        {
-          xh: 1,
-          name: "监管协议下全部楼栋信息",
-          path: "1.监管协议下楼栋信息",
-          param: "52133"
+         {
+			name: "监管协议下全部楼栋信息",
+			path: "1.监管协议下楼栋信息",
+			param: "52133",
+			show: "住建/房管,开发企业,银行"
         },
-        // {
-        // 	name: "楼栋信息",
-        // 	path: "2.楼栋信息",
-        // 	param: "1240"
-        // },
-        // {
-        //   name: "楼栋具体入账信息",
-        //   path: "3.楼栋具体入账信息",
-        //   param: "52135"
-        // },
-        // {
-        //   name: "预售资金记账记录",
-        //   path: "4.预售资金记账记录",
-        //   param: "52140"
-        // },
-        // {
-        //   name: "重点监管资金拨付列表",
-        //   path: "5.重点监管资金拨付列表",
-        //   param: "1230"
-        // },
-        // {
-        //   name: "非重点监管资金拨付列表",
-        //   path: "6.非重点监管资金拨付列表",
-        //   param: "1220"
-        // },
-        {
-          xh: 2,
-          name: "商品房预售许可列表",
-          path: "7.商品房预售许可列表",
-          param: "1210"
-        },
-        {
-          xh: 3,
-          name: "商品房合同管理列表",
-          path: "8.商品房合同管理列表",
-          param: "52131"
+		// {
+		// 	name: "楼栋信息",
+		// 	path: "2.楼栋信息",
+		// 	param: "1240"
+		// },
+		// {
+		//   name: "楼栋具体入账信息",
+		//   path: "3.楼栋具体入账信息",
+		//   param: "52135"
+		// },
+		// {
+		//   name: "预售资金记账记录",
+		//   path: "4.预售资金记账记录",
+		//   param: "52140"
+		// },
+		// {
+		//   name: "重点监管资金拨付列表",
+		//   path: "5.重点监管资金拨付列表",
+		//   param: "1230"
+		// },
+		// {
+		//   name: "非重点监管资金拨付列表",
+		//   path: "6.非重点监管资金拨付列表",
+		//   param: "1220"
+		// },
+		{
+			name: "商品房预售许可列表",
+			path: "7.商品房预售许可列表",
+			param: "1210",
+			show: "住建/房管,开发企业"
         },
         {
-          xh: 4,
-          name: "单位汇总",
-          path: "单位汇总",
-          param: ""
+			name: "商品房合同管理列表",
+			path: "8.商品房合同管理列表",
+			param: "52131",
+			show: "住建/房管,开发企业"
         },
-        {
-          xh: 5,
-          name: "项目汇总",
-          path: "项目汇总",
-          param: ""
-        },
-        {
-          xh: 6,
-          name: "业务统计",
-          path: "业务统计",
-          param: ""
-        },
-        {
-          xh: 7,
-          name: "住建部报表",
-          path: "住建部报表",
-          param: ""
-        },
-        {
-          xh: 8,
-          name: "任意查询",
-          path: "任意查询",
-          param: ""
-        }
+		{
+			name: "单位汇总",
+			path: "单位汇总",
+			param: "",
+			show: "住建/房管"
+		},
+		{
+			name: "项目汇总",
+			path: "项目汇总",
+			param: "",
+			show: "住建/房管"
+		},
+		{
+			name: "业务统计",
+			path: "业务统计",
+			param: "",
+			show: "住建/房管"
+		},
+		{
+			name: "住建部报表",
+			path: "住建部报表",
+			param: "",
+			show: "住建/房管"
+		},
+		{
+			name: "任意查询",
+			path: "任意查询",
+			param: "",
+			show: "住建/房管"
+		}
       ],
       // link: "http://yancheng.bit-service.com:8082/ii-ui/export/downloadTableFile?parameter=",
       link: `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`,
@@ -157,33 +168,42 @@ export default {
       let pentaho;
       let xzqh;
       let userXzqh = this.grInfo.dwinfo.xzqhxh;
-      if (userXzqh) {
-        if (userXzqh == '320900') {
-          xzqh = null
-        } else if (userXzqh == '320902') {
-          xzqh = "亭湖区"
-        } else if (userXzqh == '320903') {
-          xzqh = "盐都区"
-        } else if (userXzqh == '320904') {
-          xzqh = "大丰区"
-        } else if (userXzqh == '320913') {
-          xzqh = "开发区"
-        } else if (userXzqh == '320921') {
-          xzqh = "响水县"
-        } else if (userXzqh == '320922') {
-          xzqh = "滨海县"
-        } else if (userXzqh == '320923') {
-          xzqh = "阜宁县"
-        } else if (userXzqh == '320924') {
-          xzqh = "射阳县"
-        } else if (userXzqh == '320925') {
-          xzqh = "建湖县"
-        } else if (userXzqh == '320981') {
-          xzqh = "东台市"
-        } else if (userXzqh == '320982') {
-          xzqh = "盐南新区"
-        }
-      }
+	  if(this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管'){
+			if(userXzqh){
+		  		if(userXzqh == '320900'){
+		  		  	xzqh = null
+		  		}else if(userXzqh == '320902'){
+		  			xzqh = "亭湖区"
+				}else if(userXzqh == '320903'){
+					xzqh = "盐都区"
+				}else if(userXzqh == '320904'){
+					xzqh = "大丰区"
+				}else if(userXzqh == '320913'){
+					xzqh = "开发区"
+				}else if(userXzqh == '320921'){
+					xzqh = "响水县"
+				}else if(userXzqh == '320922'){
+					xzqh = "滨海县"
+				}else if(userXzqh == '320923'){
+					xzqh = "阜宁县"
+				}else if(userXzqh == '320924'){
+					xzqh = "射阳县"
+				}else if(userXzqh == '320925'){
+					xzqh = "建湖县"
+				}else if(userXzqh == '320981'){
+					xzqh = "东台市"
+				}else if(userXzqh == '320982'){
+					xzqh = "盐南新区"
+				}
+		  }
+	  }else if(this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '开发企业'){
+		  xzqh = null
+		  end = "_开发企业" + end + "&kfqy=" + this.grInfo.dwinfo.dwqch
+	  }else if(this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '银行'){
+		  xzqh = null
+		  end = "_银行" + end + "&jgyh=" + this.grInfo.dwinfo.dwqch
+	  }
+      
       if (this.startTime) {
         str += `_KSSJ:${this.startTime}`
       } else {
