@@ -148,7 +148,7 @@ export default {
 		  start='http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3Atest%3A'
 		  //start = `${window.baseConfig.baseUrl.replace("ii-ui", "pentaho7/api/repos/%3Ahome%3Aadmin%3A")}`
 	  }else{
-		  start='http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3A'
+		  start='http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3Aprod%3A'
 		  //start = `${window.baseConfig.baseUrl.replace("ii-ui", "pentaho7/api/repos/%3Ahome%3Aadmin%3A")}`
 	  }
  
