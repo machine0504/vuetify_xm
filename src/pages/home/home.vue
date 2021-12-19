@@ -203,9 +203,10 @@
               align="center"
               justify="center"
               md="2"
-              v-if="listshow&&versionType.indexOf('北海')==-1"
+              v-if="listshow&&sfk_zj"
               @click=" () => { $router.push('/list_collection_pay'); } "
             >
+            <!-- <span>{{grInfo.dwinfo.dwlb}}</span> -->
               <v-img
                 width="40"
                 height="40"
@@ -400,7 +401,9 @@ export default {
       gjjtq:false,
       cordova:"",
       //根据roleid 判断用户角色
-      roles:null
+      roles:null,
+      //住建不展示收/付款
+      sfk_zj:true
     };
   },
   async created() {
@@ -460,6 +463,9 @@ export default {
     }
     if(localStorage.getItem("_userinfo")){
       this.wfqtest = JSON.parse(localStorage.getItem("_userinfo")).zjhm;
+      if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('住建/房管')!==-1){
+        this.sfk_zj=false
+      }
       let dqjs=JSON.parse(localStorage.getItem('_userinfo')).dwinfo?JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('有房家庭')!==-1
       ?'购房家庭和有房家庭':JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('有房单位')!==-1
       ?'购房企业和有房企业':JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('住建/房管')!==-1
@@ -1050,19 +1056,19 @@ export default {
 					}) */
       let res = JSON.parse(localStorage.getItem("_userinfo"));
       await this.rolesData(res);
-      if (res.dwinfo !== undefined) {
-        if (res.dwinfo.dwlb !== "住建/房管") {
-          this.listshow = true;
-        } else {
-          //住建/房管时，显示交易类查询图标
-          if (res.dwinfo.dwlb === "住建/房管") {
-            this.showTransactionQuery = true;
-          }
-          if(window.baseConfig.versionType.indexOf('北海')==-1){
-              this.listshow = false;
-          }
-        }
-      }
+      // if (res.dwinfo !== undefined) {
+      //   if (res.dwinfo.dwlb !== "住建/房管") {
+      //     this.listshow = true;
+      //   } else {
+      //     //住建/房管时，显示交易类查询图标
+      //     // if (res.dwinfo.dwlb === "住建/房管") {
+      //     //   this.showTransactionQuery = true;
+      //     // }
+      //     if(window.baseConfig.versionType.indexOf('北海')==-1){
+      //         this.listshow = false;
+      //     }
+      //   }
+      // }
     },
     mylist() {
 			this.$router.push("list_lsjl");
