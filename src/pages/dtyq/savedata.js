@@ -174,12 +174,14 @@ export let queryInfo =(data,listdata)=>{
                     }else if(ziduan.zdywmc=='jzwjbyt'){
                         if(obj[ziduan.zdywmc]==''||obj[ziduan.zdywmc]==null){
 
-                        }else{
+                        }else if(ziduan.xslx=='input'){
+                            ziduan.modelVal = obj[ziduan.zdywmc]
+                        }
+                        else{
                             try{
                                 let cqfwyt = JSON.parse(localStorage.getItem('tempSelectList')).cqfwghyt
                                 cqfwyt = cqfwyt.map(item=>{return item.dickey })
                                 if(cqfwyt.indexOf(obj[ziduan.zdywmc])>=0){
-                                   // ziduan.modelVal = obj[ziduan.zdywmc]
                                     ziduan.modelVal = [obj[ziduan.zdywmc]]
                                 }else{
                                     let arr = obj[ziduan.zdywmc].split(',')
@@ -198,6 +200,7 @@ export let queryInfo =(data,listdata)=>{
                                 }
                             
                             }catch(e){
+                                console.log(e)
                                 ziduan.xslx = 'input'
                                 ziduan.modelVal = obj[ziduan.zdywmc]
                             }

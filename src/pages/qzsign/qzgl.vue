@@ -112,8 +112,17 @@ export default {
 	},
 	created() {
         this.$http.post('/jgdzqz/hqddqzywlb',{}).then(res=>{
-            console.log(res)
-            this.listData=res
+			if(this.isChongQing){
+                this.listData=res
+				this.listData.forEach(item=>{
+					if(item.djdydm){
+						item.djdydm = item.djdydm.substring(0,19)
+					}
+				})
+			}else{
+                this.listData=res
+			}
+            
         })
     },
 	methods: {
@@ -136,7 +145,7 @@ export default {
 				 this.$loading.show()
 				 this.$http.post('/jgdzqz/hqddqzywlb',{}).then(res=>{
 					
-					 this.$loading.hide()
+					this.$loading.hide()
 					this.listData=res
 				})
 			 })
