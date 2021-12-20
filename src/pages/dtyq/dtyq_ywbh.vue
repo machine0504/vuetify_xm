@@ -841,7 +841,9 @@ export default {
                                 if(zd.zdzwmc=='楼面单价'){
                                     zd.modelVal = ((churangjin*10000)/(jirong*10000))*10000/10000
                                     if(zd.modelVal==Infinity|| zd.modelVal==undefined||zd.modelVal==null){
-                                    zd.modelVal  = 0
+                                        zd.modelVal  = 0
+                                    }else{
+                                       zd.modelVal = parseInt(zd.modelVal) 
                                     }
                                     this.$forceUpdate();
                                 }
