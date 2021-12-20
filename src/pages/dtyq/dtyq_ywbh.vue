@@ -835,7 +835,6 @@ export default {
                    
                 })
                 if( (!isNaN(churangjin))&&(!isNaN(jirong)) ){
-                     
                     this.tabArr.forEach(yq=>{
                         if(yq.yqbt=='项目'){
                             yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{

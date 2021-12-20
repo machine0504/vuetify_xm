@@ -132,9 +132,12 @@
         <v-row justify="center">
           <v-dialog v-model="dialogFWXX" scrollable max-width="90%">
             <v-card>
-              <v-card-title>房屋信息</v-card-title>
-              <v-divider></v-divider>
-              <v-card-text style="height: 300px;">
+              <div class='tab-title-content'>
+                <div :class="{'tab-item-hover':!showhistory}" @click='showhistory=!showhistory' class='tab-title-item'>房屋信息</div>
+                <div :class="{'tab-item-hover':showhistory}" @click='showhistory=!showhistory' class='tab-title-item'>房屋历史</div>
+              </div>
+              <v-divider ></v-divider>
+              <v-card-text v-if='!showhistory' style="height: 300px;">
                 <v-radio-group v-model="dialogm1" column>
                   <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                       <v-col cols="5" class="text-left">
@@ -274,6 +277,19 @@
                   </v-row>
                 </v-radio-group>
               </v-card-text>
+              <v-card-text  v-if='showhistory' style="height: 300px;padding-bottom:10px">
+                  <v-data-table 
+                    :headers="headers"
+                    :items="historyList"
+                    hide-default-footer
+                    fixed-header
+                    disable-pagination
+                    disable-filtering
+                    disable-sort
+                    class="elevation-1 padding-top-test"
+                  >
+                  </v-data-table>
+              </v-card-text>
               <v-divider></v-divider>
               <v-card-actions>
                 <v-btn v-if="btApply()" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
@@ -378,7 +394,21 @@ export default {
 			btnType:{},
 			zjrData:{},
 			isMiddleman:false,
-      dqCity:''
+      dqCity:'',
+
+      showhistory:false,
+      historyList:[],
+      headers : [
+				{ text: '序号', align: 'center', value: 'id' },
+        { text: '业务编号', align: 'center', value: 'ywbh' },
+				{ text: '业务类别', align: 'center', value: 'type' },
+				{ text: '已登人',  align: 'center', value: 'owner' },
+        { text: '将登人',  align: 'center', value: 'futureOwner;' },
+        { text: '房屋坐落', align: 'center', value: 'houseLocation' },
+        { text: '合同金额', align: 'center', value: 'contractAmount' },
+        { text: '自付金额', align: 'center', value: 'outOfPocketAmount' },
+        { text: '贷款金额', align: 'center', value: 'loanAmount' },
+			],
     };
   },
   created() {
@@ -550,12 +580,34 @@ export default {
     chooseFangHao(index0,index1,index2){//多選
       this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
     },
+    arrSortHistory(obj1, obj2){
+      var val1 = obj1.id;
+      var val2 = obj2.id;
+      if (val1 > val2) {
+          return -1;
+      } else if (val1 < val2) {
+          return 1;
+      } else {
+          return 0;
+      }    
+    },
     clickFWXX(items2,index1,index2){
-		console.log(items2)
+      //这里添加查询房源业务信息
+      this.historyList = []
+      this.showhistory = false
+		  console.log(items2)
+        this.$http.get('/v2/business/getTransactionInfo/'+items2.hdjdydm).then(res=>{
+          this.$loading.show()
+         
+           this.historyList = res
+           this.historyList.sort(this.arrSortHistory)
+        })
+        this.$loading.show()
         this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData}).then(async res => {
             await this.$loading.hide();
+        
 			this.fwqyxxData = res;
-            this.dialogFWXX = true;
+      this.dialogFWXX = true;
 			this.itemsFWXX = items2;
 			if(res.nsdj){
 				this.nsdjIsappear=true;
@@ -1109,6 +1161,29 @@ export default {
 	span{
 		display: block;
 	}
+}
+.tab-title-content{
+  height: 40px;
+  width: 100%;
+  .tab-title-item{
+    width: 100px;
+    text-align: center;
+    height: 40px;
+    line-height: 40px;
+    font-size: 16px;
+    float: left;
+    cursor: pointer;
+  }
+  .tab-item-hover{
+    background: #1d87d1;
+    color:#fff;
+  }
+}
+.info-box-content{
+  border-bottom: 1px solid #b3d4fc;
+}
+.padding-top-test{
+    margin-top: 20px;
 }
 </style>
  
