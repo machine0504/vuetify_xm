@@ -843,7 +843,7 @@ export default {
           data.source = 'yanChengH5';
         }
       }
-      await this.$http.post('http://31548v7411.imdo.co/ii-ui/pay/createOrder', data).then(res => {
+      await this.$http.post('/pay/createOrder', data).then(res => {
         // console.log('发起下单');
         // console.log(res);
         // window.open(res.payUrl, '_blank');
