@@ -341,6 +341,16 @@ export default {
                 await this.getYwdy(async ()=>{
                     await this.getdayq(async ()=>{
                         await this.getfujian(()=>{
+                            //发现宗地登记单元代码不是标准19位
+                            if(this.ywdy.hddy.sjywmc.indexOf('单位管理')>=0){
+
+                            }else{
+                                let msg =  /^[0-9]{12}[a-zA-Z]{2}[0-9]{5}$/
+                                if(!msg.test(this.data.jd_f.zddjdydm)){
+                                    this.$confirm('您的宗地登记单元代码格式有误，请联系管理员处理', [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
+                                    return false
+                                }
+                            }
                             this.btnTypeFn()
                             this.fileSort()
                         })
@@ -835,14 +845,15 @@ export default {
                    
                 })
                 if( (!isNaN(churangjin))&&(!isNaN(jirong)) ){
-                     
                     this.tabArr.forEach(yq=>{
                         if(yq.yqbt=='项目'){
                             yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
                                 if(zd.zdzwmc=='楼面单价'){
                                     zd.modelVal = ((churangjin*10000)/(jirong*10000))*10000/10000
                                     if(zd.modelVal==Infinity|| zd.modelVal==undefined||zd.modelVal==null){
-                                    zd.modelVal  = 0
+                                        zd.modelVal  = 0
+                                    }else{
+                                       zd.modelVal = parseInt(zd.modelVal) 
                                     }
                                     this.$forceUpdate();
                                 }
