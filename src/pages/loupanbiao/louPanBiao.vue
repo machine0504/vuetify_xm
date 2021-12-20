@@ -403,7 +403,7 @@ export default {
         { text: '业务编号', align: 'center', value: 'ywbh' },
 				{ text: '业务类别', align: 'center', value: 'type' },
 				{ text: '已登人',  align: 'center', value: 'owner' },
-        { text: '将登人',  align: 'center', value: 'futureOwner;' },
+        { text: '将登人',  align: 'center', value: 'futureOwner' },
         { text: '房屋坐落', align: 'center', value: 'houseLocation' },
         { text: '合同金额', align: 'center', value: 'contractAmount' },
         { text: '自付金额', align: 'center', value: 'outOfPocketAmount' },
