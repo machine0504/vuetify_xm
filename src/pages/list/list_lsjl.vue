@@ -266,6 +266,13 @@ export default {
 						grqch = item.xgr.yd_xgr.grqch;
 						zjhm = item.xgr.yd_xgr.zjhm;
 					}	
+				}else{
+					if(item.xgr&&item.xgr.yd_xgr){
+						dwlb = item.xgr.yd_xgr.dwlb;
+						dwqch = item.xgr.yd_xgr.dwqch;
+						grqch = item.xgr.yd_xgr.grqch;
+						zjhm = item.xgr.yd_xgr.zjhm;
+					}	
 				}
 				if (grqch == this.grInfo.grqch && zjhm == this.grInfo.zjhm && dwlb == this.grInfo.dwinfo.dwlb && dwqch == this.grInfo.dwinfo.dwqch) {
 					isFQR = true;
