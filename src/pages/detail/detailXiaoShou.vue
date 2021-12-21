@@ -194,7 +194,7 @@ import jiagebeian from '@/components/yushou/jiagebeian';
 import upLoad from '@/components/uploads/zjdata';
 
 import xuanfukuang from '@/components/XuanFuKuang/index.vue';
-import familyMembersStaff副本Vue from '../../components/modules/familyMembersStaff - 副本.vue';
+
 
 export default {
 	components: { kaifaqiye,xiangmu,zhuang,jingdu,cqxsfa,zijin,wuyefuwu,cqdyqk,jiagebeian,upLoad,zongdi,fangyuan,xuanfukuang},

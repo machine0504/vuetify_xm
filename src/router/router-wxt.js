@@ -531,15 +531,7 @@ export default [ {
 			auth: true
 		}
 	},
-	//动态页面
-	{
-		path: '/detail_dtyq',
-		name: 'detail_dtyq',
-		component: ( ) => import( '@/pages/dtyq/detail_dtyq' ),
-		meta: {
-			auth: true
-		}
-	},
+	
 	//带业务编号的动态表单
 	{
 		path: '/detail_dtyq_ywbh',
@@ -549,6 +541,7 @@ export default [ {
 			auth: true
 		}
 	},
+	
 	//资金监管半路上车
 	{
 		path: '/list_zjjg_blsc',
