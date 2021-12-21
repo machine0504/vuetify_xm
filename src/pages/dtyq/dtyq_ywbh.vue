@@ -341,6 +341,16 @@ export default {
                 await this.getYwdy(async ()=>{
                     await this.getdayq(async ()=>{
                         await this.getfujian(()=>{
+                            //发现宗地登记单元代码不是标准19位
+                            if(this.ywdy.hddy.sjywmc.indexOf('单位管理')>=0){
+
+                            }else{
+                                let msg =  /^[0-9]{12}[a-zA-Z]{2}[0-9]{5}$/
+                                if(!msg.test(this.data.jd_f.zddjdydm.substring(0,19))){
+                                    this.$confirm('您的宗地登记单元代码格式有误，请联系管理员处理', [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
+                                    return false
+                                }
+                            }
                             this.btnTypeFn()
                             this.fileSort()
                         })
