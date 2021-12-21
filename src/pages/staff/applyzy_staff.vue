@@ -219,6 +219,20 @@
 					</template>
 				</template>
 			</template>
+			<!-- 土地出让金 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1&&versionType.indexOf('铜陵')!=-1">
+					<template>
+						<v-tab :href="`#tab_crj_0`" :key="'index_crj0'">
+							<span>土地出让金</span>
+							<span class="bit-hidden">{{ initTabFn(`tab_crj_0`) }}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_crj_0`" :key="'tab_crj_0'">
+							<crj notitle :ref="`tab_crj_0`" title="土地出让金" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></crj>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
 			<!-- 资金托管 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1">
@@ -289,12 +303,13 @@ import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 import zjjg from '@/components/modules/zjjg.vue';
+import crj from '@/components/modules/crj.vue';
 
 import { updateExportYb,updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,ems,gh,upLoad,zjjg },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,ems,gh,upLoad,zjjg,crj },
 	data() {
 		return {
 			tabTimer: null,
