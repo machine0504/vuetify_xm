@@ -37,10 +37,10 @@
 					<div class="bit-title"><bit-title :title="`项目-幢`"></bit-title></div>
 					<v-card outlined>
 						<v-card-text class="pa-2 pb-3 pt-1">
-							<v-row class="pa-0 ma-0">
+							<!-- <v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" disabled auto-grow clearable v-model="zh.lh"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" disabled auto-grow clearable v-model="zh.zl"></bit-input></v-col>
-							</v-row>
+							</v-row> -->
 							<!-- 抵押情况 -->
 							<div class="modules-div">
 								<div class="bit-title">
@@ -184,7 +184,6 @@ export default {
 		},
 		//抵押情况添加
 		dyqkAddFn(zh,index){
-			
 			this.dyxxData.push({
 				dywfl:'土地',
 				dyrqc:this.grInfo.dwinfo.dwqch,
