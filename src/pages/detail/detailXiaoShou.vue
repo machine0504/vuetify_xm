@@ -194,7 +194,7 @@ import jiagebeian from '@/components/yushou/jiagebeian';
 import upLoad from '@/components/uploads/zjdata';
 
 import xuanfukuang from '@/components/XuanFuKuang/index.vue';
-import familyMembersStaff副本Vue from '../../components/modules/familyMembersStaff - 副本.vue';
+
 
 export default {
 	components: { kaifaqiye,xiangmu,zhuang,jingdu,cqxsfa,zijin,wuyefuwu,cqdyqk,jiagebeian,upLoad,zongdi,fangyuan,xuanfukuang},
@@ -335,7 +335,7 @@ export default {
 					this.ywData  =  res
                     console.log(this.ywData.jd_f.zddjdydm)
 					let zongdimsg =  /^[0-9]{12}[a-zA-Z]{2}[0-9]{5}$/
-					if(!zongdimsg.test(this.ywData.jd_f.zddjdydm)){
+					if(!zongdimsg.test(this.ywData.jd_f.zddjdydm.substring(0,19))){
 						this.$confirm('您的宗地登记单元代码格式有误，请联系管理员处理', [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
 						return false
 					}

@@ -205,6 +205,20 @@
 					</template>
 				</template>
 			</template>
+			<!-- 土地出让金 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1&&versionType.indexOf('铜陵')!=-1">
+					<template>
+						<v-tab :href="`#tab_crj_0`" :key="'index_crj0'">
+							<span>土地出让金</span>
+							<span class="bit-hidden">{{ initTabFn(`tab_crj_0`) }}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_crj_0`" :key="'tab_crj_0'">
+							<crj notitle :ref="`tab_crj_0`" title="土地出让金" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></crj>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
 			<!-- 资金托管 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
@@ -280,12 +294,13 @@ import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 import zjjg from '@/components/modules/zjjg.vue';
+import crj from '@/components/modules/crj.vue';
 
 import { updateExportYb, updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-	components: { hd2, jdGr2, jdQl2, jdF2, ydF2, ydGr2, ydQl2, btn, htcol, htwh, htyl, ems, gh, upLoad, zjjg },
+	components: { hd2, jdGr2, jdQl2, jdF2, ydF2, ydGr2, ydQl2, btn, htcol, htwh, htyl, ems, gh, upLoad, zjjg,crj },
 	data() {
 		return {
 			tabTimer: null,
@@ -658,46 +673,80 @@ export default {
 									str: `下一步`,
 									color: '#FF9652',
 									fn: async () => {
-										await this.$confirm('合同、询问笔录信息是否已经准确无误?', [
-											{
-												text: '否'
-											},
-											{
-												text: '是',
-												onPress: async () => {
-													if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
-														await this.$loading.show();
-														await this.saveDataFn();
-														await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
-															//更新输出
-															await this.reloadHtFn();
-															//更新合同
-															this.tabArr.forEach(val => {
-																if (val.indexOf('tab_htwh') != -1) {
-																	if (this.$refs[val][0].init) {
-																		this.$refs[val][0].init();
-																	}
-																}
-															});
-															//签名判断
-															await this.verifySignatureFn(async () => {
-																await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
-																	await this.$loading.hide();
-																	await this.$confirm('提交成功!', [
-																		{
-																			text: '知道了',
-																			onPress: async () => {
-																				await this.$bit.router.replace('/list_lsjl');
-																			}
+										//判断有误合同、询问笔录信息等 没有则不提示
+										if(this.htwh.length>0||this.htyl.length>0){
+											await this.$confirm('合同、询问笔录信息是否已经准确无误?', [
+												{
+													text: '否'
+												},
+												{
+													text: '是',
+													onPress: async () => {
+														if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
+															await this.$loading.show();
+															await this.saveDataFn();
+															await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+																//更新输出
+																await this.reloadHtFn();
+																//更新合同
+																this.tabArr.forEach(val => {
+																	if (val.indexOf('tab_htwh') != -1) {
+																		if (this.$refs[val][0].init) {
+																			this.$refs[val][0].init();
 																		}
-																	]);
+																	}
+																});
+																//签名判断
+																await this.verifySignatureFn(async () => {
+																	await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+																		await this.$loading.hide();
+																		await this.$confirm('提交成功!', [
+																			{
+																				text: '知道了',
+																				onPress: async () => {
+																					await this.$bit.router.replace('/list_lsjl');
+																				}
+																			}
+																		]);
+																	});
 																});
 															});
-														});
+														}
 													}
 												}
+											]);
+										}else{
+											if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
+												await this.$loading.show();
+												await this.saveDataFn();
+												await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+													//更新输出
+													await this.reloadHtFn();
+													//更新合同
+													this.tabArr.forEach(val => {
+														if (val.indexOf('tab_htwh') != -1) {
+															if (this.$refs[val][0].init) {
+																this.$refs[val][0].init();
+															}
+														}
+													});
+													//签名判断
+													await this.verifySignatureFn(async () => {
+														await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+															await this.$loading.hide();
+															await this.$confirm('提交成功!', [
+																{
+																	text: '知道了',
+																	onPress: async () => {
+																		await this.$bit.router.replace('/list_lsjl');
+																	}
+																}
+															]);
+														});
+													});
+												});
 											}
-										]);
+										}
 									}
 								}
 							]
@@ -736,47 +785,82 @@ export default {
 									str: `提交管理部门审核`,
 									color: '#FF9652',
 									fn: async () => {
-										await this.$confirm('合同、询问笔录信息是否已经准确无误?', [
-											{
-												text: '否'
-											},
-											{
-												text: '是',
-												onPress: async () => {
-													if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
-														await this.$loading.show();
-														await this.saveDataFn();
-														await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
-															//更新输出
-															await this.reloadHtFn();
-															//更新合同
-															this.tabArr.forEach(val => {
-																if (val.indexOf('tab_htwh') != -1) {
-																	if (this.$refs[val][0].init) {
-																		this.$refs[val][0].init();
-																	}
-																}
-															});
-															//签名判断
-															await this.verifySignatureFn(async () => {
-																await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
-																	await this.$loading.hide();
-																	await this.$confirm('提交成功!', [
-																		{
-																			text: '知道了',
-																			onPress: async () => {
-																				await this.$bit.router.replace('/list_lsjl');
-																			}
+										//判断有误合同、询问笔录信息等 没有则不提示
+										if(this.htwh.length>0||this.htyl.length>0){
+											await this.$confirm('合同、询问笔录信息是否已经准确无误?', [
+												{
+													text: '否'
+												},
+												{
+													text: '是',
+													onPress: async () => {
+														if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
+															await this.$loading.show();
+															await this.saveDataFn();
+															await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+																//更新输出
+																await this.reloadHtFn();
+																//更新合同
+																this.tabArr.forEach(val => {
+																	if (val.indexOf('tab_htwh') != -1) {
+																		if (this.$refs[val][0].init) {
+																			this.$refs[val][0].init();
 																		}
-																	]);
+																	}
+																});
+																//签名判断
+																await this.verifySignatureFn(async () => {
+																	await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+																		await this.$loading.hide();
+																		await this.$confirm('提交成功!', [
+																			{
+																				text: '知道了',
+																				onPress: async () => {
+																					await this.$bit.router.replace('/list_lsjl');
+																				}
+																			}
+																		]);
+																	});
 																});
 															});
-														});
-														//await updateContractContentTb(this.ywbh,'justsqb');//更新輸出
+															//await updateContractContentTb(this.ywbh,'justsqb');//更新輸出
+														}
 													}
 												}
+											]);
+										}else{
+											if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
+												await this.$loading.show();
+												await this.saveDataFn();
+												await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+													//更新输出
+													await this.reloadHtFn();
+													//更新合同
+													this.tabArr.forEach(val => {
+														if (val.indexOf('tab_htwh') != -1) {
+															if (this.$refs[val][0].init) {
+																this.$refs[val][0].init();
+															}
+														}
+													});
+													//签名判断
+													await this.verifySignatureFn(async () => {
+														await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+															await this.$loading.hide();
+															await this.$confirm('提交成功!', [
+																{
+																	text: '知道了',
+																	onPress: async () => {
+																		await this.$bit.router.replace('/list_lsjl');
+																	}
+																}
+															]);
+														});
+													});
+												});
+												//await updateContractContentTb(this.ywbh,'justsqb');//更新輸出
 											}
-										]);
+										}
 									}
 								}
 							]
