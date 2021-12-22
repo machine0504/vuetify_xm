@@ -316,23 +316,26 @@ export default {
       }
     },
     test1() {
-      window.bitPlugins.bitKyc({
-          grqch: this.grqch, //姓名
-          zjhm: this.Idcard, //身份证号
-		      options:this.options
-        })
-        .then((res) => {
-          // if (res.msg == "活体核验成功") {
-          //   this.$message.success("核验成功");
-          // } else {
-          //   this.$message.error(res.msg);
-          // }
-          alert(JSON.stringify(res))
-          this.$message.success("核验成功");
-        })
-        .catch((err) => {
-          this.$message.error(err);
-        });
+      // window.bitPlugins.bitKyc({
+      //     grqch: this.grqch, //姓名
+      //     zjhm: this.Idcard, //身份证号
+		  //     options:this.options
+      //   })
+      //   .then((res) => {
+      //     // if (res.msg == "活体核验成功") {
+      //     //   this.$message.success("核验成功");
+      //     // } else {
+      //     //   this.$message.error(res.msg);
+      //     // }
+      //     alert(JSON.stringify(res))
+      //     this.$message.success("核验成功");
+      //   })
+      //   .catch((err) => {
+      //     this.$message.error(err);
+      //   });
+      this.$popPanel( '人脸识别未通过,补录现场照后可继续！', res=> {
+        console.log(555,res)
+      })
     },
     test2() {
       window.bitPlugins
