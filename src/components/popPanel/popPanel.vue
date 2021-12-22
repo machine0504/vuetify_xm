@@ -61,7 +61,6 @@ export default {
           window.baseConfig.versionType.indexOf("盐城") != -1 &&
           !this.cordovash
         ) {
-          alert(11)
           window.bitPlugins.uploadFile().then(async (data) => {
 						await this.$loading.show();
             data.forEach(async (v,index) => {
@@ -85,7 +84,6 @@ export default {
           window.baseConfig.versionType.indexOf("北海") != -1 &&
           !this.cordovash
         ) {
-          alert(22)
           //调用北海app原生相机方法
           window.bitPlugins.camera().then(async (res) => {
 						await this.$loading.show();
@@ -101,10 +99,8 @@ export default {
         }
          else {
           if (this.cordovash) {
-            alert(33)
             this.carmerFold(imgArr);
           } else {
-            alert(44)
             this.dialog = true;
           }
         }
