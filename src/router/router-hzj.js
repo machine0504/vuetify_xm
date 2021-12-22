@@ -128,8 +128,8 @@ export default [
 	},
 	{
 		path: '/detailXiaoShou',
-		name: 'detailXiaoShou',
-		component: () => import('@/pages/detail/detailXiaoShou'),
+		name: 'detail_xiaoshou',
+		component: () => import('@/pages/dtyq/detail_xiaoshou'),
 		meta: {
 			auth: true
 		}
