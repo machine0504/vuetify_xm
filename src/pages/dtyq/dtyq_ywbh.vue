@@ -1354,33 +1354,33 @@ export default {
                     })
                 }
                 //按照填的字段给幢上添加户
-                let huhaoArrQuery = []
-                this.data.jd_f.zhlist.forEach((zh)=>{
-                    if(zh.hlist.length<100){
-                            let addnumBer = 100 - zh.hlist.length
-                            huhaoArrQuery.push({
-                            dongId:zh.zhdjdydm.substring(0,23),
-                            num:addnumBer
-                        })
-                    }else{
+                // let huhaoArrQuery = []
+                // this.data.jd_f.zhlist.forEach((zh)=>{
+                //     if(zh.hlist.length<10){
+                //             let addnumBer = 10 - zh.hlist.length
+                //             huhaoArrQuery.push({
+                //             dongId:zh.zhdjdydm.substring(0,23),
+                //             num:addnumBer
+                //         })
+                //     }else{
 
-                    }
+                //     }
                     
-                })
-                if(huhaoArrQuery.length>0){
-                    let huhaoArr =   await this.$http.post('/generate/getHouseholdIds',huhaoArrQuery)
-                    huhaoArr.forEach(hhao=>{
-                        this.data.jd_f.zhlist.forEach(zh=>{
-                            if(hhao.dongId==(zh.zhdjdydm.substring(0,23))){
-                                hhao.houseIds.forEach(huid=>{
-                                    zh.hlist.push({
-                                        zl:'房屋虚拟坐落',hdjdydm:huid
-                                    })
-                                })
-                            }
-                        })
-                    })
-                }
+                // })
+                // if(huhaoArrQuery.length>0){
+                //     let huhaoArr =   await this.$http.post('/generate/getHouseholdIds',huhaoArrQuery)
+                //     huhaoArr.forEach(hhao=>{
+                //         this.data.jd_f.zhlist.forEach(zh=>{
+                //             if(hhao.dongId==(zh.zhdjdydm.substring(0,23))){
+                //                 hhao.houseIds.forEach(huid=>{
+                //                     zh.hlist.push({
+                //                         zl:'房屋虚拟坐落',hdjdydm:huid
+                //                     })
+                //                 })
+                //             }
+                //         })
+                //     })
+                // }
             }
             
            
@@ -1537,8 +1537,13 @@ export default {
                 })
             })
             this.$message.error(`请将${weitianxie} 信息填写完整`)
-        }
-        
+        },
+        //测试环境自动填充数据
+        testInfoFull(){
+            this.tabArr.forEach(yq=>{
+
+            })
+        },
        
         
 	}
