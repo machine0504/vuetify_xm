@@ -885,7 +885,28 @@ export default {
 							testdata = menuNum(arrdata);
 							this.$emit('homedata', testdata);
 						});
-				} else {
+				} else if (e.dwinfo.dwlb === '房地产协会'){
+					await this.$http
+						.post('/qx/tree/getGrantMenus', {
+							xtmc: this.$xtmc
+						})
+						.then(res => {
+							//菜单+路由
+							this.typeArray = menuRouter3(res, this.typeArray, this.shzt);
+							let arrdata = this.typeArray;
+							//中文拼音排序
+							this.typeArray = spellRow(this.typeArray);
+							//菜单名称修改
+							this.typeArray = setting(e.dwinfo.dwlb, this.typeArray);
+							arrdata = setting(e.dwinfo.dwlb, arrdata);
+							//盐城菜单名称重排序
+							this.typeArray = menuSorting(this.typeArray);
+							arrdata = spellRow(arrdata);
+							let testdata = [];
+							testdata = menuNum(arrdata);
+							this.$emit('homedata', testdata);
+						});
+        } else {
 					//其它
 					await this.$http
 						.post('/qx/tree/getGrantMenus', {
@@ -919,19 +940,11 @@ export default {
 					}) */
 			let res = JSON.parse(localStorage.getItem('_userinfo'));
 			await this.rolesData(res);
-			// if (res.dwinfo !== undefined) {
-			//   if (res.dwinfo.dwlb !== "住建/房管") {
-			//     this.listshow = true;
-			//   } else {
-			//     //住建/房管时，显示交易类查询图标
-			//     // if (res.dwinfo.dwlb === "住建/房管") {
-			//     //   this.showTransactionQuery = true;
-			//     // }
-			//     if(window.baseConfig.versionType.indexOf('北海')==-1){
-			//         this.listshow = false;
-			//     }
-			//   }
-			// }
+			if (res.dwinfo !== undefined) {
+			  if (res.dwinfo.dwlb == "住建/房管"&&this.versionType.indexOf('重庆') != -1) {
+			    this.listshow = false;
+			  }
+			}
 		},
 		mylist() {
 			this.$router.push('list_lsjl');
