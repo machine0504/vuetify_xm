@@ -202,6 +202,13 @@ export default [ {
 			auth: true
 		}
 	},  {
+		path: '/list_tdcrj',
+		name: 'list_tdcrj',
+		component: ( ) => import( '@/pages/list/list_tdcrj.vue' ),
+		meta: {
+			auth: true
+		}
+	},  {
 		path: '/view_history',
 		name: 'view_history',
 		component: ( ) => import( '@/pages/list/view_history.vue' ),

@@ -501,6 +501,8 @@ export default {
 					if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
 						if(this.ywdy.hddy.hdczqllb=='抵押权'){
 							url = '/zxyw/business/dyzx/info';
+						}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+							url = '/zxyw/business/qfxzzx/info';
 						}else{
 							url = '/zxyw/business/house/info'; 
 						}
@@ -761,7 +763,7 @@ export default {
 			console.log('同意状态:',this.confirmData)
 			
 			// 存量房
-			if(true){
+			if(this.confirmData.isFQR == '是'){
 				if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					if(isCA){
 						//目前串案 就只有买卖抵 买方分享二维码给银行
@@ -917,7 +919,46 @@ export default {
 							]
 						}
 					}
+				}else if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1&&this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动'){
+				console.log('3333');
+				if(this.confirmData.jdQlrLen>0){
+					this.btnType = {
+						tip: `请确认以上信息,如实无误!`,
+						btns: [
+							{
+								str: `保存`,
+								color: '#FF9652',
+								fn: async () => {
+									await this.saveDataFn();
+									//处理将登人与将登权
+									this.modulesData = this.dealJDRQFn();
+									await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+										//更新输出
+										await this.reloadHtFn();
+										//更新合同
+										this.tabArr.forEach(val => {
+											if (val.indexOf('tab_htwh') != -1) {
+												if (this.$refs[val][0].init) {
+													this.$refs[val][0].init();
+												}
+											}
+										});
+										await this.getRightHolderConfirmData(async () => {
+											await this.$loading.hide();
+											await this.$message.success('保存成功!');
+										});
+									});
+								}
+							}]
+					};
+				}else{
+					this.btnType = {
+						tip: `将登加入后,才能录入!`,
+						btns: []
+					};
 				}
+				
+			}
 				//串案提示
 				if(isCA && this.modulesData.hd.hdwzh != '首活动'){
 					this.btnType = {
