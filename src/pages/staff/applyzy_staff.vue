@@ -522,7 +522,7 @@ export default {
 				}
 				await this.$http.post(url,data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
-						if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+						if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 							indexModulesData = await this.$bit.cancellationmodulesDataFn(indexModulesData,this.ywdy.hddy);
 						}
 						indexModulesData.ywxh = this.ywxh;
@@ -540,7 +540,6 @@ export default {
 						}
 						indexModulesData.sfcjdyyw = val.sfcjdyyw;
 						//获取联系信息
-						console.log(111231323,indexModulesData)
 						await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
 							console.log(2222222)
 							indexModulesData = resModulesData;
@@ -652,7 +651,10 @@ export default {
 			}
 		},
 		//重新加载输出
-		async reloadHtFn() {
+		async reloadHtFn(hideLoad) {
+			if(hideLoad==void 0){
+				hideLoad = false;
+			}
 			this.htyl = [];
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
 			let ydjd = '已登将登';
@@ -679,7 +681,9 @@ export default {
 						if(count>this.tabArr.length+2){
 							clearInterval(timer);
 							this.hiddenLoadFn(false);
-							await this.$loading.hide();
+							if(!hideLoad){
+								await this.$loading.hide();
+							}
 						}
 					},0)
 				}
@@ -814,7 +818,7 @@ export default {
 															await this.saveDataFn();
 															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															//更新输出
-															await this.reloadHtFn()
+															await this.reloadHtFn(true)
 															//更新合同
 															this.tabArr.forEach(val=>{
 																if(val.indexOf('tab_htwh')!=-1){
@@ -845,7 +849,7 @@ export default {
 												await this.saveDataFn();
 												await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 												//更新输出
-												await this.reloadHtFn()
+												await this.reloadHtFn(true)
 												//更新合同
 												this.tabArr.forEach(val=>{
 													if(val.indexOf('tab_htwh')!=-1){
@@ -921,7 +925,7 @@ export default {
 															await this.saveDataFn();
 															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															//更新输出
-															await this.reloadHtFn()
+															await this.reloadHtFn(true)
 															//更新合同
 															this.tabArr.forEach(val=>{
 																if(val.indexOf('tab_htwh')!=-1){
@@ -953,7 +957,7 @@ export default {
 												await this.saveDataFn();
 												await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 												//更新输出
-												await this.reloadHtFn()
+												await this.reloadHtFn(true)
 												//更新合同
 												this.tabArr.forEach(val=>{
 													if(val.indexOf('tab_htwh')!=-1){

@@ -51,7 +51,7 @@
 							<bit-input  auto-grow label="项目名称" v-model="item.xmtgm" disabled></bit-input>
 						</v-col>
 						<v-col   v-if="isChongQing&&item.sjywmc!='单位管理'"  cols="12" sm="12" md="6" lg="4">
-							  <bit-select label="所属区域" disabled  v-model='item.hdjdydm' :items="chongqingqx" item-text="dickey" item-value="dicvalue"  clearable></bit-select>
+							<bit-input  auto-grow label="所属区域" v-model="item.ssxzqhmc" disabled></bit-input>
 						</v-col>
 						
 						<!-- <v-col cols="12" sm="12" md="6" lg="4">
@@ -244,7 +244,7 @@
 			],
 			
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
-			chongqingqx:[],
+		
 			ShowTiJiao:true,
 
 			showLIstMore:false,
@@ -254,17 +254,7 @@
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-			try{
-                let allxzqh = JSON.parse(localStorage.getItem('allXZQH'))
-				allxzqh.forEach(item=>{
-					if(item.dicvalue == '500000'){
-						this.chongqingqx = item.shiList[0].qxList
-					}
-				})
-			}catch(e){
-				this.chongqingqx = []
-				
-			}
+			
 		
 			this.ywxh = this.$route.query.ywxh;
 		    this.searchFn()

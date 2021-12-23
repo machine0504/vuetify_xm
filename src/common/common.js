@@ -539,7 +539,7 @@ const modulesDataFn = async ( data ) => {
 	return returnModulesData;
 }
 
-//注销 目前抵押
+//注销 目前抵押 限制
 const cancellationmodulesDataFn = async ( data, hddy ) => {
 	let returnModulesData = Object.assign( {}, data );
 	if ( hddy.sjywmc.indexOf( '注销' ) != -1 ) {
@@ -599,6 +599,40 @@ const cancellationmodulesDataFn = async ( data, hddy ) => {
 					} )
 				} )
 			}
+		}else if(hddy.hdczqllb === '限制权'){
+			if(returnModulesData.yd_gr.length>0){
+				returnModulesData.yd_gr.forEach(val=>{
+					if(val.qllb=== '限制权'){
+						val.grlb = '被限制方';
+						val.js = '被限制方';
+					}
+				})
+			}
+			if(returnModulesData.yd_ql.xzq.length>0){
+				returnModulesData.yd_ql.xzq.forEach(val=>{
+					if(val.qllb=== '限制权'){
+						val.grlb = '被限制方';
+						val.js = '被限制方';
+					}
+				})
+			}
+			if(returnModulesData.jd_gr.length>0){
+				returnModulesData.jd_gr.forEach(val=>{
+					if(val.qllb=== '限制权'){
+						val.grlb = '限制方';
+						val.js = '限制方';
+					}
+				})
+			}
+			if(returnModulesData.jd_ql.xzq.length>0){
+				returnModulesData.jd_ql.xzq.forEach(val=>{
+					if(val.qllb=== '限制权'){
+						val.grlb = '限制方';
+						val.js = '限制方';
+					}
+				})
+			}
+			returnModulesData = addDLRFn(returnModulesData, hddy, 'yd')
 		}
 	}
 	return returnModulesData
@@ -1230,6 +1264,7 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 const addDLRFn = ( modulesData, hddy, type ) => {
 	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
 	if ( type == 'yd' || type == 'YD' || type == 'yD' || type == 'Yd' || type == '已登' ) {
+		console.log(isYDFn( modulesData, hddy ))
 		if ( isYDFn( modulesData, hddy ) == '是' ) {
 			//判断当前登录人是否已经是已登代理人
 			let isYdDlr = false;
@@ -1240,6 +1275,9 @@ const addDLRFn = ( modulesData, hddy, type ) => {
 			} );
 			if ( !isYdDlr ) {
 				modulesData.yd_gr.push( {
+					dwlb: grInfo.dwinfo.dwlb,
+					dwqch: grInfo.dwinfo.dwqch,
+					dwxh: grInfo.dwinfo.dwxh,
 					qllb: hddy.hdczqllb,
 					grlb: retrunGRLBFn( hddy ).yd + '受托代理',
 					grqch: grInfo.grqch,
@@ -1269,6 +1307,9 @@ const addDLRFn = ( modulesData, hddy, type ) => {
 			} );
 			if ( !isJdDlr ) {
 				modulesData.jd_gr.push( {
+					dwlb: grInfo.dwinfo.dwlb,
+					dwqch: grInfo.dwinfo.dwqch,
+					dwxh: grInfo.dwinfo.dwxh,
 					qllb: hddy.hdczqllb,
 					grlb: retrunGRLBFn( hddy ).jd + '受托代理',
 					grqch: grInfo.grqch,
