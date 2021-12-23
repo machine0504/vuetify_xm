@@ -308,7 +308,7 @@ export default {
         let itemstttt = JSON.parse(localStorage.getItem("tempSelectList")).zhgdxj
         if(!itemstttt){
         localStorage.removeItem('tempSelectList') 
-         let cqres =    await Vue.prototype.$http.get('/dictionary/all', { errorHandle:false})
+            let cqres =    await Vue.prototype.$http.get('/dictionary/all', { errorHandle:false})
 			let tempSelectList = {};
 			for (let dicObj of cqres) {
 				if (tempSelectList[dicObj.dictype]) {
@@ -338,9 +338,9 @@ export default {
         await this.newQianZi(async ()=>{
             await this.init()
             
+            this.btnTypeFn()
             this.getfujian()
             this.getjghsfujian()
-            this.btnTypeFn()
             this.fileSort()
 			
 		})
