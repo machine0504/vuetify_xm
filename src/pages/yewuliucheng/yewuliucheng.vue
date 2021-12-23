@@ -100,12 +100,12 @@
 					</v-btn>
 				</v-card-title>
 				<v-card-text >
-					<v-form v-if='ywxh!=21418' ref="form" v-model="valid">
-						<v-card-text>
-							<text-area-auto-complete v-if='ywxh==15782' :rules="validateRules.NOEmpty" label="请输入预售许可证号:" v-model="ysxkzh"  />
+					<v-form  ref="form" v-model="valid">
+						<v-card-text v-if='ywxh==15782'>
+							<text-area-auto-complete  :rules="validateRules.NOEmpty" label="请输入预售许可证号:" v-model="ysxkzh"  />
 						</v-card-text>
-						<v-card-text>
-							<text-area-auto-complete v-if='ywxh==15782'   label="请输入预售证备注项" v-model="ysxkzbz"  />
+						<v-card-text v-if='ywxh==15782'>
+							<text-area-auto-complete    label="请输入预售证备注项" v-model="ysxkzbz"  />
 						</v-card-text>
 						<v-card-text>
 							<text-area-auto-complete  :rules="validateRules.NOEmpty" label="请输入意见内容" v-model="yjnr" :history.sync="yjnrList" />
@@ -486,13 +486,13 @@
 			this.showyushoufangan = true
 			return false
 		}
-		if(this.ywxh=='21418'){
+		if(this.ywxh=='21417'){
 			this.showsubmitjghsgd = true
 			return false
 		}
 
         //这里是重庆特殊的提交方案  判断签名签字是否完成 没完成则显示签名/签章按钮
-	    if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'){
+	    if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'||this.ywxh=='21418'){
           this.$loading.show()
 		  let grInfo = JSON.parse(localStorage.getItem("_userinfo"))  
 		  let qianzhangobj = {}
