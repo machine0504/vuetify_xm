@@ -79,7 +79,8 @@ export default {
               );
             });
           });
-        } else if (
+        } 
+        else if (
           window.baseConfig.versionType.indexOf("北海") != -1 &&
           !this.cordovash
         ) {
@@ -95,7 +96,8 @@ export default {
             });
 						
           });
-        } else {
+        }
+         else {
           if (this.cordovash) {
             this.carmerFold(imgArr);
           } else {

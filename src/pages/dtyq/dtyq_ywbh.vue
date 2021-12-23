@@ -285,7 +285,7 @@ export default {
 			}
 			Vue.prototype.$bit.storage.setItem('tempSelectList', JSON.stringify(tempSelectList));
 			Vue.prototype.$selectList = tempSelectList;
-            console.log('获取一下新的字典')
+            
         }
        console.log('12-02.03版本')
        this.$loading.show()
@@ -306,7 +306,7 @@ export default {
        this.jiedaoArr= httpinfo[1]
 
        this.data = httpinfo[2]
-       console.log(JSON.stringify( this.data))
+     
 
        this.qianzhangyi = httpinfo[3]
        this.qianzhanger = httpinfo[4]
@@ -716,7 +716,6 @@ export default {
                 })
                 if(jzgcsgxkzh!=''&&jzgcsgxkzh!=null){
                         this.$http.post('/adiAllPost/dsj-zj-jzgcsgxkz',{certificatenumber:jzgcsgxkzh}).then(res=>{
-                            console.log(res)
                                 if(res.jsdw){
                                 this.tabArr.forEach(yq=>{
                                     if(yq.yqbt=='幢'){
@@ -750,7 +749,6 @@ export default {
                     yq.fzxxList.forEach(fenzu=>{
                         if(fenzu.ziduanList.length>0){
                             fenzu.ziduanList.forEach(zd=>{
-                            console.log(zd)
                                 if(zd.sm.appendstring == 'zzzjhm'){
                                 
                                     zzzjhm = zd.modelVal
@@ -1214,7 +1212,7 @@ export default {
                         }
                     })
                 }
-               
+                
                 // if(this.data.jd_f.zddjdydm==''||this.data.jd_f.zdmj==''||this.data.jd_f.tdyt==''||this.data.jd_f.jdb==''
                 //    ||this.data.jd_f.zddjdydm==null||this.data.jd_f.zdmj==null||this.data.jd_f.tdyt==null||this.data.jd_f.jdb==null
                 // ){
@@ -1341,8 +1339,34 @@ export default {
                         }
                     })
                 }
-                
+                //按照填的字段给幢上添加户
+                let huhaoArrQuery = []
+                this.data.jd_f.zhlist.forEach((zh)=>{
+                    if(zh.hlist.length<=100){
+                        let addnumBer = 100 - zh.hlist.length
+                        huhaoArrQuery.push({
+                        dongId:zh.zhdjdydm.substring(0,23),
+                        num:addnumBer
+                        })
+                    }
+                    
+                })
+                if(huhaoArrQuery.length>0){
+                    let huhaoArr =   await this.$http.post('/generate/getHouseholdIds',huhaoArrQuery)
+                    huhaoArr.forEach(hhao=>{
+                        this.data.jd_f.zhlist.forEach(zh=>{
+                            if(hhao.dongId==(zh.zhdjdydm.substring(0,23))){
+                                hhao.houseIds.forEach(huid=>{
+                                    zh.hlist.push({
+                                        zl:'房屋虚拟坐落',hdjdydm:huid
+                                    })
+                                })
+                            }
+                        })
+                    })
+                }
             }
+            
            
             this.saveFn(()=>{
                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {

@@ -437,7 +437,7 @@
 												  </v-row>
 												</v-row>
 											</div>
-											<div  class="color-div" ref="colorDiv" >
+											<!-- <div  class="color-div" ref="colorDiv" >
 												<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
 												  <v-row align="center" justify="center" cols="4" >							  
 													  <div class='a-upload' style="background: aliceblue;">
@@ -454,7 +454,7 @@
 													  </div>
 												  </v-row>
 												</v-row>
-											</div>
+											</div> -->
 											<v-container fluid>
 											<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
 												<v-col @click="chooseFangBt(i,'all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
@@ -1039,6 +1039,7 @@ export default {
 			lh:"", 
 			zxsp:null,
 			zxdj:null,
+			mpjj:null,
 			nsdj:null,//拟售单价
 			zdxj:null,//最低限价
 			htyl:null,
@@ -1164,6 +1165,7 @@ export default {
 		this.zdxj = null;
 		this.zxsp =null;
 		this.zxdj =null;
+		this.mpjj =null;
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
 			await this.$bit.session.setItem('apply','NoRefresh');
 		}else{
@@ -2133,6 +2135,7 @@ export default {
 													zlist[i].hlist[j].c[k].h[l].nsdj = res.hList[f].nsdj;
 													zlist[i].hlist[j].c[k].h[l].zxsp = res.hList[f].zxsp;
 													zlist[i].hlist[j].c[k].h[l].zxdj = res.hList[f].zxdj;
+													zlist[i].hlist[j].c[k].h[l].mpjj = res.hList[f].mpbfnsdj;
 												}
 											}
 										}
