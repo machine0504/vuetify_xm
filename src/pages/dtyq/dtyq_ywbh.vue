@@ -940,14 +940,28 @@ export default {
                 }
             }
             if(zd.zdzwmc=='智慧工地星级'&&this.ywdy.hddy.sjywmc=='进度勘察'){
-                console.log(zd.modelVal)
+                
                 if(zd.modelVal=='三星'){
                     this.addfujianFile('三星级智慧工地证明材料及楼栋清单')
                 }else{
-                    
-                    this.zjlbData = this.zjlbData.filter(file=>{
-                        return file.wjmc!='三星级智慧工地证明材料及楼栋清单'
+                    let splice = true
+                    this.tabArr.forEach(yq=>{
+                        if(yq.yqbt=='幢'){
+                            yq.fzxxList.forEach(fz=>{
+                               fz.ziduanList.forEach(zd=>{
+                                   if(zd.zdzwmc=='智慧工地星级'&&zd.modelVal=='三星'){
+                                      splice = false 
+                                   }
+                               })
+                            })
+                        }
                     })
+                    if(splice){
+                        this.zjlbData = this.zjlbData.filter(file=>{
+                            return file.wjmc!='三星级智慧工地证明材料及楼栋清单'
+                        })
+                    }
+                   
                     
                 }
             }
@@ -1349,7 +1363,7 @@ export default {
                             num:addnumBer
                         })
                     }else{
-                        
+
                     }
                     
                 })
