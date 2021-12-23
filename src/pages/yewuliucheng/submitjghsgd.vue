@@ -24,16 +24,7 @@
 					 @click="huitui">
 						回退
 					</v-btn>
-					 <v-btn
-					    v-if="!ShowTiJiao"
-						class='tijiaoanniu' 
-                        rounded 
-						@click='tijiao'
-                        style='margin-left:30px'
-					>
-					   签字/签章
-					</v-btn>
-					<v-btn style='margin-left:30px'   :disabled='!ShowTiJiao'   class='tijiaoanniu' rounded @click="tijiao">
+					<v-btn style='margin-left:30px'      class='tijiaoanniu' rounded @click="tijiao">
 						提交
 					</v-btn>
 			</v-card-actions>
@@ -73,28 +64,17 @@ export default {
             if(this.dialog==true){
                 let date  = new Date()
                 let year = date.getFullYear()
-                this.inputfirst = year
-                this.inputsecond =''
-              
+                
                 this.showdio = true
-                this.$loading.show()
+                setTimeout(()=>{
+                    this.inputfirst = year
+                    this.inputsecond =''
+                },50)
                 this.yjnr = ''
-                await this.$api.queryhtpage({ywbh:this.ywbh})
-                this.qianzhangArray.forEach(item=>{
-                if(item.ywxh==this.$route.query.ywxh){
-                        this.qianzhangobj = item
-                    }
-                })
+                
                
-                let rest = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-                        {ywbh:this.ywbh,addParentFileNum: this.qianzhangobj.addParentFileNum,
-                        keyWord: this.qianzhangobj.keyWord,
-                        addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
-                if(!rest.isFinish){
-                    this.ShowTiJiao = false
-                }else{
-                     this.ShowTiJiao = true
-                }
+              
+              
             }
             
            
@@ -145,21 +125,22 @@ export default {
     },
     methods:{
         async tijiao(){
-            if(!this.$refs.submit_form.validate()){
-                this.$message.error('请填写完整内容')
+            if(this.inputfirst==''||this.inputfirst==null||this.inputfirst==undefined||
+               this.inputsecond==''||this.inputsecond==null||this.inputsecond==undefined
+            ){
+                this.$message.error('请将意见内容填写完整')
                 return false
             }
+
+            this.$loading.show()
+            let tyyjnr = `上述价格已通过${this.inputfirst}年第${this.inputsecond}次重庆市商品住房上市项目行业自律会商会议,予与确认`
+            this.$api.submitData({hdxh:this.$route.query.ywxh,ywbh:this.ywbh,yijian:tyyjnr}).then(res=>{
+                this.$message.success('审核成功')
+                this.showdio = false
                 this.$loading.show()
-                qianziqianzhang(this.ywbh,this.qianzhangobj.addParentFileNum,this.qianzhangobj.keyWord,()=>{
-							this.$loading.show()
-                            this.yjnr = `上述价格已通过${this.inputfirst}年第${this.inputsecond}次重庆市商品住房上市项目行业自律会商会议,予与确认`
-							this.$api.submitData({hdxh:this.$route.query.ywxh,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
-                                this.$message.success('审核成功')
-								this.showdio = false
-                                this.$loading.show()
-                                this.$emit('newInfo')
-							})
-						})
+                this.$emit('newInfo')
+            })
+						
         },
         huitui(){
             //价格会商回退需要一次回退到申请步骤
@@ -168,7 +149,7 @@ export default {
                      return false
                 }
                 this.$loading.show()
-                this.$http.post('/workflow/back',{hdxh:21418,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                this.$http.post('/workflow/back',{hdxh:this.$route.query.ywxh,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                     this.$loading.show()
                     this.showdio = false
                     setTimeout(() => {

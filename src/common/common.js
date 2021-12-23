@@ -2616,7 +2616,9 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 						//调用张永胜接口获取业务签章状态-8.24
 						await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
 							ywbh: ywbh
-						} ).then( async res => {
+						} , {
+							bitload: false
+						}).then( async res => {
 							//判断此业务是否调用过电子签章弹窗 没调用过则res={}
 							//此业务不需要签章 直接提交
 							if ( res.ywsfxyqz == '否' || !res.ywsfxyqz ) {

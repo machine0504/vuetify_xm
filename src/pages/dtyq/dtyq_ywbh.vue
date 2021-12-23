@@ -1342,12 +1342,14 @@ export default {
                 //按照填的字段给幢上添加户
                 let huhaoArrQuery = []
                 this.data.jd_f.zhlist.forEach((zh)=>{
-                    if(zh.hlist.length<=100){
-                        let addnumBer = 100 - zh.hlist.length
-                        huhaoArrQuery.push({
-                        dongId:zh.zhdjdydm.substring(0,23),
-                        num:addnumBer
+                    if(zh.hlist.length<100){
+                            let addnumBer = 100 - zh.hlist.length
+                            huhaoArrQuery.push({
+                            dongId:zh.zhdjdydm.substring(0,23),
+                            num:addnumBer
                         })
+                    }else{
+                        
                     }
                     
                 })
