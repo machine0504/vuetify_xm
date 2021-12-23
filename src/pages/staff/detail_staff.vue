@@ -514,7 +514,10 @@ export default {
 			}
 		},
 		//重新加载输出
-		async reloadHtFn() {
+		async reloadHtFn(hideLoad) {
+			if(hideLoad==void 0){
+				hideLoad = false;
+			}
 			this.htyl = [];
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
 			let ydjd = '已登将登';
@@ -543,7 +546,9 @@ export default {
 							if (count > this.tabArr.length + 2) {
 								clearInterval(timer);
 								this.hiddenLoadFn(false);
-								await this.$loading.hide();
+								if(!hideLoad){
+									await this.$loading.hide();
+								}	
 							}
 						}, 0);
 					}
@@ -687,7 +692,7 @@ export default {
 															await this.saveDataFn();
 															await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 																//更新输出
-																await this.reloadHtFn();
+																await this.reloadHtFn(true);
 																//更新合同
 																this.tabArr.forEach(val => {
 																	if (val.indexOf('tab_htwh') != -1) {
@@ -721,7 +726,7 @@ export default {
 												await this.saveDataFn();
 												await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 													//更新输出
-													await this.reloadHtFn();
+													await this.reloadHtFn(true);
 													//更新合同
 													this.tabArr.forEach(val => {
 														if (val.indexOf('tab_htwh') != -1) {
@@ -799,7 +804,7 @@ export default {
 															await this.saveDataFn();
 															await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 																//更新输出
-																await this.reloadHtFn();
+																await this.reloadHtFn(true);
 																//更新合同
 																this.tabArr.forEach(val => {
 																	if (val.indexOf('tab_htwh') != -1) {
@@ -834,7 +839,7 @@ export default {
 												await this.saveDataFn();
 												await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 													//更新输出
-													await this.reloadHtFn();
+													await this.reloadHtFn(true);
 													//更新合同
 													this.tabArr.forEach(val => {
 														if (val.indexOf('tab_htwh') != -1) {
@@ -845,6 +850,7 @@ export default {
 													});
 													//签名判断
 													await this.verifySignatureFn(async () => {
+														await this.$loading.hide();
 														await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
 															await this.$loading.hide();
 															await this.$confirm('提交成功!', [
