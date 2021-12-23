@@ -13,6 +13,7 @@ export default {
 		queObj = JSON.parse(JSON.stringify(this.$route.query));
         this.bhlogin(queObj)
     },
+	//北海-珠城E登
     methods:{
         async bhlogin(queObj){
             //单点登录
