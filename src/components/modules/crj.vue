@@ -24,7 +24,7 @@
 								  <bit-select :required="canEdit()" label="土地出让金征收品目" :disabled="!canEdit()" returnItem @change="crjPmChange(arguments, crj)" v-model="crj.zjlb" :items="crjPMOpts" itemValue="dicvalue" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								  <bit-input :required="canEdit()" uppercase auto-grow label="土地出让金征收金额" :disabled="!canEdit()" v-model="crj.xzhbqfs" suffix="元"  :rules="formRules.moneyRules"></bit-input>
+								  <bit-input :required="canEdit()" uppercase auto-grow label="土地出让金征收金额" :disabled="!canEdit()" v-model="crj.xzhbqfs" suffix="元"  :rules="canEdit()?formRules.moneyRules:[]"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 								  <bit-select
@@ -39,7 +39,7 @@
 								  	itemValue="zjhm"
 								  	itemText="grqch"
 										returnItem
-								  	:rules="formRules.NOEmpty"
+								  	:rules="canEdit()?formRules.NOEmpty:[]"
 								  ></bit-select>
 								</v-col>
 				      </v-row>

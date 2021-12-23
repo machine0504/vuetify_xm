@@ -524,6 +524,7 @@ const modulesDataFn = async ( data ) => {
 	returnModulesData.yd_ql.dyq = ( data.yd_ql && data.yd_ql.dyq ) ? data.yd_ql.dyq : [ ];
 	returnModulesData.yd_ql.yyq = ( data.yd_ql && data.yd_ql.yyq ) ? data.yd_ql.yyq : [ ];
 	returnModulesData.yd_ql.xzq = ( data.yd_ql && data.yd_ql.xzq ) ? data.yd_ql.xzq : [ ];
+	returnModulesData.hd = {...returnModulesData.hd,...{sm:returnModulesData.hd.sm?returnModulesData.hd.sm:''}};
 	if ( returnModulesData.yd_ql.syq && returnModulesData.yd_ql.syq.length > 0 && returnModulesData.jd_ql.syq && returnModulesData.jd_ql.syq.length > 0 ) {
 		let ydqlcjjg = returnModulesData.yd_ql.syq[ 0 ].cjjg;
 		let jdqlcjjg = returnModulesData.jd_ql.syq[ 0 ].cjjg;
