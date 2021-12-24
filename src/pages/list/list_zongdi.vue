@@ -142,7 +142,7 @@ export default {
             'crhtydjgrq','xmzqs','jzmj','lmdj','pq','sq','jj','gdjt','gy','cbd','lsjndj','zhxqdj','zpsjzbl','sheng','shi','qx'],
             zhuangobjg:['zdxh','xmbh','jsydghxkzh','jsydghxmmc','xmtgm','xmzl','xmzl1','tdhtgphtbh','crhtydkgrq','xmtdcrj',
             'crhtydjgrq','xmzqs','jzmj','lmdj','pq','sq','jj','gdjt','gy','cbd','sfszhjzsd','lsjndj','zhxqdj','zpsjzbl',
-            'tdsyzh','zddjdydm','zl','jdb','ljx','sq1','dz','xz','nz','bz','tdsyqqdfs','zdmj','tdyt','qsrq','zzrq',
+            'tdsyzh','zddjdydm','zl','jdb','ljx','sq1','dz','xz','nz','bz','tdsyqqdfs','qdfs','zdmj','tdyt','qsrq','zzrq',
             'zzs','dkmc','jzzmj','zzmj','zzts','tcwmj','tcwts','jdctcwdmgs','jdctcwdxgs','sm','rjl','sheng','shi','qx'],
 
             datalist:[],
