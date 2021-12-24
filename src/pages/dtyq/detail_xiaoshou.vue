@@ -357,7 +357,6 @@ export default {
 					this.ywxh = res.ywxh;
 					this.ywbh = res.ywbh;
 					this.ywData  =  res
-                    console.log(this.ywData.jd_f.zddjdydm)
 					let zongdimsg =  /^[0-9]{12}[a-zA-Z]{2}[0-9]{5}$/
 					if(!zongdimsg.test(this.ywData.jd_f.zddjdydm.substring(0,19))){
 						this.$confirm('您的宗地登记单元代码格式有误，请联系管理员处理', [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
@@ -443,6 +442,7 @@ export default {
 						this.kaifaqiye.grxx.push(this.dlr)
 					}
 					this.$loading.hide()
+                   
 					reslove()
 				})
 			})
@@ -485,7 +485,8 @@ export default {
                             str: `保存`,
                             color: "#FF9652",
                             fn: async () => {
-                                this.saveFn(()=>{
+                                this.saveFn(async ()=>{
+                                    await this.init()
                                     this.btnTypeFn()
                                 })
                             },
@@ -580,14 +581,12 @@ export default {
 			this.$refs.wuyefuwu.savewuye()
 
 			//修改物业费用
-            await this.$api.saveData(this.ywData).then(async res => {
+            this.$api.saveData(this.ywData).then(async res => {
                 let httpArr = [];
                 if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxHttp){
                     httpArr.push(this.$refs.dyqk.saveYsxkdyxxHttp())
                 }
-                if(this.$refs.zjjg&&this.$refs.zjjg.saveYsxkzjjgHttp){
-                    httpArr.push(this.$refs.zjjg.saveYsxkzjjgHttp())
-                }
+                console.log(httpArr.length)
                 if(httpArr.length>0){
                     this.$http.all(httpArr).then(async resArr=>{
                         if(typeof callback === "function"){
