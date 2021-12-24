@@ -195,6 +195,7 @@ export default {
                 zhdjdydm:'',
                 hlist:[{zl:'房屋虚拟坐落',hdjdydm:''}]
             })
+            this.zongdidaima = this.zongdidaima + 'f'
             let zhuanghao =   await this.$http.post('/generate/getIds',{groundId:this.zongdidaima,num:1})
             this.$loading.show()
             data.jd_f.zddjdydm = this.zongdidaima
@@ -276,6 +277,7 @@ export default {
                 this.$message.error('请输入正确的宗地单元号码')
                 return false
             }
+            this.zongdidaima = this.zongdidaima + 'f'
             let zhuanghao =   await this.$http.post('/generate/getIds',{groundId:this.zongdidaima,num:1})
             this.$loading.show()
             let data = {}
