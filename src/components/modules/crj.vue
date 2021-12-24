@@ -142,10 +142,10 @@ export default {
 	},
   methods: {
     reset() {
-      this.$refs.crj.reset();
+      this.$refs.form_crj.reset();
     },
     validate() {
-      return this.$refs.crj.validate();
+      return this.$refs.form_crj.validate();
     },
     canEdit() {
 			if(this.isStaff == '是' && this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动'){
