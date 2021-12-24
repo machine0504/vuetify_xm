@@ -242,7 +242,7 @@ export default {
             })
             data.jd_f.zhlist[0].hlist = [{zl:'房屋虚拟坐落',hdjdydm:''}]
 
-            let zhuanghao =   await this.$http.post('/generate/getIds',{groundId: data.jd_f.zddjdydm.substring(0,19),num:1})
+            let zhuanghao =   await this.$http.post('/generate/getIds',{groundId: data.jd_f.zddjdydm.substring(0,19)+ 'F',num:1})
             this.$loading.show()
             data.jd_f.zhlist[0].zhdjdydm = zhuanghao[0].dongId
             data.jd_f.zhlist[0].hlist[0].hdjdydm = zhuanghao[0].householdId
