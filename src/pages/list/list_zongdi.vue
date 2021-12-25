@@ -172,12 +172,12 @@ export default {
         },
         //新增宗地
         async addzongdi(){
-            let msg =  /^[0-9]{12}[a-zA-Z]{2}[0-9]{5}$/
+            let msg =  /^[0-9]{12}[A-Z]{2}[0-9]{5}$/
             if(!msg.test(this.zongdidaima)){
                 this.$message.error('请输入正确的宗地单元号码')
                 return false
             }
-           
+            
             this.$loading.show()
             let data = {
                 jd_f:{}
@@ -234,7 +234,12 @@ export default {
                 data.jd_f[item] = datajd_f[item]
             })
             
-            
+            let msg =  /^[0-9]{12}[a-zA-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
+            if(!msg.test(data.jd_f.zddjdydm)){
+                this.$loading.hide()
+                this.$confirm('您的宗地登记单元代码格式有误，请联系管理员处理', [{ text: '知道了' ,onPress:()=>{}},]);
+				return false
+            }
             data.jd_f.zhlist = []
             data.jd_f.zhlist.push({
                 zl:'幢虚拟坐落',
@@ -271,8 +276,7 @@ export default {
         },
         //新增建设项目
         async addnew(){
-           
-            let msg =  /^[0-9]{12}[a-zA-Z]{2}[0-9]{5}$/
+            let msg =  /^[0-9]{12}[A-Z]{2}[0-9]{5}$/
             if(!msg.test(this.zongdidaima)){
                 this.$message.error('请输入正确的宗地单元号码')
                 return false
