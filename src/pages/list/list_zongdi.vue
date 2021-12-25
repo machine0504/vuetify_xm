@@ -234,7 +234,7 @@ export default {
                 data.jd_f[item] = datajd_f[item]
             })
             
-            let msg =  /^[0-9]{12}[a-zA-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
+            let msg =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
             if(!msg.test(data.jd_f.zddjdydm)){
                 this.$loading.hide()
                 this.$confirm('您的宗地登记单元代码格式有误，请联系管理员处理', [{ text: '知道了' ,onPress:()=>{}},]);
