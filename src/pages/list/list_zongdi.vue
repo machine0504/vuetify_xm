@@ -198,7 +198,7 @@ export default {
             this.zongdidaima = this.zongdidaima + 'F'
             let zhuanghao =   await this.$http.post('/generate/getIds',{groundId:this.zongdidaima,num:1})
             this.$loading.show()
-            data.jd_f.zddjdydm = this.zongdidaima
+            //data.jd_f.zddjdydm = this.zongdidaima
             data.jd_f.zhlist[0].zhdjdydm = zhuanghao[0].dongId
             data.jd_f.zhlist[0].hlist[0].hdjdydm = zhuanghao[0].householdId
             this.zongdiobj.forEach(item=>{
@@ -283,7 +283,7 @@ export default {
             let data = {}
             data = await dwgl();
             data.hd = {ywxlxh:21311}
-            data.jd_f.zddjdydm = this.zongdidaima
+            //data.jd_f.zddjdydm = this.zongdidaima
             data.jd_f.zhlist[0].zhdjdydm = zhuanghao[0].dongId
             data.jd_f.zhlist[0].hlist[0].hdjdydm = zhuanghao[0].householdId
             data.ywxh = 21315
