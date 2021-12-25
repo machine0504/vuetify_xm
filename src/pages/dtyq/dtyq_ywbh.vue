@@ -306,6 +306,10 @@ export default {
        this.jiedaoArr= httpinfo[1]
 
        this.data = httpinfo[2]
+       let msgjiaoyan =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
+       if(!msgjiaoyan.test(this.data.jd_f.zddjdydm)){
+            this.$confirm('您的宗地登记单元代码格式有误，请联系管理员处理', [{ text: '知道了' ,onPress:()=>{}},]);
+        }
      
 
        this.qianzhangyi = httpinfo[3]
