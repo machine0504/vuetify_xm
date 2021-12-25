@@ -240,20 +240,20 @@ export default {
                      
 
                      
-                     this.$api.saveData(data).then(async res => {
-                            this.ywbh = res;
+                    //  this.$api.saveData(data).then(async res => {
+                    //         this.ywbh = res;
                          
-                            jsonpostobj[0].ywbh = res
-                            jsonpostobj[1].ywbh = res
-                            //先关联其他业务的文件
-                            this.$loading.show();
-                            this.$http.post('/file/hand/type',jsonpostobj).then(file=>{
-                                this.$bit.router.push('/detailXiaoShou',{ ywbh:  this.ywbh, ywxh: this.$route.query.ywxh });
-                            })
+                    //         jsonpostobj[0].ywbh = res
+                    //         jsonpostobj[1].ywbh = res
+                    //         //先关联其他业务的文件
+                    //         this.$loading.show();
+                    //         this.$http.post('/file/hand/type',jsonpostobj).then(file=>{
+                    //             this.$bit.router.push('/detailXiaoShou',{ ywbh:  this.ywbh, ywxh: this.$route.query.ywxh });
+                    //         })
                             
-                        }).catch(async err => {
-                            this.$loading.hide();
-                        });
+                    //     }).catch(async err => {
+                    //         this.$loading.hide();
+                    //     });
                 }else{
                     console.log(this.expanded)
                     this.$message.error('请先选择对应宗地和幢')
