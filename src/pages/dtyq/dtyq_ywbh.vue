@@ -1216,7 +1216,7 @@ export default {
                     }
                 })
                 if(queryNum>0){
-                    let zhuanghao =   await this.$http.post('/generate/getIds',{groundId: this.data.jd_f.zddjdydm.substring(0,19),num:queryNum})
+                    let zhuanghao =   await this.$http.post('/generate/getIds',{groundId: this.data.jd_f.zddjdydm.substring(0,19)+'F',num:queryNum})
                     let saveNum = 0
                     this.data.jd_f.zhlist.forEach(zh=>{
                         if(zh.zhdjdydm==''||zh.zhdjdydm==null){
@@ -1343,7 +1343,7 @@ export default {
                     }
                 })
                 if(queryNum>0){
-                    let zhuanghao =   await this.$http.post('/generate/getIds',{groundId: this.data.jd_f.zddjdydm.substring(0,19),num:queryNum})
+                    let zhuanghao =   await this.$http.post('/generate/getIds',{groundId: this.data.jd_f.zddjdydm.substring(0,19)+'F',num:queryNum})
                     let saveNum = 0
                     this.data.jd_f.zhlist.forEach(zh=>{
                         if(zh.zhdjdydm==''||zh.zhdjdydm==null){

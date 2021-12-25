@@ -586,7 +586,7 @@ export default {
                 if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxHttp){
                     httpArr.push(this.$refs.dyqk.saveYsxkdyxxHttp())
                 }
-                console.log(httpArr.length)
+                
                 if(httpArr.length>0){
                     this.$http.all(httpArr).then(async resArr=>{
                         if(typeof callback === "function"){
