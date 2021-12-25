@@ -308,7 +308,7 @@ export default {
        this.data = httpinfo[2]
        let msgjiaoyan =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
        if(!msgjiaoyan.test(this.data.jd_f.zddjdydm)){
-            this.$confirm('您的宗地登记单元代码格式有误，请联系管理员处理', [{ text: '知道了' ,onPress:()=>{}},]);
+            this.$confirm('您的数据需要联系系统管理员进一步修正，否则您填写的信息将无法保存成功。', [{ text: '知道了' ,onPress:()=>{}},]);
         }
      
 
