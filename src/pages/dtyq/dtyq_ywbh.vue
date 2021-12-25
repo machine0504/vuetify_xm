@@ -341,17 +341,6 @@ export default {
                 await this.getYwdy(async ()=>{
                     await this.getdayq(async ()=>{
                         await this.getfujian(()=>{
-                            //发现宗地登记单元代码不是标准19位
-                            if(this.ywdy.hddy.sjywmc.indexOf('单位管理')>=0){
-
-                            }else{
-                                let msg =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
-                                if(!msg.test(this.data.jd_f.zddjdydm)){
-                                    this.$loading.hide()
-                                    this.$confirm('您的宗地登记单元代码格式有误，请联系管理员处理', [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
-                                    return false
-                                }
-                            }
                             this.btnTypeFn()
                             this.fileSort()
                         })
@@ -540,6 +529,10 @@ export default {
                         str: `保存`,
                         color: "#FF9652",
                         fn: async () => {
+                            let zongdi = this.testNumberZongdi()
+                            if(zongdi=='错误'){
+                                return false
+                            }
                             this.saveFnTwo()
                         },
                     },
@@ -547,6 +540,10 @@ export default {
                         str: `提交管理部门`,
                         color: "#FF9652",
                         fn: async () => {
+                            let zongdi = this.testNumberZongdi()
+                            if(zongdi=='错误'){
+                                return false
+                            }
                             saveInfo(this.data, this.tabArr);
                             this.submitFnNoSign();
                         },
@@ -563,6 +560,10 @@ export default {
                         str: `保存`,
                         color: "#FF9652",
                         fn: async () => {
+                            let zongdi = this.testNumberZongdi()
+                            if(zongdi=='错误'){
+                                return false
+                            }
                             this.saveFnTwo()
                         },
                     },
@@ -570,6 +571,10 @@ export default {
                         str: `提交业务给签章人员`,
                         color: "#FF9652",
                         fn: async () => {
+                            let zongdi = this.testNumberZongdi()
+                            if(zongdi=='错误'){
+                                return false
+                            }
                             if(!this.$refs.form_dtyq.validate()){
                                 this.dtyqziduan()
                                 return false
@@ -612,6 +617,10 @@ export default {
                             str: `提交管理部门`,
                             color: "#FF9652",
                             fn: async () => {
+                                let zongdi = this.testNumberZongdi()
+                                if(zongdi=='错误'){
+                                    return false
+                                }
                                 if(this.ywdy.hddy.sjywmc=='进度勘察'){
                                     let kancha = ''
                                     this.tabArr.forEach(yq=>{
@@ -1545,6 +1554,22 @@ export default {
 
             })
         },
+
+        testNumberZongdi(){
+              //发现宗地登记单元代码不是标准19位
+                if(this.ywdy.hddy.sjywmc.indexOf('单位管理')>=0){
+                    return '正确'
+                }else{
+                    let msg =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
+                    if(!msg.test(this.data.jd_f.zddjdydm)){
+                        this.$loading.hide()
+                        this.$confirm('您的宗地登记单元代码格式有误，请联系管理员处理', [{ text: '知道了' ,onPress:()=>{}},]);
+                        return '错误'
+                    }else{
+                        return '正确'
+                    }
+                }
+        }
        
         
 	}

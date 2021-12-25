@@ -357,12 +357,6 @@ export default {
 					this.ywxh = res.ywxh;
 					this.ywbh = res.ywbh;
 					this.ywData  =  res
-					let zongdimsg = /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
-					if(!zongdimsg.test(this.ywData.jd_f.zddjdydm)){
-						 this.$loading.hide()
-						this.$confirm('您的宗地登记单元代码格式有误，请联系管理员处理', [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
-						return false
-					}
 					try{
                         this.ywData.jd_f.fpq = this.ywData.jd_f.pq.split('/')[0]
 					    this.ywData.jd_f.zpq = this.ywData.jd_f.pq.split('/')[1]
@@ -487,6 +481,10 @@ export default {
                             color: "#FF9652",
                             fn: async () => {
                                 this.saveFn(async ()=>{
+									let zongdi = this.testNumber()
+									if(zongdi=='错误'){
+										return false
+									}
                                     await this.init()
                                     this.btnTypeFn()
                                 })
@@ -496,6 +494,10 @@ export default {
                             str: `提交业务给签章人员`,
                             color: "#FF9652",
                             fn: async () => {
+								let zongdi = this.testNumber()
+								if(zongdi=='错误'){
+									return false
+								}
                                 this.SubmitQianZhang()
                             },
                         },
@@ -512,7 +514,13 @@ export default {
                 this.btnType = {
                     tip: "请确认以上信息,如实无误!",
                     backFn:'否',
-                    btns:[{str: `提交管理部门`,color: "#FF9652",fn: async () => {this.submitFn()},},]
+                    btns:[{str: `提交管理部门`,color: "#FF9652",fn: async () => {
+						let zongdi = this.testNumber()
+						if(zongdi=='错误'){
+							return false
+						}
+						this.submitFn()},},
+					]
                 }
             }
             this.ifShow = false;
@@ -947,6 +955,18 @@ export default {
             }
 
         },
+
+		//校验宗地登记单元代码
+		testNumber(){
+			let zongdimsg = /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
+			if(!zongdimsg.test(this.ywData.jd_f.zddjdydm)){
+				this.$loading.hide()
+				this.$confirm('您的宗地登记单元代码格式有误，请联系管理员处理', [{ text: '知道了' ,onPress:()=>{}},]);
+				return '错误'
+			}else{
+				return '正确'
+			}
+		}
     }
 }
 </script>
