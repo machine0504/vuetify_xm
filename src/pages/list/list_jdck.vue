@@ -175,6 +175,13 @@ export default {
                     let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
                     jghsobj.jd_gr  =  zongdiobj.jd_gr
                     jghsobj.jd_f  =  zongdiobj.jd_f
+                    //添加宗地代码验证进度勘察
+                    let msg =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
+                    if(!msg.test(jghsobj.jd_f.zddjdydm)){
+                        this.$loading.hide()
+                        this.$confirm('您的宗地登记单元代码格式有误，请联系管理员处理', [{ text: '知道了' ,onPress:()=>{}},]);
+                        return false
+                    }
                     jghsobj.jd_ql  =  zongdiobj.jd_ql
                     jghsobj.jd_f.zhlist = []
                     for(let i =0;i<ywbharr.length;i++){
