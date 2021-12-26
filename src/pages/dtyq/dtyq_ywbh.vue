@@ -306,10 +306,7 @@ export default {
        this.jiedaoArr= httpinfo[1]
 
        this.data = httpinfo[2]
-       let msgjiaoyan =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
-       if(!msgjiaoyan.test(this.data.jd_f.zddjdydm)){
-            this.$confirm('您的宗地登记单元代码格式需核实。', [{ text: '知道了' ,onPress:()=>{}},]);
-        }
+       
      
 
        this.qianzhangyi = httpinfo[3]
@@ -343,6 +340,10 @@ export default {
         init(){
             this.newQianZi(async ()=>{
                 await this.getYwdy(async ()=>{
+                    let msgjiaoyan =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
+                    if(!msgjiaoyan.test(this.data.jd_f.zddjdydm)&&this.ywdy.hddy.sjywmc!='单位管理'){
+                            this.$confirm('您的宗地登记单元代码格式需核实。', [{ text: '知道了' ,onPress:()=>{}},]);
+                    }
                     await this.getdayq(async ()=>{
                         await this.getfujian(()=>{
                             this.btnTypeFn()
@@ -527,29 +528,39 @@ export default {
             if(this.ymms=='项目管理'||this.ymms=='单位管理'){
                 this.btnType = {
                 tip: "请确认以上信息,如实无误!",
-                  backFn:'否',
+                backFn:'否',
                 btns:[
                     {
                         str: `保存`,
                         color: "#FF9652",
                         fn: async () => {
-                            let zongdi = this.testNumberZongdi()
-                            if(zongdi=='错误'){
-                                return false
+                            if(this.ymms=='单位管理'){
+                                 this.saveFnTwo()
+                            }else{
+                                let zongdi = this.testNumberZongdi()
+                                if(zongdi=='错误'){
+                                    return false
+                                }
+                                this.saveFnTwo()
                             }
-                            this.saveFnTwo()
+                            
                         },
                     },
                     {
                         str: `提交管理部门`,
                         color: "#FF9652",
                         fn: async () => {
-                            let zongdi = this.testNumberZongdi()
-                            if(zongdi=='错误'){
-                                return false
+                            if(this.ymms=='单位管理'){
+                                this.submitFnNoSign();
+                            }else{
+                                let zongdi = this.testNumberZongdi()
+                                if(zongdi=='错误'){
+                                    return false
+                                }
+                                saveInfo(this.data, this.tabArr);
+                                this.submitFnNoSign();
                             }
-                            saveInfo(this.data, this.tabArr);
-                            this.submitFnNoSign();
+                            
                         },
                     },
                 ]
