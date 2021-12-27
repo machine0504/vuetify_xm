@@ -602,46 +602,47 @@ export let dateObj ={
 }
 
 export function dataVa(date){
+    return true
     //当前的日期
-    let nowDate =  newDe()
-    let newdate = new Date(nowDate)
+    // let nowDate =  newDe()
+    // let newdate = new Date(nowDate)
     
-    //验证的日期
-    let valDa = new Date(date)
+    // //验证的日期
+    // let valDa = new Date(date)
    
 
-    //先判断是否为补假日期  如果不是补假日期就判断是否为周六周天或者节假日
-    if(bujia.indexOf(newDe(valDa))<0){
-        if(valDa.getDay()==6||valDa.getDay()==0||fangjia.indexOf(newDe(valDa))>=0){
-            return false
-        }
-    }
-    //两个日期之间至少要先间隔一个自然日
-    let riqicha = valDa - newdate 
-    let gongzuori = 0
-    if(riqicha>86400000){
-        //再根据两个日期之间每一个日期去判断
-        for(let i = 1;i<riqicha/86400000;i++){
-            let riqi = new Date(nowDate)
-            riqi.setDate(riqi.getDate()+i);
-            //如果两个日期之间存在一个补假的工作日  则判断可以选择
-            if(bujia.indexOf(valDa)>=0){
-                gongzuori = gongzuori + 1
-                break
-            //如果两个日期之间存在一个日期 不是周六周天以及放假日期
-            }else if(riqi.getDay()!=6&&riqi.getDay()!=0&&fangjia.indexOf(newDe(riqi))<0){
-                gongzuori = gongzuori + 1
-                break
-            }
-        }
-        if(gongzuori>=1){
-            return true
-        }else{
-            return false
-        }
-    }else{
-        return false
-    }
+    // //先判断是否为补假日期  如果不是补假日期就判断是否为周六周天或者节假日
+    // if(bujia.indexOf(newDe(valDa))<0){
+    //     if(valDa.getDay()==6||valDa.getDay()==0||fangjia.indexOf(newDe(valDa))>=0){
+    //         return false
+    //     }
+    // }
+    // //两个日期之间至少要先间隔一个自然日
+    // let riqicha = valDa - newdate 
+    // let gongzuori = 0
+    // if(riqicha>86400000){
+    //     //再根据两个日期之间每一个日期去判断
+    //     for(let i = 1;i<riqicha/86400000;i++){
+    //         let riqi = new Date(nowDate)
+    //         riqi.setDate(riqi.getDate()+i);
+    //         //如果两个日期之间存在一个补假的工作日  则判断可以选择
+    //         if(bujia.indexOf(valDa)>=0){
+    //             gongzuori = gongzuori + 1
+    //             break
+    //         //如果两个日期之间存在一个日期 不是周六周天以及放假日期
+    //         }else if(riqi.getDay()!=6&&riqi.getDay()!=0&&fangjia.indexOf(newDe(riqi))<0){
+    //             gongzuori = gongzuori + 1
+    //             break
+    //         }
+    //     }
+    //     if(gongzuori>=1){
+    //         return true
+    //     }else{
+    //         return false
+    //     }
+    // }else{
+    //     return false
+    // }
 }
 
 

@@ -534,33 +534,23 @@ export default {
                         str: `保存`,
                         color: "#FF9652",
                         fn: async () => {
-                            if(this.ymms=='单位管理'){
-                                 this.saveFnTwo()
-                            }else{
-                                let zongdi = this.testNumberZongdi()
-                                if(zongdi=='错误'){
-                                    return false
-                                }
-                                this.saveFnTwo()
+                            let zongdi = this.testNumberZongdi()
+                            if(zongdi=='错误'){
+                                return false
                             }
-                            
+                            this.saveFnTwo()
                         },
                     },
                     {
                         str: `提交管理部门`,
                         color: "#FF9652",
                         fn: async () => {
-                            if(this.ymms=='单位管理'){
-                                this.submitFnNoSign();
-                            }else{
-                                let zongdi = this.testNumberZongdi()
-                                if(zongdi=='错误'){
-                                    return false
-                                }
-                                saveInfo(this.data, this.tabArr);
-                                this.submitFnNoSign();
+                            let zongdi = this.testNumberZongdi()
+                            if(zongdi=='错误'){
+                                return false
                             }
-                            
+                            saveInfo(this.data, this.tabArr);
+                            this.submitFnNoSign();
                         },
                     },
                 ]
@@ -1234,6 +1224,18 @@ export default {
             saveInfo(this.data, this.tabArr);
         
             if(this.ywdy.hddy.sjywmc.indexOf('项目管理')>=0){
+
+                if(this.data.jd_f.xmzl==''||this.data.jd_f.jsydghxkzh==''
+                   ||this.data.jd_f.xmzl==null||this.data.jd_f.jsydghxkzh==null
+                 ){
+                    this.$confirm('项目页签下,用地规划项目坐落,用地规划许可证号码，不能为空',[
+                        {
+                        text:'知道了',
+                        onPress:async ()=>{}
+                        }
+				    ])
+                    return false
+                }
                 let queryNum = 0
                 this.data.jd_f.zhlist.forEach(zh=>{
                     if(zh.zhdjdydm==''||zh.zhdjdydm==null){
@@ -1265,17 +1267,7 @@ export default {
                 //     return false
                 // }
 
-                // if(this.data.jd_f.jsydghxmmc==''||this.data.jd_f.qx==''||this.data.jd_f.xmzl==''||this.data.jd_f.jsydghxkzh==''
-                //    ||this.data.jd_f.jsydghxmmc==null||this.data.jd_f.qx==null||this.data.jd_f.xmzl==null||this.data.jd_f.jsydghxkzh==null
-                //  ){
-                //     this.$confirm('项目页签下,用地规划项目坐落,用地规划项目名称,区县,用地规划许可证号码，不能为空',[
-                //         {
-                //         text:'知道了',
-                //         onPress:async ()=>{}
-                //         }
-				//     ])
-                //     return false
-                // }
+                
             }
             await this.saveFn(async ()=>{
                 this.$loading.show()

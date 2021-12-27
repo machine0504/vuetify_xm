@@ -141,7 +141,7 @@
 																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="负责人姓名" :rules="formRules.NOEmpty" :disabled="!canEdit" auto-grow clearable v-model="xsfzr.grqch"></bit-input></v-col>
 																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="负责人身份证号码" :rules="formRules.NOEmpty" :disabled="!canEdit" auto-grow clearable v-model="xsfzr.zjhm"></bit-input></v-col>
 																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="负责人电话号码" :rules="formRules.NOEmpty" :disabled="!canEdit" auto-grow clearable v-model="xsfzr.lxdh"></bit-input></v-col>
-															    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-if="xsqy.dwlb=='代销企业'" :rules="formRules.NOEmpty"  v-model="xsfzr.zc" label="房地产执行资格证书号" :disabled="!canEdit" auto-grow clearable ></bit-input></v-col>
+															    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-if="xsqy.dwlb=='代销企业'" :rules="formRules.NOEmpty"  v-model="xsfzr.zc" label="房地产执业资格证书号" :disabled="!canEdit" auto-grow clearable ></bit-input></v-col>
 															    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-if="xsqy.dwlb=='代销企业'" :rules="formRules.NOEmpty" v-model="xsfzr.fzjg" label="注册单位" :disabled="!canEdit" auto-grow clearable ></bit-input></v-col>
 															</v-row>
 														</v-card-text>
