@@ -131,6 +131,7 @@ export default [
 		name: 'detail_xiaoshou',
 		component: () => import('@/pages/dtyq/detail_xiaoshou'),
 		meta: {
+			
 			auth: true
 		}
 	},
@@ -283,6 +284,10 @@ export default [
 		path: '/yewuliucheng',
 		name: 'yewuliucheng',
 		component: ( ) => import( '@/pages/yewuliucheng/yewuliucheng.vue' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
 	},
 	{
 		path: '/queryListInfo',
