@@ -1,8 +1,5 @@
 <template>
 <v-form ref="form_dtyq" lazy-validation >
-    <!-- 渲染时隐藏tabs跳转循环动画 -->
-    <div class='dingge' v-if="dingge"></div>
-
 	<div class="page-zjjg" ref="pageZjjg" v-if="!ifShow">
 		<v-tabs
 			v-model="tab"
@@ -22,7 +19,7 @@
 				<v-tab :href="'#'+yq.yqbt +'tab'"  :key="yq.yqbt+'tab'" :title="yq.yqbt">
 					<span>{{yq.yqbt}}</span>
 				</v-tab>
-				<v-tab-item :value="yq.yqbt+'tab'" :key="yq.yqbt+'tab'">
+				<v-tab-item :eager='true' :value="yq.yqbt+'tab'" :key="yq.yqbt+'tab'">
 					<div class="modules-div" v-if="yq.yqbt!='附件'">
                         <!-- 以下为省市区组件 -->
                         <div class="modules-div" v-if="yq.sm.shengshiqu">
@@ -249,8 +246,7 @@ export default {
             qianZhangObj:{},
 
         
-            jilutab:'',
-
+            
             fujianlist:[],
 
             xiangguanfujian:[],
@@ -258,7 +254,7 @@ export default {
 
             datetestobj:dateObj,
 
-            dingge:true,
+           
 
             //签章签字对象
             qianzhangyi:{},
@@ -663,50 +659,14 @@ export default {
                 }
             }
             this.ifShow = false;
-            setTimeout(() => {
-                let btnHeight = 0
-                if(this.$refs.btn){
-                    btnHeight = this.$refs.btn.$el.offsetHeight ? this.$refs.btn.$el.offsetHeight : 0;
-                }
-                this.$refs.pageZjjg.style.height = `calc(100% - ${140}px)`;
-                this.loadOnceFn();
-            }, 0);
+            this.$loading.hide()
+            if( this.$store.state.appBar.routechange=='/pdf-view'){
+                this.$store.commit("appBar/setRouteChange", '已使用');
+                this.tab = '附件tab'
+            }
             
         },
-        //初始化将tab标签展示一遍防止元素未渲染
-        async loadOnceFn() {
-            this.jilutab =  this.tab
-            if (this.tabArr.length > 0) {
-                let count = this.tabArr.length;
-                let timertttt = setInterval(async () => {
-                    await this.$loading.show();
-                    count--;
-                    try{
-                        this.tab = this.tabArr[count].yqbt+'tab';
-                    }catch(e){
-                        clearInterval(timertttt);
-                        this.dingge = false
-                        await this.$loading.hide();
-                        this.hiddenLoadFn(false);
-                    }
-                    if (count <=0) {
-                        clearInterval(timertttt);
-                        if( this.$store.state.appBar.routechange=='/pdf-view'){
-                            this.$store.commit("appBar/setRouteChange", '已使用');
-                            this.tab = '附件tab'
-                        }else{
-                            this.tab = this.jilutab
-                        }
-                        
-                        this.dingge = false
-                        await this.$loading.hide();
-                        this.hiddenLoadFn(false);
-                    }
-                }, 150);
-            } else {
-                this.hiddenLoadFn(false);
-            }
-        },
+       
         //页签排序
         arrSort(key) {
             return function (value1, value2) {
@@ -1221,6 +1181,8 @@ export default {
         },
         //保存与回显数据
         async saveFnTwo(){
+            this.$loading.show()
+            
             saveInfo(this.data, this.tabArr);
         
             if(this.ywdy.hddy.sjywmc.indexOf('项目管理')>=0){
@@ -1290,7 +1252,7 @@ export default {
                 window.clearTimeout(this.saveTime) 
                 this.saveTime= null
             }
-            this.dingge = true
+            
             this.$loading.show()
             await this.$api.saveData(this.data).then((res) => {
                 this.$message.success('保存成功')
@@ -1301,7 +1263,7 @@ export default {
         },
         //要签字的提交管理部门
         async submitFn() {
-            this.dingge = false
+            
             if(!this.$refs.form_dtyq.validate()){
                 this.dtyqziduan()
                 return false
@@ -1341,7 +1303,7 @@ export default {
         },
         //不需要签字的提交管理部门
         async submitFnNoSign(){
-            this.dingge = false
+            
             if(!this.$refs.form_dtyq.validate()){
                 this.dtyqziduan()
                 return false
@@ -1595,6 +1557,7 @@ export default {
 	z-index: 4;
 	top: 60px;
 	left: 0;
+    height:  calc(100% - 140px)
 }
 .modules-content {
 	width: 100%;
@@ -1665,15 +1628,7 @@ export default {
     align-items: center;
     border-top: 1px solid rgba(0, 0, 0, 0.02);
 }
-.dingge{
-    height: 100%;
-    width: 100%;
-    position: absolute;
-    left: 0px;
-    top:0px;
-    background: #fff;
-    z-index:500;
-}
+
 .bit-required-dtyq{
     color: #ff5252 !important;
     font-weight: 700;
