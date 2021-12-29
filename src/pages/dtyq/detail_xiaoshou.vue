@@ -1,9 +1,5 @@
 <template>
-
     <div>
-        <!-- 渲染时隐藏tabs跳转循环动画 -->
-        <div class='dingge' v-if="dingge"></div>
-
         <div class="page-zjjg" ref="pageZjjg" v-if="!ifShow">
             <v-tabs
                 v-model="tab"
@@ -21,7 +17,7 @@
                 <v-tab href="#tab_yewu"  key="tab_yewu" title="业务">
 					<span>业务</span>
 				</v-tab>
-                <v-tab-item value="tab_yewu" key="tab_yewu">
+                <v-tab-item :eager='true' value="tab_yewu" key="tab_yewu">
                     <div class="modules-content" style="margin-top: 20px;">
                         <v-card outlined>
                             <v-card-text class="pa-2 pb-3 pt-1">
@@ -39,11 +35,11 @@
                 <v-tab href="#tab_qiye"  key="tab_qiye" title="开发企业">
 					<span>开发企业</span>
 				</v-tab>
-                <v-tab-item value="tab_qiye" key="tab_qiye">
+                <v-tab-item  value="tab_qiye" key="tab_qiye">
                     <kaifaqiye :ywbh="ywbh" :canEdit='canEdit' :ywdy="ywdy"  :data="kaifaqiye"  :fr='fr' :dlr='dlr' :fzr='fzr'></kaifaqiye>
                 </v-tab-item>
 
-                 <v-tab href="#tab_xiangmu"  key="tab_xiangmu" title="项目">
+                 <v-tab  href="#tab_xiangmu"  key="tab_xiangmu" title="项目">
 					<span>项目</span>
 				</v-tab>
                 <v-tab-item value="tab_xiangmu" key="tab_xiangmu">
@@ -53,7 +49,7 @@
                 <v-tab href="#tab_zongdi"  key="tab_zongdi" title="宗地">
 					<span>宗地</span>
 				</v-tab>
-                <v-tab-item value="tab_zongdi" key="tab_zongdi">
+                <v-tab-item  value="tab_zongdi" key="tab_zongdi">
                   	<zongdi :ywbh="ywbh" :canEdit='canEdit' :ywdy="ywdy" :data="ywData"></zongdi>
                 </v-tab-item>
 
@@ -67,49 +63,49 @@
                 <v-tab href="#tab_jindu"  key="tab_jindu" title="建设进度情况">
 					<span>建设进度情况</span>
 				</v-tab>
-                <v-tab-item value="tab_jindu" key="tab_jindu">
+                <v-tab-item :eager='true' value="tab_jindu" key="tab_jindu">
                     <jingdu :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :kcr='kcr' :canEdit='canEdit'></jingdu>
                 </v-tab-item>
 
                 <v-tab href="#tab_jiage"  key="tab_jiage" title="价格备案情况">
 					<span>价格备案情况</span>
 				</v-tab>
-                <v-tab-item value="tab_jiage" key="tab_jiage">
+                <v-tab-item :eager='true' value="tab_jiage" key="tab_jiage">
                     <jiagebeian ref="jiagebeian"  :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit'></jiagebeian>
                 </v-tab-item>
 
                  <v-tab href="#tab_fangyuan"  key="tab_fangyuan" title="自留房源">
 					<span>自留房源</span>
 				</v-tab>
-                <v-tab-item value="tab_fangyuan" key="tab_fangyuan">
+                <v-tab-item :eager='true' value="tab_fangyuan" key="tab_fangyuan">
                     <fangyuan :ywbh="ywbh" :canEdit='canEdit' :ywdy="ywdy" :data="ywData"> </fangyuan>
                 </v-tab-item>
 
                 <v-tab href="#tab_xiaoshou"  key="tab_xiaoshou" title="销售方式">
 					<span>销售方式</span>
 				</v-tab>
-                <v-tab-item value="tab_xiaoshou" key="tab_xiaoshou">
+                <v-tab-item :eager='true' value="tab_xiaoshou" key="tab_xiaoshou">
                     <cqxsfa ref="xiaoshou" :zhuangfwlxObj='cafwlxshow' :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
                 </v-tab-item>
 
                 <v-tab href="#tab_diya"  key="tab_diya" title="抵押情况">
 					<span>抵押情况</span>
 				</v-tab>
-                <v-tab-item value="tab_diya" key="tab_diya">
+                <v-tab-item  value="tab_diya" key="tab_diya">
                     <cqdyqk  ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData" :canEdit='canEdit'></cqdyqk>
                 </v-tab-item>
 
                 <v-tab href="#tab_zijin"  key="tab_zijin" title="预售资金监管">
 					<span>预售资金监管</span>
 				</v-tab>
-                <v-tab-item value="tab_zijin" key="tab_zijin">
+                <v-tab-item :eager='true' value="tab_zijin" key="tab_zijin">
                     <zijin  ref="zijin" :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData"></zijin>
                 </v-tab-item>
 
                 <v-tab href="#tab_wuye"  key="tab_wuye" title="物业服务">
 					<span>物业服务</span>
 				</v-tab>
-                <v-tab-item value="tab_wuye" key="tab_wuye">
+                <v-tab-item :eager='true' value="tab_wuye" key="tab_wuye">
                     <wuyefuwu ref='wuyefuwu' :zhuangfwlxObj='cafwlxshow'  :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData" :wyfwqy='wyfwqy' :wybabm='wybabm' :wyxpqy='wyxpqy' ></wuyefuwu>
                 </v-tab-item>
 
@@ -151,7 +147,7 @@
 						</v-card>
                 </v-tab-item>
                 
-                <v-tab href="#tab_fujian"  key="tab_fujian" title="附件">
+                <v-tab href="#tab_fujian" :eager='true'  key="tab_fujian" title="附件">
 					<span>附件</span>
 				</v-tab>
                 <v-tab-item value="tab_fujian" key="tab_fujian">
@@ -173,8 +169,8 @@
                 
             </v-tabs>
             <div v-if="ywdy.hddy.hdwzh == '首活动'">
-                <bit-tip :tip="btnType.tip" center></bit-tip>
-                <div class='btn-box'>
+                <bit-tip tip="请确认以上信息,如实无误" center></bit-tip>
+                <div class='btn-box' v-if='qianZhangObj.status'>
                     <v-btn v-for="(btn, index) in btnType.btns"  
                     :key="'index_btn'+index"
                     class="bit-button mx-2" 
@@ -183,6 +179,11 @@
                         {{ btn.str }}
                     </v-btn>
                 </div>
+				<div v-else class='btn-box'>
+					<v-btn   class="bit-button mx-2"  x-large min-width="90" dark color="#FF9652">
+                        正在加载相关数据
+                    </v-btn>
+				</div>
         </div>
         </div>
         <!-- 按钮 -->
@@ -218,7 +219,7 @@ export default {
     components: {kaifaqiye ,xiangmu,zongdi,zhuang,jingdu,jiagebeian,fangyuan,cqxsfa,cqdyqk,zijin,wuyefuwu,upLoad,xuanfukuang},
     data(){
         return {
-            dingge:true,
+            
             ifShow: true,
             
             tab:{},
@@ -331,22 +332,27 @@ export default {
 		}catch(e){
             
 		}
-
+        
         await this.getYwdy()
         await this.getDanwei()
         
-        await this.newQianZi(async ()=>{
-            await this.init()
-            let msgjiaoyan =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
-			if(!msgjiaoyan.test(this.ywData.jd_f.zddjdydm)){
-				this.$confirm('您的宗地登记单元代码格式需核实', [{ text: '知道了' ,onPress:()=>{}},]);
-			}
-            this.btnTypeFn()
-            this.getfujian()
+		if(this.ywdy.hddy.hdwzh == '首活动'){
+            this.newQianZi(async ()=>{
+                this.btnTypeFn()
+		    })
+		}
+        
+		await this.init()
+		let msgjiaoyan =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
+		if(!msgjiaoyan.test(this.ywData.jd_f.zddjdydm)){
+			this.$confirm('您的宗地登记单元代码格式需核实', [{ text: '知道了' ,onPress:()=>{}},]);
+		}
+		this.getfujian()
+		if(this.ywdy.hddy.hdwzh == '首活动'){
             this.getjghsfujian()
-            this.fileSort()
-			
-		})
+		}
+		
+		this.fileSort()
     },
 
     methods:{
@@ -355,6 +361,7 @@ export default {
 			//先获取业务定义
 			return new Promise((reslove,reject)=>{
 				this.$loading.show()
+				this.ifShow = true
 				//再获取详情
 				this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
 					this.ywxh = res.ywxh;
@@ -439,8 +446,15 @@ export default {
 					if(!showdlr){
 						this.kaifaqiye.grxx.push(this.dlr)
 					}
+					
+                    this.ifShow = false;
+					let newdate = new Date()
+		            console.log(newdate)
+					if( this.$store.state.appBar.routechange=='/pdf-view'){
+						this.$store.commit("appBar/setRouteChange", '已使用');
+						this.tab = 'tab_fujian'
+					}
 					this.$loading.hide()
-                   
 					reslove()
 				})
 			})
@@ -489,7 +503,6 @@ export default {
 										return false
 									}
                                     await this.init()
-                                    this.btnTypeFn()
                                 })
                             },
                         },
@@ -526,46 +539,15 @@ export default {
 					]
                 }
             }
-            this.ifShow = false;
-            setTimeout(() => {
-                this.loadOnceFn();
-            }, 0);
+           
         },
-         //初始化将tab标签展示一遍防止元素未渲染
-        async loadOnceFn() {
-            this.jilutab =  this.tab
-            if (this.tabArr.length > 0) {
-                let count = this.tabArr.length;
-                let timertttt = setInterval(async () => {
-                    await this.$loading.show();
-                    count--;
-                   
-                    this.tab = this.tabArr[count];
-                   
-                    if (count <=0) {
-                        clearInterval(timertttt);
-                        if( this.$store.state.appBar.routechange=='/pdf-view'){
-                            this.$store.commit("appBar/setRouteChange", '已使用');
-                            this.tab = 'tab_fujian'
-                        }else{
-                            this.tab = this.jilutab
-                        }
-                        
-                        this.dingge = false
-                        await this.$loading.hide();
-                        this.hiddenLoadFn(false);
-                    }
-                }, 150);
-            } else {
-                this.hiddenLoadFn(false);
-            }
-        },
+       
         
         //保存与回显数据
         async saveFn(callback){
 			//传回调是为了提交管理部门时先执行保存方法
 			 this.$loading.show()
-			 this.dingge = true
+			 
 			 this.ifShow = true
 			 //判断是否存在以下三中企业
 			 let dw = ''
@@ -604,7 +586,6 @@ export default {
                         if(typeof callback === "function"){
                             callback()
                         }else{
-                            this.ifShow = true
                             this.init()
                         }
                     }).catch(async err=>{
@@ -614,7 +595,6 @@ export default {
                     if(typeof callback === "function"){
                         callback()
                     }else{
-                        this.ifShow = true
                         this.init()
                     }
                 }				
@@ -654,7 +634,6 @@ export default {
 			
 			this.$loading.show()
 			this.saveFn(()=>{
-                this.dingge = false
                 this.ifShow = false
 				this.submitFn()
 			})
@@ -890,7 +869,7 @@ export default {
 				await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
 				await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
 				}
-					}
+			}
 			this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
 			if(callback){
 			    callback()
@@ -1056,15 +1035,7 @@ export default {
     align-items: center;
     border-top: 1px solid rgba(0, 0, 0, 0.02);
 }
-.dingge{
-    height: 150%;
-    width: 100%;
-    position: absolute;
-    left: 0px;
-    top:0px;
-    background: #fff;
-    z-index:900;
-}
+
 .bit-required-dtyq{
     color: #ff5252 !important;
     font-weight: 700;
