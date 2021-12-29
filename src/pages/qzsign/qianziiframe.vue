@@ -104,7 +104,7 @@ export default {
            let qianziArr = res.signUrlData
            this.listData = res.signUrlData
            qianziArr.forEach(item=>{
-			   this.canyuren = this.canyuren + ',' + item.userName
+			   this.canyuren = this.canyuren + ' ' + item.userName
                if(item.userNumber == this.grInfo.zjhm){
                    this.href  =  item.signUrl
                    this.isLoad = false

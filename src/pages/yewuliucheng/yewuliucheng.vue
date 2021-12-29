@@ -458,6 +458,7 @@
     //业务日志
     goYwrz(item) {
         this.$router.push(`/process?ywxh=${this.$route.query.ywxh}&ywbh=${item.ywbh}`)
+
     },
 
     //打开审批对话框，数据预处理

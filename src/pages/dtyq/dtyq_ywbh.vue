@@ -1,8 +1,5 @@
 <template>
 <v-form ref="form_dtyq" lazy-validation >
-    <!-- 渲染时隐藏tabs跳转循环动画 -->
-    <div class='dingge' v-if="dingge"></div>
-
 	<div class="page-zjjg" ref="pageZjjg" v-if="!ifShow">
 		<v-tabs
 			v-model="tab"
@@ -22,7 +19,7 @@
 				<v-tab :href="'#'+yq.yqbt +'tab'"  :key="yq.yqbt+'tab'" :title="yq.yqbt">
 					<span>{{yq.yqbt}}</span>
 				</v-tab>
-				<v-tab-item :value="yq.yqbt+'tab'" :key="yq.yqbt+'tab'">
+				<v-tab-item :eager='true' :value="yq.yqbt+'tab'" :key="yq.yqbt+'tab'">
 					<div class="modules-div" v-if="yq.yqbt!='附件'">
                         <!-- 以下为省市区组件 -->
                         <div class="modules-div" v-if="yq.sm.shengshiqu">
@@ -249,8 +246,7 @@ export default {
             qianZhangObj:{},
 
         
-            jilutab:'',
-
+            
             fujianlist:[],
 
             xiangguanfujian:[],
@@ -258,7 +254,7 @@ export default {
 
             datetestobj:dateObj,
 
-            dingge:true,
+           
 
             //签章签字对象
             qianzhangyi:{},
@@ -306,6 +302,7 @@ export default {
        this.jiedaoArr= httpinfo[1]
 
        this.data = httpinfo[2]
+       
      
 
        this.qianzhangyi = httpinfo[3]
@@ -339,18 +336,12 @@ export default {
         init(){
             this.newQianZi(async ()=>{
                 await this.getYwdy(async ()=>{
+                    let msgjiaoyan =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
+                    if(!msgjiaoyan.test(this.data.jd_f.zddjdydm)&&this.ywdy.hddy.sjywmc!='单位管理'){
+                            this.$confirm('您的宗地登记单元代码格式需核实。', [{ text: '知道了' ,onPress:()=>{}},]);
+                    }
                     await this.getdayq(async ()=>{
                         await this.getfujian(()=>{
-                            //发现宗地登记单元代码不是标准19位
-                            if(this.ywdy.hddy.sjywmc.indexOf('单位管理')>=0){
-
-                            }else{
-                                let msg =  /^[0-9]{12}[a-zA-Z]{2}[0-9]{5}$/
-                                if(!msg.test(this.data.jd_f.zddjdydm.substring(0,19))){
-                                    this.$confirm('您的宗地登记单元代码格式有误，请联系管理员处理', [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
-                                    return false
-                                }
-                            }
                             this.btnTypeFn()
                             this.fileSort()
                         })
@@ -533,12 +524,16 @@ export default {
             if(this.ymms=='项目管理'||this.ymms=='单位管理'){
                 this.btnType = {
                 tip: "请确认以上信息,如实无误!",
-                  backFn:'否',
+                backFn:'否',
                 btns:[
                     {
                         str: `保存`,
                         color: "#FF9652",
                         fn: async () => {
+                            let zongdi = this.testNumberZongdi()
+                            if(zongdi=='错误'){
+                                return false
+                            }
                             this.saveFnTwo()
                         },
                     },
@@ -546,6 +541,10 @@ export default {
                         str: `提交管理部门`,
                         color: "#FF9652",
                         fn: async () => {
+                            let zongdi = this.testNumberZongdi()
+                            if(zongdi=='错误'){
+                                return false
+                            }
                             saveInfo(this.data, this.tabArr);
                             this.submitFnNoSign();
                         },
@@ -562,6 +561,10 @@ export default {
                         str: `保存`,
                         color: "#FF9652",
                         fn: async () => {
+                            let zongdi = this.testNumberZongdi()
+                            if(zongdi=='错误'){
+                                return false
+                            }
                             this.saveFnTwo()
                         },
                     },
@@ -569,6 +572,10 @@ export default {
                         str: `提交业务给签章人员`,
                         color: "#FF9652",
                         fn: async () => {
+                            let zongdi = this.testNumberZongdi()
+                            if(zongdi=='错误'){
+                                return false
+                            }
                             if(!this.$refs.form_dtyq.validate()){
                                 this.dtyqziduan()
                                 return false
@@ -611,6 +618,10 @@ export default {
                             str: `提交管理部门`,
                             color: "#FF9652",
                             fn: async () => {
+                                let zongdi = this.testNumberZongdi()
+                                if(zongdi=='错误'){
+                                    return false
+                                }
                                 if(this.ywdy.hddy.sjywmc=='进度勘察'){
                                     let kancha = ''
                                     this.tabArr.forEach(yq=>{
@@ -648,50 +659,14 @@ export default {
                 }
             }
             this.ifShow = false;
-            setTimeout(() => {
-                let btnHeight = 0
-                if(this.$refs.btn){
-                    btnHeight = this.$refs.btn.$el.offsetHeight ? this.$refs.btn.$el.offsetHeight : 0;
-                }
-                this.$refs.pageZjjg.style.height = `calc(100% - ${140}px)`;
-                this.loadOnceFn();
-            }, 0);
+            this.$loading.hide()
+            if( this.$store.state.appBar.routechange=='/pdf-view'){
+                this.$store.commit("appBar/setRouteChange", '已使用');
+                this.tab = '附件tab'
+            }
             
         },
-        //初始化将tab标签展示一遍防止元素未渲染
-        async loadOnceFn() {
-            this.jilutab =  this.tab
-            if (this.tabArr.length > 0) {
-                let count = this.tabArr.length;
-                let timertttt = setInterval(async () => {
-                    await this.$loading.show();
-                    count--;
-                    try{
-                        this.tab = this.tabArr[count].yqbt+'tab';
-                    }catch(e){
-                        clearInterval(timertttt);
-                        this.dingge = false
-                        await this.$loading.hide();
-                        this.hiddenLoadFn(false);
-                    }
-                    if (count <=0) {
-                        clearInterval(timertttt);
-                        if( this.$store.state.appBar.routechange=='/pdf-view'){
-                            this.$store.commit("appBar/setRouteChange", '已使用');
-                            this.tab = '附件tab'
-                        }else{
-                            this.tab = this.jilutab
-                        }
-                        
-                        this.dingge = false
-                        await this.$loading.hide();
-                        this.hiddenLoadFn(false);
-                    }
-                }, 150);
-            } else {
-                this.hiddenLoadFn(false);
-            }
-        },
+       
         //页签排序
         arrSort(key) {
             return function (value1, value2) {
@@ -1206,9 +1181,23 @@ export default {
         },
         //保存与回显数据
         async saveFnTwo(){
+            this.$loading.show()
+            
             saveInfo(this.data, this.tabArr);
         
             if(this.ywdy.hddy.sjywmc.indexOf('项目管理')>=0){
+
+                if(this.data.jd_f.xmzl==''||this.data.jd_f.jsydghxkzh==''
+                   ||this.data.jd_f.xmzl==null||this.data.jd_f.jsydghxkzh==null
+                 ){
+                    this.$confirm('项目页签下,用地规划项目坐落,用地规划许可证号码，不能为空',[
+                        {
+                        text:'知道了',
+                        onPress:async ()=>{}
+                        }
+				    ])
+                    return false
+                }
                 let queryNum = 0
                 this.data.jd_f.zhlist.forEach(zh=>{
                     if(zh.zhdjdydm==''||zh.zhdjdydm==null){
@@ -1216,7 +1205,8 @@ export default {
                     }
                 })
                 if(queryNum>0){
-                    let zhuanghao =   await this.$http.post('/generate/getIds',{groundId: this.data.jd_f.zddjdydm.substring(0,19),num:queryNum})
+                    let zhuanghaodata =  await this.$http.post('/generate/getIds',{groundId: this.data.jd_f.zddjdydm.substring(0,19)+'F',num:queryNum})
+                    let zhuanghao =  zhuanghaodata.data
                     let saveNum = 0
                     this.data.jd_f.zhlist.forEach(zh=>{
                         if(zh.zhdjdydm==''||zh.zhdjdydm==null){
@@ -1239,17 +1229,7 @@ export default {
                 //     return false
                 // }
 
-                // if(this.data.jd_f.jsydghxmmc==''||this.data.jd_f.qx==''||this.data.jd_f.xmzl==''||this.data.jd_f.jsydghxkzh==''
-                //    ||this.data.jd_f.jsydghxmmc==null||this.data.jd_f.qx==null||this.data.jd_f.xmzl==null||this.data.jd_f.jsydghxkzh==null
-                //  ){
-                //     this.$confirm('项目页签下,用地规划项目坐落,用地规划项目名称,区县,用地规划许可证号码，不能为空',[
-                //         {
-                //         text:'知道了',
-                //         onPress:async ()=>{}
-                //         }
-				//     ])
-                //     return false
-                // }
+                
             }
             await this.saveFn(async ()=>{
                 this.$loading.show()
@@ -1272,7 +1252,7 @@ export default {
                 window.clearTimeout(this.saveTime) 
                 this.saveTime= null
             }
-            this.dingge = true
+            
             this.$loading.show()
             await this.$api.saveData(this.data).then((res) => {
                 this.$message.success('保存成功')
@@ -1283,7 +1263,7 @@ export default {
         },
         //要签字的提交管理部门
         async submitFn() {
-            this.dingge = false
+            
             if(!this.$refs.form_dtyq.validate()){
                 this.dtyqziduan()
                 return false
@@ -1323,7 +1303,7 @@ export default {
         },
         //不需要签字的提交管理部门
         async submitFnNoSign(){
-            this.dingge = false
+            
             if(!this.$refs.form_dtyq.validate()){
                 this.dtyqziduan()
                 return false
@@ -1343,7 +1323,8 @@ export default {
                     }
                 })
                 if(queryNum>0){
-                    let zhuanghao =   await this.$http.post('/generate/getIds',{groundId: this.data.jd_f.zddjdydm.substring(0,19),num:queryNum})
+                   let zhuanghaodata =  await this.$http.post('/generate/getIds',{groundId: this.data.jd_f.zddjdydm.substring(0,19)+'F',num:queryNum})
+                    let zhuanghao =  zhuanghaodata.data
                     let saveNum = 0
                     this.data.jd_f.zhlist.forEach(zh=>{
                         if(zh.zhdjdydm==''||zh.zhdjdydm==null){
@@ -1544,6 +1525,22 @@ export default {
 
             })
         },
+
+        testNumberZongdi(){
+              //发现宗地登记单元代码不是标准19位
+                if(this.ywdy.hddy.sjywmc.indexOf('单位管理')>=0){
+                    return '正确'
+                }else{
+                    let msg =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
+                    if(!msg.test(this.data.jd_f.zddjdydm)){
+                        this.$loading.hide()
+                        this.$confirm('您的宗地登记单元代码格式需核实。', [{ text: '知道了' ,onPress:()=>{}},]);
+                        return '错误'
+                    }else{
+                        return '正确'
+                    }
+                }
+        }
        
         
 	}
@@ -1560,6 +1557,7 @@ export default {
 	z-index: 4;
 	top: 60px;
 	left: 0;
+    height:  calc(100% - 140px)
 }
 .modules-content {
 	width: 100%;
@@ -1630,15 +1628,7 @@ export default {
     align-items: center;
     border-top: 1px solid rgba(0, 0, 0, 0.02);
 }
-.dingge{
-    height: 100%;
-    width: 100%;
-    position: absolute;
-    left: 0px;
-    top:0px;
-    background: #fff;
-    z-index:500;
-}
+
 .bit-required-dtyq{
     color: #ff5252 !important;
     font-weight: 700;

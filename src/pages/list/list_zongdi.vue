@@ -142,7 +142,7 @@ export default {
             'crhtydjgrq','xmzqs','jzmj','lmdj','pq','sq','jj','gdjt','gy','cbd','lsjndj','zhxqdj','zpsjzbl','sheng','shi','qx'],
             zhuangobjg:['zdxh','xmbh','jsydghxkzh','jsydghxmmc','xmtgm','xmzl','xmzl1','tdhtgphtbh','crhtydkgrq','xmtdcrj',
             'crhtydjgrq','xmzqs','jzmj','lmdj','pq','sq','jj','gdjt','gy','cbd','sfszhjzsd','lsjndj','zhxqdj','zpsjzbl',
-            'tdsyzh','zddjdydm','zl','jdb','ljx','sq1','dz','xz','nz','bz','tdsyqqdfs','zdmj','tdyt','qsrq','zzrq',
+            'tdsyzh','zddjdydm','zl','jdb','ljx','sq1','dz','xz','nz','bz','tdsyqqdfs','qdfs','zdmj','tdyt','qsrq','zzrq',
             'zzs','dkmc','jzzmj','zzmj','zzts','tcwmj','tcwts','jdctcwdmgs','jdctcwdxgs','sm','rjl','sheng','shi','qx'],
 
             datalist:[],
@@ -172,12 +172,12 @@ export default {
         },
         //新增宗地
         async addzongdi(){
-            let msg =  /^[0-9]{12}[a-zA-Z]{2}[0-9]{5}$/
+            let msg =  /^[0-9]{12}[A-Z]{2}[0-9]{5}$/
             if(!msg.test(this.zongdidaima)){
                 this.$message.error('请输入正确的宗地单元号码')
                 return false
             }
-           
+            
             this.$loading.show()
             let data = {
                 jd_f:{}
@@ -195,9 +195,12 @@ export default {
                 zhdjdydm:'',
                 hlist:[{zl:'房屋虚拟坐落',hdjdydm:''}]
             })
-            let zhuanghao =   await this.$http.post('/generate/getIds',{groundId:this.zongdidaima,num:1})
+            
+            let chuanshuzongdi = this.zongdidaima + 'F'
+            let zhuanghaodata = await this.$http.post('/generate/getIds',{groundId:chuanshuzongdi,num:1})
+            let zhuanghao = zhuanghaodata.data
             this.$loading.show()
-            data.jd_f.zddjdydm = this.zongdidaima
+            //data.jd_f.zddjdydm = this.zongdidaima
             data.jd_f.zhlist[0].zhdjdydm = zhuanghao[0].dongId
             data.jd_f.zhlist[0].hlist[0].hdjdydm = zhuanghao[0].householdId
             this.zongdiobj.forEach(item=>{
@@ -233,7 +236,12 @@ export default {
                 data.jd_f[item] = datajd_f[item]
             })
             
-            
+            let msg =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
+            if(!msg.test(data.jd_f.zddjdydm)){
+                this.$loading.hide()
+                this.$confirm('您的宗地登记单元代码格式需核实。', [{ text: '知道了' ,onPress:()=>{}},]);
+				return false
+            }
             data.jd_f.zhlist = []
             data.jd_f.zhlist.push({
                 zl:'幢虚拟坐落',
@@ -241,7 +249,8 @@ export default {
             })
             data.jd_f.zhlist[0].hlist = [{zl:'房屋虚拟坐落',hdjdydm:''}]
 
-            let zhuanghao =   await this.$http.post('/generate/getIds',{groundId: data.jd_f.zddjdydm.substring(0,19),num:1})
+            let zhuanghaodata = await this.$http.post('/generate/getIds',{groundId:data.jd_f.zddjdydm.substring(0,19)+'F',num:1})
+            let zhuanghao = zhuanghaodata.data
             this.$loading.show()
             data.jd_f.zhlist[0].zhdjdydm = zhuanghao[0].dongId
             data.jd_f.zhlist[0].hlist[0].hdjdydm = zhuanghao[0].householdId
@@ -270,18 +279,20 @@ export default {
         },
         //新增建设项目
         async addnew(){
-           
-            let msg =  /^[0-9]{12}[a-zA-Z]{2}[0-9]{5}$/
+            let msg =  /^[0-9]{12}[A-Z]{2}[0-9]{5}$/
             if(!msg.test(this.zongdidaima)){
                 this.$message.error('请输入正确的宗地单元号码')
                 return false
             }
-            let zhuanghao =   await this.$http.post('/generate/getIds',{groundId:this.zongdidaima,num:1})
+          
+            let chuanshuzongdi = this.zongdidaima + 'F'
+            let zhuanghaodata = await this.$http.post('/generate/getIds',{groundId:chuanshuzongdi,num:1})
+            let zhuanghao = zhuanghaodata.data
             this.$loading.show()
             let data = {}
             data = await dwgl();
             data.hd = {ywxlxh:21311}
-            data.jd_f.zddjdydm = this.zongdidaima
+            //data.jd_f.zddjdydm = this.zongdidaima
             data.jd_f.zhlist[0].zhdjdydm = zhuanghao[0].dongId
             data.jd_f.zhlist[0].hlist[0].hdjdydm = zhuanghao[0].householdId
             data.ywxh = 21315

@@ -148,7 +148,12 @@ export let queryInfo =(data,listdata)=>{
                 fz.ziduanList.forEach(ziduan=>{
                     if(ziduan.zdywmc=='zddjdydm'){
                         console.log(data.jd_f[ziduan.zdywmc])
-                        ziduan.modelVal = data.jd_f[ziduan.zdywmc].substring(0,19)
+                        try{
+                            ziduan.modelVal = data.jd_f[ziduan.zdywmc].substring(0,19)
+                        }catch{
+                            ziduan.modelVal =  data.jd_f[ziduan.zdywmc]
+                        }
+                      
                     }else{
                         ziduan.modelVal = data.jd_f[ziduan.zdywmc]
                     }
@@ -597,6 +602,7 @@ export let dateObj ={
 }
 
 export function dataVa(date){
+    
     //当前的日期
     let nowDate =  newDe()
     let newdate = new Date(nowDate)
