@@ -602,6 +602,7 @@ export let dateObj ={
 }
 
 export function dataVa(date){
+    
     //当前的日期
     let nowDate =  newDe()
     let newdate = new Date(nowDate)
