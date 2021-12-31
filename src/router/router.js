@@ -157,6 +157,8 @@ router.beforeEach(async (to, from, next)=>{
 	if(document.querySelector('.bit-popPanel')&&document.querySelector('.bit-popPanel').remove){
 		document.querySelector('.bit-popPanel').remove();
 	}
+
+	
 	//index 一级页面 其他二级
 	if(to.path.indexOf('/index') ==0){
 		await store.commit('appBar/set', {
@@ -183,9 +185,13 @@ router.beforeEach(async (to, from, next)=>{
 		
 	}
 	
-
+    //添加校验权限
+	let quanxian =  await Vue.prototype.$http.post('/qx/canUsePage', { hddyymxh: to.path.split('/')[1]})
 	//已登录 放行  未登录 跳往登录 合同路由有nologin 放行
-	if(to.query.tlxx_previewImg){
+	if(!quanxian){
+        Vue.prototype.$message.error('您没有该项业务的相关信息')
+		this.$loading.hide()
+	}else if(to.query.tlxx_previewImg){
 		console.log('铜陵一体机查看合同,放行')
 		next();
 	}else if(to.path == '/dfqgovlogin'){
