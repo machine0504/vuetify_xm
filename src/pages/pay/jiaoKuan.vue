@@ -33,7 +33,7 @@
 						<template v-slot:item.btns="{ item }">
 							<!-- 历史记录 单位/个人 -->
 							<template v-if="item.shuifeizt == 0">
-								<v-btn :disabled="item.jiaoKuanFlag&&(item.jiaoKuanFlag1||item.jiaoKuanFlag=='1')" class="ml-1 l0" color="primary" @click="goJiaoKuan(item)">
+								<v-btn :disabled="item.jiaoKuanFlag&&(item.jiaoKuanFlag==1||item.jiaoKuanFlag=='1')" class="ml-1 l0" color="primary" @click="goJiaoKuan(item)">
 									交款
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 								</v-btn>
@@ -140,7 +140,7 @@ export default {
 		},
 		//流程进度
 		goJiaoKuan(item) {
-			if(item.jiaoKuanFlag&&(item.jiaoKuanFlag1||item.jiaoKuanFlag=='1')){
+			if(item.jiaoKuanFlag&&(item.jiaoKuanFlag==1||item.jiaoKuanFlag=='1')){
 				return false
 			}
 			if(window.baseConfig.versionType.indexOf('连云港')!=-1){
