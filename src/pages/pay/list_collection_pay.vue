@@ -57,7 +57,7 @@
 				>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goJiaoKuan(item)">
+					<v-btn :disabled="item.jiaoKuanFlag&&(item.jiaoKuanFlag1||item.jiaoKuanFlag=='1')"  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goJiaoKuan(item)">
 						交款
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
@@ -245,6 +245,7 @@ export default {
 			let url = '/bms/search/pageSfzjPayInfoEs';
 			let getListData = {...this.tablePageData,query:this.searchData.keyword};
 			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
+
 				if(this.tablePageData.currPageNo==1){
 					this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				}else{
@@ -257,6 +258,9 @@ export default {
 		},
 		//交款
 		goJiaoKuan(item) {
+			if(item.jiaoKuanFlag&&(item.jiaoKuanFlag1||item.jiaoKuanFlag=='1')){
+				return false
+			}
 			if(window.baseConfig.versionType.indexOf('连云港')!=-1){
 				this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywxh});//连云港
 			}else{
