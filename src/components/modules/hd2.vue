@@ -45,10 +45,10 @@
                 <template v-if="ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1||ywdy.hddy.hdbgdnr.indexOf('更内容') != -1)">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <template v-if="isStaff==='是'&&$bitconfig.showWY()">
-                      <bit-input-2 :disabled="!canEdit()" :required="canEdit()" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="万元" :rules="canEdit()?nsdjRules():[]"></bit-input-2>
+                      <bit-input-2 :disabled="!canEdit('cjjg')" :required="canEdit('cjjg')" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="万元" :rules="canEdit()?nsdjRules():[]"></bit-input-2>
 										</template>
                     <template v-else>
-                      <bit-input :disabled="!canEdit()" :required="canEdit()" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="元" :rules="canEdit()?nsdjRules():[]"></bit-input>
+                      <bit-input :disabled="!canEdit('cjjg')" :required="canEdit('cjjg')" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="元" :rules="canEdit()?nsdjRules():[]"></bit-input>
                     </template>
                   </v-col>
                   <template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
@@ -166,6 +166,7 @@ export default {
       formRules,
       fkfsData: [],
       nameExit,
+			editZdArr:['cjjg'],
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       isMiddleman: this.$bit.isMiddlemanFn(this.data, this.ywdy.hddy),
       isStaff: this.$bit.isStaffFn(this.data, this.ywdy.hddy),
@@ -188,10 +189,20 @@ export default {
     validate() {
       return this.$refs.form_hd2.validate();
     },
-    canEdit() {
+    canEdit(zd) {
       if (this.data.hd.type == 'revoke') {
         return false;
-      } else if (this.ywdy.hddy.hdczqllb === '限制权') {
+      }else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('更内容') != -1){
+				if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是'&& this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
+				  if(zd&&this.editZdArr.indexOf(zd)!=-1){
+						return true;
+					}else{
+						return false;
+					}
+				} else {
+				  return false;
+				}
+			} else if (this.ywdy.hddy.hdczqllb === '限制权') {
         if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
           return true;
         } else {
