@@ -891,9 +891,9 @@ export default {
 				let fillGR = this.autofill.split('_')[0];
 				let fillQL = this.autofill.split('_')[1];
 				if(fillGR == 'jd'){
-					//注销 更内容业务不能添加人
-					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1||this.ywdy.hddy.sjywmc.indexOf('更内容')!=-1){
-						console.log('注销 更内容不添加将登')
+					//注销业务不能添加人
+					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+						console.log('注销不添加将登')
 					}else{
 						if(this.$bit.isJDFn(returnData,this.ywdy.hddy)=='否'){
 							console.log('添加将登')
