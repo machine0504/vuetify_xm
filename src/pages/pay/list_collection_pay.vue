@@ -57,7 +57,7 @@
 				>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<v-btn :disabled="!(item.jiaoKuanFlag&&(item.jiaoKuanFlag==0||item.jiaoKuanFlag=='0'))"  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goJiaoKuan(item)">
+					<v-btn :disabled="!(item.jiaoKuanFlag&&(item.jiaoKuanFlag==1||item.jiaoKuanFlag=='1'))"  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goJiaoKuan(item)">
 						交款
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>

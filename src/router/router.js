@@ -194,6 +194,8 @@ router.beforeEach(async (to, from, next)=>{
 		if(!quanxian){
             Vue.prototype.$message.error('您无相关权限')
 			Vue.prototype.$loading.hide()
+		}else{
+			next()
 		}
 	}
 	else if(to.path == '/dfqgovlogin'){
