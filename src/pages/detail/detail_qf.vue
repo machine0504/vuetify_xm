@@ -489,20 +489,14 @@ export default {
 			if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 				await this.$api.getSSYWBH({ywbh:this.ywbh}).then(async res=>{
 					this.ssywData = res;
-					if(this.ssywData!=''&&this.ssywData!=null&&this.ssywData!=undefined){
-                        this.ssywData.isFQR = '';
-						if(this.ssywData.xgr&&this.ssywData.xgr.yd_xgr){
-							if(this.ssywData.xgr.yd_xgr.dwlb===this.grInfo.dwinfo.dwlb&&this.ssywData.xgr.yd_xgr.dwqch===this.grInfo.dwinfo.dwqch&&this.ssywData.xgr.yd_xgr.grqch===this.grInfo.grqch&&this.ssywData.xgr.yd_xgr.zjhm===this.grInfo.zjhm){
-								this.ssywData.isFQR = '是';
-							}
+					this.ssywData.isFQR = '';
+					if(this.ssywData.xgr&&this.ssywData.xgr.yd_xgr){
+						if(this.ssywData.xgr.yd_xgr.dwlb===this.grInfo.dwinfo.dwlb&&this.ssywData.xgr.yd_xgr.dwqch===this.grInfo.dwinfo.dwqch&&this.ssywData.xgr.yd_xgr.grqch===this.grInfo.grqch&&this.ssywData.xgr.yd_xgr.zjhm===this.grInfo.zjhm){
+							this.ssywData.isFQR = '是';
 						}
-						if(callback){
-							callback();
-						}
-					}else{
-						if(callback){
-							callback();
-						}
+					}
+					if(callback){
+						callback();
 					}
 				})
 			}else{
