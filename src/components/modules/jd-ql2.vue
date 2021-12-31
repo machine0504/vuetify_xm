@@ -89,50 +89,22 @@
 									</v-col>
 									
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1 && ywdy.hddy.sjywmc.indexOf('更内容') != -1">
-											<bit-date
-												:disabled="!canEdit(ql,'qlqsrq')"
-												:today="false"
-												auto-grow 
-												date 
-												label="土地使用起始日期" 
-												placeholder="请选择日期" 
-												v-model="ql.qlqsrq" 
-												:max="ql.qljsrq"
-											></bit-date>
-										</template>
-										<template v-else>
-											<bit-input
-												disabled 
-												auto-grow 
-												date 
-												label="土地使用起始日期" 
-												v-model="ql.qlqsrq"
-											></bit-input>
-										</template>	
+										<bit-input 
+											disabled 
+											auto-grow 
+											date 
+											label="土地使用起始日期" 
+											v-model="ql.qlqsrq"
+										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1 && ywdy.hddy.sjywmc.indexOf('更内容') != -1">
-											<bit-date
-												:disabled="!canEdit(ql,'qljsrq')"
-												:today="false"
-												auto-grow 
-												date 
-												label="土地使用结束日期" 
-												placeholder="请选择日期" 
-												v-model="ql.qljsrq" 
-												:min="ql.qlqsrq"
-											></bit-date>
-										</template>
-										<template v-else>
-											<bit-input
-												disabled 
-												auto-grow 
-												date 
-												label="土地使用结束日期" 
-												v-model="ql.qljsrq"
-											></bit-input>
-										</template>
+										<bit-input 
+											disabled 
+											auto-grow 
+											date 
+											label="土地使用结束日期" 
+											v-model="ql.qljsrq"
+										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<template v-if="+data.hd.ywxlxh==18297">
@@ -639,7 +611,6 @@ export default {
 			yyqrOpts:[],
 			xzqrOpts:[],
 			zjrModel:false,
-			editZdArr:['qlqsrq','qljsrq'],
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
 			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
@@ -898,20 +869,10 @@ export default {
 		},
 		//没有将登修改人的
 		
-		canEdit(ql,zd){
+		canEdit(ql){
 			if(this.data.hd.type=='revoke'){
 				return false;
-			}else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('更内容') != -1){
-				if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是'&& this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
-				  if(zd&&this.editZdArr.indexOf(zd)!=-1){
-						return true;
-					}else{
-						return false;
-					}
-				} else {
-				  return false;
-				}
-			} else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
+			}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 				if(this.confirm.dlr=='是'&&this.data.hd.hdwzh=='首活动'&&this.ywdy.hddy.hdczqllb=='所有权'){
 					return true;
 				}else{
