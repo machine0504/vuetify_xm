@@ -45,31 +45,6 @@ export default {
 			param: "52133",
 			show: "住建/房管,开发企业,银行"
         },
-		// {
-		// 	name: "楼栋信息",
-		// 	path: "2.楼栋信息",
-		// 	param: "1240"
-		// },
-		// {
-		//   name: "楼栋具体入账信息",
-		//   path: "3.楼栋具体入账信息",
-		//   param: "52135"
-		// },
-		// {
-		//   name: "预售资金记账记录",
-		//   path: "4.预售资金记账记录",
-		//   param: "52140"
-		// },
-		// {
-		//   name: "重点监管资金拨付列表",
-		//   path: "5.重点监管资金拨付列表",
-		//   param: "1230"
-		// },
-		// {
-		//   name: "非重点监管资金拨付列表",
-		//   path: "6.非重点监管资金拨付列表",
-		//   param: "1220"
-		// },
 		{
 			name: "商品房预售许可列表",
 			path: "7.商品房预售许可列表",
@@ -116,6 +91,7 @@ export default {
       // link: "http://yancheng.bit-service.com:8082/ii-ui/export/downloadTableFile?parameter=",
       link: `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`,
       qxList: [],
+	  versionType: window.baseConfig.versionType,
       qx: '',
       startTime: "",
       endTime: "",
@@ -162,8 +138,9 @@ export default {
 		  start='http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3Aprod%3A'
 		  //start = `${window.baseConfig.baseUrl.replace("ii-ui", "pentaho7/api/repos/%3Ahome%3Aadmin%3A")}`
 	  }
- 
-      let end = '.prpt/viewer?userid=admin&password=bitservice';
+
+	  let AITTUSERTOKEN=this.$bit.storage.getItem('isToken');
+      let end = '.prpt/viewer?userid=admin&password=bitservice&AITTUSERTOKEN='+AITTUSERTOKEN;
       let str;
       let pentaho;
       let xzqh;
@@ -219,13 +196,40 @@ export default {
       } else {
         str += `_XZQH:`
       }
-      pentaho = start + param + end + "&qxmc=" + xzqh + "&sjly=盐城-一体化"
-      // a.setAttribute("href", pentaho)
-      // document.body.appendChild(a)
-      // a.click()
-      // document.body.removeChild(a)
-      window.open(pentaho, '_blank');
-    }
+	  
+	  let city;
+	  if(window.baseConfig.versionType.indexOf("测试") !== -1){
+		  city=this.versionType.split("测试")[0];
+	  }else{
+		  city=this.versionType;
+	  }
+
+
+      //pentaho = start + param + end + "&qxmc=" + xzqh + "&sjly=" +city+ "-一体化" + "&sh2mc=" + city +"市" 
+	  //pentaho = start + param + end +  "&qxmc=" + xzqh + "&sjly=盐城-一体化" 
+	 let pentaho1 = start + param +'.prpt/viewer?'
+      //window.open(pentaho, '_blank');
+	  this.openWindowWithPost(pentaho1, '_blank','admin','bitservice',AITTUSERTOKEN,xzqh,city+ "-一体化",city);
+
+    },
+	openWindowWithPost(url,name,userid,password,AITTUSERTOKEN,qxmc,sjly,city){  
+	    let newWindow = window.open('', name);  
+	    let formStr = '';
+	    //设置样式为隐藏，打开新标签再跳转页面前，如果有可显示的表单选项，用户会看到表单内容数据
+	    formStr = '<form style="visibility:hidden;" method="POST" action="' + url + '">' +
+			'<input type="hidden" name="userid" value="' + userid + '" />' +
+			'<input type="hidden" name="password" value="' + password + '" />' +
+			'<input type="hidden" name="AITTUSERTOKEN" value="' + AITTUSERTOKEN + '" />' +
+			'<input type="hidden" name="qxmc" value="' + qxmc + '" />' +
+			'<input type="hidden" name="sjly" value="' + sjly + '" />' +
+			'<input type="hidden" name="city" value="' + city + '" />' +
+			'</form>';
+	   
+	    newWindow.document.body.innerHTML = formStr;
+		newWindow.document.forms[0].submit();
+	     
+	    return newWindow;  
+	} 
   }
 }
 </script>
