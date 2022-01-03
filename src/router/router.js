@@ -184,21 +184,23 @@ router.beforeEach(async (to, from, next)=>{
 		await store.commit('barShow', true);
 		
 	}
-	
-	
-	if(to.query.tlxx_previewImg){
+	let	quanxian =true 
+	try {
+		if(storage.getItem('isToken')&&storage.getItem('isLogin')){
+            quanxian =  await Vue.prototype.$http.post('/qx/canUsePage', { hddyymxh: to.path.split('/')[1]})
+		}
+	}catch(e){
+		quanxian = true
+	}
+
+	if(quanxian==false){
+		Vue.prototype.$message.error('您无相关权限')
+		Vue.prototype.$loading.hide()
+	}
+	else if(to.query.tlxx_previewImg){s
 		console.log('铜陵一体机查看合同,放行')
 		next();
-	}else if(to.path=='/dlrzList'){
-		let	quanxian =  await Vue.prototype.$http.post('/qx/canUsePage', { hddyymxh: to.path.split('/')[1]})
-		if(!quanxian){
-            Vue.prototype.$message.error('您无相关权限')
-			Vue.prototype.$loading.hide()
-		}else{
-			next()
-		}
-	}
-	else if(to.path == '/dfqgovlogin'){
+	}else if(to.path == '/dfqgovlogin'){
 		next();
 	}
 	else if(to.path == '/govlogin'){
