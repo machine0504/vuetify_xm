@@ -17,7 +17,7 @@
                 <v-tab href="#tab_yewu"  key="tab_yewu" title="业务">
 					<span>业务</span>
 				</v-tab>
-                <v-tab-item :eager='true' value="tab_yewu" key="tab_yewu">
+                <v-tab-item :eager='showTabItem' value="tab_yewu" key="tab_yewu">
                     <div class="modules-content" style="margin-top: 20px;">
                         <v-card outlined>
                             <v-card-text class="pa-2 pb-3 pt-1">
@@ -63,28 +63,28 @@
                 <v-tab href="#tab_jindu"  key="tab_jindu" title="建设进度情况">
 					<span>建设进度情况</span>
 				</v-tab>
-                <v-tab-item :eager='true' value="tab_jindu" key="tab_jindu">
+                <v-tab-item  value="tab_jindu" key="tab_jindu">
                     <jingdu :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :kcr='kcr' :canEdit='canEdit'></jingdu>
                 </v-tab-item>
 
                 <v-tab href="#tab_jiage"  key="tab_jiage" title="价格备案情况">
 					<span>价格备案情况</span>
 				</v-tab>
-                <v-tab-item :eager='true' value="tab_jiage" key="tab_jiage">
+                <v-tab-item :eager='showTabItem' value="tab_jiage" key="tab_jiage">
                     <jiagebeian ref="jiagebeian"  :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit'></jiagebeian>
                 </v-tab-item>
 
                  <v-tab href="#tab_fangyuan"  key="tab_fangyuan" title="自留房源">
 					<span>自留房源</span>
 				</v-tab>
-                <v-tab-item :eager='true' value="tab_fangyuan" key="tab_fangyuan">
+                <v-tab-item :eager='showTabItem' value="tab_fangyuan" key="tab_fangyuan">
                     <fangyuan :ywbh="ywbh" :canEdit='canEdit' :ywdy="ywdy" :data="ywData"> </fangyuan>
                 </v-tab-item>
 
                 <v-tab href="#tab_xiaoshou"  key="tab_xiaoshou" title="销售方式">
 					<span>销售方式</span>
 				</v-tab>
-                <v-tab-item :eager='true' value="tab_xiaoshou" key="tab_xiaoshou">
+                <v-tab-item :eager='showTabItem' value="tab_xiaoshou" key="tab_xiaoshou">
                     <cqxsfa ref="xiaoshou" :zhuangfwlxObj='cafwlxshow' :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
                 </v-tab-item>
 
@@ -98,14 +98,14 @@
                 <v-tab href="#tab_zijin"  key="tab_zijin" title="预售资金监管">
 					<span>预售资金监管</span>
 				</v-tab>
-                <v-tab-item :eager='true' value="tab_zijin" key="tab_zijin">
+                <v-tab-item :eager='showTabItem' value="tab_zijin" key="tab_zijin">
                     <zijin  ref="zijin" :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData"></zijin>
                 </v-tab-item>
 
                 <v-tab href="#tab_wuye"  key="tab_wuye" title="物业服务">
 					<span>物业服务</span>
 				</v-tab>
-                <v-tab-item :eager='true' value="tab_wuye" key="tab_wuye">
+                <v-tab-item :eager='showTabItem' value="tab_wuye" key="tab_wuye">
                     <wuyefuwu ref='wuyefuwu' :zhuangfwlxObj='cafwlxshow'  :ywbh="ywbh" :ywdy="ywdy" :canEdit='canEdit' :data="ywData" :wyfwqy='wyfwqy' :wybabm='wybabm' :wyxpqy='wyxpqy' ></wuyefuwu>
                 </v-tab-item>
 
@@ -147,17 +147,17 @@
 						</v-card>
                 </v-tab-item>
                 
-                <v-tab href="#tab_fujian" :eager='true'  key="tab_fujian" title="附件">
+                <v-tab href="#tab_fujian" :eager='showTabItem'  key="tab_fujian" title="附件">
 					<span>附件</span>
 				</v-tab>
                 <v-tab-item value="tab_fujian" key="tab_fujian">
                     <template v-if='zjlbData.length>0'>
                         <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-                        <up-load :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"  :zjlbData="zjlbData"></up-load>
+                        <up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 				    </template>
                 </v-tab-item>
 
-                <v-tab href="#tab_xiangguanfujian"  key="tab_xiangguanfujian" title="相关附件">
+                <v-tab v-if="ywdy.hddy.hdwzh != '首活动'" href="#tab_xiangguanfujian"  key="tab_xiangguanfujian" title="相关附件">
 					<span>相关附件</span>
 				</v-tab>
                 <v-tab-item value="tab_xiangguanfujian" key="tab_xiangguanfujian">
@@ -300,6 +300,9 @@ export default {
 			cafwlxshow:false,
 
             btnType: {},
+
+			//首次进入是否渲染 仅在申请阶段是
+			showTabItem:false
         }
     },
     async mounted(){
@@ -333,9 +336,10 @@ export default {
             
 		}
         
-        await this.getYwdy()
-        await this.getDanwei()
-        
+        // await this.getYwdy()
+        // await this.getDanwei()
+        await Promise.all([this.getYwdy(),this.getDanwei()])
+
 		if(this.ywdy.hddy.hdwzh == '首活动'){
             this.newQianZi(async ()=>{
                 this.btnTypeFn()
@@ -472,6 +476,7 @@ export default {
 						this.selectYwxl = this.ywdy.ywdy.ywdyxh;
 						if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.hddy.xtmc == '一体化' ){
 							this.canEdit = true;
+							this.showTabItem = true
 						}else{
 							this.checkbox = true
 							this.canEdit = false;
@@ -542,7 +547,6 @@ export default {
            
         },
        
-        
         //保存与回显数据
         async saveFn(callback){
 			//传回调是为了提交管理部门时先执行保存方法

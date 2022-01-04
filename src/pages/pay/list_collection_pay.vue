@@ -41,15 +41,12 @@
         <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listData" :height="resultRefH-1" :mobile-breakpoint="959" item-key="uuid" hide-default-footer fixed-header single-expand :expanded.sync="expanded" disable-pagination disable-filtering disable-sort v-tablePullLoading:[listLoad]="pullLoadingFn">
           <!-- 操作 -->
           <template v-slot:item.btns="{ item }">
-            <!-- 暂时都显示 -->
-            <!-- <v-btn :disabled="!(item.jiaoKuanFlag&&(item.jiaoKuanFlag==1||item.jiaoKuanFlag=='1'))"  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goJiaoKuan(item)">
+           
+            <v-btn :disabled="!(item.jiaoKuanFlag&&(item.jiaoKuanFlag==1||item.jiaoKuanFlag=='1'))"  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goJiaoKuan(item)">
 						交款
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-					</v-btn> -->
-            <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goJiaoKuan(item)">
-              交款
-              <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-            </v-btn>
+					</v-btn>
+            
           </template>
           <!-- 未获取到或匹配到数据 -->
           <template v-slot:no-data>
@@ -247,20 +244,14 @@ export default {
     },
     //交款
     goJiaoKuan(item) {
-       //后端代码传上去再调用
-      // if (item.jiaoKuanFlag && (item.jiaoKuanFlag == 1 || item.jiaoKuanFlag == '1')) {
-      //   if (window.baseConfig.versionType.indexOf('连云港') != -1) {
-      //     this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywxh });//连云港
-      //   } else {
-      //     this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywxh });
-      //   }
-      // } else {
-      //   return false
-      // }
-      if (window.baseConfig.versionType.indexOf('连云港') != -1) {
-        this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywxh });//连云港
+      if (item.jiaoKuanFlag && (item.jiaoKuanFlag == 1 || item.jiaoKuanFlag == '1')) {
+        if (window.baseConfig.versionType.indexOf('连云港') != -1) {
+          this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywxh });//连云港
+        } else {
+          this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywxh });
+        }
       } else {
-        this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywxh });
+        return false
       }
     }
 

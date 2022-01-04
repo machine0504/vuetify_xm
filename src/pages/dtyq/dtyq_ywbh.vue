@@ -19,7 +19,7 @@
 				<v-tab :href="'#'+yq.yqbt +'tab'"  :key="yq.yqbt+'tab'" :title="yq.yqbt">
 					<span>{{yq.yqbt}}</span>
 				</v-tab>
-				<v-tab-item :eager='true' :value="yq.yqbt+'tab'" :key="yq.yqbt+'tab'">
+				<v-tab-item :eager='showTabItem' :value="yq.yqbt+'tab'" :key="yq.yqbt+'tab'">
 					<div class="modules-div" v-if="yq.yqbt!='附件'">
                         <!-- 以下为省市区组件 -->
                         <div class="modules-div" v-if="yq.sm.shengshiqu">
@@ -263,6 +263,7 @@ export default {
             saveTime:null,
 
             showSaveInfoButton:false,
+            showTabItem:false,
         };
 	},
 	async mounted() {
@@ -283,7 +284,7 @@ export default {
 			Vue.prototype.$selectList = tempSelectList;
             
         }
-       console.log('12-02.03版本')
+       
        this.$loading.show()
 	   this.ywbh = this.$route.query.ywbh
 	   this.ywxh = this.$route.query.ywxh
@@ -369,6 +370,7 @@ export default {
                 this.selectYwxl = this.ywdy.ywdy.ywdyxh;
                 if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
                     this.canEdit = true;
+                    this.showTabItem = true
                     if(this.qianZhangObj.status=='1'||this.qianZhangObj.status=='2'){
                         this.canEdit = false;
                     }
@@ -1190,6 +1192,7 @@ export default {
                 if(this.data.jd_f.xmzl==''||this.data.jd_f.jsydghxkzh==''
                    ||this.data.jd_f.xmzl==null||this.data.jd_f.jsydghxkzh==null
                  ){
+                    this.$loading.hide()
                     this.$confirm('项目页签下,用地规划项目坐落,用地规划许可证号码，不能为空',[
                         {
                         text:'知道了',

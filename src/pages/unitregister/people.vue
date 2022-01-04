@@ -376,8 +376,9 @@ export default {
       }
       //政府审核
       else if(this.radioGroup=='2'){
-        this.objData.ywxh='21215'
-        this.$router.push({path:'list_dwgl',query:{params:this.objData}})
+        // 2021-12-19 张老师要求删除相关单位管理代码
+        // this.objData.ywxh='21215'
+        // this.$router.push({path:'list_dwgl',query:{params:this.objData}})
       }
     },
     async goPage() {

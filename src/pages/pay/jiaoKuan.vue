@@ -22,15 +22,12 @@
             <template v-slot:item.btns="{ item }">
               <!-- 历史记录 单位/个人 -->
               <template v-if="item.shuifeizt == 0">
-                <!-- 暂时都显示 -->
-                <!-- <v-btn :disabled="!(item.jiaoKuanFlag&&(item.jiaoKuanFlag==1||item.jiaoKuanFlag=='1'))"  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goJiaoKuan(item)">
+               
+                <v-btn :disabled="!(item.jiaoKuanFlag&&(item.jiaoKuanFlag==1||item.jiaoKuanFlag=='1'))"  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goJiaoKuan(item)">
 									交款
 									<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-								</v-btn> -->
-                <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goJiaoKuan(item)">
-                  交款
-                  <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-                </v-btn>
+								</v-btn>
+              
               </template>
             </template>
 
@@ -128,21 +125,16 @@ export default {
     },
     //流程进度
     goJiaoKuan(item) {
-      //后端代码传上去再调用
-      // if (item.jiaoKuanFlag && (item.jiaoKuanFlag == 1 || item.jiaoKuanFlag == '1')) {
-      //   if (window.baseConfig.versionType.indexOf('连云港') != -1) {
-      //     this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywxh });//连云港
-      //   } else {
-      //     this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywxh });
-      //   }
-      // } else {
-      //   return false
-      // }
-      if (window.baseConfig.versionType.indexOf('连云港') != -1) {
-        this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywxh });//连云港
+      if (item.jiaoKuanFlag && (item.jiaoKuanFlag == 1 || item.jiaoKuanFlag == '1')) {
+        if (window.baseConfig.versionType.indexOf('连云港') != -1) {
+          this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywxh });//连云港
+        } else {
+          this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywxh });
+        }
       } else {
-        this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywxh });
+        return false
       }
+     
     },
     //详情
     async goDetailPay(item) {

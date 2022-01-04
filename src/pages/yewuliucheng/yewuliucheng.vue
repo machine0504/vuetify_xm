@@ -251,6 +251,7 @@
 
 			pagetotel:0,
 			pageInfoIndex:0,
+			dataHeight:[]
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -263,11 +264,22 @@
 		methods: {
 			//滚动时的方法监听
 			watchsrcoll(){
-				let oidv = document.querySelector('.lighten-5')
-				this.pageInfoIndex = Math.round(this.$refs.scroll.scrollTop/oidv.offsetHeight) + 1
-			    if(this.pageInfoIndex>this.pagetotel){
-					this.pageInfoIndex = this.pagetotel
+				let odivArr = document.querySelectorAll('.lighten-5')
+				if(odivArr.length!=this.dataHeight.length){
+					this.dataHeight = []
+					let showheight = 0
+                    odivArr.forEach(div=>{
+						showheight = div.offsetHeight +24 + showheight
+						this.dataHeight.push(showheight )
+					})
 				}
+				for(let i=0;i<this.dataHeight.length;i++){
+					if(this.$refs.scroll.scrollTop+100<this.dataHeight[i]){
+						this.pageInfoIndex = i+1
+						break
+					}
+				}
+				
 			},
             //搜索时点击的方法
             searchDataFn(){
