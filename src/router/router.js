@@ -187,7 +187,13 @@ router.beforeEach(async (to, from, next)=>{
 	let	quanxian =true 
 	try {
 		if(storage.getItem('isToken')&&storage.getItem('isLogin')){
-            quanxian =  await Vue.prototype.$http.post('/qx/canUsePage', { hddyymxh: to.path.split('/')[1]})
+			let path = ''
+			if(to.path.substring(0,1)=='/'){
+				path = to.path.substring(1,to.path.length)
+			}else{
+				path = to.path
+			}
+            quanxian =  await Vue.prototype.$http.post('/qx/canUsePage', { hddyymxh: path})
 		}
 	}catch(e){
 		quanxian = true
