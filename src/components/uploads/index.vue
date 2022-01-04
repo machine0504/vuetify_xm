@@ -24,7 +24,6 @@
             width="100"
             height="100"
             class="content"
-            @click="testbbbb(item1)"
             :large="compressImg(item1, 1)"
             :preview="item1.fjwjxh"
             :preview-text="item1.wjmc"
@@ -432,9 +431,7 @@ export default {
     this.$previewRefresh();
   },
   methods: {
-    testbbbb(item){
-      console.log(item)
-    },
+    
     download(item){
       console.log(item)
       var strFilter=".jpeg|.gif|.jpg|.png|.bmp|.pic|.svg|"
