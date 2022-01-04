@@ -48,7 +48,20 @@
                             <div v-if="fenzu.fzmc!='宗地规划方案'">
                             <div class="modules-content">
                                 <div class="bit-title"><bit-title :title="fenzu.fzmc"></bit-title></div>
+                                
+                                    <v-btn
+                                        v-if="fenzu.sm.add&&(ymms=='进度勘察'||ymms=='价格会商')&&ywdy.hddy.hdwzh == '首活动'"
+                                        title="移除"
+                                        class="add-btn-two px-0"
+                                        depressed
+                                        text
+                                        color="error"
+                                        >
+                                        <v-icon size="36" @click="deleteZhuang(fenzu_index, yq.fzxxList)">mdi-minus-circle</v-icon>
+                                    </v-btn>
+                                
                             </div>
+                           
                             <div class="add-btn-div" v-if="fenzu.sm.add&&ymms=='项目管理'&&ywdy.hddy.hdwzh == '首活动'">
                                 <v-btn
                                     title="添加"
@@ -1394,6 +1407,74 @@ export default {
                 ]);
             }
         },
+        //进度勘察价格会商减少幢先给弹窗提醒
+        deletezhuangInfo(index, fzxx){
+            this.data.jd_f.zhlist.forEach((zh,Zhindex)=>{
+                if(fzxx[index].zhdjdydm==zh.zhdjdydm){
+                    this.data.jd_f.zhlist.splice(Zhindex, 1)
+                }
+            })
+            this.tabArr.forEach(yq=>{
+                if(yq.yqbt=='进度'){
+                    yq.fzxxList.forEach((fz,fzindex)=>{
+                        if(fz.zhdjdydm==fzxx[index].zhdjdydm){
+                            yq.fzxxList.splice(fzindex, 1)
+                        }
+                    })
+                }
+                if(yq.yqbt=='价格申报'){
+                    yq.fzxxList.forEach((fz,fzindex)=>{
+                        if(fz.zhdjdydm==fzxx[index].zhdjdydm){
+                            yq.fzxxList.splice(fzindex, 1)
+                        }
+                    })
+                }
+                
+            })
+            fzxx.splice(index, 1);
+            this.$forceUpdate();
+            
+        },
+        //进度勘察减少幢
+        deleteZhuang(index, fzxx){
+            let len=0
+            fzxx.forEach(v=>{
+                if(v.sm.delete){
+                    len++
+                }
+            })
+            if(len>1){
+                let lh = ''
+                let indexcopy = index
+                let fzxxcopy = fzxx
+                fzxx[index].ziduanList.forEach(ziduan=>{
+                    if(ziduan.zdzwmc=='规划幢号'){
+                        lh = ziduan.modelVal
+                    }
+                })
+                this.$confirm(`是否将${lh}幢数据从本业务中去除`,[
+                    {
+                        text:'取消',
+                        onPress:async ()=>{
+                        }
+                    },
+                    {
+                        text:'确定',
+                        onPress:async ()=>{
+                            this.deletezhuangInfo(indexcopy,fzxxcopy)
+                        }
+                    }
+                ])
+            }else{
+                this.$confirm("不能再少了!", [
+                {
+                    text: "知道了",
+                },
+                ]);
+            }
+            
+           
+        },
         //省市区回调
         areaChangeFn(data) {
             if(this.isChongQing){
@@ -1566,6 +1647,15 @@ export default {
 	min-width: initial !important;
 	padding: 0 !important;
 	margin-right: 4px;
+    
+}
+.add-btn-two {
+	min-width: initial !important;
+	padding: 0 !important;
+	margin-right: 4px;
+    position: absolute;
+    top:0px;
+   right:0px    
 }
 .del-btn-div {
 	width: 100%;
