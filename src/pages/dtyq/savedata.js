@@ -161,7 +161,6 @@ export let queryInfo =(data,listdata)=>{
                 })
             })
         }
-
         if(yq.sm.suoshu=='zhlist_xiugai'||yq.sm.suoshu=='zhlist'){
             let len = data.jd_f.zhlist.length
             if(len>1){
