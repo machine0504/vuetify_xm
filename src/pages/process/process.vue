@@ -392,7 +392,7 @@ export default {
 			grInfo: JSON.parse(localStorage.getItem('_userinfo')),
 			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 
-			showFileList:['商品房预售方案备案申请审批表'],
+			showFileList:['商品房预售方案备案申请审批表','重庆市中心城区商品住房销售价格自律会商统计表'],
 		};
 	},
 	async mounted() {
