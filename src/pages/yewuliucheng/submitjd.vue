@@ -145,7 +145,8 @@ export default {
                         this.xcqksm = item.xcqksm 
                         this.dqgcxxjd = item.dqgcxxjd 
                     })
-                    this.htsxrq = res.hd.htsxrq
+                    //文鑫说的 从将登权力取值 2022-01-05 保存还是保存到hd里面
+                    this.htsxrq = res.jd_ql[0].htsxrq
 			    })
             this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
                 this.$loading.hide()
