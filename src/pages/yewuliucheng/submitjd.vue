@@ -21,7 +21,7 @@
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="实际勘察日期"
-                            v-model="sjkcrq"
+                            v-model="htsxrq"
                             suffix="元"
                             date 
                             :today="false"
@@ -123,7 +123,7 @@ export default {
 
             ShowTiJiao:true,
 
-            sjkcrq:null,
+            htsxrq:null,
 
         }
     },
@@ -145,7 +145,7 @@ export default {
                         this.xcqksm = item.xcqksm 
                         this.dqgcxxjd = item.dqgcxxjd 
                     })
-                    this.sjkcrq = res.hd.sjkcrq
+                    this.htsxrq = res.hd.htsxrq
 			    })
             this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
                 this.$loading.hide()
@@ -226,7 +226,7 @@ export default {
              await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 data = res
 			})
-            data.hd.sjkcrq = this.sjkcrq
+            data.hd.htsxrq = this.htsxrq
             data.jd_f.zhlist.forEach(item=>{
                 item.xcqksm = this.xcqksm
                 item.dqgcxxjd = this.dqgcxxjd

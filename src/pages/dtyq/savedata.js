@@ -113,7 +113,7 @@ export let queryInfo =(data,listdata)=>{
         }
      }
      
-    
+      
      //分别从那里取值
      listdata.forEach(yq => {
         if(yq.sm.suoshu=='jd_gr'){
@@ -286,12 +286,11 @@ export let queryInfo =(data,listdata)=>{
                     fz.zhdjdydm = data.jd_f.zhlist[number].zhdjdydm
                     number= number+1
                 }else{
-                    fz.ziduanList.forEach(ziduan=>{
-                        ziduan.modelVal =  data.hd.sjly
-                    })
+                   
                     if(fz.fzmc=='价格构成'){
                         let jiage = 0
                         fz.ziduanList.forEach(zd=>{
+                            zd.modelVal = data.jd_f.zhlist[0][zd.zdywmc]
                             if(zd.zdzwmc!='开盘均价'){
                                 if(isNaN(parseFloat(zd.modelVal))){
                                 }else{
@@ -448,7 +447,7 @@ export let saveInfo = (data,listdata)=>{
             })
         }
         if(yq.sm.suoshu=='jiagehuishang'){
-            let number = 0
+            
             yq.fzxxList.forEach(fz=>{
                 if(fz.sm.suoshu=='zhlist'){
                     fz.ziduanList.forEach(ziduan=>{
