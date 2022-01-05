@@ -102,11 +102,12 @@ export default [{
   path: '/user/myinfo',
   name: 'myinfo',
   component: () => import('../pages/user/myinfo/index')
-},{
-  path: '/test/array',
-  name: 'array',
-  component: () => import('../pages/test/array')
 },
+// {
+//   path: '/test/array',
+//   name: 'array',
+//   component: () => import('../pages/test/array')
+// },
 //未成年人有房无房查询
 {
   path: '/user/wcnselect',

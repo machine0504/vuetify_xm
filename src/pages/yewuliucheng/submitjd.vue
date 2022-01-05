@@ -14,10 +14,18 @@
                         <bit-input
                             auto-grow
                             :rules="validateRules.NOEmpty"
-                            
                             label="现场情况说明"
                             v-model="xcqksm"
                         ></bit-input>
+                        <bit-date
+                            auto-grow
+                            :rules="validateRules.NOEmpty"
+                            label="实际勘察日期"
+                            v-model="htsxrq"
+                            suffix="元"
+                            date 
+                            :today="false"
+                        ></bit-date>
                         <div class='info-file'>
                             <div class='img-show' v-for="(item,index) in imgSrcArr" :key="'img'+index">
                                 <img class='delete-img' src='../../assets/delete.png' @click='deleteImg($event,item)' />
@@ -115,6 +123,8 @@ export default {
 
             ShowTiJiao:true,
 
+            htsxrq:null,
+
         }
     },
     
@@ -135,6 +145,7 @@ export default {
                         this.xcqksm = item.xcqksm 
                         this.dqgcxxjd = item.dqgcxxjd 
                     })
+                    this.htsxrq = res.hd.htsxrq
 			    })
             this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
                 this.$loading.hide()
@@ -215,6 +226,7 @@ export default {
              await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 data = res
 			})
+            data.hd.htsxrq = this.htsxrq
             data.jd_f.zhlist.forEach(item=>{
                 item.xcqksm = this.xcqksm
                 item.dqgcxxjd = this.dqgcxxjd

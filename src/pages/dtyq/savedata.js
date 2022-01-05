@@ -113,7 +113,7 @@ export let queryInfo =(data,listdata)=>{
         }
      }
      
-    
+      
      //分别从那里取值
      listdata.forEach(yq => {
         if(yq.sm.suoshu=='jd_gr'){
@@ -161,7 +161,6 @@ export let queryInfo =(data,listdata)=>{
                 })
             })
         }
-
         if(yq.sm.suoshu=='zhlist_xiugai'||yq.sm.suoshu=='zhlist'){
             let len = data.jd_f.zhlist.length
             if(len>1){
@@ -254,19 +253,10 @@ export let queryInfo =(data,listdata)=>{
                     })
                 }
                 if(fz.sm.suoshu=='zhlist'){
-                    //11-24 停车用房的情况下字段名称改为已建地下层数
-                    let shifouxiugai = false
-                    if(data.jd_f.zhlist[number].jzwjbyt=='停车用房'){
-                        shifouxiugai = true
-                    }
                     fz.ziduanList.forEach(ziduan=>{
-                        if(ziduan.zdzwmc=='已建地上层数'){
-                            if(shifouxiugai){
-                                ziduan.zdzwmc = '已建地下层数'
-                            }
-                        }
                         ziduan.modelVal = data.jd_f.zhlist[number][ziduan.zdywmc]
                     })
+                    fz.zhdjdydm = data.jd_f.zhlist[number].zhdjdydm
                     number= number+1
                 }
                 
@@ -293,20 +283,14 @@ export let queryInfo =(data,listdata)=>{
                     fz.ziduanList.forEach(ziduan=>{
                         ziduan.modelVal = data.jd_f.zhlist[number][ziduan.zdywmc]
                     })
+                    fz.zhdjdydm = data.jd_f.zhlist[number].zhdjdydm
                     number= number+1
-                    
                 }else{
-                    fz.ziduanList.forEach(ziduan=>{
-                        if(ziduan.zdzwmc=='是否为首次申报价格会商'){
-                            ziduan.modelVal =  data.hd.sjly
-                        }else{
-                            ziduan.modelVal =  data.jd_f.zhlist[0][ziduan.zdywmc]
-                        }
-                        
-                    })
+                   
                     if(fz.fzmc=='价格构成'){
                         let jiage = 0
                         fz.ziduanList.forEach(zd=>{
+                            zd.modelVal = data.jd_f.zhlist[0][zd.zdywmc]
                             if(zd.zdzwmc!='开盘均价'){
                                 if(isNaN(parseFloat(zd.modelVal))){
                                 }else{
@@ -463,28 +447,26 @@ export let saveInfo = (data,listdata)=>{
             })
         }
         if(yq.sm.suoshu=='jiagehuishang'){
-            let number = 0
+            
             yq.fzxxList.forEach(fz=>{
                 if(fz.sm.suoshu=='zhlist'){
                     fz.ziduanList.forEach(ziduan=>{
-                        data.jd_f.zhlist[number][ziduan.zdywmc] = ziduan.modelVal
+                        data.jd_f.zhlist.forEach(zh=>{
+                            if(zh.zhdjdydm==fz.zhdjdydm){
+                                zh[ziduan.zdywmc] = ziduan.modelVal
+                            }
+                        })
                     })
-                    number =  number  + 1
                 }else{
                     fz.ziduanList.forEach(ziduan=>{
                         data.jd_f.zhlist.forEach(zhuang=>{
-                            if(ziduan.zdzwmc=='是否为首次申报价格会商'){
-                                data.hd.sjly =   ziduan.modelVal
-                            }else{
-                                zhuang[ziduan.zdywmc] = ziduan.modelVal
-                            }
+                            zhuang[ziduan.zdywmc] = ziduan.modelVal
                         })
                     })
                 }
             })
         }
         if(yq.sm.suoshu=='jindu'){
-            let number = 0
             yq.fzxxList.forEach(fz=>{
                 if(fz.sm.suoshu=='jd_f'){
                     fz.ziduanList.forEach(ziduan=>{
@@ -507,9 +489,12 @@ export let saveInfo = (data,listdata)=>{
                 }
                 if(fz.sm.suoshu=='zhlist'){
                     fz.ziduanList.forEach(ziduan=>{
-                        data.jd_f.zhlist[number][ziduan.zdywmc] = ziduan.modelVal
+                        data.jd_f.zhlist.forEach(zh=>{
+                            if(zh.zhdjdydm==fz.zhdjdydm){
+                                zh[ziduan.zdywmc] = ziduan.modelVal
+                            }
+                        })
                     })
-                    number =  number  + 1
                 }
                 
             })
