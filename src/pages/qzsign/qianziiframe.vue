@@ -93,6 +93,9 @@ export default {
         }
     },
     mounted(){
+		window.addEventListener('message',(e)=>{
+			console.log(e)
+		})
         //  document.cookie = "key=value; SameSite=None; Secure"
         this.ywbh = this.$route.query.ywbh
         this.$loading.show()
