@@ -117,7 +117,7 @@ export default {
 		let dwlb = item.xgrdwjs;
 		let dwqch = item.xgrdwqc;
 		if (qllb != '限制权') {
-			if((qllb == '抵押权'&&item.xgr&&item.sjywmc.indexOf('注销')==-1)||(!grqch||!zjhm)){
+			if((qllb == '抵押权'&&item.xgr&&item.sjywmc&&item.sjywmc.indexOf('注销')==-1)||(!grqch||!zjhm)){
 				if(item.xgr&&item.xgr.jd_xgr){
 					dwlb = item.xgr.jd_xgr.dwlb;
 					dwqch = item.xgr.jd_xgr.dwqch;

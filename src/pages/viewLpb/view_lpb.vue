@@ -193,17 +193,11 @@ export default {
 					text2:'',
 				},
 				searchArea:{
-					show:false,
+					show:true,
 					keywordArr:[
 						{
-							label:'地区',
-							value:'dq',
-							type:'select',
-							items:[{}]
-						},
-						{
-							label:'坐落',
-							value:'zl',
+							label:'关键词',
+							value:'keyWord',
 							type:'input'
 						}
 					]
@@ -245,7 +239,7 @@ export default {
 		//列表头部
 		headersFn(){
 			this.headers = [
-				{ text: '幢坐落', align: 'center', value: 'zl' },
+				{ text: '幢坐落', align: 'center', value: 'zzl' },
 				{ text: '操作', align: 'center nowrap', value: 'btns' }
 			];
 		},
@@ -290,8 +284,8 @@ export default {
 		async getListDataFn(btnFn){
 			let url = '';
 			let getListData = {};
-			url = '/getZhViewList';
-			getListData={...this.tablePageData,...this.urlObj}
+			url = '/bms/search/queryZhViewListInEs';
+			getListData={...this.tablePageData,...this.urlObj,...{query:this.searchData.keyWord}}
 			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){
 					this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
