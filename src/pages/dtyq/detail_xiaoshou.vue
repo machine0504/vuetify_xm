@@ -91,7 +91,7 @@
                 <v-tab href="#tab_diya"  key="tab_diya" title="抵押情况">
 					<span>抵押情况</span>
 				</v-tab>
-                <v-tab-item  value="tab_diya" key="tab_diya">
+                <v-tab-item :eager='showTabItem'  value="tab_diya" key="tab_diya">
                     <cqdyqk  ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData" :canEdit='canEdit'></cqdyqk>
                 </v-tab-item>
 
