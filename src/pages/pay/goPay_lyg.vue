@@ -1,7 +1,7 @@
 <template>
   <v-container>
     <v-card class="pa-3" v-if="allList.fei||allList.fksfk||allList.ldgh||allList.shui||allList.wxzj">
-        <v-alert text color="info" v-if="allList.shui.length > 0">
+        <v-alert text color="info" v-if="allList.shui.length > 0&&!lb">
             <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税款</h4>
 
 			<v-btn v-if="(shui_sfzzt=='-1') || (shui_sfzzt=='0')" color="info" style="position:absolute;top:20px;right:10px;" small outlined @click="toPay('shui')">支付</v-btn>
@@ -40,14 +40,24 @@
         </v-alert>
 
         <v-alert text color="green" v-if="allList.fei.length > 0">
-            <h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>登记费</h4>
+            <h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>{{lb?'税+登记费':'登记费'}}</h4>
 
 			<v-btn v-if="(fei_sfzzt=='-1') || (fei_sfzzt=='0')" color="green" style="position:absolute;top:20px;right:10px;" small outlined @click="toPay('fei')">支付</v-btn>
 
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="green">{{fei_sfzzt | getSfzztName}}</v-chip>
             </div>
-            <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fei" :key="index">
+            <template v-if="allList.shui.length > 0&&lb">
+                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in allList.shui" :key="index">
+                    <v-col cols="6" class="text-left">
+                    {{ item.sfzjlb }}：
+                    </v-col>
+                    <v-col cols="6" class="text-right">
+                    {{ item.xzhbqfs }}元
+                    </v-col>
+                </v-row>
+            </template>
+            <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fei" :key="index+'1'">
                 <v-col cols="6" class="text-left">
                 {{ item.sfzjlb }}
                 </v-col>
@@ -107,7 +117,7 @@
 
         <v-row cols="12">
             <v-col style="color:#c0c0c0;text-align: left;" cols="6">付款金额</v-col>
-            <v-col cols="6" align="end">{{zhiFuJinEr}}元</v-col>
+            <v-col cols="6" align="end">{{lb?zje:zhiFuJinEr}}元</v-col>
         </v-row>
 
         <v-col style="margin-top:10px;" class="pa-10" cols="12" align="center" justify="center">
@@ -173,6 +183,7 @@ export default {
         zhuanRang_sfzzt:null,
         chenShou_sfzzt:null,
         payItems:[],
+        lb:window.baseConfig.lb.indexOf('测试')!=-1
     };
   },
   filters:{
@@ -318,7 +329,7 @@ export default {
     async pay1(){
         let data = {};
         data.ywbh = this.ywbh;
-        data.amount = this.zhiFuJinEr;
+        data.amount = this.lb?this.zje:this.zhiFuJinEr;
         data.payItems = this.payItems;
         data.payType = this.payType;
         data.phoneType = "android";//默认安卓端
