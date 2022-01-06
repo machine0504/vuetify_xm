@@ -103,7 +103,7 @@ export default {
         pageSize: 20,
         zjjgzt: this.zt == 1 ? '已完成' : '进行中',
         xtmc: "交易",
-        sjywmc: ["存量房转移", "存量房买卖抵(买卖)"],
+        sjywmc: ["存量房转移（买卖）", "存量房买卖抵(买卖)"],
         query: ''
       }
       this.$http.post('/bms/search/pageSearch', esobj).then(res => {
@@ -118,7 +118,7 @@ export default {
         currPageNo: 1,
         pageSize: 20,
       }
-      this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, zjjgzt: this.zt == 1 ? '已完成' : '进行中', xtmc: "交易", sjywmc: ["存量房转移", "存量房买卖抵(买卖)"] }).then(res => {
+      this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, zjjgzt: this.zt == 1 ? '已完成' : '进行中', xtmc: "交易", sjywmc: ["存量房转移（买卖）", "存量房买卖抵(买卖)"] }).then(res => {
         this.$loading.hide()
         if (this.pageInfo.currPageNo == 1) {
           this.yewuItems = res.rows
@@ -136,7 +136,7 @@ export default {
       if (!this.listLoad) {
         this.listLoad = true
         this.pageInfo.currPageNo = this.pageInfo.currPageNo + 1
-        this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, zjjgzt: this.zt == 1 ? '已完成' : '进行中', xtmc: "交易", sjywmc: ["存量房转移", "存量房买卖抵(买卖)"] }).then(res => {
+        this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, zjjgzt: this.zt == 1 ? '已完成' : '进行中', xtmc: "交易", sjywmc: ["存量房转移（买卖）", "存量房买卖抵(买卖)"] }).then(res => {
           this.$loading.hide()
           this.listLoad = false
           if (res.rows.length < 20) {
