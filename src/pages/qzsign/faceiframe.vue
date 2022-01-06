@@ -7,7 +7,7 @@ export default {
     return {};
   },
   created() {
-    fetch("https://paasstandard.isigning.cn/gateway/paas-auth/oauth/token", {
+    fetch("https://paas.isigning.cn/gateway/paas-auth/oauth/token", {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
@@ -25,12 +25,16 @@ export default {
             token: res.data.access_token, // 获取paas token
             realName: "缪代旭", // 用户真实姓名
             idCardNo: "510311199505042334", // 身份证号码
-            callback: ({ description, openId, rncResult, serialNo }) => {
+            extra:{},
+            callback: ({ description, rncResult, rncCategory, rncType, rncTime, serialNo, extra}) => {
               // console.log(description, openId, rncResult, serialNo);
               alert(description);
-              alert(openId);
               alert(rncResult);
+              alert(rncCategory);
+              alert(rncType);
+              alert(rncTime);
               alert(serialNo);
+              alert(extra);
             }, // 回调函数
           });
         } else {
@@ -39,12 +43,16 @@ export default {
             token: res.data.access_token, // 获取paas token
             realName: "缪代旭", // 用户真实姓名
             idCardNo: "510311199505042334", // 身份证号码
-            callback: ({ description, openId, rncResult, serialNo }) => {
+            extra:{},
+            callback: ({ description, rncResult, rncCategory, rncType, rncTime, serialNo, extra}) => {
               // console.log(description, openId, rncResult, serialNo);
               alert(description);
-              alert(openId);
               alert(rncResult);
+              alert(rncCategory);
+              alert(rncType);
+              alert(rncTime);
               alert(serialNo);
+              alert(extra);
             }, // 回调函数
           });
         }
