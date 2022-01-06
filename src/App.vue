@@ -663,7 +663,7 @@ export default {
 								}catch(e){
 									//TODO handle the exception
 								}
-								await this.$bit.saveFn(current.modulesData,current.ywdy.hddy,current.ywxh,current.ywbh).then(async()=>{
+								await this.$bit.saveFn(current.modulesData?current.modulesData:current.ywData,current.ywdy.hddy,current.ywxh,current.ywbh).then(async()=>{
 									if (this.$route.Path !== '/index') {
 										if (window.history.length > 1) {
 											this.$router.back();

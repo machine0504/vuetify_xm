@@ -2287,7 +2287,7 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			//组装数据
 			modulesData.ywxh = ywxh;
 			modulesData.ywbh = ywbh;
-			if ( modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' ) {
+			if ( modulesData.jd_ql&&modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' ) {
 				modulesData.jd_ql.syq.forEach( val => {
 					val.cjjg = val.cjjg ? val.cjjg : modulesData.yd_ql.syq[ 0 ].cjjg;
 					val.pgjg = val.pgjg ? val.pgjg : modulesData.yd_ql.syq[ 0 ].pgjg;
@@ -2297,14 +2297,16 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			}
 
 			//如果快递信息未填 全称 地址 电话
-			modulesData.kdxx.forEach( val => {
-				if ( !val.grqch && !val.lxxxdz && !val.yddhhm ) {
-					val.lxs = '';
-					val.lxshi = '';
-					val.lxqx = '';
-					val.lb = '';
-				}
-			} );
+			if(modulesData.kdxx){
+				modulesData.kdxx.forEach( val => {
+					if ( !val.grqch && !val.lxxxdz && !val.yddhhm ) {
+						val.lxs = '';
+						val.lxshi = '';
+						val.lxqx = '';
+						val.lb = '';
+					}
+				} );
+			}
 
 			//如果资金监管没有选择监管银行表示不资金监管
 			if ( modulesData.zjjg && modulesData.zjjg.jgxx && ( modulesData.zjjg.jgxx.dwxh == '' || modulesData.zjjg.jgxx.dwxh == null || modulesData.zjjg.jgxx.dwxh == undefined ) ) {
@@ -2314,13 +2316,15 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 				//modulesData.zjjg={};
 			}
 			//联动过户
-			modulesData.ldgh.forEach( ( val, index ) => {
-				if ( +val.sfyx != 1 || val.accountNo == '' || val.accountNo == null || val.accountNo == undefined ) {
-					val.accountNo = '';
-					val.sfyx = '0';
-				}
-			} );
-			console.log( 789789, modulesData )
+			if(modulesData.ldgh){
+				modulesData.ldgh.forEach( ( val, index ) => {
+					if ( +val.sfyx != 1 || val.accountNo == '' || val.accountNo == null || val.accountNo == undefined ) {
+						val.accountNo = '';
+						val.sfyx = '0';
+					}
+				} );
+			}
+	
 			//限售
 			if ( !ywbh || ywbh == '' || ywbh == undefined || ywbh == null ) {
 				xszcFn( modulesData, hddy, async ( ) => {
