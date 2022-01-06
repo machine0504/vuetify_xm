@@ -17,7 +17,7 @@
                             label="现场情况说明"
                             v-model="xcqksm"
                         ></bit-input>
-                        <bit-date
+                        <!-- <bit-date
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="实际勘察日期"
@@ -25,7 +25,7 @@
                             suffix="元"
                             date 
                             :today="false"
-                        ></bit-date>
+                        ></bit-date> -->
                         <div class='info-file'>
                             <div class='img-show' v-for="(item,index) in imgSrcArr" :key="'img'+index">
                                 <img class='delete-img' src='../../assets/delete.png' @click='deleteImg($event,item)' />
