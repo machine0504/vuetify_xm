@@ -38,7 +38,6 @@ const ES_LIST_NO = [];
 const containVersionTypeFn = (list,nolist)=>{
 	let versionType = window.baseConfig.versionType;
 	versionType = versionType.replace('测试','').replace('市','').replace('县','');
-	console.log(versionType)
 	if(list.indexOf(versionType)!=-1||(list.indexOf('全部')!=-1&&nolist.indexOf(versionType)==-1)){
 		return true;
 	}else{

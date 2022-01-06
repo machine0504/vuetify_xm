@@ -48,7 +48,7 @@
                             <div v-if="fenzu.fzmc!='宗地规划方案'">
                             <div class="modules-content">
                                 <div class="bit-title"><bit-title :title="fenzu.fzmc"></bit-title></div>
-                                    <!-- <v-btn
+                                    <v-btn
                                         v-if="fenzu.sm.add&&(ymms=='进度勘察'||ymms=='价格会商')&&ywdy.hddy.hdwzh == '首活动'"
                                         title="移除"
                                         class="add-btn-two px-0"
@@ -57,9 +57,8 @@
                                         color="error"
                                         >
                                         <v-icon size="36" @click="deleteZhuang(fenzu_index, yq.fzxxList)">mdi-minus-circle</v-icon>
-                                    </v-btn> -->
+                                    </v-btn>
                             </div>
-                           
                             <div class="add-btn-div" v-if="fenzu.sm.add&&ymms=='项目管理'&&ywdy.hddy.hdwzh == '首活动'">
                                 <v-btn
                                     title="添加"

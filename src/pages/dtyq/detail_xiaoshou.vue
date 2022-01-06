@@ -91,7 +91,7 @@
                 <v-tab href="#tab_diya"  key="tab_diya" title="抵押情况">
 					<span>抵押情况</span>
 				</v-tab>
-                <v-tab-item  value="tab_diya" key="tab_diya">
+                <v-tab-item :eager='showTabItem'  value="tab_diya" key="tab_diya">
                     <cqdyqk  ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData" :canEdit='canEdit'></cqdyqk>
                 </v-tab-item>
 
@@ -552,7 +552,6 @@ export default {
 			//传回调是为了提交管理部门时先执行保存方法
 			 this.$loading.show()
 			 
-			 this.ifShow = true
 			 //判断是否存在以下三中企业
 			 let dw = ''
 			 this.ywData.jd_gr.forEach(item=>{
@@ -584,7 +583,7 @@ export default {
                 if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxHttp){
                     httpArr.push(this.$refs.dyqk.saveYsxkdyxxHttp())
                 }
-                
+                console.log(httpArr)
                 if(httpArr.length>0){
                     this.$http.all(httpArr).then(async resArr=>{
                         if(typeof callback === "function"){
