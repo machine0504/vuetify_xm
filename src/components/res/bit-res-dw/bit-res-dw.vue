@@ -11,7 +11,7 @@
 			<!-- <bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
 			 maxlength="6" :counter="6" clearable auto-grow ></bit-input> -->
 			<bit-select required label="行政区划" v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$CT.xzqhItems"
-			tem-text="text" item-value="value" readonly :rules="validateRules.NOEmpty"></bit-select>
+			item-text="text" item-value="value" readonly :rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select required label="单位类别" :disabled="!ifEdit" v-model="dw.dwlb"   item-text="dickey"
@@ -72,7 +72,7 @@
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow v-model="lxObj.yx" :disabled="!ifEdit" maxlength="50" :counter="50" label="邮箱" clearable :rules="validateRules.emailRules" ></bit-input>
 			</v-col>
-			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-select required v-model="lxObj.lxs" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxs(lxObj)" label="省"
 				 :rules="validateRules.NOEmpty" ></bit-select>
 			</v-col>
@@ -83,7 +83,7 @@
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-select required v-model="lxObj.lxqx" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)" label="区县"
 				 :rules="validateRules.NOEmpty" ></bit-select>
-			</v-col>
+			</v-col> -->
 			<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.lxgj" :disabled="!ifEdit" maxlength="20" :counter="20" label="国家" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
 			</v-col> -->
@@ -152,6 +152,7 @@
 			getXzqhM(xzqh) {
 				this.dw.xzqhxh = xzqh.xzqhxh;
 			},
+			
 		}
 	}
 </script>

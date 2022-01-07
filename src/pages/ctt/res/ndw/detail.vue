@@ -14,6 +14,11 @@
 							<v-card-text>
 								<bit-res-dw :dw="dwItem" class_in="pa-0 px-2" :ifEdit="!is_success" :isAdd="isAdd" ></bit-res-dw>
 							</v-card-text>
+							<div >
+								<template v-if="zjlbData && zjlbData.length>0" >
+									<up-load :ywbh="yw_obj.ywbh" :zjlbData="zjlbData"></up-load>
+								</template>
+							</div>
 						</v-card>
 					</v-form>
 					<v-row class="pa-0 ma-0">
@@ -38,8 +43,10 @@
 		zy_queryywdetail,
 		zy_queryFkxx
 	} from '@/apis/ctt-yw/zy.js'
+	import upLoad from '@/components/uploads/zjdata';
 
 	export default {
+		components: {upLoad},
 		data: () => ({
 			isAdd:true,//是否新建
 			panel: 0,
@@ -51,6 +58,7 @@
 			ywxh: null,//相当于原来的业务大类
 			ywdl: null,
 			paramObj: null,
+			zjlbData: [],
 			yw_obj:{},
 			bussinfoItems: [{
 				lx:[{
@@ -63,13 +71,20 @@
 		created() {
 			this.$getTop()
 			this.paramObj = this.$bit.router.get(this)
+			if(this.paramObj && this.paramObj.params){
+				this.registerParam = this.paramObj.params;
+				console.log('注册页面传参=====',this.registerParam)
+			}
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywdl = this.paramObj.ywdl
 			this.ywxh = this.paramObj.ywxh
+			//this.zjlbData = [];
 			this.setTitle()
 			//资源列表过来的  或者业务列表的详细过来
 			if(this.paramObj.dwxh || this.paramObj.ywbh){
 				this.getZdAndYw()
+				console.log('获取证件资料0===========',this.paramObj.ywbh);
+				this.getZjlbFn(this.paramObj.ywbh)
 			}else{
 				this.checkIfEdit()
 			}
@@ -88,7 +103,17 @@
 					this.$setAppBar("单位详情")
 				}
 			},
-
+			getZjlbFn(ywbh) {
+				console.log('获取证件资料1===========',ywbh);
+				this.$loading.show();
+				this.$api.getZjList({ 'ywbh': ywbh }).then(async res => {
+					console.log('获取证件资料2===========',ywbh);
+						this.zjlbData = res.total;
+						this.$loading.hide();
+					}).catch(async err => {
+						this.$loading.hide();
+					});
+			},
 			//查询数据
 			getZdAndYw(){
 				let postData = {}
@@ -142,6 +167,24 @@
 				}else if(this.ywxh == 7643 && !this.paramObj.type){//新建first
 					this.is_success = false
 					this.is_show_btn = true
+					if(this.registerParam){
+						this.bussinfoItems[0].dwlb=this.registerParam.dwlb
+						this.bussinfoItems[0].lx[0].yddhhm=this.registerParam.dwlxdh
+						this.bussinfoItems[0].dwqch=this.registerParam.dwqch
+						this.bussinfoItems[0].fddbrqc=this.registerParam.fddbrqc
+						this.bussinfoItems[0].fddbrzjhm=this.registerParam.fddbrzjhm
+						this.bussinfoItems[0].fddbrzjlb=this.registerParam.fddbrzjlb
+						this.bussinfoItems[0].fzrlxdh=this.registerParam.fzrlxdh
+						this.bussinfoItems[0].fzrqch=this.registerParam.fzrqch
+						this.bussinfoItems[0].fzrzjhm=this.registerParam.fzrzjhm
+						this.bussinfoItems[0].zzzjhm=this.registerParam.qyzzzsh
+						this.bussinfoItems[0].sshy=this.registerParam.sshy
+						this.bussinfoItems[0].lx[0].lxxxdz=this.registerParam.txdz
+						this.bussinfoItems[0].yyzz=this.registerParam.yyzz
+						this.bussinfoItems[0].zjhm=this.registerParam.zjhm
+						this.bussinfoItems[0].zjlb=this.registerParam.zjlb
+						this.bussinfoItems[0].zzjgdm=this.registerParam.zzjgdm	
+					}
 				}else{
 					this.isAdd = false
 					this.is_success = true
@@ -166,7 +209,8 @@
                         zy_add('dw', postData).then(resp => {
                             if(resp){
                                 this.yw_obj = resp
-								this.$router.back();
+								this.getZjlbFn(this.yw_obj.ywbh)
+								//this.$router.back();
                             }
                             this.$message.success("操作成功")
                         }).catch((err) => {
