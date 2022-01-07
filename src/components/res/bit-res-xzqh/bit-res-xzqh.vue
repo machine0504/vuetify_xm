@@ -11,15 +11,15 @@
 							<v-card-text class="pb-0">
 								<v-row>
 									<v-col cols="12" sm="6" class="py-0">
-										<bit-select required label="省名称" v-model="obj.lxs" :items="$ctt_xzqh_lxs(obj)" 
-										 item-text="dickey" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
+										<bit-select required label="省名称" v-model="obj.lxs" :items="sheng" 
+										 item-text="dickey" @change="shengchange" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col cols="12" sm="6" class="py-0">
-										<bit-select required label="市名称" v-model="obj.lxshi" :items="$ctt_xzqh_lxshi(obj)"
-										 item-text="dickey" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
+										<bit-select required label="市名称" v-model="obj.lxshi" :items="shi"
+										 item-text="dickey" @change="shichangge" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col cols="12" sm="6" class="py-0">
-										<bit-select required label="区县名称" v-model="obj.lxqx" :items="$ctt_xzqh_lxqx(obj)"
+										<bit-select required label="区县名称" v-model="obj.lxqx" :items="qx"
 										 item-text="dickey" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 								</v-row>
@@ -67,11 +67,15 @@
 						lxshi:"",
 						lxqx:"",
 					},
+					sheng:[],
+					shi:[],
+					qx:[],
 				}
 			},
 			computed:{
 			},
 			created() {
+				this.sheng = JSON.parse(localStorage.getItem('allXZQH'))
 				this.$ctt_getXzqh()
 			},
 			methods: {
@@ -83,6 +87,39 @@
 					zy_query("xzqh", {sh1dm : this.obj.lxs, sh2dm : this.obj.lxshi ,qxdm : this.obj.lxqx}).then(resp => {
 						if(resp && resp.rows && resp.rows.length>0){
 							this.$emit('getXzqh', resp.rows[0]);
+						}
+					})
+				},
+
+				shengchange(e){
+					this.sheng.forEach(sheng=>{
+						if(sheng.dicvalue==e) {
+							this.shi = sheng.shiList
+							if(this.qx.length>0){
+								let shengcode = sheng.dicvalue + ''
+								let qucode = this.qx[0].dicvalue + ''
+								let shicode = this.lxshi + ''
+								if(shicode.length>2){
+									if(shengcode.substring(0,2)!=shicode.substring(0,2)){
+										this.obj.lxshi = null
+									}
+								}
+                                if(shengcode.substring(0,2)!=qucode.substring(0,2)){
+									this.qx = this.shi[0].qxList
+									this.obj.lxqx = ''
+								}
+							}else{
+                                this.qx = this.shi[0].qxList
+								this.obj.lxqx = ''
+							}
+							
+						}
+					})
+				},
+				shichangge(e){
+					this.shi.forEach(shi=>{
+						if(shi.dicvalue==e) {
+							this.qx = shi.qxList
 						}
 					})
 				},
