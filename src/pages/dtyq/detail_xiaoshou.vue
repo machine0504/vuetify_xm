@@ -452,8 +452,7 @@ export default {
 					}
 					
                     this.ifShow = false;
-					let newdate = new Date()
-		            console.log(newdate)
+				
 					if( this.$store.state.appBar.routechange=='/pdf-view'){
 						this.$store.commit("appBar/setRouteChange", '已使用');
 						this.tab = 'tab_fujian'
@@ -769,7 +768,7 @@ export default {
 				this.ywData.jd_f.zhlist.forEach(item=>{
 					Zxharr.push(item.zxh+'')
 				})
-				this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
+				this.$http.post('/file/get/picture/list',{ projectNum: this.ywData.jd_f.zhlist[0].jsxmxh,zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
 					this.xiangguanfile = []
 					//将相同文件类型的文件链接进行合并展示
 					res.total.forEach(item=>{
@@ -848,7 +847,7 @@ export default {
 		},
         async jghsfujian(zxh){
 			return new Promise((reslove,reject)=>{
-                 this.$http.post('/file/get/picture/list',{zxhList:[...zxh],ywbh:this.$route.query.ywbh}).then(res=>{
+                 this.$http.post('/file/get/picture/list',{projectNum: this.ywData.jd_f.zhlist[0].jsxmxh,zxhList:[...zxh],ywbh:this.$route.query.ywbh}).then(res=>{
 					 reslove(res)
 				 })
 			})

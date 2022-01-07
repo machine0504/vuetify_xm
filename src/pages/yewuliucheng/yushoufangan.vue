@@ -142,7 +142,7 @@ export default {
             this.$loading.show()
             await this.$api.queryhtpage({ywbh:this.ywbh})
             let rest = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-                    {ywbh:this.ywbh,addParentFileNum:['3483'],keyWord:'3483_审查人',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
+                    {ywbh:this.ywbh,addParentFileNum:['5688'],keyWord:'5688_审查人',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
             
             if(!rest.isFinish){
                 this.ShowTiJiao = false
@@ -250,7 +250,7 @@ export default {
             await this.$api.queryhtpage({ywbh:this.ywbh})
             this.$loading.show()
             this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-                {ywbh:this.ywbh,addParentFileNum:['3483'],keyWord:'3483_审查人',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
+                {ywbh:this.ywbh,addParentFileNum:['5688'],keyWord:'5688_审查人',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
                 .then(async res=>{
                     this.$loading.show()
                     await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})

@@ -119,10 +119,10 @@ export default {
            window.removeEventListener('message',that.changesubmit,false)
 	},
     mounted(){
-		let that = this
-		if(this.isChongQing){
-			window.addEventListener('message',that.changesubmit,false)
-		}
+		// let that = this
+		// if(this.isChongQing){
+		// 	window.addEventListener('message',that.changesubmit,false)
+		// }
 		
         this.ywbh = this.$route.query.ywbh
         this.$loading.show()

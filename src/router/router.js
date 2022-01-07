@@ -186,7 +186,7 @@ router.beforeEach(async (to, from, next)=>{
 	}
 	let	quanxian =true 
 	try {
-		if(storage.getItem('isToken')&&storage.getItem('isLogin')&&window.baseConfig.versionType.indexOf('重庆')<0){
+		if(storage.getItem('isToken')&&storage.getItem('isLogin')){
 			let path = ''
 			if(to.path.substring(0,1)=='/'){
 				path = to.path.substring(1,to.path.length)
