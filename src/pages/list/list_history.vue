@@ -120,10 +120,12 @@
 						<span>{{item.zzl}}</span>
 					</template>
 					<template v-else-if="item.sjywmc.indexOf('预售方案')!=-1||item.sjywmc.indexOf('项目管理')!=-1||item.sjywmc.indexOf('价格会商')!=-1||item.sjywmc.indexOf('进度勘察')!=-1">
-                        <span>{{item.zdzl}} {{item.lh}}</span>
+                        <span style="margin-right:5px">{{item.zdzl}}</span>
+						<span style="margin-right:5px" v-for='itemt in item.ldhTmp' :key='itemt'>{{itemt}}</span>
 					</template>
 					<template v-else-if="item.sjywmc.indexOf('资金监管协议备案')!=-1">
 						<span>{{item.xmmc}}{{item.xmzl}}{{item.lh}}</span>
+						
 					</template>
 					<template v-else-if="item.sjywmc.indexOf('资金监管')!=-1">
 						<span>{{item.xmzl}}</span>
