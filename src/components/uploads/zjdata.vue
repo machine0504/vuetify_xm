@@ -306,14 +306,14 @@ export default {
     }
     this.isDisplay = this.display;
     if (JSON.stringify(this.hddy) != "{}") {
-      if (
-        this.hddy.llywmc.indexOf("期房") != -1 &&
-        this.hddy.sjywmc.indexOf("注销") != -1
-      ) {
-        this.uploadEdit = false;
-      } else {
-        this.uploadEdit = this.uploadAble;
-      }
+      // if (
+      //   this.hddy.llywmc.indexOf("期房") != -1 &&
+      //   this.hddy.sjywmc.indexOf("注销") != -1
+      // ) {
+      //   this.uploadEdit = false;
+      // } else {
+      //   this.uploadEdit = this.uploadAble;
+      // }
     } else {
       this.uploadEdit = this.uploadAble;
     }
