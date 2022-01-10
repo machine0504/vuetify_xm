@@ -446,7 +446,7 @@ function showMenu1(typeArray,roles) {
     }else{
         if(window.baseConfig.versionType.indexOf('重庆') !== -1){
             typeArray.forEach((v) => {
-                if (v.name.indexOf('单位管理') !== -1 || v.name.indexOf('价格会商') !== -1 || v.name.indexOf('进度勘察') !== -1 || v.name.indexOf('项目管理') !== -1 || v.name.indexOf('预售方案') !== -1 || v.name.indexOf('业务数据汇总') !== -1) {
+                if (v.name.indexOf('单位新建-审核') !== -1 ||v.name.indexOf('单位管理') !== -1 || v.name.indexOf('价格会商') !== -1 || v.name.indexOf('进度勘察') !== -1 || v.name.indexOf('项目管理') !== -1 || v.name.indexOf('预售方案') !== -1 || v.name.indexOf('业务数据汇总') !== -1) {
                     liarr.push(v);
                 }
             });
