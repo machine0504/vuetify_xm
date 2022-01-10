@@ -10,8 +10,8 @@
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" @click="dia.text = !dia.text">
 			<!-- <bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
 			 maxlength="6" :counter="6" clearable auto-grow ></bit-input> -->
-			<bit-select required label="行政区划" v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$CT.xzqhItems"
-			item-text="text" item-value="value" readonly :rules="validateRules.NOEmpty"></bit-select>
+			<bit-select required label="行政区划" v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$selectList.sshqx"
+			item-text="dickey" item-value="dicvalue" readonly :rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select required label="单位类别" :disabled="!ifEdit" v-model="dw.dwlb"   item-text="dickey"
@@ -63,7 +63,7 @@
 			<v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow v-model="lxObj.yddhhm" :disabled="!ifEdit" maxlength="11" :counter="11" label="移动电话" clearable :rules="validateRules.mobileRules"  outlined dense></bit-input>
 			</v-col>
-			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow v-model="lxObj.qqh" :disabled="!ifEdit" maxlength="20" :counter="20" label="QQ号" clearable :rules="validateRules.intRules" ></bit-input>
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -71,7 +71,7 @@
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow v-model="lxObj.yx" :disabled="!ifEdit" maxlength="50" :counter="50" label="邮箱" clearable :rules="validateRules.emailRules" ></bit-input>
-			</v-col>
+			</v-col> -->
 			<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-select required v-model="lxObj.lxs" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxs(lxObj)" label="省"
 				 :rules="validateRules.NOEmpty" ></bit-select>

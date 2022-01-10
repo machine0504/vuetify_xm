@@ -53,7 +53,7 @@
                   	<zongdi :ywbh="ywbh" :canEdit='canEdit' :ywdy="ywdy" :data="ywData"></zongdi>
                 </v-tab-item>
 
-                <v-tab href="#tab_zhuang"  key="tab_zhuang" title="幢">
+                <v-tab href="#tab_zhuang" :eager='showTabItem'  key="tab_zhuang" title="幢">
 					<span>幢</span>
 				</v-tab>
                 <v-tab-item value="tab_zhuang" key="tab_zhuang">
@@ -345,7 +345,7 @@ export default {
                 this.btnTypeFn()
 		    })
 		}
-        
+        this.$loading.show()
 		await this.init()
 		let msgjiaoyan =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
 		if(!msgjiaoyan.test(this.ywData.jd_f.zddjdydm)){
@@ -457,7 +457,7 @@ export default {
 						this.$store.commit("appBar/setRouteChange", '已使用');
 						this.tab = 'tab_fujian'
 					}
-					this.$loading.hide()
+					//this.$loading.hide()
 					reslove()
 				})
 			})
@@ -608,6 +608,12 @@ export default {
 				
 				this.$message.error('请先同意预售行为承诺')
                 return false
+			}
+			if(!this.$refs.zhuangvalue.validate()){
+                this.$message.error('请将幢相关信息填写完成')
+				this.$loading.hide()
+				this.tab = 'tab_zhuang'
+				return false
 			}
 			if(!this.$refs.wuyefuwu.validate()){
                 this.$message.error('请将物业服务相关信息填写完成')
