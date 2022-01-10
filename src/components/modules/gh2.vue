@@ -348,6 +348,7 @@ export default {
           ldgh.showYe = true
           this.$forceUpdate()
         } else {
+          this.$message.error('查询失败！');
           ldgh.ye = '查询失败'
           ldgh.showYe = true
         }
