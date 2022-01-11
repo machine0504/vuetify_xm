@@ -298,7 +298,7 @@ export default {
        this.$loading.show()
 	   this.ywbh = this.$route.query.ywbh
 	   this.ywxh = this.$route.query.ywxh
-       
+       console.log('2022-01-11')
        //第一个请求时片区数据 第二个为街道办数据 第三个为业务数据 第四五个为签章签字数字
        let httpinfo = await Promise.all([this.$http.get('/v2/business/redis/getAreaInfo'), 
                                          this.$http.get('/v2/business/redis/getStreetInfo'),
