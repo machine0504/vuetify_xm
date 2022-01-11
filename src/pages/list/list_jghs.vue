@@ -44,7 +44,9 @@
 					:single-select="false"
 					v-model="selected"
 				>
-                
+                <template v-slot:item.zddjdydm="{ item }">
+                   <span>{{item.zddjdydm.substring(0,19)}}</span>
+                </template>
                 <template v-slot:item.select="{item}">
                     <template >
                         <v-btn  class="mb-1 ml-2 mt-1 " color="primary" @click='showzhuang(item)'>
@@ -92,7 +94,7 @@ export default {
         return{
               headers : [
 				{ text: '项目名称', align: 'center', value: 'xmmc' },
-                { text: '宗地不动产权证号码', align: 'center', value: 'tdsyzh' },
+                { text: '宗地不动产单元号码', align: 'center', value: 'zddjdydm' },
 				{ text: '宗地坐落', align: 'center', value: 'xmzl' },
 				{ text: '幢操作', align: 'center nowrap', value: 'select', width: '25%', }
 			],
