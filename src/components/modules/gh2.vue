@@ -108,11 +108,11 @@
       <v-card>
         <v-card-text class="pa-2 pb-3 pt-1">
           <div class="bit-title">
-            <bit-title title="请选择户主"></bit-title>
+            <bit-title title="请选择原户主"></bit-title><span style="color:red">如无对应原户主，请选择线下过户!</span>
           </div>
           <v-radio-group v-model="currentItem.hzIndex">
             <span class="my-1" v-for="(hz,index) in currentItem.hzList" :key="index">
-              <v-radio :value="index+1"></v-radio><span>户主全称：{{hz.grqch}} 证件号码：{{hz.zjhm}} 联系电话：{{hz.lxdh}}</span>
+              <v-radio :value="index+1" :label="'户主全称：' + hz.grqch + ' 证件号码：' + hz.zjhm + ' 联系电话：' + hz.lxdh"></v-radio>
             </span>
           </v-radio-group>
         </v-card-text>
