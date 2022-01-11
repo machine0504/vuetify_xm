@@ -53,12 +53,12 @@
 						</v-col>
 
                         <v-col   v-if="isChongQing&&(item.sjywmc=='进度勘察'||item.sjywmc=='价格会商'||item.sjywmc=='预售方案')" cols="12" sm="12" md="6" lg="4">
-							<bit-input  auto-grow label="规划楼栋号" v-model="item.zhunghao" disabled></bit-input>
+							<bit-input  auto-grow label="规划楼栋号" v-model="item.zhuanghao" disabled></bit-input>
 						</v-col>
 						<v-col v-if="item.sjywmc!='单位管理'&&((item.llywmc.indexOf('预售许可') > -1)|| (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)|| (item.llywmc.indexOf('预售方案') > -1))" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="项目坐落" v-model="item.xmzl" disabled></bit-input>
 						</v-col>
-						
+
 						<v-col   v-if="isChongQing&&item.sjywmc=='进度勘察'" cols="12" sm="12" md="6" lg="4">
 							<bit-input  auto-grow label="申请勘察时间" v-model="item.kcsj" disabled></bit-input>
 						</v-col>
@@ -176,13 +176,18 @@
 		computed: {
 			listcomputed: function () {
 			    this.yewuItems.forEach(item=>{
-                   item.kcsj =  this.$bit.bitDateFormat(item.kcsj) + ''
-				   item.kcsj = item.kcsj.substring(0,11)
+                    item.kcsj =  this.$bit.bitDateFormat(item.kcsj) + '';
+				    item.kcsj = item.kcsj.substring(0,11);
+                    
+				    item.zhuanghao = '';
+					try{
+                        item.ldhTmp.forEach(itemt=>{
+					        item.zhuanghao = itemt + ' ' +item.zhuanghao
+				        })
+					}catch(e){
 
-				   item.zhunghao = ''
-				   item.ldhTmp.forEach(itemt=>{
-					   item.zhunghao = itemt + ' ' +item.zhunghao
-				   })
+					}
+				    
 			    })
 			    return this.yewuItems
 			}
