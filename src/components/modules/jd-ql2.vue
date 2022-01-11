@@ -508,14 +508,6 @@
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input
-											disabled 
-											auto-grow 
-											label="权证号" 
-											v-model="ql.djywzmzshm"
-										></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 											:required="canEdit(ql)"  
@@ -532,7 +524,6 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)"
 											:today="canEdit(ql)"
 											auto-grow 
 											date 
@@ -540,13 +531,11 @@
 											placeholder="请选择日期" 
 											v-model="ql.htsxrq" 
 											:max="ql.htzzrq" 
-											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)"
 											:today="canEdit(ql)"
 											auto-grow 
 											date 
@@ -554,13 +543,11 @@
 											placeholder="请选择日期" 
 											v-model="ql.qlqsrq" 
 											:max="ql.qljsrq"
-											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)"
 											:today="canEdit(ql)"
 											auto-grow 
 											date 
@@ -568,7 +555,6 @@
 											placeholder="请选择日期" 
 											v-model="ql.qljsrq" 
 											:min="ql.qlqsrq"
-											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-date>
 									</v-col>
 								</v-row>

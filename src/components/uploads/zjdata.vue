@@ -289,10 +289,11 @@ export default {
   },
   async created() {
     console.log(this.$bit.deviceType)
-    await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
-      this.modulesData = await this.$bit.modulesDataFn(res);
-    });
-
+	if(this.ywbh){
+		await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
+		  this.modulesData = await this.$bit.modulesDataFn(res);
+		});
+	}
     if (this.$root.$children[0].$refs.externalDevices) {
       this.externalDevices = this.$root.$children[0].$refs.externalDevices;
     }
@@ -305,14 +306,14 @@ export default {
     }
     this.isDisplay = this.display;
     if (JSON.stringify(this.hddy) != "{}") {
-      if (
-        this.hddy.llywmc.indexOf("期房") != -1 &&
-        this.hddy.sjywmc.indexOf("注销") != -1
-      ) {
-        this.uploadEdit = false;
-      } else {
-        this.uploadEdit = this.uploadAble;
-      }
+      // if (
+      //   this.hddy.llywmc.indexOf("期房") != -1 &&
+      //   this.hddy.sjywmc.indexOf("注销") != -1
+      // ) {
+      //   this.uploadEdit = false;
+      // } else {
+      //   this.uploadEdit = this.uploadAble;
+      // }
     } else {
       this.uploadEdit = this.uploadAble;
     }

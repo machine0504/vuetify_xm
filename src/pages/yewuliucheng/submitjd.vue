@@ -52,6 +52,7 @@
 					    v-if="!ShowTiJiao"
 						class='tijiaoanniu' rounded 
 						@click='tijiao'
+                        style='margin-left:30px'
                         
 					>
 					   签字/签章

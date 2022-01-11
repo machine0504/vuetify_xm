@@ -53,7 +53,7 @@
                   	<zongdi :ywbh="ywbh" :canEdit='canEdit' :ywdy="ywdy" :data="ywData"></zongdi>
                 </v-tab-item>
 
-                <v-tab href="#tab_zhuang"  key="tab_zhuang" title="幢">
+                <v-tab href="#tab_zhuang" :eager='showTabItem'  key="tab_zhuang" title="幢">
 					<span>幢</span>
 				</v-tab>
                 <v-tab-item value="tab_zhuang" key="tab_zhuang">
@@ -345,7 +345,7 @@ export default {
                 this.btnTypeFn()
 		    })
 		}
-        
+        this.$loading.show()
 		await this.init()
 		let msgjiaoyan =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
 		if(!msgjiaoyan.test(this.ywData.jd_f.zddjdydm)){
@@ -450,15 +450,14 @@ export default {
 					if(!showdlr){
 						this.kaifaqiye.grxx.push(this.dlr)
 					}
-					
+					this.$loading.hide()
                     this.ifShow = false;
-					let newdate = new Date()
-		            console.log(newdate)
+				
 					if( this.$store.state.appBar.routechange=='/pdf-view'){
 						this.$store.commit("appBar/setRouteChange", '已使用');
 						this.tab = 'tab_fujian'
 					}
-					this.$loading.hide()
+					//this.$loading.hide()
 					reslove()
 				})
 			})
@@ -609,6 +608,12 @@ export default {
 				
 				this.$message.error('请先同意预售行为承诺')
                 return false
+			}
+			if(!this.$refs.zhuangvalue.validate()){
+                this.$message.error('请将幢相关信息填写完成')
+				this.$loading.hide()
+				this.tab = 'tab_zhuang'
+				return false
 			}
 			if(!this.$refs.wuyefuwu.validate()){
                 this.$message.error('请将物业服务相关信息填写完成')
@@ -769,7 +774,7 @@ export default {
 				this.ywData.jd_f.zhlist.forEach(item=>{
 					Zxharr.push(item.zxh+'')
 				})
-				this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
+				this.$http.post('/file/get/picture/list',{ projectNum: this.ywData.jd_f.zhlist[0].jsxmxh,zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
 					this.xiangguanfile = []
 					//将相同文件类型的文件链接进行合并展示
 					res.total.forEach(item=>{
@@ -848,7 +853,7 @@ export default {
 		},
         async jghsfujian(zxh){
 			return new Promise((reslove,reject)=>{
-                 this.$http.post('/file/get/picture/list',{zxhList:[...zxh],ywbh:this.$route.query.ywbh}).then(res=>{
+                 this.$http.post('/file/get/picture/list',{projectNum: this.ywData.jd_f.zhlist[0].jsxmxh,zxhList:[...zxh],ywbh:this.$route.query.ywbh}).then(res=>{
 					 reslove(res)
 				 })
 			})

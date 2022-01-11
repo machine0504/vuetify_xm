@@ -298,7 +298,7 @@ export default {
        this.$loading.show()
 	   this.ywbh = this.$route.query.ywbh
 	   this.ywxh = this.$route.query.ywxh
-       
+       console.log('2022-01-11')
        //第一个请求时片区数据 第二个为街道办数据 第三个为业务数据 第四五个为签章签字数字
        let httpinfo = await Promise.all([this.$http.get('/v2/business/redis/getAreaInfo'), 
                                          this.$http.get('/v2/business/redis/getStreetInfo'),
@@ -1050,7 +1050,7 @@ export default {
                     await this.data.jd_f.zhlist.forEach(item=>{
                         Zxharr.push(item.zxh+'')
                     })
-                    let fielarr = await this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:this.$route.query.ywbh})
+                    let fielarr = await this.$http.post('/file/get/picture/list',{projectNum: this.data.jd_f.zhlist[0].jsxmxh,zxhList:[...Zxharr],ywbh:this.$route.query.ywbh})
                     fielarr.total.forEach(item=>{
                         let tianjia = true
                         if(fujian.length>0){
@@ -1155,7 +1155,7 @@ export default {
                     Zxharr.push(item.zxh+'')
                 })
                 this.$loading.show()
-                this.$http.post('/file/get/picture/list',{zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
+                this.$http.post('/file/get/picture/list',{projectNum: this.data.jd_f.zhlist[0].jsxmxh,zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
                     this.xiangguanfujian = []
                     //将相同文件类型的文件链接进行合并展示
                     res.total.forEach(item=>{

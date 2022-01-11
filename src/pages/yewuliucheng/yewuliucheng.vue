@@ -43,7 +43,9 @@
 						<v-col  cols="12" v-if='isChongQing' sm="12" md="6" lg="4">
 							<bit-input auto-grow label="企业名称" v-model="item.dwqch" disabled></bit-input>
 						</v-col>
-
+                        <v-col   v-if="isChongQing&&(item.sjywmc=='进度勘察'||item.sjywmc=='价格会商'||item.sjywmc=='预售方案')" cols="12" sm="12" md="6" lg="4">
+							<bit-input  auto-grow label="规划楼栋号" v-model="item.zhunghao" disabled></bit-input>
+						</v-col>
 						<v-col   v-if="isChongQing&&item.sjywmc=='进度勘察'" cols="12" sm="12" md="6" lg="4">
 							<bit-input  auto-grow label="申请勘察时间" v-model="item.kcsj" disabled></bit-input>
 						</v-col>
@@ -165,14 +167,22 @@
 		
 		},
 		computed: {
-			// 计算属性的 getter
 			listcomputed: function () {
-			// `this` 指向 vm 实例
 			    this.yewuItems.forEach(item=>{
                    item.kcsj =  this.$bit.bitDateFormat(item.kcsj) + ''
 				   item.kcsj = item.kcsj.substring(0,11)
+
+				   item.zhunghao = ''
+				   item.ldhTmp.forEach(itemt=>{
+					   item.zhunghao = itemt + ' ' +item.zhunghao
+				   })
 			    })
 			    return this.yewuItems
+			}
+		},
+		activated(){
+			if(this.zt == 0 ){
+				this.searchFn()
 			}
 		},
 		data: () => ({
@@ -233,14 +243,31 @@
 				keyWord:'5643_勘察记录表单位盖章'},
                 //预售方案
 				{ywxh:21132,
-				addParentFileNum:['3483'],
-				keyWord:'3483_审查人'},
+				addParentFileNum:['5688'],
+				keyWord:'5688_审查人'},
 				{ywxh:21133,
-				addParentFileNum:['3483'],
-				keyWord:'3483_审核人'},
+				addParentFileNum:['5688'],
+				keyWord:'5688_审核人'},
 				{ywxh:21134,
-				addParentFileNum:['3483','5638'],
-				keyWord:'3483_批准人,5638_预售方案监管部门盖章'},
+				addParentFileNum:['5688','5638'],
+				keyWord:'5688_批准人,5638_预售方案监管部门盖章'},
+			],
+
+			//进度流程
+			jindu:[
+				{name:'项目管理',ywxh:21316,jindu:'一审'},
+				{name:'项目管理|幢新建',ywxh:41137,jindu:'一审'},
+                {name:'项目管理|宗地新建',ywxh:31164,jindu:'一审'},
+				{name:'进度勘察',ywxh:21516,jindu:'受理'},
+				{name:'进度勘察',ywxh:21517,jindu:'现场签字确认1'},
+				{name:'进度勘察',ywxh:21518,jindu:'现场签字确认2'},
+				{name:'进度勘察',ywxh:21519,jindu:'归档'},
+				{name:'价格会商',ywxh:21416,jindu:'一审'},
+				{name:'价格会商',ywxh:21417,jindu:'二审'},
+				{name:'价格会商',ywxh:21418,jindu:'归档'},
+                {name:'预售方案',ywxh:21132,jindu:'一审'},
+				{name:'预售方案',ywxh:21133,jindu:'二审'},
+				{name:'预售方案',ywxh:21134,jindu:'归档'},
 			],
 			
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
@@ -470,11 +497,28 @@
     //业务日志
     goYwrz(item) {
         this.$router.push(`/process?ywxh=${this.$route.query.ywxh}&ywbh=${item.ywbh}`)
-
     },
 
     //打开审批对话框，数据预处理
     async shenpi(item) {
+		this.$loading.show()
+		if(this.isChongQing){
+            let data = await this.$api.queryDetailData({ywbh:item.ywbh})
+			let vaildtest = false
+			this.jindu.forEach(item=>{
+				if(item.name==data.hd.sjywmc&&item.jindu==data.hd.hdmc){
+					if(item.ywxh!=this.$route.query.ywxh){
+                        vaildtest = true
+					}
+				}
+			})
+			if(vaildtest){
+				this.$message.error('该业务已被其他审核人员处理完成')
+				this.$loading.hide()
+				return false 
+			}
+		}
+		this.$loading.hide()
 		this.ShowTiJiao = true
 		this.submitywbh = item.ywbh
 		if(this.ywxh=='21416'){

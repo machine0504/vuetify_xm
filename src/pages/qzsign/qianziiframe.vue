@@ -66,6 +66,25 @@
 				</v-card-actions>
 			</v-card>
 		</v-dialog>
+
+        <!-- 直接提交流程 -->
+		<v-dialog class='city-box-form' persistent v-model="submitbox" width="280" >
+            <div>
+                <v-card light class="mx-auto pa-4 py-2" width="280">
+                    <div class='city-search-box'>
+				        <input v-model="yjnr" placeholder='请输入业务流程意见内容' class='city-search' type="text" />
+                    </div>
+                    <div class='button-box-two'>
+                        <button @click="submitbox=false;yjnr=''" style='margin-right:5px;background:#f54743'>
+							取消
+						</button>
+                        <button  @click='submitFn'>
+							提交
+						</button>
+                    </div>
+                </v-card>
+            </div>
+        </v-dialog>
     </div>
 </template>
 
@@ -89,30 +108,39 @@ export default {
             signusertype:'',
             dialog_xiazai:false,
             allurl:'',
-			canyuren:''
+			canyuren:'',
+
+            submitbox:false,
+			yjnr:"",
         }
     },
+	beforeDestroy(){
+		   let that = this
+           window.removeEventListener('message',that.changesubmit,false)
+	},
     mounted(){
-		window.addEventListener('message',(e)=>{
-			console.log(e)
-		})
-        //  document.cookie = "key=value; SameSite=None; Secure"
+		let that = this
+		// if(this.isChongQing){
+		// 	window.addEventListener('message',that.changesubmit,false)
+		// }
+		
         this.ywbh = this.$route.query.ywbh
         this.$loading.show()
         let isshow = false
         if(this.$route.query.signusertype){
             this.signusertype = this.$route.query.signusertype
         }
+
         this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:this.signusertype}).then(res=>{
-           let qianziArr = res.signUrlData
-           this.listData = res.signUrlData
-           qianziArr.forEach(item=>{
-			   this.canyuren = this.canyuren + ' ' + item.userName
-               if(item.userNumber == this.grInfo.zjhm){
-                   this.href  =  item.signUrl
-                   this.isLoad = false
-                   isshow =true
-               }
+            let qianziArr = res.signUrlData
+            this.listData = res.signUrlData
+            qianziArr.forEach(item=>{
+			    this.canyuren = this.canyuren + ' ' + item.userName
+                if(item.userNumber == this.grInfo.zjhm){
+                    this.href  =  item.signUrl
+                    this.isLoad = false
+                    isshow =true
+                }
            })
          
            if(!isshow){
@@ -139,12 +167,80 @@ export default {
 			document.execCommand("Copy"); // 执行浏览器复制命令
 			this.$message.success("链接复制成功!");
 		},
+
+		async submitFn(){
+			this.$loading.show()
+            await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+			await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+			let data =  await this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
+			this.$loading.show()
+			this.$api.submitData({ hdxh: data.ywxh, ywbh: this.ywbh, yijian: this.yjnr }).then(res=>{
+				this.$loading.hide();
+				this.$message.success("提交流程成功!");
+				this.$bit.router.replace("/index");
+			})
+		},
+		changesubmit(e){
+			if(e.data&&e.data.name=="onSubmitSuccess"){
+				this.submitbox = true
+			}
+		},
     }
 }
 </script>
 
-<style scoped>
+<style scoped  lang="scss">
  .iframe{
      height:100%;
  }
+ .city-search-box{
+	height: 32px;
+	width: 100%;
+	position: relative;
+	display: flex;
+	align-items: center;
+	i{
+        z-index:1;
+		color: #000;
+		font-size: 14px;
+	}
+}
+
+.city-search{
+	outline: none;
+	border:1px solid #f0f0f0;
+	width: 100%;
+	background: #ebedf0;
+	height: 32px;
+	padding-left: 5px;
+	box-sizing: border-box;
+	font-size: 14px;
+	position: absolute;
+	left:0px;
+	top:0px;
+    border: 1px solid ;
+    border-color: rgba(122, 106, 14, 0.479);;
+    border-radius: 4px;
+}
+.button-box-two{
+    width: 100%;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 10px;
+    button{
+		padding: 0 10px;
+		height: 30px;
+		line-height: 30px;
+		text-align: center;
+		background: #1d87d1;
+		border-radius: 2px;
+		color: #fff;
+		font-size: 14px;
+		position: relative;
+		cursor: pointer;
+		border-radius: 5px;
+	}
+}
 </style>

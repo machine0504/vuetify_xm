@@ -60,6 +60,9 @@
 					:single-select="false"
 					
 				>
+                <template v-slot:item.zddjdydm="{ item }">
+                   <span>{{item.zddjdydm.substring(0,19)}}</span>
+                </template>
                 <template v-slot:item.select="{item  }">
                     <template >
                         <v-btn @click='newzhuang(item)'  class="mb-1 ml-2 mt-1 " color="primary" >
@@ -94,7 +97,7 @@
             <div>
                 <v-card light class="mx-auto pa-4 py-2" width="280">
                     <div class='city-search-box'>
-				        <input v-model="zongdidaima" placeholder='请输入标准宗地登记单元代码' class='city-search' type="text" />
+				        <input v-model="zongdidaima" placeholder='请输入宗地不动产单元号' class='city-search' type="text" />
                     </div>
                     <div class='button-box-two'>
                         
@@ -123,7 +126,7 @@ export default {
         return{
               headers : [
 				{ text: '项目名称', align: 'center', value: 'xmmc' },
-                { text: '宗地不动产权证号码', align: 'center', value: 'tdsyzh' },
+                { text: '宗地不动产单元号码', align: 'center', value: 'zddjdydm' },
 				{ text: '宗地坐落', align: 'center', value: 'xmzl' },
 				{ text: '幢操作', align: 'center nowrap', value: 'select', width: '25%', }
 			],
