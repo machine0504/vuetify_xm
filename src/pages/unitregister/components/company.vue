@@ -99,7 +99,18 @@
           data-cy="dwlxdh"
         ></v-text-field>
       </v-col>
-      <v-col cols="12" sm="6">
+      <!-- 2022.1.11 李祥 重庆开发企业 企业资质证书号暂为非必填 -->
+      <v-col cols="12" sm="6" v-if="versionType.indexOf('重庆')!=-1&&dqdwlb=='开发企业'">
+        <v-text-field
+          dense
+          prepend-icon="mdi-clipboard-list-outline"
+          label="企业资质证书号"
+          color="#9575cd"
+          v-model="qyzzzsh"
+          data-cy="qyzzzsh"
+        ></v-text-field>
+      </v-col>
+      <v-col cols="12" sm="6" v-else>
         <v-text-field
           dense
           prepend-icon="mdi-clipboard-list-outline"
@@ -196,6 +207,8 @@ export default {
       wtdlrlxdh: "",
       //新增
       listShow: false,
+      versionType:window.baseConfig.versionType,
+      dqdwlb:''
     };
   },
   created() {
@@ -203,6 +216,18 @@ export default {
     this.wtdlrqc = _userinfo.grqch;
     this.wtdlrzjhm = _userinfo.zjhm;
     this.wtdlrlxdh = _userinfo.lxdh;
+    this.dqdwlb=this.dwlb
+  },
+  props:{
+    dwlb:{
+      type: String,
+      default: ''
+    }
+  },
+  watch:{
+    dwlb(nval,oval){
+      this.dqdwlb=nval
+    }
   },
   methods: {
     async selectCont() {

@@ -13,54 +13,39 @@ const pluginsFn = (versionType) => {
 		if (window.baseConfig.versionType.indexOf('重庆') != -1) {
 			plugins.bitKyc = async (kycObj) => {
 				return new Promise((resolve, reject) => {
-					fetch("https://paasstandard.isigning.cn/gateway/paas-auth/oauth/token", {
-						method: "POST",
-						headers: {
-							"Content-Type": "application/x-www-form-urlencoded",
-							Authorization: "Basic Yml0LXNlcnZlcjoxMjM0NTY=",
-						},
-						body: "grant_type=aos_client_credentials",
-					}).then((res) => {
-							return res.json();
-					}).then((res) => {
-						new window.axLib.AosFace({
-							token: res.data.access_token, // 获取paas token
-							realName: kycObj.grqch, // 用户真实姓名
-							idCardNo: kycObj.zjhm, // 身份证号码
-							callback: ({ description, openId, rncResult, serialNo }) => {
-								//人脸识别通过
-								if(rncResult==2){
-									let resobj = {
-										msg: '活体核验成功'
-									}
-									//9.18 人脸识别通过不通过调接口存取状态 张永胜
-									Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-										ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-										grqch:kycObj.grqch,
-										zjhm:kycObj.zjhm,
-										rzbd:1,//1是通过 0是不通过
-										cwyy:description
-									}).then(res=>{
-										resolve(resobj)
-									})
-								}else{
-									let resobj = {
-										msg: description
-									}
-									//9.18 人脸识别通过不通过调接口存取状态 张永胜
-									Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-										ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-										grqch:kycObj.grqch,
-										zjhm:kycObj.zjhm,
-										rzbd:0,//1是通过 0是不通过
-										cwyy:description
-									}).then(res=>{
-										reject(resobj)
-									})
-								}
-							}, // 回调函数
-						});
-					});
+					//重庆人脸识别组件
+					Vue.prototype.$cqface(kycObj).then(res=>{
+						//人脸识别通过
+						if(res.rncResult==2){
+							let resobj = {
+								msg: '活体核验成功'
+							}
+							//9.18 人脸识别通过不通过调接口存取状态 张永胜
+							Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
+								ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
+								grqch:kycObj.grqch,
+								zjhm:kycObj.zjhm,
+								rzbd:1,//1是通过 0是不通过
+								cwyy:res.description
+							}).then(res=>{
+								resolve(resobj)
+							})
+						}else{
+							let resobj = {
+								msg: res.description
+							}
+							//9.18 人脸识别通过不通过调接口存取状态 张永胜
+							Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
+								ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
+								grqch:kycObj.grqch,
+								zjhm:kycObj.zjhm,
+								rzbd:0,//1是通过 0是不通过
+								cwyy:res.description
+							}).then(res=>{
+								reject(resobj)
+							})
+						}
+					})
 				})
 			};
 		} else {
@@ -787,6 +772,45 @@ const pluginsFn = (versionType) => {
 		}
 
 	}
+	// if(versionType.indexOf('重庆') != -1){
+	// 	plugins.bitKyc = async (kycObj) => {
+	// 		return new Promise((resolve, reject) => {
+	// 			//重庆人脸识别组件
+	// 			Vue.prototype.$cqface(kycObj).then(res=>{
+	// 				//人脸识别通过
+	// 				if(res.rncResult==2){
+	// 					let resobj = {
+	// 						msg: '活体核验成功'
+	// 					}
+	// 					//9.18 人脸识别通过不通过调接口存取状态 张永胜
+	// 					Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
+	// 						ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
+	// 						grqch:kycObj.grqch,
+	// 						zjhm:kycObj.zjhm,
+	// 						rzbd:1,//1是通过 0是不通过
+	// 						cwyy:res.description
+	// 					}).then(res=>{
+	// 						resolve(resobj)
+	// 					})
+	// 				}else{
+	// 					let resobj = {
+	// 						msg: res.description
+	// 					}
+	// 					//9.18 人脸识别通过不通过调接口存取状态 张永胜
+	// 					Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
+	// 						ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
+	// 						grqch:kycObj.grqch,
+	// 						zjhm:kycObj.zjhm,
+	// 						rzbd:0,//1是通过 0是不通过
+	// 						cwyy:res.description
+	// 					}).then(res=>{
+	// 						reject(resobj)
+	// 					})
+	// 				}
+	// 			})
+	// 		})
+	// 	};
+	// }
 
 	//清除缓存
 	plugins.bitCacheClear = () => {
