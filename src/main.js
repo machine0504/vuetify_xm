@@ -70,6 +70,11 @@ Vue.use(popPanel)
 //引入身份证上传组件
 import idcardUpload from './components/idcardupload/index'
 Vue.use(idcardUpload)
+
+//重庆人脸识别组件
+import cqface from './components/cqface/index'
+Vue.use(cqface)
+
 //引入发送验证码上传组件
 import sendCode from './components/sendcode/index'
 Vue.use(sendCode)

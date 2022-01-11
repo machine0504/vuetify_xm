@@ -450,7 +450,7 @@ export default {
 					if(!showdlr){
 						this.kaifaqiye.grxx.push(this.dlr)
 					}
-					
+					this.$loading.hide()
                     this.ifShow = false;
 				
 					if( this.$store.state.appBar.routechange=='/pdf-view'){

@@ -109,7 +109,7 @@
           </v-radio-group>
         </v-col>
       </v-row>
-      <company v-if="company" ref="company" @alldata="clickBtn"></company>
+      <company v-if="company" ref="company" @alldata="clickBtn" :dwlb="dwlb"></company>
       <money v-else-if="money" ref="money"  @alldata="clickBtn"></money>
       <government v-else-if="government" ref="government" @alldata="clickBtn"></government>
       <resouce v-else-if="resouce" ref="resouce" @alldata="clickBtn"></resouce>

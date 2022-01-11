@@ -167,7 +167,7 @@ let ydqItems = [
     {name: '土地性质', id: 'ydq#tdxz'},
     {name: '权利性质', id: 'ydq#qlxz'},
     {name: '权利类型', id: 'ydq#qllx'},
-    {name: '是否共有', id: 'jdq#sfgy'},
+    {name: '是否共有', id: 'ydq#sfgy'},
     {name: '共有情况', id: 'ydq#gyqk'},
     {name: '合同生效日期', id: 'ydq#htsxrq'},
     {name: '合同终止日期', id: 'ydq#htzzrq'},
@@ -289,6 +289,8 @@ let zjtgItems = [
     {name: '付款方账号', id: 'zjtg#fkfzh'},
     {name: '监管/托管金额', id: 'zjtg#jgje'},
     {name: '监管/托管金额大写', id: 'zjtg#jgjedx'},
+	{name: '是否资金托管', id: 'zjtg#sfzjtg'},
+	{name: '资金托管说明', id: 'zjtg#zjtgsm'},
 ]
 
 let jjjgItems = [
