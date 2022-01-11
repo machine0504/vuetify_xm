@@ -43,7 +43,9 @@
 						<v-col  cols="12" v-if='isChongQing' sm="12" md="6" lg="4">
 							<bit-input auto-grow label="企业名称" v-model="item.dwqch" disabled></bit-input>
 						</v-col>
-
+                        <v-col   v-if="isChongQing&&(item.sjywmc=='进度勘察'||item.sjywmc=='价格会商'||item.sjywmc=='预售方案')" cols="12" sm="12" md="6" lg="4">
+							<bit-input  auto-grow label="规划楼栋号" v-model="item.zhunghao" disabled></bit-input>
+						</v-col>
 						<v-col   v-if="isChongQing&&item.sjywmc=='进度勘察'" cols="12" sm="12" md="6" lg="4">
 							<bit-input  auto-grow label="申请勘察时间" v-model="item.kcsj" disabled></bit-input>
 						</v-col>
@@ -169,6 +171,11 @@
 			    this.yewuItems.forEach(item=>{
                    item.kcsj =  this.$bit.bitDateFormat(item.kcsj) + ''
 				   item.kcsj = item.kcsj.substring(0,11)
+
+				   item.zhunghao = ''
+				   item.ldhTmp.forEach(itemt=>{
+					   item.zhunghao = itemt + ' ' +item.zhunghao
+				   })
 			    })
 			    return this.yewuItems
 			}

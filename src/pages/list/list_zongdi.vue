@@ -97,7 +97,7 @@
             <div>
                 <v-card light class="mx-auto pa-4 py-2" width="280">
                     <div class='city-search-box'>
-				        <input v-model="zongdidaima" placeholder='请输入标准宗地登记单元代码' class='city-search' type="text" />
+				        <input v-model="zongdidaima" placeholder='请输入宗地不动产单元号' class='city-search' type="text" />
                     </div>
                     <div class='button-box-two'>
                         
