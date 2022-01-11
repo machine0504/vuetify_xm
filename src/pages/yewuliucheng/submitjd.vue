@@ -57,7 +57,7 @@
 					>
 					   签字/签章
 					</v-btn>
-					<v-btn style='margin-left:30px'   :disabled='!ShowTiJiao'   class='tijiaoanniu' rounded @click="tijiao(2)">
+					<v-btn style='margin-left:30px'    :disabled='!ShowTiJiao'   class='tijiaoanniu' rounded @click="tijiao(2)">
 						提交
 					</v-btn>
 					
@@ -100,7 +100,7 @@ export default {
                      this.refresh()
                 }
             }else{
-                 this.$emit("cancel");
+                this.$emit("cancel");
             }
         },
     },
@@ -132,13 +132,14 @@ export default {
     methods:{
         async refresh() {
             this.$loading.show()
+            this.ShowTiJiao = true
             await this.$api.queryhtpage({ywbh:this.ywbh})
             let rest = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
                     {ywbh:this.ywbh,addParentFileNum:['5643'],keyWord:'5643_现场勘察人01',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
-
-            if(!rest.isFinish){
-                this.ShowTiJiao = false
-			}
+     
+             if(rest.isFinish!=true){
+                   this.ShowTiJiao = false
+			    }
 
             await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                     this.$loading.hide()
@@ -147,7 +148,12 @@ export default {
                         this.dqgcxxjd = item.dqgcxxjd 
                     })
                     //文鑫说的 从将登权力取值 2022-01-05 保存还是保存到hd里面
-                    this.htsxrq = res.jd_ql[0].htsxrq
+                    try{
+                        this.htsxrq = res.jd_ql.dyq[0].htsxrq
+                    }catch(e){
+                        this.htsxrq = null
+                    }
+                    
 			    })
             this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
                 this.$loading.hide()
@@ -255,6 +261,7 @@ export default {
                                 this.$emit('newInfo')
                             })
                         }else{
+                             this.$emit("cancel");
                             this.$router.push({path:'/qianziiframe',query:{ywbh:this.ywbh}})
                         }
                     })

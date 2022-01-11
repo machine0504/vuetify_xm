@@ -37,24 +37,33 @@
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
 						</v-col>
+						<v-col   v-if="isChongQing&&item.sjywmc!='单位管理'"  cols="12" sm="12" md="6" lg="4">
+							<bit-input  auto-grow label="所属区域" v-model="item.ssxzqhmc" disabled></bit-input>
+						</v-col>
+
 						<v-col v-if="zt == 1&&(!isChongQing)" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务状态" v-model="item.hdmc" disabled></bit-input>
 						</v-col>
+
 						<v-col  cols="12" v-if='isChongQing' sm="12" md="6" lg="4">
 							<bit-input auto-grow label="企业名称" v-model="item.dwqch" disabled></bit-input>
-						</v-col>
-                        <v-col   v-if="isChongQing&&(item.sjywmc=='进度勘察'||item.sjywmc=='价格会商'||item.sjywmc=='预售方案')" cols="12" sm="12" md="6" lg="4">
-							<bit-input  auto-grow label="规划楼栋号" v-model="item.zhunghao" disabled></bit-input>
-						</v-col>
-						<v-col   v-if="isChongQing&&item.sjywmc=='进度勘察'" cols="12" sm="12" md="6" lg="4">
-							<bit-input  auto-grow label="申请勘察时间" v-model="item.kcsj" disabled></bit-input>
 						</v-col>
 						<v-col   v-if="isChongQing&&item.sjywmc!='单位管理'" cols="12" sm="12" md="6" lg="4">
 							<bit-input  auto-grow label="项目名称" v-model="item.xmtgm" disabled></bit-input>
 						</v-col>
-						<v-col   v-if="isChongQing&&item.sjywmc!='单位管理'"  cols="12" sm="12" md="6" lg="4">
-							<bit-input  auto-grow label="所属区域" v-model="item.ssxzqhmc" disabled></bit-input>
+
+                        <v-col   v-if="isChongQing&&(item.sjywmc=='进度勘察'||item.sjywmc=='价格会商'||item.sjywmc=='预售方案')" cols="12" sm="12" md="6" lg="4">
+							<bit-input  auto-grow label="规划楼栋号" v-model="item.zhunghao" disabled></bit-input>
 						</v-col>
+						<v-col v-if="item.sjywmc!='单位管理'&&((item.llywmc.indexOf('预售许可') > -1)|| (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)|| (item.llywmc.indexOf('预售方案') > -1))" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="项目坐落" v-model="item.xmzl" disabled></bit-input>
+						</v-col>
+						
+						<v-col   v-if="isChongQing&&item.sjywmc=='进度勘察'" cols="12" sm="12" md="6" lg="4">
+							<bit-input  auto-grow label="申请勘察时间" v-model="item.kcsj" disabled></bit-input>
+						</v-col>
+						
+						
 						
 						<!-- <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="权利人" v-model="item.qlr" disabled></bit-input>
@@ -65,9 +74,7 @@
 						<v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
 						</v-col>
-						<v-col v-if="item.sjywmc!='单位管理'&&((item.llywmc.indexOf('预售许可') > -1)|| (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)|| (item.llywmc.indexOf('预售方案') > -1))" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="项目坐落" v-model="item.xmzl" disabled></bit-input>
-						</v-col>
+						
 
 					
 					</v-row>
