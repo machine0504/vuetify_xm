@@ -29,7 +29,7 @@
                         <div class='info-file'>
                             <div class='img-show' v-for="(item,index) in imgSrcArr" :key="'img'+index">
                                 <img class='delete-img' src='../../assets/delete.png' @click='deleteImg($event,item)' />
-                                <img class='show-img-item'   :src='item.zjlj' />
+                                <img class='show-img-item' v-lazy="compressImg(item, 0)" :large="item.zjlj" :preview="item.fjwjxh" :preview-text="item.wjmc" :src='item.zjlj' />
                             </div>
                             <div class='input' >
                                 <label for='shuju'></label>
@@ -68,7 +68,13 @@
 </template>
 
 <script>
-
+import preview from "@/components/preview/vue-photo-preview.js";
+import Vue from "vue";
+import "@/components/preview/skin.css";
+var options = {
+  fullscreenEl: false, //关闭全屏按钮
+};
+Vue.use(preview, options);
 import validateRules from '@/common/validate-rules'
 
 export default {
@@ -130,6 +136,7 @@ export default {
     },
     
     methods:{
+        
         async refresh() {
             this.$loading.show()
             this.ShowTiJiao = true
@@ -201,17 +208,18 @@ export default {
                     zjmc: "现场勘察照片",
                     zjxh: 5647
                     }).then(res=>{
-                         that.$loading.show()
+                        that.$loading.show()
                         that.$api.getZjList({ ywbh: that.ywbh }).then((res) => {
                             that.$loading.hide()
                             res.total.forEach(item=>{
                                 if(item.wjmc=='楼栋图片（工作人员上传）'){
+                                    that.imgSrcArr = []
                                     that.imgSrcArr = item.uploadList
                                 }
                             })
-               
-                that.$forceUpdate();
-            });
+                            that.$previewRefresh();
+                            that.$forceUpdate();
+                        });
                     })
                 }
             })
@@ -293,14 +301,16 @@ export default {
 <style lang="scss" scoped>
   .info-file{
                 padding: 12px;
-                height: 126px;
+                min-height: 126px;
                 box-sizing: border-box;
                 position: relative;
                 display: flex;
+                flex-wrap: wrap;
                 .img-show{
                     width: 102px;
                     height: 102px;
                     margin-right: 10px;
+                    margin-top: 10px;
                     position: relative;
                     .show-img-item{
                         width: 100%;
@@ -319,6 +329,7 @@ export default {
                     border: 1px dashed #8a8a8a;
                     box-sizing: border-box;
                     border-radius: 10px;
+                     margin-top: 10px;
                     input{
                         display: none;
                     }

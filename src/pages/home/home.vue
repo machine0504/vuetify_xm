@@ -662,7 +662,7 @@ export default {
 									// "现房买卖抵(买卖)",
 									'在建工程抵押',
 									'文档新建-填写',
-									'文档新建-审核'
+									'文档新建-反馈'
 								];
 							} else {
 								//9.28 重庆开发企业按照李祥要求展示
@@ -802,7 +802,9 @@ export default {
 							let menuarr;
 							if (this.versionType.indexOf('北海') !== -1) {
 								menuarr = ['存量房转移（买卖）'];
-							} else {
+							}else if(this.versionType.indexOf('重庆') !== -1){
+                                menuarr = ['单位新建-填写', '单位新建-反馈','存量房买卖抵(买卖)', '存量房转移（买卖）', '现房买卖抵(买卖)', '现房买卖', e.dwinfo.dwlb === '有房家庭' ? '拆迁安置房办证' : ''];
+							}else {
 								menuarr = ['存量房买卖抵(买卖)', '存量房转移（买卖）', '现房买卖抵(买卖)', '现房买卖', e.dwinfo.dwlb === '有房家庭' ? '拆迁安置房办证' : ''];
 							}
 							this.typeArray = showMenu(menuarr, this.typeArray, this.roles);

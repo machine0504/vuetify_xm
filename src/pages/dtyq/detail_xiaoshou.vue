@@ -56,7 +56,7 @@
                 <v-tab href="#tab_zhuang" :eager='showTabItem'  key="tab_zhuang" title="幢">
 					<span>幢</span>
 				</v-tab>
-                <v-tab-item value="tab_zhuang" key="tab_zhuang">
+                <v-tab-item :eager='showTabItem' value="tab_zhuang" key="tab_zhuang">
                     <zhuang ref='zhuangvalue' :ywbh="ywbh" :ywdy="ywdy"  :data="ywData" :canEdit='canEdit'></zhuang>
                 </v-tab-item>
 
@@ -872,6 +872,7 @@ export default {
         async newQianZi(callback){
 			let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
 			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+
 			if(qianzhang.isExist&&qianzhangdata.type=='fail'){
 				if(qianzhang.signData.isFinish){ 
 				await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
