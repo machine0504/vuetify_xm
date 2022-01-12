@@ -20,7 +20,7 @@
 
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
                 <div style="display: flex; align-items: center">
-                  <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" @change="checkboxChange(water)" v-model="water.sfyx" value="1" :disabled="water.accountNo==''||water.ye=='查询失败'" :checked="water.accountNo!=''&&water.sfyx=='1'"></v-checkbox>
+                  <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" @change="checkboxChange(water)" v-model="water.sfyx" value="1" :disabled="water.accountNo==''||water.ye=='查询失败'||!canEdit()" :checked="water.accountNo!=''&&water.sfyx=='1'"></v-checkbox>
                   <span style="font-size: 16px">
                     <!-- 我已确认以上自来水用户号及信息无误,同意<span style="color: #1976d2;cursor: pointer;">《自来水用户过户协议》</span>及线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span> -->
                     我已确认以上自来水用户号及信息无误,同意线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span>
@@ -44,7 +44,7 @@
 
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
                 <div style="display: flex; align-items: center">
-                  <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" @change="checkboxChange(electricity)" v-model="electricity.sfyx" value="1" :disabled="electricity.accountNo==''||electricity.ye=='查询失败'" :checked="electricity.accountNo!=''&&electricity.sfyx=='1'"></v-checkbox>
+                  <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" @change="checkboxChange(electricity)" v-model="electricity.sfyx" value="1" :disabled="electricity.accountNo==''||electricity.ye=='查询失败'||!canEdit()" :checked="electricity.accountNo!=''&&electricity.sfyx=='1'"></v-checkbox>
                   <span style="font-size: 16px">
                     <!-- 我已确认以上供电用户号及信息无误,同意<span style="color: #1976d2;cursor: pointer;">《供电用户过户协议》</span>及线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span> -->
                     我已确认以上供电用户号及信息无误,同意线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span>
@@ -68,7 +68,7 @@
 
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
                 <div style="display: flex; align-items: center">
-                  <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" v-model="gas.sfyx" value="1" :disabled="gas.accountNo==''||gas.ye=='查询失败'" :checked="gas.accountNo!=''&&gas.sfyx=='1'"></v-checkbox>
+                  <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" v-model="gas.sfyx" value="1" :disabled="gas.accountNo==''||gas.ye=='查询失败'||!canEdit()" :checked="gas.accountNo!=''&&gas.sfyx=='1'"></v-checkbox>
                   <span style="font-size: 16px">
                     <!-- 我已确认以上燃气用户号及信息无误,同意<span style="color: #1976d2;cursor: pointer;">《燃气用户过户协议》</span>及线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span> -->
                     我已确认以上燃气用户号及信息无误,同意线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span>
