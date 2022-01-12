@@ -153,7 +153,7 @@
                 <v-tab-item value="tab_fujian" key="tab_fujian">
                     <template v-if='zjlbData.length>0'>
                         <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-                        <up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+                        <up-load :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
 				    </template>
                 </v-tab-item>
 
