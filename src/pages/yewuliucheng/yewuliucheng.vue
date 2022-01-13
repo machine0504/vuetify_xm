@@ -37,24 +37,33 @@
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
 						</v-col>
+						<v-col   v-if="isChongQing&&item.sjywmc!='单位管理'"  cols="12" sm="12" md="6" lg="4">
+							<bit-input  auto-grow label="所属区域" v-model="item.ssxzqhmc" disabled></bit-input>
+						</v-col>
+
 						<v-col v-if="zt == 1&&(!isChongQing)" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务状态" v-model="item.hdmc" disabled></bit-input>
 						</v-col>
+
 						<v-col  cols="12" v-if='isChongQing' sm="12" md="6" lg="4">
 							<bit-input auto-grow label="企业名称" v-model="item.dwqch" disabled></bit-input>
-						</v-col>
-                        <v-col   v-if="isChongQing&&(item.sjywmc=='进度勘察'||item.sjywmc=='价格会商'||item.sjywmc=='预售方案')" cols="12" sm="12" md="6" lg="4">
-							<bit-input  auto-grow label="规划楼栋号" v-model="item.zhunghao" disabled></bit-input>
-						</v-col>
-						<v-col   v-if="isChongQing&&item.sjywmc=='进度勘察'" cols="12" sm="12" md="6" lg="4">
-							<bit-input  auto-grow label="申请勘察时间" v-model="item.kcsj" disabled></bit-input>
 						</v-col>
 						<v-col   v-if="isChongQing&&item.sjywmc!='单位管理'" cols="12" sm="12" md="6" lg="4">
 							<bit-input  auto-grow label="项目名称" v-model="item.xmtgm" disabled></bit-input>
 						</v-col>
-						<v-col   v-if="isChongQing&&item.sjywmc!='单位管理'"  cols="12" sm="12" md="6" lg="4">
-							<bit-input  auto-grow label="所属区域" v-model="item.ssxzqhmc" disabled></bit-input>
+
+                        <v-col   v-if="isChongQing&&(item.sjywmc=='进度勘察'||item.sjywmc=='价格会商'||item.sjywmc=='预售方案')" cols="12" sm="12" md="6" lg="4">
+							<bit-input  auto-grow label="规划楼栋号" v-model="item.zhuanghao" disabled></bit-input>
 						</v-col>
+						<v-col v-if="item.sjywmc!='单位管理'&&((item.llywmc.indexOf('预售许可') > -1)|| (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)|| (item.llywmc.indexOf('预售方案') > -1))" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="项目坐落" v-model="item.xmzl" disabled></bit-input>
+						</v-col>
+
+						<v-col   v-if="isChongQing&&item.sjywmc=='进度勘察'" cols="12" sm="12" md="6" lg="4">
+							<bit-input  auto-grow label="申请勘察时间" v-model="item.kcsj" disabled></bit-input>
+						</v-col>
+						
+						
 						
 						<!-- <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="权利人" v-model="item.qlr" disabled></bit-input>
@@ -65,9 +74,7 @@
 						<v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
 						</v-col>
-						<v-col v-if="item.sjywmc!='单位管理'&&((item.llywmc.indexOf('预售许可') > -1)|| (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)|| (item.llywmc.indexOf('预售方案') > -1))" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="项目坐落" v-model="item.xmzl" disabled></bit-input>
-						</v-col>
+						
 
 					
 					</v-row>
@@ -169,13 +176,13 @@
 		computed: {
 			listcomputed: function () {
 			    this.yewuItems.forEach(item=>{
-                   item.kcsj =  this.$bit.bitDateFormat(item.kcsj) + ''
-				   item.kcsj = item.kcsj.substring(0,11)
+				    item.zhuanghao = '';
+					try{
+						item.zhuanghao = item.ldhTmp.toString()
+					}catch(e){
 
-				   item.zhunghao = ''
-				   item.ldhTmp.forEach(itemt=>{
-					   item.zhunghao = itemt + ' ' +item.zhunghao
-				   })
+					}
+				    
 			    })
 			    return this.yewuItems
 			}
@@ -319,6 +326,7 @@
                 }
                 this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, hddyxh:this.ywxh, zt:this.zt,xtmc:"交易",}).then(res=>{
                     this.$loading.hide()
+					this.yewuItems = []
                     this.yewuItems = res.rows
 					this.$refs.scroll.scrollTop  = 0
 					this.pagetotel  = res.total
@@ -375,6 +383,7 @@
                 }
 				this.$http.post('/bms/search/pageSearch',esobj).then(res=>{
                     this.$loading.hide()
+					this.yewuItems = []
                     this.yewuItems = res.rows
 					this.$refs.scroll.scrollTop  = 0
 					this.pagetotel  = res.total
@@ -540,21 +549,25 @@
 
         //这里是重庆特殊的提交方案  判断签名签字是否完成 没完成则显示签名/签章按钮
 	    if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'||this.ywxh=='21418'){
-          this.$loading.show()
-		  let grInfo = JSON.parse(localStorage.getItem("_userinfo"))  
-		  let qianzhangobj = {}
-		  this.qianzhangkeywordArr.forEach(item=>{
-				if(item.ywxh==this.ywxh){
-					qianzhangobj = item
+			this.$loading.show()
+			let grInfo = JSON.parse(localStorage.getItem("_userinfo"))  
+			let qianzhangobj = {}
+			this.qianzhangkeywordArr.forEach(item=>{
+					if(item.ywxh==this.ywxh){
+						qianzhangobj = item
+					}
+				})
+				await this.$api.queryhtpage({ywbh:item.ywbh})
+				let tongyi = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
+								{ywbh:item.ywbh,
+								addParentFileNum:qianzhangobj.addParentFileNum,
+								keyWord:qianzhangobj.keyWord,
+								addUserNum:grInfo.zjhm,
+								addUserName:grInfo.grqch,
+								addUserPhone:grInfo.lxdh})
+				if(!tongyi.isFinish){
+					this.ShowTiJiao = false
 				}
-			})
-		   await this.$api.queryhtpage({ywbh:item.ywbh})
-		   let tongyi = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-                            {ywbh:item.ywbh,addParentFileNum:qianzhangobj.addParentFileNum,keyWord:qianzhangobj.keyWord,
-                              addUserNum:grInfo.zjhm,addUserName:grInfo.grqch,addUserPhone:grInfo.lxdh})
-			if(!tongyi.isFinish){
-                this.ShowTiJiao = false
-			}
 		} 
 
         this.yjnr = null;

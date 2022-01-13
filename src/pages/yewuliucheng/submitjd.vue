@@ -29,7 +29,7 @@
                         <div class='info-file'>
                             <div class='img-show' v-for="(item,index) in imgSrcArr" :key="'img'+index">
                                 <img class='delete-img' src='../../assets/delete.png' @click='deleteImg($event,item)' />
-                                <img class='show-img-item'   :src='item.zjlj' />
+                                <img class='show-img-item' v-lazy="compressImg(item, 0)" :large="item.zjlj" :preview="item.fjwjxh" :preview-text="item.wjmc" :src='item.zjlj' />
                             </div>
                             <div class='input' >
                                 <label for='shuju'></label>
@@ -57,7 +57,7 @@
 					>
 					   签字/签章
 					</v-btn>
-					<v-btn style='margin-left:30px'   :disabled='!ShowTiJiao'   class='tijiaoanniu' rounded @click="tijiao(2)">
+					<v-btn style='margin-left:30px'    :disabled='!ShowTiJiao'   class='tijiaoanniu' rounded @click="tijiao(2)">
 						提交
 					</v-btn>
 					
@@ -68,7 +68,13 @@
 </template>
 
 <script>
-
+import preview from "@/components/preview/vue-photo-preview.js";
+import Vue from "vue";
+import "@/components/preview/skin.css";
+var options = {
+  fullscreenEl: false, //关闭全屏按钮
+};
+Vue.use(preview, options);
 import validateRules from '@/common/validate-rules'
 
 export default {
@@ -100,7 +106,7 @@ export default {
                      this.refresh()
                 }
             }else{
-                 this.$emit("cancel");
+                this.$emit("cancel");
             }
         },
     },
@@ -130,15 +136,17 @@ export default {
     },
     
     methods:{
+        
         async refresh() {
             this.$loading.show()
+            this.ShowTiJiao = true
             await this.$api.queryhtpage({ywbh:this.ywbh})
             let rest = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
                     {ywbh:this.ywbh,addParentFileNum:['5643'],keyWord:'5643_现场勘察人01',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
-
-            if(!rest.isFinish){
-                this.ShowTiJiao = false
-			}
+     
+             if(rest.isFinish!=true){
+                   this.ShowTiJiao = false
+			    }
 
             await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                     this.$loading.hide()
@@ -147,7 +155,12 @@ export default {
                         this.dqgcxxjd = item.dqgcxxjd 
                     })
                     //文鑫说的 从将登权力取值 2022-01-05 保存还是保存到hd里面
-                    this.htsxrq = res.jd_ql[0].htsxrq
+                    try{
+                        this.htsxrq = res.jd_ql.dyq[0].htsxrq
+                    }catch(e){
+                        this.htsxrq = null
+                    }
+                    
 			    })
             this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
                 this.$loading.hide()
@@ -195,17 +208,18 @@ export default {
                     zjmc: "现场勘察照片",
                     zjxh: 5647
                     }).then(res=>{
-                         that.$loading.show()
+                        that.$loading.show()
                         that.$api.getZjList({ ywbh: that.ywbh }).then((res) => {
                             that.$loading.hide()
                             res.total.forEach(item=>{
                                 if(item.wjmc=='楼栋图片（工作人员上传）'){
+                                    that.imgSrcArr = []
                                     that.imgSrcArr = item.uploadList
                                 }
                             })
-               
-                that.$forceUpdate();
-            });
+                            that.$previewRefresh();
+                            that.$forceUpdate();
+                        });
                     })
                 }
             })
@@ -255,6 +269,7 @@ export default {
                                 this.$emit('newInfo')
                             })
                         }else{
+                             this.$emit("cancel");
                             this.$router.push({path:'/qianziiframe',query:{ywbh:this.ywbh}})
                         }
                     })
@@ -286,14 +301,16 @@ export default {
 <style lang="scss" scoped>
   .info-file{
                 padding: 12px;
-                height: 126px;
+                min-height: 126px;
                 box-sizing: border-box;
                 position: relative;
                 display: flex;
+                flex-wrap: wrap;
                 .img-show{
                     width: 102px;
                     height: 102px;
                     margin-right: 10px;
+                    margin-top: 10px;
                     position: relative;
                     .show-img-item{
                         width: 100%;
@@ -312,6 +329,7 @@ export default {
                     border: 1px dashed #8a8a8a;
                     box-sizing: border-box;
                     border-radius: 10px;
+                     margin-top: 10px;
                     input{
                         display: none;
                     }

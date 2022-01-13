@@ -56,7 +56,7 @@
                 <v-tab href="#tab_zhuang" :eager='showTabItem'  key="tab_zhuang" title="幢">
 					<span>幢</span>
 				</v-tab>
-                <v-tab-item value="tab_zhuang" key="tab_zhuang">
+                <v-tab-item :eager='showTabItem' value="tab_zhuang" key="tab_zhuang">
                     <zhuang ref='zhuangvalue' :ywbh="ywbh" :ywdy="ywdy"  :data="ywData" :canEdit='canEdit'></zhuang>
                 </v-tab-item>
 
@@ -153,7 +153,7 @@
                 <v-tab-item value="tab_fujian" key="tab_fujian">
                     <template v-if='zjlbData.length>0'>
                         <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-                        <up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+                        <up-load :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
 				    </template>
                 </v-tab-item>
 
@@ -872,6 +872,7 @@ export default {
         async newQianZi(callback){
 			let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
 			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+
 			if(qianzhang.isExist&&qianzhangdata.type=='fail'){
 				if(qianzhang.signData.isFinish){ 
 				await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})

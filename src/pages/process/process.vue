@@ -64,7 +64,7 @@
                                                             <v-btn v-if="showFileList.indexOf(htBt.mc)<0"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
-															 <v-btn v-if="showFileList.indexOf(htBt.mc)>=0&&grInfo.dwinfo.dwlb=='住建/房管'"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+															 <v-btn v-if="showFileList.indexOf(htBt.mc)>=0&&(grInfo.dwinfo.dwlb=='住建/房管'||grInfo.dwinfo.dwlb=='房地产协会')"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
 														</template>
@@ -121,7 +121,7 @@
                                                             <v-btn v-if="showFileList.indexOf(htBt.mc)<0"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
-															 <v-btn v-if="showFileList.indexOf(htBt.mc)>=0&&grInfo.dwinfo.dwlb=='住建/房管'"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+															 <v-btn v-if="showFileList.indexOf(htBt.mc)>=0&&(grInfo.dwinfo.dwlb=='住建/房管'||grInfo.dwinfo.dwlb=='房地产协会')"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
 														</template>

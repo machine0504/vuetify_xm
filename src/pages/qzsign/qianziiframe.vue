@@ -16,7 +16,6 @@
 				disable-pagination
 				disable-filtering
 				disable-sort
-		
 				>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
@@ -116,12 +115,12 @@ export default {
     },
 	beforeDestroy(){
 		   let that = this
-           window.removeEventListener('message',that.changesubmit,false)
+           window.removeEventListener('message',that.submitFn,false)
 	},
     mounted(){
 		let that = this
 		// if(this.isChongQing){
-		// 	window.addEventListener('message',that.changesubmit,false)
+		// 	window.addEventListener('message',that.submitFn,false)
 		// }
 		
         this.ywbh = this.$route.query.ywbh
@@ -152,7 +151,6 @@ export default {
 						}
                         }
 				    ])
-         
            }
         })
     },
@@ -168,23 +166,24 @@ export default {
 			this.$message.success("链接复制成功!");
 		},
 
-		async submitFn(){
-			this.$loading.show()
-            await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
-			await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
-			let data =  await this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
-			this.$loading.show()
-			this.$api.submitData({ hdxh: data.ywxh, ywbh: this.ywbh, yijian: this.yjnr }).then(res=>{
-				this.$loading.hide();
-				this.$message.success("提交流程成功!");
-				this.$bit.router.replace("/index");
-			})
-		},
-		changesubmit(e){
+		async submitFn(e){
 			if(e.data&&e.data.name=="onSubmitSuccess"){
-				this.submitbox = true
+				if(this.$route.query.yijian){
+                    this.$loading.show()
+					await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+					await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+					let data =  await this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
+					this.$loading.show()
+					this.$api.submitData({ hdxh: data.ywxh, ywbh: this.ywbh, yijian: this.$route.query.yijian }).then(res=>{
+						this.$loading.hide();
+						this.$message.success("提交流程成功!");
+						this.$bit.router.replace("/index");
+					})
+				}
 			}
+			
 		},
+		
     }
 }
 </script>

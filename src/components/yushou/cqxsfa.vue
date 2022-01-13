@@ -114,7 +114,8 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业信用代码" :rules="formRules.NOEmpty" :disabled="!canEdit" auto-grow  v-model="xsqy.zjhm"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业地址" :rules="formRules.NOEmpty" :disabled="!canEdit" auto-grow   v-model="xsqy.dz"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业电话号码" :rules="formRules.NOEmpty" :disabled="!canEdit" auto-grow  v-model="xsqy.lxdh"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-if="xsqy.dwlb=='代销企业'" :rules="formRules.NOEmpty" label="代理销售企业备案证书号" v-model="xsqy.zzzjhm" :disabled="!canEdit" auto-grow clearable ></bit-input></v-col>
+												<v-col class="pa-0 px-2" v-if="xsqy.dwlb=='代销企业'" cols="12" sm="12" md="6" lg="4"><bit-input  :rules="formRules.NOEmpty" label="代理销售企业备案证书号" v-model="xsqy.zzzjhm" :disabled="!canEdit" auto-grow clearable ></bit-input></v-col>
+												<v-col class="pa-0 px-2" v-if="xsqy.dwlb=='代销企业'" cols="12" sm="12" md="6" lg="4"><bit-input  :rules="formRules.NOEmpty" label="参与代理销售人员数量" v-model="xsqy.rs" :disabled="!canEdit" auto-grow clearable ></bit-input></v-col>
 												<template v-for="(grxx,indexfddbr) in xsqy.grxx">
 													<template v-if="grxx.grlb=='法定代表人'">
 															<v-col :key="'indexfddbr1_'+indexfddbr" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="法人代表全称" :rules="formRules.NOEmpty" :disabled="!canEdit" auto-grow clearable v-model="grxx.grqch"></bit-input></v-col>

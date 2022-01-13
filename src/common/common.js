@@ -2318,7 +2318,7 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			//联动过户
 			if(modulesData.ldgh){
 				modulesData.ldgh.forEach( ( val, index ) => {
-					if ( +val.sfyx != 1 || val.accountNo == '' || val.accountNo == null || val.accountNo == undefined ) {
+					if ( val.accountNo == '' || val.accountNo == null || val.accountNo == undefined ) {
 						val.accountNo = '';
 						val.sfyx = '0';
 					}

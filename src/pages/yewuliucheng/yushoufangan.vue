@@ -139,6 +139,7 @@ export default {
     
     methods:{
         async refresh() {
+            this.ShowTiJiao = true
             this.$loading.show()
             await this.$api.queryhtpage({ywbh:this.ywbh})
             let rest = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
