@@ -176,14 +176,9 @@
 		computed: {
 			listcomputed: function () {
 			    this.yewuItems.forEach(item=>{
-                    item.kcsj =  this.$bit.bitDateFormat(item.kcsj) + '';
-				    item.kcsj = item.kcsj.substring(0,11);
-                    
 				    item.zhuanghao = '';
 					try{
-                        item.ldhTmp.forEach(itemt=>{
-					        item.zhuanghao = itemt + ' ' +item.zhuanghao
-				        })
+						item.zhuanghao = item.ldhTmp.toString()
 					}catch(e){
 
 					}
@@ -331,6 +326,7 @@
                 }
                 this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, hddyxh:this.ywxh, zt:this.zt,xtmc:"交易",}).then(res=>{
                     this.$loading.hide()
+					this.yewuItems = []
                     this.yewuItems = res.rows
 					this.$refs.scroll.scrollTop  = 0
 					this.pagetotel  = res.total
@@ -387,6 +383,7 @@
                 }
 				this.$http.post('/bms/search/pageSearch',esobj).then(res=>{
                     this.$loading.hide()
+					this.yewuItems = []
                     this.yewuItems = res.rows
 					this.$refs.scroll.scrollTop  = 0
 					this.pagetotel  = res.total
@@ -552,21 +549,25 @@
 
         //这里是重庆特殊的提交方案  判断签名签字是否完成 没完成则显示签名/签章按钮
 	    if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'||this.ywxh=='21418'){
-          this.$loading.show()
-		  let grInfo = JSON.parse(localStorage.getItem("_userinfo"))  
-		  let qianzhangobj = {}
-		  this.qianzhangkeywordArr.forEach(item=>{
-				if(item.ywxh==this.ywxh){
-					qianzhangobj = item
+			this.$loading.show()
+			let grInfo = JSON.parse(localStorage.getItem("_userinfo"))  
+			let qianzhangobj = {}
+			this.qianzhangkeywordArr.forEach(item=>{
+					if(item.ywxh==this.ywxh){
+						qianzhangobj = item
+					}
+				})
+				await this.$api.queryhtpage({ywbh:item.ywbh})
+				let tongyi = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
+								{ywbh:item.ywbh,
+								addParentFileNum:qianzhangobj.addParentFileNum,
+								keyWord:qianzhangobj.keyWord,
+								addUserNum:grInfo.zjhm,
+								addUserName:grInfo.grqch,
+								addUserPhone:grInfo.lxdh})
+				if(!tongyi.isFinish){
+					this.ShowTiJiao = false
 				}
-			})
-		   await this.$api.queryhtpage({ywbh:item.ywbh})
-		   let tongyi = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-                            {ywbh:item.ywbh,addParentFileNum:qianzhangobj.addParentFileNum,keyWord:qianzhangobj.keyWord,
-                              addUserNum:grInfo.zjhm,addUserName:grInfo.grqch,addUserPhone:grInfo.lxdh})
-			if(!tongyi.isFinish){
-                this.ShowTiJiao = false
-			}
 		} 
 
         this.yjnr = null;
