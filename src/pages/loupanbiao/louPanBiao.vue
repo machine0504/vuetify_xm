@@ -593,36 +593,23 @@ export default {
     },
     clickFWXX(items2,index1,index2){
       //这里添加查询房源业务信息
-      this.historyList = []
-      this.showhistory = false
-		  console.log(items2)
-        this.$http.get('/v2/business/getTransactionInfo/'+items2.hdjdydm).then(res=>{
-          this.$loading.show()
-         
-           this.historyList = res
-           this.historyList.sort(this.arrSortHistory)
-        })
-        this.$loading.show()
-        this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData}).then(async res => {
-            await this.$loading.hide();
-        
-			this.fwqyxxData = res;
-      this.dialogFWXX = true;
-			this.itemsFWXX = items2;
-			if(res.nsdj){
-				this.nsdjIsappear=true;
-				this.itemsFWXX.nsdj=res.nsdj;
-				console.log("拟售单价2",this.itemsFWXX.nsdj);
-			}
-			//获取房屋最低限价等基本信息
-			/* await this.$http.post("/getHxxByHxh",{fbm:items2.fbm}).then(async res => {
-			    await this.$loading.hide();
-				if(res.roomInfo && res.roomInfo.zdxj){
-					this.itemsFWXX.zdxj=res.roomInfo.zdxj;
-					console.log("最低限价=========》》",this.itemsFWXX.zdxj);
-				}
-			}); */
-        });
+      this.historyList = [];
+      this.showhistory = false;
+			this.$loading.show();
+			this.$http.all([this.$http.get('/v2/business/getTransactionInfo/'+items2.hdjdydm),this.$http.post("/businesslpb/getfwqyxx",{ fbm:items2.fbm,hxh:items2.hxh,...this.queryData})]).then(async res=>{
+				await this.$loading.hide();
+				this.historyList = res[0];
+				this.historyList.sort(this.arrSortHistory);
+				
+				this.fwqyxxData = res[1];
+				this.dialogFWXX = true;
+				this.itemsFWXX = items2;
+				if(res.nsdj){
+					this.nsdjIsappear=true;
+					this.itemsFWXX.nsdj=res.nsdj;
+					console.log("拟售单价2",this.itemsFWXX.nsdj);
+				}	
+			})
     },
     async chooseFangHao2(item){//單選
         this.dialogFWXX = false;
