@@ -71,25 +71,25 @@
 										</template>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select
+										<bit-input
 											:disabled="true"
 											:required="required"
 											label="托管子账号户名" 
 											v-model="data.zjjg.jgzhmc"
 											auto-grow
-										></bit-select>
+										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select
+										<bit-input
 											:disabled="true"
 											:required="required"
 											label="托管子账号" 
 											v-model="data.zjjg.jgzzh"
 											auto-grow
-										></bit-select>
+										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select
+										<bit-input
 											:disabled="true"
 											:required="required"
 											label="托管子账号余额" 
@@ -97,7 +97,7 @@
 											auto-grow 
 											uppercase
 											suffix="元"
-										></bit-select>
+										></bit-input>
 									</v-col>
 								</template>
 								<template v-if="yd_gr_data.length>0&&confirm.isYD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'">
