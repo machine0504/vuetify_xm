@@ -650,7 +650,7 @@ export default {
 			if (callback) {
 				callback();
 			}
-		},
+		}, 
 		//获取同意状态
 		async getRightHolderConfirmData(callback) {
 			if (this.ywbh) {
