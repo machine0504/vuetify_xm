@@ -62,6 +62,21 @@ export default {
 			default: false
 		}
 	},
+	watch:{
+		'area':{
+			deep: true,
+			async handler(nVal, oVal){
+				if (this.isChongQing) {
+					this.sheng = '500000';
+					this.shi = '500000';
+				} else {
+					this.sheng = nVal.sheng;
+					this.shi = nVal.shi;
+				}
+				this.qx = nVal.qx;
+			}
+		}
+	},
 	created() {
 		if (this.isChongQing) {
 			this.sheng = '500000';
@@ -72,7 +87,7 @@ export default {
 		}
 		this.cityData = this.provinceData[0].shiList;
 		this.areaData = this.cityData[0].qxList;
-
+		
 		this.qx = this.area.qx ? this.area.qx + '' : '';
 		if (this.edit && this.default) {
 			if (!this.sheng) {
@@ -103,8 +118,9 @@ export default {
 					hasSHI = true;
 				}
 			});
-			if (!hasSHI && this.edit && this.default) {
+			if (!hasSHI) {
 				this.shi = this.cityData[0].dicvalue + '';
+				this.selectCity(this.shi);
 			}
 		},
 		selectCity(cityVaule) {
@@ -119,8 +135,9 @@ export default {
 					hasQX = true;
 				}
 			});
-			if (!hasQX && this.edit && this.default) {
+			if (!hasQX) {
 				this.qx = this.areaData[0].dicvalue + '';
+				this.selectLxqx(this.qx);
 			}
 		},
 		selectLxqx(lxqxVaule) {
