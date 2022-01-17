@@ -141,6 +141,7 @@ export default {
 
 	  let AITTUSERTOKEN=this.$bit.storage.getItem('isToken');
       let end = '.prpt/viewer?userid=admin&password=bitservice&AITTUSERTOKEN='+AITTUSERTOKEN;
+	  let endParam = '.prpt/viewer?';
       let str;
       let pentaho;
       let xzqh;
@@ -176,9 +177,11 @@ export default {
 	  }else if(this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '开发企业'){
 		  xzqh = null
 		  end = "_开发企业" + end + "&kfqy=" + this.grInfo.dwinfo.dwqch
+		  endParam = "_开发企业" + endParam + "kfqy=" + this.grInfo.dwinfo.dwqch
 	  }else if(this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '银行'){
 		  xzqh = null
 		  end = "_银行" + end + "&jgyh=" + this.grInfo.dwinfo.dwqch
+		  endParam = "_银行" + endParam + "jgyh=" + this.grInfo.dwinfo.dwqch
 	  }
       
       if (this.startTime) {
@@ -204,17 +207,17 @@ export default {
 		  city=this.versionType;
 	  }
 
-
-      //pentaho = start + param + end + "&qxmc=" + xzqh + "&sjly=" +city+ "-一体化" + "&sh2mc=" + city +"市" 
-	  //pentaho = start + param + end +  "&qxmc=" + xzqh + "&sjly=盐城-一体化" 
-	 let pentaho1 = start + param +'.prpt/viewer?'
-      //window.open(pentaho, '_blank');
-	  this.openWindowWithPost(pentaho1, '_blank','admin','bitservice',AITTUSERTOKEN,xzqh,city+ "-一体化",city);
+     //pentaho = start + param + end + "&qxmc=" + xzqh + "&sjly=" +city+ "-一体化" + "&sh2mc=" + city +"市" 
+	 //pentaho = start + param + end +  "&qxmc=" + xzqh + "&sjly=盐城-一体化" 
+	 //window.open(pentaho, '_blank');
+	 let pentaho1 = start + param + endParam	
+	 this.openWindowWithPost(pentaho1, '_blank','admin','bitservice',AITTUSERTOKEN,xzqh,city+ "-一体化",city);
 
     },
 	openWindowWithPost(url,name,userid,password,AITTUSERTOKEN,qxmc,sjly,city){  
-	    let newWindow = window.open('', name);  
-	    let formStr = '';
+	    let newWindow = window.open('', name);
+		
+	    let formStr = ''
 	    //设置样式为隐藏，打开新标签再跳转页面前，如果有可显示的表单选项，用户会看到表单内容数据
 	    formStr = '<form style="visibility:hidden;" method="POST" action="' + url + '">' +
 			'<input type="hidden" name="userid" value="' + userid + '" />' +
