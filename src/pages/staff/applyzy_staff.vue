@@ -545,11 +545,11 @@ export default {
             if (this.ywdy.hddy.hdczqllb == '限制权' && this.ywdy.hddy.sjywmc.indexOf('注销') == -1) {
               console.log('限制权：', this.$bit.returnQLRLenFn(indexModulesData, this.ywdy.hddy).jdLen)
               if (this.$bit.returnQLRLenFn(indexModulesData, this.ywdy.hddy).jdLen == 0) {
-                indexModulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy);
-                indexModulesData = this.$bit.addJDQLFn(this.modulesData, this.ywdy.hddy);
+                indexModulesData = this.$bit.addJDGRFn(indexModulesData, this.ywdy.hddy);
+                indexModulesData = this.$bit.addJDQLFn(indexModulesData, this.ywdy.hddy);
               }
             }
-
+            console.log('indexModulesData', indexModulesData)
             await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
               if (index == 0) {
                 this.ywbh = res1;
@@ -557,7 +557,7 @@ export default {
                 this.$bit.session.setItem(`${this.paramId}`, JSON.stringify({ ...this.paramData, ...{ ywbh: this.ywbh } }))
               }
               if (index == this.paramData.houseArr.length - 1) {
-								this.$message.success("申请成功！")
+                this.$message.success("申请成功！")
                 await this.$bit.router.replace('/list_lsjl');
                 // await this.getDetailDataFn(async () => {
                 //   await this.getRightHolderConfirmData(async () => {
