@@ -210,7 +210,7 @@ export default {
      //pentaho = start + param + end + "&qxmc=" + xzqh + "&sjly=" +city+ "-一体化" + "&sh2mc=" + city +"市" 
 	 //pentaho = start + param + end +  "&qxmc=" + xzqh + "&sjly=盐城-一体化" 
 	 //window.open(pentaho, '_blank');
-	 let pentaho1 = start + param + endParam	
+	 let pentaho1 = start + param + endParam + "&qxmc=" + xzqh + "&sjly=" +city+ "-一体化" + "&sh2mc=" + city +"市"
 	 this.openWindowWithPost(pentaho1, '_blank','admin','bitservice',AITTUSERTOKEN,xzqh,city+ "-一体化",city);
 
     },
