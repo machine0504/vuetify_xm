@@ -658,7 +658,7 @@ export default {
 					res.push({
 						dwlb:val.dwlb,
 						grqch:val.dwqch?val.dwqch:(val.grqch?val.grqch:''),
-						zjhm:val.zjhm
+						zjhm:val.dwzjhm?val.dwzjhm:(val.zjhm?val.zjhm:''),
 					})
 				})
 				let arr = [...res,{dwlb:'1',grqch:gr.grqch,zjhm:gr.zjhm}];
@@ -666,7 +666,7 @@ export default {
 				console.log(arr,this.dwlistData)
 				if(this.dwlistData.length==1){
 					this.pageData.currPageNo = 1;
-					this.searchFn(this.dwlistData[0]);
+					this.searchFn(res[0]);
 				}else if(this.dwlistData.length>1){
 					this.dwlistDialog = true;
 				}	
@@ -681,13 +681,13 @@ export default {
 						res.push({
 							dwlb:val.dwlb,
 							grqch:val.dwqch?val.dwqch:(val.grqch?val.grqch:''),
-							zjhm:val.zjhm
+							zjhm:val.dwzjhm?val.dwzjhm:(val.zjhm?val.zjhm:''),
 						})
 					})
 					this.dwlistData = res;
 					if(this.dwlistData.length==1){
 						this.pageData.currPageNo = 1;
-						this.searchFn(this.dwlistData[0]);
+						this.searchFn(res[0]);
 					}else if(this.dwlistData.length>1){
 						this.dwlistDialog = true;
 					}	
