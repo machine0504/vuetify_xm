@@ -163,12 +163,15 @@
                                              <v-btn style='margin-top:10px'  color="primary" @click='saveinfoData'
                                               v-if="yq.yqbt=='业务'&&ymms=='项目管理'&&ywdy.hddy.hdwzh == '首活动'&&showSaveInfoButton">恢复缓存数据</v-btn>
                                         </v-col> -->
-                                       
                                     </v-row>
                                 </v-card-text>
                              </v-card>
+                             
+                             
                              </div>
                         </div>
+                        <!-- 添加仅让政府看到的信息 -->
+                        <jiagehuishang  v-if="yq.yqbt=='价格申报'&&grInfo.dwinfo.dwlb=='住建/房管'&&ymms=='价格会商'&&ywdy.hddy.hdwzh != '首活动'"  :ywdata='data'></jiagehuishang>
 					</div>
                     <!-- 附件展示框 -->
                      <div v-if="zjlbData.length>0&&yq.yqbt=='附件'" class="modules-content" >
@@ -219,9 +222,10 @@ import { peizhi} from "./route.js";
 import { saveInfo, queryInfo ,dateObj, dataVa} from "./savedata.js";
 import addRess from "@/components/address/index.vue";
 
+import jiagehuishang from './jiagehuishang.vue'
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-	components: {upLoad,addRess,xuanfukuang},
+	components: {upLoad,addRess,xuanfukuang,jiagehuishang},
 	name:'dtyq_ywbh',
 	data() {
 		return {
@@ -825,7 +829,7 @@ export default {
                     this.tabArr.forEach(yq=>{
                         if(yq.yqbt=='项目'){
                             yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                                if(zd.zdzwmc=='楼面单价'){
+                                if(zd.zdzwmc=='楼面地价'){
                                     zd.modelVal = ((churangjin*10000)/(jirong*10000))*10000/10000
                                     if(zd.modelVal==Infinity|| zd.modelVal==undefined||zd.modelVal==null){
                                         zd.modelVal  = 0
@@ -842,7 +846,7 @@ export default {
                      this.tabArr.forEach(yq=>{
                         if(yq.yqbt=='项目'){
                             yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
-                                if(zd.zdzwmc=='楼面单价'){
+                                if(zd.zdzwmc=='楼面地价'){
                                     zd.modelVal =0
                                     this.$forceUpdate();
                                 }
