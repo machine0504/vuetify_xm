@@ -666,7 +666,7 @@ export default {
 				console.log(arr,this.dwlistData)
 				if(this.dwlistData.length==1){
 					this.pageData.currPageNo = 1;
-					this.searchFn(res[0]);
+					this.searchFn(this.dwlistData[0]);
 				}else if(this.dwlistData.length>1){
 					this.dwlistDialog = true;
 				}	
@@ -687,7 +687,7 @@ export default {
 					this.dwlistData = res;
 					if(this.dwlistData.length==1){
 						this.pageData.currPageNo = 1;
-						this.searchFn(res[0]);
+						this.searchFn(this.dwlistData[0]);
 					}else if(this.dwlistData.length>1){
 						this.dwlistDialog = true;
 					}	

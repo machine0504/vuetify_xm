@@ -495,7 +495,13 @@ export default {
           hlist =hlist.concat( c.h.filter(item=>item.isChecked))
         })
       })
-      this.$bit.router.push('applyzy_staff', { ywxh: this.ywxh, ...this.paramData, houseArr: hlist }, true);
+      //this.$bit.router.push('applyzy_staff', { ywxh: this.ywxh, ...this.paramData, houseArr: hlist }, true);
+			//let data = { ...this.paramData, ywxh: this.ywxh, ...hlist, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } };
+			// this.$http.post('/businesslpb/getHouseDetail', data, { bitload: false }).then(res=>{
+			// 	console.log(741852,res)
+			// })
+			//console.log(data)
+			
     },
     btApply() {
       if (this.hddyData.hdczqllb == '所有权' || this.hddyData.hdczqllb == '抵押权' || this.hddyData.hdczqllb == '用益权') {
