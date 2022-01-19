@@ -136,6 +136,7 @@ export default {
       var t = canvas.offsetTop;
       ev.preventDefault();
       if (ev.touches.length == 1) {
+        this.isDraw = true; //签名标记
         let obj = {
           x: ev.targetTouches[0].clientX - l,
           y: ev.targetTouches[0].clientY - 2 * t,
@@ -174,7 +175,6 @@ export default {
       var t = canvas.offsetTop;
       ev.preventDefault();
       if (ev.touches.length == 1) {
-        this.isDraw = true; //签名标记
         let obj = {
           x: ev.targetTouches[0].clientX - l,
           y: ev.targetTouches[0].clientY - 2 * t,
