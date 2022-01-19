@@ -1,5 +1,5 @@
 <template>
-    <div class='xuanfu'  v-if='activecontent'>
+    <div class='xuanfu' ref='xuanfu'  v-if='activecontent'>
         <div class='fangda'  @mousedown="move"   v-show='showfangda'>
              <div class='fangda-text'>拖曳</div>
              <div  class='fangda-text-two' @click="boxfangda('fangda')">放大</div>
@@ -93,13 +93,13 @@
 
                 
                  
-                <div v-if="showimgOrPDF=='img'" id='showimg' @mousewheel="imgfangda" @mousedown.stop="moveimg" class='right-img-box'>
+                <div v-if="showimgOrPDF=='img'" ref='showimg' id='showimg' @mousewheel="imgfangda" @mousedown.stop="moveimg" class='right-img-box'>
                      <img   :src='showImgObj.zjlj' />
                 </div>
                 <div v-if="showimgOrPDF=='pdf'"   class='pdf-content' >
                     <div class="dialog-img" ref="pdfbox" >
                         <div v-show='showpdf'>PDF正在加载当中</div>
-                        <div class='pdfbox-item' @mousedown.stop="movepddf" v-show='!showpdf' :id="`demo_${uuid}`"></div>
+                        <div class='pdfbox-item' ref='pdfbox_item' @mousedown.stop="movepddf" v-show='!showpdf' :id="`demo_${uuid}`"></div>
                     </div>
                 </div>
             </div>
@@ -168,14 +168,14 @@ export default {
         boxfangda(str){
             if(str=='shuoxiao'){
                 this.showfangda = !this.showfangda 
-                let odiv = document.querySelector('.xuanfu')
+                let odiv = this.$refs.xuanfu
                 this.offHight = odiv.offsetHeight 
                 this.offWidth = odiv.offsetWidth
                 odiv.style.height = 40 + 'px'
                 odiv.style.width =120 + 'px'
             }else{
                 this.showfangda = !this.showfangda 
-                let odiv = document.querySelector('.xuanfu')
+                let odiv = this.$refs.xuanfu
                
                 odiv.style.height = this.offHight + 'px'
                 odiv.style.width =  this.offWidth + 'px'
@@ -183,7 +183,7 @@ export default {
         },
         //放大缩小盒子
         moreContent(e){
-            let odiv = document.querySelector('.xuanfu')
+            let odiv = this.$refs.xuanfu
             let disX = e.clientX 
             let disY = e.clientY
             let height = odiv.offsetHeight 
@@ -209,7 +209,7 @@ export default {
             };
         },
         move(e){
-            let odiv = document.querySelector('.xuanfu')
+            let odiv = this.$refs.xuanfu
              //算出鼠标相对元素的位置
             let disX = e.clientX - odiv.offsetLeft;
             let disY = e.clientY - odiv.offsetTop;
@@ -234,7 +234,7 @@ export default {
         },
         
         moveimg(e){
-            let odiv = document.querySelector('#showimg')
+            let odiv = this.$refs.showimg
              //算出鼠标相对元素的位置
             let disX = e.clientX - odiv.offsetLeft;
             let disY = e.clientY - odiv.offsetTop;
@@ -259,7 +259,7 @@ export default {
         },
         
         movepddf(e){
-            let odiv = document.querySelector('.pdfbox-item')
+            let odiv = this.$refs.pdfbox_item
              //算出鼠标相对元素的位置
             let disX = e.clientX - odiv.offsetLeft;
             let disY = e.clientY - odiv.offsetTop;
@@ -297,14 +297,16 @@ export default {
                 this.pdfxuanzhuanjiaodu = 0
                 if(this.showimgOrPDF=='img'){
                     this.xuanzhuang = 0
-                    let odiv = document.querySelector('.right-img-box')
+                    let odiv = this.$refs.showimg
                     odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
+                    
                 }
 
                 this.showimgOrPDF = str
                 this.showImgObj = item
                 if(str=='pdf'){
                     this.showpdfwidth = 560
+                    
                     this.showpdf = true
                     axios.get( window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`, {
                         responseType: 'arraybuffer'
@@ -317,6 +319,9 @@ export default {
                         });
                         this.pdfh5.on("success", function () {
                             that.showpdfxuanzhun = true
+                            let odiv = that.$refs.pdfbox_item
+                            odiv.style.width = 560 +'px'
+                            odiv.style.height = 560 +'px'
                         })
                        
                     });
@@ -333,11 +338,11 @@ export default {
         
         pdfssuofang(str){
             if(str=='add'){
-                let odiv = document.querySelector('.pdfbox-item')
+                let odiv = this.$refs.pdfbox_item
                 odiv.style.width = this.showpdfwidth + 56 +'px'
                 this.showpdfwidth = this.showpdfwidth + 56
             }else{
-                let odiv = document.querySelector('.pdfbox-item')
+                let odiv = this.$refs.pdfbox_item
                 odiv.style.width = this.showpdfwidth - 56 +'px'
                 this.showpdfwidth = this.showpdfwidth - 56
             }
@@ -384,7 +389,7 @@ export default {
         emitclick(){
             this.showactive = 0
             this.showImgObj = {}
-            let odiv = document.querySelector('.xuanfu')
+            let odiv = this.$refs.xuanfu
             odiv.style.height = 500 + 'px'
             odiv.style.width =500 + 'px'
             this.$emit('cancelShowfujian')
@@ -394,12 +399,12 @@ export default {
 
         rightimg(){
             this.xuanzhuang = this.xuanzhuang + 90
-            let odiv = document.querySelector('.right-img-box')
+            let odiv = this.$refs.showimg
             odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
         },
         leftimg(){
             this.xuanzhuang = this.xuanzhuang - 90
-            let odiv = document.querySelector('.right-img-box')
+            let odiv = this.$refs.showimg
             odiv.style.transform = 'rotate('+ this.xuanzhuang+'deg)'
         },
         

@@ -605,7 +605,6 @@ export default {
         //提交给签章人员
         async SubmitQianZhang(){
 			if(this.checkbox==false){
-				
 				this.$message.error('请先同意预售行为承诺')
                 return false
 			}

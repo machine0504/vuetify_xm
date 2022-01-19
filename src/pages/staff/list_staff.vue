@@ -658,7 +658,7 @@ export default {
 					res.push({
 						dwlb:val.dwlb,
 						grqch:val.dwqch?val.dwqch:(val.grqch?val.grqch:''),
-						zjhm:val.zjhm
+						zjhm:val.dwzjhm?val.dwzjhm:(val.zjhm?val.zjhm:''),
 					})
 				})
 				let arr = [...res,{dwlb:'1',grqch:gr.grqch,zjhm:gr.zjhm}];
@@ -681,7 +681,7 @@ export default {
 						res.push({
 							dwlb:val.dwlb,
 							grqch:val.dwqch?val.dwqch:(val.grqch?val.grqch:''),
-							zjhm:val.zjhm
+							zjhm:val.dwzjhm?val.dwzjhm:(val.zjhm?val.zjhm:''),
 						})
 					})
 					this.dwlistData = res;

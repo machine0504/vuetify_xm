@@ -59,12 +59,12 @@
                         class='tijiaoanniu'
 					    v-if="!ShowTiJiao"
 						rounded 
-						@click='tijiao'
+						@click='tijiao(1)'
                         style='margin-left:30px'
 					>
 					   签字/签章
 					</v-btn>
-					<v-btn class='tijiaoanniu' style='margin-left:30px'   :disabled='!ShowTiJiao'    rounded @click="tijiao">
+					<v-btn class='tijiaoanniu' style='margin-left:30px'   :disabled='!ShowTiJiao'    rounded @click="tijiao(2)">
 						提交
 					</v-btn>
 					
@@ -243,10 +243,14 @@ export default {
                 }
             });
         },
-        async tijiao(){
+        async tijiao(index){
             if(!this.$refs.submit_form.validate()){
                 this.$message.error('请填写完整内容')
                 return false
+            }
+            //如果是点击的签章签字文件 就先调用删除filowid接口
+            if(index==1){
+                await this.$http.post('/jgdzqz/deleteFlowId',{ywbh:this.ywbh})
             }
             await this.$api.queryhtpage({ywbh:this.ywbh})
             this.$loading.show()
@@ -271,15 +275,15 @@ export default {
         },
         huitui(){
             if(this.yjnr!=''&&this.yjnr!=null){
-                     this.$http.post('/workflow/back',{hdxh:21132,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
-                         this.$loading.show()
-                         this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh}).then(res=>{
-                                this.showdio = false
-								this.$emit('newInfo')
-								this.$message.success('回退成功')
-								  
-						})
-                     })
+                    this.$http.post('/workflow/back',{hdxh:21132,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                        this.$loading.show()
+                        this.$http.post('/jgdzqz/ywht',{ywbh:this.ywbh}).then(res=>{
+                            this.$loading.hide()
+                            this.$emit('newInfo')
+                            this.$message.success('回退成功')
+                            this.showdio = false
+                        })
+                    })
             }else{
                 this.$message.error('意见内容不能为空')
             }

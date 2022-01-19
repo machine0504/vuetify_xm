@@ -196,18 +196,17 @@ export default {
             })
         },
         huitui(){
-            //价格会商回退需要一次回退到申请步骤
-           
             if(this.yjnr!=''&&this.yjnr!=null){
                 this.$loading.show()
                 this.$http.post('/workflow/back',{hdxh:21416,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                     this.$loading.show()
-                    this.showdio = false
-                    setTimeout(() => {
+                    this.$http.post('/jgdzqz/ywht',{ywbh:this.ywbh}).then(res=>{
+                        this.$loading.hide()
                         this.$emit('newInfo')
-                    }, 500);
-                    this.$message.success('回退成功')
+                        this.$message.success('回退成功')
+                        this.showdio = false
                     })
+                })
             }else{
                 this.$message.error('意见内容不能为空')
             }

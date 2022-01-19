@@ -151,12 +151,13 @@ export default {
                 this.$loading.show()
                 this.$http.post('/workflow/back',{hdxh:this.$route.query.ywxh,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                     this.$loading.show()
-                    this.showdio = false
-                    setTimeout(() => {
+                    this.$http.post('/jgdzqz/ywht',{ywbh:this.ywbh}).then(res=>{
+                        this.$loading.hide()
                         this.$emit('newInfo')
-                    }, 500);
-                    this.$message.success('回退成功')
+                        this.$message.success('回退成功')
+                        this.showdio = false
                     })
+                })
           
         },
         

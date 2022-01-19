@@ -395,12 +395,6 @@
 			},
 			//提交  
 			async tijiao(item) {
-				
-				if(this.ywxh==21417){
-					this.$loading.show()
-                    await this.$api.queryhtpage({ywbh:item.ywbh})
-				}
-
 				//这里加一个预售许可受理步骤的特殊提交
 				if(this.ywxh==15782){
                     if(this.$refs.form.validate()){
@@ -418,7 +412,7 @@
 					    this.$message.error('意见内容和预售许可证号不能为空')
 					}
 					//重庆需要签字签章的页面
-				}else if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'){
+				}else if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'||this.ywxh=='21418'){
 					if(this.yjnr==''||this.yjnr==null){
 						this.$message.error('意见内容不能为空')
 					}else{
@@ -442,7 +436,6 @@
 							})
 						})
 					}
-					
 				} //普通的提交页面
 				else{
 					if(this.yjnr!=''&&this.yjnr!=null){
@@ -465,14 +458,15 @@
             },
 			
 			//签章点击方法
-			qianZiQianZhang(item){
+			async qianZiQianZhang(item){
 				this.$loading.show()
 				let qianzhangobj = {}
 				this.qianzhangkeywordArr.forEach(item=>{
 					if(item.ywxh==this.ywxh){
 						qianzhangobj = item
 					}
-				})
+				}) 
+				await this.$http.post('/jgdzqz/deleteFlowId',{ywbh:item.ywbh})
 				qianziqianzhang(item.ywbh,qianzhangobj.addParentFileNum,qianzhangobj.keyWord,()=>{
 				})
 			},
@@ -480,25 +474,24 @@
 			huitui(item) {
 				if(this.yjnr!=''&&this.yjnr!=null){
                      this.$http.post('/workflow/back',{hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
-                         this.$loading.show()
-						 if(this.ywxh=='21516'){
-                            this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:item.ywbh}).then(res=>{
+                        this.$loading.show()
+						if(this.isChongQing){
+                            this.$http.post('/jgdzqz/ywht',{ywbh:item.ywbh}).then(res=>{
 								this.searchFn()
 								this.$message.success('回退成功')
-								 this.dialog = false
+								this.dialog = false
 							})
-						 }else{
+						}else{
                             setTimeout(() => {
 								this.searchFn()
 							}, 500);
-							 this.dialog = false
+							this.dialog = false
 							this.$message.success('回退成功')
-						 }
-                        
+						}
                      })
-                  }else{
+                }else{
                       this.$message.error('意见内容不能为空')
-                  }
+                }
 			},
       
 		
