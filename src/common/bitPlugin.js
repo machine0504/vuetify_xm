@@ -9,7 +9,7 @@ const pluginsFn = (versionType) => {
 	//亚马逊 cordova
 	if (versionType.indexOf('体验区') != -1) {
 		//人脸识别 
-		//重庆使用一体化app 但是人脸识别采用傲雄
+		//重庆使用一体化app 但是人脸识别采用傲雄 1.二维码生成方式
 		if (window.baseConfig.versionType.indexOf('重庆') != -1) {
 			plugins.bitKyc = async (kycObj) => {
 				return new Promise((resolve, reject) => {
