@@ -633,7 +633,7 @@ export default {
 				return false
 			}
 			
-			 let fujianBoolean = await this.validatefile()
+			let fujianBoolean = await this.validatefile()
             if(!fujianBoolean){
                 this.$message.error('附件未上传完成')
                 return false

@@ -143,7 +143,12 @@ export default {
             this.$loading.show()
             await this.$api.queryhtpage({ywbh:this.ywbh})
             let rest = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-                    {ywbh:this.ywbh,addParentFileNum:['5688'],keyWord:'5688_审查人',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
+                    {ywbh:this.ywbh,addParentFileNum:['5688'],
+                     keyWord:'5688_审查人',
+                     addUserNum:this.grInfo.zjhm,
+                     addUserName:this.grInfo.grqch,
+                     addUserPhone:this.grInfo.lxdh,
+                     content:''})
             
             if(!rest.isFinish){
                 this.ShowTiJiao = false
@@ -244,6 +249,10 @@ export default {
             });
         },
         async tijiao(index){
+            if(this.yjnr==''){
+                this.$message.error('请填写审核意见')
+                return false
+            }
             if(!this.$refs.submit_form.validate()){
                 this.$message.error('请填写完整内容')
                 return false
@@ -255,7 +264,7 @@ export default {
             await this.$api.queryhtpage({ywbh:this.ywbh})
             this.$loading.show()
             this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-                {ywbh:this.ywbh,addParentFileNum:['5688'],keyWord:'5688_审查人',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
+                {ywbh:this.ywbh,addParentFileNum:['5688'],keyWord:'5688_审查人,5688_审查人意见',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh,content:this.yjnr})
                 .then(async res=>{
                     this.$loading.show()
                     await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})
@@ -269,7 +278,7 @@ export default {
                             this.$emit('newInfo')
                         })
                     }else{
-                        this.$router.push({path:'/qianziiframe',query:{ywbh:this.ywbh}})
+                        this.$router.push({path:'/qianziiframe',query:{ywbh:this.ywbh,yjnr:this.yjnr}})
                     }
                 })
         },

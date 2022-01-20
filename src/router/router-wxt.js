@@ -631,4 +631,14 @@ export default [
 			auth: true
 		}
 	},
+
+	//新增存量房抵押页面
+	{
+		path: '/detail_diya',
+		name: 'detail_diya',
+		component: ( ) => import( '@/pages/detail/detail_diya' ),
+		meta: {
+			auth: true
+		}
+	},
 ]

@@ -331,11 +331,16 @@ export default {
 		async init() {
 			await this.$loading.show();
 			this.hiddenLoadFn(true);
-			this.fkjdArr = JSON.parse(localStorage.getItem('tempSelectList')).fkjd;
-			this.fkytArr = JSON.parse(localStorage.getItem('tempSelectList')).fkyt;
-            this.fkytArr = this.fkytArr.filter(item=>{
-               return  item.dickey == '建筑材料' ||  item.dickey == '设备' ||  item.dickey == '进度款' || item.dickey == '法定税费' 
-            })
+			try{
+                this.fkjdArr = JSON.parse(localStorage.getItem('tempSelectList')).fkjd;
+				this.fkytArr = JSON.parse(localStorage.getItem('tempSelectList')).fkyt;
+				this.fkytArr = this.fkytArr.filter(item=>{
+				return  item.dickey == '建筑材料' ||  item.dickey == '设备' ||  item.dickey == '进度款' || item.dickey == '法定税费' 
+				})
+			}catch(e){
+				
+			}
+			
 			//获取付款相关信息
 			await this.getDetailDataFn().then(async res1=>{
 				//获取ywdy信息

@@ -240,7 +240,7 @@
 				//价格会商
 				{ywxh:21418,
 				addParentFileNum:['5679'],
-				keyWord:'5679_重庆市中心城区商品住房销售价格自律会商确认表'},
+				keyWord:'5679_重庆市中心城区商品住房销售价格自律会商确认表,5679_时间盖章'},
 				//进度查勘
 				{ywxh:21518,
 				addParentFileNum:['5643'],
@@ -251,13 +251,13 @@
                 //预售方案
 				{ywxh:21132,
 				addParentFileNum:['5688'],
-				keyWord:'5688_审查人'},
+				keyWord:'5688_审查人,5688_审查人意见'},
 				{ywxh:21133,
 				addParentFileNum:['5688'],
-				keyWord:'5688_审核人'},
+				keyWord:'5688_审核人,5688_审核人意见'},
 				{ywxh:21134,
 				addParentFileNum:['5688','5638'],
-				keyWord:'5688_批准人,5638_预售方案监管部门盖章'},
+				keyWord:'5688_批准人,5638_预售方案监管部门盖章,5688_批准人意见'},
 			],
 
 			//进度流程
@@ -459,6 +459,10 @@
 			
 			//签章点击方法
 			async qianZiQianZhang(item){
+				if(this.yjnr==''||this.yjnr==null){
+					this.$message.error('意见内容不能为空')
+					return false
+				}
 				this.$loading.show()
 				let qianzhangobj = {}
 				this.qianzhangkeywordArr.forEach(item=>{
@@ -467,8 +471,10 @@
 					}
 				}) 
 				await this.$http.post('/jgdzqz/deleteFlowId',{ywbh:item.ywbh})
-				qianziqianzhang(item.ywbh,qianzhangobj.addParentFileNum,qianzhangobj.keyWord,()=>{
-				})
+				this.$loading.show()
+				qianziqianzhang(item.ywbh,qianzhangobj.addParentFileNum,qianzhangobj.keyWord,()=>{},this.yjnr)
+				
+				
 			},
 			//回退
 			huitui(item) {
@@ -557,7 +563,9 @@
 								keyWord:qianzhangobj.keyWord,
 								addUserNum:grInfo.zjhm,
 								addUserName:grInfo.grqch,
-								addUserPhone:grInfo.lxdh})
+								addUserPhone:grInfo.lxdh,
+								content:'待输入',
+								})
 				if(!tongyi.isFinish){
 					this.ShowTiJiao = false
 				}

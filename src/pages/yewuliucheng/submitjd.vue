@@ -226,7 +226,7 @@ export default {
         },
         async tijiao(index){
            
-            if(index==2&&this.yjnr==''){
+            if(this.yjnr==''){
                 this.$message.error('请填写审核意见')
                 return false
             }
@@ -274,7 +274,7 @@ export default {
                             })
                         }else{
                              this.$emit("cancel");
-                            this.$router.push({path:'/qianziiframe',query:{ywbh:this.ywbh}})
+                            this.$router.push({path:'/qianziiframe',query:{ywbh:this.ywbh,yjnr:this.yjnr}})
                         }
                     })
             })
