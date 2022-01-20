@@ -417,24 +417,19 @@
 						this.$message.error('意见内容不能为空')
 					}else{
 						this.$loading.show()
-						let qianzhangobj = {}
-						this.qianzhangkeywordArr.forEach(item=>{
-							if(item.ywxh==this.ywxh){
-								qianzhangobj = item
-							}
-						})
-						qianziqianzhang(item.ywbh,qianzhangobj.addParentFileNum,qianzhangobj.keyWord,()=>{
+						await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:item.ywbh},{bitload:false})
+						await this.$http.post('/jgdzqz/update/data',{ywbh:item.ywbh})
+						this.$loading.show()
+						this.$api.submitData({hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
 							this.$loading.show()
-							this.$api.submitData({hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
-								this.$loading.show()
-								this.dialog = false
-								//这里等待0.5秒  让后台流程代码走完再刷新列表
-								setTimeout(() => {
-									this.searchFn()
-								}, 500);
-								this.$message.success('审核成功')
-							})
+							this.dialog = false
+							//这里等待0.5秒  让后台流程代码走完再刷新列表
+							setTimeout(() => {
+								this.searchFn()
+							}, 500);
+							this.$message.success('审核成功')
 						})
+						
 					}
 				} //普通的提交页面
 				else{
@@ -549,26 +544,13 @@
         //这里是重庆特殊的提交方案  判断签名签字是否完成 没完成则显示签名/签章按钮
 	    if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'||this.ywxh=='21418'){
 			this.$loading.show()
-			let grInfo = JSON.parse(localStorage.getItem("_userinfo"))  
-			let qianzhangobj = {}
-			this.qianzhangkeywordArr.forEach(item=>{
-					if(item.ywxh==this.ywxh){
-						qianzhangobj = item
-					}
-				})
-				await this.$api.queryhtpage({ywbh:item.ywbh})
-				let tongyi = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-								{ywbh:item.ywbh,
-								addParentFileNum:qianzhangobj.addParentFileNum,
-								keyWord:qianzhangobj.keyWord,
-								addUserNum:grInfo.zjhm,
-								addUserName:grInfo.grqch,
-								addUserPhone:grInfo.lxdh,
-								content:'待输入',
-								})
-				if(!tongyi.isFinish){
-					this.ShowTiJiao = false
-				}
+		    let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh})
+            //先判断是否签章签字完成
+			if(qianzhangdata.isExist==true&&qianzhangdata.signData&&qianzhangdata.signData.isFinish==true){
+				
+			}else{
+                this.ShowTiJiao = false
+			}
 		} 
 
         this.yjnr = null;
