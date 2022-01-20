@@ -40,8 +40,8 @@
                 <v-tab href="#tab_diyaren"  key="tab_diyaren" title="抵押人">
 					<span>抵押人</span>
 				</v-tab>
-                <v-tab-item :eager='showTabItem' value="tab_diyaren" key="tab_diyaren">
-                    <diyaren :data="modulesData"></diyaren>
+                <v-tab-item  value="tab_diyaren" key="tab_diyaren">
+                    <diyaren @changeyinhang='changeyinhang' :yinhangarr='yinhangArrtext'  :data="modulesData"></diyaren>
                 </v-tab-item>
                 
                 <!-- 这里是合同维护页签 -->
@@ -130,13 +130,23 @@ export default {
             btnType:{},
 
             yinhang:[],
+
+            yinhangzhuangtai:null,
+            yinhangtext:'',
+
+            yinhangArrtext:[]
         }
     },
 
     async mounted(){
         this.ywxh = this.$route.query.ywxh
         this.ywbh = this.$route.query.ywbh
-      
+        // this.yinhangzhuangtai = await this.$http.post('/v1/business/dyywYhshzt',{ywbh:this.ywbh})
+        this.yinhang = await this.$http.post('/v2/business/query/queryDwListInfoByDwlb', { dwlb: '银行' });
+        this.yinhangArrtext = []
+        this.yinhang.forEach(item=>{
+            this.yinhangArrtext.push(item.dwqch)
+        })
         this.getYwdyFn(async ()=>{
             this.getPageConfigFn(()=>{
                 this.getDetailDataFn(()=>{
@@ -263,32 +273,48 @@ export default {
                 this.zjlbData = res.total; 
             })
         },
-
+        //监听银行的改变
+        changeyinhang(e){
+            this.yinhangtext = e
+        },
         btnTypeFn(){
             this.btnType = {
                 tip: `请确认以上信息,如实无误!`,
                 btns:[
                     {
-                        str: `保存`,
-                        color: '#FF9652',
-                        fn: async () => {
-                            
-                        }
-                    },
-                    {
                         str: `提交信息给银行`,
                         color: '#FF9652',
                         fn: async () => {
-                            
+                            if(this.yinhangtext==''||this.yinhangtext==null||this.yinhangtext==undefined){
+                                this.tab = 'tab_diyaren'
+                                this.$message.error('请先选择贷款银行')
+                                return false
+                            }
+                            let addyinhang = {dwinfo:{}}
+                            this.yinhang.forEach(item=>{
+                                if(item.dwqch==this.yinhangtext){
+                                   addyinhang.dwinfo = item 
+                                }
+                            })
+                            this.modulesData.jd_gr=[]
+                            this.modulesData.jd_ql={
+                                dyq: [],
+                                syq: [],
+                                xzq: [],
+                                yyq:[],
+                            }
+                            this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,addyinhang);
+                            this.$bit.addJDQLFn (this.modulesData,this.ywdy.hddy,addyinhang);
+                            this.$loading.show()
+                            this.$api.saveData(this.modulesData).then(res=>{
+                                
+                            })
                         }
                     },
                 ]
             }
         },
-        //获取开户行列表
-		initYinhang() {
-			return this.$http.post('/v2/business/query/queryDwListInfoByDwlb', { dwlb: '银行' });
-		},
+        
 
     }
 }

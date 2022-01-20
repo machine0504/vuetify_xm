@@ -67,17 +67,19 @@
             <v-card outlined>
                 <v-card-text  class="pa-1 pb-3 pt-1">
                     <v-row  class="pa-0 ma-0">
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-autocomplete
-                                label="收款企业开户行"
-                                placeholder='请输入收款企业开户行'
-                                auto-grow
-                                :items="yinhang"
-                                itemText="dwqch"
-                                itemValue="dwqch"
-                                ></bit-autocomplete>
+                        <v-col class="pa-0 px-2 ma-2" cols="12" sm="12" md="6" lg="4">
+                            <v-autocomplete
+                            v-model="yinhangchange"
+                            :items="yinhangarr"
+                            dense
+                            chips
+                            no-data-text='搜索不到相关数据'
+                            label="请选择贷款银行"
+                            
+                        ></v-autocomplete>
                         </v-col>
                     </v-row>
+                   
                 </v-card-text>
             </v-card>
         </div>
@@ -88,7 +90,20 @@
 export default {
     name:'diyaren',
     async mounted(){
-         this.yinhang = await this.$http.post('/v2/business/query/queryDwListInfoByDwlb', { dwlb: '银行' });
+        if(this.data.jd_gr.length>0){
+            this.data.jd_gr.forEach(item=>{
+                if(item.qllb=='抵押权'){
+                    this.yinhangchange =  item.grqch
+                }
+            })
+        }
+    },
+    watch:{
+        yinhangchange:function(){
+            console.log(this.yinhangchange)
+            this.$emit('changeyinhang',this.yinhangchange)
+        },
+       
     },
     props:{
         data:{
@@ -97,10 +112,18 @@ export default {
                 return {}
             },
         },
+        yinhangarr:{
+            type:Array,
+            default(){
+                return []
+            },
+        },
+        
     },
     data(){
          return{
-             yinhang:[],
+            yinhang:[],
+            yinhangchange:''
         }
     }
        
@@ -124,4 +147,7 @@ export default {
 		color: #F0AD4E;
 		line-height: 20px;
 	}
+::v-deep .theme--light.v-chip{
+    background: none;
+}
 </style>
