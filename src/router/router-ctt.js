@@ -50,6 +50,12 @@ export default [
 				component: () => import('../pages/ctt/xzqh/split'),
 				meta:{ title: '行政区划拆分',cttBar: true}
 			},
+			{
+			    path: 'yw/govpubyw',
+			    name: 'ctt-govpubyw',
+			    component: () => import('../pages/ctt/yw/pubyw/govpubyw'),
+			    meta:{ title: '业务列表',cttBar: true ,keepAlive: false}
+			},
             {
                 path: 'yw/pubyw',
                 name: 'ctt-pubyw',
