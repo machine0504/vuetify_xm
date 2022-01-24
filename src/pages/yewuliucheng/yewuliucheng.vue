@@ -51,7 +51,6 @@
 						<v-col   v-if="isChongQing&&item.sjywmc!='单位管理'" cols="12" sm="12" md="6" lg="4">
 							<bit-input  auto-grow label="项目名称" v-model="item.xmtgm" disabled></bit-input>
 						</v-col>
-
                         <v-col   v-if="isChongQing&&(item.sjywmc=='进度勘察'||item.sjywmc=='价格会商'||item.sjywmc=='预售方案')" cols="12" sm="12" md="6" lg="4">
 							<bit-input  auto-grow label="规划楼栋号" v-model="item.zhuanghao" disabled></bit-input>
 						</v-col>
@@ -74,7 +73,12 @@
 						<v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
 						</v-col>
-						
+						<v-col v-if="(item.llywmc.indexOf('限制') > -1 ) || (item.sjywmc.indexOf('合同注销') > -1)" cols="12" sm="12" md="6" lg="4">
+							<bit-input  auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
+						</v-col>
+						<v-col v-if="(item.llywmc.indexOf('限制') > -1) || (item.sjywmc.indexOf('合同注销') > -1)" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="幢坐落" v-model="item.zzl" disabled></bit-input>
+						</v-col>
 
 					
 					</v-row>
