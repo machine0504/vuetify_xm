@@ -381,7 +381,7 @@ export default {
 				jd_gr: [],
 				yd_f: {}
 			},
-
+			htyl:[],
 			showXiangMu: true,
 			showDong: [],
 
@@ -525,15 +525,35 @@ export default {
 				//获取ywdy信息
 				await this.getYwdyFn().then(async res2=>{
 					await this.getRightHolderConfirmData().then(async res3=>{
-						//获取资料上传列表
-						await this.getZjlbFn().then(async res4=>{
-							this.btnTypeFn();
-							
+						//获取业务输出信息
+						await this.gethtpageFn(async () => {
+							//获取资料上传列表
+							await this.getZjlbFn().then(async res4=>{
+								this.btnTypeFn();
+								
+							});
 						});
 					});
 				})
 			});
 			
+		},
+		//根据ywbh获取输出信息
+		async gethtpageFn(callback){
+			this.$loading.show();
+			this.htyl = [];
+			let	dqwqlb = this.ywdy.hddy.hdczqllb;
+			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb}).then(async res=>{
+				if (res.htyl) {
+					this.htyl = res.htyl ? res.htyl : [];
+				}
+				if (callback) {
+					callback();
+				}
+				this.$loading.hide();
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
 		},
 		//监听付款重点付款金额是否超过上限制 如果付款用途无重点将值改成0
 		watchMoneyInput(v, index) {
