@@ -51,7 +51,7 @@
                     <v-btn
 					    v-if="!ShowTiJiao"
 						class='tijiaoanniu' rounded 
-						@click='tijiao'
+						@click='tijiao(1)'
                         style='margin-left:30px'
                         
 					>
@@ -140,13 +140,13 @@ export default {
         async refresh() {
             this.$loading.show()
             this.ShowTiJiao = true
-            await this.$api.queryhtpage({ywbh:this.ywbh})
-            let rest = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-                    {ywbh:this.ywbh,addParentFileNum:['5643'],keyWord:'5643_现场勘察人01',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
-     
-             if(rest.isFinish!=true){
-                   this.ShowTiJiao = false
-			    }
+            let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+            //先判断是否签章签字完成
+			if(qianzhangdata.isExist==true&&qianzhangdata.signData&&qianzhangdata.signData.isFinish==true){
+				
+			}else{
+                this.ShowTiJiao = false
+			}
 
             await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                     this.$loading.hide()
@@ -225,7 +225,8 @@ export default {
             })
         },
         async tijiao(index){
-            if(index==2&&this.yjnr==''){
+           
+            if(this.yjnr==''){
                 this.$message.error('请填写审核意见')
                 return false
             }
@@ -234,12 +235,17 @@ export default {
                 return false
             }
             if(this.imgSrcArr.length<=0){
-                 this.$message.error('请上传楼栋图片')
+                this.$message.error('请上传楼栋图片')
                 return false
+            }
+            this.$loading.show()
+            //如果是点击的签章签字文件 就先调用删除filowid接口
+            if(index==1){
+                await this.$http.post('/jgdzqz/deleteFlowId',{ywbh:this.ywbh})
             }
             let data = {}
             this.$loading.show()
-             await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
+            await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 data = res
 			})
             data.hd.htsxrq = this.htsxrq
@@ -249,41 +255,48 @@ export default {
               
             })
             this.$loading.show()
-            //这里
-          
             this.$api.saveData(data).then(async res => {
                 await this.$api.queryhtpage({ywbh:this.ywbh})
                 this.$loading.show()
-                this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
+                //index等于1就是签章/签章   等于2就是提交
+                if(index==1){
+                    this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
                     {ywbh:this.ywbh,addParentFileNum:['5643'],keyWord:'5643_现场勘察人01',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
                     .then(async res=>{
                         this.$loading.show()
                         await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})
                         if(res.isFinish){
-                            this.$loading.show()
-                            await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh,},{bitload:false})
-                            this.$api.submitData({hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
-                                this.$loading.hide()
-                                this.$message.success('审核成功')
-                                this.showdio = false
-                                this.$emit('newInfo')
-                            })
+                           
                         }else{
-                             this.$emit("cancel");
-                            this.$router.push({path:'/qianziiframe',query:{ywbh:this.ywbh}})
+                            this.$emit("cancel");
+                            this.$router.push({path:'/qianziiframe',query:{ywbh:this.ywbh,yjnr:this.yjnr}})
                         }
                     })
+                }else{
+                    this.$loading.show()
+                    await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+					await this.$http.post('/jgdzqz/update/data',{ywbh:this.ywbh})
+                    this.$loading.show()
+                    this.$api.submitData({hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                        this.$loading.hide()
+                        this.$message.success('审核成功')
+                        this.showdio = false
+                        this.$emit('newInfo')
+                    })
+                }
+                
             })
         },
         huitui(){
             if(this.yjnr!=''&&this.yjnr!=null){
-                     this.$http.post('/workflow/back',{hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
-                         this.$loading.show()
-                         this.showdio = false
-                         setTimeout(() => { 
-                                 this.$emit('newInfo')
-                         }, 500);
-                         this.$message.success('回退成功')
+                    this.$http.post('/workflow/back',{hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                        this.$loading.show()
+                        this.$http.post('/jgdzqz/ywht',{ywbh:this.ywbh}).then(res=>{
+                            this.$loading.hide()
+                            this.$emit('newInfo')
+                            this.$message.success('回退成功')
+                            this.showdio = false
+                        })
                      })
             }else{
                 this.$message.error('意见内容不能为空')

@@ -6,6 +6,11 @@ export default {
   data() {
     return {};
   },
+  // created(){
+  //   console.log(window.location)
+  //   console.log(window.location.origin+window.location.pathname+'#/user')
+  //   // window.location.href=window.location.origin+window.location.pathname+'user'
+  // }
   created() {
     //测试环境调用
     fetch("https://paasstandard.isigning.cn/gateway/paas-auth/oauth/token", {
@@ -25,8 +30,8 @@ export default {
         // 推荐使用 URLSearchParams 来构建url参数，这样的参数自动被 encodeURIComponent
         var params = new URLSearchParams()
         params.append('token', res.data.access_token)
-        params.append('callback', 'https://www.baidu.com')
-        // params.append('extra', JSON.stringify({realName: "缪代旭",idCardNo:"510311199505042334"}))
+        params.append('callback', window.location.origin+window.location.pathname+'#/qc_face')
+        params.append('extra', JSON.stringify({key:window.location.href}))
         params.append('basic', JSON.stringify({realName: "缪代旭",idCardNo:"510311199505042334"}))
         window.location.href = `${domain}?${params.toString()}`
         // if (this.$bit.deviceType == "PC") {

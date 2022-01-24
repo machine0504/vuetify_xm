@@ -96,8 +96,9 @@
         <v-dialog class='city-box-form' v-model="zongdidaimabox" width="280" >
             <div>
                 <v-card light class="mx-auto pa-4 py-2" width="280">
-                    <div class='city-search-box'>
+                    <div :class="{'city-search-box-show':shownew}" class='city-search-box'>
 				        <input v-model="zongdidaima" placeholder='请输入宗地不动产单元号' class='city-search' type="text" />
+                        <input style="margin-top:37px" v-model="yongdiguihuaxuke" v-if='shownew' placeholder='请输入用地规划许可号' class='city-search' type="text" />
                     </div>
                     <div class='button-box-two'>
                         
@@ -153,6 +154,7 @@ export default {
             testzidian:'',
             zongdidaimabox:false,
             zongdidaima:'',
+            yongdiguihuaxuke:'',
             shownew:true,
 
             zongdiitem:{},
@@ -180,7 +182,14 @@ export default {
                 this.$message.error('请输入正确的宗地单元号码')
                 return false
             }
-            
+            this.$loading.show()
+            //检测系统是否存在相同的宗地和用地规划许可证号码
+            let newIsFalse =  await this.$http.get('/v2/business/validate/permitNumAndZddjdydm?zddjdydm='+this.zongdidaima+'F00000000&permitNum=')
+            if(!newIsFalse){
+                this.$message.error('系统中存在相同的宗地号码')
+                this.$loading.hide()()
+                return false
+            }
             this.$loading.show()
             let data = {
                 jd_f:{}
@@ -287,7 +296,20 @@ export default {
                 this.$message.error('请输入正确的宗地单元号码')
                 return false
             }
-          
+            //检测系统是否存在相同的宗地和用地规划许可证号码
+            if(this.yongdiguihuaxuke==''||this.yongdiguihuaxuke==null){
+                this.$message.error('请输入正确的用地规划许可证号码')
+                return false
+            }
+            this.$loading.show()
+            
+            let newIsFalse =  await this.$http.get('/v2/business/validate/permitNumAndZddjdydm?zddjdydm='+this.zongdidaima+'F00000000&permitNum='+this.yongdiguihuaxuke)
+            if(!newIsFalse){
+                this.$message.error('系统中存在相同的宗地号码或用地规划许可证')
+                this.$loading.hide()()
+                return false
+            }
+
             let chuanshuzongdi = this.zongdidaima + 'F'
             let zhuanghaodata = await this.$http.post('/generate/getIds',{groundId:chuanshuzongdi,num:1})
             let zhuanghao = zhuanghaodata.data
@@ -296,6 +318,7 @@ export default {
             data = await dwgl();
             data.hd = {ywxlxh:21311}
             //data.jd_f.zddjdydm = this.zongdidaima
+            data.jd_f.jsydghxkzh = this.yongdiguihuaxuke
             data.jd_f.zhlist[0].zhdjdydm = zhuanghao[0].dongId
             data.jd_f.zhlist[0].hlist[0].hdjdydm = zhuanghao[0].householdId
             data.ywxh = 21315
@@ -487,7 +510,7 @@ export default {
 }
 
 .city-search-box{
-	height: 32px;
+	min-height: 32px;
 	width: 100%;
 	position: relative;
 	display: flex;
@@ -508,9 +531,6 @@ export default {
 	padding-left: 5px;
 	box-sizing: border-box;
 	font-size: 14px;
-	position: absolute;
-	left:0px;
-	top:0px;
     border: 1px solid ;
     border-color: rgba(122, 106, 14, 0.479);;
     border-radius: 4px;
@@ -535,6 +555,9 @@ export default {
 		cursor: pointer;
 		border-radius: 5px;
 	}
+}
+.city-search-box-show{
+    height: 69px;
 }
 
 </style>

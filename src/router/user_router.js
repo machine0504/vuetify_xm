@@ -138,4 +138,10 @@ export default [{
   name: 'faceiframe',
   component: () => import('../pages/qzsign/faceiframe')
 },
+//重庆人脸识别
+{
+  path: '/qc_face',
+  name: 'qc_face',
+  component: () => import('../pages/qzsign/qc_face')
+},
 ]

@@ -59,12 +59,12 @@
                         class='tijiaoanniu'
 					    v-if="!ShowTiJiao"
 						rounded 
-						@click='tijiao'
+						@click='tijiao(1)'
                         style='margin-left:30px'
 					>
 					   签字/签章
 					</v-btn>
-					<v-btn class='tijiaoanniu' style='margin-left:30px'   :disabled='!ShowTiJiao'    rounded @click="tijiao">
+					<v-btn class='tijiaoanniu' style='margin-left:30px'   :disabled='!ShowTiJiao'    rounded @click="tijiao(2)">
 						提交
 					</v-btn>
 					
@@ -141,11 +141,11 @@ export default {
         async refresh() {
             this.ShowTiJiao = true
             this.$loading.show()
-            await this.$api.queryhtpage({ywbh:this.ywbh})
-            let rest = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-                    {ywbh:this.ywbh,addParentFileNum:['5688'],keyWord:'5688_审查人',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
-            
-            if(!rest.isFinish){
+            let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+            //先判断是否签章签字完成
+			if(qianzhangdata.isExist==true&&qianzhangdata.signData&&qianzhangdata.signData.isFinish==true){
+				
+			}else{
                 this.ShowTiJiao = false
 			}
             this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
@@ -184,6 +184,7 @@ export default {
         //上传现场照片
         uploadFile1(e,wjmc){
             let xh = ''
+            let wjmct = wjmc
             if(wjmc=='审核人员上传资料'){
                 xh = this.shenhewjxh
             }else{
@@ -212,7 +213,7 @@ export default {
                             imgdata:valueUrl.split('base64,')[1],
                             sjly: "现场拍摄",
                             ywbh: that.ywbh,
-                            zjmc: wjmc,
+                            zjmc: wjmct,
                             zjxh:xh
                             }).then(res=>{
                                 that.refresh()
@@ -228,7 +229,7 @@ export default {
                             .post("/file/upload", {
                             zjxh: xh,
                             ywbh: that.ywbh,
-                            zjmc: wjmc,
+                            zjmc: wjmct,
                             imgdata: that.valueUrl.split(",")[1],
                             suffix: "pdf",
                             sjly: "现场拍摄",
@@ -243,43 +244,58 @@ export default {
                 }
             });
         },
-        async tijiao(){
+        async tijiao(index){
+            if(this.yjnr==''){
+                this.$message.error('请填写审核意见')
+                return false
+            }
             if(!this.$refs.submit_form.validate()){
                 this.$message.error('请填写完整内容')
                 return false
             }
-            await this.$api.queryhtpage({ywbh:this.ywbh})
-            this.$loading.show()
-            this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-                {ywbh:this.ywbh,addParentFileNum:['5688'],keyWord:'5688_审查人',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
+            //如果是点击的签章签字文件 就先调用删除filowid接口
+            if(index==1){
+                await this.$http.post('/jgdzqz/deleteFlowId',{ywbh:this.ywbh})
+            }
+
+            if(index==1){
+                await this.$api.queryhtpage({ywbh:this.ywbh})
+                this.$loading.show()
+                this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
+                {ywbh:this.ywbh,addParentFileNum:['5688'],keyWord:'5688_审查人,5688_审查人意见',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh,content:this.yjnr})
                 .then(async res=>{
                     this.$loading.show()
                     await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})
                     if(res.isFinish){
-                        this.$loading.show()
-                        await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh,},{bitload:false})
-                        this.$api.submitData({hdxh:21132,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
-                            this.$loading.hide()
-                            this.$message.success('审核成功')
-                            this.showdio = false
-                            this.$emit('newInfo')
-                        })
                     }else{
-                        this.$router.push({path:'/qianziiframe',query:{ywbh:this.ywbh}})
+                        this.$router.push({path:'/qianziiframe',query:{ywbh:this.ywbh,yjnr:this.yjnr}})
                     }
                 })
+            }else{
+                this.$loading.show()
+                await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+                await this.$http.post('/jgdzqz/update/data',{ywbh:this.ywbh})
+                this.$loading.show()
+                this.$api.submitData({hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                    this.$loading.hide()
+                    this.$message.success('审核成功')
+                    this.showdio = false
+                    this.$emit('newInfo')
+                })
+            }
+           
         },
         huitui(){
             if(this.yjnr!=''&&this.yjnr!=null){
-                     this.$http.post('/workflow/back',{hdxh:21132,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
-                         this.$loading.show()
-                         this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh}).then(res=>{
-                                this.showdio = false
-								this.$emit('newInfo')
-								this.$message.success('回退成功')
-								  
-						})
-                     })
+                    this.$http.post('/workflow/back',{hdxh:21132,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                        this.$loading.show()
+                        this.$http.post('/jgdzqz/ywht',{ywbh:this.ywbh}).then(res=>{
+                            this.$loading.hide()
+                            this.$emit('newInfo')
+                            this.$message.success('回退成功')
+                            this.showdio = false
+                        })
+                    })
             }else{
                 this.$message.error('意见内容不能为空')
             }

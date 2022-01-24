@@ -15,9 +15,20 @@ export let dwgl =   ()=>{
 
         Vue.prototype.$api.getDwInfo({ dwqch: grInfo.dwinfo.dwqch, zjhm: grInfo.dwinfo.zjhm ? grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
             kfqyInfo = {...res}
+            if(kfqyInfo.fddbr==null||kfqyInfo.fddbr==undefined){
+                Vue.prototype.$loading.hide()
+                Vue.prototype.$confirm('申请企业下无法定代表人相关信息',[
+                    {
+                    text:'知道了',
+                    onPress:async ()=>{}
+                    }
+                ])
+                return false
+            }
             kfqyInfo.fddbr.grxh = null;
             kfqyInfo.fddbr.dwxh = null;
             kfqyInfo.dwlb = '开发企业'
+           
             kfqyInfo.grxx = [kfqyInfo.fddbr]
             kfqyInfo.dwxh = null
             kfqyInfo.dwqch = grInfo.dwinfo.dwqch

@@ -240,7 +240,7 @@
 				//价格会商
 				{ywxh:21418,
 				addParentFileNum:['5679'],
-				keyWord:'5679_重庆市中心城区商品住房销售价格自律会商确认表'},
+				keyWord:'5679_重庆市中心城区商品住房销售价格自律会商确认表,5679_时间盖章'},
 				//进度查勘
 				{ywxh:21518,
 				addParentFileNum:['5643'],
@@ -251,13 +251,13 @@
                 //预售方案
 				{ywxh:21132,
 				addParentFileNum:['5688'],
-				keyWord:'5688_审查人'},
+				keyWord:'5688_审查人,5688_审查人意见'},
 				{ywxh:21133,
 				addParentFileNum:['5688'],
-				keyWord:'5688_审核人'},
+				keyWord:'5688_审核人,5688_审核人意见'},
 				{ywxh:21134,
 				addParentFileNum:['5688','5638'],
-				keyWord:'5688_批准人,5638_预售方案监管部门盖章'},
+				keyWord:'5688_批准人,5638_预售方案监管部门盖章,5688_批准人意见'},
 			],
 
 			//进度流程
@@ -395,12 +395,6 @@
 			},
 			//提交  
 			async tijiao(item) {
-				
-				if(this.ywxh==21417){
-					this.$loading.show()
-                    await this.$api.queryhtpage({ywbh:item.ywbh})
-				}
-
 				//这里加一个预售许可受理步骤的特殊提交
 				if(this.ywxh==15782){
                     if(this.$refs.form.validate()){
@@ -418,31 +412,25 @@
 					    this.$message.error('意见内容和预售许可证号不能为空')
 					}
 					//重庆需要签字签章的页面
-				}else if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'){
+				}else if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'||this.ywxh=='21418'){
 					if(this.yjnr==''||this.yjnr==null){
 						this.$message.error('意见内容不能为空')
 					}else{
 						this.$loading.show()
-						let qianzhangobj = {}
-						this.qianzhangkeywordArr.forEach(item=>{
-							if(item.ywxh==this.ywxh){
-								qianzhangobj = item
-							}
-						})
-						qianziqianzhang(item.ywbh,qianzhangobj.addParentFileNum,qianzhangobj.keyWord,()=>{
+						await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:item.ywbh},{bitload:false})
+						await this.$http.post('/jgdzqz/update/data',{ywbh:item.ywbh})
+						this.$loading.show()
+						this.$api.submitData({hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
 							this.$loading.show()
-							this.$api.submitData({hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
-								this.$loading.show()
-								this.dialog = false
-								//这里等待0.5秒  让后台流程代码走完再刷新列表
-								setTimeout(() => {
-									this.searchFn()
-								}, 500);
-								this.$message.success('审核成功')
-							})
+							this.dialog = false
+							//这里等待0.5秒  让后台流程代码走完再刷新列表
+							setTimeout(() => {
+								this.searchFn()
+							}, 500);
+							this.$message.success('审核成功')
 						})
+						
 					}
-					
 				} //普通的提交页面
 				else{
 					if(this.yjnr!=''&&this.yjnr!=null){
@@ -465,40 +453,46 @@
             },
 			
 			//签章点击方法
-			qianZiQianZhang(item){
+			async qianZiQianZhang(item){
+				if(this.yjnr==''||this.yjnr==null){
+					this.$message.error('意见内容不能为空')
+					return false
+				}
 				this.$loading.show()
 				let qianzhangobj = {}
 				this.qianzhangkeywordArr.forEach(item=>{
 					if(item.ywxh==this.ywxh){
 						qianzhangobj = item
 					}
-				})
-				qianziqianzhang(item.ywbh,qianzhangobj.addParentFileNum,qianzhangobj.keyWord,()=>{
-				})
+				}) 
+				await this.$http.post('/jgdzqz/deleteFlowId',{ywbh:item.ywbh})
+				this.$loading.show()
+				qianziqianzhang(item.ywbh,qianzhangobj.addParentFileNum,qianzhangobj.keyWord,()=>{},this.yjnr)
+				
+				
 			},
 			//回退
 			huitui(item) {
 				if(this.yjnr!=''&&this.yjnr!=null){
                      this.$http.post('/workflow/back',{hdxh:this.ywxh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
-                         this.$loading.show()
-						 if(this.ywxh=='21516'){
-                            this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:item.ywbh}).then(res=>{
+                        this.$loading.show()
+						if(this.isChongQing){
+                            this.$http.post('/jgdzqz/ywht',{ywbh:item.ywbh}).then(res=>{
 								this.searchFn()
 								this.$message.success('回退成功')
-								 this.dialog = false
+								this.dialog = false
 							})
-						 }else{
+						}else{
                             setTimeout(() => {
 								this.searchFn()
 							}, 500);
-							 this.dialog = false
+							this.dialog = false
 							this.$message.success('回退成功')
-						 }
-                        
+						}
                      })
-                  }else{
+                }else{
                       this.$message.error('意见内容不能为空')
-                  }
+                }
 			},
       
 		
@@ -550,24 +544,13 @@
         //这里是重庆特殊的提交方案  判断签名签字是否完成 没完成则显示签名/签章按钮
 	    if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'||this.ywxh=='21418'){
 			this.$loading.show()
-			let grInfo = JSON.parse(localStorage.getItem("_userinfo"))  
-			let qianzhangobj = {}
-			this.qianzhangkeywordArr.forEach(item=>{
-					if(item.ywxh==this.ywxh){
-						qianzhangobj = item
-					}
-				})
-				await this.$api.queryhtpage({ywbh:item.ywbh})
-				let tongyi = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-								{ywbh:item.ywbh,
-								addParentFileNum:qianzhangobj.addParentFileNum,
-								keyWord:qianzhangobj.keyWord,
-								addUserNum:grInfo.zjhm,
-								addUserName:grInfo.grqch,
-								addUserPhone:grInfo.lxdh})
-				if(!tongyi.isFinish){
-					this.ShowTiJiao = false
-				}
+		    let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh})
+            //先判断是否签章签字完成
+			if(qianzhangdata.isExist==true&&qianzhangdata.signData&&qianzhangdata.signData.isFinish==true){
+				
+			}else{
+                this.ShowTiJiao = false
+			}
 		} 
 
         this.yjnr = null;
