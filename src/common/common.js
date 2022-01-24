@@ -2295,6 +2295,15 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 					val.sm = val.sm ? val.sm : modulesData.yd_ql.syq[ 0 ].sm;
 				} )
 			}
+			//限制  现在支持将登一个人
+			if ( modulesData.jd_ql&&modulesData.jd_ql.xzq.length > 0 && hddy.hdczqllb == '限制权' ) {
+				modulesData.jd_ql.xzq.forEach( val => {
+					val.htsxrq = modulesData.jd_ql.xzq[ 0 ].htsxrq;
+					val.qlqsrq = modulesData.jd_ql.xzq[ 0 ].qlqsrq;
+					val.qljsrq = modulesData.jd_ql.xzq[ 0 ].qljsrq;
+					val.sm = val.sm ? val.sm : modulesData.jd_ql.xzq[ 0 ].sm;
+				} )
+			}
 
 			//如果快递信息未填 全称 地址 电话
 			if(modulesData.kdxx){
