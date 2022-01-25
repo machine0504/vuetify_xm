@@ -141,11 +141,11 @@ export default {
         async refresh() {
             this.ShowTiJiao = true
             this.$loading.show()
-            await this.$api.queryhtpage({ywbh:this.ywbh})
-            let rest = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-                    {ywbh:this.ywbh,addParentFileNum:['5688'],keyWord:'5688_审查人',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
-            
-            if(!rest.isFinish){
+            let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+            //先判断是否签章签字完成
+			if(qianzhangdata.isExist==true&&qianzhangdata.signData&&qianzhangdata.signData.isFinish==true){
+				
+			}else{
                 this.ShowTiJiao = false
 			}
             this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
@@ -184,6 +184,7 @@ export default {
         //上传现场照片
         uploadFile1(e,wjmc){
             let xh = ''
+            let wjmct = wjmc
             if(wjmc=='审核人员上传资料'){
                 xh = this.shenhewjxh
             }else{
@@ -212,7 +213,7 @@ export default {
                             imgdata:valueUrl.split('base64,')[1],
                             sjly: "现场拍摄",
                             ywbh: that.ywbh,
-                            zjmc: wjmc,
+                            zjmc: wjmct,
                             zjxh:xh
                             }).then(res=>{
                                 that.refresh()
@@ -228,7 +229,7 @@ export default {
                             .post("/file/upload", {
                             zjxh: xh,
                             ywbh: that.ywbh,
-                            zjmc: wjmc,
+                            zjmc: wjmct,
                             imgdata: that.valueUrl.split(",")[1],
                             suffix: "pdf",
                             sjly: "现场拍摄",
@@ -244,6 +245,10 @@ export default {
             });
         },
         async tijiao(index){
+            if(this.yjnr==''){
+                this.$message.error('请填写审核意见')
+                return false
+            }
             if(!this.$refs.submit_form.validate()){
                 this.$message.error('请填写完整内容')
                 return false
@@ -252,26 +257,33 @@ export default {
             if(index==1){
                 await this.$http.post('/jgdzqz/deleteFlowId',{ywbh:this.ywbh})
             }
-            await this.$api.queryhtpage({ywbh:this.ywbh})
-            this.$loading.show()
-            this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
-                {ywbh:this.ywbh,addParentFileNum:['5688'],keyWord:'5688_审查人',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh})
+
+            if(index==1){
+                await this.$api.queryhtpage({ywbh:this.ywbh})
+                this.$loading.show()
+                this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',
+                {ywbh:this.ywbh,addParentFileNum:['5688'],keyWord:'5688_审查人,5688_审查人意见',addUserNum:this.grInfo.zjhm,addUserName:this.grInfo.grqch,addUserPhone:this.grInfo.lxdh,content:this.yjnr})
                 .then(async res=>{
                     this.$loading.show()
                     await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})
                     if(res.isFinish){
-                        this.$loading.show()
-                        await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh,},{bitload:false})
-                        this.$api.submitData({hdxh:21132,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
-                            this.$loading.hide()
-                            this.$message.success('审核成功')
-                            this.showdio = false
-                            this.$emit('newInfo')
-                        })
                     }else{
-                        this.$router.push({path:'/qianziiframe',query:{ywbh:this.ywbh}})
+                        this.$router.push({path:'/qianziiframe',query:{ywbh:this.ywbh,yjnr:this.yjnr}})
                     }
                 })
+            }else{
+                this.$loading.show()
+                await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+                await this.$http.post('/jgdzqz/update/data',{ywbh:this.ywbh})
+                this.$loading.show()
+                this.$api.submitData({hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                    this.$loading.hide()
+                    this.$message.success('审核成功')
+                    this.showdio = false
+                    this.$emit('newInfo')
+                })
+            }
+           
         },
         huitui(){
             if(this.yjnr!=''&&this.yjnr!=null){

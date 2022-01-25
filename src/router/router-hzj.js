@@ -276,6 +276,11 @@ export default [
 		component: ( ) => import( '@/pages/list/list_jdck.vue' ),
 	},
 	{
+		path: '/list_gengzheng',
+		name: 'list_gengzheng',
+		component: ( ) => import( '@/pages/list/list_gengzheng.vue' ),
+	},
+	{
 		path: '/list_banjie',
 		name: 'list_banjie',
 		component: ( ) => import( '@/pages/list/list_banjie.vue' ),

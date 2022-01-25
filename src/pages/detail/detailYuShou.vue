@@ -383,13 +383,13 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案文件号" :disabled="!canEdit" v-model="item.jgbawh" @change="jgbawhChangeFn($event,i,item.jgbawh)" clearable></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案批准部门" :disabled="!canEdit" v-model="item.jgpzbm" clearable></bit-input></v-col>
 											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案特别说明" :disabled="!canEdit" v-model="item.tbsm" clearable></bit-input></v-col> -->
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的住宅毛坯均价" :disabled="!canEdit" v-model="item.pzzzmpjj" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的住宅装修均价" :disabled="!canEdit" v-model="item.pzzzzxjj" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的商业均价" :disabled="!canEdit" v-model="item.pzsyjj" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的办公均价" :disabled="!canEdit" v-model="item.pzbgjj" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的自行车车库（储藏室）均价" :disabled="!canEdit" v-model="item.zxckccsjj" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的汽车车位均价" :disabled="!canEdit" v-model="item.pzcwjj" clearable></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的其他均价" :disabled="!canEdit" v-model="item.pzqtjj" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的住宅毛坯均价" :disabled="!canEdit" v-model="item.pzzzmpjj" suffix="元/㎡" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的住宅装修均价" :disabled="!canEdit" v-model="item.pzzzzxjj" suffix="元/㎡" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的商业均价" :disabled="!canEdit" v-model="item.pzsyjj" suffix="元/㎡" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的办公均价" :disabled="!canEdit" v-model="item.pzbgjj" suffix="元/㎡" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的自行车车库（储藏室）均价" :disabled="!canEdit" suffix="元/㎡" v-model="item.zxckccsjj" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的汽车车位均价" :disabled="!canEdit" v-model="item.pzcwjj" suffix="元/㎡" clearable></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="批准的其他均价" :disabled="!canEdit" v-model="item.pzqtjj" suffix="元/㎡" clearable></bit-input></v-col>
 											</v-row>
 									</v-card-text>
 								</v-card>
@@ -911,7 +911,7 @@
 										<p>7.承诺允许购房人可以选择使用住房公积金贷款或公积金加商业组合贷款。</p>
 										<p>如违反以上承诺，本公司负全部责任。</p>
 										<v-row justify="center" align="center">
-										  <v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意预售承诺相关协议']" required color="green">
+										  <v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意预售承诺相关协议']" required color="green" :disabled="!canEdit">
 										    <template v-slot:label>
 										      <div @click.stop>
 										        是否同意该预售行为承诺?
@@ -1313,6 +1313,7 @@ export default {
 					if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.hddy.xtmc == '一体化' ){
 						this.canEdit = true;
 					}else{
+						this.checkbox= true;
 						this.canEdit = false;
 					}
 				}).catch(async err => {
@@ -1865,14 +1866,14 @@ export default {
 		async submitFn(){
 			await document.activeElement.blur();
 			if (this.$refs.form.validate()) {
-				await this.$loading.show();
-				//保存提交
-				this.savesubmitFn();
-				/* await this.saveFn(async () => {
-						this.tiTiaoData();
-				}).catch(async err=>{
-					await this.$loading.hide();
-				}); */
+				if(this.checkbox){
+					await this.$loading.show();
+					//保存提交
+					this.savesubmitFn();
+				}else{
+					this.Step = 13;
+					this.$message.error("请阅读预售行为承诺并勾选同意!");
+				}
 			} else {
 				await this.$bit.scrollToErr();
 			}

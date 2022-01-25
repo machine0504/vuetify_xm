@@ -1049,22 +1049,28 @@ const addJDGRFn = ( modulesData, hddy, grData ) => {
 				sfyx: '1'
 			} );
 			//单位 代理人
-			modulesData.jd_gr.push( {
-				qllb: hddy.hdczqllb,
-				grlb: retrunGRLBFn( hddy ).jd + '受托代理',
-				grqch: grInfo.grqch ? grInfo.grqch : '',
-				zjlb: grInfo.zjlb ? grInfo.zjlb : '',
-				zjhm: grInfo.zjhm ? grInfo.zjhm : '',
-				lxdh: grInfo.lxdh ? grInfo.lxdh : '',
-				hj: grInfo.hj ? grInfo.hj : '',
-				wxno: grInfo.wxno ? grInfo.wxno : '',
-				dz: grInfo.dz ? grInfo.dz : '',
-				mz: grInfo.mz ? grInfo.mz : '',
-				gj: grInfo.gj ? grInfo.gj : '',
-				sshy: grInfo.sshy ? grInfo.sshy : '',
-				fzjg: grInfo.fzjg ? grInfo.fzjg : '',
-				sfyx: '1'
-			} )
+			if(
+				grInfo.grqch!=''&&grInfo.grqch!=undefined&&grInfo.grqch!=null&&
+				grInfo.zjhm!=''&&grInfo.zjhm!=undefined&&grInfo.zjhm!=null
+			){
+                modulesData.jd_gr.push( {
+					qllb: hddy.hdczqllb,
+					grlb: retrunGRLBFn( hddy ).jd + '受托代理',
+					grqch: grInfo.grqch ? grInfo.grqch : '',
+					zjlb: grInfo.zjlb ? grInfo.zjlb : '',
+					zjhm: grInfo.zjhm ? grInfo.zjhm : '',
+					lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+					hj: grInfo.hj ? grInfo.hj : '',
+					wxno: grInfo.wxno ? grInfo.wxno : '',
+					dz: grInfo.dz ? grInfo.dz : '',
+					mz: grInfo.mz ? grInfo.mz : '',
+					gj: grInfo.gj ? grInfo.gj : '',
+					sshy: grInfo.sshy ? grInfo.sshy : '',
+					fzjg: grInfo.fzjg ? grInfo.fzjg : '',
+					sfyx: '1'
+				} )
+			}
+			
 		}
 	} else if ( JSON.stringify( grInfo ) == '{}' ) {
 		console.log( '添加{}' )
@@ -2331,6 +2337,15 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 					val.pgjg = val.pgjg ? val.pgjg : modulesData.yd_ql.syq[ 0 ].pgjg;
 					val.htsxrq = val.htsxrq ? val.htsxrq : modulesData.yd_ql.syq[ 0 ].htsxrq;
 					val.sm = val.sm ? val.sm : modulesData.yd_ql.syq[ 0 ].sm;
+				} )
+			}
+			//限制  现在支持将登一个人
+			if ( modulesData.jd_ql&&modulesData.jd_ql.xzq.length > 0 && hddy.hdczqllb == '限制权' ) {
+				modulesData.jd_ql.xzq.forEach( val => {
+					val.htsxrq = modulesData.jd_ql.xzq[ 0 ].htsxrq;
+					val.qlqsrq = modulesData.jd_ql.xzq[ 0 ].qlqsrq;
+					val.qljsrq = modulesData.jd_ql.xzq[ 0 ].qljsrq;
+					val.sm = val.sm ? val.sm : modulesData.jd_ql.xzq[ 0 ].sm;
 				} )
 			}
 

@@ -119,9 +119,9 @@ export default {
 	},
     mounted(){
 		let that = this
-		// if(this.isChongQing){
-		// 	window.addEventListener('message',that.submitFn,false)
-		// }
+		if(this.isChongQing){
+			window.addEventListener('message',that.submitFn,false)
+		}
 		
         this.ywbh = this.$route.query.ywbh
         this.$loading.show()
@@ -168,16 +168,17 @@ export default {
 
 		async submitFn(e){
 			if(e.data&&e.data.name=="onSubmitSuccess"){
-				if(this.$route.query.yijian){
+				if(this.$route.query.yjnr!=''&&this.$route.query.yjnr!=null&&this.$route.query.yjnr!=undefined){
                     this.$loading.show()
 					await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
 					await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
 					let data =  await this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
 					this.$loading.show()
-					this.$api.submitData({ hdxh: data.ywxh, ywbh: this.ywbh, yijian: this.$route.query.yijian }).then(res=>{
+					this.$api.submitData({ hdxh: data.ywxh, ywbh: this.ywbh, yijian: this.$route.query.yjnr }).then(res=>{
 						this.$loading.hide();
-						this.$message.success("提交流程成功!");
-						this.$bit.router.replace("/index");
+						this.$confirm('该业务流程已提交成功', [{ text: '知道了' ,onPress:()=>{
+							this.$router.push('/index')
+						}},]);
 					})
 				}
 			}
