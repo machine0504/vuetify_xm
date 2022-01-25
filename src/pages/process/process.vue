@@ -77,7 +77,14 @@
 												<!-- <v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn> -->
 												<div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
 												<div class="sj">完成时间: {{ lc.wcsj }}</div>
-												<div class="sj" v-if="lc.yjnr">意见内容: {{ lc.yjnr }}</div>
+												<div class="sj" v-if="lc.yjnr">
+													<span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
+														<span class="yjnr-span-l">意见内容: </span>
+														<span class="yjnr-span-r">
+															<span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
+														</span>
+													</span>
+												</div>
 												<!-- 审批意见 -->
 												<!-- <div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
 													<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">
@@ -135,7 +142,12 @@
 												<div class="sj" v-if="lc.yjnr">
 													<span v-if='processData[index+1]&&processData[index+1].yjnr&&isChongQing'>{{lc.testyjsj}} 回退意见: {{processData[index+1].yjnr }} </span>
 													<span v-else-if='lc.yjnr&&isChongQing'>{{lc.testyjsj}} 意见内容 {{lc.yjnr}}</span>
-													<span v-else-if='lc.yjnr'>意见内容: {{ lc.yjnr }}</span>
+													<span v-else-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
+														<span class="yjnr-span-l">意见内容: </span>
+														<span class="yjnr-span-r">
+															<span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
+														</span>
+													</span>
 													
 												</div>
 												
@@ -154,8 +166,13 @@
 												<div class="zw">
 													<div class="sj" v-if="lc.yjnr">
 														<span v-if='isChongQing'>{{lc.testyjsj}}回退意见</span>
-														<span v-else>意见内容</span>
-														: {{ lc.yjnr }}</div>
+														<span v-else-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
+															<span class="yjnr-span-l">意见内容: </span>
+															<span class="yjnr-span-r">
+																<span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
+															</span>
+														</span>
+													</div>
 												</div>
 											</v-stepper-content>
 										</template>
@@ -716,7 +733,7 @@ export default {
 				console.log(res);
 				this.processData = res.ywlc;
 				this.processData.forEach(val=>{
-					val.yjnr = '';
+					val.yjnr = [];
 					val.sfyx = '1';
 				})
 				res.ywrz = res.ywrz.sort((a, b) => {
@@ -725,7 +742,8 @@ export default {
 				console.log(res.ywrz);
 				res.ywrz.forEach(val=>{
 					if(+val.zt == 1&&this.processData[this.getIndex(val.hdmc)]){
-						this.processData[this.getIndex(val.hdmc)].yjnr = val.yjnr+'';
+						//this.processData[this.getIndex(val.hdmc)].yjnr = val.yjnr+'';
+						this.processData[this.getIndex(val.hdmc)].yjnr.push(val.yjnr+'');
 						if(this.isChongQing){
 							this.processData[this.getIndex(val.hdmc)].testyjsj =  val.wcsj+'';
 						}
@@ -859,6 +877,25 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+.yjnr-span{
+	display: flex;
+	justify-content: flex-start;
+	align-items: flex-start;
+}
+.yjnr-span-l{
+		white-space: nowrap;
+		margin-right: 5px;
+	}
+.yjnr-span-r{
+	flex:1;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: flex-start;
+}
+.yjnr-span-item{
+	display: inline-block;
+}
 .bz {
 	font-size: 17px;
 	font-weight: 600;
