@@ -665,7 +665,7 @@ export default {
 			if (window.baseConfig.versionType.indexOf('连云港') != -1) {
 				//连云港
 				this.$router.push({
-					path: '/goPay_lyg',
+					path: '/goPay',
 					query: {
 						ywbh: this.paramData.ywbh,
 						ywxh: this.paramData.ywxh

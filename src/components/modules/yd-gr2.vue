@@ -222,9 +222,9 @@
 				<!-- 债务人 -->
 				<template v-if="data.yd_gr.length > 0 && ywdy.hddy.hdczqllb=='抵押权'">
 					<div class="modules-div" v-show="!scanShow">
-						<div class="bit-title" v-if="!notitle">
+						<div class="bit-title">
 							<bit-title title="债务人">
-								<template slot="btn" v-if="canEdit()">
+								<template slot="btn" v-if="canEdit1()">
 									<v-btn title="添加" class="add-btn px-0" depressed text color="primary" @click="addZwrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 								</template>
 							</bit-title>
@@ -236,7 +236,7 @@
 							<template v-for="(gr, index) in data.yd_gr">
 								<div class="modules-content" v-if="gr.grlb.indexOf('债务人') !=-1 || gr.js.indexOf('债务人') !=-1" :key="'index_yd_gr' + index">
 									<v-card outlined>
-										<div class="tool-btn-div" v-if="canEdit()">
+										<div class="tool-btn-div" v-if="canEdit1()">
 											<template v-if="gr.grlb.indexOf('债务人') != -1 && externalDevices">
 												<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
 											</template>
@@ -249,32 +249,32 @@
 												<!-- 债务人 -->
 												<template>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEdit()" :required="canEdit()" auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch" :rules="canEdit()?formRules.NOEmpty:[]"></bit-input>
+														<bit-input :disabled="!canEdit1()" :required="canEdit1()" auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch" :rules="canEdit1()?formRules.NOEmpty:[]"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-select
-															:disabled="!canEdit()" 
+															:disabled="!canEdit1()" 
 															noDefault
-															:required="canEdit()" 
+															:required="canEdit1()" 
 															auto-grow 
 															label="证件名称" 
 															v-model="gr.zjlb" 
 															:items="tempSelectList.zjzl_ty" 
 															itemValue="dickey" 
 															itemText="dicvalue" 
-															:rules="canEdit()?formRules.NOEmpty:[]"
+															:rules="canEdit1()?formRules.NOEmpty:[]"
 														></bit-select>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEdit()" :required="canEdit()" auto-grow label="证件号码" v-model="gr.zjhm" :rules="canEdit()?formRules.NOEmpty:[]"></bit-input>
+														<bit-input :disabled="!canEdit1()" :required="canEdit1()" auto-grow label="证件号码" v-model="gr.zjhm" :rules="canEdit1()?formRules.NOEmpty:[]"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEdit()" :required="canEdit()" auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit()?formRules.NOEmpty:[]"></bit-input>
+														<bit-input :disabled="!canEdit1()" :required="canEdit1()" auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit1()?formRules.NOEmpty:[]"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEdit()" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+														<bit-input :disabled="!canEdit1()" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
 													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit()" auto-grow label="联系地址" v-model="gr.dz"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit1()" auto-grow label="联系地址" v-model="gr.dz"></bit-input></v-col>
 												</template>
 											</v-row>
 										</v-card-text>
@@ -815,6 +815,50 @@ export default {
 				} else {
 					return this.$bit.canEditYDFn(this.data, this.confirm);
 				}
+			}
+		},
+		//债务人 是否能够编辑
+		canEdit1(){
+			if(this.data.hd.type=='revoke'){
+				return false;
+			}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
+				if(this.confirm.dlr=='是'&&this.data.hd.hdwzh=='首活动'&&this.ywdy.hddy.hdczqllb=='所有权'){
+					return true;
+				}else{
+					return false;
+				}	
+			}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				return false;
+			}else if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'){
+				if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+					return true;
+				}else{
+					return false;
+				}
+			}else{
+				if(this.isMiddleman=='是'){
+					if(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是'){
+						return false;
+					}else{
+						return true;
+					}
+				}else if(this.isStaff=='是'){
+					if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+						return true;
+					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.confirm.isJD=='是'){
+						return (this.$bit.canEditJDFn(this.data,this.confirm));
+					}else{
+						return false;
+					}
+				}else if(this.zjrModel){
+					if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
+						return true;
+					}else{
+						return false;
+					}
+				}else{
+					return this.$bit.canEditJDFn(this.data,this.confirm);
+				}	
 			}
 		}
 	}
