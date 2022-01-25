@@ -245,11 +245,11 @@ export default {
     //交款
     goJiaoKuan(item) {
       if (item.jiaoKuanFlag && (item.jiaoKuanFlag == 1 || item.jiaoKuanFlag == '1')) {
-        if (window.baseConfig.versionType.indexOf('连云港') != -1) {
-          this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywxh });//连云港
-        } else {
+        // if (window.baseConfig.versionType.indexOf('连云港') != -1) {
+        //   this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywxh });//连云港
+        // } else {
           this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywxh });
-        }
+        // }
       } else {
         return false
       }

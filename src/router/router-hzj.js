@@ -46,6 +46,11 @@ export default [
 		component: () => import('@/pages/pay/goPay_lyg')
 	},
 	{
+		path: '/goPay_lyg1',
+		name: 'goPay_lyg1',
+		component: () => import('@/pages/pay/goPay_lyg1')
+	},
+	{
 		path: '/goPayOffline',
 		name: 'goPayOffline',
 		component: () => import('@/pages/pay/goPayOffline')

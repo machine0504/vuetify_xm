@@ -1948,6 +1948,44 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 									reject( );
 								}
 							} ] )
+							//重庆 PC端 人脸识别
+							// if(window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+								// let opts;
+								// if ( options == void 0 ) {
+								// 	opts = {};
+								// } else {
+								// 	opts = options;
+								// }
+								// bitFaceFn( grInfo, opts, async ( res1 ) => {
+								// 	Vue.prototype.$signature( {
+								// 		ywbh: ywbh,
+								// 		hddy: hddy
+								// 	} ).then( async base64 => {
+								// 		await Vue.prototype.$loading.show( );
+								// 		let arr = [ {
+								// 			zjmc: '电子签名',
+								// 			czzt: grInfo.grqch,
+								// 			czztdm: grInfo.zjhm,
+								// 			suffix: 'png',
+								// 			imgdata: base64.split( ',' )[ 1 ]
+								// 		} ]
+								// 		if ( res1.cameraImage ) {
+								// 			arr.unshift( {
+								// 				zjmc: '现场照',
+								// 				czzt: grInfo.grqch,
+								// 				czztdm: grInfo.zjhm,
+								// 				imgdata: res1.cameraImage
+								// 			} )
+								// 		}
+								// 		await autoUpLoadFn( arr, ywbh ).then( res2 => {
+								// 			resolve( res2 );
+								// 		} )
+								// 	} ).catch( err => {
+								// 		Vue.prototype.$loading.hide( );
+								// 		reject( err );
+								// 	} );
+								// } )
+							// }
 						}
 					} else {
 						/*不人脸识别但是要签名*/
