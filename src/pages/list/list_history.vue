@@ -333,7 +333,16 @@ export default {
 					} else if (item.llywmc.indexOf('期房') != -1) {
 						this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					} else if (item.llywmc.indexOf('存量房') != -1) {
-						this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+						if(this.versionType.indexOf('重庆')!=-1){
+							if(item.sjywmc.indexOf('抵(抵押)') >0){
+                                 this.$bit.router.push('/detail_diya', { ywbh: item.ywbh, ywxh: item.hddyxh });
+							}else{
+								 this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+							}
+						}else{
+                            this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+						}
+						
 					} else {
 						this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					}

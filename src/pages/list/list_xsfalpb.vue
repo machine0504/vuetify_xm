@@ -284,7 +284,6 @@ export default {
                 if(this.singleExpand){
                     this.expanded = [];
                     this.expanded.push(item);
-                
                 }else{
                     this.expanded.push(item)
                 }	

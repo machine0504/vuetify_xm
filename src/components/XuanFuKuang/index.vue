@@ -309,7 +309,8 @@ export default {
                     
                     this.showpdf = true
                     axios.get( window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`, {
-                        responseType: 'arraybuffer'
+                        responseType: 'arraybuffer',
+                        
                     }).then(res => {
                         let that = this
                         this.pdfdata = res.data
@@ -337,6 +338,7 @@ export default {
         },
         
         pdfssuofang(str){
+            console.log(this.showpdfwidth)
             if(str=='add'){
                 let odiv = this.$refs.pdfbox_item
                 odiv.style.width = this.showpdfwidth + 56 +'px'
@@ -346,19 +348,32 @@ export default {
                 odiv.style.width = this.showpdfwidth - 56 +'px'
                 this.showpdfwidth = this.showpdfwidth - 56
             }
+            
            
         },
 
         pdfxuanzhuan(str){
-              let documentArr = document.querySelectorAll('.pageContainer')
-              if(str=='right'){
-                this.pdfxuanzhuanjiaodu = this.pdfxuanzhuanjiaodu + 90
-              }else{
-                  this.pdfxuanzhuanjiaodu =  this.pdfxuanzhuanjiaodu - 90
-              }
-                documentArr.forEach(node=>{
-                    node.style.transform=  `rotate(${this.pdfxuanzhuanjiaodu}deg)`
+            let documentArr = document.querySelectorAll('.pageContainer')
+            let docmentbox = document.querySelector('.pdfViewer')
+            
+            console.log(this.pdfh5)
+            if(str=='right'){
+            this.pdfxuanzhuanjiaodu = this.pdfxuanzhuanjiaodu + 90
+            }else{
+                this.pdfxuanzhuanjiaodu =  this.pdfxuanzhuanjiaodu - 90
+            }
+            documentArr.forEach(node=>{
+                node.style.transform=  `rotate(${this.pdfxuanzhuanjiaodu}deg)`
+               
             })
+            
+            
+            
+            
+               
+                
+               
+                
         },
 
         imgfangda(e){

@@ -146,11 +146,31 @@ export default {
 
         },
         //宗地数据更正
-        changezongdi(){},
-
+        async changezongdi(){
+            this.$loading.show()
+            let updatezongdi = {}
+            updatezongdi.hd={}
+            updatezongdi.ywbh = '';
+            updatezongdi.ywxh ='';
+            updatezongdi.hd.ywxlxh =  '';
+            let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
+            updatezongdi.jd_f = zongdiobj.jd_f
+            updatezongdi.jd_gr  =  zongdiobj.jd_gr
+            updatezongdi.jd_ql  =  zongdiobj.jd_ql
+        },
+    
         //建设项目更正
-        changexiangmu(){
-
+        async changexiangmu(){
+            this.$loading.show()
+            let updatexiangmu = {}
+            updatexiangmu.hd={}
+            updatexiangmu.ywbh = '';
+            updatexiangmu.ywxh ='';
+            updatexiangmu.hd.ywxlxh =  '';
+            let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
+            updatexiangmu.jd_f = zongdiobj.jd_f
+            updatexiangmu.jd_gr  =  zongdiobj.jd_gr
+            updatexiangmu.jd_ql  =  zongdiobj.jd_ql
         },
         async addnewJghs(){
            

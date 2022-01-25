@@ -43,13 +43,24 @@
                 <v-tab-item  value="tab_diyaren" key="tab_diyaren">
                     <diyaren @changeyinhang='changeyinhang' :yinhangarr='yinhangArrtext'  :data="modulesData"></diyaren>
                 </v-tab-item>
+
+                 <v-tab href="#tab_diyaxinix" 
+                        v-if="this.yinhangzhuangtai.yhslzt&&this.yinhangzhuangtai.yhslzt=='已受理'&&this.yinhangzhuangtai.yhspzt=='已审批'"
+                        key="tab_diyaxinix" title="抵押权">
+					<span>抵押权</span>
+				</v-tab>
+                <v-tab-item 
+                        v-if="this.yinhangzhuangtai.yhslzt&&this.yinhangzhuangtai.yhslzt=='已受理'&&this.yinhangzhuangtai.yhspzt=='已审批'"
+                        value="tab_diyaxinix" key="tab_diyaxinix">
+                    <diyaxinxi  :data="modulesData"></diyaxinxi>
+                </v-tab-item>
                 
                 <!-- 这里是合同维护页签 -->
                 <template v-for="(ht, index) in htwh">
                      <v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
 					    <span>{{ht.mc}}</span>
                     </v-tab>
-                    <v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
+                    <v-tab-item :eager='true' :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
                         <template v-if="ht.lj.indexOf('editContractCol') != -1">
 								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
 							</template>
@@ -64,10 +75,10 @@
 
                 <!-- 这里是合同预览页签 -->
                <template v-for="(ht, index) in htyl">
-						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+						<v-tab  :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
 							<span>{{ht.mc}}</span>
 						</v-tab>
-						<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+						<v-tab-item :eager='true' :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
 							<template v-if="ht.lj.indexOf('editContractCol') != -1">
 								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
 							</template>
@@ -97,13 +108,14 @@ import { nameExit } from '@/pages/apply/name';
 
 import diyaren from '@/components/diyayewu/diyaren.vue';
 import budongchan from '@/components/diyayewu/budongchan.vue';
+import diyaxinxi from '@/components/diyayewu/diyaxinxi.vue';
 import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
 import btn from '@/components/modules/btn';
 export default {
-    components:{diyaren,htcol,htwh,htyl,budongchan,upLoad,btn},
+    components:{diyaren,htcol,htwh,htyl,budongchan,upLoad,btn,diyaxinxi},
     name:'detail_diya',
     data(){
         return {
@@ -141,7 +153,7 @@ export default {
     async mounted(){
         this.ywxh = this.$route.query.ywxh
         this.ywbh = this.$route.query.ywbh
-        // this.yinhangzhuangtai = await this.$http.post('/v1/business/dyywYhshzt',{ywbh:this.ywbh})
+        this.yinhangzhuangtai = await this.$http.post('/v1/business/dyywYhshzt',{ywbh:this.ywbh})
         this.yinhang = await this.$http.post('/v2/business/query/queryDwListInfoByDwlb', { dwlb: '银行' });
         this.yinhangArrtext = []
         this.yinhang.forEach(item=>{
@@ -151,9 +163,12 @@ export default {
             this.getPageConfigFn(()=>{
                 this.getDetailDataFn(()=>{
                     this.getRightHolderConfirmData(()=>{
-                        this.ifShow = false
-                        this.getfujian()
-                        this.getHtFn()
+                        
+                       
+                        this.getHtFn(()=>{
+                            this.ifShow = false
+                        })
+                         this.getfujian()
                         this.btnTypeFn()
                     })
                 })
@@ -278,41 +293,69 @@ export default {
             this.yinhangtext = e
         },
         btnTypeFn(){
-            this.btnType = {
-                tip: `请确认以上信息,如实无误!`,
-                btns:[
-                    {
-                        str: `提交信息给银行`,
+            if(this.yinhangzhuangtai.yhslzt&&this.yinhangzhuangtai.yhslzt=='已受理'&&this.yinhangzhuangtai.yhspzt=='已审批'){
+                this.btnType = {
+                    tip: `请确认以上信息,如实无误!`,
+                    btns:[
+                        {str: `提交管理部门`,
                         color: '#FF9652',
-                        fn: async () => {
-                            if(this.yinhangtext==''||this.yinhangtext==null||this.yinhangtext==undefined){
-                                this.tab = 'tab_diyaren'
-                                this.$message.error('请先选择贷款银行')
-                                return false
-                            }
-                            let addyinhang = {dwinfo:{}}
-                            this.yinhang.forEach(item=>{
-                                if(item.dwqch==this.yinhangtext){
-                                   addyinhang.dwinfo = item 
-                                }
-                            })
-                            this.modulesData.jd_gr=[]
-                            this.modulesData.jd_ql={
-                                dyq: [],
-                                syq: [],
-                                xzq: [],
-                                yyq:[],
-                            }
-                            this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,addyinhang);
-                            this.$bit.addJDQLFn (this.modulesData,this.ywdy.hddy,addyinhang);
+                        fn: async () =>{
                             this.$loading.show()
-                            this.$api.saveData(this.modulesData).then(res=>{
-                                
+                            this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                await this.$loading.hide();
+                                await this.$message.success("成功!");
+                                this.$bit.router.replace("/index");
                             })
                         }
-                    },
-                ]
+                        }
+                    ]}
+            }else{
+                if(this.modulesData.jd_gr.length<=0||
+                (this.yinhangzhuangtai.yhslzt&&this.yinhangzhuangtai.yhslzt!='已受理')||
+                (this.yinhangzhuangtai.yhslzt&&this.yinhangzhuangtai.yhslzt!='已审批')
+                ){
+                    this.btnType = {
+                    tip: `请确认以上信息,如实无误!`,
+                    btns:[
+                        {
+                            str: `信息给银行`,
+                            color: '#FF9652',
+                            fn: async () => {
+                                if(this.yinhangtext==''||this.yinhangtext==null||this.yinhangtext==undefined){
+                                    this.tab = 'tab_diyaren'
+                                    this.$message.error('请先选择贷款银行')
+                                    return false
+                                }
+                                let addyinhang = {dwinfo:{}}
+                                this.yinhang.forEach(item=>{
+                                    if(item.dwqch==this.yinhangtext){
+                                    addyinhang.dwinfo = item 
+                                    }
+                                })
+                                this.modulesData.jd_gr=[]
+                                this.modulesData.jd_ql={
+                                    dyq: [],
+                                    syq: [],
+                                    xzq: [],
+                                    yyq:[],
+                                }
+                                this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,addyinhang);
+                                this.$bit.addJDQLFn (this.modulesData,this.ywdy.hddy,addyinhang);
+                                this.$loading.show()
+                                await this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'抵押权', grlb:'抵押人'})
+                                this.$api.saveData(this.modulesData).then(res=>{
+                                    this.$loading.hide()
+                                    this.$message.success('信息成功')
+                                    
+                                })
+                            }
+                        },
+                    ]
+                    } 
+                }
+                
             }
+           
         },
         
 
@@ -321,9 +364,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-::v-deep .v-window__container{
-	overflow-y: auto;
-}
+
 .page-zjjg {
 	box-sizing: border-box;
 	width: 100%;
