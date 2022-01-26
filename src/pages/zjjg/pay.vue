@@ -830,6 +830,7 @@ export default {
 				if (this.confirmData.isJGYH === '是'&&this.sfty_JGYH!='同意') {
 					this.btnType = {
 						tip: '请确认以上信息,如实无误!',
+						backFn:'否',
 						btns: [
 							{
 								str: '不同意',
@@ -869,6 +870,7 @@ export default {
 				if (this.confirmData.isFQR === '是') {
 					if ( this.sfty_JGYH != '同意') {
 						this.btnType = {
+							backFn:'否',
 							tip: '请确认以上信息,如实无误!',
 							btns: [
 								{
@@ -903,6 +905,7 @@ export default {
 						};
 					} else if ( this.sfty_JGYH == '同意') {
 						this.btnType = {
+							backFn:'否',
 							tip: '请确认以上信息,如实无误!',
 							btns: [
 								{
