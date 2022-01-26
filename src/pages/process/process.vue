@@ -795,13 +795,14 @@ export default {
 				this.spyjData = [];
 				if (this.getIndex('审批')>0&&this.processData[this.getIndex('审批')].zt) {
 					if (this.processData[this.getIndex('审批')].zt == 1 && this.processData[this.getIndex('审批')].yjnr) {
-						let spyjStr = this.processData[this.getIndex('审批')].yjnr.slice();
-						spyjStr = spyjStr.split('/');
-						for (let i = 0; spyjStr.length > i; i++) {
-							if (spyjStr[i]) {
-								this.spyjData.push(spyjStr[i]);
-							}
-						}
+						this.spyjData = this.processData[this.getIndex('审批')].yjnr;
+						// let spyjStr = this.processData[this.getIndex('审批')].yjnr.slice();
+						// spyjStr = spyjStr.split('/');
+						// for (let i = 0; spyjStr.length > i; i++) {
+						// 	if (spyjStr[i]) {
+						// 		this.spyjData.push(spyjStr[i]);
+						// 	}
+						// }
 					}
 				}
 				this.processData = this.processData.filter(val=>{return +val.sfyx==1});
