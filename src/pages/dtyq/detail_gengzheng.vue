@@ -244,15 +244,21 @@
             </v-tabs>
 
         </div>
+        <btn ref="btn" :btnType="btnType"></btn>
     </div>
 </template>
 
 <script>
 import { nameExit } from '@/pages/apply/name';
+import btn from '@/components/modules/btn';
 import addRess from '@/components/address/index.vue';
 export default {
-    components: { addRess },
+    components: { addRess,btn },
     name:'detail_gengzheng',
+    mounted(){
+        this.getYwdy()
+        this.getdata()
+    },
     data(){
         return {
             ifShow:true,
@@ -278,9 +284,36 @@ export default {
                 {dicvalue:'9',dickey:'第九期'},
                 {dicvalue:'10',dickey:'第十期'},
             ],
+
+            canEdit:false,
+            data:{},
+
+            btnType:{}
         }
     },
     methods:{
+        getdata(){
+            this.$api.queryDetailData({ywbh:item.zdywbh}).then(res=>{
+                this.data = res
+            })
+        },
+        async getYwdy(callback) {
+            await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async (res) => {
+                this.ywdy = res;
+                if (this.ywdy.ywxl.length == 0) {
+                    this.ywdy.ywxl.push(this.ywdy.ywdy);
+                }
+                if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
+                    this.canEdit = true;
+                    this.showTabItem = true
+                } else {
+                    this.canEdit = false;
+                }
+                if (callback) {
+                    callback();
+                }
+            });
+        },
         areaChangeFn(data) {
             if(this.isChongQing){
                 this.data.jd_f.sheng = 500000
@@ -307,6 +340,26 @@ export default {
                  this.$forceUpdate();
             }
         },
+
+         btnTypeFn(){
+            if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
+                this.btnType = {
+                    tip: `请确认以上信息,如实无误!`,
+                    btns:[
+                        {str: `提交管理部门`,
+                        color: '#FF9652',
+                        fn: async () =>{
+                            this.$loading.show()
+                            this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                await this.$loading.hide();
+                                await this.$message.success("成功!");
+                                this.$bit.router.replace("/index");
+                            })
+                        }
+                        }
+                    ]}
+            }
+        }
     }
 }
 </script>

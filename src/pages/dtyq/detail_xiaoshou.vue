@@ -638,6 +638,18 @@ export default {
                 this.$message.error('附件未上传完成')
                 return false
             }
+
+			let  ids = []
+			this.ywData.jd_f.zhlist.forEach(item=>{
+				ids.push(item.zxh+'')
+			})
+			this.$loading.show()
+			let jinDuKanChaJiaoYan = await this.$http.post('/v2/business/validate/houses',{data:ids})
+			if(!jinDuKanChaJiaoYan){
+				this.$loading.hide()
+				 this.$confirm(`请等待业务中的幢进度勘察完成`,[{ text: '知道了' ,onPress:()=>{}},])
+				return false
+			}
 			
 			this.$loading.show()
 			this.saveFn(()=>{
@@ -652,6 +664,17 @@ export default {
                 this.$message.error('附件未上传完成')
                 return false
             }
+			let  ids = []
+			this.ywData.jd_f.zhlist.forEach(item=>{
+				ids.push(item.zxh+'')
+			})
+			this.$loading.show()
+			let jinDuKanChaJiaoYan = await this.$http.post('/v2/business/validate/houses',{data:ids})
+			if(!jinDuKanChaJiaoYan){
+				this.$loading.hide()
+				 this.$confirm(`请等待业务中的幢进度勘察完成`,[{ text: '知道了' ,onPress:()=>{}},])
+				return false
+			}
 			this.$loading.show()
 				//先生成需要签名的文件
 			    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})

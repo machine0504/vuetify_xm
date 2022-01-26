@@ -786,7 +786,7 @@ export default {
             if(zd.zdzwmc=='装配率'&&(this.ywdy.hddy.sjywmc=='进度勘察'||this.ywdy.hddy.sjywmc=='价格会商')){
                 if($event>0){
                     this.addfujianFile('装配式建筑商品房项目证明材料')
-                    this.addfujianFile('装配式建筑投资额证明材料（由企业及相关公司出具）')
+                    this.addfujianFile('装配式建筑投资额证明材料（由开发企业、监理公司、装配材料供货商三方盖章）')
                 }else{
                     let splice = true
                     this.tabArr.forEach(yq=>{
@@ -802,7 +802,7 @@ export default {
                     })
                     if(splice){
                         this.zjlbData = this.zjlbData.filter(file=>{
-                            return file.wjmc!='装配式建筑投资额证明材料（由企业及相关公司出具）'
+                            return file.wjmc!='装配式建筑投资额证明材料（由开发企业、监理公司、装配材料供货商三方盖章）'
                             &&file.wjmc!='装配式建筑商品房项目证明材料'
                         })
                     }
@@ -1094,7 +1094,7 @@ export default {
                     //将筛选过后的附件文件缓存住   
                     this.fujianlist = JSON.parse(JSON.stringify(this.zjlbData))
                     let ywshFilename = ['装配式建筑商品房项目证明材料',
-                                        '装配式建筑投资额证明材料（由企业及相关公司出具）',
+                                        '装配式建筑投资额证明材料（由开发企业、监理公司、装配材料供货商三方盖章）',
                                         '数字化建造试点项目证明材料及试点楼栋清单',
                                         '三星级智慧工地证明材料及楼栋清单',
                                         '海绵城市、智慧小区、绿色生态小区等证明材料',
@@ -1113,7 +1113,7 @@ export default {
                                 if(indexone>=0){
                                     ywshFilename.splice( indexone, 1 );
                                 }
-                                let indextwo =  ywshFilename.indexOf( '装配式建筑投资额证明材料（由企业及相关公司出具）' )
+                                let indextwo =  ywshFilename.indexOf( '装配式建筑投资额证明材料（由开发企业、监理公司、装配材料供货商三方盖章）' )
                                 if(indextwo>=0){
                                     ywshFilename.splice(indextwo , 1 );
                                 }
