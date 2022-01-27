@@ -373,8 +373,10 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)&&wqqkRequiredFn()"
 											auto-grow 
-											label="担保范围" 
+											label="担保范围"
+											:rules="(canEdit(ql)&&wqqkRequiredFn())?formRules.NOEmpty:[]"
 											v-model="ql.wqqk" 
 										></bit-input>
 									</v-col>
@@ -986,6 +988,19 @@ export default {
 				}
 			}
 			return returnBoolean;
+		},
+		//物权情况必填
+		//盐城 李木20220127-001 存量房买卖抵、期房买卖抵	、存量房抵押
+		wqqkRequiredFn(){
+			if(this.versionType.indexOf('盐城')!=-1){
+				if(this.ywdy.hddy.sjywmc.indexOf('存量房买卖抵')!=-1||this.ywdy.hddy.sjywmc.indexOf('期房买卖抵')!=-1||this.ywdy.hddy.sjywmc.indexOf('存量房抵押')!=-1){
+					return true;
+				}else{
+					return false;
+				}
+			}else{
+				return false;
+			}
 		}
 	}
 };
