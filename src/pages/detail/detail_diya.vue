@@ -41,7 +41,7 @@
 					<span>抵押人</span>
 				</v-tab>
                 <v-tab-item  value="tab_diyaren" key="tab_diyaren">
-                    <diyaren @changeyinhang='changeyinhang' :yinhangarr='yinhangArrtext'  :data="modulesData"></diyaren>
+                    <diyaren @changeyinhang='changeyinhang' :yinhangarr='yinhangArrtext' :yinhangdata='yinhangzhuangtai'  :data="modulesData"></diyaren>
                 </v-tab-item>
 
                  <v-tab href="#tab_diyaxinix" 
@@ -293,9 +293,17 @@ export default {
             this.yinhangtext = e
         },
         btnTypeFn(){
+            
+            if(this.ywdy.hddy.hdwzh!='首活动'){
+                this.btnType = {
+                   backFn:'否',
+                }
+                return false
+            }
             if(this.yinhangzhuangtai.yhslzt&&this.yinhangzhuangtai.yhslzt=='已受理'&&this.yinhangzhuangtai.yhspzt=='已审批'){
                 this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
+                    backFn:'否',
                     btns:[
                         {str: `提交管理部门`,
                         color: '#FF9652',
@@ -310,11 +318,12 @@ export default {
                         }
                     ]}
             }else{
-                if(this.modulesData.jd_gr.length<=0||
-                (this.yinhangzhuangtai.yhslzt&&this.yinhangzhuangtai.yhslzt!='已受理')||
-                (this.yinhangzhuangtai.yhslzt&&this.yinhangzhuangtai.yhslzt!='已审批')
+                if(this.modulesData.jd_gr.length<=0||(
+                (this.yinhangzhuangtai.yhslzt&&this.yinhangzhuangtai.yhslzt!='已受理')&&
+                (this.yinhangzhuangtai.yhslzt&&this.yinhangzhuangtai.yhslzt!='已审批'))
                 ){
                     this.btnType = {
+                    backFn:'否',
                     tip: `请确认以上信息,如实无误!`,
                     btns:[
                         {

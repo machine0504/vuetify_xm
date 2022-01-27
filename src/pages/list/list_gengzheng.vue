@@ -129,7 +129,7 @@ export default {
         this.getListDataFn()
     },
     methods:{
-       
+        
         jiagehuishang(item){
             if(item.zd.length>0){
                 this.listDatatwo = item.zd
@@ -141,98 +141,103 @@ export default {
             }
            
         },
-        //幢数据更正
-        changezhuang(){
-
-        },
         //宗地数据更正
-        async changezongdi(){
+        async changezongdi(item){
             this.$loading.show()
+            let jiaoyan = await this.$http.post('/v2/business/validate/existBusinessInHanding',{projectId:null,parcelId:item.zdxh,buildingId:null})
+            if(!jiaoyan.result){
+                this.$loading.hide()
+                this.$confirm(`您有在办业务${jiaoyan.businessInHandleStr}`,[{ text: '知道了' ,onPress:()=>{}},])
+                return false
+            }
+            
+            
             let updatezongdi = {}
             updatezongdi.hd={}
             updatezongdi.ywbh = '';
-            updatezongdi.ywxh ='';
+            updatezongdi.ywxh =60000;
             updatezongdi.hd.ywxlxh =  '';
-            let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
+            let zongdiobj = await this.$api.queryDetailData({ywbh:item.zdywbh})
             updatezongdi.jd_f = zongdiobj.jd_f
             updatezongdi.jd_gr  =  zongdiobj.jd_gr
             updatezongdi.jd_ql  =  zongdiobj.jd_ql
         },
-    
-        //建设项目更正
-        async changexiangmu(){
-            this.$loading.show()
-            let updatexiangmu = {}
-            updatexiangmu.hd={}
-            updatexiangmu.ywbh = '';
-            updatexiangmu.ywxh ='';
-            updatexiangmu.hd.ywxlxh =  '';
-            let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
-            updatexiangmu.jd_f = zongdiobj.jd_f
-            updatexiangmu.jd_gr  =  zongdiobj.jd_gr
-            updatexiangmu.jd_ql  =  zongdiobj.jd_ql
-        },
-        async addnewJghs(){
+
+        //幢数据更正
+        async changezhuang(){
            
-            let jghsobj = {}
-            jghsobj.hd={}
-            jghsobj.ywbh = '';
-            jghsobj.ywxh = this.$route.query.ywxh;
-            jghsobj.hd.ywxlxh =  21511;
-            let ywbharr = []
+            let updatezongdi = {}
+            updatezongdi.hd={}
+            updatezongdi.ywbh = '';
+            updatezongdi.ywxh = 70000;
+            updatezongdi.hd.ywxlxh =  '';
+           
             let zhuanghao = []
-           
+            let ywbharr = []
             if(this.expanded.length>0){
+                let zxh = ''
                 this.expanded[0].zh1.forEach(item=>{
                     if(item.check==2){
                         //保存幢登记单元代码数组
+                        zxh = item.zxh
                         zhuanghao.push(item.zhdjdydm)
-
-                        //保存幢的ywbh
-                        if(ywbharr.indexOf(item.ywbh)>-1){
-                            
-                        }else{
-                            ywbharr.push(item.ywbh)
-                        }
+                        ywbharr.push(item.ywbh)
+                       
                     }
                 })
+                this.$loading.show()
+                let jiaoyan = await this.$http.post('/v2/business/validate/existBusinessInHanding',{projectId:null,parcelId:null,buildingId:zxh})
+                if(!jiaoyan.result){
+                    this.$loading.hide()
+                    this.$confirm(`您有在办业务${jiaoyan.businessInHandleStr}`,[{ text: '知道了' ,onPress:()=>{}},])
+                    return false
+                }
+                let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
+                updatezongdi.jd_f = zongdiobj.jd_f
+                updatezongdi.jd_gr  =  zongdiobj.jd_gr
+                updatezongdi.jd_ql  =  zongdiobj.jd_ql
+                updatezongdi.jd_f.zhlist = []
                 
-                if(ywbharr.length>0){
-                    this.$loading.show()
-                    let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
-                    jghsobj.jd_gr  =  zongdiobj.jd_gr
-                    jghsobj.jd_f  =  zongdiobj.jd_f
-                    //添加宗地代码验证进度勘察
-                    let msg =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
-                    if(!msg.test(jghsobj.jd_f.zddjdydm)){
-                        this.$loading.hide()
-                        this.$confirm('您的宗地登记单元代码格式需核实', [{ text: '知道了' ,onPress:()=>{}},]);
-                        return false
-                    }
-                    jghsobj.jd_ql  =  zongdiobj.jd_ql
-                    jghsobj.jd_f.zhlist = []
-                    for(let i =0;i<ywbharr.length;i++){
+                for(let i =0;i<ywbharr.length;i++){
                         let zhuangobj =  await this.$api.queryDetailData({ywbh:ywbharr[i]})
                         zhuangobj.jd_f.zhlist.forEach(zhuang=>{
                             if(zhuanghao.indexOf(zhuang.zhdjdydm)>-1){
-                                jghsobj.jd_f.zhlist.push(JSON.parse(JSON.stringify(zhuang)))
+                                updatezongdi.jd_f.zhlist.push(JSON.parse(JSON.stringify(zhuang)))
                             }
-                        })
-                    }
-                     this.$api.saveData(jghsobj).then(async res => {
-                            this.ywbh = res;
-                            this.$loading.show();
-                            this.$bit.router.push('/detail_dtyq_ywbh',{ ywbh: res, ywxh: this.$route.query.ywxh });
-                        }).catch(async err => {
-                            this.$loading.hide();
-                        });
-                }else{
-                    this.$message.error('请先选择对应宗地或宗地1')
+                    })
                 }
             }else{
-                this.$message.error('请先选择对应宗地或宗地')
+
             }
         },
+    
+        //建设项目更正
+        async changexiangmu(item){
+            this.$loading.show()
+            let jiaoyan = await this.$http.post('/v2/business/validate/existBusinessInHanding',{projectId:item.xh,parcelId:null,buildingId:null})
+            if(!jiaoyan.result){
+                this.$loading.hide()
+                this.$confirm(`您有在办业务${jiaoyan.businessInHandleStr}`,[{ text: '知道了' ,onPress:()=>{}},])
+                return false
+            }
+            
+            let updatexiangmu = {}
+            updatexiangmu.hd={}
+            updatexiangmu.ywbh = '';
+            updatexiangmu.ywxh = 41143;
+            updatexiangmu.hd.ywxlxh =  '';
+            let zongdiobj = await this.$api.queryDetailData({ywbh:item.ywbh})
+            updatexiangmu.jd_f = zongdiobj.jd_f
+            updatexiangmu.jd_gr  =  zongdiobj.jd_gr
+            updatexiangmu.jd_ql  =  zongdiobj.jd_ql
+            this.$api.saveData(updatexiangmu).then(async res => {
+                this.$loading.show();
+                this.$bit.router.push('/detail_gengzheng',{ ywbh: res, ywxh: 41143 });
+            }).catch(async err => {
+                this.$loading.hide();
+            });
+        },
+        
         showzhuang(item){
             let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
             let i = this.listDatatwo.indexOf(item)

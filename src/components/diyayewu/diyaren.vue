@@ -69,14 +69,41 @@
                     <v-row  class="pa-0 ma-0">
                         <v-col class="pa-0 px-2 ma-2" cols="12" sm="12" md="6" lg="4">
                             <v-autocomplete
-                            v-model="yinhangchange"
-                            :items="yinhangarr"
-                            dense
-                            chips
-                            no-data-text='搜索不到相关数据'
-                            label="请选择贷款银行"
-                            
-                        ></v-autocomplete>
+                                v-model="yinhangchange"
+                                :items="yinhangarr"
+                                dense
+                                chips
+                                no-data-text='搜索不到相关数据'
+                                label="请选择贷款银行"
+                            ></v-autocomplete>
+                        </v-col>
+                        
+                    </v-row>
+                   
+                </v-card-text>
+            </v-card>
+        </div>
+        <div class="modules-div"  v-if='yinhangdata.yhslyj||yinhangdata.yhspyj'>
+            <bit-title title="贷款银行受理信息" >
+            </bit-title>
+            <v-card outlined>
+                <v-card-text  class="pa-1 pb-3 pt-1">
+                    <v-row  class="pa-0 ma-0">
+                        <v-col v-if='yinhangdata.yhslyj' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input 
+                                disabled
+                                auto-grow 
+                                label="银行受理意见"  
+                                v-model="yinhangdata.yhslyj"
+                            ></bit-input>
+                        </v-col>
+                        <v-col v-if='yinhangdata.yhslyj' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input 
+                                disabled
+                                auto-grow 
+                                label="银行审批意见"  
+                                v-model="yinhangdata.yhspyj"
+                            ></bit-input>
                         </v-col>
                     </v-row>
                    
@@ -114,6 +141,12 @@ export default {
         },
         yinhangarr:{
             type:Array,
+            default(){
+                return []
+            },
+        },
+        yinhangdata:{
+            type:Object,
             default(){
                 return []
             },

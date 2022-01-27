@@ -557,6 +557,9 @@ export default {
 		},
 		//监听付款重点付款金额是否超过上限制 如果付款用途无重点将值改成0
 		watchMoneyInput(v, index) {
+			if(this.zhuang[index].zdSqzcjy<v){
+				this.$message.error('本次申请支付金额超出可支付金额上限')
+			}
 			this.$nextTick(() => {
 				this.ywData.yd_f.zhlist[index].zdBqzcjy = (parseFloat(this.ywData.yd_f.zhlist[index].zdSqzcjy)*10000000 - parseFloat(this.ywData.yd_f.zhlist[index].zdBqzcfs)*10000000)/10000000;
 				if (isNaN(this.ywData.yd_f.zhlist[index].zdBqzcjy)) {
@@ -567,6 +570,9 @@ export default {
 
 		//监听非重点付款金额是否超过上线 如果付款用途无非重点将值改成0
 		watchfeiMoneyInput(v, index) {
+			if(this.zhuang[index].fzdSqzcjy<v){
+				this.$message.error('本次申请支付金额超出可支付金额上限')
+			}
 			this.$nextTick(() => {
 				this.ywData.yd_f.zhlist[index].fzdBqzcjy = (parseFloat(this.ywData.yd_f.zhlist[index].fzdSqzcjy)*10000000 - parseFloat(this.ywData.yd_f.zhlist[index].fzdBqzcfs)*10000000)/10000000;
 				if (isNaN(this.ywData.yd_f.zhlist[index].fzdBqzcjy)) {
@@ -763,15 +769,29 @@ export default {
 		//视图幢转换成为逻辑幢
 		zhuanginfo(callback){
 		  if (this.$refs.form_hd_1.validate()) {
+			let jinEYanZheng = false
 			this.ywData.yd_f.zhlist.forEach(item=>{
+				
 				//item.jgzjzje = item.jgzjzje*10000
 				if(item.zdBqzcfs!=null&&item.zdBqzcfs!=''&&item.zdBqzcfs!=0){
+                    if(item.zdSqzcjy<item.zdBqzcfs){
+                        jinEYanZheng = true
+				    }
 					item.zdFkyt = item.fkyt
 				}
 				if(item.fzdBqzcfs!=null&&item.fzbqzcfs!=''&&item.fzdBqzcfs!=0){
+					if(item.zdSqzcjy<item.zdBqzcfs){
+                        jinEYanZheng = true
+				    }
 					item.fzdFkyt = item.fkyt
 				}
 			})
+			if(jinEYanZheng){
+				this.$confirm('本次申请支付金额超出可支付金额上限', [{ text: '知道了' ,onPress:()=>{}},]);
+				this.$loading.hide()
+				return false 
+				
+			}
 			this.$http.post('/v2/business/saveFkData', this.ywData).then(async res => {
 				this.ywbh = res;
 				this.$message.success('保存成功');
@@ -830,6 +850,7 @@ export default {
 				if (this.confirmData.isJGYH === '是'&&this.sfty_JGYH!='同意') {
 					this.btnType = {
 						tip: '请确认以上信息,如实无误!',
+						backFn:'否',
 						btns: [
 							{
 								str: '不同意',
@@ -869,6 +890,7 @@ export default {
 				if (this.confirmData.isFQR === '是') {
 					if ( this.sfty_JGYH != '同意') {
 						this.btnType = {
+							backFn:'否',
 							tip: '请确认以上信息,如实无误!',
 							btns: [
 								{
@@ -903,6 +925,7 @@ export default {
 						};
 					} else if ( this.sfty_JGYH == '同意') {
 						this.btnType = {
+							backFn:'否',
 							tip: '请确认以上信息,如实无误!',
 							btns: [
 								{
