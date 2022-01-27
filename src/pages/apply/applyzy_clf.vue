@@ -88,7 +88,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_yd_gr_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
-							<ydGr2 :ref="`tab_yd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydGr2>
+							<ydGr2 notitle :ref="`tab_yd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydGr2>
 						</v-tab-item>
 					</template>
 				</template>

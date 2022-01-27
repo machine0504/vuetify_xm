@@ -88,11 +88,11 @@
                     <cqxsfa ref="xiaoshou" :zhuangfwlxObj='cafwlxshow' :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
                 </v-tab-item>
 
-                <v-tab href="#tab_diya"  key="tab_diya" title="抵押情况">
+                <v-tab  href="#tab_diya"  key="tab_diya" title="抵押情况">
 					<span>抵押情况</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem'  value="tab_diya" key="tab_diya">
-                    <cqdyqk  ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData" :canEdit='canEdit'></cqdyqk>
+                    <cqdyqk  ref="cqdyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData" :canEdit='canEdit'></cqdyqk>
                 </v-tab-item>
 
                 <v-tab href="#tab_zijin"  key="tab_zijin" title="预售资金监管">
@@ -566,9 +566,10 @@ export default {
 				 this.ywData.jd_gr.push(this.wyxpqy)
 			 }
 			
-			if(!this.$refs.dyqk.validate()){
+			if(!this.$refs.cqdyqk.validate()){
                 this.$message.error('请将抵押情况填写完成')
 				this.$loading.hide()
+				this.tab = 'tab_diya'
 				return false
 			}
 			
@@ -608,6 +609,12 @@ export default {
 				this.$message.error('请先同意预售行为承诺')
                 return false
 			}
+			if(!this.$refs.cqdyqk.validate()){
+                this.$message.error('请将抵押情况填写完成')
+				this.$loading.hide()
+				this.tab = 'tab_diya'
+				return false
+			}
 			if(!this.$refs.zhuangvalue.validate()){
                 this.$message.error('请将幢相关信息填写完成')
 				this.$loading.hide()
@@ -633,11 +640,23 @@ export default {
 				return false
 			}
 			
-			 let fujianBoolean = await this.validatefile()
+			let fujianBoolean = await this.validatefile()
             if(!fujianBoolean){
                 this.$message.error('附件未上传完成')
                 return false
             }
+
+			let  ids = []
+			this.ywData.jd_f.zhlist.forEach(item=>{
+				ids.push(item.zxh+'')
+			})
+			this.$loading.show()
+			let jinDuKanChaJiaoYan = await this.$http.post('/v2/business/validate/houses',{data:ids})
+			if(!jinDuKanChaJiaoYan){
+				this.$loading.hide()
+				 this.$confirm(`请等待业务中的幢进度勘察完成`,[{ text: '知道了' ,onPress:()=>{}},])
+				return false
+			}
 			
 			this.$loading.show()
 			this.saveFn(()=>{
@@ -652,6 +671,17 @@ export default {
                 this.$message.error('附件未上传完成')
                 return false
             }
+			let  ids = []
+			this.ywData.jd_f.zhlist.forEach(item=>{
+				ids.push(item.zxh+'')
+			})
+			this.$loading.show()
+			let jinDuKanChaJiaoYan = await this.$http.post('/v2/business/validate/houses',{data:ids})
+			if(!jinDuKanChaJiaoYan){
+				this.$loading.hide()
+				 this.$confirm(`请等待业务中的幢进度勘察完成`,[{ text: '知道了' ,onPress:()=>{}},])
+				return false
+			}
 			this.$loading.show()
 				//先生成需要签名的文件
 			    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})

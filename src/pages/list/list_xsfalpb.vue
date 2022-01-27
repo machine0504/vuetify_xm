@@ -198,57 +198,54 @@ export default {
                     data.jd_f.zhlist = []
                     for(let i=0;i<zxharr.length;i++){
                         let zhuangdata =  await this.$api.queryDetailData({ywbh:zxharr[i].ywbh})
-                        let zhuangobj = {}
+                        //let zhuangobj = {}
                         zhuangdata.jd_f.zhlist.forEach(item=>{
                             if(item.zhdjdydm == zxharr[i].zhdjdydm){
-                                zhuangobj = JSON.parse(JSON.stringify(item))
+                               data.jd_f.zhlist.push(item)
                             }
                         })
-                        let obj1 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jgshzxh,ywmcxh:21411})
-                        let objzhuang1 = {}
-                        if(obj1.jsxm.length>0){
-                            obj1.jsxm[0].zd.forEach(zd=>{
-                                zd.zh1.forEach(zh=>{
-                                    if(zh.zhdjdydm==zxharr[i].zhdjdydm){
-                                        objzhuang1 = zh
-                                    }
-                                })
-                            })
-                            this.jghs.forEach(item=>{
-                                zhuangobj[item] = objzhuang1[item]
-                            })
-                            this.jghsjsxm.forEach(item=>{
-                                if(item=='sjly'){
-                                    data.hd.sjly = obj1.jsxm[0][item]
-                                }else{
-                                    data.jd_f[item] = obj1.jsxm[0][item]
-                                }
+                        // let obj1 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jgshzxh,ywmcxh:21411})
+                        // let objzhuang1 = {}
+                        // if(obj1.jsxm.length>0){
+                        //     obj1.jsxm[0].zd.forEach(zd=>{
+                        //         zd.zh1.forEach(zh=>{
+                        //             if(zh.zhdjdydm==zxharr[i].zhdjdydm){
+                        //                 objzhuang1 = zh
+                        //             }
+                        //         })
+                        //     })
+                        //     this.jghs.forEach(item=>{
+                        //         zhuangobj[item] = objzhuang1[item]
+                        //     })
+                        //     this.jghsjsxm.forEach(item=>{
+                        //         if(item=='sjly'){
+                        //             data.hd.sjly = obj1.jsxm[0][item]
+                        //         }else{
+                        //             data.jd_f[item] = obj1.jsxm[0][item]
+                        //         }
                                 
-                            })
-                        }
+                        //     })
+                        // }
                         
 
-                        let obj2 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jdkczxh,ywmcxh:21511})
-                        let objzhuang2 = {}
-                        obj2.jsxm[0].zd.forEach(zd=>{
-                            zd.zh1.forEach(zh=>{
-                                if(zh.zhdjdydm==zxharr[i].zhdjdydm){
-                                    objzhuang2 = zh
-                                }
-                            })
-                        })
-                        this.jdck.forEach(item=>{
-                            zhuangobj[item] = objzhuang2[item]
-                        })
-                        this.jsxm.forEach(item=>{
-                            data.jd_f[item] = obj2.jsxm[0][item]
-                        })
-                        data.jd_f.zhlist.push(zhuangobj)
+                        // let obj2 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jdkczxh,ywmcxh:21511})
+                        // let objzhuang2 = {}
+                        // obj2.jsxm[0].zd.forEach(zd=>{
+                        //     zd.zh1.forEach(zh=>{
+                        //         if(zh.zhdjdydm==zxharr[i].zhdjdydm){
+                        //             objzhuang2 = zh
+                        //         }
+                        //     })
+                        // })
+                        // this.jdck.forEach(item=>{
+                        //     zhuangobj[item] = objzhuang2[item]
+                        // })
+                        // this.jsxm.forEach(item=>{
+                        //     data.jd_f[item] = obj2.jsxm[0][item]
+                        // })
+                        
                     }
                      this.$loading.show()
-                     
-
-                     
                      this.$api.saveData(data).then(async res => {
                             this.ywbh = res;
                          
@@ -284,7 +281,6 @@ export default {
                 if(this.singleExpand){
                     this.expanded = [];
                     this.expanded.push(item);
-                
                 }else{
                     this.expanded.push(item)
                 }	
@@ -300,7 +296,7 @@ export default {
             }
         },
          getListDataFn(){
-                this.$http.post('/adiAllPost/ysfa-lpxx-get',{dwqch:this.grInfo.dwinfo.dwqch}).then(res=>{
+                this.$http.post('/adiAllPost/jghs-ldxx-get',{dwqch:this.grInfo.dwinfo.dwqch}).then(res=>{
                     if(this.tablePageData.currPageNo==1){
                         this.listData = res.jsxm.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val});
                     }else{

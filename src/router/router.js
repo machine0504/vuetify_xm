@@ -193,7 +193,7 @@ router.beforeEach(async (to, from, next)=>{
 			}else{
 				path = to.path
 			}
-            quanxian =  await Vue.prototype.$http.post('/qx/canUsePage', { hddyymxh: path})
+      quanxian =  await Vue.prototype.$http.post('/qx/canUsePage', { hddyymxh: path},{ bitload: false });
 		}
 	}catch(e){
 		quanxian = true

@@ -1,45 +1,63 @@
 <template>
   <div class="page-loupanbiao" ref="loupanbiaoDiv" v-if="!isLoad">
     <!-- 提示信息 -->
-    <template>
-      <div class="tip-div" ref="tipDiv">
-        <template v-if="isMiddleman&&zjrData.userinfo">
-          <span>{{zjrData.userinfo.grqch}}({{zjrData.dwinfo.dwqch}})邀请您授权!</span>
-          <span>{{nameExit(hddyData.sjywmc)}}</span>
-        </template>
-      </div>
-    </template>
-    <!-- 颜色表 -->
-    <div class="color-div" ref="colorDiv">
-      <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
-        <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">用益权</div>
-          <v-card style="display:inline-block;background-color: #7BB3F7;width:54px;height:26px;"></v-card>
-        </v-row>
-        <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">抵押权</div>
-          <v-card style="display:inline-block;background-color: #FFE67B;width:54px;height:26px;"></v-card>
-        </v-row>
-        <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">限制权</div>
-          <v-card style="display:inline-block;background-color: #FE9680;width:54px;height:26px;"></v-card>
-        </v-row>
-      </v-row>
-      <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
-        <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">所有权</div>
-          <v-card style="display:inline-block;background-color: #ABF1CA;width:54px;height:26px;"></v-card>
-        </v-row>
-        <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">无权利</div>
-          <v-card style="display:inline-block;background-color: #EAE9E8;border: dashed 1px #ABF1CA;width:54px;height:26px;"></v-card>
-        </v-row>
-        <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;width:50px;"></div>
-          <div style="display:inline-block;width:60px;height:26px;"></div>
-        </v-row>
-      </v-row>
+    <div class="tip-div" ref="tipDiv">
+      <template v-if="isMiddleman&&zjrData.userinfo">
+        <span>{{zjrData.userinfo.grqch}}({{zjrData.dwinfo.dwqch}})邀请您授权!</span>
+        <span>{{nameExit(hddyData.sjywmc)}}</span>
+      </template>
     </div>
+		<!-- 模式选择 -->
+		<div class="model-div" ref="modelDiv">
+			<template v-if="hddyData.sjywmc=='期房限制备案新建'||hddyData.sjywmc=='期房限制备案注销'">
+				<div style="display: flex;justify-content: flex-end;align-items: center;padding: 1px 16px;">
+					<v-btn v-if="isCheckMore&&canCheckArr.length==checkedArr.length" @click="cancelAllCheckFn" small color="primary" dark style="min-width: 60px;height: 30px;line-height: 35px;font-size: 14px;margin-bottom: 6px;margin-left: 10px;"> 取消全选 </v-btn>
+					<v-btn v-if="isCheckMore&&canCheckArr.length!=checkedArr.length" @click="allCheckFn" small color="primary" dark style="min-width: 60px;height: 30px;line-height: 35px;font-size: 14px;margin-bottom: 6px;margin-left: 10px;"> 全选 </v-btn>
+					<v-switch class="bit-list-switch" :ripple="false" v-model="isCheckMore" :label="isCheckMore?'单选模式':'多选模式'" @change="btnTypeFn" style="margin-left: 10px;margin-bottom: 12px;"></v-switch>
+				</div>
+			</template>
+		</div>
+    <!-- 颜色表 -->
+		<div class="color-div" style="display: flex;justify-content: center;align-items: center;flex-wrap: wrap;" ref="colorDiv">
+			<v-row class="pa-0 ma-0 px-4">
+				<v-col class="pa-0 px-1" cols="6" sm="6" md="2" lg="2">
+					<div class="color-card-div" style="margin:3px 0;display: flex;justify-content: center;align-items: center;">
+						<span style="display:inline-block;min-width:76px;white-space:nowrap;letter-spacing: -0.5px;">全部({{allCount}})</span>
+						<span style="flex:1;max-width:100px;height:26px;border-radius:5px;display:inline-block;background-color: transparent;"></span>
+					</div>
+				</v-col>
+				<v-col class="pa-0 px-1" cols="6" sm="6" md="2" lg="2">
+					<div class="color-card-div" style="margin:3px 0;display: flex;justify-content: center;align-items: center;">
+						<span style="display:inline-block;min-width:76px;white-space:nowrap;letter-spacing: -0.5px;">所有权({{syqCount}})</span>
+						<span style="flex:1;max-width:100px;height:26px;border-radius:5px;display:inline-block;background-color: #ABF1CA;"></span>
+					</div>
+				</v-col>
+				<v-col class="pa-0 px-1" cols="6" sm="6" md="2" lg="2">
+					<div class="color-card-div" style="margin:3px 0;display: flex;justify-content: center;align-items: center;">
+						<span style="display:inline-block;min-width:76px;white-space:nowrap;letter-spacing: -0.5px;">抵押权({{dyqCount}})</span>
+						<span style="flex:1;max-width:100px;height:26px;border-radius:5px;display:inline-block;background-color: #FFE67B;"></span>
+					</div>
+				</v-col>
+				<v-col class="pa-0 px-1" cols="6" sm="6" md="2" lg="2">
+					<div class="color-card-div" style="margin:3px 0;display: flex;justify-content: center;align-items: center;">
+						<span style="display:inline-block;min-width:76px;white-space:nowrap;letter-spacing: -0.5px;">用益权({{yyqCount}})</span>
+						<span style="flex:1;max-width:100px;height:26px;border-radius:5px;display:inline-block;background-color: #7BB3F7;"></span>
+					</div>
+				</v-col>
+				<v-col class="pa-0 px-1" cols="6" sm="6" md="2" lg="2">
+					<div class="color-card-div" style="margin:3px 0;display: flex;justify-content: center;align-items: center;">
+						<span style="display:inline-block;min-width:76px;white-space:nowrap;letter-spacing: -0.5px;">限制权({{xzqCount}})</span>
+						<span style="flex:1;max-width:100px;height:26px;border-radius:5px;inline-block;background-color: #FE9680;"></span>
+					</div>
+				</v-col>
+				<v-col class="pa-0 px-1" cols="6" sm="6" md="2" lg="2">
+					<div class="color-card-div" style="margin:3px 0;display: flex;justify-content: center;align-items: center;">
+						<span style="display:inline-block;min-width:76px;white-space:nowrap;letter-spacing: -0.5px;">无权利({{wqlCount}})</span>
+						<span style="flex:1;max-width:100px;height:26px;border-radius:5px;display:inline-block;background-color: #EAE9E8;"></span>
+					</div>
+				</v-col>
+			</v-row>
+		</div>
     <v-container style="text-align: center;padding:0px;">
       <v-container ref="topDiv">
         <v-card>
@@ -47,10 +65,6 @@
             <span>
               <!-- {{ZXH}}幢 -->{{zlName}}
             </span>
-            <template v-if="hddyData.sjywmc=='期房限制备案新建'||hddyData.sjywmc=='期房限制备案注销'">
-              <span class="btn" @click="checkAll" v-if="!isCheckAll&&!isCheckMore">全选</span><span class="btn" @click="checkMore" v-if="!isCheckAll&&!isCheckMore">多选</span>
-              <span class="btn" @click="checksApply" v-if="isCheckAll||isCheckMore">申请</span><span class="btn" @click="cancelCheck" v-if="isCheckAll||isCheckMore">取消</span>
-            </template>
           </v-row>
           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
             <v-row cols="12" align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
@@ -66,11 +80,11 @@
                   </v-btn>
                 </v-col>  -->
               <v-col>
+								<v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
+								  <v-icon color="#fff">mdi-chevron-double-left</v-icon>
+								</v-btn>
                 <v-btn fab @click="moveLeft" x-small color="#77b5e9">
                   <v-icon color="#fff">mdi-chevron-left</v-icon>
-                </v-btn>
-                <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
-                  <v-icon color="#fff">mdi-chevron-double-left</v-icon>
                 </v-btn>
               </v-col>
               <v-col @click="chooseFangBt('danyuan')" class="pa-3" cols="4">
@@ -108,8 +122,8 @@
               <v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="">
                 <v-col id="bbb" align="start" justify="center" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
                   <div class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
-                    <v-checkbox class="check-aa" v-if="isCheckAll||isCheckMore" v-model="items2.isChecked"></v-checkbox>
-                    <v-card class="classCardWu2" v-if="!items2.choose" justify="center" align="center">
+                    <v-checkbox v-if="isCheckMore&&items2.choose && ((items2.syq == 'true'))" class="check-aa" style="right: -12px;top: -24px;" :ripple="false" v-model="items2.isChecked" @change="clickFWXX(items2,index1,index2)"></v-checkbox>
+										<v-card class="classCardWu2" v-if="!items2.choose" justify="center" align="center">
                     </v-card>
                     <v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true')" justify="center" align="center" @click="clickFWXX(items2,index1,index2)">
                       <span class="spanZi">{{items2.fh}}</span>
@@ -289,9 +303,9 @@
               </v-data-table>
             </v-card-text>
             <v-divider></v-divider>
-            <v-card-actions>
+            <v-card-actions style="display: flex;justify-content: flex-end;">
               <v-btn v-if="btApply()" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
-              <v-btn color="blue darken-1" text @click="dialogFWXX = false">取消</v-btn>
+              <v-btn color="red darken-1" text @click="dialogFWXX = false">关闭</v-btn>
             </v-card-actions>
           </v-card>
         </v-dialog>
@@ -300,7 +314,7 @@
     </v-container>
 
     <!-- 按钮 -->
-    <btn v-if="isMiddleman" ref="btn" :btnType="btnType"></btn>
+		<btn v-if="isMiddleman||isCheckMore"  ref="btn" :btnType="btnType"></btn>
   </div>
 
 </template>
@@ -408,7 +422,15 @@ export default {
         { text: '贷款金额', align: 'center', value: 'loanAmount' },
       ],
       isCheckAll: false,
-      isCheckMore: false
+      isCheckMore: false,
+			allCount:0,
+			syqCount:0,
+			dyqCount:0,
+			yyqCount:0,
+			xzqCount:0,
+			wqlCount:0,
+			canCheckArr:[],
+			checkedArr:[]
     };
   },
   created() {
@@ -457,7 +479,7 @@ export default {
 
   },
   async mounted() {
-
+		console.log(9999,this.$vuetify)
   },
   methods: {
     checkAll() {
@@ -538,7 +560,11 @@ export default {
         return false;
       } else if (this.hddyData.hdczqllb == '限制权') {
         if (this.grInfo.dwinfo.dwlb.indexOf('资规') != -1 || this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('法院') != -1) {
-          return true;
+          if(this.itemsFWXX.syq=='true'){
+						return true;
+					}else{
+						return false;
+					}
         } else {
           return false;
         }
@@ -607,16 +633,40 @@ export default {
       this.$http.post("/businesslpb/getlpb", this.queryData).then(res => {
         console.log("getlpb=====");
         console.log(res);
+				this.allCount = 0;
+				this.syqCount = 0;
+				this.dyqCount = 0;
+				this.yyqCount = 0;
+				this.xzqCount = 0;
+				this.wqlCount = 0;
+				this.canCheckArr = [];
+				this.allCount = (res.lpb&&res.lpb.length)>0?res.lpb.length:0;
         this.listData = this.$bit.housesGroupFn(res.lpb).dy;
         this.listData.forEach(dy => {
           dy.c.forEach(c => {
             c.h.forEach(h => {
-              h.isChecked = false
+							h.uuid = this.$bit.uuid();
+              h.isChecked = false;
+							if(h.syq=='true'){
+								this.syqCount++;
+								this.canCheckArr.push(h);
+								if(h.dyq!='true'){
+									this.dyqCount++;
+								}
+								if(h.yyq!='true'){
+									this.yyqCount++;
+								}
+								if(h.xzq!='true'){
+									this.xzqCount++;
+								}
+							}else{
+								this.wqlCount++;
+							}
             })
           })
         })
         console.log("listData=====");
-        console.log(this.listData);
+        console.log(this.listData,this.canCheckArr);
         // for(let i = 0;this.listData.length > i; i++){
         //       this.listData[i].c = this.listData[i].c.reverse();//倒序
         // }
@@ -640,25 +690,59 @@ export default {
         return 0;
       }
     },
-    clickFWXX(items2, index1, index2) {
-      //这里添加查询房源业务信息
-      this.historyList = [];
-      this.showhistory = false;
-      this.$loading.show();
-      this.$http.all([this.$http.get('/v2/business/getTransactionInfo/' + items2.hdjdydm), this.$http.post("/businesslpb/getfwqyxx", { fbm: items2.fbm, hxh: items2.hxh, ...this.queryData })]).then(async res => {
-        await this.$loading.hide();
-        this.historyList = res[0];
-        this.historyList.sort(this.arrSortHistory);
-
-        this.fwqyxxData = res[1];
-        this.dialogFWXX = true;
-        this.itemsFWXX = items2;
-        if (res.nsdj) {
-          this.nsdjIsappear = true;
-          this.itemsFWXX.nsdj = res.nsdj;
-          console.log("拟售单价2", this.itemsFWXX.nsdj);
-        }
-      })
+    //全选
+    allCheckFn(){
+			this.checkedArr = [];
+    	this.canCheckArr.forEach(val=>{
+    		val.isChecked = true;
+				this.checkedArr.push(val);
+    	});
+			this.$forceUpdate();
+    },
+    //取消全选
+    cancelAllCheckFn(){
+    	this.checkedArr = [];
+    	this.canCheckArr.forEach(val=>{
+    		val.isChecked = false;
+    	});
+    	this.$forceUpdate();
+    },
+		clickFWXX(items2, index1, index2) {
+			if(this.isCheckMore&&items2.syq=='true'){
+				if(this.checkedArr.length>0){
+					let existIndex = this.checkedArr.findIndex(val => val.uuid === items2.uuid);
+					if(existIndex>-1){
+						items2.isChecked = false;
+						this.checkedArr.splice(existIndex,1);
+					}else{
+						items2.isChecked = true;
+						this.checkedArr.push(items2);
+					}
+				}else{
+					items2.isChecked = true;
+					this.checkedArr.push(items2);
+				}
+				this.$forceUpdate();
+			}else{
+				//这里添加查询房源业务信息
+				this.historyList = [];
+				this.showhistory = false;
+				this.$loading.show();
+				this.$http.all([this.$http.get('/v2/business/getTransactionInfo/' + items2.hdjdydm,{bitload:false}), this.$http.post("/businesslpb/getfwqyxx", { fbm: items2.fbm, hxh: items2.hxh, ...this.queryData },{bitload:false})]).then(async res => {
+				  await this.$loading.hide();
+				  this.historyList = res[0];
+				  this.historyList.sort(this.arrSortHistory);
+				
+				  this.fwqyxxData = res[1];
+				  this.dialogFWXX = true;
+				  this.itemsFWXX = items2;
+				  if (res.nsdj) {
+				    this.nsdjIsappear = true;
+				    this.itemsFWXX.nsdj = res.nsdj;
+				    console.log("拟售单价2", this.itemsFWXX.nsdj);
+				  }
+				})
+			}  
     },
     async chooseFangHao2(item) {//單選
       this.dialogFWXX = false;
@@ -857,11 +941,9 @@ export default {
       this.ifChangeDanyuan = false;
       if ((parseInt($event.target.clientWidth) + parseInt($event.target.scrollLeft)) === parseInt($event.target.scrollWidth)) {
         this.ifChangeDanyuan = true;
-        console.log("dao1111");
         // this.add();              
       }
       if (parseInt($event.target.scrollLeft) === 0) {
-        console.log("dao1111");
         this.ifChangeDanyuan = true;
         // this.reduce();              
       }
@@ -957,10 +1039,53 @@ export default {
           tip: '选择房屋直接授权',
         }
       }
+			if (this.isCheckMore) {
+			  this.btnType = {
+			    backFn: '否',
+			    tip: '',
+					btns:[{
+						str:'申请',
+						fn:async()=>{
+							//多房生成业务
+							//取第一个去查相关信息
+							if(this.checkedArr.length>0){
+								await this.$loading.show();
+								let data = {...this.paramData,ywxh: this.ywxh,...this.checkedArr[0],...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
+								let url= '/businesslpb/getHouseDetail';
+								await this.$http.post(url,data,{bitload:false}).then(async res=>{
+									let indexModulesData = await this.$bit.modulesDataFn(res);
+									indexModulesData.ywxh = this.ywxh;
+									indexModulesData.businessinfo.wqxtywzt = this.checkedArr[0].ywxl?this.checkedArr[0].ywxl:'';
+									if(this.paramData.ywxlxh){
+										indexModulesData.hd.ywxlxh = this.paramData.ywxlxh;
+										indexModulesData.hd.ywxlxhAbled = false;
+									}else{
+										indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
+									}
+									indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
+									indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
+									//加入多个房子
+									indexModulesData.yd_f.zhlist[0].hlist = this.checkedArr;
+									//初始化快递信息
+									indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+									//生成业务
+									await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res=>{
+										await this.$loading.hide();
+										await this.$message.success('业务创建成功!');
+										await this.$bit.router.replace('/detail_staff',{ywbh:res,ywxh:this.ywxh});
+									})
+								})
+							}else{
+								await this.$message.warning('请先选择房屋!')
+							}
+						}
+					}]
+			  }
+			}
       //动态设置高度
       let timer = setTimeout(() => {
         clearTimeout(timer);
-        this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight - this.$refs.colorDiv.offsetHeight - this.$refs.tipDiv.offsetHeight - this.$refs.topDiv.offsetHeight - 12;
+        this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight - this.$refs.modelDiv.offsetHeight - this.$refs.colorDiv.offsetHeight - this.$refs.tipDiv.offsetHeight - this.$refs.topDiv.offsetHeight - (this.$refs.btn?this.$refs.btn.$el.offsetHeight:12);
         console.log(this.carouselHeight)
       }, 0)
 
@@ -1042,7 +1167,7 @@ export default {
             await this.$loading.hide();
           });
       }
-    }
+    },
   }
 };
 </script>
