@@ -88,11 +88,11 @@
                     <cqxsfa ref="xiaoshou" :zhuangfwlxObj='cafwlxshow' :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
                 </v-tab-item>
 
-                <v-tab href="#tab_diya"  key="tab_diya" title="抵押情况">
+                <v-tab  href="#tab_diya"  key="tab_diya" title="抵押情况">
 					<span>抵押情况</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem'  value="tab_diya" key="tab_diya">
-                    <cqdyqk  ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData" :canEdit='canEdit'></cqdyqk>
+                    <cqdyqk  ref="cqdyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData" :canEdit='canEdit'></cqdyqk>
                 </v-tab-item>
 
                 <v-tab href="#tab_zijin"  key="tab_zijin" title="预售资金监管">
@@ -566,9 +566,10 @@ export default {
 				 this.ywData.jd_gr.push(this.wyxpqy)
 			 }
 			
-			if(!this.$refs.dyqk.validate()){
+			if(!this.$refs.cqdyqk.validate()){
                 this.$message.error('请将抵押情况填写完成')
 				this.$loading.hide()
+				this.tab = 'tab_diya'
 				return false
 			}
 			
@@ -607,6 +608,12 @@ export default {
 			if(this.checkbox==false){
 				this.$message.error('请先同意预售行为承诺')
                 return false
+			}
+			if(!this.$refs.cqdyqk.validate()){
+                this.$message.error('请将抵押情况填写完成')
+				this.$loading.hide()
+				this.tab = 'tab_diya'
+				return false
 			}
 			if(!this.$refs.zhuangvalue.validate()){
                 this.$message.error('请将幢相关信息填写完成')
