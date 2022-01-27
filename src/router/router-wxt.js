@@ -631,4 +631,13 @@ export default [
 			auth: true
 		}
 	},
+	//人脸识别demo
+	{
+		path: '/face_recognition',
+		name: 'face_recognition',
+		component: ( ) => import( '@/pages/face_recognition/face_recognition.vue' ),
+		meta: {
+			auth: true
+		}
+	},
 ]

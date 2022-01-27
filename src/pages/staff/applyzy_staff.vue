@@ -557,31 +557,29 @@ export default {
                 this.$bit.session.setItem(`${this.paramId}`, JSON.stringify({ ...this.paramData, ...{ ywbh: this.ywbh } }))
               }
               if (index == this.paramData.houseArr.length - 1) {
-                this.$message.success("申请成功！")
-                await this.$bit.router.replace('/list_lsjl');
-                // await this.getDetailDataFn(async () => {
-                //   await this.getRightHolderConfirmData(async () => {
-                //     //获取合同
-                //     await this.getHtFn(async () => {
-                //       await this.getZjlbFn(async () => {
-                //         //判断房屋是否存在
-                //         if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
-                //           await this.$loading.hide();
-                //           await this.$confirm('无房屋信息!', [
-                //             {
-                //               text: '知道了',
-                //               onPress: () => {
-                //                 this.$bit.router.back();
-                //               }
-                //             }
-                //           ]);
-                //           return false;
-                //         }
-                //         this.btnTypeFn();
-                //       });
-                //     });
-                //   })
-                // });
+                await this.getDetailDataFn(async () => {
+                  await this.getRightHolderConfirmData(async () => {
+                    //获取合同
+                    await this.getHtFn(async () => {
+                      await this.getZjlbFn(async () => {
+                        //判断房屋是否存在
+                        if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
+                          await this.$loading.hide();
+                          await this.$confirm('无房屋信息!', [
+                            {
+                              text: '知道了',
+                              onPress: () => {
+                                this.$bit.router.back();
+                              }
+                            }
+                          ]);
+                          return false;
+                        }
+                        this.btnTypeFn();
+                      });
+                    });
+                  })
+                });
               }
             })
           });
