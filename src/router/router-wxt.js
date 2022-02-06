@@ -636,7 +636,10 @@ export default [
 		path: '/face_recognition',
 		name: 'face_recognition',
 		component: ( ) => import( '@/pages/face_recognition/face_recognition.vue' ),
-
+		meta: {
+			auth: true
+		}
+	},
 	//新增存量房抵押页面
 	{
 		path: '/detail_diya',
