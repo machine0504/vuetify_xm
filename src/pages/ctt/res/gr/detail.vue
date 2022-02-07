@@ -12,6 +12,11 @@
 					<v-card-text>
 						<bit-res-gr :gr="bussinfo" class_in="pa-0 px-2" :ifEdit="isAdd" :isAdd="isAdd" ></bit-res-gr>
 					</v-card-text>
+					<div >
+						<template v-if="zjlbData && zjlbData.length>0" >
+							<up-load :ywbh="yw_obj.ywbh" :zjlbData="zjlbData"></up-load>
+						</template>
+					</div>
 				</v-card>
 			</v-form>
 		</template>
@@ -37,8 +42,10 @@ import {
 	zy_queryFkxx
 } from '@/apis/ctt-yw/zy.js';
 import { checkIdNumberValid } from '@/common/validate-rules';
+import upLoad from '@/components/uploads/zjdata';
 	
 export default {
+	components: {upLoad},
 	data() {
 		return {
 			isAdd:false,//是否新建
@@ -49,6 +56,7 @@ export default {
 			validateRules: {
 				checkIdNumberValid
 			},
+			zjlbData: [],
 			ywxh: null,//步骤序号
 			paramObj: null,
 			yw_obj:{},
@@ -81,6 +89,8 @@ export default {
 		//资源列表过来的  或者业务列表的详细过来
 		if(this.paramObj.grxh || this.paramObj.ywbh){
 			this.getZdAndYw()
+			console.log('获取证件资料0===========',this.paramObj.ywbh);
+			this.getZjlbFn(this.paramObj.ywbh)
 		}else{
 			this.checkIfEdit()
 		}
@@ -108,6 +118,17 @@ export default {
 					this.fixLx(resp)
 				})
 			}
+		},
+		getZjlbFn(ywbh) {
+			console.log('获取证件资料1===========',ywbh);
+			this.$loading.show();
+			this.$api.getZjList({ 'ywbh': ywbh }).then(async res => {
+				console.log('获取证件资料2===========',ywbh);
+					this.zjlbData = res.total;
+					this.$loading.hide();
+				}).catch(async err => {
+					this.$loading.hide();
+				});
 		},
 		//处理后台返回的数据
 		fixLx(resp){
@@ -175,7 +196,6 @@ export default {
 						this.$message.error("居民身份证号码不规范，请确认!");
 						return false;
 					}
-					//this.bussinfoItems[i].hj=this.bussinfoItems[i].lxshi
 					this.bussinfoItems[i].hj=this.bussinfoItems[i].lxs
 					console.log('打印此对象',this.bussinfoItems[i])
 					this.bussinfoItems[i].zjhm = this.bussinfoItems[i].zjhm.toUpperCase()
@@ -187,8 +207,11 @@ export default {
 				   gr: this.bussinfoItems
 			   }
 			   zy_add('gr',postData).then(resp => {
-				    this.$router.back();
-					this.$message.success("操作成功")
+				   if(resp){
+				       this.yw_obj = resp
+					   this.getZjlbFn(this.yw_obj.ywbh)
+				   }
+				   this.$message.success("操作成功")
 			   })
 			} else {
 			    this.$message.error('输入校验不合格!')
