@@ -9,11 +9,14 @@
 								<v-col cols="12" sm="12" md="6" lg="4">
 									<bit-input auto-grow label="业务关键字" v-model="searchData" ></bit-input>
 								</v-col>
-								<v-col cols="12" sm="12" md="6" lg="4">
+								<v-col v-if='isChongQing' cols="12" sm="12" md="6" lg="4">
 									<bit-select auto-grow :noDefault='true' :items='chongqingqx' :clearable="true" item-text="dickey" item-value="dicvalue" label="所属区域" v-model="ssqx" ></bit-select>
 								</v-col>
-								<v-col cols="12" sm="12" md="6" lg="4">
+								<v-col v-if='isChongQing' cols="12" sm="12" md="6" lg="4">
 									<bit-select auto-grow :noDefault='true' :items='yewuleibie'   :clearable="true"  item-text="text" item-value="text" label="业务类型" v-model="hddyxh" ></bit-select>
+								</v-col>
+								<v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="4">
+									<v-autocomplete v-model="llywmc" :items="llywmcArr" dense chips no-data-text='搜索不到相关数据' label="请选择业务类别"></v-autocomplete>
 								</v-col>
 							</v-row>
 						</template>
@@ -28,7 +31,7 @@
 			
 		</template>
 		<!-- 业务处理 -->
-		<bit-title  :title="titletext+'('+ pageInfoIndex+'/'+pagetotel+')'">
+		<bit-title  :title="titletext+'('+pagetotel+')'">
 			<template slot="btn">
 				<v-btn depressed text color="primary" @click="searchFn">
 					<v-icon size="18">mdi-refresh</v-icon>
@@ -57,12 +60,17 @@
 						<v-col   v-if='isChongQing' cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="项目名称" v-model="item.xmtgm" disabled></bit-input>
 						</v-col>
-						<v-col   v-if='isChongQing' cols="12" sm="12" md="6" lg="4">
+						<v-col  v-if='isChongQing'    cols="12" sm="12" md="6" lg="4">
 							  <bit-select label="所属区域" disabled  v-model='item.hdjdydm' :items="chongqingqx" item-text="dickey" item-value="dicvalue"  clearable></bit-select>
 						</v-col>
-						<v-col v-if="(item.llywmc.indexOf('预售许可') > -1)|| (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="项目坐落" v-model="item.xmzl" disabled></bit-input>
+
+
+						<v-col v-if='!isChongQing'   cols="12" sm="12" md="6" lg="4">
+							  <bit-input label="坐落" disabled  v-model='item.zl'   ></bit-input>
 						</v-col>
+						<!-- <v-col v-if="(item.llywmc.indexOf('预售许可') > -1)|| (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="项目坐落" v-model="item.xmzl" disabled></bit-input>
+						</v-col> -->
 
 					
 					</v-row>
@@ -154,7 +162,8 @@
 			],
 			hddyxh:"",
 			ssqx:"",
-
+            llywmcArr:[],
+			llywmc:"",
 			pagetotel:0,
 			pageInfoIndex:0,
 			showLIstMore:false,
@@ -163,7 +172,14 @@
 
 		}),
 		created() {
+
+			//使用业务名称查询
+			this.$http.get('/bms/search/getLlywmcMap').then(res=>{
+				this.llywmcArr =  JSON.parse(res)
+			})
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+
+			//这里取重庆的区县代码
 			try{
                 let allxzqh = JSON.parse(localStorage.getItem('allXZQH'))
 				allxzqh.forEach(item=>{
@@ -203,15 +219,16 @@
                     currPageNo : 1,
 				    pageSize : 20,
                 }
-                this.$http.post('/bms/search/pageSearchYwStatus',{ hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt}).then(res=>{
+                this.$http.post('/bms/search/pageSearchYwStatus',{llywmc:this.llywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt}).then(res=>{
                     this.$loading.hide()
 					this.yewuItems = res.rows
                     this.$refs.scroll.scrollTop  = 0
 					this.pagetotel  = res.total
+					console.log(res.rows)
 					if(res.rows.length>0){
 						this.pageInfoIndex = 1
 					}
-					if(res.row.length<20){
+					if(res.rows.length<20){
 						this.showLIstMore = true
 					}
                 })
@@ -232,7 +249,7 @@
 						}
 					})
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-                    this.$http.post('/bms/search/pageSearchYwStatus',{hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt}).then(res=>{
+                    this.$http.post('/bms/search/pageSearchYwStatus',{llywmc:this.llywmc,hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt}).then(res=>{
                         this.$loading.hide()
                         this.listLoad= false
                         if(res.rows.length<20){
@@ -256,7 +273,7 @@
 				this.zt = 0
 				this.hddyxh  = null
 				this.ssqx  = null
-
+                this.llywmc = ''
                 let esobj = {
                     currPageNo : 1,
 				    pageSize : 20,
@@ -275,11 +292,11 @@
 		
 			
 		    watchsrcoll(){
-				let oidv = document.querySelector('.lighten-5')
-				this.pageInfoIndex = Math.round(this.$refs.scroll.scrollTop/oidv.offsetHeight) + 1
-			    if(this.pageInfoIndex>this.pagetotel){
-					this.pageInfoIndex = this.pagetotel
-				}
+				// let oidv = document.querySelector('.lighten-5')
+				// this.pageInfoIndex = Math.round(this.$refs.scroll.scrollTop/oidv.offsetHeight) + 1
+			    // if(this.pageInfoIndex>this.pagetotel){
+				// 	this.pageInfoIndex = this.pagetotel
+				// }
 			},
 		
       
