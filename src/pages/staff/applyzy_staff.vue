@@ -450,6 +450,7 @@ export default {
             this.ywdy.ywxl = this.ywdy.ywxl.filter(val => val.hdmc === '行政限制');
           }
         }
+        console.log(this.ywdy)
         if (callback) {
           callback();
         }

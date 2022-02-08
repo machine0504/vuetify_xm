@@ -10,11 +10,11 @@
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" @click="dia.text = !dia.text">
 			<!-- <bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
 			 maxlength="6" :counter="6" clearable auto-grow ></bit-input> -->
-			<bit-select required label="行政区划" v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$selectList.sshqx"
+			<bit-select :noDefault='true' required label="行政区划" v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$selectList.sshqx"
 			item-text="dickey" item-value="dicvalue" readonly :rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-select required label="单位类别" :disabled="!ifEdit" v-model="dw.dwlb"   item-text="dickey"
+			<bit-select required :noDefault='true' label="单位类别" :disabled="!ifEdit" v-model="dw.dwlb"   item-text="dickey"
 			 item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.dwlx"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -22,7 +22,7 @@
 			 maxlength="50" :counter="50" clearable auto-grow ></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-select required label="证件类别" :disabled="!ifEdit" v-model="dw.zjlb"   item-text="dickey"
+			<bit-select required label="证件类别" :noDefault='true' :disabled="!ifEdit" v-model="dw.zjlb"   item-text="dickey"
 			 item-value="dicvalue" :rules="validateRules.NOEmpty" :items="$selectList.orgzjlb"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -47,10 +47,10 @@
 			<bit-input v-model="dw.zzzjhm" maxlength="50" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow ></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-date required label="资质生效日期" placeholder="" v-model="dw.zzsx1rq" :rules="validateRules.dateIsBefore(dw.zzsx2rq)" :disabled="!ifEdit"></bit-date>
+			<bit-date required :today="false" label="资质生效日期" placeholder="" v-model="dw.zzsx1rq" :rules="validateRules.dateIsBefore(dw.zzsx2rq)" :disabled="!ifEdit"></bit-date>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-date required label="资质失效日期" placeholder="" v-model="dw.zzsx2rq" :rules="validateRules.dateIsAfter(dw.zzsx1rq)" :disabled="!ifEdit"></bit-date>
+			<bit-date required :today="false" label="资质失效日期" placeholder="" v-model="dw.zzsx2rq" :rules="validateRules.dateIsAfter(dw.zzsx1rq)" :disabled="!ifEdit"></bit-date>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="说明" :disabled="!ifEdit" v-model="dw.shm"  maxlength="100" :counter="100" clearable auto-grow ></bit-input>

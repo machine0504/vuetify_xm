@@ -224,7 +224,7 @@ export default {
             let updatexiangmu = {}
             updatexiangmu.hd={}
             updatexiangmu.ywbh = '';
-            updatexiangmu.ywxh = 41143;
+            updatexiangmu.ywxh = 50000;
             updatexiangmu.hd.ywxlxh =  '';
             let zongdiobj = await this.$api.queryDetailData({ywbh:item.ywbh})
             updatexiangmu.jd_f = zongdiobj.jd_f
