@@ -279,9 +279,14 @@ export default {
 		},
 		//跳转收款或者付款
 		async applyFn(string,item){
-			
 			if(string=='付款'){
+				// try{
+                //    await this.$http.post('/v2/business/validateCanDone',{ywxh: 18625,ywbh:item.ywbh})
+				// }catch(e){
+				// 	return false
+				// }
 				if(item.oldsys=='1'){
+					
 					this.$loading.show()
 					let obj =	{
 						ywbh: '',

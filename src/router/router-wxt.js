@@ -550,7 +550,15 @@ export default [
 			auth: true
 		}
 	},
-	
+	//更正数据业务
+	{
+		path: '/detail_gengzheng',
+		name: 'detail_gengzheng',
+		component: ( ) => import( '@/pages/dtyq/detail_gengzheng' ),
+		meta: {
+			auth: true
+		}
+	},
 	//资金监管半路上车
 	{
 		path: '/list_zjjg_blsc',

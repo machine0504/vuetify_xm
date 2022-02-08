@@ -177,6 +177,7 @@
 			this.$http.get('/bms/search/getLlywmcMap').then(res=>{
 				this.llywmcArr =  JSON.parse(res)
 			})
+			
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 
 			//这里取重庆的区县代码

@@ -557,7 +557,9 @@ export default {
 		},
 		//监听付款重点付款金额是否超过上限制 如果付款用途无重点将值改成0
 		watchMoneyInput(v, index) {
-			if(this.zhuang[index].zdSqzcjy<v){
+			console.log(this.zhuang)
+			//console.log(this.zhuang[index])
+			if(this.ywData.yd_f.zhlist[index].zdSqzcjy<v){
 				this.$message.error('本次申请支付金额超出可支付金额上限')
 			}
 			this.$nextTick(() => {
@@ -570,7 +572,7 @@ export default {
 
 		//监听非重点付款金额是否超过上线 如果付款用途无非重点将值改成0
 		watchfeiMoneyInput(v, index) {
-			if(this.zhuang[index].fzdSqzcjy<v){
+			if(this.ywData.yd_f.zhlist[index].fzdSqzcjy<v){
 				this.$message.error('本次申请支付金额超出可支付金额上限')
 			}
 			this.$nextTick(() => {
@@ -906,7 +908,12 @@ export default {
 									color: '#FF9652',
 									fn: async () => {
 										this.zhuanginfo(async ()=>{
-                                           await this.$loading.hide();
+                                            await this.$loading.hide();
+										    // try{
+											//     await this.$http.post('/v2/business/validateCanDone',{ywxh: 18625,ywbh:this.ywbh})
+											// }catch(e){
+											// 	return false
+											// }
 											this.$bit.shareCodeFn(
 												{
 													config1: '业务名称:',
