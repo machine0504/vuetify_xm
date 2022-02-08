@@ -698,6 +698,7 @@ export default {
 				//添加登录人为将登modulesData, hddy, grData, data
 				this.data.jd_gr = [];
 				this.data = this.$bit.addJDGRFn(this.data,this.ywdy.hddy);
+				this.data = this.$bit.delZJRFn(this.data,'将登代理人');
 			}
 		},
 		//获取getGrlbDic
