@@ -25,13 +25,19 @@ export default {
         return res.json();
       })
       .then((res) => {
+        let url=window.location.href+'?ywbh=1001&ywxh=0001'
+        url=url.replace(/#/,'oo').replace(/&/g,'pp')//特殊字符处理
         var domain='https://openstandard.isigning.cn/authentication/#/personal/face' //电脑端
         // var domain='https://openstandard.isigning.cn/authentication/app/#/personal/face' //移动端
         // 推荐使用 URLSearchParams 来构建url参数，这样的参数自动被 encodeURIComponent
         var params = new URLSearchParams()
         params.append('token', res.data.access_token)
         params.append('callback', window.location.origin+window.location.pathname+'#/qc_face')
-        params.append('extra', JSON.stringify({key:window.location.href}))
+        params.append('extra', JSON.stringify({key:{
+          url:url,
+          signType:1,
+          grType:{sfyd:'已登', qllb:'所有权', grlb:'出让方'}
+        }}))
         params.append('basic', JSON.stringify({realName: "缪代旭",idCardNo:"510311199505042334"}))
         window.location.href = `${domain}?${params.toString()}`
         // if (this.$bit.deviceType == "PC") {
