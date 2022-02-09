@@ -1741,11 +1741,13 @@ const signature = async ( ywbh, grData ) => {
 /*324-新增人脸签名上传*/
 //20210922 人脸识别后无论成功还是失败也可继续
 
-const bitFaceFn = async ( grInfo, opts, callBack ) => {
+const bitFaceFn = async ( grInfo, opts,signType,grType, callBack ) => {
 	window.bitPlugins.bitKyc( {
 		grqch: grInfo.grqch,
 		zjhm: grInfo.zjhm,
-		...opts
+		...opts,
+		signType,
+		grType
 	} ).then( res => {
 		if ( res.msg == '活体核验成功' ) {
 			Vue.prototype.$message.success( '人体核验通过!' );
@@ -1764,7 +1766,7 @@ const bitFaceFn = async ( grInfo, opts, callBack ) => {
 		} )
 	} )
 }
-const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
+const bitFaceSignUpload = async ( ywbh, hddy,signType=null,grType=null, grData, options ) => {
 	await document.activeElement.blur( );
 	return new Promise( ( resolve, reject ) => {
 		//由于北海 业务不同 取消掉身份证固化
@@ -1783,7 +1785,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 					} else {
 						opts = options;
 					}
-					bitFaceFn( grInfo, opts, async ( res1 ) => {
+					bitFaceFn( grInfo, opts,signType,grType, async ( res1 ) => {
 						Vue.prototype.$signature( {
 							ywbh: ywbh,
 							hddy: hddy
@@ -1844,7 +1846,6 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 				} );
 			}
 		} else {
-
 			sfzable( ywbh ).then( res => {
 				let wjxh;
 				let wjmc;
@@ -1874,14 +1875,14 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 					Vue.prototype.$idcardUpload( ywbh, res.total, grInfo, wjxh, wjmc ).then( res0 => {
 						if ( res0 ) {
 							if ( hddy.sfsmrz == 1 ) {
-								if ( deviceType == 'Mobile' ) {
+								if ( deviceType == 'Mobile'||window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {//重庆 PC端 人脸识别
 									let opts;
 									if ( options == void 0 ) {
 										opts = {};
 									} else {
 										opts = options;
 									}
-									bitFaceFn( grInfo, opts, async ( res1 ) => {
+									bitFaceFn( grInfo, opts,signType,grType, async ( res1 ) => {
 										Vue.prototype.$signature( {
 											ywbh: ywbh,
 											hddy: hddy
@@ -1946,14 +1947,14 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 					} )
 				} else {
 					if ( hddy.sfsmrz == 1 ) {
-						if ( deviceType == 'Mobile' ) {
+						if ( deviceType == 'Mobile'||window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {//重庆 PC端 人脸识别
 							let opts;
 							if ( options == void 0 ) {
 								opts = {};
 							} else {
 								opts = options;
 							}
-							bitFaceFn( grInfo, opts, async ( res1 ) => {
+							bitFaceFn( grInfo, opts,signType,grType, async ( res1 ) => {
 								Vue.prototype.$signature( {
 									ywbh: ywbh,
 									hddy: hddy
@@ -1990,44 +1991,6 @@ const bitFaceSignUpload = async ( ywbh, hddy, grData, options ) => {
 									reject( );
 								}
 							} ] )
-							//重庆 PC端 人脸识别
-							// if(window.baseConfig.versionType.indexOf( '重庆' ) != -1){
-								// let opts;
-								// if ( options == void 0 ) {
-								// 	opts = {};
-								// } else {
-								// 	opts = options;
-								// }
-								// bitFaceFn( grInfo, opts, async ( res1 ) => {
-								// 	Vue.prototype.$signature( {
-								// 		ywbh: ywbh,
-								// 		hddy: hddy
-								// 	} ).then( async base64 => {
-								// 		await Vue.prototype.$loading.show( );
-								// 		let arr = [ {
-								// 			zjmc: '电子签名',
-								// 			czzt: grInfo.grqch,
-								// 			czztdm: grInfo.zjhm,
-								// 			suffix: 'png',
-								// 			imgdata: base64.split( ',' )[ 1 ]
-								// 		} ]
-								// 		if ( res1.cameraImage ) {
-								// 			arr.unshift( {
-								// 				zjmc: '现场照',
-								// 				czzt: grInfo.grqch,
-								// 				czztdm: grInfo.zjhm,
-								// 				imgdata: res1.cameraImage
-								// 			} )
-								// 		}
-								// 		await autoUpLoadFn( arr, ywbh ).then( res2 => {
-								// 			resolve( res2 );
-								// 		} )
-								// 	} ).catch( err => {
-								// 		Vue.prototype.$loading.hide( );
-								// 		reject( err );
-								// 	} );
-								// } )
-							// }
 						}
 					} else {
 						/*不人脸识别但是要签名*/
