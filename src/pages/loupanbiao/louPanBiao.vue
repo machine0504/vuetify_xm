@@ -527,6 +527,9 @@ export default {
     },
     btApply() {
       if (this.hddyData.hdczqllb == '所有权' || this.hddyData.hdczqllb == '抵押权' || this.hddyData.hdczqllb == '用益权') {
+				if (this.fwqyxxData.ywxl.indexOf('限制') != -1) {
+				  return false;
+				}
         if (this.hddyData.sjywmc.indexOf('更内容') != -1) {
           if ((this.fwqyxxData.ywxl.indexOf('已备案') != -1) || (this.fwqyxxData.ywxl.indexOf('已认购') != -1)) {
             return true;
