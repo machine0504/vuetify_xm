@@ -326,7 +326,7 @@ export default {
 		//新增
 		close(data){
 			this.qianZiScan=data;
-			this.$bit.router.replace('/list_lsjl');
+			this.$bit.router.replace('/list_history');
 		},
 		//初始化tab
 		initTabFn(refTab){
@@ -625,7 +625,7 @@ export default {
 																await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
 																	await this.$loading.hide();
 																	await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																		await this.$bit.router.replace('/list_lsjl');
+																		await this.$bit.router.replace('/list_history');
 																	}}])
 																})
 															})
@@ -670,7 +670,7 @@ export default {
 																		await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
 																			await this.$loading.hide();
 																			await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																				await this.$bit.router.replace('/list_lsjl');
+																				await this.$bit.router.replace('/list_history');
 																			}}])
 																		})
 																	})
@@ -693,7 +693,7 @@ export default {
 														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															await this.$loading.hide();
 															await this.$confirm('保存成功!',[{text:'知道了',onPress:async ()=>{
-																await this.$bit.router.replace('/list_lsjl');
+																await this.$bit.router.replace('/list_history');
 															}}])
 														})
 													}
@@ -740,7 +740,7 @@ export default {
 														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															await this.$loading.hide();
 															await this.$confirm('保存成功!',[{text:'知道了',onPress:async ()=>{
-																await this.$bit.router.replace('/list_lsjl');
+																await this.$bit.router.replace('/list_history');
 															}}])
 														})
 													}
@@ -764,6 +764,7 @@ export default {
 												str: '同意',
 												color: 'primary',
 												fn: async () => {
+													await this.saveDataFn();
 													if(this.formValidateFn()){
 														//pc下签字
 														if(this.$bit.deviceType=='PC'){
@@ -774,13 +775,12 @@ export default {
 															})
 														}
 														else{
-															await this.saveDataFn();
 															await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
 																		await this.$loading.hide();
 																		await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																			await this.$bit.router.replace('/list_lsjl');
+																			await this.$bit.router.replace('/list_history');
 																		}}])
 																	})
 																})

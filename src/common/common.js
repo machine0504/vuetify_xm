@@ -159,7 +159,7 @@ const retrunRouterParamId = ( param ) => {
 const router = {
 	push: ( path, data, session ) => {
 		if ( data == void 0 ) {
-			if ( path == '/list_lsjl' && ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '盐城' ) != -1 ) ) {
+			if ( path == '/list_lsjl') {
 				Router.push( {
 					path: '/list_history',
 				} )
@@ -173,7 +173,7 @@ const router = {
 			} )
 		} else {
 			if ( session === true ) {
-				if ( path == '/list_lsjl' && ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '盐城' ) != -1 ) ) {
+				if ( path == '/list_lsjl') {
 					Router.push( {
 						path: '/list_history',
 						query: retrunRouterParamId( data )
@@ -186,7 +186,7 @@ const router = {
 				}
 
 			} else {
-				if ( path == '/list_lsjl' && ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '盐城' ) != -1 ) ) {
+				if ( path == '/list_lsjl') {
 					Router.push( {
 						path: '/list_history',
 						query: data
@@ -209,7 +209,7 @@ const router = {
 	},
 	replace: ( path, data, session ) => {
 		if ( data == void 0 ) {
-			if ( path == '/list_lsjl' && ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '盐城' ) != -1 ) ) {
+			if ( path == '/list_lsjl') {
 				Router.replace( {
 					path: '/list_history'
 				} )
@@ -221,7 +221,7 @@ const router = {
 
 		} else {
 			if ( session === true ) {
-				if ( path == '/list_lsjl' && ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '盐城' ) != -1 ) ) {
+				if ( path == '/list_lsjl') {
 					Router.replace( {
 						path: '/list_history',
 						query: retrunRouterParamId( data )
@@ -233,7 +233,7 @@ const router = {
 					} )
 				}
 			} else {
-				if ( path == '/list_lsjl' && ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '盐城' ) != -1 ) ) {
+				if ( path == '/list_lsjl') {
 					Router.replace( {
 						path: '/list_history',
 						query: data
@@ -1371,10 +1371,46 @@ const addZJRFn = ( modulesData, zjrlb, grData ) => {
 			zjlb: grInfo.zjlb,
 			zjrlb: zjrlb,
 			grlb: '',
+			js:'',
 			lxdh: grInfo.lxdh,
 			wxno: grInfo.wxno
 		}
 		modulesData.zjr.push( zjrObj );
+	}
+	return modulesData;
+}
+
+//删除中间人
+const delZJRFn = ( modulesData, zjrlb, grData ) => {
+	let grInfo;
+	if ( grData == void 0 ) {
+		grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
+	} else {
+		grInfo = grData;
+	}
+	//判断是否已经是代理人
+	let is = false;
+	let isIndex = -1;
+	if(modulesData.zjr&&modulesData.zjr.length>0){
+		modulesData.zjr.forEach( (val,index) => {
+			if ( val.zjrlb == zjrlb ) {
+				if ( val.dwlb.indexOf( '有房家庭' ) != -1 ) {
+					if ( val.grqch == grInfo.grqch && val.zjhm == grInfo.dwinfo.zjhm && val.zjlb == grInfo.dwinfo.zjlb ) {
+						is = true;
+						isIndex = index;
+					}
+				} else {
+					if ( val.dwqch == grInfo.dwinfo.dwqch && val.grqch == grInfo.dwinfo.grqch && val.zjhm == grInfo.dwinfo.zjhm && val.zjlb == grInfo.dwinfo.zjlb ) {
+						is = true;
+						isIndex = index;
+					}
+				}
+			}
+		} )
+	}
+	
+	if ( is&&isIndex>-1 ) {
+		modulesData.zjr.splice(isIndex,1);
 	}
 	return modulesData;
 }
@@ -2690,7 +2726,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 									Vue.prototype.$confirm( '请等待印章管理人员签章完成后再提交!', [ {
 										text: '知道了',
 										onPress: ( ) => {
-											Vue.prototype.$bit.router.replace( '/list_lsjl' )
+											Vue.prototype.$bit.router.replace( '/list_history' )
 										}
 									} ] )
 								}
@@ -3603,6 +3639,7 @@ export default {
 	addJDQLFn,
 	addDLRFn,
 	addZJRFn,
+	delZJRFn,
 	getLxxxFn,
 	isFQRFn,
 	shareCodeFn,
