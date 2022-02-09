@@ -909,11 +909,11 @@ export default {
 									fn: async () => {
 										this.zhuanginfo(async ()=>{
                                             await this.$loading.hide();
-										    // try{
-											//     await this.$http.post('/v2/business/validateCanDone',{ywxh: 18625,ywbh:this.ywbh})
-											// }catch(e){
-											// 	return false
-											// }
+										    try{
+											    await this.$http.post('/v2/business/validateCanDone',{ywxh: 18625,ywbh:this.ywbh})
+											}catch(e){
+												return false
+											}
 											this.$bit.shareCodeFn(
 												{
 													config1: '业务名称:',
