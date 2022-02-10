@@ -144,12 +144,12 @@ export default {
         //宗地数据更正
         async changezongdi(item){
             this.$loading.show()
-            // let jiaoyan = await this.$http.post('/v2/business/validate/existBusinessInHanding',{projectId:null,parcelId:item.zdxh,buildingId:null})
-            // if(!jiaoyan.result){
-            //     this.$loading.hide()
-            //     this.$confirm(`您有在办业务${jiaoyan.businessInHandleStr}`,[{ text: '知道了' ,onPress:()=>{}},])
-            //     return false
-            // }
+            let jiaoyan = await this.$http.post('/v2/business/validate/existBusinessInHanding',{projectId:null,parcelId:item.zdxh,buildingId:null})
+            if(!jiaoyan.result){
+                this.$loading.hide()
+                this.$confirm(`您有在办业务${jiaoyan.businessInHandleStr}`,[{ text: '知道了' ,onPress:()=>{}},])
+                return false
+            }
             
             
             let updatezongdi = {}
