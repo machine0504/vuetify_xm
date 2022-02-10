@@ -763,6 +763,7 @@ export default {
           type == "jpg" ||
           type == "jpeg" ||
           type == "gif" ||
+          type == "bmp" ||
           type == "pdf"
         ) {
           if (type != "pdf") {

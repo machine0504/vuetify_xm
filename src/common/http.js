@@ -179,19 +179,26 @@ service.interceptors.response.use(async response => {
 			return Promise.reject(error)
 		} else {
 			if (error.response && +error.response.status == 401) {
-				await Vue.prototype.$confirm('未登录或登录已过期!code_002', [{
-					text: '知道了',
-					onPress: () => {
-						let _fromLogin = storage.getItem('_fromLogin');
-						storage.clear();
-						session.clear();
-						if (_fromLogin) {
-							Router.replace(`${_fromLogin}`)
-						}else{
-							Router.replace('/login')
+				//注册页 报这个提示不跳走
+				if(window.location.hash.split('#')[1]=='/register'){
+					await Vue.prototype.$confirm('未登录或登录已过期!code_002', [{
+						text: '知道了'
+					}]);
+				}else{
+					await Vue.prototype.$confirm('未登录或登录已过期!code_002', [{
+						text: '知道了',
+						onPress: () => {
+							let _fromLogin = storage.getItem('_fromLogin');
+							storage.clear();
+							session.clear();
+							if (_fromLogin) {
+								Router.replace(`${_fromLogin}`)
+							}else{
+								Router.replace('/login')
+							}
 						}
-					}
-				}]);
+					}]);
+				}
 			} else if (error.response) {
 				//console.log(5)
 				if (error.response.data.msg) {
