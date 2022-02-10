@@ -205,7 +205,7 @@
                     查封原因：
                   </v-col>
                   <v-col cols="7" class="text-right">
-                    {{fwqyxxData.xzqqjd[0].jyywzmhm}}
+                    {{fwqyxxData.xzqqjd[0].wqqk}}
                   </v-col>
                 </v-row>
                 <v-row v-if="fwqyxxData.xzqqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
