@@ -17,7 +17,7 @@
 				<bit-input label="房编码" hint="保存后自动回显" v-model="h.fbm" auto-grow disabled></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf(',zl') == -1" class="py-0" cols="12" sm="6" lg="4">
-				<bit-input label="坐落" hint="保存后自动回显" v-model="h.zl" auto-grow disabled></bit-input>
+				<bit-input label="坐落" hint="保存后自动回显" v-model="h.zl" auto-grow :disabled="!ifEdit || isFristSave"></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf('hh') == -1" class="py-0" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow label="户号" v-model="h.hh"  :rules="validateRules.intMaxLength(4)" maxlength="4" :counter="4"
