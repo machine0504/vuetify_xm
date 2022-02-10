@@ -1874,7 +1874,7 @@ const bitFaceSignUpload = async ( ywbh, hddy,signType=null,grType=null, grData, 
 					//唤起
 					Vue.prototype.$idcardUpload( ywbh, res.total, grInfo, wjxh, wjmc ).then( res0 => {
 						if ( res0 ) {
-							if ( hddy.sfsmrz == 1 ) {
+							if ( hddy.sfsmrz == 0 ) {
 								if ( deviceType == 'Mobile'||window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {//重庆 PC端 人脸识别
 									let opts;
 									if ( options == void 0 ) {

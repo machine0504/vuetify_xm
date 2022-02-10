@@ -144,23 +144,31 @@ export default {
         //宗地数据更正
         async changezongdi(item){
             this.$loading.show()
-            let jiaoyan = await this.$http.post('/v2/business/validate/existBusinessInHanding',{projectId:null,parcelId:item.zdxh,buildingId:null})
-            if(!jiaoyan.result){
-                this.$loading.hide()
-                this.$confirm(`您有在办业务${jiaoyan.businessInHandleStr}`,[{ text: '知道了' ,onPress:()=>{}},])
-                return false
-            }
+            // let jiaoyan = await this.$http.post('/v2/business/validate/existBusinessInHanding',{projectId:null,parcelId:item.zdxh,buildingId:null})
+            // if(!jiaoyan.result){
+            //     this.$loading.hide()
+            //     this.$confirm(`您有在办业务${jiaoyan.businessInHandleStr}`,[{ text: '知道了' ,onPress:()=>{}},])
+            //     return false
+            // }
             
             
             let updatezongdi = {}
             updatezongdi.hd={}
             updatezongdi.ywbh = '';
-            updatezongdi.ywxh =60000;
-            updatezongdi.hd.ywxlxh =  '';
+            updatezongdi.ywxh =60020;
+            updatezongdi.hd.ywxlxh =  60010;
+            this.$loading.show()
             let zongdiobj = await this.$api.queryDetailData({ywbh:item.zdywbh})
             updatezongdi.jd_f = zongdiobj.jd_f
             updatezongdi.jd_gr  =  zongdiobj.jd_gr
             updatezongdi.jd_ql  =  zongdiobj.jd_ql
+            this.$loading.show()
+            this.$api.saveData(updatezongdi).then(async res => {
+                this.$loading.show();
+                this.$bit.router.push('/detail_gengzheng',{ ywbh: res, ywxh: 60020 });
+            }).catch(async err => {
+                this.$loading.hide();
+            });
         },
 
         //幢数据更正
@@ -169,8 +177,8 @@ export default {
             let updatezongdi = {}
             updatezongdi.hd={}
             updatezongdi.ywbh = '';
-            updatezongdi.ywxh = 70000;
-            updatezongdi.hd.ywxlxh =  '';
+            updatezongdi.ywxh = 70020;
+            updatezongdi.hd.ywxlxh =  '70010';
            
             let zhuanghao = []
             let ywbharr = []
@@ -185,6 +193,10 @@ export default {
                        
                     }
                 })
+                if(ywbharr.length<0){
+                    this.$message.error('请先选择对应幢')
+                    return false
+                }
                 this.$loading.show()
                 let jiaoyan = await this.$http.post('/v2/business/validate/existBusinessInHanding',{projectId:null,parcelId:null,buildingId:zxh})
                 if(!jiaoyan.result){
@@ -192,6 +204,7 @@ export default {
                     this.$confirm(`您有在办业务${jiaoyan.businessInHandleStr}`,[{ text: '知道了' ,onPress:()=>{}},])
                     return false
                 }
+                this.$loading.show()
                 let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
                 updatezongdi.jd_f = zongdiobj.jd_f
                 updatezongdi.jd_gr  =  zongdiobj.jd_gr
@@ -206,8 +219,15 @@ export default {
                             }
                     })
                 }
+                this.$loading.show()
+                this.$api.saveData(updatezongdi).then(async res => {
+                    this.$loading.show();
+                    this.$bit.router.push('/detail_gengzheng',{ ywbh: res, ywxh: 70020 });
+                }).catch(async err => {
+                    this.$loading.hide();
+                });
             }else{
-
+                this.$message.error('请先选择对应宗地或宗地')
             }
         },
     
@@ -224,15 +244,15 @@ export default {
             let updatexiangmu = {}
             updatexiangmu.hd={}
             updatexiangmu.ywbh = '';
-            updatexiangmu.ywxh = 50000;
-            updatexiangmu.hd.ywxlxh =  '';
+            updatexiangmu.ywxh = 50010;
+            updatexiangmu.hd.ywxlxh =  50000;
             let zongdiobj = await this.$api.queryDetailData({ywbh:item.ywbh})
             updatexiangmu.jd_f = zongdiobj.jd_f
             updatexiangmu.jd_gr  =  zongdiobj.jd_gr
             updatexiangmu.jd_ql  =  zongdiobj.jd_ql
             this.$api.saveData(updatexiangmu).then(async res => {
                 this.$loading.show();
-                this.$bit.router.push('/detail_gengzheng',{ ywbh: res, ywxh: 41143 });
+                this.$bit.router.push('/detail_gengzheng',{ ywbh: res, ywxh: 50010 });
             }).catch(async err => {
                 this.$loading.hide();
             });
