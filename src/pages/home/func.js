@@ -3,6 +3,7 @@ import Vue from 'vue'
 //添加菜单+路由 
 /*开发企业，银行，法院，有房家庭*/
 function menuRouter(res, dwlb, typeArray, shzt) {
+    console.log(res)
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
             if (sunItem.xtmc === '一体化') {
@@ -509,7 +510,7 @@ function showMenu4(typeArray,roles) {
 //有房家庭-开发企业-住建/房管菜单名称修改
 function setting(dwlb, typeArray) {
     if (window.baseConfig.versionType.indexOf('连云港') !== -1) {
-        if (dwlb.indexOf('有房家庭') !== -1||dwlb.indexOf('经纪企业')!=-1) {
+        if (dwlb.indexOf('有房家庭') != -1||dwlb.indexOf('经纪企业')!=-1) {
             typeArray.forEach(v => {
                 if (v.name.indexOf('存量房买卖抵') !== -1) {
                     v.name = '二手房买卖(买家贷款)'
@@ -517,12 +518,12 @@ function setting(dwlb, typeArray) {
                 else if (v.name.indexOf('存量房转移') !== -1) {
                     v.name = '二手房买卖(买家全款)'
                 }
-                else if (v.name.indexOf('现房买卖抵') !== -1) {
-                    v.name = '新购商品房办证(贷款)'
-                }
-                else if (v.name === '现房买卖') {
-                    v.name = '新购商品房办证(全款)'
-                }
+                // else if (v.name.indexOf('现房买卖抵') !== -1) {
+                //     v.name = '新购商品房办证(贷款)'
+                // }
+                // else if (v.name === '现房买卖') {
+                //     v.name = '新购商品房办证(全款)'
+                // }
             })
         }
         else if (dwlb.indexOf('开发企业') !== -1) {
