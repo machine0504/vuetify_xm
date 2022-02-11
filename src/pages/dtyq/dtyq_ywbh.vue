@@ -1509,7 +1509,6 @@ export default {
         //附件验证
         async validatefile(){
             return new Promise((resolve,reject)=>{
-                console.log( this.zjlbData)
                 let  fujianvalidate = true
                      this.zjlbData.forEach(item=>{
                         if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他资料（非必传资料）'){
