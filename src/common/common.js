@@ -1871,10 +1871,10 @@ const bitFaceSignUpload = async ( ywbh, hddy,signType=null,grType=null, grData, 
 				} )
 				//为false则需要上传身份证
 				if ( !uploadState ) {
-					//唤起
+					//唤起ren
 					Vue.prototype.$idcardUpload( ywbh, res.total, grInfo, wjxh, wjmc ).then( res0 => {
 						if ( res0 ) {
-							if ( hddy.sfsmrz == 1 ) {
+							if ( hddy.sfsmrz == 1||window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 								if ( deviceType == 'Mobile'||window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {//重庆 PC端 人脸识别
 									let opts;
 									if ( options == void 0 ) {
@@ -1946,7 +1946,8 @@ const bitFaceSignUpload = async ( ywbh, hddy,signType=null,grType=null, grData, 
 						}
 					} )
 				} else {
-					if ( hddy.sfsmrz == 1 ) {
+					//添加一个重庆人脸识别判断
+					if ( hddy.sfsmrz == 1||window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 						if ( deviceType == 'Mobile'||window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {//重庆 PC端 人脸识别
 							let opts;
 							if ( options == void 0 ) {

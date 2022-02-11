@@ -201,6 +201,7 @@
 		methods: {
             //搜索时点击的方法
             searchDataFn(){
+				
                 this.$loading.show()
 				let hdmc = ''
 				let ywxh = ''
@@ -220,7 +221,18 @@
                     currPageNo : 1,
 				    pageSize : 20,
                 }
-                this.$http.post('/bms/search/pageSearchYwStatus',{llywmc:this.llywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt}).then(res=>{
+                let obj = {}
+				if(this.isChongQing){
+                   obj = {
+					   llywmc:this.llywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt
+				   }
+				}else{
+					obj = {
+					   llywmc:this.llywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData
+				   }
+				}
+				
+                this.$http.post('/bms/search/pageSearchYwStatus',{...obj}).then(res=>{
                     this.$loading.hide()
 					this.yewuItems = res.rows
                     this.$refs.scroll.scrollTop  = 0
@@ -250,7 +262,17 @@
 						}
 					})
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-                    this.$http.post('/bms/search/pageSearchYwStatus',{llywmc:this.llywmc,hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt}).then(res=>{
+					let obj = {}
+					if(this.isChongQing){
+						obj = {
+							llywmc:this.llywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt
+						}
+					}else{
+						obj = {
+							llywmc:this.llywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData
+						}
+					}
+                    this.$http.post('/bms/search/pageSearchYwStatus',{...obj}).then(res=>{
                         this.$loading.hide()
                         this.listLoad= false
                         if(res.rows.length<20){

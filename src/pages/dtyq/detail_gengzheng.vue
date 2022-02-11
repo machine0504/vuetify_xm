@@ -72,7 +72,7 @@
                             <bit-date label="出让合同约定竣工日期"  :disabled="!canEdit||ywlbmc!='项目更正'" v-model="data.jd_f.crhtydjgrq" :rules="formRules.NOEmpty"  auto-grow :today='false'></bit-date>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-select label="项目总期数"  :disabled="!canEdit||ywlbmc!='项目更正'" v-model="data.jd_f.xmzqs" :items="suoshuqishu" item-text="text" item-value="value"  :rules="formRules.NOEmpty" ></bit-select>
+                            <bit-select label="项目总期数"  :disabled="!canEdit||ywlbmc!='项目更正'" v-model="data.jd_f.xmzqs" :items="suoshuqishu" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty" ></bit-select>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-input label="土地出让金"  @input="watchMoneyInput"  :disabled="!canEdit||ywlbmc!='项目更正'" v-model="data.jd_f.xmtdcrj"   auto-grow :rules="formRules.moneyRules" suffix="元"></bit-input>
@@ -453,6 +453,8 @@ export default {
                             if(this.data.hd.sjywmc=='项目更正'){
                                 this.data.jd_f.pq =   this.data.jd_f.fpq +'/'+  this.data.jd_f.zpq
                             }
+                            this.$loading.show()
+                            await this.$api.saveData(this.data)
                             this.$loading.show()
                             this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                 await this.$loading.hide();
