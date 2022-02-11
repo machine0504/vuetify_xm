@@ -799,6 +799,22 @@ export default {
 				this.zjlbData = this.zjlbData.filter(file=>{
                     return  file.uploadList.length && file.uploadList.length>0
                 })
+
+				// 这里添加审核人员上传资料排序
+				let qitafile = {}
+				this.zjlbData.forEach(file=>{
+					if(file.wjmc=='审核人员上传资料'){
+						qitafile = JSON.parse(JSON.stringify(file)) 
+					}
+					
+				})
+				this.zjlbData =this.zjlbData.filter(file=>{
+					return file.wjmc!='审核人员上传资料'
+				})
+				if(qitafile.wjmc=='审核人员上传资料'){
+					this.zjlbData.unshift(this.qitafile)
+				}
+
 				let Zxharr = []
 				this.ywData.jd_f.zhlist.forEach(item=>{
 					Zxharr.push(item.zxh+'')
