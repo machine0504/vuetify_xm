@@ -155,6 +155,17 @@
 					</v-btn>
 				</div>
 			</div>
+            
+			<v-bottom-navigation  v-model="zt" @change="searchFndata()" fixed color="blue lighten-1">
+				<v-btn>
+					<span>进行中</span>
+					<v-icon>mdi-clipboard-arrow-right</v-icon>
+				</v-btn>
+				<v-btn>
+					<span>已办结</span>
+					<v-icon>mdi-clipboard-check</v-icon>
+				</v-btn>
+		   </v-bottom-navigation>
 		</div>
 	</div>
 </template>
@@ -187,7 +198,9 @@ export default {
 			listLoad:false,
 			headers:[],
 			listData:[],
-			listSelectArr:[]
+			listSelectArr:[],
+
+			zt:0,
 		};
 	},
 	created() {},
@@ -209,6 +222,14 @@ export default {
 		async searchFn(){
 			await document.activeElement.blur();
 			console.log(this.searchData)
+			await this.$loading.show()
+			this.tablePageData.currPageNo = 1;
+			await listHistoryFn.getListDataFn();
+		},
+
+		//状态改变
+		async searchFndata(){
+			
 			await this.$loading.show()
 			this.tablePageData.currPageNo = 1;
 			await listHistoryFn.getListDataFn();
