@@ -9,7 +9,7 @@
 								<v-col cols="12" sm="12" md="6" lg="4">
 									<bit-input auto-grow label="业务关键字" v-model="searchData" ></bit-input>
 								</v-col>
-								<v-col v-if='isChongQing' cols="12" sm="12" md="6" lg="4">
+								<v-col v-if='isChongQing'  cols="12" sm="12" md="6" lg="4">
 									<bit-select auto-grow :noDefault='true' :items='chongqingqx' :clearable="true" item-text="dickey" item-value="dicvalue" label="所属区域" v-model="ssqx" ></bit-select>
 								</v-col>
 								<v-col v-if='isChongQing' cols="12" sm="12" md="6" lg="4">
@@ -182,11 +182,23 @@
 
 			//这里取重庆的区县代码
 			try{
+				
                 let allxzqh = JSON.parse(localStorage.getItem('allXZQH'))
 				allxzqh.forEach(item=>{
-					if(item.dicvalue == '500000'){
-						this.chongqingqx = item.shiList[0].qxList
+					if(this.isChongQing){
+					    if(item.dicvalue == '500000'){
+							this.chongqingqx = item.shiList[0].qxList
+						}
+				    }else{
+						if(item.dicvalue == '320000'){
+							item.shiList.forEach(shilist=>{
+                                if(shilist.dicvalue=='320900'){
+								    this.chongqingqx = shilist.qxList	
+								}
+							})
+						}
 					}
+					
 				})
 			}catch(e){
 				this.chongqingqx = []
