@@ -9,14 +9,14 @@
 								<v-col cols="12" sm="12" md="6" lg="4">
 									<bit-input auto-grow label="业务关键字" v-model="searchData" ></bit-input>
 								</v-col>
-								<v-col v-if='isChongQing'  cols="12" sm="12" md="6" lg="4">
+								<v-col v-if='isChongQing||showxzqh'  cols="12" sm="12" md="6" lg="4">
 									<bit-select auto-grow :noDefault='true' :items='chongqingqx' :clearable="true" item-text="dickey" item-value="dicvalue" label="所属区域" v-model="ssqx" ></bit-select>
 								</v-col>
 								<v-col v-if='isChongQing' cols="12" sm="12" md="6" lg="4">
 									<bit-select auto-grow :noDefault='true' :items='yewuleibie'   :clearable="true"  item-text="text" item-value="text" label="业务类型" v-model="hddyxh" ></bit-select>
 								</v-col>
 								<v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="4">
-									<v-autocomplete v-model="llywmc" :items="llywmcArr" dense chips no-data-text='搜索不到相关数据' label="请选择业务类别"></v-autocomplete>
+									<v-autocomplete item-text="key" item-value="value" v-model="llywmc" :items="llywmcArr" dense chips no-data-text='搜索不到相关数据' label="请选择业务类别"></v-autocomplete>
 								</v-col>
 							</v-row>
 						</template>
@@ -168,18 +168,35 @@
 			pageInfoIndex:0,
 			showLIstMore:false,
 
-			
+			showxzqh:false,
 
 		}),
 		created() {
 
 			//使用业务名称查询
 			this.$http.get('/bms/search/getLlywmcMap').then(res=>{
-				this.llywmcArr =  JSON.parse(res)
+				let keyobj = JSON.parse(res)
+				for(let i in keyobj){
+					let obj = {
+						key :i,
+						value:keyobj[i]
+					}
+					 
+					this.llywmcArr.push(obj)
+				}
+				
+				console.log(this.llywmcArr)
 			})
 			
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-
+            
+			try{
+				if(this.grInfo.dwinfo.xzqhxh=='320900'||this.grInfo.dwinfo.xzqhxh==null){
+					this.showxzqh = true
+				}
+			}catch(e){
+				this.showxzqh  = false
+			}
 			//这里取重庆的区县代码
 			try{
 				
