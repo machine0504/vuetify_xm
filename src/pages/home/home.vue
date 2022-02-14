@@ -804,7 +804,11 @@ export default {
 								menuarr = ['存量房转移（买卖）'];
 							}else if(this.versionType.indexOf('重庆') !== -1){
                                 menuarr = ['单位新建-填写', '单位新建-反馈','存量房买卖抵(买卖)', '存量房转移（买卖）', '现房买卖抵(买卖)', '现房买卖', e.dwinfo.dwlb === '有房家庭' ? '拆迁安置房办证' : ''];
-							}else {
+							}else if(this.versionType.indexOf('连云港') !== -1){
+								//20220210 李祥通知 连云港 个人 不需要展示新购商品房(现房买卖)菜单
+								menuarr = ['存量房买卖抵(买卖)', '存量房转移（买卖）', e.dwinfo.dwlb === '有房家庭' ? '拆迁安置房办证' : ''];
+							}
+							else {
 								menuarr = ['存量房买卖抵(买卖)', '存量房转移（买卖）', '现房买卖抵(买卖)', '现房买卖', e.dwinfo.dwlb === '有房家庭' ? '拆迁安置房办证' : ''];
 							}
 							this.typeArray = showMenu(menuarr, this.typeArray, this.roles);
@@ -815,19 +819,19 @@ export default {
 							arrdata = setting(e.dwinfo.dwlb, arrdata);
 							this.typeArray = menuSorting(this.typeArray);
 							//连云港-将现房买卖移到现房买卖抵后面
-							if (this.versionType.indexOf('连云港') != -1) {
-								let newobj = null;
-								let newarr = [];
-								this.typeArray.forEach(v => {
-									if (v.name === '新购商品房办证(全款)') {
-										newobj = v;
-									} else {
-										newarr.push(v);
-									}
-								});
-								newarr.push(newobj);
-								this.typeArray = newarr;
-							}
+							// if (this.versionType.indexOf('连云港') != -1) {
+							// 	let newobj = null;
+							// 	let newarr = [];
+							// 	this.typeArray.forEach(v => {
+							// 		if (v.name === '新购商品房办证(全款)') {
+							// 			newobj = v;
+							// 		} else {
+							// 			newarr.push(v);
+							// 		}
+							// 	});
+							// 	newarr.push(newobj);
+							// 	this.typeArray = newarr;
+							// }
 							arrdata = spellRow(arrdata);
 							let testdata = [];
 							testdata = menuNum(arrdata);

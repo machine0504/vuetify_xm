@@ -449,7 +449,7 @@ export default {
               let time = new Date().getTime() - res.split(':')[0];
               this.timeData = res.split(':')[1] * 1000 - time;
               if (this.timeData < 0) {
-                this.$confirm('支付超时,已自动退件!', [
+                this.$confirm('支付超时,将自动退件!', [
                   {
                     text: '知道了',
                     onPress: () => {
@@ -472,18 +472,18 @@ export default {
                   ]);
                 } else {
                   this.timeData = this.timeData - 1000;
-                  this.miao = parseInt(this.timeData / 1000);
+                  this.miao = Math.trunc(this.timeData / 1000);
                   if (this.miao > 60) {
-                    this.min = parseInt(this.miao / 60) > 9 ? parseInt(this.miao / 60) : '0' + parseInt(this.miao / 60);
-                    this.miao = parseInt(this.miao % 60) > 9 ? parseInt(this.miao % 60) : '0' + parseInt(this.miao % 60);
+                    this.min = Math.trunc(this.miao / 60) > 9 ? Math.trunc(this.miao / 60) : '0' + Math.trunc(this.miao / 60);
+                    this.miao = Math.trunc(this.miao % 60) > 9 ? Math.trunc(this.miao % 60) : '0' + Math.trunc(this.miao % 60);
                   }
                   if (this.min > 60) {
-                    this.hour = parseInt(this.min / 60) > 9 ? parseInt(this.min / 60) : '0' + parseInt(this.min / 60);
-                    this.min = parseInt(this.min % 60) > 9 ? parseInt(this.min % 60) : '0' + parseInt(this.min % 60);
+                    this.hour = Math.trunc(this.min / 60) > 9 ? Math.trunc(this.min / 60) : '0' + Math.trunc(this.min / 60);
+                    this.min = Math.trunc(this.min % 60) > 9 ? Math.trunc(this.min % 60) : '0' + Math.trunc(this.min % 60);
                   }
                   if (this.hour > 24) {
-                    this.day = parseInt(this.hour / 24) > 9 ? parseInt(this.hour / 24) : '0' + parseInt(this.hour / 24);
-                    this.hour = parseInt(this.hour % 24) > 9 ? parseInt(this.hour % 24) : '0' + parseInt(this.hour % 24);
+                    this.day = Math.trunc(this.hour / 24) > 9 ? Math.trunc(this.hour / 24) : '0' + Math.trunc(this.hour / 24);
+                    this.hour = Math.trunc(this.hour % 24) > 9 ? Math.trunc(this.hour % 24) : '0' + Math.trunc(this.hour % 24);
                   }
                 }
               }, 1000);

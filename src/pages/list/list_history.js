@@ -57,6 +57,7 @@ export default {
 				searchRefH = _this.$refs.searchRef?_this.$refs.searchRef.offsetHeight:0,
 				switchRefH = _this.$refs.switchRef?_this.$refs.switchRef.offsetHeight:0,
 				btnRef = _this.$refs.btnRef?_this.$refs.btnRef.offsetHeight:0;
+				
 		_this.$refs.contentRef.style.height = `calc(100% - ${scrollRefH}px)`;
 		_this.$refs.resultRef.style.height = `calc(100% - ${scrollRefH+tipRefH+searchRefH+switchRefH+btnRef}px)`;
 		_this.resultRefH = _this.$refs.resultRef.offsetHeight;
@@ -91,7 +92,8 @@ export default {
 			query: _this.searchData.keyword,
 			currPageNo : _this.tablePageData.currPageNo,
 			pageSize : _this.tablePageData.pageSize,
-			..._this.$route.query
+			..._this.$route.query,
+			zt:_this.zt,
 		}
 		console.log(esObj)
 		await _this.$http.post('/bms/search/pageSearch',esObj).then(async res=>{
