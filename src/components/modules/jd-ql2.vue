@@ -891,6 +891,8 @@ export default {
 		canEdit(ql,zd){
 			if(this.data.hd.type=='revoke'){
 				return false;
+			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				return false;
 			}else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('更内容') != -1){
 				if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是'&& this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
 				  if(zd&&this.editZdArr.indexOf(zd)!=-1){
@@ -907,18 +909,6 @@ export default {
 				}else{
 					return false;
 				}	
-			}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
-					return true;
-				}else{
-					return false;
-				}
-			}else if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'&&this.confirm.jd_hasty!='是'&&this.confirm.yd_hasty!='是'){
-					return true;
-				}else{
-					return false;
-				}
 			}else if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'){
 				if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 					return true;
@@ -956,7 +946,9 @@ export default {
 		},
 		//20210424 对于只有备案、没有预告、没有预抵的情况:请把共有情况放开，可以由经纪人录入
 		gyqkCanEdit(ql){
-			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
+			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				return false;
+			}else if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'&&this.data.hd.sfjyba=='是'&&this.data.hd.sfygdj!='是'&&this.ywdy.hddy.sjywmc=='现房买卖'){
 						return true;

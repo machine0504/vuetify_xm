@@ -376,7 +376,16 @@ export default {
 					...item
 				}
 			];
+			this.$bit.router.push('/applyzy_qf', { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
 			//判断能否做业务
+			let data = {...this.paramData,ywxh: this.ywxh,...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
+			await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(res=>{
+				console.log(999887771111,res)
+			})
+			await this.$http.post('/zxyw/business/house/info',data,{bitload:false}).then(res=>{
+				console.log(999887772222,res)
+			})
+			return false;
 			if (item.infoComplete && item.infoComplete == true){
 				if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
 					item.sfcjdyyw = '是';

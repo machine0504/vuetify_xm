@@ -497,7 +497,7 @@ const housesGroupFn = ( data ) => {
 }
 
 //7 大块
-const modulesDataFn = async ( data ) => {
+const modulesDataFn = async ( data,hddy ) => {
 	let returnModulesData = Object.assign( {}, data );
 	returnModulesData.tdcrj = data.tdcrj ? data.tdcrj : [ ];
 	returnModulesData.kdxx = data.kdxx ? data.kdxx : [ ];
@@ -535,6 +535,42 @@ const modulesDataFn = async ( data ) => {
 		returnModulesData.yd_ql.syq[ 0 ].fkfs = returnModulesData.yd_ql.syq[ 0 ].fkfs ? returnModulesData.yd_ql.syq[ 0 ].fkfs : ( returnModulesData.jd_ql.syq[ 0 ].fkfs ? returnModulesData.jd_ql.syq[ 0 ].fkfs : '' );
 		returnModulesData.yd_ql.syq[ 0 ].sfkje = ( ydqlsfkje + '' && ydqlsfkje + '' != 'null' && ydqlsfkje + '' != 'undefined' ) ? ( ydqlsfkje + '' ) : ( ( jdqlsfkje + '' && jdqlsfkje + '' != 'null' && jdqlsfkje + '' != 'undefined' ) ? ( jdqlsfkje + '' ) : '' );
 	}
+	returnModulesData.yd_gr.forEach(val=>{
+		if(val.qllb=='所有权'&&val.grlb.indexOf('代理')==-1){
+			val.grlb = '出让方';
+			val.js = '出让方';
+		}
+		if(val.qllb=='抵押权'&&val.grlb.indexOf('代理')==-1){
+			val.grlb = '抵押人';
+			val.js = '抵押人';
+		}
+		if(val.qllb=='用益权'&&val.grlb.indexOf('代理')==-1){
+			val.grlb = '出租方';
+			val.js = '出租方';
+		}
+		if(val.qllb=='限制权'&&val.grlb.indexOf('代理')==-1){
+			val.grlb = '被限制方';
+			val.js = '被限制方';
+		}
+	})
+	returnModulesData.jd_gr.forEach(val=>{
+		if(val.qllb=='所有权'&&val.grlb.indexOf('代理')==-1){
+			val.grlb = '受让方';
+			val.js = '受让方';
+		}
+		if(val.qllb=='抵押权'&&val.grlb.indexOf('代理')==-1){
+			val.grlb = '抵押权人';
+			val.js = '抵押权人';
+		}
+		if(val.qllb=='用益权'&&val.grlb.indexOf('代理')==-1){
+			val.grlb = '承租方';
+			val.js = '承租方';
+		}
+		if(val.qllb=='限制权'&&val.grlb.indexOf('代理')==-1){
+			val.grlb = '限制方';
+			val.js = '限制方';
+		}
+	})
 	console.log(9999,returnModulesData)
 	return returnModulesData;
 }
