@@ -100,7 +100,7 @@
 										></bit-input>
 									</v-col>
 								</template>
-								<template v-if="yd_gr_data.length>0&&confirm.isYD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'">
+								<template v-if="yd_gr_data.length>0&&confirm.isYD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'||gzry">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
 											:disabled="!canEdit()"
@@ -136,7 +136,7 @@
 										></bit-input>
 									</v-col>
 								</template>
-								<template v-if="jd_gr_data.length>0&&confirm.isJD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'">
+								<template v-if="jd_gr_data.length>0&&confirm.isJD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'||gzry">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
 											:disabled="!(canEditJD()||canEdit())"
@@ -252,10 +252,16 @@ export default {
 			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy),
 			// 9.26
 			zyzjjg:[{ text: '自愿接受资金托管', value: '自愿接受资金托管' }, { text: '自愿放弃资金托管', value: '自愿放弃资金托管' }],
+			//工作人员可以查看 买卖双方信息
+			gzry:false
 		};
 	},
 	async created() {
 		console.log(5455111,this.confirm)
+		let dqdwlb=JSON.parse(localStorage.getItem('_userinfo')).dqdwlb
+		if(dqdwlb.indexOf('住建')!=-1||dqdwlb.indexOf('资规')!=-1){
+			this.gzry=true
+		}
 		if(this.data.zjjg.jgxx.cjjg){//判断用户是否已经填了监管信息 如若填了 则不展示下拉框选项 9.26 李祥 北海需求
 			this.zjjgxz=true
 			this.zjjgxzData='自愿接受资金托管'
