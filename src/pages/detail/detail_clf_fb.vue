@@ -470,7 +470,6 @@ export default {
 				this.ht = res.htyl
 				this.$loading.hide()
 				resolve()
-
 			   })
 			})
 			
@@ -492,51 +491,35 @@ export default {
 		async initInfo(){
 			return new Promise((resolve,reject)=>{
 				 this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''}).then(res=>{
-					 
 					 this.infoObj = res
 					 this.userInfo = []
 					 let churangren =[]
-					 console.log(JSON.stringify(res))
 					 try{
-						 var ishowPage = false
-                         this.infoObj.yd_gr.forEach(item=>{
-							 console.log(item)
-						  if(item.js== '经纪企业'){
+					
+                        this.infoObj.yd_gr.forEach(item=>{
+						    if(item.js== '经纪企业'){
 							  this.qiye = item
-						  }
+						    }
 						  //委托人数组
-						  item.grxx.forEach(itemt=>{
-							  if(itemt.grlb=='委托人'){
-								  this.userInfo.push(item)
-							  }
+							item.grxx.forEach(itemt=>{
+								if(itemt.grlb=='委托人'){
+									this.userInfo.push(item)
+								}
 
-							  if(itemt.grlb=='出让方'){
-                                   churangren.push(item)
-							  }
-						  })
+								if(itemt.grlb=='出让方'){
+									churangren.push(item)
+								}
+							})
 
 						  
 						  //判断是否有多个房主
-						  if(churangren.length>1){
-							  console.log('aaaa')
-                              this.noshare = false
-						  }
-						  
-						  //判断当前用户是否参与到此业务
-						  item.grxx.forEach(itemt=>{
-							  if(itemt.zjhm==this.grInfo.zjhm){
-								  ishowPage =true
-							  }
-						  })
-					    })
+							if(churangren.length>1){
+								this.noshare = false
+							}
+						})
 
-						if(!ishowPage){
-							this.$message.error('您无相关业务信息')
-							this.$router.push('/index')
-						}
-					    if(this.userInfo.length>1){
-							 
-					    }
+						
+					  
 						
 					    this.qiye.grxx.forEach(item=>{
 						  if(item.js =='法定代表人'){
@@ -750,9 +733,8 @@ export default {
 												}
 							
 											})
-										    
 											this.infoObj.yd_gr=arr
-											this.$http.post('/v2/business/cq/saveData',{ywbh:this.$route.query.ywbh,businessV2VO: this.infoObj,ywxh:18705,ywxlxh:18701}).then(res=>{
+											this.$api.saveData(this.infoObj).then(res=>{
 												this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'准所有权', grlb:'出让方'}).then(res=>{
 													this.$loading.hide()
 													this.$bit.shareCodeFn(shareConfig, '/detail_clf_fb', `ywxh=${18705}&ywbh=${this.$route.query.ywbh}`,false)
