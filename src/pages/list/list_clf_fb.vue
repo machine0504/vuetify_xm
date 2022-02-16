@@ -143,6 +143,8 @@ export default {
 	async mounted() {
 		this.isLoad = true;
 		this.ywbh = this.$route.query.ywbh
+		this.zjrData.grqch = this.$route.query.dlr
+		this.zjrData.dwqch = this.$route.query.dw
 		let size = Math.ceil(window.innerHeight/50)+2;
 		this.pageData.pageSize = size>5?size:5;
 		await this.init();
@@ -185,12 +187,11 @@ export default {
 							}
 						
 					this.headerFn();
-					await this.getZJRDataFn(async ()=>{
-							await this.getListDataFn(async()=>{
-								await this.initHeight()
-							});
+						await this.getListDataFn(async()=>{
+							await this.initHeight()
+						});
 
-					})
+					
 				});
 			}else{
 				this.$confirm('业务序号不能为空!', [{ text: '知道了' }]);
@@ -280,9 +281,9 @@ export default {
 		    this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(res=>{
 				
 				this.$http.get('/v2/business/get/temp/data?ywbh='+ this.$route.query.ywbh).then(rest=>{
-                    let objt =  JSON.parse(res).data
+                    let objt =  JSON.parse(rest).data
 					objt.ywbh = this.$route.query.ywbh
-					objt.yd_f = JSON.parse(res).data.yd_f
+					objt.jd_f =res.yd_f
 					//多个房屋共有人
 					let weituo  = {
 							grlb: '委托人',
@@ -291,60 +292,37 @@ export default {
 							zjhm: this.grInfo.zjhm,
 							dwlb:'有房家庭',
 							js:'委托人',
-							grxx:[{
-								dwlb:'有房家庭',
-								grlb: '委托人',
-								grqch: this.grInfo.grqch,
-								zjlb:  this.grInfo.zjlb,
-								zjhm: this.grInfo.zjhm,
-								},
-							]}
-					 if(item.zjhm.indexOf('/')!=-1){
-						 let idArr = item.zjhm.split('/')
-					     let nameArr = item.grqch.split('/')
-						 nameArr.forEach((e,index)=>{
-                         let geren  = {
-							 grqch: nameArr[index],
-							 zjlb: '居民身份证',
-							 zjhm: idArr[index],
-							 grlb:'出让方',
-							 js:'出让方',
-							 dwlb:'有房家庭',
-							 grxx:[{
-								grlb: '出让方',
-								dwlb:'有房家庭',
+						}
+					if(item.zjhm.indexOf('/')!=-1){
+						let idArr = item.zjhm.split('/')
+					    let nameArr = item.grqch.split('/')
+						nameArr.forEach((e,index)=>{
+							let geren  = {
 								grqch: nameArr[index],
 								zjlb: '居民身份证',
-								zjhm: idArr[index],}
-							]
-						 }
-						objt.yd_gr.push(geren)
-						
+								zjhm: idArr[index],
+								grlb:'受让方',
+								js:'受让方',
+								dwlb:'有房家庭',
+							}
+							objt.yd_gr.push(geren)
 					    })
 						objt.yd_gr.push(weituo)
 						
 					 }else{
-                       let geren  = {
-							grlb: '出让方',
-							grqch: this.grInfo.grqch,
+                        let geren  = {
+							grlb: '受让方',
+							grqch:this.grInfo.grqch,
 							zjlb: this.grInfo.dwinfo.zjlb,
 							zjhm: this.grInfo.dwinfo.zjhm,
 							dwlb:'有房家庭',
-							js:'出让方',
-							grxx:[{
-								dwlb:'有房家庭',
-								grlb: '出让方',
-								grqch: this.grInfo.grqch,
-								zjlb:  this.grInfo.zjlb,
-								zjhm: this.grInfo.zjhm,
-								},
-							]}
-						 
-						objt.yd_gr.push(geren)
-						objt.yd_gr.push(weituo)
-					 }
-					
-				
+							js:'受让方',
+						}
+						objt.jd_gr.push(geren)
+						objt.jd_gr.push(weituo)
+					}
+					objt.jd_ql.syq[0].grqch = this.grInfo.grqch
+					objt.jd_ql.syq[0].zjhm = this.grInfo.zjhm
 					this.$api.saveData(objt).then(res=>{
                         this.$loading.hide()
 					    this.$router.push({path:'/detail_clf_fb',query:{ywbh:this.$route.query.ywbh}})

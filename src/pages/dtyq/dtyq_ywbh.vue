@@ -619,7 +619,7 @@ export default {
                             str: `请等待文件签署完成`,
                             color: "#FF9652",
                             fn: async () => {
-                                
+                                 
                             },
                         },
                         ]

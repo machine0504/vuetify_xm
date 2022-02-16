@@ -5,11 +5,24 @@
             <v-card-text style='padding-top:20px'>
                 <v-form ref="submit_form" >
                     <bit-input
-                            auto-grow
-                            :rules="validateRules.NOEmpty"
-                            label="请输入回退意见内容"
-                            v-model="yjnr"
-                        ></bit-input>
+                        auto-grow
+                        label="请输入窗口知道意见"
+                        v-model="yjnr"
+                    ></bit-input>
+                    <bit-input
+                        auto-grow
+                        :rules="validateRules.NOEmpty"
+                        label="议定价格"
+                        suffix="元"
+                        v-model="cjjg"
+                    ></bit-input>
+                    <bit-date
+                        auto-grow
+                        label="会商日期"
+                        v-model="htsxrq"
+                        date 
+                        :today="false"
+                        ></bit-date>
                     <div class='jghs-div'>
                         上述价格已通过
                         <input ref='inputdivfirst' v-model="inputfirst"  class='input-one' type='text'>年第
@@ -20,12 +33,15 @@
             </v-card-text>
             <v-card-actions>
 					<v-spacer></v-spacer>
-					<v-btn  class='huituianniu' rounded
-					 @click="huitui">
-						回退
+					<v-btn  class='huituianniu' rounded @click='zhidao'
+					 >
+						窗口指导
+					</v-btn>
+                    <v-btn style='margin-left:30px'      class='tijiaoanniu' rounded @click="tijiao">
+						不通过
 					</v-btn>
 					<v-btn style='margin-left:30px'      class='tijiaoanniu' rounded @click="tijiao">
-						提交
+						通过
 					</v-btn>
 			</v-card-actions>
             </v-card>
@@ -69,6 +85,7 @@ export default {
                 setTimeout(()=>{
                     this.inputfirst = year
                     this.inputsecond =''
+                    this.cjjg = ''
                 },50)
                 this.yjnr = ''
                 
@@ -116,11 +133,15 @@ export default {
 			},
             showdio:false,
             ShowTiJiao:false,
-            grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
             qianzhangobj:{},
 
             inputfirst:'',
-            inputsecond:''
+            inputsecond:'',
+
+            cjjg:'',
+
+            data:null,
+            htsxrq:null,
         }
     },
     methods:{
@@ -131,7 +152,20 @@ export default {
                 this.$message.error('请将意见内容填写完整')
                 return false
             }
-
+            if(this.cjjg==''||this.cjjg==null||this.cjjg==undefined){
+                this.$message.error('请将议定价格填写完整')
+                return false
+            }
+            if(this.htsxrq==''||this.htsxrq==null||this.htsxrq==undefined){
+                this.$message.error('请旋转会商日期')
+                return false
+            }
+            this.$loading.show()
+            let data =  await this.$api.queryDetailData({ywbh:this.ywbh})
+            data.jd_ql.syq[0].cjjg = this.cjjg
+            data.jd_ql.syq[0].htsxrq = this.htsxrq
+            this.$loading.show()
+            await this.$api.saveData(data)
             this.$loading.show()
             let tyyjnr = `上述价格已通过${this.inputfirst}年第${this.inputsecond}次重庆市商品住房上市项目行业自律会商会议,予与确认`
             this.$api.submitData({hdxh:this.$route.query.ywxh,ywbh:this.ywbh,yijian:tyyjnr}).then(res=>{
@@ -159,6 +193,16 @@ export default {
                     })
                 })
           
+        },
+
+        zhidao(){
+            let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+            this.$http.post('/workflow/suspend',{ywbh:this.ywbh,hdxh:21417,yijian:this.yjnr,bitsNumber:grInfo.grxh,operateDirection:1}).then(res=>{
+                this.$loading.hide()
+                this.$emit('newInfo')
+                this.$message.success('窗口意见填写成功')
+                this.showdio = false
+            })
         },
         
     }
