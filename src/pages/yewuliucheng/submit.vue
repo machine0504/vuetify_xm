@@ -10,7 +10,7 @@
                             label="请输入意见内容"
                             v-model="yjnr"
                         ></bit-input>
-                        <bit-select label="开工、竣工是否违约情况"  :noDefault='true' :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" item-text="dickey" item-value="dickey" v-model="kgjgwyqk"></bit-select>
+                        <bit-select label="开工、竣工是否违约情况"  :noDefault='true' :items="$selectList.boolean" item-text="dickey" item-value="dickey" v-model="kgjgwyqk"></bit-select>
                         <bit-input
                             auto-grow
                             :rules="validateRules.NOEmpty"

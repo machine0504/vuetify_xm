@@ -24,6 +24,7 @@
 					<v-row class="pa-0 ma-0">
 						<v-col class="py-0 d-flex justify-space-around" cols="12">
 							<v-btn color="primary" v-show="is_show_btn" @click="save()">保存</v-btn>
+							<v-btn v-if="ywxh==7643 && yw_obj.ywbh" color="primary" @click="shenpi('submit')">提交</v-btn>
 							<v-btn color="primary" v-show="is_btn_zx" @click="cancel()">注销</v-btn>
 							<!-- <v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn> -->
 						</v-col>
@@ -31,6 +32,9 @@
 				</div>
 			</div>
 		</template>
+		<div v-if="dialog.flag">
+			<bit-res-txyj :click_item="click_item" @doFresh="doFresh" :dialog="dialog" :handle="handle"></bit-res-txyj>
+		</div>
 	</div>
 </template>
 
@@ -67,6 +71,11 @@
 					lxqx:"",
 				}]
 			}],
+			click_item:{},
+			dialog:{
+				flag:false
+			},
+			handle:""
 		}),
 		created() {
 			this.$getTop()
@@ -221,6 +230,41 @@
                     }
                 },200)
 			},
+			
+			/**
+			 * 20220214重庆需求,保存后提交并增加附件校验
+			 */
+			async shenpi(handle) {
+				//验证附件是否上传完毕
+				let fujianBoolean =await this.validatefile();
+				if(!fujianBoolean){
+					this.$message.error('请先上传附件')
+					return false;
+				}else{
+					this.click_item.ywxh = this.ywxh;
+					this.click_item.ywbh = this.yw_obj.ywbh;
+					this.click_item.handle = handle;
+					this.dialog.flag = true;
+				}
+			},
+			async validatefile(){
+				return new Promise((resolve,reject)=>{
+					let  fujianvalidate = true
+						 this.zjlbData.forEach(item=>{
+							if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他资料（非必传资料）'){
+								fujianvalidate = false
+							}
+						})
+					resolve(fujianvalidate)
+				})
+			},
+			doFresh(flag){
+				if(flag){
+					//this.$router.back();
+					this.$bit.router.replace('/index');
+				}
+			},
+			
 			//注销
 			cancel(){
 				const postData = {

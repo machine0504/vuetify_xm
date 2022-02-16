@@ -28,7 +28,7 @@
 				<v-card-actions class="d-flex justify-space-around">
 					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" class="primary" @click="shanchu(item)">{{$CT.CLEAN}}</v-btn>
 					<v-btn v-if="item.hdwzh != '首活动'" color="primary" @click="shenpi(item, 'back')">{{$CT.BACK}}</v-btn>
-					<v-btn v-if="item.zt == 0" color="primary" @click="shenpi(item, 'submit')">{{$CT.SUBMIT}}</v-btn>
+					<v-btn v-if="item.zt == 0 && ywxh !=7643" color="primary" @click="shenpi(item, 'submit')">{{$CT.SUBMIT}}</v-btn>
 					<v-btn color="primary" @click="detail(item)">{{$CT.DETAIL}}</v-btn>
 					<v-btn color="primary" @click="$ctt_goYwrz($router,item)">{{$CT.YWRZ}}</v-btn>
 				</v-card-actions>
@@ -85,9 +85,9 @@
 				</v-card>
 			</div>
 		</template>
-		<v-btn v-if="ywxh==7643" color="blue darken-3" class="btn_fab_r_2" fab fixed dark right bottom @click="detail()">
-			新建
-		</v-btn>
+		<div class='b-btn' v-if="ywxh==7643">
+		    <v-btn style='height: 40px;' class="mb-1 ml-2 mt-1" color="primary" @click="detail()">新建单位</v-btn>
+		</div>
 		<v-btn v-if="ywxh==7673" color="blue darken-3" class="btn_fab_r_2" fab fixed dark right bottom @click="goMerge()">
 			合并
 		</v-btn>
@@ -332,5 +332,15 @@
 </script>
 
 <style>
-
+.b-btn{
+    height: 80px;
+    width: 100%;
+    display: flex;
+    position: fixed;
+    bottom: 0px;
+    left: 0px;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+}
 </style>

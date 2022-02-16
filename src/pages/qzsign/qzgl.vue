@@ -96,6 +96,7 @@ export default {
                 { text: '单位全称', align: 'center', value: 'dwqch' },
                 { text: '登记单元代码', align: 'center', value: 'djdydm' },
                 { text: '业务编号', align: 'center', value: 'ywbh' },
+				{ text: '业务类别', align: 'center', value: 'sjywmc' },
                 { text: '坐落', align: 'center', value: 'zl' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
