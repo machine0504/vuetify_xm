@@ -304,59 +304,37 @@ function userRouter(res, grlb, typeArray, shzt) {
                                 }
                             } else if (sunItem.llywmc.indexOf('房源委托')!=-1){
                                 //由于房源发布点击按钮就要生成ywbh
-                               
-                                    //Vue.prototype.$http.post('/v2/business/cq/getYwbh',{ywdyxh:'18705',ywxlxh:'18701'}).then(async res=>{
-                                        //Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh='+res)
                                         let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
                                         let data =  await Vue.prototype.$bit.modulesDataFn({})
-                                            let jingjiqiye  = {
+                                            let zjr = {
                                                 qllb: '',
-                                                dwlb: dw.dwlb,
-                                                dwqch: dw.dwqch,
-                                                zjlb: dw.zjlb,
-                                                zjhm: dw.zjhm,
-                                                lxdh: dw.lxdh ? dw.lxdh : '',
-                                                dz: dw.dz ? dw.dz : '',
-                                                grxh:dw.fddbr.grxh,
-                                                dwxh: dw.dwxh,
-                                                js:'经纪企业',
-                                                grxx:[
-                                                    {
+                                                grlb: '代理人',
+                                                grqch: grInfo.grqch,
+                                                zjlb: grInfo.zjlb,
+                                                zjhm: grInfo.zjhm,
+                                                lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+                                                dz: grInfo.dz ? grInfo.dz : '',
+                                                grxh:grInfo.grxh,
+                                                js:'代理人',
+                                                zjrlb:'代理人',
+                                                dwxx:{
+                                                    dwqch: dw.dwqch,
+                                                    zjlb: dw.zjlb,
+                                                    zjhm: dw.zjhm,
+                                                    dz: dw.dz ? dw.dz : '',
                                                     dwxh: dw.dwxh,
-                                                    qllb: '',
-                                                    grlb: '法定代表人',
-                                                    grqch: dw.fddbr.grqch,
-                                                    zjlb:  dw.fddbr.zjlb,
-                                                    zjhm: dw.fddbr.zjhm,
-                                                    lxdh: dw.fddbr.lxdh ? dw.fddbr.lxdh : '',
-                                                    grxh:dw.fddbr.grxh,
-                                                    dz: dw.fddbr.dz ? dw.fddbr.dz : '',
-                                                    js: '法定代表人',
-                                                   
-                                                },
-                                                    {
-                                                        qllb: '',
-                                                        grlb: '代理人',
-                                                        grqch: grInfo.grqch,
-                                                        zjlb: grInfo.zjlb,
-                                                        zjhm: grInfo.zjhm,
-                                                        lxdh: grInfo.lxdh ? grInfo.lxdh : '',
-                                                        dz: grInfo.dz ? grInfo.dz : '',
-                                                        grxh:grInfo.grxh,
-                                                        js:'代理人'
-                                                    }
-                                                ]
+                                                    js:'经纪企业',
+                                                    lxdh: dw.lxdh ? dw.lxdh : '',
+                                                }
                                             }
-                                            
-                                            data.zjr.push(jingjiqiye)
+                                          
+                                            data.zjr.push(zjr)
                                             data.ywxh = 80020
                                             data.hd.ywxlxh = '80010'
                                             let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80010,optId:grInfo.grxh})
                                             await Vue.prototype.$http.post('/v2/business/save/temp/data',{ywbh:ywbh,data:data})
-                                            // let isGo = await Vue.prototype.$http.post('/v2/business/cq/saveData',{ywbh:ywbha,businessV2VO:data,ywxh:18705,ywxlxh:18701})
                                             Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh',{ywbh:ywbh,ywxh:80020})
-                                           // if(isGo){Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh='+ywbha)}else{}
-                                        //});
+                                         
                                    
                             } else if (sunItem.llywmc.indexOf('存量房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
