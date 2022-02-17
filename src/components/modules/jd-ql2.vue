@@ -524,7 +524,7 @@
 												:rules="canEdit(ql)?formRules.NOEmpty:[]"
 											></bit-select>
 										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-date 
 												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 												:today="canEdit(ql)"
@@ -535,7 +535,7 @@
 												v-model="ql.htsxrq" 
 												:max="ql.htzzrq" 
 											></bit-date>
-										</v-col>
+										</v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-date 
 												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
@@ -545,10 +545,9 @@
 												label="权利起始日期" 
 												placeholder="请选择日期" 
 												v-model="ql.qlqsrq" 
-												:max="ql.qljsrq"
 											></bit-date>
 										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-date 
 												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 												:today="canEdit(ql)"
@@ -559,7 +558,7 @@
 												v-model="ql.qljsrq" 
 												:min="ql.qlqsrq"
 											></bit-date>
-										</v-col>
+										</v-col> -->
 									</v-row>
 								</v-card-text>
 							</v-card>
