@@ -114,7 +114,7 @@ const modulesConfig = [
 			},
 			{
 				"module": "jd_ql",
-				"showName": "将登限制权",
+				"showName": "限制权",
 				"qllb": "限制权"
 			},
 			{

@@ -490,13 +490,7 @@ export default {
           url = '/businesslpb/getHouseDetail';
         } else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
           if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
-            if (this.ywdy.hddy.hdczqllb == '抵押权') {
-              url = '/zxyw/business/dyzx/info';
-            } else if (this.ywdy.hddy.hdczqllb == '限制权') {
-              url = '/zxyw/business/qfxzzx/info';
-            } else {
-              url = '/zxyw/business/house/info';
-            }
+            url = '/zxyw/business/house/info';
           } else if (val.ywxl && (val.ywxl.indexOf('已认购') != -1 || val.ywxl.indexOf('已网签') != -1 || val.ywxl.indexOf('已备案') != -1)) {
             url = '/businesslpb/getblscqyxx';
           } else if (this.ywdy.hddy.llywmc.indexOf('更内容') != -1) {
