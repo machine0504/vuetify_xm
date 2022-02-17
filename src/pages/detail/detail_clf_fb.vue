@@ -438,12 +438,12 @@ export default {
 					res.items.forEach(itemt=>{
 						if(itemt.zjhm==item.zjhm&&item.qllb=='所有权'){
 							//有委托人不是同意就为false
-							if(itemt.qlrsfty!='同意'){
-								this.showsubmit = false
-							}
+							// if(itemt.qlrsfty!='同意'){
+							// 	this.showsubmit = false
+							// }
 							//有
 							if(itemt.qlrsfty=='同意'){
-								this.weituoButton =false
+								this.showsubmit = false
 							}
 						}
 					})
@@ -504,9 +504,9 @@ export default {
 							}
 
 						    //判断是否有多个房主
-							if(this.userInfo.length>1){
-								this.noshare = false
-							}
+							// if(this.userInfo.length>1){
+							// 	this.noshare = false
+							// }
 						})
 
 						if(this.infoObj.hd.hdwzh=='尾活动'){
