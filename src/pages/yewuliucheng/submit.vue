@@ -33,6 +33,7 @@
                             date 
                             :today="false"
                         ></bit-date>
+                        
                         <bit-select 
                         label="是否为首次申报价格会商"  
                           :noDefault='true'
@@ -110,8 +111,17 @@ export default {
     watch:{
         async dialog(nval){
             if(this.dialog==true){
-                this.showdio = this.dialog
                 this.yjnr = ''
+                let yjnrobj = await this.$http.get('/workflow/status/v2?ywbh='+this.ywbh) 
+			    let yjnrarr = yjnrobj.ywrz
+                yjnrarr= yjnrarr.filter(item=>{
+                    return item.hdmc == '一审'
+                })
+                if(yjnrarr.length>1){
+                    this.yjnr = yjnrarr[1].yjnr
+                }
+                this.showdio = this.dialog
+                
                 this.twyxtpqzgj=''
                 this.twyxtpqzgjdjsj=''
                 this.twyxtpqzgjxmmc=""
@@ -121,6 +131,7 @@ export default {
                 this.sqdjsj =''
                 this.ypysmj=''
                 this.sjly=null
+                 
                 // await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 //     this.$loading.hide()
                 //     res.jd_f.zhlist.forEach(item=>{
@@ -154,10 +165,12 @@ export default {
             sqdjsj :'',
             ypysmj:'',
             sjly:'',
+            
             validateRules: {
 				...validateRules
 			},
             showdio:false,
+            
         }
     },
     methods:{

@@ -423,30 +423,32 @@ export default {
 		},
 		inttbtn(){
 			return new Promise((resolve,reject)=>{
-               this.$http.post('/v2/business/getRightHolderConfirmData',{ ywbh: this.$route.query.ywbh},{bitload:false}).then(res=>{
+                this.$http.post('/v2/business/getRightHolderConfirmData',{ ywbh: this.$route.query.ywbh},{bitload:false}).then(res=>{
 			    
-				 //判断当前人同意
-				 res.items.forEach(item=>{
-					 if(item.zjhm == this.grInfo.zjhm){
+				//判断当前人同意
+				res.items.forEach(item=>{
+					if(item.zjhm == this.grInfo.zjhm){
 						if(item.qlrsfty =='同意'){
-                          this.showAcceptBtn =true
+							this.showAcceptBtn =true
 						}
 					}
-				 })
+				})
                  
 				 //判断所有人是否同意
-				 this.userInfo.forEach(item=>{
-						 res.items.forEach(itemt=>{
-							 if(itemt.zjhm==item.zjhm){
-								 if(itemt.qlrsfty!='同意'){
-									 this.showsubmit = false
-								 }
-								 if(itemt.qlrsfty=='同意'){
-									 this.weituoButton =false
-								 }
-							 }
-						 })
-					 })
+				this.userInfo.forEach(item=>{
+					res.items.forEach(itemt=>{
+						if(itemt.zjhm==item.zjhm){
+							//有委托人不是同意就为false
+							if(itemt.qlrsfty!='同意'){
+								this.showsubmit = false
+							}
+							//有
+							if(itemt.qlrsfty=='同意'){
+								this.weituoButton =false
+							}
+						}
+					})
+				})
 				resolve()
 			   })
 			})
@@ -491,28 +493,24 @@ export default {
 		async initInfo(){
 			return new Promise((resolve,reject)=>{
 				 this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''}).then(res=>{
-					 this.infoObj = res
-					 this.userInfo = []
-					 let churangren =[]
+					this.infoObj = res
+					this.userInfo = []
+					let churangren =[]
 					 try{
-					
-                        this.infoObj.yd_gr.forEach(item=>{
-						    if(item.js== '经纪企业'){
-							  this.qiye = item
-						    }
-						  //委托人数组
+					    this.qiye = this.infoObj.zjr[0]
+						
+                        this.infoObj.jd_gr.forEach(item=>{
+						    //委托人数组
 							item.grxx.forEach(itemt=>{
 								if(itemt.grlb=='委托人'){
 									this.userInfo.push(item)
 								}
-
-								if(itemt.grlb=='出让方'){
+								if(itemt.grlb=='受让方'){
 									churangren.push(item)
 								}
 							})
 
-						  
-						  //判断是否有多个房主
+						    //判断是否有多个房主
 							if(churangren.length>1){
 								this.noshare = false
 							}
@@ -520,23 +518,22 @@ export default {
 
 						
 					  
-						
-					    this.qiye.grxx.forEach(item=>{
-						  if(item.js =='法定代表人'){
-							  this.faren = item
-							  console.log(item)
-						  }
-						  if(item.js=='代理人'){
-                              this.jingjiren = item
-						  }
-					  })
+						this.qiye.grxx.forEach(item=>{
+							if(item.js =='法定代表人'){
+								this.faren = item
+								console.log(item)
+							}
+							if(item.js=='代理人'){
+								this.jingjiren = item
+							}
+						})
 
-					  if(this.infoObj.hd.hdwzh=='尾活动'){
-                         this.initerweima()
-						 this.showcrod =true
-					  }
+						if(this.infoObj.hd.hdwzh=='尾活动'){
+							this.initerweima()
+							this.showcrod =true
+						}
 					  
-					  this.budongchan =  this.infoObj.yd_f.zhlist[0].hlist[0]
+					  this.budongchan =  this.infoObj.jd_f.zhlist[0].hlist[0]
 					  }catch(e){
 
 					  }
@@ -636,7 +633,7 @@ export default {
 					}
                   
 				}else if(this.grInfo.dqdwlb=='有房家庭'){
-					//判断是否有多个房主
+					//判断是否有多个房主 
 					if(this.noshare){
                         if(!this.showAcceptBtn){
 								this.btnType ={
@@ -651,7 +648,7 @@ export default {
 											// 	this.signType=1
 											// 	return false
 											// }
-										await this.$bit.bitFaceSignUpload(this.$route.query.ywbh,this.ywdy.hddy)
+										//await this.$bit.bitFaceSignUpload(this.$route.query.ywbh,this.ywdy.hddy)
 										this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'准所有权', grlb:'出让方'}).then(res=>{
 											this.$message.success('授权房源发布成功')
 											this.$router.push('/index')
@@ -663,9 +660,7 @@ export default {
 							}
 					}else{
 						//如果角色为委托人的全部同意就不显示按钮
-						if(this.showsubmit){
-
-						}else{
+						if(!this.showsubmit){
                             //多个房主模式 用其中有人是否同意来判断 房主选择的模式
 							if(this.weituoButton){
 								this.btnType ={
@@ -674,7 +669,7 @@ export default {
 											str: `同意,不分享共有人`,
 											color: '#FF9652',
 											fn: async () => {
-											this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'准所有权', grlb:'出让方'}).then(res=>{
+											this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(res=>{
 												this.$router.push('/index')
 											})
 											}
@@ -693,7 +688,7 @@ export default {
 															}
 											//将其他出让人改变个人类别为委托人加入jd_gr
 											let arr = []
-											this.infoObj.yd_gr.forEach(item=>{
+											this.infoObj.jd_gr.forEachj(item=>{
 												if(item.grxx[0].grlb=='出让方'){
 													let weituo  = {
 														grlb: '委托人',
@@ -702,29 +697,15 @@ export default {
 														zjhm: item.grxx[0].zjhm,
 														dwlb:'有房家庭',
 														js:'委托人',
-														grxx:[{
-															dwlb:'有房家庭',
-															grlb: '委托人',
-															grqch: item.grxx[0].grqch,
-															zjlb: '居民身份证',
-															zjhm: item.grxx[0].zjhm,
-															},
-														]}
+														}
 													let churang = {
-														grlb: '出让方',
+														grlb: '受让方',
 														grqch: item.grxx[0].grqch,
 														zjlb: '居民身份证',
 														zjhm: item.grxx[0].zjhm,
 														dwlb:'有房家庭',
-														js:'出让方',
-														grxx:[{
-															dwlb:'有房家庭',
-															grlb: '出让方',
-															grqch: item.grxx[0].grqch,
-															zjlb: '居民身份证',
-															zjhm: item.grxx[0].zjhm,
-															},
-														]
+														js:'受让方',
+														
 													}
 													arr.push(weituo)
 													arr.push(churang)
@@ -733,9 +714,9 @@ export default {
 												}
 							
 											})
-											this.infoObj.yd_gr=arr
+											this.infoObj.jd_gr=arr
 											this.$api.saveData(this.infoObj).then(res=>{
-												this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'准所有权', grlb:'出让方'}).then(res=>{
+												this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(res=>{
 													this.$loading.hide()
 													this.$bit.shareCodeFn(shareConfig, '/detail_clf_fb', `ywxh=${18705}&ywbh=${this.$route.query.ywbh}`,false)
 												})
@@ -753,14 +734,14 @@ export default {
 											str: `同意`,
 											color: '#FF9652',
 											fn: async () => {
-											if(this.$bit.deviceType=='PC'){
-												this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
-												this.qianZiScan=true
-												this.signType=1
-												return false
-											}
-											await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy)
-											this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'准所有权', grlb:'出让方'}).then(res=>{
+											// if(this.$bit.deviceType=='PC'){
+											// 	this.grType={sfyd:'已登', qllb:'所有权', grlb:'受让方'}
+											// 	this.qianZiScan=true
+											// 	this.signType=1
+											// 	return false
+											// }
+											//await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy)
+											this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'受让方'}).then(res=>{
 												this.$message.success('授权房源发布成功')
 												this.$router.push('/index')
 											})
@@ -787,29 +768,28 @@ export default {
 									]
 								}
 								}else{
-								this.btnType ={
-									btns:[
-
-										{
-											str: `分享二维码给共有人`,
-											color: '#FF9652',
-											fn: async () => {
-											this.$loading.show()
-											let shareConfig={
-															config1: `房屋共有人${this.grInfo.grqch}邀请您授权房源发布:`,
-															config2: '房源发布',
-															config11: '业务编号:',
-															config22: this.$route.query.ywbh,
-															config3: `请权利人使用APP应用扫描此二维码`
-															}
-												this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'准所有权', grlb:'出让方'}).then(res=>{
-													this.$loading.hide()
-													this.$bit.shareCodeFn(shareConfig, '/detail_clf_fb', `ywxh=${18705}&ywbh=${this.$route.query.ywbh}`,false)
-												})
+									this.btnType ={
+										btns:[
+											{
+												str: `分享二维码给共有人`,
+												color: '#FF9652',
+												fn: async () => {
+												this.$loading.show()
+												let shareConfig={
+																config1: `房屋共有人${this.grInfo.grqch}邀请您授权房源发布:`,
+																config2: '房源发布',
+																config11: '业务编号:',
+																config22: this.$route.query.ywbh,
+																config3: `请权利人使用APP应用扫描此二维码`
+																}
+													this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'准所有权', grlb:'出让方'}).then(res=>{
+														this.$loading.hide()
+														this.$bit.shareCodeFn(shareConfig, '/detail_clf_fb', `ywxh=${18705}&ywbh=${this.$route.query.ywbh}`,false)
+													})
+												}
 											}
-										}
-									]
-								}
+										]
+									}
 								}
 								
 							}

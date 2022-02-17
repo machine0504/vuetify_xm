@@ -131,10 +131,10 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												 <bit-date auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.yd_ql.syq[0].qlqsrq'></bit-date>
+												 <bit-date auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qlqsrq'></bit-date>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												 <bit-date auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.yd_ql.syq[0].qljsrq'></bit-date>
+												 <bit-date auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qljsrq'></bit-date>
 											</v-col>
 									        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-input
@@ -144,8 +144,7 @@
 													label="委托售价"
 													suffix="元"
 													:rules="formRules.moneyRules"
-													v-model='saveObj.yd_ql.syq[0].cjjg'
-													
+													v-model='saveObj.jd_ql.syq[0].cjjg'
 												></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -259,19 +258,15 @@ export default {
                this.$http.get('/v2/business/get/temp/data?ywbh='+ this.ywbh).then(res=>{
 				   console.log( JSON.parse(res))
                       this.saveObj =  JSON.parse(res).data
-					  if(this.saveObj.yd_ql.syq.length==0){
-						    this.saveObj.yd_ql.syq.push({
+					  if(this.saveObj.jd_ql.syq.length==0){
+						    this.saveObj.jd_ql.syq.push({
 							    qlqsrq:null,
 							    qljsrq:null,
-							    cjjg:null
+							    cjjg:null,
 						    })
 					  }
 					  try{
-                         this.saveObj.yd_gr.forEach(item=>{
-						  if(item.js== '经纪企业'){
-							  this.qiye = item
-						  }
-					  })
+                        this.qiye = this.saveObj.zjr[0]
 
 					    this.qiye.grxx.forEach(item=>{
 						  if(item.js =='法定代表人'){
@@ -352,7 +347,7 @@ export default {
 											config22: this.ywbh,
 											config3: `请权利人使用APP应用扫描此二维码`
 							                }   
-							    this.$bit.shareCodeFn(shareConfig, '/list_clf_fb', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=${30020}&ywbh=${this.ywbh}`,false)
+							    this.$bit.shareCodeFn(shareConfig, '/list_clf_fb', `dw=${this.grInfo.dwinfo.dwqch}&dlr=${this.grInfo.grqch}&ywxh=${80020}&ywbh=${this.ywbh}`,false)
 								})
 							}else{
 								this.tab =  'tab_xm_1'
