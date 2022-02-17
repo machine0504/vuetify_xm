@@ -353,7 +353,9 @@ export default {
                     }
                     await this.getdayq(async ()=>{
                         if(this.ymms=='价格会商'){
-                            this.getport()
+                            if(this.ywdy.hddy.hdwzh == '首活动'){
+                                this.getport()
+                            }
                         }
                         await this.getfujian(()=>{
                             this.btnTypeFn()
@@ -1608,8 +1610,18 @@ export default {
 
             })
         },
-        //获取流程意见
+        //获取流程意见 获取历史争议价格
         getport(){
+            let bms = ''
+            this.data.zhlist.forEach((item,index)=>{
+                if(index==this.data.zhlist.length){
+                    bms = bms + item.zhdjdydm 
+                }else{
+                    bms = bms + item.zhdjdydm +','
+                }
+                
+            })
+            this.$http.get('/v2/business/get/historyPrice?bms='+bms)
             this.$http.get('/workflow/status/v2?ywbh='+this.ywbh).then(res=>{
                 let yishen = res.ywrz.filter(item=>{
                     return item.hdmc == '一审'

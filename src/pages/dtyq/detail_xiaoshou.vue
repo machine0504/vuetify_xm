@@ -580,8 +580,8 @@ export default {
 			//修改物业费用
             this.$api.saveData(this.ywData).then(async res => {
                 let httpArr = [];
-                if(this.$refs.dyqk&&this.$refs.dyqk.saveYsxkdyxxHttp){
-                    httpArr.push(this.$refs.dyqk.saveYsxkdyxxHttp())
+                if(this.$refs.cqdyqk&&this.$refs.cqdyqk.saveYsxkdyxxHttp){
+                    httpArr.push(this.$refs.cqdyqk.saveYsxkdyxxHttp())
                 }
                 console.log(httpArr)
                 if(httpArr.length>0){
