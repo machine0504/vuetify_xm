@@ -56,21 +56,21 @@
 								<v-card outlined >
 									<v-card-text class="pa-1 pb-3 pt-1"  >
 										<template v-for='item in userInfo' >
-										<v-row class="pa-0 ma-0" :key='item.zjhm' v-if="item.dwlb=='有房家庭'">
+										<v-row class="pa-0 ma-0" :key='item.zjhm' >
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="角色" v-model='item.grxx[0].grlb'></bit-input>
+												<bit-input disabled auto-grow label="角色" v-model='item.grlb'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="姓名" v-model='item.grxx[0].grqch'></bit-input>
+												<bit-input disabled auto-grow label="姓名" v-model='item.grqch'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="身份证号码" v-model='item.grxx[0].zjhm'></bit-input>
+												<bit-input disabled auto-grow label="身份证号码" v-model='item.zjhm'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="地址" v-model='item.grxx[0].dz'></bit-input>
+												<bit-input disabled auto-grow label="地址" v-model='item.dz'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="电话号码" v-model='item.grxx[0].lxdh'></bit-input>
+												<bit-input disabled auto-grow label="电话号码" v-model='item.lxdh'></bit-input>
 											</v-col>
 										</v-row>
 										</template>
@@ -397,14 +397,14 @@ export default {
 		   
             this.ywbh = this.$route.query.ywbh
 	        await this.initInfo()
-			console.log(1)
 			await this.inttbtn()
-			console.log(2)
+
+			let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
+		    this.faren = fareninfo.fddbr
+
 		    this.ywdy = await this.getYwdy()
 			await this.getFileList()
-			console.log(3)
 			await this.initHT()
-			console.log(4)
 			try{
 				this.btnTypeFn()
 				
@@ -424,10 +424,9 @@ export default {
 		inttbtn(){
 			return new Promise((resolve,reject)=>{
                 this.$http.post('/v2/business/getRightHolderConfirmData',{ ywbh: this.$route.query.ywbh},{bitload:false}).then(res=>{
-			    
 				//判断当前人同意
 				res.items.forEach(item=>{
-					if(item.zjhm == this.grInfo.zjhm){
+					if(item.zjhm == this.grInfo.zjhm&&item.qllb=='所有权'){
 						if(item.qlrsfty =='同意'){
 							this.showAcceptBtn =true
 						}
@@ -437,7 +436,7 @@ export default {
 				 //判断所有人是否同意
 				this.userInfo.forEach(item=>{
 					res.items.forEach(itemt=>{
-						if(itemt.zjhm==item.zjhm){
+						if(itemt.zjhm==item.zjhm&&item.qllb=='所有权'){
 							//有委托人不是同意就为false
 							if(itemt.qlrsfty!='同意'){
 								this.showsubmit = false
@@ -458,21 +457,20 @@ export default {
 			await this.$loading.show();
 			this.hiddenLoadFn(true);
 			this.isLoad = true;
-			
 		},
 		//获取业务定义数组
 		getYwdy(){
-			return this.$api.getYwdy({  ywmcxh: 18705})
+			return this.$api.getYwdy({  ywmcxh: this.$route.query.ywxh})
 		},
 		//合同维护
 		initHT(){
 			this.$loading.show()
 			return new Promise((resolve,reject)=>{
-               this.$api.queryhtpage({ywbh:this.$route.query.ywbh}).then(res=>{
+                this.$api.queryhtpage({ywbh:this.$route.query.ywbh}).then(res=>{
 				this.ht = res.htyl
 				this.$loading.hide()
 				resolve()
-			   })
+			    })
 			})
 			
 		},
@@ -492,39 +490,22 @@ export default {
 		},
 		async initInfo(){
 			return new Promise((resolve,reject)=>{
-				 this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''}).then(res=>{
+				this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''}).then(res=>{
 					this.infoObj = res
 					this.userInfo = []
-					let churangren =[]
-					 try{
-					    this.qiye = this.infoObj.zjr[0]
-						
+				
+					try{
+					    this.qiye = this.infoObj.zjr[0].dwxx
+						this.jingjiren = this.infoObj.zjr[0]
+                        this.budongchan =  this.infoObj.jd_f.zhlist[0].hlist[0]
                         this.infoObj.jd_gr.forEach(item=>{
-						    //委托人数组
-							item.grxx.forEach(itemt=>{
-								if(itemt.grlb=='委托人'){
-									this.userInfo.push(item)
-								}
-								if(itemt.grlb=='受让方'){
-									churangren.push(item)
-								}
-							})
+						    if(item.qllb =='所有权'){
+								this.userInfo.push(item)
+							}
 
 						    //判断是否有多个房主
-							if(churangren.length>1){
+							if(this.userInfo.length>1){
 								this.noshare = false
-							}
-						})
-
-						
-					  
-						this.qiye.grxx.forEach(item=>{
-							if(item.js =='法定代表人'){
-								this.faren = item
-								console.log(item)
-							}
-							if(item.js=='代理人'){
-								this.jingjiren = item
 							}
 						})
 
@@ -533,12 +514,12 @@ export default {
 							this.showcrod =true
 						}
 					  
-					  this.budongchan =  this.infoObj.jd_f.zhlist[0].hlist[0]
-					  }catch(e){
-
-					  }
-                      resolve()
-				 })
+						
+						}catch(e){
+                            console.log(e)
+						}
+						resolve()
+				})
 			})
 		},
 		//生成二维码的方法
@@ -657,7 +638,7 @@ export default {
 									}
 								]
 							}
-							}
+						}
 					}else{
 						//如果角色为委托人的全部同意就不显示按钮
 						if(!this.showsubmit){

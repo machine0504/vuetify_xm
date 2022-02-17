@@ -275,27 +275,24 @@ export default {
 		//申请业务
 		async goApplyFn(item){
 			this.$loading.show()
+			
 			//调用张凯的接口    但是不支持房源发布业务
 			let data = {ywxh: 15991,houseArr: [item],...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:'存量房转移：网签资管备案|收款|登记新建'}}
 			//这里是调取老接口获取数据 拼装
 		    this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(res=>{
-				
 				this.$http.get('/v2/business/get/temp/data?ywbh='+ this.$route.query.ywbh).then(rest=>{
                     let objt =  JSON.parse(rest).data
 					objt.ywbh = this.$route.query.ywbh
 					objt.jd_f =res.yd_f
 					//多个房屋共有人
-					let weituo  = {
-							grlb: '委托人',
-							grqch: this.grInfo.grqch,
-							zjlb:  this.grInfo.zjlb,
-							zjhm: this.grInfo.zjhm,
-							dwlb:'有房家庭',
-							js:'委托人',
-						}
+					
 					if(item.zjhm.indexOf('/')!=-1){
 						let idArr = item.zjhm.split('/')
 					    let nameArr = item.grqch.split('/')
+
+						let syqobj = JSON.parse(JSON.stringify(objt.jd_ql.syq[0]))
+						objt.jd_ql.syq = []
+
 						nameArr.forEach((e,index)=>{
 							let geren  = {
 								grqch: nameArr[index],
@@ -305,27 +302,39 @@ export default {
 								js:'受让方',
 								dwlb:'有房家庭',
 							}
-							objt.yd_gr.push(geren)
+							objt.jd_gr.push(geren)
+
+							let qlobj = {
+								cjjg:syqobj.cjjg,
+								grqch: nameArr[index],
+								qljsrq: syqobj.qljsrq,
+								qlqsrq:syqobj.qlqsrq,
+								zjhm:idArr[index]
+							}
+							objt.jd_ql.syq.push(qlobj)
 					    })
-						objt.yd_gr.push(weituo)
+						
+						
 						
 					 }else{
-                        let geren  = {
+						let weituodw  = {
 							grlb: '受让方',
-							grqch:this.grInfo.grqch,
-							zjlb: this.grInfo.dwinfo.zjlb,
-							zjhm: this.grInfo.dwinfo.zjhm,
+							grqch: this.grInfo.grqch,
+							zjlb:  this.grInfo.zjlb,
+							zjhm: this.grInfo.zjhm,
 							dwlb:'有房家庭',
 							js:'受让方',
 						}
-						objt.jd_gr.push(geren)
-						objt.jd_gr.push(weituo)
+						objt.jd_gr.push(weituodw)
+						objt.jd_ql.syq[0].grqch = this.grInfo.grqch
+					    objt.jd_ql.syq[0].zjhm = this.grInfo.zjhm
 					}
-					objt.jd_ql.syq[0].grqch = this.grInfo.grqch
-					objt.jd_ql.syq[0].zjhm = this.grInfo.zjhm
-					this.$api.saveData(objt).then(res=>{
+					
+					this.$api.saveData(objt).then(async res=>{
+						this.$loading.show()
+						await this.$http.get('/v2/business/delete/temp/data?ywbh'+this.$route.query.ywbh)
                         this.$loading.hide()
-					    this.$router.push({path:'/detail_clf_fb',query:{ywbh:this.$route.query.ywbh}})
+					    this.$router.push({path:'/detail_clf_fb',query:{ywbh:this.$route.query.ywbh,ywxh:80020}})
 					})
 			    })
 

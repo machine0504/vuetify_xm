@@ -248,6 +248,8 @@ export default {
 		//获取回显信息
 	    await this.initYw()
 		await this.getFileList()
+		let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
+		this.faren = fareninfo.fddbr
 		this.btnTypeFn()
 		},
 	methods:{
@@ -266,16 +268,8 @@ export default {
 						    })
 					  }
 					  try{
-                        this.qiye = this.saveObj.zjr[0]
-
-					    this.qiye.grxx.forEach(item=>{
-						  if(item.js =='法定代表人'){
-							  this.faren = item
-						  }
-						  if(item.js=='代理人'){
-                              this.jingjiren = item
-						  }
-					  })
+                        this.qiye = this.saveObj.zjr[0].dwxx
+                        this.jingjiren  = this.saveObj.zjr[0]
 					  }catch(e){
 
 					  }
