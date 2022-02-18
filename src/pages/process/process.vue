@@ -140,15 +140,12 @@
 												<div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
 												<div class="sj" v-if="!lc.tips">业务进行中</div>
 												<div class="sj" v-if="lc.yjnr">
-													<span v-if='processData[index+1]&&processData[index+1].yjnr&&isChongQing'>{{lc.testyjsj}} 回退意见: {{processData[index+1].yjnr }} </span>
-													<span v-else-if='lc.yjnr&&isChongQing'>{{lc.testyjsj}} 意见内容 {{lc.yjnr}}</span>
-													<span v-else-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
+													<span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
 														<span class="yjnr-span-l">意见内容: </span>
 														<span class="yjnr-span-r">
 															<span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
 														</span>
 													</span>
-													
 												</div>
 												
 												<bit-tip v-if="lc.tips" :tip="'温馨提示: ' + lc.tips"></bit-tip>
@@ -165,8 +162,7 @@
 											<v-stepper-content step="" class="py-0">
 												<div class="zw">
 													<div class="sj" v-if="lc.yjnr">
-														<span v-if='isChongQing'>{{lc.testyjsj}}回退意见</span>
-														<span v-else-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
+														<span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
 															<span class="yjnr-span-l">意见内容: </span>
 															<span class="yjnr-span-r">
 																<span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>

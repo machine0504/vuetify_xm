@@ -45,9 +45,9 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-select @change='zijinjianguan' label="是否为本次监管银行" :disabled="!canEdit"   v-model='juyh.js'  :items="jslbOpts" item-text="text" item-value="value"   clearable></bit-select>
                             </v-col>
-                            <v-col v-if="juyh.js=='本次监管银行'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-select label="账户情况" :disabled="!canEdit"   v-model='juyh.sm'  :items="smarr" item-text="text" item-value="value"   clearable></bit-select>
-                            </v-col>
+                            <!-- <v-col v-if="juyh.js=='本次监管银行'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-select label="账户情况" :disabled="!canEdit"   v-model='juyh.shm'  :items="smarr" item-text="text" item-value="value"   clearable></bit-select>
+                            </v-col> -->
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称" :rules="formRules.NOEmpty" :disabled="!canEdit" v-model="juyh.dwqch" auto-grow clearable ></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" :rules="formRules.NOEmpty" :disabled="!canEdit" v-model="juyh.yhzh" auto-grow clearable ></bit-input></v-col>
                             <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管协议编号"  auto-grow clearable ></bit-input></v-col> -->

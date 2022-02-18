@@ -1011,14 +1011,14 @@ export default {
 		canEdit(gr){
 			if(this.data.hd.type=='revoke'){
 				return false;
+			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				return false;
 			}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 				if(this.confirm.dlr=='是'&&this.data.hd.hdwzh=='首活动'&&this.ywdy.hddy.hdczqllb=='所有权'){
 					return true;
 				}else{
 					return false;
 				}	
-			}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-				return false;
 			}else if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'){
 				if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 					return true;
@@ -1073,7 +1073,9 @@ export default {
 		//家庭成员 是否可修改
 		//交房及办证  未提交前 发起人可修改
 		jtcyCanEdit(){
-			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
+			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				return false;
+			}else if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 						return true;

@@ -220,7 +220,11 @@ export default {
 						{
 							text:'申请',
 							fn:async ()=>{
-								await this.applyFn();
+								if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+									await this.applyZXFn();
+								}else{
+									await this.applyFn();
+								}	
 							}
 						}
 					]
@@ -494,6 +498,92 @@ export default {
 					await this.$bit.router.replace('/zjjg_create', { ywbh: res,ywxh: this.ywxh });
 				})
 			})
+		},
+		//注销申请
+		async applyZXFn(){
+			await document.activeElement.blur( );
+			await this.$loading.show();
+			let applyData = {};
+			let zhlist =  this.dealHDataFn();
+			if(zhlist.length>0){	
+				await this.$http.post('/v1/business/cxzjjgyw',{hdjdydm:zhlist[0].hlist[0].hdjdydm},{ bitload: false }).then(async res=>{
+					let jd_gr_arr = [];
+					let yd_f_obj = {};
+					let countNum = 0;
+					res.jd_gr.forEach(async val=>{
+						let resData = null;
+						await this.$api.getDwInfo({dwqch:val.dwqch,zjhm:''},{errorHandle:false}).then(async res1=>{
+							resData = res1?res1:null;
+							let lsGrxx = [];
+							//法定代表人
+							if(resData&&resData.fddbr&&resData.fddbr.grqch){
+								lsGrxx.push({
+									grlb:'法定代表人',
+									js:'法定代表人',
+									grqch:resData.fddbr.grqch,
+									zjhm:resData.fddbr.zjhm?resData.fddbr.zjhm:'',
+									zjlb:resData.fddbr.zjlb?resData.fddbr.zjlb:'',
+									lxdh:resData.fddbr.lxdh?resData.fddbr.lxdh:'',
+									wxno:resData.fddbr.wxno?resData.fddbr.wxno:'',
+								})
+							}
+							//开发企业
+							if((val.js=='开发企业'||val.grlb=='开发企业')&&(this.grInfo.dwinfo.dwqch==val.dwqch)){
+								lsGrxx.push({
+									grlb:'代理人',
+									js:'代理人',
+									dwlb:this.grInfo.dwinfo.dwlb,
+									dwqch:this.grInfo.dwinfo.dwqch,
+									grqch:this.grInfo.grqch,
+									zjhm:this.grInfo.zjhm,
+									zjlb:this.grInfo.zjlb,
+									lxdh:this.grInfo.lxdh?this.grInfo.lxdh:'',
+									wxno:this.grInfo.wxno?this.grInfo.wxno:'',
+								})
+							}
+							jd_gr_arr.push({
+								js:val.js,
+								dwlb:val.dwlb,
+								dwqch: resData.dwqch,
+								zjlb: resData.zjlb?resData.zjlb:'',
+								zjhm: resData.zjhm?resData.zjhm:'',
+								dz: resData.dz?resData.dz:'',
+								lxdh: resData.lxdh?resData.lxdh:'',
+								grxx:lsGrxx,
+							})
+							countNum++;
+							if(countNum == res.jd_gr.length){
+								//数据组装
+								yd_f_obj = res.yd_f;
+								yd_f_obj.zhlist = zhlist;
+								applyData = {
+									businessinfo:{},
+									hd:{
+										zxyy:'',
+										ywxlxh:`${this.ywdy.ywxl[0].ywdyxh}`,
+									},
+									yd_f:yd_f_obj,
+									jd_gr:jd_gr_arr,
+									ywxh:this.ywxh
+								}
+								//申请
+								//await this.$loading.hide();
+								console.log('申请的数据:',applyData)
+								await this.$api.saveData(applyData).then(async res=>{
+									await this.$bit.router.replace('/zjjg_create', { ywbh: res,ywxh: this.ywxh });
+								})
+							}
+						})
+					})
+					
+					
+				})
+			}else{
+				await this.$loading.hide();
+				await this.$confirm('请选择需要注销资金监管协议的房屋!',[{text:'知道了'}]);
+				return false;
+			}
+			
 		},
 		//处理选择的房屋信息
 		dealHDataFn(){

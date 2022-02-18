@@ -26,6 +26,43 @@
           </tr>
         </tbody>
       </table>
+	  <v-dialog  v-model="dialog_xiazai" max-width="290">
+	    <v-card>
+	      <v-card-title class="headline" style="font-size: 30px;color:#929191;">请复制链接使用浏览器打开下载</v-card-title>
+	    
+	      <v-card-text>
+	        <!-- {{allurl}} -->
+	        <v-textarea
+	          solo
+	          name="input-7-4"
+	          label="Solo textarea"
+	          :value="allurl"
+	          id="form_tone"
+	        ></v-textarea>
+	  	      <!-- <input style="display: none;" type="text" value="form_tone" id="form_tone"> -->
+	      </v-card-text>
+	  
+	      <v-card-actions>
+	        <v-spacer></v-spacer>
+	  
+	        <v-btn
+	          color="green darken-1"
+	          text
+	          @click="copy"
+	        >
+	          复制
+	        </v-btn>
+	  
+	        <v-btn
+	          color="green darken-1"
+	          text
+	          @click="dialog_xiazai = false"
+	        >
+	          取消
+	        </v-btn>
+	      </v-card-actions>
+	    </v-card>
+	  </v-dialog>
     </div>
   </div>
 </template>
@@ -88,6 +125,9 @@ export default {
 			show: "住建/房管"
 		}
       ],
+	  dialog_xiazai:false,
+	  allurl:'',
+	  systemJudge:"PC",
       // link: "http://yancheng.bit-service.com:8082/ii-ui/export/downloadTableFile?parameter=",
       link: `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`,
       qxList: [],
@@ -122,8 +162,35 @@ export default {
   },
   mounted() {
     this.qxList = JSON.parse(localStorage.getItem('allXZQH'))[9].shiList[8].qxList
+	this.init();
   },
   methods: {
+	async init(){
+		//验证附件是否上传完毕
+		let MobileBoolean = await this.validateMobile();
+		console.log('是否移动段',MobileBoolean);
+		if (!MobileBoolean) {
+			console.log('PC端');
+			//pc端------------
+			this.systemJudge='PC';
+		}else {
+			console.log('移动端');
+			//移动端------
+			let u = navigator.userAgent;
+			let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+			let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+			if(isAndroid){
+				//这个是安卓操作系统
+				this.systemJudge='Android';
+			}
+			if(isIOS){
+			  //这个是ios操作系统
+			  this.systemJudge='IOS';
+			}
+			
+		}
+		
+	},
     output(param) {
       if (!param) {
         this.$message.error("功能开发中!")
@@ -207,12 +274,22 @@ export default {
 		  city=this.versionType;
 	  }
 
-     //pentaho = start + param + end + "&qxmc=" + xzqh + "&sjly=" +city+ "-一体化" + "&sh2mc=" + city +"市" 
-	 //pentaho = start + param + end +  "&qxmc=" + xzqh + "&sjly=盐城-一体化" 
-	 //window.open(pentaho, '_blank');
-	 let pentaho1 = start + param + endParam + "&qxmc=" + xzqh + "&sjly=" +city+ "-一体化" + "&sh2mc=" + city +"市"
-	 this.openWindowWithPost(pentaho1, '_blank','admin','bitservice',AITTUSERTOKEN,xzqh,city+ "-一体化",city);
-
+		let pentaho_mobile = start + param + end + "&qxmc=" + xzqh + "&sjly=" +city+ "-一体化" + "&sh2mc=" + city +"市" 
+		let pentaho_pc = start + param + endParam + "&qxmc=" + xzqh + "&sjly=" +city+ "-一体化" + "&sh2mc=" + city +"市"
+		
+		if(this.systemJudge=='PC'){
+			//pc端------------
+			this.openWindowWithPost(pentaho_pc, '_blank','admin','bitservice',AITTUSERTOKEN,xzqh,city+ "-一体化",city);
+		}
+		if(this.systemJudge=='Android'){
+			//这个是安卓操作系统
+			window.location.href = pentaho_mobile;
+		}
+		if(this.systemJudge=='IOS'){
+		    //这个是ios操作系统
+		    this.allurl=pentaho_mobile;
+		    this.dialog_xiazai = true;//使用复制链接的方法
+		}
     },
 	openWindowWithPost(url,name,userid,password,AITTUSERTOKEN,qxmc,sjly,city){  
 	    let newWindow = window.open('', name);
@@ -232,7 +309,39 @@ export default {
 		newWindow.document.forms[0].submit();
 	     
 	    return newWindow;  
-	} 
+	},
+	copy() {
+		var copycode = document.getElementById("form_tone");
+		copycode.select(); // 选择对象
+		document.execCommand("Copy"); // 执行浏览器复制命令
+		this.$message.success("链接复制成功!");
+	},
+	async validateMobile(){
+		return new Promise((resolve,reject)=>{
+			let  fujianvalidate = false
+				var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
+						"Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
+						"MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
+						"Opera Mini", "Opera Mobi",
+						"Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
+						"SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
+						"Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
+				var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
+				var user_agent = navigator.userAgent.toString();
+				for (let i = 0; i < pda_user_agent_list.length; i++) {
+					if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
+						fujianvalidate = true;
+					}
+				}
+				var appName = navigator.appName.toString();
+				for (let i = 0; i < pda_app_name_list.length; i++) {
+					if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
+						fujianvalidate = true;
+					}
+				}
+			resolve(fujianvalidate)
+		})
+	}
   }
 }
 </script>

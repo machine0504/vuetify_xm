@@ -171,7 +171,8 @@
                              </div>
                         </div>
                         <!-- 添加仅让政府看到的信息 -->
-                        <jiagehuishang  v-if="yq.yqbt=='价格申报'&&grInfo.dwinfo.dwlb=='住建/房管'&&ymms=='价格会商'&&ywdy.hddy.hdwzh != '首活动'"  :ywdata='data'></jiagehuishang>
+                        <jiagehuishang  v-if="yq.yqbt=='价格申报'&&grInfo.dwinfo.dwlb=='住建/房管'&&ymms=='价格会商'&&ywdy.hddy.hdwzh != '首活动'" 
+                                        :yishen='yishenyijian' :ershen='ershenyijian'  :ywdata='data'></jiagehuishang>
 					</div>
                     <!-- 附件展示框 -->
                      <div v-if="zjlbData.length>0&&yq.yqbt=='附件'" class="modules-content" >
@@ -278,6 +279,9 @@ export default {
 
             showSaveInfoButton:false,
             showTabItem:false,
+
+            yishenyijian:'',
+            ershenyijian:'',
         };
 	},
 	async mounted() {
@@ -348,6 +352,11 @@ export default {
                             this.$confirm('您的宗地登记单元代码格式需核实。', [{ text: '知道了' ,onPress:()=>{}},]);
                     }
                     await this.getdayq(async ()=>{
+                        if(this.ymms=='价格会商'){
+                            if(this.ywdy.hddy.hdwzh == '首活动'){
+                                this.getport()
+                            }
+                        }
                         await this.getfujian(()=>{
                             this.btnTypeFn()
                             this.fileSort()
@@ -612,7 +621,7 @@ export default {
                             str: `请等待文件签署完成`,
                             color: "#FF9652",
                             fn: async () => {
-                                
+                                 
                             },
                         },
                         ]
@@ -1601,7 +1610,36 @@ export default {
 
             })
         },
-
+        //获取流程意见 获取历史争议价格
+        getport(){
+            let bms = ''
+            this.data.zhlist.forEach((item,index)=>{
+                if(index==this.data.zhlist.length){
+                    bms = bms + item.zhdjdydm 
+                }else{
+                    bms = bms + item.zhdjdydm +','
+                }
+                
+            })
+            this.$http.get('/v2/business/get/historyPrice?bms='+bms)
+            this.$http.get('/workflow/status/v2?ywbh='+this.ywbh).then(res=>{
+                let yishen = res.ywrz.filter(item=>{
+                    return item.hdmc == '一审'
+                })
+                let ershen =  res.ywrz.filter(item=>{
+                    return item.hdmc == '二审'
+                })
+                if(yishen.length>0){
+                    this.yishenyijian = yishen[0].yjnr
+                    console.log(this.yishenyijian)
+                }
+                if(ershen.length>0){
+                    this.ershenyijian =ershen[0].yjnr
+                }
+               
+                
+            })
+        },
         testNumberZongdi(){
               //发现宗地登记单元代码不是标准19位
                 if(this.ywdy.hddy.sjywmc.indexOf('单位管理')>=0){

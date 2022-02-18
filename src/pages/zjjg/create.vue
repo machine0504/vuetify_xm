@@ -29,6 +29,9 @@
 												<bit-select disabled label="业务名称" v-model="ywData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh"></bit-input></v-col>
+											<v-col v-if="ywdy.hddy.llywmc.indexOf('注销')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input required :disabled="!canEditFn('zxyy')" auto-grow label="注销原因" v-model="ywData.hd.zxyy" :rules="formRules.NOEmpty"></bit-input>
+											</v-col>
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -45,7 +48,7 @@
 				</v-tab>
 				<v-tab-item value="tab_gr_1" key="tab_gr_1">
 					<div class="modules-div">
-						<v-form ref="form_hd_1" lazy-validation>
+						<v-form ref="tab_gr_1" lazy-validation>
 							<template v-for="(gr, index) in ywData.jd_gr">
 								<!-- 开发企业 -->
 								<div v-if="gr.js === '开发企业'" :key="index">
@@ -244,7 +247,7 @@
 				</v-tab>
 				<v-tab-item value="tab_xm_1" key="tab_xm_1">
 					<div class="modules-div">
-						<v-form ref="form_hd_1" lazy-validation>
+						<v-form ref="tab_xm_1" lazy-validation>
 							<!-- 项目数据 -->
 							<div class="modules-content">
 								<div class="bit-title"><bit-title title="基本信息"></bit-title></div>
@@ -856,51 +859,8 @@ export default {
 			console.log('业务数据:', this.ywData);
 			console.log('确认:',this.confirmData);
 			if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
-				if (this.confirmData.isJGYH === '是' && this.type === 'validatecode_jgyh') {
-					this.btnType = {
-						tip: '请确认以上信息,如实无误!',
-						btns: [
-							{
-								str: '不同意',
-								color: 'error',
-								fn: async () => {
-									await this.$bit.router.back();
-								}
-							},
-							{
-								str: `同意`,
-								color: 'primary',
-								fn: async () => {
-									console.log(this.ywData);
-									await this.$loading.show();
-									await this.$api.saveData(this.ywData).then(async res => {
-										this.$api
-											.ywConfirm({
-												ywbh: this.ywbh,
-												sfty: '同意',
-												sfyd: '将登',
-												qllb: '准所有权',
-												grlb: ''
-											})
-											.then(async res1 => {
-												await this.$loading.hide();
-												await this.$confirm('意见提交成功', [
-													{
-														text: '知道了',
-														onPress: async () => {
-															await this.$bit.router.replace('/list_lsjl');
-														}
-													}
-												]);
-											});
-									});
-								}
-							}
-						]
-					};
-				}
-				if (this.confirmData.isFQR === '是') {
-					if (this.confirmData.hasJGYH != '是' || this.confirmData.sfty_JGYH != '同意') {
+				if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+					if (this.confirmData.isFQR === '是'){
 						this.btnType = {
 							tip: '请确认以上信息,如实无误!',
 							btns: [
@@ -923,46 +883,66 @@ export default {
 									}
 								},
 								{
-									str: `分享二维码给监管银行`,
+									str: `提交管理部门`,
 									color: '#FF9652',
 									fn: async () => {
-										await this.saveDataFn(async () => {
-											await this.$loading.hide();
-											this.$bit.shareCodeFn(
-												{
-													config1: '业务名称:',
-													config2: this.ywData.hd.sjywmc,
-													config11: '业务编号:',
-													config22: this.ywbh,
-													config3: `请监管银行使用APP应用扫描此二维码`
-												},
-												'/zjjg_create',
-												`ywbh=${this.ywbh}&ywxh=${this.ywxh}&type=validatecode_jgyh`
-											);
-										});
+										if(this.formValidateFn()){
+											await this.$loading.show();
+											await this.$api.saveData(this.ywData).then(async res1 => {
+												await this.$api
+													.submitData({
+														hdxh: this.ywxh,
+														ywbh: this.ywbh,
+														yijian: '同意'
+													})
+													.then(async res => {
+														await this.$loading.hide();
+														await this.$confirm('提交成功!', [
+															{
+																text: '知道了',
+																onPress: async () => {
+																	await this.$bit.router.replace('/list_lsjl');
+																}
+															}
+														]);
+													});
+											});
+										}
 									}
 								}
 							]
 						};
-					} else if (this.confirmData.hasJGYH == '是' && this.confirmData.sfty_JGYH == '同意') {
+					}
+				}else {
+					if (this.confirmData.isJGYH === '是' && this.type === 'validatecode_jgyh') {
 						this.btnType = {
 							tip: '请确认以上信息,如实无误!',
 							btns: [
 								{
-									str: `提交管理部门`,
-									color: '#FF9652',
+									str: '不同意',
+									color: 'error',
 									fn: async () => {
+										await this.$bit.router.back();
+									}
+								},
+								{
+									str: `同意`,
+									color: 'primary',
+									fn: async () => {
+										console.log(this.ywData);
 										await this.$loading.show();
-										await this.$api.saveData(this.ywData).then(async res1 => {
-											await this.$api
-												.submitData({
-													hdxh: this.ywxh,
+										await this.$api.saveData(this.ywData).then(async res => {
+											this.$api
+												.ywConfirm({
 													ywbh: this.ywbh,
-													yijian: '同意'
+													sfty: '同意',
+													sfyd: '将登',
+													qllb: '准所有权',
+													grlb: ''
 												})
-												.then(async res => {
+												.then(async res1 => {
 													await this.$loading.hide();
-													await this.$confirm('提交成功!', [
+													await this.$confirm('意见提交成功', [
 														{
 															text: '知道了',
 															onPress: async () => {
@@ -977,7 +957,87 @@ export default {
 							]
 						};
 					}
+					if (this.confirmData.isFQR === '是') {
+						if (this.confirmData.hasJGYH != '是' || this.confirmData.sfty_JGYH != '同意') {
+							this.btnType = {
+								tip: '请确认以上信息,如实无误!',
+								btns: [
+									{
+										str: `保存`,
+										color: '#FF9652',
+										fn: async () => {
+											console.log(this.ywData)
+											await this.saveDataFn(async () => {
+												await this.$loading.hide();
+												await this.$confirm('保存成功', [
+													{
+														text: '知道了',
+														onPress: async () => {
+															await this.init();
+														}
+													}
+												]);
+											});
+										}
+									},
+									{
+										str: `分享二维码给监管银行`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.saveDataFn(async () => {
+												await this.$loading.hide();
+												this.$bit.shareCodeFn(
+													{
+														config1: '业务名称:',
+														config2: this.ywData.hd.sjywmc,
+														config11: '业务编号:',
+														config22: this.ywbh,
+														config3: `请监管银行使用APP应用扫描此二维码`
+													},
+													'/zjjg_create',
+													`ywbh=${this.ywbh}&ywxh=${this.ywxh}&type=validatecode_jgyh`
+												);
+											});
+										}
+									}
+								]
+							};
+						} else if (this.confirmData.hasJGYH == '是' && this.confirmData.sfty_JGYH == '同意') {
+							this.btnType = {
+								tip: '请确认以上信息,如实无误!',
+								btns: [
+									{
+										str: `提交管理部门`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.$loading.show();
+											await this.$api.saveData(this.ywData).then(async res1 => {
+												await this.$api
+													.submitData({
+														hdxh: this.ywxh,
+														ywbh: this.ywbh,
+														yijian: '同意'
+													})
+													.then(async res => {
+														await this.$loading.hide();
+														await this.$confirm('提交成功!', [
+															{
+																text: '知道了',
+																onPress: async () => {
+																	await this.$bit.router.replace('/list_lsjl');
+																}
+															}
+														]);
+													});
+											});
+										}
+									}
+								]
+							};
+						}
+					}
 				}
+				
 			}
 			this.isLoad = false;
 			//动态设置高度
@@ -1021,10 +1081,28 @@ export default {
 				}
 			});
 		},
-
+		//注销原因验证
+		formValidateFn(validate){
+			if(!this.$refs.form_hd_1.validate()){
+				this.tab = 'tab_hd_1';
+			}
+			return this.$refs.form_hd_1.validate();
+		},
 		//是否可编辑
-		canEditFn() {
-			if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
+		canEditFn(zd) {
+			if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+				if(zd&&zd=='zxyy'){
+					if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动'){
+						console.log(111111)
+						return true;
+					}else{
+						return false;
+					}
+				}else{
+					return false;
+				}
+				
+			}else if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
 				if (this.confirmData.isFQR === '是' && this.confirmData.sfty_JGYH != '同意') {
 					return true;
 				} else {

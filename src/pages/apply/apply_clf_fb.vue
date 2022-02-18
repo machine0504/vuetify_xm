@@ -27,10 +27,10 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务名称" v-model='saveObj.hd.llywmc'></bit-input>
+												<bit-input disabled auto-grow label="业务名称" v-model='ywdy.hddy.sjywmc'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务编号" v-model='saveObj.ywbh'></bit-input>
+												<bit-input disabled auto-grow label="业务编号" v-model='ywbh'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -131,10 +131,10 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												 <bit-date auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.businessinfo.qlqsrq'></bit-date>
+												 <bit-date auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qlqsrq'></bit-date>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												 <bit-date auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.businessinfo.qljsrq'></bit-date>
+												 <bit-date auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qljsrq'></bit-date>
 											</v-col>
 									        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-input
@@ -144,8 +144,7 @@
 													label="委托售价"
 													suffix="元"
 													:rules="formRules.moneyRules"
-													v-model='saveObj.businessinfo.cjjg'
-													
+													v-model='saveObj.jd_ql.syq[0].cjjg'
 												></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -206,8 +205,8 @@ export default {
 				btnType:{},
 				isLoad:true,
 
-				ywbh:"2021070800010",
-				ywxh:'15991',
+				ywbh:"",
+				ywxh:'',
 				qianZiScan:false,
 				grType:null,
 				signType:null,
@@ -241,11 +240,16 @@ export default {
 	async mounted(){
 		this.$loading.show()
 		//获取ywdy
-		this.ywdy = await this.getYwdy()
 		this.ywbh = this.$route.query.ywbh
+		this.ywxh = this.$route.query.ywxh
+		this.ywdy = await this.getYwdy()
+		
+
 		//获取回显信息
 	    await this.initYw()
 		await this.getFileList()
+		let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
+		this.faren = fareninfo.fddbr
 		this.btnTypeFn()
 		},
 	methods:{
@@ -253,26 +257,19 @@ export default {
          //获取业务信息
 		 initYw(){
 			 return new Promise((reslove,reject)=>{
-               this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''}).then(res=>{
-                      this.saveObj = res
-					  if(this.saveObj.businessinfo==null){
-						  this.saveObj.businessinfo = {}
+               this.$http.get('/v2/business/get/temp/data?ywbh='+ this.ywbh).then(res=>{
+				   console.log( JSON.parse(res))
+                      this.saveObj =  JSON.parse(res).data
+					  if(this.saveObj.jd_ql.syq.length==0){
+						    this.saveObj.jd_ql.syq.push({
+							    qlqsrq:null,
+							    qljsrq:null,
+							    cjjg:null,
+						    })
 					  }
 					  try{
-                         this.saveObj.yd_gr.forEach(item=>{
-						  if(item.js== '经纪企业'){
-							  this.qiye = item
-						  }
-					  })
-
-					    this.qiye.grxx.forEach(item=>{
-						  if(item.js =='法定代表人'){
-							  this.faren = item
-						  }
-						  if(item.js=='代理人'){
-                              this.jingjiren = item
-						  }
-					  })
+                        this.qiye = this.saveObj.zjr[0].dwxx
+                        this.jingjiren  = this.saveObj.zjr[0]
 					  }catch(e){
 
 					  }
@@ -309,7 +306,7 @@ export default {
 		},
 		//获取业务定义数组
 		getYwdy(){
-			return this.$api.getYwdy({ ywmcxh: 18705 })
+			return this.$api.getYwdy({ ywmcxh: this.ywxh })
 		},
 		//生产按钮，以及页面样式大小生成
 		btnTypeFn(){
@@ -321,8 +318,7 @@ export default {
 							color: '#FF9652',
 							fn: async () => {
                                if(this.$refs.submitform.validate()){
-								   
-								   this.$http.post('/v2/business/cq/saveData',{ywbh:this.ywbh,businessV2VO:this.saveObj,ywxh:18705,ywxlxh:18701}).then(async res=>{
+								   this.$http.post('/v2/business/save/temp/data',{ywbh:this.ywbh,data:this.saveObj}).then(async res=>{
 									   await this.initYw()  
 									   this.$message.success('保存信息成功')
 								   })
@@ -337,7 +333,7 @@ export default {
 							color: '#FF9652',
 							fn: async () => {
 							if(this.$refs.submitform.validate()){
-								this.$http.post('/v2/business/cq/saveData',{ywbh:this.ywbh,businessV2VO:this.saveObj,ywxh:18705,ywxlxh:18701}).then(async res=>{
+								 this.$http.post('/v2/business/save/temp/data',{ywbh:this.ywbh,data:this.saveObj}).then(async res=>{
 										let shareConfig={
 											config1: `中介人${ this.grInfo.grqch}邀请您授权房源发布:`,
 											config2: '房源发布',
@@ -345,7 +341,7 @@ export default {
 											config22: this.ywbh,
 											config3: `请权利人使用APP应用扫描此二维码`
 							                }   
-							    this.$bit.shareCodeFn(shareConfig, '/list_clf_fb', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=${18705}&ywbh=${this.ywbh}`,false)
+							    this.$bit.shareCodeFn(shareConfig, '/list_clf_fb', `dw=${this.grInfo.dwinfo.dwqch}&dlr=${this.grInfo.grqch}&ywxh=${80020}&ywbh=${this.ywbh}`,false)
 								})
 							}else{
 								this.tab =  'tab_xm_1'
