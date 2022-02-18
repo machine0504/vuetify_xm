@@ -738,6 +738,7 @@ export default {
 							this.daixiaofujian = JSON.parse(JSON.stringify(item))
 						}
 						if(item.wjmc=='价格会商结果证明材料'){
+							console.log(item)
 							this.jiagehuishangcailiao = JSON.parse(JSON.stringify(item))
 						}
 					})

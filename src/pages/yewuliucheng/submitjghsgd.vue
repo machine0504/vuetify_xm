@@ -6,7 +6,7 @@
                 <v-form ref="submit_form" >
                     <bit-input
                         auto-grow
-                        label="请输入窗口知道意见"
+                        label="请输入窗口指导意见"
                         v-model="yjnr"
                     ></bit-input>
                     <bit-input
@@ -37,10 +37,10 @@
 					 >
 						窗口指导
 					</v-btn>
-                    <v-btn style='margin-left:30px'      class='tijiaoanniu' rounded @click="tijiao">
+                    <v-btn style='margin-left:30px'      class='tijiaoanniu' rounded @click="tijiao('未')">
 						不通过
 					</v-btn>
-					<v-btn style='margin-left:30px'      class='tijiaoanniu' rounded @click="tijiao">
+					<v-btn style='margin-left:30px'      class='tijiaoanniu' rounded @click="tijiao('已')">
 						通过
 					</v-btn>
 			</v-card-actions>
@@ -145,7 +145,10 @@ export default {
         }
     },
     methods:{
-        async tijiao(){
+        async tijiao(str){
+          
+            //this.inputfirst = this.inputfirst.replace(/(^\s*)|(\s*$)/g, "")
+            //this.inputsecond =  this.inputsecond.replace(/(^\s*)|(\s*$)/g, "")
             if(this.inputfirst==''||this.inputfirst==null||this.inputfirst==undefined||
                this.inputsecond==''||this.inputsecond==null||this.inputsecond==undefined
             ){
@@ -167,7 +170,13 @@ export default {
             this.$loading.show()
             await this.$api.saveData(data)
             this.$loading.show()
-            let tyyjnr = `上述价格已通过${this.inputfirst}年第${this.inputsecond}次重庆市商品住房上市项目行业自律会商会议,予与确认`
+            let tyyjnr = '' 
+            if(str == '已'){
+               tyyjnr = `已通过-上述价格${str}通过${this.inputfirst}年第${this.inputsecond}次重庆市商品住房上市项目行业自律会商会议,予与确认`
+            }else{
+                tyyjnr = `未通过-上述价格${str}通过${this.inputfirst}年第${this.inputsecond}次重庆市商品住房上市项目行业自律会商会议,予与确认`
+            }
+            
             this.$api.submitData({hdxh:this.$route.query.ywxh,ywbh:this.ywbh,yijian:tyyjnr}).then(res=>{
                 this.$message.success('审核成功')
                 this.showdio = false
@@ -197,7 +206,8 @@ export default {
 
         zhidao(){
             let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-            this.$http.post('/workflow/suspend',{ywbh:this.ywbh,hdxh:21417,yijian:this.yjnr,bitsNumber:grInfo.grxh,operateDirection:1}).then(res=>{
+            //参数分别是   业务编号   活动序号 意见内容  创建人序号  流程名称
+            this.$http.post('/workflow/suspend',{ywbh:this.ywbh,hdxh:21417,yijian:this.yjnr,bitsNumber:grInfo.grxh,zdybzmc:'窗口指导'}).then(res=>{
                 this.$loading.hide()
                 this.$emit('newInfo')
                 this.$message.success('窗口意见填写成功')
