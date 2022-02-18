@@ -46,7 +46,7 @@ const pluginsFn = (versionType) => {
 					// 		})
 					// 	}
 					// })
-					测试环境调用
+					//测试环境调用
 					fetch("https://paasstandard.isigning.cn/gateway/paas-auth/oauth/token", {
 						method: "POST",
 						headers: {
