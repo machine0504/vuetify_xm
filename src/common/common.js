@@ -1756,14 +1756,19 @@ const bitFaceFn = async ( grInfo, opts,signType,grType, callBack ) => {
 			}
 		}
 	} ).catch( async err => {
-		await Vue.prototype.$popPanel( '人脸识别未通过,补录现场照后可继续！', ( res ) => {
-			if ( callBack ) {
-				callBack( {
-					msg: '',
-					cameraImage: res[ 0 ]
-				} );
-			}
-		} )
+		if(deviceType == 'Mobile'){
+			await Vue.prototype.$popPanel( '人脸识别未通过,补录现场照后可继续！', ( res ) => {
+				if ( callBack ) {
+					callBack( {
+						msg: '',
+						cameraImage: res[ 0 ]
+					} );
+				}
+			} )
+		}else{
+			//PC上无法补录 弹出报错提示
+			Vue.prototype.$message.error( '人体核验未通过!' );
+		}
 	} )
 }
 const bitFaceSignUpload = async ( ywbh, hddy,signType=null,grType=null, grData, options ) => {

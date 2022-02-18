@@ -1,8 +1,17 @@
 <template>
-  <div class="mask" v-if="isShow">
+  <div class="mask" v-if="isShow&&$bit.deviceType == 'PC'">
     <div class="wrap">
-      <div class="message" style="position:relative;">请使用微信扫描此二维码</div>
-      <img src="../../assets/close.png" alt="" width="24" height="24" style="position:absolute;top:10px;right:16px" @click="closeYW">
+      <div class="message" style="position: relative">
+        请使用微信扫描此二维码
+      </div>
+      <img
+        src="../../assets/close.png"
+        alt=""
+        width="24"
+        height="24"
+        style="position: absolute; top: 10px; right: 16px"
+        @click="closeYW"
+      />
       <div ref="code" class="qrcode"></div>
     </div>
   </div>
@@ -29,24 +38,44 @@ export default {
         return res.json()
       })
       .then((res) => {
-        new window.axLib.AosFace({
-          container: this.$refs.code, // 二维码展示的容器
-          token: res.data.access_token, // 获取paas token
-          realName: this.grInfo.grqch, // 用户真实姓名
-          idCardNo: this.grInfo.zjhm, // 身份证号码
-          extra: {}, // [V1.1.0+]额外参数，可选参数，参与后端回调，
-          callback: ({
-            description,
-            rncResult,
-            rncCategory,
-            rncType,
-            rncTime,
-            serialNo,
-            extra,
-          }) => {
-            this.nextStep(description,rncResult)
-          },
-        })
+        if (this.$bit.deviceType == 'PC') {
+          new window.axLib.AosFace({
+            container: this.$refs.code, // 二维码展示的容器
+            token: res.data.access_token, // 获取paas token
+            realName: this.grInfo.grqch, // 用户真实姓名
+            idCardNo: this.grInfo.zjhm, // 身份证号码
+            extra: {}, // [V1.1.0+]额外参数，可选参数，参与后端回调，
+            callback: ({
+              description,
+              rncResult,
+              rncCategory,
+              rncType,
+              rncTime,
+              serialNo,
+              extra,
+            }) => {
+              this.nextStep(description, rncResult)
+            },
+          })
+        } else {
+          new window.axLib.AosFace({
+            token: res.data.access_token, // 获取paas token
+            realName: this.grInfo.grqch, // 用户真实姓名
+            idCardNo: this.grInfo.zjhm, // 身份证号码
+            extra: {}, // [V1.1.0+]额外参数，可选参数，参与后端回调，
+            callback: ({
+              description,
+              rncResult,
+              rncCategory,
+              rncType,
+              rncTime,
+              serialNo,
+              extra,
+            }) => {
+              this.nextStep(description, rncResult)
+            },
+          })
+        }
       })
   },
   methods: {
@@ -55,12 +84,12 @@ export default {
     closeYW() {
       this.isShow = false
     },
-    nextStep(description,rncResult) {
+    nextStep(description, rncResult) {
       // 创建自定义事件
       var event = document.createEvent('HTMLEvents')
       // 初始化testEvent事件
       event.initEvent('cqface', false, true)
-      event.data = { description:description,rncResult: rncResult }
+      event.data = { description: description, rncResult: rncResult }
       document.querySelector('.mask').remove()
       // 触发自定义事件
       window.dispatchEvent(event)
@@ -90,14 +119,14 @@ export default {
   transform: translate(-50%, -50%);
   border-radius: 5px;
 }
-.message{
+.message {
   text-align: center;
   height: 40px;
   line-height: 40px;
   font-size: 18px;
   font-weight: 300;
 }
-.qrcode{
+.qrcode {
   display: flex;
   justify-content: center;
   align-items: center;
