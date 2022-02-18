@@ -1,10 +1,16 @@
 <template>
-  <div class="iframe" ref="cont"></div>
+  <div class="iframe" ref="cont">
+    <!-- <a :href="urlParams">
+      <span id="sp">自动点击</span>
+    </a> -->
+  </div>
 </template>
 <script>
 export default {
   data() {
-    return {};
+    return {
+      urlParams:'#'
+    };
   },
   // created(){
   //   console.log(window.location)
@@ -39,7 +45,11 @@ export default {
           grType:{sfyd:'已登', qllb:'所有权', grlb:'出让方'}
         }}))
         params.append('basic', JSON.stringify({realName: "缪代旭",idCardNo:"510311199505042334"}))
-        window.location.href = `${domain}?${params.toString()}`
+        // window.location.href = `${domain}?${params.toString()}`
+        this.urlParams=`${domain}?${params.toString()}`
+        // this.run()
+        this.$cqface_mobile(this.urlParams)
+        // $('body').append(`<a href=${domain}?${params.toString()}>111</a>`)
         // if (this.$bit.deviceType == "PC") {
         //   new window.axLib.AosFace({
         //     container: this.$refs.cont, // 二维码展示的容器
@@ -80,6 +90,11 @@ export default {
         // this.token = res.data.access_token;
       });
   },
+  methods:{
+    run(){
+        document.getElementById("sp").click();
+    }
+  }
 };
 </script>
 <style scoped>
