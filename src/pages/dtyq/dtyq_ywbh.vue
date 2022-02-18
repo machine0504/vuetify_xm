@@ -172,7 +172,7 @@
                         </div>
                         <!-- 添加仅让政府看到的信息 -->
                         <jiagehuishang  v-if="yq.yqbt=='价格申报'&&grInfo.dwinfo.dwlb=='住建/房管'&&ymms=='价格会商'&&ywdy.hddy.hdwzh != '首活动'" 
-                                        :yishen='yishenyijian' :ershen='ershenyijian'  :ywdata='data'></jiagehuishang>
+                                    :pricHistory='pricHistory'    :yishen='yishenyijian' :ershen='ershenyijian'  :ywdata='data'></jiagehuishang>
 					</div>
                     <!-- 附件展示框 -->
                      <div v-if="zjlbData.length>0&&yq.yqbt=='附件'" class="modules-content" >
@@ -282,6 +282,8 @@ export default {
 
             yishenyijian:'',
             ershenyijian:'',
+
+            pricHistory:[],
         };
 	},
 	async mounted() {
@@ -353,7 +355,7 @@ export default {
                     }
                     await this.getdayq(async ()=>{
                         if(this.ymms=='价格会商'){
-                            if(this.ywdy.hddy.hdwzh == '首活动'){
+                            if(this.ywdy.hddy.hdwzh != '首活动'){
                                 this.getport()
                             }
                         }
@@ -621,7 +623,7 @@ export default {
                             str: `请等待文件签署完成`,
                             color: "#FF9652",
                             fn: async () => {
-                                 
+                                
                             },
                         },
                         ]
@@ -1613,15 +1615,50 @@ export default {
         //获取流程意见 获取历史争议价格
         getport(){
             let bms = ''
-            this.data.zhlist.forEach((item,index)=>{
-                if(index==this.data.zhlist.length){
+            this.data.jd_f.zhlist.forEach((item,index)=>{
+                if(index==this.data.jd_f.zhlist.length-1){
                     bms = bms + item.zhdjdydm 
                 }else{
                     bms = bms + item.zhdjdydm +','
                 }
-                
             })
-            this.$http.get('/v2/business/get/historyPrice?bms='+bms)
+            this.$http.get('/v2/business/get/historyPrice?bms='+bms).then(res=>{
+                try{
+                    let zhhao = []
+                    res.forEach(item=>{
+                        let obj= {}
+                        for(let key in item[0]){
+                            obj = {
+                                zhdjdydm:key,
+                                price:item[0][key]
+                            }
+                        }
+                        zhhao.push(obj)
+                    })
+                    zhhao.forEach(pricearr=>{
+                        this.data.jd_f.zhlist.forEach(zh=>{
+                            if(zh.zhdjdydm==pricearr.zhdjdydm){
+                                let zhpriceobj = {
+                                    lh:zh.lh,
+                                    price:''
+                                }
+                                pricearr.price.forEach((item,index)=>{
+                                    if(pricearr.price.length-1==index){
+                                        zhpriceobj.price = zhpriceobj.price+ item.cjjg +'元'
+                                    }else{
+                                        zhpriceobj.price = zhpriceobj.price+ item.cjjg +'元,'
+                                    }
+                                    
+                                })
+                                this.pricHistory.push(zhpriceobj)
+                            }
+                        })
+                    })
+                }catch(e){
+                     this.pricHistory = []
+                }
+               
+            })
             this.$http.get('/workflow/status/v2?ywbh='+this.ywbh).then(res=>{
                 let yishen = res.ywrz.filter(item=>{
                     return item.hdmc == '一审'

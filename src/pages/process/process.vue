@@ -77,7 +77,8 @@
 												<!-- <v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn> -->
 												<div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
 												<div class="sj">完成时间: {{ lc.wcsj }}</div>
-												<div class="sj" v-if="lc.yjnr">
+												<!-- 重庆要求不展示正向流程 马玉洁 -->
+												<div class="sj" v-if="lc.yjnr&&(!isChongQing||lc.ywxh==21417)">
 													<span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
 														<span class="yjnr-span-l">意见内容: </span>
 														<span class="yjnr-span-r">
@@ -746,6 +747,42 @@ export default {
 						
 					}
 				})
+				if (window.baseConfig.versionType.indexOf('重庆') !=-1){
+					//价格会商去掉前面的特殊标记
+					this.processData.forEach(item=>{
+						if(item.hdmc=='二审'&&item.ywxh=='21417'){
+							item.yjnr.forEach((yj,index)=>{
+                               if(yj.split('-').length>0){
+								   item.yjnr[index] = yj.split('-')[1]
+							   }
+							})
+						}
+					})
+					//重庆价格会商添加自定义流程
+					let ywlcHdmcArr = []
+					res.ywlc.forEach(item=>{
+						ywlcHdmcArr.push(item.hdmc)
+					})
+					let zidingyilc = []
+					let charuxuhao = 0
+					zidingyilc = res.ywrz.filter(item=>{
+						return ywlcHdmcArr.indexOf(item.hdmc)<0
+					})
+					zidingyilc.forEach(item=>{
+                        item.sfyx = 1
+						item.yjnr = [item.yjnr]
+					})
+					if(zidingyilc.length>0){
+						this.processData.forEach((item,index)=>{
+							if(item.ywxh == zidingyilc[0].ywxh){
+								charuxuhao = index
+							}
+						})
+						this.processData.splice(charuxuhao,0,...zidingyilc)
+					}
+					
+					
+				}
 				if (window.baseConfig.versionType.indexOf('北海') !== -1 &&this.getIndex('申请')>0&& this.processData[this.getIndex('申请')].zt == 0 && !this.processData[this.getIndex('申请')].tips) {
 					for (let i = 0; res.ywrz.length > i; i++) {
 						if (res.ywrz[i].tjfx == '打回') {

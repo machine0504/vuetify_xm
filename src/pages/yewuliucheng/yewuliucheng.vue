@@ -416,7 +416,7 @@
 					    this.$message.error('意见内容和预售许可证号不能为空')
 					}
 					//重庆需要签字签章的页面
-				}else if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'||this.ywxh=='21418'){
+				}else if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'){
 					if(this.yjnr==''||this.yjnr==null){
 						this.$message.error('意见内容不能为空')
 					}else{
@@ -554,6 +554,16 @@
 				
 			}else{
                 this.ShowTiJiao = false
+			}
+			//这里判断价格会商二审的意见是否未通过 如果为未通过则不需要签章签字
+			if(this.ywxh=='21418'){
+				let ywlc = await  this.$http.get('/workflow/status/v2?ywbh='+item.ywbh)
+				let ershen =  ywlc.ywrz.filter(item=>{
+                    return item.hdmc == '二审'
+                })
+				if(ershen[0].yjnr.indexOf('未通过')!=-1){
+					 this.ShowTiJiao = true
+				}
 			}
 		} 
 

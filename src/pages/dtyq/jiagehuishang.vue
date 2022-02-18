@@ -47,10 +47,19 @@
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input label="一审意见" disabled    v-model="yishen"></bit-input>
                     </v-col>
-                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input auto-grow disabled label="二审意见" v-model="ershen" ></bit-input>
                     </v-col>
-                    
+                </v-row>
+            </v-card-text>
+         </v-card>
+         <div class="bit-title"><bit-title title="幢历史价格"></bit-title></div>
+         <v-card outlined>
+            <v-card-text class="pa-2 pb-3 pt-1">
+                <v-row class="pa-0 ma-0">
+                    <v-col v-for='item in pricHistory' :key='item.lh'  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input auto-grow disabled :label="item.lh+'历史议定价格'" v-model="item.price" ></bit-input>
+                    </v-col>
                 </v-row>
             </v-card-text>
          </v-card>
@@ -79,6 +88,12 @@ export default {
 				return ''
 			}
 		},
+        pricHistory:{
+            type:Array,
+            default:()=>{
+				return []
+			}
+        }
        
     },
 }
