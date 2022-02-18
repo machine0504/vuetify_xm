@@ -19,8 +19,8 @@
   </div>
 </template>
 <script>
-document.addEventListener('touchstart',function(ev){
-  ev.preventDefault()  //全面禁止事件的默认行为
+document.addEventListener('touchstart', function (ev) {
+  ev.preventDefault() //全面禁止事件的默认行为
 })
 export default {
   data() {
@@ -30,6 +30,9 @@ export default {
     }
   },
   created() {
+    document.addEventListener('touchstart', function (ev) {
+      ev.preventDefault() //全面禁止事件的默认行为
+    })
   },
   methods: {
     /*eslint-disable*/
