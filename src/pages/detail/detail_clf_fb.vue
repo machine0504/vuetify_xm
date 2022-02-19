@@ -569,7 +569,7 @@ export default {
                                         this.$api.submitData({
 										ywbh: this.$route.query.ywbh,
 										yijian: '同意',
-										ywxh:'18705'
+										ywxh:this.$route.query.ywxh
 										}).then(async res=>{
 											this.$message.success('房源发布成功')
 											this.$loading.show()
