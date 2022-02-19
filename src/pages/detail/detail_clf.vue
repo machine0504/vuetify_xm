@@ -1,5 +1,7 @@
 <template>
+    
 	<div class="page-detail" ref="pageDetail" v-if="!isLoad">
+		<button @click='testzijin'>测试提交</button>
 		<!-- 滚动提示 -->
 		<!-- <template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
@@ -346,6 +348,13 @@ export default {
 		},
 	},
 	methods: {
+		testzijin(){
+			this.$api.submitData( {
+													hdxh: this.$route.query.ywxh,
+													ywbh:  this.$route.query.ywbh,
+													yijian: '同意'
+												} )
+		},
 		//新增
 		close(data){
 			this.qianZiScan=data;
