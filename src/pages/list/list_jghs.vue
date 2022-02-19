@@ -159,11 +159,12 @@ export default {
             jghsobj.hd.ywxlxh =  21411;
             let ywbharr = []
             let zhuanghao = []
-           
+            let zxharr = []
             if(this.expanded.length>0){
                 this.expanded[0].zh1.forEach(item=>{
                     if(item.check==2){
                         zhuanghao.push(item.zhdjdydm)
+                        zxharr.push(item.zxh)
                         if(ywbharr.indexOf(item.ywbh)>-1){}else{
                             ywbharr.push(item.ywbh)
                         }
@@ -171,6 +172,19 @@ export default {
                 })
                 if(ywbharr.length>0){
                     this.$loading.show()
+                    let zxhstring = 
+                    zxharr.forEach((item,index)=>{
+                        if(index==zxharr.length-1){
+                            zxhstring = zxhstring + item 
+                        }else{
+                            zxhstring = zxhstring + item +','
+                        }
+                    })
+                    let isaccept = await this.$http.get('/v2/business/validate/canBeContinue?ids='+zxhstring)
+                    if(!isaccept.result){
+                        this.$confirm('申请的幢中,有在办业务或已通过价格会商业务的幢', [{ text: '知道了' ,onPress:()=>{}},]);
+                        return false
+                    }
                     let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
                     jghsobj.jd_gr  =  zongdiobj.jd_gr
                     jghsobj.jd_f  =  zongdiobj.jd_f
