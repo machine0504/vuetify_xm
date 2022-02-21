@@ -42,8 +42,82 @@
                     <v-form ref="form_xiangmu" lazy-validation >
                     <v-card outlined>
                     <v-card-text class="pa-2 pb-3 pt-1">
-                        <v-row class="pa-0 ma-0">
-                       
+                        <v-row v-for='f in data.yd_f.zhlist[0].hlist' :key='f.hdjdydm' class="pa-0 ma-0">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input 
+                                disabled
+                                auto-grow 
+                                label="登记单元代码" 
+                                v-model="f.hdjdydm"
+                                :rules="formRules.length(28)"
+                            ></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input 
+                                disabled 
+                                auto-grow 
+                                label="坐落" 
+                                v-model="f.zl"
+                            ></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input 
+                                disabled 
+                                auto-grow 
+                                label="建筑结构" 
+                                v-model="f.jzjg"
+                            ></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input 
+                                disabled 
+                                auto-grow 
+                                label="规划用途" 
+                                v-model="f.ghyt"
+                            ></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input 
+                                disabled 
+                                auto-grow 
+                                label="房屋类型" 
+                                v-model="f.fwlx"
+                            ></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input 
+                                disabled 
+                                auto-grow 
+                                label="户型结构" 
+                                v-model="f.hxjg"
+                            ></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input 
+                                disabled 
+                                auto-grow 
+                                label="建筑面积"
+                                    suffix="㎡"
+                                v-model="f.jzmj"
+                            ></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input 
+                                disabled 
+                                auto-grow 
+                                label="套内建筑面积"
+                                suffix="㎡"
+                                v-model="f.tnjzmj"
+                            ></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input
+                                disabled
+                                auto-grow 
+                                label="所在层"
+                                v-model="f.qsc"
+                            ></bit-input>
+                        </v-col>
                         </v-row>
                     </v-card-text>
                     </v-card>
@@ -56,29 +130,93 @@
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_danwei" key="tab_danwei">
                     <div class="bit-title">
-                        <bit-title title="经纪企业"></bit-title>
+                        <bit-title title="监管银行"></bit-title>
                     </div>
-                  
+                    
                     <v-card outlined>
                     <v-card-text class="pa-2 pb-3 pt-1">
-                        <v-row class="pa-0 ma-0">
-                       
+                        <v-row class="pa-0 ma-0" >
+                            <bit-input disabled auto-grow  label="监管银行名称" v-model="jianguan.dwqch"></bit-input>
                         </v-row>
                     </v-card-text>
                     </v-card>
 
                     <div class="bit-title">
-                        <bit-title title="买卖双方"></bit-title>
+                        <bit-title title="出让方"></bit-title>
                     </div>
                   
                     <v-card outlined>
                     <v-card-text class="pa-2 pb-3 pt-1">
                         <v-row class="pa-0 ma-0">
-                       
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow  label="姓名" v-model="churang.grqch"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow  label="证件名称" v-model="churang.zjlb"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow  label="证件号码" v-model="churang.zjhm"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow  label="电话号码" v-model="churang.lxdh"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow  label="微信号" v-model="churang.wxno"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                 <bit-input disabled auto-grow  label="联系地址" v-model="churang.dz"></bit-input>
+                            </v-col>
+                        </v-row>
+                    </v-card-text>
+                    </v-card>
+
+                     <div class="bit-title">
+                        <bit-title title="受让方"></bit-title>
+                    </div>
+                  
+                    <v-card outlined>
+                    <v-card-text class="pa-2 pb-3 pt-1">
+                        <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow  label="姓名" v-model="shourang.grqch"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow  label="证件名称" v-model="shourang.zjlb"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow  label="证件号码" v-model="shourang.zjhm"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow  label="电话号码" v-model="shourang.lxdh"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow  label="微信号" v-model="shourang.wxno"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                 <bit-input disabled auto-grow  label="联系地址" v-model="shourang.dz"></bit-input>
+                            </v-col>
                         </v-row>
                     </v-card-text>
                     </v-card>
                    
+                </v-tab-item>
+
+                <v-tab href="#tab_zijin"  key="tab_zijin" title="资金委托">
+					<span>资金委托</span>
+				</v-tab>
+                <v-tab-item :eager='showTabItem' value="tab_zijin" key="tab_zijin">
+                    <div class="bit-title">
+                        <bit-title title="资金委托"></bit-title>
+                    </div>
+                    <v-card outlined>
+                    <v-card-text class="pa-2 pb-3 pt-1">
+                        <v-row class="pa-0 ma-0">
+                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow  label="姓名" v-model="shourang.grqch"></bit-input>
+                            </v-col>
+                        </v-row>
+                    </v-card-text>
+                    </v-card>
                 </v-tab-item>
 
               
@@ -112,6 +250,7 @@ import btn from '@/components/modules/btn';
 import { formRules } from "@/common/validate-rules.js";
 import upLoad from '@/components/uploads/zjdata';
 import xuanfukuang from '@/components/XuanFuKuang/index.vue';
+
 export default {
     components: { btn,upLoad,xuanfukuang },
     name:'detail_clf_zijin',
@@ -159,13 +298,33 @@ export default {
             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             pianqu:[],
             zipianqu:[],
+
+            churang:{},
+            shourang:{},
+            jianguan:{},
         }
     },
     methods:{
         getdata(callback){
             this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 this.data = res
-                
+                this.data.jd_gr.forEach(item=>{
+                    if(item.dwlb=='存量房监管账户'){
+                        this.jianguan = item
+                        
+                    }
+                    if(item.grxx&&item.grxx.length>0){
+                            item.grxx.forEach(gr=>{
+                                
+                                if(gr.grlb=='出让方'){
+                                    this.churang = gr
+                                }
+                                if(gr.grlb=='受让方'){
+                                    this.shourang = gr
+                                }
+                            })
+                        }
+                })
                 if(callback){
                     callback()
                 }
@@ -206,23 +365,24 @@ export default {
         
          
          btnTypeFn(){
-            if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"&&this.grInfo.dwinfo.dwlb=='银行'){
-                this.btnType = {
+            if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
+                if(this.grInfo.dwinfo.dwlb=='银行'){
+                     this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns:[
                         {str: `提交管理部门`,
                         color: '#FF9652',
                         fn: async () =>{
-                             //验证附件是否上传完毕
-                            let fujianBoolean = await this.validatefile()
-                            if(!fujianBoolean){
-                                this.$message.error('附件未上传完成')
-                                this.tab = 'tab_fujian'
-                                return false
-                            }
+                            //  //验证附件是否上传完毕
+                            // let fujianBoolean = await this.validatefile()
+                            // if(!fujianBoolean){
+                            //     this.$message.error('附件未上传完成')
+                            //     this.tab = 'tab_fujian'
+                            //     return false
+                            // }
 
-                            this.$loading.show()
-                            await this.$api.saveData(this.data)
+                            // this.$loading.show()
+                            // await this.$api.saveData(this.data)
                             this.$loading.show()
                             this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                 await this.$loading.hide();
@@ -232,6 +392,29 @@ export default {
                         }
                         }
                     ]}
+                }else{
+                    this.btnType = {
+                    tip: `请确认以上信息,如实无误`,
+                    btns:[
+                        {
+                            str: `分享二维码给监管银行`,
+                            color: '#FF9652',
+                            fn: async () =>{
+                                let shareConfig={
+                                    config1: `前往存量房资金监管协议备案页面:`,
+                                    config2: '存量房资金监管协议备案',
+                                    config11: '业务编号:',
+                                    config22: this.$route.query.ywbh,
+                                    config3: `请银行单位使用APP应用扫描此二维码`
+                                }
+                                this.$bit.shareCodeFn(shareConfig, '/detail_clf_zijin', `ywbh=${this.$route.query.ywbh}ywxh=${this.ywxh}`,false)
+                            }
+                        }
+                    ],
+                    }
+                    
+                }
+               
             }
             this.$loading.hide()
             this.ifShow = false
