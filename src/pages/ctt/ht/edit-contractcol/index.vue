@@ -5,9 +5,14 @@
 			保存
 		</v-btn>
 
-		<v-btn v-if="isyl=='false'" @click="printHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_2"
+		<v-btn v-if="isyl=='false' && collb !='xtcns'" @click="printHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_2"
 		 color="green">
 			合同
+		</v-btn>
+		
+		<v-btn v-if="isyl=='false' && collb=='xtcns'" @click="printHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_2"
+		 color="green">
+			承诺书
 		</v-btn>
 
 		<v-btn v-if="isyl=='true'" @click="fanhuiHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_2"
