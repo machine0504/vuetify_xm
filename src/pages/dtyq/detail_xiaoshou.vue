@@ -813,7 +813,7 @@ export default {
 					return file.wjmc!='审核人员上传资料'
 				})
 				if(qitafile.wjmc=='审核人员上传资料'){
-					this.zjlbData.unshift(this.qitafile)
+					this.zjlbData.unshift(qitafile)
 				}
 
 				let Zxharr = []

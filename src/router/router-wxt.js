@@ -559,6 +559,15 @@ export default [
 			auth: true
 		}
 	},
+	//存量房资金监管业务业务
+	{
+		path: '/detail_clf_zijin',
+		name: 'detail_clf_zijin',
+		component: ( ) => import( '@/pages/detail/detail_clf_zijin' ),
+		meta: {
+			auth: true
+		}
+	},
 	//资金监管半路上车
 	{
 		path: '/list_zjjg_blsc',

@@ -177,7 +177,7 @@ export default {
 					this.$api.submitData({ hdxh: data.ywxh, ywbh: this.ywbh, yijian: this.$route.query.yjnr }).then(res=>{
 						this.$loading.hide();
 						this.$confirm('该业务流程已提交成功', [{ text: '知道了' ,onPress:()=>{
-							this.$router.push('/index')
+							this.$router.push('/yewuliucheng?ywxh='+data.ywxh)
 						}},]);
 					})
 				}

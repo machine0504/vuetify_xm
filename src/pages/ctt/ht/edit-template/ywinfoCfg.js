@@ -354,6 +354,13 @@ let htcolItems_lygclf= [
     {name:'双方约定其他事项',id:'htcol#ydqtsx'}
 ]
 
+let htcolItems_xtcns= [
+    {name:'商品房合同作废说明',id:'htcol#fwzfsm'},
+    {name:'房屋是否办理初始登记',id:'htcol#sfcsdj'},
+    {name:'房屋银行贷款情况说明',id:'htcol#fwyhdk'},
+    {name:'备注',id:'htcol#qtsm'}
+]
+
 let htcolItems_cqclf=[
     {name:'成交方式',id:'htcol#cjfs'},
     {name:'居间服务合同编号',id:'htcol#jjfwhtbh'},
@@ -685,6 +692,14 @@ let htcol_yaclf = [
     },
 ]
 
+let htnr_xtcns = [
+    {
+        name: '合同字段',
+        id: 'htcol',
+        children: htcolItems_xtcns,
+    },
+]
+
 let htcol_cqclf = [
     {
         name: '合同字段',
@@ -867,6 +882,10 @@ export const applyItems = (keyword) => {
                 && syq[syq.length-1].name!="合同字段"){
                 syq.push(...htcol_cqclf,)
             }
+			if(keyword.indexOf('承诺') !== -1 && window.baseConfig.versionType.indexOf('邢台') !== -1
+			    && syq[syq.length-1].name!="合同字段"){
+			    syq.push(...htnr_xtcns,)
+			}
             if(keyword.indexOf('商品现房买卖合同(已期房备案)') !== -1 && window.baseConfig.versionType.indexOf('铜陵') !== -1
                 && syq[syq.length-1].name!="老期房合同字段"){
                 syq.push(...oldqfhtzd_tl,)
@@ -1396,44 +1415,50 @@ let translateBaseData = (data,htlx) => {
         if(htcolResult.dkje!=""){
             htcolResult.dkjedx=digitUppercase(htcolResult.dkje)
         }
-    }else  if(window.baseConfig.versionType.indexOf('延安') !== -1){
+    }else  if(window.baseConfig.versionType.indexOf('盐城') !== -1){
+        if(htcolResult.zxdysx!=="转移登记"){
+            htcolResult.zxdysx=htcolResult.zxdyqtsx
+        }
         if(htcolResult.fklx=="一次性付款"){
             htcolResult.fklx="1"
         }else if(htcolResult.fklx=="分期付款"){
             htcolResult.fklx="2"
-        }else if(htcolResult.fklx=="按揭付款"){
+        }else if(htcolResult.fklx=="其他方式"){
             htcolResult.fklx="3"
         }
-        if(htcolResult.sfcdfs=="按政府规定各付各税"){
+        if(htcolResult.sfcdfs=="买方承担"){
             htcolResult.sfcdfs="1"
-        }else if(htcolResult.sfcdfs=="卖方承担全部税费"){
+        }else if(htcolResult.sfcdfs=="卖方承担"){
             htcolResult.sfcdfs="2"
-        }else if(htcolResult.sfcdfs=="买方承担全部税费"){
+        }else if(htcolResult.sfcdfs=="按法律规定各自承担"){
             htcolResult.sfcdfs="3"
         }else if(htcolResult.sfcdfs=="其他方式"){
             htcolResult.sfcdfs="4"
         }
-        if(htcolResult.jjfs=="按套计价"){
-            htcolResult.jjfs="1"
-        }else if(htcolResult.jjfs=="按建筑面积计价"){
-            htcolResult.jjfs="2"
+        if(htcolResult.sfygdj=="否"){
+            htcolResult.sfygdj="1"
+        }else if(htcolResult.sfygdj=="是"){
+            htcolResult.sfygdj="2"
         }
         if(htcolResult.zyjjfs=="向仲裁委员会申请仲裁解决"){
             htcolResult.zyjjfs="1"
-        }else if(htcolResult.zyjjfs=="其他争议解决方式"){
+        }else if(htcolResult.zyjjfs=="向房屋所在地人民法院诉讼"){
             htcolResult.zyjjfs="2"
         }
         if(htcolResult.dj!=""){
             htcolResult.djdx=digitUppercase(htcolResult.dj)
         }
-        if(htcolResult.jjfsdj!=""){
-            htcolResult.jjfsdjdx=digitUppercase(htcolResult.jjfsdj)
+        if(htcolResult.wk!=""){
+            htcolResult.wkdx=digitUppercase(htcolResult.wk)
         }
-        if(htcolResult.ycxfkje!=""){
-            htcolResult.ycxfkjedx=digitUppercase(htcolResult.ycxfkje)
+        if(htcolResult.ycxfkgfk!=""){
+            htcolResult.ycxfkgfkdx=digitUppercase(htcolResult.ycxfkgfk)
         }
         if(htcolResult.fqkzfje1!=""){
             htcolResult.fqkzfje1dx=digitUppercase(htcolResult.fqkzfje1)
+        }
+        if(htcolResult.fqkzfje2!=""){
+            htcolResult.fqkzfje2dx=digitUppercase(htcolResult.fqkzfje2)
         }
         if(htcolResult.sfkje!=""){
             htcolResult.sfkjedx=digitUppercase(htcolResult.sfkje)
@@ -1441,6 +1466,27 @@ let translateBaseData = (data,htlx) => {
         if(htcolResult.dkje!=""){
             htcolResult.dkjedx=digitUppercase(htcolResult.dkje)
         }
+    }else  if(window.baseConfig.versionType.indexOf('邢台') !== -1){
+        if(htcolResult.zfsm=="一式2份"){
+            htcolResult.zfsm="1"
+        }else if(htcolResult.zfsm=="一式3份"){
+            htcolResult.zfsm="2"
+        }else if(htcolResult.zfsm=="一式4份"){
+            htcolResult.zfsm="3"
+        }else if(htcolResult.zfsm=="一式5份"){
+            htcolResult.zfsm="4"
+        }
+        if(htcolResult.csdjsm=="已办理"){
+            htcolResult.csdjsm="1"
+        }else if(htcolResult.csdjsm=="未办理"){
+            htcolResult.csdjsm="2"
+        }
+        if(htcolResult.dkqk=="已结清"){
+            htcolResult.dkqk="1"
+        }else if(htcolResult.dkqk=="未办理"){
+            htcolResult.dkqk="2"
+        }
+       
     }else  if(window.baseConfig.versionType.indexOf('重庆') !== -1){
         if(htcolResult.cjfs!=""){
             if(htcolResult.cjfs=='自行成交'){

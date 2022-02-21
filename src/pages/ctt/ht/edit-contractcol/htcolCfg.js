@@ -57,6 +57,12 @@ let htnr_ycclf= {
 		wyjbl:{ycsjmc:'违约金比例',ycsjz:'一'},
 		ywdy:{ycsjmc:'有无抵押',ycsjz:''},
 }
+let htnr_xtcns= {
+        fwzfsm:{ycsjmc:'商品房合同作废说明',ycsjz:''},
+        sfcsdj:{ycsjmc:'房屋是否办理初始登记',ycsjz:''},
+        fwyhdk:{ycsjmc:'房屋银行贷款情况说明',ycsjz:''},
+        qtsm:{ycsjmc:'备注',ycsjz:''}, 
+}
 let htnr_yaclf= {
         ywdy:{ycsjmc:'是否存在抵押',ycsjz:''},
         qtsm:{ycsjmc:'其他说明',ycsjz:''},
@@ -156,5 +162,6 @@ export {
         htnr_lygclf,
 		htnr_ycclf,
 		htnr_yaclf,
-        htnr_cqclf
+        htnr_cqclf,
+		htnr_xtcns
 }
