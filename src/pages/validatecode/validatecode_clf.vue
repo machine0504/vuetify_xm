@@ -655,12 +655,12 @@ export default {
 														})
 													}
 													else{
-														if(this.$bit.deviceType!='PC'&&this.versionType.indexOf('重庆')!=-1){
-															//重庆移动端 
-															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy,this.signType=0,this.grType={sfyd,qllb,grlb}).then(async res1=>{})
-															})
-														}else{
+														// if(this.$bit.deviceType!='PC'&&this.versionType.indexOf('重庆')!=-1){
+														// 	//重庆移动端 
+														// 	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+														// 		await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy,this.signType=0,this.grType={sfyd,qllb,grlb}).then(async res1=>{})
+														// 	})
+														// }else{
 															await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
@@ -671,7 +671,7 @@ export default {
 																	})
 																})
 															})
-														}
+														// }
 													}
 												}	
 											}
@@ -712,12 +712,12 @@ export default {
 																})
 															}
 															else{
-																if(this.$bit.deviceType!='PC'&&this.versionType.indexOf('重庆')!=-1){
-																	//重庆移动端 
-																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																		await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy,this.signType=0,this.grType={sfyd,qllb,grlb}).then(async res1=>{})
-																	})
-																}else{
+																// if(this.$bit.deviceType!='PC'&&this.versionType.indexOf('重庆')!=-1){
+																// 	//重庆移动端 
+																// 	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																// 		await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy,this.signType=0,this.grType={sfyd,qllb,grlb}).then(async res1=>{})
+																// 	})
+																// }else{
 																	await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 																		await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																			await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
@@ -728,7 +728,7 @@ export default {
 																			})
 																		})
 																	})
-																}
+																// }
 															}
 														}	
 													}
@@ -781,13 +781,13 @@ export default {
 															})
 														}
 														else{
-															if(this.$bit.deviceType!='PC'&&this.versionType.indexOf('重庆')!=-1){
-																//重庆移动端 
-																await this.saveDataFn();
-																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																	await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy,this.signType=0,this.grType={sfyd,qllb,grlb}).then(async res1=>{})
-																})
-															}else{
+															// if(this.$bit.deviceType!='PC'&&this.versionType.indexOf('重庆')!=-1){
+															// 	//重庆移动端 
+															// 	await this.saveDataFn();
+															// 	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+															// 		await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy,this.signType=0,this.grType={sfyd,qllb,grlb}).then(async res1=>{})
+															// 	})
+															// }else{
 																await this.saveDataFn();
 																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
@@ -799,7 +799,7 @@ export default {
 																		})
 																	})
 																})
-															}
+															// }
 														}
 													}	
 												}
