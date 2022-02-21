@@ -28,9 +28,9 @@
 				disable-filtering
 				disable-sort
 				>
-                <template v-slot:item.btns="{  }">
+                <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
-					<v-btn v-if='isChongQing'    class="ml-1 l0" color="error" >
+					<v-btn @click="shenqing(item)"    class="ml-1 l0" color="error" >
 					    申请房源发布
 					<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
@@ -145,6 +145,10 @@
 
                 })
 			},
+
+            shenqing(item){
+
+            },
 		
 			
 		    
