@@ -5,6 +5,7 @@
             <v-card-text style='padding-top:20px'>
                 <v-form ref="submit_form" >
                     <bit-input
+                        v-if='showaccept'
                         auto-grow
                         label="请输入窗口指导意见"
                         v-model="yjnr"
@@ -33,9 +34,12 @@
             </v-card-text>
             <v-card-actions>
 					<v-spacer></v-spacer>
-					<v-btn  class='huituianniu' rounded @click='zhidao'
+					<v-btn  class='huituianniu' rounded @click='zhidao' :disabled='showaccept'
 					 >
 						窗口指导
+					</v-btn>
+                    <v-btn style='margin-left:30px' @click='enter'      class='xieshang' rounded >
+						协商调整价格
 					</v-btn>
                     <v-btn style='margin-left:30px'      class='tijiaoanniu' rounded @click="tijiao('未')">
 						不通过
@@ -50,7 +54,7 @@
 </template>
 
 <script>
-import qianziqianzhang from './qianzhang.js'
+
 import validateRules from '@/common/validate-rules'
 export default {
 
@@ -78,9 +82,15 @@ export default {
     watch:{
         async dialog(nval){
             if(this.dialog==true){
+                 this.showaccept = false
                 let date  = new Date()
                 let year = date.getFullYear()
-                
+                let ywlc = await  this.$http.get('/workflow/status/v2?ywbh='+this.ywbh)
+				ywlc.ywrz.forEach(item=>{
+                    if(item.hdmc == '窗口指导'){
+                       this.showaccept = true
+                    }
+                })
                 this.showdio = true
                 setTimeout(()=>{
                     this.inputfirst = year
@@ -88,10 +98,6 @@ export default {
                     this.cjjg = ''
                 },50)
                 this.yjnr = ''
-                
-               
-              
-              
             }
             
            
@@ -100,7 +106,7 @@ export default {
             if(this.showdio == true){
                  
             }else{
-                 this.$emit("cancel");
+                this.$emit("cancel");
             }
         },
         inputsecond(){
@@ -142,9 +148,15 @@ export default {
 
             data:null,
             htsxrq:null,
+
+            showaccept:false
         }
     },
     methods:{
+        enter(){
+           
+            this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: this.ywbh, ywxh: this.$route.query.ywxh })
+        },
         async tijiao(str){
           
             //this.inputfirst = this.inputfirst.replace(/(^\s*)|(\s*$)/g, "")
@@ -162,6 +174,16 @@ export default {
             if(this.htsxrq==''||this.htsxrq==null||this.htsxrq==undefined){
                 this.$message.error('请旋转会商日期')
                 return false
+            }
+
+            if(this.showaccept){
+                if(this.yjnr==''||this.yjnr==null||this.yjnr==undefined){
+                    this.$message.error('请将窗口指导意见填写完成')
+                    return false
+                }
+                let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+                await this.$http.post('/workflow/suspend',
+                      {ywbh:this.ywbh,hdxh:this.$route.query.ywxh,yijian:this.yjnr,bitsNumber:grInfo.grxh,zdybzmc:'窗口指导结束'})
             }
             this.$loading.show()
             let data =  await this.$api.queryDetailData({ywbh:this.ywbh})
@@ -207,7 +229,7 @@ export default {
         zhidao(){
             let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
             //参数分别是   业务编号   活动序号 意见内容  创建人序号  流程名称
-            this.$http.post('/workflow/suspend',{ywbh:this.ywbh,hdxh:21417,yijian:this.yjnr,bitsNumber:grInfo.grxh,zdybzmc:'窗口指导'}).then(res=>{
+            this.$http.post('/workflow/suspend',{ywbh:this.ywbh,hdxh:this.$route.query.ywxh,yijian:'',bitsNumber:grInfo.grxh,zdybzmc:'窗口指导'}).then(res=>{
                 this.$loading.hide()
                 this.$emit('newInfo')
                 this.$message.success('窗口意见填写成功')
@@ -249,6 +271,12 @@ export default {
 }
 .tijiaoanniu{
 	background:#1d87d1 !important;
+	border-color: #1d87d1 !important;
+	color:#fff;
+	border-radius: 3px;
+}
+.xieshang{
+	background: #fb8c00 !important;
 	border-color: #1d87d1 !important;
 	color:#fff;
 	border-radius: 3px;

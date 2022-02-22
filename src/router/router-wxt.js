@@ -274,7 +274,16 @@ export default [
 		meta: {
 			auth: true
 		}
-	},{
+	},
+	{
+		path: '/list_clf_fangyuan',
+		name: 'list_clf_fangyuan',
+		component: ( ) => import( '@/pages/list/list_clf_fangyuan' ),
+		meta: {
+			auth: true
+		}
+	},
+	{
 		path: '/list_staff',
 		name: 'list_staff',
 		component: ( ) => import( '@/pages/staff/list_staff' ),

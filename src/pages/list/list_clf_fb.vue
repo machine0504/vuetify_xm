@@ -294,6 +294,7 @@ export default {
 						objt.jd_ql.syq = []
 
 						nameArr.forEach((e,index)=>{
+							
 							let geren  = {
 								grqch: nameArr[index],
 								zjlb: '居民身份证',

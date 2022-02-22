@@ -194,7 +194,7 @@
 		</v-tabs>
 
 		<!-- 按钮 -->
-        <div v-if="ywdy.hddy.hdwzh == '首活动'">
+        <div v-if="ywdy.hddy.hdwzh == '首活动'||(ywxh==21417&&grInfo.dwinfo.dwlb=='住建/房管')">
             <bit-tip :tip="btnType.tip" center></bit-tip>
             <div class='btn-box'>
                 <v-btn v-for="(btn, index) in btnType.btns"  
@@ -396,6 +396,12 @@ export default {
                     this.canEdit = false;
                     this.ssqcanEdit = false
                 }
+                
+                if(this.ywxh=='21417'&&this.grInfo.dwinfo.dwlb=='住建/房管'){
+                    this.canEdit = true;
+                    //this.showTabItem = true
+                }
+                //添加价格会商二审可编辑
                 this.dtyqRt=await peizhi(res.ywdy.sjywmc)
                 if (callback) {
                     callback();
@@ -404,7 +410,7 @@ export default {
         },
         //获取动态页签
         getdayq(callback) {
-            
+
             this.$loading.show();
             this.$api.getDtyq({ ymly: this.dtyqRt }).then((res) => {
                 this.ymms = res.ymms
@@ -676,6 +682,26 @@ export default {
                         ]
                     }
                 }
+            }
+            if(this.ywxh=='21417'&&this.grInfo.dwinfo.dwlb=='住建/房管'){
+                 this.btnType = {
+                    tip: "请确认以上信息,如实无误!",
+                    backFn:'否',
+                    btns:[
+                    {
+                        str: `协商调整价格`,
+                        color: "#FF9652",
+                        fn: async () => {
+                            let zongdi = this.testNumberZongdi()
+                            if(zongdi=='错误'){
+                                return false
+                            }
+                            this.saveFnTwo()
+                        },
+                    },
+                   
+                ]
+            }
             }
             this.ifShow = false;
             this.$loading.hide()

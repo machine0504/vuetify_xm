@@ -58,8 +58,12 @@
 							<bit-input auto-grow label="项目坐落" v-model="item.xmzl" disabled></bit-input>
 						</v-col>
 
-						<v-col   v-if="isChongQing&&item.sjywmc=='进度勘察'" cols="12" sm="12" md="6" lg="4">
+						<v-col  v-if="isChongQing&&item.sjywmc=='进度勘察'" cols="12" sm="12" md="6" lg="4">
 							<bit-input  auto-grow label="申请勘察时间" v-model="item.kcsj" disabled></bit-input>
+						</v-col>
+
+						<v-col   v-if="isChongQing&&item.sjywmc=='价格会商'" cols="12" sm="12" md="6" lg="4">
+							<bit-input  auto-grow label="物业类型"  disabled></bit-input>
 						</v-col>
 						
 						
@@ -619,7 +623,7 @@
 				this.$bit.router.push('/detailys_zjghs', { ywbh: item.ywbh, ywxh: item.hddyxh });
 			} else if (item.llywmc.indexOf('现售许可') != -1) {
 				this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
-			} else if(item.llywmc.indexOf("房源发布")!=-1){
+			} else if(item.llywmc.indexOf("房源委托")!=-1){
 				if(item.zl==null){
 						await this.$loading.hide();
 					this.$bit.router.push('/apply_clf_fb', { ywbh: item.ywbh});
