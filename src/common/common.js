@@ -2700,102 +2700,140 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 		}
 	}
 	return new Promise( ( resolve, reject ) => {
-		//20210623提交前查询子账户  存量房
-		getXnzzh( ywbh, hddy, async ( ) => {
-			xgzcFn( ywbh, hddy, async ( ) => {
-				if ( modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' && hddy.sjywmc.indexOf( '注销' ) == -1 ) {
-					modulesData.jd_ql.syq.forEach( val => {
-						val.htsxrq = returnTodayFn( ).dateStr;
-					} )
-				}
-				await saveFn( modulesData, hddy, ywxh, ywbh ).then( async res => {
-					/*电子云签*/
-					if ( window.baseConfig.versionType.indexOf( '盐城' ) != -1 ) {
-						//调用张永胜接口获取业务签章状态-8.24
-						await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
-							ywbh: ywbh
-						} , {
-							bitload: false
-						}).then( async res => {
-							//判断此业务是否调用过电子签章弹窗 没调用过则res={}
-							//此业务不需要签章 直接提交
-							if ( res.ywsfxyqz == '否' || !res.ywsfxyqz ) {
-								await Vue.prototype.$api.submitData( {
-									hdxh: ywxh,
-									ywbh: ywbh,
-									yijian: '同意'
-								} ).then( res4 => {
-									resolve( res4 );
-								} ).catch( err => {
-									Vue.prototype.$loading.hide( );
-									reject( err );
-								} );
-							} else if ( res.ywsfxyqz == '是' ) {
-								//此业务已经签章完成
-								if ( res.ywsfyjqz == '是' ) {
-									await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {
+		sfczValidateFn(modulesData, hddy,async ()=>{
+			//20210623提交前查询子账户  存量房
+			getXnzzh( ywbh, hddy, async ( ) => {
+				xgzcFn( ywbh, hddy, async ( ) => {
+					if ( modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' && hddy.sjywmc.indexOf( '注销' ) == -1 ) {
+						modulesData.jd_ql.syq.forEach( val => {
+							val.htsxrq = returnTodayFn( ).dateStr;
+						} )
+					}
+					await saveFn( modulesData, hddy, ywxh, ywbh ).then( async res => {
+						/*电子云签*/
+						if ( window.baseConfig.versionType.indexOf( '盐城' ) != -1 ) {
+							//调用张永胜接口获取业务签章状态-8.24
+							await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
+								ywbh: ywbh
+							} , {
+								bitload: false
+							}).then( async res => {
+								//判断此业务是否调用过电子签章弹窗 没调用过则res={}
+								//此业务不需要签章 直接提交
+								if ( res.ywsfxyqz == '否' || !res.ywsfxyqz ) {
+									await Vue.prototype.$api.submitData( {
+										hdxh: ywxh,
 										ywbh: ywbh,
-									}, {
-										bitload: false
-									} ).then( async res1 => {
-										await Vue.prototype.$http.post( '/jgdzqz/tlbcdzqzflowid', {
+										yijian: '同意'
+									} ).then( res4 => {
+										resolve( res4 );
+									} ).catch( err => {
+										Vue.prototype.$loading.hide( );
+										reject( err );
+									} );
+								} else if ( res.ywsfxyqz == '是' ) {
+									//此业务已经签章完成
+									if ( res.ywsfyjqz == '是' ) {
+										await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {
 											ywbh: ywbh,
-											flowId: res1.flowId
 										}, {
 											bitload: false
-										} ).then( async res2 => {
-											//电子签章文件下载
-											await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {
+										} ).then( async res1 => {
+											await Vue.prototype.$http.post( '/jgdzqz/tlbcdzqzflowid', {
 												ywbh: ywbh,
+												flowId: res1.flowId
 											}, {
 												bitload: false
-											} ).then( async res3 => {
-												await Vue.prototype.$api.submitData( {
-													hdxh: ywxh,
+											} ).then( async res2 => {
+												//电子签章文件下载
+												await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {
 													ywbh: ywbh,
-													yijian: '同意'
-												} ).then( res4 => {
-													resolve( res4 );
-												} ).catch( err => {
-													Vue.prototype.$loading.hide( );
-													reject( err );
-												} );
+												}, {
+													bitload: false
+												} ).then( async res3 => {
+													await Vue.prototype.$api.submitData( {
+														hdxh: ywxh,
+														ywbh: ywbh,
+														yijian: '同意'
+													} ).then( res4 => {
+														resolve( res4 );
+													} ).catch( err => {
+														Vue.prototype.$loading.hide( );
+														reject( err );
+													} );
+												} )
 											} )
 										} )
-									} )
-								} else if ( res.ywsfyjqz == '否' ) {
-									//此业务暂未签章
-									Vue.prototype.$confirm( '请等待印章管理人员签章完成后再提交!', [ {
-										text: '知道了',
-										onPress: ( ) => {
-											Vue.prototype.$bit.router.replace( '/list_history' )
-										}
-									} ] )
+									} else if ( res.ywsfyjqz == '否' ) {
+										//此业务暂未签章
+										Vue.prototype.$confirm( '请等待印章管理人员签章完成后再提交!', [ {
+											text: '知道了',
+											onPress: ( ) => {
+												Vue.prototype.$bit.router.replace( '/list_history' )
+											}
+										} ] )
+									}
 								}
-							}
-						} )
-					} else {
-						await Vue.prototype.$api.submitData( {
-							hdxh: ywxh,
-							ywbh: ywbh,
-							yijian: '同意'
-						} ).then( res4 => {
-							resolve( res4 );
-						} ).catch( err => {
-							// if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb=='II测试服务器'){
-							// 	if(hddy.sjywmc.indexOf('现房买卖')!=-1||hddy.sjywmc.indexOf('期房买卖')!=-1){
-							// 		Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
-							// 	}
-							// }
-							Vue.prototype.$loading.hide( );
-							reject( err );
-						} );
-					}
-
+							} )
+						} else {
+							await Vue.prototype.$api.submitData( {
+								hdxh: ywxh,
+								ywbh: ywbh,
+								yijian: '同意'
+							} ).then( res4 => {
+								resolve( res4 );
+							} ).catch( err => {
+								// if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb=='II测试服务器'){
+								// 	if(hddy.sjywmc.indexOf('现房买卖')!=-1||hddy.sjywmc.indexOf('期房买卖')!=-1){
+								// 		Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
+								// 	}
+								// }
+								Vue.prototype.$loading.hide( );
+								reject( err );
+							} );
+						}
+				
+					} )
 				} )
 			} )
-		} )
+		})
 	} )
+}
+
+//20220222 所有权  将登  是否持证 验证
+//规则:一个人 必须是 “是”  多个人  要么都是  “是” 要么有且仅有一个是 "是"
+const sfczValidateFn = async (modulesData, hddy,callback)=>{
+	let returnValidate = false;
+	let ls_jd_gr = [];
+	let sCount = 0;
+	let fCount = 0;
+	if ( modulesData.jd_gr.length > 0 && hddy.hdczqllb == '所有权' && hddy.sjywmc.indexOf( '注销' ) == -1 ) {		
+		modulesData.jd_gr.forEach( val => {
+			if ( val.qllb == hddy.hdczqllb && ( val.grlb == '受让方' || val.grlb == '抵押权人' || val.grlb == '承租方' || val.grlb == '限制方' ) ) {
+				ls_jd_gr.push(val);
+			}
+		} )
+		ls_jd_gr.forEach(val=>{
+			if(val.sfcz=='是'){
+				sCount++;
+			}else{
+				fCount++;
+			}
+		})
+		if(sCount==ls_jd_gr.length||sCount==1){
+			returnValidate = true;
+		}else{
+			returnValidate = false;
+		}
+	}else{
+		returnValidate = true;
+	}
+	if(returnValidate){
+		if(callback){callback()}
+	}else{
+		Vue.prototype.$loading.hide( );
+		Vue.prototype.$confirm('是否持证人数不正确!',[{text:'知道了'}]);
+	}
 }
 
 //数据验证
