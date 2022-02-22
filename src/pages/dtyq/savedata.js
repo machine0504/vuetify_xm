@@ -124,7 +124,13 @@ export let queryInfo =(data,listdata)=>{
         }
      }
      
-      
+    //  listdata.forEach(yq =>{
+    //     yq.fzxxList.forEach(fz=>{
+    //         fz.ziduanList.forEach(ziduan=>{
+    //             console.log(ziduan.zdzwmc)
+    //         })
+    //     })
+    //  })
      //分别从那里取值
      listdata.forEach(yq => {
         if(yq.sm.suoshu=='jd_gr'){

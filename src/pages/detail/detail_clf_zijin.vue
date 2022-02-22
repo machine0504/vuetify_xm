@@ -201,18 +201,107 @@
                    
                 </v-tab-item>
 
-                <v-tab href="#tab_zijin"  key="tab_zijin" title="资金委托">
-					<span>资金委托</span>
+                <v-tab href="#tab_zijin"  key="tab_zijin" title="资金监管">
+					<span>资金监管</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_zijin" key="tab_zijin">
                     <div class="bit-title">
-                        <bit-title title="资金委托"></bit-title>
+                        <bit-title title="资金监管"></bit-title>
                     </div>
                     <v-card outlined>
                     <v-card-text class="pa-2 pb-3 pt-1">
-                        <v-row class="pa-0 ma-0">
+                        <v-row v-if='data.zjjg.jgxx&&data.zjjg.ydzhxx&&data.zjjg.jdzhxx' class="pa-0 ma-0">
                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="姓名" v-model="shourang.grqch"></bit-input>
+                                <bit-input disabled auto-grow  label="是否自愿接受资金托管" v-model="jianguantext"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-select
+                                    disabled
+                                    label="托管银行" 
+                                    v-model="data.zjjg.jgxx.dwxh"
+                                    :items="jgyhData"
+                                    itemText="dwqch"
+                                    itemValue="dwxh"
+                                    noDefault
+                                ></bit-select>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input
+                                 disabled
+                                auto-grow 
+                                uppercase
+                                label="托管金额" 
+                                suffix="元"
+                                v-model="data.zjjg.jgxx.cjjg"
+                            ></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input
+                                    disabled
+                                    label="托管子账号户名" 
+                                    v-model="data.zjjg.jgzhmc"
+                                    auto-grow
+                                ></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input
+                                    disabled
+                                    label="托管子账号" 
+                                    v-model="data.zjjg.jgzzh"
+                                    auto-grow
+                                ></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input
+                                    disabled
+                                    label="托管子账号余额" 
+                                    v-model="data.zjjg.zzhye"
+                                    auto-grow 
+                                    uppercase
+                                    suffix="元"
+                                ></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input
+                                    disabled
+                                    label='转出方开户名称'
+                                    v-model="data.zjjg.ydzhxx.grqch"
+                                ></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input
+                                    disabled
+                                    label='转出方开户银行'
+                                    v-model="data.zjjg.ydzhxx.khyh"
+                                ></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input
+                                    disabled
+                                    label='转出方银行账号'
+                                    v-model="data.zjjg.ydzhxx.yhzh"
+                                ></bit-input>
+                            </v-col>
+                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input
+                                    disabled
+                                    label='转入方开户名称'
+                                    v-model="data.zjjg.jdzhxx.grqch"
+                                ></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input
+                                    disabled
+                                    label='转入方开户银行'
+                                    v-model="data.zjjg.jdzhxx.khyh"
+                                ></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input
+                                    disabled
+                                    label='转入方银行账号'
+                                    v-model="data.zjjg.jdzhxx.yhzh"
+                                ></bit-input>
                             </v-col>
                         </v-row>
                     </v-card-text>
@@ -262,6 +351,7 @@ export default {
         this.getYwdy()
         this.getfujian()
         this.getConfirm()
+        this.getDwListByDwlb()
         this.$loading.show()
 
         this.getdata(()=>{
@@ -302,6 +392,10 @@ export default {
             churang:{},
             shourang:{},
             jianguan:{},
+
+            jianguantext:"自愿接受资金托管",
+
+            jgyhData:[],
         }
     },
     methods:{
@@ -336,6 +430,13 @@ export default {
 
             })
         },
+
+        //获取资金托管银行
+		     getDwListByDwlb(){
+			 this.$api.getDwListByDwlb({dwlb:'监管银行'}).then(async res=>{
+				this.jgyhData = [{dwqch:'请选择托管银行',khyh:'请选择托管银行',dwxh:''},...res];
+			})
+		},
         getfujian(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
                 this.zjlbData =  res.total
@@ -366,7 +467,7 @@ export default {
          
          btnTypeFn(){
             if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
-                if(this.grInfo.dwinfo.dwlb=='银行'){
+                if(this.grInfo.dwinfo.dwlb=='有房家庭'&&this.data.zjr.length<=0){
                      this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns:[
@@ -392,27 +493,34 @@ export default {
                         }
                         }
                     ]}
-                }else{
+                }
+
+                if(this.grInfo.dwinfo.dwlb=='经纪企业'&& this.data.zjr.length>0){
                     this.btnType = {
-                    tip: `请确认以上信息,如实无误`,
+                    tip: `请确认以上信息,如实无误!`,
                     btns:[
-                        {
-                            str: `分享二维码给监管银行`,
-                            color: '#FF9652',
-                            fn: async () =>{
-                                let shareConfig={
-                                    config1: `前往存量房资金监管协议备案页面:`,
-                                    config2: '存量房资金监管协议备案',
-                                    config11: '业务编号:',
-                                    config22: this.$route.query.ywbh,
-                                    config3: `请银行单位使用APP应用扫描此二维码`
-                                }
-                                this.$bit.shareCodeFn(shareConfig, '/detail_clf_zijin', `ywbh=${this.$route.query.ywbh}ywxh=${this.ywxh}`,false)
-                            }
+                        {str: `提交管理部门`,
+                        color: '#FF9652',
+                        fn: async () =>{
+                            //  //验证附件是否上传完毕
+                            // let fujianBoolean = await this.validatefile()
+                            // if(!fujianBoolean){
+                            //     this.$message.error('附件未上传完成')
+                            //     this.tab = 'tab_fujian'
+                            //     return false
+                            // }
+
+                            // this.$loading.show()
+                            // await this.$api.saveData(this.data)
+                            this.$loading.show()
+                            this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                await this.$loading.hide();
+                                await this.$message.success("成功!");
+                                this.$bit.router.replace("/index");
+                            })
                         }
-                    ],
-                    }
-                    
+                        }
+                    ]}
                 }
                
             }

@@ -5,7 +5,7 @@
             <v-card-text style='padding-top:20px'>
                 <v-form ref="submit_form" >
                     <bit-input
-                        v-if='showaccept'
+                        v-if='!showaccept'
                         auto-grow
                         label="请输入窗口指导意见"
                         v-model="yjnr"
@@ -30,6 +30,20 @@
                         <input ref='inputdivsecond' v-model="inputsecond" class='input-two' type='text'>
                         次重庆市商品住房上市项目行业自律会商会议,予与确认
                     </div>
+                    <div v-if='showimgbox' class='info-file'>
+                            <div class='img-show' v-for="(item,index) in imgSrcArr" :key="'img'+index">
+                                <img class='delete-img' src='../../assets/delete.png' @click='deleteImg($event,item)' />
+                                <img class='show-img-item'  :src='item.zjlj' />
+                            </div>
+                            <div class='input' >
+                                <label for='shuju'></label>
+                                <input  @change="uploadFile1($event)" type="file" id="shuju"
+                                    accept="image/*" 
+                                    />
+                            </div>
+                           
+                    </div>
+                    <div v-if='showimgbox' class='loudong-title'>价格自律会商申请表</div>
                 </v-form>
             </v-card-text>
             <v-card-actions>
@@ -82,9 +96,26 @@ export default {
     watch:{
         async dialog(nval){
             if(this.dialog==true){
-                 this.showaccept = false
+                this.showaccept = false
+                this.showimgbox = false
+                 this.imgSrcArr = []
+
                 let date  = new Date()
                 let year = date.getFullYear()
+               
+                let imgobj =  await this.$api.getZjList({ ywbh: this.ywbh })
+                imgobj.total.forEach(item=>{
+                    if(item.wjmc=='价格自律会商申请表'){
+                        this.imgSrcArr = item.uploadList
+                        this.shenqingxh =  item.wjxh
+                    }
+                })
+                this.$forceUpdate();
+
+                this.showimgbox = await this.$http.get('/validate/need?ywbh='+this.ywbh)
+                this.showimgbox = this.showimgbox.data
+                console.log(this.showimgbox)
+                
                 let ywlc = await  this.$http.get('/workflow/status/v2?ywbh='+this.ywbh)
 				ywlc.ywrz.forEach(item=>{
                     if(item.hdmc == '窗口指导'){
@@ -149,13 +180,18 @@ export default {
             data:null,
             htsxrq:null,
 
-            showaccept:false
+            showaccept:false,
+
+            imgSrcArr:[],
+            shenqingxh:"",
+
+            showimgbox:false,
         }
     },
     methods:{
         enter(){
-           
-            this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: this.ywbh, ywxh: this.$route.query.ywxh })
+            this.$loading.show()
+            this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: this.ywbh, ywxh: this.$route.query.ywxh, change:true})
         },
         async tijiao(str){
           
@@ -175,16 +211,14 @@ export default {
                 this.$message.error('请旋转会商日期')
                 return false
             }
-
-            if(this.showaccept){
-                if(this.yjnr==''||this.yjnr==null||this.yjnr==undefined){
-                    this.$message.error('请将窗口指导意见填写完成')
+            
+            if(this.showimgbox){
+                if(this.imgSrcArr.length<=0){
+                    this.$message.error('请上传价格自律会商申请表附件')
                     return false
                 }
-                let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-                await this.$http.post('/workflow/suspend',
-                      {ywbh:this.ywbh,hdxh:this.$route.query.ywxh,yijian:this.yjnr,bitsNumber:grInfo.grxh,zdybzmc:'窗口指导结束'})
             }
+            
             this.$loading.show()
             let data =  await this.$api.queryDetailData({ywbh:this.ywbh})
             data.jd_ql.syq[0].cjjg = this.cjjg
@@ -200,9 +234,11 @@ export default {
             }
             
             this.$api.submitData({hdxh:this.$route.query.ywxh,ywbh:this.ywbh,yijian:tyyjnr}).then(res=>{
+               
                 this.$message.success('审核成功')
                 this.showdio = false
                 this.$loading.show()
+                this.$http.get('/validate/delete?ywbh='+this.ywbh)
                 this.$emit('newInfo')
             })
 						
@@ -227,13 +263,67 @@ export default {
         },
 
         zhidao(){
+            if(this.showaccept){
+                if(this.yjnr==''||this.yjnr==null||this.yjnr==undefined){
+                    this.$message.error('请将窗口指导意见填写完成')
+                    return false
+                }
+            }
             let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
             //参数分别是   业务编号   活动序号 意见内容  创建人序号  流程名称
-            this.$http.post('/workflow/suspend',{ywbh:this.ywbh,hdxh:this.$route.query.ywxh,yijian:'',bitsNumber:grInfo.grxh,zdybzmc:'窗口指导'}).then(res=>{
+            this.$http.post('/workflow/suspend',{ywbh:this.ywbh,hdxh:this.$route.query.ywxh,yijian:this.yjnr,bitsNumber:grInfo.grxh,zdybzmc:'窗口指导'}).then(res=>{
                 this.$loading.hide()
                 this.$emit('newInfo')
-                this.$message.success('窗口意见填写成功')
+                this.$message.success('业务已进入窗口指导流程')
                 this.showdio = false
+            })
+        },
+
+        //删除上传的照片
+        deleteImg(e,item){
+            e.stopPropagation();
+            this.$http.get(`/file/delete?id=${item.wjxh}`).then(async( res) => {
+                  let imgobj =  await this.$api.getZjList({ ywbh: this.ywbh })
+                imgobj.total.forEach(item=>{
+                    if(item.wjmc=='价格自律会商申请表'){
+                        this.imgSrcArr = item.uploadList
+                        this.shenqingxh =  item.wjxh
+                    }
+                })
+            });
+        },
+
+        uploadFile1(e){
+            
+            let file = e.target.files;
+            file.forEach(file=>{
+                let reader = new FileReader();
+                reader.readAsDataURL(file);
+                const that = this;
+                reader.onload =  function (){
+                    let valueUrl = this.result;
+                    that.$http
+                    .post("/file/upload", {
+                    imgdata:valueUrl.split('base64,')[1],
+                    sjly: "现场拍摄",
+                    ywbh: that.ywbh,
+                    zjmc: "价格自律会商申请表",
+                    zjxh: that.shenqingxh
+                    }).then(res=>{
+                        that.$loading.show()
+                        that.$api.getZjList({ ywbh: that.ywbh }).then((res) => {
+                            that.$loading.hide()
+                            res.total.forEach(item=>{
+                                if(item.wjmc=='价格自律会商申请表'){
+                                    that.imgSrcArr = []
+                                    that.imgSrcArr = item.uploadList
+                                }
+                            })
+                            that.$previewRefresh();
+                            that.$forceUpdate();
+                        });
+                    })
+                }
             })
         },
         
@@ -281,4 +371,62 @@ export default {
 	color:#fff;
 	border-radius: 3px;
 }
+
+ .info-file{
+                padding: 12px;
+                min-height: 126px;
+                box-sizing: border-box;
+                position: relative;
+                display: flex;
+                flex-wrap: wrap;
+                .img-show{
+                    width: 102px;
+                    height: 102px;
+                    margin-right: 10px;
+                    margin-top: 10px;
+                    position: relative;
+                    .show-img-item{
+                        width: 100%;
+                        height: 100%;
+                    }
+                  
+                }
+                .input{
+            
+                    width: 102px;
+                    height: 102px;
+                    background: none;
+                    cursor: pointer;
+                    background: url('../../assets/add.png');
+                    background-size:100% 100% ;
+                    border: 1px dashed #8a8a8a;
+                    box-sizing: border-box;
+                    border-radius: 10px;
+                     margin-top: 10px;
+                    input{
+                        display: none;
+                    }
+                    label{
+                        display: inline-block;
+                        width: 100%;
+                        height: 100%;
+                        cursor: pointer;
+                    }
+                }
+              
+            }
+.delete-img{
+    position: absolute;
+    top:0px;
+    right: 0px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+.loudong-title{
+    margin-left: 10px;
+    font-size: 18px;
+}
+
+
 </style>

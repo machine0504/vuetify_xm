@@ -167,6 +167,9 @@
 												<bit-input disabled auto-grow label="不动产单元号" v-model='budongchan.hdjdydm'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="不动产权证号" ></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="坐落" v-model='budongchan.zl'></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -224,9 +227,9 @@
 				</v-tab-item>
 			</template>
              <!-- 房源发布 -->
-			  <template>
-				<v-tab href="#tab_fangyuan" key="tab_fangyuan" title="房源发布">
-					<span>房源发布</span>
+			  <!-- <template>
+				<v-tab href="#tab_fangyuan" key="tab_fangyuan" title="房源委托">
+					<span>房源委托</span>
 					<span class="bit-hidden">{{initTabFn(`tab_fangyuan`)}}</span>
 				</v-tab>
 				<v-tab-item value="tab_fangyuan" key="tab_fangyuan">
@@ -269,7 +272,7 @@
 					</div>
 					</div>
 				</v-tab-item>
-			</template>
+			</template> -->
 
 			<!-- 委托协议 -->
 			<template  v-for="(ht, index) in ht">
@@ -630,7 +633,7 @@ export default {
 											// 	return false
 											// }
 										//await this.$bit.bitFaceSignUpload(this.$route.query.ywbh,this.ywdy.hddy)
-										this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'准所有权', grlb:'出让方'}).then(res=>{
+										this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(res=>{
 											this.$message.success('授权房源发布成功')
 											this.$router.push('/index')
 										})
