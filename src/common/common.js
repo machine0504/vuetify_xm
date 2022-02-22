@@ -2764,6 +2764,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 										} )
 									} )
 								} else if ( res.ywsfyjqz == '否' ) {
+									Vue.prototype.$loading.hide( );
 									//此业务暂未签章
 									Vue.prototype.$confirm( '请等待印章管理人员签章完成后再提交!', [ {
 										text: '知道了',
