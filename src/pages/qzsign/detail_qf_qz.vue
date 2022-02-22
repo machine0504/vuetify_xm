@@ -519,6 +519,7 @@ export default {
                         fn: async () => {
                             var tyshxydm = JSON.parse(localStorage.getItem("_userinfo")).dwinfo.zjhm;
                             var ret = gxcaPKI.signPkcs1("jsgxca", 1);
+							console.log(84,ret)
                             if (ret.code == "0") {
                               //CA公司 7.26修改
                               var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1111");
