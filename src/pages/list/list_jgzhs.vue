@@ -74,7 +74,7 @@
 			searchData:"",
 	        resultRefH:0,
 			headers:[
-                { text: '业务编号 ', align: 'center', value: 'ywbh' },
+                { text: '未通过会商业务编号 ', align: 'center', value: 'ywbh' },
                 { text: '用地规划项目名称', align: 'center', value: 'project' },
                 { text: '宗地不动产登记坐落', align: 'center', value: 'location' },
                 { text: '规划幢号', align: 'center', value: 'lhs' },

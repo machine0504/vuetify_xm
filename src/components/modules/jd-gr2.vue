@@ -155,12 +155,12 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input
 													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
-													:disabled="!canEdit(gr)" 
+													:disabled="!canEdit(gr,'lxdh')" 
 													:required="canEdit(gr)&&isStaff!='是'"
 													auto-grow 
 													label="电话号码" 
 													v-model="gr.lxdh"
-													:rules="(canEdit(gr)&&isStaff!='是')?formRules.NOEmpty:[]"
+													:rules="(canEdit(gr,'lxdh')&&isStaff!='是')?formRules.NOEmpty:[]"
 												></bit-input>
 												<bit-input 
 													v-else
@@ -173,7 +173,7 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
 												<bit-input
 													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
-													:disabled="!canEdit(gr)" 
+													:disabled="!canEdit(gr,'wxno')" 
 													auto-grow 
 													label="微信号" 
 													v-model="gr.wxno"
@@ -189,7 +189,7 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input
 													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
-													:disabled="!canEdit(gr)" 
+													:disabled="!canEdit(gr,'wxno')" 
 													auto-grow 
 													label="联系地址" 
 													v-model="gr.dz"
@@ -1015,11 +1015,19 @@ export default {
 		},
 		
 		//修改
-		canEdit(gr){
+		canEdit(gr,zd){
 			if(this.data.hd.type=='revoke'){
 				return false;
 			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-				return false;
+				if(zd&&(zd=='lxdh'||zd=='wxno')){
+					if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
+					  return true;
+					} else {
+					  return false;
+					}
+				}else{
+					return false;
+				}
 			}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 				if(this.confirm.dlr=='是'&&this.data.hd.hdwzh=='首活动'&&this.ywdy.hddy.hdczqllb=='所有权'){
 					return true;

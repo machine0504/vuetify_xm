@@ -263,12 +263,12 @@ export default {
         },
 
         zhidao(){
-            if(this.showaccept){
-                if(this.yjnr==''||this.yjnr==null||this.yjnr==undefined){
-                    this.$message.error('请将窗口指导意见填写完成')
-                    return false
-                }
+            
+            if(this.yjnr==''||this.yjnr==null||this.yjnr==undefined){
+                this.$message.error('请将窗口指导意见填写完成')
+                return false
             }
+            
             let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
             //参数分别是   业务编号   活动序号 意见内容  创建人序号  流程名称
             this.$http.post('/workflow/suspend',{ywbh:this.ywbh,hdxh:this.$route.query.ywxh,yijian:this.yjnr,bitsNumber:grInfo.grxh,zdybzmc:'窗口指导'}).then(res=>{
