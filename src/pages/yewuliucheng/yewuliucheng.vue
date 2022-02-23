@@ -266,6 +266,9 @@
 				{ywxh:21134,
 				addParentFileNum:['5688','5638'],
 				keyWord:'5688_批准人,5638_预售方案监管部门盖章,5688_批准人意见,5688_批准人日期'},
+				{ywxh:80039,
+				addParentFileNum:['5714'],
+				keyWord:'5714_重庆市中心城区商品住房销售价格自律会商确认表,5714_时间盖章'},
 			],
 
 			//进度流程
@@ -544,13 +547,13 @@
 			this.showyushoufangan = true
 			return false
 		}
-		if(this.ywxh=='21417'){
+		if(this.ywxh=='21417'||this.ywxh=='80038'){
 			this.showsubmitjghsgd = true
 			return false
 		}
 
         //这里是重庆特殊的提交方案  判断签名签字是否完成 没完成则显示签名/签章按钮
-	    if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'||this.ywxh=='21418'){
+	    if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'||this.ywxh=='21418'||this.ywxh=='80039'){
 			this.$loading.show()
 		    let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh})
             //先判断是否签章签字完成
@@ -564,6 +567,15 @@
 				let ywlc = await  this.$http.get('/workflow/status/v2?ywbh='+item.ywbh)
 				let ershen =  ywlc.ywrz.filter(item=>{
                     return item.hdmc == '二审'
+                })
+				if(ershen[0].yjnr.indexOf('未通过')!=-1){
+					 this.ShowTiJiao = true
+				}
+			}
+			if(this.ywxh=='80039'){
+				let ywlc = await  this.$http.get('/workflow/status/v2?ywbh='+item.ywbh)
+				let ershen =  ywlc.ywrz.filter(item=>{
+                    return item.hdmc == '一审'
                 })
 				if(ershen[0].yjnr.indexOf('未通过')!=-1){
 					 this.ShowTiJiao = true

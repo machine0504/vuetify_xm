@@ -10,7 +10,7 @@
                             label="请输入意见内容"
                             v-model="yjnr"
                         ></bit-input>
-                        <bit-select label="开工、竣工是否违约情况"  :noDefault='true' :items="$selectList.boolean" item-text="dickey" item-value="dickey" v-model="kgjgwyqk"></bit-select>
+                        <bit-select label="开工、竣工是否违约情况"  :noDefault='true' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue" v-model="kgjgwyqk"></bit-select>
                         <bit-input
                             auto-grow
                             :rules="validateRules.NOEmpty"
@@ -35,7 +35,7 @@
                         ></bit-date>
                         
                         <bit-select 
-                        label="是否为首次申报价格会商"  
+                        label="同物业形态是否为首次申报价格会商"  
                           :noDefault='true'
                           :items="$selectList.boolean"  
                           item-text="dickey" 
@@ -45,21 +45,21 @@
                             v-if='sjly==0'
                             auto-grow
                             :rules="validateRules.NOEmpty"
-                            label="上期备案建面单价"
+                            label="同物业形态上期备案建面单价"
                             v-model="sqbajmdj"
                         ></bit-input>
                         <bit-input
                             v-if='sjly==0'
                             auto-grow
                             :rules="validateRules.NOEmpty"
-                            label="上期网签建面单价"
+                            label="同物业形态上期网签建面单价"
                             v-model="sqwqjmdj"
                         ></bit-input>
                           <bit-date
                             v-if='sjly==0'
                             auto-grow
                             :rules="validateRules.NOEmpty"
-                            label="上期定价时间"
+                            label="同物业形态上期定价时间"
                             v-model="sqdjsj"
                             date 
                             :today="false"
@@ -68,7 +68,7 @@
                              v-if='sjly==0'
                             auto-grow
                             :rules="validateRules.NOEmpty"
-                            label="已批预售面积"
+                            label="同物业形态已批预售面积"
                             v-model="ypysmj"
                             suffix="㎡"
                         ></bit-input>

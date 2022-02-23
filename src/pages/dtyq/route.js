@@ -7,7 +7,7 @@ async function peizhi(sjywmc){
         else if(sjywmc.indexOf('单位管理')!=-1){
             return 'detail_dtyq_dwgl'
         }
-        else if(sjywmc.indexOf('价格会商')!=-1){
+        else if(sjywmc.indexOf('价格会商')!=-1||sjywmc.indexOf('价格再会商')!=-1){
             return 'detail_dtyq_jghs'
         }
         else if(sjywmc.indexOf('进度勘察')!=-1){

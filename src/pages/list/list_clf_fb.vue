@@ -310,7 +310,8 @@ export default {
 								grqch: nameArr[index],
 								qljsrq: syqobj.qljsrq,
 								qlqsrq:syqobj.qlqsrq,
-								zjhm:idArr[index]
+								zjhm:idArr[index],
+								yjnr:syqobj.yjnr,
 							}
 							objt.jd_ql.syq.push(qlobj)
 					    })

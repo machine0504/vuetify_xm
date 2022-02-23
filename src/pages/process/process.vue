@@ -78,7 +78,7 @@
 												<div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
 												<div class="sj">完成时间: {{ lc.wcsj }}</div>
 												<!-- 重庆要求不展示正向流程 马玉洁 -->
-												<div class="sj" v-if="lc.yjnr&&(!isChongQing||lc.ywxh==21417)">
+												<div class="sj" v-if="lc.yjnr&&(!isChongQing||lc.ywxh==21417||lc.ywxh==80038)">
 													<span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
 														<span class="yjnr-span-l">意见内容: </span>
 														<span class="yjnr-span-r">
@@ -750,7 +750,7 @@ export default {
 				if (window.baseConfig.versionType.indexOf('重庆') !=-1){
 					//价格会商去掉前面的特殊标记
 					this.processData.forEach(item=>{
-						if(item.hdmc=='二审'&&item.ywxh=='21417'){
+						if((item.hdmc=='二审'&&item.ywxh=='21417')||(item.ywxh=='80038'&&item.hdmc=='一审')){
 							item.yjnr.forEach((yj,index)=>{
                                if(yj.split('-').length>0){
 								   item.yjnr[index] = yj.split('-')[1]

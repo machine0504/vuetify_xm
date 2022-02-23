@@ -151,7 +151,7 @@
 												 <bit-select
 													required
 													label="争议解决方式"
-													:items="zhengyi" item-text="text" item-value="value"
+													:items="zhengyi" v-model='saveObj.jd_ql.syq[0].yjnr'  item-text="text" item-value="value"
 												></bit-select>
 											</v-col>
 										</v-row>
@@ -265,6 +265,7 @@ export default {
 							    qlqsrq:null,
 							    qljsrq:null,
 							    cjjg:null,
+								yjnr:null,
 						    })
 					  }
 					  try{
