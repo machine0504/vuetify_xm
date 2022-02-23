@@ -1,6 +1,6 @@
 <template>
     <div>
-         <div class="bit-title"><bit-title title="政府审核信息"></bit-title></div>
+         <div class="bit-title"><bit-title title="价格自律信息"></bit-title></div>
          <v-card outlined>
             <v-card-text class="pa-2 pb-3 pt-1">
                 <v-row class="pa-0 ma-0">
@@ -40,12 +40,12 @@
                 </v-row>
             </v-card-text>
          </v-card>
-         <div class="bit-title"><bit-title title="政府审核意见"></bit-title></div>
+         <div class="bit-title"><bit-title title="价格自律意见"></bit-title></div>
          <v-card outlined>
             <v-card-text class="pa-2 pb-3 pt-1">
                 <v-row class="pa-0 ma-0">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input label="一审意见" disabled    v-model="yishen"></bit-input>
+                        <bit-input auto-grow label="一审意见" disabled    v-model="yishen"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input auto-grow disabled label="二审意见" v-model="ershen" ></bit-input>

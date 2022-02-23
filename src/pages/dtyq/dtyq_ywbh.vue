@@ -171,7 +171,7 @@
                              </div>
                         </div>
                         <!-- 添加仅让政府看到的信息 -->
-                        <jiagehuishang  v-if="yq.yqbt=='价格申报'&&grInfo.dwinfo.dwlb=='住建/房管'&&ymms=='价格会商'&&ywdy.hddy.hdwzh != '首活动'" 
+                        <jiagehuishang  v-if="yq.yqbt=='价格申报'&&(grInfo.dwinfo.dwlb=='住建/房管'||grInfo.dwinfo.dwlb=='房地产协会')&&ymms=='价格会商'&&ywdy.hddy.hdwzh != '首活动'" 
                                     :sjywmc='ywdy.hddy.sjywmc' :pricHistory='pricHistory'    :yishen='yishenyijian' :ershen='ershenyijian'  :ywdata='data'></jiagehuishang>
 					</div>
                     <!-- 附件展示框 -->
@@ -194,7 +194,7 @@
 		</v-tabs>
 
 		<!-- 按钮 -->
-        <div v-if="ywdy.hddy.hdwzh == '首活动'||((ywxh==21417||ywxh==80038)&&grInfo.dwinfo.dwlb=='住建/房管')">
+        <div v-if="ywdy.hddy.hdwzh == '首活动'||((ywxh==21417||ywxh==80038)&&(grInfo.dwinfo.dwlb=='住建/房管'||grInfo.dwinfo.dwlb=='房地产协会'))">
             <bit-tip :tip="btnType.tip" center></bit-tip>
             <div class='btn-box'>
                 <v-btn v-for="(btn, index) in btnType.btns"  
@@ -397,7 +397,7 @@ export default {
                     this.ssqcanEdit = false
                 }
                 
-                if((this.ywxh=='21417'||this.ywxh=='80038')&&this.grInfo.dwinfo.dwlb=='住建/房管'&&this.$route.query.change){
+                if((this.ywxh=='21417'||this.ywxh=='80038')&&(this.grInfo.dwinfo.dwlb=='住建/房管'||this.grInfo.dwinfo.dwlb=='房地产协会')&&this.$route.query.change){
                     this.canEdit = true;
                     //this.showTabItem = true
                 }
@@ -685,7 +685,7 @@ export default {
                 }
             }
             }else{
-                if((this.ywxh=='21417'||this.ywxh=='80038')&&this.grInfo.dwinfo.dwlb=='住建/房管'&&this.$route.query.change){
+                if((this.ywxh=='21417'||this.ywxh=='80038')&&(this.grInfo.dwinfo.dwlb=='住建/房管'||this.grInfo.dwinfo.dwlb=='房地产协会')&&this.$route.query.change){
                     this.btnType = {
                         tip: "请确认以上信息,如实无误!",
                         backFn:'否',
