@@ -231,7 +231,7 @@ export default {
 		return {
 		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
 		isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
-		isLyg:window.baseConfig.versionType.indexOf('连云港')!=-1,
+		isLyg:false,
 		hiddenLoad:false,
 			//导航抽屉
 	  drawer:false,
@@ -296,6 +296,11 @@ export default {
 	},
 	async created() {
 		// await this.load();
+		if(window.baseConfig.versionType.indexOf('连云港')!=-1){
+			this.isLyg=true
+		}else{
+			this.isLyg=false
+		}
 	},
 	watch:{
 		dqCity(nval){
