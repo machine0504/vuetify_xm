@@ -238,7 +238,7 @@ export default {
                 this.$message.success('审核成功')
                 this.showdio = false
                 this.$loading.show()
-                this.$http.get('/validate/delete?ywbh='+this.ywbh)
+                this.$http.get('/validate/delete/redis/temp?ywbh='+this.ywbh)
                 this.$emit('newInfo')
             })
 						

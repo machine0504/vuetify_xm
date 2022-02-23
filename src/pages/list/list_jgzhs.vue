@@ -160,14 +160,16 @@
                 jghsobj.ywbh = '';
                 jghsobj.ywxh = this.$route.query.ywxh;
                 jghsobj.hd.ywxlxh =  '80036';
+				jghsobj.businessInfo = {}
+				jghsobj.businessInfo.ssywbh = item.ywbh
                 this.$loading.show()
-				jghsobj.hd.ssywbh = item.ywbh
                 let zongdiobj = await this.$api.queryDetailData({ywbh:item.ywbh})
                 this.$loading.show()
                 jghsobj.hd.sjly = zongdiobj.hd.sjly
                 jghsobj.jd_gr  =  zongdiobj.jd_gr
                 jghsobj.jd_f  =  zongdiobj.jd_f
                 jghsobj.jd_ql  =  zongdiobj.jd_ql
+				
                  this.$api.saveData(jghsobj).then(async res => {
                     this.ywbh = res;
                     this.$loading.show();

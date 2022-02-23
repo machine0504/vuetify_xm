@@ -271,7 +271,16 @@ export let queryInfo =(data,listdata)=>{
                 }
                 if(fz.sm.suoshu=='zhlist'){
                     fz.ziduanList.forEach(ziduan=>{
-                        ziduan.modelVal = data.jd_f.zhlist[number][ziduan.zdywmc]
+                        if(ziduan.zdzwmc=='已建地上层数'||ziduan.zdzwmc=='已建地下层数'){
+                            if(data.jd_f.zhlist[number].zh1bhjl){
+                                ziduan.modelVal =  data.jd_f.zhlist[number].zh1bhjl[ziduan.zdywmc]
+                            }else{
+                                ziduan.modelVal = ''
+                            }
+                        }else{
+                            ziduan.modelVal = data.jd_f.zhlist[number][ziduan.zdywmc]
+                        }
+                        
                     })
                     fz.zhdjdydm = data.jd_f.zhlist[number].zhdjdydm
                     number= number+1
@@ -508,7 +517,19 @@ export let saveInfo = (data,listdata)=>{
                     fz.ziduanList.forEach(ziduan=>{
                         data.jd_f.zhlist.forEach(zh=>{
                             if(zh.zhdjdydm==fz.zhdjdydm){
-                                zh[ziduan.zdywmc] = ziduan.modelVal
+                                if(ziduan.zdzwmc=='已建地上层数'||ziduan.zdzwmc=='已建地下层数'){
+                                    if(zh.zh1bhjl){
+                                        zh.zh1bhjl[ziduan.zdywmc] =  ziduan.modelVal
+                                    }else{
+                                        zh.zh1bhjl = {
+                                            ywbh:data.ywbh,
+                                            zxh:zh.zxh,
+                                        }
+                                        zh.zh1bhjl[ziduan.zdywmc] = ziduan.modelVal
+                                    }
+                                }else{
+                                    zh[ziduan.zdywmc] = ziduan.modelVal
+                                }
                             }
                         })
                     })

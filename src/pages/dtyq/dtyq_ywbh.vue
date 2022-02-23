@@ -194,7 +194,7 @@
 		</v-tabs>
 
 		<!-- 按钮 -->
-        <div v-if="ywdy.hddy.hdwzh == '首活动'||(ywxh==21417&&grInfo.dwinfo.dwlb=='住建/房管')">
+        <div v-if="ywdy.hddy.hdwzh == '首活动'||((ywxh==21417||ywxh==80038)&&grInfo.dwinfo.dwlb=='住建/房管')">
             <bit-tip :tip="btnType.tip" center></bit-tip>
             <div class='btn-box'>
                 <v-btn v-for="(btn, index) in btnType.btns"  
@@ -397,7 +397,7 @@ export default {
                     this.ssqcanEdit = false
                 }
                 
-                if(this.ywxh=='21417'&&this.grInfo.dwinfo.dwlb=='住建/房管'&&this.$route.query.change){
+                if((this.ywxh=='21417'||this.ywxh=='80038')&&this.grInfo.dwinfo.dwlb=='住建/房管'&&this.$route.query.change){
                     this.canEdit = true;
                     //this.showTabItem = true
                 }
@@ -630,7 +630,7 @@ export default {
                             str: `请等待文件签署完成`,
                             color: "#FF9652",
                             fn: async () => {
-                                 
+                                  this.submitFnNoSign();
                             },
                         },
                         ]
@@ -685,7 +685,7 @@ export default {
                 }
             }
             }else{
-                if(this.ywxh=='21417'&&this.grInfo.dwinfo.dwlb=='住建/房管'&&this.$route.query.change){
+                if((this.ywxh=='21417'||this.ywxh=='80038')&&this.grInfo.dwinfo.dwlb=='住建/房管'&&this.$route.query.change){
                     this.btnType = {
                         tip: "请确认以上信息,如实无误!",
                         backFn:'否',
