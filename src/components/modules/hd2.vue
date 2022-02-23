@@ -70,7 +70,7 @@
                   </template>
                   <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input :disabled="!zxyxCanEdit()" required auto-grow label="注销原因" v-model="data.jd_ql.syq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+                      <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="注销原因" v-model="data.jd_ql.syq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                     </v-col>
                   </template>
                 </template>
@@ -81,7 +81,7 @@
                   </v-col>
                   <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input :disabled="!zxyxCanEdit()" required auto-grow label="注销原因" v-model="data.jd_ql.dyq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+                      <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="注销原因" v-model="data.jd_ql.dyq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                     </v-col>
                   </template>
                 </template>
@@ -102,7 +102,7 @@
                     <bit-input :disabled="!canEdit()" required auto-grow label="限制原因" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                   </v-col>
                   <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input :disabled="!canEdit()" required auto-grow label="限制注销原因" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+                    <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="限制注销原因" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                   </v-col>
                 </template>
               </template>
@@ -241,7 +241,7 @@ export default {
       }
     },
     //注销原因是否可编辑
-    zxyxCanEdit() {
+    zxyyCanEdit() {
       if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
         return true;
       } else {
