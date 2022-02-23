@@ -173,10 +173,10 @@ export default {
                 if(ywbharr.length>0){
                     this.$loading.show()
                     let zxhstring = ''
-                    zxharr.forEach((item,index)=>{
+                    zhuanghao.forEach((item,index)=>{
                         console.log(item)
                         console.log(index)
-                        if(index==zxharr.length-1){
+                        if(index==zhuanghao.length-1){
                             zxhstring = zxhstring + item 
                         }else{
                             zxhstring = zxhstring + item +','
@@ -185,7 +185,8 @@ export default {
                     let isaccept = await this.$http.get('/v2/business/validate/canBeContinue?ids='+zxhstring)
                     this.$loading.show()
                     if(!isaccept.result){
-                        this.$confirm('申请的幢中,有在办业务或已通过价格会商业务的幢', [{ text: '知道了' ,onPress:()=>{}},]);
+                        this.$loading.hide()
+                        this.$confirm(`申请的幢中,有价格会商在办业务或办结业务,业务编号为${isaccept.ywbh.toString()}`, [{ text: '知道了' ,onPress:()=>{}},]);
                         return false
                     }
                     let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
