@@ -172,7 +172,7 @@
                         </div>
                         <!-- 添加仅让政府看到的信息 -->
                         <jiagehuishang  v-if="yq.yqbt=='价格申报'&&grInfo.dwinfo.dwlb=='住建/房管'&&ymms=='价格会商'&&ywdy.hddy.hdwzh != '首活动'" 
-                                    :pricHistory='pricHistory'    :yishen='yishenyijian' :ershen='ershenyijian'  :ywdata='data'></jiagehuishang>
+                                    :sjywmc='ywdy.hddy.sjywmc' :pricHistory='pricHistory'    :yishen='yishenyijian' :ershen='ershenyijian'  :ywdata='data'></jiagehuishang>
 					</div>
                     <!-- 附件展示框 -->
                      <div v-if="zjlbData.length>0&&yq.yqbt=='附件'" class="modules-content" >
@@ -194,7 +194,7 @@
 		</v-tabs>
 
 		<!-- 按钮 -->
-        <div v-if="ywdy.hddy.hdwzh == '首活动'||(ywxh==21417&&grInfo.dwinfo.dwlb=='住建/房管')">
+        <div v-if="ywdy.hddy.hdwzh == '首活动'||((ywxh==21417||ywxh==80038)&&grInfo.dwinfo.dwlb=='住建/房管')">
             <bit-tip :tip="btnType.tip" center></bit-tip>
             <div class='btn-box'>
                 <v-btn v-for="(btn, index) in btnType.btns"  
@@ -391,13 +391,13 @@ export default {
                     if(this.qianZhangObj.status=='1'||this.qianZhangObj.status=='2'){
                         this.canEdit = false;
                     }
-                    this.ssqcanEdit = !(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察')
+                    this.ssqcanEdit = !(this.ywdy.hddy.sjywmc=='价格再会商'||this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察')
                 } else {
                     this.canEdit = false;
                     this.ssqcanEdit = false
                 }
                 
-                if(this.ywxh=='21417'&&this.grInfo.dwinfo.dwlb=='住建/房管'){
+                if((this.ywxh=='21417'||this.ywxh=='80038')&&this.grInfo.dwinfo.dwlb=='住建/房管'&&this.$route.query.change){
                     this.canEdit = true;
                     //this.showTabItem = true
                 }
@@ -546,7 +546,8 @@ export default {
         },
         //按钮判断
         btnTypeFn() {
-            if(this.ymms=='项目管理'||this.ymms=='单位管理'){
+            if(this.ywdy.hddy.hdwzh == "首活动"){
+                if(this.ymms=='项目管理'||this.ymms=='单位管理'){
                 this.btnType = {
                 tip: "请确认以上信息,如实无误!",
                 backFn:'否',
@@ -629,7 +630,7 @@ export default {
                             str: `请等待文件签署完成`,
                             color: "#FF9652",
                             fn: async () => {
-                                
+                                  this.submitFnNoSign();
                             },
                         },
                         ]
@@ -683,26 +684,32 @@ export default {
                     }
                 }
             }
-            if(this.ywxh=='21417'&&this.grInfo.dwinfo.dwlb=='住建/房管'){
-                 this.btnType = {
-                    tip: "请确认以上信息,如实无误!",
-                    backFn:'否',
-                    btns:[
-                    {
-                        str: `协商调整价格`,
-                        color: "#FF9652",
-                        fn: async () => {
-                            let zongdi = this.testNumberZongdi()
-                            if(zongdi=='错误'){
-                                return false
-                            }
-                            this.saveFnTwo()
-                        },
-                    },
-                   
-                ]
+            }else{
+                if((this.ywxh=='21417'||this.ywxh=='80038')&&this.grInfo.dwinfo.dwlb=='住建/房管'&&this.$route.query.change){
+                    this.btnType = {
+                        tip: "请确认以上信息,如实无误!",
+                        backFn:'否',
+                            btns:[
+                            {
+                                str: `协商调整价格`,
+                                color: "#FF9652",
+                                fn: async () => {
+                                    let zongdi = this.testNumberZongdi()
+                                    if(zongdi=='错误'){
+                                        return false
+                                    }
+                                    
+                                    this.saveFnTwo()
+                                    this.$http.get('/validate/add/redis?ywbh='+this.ywbh)
+                                },
+                            },
+                        
+                        ]
+                    }
+                }
             }
-            }
+            
+            
             this.ifShow = false;
             this.$loading.hide()
             if( this.$store.state.appBar.routechange=='/pdf-view'){
@@ -820,7 +827,7 @@ export default {
             }
             
             //监听装配率
-            if(zd.zdzwmc=='装配率'&&(this.ywdy.hddy.sjywmc=='进度勘察'||this.ywdy.hddy.sjywmc=='价格会商')){
+            if(zd.zdzwmc=='装配率'&&(this.ywdy.hddy.sjywmc=='进度勘察'||this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='价格再会商')){
                 if($event>0){
                     this.addfujianFile('装配式建筑商品房项目证明材料')
                     this.addfujianFile('装配式建筑投资额证明材料（由开发企业、监理公司、装配材料供货商三方盖章）')
@@ -985,7 +992,7 @@ export default {
                     
                 }
             }
-            if(zd.zdzwmc=='海绵城市规划条件'&&this.ywdy.hddy.sjywmc=='价格会商'){
+            if(zd.zdzwmc=='海绵城市规划条件'&&(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='价格再会商')){
                 if(zd.modelVal=='1'){
                     this.addfujianFile('海绵城市、智慧小区、绿色生态小区等证明材料')
                 }else{
@@ -1012,7 +1019,7 @@ export default {
                     }
                 }
             }
-            if(zd.zdzwmc=='智慧小区等级'&&this.ywdy.hddy.sjywmc=='价格会商'){
+            if(zd.zdzwmc=='智慧小区等级'&&(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='价格再会商')){
                 if(zd.modelVal!='无'){
                     this.addfujianFile('海绵城市、智慧小区、绿色生态小区等证明材料')
                 }else{
@@ -1037,7 +1044,7 @@ export default {
                     }
                 }
             }
-            if(zd.zdzwmc=='是否为绿色生态小区'&&this.ywdy.hddy.sjywmc=='价格会商'){
+            if(zd.zdzwmc=='是否为绿色生态小区'&&(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='价格再会商')){
                 if(zd.modelVal=='1'){
                     this.addfujianFile('海绵城市、智慧小区、绿色生态小区等证明材料')
                 }else{
@@ -1086,7 +1093,7 @@ export default {
             if(this.ywdy.hddy.hdwzh == "首活动"||this.ywdy.hddy.sjywmc=='单位管理'){
                 //如果是进度勘察或者价格会商需要先调用接口查询是否在其他业务上传过相同数据
                 let fujian = []
-                if(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察'){
+                if(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='价格再会商'||this.ywdy.hddy.sjywmc=='进度勘察'){
                     let Zxharr = []
                     await this.data.jd_f.zhlist.forEach(item=>{
                         Zxharr.push(item.zxh+'')
@@ -1135,9 +1142,10 @@ export default {
                                         '数字化建造试点项目证明材料及试点楼栋清单',
                                         '三星级智慧工地证明材料及楼栋清单',
                                         '海绵城市、智慧小区、绿色生态小区等证明材料',
-                                        '楼栋图片（工作人员上传）'
+                                        '楼栋图片（工作人员上传）',
+                                        '价格自律会商申请表'
                                        ]
-                    if(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察'){
+                    if(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='价格再会商'||this.ywdy.hddy.sjywmc=='进度勘察'){
                         //再根据业务数据来进行一次筛选
                         if(this.data.jd_f.zhxqdj>0||this.data.jd_f.hmcsghtj=='是'||this.data.jd_f.xmsflsstxq=='是'){
                             ywshFilename.splice( ywshFilename.indexOf( '海绵城市、智慧小区、绿色生态小区等证明材料' ), 1 )

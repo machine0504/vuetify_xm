@@ -17,19 +17,19 @@
                         <bit-input auto-grow disabled label="同物业形态片区最高价的定价时间" v-model="ywdata.jd_f.zhlist[0].twyxtpqzgjdjsj" suffix="元/㎡"></bit-input>
                     </v-col>
                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-select label="是否为首次申报价格会商" disabled :items="$selectList.boolean"  item-text="dickey" item-value="dicvalue"   :noDefault='true'  v-model="ywdata.hd.sjly"></bit-select>
+                        <bit-select label="同物业形态是否为首次申报价格会商" disabled :items="$selectList.boolean"  item-text="dickey" item-value="dicvalue"   :noDefault='true'  v-model="ywdata.hd.sjly"></bit-select>
                     </v-col>
                     <v-col  v-if='ywdata.hd.sjly==0' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input  auto-grow  label="上期备案建面单价" disabled v-model="ywdata.jd_f.zhlist[0].sqbajmdj" suffix="元/㎡"></bit-input>
+                        <bit-input  auto-grow  label="同物业形态上期备案建面单价" disabled v-model="ywdata.jd_f.zhlist[0].sqbajmdj" suffix="元/㎡"></bit-input>
                     </v-col>
                     <v-col  v-if='ywdata.hd.sjly==0' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input auto-grow  label="上期网签建面单价" disabled v-model="ywdata.jd_f.zhlist[0].sqwqjmdj" suffix="元/㎡"></bit-input>
+                        <bit-input auto-grow  label="同物业形态上期网签建面单价" disabled v-model="ywdata.jd_f.zhlist[0].sqwqjmdj" suffix="元/㎡"></bit-input>
                     </v-col>
                     <v-col  v-if='ywdata.hd.sjly==0' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-date auto-grow  label="上期定价时间" disabled v-model="ywdata.jd_f.zhlist[0].sqdjsj" date :today="false"></bit-date>
+                        <bit-date auto-grow  label="同物业形态上期定价时间" disabled v-model="ywdata.jd_f.zhlist[0].sqdjsj" date :today="false"></bit-date>
                     </v-col>
                     <v-col  v-if='ywdata.hd.sjly==0' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input auto-grow  label="已批预售面积" disabled v-model="ywdata.jd_f.zhlist[0].ypysmj" ></bit-input>
+                        <bit-input auto-grow  label="同物业形态已批预售面积" disabled v-model="ywdata.jd_f.zhlist[0].ypysmj" ></bit-input>
                     </v-col>
                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input auto-grow disabled label="议定价格" v-model="ywdata.jd_ql.syq[0].cjjg" suffix="元/㎡"></bit-input>
@@ -53,8 +53,8 @@
                 </v-row>
             </v-card-text>
          </v-card>
-         <div class="bit-title"><bit-title title="幢历史价格"></bit-title></div>
-         <v-card outlined>
+         <div v-if="sjywmc!='价格会商'" class="bit-title"><bit-title title="幢历史价格"></bit-title></div>
+         <v-card v-if="sjywmc!='价格会商'" outlined>
             <v-card-text class="pa-2 pb-3 pt-1">
                 <v-row class="pa-0 ma-0">
                     <v-col v-for='item in pricHistory' :key='item.lh'  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -92,6 +92,12 @@ export default {
             type:Array,
             default:()=>{
 				return []
+			}
+        },
+        sjywmc:{
+            type:String,
+			default:()=>{
+				return ''
 			}
         }
        

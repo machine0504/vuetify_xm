@@ -151,7 +151,7 @@ export default {
            
         },
         async addnewJghs(){
-            
+             this.$loading.show()
             let jghsobj = {}
             jghsobj.hd={}
             jghsobj.ywbh = '';
@@ -172,8 +172,10 @@ export default {
                 })
                 if(ywbharr.length>0){
                     this.$loading.show()
-                    let zxhstring = 
+                    let zxhstring = ''
                     zxharr.forEach((item,index)=>{
+                        console.log(item)
+                        console.log(index)
                         if(index==zxharr.length-1){
                             zxhstring = zxhstring + item 
                         }else{
@@ -181,6 +183,7 @@ export default {
                         }
                     })
                     let isaccept = await this.$http.get('/v2/business/validate/canBeContinue?ids='+zxhstring)
+                    this.$loading.show()
                     if(!isaccept.result){
                         this.$confirm('申请的幢中,有在办业务或已通过价格会商业务的幢', [{ text: '知道了' ,onPress:()=>{}},]);
                         return false
@@ -190,7 +193,7 @@ export default {
                     jghsobj.jd_f  =  zongdiobj.jd_f
                     jghsobj.jd_ql  =  zongdiobj.jd_ql
                     jghsobj.jd_f.zhlist = []
-                    console.log(zhuanghao)
+                    this.$loading.show()
                     for(let i =0;i<ywbharr.length;i++){
                         let zhuangobj =  await this.$api.queryDetailData({ywbh:ywbharr[i]})
                         zhuangobj.jd_f.zhlist.forEach(zhuang=>{
@@ -199,6 +202,7 @@ export default {
                             }
                         })
                     }
+                    this.$loading.show()
                      this.$api.saveData(jghsobj).then(async res => {
                             this.ywbh = res;
                             this.$loading.show();
@@ -210,6 +214,7 @@ export default {
                     this.$message.error('请先选择对应宗地或宗地1')
                 }
             }else{
+                 this.$loading.hide()
                 this.$message.error('请先选择对应宗地或宗地')
             }
         },

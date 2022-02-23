@@ -219,10 +219,13 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'">
 												<bit-select
 													:disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit())"
+													:required="(!(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit()))"
+													noDefault
 													auto-grow 
 													label="是否持证" 
 													v-model="gr.sfcz" 
 													:items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" 
+													:rules="(!(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit()))?formRules.NOEmpty:[]"
 													itemValue="dicKey" 
 													itemText="dicValue"
 												></bit-select>
@@ -572,13 +575,17 @@ export default {
 			if(this.$refs.form_family_members_staff){
 				if(this.$refs.form_family_members_staff.length>0){
 					this.$refs.form_family_members_staff.forEach(val=>{
-						val.dealJtcyFn();
+						if(val.dealJtcyFn){
+							val.dealJtcyFn();
+						}
 					})
 				}
 			}else if(this.$refs.form_family_members){
 				if(this.$refs.form_family_members.length>0){
 					this.$refs.form_family_members.forEach(val=>{
-						val.dealJtcyFn();
+						if(val.dealJtcyFn){
+							val.dealJtcyFn();
+						}
 					})
 				}
 			}

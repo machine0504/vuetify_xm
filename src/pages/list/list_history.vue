@@ -127,7 +127,7 @@
 					<template v-if="item.sjywmc.indexOf('预售许可')!=-1">
 						<span>{{item.zzl}}</span>
 					</template>
-					<template v-else-if="item.sjywmc.indexOf('预售方案')!=-1||item.sjywmc.indexOf('项目管理')!=-1||item.sjywmc.indexOf('价格会商')!=-1||item.sjywmc.indexOf('进度勘察')!=-1">
+					<template v-else-if="item.sjywmc.indexOf('预售方案')!=-1||item.sjywmc.indexOf('项目管理')!=-1||item.sjywmc.indexOf('价格会商')!=-1||item.sjywmc.indexOf('价格再会商')!=-1||item.sjywmc.indexOf('进度勘察')!=-1">
                         <span style="margin-right:5px">{{item.zdzl}}</span>
 						<span v-if='item.ldhTmp&&item.ldhTmp.length>0' style="margin-right:5px" >{{item.ldhTmp.toString()}}</span>
 					</template>
@@ -332,7 +332,11 @@ export default {
 					}else if(item.sjywmc.indexOf('价格会商')!=-1){
 						    await this.$loading.hide()
 					        this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
-					}else if(item.sjywmc.indexOf('项目管理')!=-1){
+					}else if(item.sjywmc.indexOf('价格再会商')!=-1){
+						    await this.$loading.hide()
+					        this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					}
+					else if(item.sjywmc.indexOf('项目管理')!=-1){
 						    await this.$loading.hide()
 					        this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					}else if(item.sjywmc.indexOf('进度勘察')!=-1){
