@@ -271,6 +271,11 @@ export default [
 		component: ( ) => import( '@/pages/list/list_jgzhs.vue' ),
 	},
 	{
+		path: '/list_fileup',
+		name: 'list_fileup',
+		component: ( ) => import( '@/pages/list/list_fileup.vue' ),
+	},
+	{
 		path: '/list_jdck',
 		name: 'list_jdck',
 		component: ( ) => import( '@/pages/list/list_jdck.vue' ),
