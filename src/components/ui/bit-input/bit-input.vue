@@ -36,7 +36,12 @@
 			:maxlength="maxlength"
 			:type="type"
 			:data-cy="label=='业务编号'?'cy_ywbh':'ywbh'"
-		></v-textarea>
+		>
+			<template slot="append">
+				<slot name="bitappend"></slot>	
+			</template>
+				
+		</v-textarea>
 		<v-text-field
 			v-if="!autoGrow"
 			class="bit-input-com"
@@ -65,7 +70,11 @@
 			:maxlength="maxlength"
 			:type="type"
 			:data-cy="label=='业务编号'?'cy_ywbh':'ywbh'"
-		></v-text-field>
+		>
+		<template slot="append">
+			<slot name="bitappend"></slot>	
+		</template>
+		</v-text-field>
 	</div>
 </template>
 <script>

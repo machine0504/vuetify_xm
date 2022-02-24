@@ -368,6 +368,13 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	min-height: 0px;
 }
 
+.bit-search-input .bit-input-com.v-text-field .v-input__append-inner{
+	margin-top: 0;
+}
+.bit-search-input .bit-input-com.v-text-field > .v-input__control > .v-input__slot > .v-text-field__slot{
+	padding-bottom: 0;
+}
+
 /* bit-stepper */
 .bit-stepper .v-stepper__wrapper{
 	height: auto !important;
@@ -569,6 +576,13 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	letter-spacing: 0.5px !important;
 	margin-top: 2px !important;
 	margin-bottom: 2px !important;
+}
+.bit-btn-back .v-btn__content{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	color: #fff;
 }
 /* bit-jtcy-dialog */
 .bit-jtcy-dialog.v-dialog{

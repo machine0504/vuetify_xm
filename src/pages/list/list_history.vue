@@ -20,18 +20,17 @@
 				<div class="search-div">
 					<div class="r" v-if="pageSetData.searchArea.show">
 						<template>
-							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
-							<v-btn class="mb-1 ml-2 mt-1 search-btn" color="primary" @click="searchFn" style="position:fixed;top:68px;right:20px">
-								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
-								搜索
-							</v-btn>
-						</template>
-						<!-- <template>
-							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
-								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
-								搜索
-							</v-btn>
-						</template> -->
+							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input bit-search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label">
+								<template v-slot:bitappend>
+									<template>
+										<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
+											<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+											搜索
+										</v-btn>
+									</template>
+								</template>
+							</bit-input>
+						</template>	
 					</div>
 				</div>
 			</div>
