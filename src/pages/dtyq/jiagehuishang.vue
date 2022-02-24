@@ -47,7 +47,7 @@
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input auto-grow label="一审意见" disabled    v-model="yishen"></bit-input>
                     </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <v-col v-if="sjywmc=='价格会商'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input auto-grow disabled label="二审意见" v-model="ershen" ></bit-input>
                     </v-col>
                 </v-row>

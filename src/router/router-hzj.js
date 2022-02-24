@@ -271,6 +271,16 @@ export default [
 		component: ( ) => import( '@/pages/list/list_jgzhs.vue' ),
 	},
 	{
+		path: '/queryFileInfo',
+		name: 'list_fileup',
+		component: ( ) => import( '@/pages/list/list_fileup.vue' ),
+	},
+	{
+		path: '/queryCqHouse',
+		name: 'queryCqHouse',
+		component: ( ) => import( '@/pages/dtyq/queryCqHouse.vue' ),
+	},
+	{
 		path: '/list_jdck',
 		name: 'list_jdck',
 		component: ( ) => import( '@/pages/list/list_jdck.vue' ),

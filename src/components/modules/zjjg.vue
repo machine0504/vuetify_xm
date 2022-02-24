@@ -9,19 +9,14 @@
 			<v-btn v-if="zjjgxz" style="float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
 				预览
 			</v-btn>
-			<bit-select
-				:items="zyzjjg"
-				itemText="text"
-				itemValue="value"
-				label="是否自愿接受资金托管"
-				@change="zjjgChange"
-				:required="true"
-				noDefault
-				:disabled="!canEdit()"
-				:rules="formRules.NOEmpty"
-				v-model="zjjgxzData"
-				data-cy="zjjg_clf"
-			></bit-select>
+			<div style="margin-left:13px;color:#ff5252;font-weight:bold">是否自愿接受资金托管</div>
+			<v-radio-group v-model="firstval" @change="selectType(firstval)" :disabled="!canEdit()" dense style="margin-left:26px">
+				<v-radio :value="item.value" v-for="(item,i) in zyzjjg" :key="i" color="red">
+					<template v-slot:label>
+						<div><strong class="error--text">{{item.text}}</strong></div>
+					</template>
+				</v-radio>
+			</v-radio-group>
 			<template v-if="zjjgxz">
 				<div class="modules-content">
 					<v-card outlined>
@@ -52,7 +47,7 @@
 												label="托管金额" 
 												suffix="万元"
 												v-model="data.zjjg.jgxx.cjjg"
-												:rules="required?formRules.NOEmpty:[]"
+												:rules="formRules.NOEmpty"
 												@blur="jgpd"
 											></bit-input-2>
 										</template>
@@ -65,7 +60,7 @@
 												label="托管金额" 
 												suffix="元"
 												v-model="data.zjjg.jgxx.cjjg"
-												:rules="required?formRules.NOEmpty:[]"
+												:rules="formRules.NOEmpty"
 												@blur="jgpd"
 											></bit-input>
 										</template>
@@ -237,8 +232,7 @@ export default {
 	data() {
 		return {
 			//北海资金托管默认要选择方式
-			zjjgxz:false,
-			zjjgxzData:'',
+			zjjgxz:true,
 			//
 			show:false,
 			formRules,
@@ -252,23 +246,24 @@ export default {
 			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy),
 			// 9.26
 			zyzjjg:[{ text: '自愿接受资金托管', value: '自愿接受资金托管' }, { text: '自愿放弃资金托管', value: '自愿放弃资金托管' }],
+			firstval:'',
 			//工作人员可以查看 买卖双方信息
 			gzry:false
 		};
 	},
 	async created() {
 		console.log(5455111,this.confirm)
+		this.firstval=this.zyzjjg[0].value
 		let dqdwlb=JSON.parse(localStorage.getItem('_userinfo')).dqdwlb
 		if(dqdwlb.indexOf('住建')!=-1||dqdwlb.indexOf('资规')!=-1){
 			this.gzry=true
 		}
 		if(this.data.zjjg.jgxx.cjjg){//判断用户是否已经填了监管信息 如若填了 则不展示下拉框选项 9.26 李祥 北海需求
-			this.zjjgxz=true
-			this.zjjgxzData='自愿接受资金托管'
+			this.firstval='自愿接受资金托管'
 		}else{
-			this.zjjgxz=false
 			if(!this.canEdit()){
-				this.zjjgxzData='自愿放弃资金托管'
+				this.zjjgxz=false
+				this.firstval='自愿放弃资金托管'
 			}
 		}
 		await this.getDwListByDwlb();
@@ -280,6 +275,14 @@ export default {
 	watch: {},
 	mounted() {},
 	methods: {
+		//radio选择值
+		selectType(e){
+			if(e=='自愿接受资金托管'){
+				this.zjjgxz=true
+			}else if(e=='自愿放弃资金托管'){
+				this.zjjgxz=false
+			}
+		},
 		//9.26 zjjg选择
 		jgpd(){
 			if(this.data.zjjg.jgxx.cjjg>this.data.yd_ql.syq[0].cjjg){
@@ -293,13 +296,13 @@ export default {
 				])
 			}
 		},
-		zjjgChange(e){
-			if(e=='自愿接受资金托管'){
-				this.zjjgxz=true
-			}else{
-				this.zjjgxz=false
-			}
-		},
+		// zjjgChange(e){
+		// 	if(e=='自愿接受资金托管'){
+		// 		this.zjjgxz=true
+		// 	}else{
+		// 		this.zjjgxz=false
+		// 	}
+		// },
 		//11.25增加资金监管协议预览
 		printHt(){
 			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=52120&ywbh=${this.ywbh}`
@@ -342,6 +345,7 @@ export default {
 			})
 		},
 		yhChange(e){
+			console.log(e)
 			if(e){
 				this.jgyhData.forEach(val=>{
 					if(val.dwxh==e){

@@ -1,0 +1,209 @@
+<template>
+  <div class='content-box'>
+  <v-container>
+    <v-card class="wrap" v-if="!show">
+      <div class="card-div">
+        <img src="../../assets/bdcselect.png" alt="" height="100" width="100" />
+      </div>
+      <div class="card-span">
+        <span style="display: block; font-size: 18px; font-weight: 500"
+          >该信息在重庆不动产登记库中真实存在</span
+        >
+        <span style="display: block; font-size: 14px; color: #d9d9d9"
+          ></span
+        >
+      </div>
+      <div class="card-cont">
+        <div style="title">
+          <span
+            style="
+              color: #5fc5d5;
+              display: block;
+              height: 40px;
+              line-height: 40px;
+              margin-left: 2.5%;
+            "
+            >{{ qzh }}</span
+          >
+        </div>
+        <table class="table" cellspacing="0" cellpadding="0">
+          <tr>
+            <td class="zd">房源核验码</td>
+            <td class="val">{{ showObj.code }}</td>
+          </tr>
+          <tr>
+            <td class="zd">权证编号</td>
+            <td class="val">{{ showObj.bdcqzh }}</td>
+          </tr>
+          <tr>
+            <td class="zd">抵押情况</td>
+            <td class="val">{{ showObj.sfdy  }}</td>
+          </tr>
+          <tr>
+            <td class="zd">限制情况</td>
+            <td class="val">{{ showObj.sfcf }}</td>
+          </tr>
+          <tr>
+            <td class="zd">租赁情况</td>
+            <td class="val">{{ showObj.sfzl }}</td>
+          </tr>
+          <tr>
+            <td class="zd">居住权</td>
+            <td class="val">{{  }}</td>
+          </tr>
+          <tr>
+            <td class="zd">面积</td>
+            <td class="val">{{ showObj.jzmj }}</td>
+          </tr>
+          <tr>
+            <td class="zd">规划用途</td>
+            <td class="val">{{ showObj.ghyt }}</td>
+          </tr>
+          <tr>
+            <td class="zd">挂牌从业人员</td>
+            <td class="val">{{ hdjdydm }}</td>
+          </tr>
+          <tr>
+            <td class="zd">挂牌机构</td>
+            <td class="val">{{ cfzt }}</td>
+          </tr>
+          <tr>
+            <td class="zd">发布平台/网站</td>
+            <td class="val">{{ cfzt }}</td>
+          </tr>
+        </table>
+      </div>
+    </v-card>
+  </v-container>
+  </div>
+</template>
+<script>
+/*eslint-disable*/
+export default {
+  name:'queryCqHouse',
+  data() {
+    return {
+      valid: true,
+      rules: [(v) => !!v || "不能为空"],
+      heyan:"",
+      hdjdydm: "",
+      zl: "",
+      qzh: "",
+      fwxz: "",
+      fwyt: "",
+      jzmj: "",
+      fwjg: "",
+      ydmj: "",
+      tdyt: "",
+      dyzt: "",
+      cfzt: "",
+      show: true,
+
+      showObj:{},
+    };
+  },
+  mounted(){
+      this.$loading.show()
+      try{
+         this.selectCont()
+      }catch(e){
+          this.$loading.hide()
+           this.$confirm("未查询到相关结果", [
+              {
+                text: "知道了",
+              },
+            ]);
+      }
+      
+  },
+  methods: {
+    selectCont() {
+        this.$http
+          .get("/query/query/adi/house?ywbh="+this.$route.query.ywbh)
+          .then((res) => {
+              this.$loading.hide()
+            if (res) {
+              this.show = false;
+              this.showObj =res
+            } else {
+              this.$confirm("未查询到相关结果", [
+                {
+                  text: "知道了",
+                },
+              ]);
+            }
+          })
+          .catch((err) => {
+            this.$confirm("未查询到相关结果", [
+              {
+                text: "知道了",
+              },
+            ]);
+          });
+      
+    },
+  },
+};
+</script>
+<style scoped>
+.content-box{
+  position: absolute;
+  top:-60px;
+  overflow: scroll;
+  width: 100%;
+  z-index: 100;
+  background: #fff;
+  height: calc(100% + 60px);
+}
+.content-box::-webkit-scrollbar {
+  width: 0;
+}
+.wrap {
+  background: #f3f3f3;
+}
+.card-div {
+  width: 100%;
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.card-span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+.card-cont {
+  width: 95%;
+  margin: 2.5%;
+  background-color: #fff;
+}
+.table {
+  border: 1px solid gray;
+  width: 95%;
+  margin: 0 2.5%;
+}
+.table tr {
+  height: 60px;
+  width: 100%;
+}
+.table td {
+  border: 1px solid gray;
+}
+.zd {
+  width: 30%;
+  text-align: center;
+  background-color: #f3f4f6;
+  font-weight: 500;
+  color: #000;
+}
+.val {
+  width: 70%;
+  text-align: center;
+  font-weight: 500;
+  color: #000;
+}
+</style>

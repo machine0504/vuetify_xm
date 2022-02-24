@@ -610,7 +610,11 @@
 				if(item.sjywmc.indexOf('单位管理')!=-1){
 						await this.$loading.hide()
 						this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
-				}else if(item.sjywmc.indexOf('价格会商')!=-1){
+				}else if(item.sjywmc.indexOf('价格再会商')!=-1){
+						await this.$loading.hide()
+						this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}
+				else if(item.sjywmc.indexOf('价格会商')!=-1){
 						await this.$loading.hide()
 						this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if(item.sjywmc.indexOf('项目管理')!=-1){
